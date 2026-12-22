@@ -54,8 +54,11 @@ export class FakeServer {
   faults: { match: (method: string, url: string) => boolean; status: number | 'lost' }[] = []
   private gate: { match: (method: string, url: string) => boolean; reached: () => void; open: Promise<void> } | null = null
 
+  /** Die Uhr des Dienstes. Bleibt richtig, auch wenn ein Prüffall die des Geräts verstellt. */
+  time: () => number = Date.now
+
   now(): string {
-    this.clock = Math.max(Date.now(), this.clock + 1)
+    this.clock = Math.max(this.time(), this.clock + 1)
     return new Date(this.clock).toISOString()
   }
 
@@ -218,6 +221,8 @@ export class FakeServer {
         if (table === this.health ? incoming.owner_id !== user : incoming.owner_id !== undefined && !this.mayUse(user, incoming.owner_id)) return json(403, { code: '42501', message: 'new row violates row-level security policy' })
         const found = table.find((r) => conflict.every((k) => r[k] === incoming[k]))
         if (found && !url.searchParams.get('on_conflict')) return json(409, { code: '23505', message: 'duplicate key' })
+        // `on conflict do nothing`: die vorhandene Zeile bleibt, und in der Antwort fehlt sie.
+        if (found && (req.headers()['prefer'] ?? '').includes('ignore-duplicates')) continue
         const row = found ?? { deleted_at: null }
         this.stamp(Object.assign(row, JSON.parse(JSON.stringify(incoming))))
         if (table === this.documents) this.writes.push(`document/${row.athlete_id}`)

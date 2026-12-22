@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
-import { grantConsent } from '../src/domain/health'
-import { decryptJson, deriveKey, newSalt, type HealthKeys } from '../src/lib/health/crypto'
+import { grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
+import { applyRestore, planRestore } from '../src/domain/restore'
+import { decryptJson, deriveKey, makeVerifier, newSalt, opaqueId, type HealthKeys } from '../src/lib/health/crypto'
 import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
 
@@ -35,7 +36,8 @@ async function onServer(server: KernServer) {
   return out
 }
 const labsOf = (g: Geraet) => g.athlete('athlete-1')!.health.labs.map((l) => l.id).sort()
-const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: fn(a.health) }))
+/** Wie `updateHealth` in der App: jede Änderung trägt den Zeitpunkt. */
+const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: { ...fn(a.health), updatedAt: new Date().toISOString() } }))
 const drop = (g: Geraet, id: string) => change(g, (h) => ({ ...h, labs: h.labs.filter((l) => l.id !== id) }))
 const ok = async (g: Geraet) => expect((await g.syncHealth(key)).ok).toBe(true)
 
@@ -84,7 +86,7 @@ test('jede Art: Befund, Symptom, Zyklus, Körperbild, Supplement, Foto, Peak Wee
   const k = (await Geraet.neu(server)).k
   // Ohne Prüfung des Schemas: hier zählt nur, welche Liste zu welcher Kennung gehört.
   let mine = first
-  const run = () => k.syncHealthOnce(mine, key, () => 0)
+  const run = () => k.syncHealthOnce(() => mine, key, () => 0)
   expect((await run()).ok).toBe(true)
   const ids = ['lab:l1', 'lab:l2', 'symptom:s1', 'cycle:c1', 'self:b1', 'med:m1', 'photo:f1', 'peak:w1']
   expect([...(await onServer(server)).keys()].sort()).toEqual([...ids, 'meta'].sort())
@@ -166,18 +168,16 @@ test('die Uhr des Geräts geht eine Stunde nach: die Löschung und die Änderung
 
 test('ein Stand von vor dieser Fassung: was schon gelöscht war, wird nachgeholt', async () => {
   const { server, a, b } = await pair()
-  const state = JSON.parse(a.speicher.getItem('kydon.health.sync.v1')!) as { at: string }
   drop(a, 'l1')
-  a.speicher.setItem('kydon.health.sync.v1', JSON.stringify({ at: new Date(Date.parse(state.at) + 60_000).toISOString() }))
-  Object.assign(server, { clock: Date.now() + 120_000 })
+  // Der damalige Stand kannte nur einen Zeitpunkt; die Löschung liegt davor und galt damit als erledigt.
+  a.speicher.setItem('kydon.health.sync.v1', JSON.stringify({ at: new Date(Date.now() + 60_000).toISOString() }))
   await ok(a)
   await gone(server, a, b)
 })
 
 test('mehr Zeilen, als der Server auf einmal gibt: nichts fehlt, und gelöscht wird nur das Gelöschte', async () => {
-  const many = Array.from({ length: 45 }, (_, i) => lab(`x${i}`))
+  const many = Array.from({ length: 1050 }, (_, i) => lab(`x${i}`))
   const server = new KernServer()
-  server.maxRows = 20
   const a = await Geraet.neu(server, store(many))
   await ok(a)
   const b = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada')))
@@ -186,7 +186,7 @@ test('mehr Zeilen, als der Server auf einmal gibt: nichts fehlt, und gelöscht w
   drop(a, 'x7')
   await ok(a)
   await gone(server, a, b, 'x7')
-  expect(labsOf(b)).toHaveLength(44)
+  expect(labsOf(b)).toHaveLength(1049)
 })
 
 test('zwei Geräte ohne eigenen Abgleich des Dokuments sehen einander', async () => {
@@ -238,4 +238,344 @@ test('bricht der Lauf an irgendeiner Anfrage ab, holt der nächste die Löschung
       expect(labsOf(b)).toEqual(['l2'])
     }
   }
+})
+
+// --- Widerruf je Kategorie, während andere Geräte schreiben --------------------
+
+const now = () => new Date().toISOString()
+const withdraw = (g: Geraet, at = now()) => change(g, (h) => withdrawConsent(h, 'lab', at))
+const grant = (g: Geraet, at = now()) => change(g, (h) => grantConsent(h, 'lab', at))
+const add = (g: Geraet, ...labs: StoredLabEntry[]) => change(g, (h) => ({ ...h, labs: [...h.labs, ...labs] }))
+/** Ein Eintrag, der jetzt erfasst wird, für welchen Tag auch immer. */
+const fresh = (id: string, day = '2026-12-02'): StoredLabEntry => ({ ...lab(id), day, createdAt: now(), updatedAt: now() })
+const allowed = (g: Geraet) => hasConsent(g.athlete('athlete-1')!.health, 'lab')
+const pause = () => new Promise((r) => setTimeout(r, 5))
+
+/** `other` läuft genau dann, wenn `g` gelesen hat und das erste Mal schreiben will. */
+async function between(server: KernServer, g: Geraet, other: () => Promise<void>) {
+  const request = server.request.bind(server)
+  let done = false
+  server.request = async (user, input, init) => {
+    if (!done && (init?.method ?? 'GET') !== 'GET') {
+      done = true
+      server.request = request
+      await other()
+    }
+    return request(user, input, init)
+  }
+  const report = await g.syncHealth(key)
+  server.request = request
+  expect(done, 'das Gerät hat geschrieben').toBe(true)
+  return report
+}
+
+/** Alle Geräte gleichen ab, dazu ein neues: überall derselbe Stand, und auf dem Server steht sonst nichts. */
+async function settled(server: KernServer, devices: Geraet[], labs: string[], consent: boolean) {
+  for (let i = 0; i < 2; i++) for (const g of devices) await ok(g)
+  const fresh = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada')))
+  await ok(fresh)
+  for (const [i, g] of [...devices, fresh].entries()) {
+    const who = i < devices.length ? `Gerät ${i + 1}` : 'neues Gerät'
+    expect.soft(labsOf(g), who).toEqual(labs)
+    expect.soft(allowed(g), `Einwilligung, ${who}`).toBe(consent)
+  }
+  const rows = [...(await onServer(server))].filter(([e]) => e.startsWith('lab:'))
+  expect.soft(rows.filter(([, r]) => !r.deleted).map(([e]) => e.slice(4)).sort(), 'auf dem Server').toEqual(labs)
+  expect.soft(rows.filter(([, r]) => r.deleted && r.data != null).map(([e]) => e), 'gelöscht, aber mit Inhalt').toEqual([])
+}
+
+test('Widerruf auf A, während B zwischen Lesen und Schreiben ist: er gilt überall', async () => {
+  const { server, a, b } = await pair()
+  change(b, (h) => ({ ...h, trainingKcalPerDay: 500 }))
+  add(b, fresh('l3'))
+  await between(server, b, async () => {
+    withdraw(a)
+    await ok(a)
+  })
+  await settled(server, [b, a], [], false)
+  expect(a.athlete('athlete-1')!.health.trainingKcalPerDay).toBe(500)
+})
+
+test('Widerruf auf A, während B nur Einträge schreibt', async () => {
+  const { server, a, b } = await pair()
+  // Ohne Zeitstempel an der Gesundheit: nur der Eintrag gilt als geändert.
+  b.edit('athlete-1', (x) => ({ health: { ...x.health, labs: [...x.health.labs, fresh('l3')] } }))
+  await between(server, b, async () => {
+    withdraw(a)
+    await ok(a)
+  })
+  await settled(server, [b, a], [], false)
+})
+
+test('widerrufen und vor dem Abgleich neu eingewilligt: was vorher erfasst war, ist überall weg', async () => {
+  const { server, a, b } = await pair()
+  add(b, fresh('l9'))
+  await ok(b)
+  await pause()
+  withdraw(a)
+  await pause()
+  grant(a)
+  // Nachgetragen, für einen Tag lange vor dem Widerruf: neu erfasst, also bleibt es.
+  add(a, fresh('l5', '2026-06-01'))
+  await settled(server, [a, b], ['l5'], true)
+})
+
+test('neu eingewilligt, und B war so lange ohne Netz: Altes geht, danach Erfasstes bleibt', async () => {
+  const { server, a, b } = await pair()
+  add(b, fresh('l8'))
+  await pause()
+  withdraw(a)
+  await pause()
+  grant(a)
+  await ok(a)
+  await pause()
+  add(b, fresh('l7'))
+  await settled(server, [b, a], ['l7'], true)
+})
+
+test('nach neuer Einwilligung aus einer Sicherung zurückgeholt: der Eintrag bleibt', async () => {
+  const { server, a, b } = await pair()
+  const backup = structuredClone(a.data)
+  withdraw(a)
+  await pause()
+  grant(a)
+  await ok(a)
+  await pause()
+  a.act((d) => {
+    const plan = planRestore(d, backup, { createdAt: AT })
+    const keys = plan.items.filter((i) => i.area === 'labs' && i.id === 'l1').map((i) => i.key)
+    expect(keys).toHaveLength(1)
+    return applyRestore(d, backup, plan, new Set(keys), now()).data
+  })
+  expect(labsOf(a)).toEqual(['l1'])
+  await settled(server, [a, b], ['l1'], true)
+})
+
+test('Widerruf, während dasselbe Gerät abgleicht: auch die Einwilligung auf dem Server ist weg', async () => {
+  const { server, a, b } = await pair()
+  add(a, fresh('l3'))
+  await between(server, a, async () => withdraw(a))
+  await settled(server, [a, b], [], false)
+})
+
+/** Alles darin geschieht nach einer Uhr, die um `minutes` falsch geht. */
+async function atClock<T>(minutes: number, fn: () => Promise<T> | T): Promise<T> {
+  const Real = Date
+  const shifted = () => Real.now() + minutes * 60_000
+  globalThis.Date = class extends Real {
+    constructor(...args: [] | [string | number | Date]) {
+      if (args.length === 0) super(shifted())
+      else super(args[0])
+    }
+    static override now() {
+      return shifted()
+    }
+  } as DateConstructor
+  try {
+    return await fn()
+  } finally {
+    globalThis.Date = Real
+  }
+}
+
+for (const [name, minutes] of [['vor', 60], ['nach', -60]] as const) {
+  test(`die Uhr von A geht eine Stunde ${name}: Änderung, Löschung und Widerruf kommen an`, async () => {
+    const { server, a, b } = await pair(store([lab('l1'), lab('l2'), lab('l4')]))
+    await atClock(minutes, async () => {
+      change(a, (h) => ({ ...h, labs: h.labs.filter((l) => l.id !== 'l1').map((l) => (l.id === 'l2' ? { ...l, value: 77, updatedAt: now() } : l)) }))
+      await ok(a)
+    })
+    await ok(b)
+    expect(labsOf(b)).toEqual(['l2', 'l4'])
+    expect(b.athlete('athlete-1')!.health.labs.find((l) => l.id === 'l2')!.value).toBe(77)
+    await atClock(minutes, async () => {
+      withdraw(a)
+      await ok(a)
+    })
+    await settled(server, [a, b], [], false)
+  })
+}
+
+test('eine vorgehende Uhr überstimmt keinen Widerruf, der nach ihrer Einwilligung eintraf', async () => {
+  const { server, a, b } = await pair()
+  // B willigt nach einer Textänderung neu ein, seine Uhr geht eine Stunde vor. A weiss davon nichts.
+  grant(b, new Date(Date.now() + 3_600_000).toISOString())
+  await ok(b)
+  withdraw(a)
+  await settled(server, [a, b], [], false)
+})
+
+test('B hatte schon widerrufen und neu eingewilligt, A widerruft, ohne es zu wissen: widerrufen', async () => {
+  const { server, a, b } = await pair()
+  const ahead = (ms: number) => new Date(Date.now() + 3_600_000 + ms).toISOString()
+  withdraw(b, ahead(0))
+  grant(b, ahead(10))
+  await ok(b)
+  withdraw(a)
+  await settled(server, [a, b], [], false)
+})
+
+test('neues Gerät willigt neu ein und kennt den alten Widerruf nicht: seine Angaben bleiben', async () => {
+  const { server, a, b } = await pair()
+  withdraw(a)
+  await ok(a)
+  await ok(b)
+  await pause()
+  const c = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada')))
+  grant(c)
+  add(c, fresh('l6'))
+  await settled(server, [c, a, b], ['l6'], true)
+})
+
+test('schreibt ständig ein anderes Gerät dazwischen, endet der Lauf mit Fehler, nicht still', async () => {
+  const { server, a, b } = await pair()
+  const request = server.request.bind(server)
+  const meta = async () => server.health.find((r) => r.entry_id === metaId)!
+  const metaId = (await opaqueId(key, 'meta'))!
+  let writes = 0
+  server.request = async (user, input, init) => {
+    if ((init?.method ?? 'GET') !== 'GET' && writes++ < 50) server.stamp(await meta())
+    return request(user, input, init)
+  }
+  withdraw(a)
+  const report = await a.syncHealth(key)
+  expect(report).toMatchObject({ ok: false, reason: 'failed' })
+  expect(writes).toBeLessThan(20)
+  server.request = request
+  await settled(server, [a, b], [], false)
+})
+
+test('eben eingewilligt, dann geht die Uhr eine Stunde nach: der Widerruf liegt «davor» und gilt trotzdem', async () => {
+  const server = new KernServer()
+  const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada')))
+  grant(a)
+  add(a, fresh('l1'))
+  await ok(a)
+  await atClock(-60, async () => {
+    withdraw(a)
+    expect(allowed(a)).toBe(false)
+    await ok(a)
+    await ok(a)
+  })
+  await settled(server, [a], [], false)
+})
+
+/** Wie viele Anfragen ein ungestörter Lauf stellt. */
+async function requestsOf(g: Geraet) {
+  g.n = 0
+  g.plan = () => undefined
+  await ok(g)
+  g.plan = null
+  expect(g.n).toBeGreaterThan(5)
+  return g.n
+}
+
+for (const again of [false, true]) {
+  test(`A widerruft${again ? ' und willigt neu ein' : ''}, während B an irgendeiner Stelle seines Laufs steht: überall derselbe Stand`, async () => {
+    test.setTimeout(120_000)
+    const ready = async () => {
+      const two = await pair()
+      add(two.b, fresh('l3'))
+      change(two.b, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'l2' ? { ...l, value: 77, updatedAt: now() } : l)) }))
+      await pause()
+      return two
+    }
+    const asked = await requestsOf((await ready()).b)
+    for (let at = 0; at < asked; at++) {
+      const { server, a, b } = await ready()
+      const request = server.request.bind(server)
+      let n = 0
+      server.request = async (user, input, init) => {
+        if (n++ === at) {
+          withdraw(a)
+          await pause()
+          if (again) {
+            grant(a)
+            add(a, fresh('l6'))
+          }
+          server.request = request
+          await ok(a)
+        }
+        return request(user, input, init)
+      }
+      await ok(b)
+      expect(n, 'A kam dazwischen').toBe(at + 1)
+      await settled(server, [b, a], again ? ['l6'] : [], again)
+      expect(test.info().errors, `Anfrage ${at + 1}`).toEqual([])
+    }
+  })
+}
+
+test('bricht der Lauf mit einem Widerruf an irgendeiner Anfrage ab, holt der nächste ihn nach', async () => {
+  test.setTimeout(120_000)
+  const ready = async () => {
+    const two = await pair()
+    withdraw(two.a)
+    await pause()
+    grant(two.a)
+    add(two.a, fresh('l6'))
+    return two
+  }
+  const asked = await requestsOf((await ready()).a)
+  for (let at = 0; at < asked; at++) {
+    for (const what of ['offline', 'lost', 500] as const) {
+      const { server, a, b } = await ready()
+      a.n = 0
+      a.plan = (i) => (i === at ? what : undefined)
+      await a.syncHealth(key).catch(() => undefined)
+      a.plan = null
+      await settled(server, [b, a], ['l6'], true)
+      expect(test.info().errors, `Anfrage ${at + 1}, ${what}`).toEqual([])
+    }
+  }
+})
+
+test('eine Zeile, die der Server erst nach dem Lauf sichtbar macht, aber mit früherem Zeitpunkt: sie kommt an', async () => {
+  const { server, a, b } = await pair()
+  add(b, fresh('l9'))
+  await ok(b)
+  // Eine lange Buchung auf dem Server: der Zeitpunkt ist ihr Beginn, sichtbar wird sie nach ihrem Ende.
+  const id = await opaqueId(key, 'lab:l9')
+  server.health.find((r) => r.entry_id === id)!.updated_at = '2026-12-01T09:00:00.000Z'
+  await ok(a)
+  expect(labsOf(a)).toEqual(['l1', 'l2', 'l9'])
+})
+
+test('nimmt der Bestand das Geholte nicht an, geht der alte Stand nicht hinaus, und der Lauf meldet Fehler', async () => {
+  const { server, a, b } = await pair()
+  change(b, (h) => ({ ...h, labs: h.labs.flatMap((l) => (l.id === 'l1' ? [] : [{ ...l, value: 77, updatedAt: now() }])) }))
+  await ok(b)
+  const before = await onServer(server)
+  expect(await a.k.syncHealthOnce(() => a.data, key, () => 0)).toMatchObject({ ok: false, reason: 'failed' })
+  expect(await onServer(server)).toEqual(before)
+  await settled(server, [a, b], ['l2'], true)
+  expect(a.athlete('athlete-1')!.health.labs[0].value).toBe(77)
+})
+
+test('am Konto gilt inzwischen ein anderer Schlüssel oder keiner: dieses Gerät schreibt nichts mehr', async () => {
+  const { server, a } = await pair()
+  add(a, fresh('l3'))
+  const rows = structuredClone(server.health)
+  const request = server.request.bind(server)
+  const other = await makeVerifier((await deriveKey('ZZZZ-EFGH-JKLM-NPQR-STUV-WXYZ', newSalt()))!)
+  for (const verifier of [other, null]) {
+    server.request = async (user, input, init) =>
+      String(typeof input === 'string' ? input : input.url).includes('/accounts') ? new Response(JSON.stringify([{ health_verifier: verifier }]), { status: 200, headers: { 'content-type': 'application/json' } }) : request(user, input, init)
+    expect(await a.syncHealth(key)).toMatchObject({ ok: false, reason: 'locked' })
+  }
+  expect(server.health).toEqual(rows)
+})
+
+test('ohne Gerätespeicher: die Kennung des Geräts ist nie leer', async () => {
+  const { server, a } = await pair()
+  const get = a.speicher.getItem.bind(a.speicher)
+  a.speicher.getItem = (k) => {
+    if (k === 'kydon.device') throw new Error('gesperrt')
+    return get(k)
+  }
+  add(a, fresh('l3'), fresh('l4'))
+  await ok(a)
+  const made = server.health.filter((r) => String(r.updated_at) > '2026-12-02').map((r) => String(r.device_id))
+  expect(new Set(made.slice(-2)).size, 'in einer Sitzung dieselbe').toBe(1)
+  for (const id of made) expect(id).not.toBe('')
 })

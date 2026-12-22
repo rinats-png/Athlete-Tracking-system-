@@ -1,7 +1,7 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { emptyAthlete } from '@/lib/store/schema'
-import { withdrawnLists } from './health'
+import { takenBack, withdrawnLists } from './health'
 import { ATHLETE_FIELDS, LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, twinKey, valueOf, withList, type Entry, type FieldArea, type ListArea } from './syncRecords'
 
 /**
@@ -255,7 +255,11 @@ export function applyRestore(current: StoredData, backup: StoredData, plan: Rest
   const persons = chosen.some((i) => i.area === 'person')
   // Der leere Platzhalter weicht; ein ausgefülltes Profil nur seinem eigenen Stand aus der Sicherung.
   const base = persons ? { ...current, athletes: current.athletes.filter((a) => !isEmpty(a)) } : current
-  const stamped = (i: RestoreItem): Entry => (i.state !== 'new' && i.area !== 'person' && typeof i.result.updatedAt === 'string' ? { ...i.result, updatedAt: at } : i.result)
+  const stamped = (i: RestoreItem): Entry => {
+    const health = current.athletes.find((a) => a.id === i.athleteId)?.health
+    const value = health && i.area !== 'person' ? takenBack(health, i.area, i.result, at) : i.result
+    return i.state !== 'new' && i.area !== 'person' && typeof value.updatedAt === 'string' ? { ...value, updatedAt: at } : value
+  }
   let data = keepOneRunning(base, setAll(base, chosen.map((i) => ({ athleteId: i.athleteId, area: i.area, id: i.id, value: stamped(i) }))))
   if (plan.fresh) data = { ...data, role: backup.role, branding: backup.branding, lastExportAt: backup.lastExportAt }
   if (!data.athletes.some((a) => a.id === data.activeAthleteId)) {

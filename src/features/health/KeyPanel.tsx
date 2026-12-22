@@ -27,7 +27,7 @@ import { cn } from '@/lib/utils'
  */
 export function KeyPanel() {
   const { t } = useTranslation()
-  const { store, mergeHealthRecords } = useAppData()
+  const { syncTarget, mergeHealthRecords } = useAppData()
   const [state, setState] = useState<KeyState | null>(null)
   const [phrase, setPhrase] = useState<string | null>(null)
   const [noted, setNoted] = useState(false)
@@ -154,9 +154,10 @@ export function KeyPanel() {
                 disabled={busy}
                 onClick={() =>
                   run(async () => {
-                    const r = await syncHealthOnce(store, state.key, mergeHealthRecords)
+                    const r = await syncHealthOnce(syncTarget.read, state.key, mergeHealthRecords)
                     setReport(r)
-                    if (!r.ok && r.reason) say(r.reason)
+                    if (r.reason === 'locked') refresh()
+                    else if (!r.ok && r.reason) say(r.reason)
                   })
                 }
               >

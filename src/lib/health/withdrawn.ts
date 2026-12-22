@@ -1,6 +1,6 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { decryptJson, encryptJson, opaqueId, type HealthKeys } from './crypto'
-import { deletedEntries, healthRecords, isWithdrawnEntry } from './sync'
+import { deletedEntries, healthRecords, isWithdrawnRecord } from './sync'
 
 /** Was der Widerruf von der Tabelle braucht; `null`/`false` heisst: der Server hat nicht mitgemacht. */
 export interface HealthTable {
@@ -14,13 +14,13 @@ export interface HealthTable {
 const PAGE = 20
 
 /**
- * Widerruf und einzelne Löschung auf dem Server: jede Zeile einer
- * widerrufenen Kategorie und jede hier gelöschte wird geleert und als gelöscht
- * vermerkt.
+ * Widerruf und einzelne Löschung auf dem Server: jede Zeile, die unter einen
+ * Widerruf fällt, und jede hier gelöschte wird geleert und als gelöscht
+ * vermerkt. Der letzte Widerruf zählt auch nach einer neuen Einwilligung: was
+ * davor erfasst wurde, bleibt weg.
  *
  * Ausgelöst wird das nur vom Vermerk des Widerrufs und von den Löschmarken,
- * nie davon, dass lokal etwas fehlt: ein leeres Gerät darf nichts löschen. Der
- * allgemeine Abgleich sieht nur Zeilen seit dem letzten Mal; hier zählen alle.
+ * nie davon, dass lokal etwas fehlt: ein leeres Gerät darf nichts löschen.
  * Zurück kommt die Zahl der Zeilen oder `null`, wenn der Server nicht
  * mitgemacht hat.
  */
@@ -49,9 +49,9 @@ export async function purgeWithdrawn(athlete: StoredAthlete, key: HealthKeys, ta
     const rows = await table.payloads(athlete.id, unknown.slice(i, i + PAGE))
     if (!rows) return null
     for (const row of rows) {
-      const entryId = ((await decryptJson(key, row.payload)) as { e?: unknown } | null)?.e
-      if (typeof entryId !== 'string' || !isWithdrawnEntry(athlete.health, entryId)) continue
-      if (!(await bury(row.id, entryId))) return null
+      const { e, d } = ((await decryptJson(key, row.payload)) ?? {}) as { e?: unknown; d?: unknown }
+      if (typeof e !== 'string' || !isWithdrawnRecord(athlete.health, e, d)) continue
+      if (!(await bury(row.id, e))) return null
     }
   }
   return buried

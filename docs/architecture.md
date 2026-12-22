@@ -175,6 +175,14 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
 - **Gesundheit** wird aus dem Dokument entfernt und getrennt, verschlüsselt
   übertragen (`lib/health/*`, `healthSync.ts`). Der Schlüssel stammt aus einer
   eigenen Passphrase, nicht aus dem Passwort.
+  Gemerkt wird je Zeile das `updated_at` des Servers und die Fassung, die darin
+  steht, kein Zeitpunkt des letzten Laufs. Überschrieben wird eine Zeile nur,
+  wenn sie noch so dasteht wie gelesen, sonst beginnt der Lauf von vorn.
+  Einwilligungen werden vor den Einträgen geklärt und danach nachgesehen
+  (`settleMeta`). Widerrufen ist, was `isWithdrawn` (`domain/health.ts`) sagt:
+  der letzte Widerruf bleibt auch nach einer neuen Einwilligung stehen, und
+  was davor erfasst wurde, fällt darunter. Löschen heisst: Inhalt überschreiben
+  und als gelöscht vermerken.
 
 ## 6. Backend (Supabase)
 
