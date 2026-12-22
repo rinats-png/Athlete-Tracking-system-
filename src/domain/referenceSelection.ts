@@ -101,6 +101,8 @@ export interface SubjectContext {
   protocolVersion?: string | null
   /** An der Messung ist eine Abweichung vom Protokoll oder ein Abbruch vermerkt. */
   protocolDeviated?: boolean
+  /** Körpergewicht an der Messung; fehlend oder null: unbekannt. */
+  bodyWeightKg?: number | null
   /** Die Eingaben der Messung; `selectReferences` trägt sie ein. */
   values?: Record<string, number>
 }
@@ -143,6 +145,7 @@ export function subjectOf(result: StoredResult, context: RatingContext): Subject
     mainSport: context.mainSport,
     method: isEstimatedMax(result) ? 'estimated_e1rm' : (result.protocol?.method ?? null),
     protocolVersion: result.protocol?.version ?? null,
+    bodyWeightKg: result.bodyWeightKg ?? null,
     protocolDeviated: !!((result.protocol?.deviation ?? '').trim() || (result.protocol?.abortReason ?? '').trim()),
   }
 }
@@ -297,6 +300,9 @@ const plain = (value: string | null | undefined) =>
 /** «-73 kg» und «−73» sind dieselbe Klasse; «73» ohne Vorzeichen bleibt eine andere Angabe. */
 const plainClass = (value: string | null | undefined) => plain(value).replace(/kg$/, '').replace(/\s/g, '')
 
+/** Code «Kniebandagen oder Stützanzug» aus `VARIANT_CODES.liftGear`. */
+const LIFT_GEAR_SUPPORTED = 2
+
 /**
  * Weitere Merkmale, die die Quelle verlangt und die fehlen oder abweichen.
  * Freitext zählt nur bei gleicher Angabe: ein ähnlich klingendes Wort ist
@@ -320,6 +326,14 @@ function requirementsNotMet(entry: ReferenceEntry, subject: SubjectContext): Exc
     const kind = isVariantKey(entry.testSlug, key) ? 'variant' : 'setting'
     if (value == null) reasons.push(`${kind}_unknown`)
     else if (value !== wanted) reasons.push(`${kind}_mismatch`)
+  }
+  // Alle Vergleichswerte zur Maximalkraft sind ohne Stützausrüstung gehoben; ohne Angabe bleibt es beim Hinweis der Gruppe.
+  if (subject.values?.liftGear === LIFT_GEAR_SUPPORTED && requires.values?.liftGear == null) reasons.push('variant_mismatch')
+  if (requires.bodyWeightKg) {
+    const { above, upTo } = requires.bodyWeightKg
+    const weight = subject.bodyWeightKg
+    if (weight == null) reasons.push('setting_unknown')
+    else if (weight <= above || (upTo != null && weight > upTo)) reasons.push('setting_mismatch')
   }
   const main = subject.mainSport
   const own = !entry.disciplineIds || (main?.disciplineId != null && entry.disciplineIds.includes(main.disciplineId))
@@ -395,6 +409,24 @@ function candidateOf(comparison: ReferenceComparison, metricKey: string, directi
 }
 
 /**
+ * OpenPowerlifting steckt auch in van den Hoek et al. 2024: dieselben
+ * Rohdaten, also kein zweiter Beleg. Gezeigt wird der erste in der Rangfolge —
+ * die Gruppe mit Stufe, sonst die Gewichtsklasse, sonst alle Klassen zusammen.
+ */
+const SAME_DATASET = /^(kdk|opl)-/
+
+function oncePerDataset(ranked: Candidate[]): Candidate[] {
+  const first = ranked.find((c) => SAME_DATASET.test(c.ruleId))
+  return ranked.filter((c) => c === first || !SAME_DATASET.test(c.ruleId))
+}
+
+/** Dasselbe vor der Messung: neben der Gruppe mit Stufe werden die übrigen dieses Bestands nicht in Aussicht gestellt. */
+export function withoutShadowed(entries: ReferenceEntry[]): ReferenceEntry[] {
+  const same = (e: ReferenceEntry) => SAME_DATASET.test(e.id ?? '')
+  return entries.some((e) => same(e) && !e.orientationOnly) ? entries.filter((e) => !same(e) || !e.orientationOnly) : entries
+}
+
+/**
  * Alle Vergleiche zu einem Ergebnis, in fester Rangfolge. `metricKeys`
  * schränkt auf bestimmte Kennzahlen ein (eine Profilachse).
  */
@@ -433,7 +465,7 @@ export function selectReferences(
     }
   }
 
-  const all = found.sort(compareCandidates(keys, subject.disciplineIds))
+  const all = oncePerDataset(found.sort(compareCandidates(keys, subject.disciplineIds)))
   const primary = all.find((c) => ratable(c.comparison)) ?? null
   let gap: RatingGap | null = null
   const missing = REQUIREMENT_GAPS.find(([reason]) => excluded[reason])

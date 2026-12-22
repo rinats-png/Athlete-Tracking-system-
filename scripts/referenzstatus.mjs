@@ -54,6 +54,7 @@ function passendeMessung(e, slug) {
     mainSport: { disciplineId: sport, performanceLevel: r.performanceLevels?.[0] ?? null, position: r.position ?? '', weightClass: r.weightClass ?? '' },
     method: r.methods?.[0] ?? null,
     protocolVersion: r.protocolVersions?.[0] ?? null,
+    bodyWeightKg: r.bodyWeightKg ? (r.bodyWeightKg.upTo ?? r.bodyWeightKg.above + 1) : null,
   })
 }
 

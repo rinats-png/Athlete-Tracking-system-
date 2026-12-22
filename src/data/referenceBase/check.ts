@@ -83,7 +83,10 @@ export const KENNZAHLEN: Record<
   ...Object.fromEntries(
     ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'].map((slug) => [
       slug,
-      { relative_strength_bw: { einheit: 'kg/kg' as const, richtung: 'higher_is_better' as const, min: 0.1, max: 6 } },
+      {
+        one_rm_kg: { einheit: 'kg' as const, richtung: 'higher_is_better' as const, min: 20, max: 500 },
+        relative_strength_bw: { einheit: 'kg/kg' as const, richtung: 'higher_is_better' as const, min: 0.1, max: 6 },
+      },
     ]),
   ),
 }
@@ -131,7 +134,7 @@ function pruefeAngaben(e: ReferenzEintrag, melde: (text: string) => void): void 
     alter: e.alter.min !== null && !(e.alter.min === 0 && e.alter.max === null),
     geschlecht: e.geschlecht !== 'all',
     niveau: e.niveau !== null,
-    position: [e.position, e.disziplin, e.gewichtsklasse].some((x) => x !== null),
+    position: [e.position, e.disziplin, e.gewichtsklasse].some((x) => x !== null) || e.koerpergewichtKg != null,
   })
   if ([...e.kategorien].sort().join() !== erwartet.join()) {
     melde(`Kategorien ${e.kategorien.join(', ')} passen nicht zu den Merkmalen, erwartet ${erwartet.join(', ')}`)
@@ -151,6 +154,14 @@ function pruefeAngaben(e: ReferenzEintrag, melde: (text: string) => void): void 
   if ((status === 'zweitgelesen' || status === 'drittgelesen') && !(e.quelle.zeile && e.quelle.spalte)) {
     melde(`Prüfstatus ${status} ohne Zeile und Spalte der Tabelle`)
   }
+
+  const eigen = e.herkunft?.fundweise === 'eigene_auswertung'
+  if ((e.nutzung.art === 'gemeinfrei') !== eigen) melde('gemeinfrei und eigene Auswertung gehören zusammen')
+  if (eigen && e.n === null) melde('eigene Auswertung ohne Personenzahl')
+  // Die Auswahl rechnet mit dem Alter am Messtag; nach Jahrgang gruppierte Werte passten bis zu ein Jahr daneben.
+  if (e.herkunft?.altersregel === 'jahrgang') melde('Altersregel Jahrgang kann die Auswahl noch nicht')
+  const kg = e.koerpergewichtKg
+  if (kg && kg.bis !== null && kg.bis <= kg.ueber) melde(`Körpergewicht von ${kg.ueber} bis ${kg.bis} kg ist verdreht`)
 
   if (e.nUntergruppe !== null && e.n !== null && e.nUntergruppe > e.n) {
     melde(`Untergruppe (${e.nUntergruppe}) grösser als die Stichprobe (${e.n})`)
@@ -376,6 +387,7 @@ export function pruefeHerkunft(
     const e = r.id ? bekannt.get(r.id) : undefined
     if (!e) return [`${name}: aktiver Vergleichswert ohne Eintrag in der Referenzbasis`]
     if (e.testSlug !== r.testSlug || e.metricKey !== r.metricKey) return [`${name}: gehört in der Basis zu einer anderen Kennzahl`]
+    if (e.herkunft?.fundweise === 'eigene_auswertung') return /https:\/\//.test(r.source.study) ? [] : [`${name}: Quellenangabe ohne Adresse`]
     return /https:\/\/doi\.org\/10\./.test(r.source.study) ? [] : [`${name}: Quellenangabe ohne DOI`]
   })
 }

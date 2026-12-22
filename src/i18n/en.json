@@ -464,7 +464,10 @@
     "brakeLoad": "Brake load",
     "stopRule": "Stopping rule",
     "pushUpForm": "Push-up form",
-    "workoutLoad": "Workout load"
+    "workoutLoad": "Workout load",
+    "liftEvent": "Where lifted",
+    "liftGear": "Equipment",
+    "dopingTested": "Drug testing"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2032,6 +2035,19 @@
     "workoutLoad": {
       "1": "As prescribed",
       "2": "Scaled"
+    },
+    "liftEvent": {
+      "1": "Competition, full meet",
+      "2": "Competition, this lift only",
+      "3": "Test or training"
+    },
+    "liftGear": {
+      "1": "Raw (knee sleeves allowed)",
+      "2": "With knee wraps or supportive suit"
+    },
+    "dopingTested": {
+      "1": "Drug-tested category",
+      "2": "Not listed as tested"
     },
     "pushUpForm": {
       "1": "40 s, straight body",

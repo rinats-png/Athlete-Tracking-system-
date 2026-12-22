@@ -1,6 +1,6 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-22T22:00.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-22T23:00.
 
 | Status | Tests |
 |---|---|
@@ -18,9 +18,9 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 |---|---|---|---|---|
 | `beep_test_20m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fpsyg.2021.627834 | Nur Orientierung für m+w 10–18 J. | – |
 | `row_2000m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph19138115, 10.3390/jfmk11010039 | Nur Gruppenmittel für m+w 15–18 J. (rowing); m 16–39 J. (rowing) | – |
-| `back_squat_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | – |
-| `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | – |
-| `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | – |
+| `back_squat_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | m+w 20–79 J. (powerlifting) |
+| `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | m+w 20–79 J. (powerlifting) |
+| `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | m+w 20–79 J. (powerlifting) |
 | `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jfmk11030250, 10.3389/fpubh.2020.00458, 10.3389/fphys.2024.1502694 | Nur Orientierung für m+w 9–14 J. (handball); m+w 4–16 J.; m 12–16 J. (football) | – |
 | `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423 | Nur Orientierung für m+w 21–55 J.; m+w 12–15 J. | – |
 | `squat_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.7717/peerj.5937 | Nur Gruppenmittel für m 16–34 J. (football); m 16–34 J. (handball) | – |

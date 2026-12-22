@@ -1,4 +1,5 @@
 import { REFERENZBASIS } from './referenceBase/index.ts'
+import { OPL_TEXTE } from './referenceBase/openpowerlifting.ts'
 import type { ReferenzEintrag } from './referenceBase/schema'
 import { GRUPPENTEXT } from './referenceBase/texte.ts'
 import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldReference } from './referenceModel'
@@ -53,6 +54,8 @@ export const BINDUNG: Record<string, Bindung> = {
   kdk_kniebeuge: 'stufe',
   kdk_bankdruecken: 'stufe',
   kdk_kreuzheben: 'stufe',
+  // OpenPowerlifting, eigene Auswertung: nur Wettkampffeld, nie eine Stufe.
+  ...Object.fromEntries(Object.keys(OPL_TEXTE).map((id) => [id, 'orientierung' as const])),
   // HUNT3 (Loe et al. 2013), Laufband: nur Mittelwert und Streuung freigegeben.
   vo2_laufband: 'mittelwert',
   // AMCOHF (Houtkamp et al. 2026), Fahrrad: Modellwerte bei mittlerer Grösse und Masse.
@@ -145,7 +148,7 @@ function bezeichnung(e: ReferenzEintrag): ReferenceEntry['cohortLabel'] | null {
       }
     }
     default:
-      return GRUPPENTEXT[e.gruppe.id]?.name ?? null
+      return (GRUPPENTEXT[e.gruppe.id] ?? OPL_TEXTE[e.gruppe.id])?.name ?? null
   }
 }
 
@@ -159,7 +162,7 @@ export const PROTOKOLLHINWEIS: Record<string, NonNullable<ReferenceEntry['protoc
     de: 'Gilt für das Bezugsprotokoll der Quelle: sitzend, hydraulisches Dynamometer, bester Wert beider Hände. Im Stehen, mit einem anderen Gerät oder nur mit der rechten Hand gemessen, ist der Vergleich eingeschränkt.',
     en: 'Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.',
   },
-  ...Object.fromEntries(Object.entries(GRUPPENTEXT).map(([id, text]) => [id, text.hinweis])),
+  ...Object.fromEntries(Object.entries({ ...GRUPPENTEXT, ...OPL_TEXTE }).map(([id, text]) => [id, text.hinweis])),
 }
 
 /** Hinweis bei Dodds et al.: unter 16 Jahren haben die Studien nur sitzend gemessen (Table 1, Dossier C03 §3). */
@@ -214,6 +217,7 @@ function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
     ...(e.disziplin ? { event: e.disziplin } : {}),
     ...(e.position ? { position: e.position } : {}),
     ...(e.gewichtsklasse ? { weightClass: e.gewichtsklasse } : {}),
+    ...(e.koerpergewichtKg ? { bodyWeightKg: { above: e.koerpergewichtKg.ueber, upTo: e.koerpergewichtKg.bis } } : {}),
     ...(appMethoden ? { methods: appMethoden } : {}),
     ...(appProtokolle ? { protocolVersions: appProtokolle } : {}),
     ...(appVorgaben ? { values: appVorgaben } : {}),
@@ -280,7 +284,7 @@ function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
     direction: e.richtung,
     // CC BY verlangt die Namensnennung dort, wo die Zahl erscheint — sie
     // steht deshalb als Quellenangabe am Vergleich.
-    source: { study: e.nutzung.namensnennung, n: e.n, license: 'cc_by' },
+    source: { study: e.nutzung.namensnennung, n: e.n, license: e.nutzung.art === 'cc_by' ? 'cc_by' : 'public_domain' },
     quality: e.qualitaet,
     ...(note ? { protocolNote: note } : {}),
     ...(bindung === 'orientierung' ? { orientationOnly: true } : {}),
@@ -322,12 +326,13 @@ export function withheldFromBase(eintraege: readonly ReferenzEintrag[]): Withhel
     .sort(nachId)
 }
 
-const KI_GELESEN = new Set(REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki').map((e) => e.id))
+const KI_GELESEN = new Set(REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki' && e.herkunft?.fundweise !== 'eigene_auswertung').map((e) => e.id))
 
 /**
  * Die Werte haben zwei KI-Lesungen hinter sich, aber keine menschliche
  * Fachprüfung. Das steht am Vergleich dabei; die Güte der Studie
- * (`quality`) sagt darüber nichts.
+ * (`quality`) sagt darüber nichts. Eigene Auswertungen sind gerechnet, nicht
+ * gelesen; dort steht der Prüfstand im Hinweis.
  */
 export const readByAi = (entry: Pick<ReferenceEntry, 'id'>): boolean => entry.id != null && KI_GELESEN.has(entry.id)
 

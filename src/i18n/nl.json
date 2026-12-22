@@ -464,7 +464,10 @@
     "brakeLoad": "Remlast",
     "stopRule": "Stopregel",
     "pushUpForm": "Vorm van de push-up",
-    "workoutLoad": "Last van de workout"
+    "workoutLoad": "Last van de workout",
+    "liftEvent": "Waar getild",
+    "liftGear": "Uitrusting",
+    "dopingTested": "Dopingcontrole"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2032,6 +2035,19 @@
     "workoutLoad": {
       "1": "Zoals voorgeschreven",
       "2": "Aangepast"
+    },
+    "liftEvent": {
+      "1": "Wedstrijd, drie lifts",
+      "2": "Wedstrijd, alleen deze lift",
+      "3": "Test of training"
+    },
+    "liftGear": {
+      "1": "Raw (kniesleeves toegestaan)",
+      "2": "Met kniebandages of ondersteunend pak"
+    },
+    "dopingTested": {
+      "1": "Categorie met dopingcontrole",
+      "2": "Niet als gecontroleerd vermeld"
     },
     "pushUpForm": {
       "1": "40 s, gestrekt lichaam",

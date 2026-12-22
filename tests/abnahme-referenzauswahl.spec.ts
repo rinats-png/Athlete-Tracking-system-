@@ -34,7 +34,8 @@ test('Griffkraft: jede Haltung nur mit der Quelle, die so gemessen hat', () => {
 
 test('A05-2: jede Regel mit Stufe stammt aus der zweitgelesenen Basis und trägt eine prüfbare Fundstelle', () => {
   const kennungen = new Set(REFERENZBASIS.eintraege.map((e) => e.id))
-  const fremd = REFERENCES.filter((e) => !e.id || !kennungen.has(e.id) || !/doi\.org/.test(e.source.study))
+  // Eigene Auswertungen offener Daten haben keine DOI; ihre Fundstelle ist der Datenbestand mit Datenstand.
+  const fremd = REFERENCES.filter((e) => !e.id || !kennungen.has(e.id) || !(e.id.startsWith('opl-') ? /https:\/\/www\.openpowerlifting\.org/ : /doi\.org/).test(e.source.study))
   const sel = griff(45, person({ ageYears: 55, disciplineIds: ['fencing'], mainSport: { disciplineId: 'fencing', performanceLevel: 'recreational', position: '', weightClass: '' } }))
   expect(sel.primary).toBeNull()
   expect(fremd.map((e) => `${e.testSlug}: ${e.source.study}`)).toEqual([])
@@ -59,6 +60,7 @@ test('A05-4: vermerkte Abweichung sperrt den Vergleich bei jedem Test', () => {
       sex: e.sex === 'all' ? 'male' : e.sex, ageYears: e.ageMin, disciplineIds: e.disciplineIds ?? [],
       mainSport: { disciplineId: e.disciplineIds?.[0] ?? null, performanceLevel: e.requires?.performanceLevels?.[0] ?? 'elite', position: '', weightClass: '' },
       method: e.requires?.methods?.[0] ?? null, protocolVersion: e.requires?.protocolVersions?.[0] ?? null, protocolDeviated: true,
+      bodyWeightKg: e.requires?.bodyWeightKg ? e.requires.bodyWeightKg.above + 1 : null,
     }
     const wert = e.values?.[4] ?? e.mean ?? 25
     const treffer = (x: SubjectContext) => selectReferences(e.testSlug, { ...e.requires?.values, [e.metricKey]: wert, reps: 1 }, x).all.length

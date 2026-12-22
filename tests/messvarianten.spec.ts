@@ -50,6 +50,9 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['swim_100m_backstroke', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
   ['swim_100m_breaststroke', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
   ['swim_100m_butterfly', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
+  ['back_squat_1rm', 'loadKg', { liftEvent: 1, liftGear: 1 }, { liftEvent: 3 }],
+  ['bench_press_1rm', 'loadKg', { liftEvent: 1, liftGear: 1 }, { liftEvent: 2, liftGear: 1 }],
+  ['deadlift_1rm', 'loadKg', { liftEvent: 1, liftGear: 1 }, { liftEvent: 1, liftGear: 2 }],
   ['fran', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
   ['grace', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
 ]

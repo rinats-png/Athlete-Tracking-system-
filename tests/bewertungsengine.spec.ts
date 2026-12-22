@@ -42,7 +42,7 @@ import { withReference } from './referenceFixture'
 // --- Unabhängige Beschreibung -------------------------------------------------
 
 const BEKANNTE_METHODEN = ['mean_sd', 'percentiles', 'bands', 'anchor', 'median', 'mean']
-const BEKANNTE_MERKMALE = ['performanceLevels', 'event', 'position', 'weightClass', 'methods', 'protocolVersions', 'values']
+const BEKANNTE_MERKMALE = ['performanceLevels', 'event', 'position', 'weightClass', 'bodyWeightKg', 'methods', 'protocolVersions', 'values']
 
 const text = (s: string | null | undefined) => (s ?? '').trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, ' ')
 const klasse = (s: string | null | undefined) => text(s).replace(/kg$/, '').replace(/\s/g, '')
@@ -68,7 +68,18 @@ function passt(e: ReferenceEntry, s: SubjectContext, values: Record<string, numb
     if (verlangt && !(eigen && text(haupt?.position) === text(verlangt))) return false
   }
   if (r.weightClass && !(eigen && klasse(haupt?.weightClass) === klasse(r.weightClass))) return false
+  if (r.bodyWeightKg) {
+    const kg = s.bodyWeightKg
+    if (kg == null || !(kg > r.bodyWeightKg.above) || !(r.bodyWeightKg.upTo == null || kg <= r.bodyWeightKg.upTo)) return false
+  }
   return true
+}
+
+/** Dieselben Rohdaten (OpenPowerlifting, auch über van den Hoek 2024) zählen einmal: Stufe vor Gewichtsklasse vor allen Klassen. */
+function ohneDoppelteDaten(eintraege: ReferenceEntry[]): ReferenceEntry[] {
+  const gleich = eintraege.filter((e) => /^(kdk|opl)-/.test(e.id ?? ''))
+  const bester = gleich.find((e) => !e.orientationOnly) ?? gleich.find((e) => e.requires?.bodyWeightKg) ?? gleich[0]
+  return eintraege.filter((e) => e === bester || !gleich.includes(e))
 }
 
 // --- Erzeuger -----------------------------------------------------------------
@@ -89,6 +100,7 @@ function profilFuer(e: ReferenceEntry): SubjectContext {
     },
     method: r?.methods?.[0] ?? null,
     protocolVersion: r?.protocolVersions?.[0] ?? null,
+    bodyWeightKg: r?.bodyWeightKg ? (r.bodyWeightKg.upTo ?? r.bodyWeightKg.above + 1) : null,
   }
 }
 
@@ -160,12 +172,8 @@ function pruefeAuswahl(
 ) {
   const wo = () => profilText(slug, s)
   const keys = metricKeysFor(getTest(slug)!).filter((k) => Number.isFinite(values[k]))
-  const erwartet: string[] = []
-  for (const k of keys) {
-    for (const e of REFERENCES) {
-      if (e.metricKey === k && (e.testSlug === '*' || e.testSlug === slug) && passt(e, s, values)) erwartet.push(`${k} ${ruleIdOf(e)}`)
-    }
-  }
+  const passend = keys.flatMap((k) => REFERENCES.filter((e) => e.metricKey === k && (e.testSlug === '*' || e.testSlug === slug) && passt(e, s, values)))
+  const erwartet = ohneDoppelteDaten(passend).map((e) => `${e.metricKey} ${ruleIdOf(e)}`)
   const bekommen = sel.all.map((c) => `${c.metricKey} ${c.ruleId}`)
   p(bekommen.length === erwartet.length && erwartet.every((x) => bekommen.includes(x)), () => `${wo()}: Gruppen ${JSON.stringify(bekommen)} statt ${JSON.stringify(erwartet)}`)
 
@@ -450,6 +458,7 @@ test('jeder Eintrag: massgeblich ist das Alter am Messtag', () => {
         ergebnis(slug, { [e.metricKey]: mittlerer(e) }, {
           sex: s.sex,
           values: e.requires?.values ?? {},
+          bodyWeightKg: s.bodyWeightKg ?? null,
           protocol: protokoll(slug, s),
           ...over,
         }),
@@ -487,6 +496,7 @@ test('29. Februar: ausserhalb des Schaltjahrs zählt der 1. März', () => {
         ergebnis(testsVon(e)[0], { [e.metricKey]: mittlerer(e) }, {
           sex: s.sex,
           values: e.requires?.values ?? {},
+          bodyWeightKg: s.bodyWeightKg ?? null,
           performedAt: `${2000 + e.ageMin}-${mmtt}T12:00:00.000Z`,
           protocol: protokoll(testsVon(e)[0], s),
         }),

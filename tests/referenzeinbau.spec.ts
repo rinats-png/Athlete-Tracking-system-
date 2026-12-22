@@ -44,7 +44,7 @@ test.describe('Bestand gegen beide Lesungen', () => {
   })
 
   test('jede übernommene Zeile nennt Lizenz, Quelle, Hinweis und den ehrlichen Prüfstand', () => {
-    const neu = REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki' && BINDUNG[e.gruppe.id] !== 'rechte_offen')
+    const neu = REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki' && !e.herkunft && BINDUNG[e.gruppe.id] !== 'rechte_offen')
     expect(neu.length).toBeGreaterThan(0)
     for (const e of neu) {
       const r = regel(e.id)
@@ -117,7 +117,9 @@ test.describe('Kraftdreikampf (van den Hoek et al. 2024)', () => {
       ['andere Anleitung', heber(30, { protocolVersion: '9' }), 'other_method'],
       ['drei Wiederholungen', heber(30), 'other_setting', { reps: 3 }],
       ['Abweichung vermerkt', heber(30, { protocolDeviated: true }), 'protocol_deviation'],
-      ['Freizeitsport', heber(30, {}, 'recreational'), 'other_group'],
+      ['Freizeitsport, im Training gehoben', heber(30, {}, 'recreational'), 'other_variant', { liftEvent: 3 }],
+      // Ohne Wettkampfniveau bleibt das Wettkampffeld möglich, sobald der Versuch als Wettkampfversuch angegeben ist.
+      ['Freizeitsport, Rahmen offen', heber(30, {}, 'recreational'), 'no_variant'],
       ['Niveau fehlt', heber(30, {}, null), 'no_level'],
       ['ohne Geschlecht', heber(30, { sex: null }), 'no_sex'],
       ['ohne Alter', heber(null), 'no_age'],
@@ -140,6 +142,11 @@ test.describe('Kraftdreikampf (van den Hoek et al. 2024)', () => {
     const liste = REFERENCES.filter((e) => e.testSlug === 'back_squat_1rm')
     const wer = (sport: string, over = {}) => ({ sex: 'male' as const, birthDate: '1996-01-01', disciplineIds: [sport], mainSport: { disciplineId: sport, performanceLevel: 'elite' as const, position: '', weightClass: '' }, ...over })
     expect(possibleReferences(liste, wer('powerlifting'), '2026-06-01').map((e: ReferenceEntry) => e.id)).toEqual(['kdk-squat-male-18-35'])
+    // Ohne Wettkampfniveau bleibt nur das Wettkampffeld, sofern der Versuch im Wettkampf stattfindet.
+    const hobby = { mainSport: { disciplineId: 'powerlifting', performanceLevel: 'recreational' as const, position: '', weightClass: '' } }
+    expect(possibleReferences(liste, wer('powerlifting', hobby), '2026-06-01').map((e: ReferenceEntry) => e.id)).toEqual([
+      'opl-back_squat_1rm_male_dreikampf_geprueft-30', 'opl-back_squat_1rm_male_dreikampf_nicht_vermerkt-30',
+    ])
     expect(possibleReferences(liste, wer('judo'), '2026-06-01')).toEqual([])
     expect(profileWouldHelp(liste, wer('powerlifting', { sex: null }), '2026-06-01')).toBe(true)
     expect(profileWouldHelp(liste, wer('judo', { sex: null }), '2026-06-01')).toBe(false)

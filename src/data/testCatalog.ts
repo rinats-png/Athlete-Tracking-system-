@@ -40,6 +40,7 @@ import { FIELD_V2_TESTS } from './testCatalogFieldV2'
 import { REACTION_TESTS } from './testCatalogReaction'
 import { vo2maxFromBeepTest, vo2maxFromCooper } from '@/lib/metrics'
 import { deriveRowing } from './testDeriveShared'
+import { variantField } from './testVariants'
 
 export type FieldType = 'number' | 'integer' | 'duration' | 'rpe' | 'stages' | 'choice'
 
@@ -265,6 +266,10 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
     fields: [
       { key: 'loadKg', type: 'number', unit: 'kg', required: true, min: 20, max: maxLoad, step: 2.5 },
       { key: 'reps', type: 'integer', unit: 'Wdh.', required: true, min: 1, max: 10 },
+      // Einzelwettkämpfe gibt es im Vergleichsbestand nur für Bankdrücken und Kreuzheben.
+      variantField('liftEvent', slug === 'back_squat_1rm' ? [1, 3] : [1, 2, 3]),
+      variantField('liftGear'),
+      variantField('dopingTested'),
       ...HR_RPE,
     ],
     protocol: { mode: 'attempts', attempts: 5 },

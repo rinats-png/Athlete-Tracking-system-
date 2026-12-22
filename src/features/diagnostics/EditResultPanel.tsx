@@ -115,7 +115,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
         <VariantFields
           slug={result.testSlug}
           values={parsed}
-          onChange={(key, v) => setValues((s) => ({ ...s, [key]: v == null ? '' : String(v) }))}
+          onChange={(changed) => setValues((s) => ({ ...s, ...Object.fromEntries(Object.entries(changed).map(([key, v]) => [key, v == null ? '' : String(v)])) }))}
         />
         {test.fields.filter((f) => f.type !== 'choice').map((field) => (
           <label key={field.key} className="block">

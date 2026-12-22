@@ -464,7 +464,10 @@
     "brakeLoad": "Carga de freno",
     "stopRule": "Regla de parada",
     "pushUpForm": "Forma de la flexión",
-    "workoutLoad": "Carga del workout"
+    "workoutLoad": "Carga del workout",
+    "liftEvent": "Dónde se levantó",
+    "liftGear": "Equipamiento",
+    "dopingTested": "Control antidopaje"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2032,6 +2035,19 @@
     "workoutLoad": {
       "1": "Según lo prescrito",
       "2": "Adaptada"
+    },
+    "liftEvent": {
+      "1": "Competición, tres levantamientos",
+      "2": "Competición, solo este levantamiento",
+      "3": "Test o entrenamiento"
+    },
+    "liftGear": {
+      "1": "Raw (rodilleras permitidas)",
+      "2": "Con vendas de rodilla o traje de soporte"
+    },
+    "dopingTested": {
+      "1": "Categoría con control",
+      "2": "No consta como controlada"
     },
     "pushUpForm": {
       "1": "40 s, cuerpo recto",

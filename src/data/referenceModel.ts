@@ -38,7 +38,8 @@ export type ReferenceQuality = 'A' | 'B' | 'C' | 'D'
  *   cc_by             zweitgelesener Eintrag der Referenzbasis unter CC BY;
  *                     die Namensnennung steht in `source.study`.
  *   open_access       Artikel unter offener Lizenz (PMC-OA, PLoS: CC BY).
- *   public_domain     amtlicher Standard einer Behörde, gemeinfrei.
+ *   public_domain     amtlicher Standard einer Behörde oder eigene Auswertung
+ *                     eines gemeinfreien Datenbestands.
  *   published_values  einzelne Kennwerte (Mittel, SD) aus einer Arbeit, mit
  *                     Quelle zitiert — Tatsachen, keine übernommene Tabelle.
  *   published_table   eine ganze Normtabelle aus einer nicht offenen
@@ -69,6 +70,8 @@ export interface ReferenceRequirements {
   event?: string
   position?: string
   weightClass?: string
+  /** Körpergewicht an der Messung: über `above` bis einschliesslich `upTo` (null = offen). Kein Abgleich über den Namen einer Klasse. */
+  bodyWeightKg?: { above: number; upTo: number | null }
   /** Messmethoden, unter denen die Werte gelten (Handzeit, Lichtschranke …). */
   methods?: MeasurementMethod[]
   /**
@@ -274,8 +277,9 @@ export interface WithdrawnReference {
  *   2026-12-22T22:00  Gruppe C und Welle 2: 18 weitere Tests; Griffkraft nur im genannten Alter
  *                     und nur sitzend, ohne Stufe (Dodds, Tomkinson) — docs/forschung/EINBAU.md.
  *                     T21:00 war ein Zwischenstand auf einem Arbeitszweig und wurde nie ausgeliefert.
+ *   2026-12-22T23:00  Kraftdreikampf: Wettkampffeld aus OpenPowerlifting (eigene Auswertung), nur Orientierung
  */
-export const REFERENCE_VERSION = '2026-12-22T22:00'
+export const REFERENCE_VERSION = '2026-12-22T23:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

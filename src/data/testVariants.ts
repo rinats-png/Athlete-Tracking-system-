@@ -36,11 +36,26 @@ export const VARIANT_CODES = {
   stopRule: { 1: 'first_drop', 2: 'one_correction' },
   /** Last eines festen Workouts: wie in der Anleitung oder abgeändert */
   workoutLoad: { 1: 'as_prescribed', 2: 'scaled' },
+  /** Rahmen eines Maximalversuchs: Wettkampf im Dreikampf, Wettkampf nur in dieser Übung oder kein Wettkampf */
+  liftEvent: { 1: 'competition_full_meet', 2: 'competition_single_lift', 3: 'test_or_training' },
+  /** Ausrüstung im Wettkampf: ohne (Kniehülsen erlaubt) oder mit Kniebandagen oder Stützanzug */
+  liftGear: { 1: 'raw', 2: 'wraps_or_suit' },
+  /** Kategorie des Wettkampfs, nicht die Person: als dopinggeprüft geführt oder nicht so vermerkt */
+  dopingTested: { 1: 'tested_category', 2: 'not_listed_as_tested' },
   /** 40-Sekunden-Form (UKK) oder ohne Zeitgrenze, gestreckt oder auf den Knien */
   pushUpForm: { 1: '40_s_straight', 2: '40_s_knees', 3: 'untimed_straight', 4: 'untimed_knees' },
 } as const satisfies Record<string, Record<number, string>>
 
 export type VariantKey = keyof typeof VARIANT_CODES
+
+/** Angaben, die nur zu bestimmten Antworten einer anderen gehören. Sonst werden sie weder gefragt noch gespeichert. */
+export const VARIANT_ONLY_WITH: Partial<Record<string, { key: VariantKey; values: readonly number[] }>> = {
+  liftGear: { key: 'liftEvent', values: [1, 2] },
+  dopingTested: { key: 'liftEvent', values: [1, 2] },
+}
+
+/** Beschreibt nur die Vergleichsgruppe, nicht die Durchführung: trennt weder Verlauf noch Bestwert. */
+export const VARIANT_NOT_SEPARATING: ReadonlySet<string> = new Set<VariantKey>(['dopingTested'])
 
 /** Das Auswahlfeld einer Variante; `choices` schränkt ein, wo ein Test nicht alle zulässt. */
 export const variantField = (key: VariantKey, choices: readonly number[] = Object.keys(VARIANT_CODES[key]).map(Number)): TestField => ({

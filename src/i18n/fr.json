@@ -464,7 +464,10 @@
     "brakeLoad": "Charge de freinage",
     "stopRule": "Règle d'arrêt",
     "pushUpForm": "Forme des pompes",
-    "workoutLoad": "Charge du workout"
+    "workoutLoad": "Charge du workout",
+    "liftEvent": "Cadre de l’essai",
+    "liftGear": "Équipement",
+    "dopingTested": "Contrôle antidopage"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2032,6 +2035,19 @@
     "workoutLoad": {
       "1": "Comme prescrit",
       "2": "Adaptée"
+    },
+    "liftEvent": {
+      "1": "Compétition, trois mouvements",
+      "2": "Compétition, ce mouvement seul",
+      "3": "Test ou entraînement"
+    },
+    "liftGear": {
+      "1": "Raw (genouillères souples autorisées)",
+      "2": "Avec bandes de genoux ou combinaison de soutien"
+    },
+    "dopingTested": {
+      "1": "Catégorie contrôlée",
+      "2": "Non indiquée comme contrôlée"
     },
     "pushUpForm": {
       "1": "40 s, corps tendu",

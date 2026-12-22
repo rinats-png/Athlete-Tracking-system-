@@ -464,7 +464,10 @@
     "brakeLoad": "Bremslast",
     "stopRule": "Abbruchregel",
     "pushUpForm": "Form des Liegestützes",
-    "workoutLoad": "Last des Workouts"
+    "workoutLoad": "Last des Workouts",
+    "liftEvent": "Wo gehoben",
+    "liftGear": "Ausrüstung",
+    "dopingTested": "Dopingkontrolle"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2032,6 +2035,19 @@
     "workoutLoad": {
       "1": "Wie vorgeschrieben",
       "2": "Angepasst"
+    },
+    "liftEvent": {
+      "1": "Wettkampf, Dreikampf",
+      "2": "Wettkampf, nur diese Übung",
+      "3": "Test oder Training"
+    },
+    "liftGear": {
+      "1": "Raw (Kniehülsen erlaubt)",
+      "2": "Mit Kniebandagen oder Stützanzug"
+    },
+    "dopingTested": {
+      "1": "Dopinggeprüfte Kategorie",
+      "2": "Nicht als geprüft geführt"
     },
     "pushUpForm": {
       "1": "40 s, gestreckter Körper",

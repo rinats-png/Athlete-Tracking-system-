@@ -105,7 +105,8 @@ test.describe('Bindung der Referenzbasis', () => {
   })
 
   test('die Namensnennung (CC BY) steht an jedem Basiseintrag', () => {
-    for (const e of BASIS_REFERENCES) {
+    // Eigene Auswertungen (opl-) sind gemeinfrei; siehe wettkampffeld.spec.ts.
+    for (const e of BASIS_REFERENCES.filter((x) => !x.id!.startsWith('opl-'))) {
       expect(e.source.license, e.id).toBe('cc_by')
       expect(e.source.study, e.id).toMatch(/CC BY 4\.0$/)
     }

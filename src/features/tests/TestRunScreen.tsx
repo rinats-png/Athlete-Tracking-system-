@@ -376,7 +376,7 @@ export function TestRunScreen() {
             <VariantFields
               slug={slug}
               values={values}
-              onChange={(key, v) => setValues((s) => ({ ...s, [key]: v }))}
+              onChange={(changed) => setValues((s) => ({ ...s, ...changed }))}
               last={lastResult}
               person={{ ...ratingContextOf(data.profile), ageYears: ageAt(data.profile.birthDate, performedOn) }}
             />

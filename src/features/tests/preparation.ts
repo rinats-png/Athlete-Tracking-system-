@@ -1,7 +1,7 @@
 import type { ReferenceEntry } from '@/data/references'
 import type { TestDefinition } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
-import { exclusionOf, metricKeysFor, selectReferences, type RatingContext, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
+import { exclusionOf, metricKeysFor, selectReferences, withoutShadowed, type RatingContext, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
 
 /**
  * Vor dem Test: zwei reine Fragen an den Katalog, ohne React und Speicher.
@@ -62,12 +62,12 @@ export function matchingReferences(
  */
 export function possibleReferences(references: ReferenceEntry[], person: ReferencePerson, measuredOn: string): ReferenceEntry[] {
   const subject = subjectBefore(person, measuredOn)
-  return references.filter(({ requires, ...entry }) =>
+  return withoutShadowed(references.filter(({ requires, ...entry }) =>
     requires != null &&
     exclusionOf({ ...entry, requires }, subject) != null &&
     exclusionOf({ ...entry, requires }, {
       ...subject, method: requires.methods?.[0], protocolVersion: requires.protocolVersions?.[0], values: requires.values,
-    }) == null)
+    }) == null))
 }
 
 /** Käme mit Geschlecht oder Geburtsdatum im Profil eine Gruppe dazu? Nur dann lohnt die Aufforderung. */

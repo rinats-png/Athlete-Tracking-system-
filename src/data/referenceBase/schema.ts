@@ -165,6 +165,8 @@ export const eintragSchema = z.strictObject({
   niveau: z.strictObject({ stufen: z.array(z.enum(PERFORMANCE_LEVELS)).min(1), angabeQuelle: text }).nullable(),
   position: textOderNull,
   gewichtsklasse: textOderNull,
+  /** Klasse nach gewogenem Körpergewicht: über `ueber` bis einschliesslich `bis`. Fehlt, wenn die Quelle nicht danach trennt. */
+  koerpergewichtKg: z.strictObject({ ueber: zahl.nonnegative(), bis: zahl.positive().nullable() }).optional(),
   land: textOderNull,
   n: z.number().int().positive().nullable(),
   nBedeutung: textOderNull,
@@ -174,11 +176,20 @@ export const eintragSchema = z.strictObject({
   messunsicherheit: z.array(messunsicherheitSchema).min(1).nullable(),
   reliabilitaet: z.array(reliabilitaetSchema).min(1).nullable(),
   grenzinklusion: z.enum(['bis_einschliesslich', 'nicht_anwendbar']),
+  /**
+   * Woher der Wert kommt (`docs/forschung/referenzdb/EINBAUPLAN.md`). Pflicht
+   * bei eigener Auswertung; ohne Angabe ist der Wert so veröffentlicht.
+   */
+  herkunft: z.strictObject({
+    entstehung: z.enum(['empirisch', 'modelliert']),
+    fundweise: z.enum(['publiziert', 'eigene_auswertung']),
+    altersregel: z.enum(['messtag', 'jahrgang']),
+  }).optional(),
   quelle: quelleSchema,
   qualitaet: z.enum(['A', 'B', 'C', 'D']),
   nutzung: z.strictObject({
-    /** Zahlen stehen nur unter freier Lizenz mit Namensnennung im Produkt. */
-    art: z.literal('cc_by'),
+    /** Zahlen stehen nur unter freier Lizenz mit Namensnennung im Produkt; `gemeinfrei` nur für eigene Auswertungen offener Daten. */
+    art: z.enum(['cc_by', 'gemeinfrei']),
     /** Nur `freigegeben` vergleicht; alles andere führt die Auswahl als gesperrte Norm. */
     status: z.enum(['freigegeben', 'gesperrt', 'zurueckgezogen']),
     lizenz: text,

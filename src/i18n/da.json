@@ -464,7 +464,10 @@
     "brakeLoad": "Bremsebelastning",
     "stopRule": "Stopregel",
     "pushUpForm": "Armbøjningens form",
-    "workoutLoad": "Belastning i workouten"
+    "workoutLoad": "Belastning i workouten",
+    "liftEvent": "Hvor løftet",
+    "liftGear": "Udstyr",
+    "dopingTested": "Dopingkontrol"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2032,6 +2035,19 @@
     "workoutLoad": {
       "1": "Som foreskrevet",
       "2": "Tilpasset"
+    },
+    "liftEvent": {
+      "1": "Konkurrence, tre løft",
+      "2": "Konkurrence, kun dette løft",
+      "3": "Test eller træning"
+    },
+    "liftGear": {
+      "1": "Raw (knæsleeves tilladt)",
+      "2": "Med knæbind eller støttedragt"
+    },
+    "dopingTested": {
+      "1": "Dopingtestet kategori",
+      "2": "Ikke angivet som testet"
     },
     "pushUpForm": {
       "1": "40 s, strakt krop",

@@ -464,7 +464,10 @@
     "brakeLoad": "Bromslast",
     "stopRule": "Stoppregel",
     "pushUpForm": "Armhävningens form",
-    "workoutLoad": "Belastning i passet"
+    "workoutLoad": "Belastning i passet",
+    "liftEvent": "Var lyftet gjordes",
+    "liftGear": "Utrustning",
+    "dopingTested": "Dopningskontroll"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2032,6 +2035,19 @@
     "workoutLoad": {
       "1": "Enligt föreskrift",
       "2": "Anpassad"
+    },
+    "liftEvent": {
+      "1": "Tävling, tre lyft",
+      "2": "Tävling, bara detta lyft",
+      "3": "Test eller träning"
+    },
+    "liftGear": {
+      "1": "Raw (knäsleeves tillåtna)",
+      "2": "Med knälindor eller stöddräkt"
+    },
+    "dopingTested": {
+      "1": "Dopningstestad kategori",
+      "2": "Inte angiven som testad"
     },
     "pushUpForm": {
       "1": "40 s, rak kropp",
