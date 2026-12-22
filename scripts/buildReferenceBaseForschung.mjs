@@ -24,7 +24,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.2'
+const VERSION = 'forschung.3'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -293,7 +293,66 @@ function vo2maxFahrrad() {
   })
 }
 
-const QUELLEN = [kraftdreikampf, vo2maxLaufband, vo2maxFahrrad]
+/**
+ * Yo-Yo IR1 (Schmitz et al. 2018, Abb. 2): gepooltes Mittel je Sportart und Niveau.
+ *
+ * Nur Zeilen ab drei Studien und 30 Personen, nur reine Sportarten, und nur
+ * wenn alle Quellniveaus vorliegen, die auf ein KYDON-Niveau fallen: sonst
+ * stünde ein regionaler Spieler allein neben dem Nationalniveau.
+ */
+function yoyo() {
+  const zweit = json('ausdauer').quellen.find((q) => q.id === 'schmitz2018').werte
+  const blind = blindlesung('schmitz_yoyoir1')
+  // Dossierzeile: [Sport-ID, Sportart und Niveau der Quelle, Gruppe, Niveau in KYDON, Kürzel, Umfang]
+  const ZEILE = {
+    'Fußball m Top-Elite': ['football', 'Soccer', 'Top-Elite', 'yyir1_fussball_top', 'elite', 'soccer-top-elite'],
+    'Fußball m Elite': ['football', 'Soccer', 'Elite', 'yyir1_fussball_elite', 'elite', 'soccer-elite'],
+    'Fußball m Sub-Elite': ['football', 'Soccer', 'Sub-Elite', 'yyir1_fussball_national', 'competitive', 'soccer-sub-elite'],
+    'Fußball m Amateur': ['football', 'Soccer', 'Amateur', 'yyir1_fussball_regional', 'competitive', 'soccer-amateur'],
+    'Fußball w Sub-/Elite': ['football', 'Soccer', 'Sub-Elite/Elite', 'yyir1_fussball_frauen', 'elite', 'soccer-sub-elite-elite'],
+    'Basketball m Elite': ['basketball', 'Basketball', 'Elite', 'yyir1_basketball_maenner', 'elite', 'basketball-elite'],
+    'Basketball w Sub-/Elite': ['basketball', 'Basketball', 'Sub-Elite/Elite', 'yyir1_basketball_frauen', 'elite', 'basketball-sub-elite-elite'],
+    'Handball m Elite': ['handball', 'Handball', 'Elite', 'yyir1_handball_maenner', 'elite', 'handball-elite'],
+  }
+  const eintraege = tabelle('C01-ausdauer', '### 4.4 Yo-Yo IR1').flatMap(([kopf, werte, studien, n]) => {
+    if (!ZEILE[kopf]) return []
+    const [sport, sportart, niveau, gruppe, stufe, kuerzel] = ZEILE[kopf]
+    const g = kopf.match(/ ([mw]) /)[1]
+    const z = zweit.filter((x) => x.sportart === sportart && x.geschlecht === g && x.niveau === niveau)
+    sicher(z.length === 1, `Schmitz ${kopf}: ${z.length} Zeilen`)
+    const b = (statistik) => blind({ geschlecht: g, niveau: `${sportart} | ${niveau}`, statistik })
+    const [mittel, sd] = werte.split(' / ')
+    const ort = `Schmitz ${kopf}`
+    const anzahlStudien = drei(`${ort} Studien`, studien, z[0].studien, b('anzahl_studien').wert)
+    const personen = drei(`${ort} n`, n, z[0].n, b('mean').n)
+    sicher(anzahlStudien >= 3 && personen >= 30, `${ort}: zu wenig Studien oder Personen`)
+    return eintrag({
+      id: `yyir1-${kuerzel}-${SEX[g]}`,
+      gruppe, test: 'yo_yo_ir1', kennzahl: 'totalDistanceM', einheit: 'm', kohorte: 'athlete',
+      sport,
+      niveau: { stufen: [stufe], angabeQuelle: niveau },
+      messverfahren: 'Yo-Yo Intermittent Recovery Test Level 1, Gesamtstrecke bis zum Abbruch',
+      bereich: `Übersicht über ${anzahlStudien} Studien oder Teilgruppen, bis August 2017`,
+      alter: { min: 16, max: 39, angabeQuelle: 'ab 16 Jahren', annahme: 'Obere Grenze 39 von KYDON gesetzt; die Quelle nennt keine.' },
+      geschlecht: SEX[g],
+      statistik: mittelSd('Nach n gewichtetes Mittel ± gepoolte Standardabweichung', drei(`${ort} Mittel`, mittel, z[0].mittel_m, b('mean').wert), drei(`${ort} SD`, sd, z[0].sd_m, b('sd').wert)),
+      n: personen, nBedeutung: `Personen aus ${anzahlStudien} Studien oder Teilgruppen`,
+      qualitaet: 'C',
+      namensnennung: 'Schmitz et al. (2018), Front Physiol 9:870, https://doi.org/10.3389/fphys.2018.00870, © The Author(s), CC BY 4.0',
+      punkt: 'zweitlesung/ausdauer.json (schmitz2018); entscheide.md §2; blindlesung/schmitz_yoyoir1.csv',
+      quelle: {
+        titel: 'Schmitz et al., The Yo-Yo Intermittent Tests: A Systematic Review and Structured Compendium of Test Results',
+        seite: null, doi: '10.3389/fphys.2018.00870', pmid: '30026706', pmcid: 'PMC6041409',
+        url: 'https://doi.org/10.3389/fphys.2018.00870', jahr: 2018,
+      },
+      fund: { tabelle: 'Figure 2', zeile: `${sportart}, ${g === 'm' ? 'male' : 'female'}, ${niveau}`, spalte: 'mean (SD)' },
+    })
+  })
+  sicher(eintraege.length === Object.keys(ZEILE).length, `Schmitz: ${eintraege.length} Einträge`)
+  return eintraege
+}
+
+const QUELLEN = [kraftdreikampf, vo2maxLaufband, vo2maxFahrrad, yoyo]
 
 // --- Schreiben -------------------------------------------------------------------
 

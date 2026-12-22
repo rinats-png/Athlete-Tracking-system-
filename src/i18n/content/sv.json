@@ -2137,5 +2137,14 @@
   "Healthy adults in Norway, treadmill (HUNT3)": "Friska vuxna i Norge, löpband (HUNT3)",
   "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": "Uppmätt på löpband till utmattning. Appen kontrollerar inte om du nådde utmattning; avbryter du för tidigt blir värdet för lågt.",
   "Adults aged 55 to 75 in the Netherlands, cycle ergometer": "Vuxna mellan 55 och 75 år i Nederländerna, cykelergometer",
-  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Modellvärden för en person med medianlängd och mediankroppsvikt, uppmätta på cykelergometer till utmattning. Avviker din längd eller vikt tydligt passar percentilen sämre."
+  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Modellvärden för en person med medianlängd och mediankroppsvikt, uppmätta på cykelergometer till utmattning. Avviker din längd eller vikt tydligt passar percentilen sämre.",
+  "Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.": "Medelvärde över många studier, från 16 år; därför visas bara avståndet till medelvärdet och ingen rang. KYDON har kopplat källans nivåer till din prestationsnivå.",
+  "Men's football, international professional level": "Fotboll herrar, internationell proffsnivå",
+  "Men's football, professional level": "Fotboll herrar, proffsnivå",
+  "Men's football, national level below professional": "Fotboll herrar, nationell nivå under proffs",
+  "Men's football, regional level": "Fotboll herrar, regional nivå",
+  "Women's football, national to professional level": "Fotboll damer, nationell till proffsnivå",
+  "Men's basketball, professional level": "Basket herrar, proffsnivå",
+  "Women's basketball, national to professional level": "Basket damer, nationell till proffsnivå",
+  "Men's handball, professional level": "Handboll herrar, proffsnivå"
 }

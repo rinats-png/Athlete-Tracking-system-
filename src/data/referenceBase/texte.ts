@@ -22,6 +22,11 @@ const KDK = {
   en: 'Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted.',
 }
 
+const YYIR1_HINWEIS = {
+  de: 'Mittel über viele Studien, ab 16 Jahren; deshalb nur der Abstand zum Mittel und kein Rang. Welches Niveau der Quelle zu deinem Leistungsniveau passt, hat KYDON zugeordnet.',
+  en: 'Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.',
+}
+
 export const GRUPPENTEXT: Record<string, Gruppentext> = {
   kdk_kniebeuge: {
     name: { de: 'Kraftdreikampf ohne unterstützende Ausrüstung, Wettkampfeinträge: Kniebeuge', en: 'Powerlifting without supportive equipment, competition entries: squat' },
@@ -52,4 +57,12 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
       en: 'Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.',
     },
   },
+  yyir1_fussball_top: { name: { de: 'Fussball Männer, internationales Profiniveau', en: "Men's football, international professional level" }, hinweis: YYIR1_HINWEIS },
+  yyir1_fussball_elite: { name: { de: 'Fussball Männer, Profiniveau', en: "Men's football, professional level" }, hinweis: YYIR1_HINWEIS },
+  yyir1_fussball_national: { name: { de: 'Fussball Männer, nationales Niveau unterhalb der Profis', en: "Men's football, national level below professional" }, hinweis: YYIR1_HINWEIS },
+  yyir1_fussball_regional: { name: { de: 'Fussball Männer, regionales Niveau', en: "Men's football, regional level" }, hinweis: YYIR1_HINWEIS },
+  yyir1_fussball_frauen: { name: { de: 'Fussball Frauen, nationales bis Profiniveau', en: "Women's football, national to professional level" }, hinweis: YYIR1_HINWEIS },
+  yyir1_basketball_maenner: { name: { de: 'Basketball Männer, Profiniveau', en: "Men's basketball, professional level" }, hinweis: YYIR1_HINWEIS },
+  yyir1_basketball_frauen: { name: { de: 'Basketball Frauen, nationales bis Profiniveau', en: "Women's basketball, national to professional level" }, hinweis: YYIR1_HINWEIS },
+  yyir1_handball_maenner: { name: { de: 'Handball Männer, Profiniveau', en: "Men's handball, professional level" }, hinweis: YYIR1_HINWEIS },
 }

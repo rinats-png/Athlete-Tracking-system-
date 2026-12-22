@@ -2137,5 +2137,14 @@
   "Healthy adults in Norway, treadmill (HUNT3)": "Raske voksne i Norge, løbebånd (HUNT3)",
   "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": "Målt på løbebånd til udmattelse. Appen kontrollerer ikke, om du var udmattet; stopper du for tidligt, bliver værdien for lav.",
   "Adults aged 55 to 75 in the Netherlands, cycle ergometer": "Voksne fra 55 til 75 år i Nederlandene, cykelergometer",
-  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Modelværdier for en person med median højde og kropsmasse, målt på cykelergometer til udmattelse. Afviger din højde eller vægt tydeligt, passer percentilen dårligere."
+  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Modelværdier for en person med median højde og kropsmasse, målt på cykelergometer til udmattelse. Afviger din højde eller vægt tydeligt, passer percentilen dårligere.",
+  "Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.": "Gennemsnit over mange studier, fra 16 år; derfor vises kun afstanden til gennemsnittet og ingen rang. KYDON har knyttet kildens niveauer til dit præstationsniveau.",
+  "Men's football, international professional level": "Fodbold mænd, internationalt professionelt niveau",
+  "Men's football, professional level": "Fodbold mænd, professionelt niveau",
+  "Men's football, national level below professional": "Fodbold mænd, nationalt niveau under de professionelle",
+  "Men's football, regional level": "Fodbold mænd, regionalt niveau",
+  "Women's football, national to professional level": "Fodbold kvinder, nationalt til professionelt niveau",
+  "Men's basketball, professional level": "Basketball mænd, professionelt niveau",
+  "Women's basketball, national to professional level": "Basketball kvinder, nationalt til professionelt niveau",
+  "Men's handball, professional level": "Håndbold mænd, professionelt niveau"
 }

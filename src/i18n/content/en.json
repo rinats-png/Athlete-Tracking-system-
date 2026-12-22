@@ -8554,5 +8554,41 @@
   "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": {
     "en": "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.",
     "de": "Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert."
+  },
+  "Men's basketball, professional level": {
+    "en": "Men's basketball, professional level",
+    "de": "Basketball Männer, Profiniveau"
+  },
+  "Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.": {
+    "en": "Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.",
+    "de": "Mittel über viele Studien, ab 16 Jahren; deshalb nur der Abstand zum Mittel und kein Rang. Welches Niveau der Quelle zu deinem Leistungsniveau passt, hat KYDON zugeordnet."
+  },
+  "Women's basketball, national to professional level": {
+    "en": "Women's basketball, national to professional level",
+    "de": "Basketball Frauen, nationales bis Profiniveau"
+  },
+  "Men's handball, professional level": {
+    "en": "Men's handball, professional level",
+    "de": "Handball Männer, Profiniveau"
+  },
+  "Men's football, regional level": {
+    "en": "Men's football, regional level",
+    "de": "Fussball Männer, regionales Niveau"
+  },
+  "Men's football, professional level": {
+    "en": "Men's football, professional level",
+    "de": "Fussball Männer, Profiniveau"
+  },
+  "Women's football, national to professional level": {
+    "en": "Women's football, national to professional level",
+    "de": "Fussball Frauen, nationales bis Profiniveau"
+  },
+  "Men's football, national level below professional": {
+    "en": "Men's football, national level below professional",
+    "de": "Fussball Männer, nationales Niveau unterhalb der Profis"
+  },
+  "Men's football, international professional level": {
+    "en": "Men's football, international professional level",
+    "de": "Fussball Männer, internationales Profiniveau"
   }
 }

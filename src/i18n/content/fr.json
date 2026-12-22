@@ -2137,5 +2137,14 @@
   "Healthy adults in Norway, treadmill (HUNT3)": "Adultes en bonne santé en Norvège, tapis roulant (HUNT3)",
   "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": "Mesuré sur tapis roulant jusqu'à l'épuisement. L'application ne vérifie pas si tu as atteint l'épuisement ; un arrêt trop précoce donne une valeur trop basse.",
   "Adults aged 55 to 75 in the Netherlands, cycle ergometer": "Adultes de 55 à 75 ans aux Pays-Bas, ergocycle",
-  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Valeurs de modèle pour une personne de taille et de masse médianes, mesurées sur ergocycle jusqu'à l'épuisement. Si ta taille ou ton poids s'en écarte nettement, le percentile convient moins bien."
+  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Valeurs de modèle pour une personne de taille et de masse médianes, mesurées sur ergocycle jusqu'à l'épuisement. Si ta taille ou ton poids s'en écarte nettement, le percentile convient moins bien.",
+  "Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.": "Moyenne de nombreuses études, à partir de 16 ans ; c'est pourquoi seul l'écart à la moyenne est indiqué, sans rang. KYDON a associé les niveaux de la source à ton niveau de performance.",
+  "Men's football, international professional level": "Football masculin, niveau professionnel international",
+  "Men's football, professional level": "Football masculin, niveau professionnel",
+  "Men's football, national level below professional": "Football masculin, niveau national en dessous du professionnel",
+  "Men's football, regional level": "Football masculin, niveau régional",
+  "Women's football, national to professional level": "Football féminin, niveau national à professionnel",
+  "Men's basketball, professional level": "Basketball masculin, niveau professionnel",
+  "Women's basketball, national to professional level": "Basketball féminin, niveau national à professionnel",
+  "Men's handball, professional level": "Handball masculin, niveau professionnel"
 }

@@ -75,6 +75,26 @@ Nur bei Angabe «Fahrrad». Orientierung statt Stufe, weil die Perzentile Modell
 Gleichung gerechnete Zahl wäre keine gelesene Zelle; bei den Profis ist die Übertragung auf andere Fussballer nicht belegt.
 Wer unter 55 auf dem Fahrrad misst, bekommt deshalb keinen Vergleich.
 
+### Yo-Yo IR1 (mit Auflage eingebaut, Mittelwert)
+
+Schmitz et al. 2018, 10.3389/fphys.2018.00870, CC BY 4.0, Abbildung 2. Erstlesung C01 §4.4, Zweitlesung `ausdauer.json`, blinde
+Lesung `schmitz_yoyoir1.csv` (dort zusätzlich gegen die Forestplots der Zusatzdatei): Mittel, SD, n und Studienzahl der acht
+verwendeten Zeilen gleich.
+
+| Punkt | Quelle | App | Urteil |
+|---|---|---|---|
+| Ablauf | Yo-Yo Intermittent Recovery Level 1 | derselbe Test, Original-Audio, 2×20 m + 5 m, zweites Verfehlen beendet | passt; Protokolltreue je Einzelstudie nicht prüfbar |
+| Kennzahl, Einheit | Gesamtstrecke, m | Gesamtstrecke, m | passt |
+| Versuche | bei Verlaufsstudien der beste Wert | einer | Auflage: Mittel eher hoch, kein Rang |
+| Statistik | gewichtetes Mittel ± SD; Perzentile nur gezeichnet | – | nur Abstand zum Mittel |
+| Alter | ab 16, keine obere Grenze | 16–39 | obere Grenze ist eine Annahme von KYDON, am Eintrag vermerkt |
+| Niveau | Top-Elite international, Elite Profi, Sub-Elite national, Amateur regional | Spitzenniveau / Wettkampf | Profi und international → «Elite»; national und regional → «Wettkampf», beide Gruppen getrennt genannt |
+
+Eingebaut: Fussball Männer (vier Niveaus), Fussball Frauen Sub-/Elite, Basketball Männer Elite, Basketball Frauen Sub-/Elite,
+Handball Männer Elite. Nicht eingebaut: Zeilen mit weniger als drei Studien oder 30 Personen; Rugby (mit Gaelic Football und
+Siebenerrugby vermischt); Futsal, Schiedsrichter und Freizeitgruppen (keine Entsprechung bei Sportart oder Niveau); Basketball und
+Handball Männer Sub-Elite, weil die regionalen Werte fehlen oder nur aus einer Studie stammen und «Wettkampf» in KYDON beides umfasst.
+
 ## Bestehende Vergleiche berichtigt
 
 ### Auswahl: Abweichung und fehlende Angabe

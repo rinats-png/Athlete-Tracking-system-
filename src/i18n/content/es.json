@@ -2137,5 +2137,14 @@
   "Healthy adults in Norway, treadmill (HUNT3)": "Adultos sanos en Noruega, cinta de correr (HUNT3)",
   "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": "Medido en cinta de correr hasta el agotamiento. La aplicación no comprueba si llegaste al agotamiento; parar demasiado pronto da un valor demasiado bajo.",
   "Adults aged 55 to 75 in the Netherlands, cycle ergometer": "Adultos de 55 a 75 años en los Países Bajos, cicloergómetro",
-  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Valores de un modelo para una persona de estatura y masa corporal medianas, medidos en cicloergómetro hasta el agotamiento. Si tu estatura o tu peso difieren claramente, el percentil encaja peor."
+  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Valores de un modelo para una persona de estatura y masa corporal medianas, medidos en cicloergómetro hasta el agotamiento. Si tu estatura o tu peso difieren claramente, el percentil encaja peor.",
+  "Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.": "Media de muchos estudios, a partir de los 16 años; por eso solo se indica la distancia a la media y ningún rango. KYDON ha relacionado los niveles de la fuente con tu nivel de rendimiento.",
+  "Men's football, international professional level": "Fútbol masculino, nivel profesional internacional",
+  "Men's football, professional level": "Fútbol masculino, nivel profesional",
+  "Men's football, national level below professional": "Fútbol masculino, nivel nacional por debajo del profesional",
+  "Men's football, regional level": "Fútbol masculino, nivel regional",
+  "Women's football, national to professional level": "Fútbol femenino, nivel nacional a profesional",
+  "Men's basketball, professional level": "Baloncesto masculino, nivel profesional",
+  "Women's basketball, national to professional level": "Baloncesto femenino, nivel nacional a profesional",
+  "Men's handball, professional level": "Balonmano masculino, nivel profesional"
 }
