@@ -41,7 +41,7 @@ Als Verdacht gilt: gleiche Namensteile, gleiches Land, passendes Geburtsjahr, K�
 
 | Hinweis in `bedingungen` | Befund | Einträge | Vorschlag |
 |---|---|---|---|
-| «Je nach Klasse starteten 44 bis 81 von 100 … in den USA» | stimmt für die Gewichtsklassen. Er steht auch bei Gruppen ohne Klasse, dort sind es 88 (Dreikampf, nicht als geprüft vermerkt), 53 und 65 (Einzelwettkampf) | 9 falsch | eigene Zahl je Gruppe |
+| «Je nach Klasse starteten 44 bis 81 von 100 … in den USA» | stimmt für die Gewichtsklassen. Er steht auch bei Gruppen ohne Klasse, dort sind es 88 (Dreikampf, nicht als geprüft vermerkt), 53 und 65 (Einzelwettkampf) | 5 falsch, 4 missverständlich | eigene Zahl je Gruppe |
 | «36 bis 46 von 100 … kommen aus Japan und Indien» | nach dem Land der Person sind es 42 bis 49; 38 bis 46 nach dem Wettkampfort | 18 falsch | «42 bis 49» oder eigene Zahl |
 | kein Hinweis zur Herkunft | fehlt trotz ähnlicher Häufung: Frauen 50–59 bis 47 kg (Japan 33, USA 31), Frauen 60–69 bis 47 (USA 43) und bis 52 (USA 50), Männer 70–79 bis 66 (USA 44) und bis 120 kg (USA 62) | 30 ohne | gleiche Regel für alle, zum Beispiel ab 40 von 100 aus einem Land |
 | «Eine klare Richtung war hier nicht zu sehen» (fehlendes Alter, nicht als geprüft vermerkt) | gilt nur je Körpergewicht. In Kilogramm heben Personen ohne Altersangabe in der offenen Klasse im Median 5 bis 9 % weniger, in allen Wertungen | 10 in Kilogramm (5 kleine Gruppen, 5 mit P10/P90) | bei Kilogramm: «Im Mittel hoben sie weniger» |
