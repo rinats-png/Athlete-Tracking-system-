@@ -1002,6 +1002,7 @@
       "orientation_only": "La fuente mide con un protocolo distinto al de la app. Por eso su percentil se muestra solo como orientación, con una nota sobre el protocolo — no da lugar a un nivel.",
       "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
       "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
+      "reference_withdrawn": "El valor de comparación anterior de este test se ha retirado: la revisión de la fuente no lo confirmó para este grupo. El valor sigue siendo comparable contigo mismo.",
       "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia."
     },
     "basisPercentile": "desde el percentil {{percentile}} frente a {{group}}",

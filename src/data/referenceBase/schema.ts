@@ -143,6 +143,26 @@ export const referenzbasisSchema = z.strictObject({
   fundstellen: z.array(fundstelleSchema),
 })
 
+/**
+ * Zurückgezogener Vergleichswert (`referencesWithdrawn.ts`). Strikt, damit
+ * kein Mittelwert, Perzentil oder Band unbemerkt stehen bleibt.
+ */
+export const zurueckgezogenSchema = z.strictObject({
+  id: idSchema,
+  testSlugs: z.array(z.string().min(1)).min(1),
+  metricKeys: z.array(z.string().min(1)).min(1),
+  disciplineIds: z.array(z.string().min(1)).min(1).optional(),
+  sex: z.enum(['male', 'female', 'all']),
+  ageMin: z.number().int().min(0),
+  ageMax: z.number().int(),
+  reason: z.enum(['protocol', 'license', 'review']),
+  source: z
+    .strictObject({ study: z.string().min(1), doi: z.string().min(1).nullable(), url: z.string().min(1).nullable() })
+    .nullable(),
+  note: z.string().min(20, 'Befund der Prüfung fehlt'),
+  ruleIds: z.array(z.string().min(1)).min(1),
+})
+
 export type ReferenzEintrag = z.infer<typeof eintragSchema>
 export type Fundstelle = z.infer<typeof fundstelleSchema>
 export type Referenzbasis = z.infer<typeof referenzbasisSchema>

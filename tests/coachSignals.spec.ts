@@ -10,6 +10,7 @@ import {
 import { emptyData } from '../src/lib/store/schema'
 import { getTest } from '../src/data/testCatalog'
 import { deriveMetrics, primaryValue } from '../src/lib/metrics/derive'
+import { VO2_POPULATION, withReference } from './referenceFixture'
 import type { StoredAssessment, StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 
 /**
@@ -65,10 +66,9 @@ const measured = (slug: string, day: string, values: Record<string, number>): St
 /**
  * Ein Cooper-Wert, der in der Bevölkerungsreferenz tief liegt; einer, der
  * hoch liegt. Ein Perzentil gegen die Bevölkerung gibt es in dieser App
- * nur, wo eine Kohorte mit Streuung publiziert ist — beim VO₂max, also
- * beim Cooper-Test. Griffkraft hat eine Ankerreferenz ohne Streuung und
- * bleibt deshalb ohne Perzentil («ohne Referenz» in der Heatmap, nicht
- * «nicht gemessen»). Die Ausdauer ist beim 5-km-Lauf die Achse mit
+ * nur, wo eine geprüfte Kohorte vorliegt. Für die VO₂max gibt es derzeit
+ * keine; die Fälle setzen deshalb eine erfundene ein (`referenceFixture`).
+ * Ohne sie bliebe die Achse «ohne Referenz», nicht «nicht gemessen». Die Ausdauer ist beim 5-km-Lauf die Achse mit
  * Anforderung 1,0; beim Judo wäre sie gar keine Achse.
  */
 const RUNNER = { disciplineId: 'run_5k_discipline', sportCategoryId: 'running' } as const
@@ -87,14 +87,14 @@ test.describe('Gruppen-Heatmap', () => {
   })
 
   test('der Spaltenfuss trägt den Nenner: offen von eingeordnet', () => {
-    const groups = groupHeatmap(
-      [
-        athlete('a', { results: [lowCooper()] }, RUNNER),
-        athlete('b', { results: [highCooper()] }, RUNNER),
-        athlete('c', {}, RUNNER), // nichts gemessen
-      ],
-      asOf,
-    )
+    const runners = [
+      athlete('a', { results: [lowCooper()] }, RUNNER),
+      athlete('b', { results: [highCooper()] }, RUNNER),
+      athlete('c', {}, RUNNER), // nichts gemessen
+    ]
+    // Ohne Referenz ist niemand eingeordnet — und auch niemand «offen».
+    expect(groupHeatmap(runners, asOf)[0].columns.every((c) => c.covered === 0 && c.openCount === 0)).toBe(true)
+    const groups = withReference(VO2_POPULATION, () => groupHeatmap(runners, asOf))
     const covered = groups[0].columns.filter((c) => c.covered > 0)
     expect(covered.length, 'der Cooper-Test zahlt auf die Ausdauer ein, die Achse des 5-km-Laufs').toBeGreaterThan(0)
     for (const column of covered) expect(column.covered).toBe(2)
@@ -104,7 +104,7 @@ test.describe('Gruppen-Heatmap', () => {
 
   test('ein Muster braucht Mindestzahl UND Anteil', () => {
     const many = Array.from({ length: PATTERN_MIN_ATHLETES }, (_, i) => athlete(`low-${i}`, { results: [lowCooper()] }, RUNNER))
-    const groups = groupHeatmap(many, asOf)
+    const groups = withReference(VO2_POPULATION, () => groupHeatmap(many, asOf))
     const open = groups[0].columns.filter((c) => c.openCount > 0)
     expect(open.length, '1500 m im Cooper liegen unter der Referenzmitte').toBeGreaterThan(0)
     // Vier von vier offen: ein Muster. Drei von drei: unter der Mindestzahl.
@@ -113,7 +113,7 @@ test.describe('Gruppen-Heatmap', () => {
       expect(column.pattern).toBe(true)
     }
     expect(groups[0].patterns.length).toBeGreaterThan(0)
-    const few = groupHeatmap(many.slice(0, PATTERN_MIN_ATHLETES - 1), asOf)
+    const few = withReference(VO2_POPULATION, () => groupHeatmap(many.slice(0, PATTERN_MIN_ATHLETES - 1), asOf))
     expect(few[0].patterns, 'unter der Mindestzahl gibt es kein Muster').toHaveLength(0)
   })
 

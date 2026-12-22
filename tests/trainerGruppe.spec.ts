@@ -28,51 +28,73 @@ async function catchPrint(page: Page) {
 }
 const prints = (page: Page) => page.evaluate(() => (window as unknown as { __prints: number }).__prints)
 
+/**
+ * Der Kader als 18-jährige Ringer. Ihre Griffkraft liegt an den Stützstellen
+ * von Dodds et al. — der einen geprüften Referenz mit Perzentil, die eine
+ * Gruppenachse trägt. Alex über der Mitte, die vier anderen darunter.
+ */
+function juniorenRinger() {
+  const store = trainerDemo()
+  const geburt = new Date()
+  geburt.setUTCFullYear(geburt.getUTCFullYear() - 19)
+  geburt.setUTCDate(geburt.getUTCDate() + 60)
+  for (const a of store.athletes) {
+    a.profile = { ...a.profile, disciplineId: 'wrestling', birthDate: geburt.toISOString().slice(0, 10), sex: 'male' }
+    const gripKg = a.name === 'Alex Roth' ? 48 : 33
+    a.results = a.results.map((r) => (r.testSlug === 'grip_strength' ? { ...r, values: { gripKg }, metrics: { ...r.metrics, gripKg }, score: gripKg } : r))
+  }
+  return store
+}
+
 test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
   test('vier von fünf unter der Anforderung werden als Muster der Gruppe benannt, mit Nenner', async ({ page }) => {
-    await openTrainerDemo(page)
+    await openStore(page, juniorenRinger())
     await page.goto('/trainer/heatmap', { waitUntil: 'domcontentloaded' })
 
     const group = page.getByTestId('heatmap-group')
     await expect(group).toHaveCount(1)
     await expect(group).toContainText('5 Athleten')
-    // Muster: vier Kaderathleten bei 60 % der Demowerte, Alex darüber.
     await expect(page.getByTestId('heatmap-pattern')).toHaveCount(1)
-    await expect(page.getByTestId('heatmap-pattern')).toContainText('4 von 5 liegen auf «Kraftausdauer» unter der Anforderung')
+    await expect(page.getByTestId('heatmap-pattern')).toContainText('4 von 5 liegen auf «Maxkraft» unter der Anforderung')
 
     // Jede Zeile trägt die Zahl, die offene zusätzlich die Marke — Farbe trägt nie allein.
     const row = (name: string) => group.getByRole('row').filter({ has: page.getByRole('rowheader', { name }) })
-    // Zwei eingeordnete, nicht offene Achsen: Kraftausdauer und Relativkraft —
-    // letztere aus der BJJ-Gruppe (weitere Sportart), wie auf der Ergebnisseite.
-    await expect(row('Alex Roth').locator('[data-open="false"]')).toHaveCount(2)
+    await expect(row('Alex Roth').locator('[data-open="false"]')).toHaveCount(1)
     for (const k of KADER) {
       const cell = row(k.name).locator('[data-open="true"]')
       await expect(cell).toHaveCount(1)
       await expect(cell.getByLabel('offen')).toBeVisible()
     }
-    // Kampfausdauer ist bei niemandem gemessen: Strich, keine Null.
-    await expect(row('Ole Brandt').getByRole('cell').last()).toHaveText('—')
-    // Messwerte ohne Referenz heissen so und sind nicht leer.
-    await expect(row('Jonas Weber').getByText('ohne Referenz').first()).toBeVisible()
 
     // Fuss: offen von eingeordnet — der Nenner steht daneben.
-    const foot = page.getByTestId('heatmap-foot')
-    await expect(foot.first()).toHaveText('4 / 5')
-    await expect(foot.last()).toHaveText('—')
+    await expect(page.getByTestId('heatmap-foot').filter({ hasText: '4 / 5' })).toHaveCount(1)
 
     // Zahlen im Format der Sprache, auch im Methodensatz.
     await expect(page.getByText(/Anforderung der Disziplin ab 0,7 und Perzentil unter 50/)).toBeVisible()
     await expect(page.getByText(/ab 0\.7/)).toHaveCount(0)
   })
 
+  test('ohne geprüfte Referenz steht «ohne Referenz» da, kein Muster und keine Null', async ({ page }) => {
+    await openTrainerDemo(page)
+    await page.goto('/trainer/heatmap', { waitUntil: 'domcontentloaded' })
+    const group = page.getByTestId('heatmap-group')
+    const row = (name: string) => group.getByRole('row').filter({ has: page.getByRole('rowheader', { name }) })
+    await expect(row('Jonas Weber').getByText('ohne Referenz').first()).toBeVisible()
+    // Kampfausdauer ist bei niemandem gemessen: Strich, keine Null.
+    await expect(row('Ole Brandt').getByRole('cell').last()).toHaveText('—')
+    await expect(group.locator('[data-open="true"]')).toHaveCount(0)
+    await expect(page.getByTestId('heatmap-foot').first()).toHaveText('—')
+    await expect(page.getByTestId('heatmap-pattern')).toHaveCount(0)
+  })
+
   test('ein archivierter Athlet fällt aus Zeilen und Nenner heraus', async ({ page }) => {
-    const store = trainerDemo()
+    const store = juniorenRinger()
     store.athletes.find((a) => a.id === 'kader-ole')!.archived = true
     await openStore(page, store)
     await page.goto('/trainer/heatmap', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('heatmap-group')).toContainText('4 Athleten')
     await expect(page.getByRole('rowheader', { name: 'Ole Brandt' })).toHaveCount(0)
-    await expect(page.getByTestId('heatmap-foot').first()).toHaveText('3 / 4')
+    await expect(page.getByTestId('heatmap-foot').filter({ hasText: '3 / 4' })).toHaveCount(1)
     // Drei offene reichen nicht für ein Muster (Mindestzahl vier).
     await expect(page.getByTestId('heatmap-pattern')).toHaveCount(0)
     await expect(page.getByText(/Kein Muster/)).toBeVisible()

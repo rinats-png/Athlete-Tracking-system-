@@ -3,7 +3,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { hasStoredSession } from '@/lib/supabase/session'
 import { onSyncPreferenceChange, syncEnabled } from '@/lib/supabase/syncPreference'
-import { readSyncState } from '@/lib/supabase/syncState'
+import { onSyncStateChange, readSyncState } from '@/lib/supabase/syncState'
 
 /**
  * Der automatische Abgleich.
@@ -28,6 +28,9 @@ export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount'
 const START_DELAY_MS = 2_000
 const AFTER_CHANGE_MS = 12_000
 const REVISIT_MS = 5 * 60_000
+/** Nach einem gescheiterten Lauf: erneut nach 15 s, dann doppelt so lange, höchstens 15 min. */
+const RETRY_MS = 15_000
+const RETRY_MAX_MS = 15 * 60_000
 
 export function useAutoSync(): SyncAttention {
   const { mode, store, currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes } = useAppData()
@@ -45,6 +48,16 @@ export function useAutoSync(): SyncAttention {
   const timer = useRef<number | null>(null)
   const lastRun = useRef(0)
   const first = useRef(true)
+  const failures = useRef(0)
+
+  // Ein Konflikt entsteht oder löst sich auch im Profil (SyncPanel) und in anderen Läufen.
+  useEffect(
+    () =>
+      onSyncStateChange(() =>
+        setAttention((now) => (now == null || now === 'conflict' ? (readSyncState().conflicts.length > 0 ? 'conflict' : null) : now)),
+      ),
+    [],
+  )
 
   useEffect(() => onSyncPreferenceChange(() => setEnabled(syncEnabled())), [])
 
@@ -56,6 +69,7 @@ export function useAutoSync(): SyncAttention {
       return
     }
     running.current = true
+    let failed = false
     try {
       const { syncOnce } = await import('@/lib/supabase/sync')
       const l = latest.current
@@ -64,12 +78,20 @@ export function useAutoSync(): SyncAttention {
       lastRun.current = Date.now()
       if (report.reason === 'not_signed_in') setAttention('signedOut')
       else if (report.reason === 'other_account') setAttention('otherAccount')
-      else if (report.ok) setAttention(report.conflicts.length > 0 ? 'conflict' : null)
-      // offline / unknown: still weiterarbeiten, beim nächsten Anlass erneut.
+      // `ok` ist bei einem Konflikt falsch — der Lauf ist trotzdem durch, und
+      // genau dann muss der Hinweis erscheinen.
+      else if (report.reason == null) setAttention(report.conflicts.length > 0 ? 'conflict' : null)
+      // offline / unknown: still weiterarbeiten, von selbst noch einmal.
+      else failed = report.reason === 'offline' || report.reason === 'unknown'
     } catch {
       /* Ein Fehler im Abgleich darf die App nicht stören. */
+      failed = true
     } finally {
       running.current = false
+      failures.current = failed ? failures.current + 1 : 0
+      if (failed && !again.current && timer.current == null) {
+        schedule(Math.min(RETRY_MS * 2 ** (failures.current - 1), RETRY_MAX_MS))
+      }
       if (again.current) {
         again.current = false
         schedule(AFTER_CHANGE_MS)

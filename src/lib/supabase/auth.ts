@@ -1,4 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { meansSignedOut } from './authError'
+import { storedUser } from './session'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
 import { trackEvent } from '@/lib/analytics'
 import { clearBillingState } from '@/lib/billing'
@@ -184,13 +186,17 @@ export async function signOut(): Promise<void> {
   await supabase?.auth.signOut()
 }
 
-/** Die laufende Sitzung, oder `null`. Wirft nie. */
+/**
+ * Die laufende Sitzung, oder `null`. Wirft nie. Ist der Dienst nicht zu
+ * erreichen, gilt die gespeicherte Sitzung: kein Netz heisst nicht abgemeldet.
+ */
 export async function currentUser(): Promise<AuthUser | null> {
   try {
     const supabase = await getSupabase()
     if (!supabase) return null
-    const { data } = await supabase.auth.getUser()
-    return asUser(data.user)
+    const { data, error } = await supabase.auth.getUser()
+    if (data.user || meansSignedOut(error)) return asUser(data.user)
+    return storedUser()
   } catch {
     return null
   }

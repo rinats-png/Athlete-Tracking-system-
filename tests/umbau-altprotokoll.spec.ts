@@ -62,7 +62,10 @@ test('Verlauf, Vergleich und Bestleistung mischen alt und neu nicht', () => {
 test('keine Referenz für Messungen nach der früheren Anleitung', () => {
   expect(selectForResult(old1, JUDO)).toMatchObject({ primary: null, percentile: null, gap: 'old_protocol' })
   expect(selectForResult(new1, JUDO).gap).not.toBe('old_protocol')
-  expect(selectForResult(new1, JUDO).all.length).toBeGreaterThan(0)
+  // Eine neue SJFT-Messung vergleicht wieder; für den Anzuggriff gibt es derzeit keine geprüfte Referenz.
+  const sjft = (version: string | null) => ({ ...make('s', 'special_judo_fitness_test', '2027-01-10', 12, version), metrics: { sjft_index: 12 } })
+  expect(selectForResult(sjft('1.1'), JUDO).all.length).toBeGreaterThan(0)
+  expect(selectForResult(sjft(null), JUDO)).toMatchObject({ primary: null, gap: 'old_protocol' })
 })
 
 test('Oberfläche: Hinweis am alten Ergebnis, neue Eingabe trägt die Version', async ({ page }) => {

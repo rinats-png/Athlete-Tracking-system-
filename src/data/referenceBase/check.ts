@@ -1,4 +1,4 @@
-import { referenzbasisSchema, STUFENSKALEN, type ReferenzEintrag, type Referenzbasis } from './schema.ts'
+import { referenzbasisSchema, STUFENSKALEN, zurueckgezogenSchema, type ReferenzEintrag, type Referenzbasis } from './schema.ts'
 
 /**
  * Prüfung der Referenzbasis. Läuft im Build (`scripts/checkReferenceBase.mjs`)
@@ -181,5 +181,37 @@ export function pruefeReferenzbasis(roh: unknown): string[] {
       if (treffer) fehler.push(`${treffer.id}: Zahlen aus gesperrter Fundstelle ${f.id}`)
     }
   }
+  return fehler
+}
+
+/**
+ * Prüft die zurückgezogenen Vergleichswerte: Form ohne Zahlen, eindeutige
+ * Kennungen, keine Überschneidung mit den Einträgen, die vergleichen dürfen.
+ */
+export function pruefeZurueckgezogen(roh: readonly unknown[], basis: Pick<Referenzbasis, 'eintraege'>): string[] {
+  const fehler: string[] = []
+  const aktiveIds = new Set(basis.eintraege.map((e) => e.id))
+  const ids = new Set<string>()
+  const regeln = new Map<string, string>()
+  roh.forEach((eintrag, i) => {
+    const geprueft = zurueckgezogenSchema.safeParse(eintrag)
+    if (!geprueft.success) {
+      const ort = (eintrag as { id?: string } | null)?.id ?? `Zurückgezogen ${i}`
+      for (const issue of geprueft.error.issues) {
+        fehler.push(`${ort}: ${[issue.path.join('.'), issue.message].filter(Boolean).join(': ')}`)
+      }
+      return
+    }
+    const w = geprueft.data
+    if (ids.has(w.id)) fehler.push(`${w.id}: doppelte ID`)
+    ids.add(w.id)
+    if (w.ageMin > w.ageMax) fehler.push(`${w.id}: Alter von ${w.ageMin} bis ${w.ageMax} ist verdreht`)
+    for (const regel of w.ruleIds) {
+      const andere = regeln.get(regel)
+      if (andere) fehler.push(`${w.id}: Regelkennung gehört schon zu ${andere}`)
+      regeln.set(regel, w.id)
+      if (aktiveIds.has(regel)) fehler.push(`${w.id}: ${regel} ist zurückgezogen und zugleich aktiv`)
+    }
+  })
   return fehler
 }

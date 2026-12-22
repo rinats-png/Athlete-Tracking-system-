@@ -2,17 +2,43 @@ import signetSvg from '@/assets/brand/signet.svg?raw'
 import wortmarkeSvg from '@/assets/brand/wortmarke.svg?raw'
 import { cn } from '@/lib/utils'
 
-/** Zerlegt ein Markenoriginal in Ausschnitt und Zeichnung; die Geometrie bleibt unberührt. */
+/**
+ * Zerlegt ein Markenoriginal in Ausschnitt und Zeichnung; die Geometrie bleibt
+ * unberührt. Die Formen werden als React-Elemente gezeichnet, nie als HTML
+ * eingesetzt (Regel «kein ungeprüftes HTML»).
+ */
 function teile(svg: string) {
-  const [, viewBox, inhalt] = /viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>/.exec(svg)!
+  const attr = (tag: string, name: string) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1]
+  const viewBox = attr(/<svg[^>]*>/.exec(svg)![0], 'viewBox')!
+  const gruppe = /<g[^>]*>/.exec(svg)![0]
   const [, , breite, hoehe] = viewBox.split(' ').map(Number)
-  return { viewBox, inhalt, verhaeltnis: breite / hoehe }
+  return {
+    viewBox,
+    verhaeltnis: breite / hoehe,
+    gruppe: { transform: attr(gruppe, 'transform'), fill: attr(gruppe, 'fill'), color: attr(gruppe, 'color') },
+    kreise: [...svg.matchAll(/<circle[^>]*>/g)].map(([t]) => ({ cx: attr(t, 'cx'), cy: attr(t, 'cy'), r: attr(t, 'r'), fill: attr(t, 'fill') })),
+    pfade: [...svg.matchAll(/<path[^>]*>/g)].map(([t]) => ({ d: attr(t, 'd'), fill: attr(t, 'fill'), fillRule: attr(t, 'fill-rule') as 'evenodd' | 'nonzero' | undefined })),
+  }
 }
 
 const SIGNET = teile(signetSvg)
 const WORTMARKE = teile(wortmarkeSvg)
+
 /** Der Schriftzug folgt dem Erscheinungsbild (`--k-logo`), das Signet bleibt im Markengrün. */
-const SCHRIFTZUG = WORTMARKE.inhalt.replaceAll('#2A2E35', 'var(--k-logo, #2A2E35)')
+const logoFarbe = (farbe?: string) => (farbe === '#2A2E35' ? 'var(--k-logo, #2A2E35)' : farbe)
+
+function Zeichnung({ marke, farbe = (f) => f }: { marke: ReturnType<typeof teile>; farbe?: (f?: string) => string | undefined }) {
+  return (
+    <g transform={marke.gruppe.transform} fill={farbe(marke.gruppe.fill)} color={farbe(marke.gruppe.color)}>
+      {marke.kreise.map((k, i) => (
+        <circle key={i} {...k} fill={farbe(k.fill)} />
+      ))}
+      {marke.pfade.map((p, i) => (
+        <path key={i} {...p} fill={farbe(p.fill)} />
+      ))}
+    </g>
+  )
+}
 
 /**
  * Marke 17B für den Kopf der App und die Flächen davor (Anmeldung, Sequenz,
@@ -27,10 +53,14 @@ export function BrandMark({ size = 30, className, label = true, eng = false }: {
   const hoehe = Math.round(size * 0.87)
   return (
     <span className={cn('inline-flex shrink-0 items-center gap-[7px]', className)} data-marke="17b">
-      <svg width={hoehe * SIGNET.verhaeltnis} height={hoehe} viewBox={SIGNET.viewBox} aria-hidden focusable="false" className="shrink-0" dangerouslySetInnerHTML={{ __html: SIGNET.inhalt }} />
+      <svg width={hoehe * SIGNET.verhaeltnis} height={hoehe} viewBox={SIGNET.viewBox} aria-hidden focusable="false" className="shrink-0">
+        <Zeichnung marke={SIGNET} />
+      </svg>
       {label && (
         <>
-          <svg width={hoehe * WORTMARKE.verhaeltnis} height={hoehe} viewBox={WORTMARKE.viewBox} aria-hidden focusable="false" className={cn('shrink-0', eng && 'max-[359px]:hidden')} dangerouslySetInnerHTML={{ __html: SCHRIFTZUG }} />
+          <svg width={hoehe * WORTMARKE.verhaeltnis} height={hoehe} viewBox={WORTMARKE.viewBox} aria-hidden focusable="false" className={cn('shrink-0', eng && 'max-[359px]:hidden')}>
+            <Zeichnung marke={WORTMARKE} farbe={logoFarbe} />
+          </svg>
           <span className="sr-only">KYDON</span>
         </>
       )}

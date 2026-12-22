@@ -15,8 +15,8 @@ import {
  * genau eine Frage: dürfen gesundheitsnahe Angaben in DIESEM Lauf mit? Ja nur,
  * wenn der Server eine gültige Einwilligung für die aktuelle Fassung kennt.
  * Kann er nicht gefragt werden (Tabelle fehlt, Fehler), lautet die Antwort
- * nein — auf der sicheren Seite bleibt etwas auf dem Gerät, nichts geht zu
- * viel hinaus.
+ * `null`: es geht nichts Gesundheitsnahes hinaus, und der Abgleich löscht auch
+ * nichts, was mit Einwilligung schon oben liegt.
  */
 
 interface ConsentRow {
@@ -60,7 +60,7 @@ async function pushPending(supabase: SupabaseClient, userId: string, email: stri
   }
 }
 
-export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: string, email: string | null): Promise<boolean> {
+export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: string, email: string | null): Promise<boolean | null> {
   try {
     await pushPending(supabase, userId, email)
     const local = readSensitiveConsent()
@@ -72,7 +72,7 @@ export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: 
       .select('version, kind, withdrawn_at')
       .eq('user_id', userId)
       .maybeSingle()
-    if (error) return false
+    if (error) return null
     const row = data as ConsentRow | null
     const valid = row != null && row.version === SENSITIVE_CONSENT_VERSION && row.withdrawn_at == null
     const kind: SensitiveConsentKind = row?.kind === 'coach' ? 'coach' : 'self'
@@ -87,7 +87,7 @@ export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: 
     }
     return valid
   } catch {
-    return false
+    return null
   }
 }
 
