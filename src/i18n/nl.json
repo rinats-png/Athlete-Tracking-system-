@@ -515,7 +515,8 @@
     "deviceRequired": "Bij deze test hangt het resultaat af van het apparaat. Leg vast wat is gebruikt — anders is de waarde later niet vergelijkbaar.",
     "notANumber": "Geen eenduidig getal – bijv. {{example}}",
     "date": "Vul een geldige datum in",
-    "choice": "Kies een van de mogelijkheden"
+    "choice": "Kies een van de mogelijkheden",
+    "flightPerJump": "Meer dan 1 s vluchttijd per sprong kan niet. Controleer het aantal sprongen en de vluchttijd."
   },
   "attempts": {
     "title": "Pogingen",
@@ -540,7 +541,8 @@
       "line_missed": "Ongeldig: lijn gemist",
       "equipment": "Ongeldig: materiaal",
       "other": "Ongeldig: andere reden"
-    }
+    },
+    "hintSides": "Elke rij is één poging per kant (poging 1, 2, 3). Per kant telt de beste of het gemiddelde; alle pogingen blijven bewaard. Is maar één kant ongeldig, laat dat veld dan leeg."
   },
   "quality": {
     "status": {

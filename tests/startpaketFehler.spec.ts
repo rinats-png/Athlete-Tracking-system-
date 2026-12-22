@@ -16,3 +16,13 @@ for (const [was, muster] of [['der Anmelde-Baustein', '**/assets/AuthScreen-*.js
     await expect(page.getByText(/auth\.(email|signIn|password)/)).toHaveCount(0)
   })
 }
+
+test('die getippte E-Mail übersteht ein Neuladen', async ({ page }) => {
+  await page.route('**fonts.g**', (route) => route.abort())
+  await page.context().route('**/*.supabase.co/**', (route) => route.abort())
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 10_000 })
+  await page.locator('input[type="email"]').fill('probe@beispiel.test')
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(page.locator('input[type="email"]')).toHaveValue('probe@beispiel.test', { timeout: 15_000 })
+})

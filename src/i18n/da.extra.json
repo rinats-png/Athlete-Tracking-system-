@@ -167,7 +167,7 @@
       "noData": "Der findes ingen måling for denne akse i gruppen.",
       "print": "Udskriv rapport",
       "generated": "Oprettet den {{date}}",
-      "medianHint": "Median frem for gennemsnit: en enkelt outlier flytter gennemsnittet mere, end en træningsblok flytter gruppen."
+      "medianHint": "Median frem for gennemsnit: en enkelt outlier flytter gennemsnittet."
     }
   },
   "testDay": {
@@ -528,7 +528,10 @@
     "soloTitle": "Gruppetesten hører til trænertilstand",
     "soloBody": "I trænertilstand administrerer du flere atleter og kan teste dem ved én station efter tur.",
     "toKiosk": "Registrér i kioskfunktion",
-    "otherMethod": "Anden eller manglende målemetode, ikke medregnet"
+    "otherMethod": "Anden eller manglende målemetode, ikke medregnet",
+    "otherRounds": "Andet eller manglende antal runder eller andre betingelser, ikke medregnet",
+    "forRounds_one": "for {{count}} runde",
+    "forRounds_other": "for {{count}} runder"
   },
   "coachDash": {
     "title": "Trænerområde",
@@ -4801,7 +4804,9 @@
       "motionEntries": "Bevægelsesanalyser",
       "calibrations": "Kamerakalibreringer",
       "referenceReps": "Egne referencegentagelser"
-    }
+    },
+    "trimmed_one": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}.",
+    "trimmed_other": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}."
   },
   "sync": {
     "title": "Synkronisering med kontoen",
@@ -5567,7 +5572,7 @@
     "boundsNote": "Står feltet tomt, gælder loftet uden regel (±{{pct}} % omkring den oprindelige værdi). Grænserne gemmes sammen med planen.",
     "min": "min.",
     "max": "maks.",
-    "none": "Ingen ændring mulig: {{n}} positioner er ved deres grænse, {{open}} har intet interval i deres regel.",
+    "none": "Ingen ændring mulig. Ved grænsen: {{n}} (uden egen indstilling opad højst 30 % over den oprindelige plan; under »Egne grænser pr. position« kan du tillade mere). Uden interval i reglen: {{open}}.",
     "preview": "{{n}} ændringer; {{limit}} positioner bliver, fordi de er ved deres grænse.",
     "bound": {
       "rule": "interval for reglen »{{rule}}« {{min}}–{{max}}, ikke kontrolleret",
@@ -6842,7 +6847,8 @@
       "same_as_previous": "Med to målinger er det det samme som den seneste måling.",
       "too_few": "Det kræver tre målinger på forskellige dage.",
       "no_sport": "Din sport mangler i profilen.",
-      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test."
+      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test.",
+      "needs_five": "Fra femte måling: sammenligning med gennemsnittet af de fire forrige."
     },
     "otherNote": "Det viser, hvor du står i forhold til gruppen. Det siger intet om din egen udvikling."
   },
@@ -7004,7 +7010,7 @@
   "insights": {
     "findings": "Bemærkelsesværdige akser",
     "findingsHint": "Akser tydeligt over eller under dine øvrige.",
-    "noFindings": "Ingen akse ligger tydeligt over eller under de andre. Dette udsagn kræver mindst tre belagte akser — med to er den ene altid den svageste.",
+    "noFindings": "Ingen akse ligger tydeligt over eller under de andre. Dette udsagn kræver mindst tre akser med målinger — med to er den ene altid den svageste.",
     "findingsMethod": "Hver akse sammenlignes med gennemsnittet af de øvrige, ikke med det samlede gennemsnit: ellers trækker en svag akse sin egen reference ned. KYDON-regel, ikke videnskabeligt efterprøvet: En akse nævnes fra et gab på 10 point til de øvrige. Umålte akser vises ikke — en manglende måling er ikke en svag præstation.",
     "limiterGap": "ligger {{gap}} point under dine øvrige akser",
     "strengthGap": "ligger {{gap}} point over dine øvrige akser",

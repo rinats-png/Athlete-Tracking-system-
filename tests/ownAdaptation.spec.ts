@@ -22,9 +22,9 @@ const mkBlock = (sessions: Record<string, unknown>[], startDay = '2026-10-05'): 
     createdAt: NOW, updatedAt: NOW,
   }) as unknown as StoredTrainingBlock
 
-const own = () =>
+const own = (sets = 3) =>
   mkBlock([
-    session({ id: 's1', title: 'Kraft A', blocks: [{ type: 'exercise', exerciseKey: null, name: 'Kniebeuge', sets: 3, reps: 8, load: '80 kg' }] }),
+    session({ id: 's1', title: 'Kraft A', blocks: [{ type: 'exercise', exerciseKey: null, name: 'Kniebeuge', sets, reps: 8, load: '80 kg' }] }),
     session({ id: 's2', day: 3, title: 'Lauf', plannedDurationMin: 40 }),
     session({ id: 's3', day: 5, title: 'Alt', weekTo: 1, blocks: [{ type: 'exercise', exerciseKey: null, name: 'Bank', sets: 3, reps: 8, load: '' }] }),
   ])
@@ -48,13 +48,20 @@ test.describe('Anpassung eigener Pläne', () => {
       { sessionId: 's2', part: SESSION_PART, field: 'durationMin', from: '40', to: '44', ruleId: null },
     ])
     expect(p10.bounds.every((x) => x.source === 'cap')).toBe(true)
-    const p20 = proposeOwnAdjustment(b, 20, { today, bounds: {}, rules })
-    expect(p20.changes.find((c) => c.sessionId === 's1')).toMatchObject({ field: 'sets', from: '3', to: '4' })
-    const m20 = proposeOwnAdjustment(b, -20, { today, bounds: {}, rules })
-    expect(m20.changes.find((c) => c.sessionId === 's1')).toMatchObject({ field: 'sets', from: '3', to: '2' })
-    // −30 hieße 3 → 1 Satz: unter der Kappung (2–4), die Position bleibt.
-    const m30 = proposeOwnAdjustment(b, -30, { today, bounds: {}, rules })
-    expect(m30.changes.find((c) => c.sessionId === 's1')).toBeUndefined()
+    const vier = own(4)
+    const p20 = proposeOwnAdjustment(vier, 20, { today, bounds: {}, rules })
+    expect(p20.changes.find((c) => c.sessionId === 's1')).toMatchObject({ field: 'sets', from: '4', to: '5' })
+    const m20 = proposeOwnAdjustment(vier, -20, { today, bounds: {}, rules })
+    expect(m20.changes.find((c) => c.sessionId === 's1')).toMatchObject({ field: 'sets', from: '4', to: '3' })
+    // Bei 3 Sätzen wäre ein Satz mehr +33 %: die Position bleibt und wird als «an der Grenze» gezählt.
+    const drei = proposeOwnAdjustment(b, 20, { today, bounds: {}, rules })
+    expect(drei.changes.find((c) => c.sessionId === 's1')).toBeUndefined()
+    expect(drei.atLimit).toBeGreaterThan(0)
+    // Weniger bleibt möglich: nach gemeldetem Schmerz muss leichter gehen.
+    expect(proposeOwnAdjustment(b, -20, { today, bounds: {}, rules }).changes.find((c) => c.sessionId === 's1')).toMatchObject({ from: '3', to: '2' })
+    // −30 hieße 4 → 2 Sätze: unter der Kappung (3–5), also bis zur nächsten erlaubten Zahl.
+    const m30 = proposeOwnAdjustment(vier, -30, { today, bounds: {}, rules })
+    expect(m30.changes.find((c) => c.sessionId === 's1')).toMatchObject({ field: 'sets', from: '4', to: '3' })
     expect(m30.changes.find((c) => c.sessionId === 's2')).toMatchObject({ from: '40', to: '28' })
     // Woche 1 ist vorbei: s3 bleibt.
     expect(p10.changes.some((c) => c.sessionId === 's3')).toBe(false)
@@ -62,16 +69,16 @@ test.describe('Anpassung eigener Pläne', () => {
 
   test('Kappung ohne Regel: höchstens ±30 % um den ursprünglichen Wert, auch über mehrere Versionen', () => {
     expect(OWN_CAP_PCT).toBe(30)
-    expect(capRange(3, 'sets')).toEqual([2, 4])
+    expect(capRange(4, 'sets')).toEqual([3, 5])
     expect(capRange(40, 'durationMin')).toEqual([28, 52])
-    let b = own()
+    let b = own(4)
     const today = '2026-10-14'
     for (let i = 0; i < 6; i++) {
       const p = proposeOwnAdjustment(b, 20, { today, bounds: {}, rules })
       b = applyAdjustment(b, p, { id: `a${i}`, now: NOW, source: 'manual' })
     }
     const ex = b.sessions[0].blocks[0]
-    expect(ex.type === 'exercise' && ex.sets).toBe(4) // 3 → 4, dann Grenze
+    expect(ex.type === 'exercise' && ex.sets).toBe(5) // 4 → 5, dann Grenze
     expect(b.sessions[1].plannedDurationMin).toBeLessThanOrEqual(52)
   })
 
@@ -152,4 +159,36 @@ test.describe('Anpassung eigener Pläne', () => {
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over).toBeLessThanOrEqual(0)
   })
+})
+
+test('M-C13: bei kleinen Werten lieber nicht ändern als mehr als 30 %', () => {
+  expect(capRange(2, 'reps')).toEqual([1, 2])
+  expect(capRange(3, 'sets')).toEqual([2, 3])
+  expect(capRange(10, 'reps')).toEqual([7, 13])
+  expect(capRange(45, 'durationMin')).toEqual([32, 58])
+})
+
+test('Kappung: ein grosser Schritt geht bis zur Grenze – 2 bis 12, nie über der Zusage, nie weniger als beim kleineren Wunsch', () => {
+  const today = '2026-10-14'
+  const change = (part: Record<string, unknown>, pct: number) => {
+    const b = mkBlock([session({ id: 'x', blocks: [part] })])
+    const c = proposeOwnAdjustment(b, pct as never, { today, bounds: {}, rules }).changes[0]
+    return c ? { field: c.field, delta: Number(c.to) - Number(c.from) } : null
+  }
+  for (let n = 2; n <= 12; n++) {
+    for (const sign of [1, -1]) {
+      // Nach oben höchstens 30 %, nach unten mindestens ein Schritt.
+      const allowed = sign > 0 ? Math.floor((n * 30) / 100) : Math.max(1, Math.floor((n * 30) / 100))
+      const sets = [20, 30].map((p) => change({ type: 'exercise', exerciseKey: null, name: 'K', sets: n, reps: 8, load: '' }, sign * p))
+      const reps = [10, 20, 30].map((p) => change({ type: 'interval', modality: 'run', repetitions: n, workSeconds: 60, recoverySeconds: 60, intensity: null }, sign * p))
+      for (const series of [sets, reps]) {
+        const sizes = series.map((c) => Math.abs(c?.delta ?? 0))
+        for (const c of series) if (c) expect(Math.sign(c.delta), `${n}`).toBe(sign)
+        expect(Math.max(...sizes), `${n}/${sign}`).toBeLessThanOrEqual(allowed)
+        expect(sizes, `${n}/${sign}`).toEqual([...sizes].sort((a, b) => a - b))
+      }
+      expect(Math.abs(sets[1]?.delta ?? 0), `${n}/${sign}`).toBe(Math.min(2, allowed))
+    }
+  }
+  expect(change({ type: 'exercise', exerciseKey: null, name: 'K', sets: 6, reps: 8, load: '' }, 30)).toEqual({ field: 'sets', delta: 1 })
 })

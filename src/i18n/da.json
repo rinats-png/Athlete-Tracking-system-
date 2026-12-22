@@ -515,7 +515,8 @@
     "deviceRequired": "I denne test afhænger resultatet af apparatet. Notér, hvad der blev brugt — ellers er værdien ikke sammenlignelig senere.",
     "notANumber": "Intet entydigt tal – f.eks. {{example}}",
     "date": "Angiv en gyldig dato",
-    "choice": "Vælg en af mulighederne"
+    "choice": "Vælg en af mulighederne",
+    "flightPerJump": "Mere end 1 s svævetid pr. spring er ikke muligt. Tjek antal spring og svævetid."
   },
   "attempts": {
     "title": "Forsøg",
@@ -540,7 +541,8 @@
       "line_missed": "Ugyldigt: linje ikke nået",
       "equipment": "Ugyldigt: udstyr",
       "other": "Ugyldigt: anden årsag"
-    }
+    },
+    "hintSides": "Hver række er ét forsøg pr. side (forsøg 1, 2, 3). For hver side tæller det bedste eller gennemsnittet, og alle forsøg gemmes. Er kun den ene side ugyldig, så lad dens felt stå tomt."
   },
   "quality": {
     "status": {

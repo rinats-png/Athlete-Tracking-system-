@@ -363,9 +363,9 @@
     "en": "relative_strength",
     "de": "relative_strength"
   },
-  "Strength relative to body weight — the decisive quantity in weight classes.": {
-    "en": "Strength relative to body weight — the decisive quantity in weight classes.",
-    "de": "Kraft im Verhältnis zum eigenen Körpergewicht — in Gewichtsklassen die entscheidende Grösse."
+  "Strength relative to body weight.": {
+    "en": "Strength relative to body weight.",
+    "de": "Kraft im Verhältnis zum eigenen Körpergewicht."
   },
   "strength_endurance": {
     "en": "strength_endurance",
@@ -435,9 +435,9 @@
     "en": "Bike threshold",
     "de": "Schwellenleistung Rad"
   },
-  "Sustainable power per body weight — the quantity that decides on a climb.": {
-    "en": "Sustainable power per body weight — the quantity that decides on a climb.",
-    "de": "Dauerleistung je Körpergewicht — die Grösse, die am Berg entscheidet."
+  "Sustainable power per body weight.": {
+    "en": "Sustainable power per body weight.",
+    "de": "Dauerleistung je Körpergewicht."
   },
   "Swim technique": {
     "en": "Swim technique",
@@ -451,17 +451,17 @@
     "en": "Load carriage",
     "de": "Tragleistung"
   },
-  "Additional load per body weight. On duty the most common form of loading.": {
-    "en": "Additional load per body weight. On duty the most common form of loading.",
-    "de": "Zusatzlast je Körpergewicht. Im Einsatz die häufigste Form der Belastung."
+  "Additional load per body weight.": {
+    "en": "Additional load per body weight.",
+    "de": "Zusatzlast je Körpergewicht."
   },
   "Climbing": {
     "en": "Climbing",
     "de": "Steigleistung"
   },
-  "Vertical metres per hour. On a climb it decides the time.": {
-    "en": "Vertical metres per hour. On a climb it decides the time.",
-    "de": "Höhenmeter je Stunde. Am Berg entscheidet sie über die Zeit."
+  "Vertical metres per hour.": {
+    "en": "Vertical metres per hour.",
+    "de": "Höhenmeter je Stunde."
   },
   "Excellent": {
     "en": "Excellent",
@@ -1563,9 +1563,9 @@
     "en": "SJFT",
     "de": "SJFT"
   },
-  "The most established sport-specific test in combat sports. It mirrors the competition structure directly: repeated maximal throws with incomplete recovery.": {
-    "en": "The most established sport-specific test in combat sports. It mirrors the competition structure directly: repeated maximal throws with incomplete recovery.",
-    "de": "Der etablierteste sportartspezifische Test im Kampfsport. Bildet die Wettkampfstruktur unmittelbar ab: wiederholte maximale Würfe mit unvollständiger Erholung."
+  "A sport-specific test in combat sports. It mirrors the competition structure directly: repeated maximal throws with incomplete recovery.": {
+    "en": "A sport-specific test in combat sports. It mirrors the competition structure directly: repeated maximal throws with incomplete recovery.",
+    "de": "Sportartspezifischer Test im Kampfsport. Bildet die Wettkampfstruktur unmittelbar ab: wiederholte maximale Würfe mit unvollständiger Erholung."
   },
   "Three sets of ippon-seoi-nage on two partners: 15 s, 30 s, 30 s with 10 s rest between. Record heart rate immediately after the last set and after one minute of rest. The index is the sum of both heart rates divided by total throws — the lower the better.": {
     "en": "Three sets of ippon-seoi-nage on two partners: 15 s, 30 s, 30 s with 10 s rest between. Record heart rate immediately after the last set and after one minute of rest. The index is the sum of both heart rates divided by total throws — the lower the better.",
@@ -1579,9 +1579,9 @@
     "en": "Grip strength (dynamometer)",
     "de": "Griffkraft (Handdynamometer)"
   },
-  "Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.": {
-    "en": "Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.",
-    "de": "Maximale isometrische Griffkraft. In allen Griffkampfsportarten regelmässig leistungsbegrenzend und in keiner Wettkampfleistung enthalten."
+  "Maximal isometric grip strength.": {
+    "en": "Maximal isometric grip strength.",
+    "de": "Maximale isometrische Griffkraft."
   },
   "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.": {
     "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.",
@@ -1691,9 +1691,9 @@
     "en": "Carry",
     "de": "Carry"
   },
-  "Carrying under load over a set distance. A composite task of grip, trunk and leg work — regularly the limiting quantity in hybrid and duty contexts.": {
-    "en": "Carrying under load over a set distance. A composite task of grip, trunk and leg work — regularly the limiting quantity in hybrid and duty contexts.",
-    "de": "Tragen unter Last über eine feste Strecke. Zusammengesetzte Aufgabe aus Griff-, Rumpf- und Beinarbeit — in Hybrid und Einsatzdienst regelmässig die begrenzende Grösse."
+  "Carrying under load over a set distance. A composite task of grip, trunk and leg work.": {
+    "en": "Carrying under load over a set distance. A composite task of grip, trunk and leg work.",
+    "de": "Tragen unter Last über eine feste Strecke. Zusammengesetzte Aufgabe aus Griff-, Rumpf- und Beinarbeit."
   },
   "Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.": {
     "en": "Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.",
@@ -1731,9 +1731,9 @@
     "en": "Sled Drag",
     "de": "Sled Drag"
   },
-  "Dragging a load, backwards or on a harness. The closest representation of a rescue or extraction movement in duty contexts.": {
-    "en": "Dragging a load, backwards or on a harness. The closest representation of a rescue or extraction movement in duty contexts.",
-    "de": "Ziehen einer Last, rückwärts oder am Gurt. Bildet die Rettungs- und Bergebewegung im Einsatzdienst am direktesten ab."
+  "Dragging a load, backwards or on a harness. It represents a rescue or extraction movement in duty contexts.": {
+    "en": "Dragging a load, backwards or on a harness. It represents a rescue or extraction movement in duty contexts.",
+    "de": "Ziehen einer Last, rückwärts oder am Gurt. Bildet die Rettungs- und Bergebewegung im Einsatzdienst ab."
   },
   "Drag the load over a measured distance without stopping. Direction of pull and surface belong in the note.": {
     "en": "Drag the load over a measured distance without stopping. Direction of pull and surface belong in the note.",
@@ -1751,9 +1751,9 @@
     "en": "Treppe",
     "de": "Treppe"
   },
-  "Climbing under added load. For firefighting and EMS the closest load to the actual task.": {
-    "en": "Climbing under added load. For firefighting and EMS the closest load to the actual task.",
-    "de": "Steigen unter Zusatzlast. Für Feuerwehr und Rettungsdienst die tätigkeitsnächste Belastung überhaupt."
+  "Climbing under added load.": {
+    "en": "Climbing under added load.",
+    "de": "Steigen unter Zusatzlast."
   },
   "A fixed number of floors with fixed load, without pause. Record floors, load and whether breathing apparatus was worn.": {
     "en": "A fixed number of floors with fixed load, without pause. Record floors, load and whether breathing apparatus was worn.",
@@ -1811,9 +1811,9 @@
     "en": "Burpee jump",
     "de": "Burpee Jump"
   },
-  "Combines power with strength endurance under high respiratory load. The station that draws on both axes simultaneously more than any other.": {
-    "en": "Combines power with strength endurance under high respiratory load. The station that draws on both axes simultaneously more than any other.",
-    "de": "Verbindet Schnellkraft mit Kraftausdauer unter hoher Atemlast. Die Station, die im Hybridformat am stärksten auf beide Achsen gleichzeitig zieht."
+  "Combines power with strength endurance under high respiratory load.": {
+    "en": "Combines power with strength endurance under high respiratory load.",
+    "de": "Verbindet Schnellkraft mit Kraftausdauer unter hoher Atemlast."
   },
   "80 m alternating burpee and standing broad jump, for time. Chest and thighs must touch the ground.": {
     "en": "80 m alternating burpee and standing broad jump, for time. Chest and thighs must touch the ground.",
@@ -1907,9 +1907,9 @@
     "en": "Peak power",
     "de": "Peak Power"
   },
-  "Maximal power over five seconds from a rolling start. The central quantity in track cycling and decisive for the finish sprint on the road.": {
-    "en": "Maximal power over five seconds from a rolling start. The central quantity in track cycling and decisive for the finish sprint on the road.",
-    "de": "Maximale Leistung über fünf Sekunden aus dem Rollen. Im Bahnradsport die zentrale Grösse, auf der Strasse entscheidend für den Zielsprint."
+  "Maximal power over five seconds from a rolling start.": {
+    "en": "Maximal power over five seconds from a rolling start.",
+    "de": "Maximale Leistung über fünf Sekunden aus dem Rollen."
   },
   "Three attempts with full recovery between. Start from a roll, not from standstill — otherwise you measure the launch, not peak power.": {
     "en": "Three attempts with full recovery between. Start from a roll, not from standstill — otherwise you measure the launch, not peak power.",
@@ -1983,9 +1983,9 @@
     "en": "400 m",
     "de": "400 m"
   },
-  "The most common distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.": {
-    "en": "The most common distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.",
-    "de": "Die gebräuchlichste Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung."
+  "A distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.": {
+    "en": "A distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.",
+    "de": "Eine Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung."
   },
   "Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.": {
     "en": "Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.",
@@ -2283,9 +2283,9 @@
     "en": "Uphill",
     "de": "Bergauf"
   },
-  "Climbing performance in vertical metres per hour. On a climb it decides the time, and it cannot be derived from a flat personal best.": {
-    "en": "Climbing performance in vertical metres per hour. On a climb it decides the time, and it cannot be derived from a flat personal best.",
-    "de": "Steigleistung in Höhenmetern je Stunde. Am Berg entscheidet sie über die Zeit, und sie lässt sich aus einer Flachbestzeit nicht ableiten."
+  "Climbing performance in vertical metres per hour. It cannot be derived from a flat personal best.": {
+    "en": "Climbing performance in vertical metres per hour. It cannot be derived from a flat personal best.",
+    "de": "Steigleistung in Höhenmetern je Stunde. Sie lässt sich aus einer Flachbestzeit nicht ableiten."
   },
   "Choose one fixed climb and keep it. Enter distance and elevation gain; vertical speed is computed from them. Changing the course makes the trend worthless — gradient enters the result directly.": {
     "en": "Choose one fixed climb and keep it. Enter distance and elevation gain; vertical speed is computed from them. Changing the course makes the trend worthless — gradient enters the result directly.",
@@ -2303,9 +2303,9 @@
     "en": "Downhill",
     "de": "Bergab"
   },
-  "The eccentric side of trail running. It limits long trail races more often than climbing does, and is rarely measured.": {
-    "en": "The eccentric side of trail running. It limits long trail races more often than climbing does, and is rarely measured.",
-    "de": "Die exzentrische Seite des Geländelaufs. Sie begrenzt lange Trailrennen häufiger als die Steigleistung und wird selten gemessen."
+  "The eccentric side of trail running.": {
+    "en": "The eccentric side of trail running.",
+    "de": "Die exzentrische Seite des Geländelaufs."
   },
   "The same course as the uphill test, in reverse, controlled and fast. Do not run it in the week before a competition: eccentric load needs several days of recovery. Stop if it hurts.": {
     "en": "The same course as the uphill test, in reverse, controlled and fast. Do not run it in the week before a competition: eccentric load needs several days of recovery. Stop if it hurts.",
@@ -2469,7 +2469,7 @@
   },
   "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.": {
     "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.",
-    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliches Überkreuzlaufen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden."
+    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden."
   },
   "25 m lane, sled with 41 kg, two 18 kg kettlebells, stopwatch": {
     "en": "25 m lane, sled with 41 kg, two 18 kg kettlebells, stopwatch",
@@ -7835,9 +7835,9 @@
     "en": "20 m flying",
     "de": "20 m fliegend"
   },
-  "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).": {
-    "en": "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).",
-    "de": "20 m Messstrecke nach Anlauf. Die Geschwindigkeit darauf ist die maximale Sprintgeschwindigkeit (MSS)."
+  "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.": {
+    "en": "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.",
+    "de": "20 m Messstrecke nach Anlauf. Die Zeit ergibt die mittlere Geschwindigkeit auf diesen 20 m, nicht den höchsten Augenblickswert."
   },
   "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.": {
     "en": "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.",

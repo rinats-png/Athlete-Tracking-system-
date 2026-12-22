@@ -167,7 +167,7 @@
       "noData": "Ingen mätning för den här axeln finns i gruppen.",
       "print": "Skriv ut rapport",
       "generated": "Skapad {{date}}",
-      "medianHint": "Median i stället för medelvärde: en enda avvikare förskjuter medelvärdet mer än ett träningsblock förskjuter gruppen."
+      "medianHint": "Median i stället för medelvärde: en enda avvikare förskjuter medelvärdet."
     }
   },
   "testDay": {
@@ -528,7 +528,10 @@
     "soloTitle": "Grupptestet hör till tränarläget",
     "soloBody": "I tränarläget hanterar du flera atleter och kan testa dem vid en station i tur och ordning.",
     "toKiosk": "Registrera i kioskläge",
-    "otherMethod": "Annan eller saknad mätmetod, inte medräknad"
+    "otherMethod": "Annan eller saknad mätmetod, inte medräknad",
+    "otherRounds": "Annat eller saknat antal ronder eller andra förutsättningar, inte medräknat",
+    "forRounds_one": "för {{count}} rond",
+    "forRounds_other": "för {{count}} ronder"
   },
   "coachDash": {
     "title": "Tränarområde",
@@ -4801,7 +4804,9 @@
       "motionEntries": "Rörelseanalyser",
       "calibrations": "Kamerakalibreringar",
       "referenceReps": "Egna referensrepetitioner"
-    }
+    },
+    "trimmed_one": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}.",
+    "trimmed_other": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}."
   },
   "sync": {
     "title": "Synkning med kontot",
@@ -5567,7 +5572,7 @@
     "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna sparas med planen.",
     "min": "min",
     "max": "max",
-    "none": "Ingen ändring möjlig: {{n}} positioner är vid sin gräns, {{open}} har inget intervall i sin regel.",
+    "none": "Ingen ändring möjlig. Vid gränsen: {{n}} (utan egen inställning uppåt högst 30 % över den ursprungliga planen; under ”Egna gränser per position” kan du tillåta mer). Utan intervall i regeln: {{open}}.",
     "preview": "{{n}} ändringar; {{limit}} positioner blir kvar eftersom de är vid sin gräns.",
     "bound": {
       "rule": "intervall för regeln ”{{rule}}” {{min}}–{{max}}, ogranskad",
@@ -6842,7 +6847,8 @@
       "same_as_previous": "Med två mätningar är det samma sak som den senaste mätningen.",
       "too_few": "Det kräver tre mätningar på olika dagar.",
       "no_sport": "Din idrott saknas i profilen.",
-      "no_organisation": "För det här testet finns inga krav från någon organisation inlagda."
+      "no_organisation": "För det här testet finns inga krav från någon organisation inlagda.",
+      "needs_five": "Från femte mätningen: jämförelse med medelvärdet av de fyra föregående."
     },
     "otherNote": "Det här visar var du står jämfört med gruppen. Det säger inget om din egen utveckling."
   },
@@ -7004,7 +7010,7 @@
   "insights": {
     "findings": "Anmärkningsvärda axlar",
     "findingsHint": "Axlar tydligt över eller under dina övriga.",
-    "noFindings": "Ingen axel ligger tydligt över eller under de andra. Utsagan kräver minst tre belagda axlar — med två är en alltid den svagare.",
+    "noFindings": "Ingen axel ligger tydligt över eller under de andra. Utsagan kräver minst tre axlar med mätvärden — med två är en alltid den svagare.",
     "findingsMethod": "Varje axel jämförs med medelvärdet av de övriga, inte med totalmedelvärdet: annars drar en svag axel ner sin egen referens. KYDON-regel, inte vetenskapligt granskad: En axel namnges från ett gap på 10 poäng till de övriga. Omätta axlar visas inte — en saknad mätning är inte en svag prestation.",
     "limiterGap": "ligger {{gap}} poäng under dina övriga axlar",
     "strengthGap": "ligger {{gap}} poäng över dina övriga axlar",
