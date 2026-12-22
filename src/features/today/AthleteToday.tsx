@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowUp, Clock, Flag, Gauge, Target, TrendingUp } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronRight, Clock, Flag, Gauge, Target, TrendingUp } from 'lucide-react'
 import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
@@ -177,15 +177,15 @@ function TodayWithData() {
         </div>
 
         {/* Abdeckung der Kerntests als Anzahl mit Balken; ohne Sportart keine Aussage. */}
-        <Link to="/diagnostik" data-testid="today-coverage" className="panel block min-w-0 p-5">
+        <Link to="/diagnostik" data-testid="today-coverage" className="panel block min-w-0 p-[18px] md:col-span-2">
           <span className="flex items-baseline justify-between gap-3">
-            <span className="text-[17px] font-semibold text-ink">{t('athleteToday.coverageLabel')}</span>
+            <span className="text-[17px] font-bold tracking-[-0.015em] text-ink">{t('athleteToday.coverageLabel')}</span>
             <span className="text-[15px] font-semibold whitespace-nowrap text-accent-text tabular-nums">{today.coverage ? `${today.coverage.measured}/${today.coverage.total}` : '–'}</span>
           </span>
           {today.coverage && today.coverage.total > 0 && (
             <>
-              <span aria-hidden className="mt-3 block h-2 overflow-hidden rounded-pill bg-[var(--k-track)]">
-                <span className="block h-full rounded-pill bg-[var(--k-ring-1)]" style={{ width: `${(today.coverage.measured / today.coverage.total) * 100}%` }} />
+              <span aria-hidden className="mt-3.5 block h-[7px] overflow-hidden rounded-pill bg-[var(--k-progress-track)]">
+                <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(today.coverage.measured / today.coverage.total) * 100}%` }} />
               </span>
               <span className="mt-3 block text-[14px] leading-snug text-ink-secondary">
                 {today.coverage.missing.length > 0
@@ -196,19 +196,14 @@ function TodayWithData() {
           )}
         </Link>
 
-        <div className="panel min-w-0 divide-y divide-line px-4">
-          <Row testId="today-confidence" to="/performance" lead={<RowThumb><Gauge aria-hidden /></RowThumb>} title={t('athleteToday.confidenceLabel')} value={<span className={cn('font-semibold', confidenceTone(today.confidence.level))}>{t(`performance.level.${today.confidence.level}`)}</span>} />
-          <Row testId="today-event" to="/profil" lead={<RowThumb><Flag aria-hidden /></RowThumb>} title={eventLabel} value={today.event ? t('athleteToday.event.daysShort', { count: today.event.daysLeft }) : undefined} />
-          <Row testId="today-minutes" to="/training" lead={<RowThumb><Clock aria-hidden /></RowThumb>} title={t('athleteToday.hero.activeMinutes')} value={minutes != null ? `${minutes}` : '–'} />
-        </div>
-
         {/* Einzeltests: die zuletzt gemessenen, je Test der jüngste Wert. */}
         {singles.length > 0 && (
           <RowGroup
+            flat
             testId="today-singles"
-            className="md:col-span-2"
+            className="mt-4 mb-1 md:col-span-2"
             title={t('athleteToday.singles.title')}
-            action={<Link to="/tests" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('athleteToday.singles.all')}</Link>}
+            action={<Link to="/tests" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-accent-text">{t('athleteToday.singles.all')}<ChevronRight size={15} aria-hidden /></Link>}
           >
             {singles.map((r) => (
               <Row
@@ -222,12 +217,18 @@ function TodayWithData() {
           </RowGroup>
         )}
 
+        <div className="panel min-w-0 divide-y divide-line px-4">
+          <Row testId="today-confidence" to="/performance" lead={<RowThumb><Gauge aria-hidden /></RowThumb>} title={t('athleteToday.confidenceLabel')} value={<span className={cn('font-semibold', confidenceTone(today.confidence.level))}>{t(`performance.level.${today.confidence.level}`)}</span>} />
+          <Row testId="today-event" to="/profil" lead={<RowThumb><Flag aria-hidden /></RowThumb>} title={eventLabel} value={today.event ? t('athleteToday.event.daysShort', { count: today.event.daysLeft }) : undefined} />
+          <Row testId="today-minutes" to="/training" lead={<RowThumb><Clock aria-hidden /></RowThumb>} title={t('athleteToday.hero.activeMinutes')} value={minutes != null ? `${minutes}` : '–'} />
+        </div>
+
         {/* Veränderungen: eine Zeile je Test, der Messfehler als Etikett; antippen erklärt.
             Ab Tablet teilen sie sich die Zeile mit dem Check-in. */}
         <RowGroup
           testId="today-changes"
           title={t('athleteToday.changes.title')}
-          action={<Link to="/verlauf" className="inline-flex min-h-11 items-center text-[14px] text-accent-text">{t('athleteToday.changes.all')}</Link>}
+          action={<Link to="/verlauf" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-accent-text">{t('athleteToday.changes.all')}<ChevronRight size={15} aria-hidden /></Link>}
         >
           {today.changes.length === 0 ? (
             <p className="py-4 text-[14px] text-ink-secondary">{t('athleteToday.changes.none')}</p>

@@ -32,8 +32,8 @@ export function AppHeader({
   active?: NavKey
   onNavigate?: (key: NavKey) => void
   items?: readonly NavItem[]
-  /** Profil auf kleinen Bildschirmen, wenn das Dock keinen Platz dafür hat. */
-  profile?: { path: string; active: boolean } | null
+  /** Profilknopf rechts; `inDock`: unter lg trägt ihn schon die Leiste (Trainer, ohne Trainingsbereich). */
+  profile?: { path: string; active: boolean; inDock: boolean } | null
 }) {
   const { t } = useTranslation()
   // Kürzel im Profilknopf (Vorschau 17B); ohne Namen das Symbol.
@@ -58,17 +58,17 @@ export function AppHeader({
       data-scrolled={scrolled || undefined}
       className={cn('sticky top-0 z-20 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-[var(--motion-fast)]', scrolled ? 'bg-[color-mix(in_oklab,var(--plane)_86%,transparent)] shadow-[0_1px_0_var(--line)] backdrop-blur-md' : 'bg-transparent')}
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-3 py-2.5 max-[359px]:gap-2 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] max-[359px]:pl-[max(0.75rem,env(safe-area-inset-left))] max-[359px]:pr-[max(0.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 py-2.5 lg:border-b lg:border-line lg:py-4 max-[359px]:gap-2 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] max-[359px]:pl-[max(0.75rem,env(safe-area-inset-left))] max-[359px]:pr-[max(0.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         {/* Eine Marke für App und Einstieg: src/components/kydon/BrandMark.tsx.
             Beim Trainer weicht der Schriftzug unter 360 px dem Athletenwechsel. */}
         <BrandMark size={30} eng={items.some((i) => i.key === 'coachToday')} />
-        <div className="hidden min-w-0 flex-1 sm:block">
+        <div className="hidden min-w-0 flex-1 lg:block">
 
           {/* Ab lg übernimmt die Kopfzeile die Navigation von der Leiste.
               Unterhalb bleibt die Leiste zuständig — so gibt es auf jeder
               Breite genau eine sichtbare Navigation. */}
           <nav aria-label={t('nav.primary')} className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex flex-wrap items-center justify-center gap-1">
               {items.map(({ key }) => (
                 <li key={key}>
                   <button
@@ -76,10 +76,10 @@ export function AppHeader({
                     onClick={() => onNavigate?.(key)}
                     aria-current={active === key ? 'page' : undefined}
                     className={cn(
-                      'flex min-h-11 items-center rounded-pill px-3.5 text-[13.5px] font-medium transition-colors',
+                      'flex min-h-11 items-center rounded-pill px-3.5 text-[15px] transition-colors',
                       active === key
-                        ? 'bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]'
-                        : 'text-ink-secondary hover:text-ink',
+                        ? 'font-bold text-accent-text'
+                        : 'text-ink hover:text-accent-text',
                     )}
                   >
                     {t(`nav.${key}`)}
@@ -89,7 +89,7 @@ export function AppHeader({
             </ul>
           </nav>
         </div>
-        <div className="ml-auto flex min-w-0 items-center gap-2 max-[359px]:gap-1">
+        <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2 max-[359px]:gap-0">
           {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
           <Link
             to="/suche"
@@ -101,6 +101,8 @@ export function AppHeader({
             <Search size={20} aria-hidden />
           </Link>
           <AthleteSwitcher />
+          {/* Schnellaktionen: auf jeder Breite im Kopf (17B: die Leiste trägt nur die Bereiche). */}
+          <ActionOrb />
           {profile && (
             <Link
               to={profile.path}
@@ -108,17 +110,15 @@ export function AppHeader({
               title={t('nav.short.dockProfile')}
               aria-current={profile.active ? 'page' : undefined}
               data-testid="header-profile"
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-pill lg:hidden"
+              className={cn('inline-flex size-11 shrink-0 items-center justify-center rounded-pill', profile.inDock && 'max-lg:hidden')}
             >
               <span aria-hidden className={cn('grid size-9 place-items-center rounded-pill bg-[var(--k-deep)] text-[12.5px] font-bold text-[var(--k-deep-ink)]', profile.active && 'ring-2 ring-[var(--focus)] ring-offset-2 ring-offset-[var(--plane)]')}>
                 {kuerzel || <User size={18} />}
               </span>
             </Link>
           )}
-          {/* Ab lg die Schnellaktion der Kopfzeile; auf dem Telefon sitzt sie in der Leiste unten. */}
-          <ActionOrb placement="header" />
           <span
-            className="hidden rounded-pill border border-line px-2.5 py-1 text-[11.5px] font-medium text-ink-secondary sm:inline-block"
+            className="hidden rounded-pill border border-line px-2.5 py-1 text-[11.5px] font-medium text-ink-secondary xl:inline-block"
             title={t(mode === 'demo' ? 'badges.demoHint' : 'badges.ownHint')}
           >
             {t(mode === 'demo' ? 'badges.demo' : 'badges.own')}

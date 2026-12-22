@@ -78,7 +78,8 @@ export function AppShell() {
   const active = navKeyForPath(pathname, role)
   const dock = dockItemsFor(role)
   const profile = headerProfileFor(role)
-  const dockActive = dockKeyForPath(pathname, profile ? [...dock, profile] : dock)
+  const inDock = dock.some((i) => i.key === profile.key)
+  const dockActive = dockKeyForPath(pathname, inDock ? dock : [...dock, profile])
   // Der Kiosk-Modus ist ein eigener Raum: keine Kopfzeile, keine Leiste, kein Fächer.
   const kiosk = pathname.startsWith('/trainer/kiosk')
   if (kiosk) {
@@ -105,7 +106,7 @@ export function AppShell() {
         active={active}
         items={items}
         onNavigate={(key) => navigate(pathForNavKey(key))}
-        profile={profile && { path: profile.path, active: dockActive === profile.key }}
+        profile={{ path: profile.path, active: dockActive === profile.key, inDock }}
       />
 
       <main
