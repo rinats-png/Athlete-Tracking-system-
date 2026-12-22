@@ -35,6 +35,7 @@ Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und
 |---|---|
 | Fälle G1–G8 am echten Stack nachprüfen (`tests/real/gesundheit.real.ts`) | Echtprüfung |
 | Migration `20261222140000_health_entries_touch_insert.sql` einspielen? Beim Anlegen setzt dann der Server den Zeitpunkt. Die App setzt sie nicht voraus | Betreiber |
+| Migration `20261222150000_health_person_tombstone.sql` einspielen? Der Grabstein eines Athleten nimmt dann seine Gesundheitszeilen auf dem Server gleich mit; Löschvermerke bleiben. Zweite Sicherung, die App setzt sie nicht voraus; darum steht sie nicht in der Sammeldatei. Früher Gelöschte räumt die App | Betreiber |
 | Eine ältere App-Fassung zeigt nach Widerruf und neuer Einwilligung weiter «widerrufen», bis sie aktualisiert ist; sie löscht deshalb nichts | Auslieferung |
 | Gelöschte Personen: die App entfernt ihre Zeilen in `health_entries` jetzt selbst, auch nachträglich. Offen bleibt, wer den Grabstein nicht mehr sieht (älter als 90 Tage und auf keinem Gerät vermerkt), wer den Abgleich ausgeschaltet hat und wer die App nicht mehr öffnet | Betreiber |
 | Ein Gerät, das länger als 90 Tage ohne Netz war, bringt Gelöschtes zurück: so lange bleibt der Löschvermerk auf dem Server | Betreiber |
