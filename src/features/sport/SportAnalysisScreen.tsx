@@ -99,15 +99,20 @@ function HyroxPanels({ b }: { b: HyroxBreakdown }) {
         />
         <div className="px-4 pb-3 pt-4">
           <Bars values={b.runs} label={t('sportAnalysis.hyrox.runsAria')} format={mmss} highlight={(i) => i >= 6} />
-          <p className="mt-2 text-[12px] text-ink-secondary">
-            {series.verdict === 'unknown'
-              ? t('durability.verdict.unknown', { count: series.points.length })
-              : t(`durability.verdict.${series.verdict}`, {
-                  baseline: formatNumber(series.baselineMedian, locale, 1),
-                  detectable: formatNumber(series.detectablePp, locale, 1),
-                })}
-          </p>
-          <MetricMeta metric={series.latest} className="mt-0.5" />
+          {/* Fraglich gemessen: die jüngste steht nicht in der Reihe, also gilt auch ihr Urteil nicht. */}
+          {series.points.at(-1)?.resultId === b.resultId && (
+            <>
+              <p className="mt-2 text-[12px] text-ink-secondary">
+                {series.verdict === 'unknown'
+                  ? t('durability.verdict.unknown', { count: series.points.length })
+                  : t(`durability.verdict.${series.verdict}`, {
+                      baseline: formatNumber(series.baselineMedian, locale, 1),
+                      detectable: formatNumber(series.detectablePp, locale, 1),
+                    })}
+              </p>
+              <MetricMeta metric={series.latest} className="mt-0.5" />
+            </>
+          )}
         </div>
       </Panel>
 
@@ -167,16 +172,22 @@ function CombatPanel({ b }: { b: CombatBreakdown }) {
       />
       <div className="px-4 pb-3 pt-4">
         <Bars values={b.rounds} label={t('sportAnalysis.combat.aria')} format={(v) => formatNumber(v, locale, 0)} highlight={(i) => i === b.rounds.length - 1} />
-        <p className="mt-2 text-[12px] text-ink-secondary">
-          {series.verdict === 'unknown'
-            ? t('durability.verdict.unknown', { count: series.points.length })
-            : t(`durability.verdict.${series.verdict}`, {
-                baseline: formatNumber(series.baselineMedian, locale, 1),
-                detectable: formatNumber(series.detectablePp, locale, 1),
-              })}
-        </p>
-        <MetricMeta metric={series.latest} className="mt-0.5" />
+        {/* Fraglich gemessen: die jüngste steht nicht in der Reihe, also gilt auch ihr Urteil nicht. */}
+        {series.points.at(-1)?.resultId === b.resultId && (
+          <>
+            <p className="mt-2 text-[12px] text-ink-secondary">
+              {series.verdict === 'unknown'
+                ? t('durability.verdict.unknown', { count: series.points.length })
+                : t(`durability.verdict.${series.verdict}`, {
+                    baseline: formatNumber(series.baselineMedian, locale, 1),
+                    detectable: formatNumber(series.detectablePp, locale, 1),
+                  })}
+            </p>
+            <MetricMeta metric={series.latest} className="mt-0.5" />
+          </>
+        )}
       </div>
+      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('sportAnalysis.combat.method')}</p>
     </Panel>
   )
 }

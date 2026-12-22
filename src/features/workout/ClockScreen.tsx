@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Pause, Play, RotateCcw, SkipForward, X } from 'lucide-react'
-import { CLOCK_LIMITS, CLOCK_PRESETS, clockAt, clockCues, clockPhases, formatClock, normalizeClock, type ClockSpec, type ClockState } from '@/domain/workoutClock'
-import { workoutElapsedS, measuredMinutes } from '@/domain/activeWorkout'
+import { CLOCK_LIMITS, CLOCK_PRESETS, clockAt, clockCues, clockPhases, countsUp, formatClock, isTapped, normalizeClock, parseSteps, tapProgress, totalRounds, type ClockSpec, type ClockState } from '@/domain/workoutClock'
+import { workoutElapsedS } from '@/domain/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { safeBack } from '@/domain/sessionStart'
-import { clockRoundsDone, resultFields, totalReps, type WorkoutResult } from '@/domain/workoutResult'
+import { clockPrefill, clockRoundsDone, type ClockLog } from '@/domain/clockResult'
+import { resultFields, totalReps, type WorkoutResult } from '@/domain/workoutResult'
+import { countAction, EMPTY_FIGHT, fightNote, hasFight, parseFight, sideInRound, type FightSetup } from '@/domain/fightLog'
+import { clockFormat } from '@/data/clockFormats'
 import { clockImage } from '@/data/visuals'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { announce, cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
@@ -18,6 +21,7 @@ import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet, type ResultField } from './FinishSheet'
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, type StagePhase, StageChip, StageHeader, StagePortal, StageRing } from './Stage'
 import { PunchCounter } from './PunchCounter'
+import { ClockFormats, FightFields } from './ClockFormats'
 import type { SummaryState } from './WorkoutSummaryScreen'
 import { localDay } from '@/domain/diary'
 
@@ -30,24 +34,37 @@ import { localDay } from '@/domain/diary'
  * («Runde acht», «Letzte zehn Sekunden»). Die Uhr rechnet gegen die Wanduhr:
  * nach Neuladen oder im Hintergrund stimmt sie weiter. Bildschirm bleibt an.
  *
+ * ZEIT IST NICHT ARBEIT: «Weiter» mitten in der Arbeit beendet die Runde, ohne
+ * sie als geschafft zu zählen und ohne die Dauer aufzublähen. Lief die Uhr
+ * ungesehen über mehrere Phasen (Bildschirm gesperrt), bittet der Abschluss,
+ * die Runden zu prüfen. Wiederholungen trägt nie die Uhr ein.
+ *
  * Schläge zählen per Mikrofon nur im Vorschaubau und als «Schätzung».
  */
-type Preset = keyof typeof CLOCK_PRESETS
+type Preset = string
 const PRESETS: Preset[] = ['boxing', 'mma', 'grappling', 'tabata', 'emom', 'amrap', 'intervals']
 const PATH = '/plan/uhr'
 
-interface ClockData {
+interface ClockData extends ClockLog {
   spec: ClockSpec
   preset: Preset
-  amrapRounds: number
+  /** Ältere Zwischenstände: angetippte AMRAP-Runden (heute `taps`). */
+  amrapRounds?: number
   punches: number[]
+  /** Übersprungene Zeit in ms: gehört nicht zur Trainingsdauer. */
+  skipMs?: number
+  /** Zuletzt gesehene Phase, und ob dazwischen Phasen ungesehen abliefen. */
+  seen?: number
+  unseen?: boolean
+  fight?: FightSetup
+  actions?: number[]
   /** Rückweg in den Player, wenn aus einer geplanten Einheit gestartet. */
   back?: string | null
 }
 
 /** Phase für den Lichtschein der Bühne: grün Arbeit, bernstein letzte Sekunden, sonst ruhig. */
 const phaseOf = (s: ClockState | null): StagePhase =>
-  !s || s.done ? 'done' : s.warn ? 'warn' : s.phase?.kind === 'work' ? 'work' : s.phase?.kind === 'rest' ? 'rest' : 'prep'
+  !s || s.done ? 'done' : s.warn ? 'warn' : s.phase?.kind === 'work' ? 'work' : s.phase?.kind === 'prep' ? 'prep' : 'rest'
 
 /** Welche Ergebnisfelder der Abschluss je Uhrform abfragt. */
 const RESULT_FIELDS: Record<ClockSpec['kind'], ResultField[]> = {
@@ -56,7 +73,12 @@ const RESULT_FIELDS: Record<ClockSpec['kind'], ResultField[]> = {
   emom: ['rounds', 'repsPerRound'],
   amrap: ['rounds', 'repsPerRound', 'extraReps'],
   intervals: ['rounds', 'distanceM'],
+  forTime: ['rounds', 'repsPerRound', 'extraReps'],
+  ladder: ['rounds', 'extraReps'],
 }
+
+/** Platz in der Notiz der Einheit (`logFreeSession`: «frei:Titel · …», 200 Zeichen). */
+const NOTE_ROOM = 200 - 'frei:'.length
 
 export function ClockScreen() {
   const { t } = useTranslation()
@@ -75,15 +97,31 @@ export function ClockScreen() {
       : CLOCK_PRESETS.boxing,
   )
   const title = t(`workout.clock.preset.${preset}`)
+  const [stepsText, setStepsText] = useState('')
+  const [fight, setFight] = useState<FightSetup>(EMPTY_FIGHT)
   const run = useWorkoutSession({ kind: 'clock', title, path: PATH, autoStart: false, parentPath: back })
   const data = (run.workout?.data as ClockData | null) ?? null
   const active = data ? normalizeClock(data.spec) : null
   const elapsed = run.workout ? workoutElapsedS(run.workout, run.now) : 0
   const state = active ? clockAt(active, elapsed) : null
+  const taps = data?.taps ?? data?.amrapRounds ?? 0
+  const log: ClockLog = { taps, confirmed: data?.confirmed ?? {}, skipped: data?.skipped ?? [] }
+  // Trainierte Zeit: ohne Übersprungenes, und nach dem Ende läuft sie nicht weiter.
+  const trainedS = Math.max(0, (state ? Math.min(elapsed, state.totalS) : elapsed) - (data?.skipMs ?? 0) / 1000)
+  const patchData = (part: Partial<ClockData>, activity = true) => run.mergeData(part, activity)
   const prev = useRef<ClockState | null>(null)
   const [voice, setVoice] = useState(voiceEnabled)
   const [finishing, setFinishing] = useState(false)
   const [locked, setLocked] = useState(false)
+
+  // Phasen, die niemand gesehen hat (gesperrt, andere App): im Abschluss nachfragen statt behaupten.
+  const phaseNow = state ? (state.done ? state.phaseIndex + 1 : state.phaseIndex) : null
+  const seen = data?.seen ?? null
+  useEffect(() => {
+    if (phaseNow == null || phaseNow === seen) return
+    run.mergeData({ seen: phaseNow, ...(phaseNow - (seen ?? 0) > 1 ? { unseen: true } : {}) }, false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phaseNow, seen])
 
   // Signale beim Übergang zwischen zwei Anzeigen.
   useEffect(() => {
@@ -99,14 +137,15 @@ export function ClockScreen() {
       }
       if (cue.kind === 'phase' && cue.phase === 'work') {
         cueWork()
-        if (active.kind === 'amrap' || cue.round === 1) announce({ phrase: 'go' }, t('workout.clock.say.go'), locale)
-        else if (cue.round === active.rounds) announce({ phrase: 'lastRound' }, t('workout.clock.say.lastRound'), locale)
+        if (isTapped(active.kind) || cue.round === 1) announce({ phrase: 'go' }, t('workout.clock.say.go'), locale)
+        else if (cue.round === totalRounds(active)) announce({ phrase: 'lastRound' }, t('workout.clock.say.lastRound'), locale)
         else announce({ round: cue.round }, t('workout.clock.say.round', { n: cue.round }), locale)
       }
       if (cue.kind === 'phase' && cue.phase === 'rest') {
         cueRest()
         announce({ phrase: 'rest' }, t('workout.clock.say.rest'), locale)
       }
+      if (cue.kind === 'phase' && cue.phase === 'cooldown') cueRest()
       if (cue.kind === 'done') {
         cueDone()
         announce({ phrase: 'done' }, t('workout.clock.say.done'), locale)
@@ -114,30 +153,65 @@ export function ClockScreen() {
     }
   })
 
+  const isFight = spec.kind === 'rounds' || clockFormat(preset)?.group === 'combat'
   const start = () => {
     unlockCues(locale)
-    run.start({ spec: normalizeClock(spec), preset, amrapRounds: 0, punches: [], back } satisfies ClockData)
+    const steps = isTapped(spec.kind) && stepsText.trim() ? parseSteps(stepsText) : spec.steps
+    run.start({ spec: normalizeClock({ ...spec, steps }), preset, taps: 0, confirmed: {}, skipped: [], skipMs: 0, seen: 0, punches: [], ...(isFight && hasFight(fight) ? { fight } : {}), actions: [], back } satisfies ClockData)
   }
   const setField = (k: keyof typeof CLOCK_LIMITS, v: number) => setSpec((s) => ({ ...s, [k]: v }))
   const pick = (p: Preset) => {
     setPreset(p)
-    setSpec(CLOCK_PRESETS[p])
+    const next = clockFormat(p)?.spec ?? CLOCK_PRESETS[p] ?? CLOCK_PRESETS.boxing
+    setSpec(next)
+    setStepsText(next.steps?.join(', ') ?? '')
+  }
+  // Zum Ende der laufenden Phase springen: den Start um die Restzeit vorziehen
+  // und die Restzeit merken, damit sie nicht als trainiert gilt.
+  const jump = (part: Partial<ClockData>) => {
+    if (!state?.phase || state.done) return
+    const ms = state.remainingS * 1000
+    patchData({ ...part, skipMs: (data?.skipMs ?? 0) + ms, seen: state.phaseIndex + 1 })
+    run.shiftStart(ms)
   }
   const skip = () => {
-    // Zum Ende der laufenden Phase springen: den Start um die Restzeit vorziehen.
-    if (state?.phase) run.shiftStart(state.remainingS * 1000)
+    const early = state?.phase?.kind === 'work' && !active?.openWork && log.confirmed?.[state.round] == null
+    jump(early && state ? { skipped: [...(data?.skipped ?? []), state.round] } : {})
   }
+  // Die Arbeit dieser Runde ist geschafft: Sprint endet damit, bei EMOM läuft die Minute weiter.
+  const confirm = () => {
+    if (!state?.phase || state.phase.kind !== 'work' || !active) return
+    const used = Math.round((state.elapsedS - state.phase.startS) * 10) / 10
+    const confirmed = { ...log.confirmed, [state.round]: used }
+    if (active.openWork) jump({ confirmed })
+    else patchData({ confirmed })
+  }
+  const rewind = (ms: number) => {
+    patchData({ skipMs: (data?.skipMs ?? 0) - ms })
+    run.rewind(ms)
+  }
+  const autoNote = !active ? '' : [
+    active.steps ? t(active.sides === 'each' ? 'workout.clock.note.stepsEach' : 'workout.clock.note.steps', { steps: active.steps.join('-') }) : null,
+    // «Auf Zeit»: die Zeit ist nur dann das Ergebnis, wenn alles geschafft ist; das Tagebuch kennt nur ganze Minuten.
+    active.kind === 'forTime' && tapProgress(active, taps).finished ? t('workout.clock.note.time', { time: formatClock(Math.floor(Math.max(0, Math.min(elapsed, state?.totalS ?? elapsed) - active.prepS))) }) : null,
+    fightNote(parseFight(data?.fight), data?.actions ?? [], {
+      side: (x) => t(`workout.clock.fight.side.${x}`),
+      opponent: (o, kg) => `${t(`workout.clock.fight.opponent.${o}`)}${kg != null ? ` ${kg.toLocaleString(locale)} kg` : ''}`,
+      actions: (n, per) => `${t('workout.clock.fight.total', { n })}${per ? ` (${per})` : ''}`,
+    }) || null,
+  ].filter((x) => x != null).join(' · ')
   const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
     if (!run.workout || !active) return
-    const durationMin = measuredMinutes(run.workout, Date.now())
+    const durationMin = Math.min(600, Math.max(1, Math.round(trainedS / 60)))
     const result = extra?.result ?? null
-    const rounds = result?.rounds ?? clockRoundsDone(active, state, data?.amrapRounds ?? 0)
+    const rounds = result?.rounds ?? clockRoundsDone(active, state, taps, log)
     const reps = result ? totalReps(result) : null
+    const note = [autoNote, extra?.note.trim()].filter(Boolean).join(' · ')
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!back) logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note: extra?.note })
+    if (!back) logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note })
     run.clear()
     if (back) {
-      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps } } })
+      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps, note } } })
       return
     }
     const s: SummaryState = { title: run.workout.title, kind: 'clock', durationMin, rpe, hr: null, summary: null, distanceM: result?.distanceM ?? null, rounds, reps, back: '/plan' }
@@ -157,6 +231,8 @@ export function ClockScreen() {
 
   // --- Einstellen ---------------------------------------------------------------
   if (!run.workout) {
+    // Leiter: ohne Stufen und ohne Angabe zur Seite wäre die Summe zweideutig.
+    const ready = spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
     const total = clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
     const num = (k: keyof typeof CLOCK_LIMITS, label: string, seconds: boolean) => (
       <label className="block text-[13px]">
@@ -164,14 +240,14 @@ export function ClockScreen() {
         <input
           type="number"
           inputMode="numeric"
-          min={CLOCK_LIMITS[k].min}
+          min={k === 'workS' && spec.kind === 'intervals' ? 2 : CLOCK_LIMITS[k].min}
           max={CLOCK_LIMITS[k].max}
-          value={spec[k]}
+          value={spec[k] ?? CLOCK_LIMITS[k].min}
           onChange={(e) => setField(k, Number(e.target.value))}
           data-testid={`clock-${k}`}
           className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]"
         />
-        {seconds && <span className="mt-1 block text-[12px] text-ink-muted">{formatClock(spec[k])}</span>}
+        {seconds && <span className="mt-1 block text-[12px] text-ink-muted">{formatClock(spec[k] ?? 0)}</span>}
       </label>
     )
     return (
@@ -188,19 +264,40 @@ export function ClockScreen() {
             </button>
           ))}
         </div>
+        <ClockFormats preset={preset} onPick={pick} />
         <div className="mt-4 grid grid-cols-2 gap-3 rounded-2xl bg-surface p-4">
-          {num('workS', t(spec.kind === 'amrap' ? 'workout.clock.total' : 'workout.clock.work'), true)}
-          {spec.kind !== 'amrap' && spec.kind !== 'emom' && num('restS', t('workout.clock.rest'), true)}
-          {spec.kind !== 'amrap' && num('rounds', t('workout.clock.rounds'), false)}
+          {num('workS', t(spec.kind === 'amrap' ? 'workout.clock.total' : isTapped(spec.kind) || spec.openWork ? 'workout.clock.cap' : 'workout.clock.work'), true)}
+          {!isTapped(spec.kind) && spec.kind !== 'emom' && num('restS', t('workout.clock.rest'), true)}
+          {spec.kind !== 'amrap' && spec.kind !== 'ladder' && num('rounds', t(spec.blocks ? 'workout.clock.roundsPerBlock' : 'workout.clock.rounds'), false)}
+          {spec.blocks != null && num('blocks', t('workout.clock.blocks'), false)}
+          {spec.blocks != null && num('blockRestS', t('workout.clock.blockRest'), true)}
           {num('warnS', t('workout.clock.warn'), false)}
+          {spec.kind === 'intervals' && num('cooldownS', t('workout.clock.cooldown'), true)}
+          {isTapped(spec.kind) && (
+            <label className="col-span-2 block text-[13px]">
+              <span className="label-tag">{t(spec.kind === 'ladder' ? 'workout.clock.steps' : 'workout.clock.stations')}</span>
+              <input value={stepsText} inputMode="text" maxLength={80} placeholder="5, 7, 8" onChange={(e) => setStepsText(e.target.value)} data-testid="clock-steps" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
+            </label>
+          )}
+          {spec.kind === 'ladder' && (
+            <div className="col-span-2" role="radiogroup" aria-label={t('workout.clock.sides.label')}>
+              <span className="label-tag">{t('workout.clock.sides.label')}</span>
+              <div className="mt-1.5 grid grid-cols-2 gap-2">
+                {(['total', 'each'] as const).map((k) => (
+                  <button key={k} type="button" role="radio" aria-checked={spec.sides === k} onClick={() => setSpec((x) => ({ ...x, sides: k }))} data-testid={`clock-sides-${k}`} className={cn('min-h-11 rounded-md border px-3 text-[14px]', spec.sides === k ? 'border-accent bg-accent text-accent-ink' : 'border-line')}>{t(`workout.clock.sides.${k}`)}</button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-        <p className="mt-3 text-[13px] text-ink-secondary">{t('workout.clock.totalTime', { time: formatClock(total) })}</p>
+        {isFight && <FightFields value={fight} onChange={setFight} />}
+        <p className="mt-3 text-[13px] text-ink-secondary" data-testid="clock-total">{t(countsUp(spec) ? 'workout.clock.totalMax' : 'workout.clock.totalTime', { time: formatClock(total) })}</p>
         <label className="mt-3 flex min-h-11 items-center gap-3 text-[14px]">
           <input type="checkbox" checked={voice} onChange={(e) => { setVoice(e.target.checked); setVoiceEnabled(e.target.checked) }} className="size-5" data-testid="clock-voice" />
           {t('workout.voice')}
         </label>
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mt-6">
-          <button type="button" onClick={start} disabled={!!run.conflict} data-testid="clock-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
+          <button type="button" onClick={start} disabled={!!run.conflict || !ready} data-testid="clock-start" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold disabled:opacity-45">
             <Play size={20} aria-hidden />{t('workout.start')}
           </button>
         </div>
@@ -210,11 +307,29 @@ export function ClockScreen() {
 
   // --- Läuft (Vollbild, Ansatz A) ---------------------------------------------------
   const paused = run.workout.pausedAt != null
-  const phaseLabel = !state || state.done ? t('workout.clock.done') : state.phase?.kind === 'prep' ? t('workout.clock.prep') : state.phase?.kind === 'rest' ? t('workout.clock.restPhase') : active?.kind === 'amrap' ? t('workout.clock.amrapLabel') : t('workout.clock.round', { n: state.round })
-  const roundsDone = active ? clockRoundsDone(active, state, data?.amrapRounds ?? 0) : 0
+  const phaseLabel = !state || state.done ? t('workout.clock.done') : state.phase?.kind === 'prep' ? t('workout.clock.prep') : state.phase?.kind === 'rest' ? t('workout.clock.restPhase') : state.phase?.kind === 'cooldown' ? t('workout.clock.cooldownPhase') : active?.kind === 'amrap' ? t('workout.clock.amrapLabel') : active && isTapped(active.kind) ? run.workout.title : t('workout.clock.round', { n: state.round })
+  const total = active ? totalRounds(active) : 0
+  const roundsDone = active ? clockRoundsDone(active, state, taps, log) : 0
+  const prefill = active ? clockPrefill(active, state, log) : null
+  const tapped = active != null && isTapped(active.kind)
+  const progress = tapped && active ? tapProgress(active, taps) : null
+  const working = state?.phase?.kind === 'work' && !state.done
+  const side = working && state ? sideInRound(parseFight(data?.fight).side, state.round) : null
+  const actions = data?.actions ?? []
+  const counting = parseFight(data?.fight).count
+  // Höchstens sechs Bedienelemente: wo während der Arbeit getippt wird, weicht «+10 s».
+  // Und eine gestoppte Zeit («auf Zeit») darf niemand zurückdrehen.
+  const tapping = counting || (active != null && countsUp(active)) || active?.kind === 'emom'
+  const up = active != null && countsUp(active) && working
   const punches = (data?.punches ?? []).reduce((a, b) => a + (b ?? 0), 0)
   // Was nach dieser Phase kommt, klein unter der Zahl.
-  const then = !state || state.done || !active ? null : state.phase?.kind === 'work' && active.restS > 0 && state.round < active.rounds ? t('stage.thenRest', { time: formatClock(active.restS) }) : state.phase?.kind === 'rest' || state.phase?.kind === 'prep' ? t('stage.thenWork', { time: formatClock(active.workS) }) : null
+  const next = active && state && !state.done ? clockPhases(active)[state.phaseIndex + 1] ?? null : null
+  const then = !next ? null : next.kind === 'work' ? (active && countsUp(active) ? null : t('stage.thenWork', { time: formatClock(next.durationS) })) : next.kind === 'rest' ? t('stage.thenRest', { time: formatClock(next.durationS) }) : t('workout.clock.thenCooldown', { time: formatClock(next.durationS) })
+  const hint = [
+    prefill && prefill.open.length > 0 ? t('workout.clock.openMinutes', { list: prefill.open.join(', ') }) : null,
+    data?.unseen && !tapped ? t('workout.clock.checkRounds') : null,
+    (data?.skipped?.length ?? 0) > 0 && !tapped ? t('workout.clock.cutShort', { list: [...new Set(data?.skipped)].join(', ') }) : null,
+  ].filter((x) => x != null).join(' ')
   // «+10 s»: die laufende Phase verlängern, nie über ihren Anfang hinaus.
   const rewindMs = state?.phase ? Math.min(10_000, Math.max(0, (elapsed - state.phase.startS) * 1000)) : 0
   const headline = `${run.workout.title}${state && !state.done ? ` · ${t('stage.left', { time: formatClock(Math.max(0, state.totalS - state.elapsedS)) })}` : ''}`
@@ -225,41 +340,58 @@ export function ClockScreen() {
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
       <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="clock-elapsed" onLock={() => setLocked(true)} />
       <p className={cn('mt-2 line-clamp-2 text-center text-[14px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', LAND_HIDE)} title={headline}>{headline}</p>
-      {active && active.kind !== 'amrap' && <Segments className={cn('mt-3', STAGE_COL, LAND_HIDE)} total={active.rounds} done={state?.done ? active.rounds : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />}
+      {active && !tapped && <Segments className={cn('mt-3', STAGE_COL, LAND_HIDE)} total={total} done={state?.done ? total : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />}
       {/* Ring: Anteil der verbleibenden Phase (Dauer bekannt), Endpunkt folgt dem Wert; ohne Phase nur die Glasscheibe.
           Bedienung im Ringfeld: +10 s links unten, Pause am Fuß der Scheibe, Weiter rechts unten. */}
       <StageRing
         fraction={state?.phase && !state.done && state.phase.durationS > 0 ? Math.min(1, state.remainingS / state.phase.durationS) : null}
         className={cn('my-auto shrink-0', !state?.done && 'kt-ring-lift')}
         controls={state?.done ? null : <>
-          <button type="button" onClick={() => run.rewind(rewindMs)} disabled={rewindMs <= 0} aria-label={t('stage.plus10')} data-testid="clock-rewind" className={cn(STAGE_BTN, 'kt-at-start size-14 text-[13px] font-semibold', LAND_HIDE)}><span className="flex flex-col items-center leading-none"><RotateCcw size={15} aria-hidden /><span className="mt-1">+10 s</span></span></button>
+          {!tapping && <button type="button" onClick={() => rewind(rewindMs)} disabled={rewindMs <= 0} aria-label={t('stage.plus10')} data-testid="clock-rewind" className={cn(STAGE_BTN, 'kt-at-start size-14 text-[13px] font-semibold', LAND_HIDE)}><span className="flex flex-col items-center leading-none"><RotateCcw size={15} aria-hidden /><span className="mt-1">+10 s</span></span></button>}
           <button type="button" onClick={() => (paused ? run.resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="clock-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[4.5rem]', LAND_HIDE)}>
             {paused ? <Play size={30} fill="currentColor" aria-hidden /> : <Pause size={30} fill="currentColor" aria-hidden />}
           </button>
-          {/* AMRAP hat eine Phase — «Weiter» hiesse beenden; die Ecke bleibt frei (höchstens sechs Bedienelemente). */}
-          {active?.kind !== 'amrap' && <button type="button" onClick={skip} aria-label={t('workout.clock.skip')} data-testid="clock-skip" className={cn(STAGE_BTN, 'kt-at-end size-14', LAND_HIDE)}><SkipForward size={22} aria-hidden /></button>}
+          {/* Angetippte Formen haben eine Arbeitsphase — «Weiter» hiesse beenden; die Ecke bleibt frei (höchstens sechs Bedienelemente). */}
+          {!(tapped && working) && <button type="button" onClick={skip} aria-label={t('workout.clock.skip')} data-testid="clock-skip" className={cn(STAGE_BTN, 'kt-at-end size-14', LAND_HIDE)}><SkipForward size={22} aria-hidden /></button>}
         </>}
       >
         <p className={cn('text-[19px] leading-tight font-semibold', state?.warn ? 'text-[var(--warning)]' : 'text-accent-text')} data-testid="clock-phase">{phaseLabel}</p>
         <p className={cn('k-value mt-2 text-ink', LAND_BIG)} data-testid="clock-time" aria-live="off">
-          {formatClock(state?.done ? 0 : (state?.remainingS ?? 0))}
+          {formatClock(state?.done ? 0 : up && state?.phase ? Math.floor(state.elapsedS - state.phase.startS) : (state?.remainingS ?? 0))}
         </p>
         {state?.warn && <p className="mt-1 text-[14px] font-semibold text-[var(--warning)]">{t('workout.clock.lastSeconds', { count: active?.warnS ?? 10 })}</p>}
+        {side && <p className="mt-1 text-[14px] text-ink-secondary" data-testid="clock-side">{t(`workout.clock.fight.side.${side}`)}</p>}
         {paused && <p className="mt-1 text-[14px] font-semibold text-ink-secondary" data-testid="clock-paused">{t('workout.paused')}</p>}
         {then && !paused && <p className={cn('mt-1 text-[14px] text-ink-secondary', LAND_HIDE)} data-testid="clock-then">{then}</p>}
       </StageRing>
       <div className={cn('mt-4 flex shrink-0 gap-2', STAGE_COL, LAND_HIDE)}>
-        {active && active.kind !== 'amrap' && <StageChip value={`${Math.min(active.rounds, Math.max(state?.round ?? 0, roundsDone))}/${active.rounds}`} label={t('stage.round')} testId="clock-chip-round" />}
-        {active?.kind === 'amrap' && <StageChip value={String(data?.amrapRounds ?? 0)} label={t('stage.rounds')} testId="clock-chip-round" />}
+        {active && !tapped && <StageChip value={`${Math.min(total, state?.round ?? 0)}/${total}`} label={t('stage.round')} testId="clock-chip-round" />}
+        {tapped && active && progress && <StageChip value={active.kind === 'amrap' ? String(progress.rounds) : `${progress.rounds}/${active.kind === 'ladder' ? (active.steps?.length ?? 0) : active.rounds}`} label={t(active.kind === 'ladder' ? 'workout.clock.stepsDone' : 'stage.rounds')} testId="clock-chip-round" />}
+        {progress?.stepReps != null && <StageChip value={`${progress.stepReps}`} label={t(active?.sides === 'each' ? 'workout.clock.nowEach' : 'workout.clock.now')} testId="clock-now" />}
+        {progress?.reps != null && <StageChip value={String(progress.repsPerSide ?? progress.reps)} label={t(progress.repsPerSide != null ? 'workout.clock.doneEach' : 'workout.clock.doneReps')} testId="clock-reps" />}
         {punches > 0 && <StageChip value={String(punches)} label={t('stage.punches')} />}
       </div>
       <div className={cn('mt-2 grid shrink-0 grid-cols-2 gap-2.5', STAGE_COL, LAND_HIDE)}>
-        {active?.kind === 'amrap' && !state?.done && (
-          <button type="button" onClick={() => data && run.setData({ ...data, amrapRounds: data.amrapRounds + 1 })} data-testid="clock-amrap-round" className="kt-chip col-span-2 min-h-16 text-[18px] font-semibold text-ink">
-            {t('workout.clock.amrapTap', { n: data?.amrapRounds ?? 0 })}
+        {tapped && active && progress && !state?.done && state?.phase?.kind !== 'prep' && (
+          <div className="col-span-2 flex gap-2.5">
+            {taps > 0 && <button type="button" onClick={() => patchData({ taps: taps - 1 })} aria-label={t('workout.clock.untap')} data-testid="clock-untap" className="kt-chip min-h-16 w-16 text-[22px] font-semibold text-ink">−1</button>}
+            <button type="button" disabled={progress.finished} onClick={() => { patchData({ taps: taps + 1 }); if (tapProgress(active, taps + 1).finished) { run.pause(); setFinishing(true) } }} data-testid={active.kind === 'amrap' && !active.steps ? 'clock-amrap-round' : 'clock-tap'} className="kt-chip min-h-16 flex-1 text-[18px] font-semibold text-ink disabled:opacity-45">
+              {active.steps ? t(active.kind === 'ladder' ? 'workout.clock.tapStep' : 'workout.clock.tapStation') : t('workout.clock.amrapTap', { n: progress.rounds })}
+            </button>
+          </div>
+        )}
+        {active && (active.openWork || active.kind === 'emom') && working && state && (
+          <button type="button" disabled={log.confirmed?.[state.round] != null} onClick={confirm} data-testid="clock-confirm" className="kt-chip col-span-2 min-h-16 text-[18px] font-semibold text-ink disabled:opacity-45">
+            {t(active.openWork ? 'workout.clock.sprintDone' : log.confirmed?.[state.round] != null ? 'workout.clock.minuteTicked' : 'workout.clock.minuteDone')}
           </button>
         )}
-        {planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' && data && <PunchCounter running={!paused && !state?.done && state?.phase?.kind === 'work'} round={state?.round ?? 0} counts={data.punches} onCount={(round, n) => { const punches = [...data.punches]; punches[round] = n; run.setData({ ...data, punches }) }} />}
+        {counting && !state?.done && state != null && state.round > 0 && (
+          <div className="col-span-2 flex gap-2.5">
+            {(actions[state.round - 1] ?? 0) > 0 && <button type="button" onClick={() => patchData({ actions: countAction(actions, state.round, -1) })} aria-label={t('workout.clock.fight.less')} data-testid="clock-action-minus" className="kt-chip min-h-14 w-14 text-[20px] font-semibold text-ink">−1</button>}
+            <button type="button" onClick={() => patchData({ actions: countAction(actions, state.round, 1) })} data-testid="clock-action" className="kt-chip min-h-14 flex-1 text-[16px] font-semibold text-ink">{t('workout.clock.fight.tap', { n: actions[state.round - 1] ?? 0 })}</button>
+          </div>
+        )}
+        {planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' && data && !tapped && !counting && <PunchCounter running={!paused && !state?.done && state?.phase?.kind === 'work'} round={state?.round ?? 0} counts={data.punches} onCount={(round, n) => { const punches = [...data.punches]; punches[round] = n; run.setData({ ...data, punches }) }} />}
       </div>
       <div className={cn('mt-2 shrink-0', STAGE_COL, LAND_HIDE)}>
         {state?.done || paused ? (
@@ -274,10 +406,13 @@ export function ClockScreen() {
       {finishing && active && (
         <FinishSheet
           title={run.workout.title}
-          stats={[{ label: t('stage.duration'), value: formatClock(elapsed), testId: 'finish-stat-duration' }, ...(punches > 0 ? [{ label: t('stage.punches'), value: String(punches) }] : [])]}
+          stats={[{ label: t('stage.duration'), value: formatClock(trainedS), testId: 'finish-stat-duration' }, ...(punches > 0 ? [{ label: t('stage.punches'), value: String(punches) }] : [])]}
           fields={RESULT_FIELDS[active.kind]}
-          initial={{ rounds: roundsDone }}
-          measured={['rounds']}
+          initial={prefill ?? { rounds: roundsDone }}
+          // «Gemessen» nur, was die Uhr oder ein Tipp wirklich belegt.
+          measured={data?.unseen && !tapped ? [] : ['rounds']}
+          hint={hint || null}
+          noteMax={Math.max(20, Math.min(150, NOTE_ROOM - (back ? 80 : run.workout.title.length) - (autoNote ? autoNote.length + 3 : 0) - 3))}
           onSave={save}
           onDiscard={() => { run.clear(); navigate(back ?? '/plan') }}
           onCancel={() => setFinishing(false)}

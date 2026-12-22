@@ -23,6 +23,7 @@ import { methodChoicesFor } from '@/data/protocolV1'
 import { hasErrors, isDay, valueIssues } from '@/domain/validation'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
 import { kioskSupported } from '@/domain/kiosk'
+import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
@@ -190,6 +191,8 @@ export function GroupTestScreen() {
           <LimitNotice limit={stationSave.limit} compact />
         </div>
       )}
+
+      <MaxTestWarning test={test} />
 
       <div className={cn('grid gap-3', entering && 'lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:items-start lg:gap-x-5')}>
         <div className="flex min-w-0 flex-col gap-3">

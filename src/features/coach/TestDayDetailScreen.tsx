@@ -27,6 +27,7 @@ import { consentStatus } from '@/domain/consent'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { useSportName } from './RosterFilter'
 import { kioskSupported } from '@/domain/kiosk'
+import { heatSensitive, needsEffortConfirmation } from '@/features/tests/preparation'
 import { procedureFor } from '@/data/testProcedure'
 import { formatDate } from '@/lib/format'
 import type { AppLocale } from '@/types/domain'
@@ -543,7 +544,7 @@ function StationSheet({
   const { procedure } = procedureFor(test)
 
   return (
-    <section className="break-after-page px-2 py-4">
+    <section className="break-after-page px-2 py-4" data-testid="station-sheet">
       <p className="readout text-[11px] font-medium">
         {day.title || t('testDay.title')} · {day.plannedOn}
       </p>
@@ -561,6 +562,10 @@ function StationSheet({
         )}
         <dt className="font-semibold">{t('procedure.valid')}</dt>
         <dd>{procedure.valid.map((v) => pick(v, locale)).join(' ')}</dd>
+        <dt className="mt-1 font-semibold">{t('prep.abort')}</dt>
+        <dd>{procedure.abort.map((a) => pick(a, locale)).join(' ')}</dd>
+        {needsEffortConfirmation(test) && <dd className="mt-1 font-semibold">{t('prep.groupWarning')}</dd>}
+        {heatSensitive(test) && <dd className="font-semibold">{t('prep.heat')}</dd>}
       </dl>
 
       <table className="mt-4 w-full border-collapse text-[12px]">

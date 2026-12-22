@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { clampResult, clockRoundsDone, EMPTY_RESULT, resultFields, totalReps } from '../src/domain/workoutResult'
+import { clampResult, EMPTY_RESULT, resultFields, totalReps } from '../src/domain/workoutResult'
+import { clockRoundsDone } from '../src/domain/clockResult'
 import { clockAt, CLOCK_PRESETS, normalizeClock } from '../src/domain/workoutClock'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 

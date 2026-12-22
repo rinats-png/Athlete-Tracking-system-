@@ -142,7 +142,6 @@ test('7 Sprachen: Zahlen wie im Deutschen (ohne Marathon, siehe A08-3)', () => {
 })
 
 test('Mangel A08-3: Marathonstrecke in da und es als 42,195 km', () => {
-  test.fail(true, 'Mangel A08-3: da/es zeigen «42.195 km» (Punkt ist dort Tausendertrennzeichen)')
   expect(numberDiffs('marathon_finish_time')).toEqual([])
 })
 
@@ -183,7 +182,6 @@ const CONTRADICTIONS: [string, string, () => void][] = [
 ]
 for (const [id, title, check] of CONTRADICTIONS) {
   test(`Mangel ${id}: ${title}`, () => {
-    test.fail(id !== 'A08-6', `Mangel ${id}: Widerspruch in Anleitung/Feld`)
     check()
   })
 }
@@ -262,7 +260,6 @@ test('Maximaltest: Uhr erst nach Bestätigung; vorhandenes Ergebnis mit Datum un
 // A08-1 (Versuchstabelle überschreibt die Eingabe) ist behoben: alle 14 Tests stehen in `abnahme-versuche.spec.ts`.
 
 test('Mangel A08-2: Marsch unter Last über 10 km lässt sich eintragen', async ({ page }) => {
-  test.fail(true, 'Mangel A08-2: Feld Distanz erlaubt höchstens 2000 m; 10 000 m sperrt das Speichern')
   await start(page)
   await open(page, '/tests/loaded_march')
   const form = page.locator('#ergebnis-erfassen')
@@ -316,7 +313,6 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 test('Mangel A08-13: Durchführungsseite des Beep-Tests passt in 320 px', async ({ page }) => {
-  test.fail(true, 'Mangel A08-13: /tests/beep_test_20m läuft bei 320 px um 63 px über')
   await page.setViewportSize({ width: 320, height: 720 })
   await start(page, 'de', 'light')
   await open(page, '/tests/beep_test_20m')

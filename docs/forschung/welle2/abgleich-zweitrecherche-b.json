@@ -731,7 +731,7 @@
    "begruendung": "Die Stufen des Handbuchs stimmen mit den Stufen der Herkunftsseite überein; dort gelten sie für den einbeinigen Wandsitz und beruhen ausdrücklich auf persönlicher Erfahrung statt auf Messdaten. Das Handbuch setzt sie über einen beidbeinigen Test, sie wären für die App also auch bei freier Lizenz falsch. Verglichen wurde mit der heutigen Fassung der Herkunftsseite.",
    "fehler_im_paket": [
     {
-     "stelle": "Testpruefung-123.csv, wall_sit_hold, url",
+     "stelle": "Prüftabelle, wall_sit_hold, url",
      "paket_sagt": "https://www.specialolympics.ca/sites/default/files/SOBC_FunctionalTestingManual_2022.pdf#page=14",
      "original_sagt": "Adresse liefert 404; abrufbar ist https://specialolympics.ca/media/qkmnidc0/sobc-functionaltestingmanual-apr2022.pdf",
      "fundstelle": "eigener Abruf"
@@ -3593,7 +3593,7 @@
      "url": "https://doi.org/10.18710/PJONBM",
      "gelesen": "ReadMe, Datendatei (Zählung und Abgleich mit Artikeltabelle), gespeicherte Repositoriumsangaben; PLoS-Artikel: Methode, Tab. 1, Datenerklärung, Zusatzdatei S1. IJSPP-Artikel nicht im Volltext.",
      "population": "Norwegische Nationalkader, 23 Sportarten, Tests 1995–2018 (Repositorium: 1995–2017)",
-     "n": "666 Personen, nicht Läufe: 666 Zeilen mit 666 verschiedenen IDs, je Person der beste Lauf; 420 Männer, 246 Frauen. n>=30 je Sportart und Geschlecht nur: Fussball W 93 (40 m: 92 nutzbar) und M 57, Eishockey M 34, Kampfsport M 32, Handball W 32",
+     "n": "Laut Artikel 666 Personen, je Person der beste Lauf. Zählungen aus der Datei stehen wegen der offenen Rechte nicht hier.",
      "kennzahl": "Kumulierte Zeiten 10/20/30/40 m je Person; 20–40 m nur als Differenz, hier nicht gerechnet",
      "protokollvergleich": "Abschnitt 20–40 m eines maximalen 40-m-Laufs aus dem Stand, Halle, Schranken je 10 m, neue Versuche bis zum Plateau. App: eigener Test mit etwa 20–30 m Anlauf, drei Versuche. 20 m Anlauf liegt am unteren Rand der App-Spanne; der Artikel nennt für Mannschaftssportler das Tempomaximum erst bei etwa 25–30 m, für Sprinter später. Der Abschnitt enthält also noch Beschleunigung und ist kein MSS-Wert. Startsystem und der Zuschlag von 0,5 s heben sich in der Differenz auf; der Wechsel der Schrankentechnik 2011 bleibt.",
      "lizenz": "CC0 1.0 laut Repositorium; Berechtigung wegen gegenteiliger Eigentümeraussage offen",
@@ -3651,7 +3651,7 @@
     "readme_woertlich": "This file contains anonymized data from the Norwegian Olympic Federation’s sprint test database.",
     "eingestellt_von": "Depositor: Seiler (Mitautor, Universität Agder). Autoren: Haugen und Breitschädel (Verband laut Affiliation), Seiler. Produzent: Norwegian Olympic Federation; Verteiler: University of Agder. Das ReadMe enthält keine Rechte- oder Zustimmungserklärung des Verbands.",
     "zeitfolge": "Artikel angenommen 03.04.2019; Hinterlegung 24.06.2019; Artikel erschienen 24.07.2019; Datensatz öffentlich 19.05.2020; Fassung 1.1 am 28.09.2023. Die CC0-Veröffentlichung liegt also nach der Sperraussage, ein Widerruf der Aussage ist nicht dokumentiert.",
-    "datenvergleich": "Gleiche DOI, 666 Personen, Fallzahl in allen Sportart-Geschlecht-Zellen gleich Tab. 1. Mittel stimmen bis auf Rundung, ausser Fussball W 40 m (Datei enthält einen unmöglichen Wert, Tab. 1 offenbar ohne ihn), kleinen Abweichungen bei Telemark M (bis 0,02 s) und Fussball M (0,01 s). Der Datensatz ist damit praktisch der Artikelbestand.",
+    "datenvergleich": "Gleiche DOI; der Datensatz ist praktisch der Artikelbestand. Einzelheiten stehen wegen der offenen Rechte nicht hier.",
     "fuer_die_freigabe": "Dieselbe Datenerklärung nennt die DOI und sagt, Forschende könnten die Quelle zur Überprüfung nutzen (also nur Replikation). Spätere öffentliche Freigabe durch einen Mitautor in einem institutionellen Repositorium; zwei von drei Autoren beim Verband; Verband als Produzent genannt; seit 2020 öffentlich.",
     "dagegen": "Zugehörigkeit zum Verband ist keine belegte Vertretungsmacht. Der Grund der Sperre war Wiedererkennbarkeit; CC0 regelt Urheber- und Datenbankrechte, nicht den Datenschutz. Sportart, Geschlecht, Alter und Körpermasse stehen je Person in der Datei; der Artikel nennt fehlende Einwilligung (bestehende Trainingsdaten).",
     "ergebnis": "Vorbehalt bleibt, Entscheidung beim Betreiber.",
@@ -3663,7 +3663,7 @@
     "empfehlung": "A bis zu einer Bestätigung nach C",
     "nicht_geprueft": "Live-Abruf des Repositoriums heute gesperrt (403), daher gespeicherte Schnittstellenantwort desselben Tages und DataCite live; Unterschiede zwischen Fassung 1.0 und 1.1 sowie Hinterlegungsvertrag nicht am Original gelesen."
    },
-   "pruefnotiz": "Paketangabe 665 auswertbare Läufe bestätigt (eine Zeile ausgeschlossen). Die 324 schnelleren Schlussabschnitte sind mit der auf 0,01 s gerundeten Textdatei nicht nachvollziehbar (dort 350); das Paket nutzt die ungerundete Tabelle, daher kein Fehler festgestellt."
+   "pruefnotiz": "Zählungen des Pakets geprüft, kein Fehler festgestellt. Die Zahlen stehen wegen der offenen Rechte nicht hier."
   },
   {
    "test": "shuttle_5x5m",
@@ -4758,7 +4758,7 @@
    "begruendung": "Zeitraster 3 x 30 s mit 20 s Pause (130 s) und Index 1 entsprechen der App, geworfen wird aber eine Puppe, und die Gruppen haben nur 13 und 16 Personen. Die Puppenvariante trägt weiterhin unsere Quelle Marković 2022. Durchgang 2 ist vorermüdet und zählt nicht für den App-Test.",
    "fehler_im_paket": [
     {
-     "stelle": "Detailzahlen.csv, SWFT-Zeilen, Geschlecht",
+     "stelle": "Zahlenauszug, SWFT-Zeilen, Geschlecht",
      "paket_sagt": "k. A. im Methodenabschnitt",
      "original_sagt": "nur männliche Teilnehmer",
      "fundstelle": "Abschnitt 4.3",

@@ -1,12 +1,50 @@
 # Regression 22.12.: Zweig `cloud/regression-2212`
 
-**Zwischenstand** (Zeiten in UTC). Lauf 1 ist ausgewertet, Lauf 2 läuft noch. Nichts ist damit abgenommen.
+**Zwischenstand 18:50 UTC.** Läufe 1 und 2 sind ausgewertet; von Lauf 3 ist phone fertig, getrennte Viewports, desktop, tablet und Querformat folgen. Nichts ist damit abgenommen.
 
 | Lauf | geprüfter Stand | Zustand |
 |---|---|---|
-| 1 | `87e91cd` (`cloud/integration` bei Start) | Telefon, getrennte Viewports und Desktop fertig; Tablet abgebrochen für den Stand-Wechsel; Querformat nicht gestartet |
-| 2 | `ec72439` mit den Korrekturen dieses Zweigs | läuft: Telefon, getrennte Viewports, Tablet, Querformat |
-| 3 | neuester `cloud/integration` | folgt nach Lauf 2 |
+| 1 | `87e91cd` | phone, getrennte Viewports, desktop fertig |
+| 2 | `ec72439` mit den Korrekturen dieses Zweigs | phone fertig; übrige Projekte zugunsten von Lauf 3 nicht gestartet |
+| 3 | `54f13c3` (`cloud/integration`, enthält `5b2f604`) | läuft: phone (3948 Fälle), getrennte Viewports, desktop, tablet, Querformat |
+
+Statische Prüfungen auf `54f13c3`: lint, security, sieben Sprachdateien, Referenzbasis (175 Einträge) und Prüfbau grün;
+`npm audit` 4 moderate.
+
+## Lauf 3 (`54f13c3`), phone: 3912 bestanden, 17 rot, 19 ausgelassen (91 min)
+
+Vergleich gegen Lauf 1 (`87e91cd`: 3650 / 7 / 19, 3676 Fälle). Zuordnung durch Einzelläufe auf `5b2f604`, `f4b3875`, `b76c2b1`.
+
+| Fall | neu durch | Einordnung | Stand |
+|---|---|---|---|
+| `a11y-axe` (8 Fälle, hell) | `609b11a` (Design 17B, `fdecc9a`) | **echter Fehler**: Kontrast, Karte «Nächster Test» | behoben; 2 der 8 Fälle am neuen Bau grün |
+| `security.spec.ts:147` | `581bd2b` (gestufte Bewertung) | Projektregel verletzt: Literaturlink ohne `noopener` (`noreferrer` allein schützt im Browser bereits) | behoben; grün |
+| `fuelNav.spec.ts:28` | `609b11a` (Leiste mit vier Bereichen) | Prüffall veraltet | behoben; grün |
+| `planTorAblauf.spec.ts:82`, `:141` | `b76c2b1` (Messvarianten) | Prüffall veraltet: Griffkraft mit 18/19 Jahren ist nur noch Orientierung, die Lücke des Testbestands entsteht nicht mehr | **offen**: Testbestand braucht eine andere belegte Referenz |
+| `umbau-coach-reste.spec.ts:86` | `b76c2b1` | wie oben: kein Referenzstempel | **offen** |
+| `umbau-maengel.spec.ts:240` (M7) | `b76c2b1` | wie oben: keine Zielstufe | **offen** |
+| `loading.spec.ts:48`, `:61` | `5f128ea` (Netz wird ohne eingeordnete Achse nicht gezeichnet), zusammen mit dem Demobestand ohne belegte Achse | Prüffall bzw. Demobestand veraltet | **offen** |
+| `r12BandWorker.spec.ts:96` | schon in Lauf 1 | Umgebung (Platzhalter-Backend) | unverändert |
+
+Die Einordnung «veraltet» bei `b76c2b1` stützt sich auf die Zusammenführungsnachricht («Griffkraft-Referenzen an die
+Körperhaltung gebunden, 18–19 Orientierung») und den Zuschnitt der Testbestände; fachlich gegengeprüft ist sie nicht.
+
+Aus Lauf 1 auf `54f13c3` grün: `advantage:65`, `handover`, `r12Performance`, `r12Belastung`, Pixel-Ablauf. Die vorab
+gemeldeten Fälle `umbau-maengel:307`, `:354` und `calendarFeed:216` waren in diesem Lauf nicht rot.
+
+## Speichertrend `r12Belastung.spec.ts:543`: geklärt, kein Leck
+
+Einzellauf auf `54f13c3` ohne Nebenlast: JS-Objekte +0,48 KB je Zyklus (Schwelle 10 KB), ab Zyklus 11 flach
+(6268 bis 6276 KB), grün. Die roten Werte aus Lauf 1 (13,5 KB) entstanden unter Last. Auch in Lauf 2 war der Fall grün.
+
+## Lauf 2 (`ec72439`), phone: 3792 bestanden, 5 rot, 19 ausgelassen (71 min)
+
+| Fall | Einordnung |
+|---|---|
+| `advantage.spec.ts:65` | bekannt aus Lauf 1; laut Koordination in `64d1407` behoben, Lauf 3 bestätigt das noch |
+| `r12BandWorker.spec.ts:96` | Umgebung (Platzhalter-Backend), siehe unten |
+| `loading.spec.ts:48` und `:61` | neu gegenüber Lauf 1; Diagramm «Leistungsprofil» fehlt; Ursache offen, Vergleich mit Lauf 3 folgt |
+| `umbau-w3-nav.spec.ts:310` | neu gegenüber Lauf 1; `/plan/frei/neu` nicht rechtzeitig sichtbar; Ursache offen |
 
 ## Umgebung und Last
 
@@ -51,7 +89,7 @@ Ergebnisse und keine roten Fälle.
 | `r12-ablauf-rest.spec.ts:188` | desktop | Prüffallfehler | ab 1024 px ist der Profil-Eintrag der Kopfzeile ausgeblendet und hat keinen zugänglichen Namen | behoben; auf desktop einzeln grün |
 | `r12BandWorker.spec.ts:96` | phone, desktop | Umgebung (Platzhalter-Backend) | CSP aus `public/_headers` erlaubt nur die echte Backend-Herkunft. Gegenprobe mit vorübergehend ergänzter Platzhalter-Herkunft: grün; Datei zurückgesetzt | kein Produktfehler; unverändert, bleibt mit Platzhalter-Bau rot |
 | `advantage.spec.ts:65` | phone, desktop | Folge einer Produktänderung | einzeln rot; grün auf `ae006b9`, rot ab `503bded`, also seit der Rücknahme der Altvergleiche (`2ac2089`) | **offen**, siehe unten |
-| `r12Belastung.spec.ts:543` (Videoanalyse) | phone, desktop | **offen** | JS-Objekte wachsen um rund 13,5 KB je Zyklus (Schwelle 10 KB); auf phone einzeln wiederholt, aber neben der laufenden Suite | weder Leck noch Last belegt; Wiederholung ohne Nebenlast folgt |
+| `r12Belastung.spec.ts:543` (Videoanalyse) | phone, desktop | Last (siehe oben geklärt) | JS-Objekte wachsen um rund 13,5 KB je Zyklus (Schwelle 10 KB); auf phone einzeln wiederholt, aber neben der laufenden Suite | Einzellauf ohne Nebenlast grün |
 
 **`advantage.spec.ts:65`:** Im Demobestand entsteht keine Rangfolge der Anforderungslücke mehr, weil dem Demo-Athleten die
 belegten Referenzen fehlen. Die Werte sind zu Recht zurückgezogen (keine Referenz ohne Quelle). Offen ist, ob der
@@ -81,6 +119,8 @@ Demobestand angepasst wird oder die Demo diese Fläche ohne Rangfolge zeigt. Der
 
 - `tests/handover.spec.ts`, `tests/r12Performance.spec.ts`, `tests/r12-ablauf-rest.spec.ts`
 - `scripts/pixel/lib/ablauf.mjs`
+- `tests/fuelNav.spec.ts`
+- `src/components/signature/NextTestCard.tsx` (volle Deckkraft des Begründungstextes), `src/features/shared/DevelopmentBlock.tsx` (`noopener`)
 
 `src/lib/supabase` und `src/domain/sync*` wurden nicht geändert.
 

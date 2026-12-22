@@ -124,13 +124,15 @@ Beurteilt: 96 von 96 Tests.
 
 ## Fehler in der Zweitrecherche, am Original bestätigt
 
+Nachgeprüfte Fassung mit Schwere und Korrektur: [PAKETFEHLER.md](PAKETFEHLER.md). Der Punkt zu `margaria_kalamen_stair` ist dort zurückgenommen.
+
 | Test | Stelle | dort steht | Original | Fundstelle |
 |---|---|---|---|---|
 | gi_grip_hang | grenze und aktion | KYDON beschreibe den Hang mit gestreckten Armen, darum Zusammenlegung aussetzen | Die App verlangt gebeugte Ellenbogen und das Kinn über den Händen; der Versuch endet, wenn sich die Arme strecken. Das gilt auch in dem Codestand, auf den das Paket selbst verlinkt. | src/data/testCatalogExtended.ts, slug gi_grip_hang, summary und instructions (heute und Stand aac2f64) |
 | grip_hang_time | rechte | Rechte für beide Quellen offen | Falsch nur für die Kletterübersicht: Sie steht unter CC BY 4.0. Für die Webseite ist die Angabe nicht falsch. | PMC8931302, Lizenzblock; Crossref 10.3389/fspor.2022.847447 |
 | overhead_press_1rm | rechte | Rechte für die Weiterverwendung offen | Beide verlinkten Übersichten stehen unter CC BY 4.0 | PMC6548056 und PMC7367986, jeweils Lizenzblock; Crossref zu beiden DOI |
 | bear_complex | grenze (daraus folgend aktion) | KYDON werte eine einzelne Abfolge, daher andere Belastungsdauer | Die App beschreibt selbst 5 Runden zu 7 Wiederholungen ohne Unterbrechung und wertet die schwerste vollständige Runde, also dasselbe Format wie die Webseite. Das gilt auch in dem vom Paket verlinkten Codestand. | src/data/testCatalog.ts, slug bear_complex, summary (heute und Stand aac2f64); wodwell.com/wod/bear-complex, Seitenbeschreibung in den Metadaten |
-| wall_sit_hold | Testpruefung-123.csv, wall_sit_hold, url | https://www.specialolympics.ca/sites/default/files/SOBC_FunctionalTestingManual_2022.pdf#page=14 | Adresse liefert 404; abrufbar ist https://specialolympics.ca/media/qkmnidc0/sobc-functionaltestingmanual-apr2022.pdf | eigener Abruf |
+| wall_sit_hold | Prüftabelle, wall_sit_hold, url | https://www.specialolympics.ca/sites/default/files/SOBC_FunctionalTestingManual_2022.pdf#page=14 | Adresse liefert 404; abrufbar ist https://specialolympics.ca/media/qkmnidc0/sobc-functionaltestingmanual-apr2022.pdf | eigener Abruf |
 | casualty_drag_20m | rechte | Übernahmerechte offen | Die Hauptquelle nennt ihre Lizenz ausdrücklich: CC BY-NC-ND 4.0, also keine Übernahme | PMC11369343, Lizenzabsatz; Crossref |
 | triathlon_sprint_time | url | Offizielle Ergebnisliste unter der angegebenen PDF-Adresse | Adresse antwortet mit HTTP 404; Aussagen zu den Spalten sind nicht prüfbar | Eigener Abruf am 22.12.2026 (UTC) |
 | margaria_kalamen_stair | url2 (PMC3806174) | Zweiter Link zum Test, ohne Erläuterung | Übersichtsarbeit zu Leistungsmerkmalen; der Test kommt in einem Satz vor, ohne Werte und ohne das abgewandelte Protokoll | PMC3806174, Volltext |
@@ -148,7 +150,7 @@ Beurteilt: 96 von 96 Tests.
 | repeated_throws_30s | repeated_throws_30s, rechte | Nutzungsrechte offen | CC BY | Titelseite des Zeitschriften-PDF |
 | fatigue_circuit_4x30s | fatigue_circuit_4x30s, rechte | Offen – vor Übernahme klären (beim Tritttest steht für dieselbe Arbeit CC BY-NC) | CC BY-NC 4.0 | Artikelseite ojs.srce.hr, Lizenzblock |
 | sprawl_test_60s | sprawl_test_60s, rechte | Übernahmerechte offen | CC BY für beide Übersichten | PMC5902544 und PMC6419021, Lizenztext |
-| zusatz_special_wrestling_fitness_test | Detailzahlen.csv, SWFT-Zeilen, Geschlecht | k. A. im Methodenabschnitt | nur männliche Teilnehmer | Abschnitt 4.3 |
+| zusatz_special_wrestling_fitness_test | Zahlenauszug, SWFT-Zeilen, Geschlecht | k. A. im Methodenabschnitt | nur männliche Teilnehmer | Abschnitt 4.3 |
 
 ## Geprüfte Quellen
 
