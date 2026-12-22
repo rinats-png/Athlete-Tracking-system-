@@ -5030,9 +5030,10 @@
         "wristsOverhead": "Hænder over hovedet",
         "flight": "Fødder fri af gulvet"
       },
+      "criterionNote": "KYDON-regel, ikke videnskabeligt gennemgået: Kameraet sammenligner kun ledpunkter. Det er ingen dommerkendelse og kan være for mildt.",
       "criterionTally": "{{criterion}}: nået i {{yes}} af {{of}} gent.",
       "criterion": {
-        "ipf_squat_depth": "Dybde efter IPF-konkurrenceregel"
+        "ipf_squat_depth": "Hoftepunkt under knæpunkt"
       },
       "unreviewed": "Regel ikke gennemgået · forhåndsvisning",
       "say": {
@@ -5040,7 +5041,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Mål nået.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Konkurrencedybde ikke nået."
+          "ipf_squat_depth": "{{count}}. Hoftepunktet ikke under knæpunktet."
         }
       },
       "flip": "Skift kamera",

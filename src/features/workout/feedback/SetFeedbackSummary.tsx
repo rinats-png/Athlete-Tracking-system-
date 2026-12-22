@@ -17,7 +17,7 @@ import { hintDetail, hintText, referenceSummaryLines, rejectedReasonText, signed
  * «Übernehmen» trägt die Wiederholungszahl ins Satz-Log wie bisher «Satz
  * fertig»; gespeichert wird sonst nichts.
  */
-export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: SetSummary; name: string; count: number; onDone: () => void }) {
+export function SetFeedbackSummary({ summary, name, count, criterionNote = false, onDone }: { summary: SetSummary; name: string; count: number; criterionNote?: boolean; onDone: () => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const unit = unitSymbol(summary.unit)
@@ -131,6 +131,7 @@ export function SetFeedbackSummary({ summary, name, count, onDone }: { summary: 
         )}
 
         <h3 className="mt-4 text-[15px] font-semibold">{t('feedback.sum.hints')}</h3>
+        {criterionNote && <p className="mt-1 text-[12px] text-ink-secondary" data-testid="feedback-summary-criterion-note">{t('workout.camera.criterionNote')}</p>}
         {summary.hints.length === 0 ? (
           <p className="mt-1 text-[14px] text-ink-secondary" data-testid="feedback-summary-nohints">{t('feedback.sum.noHints')}</p>
         ) : (

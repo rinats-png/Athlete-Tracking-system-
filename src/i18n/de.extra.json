@@ -5030,9 +5030,10 @@
         "wristsOverhead": "Hände über dem Kopf",
         "flight": "Füße vom Boden"
       },
+      "criterionNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera vergleicht nur Gelenkpunkte. Das ist kein Kampfrichterurteil und kann zu großzügig sein.",
       "criterionTally": "{{criterion}}: {{yes}} von {{of}} Wdh erreicht",
       "criterion": {
-        "ipf_squat_depth": "Tiefe nach IPF-Wettkampfregel"
+        "ipf_squat_depth": "Hüftpunkt unter Kniepunkt"
       },
       "unreviewed": "Regel ungeprüft · Vorschau",
       "say": {
@@ -5040,7 +5041,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Ziel erreicht.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Tiefe nach Wettkampfregel nicht erreicht."
+          "ipf_squat_depth": "{{count}}. Hüftpunkt nicht unter dem Kniepunkt."
         }
       },
       "flip": "Kamera wechseln",

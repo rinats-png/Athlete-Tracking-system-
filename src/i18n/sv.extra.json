@@ -5030,9 +5030,10 @@
         "wristsOverhead": "Händer över huvudet",
         "flight": "Fötter från golvet"
       },
+      "criterionNote": "KYDON-regel, inte vetenskapligt granskad: Kameran jämför bara ledpunkter. Det är inget domarbeslut och kan vara för generöst.",
       "criterionTally": "{{criterion}}: nått i {{yes}} av {{of}} rep",
       "criterion": {
-        "ipf_squat_depth": "Djup enligt IPF:s tävlingsregel"
+        "ipf_squat_depth": "Höftpunkt under knäpunkt"
       },
       "unreviewed": "Regel ej granskad · förhandsvisning",
       "say": {
@@ -5040,7 +5041,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Målet nått.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Tävlingsdjup inte nått."
+          "ipf_squat_depth": "{{count}}. Höftpunkten inte under knäpunkten."
         }
       },
       "flip": "Byt kamera",
