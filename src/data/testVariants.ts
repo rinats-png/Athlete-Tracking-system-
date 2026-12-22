@@ -62,6 +62,8 @@ export const VARIANT_CODES = {
   fvForm: { 1: 'friction_4x7_s_2_to_5_kg', 2: 'other' },
   /** Stufung und Schwellenmodell gehören zusammen: jede andere Verbindung ist ein anderer Test */
   lactateForm: { 1: 'treadmill_4_mmol', 2: 'treadmill_mod_dmax', 3: 'other' },
+  /** Anlauf vor der fliegenden 20-m-Messstrecke, aus dem Stand; 20 m ist auch der Abschnitt 20–40 m eines 40-m-Sprints */
+  flyingRunUp: { 1: 'standing_20_m', 2: 'standing_30_m', 3: 'other' },
 } as const satisfies Record<string, Record<number, string>>
 
 export type VariantKey = keyof typeof VARIANT_CODES

@@ -319,7 +319,14 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     slug: 'flying_sprint_20m',
     primaryMetric: 'durationSeconds',
     primaryUnit: 's',
-    fields: [{ key: 'durationSeconds', type: 'number', unit: 's', required: true, min: 1.5, max: 6, step: 0.01 }, RPE],
+    fields: [
+      { key: 'durationSeconds', type: 'number', unit: 's', required: true, min: 1.5, max: 6, step: 0.01 },
+      // Wahlweise ein 40-m-Sprint: die Zeit entsteht aus der Differenz (`domain/flyingSplits.ts`).
+      { key: 'split20S', type: 'number', unit: 's', required: false, min: 1.5, max: 10, step: 0.01 },
+      { key: 'split40S', type: 'number', unit: 's', required: false, min: 3, max: 16, step: 0.01 },
+      variantField('flyingRunUp'),
+      RPE,
+    ],
     protocol: { mode: 'attempts', attempts: 3, targetDistanceM: 20 },
     requiresBodyWeight: false,
     // Über 20 m fliegend ist Handstoppung ungeeignet (Haugen & Buchheit 2016).
@@ -333,8 +340,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
       en: '20 m timed zone after a run-up. The result is the average speed over these 20 m, an approximation of maximal sprint speed (MSS). Momentary peak speed can be higher.',
     },
     instructions: {
-      de: 'Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen. Anlauflänge festhalten und bei jeder Messung gleich lassen.',
-      en: 'About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest. Record the run-up length and keep it the same every time.',
+      de: 'Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen. Anlauflänge festhalten und bei jeder Messung gleich lassen. Du kannst auch einen 40-m-Sprint aus dem Stand mit Schranken bei 20 m und 40 m laufen und beide Zeiten eintragen.',
+      en: 'About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest. Record the run-up length and keep it the same every time. You can also run a 40 m sprint from a standing start with gates at 20 m and 40 m and enter both times.',
     },
     equipmentIds: [['timing_gates'], ['tape_measure'], ['cones']],
     equipment: { de: 'Lichtschranken, Massband, Markierungen', en: 'Timing gates, tape measure, markers' },

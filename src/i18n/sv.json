@@ -205,7 +205,8 @@
     "equipmentNoneDoable": "Inget här kan mätas med den utrustningen. Ett föremål till och katalogen fylls igen.",
     "attachToOpen": "Räkna in i det öppna testtillfället ”{{title}}”. Utan bock förblir resultatet ett enskilt test och tillfället förblir öppet.",
     "phaseSet": "Serie {{n}} av {{of}}",
-    "phaseRest": "Vila"
+    "phaseRest": "Vila",
+    "splitTime": "Mätsträcka enligt mellantiderna: {{time}} s"
   },
   "history": {
     "title": "Historik",
@@ -420,7 +421,10 @@
     "jumpForm": "Beräkning",
     "fvForm": "Upplägg",
     "lactateForm": "Steg och tröskel",
-    "dragFactor": "Drag factor (visas på maskinen)"
+    "dragFactor": "Drag factor (visas på maskinen)",
+    "split20S": "Tid vid 20 m",
+    "split40S": "Tid vid 40 m",
+    "flyingRunUp": "Ansats"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -536,7 +540,11 @@
     "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare.",
     "notANumber": "Inget entydigt tal – t.ex. {{example}}",
     "date": "Ange ett giltigt datum",
-    "choice": "Välj ett av alternativen"
+    "choice": "Välj ett av alternativen",
+    "splitBoth": "Fyll i båda mellantiderna",
+    "splitOrder": "Tiden vid 40 m måste vara större än tiden vid 20 m",
+    "splitConflict": "Tiden stämmer inte med mellantiderna. Fyll bara i det ena",
+    "splitRunUp": "Med mellantider är ansatsen 20 m från stillastående. Ändra uppgiften om ansatsen"
   },
   "attempts": {
     "title": "Försök",
@@ -1962,6 +1970,7 @@
       "1": "Löpband 0 %, från 7,2 km/h, +1,8 km/h var 3:e min, tröskel 4 mmol/l",
       "2": "Löpband 1 %, från 8,6 km/h, +1,4 km/h var 5:e min, tröskel enligt modifierad Dmax",
       "3": "Annat"
-    }
+    },
+    "flyingRunUp": {"1": "20 m från stillastående", "2": "30 m från stillastående", "3": "Annan ansats"}
   }
 }

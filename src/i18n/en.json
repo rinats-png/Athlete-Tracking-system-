@@ -205,7 +205,8 @@
     "equipmentNoneDoable": "Nothing here can be measured with this equipment. One more item and the catalogue fills up again.",
     "attachToOpen": "Count towards the open session \"{{title}}\". Unchecked, the result stays a single test and the session stays open.",
     "phaseSet": "Set {{n}} of {{of}}",
-    "phaseRest": "Rest"
+    "phaseRest": "Rest",
+    "splitTime": "Timed zone from the split times: {{time}} s"
   },
   "history": {
     "title": "History",
@@ -420,7 +421,10 @@
     "jumpForm": "Scoring",
     "fvForm": "Procedure",
     "lactateForm": "Steps and threshold",
-    "dragFactor": "Drag factor (shown on the machine)"
+    "dragFactor": "Drag factor (shown on the machine)",
+    "split20S": "Time at 20 m",
+    "split40S": "Time at 40 m",
+    "flyingRunUp": "Run-up"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -536,7 +540,11 @@
     "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later.",
     "notANumber": "Not a clear number – e.g. {{example}}",
     "date": "Please enter a valid date",
-    "choice": "Please choose one of the options"
+    "choice": "Please choose one of the options",
+    "splitBoth": "Please enter both split times",
+    "splitOrder": "The time at 40 m must be greater than the time at 20 m",
+    "splitConflict": "The time does not match the split times. Please enter only one of the two",
+    "splitRunUp": "With split times the run-up is 20 m from standing. Please adjust the run-up setting"
   },
   "attempts": {
     "title": "Attempts",
@@ -1962,6 +1970,7 @@
       "1": "Treadmill 0%, from 7.2 km/h, +1.8 km/h every 3 min, threshold 4 mmol/l",
       "2": "Treadmill 1%, from 8.6 km/h, +1.4 km/h every 5 min, threshold by modified Dmax",
       "3": "Other"
-    }
+    },
+    "flyingRunUp": {"1": "20 m from standing", "2": "30 m from standing", "3": "Other run-up"}
   }
 }

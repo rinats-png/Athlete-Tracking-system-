@@ -205,7 +205,8 @@
     "equipmentNoneDoable": "Con este equipamiento no se puede medir nada de aquí. Un elemento más y el catálogo vuelve a llenarse.",
     "attachToOpen": "Contar para la sesión abierta «{{title}}». Sin marcar, el resultado queda como test suelto y la sesión sigue abierta.",
     "phaseSet": "Serie {{n}} de {{of}}",
-    "phaseRest": "Descanso"
+    "phaseRest": "Descanso",
+    "splitTime": "Tramo cronometrado según los parciales: {{time}} s"
   },
   "history": {
     "title": "Historial",
@@ -420,7 +421,10 @@
     "jumpForm": "Cálculo del resultado",
     "fvForm": "Procedimiento",
     "lactateForm": "Escalones y umbral",
-    "dragFactor": "Drag factor (indicado en el aparato)"
+    "dragFactor": "Drag factor (indicado en el aparato)",
+    "split20S": "Tiempo a los 20 m",
+    "split40S": "Tiempo a los 40 m",
+    "flyingRunUp": "Carrera previa"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -536,7 +540,11 @@
     "deviceRequired": "En este test el resultado depende del dispositivo. Anota cuál se usó — si no, el valor no será comparable después.",
     "notANumber": "Número no válido o ambiguo – p. ej. {{example}}",
     "date": "Introduce una fecha válida",
-    "choice": "Elige una de las opciones"
+    "choice": "Elige una de las opciones",
+    "splitBoth": "Introduce los dos tiempos parciales",
+    "splitOrder": "El tiempo a los 40 m debe ser mayor que el tiempo a los 20 m",
+    "splitConflict": "El tiempo no coincide con los parciales. Introduce solo una de las dos cosas",
+    "splitRunUp": "Con tiempos parciales la carrera previa es de 20 m desde parado. Ajusta ese dato"
   },
   "attempts": {
     "title": "Intentos",
@@ -1962,6 +1970,7 @@
       "1": "Cinta 0 %, desde 7,2 km/h, +1,8 km/h cada 3 min, umbral 4 mmol/l",
       "2": "Cinta 1 %, desde 8,6 km/h, +1,4 km/h cada 5 min, umbral por Dmax modificado",
       "3": "Otro"
-    }
+    },
+    "flyingRunUp": {"1": "20 m desde parado", "2": "30 m desde parado", "3": "Otra carrera previa"}
   }
 }

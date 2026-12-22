@@ -205,7 +205,8 @@
     "equipmentNoneDoable": "Mit dieser Ausrüstung lässt sich hier nichts messen. Ein Stück mehr, und der Katalog füllt sich wieder.",
     "attachToOpen": "Zum laufenden Termin «{{title}}» zählen. Ohne Haken bleibt das Ergebnis ein Einzeltest und der Termin offen.",
     "phaseSet": "Serie {{n}} von {{of}}",
-    "phaseRest": "Pause"
+    "phaseRest": "Pause",
+    "splitTime": "Messstrecke aus den Zwischenzeiten: {{time}} s"
   },
   "history": {
     "title": "Verlauf",
@@ -420,7 +421,10 @@
     "jumpForm": "Auswertung",
     "fvForm": "Ablauf",
     "lactateForm": "Stufung und Schwelle",
-    "dragFactor": "Drag Factor (Anzeige am Gerät)"
+    "dragFactor": "Drag Factor (Anzeige am Gerät)",
+    "split20S": "Zeit bei 20 m",
+    "split40S": "Zeit bei 40 m",
+    "flyingRunUp": "Anlauf"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -536,7 +540,11 @@
     "deviceRequired": "Bei diesem Test hängt das Ergebnis am Messgerät. Trage ein, womit gemessen wurde — sonst ist der Wert später nicht vergleichbar.",
     "notANumber": "Keine eindeutige Zahl – z. B. {{example}}",
     "date": "Bitte ein gültiges Datum eintragen",
-    "choice": "Bitte eine der Möglichkeiten wählen"
+    "choice": "Bitte eine der Möglichkeiten wählen",
+    "splitBoth": "Bitte beide Zwischenzeiten eintragen",
+    "splitOrder": "Die Zeit bei 40 m muss grösser sein als die Zeit bei 20 m",
+    "splitConflict": "Die Zeit passt nicht zu den Zwischenzeiten. Bitte nur eines davon eintragen",
+    "splitRunUp": "Mit Zwischenzeiten ist der Anlauf 20 m aus dem Stand. Bitte die Angabe beim Anlauf anpassen"
   },
   "attempts": {
     "title": "Versuche",
@@ -1962,6 +1970,7 @@
       "1": "Laufband 0 %, ab 7,2 km/h, +1,8 km/h je 3 min, Schwelle 4 mmol/l",
       "2": "Laufband 1 %, ab 8,6 km/h, +1,4 km/h je 5 min, Schwelle nach modifiziertem Dmax",
       "3": "Anders"
-    }
+    },
+    "flyingRunUp": {"1": "20 m aus dem Stand", "2": "30 m aus dem Stand", "3": "Anderer Anlauf"}
   }
 }

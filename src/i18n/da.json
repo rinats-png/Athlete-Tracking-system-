@@ -205,7 +205,8 @@
     "equipmentNoneDoable": "Intet her kan måles med dette udstyr. Én ting mere, og kataloget fyldes igen.",
     "attachToOpen": "Tæl med i den åbne session \"{{title}}\". Uden markering forbliver resultatet en enkelt test, og sessionen forbliver åben.",
     "phaseSet": "Serie {{n}} af {{of}}",
-    "phaseRest": "Pause"
+    "phaseRest": "Pause",
+    "splitTime": "Målestrækning ud fra mellemtiderne: {{time}} s"
   },
   "history": {
     "title": "Historik",
@@ -420,7 +421,10 @@
     "jumpForm": "Beregning",
     "fvForm": "Forløb",
     "lactateForm": "Trin og tærskel",
-    "dragFactor": "Drag factor (vises på maskinen)"
+    "dragFactor": "Drag factor (vises på maskinen)",
+    "split20S": "Tid ved 20 m",
+    "split40S": "Tid ved 40 m",
+    "flyingRunUp": "Tilløb"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -536,7 +540,11 @@
     "deviceRequired": "I denne test afhænger resultatet af apparatet. Notér, hvad der blev brugt — ellers er værdien ikke sammenlignelig senere.",
     "notANumber": "Intet entydigt tal – f.eks. {{example}}",
     "date": "Angiv en gyldig dato",
-    "choice": "Vælg en af mulighederne"
+    "choice": "Vælg en af mulighederne",
+    "splitBoth": "Indtast begge mellemtider",
+    "splitOrder": "Tiden ved 40 m skal være større end tiden ved 20 m",
+    "splitConflict": "Tiden passer ikke til mellemtiderne. Indtast kun den ene del",
+    "splitRunUp": "Med mellemtider er tilløbet 20 m fra stående. Ret angivelsen af tilløbet"
   },
   "attempts": {
     "title": "Forsøg",
@@ -1962,6 +1970,7 @@
       "1": "Løbebånd 0 %, fra 7,2 km/t, +1,8 km/t hvert 3. min, tærskel 4 mmol/l",
       "2": "Løbebånd 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, tærskel efter modificeret Dmax",
       "3": "Andet"
-    }
+    },
+    "flyingRunUp": {"1": "20 m fra stående", "2": "30 m fra stående", "3": "Andet tilløb"}
   }
 }

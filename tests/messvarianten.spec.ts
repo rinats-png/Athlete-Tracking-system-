@@ -63,6 +63,7 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['multiple_jump_test', 'meanJumpHeightCm', { jumpForm: 1 }, { jumpForm: 2 }],
   ['fv_profile_ergometer', 'pmaxW', { fvForm: 1 }, { fvForm: 2 }],
   ['lactate_step_test', 'thresholdSpeed', { lactateForm: 1 }, { lactateForm: 2 }],
+  ['flying_sprint_20m', 'durationSeconds', { flyingRunUp: 1 }, { flyingRunUp: 2 }],
 ]
 
 test.describe('Fachlogik', () => {

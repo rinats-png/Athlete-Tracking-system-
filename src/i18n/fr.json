@@ -205,7 +205,8 @@
     "equipmentNoneDoable": "Rien ici n'est mesurable avec ce matériel. Un élément de plus et le catalogue se remplit à nouveau.",
     "attachToOpen": "Compter dans la session ouverte « {{title}} ». Sans coche, le résultat reste un test isolé et la session reste ouverte.",
     "phaseSet": "Série {{n}} sur {{of}}",
-    "phaseRest": "Repos"
+    "phaseRest": "Repos",
+    "splitTime": "Zone chronométrée d’après les temps intermédiaires : {{time}} s"
   },
   "history": {
     "title": "Historique",
@@ -420,7 +421,10 @@
     "jumpForm": "Calcul du résultat",
     "fvForm": "Déroulement",
     "lactateForm": "Paliers et seuil",
-    "dragFactor": "Drag factor (affiché sur l’appareil)"
+    "dragFactor": "Drag factor (affiché sur l’appareil)",
+    "split20S": "Temps à 20 m",
+    "split40S": "Temps à 40 m",
+    "flyingRunUp": "Élan"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -536,7 +540,11 @@
     "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard.",
     "notANumber": "Nombre non valide ou ambigu – p. ex. {{example}}",
     "date": "Saisis une date valide",
-    "choice": "Veuillez choisir une des options"
+    "choice": "Veuillez choisir une des options",
+    "splitBoth": "Veuillez saisir les deux temps intermédiaires",
+    "splitOrder": "Le temps à 40 m doit être supérieur au temps à 20 m",
+    "splitConflict": "Le temps ne correspond pas aux temps intermédiaires. Veuillez ne saisir que l’un des deux",
+    "splitRunUp": "Avec des temps intermédiaires, l’élan est de 20 m départ arrêté. Veuillez corriger l’élan indiqué"
   },
   "attempts": {
     "title": "Tentatives",
@@ -1962,6 +1970,7 @@
       "1": "Tapis 0 %, dès 7,2 km/h, +1,8 km/h toutes les 3 min, seuil 4 mmol/l",
       "2": "Tapis 1 %, dès 8,6 km/h, +1,4 km/h toutes les 5 min, seuil par Dmax modifié",
       "3": "Autre"
-    }
+    },
+    "flyingRunUp": {"1": "20 m départ arrêté", "2": "30 m départ arrêté", "3": "Autre élan"}
   }
 }

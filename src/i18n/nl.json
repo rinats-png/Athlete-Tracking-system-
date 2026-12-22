@@ -205,7 +205,8 @@
     "equipmentNoneDoable": "Niets hiervan is met dit materiaal te meten. Eén item erbij en de catalogus vult zich weer.",
     "attachToOpen": "Meetellen bij de open sessie \"{{title}}\". Zonder vinkje blijft het resultaat een losse test en blijft de sessie open.",
     "phaseSet": "Serie {{n}} van {{of}}",
-    "phaseRest": "Rust"
+    "phaseRest": "Rust",
+    "splitTime": "Meetstuk uit de tussentijden: {{time}} s"
   },
   "history": {
     "title": "Historie",
@@ -420,7 +421,10 @@
     "jumpForm": "Berekening",
     "fvForm": "Verloop",
     "lactateForm": "Stappen en drempel",
-    "dragFactor": "Drag factor (te zien op het toestel)"
+    "dragFactor": "Drag factor (te zien op het toestel)",
+    "split20S": "Tijd op 20 m",
+    "split40S": "Tijd op 40 m",
+    "flyingRunUp": "Aanloop"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -536,7 +540,11 @@
     "deviceRequired": "Bij deze test hangt het resultaat af van het apparaat. Leg vast wat is gebruikt — anders is de waarde later niet vergelijkbaar.",
     "notANumber": "Geen eenduidig getal – bijv. {{example}}",
     "date": "Vul een geldige datum in",
-    "choice": "Kies een van de mogelijkheden"
+    "choice": "Kies een van de mogelijkheden",
+    "splitBoth": "Vul beide tussentijden in",
+    "splitOrder": "De tijd op 40 m moet groter zijn dan de tijd op 20 m",
+    "splitConflict": "De tijd past niet bij de tussentijden. Vul maar een van beide in",
+    "splitRunUp": "Bij tussentijden is de aanloop 20 m uit stand. Pas de aanloop aan"
   },
   "attempts": {
     "title": "Pogingen",
@@ -1962,6 +1970,7 @@
       "1": "Loopband 0%, vanaf 7,2 km/u, +1,8 km/u per 3 min, drempel 4 mmol/l",
       "2": "Loopband 1%, vanaf 8,6 km/u, +1,4 km/u per 5 min, drempel volgens aangepaste Dmax",
       "3": "Anders"
-    }
+    },
+    "flyingRunUp": {"1": "20 m uit stand", "2": "30 m uit stand", "3": "Andere aanloop"}
   }
 }

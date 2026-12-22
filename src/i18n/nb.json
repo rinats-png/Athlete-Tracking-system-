@@ -205,7 +205,8 @@
     "equipmentNoneDoable": "Ingenting her kan måles med dette utstyret. Én ting til, og katalogen fylles igjen.",
     "attachToOpen": "Tell med i den åpne økten «{{title}}». Uten avkrysning forblir resultatet en enkelttest og økten forblir åpen.",
     "phaseSet": "Serie {{n}} av {{of}}",
-    "phaseRest": "Pause"
+    "phaseRest": "Pause",
+    "splitTime": "Målestrekning ut fra mellomtidene: {{time}} s"
   },
   "history": {
     "title": "Historikk",
@@ -420,7 +421,10 @@
     "jumpForm": "Beregning",
     "fvForm": "Opplegg",
     "lactateForm": "Trinn og terskel",
-    "dragFactor": "Drag factor (vises på apparatet)"
+    "dragFactor": "Drag factor (vises på apparatet)",
+    "split20S": "Tid ved 20 m",
+    "split40S": "Tid ved 40 m",
+    "flyingRunUp": "Tilløp"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -536,7 +540,11 @@
     "deviceRequired": "For denne testen avhenger resultatet av apparatet. Noter hva som ble brukt — ellers er verdien ikke sammenlignbar senere.",
     "notANumber": "Ikke et entydig tall – f.eks. {{example}}",
     "date": "Oppgi en gyldig dato",
-    "choice": "Velg ett av alternativene"
+    "choice": "Velg ett av alternativene",
+    "splitBoth": "Legg inn begge mellomtidene",
+    "splitOrder": "Tiden ved 40 m må være større enn tiden ved 20 m",
+    "splitConflict": "Tiden stemmer ikke med mellomtidene. Legg bare inn det ene",
+    "splitRunUp": "Med mellomtider er tilløpet 20 m fra stående. Endre oppgitt tilløp"
   },
   "attempts": {
     "title": "Forsøk",
@@ -1962,6 +1970,7 @@
       "1": "Tredemølle 0 %, fra 7,2 km/t, +1,8 km/t hvert 3. min, terskel 4 mmol/l",
       "2": "Tredemølle 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, terskel etter modifisert Dmax",
       "3": "Annet"
-    }
+    },
+    "flyingRunUp": {"1": "20 m fra stående", "2": "30 m fra stående", "3": "Annet tilløp"}
   }
 }
