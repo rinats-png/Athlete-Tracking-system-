@@ -2148,6 +2148,23 @@ test.describe('Gangprofil', () => {
     expect(why(profile(analysis(NaN, [0.2, 0.2, 0.2], [1, 1, 1])), 'stepLength')).toBe('too_few_contacts')
   })
 
+  test('C-74b Streuungsanteil bei wenigen Kontakten deckt 95 % ab (M-C15)', () => {
+    test.fail(true, 'Mangel M-C15: gait.ts rechnet mit 1,96 statt mit der t-Verteilung; bei 3 Kontakten deckt das Band rund 82 % ab')
+    // Kettenfehler null: übrig bleibt allein die Streuung zwischen den Kontakten. Wahre Kontaktzeit 230 ms, Streuung 12 ms.
+    const r = rng(815)
+    const gauss = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r())
+    const band: Any = { ...BAND, contactMean95Ms: 0 }
+    const N = 4000
+    let hit = 0
+    for (let k = 0; k < N; k++) {
+      const ct = [0, 1, 2].map(() => 0.23 + 0.012 * gauss())
+      const got: Any = gaitReport(analysis(170, ct, [2, 2, 2]), band, {}).contactTime
+      expect(got.shown).toBe(true)
+      if (Math.abs(got.valueMs - 230) <= got.bandMs) hit++
+    }
+    expect((100 * hit) / N).toBeGreaterThan(94)
+  })
+
   test('C-74 Perspektiv- und Bildratengrenzen', () => {
     const ct = [0.21, 0.22, 0.23, 0.22]
     const ang = [2, 3, 2, 3]
