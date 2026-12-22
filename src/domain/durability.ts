@@ -1,5 +1,5 @@
 import { assessQuality } from '@/domain/dataQuality'
-import { detectionLimit, ownScatter } from '@/domain/change'
+import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -116,9 +116,12 @@ function freshPace(r: StoredResult): number | null {
 
 /** Ein Punkt je gültigem Ergebnis der vier Quellen, älteste zuerst. */
 export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
-  const valid = comparableByProtocol(results)
+  const good = comparableByProtocol(results)
     // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
     .filter((r) => assessQuality(r).status !== 'questionable')
+  // Je Test nur die Messungen mit den Vorgaben der jüngsten (Pause, Rundenzahl, Strecke …).
+  const valid = [...DURABILITY_SOURCES, 'run_5k']
+    .flatMap((slug) => comparableResults(good, slug))
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const fives = valid.filter((r) => r.testSlug === 'run_5k')
   const out: DurabilityPoint[] = []
@@ -162,7 +165,8 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
           .at(-1)
         const fp = fresh ? freshPace(fresh) : null
         // Pace: kleiner ist schneller — Erhalt ist frisch / ermüdet.
-        if (fp != null && brickPace != null && brickPace > 0) {
+        // Nur über 5 km: eine andere Laufstrecke ist gegen die 5-km-Pace kein Erhalt.
+        if (v.runDistanceM === 5000 && fp != null && brickPace != null && brickPace > 0) {
           p = { source: r.testSlug, resultId: r.id, day: r.performedAt.slice(0, 10), retentionPct: round1((fp / brickPace) * 100), fresh: fp, fatigued: brickPace, unit: 's_per_km', freshResultId: fresh!.id }
         }
         break
