@@ -9,6 +9,7 @@ import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { importPlan } from '@/domain/planFile'
 import { deleteTemplate, deleteVersion, latestVersion } from '@/domain/planLibrary'
 import { localDay } from '@/domain/diary'
+import { PlanSuspectNote } from '@/features/plan/PlanSuspectNote'
 
 /** «Meine Vorlagen»: eigene Pläne mit Versionen. Verwenden legt einen Block an, nur ohne aktiven Block. */
 export function MyTemplates() {
@@ -39,10 +40,12 @@ export function MyTemplates() {
       <ul>
         {planTemplates.map((tpl) => {
           const current = picked[tpl.id] ?? latestVersion(tpl).version
+          const content = (tpl.versions.find((v) => v.version === current) ?? latestVersion(tpl)).content
           return (
             <li key={tpl.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`my-template-${tpl.id}`}>
               <p className="font-display text-[15px] font-semibold">{tpl.name}</p>
               <p className="text-[12px] text-ink-secondary">{t('tpl.weeksTotal', { n: tpl.weeks })} · {t('lib.versionOf', { v: latestVersion(tpl).version })}</p>
+              <PlanSuspectNote plan={content} testId={`my-template-suspect-${tpl.id}`} />
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <label className="text-[12px]">
                   <span className="sr-only">{t('lib.version')}</span>

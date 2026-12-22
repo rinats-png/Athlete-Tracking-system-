@@ -26,7 +26,7 @@ T1–T11 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 | Was | Wartet auf |
 |---|---|
 | Bibliothekspläne lassen sich nicht exportieren, als Vorlage speichern oder zuweisen (abgelehnt mit Begründung): die Plandatei kennt weder Konditionsteile noch Zeit/Strecke, Pause und RPE. Dateiformat erweitern? | Entwicklung (läuft) |
-| Früher aus Bibliotheksplänen gespeicherte Vorlagen und offene Zuweisungen bleiben verfälscht (neu anlegen bzw. zurückziehen) | Entwurf (Sitzung Training, läuft) |
+| Früher verfälschte Vorlagen werden jetzt erkannt und angezeigt (Vorlagenliste, vor dem Zuweisen, im Angebot beim Athleten; `docs/sprint/ERKENNUNG-VERFAELSCHT.md`). Offene Zuweisungen in der Trainerliste: dafür muss `fetchCoachAssignments` die Nutzlast mitlesen (`src/lib/supabase`) | Sitzung Abgleich, danach Entwicklung |
 | Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
 | T12 (zweites «Rückgängig»), T13 (freie Ausdauer als «Kraft») und die Lücken F1–F5 aus dem Audit | Entwicklung |
 
