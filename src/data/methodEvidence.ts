@@ -49,35 +49,19 @@ export const METHOD_EVIDENCE: MethodEvidence[] = [
     },
   },
   {
-    testSlugs: ['special_judo_fitness_test', 'grip_strength', 'gi_grip_hang'],
+    testSlugs: ['grip_strength', 'gi_grip_hang'],
     nct: 'NCT07095153',
     study: {
       de: 'Jugend-Judostudie — Reaktion, reaktive Agilität, Gleichgewicht',
       en: 'Youth judo study — reaction, reactive agility, balance',
     },
     outcomes: {
-      de: 'Reaktionszeit, reaktive Agilität, Einbeinstand, Y-Balance, Hand-Auge- und Fuss-Auge-Koordination, Propriozeption und Judogi-Klimmzug bei 10- bis 18-Jährigen.',
-      en: 'Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception and judogi pull-up in 10- to 18-year-olds.',
+      de: 'Reaktionszeit, reaktive Agilität, Einbeinstand, Y-Balance, Hand-Auge- und Fuss-Auge-Koordination, Propriozeption, Handkraft und Judogi-Klimmzug bei 10- bis 18-Jährigen.',
+      en: 'Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception, grip strength and judogi pull-up in 10- to 18-year-olds.',
     },
     caveat: {
-      de: 'Für keine dieser Grössen ist ein numerischer Normbereich veröffentlicht. Bei Jugendlichen gehört ausserdem der Reifegrad neben das Lebensalter.',
-      en: 'No numeric reference range is published for any of these. In adolescents, maturity belongs beside chronological age.',
-    },
-  },
-  {
-    testSlugs: ['special_wrestling_fitness_test'],
-    nct: 'NCT07083258',
-    study: {
-      de: 'Elite-Ringerinnen 16–22 — Atemmuskulatur, Rumpf, Gleichgewicht',
-      en: 'Elite female wrestlers 16–22 — respiratory muscles, trunk, balance',
-    },
-    outcomes: {
-      de: 'MIP, MEP, FEV1, FVC, FEV1/FVC, Rumpf-Haltezeiten, isokinetisches Rumpfdrehmoment, Y-Balance und Flamingo-Balance.',
-      en: 'MIP, MEP, FEV1, FVC, FEV1/FVC, trunk hold times, isokinetic trunk torque, Y-balance and flamingo balance.',
-    },
-    caveat: {
-      de: 'Alle als Studienendpunkte registriert, ohne numerischen Referenzbereich. Isokinetik verlangt zusätzlich Winkel, Geschwindigkeit und Gerät im Datensatz.',
-      en: 'All registered as study endpoints without a numeric reference range. Isokinetics additionally requires angle, speed and device in the record.',
+      de: 'Das Register liefert dafür keine belegte Norm. Bei Jugendlichen gehört ausserdem der Reifegrad neben das Lebensalter.',
+      en: 'The registry provides no substantiated norm for these. In adolescents, maturity belongs beside chronological age.',
     },
   },
   {
