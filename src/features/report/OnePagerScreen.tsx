@@ -45,8 +45,8 @@ export function OnePagerScreen() {
   const discipline = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
 
   const axes = useMemo(
-    () => radarProfile(data.results, 'personal_best', new Date(), data.profile.disciplineId),
-    [data.results, data.profile.disciplineId],
+    () => radarProfile(data.results, 'personal_best', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)),
+    [data.results, data.profile],
   )
   const confidence = useMemo(() => confidenceScore(data.results), [data.results])
 

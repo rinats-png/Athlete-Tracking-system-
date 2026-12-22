@@ -6,6 +6,7 @@ import { applyInsightAction, ruleById, runInsights, type Insight, type InsightAc
 import { localDay } from '@/domain/diary'
 import { radarProfile } from '@/lib/scoring'
 import type { PlanFeature } from '@/data/pricing'
+import { ratingContextOf } from '@/domain/referenceSelection'
 import '@/features/insights/registerRules'
 
 /**
@@ -21,8 +22,8 @@ export function useInsightRun() {
   const today = localDay()
 
   const axes = useMemo(
-    () => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId),
-    [data.results, data.profile.disciplineId],
+    () => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)),
+    [data.results, data.profile],
   )
 
   const run = useMemo(

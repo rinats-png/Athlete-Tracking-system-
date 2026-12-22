@@ -7,6 +7,7 @@ import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 import type { RadarAxis } from '@/types/domain'
 import { localDay } from '@/domain/diary'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Heute und Performance des Athleten (Produktdoktrin §4, §8, §10, §14).
@@ -152,7 +153,7 @@ const dayNumber = (day: string) => Date.parse(`${day}T00:00:00Z`) / 86_400_000
 export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' | 'workouts'>, asOf: Date = new Date()): AthleteToday {
   const { profile, results } = athlete
   const scored = results.filter((r) => r.score != null)
-  const axes = radarProfile(scored, 'population', asOf, profile.disciplineId)
+  const axes = radarProfile(scored, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
   const gapAll = requirementGap(axes, profile.disciplineId)
   const gap = gapAll.ranked.find((r) => r.open) ?? null
   const strongest = [...gapAll.ranked].filter((r) => r.score != null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0] ?? null

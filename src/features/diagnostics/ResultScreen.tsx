@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
+import { isModelPercentile } from '@/domain/referenceSelection'
 import { BenchmarkRow, percentileLabel } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
@@ -194,6 +195,7 @@ export function ResultScreen() {
                   ? t('rating.basisPercentile', { percentile: percentileLabel(primary.percentile, locale), group: pick(primary.entry.cohortLabel, locale) })
                   : t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })
                 : `${t('rating.none')} ${t(`rating.gap.${rating.gap ?? 'no_reference'}`)}`}
+              {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
             </p>
             <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>
           </div>

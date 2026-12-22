@@ -1,6 +1,7 @@
 import { radarProfile, axisIdsFor } from '@/lib/scoring'
 import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Die Gruppen-Heatmap — wo die GANZE Gruppe unter der Anforderung liegt.
@@ -79,7 +80,7 @@ export function groupHeatmap(athletes: StoredAthlete[], asOf: Date = new Date())
     const axisIds = axisIdsFor(disciplineId)
     const rowsByAthlete = new Map<string, Map<string, RequirementRow>>()
     for (const athlete of members) {
-      const axes = radarProfile(athlete.results, 'population', asOf, disciplineId)
+      const axes = radarProfile(athlete.results, 'population', asOf, disciplineId, ratingContextOf(athlete.profile))
       const gap = requirementGap(axes, disciplineId)
       const all = [...gap.ranked, ...gap.unmeasured, ...gap.unweighted]
       rowsByAthlete.set(athlete.id, new Map(all.map((r) => [r.axisId, r])))

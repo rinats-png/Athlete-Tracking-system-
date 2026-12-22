@@ -972,6 +972,7 @@
     "otherDevice": "anderes Gerät – nicht vergleichbar"
   },
   "result": {
+    "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
     "eyebrow": "Auswertung",
     "yourValue": "Dein Wert",
     "measuredOn": "gemessen am {{date}}",

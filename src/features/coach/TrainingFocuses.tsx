@@ -23,6 +23,7 @@ import {
 import type { AppLocale } from '@/types/domain'
 import type { StoredFocus } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Trainingsschwerpunkte (§74).
@@ -54,8 +55,8 @@ export function TrainingFocuses({ locale }: { locale: AppLocale }) {
   const [adding, setAdding] = useState(false)
 
   const axes = useMemo(
-    () => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId),
-    [data.results, data.profile.disciplineId],
+    () => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)),
+    [data.results, data.profile],
   )
   // Schwächste zuerst; ungemessene ans Ende, weil sie kein Befund sind.
   const ranked = useMemo(

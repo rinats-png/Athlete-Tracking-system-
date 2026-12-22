@@ -9,6 +9,7 @@ import { ageFromBirthDate } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { GoalKey } from '@/lib/store/schema'
 import type { Sex } from '@/types/domain'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Der nächste sinnvolle Test (Konzept §25).
@@ -108,7 +109,7 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
   }
 
   // Die Achse mit dem grössten offenen Bedarf: leer vor schwach belegt.
-  const axes = radarProfile(scored, 'population', asOf, input.disciplineId)
+  const axes = radarProfile(scored, 'population', asOf, input.disciplineId, ratingContextOf(input))
   const weakest =
     axes.find((a) => !a.hasData) ??
     [...axes].filter((a) => a.score != null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0] ??

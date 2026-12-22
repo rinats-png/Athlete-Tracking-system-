@@ -41,7 +41,7 @@ export function SportScreen() {
   const context = ratingContextOf(data.profile)
   const reminders = reminderSettingsOf(data.profile)
 
-  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), id), [data.results, id])
+  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), id, ratingContextOf(data.profile)), [data.results, id, data.profile])
   const suggestions = useMemo(
     () =>
       nextTests({

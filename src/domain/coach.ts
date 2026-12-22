@@ -7,6 +7,7 @@ import { nextAssessment } from '@/domain/insights'
 import type { PerformanceDimension } from '@/types/domain'
 import type { AthleteData, StoredAthlete } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Übersicht über betreute Athleten (§37, §38).
@@ -106,7 +107,7 @@ export function athleteRows(
     .filter((a) => !a.archived)
     .map((athlete): AthleteRow => {
       const data = toView(athlete)
-      const axes = radarProfile(data.results, 'population', asOf, data.profile.disciplineId)
+      const axes = radarProfile(data.results, 'population', asOf, data.profile.disciplineId, ratingContextOf(data.profile))
       const confidence = confidenceScore(data.results, asOf).score
       const trend = overallTrend(data)
       const limiter = limiters(axes, data.results)[0] ?? null

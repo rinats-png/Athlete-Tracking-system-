@@ -18,6 +18,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { GOALS_OF_DISCIPLINE } from '@/domain/library'
 import { CoachRecommendation } from '@/features/plan/CoachRecommendation'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Bewertungstor und Leistungsprofil vor dem Planvorschlag (Trainingsbereich Etappe 6).
@@ -40,10 +41,10 @@ export function PlanGateScreen() {
 
   const { gate, gap } = useMemo(() => {
     const asOf = new Date()
-    const axes = radarProfile(data.results, 'population', asOf, profile.disciplineId)
+    const axes = radarProfile(data.results, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
     const gap = requirementGap(axes, profile.disciplineId)
     return { gap, gate: assessmentGate(gap, axes, dataConfidence(data.results, asOf).level, asOf) }
-  }, [data.results, profile.disciplineId])
+  }, [data.results, profile])
 
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!discipline || (!supported && !hasLibrary)) return <EmptyState title={t('gate.title')} body={discipline ? t('plan.unsupported') : t('plan.noDiscipline')} />

@@ -15,7 +15,8 @@ import { assessQuality, isOutlier } from '@/domain/dataQuality'
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
-import { lookupPercentile } from '@/domain/benchmark'
+import { lookupCandidate } from '@/domain/benchmark'
+import { isModelPercentile, percentileShort, ratingContextOf } from '@/domain/referenceSelection'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
@@ -111,7 +112,7 @@ export function AssessmentSummaryScreen() {
                   const test = getTest(result.testSlug)
                   const quality = assessQuality(result)
                   const outlier = isOutlier(result, data.results)
-                  const percentile = test && result.score != null ? lookupPercentile(result) : null
+                  const candidate = test && result.score != null ? lookupCandidate(result, ratingContextOf(data.profile)) : null
                   return (
                     <tr key={result.id} className="border-b border-line last:border-b-0">
                       <th scope="row" className="px-4 py-2.5 text-left font-normal">
@@ -126,7 +127,13 @@ export function AssessmentSummaryScreen() {
                         {formatResultValue(result, locale, data.profile.unitSystem)}
                       </td>
                       <td className="px-4 py-2.5 tabular-nums text-ink-secondary">
-                        {percentile != null ? `P${Math.round(percentile)}` : '—'}
+                        {candidate ? percentileShort(candidate.comparison) : '—'}
+                        {candidate && (
+                          <span className="block text-[11px] text-ink-muted">
+                            {pick(candidate.comparison.entry.cohortLabel, locale)}
+                            {isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
+                          </span>
+                        )}
                       </td>
                       <td className="px-4 py-2.5">
                         <span

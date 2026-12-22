@@ -46,7 +46,7 @@ export function AnalysisHome() {
   const context = ratingContextOf(profile)
   const sports = disciplineIdsOf(profile).map((id) => disciplineById(id)).filter((d): d is NonNullable<typeof d> => d != null)
 
-  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId), [data.results, profile.disciplineId])
+  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
   const strong = useMemo(() => strengths(axes, data.results), [axes, data.results])
   const weak = useMemo(() => limiters(axes, data.results), [axes, data.results])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
@@ -231,7 +231,7 @@ function SportProfilePanel({ sportId, name }: { sportId: string; name: string })
   const locale = useLocale()
   const { data } = useAppData()
   const sport = disciplineById(sportId)
-  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), sportId), [data.results, sportId])
+  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), sportId, ratingContextOf(data.profile)), [data.results, sportId, data.profile])
   return (
     <Panel>
       <PanelHeader title={`${t('analysisHome.profiles')} · ${name}`} subtitle={t('analysisHome.profileNote')} />

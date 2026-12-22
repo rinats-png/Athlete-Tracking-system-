@@ -7,10 +7,12 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
 import { FORMULA_REGISTRY } from '@/domain/formulaRegistry'
 import { resultsForAssessment, coveredDimensions, missingDimensions } from '@/domain/assessment'
-import { baselineComparisons, confidenceScore, resultPercentile, testTrend } from '@/domain/analytics'
+import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analytics'
 import { buildInsights } from '@/domain/insights'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
+import { lookupCandidate } from '@/domain/benchmark'
+import { isModelPercentile, percentileShort } from '@/domain/referenceSelection'
 import { getTest } from '@/data/testCatalog'
 import { ageFromBirthDate, formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
@@ -28,6 +30,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { localDay } from '@/domain/diary'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Diagnostikbericht.
@@ -58,9 +61,9 @@ export function ReportScreen() {
     ? resultsForAssessment(data, assessment.id)
     : [...data.results].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
 
-  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId), [
+  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)), [
     data.results,
-    data.profile.disciplineId,
+    data.profile,
   ])
   const insights = useMemo(
     () => buildInsights(axes, data.results, data.assessments, data.profile),
@@ -342,7 +345,7 @@ export function ReportScreen() {
           <tbody>
             {results.map((result) => {
               const test = getTest(result.testSlug)
-              const percentile = resultPercentile(result)
+              const candidate = lookupCandidate(result, ratingContextOf(data.profile))
               const quality = assessQuality(result)
               return (
                 <tr key={result.id}>
@@ -356,7 +359,13 @@ export function ReportScreen() {
                     {formatResultValue(result, locale, data.profile.unitSystem)}
                   </td>
                   <td className="num">
-                    {percentile != null ? `P${Math.round(percentile)}` : '—'}
+                    {candidate ? percentileShort(candidate.comparison) : '—'}
+                    {candidate && (
+                      <span className="block text-[11px] text-ink-muted">
+                        {pick(candidate.comparison.entry.cohortLabel, locale)}
+                        {isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
+                      </span>
+                    )}
                   </td>
                   <td>{t(`quality.status.${quality.status}`)}</td>
                 </tr>

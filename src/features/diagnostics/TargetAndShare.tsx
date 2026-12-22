@@ -5,6 +5,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { targetForNextLevel } from '@/domain/targetValue'
+import { directionOf } from '@/data/metricDirection'
 import { formatDate, formatMeasurement } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import type { Rating } from '@/domain/rating'
@@ -31,7 +32,9 @@ export function TargetPanel({
   const { t } = useTranslation()
   const locale = useLocale()
 
-  const target = targetForNextLevel(rating.comparison, rating.level, ownValue, test.direction)
+  // Richtung der verglichenen Kennzahl, nicht des Tests.
+  const direction = directionOf(test.slug, rating.metricKey ?? test.primaryMetric)
+  const target = targetForNextLevel(rating.comparison, rating.level, ownValue, direction)
   if (!target) return null
 
   // Die Einheit der VERGLICHENEN Kennzahl, nicht die des Tests: beim Cooper
@@ -45,7 +48,7 @@ export function TargetPanel({
     <Panel className="lg:col-span-2">
       <PanelHeader title={t('result.target')} subtitle={t('result.targetHint')} />
       <p className="px-4 py-3 text-[13px] leading-relaxed">
-        {t(test.direction === 'lower_is_better' ? 'result.targetLineLower' : 'result.targetLine', {
+        {t(direction === 'lower_is_better' ? 'result.targetLineLower' : 'result.targetLine', {
           level: t(`rating.levels.${target.level}`),
           value: withUnit(shown),
           distance: withUnit(gap),

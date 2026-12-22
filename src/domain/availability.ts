@@ -4,6 +4,7 @@ import { limiters } from '@/domain/insights'
 import { requirementGap } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Zwei Signale für den Trainer, die er ohne Daten nicht hat.
@@ -149,7 +150,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
     if (daysSinceFirst < 0 || daysSinceFirst > NEWCOMER_DAYS) continue
 
     const disciplineId = athlete.profile.disciplineId
-    const axes = radarProfile(athlete.results, 'population', asOf, disciplineId)
+    const axes = radarProfile(athlete.results, 'population', asOf, disciplineId, ratingContextOf(athlete.profile))
     const gap = requirementGap(axes, disciplineId)
     const limiter = limiters(axes, athlete.results)[0] ?? null
     out.push({

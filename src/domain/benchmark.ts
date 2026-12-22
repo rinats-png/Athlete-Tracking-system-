@@ -1,5 +1,5 @@
 import { TEST_CATALOG } from '@/data/testCatalog'
-import { rateResult } from '@/domain/rating'
+import { selectForResult, type Candidate, type RatingContext } from '@/domain/referenceSelection'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import type { PerformanceDimension } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -15,51 +15,22 @@ import type { StoredResult } from '@/lib/store/localStore'
  */
 
 /**
- * Perzentil eines Ergebnisses gegen die BEVÖLKERUNG.
+ * Perzentil eines Ergebnisses — dieselbe Auswahl wie auf allen Oberflächen.
  *
- * WAS SICH HIER GEÄNDERT HAT
- *
- * Bis hierher kam dieser Wert aus `norms.ts`, einer Startbelegung, die über
- * sich selbst `validated: false` sagte: an übliche Grössenordnungen
- * angelehnt, aus keiner Normstudie übernommen. Diese Zahlen standen im
- * Bericht, im CSV-Export und über den Rückfall in `radarProfile` auch im
- * Leistungsprofil auf der Übersicht — als «Perzentil gegenüber der passenden
- * Referenz». Ein erfundenes Perzentil ist schlimmer als eine leere Achse,
- * und an der sichtbarsten Stelle der App war genau eines zu sehen.
- *
- * Jetzt gibt es ein Perzentil nur dort, wo eine benannte Kohorte mit Quelle
- * es hergibt. Sonst null, und die Oberfläche sagt warum.
- *
- * Bewusst ohne Sportartkohorte: der Bericht und der Export vergleichen mit
- * der Allgemeinheit. Die sportartspezifische Einordnung leistet `rateResult`
- * mit dem vollen Kontext.
+ * Bericht und Export nennen die Vergleichsgruppe dazu. Der führende Vergleich
+ * muss kein Perzentil haben (eine Klassifikation gibt keines her); dann gilt
+ * der erste mit Perzentil in derselben Rangfolge. Ohne Kontext zählt nur, was
+ * am Ergebnis steht.
  */
-export function lookupPercentile(result: StoredResult): number | null {
-  const rating = rateResult(result, {
-    sex: result.sex,
-    birthDate: null,
-    disciplineIds: [],
-  })
-  /*
-   * Der führende Vergleich muss kein Perzentil haben.
-   *
-   * Eine publizierte Klassifikation steht in der Rangfolge oben — beim
-   * Cooper-Test etwa die Originalnormtabelle von 1968, die höchste
-   * Datenqualität, die es für diesen Test gibt. Sie liefert aber eine Stufe
-   * («Überdurchschnittlich») und ausdrücklich kein Perzentil; die Quelle gibt
-   * keines her.
-   *
-   * Vorher wäre hier in genau diesem Fall `null` herausgekommen — der Test
-   * wäre im Bericht, im Export und im Leistungsprofil als «ohne Referenz»
-   * erschienen, OBWOHL er die bestbelegte Referenz der ganzen App hat. Statt
-   * dessen wird die Reihe weiter durchgegangen: der beste Vergleich, der ein
-   * Perzentil hergibt. Die Rangfolge bleibt dieselbe, es wird nur nicht beim
-   * ersten Eintrag aufgehört.
-   */
-  for (const comparison of [rating.comparison, ...rating.alternatives]) {
-    if (comparison?.percentile != null) return comparison.percentile
-  }
-  return null
+export function lookupCandidate(
+  result: StoredResult,
+  context: RatingContext = { sex: null, birthDate: null, disciplineIds: [] },
+): Candidate | null {
+  return selectForResult(result, context).percentile
+}
+
+export function lookupPercentile(result: StoredResult, context?: RatingContext): number | null {
+  return lookupCandidate(result, context)?.comparison.percentile ?? null
 }
 
 // --- Testabdeckung je Achse (§17) -------------------------------------------

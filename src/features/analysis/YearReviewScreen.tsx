@@ -17,6 +17,7 @@ import { yearOf, yearReview } from '@/domain/yearReview'
 import { CARD_HEIGHT, CARD_WIDTH, drawPerformanceCard } from '@/lib/performanceCard'
 import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Der Jahresrückblick und die Karte zum Weitergeben.
@@ -47,8 +48,8 @@ export function YearReviewScreen() {
     [data.results, data.assessments, year],
   )
   const axes = useMemo(
-    () => radarProfile(data.results, 'population', new Date(`${year}-12-31T23:59:59Z`), data.profile.disciplineId),
-    [data.results, year, data.profile.disciplineId],
+    () => radarProfile(data.results, 'population', new Date(`${year}-12-31T23:59:59Z`), data.profile.disciplineId, ratingContextOf(data.profile)),
+    [data.results, year, data.profile],
   )
   const score = performanceScore(axes)
   const sport = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
