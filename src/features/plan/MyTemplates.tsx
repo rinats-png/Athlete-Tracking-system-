@@ -5,7 +5,6 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { deleteTemplate, deleteVersion, latestVersion } from '@/domain/planLibrary'
 import { usePlanReader } from '@/features/plan/usePlanReader'
-import { localDay } from '@/domain/diary'
 import { PlanSuspectNote } from '@/features/plan/PlanSuspectNote'
 
 /** «Meine Vorlagen»: eigene Pläne mit Versionen. Verwenden legt einen Block an, nur ohne aktiven Block. */
