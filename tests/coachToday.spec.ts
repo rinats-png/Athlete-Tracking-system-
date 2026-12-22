@@ -94,15 +94,15 @@ async function asCoach(page: import('@playwright/test').Page) {
 test('Bildschirm: Trainer sieht Heute mit Teamstatus, Priorität und sechs Bereichen (mit Trainingsbereich)', async ({ page }) => {
   await asCoach(page)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
-  // Dock nach Vorlage: fünf Positionen; Testtag über das Plus, alles Weitere über Profil → Mehr.
-  // Ab lg gibt es das Dock nicht — dort steht die Schnellaktion in der Kopfzeile.
+  // Leiste (17B): fünf Bereiche mit Namen, alles Weitere über Profil → Mehr.
+  // Die Schnellaktionen stehen auf jeder Breite in der Kopfzeile.
   if ((page.viewportSize()?.width ?? 0) < 1024) {
     await expect(nav.getByRole('button')).toHaveCount(5)
-    for (const label of ['Heute', 'Athleten', 'Schnellaktionen öffnen', 'Team', 'Profil']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+    for (const label of ['Heute', 'Athleten', 'Test', 'Team', 'Profil']) await expect(nav.getByRole('button', { name: label })).toBeVisible()
   } else {
     await expect(nav.getByRole('button', { name: 'Heute' })).toBeVisible()
-    await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
   }
+  await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
   const nums = await Promise.all(['current', 'review', 'overdue'].map(async (k) => Number(await page.getByTestId(`status-${k}`).locator('.readout').innerText())))
   expect(nums.reduce((a, b) => a + b, 0)).toBe(5)
   await expect(page.getByTestId('today-priority')).toBeVisible()
@@ -113,14 +113,17 @@ test('Bildschirm: Trainer sieht Heute mit Teamstatus, Priorität und sechs Berei
   expect(text).not.toMatch(/\b(bereit|ready|Risiko|risk)\b/i)
 })
 
-test('Bildschirm: Team, Profil → Mehr, Testtag (Plus) und Athleten sind über die Leiste erreichbar', async ({ page }) => {
+test('Bildschirm: Team, Profil → Mehr, Testtag und Athleten sind über die Leiste erreichbar, der Testtag auch über die Schnellaktionen', async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'die schwebende Leiste gibt es erst unter lg; darüber übernimmt die Kopfzeile')
   await asCoach(page)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   await nav.getByRole('button', { name: 'Team' }).click()
   await expect(page.getByTestId('team-hub')).toBeVisible()
-  await nav.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
-  await nav.getByTestId('orb-testday').click()
+  await nav.getByRole('button', { name: 'Test', exact: true }).click()
+  await expect(page).toHaveURL(/\/trainer\/testtag$/)
+  await nav.getByRole('button', { name: 'Team' }).click()
+  await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
+  await page.getByTestId('orb-testday').click()
   await expect(page).toHaveURL(/\/trainer\/testtag$/)
   await nav.getByRole('button', { name: 'Profil' }).click()
   await page.getByTestId('profile-more').getByRole('link').click()
@@ -146,10 +149,10 @@ test('Bildschirm: kein seitliches Überlaufen, hell und dunkel', async ({ page }
   }
 })
 
-test('Athleten sehen die fünf Positionen der Vorlage in der Leiste', async ({ page }) => {
+test('Athleten sehen die vier Bereiche der Vorlage in der Leiste', async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'die schwebende Leiste gibt es erst unter lg; darüber übernimmt die Kopfzeile')
   await openDemo(page)
-  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button')).toHaveCount(5)
+  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).filter({ visible: true }).getByRole('button')).toHaveCount(4)
 })
 
 /**
@@ -167,7 +170,6 @@ test('Bildschirm ab 1024 px: Trainer → Testtag → Mehr → Profil über die K
   await nav.getByRole('button', { name: 'Athleten' }).click()
   await expect(page).toHaveURL(/\/trainer$/)
   await header.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
-  // Die Leiste mit ihrem eigenen Orb ist ab lg ausgeblendet; geklickt wird der sichtbare Eintrag.
   await page.getByTestId('orb-testday').filter({ visible: true }).click()
   await expect(page).toHaveURL(/\/trainer\/testtag$/)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()

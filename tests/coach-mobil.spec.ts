@@ -68,7 +68,7 @@ test.describe('Trainer bei 320 px', () => {
   test('Leiste beschriftet; Archivieren, Löschen und Namensfeld gross genug', async ({ page }) => {
     await openStore(page, trainerDemo())
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
-    for (const key of ['coachToday', 'coachAthletes', 'coachTeam', 'dockProfile']) {
+    for (const key of ['coachToday', 'coachAthletes', 'coachTest', 'coachTeam', 'dockProfile']) {
       const text = page.getByTestId(`dock-${key}`).locator('span').last()
       await expect(text).not.toHaveClass(/sr-only/)
       await expect(text).not.toBeEmpty()

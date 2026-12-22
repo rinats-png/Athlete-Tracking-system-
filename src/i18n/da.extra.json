@@ -4016,20 +4016,19 @@
   "file": {
     "export": "Eksportér plan",
     "import": "Importér plan fra fil",
-    "importNote": "En KYDON-planfil (JSON). Appen overtager aldrig dosis eller evidens fra filen: sessioner med kendt regel bygges om fra regelregistret, alt andet bliver egne sessioner. Import virker kun, når ingen blok er aktiv.",
-    "report": "{{fromRules}} sessioner fra regler, {{own}} egne sessioner, heraf {{unknownRules}} med ukendt eller ikke tilladt regel, {{skipped}} sprunget over.",
+    "importNote": "En KYDON-planfil (JSON). Appen overtager aldrig evidens eller gennemgangsstatus fra filen: regelsessioner kommer fra regelregistret, bibliotekssessioner sammenlignes med biblioteket på denne enhed, alt andet bliver egne sessioner. Import virker kun, når ingen blok er aktiv.",
+    "report": "{{fromRules}} sessioner fra regler, {{fromLibrary}} fra biblioteket, {{own}} egne sessioner, heraf {{unknownRules}} med ukendt eller ikke tilladt regel, {{skipped}} sprunget over.",
     "err": {
       "too_big": "Filen er for stor.",
       "not_json": "Filen er ikke gyldig JSON.",
-      "not_a_plan": "Filen er ikke en KYDON-plan."
+      "not_a_plan": "Filen er ikke en KYDON-plan.",
+      "newer": "Planen kommer fra en nyere version af appen. Opdater appen, og prøv igen.",
+      "library": "Planen bygger på en biblioteksplan, som denne version af appen ikke har. Opdater appen, og prøv igen.",
+      "unreviewed": "Planen indeholder biblioteksindhold, der endnu ikke er fagligt gennemgået eller er ændret. Denne version af appen overtager den ikke."
     },
     "loss": {
       "intro": "Det kan ikke gøres uden tab, så intet eksporteres, gemmes eller tildeles. Planen indeholder:",
-      "conditioning": "udholdenheds- og konditionsdele",
-      "dose": "tids-, distance- eller tekstmål i stedet for gentagelser",
-      "restRpe": "pauser, RPE-mål eller øvelsesnoter",
-      "parts": "blokke, som filen ikke kan rumme",
-      "limits": "for mange øvelser, for lange navne eller åbne antal sæt"
+      "limits": "for mange eller for store sessioner"
     }
   },
   "hr": {
@@ -6557,5 +6556,11 @@
     "continue": "Fortsæt",
     "pause": "Sæt på pause",
     "isPaused": "Denne plan er på pause. Alle pas er bevaret."
+  },
+  "planSuspect": {
+    "title": "Denne plan er ufuldstændig",
+    "conditioning": "Udholdenhedsdelen mangler i: {{sessions}}",
+    "dose": "En værdi med enhed eller interval blev til et antal gentagelser – {{items}}",
+    "action": "Årsagen var en tidligere fejl ved lagring. Intet er slettet. Opret planen igen fra biblioteket."
   }
 }

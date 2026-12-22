@@ -4016,20 +4016,19 @@
   "file": {
     "export": "Exportera plan",
     "import": "Importera plan från fil",
-    "importNote": "En KYDON-planfil (JSON). Appen tar aldrig dos eller evidens från filen: pass med känd regel byggs om från regelregistret, allt annat blir egna pass. Import går bara när inget block är aktivt.",
-    "report": "{{fromRules}} pass från regler, {{own}} egna pass, varav {{unknownRules}} med okänd eller otillåten regel, {{skipped}} överhoppade.",
+    "importNote": "En KYDON-planfil (JSON). Appen tar aldrig evidens eller granskningsstatus från filen: regelpass kommer från regelregistret, bibliotekspass jämförs med biblioteket på den här enheten, allt annat blir egna pass. Import går bara när inget block är aktivt.",
+    "report": "{{fromRules}} pass från regler, {{fromLibrary}} från biblioteket, {{own}} egna pass, varav {{unknownRules}} med okänd eller otillåten regel, {{skipped}} överhoppade.",
     "err": {
       "too_big": "Filen är för stor.",
       "not_json": "Filen är inte giltig JSON.",
-      "not_a_plan": "Filen är inte en KYDON-plan."
+      "not_a_plan": "Filen är inte en KYDON-plan.",
+      "newer": "Planen kommer från en nyare version av appen. Uppdatera appen och försök igen.",
+      "library": "Planen bygger på en biblioteksplan som den här versionen av appen inte har. Uppdatera appen och försök igen.",
+      "unreviewed": "Planen innehåller biblioteksinnehåll som inte är fackgranskat än eller har ändrats. Den här versionen av appen tar inte över den."
     },
     "loss": {
       "intro": "Det går inte utan förluster, så inget exporteras, sparas eller tilldelas. Planen innehåller:",
-      "conditioning": "uthållighets- och konditionsdelar",
-      "dose": "tids-, distans- eller textmål i stället för repetitioner",
-      "restRpe": "vilotider, RPE-mål eller övningsanteckningar",
-      "parts": "block som filen inte kan innehålla",
-      "limits": "för många övningar, för långa namn eller öppet antal set"
+      "limits": "för många eller för stora pass"
     }
   },
   "hr": {
@@ -6557,5 +6556,11 @@
     "continue": "Fortsätt",
     "pause": "Pausa",
     "isPaused": "Den här planen är pausad. Alla pass finns kvar."
+  },
+  "planSuspect": {
+    "title": "Den här planen är ofullständig",
+    "conditioning": "Konditionsdelen saknas i: {{sessions}}",
+    "dose": "Ett värde med enhet eller intervall blev ett antal repetitioner – {{items}}",
+    "action": "Orsaken var ett tidigare fel vid sparandet. Inget har raderats. Skapa planen på nytt från biblioteket."
   }
 }

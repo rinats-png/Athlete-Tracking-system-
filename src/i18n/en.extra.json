@@ -4016,20 +4016,19 @@
   "file": {
     "export": "Export plan",
     "import": "Import plan from file",
-    "importNote": "A KYDON plan file (JSON). The app never takes dose or evidence from the file: sessions with a known rule are rebuilt from the rule registry, everything else becomes own sessions. Import only works when no block is active.",
-    "report": "{{fromRules}} sessions from rules, {{own}} own sessions, of which {{unknownRules}} with an unknown or not permitted rule, {{skipped}} skipped.",
+    "importNote": "A KYDON plan file (JSON). The app never takes evidence or review status from the file: rule sessions come from the rule registry, library sessions are checked against the library on this device, everything else becomes own sessions. Import only works when no block is active.",
+    "report": "{{fromRules}} sessions from rules, {{fromLibrary}} from the library, {{own}} own sessions, of which {{unknownRules}} with an unknown or not permitted rule, {{skipped}} skipped.",
     "err": {
       "too_big": "The file is too large.",
       "not_json": "The file is not valid JSON.",
-      "not_a_plan": "The file is not a KYDON plan."
+      "not_a_plan": "The file is not a KYDON plan.",
+      "newer": "This plan comes from a newer version of the app. Update the app and try again.",
+      "library": "This plan is based on a library plan that this version of the app does not have. Update the app and try again.",
+      "unreviewed": "This plan contains library content that has not been reviewed yet or was changed. This version of the app does not take it over."
     },
     "loss": {
       "intro": "This cannot be done without loss, so nothing is exported, saved or assigned. The plan contains:",
-      "conditioning": "endurance and conditioning parts",
-      "dose": "time, distance or text targets instead of reps",
-      "restRpe": "rest times, RPE targets or exercise notes",
-      "parts": "blocks the file cannot carry",
-      "limits": "too many exercises, names that are too long or open set counts"
+      "limits": "too many or too large sessions"
     }
   },
   "hr": {
@@ -6557,5 +6556,11 @@
     "continue": "Continue",
     "pause": "Pause",
     "isPaused": "This plan is paused. All its sessions are kept."
+  },
+  "planSuspect": {
+    "title": "This plan is incomplete",
+    "conditioning": "Endurance part missing in: {{sessions}}",
+    "dose": "A value with a unit or a range became a repetition count – {{items}}",
+    "action": "An earlier saving error caused this. Nothing was deleted. Create the plan again from the library."
   }
 }
