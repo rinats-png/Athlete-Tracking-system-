@@ -51,6 +51,16 @@ G12 (Widerruf ohne Netz, ab- und angemeldet), G13 (1103 Zeilen), G14 und G14b (a
   sich ihren Eintrag über die Stelle in einer zweiten, anders sortierten Liste).
 - Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab (`auth.ts`, `signOut()` ohne `scope`); nichts geht verloren.
 
+**Funde der Fremdprüfung an `686e7b45` am echten Stack nachgestellt** (`gesundheit-widerruf`, je 1 Lauf, ohne die Migration `20261222140000`):
+
+- **W1 rot:** Neue Zusage und neuer Befund auf einem neuen Gerät gehen verloren, wenn Gerät 1 danach nur den Trainingsumsatz ändert.
+- **W2 rot an genau einer Stelle:** Geht die Antwort auf die 5. gezählte Anfrage des Laufs verloren (Schreiben der Einwilligungen),
+  gelten Zusage und Befund danach als widerrufen. An den Stellen 4, 6, 7 und 8 grün.
+- **W4 rot:** Nach der neuen Phrase schreibt das zweite Gerät vier Zeilen mit dem alten Schlüssel in das geleerte Konto.
+  Auf dem Gerät selbst geht nichts verloren.
+- **W7 rot:** Nach dem Widerruf bleibt die Abschrift in `health_shares`, der Trainer liest den Befund weiter, und beim Athleten fehlt
+  die Zeile zum Zurückziehen. Geprüft mit zwei Konten und echter Freigabe.
+
 ## Stand vor den Korrekturen
 
 Aufruf (Umgebung siehe `ABGLEICH-REAL.md`):
