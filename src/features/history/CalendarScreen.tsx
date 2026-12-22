@@ -12,6 +12,7 @@ import { monthCalendar } from '@/domain/calendar'
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 
@@ -112,7 +113,7 @@ export function CalendarScreen() {
                 <li key={r.id}>
                   <Link to={`/ergebnis/${r.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
                     <span className="text-[14px]">{pick(getTest(r.testSlug)?.name, locale) ?? r.testSlug}</span>
-                    <span className="readout">{formatResultValue(r, locale)}</span>
+                    <span className="readout text-right">{formatResultValue(r, locale)}<OutdatedMark result={r} /></span>
                   </Link>
                 </li>
               ))}

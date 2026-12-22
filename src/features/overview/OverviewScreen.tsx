@@ -22,6 +22,7 @@ import { ratingFromPercentile } from '@/domain/rating'
 import { buildDiagnosticProfile } from '@/domain/diagnosticProfile'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
 import { ScoreSummary } from '@/features/shared/ScoreSummary'
 import { PerformanceOrb } from '@/components/signature/PerformanceOrb'
@@ -296,6 +297,7 @@ export function OverviewScreen() {
                     <span className="min-w-0">
                       <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
                       <span className="block text-[11px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
+                      <OutdatedMark result={result} />
                     </span>
                     <span className={cn('readout shrink-0 text-[16px]')}>{formatResultValue(result, locale)}</span>
                   </Link>

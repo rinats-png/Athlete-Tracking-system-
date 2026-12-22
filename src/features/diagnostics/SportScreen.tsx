@@ -24,6 +24,7 @@ import { rateResult } from '@/domain/rating'
 import { radarProfile } from '@/lib/scoring'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { pick } from '@/i18n/pick'
 
 /**
@@ -147,6 +148,7 @@ export function SportScreen() {
                       <span className="min-w-0">
                         <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
                         <span className="block text-[11px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
+                        <OutdatedMark result={result} />
                       </span>
                       <span className="flex shrink-0 items-center gap-3">
                         <RatingWord level={rating.level} />

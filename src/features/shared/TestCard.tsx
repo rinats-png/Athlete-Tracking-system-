@@ -9,6 +9,7 @@ import { assessQuality } from '@/domain/dataQuality'
 import { rateResult, type RatingContext } from '@/domain/rating'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { intervalFor, type ReminderSettings } from '@/domain/reminders'
 import type { StoredResult } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
@@ -102,6 +103,7 @@ export function TestCard({
             <>
               <span className="readout text-[15px]">{formatResultValue(latest, locale)}</span>
               <span className="ml-1.5 text-ink-muted">{formatDate(latest.performedAt, locale)}</span>
+              <OutdatedMark result={latest} />
             </>
           ) : (
             <span className="text-ink-muted">{t('testCard.noValue')}</span>

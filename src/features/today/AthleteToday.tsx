@@ -18,6 +18,7 @@ import { getTest } from '@/data/testCatalog'
 import { testImageUrl, testThumbImage } from '@/data/testImages'
 import { formatDate, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 import { diagnosticFocus } from '@/domain/nextTest'
 import { dueTests } from '@/domain/reminders'
 import { assessmentProgress, resultsForAssessment } from '@/domain/assessment'
@@ -97,7 +98,7 @@ function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
   } else if (focus.kind === 'state') {
     to = `/ergebnis/${focus.result.id}`
     title = testName(focus.result.testSlug)
-    sub = `${formatResultValue(focus.result, locale)} · ${formatDate(focus.result.performedAt, locale)}`
+    sub = `${formatResultValue(focus.result, locale)} · ${formatDate(focus.result.performedAt, locale)}${isOutdatedProtocol(focus.result) ? ` · ${t('protocol.outdatedShort')}` : ''}`
     go = t('athleteToday.measure.state.go')
     slug = focus.result.testSlug
   }
@@ -214,7 +215,7 @@ function TodayWithData() {
                 to={`/tests/${r.testSlug}`}
                 lead={<RowThumb image={testThumbImage(r.testSlug)} />}
                 title={testName(r.testSlug)}
-                sub={`${formatResultValue(r, locale)} · ${formatDate(r.performedAt, locale)}`}
+                sub={`${formatResultValue(r, locale)} · ${formatDate(r.performedAt, locale)}${isOutdatedProtocol(r) ? ` · ${t('protocol.outdatedShort')}` : ''}`}
               />
             ))}
           </RowGroup>

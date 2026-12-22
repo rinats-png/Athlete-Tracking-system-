@@ -6,6 +6,7 @@ import { changeReport, comparableResults } from '@/domain/change'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { useLocale } from '@/features/shared/useLocale'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
@@ -65,6 +66,7 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
           {diff > 0 ? '+' : diff < 0 ? '−' : '±'}{measured.value}{measured.unit ? ` ${measured.unit}` : ''}
         </span>
       </span>
+      <OutdatedMark result={last} className="mt-1 text-[var(--k-deep-soft)]" />
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 block h-auto w-full overflow-visible" aria-hidden>
         {[PAD, H / 2, H - PAD].map((g) => <line key={g} x1={PAD} x2={W - PAD} y1={g} y2={g} stroke="currentColor" strokeOpacity="0.16" strokeDasharray="2 5" />)}
         <polygon points={`${x(0)},${H} ${line} ${x(series.length - 1)},${H}`} fill="var(--k-deep-accent)" fillOpacity="0.14" />

@@ -7,6 +7,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredAthlete, StoredTestDay } from '@/lib/store/localStore'
 import { stationState, withSkipped } from '@/domain/testDay'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { useAthleteNames } from './useAthleteNames'
 
 /**
@@ -49,7 +50,7 @@ export function StationResults({
             <span id={nameId} className="min-w-0 flex-1 basis-32 truncate text-[14px]">{nameOf(athlete.id)}</span>
             {results.map((result) => (
               <span key={result.id} className="flex items-center gap-2">
-                <span className="readout text-[14px]">{formatResultValue(result, locale)}</span>
+                <span className="readout text-[14px]">{formatResultValue(result, locale)}<OutdatedMark result={result} /></span>
                 <Button variant="outline" size="sm" aria-describedby={nameId} onClick={() => open(athlete.id, result.id)}>
                   {t('testDay.correct')}
                 </Button>
