@@ -1,0 +1,80 @@
+{
+ "schema": 1,
+ "datensatz": "bw-karate-polen",
+ "art": "publiziert",
+ "zuschreibung": "Przybylski u. a. (2021): Morphological and Motor Fitness Determinants of Shotokan Karate Performance. International Journal of Environmental Research and Public Health, doi 10.3390/ijerph18094423. Gruppenwerte aus der Tabelle übernommen. Lizenz: https://creativecommons.org/licenses/by/4.0/",
+ "lizenz": "CC-BY-4.0",
+ "auswahl": "Shotokan-Karateka aus Polen, eine kleine Gruppe; das Alter ist in der Quelle widersprüchlich: keine Norm für den Sport.",
+ "plan": "PLAN-BEWEGUNG.md, Abschnitt publizierte Tabellen",
+ "ausschluesse": [],
+ "gruppen": [
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend, Arm frei neben dem Körper, Ellbogen leicht gebeugt; App: 90 Grad.",
+    "Lafayette 78010, drei Versuche, 1 Minute Pause, bester der dominanten Hand."
+   ],
+   "kennzahl": "Handkraft",
+   "einheit": "kg",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": null,
+   "alter_bis": null,
+   "merkmale": {
+    "sportart": "Karate (Shotokan)",
+    "niveau": "1. Kyu bis 3. Dan, Lehrgang im polnischen Olympiazentrum",
+    "alter_gedruckt": "18–25 Jahre, aber 20,40 ± 4,16",
+    "messreihe": "nicht genannt, welche von zwei"
+   },
+   "n": 20,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 44.3,
+   "sd": 9.55,
+   "fundstelle": "Tabelle 1",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "standing_broad_jump",
+   "passung": "variante",
+   "bedingungen": [
+    "Absprung und Landung auf einer Matte, Beine gegrätscht, mit Armschwung.",
+    "Bester aus drei Versuchen; der Messpunkt der Landung fehlt."
+   ],
+   "kennzahl": "Standweitsprung",
+   "einheit": "cm",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": null,
+   "alter_bis": null,
+   "merkmale": {
+    "sportart": "Karate (Shotokan)",
+    "niveau": "1. Kyu bis 3. Dan, Lehrgang im polnischen Olympiazentrum",
+    "alter_gedruckt": "18–25 Jahre, aber 20,40 ± 4,16",
+    "messreihe": "nicht genannt, welche von zwei"
+   },
+   "n": 20,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 254.85,
+   "sd": 20.18,
+   "fundstelle": "Tabelle 1",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  }
+ ]
+}

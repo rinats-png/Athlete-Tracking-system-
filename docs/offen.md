@@ -102,6 +102,16 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
+## Stand 22.12. — Prüfung des Teils Bewegung (Zweig `cloud/s-wissenschaft-ad`)
+
+[Bericht](forschung/referenzdb/PRUEFUNG-BEWEGUNG.md): Werte, Verzeichnis und Skripte von `cloud/r-daten-bewegung` (522ce495) übernehmbar, Übungsvorschläge erst nach Änderung. Keine Rohdaten oder Namen gefunden.
+
+| Offen | Wartet auf |
+|---|---|
+| Acht Übungen (6, 25, 29, 36, 41, 42, 47, 55) stützen die Ausführung nur auf maschinell erzeugte Anleitungen: auf «Quelle fehlt» setzen | Datensitzung Bewegung |
+| Werte der Sportstudierenden haben keine Altersangabe: Wem werden sie gezeigt? | Betreiber, vor der Anzeige |
+| `pruefe.py`: fünf Lücken, vor allem fehlendes `zeigen_alter` bei einseitig offener Altersgruppe | Datensitzung Bewegung |
+
 ## Stand 22.12. — Gegenprüfung der Referenzdatenbank (Zweig `cloud/s-wissenschaft-ad`)
 
 Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Freigabe). Schwimmen, Sprunghöhe, Kraftdreikampf und Sportstudierende stimmen in der Nachrechnung.
@@ -123,6 +133,29 @@ Ergebnis in `docs/forschung/referenzdb/UEBUNGEN-PRUEFUNG.md` (KI-Prüfung, keine
 | Quellen ersetzen oder nachtragen, zwei Texte neu schreiben (Uchi-komi mit Band, Hüft-Flugzeug), vier umformulieren | Datensitzung Bewegung |
 | Warnhinweise für Nacken, Partnerkontakt, Sturz und Höhe fehlen in der App; Aufsicht und Alter haben kein Feld; Hinweis Schwangerschaft | Sitzung mit App-Code, danach Übersetzung |
 | Würfe, Fallschule, Granby-Rolle, Kopfgeschirr: erst nach Prüfung durch eine Fachperson | Entscheidung des Nutzers, Fachperson |
+
+## Stand 22.12. — Referenzdatenbank, Teil Kampfsport, Bewegung, Reha und Projekte (Zweig `cloud/r-daten-bewegung`)
+
+Alle 55 Listeneinträge dieses Teils sind untersucht, dazu 72 eigene Funde ([Verzeichnis](forschung/referenzdb/verzeichnis-bewegung.json)). Doppelt durch KI geprüft, nicht menschlich. In der App ist
+nichts eingebaut. Nach den Mindestgrössen des Betreibers zeigbar ([Tabelle](forschung/referenzdb/NEUBEWERTUNG-BEWEGUNG.md)): 5 Gruppen mit Quartilen, 1 mit Median (Volleyball Juniorinnen),
+55 nur als Orientierung ohne Rang. Judo, Fechten, Karate und Ringen fallen als Vergleich weg.
+
+| Offen | Wartet auf |
+|---|---|
+| Griffkraft ab 55 Jahren (Taiwan, 3332 Personen): Die Quelle druckt weder Einheit noch Gerät. Klären könnten das nur die Autoren | Betreiber (Kontaktaufnahme) |
+| CMJ von 183 boxenden Jugendlichen: Orientierung nur für 15- und 16-Jährige, weil die Quelle keine Altersgrenzen druckt | Einbau, Sitzung Referenzen |
+| «Knie zur Wand» in cm als neue Messgrösse? Geprüfte Werte von 693 Basketball-Jugendlichen liegen bereit | Koordination, danach Betreiber |
+| 57 Übungsvorschläge (noch auf `cloud/r-daten-bewegung`): Belege aus maschinell erzeugten Anleitungen zählen nicht, danach 35 Entwürfe, 16 ohne Quelle, 6 erst nach Prüfung durch einen Judo- oder Ringertrainer | Fachprüfung |
+| Vor dem Einbau dieser Übungen: Warntexte in 8 Sprachen, Namen der neuen Geräte, Platz für Hinweise (auch Schwangerschaft), Aufsicht und Alter | Sitzung App |
+| Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) und 10.5061/dryad.8qb118r (Kinder, Sit-and-Reach) | Betreiber |
+| Geprüfte Gruppen einbauen; das Feld `publiziert_zeigen` ist mit dem Einbauplan abgestimmt. Y-Balance-Kader: Die Quelle nennt keine Altersgrenzen, nach dem Einbauplan also Quartile ohne Stufe | Sitzung Referenzen, nach Gegenprüfung |
+| Handkraft der Achtjährigen (10.3390/jfmk10010076) wirkt auffällig hoch; bis zur Klärung nicht verwenden | fachliche Prüfung |
+
+Regelverstösse beim Beschaffen, abgestellt: Rohdaten mit einzelnen Personennamen lagen rund 40 Minuten im Container (gelöscht, nie eingecheckt); einige Dateien wurden geladen, bevor der Artikel auf
+engere Rechte gelesen war; mehrere Verlagsseiten wurden abgerufen, ohne ihre Bedingungen für automatischen Zugriff zu prüfen.
+
+Übernommen ohne die Historie des Zweigs. Unabhängige Prüfung: [PRUEFUNG-BEWEGUNG.md](forschung/referenzdb/PRUEFUNG-BEWEGUNG.md). Offen daraus: Die drei Quartilgruppen der Sportstudierenden
+(Valencia) tragen keine Altersangabe; vor der Anzeige klären, wem sie gezeigt werden.
 
 ## Stand 22.12. — Kraftdreikampf, kleine Gruppen gegengeprüft (Zweig `cloud/s-wissenschaft-ad`)
 

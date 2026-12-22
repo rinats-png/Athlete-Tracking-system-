@@ -74,7 +74,7 @@ bei Erwachsenen aus und beschreibt keine Ausführung. Sie nennt schwere Hirnverl
 | 24 | Schattenboxen | nicht einsehbar | nach Änderung | einsehbare Quelle nachtragen |
 | 25 | Boxsackarbeit | nicht einsehbar | nach Änderung | einsehbare Quelle nachtragen; Hinweis für Hand und Handgelenk fehlt; Alias «Sandsack» kollidiert mit dem Gewichtssack der App (`eq_sandbag`) |
 | 26 | Pratzenarbeit | nein | nach Änderung | die Quelle (Bob and weave) erwähnt Pratzen nicht; Quelle ersetzen; Hinweis Körperkontakt und Sturz: nicht in der Schwangerschaft, nicht vor Freigabe nach Kopf- oder Halsverletzung |
-| 27 | Seitliches Ausweichen (Slip) | ja | als Entwurf | Kopf zur Seite belegt; Schulterdrehung und Gewichtsverlagerung sind eigene Ergänzung |
+| 27 | Seitliches Ausweichen (Slip) | ja | als Entwurf | Kopf zur Seite, Drehung und Gewichtsverlagerung belegt (berichtigt nach erneuter Lesung) |
 | 28 | Abtauchen und Rollen | ja | nach Änderung | Fehlerliste umschreiben: zwei von drei Punkten stehen so in der Quelle |
 | 29 | Sit-through (Durchschieben aus dem Vierfüßerstand) | nicht einsehbar | nach Änderung | einsehbare Quelle nachtragen; Kennung und Alias heissen Sit-out, beschrieben ist der Sit-through; Hinweis Handgelenk |
 | 30 | Granby-Rolle | nicht einsehbar | nicht übernehmen | Rolle nahe der Halswirbelsäule, einzige Quelle nicht einsehbar; erst nach Prüfung durch einen Trainer |
