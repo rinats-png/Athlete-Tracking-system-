@@ -605,7 +605,6 @@ test.describe('Ausdauer', () => {
   })
 
   test('B-35 Sportmodul: CS nur aus Läufen von 2–15 min', () => {
-    test.fail(true, 'Mangel M-B35 (bekannt, formeln.md Nr. 37/50): Sportmodul ohne Zeitfenster')
     const got = criticalSpeed([res('cooper_12min', {}, { values: { distanceM: 2800 } }), res('run_5k', {}, { values: { durationSeconds: 1500 } })])
     expect(got, `App: CS ${got?.speed} m/s, D′ ${got?.reserve} m aus 12 und 25 min`).toBeNull()
   })
@@ -613,7 +612,7 @@ test.describe('Ausdauer', () => {
   test('B-36 Sportmodul: Gerade durch zwei Läufe', () => {
     for (let i = 0; i < 100; i++) {
       const cooper = int(2000, 3400)
-      const t5 = int(1100, 1600)
+      const t5 = int(780, 900)
       const got = criticalSpeed([res('cooper_12min', {}, { values: { distanceM: cooper } }), res('run_5k', {}, { values: { durationSeconds: t5 } })])
       const v = (5000 - cooper) / (t5 - 720)
       if (cooper - v * 720 > 0 && v > 0) {
@@ -676,13 +675,13 @@ test.describe('Kampfsport, Zirkel, Seiten', () => {
     expect('fatigue_index_percent' in d('wingate_30s', { peakPowerW: 800, avgPowerW: 600, minPowerW: 900 })).toBe(false)
   })
 
-  test('B-41 4×30-s-Zirkel: Summe und bester gegen schlechtesten Satz', () => {
+  test('B-41 4×30-s-Zirkel: Summe und erster gegen letzten Satz', () => {
     for (let i = 0; i < N; i++) {
       const s = [int(1, 60), int(1, 60), int(1, 60), int(1, 60)]
       const m = d('fatigue_circuit_4x30s', { repsSet1: s[0], repsSet2: s[1], repsSet3: s[2], repsSet4: s[3] })
-      const sorted = [...s].sort((a, b) => a - b)
       near(m.reps, s[0] + s[1] + s[2] + s[3])
-      near(m.fatigue_index_percent, (100 * (sorted[3] - sorted[0])) / sorted[3])
+      if (s[3] <= s[0]) near(m.fatigue_index_percent, (100 * (s[0] - s[3])) / s[0])
+      else expect('fatigue_index_percent' in m).toBe(false)
     }
   })
 
@@ -1058,24 +1057,20 @@ test.describe('Formelregister', () => {
   })
 
   test('B-61 Register 1RM nennt den Sonderfall einer Wiederholung', () => {
-    test.fail(true, 'Mangel M-B61 (bekannt, formeln.md Nr. 0): Text ergäbe bei r = 1 Last × 31/30')
     expect(text('one_rm_kg')).toMatch(/1 Wiederholung|eine Wiederholung/i)
   })
 
   test('B-62 Register Kampfausdauer nennt den SWFT-Index', () => {
-    test.fail(true, 'Mangel M-B62 (bekannt, formeln.md Nr. 6)')
     expect(text('fight_endurance_score')).toContain('SWFT')
   })
 
   test('B-63 Register Ermüdungsindex deckt alle Rechenwege', () => {
-    test.fail(true, 'Mangel M-B63 (bekannt, formeln.md Nr. 10): Schlagtests rechnen erste 30 s gegen den Rest')
     // 100 Schläge, 60 davon in den ersten 30 s. «bester − schlechtester» ist benannt, die 30-s-Teilung nicht.
     near(d('punch_test_60s', { reps: 100, repsFirst30: 60 }).fatigue_index_percent, 100 / 3)
     expect(text('fatigue_index_percent')).toMatch(/30/)
   })
 
   test('B-64 Register Ermüdungsresistenz nennt alle sechs Quellen', () => {
-    test.fail(true, 'Mangel M-B64 (bekannt, formeln.md Nr. 12): HYROX und Kampfrunden fehlen')
     expect(text('durability_retention_pct')).toMatch(/HYROX/i)
     expect(text('durability_retention_pct')).toMatch(/Runde/)
   })
@@ -1114,7 +1109,6 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
   })
 
   test('B-67 Register Disziplinspannen nennt Kampfsport und Mannschaft', () => {
-    test.fail(true, 'Mangel M-B67 (bekannt, formeln.md Nr. 14)')
     expect(FUEL_RULES.find((r) => r.id === 'combat_weight')!.carbsPerKg).toEqual([4, 7])
     expect(text('fuel_sport_carbs_g_per_kg')).toMatch(/Kampf/)
   })
@@ -1159,7 +1153,6 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
   })
 
   test('B-71 Register Wochenlast-Sprung nennt die Mindestdaten', () => {
-    test.fail(true, 'Mangel M-B71 (bekannt, formeln.md Nr. 11): nur Wochen mit ≥ 3 Einträgen, ≥ 2 davon')
     expect(text('load_spike')).toMatch(/Einträg|mindestens/)
   })
 
@@ -1214,7 +1207,6 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
   })
 
   test('B-74 Register akut/chronisch nennt Mindestdaten', () => {
-    test.fail(true, 'Mangel M-B74 (bekannt, formeln.md Nr. 30)')
     expect(text('acute_chronic_ratio')).toMatch(/mindestens|14|35/)
   })
 
@@ -1272,7 +1264,6 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
   })
 
   test('B-77 Register Erholungsband nennt die Mindeststreuung', () => {
-    test.fail(true, 'Mangel M-B77 (bekannt, formeln.md Nr. 34): Mindeststreuung, Höchstalter 2 Tage, Lastfenster fehlen')
     expect(text('readiness_band')).toMatch(/Mindest|Untergrenze/)
   })
 
