@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Participation",
+    "attendanceHint": "Décochez les personnes absentes : elles ne comptent alors ni dans le planning ni dans la progression.",
+    "presentOf": "{{present}} sur {{total}} participent",
+    "tooMany": "{{max}} participants au maximum par journée de tests.",
     "title": "Journée de tests",
     "plural": "Journées de tests",
     "intro": "Une session, plusieurs athlètes, plusieurs stations. L'app répartit les groupes et dit qui est où, et quand.",

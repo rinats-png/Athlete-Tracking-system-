@@ -38,6 +38,8 @@ test.describe('Bedingungen des Testtags', () => {
 
     await page.getByRole('link', { name: /An dieser Station erfassen/ }).first().click()
     await page.waitForURL('**/gruppentest?**')
+    // Die Adresse steht vor dem nachgeladenen Bildschirm; der Testtag führt dieselben Namen (Teilnahme).
+    await expect(page.getByRole('heading', { level: 1, name: 'Gruppentest' })).toBeVisible()
 
     // Nach Namen statt nach Position: auf dem Tablet und am Rechner steht die
     // Eingabe anders, und ein Positionsindex traf dort das falsche Feld.

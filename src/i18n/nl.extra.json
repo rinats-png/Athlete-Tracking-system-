@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Deelname",
+    "attendanceHint": "Vink wie ontbreekt uit: die telt dan niet mee in het schema of de voortgang.",
+    "presentOf": "{{present}} van {{total}} doen mee",
+    "tooMany": "Maximaal {{max}} deelnemers per testdag.",
     "title": "Testdag",
     "plural": "Testdagen",
     "intro": "Eén sessie, meerdere atleten, meerdere stations. De app verdeelt de groepen en zegt wie wanneer waar is.",

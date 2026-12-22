@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Deltagelse",
+    "attendanceHint": "Fjern fluebenet ved fraværende: de tæller så hverken i tidsplanen eller i fremdriften.",
+    "presentOf": "{{present}} af {{total}} deltager",
+    "tooMany": "Højst {{max}} deltagere pr. testdag.",
     "title": "Testdag",
     "plural": "Testdage",
     "intro": "Én session, flere atleter, flere stationer. Appen fordeler grupperne og siger, hvem der er hvor, hvornår.",
