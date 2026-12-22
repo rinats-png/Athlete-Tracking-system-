@@ -1,3 +1,4 @@
+import type { SetField } from './library'
 import type { StoredMotionSet, StoredPlanCompletion, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
 
 /**
@@ -22,11 +23,37 @@ import type { StoredMotionSet, StoredPlanCompletion, StoredTrainingBlock, Stored
  */
 export type SetLogEntry = StoredPlanCompletion['sets'][number] & { motion?: StoredMotionSet }
 
+/**
+ * Höchstzahl Wiederholungen je Satz. Muss zu `workoutSetSchema.reps` passen
+ * (`lib/store/schema.ts`): was darüber liegt, wird VOR dem Erfassen abgelehnt,
+ * sonst verschwände der Satz beim Schreiben ins Trainingslog.
+ */
+export const MAX_SET_REPS = 100
+
+/** Gültiger Bereich je Satzfeld; `integer`, wo der Bestand nur ganze Zahlen annimmt. */
+export const SET_LIMITS: Record<SetField, { min: number; max: number; integer?: true }> = {
+  weightKg: { min: 0, max: 1000 },
+  reps: { min: 0, max: MAX_SET_REPS, integer: true },
+  rir: { min: 0, max: 10, integer: true },
+  rpe: { min: 1, max: 10 },
+  durationS: { min: 0, max: 36000, integer: true },
+  distanceM: { min: 0, max: 100000, integer: true },
+}
+
+/** Felder, deren Eingabe so nicht gespeichert werden kann. Leer ist gültig («nicht erfasst»). */
+export function invalidSetFields(values: Partial<Record<SetField, number | null>>): SetField[] {
+  return (Object.keys(SET_LIMITS) as SetField[]).filter((f) => {
+    const v = values[f]
+    const l = SET_LIMITS[f]
+    return v != null && !(v >= l.min && v <= l.max && (!l.integer || Number.isInteger(v)))
+  })
+}
+
 export function workoutFromSets(
   sets: SetLogEntry[],
   ctx: { id: string; day: string; title: string; diarySessionId: string; now: string; newId: () => string; legacyOf: (exerciseId: string) => string | undefined },
 ): StoredWorkout | null {
-  const repsOk = (s: SetLogEntry) => s.reps != null && s.reps >= 1 && s.reps <= 100
+  const repsOk = (s: SetLogEntry) => s.reps != null && s.reps >= 1 && s.reps <= MAX_SET_REPS
   const timeOk = (s: SetLogEntry) => s.durationS != null && s.durationS >= 1 && s.durationS <= 36000
   const distOk = (s: SetLogEntry) => s.distanceM != null && s.distanceM >= 1 && s.distanceM <= 100000
   // Ein Satz zählt mit Wiederholungen, mit Zeit oder mit Strecke (ab Schema 45).
@@ -95,7 +122,7 @@ export function lastSetsAnywhere(
     if (!ex || ex.sets.length === 0) continue
     best = {
       day: w.day,
-      sets: ex.sets.map((s, n) => ({ part: 0, exerciseId, name, set: n + 1, reps: s.reps ?? null, weightKg: s.weightKg > 0 ? s.weightKg : null, rir: s.rir ?? null, rpe: null, durationS: s.durationS ?? null, distanceM: s.distanceM ?? null, ...(s.kind ? { kind: s.kind } : {}) })),
+      sets: ex.sets.map((s, n) => ({ part: 0, exerciseId, name, set: n + 1, reps: s.reps ?? null, weightKg: (s.weightKg ?? 0) > 0 ? s.weightKg : null, rir: s.rir ?? null, rpe: null, durationS: s.durationS ?? null, distanceM: s.distanceM ?? null, ...(s.kind ? { kind: s.kind } : {}) })),
     }
   }
   return best

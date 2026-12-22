@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
-import { carryForward, lastSetsAnywhere, type SetLogEntry } from '@/domain/setLog'
+import { carryForward, invalidSetFields, lastSetsAnywhere, SET_LIMITS, type SetLogEntry } from '@/domain/setLog'
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
@@ -171,15 +171,6 @@ function applyOverride(rows: Row[], o: SetOverrides[number]): Row[] {
 /** Schritt der ±-Knöpfe im Fokus. */
 const STEP: Record<SetField, number> = { weightKg: 2.5, reps: 1, rir: 1, rpe: 0.5, durationS: 5, distanceM: 10 }
 
-const LIMITS: Record<SetField, { min: number; max: number; step: number }> = {
-  weightKg: { min: 0, max: 1000, step: 0.5 },
-  reps: { min: 0, max: 300, step: 1 },
-  rir: { min: 0, max: 10, step: 1 },
-  rpe: { min: 1, max: 10, step: 0.5 },
-  durationS: { min: 0, max: 36000, step: 1 },
-  distanceM: { min: 0, max: 100000, step: 1 },
-}
-
 export function SetLogger({ session, exercises, planSubs, blocks, workouts = [], onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null, startStage = false, overrides = null, stageRequest = 0 }: {
   session: StoredPlannedSession
   /** Trainingslog, für «letztes Mal» auch aus freiem Training. */
@@ -339,8 +330,18 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 
   if (parts.length === 0) return null
 
+  // Eingaben bleiben stehen, wie sie getippt wurden. Ungültiges wird nicht
+  // begrenzt: der Satz gilt dann nicht als erledigt, und die Zeile sagt warum.
   const setValue = (i: number, n: number, f: SetField, v: string) =>
-    setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, edited: true, values: { ...row.values, [f]: v === '' ? null : Math.min(LIMITS[f].max, Math.max(LIMITS[f].min, Number(v))) } } : row)) }))
+    setRows((r) => ({
+      ...r,
+      [i]: r[i].map((row, k) => {
+        if (k !== n) return row
+        const values = { ...row.values, [f]: v === '' ? null : Number(v) }
+        return { ...row, edited: true, values, done: row.done && invalidSetFields(values).length === 0 }
+      }),
+    }))
+  const invalidText = (values: Row['values']) => invalidSetFields(values).map((f) => t('setlog.invalid', { field: t(`setlog.f.${f}`), min: SET_LIMITS[f].min, max: SET_LIMITS[f].max })).join(' ')
   /**
    * Haken setzen oder lösen. Die Pause startet nur aus dem Fokus («Satz
    * fertig»): die Liste ist zum Nachtragen da, und wer nachträgt, will keinen
@@ -348,9 +349,15 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
    */
   const tick = (i: number, n: number, p: Part, startRest = false) => {
     const was = rows[i]?.[n]?.done
+    // Mit ungültiger Eingabe wird nichts abgehakt; die Meldung steht in der Karte.
+    if (!was && invalidSetFields(rows[i]?.[n]?.values ?? {}).length > 0) {
+      setStage(false)
+      return
+    }
     const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }
     // Erledigt: die offenen Folgesätze übernehmen Gewicht und Wdh dieses Satzes (A7).
     setRows((r) => {
+      if (!r[i][n].done && invalidSetFields(r[i][n].values).length > 0) return r
       const list = r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row))
       return { ...r, [i]: was ? list : carryForward(list, n) }
     })
@@ -527,14 +534,17 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       sich als «1». Unter 14rem steht der Wert deshalb über den Knöpfen,
                       und die Schrift folgt der Spaltenbreite (28–40 px), damit «102,5» passt. */}
                   <div className="flex flex-wrap items-center justify-between gap-x-1 gap-y-1.5 rounded-xl bg-plane p-1.5 @max-[14rem]:p-1">
-                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.max(LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Minus size={18} aria-hidden /></button>
-                    <DecimalInput value={v} step={STEP[f]} min={LIMITS[f].min} max={LIMITS[f].max} onValue={(x) => setValue(focus.i, focus.n, f, x == null ? '' : String(x))} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 flex-1 @max-[14rem]:order-first @max-[14rem]:basis-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[clamp(28px,calc((100cqi_-_12px)/2.7),40px)] leading-none font-semibold outline-none" />
-                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.min(LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Plus size={18} aria-hidden /></button>
+                    <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.max(SET_LIMITS[f].min, (v ?? 0) - step)))} data-testid={`setlog-focus-minus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Minus size={18} aria-hidden /></button>
+                    <DecimalInput value={v} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x) => setValue(focus.i, focus.n, f, x == null ? '' : String(x))} aria-label={`${focus.name} ${t('setlog.set')} ${focus.n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-focus-${f}`} className="readout w-full min-w-0 flex-1 @max-[14rem]:order-first @max-[14rem]:basis-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent text-center font-display text-[clamp(28px,calc((100cqi_-_12px)/2.7),40px)] leading-none font-semibold outline-none" />
+                    <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${f}`) })} onClick={() => setValue(focus.i, focus.n, f, String(Math.min(SET_LIMITS[f].max, (v ?? 0) + step)))} data-testid={`setlog-focus-plus-${f}`} className="grid size-11 shrink-0 place-items-center rounded-lg bg-line @max-[14rem]:w-auto @max-[14rem]:flex-1"><Plus size={18} aria-hidden /></button>
                   </div>
                 </div>
               )
             })}
           </div>
+          {invalidSetFields(rows[focus.i]?.[focus.n]?.values ?? {}).length > 0 && (
+            <p role="alert" className="mt-2.5 text-[13px] text-warning" data-testid="setlog-focus-invalid">{invalidText(rows[focus.i]?.[focus.n]?.values ?? {})}</p>
+          )}
           {focus.barbell && (() => {
             const kg = rows[focus.i]?.[focus.n]?.values.weightKg ?? null
             if (kg == null || kg <= 0) return null
@@ -603,7 +613,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             nextName={focus.nextName}
             nextImage={focus.nextImage}
             elapsedS={elapsedS}
-            onValue={(f, v) => setValue(focus.i, focus.n, f, String(v))}
+            onValue={(f, v) => setValue(focus.i, focus.n, f, String(Math.min(SET_LIMITS[f].max, Math.max(SET_LIMITS[f].min, v))))}
             onDone={() => tick(focus.i, focus.n, focus.p, true)}
             onClose={() => setStage(false)}
           />
@@ -730,7 +740,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                       </td>
                       {fields.map((f) => (
                         <td key={f} className="py-1 pr-1.5">
-                          <DecimalInput value={r.values[f]} step={STEP[f]} min={LIMITS[f].min} max={LIMITS[f].max} onValue={(x) => setValue(i, n, f, x == null ? '' : String(x))} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
+                          <DecimalInput value={r.values[f]} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x) => setValue(i, n, f, x == null ? '' : String(x))} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
                         </td>
                       ))}
                       <td className="py-1 text-right">
@@ -739,6 +749,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         </button>
                       </td>
                     </tr>,
+                    invalidSetFields(r.values).length > 0 ? (
+                      <tr key={`${n}-invalid`}>
+                        <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning" data-testid={`setlog-invalid-${i}-${n}`}>{invalidText(r.values)}</td>
+                      </tr>
+                    ) : null,
                     menu?.i === i && menu.n === n ? (
                       <tr key={`${n}-menu`}>
                         <td colSpan={fields.length + 2} className="pb-2">

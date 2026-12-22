@@ -3456,6 +3456,8 @@
     "closedNote": "Dit blok is afgesloten. Je kunt het alleen bekijken."
   },
   "player": {
+    "minutesMissing": "Geen gemeten tijd. Vul de duur in.",
+    "minutesInvalid": "Vul de duur in hele minuten in, van 1 tot 600.",
     "eyebrow": "Training",
     "title": "Training van de dag",
     "intro": "Leidt je door de training van de dag. Werkt zonder netwerk.",
@@ -4364,6 +4366,7 @@
     "sessionsOfWeek": "Sessies in week {{n}}"
   },
   "setlog": {
+    "invalid": "{{field}}: alleen {{min}} tot {{max}}. Er is niets gewijzigd, de set staat nog open.",
     "title": "Setlog",
     "count": "Sets vastgelegd: {{n}}",
     "note": "Vink een set af als hij gedaan is. Vooraf ingevulde getallen tellen pas met een vinkje.",

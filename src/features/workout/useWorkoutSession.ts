@@ -19,9 +19,17 @@ import { useTicker } from './useTicker'
  * Hook und jeder Tipp auf den Bildschirm der Einheit (höchstens alle 30 s
  * vermerkt) zählt als letzte Aktivität.
  */
-export function useWorkoutSession(input: { kind: WorkoutKind; title: string; path: string | null; data?: unknown; autoStart?: boolean; plannedMin?: number | null }) {
+export function useWorkoutSession(input: { kind: WorkoutKind; title: string; path: string | null; data?: unknown; autoStart?: boolean; plannedMin?: number | null; unit?: string }) {
   const active = useActiveWorkout()
-  const mine = active && input.path != null && active.path === input.path ? active : null
+  // `unit`: Kennung der Einheit, wo eine Adresse mehrere trägt (freies Training).
+  // Ein Zwischenstand einer anderen Einheit ist dann ein Konflikt, nicht «meiner».
+  const { path, unit } = input
+  const owns = useCallback((w: ActiveWorkout) => {
+    if (path == null || w.path !== path) return false
+    const other = (w.data as { session?: { id?: unknown } } | null)?.session?.id
+    return unit == null || other == null || other === unit
+  }, [path, unit])
+  const mine = active && owns(active) ? active : null
   const conflict = active != null && mine == null
   const started = useRef(false)
 
@@ -49,8 +57,8 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
 
   const patch = useCallback((fn: (w: ActiveWorkout) => ActiveWorkout, activity = true) => {
     const cur = readActiveWorkout()
-    if (cur && input.path != null && cur.path === input.path) writeActiveWorkout(activity ? touchWorkout(fn(cur), Date.now()) : fn(cur))
-  }, [input.path])
+    if (cur && owns(cur)) writeActiveWorkout(activity ? touchWorkout(fn(cur), Date.now()) : fn(cur))
+  }, [owns])
 
   // Tippen oder Tasten auf dem Bildschirm der Einheit zählt als Aktivität.
   const mineNow = mine != null
@@ -62,7 +70,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
       if (n - last < 30_000) return
       last = n
       const cur = readActiveWorkout()
-      if (cur && input.path != null && cur.path === input.path) writeActiveWorkout(touchWorkout(cur, n))
+      if (cur && owns(cur)) writeActiveWorkout(touchWorkout(cur, n))
     }
     window.addEventListener('pointerdown', touch, true)
     window.addEventListener('keydown', touch, true)
@@ -70,7 +78,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
       window.removeEventListener('pointerdown', touch, true)
       window.removeEventListener('keydown', touch, true)
     }
-  }, [mineNow, input.path])
+  }, [mineNow, owns])
 
   return {
     workout: mine,
@@ -92,7 +100,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     /** Gespeichert oder verworfen: der Zwischenstand verschwindet. */
     clear: () => {
       const cur = readActiveWorkout()
-      if (!cur || input.path == null || cur.path === input.path) writeActiveWorkout(null)
+      if (!cur || input.path == null || owns(cur)) writeActiveWorkout(null)
     },
     /** Eine andere laufende Einheit verwerfen und diese starten. */
     replace: (data?: unknown) => {

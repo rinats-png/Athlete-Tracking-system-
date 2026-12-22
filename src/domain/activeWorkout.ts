@@ -181,6 +181,35 @@ export function forgottenAssumedPlanned(w: Pick<ActiveWorkout, 'startedAt' | 'pa
   return forgottenElapsedS(w, now) > forgottenElapsedS({ ...w, plannedMin: undefined }, now)
 }
 
+/** Eingetragene Dauer: ganze Minuten von 1 bis 600. Alles andere wird abgelehnt, nie umgedeutet. */
+export const validMinutes = (v: number): boolean => Number.isInteger(v) && v >= 1 && v <= 600
+
+/** Absichten, die im Tagebuch Ausdauer sind. */
+const ENDURANCE_INTENTS: readonly string[] = ['AEROBIC_BASE', 'THRESHOLD', 'VO2MAX', 'REPEATED_SPRINT', 'REPEATED_HIGH_INTENSITY', 'LONG_ENDURANCE', 'RECOVERY_AEROBIC']
+
+/** Welche Art Tagebuch-Einheit zur Intention gehört. */
+export const diaryKindOf = (intent: string): 'strength' | 'endurance' => (ENDURANCE_INTENTS.includes(intent) ? 'endurance' : 'strength')
+
+/**
+ * Früher als Kraft gespeicherte Ausdauereinheiten: Kennungen der
+ * Tagebuch-Einheiten, deren Ursprung EINDEUTIG ist — eine Plan-Erledigung
+ * zeigt auf sie, die Notiz nennt dieselbe geplante Einheit, und deren
+ * Absicht ist Ausdauer. Freie und selbst erfasste Einträge bleiben, wie sie sind.
+ */
+export function mislabelledEnduranceIds(athlete: {
+  trainingBlocks: ReadonlyArray<{ sessions: ReadonlyArray<{ id: string; primaryIntent: string }>; completions: ReadonlyArray<{ sessionId: string; diarySessionId: string | null }> }>
+  diary: ReadonlyArray<{ sessions: ReadonlyArray<{ id: string; kind: string; note: string }> }>
+}): string[] {
+  const origin = new Map<string, string>()
+  for (const b of athlete.trainingBlocks) {
+    for (const c of b.completions) {
+      const planned = b.sessions.find((s) => s.id === c.sessionId)
+      if (c.diarySessionId && planned && diaryKindOf(planned.primaryIntent) === 'endurance') origin.set(c.diarySessionId, c.sessionId)
+    }
+  }
+  return athlete.diary.flatMap((e) => e.sessions.filter((s) => s.kind === 'strength' && origin.has(s.id) && s.note === `plan:${origin.get(s.id)}`.slice(0, 200)).map((s) => s.id))
+}
+
 /** Gemessene Dauer in ganzen Minuten für das Tagebuch (1..600). */
 export function measuredMinutes(w: Pick<ActiveWorkout, 'startedAt' | 'pausedMs' | 'pausedAt'>, now: number): number {
   return Math.min(600, Math.max(1, Math.round(workoutElapsedS(w, now) / 60)))

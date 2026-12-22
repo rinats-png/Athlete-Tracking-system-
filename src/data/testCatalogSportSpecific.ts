@@ -375,7 +375,7 @@ export const HYBRID_TESTS: TestBlueprint[] = [
     primaryMetric: 'durationSeconds',
     primaryUnit: 's',
     fields: [
-      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 60, max: 900 },
+      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 60, max: 1800 },
       ...HR_RPE,
     ],
     protocol: { mode: 'stopwatch', targetDistanceM: 80 },
@@ -400,7 +400,7 @@ export const HYBRID_TESTS: TestBlueprint[] = [
     primaryMetric: 'durationSeconds',
     primaryUnit: 's',
     fields: [
-      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 120, max: 600 },
+      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 120, max: 1200 },
       ...HR_RPE,
     ],
     protocol: { mode: 'stopwatch', targetDistanceM: 1000 },
@@ -427,7 +427,7 @@ export const HYBRID_TESTS: TestBlueprint[] = [
 
 export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
   timeTrial(
-    'run_10k', 540, 10000, 1500, 6000, '10 km Lauf', '10 km run', '10 km', 'Nahe an der Schwelle über die volle Distanz. Wer hier nachlässt, hat meist ein Schwellenproblem und kein Problem der maximalen Sauerstoffaufnahme.',
+    'run_10k', 540, 10000, 1500, 14400, '10 km Lauf', '10 km run', '10 km', 'Nahe an der Schwelle über die volle Distanz. Wer hier nachlässt, hat meist ein Schwellenproblem und kein Problem der maximalen Sauerstoffaufnahme.',
     'Close to threshold over the whole distance. Whoever fades here usually has a threshold problem, not a maximal-oxygen-uptake problem.',
     'Vermessene flache Strecke oder Bahn, gleichmässig eingeteilt. An einem anderen Tag als andere Ausdauertests durchführen.',
     'Measured flat route or track, evenly paced. Perform on a different day from other endurance tests.',
@@ -619,7 +619,7 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
 
 export const SWIM_TESTS: TestBlueprint[] = [
   timeTrial(
-    'swim_100m', 560, 100, 25, 300, '100 m Schwimmen', '100 m swim', '100 m', 'Kurzdistanz mit hohem anaeroben Anteil. Trennt Schwimmer mit gleicher Grundlagenausdauer über Antritt und Wendetechnik.',
+    'swim_100m', 560, 100, 25, 900, '100 m Schwimmen', '100 m swim', '100 m', 'Kurzdistanz mit hohem anaeroben Anteil. Trennt Schwimmer mit gleicher Grundlagenausdauer über Antritt und Wendetechnik.',
     'A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.',
     'Aus dem Startsprung, maximale Zeit. Bahnlänge in der Notiz festhalten — Kurz- und Langbahn unterscheiden sich um mehrere Sekunden.',
     'From a dive start, maximal effort. Record the pool length — short and long course differ by several seconds.',
@@ -627,7 +627,7 @@ export const SWIM_TESTS: TestBlueprint[] = [
       [['pool'], ['stopwatch']],
   ),
   timeTrial(
-    'swim_400m', 561, 400, 200, 1500, '400 m Schwimmen', '400 m swim', '400 m', 'Die gebräuchlichste Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung.',
+    'swim_400m', 561, 400, 200, 3600, '400 m Schwimmen', '400 m swim', '400 m', 'Die gebräuchlichste Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung.',
     'The most common distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.',
     'Gleichmässig eingeteilt, maximale Zeit. Bahnlänge und ob mit Neoprenanzug geschwommen wurde gehören in die Notiz.',
     'Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.',
@@ -673,7 +673,7 @@ export const TRIATHLON_TESTS: TestBlueprint[] = [
     primaryMetric: 'durationSeconds',
     primaryUnit: 's',
     fields: [
-      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 300, max: 5400 },
+      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 300, max: 14400 },
       { key: 'bikeMinutes', type: 'integer', unit: 'min', required: true, min: 10, max: 300 },
       { key: 'runDistanceM', type: 'number', unit: 'm', required: true, min: 1000, max: 21100, step: 100 },
       { key: 'avgHeartRate', type: 'integer', unit: 'bpm', required: false, min: 80, max: 220 },

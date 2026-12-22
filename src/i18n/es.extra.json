@@ -3456,6 +3456,8 @@
     "closedNote": "Este bloque está cerrado. Solo puedes verlo."
   },
   "player": {
+    "minutesMissing": "No hay tiempo medido. Introduce la duración.",
+    "minutesInvalid": "Introduce la duración en minutos enteros de 1 a 600.",
     "eyebrow": "Sesión",
     "title": "Sesión del día",
     "intro": "Te guía por la sesión del día. Funciona sin red.",
@@ -4364,6 +4366,7 @@
     "sessionsOfWeek": "Sesiones de la semana {{n}}"
   },
   "setlog": {
+    "invalid": "{{field}}: solo de {{min}} a {{max}}. No se ha cambiado nada, la serie sigue abierta.",
     "title": "Registro de series",
     "count": "Series registradas: {{n}}",
     "note": "Marca la serie cuando esté hecha. Los valores precargados solo cuentan al marcarlos.",

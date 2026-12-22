@@ -3456,6 +3456,8 @@
     "closedNote": "Dieser Block ist abgeschlossen. Du siehst ihn nur zur Ansicht."
   },
   "player": {
+    "minutesMissing": "Keine gemessene Zeit. Bitte Dauer eintragen.",
+    "minutesInvalid": "Dauer in ganzen Minuten von 1 bis 600 eintragen.",
     "eyebrow": "Einheit",
     "title": "Einheit des Tages",
     "intro": "Führt durch die Einheit des Tages. Läuft ohne Netz.",
@@ -4364,6 +4366,7 @@
     "sessionsOfWeek": "Einheiten in Woche {{n}}"
   },
   "setlog": {
+    "invalid": "{{field}}: nur {{min}} bis {{max}}. Nichts wurde geändert, der Satz ist noch offen.",
     "title": "Satz-Log",
     "count": "Sätze erfasst: {{n}}",
     "note": "Haken setzen, wenn der Satz gemacht ist. Vorbefüllte Zahlen zählen erst mit Haken.",

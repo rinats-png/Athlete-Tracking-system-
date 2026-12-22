@@ -3456,6 +3456,8 @@
     "closedNote": "Ce bloc est clos. Tu ne peux que le consulter."
   },
   "player": {
+    "minutesMissing": "Aucun temps mesuré. Indiquez la durée.",
+    "minutesInvalid": "Indiquez la durée en minutes entières, de 1 à 600.",
     "eyebrow": "Séance",
     "title": "Séance du jour",
     "intro": "Te guide dans la séance du jour. Fonctionne sans réseau.",
@@ -4364,6 +4366,7 @@
     "sessionsOfWeek": "Séances de la semaine {{n}}"
   },
   "setlog": {
+    "invalid": "{{field}} : uniquement de {{min}} à {{max}}. Rien n’a été modifié, la série reste ouverte.",
     "title": "Journal des séries",
     "count": "Séries saisies : {{n}}",
     "note": "Cochez une série une fois réalisée. Les valeurs préremplies ne comptent qu’une fois cochées.",
