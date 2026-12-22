@@ -101,7 +101,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     prepare: [],
     valid: [],
     goal: bi("Judokaspezifische anaerobe/aerobe Leistungsfähigkeit; erfasst Würfe und Herzfrequenzreaktion.", "Judo-specific anaerobic/aerobic performance capacity; records throws and heart rate response."),
-    setup: bi("2 Judoka als Wurfpartner, Mattenfläche, drei markierte Positionen A–B–C mit je 6 m zwischen A und B sowie B und C, Pulsmessung, Timer.", "2 judoka as throwing partners, mat area, three marked positions A–B–C with 6 m each between A and B and between B and C, heart rate measurement, timer."),
+    setup: bi("2 Judoka als Wurfpartner, Mattenfläche, drei markierte Positionen A–B–C: die Partner bei A und C stehen 6 m auseinander, B liegt in der Mitte (je 3 m), Pulsmessung, Timer.", "2 judoka as throwing partners, mat area, three marked positions A–B–C: the partners at A and C stand 6 m apart, B is in the middle (3 m each), heart rate measurement, timer."),
     steps: [
       bi("Testperson steht bei B; Partner stehen bei A und C.", "Test subject stands at B; partners stand at A and C."),
       bi("15 s lang abwechselnd Ippon-seoi-nage zwischen A und C ausführen.", "Perform ippon-seoi-nage alternately between A and C for 15 s."),
@@ -113,7 +113,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Herzfrequenz unmittelbar nach Ende und nach 1 min erfassen.", "Record heart rate immediately after the end and after 1 min."),
     ],
     timeSpec: bi("15 s/10 s/30 s/10 s/30 s; HF zusätzlich nach 1 min.", "15 s/10 s/30 s/10 s/30 s; HR additionally after 1 min."),
-    distanceSpec: bi("6 m B–A und 6 m B–C.", "6 m B–A and 6 m B–C."),
+    distanceSpec: bi("3 m B–A und 3 m B–C (Partner 6 m auseinander).", "3 m B–A and 3 m B–C (partners 6 m apart)."),
     abort: [bi("Bauch-/Brustschmerz, Schwindel, Verletzung, unsichere Wurftechnik; ungültige Würfe nicht zählen.", "Abdominal/chest pain, dizziness, injury, unsafe throwing technique; do not count invalid throws.")],
     standardise: [bi("Standard-SJFT: 15 s + 30 s + 30 s, jeweils 10 s Pause; gleiche Partner, Matte, Technik und Distanz.", "Standard SJFT: 15 s + 30 s + 30 s, each with 10 s rest; same partners, mat, technique and distance.")],
     scoring: bi("Gesamtwürfe; SJFT-Index = (HF direkt + HF nach 1 min) / Gesamtwürfe. Niedrigerer Index = besser. Quellenwerte: Junior m Excellent ≤10,40; Good 10,41–11,29; Regular 11,30–13,52; Poor 13,53–14,18; Very poor ≥14,19. Kadett m Excellent ≤11,15; Very poor ≥15,93.", "Total throws; SJFT index = (HR immediately + HR after 1 min) / total throws. Lower index = better. Source values: junior male Excellent ≤10.40; Good 10.41–11.29; Regular 11.30–13.52; Poor 13.53–14.18; Very poor ≥14.19. Cadet male Excellent ≤11.15; Very poor ≥15.93."),
