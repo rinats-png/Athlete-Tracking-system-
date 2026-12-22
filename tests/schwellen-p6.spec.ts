@@ -7,6 +7,7 @@ import { exportPlan, importPlan, type ImportContext } from '../src/domain/planFi
 import { createOwnBlock } from '../src/domain/trainingBlock'
 import { blockText } from '../src/features/plan/planText'
 import { allEmphasis } from '../src/domain/emphasis'
+import { PROGRESSION_RULES } from '../src/data/progressionRules'
 
 /** Schwellenvorschläge, Paket 6 (docs/forschung/schwellen/vorschlaege.md). */
 
@@ -81,5 +82,27 @@ test.describe('Vorschlag 8: Schwerpunkt ohne Einheiten je Woche', () => {
       for (const level of ['high', 'medium', 'low']) expect(text(lang, `emphasis.confidence.${level}`), lang).not.toBe(undefined)
     }
     expect(text('de', 'emphasis.disclaimer')).toBe('Performance-Empfehlung, keine medizinische oder trainingsplanerische Beratung. Benannt sind nur die Qualitäten der Achse, kein Umfang, keine Übungen, Sätze oder Wiederholungen.')
+  })
+})
+
+test.describe('Vorschlag 78: 2-für-2 fordert nicht zum Steigern auf', () => {
+  test('Register: Studien nur als Grenze genannt, nicht als Beleg', () => {
+    const rule = PROGRESSION_RULES.find((r) => r.id === 'two_for_two')!
+    const limits = rule.evidence.limitations.join(' ')
+    for (const doi of ['10.1371/journal.pone.0354725', '10.7717/peerj.21376']) expect(limits).toContain(doi)
+    expect(rule.evidence.sourceIds).toEqual(['nsca_essentials_2016'])
+    expect(rule.review.state).toBe('unreviewed')
+    expect(rule.version).toBe('1.0.1')
+  })
+
+  test('alle Sprachen: keine Frage nach mehr Last, Technik und offene Wirkung genannt', () => {
+    const technique: Record<string, string> = { de: 'Technik', en: 'technique', es: 'técnica', fr: 'technique', nl: 'techniek', sv: 'teknik', da: 'teknik', nb: 'teknikk' }
+    const effect: Record<string, string> = { de: 'Wirkung', en: 'effect', es: 'efecto', fr: 'effet', nl: 'effect', sv: 'effekt', da: 'effekt', nb: 'effekt' }
+    for (const lang of LANGS) {
+      expect(text(lang, 'setlog.progression.title'), lang).not.toContain('?')
+      expect(text(lang, 'setlog.progression.why'), lang).toContain(technique[lang])
+      expect(text(lang, 'setlog.progression.source'), lang).toContain(effect[lang])
+      expect(text(lang, 'setlog.progression.source'), lang).toContain('NSCA')
+    }
   })
 })

@@ -233,8 +233,13 @@ Vorschaubau.
 |---|---|---|---|---|
 | `two_for_two` | im letzten Arbeitssatz ≥ 2 Wdh über dem Ziel, in 2 Einheiten nacheinander | NSCA, Haff & Triplett 2016 (Lehrbuch) | LOW (Expertenempfehlung) | ungeprüft |
 
+Zwei freie Studien (10.1371/journal.pone.0354725, 10.7717/peerj.21376) haben
+die Regel bei krafterfahrenen jungen Erwachsenen angewandt; ihre Wirkung haben
+sie nicht geprüft. Sie zählen nicht als Beleg.
+
 Die Regel **dosiert nicht**: Der Player zeigt im Fokus des ersten Satzes
-einen Hinweis mit Bedingung, den beiden Werten und der Quelle. Um wie viel
+einen Hinweis, dass die Bedingung erfüllt ist, mit den beiden Werten und der
+Quelle — ausdrücklich keine Empfehlung, und nur bei sauberer Technik. Um wie viel
 gesteigert wird, entscheidet der Mensch; die Steigerungsbeträge der Quelle
 sind nicht übernommen, solange der Volltext nicht gegengelesen ist.
 Ziel ist die obere Zahl der geplanten Wiederholungen («6–8» → 8),

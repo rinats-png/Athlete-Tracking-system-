@@ -4591,9 +4591,9 @@
       "bar": "Barra {{kg}} kg"
     },
     "progression": {
-      "title": "Vista previa · sin revisar: ¿hora de subir la carga?",
-      "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. Cuánto subir lo decides tú.",
-      "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Aún sin revisión experta."
+      "title": "Vista previa · sin revisar: regla 2 por 2 cumplida",
+      "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. Esto no es una recomendación: si subes la carga y cuánto lo decides tú, y solo con una técnica limpia.",
+      "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Se ha aplicado en estudios, pero su efecto no se ha comprobado. Aún sin revisión experta."
     },
     "superset": "Superserie {{letter}}",
     "gear": "¿Qué tienes aquí?",

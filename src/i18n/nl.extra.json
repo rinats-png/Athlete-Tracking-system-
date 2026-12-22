@@ -4591,9 +4591,9 @@
       "bar": "Stang {{kg}} kg"
     },
     "progression": {
-      "title": "Voorbeeld · ongecontroleerd: tijd voor meer gewicht?",
-      "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Hoeveel je verhoogt, bepaal je zelf.",
-      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Nog niet inhoudelijk gecontroleerd."
+      "title": "Voorbeeld · ongecontroleerd: 2-voor-2-regel gehaald",
+      "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Dit is geen aanbeveling: of en hoeveel je verhoogt, bepaal je zelf, en alleen met een zuivere techniek.",
+      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). In studies toegepast, maar het effect ervan is niet getoetst. Nog niet inhoudelijk gecontroleerd."
     },
     "superset": "Superset {{letter}}",
     "gear": "Wat heb je hier?",

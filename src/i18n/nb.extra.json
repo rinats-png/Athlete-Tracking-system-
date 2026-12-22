@@ -4591,9 +4591,9 @@
       "bar": "Stang {{kg}} kg"
     },
     "progression": {
-      "title": "Forhåndsvisning · ikke gjennomgått: tid for mer vekt?",
-      "why": "De siste {{n}} øktene dine lå du i siste sett minst {{over}} repetisjoner over målet ({{target}}): {{reps}}. Hvor mye du øker, bestemmer du.",
-      "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Ennå ikke faglig gjennomgått."
+      "title": "Forhåndsvisning · ikke gjennomgått: 2-for-2-regelen oppfylt",
+      "why": "De siste {{n}} øktene dine lå du i siste sett minst {{over}} repetisjoner over målet ({{target}}): {{reps}}. Dette er ingen anbefaling: Om og hvor mye du øker, bestemmer du, og bare med ren teknikk.",
+      "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Brukt i studier, men effekten er ikke testet. Ennå ikke faglig gjennomgått."
     },
     "superset": "Supersett {{letter}}",
     "gear": "Hva har du her?",

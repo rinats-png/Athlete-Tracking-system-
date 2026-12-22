@@ -4591,9 +4591,9 @@
       "bar": "Stange {{kg}} kg"
     },
     "progression": {
-      "title": "Vorschau · ungeprüft: Zeit für mehr Last?",
-      "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Um wie viel du steigerst, entscheidest du.",
-      "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Fachlich noch nicht geprüft."
+      "title": "Vorschau · ungeprüft: 2-für-2-Regel erfüllt",
+      "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Das ist keine Empfehlung: Ob und um wie viel du steigerst, entscheidest du, und nur bei sauberer Technik.",
+      "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). In Studien angewandt, ihre Wirkung ist nicht geprüft. Fachlich noch nicht geprüft."
     },
     "superset": "Supersatz {{letter}}",
     "gear": "Was hast du hier?",

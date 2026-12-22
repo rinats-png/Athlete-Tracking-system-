@@ -4591,9 +4591,9 @@
       "bar": "Barre {{kg}} kg"
     },
     "progression": {
-      "title": "Aperçu · non vérifié : temps d’augmenter la charge ?",
-      "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. L’augmentation, c’est toi qui la choisis.",
-      "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Pas encore vérifiée par un expert."
+      "title": "Aperçu · non vérifié : règle du 2 pour 2 remplie",
+      "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. Ce n’est pas une recommandation : c’est toi qui décides si tu augmentes et de combien, et seulement avec une technique propre.",
+      "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Appliquée dans des études, mais son effet n’a pas été testé. Pas encore vérifiée par un expert."
     },
     "superset": "Superset {{letter}}",
     "gear": "Qu'as-tu ici ?",
