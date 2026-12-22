@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { changeReport, DETECTION_FACTOR, typicalErrorPercent } from '@/domain/change'
+import { changeReport, DETECTION_FACTOR, comparableResults, typicalErrorPercent } from '@/domain/change'
 import { overdueDecisions } from '@/domain/cockpit'
 import { assessQuality } from '@/domain/dataQuality'
 import { completeness, localDay, toDay } from '@/domain/diary'
@@ -23,7 +23,6 @@ import type {
   StoredWorkout,
 } from '@/lib/store/localStore'
 import type { RadarAxis } from '@/types/domain'
-import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Insight Engine (Master-Spezifikation G).
@@ -242,9 +241,7 @@ const measurementQualityLow: InsightRule = {
 // --- Leistung ---------------------------------------------------------------------
 
 function seriesOf(results: StoredResult[], slug: string): StoredResult[] {
-  return comparableByProtocol(results)
-    .filter((r) => r.testSlug === slug && r.score != null)
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  return comparableResults(results, slug)
 }
 
 /**

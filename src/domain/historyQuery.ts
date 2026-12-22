@@ -1,8 +1,9 @@
+import { comparableResults } from '@/domain/change'
+import { protocolKey } from '@/domain/protocolMatch'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import type { AppLocale, PerformanceDimension, TestCategory } from '@/types/domain'
 import type { AthleteData, StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
-import { comparableByProtocol, sameProtocolAs } from '@/domain/protocolRevision'
 
 /**
  * Filtern, Suchen und Sortieren der Historie (§66, §67, §68).
@@ -53,20 +54,24 @@ export function searchWorthwhile(): boolean {
  * 165 kg und 2400 m sind keine Skala. Sortiert wird deshalb nach dem
  * Abstand zur eigenen Bestleistung dieses Tests, in Prozent. Damit steht
  * oben, was für den Athleten am nächsten an seinem Maximum liegt.
+ * Die Bestleistung gilt je Protokoll (`protocolMatch.ts`).
  */
-function relativeToBest(result: StoredResult, all: StoredResult[]): number {
-  const test = getTest(result.testSlug)
-  if (!test || result.score == null) return 0
-
-  const scores = sameProtocolAs(all, result)
-    .filter((r) => r.testSlug === result.testSlug && r.score != null)
-    .map((r) => r.score as number)
-  if (scores.length === 0) return 0
-
-  const best = test.direction === 'higher_is_better' ? Math.max(...scores) : Math.min(...scores)
-  if (best === 0) return 0
-
-  return test.direction === 'higher_is_better' ? result.score / best : best / result.score
+function relativeToBest(all: StoredResult[]): (result: StoredResult) => number {
+  const best = new Map<string, number>()
+  const keys = new Map<string, string>()
+  for (const r of all) {
+    const test = getTest(r.testSlug)
+    if (!test || r.score == null) continue
+    const key = `${r.testSlug}|${protocolKey(r)}`
+    keys.set(r.id, key)
+    const current = best.get(key)
+    best.set(key, current == null ? r.score : test.direction === 'higher_is_better' ? Math.max(current, r.score) : Math.min(current, r.score))
+  }
+  return (result) => {
+    const reference = best.get(keys.get(result.id) ?? '')
+    if (!reference || result.score == null) return 0
+    return getTest(result.testSlug)?.direction === 'higher_is_better' ? result.score / reference : reference / result.score
+  }
 }
 
 export function queryHistory(
@@ -105,15 +110,16 @@ export function queryHistory(
   })
 
   const sorted = [...filtered]
+  const relative = query.sort === 'best' || query.sort === 'worst' ? relativeToBest(data.results) : () => 0
   switch (query.sort) {
     case 'oldest':
       sorted.sort((a, b) => a.performedAt.localeCompare(b.performedAt))
       break
     case 'best':
-      sorted.sort((a, b) => relativeToBest(b, data.results) - relativeToBest(a, data.results))
+      sorted.sort((a, b) => relative(b) - relative(a))
       break
     case 'worst':
-      sorted.sort((a, b) => relativeToBest(a, data.results) - relativeToBest(b, data.results))
+      sorted.sort((a, b) => relative(a) - relative(b))
       break
     default:
       sorted.sort((a, b) => b.performedAt.localeCompare(a.performedAt))
@@ -131,23 +137,18 @@ export function queryHistory(
 export interface PersonalBest {
   testSlug: string
   result: StoredResult
-  /** Wie viele Messungen dieses Tests gibt es insgesamt? */
+  /** Wie viele vergleichbare Messungen dieses Tests gibt es? */
   attempts: number
 }
 
 export function personalBests(results: StoredResult[]): PersonalBest[] {
-  const bySlug = new Map<string, StoredResult[]>()
-  for (const result of comparableByProtocol(results)) {
-    if (result.score == null) continue
-    const list = bySlug.get(result.testSlug) ?? []
-    list.push(result)
-    bySlug.set(result.testSlug, list)
-  }
-
   const out: PersonalBest[] = []
-  for (const [testSlug, list] of bySlug) {
+  for (const testSlug of new Set(results.filter((r) => r.score != null).map((r) => r.testSlug))) {
     const test = getTest(testSlug)
     if (!test) continue
+    // Nur unter dem Protokoll der jüngsten Messung: 20 kg über 400 m sind
+    // keine Bestzeit gegenüber 40 kg.
+    const list = comparableResults(results, testSlug)
     const best = list.reduce((acc, r) =>
       test.direction === 'higher_is_better'
         ? (r.score as number) > (acc.score as number)

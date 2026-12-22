@@ -5,7 +5,8 @@ import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
 import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
 import type { StoredAthlete, StoredResult, StoredWorkout } from '@/lib/store/localStore'
-import type { RadarAxis } from '@/types/domain'
+import { axesByBasis } from '@/domain/comparisonBasis'
+import type { AxisBasis, RadarAxis } from '@/types/domain'
 import { localDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
@@ -112,13 +113,18 @@ export interface DimensionRow {
   status: ReferenceStatus
   testCount: number
   latestPerformedAt: string | null
+  /** Die Vergleichsgruppe des Perzentils. */
+  basis: AxisBasis | null
+  /** Prozent der eigenen Bestleistung — auch ohne Referenz; null vor der zweiten gleichen Messung. */
+  personal: number | null
   ageDays: number | null
   /** Ob die Achse als offen gilt (hohe Anforderung, Perzentil unter der Referenzmitte). */
   open: boolean
 }
 
 /** Die Achsen des Profils mit dem, was zu ihrer Belastbarkeit gehört. */
-export function dimensionRows(axes: RadarAxis[], gapRows: RequirementRow[], asOf: Date = new Date()): DimensionRow[] {
+export function dimensionRows(axes: RadarAxis[], gapRows: RequirementRow[], asOf: Date = new Date(), personalAxes: RadarAxis[] = []): DimensionRow[] {
+  const personal = new Map(personalAxes.map((a) => [a.axisId, a.score]))
   const open = new Set(gapRows.filter((r) => r.open).map((r) => r.axisId))
   return axes.map((a) => ({
     axisId: a.axisId,
@@ -126,6 +132,8 @@ export function dimensionRows(axes: RadarAxis[], gapRows: RequirementRow[], asOf
     status: a.score != null ? 'referenced' : a.hasData ? 'noReference' : 'unmeasured',
     testCount: a.testCount,
     latestPerformedAt: a.latestPerformedAt,
+    basis: a.basis ?? null,
+    personal: personal.get(a.axisId) ?? null,
     ageDays: a.latestPerformedAt ? Math.max(0, Math.round((asOf.getTime() - new Date(a.latestPerformedAt).getTime()) / 86_400_000)) : null,
     open: open.has(a.axisId),
   }))
@@ -138,7 +146,8 @@ export interface AthleteToday {
   changes: RecentChange[]
   /** Größte messbare Lücke im vorhandenen Profil — nur wenn eine Achse offen ist. */
   gap: RequirementRow | null
-  strongest: RequirementRow | null
+  /** Höchstes Perzentil INNERHALB der Gruppe, gegen die die meisten Achsen stehen; ohne zweite Achse dort kein Vergleich. */
+  strongest: (RequirementRow & { basis: AxisBasis | null }) | null
   nextTest: NextTestSuggestion | null
   event: { name: string; on: string; daysLeft: number } | null
   workoutToday: StoredWorkout | null
@@ -156,7 +165,10 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
   const axes = radarProfile(scored, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
   const gapAll = requirementGap(axes, profile.disciplineId)
   const gap = gapAll.ranked.find((r) => r.open) ?? null
-  const strongest = [...gapAll.ranked].filter((r) => r.score != null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0] ?? null
+  const group = axesByBasis(axes.filter((a) => gapAll.ranked.some((r) => r.axisId === a.axisId)))[0] ?? []
+  const top = group.length >= 2 ? [...group].sort((a, b) => b.score - a.score)[0] : null
+  const topRow = top ? gapAll.ranked.find((r) => r.axisId === top.axisId) : null
+  const strongest = top && topRow ? { ...topRow, basis: top.basis ?? null } : null
   const today = dayOf(asOf)
   const comp = profile.competition
   const event = comp && comp.on >= today ? { name: comp.name, on: comp.on, daysLeft: Math.round(dayNumber(comp.on) - dayNumber(today)) } : null
@@ -182,6 +194,6 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     nextTest: suggestions[0] ?? null,
     event,
     workoutToday: athlete.workouts.find((w) => w.day === today) ?? null,
-    dimensions: dimensionRows(axes, [...gapAll.ranked, ...gapAll.unmeasured, ...gapAll.unweighted], asOf),
+    dimensions: dimensionRows(axes, [...gapAll.ranked, ...gapAll.unmeasured, ...gapAll.unweighted], asOf, radarProfile(scored, 'personal_best', asOf, profile.disciplineId)),
   }
 }

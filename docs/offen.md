@@ -22,8 +22,7 @@ Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft bis 19, Stufe),
 
 | Was | Wartet auf |
 |---|---|
-| «Regel zurückgezogen» am Ergebnis anzeigen: `referenceStampStatus()` liefert `withdrawn`, Text `rating.ruleWithdrawn` steht in 8 Sprachen; die Anzeige gehört in die Ergebnisansicht (W3-E) | Zusammenführung W3-E |
-| CSV, Radar und Bericht nehmen den Perzentil-Kandidaten: bei einer Bandregel (SJFT) bleiben Regelkennung und Perzentil dort leer, das Ergebnis nennt die Bandregel | Entscheidung, ob der Export auch Bandregeln führen soll |
+| Kiosk und Gruppenaufnahme speichern keine Protokollversion: ihre Messungen gelten als «Protokoll unbekannt» und werden nicht mit Einzelmessungen verglichen (`src/domain/protocolMatch.ts`) | Protokollangabe dort miterfassen |
 | Ungeprüfte Einträge (`unclear`, `published_table`, Cooper 1968 u. a.) stehen unverändert — sie waren nicht Teil der Zweitlesung | Zweitlesung |
 | Dodds 25–90 Jahre (Erwachsene) nicht angebunden, weil ab 20 Tomkinson gilt | Fachentscheidung, falls Dodds für Erwachsene gewünscht |
 

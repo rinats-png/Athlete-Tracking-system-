@@ -319,7 +319,8 @@
       "alone": "Personne d'autre dans l'effectif n'a encore mesuré ce test. À partir de deux mesures, une comparaison apparaît ici."
     },
     "percentileModel": "Estimation à partir de la moyenne et de la dispersion : sur 100 personnes du groupe « {{group}} », environ ≈{{below}} seraient sous ta valeur et ≈{{above}} au-dessus.",
-    "limitSwim": "Pour que la prochaine mesure soit comparable : même bassin, même nage, même type de départ, même chronométrage et même heure."
+    "limitSwim": "Pour que la prochaine mesure soit comparable : même bassin, même nage, même type de départ, même chronométrage et même heure.",
+    "changeFirstProtocol": "Pas encore de mesure antérieure dans les mêmes conditions. Des mesures avec une autre méthode, un autre protocole ou une autre charge ne montrent pas un changement chez toi, mais une autre mesure."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts, elle contient aussi la phase d'accélération.",
@@ -915,7 +916,7 @@
     "date": "Date",
     "method": "Sur la méthode",
     "methodConfidence": "La confiance se compose à parts égales de la couverture des axes, de l'actualité, de la qualité des données et de la profondeur. Elle est non pondérée parce qu'une pondération ne pourrait pas être justifiée.",
-    "methodNorms": "Les percentiles reposent sur des valeurs de référence provisoires de cette application (baseline_v0_placeholder). Elles n'ont pas encore été confrontées à un échantillon normatif publié et doivent être lues comme un contexte, pas comme un constat normatif.",
+    "methodNorms": "Chaque percentile se rapporte au groupe de comparaison indiqué à côté de la valeur. Les percentiles marqués ≈ sont estimés à partir de la moyenne et de la dispersion de la source. Des percentiles de groupes différents ne sont pas combinés.",
     "methodDerived": "Valeurs dérivées : 1RM selon Epley, VO2max selon Cooper à partir de la distance de course. Les deux sont des formules d'estimation ; leur dispersion augmente respectivement avec le nombre de répétitions et avec un terrain irrégulier.",
     "branding": "Personnaliser le rapport",
     "brandingHint": "Nom et logo pour les rapports imprimés.",
@@ -1007,7 +1008,7 @@
     "noVerdict": "pas de conclusion – erreur de mesure encore inconnue",
     "deviceOnly": "uniquement les mesures sur {{device}}",
     "otherDevice": "autre appareil – non comparable",
-    "otherProtocol": "Consigne différente – non comparable"
+    "otherProtocol": "autre protocole – non comparable"
   },
   "result": {
     "modelPercentile": "Estimation par modèle à partir de la moyenne et de l’écart type",
@@ -1079,7 +1080,8 @@
     "report": "Rapport",
     "rawData": "Données brutes",
     "recalculated": "Classement recalculé : depuis l’enregistrement (état des références {{version}}), la base de comparaison a changé (aujourd’hui {{current}}). Ta valeur mesurée est inchangée.",
-    "withdrawn": "Classement recalculé : le groupe de comparaison d’alors (état des références {{version}}) ne s’applique plus à cette valeur. Ta valeur mesurée est inchangée."
+    "withdrawn": "La règle de référence d'alors (état des références {{version}}) n'est plus utilisée. Ce qui figure ici suit l'état actuel ({{current}}). Ta valeur mesurée est inchangée.",
+    "formerGroup": "Comparé à l'époque avec : {{group}}."
   },
   "reminders": {
     "eyebrow": "Historique",
@@ -3067,7 +3069,8 @@
       "reference": "Centile par rapport à la référence",
       "age_one": "Test il y a {{count}} jour",
       "age_other": "Test il y a {{count}} jours",
-      "open": "sous le milieu de la référence avec une exigence élevée"
+      "open": "sous le milieu de la référence avec une exigence élevée",
+      "personal": "{{percent}} % de ton record personnel"
     },
     "status": {
       "noReference": "pas de référence",
@@ -3090,7 +3093,8 @@
       "overview": "Vue d'ensemble détaillée",
       "values": "Toutes les valeurs",
       "reminders": "Nouveaux tests prévus"
-    }
+    },
+    "view": "Comparer avec"
   },
   "week": {
     "eyebrow": "Bilan",
@@ -3203,7 +3207,8 @@
       "methodsDiffer": "{{name}} : {{n}} conditions de mesure différentes, la comparaison est limitée.",
       "allComparable": "Pour {{count}} tests répétés, les conditions enregistrées concordent.",
       "level": "Fiabilité des données : {{level}}.",
-      "component": "{{name}} : {{value}} %"
+      "component": "{{name}} : {{value}} %",
+      "otherProtocol": "Mesurés dans d’autres conditions et donc non comparés : {{n}}."
     },
     "comp": {
       "coverage": "Couverture",
@@ -6374,5 +6379,15 @@
     "listEmpty": "Rien de prévu. Ouvre un test dans l’historique et choisis l’intervalle.",
     "remove": "Retirer",
     "removeNamed": "Retirer la planification de {{test}}"
+  },
+  "ownCompare": {
+    "title": "Ta comparaison personnelle",
+    "best": "Meilleure valeur",
+    "first": "Première mesure",
+    "count": "Mesures comparables",
+    "ofBest": "Part de la meilleure valeur",
+    "sinceFirst": "Depuis la première mesure",
+    "isBest": "cette valeur",
+    "noNorm": "Cette comparaison n'a pas besoin de norme : elle te situe uniquement par rapport à tes propres valeurs mesurées de la même façon."
   }
 }

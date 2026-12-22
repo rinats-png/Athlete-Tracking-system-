@@ -91,9 +91,10 @@ test.describe('Bericht', () => {
     await expect(page.getByRole('heading', { name: 'Leistungsprofil', level: 1 })).toBeVisible()
     await expect(page.getByText('Zur Methode')).toBeVisible()
 
-    // Die Referenzwerte sind ausdrücklich als vorläufig gekennzeichnet —
-    // ohne diesen Satz wäre der Bericht eine unbelegte Normaussage.
-    await expect(page.getByText(/baseline_v0_placeholder/)).toBeVisible()
+    // Die vorläufige Startbelegung gibt es nicht mehr; der Bericht sagt, wogegen
+    // die Perzentile stehen und dass Gruppen nicht verrechnet werden.
+    await expect(page.getByText(/baseline_v0_placeholder/)).toHaveCount(0)
+    await expect(page.getByText(/Perzentile verschiedener Gruppen werden nicht miteinander verrechnet/)).toBeVisible()
     await expect(page.getByText(/Schätzformeln/)).toBeVisible()
 
     // Und der Abgrenzungshinweis steht drin, nicht nur in der App.
