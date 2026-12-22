@@ -443,7 +443,8 @@ test.describe('Berechneter Plan über zwölf Wochen', () => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       const a = data.athletes[0]
       a.profile.disciplineId = 'wrestling'
-      a.profile.birthDate = '2007-11-01'
+      // 17 Jahre, sitzend: ab 18 ist die Griffkraft-Referenz nur noch Orientierung.
+      a.profile.birthDate = '2009-11-01'
       const latest = Math.max(...a.results.map((r: { performedAt: string }) => Date.parse(r.performedAt)))
       const shift = Date.now() - 10 * 86_400_000 - latest
       for (const r of a.results) {
@@ -452,7 +453,7 @@ test.describe('Berechneter Plan über zwölf Wochen', () => {
           if (k in r.metrics) r.metrics[k] = Math.round(r.metrics[k] * 40) / 100
         }
         if (schwach[r.testSlug]) r.score = Math.round(r.score * 40) / 100
-        if (r.testSlug === 'grip_strength') { r.values.gripKg = 33; r.metrics.gripKg = 33; r.score = 33 }
+        if (r.testSlug === 'grip_strength') { r.values.gripKg = 23; r.values.posture = 1; r.metrics.gripKg = 23; r.score = 23 }
         r.performedAt = new Date(Date.parse(r.performedAt) + shift).toISOString()
       }
       localStorage.setItem('kydon.data.v1', JSON.stringify(data))
