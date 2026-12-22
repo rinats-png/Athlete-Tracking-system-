@@ -6,7 +6,6 @@ import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { ArrowUpFromLine, CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Play, Timer, TrendingUp, Users, Video } from 'lucide-react'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Panel } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -66,7 +65,17 @@ export function PlanHubScreen() {
     return { week, current, open, intents, strengths, week7, image, endsIn: daysTo(blockEndDay(block), new Date()) }
   }, [block, today])
 
-  if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  // Schalter aus: kein Plan, aber keine Sackgasse — freies Training und Zähler bleiben.
+  if (mode === 'off')
+    return (
+      <div data-testid="plan-hub">
+        <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('planHub.title')} intro={t('plan.off')} />
+        <div className="mb-3">
+          <TodayFocus testId="hub-start-card" goTestId="hub-go" to="/plan/frei/neu" label={t('quickStart.start')} chip={<><Play size={13} aria-hidden className="text-accent-text" />{t('quickStart.freeLabel')}</>} title={t('quickStart.freeTitle')} />
+        </div>
+        <QuickStarts className="mb-4" />
+      </div>
+    )
 
   const competition = data.profile.competition
   const toGo = competition ? daysTo(competition.on, new Date()) : null
