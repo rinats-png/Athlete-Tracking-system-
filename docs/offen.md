@@ -46,13 +46,13 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Firefox und WebKit für die Abnahme in die Cloud-Umgebung aufnehmen | Betreiber |
 ## Stand Sitzung Methoden (Zweig `cloud/s-methoden`)
 
-Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten und der Widerruf im Abgleich sind umgesetzt, nicht abgenommen. Unterlagen in `docs/training/`. Stand je Methode (84): `docs/training/METHODENSTAND.md`.
-Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben.
+Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten sind umgesetzt, nicht abgenommen. Unterlagen in `docs/training/`. Stand je Methode (84): `docs/training/METHODENSTAND.md`.
+Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben. **K-046 (Widerruf) ist damit offen**, `tests/widerruf.spec.ts` prüft nur die reine Logik.
 
 | Was | Wartet auf |
 |---|---|
 | Wiedereinstieg nach Verletzung: nur Entwurf und reine Logik (`docs/training/ENTWURF-WIEDEREINSTIEG.md`). Speicherort, Einwilligung, Sichtbarkeit, Einordnung als Medizinprodukt offen | Betreiber, rechtliche Prüfung, Fachperson |
-| Einzeln gelöschte Gesundheitseinträge erreichen den Server nicht: `planHealthPush` bildet dafür nie einen Löschvermerk. Ein Widerruf der ganzen Kategorie räumt den Server | Koordination (Zuständigkeit) |
+| Einzeln gelöschte Gesundheitseinträge erreichen den Server nicht: `planHealthPush` bildet dafür nie einen Löschvermerk. Auch der Widerruf einer Kategorie räumt den Server nicht in jedem Fall | Bearbeiter des Abgleichs (P0) |
 | Kampfzeiten Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai: Verbandsseiten untersagen das Auslesen oder waren nicht prüfbar. Die Uhr startet neutral, die Zeit stellt der Nutzer ein. Zahlen von Hand nachtragen oder Verbände anfragen? | Betreiber |
 | Alle Uhr- und Satzformate sind ungeprüft (nur Lesung durch Modelle) | Fachperson |
 

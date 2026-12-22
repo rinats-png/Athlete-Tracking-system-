@@ -8,8 +8,11 @@ import { emptyAthlete, emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredLabEntry, StoredSymptomEntry } from '../src/lib/store/localStore'
 
 /**
- * K-046: Nach dem Widerruf holt nichts die Angaben zurück — weder eine alte
- * Sicherung noch ein anderes Gerät, und auf dem Server bleibt kein Inhalt.
+ * K-046, NUR REINE LOGIK: Zusammenführen, Wiederherstellen und Leeren einzeln,
+ * gegen eine nachgebaute Tabelle. `syncHealthOnce` läuft hier nie. Der Fall gilt
+ * damit NICHT als erfüllt: Die Gegenprüfung fand Fehler bei zwei Geräten
+ * gleichzeitig, bei neuer Einwilligung vor dem nächsten Abgleich und bei
+ * Widerruf während des Abgleichs (docs/offen.md).
  */
 const T = (d: number) => `2026-12-${String(d).padStart(2, '0')}T08:00:00.000Z`
 const lab = (id: string): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: '', createdAt: T(1), updatedAt: T(1) })
