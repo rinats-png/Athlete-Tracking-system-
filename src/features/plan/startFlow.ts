@@ -59,7 +59,9 @@ export function sheetParts(session: StoredPlannedSession, plan: StartPlan, ctx: 
       const name = p.type === 'library_exercise' || p.type === 'exercise' ? p.name : blockText(p, ctx.t)
       const id = p.type === 'library_exercise' ? p.exerciseId : p.type === 'strength' || p.type === 'exercise' ? exerciseIdOfKey(p.exerciseKey) : null
       const last = id ? lastSetsAnywhere(id, name, ctx.blocks, ctx.workouts, catalogKeyOf) : null
-      const work = last?.sets.filter((s) => s.kind !== 'warmup') ?? []
+      // Vorgabe aus den Arbeitssätzen: weder Aufwärm- noch Drop-Sätze (die sind absichtlich leichter).
+      const done = last?.sets.filter((s) => s.kind !== 'warmup') ?? []
+      const work = done.some((s) => s.kind !== 'drop') ? done.filter((s) => s.kind !== 'drop') : done
       const lastWeighted = [...work].reverse().find((s) => s.weightKg != null)
       return {
         name,

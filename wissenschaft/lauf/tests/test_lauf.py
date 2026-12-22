@@ -9,7 +9,7 @@ from unittest import mock
 from zoneinfo import ZoneInfo
 
 from kydon_lauf import __main__ as haupt
-from kydon_lauf import ablauf, fassung, konfig, melden, pruefung, quellen
+from kydon_lauf import ablauf, archive, fassung, konfig, melden, pruefung, quellen
 from kydon_lauf.netz import KontingentFehler, Netz, NetzFehler, SperrFehler, _Weiterleitung
 
 GUT = {"id": "t-1", "test": "grip_strength", "kennzahl": "gripKg", "einheit": "kg", "richtung": "higher_is_better",
@@ -36,9 +36,17 @@ class Basis(unittest.TestCase):
                 raise fehler
             return list(saetze), len(saetze)
         leer = lambda *a: []
+
+        def ohne_datensaetze(*a):
+            if fehler:
+                raise fehler
+            return [], 0
+
         flicken = [mock.patch.dict(quellen.SUCHE, {n: suche or standard for n in quellen.SUCHE}),
                    mock.patch.object(quellen, "pruefe_crossref", leer), mock.patch.object(quellen, "pruefe_europepmc", leer),
-                   mock.patch.object(quellen, "pruefe_pubmed", leer)]
+                   mock.patch.object(quellen, "pruefe_pubmed", leer),
+                   mock.patch.object(archive, "beobachtete", lambda: ({}, [])),
+                   mock.patch.object(archive, "suche", ohne_datensaetze)]
         for x in flicken:
             x.start()
             self.addCleanup(x.stop)
