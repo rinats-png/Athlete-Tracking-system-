@@ -7379,11 +7379,13 @@
     "title": "Links en rechts",
     "left": "Draai op het linkerbeen",
     "right": "Draai op het rechterbeen",
-    "left_slower": "Links ben je {{difference}} langzamer. Dat is meer dan je gebruikelijke schommeling (aangetoond vanaf {{limit}}).",
-    "right_slower": "Rechts ben je {{difference}} langzamer. Dat is meer dan je gebruikelijke schommeling (aangetoond vanaf {{limit}}).",
-    "within_noise": "Verschil {{difference}}, binnen je gebruikelijke schommeling (aangetoond vanaf {{limit}}). Dat één kant langzamer is, is niet aangetoond.",
+    "left_slower": "In deze meting was je links {{difference}} langzamer. Dat is meer dan je gebruikelijke schommeling (pas aangetoond boven {{limit}}).",
+    "right_slower": "In deze meting was je rechts {{difference}} langzamer. Dat is meer dan je gebruikelijke schommeling (pas aangetoond boven {{limit}}).",
+    "within_noise": "Verschil {{difference}}, binnen je gebruikelijke schommeling (pas aangetoond boven {{limit}}). Dat één kant langzamer is, is niet aangetoond.",
     "open_one": "Verschil {{difference}}. Of dat meer is dan je dagvorm, is nog open. Na nog {{count}} meting op een andere dag is het te schatten.",
     "open_other": "Verschil {{difference}}. Of dat meer is dan je dagvorm, is nog open. Na nog {{count}} metingen op verschillende dagen is het te schatten.",
-    "note": "Alleen vergeleken met je eigen metingen. Waar een verschil vandaan komt, zegt de test niet."
+    "note": "Alleen vergeleken met je eigen metingen. Waar een verschil vandaan komt, zegt de test niet.",
+    "open_past": "Verschil {{difference}}. Of dat meer is dan je dagvorm, blijft open: ervoor waren er te weinig vergelijkbare metingen.",
+    "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
   }
 }

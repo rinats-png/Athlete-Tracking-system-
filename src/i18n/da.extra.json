@@ -7379,11 +7379,13 @@
     "title": "Venstre og højre",
     "left": "Vending på venstre ben",
     "right": "Vending på højre ben",
-    "left_slower": "På venstre er du {{difference}} langsommere. Det er mere end din normale variation (påvist fra {{limit}}).",
-    "right_slower": "På højre er du {{difference}} langsommere. Det er mere end din normale variation (påvist fra {{limit}}).",
-    "within_noise": "Forskel {{difference}}, inden for din normale variation (påvist fra {{limit}}). Det er ikke påvist, at den ene side er langsommere.",
+    "left_slower": "I denne måling var du {{difference}} langsommere på venstre. Det er mere end din normale variation (først påvist over {{limit}}).",
+    "right_slower": "I denne måling var du {{difference}} langsommere på højre. Det er mere end din normale variation (først påvist over {{limit}}).",
+    "within_noise": "Forskel {{difference}}, inden for din normale variation (først påvist over {{limit}}). Det er ikke påvist, at den ene side er langsommere.",
     "open_one": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent. Efter {{count}} måling mere på en anden dag kan det vurderes.",
     "open_other": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent. Efter {{count}} målinger mere på forskellige dage kan det vurderes.",
-    "note": "Der sammenlignes kun med dine egne målinger. Testen siger ikke, hvor en forskel kommer fra."
+    "note": "Der sammenlignes kun med dine egne målinger. Testen siger ikke, hvor en forskel kommer fra.",
+    "open_past": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent: Der var for få sammenlignelige målinger før den.",
+    "reversed": "I gennemsnit var det den anden side i dine tidligere målinger."
   }
 }

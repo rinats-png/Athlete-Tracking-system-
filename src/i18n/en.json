@@ -506,7 +506,8 @@
     "total5RmKg": "Total of the three 5RM (kg)",
     "hrDropBpm": "Heart rate drop (bpm)",
     "total3RmKg": "Total of the three 3RM (kg)",
-    "total10RmKg": "Total of the three 10RM (kg)"
+    "total10RmKg": "Total of the three 10RM (kg)",
+    "slowerSideTimeS": "Time, slower side (s)"
   },
   "categoriesShort": {
     "endurance": "Endurance",

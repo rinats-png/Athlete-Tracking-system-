@@ -403,8 +403,8 @@
     "punchType": "Stoottype",
     "bodySide": "Lichaamszijde",
     "pullGrip": "Greep",
-    "turnLeftS": "Tijd, draai op links",
-    "turnRightS": "Tijd, draai op rechts"
+    "turnLeftS": "Tijd, draai op het linkerbeen",
+    "turnRightS": "Tijd, draai op het rechterbeen"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -506,7 +506,8 @@
     "total5RmKg": "Som van de drie 5RM (kg)",
     "hrDropBpm": "Hartslagdaling (bpm)",
     "total3RmKg": "Som van de drie 3RM (kg)",
-    "total10RmKg": "Som van de drie 10RM (kg)"
+    "total10RmKg": "Som van de drie 10RM (kg)",
+    "slowerSideTimeS": "Tijd, langzamere kant (s)"
   },
   "categoriesShort": {
     "endurance": "Uithouding",

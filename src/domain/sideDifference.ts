@@ -1,5 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import { beyond, detectionLimit, earlierComparable, MIN_POINTS_FOR_ERROR, onePerDay, ownScatter } from '@/domain/change'
+import { sameDevice } from '@/domain/reactionTime'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -15,6 +16,8 @@ import type { StoredResult } from '@/lib/store/localStore'
  * Eine feste Prozentgrenze gibt es nicht. In Studien wechselte die langsamere
  * Seite beim 505 zwischen zwei Terminen oft (Kappa 0,18, Bishop et al. 2022,
  * 10.1519/JSC.0000000000003567); eine einzelne Messung sagt darüber wenig.
+ * Eine andere Zeitnahme-Ausrüstung zählt wie beim Verlauf nicht mit, sofern
+ * beide Messungen ein Gerät nennen.
  * Über Ursache, Verletzung oder Risiko sagt der Unterschied nichts.
  */
 
@@ -32,6 +35,10 @@ export interface SideDifference {
   limit: number | null
   /** Fehlende Messungen an weiteren Tagen, bis ein Urteil möglich ist. */
   missing: number
+  /** Im Mittel der früheren Messungen war die andere Seite langsamer; nur bei benannter Seite. */
+  reversed: boolean
+  /** Es gibt spätere Messungen: weitere ändern an diesem offenen Urteil nichts mehr. */
+  past: boolean
 }
 
 export function sideDifference(results: StoredResult[], result: StoredResult): SideDifference | null {
@@ -44,14 +51,19 @@ export function sideDifference(results: StoredResult[], result: StoredResult): S
   const own = signed(result)
   if (own == null) return null
   const step = getTest(result.testSlug)?.fields.find((f) => f.key === keys[0])?.step ?? null
-  const earlier = onePerDay(earlierComparable(results, result), result).flatMap((r) => signed(r) ?? [])
+  const device = (r: StoredResult) => (r.context?.equipment ?? '').trim()
+  const sameEquipment = (r: StoredResult) => !device(r) || !device(result) || sameDevice(device(r), device(result))
+  const earlier = onePerDay(earlierComparable(results, result).filter(sameEquipment), result).flatMap((r) => signed(r) ?? [])
   const limit = detectionLimit(ownScatter(earlier), Infinity, step)
+  const verdict = limit == null ? 'open' : !beyond(own, limit) ? 'within_noise' : own > 0 ? 'left_slower' : 'right_slower'
   return {
     left: result.values[keys[0]],
     right: result.values[keys[1]],
     difference: Math.abs(own),
-    verdict: limit == null ? 'open' : !beyond(own, limit) ? 'within_noise' : own > 0 ? 'left_slower' : 'right_slower',
+    verdict,
     limit,
     missing: Math.max(0, MIN_POINTS_FOR_ERROR - earlier.length),
+    reversed: verdict.endsWith('_slower') && earlier.reduce((a, b) => a + b, 0) * own < 0,
+    past: results.some((r) => r.testSlug === result.testSlug && r.performedAt > result.performedAt),
   }
 }

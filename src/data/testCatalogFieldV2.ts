@@ -785,7 +785,7 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     // Festlegungen der App. Keine Norm: der Seitenunterschied wird nur gegen
     // die eigene Schwankung beurteilt (`domain/sideDifference.ts`).
     slug: 'agility_505',
-    primaryMetric: 'durationSeconds',
+    primaryMetric: 'slowerSideTimeS',
     primaryUnit: 's',
     fields: [
       { key: 'turnLeftS', type: 'number', unit: 's', required: true, min: 1.5, max: 6, step: 0.01 },
@@ -795,11 +795,11 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     protocol: { mode: 'attempts', attempts: 2 },
     requiresBodyWeight: false,
     deviceBound: 'high',
-    derivedMetrics: ['durationSeconds'],
+    derivedMetrics: ['slowerSideTimeS'],
     derive: (values, _ctx, put) => {
       if (values.turnLeftS == null || values.turnRightS == null) return
       // Bei Zeiten ist die grössere Zahl die schwächere Seite.
-      put('durationSeconds', Math.max(values.turnLeftS, values.turnRightS))
+      put('slowerSideTimeS', Math.max(values.turnLeftS, values.turnRightS))
     },
     sortOrder: 966,
     name: { de: '505-Richtungswechsel (je Bein)', en: '505 change of direction (each leg)' },

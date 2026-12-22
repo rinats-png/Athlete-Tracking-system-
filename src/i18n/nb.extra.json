@@ -7379,11 +7379,13 @@
     "title": "Venstre og høyre",
     "left": "Vending på venstre bein",
     "right": "Vending på høyre bein",
-    "left_slower": "På venstre er du {{difference}} tregere. Det er mer enn din vanlige variasjon (påvist fra {{limit}}).",
-    "right_slower": "På høyre er du {{difference}} tregere. Det er mer enn din vanlige variasjon (påvist fra {{limit}}).",
-    "within_noise": "Forskjell {{difference}}, innenfor din vanlige variasjon (påvist fra {{limit}}). Det er ikke påvist at den ene siden er tregere.",
+    "left_slower": "I denne målingen var du {{difference}} tregere på venstre. Det er mer enn din vanlige variasjon (først påvist over {{limit}}).",
+    "right_slower": "I denne målingen var du {{difference}} tregere på høyre. Det er mer enn din vanlige variasjon (først påvist over {{limit}}).",
+    "within_noise": "Forskjell {{difference}}, innenfor din vanlige variasjon (først påvist over {{limit}}). Det er ikke påvist at den ene siden er tregere.",
     "open_one": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent. Etter {{count}} måling til på en annen dag kan det anslås.",
     "open_other": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent. Etter {{count}} målinger til på ulike dager kan det anslås.",
-    "note": "Det sammenlignes bare med dine egne målinger. Testen sier ikke hvor en forskjell kommer fra."
+    "note": "Det sammenlignes bare med dine egne målinger. Testen sier ikke hvor en forskjell kommer fra.",
+    "open_past": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent: Det var for få sammenlignbare målinger før den.",
+    "reversed": "I snitt var det den andre siden i dine tidligere målinger."
   }
 }

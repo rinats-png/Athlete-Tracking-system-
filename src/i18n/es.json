@@ -403,8 +403,8 @@
     "punchType": "Tipo de golpe",
     "bodySide": "Lado del cuerpo",
     "pullGrip": "Agarre",
-    "turnLeftS": "Tiempo, giro con la izquierda",
-    "turnRightS": "Tiempo, giro con la derecha"
+    "turnLeftS": "Tiempo, giro sobre la pierna izquierda",
+    "turnRightS": "Tiempo, giro sobre la pierna derecha"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -506,7 +506,8 @@
     "total5RmKg": "Suma de los tres 5RM (kg)",
     "hrDropBpm": "Descenso del pulso (ppm)",
     "total3RmKg": "Suma de los tres 3RM (kg)",
-    "total10RmKg": "Suma de los tres 10RM (kg)"
+    "total10RmKg": "Suma de los tres 10RM (kg)",
+    "slowerSideTimeS": "Tiempo, lado más lento (s)"
   },
   "categoriesShort": {
     "endurance": "Resistencia",

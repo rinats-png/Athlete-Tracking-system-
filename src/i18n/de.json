@@ -403,8 +403,8 @@
     "punchType": "Schlagart",
     "bodySide": "Körperseite",
     "pullGrip": "Griff",
-    "turnLeftS": "Zeit, Wende links",
-    "turnRightS": "Zeit, Wende rechts"
+    "turnLeftS": "Zeit, Wende auf dem linken Bein",
+    "turnRightS": "Zeit, Wende auf dem rechten Bein"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -506,7 +506,8 @@
     "total5RmKg": "Summe der drei 5RM (kg)",
     "hrDropBpm": "Pulsabfall (bpm)",
     "total3RmKg": "Summe der drei 3RM (kg)",
-    "total10RmKg": "Summe der drei 10RM (kg)"
+    "total10RmKg": "Summe der drei 10RM (kg)",
+    "slowerSideTimeS": "Zeit, langsamere Seite (s)"
   },
   "categoriesShort": {
     "endurance": "Ausdauer",

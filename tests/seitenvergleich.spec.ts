@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
+import { DISCIPLINES } from '../src/data/sportProfiles'
 import { referencesForTest } from '../src/domain/testModel'
 import { attemptContextFor } from '../src/domain/assessment'
 import { sideDifference } from '../src/domain/sideDifference'
@@ -20,7 +21,7 @@ const START = Date.UTC(2026, 0, 5, 10)
 function runs(pairs: [number, number][], step = 7, over: (i: number) => object = () => ({})): StoredResult[] {
   return pairs.map(([l, r], i) => ({
     id: `r${i}`, testSlug: 'agility_505', performedAt: new Date(START + i * step * DAY).toISOString(),
-    values: { turnLeftS: l, turnRightS: r }, metrics: { durationSeconds: Math.max(l, r) }, score: Math.max(l, r),
+    values: { turnLeftS: l, turnRightS: r }, metrics: { slowerSideTimeS: Math.max(l, r) }, score: Math.max(l, r),
     protocol: { version: null, method: 'light_gate', tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
     context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, attempts: [],
     ...over(i),
@@ -38,7 +39,7 @@ test.describe('505 je Bein: Rechnung', () => {
       t.derive?.(values, { bodyWeightKg: null, ageYears: null, sex: null }, (k, v) => { if (v != null) out[k] = v }, t)
       return out
     }
-    expect(derive({ turnLeftS: 2.41, turnRightS: 2.55 })).toEqual({ durationSeconds: 2.55 })
+    expect(derive({ turnLeftS: 2.41, turnRightS: 2.55 })).toEqual({ slowerSideTimeS: 2.55 })
     expect(derive({ turnLeftS: 2.41 })).toEqual({})
     expect(referencesForTest(t)).toEqual([])
     expect(attemptContextFor('agility_505')).toMatchObject({ key: 'turnLeftS', other: 'turnRightS', direction: 'lower_is_better' })
@@ -70,6 +71,34 @@ test.describe('505 je Bein: Rechnung', () => {
     expect(judge(oneDay)).toMatchObject({ verdict: 'open', missing: 4 })
     const other = runs([...EVEN, [2.9, 2.3]], 7, (i) => (i < 4 ? { protocol: { version: null, method: 'hand_stopwatch', tester: '', deviation: '', abortReason: '', invalidAttempts: [] } } : {}))
     expect(judge(other)).toMatchObject({ verdict: 'open', missing: 4 })
+  })
+
+  test('ein anderes Gerät zählt nicht als eigene Schwankung, eine fehlende Angabe schon', () => {
+    const on = (equipment: string) => ({ context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' } })
+    const device = (last: string) => judge(runs([...EVEN, [2.6, 2.4]], 7, (i) => on(i < 4 ? 'Lichtschranke A' : last)))
+    expect(device('Lichtschranke B')).toMatchObject({ verdict: 'open', missing: 4 })
+    expect(device('Lichtschranke A').verdict).toBe('left_slower')
+    expect(device('').verdict).toBe('left_slower')
+  })
+
+  test('war früher die andere Seite langsamer, wird das gesagt', () => {
+    const right: [number, number][] = [[2.4, 2.5], [2.4, 2.48], [2.4, 2.5], [2.4, 2.48]]
+    expect(judge(runs([...right, [2.46, 2.4]]))).toMatchObject({ verdict: 'left_slower', reversed: true })
+    expect(judge(runs([...right, [2.4, 2.5]]))).toMatchObject({ verdict: 'right_slower', reversed: false })
+    expect(judge(runs([...right, [2.42, 2.4]]))).toMatchObject({ verdict: 'within_noise', reversed: false })
+  })
+
+  test('eine alte offene Messung verspricht kein späteres Urteil; ein Ausreisser macht vorsichtiger', () => {
+    const all = runs([...EVEN, [2.6, 2.4]])
+    expect(sideDifference(all, all[0])).toMatchObject({ verdict: 'open', past: true })
+    expect(judge(all).past).toBe(false)
+    expect(judge(runs([...EVEN.slice(0, 3), [3, 2.4], [2.6, 2.4]])).verdict).toBe('within_noise')
+  })
+
+  test('Herkunft: ergänzt mit Grund, nicht aus der Mastertabelle', () => {
+    const rows = DISCIPLINES.flatMap((d) => d.tests).filter((x) => x.slug === 'agility_505')
+    expect(rows).toHaveLength(6)
+    for (const x of rows) expect(x).toMatchObject({ role: 'optional', provenance: 'addition' })
   })
 
   test('andere Tests haben keinen solchen Seitenvergleich', () => {
@@ -106,13 +135,13 @@ test('505 je Bein: messen, Seiten lesen, erst ab der fünften Messung ein Urteil
     const now = results[0]
     pairs.forEach(([l, r], i) => results.push({
       ...now, id: crypto.randomUUID(), performedAt: new Date(Date.parse(now.performedAt) - (28 - i * 7) * 86_400_000).toISOString(),
-      values: { ...now.values, turnLeftS: l, turnRightS: r }, metrics: { ...now.metrics, durationSeconds: Math.max(l, r) }, score: Math.max(l, r),
+      values: { ...now.values, turnLeftS: l, turnRightS: r }, metrics: { ...now.metrics, slowerSideTimeS: Math.max(l, r) }, score: Math.max(l, r),
     }))
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
   }, EVEN)
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(block).toHaveAttribute('data-verdict', 'left_slower')
-  await expect(block).toContainText('Links bist du')
+  await expect(block).toContainText('In dieser Messung warst du links')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   await page.screenshot({ path: test.info().outputPath('seiten.png'), fullPage: false })
 })

@@ -403,8 +403,8 @@
     "punchType": "Slagtyp",
     "bodySide": "Kroppssida",
     "pullGrip": "Grepp",
-    "turnLeftS": "Tid, vändning på vänster",
-    "turnRightS": "Tid, vändning på höger"
+    "turnLeftS": "Tid, vändning på vänster ben",
+    "turnRightS": "Tid, vändning på höger ben"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -506,7 +506,8 @@
     "total5RmKg": "Summa av de tre 5RM (kg)",
     "hrDropBpm": "Pulsfall (bpm)",
     "total3RmKg": "Summa av de tre 3RM (kg)",
-    "total10RmKg": "Summa av de tre 10RM (kg)"
+    "total10RmKg": "Summa av de tre 10RM (kg)",
+    "slowerSideTimeS": "Tid, långsammare sida (s)"
   },
   "categoriesShort": {
     "endurance": "Uthållighet",
