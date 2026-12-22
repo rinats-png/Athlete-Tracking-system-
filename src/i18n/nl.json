@@ -2046,6 +2046,7 @@
     "failed": "Dat is niet gelukt. Probeer het later opnieuw.",
     "state": {
       "unsupported": "Deze browser ondersteunt geen pushmeldingen.",
+      "unavailable": "De pushstatus kan nu niet worden opgevraagd in deze browser. Laad de pagina opnieuw om het nog eens te proberen.",
       "needs_install": "Op de iPhone werkt push alleen vanuit de geïnstalleerde app: in Safari „Deel → Zet op beginscherm”, open KYDON daarna vanaf daar.",
       "signed_out": "Voor push heb je een account nodig. Log in, dan kun je het hier inschakelen.",
       "denied": "Meldingen zijn in je browser geblokkeerd. Sta ze toe in de website-instellingen."

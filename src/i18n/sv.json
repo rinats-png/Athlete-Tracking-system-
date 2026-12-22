@@ -2046,6 +2046,7 @@
     "failed": "Det fungerade inte. Försök igen senare.",
     "state": {
       "unsupported": "Den här webbläsaren stöder inte pushnotiser.",
+      "unavailable": "Push-statusen kan inte läsas av i den här webbläsaren just nu. Ladda om sidan för att försöka igen.",
       "needs_install": "På iPhone fungerar push bara från den installerade appen: i Safari ”Dela → Lägg till på hemskärmen”, öppna sedan KYDON därifrån.",
       "signed_out": "Push kräver ett konto. Logga in, så kan du slå på det här.",
       "denied": "Notiser är blockerade i webbläsaren. Tillåt dem i webbplatsinställningarna."

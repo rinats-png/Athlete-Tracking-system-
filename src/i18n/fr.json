@@ -2046,6 +2046,7 @@
     "failed": "Cela n’a pas fonctionné. Réessaie plus tard.",
     "state": {
       "unsupported": "Ce navigateur ne prend pas en charge les notifications push.",
+      "unavailable": "L’état des notifications push ne peut pas être lu dans ce navigateur pour le moment. Rechargez la page pour réessayer.",
       "needs_install": "Sur iPhone, le push ne fonctionne que depuis l’app installée : dans Safari « Partager → Sur l’écran d’accueil », puis ouvre KYDON depuis là.",
       "signed_out": "Le push nécessite un compte. Connecte-toi, puis active-le ici.",
       "denied": "Les notifications sont bloquées dans ton navigateur. Autorise-les dans les réglages du site."

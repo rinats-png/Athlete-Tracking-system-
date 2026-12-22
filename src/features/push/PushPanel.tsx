@@ -26,7 +26,9 @@ export function PushPanel() {
 
   useEffect(() => {
     let alive = true
-    void pushState().then((s) => alive && setState(s))
+    void pushState()
+      .catch((): PushState => 'unavailable')
+      .then((s) => alive && setState(s))
     return () => {
       alive = false
     }
