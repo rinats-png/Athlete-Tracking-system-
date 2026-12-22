@@ -57,6 +57,10 @@ def fehler_in(eintraege):
         for w in e['werte']:
             if not (ORT / 'werte' / w).is_file():
                 yield f'{k}: Wertedatei {w} fehlt'
+    for p in (ORT / 'werte').glob('*.json'):
+        ohne = sum('zurueck_grund' not in g for g in json.loads(p.read_text('utf-8'))['gruppen'])
+        if ohne and not p.name.startswith('bw-'):
+            yield f'{p.name}: {ohne} Gruppen ohne Feld zurueck_grund'
     genannt = {w for e in eintraege for w in e['werte']}
     for p in (ORT / 'werte').glob('*.json'):
         if p.name not in genannt and not p.name.startswith('bw-'):

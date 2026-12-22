@@ -41,6 +41,8 @@ def rechnen(ordner):
                 bedingungen=['Protokoll und Messgerät der Quelle sind nicht beschrieben.'],
                 kennzahl=kennzahl, einheit=einheit, besser=besser, geschlecht='alle',
                 merkmale=merkmale))
+    for x in gruppen:
+        x['zurueck_grund'] = 'Zu wenige Personen; Geschlecht, Alter und Protokoll nicht angegeben.'
     return g.ergebnis(
         DATENSATZ['id'], art='empirisch',
         zuschreibung='Núñez Fernández, D., García García, O. (2024): Dataset and Statistical Analysis '

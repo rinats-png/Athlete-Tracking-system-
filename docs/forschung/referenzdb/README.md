@@ -24,7 +24,7 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 ## Stand
 
 <!-- zaehler:anfang -->
-55 Einträge, davon 51 aus der übergebenen Projektliste und 4 eigene Funde. 15 Quellen wurden geladen.
+56 Einträge, davon 52 aus der übergebenen Projektliste und 4 eigene Funde. 15 Quellen wurden geladen.
 
 | Entscheidung | Einträge |
 |---|---|
@@ -32,7 +32,7 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 | wartet auf den Betreiber | 7 |
 | offen | 3 |
 | geladen, nicht verwendet | 8 |
-| lizenzbedingt ausgeschlossen | 6 |
+| lizenzbedingt ausgeschlossen | 7 |
 | fachlich ausgeschlossen | 11 |
 | enthält keine Leistungsdaten | 15 |
 | nicht erreichbar | 4 |
@@ -97,6 +97,7 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | 83 | [StatsBomb Open Data (Hudl)](https://github.com/statsbomb/open-data) | vorbehalt | lizenzbedingt ausgeschlossen | Gewerbliche Verwertung ist auch für abgeleitete Auswertungen untersagt. Es sind Spielereignisse im Fussball ohne Leistungstest. |
 | 84 | [Laurie on Tracking](https://github.com/Friends-of-Tracking-Data-FoTD/LaurieOnTracking) | MIT | enthält keine Leistungsdaten | Repository geprüft: nur Code und ein Modellraster (EPV_grid.csv). Die Positionsdaten liegen extern bei Metrica und sind Spieldaten ohne KYDON-Test. |
 | 85 | [Metrica Sports Sample Data](https://github.com/metrica-sports/sample-data) | ungeklaert | fachlich ausgeschlossen | Positions- und Ereignisdaten von drei anonymisierten Fussballspielen, kein Leistungstest. Ohne Lizenz nicht heruntergeladen. |
+| 86 | [Hüftkraft über 36 Wochen, Premier League 2019–20](https://bordar.bournemouth.ac.uk/536/) | CC-BY-ND-4.0 | lizenzbedingt ausgeschlossen | ND untersagt die Weitergabe bearbeiteter Fassungen. Nur 17 Spieler, Saisonverlauf statt Vergleichsgruppe. Nicht geladen; die Seite verweist auf eine neuere Fassung, deren Lizenz nicht geprüft ist. |
 | 95 | [HYROX Results](https://results.hyrox.com/) | vorbehalt | wartet auf den Betreiber | Blockiert: Die Nutzungsbedingungen untersagen Auslesen, gewerbliche Nutzung und die Nutzung in KI-Systemen; Betreiber entscheidet. Gilt auch für daraus abgeleitete Ergebnissammlungen in fremden Repositorien. Keine Ergebnisse geladen, kein weiterer Abruf. |
 | 96 | [World Aquatics Rankings](https://www.worldaquatics.com/swimming/rankings) | vorbehalt | wartet auf den Betreiber | Nutzung nur mit schriftlicher Lizenz des Verbandes, die nur der Betreiber einholen kann. Nur die Bedingungen gelesen, nichts ausgelesen. |
 | 98 | [Marathon Data 2000–2019](https://zenodo.org/records/6959864) | vorbehalt | offen | Ergebnislisten von zehn US-Marathons. Woher sie stammen und ob die Hochschule sie freigeben durfte, ist nicht angegeben, und ein Begleitartikel war nicht zu finden. Nicht heruntergeladen; Spalten, Personenbezug und Netto-/Bruttozeit daher unbekannt. |
