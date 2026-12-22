@@ -17,6 +17,8 @@ Stand: 22.12.2026, 17:55. Jede Sitzung hat eine eigene Maschine und führt eigen
 | Referenzdatenbank 2 | `cloud/r-daten-bewegung` | Kampfsport, Bewegung, Reha, Übungskataloge, Projekte |
 | Trainingsmethoden | `cloud/s-methoden` | Methoden, Timer, Kampfsport, Beweglichkeit, begleiteter Wiedereinstieg |
 | Zweitrecherche | bei Wissenschaft 1 (27 Fälle, Protokolle) und Wissenschaft 2 (96 Fälle) | Abgleich mit der unabhängigen Zweitrecherche, Auftrag 5 |
+| Schutzregeln | `cloud/s-schutz` | Schwellen und fehlende Schutzregeln umsetzen (Minderjährige, Warnzeichen, Hitze, Trinken, Schmerz) nach `docs/forschung/schwellen/vorschlaege.md` |
+| Fremdprüfung Abgleich | `cloud/p0-fremdpruefung` | Unabhängige Prüfung von `cloud/p0-gesamt`, behebt nichts |
 | Regression | `cloud/regression-2212` | Vollständige Chromium-Läufe |
 
 ## Regeln für alle
