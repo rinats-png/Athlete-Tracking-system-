@@ -329,7 +329,7 @@
     "changeNoBasis": "Esta vez no se puede decir si la diferencia supera tu variación habitual. El motivo está en «Tu evolución»."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos incluye también la fase de aceleración.",
+    "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos con salida parada incluye también la fase de aceleración.",
     "fatigue_index_percent": "La caída del rendimiento a lo largo del esfuerzo, en porcentaje. Describe la evolución dentro de este único test, no la fatigabilidad en general.",
     "ftp_watt": "La potencia sostenible durante un periodo largo, estimada a partir de un tramo de 20 minutos. Depende del potenciómetro usado.",
     "grip_asymmetry_percent": "La diferencia entre ambas manos, en porcentaje. Una diferencia entre lados es una observación, no un diagnóstico.",

@@ -636,8 +636,8 @@ export const SWIM_TESTS: TestBlueprint[] = [
   timeTrial(
     'swim_100m', 560, 100, 25, 900, '100 m Schwimmen', '100 m swim', '100 m', 'Kurzdistanz mit hohem anaeroben Anteil. Trennt Schwimmer mit gleicher Grundlagenausdauer über Antritt und Wendetechnik.',
     'A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.',
-    'Freistil aus dem Startsprung, maximale Zeit. Bahnlänge angeben: Kurz- und Langbahn unterscheiden sich um mehrere Sekunden.',
-    'Freestyle from a dive start, maximal effort. State the pool length: short and long course differ by several seconds.',
+    'Freistil aus dem Startsprung, maximale Zeit. Bahnlänge angeben: Kurz- und Langbahn sind nicht direkt vergleichbar.',
+    'Freestyle from a dive start, maximal effort. State the pool length: short and long course are not directly comparable.',
     'Schwimmbahn, Stoppuhr', 'Pool lane, stopwatch',
       [['pool'], ['stopwatch']], [], SWIM_VARIANTS,
   ),

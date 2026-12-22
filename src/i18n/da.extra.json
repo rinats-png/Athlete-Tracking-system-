@@ -329,7 +329,7 @@
     "changeNoBasis": "Denne gang kan man ikke sige, om forskellen er mere end din sædvanlige variation. Årsagen står under »Din udvikling«."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Gennemsnitshastighed over distancen. I korte sprints indeholder den også accelerationsfasen.",
+    "avg_velocity_m_s": "Gennemsnitshastighed over distancen. I korte sprints fra stående start indeholder den også accelerationsfasen.",
     "fatigue_index_percent": "Faldet i præstation gennem indsatsen, i procent. Det beskriver forløbet inden for denne ene test, ikke udtrætbarhed generelt.",
     "ftp_watt": "Den effekt, der kan holdes over længere tid, estimeret fra et 20-minutters afsnit. Den afhænger af den anvendte effektmåler.",
     "grip_asymmetry_percent": "Forskellen mellem de to hænder, i procent. En sideforskel er en observation, ikke en diagnose.",

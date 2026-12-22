@@ -329,7 +329,7 @@
     "changeNoBasis": "Ob der Unterschied mehr ist als deine übliche Schwankung, lässt sich diesmal nicht sagen. Den Grund findest du unter «Deine Entwicklung»."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints steckt darin auch die Beschleunigungsphase.",
+    "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints aus dem Stand steckt darin auch die Beschleunigungsphase.",
     "fatigue_index_percent": "Der Leistungsabfall über die Belastung, in Prozent. Er beschreibt den Verlauf innerhalb dieses einen Tests, nicht die Ermüdbarkeit allgemein.",
     "ftp_watt": "Die Leistung, die über längere Zeit gehalten werden kann, geschätzt aus einem 20-Minuten-Abschnitt. Sie hängt am verwendeten Messgerät.",
     "grip_asymmetry_percent": "Der Unterschied zwischen beiden Händen in Prozent. Eine Seitendifferenz ist eine Beobachtung, keine Diagnose.",

@@ -329,7 +329,7 @@
     "changeNoBasis": "Of het verschil meer is dan je gebruikelijke variatie, is deze keer niet te zeggen. De reden staat onder ‘Jouw ontwikkeling’."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints bevat ze ook de versnellingsfase.",
+    "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints uit stand bevat ze ook de versnellingsfase.",
     "fatigue_index_percent": "De prestatiedaling over de inspanning, in procenten. Ze beschrijft het verloop binnen deze ene test, niet vermoeibaarheid in het algemeen.",
     "ftp_watt": "Het vermogen dat over langere tijd vol te houden is, geschat uit een segment van 20 minuten. Het hangt af van de gebruikte vermogensmeter.",
     "grip_asymmetry_percent": "Het verschil tussen beide handen, in procenten. Een zijverschil is een observatie, geen diagnose.",

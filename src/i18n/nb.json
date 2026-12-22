@@ -2087,7 +2087,7 @@
     "domains": "Moderat opp til {{moderate}} per km, hard opp til {{heavy}} per km, raskere er svært hard.",
     "combined": "Fra to tester",
     "combinedSub": "Nøkkeltall som forbinder to målinger.",
-    "speedReserve": "Sprint {{mss}} km/t (flygende 20 m), aerob {{mas}} km/t (5-minuttersløp).",
+    "speedReserve": "Sprint Ø {{mss}} km/t (flygende 20 m), aerob {{mas}} km/t (5-minuttersløp).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, {{date}}.",
     "combinedNote": "Bare tallene og formelen deres. Publiserte grenser finnes bare for enkelte grupper — derfor klassifiserer appen ingenting her."

@@ -329,7 +329,7 @@
     "changeNoBasis": "Cette fois, on ne peut pas dire si l'écart dépasse ta variation habituelle. Tu trouveras la raison sous « Ton évolution »."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts, elle contient aussi la phase d'accélération.",
+    "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts départ arrêté, elle contient aussi la phase d'accélération.",
     "fatigue_index_percent": "La baisse de performance au cours de l'effort, en pourcent. Elle décrit l'évolution dans ce seul test, pas la fatigabilité en général.",
     "ftp_watt": "La puissance tenable sur une longue durée, estimée à partir d'un segment de 20 minutes. Elle dépend du capteur de puissance utilisé.",
     "grip_asymmetry_percent": "La différence entre les deux mains, en pourcent. Une différence latérale est une observation, pas un diagnostic.",

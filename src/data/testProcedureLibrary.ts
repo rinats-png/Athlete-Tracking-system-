@@ -1076,7 +1076,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Sprint hin/zurück.", "Sprint there/back."),
       bi("Schlitten ziehen.", "Drag the sled."),
-      bi("Seitwärtsbewegung.", "Lateral movement."),
+      bi("Seitliche Nachstellschritte, ohne die Füsse zu kreuzen oder zusammenzuführen.", "Lateral shuffle without crossing the feet or bringing them together."),
       bi("Kettlebells tragen.", "Carry the kettlebells."),
       bi("abschließender Sprint; genaue aktuelle AFT-Reihenfolge verwenden.", "final sprint; use the exact current AFT order."),
     ],

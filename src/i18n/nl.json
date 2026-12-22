@@ -2087,7 +2087,7 @@
     "domains": "Matig tot {{moderate}} per km, zwaar tot {{heavy}} per km, sneller is zeer zwaar.",
     "combined": "Uit twee tests",
     "combinedSub": "Kengetallen die twee metingen combineren.",
-    "speedReserve": "Sprint {{mss}} km/u (vliegende 20 m), aeroob {{mas}} km/u (5-minutenloop).",
+    "speedReserve": "Sprint Ø {{mss}} km/u (vliegende 20 m), aeroob {{mas}} km/u (5-minutenloop).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, op {{date}}.",
     "combinedNote": "Alleen de getallen en hun formule. Gepubliceerde grenzen bestaan alleen voor afzonderlijke groepen — daarom deelt de app hier niets in."

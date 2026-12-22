@@ -2087,7 +2087,7 @@
     "domains": "Moderat bis {{moderate}} je km, schwer bis {{heavy}} je km, schneller ist sehr schwer.",
     "combined": "Aus zwei Tests",
     "combinedSub": "Kennzahlen, die zwei Messungen verbinden.",
-    "speedReserve": "Sprint {{mss}} km/h (fliegend 20 m), aerob {{mas}} km/h (5-Minuten-Lauf).",
+    "speedReserve": "Sprint Ø {{mss}} km/h (fliegend 20 m), aerob {{mas}} km/h (5-Minuten-Lauf).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, Squat Jump {{sj}} cm, am {{date}}.",
     "combinedNote": "Nur die Zahlen und ihre Formel. Publizierte Profilgrenzen gibt es dafür nur für einzelne Gruppen — deshalb ordnet die App hier nichts ein."

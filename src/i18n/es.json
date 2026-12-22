@@ -2087,7 +2087,7 @@
     "domains": "Moderado hasta {{moderate}} por km, intenso hasta {{heavy}} por km, más rápido es severo.",
     "combined": "A partir de dos tests",
     "combinedSub": "Indicadores que combinan dos mediciones.",
-    "speedReserve": "Sprint {{mss}} km/h (20 m lanzados), aeróbica {{mas}} km/h (carrera de 5 minutos).",
+    "speedReserve": "Sprint Ø {{mss}} km/h (20 m lanzados), aeróbica {{mas}} km/h (carrera de 5 minutos).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, el {{date}}.",
     "combinedNote": "Solo los números y su fórmula. Los umbrales publicados solo existen para grupos concretos — por eso la app no clasifica nada aquí."

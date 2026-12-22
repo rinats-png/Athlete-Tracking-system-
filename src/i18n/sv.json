@@ -2087,7 +2087,7 @@
     "domains": "Måttlig upp till {{moderate}} per km, tung upp till {{heavy}} per km, snabbare är mycket tungt.",
     "combined": "Från två tester",
     "combinedSub": "Nyckeltal som förenar två mätningar.",
-    "speedReserve": "Sprint {{mss}} km/h (flygande 20 m), aerob {{mas}} km/h (5-minuterslopp).",
+    "speedReserve": "Sprint Ø {{mss}} km/h (flygande 20 m), aerob {{mas}} km/h (5-minuterslopp).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, den {{date}}.",
     "combinedNote": "Bara siffrorna och deras formel. Publicerade gränser finns bara för enskilda grupper — därför klassar appen inget här."

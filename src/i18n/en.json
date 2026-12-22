@@ -2087,7 +2087,7 @@
     "domains": "Moderate up to {{moderate}} per km, heavy up to {{heavy}} per km, faster is severe.",
     "combined": "From two tests",
     "combinedSub": "Figures that combine two measurements.",
-    "speedReserve": "Sprint {{mss}} km/h (flying 20 m), aerobic {{mas}} km/h (5-minute run).",
+    "speedReserve": "Sprint Ø {{mss}} km/h (flying 20 m), aerobic {{mas}} km/h (5-minute run).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, on {{date}}.",
     "combinedNote": "Only the numbers and their formula. Published profile cut-offs exist only for single groups — so the app does not classify anything here."

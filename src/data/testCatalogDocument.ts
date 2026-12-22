@@ -579,8 +579,8 @@ const strokeTimeTrial = (
   shortName: { de: nameDe, en: nameEn },
   summary: { de: summaryDe, en: summaryEn },
   instructions: {
-    de: '100 m in der angegebenen Lage, maximal. Bahnlänge eintragen — eine 25-m-Bahn hat doppelt so viele Wenden wie eine 50-m-Bahn und ergibt dadurch eine schnellere Zeit. Zugzahl mitzählen lassen, wenn jemand am Beckenrand steht.',
-    en: '100 m in the given stroke, maximal. Enter the pool length — a 25 m pool has twice the turns of a 50 m pool and therefore yields a faster time. Have someone count strokes from the poolside if possible.',
+    de: '100 m in der angegebenen Lage, maximal. Bahnlänge eintragen — 100 m haben auf der 25-m-Bahn drei Wenden, auf der 50-m-Bahn nur eine. Zeiten von verschiedenen Bahnlängen deshalb nicht direkt vergleichen. Zugzahl mitzählen lassen, wenn jemand am Beckenrand steht.',
+    en: '100 m in the given stroke, maximal. Enter the pool length — 100 m takes three turns in a 25 m pool but only one in a 50 m pool. Do not directly compare times from different pool lengths. Have someone count strokes from the poolside if possible.',
   },
   equipmentIds: [['pool'], ['stopwatch']],
   equipment: { de: 'Schwimmbahn, Stoppuhr', en: 'Pool lane, stopwatch' },

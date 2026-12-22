@@ -2087,7 +2087,7 @@
     "domains": "Modéré jusqu’à {{moderate}} par km, intense jusqu’à {{heavy}} par km, plus rapide est sévère.",
     "combined": "À partir de deux tests",
     "combinedSub": "Indicateurs qui combinent deux mesures.",
-    "speedReserve": "Sprint {{mss}} km/h (20 m lancé), aérobie {{mas}} km/h (course de 5 minutes).",
+    "speedReserve": "Sprint Ø {{mss}} km/h (20 m lancé), aérobie {{mas}} km/h (course de 5 minutes).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, le {{date}}.",
     "combinedNote": "Seulement les chiffres et leur formule. Les seuils publiés ne valent que pour certains groupes — l’application ne classe donc rien ici."

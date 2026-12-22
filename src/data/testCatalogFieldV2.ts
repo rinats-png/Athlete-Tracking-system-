@@ -328,12 +328,12 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: 'Fliegender 20-m-Sprint', en: 'Flying 20 m sprint' },
     shortName: { de: '20 m fliegend', en: '20 m flying' },
     summary: {
-      de: '20 m Messstrecke nach Anlauf. Die Geschwindigkeit darauf ist die maximale Sprintgeschwindigkeit (MSS).',
-      en: '20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).',
+      de: '20 m Messstrecke nach Anlauf. Das Ergebnis ist das Durchschnittstempo auf diesen 20 m, eine Näherung an die maximale Sprintgeschwindigkeit (MSS). Das momentane Spitzentempo kann höher liegen.',
+      en: '20 m timed zone after a run-up. The result is the average speed over these 20 m, an approximation of maximal sprint speed (MSS). Momentary peak speed can be higher.',
     },
     instructions: {
-      de: 'Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen.',
-      en: 'About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.',
+      de: 'Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen. Anlauflänge festhalten und bei jeder Messung gleich lassen.',
+      en: 'About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest. Record the run-up length and keep it the same every time.',
     },
     equipmentIds: [['timing_gates'], ['tape_measure'], ['cones']],
     equipment: { de: 'Lichtschranken, Massband, Markierungen', en: 'Timing gates, tape measure, markers' },
