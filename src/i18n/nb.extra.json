@@ -7455,5 +7455,17 @@
         "about": "Først en tung, så en rask øvelse, vekselvis. Vekt og pause velger du selv."
       }
     }
+  },
+  "planOff": {
+    "title": "Lagret plan",
+    "locked": "Planen din er lagret, men ikke slått på i denne versjonen.",
+    "kept": "Den beholdes uendret, med alle øktene.",
+    "pauseWhy": "Vil du lage din egen plan her, må du sette denne på pause først. Du kan fortsette den når som helst.",
+    "build": "Lag egen plan",
+    "noPlan": "Det finnes ingen plan ennå. Du kan lage din egen.",
+    "noneRunning": "Ingen plan er i gang akkurat nå. De lagrede planene finner du i blokkvisningen.",
+    "emptyBody": "Lag din egen plan eller tren fritt.",
+    "why": "Denne blokken sikter mot: {{intents}}. Øktene er laget for hånd.",
+    "overrideNote": "Du bestemmer. Hver endring i planen vises med begrunnelse."
   }
 }

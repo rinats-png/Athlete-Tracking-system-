@@ -7455,5 +7455,17 @@
         "about": "Först en tung, sedan en snabb övning, växelvis. Vikt och vila väljer du själv."
       }
     }
+  },
+  "planOff": {
+    "title": "Sparat schema",
+    "locked": "Ditt schema är sparat men inte påslaget i den här versionen.",
+    "kept": "Det finns kvar oförändrat med alla pass.",
+    "pauseWhy": "Vill du skapa ett eget schema här, pausa det här först. Du kan återuppta det när som helst.",
+    "build": "Skapa eget schema",
+    "noPlan": "Det finns inget schema än. Du kan skapa ett eget.",
+    "noneRunning": "Inget schema pågår just nu. Dina sparade scheman finns i blockvyn.",
+    "emptyBody": "Bygg ditt eget schema eller träna fritt.",
+    "why": "Det här blocket siktar på: {{intents}}. Passen är skapade för hand.",
+    "overrideNote": "Du bestämmer. Varje ändring i schemat syns med sin anledning."
   }
 }

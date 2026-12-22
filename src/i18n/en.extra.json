@@ -7455,5 +7455,17 @@
         "about": "First a heavy, then a fast exercise, in alternation. You choose load and rest."
       }
     }
+  },
+  "planOff": {
+    "title": "Saved plan",
+    "locked": "Your plan is saved but not switched on in this version.",
+    "kept": "It stays unchanged, with all its sessions.",
+    "pauseWhy": "To create your own plan here, pause this one first. You can resume it at any time.",
+    "build": "Build your own plan",
+    "noPlan": "There is no plan yet. You can create your own.",
+    "noneRunning": "No plan is running right now. You find your saved plans in the block view.",
+    "emptyBody": "Build your own plan or train freely.",
+    "why": "This block aims at: {{intents}}. The sessions were created by hand.",
+    "overrideNote": "You decide. Every change to the plan stays visible with its reason."
   }
 }

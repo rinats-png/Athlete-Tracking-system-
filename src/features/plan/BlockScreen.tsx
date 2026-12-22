@@ -17,6 +17,9 @@ import { PlanExportButton, SaveTemplateButton } from '@/features/plan/PlanFileTo
 import { SessionWhy } from '@/features/plan/SessionWhy'
 import { blockText, sessionName, sessionSource, verdictLine } from '@/features/plan/planText'
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
+import { lockedPlan } from '@/domain/selfMadePlan'
+import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
+import { NoPlanOff } from '@/features/plan/NoPlanOff'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { formatDate } from '@/lib/format'
@@ -45,7 +48,15 @@ export function BlockScreen() {
   const checks = useMemo(() => (block ? weekChecks(block, today) : []), [block, today])
   const report = useMemo(() => (block ? blockReport(block, data.results, today) : null), [block, data.results, today])
 
-  if (trainingPlanMode() === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  // Ohne Plan-Schalter: nur selbst erstellte Pläne, ohne KYDON-Vorschläge und ohne Wege auf Gesperrtes.
+  const off = trainingPlanMode() === 'off'
+  const locked = lockedPlan(block, trainingPlanMode())
+  if (locked) return (
+    <PlanLockedPage title={t('block.title')} block={locked}>
+      {locked.status === 'active' && <AssignmentShares block={locked} />}
+    </PlanLockedPage>
+  )
+  if (off && !block) return <NoPlanOff title={t('block.title')} stored={false} />
   if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('block.toPlan')}</Link>} />
 
   const week = blockWeek(block, today)
@@ -58,7 +69,7 @@ export function BlockScreen() {
   const dm = (x: string) => `${x.slice(8, 10)}.${x.slice(5, 7)}.`
   const dated = occurrences(block, today)
   const slot = (s: StoredPlannedSession) => (block.rotation ? t('own.slot', { letter: String.fromCharCode(64 + s.day) }) : t(`plan.day.${s.day}`))
-  const next = report.finished ? nextBlockSuggestion(block, report) : null
+  const next = report.finished && !off ? nextBlockSuggestion(block, report) : null
 
   const apply = (s: StoredPlannedSession, change: { day?: number; removed?: boolean }) => {
     const res = overrideSession(block, s.id, change, reason, new Date().toISOString())
@@ -91,8 +102,8 @@ export function BlockScreen() {
       {!readOnly && (
         <div className="mb-3 flex flex-wrap items-center gap-4">
           <PlanExportButton block={block} />
-          <SaveTemplateButton block={block} />
-          {planAssignEnabled() && <Link to="/plan/zuweisen" data-testid="block-to-assign" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('assign.link')}</Link>}
+          {!off && <SaveTemplateButton block={block} />}
+          {!off && planAssignEnabled() && <Link to="/plan/zuweisen" data-testid="block-to-assign" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('assign.link')}</Link>}
         </div>
       )}
 
@@ -192,7 +203,7 @@ export function BlockScreen() {
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.overrideNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t(off ? 'planOff.overrideNote' : 'block.overrideNote')}</p>
       </Panel>
 
       {next && (

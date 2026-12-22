@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
-import { planMode } from '@/domain/planMode'
 import { MUSCLES, type Muscle } from '@/data/exercises'
 import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
 import { addCustomExercise, removeCustomExercise, searchLibrary } from '@/domain/exerciseLibrary'
@@ -36,8 +34,6 @@ export function ExerciseLibraryScreen() {
   const entries = useMemo(() => searchLibrary(query, customExercises, muscle, lang).filter((e) => !e.key || !LEGACY_TO_REGISTRY[e.key]), [query, customExercises, muscle, lang])
   const [tab, setTab] = useState<'db' | 'mine'>('db')
   const { exercises } = useLibrary()
-
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
 
   const add = () => {
     const r = addCustomExercise(customExercises, name, newMuscle || null, newId)

@@ -9,7 +9,10 @@ import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'luci
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader, StagePortal } from '@/features/workout/Stage'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { findOpenOccurrence, openOccurrencesOn, planDayFor, type Occurrence } from '@/domain/trainingBlock'
+import { findOpenOccurrence, openOccurrencesOn, planDayFor, shownBlock, type Occurrence } from '@/domain/trainingBlock'
+import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
+import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
+import { NoPlanOff } from '@/features/plan/NoPlanOff'
 import { syncAssignedCompletions } from '@/lib/assignSync'
 import { LiveHr } from '@/features/plan/LiveHr'
 import type { HrSummary } from '@/domain/liveHr'
@@ -126,7 +129,9 @@ function SessionPlayer() {
   const [params, setParams] = useSearchParams()
   // Läuft die verlangte Einheit noch, während ihr Plan schon abgelöst ist (neuer Block übernommen), wird sie dort beendet.
   const heldUnit = useActiveWorkout()
-  const block = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, params.get('s'), params.get('d')) ?? activeBlock
+  const chosen = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, params.get('s'), params.get('d')) ?? activeBlock
+  // Gesperrter Plan (`off`): er zählt hier nicht, damit keine Einheit von selbst startet.
+  const block = openPlan(chosen, trainingPlanMode())
   const wanted = block && params.get('s') && params.get('d') ? findOpenOccurrence(block, params.get('s') as string, params.get('d') as string) : null
   const keyOf = (o: { session: StoredPlannedSession; planned: string }) => `${o.session.id}|${o.planned}`
   // Kennung des Satz-Logs: in der Rotation wandert das Datum, die Einheit bleibt dieselbe.
@@ -299,7 +304,10 @@ function SessionPlayer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveHr])
 
-  if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
+  const lockedStored = lockedPlan(chosen ?? shownBlock(trainingBlocks), trainingPlanMode())
+  if (lockedStored) return <PlanLockedPage title={t('player.title')} block={lockedStored} />
+  if (trainingPlanMode() === 'off' && !block) return <NoPlanOff title={t('player.title')} stored={trainingBlocks.length > 0} />
+  if (!block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
   if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
 
   const toggle = (openStage = true) => {

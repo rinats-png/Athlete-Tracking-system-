@@ -7455,5 +7455,17 @@
         "about": "Eerst een zware, dan een snelle oefening, afwisselend. Gewicht en rust kies je zelf."
       }
     }
+  },
+  "planOff": {
+    "title": "Opgeslagen plan",
+    "locked": "Je plan is opgeslagen, maar in deze versie niet ingeschakeld.",
+    "kept": "Het blijft ongewijzigd, met alle trainingen.",
+    "pauseWhy": "Wil je hier een eigen plan maken, pauzeer dit dan eerst. Je kunt het altijd hervatten.",
+    "build": "Eigen plan maken",
+    "noPlan": "Er is nog geen plan. Je kunt er zelf een maken.",
+    "noneRunning": "Er loopt nu geen plan. Je opgeslagen plannen vind je in de blokweergave.",
+    "emptyBody": "Maak je eigen plan of train vrij.",
+    "why": "Dit blok richt zich op: {{intents}}. De trainingen zijn met de hand aangemaakt.",
+    "overrideNote": "Jij beslist. Elke wijziging in het plan blijft met reden zichtbaar."
   }
 }

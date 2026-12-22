@@ -79,13 +79,16 @@ export function SearchScreen() {
     )
   }
 
+  // Ohne Plan-Schalter bleiben die Übungen; Einheiten und Pläne sind gesperrt.
   const planOn = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'
-  const { exercises, index } = useLibrary(planOn)
+  const { exercises, index } = useLibrary()
   const weeks = useAllPlanWeeks(planOn)
 
   const base = useMemo(() => [...testDocs(TEST_CATALOG, DISCIPLINES), ...sportDocs(DISCIPLINES)], [])
   const library = useMemo(() => {
-    if (!planOn || !index || !exercises) return []
+    if (!exercises) return []
+    if (!planOn) return exerciseDocs(exercises)
+    if (!index) return []
     const w = weeks ?? {}
     // Regel 11: dieselbe Sperre wie in der Bibliothek — kein Treffer auf
     // einen Plan oder eine Einheit, die im aktuellen Modus nicht nutzbar ist.

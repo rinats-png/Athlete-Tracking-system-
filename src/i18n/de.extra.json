@@ -7455,5 +7455,17 @@
         "about": "Erst eine schwere, dann eine schnelle Übung im Wechsel. Last und Pause wählst du selbst."
       }
     }
+  },
+  "planOff": {
+    "title": "Gespeicherter Plan",
+    "locked": "Dein Plan ist gespeichert, in dieser Fassung aber nicht eingeschaltet.",
+    "kept": "Er bleibt mit allen Einheiten unverändert erhalten.",
+    "pauseWhy": "Willst du hier einen eigenen Plan anlegen, pausiere diesen zuerst. Fortsetzen kannst du ihn jederzeit.",
+    "build": "Eigenen Plan bauen",
+    "noPlan": "Es gibt noch keinen Plan. Du kannst einen eigenen anlegen.",
+    "noneRunning": "Gerade läuft kein Plan. Deine gespeicherten Pläne findest du in der Blockansicht.",
+    "emptyBody": "Bau dir deinen eigenen Plan oder trainiere frei.",
+    "why": "Dieser Block verfolgt: {{intents}}. Die Einheiten sind von Hand angelegt.",
+    "overrideNote": "Du entscheidest. Jede Änderung am Plan bleibt mit Grund sichtbar."
   }
 }

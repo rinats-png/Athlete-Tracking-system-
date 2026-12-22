@@ -23,6 +23,8 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
   const { data, trainingBlocks, saveTrainingBlock, saveOwnBounds } = useAppData()
   const today = localDay()
+  // Ohne Plan-Schalter weder Steigerungs- noch Entlastungsvorschlag; der eigene Wunsch bleibt.
+  const suggests = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'
   const review = useMemo(() => reviewFeedback(block, today, painKnownHere() && suggestsMoreLoad(planMode(import.meta.env?.VITE_TRAINING_PLAN)), trainingBlocks, isMinor(data.profile.birthDate, today)), [block, today, trainingBlocks, data.profile.birthDate])
   // Eigene Grenzen liegen ab Schema 48 am Block (`ownBounds`). Hier lokal
   // gehalten, damit eine halb eingetippte Spanne nicht verschwindet; gespeichert
@@ -61,8 +63,8 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
       <div className="space-y-3 px-4 pb-4">
         <p className="rounded-md border border-line bg-surface-sunken px-3 py-2 text-[12px] text-ink-secondary" data-testid="own-adjust-mark">{t('ownAdapt.mark')}</p>
         <PainUnknownNote />
-        <p className="text-[13px] text-ink-secondary" data-testid="own-adjust-review">{t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}</p>
-        {review.suggestedPct != null && (
+        {suggests && <p className="text-[13px] text-ink-secondary" data-testid="own-adjust-review">{t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}</p>}
+        {suggests && review.suggestedPct != null && (
           <button type="button" onClick={() => { setPct(review.suggestedPct!); setSource('feedback') }} data-testid="own-adjust-suggested" className="min-h-11 rounded-pill border border-accent px-4 text-[13px] text-accent-text">
             {t('adapt.useSuggestion', { pct: review.suggestedPct > 0 ? `+${review.suggestedPct}` : review.suggestedPct })}
           </button>

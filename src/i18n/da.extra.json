@@ -7455,5 +7455,17 @@
         "about": "Først en tung, derefter en hurtig øvelse, på skift. Vægt og pause vælger du selv."
       }
     }
+  },
+  "planOff": {
+    "title": "Gemt plan",
+    "locked": "Din plan er gemt, men ikke slået til i denne version.",
+    "kept": "Den bevares uændret med alle træningspas.",
+    "pauseWhy": "Vil du lave din egen plan her, så sæt denne på pause først. Du kan genoptage den når som helst.",
+    "build": "Lav egen plan",
+    "noPlan": "Der er ingen plan endnu. Du kan lave din egen.",
+    "noneRunning": "Ingen plan kører lige nu. Dine gemte planer findes i blokvisningen.",
+    "emptyBody": "Byg din egen plan eller træn frit.",
+    "why": "Denne blok sigter mod: {{intents}}. Træningspassene er oprettet i hånden.",
+    "overrideNote": "Du bestemmer. Hver ændring i planen vises med begrundelse."
   }
 }

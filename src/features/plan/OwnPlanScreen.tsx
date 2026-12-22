@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { planMode } from '@/domain/planMode'
+import { lockedPlan } from '@/domain/selfMadePlan'
+import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { INTENTS, type Phase } from '@/domain/trainingTypes'
 import { addExercise, addOwnSession, copyWeek, createOwnBlock, deleteOwnSession, duplicateSession, removeExercise, setRotation, type EditResult, type ExerciseResult } from '@/domain/trainingBlock'
@@ -122,7 +123,9 @@ export function OwnPlanScreen() {
   const [message, setMessage] = useState<string | null>(null)
   const [imported, setImported] = useState<ImportReport | null>(null)
 
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const locked = lockedPlan(block, mode)
+  if (locked) return <PlanLockedPage title={t('own.title')} block={locked} onPause={() => saveTrainingBlock({ ...locked, status: 'paused' })} />
 
   const apply = (r: EditResult | ExerciseResult | SupersetResult) => {
     if (!r.ok) return setMessage(t(`own.err.${r.error}`))
@@ -241,7 +244,7 @@ export function OwnPlanScreen() {
       <div className="flex flex-wrap items-center gap-4">
         <Link to="/plan/kalender" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('cal.link')}</Link>
         <PlanExportButton block={block} />
-        <SaveTemplateButton block={block} />
+        {mode !== 'off' && <SaveTemplateButton block={block} />}
       </div>
     </div>
   )

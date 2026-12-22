@@ -10,7 +10,10 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
 import { calendarEvents, type CalendarEvent } from '@/domain/calendarEvents'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
-import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, catchUpOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence } from '@/domain/trainingBlock'
+import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, catchUpOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence, shownBlock } from '@/domain/trainingBlock'
+import { lockedPlan } from '@/domain/selfMadePlan'
+import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
+import { NoPlanOff } from '@/features/plan/NoPlanOff'
 import { sessionName } from '@/features/plan/planText'
 import { buildPlanIcs, type PlanIcsEvent } from '@/lib/export/ics'
 import { exportPending, planEventUid, planExport } from '@/lib/export/icsSync'
@@ -105,7 +108,10 @@ export function PlanCalendarScreen() {
   /** Gerade exportiert (Hinweis «Datei öffnen»); zugleich Anlass, den Merkzettel neu zu lesen. */
   const [exported, setExported] = useState<{ changed: number; cancelled: number } | null>(null)
 
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const locked = lockedPlan(block ?? shownBlock(trainingBlocks), mode)
+  if (locked) return <PlanLockedPage title={t('cal.title')} block={locked} />
+  if (mode === 'off' && !block) return <NoPlanOff title={t('cal.title')} stored={trainingBlocks.length > 0} />
   if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
 
   const end = blockEndDay(block)
