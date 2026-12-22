@@ -11,7 +11,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { FUEL_SOURCES } from '@/data/fuelRules'
 import { ANTI_DOPING_LINKS, SUPPLEMENTS } from '@/data/supplements'
 import { disciplineById } from '@/data/sportProfiles'
-import { fuelRuleFor, sportDailyNeed } from '@/domain/fuel'
+import { fuelRuleFor, sportDailyNeed, weakerSpecificity } from '@/domain/fuel'
 import { contextNotes, feelByBand, gutProfile, planFuel, sweatProfile, tournamentPlan, type Conditions, type SessionKind, type Travel } from '@/domain/fuelPlan'
 import { pick } from '@/i18n/pick'
 import { isKnownAdult } from '@/domain/minor'
@@ -264,8 +264,9 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
       </Panel>
     )
   }
-  const { rule, specificity } = match
+  const { rule } = match
   const ev = rule.evidence
+  const specificity = weakerSpecificity(match.specificity, ev.specificity)
   const badges = [t(`fueling.rule.evidence.strength.${ev.strength}`), t(`fueling.rule.evidence.type.${ev.type}`), t(`fueling.rule.evidence.specificity.${specificity}`), t(`fueling.rule.evidence.verification.${ev.verification}`)]
 
   return (
