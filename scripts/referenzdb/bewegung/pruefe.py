@@ -48,7 +48,7 @@ def pruefe_eintrag(e):
             yield f"{ort}: Prüfsumme oder Grösse fehlt bei {d.get('name')}"
 
 
-def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
+def pruefe_gruppe(ort, g, art, tests, gesperrt=False, beobachtung=frozenset()):
     for feld in ('test', 'kennzahl', 'einheit', 'geschlecht', 'passung', 'besser', 'n_art', 'hausvorschlag', 'publiziert_zeigen'):
         if not isinstance(g.get(feld), (str, type(None))):
             yield f'{ort}: {feld} ist kein Text'
@@ -61,6 +61,12 @@ def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
         yield f'{ort}: bedingungen ist keine Liste von Sätzen'
     if art != 'publiziert' and 'publiziert_zeigen' in g:
         yield f'{ort}: publiziert_zeigen nur bei publizierten Werten'
+    if 'beobachtungswert' in g and g['beobachtungswert'] is not True:
+        yield f'{ort}: beobachtungswert ist nur als true erlaubt'
+    elif g.get('test') in beobachtung and 'beobachtungswert' not in g:
+        yield f'{ort}: beobachtungswert fehlt, die App vergleicht diesen Wert nie mit anderen'
+    elif beobachtung and 'beobachtungswert' in g and g.get('test') not in beobachtung:
+        yield f'{ort}: beobachtungswert gesetzt, der Test ist aber keiner'
     n = g.get('n')
     if type(n) is not int or n < 1:
         yield f'{ort}: n fehlt'
@@ -182,7 +188,7 @@ def lies(pfad):
     return json.loads(pfad.read_text(encoding='utf-8'))
 
 
-def pruefe_datei(ort, pfad, tests, *, eintrag=None, offen=frozenset()):
+def pruefe_datei(ort, pfad, tests, beobachtung, *, eintrag=None, offen=frozenset()):
     """Eine Wertedatei. Ohne Verzeichniseintrag ist sie gesperrt. Gibt Fehler und Schlüssel der Gruppen zurück."""
     fehler, kennungen = [], []
 
@@ -196,7 +202,7 @@ def pruefe_datei(ort, pfad, tests, *, eintrag=None, offen=frozenset()):
             if not w.get('zuschreibung') or not w.get('auswahl') or w.get('lizenz') != eintrag['lizenz']:
                 yield f'{ort}: Zuschreibung, Auswahl oder Lizenz fehlt oder weicht ab'
         for i, g in enumerate(w['gruppen'], 1):
-            fehler.extend(sicher(f'{ort}#{i}', lambda i=i, g=g: pruefe_gruppe(f'{ort}#{i}', g, w.get('art'), tests, gesperrt=not eintrag)))
+            fehler.extend(sicher(f'{ort}#{i}', lambda i=i, g=g: pruefe_gruppe(f'{ort}#{i}', g, w.get('art'), tests, gesperrt=not eintrag, beobachtung=beobachtung)))
             kennungen.append(schluessel(w, g))
             if kennungen[-1] in offen:
                 yield f'{ort}#{i}: steht auch unter werte/'
@@ -212,10 +218,11 @@ def pruefe_datei(ort, pfad, tests, *, eintrag=None, offen=frozenset()):
 def main(wurzel, quellcode):
     fehler = []
     benannt, offen_gruppen, gruppen = set(), set(), 0
-    tests = set()
+    tests, beobachtung = set(), set()
     if quellcode:
         tests |= {t['test'] for t in lies(wurzel.parent / 'teststatus.json')}
-        tests |= set(re.findall(r"\bkey: '([a-z0-9_]+)'", (quellcode / 'observations.ts').read_text(encoding='utf-8')))
+        beobachtung |= set(re.findall(r"\bkey: '([a-z0-9_]+)'", (quellcode / 'observations.ts').read_text(encoding='utf-8')))
+        tests |= beobachtung
     eintraege = lies(wurzel / 'verzeichnis-bewegung.json')['eintraege']
     ids = [e.get('id') for e in eintraege]
     andere = wurzel / 'verzeichnis.json'
@@ -231,13 +238,13 @@ def main(wurzel, quellcode):
                 fehler.append(f"{e['id']}: Test {t} nicht im Katalog")
         for name in e.get('werte') or []:
             benannt.add(name)
-            neu, kennungen = pruefe_datei(name, wurzel / 'werte' / name, tests, eintrag=e)
+            neu, kennungen = pruefe_datei(name, wurzel / 'werte' / name, tests, beobachtung, eintrag=e)
             fehler += neu
             gruppen += len(kennungen)
             offen_gruppen.update(kennungen)
     gesperrt = [*sorted((wurzel / 'wartend').glob('bw-*.json')), *sorted((wurzel / 'ohne-vergleich').glob('bw-*.json'))]
     for pfad in gesperrt:
-        fehler += pruefe_datei(f'{pfad.parent.name}/{pfad.name}', pfad, tests, offen=offen_gruppen)[0]
+        fehler += pruefe_datei(f'{pfad.parent.name}/{pfad.name}', pfad, tests, beobachtung, offen=offen_gruppen)[0]
     for pfad in (wurzel / 'werte').glob('bw-*'):
         if pfad.name not in benannt:
             fehler.append(f'werte/{pfad.name}: kein Verzeichniseintrag')

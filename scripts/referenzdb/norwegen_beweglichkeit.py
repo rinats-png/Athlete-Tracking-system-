@@ -31,6 +31,7 @@ def rechnen(ordner):
                                       'Schuhe und Zahl der Versuche nennt die Quelle nicht.'],
                          kennzahl='Reichweite', einheit='cm', besser='hoch', geschlecht=geschlecht, alter_von=von, alter_bis=bis,
                          merkmale={'population': 'Erwachsene, Zufallsauswahl', 'land': 'Norwegen', 'nullpunkt': 'Fusssohle = 23 cm'})
+            x = {'test': x.pop('test'), 'beobachtungswert': True, **x}
             x['groesse_erlaubt'] = x['hausvorschlag']
             x['hausvorschlag'] = 'keine'
             x['zurueck_grund'] = DATENSATZ['zurueckgehalten']
