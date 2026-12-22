@@ -2643,7 +2643,7 @@
     },
     "pelvic": {
       "title": "Pelvic obliquity, range",
-      "sub": "image angle of the hip line, mean movement over {{n}} strides; an oblique camera enlarges it by up to 19 % – included in the error"
+      "sub": "Image angle of the hip line, mean movement over {{n}} strides. KYDON rule, not scientifically tested: An oblique camera makes the angle too large. We allow for up to 39 % error for this."
     },
     "sections": {
       "title": "Start and end of the video",

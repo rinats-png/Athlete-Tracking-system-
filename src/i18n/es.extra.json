@@ -2643,7 +2643,7 @@
     },
     "pelvic": {
       "title": "Oblicuidad pélvica, rango",
-      "sub": "ángulo en la imagen de la línea de caderas, movimiento medio en {{n}} zancadas; una cámara oblicua lo aumenta hasta un 19 % – incluido en el error"
+      "sub": "Ángulo de imagen de la línea de la cadera, movimiento medio en {{n}} zancadas. Regla de KYDON, no comprobada científicamente: Una cámara en ángulo hace que el ángulo salga demasiado grande. Por ello contamos con un error de hasta el 39 %."
     },
     "sections": {
       "title": "Inicio y final del vídeo",

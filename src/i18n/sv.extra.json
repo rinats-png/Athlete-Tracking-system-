@@ -2643,7 +2643,7 @@
     },
     "pelvic": {
       "title": "Bäckensnedställning, utslag",
-      "sub": "bildvinkel för höftlinjen, genomsnittlig rörelse över {{n}} dubbelsteg; en sned kamera förstorar den upp till 19 % – ingår i felet"
+      "sub": "Höftlinjens bildvinkel, medelrörelse över {{n}} dubbelsteg. KYDON-regel, inte vetenskapligt prövad: En sned kamera gör vinkeln för stor. Därför räknar vi med upp till 39 % fel."
     },
     "sections": {
       "title": "Början och slutet av videon",

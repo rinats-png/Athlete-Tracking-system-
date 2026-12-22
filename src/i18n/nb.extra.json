@@ -2643,7 +2643,7 @@
     },
     "pelvic": {
       "title": "Bekkenskjevhet, utslag",
-      "sub": "bildevinkel av hoftelinjen, gjennomsnittlig bevegelse over {{n}} dobbeltskritt; et skrått kamera forstørrer den opptil 19 % – med i feilen"
+      "sub": "Hoftelinjens bildevinkel, gjennomsnittlig bevegelse over {{n}} dobbeltsteg. KYDON-regel, ikke vitenskapelig prøvd: Et skrått kamera gjør vinkelen for stor. Derfor regner vi med opptil 39 % feil."
     },
     "sections": {
       "title": "Start og slutt i videoen",

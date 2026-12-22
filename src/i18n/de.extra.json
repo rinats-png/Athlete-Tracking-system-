@@ -2643,7 +2643,7 @@
     },
     "pelvic": {
       "title": "Beckenschiefstand, Spanne",
-      "sub": "Bildwinkel der Hüftlinie, mittlere Bewegung über {{n}} Doppelschritte; eine schräge Kamera vergrößert ihn bis 19 % – im Fehler enthalten"
+      "sub": "Bildwinkel der Hüftlinie, mittlere Bewegung über {{n}} Doppelschritte. KYDON-Regel, nicht wissenschaftlich geprüft: Eine schräge Kamera macht den Winkel zu groß. Dafür rechnen wir bis zu 39 % Fehler ein."
     },
     "sections": {
       "title": "Anfang und Ende des Videos",
