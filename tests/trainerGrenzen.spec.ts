@@ -68,3 +68,24 @@ test('Gruppentest: der Wechsel des Testtags löscht keine eingetippten Werte', a
   await page.getByTestId('testday-select').selectOption('b')
   await expect(page.getByLabel('Person 0', { exact: true })).toHaveValue('40')
 })
+
+test('Gruppentest: beim Datumswechsel gehört das Messverfahren zu den Werten des Tages', async ({ page }) => {
+  await seed(page)
+  const day = page.locator('input[type="date"]')
+  const method = page.getByTestId('method-field').locator('select')
+  const person = page.getByLabel('Person 0', { exact: true })
+  await go(page, '/trainer/gruppentest?test=sprint_10m&tag=2026-05-02')
+  await method.selectOption('hand_stopwatch')
+  await person.fill('1.9')
+  await go(page, `/trainer/gruppentest?test=sprint_10m&tag=${DAY}`)
+  await method.selectOption('light_gate')
+  // Zum Tag mit eigenem Entwurf: dessen Verfahren.
+  await day.fill('2026-05-02')
+  await expect(person).toHaveValue('1,9')
+  await expect(method).toHaveValue('hand_stopwatch')
+  // Zu einem leeren Tag: das gewählte Verfahren geht mit und übersteht das Neuladen.
+  await day.fill('2026-05-03')
+  await person.fill('1.8')
+  await go(page, '/trainer/gruppentest?test=sprint_10m&tag=2026-05-03')
+  await expect(method).toHaveValue('hand_stopwatch')
+})
