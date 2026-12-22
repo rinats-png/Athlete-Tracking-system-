@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import { openDemo, openGuest } from './helpers'
+import { messung } from './trainerDemo'
 
 /**
  * Der Trainer-Alltag über die Oberfläche: testen (Gruppe und Kiosk) und
@@ -188,5 +189,99 @@ test.describe('Plan zuweisen: Empfänger', () => {
     await assignPage(page, roster(1), { coachRows: [row], fail: ['/rpc/coach_plan_progress', '/rpc/withdraw_plan_assignment'] })
     await page.getByTestId(`assignment-progress-${row.id}`).click()
     await expect(page.getByTestId('assign-action-failed')).toBeVisible()
+  })
+})
+
+/** 1, 30 und 250: anlegen → testen → auswerten → Gruppenbericht → Testtag. */
+for (const n of [1, 30, 250]) {
+  test.describe(`Durchlauf mit ${n}`, () => {
+    test('anlegen, Gruppentest, Bericht, Testtag', async ({ page }) => {
+      test.setTimeout(120_000)
+      const athletes = Array.from({ length: n }, (_, i) => {
+        const a = person(i)
+        a.results = [messung(GRIFF, { gripKg: 30 + (i % 20) }, 40, `r-${i}`)]
+        return a
+      })
+      await seed(page, athletes)
+      const times: Record<string, number> = {}
+      const size: Record<string, number> = {}
+      const timed = async (label: string, run: () => Promise<unknown>) => {
+        const t0 = Date.now()
+        await run()
+        times[label] = Date.now() - t0
+        size[label] = await page.evaluate(() => Math.round(document.body.scrollHeight / window.innerHeight))
+      }
+
+      await timed('Trainerbereich', async () => {
+        await go(page, '/trainer')
+        await expect(page.getByTestId('coach-add-athlete')).toBeVisible()
+      })
+      await timed('anlegen', async () => {
+        await page.getByTestId('coach-add-athlete').click()
+        await expect(page).toHaveURL(/\/profil/)
+      })
+      await expect.poll(async () => (await stored(page)).athletes.length).toBe(n + 2)
+      await page.getByRole('textbox', { name: 'Vorname', exact: true }).fill('Neu')
+      await expect.poll(async () => JSON.stringify((await stored(page)).athletes.at(-1))).toContain('"Neu"')
+
+      await timed('Gruppentest', async () => {
+        await go(page, `/trainer/gruppentest?test=${GRIFF}&tag=${DAY}`)
+        await expect(field(page, 'Person 0')).toBeVisible()
+      })
+      await timed('tippen', () => field(page, 'Person 0').fill('61'))
+      await timed('speichern', async () => {
+        await page.getByRole('button', { name: /Werte speichern/ }).click()
+        await expect(page.getByText('1 Ergebnis gespeichert.')).toBeVisible()
+      })
+      const first = (await stored(page)).athletes.find((a: { id: string }) => a.id === 'p-0000')
+      expect(first.results.map((r: { score: number }) => r.score).sort()).toEqual([30, 61])
+
+      await timed('Gruppenbericht', async () => {
+        await go(page, '/trainer/gruppenbericht')
+        // Der neu Angelegte ohne Messung zählt im Nenner mit.
+        await expect(page.getByText(new RegExp(`\\b${n}\\b.*\\b${n + 1}\\b`)).first()).toBeVisible()
+      })
+      await go(page, '/trainer/testtag')
+      await page.getByRole('button', { name: 'Testtag anlegen' }).first().click()
+      await page.getByRole('textbox', { name: 'Bezeichnung' }).fill('Frühjahr')
+      // 251 Personen passen nicht in einen Testtag: die neue wird abgewählt.
+      if (n === 250) {
+        await page.getByTestId('roster-search').fill('Neu')
+        await page.getByTestId('unpick-shown').click()
+      }
+      await page.getByTestId('testday-add-station').selectOption(GRIFF)
+      await timed('Testtag anlegen', async () => {
+        await page.getByRole('button', { name: 'Anlegen', exact: true }).click()
+        await expect.poll(async () => (await stored(page)).testDays.length).toBe(1)
+      })
+      await timed('Testtag-Bericht', async () => {
+        const id = (await stored(page)).testDays[0].id
+        await go(page, `/trainer/gruppenbericht?testtag=${id}`)
+        await expect(page.getByTestId('report-station-grip_strength')).toBeVisible()
+      })
+      for (const path of ['heatmap', 'vergleich', 'nachweis', 'wochenbericht', 'kiosk?test=grip_strength', 'team']) {
+        await timed(path, async () => {
+          await go(page, `/trainer/${path}`)
+          await expect(page.locator('main h1, main h2, main [data-testid]').first()).toBeVisible()
+        })
+      }
+      console.log(`ZEITEN ${n} ${JSON.stringify(times)} SEITEN ${JSON.stringify(size)}`)
+    })
+  })
+}
+
+test.describe('Testtag ohne Batterie', () => {
+  test('«Freie Auswahl» lässt Stationen wählen und wieder entfernen', async ({ page }) => {
+    await seed(page, [person(0), person(1)])
+    await go(page, '/trainer/testtag')
+    await page.getByRole('button', { name: 'Testtag anlegen' }).first().click()
+    const create = page.getByRole('button', { name: 'Anlegen', exact: true })
+    await expect(create).toBeDisabled()
+    const add = page.getByTestId('testday-add-station')
+    await add.selectOption('sprint_10m')
+    await add.selectOption(GRIFF)
+    await page.getByTestId('testday-remove-sprint_10m').click()
+    await create.click()
+    await expect.poll(async () => (await stored(page)).testDays.map((d: { testSlugs: string[] }) => d.testSlugs)).toEqual([[GRIFF]])
   })
 })
