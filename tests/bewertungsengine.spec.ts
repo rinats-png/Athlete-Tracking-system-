@@ -58,7 +58,9 @@ function passt(e: ReferenceEntry, s: SubjectContext, values: Record<string, numb
   if (!r) return true
   const haupt = s.mainSport
   const eigen = !e.disciplineIds || e.disciplineIds.includes(haupt?.disciplineId ?? '')
-  if (r.protocolVersions && (s.protocolDeviated || !r.protocolVersions.includes(s.protocolVersion ?? ''))) return false
+  if (r.protocolVersions && !r.protocolVersions.includes(s.protocolVersion ?? '')) return false
+  // Abbruch oder Abweichung: gilt für jede Norm, die Verfahren oder Fassung verlangt.
+  if ((r.protocolVersions || r.methods) && s.protocolDeviated) return false
   if (Object.entries(r.values ?? {}).some(([k, soll]) => values[k] !== soll)) return false
   if (r.methods && !(r.methods as string[]).includes(s.method ?? '')) return false
   if (r.performanceLevels && !(eigen && haupt?.performanceLevel && r.performanceLevels.includes(haupt.performanceLevel))) return false
@@ -317,7 +319,8 @@ test('jeder Eintrag: Gruppenmitglied bekommt ihn, ohne Merkmal gibt es den Grund
         pruefeAuswahl(pruefe, slug, values, person, r)
         if (r.all.length) continue
         const gesperrt = withheldFor(slug, e.metricKey, person.sex, person.ageYears, person.disciplineIds[0] ?? null)
-        const erlaubt = [gesperrt ? LUECKE[gesperrt.reason] : grund]
+        // Fehlt nur eine Angabe zur Person, wird sie genannt; eine gesperrte Norm hilft da nicht weiter.
+        const erlaubt = [gesperrt && grund === 'no_reference' ? LUECKE[gesperrt.reason] : grund]
         pruefe(erlaubt.includes(r.gap!), () => `${id}: ohne ${was} Grund ${r.gap} statt ${erlaubt}`)
       }
     }
@@ -539,6 +542,7 @@ test('verlangte Merkmale: ohne Angabe oder abweichend gibt es den Grund statt de
     [person({}, { method: 'light_gate' }), null],
     [person(), 'no_method'],
     [person({}, { method: 'hand_stopwatch' }), 'other_method'],
+    [person({}, { method: 'light_gate', protocolDeviated: true }), 'protocol_deviation'],
   ])
   pruefeMerkmal({ protocolVersions: ['2'] }, [
     [person({}, { protocolVersion: '2' }), null],

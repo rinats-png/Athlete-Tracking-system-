@@ -5,7 +5,7 @@ import { lookupCandidate } from '../src/domain/benchmark'
 import { rateResult } from '../src/domain/rating'
 import {
   ageAt, percentileShort, ratingFromBand, referenceStampOf, ruleIdOf, selectForResult, selectReferences, subjectOf,
-  type RatingContext,
+  type RatingContext, type SubjectContext,
 } from '../src/domain/referenceSelection'
 import { radarProfile } from '../src/lib/scoring'
 import { VO2_POPULATION, withReference } from './referenceFixture'
@@ -106,7 +106,7 @@ test('8: Alter zum Messdatum, nicht zum heutigen Tag', () => {
   const r = result(SJFT, { sjft_index: 12 }, { performedAt: '2023-06-01T09:00:00.000Z', ageYears: 22 })
   const context = ctx(['judo'], { birthDate: '2004-01-15' })
   expect(subjectOf(r, context).ageYears).toBe(19)
-  expect(rateResult(r, context).comparison?.entry.ageMax).toBe(20)
+  expect(rateResult(r, context).comparison?.entry.ageMax).toBe(21)
   expect(r.ageYears).toBe(22)
 })
 
@@ -117,9 +117,28 @@ test('Alter: Geburtstag, Schaltjahr, Zukunft, unvollständig, Bereichsende', () 
   expect(ageAt('2008-02-29', '2026-03-01T12:00:00Z')).toBe(18)
   expect(ageAt('2030-01-01', '2026-05-01T12:00:00Z')).toBeNull()
   for (const bad of [null, '', '2008', '2008-13-01', '2007-02-29']) expect(ageAt(bad, '2026-05-01T12:00:00Z')).toBeNull()
-  const sjft = (age: number) => selectReferences(SJFT, { sjft_index: 12 }, { sex: 'male', ageYears: age, disciplineIds: ['judo'] }).primary?.comparison.entry
-  expect(sjft(20)?.ageMax).toBe(20)
-  expect(sjft(21)?.ageMin).toBe(21)
+})
+
+test('SJFT: Junioren bis einschliesslich 21, Senioren ab 22, wie die Quelle', () => {
+  const sjft = (ageYears: number | null, values: Record<string, number>, over: Partial<SubjectContext> = {}) =>
+    selectReferences(SJFT, values, { sex: 'male', ageYears, disciplineIds: ['judo'], ...over })
+  for (const [kennzahl, wert] of [['sjft_index', 11.5], ['totalThrows', 28]] as const) {
+    const wen = (age: number | null, over: Partial<SubjectContext> = {}) => sjft(age, { [kennzahl]: wert }, over).all.map((c) => c.ruleId)
+    const [junior, senior] = [[`sjft-meta-${kennzahl}-male-junior`], [`sjft-meta-${kennzahl}-male-senior`]]
+    expect([20, 21, 22].map((age) => wen(age)), kennzahl).toEqual([junior, junior, senior])
+    // Untere Grenze 18: Annahme der App, die Quelle nennt keine.
+    expect([17, 18].map((age) => wen(age)), kennzahl).toEqual([[], junior])
+    // Nur in der Gruppe der Quelle: männliche Judoka.
+    expect([wen(21, { sex: 'female' }), wen(21, { disciplineIds: ['wrestling'] }), wen(null)], kennzahl).toEqual([[], [], []])
+  }
+  // Die Zuordnung ändert das Ergebnis: 28 Würfe sind bei den Junioren noch «good», bei den Senioren auch; 29 trennt sie.
+  const stufe = (age: number, totalThrows: number) => sjft(age, { totalThrows }).primary?.comparison.band
+  expect([20, 21, 22].map((age) => stufe(age, 29))).toEqual([stufe(18, 29), stufe(18, 29), stufe(40, 29)])
+  expect(stufe(21, 29)).not.toEqual(stufe(22, 29))
+  // Es zählt das vollendete Lebensjahr am Messtag: am 22. Geburtstag wechselt die Gruppe.
+  expect([ageAt('2004-05-02', '2026-05-01T12:00:00Z'), ageAt('2004-05-01', '2026-05-01T12:00:00Z')]).toEqual([21, 22])
+  // Der Name der Gruppe nennt keine Wettkampfklasse.
+  for (const e of REFERENCES.filter((r) => r.testSlug === SJFT)) expect(`${e.cohortLabel.de} ${e.cohortLabel.en}`).not.toMatch(/U ?21/)
 })
 
 test('Auswahl ist von der Dateireihenfolge unabhängig', () => {

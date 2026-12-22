@@ -41,6 +41,27 @@ export const BINDUNG: Record<string, Bindung> = {
   kdk_kniebeuge: 'stufe',
   kdk_bankdruecken: 'stufe',
   kdk_kreuzheben: 'stufe',
+  // HUNT3 (Loe et al. 2013), Laufband: nur Mittelwert und Streuung freigegeben.
+  vo2_laufband: 'mittelwert',
+  // AMCOHF (Houtkamp et al. 2026), Fahrrad: Modellwerte bei mittlerer Grösse und Masse.
+  vo2_fahrrad: 'orientierung',
+  // Schmitz et al. 2018, Yo-Yo IR1: nur Mittelwertvergleich freigegeben.
+  yyir1_fussball_top: 'mittelwert',
+  yyir1_fussball_elite: 'mittelwert',
+  yyir1_fussball_national: 'mittelwert',
+  yyir1_fussball_regional: 'mittelwert',
+  yyir1_fussball_frauen: 'mittelwert',
+  yyir1_basketball_maenner: 'mittelwert',
+  yyir1_basketball_frauen: 'mittelwert',
+  yyir1_handball_maenner: 'mittelwert',
+  // Koivunen et al. 2026, Kontaktmatte: Mittelwert und Streuung, keine Perzentile.
+  cmj_matte: 'mittelwert',
+  // Lesinski et al. 2020, optisch, 12–15 Jahre: gemischte Sportarten, Reife nicht erfasst.
+  cmj_optisch: 'orientierung',
+  // Niessner et al. 2020 (MoMo): zwei statt drei Versuche, Messpunkt und Armschwung nicht genannt.
+  sprung_momo: 'orientierung',
+  // Krichen et al. 2026, Handball-Nachwuchs: passendes Protokoll, kleine Gruppen aus einem Land.
+  sprung_handball: 'orientierung',
 }
 
 /**
@@ -77,8 +98,8 @@ function bezeichnung(e: ReferenzEintrag): ReferenceEntry['cohortLabel'] | null {
       const junior = e.alter.max != null
       const index = e.metricKey === 'sjft_index'
       return {
-        de: `Judo, männliche ${junior ? 'Junioren (U21)' : 'Senioren'} — Metaanalyse, ${index ? 'Index' : 'Würfe'}`,
-        en: `Judo, male ${junior ? 'juniors (U21)' : 'seniors'} — meta-analysis, ${index ? 'index' : 'throws'}`,
+        de: `Judo, männliche ${junior ? 'Junioren (bis 21 Jahre)' : 'Senioren (über 21 Jahre)'} — Metaanalyse, ${index ? 'Index' : 'Würfe'}`,
+        en: `Judo, male ${junior ? 'juniors (up to 21 years)' : 'seniors (over 21 years)'} — meta-analysis, ${index ? 'index' : 'throws'}`,
       }
     }
     default:
@@ -115,6 +136,17 @@ const HINWEIS_GEMISCHT: NonNullable<ReferenceEntry['protocolNote']> = {
 }
 const nurSitzend = (e: ReferenzEintrag) => (e.alter.min ?? 0) < 16
 
+/**
+ * SJFT-Metaanalyse, Altersgruppen im Wortlaut der Quelle: «junior (≤21 years
+ * old)» und «senior (>21 years old)» (10.3390/sports7080194). So entschieden
+ * vom Betreiber; die Basis führt noch 18–20 und ab 21 aus der Zweitlesung.
+ *
+ * Das sind Gruppen einer Studie, keine Wettkampfklassen: «U21» darf hier weder
+ * als Name noch als Grenze stehen. Die untere Grenze 18 steht NICHT in der
+ * Quelle, sie ist eine Annahme der App.
+ */
+const SJFT_JUNIOREN_BIS = 21
+
 /** Altersgrenzen, mit denen die Auswahl rechnet. `null` = nicht anbinden. */
 function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?: number } | null {
   const { art, min, max } = e.alter
@@ -124,6 +156,9 @@ function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?
     let ageMax = min + STUETZSTELLE_SPANNE
     if (e.gruppe.id === 'gb_bevoelkerung') ageMax = Math.min(ageMax, DODDS_BIS_ALTER)
     return ageMin > ageMax ? null : { ageMin, ageMax, ageAnchor: min }
+  }
+  if (e.gruppe.id === 'judo_meta_maenner') {
+    return max == null ? { ageMin: SJFT_JUNIOREN_BIS + 1, ageMax: 120 } : { ageMin: min, ageMax: SJFT_JUNIOREN_BIS }
   }
   return { ageMin: min, ageMax: max ?? 120 }
 }

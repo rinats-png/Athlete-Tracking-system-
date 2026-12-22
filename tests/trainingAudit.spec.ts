@@ -3,8 +3,10 @@ import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredTrainingBlock, StoredWorkout } from '../src/lib/store/localStore'
 import { materializePlan } from '../src/domain/library'
+import { applyAdjustment, applySubstitution, canRevert, proposeAdjustment, revertLast } from '../src/domain/adaptation'
+import { diaryKindOfSession, ERGOMETER_IDS } from '../src/domain/activeWorkout'
 import { customSession, type FreePick } from '../src/domain/freeSession'
-import { exportPlan, importPlan } from '../src/domain/planFile'
+import { exportPlan, importPlan, planFileLosses } from '../src/domain/planFile'
 import { saveAsTemplate } from '../src/domain/planLibrary'
 import { addDays, addExercise, addOwnSession, createOwnBlock, mondayOf, moveOccurrence, occurrences, overrideSession, setRotation, weekChecks } from '../src/domain/trainingBlock'
 import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
@@ -194,48 +196,69 @@ test.describe('T5: Rotation verwirft keinen Abschluss', () => {
   })
 })
 
-test.describe('T6: Export, Vorlage und Zuweisung lehnen ab, statt zu verfälschen', () => {
-  for (const p of index.plans) {
-    test(`${p.plan_id}: keine Datei mit leeren oder verfälschten Einheiten`, () => {
-      const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b', startDay: '2026-10-26', now: NOW, disciplineId: null })
-      expect(() => exportPlan(block)).toThrow()
-      expect(saveAsTemplate([], block, 'V', () => 'id', NOW)).toEqual({ ok: false, error: 'not_representable' })
-    })
-  }
+// Alle 16 Bibliothekspläne hin und zurück: tests/planFileV2.spec.ts.
+test.describe('T6: Export, Vorlage und Zuweisung verfälschen nichts', () => {
+  test('was die Grenzen der Datei sprengt, wird abgelehnt statt gekürzt', () => {
+    const b = createOwnBlock({ id: 'o', name: 'Zu groß', family: null, disciplineId: null, phase: 'BUILD', weeks: 26, startDay: '2026-10-26', now: NOW })
+    const one = customSession('a', 'A', [pick(ROWER, 3, '20 s hart / 40 s locker')])
+    b.sessions = Array.from({ length: 121 }, (_, i) => ({ ...one, id: `s${i}`, day: (i % 7) + 1, weekFrom: Math.floor(i / 7) + 1, weekTo: Math.floor(i / 7) + 1 }))
+    expect(planFileLosses(b)).toEqual(['limits'])
+    expect(() => exportPlan(b)).toThrow('plan_not_representable')
+    expect(saveAsTemplate([], b, 'V', () => 'id', NOW)).toEqual({ ok: false, error: 'not_representable' })
+  })
 
-  test('die Gründe werden benannt; Eigenes ohne Verlust geht weiter durch', async () => {
-    const { planFileLosses } = await import('../src/domain/planFile')
-    const lib = materializePlan(index.plans[0], weeksOf(index.plans[0].plan_id), index, exercises, { id: 'b', startDay: '2026-10-26', now: NOW, disciplineId: null })
-    expect(planFileLosses(lib)).toContain('restRpe')
+  test('Zeitvorgabe einer freien Einheit und Eigenes gehen verlustfrei', () => {
     const free = todayBlock({ id: 's-a', title: 'A', picks: [pick(ROWER, 3, '20 s hart / 40 s locker')] })
-    expect(planFileLosses(free)).toContain('dose')
+    const round = importPlan(exportPlan(free), { newId: () => 'n', now: NOW, startDay: '2026-10-26', disciplineId: null, family: null, trainingAgeYears: null, mode: 'preview' })
+    if (!round.ok) throw new Error(round.error)
+    expect(round.block.sessions[0].blocks).toEqual(free.sessions[0].blocks)
 
-    let own = createOwnBlock({ id: 'o', name: 'Eigen', family: null, disciplineId: null, phase: 'BUILD', weeks: 4, startDay: '2026-10-26', now: NOW })
+    const own = createOwnBlock({ id: 'o', name: 'Eigen', family: null, disciplineId: null, phase: 'BUILD', weeks: 4, startDay: '2026-10-26', now: NOW })
     const s = addOwnSession(own, { id: 'a', day: 1, intent: 'MAX_STRENGTH', title: 'Beine', note: '', minutes: 60, weekFrom: 1, weekTo: null, highIntensity: true }, NOW)
     if (!s.ok) throw new Error(s.error)
     const e = addExercise(s.block, 'a', { exerciseKey: 'back_squat', name: 'Kniebeuge', sets: 3, reps: 5, load: '80 kg' }, NOW)
     if (!e.ok) throw new Error(e.error)
-    own = e.block
-    expect(planFileLosses(own)).toEqual([])
-    const back = importPlan(exportPlan(own), { newId: () => 'n', now: NOW, startDay: '2026-10-26', disciplineId: null, family: null, trainingAgeYears: null, mode: 'preview' })
+    expect(planFileLosses(e.block)).toEqual([])
+    const back = importPlan(exportPlan(e.block), { newId: () => 'n', now: NOW, startDay: '2026-10-26', disciplineId: null, family: null, trainingAgeYears: null, mode: 'preview' })
     if (!back.ok) throw new Error(back.error)
     expect(back.block.sessions[0]).toMatchObject({ highIntensity: true, blocks: [{ type: 'exercise', exerciseKey: 'back_squat', name: 'Kniebeuge', sets: 3, reps: 5, load: '80 kg' }] })
   })
 
-  test('Bildschirm: Export eines Bibliotheksplans lädt nichts herunter und sagt, warum', async ({ page }) => {
+  test('Bildschirm: Bibliotheksplan exportieren, aus der Datei und aus der Vorlage wieder laden', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
-    const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
+    const p = index.plans.find((x) => x.plan_id === 'PLN_HYROX_BASE_8W')!
     const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b-lib', startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: null })
+    const vorgaben = (b: StoredTrainingBlock) => b.sessions.map((x) => ({ day: x.day, week: x.weekFrom, kind: x.kind, title: x.title, minutes: x.plannedDurationMin, blocks: x.blocks }))
+    const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks as StoredTrainingBlock[])
+    const clear = () =>
+      page.evaluate(() => {
+        const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+        d.athletes[0].trainingBlocks = []
+        localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+      })
     await seed(page, { blocks: [block] })
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
-    let downloaded = false
-    page.on('download', () => (downloaded = true))
-    await page.getByTestId('plan-export').click()
-    await expect(page.getByTestId('plan-export-loss')).toContainText('Pausen')
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('plan-export').click()])
+    const file = readFileSync(await download.path(), 'utf8')
+    expect(JSON.parse(file).version).toBe(2)
     await page.getByTestId('save-template-open').click()
     await page.getByTestId('save-template-confirm').click()
-    await expect(page.getByTestId('save-template-message')).toContainText('Pausen')
-    expect(downloaded).toBe(false)
+    await expect(page.getByTestId('save-template-message')).toContainText('1')
+
+    await clear()
+    await page.goto('/plan/eigen', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('plan-import-input').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(file) })
+    await expect(page.getByTestId('plan-import-report')).toContainText(`${block.sessions.length} aus der Bibliothek`)
+    let [back] = await stored()
+    expect(back).toMatchObject({ libraryPlanId: p.plan_id, libraryVersion: p.version })
+    expect(vorgaben(back)).toEqual(vorgaben(block))
+
+    await clear()
+    await page.goto('/plan/vorlagen', { waitUntil: 'domcontentloaded' })
+    await page.locator('[data-testid^="my-template-use-"]').click()
+    await expect(page).toHaveURL(/\/plan\/block/)
+    ;[back] = await stored()
+    expect(vorgaben(back)).toEqual(vorgaben(block))
   })
 })
 
@@ -310,5 +333,73 @@ test.describe('T11: Import beachtet die Phase der Regel', () => {
     expect(taper.report).toMatchObject({ fromRules: 0, unknownRules: 1 })
     const build = importPlan(file('BUILD'), ctx)
     expect(build.ok && build.block.sessions[0].kind).toBe('rule')
+  })
+})
+
+test.describe('T12: ein zweites «Rückgängig» wendet nichts wieder an', () => {
+  test('Rücknahmen gehen rückwärts durch den Verlauf und enden beim Ausgangsplan', () => {
+    const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
+    const start = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b', startDay: '2026-10-26', now: NOW, disciplineId: null })
+    let b = applyAdjustment(start, proposeAdjustment(start, -10, index.methodRules, '2026-10-26'), { id: 'a1', now: NOW, source: 'manual' })
+    const once = b.sessions
+    expect(once).not.toEqual(start.sessions)
+    // Zweiter Schritt an einer anderen Stellgröße (Sätze).
+    b = applyAdjustment(b, proposeAdjustment(b, -20, index.methodRules, '2026-10-26'), { id: 'a2', now: NOW, source: 'manual' })
+    expect(b.sessions).not.toEqual(once)
+    b = revertLast(b, { now: NOW })
+    expect(b.sessions).toEqual(once)
+    b = revertLast(b, { now: NOW })
+    expect(b.sessions).toEqual(start.sessions)
+    expect(canRevert(b)).toBe(false)
+    expect(revertLast(b, { now: NOW })).toBe(b)
+  })
+
+  test('die Rücknahme eines Übungsersatzes steht mit 0 % im Verlauf', () => {
+    const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
+    const start = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b', startDay: '2026-10-26', now: NOW, disciplineId: null })
+    const first = start.sessions[0].blocks[0]
+    if (first.type !== 'library_exercise') throw new Error('keine Übung')
+    const swapped = applySubstitution(start, { from: first.exerciseId, fromName: first.name, to: BENCH, toName: 'Bankdrücken' }, { id: 's1', now: NOW, today: '2026-10-26' })
+    const back = revertLast(swapped, { now: NOW })
+    expect(back.sessions[0].blocks[0]).toMatchObject({ exerciseId: first.exerciseId })
+    expect(back.adjustments.at(-1)!.intentPct).toBe(0)
+  })
+
+  test('Bildschirm: nach der letzten Rücknahme ist der Knopf weg', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
+    const start = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b', startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: null })
+    const changed = applyAdjustment(start, proposeAdjustment(start, -10, index.methodRules, mondayOf(today())), { id: 'a1', now: new Date().toISOString(), source: 'manual' })
+    await seed(page, { blocks: [changed] })
+    await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('adjust-revert').click()
+    await expect(page.getByTestId('adjust-history')).toBeVisible()
+    await expect(page.getByTestId('adjust-revert')).toHaveCount(0)
+  })
+})
+
+test.describe('T13: freie Ausdauereinheit', () => {
+  test('nur Ergometer ist Ausdauer, jede Mischung bleibt Kraft', () => {
+    expect(diaryKindOfSession(customSession('a', 'Rudern', [pick(ROWER, 3, '5 min')]))).toBe('endurance')
+    expect(diaryKindOfSession(customSession('a', 'Gemischt', [pick(ROWER), pick(SQUAT)]))).toBe('strength')
+    expect(diaryKindOfSession(customSession('a', 'Kraft', [pick(SQUAT)]))).toBe('strength')
+    // Die Liste der Ergometer ist die der Übungsdatenbank.
+    expect([...ERGOMETER_IDS].sort()).toEqual(exercises.filter((e) => e.parameters.includes('pace_optional')).map((e) => e.id).sort())
+  })
+
+  test('Bildschirm: eine Ruder-Einheit steht als Ausdauer im Tagebuch', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    await seed(page, {})
+    await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('free-search').fill('Ruderergometer')
+    await page.getByTestId(`free-add-${ROWER}`).click()
+    await page.getByTestId('free-build-start').click()
+    await page.getByTestId('setlog-stage-close').click()
+    await page.getByTestId('free-minutes').fill('30')
+    await page.getByTestId('free-rpe-5').click()
+    await page.getByTestId('free-save').click()
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    const diary = (await athlete(page)).diary as { sessions: { kind: string }[] }[]
+    expect(diary.flatMap((e) => e.sessions).at(-1)!.kind).toBe('endurance')
   })
 })
