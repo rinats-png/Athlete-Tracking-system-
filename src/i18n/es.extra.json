@@ -2528,7 +2528,7 @@
       "bandText": "{{runs}} carreras sintéticas a {{fps}} fotogramas/s y {{noise}} px de ruido; {{found}} de {{expected}} apoyos encontrados.",
       "bandConditions": "Reproducido como en este vídeo: {{missing}} % de imágenes que faltan, {{uncertain}} % de piernas detectadas con inseguridad.",
       "bandFrontal": "{{runs}} carreras sintéticas de frente/de espaldas a {{fps}} imágenes/s con {{noise}} px de ruido; {{found}} analizadas.",
-      "noBand": "Regla de KYDON, sin revisión científica: Si los puntos de la imagen son demasiado inestables, no mostramos ningún valor. De lo contrario, la banda de error sería demasiado estrecha."
+      "noBand": "Regla de KYDON, sin revisión científica: Si los puntos de la imagen son demasiado inestables o inciertos, o faltan demasiados fotogramas, no mostramos ningún valor. De lo contrario, la banda de error sería demasiado estrecha."
     },
     "demo": {
       "button": "Ejemplo con un corredor sintético",

@@ -99,8 +99,8 @@ Annahmen dieses Pakets (ungeprüft, Stufe 3, keine Referenzwerte): Schulterbreit
 0,73–1,06 der künstlichen Körper, echte Aufnahmen können darüber liegen); Vor-/Rückweg der Hüfte bis 0,3
 Rumpflängen; Oberschenkel mindestens 50 % seiner Länge im Bild für den Projektionswinkel; Mindestweg der Frontzählung
 25 % Rumpflänge. Mit einer Frontkalibrierung ersetzt die eigene Schulterbreite die Annahme.
-Der Seitenvergleich am Ellbogen (`elbow_flex_turn_lr`, `elbow_flex_diff`) ist bei Klimmzug und Latzug nur im
-Prüfmodus sichtbar: Liegen die Arme nicht in der Bildebene, deckt u die Drehung nicht ab, auch nicht mit
+Der Seitenvergleich am Ellbogen (`elbow_flex_turn_lr`, `elbow_flex_diff`) ist bei Klimmzug, Latzug und
+Schulterdrücken nur im Prüfmodus sichtbar: Liegen die Arme nicht in der Bildebene, deckt u die Drehung nicht ab, auch nicht mit
 Frontkalibrierung (ohne gemessene Abweichungszahl).
 
 ## 4 Übungen → Merkmale (15 vorrangige Übungen)

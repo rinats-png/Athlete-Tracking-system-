@@ -79,12 +79,13 @@ const KEY = (featureId: string, ruleId: string) => `${ruleId}:${featureId}`
 
 /**
  * Nur im Prüfmodus, ohne gemessene Abweichungszahl: Seitenvergleich am
- * Ellbogen bei Klimmzug und Latzug. Liegen die Arme nicht in der Bildebene,
+ * Ellbogen bei Klimmzug, Latzug und Schulterdrücken. Liegen die Arme nicht in der
+ * Bildebene (beim Drücken: nicht ganz gestreckt, Ellbogen vor dem Körper),
  * zeigt eine schräge Kamera an symmetrischer Bewegung einen Seitenunterschied
  * außerhalb u, auch mit Frontkalibrierung (eigene Rechnung mit künstlichen
  * Körpern, `tests/biomech.spec.ts`).
  */
-const LOCKED = new Set(['pull_up', 'lat_pulldown'].flatMap((r) => ['elbow_flex_turn_lr', 'elbow_flex_diff'].map((f) => KEY(f, r))))
+const LOCKED = new Set(['pull_up', 'lat_pulldown', 'shoulder_press'].flatMap((r) => ['elbow_flex_turn_lr', 'elbow_flex_diff'].map((f) => KEY(f, r))))
 const BY_KEY = new Map(FEATURE_RELEASES.map((r) => [KEY(r.featureId, r.ruleId), r]))
 
 /** Gemessene Freigabe eines Merkmals in einer Übung (Regel); ohne Eintrag `null`. */
