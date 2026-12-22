@@ -441,7 +441,7 @@ export function ReportScreen() {
                     <td>
                       {trend.label === 'insufficient'
                         ? t('analysis.trendLabel.insufficient', { count: trend.points })
-                        : `${t(`analysis.trendLabel.${trend.label}`)} · R² ${(trend.rSquared ?? 0).toFixed(2)}`}
+                        : `${t(`analysis.trendLabel.${trend.label}`)} · R² ${formatNumber(trend.rSquared ?? 0, locale, 2)}`}
                     </td>
                   </tr>
                 )

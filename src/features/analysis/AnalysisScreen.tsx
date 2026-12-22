@@ -145,7 +145,7 @@ export function AnalysisDeepDive() {
           <p className="mt-1 text-[14px]">
             {pick(getTest(regression.result.testSlug)?.name, locale) ?? regression.result.testSlug}{' '}
             <span className="readout tabular-nums">
-              {regression.changePercent.toFixed(1)} %
+              {formatSigned(regression.changePercent, locale, 1)} %
             </span>{' '}
             <span className="text-ink-secondary">
               ({formatDate(regression.previous.performedAt, locale)} →{' '}
@@ -391,6 +391,7 @@ function TrendBadge({
   trend: { label: TrendLabel; points: number; spanDays: number; rSquared: number | null }
 }) {
   const { t } = useTranslation()
+  const locale = useLocale()
 
   if (trend.label === 'insufficient') {
     return (
@@ -407,7 +408,7 @@ function TrendBadge({
         {t('analysis.trendBasis', {
           points: trend.points,
           days: trend.spanDays,
-          r2: (trend.rSquared ?? 0).toFixed(2),
+          r2: formatNumber(trend.rSquared ?? 0, locale, 2),
         })}
       </span>
     </span>

@@ -9,6 +9,8 @@ import {
   Trophy,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { formatAmount, formatSigned } from '@/lib/format'
+import { useLocale } from '@/features/shared/useLocale'
 import type { Flag, FlagKind } from '@/domain/flags'
 
 /**
@@ -42,7 +44,17 @@ const TONE: Partial<Record<FlagKind, string>> = {
 
 export function FlagList({ flags, className }: { flags: Flag[]; className?: string }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   if (flags.length === 0) return null
+
+  // Zahlen in der Schreibweise der Sprache: Prozente mit Vorzeichen («−9,8»).
+  const shown = (flag: Flag) =>
+    Object.fromEntries(
+      Object.entries(flag.values).map(([k, v]) => [
+        k,
+        typeof v !== 'number' ? v : k === 'changePercent' && flag.kind !== 'efficiency_gain' ? formatSigned(v, locale, 1) : formatAmount(v, locale),
+      ]),
+    )
 
   return (
     <ul className={cn('flex flex-wrap gap-x-3 gap-y-1', className)}>
@@ -58,7 +70,7 @@ export function FlagList({ flags, className }: { flags: Flag[]; className?: stri
             className={cn('flex items-center gap-1 text-[12px]', TONE[flag.kind] ?? 'text-ink-secondary')}
           >
             <Icon size={12} strokeWidth={2.2} aria-hidden />
-            {t(key, flag.values)}
+            {t(key, shown(flag))}
           </li>
         )
       })}

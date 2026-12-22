@@ -177,7 +177,6 @@ test.describe('A04 Oberfläche', () => {
   })
 
   test('Analyse: Prozentzahlen in deutscher Schreibweise', async ({ page }) => {
-    test.fail(true, 'Mangel A04-3: Hinweise in der Analyse zeigen «-9.8 %» mit Punkt und Bindestrich-Minus')
     await seed(page, SPRINT_LANGSAMER)
     await open(page, '/analyse')
     await expect(page.getByRole('main')).toContainText('Verschlechterung')
