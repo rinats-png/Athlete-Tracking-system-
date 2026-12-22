@@ -26,6 +26,16 @@ export const VARIANT_CODES = {
   punchType: { 1: 'jab', 2: 'cross', 3: 'hook', 4: 'uppercut' },
   bodySide: { 1: 'left', 2: 'right' },
   pullGrip: { 1: 'overhand', 2: 'neutral', 3: 'underhand' },
+  /** Bahnlänge in Metern; andere Bahnen bleiben ohne Angabe. Die Lagentests führen dieselbe Angabe als Zahl. */
+  poolLengthM: { 25: '25_m', 50: '50_m' },
+  /** Offiziell gemessene Wettkampfzeit oder Zeit aus Test und Training */
+  raceTime: { 1: 'official_competition', 2: 'test_or_training' },
+  /** Bremslast in Promille des Körpergewichts (75 = 7,5 %) */
+  brakeLoad: { 75: '7_5_percent', 90: '9_percent', 100: '10_percent' },
+  /** Wann die Haltezeit endet: beim ersten Absinken oder nach einer erlaubten Korrektur */
+  stopRule: { 1: 'first_drop', 2: 'one_correction' },
+  /** 40-Sekunden-Form (UKK) oder ohne Zeitgrenze, gestreckt oder auf den Knien */
+  pushUpForm: { 1: '40_s_straight', 2: '40_s_knees', 3: 'untimed_straight', 4: 'untimed_knees' },
 } as const satisfies Record<string, Record<number, string>>
 
 export type VariantKey = keyof typeof VARIANT_CODES

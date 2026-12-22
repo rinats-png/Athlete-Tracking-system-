@@ -13,6 +13,7 @@ export const KENNZAHLEN: Record<
 > = {
   grip_strength: {
     gripKg: { einheit: 'kg', richtung: 'higher_is_better', min: 1, max: 120 },
+    grip_mean_kg: { einheit: 'kg', richtung: 'higher_is_better', min: 1, max: 120 },
   },
   special_judo_fitness_test: {
     sjft_index: { einheit: 'bpm/Wurf', richtung: 'lower_is_better', min: 5, max: 40 },
@@ -31,6 +32,51 @@ export const KENNZAHLEN: Record<
   countermovement_jump: {
     jumpHeightCm: { einheit: 'cm', richtung: 'higher_is_better', min: 5, max: 120 },
   },
+  squat_jump: {
+    jumpHeightCm: { einheit: 'cm', richtung: 'higher_is_better', min: 5, max: 120 },
+  },
+  vertical_jump_reach: {
+    jumpHeightCm: { einheit: 'cm', richtung: 'higher_is_better', min: 5, max: 120 },
+  },
+  seated_med_ball_throw: {
+    distanceM: { einheit: 'm', richtung: 'higher_is_better', min: 1, max: 15 },
+  },
+  pull_up_max_reps: {
+    reps: { einheit: 'Wdh.', richtung: 'higher_is_better', min: 0, max: 80 },
+  },
+  modified_push_up_test: {
+    reps: { einheit: 'Wdh.', richtung: 'higher_is_better', min: 0, max: 150 },
+  },
+  plank_hold: {
+    durationSeconds: { einheit: 's', richtung: 'higher_is_better', min: 5, max: 900 },
+  },
+  beep_test_20m: {
+    // Geglättete Perzentile jüngerer Kinder liegen unter Stufe 1.
+    level: { einheit: 'Stufe', richtung: 'higher_is_better', min: 0.5, max: 21 },
+  },
+  wingate_30s: {
+    avgPowerW: { einheit: 'W', richtung: 'higher_is_better', min: 100, max: 1500 },
+  },
+  row_2000m: {
+    durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 330, max: 900 },
+    avg_power_w: { einheit: 'W', richtung: 'higher_is_better', min: 50, max: 700 },
+  },
+  ...Object.fromEntries(
+    ([
+      ['run_1000m', 130, 900],
+      ['fran', 90, 1800],
+      ['grace', 60, 1800],
+      ['swim_50m', 15, 120],
+      ['swim_100m', 40, 300],
+      ['swim_400m', 200, 1200],
+      ['swim_100m_backstroke', 40, 300],
+      ['swim_100m_breaststroke', 40, 300],
+      ['swim_100m_butterfly', 40, 300],
+    ] as const).map(([slug, min, max]) => [
+      slug,
+      { durationSeconds: { einheit: 's' as const, richtung: 'lower_is_better' as const, min, max } },
+    ]),
+  ),
   standing_broad_jump: {
     distanceM: { einheit: 'm', richtung: 'higher_is_better', min: 0.5, max: 4 },
   },

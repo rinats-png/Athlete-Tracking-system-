@@ -26,6 +26,14 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
 
 type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt'
 
+/**
+ * Sportarten einer Quelle, die in der App mehrere Disziplinen sind. Die Quelle
+ * misst Beckenschwimmende; Freiwasser und Triathlon sind eigene Gruppen.
+ */
+const SPORTDISZIPLINEN: Record<string, string[]> = {
+  swimming: ['freestyle', 'backstroke', 'breaststroke', 'butterfly'],
+}
+
 export const BINDUNG: Record<string, Bindung> = {
   // Dodds et al. 2014: Kinder und Jugendliche (Stützstellen, ±2,5 Jahre). Haltung: siehe `haltungDodds`.
   gb_bevoelkerung: 'stufe',
@@ -62,6 +70,37 @@ export const BINDUNG: Record<string, Bindung> = {
   sprung_momo: 'orientierung',
   // Krichen et al. 2026, Handball-Nachwuchs: passendes Protokoll, kleine Gruppen aus einem Land.
   sprung_handball: 'orientierung',
+  // Aandstad 2021: Balken statt Stange, Musterung mit Übergewicht Fitterer; nur Obergriff.
+  klimmzug_norwegen: 'orientierung',
+  // Kjær et al. 2016: nur Quartile veröffentlicht; Versuche, Wertung und Armschwung (Sprung) offen.
+  reichhoehe_norwegen: 'orientierung',
+  liege40_gestreckt: 'orientierung',
+  liege40_knie: 'orientierung',
+  // Li et al. 2023 und Yin et al. 2025: Mittelwert und Streuung aus Testreihen in China, nur männlich.
+  lauf1000_schueler: 'mittelwert',
+  lauf1000_studenten: 'mittelwert',
+  // Podstawski et al. 2022 (Zeit) und Suszter et al. 2026 (Leistung): zwei Gruppen, nie gemischt.
+  rudern_ungarn: 'mittelwert',
+  rudern_regatta: 'mittelwert',
+  // Jiménez-Reyes et al. 2018: 2 s Haltezeit, optisch; nur Mittelwert und Streuung.
+  sj2_handball: 'mittelwert',
+  sj2_fussball: 'mittelwert',
+  // Iglesias-Soler et al. 2021 (DAFIS): keine Zufallsauswahl.
+  beep_galicien: 'orientierung',
+  // Ramos et al. 2021 und Nowak et al. 2024: zwei statt drei Versuche, Messpunkt offen.
+  medball_basketball: 'orientierung',
+  sprung_fussball: 'orientierung',
+  // Mangine et al. 2018: selbst gemeldet; die Perzentile der Quelle sind gerechnet und bleiben draussen.
+  crossfit_selbst: 'mittelwert',
+  // Born et al. 2022: Jahresbestzeiten; eine einzelne Wettkampfzeit ist etwas anderes.
+  schwimmen_kurzbahn: 'orientierung',
+  // Tremblay et al. 2018 (CAPL): eine Korrektur erlaubt; Jungen nicht über das Alter geglättet.
+  plank_kanada: 'orientierung',
+  // Nikolaidis et al. 2018: 7,5 % Bremslast; Start und Haltung offen.
+  wingate_fussball_jung: 'orientierung',
+  wingate_fussball_erw: 'orientierung',
+  // GenoFit 2021: Arm gestreckt, zwei Versuche; Mittel der Bestwerte beider Hände.
+  griff_stehend_irland: 'orientierung',
 }
 
 /**
@@ -231,7 +270,7 @@ function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
     cohort: e.gruppe.kohorte,
     cohortLabel: label,
     categories: e.kategorien,
-    ...(e.sport ? { disciplineIds: [e.sport] } : {}),
+    ...(e.sport ? { disciplineIds: SPORTDISZIPLINEN[e.sport] ?? [e.sport] } : {}),
     ...(requires ? { requires } : {}),
     sex: e.geschlecht,
     ...ages,
@@ -275,7 +314,7 @@ export function withheldFromBase(eintraege: readonly ReferenzEintrag[]): Withhel
       sex: e.geschlecht,
       ageMin: e.alter.min!,
       ageMax: e.alter.max ?? 120,
-      ...(e.sport ? { disciplineIds: [e.sport] } : {}),
+      ...(e.sport ? { disciplineIds: SPORTDISZIPLINEN[e.sport] ?? [e.sport] } : {}),
       reason: sperrgrund(e)!,
       basisId: e.id,
     }))

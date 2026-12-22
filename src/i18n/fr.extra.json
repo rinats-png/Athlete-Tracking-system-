@@ -344,7 +344,8 @@
     "station_total_s": "Les huit stations ensemble, sans courses ni transitions.",
     "run_decay_percent": "De combien les courses 7–8 ont été plus lentes que les courses 1–2, en pourcent. Plus petit signifie : l'allure tient sur toute la course.",
     "total_actions": "Toutes les actions sur l'ensemble des reprises.",
-    "round_decay_percent": "Combien d'actions en moins la dernière reprise a comptées par rapport à la première, en pourcent. Plus petit signifie : régulier jusqu'à la fin."
+    "round_decay_percent": "Combien d'actions en moins la dernière reprise a comptées par rapport à la première, en pourcent. Plus petit signifie : régulier jusqu'à la fin.",
+    "grip_mean_kg": "La moyenne des valeurs de la main la plus forte et de la plus faible. Calculée seulement si les deux mains ont été mesurées."
   },
   "pricing": {
     "eyebrow": "Profil",

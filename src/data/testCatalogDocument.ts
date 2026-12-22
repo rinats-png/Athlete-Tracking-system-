@@ -2,6 +2,7 @@ import type { TestBlueprint, TestField } from './testCatalog'
 import { fatigueIndexPercent, hrDriftPercent, pacePer500m, pacePerKm, sjftIndex } from '@/lib/metrics'
 import { strikeTest } from './testProtocols'
 import { deriveRepsFatigue, deriveStrokeTimeTrial } from './testDeriveShared'
+import { variantField } from './testVariants'
 
 /**
  * Tests, die das Zielgruppendokument namentlich nennt.
@@ -566,6 +567,7 @@ const strokeTimeTrial = (
     { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 40, max: 300 },
     { key: 'strokeCount', type: 'integer', unit: 'Züge', required: false, min: 10, max: 200 },
     { key: 'poolLengthM', type: 'integer', unit: 'm', required: true, min: 20, max: 50 },
+    variantField('raceTime'),
     RPE,
   ],
   protocol: { mode: 'stopwatch', targetDistanceM: 100 },

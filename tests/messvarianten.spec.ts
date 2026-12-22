@@ -40,6 +40,15 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['powerkube_punch_power', 'punchPowerWkg', { punchType: 3, bodySide: 1 }, { punchType: 3, bodySide: 2 }],
   ['pull_up_max_reps', 'reps', { pullGrip: 1 }, { pullGrip: 2 }],
   ['weighted_pull_up_1rm', 'addedLoadKg', { pullGrip: 1 }, { pullGrip: 3 }],
+  ['modified_push_up_test', 'reps', { pushUpForm: 1 }, { pushUpForm: 3 }],
+  ['plank_hold', 'durationSeconds', { stopRule: 1 }, { stopRule: 2 }],
+  ['wingate_30s', 'avgPowerW', { brakeLoad: 75 }, { brakeLoad: 90 }],
+  ['swim_50m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 2, poolLengthM: 25 }],
+  ['swim_100m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 1, poolLengthM: 50 }],
+  ['swim_400m', 'durationSeconds', { raceTime: 2, poolLengthM: 25 }, { raceTime: 2, poolLengthM: 50 }],
+  ['swim_100m_backstroke', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
+  ['swim_100m_breaststroke', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
+  ['swim_100m_butterfly', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
 ]
 
 test.describe('Fachlogik', () => {

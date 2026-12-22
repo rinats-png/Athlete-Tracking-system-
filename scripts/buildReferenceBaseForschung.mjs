@@ -5,9 +5,9 @@
  *   node scripts/buildReferenceBaseForschung.mjs            schreiben
  *   node scripts/buildReferenceBaseForschung.mjs --pruefen  nur vergleichen, nichts schreiben
  *
- * Jede Zahl wird aus ZWEI Dateien gelesen: der Dossiertabelle (Erstlesung,
- * `dossiers/*.md`) und der Zweitlesung (`zweitlesung/*.json`). Wo es eine
- * blinde dritte Lesung gibt (`blindlesung/*.csv`), muss auch sie gleich sein.
+ * Jede Zahl wird aus ZWEI Dateien gelesen: der Erstlesung (`dossiers/*.md`
+ * oder `welle2/*.csv`) und einer zweiten (`zweitlesung/*.json` oder blind
+ * `blindlesung/*.csv`). Wo es drei Lesungen gibt, müssen alle gleich sein.
  * Weicht eine Zelle ab oder fehlt sie in einer Lesung, bricht das Skript ab. Gesperrte
  * Zellen (`zweitlesung/entscheide.md`) werden übersprungen, nie ersetzt.
  *
@@ -24,7 +24,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.5'
+const VERSION = 'forschung.6'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -61,9 +61,9 @@ const beide = (ort, erst, zweit) => {
   return a
 }
 
-/** Blinde Lesung (CSV): genau eine Zeile je Zelle, sonst Abbruch. */
-const blindlesung = (name) => {
-  const zeilen = lies(`blindlesung/${name}.csv`).trim().split(/\r?\n/).map((z) => [...z.matchAll(/("([^"]*)"|[^,]*)(,|$)/g)].map((m) => m[2] ?? m[1]))
+/** Lesung als CSV: genau eine Zeile je Zelle, sonst Abbruch. */
+const csv = (name) => {
+  const zeilen = lies(`${name}.csv`).trim().split(/\r?\n/).map((z) => [...z.matchAll(/("([^"]*)"|[^,]*)(,|$)/g)].map((m) => m[2] ?? m[1]))
   const kopf = zeilen[0].filter(Boolean)
   const alle = zeilen.slice(1).map((z) => Object.fromEntries(kopf.map((k, i) => [k, z[i]])))
   return (suche) => {
@@ -72,6 +72,8 @@ const blindlesung = (name) => {
     return treffer[0]
   }
 }
+
+const blindlesung = (name) => csv(`blindlesung/${name}`)
 
 /** Alle drei Lesungen derselben Zelle. */
 const drei = (ort, erst, zweit, blind) => {
@@ -521,7 +523,470 @@ function sprungHandball() {
   })
 }
 
-const QUELLEN = [kraftdreikampf, vo2maxLaufband, vo2maxFahrrad, yoyo, cmjMatte, cmjOptisch, sprungMomo, sprungHandball]
+// --- Gruppe C und Welle 2 ------------------------------------------------------
+// Erstlesung: Dossiertabelle oder `welle2/*.csv`; Zweitlesung: `zweitlesung/*.json`
+// oder blinde Lesung. Voraussetzung je Test: docs/forschung/EINBAU.md, Abschnitt «Gruppe C».
+
+/** Quellenangabe und Namensnennung aus denselben Teilen. */
+const beleg = ({ kurz, band, titel, doi, pmid = null, pmcid = null, jahr }) => ({
+  namensnennung: `${kurz} (${jahr}), ${band}, https://doi.org/${doi}, © The Author(s), CC BY 4.0`,
+  quelle: { titel: `${kurz}, ${titel}`, seite: null, doi, pmid, pmcid, url: `https://doi.org/${doi}`, jahr },
+})
+
+const BORN = beleg({
+  kurz: 'Born et al.', band: 'Sci Rep 12:10292', jahr: 2022, doi: '10.1038/s41598-022-13837-3', pmid: '35717501',
+  titel: 'Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers',
+})
+const KJAER = beleg({
+  kurz: 'Kjær et al.', band: 'BMC Sports Sci Med Rehabil 8:37', jahr: 2016, doi: '10.1186/s13102-016-0059-4', pmid: '27891234', pmcid: 'PMC5116214',
+  titel: 'Normative values for musculoskeletal- and neuromotor fitness in apparently healthy Norwegian adults and the association with obesity',
+})
+
+/** Klimmzüge im Obergriff, Musterung Norwegen (Aandstad 2021, Online Resource 6). */
+function klimmzug() {
+  const erst = csv('welle2/werte/pull_up_max_reps__obergriff_strikt')
+  const blind = blindlesung('aandstad_klimmzug')
+  // Darunter stehen waagrechte Züge: eine andere Übung, keine Fortsetzung derselben Reihe.
+  const P = { m: [20, 30, 40, 50, 60, 70, 80, 90, 95], w: [90, 95] }
+  return ['m', 'w'].map((g) => {
+    const b = (p) => blind({ kennzahl: 'Wiederholungen senkrecht (V)', geschlecht: g, statistik: `P${p}` })
+    const e = (p) => erst({ geschlecht: g, statistik: `p${p}` })
+    return eintrag({
+      id: `klimmzug-aandstad-${SEX[g]}-17-21`,
+      gruppe: 'klimmzug_norwegen', test: 'pull_up_max_reps', kennzahl: 'reps', einheit: 'Wdh.', kohorte: 'population',
+      vorgaben: { pullGrip: 1 },
+      messverfahren: 'Klimmzüge im Obergriff aus gestreckten Armen, ohne Schwung, bis zur Erschöpfung',
+      geraet: 'Balken statt runder Stange', land: 'Norwegen',
+      bereich: 'Stellungspflichtige in der zweiten Auswahlstufe, 2017–2019',
+      alter: { min: 17, max: 21, angabeQuelle: '17–21 Jahre' },
+      geschlecht: SEX[g],
+      statistik: perzentile('Perzentile der senkrechten Klimmzüge; darunter wertet die Quelle waagrechte Züge', P[g].map((p) => [p, beide(`Aandstad ${g} P${p}`, e(p).wert, b(p).wert)])),
+      n: beide(`Aandstad ${g} n`, e(P[g][0]).n, b(P[g][0]).n), nBedeutung: 'Getestete Personen, auch solche ohne einen Klimmzug',
+      qualitaet: 'C',
+      punkt: 'welle2/werte/pull_up_max_reps__obergriff_strikt.csv; blindlesung/aandstad_klimmzug.csv',
+      ...beleg({
+        kurz: 'Aandstad', band: 'Eur J Appl Physiol', jahr: 2021, doi: '10.1007/s00421-021-04784-4',
+        titel: 'Reference data on anthropometrics, aerobic fitness and muscle strength in young Norwegian men and women',
+      }),
+      fund: { tabelle: 'Online Resource 6', zeile: `${g === 'm' ? 'Men' : 'Women'}, vertical pull-ups`, spalte: `P${P[g][0]}–P95` },
+    })
+  })
+}
+
+/** Quartile aus Kjær et al. 2016, Table 2. Altersklassen unter 30 Personen fehlen in `klassen`. */
+function kjaer({ datei, test, klassen, id, rest, zeile }) {
+  const erst = csv(`welle2/werte/${datei}`)
+  const blind = blindlesung('kjaer_msmf')
+  return Object.entries(klassen).flatMap(([g, liste]) => liste.map(([von, bis]) => {
+    const b = (s) => blind({ test, geschlecht: g, alter_von: `${von}.0`, alter_bis: `${bis}.9`, statistik: s })
+    const e = (s) => erst({ geschlecht: g, alter_von: von, alter_bis: bis, statistik: s })
+    const n = beide(`Kjær ${test} ${g} ${von} n`, e('p25').n, b('Q1').n)
+    sicher(n >= 30, `Kjær ${test} ${g} ${von}: nur ${n} Personen`)
+    return eintrag({
+      ...rest,
+      id: `${id}-${SEX[g]}-${von}-${bis}`, kohorte: 'population', land: 'Norwegen',
+      bereich: 'Augenscheinlich gesunde Erwachsene, landesweite Zufallsstichprobe mit geringer Teilnahme',
+      alter: { min: von, max: bis, angabeQuelle: `${von}.0–${bis}.9` },
+      geschlecht: SEX[g],
+      statistik: perzentile('Nur unteres und oberes Quartil veröffentlicht (Q1, Q3)', [
+        [25, beide(`Kjær ${test} ${g} ${von} Q1`, e('p25').wert, b('Q1').wert)],
+        [75, beide(`Kjær ${test} ${g} ${von} Q3`, e('p75').wert, b('Q3').wert)],
+      ]),
+      n, nBedeutung: 'Personen je Altersklasse und Geschlecht', qualitaet: 'C',
+      punkt: `welle2/werte/${datei}.csv; blindlesung/kjaer_msmf.csv`,
+      ...KJAER,
+      fund: { tabelle: 'Table 2', zeile, spalte: `${g === 'm' ? 'Men' : 'Women'} ${von}–${bis}, Q1 und Q3` },
+    })
+  }))
+}
+
+const AB30 = [[30, 39], [40, 49], [50, 59], [60, 64]]
+const sprungReichhoehe = () => kjaer({
+  datei: 'vertical_jump_reach__kjaer_stand', test: 'Vertical jump (Sargent, Kreide)', id: 'reach-kjaer', zeile: 'Vertical jump (cm)',
+  klassen: { m: AB30, w: AB30 },
+  rest: {
+    gruppe: 'reichhoehe_norwegen', test: 'vertical_jump_reach', kennzahl: 'jumpHeightCm', einheit: 'cm',
+    methoden: ['reach_height'], vorgaben: { takeOff: 1 },
+    messverfahren: 'Beidbeiniger Sprung aus dem Stand, Sprungreichhöhe minus Standreichhöhe (Kreide)',
+  },
+})
+const liegestuetz = (knie) => kjaer({
+  datei: `modified_push_up_test__ukk40s${knie ? '_knie' : ''}`, test: `Modified push-ups${knie ? ' on knees' : ''}`,
+  id: `liege40-kjaer${knie ? '-knie' : ''}`, zeile: `Modified push-ups${knie ? ' on knees' : ''} (no/40 s)`,
+  klassen: knie ? { w: AB30 } : { m: [[20, 29], ...AB30], w: AB30.slice(0, 2) },
+  rest: {
+    gruppe: knie ? 'liege40_knie' : 'liege40_gestreckt', test: 'modified_push_up_test', kennzahl: 'reps', einheit: 'Wdh.',
+    vorgaben: { pushUpForm: knie ? 2 : 1 },
+    messverfahren: `Modifizierter Liegestütz (UKK) in 40 Sekunden, ${knie ? 'auf den Knien' : 'gestreckter Körper'}; unten Hände an die Hüfte, oben eine Hand auf die andere`,
+  },
+})
+const liegestuetzGestreckt = () => liegestuetz(false)
+const liegestuetzKnie = () => liegestuetz(true)
+
+/** 1000-m-Lauf, China: Schüler 2019 (Li et al. 2023) und Studenten 2021 (Yin et al. 2025). Nur Männer und Jungen. */
+function lauf1000() {
+  const blind = blindlesung('1000m_china')
+  const LI = beleg({
+    kurz: 'Li et al.', band: 'Sci Rep', jahr: 2023, doi: '10.1038/s41598-023-31190-x',
+    titel: 'Secular trends in physical fitness of rural Chinese children and adolescents aged 7–18 years from 1985 to 2019',
+  })
+  const YIN = beleg({
+    kurz: 'Yin et al.', band: 'PLoS One', jahr: 2025, doi: '10.1371/journal.pone.0335194',
+    titel: 'Physical Fitness Index and body mass index: A cross-sectional study based on 1.3 million college students',
+  })
+  return [
+    ['china2019', 13, 15, 'lauf1000_schueler', LI, 'Schüler ländlicher Gebiete, nationale Erhebung 2019', 'Table 1', '1000-m run (s), 2019'],
+    ['china2019', 16, 18, 'lauf1000_schueler', LI, 'Schüler ländlicher Gebiete, nationale Erhebung 2019', 'Table 1', '1000-m run (s), 2019'],
+    ['jiangsu', 18, 24, 'lauf1000_studenten', YIN, 'Studenten an Hochschulen der Provinz Jiangsu, 2021', 'Table 3', 'Total, 1000-Meter Run'],
+  ].map(([datei, von, bis, gruppe, quelle, bereich, tab, zeile]) => {
+    const erst = csv(`welle2/07-rennzeiten__run_1000m__${datei}`)
+    const e = (s) => erst({ altersgruppe: `${von}-${bis}`, kennzahl: s })
+    const b = (s) => blind({ quelle_doi: quelle.quelle.doi, alter_von: von, alter_bis: bis, statistik: s })
+    return eintrag({
+      id: `lauf1000-${datei}-male-${von}-${bis}`,
+      gruppe, test: 'run_1000m', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better', kohorte: 'population',
+      messverfahren: '1000-m-Lauf auf Zeit im Rahmen einer Testreihe', land: 'China', bereich,
+      alter: { min: von, max: bis, angabeQuelle: `${von}–${bis} Jahre` }, geschlecht: 'male',
+      statistik: mittelSd('Mittelwert und Standardabweichung', beide(`1000 m ${datei} ${von} M`, e('mittel').wert, b('mean').wert), beide(`1000 m ${datei} ${von} SD`, e('sd').wert, b('sd').wert)),
+      n: beide(`1000 m ${datei} ${von} n`, e('mittel').n, b('mean').n), nBedeutung: 'Personen je Altersgruppe', qualitaet: 'C',
+      punkt: `welle2/07-rennzeiten__run_1000m__${datei}.csv; blindlesung/1000m_china.csv`,
+      ...quelle, fund: { tabelle: tab, zeile, spalte: `${von}–${bis} Jahre, Mean (SD)` },
+    })
+  })
+}
+
+/** Dezimalminuten der Quelle in Sekunden (Beleg: blindlesung/notizen-welle2-b.md). */
+const inSekunden = (min) => Number((min * 60).toFixed(1))
+
+/** 2000 m Ruderergometer: Zeit (Podstawski et al. 2022, Ungarn) und mittlere Leistung (Suszter et al. 2026, Regatta). */
+function rudern() {
+  const blind = blindlesung('rudern_2000m')
+  const zeit = csv('welle2/row_2000m__hu_zeit')
+  const watt = csv('welle2/row_2000m__regatta_watt')
+  const gemeinsam = { test: 'row_2000m', kohorte: 'athlete', sport: 'rowing', methoden: ['ergometer_display'], geraet: 'Concept2 Modell D; Dämpfer nicht angegeben', qualitaet: 'C' }
+  const PODSTAWSKI = beleg({
+    kurz: 'Podstawski et al.', band: 'Int J Environ Res Public Health 19:8115', jahr: 2022, doi: '10.3390/ijerph19138115',
+    titel: 'Sex Differences in Anthropometric and Physiological Profiles of Hungarian Rowers of Different Ages',
+  })
+  const SUSZTER = beleg({
+    kurz: 'Suszter et al.', band: 'J Funct Morphol Kinesiol 11:39', jahr: 2026, doi: '10.3390/jfmk11010039',
+    titel: 'Anthropometric Determinants of Rowing Performance in a Multinational Youth Cohort',
+  })
+  // Frauen 17–18 (26) und 19–22 sowie Männer 19–22 (23) haben unter 30 Personen.
+  const ungarn = [['m', 15, 16, 'Table 1'], ['w', 15, 16, 'Table 1'], ['m', 17, 18, 'Table 2']].map(([g, von, bis, tab]) => {
+    const e = (s) => zeit({ geschlecht: g, altersgruppe: `${von}-${bis}`, kennzahl: s })
+    const b = (s) => blind({ tabelle: tab, kennzahl: 'Time 2000 m', geschlecht: g, alter_von: von, alter_bis: bis, statistik: s })
+    return eintrag({
+      ...gemeinsam, id: `rudern-podstawski-${SEX[g]}-${von}-${bis}`,
+      gruppe: 'rudern_ungarn', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
+      niveau: { stufen: ['competitive'], angabeQuelle: 'Lizenzierte Ruderer aus sieben Vereinen, laut Quelle typisch und nicht herausragend' },
+      messverfahren: '2000 m auf dem Ruderergometer, maximal; Zeit', land: 'Ungarn', bereich: 'Lizenzierte Vereinsruderer, Saison 2020',
+      alter: { min: von, max: bis, angabeQuelle: `${von}–${bis} Jahre` }, geschlecht: SEX[g],
+      statistik: mittelSd('Mittelwert und Standardabweichung, Dezimalminuten in Sekunden umgerechnet',
+        inSekunden(beide(`Podstawski ${g} ${von} M`, e('mittel').wert, b('mean').wert)), inSekunden(beide(`Podstawski ${g} ${von} SD`, e('sd').wert, b('sd').wert))),
+      n: beide(`Podstawski ${g} ${von} n`, e('mittel').n, b('mean').n), nBedeutung: 'Personen je Altersgruppe',
+      punkt: 'welle2/row_2000m__hu_zeit.csv; blindlesung/rudern_2000m.csv',
+      ...PODSTAWSKI, fund: { tabelle: tab, zeile: 'Time 2000 m (min)', spalte: `${g === 'm' ? 'Men' : 'Women'}, Mean ± SD` },
+    })
+  })
+  const regatta = [['16-18', 16, 18, 'JM'], ['>18', 19, 39, 'AM']].map(([klasse, von, bis, kuerzel]) => {
+    const e = (s) => watt({ geschlecht: 'm', altersgruppe: klasse, kennzahl: s })
+    const b = (s) => blind({ tabelle: 'Table 2', kennzahl: 'Ergo (Durchschnittsleistung)', geschlecht: 'm', alter_von: von === 16 ? 16 : 18, statistik: s })
+    return eintrag({
+      ...gemeinsam, id: `rudern-suszter-male-${von === 16 ? '16-18' : 'ab19'}`,
+      gruppe: 'rudern_regatta', kennzahl: 'avg_power_w', einheit: 'W', erfassung: 'direkt',
+      niveau: { stufen: ['elite'], angabeQuelle: 'Nationale Elite aus zehn Ländern, internationale Regatta' },
+      messverfahren: '2000 m auf dem Ruderergometer, maximal; mittlere Leistung', bereich: 'Teilnehmer einer internationalen Regatta aus zehn Ländern',
+      alter: { min: von, max: bis, angabeQuelle: klasse === '>18' ? 'über 18 Jahre' : '16–18 Jahre', ...(von === 19 ? { annahme: 'Die Quelle nennt keine obere Grenze; 39 ist eine Annahme von KYDON.' } : {}) },
+      geschlecht: 'male',
+      statistik: mittelSd('Mittelwert und Standardabweichung', beide(`Suszter ${kuerzel} M`, e('mittel').wert, b('mean').wert), beide(`Suszter ${kuerzel} SD`, e('sd').wert, b('sd').wert)),
+      n: beide(`Suszter ${kuerzel} n`, e('mittel').n, b('mean').n), nBedeutung: 'Personen je Altersgruppe',
+      punkt: 'welle2/row_2000m__regatta_watt.csv; blindlesung/rudern_2000m.csv',
+      ...SUSZTER, fund: { tabelle: 'Table 2', zeile: 'Ergo (W)', spalte: kuerzel },
+    })
+  })
+  return [...ungarn, ...regatta]
+}
+
+/** Squat Jump, 2 s gehalten, optisch (Jiménez-Reyes et al. 2018, Table 2). Futsal fehlt: keine Sportart der App. */
+function squatJump() {
+  const erst = csv('welle2/werte/squat_jump__halten2s_optisch')
+  const blind = blindlesung('jimenez_squatjump')
+  return [
+    ['Handball EL', 'Handball, Elite/international (EL)', 'sj2_handball', 'handball', 'elite'],
+    ['Soccer ML', 'Fussball, mittel/halbprofessionell (ML)', 'sj2_fussball', 'football', 'competitive'],
+  ].map(([kurz, lang, gruppe, sport, stufe]) => {
+    const e = (s) => erst({ geschlecht: 'm', gruppe: lang, statistik: s })
+    const b = (s) => blind({ test: 'Squat Jump ohne Zusatzlast (OptoJump)', geschlecht: 'm', niveau: kurz, statistik: s })
+    // Die Spalte heisst in der Quelle «cm», die Werte (0.22–0.44) sind Meter.
+    const inCm = (s) => Number((beide(`Jiménez ${kurz} ${s}`, e(s).wert, b(s).wert) * 100).toFixed(1))
+    return eintrag({
+      id: `sj2-jimenez-${sport}-male`, gruppe, test: 'squat_jump', kennzahl: 'jumpHeightCm', einheit: 'cm', kohorte: 'athlete', sport,
+      niveau: { stufen: [stufe], angabeQuelle: kurz.endsWith('EL') ? 'Elite, international' : 'Mittleres Niveau, halbprofessionell' },
+      methoden: ['optical_system'], vorgaben: { holdSeconds: 2 },
+      messverfahren: 'Squat Jump aus etwa 90° Kniebeugung, etwa 2 s gehalten, Hände an den Hüften, ohne Zusatzlast', geraet: 'Optische Messung (OptoJump Next)',
+      bereich: 'Sportler verschiedener Sportarten und Niveaus',
+      alter: { min: 16, max: 34, angabeQuelle: '23,5 ± 5,2 Jahre (16–34), alle Sportarten zusammen', annahme: 'Die Altersspanne gilt für alle Männer der Studie, nicht für die einzelne Sportart.' },
+      geschlecht: 'male',
+      statistik: mittelSd('Mittelwert und Standardabweichung, Meter in Zentimeter umgerechnet', inCm('mean'), inCm('sd')),
+      n: beide(`Jiménez ${kurz} n`, e('mean').n, b('mean').n), nBedeutung: 'Personen der Sportart und des Niveaus', qualitaet: 'C',
+      punkt: 'welle2/werte/squat_jump__halten2s_optisch.csv; blindlesung/jimenez_squatjump.csv',
+      ...beleg({
+        kurz: 'Jiménez-Reyes et al.', band: 'PeerJ 6:e5937', jahr: 2018, doi: '10.7717/peerj.5937', pmid: '30479900',
+        titel: 'Relationship between vertical and horizontal force-velocity-power profiles in various sports and levels of practice',
+      }),
+      fund: { tabelle: 'Table 2', zeile: kurz, spalte: 'SJ height' },
+    })
+  })
+}
+
+/** Beep-Test, Schulkinder Galicien (DAFIS, Iglesias-Soler et al. 2021, Table 3), 10–18 Jahre. */
+function beepTest() {
+  const q = json('jugend').quellen[2]
+  const blind = blindlesung('dafis_20msrt')
+  return tabelle('C11-kinder-jugend', '### 4.3 `beep_test_20m`').map(([g, alter, ...rest]) => {
+    const z = q.zeilen.filter((x) => x.geschlecht === g && x.alter === Number(alter))
+    sicher(z.length === 1, `DAFIS ${g} ${alter}: ${z.length} Zeilen`)
+    const werte = q.perzentile
+      .map((p, i) => [p, drei(`DAFIS ${g} ${alter} P${p}`, rest[i], z[0].werte[i], blind({ geschlecht: g, alter_von: alter, statistik: `P${p}` }).wert)])
+      // entscheide.md §2: Mädchen 18 Jahre ohne P5.
+      .filter(([p]) => !(g === 'w' && alter === '18' && p === 5))
+    return eintrag({
+      id: `beep-dafis-${SEX[g]}-${alter}`,
+      gruppe: 'beep_galicien', test: 'beep_test_20m', kennzahl: 'level', einheit: 'Stufe', kohorte: 'population',
+      methoden: ['audio_protocol'], fassungen: ['1.0'], abrunden: 1,
+      messverfahren: '20-m-Pendellauf (Léger), Zahl der vollständig gelaufenen Stufen', land: 'Spanien',
+      bereich: 'Schulkinder in Galicien, keine Zufallsauswahl',
+      alter: { min: Number(alter), max: Number(alter), angabeQuelle: `${alter} Jahre`, annahme: 'Die Quelle sagt nicht, ob das Alter vollendet ist; hier als vollendetes Lebensjahr gelesen.' },
+      geschlecht: SEX[g],
+      statistik: perzentile('Geglättete Perzentile P5–P95 (GAMLSS)', werte),
+      nBedeutung: 'n je Alter nicht angegeben', qualitaet: 'C',
+      punkt: 'zweitlesung/jugend.json (Q2); entscheide.md §2; blindlesung/dafis_20msrt.csv',
+      ...beleg({
+        kurz: 'Iglesias-Soler et al.', band: 'Front Psychol 12:627834', jahr: 2021, doi: '10.3389/fpsyg.2021.627834', pmcid: 'PMC7932997',
+        titel: 'DAFIS, Schulsport in Galicien',
+      }),
+      fund: { tabelle: 'Table 3', zeile: `20mSRT (stages), ${g === 'm' ? 'boys' : 'girls'}, ${alter}`, spalte: 'P5–P95' },
+    })
+  })
+}
+
+/** Medizinballwurf sitzend, 2 kg, Basketball-Regionalauswahlen Portugal (Ramos et al. 2021, Table 4). */
+function medizinball() {
+  const t = json('sportarten').tabellen[12]
+  sicher(t.id === 'PMC8222820 Table 4', 'Ramos: andere Tabelle')
+  const blind = blindlesung('ramos_medball')
+  const P = [10, 25, 50, 75, 90]
+  const start = t.zeilen.findIndex((z) => /MBT|Medicine/i.test(z[0]))
+  sicher(start > 0, 'Ramos: MBT fehlt')
+  // 16 Jahre: 27 Personen.
+  return tabelle('C15b-kampfsport-weitere', '### 4.1 `seated_med_ball_throw`').filter(([alter]) => alter !== '16').map(([alter, n, ...rest]) => {
+    const spalte = t.zeilen[1].indexOf(alter)
+    const zweit = (p) => {
+      const z = t.zeilen.slice(start + 1, start + 6).filter((x) => x[1] === `P${p}`)
+      sicher(z.length === 1, `Ramos ${alter} P${p}: ${z.length} Zeilen`)
+      return z[0][spalte]
+    }
+    const b = (p) => blind({ alter_von: alter, statistik: `P${p}` })
+    return eintrag({
+      id: `medball-ramos-male-${alter}`,
+      gruppe: 'medball_basketball', test: 'seated_med_ball_throw', kennzahl: 'distanceM', einheit: 'm', kohorte: 'athlete', sport: 'basketball',
+      niveau: { stufen: ['competitive', 'elite'], angabeQuelle: 'Regionalauswahlen U14 und U16' },
+      vorgaben: { ballKg: 2 },
+      messverfahren: 'Stoss von der Brust im Sitzen, Rücken an der Wand, bester von zwei Versuchen', geraet: 'Medizinball 2 kg', land: 'Portugal',
+      bereich: 'Männlicher Basketball-Nachwuchs in Regionalauswahlen, drei Saisons',
+      alter: { min: Number(alter), max: Number(alter), angabeQuelle: `${alter}.00–${alter}.99 Jahre` }, geschlecht: 'male',
+      statistik: perzentile('Perzentile P10–P90 je Lebensjahr', P.map((p, i) => [p, drei(`Ramos ${alter} P${p}`, rest[i], zweit(p), b(p).wert)])),
+      n: drei(`Ramos ${alter} n`, n, t.zeilen[2][spalte], b(50).n), nBedeutung: 'Personen je Lebensjahr; gilt für die ganze Tabelle', qualitaet: 'C',
+      punkt: 'zweitlesung/sportarten.json (Ramos); blindlesung/ramos_medball.csv',
+      ...beleg({
+        kurz: 'Ramos et al.', band: 'Front Sports Act Living 3:629453', jahr: 2021, doi: '10.3389/fspor.2021.629453', pmcid: 'PMC8222820',
+        titel: 'Morphological and Fitness Attributes of Young Male Portuguese Basketball Players',
+      }),
+      fund: { tabelle: 'Table 4', zeile: 'MBT (m), P10–P90', spalte: alter },
+    })
+  })
+}
+
+/** Standweitsprung, Fussballakademie Polen (Nowak et al. 2024, Table 3), 12–16 Jahre. */
+function sprungFussball() {
+  const t = json('sportarten').tabellen[9]
+  sicher(t.id === 'PMC11751035 TABLE 3', 'Nowak: andere Tabelle')
+  const blind = blindlesung('nowak_sprung')
+  const P = [3, 10, 25, 50, 75, 90, 97]
+  return tabelle('C06-sprung-sprint-agilitaet', '### 4.4 Bedingt').map(([kopf, ...rest]) => {
+    const [, alter, n] = kopf.match(/^(\d+) \((\d+)\)$/)
+    const zeilen = t.zeilen.filter((z) => z[0] === alter)
+    sicher(zeilen.length === 1, `Nowak ${alter}: ${zeilen.length} Zeilen`)
+    const b = (p) => blind({ alter_von: alter, statistik: `P${p}` })
+    return eintrag({
+      id: `slj-nowak-male-${alter}`,
+      gruppe: 'sprung_fussball', test: 'standing_broad_jump', kennzahl: 'distanceM', einheit: 'm', kohorte: 'athlete', sport: 'football',
+      niveau: { stufen: ['competitive', 'elite'], angabeQuelle: 'Akademie eines Profivereins' },
+      methoden: ['tape_measure'], fassungen: ['1.0'],
+      messverfahren: 'Beidbeiniger Standweitsprung mit Armschwung, bester von zwei Versuchen; Messpunkt nicht genannt', geraet: 'Massband', land: 'Polen',
+      bereich: 'Männlicher Fussball-Nachwuchs einer Akademie, 2018–2022',
+      alter: { min: Number(alter), max: Number(alter), angabeQuelle: `${alter} Jahre` }, geschlecht: 'male',
+      statistik: perzentile('Perzentile P3–P97 je Lebensjahr, Zentimeter in Meter umgerechnet', P.map((p, i) => [p, inMeter(drei(`Nowak ${alter} P${p}`, rest[i], zeilen[0][1 + i], b(p).wert))])),
+      n: drei(`Nowak ${alter} n`, n, t.n[alter], b(50).n), nBedeutung: 'Personen je Lebensjahr', qualitaet: 'C',
+      punkt: 'zweitlesung/sportarten.json (Nowak); blindlesung/nowak_sprung.csv',
+      ...beleg({
+        kurz: 'Nowak et al.', band: 'Front Physiol 15:1502694', jahr: 2024, doi: '10.3389/fphys.2024.1502694', pmcid: 'PMC11751035',
+        titel: 'Normative and limit values of speed, endurance and power tests results of young football players',
+      }),
+      fund: { tabelle: 'Table 3', zeile: `Long jump (cm), ${alter}`, spalte: 'P3–P97' },
+    })
+  })
+}
+
+/** Fran (nur Männer: die Frauenlast der Quelle weicht ab) und Grace, selbst gemeldet (Mangine et al. 2018, Text). */
+function crossfit() {
+  const blind = blindlesung('mangine_crossfit')
+  const SPALTEN = [['m', 18, 34], ['w', 18, 34], ['m', 35, null], ['w', 35, null]]
+  return tabelle('C19-kraftsport-functional', '### 4.3 Fran und Grace').flatMap(([workout, ...zellen]) => SPALTEN.flatMap(([g, von, bis], i) => {
+    if (zellen[i] === '–') return []
+    const [m, sd] = zellen[i].split(' ± ')
+    const last = { Fran: { m: '43.1' }, Grace: { m: '61.2', w: '43.1' } }[workout][g]
+    const b = (s) => blind({ tabelle: 'Text (Abstract/Results)', test: `${workout} (${last} kg)`, geschlecht: g, alter_von: von, alter_bis: bis ?? '', statistik: s }).wert
+    return [eintrag({
+      id: `${workout.toLowerCase()}-mangine-${SEX[g]}-${bis ? '18-34' : 'ab35'}`,
+      gruppe: 'crossfit_selbst', test: workout.toLowerCase(), kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
+      kohorte: 'athlete', sport: 'functional_fitness',
+      messverfahren: `${workout} mit ${last.replace('.', ',')} kg, selbst eingetragene Bestzeit, unbeaufsichtigt`, bereich: 'Zufällig gezogene öffentliche CrossFit-Profile, 2017',
+      alter: { min: von, max: bis ?? 59, angabeQuelle: bis ? '18–34 Jahre' : 'ab 35 Jahren', ...(bis ? {} : { annahme: 'Die Quelle nennt keine obere Grenze; 59 ist eine Annahme von KYDON.' }) },
+      geschlecht: SEX[g],
+      statistik: mittelSd('Mittelwert und Standardabweichung', beide(`${workout} ${g} ${von} M`, m, b('mean')), beide(`${workout} ${g} ${von} SD`, sd, b('sd'))),
+      nBedeutung: 'n je Workout nicht angegeben', qualitaet: 'D',
+      punkt: 'dossiers/C19-kraftsport-functional.md; blindlesung/mangine_crossfit.csv',
+      ...beleg({
+        kurz: 'Mangine et al.', band: 'Sports Med Open 4:39', jahr: 2018, doi: '10.1186/s40798-018-0156-x', pmid: '30128825',
+        titel: 'Normative Values for Self-Reported Benchmark Workout Scores in CrossFit Practitioners',
+      }),
+      fund: { tabelle: 'Text, Results', zeile: workout, spalte: `${g === 'm' ? 'men' : 'women'} ${bis ? '18–34' : '35+'}` },
+    })]
+  }))
+}
+
+/** Unterarmstütz mit einer erlaubten Korrektur, Kanada (CAPL, Tremblay et al. 2018), 8–12 Jahre. */
+function plank() {
+  const erst = csv('welle2/werte/plank_hold__eine_korrektur_capl')
+  const blind = blindlesung('capl_plank')
+  const P = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]
+  return ['m', 'w'].flatMap((g) => [8, 9, 10, 11, 12].map((alter) => {
+    const e = (s) => erst({ geschlecht: g, alter_von: alter, statistik: s })
+    const b = (s) => blind({ geschlecht: g, alter_von: alter, statistik: s })
+    return eintrag({
+      id: `plank-capl-${SEX[g]}-${alter}`,
+      gruppe: 'plank_kanada', test: 'plank_hold', kennzahl: 'durationSeconds', einheit: 's', kohorte: 'population',
+      vorgaben: { stopRule: 2 },
+      messverfahren: 'Unterarmstütz, eine Korrektur der Haltung erlaubt, Ende beim zweiten Verlust', land: 'Kanada',
+      bereich: 'Kinder aus elf Standorten, keine Zufallsauswahl',
+      alter: { min: alter, max: alter, angabeQuelle: `${alter} Jahre` }, geschlecht: SEX[g],
+      statistik: perzentile('Perzentile P5–P95 (GAMLSS)', P.map((p) => [p, beide(`CAPL ${g} ${alter} P${p}`, e(`p${p}`).wert, b(`P${p}`).wert)])),
+      n: beide(`CAPL ${g} ${alter} n`, e('p50').n, b('P50').n), nBedeutung: 'Personen je Lebensjahr und Geschlecht', qualitaet: 'C',
+      punkt: 'welle2/werte/plank_hold__eine_korrektur_capl.csv; blindlesung/capl_plank.csv',
+      ...beleg({
+        kurz: 'Tremblay et al.', band: 'BMC Public Health 18(Suppl 2):1036', jahr: 2018, doi: '10.1186/s12889-018-5891-x', pmid: '30285693',
+        titel: 'Physical literacy levels of Canadian children aged 8–12 years',
+      }),
+      fund: { tabelle: 'Additional file 3, Table 5', zeile: `${g === 'm' ? 'Boys' : 'Girls'}, ${alter}`, spalte: 'P5–P95 (s)' },
+    })
+  }))
+}
+
+/** Schwimmen, offizielle Wettkampfzeiten auf der 25-m-Bahn (Born et al. 2022, Supplementary 1, Querschnitt). */
+function schwimmen() {
+  const blind = blindlesung('born_schwimmen_kurzbahn')
+  const P = [5, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 95]
+  const TESTS = {
+    swim_50m: ['FR_50', 10], swim_100m: ['FR_100', 11], swim_400m: ['FR_400', 12],
+    swim_100m_backstroke: ['BA_100', 11], swim_100m_breaststroke: ['BR_100', 11], swim_100m_butterfly: ['BU_100', 11],
+  }
+  return Object.entries(TESTS).flatMap(([test, [blatt, ab]]) => {
+    const erst = csv(`welle2/werte/${test}__wettkampf_kurzbahn`)
+    const alter = [...Array.from({ length: 21 - ab }, (_, i) => [ab + i, ab + i]), [21, 26]]
+    return ['m', 'w'].flatMap((g) => alter.map(([von, bis]) => {
+      const name = `${g === 'm' ? 'M' : 'F'}_${blatt}_cross`
+      return eintrag({
+        id: `schwimmen-born-${test.replace('swim_', '')}-${SEX[g]}-${von}${bis > von ? `-${bis}` : ''}`,
+        gruppe: 'schwimmen_kurzbahn', test, kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better', kohorte: 'athlete', sport: 'swimming',
+        vorgaben: { raceTime: 1, poolLengthM: 25 },
+        messverfahren: 'Offizielle Wettkampfzeit auf der 25-m-Bahn, beste Zeit eines Jahres',
+        bereich: 'Wettkampfschwimmende in Europa, Jahresbestzeiten 2003–2019 (Querschnitt)',
+        alter: { min: von, max: bis, angabeQuelle: bis > von ? `${von}–${bis} Jahre` : `${von} Jahre` }, geschlecht: SEX[g],
+        statistik: perzentile('Perzentile P5–P95 (LMS); hohes Perzentil = schnelle Zeit', P.map((p) => [p, beide(`Born ${name} ${von} P${p}`,
+          erst({ tabelle: `Suppl. 1, Blatt ${name}`, alter_von: von, statistik: `p${p}` }).wert,
+          blind({ tabelle: `Supplementary 1, Blatt ${name}`, alter_von: von, statistik: `P${p}` }).wert)])),
+        nBedeutung: 'n je Altersstufe nicht angegeben', qualitaet: 'B',
+        punkt: `welle2/werte/${test}__wettkampf_kurzbahn.csv; blindlesung/born_schwimmen_kurzbahn.csv`,
+        ...BORN, fund: { tabelle: `Supplementary 1, Blatt ${name}`, zeile: bis > von ? `${von}-${bis}` : `${von}`, spalte: 'C5–C95' },
+      })
+    }))
+  })
+}
+
+/** Wingate 30 s, 7,5 % Bremslast, Fussball Griechenland (Nikolaidis et al. 2018, Table 3): mittlere Leistung. */
+function wingate() {
+  const erst = csv('welle2/werte/wingate_30s__monark75_fussball')
+  const blind = blindlesung('nikolaidis_wingate')
+  const P = [5, 10, 25, 50, 75, 90, 95]
+  // 21 Jahre: 28 Personen. Deshalb stehen Nachwuchs und Erwachsene in zwei Gruppen.
+  return [12, 13, 14, 15, 16, 17, 18, 19, 20, 22].map((alter) => {
+    const erw = alter === 22
+    const e = (p) => erst({ kennzahl: 'avgPowerW', alter_von: alter, statistik: `p${p}` })
+    const b = (p) => blind({ kennzahl: 'Mean power', einheit: 'W', alter_von: alter, statistik: `P${p}` })
+    return eintrag({
+      id: `wingate-nikolaidis-male-${erw ? 'ab22' : alter}`,
+      gruppe: erw ? 'wingate_fussball_erw' : 'wingate_fussball_jung', test: 'wingate_30s', kennzahl: 'avgPowerW', einheit: 'W', kohorte: 'athlete', sport: 'football',
+      ...(erw ? { niveau: { stufen: ['competitive'], angabeQuelle: 'Dritte und vierte Liga' } } : {}),
+      vorgaben: { brakeLoad: 75 },
+      messverfahren: 'Wingate 30 s, Bremslast 0,075 × Körpergewicht; Start und Haltung nicht genannt', geraet: 'Monark 874', land: 'Griechenland',
+      bereich: 'Fussballer aus Vereinen der Region Athen, Vorbereitungsphase 2009–2018',
+      alter: { min: alter, max: erw ? 39 : alter, angabeQuelle: erw ? '≥ 22 Jahre' : `${alter} Jahre`, ...(erw ? { annahme: 'Die Quelle nennt keine obere Grenze; 39 ist eine Annahme von KYDON.' } : {}) },
+      geschlecht: 'male',
+      statistik: perzentile('Perzentile P5–P95 der mittleren Leistung', P.map((p) => [p, beide(`Nikolaidis ${alter} P${p}`, e(p).wert, b(p).wert)])),
+      n: beide(`Nikolaidis ${alter} n`, e(50).n, b(50).n), nBedeutung: 'Personen je Altersgruppe (Table 2)', qualitaet: 'C',
+      punkt: 'welle2/werte/wingate_30s__monark75_fussball.csv; blindlesung/nikolaidis_wingate.csv',
+      ...beleg({
+        kurz: 'Nikolaidis et al.', band: 'Front Physiol 9:1619', jahr: 2018, doi: '10.3389/fphys.2018.01619', pmid: '30498457', pmcid: 'PMC6249309',
+        titel: 'Normative Data of the Wingate Anaerobic Test in 1 Year Age Groups of Male Soccer Players',
+      }),
+      fund: { tabelle: 'Table 3', zeile: 'Mean power (W), P5–P95', spalte: erw ? '≥ 22' : `${alter}` },
+    })
+  })
+}
+
+/** Griffkraft stehend, Mittel der Bestwerte beider Hände, Irland (GenoFit 2021, Table 2), 18–79 Jahre. */
+function griffStehend() {
+  const erst = csv('welle2/werte/grip_strength__stehend_genofit')
+  const blind = blindlesung('genofit_griffkraft')
+  const P = [5, 10, 25, 50, 75, 90, 95]
+  return ['m', 'w'].flatMap((g) => [[18, 29], [30, 39], [40, 49], [50, 59], [60, 69], [70, 79]].map(([von, bis]) => {
+    const e = (p) => erst({ geschlecht: g, alter_von: von, alter_bis: bis, statistik: `p${p}` })
+    const b = (p) => blind({ geschlecht: g, alter_von: von, alter_bis: bis, statistik: `P${p}` })
+    return eintrag({
+      id: `griff-genofit-${SEX[g]}-${von}-${bis}`,
+      gruppe: 'griff_stehend_irland', test: 'grip_strength', kennzahl: 'grip_mean_kg', einheit: 'kg', kohorte: 'population',
+      vorgaben: { posture: 2 },
+      messverfahren: 'Handkraft stehend, Arm gestreckt an der Seite, zwei Versuche je Hand; Mittel der Bestwerte beider Hände', geraet: 'Jamar digital', land: 'Irland',
+      bereich: 'Teilnehmende der GenoFit-Studie, zwei Kliniken, 2017–2020; keine Zufallsauswahl',
+      alter: { min: von, max: bis, angabeQuelle: `${von}–${bis} Jahre` }, geschlecht: SEX[g],
+      statistik: perzentile('Perzentile P5–P95 je Altersklasse', P.map((p) => [p, beide(`GenoFit ${g} ${von} P${p}`, e(p).wert, b(p).wert)])),
+      n: beide(`GenoFit ${g} ${von} n`, e(50).n, b(50).n), nBedeutung: 'Personen je Altersklasse und Geschlecht', qualitaet: 'C',
+      punkt: 'welle2/werte/grip_strength__stehend_genofit.csv; blindlesung/genofit_griffkraft.csv',
+      ...beleg({
+        kurz: 'GenoFit-Studie', band: 'GeroScience 43:2533–2546', jahr: 2021, doi: '10.1007/s11357-021-00410-5', pmid: '34213693', pmcid: 'PMC8599604',
+        titel: 'Grip strength performance from 9431 participants of the GenoFit study: normative data and associated factors',
+      }),
+      fund: { tabelle: 'Table 2', zeile: `${g === 'm' ? 'Men' : 'Women'}, ${von}–${bis}`, spalte: 'P5–P95 (kg)' },
+    })
+  }))
+}
+
+const QUELLEN = [
+  kraftdreikampf, vo2maxLaufband, vo2maxFahrrad, yoyo, cmjMatte, cmjOptisch, sprungMomo, sprungHandball,
+  klimmzug, sprungReichhoehe, liegestuetzGestreckt, liegestuetzKnie, lauf1000, rudern, squatJump, beepTest, medizinball, sprungFussball, crossfit, plank, schwimmen, wingate, griffStehend,
+]
 
 // --- Schreiben -------------------------------------------------------------------
 

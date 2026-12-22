@@ -344,7 +344,8 @@
     "station_total_s": "Die acht Stationen zusammen, ohne Läufe und Wechsel.",
     "run_decay_percent": "Wie viel langsamer die Läufe 7–8 waren als die Läufe 1–2, in Prozent. Kleiner heisst: das Tempo hält über das Rennen.",
     "total_actions": "Alle Aktionen über die Runden zusammen.",
-    "round_decay_percent": "Wie viel weniger Aktionen die letzte Runde hatte als die erste, in Prozent. Kleiner heisst: bis zum Ende gleichmässig."
+    "round_decay_percent": "Wie viel weniger Aktionen die letzte Runde hatte als die erste, in Prozent. Kleiner heisst: bis zum Ende gleichmässig.",
+    "grip_mean_kg": "Das Mittel aus dem Wert der stärkeren und der schwächeren Hand. Nur berechnet, wenn beide Hände gemessen wurden."
   },
   "pricing": {
     "eyebrow": "Profil",

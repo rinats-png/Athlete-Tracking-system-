@@ -533,7 +533,11 @@
     "takeOff": "Absprung",
     "punchType": "Schlagart",
     "bodySide": "Körperseite",
-    "pullGrip": "Griff"
+    "pullGrip": "Griff",
+    "raceTime": "Art der Zeit",
+    "brakeLoad": "Bremslast",
+    "stopRule": "Abbruchregel",
+    "pushUpForm": "Form des Liegestützes"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -557,6 +561,7 @@
     "totalThrows": "Würfe gesamt",
     "grip_relative": "Griffkraft je Körpergewicht",
     "grip_asymmetry_percent": "Seitenunterschied Griffkraft",
+    "grip_mean_kg": "Griffkraft, Mittel beider Hände",
     "load_relative": "Last je Körpergewicht",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP je kg",
@@ -2411,6 +2416,29 @@
       "1": "Obergriff",
       "2": "Neutralgriff",
       "3": "Untergriff"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Offizieller Wettkampf",
+      "2": "Test oder Training"
+    },
+    "brakeLoad": {
+      "75": "7,5 % des Körpergewichts",
+      "90": "9 % des Körpergewichts",
+      "100": "10 % des Körpergewichts"
+    },
+    "stopRule": {
+      "1": "Erstes Absinken der Hüfte",
+      "2": "Eine Korrektur erlaubt"
+    },
+    "pushUpForm": {
+      "1": "40 s, gestreckter Körper",
+      "2": "40 s, auf den Knien",
+      "3": "Ohne Zeitgrenze, gestreckter Körper",
+      "4": "Ohne Zeitgrenze, auf den Knien"
     }
   }
 }

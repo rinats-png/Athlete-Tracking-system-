@@ -533,7 +533,11 @@
     "takeOff": "Despegue",
     "punchType": "Tipo de golpe",
     "bodySide": "Lado del cuerpo",
-    "pullGrip": "Agarre"
+    "pullGrip": "Agarre",
+    "raceTime": "Tipo de tiempo",
+    "brakeLoad": "Carga de freno",
+    "stopRule": "Regla de parada",
+    "pushUpForm": "Forma de la flexión"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -557,6 +561,7 @@
     "totalThrows": "Proyecciones totales",
     "grip_relative": "Prensión por peso corporal",
     "grip_asymmetry_percent": "Asimetría de prensión",
+    "grip_mean_kg": "Fuerza de prensión, media de ambas manos",
     "load_relative": "Carga por peso corporal",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP por kg",
@@ -2411,6 +2416,29 @@
       "1": "Agarre prono",
       "2": "Agarre neutro",
       "3": "Agarre supino"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Competición oficial",
+      "2": "Test o entrenamiento"
+    },
+    "brakeLoad": {
+      "75": "7,5 % del peso corporal",
+      "90": "9 % del peso corporal",
+      "100": "10 % del peso corporal"
+    },
+    "stopRule": {
+      "1": "Primera caída de la cadera",
+      "2": "Una corrección permitida"
+    },
+    "pushUpForm": {
+      "1": "40 s, cuerpo recto",
+      "2": "40 s, sobre las rodillas",
+      "3": "Sin límite de tiempo, cuerpo recto",
+      "4": "Sin límite de tiempo, sobre las rodillas"
     }
   }
 }

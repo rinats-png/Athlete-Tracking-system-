@@ -533,7 +533,11 @@
     "takeOff": "Appel",
     "punchType": "Type de coup",
     "bodySide": "Côté du corps",
-    "pullGrip": "Prise"
+    "pullGrip": "Prise",
+    "raceTime": "Type de temps",
+    "brakeLoad": "Charge de freinage",
+    "stopRule": "Règle d'arrêt",
+    "pushUpForm": "Forme des pompes"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -557,6 +561,7 @@
     "totalThrows": "Projections totales",
     "grip_relative": "Force de préhension par poids de corps",
     "grip_asymmetry_percent": "Asymétrie de préhension",
+    "grip_mean_kg": "Force de préhension, moyenne des deux mains",
     "load_relative": "Charge par poids de corps",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP par kg",
@@ -2411,6 +2416,29 @@
       "1": "Pronation",
       "2": "Prise neutre",
       "3": "Supination"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Compétition officielle",
+      "2": "Test ou entraînement"
+    },
+    "brakeLoad": {
+      "75": "7,5 % du poids de corps",
+      "90": "9 % du poids de corps",
+      "100": "10 % du poids de corps"
+    },
+    "stopRule": {
+      "1": "Première chute des hanches",
+      "2": "Une correction permise"
+    },
+    "pushUpForm": {
+      "1": "40 s, corps tendu",
+      "2": "40 s, sur les genoux",
+      "3": "Sans limite de temps, corps tendu",
+      "4": "Sans limite de temps, sur les genoux"
     }
   }
 }

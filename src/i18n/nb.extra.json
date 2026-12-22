@@ -344,7 +344,8 @@
     "station_total_s": "De åtte stasjonene samlet, uten løp og overganger.",
     "run_decay_percent": "Hvor mye langsommere løp 7–8 var enn løp 1–2, i prosent. Lavere betyr: tempoet holder gjennom løpet.",
     "total_actions": "Alle aksjoner over rundene samlet.",
-    "round_decay_percent": "Hvor mange færre aksjoner siste runde hadde enn den første, i prosent. Lavere betyr: jevnt helt til slutt."
+    "round_decay_percent": "Hvor mange færre aksjoner siste runde hadde enn den første, i prosent. Lavere betyr: jevnt helt til slutt.",
+    "grip_mean_kg": "Gjennomsnittet av verdiene for den sterkeste og den svakeste hånden. Beregnes bare hvis begge hendene er målt."
   },
   "pricing": {
     "eyebrow": "Profil",

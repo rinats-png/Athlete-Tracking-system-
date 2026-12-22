@@ -240,7 +240,7 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
     subject: 'Beep-Test (20 m Shuttle Run) — internationale Kinder- und Jugendnormen',
     testSlugs: ['beep_test_20m'],
     reason:
-      'Für den 20-m-Shuttle-Run gibt es die grösste Normerhebung, die dieser Katalog kennt: 1.142.026 Kinder und Jugendliche von 9 bis 17 Jahren aus 50 Ländern, mit geschlechts- und altersgetrennten Zentilen. Die Zentiltabellen stehen nur in der Druckfassung; ein frei zugänglicher Volltext liegt nicht vor. Abgeschriebene oder geschätzte Zentile wären erfundene Werte mit einem echten Quellennamen darüber — das ist schlimmer als eine Lücke. Die Norm gilt ausserdem nur bis 17 Jahre; für Erwachsene beantwortet sie die Frage nicht.',
+      'Für den 20-m-Shuttle-Run gibt es die grösste Normerhebung, die dieser Katalog kennt: 1.142.026 Kinder und Jugendliche von 9 bis 17 Jahren aus 50 Ländern, mit geschlechts- und altersgetrennten Zentilen. Die Zentiltabellen stehen nur in der Druckfassung; ein frei zugänglicher Volltext liegt nicht vor. Abgeschriebene oder geschätzte Zentile wären erfundene Werte mit einem echten Quellennamen darüber — das ist schlimmer als eine Lücke. Die Norm gilt ausserdem nur bis 17 Jahre; für Erwachsene beantwortet sie die Frage nicht. Für 10 bis 18 Jahre zeigt die App stattdessen Werte von Schulkindern aus Galicien, nur zur Orientierung.',
     source: {
       study:
         'Tomkinson et al. 2017, Br J Sports Med 51(21):1545–1554 — internationale 20-m-Shuttle-Run-Normen, n = 1.142.026',
@@ -270,10 +270,10 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
     },
   },
   {
-    subject: 'Rudern 2000 m — keine publizierte Normerhebung gefunden',
+    subject: 'Rudern 2000 m — keine allgemeine Norm gefunden',
     testSlugs: ['row_2000m', 'row_1000m', 'ski_erg_1000m'],
     reason:
-      'Eine Suche nach Referenzwerten für die 2000-m-Ergometerzeit an einer benannten Gruppe blieb ohne Treffer. Was es gibt, sind Herstellerranglisten: grosse Bestände selbst eingetragener Zeiten ohne Prüfung, ohne beschriebene Grundgesamtheit und mit einer offensichtlichen Verzerrung — wer eine schlechte Zeit rudert, trägt sie seltener ein. Daraus ein Perzentil zu bilden hiesse, eine Selbstauswahl als Bevölkerung auszugeben.',
+      'Frei nutzbar sind nur zwei kleine Gruppen: Vereinsruderer von 15 bis 18 Jahren aus Ungarn und Teilnehmer einer internationalen Regatta. Die App zeigt deren Mittelwert, wo Alter, Geschlecht und Niveau passen. Eine Norm für alle anderen fehlt. Was es sonst gibt, sind Herstellerranglisten: grosse Bestände selbst eingetragener Zeiten ohne Prüfung, ohne beschriebene Grundgesamtheit und mit einer offensichtlichen Verzerrung — wer eine schlechte Zeit rudert, trägt sie seltener ein. Daraus ein Perzentil zu bilden hiesse, eine Selbstauswahl als Bevölkerung auszugeben.',
   },
 ]
 

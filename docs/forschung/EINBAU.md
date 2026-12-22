@@ -9,7 +9,7 @@ App misst, und ob daraus ein Vergleich wird: **eingebaut**, **mit Auflage eingeb
 - Nur mit zwei Lesungen, die Zelle für Zelle gleich sind, freier Lizenz (CC BY, CC0, gemeinfrei) und passendem Protokoll.
 - Beide Lesungen stammen von einer KI. **Eine menschliche Fachprüfung gibt es nicht**; so steht es am Vergleich.
   Der Prüfstatus im Bestand ist überall `zweitgelesen_mit_auflage`, `leser: ki`.
-- Die Zahlen übernimmt `scripts/buildReferenceBaseForschung.mjs` aus Dossiertabelle (Erstlesung) **und** Zweitlesung.
+- Die Zahlen übernimmt `scripts/buildReferenceBaseForschung.mjs` aus der Erstlesung (Dossier oder `welle2/`) **und** einer zweiten Lesung.
   Weicht eine Zelle ab, bricht es ab. `npm run check:refquellen` und `tests/referenzeinbau.spec.ts` prüfen den Bestand
   noch einmal gegen beide Dateien. Nichts ist von Hand übertragen, ergänzt oder geglättet.
 - Gesperrte Zellen fehlen. Liegt eine zwischen zwei gültigen Perzentilen, nennt die App dort nur den Bereich.
@@ -163,6 +163,36 @@ Orientierung statt Stufe: 40 bis 91 Personen je Gruppe, ein Land, Reife nicht er
 **Nicht eingebaut:** Standweitsprung Galicien (Iglesias-Soler et al. 2021). Für dieselbe Altersgruppe stünden sonst zwei
 Bevölkerungen mit verschiedenen Rängen nebeneinander; die deutsche Stichprobe ist gewichtet, die spanische nicht zufällig.
 
+### Gruppe C und Welle 2: weitere Tests (Stand 2026-12-22T21:00)
+
+Alle Quellen CC BY 4.0. Erstlesung ist die Dossiertabelle oder `welle2/`, dazu eine zweite, unabhängige Lesung (`blindlesung/`), bei vier
+Quellen eine dritte (`zweitlesung/`). Jede übernommene Zelle ist in allen vorhandenen Lesungen gleich, sonst bricht das Skript ab.
+
+| Test | Quelle, Gruppe | Was fehlte | Wie gelöst | Bindung |
+|---|---|---|---|---|
+| Beep-Test | Iglesias-Soler 2021 (DAFIS), Galicien, 10–18 J. | Quelle zählt volle Stufen, Perzentile sind geglättet | Messwert auf die volle Stufe abgerundet; Mädchen 18 J. ohne P5 | Orientierung |
+| Medizinballwurf sitzend | Ramos 2021, Basketball, Jungen 13–15 J. | Ballgewicht; 2 statt 3 Versuche | Vorgabe `ballKg = 2`; 16 J. (27 Personen) fehlt | Orientierung |
+| Standweitsprung | Nowak 2024, Fussballakademie, Jungen 12–16 J. | Messpunkt offen, 2 statt 3 Versuche, cm | Hinweis; cm in m | Orientierung |
+| Fran, Grace | Mangine 2018, CrossFit-Profile | selbst gemeldet; Frauenlast bei Fran 24,5 statt 30 kg | nur Gruppenmittel; Fran nur Männer; Alter ab 35 bis 59 angenommen | Mittelwert |
+| Klimmzüge | Aandstad 2021, Musterung Norwegen, 17–21 J. | Griff offen | Vorgabe Obergriff; Balken statt Stange im Hinweis; Frauen erst ab P90 | Orientierung |
+| Sprungreichhöhe | Kjær 2016, Norwegen, ab 30 J. | Stand oder Anlauf offen | Vorgabe «aus dem Stand»; nur Quartile | Orientierung |
+| Modifizierter Liegestütz | Kjær 2016, Norwegen | Form und Zeit offen | Vorgabe 40 s gestreckt oder 40 s auf den Knien, getrennte Gruppen; Klassen unter 30 Personen fehlen | Orientierung |
+| Squat Jump | Jiménez-Reyes 2018, Handball Elite, Fussball halbprofessionell, Männer | Haltezeit offen | Vorgabe 2 s, optisches Verfahren; Meter in cm (Spalte der Quelle falsch beschriftet) | Mittelwert |
+| 1000 m Lauf | Li 2023 (Schüler 13–18 J.), Yin 2025 (Studenten 18–24 J.), China, männlich | – | 18-Jährige sehen beide Gruppen, getrennt benannt | Mittelwert |
+| Rudern 2000 m | Podstawski 2022 (Zeit, Verein, 15–18 J.), Suszter 2026 (Watt, Elite, Männer) | Einheit Dezimalminuten, Dämpfer offen | in Sekunden umgerechnet; Verfahren Ergometer-Anzeige; Niveau verlangt; ab 19 bis 39 angenommen | Mittelwert |
+| Schwimmen 50, 100, 400 m Freistil, 100 m Rücken, Brust, Schmetterling | Born 2022, Europa, 10–26 J. | Bahnlänge; Wettkampf oder Test | Vorgaben 25-m-Bahn und Wettkampfzeit; nur Querschnitt; Quelle nutzt Jahresbestzeiten | Orientierung |
+| Unterarmstütz | Tremblay 2018 (CAPL), Kanada, 8–12 J. | Abbruchregel | Vorgabe «eine Korrektur erlaubt» | Orientierung |
+| Wingate 30 s | Nikolaidis 2018, Fussball, Griechenland, Männer | Bremslast | Vorgabe 7,5 %; 21 J. (28 Personen) fehlt; ab 22 bis 39 angenommen | Orientierung |
+| Griffkraft stehend | GenoFit 2021, Irland, 18–79 J. | Haltung; Kennzahl | Vorgabe stehend; neue Kennzahl «Mittel beider Hände» | Orientierung |
+
+Schwimmen gilt für die vier Beckendisziplinen, nicht für Freiwasser oder Triathlon. Alle Vorgaben sind Pflicht: ohne Angabe erscheint kein Vergleich, sondern der Grund.
+«Orientierung» heisst: Perzentil mit Hinweis, keine Stufe, kein Profil.
+
+### Griffkraft: an die Körperhaltung gebunden (Stand 2026-12-22T20:00)
+
+Die sitzend gemessenen Gruppen gelten nur noch für sitzende Messungen, die internationale Gruppe aus gemischter Haltung nur zur
+Orientierung. Der Vergleich zum Fechten ist zurückgezogen. Frühere Fassungen liegen im Archiv.
+
 ## Bestehende Vergleiche berichtigt
 
 ### Auswahl: Abweichung und fehlende Angabe
@@ -206,33 +236,28 @@ Die untere Grenze 18 der Junioren steht nicht in der Quelle; sie ist eine **Anna
 | Beep-Test Zagreb, Beep-Test FUPRECOL | n widersprüchlich; Höhenlage und Shuttle-Summe |
 | FRIEND | Nutzung nicht geklärt, fortgeschriebene Dekaden |
 | T-Test | die Quelle nennt die Kursmasse nicht |
-| Wingate | Bremslast in der App nicht festgelegt; nur eine Lesung |
+| Wingate, Ermüdungsindex (Nikolaidis) | Formel der Quelle nicht mit der App abgeglichen |
 | Frauenfussball-Metaanalyse | enthält zurückgezogene Studien |
 | OpenPowerlifting, eigene Auswertung | Regel bei gleichem Total offen, verschiebt 49 Werte |
 | US-Army-Werte | Anforderung einer Organisation, keine Leistungsnorm; eigener Schritt |
 | Fran, Frauen | App 30 kg, Quelle 24,5 kg |
-| Kjær 2016 | zweitgelesen (`sprung-mobilitaet.json`); EINBAULISTE sagt «eine Lesung». Die Tests bräuchten eine Protokolländerung |
+| Squat Jump Futsal (Jiménez-Reyes) | die App hat keine Sportart Futsal; nicht auf Fussball übertragen |
+| CMJ mit Armschwung (Moreno) | Vorabfassung «Article in Press»; Abgleich mit der Endfassung steht aus |
+| Reissen und Stossen (Gillen) | Gewichtsklassen 2018–2023; der Weltverband hat sie zum 1.6.2025 und 1.8.2026 geändert ([Mai 2025](https://iwf.sport/2025/05/08/update-on-iwf-bodyweight-categories/), [August 2026](https://iwf.sport/2026/08/05/iwf-establishes-world-standards-for-the-new-bodyweight-categories/)) |
+| Sprint 10, 20, 30 m | Gruppen nach Reife statt Alter |
+| Rumpfbeuger nach McGill | Geschlechter in der Quelle zusammen |
+| 30-15 IFT, Burpee-Test 3 min | nur Reliabilität, keine Vergleichswerte |
+| Unterarmstütz, weitere Quellen | Abbruchregel oder Nutzung offen |
 
-## Übergabe: was noch fehlt
+Weitere Funde der Welle 2 mit eigener Variante (Klimmzug mit Zusatzlast, Farmers Carry, Bronco, Laktatstufentest, Kraft-Geschwindigkeits-Profil
+auf dem Ergometer, 10RM, Marathon u. a.) stehen je Test in [TESTSTATUS.md](TESTSTATUS.md) unter «Testvariante möglich».
 
-**Reihenfolge und Festlegungen**
-
-1. **Beep-Test, 10–18 Jahre** (DAFIS, 10.3389/fpsyg.2021.627834). Drei gleiche Lesungen: Dossier C11 §4.3, `jugend.json` (dritte
-   Quelle im Feld `quellen`), `dafis_20msrt.csv`. Bindung Orientierung; Verfahren `audio_protocol`, Fassung 1.0; `abrunden: 1`, weil
-   die Quelle nur volle Stufen zählt; Mädchen 18 ohne P5. Gruppe heisst «Schulkinder in Galicien, Spanien». Die Quelle sagt nicht,
-   ob das Alter vollendet ist: als `annahme` vermerken. Der Hinweis sollte sagen, dass die letzte ganz gelaufene Stufe zählt. Den
-   Lückentext zu Tomkinson in `references.ts` ergänzen, nicht löschen (`tests/referenceGaps.spec.ts` verlangt ihn samt DOI).
-2. **Medizinballwurf sitzend, 2 kg** (Ramos, Basketball, Jungen 13–16) und **Weitsprung Fussball 12–16** (Nowak, 2 statt 3
-   Versuche, Messpunkt offen, cm → m). Zweitlesung `sportarten.json` war **nicht blind**. Vor dem Einbau prüfen, ob die Werte in
-   Dossier **und** Zweitlesung stehen; bei nur einer Lesung nicht einbauen. Ballgewicht als Vorgabe `ballKg: 2`. Ramos 15 Jahre P10
-   steht im Original als «5,31»: Zelle prüfen oder auslassen.
-3. **Fran (nur Männer) und Grace** (Mangine, 10.1186/s40798-018-0156-x), höchstens als Mittelwertvergleich für die CrossFit-Gruppe.
-   Im Hinweis nennen, dass die Zeiten selbst gemeldet sind. Kleiner ist besser: Vorzeichen und Wortlaut des Abstands prüfen.
+## Übergabe: weitere Quellen einbauen
 
 **Ablauf je Quelle**
 
-1. Funktion in `scripts/buildReferenceBaseForschung.mjs` und Eintrag in `QUELLEN`; `VERSION` erhöhen. `beide` vergleicht zwei
-   Lesungen, `drei` zusätzlich die blinde.
+1. Funktion in `scripts/buildReferenceBaseForschung.mjs` und Eintrag in `QUELLEN`; `VERSION` erhöhen. `csv` liest `welle2/`, `beide` vergleicht zwei
+   Lesungen, `drei` drei.
 2. Name und Hinweis in `texte.ts`, Bindung in `referencesBase.ts`, Einheit und Grenzen in `check.ts` (`KENNZAHLEN`), sechs
    Übersetzungen in `src/i18n/content`.
 3. `REFERENCE_VERSION` erhöhen, dann `node scripts/checkReferenceBase.mjs --stand`. Ändert sich eine **bestehende** Regel, auch nur

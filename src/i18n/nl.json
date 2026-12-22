@@ -533,7 +533,11 @@
     "takeOff": "Afzet",
     "punchType": "Stoottype",
     "bodySide": "Lichaamszijde",
-    "pullGrip": "Greep"
+    "pullGrip": "Greep",
+    "raceTime": "Soort tijd",
+    "brakeLoad": "Remlast",
+    "stopRule": "Stopregel",
+    "pushUpForm": "Vorm van de push-up"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -557,6 +561,7 @@
     "totalThrows": "Totaal worpen",
     "grip_relative": "Knijpkracht per lichaamsgewicht",
     "grip_asymmetry_percent": "Knijpkracht-asymmetrie",
+    "grip_mean_kg": "Knijpkracht, gemiddelde van beide handen",
     "load_relative": "Belasting per lichaamsgewicht",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP per kg",
@@ -2411,6 +2416,29 @@
       "1": "Bovenhands",
       "2": "Neutrale greep",
       "3": "Onderhands"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiële wedstrijd",
+      "2": "Test of training"
+    },
+    "brakeLoad": {
+      "75": "7,5 % van het lichaamsgewicht",
+      "90": "9 % van het lichaamsgewicht",
+      "100": "10 % van het lichaamsgewicht"
+    },
+    "stopRule": {
+      "1": "Eerste daling van de heupen",
+      "2": "Eén correctie toegestaan"
+    },
+    "pushUpForm": {
+      "1": "40 s, gestrekt lichaam",
+      "2": "40 s, op de knieën",
+      "3": "Zonder tijdslimiet, gestrekt lichaam",
+      "4": "Zonder tijdslimiet, op de knieën"
     }
   }
 }

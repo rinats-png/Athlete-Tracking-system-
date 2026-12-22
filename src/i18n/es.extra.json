@@ -344,7 +344,8 @@
     "station_total_s": "Las ocho estaciones juntas, sin carreras ni transiciones.",
     "run_decay_percent": "Cuánto más lentas fueron las carreras 7–8 que las carreras 1–2, en porcentaje. Menor significa: el ritmo se mantiene a lo largo de la carrera.",
     "total_actions": "Todas las acciones de los asaltos juntas.",
-    "round_decay_percent": "Cuántas acciones menos tuvo el último asalto que el primero, en porcentaje. Menor significa: regular hasta el final."
+    "round_decay_percent": "Cuántas acciones menos tuvo el último asalto que el primero, en porcentaje. Menor significa: regular hasta el final.",
+    "grip_mean_kg": "La media de los valores de la mano más fuerte y la más débil. Solo se calcula si se midieron ambas manos."
   },
   "pricing": {
     "eyebrow": "Perfil",

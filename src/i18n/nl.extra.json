@@ -344,7 +344,8 @@
     "station_total_s": "De acht stations samen, zonder loopstukken en wissels.",
     "run_decay_percent": "Hoeveel langzamer loopstukken 7–8 waren dan loopstukken 1–2, in procenten. Kleiner betekent: het tempo houdt stand over de race.",
     "total_actions": "Alle acties over de rondes samen.",
-    "round_decay_percent": "Hoeveel minder acties de laatste ronde had dan de eerste, in procenten. Kleiner betekent: gelijkmatig tot het einde."
+    "round_decay_percent": "Hoeveel minder acties de laatste ronde had dan de eerste, in procenten. Kleiner betekent: gelijkmatig tot het einde.",
+    "grip_mean_kg": "Het gemiddelde van de waarden van de sterkste en de zwakste hand. Alleen berekend als beide handen zijn gemeten."
   },
   "pricing": {
     "eyebrow": "Profiel",

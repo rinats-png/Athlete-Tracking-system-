@@ -533,7 +533,11 @@
     "takeOff": "Avstamp",
     "punchType": "Slagtyp",
     "bodySide": "Kroppssida",
-    "pullGrip": "Grepp"
+    "pullGrip": "Grepp",
+    "raceTime": "Typ av tid",
+    "brakeLoad": "Bromslast",
+    "stopRule": "Stoppregel",
+    "pushUpForm": "Armhävningens form"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -557,6 +561,7 @@
     "totalThrows": "Totalt antal kast",
     "grip_relative": "Greppstyrka per kroppsvikt",
     "grip_asymmetry_percent": "Greppasymmetri",
+    "grip_mean_kg": "Greppstyrka, medelvärde av båda händerna",
     "load_relative": "Belastning per kroppsvikt",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP per kg",
@@ -2411,6 +2416,29 @@
       "1": "Överhandsgrepp",
       "2": "Neutralt grepp",
       "3": "Underhandsgrepp"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiell tävling",
+      "2": "Test eller träning"
+    },
+    "brakeLoad": {
+      "75": "7,5 % av kroppsvikten",
+      "90": "9 % av kroppsvikten",
+      "100": "10 % av kroppsvikten"
+    },
+    "stopRule": {
+      "1": "Första sänkningen av höfterna",
+      "2": "En korrigering tillåten"
+    },
+    "pushUpForm": {
+      "1": "40 s, rak kropp",
+      "2": "40 s, på knä",
+      "3": "Utan tidsgräns, rak kropp",
+      "4": "Utan tidsgräns, på knä"
     }
   }
 }

@@ -1687,9 +1687,9 @@
     "en": "Isometric trunk endurance. In combat sports, trail and endurance disciplines the quantity that efficiency over duration depends on.",
     "de": "Isometrische Rumpfausdauer. In Kampfsport, Trail und Ausdauerdisziplinen die Grösse, an der der Wirkungsgrad über die Dauer hängt."
   },
-  "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure.": {
-    "en": "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure.",
-    "de": "Unterarme und Fussspitzen, Körper in einer Linie. Gemessen wird bis zum ersten sichtbaren Absinken der Hüfte, nicht bis zum Abbruch."
+  "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure. If one correction is allowed and the clock stops only at the second drop, state this under “Stopping rule”.": {
+    "en": "Forearms and toes, body in one line. Timed to the first visible drop of the hips, not to failure. If one correction is allowed and the clock stops only at the second drop, state this under “Stopping rule”.",
+    "de": "Unterarme und Fussspitzen, Körper in einer Linie. Gemessen wird bis zum ersten sichtbaren Absinken der Hüfte, nicht bis zum Abbruch. Wird eine Korrektur erlaubt und erst beim zweiten Absinken gestoppt, gib das unter «Abbruchregel» an."
   },
   "Mat, stopwatch": {
     "en": "Mat, stopwatch",
@@ -1979,9 +1979,9 @@
     "en": "A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.",
     "de": "Kurzdistanz mit hohem anaeroben Anteil. Trennt Schwimmer mit gleicher Grundlagenausdauer über Antritt und Wendetechnik."
   },
-  "From a dive start, maximal effort. Record the pool length — short and long course differ by several seconds.": {
-    "en": "From a dive start, maximal effort. Record the pool length — short and long course differ by several seconds.",
-    "de": "Aus dem Startsprung, maximale Zeit. Bahnlänge in der Notiz festhalten — Kurz- und Langbahn unterscheiden sich um mehrere Sekunden."
+  "Freestyle from a dive start, maximal effort. State the pool length: short and long course differ by several seconds.": {
+    "en": "Freestyle from a dive start, maximal effort. State the pool length: short and long course differ by several seconds.",
+    "de": "Freistil aus dem Startsprung, maximale Zeit. Bahnlänge angeben: Kurz- und Langbahn unterscheiden sich um mehrere Sekunden."
   },
   "Pool lane, stopwatch": {
     "en": "Pool lane, stopwatch",
@@ -1999,9 +1999,9 @@
     "en": "The most common distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.",
     "de": "Die gebräuchlichste Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung."
   },
-  "Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.": {
-    "en": "Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.",
-    "de": "Gleichmässig eingeteilt, maximale Zeit. Bahnlänge und ob mit Neoprenanzug geschwommen wurde gehören in die Notiz."
+  "Freestyle, evenly paced, maximal effort. State the pool length; whether a wetsuit was worn belongs in the note.": {
+    "en": "Freestyle, evenly paced, maximal effort. State the pool length; whether a wetsuit was worn belongs in the note.",
+    "de": "Freistil, gleichmässig eingeteilt, maximale Zeit. Bahnlänge angeben; ob mit Neoprenanzug geschwommen wurde, gehört in die Notiz."
   },
   "Incremental swim test": {
     "en": "Incremental swim test",
@@ -6107,9 +6107,9 @@
     "en": "Upper-body muscular endurance.",
     "de": "Oberkörper-Kraftausdauer."
   },
-  "Assume the standardised modified starting position. Lower the chest to a defined depth. Push up fully.": {
-    "en": "Assume the standardised modified starting position. Lower the chest to a defined depth. Push up fully.",
-    "de": "Standardisierte modifizierte Ausgangsposition einnehmen. Brust bis definierte Tiefe absenken. Vollständig hochdrücken."
+  "Choose the form first; only equal forms are comparable. 40-second form: lie prone, touch your hips with both hands, then push up and place one hand on the other at the top. A repetition counts only with straight elbows.": {
+    "en": "Choose the form first; only equal forms are comparable. 40-second form: lie prone, touch your hips with both hands, then push up and place one hand on the other at the top. A repetition counts only with straight elbows.",
+    "de": "Zuerst die Form wählen; nur gleiche Formen sind vergleichbar. 40-Sekunden-Form: Bauchlage, beide Hände berühren die Hüfte, dann hochdrücken und oben eine Hand auf die andere legen. Erst mit gestreckten Ellbogen zählt die Wiederholung."
   },
   "Mat, counter": {
     "en": "Mat, counter",
@@ -8866,5 +8866,141 @@
   "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": {
     "en": "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.",
     "de": "Peak Torque Nm und ggf. Flexor/Extensor-Verhältnis. Die App hat dafür keine Norm."
+  },
+  "Overhand grip, from straight arms, no swing. The source used a beam instead of a bar. Fitter people are over-represented at conscription testing. There, 10 to 20% of the men and 80 to 90% of the women managed no pull-up.": {
+    "en": "Overhand grip, from straight arms, no swing. The source used a beam instead of a bar. Fitter people are over-represented at conscription testing. There, 10 to 20% of the men and 80 to 90% of the women managed no pull-up.",
+    "de": "Obergriff, aus gestreckten Armen, ohne Schwung. In der Quelle an einem gewölbten Balken statt an einer Stange. Bei der Musterung sind Fittere überrepräsentiert. 10 bis 20 % der Männer und 80 bis 90 % der Frauen schafften dort keinen Klimmzug."
+  },
+  "Jump height from reach height, from standing. The source does not state number of attempts, scoring or arm swing. It publishes only the marks P25 and P75, so there is no exact percentile in between.": {
+    "en": "Jump height from reach height, from standing. The source does not state number of attempts, scoring or arm swing. It publishes only the marks P25 and P75, so there is no exact percentile in between.",
+    "de": "Sprunghöhe aus Reichhöhe, aus dem Stand. Zahl der Versuche, Wertung und Armschwung nennt die Quelle nicht. Sie veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil."
+  },
+  "Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average.": {
+    "en": "Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average.",
+    "de": "Teil einer Testreihe in Schule oder Hochschule; Bahn, Zahl der Versuche und Pausen davor nennt die Quelle nicht. Die Werte gelten für die benannte Gruppe in China und nur für Männer und Jungen; deshalb nur der Abstand zum Mittel."
+  },
+  "Measured on a Concept2. The source does not state damper setting or number of attempts. Licensed rowers from seven clubs, 36 to 55 people per group; therefore only the distance to the average.": {
+    "en": "Measured on a Concept2. The source does not state damper setting or number of attempts. Licensed rowers from seven clubs, 36 to 55 people per group; therefore only the distance to the average.",
+    "de": "Auf dem Concept2 gemessen. Dämpfer und Zahl der Versuche nennt die Quelle nicht. Lizenzierte Ruderer aus sieben Vereinen, 36 bis 55 Personen je Gruppe; deshalb nur der Abstand zum Mittel."
+  },
+  "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average.": {
+    "en": "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average.",
+    "de": "Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel."
+  },
+  "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average.": {
+    "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average.",
+    "de": "Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel."
+  },
+  "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.": {
+    "en": "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.",
+    "de": "Die Quelle zählt nur ganz gelaufene Stufen; die App rundet deine Stufe dafür ab. Schulkinder aus einer Region, keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only.": {
+    "en": "2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only.",
+    "de": "Ball 2 kg, sitzend mit dem Rücken an der Wand, bester von zwei Versuchen. Beinstellung und Messpunkt nennt die Quelle nicht. Spieler aus Regionalauswahlen; das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "With arm swing, best of two attempts; the app uses the best of three. The source does not state the measuring point. Players from a single academy; the percentile is therefore for orientation only.": {
+    "en": "With arm swing, best of two attempts; the app uses the best of three. The source does not state the measuring point. Players from a single academy; the percentile is therefore for orientation only.",
+    "de": "Mit Armschwung, bester von zwei Versuchen; die App wertet den besten von drei. Den Messpunkt nennt die Quelle nicht. Spieler einer einzigen Akademie; das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average.": {
+    "en": "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average.",
+    "de": "Selbst eingetragene Bestzeiten aus Online-Profilen, niemand hat sie überprüft. Der Vergleich gilt nur mit der Standardlast der Anleitung. Wie viele Personen je Workout zählen, nennt die Quelle nicht; deshalb nur der Abstand zum Mittel."
+  },
+  "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high.": {
+    "en": "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high.",
+    "de": "Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch."
+  },
+  "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only.": {
+    "en": "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only.",
+    "de": "Offizielle Wettkampfzeiten auf der 25-m-Bahn, bei 50, 100 und 400 m ohne Lagenangabe Freistil. Verglichen wird mit den Jahresbestzeiten 2003 bis 2019; ein einzelnes Rennen fällt dagegen meist etwas tiefer aus. Das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "One correction of posture is allowed; the test ends at the second loss of form. Children from eleven sites, not a random sample; for boys the values do not change evenly with age. The percentile is therefore for orientation only.": {
+    "en": "One correction of posture is allowed; the test ends at the second loss of form. Children from eleven sites, not a random sample; for boys the values do not change evenly with age. The percentile is therefore for orientation only.",
+    "de": "Eine Korrektur der Haltung ist erlaubt, beim zweiten Verlust endet der Test. Kinder aus elf Orten, keine Zufallsauswahl; bei den Jungen verlaufen die Werte nicht gleichmässig mit dem Alter. Das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only.": {
+    "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only.",
+    "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts; the app measures with a bent elbow. Not a random sample. The percentile is therefore for orientation only.": {
+    "en": "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts; the app measures with a bent elbow. Not a random sample. The percentile is therefore for orientation only.",
+    "de": "Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche; die App misst mit gebeugtem Ellbogen. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Conscription testing in Norway, 17 to 21 years": {
+    "en": "Conscription testing in Norway, 17 to 21 years",
+    "de": "Musterung in Norwegen, 17 bis 21 Jahre"
+  },
+  "Adults in Norway, jump and reach": {
+    "en": "Adults in Norway, jump and reach",
+    "de": "Erwachsene in Norwegen, Sprung mit Reichhöhe"
+  },
+  "Male school students in rural China, 2019": {
+    "en": "Male school students in rural China, 2019",
+    "de": "Schüler im ländlichen China, 2019"
+  },
+  "Male university students in Jiangsu, China, 2021": {
+    "en": "Male university students in Jiangsu, China, 2021",
+    "de": "Studenten in Jiangsu, China, 2021"
+  },
+  "Rowing, clubs in Hungary": {
+    "en": "Rowing, clubs in Hungary",
+    "de": "Rudern, Vereine in Ungarn"
+  },
+  "Men's rowing, national elite from ten countries": {
+    "en": "Men's rowing, national elite from ten countries",
+    "de": "Rudern Männer, nationale Spitze aus zehn Ländern"
+  },
+  "Men's handball, international level: squat jump": {
+    "en": "Men's handball, international level: squat jump",
+    "de": "Handball Männer, internationales Niveau: Squat Jump"
+  },
+  "Men's football, semi-professional: squat jump": {
+    "en": "Men's football, semi-professional: squat jump",
+    "de": "Fussball Männer, halbprofessionell: Squat Jump"
+  },
+  "Schoolchildren in Galicia, Spain": {
+    "en": "Schoolchildren in Galicia, Spain",
+    "de": "Schulkinder in Galicien, Spanien"
+  },
+  "Youth basketball, regional selections in Portugal": {
+    "en": "Youth basketball, regional selections in Portugal",
+    "de": "Basketball-Nachwuchs, Regionalauswahlen in Portugal"
+  },
+  "Youth football, one academy in Poland": {
+    "en": "Youth football, one academy in Poland",
+    "de": "Fussball-Nachwuchs, eine Akademie in Polen"
+  },
+  "CrossFit profiles, self-reported times": {
+    "en": "CrossFit profiles, self-reported times",
+    "de": "CrossFit-Profile, selbst gemeldete Zeiten"
+  },
+  "Adults in Norway, 40 s with straight body": {
+    "en": "Adults in Norway, 40 s with straight body",
+    "de": "Erwachsene in Norwegen, 40 s gestreckt"
+  },
+  "Women in Norway, 40 s on the knees": {
+    "en": "Women in Norway, 40 s on the knees",
+    "de": "Frauen in Norwegen, 40 s auf den Knien"
+  },
+  "Competitive swimming in Europe, 25 m pool": {
+    "en": "Competitive swimming in Europe, 25 m pool",
+    "de": "Wettkampfschwimmen in Europa, 25-m-Bahn"
+  },
+  "Children in Canada, 8 to 12 years": {
+    "en": "Children in Canada, 8 to 12 years",
+    "de": "Kinder in Kanada, 8 bis 12 Jahre"
+  },
+  "Male football players in Greece, 12 to 20 years": {
+    "en": "Male football players in Greece, 12 to 20 years",
+    "de": "Fussballer in Griechenland, 12 bis 20 Jahre"
+  },
+  "Male football players in Greece, 3rd and 4th division, from 22 years": {
+    "en": "Male football players in Greece, 3rd and 4th division, from 22 years",
+    "de": "Fussballer in Griechenland, 3. und 4. Liga, ab 22 Jahren"
+  },
+  "Adults in Ireland, measured standing": {
+    "en": "Adults in Ireland, measured standing",
+    "de": "Erwachsene in Irland, stehend gemessen"
   }
 }

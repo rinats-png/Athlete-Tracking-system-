@@ -469,6 +469,8 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     primaryUnit: "s",
     fields: [
       { key: 'durationSeconds', type: 'number', unit: "s", required: true, min: 15, max: 120, step: 0.01 },
+      variantField('raceTime'),
+      variantField('poolLengthM'),
       RPE,
     ],
     protocol: { mode: 'stopwatch', targetDistanceM: 50 },
@@ -749,6 +751,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     primaryUnit: "Wdh.",
     fields: [
       { key: 'reps', type: 'integer', unit: "Wdh.", required: true, min: 0, max: 150 },
+      variantField('pushUpForm'),
       RPE,
     ],
     protocol: { mode: 'attempts', attempts: 1 },
@@ -758,7 +761,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     name: { de: "Modifizierter Liegestütztest", en: "Modified push-up test" },
     shortName: { de: "Mod. Liegestütz", en: "Modified push-up" },
     summary: { de: "Oberkörper-Kraftausdauer.", en: "Upper-body muscular endurance." },
-    instructions: { de: "Standardisierte modifizierte Ausgangsposition einnehmen. Brust bis definierte Tiefe absenken. Vollständig hochdrücken.", en: "Assume the standardised modified starting position. Lower the chest to a defined depth. Push up fully." },
+    instructions: { de: "Zuerst die Form wählen; nur gleiche Formen sind vergleichbar. 40-Sekunden-Form: Bauchlage, beide Hände berühren die Hüfte, dann hochdrücken und oben eine Hand auf die andere legen. Erst mit gestreckten Ellbogen zählt die Wiederholung.", en: "Choose the form first; only equal forms are comparable. 40-second form: lie prone, touch your hips with both hands, then push up and place one hand on the other at the top. A repetition counts only with straight elbows." },
     equipmentIds: [['mat'], ['counter']],
     equipment: { de: "Matte, Zähler", en: "Mat, counter" },
   },

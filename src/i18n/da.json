@@ -533,7 +533,11 @@
     "takeOff": "Afsæt",
     "punchType": "Slagtype",
     "bodySide": "Kropsside",
-    "pullGrip": "Greb"
+    "pullGrip": "Greb",
+    "raceTime": "Type tid",
+    "brakeLoad": "Bremsebelastning",
+    "stopRule": "Stopregel",
+    "pushUpForm": "Armbøjningens form"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -557,6 +561,7 @@
     "totalThrows": "Kast i alt",
     "grip_relative": "Gribestyrke pr. kropsvægt",
     "grip_asymmetry_percent": "Gribeasymmetri",
+    "grip_mean_kg": "Gribestyrke, gennemsnit af begge hænder",
     "load_relative": "Belastning pr. kropsvægt",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP pr. kg",
@@ -2411,6 +2416,29 @@
       "1": "Overhåndsgreb",
       "2": "Neutralt greb",
       "3": "Underhåndsgreb"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiel konkurrence",
+      "2": "Test eller træning"
+    },
+    "brakeLoad": {
+      "75": "7,5 % af kropsvægten",
+      "90": "9 % af kropsvægten",
+      "100": "10 % af kropsvægten"
+    },
+    "stopRule": {
+      "1": "Første fald i hofterne",
+      "2": "Én korrektion tilladt"
+    },
+    "pushUpForm": {
+      "1": "40 s, strakt krop",
+      "2": "40 s, på knæene",
+      "3": "Uden tidsgrænse, strakt krop",
+      "4": "Uden tidsgrænse, på knæene"
     }
   }
 }

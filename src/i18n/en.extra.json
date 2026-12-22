@@ -344,7 +344,8 @@
     "station_total_s": "The eight stations together, without runs and transitions.",
     "run_decay_percent": "How much slower runs 7–8 were than runs 1–2, in per cent. Smaller means: the pace holds over the race.",
     "total_actions": "All actions across the rounds together.",
-    "round_decay_percent": "How many fewer actions the last round had than the first, in per cent. Smaller means: even through to the end."
+    "round_decay_percent": "How many fewer actions the last round had than the first, in per cent. Smaller means: even through to the end.",
+    "grip_mean_kg": "The average of the values of the stronger and the weaker hand. Calculated only if both hands were measured."
   },
   "pricing": {
     "eyebrow": "Profile",

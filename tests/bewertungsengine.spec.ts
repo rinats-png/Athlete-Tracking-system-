@@ -345,7 +345,13 @@ test('jeder Eintrag: Eintragswerte ergeben genau ihr Perzentil, daneben nie extr
       for (const w of werte) {
         // Gleiche Werte an mehreren Stützstellen: die höchste zählt.
         const soll = Math.max(...punkte.filter((_, i) => werte[i] === w))
-        pruefe(Math.abs((von(w).p ?? NaN) - soll) < 1e-9, () => `${id}: ${w} ergibt P${von(w).p} statt P${soll}`)
+        const p = (eintrag: typeof e) => {
+          const c = compareToEntry(eintrag, w, richtung)
+          return e.orientationOnly ? c.orientationPercentile : c.percentile
+        }
+        pruefe(Math.abs((p({ ...e, valueFloor: undefined }) ?? NaN) - soll) < 1e-9, () => `${id}: ${w} ergibt P${p({ ...e, valueFloor: undefined })} statt P${soll}`)
+        // Abgerundet auf ganze Stufen (Quelle mit geglätteten Zwischenwerten): nie besser als die Quelle.
+        pruefe(e.valueFloor && w % e.valueFloor !== 0 ? (p(e) ?? 0) <= soll : p(e) === p({ ...e, valueFloor: undefined }), () => `${id}: ${w} abgerundet ergibt P${p(e)}, Quelle P${soll}`)
       }
       const [min, max] = [Math.min(...werte), Math.max(...werte)]
       for (const x of [min - 1e-6, max + 1e-6, 0, -1, 1e9]) {
@@ -359,7 +365,8 @@ test('jeder Eintrag: Eintragswerte ergeben genau ihr Perzentil, daneben nie extr
         pruefe(JSON.stringify(bereich) === JSON.stringify(rand), () => `${id}: ${x} nennt Bereich ${JSON.stringify(bereich)} statt ${JSON.stringify(rand)}`)
       }
       for (const x of proben([e])) {
-        if (x < min || x > max || von(x).p != null) continue
+        const gewertet = e.valueFloor ? Math.floor(x / e.valueFloor + 1e-9) * e.valueFloor : x
+        if (gewertet < min || x > max || von(x).p != null) continue
         // Nur eine gesperrte Stützstelle darf eine Lücke lassen, und dann steht der Bereich da.
         const { from, to } = von(x).percentileRange ?? {}
         pruefe(from != null && to != null && !!e.withheldAnchors?.some((p) => p > from && p < to), () => `${id}: Lücke bei ${x}`)
