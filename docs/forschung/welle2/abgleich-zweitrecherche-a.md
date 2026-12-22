@@ -4,7 +4,7 @@ Stand 22.12.2026. KI-Lesung, keine menschliche Fachprüfung, nichts freigegeben,
 
 35 Tests: alle 27 Zeilen «Protokoll weicht ab» und 8 Schwerpunkte aus der Liste ohne Quelle.
 
-**Ergebnis:** Kein Test wird durch das Paket sicher zusätzlich auswertbar. `illinois_agility` und `ruffier_dickson_test` haben je eine freie Quelle für eine eigene Variante, aber alle Gruppen liegen unter 30 Personen. Beide sind zurückgestellt, bis der Betreiber über so kleine Gruppen entscheidet. Beim Ringertest kommen nur Zahlen zu einer vorhandenen Variante hinzu. HYROX ist gesperrt, bis der Betreiber über die Ranglistendaten entschieden hat.
+**Ergebnis:** Kein Test wird durch das Paket sicher zusätzlich auswertbar. `illinois_agility` und `ruffier_dickson_test` haben je eine freie Quelle für eine eigene Variante, aber alle Gruppen liegen unter 30 Personen. Damit ist entschieden (Betreiberentscheidung 06, Ziffer 1): Beide Tests sind mit diesen Quellen nur persönlich vergleichbar. Beim Ringertest kommen nur Zahlen zu einer vorhandenen Variante hinzu. HYROX ist gesperrt, bis der Betreiber über die Ranglistendaten entschieden hat.
 
 Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestätigt: `protokollfehler-vorschlag.json`.
 
@@ -12,7 +12,7 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 |---|---|---|---|---|---|---|---|
 | `clean_and_jerk_1rm` | variante_moeglich | gleiche quelle | variante | zwei | nein | Gillen ZM. Percentile rankings and normalization of performance for International Weightlifting Federation World Championships competitors. Int J Strength Cond 2024;4(1) 10.47206/ijsc.v4i1.252 | CC BY 4.0 |
 | `snatch_1rm` | variante_moeglich | gleiche quelle | variante | zwei | nein | Gillen ZM. Percentile rankings and normalization of performance for International Weightlifting Federation World Championships competitors. Int J Strength Cond 2024;4(1) 10.47206/ijsc.v4i1.252 | CC BY 4.0 |
-| `illinois_agility` | variante_moeglich | neue quelle | variante | zwei | zurückgestellt (unter 30 je Gruppe) | Andrašić S, Gušić M, Stanković M, et al. Speed, change of direction speed and reactive agility in adolescent soccer players: age related differences. Int J Environ Res Public Health 2021;18:5883 10.3390/ijerph18115883 | CC BY 4.0 (Lizenztext im Artikel) |
+| `illinois_agility` | variante_moeglich | neue quelle | variante | zwei | nein (unter 30 je Gruppe, nur persönlicher Vergleich) | Andrašić S, Gušić M, Stanković M, et al. Speed, change of direction speed and reactive agility in adolescent soccer players: age related differences. Int J Environ Res Public Health 2021;18:5883 10.3390/ijerph18115883 | CC BY 4.0 (Lizenztext im Artikel) |
 | `repeated_jump_15s` | protokoll_abweichend | neue quelle | quelle ungeprueft | kurzfassung | nein | Comparison between player specialization, anthropometric and jumping ability in top-level volleyball players. Med Sport 2008;61(1):24-43 – | ungeklärt: Datei im Hochschularchiv nicht öffentlich |
 | `peak_power_5s` | protokoll_abweichend | gleiche quelle | nur verweis | kurzfassung | nein | The Record Power Profile of Male Professional Cyclists, Int J Sports Physiol Perform 2022 10.1123/ijspp.2021-0263 | ungeklärt (Verlag) |
 | `hyrox_simulation` | variante_moeglich | neue quelle | variante | Drittentscheid | gesperrt | Shi u. a. 2026, Structural screening and event-aware analysis of official HYROX split data, BMC Sports Sci Med Rehabil 10.1186/s13102-026-02187-6 | CC BY 4.0 |
@@ -33,7 +33,7 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 | `modified_push_up_test` | variante_moeglich | gleiche quelle | variante | zwei | nein | UKK-Institut: Testi: Muunneltu punnerrus (Testanleitung, Stand 7.1.2025) – | geschützt: alle Rechte vorbehalten |
 | `isometric_adduction_single_leg` | protokoll_abweichend | neue quelle | nur verweis | kurzfassung | nein | Normative values of hip strength in adult male association football players, J Sci Med Sport 10.1016/j.jsams.2009.05.001 | ungeklärt (Verlag) |
 | `hr_recovery_60s` | variante_moeglich | gleiche quelle | nur verweis | kurzfassung | nein | Heart rate response and recovery in cycle exercise testing, Eur J Prev Cardiol 10.1093/eurjpc/zwae308 | ungeklärt (nicht frei) |
-| `ruffier_dickson_test` | protokoll_abweichend | neue quelle | variante | zwei | zurückgestellt (unter 30 je Gruppe) | A 3-minute test of cardiorespiratory fitness for use in primary care clinics, PLoS One 2018 10.1371/journal.pone.0201598 | CC BY 4.0 |
+| `ruffier_dickson_test` | protokoll_abweichend | neue quelle | variante | zwei | nein (unter 30 je Gruppe, nur persönlicher Vergleich) | A 3-minute test of cardiorespiratory fitness for use in primary care clinics, PLoS One 2018 10.1371/journal.pone.0201598 | CC BY 4.0 |
 | `drop_jump_rsi` | protokoll_abweichend | neue quelle | quelle ungeprueft | kurzfassung | nein | Reliability of the reactive strength index and time to stabilization during depth jumps. J Strength Cond Res 2008;22(5):1677-1682 10.1519/JSC.0b013e318182034b | ungeklärt: keine freie Lizenz, Zugang geschlossen |
 | `bosco_jump_60s` | quelle_ungeprueft | neue quelle | nur verweis | Drittentscheid | nein | Kirkendall DT, Street GM. Mechanical jumping power in athletes. Br J Sports Med 1986;20(4):163-164 10.1136/bjsm.20.4.163 | ungeklärt: kein Lizenztext auf den Artikelseiten, PMC nennt nur «courtesy of BMJ Publishing Group» |
 | `shuttle_4x10m` | variante_moeglich | gleiche quelle | variante | zwei | nein | Percentiles and principal component analysis of physical fitness from a big sample of children and adolescents aged 6-18 years: the DAFIS project. Front Psychol 2021;12:627834 10.3389/fpsyg.2021.627834 | CC BY 4.0 |
@@ -48,13 +48,15 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 
 ## Fehler und Lücken im Paket
 
+Nachgeprüfte Fassung mit Schwere und Korrektur: [PAKETFEHLER.md](PAKETFEHLER.md). Fünf Punkte dieser Liste sind dort zurückgenommen.
+
 - `illinois_agility`: Das Paket nennt Ergebniswerte der Arbeit von 2017 und vermerkt nur «separat prüfen»; dass sie unter NC-ND steht, fehlt.
 - `repeated_jump_15s`: Titel unvollständig: «anthropometric» fehlt.
 - `hyrox_simulation`: Es fehlt der Hinweis, dass nur eine unredigierte Vorabfassung vorliegt.
 - `hyrox_simulation`: Übersehen: Zusatztabelle S2 enthält Quartile als Zahlen, nicht nur als Grafik.
-- `special_wrestling_fitness_test`: Detailzahlen.csv führt das Geschlecht als «k. A. im Methodenabschnitt»; Abschnitt 4.3 der Quelle sagt, dass nur Männer teilnahmen. Die Angabe ist unvollständig, die Zahlen stimmen.
-- `special_wrestling_fitness_test`: Die offene Dreiminutenfrage begründet keinen Timerbefund: Die 3 min stehen nur in der Diskussion, das beschriebene Protokoll ergibt 130 s.
-- `uchi_komi_fitness_test`: Zweiter Link führt nicht zur genannten Studie, sondern zu einer Übersicht von 2012 mit teils anderen Protokollangaben (2 m Abstand, andere Haltezeiten).
+- `special_wrestling_fitness_test`: Der Zahlenauszug führt das Geschlecht als «k. A. im Methodenabschnitt»; Abschnitt 4.3 der Quelle sagt, dass nur Männer teilnahmen. Die Angabe ist unvollständig, die Zahlen stimmen.
+- `special_wrestling_fitness_test`: [Zurückgenommen, PAKETFEHLER Nr. 6] Die offene Dreiminutenfrage begründet keinen Timerbefund: Die 3 min stehen nur in der Diskussion, das beschriebene Protokoll ergibt 130 s.
+- `uchi_komi_fitness_test`: [Zurückgenommen, PAKETFEHLER Nr. 7] Zweiter Link führt nicht zur genannten Studie, sondern zu einer Übersicht von 2012 mit teils anderen Protokollangaben (2 m Abstand, andere Haltezeiten).
 - `uchi_komi_fitness_test`: Unvollständig: DOI fehlt und Rechte gelten als offen, obwohl CC BY-NC-ND 4.0 angegeben ist.
 - `swim_css_test`: Unvollständig: Lizenz gilt als offen, der Artikel steht unter CC BY. Die Angaben zu Bahn, Pause und Reihenfolge stimmen.
 - `reactive_agility_test`: Die zweite Arbeit ist eine Trainingsstudie mit 36 Spielern in zwei Gruppen; das sagt das Paket nicht. Es erwähnt auch nicht, dass zusätzlich ohne Ball gemessen wurde.
@@ -68,18 +70,18 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 - `hr_recovery_60s`: Es fehlt der Hinweis, dass die Übersicht nur Herzpatienten betrifft.
 - `ruffier_dickson_test`: Unvollständig: Rechte gelten als offen, der Artikel steht unter CC BY.
 - `ruffier_dickson_test`: Nicht erwähnt: Weder Ruffier- noch Dickson-Index sagten in der Studie die VO2max signifikant voraus.
-- `bosco_jump_60s`: Das Paket gibt einen Ergebniswert weiter, obwohl es die Rechte selbst als offen führt.
+- `bosco_jump_60s`: [Zurückgenommen, PAKETFEHLER Nr. 21] Das Paket gibt einen Ergebniswert weiter, obwohl es die Rechte selbst als offen führt.
 - `shuttle_4x10m`: Rechte als offen geführt, obwohl der Artikel CC BY 4.0 trägt.
 - `shuttle_4x10m`: Die Anbieterseite verlangt beide Füsse über die Linie, DAFIS stoppt beim Überqueren mit einem Fuss; das Paket nennt den Unterschied nicht.
 - `kick_test_60s`: Unvollständig: DOI der Hauptquelle fehlt; die freie Lizenz der Übersicht wird nicht genannt.
 - `punch_test_60s`: Unvollständig: Sackmasse und Gegenhalten fehlen im Protokollauszug. Alle Zahlen stimmen mit dem Original überein.
 - `gi_grip_hang`: Falsch: KYDON beschreibe den Hang mit gestreckten Armen. Die Testbeschreibung im Code verlangt gebeugte Ellbogen.
-- `gi_grip_hang`: Der zweite Link gehört zu einer anderen Arbeit (Branco), nicht zur genannten Studie mit zwei Teams.
+- `gi_grip_hang`: [Zurückgenommen, PAKETFEHLER Nr. 27] Der zweite Link gehört zu einer anderen Arbeit (Branco), nicht zur genannten Studie mit zwei Teams.
 - `judogi_chin_up_hold`: Die «weitere Studie» und die «ergänzende Arbeit» sind dieselbe Veröffentlichung (10.12965/jer.1836020.010).
 - `casualty_drag_20m`: Weste (11 kg) und Helm fehlen, obwohl sie die Leistung mitbestimmen.
 - `casualty_drag_20m`: Untergrund und Lizenz gelten als offen, beides steht im Artikel.
-- `eccentric_adductor_strength`: Messpunkt für die Adduktion falsch: Der Kraftmesser liegt 8 cm oberhalb auf der Innenseite; aussen gilt nur für die Abduktion.
-- `eccentric_adductor_strength`: Unvollständig: Die Spalte «Screenings» zählt Untersuchungen; die Zahl der Hüften steht in Anhang A und ist etwa doppelt so gross. Die Mittelwerte und Streuungen in Hueftwerte.csv stimmen.
+- `eccentric_adductor_strength`: [Zurückgenommen, PAKETFEHLER Nr. 31] Messpunkt für die Adduktion falsch: Der Kraftmesser liegt 8 cm oberhalb auf der Innenseite; aussen gilt nur für die Abduktion.
+- `eccentric_adductor_strength`: Unvollständig: Die Spalte «Screenings» zählt Untersuchungen; die Zahl der Hüften steht in Anhang A und ist etwa doppelt so gross. Die Mittelwerte und Streuungen im Zahlenauszug stimmen.
 - `copenhagen_adductor_hold`: Unvollständig: Rechte gelten als offen, die zweite Quelle steht unter CC BY.
 
 ## Fehler und Lücken bei uns
@@ -158,8 +160,8 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 - `clean_and_jerk_1rm`: Nur für gekennzeichnete Wettkampfergebnisse; Klassen der Quelle ausweisen.
 - `snatch_1rm`: Nur für gekennzeichnete Wettkampfergebnisse; Klassen der Quelle ausweisen.
 - `illinois_agility`: Nur Variante: Bauchlage, Hände auf Schulterhöhe, Zeit ab Kommando «Go» bis Ziellinie, umgestossenes Hütchen ungültig, bester aus 3.
-- `illinois_agility`: Beschriften: «männliche Nachwuchs-Feldspieler, höchste serbische Altersklassen-Liga, Kunstrasen, 14–19 Jahre»; Orientierung, keine Norm, nicht für Mädchen oder Erwachsene.
-- `illinois_agility`: Nur Mittel ± SD je Altersgruppe, keine Perzentile ableiten; jede Gruppe hat weniger als 30 Personen.
+- `illinois_agility`: Beschriften: «männliche Nachwuchs-Feldspieler, höchste serbische Altersklassen-Liga, Kunstrasen, 14–19 Jahre»; nur Beschreibung der Quelle, kein Fremdvergleich, nicht für Mädchen oder Erwachsene.
+- `illinois_agility`: Nur Mittel ± SD je Altersgruppe, nicht als Fremdvergleich anzeigen; jede Gruppe hat weniger als 30 Personen.
 - `illinois_agility`: n mit Vorbehalt anzeigen: Tabellen U15 = 25, U17 = 27, U19 = 23, Abstract und Methodenteil umgekehrt für U15 und U17.
 - `illinois_agility`: Bisherige Messungen (bester aus 2, Zeitstart offen) nicht zuordnen.
 - `repeated_jump_15s`: Nur Fundstelle.
@@ -195,7 +197,7 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 - `isometric_adduction_single_leg`: Keine Werte aus Kurzfassungen übernehmen
 - `hr_recovery_60s`: Keine klinischen Schwellen anzeigen
 - `ruffier_dickson_test`: Eigene Fassung «sitzend, 90 Grad, Metronom»; nie mit Messungen der heutigen App-Fassung vergleichen
-- `ruffier_dickson_test`: Nur Orientierung: Gelegenheitsstichprobe aus Florida, 18 bis 64 Jahre, nach Geschlecht getrennt
+- `ruffier_dickson_test`: Kein Fremdvergleich (22 Frauen, 18 Männer): Gelegenheitsstichprobe aus Florida, 18 bis 64 Jahre, nach Geschlecht getrennt
 - `ruffier_dickson_test`: Keine Fitnessklassen; Tabellen 3 und 4 sind VO2max-Normen, keine Indexnormen
 - `drop_jump_rsi`: Nicht als Norm und nicht als Protokollbeleg verwenden.
 - `bosco_jump_60s`: Keine Werte übernehmen, auch nicht den Gesamtmittelwert.
@@ -263,7 +265,7 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 
 - `clean_and_jerk_1rm`: Paket und wir nutzen dieselbe freie Quelle und dieselbe Einordnung: Umsetzen und Stossen als Wettkampf-Bestversuch, nicht als Trainingsmaximum. Alle 60 Quartilwerte und die 20 Gruppengrössen des Paketauszugs stimmen mit unserer Wertetabelle überein. Kein Widerspruch zu unserem Urteil.
 - `snatch_1rm`: Paket und wir nutzen dieselbe freie Quelle und dieselbe Einordnung: Reissen als Wettkampf-Bestversuch, nicht als Trainingsmaximum. Alle 60 Quartilwerte und die 20 Gruppengrössen des Paketauszugs stimmen mit unserer Wertetabelle überein. Kein Widerspruch zu unserem Urteil.
-- `illinois_agility`: Freie, zweimal gleich gelesene Arbeit mit Mittel und SD für U15, U17 und U19; Feld, Hütchenabstand, Bauchlage und Hände auf Schulterhöhe stimmen mit der App überein. Abweichend sind drei statt zwei Läufe und ein festgelegter Zeitstart beim Kommando, daher nur als eigene Variante und als Orientierung. Die Zahlen des Paketauszugs stimmen: alle 30 Zeilen der Fussball.csv entsprechen Tabelle 2.
+- `illinois_agility`: Freie, zweimal gleich gelesene Arbeit mit Mittel und SD für U15, U17 und U19; Feld, Hütchenabstand, Bauchlage und Hände auf Schulterhöhe stimmen mit der App überein. Abweichend sind drei statt zwei Läufe und ein festgelegter Zeitstart beim Kommando, daher nur als eigene Variante; wegen der Gruppengrösse nur persönlicher Vergleich. Die Zahlen des Paketauszugs stimmen: alle 30 Zeilen des Fussball-Auszugs entsprechen Tabelle 2.
 - `repeated_jump_15s`: Die Kurzfassung bestätigt 36 Spieler der ersten und zweiten italienischen Liga und den 15-s-Test. Arme, Kniewinkel, Gerät, Zielgrösse und Zahlen fehlen, der Volltext ist gesperrt. An unserem Urteil ändert sich nichts.
 - `peak_power_5s`: Die Quellen werten das beste 5-s-Mittel aus vielen Trainings- und Rennfahrten aus, die App einzelne Versuche. Beide Arbeiten sind nur als Kurzfassung zugänglich und bei uns schon registriert. Daraus entsteht kein Vergleichswert.
 - `hyrox_simulation`: Tabelle 1 und Zusatztabelle S2 geben Mittel, Streuung und Quartile der Gesamtzeit für Open und Pro, Frauen und Männer (474 bis 483 Ergebnisse je Gruppe). Neu sind die Open-Gruppen, für die unser Stand keine freie Tabelle hatte. Es sind jedoch nur die ersten 500 Plätze der ewigen Bestenliste je Gruppe, also ein Bezug zur Spitze und keine Norm.

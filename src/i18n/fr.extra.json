@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Adopter comme bloc",
       "hint": "Le bloc commence lundi prochain. Ensuite tu peux modifier les séances ; chaque modification demande une raison.",
-      "toBlock": "Vers le bloc actif"
+      "toBlock": "Vers le bloc actif",
+      "pauses": "Ton plan en cours sera mis en pause. Tu le retrouveras sous « Plans en pause » et pourras le reprendre."
     },
     "openSession": "Séance ouverte : une intention sans dose documentée"
   },
@@ -4366,7 +4367,18 @@
       "RUN_SHORT": "Course courte",
       "ALL": "Tous les sports"
     },
-    "unreviewedShort": "Brouillon · pas encore validé"
+    "unreviewedShort": "Brouillon · pas encore validé",
+    "rom": {
+      "title": "En mouvement ou tenu",
+      "active": "Actif, en mouvement",
+      "passive": "Tenu"
+    },
+    "methodNote": {
+      "warmup": "Les étirements en mouvement juste avant l’effort étaient associés en moyenne à un petit gain de performance de courte durée.",
+      "handball": "Handball : un programme d’épaule à l’échauffement a un peu aidé des équipes d’élite ; une deuxième étude chez des amateurs n’a trouvé aucune différence.",
+      "wrestling": "Lutte : chez 20 juniors, un travail du tronc en plus a amélioré le pont et le lancer au-dessus de la tête. L’étude est petite.",
+      "running": "Course : chez des débutants, moins de blessures aux jambes avec un travail encadré des hanches et du tronc qu’avec des étirements. Sans encadrement, on ne sait pas."
+    }
   },
   "fuelPlan": {
     "title": "Prévu aujourd’hui",
@@ -4596,6 +4608,35 @@
     "stage": {
       "set": "Série",
       "weight": "Charge"
+    },
+    "format": {
+      "title": "Format des séries",
+      "current": "Format des séries : {{name}}",
+      "none": "Séries normales",
+      "source": "Source : {{name}}, non vérifiée par des experts",
+      "totalOf": "{{done}} répétitions sur {{plan}}",
+      "total": "{{done}} répétitions",
+      "missing_one": "{{count}} série sans répétitions",
+      "missing_other": "{{count}} séries sans répétitions",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Séries dégressives",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Pyramide inversée"
+      },
+      "about": {
+        "gvt_10x10": "Dix séries à la même charge, 90 s de pause. Note ce que tu fais.",
+        "volume_5x10": "Cinq séries à la même charge, 90 s de pause.",
+        "cluster": "Trois blocs de 3 × 2, 20 s de pause dans le bloc, puis la pause complète.",
+        "rest_pause": "Une série, 20 s de pause, on continue à la même charge, encore une fois. Tu saisis les répétitions.",
+        "drop_sets": "Une série, puis plus léger sans pause. La charge est une proposition, adapte-la.",
+        "pyramid": "12, 10, 8 répétitions. Tu règles la charge de chaque série.",
+        "reverse_pyramid": "8, 10, 12 répétitions. Tu règles la charge de chaque série."
+      },
+      "own": "Pauses et répartition sont notre point de départ, tout est modifiable."
     }
   },
   "fit": {
@@ -4673,7 +4714,8 @@
     "addOwn": "Ajouter « {{name}} » comme exercice personnel",
     "rest": "Repos après la série",
     "restDefault": "Repos : par défaut",
-    "restN": "{{s}} s de repos"
+    "restN": "{{s}} s de repos",
+    "pair": "Alterner avec l’exercice précédent"
   },
   "aiConsent": {
     "title": "Consentement : faire formuler des textes par un modèle de langage",
@@ -5032,7 +5074,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervalles"
+        "intervals": "Intervalles",
+        "steady_60_60": "60/60 régulier",
+        "max_60_60": "60/60 à fond",
+        "four_by_four": "4 × 4 minutes",
+        "sit_30_240": "Sprint 30 s / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "Sprints de 30 m",
+        "for_time": "Contre la montre",
+        "ladder": "Échelle",
+        "wrestling": "Lutte",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboxing",
+        "box_bursts": "Boxe : séries courtes",
+        "kick_bursts": "Coups de pied : séries courtes",
+        "boxing_olympic": "Boxe olympique",
+        "bjj": "BJJ"
       },
       "work": "Effort (s)",
       "total": "Durée totale (s)",
@@ -5056,6 +5116,81 @@
         "warn": "Dernières {{count}} secondes",
         "done": "Terminé",
         "lastRound": "Dernier tour"
+      },
+      "more": "Autres formats",
+      "group": {
+        "intervals": "Intervalles",
+        "circuit": "Circuit",
+        "combat": "Sports de combat"
+      },
+      "about": {
+        "steady_60_60": "Tous les intervalles à la même allure. L’étude s’est faite à vélo.",
+        "max_60_60": "Le plus possible à chaque intervalle. Différent du 60/60 régulier.",
+        "four_by_four": "Quatre longs intervalles, trois minutes faciles entre eux.",
+        "sit_30_240": "Quatre sprints avec longues pauses. Très dur, bien s’échauffer avant.",
+        "blocks_30_15": "Effort court, pause plus courte. Tu règles toi-même les répétitions et les blocs.",
+        "sprints_30m": "Touche l’écran après chaque sprint, puis la pause démarre.",
+        "for_time": "Le chrono tourne jusqu’à ce que tous les tours soient cochés.",
+        "ladder": "Un exercice, les répétitions montent puis redescendent.",
+        "box_bursts": "Cinq secondes de frappes rapides au sac, quinze secondes tranquilles.",
+        "kick_bursts": "Six secondes de coups de pied, dix secondes de pause. L’étude commençait par trois blocs.",
+        "rules": "Durée de combat selon le règlement ({{name}}).",
+        "own": "Réglage neutre. Adapte les rounds, la durée et la pause à ton règlement.",
+        "practice": "Format de terrain courant, non issu d’une étude."
+      },
+      "source": "Source : {{name}} · pas encore validée par un expert",
+      "cap": "Au maximum (s)",
+      "blocks": "Blocs",
+      "roundsPerBlock": "Intervalles par bloc",
+      "blockRest": "Récup entre blocs (s)",
+      "cooldown": "Retour au calme (s)",
+      "cooldownPhase": "Retour au calme",
+      "thenCooldown": "puis {{time}} de retour au calme",
+      "totalMax": "Dure au maximum {{time}}",
+      "steps": "Répétitions par palier",
+      "stations": "Répétitions par atelier (facultatif)",
+      "sides": {
+        "label": "Comment comptes-tu ?",
+        "total": "Au total",
+        "each": "Par côté"
+      },
+      "stepsDone": "Paliers",
+      "now": "Rép. en cours",
+      "nowEach": "Par côté",
+      "doneReps": "Rép. faites",
+      "doneEach": "Faites par côté",
+      "tapStep": "Palier terminé",
+      "tapStation": "Atelier terminé",
+      "untap": "Annuler le dernier appui",
+      "sprintDone": "Sprint terminé",
+      "minuteDone": "Minute réussie",
+      "minuteTicked": "Fait, pause jusqu’à la minute suivante",
+      "openMinutes": "Non cochées : minute {{list}}.",
+      "checkRounds": "L’écran était éteint par moments. Vérifie le nombre d’intervalles.",
+      "cutShort": "Écourtés : intervalle {{list}}.",
+      "note": {
+        "steps": "Suite {{steps}}",
+        "stepsEach": "Suite {{steps}} par côté",
+        "time": "Temps {{time}}"
+      },
+      "fight": {
+        "title": "Côté, partenaire, actions",
+        "sideLabel": "Côté ou garde",
+        "side": {
+          "left": "gauche",
+          "right": "droite",
+          "alternate": "en alternance"
+        },
+        "opponentLabel": "En face",
+        "opponent": {
+          "partner": "Partenaire",
+          "dummy": "Mannequin"
+        },
+        "mass": "Masse en kg",
+        "tap": "Action valide · {{n}}",
+        "less": "Une action de moins",
+        "total": "Actions : {{n}}",
+        "count": "Compter les actions valides"
       }
     },
     "punch": {
@@ -7052,5 +7187,157 @@
       "Sa",
       "Di"
     ]
+  },
+  "intro": {
+    "label": "Séquence d'introduction",
+    "tagline": "Mesurer · Situer · Comprendre · Progresser",
+    "skip": "Passer",
+    "notMeasured": "pas encore mesuré",
+    "setting": "Séquence à l'ouverture",
+    "settingHint": "La courte séquence d'introduction au démarrage de l'app. Elle se joue au plus une fois par session et peut toujours être passée.",
+    "system": "Système prêt",
+    "stages": [
+      "Diagnostic de performance",
+      "Protocoles de test",
+      "Six axes",
+      "Comparaison à la référence",
+      "Kydon"
+    ]
+  },
+  "welcome": {
+    "eyebrow": "KYDON – Performance Diagnostics",
+    "headline": "Sache où tu en es vraiment.",
+    "body": "Des tests propres à ton sport, des valeurs de référence sourcées, un profil de performance et le prochain test utile. Un plan d’entraînement peut en découler — uniquement à partir de règles fondées.",
+    "continueEmail": "Continuer avec l'e-mail",
+    "haveAccount": "J'ai un compte",
+    "viewDemo": "Voir la démo",
+    "legal": "En continuant, tu acceptes les conditions d'utilisation et confirmes avoir lu la politique de confidentialité.",
+    "startOwn": "Créer tes propres données",
+    "privacy": "La mesure se fait d’abord sur ton appareil, même hors ligne. Avec ton compte, tes données sont sauvegardées automatiquement sur des serveurs dans l’UE ; un entraîneur ne voit que ce que tu partages. L’export est toujours complet et gratuit.",
+    "points": [
+      "Diagnostic spécifique au sport",
+      "Valeurs de référence sourcées",
+      "Comparaison de performance",
+      "Progression personnelle"
+    ],
+    "halo": {
+      "version": "Performance Diagnostics · v1",
+      "navLabel": "Navigation de la page",
+      "nav": {
+        "what": "Ce qui est mesuré",
+        "how": "Approche",
+        "privacy": "Confidentialité"
+      },
+      "lines": [
+        "Sache",
+        "où tu en es",
+        "vraiment."
+      ],
+      "since": "sauvegardé dans l’UE",
+      "aboutLabel": "à propos de kydon",
+      "aboutHeadline": "Kydon mesure, situe et montre ce qui a réellement changé — et ce qui n'était qu'un bon jour.",
+      "aboutBody": "Des protocoles de test propres à chaque sport, des valeurs de référence sourcées, un profil de performance sur six axes et le prochain test utile. Pas de normes inventées, pas d’affirmation médicale.",
+      "cards": {
+        "protocol": {
+          "title": "Protocoles de test",
+          "body": "Chaque test avec sa procédure, son unité et ses conditions — pour que la mesure suivante soit comparable à la précédente."
+        },
+        "dimensions": {
+          "title": "Six axes",
+          "body": "Force maximale, force relative, endurance de force, endurance, puissance, agilité — évalués séparément, lus ensemble."
+        },
+        "reference": {
+          "title": "Référence et variation",
+          "body": "Ton percentile là où une référence documentée existe — et un changement seulement lorsqu'il dépasse ta propre variation."
+        }
+      },
+      "claim": "Measure. Benchmark. Develop.",
+      "missionLabel": "approche :",
+      "missionA": "Un diagnostic pour chaque",
+      "missionB": "ambition",
+      "systemNote": "Des systèmes de mesure pour les athlètes d'aujourd'hui.",
+      "missionBody": "Nous transformons des mesures brutes en profils clairs — du protocole de test au profil de performance jusqu'à l'évolution à long terme. Nous n'affirmons pas ce qui ne peut être montré : sans référence documentée, pas de percentile, et en dessous de ta propre erreur typique, pas de changement."
+    },
+    "legalTerms": "Conditions d'utilisation",
+    "legalPrivacy": "Politique de confidentialité",
+    "legalImprint": "Éditeur"
+  },
+  "auth": {
+    "eyebrow": "Connexion",
+    "claim": "Measure. Benchmark. Develop.",
+    "noBackend": "Aucun service n’est configuré pour cette version. KYDON a besoin d’un compte : la connexion n’est donc pas possible ici.",
+    "signIn": "Se connecter",
+    "register": "Créer un compte",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "passwordNotStored": "Transmis chiffré au service de connexion et non stocké sur cet appareil.",
+    "name": "Nom",
+    "defaultName": "Athlète",
+    "createAccount": "Créer un compte",
+    "next": "Suivant",
+    "back": "Retour",
+    "roleQuestion": "À quoi utilises-tu KYDON ?",
+    "role": {
+      "athlete": "Je veux me tester",
+      "coach": "J’encadre une équipe",
+      "both": "Les deux"
+    },
+    "roleHint": {
+      "athlete": "Tes propres valeurs, ton historique, tes rapports.",
+      "coach": "Plusieurs athlètes, tests de groupe, priorités d'entraînement par personne.",
+      "both": "Je veux utiliser KYDON pour mes propres tests de performance et pour encadrer mes athlètes. Les deux espaces restent séparés. Je décide moi-même quelles données je partage."
+    },
+    "planQuestion": "Quelle offre convient ? Modifiable à tout moment.",
+    "planNotYet": "Rien ne peut encore être acheté : il n'y a pas de traitement des paiements. Le choix est mémorisé et oriente ce que l'app propose — ce n'est pas une commande.",
+    "planSkip": "Décider plus tard",
+    "signOut": "Se déconnecter",
+    "signOutAndWipe": "Se déconnecter et effacer l'appareil",
+    "wipeConfirmTitle": "Supprimer toutes les données de cet appareil ?",
+    "wipeConfirmBody": "Les mesures, profils et réglages de cette app sont supprimés de cet appareil — définitivement. Ce qui a été synchronisé avec ton compte reste sur le serveur et revient à ta prochaine connexion. Ce qui a été ajouté depuis la dernière synchronisation n’existe alors plus que dans l’export.",
+    "wipeConfirm": "Supprimer définitivement",
+    "wipeCancel": "Annuler",
+    "deleteAccount": "Supprimer définitivement le compte",
+    "deleteAccountHint": "Supprime le compte et toutes les données conservées avec lui sur le serveur. Exportez d'abord ce que vous voulez garder.",
+    "deleteConfirmTitle": "Supprimer le compte et toutes les données ?",
+    "deleteConfirmBody": "Le compte, la copie sur le serveur et toutes les mesures seront supprimés. Les clients que vous suivez sans compte propre sont supprimés également ; ceux qui ont leur propre compte conservent leurs données. Cette étape est irréversible.",
+    "deleteConfirm": "Supprimer définitivement",
+    "deleteFailed": {
+      "not_configured": "Aucun service n’est configuré pour cette version ; il n’y a rien à supprimer sur un serveur.",
+      "offline": "Pas de connexion. Veuillez réessayer plus tard.",
+      "unauthorized": "La session a expiré. Reconnectez-vous puis réessayez.",
+      "failed": "La suppression a échoué. Rien n'a été supprimé."
+    },
+    "signedInAs": "Connecté en tant que {{name}}",
+    "planChosen": "Offre choisie : {{plan}}",
+    "planNone": "Aucune offre choisie pour l'instant.",
+    "signOutKeepsData": "Te déconnecter met fin à la connexion sur cet appareil. Tes mesures restent ici et sauvegardées dans ton compte — à ta prochaine connexion, tu reprends là où tu en étais.",
+    "backendNote": "KYDON a besoin d’un compte. La mesure se fait d’abord sur ton appareil, même hors ligne ; une fois connecté, tes données sont sauvegardées automatiquement sur des serveurs dans l’UE. Ce qui est déjà sur cet appareil est conservé.",
+    "passwordRule": "Au moins {{count}} caractères.",
+    "confirmTitle": "Confirme ton e-mail",
+    "confirmBody": "Nous avons envoyé un message à {{email}}. Ouvre le lien qu'il contient, puis tu pourras te connecter.",
+    "backToSignIn": "Retour à la connexion",
+    "forgotPassword": "Mot de passe oublié ?",
+    "resetSent": "Si un compte existe pour cette adresse, un message est en route.",
+    "resetNeedsEmail": "Saisis d'abord ton adresse e-mail ci-dessus — c'est là que part le lien pour un nouveau mot de passe.",
+    "resetTooMany": "Trop de liens ont été demandés à l'instant. Patiente un moment, puis réessaie.",
+    "working": "Un instant …",
+    "error": {
+      "invalid_credentials": "E-mail ou mot de passe incorrect.",
+      "email_taken": "Un compte existe déjà pour cet e-mail. Connecte-toi ou réinitialise le mot de passe.",
+      "weak_password": "Le mot de passe est trop court.",
+      "needs_confirmation": "Cet e-mail n'est pas encore confirmé. Le lien est dans ta boîte de réception.",
+      "too_many_attempts": "Trop de tentatives échouées. Patientez un instant, puis réessayez.",
+      "offline": "Pas de connexion. KYDON a besoin du réseau une fois pour la connexion — ensuite tu mesures aussi hors ligne.",
+      "not_configured": "Aucun projet n'est configuré pour cet appareil.",
+      "unknown": "Cela n'a pas fonctionné. Réessaie plus tard."
+    },
+    "recovery": {
+      "title": "Nouveau mot de passe",
+      "intro": "Pour {{email}}. Tu seras ensuite connecté·e.",
+      "newPassword": "Nouveau mot de passe",
+      "save": "Enregistrer le mot de passe",
+      "expired": "Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau via « Mot de passe oublié ? » sur l’écran de connexion.",
+      "samePassword": "Le nouveau mot de passe doit être différent de l’ancien."
+    }
   }
 }

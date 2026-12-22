@@ -14,23 +14,30 @@ import { writeAutoSaved } from '@/lib/workoutPrefs'
  * Ab Version 48 entsteht dazu eine Tagebuch-Einheit mit RPE «nicht erfasst»
  * (`rpeNotRecorded`): die Dauer steht im Tagebuch, eine Last nicht.
  */
-export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: Pick<ActiveWorkout, 'kind' | 'path'> }) => void): Promise<void> {
+export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: Pick<ActiveWorkout, 'kind' | 'path'>; athleteId?: string }) => void): Promise<void> {
   // Inzwischen gespeichert oder ersetzt: nichts tun.
   const cur = readActiveWorkout()
   if (!cur || cur.startedAt !== w.startedAt || cur.path !== w.path) return
   await loadExtra()
   const now = new Date()
   // Ruht darunter eine Plan-Einheit, trägt sie die Sätze: ein Eintrag bis zur letzten Aktivität.
-  const unit = cur.parent ? { ...cur.parent, lastActiveAt: lastActivity(cur) } : cur
-  const entry = forgottenWorkout(unit, {
-    id: newId(),
-    now: now.toISOString(),
-    newId,
-    legacyOf: catalogKeyOf,
-    note: i18n.t('workout.forgotten.note'),
-    notePlanned: i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
-  })
-  if (entry) saveWorkout(entry, { rpeNotRecorded: true, origin: cur })
+  // Gehört sie jemand anderem (Trainer), werden beide getrennt gesichert.
+  const fremd = cur.parent?.athleteId != null && cur.athleteId != null && cur.parent.athleteId !== cur.athleteId
+  const units: ActiveWorkout[] = fremd ? [cur.parent!, { ...cur, parent: undefined }] : [cur.parent ? { ...cur.parent, lastActiveAt: lastActivity(cur) } : cur]
+  let notice: Parameters<typeof writeAutoSaved>[0] | null = null
+  for (const unit of units) {
+    const entry = forgottenWorkout(unit, {
+      id: newId(),
+      now: now.toISOString(),
+      newId,
+      legacyOf: catalogKeyOf,
+      note: i18n.t('workout.forgotten.note'),
+      notePlanned: i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
+    })
+    if (!entry) continue
+    saveWorkout(entry, { rpeNotRecorded: true, origin: unit, athleteId: unit.athleteId ?? cur.athleteId })
+    notice ??= { title: unit.title, minutes: entry.durationMin ?? 0, sets: setsOf(unit.data).length, planned: forgottenAssumedPlanned(unit, now.getTime()) }
+  }
   writeActiveWorkout(null)
-  if (entry) writeAutoSaved({ title: unit.title, minutes: entry.durationMin ?? 0, sets: setsOf(unit.data).length, planned: forgottenAssumedPlanned(unit, now.getTime()) })
+  if (notice) writeAutoSaved(notice)
 }

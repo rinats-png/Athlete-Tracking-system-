@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Als Block übernehmen",
       "hint": "Der Block beginnt am nächsten Montag. Danach kannst du Einheiten ändern; jede Änderung braucht einen Grund.",
-      "toBlock": "Zum aktiven Block"
+      "toBlock": "Zum aktiven Block",
+      "pauses": "Dein laufender Plan wird dabei pausiert. Du findest ihn unter «Pausierte Pläne» und kannst ihn dort fortsetzen."
     },
     "openSession": "Offene Einheit: Absicht ohne belegte Dosis"
   },
@@ -4366,7 +4367,18 @@
       "RUN_SHORT": "Laufen kurz/schnell",
       "ALL": "Alle Sportarten"
     },
-    "unreviewedShort": "Entwurf · fachlich noch nicht geprüft"
+    "unreviewedShort": "Entwurf · fachlich noch nicht geprüft",
+    "rom": {
+      "title": "Bewegt oder gehalten",
+      "active": "Aktiv bewegt",
+      "passive": "Gehalten"
+    },
+    "methodNote": {
+      "warmup": "Bewegtes Dehnen kurz vor der Belastung ging im Mittel mit einem kleinen, kurzen Leistungsplus einher.",
+      "handball": "Handball: Ein Schulterprogramm im Aufwärmen half in Eliteteams etwas, im Amateurbereich fand eine zweite Studie keinen Unterschied.",
+      "wrestling": "Ringen: Bei 20 Junioren verbesserte zusätzliches Rumpftraining Brücken und Überkopfwurf. Die Studie ist klein.",
+      "running": "Laufen: Bei Anfängern gab es mit angeleitetem Hüft- und Rumpftraining weniger Beinverletzungen als mit Dehnen. Ohne Anleitung ist das offen."
+    }
   },
   "fuelPlan": {
     "title": "Heute geplant",
@@ -4596,6 +4608,35 @@
     "stage": {
       "set": "Satz",
       "weight": "Gewicht"
+    },
+    "format": {
+      "title": "Satzform",
+      "current": "Satzform: {{name}}",
+      "none": "Normale Sätze",
+      "source": "Quelle: {{name}}, fachlich ungeprüft",
+      "totalOf": "{{done}} von {{plan}} Wiederholungen",
+      "total": "{{done}} Wiederholungen",
+      "missing_one": "{{count}} Satz ohne Wiederholungen",
+      "missing_other": "{{count}} Sätze ohne Wiederholungen",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-Pause",
+        "drop_sets": "Reduktionssätze",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Umgekehrte Pyramide"
+      },
+      "about": {
+        "gvt_10x10": "Zehn Sätze mit gleicher Last, 90 s Pause. Trag ein, was du schaffst.",
+        "volume_5x10": "Fünf Sätze mit gleicher Last, 90 s Pause.",
+        "cluster": "Drei Blöcke zu 3 × 2, im Block 20 s Pause, danach die volle Pause.",
+        "rest_pause": "Ein Satz, 20 s Pause, weiter mit derselben Last, noch einmal. Wiederholungen trägst du ein.",
+        "drop_sets": "Ein Satz, dann ohne Pause leichter weiter. Die Last ist ein Vorschlag, passe sie an.",
+        "pyramid": "12, 10, 8 Wiederholungen. Die Last je Satz stellst du ein.",
+        "reverse_pyramid": "8, 10, 12 Wiederholungen. Die Last je Satz stellst du ein."
+      },
+      "own": "Pausen und Aufteilung sind unser Startwert, alles ist änderbar."
     }
   },
   "fit": {
@@ -4673,7 +4714,8 @@
     "addOwn": "„{{name}}“ als eigene Übung",
     "rest": "Pause nach dem Satz",
     "restDefault": "Pause: Vorgabe",
-    "restN": "{{s}} s Pause"
+    "restN": "{{s}} s Pause",
+    "pair": "Mit der Übung davor abwechseln"
   },
   "aiConsent": {
     "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",
@@ -5032,7 +5074,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervalle"
+        "intervals": "Intervalle",
+        "steady_60_60": "60/60 gleichmäßig",
+        "max_60_60": "60/60 so viel wie möglich",
+        "four_by_four": "4 × 4 Minuten",
+        "sit_30_240": "30 s Sprint / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "30-m-Sprints",
+        "for_time": "Auf Zeit",
+        "ladder": "Leiter",
+        "wrestling": "Ringen",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboxen",
+        "box_bursts": "Boxen: Kurzserien",
+        "kick_bursts": "Tritte: Kurzserien",
+        "boxing_olympic": "Boxen olympisch",
+        "bjj": "BJJ"
       },
       "work": "Arbeit (Sek.)",
       "total": "Gesamtzeit (Sek.)",
@@ -5056,6 +5116,81 @@
         "warn": "Letzte {{count}} Sekunden",
         "done": "Geschafft",
         "lastRound": "Letzte Runde"
+      },
+      "more": "Weitere Formate",
+      "group": {
+        "intervals": "Intervalle",
+        "circuit": "Zirkel",
+        "combat": "Kampfsport"
+      },
+      "about": {
+        "steady_60_60": "Alle Runden gleich schnell. Der Versuch dazu lief auf dem Rad.",
+        "max_60_60": "Jede Runde so viel wie möglich. Nicht dasselbe wie 60/60 gleichmäßig.",
+        "four_by_four": "Vier lange Intervalle, dazwischen drei Minuten locker.",
+        "sit_30_240": "Vier Sprints mit langer Pause. Sehr anstrengend, vorher gut aufwärmen.",
+        "blocks_30_15": "Kurze Belastung, kürzere Pause. Runden und Blöcke stellst du selbst ein.",
+        "sprints_30m": "Nach jedem Sprint tippen, dann läuft die Pause.",
+        "for_time": "Die Uhr zählt hoch, bis alle Runden angetippt sind.",
+        "ladder": "Eine Übung, die Wiederholungen steigen und fallen.",
+        "box_bursts": "Fünf Sekunden schnelle Schläge am Sandsack, fünfzehn Sekunden locker.",
+        "kick_bursts": "Sechs Sekunden Tritte, zehn Sekunden Pause. Der Versuch begann mit drei Blöcken.",
+        "rules": "Kampfzeit nach dem Regelwerk ({{name}}).",
+        "own": "Neutral voreingestellt. Stell Runden, Kampfzeit und Pause nach deinem Regelwerk ein.",
+        "practice": "Übliches Praxisformat, nicht aus einer Studie."
+      },
+      "source": "Quelle: {{name}} · fachlich noch nicht freigegeben",
+      "cap": "Höchstens (Sek.)",
+      "blocks": "Blöcke",
+      "roundsPerBlock": "Runden je Block",
+      "blockRest": "Pause zwischen Blöcken (Sek.)",
+      "cooldown": "Auslaufen (Sek.)",
+      "cooldownPhase": "Auslaufen",
+      "thenCooldown": "danach {{time}} auslaufen",
+      "totalMax": "Dauert höchstens {{time}}",
+      "steps": "Wiederholungen je Stufe",
+      "stations": "Wiederholungen je Station (freiwillig)",
+      "sides": {
+        "label": "Wie zählst du?",
+        "total": "Alle zusammen",
+        "each": "Je Seite"
+      },
+      "stepsDone": "Stufen",
+      "now": "Jetzt Wdh",
+      "nowEach": "Jetzt je Seite",
+      "doneReps": "Wdh fertig",
+      "doneEach": "Fertig je Seite",
+      "tapStep": "Stufe fertig",
+      "tapStation": "Station fertig",
+      "untap": "Letzten Tipp zurücknehmen",
+      "sprintDone": "Sprint fertig",
+      "minuteDone": "Minute geschafft",
+      "minuteTicked": "Abgehakt, Pause bis zur nächsten Minute",
+      "openMinutes": "Ohne Haken: Minute {{list}}.",
+      "checkRounds": "Der Bildschirm war zwischendurch aus. Bitte prüf die Runden.",
+      "cutShort": "Vorzeitig beendet: Runde {{list}}.",
+      "note": {
+        "steps": "Folge {{steps}}",
+        "stepsEach": "Folge {{steps}} je Seite",
+        "time": "Zeit {{time}}"
+      },
+      "fight": {
+        "title": "Seite, Partner, Aktionen",
+        "sideLabel": "Seite oder Auslage",
+        "side": {
+          "left": "links",
+          "right": "rechts",
+          "alternate": "im Wechsel"
+        },
+        "opponentLabel": "Gegenüber",
+        "opponent": {
+          "partner": "Partner",
+          "dummy": "Puppe"
+        },
+        "mass": "Masse in kg",
+        "tap": "Gültige Aktion · {{n}}",
+        "less": "Eine Aktion weniger",
+        "total": "Aktionen: {{n}}",
+        "count": "Gültige Aktionen zählen"
       }
     },
     "punch": {
@@ -7052,5 +7187,157 @@
       "Sa",
       "So"
     ]
+  },
+  "intro": {
+    "label": "Einführungssequenz",
+    "tagline": "Messen · Einordnen · Verstehen · Weiterentwickeln",
+    "skip": "Überspringen",
+    "notMeasured": "noch nicht gemessen",
+    "setting": "Sequenz beim Öffnen",
+    "settingHint": "Die kurze Einführungssequenz beim Start der App. Sie läuft höchstens einmal je Sitzung und lässt sich immer abbrechen.",
+    "system": "System bereit",
+    "stages": [
+      "Leistungsdiagnose",
+      "Testprotokolle",
+      "Sechs Achsen",
+      "Referenzvergleich",
+      "Kydon"
+    ]
+  },
+  "welcome": {
+    "eyebrow": "KYDON – Performance Diagnostics",
+    "headline": "Finde heraus, wo du wirklich stehst.",
+    "body": "Sportartspezifische Tests, Referenzwerte mit Quelle, ein Leistungsprofil und der nächste sinnvolle Test. Daraus kann ein Trainingsplan entstehen — nur aus belegten Regeln.",
+    "continueEmail": "Mit E-Mail starten",
+    "haveAccount": "Ich habe ein Konto",
+    "viewDemo": "Demo ansehen",
+    "legal": "Mit dem Fortfahren stimmst du den Nutzungsbedingungen zu und bestätigst, die Datenschutzerklärung gelesen zu haben.",
+    "startOwn": "Eigenen Bestand anlegen",
+    "privacy": "Gemessen wird zuerst auf deinem Gerät, auch ohne Netz. Mit deinem Konto werden deine Daten automatisch auf Servern in der EU gesichert; ein Trainer sieht nur, was du ihm freigibst. Der Export ist immer vollständig und kostenlos.",
+    "points": [
+      "Sportartspezifische Diagnostik",
+      "Referenzwerte mit Quelle",
+      "Leistungsbenchmarking",
+      "Persönliche Entwicklung"
+    ],
+    "halo": {
+      "version": "Performance Diagnostics · v1",
+      "navLabel": "Seitennavigation",
+      "nav": {
+        "what": "Was gemessen wird",
+        "how": "Haltung",
+        "privacy": "Datenschutz"
+      },
+      "lines": [
+        "Finde heraus,",
+        "wo du wirklich",
+        "stehst."
+      ],
+      "since": "gesichert in der EU",
+      "aboutLabel": "über kydon",
+      "aboutHeadline": "Kydon misst, ordnet ein und zeigt, was sich verändert hat — und was nur Tagesform war.",
+      "aboutBody": "Sportartspezifische Testprotokolle, Referenzwerte mit Quelle, ein Leistungsprofil über sechs Achsen und der nächste sinnvolle Test. Keine erfundenen Normen, keine medizinische Aussage.",
+      "cards": {
+        "protocol": {
+          "title": "Testprotokolle",
+          "body": "Jeder Test mit Ablauf, Einheit und Bedingungen — damit die nächste Messung mit der letzten vergleichbar ist."
+        },
+        "dimensions": {
+          "title": "Sechs Achsen",
+          "body": "Maxkraft, Relativkraft, Kraftausdauer, Ausdauer, Schnellkraft, Agilität — einzeln bewertet, gemeinsam gelesen."
+        },
+        "reference": {
+          "title": "Referenz & Veränderung",
+          "body": "Dein Perzentil, wo eine belegte Referenz vorliegt — und eine Veränderung erst dann, wenn sie über deiner eigenen Schwankung liegt."
+        }
+      },
+      "claim": "Measure. Benchmark. Develop.",
+      "missionLabel": "haltung:",
+      "missionA": "Diagnostik für jede",
+      "missionB": "Ambition",
+      "systemNote": "Messsysteme für moderne Athleten.",
+      "missionBody": "Wir verwandeln rohe Messwerte in klare Profile — vom Testprotokoll über das Leistungsprofil bis zur Langzeitentwicklung. Was sich nicht belegen lässt, behaupten wir nicht: ohne belegte Referenz gibt es kein Perzentil, und unter dem eigenen Messfehler gibt es keine Veränderung."
+    },
+    "legalTerms": "Nutzungsbedingungen",
+    "legalPrivacy": "Datenschutzerklärung",
+    "legalImprint": "Impressum"
+  },
+  "auth": {
+    "eyebrow": "Anmeldung",
+    "claim": "Measure. Benchmark. Develop.",
+    "noBackend": "Für diese Ausgabe ist kein Dienst hinterlegt. KYDON braucht ein Konto — hier ist deshalb keine Anmeldung möglich.",
+    "signIn": "Anmelden",
+    "register": "Konto anlegen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordNotStored": "Wird verschlüsselt an den Anmeldedienst übergeben und nicht auf diesem Gerät gespeichert.",
+    "name": "Name",
+    "defaultName": "Athlet",
+    "createAccount": "Konto anlegen",
+    "next": "Weiter",
+    "back": "Zurück",
+    "roleQuestion": "Wofür benutzt du KYDON?",
+    "role": {
+      "athlete": "Ich möchte mich testen",
+      "coach": "Ich betreue ein Team",
+      "both": "Beides"
+    },
+    "roleHint": {
+      "athlete": "Deine eigenen Werte, dein Verlauf, deine Reports.",
+      "coach": "Mehrere Athleten, Gruppentests, Trainingsschwerpunkte je Person.",
+      "both": "Ich möchte KYDON für meine eigenen Leistungstests und zur Betreuung meiner Athleten nutzen. Beide Bereiche bleiben getrennt. Ich entscheide selbst, welche Daten ich mit anderen teile."
+    },
+    "planQuestion": "Welche Stufe passt? Du kannst das später jederzeit ändern.",
+    "planNotYet": "Noch kann nichts gekauft werden: es gibt keine Zahlungsabwicklung. Die Wahl wird gemerkt und prägt, was die App anbietet — sie ist keine Bestellung.",
+    "planSkip": "Später entscheiden",
+    "signOut": "Abmelden",
+    "signOutAndWipe": "Abmelden und Gerät leeren",
+    "wipeConfirmTitle": "Alle Daten auf diesem Gerät löschen?",
+    "wipeConfirmBody": "Messwerte, Profile und Einstellungen dieser App werden von diesem Gerät entfernt — endgültig. Was mit deinem Konto abgeglichen ist, bleibt auf dem Server und kommt mit der nächsten Anmeldung zurück. Was seit dem letzten Abgleich dazukam, gibt es dann nur noch im Export.",
+    "wipeConfirm": "Endgültig löschen",
+    "wipeCancel": "Abbrechen",
+    "deleteAccount": "Konto endgültig löschen",
+    "deleteAccountHint": "Löscht das Konto und alle damit gespeicherten Daten auf dem Server. Exportiere vorher, was du behalten willst.",
+    "deleteConfirmTitle": "Konto und alle Daten löschen?",
+    "deleteConfirmBody": "Das Konto, der Serverstand und alle Messwerte werden entfernt. Von Ihnen betreute Klienten ohne eigenes Konto werden mitgelöscht; Klienten mit eigenem Konto behalten ihre Daten. Dieser Schritt lässt sich nicht rückgängig machen.",
+    "deleteConfirm": "Konto endgültig löschen",
+    "deleteFailed": {
+      "not_configured": "Für diese Ausgabe ist kein Dienst hinterlegt; auf einem Server gibt es nichts zu löschen.",
+      "offline": "Keine Verbindung. Bitte später erneut versuchen.",
+      "unauthorized": "Die Sitzung ist abgelaufen. Bitte neu anmelden und erneut versuchen.",
+      "failed": "Das Löschen ist fehlgeschlagen. Es wurde nichts entfernt."
+    },
+    "signedInAs": "Angemeldet als {{name}}",
+    "planChosen": "Gewählte Stufe: {{plan}}",
+    "planNone": "Noch keine Stufe gewählt.",
+    "signOutKeepsData": "Abmelden beendet die Anmeldung auf diesem Gerät. Deine Messwerte bleiben hier liegen und in deinem Konto gesichert — nach der nächsten Anmeldung geht es weiter, wo du warst.",
+    "backendNote": "KYDON braucht ein Konto. Gemessen wird zuerst auf deinem Gerät, auch ohne Netz; mit der Anmeldung werden deine Daten automatisch auf Servern in der EU gesichert. Was schon auf diesem Gerät liegt, bleibt erhalten.",
+    "passwordRule": "Mindestens {{count}} Zeichen.",
+    "confirmTitle": "Bestätige deine E-Mail",
+    "confirmBody": "Wir haben eine Nachricht an {{email}} geschickt. Öffne den Link darin, dann kannst du dich anmelden.",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "forgotPassword": "Passwort vergessen?",
+    "resetSent": "Wenn es ein Konto zu dieser Adresse gibt, ist eine Nachricht unterwegs.",
+    "resetNeedsEmail": "Gib zuerst oben deine E-Mail-Adresse ein — dorthin geht der Link zum neuen Passwort.",
+    "resetTooMany": "Gerade wurden zu viele Links angefordert. Bitte einen Moment warten und es dann erneut versuchen.",
+    "working": "Einen Moment …",
+    "error": {
+      "invalid_credentials": "E-Mail oder Passwort stimmt nicht.",
+      "email_taken": "Zu dieser E-Mail gibt es schon ein Konto. Melde dich an oder setze das Passwort zurück.",
+      "weak_password": "Das Passwort ist zu kurz.",
+      "needs_confirmation": "Diese E-Mail ist noch nicht bestätigt. Der Link steht in deinem Postfach.",
+      "too_many_attempts": "Zu viele Fehlversuche. Bitte einen Moment warten und es dann erneut versuchen.",
+      "offline": "Keine Verbindung. Für die Anmeldung braucht KYDON einmal Netz — danach misst du auch offline.",
+      "not_configured": "Für dieses Gerät ist kein Projekt hinterlegt.",
+      "unknown": "Das hat nicht geklappt. Versuch es später noch einmal."
+    },
+    "recovery": {
+      "title": "Neues Passwort",
+      "intro": "Für {{email}}. Danach bist du angemeldet.",
+      "newPassword": "Neues Passwort",
+      "save": "Passwort speichern",
+      "expired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere bei der Anmeldung über «Passwort vergessen?» einen neuen an.",
+      "samePassword": "Das neue Passwort muss sich vom bisherigen unterscheiden."
+    }
   }
 }

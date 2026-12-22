@@ -53,9 +53,14 @@ Zähler werden aus den Verzeichnissen berechnet. Zeilen, Personen, Messungen, Gr
 | `n`, `n_art` | Zahl und `personen` oder `messungen` |
 | `p5` … `p95` | Perzentile des Rohwerts, `null` unter der Mindestzahl |
 | `ki95` | je vorhandenem Perzentil `[unten, oben]`, nur bei `empirisch` |
-| `hausvorschlag` | `keine`, `quartile`, `p10p90` |
+| `hausvorschlag` | nur bei `empirisch` und `modelliert`, höchste erlaubte Darstellung nach Zahl der Personen (Betreiber, 22.12.2026): `keine` (unter 30), `orientierung` (30–49), `median` (50–119), `quartile` (120–199), `p10p90` (200–399), `p5p95` (ab 400) |
+| `orientierung` | nur bei 30–49 Personen: `{ "median": …, "ki95": [unten, oben] }`. Mittelpunkt der Gruppe mit Hinweis auf die kleine Stichprobe, ohne Note, Ampel oder Rang. `p50` bleibt `null` |
+| `publiziert_zeigen` | nur bei `publiziert`, statt `hausvorschlag`. Schwellen nach dem Betreiberentscheid vom 22.12.2026: `keine`; `orientierung` ab 30 (Angabe zur Gruppe ohne Note, Ampel und Rang, unter 50 Personen mit Hinweis auf die kleine Stichprobe); `median` ab 50 (Median und relative Abweichung); `quartile` ab 120; `p10p90` ab 200; `p5p95` ab 400. Gezeigt wird höchstens das, auch wenn mehr Perzentile gefüllt sind. Aus fachlichen Gründen darf die Angabe tiefer liegen, nie höher. Ein von der Quelle gedruckter Median steht auch bei 30–49 Personen in `p50`; gezeigt wird er dort nur als Orientierung. Fehlt das Feld, wird nichts gezeigt |
+| `zeigen_alter` | nur bei `publiziert`: `[von, bis]` in vollendeten Jahren, `null` = offen. Unsere Grenze für die Anzeige, nicht die Altersspanne der Quelle; ausserhalb nichts zeigen |
+| `zusammengerechnet` | nur wenn wir n, Mittel und SD aus zwei Teilgruppen derselben Quelle zusammengerechnet haben: Liste der gedruckten Teilgruppen. Die Anzeige muss das nennen |
 | `zurueck_grund` | `null`: nach der unabhängigen Prüfung übergeben. Sonst der Grund, warum die Gruppe nicht angezeigt werden soll |
 | `mittel`, `sd` | nur bei `publiziert`, wenn die Quelle keine Perzentile nennt; `p5` … `p95` bleiben dann `null` und werden nie daraus berechnet |
+| `weitere_perzentile` | nur bei `publiziert`: gedruckte Perzentile ausserhalb der festen Felder, z. B. `{ "30": …, "70": … }` |
 | `fundstelle`, `lesestand` | nur bei `publiziert`: Tabelle oder Seite; `eins` oder `zwei` unabhängige Lesungen |
 
 Modellierte Tabellen verwenden statt `p5` … `p95` das Feld `perzentile` (`{ "1": …, "99": … }`) und `perzentil_richtung` (`hoch_ist_besser` oder `rohwert`).

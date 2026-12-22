@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Als blok overnemen",
       "hint": "Het blok begint volgende maandag. Daarna kun je trainingen wijzigen; elke wijziging heeft een reden nodig.",
-      "toBlock": "Naar het actieve blok"
+      "toBlock": "Naar het actieve blok",
+      "pauses": "Je huidige plan wordt gepauzeerd. Je vindt het onder ‘Gepauzeerde plannen’ en kunt het daar hervatten."
     },
     "openSession": "Open training: intentie zonder onderbouwde dosis"
   },
@@ -4366,7 +4367,18 @@
       "RUN_SHORT": "Korte afstand",
       "ALL": "Alle sporten"
     },
-    "unreviewedShort": "Concept · nog niet vakinhoudelijk gecontroleerd"
+    "unreviewedShort": "Concept · nog niet vakinhoudelijk gecontroleerd",
+    "rom": {
+      "title": "Bewegend of vastgehouden",
+      "active": "Actief, bewegend",
+      "passive": "Vastgehouden"
+    },
+    "methodNote": {
+      "warmup": "Bewegend rekken kort voor de inspanning ging gemiddeld samen met een kleine, korte prestatiewinst.",
+      "handball": "Handbal: een schouderprogramma in de warming-up hielp topteams iets; een tweede studie bij amateurs vond geen verschil.",
+      "wrestling": "Worstelen: bij 20 junioren verbeterde extra romptraining de brug en de bovenhandse worp. De studie is klein.",
+      "running": "Hardlopen: beginners hadden minder beenblessures met begeleide heup- en romptraining dan met rekken. Zonder begeleiding is dat onbekend."
+    }
   },
   "fuelPlan": {
     "title": "Vandaag gepland",
@@ -4596,6 +4608,35 @@
     "stage": {
       "set": "Set",
       "weight": "Gewicht"
+    },
+    "format": {
+      "title": "Setvorm",
+      "current": "Setvorm: {{name}}",
+      "none": "Gewone sets",
+      "source": "Bron: {{name}}, niet door deskundigen beoordeeld",
+      "totalOf": "{{done}} van {{plan}} herhalingen",
+      "total": "{{done}} herhalingen",
+      "missing_one": "{{count}} set zonder herhalingen",
+      "missing_other": "{{count}} sets zonder herhalingen",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Dropsets",
+        "pyramid": "Piramide",
+        "reverse_pyramid": "Omgekeerde piramide"
+      },
+      "about": {
+        "gvt_10x10": "Tien sets met hetzelfde gewicht, 90 s rust. Noteer wat je haalt.",
+        "volume_5x10": "Vijf sets met hetzelfde gewicht, 90 s rust.",
+        "cluster": "Drie blokken van 3 × 2, 20 s rust binnen het blok, daarna de volledige rust.",
+        "rest_pause": "Eén set, 20 s rust, verder met hetzelfde gewicht, nog een keer. Jij vult de herhalingen in.",
+        "drop_sets": "Eén set, dan lichter verder zonder rust. Het gewicht is een voorstel, pas het aan.",
+        "pyramid": "12, 10, 8 herhalingen. Jij stelt het gewicht per set in.",
+        "reverse_pyramid": "8, 10, 12 herhalingen. Jij stelt het gewicht per set in."
+      },
+      "own": "Rust en verdeling zijn ons startpunt, alles is aan te passen."
     }
   },
   "fit": {
@@ -4673,7 +4714,8 @@
     "addOwn": "‘{{name}}’ als eigen oefening toevoegen",
     "rest": "Rust na de set",
     "restDefault": "Rust: standaard",
-    "restN": "{{s}} s rust"
+    "restN": "{{s}} s rust",
+    "pair": "Afwisselen met de vorige oefening"
   },
   "aiConsent": {
     "title": "Toestemming: teksten laten formuleren door een taalmodel",
@@ -5032,7 +5074,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervallen"
+        "intervals": "Intervallen",
+        "steady_60_60": "60/60 gelijkmatig",
+        "max_60_60": "60/60 zo veel mogelijk",
+        "four_by_four": "4 × 4 minuten",
+        "sit_30_240": "30 s sprint / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "30 m-sprints",
+        "for_time": "Op tijd",
+        "ladder": "Ladder",
+        "wrestling": "Worstelen",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboksen",
+        "box_bursts": "Boksen: korte series",
+        "kick_bursts": "Trappen: korte series",
+        "boxing_olympic": "Olympisch boksen",
+        "bjj": "BJJ"
       },
       "work": "Werk (sec)",
       "total": "Totale tijd (sec)",
@@ -5056,6 +5116,81 @@
         "warn": "Laatste {{count}} seconden",
         "done": "Gehaald",
         "lastRound": "Laatste ronde"
+      },
+      "more": "Meer formats",
+      "group": {
+        "intervals": "Intervallen",
+        "circuit": "Circuit",
+        "combat": "Vechtsport"
+      },
+      "about": {
+        "steady_60_60": "Elke ronde even snel. Het onderzoek was op de fiets.",
+        "max_60_60": "Elke ronde zo veel mogelijk. Niet hetzelfde als 60/60 gelijkmatig.",
+        "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen.",
+        "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen.",
+        "blocks_30_15": "Korte inspanning, kortere rust. Rondes en blokken stel je zelf in.",
+        "sprints_30m": "Tik na elke sprint, dan start de rust.",
+        "for_time": "De klok telt op tot alle rondes zijn aangetikt.",
+        "ladder": "Eén oefening, de herhalingen lopen op en weer af.",
+        "box_bursts": "Vijf seconden snelle stoten op de zak, vijftien seconden rustig.",
+        "kick_bursts": "Zes seconden trappen, tien seconden rust. Het onderzoek begon met drie blokken.",
+        "rules": "Partijduur volgens het reglement ({{name}}).",
+        "own": "Neutrale voorinstelling. Stel rondes, wedstrijdtijd en rust in volgens jouw reglement.",
+        "practice": "Gangbaar praktijkformat, niet uit een onderzoek."
+      },
+      "source": "Bron: {{name}} · nog niet vakkundig vrijgegeven",
+      "cap": "Hoogstens (sec)",
+      "blocks": "Blokken",
+      "roundsPerBlock": "Rondes per blok",
+      "blockRest": "Rust tussen blokken (sec)",
+      "cooldown": "Uitlopen (sec)",
+      "cooldownPhase": "Uitlopen",
+      "thenCooldown": "daarna {{time}} uitlopen",
+      "totalMax": "Duurt hoogstens {{time}}",
+      "steps": "Herhalingen per trede",
+      "stations": "Herhalingen per station (optioneel)",
+      "sides": {
+        "label": "Hoe tel je?",
+        "total": "Alles samen",
+        "each": "Per kant"
+      },
+      "stepsDone": "Treden",
+      "now": "Nu herh.",
+      "nowEach": "Nu per kant",
+      "doneReps": "Herh. klaar",
+      "doneEach": "Klaar per kant",
+      "tapStep": "Trede klaar",
+      "tapStation": "Station klaar",
+      "untap": "Laatste tik ongedaan maken",
+      "sprintDone": "Sprint klaar",
+      "minuteDone": "Minuut gehaald",
+      "minuteTicked": "Afgevinkt, rust tot de volgende minuut",
+      "openMinutes": "Niet afgevinkt: minuut {{list}}.",
+      "checkRounds": "Het scherm was tussendoor uit. Controleer de rondes.",
+      "cutShort": "Eerder gestopt: ronde {{list}}.",
+      "note": {
+        "steps": "Reeks {{steps}}",
+        "stepsEach": "Reeks {{steps}} per kant",
+        "time": "Tijd {{time}}"
+      },
+      "fight": {
+        "title": "Kant, partner, acties",
+        "sideLabel": "Kant of stand",
+        "side": {
+          "left": "links",
+          "right": "rechts",
+          "alternate": "afwisselend"
+        },
+        "opponentLabel": "Tegenover",
+        "opponent": {
+          "partner": "Partner",
+          "dummy": "Pop"
+        },
+        "mass": "Massa in kg",
+        "tap": "Geldige actie · {{n}}",
+        "less": "Eén actie minder",
+        "total": "Acties: {{n}}",
+        "count": "Geldige acties tellen"
       }
     },
     "punch": {
@@ -7052,5 +7187,157 @@
       "Za",
       "Zo"
     ]
+  },
+  "intro": {
+    "label": "Introsequentie",
+    "tagline": "Meten · Plaatsen · Begrijpen · Ontwikkelen",
+    "skip": "Overslaan",
+    "notMeasured": "nog niet gemeten",
+    "setting": "Sequentie bij openen",
+    "settingHint": "De korte introsequentie bij het starten van de app. Ze loopt hoogstens één keer per sessie en kan altijd worden overgeslagen.",
+    "system": "Systeem gereed",
+    "stages": [
+      "Prestatiediagnostiek",
+      "Testprotocollen",
+      "Zes assen",
+      "Referentievergelijking",
+      "Kydon"
+    ]
+  },
+  "welcome": {
+    "eyebrow": "KYDON – Performance Diagnostics",
+    "headline": "Ontdek waar je werkelijk staat.",
+    "body": "Sportspecifieke tests, referentiewaarden met bron, een prestatieprofiel en de volgende zinvolle test. Daaruit kan een trainingsplan ontstaan — alleen op basis van onderbouwde regels.",
+    "continueEmail": "Doorgaan met e-mail",
+    "haveAccount": "Ik heb een account",
+    "viewDemo": "Demo bekijken",
+    "legal": "Door verder te gaan ga je akkoord met de gebruiksvoorwaarden en bevestig je dat je het privacybeleid hebt gelezen.",
+    "startOwn": "Eigen gegevens aanmaken",
+    "privacy": "Er wordt eerst op je apparaat gemeten, ook zonder netwerk. Met je account worden je gegevens automatisch geback-upt op servers in de EU; een trainer ziet alleen wat jij deelt. De export is altijd volledig en gratis.",
+    "points": [
+      "Sportspecifieke diagnostiek",
+      "Referentiewaarden met bronnen",
+      "Prestatiebenchmarking",
+      "Persoonlijke ontwikkeling"
+    ],
+    "halo": {
+      "version": "Performance Diagnostics · v1",
+      "navLabel": "Paginanavigatie",
+      "nav": {
+        "what": "Wat gemeten wordt",
+        "how": "Aanpak",
+        "privacy": "Privacy"
+      },
+      "lines": [
+        "Ontdek",
+        "waar je werkelijk",
+        "staat."
+      ],
+      "since": "geback-upt in de EU",
+      "aboutLabel": "over kydon",
+      "aboutHeadline": "Kydon meet, plaatst het in context en toont wat werkelijk veranderd is — en wat gewoon een goede dag was.",
+      "aboutBody": "Sportspecifieke testprotocollen, referentiewaarden met bron, een prestatieprofiel over zes assen en de volgende zinvolle test. Geen verzonnen normen, geen medische uitspraak.",
+      "cards": {
+        "protocol": {
+          "title": "Testprotocollen",
+          "body": "Elke test met uitvoering, eenheid en omstandigheden — zodat de volgende meting vergelijkbaar is met de vorige."
+        },
+        "dimensions": {
+          "title": "Zes assen",
+          "body": "Maximaalkracht, relatieve kracht, krachtuithoudingsvermogen, uithoudingsvermogen, explosieve kracht, wendbaarheid — apart beoordeeld, samen gelezen."
+        },
+        "reference": {
+          "title": "Referentie & verandering",
+          "body": "Je percentiel waar een gedocumenteerde referentie bestaat — en een verandering pas zodra die je eigen variatie overstijgt."
+        }
+      },
+      "claim": "Measure. Benchmark. Develop.",
+      "missionLabel": "aanpak:",
+      "missionA": "Diagnostiek voor elke",
+      "missionB": "ambitie",
+      "systemNote": "Meetsystemen voor moderne atleten.",
+      "missionBody": "Wij zetten ruwe metingen om in heldere profielen — van testprotocol via prestatieprofiel tot langetermijnontwikkeling. Wij beweren niet wat niet aantoonbaar is: zonder gedocumenteerde referentie is er geen percentiel, en onder je eigen typische meetfout is er geen verandering."
+    },
+    "legalTerms": "Gebruiksvoorwaarden",
+    "legalPrivacy": "Privacybeleid",
+    "legalImprint": "Colofon"
+  },
+  "auth": {
+    "eyebrow": "Aanmelden",
+    "claim": "Measure. Benchmark. Develop.",
+    "noBackend": "Voor deze versie is geen dienst ingesteld. KYDON heeft een account nodig, dus inloggen is hier niet mogelijk.",
+    "signIn": "Aanmelden",
+    "register": "Account aanmaken",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "passwordNotStored": "Versleuteld doorgegeven aan de aanmelddienst en niet op dit apparaat opgeslagen.",
+    "name": "Naam",
+    "defaultName": "Atleet",
+    "createAccount": "Account aanmaken",
+    "next": "Volgende",
+    "back": "Terug",
+    "roleQuestion": "Waarvoor gebruik je KYDON?",
+    "role": {
+      "athlete": "Ik wil mezelf testen",
+      "coach": "Ik begeleid een team",
+      "both": "Beide"
+    },
+    "roleHint": {
+      "athlete": "Je eigen waarden, je historie, je rapporten.",
+      "coach": "Meerdere atleten, groepstests, trainingsfocus per persoon.",
+      "both": "Ik wil KYDON gebruiken voor mijn eigen prestatietests en om mijn sporters te begeleiden. De twee gedeelten blijven gescheiden. Ik beslis zelf welke gegevens ik met anderen deel."
+    },
+    "planQuestion": "Welk niveau past? Je kunt dit altijd wijzigen.",
+    "planNotYet": "Er kan nog niets worden gekocht: er is geen betalingsverwerking. De keuze wordt onthouden en bepaalt wat de app aanbiedt — het is geen bestelling.",
+    "planSkip": "Later beslissen",
+    "signOut": "Afmelden",
+    "signOutAndWipe": "Uitloggen en apparaat wissen",
+    "wipeConfirmTitle": "Alle gegevens op dit apparaat verwijderen?",
+    "wipeConfirmBody": "Metingen, profielen en instellingen van deze app worden van dit apparaat verwijderd — definitief. Wat met je account is gesynchroniseerd, blijft op de server en komt bij de volgende keer inloggen terug. Wat sinds de laatste synchronisatie is toegevoegd, bestaat dan alleen nog in de export.",
+    "wipeConfirm": "Definitief verwijderen",
+    "wipeCancel": "Annuleren",
+    "deleteAccount": "Account definitief verwijderen",
+    "deleteAccountHint": "Verwijdert het account en alle gegevens die ermee op de server zijn opgeslagen. Exporteer eerst wat u wilt bewaren.",
+    "deleteConfirmTitle": "Account en alle gegevens verwijderen?",
+    "deleteConfirmBody": "Het account, de serverkopie en alle metingen worden verwijderd. Cliënten die u begeleidt zonder eigen account worden ook verwijderd; cliënten met een eigen account behouden hun gegevens. Deze stap kan niet ongedaan worden gemaakt.",
+    "deleteConfirm": "Definitief verwijderen",
+    "deleteFailed": {
+      "not_configured": "Voor deze versie is geen dienst ingesteld; er is niets op een server te verwijderen.",
+      "offline": "Geen verbinding. Probeer het later opnieuw.",
+      "unauthorized": "De sessie is verlopen. Meld u opnieuw aan en probeer het nogmaals.",
+      "failed": "Verwijderen is mislukt. Er is niets verwijderd."
+    },
+    "signedInAs": "Aangemeld als {{name}}",
+    "planChosen": "Gekozen niveau: {{plan}}",
+    "planNone": "Nog geen niveau gekozen.",
+    "signOutKeepsData": "Uitloggen beëindigt de aanmelding op dit apparaat. Je metingen blijven hier staan en geback-upt in je account — na de volgende keer inloggen ga je verder waar je was.",
+    "backendNote": "KYDON heeft een account nodig. Er wordt eerst op je apparaat gemeten, ook zonder netwerk; na het inloggen worden je gegevens automatisch geback-upt op servers in de EU. Wat al op dit apparaat staat, blijft bewaard.",
+    "passwordRule": "Minstens {{count}} tekens.",
+    "confirmTitle": "Bevestig je e-mail",
+    "confirmBody": "We hebben een bericht gestuurd naar {{email}}. Open de link erin, daarna kun je je aanmelden.",
+    "backToSignIn": "Terug naar aanmelden",
+    "forgotPassword": "Wachtwoord vergeten?",
+    "resetSent": "Als er een account bestaat voor dat adres, is er een bericht onderweg.",
+    "resetNeedsEmail": "Vul eerst hierboven je e-mailadres in — daar gaat de link voor een nieuw wachtwoord naartoe.",
+    "resetTooMany": "Er zijn zojuist te veel links aangevraagd. Wacht even en probeer het dan opnieuw.",
+    "working": "Een ogenblik …",
+    "error": {
+      "invalid_credentials": "E-mail of wachtwoord klopt niet.",
+      "email_taken": "Voor dit e-mailadres bestaat al een account. Meld je aan of reset het wachtwoord.",
+      "weak_password": "Het wachtwoord is te kort.",
+      "needs_confirmation": "Dit e-mailadres is nog niet bevestigd. De link staat in je inbox.",
+      "too_many_attempts": "Te veel mislukte pogingen. Wacht even en probeer het opnieuw.",
+      "offline": "Geen verbinding. KYDON heeft één keer netwerk nodig om in te loggen — daarna meet je ook offline.",
+      "not_configured": "Voor dit apparaat is geen project geconfigureerd.",
+      "unknown": "Dat is niet gelukt. Probeer het later opnieuw."
+    },
+    "recovery": {
+      "title": "Nieuw wachtwoord",
+      "intro": "Voor {{email}}. Daarna ben je ingelogd.",
+      "newPassword": "Nieuw wachtwoord",
+      "save": "Wachtwoord opslaan",
+      "expired": "Deze link is verlopen of al gebruikt. Vraag via ‘Wachtwoord vergeten?’ op het inlogscherm een nieuwe aan.",
+      "samePassword": "Het nieuwe wachtwoord moet verschillen van het vorige."
+    }
   }
 }

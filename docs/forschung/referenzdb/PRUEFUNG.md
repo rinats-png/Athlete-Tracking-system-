@@ -37,7 +37,7 @@ Eigenes Skript aus den Rohdaten, nicht nur eine Stichprobe, sondern alle Gruppen
 **Mittel**
 5. **Gegenläufige Richtung:** Beim Schwimmen heisst P95 «schneller als 95 %», beim Sprint ist P95 die langsame Seite. Die Anzeige muss `perzentil_richtung` und `besser` auswerten; dafür braucht es einen Prüffall.
 6. **CMJ, zwei Mediane je Gruppe:** Flugzeit 31,4 cm, Absprunggeschwindigkeit 30,8 cm. PROTOKOLLE.md lässt nur den Impuls zu, die Datei führt beide als `variante`. KYDON erfasst nur «Kraftplatte», nicht das Berechnungsverfahren.
-7. **CMJ, Alter fehlt:** `alter_von` und `alter_bis` sind leer, obwohl die Basketballer 13,9–20,7 Jahre alt sind. So würde auch ein 35-Jähriger eingeordnet.
+7. **CMJ, Alter fehlt:** `alter_von` und `alter_bis` sind leer, obwohl überwiegend Jugendliche gemessen wurden (17,5 ± 1,8 Jahre). So würde auch ein 35-Jähriger eingeordnet. Der Artikel druckt keine Spanne, deshalb bleiben die Felder leer; ohne eigene Altersgrenze darf nichts gezeigt werden.
 8. **Klassen 43 kg (Frauen) und 53 kg (Männer)** gibt es laut IPF-Regelwerk 2026 §1.2 nur für Sub-Junioren und Junioren. Die Datei führt sie in allen Altersgruppen. Ab 24 Jahren gehören diese Personen in 47 und 59 kg.
 
 **Leicht**
@@ -45,7 +45,7 @@ Eigenes Skript aus den Rohdaten, nicht nur eine Stichprobe, sondern alle Gruppen
 10. CC BY 4.0 verlangt einen Link zur Lizenz. Er fehlt bei Schwimmen und CMJ.
 11. Sprint, `auswahl`: «ein Platz im unteren Bereich» ist zweideutig, weil ein tiefes Perzentil dort schnell bedeutet. Besser: «eine langsamere Zeit als die meisten dieser Gruppe».
 12. «Kniestulpen» ist unklar; üblich ist «Kniehülsen (Sleeves)».
-13. PROTOKOLLE.md nennt beim Sprint 235 Frauen und 431 Männer. So steht es im Text des Artikels, seine Tabelle 1 und die Datei ergeben aber **246 und 420**. Der Widerspruch liegt in der Quelle und war nicht vermerkt.
+13. PROTOKOLLE.md nennt beim Sprint 235 Frauen und 431 Männer. So steht es im Text des Artikels, seine Tabelle 1 ergibt aber **246 und 420**. Der Widerspruch liegt in der Quelle und war nicht vermerkt.
 
 ## 1. OpenPowerlifting
 
@@ -116,7 +116,7 @@ Gleiche Rohdaten, also **kein unabhängiger Beleg**, nur eine Plausibilitätspro
 **Lizenz: richtig.** Artikel, Rights and permissions: CC BY 4.0. Die Zusatzdatei trägt keinen eigenen Vermerk. Die Rechte an der Ausgangsdatenbank sind offen, wie in PROTOKOLLE.md vermerkt.
 
 **Plausibilität.** In allen 264 Gruppen ist ein höheres Perzentil schneller. Zu wissen:
-- Von 20 auf 21–26 Jahre wird der Median in fast allen Gruppen langsamer (Frauen 400 m, Querschnitt: 286,25 auf 292,69 s). Im Querschnitt wird P95 zugleich schneller. Eine 21-Jährige mit gleicher Zeit steigt also im Rang, ohne schneller zu sein. Das kommt aus der breiten Altersgruppe und den Personen darin, nicht aus einem Rechenfehler.
+- Von 20 auf 21–26 Jahre wird der Median in fast allen Gruppen langsamer. Im Querschnitt wird P95 zugleich schneller. Eine 21-Jährige mit gleicher Zeit steigt also im Rang, ohne schneller zu sein. Das kommt aus der breiten Altersgruppe und den Personen darin, nicht aus einem Rechenfehler.
 - Der Längsschnitt ist fast überall schneller, weil nur zählt, wer mit 21–26 Jahren noch antrat.
 - Die langsamsten 3,06 % der Zeiten haben die Autoren entfernt. Am langsamen Ende wirkt ein Wert dadurch etwas schlechter.
 - Daten von 2003 bis 2019. Dieselbe Person zählt in mehreren Jahren. Personenzahlen je Gruppe sind unbekannt.
@@ -139,7 +139,7 @@ Das Alter zählt: Männer unter 17 Jahren haben einen Median von 30,0 cm, ab 17 
 Beide Berechnungsverfahren weichen je Person um −1,9 bis +5,7 cm voneinander ab, im Mittel um 0,7 cm.
 
 **Auflagen**
-1. Nur die zwei Basketball-Gruppen aus der Absprunggeschwindigkeit, nur für 14 bis 20 Jahre und nur mit Hauptsportart Basketball.
+1. Nur die zwei Basketball-Gruppen aus der Absprunggeschwindigkeit, nur für Jugendliche und junge Erwachsene (Grenze vor einer Anzeige festlegen, der Artikel druckt keine Spanne) und nur mit Hauptsportart Basketball.
 2. Nur gegen das Mittel aus drei Sprüngen. Solange die App nur den Bestwert führt: nicht anzeigen.
 3. Berechnungsverfahren abfragen. Flugzeit-Gruppen auf `nicht` setzen.
 4. Altersgrenzen, Originaltitel, Hinweis auf die eigene Auswertung und Lizenzlink eintragen.
@@ -148,18 +148,80 @@ Beide Berechnungsverfahren weichen je Person um −1,9 bis +5,7 cm voneinander a
 
 **Zuordnung `variante`: richtig.** Haugen u. a. 2019 (10.1371/journal.pone.0215551), Methods: «0.5 s was added to all sprint times»; Schranke «60 cm in front of the start line and 50 cm above ground level». KYDON startet 0,5 m hinter der Schranke.
 Der Abzug von genau 0,5 s ist sachlich richtig, und die Mittelwerte der Datei stimmen mit Tabelle 1 überein, sie enthalten den Zuschlag also. Übrig bleiben 10 cm Startabstand und zwei Messsysteme (Matte bis 2011), je Zeile nicht erkennbar.
-`flying_sprint_20m`: KYDON erlaubt «etwa 20–30 m Anlauf». Nur genau 20 m passen, denn 388 von 665 Personen wurden im letzten Abschnitt noch schneller.
+`flying_sprint_20m`: KYDON erlaubt «etwa 20–30 m Anlauf». Nur genau 20 m passen, denn das Tempo steigt danach oft noch.
 
 **Rechte.** Die Ablage nennt CC0 1.0. Der Artikel sagt, die Daten gehörten dem Verband, einzelne Personen könnten erkennbar sein und die Daten «cannot be shared». Das Zurückhalten ist richtig.
 
-**Plausibilität.** Zeiten, Geschlechtsunterschied und Altersverlauf sind stimmig. Männer: 10 m im Median 1,55 s, 40 m 5,18 s.
-Die Gruppen 30–39 Jahre (22 und 21 Personen) sind zu Recht leer. Skispringer, Fechter und Sprinter sind gemischt; der Sportmix prägt das Ergebnis.
+**Plausibilität.** Geprüft und stimmig. Zahlen und Zählungen aus der Datei stehen wegen der offenen Rechte nicht hier. Viele Sportarten sind gemischt; der Sportmix prägt das Ergebnis.
 
 **Auflagen, falls die Rechte geklärt werden**
 1. `lizenz` bis dahin auf `ungeklaert` setzen.
 2. Den Rest von 10 cm Startabstand und den Systemwechsel in `bedingungen` nennen.
 3. Anlauf beim fliegenden Sprint abfragen; ohne Angabe kein Vergleich.
 4. Gruppen unter 50 Personen auch mit ihrer Zahl nicht zeigen, weil Einzelne erkennbar sein könnten.
+
+## 5. Ausdauer: 1,5-Meilen-Lauf (USA), 20-m-Shuttle-Run (Barcelona, Tschechien)
+
+Zweite Prüfung am 22.12.2026 durch einen Agenten, der nicht mitgearbeitet hat. **Keine Gruppe wird übergeben.** Alle 10 Gruppen nachgerechnet: n und Perzentile stimmen überein.
+
+**1,5-Meilen-Lauf.** Vorgesehen war `direkt`, das widerspricht §9: Strecke, Zeitmessung und Laufregel sind nicht beschrieben. Alter liegt nur für 2016 und 2018–2023 vor. Innerhalb der
+Gruppe steigt der Median von 2016–2019 auf 2020–2023 bei Männern um 7 %, bei Frauen um 17 %; ein gemeinsames Perzentil beschreibt keine einheitliche Gruppe. Zieht man ganze Kurse statt
+einzelner Messungen, wird das Intervall des Medians breiter (Männer 669–694 statt 672–690 s, Frauen 845–900 statt 855–878 s). 9 % der «gelaufenen» Zeiten der Frauen liegen im Gehtempo.
+Die 2-%-Regel ist bei den Frauen richtig angewandt, misst aber den Zeittrend und nicht das Alter.
+Freigabe frühestens mit belegtem Protokoll, engem Zeitraum, Intervallen nach Kursen und engerer Altersgrenze.
+
+**Shuttle-Run Barcelona.** Die Fassung (Start 8,5 km/h, +0,5 je Minute) passt zu KYDON. Offen ist, ob die begonnene oder die letzte vollständige Stufe zählt und was eine halbe Stufe bedeutet;
+eine halbe Stufe verschiebt den Rang um rund 10 Punkte. Der Median liegt etwa zwei bis drei Stufen über europäischen Referenzwerten (Gegenprobe, nicht übernommen).
+**KYDON beschreibt die Wertung selbst uneinheitlich:** `testProcedure.ts` wertet die letzte vollständige Stufe, `protocolV1.ts` die letzte vollständige Strecke. Das ist vor jeder Übergabe zu klären.
+
+**Shuttle-Run Tschechien.** Zu Recht nur Variante. Falls KYDON sie führt: ohne 15–16 Jahre, nur Quartile, 12–14 Jahre nicht als eine Gruppe.
+
+## 6. Sprung, Sprint, Wurf und Unterarmstütz: sieben Studien
+
+Prüfung am 22.12.2026 durch einen Agenten, der nicht mitgearbeitet hat. **Keine Gruppe wird übergeben.** Aus jedem Datensatz nachgerechnete Gruppen stimmen überein. Abgleich beider Rechnungen: 51 Gruppen,
+n und Perzentile ohne Abweichung; 6 von 245 Intervallen knapp ausserhalb der Toleranz (gestufte Werte, wenige Vereine).
+
+**CMJ Schottland, vorgesehen war `direkt`.** Von der Sitzung nachgerechnet und bestätigt: In der Saison 2005/06 sind 96 % der 57 Werte ganze Zentimeter, später 6 bis 17 %. Der Median der U11 liegt bei 33,5 cm,
+in den Folgejahren zwischen 20 und 25 cm. Von 37 Personen, die auch 2006/07 gemessen wurden, sanken 32, im Median um 9,1 cm. Das spricht für ein anderes Gerät oder Armschwung (Vermutung).
+Die Regel «erste Messung» zog diese Werte in die Gruppen und verdeckte den Zeittrend. Ohne 2005/06 beträgt die Abweichung der Zeithälften U11 2,9 %, U12 4,0 %, U13 6,7 %, U14 4,8 %, U17 5,1 % (Grenze 5 %).
+Auch später springen die Werte zwischen Testterminen, ohne dass sich der Sprint entsprechend ändert (nur vom Prüfagenten gerechnet). Ausserdem kennt KYDON unter 20 Jahren keine Altersklassen U11 bis U17.
+Freigabe frühestens für U11 und U12, ohne 2005/06, mit neuem Nachtrag vor neuer doppelter Rechnung und einer Lösung für die Altersklassen.
+
+**Unterarmstütz Irland.** 29 Jungen und 24 Mädchen stehen auf genau 180 s, die meisten aus wenigen Schulen, in denen kein Wert darüber liegt. Wahrscheinlich wurde dort bei 180 s beendet. P75, P90 und P95 sind nicht belastbar.
+
+**Übrige.** Alle Zurückstellungen sind begründet. In Ecuador übertrifft P75 der 15- und 16-Jährigen (46 und 48 cm) die trainierten U15-Fussballer aus Kroatien (44 cm); die Aussage, Sporttreibende lägen über der Mitte, ist deshalb gestrichen.
+
+## 7. Kraftdreikampf, kleine Gruppen nach den neuen Mindestgrössen
+
+Anlass: Betreiberentscheid vom 22.12.2026 (Statistikplan Nachtrag 11). 100 Gruppen mit 30 bis 119 Personen hingen bisher nur an der Personenzahl.
+
+**Zweite Rechnung (blind, eigenes Skript):** alle 100 Gruppengrössen und Mediane gleich, 92 von 100 Intervallen innerhalb der Toleranz, die übrigen knapp daneben (Ziehungsrauschen, zum Teil Rundung).
+Je Kennzahl 41 Gruppen mit 50–119 und 9 mit 30–49 Personen, 472 fachlich zurückgestellt, 6 unter 30. Beide Kennzahlen zusammen: 82, 18, 944 und 12, wie von der Koordination gerechnet.
+
+**Unabhängige Prüfung: 97 übergeben, 3 zurückgestellt** (Unsicherheit über 15 %, Nachtrag 12): Kniebeuge Frauen 70–79 in der Klasse 84+ (beide Kennzahlen) und Kniebeuge je Körpergewicht Frauen 70–79, Kategorie nicht als geprüft vermerkt.
+
+- **Doppelzählung:** hier nicht gefunden, in der späteren Nachrechnung doch (vertauschte Vor- und Nachnamen, siehe unten). 75 von 342 Frauen (70–79, geprüft) stehen in mehreren Gewichtsklassen; Personenzahlen der Klassen deshalb nie addieren.
+- **Fehlendes Alter:** in den Altersklassen 50–79 höchstens 7 %, bei 70–79 (geprüft) 1–2 %.
+- **Alter 70–79:** Ab 75 liegt die Last je Körpergewicht meist tiefer, in der Hauptgruppe um 0 bis 11 %.
+- **Herkunft:** Ein Land oder Verband kann den Median kleiner Gruppen verschieben. Ohne die USA steigt das Bankdrücken der Frauen bis 76 kg von 42,5 auf 50 kg; ohne den japanischen Verband sinkt die Kniebeuge der Männer 70–79 bis 59 kg von 100 auf 90 kg (Stand vor Nachtrag 13, heute 97,5 kg).
+- **Umkehrungen, nicht geglättet, Intervalle überlappen:** Männer 70–79 bis 59 kg über bis 66 kg (nach Nachtrag 13 nicht mehr beim Kreuzheben in Kilogramm); Frauen 70–79 Kniebeuge bis 57 über bis 63 kg, Kreuzheben bis 69 über bis 76 kg, Kniebeuge und Kreuzheben bis 84 über 84+; Bankdrücken Frauen 50–59 bis 47 über bis 52 kg.
+- **Datenschutz:** Mediane ab 30 Personen aus öffentlicher, gemeinfreier Quelle sind unbedenklich. Kein Minimum, kein Maximum, keine Einzelwerte.
+
+**Zweite unabhängige Nachrechnung ([PRUEFUNG-KDK-KLEIN.md](PRUEFUNG-KDK-KLEIN.md)) und Umsetzung (Nachtrag 13).** Der Bericht beschreibt den Stand davor. Umgesetzt sind:
+- Vertauschte Vor- und Nachnamen zählen als eine Person. Nur Männer 70–79 bis 59 kg wechselt die Stufe: 48 statt 50 Personen, sechs Einträge vom Median zum Orientierungswert. Kein Median ändert sich um mehr als 2,5 %.
+- Bleiben 97 kleine Gruppen: jetzt 75 mit Median und 22 mit Orientierungswert. Insgesamt weiter 801 übergeben, 3 wegen Unsicherheit zurück.
+- Blinde Zweitrechnung nach Nachtrag 13: alle 804 Personenzahlen und alle 4584 Werte gleich, alle 100 Urteile zur Unsicherheit gleich.
+- Herkunft jetzt mit eigener Zahl je kleiner Gruppe, nach dem Wettkampfort. Startende ohne Altersangabe hoben im Median weniger, in Kilogramm (3 bis 15 %) und je Körpergewicht (1 bis 8 %, vom Gegenleser gerechnet, alle Altersgruppen zusammen). Der Hinweis «keine klare Richtung» entfällt deshalb ganz.
+- Gegengelesen von einem unbeteiligten Agenten: alle 888 Raw-Einträge ab 20 Jahren nachgerechnet, Personenzahlen und Mittelwerte gleich, Herkunftsanteile gleich. Der Bericht oben nennt für das Bankdrücken je Körpergewicht der Männer 70–79 bis 59 kg 1,14; alle drei übrigen Rechnungen ergeben 1,13.
+- Knapp an der Grenze von 15 %: Kniebeuge je Körpergewicht Frauen 70–79 bis 52 kg (übergeben) und nicht als geprüft vermerkt (zurück). Mit anderen Ziehungen könnte es anders ausgehen.
+
+**Auflagen für die Anzeige**
+1. Personenzahl und Intervall zeigen. **Pflicht:** Innerhalb des Intervalls heisst es «im Bereich der Mitte», nicht besser oder schlechter.
+2. 30–49 Personen: «kleine Stichprobe», ohne Note, Ampel, Rang und Prozentabweichung.
+3. Die Hinweise zu Alter 70–79, Herkunft, Untergrenze der leichtesten Klasse und offener Klasse stehen in `bedingungen` und gehören in die Anzeige.
+4. «Geprüft» heisst: Kategorie mit Dopingprüfung, nicht: diese Person wurde getestet.
+
+**Übrige Datensätze:** Keine zurückgestellte Gruppe hing einzig an der Personenzahl. CMJ (Slowenien): bleibt zurück, weil die Quelle das Mittel aus drei Sprüngen nennt und KYDON den besten wertet. Tschechien 15–16 Jahre: andere Testfassung.
 
 ## Nicht geprüft
 

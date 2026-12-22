@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Ta i bruk som blokk",
       "hint": "Blokken starter neste mandag. Etterpå kan du endre økter; hver endring krever en begrunnelse.",
-      "toBlock": "Til aktiv blokk"
+      "toBlock": "Til aktiv blokk",
+      "pauses": "Den pågående planen din settes på pause. Du finner den under «Planer på pause» og kan fortsette den der."
     },
     "openSession": "Åpen økt: hensikt uten belagt dose"
   },
@@ -4366,7 +4367,18 @@
       "RUN_SHORT": "Kort løping",
       "ALL": "Alle idretter"
     },
-    "unreviewedShort": "Utkast · ikke faglig kontrollert ennå"
+    "unreviewedShort": "Utkast · ikke faglig kontrollert ennå",
+    "rom": {
+      "title": "I bevegelse eller holdt",
+      "active": "Aktivt, i bevegelse",
+      "passive": "Holdt"
+    },
+    "methodNote": {
+      "warmup": "Tøying i bevegelse rett før belastning hang i snitt sammen med en liten, kortvarig prestasjonsgevinst.",
+      "handball": "Håndball: et skulderprogram i oppvarmingen hjalp elitelag litt; en ny studie blant amatører fant ingen forskjell.",
+      "wrestling": "Bryting: hos 20 juniorer ga ekstra kjernetrening bedre bro og kast over hodet. Studien er liten.",
+      "running": "Løping: nybegynnere fikk færre beinskader med veiledet hofte- og kjernetrening enn med tøying. Uten veiledning er det uvisst."
+    }
   },
   "fuelPlan": {
     "title": "Planlagt i dag",
@@ -4596,6 +4608,35 @@
     "stage": {
       "set": "Sett",
       "weight": "Vekt"
+    },
+    "format": {
+      "title": "Settform",
+      "current": "Settform: {{name}}",
+      "none": "Vanlige sett",
+      "source": "Kilde: {{name}}, ikke faglig vurdert",
+      "totalOf": "{{done}} av {{plan}} repetisjoner",
+      "total": "{{done}} repetisjoner",
+      "missing_one": "{{count}} sett uten repetisjoner",
+      "missing_other": "{{count}} sett uten repetisjoner",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Droppsett",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Omvendt pyramide"
+      },
+      "about": {
+        "gvt_10x10": "Ti sett med samme vekt, 90 s pause. Skriv det du klarer.",
+        "volume_5x10": "Fem sett med samme vekt, 90 s pause.",
+        "cluster": "Tre blokker med 3 × 2, 20 s pause i blokken, deretter full pause.",
+        "rest_pause": "Ett sett, 20 s pause, videre med samme vekt, en gang til. Du skriver inn repetisjonene.",
+        "drop_sets": "Ett sett, så lettere uten pause. Vekten er et forslag, tilpass den.",
+        "pyramid": "12, 10, 8 repetisjoner. Du stiller inn vekten for hvert sett.",
+        "reverse_pyramid": "8, 10, 12 repetisjoner. Du stiller inn vekten for hvert sett."
+      },
+      "own": "Pauser og oppdeling er vårt utgangspunkt, alt kan endres."
     }
   },
   "fit": {
@@ -4673,7 +4714,8 @@
     "addOwn": "Legg til «{{name}}» som egen øvelse",
     "rest": "Pause etter settet",
     "restDefault": "Pause: standard",
-    "restN": "{{s}} s pause"
+    "restN": "{{s}} s pause",
+    "pair": "Veksle med øvelsen før"
   },
   "aiConsent": {
     "title": "Samtykke: la en språkmodell formulere tekster",
@@ -5032,7 +5074,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervaller"
+        "intervals": "Intervaller",
+        "steady_60_60": "60/60 jevnt",
+        "max_60_60": "60/60 så mye som mulig",
+        "four_by_four": "4 × 4 minutter",
+        "sit_30_240": "30 s sprint / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "30 m-sprinter",
+        "for_time": "På tid",
+        "ladder": "Stige",
+        "wrestling": "Bryting",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboksing",
+        "box_bursts": "Boksing: korte serier",
+        "kick_bursts": "Spark: korte serier",
+        "boxing_olympic": "Olympisk boksing",
+        "bjj": "BJJ"
       },
       "work": "Arbeid (sek)",
       "total": "Total tid (sek)",
@@ -5056,6 +5116,81 @@
         "warn": "Siste {{count}} sekunder",
         "done": "Fullført",
         "lastRound": "Siste runde"
+      },
+      "more": "Flere formater",
+      "group": {
+        "intervals": "Intervaller",
+        "circuit": "Sirkel",
+        "combat": "Kampsport"
+      },
+      "about": {
+        "steady_60_60": "Alle runder i samme tempo. Studien var på sykkel.",
+        "max_60_60": "Så mye som mulig hver runde. Ikke det samme som 60/60 jevnt.",
+        "four_by_four": "Fire lange intervaller med tre rolige minutter mellom.",
+        "sit_30_240": "Fire sprinter med lange pauser. Veldig hardt, varm godt opp først.",
+        "blocks_30_15": "Kort drag, kortere pause. Du velger selv runder og blokker.",
+        "sprints_30m": "Trykk etter hver sprint, så starter pausen.",
+        "for_time": "Klokken teller opp til alle runder er trykket av.",
+        "ladder": "Én øvelse, repetisjonene øker og synker igjen.",
+        "box_bursts": "Fem sekunder raske slag på sekken, femten sekunder rolig.",
+        "kick_bursts": "Seks sekunder spark, ti sekunder pause. Studien startet med tre blokker.",
+        "rules": "Kamptid etter reglene ({{name}}).",
+        "own": "Nøytral innstilling. Still inn runder, kamptid og pause etter ditt regelverk.",
+        "practice": "Vanlig praksisformat, ikke hentet fra en studie."
+      },
+      "source": "Kilde: {{name}} · ennå ikke faglig godkjent",
+      "cap": "Høyst (sek)",
+      "blocks": "Blokker",
+      "roundsPerBlock": "Runder per blokk",
+      "blockRest": "Pause mellom blokker (sek)",
+      "cooldown": "Nedtrapping (sek)",
+      "cooldownPhase": "Nedtrapping",
+      "thenCooldown": "deretter {{time}} nedtrapping",
+      "totalMax": "Varer høyst {{time}}",
+      "steps": "Repetisjoner per trinn",
+      "stations": "Repetisjoner per stasjon (valgfritt)",
+      "sides": {
+        "label": "Hvordan teller du?",
+        "total": "Til sammen",
+        "each": "Per side"
+      },
+      "stepsDone": "Trinn",
+      "now": "Reps nå",
+      "nowEach": "Nå per side",
+      "doneReps": "Reps ferdig",
+      "doneEach": "Ferdig per side",
+      "tapStep": "Trinn ferdig",
+      "tapStation": "Stasjon ferdig",
+      "untap": "Angre siste trykk",
+      "sprintDone": "Sprint ferdig",
+      "minuteDone": "Minutt klart",
+      "minuteTicked": "Klart, pause til neste minutt",
+      "openMinutes": "Ikke krysset av: minutt {{list}}.",
+      "checkRounds": "Skjermen var av en stund. Sjekk rundene.",
+      "cutShort": "Avsluttet før tiden: runde {{list}}.",
+      "note": {
+        "steps": "Rekke {{steps}}",
+        "stepsEach": "Rekke {{steps}} per side",
+        "time": "Tid {{time}}"
+      },
+      "fight": {
+        "title": "Side, partner, aksjoner",
+        "sideLabel": "Side eller stilling",
+        "side": {
+          "left": "venstre",
+          "right": "høyre",
+          "alternate": "annenhver gang"
+        },
+        "opponentLabel": "Overfor",
+        "opponent": {
+          "partner": "Partner",
+          "dummy": "Dukke"
+        },
+        "mass": "Masse i kg",
+        "tap": "Gyldig aksjon · {{n}}",
+        "less": "Én aksjon mindre",
+        "total": "Aksjoner: {{n}}",
+        "count": "Tell gyldige aksjoner"
       }
     },
     "punch": {
@@ -7052,5 +7187,157 @@
       "Lø",
       "Sø"
     ]
+  },
+  "intro": {
+    "label": "Introsekvens",
+    "tagline": "Mål · Plasser · Forstå · Utvikle",
+    "skip": "Hopp over",
+    "notMeasured": "ikke målt ennå",
+    "setting": "Sekvens ved oppstart",
+    "settingHint": "Den korte introsekvensen når appen starter. Den kjører høyst én gang per økt og kan alltid hoppes over.",
+    "system": "System klart",
+    "stages": [
+      "Prestasjonsdiagnostikk",
+      "Testprotokoller",
+      "Seks akser",
+      "Referansesammenligning",
+      "Kydon"
+    ]
+  },
+  "welcome": {
+    "eyebrow": "KYDON – Performance Diagnostics",
+    "headline": "Finn ut hvor du faktisk står.",
+    "body": "Idrettsspesifikke tester, referanseverdier med kilde, en prestasjonsprofil og den neste fornuftige testen. Derfra kan det komme en treningsplan — bare ut fra dokumenterte regler.",
+    "continueEmail": "Fortsett med e-post",
+    "haveAccount": "Jeg har en konto",
+    "viewDemo": "Se demo",
+    "legal": "Ved å fortsette godtar du bruksvilkårene og bekrefter at du har lest personvernerklæringen.",
+    "startOwn": "Opprett dine egne data",
+    "privacy": "Det måles først på enheten din, også uten nett. Med kontoen din sikkerhetskopieres dataene automatisk på servere i EU; en trener ser bare det du deler. Eksporten er alltid komplett og gratis.",
+    "points": [
+      "Idrettsspesifikk diagnostikk",
+      "Referanseverdier med kilder",
+      "Prestasjonssammenligning",
+      "Personlig utvikling"
+    ],
+    "halo": {
+      "version": "Performance Diagnostics · v1",
+      "navLabel": "Sidenavigasjon",
+      "nav": {
+        "what": "Hva som måles",
+        "how": "Tilnærming",
+        "privacy": "Personvern"
+      },
+      "lines": [
+        "Finn ut",
+        "hvor du faktisk",
+        "står."
+      ],
+      "since": "sikret i EU",
+      "aboutLabel": "om kydon",
+      "aboutHeadline": "Kydon måler, setter det i kontekst og viser hva som faktisk endret seg — og hva som bare var en god dag.",
+      "aboutBody": "Idrettsspesifikke testprotokoller, referanseverdier med kilde, en prestasjonsprofil over seks akser og den neste fornuftige testen. Ingen oppdiktede normer, ingen medisinske utsagn.",
+      "cards": {
+        "protocol": {
+          "title": "Testprotokoller",
+          "body": "Hver test med gjennomføring, enhet og betingelser — slik at neste måling er sammenlignbar med forrige."
+        },
+        "dimensions": {
+          "title": "Seks akser",
+          "body": "Maksimal styrke, relativ styrke, styrkeutholdenhet, utholdenhet, power, agility — vurdert hver for seg, lest samlet."
+        },
+        "reference": {
+          "title": "Referanse og endring",
+          "body": "Din persentil der en dokumentert referanse finnes — og en endring først når den overstiger din egen variasjon."
+        }
+      },
+      "claim": "Measure. Benchmark. Develop.",
+      "missionLabel": "tilnærming:",
+      "missionA": "Diagnostikk for enhver",
+      "missionB": "ambisjon",
+      "systemNote": "Målesystemer for moderne utøvere.",
+      "missionBody": "Vi gjør rå målinger om til tydelige profiler — fra testprotokoll via prestasjonsprofil til langsiktig utvikling. Vi påstår ikke det som ikke kan vises: uten dokumentert referanse finnes ingen persentil, og under din egen typiske målefeil finnes ingen endring."
+    },
+    "legalTerms": "Bruksvilkår",
+    "legalPrivacy": "Personvernerklæring",
+    "legalImprint": "Utgiverinformasjon"
+  },
+  "auth": {
+    "eyebrow": "Logg inn",
+    "claim": "Measure. Benchmark. Develop.",
+    "noBackend": "Ingen tjeneste er satt opp for denne versjonen. KYDON krever en konto, så innlogging er ikke mulig her.",
+    "signIn": "Logg inn",
+    "register": "Opprett konto",
+    "email": "E-post",
+    "password": "Passord",
+    "passwordNotStored": "Sendes kryptert til innloggingstjenesten og lagres ikke på denne enheten.",
+    "name": "Navn",
+    "defaultName": "Utøver",
+    "createAccount": "Opprett konto",
+    "next": "Neste",
+    "back": "Tilbake",
+    "roleQuestion": "Hva bruker du KYDON til?",
+    "role": {
+      "athlete": "Jeg vil teste meg selv",
+      "coach": "Jeg trener et lag",
+      "both": "Begge deler"
+    },
+    "roleHint": {
+      "athlete": "Dine egne verdier, din historikk, dine rapporter.",
+      "coach": "Flere utøvere, gruppetester, treningsfokus per person.",
+      "both": "Jeg vil bruke KYDON til mine egne prestasjonstester og til å trene utøverne mine. De to områdene holdes atskilt. Jeg bestemmer selv hvilke data jeg deler med andre."
+    },
+    "planQuestion": "Hvilket nivå passer? Du kan endre dette når som helst.",
+    "planNotYet": "Ingenting kan kjøpes ennå: det finnes ingen betalingsløsning. Valget huskes og former hva appen tilbyr — det er ingen bestilling.",
+    "planSkip": "Bestem senere",
+    "signOut": "Logg ut",
+    "signOutAndWipe": "Logg ut og tøm enheten",
+    "wipeConfirmTitle": "Slette alle data på denne enheten?",
+    "wipeConfirmBody": "Målinger, profiler og innstillinger for denne appen fjernes fra enheten — for godt. Det som er synkronisert med kontoen din, blir på serveren og kommer tilbake ved neste innlogging. Det som er lagt til siden siste synkronisering, finnes da bare i eksporten.",
+    "wipeConfirm": "Slett permanent",
+    "wipeCancel": "Avbryt",
+    "deleteAccount": "Slett kontoen permanent",
+    "deleteAccountHint": "Sletter kontoen og alle data som er lagret med den på serveren. Eksportér først det du vil beholde.",
+    "deleteConfirmTitle": "Slette kontoen og alle data?",
+    "deleteConfirmBody": "Kontoen, serverkopien og alle måleverdier fjernes. Utøvere du følger opp uten egen konto slettes også; de med egen konto beholder dataene sine. Dette trinnet kan ikke angres.",
+    "deleteConfirm": "Slett permanent",
+    "deleteFailed": {
+      "not_configured": "Ingen tjeneste er satt opp for denne versjonen; det er ingenting å slette på en server.",
+      "offline": "Ingen forbindelse. Prøv igjen senere.",
+      "unauthorized": "Økten er utløpt. Logg inn på nytt og prøv igjen.",
+      "failed": "Slettingen mislyktes. Ingenting ble fjernet."
+    },
+    "signedInAs": "Logget inn som {{name}}",
+    "planChosen": "Valgt nivå: {{plan}}",
+    "planNone": "Ikke noe nivå valgt ennå.",
+    "signOutKeepsData": "Logg ut avslutter innloggingen på denne enheten. Målingene dine blir liggende her og sikret på kontoen din — etter neste innlogging fortsetter du der du slapp.",
+    "backendNote": "KYDON krever en konto. Det måles først på enheten din, også uten nett; når du logger inn, sikkerhetskopieres dataene automatisk på servere i EU. Det som allerede ligger på enheten, beholdes.",
+    "passwordRule": "Minst {{count}} tegn.",
+    "confirmTitle": "Bekreft e-posten din",
+    "confirmBody": "Vi sendte en melding til {{email}}. Åpne lenken i den, så kan du logge inn.",
+    "backToSignIn": "Tilbake til innlogging",
+    "forgotPassword": "Glemt passordet?",
+    "resetSent": "Finnes det en konto for den adressen, er en melding på vei.",
+    "resetNeedsEmail": "Skriv først inn e-postadressen din over — det er dit lenken til et nytt passord sendes.",
+    "resetTooMany": "Det er nettopp bedt om for mange lenker. Vent litt og prøv igjen.",
+    "working": "Et øyeblikk …",
+    "error": {
+      "invalid_credentials": "E-post eller passord stemmer ikke.",
+      "email_taken": "Det finnes allerede en konto for denne e-posten. Logg inn eller tilbakestill passordet.",
+      "weak_password": "Passordet er for kort.",
+      "needs_confirmation": "Denne e-posten er ikke bekreftet ennå. Lenken ligger i innboksen din.",
+      "too_many_attempts": "For mange mislykkede forsøk. Vent et øyeblikk, og prøv igjen.",
+      "offline": "Ingen forbindelse. KYDON trenger nett én gang for å logge inn — etterpå kan du også måle uten nett.",
+      "not_configured": "Ingen prosjekt er konfigurert for denne enheten.",
+      "unknown": "Det gikk ikke. Prøv igjen senere."
+    },
+    "recovery": {
+      "title": "Nytt passord",
+      "intro": "For {{email}}. Etterpå er du logget inn.",
+      "newPassword": "Nytt passord",
+      "save": "Lagre passord",
+      "expired": "Lenken er utløpt eller allerede brukt. Be om en ny via «Glemt passordet?» på innloggingsskjermen.",
+      "samePassword": "Det nye passordet må være forskjellig fra det forrige."
+    }
   }
 }
