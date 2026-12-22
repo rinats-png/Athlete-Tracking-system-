@@ -528,7 +528,9 @@
     "soloTitle": "Gruppetesten hører til trenermodus",
     "soloBody": "I trenermodus administrerer du flere utøvere og kan teste dem på én stasjon etter tur.",
     "toKiosk": "Registrer i kioskmodus",
-    "otherMethod": "Annen eller manglende målemetode, ikke medregnet"
+    "otherMethod": "Annen eller manglende målemetode, ikke medregnet",
+    "openFields_one": "Obligatoriske felt som mangler: {{count}}",
+    "openFields_other": "Obligatoriske felt som mangler: {{count}}"
   },
   "coachDash": {
     "title": "Trenerområde",
