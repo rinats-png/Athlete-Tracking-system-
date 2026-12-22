@@ -2213,6 +2213,13 @@
   "Use only current official AFT rules.": "Använd endast gällande officiella AFT-regler.",
   "Load in kg. The app does not calculate AFT points.": "Vikt i kg. Appen räknar inte ut AFT-poäng.",
   "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": "Peak torque i Nm och eventuellt kvoten flexorer/extensorer. Appen har ingen norm för detta.",
+  "505 change of direction (each leg)": "505-riktningsändring (per ben)",
+  "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.": "En sprint med en vändning på 180°, en gång på vänster ben och en gång på höger. Visar hur snabbt du bromsar, vänder och accelererar igen.",
+  "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.": "Sprinta 15 m rakt fram, vänd 180° och sprinta tillbaka. Tiden går från märket vid 10 m tills du passerar det igen: 5 m dit, 5 m tillbaka. ”Vänster” betyder att du bromsar och vänder på vänster ben. Två försök per ben.",
+  "Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.": "Sätt tre märken på en linje: start vid 0 m, tidsmärke vid 10 m, vändlinje vid 15 m. Tiden tas vid 10 m-märket.",
+  "Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.": "Två försök per vändben med minst 90 sekunders vila. På varje sida räknas det snabbaste giltiga; resultatet är den långsammare sidan.",
+  "The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.": "Foten som vänder står på eller bakom vändlinjen, och vändningen görs på det avsedda benet. Annars är försöket ogiltigt.",
+  "505": "505",
   "Grip endurance on the jacket instead of the bar — the grip that occurs in combat.": "Grepputhållighet i jackan i stället för på stången — det grepp som förekommer i kamp.",
   "Isolated grip strength alongside hold time — separating maximum and endurance.": "Isolerad greppstyrka vid sidan av hålltiden — skilja maximum från uthållighet.",
   "Full-body maximal strength. The document lists pulling strength for this discipline but names no specific test for it.": "Maxstyrka för hela kroppen. Dokumentet nämner dragstyrka för den här grenen men anger inget konkret test för den.",
@@ -2371,5 +2378,6 @@
   "The test library (protocol 1.0) names “Yo-Yo Intermittent Recovery Test Level 1” for this discipline.": "Testbiblioteket (protokoll 1.0) nämner ”Yo-Yo Intermittent Recovery Test Level 1” för den här grenen.",
   "The test library (protocol 1.0) names “Repeated Sprint Ability” for this discipline.": "Testbiblioteket (protokoll 1.0) nämner ”Repeated Sprint Ability” för den här grenen.",
   "The test library (protocol 1.0) names “Eccentric Adductor Strength” for this discipline.": "Testbiblioteket (protokoll 1.0) nämner ”Eccentric Adductor Strength” för den här grenen.",
-  "The test library (protocol 1.0) names “Single-leg Isometric Adduction” for this discipline.": "Testbiblioteket (protokoll 1.0) nämner ”Single-leg Isometric Adduction” för den här grenen."
+  "The test library (protocol 1.0) names “Single-leg Isometric Adduction” for this discipline.": "Testbiblioteket (protokoll 1.0) nämner ”Single-leg Isometric Adduction” för den här grenen.",
+  "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.": "Riktningsförändring mätt separat för varje ben; den raka sprinten visar inte vändningar. Egen tilldelning, utan norm."
 }

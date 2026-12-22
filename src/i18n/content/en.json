@@ -8855,6 +8855,34 @@
     "en": "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.",
     "de": "Peak Torque Nm und ggf. Flexor/Extensor-Verhältnis. Die App hat dafür keine Norm."
   },
+  "505 change of direction (each leg)": {
+    "en": "505 change of direction (each leg)",
+    "de": "505-Richtungswechsel (je Bein)"
+  },
+  "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.": {
+    "en": "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.",
+    "de": "Ein Sprint mit einer Wende um 180°, einmal über das linke und einmal über das rechte Bein. Zeigt, wie schnell du abbremst, drehst und wieder antrittst."
+  },
+  "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.": {
+    "en": "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.",
+    "de": "15 m geradeaus sprinten, um 180° wenden und zurücksprinten. Die Zeit läuft ab der Marke bei 10 m bis zum erneuten Überqueren dieser Marke: 5 m hin, 5 m zurück. «Links» heisst: Du bremst und drehst auf dem linken Bein. Zwei Versuche je Bein."
+  },
+  "Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.": {
+    "en": "Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.",
+    "de": "Drei Marken in einer Linie setzen: Start bei 0 m, Zeitmarke bei 10 m, Wendelinie bei 15 m. Die Zeitnahme steht an der 10-m-Marke."
+  },
+  "Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.": {
+    "en": "Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.",
+    "de": "Zwei Versuche je Drehbein mit mindestens 90 Sekunden Pause. Gewertet wird je Seite der schnellste gültige, das Ergebnis ist die langsamere Seite."
+  },
+  "The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.": {
+    "en": "The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.",
+    "de": "Der drehende Fuss steht auf oder hinter der Wendelinie, und gedreht wird auf dem vorgesehenen Bein. Sonst ist der Versuch ungültig."
+  },
+  "505": {
+    "en": "505",
+    "de": "505"
+  },
   "Grip endurance on the jacket instead of the bar — the grip that occurs in combat.": {
     "en": "Grip endurance on the jacket instead of the bar — the grip that occurs in combat.",
     "de": "Griffausdauer am Anzug statt an der Stange — die Griffform, die im Kampf vorkommt."
@@ -9490,5 +9518,9 @@
   "The test library (protocol 1.0) names “Single-leg Isometric Adduction” for this discipline.": {
     "en": "The test library (protocol 1.0) names “Single-leg Isometric Adduction” for this discipline.",
     "de": "Die Testbibliothek (Protokoll 1.0) nennt «Single-leg Isometric Adduction» für diese Disziplin."
+  },
+  "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.": {
+    "en": "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.",
+    "de": "Richtungswechsel je Bein getrennt gemessen; der Sprint geradeaus zeigt Wenden nicht. Eigene Zuordnung, ohne Norm."
   }
 }

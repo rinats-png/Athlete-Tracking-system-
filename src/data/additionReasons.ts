@@ -138,6 +138,7 @@ export const ADDITION_REASONS = {
   liftFromFloor: { de: 'Heben vom Boden, wie es im Rettungsdienst vorkommt.', en: 'Lifting from the floor, as it occurs in emergency medical services.' },
   intermittentField: { de: 'Feldtest für die intermittierende Ausdauer ohne Labor.', en: 'Field test for intermittent endurance without a lab.' },
   codGame: { de: 'Richtungswechsel mit Antritt, wie er im Spiel vorkommt.', en: 'Change of direction with acceleration, as it occurs in play.' },
+  codEachLeg: { de: 'Richtungswechsel je Bein getrennt gemessen; der Sprint geradeaus zeigt Wenden nicht. Eigene Zuordnung, ohne Norm.', en: 'Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.' },
 
   libraryJudogiChinUpDynamisch: library('Judogi Chin-up – dynamisch', 'Judogi Chin-up – dynamic'),
   libraryJudogiChinUpIsometrisch: library('Judogi Chin-up – isometrisch', 'Judogi Chin-up – isometric'),

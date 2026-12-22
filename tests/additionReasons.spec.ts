@@ -37,7 +37,7 @@ test('alle Begründungen sind in allen Sprachen übersetzt, keine ist der deutsc
 
 test('die Sätze liegen nicht im Startpaket', () => {
   // `sportProfiles.ts` lädt mit dem Start; dort steht nur der Schlüssel.
-  const quelle = readFileSync('src/data/sportProfiles.ts', 'utf8') + readFileSync('src/data/sportProfilesAdditions.ts', 'utf8')
+  const quelle = ['sportProfiles', 'sportProfilesAdditions', 'sportProfilesMasterV2'].map((f) => readFileSync(`src/data/${f}.ts`, 'utf8')).join('\n')
   for (const r of Object.values(ADDITION_REASONS)) expect(quelle).not.toContain(r.de)
   expect(quelle).not.toMatch(/import \{[^}]*\} from '\.\/additionReasons'/)
 })
