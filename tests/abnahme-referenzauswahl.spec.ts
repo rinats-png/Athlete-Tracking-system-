@@ -32,6 +32,20 @@ test('Griffkraft: jede Haltung nur mit der Quelle, die so gemessen hat', () => {
   for (const values of [{ posture: 2 }, {}] as Record<string, number>[]) for (const alter of [5, 10, 15, 30]) expect(regeln(values, alter)).toEqual([])
 })
 
+test('A05-1: ein Geburtstag allein macht aus einem guten keinen schwachen Wert', () => {
+  // Mit Haltung «sitzend»; ohne sie gibt es bei Kindern keinen Vergleich, und der Fall wäre leer.
+  const p = (ageYears: number) => {
+    const c = griff(22, person({ ageYears })).all[0]?.comparison
+    return c?.orientationPercentile ?? c?.percentile ?? c?.percentileRange?.from ?? c?.percentileRange?.to ?? null
+  }
+  const spruenge: string[] = []
+  for (let a = 3; a < 19; a++) {
+    const vor = p(a), nach = p(a + 1)
+    if (vor != null && nach != null && Math.abs(vor - nach) >= 25) spruenge.push(`${a}→${a + 1}: P${vor}→P${nach}`)
+  }
+  expect(spruenge).toEqual([])
+})
+
 test('A05-2: jede Regel mit Stufe stammt aus der zweitgelesenen Basis und trägt eine prüfbare Fundstelle', () => {
   const kennungen = new Set(REFERENZBASIS.eintraege.map((e) => e.id))
   // Eigene Auswertungen offener Daten haben keine DOI; ihre Fundstelle ist der Datenbestand mit Datenstand.

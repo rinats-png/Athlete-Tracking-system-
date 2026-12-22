@@ -3525,7 +3525,8 @@
     "adopt": {
       "button": "Tag i brug som blok",
       "hint": "Blokken starter næste mandag. Derefter kan du ændre sessioner; hver ændring kræver en begrundelse.",
-      "toBlock": "Til aktiv blok"
+      "toBlock": "Til aktiv blok",
+      "pauses": "Din igangværende plan sættes på pause. Du finder den under »Planer på pause« og kan fortsætte den der."
     },
     "openSession": "Åben session: hensigt uden belagt dosis"
   },

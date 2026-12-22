@@ -3525,7 +3525,8 @@
     "adopt": {
       "button": "Als blok overnemen",
       "hint": "Het blok begint volgende maandag. Daarna kun je trainingen wijzigen; elke wijziging heeft een reden nodig.",
-      "toBlock": "Naar het actieve blok"
+      "toBlock": "Naar het actieve blok",
+      "pauses": "Je huidige plan wordt gepauzeerd. Je vindt het onder ‘Gepauzeerde plannen’ en kunt het daar hervatten."
     },
     "openSession": "Open training: intentie zonder onderbouwde dosis"
   },
