@@ -64,8 +64,8 @@ export function AssessmentSummaryScreen() {
 
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-        <span className="label-tag">{t('assessments.summary')}</span>
-        <h1 className="mt-1 font-display text-[28px] leading-tight font-semibold sm:text-[34px]">
+        <span className="eyebrow block">{t('assessments.summary')}</span>
+        <h1 className="font-display text-[32px] leading-[1.12] font-bold hyphens-auto [overflow-wrap:anywhere] sm:text-[40px]">
           {assessment.title ?? formatDate(assessment.performedOn, locale)}
         </h1>
         <p className="mt-1.5 text-[14px] text-ink-secondary">
@@ -83,7 +83,7 @@ export function AssessmentSummaryScreen() {
       </header>
 
       {missing.length > 0 && (
-        <p className="mb-4 flex gap-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary">
+        <p className="mb-4 flex gap-2 rounded-[var(--radius-card)] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">
           <TriangleAlert size={15} className="mt-px shrink-0" aria-hidden />
           <span>
             {t('assessments.summaryGaps', {

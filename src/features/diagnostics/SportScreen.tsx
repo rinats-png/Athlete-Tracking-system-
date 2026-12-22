@@ -7,7 +7,11 @@ import { Button } from '@/components/ui/Button'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { SportArt } from '@/components/signature/SportArt'
+import { CoverImage } from '@/components/ui/CoverImage'
+import { Row, RowGroup } from '@/components/ui/Row'
+import { MoreList } from '@/features/shared/TestRows'
+import { testImageUrl } from '@/data/testImages'
+import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { TestCard } from '@/features/shared/TestCard'
 import { RatingWord } from '@/features/shared/RatingScale'
 import { useLocale } from '@/features/shared/useLocale'
@@ -69,6 +73,7 @@ export function SportScreen() {
   }
 
   const isMain = data.profile.disciplineId === sport.id
+  const image = sport.tests.map((entry) => testImageUrl(entry.slug)).find((src) => src && src !== NEUTRAL_IMAGE)
   const standing = coreSlugs(sport)
     .map((slug) => data.results.find((r) => r.testSlug === slug && r.score != null))
     .filter((r): r is NonNullable<typeof r> => r != null)
@@ -90,22 +95,6 @@ export function SportScreen() {
           {t('diag.eyebrow')}
         </Link>
       </Button>
-      {/* Das Motiv der Sportart als Kopfbild: das Gesicht liegt oben im
-          Bild, deshalb der hohe Ausschnitt. Der Verlauf führt in den Grund,
-          damit der Titel darunter nicht an einer harten Kante steht. */}
-      <div className="relative -mx-4 mb-4 sm:mx-0 sm:overflow-hidden sm:rounded-[var(--radius)]">
-        <SportArt
-          disciplineId={sport.id}
-          categoryId={sport.categoryId}
-          className="aspect-[16/9] w-full sm:aspect-[21/9]"
-          position="50% 22%"
-        />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3"
-          style={{ background: 'linear-gradient(to bottom, transparent, var(--plane))' }}
-        />
-      </div>
       <ScreenHeader
         eyebrow={isMain ? t('sport.isMain') : t('sport.isAdditional')}
         title={pick(sport.name, locale)}
@@ -132,7 +121,13 @@ export function SportScreen() {
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      {image && (
+        <div className="photo-card mb-4 aspect-[350/173] w-full lg:aspect-[350/90]">
+          <CoverImage src={image} className="photo-card__img" lazy={false} />
+        </div>
+      )}
+
+      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <Panel>
           <PanelHeader title={t('sport.standing')} />
           {standing.length === 0 ? (
@@ -144,9 +139,9 @@ export function SportScreen() {
                 const rating = rateResult(result, { ...context, disciplineIds: [sport.id, ...context.disciplineIds] })
                 return (
                   <li key={result.id}>
-                    <Link to={`/ergebnis/${result.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
+                    <Link to={`/ergebnis/${result.id}`} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
                       <span className="min-w-0">
-                        <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
+                        <span className="block text-[15px] leading-snug font-semibold [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
                         <span className="block text-[11px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
                         <OutdatedMark result={result} />
                       </span>
@@ -172,10 +167,10 @@ export function SportScreen() {
         </Panel>
       </div>
 
-      <section className="mt-6">
-        <h2 className="label-tag">{t('sport.recommended')}</h2>
-        <p className="mb-2 text-[12px] text-ink-muted">{t('sport.recommendedHint')}</p>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+      <section className="mt-7">
+        <h2 className="section-title">{t('sport.recommended')}</h2>
+        <p className="mt-0.5 text-[13px] text-ink-secondary">{t('sport.recommendedHint')}</p>
+        <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2">
           {recommended.map((suggestion) => (
             <TestCard
               key={suggestion.slug}
@@ -189,20 +184,21 @@ export function SportScreen() {
         </div>
       </section>
 
-      <section className="mt-6">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="label-tag">{t('sport.allTests', { sport: pick(sport.name, locale) })}</h2>
-          <div className="max-w-full overflow-x-auto">
-            <SegmentedControl<SportFilter>
-              label={t('sport.filter')}
-              value={filter}
-              onChange={setFilter}
-              options={SPORT_FILTERS.map((key) => ({ value: key, label: t(`sport.filters.${key}`) }))}
-            />
-          </div>
-        </div>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {allTests.map((test) => (
+      <section className="mt-7">
+        <h2 className="section-title mb-3">{t('sport.allTests', { sport: pick(sport.name, locale) })}</h2>
+        <SegmentedControl<SportFilter>
+          label={t('sport.filter')}
+          value={filter}
+          onChange={setFilter}
+          className="flex-nowrap overflow-x-auto sm:w-full"
+          options={SPORT_FILTERS.map((key) => ({ value: key, label: t(`sport.filters.${key}`) }))}
+        />
+        <MoreList
+          key={filter}
+          grid
+          items={allTests}
+          limit={6}
+          render={(test) => (
             <TestCard
               key={test.slug}
               slug={test.slug}
@@ -211,29 +207,21 @@ export function SportScreen() {
               reminders={reminders}
               reason={additionReason(sport.id, test.slug)}
             />
-          ))}
-        </div>
+          )}
+        />
       </section>
 
       {batteries.length > 0 && (
-        <section className="mt-6">
-          <h2 className="label-tag mb-2">{t('sport.batteries', { sport: pick(sport.name, locale) })}</h2>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {batteries.map((battery) => (
-              <li key={battery.slug}>
-                <Link to={`/batterie/${encodeURIComponent(battery.slug)}`} className="panel flex items-center justify-between gap-3 px-4 py-3 hover:bg-accent-quiet">
-                  <span className="min-w-0">
-                    <span className="block text-[14px] font-medium">{pick(battery.name, locale)}</span>
-                    <span className="block text-[11px] text-ink-muted">
-                      {t('diag.testCount', { count: battery.testSlugs.length })} · {battery.durationMinutes} min
-                    </span>
-                  </span>
-                  <ChevronRight size={16} className="shrink-0 text-ink-muted" aria-hidden />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <RowGroup flat className="mt-7" title={t('sport.batteries', { sport: pick(sport.name, locale) })}>
+          {batteries.map((battery) => (
+            <Row
+              key={battery.slug}
+              to={`/batterie/${encodeURIComponent(battery.slug)}`}
+              title={pick(battery.name, locale)}
+              sub={`${t('diag.testCount', { count: battery.testSlugs.length })} · ${battery.durationMinutes} min`}
+            />
+          ))}
+        </RowGroup>
       )}
     </>
   )

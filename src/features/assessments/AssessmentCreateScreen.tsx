@@ -330,7 +330,7 @@ export function AssessmentCreateScreen() {
               title={t('assessments.generalBatteries')}
               note={t('assessments.generalBatteriesHint')}
             />
-            <ul className="grid gap-px bg-line sm:grid-cols-2">
+            <ul className="grid gap-2 px-[18px] pt-1 pb-[18px] sm:grid-cols-2">
               {batteries.map((battery) => (
                 <li key={battery.slug}>
                   <button
@@ -338,10 +338,10 @@ export function AssessmentCreateScreen() {
                     onClick={() => chooseBattery(battery.slug)}
                     aria-pressed={batterySlug === battery.slug}
                     className={cn(
-                      'flex h-full w-full flex-col items-start gap-1 p-4 text-left transition-colors',
+                      'flex h-full w-full flex-col items-start gap-1 rounded-[14px] p-3.5 text-left transition-colors',
                       batterySlug === battery.slug
-                        ? 'bg-accent/12 ring-1 ring-inset ring-accent'
-                        : 'bg-plane hover:bg-surface-sunken',
+                        ? 'bg-accent-quiet ring-2 ring-inset ring-accent'
+                        : 'bg-surface-sunken hover:bg-accent-quiet',
                     )}
                   >
                     <span className="text-[14px] font-semibold">
@@ -455,8 +455,8 @@ export function AssessmentCreateScreen() {
               </p>
               <Button
                 variant="primary"
-                size="md"
-                className="w-full"
+                size="lg"
+                className="min-h-[52px] w-full"
                 disabled={selected.length === 0 || !isDay(performedOn)}
                 onClick={start}
               >

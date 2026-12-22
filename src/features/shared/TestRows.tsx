@@ -33,7 +33,9 @@ export function TestThumb({ slug, category }: { slug: string; category: TestCate
  * Flache Bildliste, die lange Reihen kürzt: die ersten `limit` Zeilen stehen
  * da, der Rest hinter «… weitere anzeigen».
  */
-export function MoreList<T>({ items, limit, render, title, action, testId, className }: {
+export function MoreList<T>({ items, limit, render, title, action, testId, className, grid = false }: {
+  /** Karten mit eigener Linie, ab Tablet zweispaltig. */
+  grid?: boolean
   items: T[]
   limit: number
   render: (item: T) => ReactNode
@@ -49,9 +51,13 @@ export function MoreList<T>({ items, limit, render, title, action, testId, class
   const shown = cut && !open ? items.slice(0, limit) : items
   return (
     <div className={className}>
-      <RowGroup flat title={title} action={action} testId={testId}>
-        {shown.map(render)}
-      </RowGroup>
+      {grid ? (
+        <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2">{shown.map(render)}</div>
+      ) : (
+        <RowGroup flat title={title} action={action} testId={testId}>
+          {shown.map(render)}
+        </RowGroup>
+      )}
       {cut && (
         <button
           type="button"

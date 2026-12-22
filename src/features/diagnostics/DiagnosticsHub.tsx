@@ -5,8 +5,8 @@ import { CalendarDays, ChevronRight, Dumbbell, Gauge, HeartPulse, ListChecks, Pl
 import { InfoNote } from '@/components/ui/InfoNote'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
-import { testThumbImage } from '@/data/testImages'
-import { DIAG_AREA_IMAGES, NEUTRAL_IMAGE } from '@/data/visuals'
+import { testImageUrl, testThumbImage } from '@/data/testImages'
+import { NEUTRAL_IMAGE } from '@/data/visuals'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { disciplineIdsOf } from '@/features/shared/profileContext'
@@ -53,7 +53,7 @@ export function DiagnosticsHub() {
   // Stand, vier Bereiche als Bildkacheln, der Rest als Zeilen.
   const mainSlugs = main ? main.tests.map((e) => e.slug) : []
   const mainMeasured = new Set(data.results.filter((r) => mainSlugs.includes(r.testSlug) && r.score != null).map((r) => r.testSlug)).size
-  const mainImage = mainSlugs.map((slug) => testThumbImage(slug)).find((src) => src !== NEUTRAL_IMAGE) ?? AREA_IMAGE.power
+  const mainImage = mainSlugs.map((slug) => testImageUrl(slug)).find((src) => src && src !== NEUTRAL_IMAGE) ?? testImageUrl(AREA_TEST.power)
 
   return (
     <>
@@ -85,32 +85,30 @@ export function DiagnosticsHub() {
       </Link>
 
       {/* Bereiche gerade untereinander statt einer Kachelwand. */}
-      <RowGroup className="mt-5">
+      <RowGroup flat className="mt-3">
         {AREAS.map((area) => {
           const Icon = AREA_ICONS[area]
+          const image = testThumbImage(AREA_TEST[area])
           return (
             <Row
               key={area}
               to={`/diagnostik/bereich/${area}`}
               testId={`diag-area-${area}`}
-              lead={<span className="relative shrink-0"><RowThumb image={AREA_IMAGE[area]} /><span className="absolute -right-1 -bottom-1 grid size-6 place-items-center rounded-full border border-glass-border bg-surface-raised text-ink-secondary"><Icon size={13} aria-hidden /></span></span>}
+              lead={image === NEUTRAL_IMAGE ? <RowThumb><Icon aria-hidden /></RowThumb> : <RowThumb image={image} />}
               title={t(`diag.areas.${area}`)}
               sub={t(`diag.areaHints.${area}`)}
             />
           )
         })}
+        <Row to="/tests" lead={<RowThumb><ListChecks aria-hidden /></RowThumb>} title={t('diag.pick')} sub={t('diag.pickHint')} />
       </RowGroup>
 
-      <div className="mt-3 panel px-4">
-        <Row to="/tests" lead={<RowThumb><ListChecks aria-hidden /></RowThumb>} title={t('diag.pick')} sub={t('diag.pickHint')} />
-      </div>
-
-      <RowGroup className="mt-6" title={t('diag.sports')}>
+      <RowGroup flat className="mt-7" title={t('diag.sports')}>
         {sports.map((sport) => <SportCard key={sport.id} sport={sport} isMain={sport.id === main?.id} />)}
         <Row to="/profil" lead={<RowThumb><Plus aria-hidden /></RowThumb>} title={t('diag.addSport')} />
       </RowGroup>
 
-      <RowGroup className="mt-6" title={t('diag.batteries')} action={<InfoNote text={t('diag.batteriesHint')} title={t('diag.batteries')} />}>
+      <RowGroup flat className="mt-7" title={t('diag.batteries')} action={<InfoNote text={t('diag.batteriesHint')} title={t('diag.batteries')} />}>
         {batteries.map((battery) => (
           <Row
             key={battery.slug}
@@ -121,15 +119,20 @@ export function DiagnosticsHub() {
         ))}
       </RowGroup>
 
-      <RowGroup className="mt-6" title={t('diag.sessions')} action={<InfoNote text={t('diag.sessionsHint')} title={t('diag.sessions')} />}>
+      <RowGroup flat className="mt-7" title={t('diag.sessions')} action={<InfoNote text={t('diag.sessionsHint')} title={t('diag.sessions')} />}>
         <Row to="/diagnostik/termine" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('assessments.all')} />
       </RowGroup>
     </>
   )
 }
 
-/** Bild je Leistungsbereich (Kachel im Diagnostik-Einstieg). */
-const AREA_IMAGE: Record<Area, string> = DIAG_AREA_IMAGES
+/** Testbild, das einen Leistungsbereich in der Liste vertritt. */
+const AREA_TEST: Record<Area, string> = {
+  strength: 'back_squat_1rm',
+  endurance: 'cooper_12min',
+  power: 'countermovement_jump',
+  speed: 'sprint_30m',
+}
 
 /** Sportkarte (Konzept §8): Name, Zahl der Tests, eigene Ergebnisse, offene Tests. */
 export function SportCard({ sport, isMain }: { sport: Discipline; isMain: boolean }) {
