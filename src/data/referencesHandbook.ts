@@ -24,42 +24,11 @@ import type { ReferenceEntry } from './referenceModel'
 const HANDBOOK = 'Sportdiagnostik-Referenzhandbuch (Ausgangstabelle + ClinicalTrials.gov)'
 
 export const HANDBOOK_REFERENCES: ReferenceEntry[] = [
-  // --- Ringen: die Indexspalte der Sieben-Stufen-Tabelle -------------------
-  // Sie fehlte bisher und stand mit Grund in REFERENCE_GAPS: die Wurfspalte
-  // war übernommen, die Indexspalte nicht, weil die frühere Quelle die
-  // Bildung des Index offenliess. Das Handbuch nennt beide Spalten derselben
-  // Tabelle nebeneinander — damit ist die Zuordnung belegt.
-  {
-    testSlug: 'special_wrestling_fitness_test',
-    metricKey: 'swft_index',
-    cohort: 'athlete',
-    cohortLabel: {
-      de: 'Ringen — publizierte SWFT-Klassifikation, Indexspalte (7 Stufen)',
-      en: 'Wrestling — published SWFT classification, index column (7 levels)',
-    },
-    disciplineIds: ['wrestling'],
-    sex: 'all',
-    ageMin: 15,
-    ageMax: 120,
-    method: 'bands',
-    // Kleiner ist besser: der Index setzt Herzfrequenzen ins Verhältnis zur
-    // Wurfzahl. Die Bänder laufen deshalb von unten nach oben schlechter.
-    bands: [
-      { upTo: 9.6, label: { de: 'Superior', en: 'Superior' } },
-      { upTo: 10.8, label: { de: 'Excellent', en: 'Excellent' } },
-      { upTo: 12.0, label: { de: 'Very good', en: 'Very good' } },
-      { upTo: 14.5, label: { de: 'Good', en: 'Good' } },
-      { upTo: 15.8, label: { de: 'Poor', en: 'Poor' } },
-      { upTo: 17.0, label: { de: 'Very poor', en: 'Very poor' } },
-      { upTo: null, label: { de: 'Bad', en: 'Bad' } },
-    ],
-    source: { study: `SWFT/SWPT-Normtabelle · ${HANDBOOK}`, n: null, license: 'unclear' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Gilt nur für dasselbe SWFT-Protokoll und denselben Index (Summe beider Herzfrequenzen geteilt durch die Wurfzahl).',
-      en: 'Applies only to the same SWFT protocol and the same index (sum of both heart rates divided by throws).',
-    },
-  },
+  // --- Ringen ---------------------------------------------------------------
+  // Die SWFT-Indexspalte stand hier aus dem Handbuch. Sie ist ersetzt durch
+  // die zweitgelesene Primärquelle (Marković et al. 2022) in der
+  // Referenzbasis — und deren Fremdvergleich ist gesperrt, weil die Quelle
+  // auf eine Puppe wirft und die App am Partner.
 
   // --- MMA: Elitekohorte ---------------------------------------------------
   {

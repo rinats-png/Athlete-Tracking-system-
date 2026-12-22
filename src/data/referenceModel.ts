@@ -1,13 +1,14 @@
-import type { Sex } from '@/types/domain'
+import type { ScoringDirection, Sex } from '@/types/domain'
 
 /**
  * Die Form eines Referenzwerts — ohne die Werte selbst.
  *
- * Warum eine eigene Datei: die Referenzen sind auf zwei Dateien verteilt
- * (`references.ts` für den Grundbestand, `referencesExtended.ts` für die
- * Ergänzungen aus der erweiterten Quelltabelle). Beide brauchen dieselben
- * Typen, und `references.ts` fügt am Ende beide Listen zusammen. Stünden die
- * Typen dort, entstünde ein Ringschluss zwischen den Modulen.
+ * Warum eine eigene Datei: die Referenzen sind auf mehrere Dateien verteilt
+ * (`references.ts` für den Grundbestand, `referencesExtended.ts` und
+ * `referencesHandbook.ts` für Ergänzungen, `referencesBase.ts` für die
+ * zweitgelesene Referenzbasis). Alle brauchen dieselben Typen, und
+ * `references.ts` fügt am Ende die Listen zusammen. Stünden die Typen dort,
+ * entstünde ein Ringschluss zwischen den Modulen.
  */
 
 export type ReferenceCohort = 'population' | 'athlete'
@@ -21,6 +22,8 @@ export type ReferenceQuality = 'A' | 'B' | 'C' | 'D'
  * Buchführung darüber, was noch geprüft werden muss — die offenen Fälle
  * stehen in docs/referenzlizenzen.md.
  *
+ *   cc_by             zweitgelesener Eintrag der Referenzbasis unter CC BY;
+ *                     die Namensnennung steht in `source.study`.
  *   open_access       Artikel unter offener Lizenz (PMC-OA, PLoS: CC BY).
  *   public_domain     amtlicher Standard einer Behörde, gemeinfrei.
  *   published_values  einzelne Kennwerte (Mittel, SD) aus einer Arbeit, mit
@@ -30,7 +33,7 @@ export type ReferenceQuality = 'A' | 'B' | 'C' | 'D'
  *   unclear           Sekundärquelle, Handbuch, Webseite oder Praxisübliches
  *                     ohne nachvollziehbare Rechtelage — offen.
  */
-export type ReferenceLicense = 'open_access' | 'public_domain' | 'published_values' | 'published_table' | 'unclear'
+export type ReferenceLicense = 'cc_by' | 'open_access' | 'public_domain' | 'published_values' | 'published_table' | 'unclear'
 
 export interface ReferenceSource {
   /** Kurzbezeichnung der Arbeit, wie sie im Bericht erscheint. */
@@ -48,6 +51,12 @@ export interface ReferenceBand {
 }
 
 export interface ReferenceEntry {
+  /**
+   * Stabile Kennung aus der Referenzbasis. Wo sie steht, ist sie die
+   * Regelkennung am Ergebnis; ältere Einträge ohne Basis haben keine und
+   * werden über ihre Felder benannt (`ruleIdOf`).
+   */
+  id?: string
   testSlug: string
   metricKey: string
   cohort: ReferenceCohort
@@ -73,15 +82,42 @@ export interface ReferenceEntry {
    * Welche Perzentile die Werte in `values` bezeichnen. Ohne diese Angabe
    * gilt die Standardreihe 10/25/50/75/90/99.
    *
-   * WARUM ES DAS GIBT: manche Quellen berichten andere Stützstellen. Die
-   * ACSM-Tabellen etwa nennen P50, P75, P90 und P95 — kein P10 und kein P25.
+   * WARUM ES DAS GIBT: manche Quellen berichten andere Stützstellen. Dodds
+   * et al. nennen P10 bis P90, Tomkinson et al. P5 bis P95 in Zehnerschritten.
    * Ohne dieses Feld bliebe nur, die fehlenden Ränder zu erfinden oder den
-   * Eintrag wegzulassen. Beides wäre schlechter als die Wahrheit: vier
-   * belegte Stützstellen, dazwischen interpoliert, an den Rändern geklemmt.
+   * Eintrag wegzulassen. Beides wäre schlechter als die Wahrheit: die
+   * belegten Stützstellen, dazwischen interpoliert, ausserhalb kein Perzentil.
    */
   percentileAnchors?: number[]
-  /** `bands`: aufsteigend nach `upTo`. */
+  /**
+   * `bands`: aufsteigend nach `upTo`; ein Wert gehört zum ersten Band mit
+   * `wert <= upTo` (Obergrenze einschliesslich).
+   */
   bands?: ReferenceBand[]
+  /**
+   * Raster der Quelle (`bands`): der Messwert wird VOR dem Vergleich darauf
+   * gerundet. Der SJFT-Index steht in den Tabellen auf 0,01 — ein Index von
+   * 15,925 ist dort 15,93 und keine Zahl zwischen zwei Stufen.
+   */
+  bandRounding?: number
+  /**
+   * Richtung der Kennzahl, wie die Quelle sie führt. Ohne Angabe gilt
+   * `directionOf(test, kennzahl)`; mit Angabe muss sie damit übereinstimmen.
+   */
+  direction?: ScoringDirection
+  /**
+   * Nur zur Orientierung: das Perzentil wird gezeigt (`orientationPercentile`),
+   * trägt aber keine Stufe, kein Profil und keinen Bericht. Gilt, wo das
+   * Protokoll der Quelle von dem der App abweicht und der Hinweis dazu in
+   * `protocolNote` steht (Griffkraft: Quelle sitzend, App stehend).
+   */
+  orientationOnly?: boolean
+  /**
+   * Stützstelle: die Quelle gibt den Wert für genau dieses Alter an. Die
+   * Altersgrenzen des Eintrags sind dann die Zuordnung ±2,5 Jahre in
+   * vollendeten Jahren, kein Altersband der Quelle.
+   */
+  ageAnchor?: number
   /** `anchor`: der Bezugswert selbst. */
   anchor?: number
   /** `median`: der publizierte Median der Gruppe. */
@@ -97,10 +133,35 @@ export interface ReferenceEntry {
 }
 
 /**
+ * Eine belegte Norm, deren Fremdvergleich gesperrt ist — ohne Werte.
+ *
+ * Für die beschriebene Gruppe gibt es eine Quelle, sie darf aber nicht
+ * vergleichen: das Protokoll weicht von dem der App ab (`protocol`) oder die
+ * Nutzung ist nicht geklärt (`license`, etwa CC BY-NC). Die Werte stehen
+ * nirgends im Produkt; die Auswahl nennt statt «keine Referenz» den Grund,
+ * und der Wert bleibt mit der Person selbst vergleichbar.
+ */
+export interface WithheldReference {
+  testSlug: string
+  metricKeys: string[]
+  sex: Exclude<Sex, 'other'> | 'all'
+  ageMin: number
+  ageMax: number
+  disciplineIds?: string[]
+  reason: 'protocol' | 'license'
+  /** Kennung der Fundstelle oder des gesperrten Eintrags in der Referenzbasis. */
+  basisId: string
+}
+
+/**
  * Stand des Referenzbestands. Bei jeder Änderung an Werten, Grenzen oder
  * Auswahlregeln hochsetzen — er steht neben der Regelkennung am Ergebnis.
+ * Als Zeitpunkt (ISO), damit er sich wie ein Datum lesen und anzeigen lässt.
+ *
+ *   2026-12-22        Auswahl des Kerns (Schema 50)
+ *   2026-12-22T07:00  Referenzbasis angebunden, abgelehnte Einträge entfernt
  */
-export const REFERENCE_VERSION = '2026-12-22'
+export const REFERENCE_VERSION = '2026-12-22T07:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const
