@@ -1,4 +1,4 @@
-import { clearBackup, clearHealthKeys, dropSnapshot } from './backup'
+import { CLEARING_KEY, clearingOpen, dropPendingBackup, finishClearing, noteClearing, type Clearing } from './backup'
 import { LEGACY_PREFIX, STORAGE_PREFIX } from './migrateStorage'
 import { UNSENT_KEY, copiesHere, forgetUnsent, unsentSlot } from './unsent'
 import { readSyncOwner } from '@/lib/supabase/syncState'
@@ -40,8 +40,42 @@ export interface WipeReport {
   backupCleared: boolean
 }
 
+/**
+ * IndexedDB und `localStorage` räumen, so dass ein Abbruch dazwischen nichts
+ * liegen lässt: der Vermerk steht zuerst (`backup.ts`), der nächste Start räumt
+ * zu Ende. Ist dafür kein Platz, dann eben nach dem Leeren.
+ */
+async function clearAll(what: Clearing, local: () => void): Promise<void> {
+  // Ein noch ausstehender Stand darf das Löschen nicht überleben.
+  if (what.except) dropPendingBackup()
+  const noted = noteClearing(what)
+  local()
+  if (!noted) noteClearing(what)
+  await finishClearing()
+}
+const clearSession = (): void => {
+  try {
+    sessionStorage.clear()
+  } catch {
+    /* Nicht überall vorhanden. */
+  }
+}
+
 export async function wipeDevice(): Promise<WipeReport> {
   const keys: string[] = []
+  // Die Zweitschrift in IndexedDB ist der Sinn der Übung: sie überlebt das
+  // Leeren des localStorage ausdrücklich. Bliebe sie stehen, käme der
+  // Bestand beim nächsten Start zurück — die Räumung wäre eine Geste.
+  // Der Schluessel der Gesundheitsschicht geht mit: bliebe er stehen,
+  // koennte das naechste Konto auf diesem Geraet ihn benutzen.
+  await clearAll({ except: [], keys: true }, () => {
+    clearLocal(keys)
+    clearSession()
+  })
+  return { keys, backupCleared: !clearingOpen() }
+}
+
+function clearLocal(keys: string[]): void {
   try {
     // Erst sammeln, dann löschen: `localStorage.key(i)` verschiebt sich,
     // sobald man während des Durchlaufs entfernt, und dann bleibt jeder
@@ -49,34 +83,12 @@ export async function wipeDevice(): Promise<WipeReport> {
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i)
       // Auch Reste des alten Namens, falls der Umzug sie je übersehen hat.
-      if (key?.startsWith(STORAGE_PREFIX) || key?.startsWith(LEGACY_PREFIX)) keys.push(key)
+      if (key !== CLEARING_KEY && (key?.startsWith(STORAGE_PREFIX) || key?.startsWith(LEGACY_PREFIX))) keys.push(key)
     }
     for (const key of keys) localStorage.removeItem(key)
   } catch {
     /* Ohne Speicherzugriff gibt es nichts zu räumen. */
   }
-
-  // Die Zweitschrift in IndexedDB ist der Sinn der Übung: sie überlebt das
-  // Leeren des localStorage ausdrücklich. Bliebe sie stehen, käme der
-  // Bestand beim nächsten Start zurück — die Räumung wäre eine Geste.
-  let backupCleared = false
-  try {
-    await clearBackup()
-    // Der Schluessel der Gesundheitsschicht geht mit: bliebe er stehen,
-    // koennte das naechste Konto auf diesem Geraet ihn benutzen.
-    await clearHealthKeys()
-    backupCleared = true
-  } catch {
-    /* Kein IndexedDB in diesem Browser. */
-  }
-
-  try {
-    sessionStorage.clear()
-  } catch {
-    /* Nicht überall vorhanden. */
-  }
-
-  return { keys, backupCleared }
 }
 
 /** Gehört der Bestand auf diesem Gerät einem anderen Konto als diesem? */
@@ -110,29 +122,21 @@ export async function wipeAccount(user: string): Promise<void> {
   const goes = (key: string): boolean => {
     const account = /:([\da-f]{8}-[\da-f-]{27})$/i.exec(key)?.[1]
     if (account) return account === user
-    if (key === UNSENT_KEY) return false
+    if (key === UNSENT_KEY || key === CLEARING_KEY) return false
     if (!keepStore || SESSION_KEYS.some((k) => key.startsWith(k))) return true
     // Der Bestand selbst nennt vielleicht das Konto, etwa als Trainer: er bleibt, wie er ist.
     return !key.startsWith(`${STORAGE_PREFIX}data.`) && !key.startsWith(`${STORAGE_PREFIX}sync.`) && (localStorage.getItem(key) ?? '').includes(user)
   }
-  try {
-    const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '')
-    for (const key of keys) if ((key.startsWith(STORAGE_PREFIX) || key.startsWith(LEGACY_PREFIX)) && goes(key)) localStorage.removeItem(key)
-  } catch {
-    /* Ohne Speicherzugriff gibt es nichts zu räumen. */
-  }
-  forgetUnsent((c) => c.user !== user)
-  try {
-    if (keepStore) for (const c of mine) await dropSnapshot(unsentSlot(c.at))
-    else await clearBackup((key) => others.some((c) => unsentSlot(c.at) === key))
-    await clearHealthKeys(user)
-  } catch {
-    /* Kein IndexedDB in diesem Browser. */
-  }
-  try {
+  const slots = (list: typeof mine) => list.map((c) => unsentSlot(c.at))
+  await clearAll({ ...(keepStore ? { only: slots(mine) } : { except: slots(others) }), keys: user }, () => {
+    try {
+      const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '')
+      for (const key of keys) if ((key.startsWith(STORAGE_PREFIX) || key.startsWith(LEGACY_PREFIX)) && goes(key)) localStorage.removeItem(key)
+    } catch {
+      /* Ohne Speicherzugriff gibt es nichts zu räumen. */
+    }
+    forgetUnsent((c) => c.user !== user)
     // Angefangenes in diesem Reiter gehört zum Bestand.
-    if (!keepStore) sessionStorage.clear()
-  } catch {
-    /* Nicht überall vorhanden. */
-  }
+    if (!keepStore) clearSession()
+  })
 }
