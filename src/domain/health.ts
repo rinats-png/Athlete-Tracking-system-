@@ -79,6 +79,11 @@ export function withdrawConsent(health: StoredHealth, category: HealthCategory, 
   }
 }
 
+/** Listen, deren Einwilligung widerrufen ist: aus einer Sicherung kommt dorthin nichts zurück. */
+export function withdrawnLists(health: StoredHealth): ReadonlySet<string> {
+  return new Set(health.consents.filter((c) => c.withdrawnAt != null).map((c) => LIST_OF[c.category]))
+}
+
 /** Wie viele Einträge eine Kategorie trägt — für den Satz vor dem Widerruf. */
 export function entryCount(health: StoredHealth, category: HealthCategory): number {
   const list = health[LIST_OF[category]]

@@ -4,6 +4,7 @@ import { storedUser } from './session'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { healthRecords, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
+import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
 import type { StoredData } from '@/lib/store/localStore'
 
 /**
@@ -279,6 +280,32 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
       if (tombError) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
       pushed += 1
     }
+  }
+
+  // --- 4. Widerruf ----------------------------------------------------------
+  const table: HealthTable = {
+    liveIds: async (athleteId) => {
+      const ids: string[] = []
+      for (let from = 0; ; from += 1000) {
+        const { data, error: idError } = await supabase.from('health_entries').select('entry_id').eq('owner_id', uid).eq('athlete_id', athleteId).is('deleted_at', null).order('entry_id').range(from, from + 999)
+        if (idError || !data) return null
+        ids.push(...data.map((r) => String(r.entry_id)))
+        if (data.length < 1000) return ids
+      }
+    },
+    payloads: async (athleteId, ids) => {
+      const { data, error: readError } = await supabase.from('health_entries').select('entry_id, payload').eq('owner_id', uid).eq('athlete_id', athleteId).in('entry_id', ids)
+      return readError || !data ? null : data.map((r) => ({ id: String(r.entry_id), payload: String(r.payload) }))
+    },
+    bury: async (athleteId, id, payload) => {
+      const { error: buryError } = await supabase.from('health_entries').update({ payload, deleted_at: new Date().toISOString(), device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id)
+      return !buryError
+    },
+  }
+  for (const athlete of store.athletes) {
+    const buried = await purgeWithdrawn(mergeHealth(athlete, byAthlete.get(athlete.id) ?? []).athlete, key, table)
+    if (buried == null) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
+    pushed += buried
   }
 
   const { data: newest } = await supabase
