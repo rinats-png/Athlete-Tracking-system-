@@ -52,7 +52,7 @@ test('ersetzt wird nur dieselbe Einheit, eins zu eins', () => {
   const alt = uhr(['abends;8,0;00:45:00']).map((a) => ({ ...a, id: 'alt', distanceM: null }))
   expect(replacedActivities(alt, uhr(['abends;8,0;00:45:00']))).toEqual([])
   // Strava ohne Uhrzeit: in Berlin ergibt das Stunde 1 statt 0 und darf trotzdem nichts entfernen.
-  const strava = parseActivityExport('Activity ID,Activity Date,Activity Type,Activity Name,Distance,Elapsed Time\n,"Dec 1, 2026",Run,abends,8.0,2700', 'Europe/Berlin')!.activities
+  const strava = parseActivityExport('Activity ID,Activity Date,Activity Type,Activity Name,Distance,Elapsed Time\n,2026-12-01,Run,abends,8.0,2700', 'Europe/Berlin')!.activities
   expect(replacedActivities(strava.map((a) => ({ ...a, id: 'alt', distanceM: null })), strava)).toEqual([])
   // Gerätedatei (Startzeit auf die Sekunde): jede neu gelesene Fassung ersetzt, auch mit kürzerer Strecke.
   const gpx = (a: (typeof zwei)[number], distanceM: number) => ({ ...a, source: 'gpx' as const, id: `g${distanceM}`, distanceM })
@@ -118,6 +118,9 @@ test('zwei Läufe gleicher Strecke am selben Tag ohne Uhrzeit bleiben beide, auc
   const spaeter = alignIds(erst, day(['abends;8,0;00:47:00']))
   expect(spaeter[0].id).not.toBe(erst[0].id)
   expect(replacedActivities(erst, spaeter)).toEqual([])
+  // «00:00:00» ist keine Uhrzeit.
+  const null0 = parseActivityExport('Datum;Aktivitätstyp;Titel;Distanz;Zeit\n2026-12-01 00:00:00;Laufen;morgens;8,0;00:45:00\n2026-12-01 00:00:00;Laufen;abends;8,0;00:47:00', 'Europe/Berlin')!.activities
+  expect(null0).toHaveLength(2)
   // Bestand mit der alten, kurzen Kennung: derselbe Lauf wird wiedererkannt.
   const alt = erst.map((a) => ({ ...a, id: a.id.split('~')[0] }))
   expect(alignIds(alt, day(['morgens;8,0;00:45:00']))[0].id).toBe(alt[0].id)

@@ -413,7 +413,9 @@ export function parseActivityExport(text: string, timeZone: string, chosen?: Dec
       calories: firstValue(row, 'calories', num),
       cadence: cadence != null && cadence > 0 ? Math.round(cadence) : null,
     }
-    if (!/\d:\d\d/.test(cell(row, firstOf('date')) ?? '')) a.id += `~${contentMark(a)}`
+    // Mitternacht auf die Minute ist in Exporten meist der Platzhalter für «keine Uhrzeit».
+    const clock = /(\d{1,2}):\d\d(?::\d\d)?(?:\s*[AP]M)?/i.exec(cell(row, firstOf('date')) ?? '')?.[0]
+    if (!clock || /^(0?0:00(:00)?|12:00(:00)?\s*AM)$/i.test(clock)) a.id += `~${contentMark(a)}`
     out.set(a.id, a)
   }
   const activities = [...out.values()].sort((a, b) => a.startedAt.localeCompare(b.startedAt))
