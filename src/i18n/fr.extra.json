@@ -2540,7 +2540,7 @@
       "apply": "Analyser à nouveau",
       "captureWhy": "Seulement nécessaire si la vidéo est lue au ralenti et que le fichier n'indique pas la fréquence d'enregistrement. Tous les temps sont alors convertis en temps réel.",
       "effective": "Fréquence d'images effective",
-      "effectiveSub": "images lues par seconde de temps réel, lacunes comprises ; l’écart habituel correspond à {{nominal}} images/s",
+      "effectiveSub": "images lues par seconde de temps réel, lacunes comprises ; l’écart hors lacunes correspond à {{nominal}} images/s",
       "missing": "Images manquantes",
       "missingSub": "{{missing}} images dans {{gaps}} lacunes ; sans personne détectée : {{noPerson}}",
       "intervals": "Variation des écarts entre images",

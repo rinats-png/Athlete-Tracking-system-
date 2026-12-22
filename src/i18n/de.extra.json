@@ -2540,7 +2540,7 @@
       "apply": "Neu auswerten",
       "captureWhy": "Nur nötig, wenn das Video in Zeitlupe abgespielt wird und die Datei die Aufnahmerate nicht nennt. Alle Zeiten werden dann in Echtzeit umgerechnet.",
       "effective": "Wirksame Bildrate",
-      "effectiveSub": "gelesene Bilder je Sekunde Echtzeit, Lücken eingerechnet; üblicher Bildabstand entspricht {{nominal}} Bilder/s",
+      "effectiveSub": "gelesene Bilder je Sekunde Echtzeit, Lücken eingerechnet; Bildabstand ohne Lücken entspricht {{nominal}} Bilder/s",
       "missing": "Fehlende Bilder",
       "missingSub": "{{missing}} Bilder in {{gaps}} Lücken; ohne erkannte Person: {{noPerson}}",
       "intervals": "Schwankung der Bildabstände",

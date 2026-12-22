@@ -43,8 +43,6 @@ const GRID_SHARE = 0.9
 const GRID_TOLERANCE = 0.2
 /** Bildausfall wechselt ständig zwischen kurzen und langen Abständen (bei der Hälfte: 2 von 3 Nachbarn), eine wechselnde Bildrate nur zwischen Abschnitten. */
 const GRID_SWITCH_SHARE = 0.5
-/** Fehlen laut Bildzahl der Datei höchstens so viele Bilder (Anteil der gelesenen), gibt es kein Raster. */
-const COMPLETE_TOLERANCE = 0.1
 /** Ab diesem Variationskoeffizienten der Abstände heißt die Bildrate «variabel». */
 export const VARIABLE_JITTER = 0.05
 /** Ab diesem Verhältnis Aufnahmerate/Dateirate gilt ein Video als Zeitlupe. */
@@ -108,14 +106,14 @@ export interface Timebase {
 /**
  * Bildabstand der Datei: der Median der Abstände. Fehlt die Hälfte der Bilder
  * oder mehr, ist der Median selbst schon eine Lücke. Dann zählt der kleinste
- * Abstand, aber nur, wenn fast alle anderen Vielfache davon sind, kurze und
- * lange Abstände sich ständig abwechseln und die Bildzahl der Datei nicht
- * Vollständigkeit belegt. Sonst (schwankende oder abschnittsweise wechselnde
- * Bildrate, etwa 30/60) bleibt es beim Median.
+ * Abstand, aber nur, wenn fast alle anderen Vielfache davon sind und kurze und
+ * lange Abstände sich ständig abwechseln. Sonst (schwankende oder
+ * abschnittsweise wechselnde Bildrate, etwa 30/60) bleibt es beim Median.
+ * Die Bildzahl der Datei entscheidet hier nicht mit: verliert schon die
+ * Aufnahme Bilder, ist die Datei vollständig gelesen und der Ausfall trotzdem da.
  */
-function baseStep(steps: number[], containerFrames: number | null | undefined): number {
+function baseStep(steps: number[]): number {
   const med = median(steps)
-  if (containerFrames != null && containerFrames > 0 && containerFrames <= (1 + COMPLETE_TOLERANCE) * (steps.length + 1)) return med
   const low = [...steps].sort((a, b) => a - b)[Math.floor(0.1 * (steps.length - 1))]
   // Mittel statt Median: auf 1 ms gerundete Zeitstempel träfen sonst das Raster nicht
   const short = steps.filter((d) => d <= GAP_FACTOR * low)
@@ -151,7 +149,7 @@ export function gaitTimebase(input: TimebaseInput): Timebase | null {
   if (kept.length < 2) return null
   const tm = kept.map((i) => raw[i])
   const steps = tm.slice(1).map((x, k) => x - tm[k])
-  const medFile = baseStep(steps, input.containerFrames)
+  const medFile = baseStep(steps)
   if (!(medFile > 0)) return null
   const fileFps = 1 / medFile
 

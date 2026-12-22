@@ -52,14 +52,17 @@ Winkelhilfen rechnen mit dem Skelettmodul `src/domain/skeleton` (R12.4: `signedA
 ## 2. Zeitbasis
 
 **Bildabstand:** Median der Abstände. Fehlt die Hälfte der Bilder oder mehr, ist der Median selbst schon eine Lücke;
-dann zählt der kleinste Abstand, sofern (eigene Setzungen) mindestens 90 % der Abstände (± 0,2) Vielfache davon sind,
-mindestens die Hälfte benachbarter Abstände verschieden lang ist und die Bildzahl der Datei nicht Vollständigkeit belegt
-(höchstens 10 % fehlend). Die zweite Bedingung trennt Ausfall von einer abschnittsweise wechselnden Bildrate wie 30/60.
-Sonst bleibt es beim Median. Schwankt die Bildrate zugleich (ab etwa 0,15), kann ein Ausfall über 50 % darum zu klein
-erscheinen, ebenso, wenn regelmäßig jedes zweite oder dritte Bild fehlt und die Bildzahl der Datei nicht bekannt ist.
-Umgekehrt gilt eine wechselnde Bildrate weiter als Ausfall, wenn die schnellen Abstände in der Mehrheit sind.
-Das Fehlerband rechnet mit derselben Bildrate und demselben Ausfall. Über 50 % gemessenem Ausfall gibt es keinen Wert,
-von der Seite wie von vorn.
+dann zählt der kleinste Abstand, sofern (eigene Setzungen) mindestens 90 % der Abstände (± 0,2) Vielfache davon sind
+und mindestens die Hälfte benachbarter Abstände verschieden lang ist. Die zweite Bedingung trennt Ausfall von einer
+abschnittsweise wechselnden Bildrate wie 30/60. Sonst bleibt es beim Median. Das Fehlerband rechnet mit derselben
+Bildrate und demselben Ausfall. Über 50 % *gemessenem* Ausfall gibt es keinen Wert, von der Seite wie von vorn.
+
+Grenzen der Messung (künstliche Läufer, nicht an echten Videos geprüft):
+
+- Zu klein gemessen, die Sperre greift dann nicht sicher: Ausfall bei zugleich schwankender Bildrate (ab etwa 0,15);
+  regelmäßig fehlende Bilder (jedes zweite oder dritte, auch nur in Abschnitten).
+- Zu groß gemessen, es fehlen dann Werte: wechselnde Bildrate mit echtem Ausfall ab etwa 30 %; Wechsel alle ein bis zwei
+  Bilder; wechselnde Bildrate, wenn die schnellen Abstände in der Mehrheit sind (so schon vor Fassung 1.2.1).
 
 | Größe | Bestimmung |
 |---|---|

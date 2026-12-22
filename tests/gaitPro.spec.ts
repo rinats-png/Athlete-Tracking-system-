@@ -268,11 +268,10 @@ test.describe('Laufanalyse: Zeitbasis', () => {
         }
   })
 
-  test('belegt die Bildzahl der Datei Vollständigkeit, gelten kurze Abstände nicht als Raster', () => {
-    // 30 B/s mit zwei Bildern hoher Rate nach jedem fünften Bild, alle Bilder gelesen
-    const t = [0]
-    for (let i = 0; i < 300; i++) t.push(t[t.length - 1] + ([0, 2].includes(i % 5) ? 1 / 60 : 1 / 30))
-    expect(gaitTimebase({ t, timing: 'frame', containerFrames: t.length })!.missingShare).toBe(0)
+  test('verliert schon die Aufnahme Bilder, bleibt der Ausfall trotz vollständiger Bildzahl der Datei sichtbar', () => {
+    const r = rng(11)
+    const t = Array.from({ length: 1200 }, (_, i) => i / 60).filter(() => r.uniform() >= 0.6)
+    expect(gaitTimebase({ t, timing: 'frame', containerFrames: t.length })!.missingShare).toBeGreaterThan(0.55)
   })
 
   test('über die Hälfte fehlt, Zeitstempel auf 1 ms gerundet: der Anteil stimmt', () => {
