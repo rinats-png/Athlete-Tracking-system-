@@ -392,6 +392,19 @@ test.describe('M-06: Preisseite', () => {
     ])
   })
 
+  test('laufende eigene Trainerstufe: Plus und Pro sind enthalten, nur Elite ist kaufbar', async ({ page }) => {
+    await openGuest(page)
+    await server(page, () => [{ product: 'coach_start', status: 'active', current_period_end: new Date(Date.now() + 200 * DAY).toISOString() }])
+    await billingOn(page)
+    await page.goto('/preise', { waitUntil: 'domcontentloaded' })
+    for (const id of ['plus', 'pro']) {
+      await expect(page.getByTestId(`included-${id}`)).toHaveText('In deiner Trainerstufe enthalten')
+      await expect(page.getByTestId(`plan-${id}`).getByRole('button')).toHaveCount(0)
+    }
+    await expect(page.getByTestId('billing-status')).toContainText('Pro über deine Trainerstufe')
+    await expect(page.getByRole('button', { name: /Kydon Elite wählen/ })).toBeEnabled()
+  })
+
   test('ohne Betrag von Stripe kein Knopf, der Geld bewegt', async ({ page }) => {
     await openGuest(page)
     await server(page, plusRow, async (url, route) => {

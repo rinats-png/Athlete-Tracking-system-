@@ -279,6 +279,8 @@ export function isRunning(status: unknown): boolean {
  *   already_owned    Dieselbe Stufe läuft schon — Doppelklick, zweites Gerät,
  *                    zweiter Tab. Ein zweites Abo derselben Stufe gäbe es
  *                    sonst bis zur Kündigung im Portal doppelt bezahlt.
+ *                    Ebenso Plus und Pro bei laufender Trainerstufe: die
+ *                    enthält Pro für ihren Inhaber.
  *   use_change_plan  Ein Abo derselben Familie läuft schon (Plus → Pro,
  *                    Coach Start → Team). Der Weg ist der Wechsel: anteilig
  *                    hoch, zur Verlängerung runter — nie zwei Abos
@@ -288,11 +290,17 @@ export function isRunning(status: unknown): boolean {
  * Zeilen mit Abo-Kennung gelten als «laufendes Abo».
  */
 export function checkoutConflict(
-  owned: readonly { product?: unknown; status?: unknown; stripe_subscription_id?: unknown }[],
+  owned: readonly { product?: unknown; status?: unknown; stripe_subscription_id?: unknown; current_period_end?: unknown }[],
   choice: { product: Product; interval: Interval },
+  now: number = Date.now(),
 ): 'already_owned' | 'use_change_plan' | null {
   const running = owned.filter((r) => isRunning(r.status))
   if (running.some((r) => r.product === choice.product)) return 'already_owned'
+  // Nur eine Trainerstufe, die gerade wirklich trägt: überfällig oder
+  // abgelaufen gibt sie kein Pro, dann ist der Kauf kein doppelter.
+  const carries = (r: (typeof owned)[number]) =>
+    planFamily(r.product) === 'coach' && r.status !== 'past_due' && (typeof r.current_period_end !== 'string' || Date.parse(r.current_period_end) > now)
+  if ((choice.product === 'athlete_plus' || choice.product === 'athlete_pro') && running.some(carries)) return 'already_owned'
   if (choice.interval === 'once') return null
   const family = planFamily(choice.product)
   if (!family) return null

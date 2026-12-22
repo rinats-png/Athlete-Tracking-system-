@@ -2000,6 +2000,8 @@
     "yourPlan": "Dit niveau: {{plan}}",
     "yourPlanFree": "Dit niveau: gratis",
     "viaCoach": "Plus via din træner",
+    "viaOwnCoachPlan": "Pro via dit trænerniveau",
+    "inCoachPlan": "Inkluderet i dit trænerniveau",
     "checkoutSuccess": "Tak. Oplåsningen kommer fra serveren inden for få sekunder — ellers tryk på «Tjek status».",
     "checkoutCancel": "Annulleret. Intet er trukket.",
     "signInFirst": "Du skal være logget ind for at købe — oplåsningen hører til din konto, ikke til denne enhed.",

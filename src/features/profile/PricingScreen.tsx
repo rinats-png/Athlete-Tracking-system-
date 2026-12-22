@@ -303,7 +303,9 @@ function BillingStatus() {
         : pick(COACH_TIERS.find((c) => c.id === access.coachTier)!.name, locale)
       : access.athletePlan === 'free'
         ? null
-        : state.coachGrant && access.athletePlan === 'plus' && state.entitlements.length === 0
+        : access.proViaCoachPlan && access.athletePlan === 'pro'
+          ? t('billing.viaOwnCoachPlan')
+          : state.coachGrant && access.athletePlan === 'plus' && state.entitlements.length === 0
           ? t('billing.viaCoach')
           : pick(ATHLETE_PLANS.find((p) => p.id === access.athletePlan)!.name, locale)
 
@@ -360,6 +362,15 @@ function BuyButtons({ id, name, yearly, monthly, once, money }: { id: string; na
           </Button>
         )}
       </div>
+    )
+  }
+
+  // Eine laufende eigene Trainerstufe enthält Pro: kein zweites Abo anbieten.
+  if ((id === 'plus' || id === 'pro') && billing.access.proViaCoachPlan) {
+    return (
+      <p className="label-tag mt-3" data-testid={`included-${id}`}>
+        {t('billing.inCoachPlan')}
+      </p>
     )
   }
 

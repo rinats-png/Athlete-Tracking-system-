@@ -34,8 +34,12 @@ export const PHRASE_KINDS_ENABLED: readonly PhraseKind[] = ['brief', 'answer']
 /** Aufrufe je Konto und Monat. Danach gilt die feste Vorlage. */
 export const MONTHLY_LIMIT = 30
 
-/** Produkte, die die Sprachmodell-Texte bekommen (Pro-Stufe und darüber). */
-export const PHRASE_PRODUCTS = ['athlete_pro', 'athlete_elite', 'coach_pro', 'coach_club']
+/**
+ * Produkte, die die Sprachmodell-Texte bekommen: Pro und darüber. Jede
+ * bezahlte Trainerstufe enthält Pro für ihren Inhaber (COACH_OWNER_ATHLETE_PLAN
+ * in src/data/pricing.ts); gelesen werden nur dessen eigene Freischaltungen.
+ */
+export const PHRASE_PRODUCTS = ['athlete_pro', 'athlete_elite', 'coach_start', 'coach_team', 'coach_pro', 'coach_club']
 
 export interface PhraseFact {
   key: string

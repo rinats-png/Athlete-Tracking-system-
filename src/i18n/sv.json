@@ -2000,6 +2000,8 @@
     "yourPlan": "Din nivå: {{plan}}",
     "yourPlanFree": "Din nivå: gratis",
     "viaCoach": "Plus via din tränare",
+    "viaOwnCoachPlan": "Pro via din tränarnivå",
+    "inCoachPlan": "Ingår i din tränarnivå",
     "checkoutSuccess": "Tack. Upplåsningen kommer från servern inom några sekunder — annars, tryck på «Kontrollera status».",
     "checkoutCancel": "Avbrutet. Inget har debiterats.",
     "signInFirst": "Du måste vara inloggad för att köpa — upplåsningen hör till ditt konto, inte till den här enheten.",

@@ -2000,6 +2000,8 @@
     "yourPlan": "Tu plan: {{plan}}",
     "yourPlanFree": "Tu plan: gratuito",
     "viaCoach": "Plus a través de tu entrenador",
+    "viaOwnCoachPlan": "Pro a través de tu plan de entrenador",
+    "inCoachPlan": "Incluido en tu plan de entrenador",
     "checkoutSuccess": "Gracias. El desbloqueo llega del servidor en segundos — si no, toca «Comprobar estado».",
     "checkoutCancel": "Cancelado. No se ha cobrado nada.",
     "signInFirst": "Para comprar debes haber iniciado sesión — el desbloqueo pertenece a tu cuenta, no a este dispositivo.",

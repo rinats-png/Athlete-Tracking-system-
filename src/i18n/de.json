@@ -2000,6 +2000,8 @@
     "yourPlan": "Deine Stufe: {{plan}}",
     "yourPlanFree": "Deine Stufe: kostenlos",
     "viaCoach": "Plus über deinen Trainer",
+    "viaOwnCoachPlan": "Pro über deine Trainerstufe",
+    "inCoachPlan": "In deiner Trainerstufe enthalten",
     "checkoutSuccess": "Danke. Die Freischaltung kommt in den nächsten Sekunden vom Server — falls nicht, einmal «Stand prüfen».",
     "checkoutCancel": "Abgebrochen. Nichts wurde belastet.",
     "signInFirst": "Zum Kaufen musst du angemeldet sein — die Freischaltung gehört zu deinem Konto, nicht zu diesem Gerät.",

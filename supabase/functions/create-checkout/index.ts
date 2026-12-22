@@ -64,7 +64,7 @@ Deno.serve(async (req: Request) => {
   // Doppelabo ist teurer als ein zweiter Versuch.
   const { data: owned, error: ownedError } = await asCaller
     .from('entitlements')
-    .select('product, status, stripe_subscription_id')
+    .select('product, status, stripe_subscription_id, current_period_end')
     .eq('user_id', userId)
     .in('status', [...RUNNING_STATUSES])
   if (ownedError) {

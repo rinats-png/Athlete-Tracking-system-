@@ -1,5 +1,6 @@
 import {
   ATHLETE_PLANS,
+  COACH_OWNER_ATHLETE_PLAN,
   COACH_RANK,
   COACH_TIERS,
   FREE_CORE,
@@ -28,6 +29,9 @@ import {
  *     (COACH_INCLUDES_ATHLETE_PLUS). Das ist der «Trainer-Zuschuss».
  *   - Ein Trainer mit bezahlter Stufe hat die volle Datentiefe für seine
  *     Athleten — die Trainerstufen trennt die Anzahl, nicht die Tiefe.
+ *   - Der Inhaber einer bezahlten Trainerstufe hat für sich selbst Pro
+ *     (COACH_OWNER_ATHLETE_PLAN). Es zählt nur die EIGENE Freischaltung, nie
+ *     die Stufe des Teams.
  *   - Mehrere Freischaltungen: die höchste zählt. Wer Pro hat und noch ein
  *     altes Plus, ist Pro.
  *
@@ -103,8 +107,13 @@ export function billingModeFrom(stored: string | null, buildOn: boolean): boolea
 /** Rangfolge der Athletenstufen — die höchste vorhandene zählt. */
 const ATHLETE_RANK: AthletePlanId[] = ['free', 'plus', 'termin', 'pro', 'elite']
 
+/** Ob das Konto selbst eine bezahlte Trainerstufe trägt — die Stufe eines Teams zählt nicht. */
+export function ownsCoachPlan(products: ReadonlySet<EntitlementProduct>): boolean {
+  return COACH_TIERS.some((tier) => tier.product != null && products.has(tier.product))
+}
+
 export function athletePlanOf(products: ReadonlySet<EntitlementProduct>, coachGrant = false): AthletePlanId {
-  let best: AthletePlanId = coachGrant ? 'plus' : 'free'
+  let best: AthletePlanId = ownsCoachPlan(products) ? COACH_OWNER_ATHLETE_PLAN : coachGrant ? 'plus' : 'free'
   for (const plan of ATHLETE_PLANS) {
     if (plan.product && products.has(plan.product) && ATHLETE_RANK.indexOf(plan.id) > ATHLETE_RANK.indexOf(best)) best = plan.id
   }
@@ -137,11 +146,14 @@ export interface Access {
    */
   athleteOwned: AthletePlanId[]
   coachTier: CoachTierId
+  /** Die eigene Trainerstufe trägt Pro für das eigene Profil. */
+  proViaCoachPlan: boolean
 }
 
-/** Alle Athletenstufen, die aus den aktiven Produkten (und dem Zuschuss) folgen. */
+/** Alle Athletenstufen, die aus den aktiven Produkten (samt Zuschuss und eigener Trainerstufe) folgen. */
 export function athletePlansOwned(products: ReadonlySet<EntitlementProduct>, coachGrant = false): AthletePlanId[] {
   const out: AthletePlanId[] = coachGrant ? ['plus'] : []
+  if (ownsCoachPlan(products)) out.push(COACH_OWNER_ATHLETE_PLAN)
   for (const plan of ATHLETE_PLANS) {
     if (plan.product && products.has(plan.product) && !out.includes(plan.id)) out.push(plan.id)
   }
@@ -162,6 +174,7 @@ export function accessFor(
     athletePlan: athletePlanOf(products, coachGrant),
     athleteOwned: athletePlansOwned(products, coachGrant),
     coachTier: coachTierOf(products, teamTier),
+    proViaCoachPlan: ownsCoachPlan(products),
   }
 }
 

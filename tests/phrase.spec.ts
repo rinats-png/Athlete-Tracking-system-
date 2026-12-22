@@ -33,7 +33,7 @@ test.describe('Vorgaben', () => {
     expect(isLocale('pt')).toBe(false)
     expect(monthKey(new Date('2026-10-31T23:59:00Z'))).toBe('2026-10')
     expect(MONTHLY_LIMIT).toBe(30)
-    expect(PHRASE_PRODUCTS).toEqual(['athlete_pro', 'athlete_elite', 'coach_pro', 'coach_club'])
+    expect(PHRASE_PRODUCTS).toEqual(['athlete_pro', 'athlete_elite', 'coach_start', 'coach_team', 'coach_pro', 'coach_club'])
   })
   test('der Auftrag verbietet Rat, Ursache und neue Zahlen; der Entwurf trägt nur den Platzhalter', () => {
     const facts = [{ key: 'overdue', params: { days: 12 } }]

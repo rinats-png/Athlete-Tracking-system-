@@ -2000,6 +2000,8 @@
     "yourPlan": "Jouw niveau: {{plan}}",
     "yourPlanFree": "Jouw niveau: gratis",
     "viaCoach": "Plus via je coach",
+    "viaOwnCoachPlan": "Pro via je coachabonnement",
+    "inCoachPlan": "Inbegrepen in je coachabonnement",
     "checkoutSuccess": "Dank je. De vrijschakeling komt binnen enkele seconden van de server — zo niet, tik op «Status controleren».",
     "checkoutCancel": "Geannuleerd. Er is niets afgeschreven.",
     "signInFirst": "Om te kopen moet je ingelogd zijn — de vrijschakeling hoort bij je account, niet bij dit apparaat.",

@@ -569,6 +569,13 @@ export function athletesMeasuredInWindow(
  */
 export const COACH_INCLUDES_ATHLETE_PLUS = true
 
+/**
+ * Was eine bezahlte Trainerstufe ihrem KONTOINHABER für sich selbst gibt: die
+ * persönlichen Pro-Funktionen, ohne zweites Abo (Nachsteuerung 22.12.2026,
+ * Ziffer 5). Nicht Elite, und nicht für Teammitglieder: die bezahlen nichts.
+ */
+export const COACH_OWNER_ATHLETE_PLAN: AthletePlanId = 'pro'
+
 // =============================================================================
 // Vereine und Einrichtungen
 // =============================================================================

@@ -2000,6 +2000,8 @@
     "yourPlan": "Ta formule : {{plan}}",
     "yourPlanFree": "Ta formule : gratuite",
     "viaCoach": "Plus via ton entraîneur",
+    "viaOwnCoachPlan": "Pro via ta formule entraîneur",
+    "inCoachPlan": "Inclus dans ta formule entraîneur",
     "checkoutSuccess": "Merci. Le déblocage arrive du serveur en quelques secondes — sinon, touche « Vérifier l'état ».",
     "checkoutCancel": "Annulé. Rien n'a été débité.",
     "signInFirst": "Pour acheter, tu dois être connecté — le déblocage appartient à ton compte, pas à cet appareil.",
