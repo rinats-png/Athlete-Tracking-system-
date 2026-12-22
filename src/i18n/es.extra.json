@@ -2528,7 +2528,7 @@
       "bandText": "{{runs}} carreras sintéticas a {{fps}} fotogramas/s y {{noise}} px de ruido; {{found}} de {{expected}} apoyos encontrados.",
       "bandConditions": "Reproducido como en este vídeo: {{missing}} % de imágenes que faltan, {{uncertain}} % de piernas detectadas con inseguridad.",
       "bandFrontal": "{{runs}} carreras sintéticas de frente/de espaldas a {{fps}} imágenes/s con {{noise}} px de ruido; {{found}} analizadas.",
-      "noBand": "Regla de KYDON, no comprobada científicamente: Si los puntos de la imagen son demasiado inestables, no mostramos ningún valor. De lo contrario, la banda de error sería demasiado estrecha."
+      "noBand": "Regla de KYDON, sin revisión científica: Si los puntos de la imagen son demasiado inestables, no mostramos ningún valor. De lo contrario, la banda de error sería demasiado estrecha."
     },
     "demo": {
       "button": "Ejemplo con un corredor sintético",
@@ -2650,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Oblicuidad pélvica, rango",
-      "sub": "Ángulo de imagen de la línea de la cadera, movimiento medio en {{n}} zancadas. Regla de KYDON, no comprobada científicamente: Una cámara en ángulo hace que el ángulo salga demasiado grande. Por ello contamos con un error de hasta el 39 %."
+      "sub": "Ángulo de imagen de la línea de la cadera, movimiento medio en {{n}} zancadas. Regla de KYDON, sin revisión científica: Una cámara en ángulo hace que el ángulo salga demasiado grande. Por ello contamos con un error de hasta el 39 %."
     },
     "sections": {
       "title": "Inicio y final del vídeo",
@@ -5487,6 +5487,7 @@
       },
       "hints": "Indicaciones",
       "noHints": "Ninguna indicación en esta serie.",
+      "ruleNote": "Regla de KYDON, sin revisión científica: Si la grabación es demasiado incierta, KYDON no muestra ningún valor. Las indicaciones sobre el movimiento suelen aparecer solo tras dos repeticiones llamativas.",
       "notCounted": "No contadas: {{count}}",
       "maybePartial": "{{count}} repeticiones detectadas. {{maybe}} más posiblemente realizadas (recorrido pequeño). Añádelas con +1 si corresponden.",
       "history": "Sesiones anteriores",

@@ -5487,6 +5487,7 @@
       },
       "hints": "Indications",
       "noHints": "Aucune indication pour cette série.",
+      "ruleNote": "Règle KYDON, non vérifiée scientifiquement : si l’enregistrement est trop incertain, KYDON n’affiche aucune valeur. Les conseils sur le mouvement n’apparaissent généralement qu’après deux répétitions qui ressortent.",
       "notCounted": "Non comptées : {{count}}",
       "maybePartial": "{{count}} répétitions détectées. {{maybe}} de plus peut-être effectuées (faible amplitude). Ajoute-les avec +1 si elles comptent.",
       "history": "Séances précédentes",

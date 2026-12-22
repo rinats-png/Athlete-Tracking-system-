@@ -5487,6 +5487,7 @@
       },
       "hints": "Aanwijzingen",
       "noHints": "Geen aanwijzingen in deze set.",
+      "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: Is de opname te onzeker, dan toont KYDON geen waarde. Aanwijzingen over de beweging komen meestal pas na twee opvallende herhalingen.",
       "notCounted": "Niet geteld: {{count}}",
       "maybePartial": "{{count}} herhalingen herkend. {{maybe}} meer mogelijk uitgevoerd (klein bereik). Voeg toe met +1 als ze meetellen.",
       "history": "Eerdere trainingen",

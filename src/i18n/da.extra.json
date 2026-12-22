@@ -2528,7 +2528,7 @@
       "bandText": "{{runs}} kunstige løb med {{fps}} billeder/s og {{noise}} px støj; {{found}} af {{expected}} isæt fundet.",
       "bandConditions": "Efterlignet som i denne video: {{missing}} % manglende billeder, {{uncertain}} % usikkert genkendte ben.",
       "bandFrontal": "{{runs}} kunstige løb forfra/bagfra med {{fps}} billeder/s og {{noise}} px støj; {{found}} analyseret.",
-      "noBand": "KYDON-regel, ikke videnskabeligt afprøvet: Er billedpunkterne for urolige, viser vi ingen værdi. Ellers ville fejlmargenen blive for smal."
+      "noBand": "KYDON-regel, ikke videnskabeligt gennemgået: Er billedpunkterne for urolige, viser vi ingen værdi. Ellers ville fejlmargenen blive for smal."
     },
     "demo": {
       "button": "Eksempel med en kunstig løber",
@@ -2650,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Bækkenskævhed, udsving",
-      "sub": "Hoftelinjens billedvinkel, gennemsnitlig bevægelse over {{n}} dobbeltskridt. KYDON-regel, ikke videnskabeligt afprøvet: Et skråt kamera gør vinklen for stor. Derfor regner vi med op til 39 % fejl."
+      "sub": "Hoftelinjens billedvinkel, gennemsnitlig bevægelse over {{n}} dobbeltskridt. KYDON-regel, ikke videnskabeligt gennemgået: Et skråt kamera gør vinklen for stor. Derfor regner vi med op til 39 % fejl."
     },
     "sections": {
       "title": "Start og slut i videoen",
@@ -5487,6 +5487,7 @@
       },
       "hints": "Hint",
       "noHints": "Ingen hint i dette sæt.",
+      "ruleNote": "KYDON-regel, ikke videnskabeligt gennemgået: Er optagelsen for usikker, viser KYDON ingen værdi. Tip om bevægelsen kommer for det meste først efter to iøjnefaldende gentagelser.",
       "notCounted": "Ikke talt: {{count}}",
       "maybePartial": "{{count}} gentagelser registreret. {{maybe}} flere muligvis udført (lille bevægelsesudslag). Tilføj med +1, hvis de hører med.",
       "history": "Tidligere træninger",

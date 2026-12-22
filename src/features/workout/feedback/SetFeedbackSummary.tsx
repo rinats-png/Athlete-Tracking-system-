@@ -148,6 +148,7 @@ export function SetFeedbackSummary({ summary, name, count, criterionNote = false
             })}
           </ul>
         )}
+        <p className="mt-2 text-[12px] text-ink-secondary" data-testid="feedback-summary-rulenote">{t('feedback.sum.ruleNote')}</p>
         {(summary.notCounted.rejectedBy.partialRep ?? 0) > 0 && (
           <p className="mt-3 text-[13px] text-ink-secondary" data-testid="feedback-summary-maybe">
             {t('feedback.sum.maybePartial', { count, maybe: summary.notCounted.rejectedBy.partialRep })}

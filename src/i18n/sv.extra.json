@@ -2528,7 +2528,7 @@
       "bandText": "{{runs}} konstgjorda lopp med {{fps}} bilder/s och {{noise}} px brus; {{found}} av {{expected}} isättningar hittade.",
       "bandConditions": "Efterliknat som i den här videon: {{missing}} % saknade bilder, {{uncertain}} % osäkert igenkända ben.",
       "bandFrontal": "{{runs}} syntetiska lopp framifrån/bakifrån med {{fps}} bilder/s och {{noise}} px brus; {{found}} analyserade.",
-      "noBand": "KYDON-regel, inte vetenskapligt prövad: Om bildpunkterna är för oroliga visar vi inget värde. Annars skulle felmarginalen bli för smal."
+      "noBand": "KYDON-regel, inte vetenskapligt granskad: Om bildpunkterna är för oroliga visar vi inget värde. Annars skulle felmarginalen bli för smal."
     },
     "demo": {
       "button": "Exempel med en syntetisk löpare",
@@ -2650,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Bäckensnedställning, utslag",
-      "sub": "Höftlinjens bildvinkel, medelrörelse över {{n}} dubbelsteg. KYDON-regel, inte vetenskapligt prövad: En sned kamera gör vinkeln för stor. Därför räknar vi med upp till 39 % fel."
+      "sub": "Höftlinjens bildvinkel, medelrörelse över {{n}} dubbelsteg. KYDON-regel, inte vetenskapligt granskad: En sned kamera gör vinkeln för stor. Därför räknar vi med upp till 39 % fel."
     },
     "sections": {
       "title": "Början och slutet av videon",
@@ -5487,6 +5487,7 @@
       },
       "hints": "Tips",
       "noHints": "Inga tips i det här setet.",
+      "ruleNote": "KYDON-regel, inte vetenskapligt granskad: Om inspelningen är för osäker visar KYDON inget värde. Tips om rörelsen kommer oftast först efter två avvikande repetitioner.",
       "notCounted": "Inte räknade: {{count}}",
       "maybePartial": "{{count}} repetitioner registrerade. {{maybe}} till möjligen utförda (litet rörelseomfång). Lägg till med +1 om de hör till.",
       "history": "Tidigare pass",
