@@ -6,6 +6,7 @@ import { TRAINING_RULES } from '../src/data/trainingRules'
 import { proposeAdjustment, reviewFeedback } from '../src/domain/adaptation'
 import { contextNotes } from '../src/domain/fuelPlan'
 import { isKnownAdult } from '../src/domain/minor'
+import { importPlan } from '../src/domain/planFile'
 import { findFinding } from '../src/domain/runFinding'
 import type { RunMetrics } from '../src/domain/runMetrics'
 import { eligibleRules, needsSupervisionNote } from '../src/domain/trainingRules'
@@ -99,6 +100,16 @@ test('S13: wiederholte Sprints nur von 14 bis 35, Aufsicht bei Maximalkraft bis 
   expect(needsSupervisionNote('max_strength_80', '2000-02-30', '2026-12-22')).toBe(true)
 })
 
+test('S13: eine eingelesene Plandatei umgeht die Altersgrenze nicht', () => {
+  const datei = JSON.stringify({ format: 'kydon-plan', version: 1, name: 'Fremd', weeks: 6, phase: 'GPP', sessions: [{ day: 1, intent: 'REPEATED_SPRINT', ruleId: 'rst_30m' }] })
+  const art = (ageYears: number | null) => {
+    let n = 0
+    const r = importPlan(datei, { newId: () => `i${n++}`, now: '2026-12-22T09:00:00.000Z', startDay: '2026-12-22', disciplineId: 'judo', family: 'combat_grappling', trainingAgeYears: 5, ageYears, mode: 'preview' })
+    return r.ok ? r.block.sessions[0].kind : r.error
+  }
+  expect([13, 14, 35, 36].map(art)).toEqual(['own', 'rule', 'rule', 'own'])
+})
+
 test('S14: ohne Einwilligung kein automatischer Vorschlag nach oben, die eigene Marke sperrt weiter', () => {
   const leicht = (day: string, pain = false) => ({ sessionId: day, day, durationMin: 45, rpe: 5, diarySessionId: null, avgHr: null, maxHr: null, feedback: 1, pain, planDay: null, sets: [], swaps: [] })
   const block = (...c: ReturnType<typeof leicht>[]) => ({ id: 'b', startDay: '2026-12-01', weeks: 6, sessions: [], completions: c }) as unknown as StoredTrainingBlock
@@ -132,6 +143,14 @@ test('S15 und S16: Rangfolge der Lauf-Befunde in allen 16 Kombinationen, keiner 
     expect(f.kind, JSON.stringify(an)).toBe(soll)
     expect(f.basis, JSON.stringify(an)).toBe('hint')
   }
+})
+
+test('A17-1: auch der Befund «Tempo bei gleichem Puls hat sich bewegt» gilt nicht als belegt', () => {
+  test.fail(true, 'Mangel A17-1: ab 10 Läufen «Belegt durch deine Daten», obwohl 10 s/km und 10 Läufe eigene Setzungen sind')
+  const m = { ...metriken({ overload: false, jump: false, easy: false, hard: false }), paceAtHr: { deltaSPerKm: -10, runsInBand: 10, bandLo: 140, bandHi: 150 } } as unknown as RunMetrics
+  const f = findFinding(m)
+  if (f.kind !== 'progress') return // dann wird der Fall unerwartet grün und fällt auf
+  expect(f.basis).toBe('hint')
 })
 
 test('S16: die Lücke unter 30 km steht in jeder Sprache unter jedem Befund, ungedeckte Aussagen sind weg', () => {
@@ -328,17 +347,37 @@ test('S9: im Gruppentest steht der Hinweis, und der Wert lässt sich trotzdem sp
   await expect.poll(anzahl).toBe(vorher + 1)
 })
 
+const ueberlauf = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth > innerWidth)
+
+test('S18: 320 px in allen acht Sprachen ohne waagrechtes Rollen', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.setViewportSize({ width: 320, height: 720 })
+  await person(page, 1)
+  const breit: string[] = []
+  for (const l of LANGS) {
+    await page.evaluate((s) => localStorage.setItem('kydon.locale', s), l)
+    for (const pfad of ['/ernaehrung', '/fuel', '/peakweek', '/tests/cooper_12min']) {
+      await auf(page, pfad)
+      await expect(page.getByRole('main')).toContainText(wort(l, { '/ernaehrung': 'nutrition.reference.minor', '/fuel': 'fueling.supplements.minor', '/peakweek': 'peak.age', '/tests/cooper_12min': 'prep.notToday' }[pfad]!))
+      if (await ueberlauf(page)) breit.push(`${l} ${pfad}`)
+    }
+  }
+  expect(breit).toEqual([])
+})
+
 for (const thema of ['light', 'dark'] as const) {
   test(`S18: 320 px, ${thema}, axe auf den Schutzseiten`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 })
     await person(page, 1)
     await page.evaluate((t) => localStorage.setItem('kydon.theme', t), thema)
+    const befunde: string[] = []
     for (const pfad of ['/ernaehrung', '/fuel', '/peakweek', '/tests/cooper_12min']) {
       await auf(page, pfad)
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), pfad).toBeLessThanOrEqual(0)
+      if (await ueberlauf(page)) befunde.push(`${pfad} breiter als der Bildschirm`)
       const { violations } = await new AxeBuilder({ page }).include('main').analyze()
-      expect(violations.map((v) => `${pfad} ${v.id}: ${v.nodes[0].target}`)).toEqual([])
+      befunde.push(...violations.map((v) => `${pfad} ${v.id}: ${v.nodes[0].target}`))
     }
+    expect(befunde).toEqual([])
   })
 }
 

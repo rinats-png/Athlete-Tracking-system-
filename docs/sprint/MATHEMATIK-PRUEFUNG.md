@@ -1,6 +1,6 @@
 # Mathematische Gesamtprüfung
 
-Stand 22.12.2026, Prüfstand `cloud/integration` `eebf016d`: alle Prüffälle wie erwartet (Teile A bis D auf `4f2df7c3` nachgerechnet und danach wiederholt, Teil E direkt). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
+Stand 22.12.2026, Prüfstand `cloud/integration` `2df30430`: alle 326 Prüffälle wie erwartet (Teile A bis D zuerst auf `4f2df7c3` nachgerechnet, Teil E auf `eebf016d`, danach wiederholt; C-35, C-48, C-52, C-76, B-78 und D-18 nach den neuen Schutz- und Schwellenregeln neu hergeleitet). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
 hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurde nichts geändert.
 
 ## Ergebnis
@@ -315,7 +315,7 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | C-32 | Intensität, Startzeiten, Summen, Schuhe, Bestzeiten | `domain/runMetrics.ts:492` | Minuten je Zone; Summen 12 Monate; Bestzeiten skaliert | Regel der App (formeln #21) | Handrechnung an festen Läufen · 365 Tage, leer | **abweichend** M-C09 |
 | C-33 | Befund-Schwellen und Kennzahlen | `domain/runFinding.ts:111` | Schwellen der App | Regel der App | Grenzwerte je Befund · null-Kennzahlen | **abweichend** M-C08 |
 | C-34 | Zieleingaben, Tempo aus Test, Abschnittszeit | `domain/targetPace.ts:147` | m:ss; Riegel aus Test; Tempo×Strecke | Regel der App | 33 Zeiten, 4×4 Abschnitte, 4 Ziele · Grenzen 1:59/2:00, veralteter Test | geprüft |
-| C-35 | HYROX-Aufschlüsselung, Kampfrunden-Abfall | `domain/raceSim.ts:85/146` | Anteil, Abweichung vom Median, Laufabfall (7+8 gegen 1+2), grösster Anteil/Limiter | Regel der App | 25 Zufallssimulationen, alle 3 Urteile · keine Historie, <3 Runden, Runde 1 = 0 | geprüft |
+| C-35 | HYROX-Aufschlüsselung, Kampfrunden-Abfall | `domain/raceSim.ts:85/146` | Anteil, Abweichung vom Median, Laufabfall (7+8 gegen 1+2); eigener Limiter erst ab sechs Simulationen mit Bestätigung | Regel der App | 25 Zufallssimulationen, alle 3 Urteile · keine Historie, <3 Runden, Runde 1 = 0 | geprüft |
 | C-36 | Wetterfenster, Windumrechnung, Antwort | `domain/raceWeather.ts:89` | m/s×3,6; 0–15 Tage | Definition | 24 Tage, 5 Werte · null, ungültige Koordinate | geprüft |
 | C-37 | Schnell-Timer | `domain/quickTimer.ts:29` | verstrichen = aktive Zeit; Grenzen 5–3600 s | Regel der App | 100 Zufallsabläufe mit 4 Pausen · 0, Infinity, Uhr rückwärts | geprüft |
 | C-38 | Reaktionszeit-Auswertung, Bildrate | `domain/reactionTime.ts:89` | Ausschluss <100/>2000; Ausreisser 3·1,4826·MAD (min. 50); Median, SD(n−1) | keine Quelle im Code | 150 Zufallsserien · leer, alles ausgeschlossen | geprüft |
@@ -328,11 +328,11 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | C-45 | Turniertag | `domain/fuelPlan.ts:205` | 30–60 g/h je Pause ab 10 min | Regel der App nach Thomas/Erdman/Burke 2016, doi:10.1249/MSS.0000000000000852 | 8×19 Raster · 0 Kämpfe, NaN | geprüft |
 | C-46 | Protokoll 28 Tage, Gewichtsrate | `domain/fueling.ts:157/177` | Mittel 7 T gegen Mittel 7 T davor | Regel der App | 100 Gewichtsreihen · <2 Werte, Grenzen des Bands | geprüft |
 | C-47 | Energie und Makros | `domain/nutrition.ts:59` | 4/4/9 kcal/g; g/100×Wert | Atwater (im Code ohne Zitat) | 100 Portionen · leer | geprüft |
-| C-48 | Grund-/Gesamtumsatz | `domain/nutrition.ts:90` | Mifflin-St Jeor; ×PAL | Mifflin 1990 (Name im Code) | 11×6×5 Raster × 5 PAL · Geschlecht other, fehlende Werte | geprüft |
+| C-48 | Grund-/Gesamtumsatz | `domain/nutrition.ts:90` | Mifflin-St Jeor; ×PAL; unter 18 oder ohne belegtes Alter keine Zahl | Mifflin 1990 (Name im Code) | 11×6×5 Raster × 5 PAL · 18. Geburtstag und Tag davor, Geschlecht other, fehlende Werte | geprüft |
 | C-49 | Beobachteter Verbrauch | `domain/nutrition.ts:110` | Zufuhr − Δkg·7700/21 | Regel der App | 40 Zufallsmonate · <14 Tage, leer | geprüft |
 | C-50 | e1RM und Volumen | `domain/training.ts:57` | Epley kg·(1+(Wdh+RIR)/30), verlässlich ≤10; Summe kg·Wdh ohne Aufwärmsätze | Epley 1985 (formeln #0, nur sekundär) | 17×12×6 Raster · kein Gewicht, Aufwärm-/Zeitsatz, NaN/negativ abgewiesen | geprüft |
 | C-51 | Bestwerte, Verlauf, Sätze je Muskel | `domain/training.ts:129` | Maximum je Tag; 7-Tage-Zählung | Regel der App | 12 Zufallseinheiten · Tag 7 und Zukunft ausgeschlossen | geprüft |
-| C-52 | Blockvergleich | `domain/training.ts:190` | Mittel 28 gegen 28 Tage; <1 % unverändert | Regel der App (formeln #35) | 100 Zufallsblöcke · 1 Wert, leer | geprüft |
+| C-52 | Blockvergleich | `domain/training.ts:190` | Mittel 28 gegen 28 Tage; «unverändert» innerhalb der Nachweisgrenze aus der eigenen Streuung, mindestens 1/30 | Regel der App (formeln #35) | 600 Zufallsblöcke · 1 Wert, leer | geprüft |
 | C-53 | Sitzungszusammenfassung | `domain/workoutSummary.ts:79` | Volumen, Bestwert, Veränderung % | Regel der App | 60 Zufallssitzungen · ohne Gewicht, leer | geprüft |
 | C-54 | Trainingslog aus Sätzen | `domain/setLog.ts:90` | Übernahme Gewicht/Wdh/RIR | Regel der App | RIR 0–5 und 7 · RIR>5, leer | **abweichend** M-C12 |
 | C-55 | WOD-Ergebnis | `domain/workoutResult.ts:63` | Runden×Wdh+Rest; Grenzen; fertige Runden | Regel der App | 100 Zufallswerte · null, Überlauf, negativ | geprüft |
