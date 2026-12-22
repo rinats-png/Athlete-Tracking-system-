@@ -2888,7 +2888,7 @@
       "hard_too_hard": {
         "lead": "Las sesiones duras están",
         "accent": "en el umbral",
-        "text": "{{above}} de {{total}} sesiones duras alcanzaron la frecuencia cardiaca de umbral de {{thr}} pulsaciones. Regla de KYDON, sin revisión científica: Aviso a partir de 3 sesiones duras en 12 semanas, si al menos la mitad llegó tan alto."
+        "text": "{{above}} de {{total}} sesiones duras alcanzaron de media la frecuencia cardiaca de umbral de {{thr}} pulsaciones. Regla de KYDON, sin revisión científica: Aviso a partir de 3 sesiones duras en 12 semanas, si al menos la mitad llegó tan alto."
       },
       "overload": {
         "lead": "Estás",

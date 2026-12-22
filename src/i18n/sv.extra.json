@@ -2888,7 +2888,7 @@
       "hard_too_hard": {
         "lead": "Hårda pass ligger",
         "accent": "vid tröskeln",
-        "text": "{{above}} av {{total}} hårda pass nådde tröskelpulsen på {{thr}} slag. KYDON-regel, inte vetenskapligt granskad: Visas från 3 hårda pass på 12 veckor när minst hälften låg så högt."
+        "text": "{{above}} av {{total}} hårda pass nådde i snitt tröskelpulsen på {{thr}} slag. KYDON-regel, inte vetenskapligt granskad: Visas från 3 hårda pass på 12 veckor när minst hälften låg så högt."
       },
       "overload": {
         "lead": "Du är",

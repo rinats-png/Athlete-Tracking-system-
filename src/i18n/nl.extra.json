@@ -2888,7 +2888,7 @@
       "hard_too_hard": {
         "lead": "Zware sessies liggen",
         "accent": "op de drempel",
-        "text": "{{above}} van {{total}} zware sessies bereikten de drempelhartslag van {{thr}} slagen. KYDON-regel, niet wetenschappelijk getoetst: Melding vanaf 3 zware trainingen in 12 weken als minstens de helft zo hoog lag."
+        "text": "{{above}} van {{total}} zware sessies bereikten gemiddeld de drempelhartslag van {{thr}} slagen. KYDON-regel, niet wetenschappelijk getoetst: Melding vanaf 3 zware trainingen in 12 weken als minstens de helft zo hoog lag."
       },
       "overload": {
         "lead": "Je bent",

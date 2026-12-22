@@ -2888,7 +2888,7 @@
       "hard_too_hard": {
         "lead": "Hårde pas ligger",
         "accent": "ved tærsklen",
-        "text": "{{above}} af {{total}} hårde pas nåede tærskelpulsen på {{thr}} slag. KYDON-regel, ikke videnskabeligt efterprøvet: Vises fra 3 hårde træninger på 12 uger, når mindst halvdelen lå så højt."
+        "text": "{{above}} af {{total}} hårde pas nåede i gennemsnit tærskelpulsen på {{thr}} slag. KYDON-regel, ikke videnskabeligt efterprøvet: Vises fra 3 hårde træninger på 12 uger, når mindst halvdelen lå så højt."
       },
       "overload": {
         "lead": "Du er",

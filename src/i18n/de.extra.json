@@ -2888,7 +2888,7 @@
       "hard_too_hard": {
         "lead": "Harte Einheiten liegen",
         "accent": "an der Schwelle",
-        "text": "{{above}} von {{total}} harten Einheiten erreichten den Schwellenpuls von {{thr}} Schlägen. KYDON-Regel, nicht wissenschaftlich geprüft: Hinweis ab 3 harten Einheiten in 12 Wochen, wenn mindestens die Hälfte so hoch lag."
+        "text": "{{above}} von {{total}} harten Einheiten erreichten im Schnitt den Schwellenpuls von {{thr}} Schlägen. KYDON-Regel, nicht wissenschaftlich geprüft: Hinweis ab 3 harten Einheiten in 12 Wochen, wenn mindestens die Hälfte so hoch lag."
       },
       "overload": {
         "lead": "Du bist",

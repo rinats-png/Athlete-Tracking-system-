@@ -2888,7 +2888,7 @@
       "hard_too_hard": {
         "lead": "Hard sessions sit",
         "accent": "at threshold",
-        "text": "{{above}} of {{total}} hard sessions reached the threshold heart rate of {{thr}} beats. KYDON rule, not scientifically reviewed: Shown from 3 hard sessions in 12 weeks when at least half were that high."
+        "text": "{{above}} of {{total}} hard sessions averaged at or above the threshold heart rate of {{thr}} beats. KYDON rule, not scientifically reviewed: Shown from 3 hard sessions in 12 weeks when at least half were that high."
       },
       "overload": {
         "lead": "You are",

@@ -2888,7 +2888,7 @@
       "hard_too_hard": {
         "lead": "Les séances dures sont",
         "accent": "au seuil",
-        "text": "{{above}} séances dures sur {{total}} ont atteint la fréquence cardiaque au seuil de {{thr}} battements. Règle KYDON, non vérifiée scientifiquement : Signalé à partir de 3 séances dures en 12 semaines si au moins la moitié est montée aussi haut."
+        "text": "{{above}} séances dures sur {{total}} ont atteint en moyenne la fréquence cardiaque au seuil de {{thr}} battements. Règle KYDON, non vérifiée scientifiquement : Signalé à partir de 3 séances dures en 12 semaines si au moins la moitié est montée aussi haut."
       },
       "overload": {
         "lead": "Tu es",
