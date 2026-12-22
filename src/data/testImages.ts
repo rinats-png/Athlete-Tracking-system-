@@ -265,11 +265,30 @@ export function testExerciseKey(slug: string): string | null {
 }
 
 /**
- * Bild eines Tests für Übersichten: der Freisteller der Testübung, sonst das
- * neutrale Ersatzbild. Die Anleitung und der Testlauf zeigen weiter
- * `testImageUrl` (Sequenz der Testbibliothek).
+ * Tests, die das Motiv eines anderen Tests mitbenutzen (gleiche Dokumentnummer,
+ * der erste Eintrag ist der Eigentümer). In Übersichten zeigen sie es nicht:
+ * lieber neutral als ein Bild, das einen anderen Test zeigt.
+ */
+const BORROWED: ReadonlySet<string> = (() => {
+  const seen = new Set<number>()
+  const out = new Set<string>()
+  for (const [slug, n] of Object.entries(TEST_IMAGE_NUMBER)) {
+    if (seen.has(n)) out.add(slug)
+    seen.add(n)
+  }
+  return out
+})()
+
+/**
+ * Bild eines Tests für Übersichten (Marke 17B: Listen zeigen das Testbild):
+ * das eigene Motiv der Testbibliothek, sonst der Freisteller der Testübung,
+ * sonst das neutrale Ersatzbild. `pictureProps` wählt für kleine Plätze die
+ * kleine Fassung (`public/testbilder/klein`, 200 × 160).
  */
 export function testThumbImage(slug: string | null | undefined): string {
-  const key = slug ? TEST_EXERCISE[slug] : null
+  if (!slug) return NEUTRAL_IMAGE
+  const own = BORROWED.has(slug) ? null : testImageUrl(slug)
+  if (own) return own
+  const key = TEST_EXERCISE[slug]
   return (key && exerciseCutoutUrl(key)) || NEUTRAL_IMAGE
 }

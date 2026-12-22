@@ -326,6 +326,8 @@ export function pictureProps(src: string, px: number): { src: string; srcSet?: s
   // Neutrales Ersatzbild auf kleinem Platz: die transparente Wellen-Fassung
   // auf der ruhigen Kachelfläche statt eines dunklen Blocks im Hellmodus.
   if (src === NEUTRAL_IMAGE && px <= NEUTRAL_SMALL_PX) return { src: NEUTRAL_IMAGE_SMALL, 'data-neutral': '' }
+  // Testbild auf kleinem Platz: die kleine Fassung (200 × 160) statt des 1024er-Bildes.
+  if (px <= NEUTRAL_SMALL_PX && /^\/testbilder\/[TS]\w+\.webp$/.test(src)) return { src: src.replace('/testbilder/', '/testbilder/klein/') }
   const m = CUTOUT.exec(src)
   if (!m) return { src }
   const v = `?v=${CUTOUT_VERSION}`
