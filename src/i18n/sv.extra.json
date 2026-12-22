@@ -528,7 +528,9 @@
     "soloTitle": "Grupptestet hör till tränarläget",
     "soloBody": "I tränarläget hanterar du flera atleter och kan testa dem vid en station i tur och ordning.",
     "toKiosk": "Registrera i kioskläge",
-    "otherMethod": "Annan eller saknad mätmetod, inte medräknad"
+    "otherMethod": "Annan eller saknad mätmetod, inte medräknad",
+    "openFields_one": "Obligatoriska fält kvar: {{count}}",
+    "openFields_other": "Obligatoriska fält kvar: {{count}}"
   },
   "coachDash": {
     "title": "Tränarområde",

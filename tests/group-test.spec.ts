@@ -181,3 +181,20 @@ test('Drop Jump: ohne Flugzeit oder Sprunghöhe wird nichts gespeichert', async 
   const result = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results[0])
   expect(result.score).toBeGreaterThan(0)
 })
+
+test('angefangene Zeile: eine Zeile mit der Zahl offener Felder statt einer Meldung je Feld', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    data.role = 'coach'
+    data.athletes[0].name = 'Probe Eins'
+    data.athletes[0].consent = { dataStorage: true, sharing: false, status: 'granted', grantedAt: '2026-10-01T00:00:00.000Z', guardian: null }
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.goto('/trainer/gruppentest?test=hyrox_simulation', { waitUntil: 'domcontentloaded' })
+  await page.locator('main ul li input').first().pressSequentially('4', { delay: 50 })
+  await expect(page.getByTestId(/^group-open-/).first()).toHaveText('Offene Pflichtfelder: 15')
+  await expect(page.locator('main ul li').first().getByRole('alert')).toHaveCount(0)
+  await expect(page.locator('main ul li').first().getByText('Pflichtfeld', { exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Werte? speichern/ })).toBeDisabled()
+})
