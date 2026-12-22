@@ -9,16 +9,16 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-13 Funde an `cloud/p0-gesamt` @ `454a270`, je mit rotem Prüffall in `tests/fremdpruefung-p0.spec.ts`. **Keine Abnahme.**
+Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. 13 Funde sind offen, je mit rotem Prüffall in `tests/fremdpruefung-p0.spec.ts` oder `tests/fremdpruefung-zuordnung.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
-| Schwer: Wird der Athlet während der Eingabe gelöscht (anderes Gerät oder zweiter Reiter), landet der Wert beim ersten der Liste (FP6, FP9, FP13) | Entwicklung |
-| Schwer: Eine laufende Einheit wird bei dem Athleten gespeichert, der am Ende aktiv ist, nicht bei dem, für den sie begann (FP12) | Entwicklung |
-| Wechselt der Trainer bei offener Eingabe den Athleten, wandert die Eingabe mit (FP14, FP15). Leeren, nachfragen oder so lassen? | Betreiber |
 | Schwer: Nach einem Kontowechsel geht der Plan des ersten Kontos in das Kalender-Abo des zweiten (FP1) | Entwicklung |
 | Schwer: Ein wartender KI-Widerruf trifft das nächste Konto statt des eigenen (FP2) | Entwicklung |
-| Mittel und leicht: Push-Termine, KI-Text, Planannahme, Löschung nach «Eigenen Bestand beginnen», Importmeldung (FP3, FP4, FP5, FP10, FP11) | Entwicklung |
+| Mittel: Nach «Weiter» im Hinweis steht der Wert der gelöschten Person noch im Feld und geht beim Speichern an die nächste (Z2) | Entwicklung |
+| Mittel: Nach dem Neuladen fehlt der Hinweis auf die gelöschte Person, und ihr getippter Wert im Gruppentest ist still weg (Z1, Z8) | Entwicklung |
+| Mittel und leicht: Push-Termine, KI-Text, Planannahme, Löschung nach «Eigenen Bestand beginnen», Importmeldung, Name an der Sicherung (FP3, FP4, FP5, FP10, FP11, Z7) | Entwicklung |
+| Wechselt der Trainer bei offener Eingabe den Athleten, wandert die Eingabe mit (FP14, FP15). Leeren, nachfragen oder so lassen? | Betreiber |
 
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 

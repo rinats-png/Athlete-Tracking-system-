@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Nachprüfung an `f429ba7b`:** FP6, FP9, FP12 und FP13 sind dort nicht mehr nachstellbar. Vier neue Funde (Z1, Z2, Z7, Z8). Offen sind damit 13, davon zwei schwere (FP1, FP2). Weiter nicht abgenommen. Einzelheiten am Ende. Alles davor beschreibt den Stand `454a270`.
+
 Stand 22.12.2026. Geprüft: `cloud/p0-gesamt` @ `454a270`, begonnen an `cb6e54d`. Verglichen mit `74b35733` und `cloud/integration` @ `417ae47`.
 Geprüft hat eine Sitzung, die am Abgleich nicht mitgebaut hat. An `src/` wurde nichts geändert.
 
@@ -115,3 +117,35 @@ Die drei roten mitgelieferten Fälle liefen in eine Wartezeit von 20 Sekunden, w
 - Voller Speicher und Absturz: nur über die mitgelieferten Fälle, keine eigenen Gegenfälle.
 - Widerruf mit zwei Geräten: nur über die mitgelieferten Fälle.
 - Das Löschen einzelner Gesundheitseinträge war als offen bekannt und wurde nicht geprüft.
+
+## Nachprüfung der Behebung an `f429ba7b`
+
+Geprüft wurde die Behebung der falschen Athletenzuordnung (`8cefc837`). Prüffälle: `tests/fremdpruefung-zuordnung.spec.ts`, je dreimal in der jetzigen Fassung, jedes Mal gleich.
+
+**Behoben:** FP6, FP9, FP12, FP13, je einmal grün. Die mitgelieferten 22 Fälle in `sync-zuordnung.spec.ts` sind grün.
+
+**Noch rot:** FP1 bis FP5, FP10, FP11, FP14, FP15. Für sie war hier noch keine Behebung angekündigt.
+
+### Neue Funde
+
+| Fall | Schwere | Schritte | Fundstelle |
+|---|---|---|---|
+| Z2 | mittel | Testwert für Bea eintippen, sie wird anderswo gelöscht. Im Hinweis «Weiter» antippen, dann «Ergebnis speichern». Das Feld ist noch mit Beas Wert gefüllt, er steht danach bei Ada. | `settle` in `src/lib/store/AppDataProvider.tsx`; `src/features/shared/GonePersonNotice.tsx` |
+| Z8 | mittel | Im Gruppentest einen Wert für Bea eintippen, sie wird anderswo gelöscht, Seite neu laden. Beas Zeile ist weg, ohne Hinweis und ohne Sicherung. | `src/features/coach/GroupTestScreen.tsx` (`strays`); die Liste der Verschwundenen steht nur im Arbeitsspeicher |
+| Z1 | mittel | Bea ist gewählt und wird anderswo gelöscht, Seite neu laden. Derselbe Bildschirm ist offen, jetzt für Ada, ohne Hinweis. Wer den Wert neu eintippt, gibt ihn Ada. | wie Z8 |
+| Z7 | leicht | Die Sicherung ist im Profil zu finden und lässt sich speichern. Sie nennt aber nicht, für wen sie ist. | `src/features/profile/UnsentCopies.tsx` |
+
+### Was den Angriffen standhielt
+
+- Z3: zwei Löschungen nacheinander, der Wert landet nicht bei der dritten Person und liegt als Sicherung da.
+- Z4: die letzte Person gelöscht, der Wert liegt als Sicherung da, die App bleibt nach dem Neuladen bedienbar.
+- Z5: gelöscht und unter derselben Kennung wiederhergestellt, der Wert kommt zu Bea. Das Wiederherstellen wurde am nachgestellten Server erzeugt, nicht über die App.
+- Z6: ein zweites Fenster wechselt Person und Rolle, Ada bekommt den Wert nicht. Der Wechsel wurde direkt in den Speicher geschrieben, nicht über die Bedienung.
+- Z9: Bea wird anderswo umbenannt, der Wert bleibt ihrer.
+
+### Nicht geprüft
+
+- Kontowechsel zwischen dem Verschwinden und dem Speichern: nur gelesen. Die Sicherungen werden nach Konto gefiltert.
+- Mehrfaches Speichern: von der Bearbeitung als bekannt gemeldet, nicht erneut geprüft.
+- Ob sich eine Sicherung für eine gelöschte Person wieder einlesen lässt.
+- Gesundheitsangaben auf diesem Stand: auf Wunsch der Bearbeitung ausgelassen.
