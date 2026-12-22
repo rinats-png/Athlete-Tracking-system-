@@ -4634,7 +4634,8 @@
         "drop_sets": "Et sæt, så lettere videre uden pause. Vægten er et forslag, tilpas den.",
         "pyramid": "12, 10, 8 gentagelser. Du indstiller vægten for hvert sæt.",
         "reverse_pyramid": "8, 10, 12 gentagelser. Du indstiller vægten for hvert sæt."
-      }
+      },
+      "own": "Pauser og opdeling er vores udgangspunkt, alt kan ændres."
     }
   },
   "fit": {
@@ -5123,7 +5124,7 @@
       },
       "about": {
         "steady_60_60": "Alle runder i samme tempo. Studiet var på cykel.",
-        "max_60_60": "Så meget som muligt i hver runde. Praksisformat uden studie, ikke det samme som 60/60 jævnt.",
+        "max_60_60": "Så meget som muligt i hver runde. Ikke det samme som 60/60 jævnt.",
         "four_by_four": "Fire lange intervaller med tre rolige minutter imellem.",
         "sit_30_240": "Fire sprinter med lange pauser. Meget hårdt, varm godt op først.",
         "blocks_30_15": "Kort arbejde, kortere pause. Du vælger selv runder og blokke.",
@@ -5133,7 +5134,8 @@
         "box_bursts": "Fem sekunders hurtige slag på sækken, femten sekunder roligt.",
         "kick_bursts": "Seks sekunders spark, ti sekunders pause. Studiet begyndte med tre blokke.",
         "rules": "Kamptid efter reglerne ({{name}}).",
-        "own": "Neutral indstilling. Sæt runder, kamptid og pause efter dit regelsæt."
+        "own": "Neutral indstilling. Sæt runder, kamptid og pause efter dit regelsæt.",
+        "practice": "Almindeligt praksisformat, ikke fra et studie."
       },
       "source": "Kilde: {{name}} · endnu ikke fagligt godkendt",
       "cap": "Højst (sek.)",

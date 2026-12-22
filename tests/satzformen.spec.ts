@@ -108,6 +108,7 @@ test.describe('Im freien Training', () => {
     await page.getByTestId('setfmt-open-0').click()
     await page.getByTestId('setfmt-0-gvt_10x10').click()
     await expect(page.locator('[data-testid^="setlog-tick-0-"]')).toHaveCount(10)
+    await expect(page.getByTestId('setfmt-about-0')).toContainText('unser Startwert')
     await expect(page.getByTestId('setfmt-source-0')).toContainText('ungeprüft')
     await page.getByTestId('setlog-0-0-weightKg').fill('24')
     await page.getByTestId('setlog-tick-0-0').click()

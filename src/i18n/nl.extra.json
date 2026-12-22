@@ -4634,7 +4634,8 @@
         "drop_sets": "Eén set, dan lichter verder zonder rust. Het gewicht is een voorstel, pas het aan.",
         "pyramid": "12, 10, 8 herhalingen. Jij stelt het gewicht per set in.",
         "reverse_pyramid": "8, 10, 12 herhalingen. Jij stelt het gewicht per set in."
-      }
+      },
+      "own": "Rust en verdeling zijn ons startpunt, alles is aan te passen."
     }
   },
   "fit": {
@@ -5123,7 +5124,7 @@
       },
       "about": {
         "steady_60_60": "Elke ronde even snel. Het onderzoek was op de fiets.",
-        "max_60_60": "Elke ronde zo veel mogelijk. Praktijkformat zonder onderzoek, niet hetzelfde als 60/60 gelijkmatig.",
+        "max_60_60": "Elke ronde zo veel mogelijk. Niet hetzelfde als 60/60 gelijkmatig.",
         "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen.",
         "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen.",
         "blocks_30_15": "Korte inspanning, kortere rust. Rondes en blokken stel je zelf in.",
@@ -5133,7 +5134,8 @@
         "box_bursts": "Vijf seconden snelle stoten op de zak, vijftien seconden rustig.",
         "kick_bursts": "Zes seconden trappen, tien seconden rust. Het onderzoek begon met drie blokken.",
         "rules": "Partijduur volgens het reglement ({{name}}).",
-        "own": "Neutrale voorinstelling. Stel rondes, wedstrijdtijd en rust in volgens jouw reglement."
+        "own": "Neutrale voorinstelling. Stel rondes, wedstrijdtijd en rust in volgens jouw reglement.",
+        "practice": "Gangbaar praktijkformat, niet uit een onderzoek."
       },
       "source": "Bron: {{name}} · nog niet vakkundig vrijgegeven",
       "cap": "Hoogstens (sec)",

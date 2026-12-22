@@ -4634,7 +4634,8 @@
         "drop_sets": "One set, then lighter without rest. The load is a suggestion, adjust it.",
         "pyramid": "12, 10, 8 reps. You set the load for each set.",
         "reverse_pyramid": "8, 10, 12 reps. You set the load for each set."
-      }
+      },
+      "own": "Rest and set layout are our starting point, everything can be changed."
     }
   },
   "fit": {
@@ -5123,7 +5124,7 @@
       },
       "about": {
         "steady_60_60": "Every round at the same pace. The study was done on a bike.",
-        "max_60_60": "As much as you can every round. A practice format without a study, not the same as 60/60 steady.",
+        "max_60_60": "As much as you can every round. Not the same as 60/60 steady.",
         "four_by_four": "Four long intervals with three easy minutes between.",
         "sit_30_240": "Four sprints with long rests. Very hard, warm up well first.",
         "blocks_30_15": "Short effort, shorter rest. You set rounds and blocks yourself.",
@@ -5133,7 +5134,8 @@
         "box_bursts": "Five seconds of fast punches on the bag, fifteen seconds easy.",
         "kick_bursts": "Six seconds of kicks, ten seconds rest. The study started with three blocks.",
         "rules": "Bout time from the rules ({{name}}).",
-        "own": "Neutral default. Set rounds, bout time and rest to match your rule book."
+        "own": "Neutral default. Set rounds, bout time and rest to match your rule book.",
+        "practice": "Common practice format, not taken from a study."
       },
       "source": "Source: {{name}} · not yet reviewed by an expert",
       "cap": "At most (sec)",

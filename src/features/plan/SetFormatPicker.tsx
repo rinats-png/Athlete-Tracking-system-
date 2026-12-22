@@ -28,7 +28,7 @@ export function SetFormatPicker({ index, rows, onPick }: { index: number; rows: 
       )}
       {picked && (
         <p className="mt-1 text-[12px] text-ink-secondary" data-testid={`setfmt-about-${index}`}>
-          {t(`setlog.format.about.${picked.id}`)}
+          {t(`setlog.format.about.${picked.id}`)} {t('setlog.format.own')}
           {preview && (
             <a href={picked.source.url} target="_blank" rel="noreferrer" className="ml-1 inline-flex min-h-11 items-center gap-1 text-accent-text underline underline-offset-2" data-testid={`setfmt-source-${index}`}>
               {t('setlog.format.source', { name: picked.source.label })}<ExternalLink size={12} aria-hidden />

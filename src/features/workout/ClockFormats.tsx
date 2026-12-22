@@ -39,6 +39,7 @@ export function ClockFormats({ preset, onPick }: { preset: string; onPick: (id: 
       {picked && (
         <p className="text-[13px] text-ink-secondary" data-testid="clock-format-about">
           {picked.basis === 'rules' ? t('workout.clock.about.rules', { name: picked.source?.label ?? '' }) : picked.basis === 'own' ? t('workout.clock.about.own') : t(`workout.clock.about.${picked.id}`)}
+          {picked.basis === 'practice' && ` ${t('workout.clock.about.practice')}`}
           {preview && picked.basis === 'study' && picked.source && <> <a href={picked.source.url} target="_blank" rel="noreferrer" className="text-accent-text underline underline-offset-2" data-testid="clock-format-source">{t('workout.clock.source', { name: picked.source.label })}</a></>}
         </p>
       )}
