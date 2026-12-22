@@ -731,7 +731,7 @@
    "begruendung": "Die Stufen des Handbuchs stimmen mit den Stufen der Herkunftsseite überein; dort gelten sie für den einbeinigen Wandsitz und beruhen ausdrücklich auf persönlicher Erfahrung statt auf Messdaten. Das Handbuch setzt sie über einen beidbeinigen Test, sie wären für die App also auch bei freier Lizenz falsch. Verglichen wurde mit der heutigen Fassung der Herkunftsseite.",
    "fehler_im_paket": [
     {
-     "stelle": "Testpruefung-123.csv, wall_sit_hold, url",
+     "stelle": "Prüftabelle, wall_sit_hold, url",
      "paket_sagt": "https://www.specialolympics.ca/sites/default/files/SOBC_FunctionalTestingManual_2022.pdf#page=14",
      "original_sagt": "Adresse liefert 404; abrufbar ist https://specialolympics.ca/media/qkmnidc0/sobc-functionaltestingmanual-apr2022.pdf",
      "fundstelle": "eigener Abruf"
@@ -4758,7 +4758,7 @@
    "begruendung": "Zeitraster 3 x 30 s mit 20 s Pause (130 s) und Index 1 entsprechen der App, geworfen wird aber eine Puppe, und die Gruppen haben nur 13 und 16 Personen. Die Puppenvariante trägt weiterhin unsere Quelle Marković 2022. Durchgang 2 ist vorermüdet und zählt nicht für den App-Test.",
    "fehler_im_paket": [
     {
-     "stelle": "Detailzahlen.csv, SWFT-Zeilen, Geschlecht",
+     "stelle": "Zahlenauszug, SWFT-Zeilen, Geschlecht",
      "paket_sagt": "k. A. im Methodenabschnitt",
      "original_sagt": "nur männliche Teilnehmer",
      "fundstelle": "Abschnitt 4.3",
