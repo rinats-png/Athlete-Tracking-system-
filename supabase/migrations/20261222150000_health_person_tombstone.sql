@@ -3,20 +3,26 @@
 --
 -- WARUM: `athlete_document_tombstone` (20261011100000) leert beim Löschen eines
 -- Athleten das Dokument und die Zeitreihen. Seine verschlüsselten Zeilen in
--- `health_entries` blieben stehen, mit vollem Inhalt.
+-- `health_entries` blieben stehen, ohne Frist.
 --
--- WAS: sobald ein Dokument zum Grabstein wird, entfernt der Server die lebenden
--- Zeilen dieses Athleten. Löschvermerke bleiben, wie sie sind: sie tragen keine
--- Angaben, und einer von ihnen hält fest, welche Einwilligungen widerrufen waren.
--- Entfernt, nicht vermerkt: ein Gerät, das die Person aus einer Sicherung
--- zurückholt, schreibt ihre Angaben wieder hin, statt sie für gelöscht zu halten.
+-- WAS: sobald ein Dokument zum Grabstein wird, vermerkt der Server die lebenden
+-- Zeilen dieses Athleten als gelöscht, alle mit dem Zeitpunkt des Grabsteins.
+-- Damit läuft ihre Frist: `purge_expired()` entfernt sie nach 90 Tagen, auch wenn
+-- sich kein Gerät mehr meldet.
 --
--- ZWEITE SICHERUNG: die App räumt diese Zeilen selbst (src/lib/supabase/
--- healthPerson.ts), auch die von früher Gelöschten, und setzt diese Migration
--- nicht voraus. Sie zählt, wenn das Gerät direkt nach dem Löschen ausfällt.
+-- VERMERKT, NICHT ENTFERNT: eine dieser Zeilen hält fest, welche Einwilligungen
+-- widerrufen waren. Welche, kann der Server nicht wissen; ihr Inhalt ist
+-- verschlüsselt. Entfernte er alle, brächte eine alte Sicherung Widerrufenes
+-- zurück. Das Chiffrat der übrigen räumt das nächste Gerät mit Phrase
+-- (`src/lib/supabase/healthPerson.ts`); kommt die Person vorher zurück, leben die
+-- Zeilen wieder auf.
+--
+-- ZWEITE SICHERUNG: die App vermerkt und räumt diese Zeilen selbst und setzt
+-- diese Migration nicht voraus. Sie zählt, wenn das Gerät direkt nach dem Löschen
+-- ausfällt.
 --
 -- ZUGRIFF: unverändert, keine Richtlinie wird angefasst. Die Funktion läuft mit
--- den Rechten dessen, der löscht (security invoker): `health_delete_own` lässt
+-- den Rechten dessen, der löscht (security invoker): `health_update_own` lässt
 -- nur die eigenen Zeilen zu. Löscht jemand anders im Team, bleiben die Zeilen
 -- des Inhabers, bis dessen App sie räumt.
 --
@@ -30,7 +36,8 @@ security invoker
 set search_path = public, pg_temp
 as $$
 begin
-  delete from public.health_entries
+  update public.health_entries
+     set deleted_at = new.deleted_at
    where owner_id = new.owner_id
      and athlete_id = new.athlete_id
      and deleted_at is null;

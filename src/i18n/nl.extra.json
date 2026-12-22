@@ -1245,7 +1245,16 @@
       "withdraw": "Intrekken",
       "confirm": "Daarmee worden {{count}} gegevens van deze categorie definitief verwijderd. De export vooraf is je enige kopie.",
       "confirmYes": "Intrekken en verwijderen",
-      "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig."
+      "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig.",
+      "open": {
+        "state": "Onduidelijk of ze nog geldt",
+        "question": "De app weet niet of deze toestemming nog geldt: er was een intrekking op een ander apparaat, een nieuwe zin of een stand uit een bestand. Tot jij het zegt, wordt er niets van getoond, overgedragen of gedeeld.",
+        "count": "{{category}}, betrokken gegevens op dit apparaat: {{count}}. ‘Nee’ verwijdert ze definitief.",
+        "none": "Op dit apparaat staan daarover geen gegevens.",
+        "keep": "Ja, ze geldt",
+        "drop": "Nee, verwijderen",
+        "no": "Nee"
+      }
     },
     "categories": {
       "lab": "Laboratoriumwaarden",
@@ -1500,8 +1509,13 @@
         "not_signed_in": "Niet ingelogd.",
         "no_envelope": "Je sleutelpaar kon niet worden aangemaakt.",
         "no_coach_key": "De sleutel van deze trainer is niet bereikbaar.",
-        "failed": "Dat is niet gelukt."
-      }
+        "failed": "Dat is niet gelukt.",
+        "changed": "De toestemming voor deze categorie is gewijzigd, misschien op een ander apparaat. Er is niets gedeeld."
+      },
+      "ended": "{{category}} aan {{coach}}: de app heeft dit delen ingetrokken, omdat onduidelijk is of de toestemming erachter nog geldt. Je kunt opnieuw delen.",
+      "endedSeen": "Begrepen",
+      "elsewhere": "Ander gedeeld materiaal van dit account",
+      "unknownPerson": "Persoon niet op dit apparaat"
     },
     "shared": {
       "eyebrow": "Trainersgedeelte",

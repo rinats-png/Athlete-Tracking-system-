@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
+import { grantConsent } from '../src/domain/health'
 import { stubSession } from './helpers'
 import { Geraet, KernServer, type Kern } from './syncKern'
 import { TRAINER, USER, filledStore } from './syncServer'
@@ -40,7 +41,7 @@ const WEGE: Weg[] = [
   ['Zuweisung zurückziehen', 'account', (w) => w.withdrawAssignment('x')],
   ['Check-ins teilen', 'store', (w) => w.publishCheckins([{ day: HEUTE, energy: 3, soreness: 3, stress: 3 }])],
   ['Check-ins zurücknehmen', 'account', (w) => w.withdrawCheckins()],
-  ['Gesundheit freigeben', 'store', (w) => w.shareCategory('athlete-1', 'lab', filledStore().athletes[0].health, 'coach')],
+  ['Gesundheit freigeben', 'store', (w) => w.shareCategory('athlete-1', 'lab', grantConsent(filledStore().athletes[0].health, 'lab', `${HEUTE}T08:00:00.000Z`), 'coach')],
   ['Freigabe entziehen', 'account', (w) => w.revokeShare('athlete-1', 'lab', 'coach')],
   ['Freigabe nach einem Widerruf zurückziehen', 'account', async (w) => {
     w.noteRetraction('athlete-1', 'lab')
@@ -64,6 +65,9 @@ interface Anfrage { method: string; url: string; body: string }
 /** RPCs, die nur lesen. */
 const LESEND = /rpc\/(envelope_public_of|my_pool_owner)$/
 
+/** Was das angemeldete Konto gerade freigegeben hat. */
+const FREIGABE = [{ coach_id: 'coach', athlete_id: 'athlete-1', category: 'lab', envelope: 'x', updated_at: '2026-12-01T08:00:00.000Z' }]
+
 class Lauscher extends KernServer {
   geschrieben: Anfrage[] = []
   anfragen = 0
@@ -76,7 +80,7 @@ class Lauscher extends KernServer {
     if (url.includes('/auth/v1/')) return super.request(user, input, init)
     const pfad = new URL(url).pathname
     if (method !== 'GET' && !LESEND.test(pfad)) this.geschrieben.push({ method, url, body: String(init.body ?? '') })
-    const answer = pfad.endsWith('envelope_public_of') ? schluessel : pfad.includes('/rpc/') ? true : pfad.includes('/functions/') ? { ok: true, url: 'https://x' } : method !== 'GET' ? [{}] : pfad.endsWith('/accounts') ? {} : []
+    const answer = pfad.endsWith('envelope_public_of') ? schluessel : pfad.includes('/rpc/') ? true : pfad.includes('/functions/') ? { ok: true, url: 'https://x' } : method !== 'GET' ? [{}] : pfad.endsWith('/accounts') ? {} : pfad.endsWith('/health_shares') ? FREIGABE : []
     return new Response(JSON.stringify(answer), { status: 200, headers: { 'content-type': 'application/json' } })
   }
 }

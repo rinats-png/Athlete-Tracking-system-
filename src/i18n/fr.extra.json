@@ -1245,7 +1245,16 @@
       "withdraw": "Retirer",
       "confirm": "Cela supprime définitivement {{count}} entrées de cette catégorie. Un export préalable est ta seule copie.",
       "confirmYes": "Retirer et supprimer",
-      "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement."
+      "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement.",
+      "open": {
+        "state": "On ne sait pas s’il est encore valable",
+        "question": "L’application ne sait pas si ce consentement est encore valable : il y a eu un retrait sur un autre appareil, une nouvelle phrase ou des données venant d’un fichier. Tant que tu ne l’as pas dit, rien n’est affiché, transmis ni partagé.",
+        "count": "{{category}}, entrées concernées sur cet appareil : {{count}}. « Non » les supprime définitivement.",
+        "none": "Il n’y a pas d’entrées correspondantes sur cet appareil.",
+        "keep": "Oui, il est valable",
+        "drop": "Non, supprimer",
+        "no": "Non"
+      }
     },
     "categories": {
       "lab": "Valeurs de laboratoire",
@@ -1500,8 +1509,13 @@
         "not_signed_in": "Non connecté.",
         "no_envelope": "Ta paire de clés n’a pas pu être créée.",
         "no_coach_key": "La clé de cet entraîneur est inaccessible.",
-        "failed": "Cela n’a pas fonctionné."
-      }
+        "failed": "Cela n’a pas fonctionné.",
+        "changed": "Le consentement pour cette catégorie a changé, peut-être sur un autre appareil. Rien n’a été partagé."
+      },
+      "ended": "{{category}} à {{coach}} : l’application a retiré ce partage, car on ne sait pas si le consentement correspondant est encore valable. Tu peux partager à nouveau.",
+      "endedSeen": "Compris",
+      "elsewhere": "Autres partages de ce compte",
+      "unknownPerson": "Personne absente de cet appareil"
     },
     "shared": {
       "eyebrow": "Espace entraîneur",

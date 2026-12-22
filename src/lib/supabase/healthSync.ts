@@ -1,15 +1,19 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { outgoing } from './outgoing'
 import { clearPeople, gonePeople, scopeOf } from './healthPerson'
+import { keyChange, readMemory, remember, rememberKeyChange } from './healthMemory'
 import { readHealthRun, writeHealthRun, type KnownRow } from './healthRun'
+import { noteRetraction } from './shareRetraction'
 import { claimStore, foreignHere, readEpoch, renewEpoch } from './syncState'
 import { storedUser } from './session'
 import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
-import { deletedEntries, healthRecords, isWithdrawnRecord, mergeHealth, pinned, planHealthPush, restoredEntries, sameMeta, serverMetaOf, settleMeta, withdrawalsOnly, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
+import { doubtUnconfirmed, labelled, mergeConsents, rewritten } from '@/domain/health'
+import { asStored, deletedEntries, healthRecords, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import type { SupabaseClient } from '@supabase/supabase-js'
 
 /**
  * Die Gesundheitsschicht über das Netz — verschlüsselt.
@@ -97,6 +101,7 @@ export async function createHealthKey(phrase: string): Promise<KeyOutcome> {
   const { error } = await out.send((supabase) => supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', acc.id))
   if (error) return { ok: false, reason: 'failed' }
   await putHealthKey(acc.id, key)
+  await confirmHere(acc.id, key)
   return { ok: true, key }
 }
 
@@ -110,6 +115,35 @@ export async function unlockHealthKey(phrase: string): Promise<KeyOutcome> {
   if (!(await checkVerifier(key, acc.verifier))) return { ok: false, reason: 'wrong_phrase' }
   await putHealthKey(acc.id, key)
   return { ok: true, key }
+}
+
+/**
+ * Bevor der Serverstand geleert wird: was dort über Einwilligungen und Widerrufe
+ * steht, ins Gedächtnis dieses Geräts (`healthMemory.ts`). Sonst wüsste nach der
+ * neuen Phrase niemand mehr von einem Widerruf, den dieses Gerät nicht kannte.
+ * Ohne den bisherigen Schlüssel ist es nicht zu lesen. `false`: keine Antwort.
+ */
+async function keepConsents(supabase: SupabaseClient, uid: string): Promise<boolean> {
+  const { data: acc, error } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
+  if (error) return false
+  const key = await getHealthKey(uid)
+  const metaId = key && typeof acc?.health_verifier === 'string' && (await checkVerifier(key, acc.health_verifier)) ? await opaqueId(key, 'meta') : null
+  if (!key || !metaId) return true
+  for (let n = 0; ; ) {
+    const { data, error: failed } = await supabase.from('health_entries').select('athlete_id, payload').eq('owner_id', uid).eq('entry_id', metaId).order('athlete_id').range(n, n + PAYLOADS - 1)
+    if (failed || !data) return false
+    if (data.length === 0) return true
+    n += data.length
+    for (const row of data) {
+      const meta = metaOf(((await decryptJson(key, String(row.payload))) as { d?: unknown } | null)?.d)
+      if (meta) remember(String(row.athlete_id), { consents: meta.consents, shares: meta.shares }, uid)
+    }
+  }
+}
+/** Dieses Gerät hat den Schlüssel gewechselt: was es als gültig kennt, gilt danach auf jedem Gerät weiter. */
+async function confirmHere(uid: string, key: HealthKeys): Promise<void> {
+  const metaId = await opaqueId(key, 'meta')
+  if (metaId) rememberKeyChange(uid, metaId)
 }
 
 /**
@@ -131,6 +165,7 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
   const verifier = await makeVerifier(key)
   if (!verifier) return { ok: false, reason: 'failed' }
 
+  if (!(await keepConsents(out.supabase, out.userId))) return { ok: false, reason: 'failed' }
   // Erst die alten Zeilen weg — sie sind mit dem alten Schlüssel
   // verschlüsselt und nach dem Wechsel für niemanden mehr lesbar.
   const { error: wipeError } = await out.send((supabase) => supabase.from('health_entries').delete().eq('owner_id', out.userId))
@@ -138,6 +173,7 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
   const { error } = await out.send((supabase) => supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', out.userId))
   if (error) return { ok: false, reason: 'failed' }
   await putHealthKey(out.userId, key)
+  await confirmHere(out.userId, key)
   // Der nächste Abgleich schreibt alles neu: ohne Stand gilt «alles ist neu».
   writeHealthRun(null)
   return { ok: true, key }
@@ -146,7 +182,7 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
 /** Alle verschlüsselten Zeilen auf dem Server löschen — ohne Phrase möglich. */
 export async function dropHealthOnServer(): Promise<boolean> {
   const out = await outgoing('account')
-  if (!out.ok) return false
+  if (!out.ok || !(await keepConsents(out.supabase, out.userId))) return false
   const { error } = await out.send((supabase) => supabase.from('health_entries').delete().eq('owner_id', out.userId))
   if (error) return false
   await out.send((supabase) => supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', out.userId))
@@ -201,6 +237,7 @@ const PASSES = 6
  * DIE EINWILLIGUNG ZUERST: ein Widerruf steht auf dem Server, bevor dieses
  * Gerät die Zeilen liest, die er räumt; und wer Einträge geschrieben hat, sieht
  * danach nach, ob inzwischen ein Widerruf kam. Eines von beiden trifft immer.
+ * Was unter eine unklare Zusage fällt, bleibt, wo es ist (`domain/healthConsent.ts`).
  *
  * GELÖSCHTES gilt, bis der Server es weiss: bis dahin holt keine Zeile den
  * Eintrag zurück, auch keine, die ein anderes Gerät inzwischen geändert hat.
@@ -237,7 +274,11 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
 
   const scope = scopeOf(supabase, uid, read, holds)
   const table = () => supabase.from('health_entries')
-  const athlete = (id: string) => read().athletes.find((a) => a.id === id)
+  /** Mit der Zusage an jedem Eintrag, auch an denen einer älteren Fassung. */
+  const athlete = (id: string) => {
+    const found = read().athletes.find((a) => a.id === id)
+    return found && { ...found, health: labelled(found.health) }
+  }
   const seal = (entryId: string, data: unknown) => encryptJson(key, { e: entryId, d: data })
   // Nur, was dieser Lauf abgleicht: der Abgleich der Dokumente räumt daneben vielleicht eine gelöschte Person.
   const save = () => holds() && writeHealthRun({ ...readHealthRun(), ...Object.fromEntries(read().athletes.flatMap((a) => (known[a.id] ? [[a.id, known[a.id]]] : []))) })
@@ -285,74 +326,63 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
 
   /** Einwilligungen und Einstellungen eines Athleten: überall derselbe Stand, bevor ein Eintrag gelesen oder geschrieben wird. */
   const settle = async (athleteId: string, head: Head | undefined): Promise<Step> => {
-    let mine = athlete(athleteId)
-    if (!mine) return 'ok'
+    if (head?.deleted_at) {
+      // Eine zurückgeholte Person. Was ein Gerät ohne Phrase mit ihr zusammen als gelöscht vermerkt hat, lebt wieder.
+      if (!holds()) return 'failed'
+      const { data, error } = await table().update({ deleted_at: null, device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('deleted_at', head.deleted_at).neq('entry_id', metaId).select('entry_id')
+      if (error || !data) return 'failed'
+    }
     const last = known[athleteId]?.meta ?? null
-    // Fehlt hier eine Einwilligung, die schon gemeinsam war, dann war die Person weg und ist neu gekommen: der
-    // gemerkte Stand ist der von damals und sagt nicht, was sich hier geändert hat.
-    const was = last?.consents.some((c) => !mine!.health.consents.some((x) => x.category === c.category)) ? null : last
-    let theirs: ServerMeta | null = head && was?.at === head.updated_at ? was : null
+    let theirs: ServerMeta | null = head && last?.at === head.updated_at ? last : null
     let seen = head?.updated_at ?? null
     if (head && !theirs) {
       const rows = await open(athleteId, [metaId])
       if (!rows) return 'failed'
       if (!rows[0]) return 'again'
       seen = rows[0].at
-      const envelope = (await decryptJson(key, rows[0].payload)) as { d?: unknown } | null
-      theirs = serverMetaOf(envelope?.d, seen)
+      const meta = metaOf(((await decryptJson(key, rows[0].payload)) as { d?: unknown } | null)?.d)
       // Beschädigt: was hier steht, ersetzt es.
-      if (!theirs) unreadable.add(`${athleteId}/${metaId}`)
+      if (!meta) unreadable.add(`${athleteId}/${metaId}`)
+      else theirs = { ...meta, at: seen }
     }
-    mine = athlete(athleteId)
+    const mine = athlete(athleteId)
     if (!mine) return 'ok'
-    let next: Omit<ServerMeta, 'at'> = { consents: mine.health.consents, trainingKcalPerDay: mine.health.trainingKcalPerDay }
-    let moved = false
-    // Hat der Server keine Zeile (mehr), gelten die Widerrufe weiter, von denen dieses Gerät weiss.
-    const source = theirs ?? (head ? null : withdrawalsOnly(null, last))
-    if (source) {
-      let settled = settleMeta(mine.health, was, source)
-      if (settled.doubt && theirs && seen) {
-        // Wie weit die Uhr hier vorgeht, sagt die Zeile selbst: sie wird neu geschrieben, mit demselben Inhalt. Die
-        // Laufzeit der Antwort zählt als Vorsprung, also gegen die Einwilligung.
-        const { at: _, ...same } = pinned(theirs)
-        const payload = await seal('meta', same)
-        if (!payload) return 'failed'
-        const now = await rewrite(athleteId, metaId, seen, { payload })
-        if (now === 'failed') return now
-        if (now === null) return 'again'
-        const lead = Date.now() - Date.parse(now)
-        seen = now
-        theirs = { ...same, at: now }
-        mine = athlete(athleteId)
-        if (!mine) return 'again'
-        settled = settleMeta(mine.health, was, theirs, (grantedAt, since) => {
-          const at = Date.parse(grantedAt) - lead
-          return at > Date.parse(since) && at <= Date.parse(now)
-        })
-      }
-      next = settled.meta
-      if (!holds()) return 'failed'
-      const incoming: IncomingHealth[] = [{ entryId: 'meta', deleted: false, data: next }]
-      const expected = mergeHealth(mine, incoming)
-      if (expected.changed > 0) {
-        report.pulled += onMerge(athleteId, incoming)
-        if (!arrived(athleteId, expected.athlete)) return 'failed'
-        moved = true
-        // Was dabei ging, hat hier niemand gelöscht: ein Widerruf hat es geräumt. Die Marke dafür ist keine Löschung,
-        // die der Server noch erfahren müsste — sonst träfe sie, was nach neuer Einwilligung dort steht.
-        const left = new Set(healthRecords(expected.athlete).map((record) => record.entryId))
-        const rows = { ...known[athleteId]?.rows }
-        for (const { entryId } of healthRecords(mine)) {
-          const id = left.has(entryId) ? null : await opaqueId(key, entryId)
-          if (id) rows[id] = { at: rows[id]?.at ?? '', mine: '' }
-        }
-        known[athleteId] = { meta: was, rows }
-        save()
-      }
+    // Fehlt hier eine Einwilligung, die schon gemeinsam war, dann war die Person weg und ist neu gekommen: der
+    // gemerkte Stand ist der von damals und sagt nicht, was sich hier geändert hat.
+    const was = last?.consents.some((c) => !mine.health.consents.some((x) => x.category === c.category)) ? null : last
+    // Dieses Gerät vergisst nicht, was es einmal wusste, gleich was der Bestand oder der Server davon noch trägt.
+    const memory = readMemory(uid)[athleteId]
+    let consents = mergeConsents(mergeConsents(mine.health.consents, memory?.consents ?? []), last?.consents ?? [])
+    // Ein neuer Schlüssel hat den Serverstand ersetzt: was dort nicht bestätigt ist, könnte widerrufen sein.
+    if (memory?.key && memory.key !== metaId) consents = doubtUnconfirmed(consents, theirs?.consents ?? [], keyChange(metaId))
+    if (theirs && (memory?.key || last)) {
+      const notes = [...(memory?.shares ?? []), ...(theirs.shares ?? [])]
+      for (const c of theirs.consents) if (rewritten(consents.find((x) => x.category === c.category), c)) noteRetraction(athleteId, c.category, notes.flatMap((n) => (n.category === c.category ? [n.e] : [])))
     }
-    // Eine zurückgeholte Person: die Zeile ist noch als gelöscht vermerkt.
-    if (!theirs || !sameMeta(next, theirs) || head?.deleted_at) {
-      const payload = await seal('meta', next)
+    const here = { consents, shares: memory?.shares, trainingKcalPerDay: mine.health.trainingKcalPerDay, updatedAt: mine.health.updatedAt }
+    const next = theirs ? settleMeta(here, was, theirs) : here
+    let moved = false
+    if (!holds()) return 'failed'
+    const incoming: IncomingHealth[] = [{ entryId: 'meta', deleted: false, data: metaData(next) }]
+    const expected = mergeHealth(mine, incoming)
+    if (expected.changed > 0) {
+      report.pulled += onMerge(athleteId, incoming)
+      if (!arrived(athleteId, expected.athlete)) return 'failed'
+      moved = true
+      // Was dabei ging, hat hier niemand gelöscht: ein Widerruf hat es geräumt. Die Marke dafür ist keine Löschung,
+      // die der Server noch erfahren müsste — sonst träfe sie, was nach neuer Einwilligung dort steht.
+      const left = new Set(healthRecords(expected.athlete).map((record) => record.entryId))
+      const rows = { ...known[athleteId]?.rows }
+      for (const { entryId } of healthRecords(mine)) {
+        const id = left.has(entryId) ? null : await opaqueId(key, entryId)
+        if (id) rows[id] = { at: rows[id]?.at ?? '', mine: '' }
+      }
+      known[athleteId] = { meta: was, rows }
+      save()
+    }
+    // Auch, wenn nur eine zurückgeholte Person noch als gelöscht vermerkt ist.
+    if (!theirs || !asStored(next, theirs) || head?.deleted_at) {
+      const payload = await seal('meta', metaData(next))
       if (!payload) return 'failed'
       const at = seen ? await rewrite(athleteId, metaId, seen, { payload, deleted_at: null }) : ((await insert(athleteId, [{ entry_id: metaId, payload }])) ?? 'failed')
       if (at === 'failed') return at
@@ -362,7 +392,8 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
       report.pushed += 1
       moved = true
     }
-    known[athleteId] = { rows: known[athleteId]?.rows ?? {}, meta: { ...next, at: seen! } }
+    known[athleteId] = { rows: known[athleteId]?.rows ?? {}, meta: { ...metaData(next), at: seen! } }
+    remember(athleteId, { ...next, key: metaId }, uid)
     save()
     return moved ? 'again' : 'ok'
   }
@@ -448,7 +479,7 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     const own = athlete(athleteId)
     if (!own) return 'ok'
     const versions = new Map<string, string>()
-    const records = healthRecords(own).filter((record) => record.kind !== 'meta' && !isWithdrawnRecord(own.health, record.entryId, record.data))
+    const records = healthRecords(own).filter((record) => record.kind !== 'meta' && recordStanding(own.health, record.entryId, record.data) === 'valid')
     for (const { entryId } of records) {
       const id = await idOf(entryId)
       if (!id) return 'failed'

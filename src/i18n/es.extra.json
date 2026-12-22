@@ -1245,7 +1245,16 @@
       "withdraw": "Retirar",
       "confirm": "Con esto se borran definitivamente {{count}} entradas de esta categoría. Exportar antes es tu única copia.",
       "confirmYes": "Retirar y borrar",
-      "local": "Estos datos se quedan en tu dispositivo. Solo llegan a la copia de seguridad cifrados de extremo a extremo con tu frase: sin la frase nada sale de este dispositivo. Tu exportación los contiene por completo."
+      "local": "Estos datos se quedan en tu dispositivo. Solo llegan a la copia de seguridad cifrados de extremo a extremo con tu frase: sin la frase nada sale de este dispositivo. Tu exportación los contiene por completo.",
+      "open": {
+        "state": "No está claro si sigue vigente",
+        "question": "La aplicación no sabe si este consentimiento sigue vigente: hubo una retirada en otro dispositivo, una frase nueva o datos de un archivo. Hasta que lo digas, nada de ello se muestra, se transfiere ni se comparte.",
+        "count": "{{category}}, entradas afectadas en este dispositivo: {{count}}. «No» las borra definitivamente.",
+        "none": "En este dispositivo no hay entradas al respecto.",
+        "keep": "Sí, sigue vigente",
+        "drop": "No, borrar",
+        "no": "No"
+      }
     },
     "categories": {
       "lab": "Valores de laboratorio",
@@ -1500,8 +1509,13 @@
         "not_signed_in": "No has iniciado sesión.",
         "no_envelope": "No se pudo crear tu par de claves.",
         "no_coach_key": "La clave de este entrenador no está disponible.",
-        "failed": "No ha funcionado."
-      }
+        "failed": "No ha funcionado.",
+        "changed": "El consentimiento para esta categoría ha cambiado, quizá en otro dispositivo. No se ha compartido nada."
+      },
+      "ended": "{{category}} a {{coach}}: la aplicación ha retirado esta copia compartida porque no está claro si el consentimiento correspondiente sigue vigente. Puedes volver a compartirla.",
+      "endedSeen": "Entendido",
+      "elsewhere": "Otras copias compartidas desde esta cuenta",
+      "unknownPerson": "La persona no está en este dispositivo"
     },
     "shared": {
       "eyebrow": "Área de entrenador",

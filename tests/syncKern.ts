@@ -202,10 +202,10 @@ export class Geraet {
     }
   }
 
-  /** Eine Handlung in der App: Löschmarken entstehen wie dort. */
+  /** Eine Handlung in der App: Löschmarken und Gedächtnis entstehen wie dort (`commitStore`). */
   act(fn: (d: StoredData) => StoredData) {
     const before = this.data
-    this.put(this.k.markDeletions(before, fn(structuredClone(before))))
+    this.put(this.k.keepMemory(before, this.k.markDeletions(before, fn(structuredClone(before)))))
   }
 
   edit(id: string, patch: (a: StoredAthlete) => Partial<StoredAthlete>) {
@@ -215,7 +215,7 @@ export class Geraet {
   /** «Aus einer Sicherung zurückholen», ein ganzer Athlet: wie `restoreBackup`. */
   bringBack(athlete: StoredAthlete) {
     this.k.unmarkAthleteDeleted(athlete.id)
-    this.act((d) => ({ ...d, athletes: [...d.athletes, structuredClone(athlete)] }))
+    this.act((d) => ({ ...d, athletes: [...d.athletes, { ...structuredClone(athlete), health: this.k.fromFile(athlete.health) }] }))
   }
 
   removeAthlete(id: string) {
@@ -232,6 +232,8 @@ export class Geraet {
 
   /** Der verschlüsselte Abgleich der Gesundheitsschicht, wie ihn das Gesundheitsprofil auslöst. */
   syncHealth(key: HealthKeys) {
+    // Wer abgleicht, hat die Phrase eingegeben: der Schlüssel liegt danach auf dem Gerät.
+    this.fenster.__schluessel = key
     return this.k.syncHealthOnce(() => this.data, key, (id, incoming) => {
       let changed = 0
       this.act((d) => ({ ...d, athletes: d.athletes.map((a) => {

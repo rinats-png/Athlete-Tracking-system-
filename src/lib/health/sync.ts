@@ -1,6 +1,7 @@
 import type { StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
-import type { HealthCategory } from '@/lib/store/schema'
-import { deliverWithdrawals, isWithdrawn, isWithdrawnEntry, mergeConsents, sameConsents, withoutWithdrawn } from '@/domain/health'
+import { healthConsentSchema, type HealthCategory } from '@/lib/store/schema'
+import { entryStanding, labelled, mergeConsents, sameConsents, spelledOut, wasEverWithdrawn, withoutWithdrawn, type Standing } from '@/domain/health'
+import { isShareNote, mergeNotes, sameNotes, type ShareNote } from './shareNotes'
 
 /**
  * Der verschlüsselte Abgleich der Gesundheitsschicht — die reine Logik.
@@ -132,109 +133,56 @@ const CATEGORY_OF: Record<Exclude<HealthKind, 'meta' | 'peak'>, HealthCategory> 
   photo: 'photos',
 }
 
-/** Ob ein Datensatz unter einen Widerruf fällt (`isWithdrawnEntry` in `domain/health.ts`). */
-export function isWithdrawnRecord(health: StoredAthlete['health'], entryId: string, data: unknown): boolean {
+/** Wie es um einen Datensatz steht: gilt er, ist er unklar, oder fällt er unter einen Widerruf (`domain/healthConsent.ts`). */
+export function recordStanding(health: StoredAthlete['health'], entryId: string, data: unknown): Standing {
   const p = parts(entryId)
-  if (!p || p.kind === 'meta' || p.kind === 'peak') return false
-  const createdAt = (data as { createdAt?: unknown } | null)?.createdAt
-  return isWithdrawnEntry(health, CATEGORY_OF[p.kind], typeof createdAt === 'string' ? createdAt : null)
+  if (!p || p.kind === 'meta' || p.kind === 'peak') return 'valid'
+  return entryStanding(health, CATEGORY_OF[p.kind], data as { createdAt?: unknown; grant?: unknown } | null)
 }
 
 type Consent = StoredAthlete['health']['consents'][number]
 
-/** Einwilligungen und Einstellungen, wie sie im Datensatz `meta` stehen. */
+/** Einwilligungen, Einstellungen und Vermerke zu Freigaben, wie sie im Datensatz `meta` stehen. */
 export interface HealthMeta {
   consents: Consent[]
   trainingKcalPerDay: number | null
+  shares?: ShareNote[]
 }
-/**
- * Wann eine Einwilligung und ihr letzter Widerruf beim Server eintrafen, nach
- * dessen Uhr. Das steht je Kategorie im Datensatz und wandert nicht, wenn
- * jemand etwas anderes daran ändert. Fehlt es, kam die Angabe mit dem letzten
- * Schreiben der Zeile (`at`).
- */
-type Arrived = Partial<Record<HealthCategory, { grantedAt?: string; withdrawnAt?: string }>>
-/** Dasselbe vom Server. `at`: wann die Zeile dort zuletzt geschrieben wurde, nach dessen Uhr. */
-export type ServerMeta = HealthMeta & { at: string; arrived?: Arrived }
+/** Dasselbe vom Server. `at`: `updated_at` der Zeile. */
+export type ServerMeta = HealthMeta & { at: string }
 
 export function metaOf(data: unknown): HealthMeta | null {
-  const meta = data as { consents?: unknown; trainingKcalPerDay?: unknown } | null
+  const meta = data as { consents?: unknown; trainingKcalPerDay?: unknown; shares?: unknown } | null
   if (!meta || typeof meta !== 'object' || !Array.isArray(meta.consents)) return null
-  return { consents: meta.consents as Consent[], trainingKcalPerDay: typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null }
-}
-
-/** `metaOf` für eine Zeile vom Server, geschrieben um `at`. */
-export function serverMetaOf(data: unknown, at: string): ServerMeta | null {
-  const meta = metaOf(data)
-  const arrived = (data as { arrived?: unknown } | null)?.arrived
-  return meta && { ...meta, at, ...(arrived && typeof arrived === 'object' ? { arrived: arrived as Arrived } : {}) }
-}
-
-const arrivedAt = (theirs: ServerMeta, category: HealthCategory, field: 'grantedAt' | 'withdrawnAt'): string => {
-  const at = theirs.arrived?.[category]?.[field]
-  return typeof at === 'string' ? at : theirs.at
-}
-
-/** Was in `next` schon beim Server stand, mit dem Zeitpunkt, zu dem es eintraf. Neues bekommt ihn beim nächsten Schreiben. */
-function arrivals(next: Consent[], theirs: ServerMeta, refused: ReadonlySet<HealthCategory> = new Set()): Arrived {
-  const out: Arrived = {}
-  for (const c of next) {
-    const there = theirs.consents.find((x) => x.category === c.category)
-    if (!there) continue
-    const kept = (field: 'grantedAt' | 'withdrawnAt') => there[field] != null && (there[field] === c[field] || (field === 'withdrawnAt' && refused.has(c.category)))
-    out[c.category] = Object.fromEntries((['grantedAt', 'withdrawnAt'] as const).filter(kept).map((field) => [field, arrivedAt(theirs, c.category, field)]))
+  return {
+    consents: meta.consents.flatMap((c) => healthConsentSchema.safeParse(c).data ?? []),
+    trainingKcalPerDay: typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null,
+    ...(Array.isArray(meta.shares) ? { shares: meta.shares.filter(isShareNote) } : {}),
   }
-  return out
 }
+/** So steht es im Datensatz: mit ausgeschriebenen Listen, damit ihr Fehlen eine ältere App verrät. */
+export const metaData = ({ consents, trainingKcalPerDay, shares }: HealthMeta) => ({ consents: spelledOut(consents), trainingKcalPerDay, ...(shares?.length ? { shares } : {}) })
 
-/** Der Stand vom Server, unverändert, mit allen Zeitpunkten: so lässt er sich neu schreiben, ohne dass sie wandern. */
-export const pinned = (theirs: ServerMeta): ServerMeta => ({ ...theirs, arrived: arrivals(theirs.consents, theirs) })
-
-/**
- * Was von einer gelöschten Person bleibt: welche Einwilligungen widerrufen
- * waren, sonst nichts. `null`: keine.
- */
-export function withdrawalsOnly(theirs: ServerMeta | null, known: ServerMeta | null): ServerMeta | null {
-  const consents = mergeConsents(theirs?.consents ?? [], known?.consents ?? []).filter((c) => c.withdrawnAt != null)
-  const at = theirs?.at ?? known?.at
-  if (consents.length === 0 || !at) return null
-  const times = [known, theirs].flatMap((m) => (m ? [arrivals(consents, m)] : []))
-  const arrived: Arrived = {}
-  for (const { category } of consents) arrived[category] = Object.assign({}, ...times.map((x) => x[category]))
-  return { consents, trainingKcalPerDay: null, arrived, at }
+/** Was von einer gelöschten Person bleibt: welche Einwilligungen widerrufen waren, sonst nichts. `null`: keine. */
+export function withdrawalsOnly(...known: (HealthMeta | null | undefined)[]): HealthMeta | null {
+  const consents = known.reduce<Consent[]>((all, m) => mergeConsents(all, m?.consents ?? []), []).filter(wasEverWithdrawn)
+  return consents.length > 0 ? { consents: spelledOut(consents), trainingKcalPerDay: null } : null
 }
 
 export const sameMeta = (a: HealthMeta, b: HealthMeta): boolean => a.trainingKcalPerDay === b.trainingKcalPerDay && sameConsents(a.consents, b.consents)
 
 /**
- * Der gemeinsame Stand der Einwilligungen von hier (`health`) und vom Server
- * (`theirs`). `known` ist, was dieses Gerät dort zuletzt sah, `null` ohne Stand.
- *
- * WER WUSSTE WAS, entscheidet, nicht wessen Uhr vorgeht: ein Widerruf von hier,
- * den der Server noch nicht kennt, hebt auf, was dort steht. Steht umgekehrt
- * dort ein Widerruf, den dieses Gerät nicht kannte, und hier eine Einwilligung,
- * die jünger aussieht, dann ist offen, ob sie es ist: `doubt`. Wer die Uhr am
- * Server gemessen hat, fragt mit `valid` noch einmal, gegen das Eintreffen DES
- * WIDERRUFS (`since`), nicht der letzten Änderung der Zeile; was dabei nicht
- * besteht, gilt als widerrufen.
+ * Der gemeinsame Stand von hier (`mine`) und vom Server (`theirs`). Einwilligungen
+ * und Vermerke werden vereinigt. Für den Trainingsverbrauch zählt, wer ihn seit
+ * dem letzten gemeinsamen Stand (`known`) geändert hat; `null`: es gab keinen.
  */
-export function settleMeta(health: StoredAthlete['health'], known: HealthMeta | null, theirs: ServerMeta, valid?: (grantedAt: string, since: string) => boolean): { meta: HealthMeta & { arrived: Arrived }; doubt: boolean } {
-  const withdrawal = (m: HealthMeta | null, c: Consent) => m?.consents.find((x) => x.category === c.category)?.withdrawnAt ?? null
-  const isNew = (c: Consent) => c.withdrawnAt !== withdrawal(theirs, c) && (known ? c.withdrawnAt !== withdrawal(known, c) : (c.withdrawnAt ?? '') > arrivedAt(theirs, c.category, 'grantedAt'))
-  let doubt = false
-  const refused = new Set<HealthCategory>()
-  for (const c of health.consents) {
-    const there = theirs.consents.find((x) => x.category === c.category)
-    if (!there || !isWithdrawn(there) || isWithdrawn(c) || c.grantedAt == null || c.grantedAt <= there.withdrawnAt!) continue
-    if (c.withdrawnAt === there.withdrawnAt || (known && withdrawal(known, c) === there.withdrawnAt)) continue
-    if (!valid) doubt = true
-    else if (!valid(c.grantedAt, arrivedAt(theirs, c.category, 'withdrawnAt'))) refused.add(c.category)
-  }
-  const consents = mergeConsents(deliverWithdrawals(health.consents, theirs.consents, isNew), theirs.consents).map((c) => (refused.has(c.category) ? { ...c, withdrawnAt: c.grantedAt } : c))
-  const [mine, there] = [health.trainingKcalPerDay, theirs.trainingKcalPerDay]
-  const keep = known ? mine !== known.trainingKcalPerDay : (health.updatedAt ?? '') > theirs.at
-  return { meta: { consents, trainingKcalPerDay: keep ? mine : known ? there : (there ?? mine), arrived: arrivals(consents, theirs, refused) }, doubt }
+export function settleMeta(mine: HealthMeta & { updatedAt?: string | null }, known: HealthMeta | null, theirs: ServerMeta): HealthMeta {
+  const [here, there] = [mine.trainingKcalPerDay, theirs.trainingKcalPerDay]
+  const keep = known ? here !== known.trainingKcalPerDay : (mine.updatedAt ?? '') > theirs.at
+  return { consents: mergeConsents(mine.consents, theirs.consents), trainingKcalPerDay: keep ? here : known ? there : (there ?? here), shares: mergeNotes(mine.shares, theirs.shares) }
 }
+/** Ob der Server schon alles so stehen hat. */
+export const asStored = (next: HealthMeta, theirs: ServerMeta): boolean => sameMeta(next, theirs) && sameNotes(next.shares, theirs.shares)
 
 /** Ob die fremde Fassung die hiesige ablöst. */
 const newer = (theirs: { updatedAt?: string | null }, mine: { updatedAt?: string | null }, wins?: boolean) => (wins ? theirs.updatedAt !== mine.updatedAt : (theirs.updatedAt ?? '') > (mine.updatedAt ?? ''))
@@ -249,14 +197,15 @@ type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredS
  *   bekannter Eintrag    → ist er hier unverändert (`wins`), gilt der fremde;
  *                          sonst der jüngere, bei Gleichstand der lokale
  *
- *   Einwilligung         → je Kategorie zählen der letzte Widerruf und die
- *                          letzte Einwilligung; was vor dem Widerruf erfasst
- *                          wurde, kommt nicht herein, und was noch da ist, geht
+ *   Einwilligung         → vereinigt. Was unter eine widerrufene Zusage fällt,
+ *                          kommt nicht herein, und was davon da ist, geht. Was
+ *                          unklar ist, bleibt, wo es ist: hier Liegendes bleibt
+ *                          liegen, Fremdes kommt erst nach der Antwort
  *
  * Gibt denselben Athleten zurück, wenn nichts zu tun war.
  */
 export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]): { athlete: StoredAthlete; changed: number } {
-  let health = athlete.health
+  let health = labelled(athlete.health)
   let peaks = athlete.peakWeeks
   let changed = 0
 
@@ -264,7 +213,7 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
   for (const row of incoming) {
     const meta = row.entryId === 'meta' && !row.deleted ? metaOf(row.data) : null
     if (!meta) continue
-    const next = { ...meta, consents: mergeConsents(health.consents, meta.consents) }
+    const next = { trainingKcalPerDay: meta.trainingKcalPerDay, consents: mergeConsents(health.consents, meta.consents) }
     if (sameMeta(health, next)) continue
     health = { ...health, ...next }
     changed += 1
@@ -277,7 +226,9 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
 
   for (const row of incoming) {
     const p = parts(row.entryId)
-    if (!p || p.kind === 'meta' || (!row.deleted && isWithdrawnRecord(health, row.entryId, row.data))) continue
+    if (!p || p.kind === 'meta') continue
+    const standing = row.deleted ? 'valid' : recordStanding(health, row.entryId, row.data)
+    if (standing === 'ended') continue
 
     if (p.kind === 'peak') {
       const index = peaks.findIndex((w) => w.id === p.id)
@@ -310,9 +261,12 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
       }
       continue
     }
-    const entry = row.data as AnyEntry
-    if (!entry || typeof entry !== 'object' || entry.id !== p.id) continue
+    const theirs = row.data as AnyEntry
+    if (!theirs || typeof theirs !== 'object' || theirs.id !== p.id) continue
+    // Eine ältere App lässt die Kennung der Zusage weg: dann gilt die, unter der er hier liegt.
+    const entry = theirs.grant || !list[index]?.grant ? theirs : { ...theirs, grant: list[index].grant }
     if (index < 0) {
+      if (standing === 'open') continue
       health = { ...health, [listKey]: [...list, entry] }
       changed += 1
     } else if (newer(entry, list[index], row.wins)) {

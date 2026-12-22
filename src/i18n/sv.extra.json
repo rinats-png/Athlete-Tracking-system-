@@ -1245,7 +1245,16 @@
       "withdraw": "Återkalla",
       "confirm": "Därmed raderas {{count}} poster i den här kategorin slutgiltigt. Exporten dessförinnan är din enda kopia.",
       "confirmYes": "Återkalla och radera",
-      "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt."
+      "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt.",
+      "open": {
+        "state": "Oklart om det fortfarande gäller",
+        "question": "Appen vet inte om samtycket fortfarande gäller: det har skett en återkallelse på en annan enhet, en ny fras eller uppgifter från en fil. Tills du säger till visas, överförs och delas inget av det.",
+        "count": "{{category}}, berörda poster på den här enheten: {{count}}. ”Nej” raderar dem slutgiltigt.",
+        "none": "På den här enheten finns inga sådana poster.",
+        "keep": "Ja, det gäller",
+        "drop": "Nej, radera",
+        "no": "Nej"
+      }
     },
     "categories": {
       "lab": "Labbvärden",
@@ -1500,8 +1509,13 @@
         "not_signed_in": "Inte inloggad.",
         "no_envelope": "Ditt nyckelpar kunde inte skapas.",
         "no_coach_key": "Den här tränarens nyckel går inte att nå.",
-        "failed": "Det gick inte."
-      }
+        "failed": "Det gick inte.",
+        "changed": "Samtycket för den här kategorin har ändrats, kanske på en annan enhet. Inget har delats."
+      },
+      "ended": "{{category}} till {{coach}}: appen har dragit tillbaka delningen eftersom det är oklart om samtycket bakom den fortfarande gäller. Du kan dela på nytt.",
+      "endedSeen": "Uppfattat",
+      "elsewhere": "Andra delningar från det här kontot",
+      "unknownPerson": "Personen finns inte på den här enheten"
     },
     "shared": {
       "eyebrow": "Tränarområde",

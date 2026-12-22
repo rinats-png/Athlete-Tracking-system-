@@ -194,23 +194,41 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   steht, kein Zeitpunkt des letzten Laufs. Überschrieben wird eine Zeile nur,
   wenn sie noch so dasteht wie gelesen, sonst beginnt der Lauf von vorn.
   Einwilligungen werden vor den Einträgen geklärt und danach nachgesehen
-  (`settleMeta`). Widerrufen ist, was `isWithdrawn` (`domain/health.ts`) sagt:
-  der letzte Widerruf bleibt auch nach einer neuen Einwilligung stehen, und
-  was davor erfasst wurde, fällt darunter. Wann eine Einwilligung und ein
-  Widerruf beim Server eintrafen, steht je Kategorie im Datensatz (`arrived`)
-  und wandert nicht, wenn jemand etwas anderes daran ändert. Löschen heisst:
-  Inhalt überschreiben und als gelöscht vermerken.
+  (`settleMeta`). Löschen heisst: Inhalt überschreiben und als gelöscht
+  vermerken.
+- **Kennung je Zusage** (`domain/healthConsent.ts`, dort steht die Regel ganz):
+  Ob eine Einwilligung gilt, entscheidet keine Uhr. Jede Zusage hat eine Kennung;
+  Einträge und Freigaben tragen die der Zusage, unter der sie entstanden. Ein
+  Widerruf nennt die Zusagen, die das Gerät kannte, eine Zusage die Widerrufe,
+  die es kannte. Beide Listen wachsen nur und werden vereinigt, in jeder
+  Reihenfolge. Was so nicht zu klären ist, ist UNKLAR: Einträge bleiben in ihrer
+  Liste auf dem Gerät (`athletes[].health.labs` usw.), aber kein Bildschirm, kein
+  Abgleich und keine Datei bekommt sie (`withoutHeld`, im Bestand der App schon
+  angewandt), laufende Freigaben gehen, und das Gesundheitsprofil fragt einmal je
+  Kategorie (`consent-open-<kategorie>`). Einwilligungen aus einer Datei oder
+  einer zurückgespielten Person sind immer unklar, ausser das Gerät kennt sie.
+  Was ein Gerät über Zusagen und Widerrufe weiss, hält es zusätzlich neben dem
+  Bestand fest (`supabase/healthMemory.ts`, je Konto): das übersteht neue Phrase,
+  alte Sicherung, gelöschte Person und eine ältere App, die die Zeile ohne die
+  Listen zurückschreibt.
   Wird eine ganze Person gelöscht, entfernt die App ihre Zeilen
   (`healthPerson.ts`): nach dem Abgleich der Dokumente von selbst, auch ohne
   Phrase und auch für früher Gelöschte. Massgeblich ist der Grabstein ihres
   Dokuments; solange dort jemand entscheiden muss, bleibt alles stehen. Bleiben
   darf nur, welche Einwilligungen widerrufen waren, verschlüsselt und als
   gelöscht vermerkt, damit eine alte Sicherung Widerrufenes nicht zurückbringt.
+  Ohne Phrase ist nicht zu erkennen, welche Zeile das ist: dann werden alle nur
+  vermerkt, und das nächste Gerät mit Phrase räumt den Rest.
 - **Freigaben an Trainer** (`health_shares`) sind Abschriften. Ein Widerruf und
   das Löschen einer Person nehmen sie mit (`supabase/shareRetraction.ts`): auf
   dem Gerät des Widerrufs vorgemerkt je Konto, auf jedem anderen durch Vergleich
-  mit dem Bestand, ohne Phrase und auch bei ausgeschaltetem Abgleich. Eine
-  laufende Freigabe steht immer zum Zurückziehen da.
+  mit dem Bestand, ohne Phrase und auch bei ausgeschaltetem Abgleich. Unter
+  welcher Zusage eine Freigabe entstand, steht mit der Prüfsumme ihres Umschlags
+  verschlüsselt auf dem Server, bevor es sie gibt (`lib/health/shareNotes.ts`).
+  Einen unbekannten Umschlag, etwa von einer älteren App, zieht die App zurück,
+  sobald es in der Kategorie je einen Widerruf gab, und sagt es
+  (`share-ended-<kategorie>`). Jede laufende Freigabe des Kontos steht zum
+  Zurückziehen da, auch die einer Person, die es hier nicht mehr gibt.
 
 ## 6. Backend (Supabase)
 

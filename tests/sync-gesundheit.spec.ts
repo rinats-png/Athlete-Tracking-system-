@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
+import { answerConsent, changeHealth, grantConsent, hasConsent, openConsents, withdrawConsent, withoutHeld } from '../src/domain/health'
 import { applyRestore, planRestore } from '../src/domain/restore'
 import { decryptJson, deriveKey, makeVerifier, newSalt, opaqueId, type HealthKeys } from '../src/lib/health/crypto'
 import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
@@ -36,8 +36,8 @@ async function onServer(server: KernServer) {
   return out
 }
 const labsOf = (g: Geraet) => g.athlete('athlete-1')!.health.labs.map((l) => l.id).sort()
-/** Wie `updateHealth` in der App: jede Änderung trägt den Zeitpunkt. */
-const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: { ...fn(a.health), updatedAt: new Date().toISOString() } }))
+/** Wie `updateHealth` in der App: jede Änderung trägt den Zeitpunkt und die Zusage. */
+const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: changeHealth(a.health, fn, new Date().toISOString()) }))
 const drop = (g: Geraet, id: string) => change(g, (h) => ({ ...h, labs: h.labs.filter((l) => l.id !== id) }))
 const ok = async (g: Geraet) => expect((await g.syncHealth(key)).ok).toBe(true)
 
@@ -284,6 +284,23 @@ async function settled(server: KernServer, devices: Geraet[], labs: string[], co
   expect.soft(rows.filter(([, r]) => r.deleted && r.data != null).map(([e]) => e), 'gelöscht, aber mit Inhalt').toEqual([])
 }
 
+/**
+ * Ob die Einwilligung hinter diesen Einträgen noch gilt, weiss niemand: sie liegen auf `g`, sind dort nicht zu sehen und
+ * stehen nirgends sonst. Dann antwortet der Mensch.
+ */
+async function held(server: KernServer, g: Geraet, others: Geraet[], labs: string[], keeps: boolean) {
+  for (let i = 0; i < 2; i++) for (const x of [g, ...others]) await ok(x)
+  const health = g.athlete('athlete-1')!.health
+  expect.soft(labsOf(g), 'liegt noch auf dem Gerät').toEqual(labs)
+  expect.soft(withoutHeld(health).labs, 'nicht zu sehen').toEqual([])
+  expect.soft(openConsents(health), 'gefragt wird mit der Zahl').toEqual([{ category: 'lab', count: labs.length }])
+  for (const x of others) expect.soft(labsOf(x), 'auf anderen Geräten').toEqual([])
+  const there = await onServer(server)
+  for (const id of labs) expect.soft(there.get(`lab:${id}`)?.data ?? null, 'ohne Rückfrage gesendet').toBeNull()
+  await pause()
+  change(g, (h) => answerConsent(h, 'lab', keeps, now()))
+}
+
 test('Widerruf auf A, während B zwischen Lesen und Schreiben ist: er gilt überall', async () => {
   const { server, a, b } = await pair()
   change(b, (h) => ({ ...h, trainingKcalPerDay: 500 }))
@@ -320,7 +337,7 @@ test('widerrufen und vor dem Abgleich neu eingewilligt: was vorher erfasst war, 
   await settled(server, [a, b], ['l5'], true)
 })
 
-test('neu eingewilligt, und B war so lange ohne Netz: Altes geht, danach Erfasstes bleibt', async () => {
+test('neu eingewilligt, und B war so lange ohne Netz: Altes geht, danach unter der alten Zusage Erfasstes bleibt auf B, bis der Mensch es bestätigt', async () => {
   const { server, a, b } = await pair()
   add(b, fresh('l8'))
   await pause()
@@ -330,6 +347,7 @@ test('neu eingewilligt, und B war so lange ohne Netz: Altes geht, danach Erfasst
   await ok(a)
   await pause()
   add(b, fresh('l7'))
+  await held(server, b, [a], ['l7'], true)
   await settled(server, [b, a], ['l7'], true)
 })
 
@@ -415,7 +433,7 @@ test('B hatte schon widerrufen und neu eingewilligt, A widerruft, ohne es zu wis
   await settled(server, [a, b], [], false)
 })
 
-test('neues Gerät willigt neu ein und kennt den alten Widerruf nicht: seine Angaben bleiben', async () => {
+test('neues Gerät willigt neu ein und kennt den alten Widerruf nicht: seine Angaben bleiben bei ihm, bis der Mensch es bestätigt', async () => {
   const { server, a, b } = await pair()
   withdraw(a)
   await ok(a)
@@ -424,6 +442,7 @@ test('neues Gerät willigt neu ein und kennt den alten Widerruf nicht: seine Ang
   const c = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada')))
   grant(c)
   add(c, fresh('l6'))
+  await held(server, c, [a, b], ['l6'], true)
   await settled(server, [c, a, b], ['l6'], true)
 })
 
@@ -437,7 +456,7 @@ async function regranted(server: KernServer) {
   return c
 }
 
-test('der Zeitpunkt des Widerrufs wandert nicht, wenn andere Geräte danach etwas anderes ändern', async () => {
+test('andere Geräte ändern nach dem Widerruf etwas anderes: die neue Zusage bleibt unklar, bis der Mensch sie bestätigt, und gilt dann überall', async () => {
   const { server, a, b } = await pair()
   withdraw(a)
   await ok(a)
@@ -451,11 +470,12 @@ test('der Zeitpunkt des Widerrufs wandert nicht, wenn andere Geräte danach etwa
   change(b, (h) => grantConsent(h, 'symptoms', now()))
   await ok(b)
   await pause()
+  await held(server, c, [a, b], ['l6'], true)
   await settled(server, [c, a, b], ['l6'], true)
   expect(c.athlete('athlete-1')!.health.trainingKcalPerDay).toBe(600)
 })
 
-test('ein zweiter Widerruf zählt ab seinem eigenen Eintreffen: was zwischen den beiden erfasst war, geht', async () => {
+test('ein zweiter Widerruf, der von der Zusage des dritten Geräts nichts wusste: deren Einträge warten auf die Antwort, und «nein» räumt sie überall', async () => {
   const { server, a, b } = await pair()
   withdraw(a)
   await ok(a)
@@ -468,6 +488,7 @@ test('ein zweiter Widerruf zählt ab seinem eigenen Eintreffen: was zwischen den
   await ok(b)
   await pause()
   change(a, (h) => ({ ...h, trainingKcalPerDay: 500 }))
+  await held(server, c, [a, b], ['l6'], false)
   await settled(server, [a, c, b], [], false)
 })
 
