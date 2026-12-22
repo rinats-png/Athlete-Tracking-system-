@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Deltagande",
+    "attendanceHint": "Avmarkera den som saknas: personen räknas då varken i schemat eller i framstegen.",
+    "presentOf": "{{present}} av {{total}} deltar",
+    "tooMany": "Högst {{max}} deltagare per testdag.",
     "title": "Testdag",
     "plural": "Testdagar",
     "intro": "Ett tillfälle, flera atleter, flera stationer. Appen delar upp grupperna och säger vem som är var, när.",

@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Deltakelse",
+    "attendanceHint": "Fjern haken for dem som mangler: da teller de verken i tidsplanen eller i fremdriften.",
+    "presentOf": "{{present}} av {{total}} deltar",
+    "tooMany": "Høyst {{max}} deltakere per testdag.",
     "title": "Testdag",
     "plural": "Testdager",
     "intro": "Én økt, flere utøvere, flere stasjoner. Appen deler inn gruppene og sier hvem som er hvor, når.",

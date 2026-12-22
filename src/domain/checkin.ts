@@ -1,3 +1,4 @@
+import { athleteNames, teamRoster } from '@/domain/athleteName'
 import type { StoredAthlete, StoredDiaryEntry } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 
@@ -147,7 +148,7 @@ export function teamCheckins(people: { id: string; name: string; checkins: Check
 /** Die Check-ins der lokal geführten Athleten eines Trainers. */
 export function teamCheckinsLocal(athletes: StoredAthlete[], asOf: Date = new Date()): TeamCheckins {
   return teamCheckins(
-    athletes.filter((a) => !a.archived).map((a) => ({ id: a.id, name: a.name || a.profile.firstName || '', checkins: checkinsOf(a.diary) })),
+    teamRoster(athletes).map((a) => ({ id: a.id, name: athleteNames(athletes).get(a.id) ?? '', checkins: checkinsOf(a.diary) })),
     asOf,
   )
 }

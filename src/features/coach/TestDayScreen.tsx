@@ -1,3 +1,5 @@
+import { useAthleteNames } from './useAthleteNames'
+import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -12,7 +14,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { TEST_BATTERIES } from '@/data/testBatteries'
 import { getTest } from '@/data/testCatalog'
-import { runPlan } from '@/domain/testDay'
+import { MAX_PARTICIPANTS, runPlan } from '@/domain/testDay'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { localDay } from '@/domain/diary'
@@ -30,7 +32,8 @@ export function TestDayScreen() {
   const locale = useLocale()
   const { role, athletes, testDays, saveTestDay } = useAppData()
 
-  const roster = useMemo(() => athletes.filter((a) => !a.archived), [athletes])
+  const roster = useMemo(() => teamRoster(athletes), [athletes])
+  const nameOf = useAthleteNames()
   const [open, setOpen] = useState(false)
   const [title, setTitle] = useState('')
   const [plannedOn, setPlannedOn] = useState(() => localDay())
@@ -42,7 +45,9 @@ export function TestDayScreen() {
 
   const battery = TEST_BATTERIES.find((b) => b.slug === batterySlug) ?? null
   const stations = battery?.testSlugs ?? []
-  const canCreate = stations.length > 0 && picked.length > 0
+  // Mehr nimmt der Speicher nicht an: ein grösserer Testtag ginge beim nächsten Laden verloren.
+  const tooMany = picked.length > MAX_PARTICIPANTS
+  const canCreate = stations.length > 0 && picked.length > 0 && !tooMany
 
   const create = () => {
     if (!canCreate) return
@@ -183,7 +188,7 @@ export function TestDayScreen() {
                         )
                       }
                     />
-                    {athlete.name || athlete.profile.firstName || athlete.id}
+                    {nameOf(athlete.id)}
                   </label>
                 )
               })}
@@ -200,6 +205,9 @@ export function TestDayScreen() {
             )}
             {picked.length === 0 && (
               <p className="mt-1 text-[12px] text-ink-muted">{t('testDay.needParticipants')}</p>
+            )}
+            {tooMany && (
+              <p role="alert" className="mt-1 text-[12px] text-critical">{t('testDay.tooMany', { max: MAX_PARTICIPANTS })}</p>
             )}
             <Button variant="primary" className="mt-3" disabled={!canCreate} onClick={create}>
               {t('testDay.create')}
@@ -227,7 +235,7 @@ export function TestDayScreen() {
                       <p className="text-[12px] text-ink-muted">
                         {formatDate(day.plannedOn, locale)} ·{' '}
                         {t('testDay.stations')}: {plan.stations.length} ·{' '}
-                        {t('testDay.participants')}: {day.athleteIds.length}
+                        {t('testDay.participants')}: {day.athleteIds.filter((id) => athletes.some((a) => a.id === id)).length}
                         {day.completedAt
                           ? ` · ${t('testDay.completed', { date: formatDate(day.completedAt, locale) })}`
                           : ''}

@@ -1,3 +1,4 @@
+import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { judgeChange, typicalErrorPercent } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
@@ -136,9 +137,9 @@ export function coachProof(
 ): CoachProof {
   const to = asOf.getTime()
   const from = to - windowDays * 86_400_000
+  const names = athleteNames(athletes)
 
-  const perAthlete: AthleteProof[] = athletes
-    .filter((a) => !a.archived)
+  const perAthlete: AthleteProof[] = teamRoster(athletes)
     .map((athlete) => {
       const changes = changesFor(athlete.results, from, to)
       const results = athlete.results.filter((r) => {
@@ -148,7 +149,7 @@ export function coachProof(
       const gains = changes.filter((c) => c.verdict === 'gain')
       return {
         athleteId: athlete.id,
-        name: athlete.name || athlete.profile.firstName || '',
+        name: names.get(athlete.id) ?? '',
         results,
         testsCompared: changes.length,
         gains: gains.length,

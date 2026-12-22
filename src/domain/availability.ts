@@ -1,3 +1,4 @@
+import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { readinessScore } from '@/domain/readiness'
 import { radarProfile } from '@/lib/scoring'
 import { limiters } from '@/domain/insights'
@@ -69,15 +70,15 @@ function median(values: number[]): number | null {
 }
 
 export function availabilitySignals(athletes: StoredAthlete[]): AvailabilitySignal[] {
-  return athletes
-    .filter((a) => !a.archived)
+  const names = athleteNames(athletes)
+  return teamRoster(athletes)
     .map((athlete): AvailabilitySignal => {
       const scored = athlete.assessments
         .filter((a) => a.readiness != null)
         .sort((a, b) => a.performedOn.localeCompare(b.performedOn))
         .map((a) => ({ on: a.performedOn, score: readinessScore(a.readiness).score }))
         .filter((e): e is { on: string; score: number } => e.score != null)
-      const name = athlete.name || athlete.profile.firstName || ''
+      const name = names.get(athlete.id) ?? ''
       if (scored.length < AVAILABILITY_MIN_POINTS) {
         return {
           athleteId: athlete.id,
@@ -129,8 +130,8 @@ function daysBetween(from: string, to: string): number {
 
 export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date()): NewcomerSignal[] {
   const out: NewcomerSignal[] = []
-  for (const athlete of athletes) {
-    if (athlete.archived) continue
+  const names = athleteNames(athletes)
+  for (const athlete of teamRoster(athletes)) {
     const scored = athlete.results.filter((r) => r.score != null)
     if (scored.length === 0) continue
     const firstAt = scored.map((r) => r.performedAt).sort()[0]
@@ -154,7 +155,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
     const limiter = limiters(axes, athlete.results)[0] ?? null
     out.push({
       athleteId: athlete.id,
-      name: athlete.name || athlete.profile.firstName || '',
+      name: names.get(athlete.id) ?? '',
       firstOn: firstAt.slice(0, 10),
       daysSinceFirst,
       results: scored.length,

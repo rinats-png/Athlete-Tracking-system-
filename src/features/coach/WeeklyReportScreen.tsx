@@ -1,3 +1,5 @@
+import { useAthleteNames } from './useAthleteNames'
+import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -23,7 +25,8 @@ export function WeeklyReportScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { athletes } = useAppData()
-  const active = athletes.filter((a) => !a.archived)
+  const active = teamRoster(athletes)
+  const nameOf = useAthleteNames()
   const [id, setId] = useState<string | null>(null)
   const [recipient, setRecipient] = useState<Recipient>('athlete')
   const [note, setNote] = useState('')
@@ -40,7 +43,7 @@ export function WeeklyReportScreen() {
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)
   const name = (slug: unknown) => pick(getTest(String(slug))?.name, locale) ?? String(slug)
   const num = (v: unknown, digits = 1) => formatNumber(Number(v), locale, digits)
-  const who = athlete.name || athlete.profile.firstName || t('coach.unnamed')
+  const who = nameOf(athlete.id)
 
   const line = (f: Fact): string | null => {
     const p = f.params
@@ -98,7 +101,7 @@ export function WeeklyReportScreen() {
           <select data-testid="report-athlete" value={athlete.id} onChange={(e) => { setId(e.target.value); setChecked(false); setCopied(false) }} className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]">
             {active.map((a) => (
               <option key={a.id} value={a.id}>
-                {a.name || a.profile.firstName || t('coach.unnamed')}
+                {nameOf(a.id)}
               </option>
             ))}
           </select>

@@ -1,3 +1,5 @@
+import { useAthleteNames } from './useAthleteNames'
+import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -34,7 +36,8 @@ export function AthleteCompare() {
   const locale = useLocale()
   const { role, athletes, data } = useAppData()
 
-  const roster = useMemo(() => athletes.filter((a) => !a.archived), [athletes])
+  const roster = useMemo(() => teamRoster(athletes), [athletes])
+  const nameOf = useAthleteNames()
   const [picked, setPicked] = useState<string[]>(() => roster.slice(0, 2).map((a) => a.id))
 
   const selected = useMemo(() => roster.filter((a) => picked.includes(a.id)), [roster, picked])
@@ -96,7 +99,7 @@ export function AthleteCompare() {
                     )
                   }
                 />
-                {athlete.name || athlete.profile.firstName || athlete.id}
+                {nameOf(athlete.id)}
               </label>
             )
           })}
@@ -116,7 +119,7 @@ export function AthleteCompare() {
                     <th className="label-tag px-3 py-2 font-semibold">{t('compare.axes')}</th>
                     {selected.map((a) => (
                       <th key={a.id} className="label-tag px-3 py-2 font-semibold">
-                        {a.name || a.profile.firstName || a.id}
+                        {nameOf(a.id)}
                       </th>
                     ))}
                   </tr>
@@ -159,6 +162,7 @@ export function AthleteCompare() {
 function TestBlock({ comparison, locale }: { comparison: TestComparison; locale: AppLocale }) {
   const { t } = useTranslation()
   const test = getTest(comparison.slug)
+  const nameOf = useAthleteNames()
   if (!test) return null
 
   return (
@@ -188,7 +192,7 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
                 <tr key={entry.athleteId} className="border-b border-line/60">
                   <td className="px-3 py-2">
                     <span className="readout mr-2">{entry.rank}</span>
-                    {entry.name}
+                    {nameOf(entry.athleteId)}
                   </td>
                   <td className="readout px-3 py-2">
                     {shown.value}

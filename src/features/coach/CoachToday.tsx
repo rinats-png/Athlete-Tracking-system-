@@ -1,3 +1,4 @@
+import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -270,7 +271,8 @@ function CheckinsCard() {
     }
   }, [])
   const team = useMemo(() => {
-    const own = athletes.filter((a) => !a.archived).map((a) => ({ id: a.id, name: a.name || a.profile.firstName || '', checkins: checkinsOf(a.diary) }))
+    const names = athleteNames(athletes)
+    const own = teamRoster(athletes).map((a) => ({ id: a.id, name: names.get(a.id) ?? '', checkins: checkinsOf(a.diary) }))
     const ids = new Set(own.map((p) => p.id))
     return teamCheckins([...own, ...linked.filter((p) => !ids.has(p.id))])
   }, [athletes, linked])

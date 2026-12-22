@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Attendance",
+    "attendanceHint": "Untick anyone who is absent: they then count neither in the schedule nor in the progress.",
+    "presentOf": "{{present}} of {{total}} taking part",
+    "tooMany": "At most {{max}} participants per test day.",
     "title": "Test day",
     "plural": "Test days",
     "intro": "One session, several athletes, several stations. The app splits the groups and says who is where, when.",

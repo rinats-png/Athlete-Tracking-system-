@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Teilnahme",
+    "attendanceHint": "Wer fehlt, abwählen: zählt dann weder im Laufplan noch im Fortschritt.",
+    "presentOf": "{{present}} von {{total}} nehmen teil",
+    "tooMany": "Höchstens {{max}} Teilnehmende je Testtag.",
     "title": "Testtag",
     "plural": "Testtage",
     "intro": "Ein Termin, mehrere Athleten, mehrere Stationen. Die App teilt die Gruppen ein und sagt, wer wann wo steht.",

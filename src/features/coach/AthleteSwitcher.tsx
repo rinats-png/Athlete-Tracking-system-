@@ -1,3 +1,4 @@
+import { useAthleteNames } from './useAthleteNames'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -19,13 +20,13 @@ export function AthleteSwitcher() {
   const { t } = useTranslation()
   const { role, athletes, activeAthleteId, switchAthlete, addAthlete } = useAppData()
   const [open, setOpen] = useState(false)
+  const nameOf = useAthleteNames()
 
   if (role !== 'coach') return null
 
   const visible = athletes.filter((a) => !a.archived)
   const active = athletes.find((a) => a.id === activeAthleteId)
-  const label = (athlete: (typeof athletes)[number]) =>
-    athlete.name || athlete.profile.firstName || t('coach.unnamed')
+  const label = (athlete: (typeof athletes)[number]) => nameOf(athlete.id)
 
   return (
     <div className="relative">

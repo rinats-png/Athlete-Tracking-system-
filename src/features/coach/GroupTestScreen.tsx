@@ -1,3 +1,5 @@
+import { useAthleteNames } from './useAthleteNames'
+import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -54,10 +56,16 @@ export function GroupTestScreen() {
   const [written, setWritten] = useState<number | null>(null)
 
   const test = slug ? getTest(slug) : undefined
-  const active = useMemo(() => athletes.filter((a) => !a.archived), [athletes])
+  // Gehört die Station zu einem Testtag, stehen nur dessen Teilnehmende in
+  // der Liste (abwesende nicht); sonst das Team ohne Archivierte und Eigenprofil.
+  const active = useMemo(() => {
+    const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(slug))
+    return dayPlan ? athletes.filter((a) => !a.archived && dayPlan.athleteIds.includes(a.id)) : teamRoster(athletes)
+  }, [athletes, testDays, day, slug])
+  const nameOf = useAthleteNames()
   const stats = useMemo(
-    () => (written != null && slug ? groupStats(athletes, slug, day) : null),
-    [written, athletes, slug, day],
+    () => (written != null && slug ? groupStats(active, slug, day) : null),
+    [written, active, slug, day],
   )
 
   if (role !== 'coach') {
@@ -79,24 +87,28 @@ export function GroupTestScreen() {
   const save = () => {
     if (!test) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
-    // Die Werte stehen in derselben Reihenfolge wie `athletes` — die Aktion
-    // schreibt athletenweise in EINEM Vorgang.
-    const values = athletes.map((athlete) => {
+    // Die Werte stehen je Personen-ID — die Aktion schreibt sie in EINEM Vorgang.
+    const values: Record<string, Record<string, number>> = {}
+    for (const athlete of active) {
       const value = entries[athlete.id]
+      if (value == null) continue
       // Bei einem nachweislich minderjaehrigen Athleten ohne Einwilligung
       // wird nicht geschrieben — auch nicht "aus Versehen" im Zug einer
       // Gruppe, wo es niemandem auffiele.
-      if (!consentStatus(athlete).mayRecord) return {}
+      if (!consentStatus(athlete).mayRecord) continue
       // Nach abgelaufener Frist: neue Athleten erst nach dem Stufenwechsel.
       // Wer im Abojahr schon gezählt ist, wird weiter gemessen.
-      if (!billing.mayMeasure(athlete)) return {}
-      return value == null ? {} : { [test.primaryMetric]: value }
-    })
+      if (!billing.mayMeasure(athlete)) continue
+      values[athlete.id] = { [test.primaryMetric]: value }
+    }
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl
     // sie einmal erfasst wurden.
     const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(test.slug))
     setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions))
+    // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
+    // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
+    setEntries({})
   }
 
   return (
@@ -173,11 +185,11 @@ export function GroupTestScreen() {
             {active.map((athlete) => (
               <li key={athlete.id} className="flex items-center gap-3 px-4 py-2">
                 <span className="w-2/5 min-w-0 truncate text-[14px]">
-                  {athlete.name || t('group.unnamed')}
+                  {nameOf(athlete.id)}
                 </span>
                 <div className="flex-1">
                   <NumberField
-                    label={athlete.name || t('group.unnamed')}
+                    label={nameOf(athlete.id)}
                     unit={test.primaryUnit}
                     value={entries[athlete.id] ?? null}
                     onChange={(value) =>

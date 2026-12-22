@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Asistencia",
+    "attendanceHint": "Desmarca a quien falte: no contará en el plan ni en el progreso.",
+    "presentOf": "Participan {{present}} de {{total}}",
+    "tooMany": "Máximo {{max}} participantes por jornada de pruebas.",
     "title": "Jornada de test",
     "plural": "Jornadas de test",
     "intro": "Una sesión, varios atletas, varias estaciones. La app reparte los grupos y dice quién está dónde y cuándo.",

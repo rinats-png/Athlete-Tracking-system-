@@ -1,3 +1,5 @@
+import { useAthleteNames } from './useAthleteNames'
+import { teamRoster } from '@/domain/athleteName'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -9,7 +11,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
-import { progressOf, roundWindow, runPlan, stationForGroup } from '@/domain/testDay'
+import { MAX_PARTICIPANTS, progressOf, roundWindow, runPlan, stationForGroup } from '@/domain/testDay'
 import { kioskSupported } from '@/domain/kiosk'
 import { procedureFor } from '@/data/testProcedure'
 import { formatDate } from '@/lib/format'
@@ -39,10 +41,11 @@ export function TestDayDetailScreen() {
   const plan = useMemo(() => (day ? runPlan(day) : null), [day])
   const progress = useMemo(() => (day ? progressOf(day, athletes) : []), [day, athletes])
 
-  const nameOf = (athleteId: string) => {
-    const athlete = athletes.find((a) => a.id === athleteId)
-    return athlete?.name || athlete?.profile.firstName || athleteId
-  }
+  const nameOf = useAthleteNames()
+
+  // Team plus alle, die schon eingetragen sind (auch inzwischen Archivierte).
+  const invitable = athletes.filter((a) => day?.athleteIds.includes(a.id) || teamRoster([a]).length > 0)
+  const present = invitable.filter((a) => day?.athleteIds.includes(a.id))
 
   if (role !== 'coach' || !day || !plan) {
     return (
@@ -171,6 +174,40 @@ export function TestDayDetailScreen() {
         </p>
       </Panel>
 
+      {/* --- Wer mitmacht ---------------------------------------------- */}
+      <Panel className="mb-4 no-print">
+        <PanelHeader title={t('testDay.attendance')} note={t('testDay.attendanceHint')} />
+        <div className="px-4 py-3">
+          <p className="text-[13px] text-ink-secondary" data-testid="testday-present">
+            {t('testDay.presentOf', { present: present.length, total: invitable.length })}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {invitable.map((athlete) => {
+              const on = day.athleteIds.includes(athlete.id)
+              return (
+                <label
+                  key={athlete.id}
+                  className={`flex min-h-11 cursor-pointer items-center gap-2 border px-3 text-[13px] ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={on}
+                    disabled={!on && day.athleteIds.length >= MAX_PARTICIPANTS}
+                    onChange={() =>
+                      saveTestDay({
+                        ...day,
+                        athleteIds: on ? day.athleteIds.filter((x) => x !== athlete.id) : [...day.athleteIds, athlete.id],
+                      })
+                    }
+                  />
+                  {nameOf(athlete.id)}
+                </label>
+              )
+            })}
+          </div>
+        </div>
+      </Panel>
+
       {/* --- Stationen mit Fortschritt --------------------------------- */}
       <Panel className="mb-4 no-print">
         <PanelHeader title={t('testDay.stations')} note={t('testDay.sheetsHint')} />
@@ -253,7 +290,7 @@ export function TestDayDetailScreen() {
             day={day}
             number={station.number}
             slug={station.slug}
-            names={day.athleteIds.map(nameOf)}
+            names={day.athleteIds.filter((id) => athletes.some((a) => a.id === id)).map(nameOf)}
             locale={locale}
           />
         ))}

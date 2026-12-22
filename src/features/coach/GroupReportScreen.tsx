@@ -1,3 +1,4 @@
+import { teamRoster } from '@/domain/athleteName'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -31,7 +32,7 @@ export function GroupReportScreen() {
   const locale = useLocale()
   const { role, athletes, data } = useAppData()
 
-  const roster = useMemo(() => athletes.filter((a) => !a.archived), [athletes])
+  const roster = useMemo(() => teamRoster(athletes), [athletes])
   const stats = useMemo(
     () => groupAxisStats(roster, data.profile.disciplineId ?? null),
     [roster, data.profile.disciplineId],

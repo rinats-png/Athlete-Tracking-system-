@@ -1,0 +1,53 @@
+import type { StoredAthlete } from '@/lib/store/localStore'
+
+/**
+ * Namen und Kreis der betreuten Personen — an EINER Stelle.
+ *
+ * Zwei «Max Muster» müssen in Liste, Kiosk, Teamtest, Testtag und Bericht
+ * gleich heissen und trotzdem auseinanderzuhalten sein. Die Kennung dafür
+ * kommt aus der stabilen Personen-ID; die rohe ID erscheint nie als Name.
+ */
+
+/**
+ * Das Eigenprofil des Geräts: der erste, namenlose Athlet eines Bestands
+ * (`emptyAthlete`). Vom Trainer angelegte Personen tragen immer eine neue ID.
+ * Wer diesem Profil selbst einen Namen gibt, führt es als Athleten.
+ */
+export function isOwnProfile(a: Pick<StoredAthlete, 'id' | 'name'>): boolean {
+  return a.id === 'athlete-1' && !a.name.trim()
+}
+
+/** Die betreuten Personen: ohne Archivierte und ohne das Eigenprofil. Grundlage aller Teamzahlen. */
+export function teamRoster<T extends Pick<StoredAthlete, 'id' | 'name' | 'archived'>>(athletes: T[]): T[] {
+  return athletes.filter((a) => !a.archived && !isOwnProfile(a))
+}
+
+type Named = Pick<StoredAthlete, 'id' | 'name' | 'profile'>
+
+const baseName = (a: Named) =>
+  a.name.trim() || [a.profile?.firstName, a.profile?.lastName].filter(Boolean).join(' ').trim()
+
+const codeOf = (id: string, length: number) => id.replace(/[^a-z0-9]/gi, '').slice(-length).toUpperCase()
+
+/**
+ * Anzeigename je ID. Kommt ein Name (oder «ohne Namen») mehrfach vor, hängt
+ * eine kurze Kennung daran. Gerechnet wird über den GANZEN Bestand, auch
+ * Archivierte: so heisst eine Person auf jedem Bildschirm gleich.
+ */
+export function athleteNames(athletes: Named[], unnamed = ''): Map<string, string> {
+  const groups = new Map<string, Named[]>()
+  for (const a of athletes) {
+    const key = baseName(a).toLocaleLowerCase()
+    groups.set(key, [...(groups.get(key) ?? []), a])
+  }
+  const names = new Map<string, string>()
+  for (const group of groups.values()) {
+    let length = 4
+    while (length < 36 && new Set(group.map((a) => codeOf(a.id, length))).size < group.length) length++
+    for (const a of group) {
+      const base = baseName(a) || unnamed
+      names.set(a.id, group.length > 1 ? `${base} #${codeOf(a.id, length)}`.trim() : base)
+    }
+  }
+  return names
+}
