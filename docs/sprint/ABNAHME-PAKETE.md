@@ -60,7 +60,7 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | A07 | **nicht abnahmefähig** (geringer Mangel A07-1) | 159 von 159 Zahlen stimmen mit Table 3 und 4 im Verlags-PDF (UniSC Research Bank) überein; die drei fehlenden sind dort verdruckt. 8 Sprachen, 320 px, hell/dunkel, ohne Netz, fünf Wiederholungen und fehlendes Gewicht geprüft; `abnahme-kraftdreikampf` |
 | A08 | **nicht abnahmefähig** (Nachweis fehlt: Firefox, WebKit) | Mängel A08-2 bis A08-13; der Datenverlust A08-1 ist behoben (Nachprüfung unten). Kein Abgleich der Anleitungen mit den Originalquellen; `abnahme-anleitungen` |
 | A09 | **nicht abnahmefähig** | Mängel A09-1 bis A09-4; Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
-| A10 | **nicht abnahmefähig** | T1 bis T7, T9, T11 nach den Audit-Schritten behoben; T8 und T10 nur teilweise (A10-1, A10-2); T12 und T13 auf dem Prüfstand noch offen; `abnahme-training` |
+| A10 | **nicht abnahmefähig** | T1 bis T7, T9, T11 nach den Audit-Schritten behoben; T8 und T10 nur teilweise (A10-1, A10-2); T12 und T13 seither behoben; `abnahme-training` |
 | A11 | **nicht abnahmefähig** | Formelschutz selbst hält für `=`, `+`, `-`, `@`, Tabulator, Zeilenumbruch; negative Zahlen bleiben Zahlen. Wiedereinlesen ist nicht verlustfrei (A11-1, A11-3, A11-4); `abnahme-csv` |
 | A12 | **nicht prüfbar** (Messung am Telefon fehlt), in Chromium kein Mangel | 20 Laufanalysen je Bau, JS-Objekte: vorher +13,8 ± 0,9 KB je Analyse, nachher +0,5 ± 0,1 KB. Punkte bei 22 von 22 Bildern bitgleich, CPU und GPU. Der gesamte JS-Speicher wächst in beiden Bauten weiter (0,063 und 0,052 MB je Analyse), Ursache nicht geklärt. Im Prüfvideo der Messung wurde keine Person erkannt |
 
@@ -69,8 +69,12 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | Gegenstand | Ergebnis | Beleg |
 |---|---|---|
 | Versuchstabelle, 14 Tests | **behoben**, kein Mangel gefunden | Jeder der 14 Tests im Browser: alle Zahlenfelder mit verschiedenen Werten gefüllt, der gespeicherte Bestand ist gleich, keine Tabelle mehr angeboten; `abnahme-versuche`, 14 Fälle. Nicht geprüft: Altbestand, der mit der alten Tabelle entstand; ein Hinweis dazu fehlt in der App |
+| Trainingsfehler T12, T13 | **behoben** | «Rückgängig» stellt den alten Stand her und verschwindet danach; freie Rudereinheit wird als Ausdauer gebucht; `abnahme-training` |
+| Bibliothekspläne als Datei (T6, Plandatei Fassung 2) | **behoben**, verlustfrei | Alle 16 Pläne über die Oberfläche ausgegeben und wieder eingelesen: Tag, Wochen, Titel, Ziel und alle Vorgaben gleich; Vorlage und Zuweisung sind frei |
+| Zugewiesener Regelplan (A10-4) | **besteht weiter** | Einheiten kommen leer an, ohne Sportart im Profil und ebenso ohne erfasste Trainingsjahre |
 | Neue Referenzen: VO2max (HUNT 3, AMCOHF), CMJ (Koivunen, Lesinski), Standweitsprung (MoMo, Krichen) | **Zahlen richtig** | 73 Einträge, 446 Zahlen samt n maschinell gegen die Verlagstabellen, MoMo gegen die Zusatzdatei (Prüfsumme gleich): 0 Abweichungen |
 | Yo-Yo IR1 (Schmitz) | **Zahlen richtig** | 8 Einträge: Mittel, SD und n in Abbildung 2 des Originals selbst gelesen |
+| Übrige Mängel A01 bis A05, A07 bis A11 | **bestehen weiter** | Alle 58 Mangelfälle ohne die Kennzeichnung «erwartet rot» wiederholt und jede Fehlermeldung gelesen: jeder scheitert aus dem unten beschriebenen Grund. Behoben sind nur A05-3 und A08-1 |
 
 Die neun ausgelassenen Marken (sieben bei Lesinski, zwei bei AMCOHF) stehen im Original; das Auslassen ist in `EINBAU.md` begründet
 und nimmt nur Aussagen weg. Lizenz CC BY 4.0 bei allen sieben Arbeiten im Original vermerkt. Messverfahren gelesen: Kontaktmatte, Hände an den Hüften
