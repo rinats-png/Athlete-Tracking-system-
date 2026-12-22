@@ -23,4 +23,3 @@ Die Einordnung stammt von einer KI. **Eine fachliche Freigabe durch einen Mensch
 - Fachperson prüft Übungstexte, Hebelstufen und den 505-Test.
 - Bilder für die vier Übungen und den 505-Test ([Bildauftrag](../bildauftrag.md)); bis dahin steht das neutrale Bild.
 - Der Rechner steht im Übungsdetail und ist deshalb nur im Bau mit Trainingsplan erreichbar.
-- Copenhagen-Adduktion: «höchst-intensivste Adduktoren-Übung» steht weiter ohne Quelle im Text.

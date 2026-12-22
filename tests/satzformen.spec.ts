@@ -285,6 +285,8 @@ test.describe('Im freien Training', () => {
   })
 
   test('Grenze je Training: 180 geplante Sätze bleiben stehen, der 161. wird nicht abgehakt', async ({ page }) => {
+    // 180 Sätze anlegen und 160 einzeln abhaken: rund 0,1 s je Klick.
+    test.setTimeout(90_000)
     await openGuest(page)
     await page.goto('/plan/frei/neu')
     for (let i = 0; i < 9; i++) {

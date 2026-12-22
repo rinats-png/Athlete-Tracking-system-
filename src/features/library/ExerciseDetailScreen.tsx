@@ -74,7 +74,7 @@ export function ExerciseDetailScreen() {
             </ol>
             {x.cues && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.cues')}</span><br />{x.cues}</p>}
             {/* Winkel sind Technik, keine Dosis. */}
-            {/\d/.test(`${x.steps.join(' ')} ${x.cues ?? ''}`.replace(/\d[\d–-]*\s*°/g, '')) && <p className="mt-3 text-[12px] text-ink-secondary" data-testid="ex-dose-note">{t('lib.doseNote')}</p>}
+            {/\d/.test(`${x.steps.join(' ')} ${x.cues ?? ''} ${x.errors ?? ''}`.replace(/\d[\d–-]*\s*°/g, '')) && <p className="mt-3 text-[12px] text-ink-secondary" data-testid="ex-dose-note">{t('lib.doseNote')}</p>}
             {x.errors && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.errors')}</span><br />{x.errors}</p>}
           </div>
         </Panel>
