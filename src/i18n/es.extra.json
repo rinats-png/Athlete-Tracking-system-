@@ -2545,7 +2545,7 @@
       "apply": "Analizar de nuevo",
       "captureWhy": "Solo hace falta si el vídeo se reproduce a cámara lenta y el archivo no indica la frecuencia de grabación. Entonces todos los tiempos se convierten a tiempo real.",
       "effective": "Frecuencia de imagen efectiva",
-      "effectiveSub": "imágenes leídas por segundo de tiempo real, huecos incluidos; separación mediana: {{nominal}} imágenes/s",
+      "effectiveSub": "imágenes leídas por segundo de tiempo real, huecos incluidos; la separación sin huecos equivale a {{nominal}} imágenes/s",
       "missing": "Imágenes que faltan",
       "missingSub": "{{missing}} imágenes en {{gaps}} huecos; sin persona detectada: {{noPerson}}",
       "intervals": "Variación de la separación entre imágenes",

@@ -2545,7 +2545,7 @@
       "apply": "Opnieuw analyseren",
       "captureWhy": "Alleen nodig als de video in slowmotion wordt afgespeeld en het bestand de opnamesnelheid niet vermeldt. Alle tijden worden dan omgerekend naar echte tijd.",
       "effective": "Effectieve beeldsnelheid",
-      "effectiveSub": "gelezen beelden per seconde echte tijd, gaten meegerekend; mediane afstand: {{nominal}} beelden/s",
+      "effectiveSub": "gelezen beelden per seconde echte tijd, gaten meegerekend; de beeldafstand zonder gaten komt overeen met {{nominal}} beelden/s",
       "missing": "Ontbrekende beelden",
       "missingSub": "{{missing}} beelden in {{gaps}} gaten; zonder herkende persoon: {{noPerson}}",
       "intervals": "Schommeling van de beeldafstanden",

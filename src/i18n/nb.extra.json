@@ -2545,7 +2545,7 @@
       "apply": "Analyser på nytt",
       "captureWhy": "Bare nødvendig hvis videoen spilles av i sakte film og filen ikke oppgir opptaksfrekvensen. Alle tider regnes da om til sanntid.",
       "effective": "Effektiv bildefrekvens",
-      "effectiveSub": "leste bilder per sekund sanntid, hull medregnet; median avstand: {{nominal}} bilder/s",
+      "effectiveSub": "leste bilder per sekund sanntid, hull medregnet; bildeavstanden uten hull tilsvarer {{nominal}} bilder/s",
       "missing": "Manglende bilder",
       "missingSub": "{{missing}} bilder i {{gaps}} hull; uten gjenkjent person: {{noPerson}}",
       "intervals": "Variasjon i bildeavstander",

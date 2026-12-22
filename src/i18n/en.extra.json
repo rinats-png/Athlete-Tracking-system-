@@ -2545,7 +2545,7 @@
       "apply": "Analyse again",
       "captureWhy": "Only needed if the video plays in slow motion and the file does not state the capture rate. All times are then converted to real time.",
       "effective": "Effective frame rate",
-      "effectiveSub": "frames read per second of real time, gaps included; median spacing: {{nominal}} frames/s",
+      "effectiveSub": "frames read per second of real time, gaps included; frame spacing without gaps corresponds to {{nominal}} frames/s",
       "missing": "Missing frames",
       "missingSub": "{{missing}} frames in {{gaps}} gaps; without a detected person: {{noPerson}}",
       "intervals": "Variation of frame spacing",

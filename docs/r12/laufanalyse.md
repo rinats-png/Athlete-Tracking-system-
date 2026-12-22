@@ -1,6 +1,6 @@
 # R12.10 Professionelle Laufanalyse aus dem Video
 
-Stand: R12.10, Auswertungsfassung `GAIT_ANALYSIS_VERSION = 1.2.0`.
+Stand: R12.10, Auswertungsfassung `GAIT_ANALYSIS_VERSION = 1.2.1`.
 **Entwicklungsstufe 3 (synthetisch geprüft)** für alles, was hier steht. Keine Kennzahl ist an echten Aufnahmen
 geprüft (Stufe 4), keine gegen ein Referenzsystem validiert (Stufe 5), nichts auf einem echten Telefon verifiziert
 (Stufe 6). Jeder Wert erscheint mit Band (95 %) und dem Hinweis «nicht validiert».
@@ -51,11 +51,24 @@ Winkelhilfen rechnen mit dem Skelettmodul `src/domain/skeleton` (R12.4: `signedA
 
 ## 2. Zeitbasis
 
+**Bildabstand:** Median der Abstände. Fehlt die Hälfte der Bilder oder mehr, ist der Median selbst schon eine Lücke;
+dann zählt der kleinste Abstand, sofern (eigene Setzungen) mindestens 90 % der Abstände (± 0,2) Vielfache davon sind
+und mindestens die Hälfte benachbarter Abstände verschieden lang ist. Die zweite Bedingung trennt Ausfall von einer
+abschnittsweise wechselnden Bildrate wie 30/60. Sonst bleibt es beim Median. Das Fehlerband rechnet mit derselben
+Bildrate und demselben Ausfall. Über 50 % *gemessenem* Ausfall gibt es keinen Wert, von der Seite wie von vorn.
+
+Grenzen der Messung (künstliche Läufer, nicht an echten Videos geprüft):
+
+- Zu klein gemessen, die Sperre greift dann nicht sicher: Ausfall bei zugleich schwankender Bildrate (ab etwa 0,15);
+  regelmäßig fehlende Bilder (jedes zweite oder dritte, auch nur in Abschnitten).
+- Zu groß gemessen, es fehlen dann Werte: wechselnde Bildrate mit echtem Ausfall ab etwa 30 %; Wechsel alle ein bis zwei
+  Bilder; wechselnde Bildrate, wenn die schnellen Abstände in der Mehrheit sind (so schon vor Fassung 1.2.1).
+
 | Größe | Bestimmung |
 |---|---|
 | Bildzeitpunkte | `mediaTime` je gelesenem Bild; gleiche oder rückläufige Zeitstempel = dasselbe Bild (gezählt, verworfen) |
-| Bildrate laut Datei | 1 / Median der Bildabstände |
-| Lücke | Abstand > 1,5 × Median (`GAP_FACTOR`); fehlende Bilder je Lücke = round(Abstand / Median) − 1 |
+| Bildrate laut Datei | 1 / Bildabstand (siehe oben) |
+| Lücke | Abstand > 1,5 × Bildabstand (`GAP_FACTOR`); fehlende Bilder je Lücke = round(Abstand / Bildabstand) − 1 |
 | fehlende Bilder | beim Lesen verloren + ohne erkannte Person + Lücken; Anteil an allen erwarteten Bildern |
 | wirksame Bildrate | Bilder mit Messwert / Dauer — daran hängen alle Mindestbildraten (§4), nicht an der Dateirate |
 | variable Bildrate | Variationskoeffizient der regulären Abstände > 5 % (`VARIABLE_JITTER`) |
@@ -135,7 +148,7 @@ gemessenen Punktrauschen und den Störungen des Videos (fehlende Bilder, schwank
 R11.9 O2). Die Wahrheit ist bekannt; gezeigt wird die Abweichung als Band.
 
 **Außerhalb des nachgebildeten Bereichs kein Band (Fassung 1.2.0, eigene Setzung, nicht wissenschaftlich geprüft).**
-Entspricht das gemessene Rauschen mehr als 25 px der Prüffigur, fehlt der Rauschwert, sind mehr als 60 % der Bilder
+Entspricht das gemessene Rauschen mehr als 25 px der Prüffigur, fehlt der Rauschwert, sind mehr als 50 % der Bilder
 weg oder mehr als 60 % der Beinpunkte unsicher, oder schwanken die Abstände um mehr als 0,45, wird kein zweiter Lauf
 gerechnet: kein Band, also kein Wert (`no_band`). Früher wurde auf diese Grenzen gekappt oder ersatzweise mit 3 px
 gerechnet; das Band war dann zu schmal. Auch innerhalb der Grenzen bleibt das Band eine Untergrenze.
