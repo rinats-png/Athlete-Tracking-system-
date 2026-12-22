@@ -14,12 +14,10 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Was | Wartet auf |
 |---|---|
 | 15 neue Fehler im Abgleich (F1–F4 in der Browserprüfung, Nr. 1–11 in `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`), davon 1 kritisch: Löschen während eines laufenden Abgleichs; Szenario 21 (Kontowechsel) rot | Entwicklung (läuft), danach neue unabhängige Prüfung und voller Echtlauf |
-| Versuchstabelle überschreibt bei zusammengesetzten Tests ein Pflichtfeld (P0) | Entwicklung (läuft) |
 | Rolle «Beides»: Trennung vom Teambestand und Pro-Funktionen im Trainertarif entschieden, noch nicht gebaut; rechtliche Prüfung bleibt nötig | Sitzung Supabase |
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
-## Stand 22.12. — Audit Training (Zweig `cloud/p1-training`)
 ## Stand 22.12. — Audit Training (Zweige `cloud/p1-training`, `cloud/p1-plandatei`)
 
 T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `tests/trainingAudit.spec.ts`. Die Plandatei hat eine zweite Fassung (`docs/training-engine.md`, «Plan als Datei»): Bibliothekspläne gehen wieder ohne Verlust in Datei, Vorlage und Zuweisung (`tests/planFileV2.spec.ts`), ohne Datenbankmigration.
@@ -94,10 +92,8 @@ Die eindeutigen Fälle sind berichtigt, die übrigen gelistet in [sprint/PROTOKO
 
 | Was | Wartet auf |
 |---|---|
-| Versuchstabelle überschreibt bei zusammengesetzten Tests (RSA, 3/5/10RM, Kraftausdauer 4×30 s u. a.) das erste Pflichtfeld | Entscheidung, dann eigener Auftrag |
 | Squat Jump (2 und 3 s), Griffkraft (sitzend/stehend), Schlagkraft nach Schlagart, Ausfallschritt-Zeit: als getrennte Varianten entschieden (22.12., 16:00) | Entwicklung (Sitzung Referenzen, läuft) |
 | Versuchstabelle behoben; früher mit Tabelle gespeicherte Ergebnisse der 14 Tests können ein falsches Feld tragen. Hinweis am Ergebnis in der App? | Nutzer |
-| Squat Jump (2 oder 3 s), Griffkraft (Pause, Dauer, Stellung), Ausfallschritt-Zeit, Schlagkraft ohne Schlagart | Fachentscheidung, neue Protokollfassung |
 
 ## Stand 22.12. — Speicher der Videoanalyse
 
@@ -158,7 +154,7 @@ Fremdvergleich jetzt bei **9 von 160 Tests** (vorher 2): neu Kniebeuge, Bankdrü
 
 ## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
 
-Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft bis 19, Stufe), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–21 und ab 22, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
+Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft: bis 17 mit Stufe, nur sitzend gemessen; 18 und 19 Orientierung), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–21 und ab 22, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
 
 | Was | Wartet auf |
 |---|---|

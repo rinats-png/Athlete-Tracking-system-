@@ -178,6 +178,10 @@ test('Gruppentest und Kiosk: eine Variante für die Station landet an jedem Erge
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
   })
   await page.goto('/trainer/gruppentest', { waitUntil: 'domcontentloaded' })
+  // Für einen ganzen Kader passt kein Vorschlag, der nur für ein Alter gilt.
+  await page.getByLabel('Test', { exact: false }).first().selectOption('grip_strength')
+  await expect(page.getByTestId('variant-posture')).toBeVisible()
+  await expect(page.getByTestId('variant-suggestion-posture')).toHaveCount(0)
   await page.getByLabel('Test', { exact: false }).first().selectOption('pull_up_max_reps')
   await page.getByTestId('variant-pullGrip').selectOption('1')
   await page.getByLabel('Mara', { exact: true }).fill('10')
@@ -213,6 +217,8 @@ test('Erste Angabe nach Messungen ohne Angabe: vor dem Speichern steht, dass ein
   // Beim Korrigieren bleibt erhalten, was diese App-Fassung nicht kennt.
   await page.goto('/ergebnis/alt', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Wert korrigieren' }).click()
+  await expect(page.getByTestId('variant-posture')).toBeVisible()
+  await expect(page.getByTestId('variant-suggestion-posture')).toHaveCount(0)
   await page.getByTestId('variant-posture').selectOption('2')
   await page.getByTestId('variant-posture').locator('xpath=ancestor::form').getByRole('button').first().click()
   await expect(page.getByTestId('result-variant').first()).toHaveText('Körperhaltung: Stehend')

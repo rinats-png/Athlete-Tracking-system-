@@ -127,8 +127,8 @@ export const PROTOKOLLHINWEIS: Record<string, NonNullable<ReferenceEntry['protoc
  * einzelnen Haltung und bleibt Orientierung.
  */
 const HINWEIS_SITZEND: NonNullable<ReferenceEntry['protocolNote']> = {
-  de: 'Die Quelle hat in diesem Alter sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand.',
-  en: 'At this age the source measured seated and counts the best value of both hands; shown here is the right hand.',
+  de: 'Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand.',
+  en: 'Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.',
 }
 const HINWEIS_GEMISCHT: NonNullable<ReferenceEntry['protocolNote']> = {
   de: 'Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung.',
