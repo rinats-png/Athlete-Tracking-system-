@@ -26,7 +26,7 @@ test.describe('Sportmodul (E14)', () => {
     await ueberMehr(page, 'Analyse')
     await page.getByRole('link', { name: /Die Zahlen deiner Sportart/ }).click()
     await expect(page.getByText('Keine Sportart im Profil')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Profil' }).first()).toBeVisible()
+    await expect(page.locator('main').getByRole('link', { name: 'Profil' }).first()).toBeVisible()
 
     await sportWaehlen(page, 'Marathon')
     expect((await bestand(page)).athletes[0].profile.sportCategoryId).toBe('running')

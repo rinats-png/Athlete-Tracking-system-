@@ -111,7 +111,7 @@ test('Bildschirm: Heute zeigt Veränderung, Lücke und nächsten Test; ohne Rohs
   const plan = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
   const tabs = ['Übersicht', 'Messen', 'Leistungsprofil', ...(plan ? ['Entwickeln'] : [])]
   const labels = [...tabs, ...(wide ? ['Mehr'] : ['Schnellaktionen öffnen', ...(plan ? [] : ['Profil'])])]
-  for (const label of labels) await expect(nav.getByRole('button', { name: label })).toBeVisible()
+  for (const label of labels) await expect(nav.getByRole('button', { name: label, exact: true })).toBeVisible()
   if (wide) await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
 })
 

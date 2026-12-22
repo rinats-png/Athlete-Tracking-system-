@@ -95,7 +95,7 @@ test.describe('Navigation dauerhaft erreichbar', () => {
 
   test('aktiver Eintrag folgt der Route und übersteht einen Reload', async ({ page }) => {
     await openDemo(page)
-    await page.getByTestId('dock-athletePerformance').click()
+    await page.getByRole('button', { name: /^Leistungs\u00ad?profil$/ }).first().click()
     await expect(page).toHaveURL(/\/performance$/)
 
     await page.reload({ waitUntil: 'domcontentloaded' })
