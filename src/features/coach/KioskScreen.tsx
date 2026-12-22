@@ -81,8 +81,6 @@ export function KioskScreen() {
   const selectedAthlete = roster.find((a) => a.id === selected) ?? null
   // Ausgelassene zählen nicht zum Nenner und werden nicht als nächste aufgerufen.
   const skipped = new Set(dayPlan ? roster.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
-  const settled = done.size + skipped.size
-  const planned = roster.length - skipped.size
 
   if (role !== 'coach') {
     return <EmptyState title={t('group.soloTitle')} body={t('group.soloBody')} action={<Button asChild variant="primary" size="md"><Link to="/profil">{t('coachDash.switchMode')}</Link></Button>} />
@@ -92,9 +90,15 @@ export function KioskScreen() {
   const preview = slug ? kioskResult(slug, inputs) : null
   const bestIdx = slug ? bestInputIndex(slug, inputs) : -1
   const blocked = (a: (typeof roster)[number]) => !consentStatus(a).mayRecord || !billing.mayMeasure(a)
+  // Gesperrte können keinen Wert bekommen: sie zählen nicht zum Nenner, sonst
+  // käme «alle gemessen» nie und «nächste offene» liefe ins Leere.
+  const locked = roster.filter((a) => blocked(a) && !done.has(a.id) && !skipped.has(a.id)).length
+  const settled = done.size + skipped.size + locked
+  const planned = roster.length - skipped.size - locked
   // Wer nach Sportart filtert, arbeitet diese Gruppe ab: «nächste offene» bleibt darin.
   const inSport = new Set(filter.sport ? roster.filter((a) => matchesRoster(a, '', '', filter.sport)).map((a) => a.id) : order)
   const callable = () => order.filter((id) => inSport.has(id) && !blocked(roster.find((a) => a.id === id)!))
+  const hasNext = callable().some((id) => !done.has(id) && !skipped.has(id))
 
   const pick1 = (id: string) => {
     setSelected(id)
@@ -192,10 +196,10 @@ export function KioskScreen() {
 
           {roster.length === 0 && <p className="py-6 text-[15px] text-ink-secondary">{t('group.noAthletes')}</p>}
 
-          {!selectedAthlete && roster.length > 0 && settled === roster.length && (
+          {!selectedAthlete && roster.length > 0 && settled === roster.length && locked < roster.length && (
             <div className="rounded-lg border border-line p-6 text-center" data-testid="kiosk-all-done">
               <p className="font-display text-[26px] font-semibold">{t('kiosk.allDone')}</p>
-              <p className="mt-1 text-[14px] text-ink-secondary">{t('kiosk.allDoneBody')}</p>
+              <p className="mt-1 text-[14px] text-ink-secondary">{locked > 0 ? t('kiosk.allDoneLocked', { count: locked }) : t('kiosk.allDoneBody')}</p>
               <Button asChild variant="primary" size="lg" className="mt-4"><Link to={dayPlan ? `/trainer/gruppenbericht?testtag=${dayPlan.id}` : '/trainer/gruppenbericht'}>{t('kiosk.report')}</Link></Button>
             </div>
           )}
@@ -216,7 +220,7 @@ export function KioskScreen() {
           {!selectedAthlete && roster.length > 0 && (
             <>
               <RosterFilter filter={filter} className="mb-3" />
-              {settled < roster.length && (
+              {hasNext && (
               <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={() => { const n = nextOpen(callable(), new Set([...done, ...skipped]), null); if (n) pick1(n) }} data-testid="kiosk-next-open">
                 {t('kiosk.nextOpen')}
                 <ChevronRight size={20} aria-hidden />

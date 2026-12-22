@@ -18,6 +18,22 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
+## Stand 22.12. — Forschung Welle 2: Messvarianten (Zweig `cloud/s-wissenschaft-ad`)
+
+Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtests als Zusatz. Ergebnis: `docs/forschung/welle2/varianten.md` und `varianten.json`, Tabellen in `werte/`. Je Quelle zwei getrennte Lesungen und ein Endurteil, durch KI-Agenten, nicht durch Menschen. In der App ist noch nichts eingebaut.
+
+| Was | Wartet auf |
+|---|---|
+| 19 Varianten als Referenz und 37 als Orientierung einbauen, jeweils mit den Auflagen im Eintrag | Sitzung Referenzen |
+| `taaa_test`: Die Quelle kennt keinen Punktwert. Umstellung auf Tritte je Intervall braucht eine Migration | Entscheidung des Nutzers |
+| NBA-Combine-Sprungwerte: Artikel CC BY, Nutzungsbedingungen der Datenquelle enger. Werte gesperrt | Entscheidung des Nutzers |
+| T-Test: Pauole 2000 und Negra 2017 sind nicht frei lesbar. Lesinski liegt bis dahin in `zurueckgestellt/` | Entscheidung des Nutzers über die Beschaffung |
+| CMJ mit Armschwung (Spanien): Artikel noch «in Press», vor der Freigabe mit der Endfassung abgleichen | Sitzung Referenzen |
+| Gewichtheben: aktuelle Gewichtsklassen der IWF vor dem Einbau prüfen | Sitzung Referenzen |
+| Dossier C06, T-Test Jungen 13 J.: P20 ist in der Quelle falsch gedruckt (11,96 statt 11,69 s); Dossier und Zweitlesung nachtragen | Sitzung Wissenschaft |
+| Dossier C19: Reliabilität des Mid-Thigh Pull stammt aus dem Abstract, Table 2 ist ungünstiger | Sitzung Wissenschaft |
+
+## Stand 22.12. — Audit Training (Zweig `cloud/p1-training`)
 ## Stand 22.12. — Audit Training (Zweige `cloud/p1-training`, `cloud/p1-plandatei`)
 
 T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `tests/trainingAudit.spec.ts`. Die Plandatei hat eine zweite Fassung (`docs/training-engine.md`, «Plan als Datei»): Bibliothekspläne gehen wieder ohne Verlust in Datei, Vorlage und Zuweisung (`tests/planFileV2.spec.ts`), ohne Datenbankmigration.
@@ -40,7 +56,6 @@ T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 |---|---|
 | Datenverlust aus der Gegenprüfung des Abgleichs: Gesundheitsangaben werden durch Trainer ohne Einwilligung bzw. nach fehlgeschlagener Einwilligungsabfrage gelöscht; Testtage und Löschungen gehen beim Teambeitritt verloren (9 Befunde). Vor jeder Auslieferung beheben | Entwicklung (läuft) |
 | Abgleich gegen echtes Supabase (lokaler Stack) | Entwicklung (läuft) |
-| «Besser/schlechter»-Regel hält ihr 95-%-Band nicht (`docs/forschung/dossiers/B06-messfehler.md`); neue Schwellen sind eine Betreiberentscheidung | Entwicklung, dann Betreiber |
 | `npm audit`: Zweig `sp-a11y` senkt auf 4 mittlere Befunde (wird eingefügt) | Entwicklung (läuft) |
 | 12 Entscheidungen in `docs/sprint/ENTSCHEIDUNGEN-OFFEN.md` | Betreiber |
 | Zeitpläne: Bericht 16:00 ausgelöst; täglicher Plan und Monatslauf (erstmals 03.01.) noch nicht | erster Lauf |
@@ -53,16 +68,22 @@ Gebaut, nicht unabhängig abgenommen: Suche und Sportartfilter in den Trainerlis
 | Benannte Gruppen und Vereinsverwaltung: nur Entwurf (`docs/sprint/OFFEN-VEREINE.md`) | Betreiber |
 | 250 Athleten auf gedrosseltem Gerät: Tippen im Testtag und Gruppentest noch rund 0,2 s je Zeichen (Speichern des ganzen Bestands, Seitenaufbau) | eigener Auftrag |
 | Zwölf Wochen Nutzung, Offline-Kaltstart und Wiederanmeldung über die Oberfläche (Rest von AP-18) | eigener Auftrag |
+| Athleten mit eigenem Konto einladen und verknüpfen: kein Weg in der Oberfläche; «Plan zuweisen» und Rückmeldungen sind damit für neue Trainer nicht erreichbar | eigener Auftrag (Server und `src/lib/supabase`) |
+| «Plan zuweisen» liest höchstens 50 Zuweisungen (`fetchCoachAssignments`); bei grossen Teams fehlen ältere samt Rückmeldung | eigener Auftrag (`src/lib/supabase`) |
+| Liste «fallende Bereitschaft» im Trainerbereich ist unbegrenzt (nicht mit 250 geprüft) | eigener Auftrag |
 ## Stand 22.12. — Quellentexte bereinigt
 
 Unbelegte Zahlenanker und überholte Aussagen entfernt. Was eine Entscheidung braucht: [sprint/OFFEN-PROTOKOLLE.md](sprint/OFFEN-PROTOKOLLE.md).
-## Stand 22.12. — Regel «besser/schlechter» (Befunde B06)
+## Stand 22.12. — Gestufte Leistungsbewertung und Regel «besser/schlechter»
 
-Behoben: Band der Formvorhersage (hielt statt 95 % nur 44–89 %) und der Median im Hinweis «Leistungsrückgang». Offen:
+Umgesetzt nach [entscheidungen/LEISTUNGSBEWERTUNG.md](entscheidungen/LEISTUNGSBEWERTUNG.md); Regel und Zahlen in [sprint/OFFEN-AENDERUNGSREGEL.md](sprint/OFFEN-AENDERUNGSREGEL.md). Nicht unabhängig abgenommen. Offen:
 
 | Was | Wartet auf |
 |---|---|
-| Einzelvergleich, erste gegen letzte Messung, Trendwort und Untergrenze der Schwelle: drei Fragen mit Simulationszahlen und Empfehlung (`docs/sprint/OFFEN-AENDERUNGSREGEL.md`) | Betreiber |
+| Neue Regel im Prüfbogen U1 und die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT; `src/data/measurementError.ts`) freigeben | fachliche Abnahme |
+| Vergleich mit Anforderungen einer Organisation: Der Schalter erscheint erst, wenn welche hinterlegt sind; heute gibt es keine | Betreiber (Festlegung «keine Dienststandards») |
+| Countermovement Jump: Literaturwert gilt für das Mittel der Versuche, die App nimmt den besten. 400 m Schwimmen: Bahnlänge wird nicht erfasst. Beide ohne Literaturgrenze | Entscheid zur Erfassung |
+| Ableseschritt je Test ist der Eingabeschritt, keine geprüfte Ablesegenauigkeit | Nachlesen an der Quelle |
 | Fachliche Freigabe des neuen Bandes der Formvorhersage (Prüfbogen U2); es ist bei wenigen Messungen deutlich breiter | fachliche Abnahme |
 ## Stand 22.12. — Referenzmodell: Pflichtfelder, Auswahl nach Merkmalen, Nachrechnen (AP-06, AP-08, AP-09)
 

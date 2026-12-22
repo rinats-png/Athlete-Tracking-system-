@@ -451,15 +451,15 @@ test.describe('Zusammenfassung und frühere Einheiten', () => {
 
   const past = (date: string, rom: number, speed = 90): PastSet => ({ date, ruleId: 'push_up', unit: 'deg', view: 'side', reps: [0, 1, 2, 3].map((i) => ({ durationS: 2, rom: rom + (i % 2), speed })) })
 
-  test('frühere Einheiten: Urteil erst mit eigenem Messfehler (vier Werte), über change.ts', () => {
+  test('frühere Einheiten: Urteil erst mit eigenem Messfehler (fünf Werte), über change.ts', () => {
     const cur = reps([70, 70, 71, 70])
     // Ein früherer Satz: kein Messfehler bekannt — kein Urteil, kein Hinweis.
     const one = compareWithHistory({ ruleId: 'push_up', unit: 'deg', view: 'side', date: '2026-12-20', reps: cur }, [past('2026-12-01', 90)])
-    expect(one.lines.find((l) => l.metric === 'rom')).toMatchObject({ verdict: 'unknown_error', missing: 2 })
+    expect(one.lines.find((l) => l.metric === 'rom')).toMatchObject({ verdict: 'unknown_error', missing: 3 })
     // Kein früherer Satz.
     expect(compareWithHistory({ ruleId: 'push_up', unit: 'deg', date: '2026-12-20', reps: cur }, []).lines.find((l) => l.metric === 'rom')?.verdict).toBe('first')
     // Sieben frühere Sätze um 90 °: 70 ° liegt über dem eigenen Messfehler.
-    const many = ['01', '03', '05', '07', '09', '11', '13'].map((d, i) => past(`2026-12-${d}`, 90 + (i % 2)))
+    const many = ['01', '03', '05', '07', '09', '11', '13'].map((d, i) => past(`2026-12-${d}`, 90 + (i % 2), 90 + (i % 3)))
     const h = compareWithHistory({ ruleId: 'push_up', unit: 'deg', view: 'side', date: '2026-12-20', reps: cur }, many)
     const rom = h.lines.find((l) => l.metric === 'rom')
     expect(rom?.verdict).toBe('lower')

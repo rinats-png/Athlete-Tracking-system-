@@ -1,0 +1,5 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+hand_release_push_up,w,18-29,US-Militärakademie Kadetten,83,mittel,31.25,wdh,10.1371/journal.pone.0283566,Tabelle 1
+hand_release_push_up,w,18-29,US-Militärakademie Kadetten,83,sd,9.73,wdh,10.1371/journal.pone.0283566,Tabelle 1
+hand_release_push_up,m,18-29,US-Militärakademie Kadetten,156,mittel,47.86,wdh,10.1371/journal.pone.0283566,Tabelle 1
+hand_release_push_up,m,18-29,US-Militärakademie Kadetten,156,sd,9.55,wdh,10.1371/journal.pone.0283566,Tabelle 1

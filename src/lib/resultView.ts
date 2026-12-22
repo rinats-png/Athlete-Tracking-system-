@@ -1,6 +1,7 @@
 import { getTest } from '@/data/testCatalog'
-import { deltaPercent, isPersonalBest } from '@/lib/scoring'
-import { formatMeasurement, type UnitSystem } from '@/lib/format'
+import { changeReport, readingStep } from '@/domain/change'
+import { isPersonalBest } from '@/lib/scoring'
+import { formatAmount, formatMeasurement, formatNumber, formatSigned, type UnitSystem } from '@/lib/format'
 import type { AppLocale, TestSummary } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
@@ -44,7 +45,7 @@ export function toSummaries(results: StoredResult[], locale: AppLocale): TestSum
         value: result.score,
         unit: test.primaryUnit,
         direction: test.direction,
-        deltaPercent: deltaPercent(results, result),
+        delta: changeReport(results, result).sincePrevious,
         isPersonalBest: isPersonalBest(results, result),
         outdatedProtocol: isOutdatedProtocol(result),
         // Der Index-Signaturtyp liefert `number`, obwohl der Schlüssel fehlen
@@ -73,4 +74,49 @@ export function formatResultValue(
   if (!test || result.score == null) return '—'
   const { value, unit } = formatMeasurement(result.score, test.primaryUnit, locale, units)
   return `${value}${unit ? `\u00a0${unit}` : ''}`
+}
+
+/**
+ * Differenz zweier Werte eines Tests mit Einheit, Vorzeichen wie gemessen.
+ * `near`: einer der beiden Werte — fünf Meter Unterschied im Lauf sind keine
+ * 500 cm. Auch ein Mittel steht so da: 8,25 Wiederholungen sind nicht 8.
+ */
+export function formatDifference(slug: string, difference: number, locale: AppLocale, { near = 0, signed = true, units = 'metric' as UnitSystem } = {}): string {
+  const unit = getTest(slug)?.primaryUnit ?? ''
+  const size = Math.abs(difference)
+  // Eine Nachkommastelle, wo es eine gibt; zwei nur bei kleinen Kennzahlen ohne groben Schritt (RSI, W/kg).
+  const trimmed = (v: number) => formatNumber(v, locale, Number.isInteger(Math.round(v * 10) / 10) ? 0 : 1)
+  const shown =
+    unit === 'm' && near >= 10 ? { value: formatNumber(size, locale, 0), unit }
+    : unit === 'm' && units === 'metric' ? { value: trimmed(size * 100), unit: 'cm' }
+    : ['s', 'kg', 'm', 'cm', 'km'].includes(unit) ? formatMeasurement(size, unit, locale, units)
+    : { value: size < 10 && (readingStep(slug) ?? 0) < 0.1 ? formatAmount(size, locale) : trimmed(size), unit }
+  const sign = !signed || size < 1e-9 ? '' : difference > 0 ? '+' : '−'
+  return `${sign}${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
+}
+
+/** Was ein Vergleich aus `domain/change.ts` an Zahlen trägt. */
+export interface ChangeNumbers {
+  changePercent: number | null
+  difference: number | null
+  base?: { value: number } | null
+}
+
+/**
+ * Veränderung mit Einheit: «+3,2 %» in Testrichtung (positiv heisst besser).
+ * Wo Prozent nichts bedeuten (Stufen, Punkte, von null aus), die Differenz in
+ * der Einheit des Tests, wie gemessen. «signed: false» nur neben einem Wort,
+ * das die Richtung nennt.
+ */
+export function formatChange(slug: string, change: ChangeNumbers, locale: AppLocale, { signed = true } = {}): string {
+  if (change.changePercent != null) return `${signed ? formatSigned(change.changePercent, locale, 1) : formatNumber(Math.abs(change.changePercent), locale, 1)}\u00a0%`
+  if (change.difference != null) return formatDifference(slug, change.difference, locale, { near: change.base?.value, signed })
+  return '—'
+}
+
+/** Die Grenze, ab der eine Veränderung zählt, in derselben Einheit wie {@link formatChange}. */
+export function formatLimit(slug: string, change: ChangeNumbers & { detectable: number | null; detectablePercent: number | null }, locale: AppLocale): string {
+  if (change.changePercent != null && change.detectablePercent != null) return `${formatNumber(change.detectablePercent, locale, 1)}\u00a0%`
+  if (change.detectable != null) return formatDifference(slug, change.detectable, locale, { near: change.base?.value, signed: false })
+  return '—'
 }

@@ -210,6 +210,8 @@
     "incomplete": "Aún no está todo registrado. Puedes cerrar la jornada igualmente — el informe dirá entonces qué falta.",
     "needCoach": "Las jornadas de test existen en modo entrenador. En modo individual solo hay un participante.",
     "needStations": "Selecciona al menos una estación.",
+    "addStation": "Añadir estación",
+    "removeStation": "Quitar {{name}}",
     "needParticipants": "Selecciona al menos un participante.",
     "notFound": "Esta jornada de test no existe.",
     "conditions": "Condiciones del día",
@@ -303,11 +305,11 @@
     "percentile": "De 100 personas del grupo «{{group}}», aproximadamente {{below}} estarían por debajo de tu valor y {{above}} por encima.",
     "band": "La fuente asigna este valor a la banda «{{band}}», respecto a {{group}}. No da ningún percentil.",
     "noReference": "No hay grupo de comparación publicado para este test. El valor dice algo de ti comparado contigo mismo — y la app no afirma nada más aquí.",
-    "changeFirst": "Aún no hay medición anterior: un cambio aparece a partir de la segunda. A partir de la cuarta la app conoce además tu dispersión de medición y puede separar de ella el cambio real.",
-    "changeUnknown": "{{points}} mediciones hasta ahora. Para una afirmación sólida sobre el cambio la app necesita al menos cuatro — por debajo, el progreso real no se puede separar de la dispersión de medición.",
-    "changeNoise": "{{percent}} % de diferencia frente a la última medición de hace {{days}} días. Tu dispersión de medición es del {{error}} %; un cambio solo es detectable a partir del {{detectable}} %. Por eso la diferencia no cuenta como cambio.",
-    "changeBetter": "{{percent}} % mejor que hace {{days}} días. Con tu dispersión de medición del {{error}} %, un cambio es detectable a partir del {{detectable}} % — por tanto, este es un cambio real.",
-    "changeWorse": "{{percent}} % más débil que hace {{days}} días. Con tu dispersión de medición del {{error}} %, un cambio es detectable a partir del {{detectable}} % — por tanto, este es un cambio real, no un error de medición.",
+    "changeFirst": "Aún no hay medición anterior: desde la segunda ves la diferencia, desde la quinta también si supera tu variación habitual.",
+    "changeUnknown": "Hasta ahora {{points}} mediciones en las mismas condiciones. A partir de la quinta se puede decir si una diferencia supera tu variación habitual.",
+    "changeNoise": "{{change}} de diferencia con tus mediciones anteriores. Solo más de {{limit}} superaría tu variación habitual. Por eso la diferencia no cuenta como cambio.",
+    "changeBetter": "{{change}} mejor que tus mediciones anteriores. Es más que tu variación habitual: el límite está en {{limit}}.",
+    "changeWorse": "{{change}} peor que tus mediciones anteriores. Es más que tu variación habitual: el límite está en {{limit}}.",
     "limit": "Para que la siguiente medición siga siendo comparable: {{text}}",
     "limitGeneric": "Aún no hay un procedimiento propio guardado para este test. En general: {{text}}",
     "next": "Razonable medir a continuación: {{test}}. Qué se entrena en consecuencia es decisión del entrenador — no de esta app.",
@@ -323,7 +325,8 @@
     "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día.",
     "changeFirstProtocol": "Aún no hay una medición anterior en las mismas condiciones. Las mediciones con otro método, protocolo o carga no muestran un cambio en ti, sino una medición distinta.",
     "percentileLower": "De 100 personas del grupo «{{group}}», aproximadamente {{above}} estarían por encima de tu valor y {{below}} por debajo. Aquí el valor más bajo es el mejor.",
-    "percentileModelLower": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{above}} quedarían por encima de tu valor y ≈{{below}} por debajo. Aquí el valor más bajo es el mejor."
+    "percentileModelLower": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{above}} quedarían por encima de tu valor y ≈{{below}} por debajo. Aquí el valor más bajo es el mejor.",
+    "changeNoBasis": "Esta vez no se puede decir si la diferencia supera tu variación habitual. El motivo está en «Tu evolución»."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos incluye también la fase de aceleración.",
@@ -512,7 +515,8 @@
     "progress": "{{filled}} de {{total}} introducidos",
     "result": "El grupo en esta estación",
     "resultHint": "Mediana y dispersión, no la media.",
-    "written": "{{count}} resultados guardados.",
+    "written_one": "{{count}} resultado guardado.",
+    "written_other": "{{count}} resultados guardados.",
     "median": "Mediana",
     "best": "Mejor valor",
     "worst": "Valor más débil",
@@ -587,7 +591,7 @@
       "compared": "comparados",
       "bestGain": "Mayor mejora demostrada",
       "print": "Imprimir prueba",
-      "caveat": "Demostrado significa: mayor que la propia variación del atleta en este test por {{factor}}. Que algo cambiara mientras alguien era entrenado es una observación — no una causa. Los descensos se listan por el mismo motivo que las mejoras.",
+      "caveat": "Demostrado significa aquí: mayor que la variación habitual del atleta en este test, estimada a partir de al menos cuatro mediciones anteriores. Que algo cambiara mientras alguien era entrenado es una observación — no una causa. Los descensos se listan por el mismo motivo que las mejoras.",
       "empty": "Sin dos mediciones del mismo test en doce meses no hay nada que demostrar."
     },
     "signals": {
@@ -1012,7 +1016,7 @@
       "insufficient_other": "{{count}} mediciones"
     },
     "trendInsufficientHint": "Una recta de regresión se calcula a partir de tres mediciones. Dos puntos siempre forman una recta perfecta — eso no es una tendencia.",
-    "trendUnclearHint": "El error de medición de este test aún no se conoce: se puede estimar a partir de cuatro mediciones. Hasta entonces KYDON no dice ni «mejorando» ni «empeorando».",
+    "trendUnclearHint": "Para concluir hacen falta al menos cinco mediciones en días distintos. Hasta entonces aquí solo hay una dirección provisional.",
     "trendBasis": "{{points}} mediciones, {{days}} días, R² {{r2}}",
     "compareAssessments": "Comparar dos sesiones",
     "compareHint": "Solo sesiones completadas. Los tests presentes en solo una de las dos se marcan en lugar de omitirse.",
@@ -1024,12 +1028,17 @@
       "before": "medido solo antes",
       "after": "medido solo después"
     },
-    "beyondNoise": "por encima de tu variación del {{error}} %",
-    "withinNoise": "dentro de tu variación del {{error}} %",
-    "noVerdict": "sin conclusión: error de medición aún desconocido",
+    "beyondNoise": "más que tu variación habitual (límite {{limit}})",
+    "withinNoise": "dentro de tu variación habitual (límite {{limit}})",
+    "noVerdict": "sin conclusión – tu variación habitual aún no se conoce",
     "deviceOnly": "solo mediciones en {{device}}",
     "otherDevice": "otro dispositivo: no comparable",
-    "otherProtocol": "otro protocolo – no comparable"
+    "otherProtocol": "otro protocolo – no comparable",
+    "tendency": {
+      "better": "por ahora más bien mejor",
+      "worse": "por ahora más bien peor",
+      "mixed": "aún sin una imagen clara"
+    }
   },
   "result": {
     "modelPercentile": "Estimación por modelo a partir de media y desviación estándar",
@@ -1090,13 +1099,6 @@
     "shareHint": "Una línea para compartir — fecha, test, valor y, si existe, la clasificación.",
     "pace": "Son {{pace}} {{unit}}.",
     "sources": "Fuente y cifras",
-    "previous": "Valor anterior {{value}} del {{date}}",
-    "diffMore": "{{amount}} más que entonces",
-    "diffLess": "{{amount}} menos que entonces",
-    "diffSame": "el mismo valor que entonces",
-    "noiseWithin": "Dentro del error de medición",
-    "realChange": "Cambio real",
-    "errorUnknown": "Error de medición aún desconocido",
     "planRetest": "Planificar repetición",
     "report": "Informe",
     "rawData": "Datos brutos",
@@ -1813,7 +1815,7 @@
       },
       "performance_regression": {
         "title": "{{subject}} retrocede",
-        "body": "Las dos mediciones más recientes están hasta un {{change}} % por debajo de tu nivel anterior; un cambio es constatable a partir del {{detectable}} %. Un motivo para revisar condiciones y carga."
+        "body": "Las dos mediciones más recientes están hasta un {{change}} {{unit}} por debajo de tu nivel anterior; un cambio es constatable a partir del {{detectable}} {{unit}}. Un motivo para revisar condiciones y carga."
       },
       "load_spike_review": {
         "title": "Carga claramente por encima de tu nivel",
@@ -2016,7 +2018,7 @@
       "largestShare": "Mayor proporción del tiempo: {{station}} — una descripción, aún no un hallazgo.",
       "share": "{{pct}} % del tiempo total",
       "vsMedian": "tu mediana {{median}}, {{delta}} %",
-      "method": "La mediana procede de tus simulaciones anteriores. Hay veredicto a partir de cuatro simulaciones anteriores: entonces se sabe cuánto varía en tu caso una estación de una vez a otra (× 1,96·√2, al menos 3 %). Este umbral es una decisión de la app."
+      "method": "La mediana procede de tus simulaciones anteriores. Hay veredicto a partir de cuatro simulaciones anteriores: entonces se sabe cuánto varía en tu caso una estación de una vez a otra (al menos 3 %). Este umbral es una decisión de la app."
     },
     "combat": {
       "title": "Asaltos de deportes de combate",
@@ -3148,8 +3150,8 @@
     },
     "win": {
       "title": "Mayor progreso demostrado",
-      "beyond": "por encima del ruido de medición (demostrado desde {{detectable}} %)",
-      "note": "Comparado con la medición anterior del mismo test.",
+      "beyond": "por encima del ruido de medición (límite {{limit}})",
+      "note": "Comparado con tus mediciones anteriores del mismo test.",
       "none": "Esta semana ningún cambio por encima del ruido de medición."
     },
     "due": {
@@ -3181,6 +3183,8 @@
     "saved": "{{name}}: {{value}} {{unit}} guardado",
     "allDone": "Todos medidos",
     "allDoneBody": "Todos los atletas de esta estación tienen un valor para este día.",
+    "allDoneLocked_one": "{{count}} atleta está bloqueado y no tiene valor. Todos los demás están registrados.",
+    "allDoneLocked_other": "{{count}} atletas están bloqueados y no tienen valor. Todos los demás están registrados.",
     "report": "Abrir informe de grupo",
     "nextOpen": "Siguiente atleta pendiente",
     "blocked": "bloqueado",
@@ -3215,21 +3219,21 @@
       "count": "{{n}} mediciones registradas.",
       "single": "Única medición: {{value}} {{unit}} el {{day}}. Una evolución necesita una segunda.",
       "firstLast": "Primera medición {{first}} {{unit}} ({{firstDay}}), última {{last}} {{unit}} ({{lastDay}}).",
-      "verdict_better": "Mejora del {{percent}} %, demostrada a partir del {{detectable}} %.",
-      "verdict_worse": "Empeoramiento del {{percent}} %, demostrado a partir del {{detectable}} %.",
-      "verdictNoise": "Cambio del {{percent}} %, dentro del error de medición (demostrado a partir del {{detectable}} %).",
-      "verdictUnknown": "Cambio del {{percent}} %; el error de medición aún no se conoce.",
+      "verdict_better": "Mejora del {{amount}} {{unit}}, demostrada a partir del {{limit}} {{unit}}.",
+      "verdict_worse": "Empeoramiento del {{amount}} {{unit}}, demostrado a partir del {{limit}} {{unit}}.",
+      "verdictNoise": "Cambio del {{amount}} {{unit}}, dentro del error de medición (demostrado a partir del {{limit}} {{unit}}).",
+      "verdictUnknown": "Cambio del {{amount}} {{unit}}; el error de medición aún no se conoce.",
       "noneProven": "Ahora mismo no hay ningún cambio demostrado por encima del error de medición.",
-      "changed_better": "{{name}}: {{percent}} % mejor, demostrado a partir del {{detectable}} %.",
-      "changed_worse": "{{name}}: {{percent}} % peor, demostrado a partir del {{detectable}} %.",
+      "changed_better": "{{name}}: {{amount}} {{unit}} mejor, demostrado a partir del {{limit}} {{unit}}.",
+      "changed_worse": "{{name}}: {{amount}} {{unit}} peor, demostrado a partir del {{limit}} {{unit}}.",
       "remindersOff": "Los recordatorios están desactivados, por eso no hay vencimientos.",
       "noneOverdue": "Nada está atrasado.",
       "overdue": "{{name}}: atrasada {{days}} días, última vez el {{last}}.",
       "first": "Solo hay una medición, aún no es posible comparar.",
       "errorUnknown": "El error de medición es desconocido ({{points}} puntos de medición), un cambio aún no se puede interpretar.",
-      "change": "Cambio calculado: {{percent}} %.",
-      "withinNoise": "El cambio del {{percent}} % está por debajo del umbral del {{detectable}} %. El error de medición típico es del {{error}} % ({{points}} puntos de medición).",
-      "notUnchanged": "Esta prueba no cuenta como sin cambios: cambio del {{percent}} %.",
+      "change": "Cambio calculado: {{amount}} {{unit}}.",
+      "withinNoise": "El cambio de {{amount}} {{unit}} está por debajo del límite de {{limit}} {{unit}}. El límite se estima a partir de tus propias mediciones anteriores ({{points}} puntos de medición con esta).",
+      "notUnchanged": "Esta prueba no cuenta como sin cambios: cambio del {{amount}} {{unit}}.",
       "noDiscipline": "No hay disciplina elegida, por eso no hay lista de pruebas pendientes.",
       "coverage": "{{measured}} de {{total}} pruebas de la disciplina están medidas.",
       "missingTest": "Falta: {{name}}",
@@ -3261,7 +3265,7 @@
     },
     "finding": {
       "title": "El hallazgo",
-      "text": "{{name}}: {{percent}} % mejor, por encima del error de medición (demostrado a partir del {{detectable}} %).",
+      "text": "{{name}}: {{amount}} {{unit}} mejor, por encima del error de medición (demostrado a partir del {{limit}} {{unit}}).",
       "none": "Esta semana no hay ningún cambio por encima del error de medición."
     },
     "load": {
@@ -3531,9 +3535,9 @@
       "noMetrics": "Este bloque no tiene medición al final.",
       "missing": "No se registró ninguna medición al final del bloque.",
       "open": "La medición del final del bloque está pendiente.",
-      "better": "Mejora del {{percent}} %, por encima del error de medición (demostrada a partir del {{detectable}} %).",
-      "worse": "Empeoramiento del {{percent}} %, por encima del error de medición (demostrado a partir del {{detectable}} %).",
-      "noise": "Cambio del {{percent}} %, dentro del error de medición (demostrado a partir del {{detectable}} %). Un cambio no está demostrado.",
+      "better": "Mejora del {{change}}, por encima del error de medición (demostrada a partir del {{limit}}).",
+      "worse": "Empeoramiento del {{change}}, por encima del error de medición (demostrado a partir del {{limit}}).",
+      "noise": "Cambio del {{change}}, dentro del error de medición (demostrado a partir del {{limit}}). Un cambio no está demostrado.",
       "unknown": "El error de medición aún no se conoce, el cambio no se puede interpretar.",
       "note": "El informe pone plan y medición lado a lado. No dice si el plan causó un cambio."
     },
@@ -4087,6 +4091,7 @@
     "sendButton": "Enviar plan",
     "sent": "El plan se ha enviado. El atleta decide.",
     "failed": "El envío no ha funcionado.",
+    "actionFailed": "No ha funcionado. Comprueba la conexión e inténtalo de nuevo.",
     "list": "Asignaciones",
     "none": "Aún no hay asignaciones.",
     "shares": "Lo que comparte el atleta: hecho {{done}}, duración y RPE {{results}}, pulso {{hr}}.",
@@ -5086,13 +5091,14 @@
         "within_noise": "Dentro del ruido, sin diferencia demostrada (umbral {{detectable}} %)."
       },
       "estimate": "El e1RM es una estimación.",
-      "note": "Se compara con la última sesión del mismo ejercicio. «Mejor» solo cuando el cambio supera tu propia variación — para eso hacen falta al menos cuatro sesiones.",
+      "note": "Se compara con la última sesión del mismo ejercicio. «Mejor» solo cuando el cambio supera tu propia variación — para eso hacen falta al menos cinco sesiones.",
       "splits": "Parciales",
       "retest": "Próximo retest:",
       "retestIn_one": "en {{count}} día",
       "retestIn_other": "en {{count}} días",
       "view": "Ver",
-      "done": "Listo"
+      "done": "Listo",
+      "same": "La última vez {{previous}}. Hasta ahora el valor fue siempre igual, por eso no se conoce tu variación habitual."
     },
     "fromPlan": "De tu plan: {{text}}",
     "forgotten": {
@@ -6325,7 +6331,7 @@
       "higher": "más alto que la serie comparable anterior: +{{pct}} % (detectable desde {{min}} %)",
       "lower": "más bajo que la serie comparable anterior: −{{pct}} % (detectable desde {{min}} %)",
       "within_noise": "igual que la serie comparable anterior – dentro del error de medición (detectable desde {{min}} %)",
-      "unknown_error": "Un cambio se puede valorar a partir de cuatro series comparables"
+      "unknown_error": "Un cambio se puede valorar a partir de cinco series comparables"
     }
   },
   "calib": {
@@ -6453,16 +6459,6 @@
     "remove": "Quitar",
     "removeNamed": "Quitar la planificación de {{test}}"
   },
-  "ownCompare": {
-    "title": "Tu propia comparación",
-    "best": "Mejor valor",
-    "first": "Primera medición",
-    "count": "Mediciones comparables",
-    "ofBest": "Proporción del mejor valor",
-    "sinceFirst": "Desde la primera medición",
-    "isBest": "este valor",
-    "noNorm": "Esta comparación no necesita norma: solo te compara con tus propios valores medidos del mismo modo."
-  },
   "record": {
     "status": {
       "active": "en curso",
@@ -6563,5 +6559,90 @@
     "conditioning": "Falta la parte de resistencia en: {{sessions}}",
     "dose": "Un valor con unidad o un intervalo se convirtió en un número de repeticiones – {{items}}",
     "action": "La causa fue un error anterior al guardar. No se ha borrado nada. Vuelve a crear el plan desde la biblioteca."
+  },
+  "development": {
+    "title": "Tu evolución",
+    "count_one": "{{count}} medición comparable.",
+    "count_other": "{{count}} mediciones comparables.",
+    "otherProtocol": "No contadas porque se midieron de otra forma: {{count}}.",
+    "first": "Este es tu valor inicial: {{value}} el {{date}}. Con él comparas todo lo que midas después en las mismas condiciones.",
+    "retest": "Sugerencia: vuelve a medir después de unos {{days}} días. Mismo método, mismo aparato, hora parecida.",
+    "compareWith": "Comparar con",
+    "option": {
+      "previous": "Última medición",
+      "baseline": "Valor inicial",
+      "average": "Promedio",
+      "best": "Mejor marca",
+      "longterm": "Largo plazo",
+      "reference": "Grupo de referencia",
+      "sport": "Mi deporte",
+      "organisation": "Organización"
+    },
+    "observed": "Diferencia medida",
+    "meaning": "Qué significa",
+    "base": {
+      "previous": "con tu última medición: {{value}} el {{date}}, {{days}} días antes",
+      "baseline": "con tu valor inicial: {{value}} el {{date}}",
+      "average": "con el promedio de las {{count}} mediciones anteriores: {{value}} (del {{date}} al {{to}})",
+      "best": "con tu mejor medición hasta ahora: {{value}} el {{date}}",
+      "longterm": "en {{count}} mediciones durante {{days}} días"
+    },
+    "best": "Mejor marca",
+    "isBest": "esta medición",
+    "tendencyLabel": "Dirección de la serie",
+    "tendency": {
+      "better": "por ahora más bien mejor",
+      "worse": "por ahora más bien peor",
+      "mixed": "aún sin una imagen clara",
+      "improving": "mejor",
+      "declining": "peor",
+      "stable": "sin cambio claro"
+    },
+    "verdict": {
+      "better": "Mejor, más que la variación habitual",
+      "worse": "Peor, más que la variación habitual",
+      "within_noise": "Dentro de la variación habitual",
+      "unknown_error": "Aún abierto"
+    },
+    "limit": {
+      "own": "Solo una diferencia de más de {{limit}} supera tu variación habitual, estimada a partir de tus {{count}} mediciones anteriores.",
+      "published": "Solo una diferencia de más de {{limit}} supera el error de medición. Tu propia variación aún no se conoce, por eso este límite viene de un estudio."
+    },
+    "literature": {
+      "burpee_tai_2022": "Valor de la literatura: 20 atletas, mujeres y hombres, de nivel nacional, 23 años de media, tras familiarizarse con el test.",
+      "ift_cheng_2025": "Valor de la literatura: 20 futbolistas universitarios masculinos, 19,5 años de media (estudio piloto).",
+      "caution": "Un grupo pequeño: en tu caso el límite puede ser otro."
+    },
+    "noCause": "La medición no dice por qué cambió el valor.",
+    "unknown": {
+      "too_few_one": "Aún no se sabe si es más que la forma del día. Se podrá estimar tras {{count}} medición más.",
+      "too_few_other": "Aún no se sabe si es más que la forma del día. Se podrá estimar tras {{count}} mediciones más.",
+      "same_day": "Varias mediciones son del mismo día. No muestran cuánto varían tus valores de un día a otro.",
+      "equipment": "El aparato es distinto al de antes. La diferencia puede venir del aparato.",
+      "no_scatter": "Hasta ahora el valor fue siempre el mismo. Eso no muestra cuánto varían tus valores."
+    },
+    "bestNote": "Solo la distancia, sin juicio: al lado de una mejor marca, hasta una medición normal parece más floja.",
+    "longterm": {
+      "better": "Mejor en el conjunto de las mediciones, más que la variación habitual.",
+      "worse": "Peor en el conjunto de las mediciones, más que la variación habitual.",
+      "within_noise": "Sin cambio claro en el conjunto de las mediciones.",
+      "unknown": "Provisional: una sola medición más puede cambiar la imagen."
+    },
+    "few": "Solo {{count}} mediciones comparables, son pocas. A partir de la quinta se puede estimar tu propia variación habitual.",
+    "longGap": "Entre esta medición y la última hay {{days}} días. Tras tanto tiempo, la diferencia dice poco sobre unas semanas de entrenamiento.",
+    "conditions": "Distinto a la última vez: {{list}}. Eso también pudo cambiar el valor.",
+    "condition": "{{name}} {{now}} (antes: {{before}})",
+    "outlier": "Entre las cuatro mediciones anteriores destaca {{value}} el {{date}}. Su promedio es {{mean}}, su mediana {{median}}: un solo valor apenas mueve la mediana.",
+    "chart": "Historial: {{test}}",
+    "missing_one": "{{count}} comparación no es posible. ¿Por qué?",
+    "missing_other": "{{count}} comparaciones no son posibles. ¿Por qué?",
+    "reason": {
+      "first": "Para eso hace falta una segunda medición comparable.",
+      "same_as_previous": "Con dos mediciones es lo mismo que la última medición.",
+      "too_few": "Para eso hacen falta tres mediciones en días distintos.",
+      "no_sport": "Falta tu deporte en el perfil.",
+      "no_organisation": "Para este test no hay requisitos de ninguna organización guardados."
+    },
+    "otherNote": "Esto muestra dónde estás frente a este grupo. No dice nada sobre tu propia evolución."
   }
 }

@@ -22,7 +22,6 @@
 import signetSvg from '@/assets/brand/signet.svg?raw'
 import wortmarkeSvg from '@/assets/brand/wortmarke.svg?raw'
 import type { AppLocale } from '@/i18n/locales'
-import { formatSigned } from '@/lib/format'
 
 export interface CardAxis {
   label: string
@@ -32,8 +31,12 @@ export interface CardAxis {
 
 export interface CardChange {
   label: string
-  /** Richtungsbereinigt: positiv heisst besser. */
-  percent: number
+  /** Fertiger Text der Veränderung: Prozent, sonst die Differenz mit Einheit. */
+  change: string
+  /** In die bessere Richtung. */
+  up: boolean
+  /** Länge des Balkens; null, wo Prozent nichts bedeuten — dann ohne Balken. */
+  percent: number | null
   proven: boolean
 }
 
@@ -148,7 +151,7 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
   let y = changesTop + 90
   const barX = m + 300
   const barW = w - m - barX - 140
-  const maxPercent = Math.max(10, ...rows.map((r) => Math.abs(r.percent)))
+  const maxPercent = Math.max(10, ...rows.map((r) => Math.abs(r.percent ?? 0)))
   if (rows.length === 0) {
     ctx.fillStyle = INK_SECONDARY
     ctx.font = `400 24px ${BODY}`
@@ -161,16 +164,16 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
 
     // Nullachse in der Mitte des Balkenfeldes; Richtung über Vorzeichen UND Farbe.
     const zero = barX + barW / 2
-    const len = (Math.abs(row.percent) / maxPercent) * (barW / 2)
-    ctx.fillStyle = row.proven ? (row.percent >= 0 ? GOOD : CRITICAL) : GRID
-    ctx.fillRect(row.percent >= 0 ? zero : zero - len, y - 16, len, 16)
+    const len = (Math.abs(row.percent ?? 0) / maxPercent) * (barW / 2)
+    ctx.fillStyle = row.proven ? (row.up ? GOOD : CRITICAL) : GRID
+    ctx.fillRect(row.up ? zero : zero - len, y - 16, len, 16)
     ctx.fillStyle = LINE
     ctx.fillRect(zero, y - 22, 1, 28)
 
     ctx.fillStyle = row.proven ? INK : MUTED
     ctx.font = `600 24px ${MONO}`
     ctx.textAlign = 'right'
-    ctx.fillText(`${formatSigned(row.percent, content.locale ?? 'de', 1)} %`, w - m, y)
+    ctx.fillText(row.change, w - m, y)
     ctx.textAlign = 'left'
     y += 52
   }
