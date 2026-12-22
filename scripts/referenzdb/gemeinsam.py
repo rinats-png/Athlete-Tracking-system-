@@ -17,6 +17,7 @@ STARTWERT = 20261222
 ZIEHUNGEN = 2000
 MINDESTZAHL = {5: 400, 10: 200, 25: 120, 50: 50, 75: 120, 90: 200, 95: 400}
 MINDEST_ANZEIGE = 120  # Koordination 22.12.: darunter wird nichts übergeben, bis der Betreiber entscheidet
+AUSSTEHEND = 'Unabhängige Prüfung steht aus.'  # Zurückstellungsgrund bis zur Prüfung
 PLAN = 'STATISTIKPLAN.md Fassung 1'
 
 _NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'

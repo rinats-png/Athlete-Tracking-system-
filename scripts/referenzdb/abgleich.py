@@ -83,8 +83,21 @@ def schwimmen(m, erste, zweite):
     return fehler
 
 
+def ausdauer(m, erste, zweite):
+    def schluessel(x):
+        return x['geschlecht'], x['alter_von'], x['alter_bis']
+    b = {}
+    for x in zweite['gruppen']:
+        if x['datensatz'] == m.DATENSATZ['id']:
+            b[schluessel(x)] = {'n': x['n'], **{p: v['wert'] for p, v in x['perzentile'].items()},
+                                'ki95': {p: v['ki95'] for p, v in x['perzentile'].items()}}
+    return {schluessel(x): x for x in erste}, b
+
+
 ARTEN = {'sprint-pjonbm': (sprint, 'sprint', 0.01), 'cmj-15525532': (cmj, 'cmj_bremsimpuls', 0.1),
-         'openpowerlifting': (opl, 'openpowerlifting', None), 'schwimmen-born': (None, 'schwimmen', None)}
+         'openpowerlifting': (opl, 'openpowerlifting', None), 'schwimmen-born': (None, 'schwimmen', None),
+         'conte-college-15-meilen': (ausdauer, 'ausdauer', 1), 'katalonien-20m-shuttle': (ausdauer, 'ausdauer', 0.5),
+         'rubin-tschechien-fitness-jugend': (ausdauer, 'ausdauer', 1)}
 
 
 def main():

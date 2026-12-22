@@ -13,6 +13,7 @@ import os
 import shutil
 import sys
 import urllib.request
+import zipfile
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
@@ -46,6 +47,10 @@ def holen(ordner, datensatz):
         anfrage = urllib.request.Request(d['url'], headers={'User-Agent': 'referenzdb-laden'})
         with urllib.request.urlopen(anfrage, timeout=120) as antwort, open(teil, 'wb') as f:
             shutil.copyfileobj(antwort, f)
+        if d.get('im_archiv'):  # Quelle liefert ein Zip; nur die genannte Datei entnehmen
+            with zipfile.ZipFile(teil) as z:
+                inhalt = z.read(d['name'])
+            teil.write_bytes(inhalt)
         summe = g.pruefsumme(teil)
         if summe != d['sha256'] and datensatz.get('veraenderlich'):
             print(f"{d['name']}: neuer Stand, SHA-256 {summe}. Vor dem Übernehmen neu abgleichen und prüfen.")
