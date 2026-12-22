@@ -23,7 +23,8 @@ import { consentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { deriveMetrics } from '@/lib/metrics/derive'
-import { ageFromBirthDate, formatNumber } from '@/lib/format'
+import { formatNumber } from '@/lib/format'
+import { ageAt } from '@/domain/age'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
 import type { AttemptSelection, ProtocolInfo, ValidatedContext } from '@/lib/store/schema'
@@ -129,7 +130,7 @@ export function TestRunScreen() {
     return deriveMetrics(test, numericValues, {
       bodyWeightKg: bodyWeightAt(`${performedOn}T12:00:00.000Z`),
       // Alter am Messtag, nicht heute (nachgetragene Ergebnisse).
-      ageYears: ageFromBirthDate(data.profile.birthDate, new Date(`${performedOn}T12:00:00`)),
+      ageYears: ageAt(data.profile.birthDate, performedOn),
       sex: data.profile.sex,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps

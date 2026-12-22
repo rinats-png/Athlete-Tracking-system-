@@ -98,12 +98,12 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
     name: { de: 'Griffausdauer am Anzug', en: 'Gi grip endurance' },
     shortName: { de: 'Anzuggriff', en: 'Gi grip' },
     summary: {
-      de: 'Hang an zwei über eine Stange gelegten Anzugaufschlägen. Die Griffform, die im Griffkampf tatsächlich vorkommt — Stoff gibt nach, eine Stange nicht.',
-      en: 'Hanging from two gi lapels draped over a bar. The grip that actually occurs in gripping exchanges — cloth yields, a bar does not.',
+      de: 'Halten mit gebeugten Armen an zwei über eine Stange gelegten Anzugaufschlägen. Die Griffform, die im Griffkampf tatsächlich vorkommt — Stoff gibt nach, eine Stange nicht.',
+      en: 'A bent-arm hold on two gi lapels draped over a bar. The grip that actually occurs in gripping exchanges — cloth yields, a bar does not.',
     },
     instructions: {
-      de: 'Zwei Anzugaufschläge über eine Klimmzugstange legen und je einen mit einer Hand fassen, Arme gestreckt, Füsse frei. Zeit bis zum Lösen. Dieselbe Anzugstärke über die Termine hinweg verwenden: ein dickerer Aufschlag verändert das Ergebnis mehr als ein Trainingsblock.',
-      en: 'Drape two gi lapels over a pull-up bar and hold one in each hand, arms extended, feet off the ground. Time until release. Use the same gi weight across sessions: a thicker lapel changes the result more than a training block does.',
+      de: 'Zwei Anzugaufschläge über eine Klimmzugstange legen und je einen mit einer Hand fassen. Hochziehen, bis das Kinn über den greifenden Händen ist: Ellenbogen gebeugt, Füsse frei. Zeit, bis die Position nicht mehr gehalten wird; strecken sich die Arme, endet der Versuch. Dieselbe Anzugstärke über die Termine hinweg verwenden: ein dickerer Aufschlag verändert das Ergebnis mehr als ein Trainingsblock.',
+      en: 'Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result more than a training block does.',
     },
     equipmentIds: [['pull_up_bar'], ['gi'], ['stopwatch']],
     equipment: { de: 'Klimmzugstange, Judogi oder Gi, Stoppuhr', en: 'Pull-up bar, judogi or gi, stopwatch' },

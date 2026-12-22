@@ -11,9 +11,10 @@ import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analyt
 import { buildInsights } from '@/domain/insights'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
+import { ageAt } from '@/domain/age'
 import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
 import { getTest } from '@/data/testCatalog'
-import { ageFromBirthDate, formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
 import { activeFocuses, focusOutcome } from '@/domain/trainingFocus'
 import { formatResultValue } from '@/lib/resultView'
@@ -119,7 +120,8 @@ export function ReportScreen() {
   const notMeasured = (discipline ? coreSlugs(discipline) : []).filter((slug) => !everMeasured.has(slug))
   const planned = plannedRetests(data.results, reminderSettingsOf(data.profile))
   const nextDate = insights.next.basis === 'planned' ? insights.next.date : (planned[0]?.dueOn ?? insights.next.date)
-  const age = ageFromBirthDate(data.profile.birthDate)
+  // Alter zum Datum auf dem Deckblatt: das Messdatum des Termins, sonst heute.
+  const age = ageAt(data.profile.birthDate, assessment?.performedOn ?? localDay())
 
   /*
    * Laufende Nummer der Abschnitte. Sie wird bei jedem Rendern neu bei null

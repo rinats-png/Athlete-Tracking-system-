@@ -61,8 +61,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
       en: 'The wrestling counterpart to the SJFT: repeated throws on a partner with incomplete recovery, scored from throw count and heart rate response.',
     },
     instructions: {
-      de: 'Drei Serien à 30 s Würfe an einem Partner gleicher Gewichtsklasse, dazwischen 30 s Pause. Herzfrequenz direkt nach der letzten Serie und nach einer Minute Pause erfassen. Der Index ist die Summe beider Herzfrequenzen geteilt durch die Gesamtzahl der Würfe. Nur mit diesem Protokoll und gleicher Wurftechnik über die Termine hinweg vergleichbar.',
-      en: 'Three 30 s sets of throws on a partner of the same weight class, with 30 s rest between. Record heart rate immediately after the last set and after one minute of rest. The index is the sum of both heart rates divided by total throws. Comparable across sessions only with this protocol and the same throwing technique.',
+      de: 'Drei Serien à 30 s Würfe an einem Partner gleicher Gewichtsklasse, dazwischen 20 s Pause. Herzfrequenz direkt nach der letzten Serie und nach einer Minute Pause erfassen. Der Index ist die Summe beider Herzfrequenzen geteilt durch die Gesamtzahl der Würfe. Nur mit diesem Protokoll und gleicher Wurftechnik über die Termine hinweg vergleichbar.',
+      en: 'Three 30 s sets of throws on a partner of the same weight class, with 20 s rest between. Record heart rate immediately after the last set and after one minute of rest. The index is the sum of both heart rates divided by total throws. Comparable across sessions only with this protocol and the same throwing technique.',
     },
     equipmentIds: [['partner'], ['mat'], ['heart_rate_monitor']],
     equipment: { de: 'Partner gleicher Gewichtsklasse, Matte, Pulsmesser', en: 'Partner of the same weight class, mat, heart rate monitor' },

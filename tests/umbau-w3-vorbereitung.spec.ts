@@ -23,7 +23,7 @@ async function visit(page: Page, path: string) {
 
 test.describe('Fachregeln', () => {
   test('ohne Alter nur Gruppen ohne Altersgrenze, ohne Geschlecht nur «alle»', () => {
-    const found = matchingReferences(REFERENCES, { sex: null, birthDate: null, disciplineIds: [] }, new Date())
+    const found = matchingReferences(REFERENCES, { sex: null, birthDate: null, disciplineIds: [] }, '2026-05-01')
     expect(found.every((e) => e.sex === 'all' && e.ageMin <= 0 && e.ageMax >= 120)).toBe(true)
   })
 
@@ -108,7 +108,6 @@ test.describe('Vorhandenes Ergebnis', () => {
     await expect(page.getByTestId('preparation-last')).toContainText('Zuletzt gemessen am')
   })
 
-  test.fixme('Alter am Messdatum wird gespeichert (braucht AppDataProvider.recordResult aus dem Coach-Stand)', () => {})
 })
 
 test.describe('Bedienung', () => {

@@ -7,6 +7,7 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate, formatDuration } from '@/lib/format'
+import { localDay } from '@/domain/diary'
 import { pick } from '@/i18n/pick'
 import { matchingReferences } from './preparation'
 
@@ -25,7 +26,7 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
   const { procedure, source } = procedureFor(test)
   const references = describeTest(test.slug)?.references ?? []
   const person = ratingContextOf(data.profile)
-  const matching = matchingReferences(references, person, measuredOn ? new Date(`${measuredOn}T12:00:00`) : new Date())
+  const matching = matchingReferences(references, person, measuredOn ?? localDay())
   const groups = [...new Set(matching.map((entry) => pick(entry.cohortLabel, locale)))]
   const profileMissing =
     matching.length < references.length && (person.sex == null || person.sex === 'other' || person.birthDate == null)

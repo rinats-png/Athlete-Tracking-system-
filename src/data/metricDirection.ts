@@ -19,6 +19,9 @@ const HIGHER = new Set([
   'watts_per_kg',
   'avg_velocity_m_s',
   'vertical_speed_m_per_h',
+  // Geschwindigkeit und Technikwert neben einem Leitwert, der eine Zeit ist.
+  'css_speed_m_s',
+  'swim_technique_score',
 ])
 
 /** Abfall, Drift, Asymmetrie und Tempo (Zeit je Strecke): kleiner ist besser. */

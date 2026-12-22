@@ -2355,9 +2355,9 @@
     "en": "The wrestling counterpart to the SJFT: repeated throws on a partner with incomplete recovery, scored from throw count and heart rate response.",
     "de": "Das ringerspezifische Gegenstück zum SJFT: wiederholte Würfe an einem Partner mit unvollständiger Erholung, bewertet über Wurfzahl und Herzfrequenzantwort."
   },
-  "Three 30 s sets of throws on a partner of the same weight class, with 30 s rest between. Record heart rate immediately after the last set and after one minute of rest. The index is the sum of both heart rates divided by total throws. Comparable across sessions only with this protocol and the same throwing technique.": {
-    "en": "Three 30 s sets of throws on a partner of the same weight class, with 30 s rest between. Record heart rate immediately after the last set and after one minute of rest. The index is the sum of both heart rates divided by total throws. Comparable across sessions only with this protocol and the same throwing technique.",
-    "de": "Drei Serien à 30 s Würfe an einem Partner gleicher Gewichtsklasse, dazwischen 30 s Pause. Herzfrequenz direkt nach der letzten Serie und nach einer Minute Pause erfassen. Der Index ist die Summe beider Herzfrequenzen geteilt durch die Gesamtzahl der Würfe. Nur mit diesem Protokoll und gleicher Wurftechnik über die Termine hinweg vergleichbar."
+  "Three 30 s sets of throws on a partner of the same weight class, with 20 s rest between. Record heart rate immediately after the last set and after one minute of rest. The index is the sum of both heart rates divided by total throws. Comparable across sessions only with this protocol and the same throwing technique.": {
+    "en": "Three 30 s sets of throws on a partner of the same weight class, with 20 s rest between. Record heart rate immediately after the last set and after one minute of rest. The index is the sum of both heart rates divided by total throws. Comparable across sessions only with this protocol and the same throwing technique.",
+    "de": "Drei Serien à 30 s Würfe an einem Partner gleicher Gewichtsklasse, dazwischen 20 s Pause. Herzfrequenz direkt nach der letzten Serie und nach einer Minute Pause erfassen. Der Index ist die Summe beider Herzfrequenzen geteilt durch die Gesamtzahl der Würfe. Nur mit diesem Protokoll und gleicher Wurftechnik über die Termine hinweg vergleichbar."
   },
   "Partner of the same weight class, mat, heart rate monitor": {
     "en": "Partner of the same weight class, mat, heart rate monitor",
@@ -2699,13 +2699,13 @@
     "en": "Gi grip",
     "de": "Anzuggriff"
   },
-  "Hanging from two gi lapels draped over a bar. The grip that actually occurs in gripping exchanges — cloth yields, a bar does not.": {
-    "en": "Hanging from two gi lapels draped over a bar. The grip that actually occurs in gripping exchanges — cloth yields, a bar does not.",
-    "de": "Hang an zwei über eine Stange gelegten Anzugaufschlägen. Die Griffform, die im Griffkampf tatsächlich vorkommt — Stoff gibt nach, eine Stange nicht."
+  "A bent-arm hold on two gi lapels draped over a bar. The grip that actually occurs in gripping exchanges — cloth yields, a bar does not.": {
+    "en": "A bent-arm hold on two gi lapels draped over a bar. The grip that actually occurs in gripping exchanges — cloth yields, a bar does not.",
+    "de": "Halten mit gebeugten Armen an zwei über eine Stange gelegten Anzugaufschlägen. Die Griffform, die im Griffkampf tatsächlich vorkommt — Stoff gibt nach, eine Stange nicht."
   },
-  "Drape two gi lapels over a pull-up bar and hold one in each hand, arms extended, feet off the ground. Time until release. Use the same gi weight across sessions: a thicker lapel changes the result more than a training block does.": {
-    "en": "Drape two gi lapels over a pull-up bar and hold one in each hand, arms extended, feet off the ground. Time until release. Use the same gi weight across sessions: a thicker lapel changes the result more than a training block does.",
-    "de": "Zwei Anzugaufschläge über eine Klimmzugstange legen und je einen mit einer Hand fassen, Arme gestreckt, Füsse frei. Zeit bis zum Lösen. Dieselbe Anzugstärke über die Termine hinweg verwenden: ein dickerer Aufschlag verändert das Ergebnis mehr als ein Trainingsblock."
+  "Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result more than a training block does.": {
+    "en": "Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result more than a training block does.",
+    "de": "Zwei Anzugaufschläge über eine Klimmzugstange legen und je einen mit einer Hand fassen. Hochziehen, bis das Kinn über den greifenden Händen ist: Ellenbogen gebeugt, Füsse frei. Zeit, bis die Position nicht mehr gehalten wird; strecken sich die Arme, endet der Versuch. Dieselbe Anzugstärke über die Termine hinweg verwenden: ein dickerer Aufschlag verändert das Ergebnis mehr als ein Trainingsblock."
   },
   "Pull-up bar, judogi or gi, stopwatch": {
     "en": "Pull-up bar, judogi or gi, stopwatch",
@@ -3871,9 +3871,9 @@
     "en": "Judo-specific anaerobic/aerobic performance capacity; records throws and heart rate response.",
     "de": "Judokaspezifische anaerobe/aerobe Leistungsfähigkeit; erfasst Würfe und Herzfrequenzreaktion."
   },
-  "2 judoka as throwing partners, mat area, three marked positions A–B–C with 6 m each between A and B and between B and C, heart rate measurement, timer.": {
-    "en": "2 judoka as throwing partners, mat area, three marked positions A–B–C with 6 m each between A and B and between B and C, heart rate measurement, timer.",
-    "de": "2 Judoka als Wurfpartner, Mattenfläche, drei markierte Positionen A–B–C mit je 6 m zwischen A und B sowie B und C, Pulsmessung, Timer."
+  "2 judoka as throwing partners, mat area, three marked positions A–B–C: the partners at A and C stand 6 m apart, B is in the middle (3 m each), heart rate measurement, timer.": {
+    "en": "2 judoka as throwing partners, mat area, three marked positions A–B–C: the partners at A and C stand 6 m apart, B is in the middle (3 m each), heart rate measurement, timer.",
+    "de": "2 Judoka als Wurfpartner, Mattenfläche, drei markierte Positionen A–B–C: die Partner bei A und C stehen 6 m auseinander, B liegt in der Mitte (je 3 m), Pulsmessung, Timer."
   },
   "Test subject stands at B; partners stand at A and C.": {
     "en": "Test subject stands at B; partners stand at A and C.",
@@ -3907,9 +3907,9 @@
     "en": "15 s/10 s/30 s/10 s/30 s; HR additionally after 1 min.",
     "de": "15 s/10 s/30 s/10 s/30 s; HF zusätzlich nach 1 min."
   },
-  "6 m B–A and 6 m B–C.": {
-    "en": "6 m B–A and 6 m B–C.",
-    "de": "6 m B–A und 6 m B–C."
+  "3 m B–A and 3 m B–C (partners 6 m apart).": {
+    "en": "3 m B–A and 3 m B–C (partners 6 m apart).",
+    "de": "3 m B–A und 3 m B–C (Partner 6 m auseinander)."
   },
   "Abdominal/chest pain, dizziness, injury, unsafe throwing technique; do not count invalid throws.": {
     "en": "Abdominal/chest pain, dizziness, injury, unsafe throwing technique; do not count invalid throws.",
