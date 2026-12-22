@@ -4214,7 +4214,7 @@
    "personen": null,
    "messungen_verwertbar": null,
    "entscheidung": "fachlich_ausgeschlossen",
-   "grund": "Nullpunkt (Zehen = 0) und Perzentile sind genannt, der Ablauf ist aber widersprüchlich beschrieben: einmal im Sitzen, einmal im Stehen.",
+   "grund": "Nullpunkt (Zehen = 0) und Perzentile sind genannt, der Ablauf ist aber widersprüchlich beschrieben: als Sit-and-Reach an der Bank benannt, die Anweisung verlangt aber Stehen.",
    "tests": [
     "sit_and_reach_cm"
    ],
@@ -4535,7 +4535,7 @@
    "personen": 565,
    "messungen_verwertbar": null,
    "entscheidung": "fachlich_ausgeschlossen",
-   "grund": "353 Jungen und 212 Mädchen, im Mittel knapp 12 Jahre. Innerer Widerspruch: Die Untergruppen ergeben gewichtet 12,5 und 14,9 Stürze, gedruckt sind 11,9 und 12,9. Personenzahlen je Lebensjahr fehlen.",
+   "grund": "353 Jungen und 212 Mädchen, im Mittel knapp 12 Jahre. Die Aufteilung nach Sport und ohne Sport ergibt gewichtet 12,5 und 14,9 Stürze, gedruckt sind insgesamt 11,9 und 12,9; die Aufteilung nach Gewicht passt. Geglättete Mediane je Lebensjahr sind gedruckt, die Personenzahlen dazu fehlen.",
    "tests": [
     "flamingo_falls"
    ],
@@ -4586,8 +4586,8 @@
    "url": "https://doi.org/10.3389/fphys.2018.01797",
    "version": null,
    "abruf": "2026-12-22",
-   "lizenz": "CC-BY-4.0",
-   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz": "CC-BY",
+   "lizenz_fundstelle": "Volltext-XML: CC BY ohne Angabe der Fassung",
    "lizenz_urteil": "frei",
    "dateien": [
     {
@@ -4631,7 +4631,7 @@
     }
    ],
    "zeilen": null,
-   "personen": null,
+   "personen": 396,
    "messungen_verwertbar": null,
    "entscheidung": "fachlich_ausgeschlossen",
    "grund": "Zwillinge sind keine unabhängigen Personen, alle Alter zusammen ausgewertet.",
@@ -4733,7 +4733,7 @@
    "personen": 157,
    "messungen_verwertbar": null,
    "entscheidung": "fachlich_ausgeschlossen",
-   "grund": "Gruppengrössen im Artikel widersprüchlich. Der Storchenstand passte sonst zum Ablauf der App.",
+   "grund": "109 Männer und 48 Frauen, nur Mittel und Streuung, kein Median. Der Storchenstand passte sonst zum Ablauf der App.",
    "tests": [
     "flamingo_falls",
     "stork_balance_s"
@@ -4805,7 +4805,7 @@
     "fms_total"
    ],
    "werte": [],
-   "geprueft_von": "ki_doppelt"
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
    "id": "bw-fms-kinder-10-12",
@@ -4863,7 +4863,7 @@
     }
    ],
    "zeilen": null,
-   "personen": null,
+   "personen": 324,
    "messungen_verwertbar": null,
    "entscheidung": "fachlich_ausgeschlossen",
    "grund": "Gesamtwert nur je Schule; je Geschlecht insgesamt nur als Anteil des Höchstwerts. Die Schulmittel ergeben einen anderen Gesamtwert als gedruckt.",
@@ -4896,10 +4896,10 @@
     }
    ],
    "zeilen": null,
-   "personen": null,
+   "personen": 209,
    "messungen_verwertbar": null,
    "entscheidung": "fachlich_ausgeschlossen",
-   "grund": "Nur Mittel und Streuung; Personenzahl je Geschlecht und Ablauf bei der ersten Lesung nicht geklärt.",
+   "grund": "90 Männer und 119 Frauen, nur Mittel und Streuung, kein Median.",
    "tests": [
     "fms_total"
    ],
@@ -4937,7 +4937,7 @@
     "fms_total"
    ],
    "werte": [],
-   "geprueft_von": "ki_doppelt"
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
    "id": "bw-fms-sportstudentinnen-polen",
@@ -4970,7 +4970,7 @@
     "fms_total"
    ],
    "werte": [],
-   "geprueft_von": "ki_doppelt"
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
    "id": "bw-oberkoerper-y-balance-ruhrgebiet",
@@ -5003,7 +5003,7 @@
     "uq_y_balance_pct"
    ],
    "werte": [],
-   "geprueft_von": "ki_doppelt"
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
    "id": "bw-oberkoerper-y-balance-suedindien",
@@ -5148,8 +5148,8 @@
    "url": "https://doi.org/10.1155/2013/850424",
    "version": null,
    "abruf": "2026-12-22",
-   "lizenz": "CC-BY-4.0",
-   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz": "CC-BY",
+   "lizenz_fundstelle": "Volltext-XML: CC BY ohne Angabe der Fassung",
    "lizenz_urteil": "frei",
    "dateien": [
     {
