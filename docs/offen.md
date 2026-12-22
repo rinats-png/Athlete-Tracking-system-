@@ -50,6 +50,14 @@ Gebaut: Sprung, Sprint/Agilität und gemessene VO₂max fragen nach dem Messverf
 |---|---|
 | Illinois mit Protokoll v1.0 und «Lichtschranke»: Vorgabe oder Wahl ist nicht unterscheidbar, gilt als unbekannt, bis jemand es bestätigt | Nutzer |
 | CSV-Import kennt keine Spalte für das Messverfahren, importierte Werte sind «ohne Angabe» | eigener Auftrag |
+## Stand 22.12. — Speicher der Videoanalyse
+
+Behoben: die WebGL-Nummern der Erkennung werden wiederverwendet (`docs/r12/performance.md` §13). Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Schon geladene Geräte behalten das alte Ladeskript im Zwischenspeicher «pose» (B2) | Entscheidung Koordinator |
+| Vermerk «geändert» zu MediaPipe auch in `public/third-party-notices.txt` (steht bisher nur in der geänderten Datei) | Freigabe (Rechtstext) |
 
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 

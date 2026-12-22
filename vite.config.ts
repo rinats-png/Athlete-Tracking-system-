@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import path from 'node:path'
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { reuseGlIds } from './scripts/mediapipeGl'
 
 /**
  * Die Laufzeit der Kameraerkennung (MediaPipe, WebAssembly) liegt im Paket
@@ -11,6 +12,8 @@ import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
  * (nicht im Repo, siehe .gitignore). So kommt sie von der eigenen Herkunft —
  * kein Laden von fremden Servern, auch nicht beim ersten Mal. Nur die
  * SIMD-Fassung: jeder Browser mit Wake Lock und Kamera im Web kann SIMD.
+ * Das Ladeskript bekommt dabei eine Korrektur gegen wachsenden Speicher
+ * (scripts/mediapipeGl.ts).
  */
 function copyMediapipe() {
   return {
@@ -20,7 +23,8 @@ function copyMediapipe() {
       const to = path.resolve(__dirname, 'public/mediapipe')
       if (!existsSync(from)) return
       mkdirSync(to, { recursive: true })
-      for (const f of ['vision_wasm_internal.js', 'vision_wasm_internal.wasm']) copyFileSync(path.join(from, f), path.join(to, f))
+      writeFileSync(path.join(to, 'vision_wasm_internal.js'), reuseGlIds(readFileSync(path.join(from, 'vision_wasm_internal.js'), 'utf8')))
+      copyFileSync(path.join(from, 'vision_wasm_internal.wasm'), path.join(to, 'vision_wasm_internal.wasm'))
     },
   }
 }
