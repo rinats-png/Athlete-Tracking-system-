@@ -2,25 +2,25 @@
  "stand": "Endurteil",
  "gruppen": [
   "training",
+  "bewegung",
   "kataloge",
   "kataloge2"
  ],
  "fehlende_gruppen": [
-  "ausdauer-gesundheit",
-  "bewegung"
+  "ausdauer-gesundheit"
  ],
  "summe": {
   "urteil": {
-   "abweichend": 18,
-   "ohne_quelle": 79,
-   "plausibilitaetsgrenze": 9,
-   "statistische_konvention": 13,
-   "belegt": 18
+   "abweichend": 23,
+   "ohne_quelle": 133,
+   "plausibilitaetsgrenze": 11,
+   "belegt": 25,
+   "statistische_konvention": 20
   },
   "dringlichkeit": {
    "hoch": 12,
-   "mittel": 31,
-   "niedrig": 94
+   "mittel": 42,
+   "niedrig": 158
   }
  },
  "eintraege": [
@@ -529,6 +529,35 @@
     "zweitlesung": "gleich; die Zweitlesung ergänzt: nur 15 der 32 Studien nennen einen CV, und er ist nicht 1:1 übertragbar",
     "geaendert": "Vorschlag ausgearbeitet, Abgleich berichtigt",
     "begruendung": "Am Code bestätigt: training.ts:178 und 219; sichtbar in TrainingScreen.tsx:200-203. Abgeschwächt: «x % über/unter den 4 davor» ist eine richtige Zahl ohne Wertung; unbelegt ist das Wort «unverändert» und die Trennlinie. Simulation ohne jede echte Veränderung (angenommene Streuung je Einheit 1–4,2 %, 4 + 4 Einheiten): die 1-%-Regel meldet in 16–74 % der Fälle auf/ab, die neue Regel in rund 4 %. Der Registereintrag räumt den Mangel selbst ein."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-amplitude",
+   "datei": "src/data/cameraExercises.ts",
+   "zeile": 216,
+   "konstante": "minAmplitudeDeg / MIN_AMPLITUDE_DEG; crunch 15, jumping_jack 60, butterfly 100 %, C&J 150 %",
+   "wert": "35; 15; 60; 100; 150",
+   "einheit": "Grad bzw. % Körperlänge",
+   "verwendung": "Mindestweg, damit eine Wiederholung zählt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "bestimmt die gezählte Wiederholungszahl, die der Nutzer sieht",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Wirkt auf die gezeigte Wiederholungszahl oder den Grund «passt nicht zur Übung»; Wert nur an künstlichen bzw. Entwicklungsdaten abgestimmt. Nicht als falsch nachgewiesen, daher nicht «hoch»."
    }
   },
   {
@@ -1347,6 +1376,86 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "bar-band",
+   "datei": "src/domain/barPath.ts",
+   "zeile": 1336,
+   "konstante": "velocityErrRel95: Sockel 0,02, 0,5 Bild Zeitfehler",
+   "wert": "0.02; 0.5; 1.96",
+   "einheit": "Anteil",
+   "verwendung": "95-%-Band der Geschwindigkeit; entscheidet, ob ein Tempoverlust gezeigt wird.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Sockel aus eigener Python-Prüfung (Bias −2,4 %); im Code als Untergrenze bezeichnet.",
+   "vorschlag": "nach Referenzmessung durch eigene Streuung ersetzen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Urteil «Verlust» hängt am Band, ungeprüft an echten Videos",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Das Band entscheidet über die Aussage «Tempoverlust»; der Code nennt es selbst eine Untergrenze für echte Videos."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-frontverhaeltnis",
+   "datei": "src/domain/biomech/measure.ts",
+   "zeile": 75,
+   "konstante": "FRONT_RATIO_HIGH",
+   "wert": "0.8",
+   "einheit": "Schulterbreite / Rumpflänge",
+   "verwendung": "Schätzt ohne Frontkalibrierung, wie weit die Person von vorn weggedreht steht; daraus folgt der Ansichtsanteil der Unsicherheit frontaler Merkmale (z. B. Seitenunterschied der Ellbogen).",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Validation of the Drillis & Contini correlation model in current anthropometric data",
+     "autoren": "Almeida, Ascenso, Oliveira, Ferreira, Spahiu",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://cnb2025.tecnico.ulisboa.pt/prog_cnb2025_web/abstracts_cnb225/ID_387_794_Resumo%20CNB2025%20-%20Drillis%20%20Contini_Final.pdf",
+     "fundstelle": "Abbildung 1 (Modell von Drillis und Contini 1966, Höhen und Längen als Anteil der Körperhöhe H)",
+     "was_die_quelle_sagt": "Die Abbildung nennt Hüfthöhe 0,530 H, Kniehöhe 0,285 H, Knöchelhöhe 0,039 H, Schulterhöhe 0,818 H, Oberarm 0,186 H, Schulterbreite 0,259 H.",
+     "wert_in_quelle": "0,530; 0,285; 0,039; 0,818; 0,186; 0,259",
+     "geltung": "Proportionsmodell, keine Streuung angegeben; Kongressbeitrag, der das Modell von 1966 wiedergibt",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Der Kommentar nennt 0,8 ein bewusst GROSSES Verhältnis, damit die Drehung eher überschätzt wird. Das trifft nicht zu: Das Modell von Drillis und Contini ergibt 0,259/0,288 = 0,90, und signals.ts:160 nennt für die eigenen künstlichen Figuren von vorn 0,73–1,06, als Median 0,94 (signals.ts:206). Bei 0,94 meldet die Formel bis etwa 31° Drehung 0°; der Ansichtsfehler fällt dann weg und u wird zu klein.",
+   "vorschlag": "Kommentar berichtigen und die Annahme mit signals.ts vereinheitlichen (dort steht die eigene Spanne bereits, keine neue Zahl nötig). Oder: ohne Frontkalibrierung für Merkmale mit Ansichtsfehler keinen Seitenvergleich anbieten, wie heute schon bei knee_fppa (Produktentscheid).",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Unsicherheit kann zu klein sein, also in die falsche Richtung; eine falsche Aussage in der App ist nicht nachgewiesen",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Crossref",
+     "Europe PMC",
+     "OpenAlex",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "Drillis Contini Body segment parameters",
+     "Drillis Contini thigh 0.245 shank 0.246 body height",
+     "Contini Body Segment Parameters Part II Artificial Limbs 1972"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (Quelle nur im Endurteil gelesen)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Rechenprobe mit dem App-Code an symmetrischen künstlichen Figuren (Klimmzug, Latzug, Schulterdrücken; drei Körperbauten; 0–30° gedreht, je ein Rauschkeim): In keinem Fall erschien der Hinweis auf einen Seitenunterschied. Beim Klimmzug, Figur «kompakt», lag der Unterschied aber bei 10–20° Drehung über u (3,0 gegen 2,2; 4,4 gegen 3,6 Grad). Deshalb nicht «hoch». knee_fppa ist nicht betroffen, es verlangt eine Frontkalibrierung."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "durability-min-change",
    "datei": "src/domain/durability.ts",
@@ -1661,6 +1770,128 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "gait-strike",
+   "datei": "src/domain/gait.ts",
+   "zeile": 907,
+   "konstante": "STRIKE_LIMITS",
+   "wert": "−1.6; 8.0",
+   "einheit": "Grad",
+   "verwendung": "Ordnet den Fußaufsatz als Vorfuß, Mittelfuß oder Ferse ein.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "A kinematic method for footstrike pattern detection in barefoot and shod runners",
+     "autoren": "Altman, Davis",
+     "jahr": 2012,
+     "doi": "10.1016/j.gaitpost.2011.09.104",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3278526/",
+     "fundstelle": "Methode und Ergebnisse (Festlegung der Klassen)",
+     "was_die_quelle_sagt": "Mittlerer Fußaufsatzwinkel der 9 Mittelfußversuche 3,2°, SEM 1,6°; daraus Mittelfuß −1,6° < Winkel < 8,0°, darüber Ferse, darunter Vorfuß.",
+     "wert_in_quelle": "−1,6°; 8,0°",
+     "geltung": "20 Läuferinnen und Läufer, 3D-Markersystem 1000 Hz; Grenzen aus nur 9 Mittelfußversuchen",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Zahlen stimmen. Geltung: aus 9 Mittelfußversuchen mit 3D-Markern abgeleitet, hier auf 2D-Video-Winkel übertragen; die App zeigt nur dann eine Klasse, wenn Winkel ± Band eindeutig ist.",
+   "vorschlag": "behalten mit Quelle; schmale Grundlage (9 Mittelfußkontakte) und anderes Messverfahren in den Grenzen nennen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Klassenurteil beruht auf kleiner Grundlage und anderem Messsystem",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Lesetiefe und Trefferquote ergänzt",
+    "begruendung": "Zahlen richtig; die App zeigt eine Klasse nur, wenn Winkel ± Band eindeutig ist. Offen bleibt die Übertragung vom Markersystem auf Video."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-perspektivanteil",
+   "datei": "src/domain/gaitProfile.ts",
+   "zeile": 88,
+   "konstante": "FRONTAL_PERSPECTIVE_SHARE = 1/cos 33° − 1",
+   "wert": "0.19",
+   "einheit": "Anteil",
+   "verwendung": "Verbreitert das Fehlerband der Beckenneigung von vorn in der Laufanalyse (gaitProfile.ts:285, gezeigt in GaitResult.tsx:189).",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Validation of the Drillis & Contini correlation model in current anthropometric data",
+     "autoren": "Almeida, Ascenso, Oliveira, Ferreira, Spahiu",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://cnb2025.tecnico.ulisboa.pt/prog_cnb2025_web/abstracts_cnb225/ID_387_794_Resumo%20CNB2025%20-%20Drillis%20%20Contini_Final.pdf",
+     "fundstelle": "Abbildung 1 (Modell von Drillis und Contini 1966, Höhen und Längen als Anteil der Körperhöhe H)",
+     "was_die_quelle_sagt": "Die Abbildung nennt Hüfthöhe 0,530 H, Kniehöhe 0,285 H, Knöchelhöhe 0,039 H, Schulterhöhe 0,818 H, Oberarm 0,186 H, Schulterbreite 0,259 H.",
+     "wert_in_quelle": "0,530; 0,285; 0,039; 0,818; 0,186; 0,259",
+     "geltung": "Proportionsmodell, keine Streuung angegeben; Kongressbeitrag, der das Modell von 1966 wiedergibt",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Die Geometrie stimmt (1/cos 33° − 1 = 0,192). Die 33° gelten aber nur für das Schulter-Rumpf-Verhältnis 0,78 der künstlichen Lauffigur (arccos 0,65/0,78 = 33,6°). Mit 0,90 nach Drillis und Contini ließe die Ansichtserkennung bis 44° zu, der Bildwinkel wäre dann bis 38 % zu groß statt 19 %. gaitView.ts beschreibt nur den Fall schmalerer Schultern.",
+   "vorschlag": "Grenze im Kommentar und in den Hinweisen zum Wert ergänzen; Annahme mit motionModels/signals.ts abstimmen und das Band aus derselben Spanne ableiten; an echten Aufnahmen prüfen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "das neben der Beckenneigung gezeigte Band kann bei schräg stehender Kamera zu schmal sein",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Crossref",
+     "Europe PMC",
+     "OpenAlex",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "Drillis Contini Body segment parameters",
+     "Drillis Contini thigh 0.245 shank 0.246 body height",
+     "Contini Body Segment Parameters Part II Artificial Limbs 1972"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (Quelle nur im Endurteil gelesen)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Unstimmigkeit zwischen zwei Dateien der App und dem Proportionsmodell rechnerisch nachgewiesen. Ob die Punkte der Posenerkennung dem Modell folgen, ist nicht gemessen; daher nicht «hoch»."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-synth",
+   "datei": "src/domain/gaitSynthetic.ts",
+   "zeile": 97,
+   "konstante": "Annahmen des künstlichen Läufers (Rauschen, Fußfaktor, Kameraneigung); Rauschen aus Video auf 0.3–25 px begrenzt",
+   "wert": "3 px; 1.5; 0.5; 40",
+   "einheit": "px / Faktor",
+   "verwendung": "Erzeugt das Fehlerband, das neben jedem Laufwert steht.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Bandbreite der angezeigten Werte hängt an diesen Annahmen; an echten Videos ungeprüft",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Das gezeigte Band hängt an diesen Annahmen; an echten Videos ungeprüft."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "insights-luecke",
    "datei": "src/domain/insights.ts",
@@ -1719,6 +1950,122 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "mm-kniehueft",
+   "datei": "src/domain/motionModels/models.ts",
+   "zeile": 44,
+   "konstante": "KneeHipRatio 0.8 / 0.85 / 0.5 / 0.6; hipDescends 0.05; dropPerKnee 0.8",
+   "wert": "0.8; 0.85; 0.5; 0.6; 0.05; 0.8",
+   "einheit": "Verhältnis / Rumpflängen",
+   "verwendung": "Unterscheidet Kniebeuge, Kreuzheben, Hüftbeugen, Swing; sonst zählt die Wiederholung nicht.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Nutzer sieht «passt nicht zur Übung»; Werte nur am künstlichen Körper (Stufe 3)",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Wirkt auf die gezeigte Wiederholungszahl oder den Grund «passt nicht zur Übung»; Wert nur an künstlichen bzw. Entwicklungsdaten abgestimmt. Nicht als falsch nachgewiesen, daher nicht «hoch»."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-rumpf-arm",
+   "datei": "src/domain/motionModels/models.ts",
+   "zeile": 84,
+   "konstante": "Rumpfneigung 20/35/45/50/55°; armAway 40°; Oberarm 35/40°; Knie 130/140°; Ellbogen 130/140°; armsSteady 50°; Oberarmlänge 0.42/0.3",
+   "wert": "20–140",
+   "einheit": "Grad / Rumpflängen",
+   "verwendung": "Pflichtmerkmale je Übungsmodell.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "entscheiden über Zählung; nur synthetisch",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Wirkt auf die gezeigte Wiederholungszahl oder den Grund «passt nicht zur Übung»; Wert nur an künstlichen bzw. Entwicklungsdaten abgestimmt. Nicht als falsch nachgewiesen, daher nicht «hoch»."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-ablage",
+   "datei": "src/domain/motionModels/models.ts",
+   "zeile": 318,
+   "konstante": "RACK_LOW, RACK_HIGH",
+   "wert": "−0.4; 0.5",
+   "einheit": "Rumpflängen über der Schulter",
+   "verwendung": "Zone, in der die Hand als «Ablage auf den Schultern» gilt; Pflicht beim Umsetzen und Stoßen und bei der Kettlebell.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Aus künstlichen Abläufen (+0,3 bis +0,4) gesetzt.",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "liegt die Hand außerhalb der Zone, zählt die Wiederholung nicht",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-ablage-dauer",
+   "datei": "src/domain/motionModels/models.ts",
+   "zeile": 327,
+   "konstante": "CLEAN_RACK_HOLD_S, KB_RACK_HOLD_S",
+   "wert": "0.5; 0.3",
+   "einheit": "s",
+   "verwendung": "Mindestdauer der Ablage, die Umsetzen und Stoßen vom Reißen trennt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Im Code ausdrücklich «Annahme, nicht vermessen».",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "schnelle Ausführungen ohne so lange Ablage würden nicht gezählt; nicht nachgewiesen",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "referenceSelection-stufen",
    "datei": "src/domain/referenceSelection.ts",
@@ -1748,6 +2095,35 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "cam-teilwdh",
+   "datei": "src/domain/repCounter.ts",
+   "zeile": 102,
+   "konstante": "PARTIAL_REP_MIN_SHARE",
+   "wert": "0.5",
+   "einheit": "Anteil am Median-Umfang",
+   "verwendung": "Kürzere Zyklen werden als Teilwiederholung nicht gezählt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "verwirft Wiederholungen; nur synthetisch und an Prüfsätzen abgestimmt",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Wirkt auf die gezeigte Wiederholungszahl oder den Grund «passt nicht zur Übung»; Wert nur an künstlichen bzw. Entwicklungsdaten abgestimmt. Nicht als falsch nachgewiesen, daher nicht «hoch»."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "plan-budget",
    "datei": "src/domain/trainingPlan.ts",
@@ -1774,6 +2150,135 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "Kennzeichnung berichtigt",
     "begruendung": "trainingPlan.ts:15-25 erklärt die Regeln ausdrücklich zu Produktentscheidungen und zum Teil der fachlichen Prüfung. Offen bleibt der Verweis auf eine nicht genannte «Concurrent-Training-Literatur» (Regel 6)."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "technisch-sammel",
+   "datei": "mehrere, siehe konstante",
+   "zeile": 0,
+   "konstante": "barPath.ts:98 BLUR_SIGMA, :466 BINS; barPathBody.ts:53–54 LEFT_HIP, RIGHT_HIP; biomech/calibration.ts:38–39 CALIBRATION_BUFFER_S, CALIBRATION_WINDOW_S, :74 MARGIN; biomech/collector.ts:27 BUFFER_S; biomech/frontReps.ts:39 TRUNK_KEEP; biomech/measure.ts:46 SG5_TAU; feedback/catalog.ts:87 STAGE_SYNTH; gait.ts:68 MP_POINTS; gaitKinematics.ts:101 CYCLE_POINTS; jump.ts:81 JUMP_MAX_FRAMES; motionRecord.ts:82–100 MOTION_REP_DETAIL_MAX, DETAIL_HEAD, MOTION_FEATURE_MAX, MOTION_DETAILED_SETS, MOTION_WORKOUT_BUDGET_CHARS, CALIBRATION_MAX, CALIBRATION_PER_VIEW, CALIBRATION_KEYS_MAX, :717 MOTION_ENTRIES_MAX; repCounter.ts:950 QUALITY_KEEP",
+   "wert": "s. Code",
+   "einheit": "gemischt",
+   "verwendung": "Bildverarbeitung, Punktindizes, Puffer, Stützstellen von Kurven, Speichergrenzen und Prüfstufe; keine fachliche Schwelle.",
+   "art": "technisch",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Eine Quelle ist nicht nötig. SG5_TAU ist aus den Glättungskoeffizienten gerechnet (nachgerechnet: rund 2,06).",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "technisch",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (Sammeleintrag)",
+    "begruendung": "Verwendung je Konstante am Code geprüft."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-tiefe",
+   "datei": "src/data/cameraExercises.ts",
+   "zeile": 190,
+   "konstante": "IPF_SQUAT_DEPTH (Hüftpunkt tiefer als Kniepunkt)",
+   "wert": "Hüfte y > Knie y",
+   "einheit": "–",
+   "verwendung": "Entscheidet «Tiefe erreicht» (Urteil nur nach Prüfstatus bzw. in der Vorschau).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "IPF Technical Rules Book, Version 3 (gültig ab 01.03.2026)",
+     "autoren": "International Powerlifting Federation",
+     "jahr": 2026,
+     "doi": null,
+     "url": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/technical-rules/english/2026_IPF_Technical_Rulebook__effective_01_March_2026__v3.pdf",
+     "fundstelle": "Squat, Rules of Performance 3) und Ungültigkeitsgrund 5)",
+     "was_die_quelle_sagt": "Die Oberseite der Beine am Hüftgelenk muss tiefer sein als die Oberkante der Knie.",
+     "wert_in_quelle": "«top surface of the legs at the hip joint is lower than the top of the knees»",
+     "geltung": "Wettkampf Kraftdreikampf; Urteil durch Kampfrichter",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Wortlaut am PDF bestätigt. Die App vergleicht Gelenkmitten statt Körperoberflächen; liegt die Hüftoberfläche weiter vom Gelenk entfernt als die Knieoberkante, ist der Ersatz nachsichtiger als die Regel (geometrische Überlegung, nicht vermessen). Die Grenze «PDF selbst ist nicht gelesen» ist überholt.",
+   "vorschlag": "behalten; überholten Satz in limitations («das PDF selbst ist nicht gelesen») berichtigen; vor Freigabe gegen Videos mit Kampfrichterurteil prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Urteil erst nach fachlicher Prüfung sichtbar; heute nur im Vorschaubau",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeit mittel → niedrig; Freigabelage ergänzt",
+    "begruendung": "Wortlaut im Regelwerk 2026 bestätigt. Im regulären Bau ist das Urteil gesperrt, weil die Prüfung aussteht (repCounter.ts:1237). Vor der Freigabe wäre es wichtig."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-return",
+   "datei": "src/data/cameraExercises.ts",
+   "zeile": 206,
+   "konstante": "returnFraction",
+   "wert": "0.8",
+   "einheit": "Anteil",
+   "verwendung": "Ab welchem Rückweg die Wiederholung zählt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-flug",
+   "datei": "src/data/cameraExercises.ts",
+   "zeile": 436,
+   "konstante": "conditions.flight fraction",
+   "wert": "0.1",
+   "einheit": "Anteil Beinlänge",
+   "verwendung": "Erkennt Strecksprung.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
    }
   },
   {
@@ -3424,6 +3929,468 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "bar-verfolgung",
+   "datei": "src/domain/barPath.ts",
+   "zeile": 842,
+   "konstante": "RADIUS_TOLERANCE, AMBIGUITY_RATIO, MAX_REP_GAP_S, MIN_REP_COVERAGE, minTravel 0.15 m, PERSPECTIVE_CORRECT_BELOW 0.97, Unschärfe/Suchradius/Beschleunigung 25 m/s²",
+   "wert": "0.15; 0.7; 0.1 s; 0.6; 0.15 m; 0.97",
+   "einheit": "gemischt",
+   "verwendung": "Verfolgung der Scheibe und was als Wiederholung zählt.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bar-scheibe",
+   "datei": "src/domain/barPath.ts",
+   "zeile": 908,
+   "konstante": "plateM Vorgabe; Eingabe 20–60 cm",
+   "wert": "0.45",
+   "einheit": "m",
+   "verwendung": "Maßstab für m/s und cm.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "BAR_PATH_SOURCES nennt IWF (450 mm ± 1 mm, große Scheiben); die IWF-Seite antwortete hier mit 403 und wurde nicht gelesen. Nutzer kann den Durchmesser ändern.",
+   "vorschlag": "behalten; IWF-Regelwerk selbst öffnen und Fundstelle bestätigen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Eingabefeld, Absolutwerte nur Vorschau",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Websuche",
+     "iwf.sport (403)"
+    ],
+    "suchbegriffe": [
+     "IWF TCRR disc diameter 450 mm"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bar-dip",
+   "datei": "src/domain/barPath.ts",
+   "zeile": 1151,
+   "konstante": "DIP_MIN_REL, DIP_Z (Geschwindigkeitsminimum, «sticking region»)",
+   "wert": "0.06; 3",
+   "einheit": "Anteil / σ",
+   "verwendung": "Meldet ein Geschwindigkeitsminimum als Beobachtung.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Eigene Messreihe; die Begriffsquelle (Elliott 1989) ist laut Code nicht im Volltext geprüft und liefert keine der Zahlen.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bar-freigabe",
+   "datei": "src/domain/barPath.ts",
+   "zeile": 1785,
+   "konstante": "RELEASE_MIN_STAGE",
+   "wert": "5",
+   "einheit": "Stufe",
+   "verwendung": "Ab dieser Prüfstufe erscheinen absolute Werte.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Interne Prüfstufenordnung, kein fachlicher Wert.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Schutzregel",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Einordnung am Code nachvollzogen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-kalibrierung",
+   "datei": "src/domain/biomech/calibration.ts",
+   "zeile": 42,
+   "konstante": "CALIBRATION_LIMITS, Puffer 8 s, Fenster 3 s",
+   "wert": "20 Bilder; 1.5 s; 0.12; 0.45; 0.8; 0.5; 0.08; 3 Wdh.",
+   "einheit": "gemischt",
+   "verwendung": "Ob eine Kalibrierung angenommen wird.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-maxu",
+   "datei": "src/domain/biomech/catalog.ts",
+   "zeile": 121,
+   "konstante": "MAX_U",
+   "wert": "deg 12; rel 0.15; ratio 0.25; s 0.25",
+   "einheit": "Grad / Anteil / s",
+   "verwendung": "Über dieser Unsicherheit wird kein Messwert gezeigt.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Examination of 2D frontal and sagittal markerless motion capture: Implications for markerless applications",
+     "autoren": "Wade, Needham, Evans, McGuigan, Colyer, Cosker, Bilzon",
+     "jahr": 2023,
+     "doi": "10.1371/journal.pone.0293917",
+     "url": "https://doi.org/10.1371/journal.pone.0293917",
+     "fundstelle": "Abstract (PMC10635560, CC BY)",
+     "was_die_quelle_sagt": "Übereinstimmungsgrenzen am Sprunggelenk (±12°) noch zu groß für die Praxis; Hüfte/Knie frontal ±3,7–4,2°; verdeckte Seite etwa doppelt so ungenau.",
+     "wert_in_quelle": "±12° (Sprunggelenk)",
+     "geltung": "15 Gesunde, Gehen, OpenPose, gegen markerbasiert",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Wade nennt ±12° als Übereinstimmungsgrenze eines Gelenks (Sprunggelenk, Gehen, OpenPose); die App nutzt die Zahl als allgemeine Grenze für ihr eigenes u bei allen Gradwerten. rel/ratio/s sind eigene Annahmen.",
+   "vorschlag": "als Festlegung der App kennzeichnen; Wade nur als Anlass nennen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "blendet nur Werte aus; nur der Kommentar überdehnt die Quelle",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeit mittel → niedrig",
+    "begruendung": "± 12° ist richtig abgeschrieben, gilt aber für das Sprunggelenk beim Gehen. Die Grenze blendet nur Werte aus und erzeugt keine Aussage."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-errpose",
+   "datei": "src/domain/biomech/catalog.ts",
+   "zeile": 129,
+   "konstante": "ERR_POSE (Nutzertext zur Fehlerquelle)",
+   "wert": "Hüfte 3,7°, Knie 5,1°",
+   "einheit": "Grad",
+   "verwendung": "Fehlerbeschreibung im Merkmalskatalog; erscheint nur in der Projektdokumentation, nicht in der App-Oberfläche.",
+   "art": "dokumentationstext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Comparing the accuracy of open-source pose estimation methods for measuring gait kinematics",
+     "autoren": "Washabaugh, Shanmugam, Ranganathan, Krishnan",
+     "jahr": 2022,
+     "doi": "10.1016/j.gaitpost.2022.08.008",
+     "url": "https://doi.org/10.1016/j.gaitpost.2022.08.008",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Mittlerer Fehler Hüfte 3,7 ± 1,3° (OpenPose; MoveNet Thunder 4,6°), Knie 5,1 ± 2,5° (OpenPose), sagittal, Gehen.",
+     "wert_in_quelle": "3.7°; 5.1°",
+     "geltung": "32 Gesunde, Gehen, OpenPose/MoveNet/DeepLabCut",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Verification of reliability and validity of motion analysis systems during bilateral squat using human pose tracking algorithm",
+     "autoren": "Ota, Tateuchi, Hashiguchi, Kato",
+     "jahr": 2020,
+     "doi": "10.1016/j.gaitpost.2020.05.027",
+     "url": "https://doi.org/10.1016/j.gaitpost.2020.05.027",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "OpenPose bei der Kniebeuge: feste Abweichungen an Knie und Sprunggelenk, proportionale an Rumpf und Hüfte.",
+     "wert_in_quelle": "keine Gradzahl übernommen",
+     "geltung": "20 junge Gesunde",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Zahlen stimmen mit dem Abstract, gelten aber für OpenPose beim Gehen. Die App nutzt ein anderes Modell (pose_landmarker) bei Kraftübungen; dessen Fehler ist damit nicht belegt. Sachlich offen bleibt: u enthält die systematische Abweichung des Posenmodells nicht.",
+   "vorschlag": "Text ergänzen: «gemessen mit OpenPose im Gang; für das Modell der App nicht bekannt», auch in biomech/sources.ts:300. Vor einer späteren Anzeige zwingend.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "für Nutzer nicht sichtbar und nicht in einer Rechnung verwendet",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Art «nutzertext» → «dokumentationstext»; Dringlichkeit mittel → niedrig; Verwendung berichtigt",
+    "begruendung": "Der Nutzer sieht davon nichts: Das Feld «errors» der Merkmale wird in keinem Bildschirm gelesen, nur in docs/r12/biomechanik.md und in Prüffällen. Die Zahl geht auch in keine Rechnung ein (der Text sagt selbst «nicht in u enthalten»)."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-munro",
+   "datei": "src/domain/biomech/catalog.ts",
+   "zeile": 152,
+   "konstante": "FPPA-Messfehlertext",
+   "wert": "SEM 2,7–3,0°; 7,5–8,9°",
+   "einheit": "Grad",
+   "verwendung": "Satz zum Messfehler im Merkmalskatalog (nur für die drei Aufgaben); nicht in der App-Oberfläche.",
+   "art": "dokumentationstext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Reliability of 2-dimensional video assessment of frontal-plane dynamic knee valgus during common athletic screening tasks",
+     "autoren": "Munro, Herrington, Carolan",
+     "jahr": 2012,
+     "doi": "10.1123/jsr.21.1.7",
+     "url": "https://doi.org/10.1123/jsr.21.1.7",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "SEM 2,72–3,01°, kleinste erkennbare Veränderung 7,54–8,93° für einbeinige Kniebeuge, Drop Jump, einbeinige Landung.",
+     "wert_in_quelle": "SEM 2,7–3,0°; SDD 7,5–8,9°",
+     "geltung": "20 Freizeitsportliche Studierende, 2D-Video, Handauswertung",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Stimmt, Einschränkung auf die Aufgaben ist genannt; Quelle wertete von Hand aus, nicht mit Posenerkennung.",
+   "vorschlag": "behalten mit Quelle; «manuelle Auswertung» ergänzen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "belegt",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Art «nutzertext» → «dokumentationstext»; Verwendung berichtigt",
+    "begruendung": "Auch dieser Satz steht nur im Katalog und erscheint in keinem Bildschirm; für keine der heutigen Übungen des Merkmals gilt er."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-frontreps",
+   "datei": "src/domain/biomech/frontReps.ts",
+   "zeile": 36,
+   "konstante": "FRONT_MIN_DROP_PERCENT",
+   "wert": "25",
+   "einheit": "% Rumpflänge",
+   "verwendung": "Zählt Wiederholungen von vorn für Frontmerkmale; derzeit nur in Prüffällen genutzt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "derzeit nicht an die Oberfläche angeschlossen",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit mittel → niedrig; Verwendung berichtigt",
+    "begruendung": "Die Frontzählung (stepFrontReps) wird in keinem Bildschirm aufgerufen, nur in Prüffällen. Sie bestimmt keine gezeigte Wiederholungszahl."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-mindest",
+   "datei": "src/domain/biomech/measure.ts",
+   "zeile": 33,
+   "konstante": "MIN_FRAMES, MIN_COVERAGE, NOISE_K",
+   "wert": "6; 0.6; 2.5",
+   "einheit": "Bilder / Anteil / Faktor",
+   "verwendung": "Ob ein Merkmal berechnet wird und wie groß u ist.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-konvention",
+   "datei": "src/domain/biomech/measure.ts",
+   "zeile": 41,
+   "konstante": "COMPETE_Z = 1,96·√2; Maximumquantil 0,95^(1/m); SG5-Koeffizienten",
+   "wert": "1.96·√2; 0.95; [-3,12,17,12,-3]/35",
+   "einheit": "–",
+   "verwendung": "Vergleich zweier Werte und Glättung.",
+   "art": "statistik",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Übliche 95-%-Schwelle der Differenz; Savitzky-Golay 5 Punkte quadratisch ist Standard.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Konvention",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Einordnung am Code nachvollzogen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-annahmen",
+   "datei": "src/domain/biomech/measure.ts",
+   "zeile": 74,
+   "konstante": "FRONT_RATIO_LOW, SAGITTAL_TRAVEL, MIN_THIGH_IN_IMAGE 0.5, MIN_EXTENSION_DEG 15, Phasenschwellen 10 %/50 %, Haltezeit 5 % Umfang",
+   "wert": "0.6; 0.3; 0.5; 15°",
+   "einheit": "gemischt",
+   "verwendung": "Fehlerschätzung und Mindestbedingungen der Merkmale.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "einzelne Konstanten in eigene Einträge ausgelagert",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-satzbeginn",
+   "datei": "src/domain/biomech/observations.ts",
+   "zeile": 29,
+   "konstante": "START_REPS",
+   "wert": "2",
+   "einheit": "Wiederholungen",
+   "verwendung": "Das Mittel der ersten zwei Wiederholungen ist der Bezug für Veränderungen im Satz.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Eigene Festlegung. Das Urteil fällt gegen die Unsicherheit beider Werte.",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "bio-release",
+   "datei": "src/domain/biomech/release.ts",
+   "zeile": 62,
+   "konstante": "FEATURE_RELEASES (Abweichungsprozente aus eigener Messung), 2,5–6 m",
+   "wert": "56; −11; 15; −10; −12; 4 m",
+   "einheit": "% / m",
+   "verwendung": "Sperrt oder schränkt einzelne Merkmale ein.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Eigene synthetische Messung (docs/r12/biomechanik.md), keine externe Quelle.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "change-regel",
    "datei": "src/domain/change.ts",
@@ -3801,6 +4768,35 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "tiefe-param",
+   "datei": "src/domain/depthReliability.ts",
+   "zeile": 81,
+   "konstante": "DEFAULT_DEPTH",
+   "wert": "0.5; 15; 0.06; 0.25; 0.2; 1 s; 0.25; 2 s; 120°/s; 0.5 s",
+   "einheit": "gemischt",
+   "verwendung": "Wann die Tiefe z verwendet wird (reine Signalverarbeitung).",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "development-wochen",
    "datei": "src/domain/development.ts",
@@ -3827,6 +4823,35 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "protokoll-zyklen",
+   "datei": "src/domain/deviceProtocol.ts",
+   "zeile": 71,
+   "konstante": "MIN_CYCLES (Geräteprüfprotokoll)",
+   "wert": "20",
+   "einheit": "Zyklen",
+   "verwendung": "Internes Abnahmeprotokoll, kein Nutzerurteil.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
    }
   },
   {
@@ -3946,6 +4971,122 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "fb-timing",
+   "datei": "src/domain/feedback/catalog.ts",
+   "zeile": 57,
+   "konstante": "CONFIRM_REPS, LIGHT_HOLD_S, CAPTURE_COOLDOWN_S, MIN_GAP_S, MAX_IN_SET, HINT_DISPLAY_S, HISTORY_MIN_REPS, übrige Prioritäten",
+   "wert": "2; 2 s; 20 s; 8 s; 2; 4 s; 3",
+   "einheit": "Wdh. / s",
+   "verwendung": "Häufigkeit und Dauer der Hinweise (Gestaltung).",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Gestaltungsparameter. Die im Kommentar genannten Lernforschungsarbeiten (Salmoni 1984; Schmidt 1989) wurden hier nicht geprüft; laut Kommentar stammt keine Zahl daraus.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "einzelne Konstanten in eigene Einträge ausgelagert",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "fb-unsicher",
+   "datei": "src/domain/feedback/catalog.ts",
+   "zeile": 78,
+   "konstante": "UNCERTAIN_FACTOR; MIN_OBSERVATION_QUALITY 0.6; romUncertainty 2×Rauschen, mind. 1; Referenz = erste zwei",
+   "wert": "2; 0.6; 2; 1",
+   "einheit": "Faktor",
+   "verwendung": "Formulierung «vermutlich» und ob eine Veränderung berichtet wird.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "fb-technik-prioritaet",
+   "datei": "src/domain/feedback/catalog.ts",
+   "zeile": 224,
+   "konstante": "TECHNIQUE_PRIORITY",
+   "wert": "25",
+   "einheit": "Rang",
+   "verwendung": "Reiht Technikurteile unter die meisten Beobachtungen; Messwerte gehen vor.",
+   "art": "sonstiges",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Reihenfolge, kein Messwert. Technikurteile sind im regulären Bau bis zur Prüfung gesperrt.",
+   "vorschlag": "behalten (Gestaltung, Produktentscheid)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "fb-rundung",
+   "datei": "src/domain/feedback/observe.ts",
+   "zeile": 58,
+   "konstante": "ROM_ROUNDING",
+   "wert": "1",
+   "einheit": "Grad bzw. Einheit",
+   "verwendung": "Untergrenze der Unsicherheit des Bewegungsumfangs.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Folgt aus der Rechnung: Die Differenz zweier auf ganze Einheiten gerundeter Werte ist bis zu 1 ungenau.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Rundungsrechnung nachvollzogen (2 · 0,5 = 1); keine Quelle nötig."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "projection",
    "datei": "src/domain/formProjection.ts",
@@ -3972,6 +5113,238 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-ereignisse",
+   "datei": "src/domain/gait.ts",
+   "zeile": 89,
+   "konstante": "GAIT_DEFAULTS und Ereigniserkennung (0.3/0.75 Sichtbarkeit, flach 15–55 %, Toleranzen)",
+   "wert": "0.3; 0.75; 0.25; 0.15; 0.55; 0.2; 0.15",
+   "einheit": "gemischt",
+   "verwendung": "Erkennt Aufsatz und Abdruck (Signalverarbeitung, zusammengefasst; auch gaitSignals, gaitKinematics, gaitTimebase).",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-kadenz",
+   "datei": "src/domain/gait.ts",
+   "zeile": 698,
+   "konstante": "Kadenz = 120 / Doppelschrittdauer; Schrittlänge = v / (Kadenz/60)",
+   "wert": "120; 60",
+   "einheit": "Schritte/min",
+   "verwendung": "Berechnet Schrittfrequenz und Schrittlänge.",
+   "art": "formel",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [],
+   "abgleich": "Definition (zwei Schritte je Doppelschritt); keine Schwelle oder Zielkadenz in der App.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Definition",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Einordnung am Code nachvollzogen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-fps",
+   "datei": "src/domain/gait.ts",
+   "zeile": 924,
+   "konstante": "GAIT_MIN_FPS; MIN_FPS_EVENT_ANGLE 60; MIN_FPS_CYCLE 25",
+   "wert": "100; 60; 25",
+   "einheit": "Bilder/s",
+   "verwendung": "Darunter werden Kontakt-/Flugzeit, Fußaufsatz bzw. Winkel nicht gezeigt.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Eigene künstliche Prüfung und Bildabstand; so dokumentiert.",
+   "vorschlag": "als Festlegung der App kennzeichnen (bereits so)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "sperrt nur Werte",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-aufnahme",
+   "datei": "src/domain/gait.ts",
+   "zeile": 928,
+   "konstante": "GAIT_MIN_DURATION_S, GAIT_MAX_OBLIQUE, Warnschwellen 0.2/0.05, mind. 3 Kontakte, MIN_CYCLES 3, MIN_STEP_INTERVALS 8",
+   "wert": "5 s; 0.25; 0.2; 0.05; 3; 8",
+   "einheit": "gemischt",
+   "verwendung": "Aufnahmewarnungen und Mindestdaten je Kennzahl.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-baender",
+   "datei": "src/domain/gaitProfile.ts",
+   "zeile": 88,
+   "konstante": "Bänder: 1,96·SE, t-Quantil, √(B1²+B2²); Untergrenze 1 Bildintervall",
+   "wert": "1.96",
+   "einheit": "–",
+   "verwendung": "Messbänder und Seitenvergleich.",
+   "art": "statistik",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Übliche 95-%-Rechnung.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Konvention",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "einzelne Konstanten in eigene Einträge ausgelagert",
+    "begruendung": "Einordnung am Code nachvollzogen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-luecke",
+   "datei": "src/domain/gaitTimebase.ts",
+   "zeile": 37,
+   "konstante": "GAP_FACTOR",
+   "wert": "1.5",
+   "einheit": "Vielfaches des Medianabstands",
+   "verwendung": "Ab diesem Abstand gilt ein Bild als fehlend; der Anteil fehlender Bilder löst einen Hinweis aus.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Mitte zwischen 1 und 2 Bildabständen, im Code hergeleitet.",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-zeitbasis",
+   "datei": "src/domain/gaitTimebase.ts",
+   "zeile": 39,
+   "konstante": "VARIABLE_JITTER, SLOW_MIN_FACTOR",
+   "wert": "0.05; 1.2",
+   "einheit": "Variationskoeffizient; Verhältnis",
+   "verwendung": "Nennt die Bildrate «variabel» bzw. ein Video «Zeitlupe».",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Technische Festlegungen, im Dateikopf so bezeichnet; das Fehlerband rechnet mit der gemessenen Schwankung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "gait-ansicht",
+   "datei": "src/domain/gaitView.ts",
+   "zeile": 38,
+   "konstante": "FRONTAL_SHOULDER_RATIO, CROSSES_LEGS, APPROACH_SCALE",
+   "wert": "0.65; 1; 0.15",
+   "einheit": "Verhältnis",
+   "verwendung": "Erkennt Ansicht und Laufrichtung.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Hinweis auf uneinheitliche Annahme ergänzt",
+    "begruendung": "0,65 beruht auf einem Schulter-Rumpf-Verhältnis 0,78 der künstlichen Figur; Folge siehe Eintrag gait-perspektivanteil."
    }
   },
   {
@@ -4149,6 +5522,286 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "jump-minfps",
+   "datei": "src/domain/jump.ts",
+   "zeile": 66,
+   "konstante": "JUMP_MIN_FPS",
+   "wert": "100",
+   "einheit": "Bilder/s",
+   "verwendung": "Unter dieser echten Bildrate zeigt die Sprungdiagnostik keine Werte.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "The validity and reliability of an iPhone app for measuring vertical jump performance",
+     "autoren": "Balsalobre-Fernández, Glaister, Lockey",
+     "jahr": 2015,
+     "doi": "10.1080/02640414.2014.996184",
+     "url": "https://doi.org/10.1080/02640414.2014.996184",
+     "fundstelle": "Methode (Gerät) und Diskussion (Einschränkung), Manuskriptfassung",
+     "was_die_quelle_sagt": "iPhone 5s mit 120-Hz-Kamera; bei 120 Hz kann das Bild von Absprung oder Landung fehlen.",
+     "wert_in_quelle": "120 Hz (verwendete Aufnahmerate)",
+     "geltung": "20 gesunde Männer, CMJ, Handmarkierung",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Die Arbeit prüfte 120 Hz und nennt keine Mindestbildrate. Die Spanne 120–240 im Kommentar ist für die beiden anderen genannten Arbeiten nicht nachgelesen. 100 Bilder/s ist eine eigene Festlegung (im Code «Gesetzt»).",
+   "vorschlag": "als Festlegung der App kennzeichnen; im Kommentar nur «120 Hz (Balsalobre-Fernández 2015)» als gelesen führen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Bereich nur im Vorschaubau",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Crossref",
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "My Jump iPhone 120 Hz flight time validity"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Volltext nennt 120 Hz, Erstlesung (Abstract) keine Bildrate",
+    "geaendert": "Quelle auf Volltext umgestellt, Wert 120 Hz ergänzt",
+    "begruendung": "Belegt ist nur das geprüfte Gerät mit 120 Hz, keine Mindestrate. 100 Bilder/s bleibt Festlegung."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "jump-relband",
+   "datei": "src/domain/jump.ts",
+   "zeile": 69,
+   "konstante": "JUMP_MAX_REL_BAND",
+   "wert": "0.1",
+   "einheit": "Anteil",
+   "verwendung": "Wert wird verworfen, wenn das halbe Messband über 10 % liegt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "jump-flug-kontaktbereich",
+   "datei": "src/domain/jump.ts",
+   "zeile": 76,
+   "konstante": "JUMP_FLIGHT_RANGE_S / JUMP_CONTACT_RANGE_S; Standweite 0,2–4 m",
+   "wert": "0.1–1.0 s; 0.05–1.5 s; 0.2–4 m",
+   "einheit": "s / m",
+   "verwendung": "Werte außerhalb gelten als unplausibel und werden nicht gezeigt.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Weite technische Grenzen ohne Normanspruch.",
+   "vorschlag": "behalten; als Festlegung gekennzeichnet",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "nur Plausibilität",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Einordnung am Code nachvollzogen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "jump-erkennung",
+   "datei": "src/domain/jump.ts",
+   "zeile": 87,
+   "konstante": "VIS, STILL_S, STILL_REL, Schwelle max(3σ; 1 % Beinlänge), 98-%-Perzentil, 6 %/15 % Bodentoleranz, Flug < 60 ms, Gipfel < max(2 thr; 3 %), DJ-Fallhöhe 8 %, Posenanteil 0,3/0,8, unregelmäßig 0,25/0,1",
+   "wert": "0.5; 0.3 s; 2.5 %; …",
+   "einheit": "gemischt",
+   "verwendung": "Erkennung von Stand, Absprung, Landung und Warnhinweisen.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "jump-zeitbasis",
+   "datei": "src/domain/jump.ts",
+   "zeile": 94,
+   "konstante": "LEG_PRIOR_M, G_TOLERANCE",
+   "wert": "0.6–1.02 m; Faktor 1.6",
+   "einheit": "m / Faktor",
+   "verwendung": "Prüft aus der Hüftbahn, ob der Zeitlupenfaktor zur Erdbeschleunigung passt (jump.ts:876–911). Bei «passt nicht» hält die App alle Werte zurück und schlägt gegebenenfalls einen anderen Faktor vor; in keinen gezeigten Messwert geht die Länge ein.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [
+    {
+     "titel": "Validation of the Drillis & Contini correlation model in current anthropometric data",
+     "autoren": "Almeida, Ascenso, Oliveira, Ferreira, Spahiu",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://cnb2025.tecnico.ulisboa.pt/prog_cnb2025_web/abstracts_cnb225/ID_387_794_Resumo%20CNB2025%20-%20Drillis%20%20Contini_Final.pdf",
+     "fundstelle": "Abbildung 1 (Modell von Drillis und Contini 1966, Höhen und Längen als Anteil der Körperhöhe H)",
+     "was_die_quelle_sagt": "Die Abbildung nennt Hüfthöhe 0,530 H, Kniehöhe 0,285 H, Knöchelhöhe 0,039 H, Schulterhöhe 0,818 H, Oberarm 0,186 H, Schulterbreite 0,259 H.",
+     "wert_in_quelle": "0,530; 0,285; 0,039; 0,818; 0,186; 0,259",
+     "geltung": "Proportionsmodell, keine Streuung angegeben; Kongressbeitrag, der das Modell von 1966 wiedergibt",
+     "gelesen": "sekundaer"
+    },
+    {
+     "titel": "Methodology for Selecting the Appropriate Electric Motor for Robotic Modular Systems for Lower Extremities",
+     "autoren": "Kavalieros, Kapothanasis, Kakarountas, Loukopoulos",
+     "jahr": 2022,
+     "doi": "10.3390/healthcare10102054",
+     "url": "https://doi.org/10.3390/healthcare10102054",
+     "fundstelle": "Text Abschnitt 2.2 und Tabelle zum Dempster-Modell",
+     "was_die_quelle_sagt": "Text: «torso» etwa 0,246 und Oberschenkel etwa 0,245 der Körperhöhe. Tabelle 4: Oberschenkel 0,242 (Frauen), 0,245 (Männer); keine Zeile für den Unterschenkel.",
+     "wert_in_quelle": "0,245 (Oberschenkel); 0,246 als «torso» (widerspricht dem Modell)",
+     "geltung": "Modellbeiwert",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "0,245 + 0,246 = 0,491 der Körperhöhe stimmt mit dem Modell von Drillis und Contini (sekundär gelesen). 0,491 · 1,25 bis 2,05 m = 0,61 bis 1,01 m, im Code auf 0,60 bis 1,02 m geweitet. Körperhöhenspanne und Faktor 1,6 sind eigene Festlegungen.",
+   "vorschlag": "Wert behalten; Quelle im Kommentar als «sekundär gelesen» führen und Rechenweg (0,285 − 0,039) ergänzen; 1,6 und die Körperhöhenspanne bleiben Festlegung",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "nur Prüfung der Zeitbasis",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Crossref",
+     "Europe PMC",
+     "OpenAlex",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "Drillis Contini Body segment parameters",
+     "Drillis Contini thigh 0.245 shank 0.246 body height",
+     "Contini Body Segment Parameters Part II Artificial Limbs 1972"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Zweitlesung fand 0,246 in der Exoskelett-Arbeit als «torso»",
+    "geaendert": "Quelle ergänzt; Streitpunkt aufgelöst; Rechenweg und Verwendung genannt",
+    "begruendung": "Der Code hat recht: Kniehöhe 0,285 minus Knöchelhöhe 0,039 ergibt 0,246 für den Unterschenkel; Hüfthöhe 0,530 minus 0,285 ergibt 0,245 für den Oberschenkel. Der Rumpf ist 0,818 minus 0,530 = 0,288. «Torso 0,246» in der Exoskelett-Arbeit ist daher sehr wahrscheinlich eine Verwechslung. Das Original von 1966 und Winter 2009 waren nicht frei zugänglich."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "jump-sj-landung",
+   "datei": "src/domain/jump.ts",
+   "zeile": 100,
+   "konstante": "LANDING_DROP_REL, SJ_DIP_REL, SJ_HOLD_S",
+   "wert": "0.03; 0.03; 0.5 s",
+   "einheit": "Anteil Beinlänge / s",
+   "verwendung": "Hinweise «Landung gebeugt», «Gegenbewegung im Squat Jump», «nicht gehalten».",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "nur im Vorschaubau sichtbar",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit mittel → niedrig",
+    "begruendung": "Der Bildschirm ist nur im Vorschaubau sichtbar (JumpAnalysisScreen.tsx:62), solange die Prüfung aussteht."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "jump-formel",
+   "datei": "src/domain/jump.ts",
+   "zeile": 805,
+   "konstante": "Flugzeit-Höhe g·T²/8 (g = 9,81), RSI = Höhe/Kontaktzeit",
+   "wert": "g·T²/8",
+   "einheit": "cm",
+   "verwendung": "Berechnet Sprunghöhe und RSI (Formeln in fieldPhysiology.ts).",
+   "art": "formel",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "A simple method for measurement of mechanical power in jumping",
+     "autoren": "Bosco, Luhtanen, Komi",
+     "jahr": 1983,
+     "doi": "10.1007/BF00422166",
+     "url": "https://doi.org/10.1007/BF00422166",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Flugzeit mit digitalem Timer gemessen; daraus mechanische Leistung.",
+     "wert_in_quelle": "keine Gleichung im Abstract",
+     "geltung": "Sprungserien 15–60 s",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "The validity and reliability of an iPhone app for measuring vertical jump performance",
+     "autoren": "Balsalobre-Fernández, Glaister, Lockey",
+     "jahr": 2015,
+     "doi": "10.1080/02640414.2014.996184",
+     "url": "https://doi.org/10.1080/02640414.2014.996184",
+     "fundstelle": "Wiedergabe der Gleichung nach Bosco u. a. 1983",
+     "was_die_quelle_sagt": "h = t² × 1,22625 (h in m, t = Flugzeit in s).",
+     "wert_in_quelle": "1,22625",
+     "geltung": "20 gesunde Männer, CMJ, Handmarkierung",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "h = g·T²/8 stimmt mit h = t² · 1,22625 überein (Balsalobre-Fernández 2015 nach Bosco 1983). RSI = Höhe/Kontaktzeit ist durch Bosco nicht belegt; docs/r12/sprungdiagnostik.md nennt dafür Flanagan und Comyns 2008 (hier nicht nachgelesen).",
+   "vorschlag": "behalten; Voraussetzung weiter anzeigen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Physik",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich: Gleichung auch sekundär bestätigt",
+    "geaendert": "Quelle für die Gleichung ergänzt; RSI von Bosco getrennt",
+    "begruendung": "Rechenprobe: 9,81/8 = 1,22625, gleich der bei Balsalobre-Fernández 2015 wiedergegebenen Gleichung. RSI steht dort nicht; der Text der App ordnet Bosco nur die Höhe zu, das ist richtig."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "load-wochen",
    "datei": "src/domain/load.ts",
@@ -4262,6 +5915,318 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-auswertung",
+   "datei": "src/domain/motionModels/evaluate.ts",
+   "zeile": 34,
+   "konstante": "MIN_CYCLE_FRAMES 4, MIN_MEAN_VISIBILITY 0.6, VIEW_CONFLICT_SHARE 0.6, AFTER_WINDOW_S 1, DROP_PER_KNEE_MIN_DEG 20, ONE_HAND_SHARE 0.5, RATIO_MIN_HIP_FLEX 15°",
+   "wert": "s. Konstante",
+   "einheit": "gemischt",
+   "verwendung": "Wann ein Zyklus «nicht bewertbar» statt «passt nicht» ist.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "einzelne Konstanten in eigene Einträge ausgelagert",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-robust",
+   "datei": "src/domain/motionModels/evaluate.ts",
+   "zeile": 60,
+   "konstante": "ROBUST_FROM",
+   "wert": "8",
+   "einheit": "Bilder",
+   "verwendung": "Ab so vielen Bildern lassen Minimum und Maximum das extremste Einzelbild weg.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Rechenvorgabe gegen Ausreißer, ohne Begründung der Zahl im Code.",
+   "vorschlag": "als Festlegung der App kennzeichnen (kurze Begründung im Kommentar ergänzen)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-unsicher-sicht",
+   "datei": "src/domain/motionModels/evaluate.ts",
+   "zeile": 74,
+   "konstante": "UNCERTAIN_VISIBILITY",
+   "wert": "0.75",
+   "einheit": "Sichtbarkeit 0–1",
+   "verwendung": "Unter diesem Mittel heißt ein knapp verfehltes Merkmal «Erkennung unsicher» statt «passt nicht».",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Zwischen eigener Untergrenze 0,6 und den Prüfstandswerten 0,9–1,0 gesetzt.",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "ändert nur die Begründung; gezählt wird in beiden Fällen nicht",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-unsicher-band",
+   "datei": "src/domain/motionModels/evaluate.ts",
+   "zeile": 75,
+   "konstante": "UNCERTAIN_DEG, UNCERTAIN_REL",
+   "wert": "5; 0.05",
+   "einheit": "Grad; Rumpflängen bzw. Anteil",
+   "verwendung": "Legt fest, was als «knapp verfehlt» gilt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Etwa das Rauschen im eigenen Prüfstand.",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "ändert nur die Begründung; gezählt wird in beiden Fällen nicht",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-segmentanteile",
+   "datei": "src/domain/motionModels/models.ts",
+   "zeile": 126,
+   "konstante": "Segmentanteile in Begründungen: Beine 0.491, Rumpf 0.288, Oberarm 0.186 der Körperhöhe",
+   "wert": "1.7; 0.65",
+   "einheit": "Rumpflängen",
+   "verwendung": "Leiten Schwellen für Hüftabsenken und Oberarmlänge her.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Validation of the Drillis & Contini correlation model in current anthropometric data",
+     "autoren": "Almeida, Ascenso, Oliveira, Ferreira, Spahiu",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://cnb2025.tecnico.ulisboa.pt/prog_cnb2025_web/abstracts_cnb225/ID_387_794_Resumo%20CNB2025%20-%20Drillis%20%20Contini_Final.pdf",
+     "fundstelle": "Abbildung 1 (Modell von Drillis und Contini 1966, Höhen und Längen als Anteil der Körperhöhe H)",
+     "was_die_quelle_sagt": "Die Abbildung nennt Hüfthöhe 0,530 H, Kniehöhe 0,285 H, Knöchelhöhe 0,039 H, Schulterhöhe 0,818 H, Oberarm 0,186 H, Schulterbreite 0,259 H.",
+     "wert_in_quelle": "0,530; 0,285; 0,039; 0,818; 0,186; 0,259",
+     "geltung": "Proportionsmodell, keine Streuung angegeben; Kongressbeitrag, der das Modell von 1966 wiedergibt",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Beinlänge 0,530 − 0,039 = 0,491; Rumpf 0,818 − 0,530 = 0,288; Oberarm 0,186. Daraus 1,70 und 0,65 Rumpflängen wie im Code. Die daraus abgeleiteten Schwellen bleiben Festlegungen.",
+   "vorschlag": "behalten; Quelle als sekundär gelesen kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "nur Herleitung",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Crossref",
+     "Europe PMC",
+     "OpenAlex",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "Drillis Contini Body segment parameters",
+     "Drillis Contini thigh 0.245 shank 0.246 body height",
+     "Contini Body Segment Parameters Part II Artificial Limbs 1972"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (nicht beauftragt)",
+    "geaendert": "ohne_quelle → belegt (sekundär)",
+    "begruendung": "Alle drei Anteile aus der Abbildung nachgerechnet: 0,491; 0,288; 0,186. Verhältnisse 1,70 und 0,65 stimmen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-haende",
+   "datei": "src/domain/motionModels/models.ts",
+   "zeile": 318,
+   "konstante": "Handlagen −0.65 … 0.75, Stand/Schritt 0.6, Schultern/Hände ruhig 0.5/0.4",
+   "wert": "−0.65…0.75; 0.6; 0.5; 0.4",
+   "einheit": "Rumpflängen / s",
+   "verwendung": "Pflichtmerkmale zu Handweg, Ablage, Sitz.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "einzelne Konstanten in eigene Einträge ausgelagert",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-ansicht-tiefe",
+   "datei": "src/domain/motionModels/signals.ts",
+   "zeile": 178,
+   "konstante": "VIEW_DEPTH_FRONT_MAX_DEG, VIEW_DEPTH_SIDE_MIN_DEG",
+   "wert": "25; 65",
+   "einheit": "Grad",
+   "verwendung": "Ordnet die Ansicht mit Tiefenangabe ein: bis 25° von vorn, ab 65° seitlich, dazwischen schräg.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Aus dem eigenen Prüfplan (± 15°) plus 10° Abstand gesetzt; das Rauschen der Tiefe ist nicht vermessen.",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-ansicht-proportion",
+   "datei": "src/domain/motionModels/signals.ts",
+   "zeile": 206,
+   "konstante": "VIEW_SHOULDER_FRONT, VIEW_HIP_FRONT, VIEW_FOOT_SIDE",
+   "wert": "0.94; 0.42; 0.5",
+   "einheit": "Rumpflängen",
+   "verwendung": "Bezugslängen, aus denen die Drehung der Person zur Kamera geschätzt wird.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Mediane des eigenen Prüfstands, keine Messung an Menschen. Grob im Bereich des Proportionsmodells (Schulter 0,90, Fuß 0,53 Rumpflängen); die Hüftbreite beruht auf einer eigenen Annahme zu den Hüftpunkten.",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "mm-ansicht-segmente",
+   "datei": "src/domain/motionModels/signals.ts",
+   "zeile": 209,
+   "konstante": "VIEW_SEGMENTS_FRONT_MAX_DEG, VIEW_SEGMENTS_SIDE_MIN_DEG",
+   "wert": "38; 62",
+   "einheit": "Grad",
+   "verwendung": "Grenzen von vorn / schräg / seitlich ohne Tiefe; bei falscher Ansicht wird nicht gezählt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Zwischen die Verteilungen des eigenen Prüfstands gelegt (docs/r12/raeumlich.md).",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "verlauf-saetze",
+   "datei": "src/domain/motionRecord.ts",
+   "zeile": 652,
+   "konstante": "PAST_SETS_MAX",
+   "wert": "12",
+   "einheit": "Sätze",
+   "verwendung": "Höchstzahl früherer Sätze im Vergleich mit früheren Einheiten.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Eigene Festlegung; bestimmt, wie weit der Vergleich zurückreicht.",
+   "vorschlag": "als Festlegung der App kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
    }
   },
   {
@@ -4515,6 +6480,159 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "rt-protokoll",
+   "datei": "src/domain/reactionTime.ts",
+   "zeile": 37,
+   "konstante": "REACTION_PROTOCOL",
+   "wert": "einfach 8+20, Wahl 8+40, ISI 1000–3000",
+   "einheit": "Durchgänge / ms",
+   "verwendung": "Ablauf des Reaktionstests.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "A free, easy-to-use, computer-based simple and four-choice reaction time programme: The Deary-Liewald reaction time task",
+     "autoren": "Deary, Liewald, Nissan",
+     "jahr": 2011,
+     "doi": "10.3758/s13428-010-0024-1",
+     "url": "https://link.springer.com/content/pdf/10.3758/s13428-010-0024-1.pdf",
+     "fundstelle": "Methode, S. 259–260",
+     "was_die_quelle_sagt": "Einfachreaktion 8 Übungs- und 20 Testdurchgänge; Wahlreaktion (4 Felder) 8 und 40; Reizabstand zufällig 1–3 s; Tastatur, Bildschirm 60 Hz.",
+     "wert_in_quelle": "8/20; 8/40; 1–3 s",
+     "geltung": "150 Personen 18–80 Jahre, Computer mit Tastatur",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Stimmt mit dem jetzt gelesenen Methodenteil überein; Abweichung Gerät (Touch statt Tastatur) ist genannt.",
+   "vorschlag": "behalten mit Quelle; Kommentar «im Volltext gegenlesen» kann entfallen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "belegt",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Lesetiefe auf «voll»",
+    "begruendung": "Beide Lesungen: 8+20, 8+40, 1–3 s."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "rt-fehlstart",
+   "datei": "src/domain/reactionTime.ts",
+   "zeile": 43,
+   "konstante": "ANTICIPATION_MS, TIMEOUT_MS",
+   "wert": "100; 2000",
+   "einheit": "ms",
+   "verwendung": "Schneller = vorweggenommen, kein Tippen = ausgelassen.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Als Produktfestlegung bezeichnet; keine geprüfte Quelle für diese Aufgabe (die 100-ms-Regel des Sprintstarts betrifft auditive Reize am Startblock und wurde nicht am Regelwerk gelesen).",
+   "vorschlag": "als Festlegung der App kennzeichnen (bereits so)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "offen gekennzeichnet",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "anticipatory responses faster than 100 ms simple reaction time",
+     "World Athletics false start 0.100 s"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "rt-ausreisser",
+   "datei": "src/domain/reactionTime.ts",
+   "zeile": 47,
+   "konstante": "OUTLIER_Z, OUTLIER_MIN_MS, 1,4826·MAD",
+   "wert": "3; 50 ms",
+   "einheit": "robuste Streuungen / ms",
+   "verwendung": "Entfernt Ausreißer vor dem Median.",
+   "art": "statistik",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "statistische_konvention",
+   "quellen": [
+    {
+     "titel": "Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median",
+     "autoren": "Leys, Ley, Klein, Bernard, Licata",
+     "jahr": 2013,
+     "doi": "10.1016/j.jesp.2013.03.013",
+     "url": "https://doi.org/10.1016/j.jesp.2013.03.013",
+     "fundstelle": "Abschnitt zur MAD und Schlussempfehlungen (Autorenfassung)",
+     "was_die_quelle_sagt": "b = 1,4826 bei Normalverteilung; Schwellen 3 (sehr konservativ), 2,5 (mäßig konservativ) oder 2; empfohlen 2,5.",
+     "wert_in_quelle": "1,4826; 3 / 2,5 / 2",
+     "geltung": "allgemeine univariate Daten",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "1,4826 steht im Original (Annahme Normalverteilung). Es nennt 3 (sehr konservativ), 2,5 (mäßig konservativ, empfohlen) und 2. Die App nimmt 3; 50 ms Untergrenze ist eigene Festlegung. Reaktionszeiten sind rechtsschief, die Annahme passt nur näherungsweise.",
+   "vorschlag": "behalten; als Festlegung gekennzeichnet lassen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "offen gekennzeichnet",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Crossref",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "Leys 2013 MAD threshold 2.5"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Original gelesen (Autorenfassung), 3 wird dort als «sehr konservativ» genannt",
+    "geaendert": "Quelle vom Bibliothekstext auf das Original umgestellt",
+    "begruendung": "1,4826 und die Schwelle 3 kommen im Original vor; empfohlen wird 2,5. 50 ms bleibt Festlegung."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "rt-mindestanteil",
+   "datei": "src/domain/reactionTime.ts",
+   "zeile": 55,
+   "konstante": "MIN_VALID_SHARE, MAX_FALSE_STARTS, rts>=3, refreshHz ±5 %",
+   "wert": "0.5; 10; 3; 5 %",
+   "einheit": "Anteil / Anzahl",
+   "verwendung": "Ab wann es ein Ergebnis gibt bzw. der Test abbricht.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "referenceSelection-rang",
    "datei": "src/domain/referenceSelection.ts",
@@ -4541,6 +6659,222 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-sichtbarkeit",
+   "datei": "src/domain/repCounter.ts",
+   "zeile": 91,
+   "konstante": "MIN_VISIBILITY (auch SIGNAL_MIN_VISIBILITY, MIN_POINT_VISIBILITY, BODY_MIN_VISIBILITY, DEFAULT_QUALITY 0.5/0.8)",
+   "wert": "0.5",
+   "einheit": "Sichtbarkeit 0–1",
+   "verwendung": "Ab wann ein Körperpunkt als erkannt gilt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-ansicht",
+   "datei": "src/domain/repCounter.ts",
+   "zeile": 312,
+   "konstante": "VIEW_FRONT_MIN (= signals FRONT_MIN)",
+   "wert": "0.5",
+   "einheit": "Verhältnis / Grad",
+   "verwendung": "Bestimmt, ob die Kamera von vorn, seitlich oder schräg sieht.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "einzelne Konstanten in eigene Einträge ausgelagert",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-ansicht-seite",
+   "datei": "src/domain/repCounter.ts",
+   "zeile": 313,
+   "konstante": "VIEW_SIDE_MAX (= signals SIDE_MAX)",
+   "wert": "0.3",
+   "einheit": "Schulterbreite / Rumpflänge",
+   "verwendung": "Bis zu diesem Verhältnis gilt die Kamera als seitlich (Aufstellhilfe, Biomechanik, Zählung ohne Füße).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Im Code als Erkennungsschwelle bezeichnet; keine Quelle.",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-signalverarbeitung",
+   "datei": "src/domain/repCounter.ts",
+   "zeile": 602,
+   "konstante": "MAX_TIMED_GAP_S, RISE_MEDIAN_N, TOP_TOLERANCE_DEG, SIDE_SWITCH_VIS",
+   "wert": "0.24 s; 3; 3°; 0.2",
+   "einheit": "gemischt",
+   "verwendung": "Glättung, Seitenbindung, gültige Zeitmessung.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "einzelne Konstanten in eigene Einträge ausgelagert",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-tempoverlust",
+   "datei": "src/domain/repCounter.ts",
+   "zeile": 862,
+   "konstante": "velocityLossPercent (schnellste der ersten zwei gegen letzte); Band: 40 künstliche Läufe, 99-%-Punkt, mind. 80 % gefunden",
+   "wert": "2 Wdh.; 40; 0.99; 0.8",
+   "einheit": "–",
+   "verwendung": "Zeigt «Tempoverlust» nur, wenn er über dem Band liegt.",
+   "art": "statistik",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Velocity Loss as an Indicator of Neuromuscular Fatigue during Resistance Training",
+     "autoren": "Sánchez-Medina, González-Badillo",
+     "jahr": 2011,
+     "doi": "10.1249/MSS.0b013e318213f880",
+     "url": "https://doi.org/10.1249/MSS.0b013e318213f880",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Geschwindigkeitsverlust im Satz hängt eng mit mechanischer und metabolischer Ermüdung zusammen.",
+     "wert_in_quelle": "r = 0,91–0,97",
+     "geltung": "18 krafttrainierte Männer, Linearwegaufnehmer",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Sánchez-Medina & González-Badillo 2011 stützen Geschwindigkeitsverlust als Ermüdungsmaß (lineare Wegaufnehmer, Bankdrücken/Kniebeuge); die App misst Winkelgeschwindigkeit aus Video, und die Definition «erste zwei» ist eigene.",
+   "vorschlag": "als Festlegung der App kennzeichnen; Band beibehalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Aussage nur über dem eigenen Messband",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Die Quelle stützt nur das Maß, nicht Bezug, Band oder Kamera. Das Urteil fällt gegen das eigene Messband (Hausregel 7 eingehalten)."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "cam-seitenwechsel",
+   "datei": "src/domain/repCounter.ts",
+   "zeile": 909,
+   "konstante": "SIDE_SWITCH_S",
+   "wert": "0.5",
+   "einheit": "s",
+   "verwendung": "So lange muss die andere Körperseite deutlich besser sichtbar sein, bevor der Zähler auf sie wechselt.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Begründet mit der geschätzten Dauer eines Bewegungswegs; «nicht an Aufnahmen vermessen».",
+   "vorschlag": "als Festlegung der App kennzeichnen (im Code bereits so beschrieben)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erkennungs- oder Gestaltungswert, keine fachliche Aussage an den Nutzer",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu aufgenommen (fehlte in der Erstlesung als eigener Eintrag)",
+    "begruendung": "Im Code keine Quelle genannt; keine Quelle gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "tempo-sim",
+   "datei": "src/domain/repTempo.ts",
+   "zeile": 96,
+   "konstante": "TEMPO_SIM_RUNS, MIN_FOUND, 99-%-Punkt, mind. 3 Wdh.; Referenz = erste zwei",
+   "wert": "40; 0.8; 0.99; 3",
+   "einheit": "–",
+   "verwendung": "Ob Tempo/Umfang als verändert gilt.",
+   "art": "statistik",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Simulationsband als Untergrenze, im Kopf so beschrieben.",
+   "vorschlag": "behalten; Kennzeichnung als Untergrenze beibehalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "nur Urteil über eigenem Messband",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Einordnung am Code nachvollzogen."
    }
   },
   {
@@ -4631,6 +6965,106 @@
    }
   },
   {
+   "gruppe": "bewegung",
+   "id": "skelett-filter",
+   "datei": "src/domain/skeleton/filter.ts",
+   "zeile": 99,
+   "konstante": "DEFAULT_FILTER (One Euro), DEFAULT_PLAUSIBILITY/TRACKER/SWAP/IDENTITY/NEAR_SIDE/PROFILE",
+   "wert": "1 Hz/β5; 0.5 Hz/β3; …",
+   "einheit": "Hz / Rumpflängen",
+   "verwendung": "Glättung und Ausreißerbehandlung der Körperpunkte (Signalverarbeitung, zusammengefasst).",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "skelett-zerophase",
+   "datei": "src/domain/skeleton/zeroPhase.ts",
+   "zeile": 147,
+   "konstante": "DEFAULT_ZERO_PHASE (cutoffHz 6; maxGapS 0.24; padLen 9; maxJitter 0.05)",
+   "wert": "6",
+   "einheit": "Hz",
+   "verwendung": "Grenzfrequenz der nachträglichen Glättung.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Sports2D, Config_demo.toml",
+     "autoren": "Pagnon u. a. (Software-Repository)",
+     "jahr": 2026,
+     "doi": null,
+     "url": "https://raw.githubusercontent.com/davidpagnon/Sports2D/main/Sports2D/Demo/Config_demo.toml",
+     "fundstelle": "Abschnitt post-processing.butterworth",
+     "was_die_quelle_sagt": "Voreinstellung Butterworth mit 6 Hz Grenzfrequenz, Ordnung 4.",
+     "wert_in_quelle": "cut_off_frequency = 6",
+     "geltung": "Herstellerdokumentation Open-Source-Software",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "6 Hz entspricht der Voreinstellung von Sports2D (Butterworth, Ordnung 4). Lückengrenze 0,24 s, Randlänge 9 und Taktgrenze 0,05 stehen dort nicht (dort: Lücken unter 100 Bildern) und sind eigene Festlegungen.",
+   "vorschlag": "behalten mit Quelle; für Sprung/Sprint prüfen (im Code genannt)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "belegt als Voreinstellung",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Beleg auf die Grenzfrequenz eingegrenzt",
+    "begruendung": "Nur 6 Hz ist gedeckt, und nur als Voreinstellung einer Software."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "glaettung-live",
+   "datei": "src/domain/smoothing.ts",
+   "zeile": 124,
+   "konstante": "DEFAULT_STREAM (Hampel + Polynom)",
+   "wert": "0.12 s; k 3.5; Ordnung 2",
+   "einheit": "s",
+   "verwendung": "Glättung des Live-Zählwinkels (Signalverarbeitung).",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.",
+   "vorschlag": "als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "als Erkennungs-/Gestaltungsparameter dokumentiert",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Konstante an der genannten Stelle im Code gefunden; keine Quelle genannt und keine gelesen."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "sportScores-uebrige",
    "datei": "src/domain/sportScores.ts",
@@ -4704,6 +7138,35 @@
     "zweitlesung": "gleich (Zahlen und falsche Kommentarrichtung); Reichweite dort nicht geprüft",
     "geaendert": "Dringlichkeit hoch → niedrig; Verwendung und Vorschlag berichtigt",
     "begruendung": "Tabelle 3 nachgelesen, Rechenprobe: Index 10,47 → 69,1 und 15,44 → 7,0 Punkte. Aber sportScoresFor/fightEnduranceScore werden nur in tests/sport-scores.spec.ts aufgerufen, von keinem Bildschirm und keinem Speicherweg. Die Aussage «Zahl 0–100 erscheint als Urteil» ist widerlegt."
+   }
+  },
+  {
+   "gruppe": "bewegung",
+   "id": "studentt",
+   "datei": "src/domain/studentT.ts",
+   "zeile": 8,
+   "konstante": "T975, z = 1,959964, Cornish-Fisher",
+   "wert": "t(0,975; 1…30)",
+   "einheit": "–",
+   "verwendung": "95-%-Faktor für Messbänder bei wenigen Werten.",
+   "art": "statistik",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Standard-Quantile der t-Verteilung; Näherung für df > 30 ist die übliche Reihenentwicklung.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Konvention",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Einordnung am Code nachvollzogen."
    }
   },
   {

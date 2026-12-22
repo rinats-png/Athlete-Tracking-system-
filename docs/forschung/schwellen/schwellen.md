@@ -2,9 +2,9 @@
 
 KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegeben oder eingebaut ist damit nichts; der Code wurde nicht geändert. «Abstract» oder «sekundär» heißt: der Volltext wurde nicht gelesen.
 
-**Zwischenstand.** Noch ohne Endurteil: ausdauer-gesundheit, bewegung.
+**Zwischenstand.** Noch ohne Endurteil: ausdauer-gesundheit.
 
-137 Einträge. Urteil: ohne Quelle 79, abweichend 18, belegt 18, statistische Konvention 13, Plausibilitätsgrenze 9. Dringlichkeit: hoch 12, mittel 31, niedrig 94.
+212 Einträge. Urteil: ohne Quelle 133, belegt 25, abweichend 23, statistische Konvention 20, Plausibilitätsgrenze 11. Dringlichkeit: hoch 12, mittel 42, niedrig 158.
 
 «Ohne Quelle» heißt: keine gefunden, nicht: falsch. Dringlich ist ein Eintrag nur, wenn eine unbelegte oder falsche Aussage beim Nutzer ankommt.
 
@@ -116,6 +116,14 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Zweitlesung:** gleich; die Zweitlesung ergänzt: nur 15 der 32 Studien nennen einen CV, und er ist nicht 1:1 übertragbar
 
 ## Dringlichkeit mittel
+
+### minAmplitudeDeg / MIN_AMPLITUDE_DEG; crunch 15, jumping_jack 60, butterfly 100 %, C&J 150 % (src/data/cameraExercises.ts:216)
+
+- **Wert:** 35; 15; 60; 100; 150 Grad bzw. % Körperlänge
+- **Verwendung:** Mindestweg, damit eine Wiederholung zählt.
+- **Urteil:** ohne Quelle. Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.
+- **Vorschlag:** als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen
+- **Zweitlesung:** entfällt (keine Quelle)
 
 ### Text (src/data/methodEvidence.ts:88)
 
@@ -302,6 +310,23 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Vorschlag:** Als Festlegung der App kennzeichnen; Abfall später gegen eigene Streuung.
 - **Zweitlesung:** entfällt (keine Quelle)
 
+### velocityErrRel95: Sockel 0,02, 0,5 Bild Zeitfehler (src/domain/barPath.ts:1336)
+
+- **Wert:** 0.02; 0.5; 1.96 Anteil
+- **Verwendung:** 95-%-Band der Geschwindigkeit; entscheidet, ob ein Tempoverlust gezeigt wird.
+- **Urteil:** ohne Quelle. Sockel aus eigener Python-Prüfung (Bias −2,4 %); im Code als Untergrenze bezeichnet.
+- **Vorschlag:** nach Referenzmessung durch eigene Streuung ersetzen
+- **Zweitlesung:** entfällt (keine Quelle)
+
+### FRONT_RATIO_HIGH (src/domain/biomech/measure.ts:75)
+
+- **Wert:** 0.8 Schulterbreite / Rumpflänge
+- **Verwendung:** Schätzt ohne Frontkalibrierung, wie weit die Person von vorn weggedreht steht; daraus folgt der Ansichtsanteil der Unsicherheit frontaler Merkmale (z. B. Seitenunterschied der Ellbogen).
+- **Urteil:** abweichend. Der Kommentar nennt 0,8 ein bewusst GROSSES Verhältnis, damit die Drehung eher überschätzt wird. Das trifft nicht zu: Das Modell von Drillis und Contini ergibt 0,259/0,288 = 0,90, und signals.ts:160 nennt für die eigenen künstlichen Figuren von vorn 0,73–1,06, als Median 0,94 (signals.ts:206). Bei 0,94 meldet die Formel bis etwa 31° Drehung 0°; der Ansichtsfehler fällt dann weg und u wird zu klein.
+- **Vorschlag:** Kommentar berichtigen und die Annahme mit signals.ts vereinheitlichen (dort steht die eigene Spanne bereits, keine neue Zahl nötig). Oder: ohne Frontkalibrierung für Merkmale mit Ansichtsfehler keinen Seitenvergleich anbieten, wie heute schon bei knee_fppa (Produktentscheid).
+- **Quelle:** Almeida, Ascenso, Oliveira, Ferreira, Spahiu 2025: [Validation of the Drillis & Contini correlation model in current anthropometric data](https://cnb2025.tecnico.ulisboa.pt/prog_cnb2025_web/abstracts_cnb225/ID_387_794_Resumo%20CNB2025%20-%20Drillis%20%20Contini_Final.pdf) (Abbildung 1 (Modell von Drillis und Contini 1966, Höhen und Längen als Anteil der Körperhöhe H); gelesen: sekundaer). Dort: 0,530; 0,285; 0,039; 0,818; 0,186; 0,259
+- **Zweitlesung:** entfällt (Quelle nur im Endurteil gelesen)
+
 ### DURABILITY_MIN_CHANGE_PP (src/domain/durability.ts:39)
 
 - **Wert:** 3 Prozentpunkte Retention
@@ -353,6 +378,32 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Vorschlag:** Eine gemeinsame Konstante; Text neutral fassen («RPE unter 8 angegeben, vielleicht nicht ausbelastet») und als Festlegung kennzeichnen.
 - **Zweitlesung:** entfällt (keine Quelle)
 
+### STRIKE_LIMITS (src/domain/gait.ts:907)
+
+- **Wert:** −1.6; 8.0 Grad
+- **Verwendung:** Ordnet den Fußaufsatz als Vorfuß, Mittelfuß oder Ferse ein.
+- **Urteil:** belegt. Zahlen stimmen. Geltung: aus 9 Mittelfußversuchen mit 3D-Markern abgeleitet, hier auf 2D-Video-Winkel übertragen; die App zeigt nur dann eine Klasse, wenn Winkel ± Band eindeutig ist.
+- **Vorschlag:** behalten mit Quelle; schmale Grundlage (9 Mittelfußkontakte) und anderes Messverfahren in den Grenzen nennen
+- **Quelle:** Altman, Davis 2012: [A kinematic method for footstrike pattern detection in barefoot and shod runners](https://doi.org/10.1016/j.gaitpost.2011.09.104) (Methode und Ergebnisse (Festlegung der Klassen); gelesen: voll). Dort: −1,6°; 8,0°
+- **Zweitlesung:** gleich
+
+### FRONTAL_PERSPECTIVE_SHARE = 1/cos 33° − 1 (src/domain/gaitProfile.ts:88)
+
+- **Wert:** 0.19 Anteil
+- **Verwendung:** Verbreitert das Fehlerband der Beckenneigung von vorn in der Laufanalyse (gaitProfile.ts:285, gezeigt in GaitResult.tsx:189).
+- **Urteil:** abweichend. Die Geometrie stimmt (1/cos 33° − 1 = 0,192). Die 33° gelten aber nur für das Schulter-Rumpf-Verhältnis 0,78 der künstlichen Lauffigur (arccos 0,65/0,78 = 33,6°). Mit 0,90 nach Drillis und Contini ließe die Ansichtserkennung bis 44° zu, der Bildwinkel wäre dann bis 38 % zu groß statt 19 %. gaitView.ts beschreibt nur den Fall schmalerer Schultern.
+- **Vorschlag:** Grenze im Kommentar und in den Hinweisen zum Wert ergänzen; Annahme mit motionModels/signals.ts abstimmen und das Band aus derselben Spanne ableiten; an echten Aufnahmen prüfen
+- **Quelle:** Almeida, Ascenso, Oliveira, Ferreira, Spahiu 2025: [Validation of the Drillis & Contini correlation model in current anthropometric data](https://cnb2025.tecnico.ulisboa.pt/prog_cnb2025_web/abstracts_cnb225/ID_387_794_Resumo%20CNB2025%20-%20Drillis%20%20Contini_Final.pdf) (Abbildung 1 (Modell von Drillis und Contini 1966, Höhen und Längen als Anteil der Körperhöhe H); gelesen: sekundaer). Dort: 0,530; 0,285; 0,039; 0,818; 0,186; 0,259
+- **Zweitlesung:** entfällt (Quelle nur im Endurteil gelesen)
+
+### Annahmen des künstlichen Läufers (Rauschen, Fußfaktor, Kameraneigung); Rauschen aus Video auf 0.3–25 px begrenzt (src/domain/gaitSynthetic.ts:97)
+
+- **Wert:** 3 px; 1.5; 0.5; 40 px / Faktor
+- **Verwendung:** Erzeugt das Fehlerband, das neben jedem Laufwert steht.
+- **Urteil:** ohne Quelle. Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.
+- **Vorschlag:** als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen
+- **Zweitlesung:** entfällt (keine Quelle)
+
 ### AXIS_GAP_THRESHOLD; >=3 Achsen; Evidenz >=3 'strong', 2 'moderate' (60-61); 2 Testvorschläge (src/domain/insights.ts:49)
 
 - **Wert:** 10; 3; 3/2 Punkte/Werte
@@ -369,12 +420,52 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Vorschlag:** Halbsatz zur Messstreuung in Kommentar und Text streichen (8 Sprachen), «Voreinstellung dieser App» behalten. Vereinheitlichung der Abstände ist ein Produktentscheid.
 - **Zweitlesung:** entfällt (keine Quelle)
 
+### KneeHipRatio 0.8 / 0.85 / 0.5 / 0.6; hipDescends 0.05; dropPerKnee 0.8 (src/domain/motionModels/models.ts:44)
+
+- **Wert:** 0.8; 0.85; 0.5; 0.6; 0.05; 0.8 Verhältnis / Rumpflängen
+- **Verwendung:** Unterscheidet Kniebeuge, Kreuzheben, Hüftbeugen, Swing; sonst zählt die Wiederholung nicht.
+- **Urteil:** ohne Quelle. Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.
+- **Vorschlag:** als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen
+- **Zweitlesung:** entfällt (keine Quelle)
+
+### Rumpfneigung 20/35/45/50/55°; armAway 40°; Oberarm 35/40°; Knie 130/140°; Ellbogen 130/140°; armsSteady 50°; Oberarmlänge 0.42/0.3 (src/domain/motionModels/models.ts:84)
+
+- **Wert:** 20–140 Grad / Rumpflängen
+- **Verwendung:** Pflichtmerkmale je Übungsmodell.
+- **Urteil:** ohne Quelle. Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.
+- **Vorschlag:** als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen
+- **Zweitlesung:** entfällt (keine Quelle)
+
+### RACK_LOW, RACK_HIGH (src/domain/motionModels/models.ts:318)
+
+- **Wert:** −0.4; 0.5 Rumpflängen über der Schulter
+- **Verwendung:** Zone, in der die Hand als «Ablage auf den Schultern» gilt; Pflicht beim Umsetzen und Stoßen und bei der Kettlebell.
+- **Urteil:** ohne Quelle. Aus künstlichen Abläufen (+0,3 bis +0,4) gesetzt.
+- **Vorschlag:** als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen
+- **Zweitlesung:** entfällt (keine Quelle)
+
+### CLEAN_RACK_HOLD_S, KB_RACK_HOLD_S (src/domain/motionModels/models.ts:327)
+
+- **Wert:** 0.5; 0.3 s
+- **Verwendung:** Mindestdauer der Ablage, die Umsetzen und Stoßen vom Reißen trennt.
+- **Urteil:** ohne Quelle. Im Code ausdrücklich «Annahme, nicht vermessen».
+- **Vorschlag:** als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen
+- **Zweitlesung:** entfällt (keine Quelle)
+
 ### RATING_THRESHOLDS (src/domain/referenceSelection.ts:23)
 
 - **Wert:** 97.7 / 84.1 / 50 / 15.9 Perzentil
 - **Verwendung:** Vergibt «Elite», «sehr gut», «gut», «durchschnittlich», «schwach».
 - **Urteil:** statistische Konvention. Zahlen entsprechen z = +2, +1, 0, -1 der Normalverteilung; die Wörter sind App-Setzung. «Elite» relativ zu einer Bevölkerungsreferenz ist keine Aussage über Leistungssport.
 - **Vorschlag:** Schwellen behalten. Produktentscheid: «Elite» bei Bevölkerungsreferenzen anders benennen.
+- **Zweitlesung:** entfällt (keine Quelle)
+
+### PARTIAL_REP_MIN_SHARE (src/domain/repCounter.ts:102)
+
+- **Wert:** 0.5 Anteil am Median-Umfang
+- **Verwendung:** Kürzere Zyklen werden als Teilwiederholung nicht gezählt.
+- **Urteil:** ohne Quelle. Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.
+- **Vorschlag:** als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen
 - **Zweitlesung:** entfällt (keine Quelle)
 
 ### HIGH_INTENSITY_BUDGET / DEFAULT_FREQUENCY / DEFAULT_BLOCK_WEEKS / MIN_MEASUREMENTS; Nachbartag-Sperre (140,192) (src/domain/trainingPlan.ts:28)
@@ -389,6 +480,10 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 
 | Datei | Zahl | Wert | Urteil | Vorschlag |
 |---|---|---|---|---|
+| mehrere, siehe konstante:0 | barPath.ts:98 BLUR_SIGMA, :466 BINS; barPathBody.ts:53–54 LEFT_HIP, RIGHT_HIP; biomech/calibration.ts:38–39 CALIBRATION_BUFFER_S, CALIBRATION_WINDOW_S, :74 MARGIN; biomech/collector.ts:27 BUFFER_S; biomech/frontReps.ts:39 TRUNK_KEEP; biomech/measure.ts:46 SG5_TAU; feedback/catalog.ts:87 STAGE_SYNTH; gait.ts:68 MP_POINTS; gaitKinematics.ts:101 CYCLE_POINTS; jump.ts:81 JUMP_MAX_FRAMES; motionRecord.ts:82–100 MOTION_REP_DETAIL_MAX, DETAIL_HEAD, MOTION_FEATURE_MAX, MOTION_DETAILED_SETS, MOTION_WORKOUT_BUDGET_CHARS, CALIBRATION_MAX, CALIBRATION_PER_VIEW, CALIBRATION_KEYS_MAX, :717 MOTION_ENTRIES_MAX; repCounter.ts:950 QUALITY_KEEP | s. Code gemischt | ohne Quelle | behalten |
+| src/data/cameraExercises.ts:190 | IPF_SQUAT_DEPTH (Hüftpunkt tiefer als Kniepunkt) | Hüfte y > Knie y – | abweichend | behalten; überholten Satz in limitations («das PDF selbst ist nicht gelesen») berichtigen; vor Freigabe gegen Videos mit Kampfrichterurteil prüfen |
+| src/data/cameraExercises.ts:206 | returnFraction | 0.8 Anteil | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/data/cameraExercises.ts:436 | conditions.flight fraction | 0.1 Anteil Beinlänge | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/data/coachSettings.ts:29 | DEFAULT_TEST_MAX_AGE_DAYS / MAX_REQUIRED_TESTS (42); testMaxAge 14-730 | 120; 6 Tage; Tests | ohne Quelle | als Festlegung kennzeichnen (ist einstellbar) |
 | src/data/measurementError.ts:39 | Alter = Mittel der Quelle ± 2 SD; nur zweitgelesene Werte; minEarlier 2 bzw. 1; Stufenzuordnung | ±2 SD; 2; 1 SD / Messungen | statistische Konvention | behalten, als Festlegung kennzeichnen |
 | src/data/methodEvidence.ts:43 | Text | 10/20/30 m; SJ/CMJ u. a.  | belegt | Behalten mit Quelle; «10 Männer, 18–30 Jahre» ergänzen. |
@@ -432,6 +527,20 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/domain/adaptation.ts:25 | ±10/20/30; >=3 Tage, >=2 Rückmeldungen in 14 Tagen; Mittel <=2 -> +10, >=4 -> -10; Schmerz -10 (41-49,86-104) | 10/20/30 % (Wunschstufe) | ohne Quelle | Behalten; als Festlegung kennzeichnen. Umbenennung in «leicht/mittel/deutlich» wäre ein Produktentscheid. |
 | src/domain/analytics.ts:75 | MIN_TREND_POINTS; Urteil ab 5 Tagen | 3; 5 Messungen | statistische Konvention | behalten |
 | src/domain/analytics.ts:331 | RECENCY_FULL_DAYS / ZERO; vier Teile gleich gewichtet; balance = 100 - Spannweite | 90 / 540; 1:1:1:1 Tage | ohne Quelle | Kommentar berichtigen; Grenzen als Festlegung kennzeichnen. |
+| src/domain/barPath.ts:842 | RADIUS_TOLERANCE, AMBIGUITY_RATIO, MAX_REP_GAP_S, MIN_REP_COVERAGE, minTravel 0.15 m, PERSPECTIVE_CORRECT_BELOW 0.97, Unschärfe/Suchradius/Beschleunigung 25 m/s² | 0.15; 0.7; 0.1 s; 0.6; 0.15 m; 0.97 gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/barPath.ts:908 | plateM Vorgabe; Eingabe 20–60 cm | 0.45 m | ohne Quelle | behalten; IWF-Regelwerk selbst öffnen und Fundstelle bestätigen |
+| src/domain/barPath.ts:1151 | DIP_MIN_REL, DIP_Z (Geschwindigkeitsminimum, «sticking region») | 0.06; 3 Anteil / σ | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/barPath.ts:1785 | RELEASE_MIN_STAGE | 5 Stufe | statistische Konvention | behalten |
+| src/domain/biomech/calibration.ts:42 | CALIBRATION_LIMITS, Puffer 8 s, Fenster 3 s | 20 Bilder; 1.5 s; 0.12; 0.45; 0.8; 0.5; 0.08; 3 Wdh. gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/biomech/catalog.ts:121 | MAX_U | deg 12; rel 0.15; ratio 0.25; s 0.25 Grad / Anteil / s | abweichend | als Festlegung der App kennzeichnen; Wade nur als Anlass nennen |
+| src/domain/biomech/catalog.ts:129 | ERR_POSE (Nutzertext zur Fehlerquelle) | Hüfte 3,7°, Knie 5,1° Grad | abweichend | Text ergänzen: «gemessen mit OpenPose im Gang; für das Modell der App nicht bekannt», auch in biomech/sources.ts:300. Vor einer späteren Anzeige zwingend. |
+| src/domain/biomech/catalog.ts:152 | FPPA-Messfehlertext | SEM 2,7–3,0°; 7,5–8,9° Grad | belegt | behalten mit Quelle; «manuelle Auswertung» ergänzen |
+| src/domain/biomech/frontReps.ts:36 | FRONT_MIN_DROP_PERCENT | 25 % Rumpflänge | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/biomech/measure.ts:33 | MIN_FRAMES, MIN_COVERAGE, NOISE_K | 6; 0.6; 2.5 Bilder / Anteil / Faktor | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/biomech/measure.ts:41 | COMPETE_Z = 1,96·√2; Maximumquantil 0,95^(1/m); SG5-Koeffizienten | 1.96·√2; 0.95; [-3,12,17,12,-3]/35 – | statistische Konvention | behalten |
+| src/domain/biomech/measure.ts:74 | FRONT_RATIO_LOW, SAGITTAL_TRAVEL, MIN_THIGH_IN_IMAGE 0.5, MIN_EXTENSION_DEG 15, Phasenschwellen 10 %/50 %, Haltezeit 5 % Umfang | 0.6; 0.3; 0.5; 15° gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/biomech/observations.ts:29 | START_REPS | 2 Wiederholungen | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben) |
+| src/domain/biomech/release.ts:62 | FEATURE_RELEASES (Abweichungsprozente aus eigener Messung), 2,5–6 m | 56; −11; 15; −10; −12; 4 m % / m | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/change.ts:48 | MIN_POINTS_FOR_ERROR / MIN_POINTS_FOR_VERDICT / COMPARISON_WINDOW | 4 / 5 / 4 Werte | statistische Konvention | behalten, als Festlegung kennzeichnen |
 | src/domain/change.ts:60 | DETECTION_FACTOR; 1,96·SEM·√(1+1/n) (196); t0,975 | 2,77; 1,96 Faktor | statistische Konvention | behalten; Mehrfachprüfung dort lösen, wo mehrere Kennzahlen zugleich beurteilt werden (siehe racesim-floor) |
 | src/domain/coach.ts:62 | THIN_DATA_CONFIDENCE; MAX_BULK_NAMES (154) | 60; 250 Punkte | ohne Quelle | als Festlegung kennzeichnen |
@@ -445,22 +554,53 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/domain/combinedMetrics.ts:21 | MAX_DAYS_APART | 30 Tage | ohne Quelle | als Festlegung kennzeichnen, Abstand anzeigen |
 | src/domain/communityCohort.ts:166 | minSample (kein Vorgabewert) | — n | statistische Konvention | Vor Einbau Mindestzahl begründen. |
 | src/domain/dataQuality.ts:115 | 3·SD und RELATIVE_OUTLIER_FLOOR, mind. 3 Vorwerte | 3 SD; 25 %; 3 SD, Anteil | statistische Konvention | Als Festlegung behalten. |
+| src/domain/depthReliability.ts:81 | DEFAULT_DEPTH | 0.5; 15; 0.06; 0.25; 0.2; 1 s; 0.25; 2 s; 120°/s; 0.5 s gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/development.ts:36 | DEVELOPMENT_WEEKS | 12 Wochen | ohne Quelle | Behalten. |
+| src/domain/deviceProtocol.ts:71 | MIN_CYCLES (Geräteprüfprotokoll) | 20 Zyklen | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/diagnosticProfile.ts:94 | Punkte +3/+1/+2/+1/-2; START 3 | 3 Punkte, Tests | ohne Quelle | Als Festlegung behalten. |
 | src/domain/durability.ts:41 | DURABILITY_MIN_BASELINE | 4 (plus 2 jüngste) Messungen | statistische Konvention | als Festlegung kennzeichnen (behalten) |
 | src/domain/durability.ts:154 | Mindestrunden / Lauf 1-2 gegen 7-8 | 3 Runden; je 2 Läufe Runden/Läufe | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/durability.ts:246 | confidence / cooldownDays | 0,8 ab 8 Punkten, sonst 0,6; 28 Tage Anteil / Tage | ohne Quelle | als Festlegung der App kennzeichnen |
+| src/domain/feedback/catalog.ts:57 | CONFIRM_REPS, LIGHT_HOLD_S, CAPTURE_COOLDOWN_S, MIN_GAP_S, MAX_IN_SET, HINT_DISPLAY_S, HISTORY_MIN_REPS, übrige Prioritäten | 2; 2 s; 20 s; 8 s; 2; 4 s; 3 Wdh. / s | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/feedback/catalog.ts:78 | UNCERTAIN_FACTOR; MIN_OBSERVATION_QUALITY 0.6; romUncertainty 2×Rauschen, mind. 1; Referenz = erste zwei | 2; 0.6; 2; 1 Faktor | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/feedback/catalog.ts:224 | TECHNIQUE_PRIORITY | 25 Rang | ohne Quelle | behalten (Gestaltung, Produktentscheid) |
+| src/domain/feedback/observe.ts:58 | ROM_ROUNDING | 1 Grad bzw. Einheit | statistische Konvention | behalten |
 | src/domain/formProjection.ts:69 | MAX_HORIZON_FACTOR / DAYS; 95-%-Vorhersageintervall | 2 / 365 Faktor/Tage | statistische Konvention | behalten, als Festlegung kennzeichnen |
+| src/domain/gait.ts:89 | GAIT_DEFAULTS und Ereigniserkennung (0.3/0.75 Sichtbarkeit, flach 15–55 %, Toleranzen) | 0.3; 0.75; 0.25; 0.15; 0.55; 0.2; 0.15 gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/gait.ts:698 | Kadenz = 120 / Doppelschrittdauer; Schrittlänge = v / (Kadenz/60) | 120; 60 Schritte/min | belegt | behalten |
+| src/domain/gait.ts:924 | GAIT_MIN_FPS; MIN_FPS_EVENT_ANGLE 60; MIN_FPS_CYCLE 25 | 100; 60; 25 Bilder/s | ohne Quelle | als Festlegung der App kennzeichnen (bereits so) |
+| src/domain/gait.ts:928 | GAIT_MIN_DURATION_S, GAIT_MAX_OBLIQUE, Warnschwellen 0.2/0.05, mind. 3 Kontakte, MIN_CYCLES 3, MIN_STEP_INTERVALS 8 | 5 s; 0.25; 0.2; 0.05; 3; 8 gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/gaitProfile.ts:88 | Bänder: 1,96·SE, t-Quantil, √(B1²+B2²); Untergrenze 1 Bildintervall | 1.96 – | statistische Konvention | behalten |
+| src/domain/gaitTimebase.ts:37 | GAP_FACTOR | 1.5 Vielfaches des Medianabstands | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben) |
+| src/domain/gaitTimebase.ts:39 | VARIABLE_JITTER, SLOW_MIN_FACTOR | 0.05; 1.2 Variationskoeffizient; Verhältnis | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben) |
+| src/domain/gaitView.ts:38 | FRONTAL_SHOULDER_RATIO, CROSSES_LEGS, APPROACH_SCALE | 0.65; 1; 0.15 Verhältnis | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/groupCompare.ts:27 | COMPARABLE_WINDOW_DAYS | 180 Tage | ohne Quelle | Als Festlegung behalten. |
 | src/domain/groupHeatmap.ts:68 | PATTERN_MIN_ATHLETES / SHARE | 4; 0.5 Athleten, Anteil | ohne Quelle | Behalten als Festlegung. |
 | src/domain/groupStats.ts:20 | MIN_FOR_SPREAD; lineare Quantile | 4 Werte | statistische Konvention | Behalten. |
 | src/domain/insightEngine.ts:154 | confidence 0,9/0,6/0,3 u. a.; cooldown 3-30 Tage | 0,9/0,6/0,3 Anteil/Tage | ohne Quelle | als Festlegung kennzeichnen; nicht als Wahrscheinlichkeit zeigen |
 | src/domain/insightEngine.ts:224 | Qualität 60 Tage; Bestleistung 14 (260); Regression ab 6 Werten, letzte 2 (309-313); Marker >=2 (379); 3 von 4 Tagen (404) | 60/14/6/2/3 Tage/Werte | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/insightEngine.ts:436 | pct >= 50; ab 14 Tagen | 50 % von 14 Tagen | ohne Quelle | Als Festlegung kennzeichnen; Vereinheitlichung mit dem Cockpit ist ein Produktentscheid. |
+| src/domain/jump.ts:66 | JUMP_MIN_FPS | 100 Bilder/s | ohne Quelle | als Festlegung der App kennzeichnen; im Kommentar nur «120 Hz (Balsalobre-Fernández 2015)» als gelesen führen |
+| src/domain/jump.ts:69 | JUMP_MAX_REL_BAND | 0.1 Anteil | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/jump.ts:76 | JUMP_FLIGHT_RANGE_S / JUMP_CONTACT_RANGE_S; Standweite 0,2–4 m | 0.1–1.0 s; 0.05–1.5 s; 0.2–4 m s / m | Plausibilitätsgrenze | behalten; als Festlegung gekennzeichnet |
+| src/domain/jump.ts:87 | VIS, STILL_S, STILL_REL, Schwelle max(3σ; 1 % Beinlänge), 98-%-Perzentil, 6 %/15 % Bodentoleranz, Flug < 60 ms, Gipfel < max(2 thr; 3 %), DJ-Fallhöhe 8 %, Posenanteil 0,3/0,8, unregelmäßig 0,25/0,1 | 0.5; 0.3 s; 2.5 %; … gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/jump.ts:94 | LEG_PRIOR_M, G_TOLERANCE | 0.6–1.02 m; Faktor 1.6 m / Faktor | Plausibilitätsgrenze | Wert behalten; Quelle im Kommentar als «sekundär gelesen» führen und Rechenweg (0,285 − 0,039) ergänzen; 1,6 und die Körperhöhenspanne bleiben Festlegung |
+| src/domain/jump.ts:100 | LANDING_DROP_REL, SJ_DIP_REL, SJ_HOLD_S | 0.03; 0.03; 0.5 s Anteil Beinlänge / s | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/jump.ts:805 | Flugzeit-Höhe g·T²/8 (g = 9,81), RSI = Höhe/Kontaktzeit | g·T²/8 cm | belegt | behalten; Voraussetzung weiter anzeigen |
 | src/domain/load.ts:90 | Wochenänderung >=3 Tage; übliche Woche = Mittel 4 Vorwochen, >=2 (101-102); Monotonie >=5 Tage (113) | 3; 4/2; 5 Tage/Wochen | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/load.ts:136 | Fenster 7/28/90; minSample 3/10/30; Ziel 80 %; 12 Wochen | 3/10/30 Tage | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/load.ts:151 | LOAD_SPIKE_PCT | 30 % über üblicher Woche | ohne Quelle | siehe Register |
 | src/domain/metricContract.ts:66 | 0,7 / 0,4; Vollständigkeit < 0,7 (138) | 0,7 / 0,4 Anteil | ohne Quelle | als Festlegung kennzeichnen |
+| src/domain/motionModels/evaluate.ts:34 | MIN_CYCLE_FRAMES 4, MIN_MEAN_VISIBILITY 0.6, VIEW_CONFLICT_SHARE 0.6, AFTER_WINDOW_S 1, DROP_PER_KNEE_MIN_DEG 20, ONE_HAND_SHARE 0.5, RATIO_MIN_HIP_FLEX 15° | s. Konstante gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/motionModels/evaluate.ts:60 | ROBUST_FROM | 8 Bilder | ohne Quelle | als Festlegung der App kennzeichnen (kurze Begründung im Kommentar ergänzen) |
+| src/domain/motionModels/evaluate.ts:74 | UNCERTAIN_VISIBILITY | 0.75 Sichtbarkeit 0–1 | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben) |
+| src/domain/motionModels/evaluate.ts:75 | UNCERTAIN_DEG, UNCERTAIN_REL | 5; 0.05 Grad; Rumpflängen bzw. Anteil | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben) |
+| src/domain/motionModels/models.ts:126 | Segmentanteile in Begründungen: Beine 0.491, Rumpf 0.288, Oberarm 0.186 der Körperhöhe | 1.7; 0.65 Rumpflängen | belegt | behalten; Quelle als sekundär gelesen kennzeichnen |
+| src/domain/motionModels/models.ts:318 | Handlagen −0.65 … 0.75, Stand/Schritt 0.6, Schultern/Hände ruhig 0.5/0.4 | −0.65…0.75; 0.6; 0.5; 0.4 Rumpflängen / s | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/motionModels/signals.ts:178 | VIEW_DEPTH_FRONT_MAX_DEG, VIEW_DEPTH_SIDE_MIN_DEG | 25; 65 Grad | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen |
+| src/domain/motionModels/signals.ts:206 | VIEW_SHOULDER_FRONT, VIEW_HIP_FRONT, VIEW_FOOT_SIDE | 0.94; 0.42; 0.5 Rumpflängen | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen |
+| src/domain/motionModels/signals.ts:209 | VIEW_SEGMENTS_FRONT_MAX_DEG, VIEW_SEGMENTS_SIDE_MIN_DEG | 38; 62 Grad | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen |
+| src/domain/motionRecord.ts:652 | PAST_SETS_MAX | 12 Sätze | ohne Quelle | als Festlegung der App kennzeichnen |
 | src/domain/nextTest.ts:69 | DEFAULT_RETEST_DAYS; Gewichte 3/2,5/2,5/2/1; Bonus <=1,5 (175); frisch < Intervall/2; Labor -2 | 42 Tage | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/ownAdaptation.ts:57 | OWN_CAP_PCT; Sätze 1-20, Wdh. 1-100, Dauer 1-600 | 30 % | Plausibilitätsgrenze | als Festlegung kennzeichnen |
 | src/domain/performanceAssessment.ts:138 | DIXON_Q95_N4 | 0,829 Q-Wert | belegt | behalten mit Quelle |
@@ -469,12 +609,27 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/domain/performanceView.ts:40 | 70 / 40; COVERAGE_WINDOW_DAYS 548 (55); 3 letzte Änderungen | 70/40; 548 Punkte; Tage | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/progression.ts:66 | PROGRESSION_MAX_GAP_DAYS; Schmerzfenster (80) | 14; 14 Tage | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/raceSim.ts:154 | rounds.length < 3 / Lauf 1-2 vs 7-8 | 3; 2+2 Runden/Läufe | ohne Quelle | als Festlegung kennzeichnen |
+| src/domain/reactionTime.ts:37 | REACTION_PROTOCOL | einfach 8+20, Wahl 8+40, ISI 1000–3000 Durchgänge / ms | belegt | behalten mit Quelle; Kommentar «im Volltext gegenlesen» kann entfallen |
+| src/domain/reactionTime.ts:43 | ANTICIPATION_MS, TIMEOUT_MS | 100; 2000 ms | ohne Quelle | als Festlegung der App kennzeichnen (bereits so) |
+| src/domain/reactionTime.ts:47 | OUTLIER_Z, OUTLIER_MIN_MS, 1,4826·MAD | 3; 50 ms robuste Streuungen / ms | statistische Konvention | behalten; als Festlegung gekennzeichnet lassen |
+| src/domain/reactionTime.ts:55 | MIN_VALID_SHARE, MAX_FALSE_STARTS, rts>=3, refreshHz ±5 % | 0.5; 10; 3; 5 % Anteil / Anzahl | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/referenceSelection.ts:256 | rank() | 100/80/60; A30 B20 C10; +5/+2 Punkte | ohne Quelle | Als Festlegung der App belassen. |
+| src/domain/repCounter.ts:91 | MIN_VISIBILITY (auch SIGNAL_MIN_VISIBILITY, MIN_POINT_VISIBILITY, BODY_MIN_VISIBILITY, DEFAULT_QUALITY 0.5/0.8) | 0.5 Sichtbarkeit 0–1 | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/repCounter.ts:312 | VIEW_FRONT_MIN (= signals FRONT_MIN) | 0.5 Verhältnis / Grad | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/repCounter.ts:313 | VIEW_SIDE_MAX (= signals SIDE_MAX) | 0.3 Schulterbreite / Rumpflänge | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben) |
+| src/domain/repCounter.ts:602 | MAX_TIMED_GAP_S, RISE_MEDIAN_N, TOP_TOLERANCE_DEG, SIDE_SWITCH_VIS | 0.24 s; 3; 3°; 0.2 gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/repCounter.ts:862 | velocityLossPercent (schnellste der ersten zwei gegen letzte); Band: 40 künstliche Läufe, 99-%-Punkt, mind. 80 % gefunden | 2 Wdh.; 40; 0.99; 0.8 – | ohne Quelle | als Festlegung der App kennzeichnen; Band beibehalten |
+| src/domain/repCounter.ts:909 | SIDE_SWITCH_S | 0.5 s | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben) |
+| src/domain/repTempo.ts:96 | TEMPO_SIM_RUNS, MIN_FOUND, 99-%-Punkt, mind. 3 Wdh.; Referenz = erste zwei | 40; 0.8; 0.99; 3 – | statistische Konvention | behalten; Kennzeichnung als Untergrenze beibehalten |
 | src/domain/seasonPlan.ts:42 | CHECKPOINT_WEEKS; Fenster ±7 Tage; max. 4 Tests (Formcheck 2) | 12/6/2 Wochen vor Wettkampf | ohne Quelle | Begründung streichen, als Festlegung kennzeichnen |
 | src/domain/setLog.ts:31 | Wdh. 300; Last 0-1000 kg; RIR 0-10; RPE 1-10; Dauer <=36000 s; Distanz <=100000 m | 300 u. a. - | Plausibilitätsgrenze | behalten |
 | src/domain/setLog.ts:77 | RIR <= 5, sonst null | 5 Wdh. in Reserve | ohne Quelle | Grund dokumentieren oder angleichen |
+| src/domain/skeleton/filter.ts:99 | DEFAULT_FILTER (One Euro), DEFAULT_PLAUSIBILITY/TRACKER/SWAP/IDENTITY/NEAR_SIDE/PROFILE | 1 Hz/β5; 0.5 Hz/β3; … Hz / Rumpflängen | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/skeleton/zeroPhase.ts:147 | DEFAULT_ZERO_PHASE (cutoffHz 6; maxGapS 0.24; padLen 9; maxJitter 0.05) | 6 Hz | belegt | behalten mit Quelle; für Sprung/Sprint prüfen (im Code genannt) |
+| src/domain/smoothing.ts:124 | DEFAULT_STREAM (Hampel + Polynom) | 0.12 s; k 3.5; Ordnung 2 s | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/sportScores.ts:64 | SCORE_SCALES gripRelative/gripHang/fatigueDrop/paceRatio | 0.4–1.0; 20–120 s; 40–5 %; 1.15–0.92 kg/kg, s, %, Verhältnis | ohne Quelle | Vor einer Anzeige belegen oder die ungenutzte Rechnung entfernen (Produktentscheid). |
 | src/domain/sportScores.ts:70 | SCORE_SCALES.fightIndex | 16 -> 0 Punkte, 8 -> 100 (Kommentar: «sehr gut» bis «Weltklasse») Index | abweichend | Kommentar Z. 69 berichtigen (16 ist laut Quelle «Very poor», nicht «sehr gut»). Vor einer Anzeige die Skala neu begründen und den SWFT nicht auf der SJFT-Skala rechnen; alternativ die ungenutzte Rechnung entfernen (Produktentscheid). |
+| src/domain/studentT.ts:8 | T975, z = 1,959964, Cornish-Fisher | t(0,975; 1…30) – | statistische Konvention | behalten |
 | src/domain/targetValue.ts:37 | Kommentar 'Beasley-Springer-Moro, Genauigkeit 4·10⁻⁴'; p_low | 0,02425 - | abweichend | Kommentar berichtigen |
 | src/domain/targetValue.ts:95 | Standard-Perzentilanker; Klemmung 0,0001-0,9999 (43) | 10,25,50,75,90,99 Perzentile | statistische Konvention | behalten |
 | src/domain/testDay.ts:24 | MAX_PARTICIPANTS / MAX_GROUP_SIZE | 250 / 6 Personen | Plausibilitätsgrenze | behalten |
