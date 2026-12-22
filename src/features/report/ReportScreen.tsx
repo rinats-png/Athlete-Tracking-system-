@@ -28,6 +28,7 @@ import { getTest as lookupTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { RuleStatusNote } from '@/features/report/RuleStatusNote'
 import { localDay } from '@/domain/diary'
 import { plannedRetests } from '@/domain/reminders'
 import { athleteNames } from '@/domain/athleteName'
@@ -382,6 +383,7 @@ export function ReportScreen() {
                       {reference && !candidate && ` · ${t('report.anchorOnly')}`}
                       {candidate && isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
                     </span>
+                    <RuleStatusNote result={result} context={ratingContextOf(data.profile)} />
                   </td>
                   <td>{t(`quality.status.${quality.status}`)}</td>
                 </tr>

@@ -5,6 +5,7 @@ import { ArrowLeft, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useLocale } from '@/features/shared/useLocale'
+import { RuleStatusNote } from '@/features/report/RuleStatusNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { radarProfile } from '@/lib/scoring'
@@ -173,6 +174,7 @@ export function OnePagerScreen() {
                       <span className="block text-[11px] text-ink-muted" data-testid={`onepager-group-${result.testSlug}`}>
                         {rating.comparison ? pick(rating.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
                       </span>
+                      <RuleStatusNote result={result} context={context} />
                     </td>
                     <td className="py-1 text-ink-secondary">
                       {change.verdict === 'first'

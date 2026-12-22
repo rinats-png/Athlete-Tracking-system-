@@ -29,7 +29,7 @@ import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
-import { ratingFromBand, ratingFromPercentile, ruleIdOf } from '@/domain/referenceSelection'
+import { ratingFromBand, ratingFromPercentile, ruleById, ruleIdOf } from '@/domain/referenceSelection'
 import { pick } from '@/i18n/pick'
 import { protocolSpecFor } from '@/data/protocolV1'
 
@@ -89,6 +89,8 @@ export function ResultScreen() {
   const value = (key: string) => result.metrics[key] ?? result.values[key] ?? null
   const pace = paceFigure(result)
   const reclassified = reclassification(result, context)
+  // Die damalige Gruppe wird genannt, solange ihre Regel noch bekannt ist.
+  const formerRule = reclassified === 'recalculated' && result.reference ? ruleById(result.reference.ruleId) : null
 
   return (
     <>
@@ -168,8 +170,10 @@ export function ResultScreen() {
           <div data-testid="result-comparison" data-rule={primary ? ruleIdOf(primary.entry) : ''}>
           <PanelHeader title={t('result.comparison')} subtitle={primary ? pick(primary.entry.cohortLabel, locale) : undefined} />
           {reclassified && (
-            <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified">
+            <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified" data-status={reclassified}>
+              {reclassified === 'withdrawn' && <strong className="block font-semibold">{t('rating.ruleWithdrawn')}</strong>}
               {t(`result.${reclassified}`, { version: formatDate(result.reference?.referenceVersion, locale), current: formatDate(REFERENCE_VERSION, locale) })}
+              {formerRule && formerRule !== primary?.entry && ` ${t('result.formerGroup', { group: pick(formerRule.cohortLabel, locale) })}`}
             </p>
           )}
           {primary ? (

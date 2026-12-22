@@ -1,12 +1,11 @@
 import { getTest } from '@/data/testCatalog'
 import { procedureFor } from '@/data/testProcedure'
-import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { disciplineById } from '@/data/sportProfiles'
 import { changeReport } from '@/domain/change'
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
-import { isModelPercentile, referenceStampOf, type RatingContext } from '@/domain/referenceSelection'
+import { isModelPercentile, referenceStampStatus, type RatingContext } from '@/domain/referenceSelection'
 import { formatDuration } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
@@ -108,13 +107,11 @@ export type Reclassification = 'recalculated' | 'withdrawn' | null
 /**
  * Gilt noch die Regel, nach der beim Speichern eingeordnet wurde? Ohne
  * Stempel (Altbestand) lässt sich das nicht sagen — dann kein Hinweis.
+ * Das Urteil selbst fällt an einer Stelle: `referenceStampStatus`.
  */
 export function reclassification(result: StoredResult, context: RatingContext): Reclassification {
-  const stamp = result.reference
-  if (!stamp) return null
-  const now = referenceStampOf(result, context)
-  if (!now) return 'withdrawn'
-  return now.ruleId !== stamp.ruleId || stamp.referenceVersion !== REFERENCE_VERSION ? 'recalculated' : null
+  const status = referenceStampStatus(result, context)
+  return status === 'current' ? null : status
 }
 
 export function meaningLines(input: MeaningInput): MeaningLine[] {
