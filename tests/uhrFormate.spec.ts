@@ -39,9 +39,9 @@ test.describe('Fachlogik', () => {
     const steady = CLOCK_FORMATS.find((f) => f.id === 'steady_60_60')!
     const max = CLOCK_FORMATS.find((f) => f.id === 'max_60_60')!
     expect(max.spec).toMatchObject({ workS: steady.spec.workS, restS: steady.spec.restS, rounds: steady.spec.rounds })
-    expect(steady.source).toBeTruthy()
+    expect(steady.sources.length).toBeGreaterThan(0)
     // Das maximale Format ist nicht belegt: keine Quelle, und sie wird auch nicht geborgt.
-    expect(max.source).toBeNull()
+    expect(max.sources).toEqual([])
     expect(max.evidence).toBe('NONE')
     for (const f of CLOCK_FORMATS) expect(f.status).toBe('unreviewed')
   })
@@ -131,7 +131,7 @@ test.describe('Fachlogik', () => {
     expect(fightNote(EMPTY_FIGHT, [], words)).toBe('')
     for (const id of ['boxing_olympic', 'kickboxing']) expect(CLOCK_FORMATS.find((f) => f.id === id)?.basis, id).toBe('rules')
     // Verband untersagt das Auslesen oder ist nicht prüfbar: neutrale Vorgabe, keine Fundstelle in der App.
-    for (const id of ['judo', 'wrestling', 'bjj', 'muay_thai', 'taekwondo', 'karate']) expect(CLOCK_FORMATS.find((f) => f.id === id), id).toMatchObject({ basis: 'own', source: null, spec: { rounds: 3, workS: 180, restS: 60 } })
+    for (const id of ['judo', 'wrestling', 'bjj', 'muay_thai', 'taekwondo', 'karate']) expect(CLOCK_FORMATS.find((f) => f.id === id), id).toMatchObject({ basis: 'own', sources: [], spec: { rounds: 3, workS: 180, restS: 60 } })
     expect(CLOCK_PRESETS.mma).toMatchObject({ rounds: 3, workS: 300 })
   })
 
@@ -158,15 +158,20 @@ async function away(page: Page, s: number) {
 }
 
 test.describe('Oberfläche', () => {
-  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Formate nur im Vorschaubau, siehe regel11Schalter')
   test.beforeEach(async ({ page }) => {
     await openDemo(page)
     await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
   })
 
   test('Weitere Formate: 10 × 60/60 mit Auslaufen, Rückkehr nach Sperre fragt nach den Runden', async ({ page }) => {
-    await page.getByTestId('clock-more').click()
-    await page.getByTestId('clock-preset-steady_60_60').click()
+    // Vorlage 17 gibt es nur in der Vorschau; sonst dieselben Zahlen von Hand im freien Zeitgeber.
+    if (process.env.VITE_TRAINING_PLAN === 'preview') {
+      await page.getByTestId('clock-more').click()
+      await page.getByTestId('clock-preset-steady_60_60').click()
+    } else {
+      await page.getByTestId('clock-preset-intervals').click()
+      for (const k of ['workS', 'restS']) await page.getByTestId(`clock-${k}`).fill('60')
+    }
     await expect(page.getByTestId('clock-total')).toContainText('19:10')
     await page.getByTestId('clock-cooldownS').fill('60')
     await expect(page.getByTestId('clock-total')).toContainText('20:10')
@@ -302,7 +307,6 @@ test.describe('Nr. 29 Lauf und Station im Wechsel', () => {
   })
 
   test('Bildschirm: Lauf und Station antippen, Zeiten getrennt im Tagebuch', async ({ page }) => {
-    test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Formate nur im Vorschaubau, siehe regel11Schalter')
     await openGuest(page)
     await page.goto('/plan/uhr')
     await page.getByTestId('clock-more').click()

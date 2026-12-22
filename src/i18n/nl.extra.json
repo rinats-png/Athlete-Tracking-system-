@@ -4667,6 +4667,7 @@
         "cluster": "Drie blokken van 3 × 2, 20 s rust binnen het blok, daarna de volledige rust.",
         "rest_pause": "Eén set, 20 s rust, verder met hetzelfde gewicht, nog een keer. Jij vult de herhalingen in.",
         "drop_sets": "Eén set, dan lichter verder zonder rust. Het gewicht is een voorstel, pas het aan.",
+        "drop_sets_own": "Eén set, dan lichter verder zonder rust. Het gewicht van de lichtere stappen vul je zelf in.",
         "pyramid": "12, 10, 8 herhalingen. Jij stelt het gewicht per set in.",
         "reverse_pyramid": "8, 10, 12 herhalingen. Jij stelt het gewicht per set in."
       },

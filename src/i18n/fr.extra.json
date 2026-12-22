@@ -4667,6 +4667,7 @@
         "cluster": "Trois blocs de 3 × 2, 20 s de pause dans le bloc, puis la pause complète.",
         "rest_pause": "Une série, 20 s de pause, on continue à la même charge, encore une fois. Tu saisis les répétitions.",
         "drop_sets": "Une série, puis plus léger sans pause. La charge est une proposition, adapte-la.",
+        "drop_sets_own": "Une série, puis plus léger sans pause. Tu saisis toi-même la charge des paliers plus légers.",
         "pyramid": "12, 10, 8 répétitions. Tu règles la charge de chaque série.",
         "reverse_pyramid": "8, 10, 12 répétitions. Tu règles la charge de chaque série."
       },

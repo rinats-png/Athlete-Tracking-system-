@@ -4667,6 +4667,7 @@
         "cluster": "Tres bloques de 3 × 2, 20 s de descanso dentro del bloque y luego el descanso completo.",
         "rest_pause": "Una serie, 20 s de descanso, sigues con la misma carga, y otra vez. Tú anotas las repeticiones.",
         "drop_sets": "Una serie y luego más ligero sin descanso. La carga es una propuesta, ajústala.",
+        "drop_sets_own": "Una serie y luego más ligero sin descanso. La carga de los escalones más ligeros la anotas tú.",
         "pyramid": "12, 10, 8 repeticiones. Tú ajustas la carga de cada serie.",
         "reverse_pyramid": "8, 10, 12 repeticiones. Tú ajustas la carga de cada serie."
       },

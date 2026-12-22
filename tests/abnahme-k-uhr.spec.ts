@@ -57,7 +57,8 @@ test('K-028: 4 × 12 s mit 8 s Pause sind 72 s, drei Pausen, keine erfundenen Wi
 })
 
 test('K-034: Auslaufen ist eine eigene Phase; Abbruch darin behält alle sechs Runden', async ({ page }) => {
-  await setup(page, 'steady_60_60', { workS: '45', restS: '30', rounds: '6', cooldownS: '90' })
+  // Vorlage 17 gibt es nur in der Vorschau; die eigenen Zahlen gelten im freien Zeitgeber genauso.
+  await setup(page, process.env.VITE_TRAINING_PLAN === 'preview' ? 'steady_60_60' : 'intervals', { workS: '45', restS: '30', rounds: '6', cooldownS: '90' })
   await expect(page.getByTestId('clock-total')).toContainText('8:40') // 10 + 270 + 150 + 90
   await start(page)
   await away(page, 10 + 270 + 150 + 20)
@@ -67,6 +68,7 @@ test('K-034: Auslaufen ist eine eigene Phase; Abbruch darin behält alle sechs R
 })
 
 test('K-035: gleichmässig und so viel wie möglich bleiben im Tagebuch zwei verschiedene Einträge', async ({ page }) => {
+  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', '«Gleichmässig» ist Vorlage 17 und nur in der Vorschau wählbar')
   const notes: string[] = []
   for (const preset of ['steady_60_60', 'max_60_60']) {
     await setup(page, preset)

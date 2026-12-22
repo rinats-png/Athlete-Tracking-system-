@@ -4667,6 +4667,7 @@
         "cluster": "Drei Blöcke zu 3 × 2, im Block 20 s Pause, danach die volle Pause.",
         "rest_pause": "Ein Satz, 20 s Pause, weiter mit derselben Last, noch einmal. Wiederholungen trägst du ein.",
         "drop_sets": "Ein Satz, dann ohne Pause leichter weiter. Die Last ist ein Vorschlag, passe sie an.",
+        "drop_sets_own": "Ein Satz, dann ohne Pause leichter weiter. Die Last der leichteren Stufen trägst du selbst ein.",
         "pyramid": "12, 10, 8 Wiederholungen. Die Last je Satz stellst du ein.",
         "reverse_pyramid": "8, 10, 12 Wiederholungen. Die Last je Satz stellst du ein."
       },

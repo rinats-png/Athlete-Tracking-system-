@@ -480,7 +480,7 @@ test('E-17 Uhrformate: Zahlen und Gesamtzeit (docs/training)', () => {
   expect(clockFormat('run_station')!.spec).toMatchObject({ kind: 'forTime', workS: 1800, rounds: 3, legs: true, metres: 400 })
   expect(clockFormat('ladder')!.spec.steps).toEqual([2, 4, 6, 8, 6, 4, 2])
   expect(CLOCK_FORMATS.map((f) => f.id).sort()).toEqual([...Object.keys(own), 'for_time', 'run_station', 'ladder'].sort())
-  for (const f of CLOCK_FORMATS) if (!f.source) expect(f.evidence, f.id).toBe('NONE')
+  for (const f of CLOCK_FORMATS) if (f.sources.every((s) => s.background)) expect(f.evidence, f.id).toBe('NONE')
 })
 
 // --- Beweglichkeit, laufende Einheit, Kalender, Kleinteile -------------------------

@@ -64,6 +64,23 @@ test.describe('Fachlogik', () => {
     expect([shareOf(2, 0.8), shareOf(3, 0.8), shareOf(50, 0.8)]).toEqual([2, 2.5, 40])
   })
 
+  test('Reduktionssätze ohne Vorschlag (Anteil 0): leichtere Stufen leer, Eingetragenes bleibt', () => {
+    const own = steps('drop_sets').map((s) => (s.share != null ? { ...s, share: 0 } : s))
+    let rows = applyFormat(open(3, 100), 'drop_sets', own)
+    expect(rows.map((r) => [r.values.weightKg, r.kind])).toEqual([[100, undefined], [null, 'drop'], [null, 'drop']])
+    // Der erste Satz gibt seine Last nicht weiter nach unten.
+    rows = doSet(rows, 0, { reps: 8, weightKg: 110 })
+    expect(rows.map((r) => r.values.weightKg)).toEqual([110, null, null])
+    // Lösen: leere Stufen sind wieder gewöhnliche Sätze mit voller Last, eine getippte Last bleibt.
+    const typed = rows.map((r, k) => (k === 2 ? { ...r, edited: true, values: { ...r.values, weightKg: 55 } } : r))
+    expect(clearFormat(typed).map((r) => r.values.weightKg)).toEqual([110, 110, 55])
+    // Von Hand eingetragene Lasten offener Sätze überstehen das Anwenden der Form.
+    const before = open(3, 100).map((r, k) => (k === 1 ? { ...r, edited: true, values: { ...r.values, weightKg: 70 } } : r))
+    expect(applyFormat(before, 'drop_sets', own).map((r) => r.values.weightKg)).toEqual([100, 70, null])
+    // Kopieren behält die leere Stufe als leichtere Stufe.
+    expect(copyRow(rows[1])).toMatchObject({ share: 0, kind: 'drop', values: { weightKg: null } })
+  })
+
   test('Erledigt ohne Wiederholungen wird gezeigt; Aufwärmen zählt nicht', () => {
     const rows: FormatRow[] = [{ done: true, kind: 'warmup', values: { reps: 10 } }, { done: true, values: { reps: null } }, { done: false, values: { reps: 10 } }]
     expect(repTotal(rows, 10)).toEqual({ done: 0, plan: 20, open: 1 })
@@ -71,7 +88,8 @@ test.describe('Fachlogik', () => {
 
   test('Jede Satzform: Quelle, ungeprüft, höchstens 20 Sätze', () => {
     for (const f of SET_FORMATS) {
-      expect(f.source.url, f.id).toMatch(/^https:\/\/pubmed/)
+      expect(f.sources.length, f.id).toBeGreaterThan(0)
+      for (const q of f.sources) expect(q.url, f.id).toMatch(/^https:\/\/(pubmed|doi\.org)/)
       expect(f.status).toBe('unreviewed')
       expect(f.steps.length).toBeLessThanOrEqual(20)
     }
@@ -238,7 +256,6 @@ test('Kontrast: verbundene Übungen teilen einen Buchstaben, die erste kann kein
 })
 
 test.describe('Im freien Training', () => {
-  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Formate nur im Vorschaubau, siehe regel11Schalter')
   const start = async (page: Page, ids: string[], pair = false) => {
     await openGuest(page)
     await page.goto('/plan/frei/neu')
@@ -310,8 +327,10 @@ test.describe('Im freien Training', () => {
     await page.getByTestId('setfmt-open-0').click()
     await page.getByTestId('setfmt-0-gvt_10x10').click()
     await expect(page.locator('[data-testid^="setlog-tick-0-"]')).toHaveCount(10)
-    await expect(page.getByTestId('setfmt-about-0')).toContainText('unser Startwert')
-    await expect(page.getByTestId('setfmt-source-0')).toContainText('ungeprüft')
+    await expect(page.getByTestId('setfmt-about-0')).toContainText('Alles ist änderbar.')
+    await page.getByTestId('setfmt-class-0-toggle').click()
+    await expect(page.getByTestId('setfmt-class-0')).toContainText('Fachlich noch nicht freigegeben')
+    await expect(page.getByTestId('setfmt-class-0-source')).toHaveCount(2)
     await page.getByTestId('setlog-0-0-weightKg').fill('24')
     await page.getByTestId('setlog-tick-0-0').click()
     await expect(page.getByTestId('setlog-0-9-weightKg')).toHaveValue('24')

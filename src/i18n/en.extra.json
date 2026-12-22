@@ -4667,6 +4667,7 @@
         "cluster": "Three blocks of 3 × 2, 20 s rest within the block, then the full rest.",
         "rest_pause": "One set, 20 s rest, continue at the same load, once more. You enter the reps.",
         "drop_sets": "One set, then lighter without rest. The load is a suggestion, adjust it.",
+        "drop_sets_own": "One set, then lighter without rest. You enter the load of the lighter steps yourself.",
         "pyramid": "12, 10, 8 reps. You set the load for each set.",
         "reverse_pyramid": "8, 10, 12 reps. You set the load for each set."
       },

@@ -17,7 +17,7 @@ export interface FormatStep {
   reps: number | null
   /** Pause nach diesem Satz in Sekunden; fehlt = die Pause der Übung. */
   restS?: number
-  /** Anteil an der Last des Satzes davor ohne Anteil (Reduktionssatz); fehlt = volle Last. */
+  /** Anteil an der Last des Satzes davor ohne Anteil (Reduktionssatz); fehlt = volle Last, 0 = leichtere Stufe ohne Vorschlag, die Last trägt der Athlet ein. */
   share?: number
 }
 
@@ -67,11 +67,14 @@ function formatPlan<R extends FormatRow>(rows: R[], id: string, steps: FormatSte
   if (!base) return null
   const kg = base.values.weightKg ?? null
   const did = rows.filter((r) => r.done && r.fmt === id && r.kind !== 'warmup' && !r.was).length
-  const next = steps.slice(did % steps.length).map((s) => {
+  const replaced = rows.filter((r) => !r.done && r.kind !== 'warmup')
+  const next = steps.slice(did % steps.length).map((s, i) => {
     const { kind: _k, ...row } = copyRow<FormatRow>({ ...base, fmt: id, goal: s.reps, restS: s.restS, share: s.share, was: undefined })
     const values = { ...row.values }
     if ('reps' in values) values.reps = s.reps
-    if ('weightKg' in values && kg != null && s.share != null) values.weightKg = shareOf(kg, s.share)
+    // Ohne Vorschlag bleibt die Stufe leer; eine dort schon eingetragene Last bleibt.
+    if ('weightKg' in values && s.share === 0) values.weightKg = replaced[i]?.edited ? (replaced[i].values.weightKg ?? null) : null
+    else if ('weightKg' in values && kg != null && s.share != null) values.weightKg = shareOf(kg, s.share)
     return { ...row, values, ...(s.share != null ? { kind: 'drop' as const } : {}) } as unknown as R
   })
   return { kept, next }
@@ -112,7 +115,9 @@ export function clearFormat<R extends FormatRow>(rows: R[]): R[] {
     if (r.done && running) return r
     const { fmt: _f, goal, restS: _r, share, kind, ...rest } = r
     if (r.done) return { ...rest, ...(goal !== undefined ? { goal } : {}), ...(kind ? { kind } : {}) } as unknown as R
-    const values = share != null && full != null && 'weightKg' in r.values && (!r.edited || r.values.weightKg === shareOf(full, share)) ? { ...r.values, weightKg: full } : r.values
+    // War es ein Vorschlag (oder die Stufe leer), gilt wieder die volle Last; Eingetragenes bleibt.
+    const open = share === 0 ? r.values.weightKg == null : share != null && full != null && (!r.edited || r.values.weightKg === shareOf(full, share))
+    const values = open && full != null && 'weightKg' in r.values ? { ...r.values, weightKg: full } : r.values
     return { ...rest, values, ...(kind && share == null ? { kind } : {}) } as unknown as R
   })
 }
@@ -134,7 +139,7 @@ export function carryFormat<R extends FormatRow>(rows: R[], n: number): R[] {
   if (!from?.fmt || even(rows)) return carryForward(rows, n)
   const kg = from.values.weightKg
   if (!from.done || from.kind === 'warmup' || from.share != null || kg == null) return rows
-  return rows.map((r, k) => (k <= n || r.done || r.edited || !('weightKg' in r.values) ? r : { ...r, values: { ...r.values, weightKg: r.share != null ? shareOf(kg, r.share) : kg } }))
+  return rows.map((r, k) => (k <= n || r.done || r.edited || r.share === 0 || !('weightKg' in r.values) ? r : { ...r, values: { ...r.values, weightKg: r.share != null ? shareOf(kg, r.share) : kg } }))
 }
 
 export interface RepTotal {

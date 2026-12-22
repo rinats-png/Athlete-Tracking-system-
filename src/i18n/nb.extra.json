@@ -4667,6 +4667,7 @@
         "cluster": "Tre blokker med 3 × 2, 20 s pause i blokken, deretter full pause.",
         "rest_pause": "Ett sett, 20 s pause, videre med samme vekt, en gang til. Du skriver inn repetisjonene.",
         "drop_sets": "Ett sett, så lettere uten pause. Vekten er et forslag, tilpass den.",
+        "drop_sets_own": "Ett sett, så lettere uten pause. Vekten for de lettere trinnene skriver du inn selv.",
         "pyramid": "12, 10, 8 repetisjoner. Du stiller inn vekten for hvert sett.",
         "reverse_pyramid": "8, 10, 12 repetisjoner. Du stiller inn vekten for hvert sett."
       },
