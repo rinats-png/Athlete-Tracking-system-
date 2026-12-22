@@ -20,6 +20,8 @@ import type { AppLocale, TrendPoint } from '@/types/domain'
 
 const PAD_L = 46
 const PAD_R = 12
+/** Platz für ein Datum unter der Achse, samt Abstand. */
+const DATE_W = 68
 const PAD_T = 16
 
 /**
@@ -113,21 +115,19 @@ export function TrendChart({
   if (!view) return null
   const { sorted, x, y, lo, hi, fit, gaps, spread } = view
   const dense = sorted.length > 24
-  // Datumsbeschriftung: erste und letzte Messung, dazwischen nur, wo Platz ist
-  // (rund 70 px je Datum; die Ränder sind bündig, die Mitte zentriert).
-  const lastX = x(sorted.length - 1)
-  const labelled = [0]
-  let used = x(0) + 70
-  for (let i = 1; i < sorted.length - 1; i++) {
-    if (x(i) - 35 > used + 8 && x(i) + 35 < lastX - 78) {
-      labelled.push(i)
-      used = x(i) + 35
-    }
-  }
-  if (sorted.length > 1 && lastX - 70 > x(0) + 70) labelled.push(sorted.length - 1)
 
   // Drei Marken auf der Werteachse: mehr wäre ein Gitter, weniger kein Bezug.
   const ticks = [lo + (hi - lo) * 0.12, (lo + hi) / 2, hi - (hi - lo) * 0.12]
+
+  // Daten unter der Achse nur, wo sie nebeneinander passen; erstes und letztes immer.
+  const last = sorted.length - 1
+  const dated = new Set([0, last])
+  let right = x(0) + DATE_W
+  for (let i = 1; i < last; i++) {
+    if (x(i) - DATE_W / 2 < right || x(i) + DATE_W / 2 > x(last) - DATE_W) continue
+    dated.add(i)
+    right = x(i) + DATE_W / 2
+  }
 
   return (
     <div ref={box} className="w-full">
@@ -192,7 +192,7 @@ export function TrendChart({
           <g key={p.performedAt + i}>
             <title>{`${formatDate(p.performedAt, locale)}: ${formatValue(p.value)} ${unit === 's' ? '' : unit}`}</title>
             <circle cx={x(i)} cy={y(p.value)} r={dense ? 2.5 : 4.5} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense ? 1 : 2} />
-            {labelled.includes(i) && (
+            {dated.has(i) && (
               <text
                 x={x(i)}
                 y={H - 8}
@@ -200,7 +200,7 @@ export function TrendChart({
                 // über die Kante hinaus und wurde abgeschnitten.
                 textAnchor={i === 0 ? 'start' : i === sorted.length - 1 ? 'end' : 'middle'}
                 className="readout"
-                fontSize={10}
+                fontSize={9}
                 fill="var(--ink-muted)"
               >
                 {formatDate(p.performedAt, locale)}

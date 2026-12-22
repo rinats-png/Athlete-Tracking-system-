@@ -19,11 +19,13 @@ test.describe("Vergleich mit Referenzwerten", () => {
   });
 
   test("die Athletenkohorte greift nur bei der passenden Disziplin", () => {
-    const mitFechten = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "fencing");
-    const mitMarathon = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "marathon");
-    expect(mitFechten.some((c) => c.entry.cohort === "athlete")).toBe(true);
-    // Ein Fechtwert darf einem Marathonläufer nicht als Massstab untergeschoben werden.
-    expect(mitMarathon.some((c) => c.entry.cohort === "athlete")).toBe(false);
+    withReference({ testSlug: "grip_strength", metricKey: "gripKg", method: "mean_sd", mean: 40, sd: 8, disciplineIds: ["fencing"] }, () => {
+      const mitFechten = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "fencing");
+      const mitMarathon = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "marathon");
+      expect(mitFechten.some((c) => c.entry.cohort === "athlete")).toBe(true);
+      // Ein Fechtwert darf einem Marathonläufer nicht als Massstab untergeschoben werden.
+      expect(mitMarathon.some((c) => c.entry.cohort === "athlete")).toBe(false);
+    });
   });
 
   test("ohne Disziplin bleiben nur Bevölkerungswerte", () => {
@@ -121,7 +123,9 @@ test.describe("Belegbarkeit der Einträge", () => {
   test("Athletenkohorten sind an Disziplinen gebunden", () => {
     // Ohne diese Bindung würde ein Elitewert jedem Nutzer vorgehalten.
     for (const e of REFERENCES.filter((x) => x.cohort === "athlete")) {
-      expect(e.disciplineIds?.length, e.cohortLabel.de).toBeGreaterThan(0);
+      // Eine Gruppe über viele Sportarten hat keine; dann muss das Niveau verlangt sein, und mehr als Orientierung ist sie nie.
+      const uebergreifend = !!e.requires?.performanceLevels?.length && !!e.orientationOnly;
+      expect((e.disciplineIds?.length ?? 0) > 0 || uebergreifend, e.cohortLabel.de).toBe(true);
     }
   });
 

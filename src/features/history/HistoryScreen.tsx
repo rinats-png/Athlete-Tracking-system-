@@ -17,6 +17,7 @@ import { EMPTY_QUERY, queryHistory, type HistoryQuery } from '@/domain/historyQu
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
+import { VariantMark } from '@/features/shared/VariantFields'
 import { MethodMark } from '@/features/shared/MethodMark'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
@@ -144,6 +145,7 @@ export function HistoryScreen() {
                       {formatDate(result.performedAt, locale)}
                       {isOutdatedProtocol(result) && ` · ${t('protocol.outdatedShort')}`}
                       <MethodMark result={result} />
+                      <VariantMark result={result} />
                     </p>
                   </div>
                   <Button

@@ -8,6 +8,7 @@
     "dev": "vite",
     "check:refbase": "node scripts/checkReferenceBase.mjs",
     "check:refquellen": "node scripts/buildReferenceBaseForschung.mjs --pruefen",
+    "status:referenzen": "node scripts/referenzstatus.mjs",
     "check:engine": "KYDON_NO_SERVER=1 playwright test tests/bewertungsengine.spec.ts --project=phone",
     "build": "npm run check:refbase && tsc -b && vite build",
     "preview": "vite preview",

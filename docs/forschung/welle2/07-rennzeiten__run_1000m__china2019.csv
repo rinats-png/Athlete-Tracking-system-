@@ -1,0 +1,5 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+run_1000m,m,13-15,"Schüler, ländliches China, nationale Erhebung 2019",12962,mittel,277.26,s,10.1038/s41598-023-31190-x,"Table 1, 1000-m run (s), Spalten 2019"
+run_1000m,m,13-15,"Schüler, ländliches China, nationale Erhebung 2019",12962,sd,47.47,s,10.1038/s41598-023-31190-x,"Table 1, 1000-m run (s), Spalten 2019"
+run_1000m,m,16-18,"Schüler, ländliches China, nationale Erhebung 2019",12720,mittel,262.83,s,10.1038/s41598-023-31190-x,"Table 1, 1000-m run (s), Spalten 2019"
+run_1000m,m,16-18,"Schüler, ländliches China, nationale Erhebung 2019",12720,sd,39.26,s,10.1038/s41598-023-31190-x,"Table 1, 1000-m run (s), Spalten 2019"

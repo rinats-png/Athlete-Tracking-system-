@@ -1,0 +1,9 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+fv_profile_ergometer,w,"40,0 ± 8,9","Freizeit-Marathonläuferinnen, Monark 874E",33,mittel_pmax,507,W,10.3389/fphys.2018.01563,Ergebnistext
+fv_profile_ergometer,w,"40,0 ± 8,9","Freizeit-Marathonläuferinnen, Monark 874E",33,sd_pmax,85,W,10.3389/fphys.2018.01563,Ergebnistext
+fv_profile_ergometer,w,"40,0 ± 8,9","Freizeit-Marathonläuferinnen, Monark 874E",33,mittel_rpmax,8.83,W/kg,10.3389/fphys.2018.01563,Ergebnistext
+fv_profile_ergometer,w,"40,0 ± 8,9","Freizeit-Marathonläuferinnen, Monark 874E",33,sd_rpmax,1.17,W/kg,10.3389/fphys.2018.01563,Ergebnistext
+fv_profile_ergometer,w,"40,0 ± 8,9","Freizeit-Marathonläuferinnen, Monark 874E",33,mittel_v0,167,U/min,10.3389/fphys.2018.01563,Ergebnistext
+fv_profile_ergometer,w,"40,0 ± 8,9","Freizeit-Marathonläuferinnen, Monark 874E",33,sd_v0,15,U/min,10.3389/fphys.2018.01563,Ergebnistext
+fv_profile_ergometer,w,"40,0 ± 8,9","Freizeit-Marathonläuferinnen, Monark 874E",33,mittel_f0,120,N,10.3389/fphys.2018.01563,Ergebnistext
+fv_profile_ergometer,w,"40,0 ± 8,9","Freizeit-Marathonläuferinnen, Monark 874E",33,sd_f0,20,N,10.3389/fphys.2018.01563,Ergebnistext

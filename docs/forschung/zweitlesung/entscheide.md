@@ -86,7 +86,7 @@ Der Entscheid gilt nur für die Lizenz, nicht für das Protokoll (z. B. Burpee m
 | Wingate 10 % (10.3390/sports6020031) | SRD (0,28 W) ist um den Faktor 100 zu klein; 2,77 × SEM = 27,6 W passt zu SRD% 2,69 | SRD absolut **gesperrt**; SEM, VK, SRD% mit Auflage (andere Last als App) |
 | Sprint 0–20 m (10.3390/s25072077) | TE und SEM sind verschieden gerechnet (Differenzen gegen SD und ICC), kein Lesefehler. «MDC95» ist 1,96 × SEM, der Faktor √2 fehlt. | MDC95 **gesperrt**; TE und VK mit Auflage (Startsensor am hinteren Bein) |
 | Kritische Geschwindigkeit Schwimmen (10.5114/jhk/170882) | Tab. 3: Prozente bei SDC und SWC sind Kopien der 200-m-Zeilen aus Tab. 2; 0,12 von 1,44 m/s wären rund 8 %, nicht 5,13 % | diese Prozentwerte **gesperrt**; TE in m/s mit Auflage (Tests an getrennten Tagen) |
-| SJFT Altersgrenze (10.3390/sports7080194) | Quelle: Senioren > 21, Junioren ≤ 21. App: Junioren 18–20, Senioren ab 21. Einundzwanzigjährige stehen damit gegen den Wortlaut bei den Senioren. | **mit Auflage**: 21-Jährige bis zum Entscheid nicht einstufen |
+| SJFT Altersgrenze (10.3390/sports7080194) | Quelle: Senioren > 21, Junioren ≤ 21. App: Junioren 18–20, Senioren ab 21. Einundzwanzigjährige stehen damit gegen den Wortlaut bei den Senioren. | **entschieden** (Betreiber, 22.12.2026): genau nach der Quelle, Junioren bis einschliesslich 21, Senioren darüber; Wettkampfklassen getrennt. Umsetzung: [EINBAU.md](../EINBAU.md) |
 | Fran, Frauen (10.1186/s40798-018-0156-x) | Quelle nennt 24,5 kg, App 30 kg; ob Druckfehler oder andere Last, nicht klärbar | Frauen **gesperrt**; Männer (43,1 kg) mit Auflage: selbst gemeldet |
 | HYROX Stationszeiten (10.3389/fphys.2025.1519240) | Die Einleitung nennt 202/152 kg, der eigene Versuch lief mit 152 kg (m) und 102 kg (w) samt Schlitten, also den Open-Lasten. Die Dossieraussage «höhere Lasten» gilt nur für die Einleitung. | **gesperrt** als Vergleich: n = 11, Laufband |
 | Plank USA (10.2478/hukin-2014-0011) | n im Kopf von Tab. 2 vertauscht (Kader 109, Nicht-Kader 361) | **gesperrt** schon wegen der Lizenz |
@@ -103,7 +103,7 @@ Der Entscheid gilt nur für die Lizenz, nicht für das Protokoll (z. B. Burpee m
 4. **C02:** SEM aus 10.1371/journal.pone.0114444 streichen. **C12:** zwei Zellen ausschließen.
    **C19:** 1,95 → 1,96; HYROX-Aussage berichtigen.
 5. **App:** Geprüft wurde nur, ob die DOI in `src/data` vorkommen. HUNT3, AMCOHF, LowLands, Zagreb und die
-   Frauenfußball-Arbeit kommen nicht vor. Offen für den Nutzer ist die SJFT-Altersgrenze.
+   Frauenfußball-Arbeit kommen nicht vor. Die SJFT-Altersgrenze ist entschieden (Tabelle oben).
 
 ## 5. Grenzen
 

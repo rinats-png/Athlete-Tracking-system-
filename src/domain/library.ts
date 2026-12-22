@@ -296,6 +296,15 @@ export function planReviewed(plan: PlanHead, rules: MethodRule[]): boolean {
 }
 
 /**
+ * Prüfstand eines übernommenen Blocks: Die Prüfung gilt für eine Fassung des
+ * Plans. Trägt der Block eine andere (ältere Fassung, oder beim Import
+ * abweichend: Kennzeichen «~», `domain/planFile.ts`), ist er ungeprüft.
+ */
+export function libraryBlockReviewed(plan: PlanHead, libraryVersion: string | null, rules: MethodRule[]): boolean {
+  return libraryVersion === plan.version && planReviewed(plan, rules)
+}
+
+/**
  * Darf ein Bibliotheksplan in diesem Bau gezeigt und übernommen werden?
  * Vorschau: jeder (als ungeprüft gekennzeichnet). Ohne Vorschauschalter
  * (`live`): nur geprüfte Pläne — dieselbe Regel wie `ruleUsable` für das
@@ -526,6 +535,18 @@ export function plannedDose(text: string | null | undefined): { reps: number | n
   if (/\d\s*(s|sek|sec)\b/i.test(text)) return { ...none, durationS: n }
   if (/\d\s*m\b/i.test(text)) return { ...none, distanceM: n }
   return { ...none, reps: n }
+}
+
+/**
+ * Gibt der Plan Zeit oder Strecke vor, braucht der Satz dieses Feld, auch wenn
+ * die Übung «Wiederholungen oder Zeit» zulässt – sonst ginge die Vorgabe
+ * verloren und ein abgehakter Satz bliebe leer.
+ */
+export function fieldsForDose(fields: SetField[], planned: string | null | undefined): SetField[] {
+  const dose = plannedDose(planned)
+  const need: SetField | null = dose.durationS != null ? 'durationS' : dose.distanceM != null ? 'distanceM' : null
+  if (!need || fields.includes(need)) return fields
+  return fields.includes('reps') ? fields.map((f) => (f === 'reps' ? need : f)) : [need, ...fields].slice(0, 3)
 }
 
 /** Varianten-Graph: Regression/Progression stehen als Namen; aufgelöst, wo der Name eindeutig zu einer Übung passt. */

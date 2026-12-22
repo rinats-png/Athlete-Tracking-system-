@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 
-from . import bericht, bestand, fassung, konfig, melden, pruefung, quellen
+from . import archive, bericht, bestand, fassung, konfig, melden, pruefung, quellen
 from .db import DB, jetzt
 from .netz import AnfrageFehler, KontingentFehler, Netz, NetzFehler
 
@@ -25,7 +25,8 @@ OHNE_NORMZWANG = {"training", "neue_tests"}
 
 
 def quelle_der_aufgabe(schluessel: str) -> str:
-    """suche|bereich|quelle, pruefen|quelle|paket, zitationen|doi, literaturliste|doi, werkzeuge|pypi."""
+    """suche|bereich|quelle, pruefen|quelle|paket, zitationen|doi, literaturliste|doi, werkzeuge|pypi,
+    daten|archiv:kennung|archiv, datensuche|bereich|datacite."""
     teile = schluessel.split("|")
     fest = {"zitationen": "openalex", "literaturliste": "crossref"}
     return fest.get(teile[0]) or (teile[1] if teile[0] == "pruefen" else teile[-1])
@@ -216,6 +217,13 @@ class Lauf:
     def _kategorie_c(self):
         kritisch = {}
         for k, v in self.ueberwacht.items():
+            if bestand.nur_beobachtet(v):
+                # Nicht geprüft und in keiner Referenz verwendet: Hinweis, weder kritisch noch Sperre.
+                f = self.db.flags(v["doi"] or k)
+                if f:
+                    self.db.einreihen("beobachtet_hinweis", k if k.startswith("pmid:") else "doi:" + k,
+                                      bestand.BEOBACHTET, 1 if f & {quellen.RETRAKTION, quellen.BEDENKEN} else 2, self.nr)
+                continue
             doi = v["doi"]
             if not doi:
                 continue
@@ -285,6 +293,64 @@ class Lauf:
                     r = self.db.q("SELECT status,fehler FROM aufgabe WHERE lauf=? AND schluessel=?", self.nr, schluessel)[0]
                     protokolliere(b["id"], name, anfrage, "", f"{r['status']}: {r['fehler']}")
 
+    # ------------------------------------------------------------ 2b. Datenarchive
+    def _gesperrt_merken(self, quelle: str, tun):
+        """403/429 eines Archivs: nicht weiter anklopfen; der Rest dieses Archivs wird zurückgestellt."""
+        try:
+            return tun()
+        except AnfrageFehler as e:
+            if e.code in archive.GESPERRT:
+                self.netzfehler[quelle] = 10**6
+            raise
+
+    def daten_beobachten(self):
+        liste, probleme = archive.beobachtete()
+        self.datenprobleme = probleme
+        for key, e in sorted(liste.items()):
+            art = e["art"]
+            if not self.k["quelle"].get(art, {}).get("aktiv"):
+                continue
+
+            def tun(key=key, e=e, art=art):
+                stand = archive.abfragen(self.netz, art, e["id"])
+                for aenderung in self.db.datenstand(self.nr, key, e["id"], stand):
+                    if aenderung != "datum_geaendert":
+                        self.db.einreihen("datensatz_pruefen", key, "datenarchive",
+                                          1 if aenderung in ("entfernt", "lizenz_geaendert") else 2, self.nr)
+                return 1, 1, 0
+
+            self.aufgabe(f"daten|{key}|{art}", art, lambda t=tun, a=art: self._gesperrt_merken(a, t))
+
+    def daten_suchen(self):
+        k = self.k["quelle"].get("datacite", {})
+        if not k.get("aktiv"):
+            return
+        bekannt = set(archive.beobachtete()[0])
+        for b in self.bereiche:
+            schluessel = f"datensuche|{b['id']}|datacite"
+            von = self._von(schluessel)
+            grenze = k["treffer_voll" if self.modus == "vollstaendig" else "treffer"]
+            if self.treffer_max:
+                grenze = min(grenze, self.treffer_max)
+
+            def tun(b=b, schluessel=schluessel, von=von, grenze=grenze):
+                funde, gesamt = archive.suche(self.netz, k, b, von, self.bis, grenze)
+                neu = 0
+                for f in funde:
+                    if any(archive.schluessel(*x) in bekannt for x in archive.kennungen(f["doi"])):
+                        continue
+                    klasse = archive.lizenz_klasse(f["lizenz"])
+                    # Titel nur von freien Kandidaten ablegen; alle anderen werden nur gezählt.
+                    neu += self.db.c.execute("INSERT OR IGNORE INTO datenfund VALUES(?,?,?,?,?,?)",
+                                             (f["doi"], f["titel"] if klasse == "frei" else None, f["lizenz"],
+                                              klasse, b["id"], self.nr)).rowcount
+                if not self.treffer_max:
+                    self.db.c.execute("INSERT OR REPLACE INTO erfolg VALUES(?,?)", (schluessel, self.bis))
+                protokolliere(b["id"], "datacite", f"Datensätze [{von or 'alle'}..{self.bis}]", gesamt)
+                return gesamt, len(funde), neu
+
+            self.aufgabe(schluessel, "datacite", lambda t=tun: self._gesperrt_merken("datacite", t))
+
     # ------------------------------------------------------------ 3. Vierteljährliche Zusätze
     def vollpruefung(self):
         basis_dois = sorted({quellen.doi_norm(e["quelle"].get("doi")) for e in bestand.basis()} - {None})
@@ -304,6 +370,20 @@ class Lauf:
                     return gesamt, len(saetze), neu
 
                 self.aufgabe(f"{art}|{doi}", q, tun)
+        # Folgearbeiten auch zu beobachteten Quellen der Zweitrecherche, sofern ein Test zugeordnet ist.
+        for e in konfig.beobachtet()["publikationen"]:
+            doi = e.get("doi")
+            b = next((je_test[t] for t in e.get("tests", []) if t in je_test), None)
+            if not doi or not b or b["id"] not in ids:
+                continue
+
+            def tun(doi=doi, b=b):
+                saetze, gesamt = quellen.zitationen_openalex(self.netz, self.k["quelle"]["openalex"], doi, None)
+                neu = self._aufnehmen(saetze, b)
+                protokolliere(b["id"], "openalex", f"zitationen {doi}", gesamt)
+                return gesamt, len(saetze), neu
+
+            self.aufgabe(f"zitationen|{doi}", "openalex", tun)
         self.aufgabe("werkzeuge|pypi", "pypi", self._werkzeuge)
         for art in ("suchstrategien_pruefen", "forschungsluecken_bewerten", "bewertungsmethoden_pruefen"):
             self.db.einreihen(art, f"quartal:{self.bis[:7]}", "alle", 2, self.nr)
@@ -385,6 +465,8 @@ class Lauf:
             fassung.sicherstellen()
             self.quellen_pruefen()
             self.suchen()
+            self.daten_beobachten()
+            self.daten_suchen()
             if self.modus == "vollstaendig":
                 self.vollpruefung()
             self.bibliografie_ergaenzen()
@@ -393,7 +475,7 @@ class Lauf:
             (konfig.daten() / "validierung.json").write_text(json.dumps(befunde, ensure_ascii=False, indent=1), encoding="utf-8")
             offen, status = self._abschluss()
             self.db.x("UPDATE lauf SET status=?, ende=? WHERE id=?", status, jetzt(), self.nr)
-            pfad = bericht.erzeugen(self.db, self.nr, befunde)
+            pfad = bericht.erzeugen(self.db, self.nr, befunde, self.datenprobleme)
             self.db.x("UPDATE lauf SET bericht=? WHERE id=?", str(pfad), self.nr)
             text = f"KYDON Wissenschaftsupdate: Lauf {self.nr} {status}, Bericht {pfad.name}."
             if offen:

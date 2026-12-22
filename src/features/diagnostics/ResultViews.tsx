@@ -7,7 +7,7 @@ import { Disclosure } from '@/components/ui/Row'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepTrend } from '@/components/charts/DeepTrend'
 import { standingText } from '@/features/shared/BenchmarkRow'
-import { PersonalComparisonBlock } from '@/features/shared/PersonalComparison'
+import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { MeaningPanel } from './MeaningPanel'
@@ -36,7 +36,6 @@ export function ResultViews({
   change,
   disciplineIds,
   reclassified,
-  changeBlock,
   comparisonBlock,
 }: {
   result: StoredResult
@@ -45,7 +44,6 @@ export function ResultViews({
   change: ChangeReport
   disciplineIds: (string | null | undefined)[]
   reclassified: ReactNode
-  changeBlock: ReactNode
   /** «Quelle & Messverfahren» zu einer Gruppe. */
   comparisonBlock: (comparison: ReferenceComparison) => ReactNode
 }) {
@@ -109,16 +107,6 @@ export function ResultViews({
                 </p>
               )}
             </div>
-            <Panel className="p-[18px]">
-              {changeBlock}
-              <PersonalComparisonBlock results={results} result={result} noNorm={!primary} previousId={previous?.id} className="mt-3 border-t border-line pt-3" />
-              <div className="mt-3 -mb-3 border-t border-line">
-                <Disclosure title={t('result.howCompared')} value={<span className="font-semibold text-accent-text">{t('result.details')}</span>}>
-                  <p className="text-[13px] leading-relaxed text-ink-secondary">{t('protocol.methodHint')}</p>
-                  <ExcludedNote results={results} comparable={series} className="mt-2 text-[12px] text-ink-muted" />
-                </Disclosure>
-              </div>
-            </Panel>
             {primary && (
               <button
                 type="button"
@@ -186,6 +174,16 @@ export function ResultViews({
           </>
         )}
       </div>
+      {/* Der Vergleich mit sich selbst und der Umschalter «Vergleichen mit»: in jeder Ansicht da. */}
+      <Panel className="p-[18px]">
+        <DevelopmentBlock results={results} result={result} />
+        <div className="mt-3 -mb-3 border-t border-line">
+          <Disclosure title={t('result.howCompared')} value={<span className="font-semibold text-accent-text">{t('result.details')}</span>}>
+            <p className="text-[13px] leading-relaxed text-ink-secondary">{t('protocol.methodHint')}</p>
+            <ExcludedNote results={results} comparable={series} className="mt-2 text-[12px] text-ink-muted" />
+          </Disclosure>
+        </div>
+      </Panel>
       <MeaningPanel result={result} rating={rating} />
     </div>
   )

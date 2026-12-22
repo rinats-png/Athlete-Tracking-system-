@@ -116,6 +116,7 @@ test.describe('Fachlogik', () => {
     // Gleichstand: das angegebene Verfahren zählt, nicht das unbekannte.
     expect(groupStats([mixed[3], mixed[0]], 'sprint_30m', '2026-03-01')).toMatchObject({ measured: 1, otherMethod: 1, median: 4.5 })
     expect(compareOnTest('sprint_30m', mixed)!.gaps).toContain('method')
+    expect(compareOnTest('sprint_30m', mixed)).toMatchObject({ covered: 2, otherMethod: 2 })
     expect(compareOnTest('sprint_30m', [mixed[0], mixed[3]])!.gaps).toContain('method')
     expect(compareOnTest('sprint_30m', mixed.slice(0, 2))!.gaps).not.toContain('method')
   })
@@ -146,7 +147,8 @@ test.describe('Oberfläche', () => {
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await page.waitForURL('**/ergebnis/**')
     await expect(page.getByTestId('result-method')).toHaveText('Messmethode: Handstoppung')
-    await expect(page.getByText('Das ist deine erste Messung unter diesen Bedingungen.', { exact: false }).first()).toBeVisible()
+    await expect(page.getByTestId('development')).toHaveAttribute('data-stage', 'first')
+    await expect(page.getByTestId('development-count')).toContainText('Nicht mitgezählt, weil anders gemessen: 1.')
     const saved = (await stored(page))[0].results.find((r: StoredResult) => r.id !== 'alt')
     expect(saved.protocol).toMatchObject({ version: null, method: 'hand_stopwatch' })
   })

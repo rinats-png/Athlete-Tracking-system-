@@ -1,13 +1,13 @@
 import { expect, test, type Page } from '@playwright/test'
 import { compareAssessments, performanceBalance, testTrend } from '../src/domain/analytics'
 import { answer } from '../src/domain/askKydon'
-import { changeReport, comparableResults, MIN_POINTS_FOR_ERROR, missingForError, typicalErrorPercent } from '../src/domain/change'
+import { changeReport, comparableResults, MIN_POINTS_FOR_VERDICT, missingForError, typicalErrorPercent } from '../src/domain/change'
 import { flagsFor } from '../src/domain/flags'
 import { personalBests } from '../src/domain/historyQuery'
 import { performanceScore } from '../src/domain/performanceScore'
 import { CONDITION_FIELDS, sameProtocol } from '../src/domain/protocolMatch'
 import { athleteToday } from '../src/domain/performanceView'
-import { personalComparison } from '../src/domain/personalComparison'
+import { assessPerformance } from '../src/domain/performanceAssessment'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import { yearReview } from '../src/domain/yearReview'
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
@@ -16,7 +16,7 @@ import { lookupCandidate } from '../src/domain/benchmark'
 import { rateResult } from '../src/domain/rating'
 import { metricKeysFor, ruleIdOf, selectForResult } from '../src/domain/referenceSelection'
 import { resultsToCsv } from '../src/lib/export/csv'
-import { deltaPercent, isPersonalBest, radarProfile } from '../src/lib/scoring'
+import { isPersonalBest, radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
 import type { AxisBasis, RadarAxis } from '../src/types/domain'
@@ -95,10 +95,10 @@ test.describe('Verlauf nur bei gleichem Protokoll', () => {
   test('andere Methode: erste Messung unter diesen Bedingungen, kein Urteil, kein Rekord', () => {
     const last = series[5]
     expect(changeReport(series, last)).toMatchObject({ verdict: 'first', otherProtocol: 5, points: 1, typicalErrorPercent: null, previous: null })
-    expect(deltaPercent(series, last)).toBeNull()
+    expect(changeReport(series, last).sincePrevious).toBeNull()
     expect(comparableResults(series, 'sprint_10m').map((r) => r.id)).toEqual(['g1'])
     expect(typicalErrorPercent(series, 'sprint_10m')).toBeNull()
-    expect(missingForError(series, 'sprint_10m')).toBe(MIN_POINTS_FOR_ERROR - 1)
+    expect(missingForError(series, 'sprint_10m')).toBe(MIN_POINTS_FOR_VERDICT - 1)
     expect(testTrend(series, 'sprint_10m').points).toBe(1)
     const better = { ...last, score: 1.5 }
     expect(isPersonalBest([...series.slice(0, 5), better], better)).toBe(false)
@@ -133,7 +133,7 @@ test.describe('Verlauf nur bei gleichem Protokoll', () => {
   test('Terminvergleich, Jahresrückblick und Fragen nennen die andere Messung, statt sie zu verrechnen', () => {
     const [a, b] = [{ ...series[4], assessmentId: 'x' }, { ...series[5], assessmentId: 'y' }]
     const data = { results: [...series.slice(0, 4), a, b] } as Parameters<typeof compareAssessments>[0]
-    expect(compareAssessments(data, 'x', 'y')[0]).toMatchObject({ otherProtocol: true, otherDevice: false, changePercent: null, verdict: null })
+    expect(compareAssessments(data, 'x', 'y')[0]).toMatchObject({ otherProtocol: true, otherDevice: false, judged: null })
     expect(yearReview(series, [], 2026).changes).toEqual([])
     const facts = answer('whyUnchanged', { athlete: { results: series }, testSlug: 'sprint_10m' } as unknown as Parameters<typeof answer>[1]).facts
     expect(facts).toEqual([{ key: 'otherProtocol', params: { n: 5 } }])
@@ -141,7 +141,7 @@ test.describe('Verlauf nur bei gleichem Protokoll', () => {
 
   test('von einer Vormessung mit Wert 0 aus gibt es keine Prozentangabe, aber eine Vormessung', () => {
     const list = [result('n', 'pull_up_max_reps', '2026-01-01', 0), result('p', 'pull_up_max_reps', '2026-02-01', 3)]
-    expect(changeReport(list, list[1])).toMatchObject({ verdict: 'unknown_error', changePercent: null, previous: { id: 'n' } })
+    expect(changeReport(list, list[1])).toMatchObject({ verdict: 'unknown_error', changePercent: null, difference: 3, previous: { id: 'n' } })
   })
 })
 
@@ -152,21 +152,21 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     result(id, 'plank_hold', date, seconds, { values: { durationSeconds: seconds }, metrics: { durationSeconds: seconds }, protocol, context, photo: null, ...over } as Partial<StoredResult>)
   const list = [hold('p1', '2026-09-01', 100), hold('p2', '2026-10-01', 125), hold('p3', '2026-11-01', 110)]
 
-  test('erste Messung, Bestwert, Anteil und Urteil; andere Bedingungen bleiben draussen', () => {
-    expect(personalComparison(list, list[2])).toMatchObject({
-      count: 3, otherProtocol: 0, first: { id: 'p1' }, best: { id: 'p2' }, isBest: false, percentOfBest: 88,
-      sinceFirst: { difference: 10, changePercent: 10, verdict: 'unknown_error' },
-    })
-    expect(personalComparison(list, list[0])!.sinceFirst).toBeNull()
-    expect(personalComparison(list.slice(0, 1), list[0])).toBeNull()
+  test('Ausgangswert, Bestwert und Urteil; andere Bedingungen bleiben draussen', () => {
+    const compare = (rs: StoredResult[], r: StoredResult, key: string) => assessPerformance(rs, r).comparisons.find((c) => c.key === key)!
+    expect(assessPerformance(list, list[2])).toMatchObject({ count: 3, otherProtocol: 0, best: { isBest: false, value: 125 } })
+    expect(compare(list, list[2], 'baseline')).toMatchObject({ base: { value: 100, count: 1 }, difference: 10, changePercent: 10, verdict: 'unknown_error' })
+    expect(compare(list, list[2], 'best')).toMatchObject({ base: { value: 125 }, difference: -15, changePercent: -12, verdict: null })
+    expect(assessPerformance(list, list[0])).toMatchObject({ stage: 'first', observed: null, best: null })
     const other = hold('x', '2026-11-15', 300, { protocol: { ...protocol, deviation: 'mit Weste' } } as unknown as Partial<StoredResult>)
-    expect(personalComparison([...list, other], list[2])).toMatchObject({ count: 3, otherProtocol: 1, best: { id: 'p2' } })
-    // Kleiner ist besser: der Anteil dreht sich, das Vorzeichen auch.
+    expect(assessPerformance([hold('y', '2026-08-15', 300, { protocol: other.protocol }), ...list], list[2])).toMatchObject({ count: 3, otherProtocol: 1, best: { value: 125 } })
+    // Kleiner ist besser: das Vorzeichen dreht sich.
     const runs = [result('a', 'sprint_10m', '2026-01-01', 2), result('b', 'sprint_10m', '2026-02-01', 1.6), result('c', 'sprint_10m', '2026-03-01', 1.8)]
-    expect(personalComparison(runs, runs[2])).toMatchObject({ best: { id: 'b' }, percentOfBest: 88.9, sinceFirst: { changePercent: 10 } })
+    expect(compare(runs, runs[2], 'baseline').changePercent).toBe(10)
+    expect(compare(runs, runs[2], 'best')).toMatchObject({ base: { value: 1.6 }, changePercent: -12.5 })
     // Erste Messung null: kein erfundener Prozentwert.
     const zero = [result('n', 'pull_up_max_reps', '2026-01-01', 0), result('m', 'pull_up_max_reps', '2026-02-01', 3)]
-    expect(personalComparison(zero, zero[1])).toMatchObject({ isBest: true, percentOfBest: 100, sinceFirst: { changePercent: null, verdict: 'unknown_error' } })
+    expect(assessPerformance(zero, zero[1])).toMatchObject({ best: { isBest: true }, observed: { difference: 3, changePercent: null } })
   })
 
   test('Leistungsprofil: ohne Referenz steht die eigene Bestleistung an der Achse', () => {
@@ -184,18 +184,18 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
 
     await page.goto('/ergebnis/p3', { waitUntil: 'domcontentloaded' })
-    const own = page.getByTestId('own-comparison')
-    await expect(own).toContainText('braucht keine Norm')
-    await expect(page.getByTestId('own-percent')).toHaveText('88,0 %')
-    await expect(page.getByTestId('own-since')).toHaveAttribute('data-verdict', 'unknown_error')
-    expect(await own.innerText()).not.toMatch(/ownCompare\.|result\./)
+    const own = page.getByTestId('development')
+    await expect(own).toHaveAttribute('data-stage', 'early')
+    await expect(own.getByTestId('development-best')).toContainText('2:05')
+    await expect(own.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'unknown_error')
+    expect(await own.innerText()).not.toMatch(/development\.|result\./)
     await fits()
 
     await page.goto('/ergebnis/p1', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByText(/erste Messung unter diesen Bedingungen/)).toBeVisible()
+    await expect(page.getByTestId('development-baseline')).toBeVisible()
 
     await page.goto('/tests/plank_hold/details', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('own-comparison')).toBeVisible()
+    await expect(page.getByTestId('development')).toBeVisible()
     await expect(page.getByTestId('history-protocol')).toContainText('1')
     await fits()
 

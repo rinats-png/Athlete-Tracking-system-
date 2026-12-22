@@ -1,19 +1,16 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ReviewMark } from '@/features/plan/ReviewMark'
-import { blockReviewState, type ReviewState } from '@/domain/planReview'
-import { TRAINING_RULES } from '@/data/trainingRules'
+import { ReviewChip } from '@/features/plan/ReviewMark'
+import { usePlanReader } from '@/features/plan/usePlanReader'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { newId } from '@/lib/store/localStore'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { fetchMyAssignments, respondAssignment, setDetailsShare, type Assignment, type Shares } from '@/lib/supabase/planAssign'
-import { importPlan } from '@/domain/planFile'
-import { familyOfDiscipline } from '@/domain/trainingPlan'
-import { planMode } from '@/domain/planMode'
+import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { isMinor } from '@/domain/minor'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
+import { PlanSuspectNote } from '@/features/plan/PlanSuspectNote'
 
 /**
  * Angebote des Trainers (Trainingsbereich Etappe 10). Der Athlet entscheidet:
@@ -30,6 +27,9 @@ export function PlanOffersPanel() {
   const [message, setMessage] = useState<string | null>(null)
   /** «Verschiebungen und Sätze» — Vorgabe an (Entscheidung 27.10.2026), wirkt nur mit «erledigt». */
   const [details, setDetails] = useState(true)
+  /** Der geöffnete Plan, wie er ankäme — für den Prüfstand vor der Annahme (Regel 11). */
+  const [preview, setPreview] = useState<{ id: string; block: StoredTrainingBlock; emptyUnits: number } | null>(null)
+  const read = usePlanReader()
   const hasActive = trainingBlocks.some((b) => b.status === 'active')
   const minor = isMinor(data.profile.birthDate, localDay())
 
@@ -42,13 +42,18 @@ export function PlanOffersPanel() {
     }
   }, [])
 
-  if (!planAssignEnabled() || offers.length === 0) return null
+  useEffect(() => {
+    const a = offers.find((x) => x.id === openId)
+    if (!a) return
+    let alive = true
+    void read(JSON.stringify(a.payload ?? null), a.id).then((r) => alive && r.ok && setPreview({ id: a.id, block: r.block, emptyUnits: r.report.unknownRules }))
+    return () => {
+      alive = false
+    }
+    // `read` entsteht bei jedem Rendern neu; neu gelesen wird nur beim Öffnen eines anderen Angebots.
+  }, [openId, offers])
 
-  /** Prüfstand des angebotenen Plans — vor der Annahme sichtbar (Regel 11). */
-  const reviewOf = (a: Assignment): ReviewState | null => {
-    const r = importPlan(JSON.stringify(a.payload ?? null), { newId, now: new Date().toISOString(), startDay: localDay(), disciplineId: data.profile.disciplineId, family: familyOfDiscipline(data.profile.disciplineId), trainingAgeYears: data.profile.trainingAgeYears, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN), assignmentId: a.id })
-    return r.ok ? blockReviewState(r.block, TRAINING_RULES) : null
-  }
+  if (!planAssignEnabled() || offers.length === 0) return null
 
   const decide = async (a: Assignment, accept: boolean) => {
     setMessage(null)
@@ -59,11 +64,10 @@ export function PlanOffersPanel() {
       return
     }
     // Erst prüfen, ob der Plan lesbar ist: angenommen wird nichts, was die App nicht öffnen kann.
-    const now = new Date().toISOString()
-    const profile = data.profile
-    const imported = importPlan(JSON.stringify(a.payload ?? null), { newId, now, startDay: localDay()
-, disciplineId: profile.disciplineId, family: familyOfDiscipline(profile.disciplineId), trainingAgeYears: profile.trainingAgeYears, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN), assignmentId: a.id })
-    if (!imported.ok) return setMessage(t('offers.unreadable'))
+    const imported = await read(JSON.stringify(a.payload ?? null), a.id)
+    if (!imported.ok) return setMessage(['newer', 'library', 'unreviewed'].includes(imported.error) ? t(`file.err.${imported.error}`) : t('offers.unreadable'))
+    // Regeln, die für diese Person nicht gelten, kämen als leere Einheiten an (Regel 11).
+    if (imported.report.unknownRules > 0) return setMessage(t('offers.emptyUnits', { count: imported.report.unknownRules }))
     const r = await respondAssignment(a.id, true, shares)
     if (!r.ok || !r.value) return setMessage(t('offers.failed'))
     saveTrainingBlock({ ...imported.block, name: a.name || imported.block.name })
@@ -109,10 +113,12 @@ export function PlanOffersPanel() {
                 <p className="text-[12px] text-ink-secondary" data-testid="offer-details-note">{t('offers.detailsNote')}</p>
                 {minor && <p className="text-[12px] text-accent-text" data-testid="offer-minor">{t('offers.minor')}</p>}
                 <p className="text-[12px] text-ink-muted">{t('offers.revocable')}</p>
-                <ReviewMark state={reviewOf(a)} testId="offer-unreviewed" />
+                <ReviewChip block={preview?.id === a.id ? preview.block : null} testId="offer-unreviewed" />
+                <PlanSuspectNote plan={a.payload} testId="offer-suspect" />
+                {preview?.id === a.id && preview.emptyUnits > 0 && <p role="note" className="text-[13px] text-accent-text" data-testid="offer-empty">{t('offers.emptyUnits', { count: preview.emptyUnits })}</p>}
                 {hasActive && <p className="text-[12px] text-accent-text" data-testid="offer-blocked">{t('offers.activeBlock')}</p>}
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" data-testid={`offer-accept-${a.id}`} disabled={hasActive} onClick={() => void decide(a, true)} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('offers.accept')}</button>
+                  <button type="button" data-testid={`offer-accept-${a.id}`} disabled={hasActive || (preview?.id === a.id && preview.emptyUnits > 0)} onClick={() => void decide(a, true)} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('offers.accept')}</button>
                   <button type="button" data-testid={`offer-decline-${a.id}`} onClick={() => void decide(a, false)} className="min-h-11 rounded-pill border border-line px-5 text-[13px]">{t('offers.decline')}</button>
                 </div>
               </div>

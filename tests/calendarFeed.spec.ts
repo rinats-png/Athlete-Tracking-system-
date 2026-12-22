@@ -240,7 +240,7 @@ test.describe('Kalender-Abo: Plankalender', () => {
 
     const url = await page.getByTestId('cal-feed-url').inputValue()
     const token = /[?&]t=([A-Za-z0-9_-]{43})$/.exec(url)?.[1] as string
-    expect(url).toMatch(/^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/calendar-feed\?t=/)
+    expect(url).toMatch(/^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\/calendar-feed\?t=/)
     expect(token).toHaveLength(43)
     await expect(page.getByTestId('cal-feed-open')).toHaveAttribute('href', url.replace('https://', 'webcal://'))
 
