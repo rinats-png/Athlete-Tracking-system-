@@ -7,6 +7,17 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Audit Training (Zweig `cloud/p1-training`)
+
+T1–T11 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `tests/trainingAudit.spec.ts`.
+
+| Was | Wartet auf |
+|---|---|
+| Bibliothekspläne lassen sich nicht exportieren, als Vorlage speichern oder zuweisen (abgelehnt mit Begründung): die Plandatei kennt weder Konditionsteile noch Zeit/Strecke, Pause und RPE. Dateiformat erweitern? | Betreiber |
+| Früher aus Bibliotheksplänen gespeicherte Vorlagen und offene Zuweisungen bleiben verfälscht (neu anlegen bzw. zurückziehen) | Betreiber |
+| Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
+| T12 (zweites «Rückgängig»), T13 (freie Ausdauer als «Kraft») und die Lücken F1–F5 aus dem Audit | Entwicklung |
+
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 
 | Was | Wartet auf |

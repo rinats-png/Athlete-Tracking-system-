@@ -3560,7 +3560,8 @@
     "fromWorkoutDist": "Taken over: {{min}} min, {{km}} km and your effort. Check and log below.",
     "startNote": "You come back here afterwards; the session is logged here, once.",
     "goNext": "Next: following block",
-    "goOn": "Continue full screen"
+    "goOn": "Continue full screen",
+    "switchLocked": "Sets ticked or duration measured: to switch, finish this session first or untick the sets."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4005,6 +4006,14 @@
       "too_big": "The file is too large.",
       "not_json": "The file is not valid JSON.",
       "not_a_plan": "The file is not a KYDON plan."
+    },
+    "loss": {
+      "intro": "This cannot be done without loss, so nothing is exported, saved or assigned. The plan contains:",
+      "conditioning": "endurance and conditioning parts",
+      "dose": "time, distance or text targets instead of reps",
+      "restRpe": "rest times, RPE targets or exercise notes",
+      "parts": "blocks the file cannot carry",
+      "limits": "too many exercises, names that are too long or open set counts"
     }
   },
   "hr": {

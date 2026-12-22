@@ -3560,7 +3560,8 @@
     "fromWorkoutDist": "Repris : {{min}} min, {{km}} km et ton effort. Vérifie et enregistre ci-dessous.",
     "startNote": "Ensuite tu reviens ici ; la séance est enregistrée ici, une seule fois.",
     "goNext": "Suite : bloc suivant",
-    "goOn": "Continuer en plein écran"
+    "goOn": "Continuer en plein écran",
+    "switchLocked": "Des séries sont cochées ou la durée est mesurée : pour changer, terminez d’abord cette séance ou décochez les séries."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4005,6 +4006,14 @@
       "too_big": "Le fichier est trop volumineux.",
       "not_json": "Le fichier n’est pas un JSON valide.",
       "not_a_plan": "Le fichier n’est pas un plan KYDON."
+    },
+    "loss": {
+      "intro": "Impossible sans perte : rien n'est exporté, enregistré ni attribué. Le plan contient :",
+      "conditioning": "des parties d’endurance et de conditionnement",
+      "dose": "des consignes de temps, de distance ou de texte au lieu de répétitions",
+      "restRpe": "des temps de repos, des consignes RPE ou des notes d’exercice",
+      "parts": "des blocs que le fichier ne peut pas contenir",
+      "limits": "trop d’exercices, des noms trop longs ou un nombre de séries ouvert"
     }
   },
   "hr": {

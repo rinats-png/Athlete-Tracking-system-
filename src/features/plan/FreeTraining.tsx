@@ -23,7 +23,7 @@ import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
 import { measuredMinutes, validMinutes } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
-import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
+import { catalogKeyOf } from '@/domain/catalogKey'
 import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
 import { CoverImage } from '@/components/ui/CoverImage'
@@ -238,7 +238,7 @@ export function FreePlayerScreen() {
   const save = () => {
     if (rpe == null || durationMin == null || minutesProblem) return
     const today = localDay()
-    const summary = summarizeSession(log.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
+    const summary = summarizeSession(log.sets, workouts, catalogKeyOf)
     logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOf(session.primaryIntent), sets: log.sets })
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }

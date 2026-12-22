@@ -130,13 +130,62 @@ export function lastSetsAnywhere(
 }
 
 /**
+ * Der Satz vom letzten Mal, der zum heutigen gehört: Aufwärmsätze zu
+ * Aufwärmsätzen, Arbeitssätze der Reihe nach (`ordinal` = wievielter seiner
+ * Art heute, ab 0). Ein Aufwärm- oder Drop-Gewicht wird so nicht zur
+ * Vorbelegung eines Arbeitssatzes, solange es Arbeitssätze gab.
+ */
+export function previousSet(last: SetLogEntry[] | undefined, ordinal: number, warmup = false): SetLogEntry | undefined {
+  if (!last) return undefined
+  const work = last.filter((s) => !s.kind)
+  const pool = warmup ? last.filter((s) => s.kind === 'warmup') : work.length > 0 ? work : last.filter((s) => s.kind !== 'warmup')
+  return pool[ordinal] ?? pool[pool.length - 1]
+}
+
+/** Übung, mit der ein Satz gemacht wurde. */
+export interface LoggedExercise {
+  id: string | null
+  name: string
+}
+
+/**
+ * Übung einer Position getauscht: Erledigte Sätze bleiben bei der Übung, mit
+ * der sie gemacht wurden (`was`); für die neue Übung kommen offene Sätze bis
+ * zur geplanten Zahl dazu, mindestens einer. Zurückgetauscht gehören die
+ * Sätze wieder zur gezeigten Übung.
+ */
+export function rowsAfterSwap<R extends { done: boolean; was?: LoggedExercise }>(old: R[], before: LoggedExercise, after: LoggedExercise, fresh: R[]): R[] {
+  const kept = old.filter((r) => r.done).map((r): R => {
+    const was = r.was ?? before
+    return { ...r, was: was.id === after.id ? undefined : was }
+  })
+  if (kept.length === 0) return fresh
+  return [...kept, ...fresh.slice(0, Math.max(1, fresh.length - kept.length))].slice(0, 20)
+}
+
+/**
+ * Die Übungsdatenbank ist nachgeladen und die Felder haben gewechselt: offene
+ * Sätze bekommen die Felder der Übung samt Planvorgabe. Erledigtes und
+ * Eingetragenes bleibt.
+ */
+export function rowsWithFields<R extends { done: boolean; edited?: boolean; values: Partial<Record<SetField, number | null>> }>(old: R[], fresh: R[]): R[] {
+  return old.map((r, i) => {
+    if (r.done) return r
+    const planned: R['values'] = (fresh[i] ?? fresh[fresh.length - 1])?.values ?? {}
+    const kept = r.edited ? r.values : (Object.fromEntries(Object.entries(r.values).filter(([k, v]) => k in planned && v != null)) as R['values'])
+    return { ...r, values: { ...planned, ...kept } }
+  })
+}
+
+/**
  * Nach einem erledigten Satz übernehmen die offenen Folgesätze derselben
  * Übung Gewicht und Wiederholungen dieses Satzes (A7: «vom letzten Satz
- * dieser Übung, sonst Plan») — außer, sie wurden von Hand geändert.
+ * dieser Übung, sonst Plan») — außer, sie wurden von Hand geändert. Ein
+ * Aufwärmsatz gibt nichts weiter.
  */
-export function carryForward<R extends { done: boolean; edited?: boolean; values: Partial<Record<'weightKg' | 'reps', number | null>> }>(rows: R[], doneIndex: number): R[] {
+export function carryForward<R extends { done: boolean; edited?: boolean; kind?: string; values: Partial<Record<'weightKg' | 'reps', number | null>> }>(rows: R[], doneIndex: number): R[] {
   const from = rows[doneIndex]
-  if (!from || !from.done) return rows
+  if (!from || !from.done || from.kind === 'warmup') return rows
   return rows.map((r, k) => {
     if (k <= doneIndex || r.done || r.edited) return r
     const values = { ...r.values }

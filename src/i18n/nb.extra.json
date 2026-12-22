@@ -3560,7 +3560,8 @@
     "fromWorkoutDist": "Overført: {{min}} min, {{km}} km og anstrengelsen din. Sjekk og registrer nedenfor.",
     "startNote": "Etterpå kommer du tilbake hit; økten registreres her, én gang.",
     "goNext": "Videre: neste blokk",
-    "goOn": "Fortsett i fullskjerm"
+    "goOn": "Fortsett i fullskjerm",
+    "switchLocked": "Sett er krysset av eller varigheten målt: avslutt økten først, eller fjern avkryssingene, for å bytte."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4005,6 +4006,14 @@
       "too_big": "Filen er for stor.",
       "not_json": "Filen er ikke gyldig JSON.",
       "not_a_plan": "Filen er ikke en KYDON-plan."
+    },
+    "loss": {
+      "intro": "Dette kan ikke gjøres uten tap, så ingenting eksporteres, lagres eller tildeles. Planen inneholder:",
+      "conditioning": "utholdenhets- og kondisjonsdeler",
+      "dose": "tids-, distanse- eller tekstmål i stedet for repetisjoner",
+      "restRpe": "pauser, RPE-mål eller øvelsesnotater",
+      "parts": "blokker som filen ikke kan inneholde",
+      "limits": "for mange øvelser, for lange navn eller åpne antall sett"
     }
   },
   "hr": {
