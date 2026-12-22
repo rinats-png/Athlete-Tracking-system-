@@ -4404,7 +4404,7 @@
       "with": "Tid med",
       "result": "Du er {{percent}} % langsommere med sleden.",
       "faster": "Raskere med sleden enn uten: Sjekk om tidene er byttet om, eller om distansen var den samme.",
-      "note": "Vi sammenligner gjennomsnittsfarten over distansen, ikke toppfarten. Vi anbefaler ingen belastning. Tidene lagres ikke."
+      "note": "Vi sammenligner gjennomsnittsfarten over distansen, ikke toppfarten. Vi anbefaler ingen belastning. Tidene lagres ikke. Tider tatt for hånd er upresise, så små forskjeller sier lite."
     }
   },
   "fuelPlan": {

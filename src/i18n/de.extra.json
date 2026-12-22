@@ -4404,7 +4404,7 @@
       "with": "Zeit mit",
       "result": "Du bist mit Schlitten {{percent}} % langsamer.",
       "faster": "Mit Schlitten schneller als ohne: Prüf, ob die Zeiten vertauscht sind oder die Strecke gleich war.",
-      "note": "Verglichen wird das mittlere Tempo über die Strecke, nicht das Höchsttempo. Eine empfohlene Last geben wir nicht an. Die Zeiten werden nicht gespeichert."
+      "note": "Verglichen wird das mittlere Tempo über die Strecke, nicht das Höchsttempo. Eine empfohlene Last geben wir nicht an. Die Zeiten werden nicht gespeichert. Von Hand gestoppte Zeiten sind ungenau, kleine Unterschiede sagen dann wenig."
     }
   },
   "fuelPlan": {

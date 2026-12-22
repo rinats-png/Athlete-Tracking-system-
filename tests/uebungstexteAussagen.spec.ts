@@ -62,8 +62,20 @@ test('Übungstexte: keine unbelegten Superlative, jede Übersetzung vorhanden', 
       }
     }
   }
-  expect(exercises).toBe(128)
+  expect(exercises).toBe(132)
   expect(befunde).toEqual([])
+})
+
+test('Copenhagen-Adduktion: Hebelstufen in jeder Sprache vom kurzen zum langen Hebel', () => {
+  const german = json<Record<string, { steps: string[] }>>('exerciseTexts/CORE.json').EX_CORE_112_COPENHAGEN_ADDUKTION.steps[2]
+  const order: Record<string, RegExp> = {
+    de: /Knie .*→ Unterschenkel → Fuß/, en: /knee .*→ shin → foot/, fr: /genou .*→ tibia → pied/, es: /rodilla .*→ pantorrilla → pie/,
+    nl: /knie .*→ onderbeen → voet/, da: /knæ .*→ underben → fod/, sv: /knä .*→ underben → fot/, nb: /kne .*→ legg → fot/,
+  }
+  for (const lang of LANGS) {
+    const text = lang === 'de' ? german : json<Record<string, string>>(`i18n/${lang}/texts_CORE.json`)[textKey(german)]
+    expect(text, lang).toMatch(order[lang])
+  }
 })
 
 test('Übungsbild: Dosiszahlen in den häufigen Fehlern sind als eigene Vorgabe gekennzeichnet', async ({ page }) => {

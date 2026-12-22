@@ -4404,7 +4404,7 @@
       "with": "Tiempo con",
       "result": "Con el trineo tu velocidad baja un {{percent}} %.",
       "faster": "Más rápido con el trineo que sin él: comprueba si los tiempos están cambiados o si la distancia era la misma.",
-      "note": "Se compara la velocidad media en la distancia, no la máxima. No recomendamos ninguna carga. Los tiempos no se guardan."
+      "note": "Se compara la velocidad media en la distancia, no la máxima. No recomendamos ninguna carga. Los tiempos no se guardan. Los tiempos tomados a mano son imprecisos; las diferencias pequeñas dicen poco."
     }
   },
   "fuelPlan": {

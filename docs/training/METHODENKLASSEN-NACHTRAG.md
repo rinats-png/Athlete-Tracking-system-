@@ -5,14 +5,18 @@ Die Einordnung stammt von einer KI. **Eine fachliche Freigabe durch einen Mensch
 
 | Nr. | Klasse | Herkunft | Quelle | Gelesen | Was eingebaut ist |
 |---|---|---|---|---|---|
-| 12 · Tempoverlust mit Schlitten | configurable | keine | keine | — | Rechner bei der Übung Schlittensprint: zwei Zeiten über dieselbe Strecke, Verlust in Prozent. Keine Zielzone, kein Lastvorschlag, nichts gespeichert. |
+| 12 · Tempoverlust mit Schlitten | configurable | keine | keine | — | Rechner bei der Übung Schlittensprint: zwei Zeiten über dieselbe Strecke, Verlust in Prozent. Keine Zielzone, kein Lastvorschlag, nichts gespeichert. Die frühere Spanne «10–25 %» im Übungstext ist gestrichen. |
 | 13 · Richtungswechsel je Bein | studied | teils | [Bishop 2019](https://doi.org/10.3390/sports7010029), [Bishop 2022](https://doi.org/10.1519/JSC.0000000000003567) | V, A | Test `agility_505` ohne Norm. Messverfahren, keine Trainingsform. Seitenunterschied nur gegen die eigene Schwankung. |
-| 71 · Stütz an Ringen | practice | keine | keine belegt den Nutzen | — | Eine Übung ohne Dosis und ohne Wirkungsaussage. |
+| 71 · Stütz an Ringen | practice | keine | [Kozin 2021](https://pubmed.ncbi.nlm.nih.gov/34846050/) prüft nur ein Mischprogramm | A | Eine Übung ohne Dosis und ohne Wirkungsaussage. |
 | 80 · Adduktoren, Hebelstufen | studied | teils | [Harøy 2019](https://doi.org/10.1136/bjsports-2017-098937), [Polglass 2019](https://doi.org/10.1136/bmjsem-2019-000570) | A, V | Drei benannte Stufen vom kurzen zum langen Hebel, eigener Wortlaut. Die Stufen der Studien sind nicht übernommen. |
 | 82 · Schwungbein, Nachziehbein | practice | keine | keine | — | Zwei Übungen ohne Dosis; die gelesene Arbeit war eine Wettkampfanalyse. |
 | 83 · Aktive Arabesque | practice | keine | keine | — | Eine Übung ohne Dosis; als Training nicht untersucht. |
 
 **Berichtigt bei Nr. 80:** Die Stufen standen verkehrt herum («Unterschenkel → Knie → Oberschenkel» als schwerer werdend). Eine Auflage näher am Fuß verlängert den Hebel und macht die Übung schwerer.
+
+## Widerspruch, der entschieden werden muss (Nr. 12)
+
+[QUELLENPRUEFUNG-METHODEN-2.md](QUELLENPRUEFUNG-METHODEN-2.md) verlangt, beladene Zeiten nicht mit freien Sprintzeiten zu vergleichen. Der Rechner stellt genau zwei solche Zeiten nebeneinander, wie im Abgleich vorgesehen. Er beschreibt damit nur, wie stark die Last bremst: Die Zeiten gehen in keinen Verlauf, keine Bestzeit und keine Bewertung ein. Ob das reicht, entscheiden Fachperson und Betreiber; sonst entfällt der Rechner.
 
 ## Bewusst nicht gebaut
 

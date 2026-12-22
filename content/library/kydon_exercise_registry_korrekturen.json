@@ -2461,6 +2461,25 @@
       "replace": "Progression: Unterschenkel → Knie → Oberschenkel auf der Bank (längerer Hebel = schwerer), unteres Bein heben/senken.",
       "with": "Hebelstufen, von leicht zu schwer: Knie auf der Bank (kurzer Hebel) → Unterschenkel → Fuß (langer Hebel). Leichter wird es, wenn das untere Bein am Boden mitträgt, schwerer, wenn es frei ist.",
       "reason": "Methode 80, Hebelstufen: Die Reihenfolge stand verkehrt herum. Je näher am Fuß aufgelegt wird, desto länger der Hebel; Polglass u. a. 2019 (https://doi.org/10.1136/bmjsem-2019-000570) steigern ebenfalls vom kurzen zum langen Hebel. Eigener Wortlaut, keine Dosis übernommen."
+    },
+    {
+      "exercise_id": "EX_PLYO_066_SPRINT_START_BESCHLEUNIGUNG_",
+      "field": "execution",
+      "replace": "mit moderatem Zusatzgewicht (10–25 % Körpergewicht bzw. 10–25 % Geschwindigkeitsverlust).",
+      "with": "mit einer Last, bei der deine Sprinttechnik sauber bleibt.",
+      "reason": "Für die beste Last ist kein Prozentsatz gesichert (docs/training/QUELLENPRUEFUNG-METHODEN-2.md, Schlittensprints). Neben dem Rechner für den Tempoverlust läse sich die Spanne als Zielzone."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "caution_tags",
+      "from": [
+        "avoid_forced_rom"
+      ],
+      "to": [
+        "avoid_forced_rom",
+        "knee_load"
+      ],
+      "reason": "Mit Auflage am Fuß wirkt der lange Hebel auch auf die Knie-Innenseite; Polglass u. a. 2019 (https://doi.org/10.1136/bmjsem-2019-000570) nennen das als Bedenken. Vorsichtshinweis, fachlich ungeprüft."
     }
   ]
 }

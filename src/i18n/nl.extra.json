@@ -4404,7 +4404,7 @@
       "with": "Tijd met",
       "result": "Met de slee ben je {{percent}} % langzamer.",
       "faster": "Sneller met de slee dan zonder: controleer of de tijden zijn verwisseld of de afstand gelijk was.",
-      "note": "We vergelijken het gemiddelde tempo over de afstand, niet het hoogste tempo. We bevelen geen gewicht aan. De tijden worden niet opgeslagen."
+      "note": "We vergelijken het gemiddelde tempo over de afstand, niet het hoogste tempo. We bevelen geen gewicht aan. De tijden worden niet opgeslagen. Met de hand geklokte tijden zijn onnauwkeurig; kleine verschillen zeggen dan weinig."
     }
   },
   "fuelPlan": {

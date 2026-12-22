@@ -4404,7 +4404,7 @@
       "with": "Tid med",
       "result": "Du är {{percent}} % långsammare med släden.",
       "faster": "Snabbare med släden än utan: kontrollera om tiderna är omkastade eller om sträckan var densamma.",
-      "note": "Vi jämför medelfarten över sträckan, inte toppfarten. Vi rekommenderar ingen belastning. Tiderna sparas inte."
+      "note": "Vi jämför medelfarten över sträckan, inte toppfarten. Vi rekommenderar ingen belastning. Tiderna sparas inte. Handtagna tider är osäkra, så små skillnader säger lite."
     }
   },
   "fuelPlan": {

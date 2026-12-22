@@ -4404,7 +4404,7 @@
       "with": "Temps avec",
       "result": "Avec le traîneau, ta vitesse baisse de {{percent}} %.",
       "faster": "Plus rapide avec le traîneau que sans : vérifie si les temps sont inversés ou si la distance était la même.",
-      "note": "On compare la vitesse moyenne sur la distance, pas la vitesse maximale. Nous ne recommandons pas de charge. Les temps ne sont pas enregistrés."
+      "note": "On compare la vitesse moyenne sur la distance, pas la vitesse maximale. Nous ne recommandons pas de charge. Les temps ne sont pas enregistrés. Les temps pris à la main sont imprécis : de petits écarts veulent alors dire peu."
     }
   },
   "fuelPlan": {

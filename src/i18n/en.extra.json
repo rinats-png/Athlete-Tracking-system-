@@ -4404,7 +4404,7 @@
       "with": "Time with",
       "result": "You are {{percent}}% slower with the sled.",
       "faster": "Faster with the sled than without: check whether the times are swapped or the distance was the same.",
-      "note": "This compares average speed over the distance, not top speed. We do not recommend a load. The times are not saved."
+      "note": "This compares average speed over the distance, not top speed. We do not recommend a load. The times are not saved. Hand-timed results are imprecise, so small differences say little."
     }
   },
   "fuelPlan": {

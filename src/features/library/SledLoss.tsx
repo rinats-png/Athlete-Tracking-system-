@@ -22,7 +22,7 @@ export function SledLoss() {
           <NumberField label={t('lib.sled.with')} unit="s" value={sled} onChange={setSled} step={0.01} />
         </div>
         <p role="status" data-testid="sled-result" className="font-semibold">
-          {r.state === 'ok' ? t('lib.sled.result', { percent: formatNumber(r.percent, i18n.language as AppLocale, 1) }) : r.state === 'faster' ? t('lib.sled.faster') : ''}
+          {r.state === 'ok' ? t('lib.sled.result', { percent: formatNumber(r.percent, i18n.language as AppLocale, 0) }) : r.state === 'faster' ? t('lib.sled.faster') : ''}
         </p>
         <p className="text-[12px] text-ink-secondary">{t('lib.sled.note')}</p>
       </div>
