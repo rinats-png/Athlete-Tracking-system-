@@ -129,6 +129,22 @@ test.describe('Im freien Training', () => {
     await expect(page.getByTestId('setlog-total-0')).toHaveText('86 von 100 Wiederholungen')
   })
 
+  test('Eigene Übung: getipptes «8-10» wird 8, nicht 100', async ({ page }) => {
+    await openGuest(page)
+    await page.goto('/plan/frei/neu')
+    for (const [i, name] of ['Zugschlitten', 'Sandsack'].entries()) {
+      await page.getByTestId('free-search').fill(name)
+      await page.getByTestId('free-add-own').click()
+      await page.getByTestId(`free-reps-${i}`).pressSequentially('8-10')
+    }
+    // Verlassen wertet aus und zeigt, was gilt.
+    await expect(page.getByTestId('free-reps-0')).toHaveValue('8')
+    // Start, ohne dass das zweite Feld vorher verlassen wurde.
+    await page.getByTestId('free-build-start').dispatchEvent('click')
+    await page.getByTestId('setlog-stage-close').click()
+    for (const i of [0, 1]) await expect(page.getByTestId(`setlog-${i}-0-reps`)).toHaveValue('8')
+  })
+
   test('Cluster: im Block 20 s, nach dem Block die normale Pause', async ({ page }) => {
     await start(page, ['goblet|EX_KB_082_GOBLET_SQUAT'])
     await page.getByTestId('setfmt-open-0').click()
