@@ -604,6 +604,31 @@ test.describe('Der gemeinsame Stand ist verloren', () => {
   })
 })
 
+test('Beitritt mit «mitnehmen»: wird das Gerät geleert, während der eigene Bestand noch hochgeht, schreibt der Lauf nichts mehr', async () => {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { profile: { ...person('x', '').profile, restingHr: 51 }, workouts: [workout('w1', 'A')] })))
+  expect((await a.sync()).ok).toBe(true)
+  a.edit('athlete-1', () => ({ workouts: [workout('w1', 'A'), workout('w2', 'B')] }))
+  server.consentOf(USER, false)
+  server.pools[USER] = TRAINER
+  a.speicher.setItem('kydon.team.carry', 'carry')
+  const request = server.request.bind(server)
+  let wiped = false
+  server.request = async (user, input, init) => {
+    const answer = await request(user, input, init)
+    if (!wiped && String(init?.body ?? '').includes('cleared_withdrawal')) {
+      wiped = true
+      a.speicher.clear()
+      a.speicher.setItem('kydon.data.v1', JSON.stringify(a.k.emptyData()))
+    }
+    return answer
+  }
+  expect((await a.sync()).ok).toBe(false)
+  expect(wiped).toBe(true)
+  expect(Array.from({ length: a.speicher.length }, (_, i) => a.speicher.key(i)!).filter((k) => k.startsWith('kydon.sync'))).toEqual([])
+})
+
 test('Zwei Geräte löschen denselben Eintrag: auch in der App ist danach Ruhe', async ({ browser }) => {
   const server = new FakeServer()
   const a = await device(browser, server, filledStore())

@@ -302,6 +302,8 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
       if (last.reason === 'unknown' || last.reason === 'storage_full') return last
     }
     if (!carry && !(await leavePool(target, { me, uid: previous, epoch }, state.lastSyncedAt, strayed))) return fail('unknown')
+    // Mit «mitnehmen» räumt niemand, also prüft auch niemand: seit dem letzten Wartepunkt kann das Gerät geleert sein.
+    if (!holds({ me, uid: previous, epoch })) return fail('unknown')
     clearCarryChoice()
     poolSwitched = true
     // Gleich festhalten: nach einem Abbruch darf der Wechsel nicht ein zweites Mal räumen.
@@ -358,7 +360,8 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
     left = await removed(run, 'all')
     if (!holds(binding)) return { ...counts, ok: false, reason: 'unknown' }
     left ??= (await markCleared(supabase, binding.me, consent)) ? null : 'unknown'
-    if (!left && holds(binding)) writeSensitiveMode('without')
+    if (!holds(binding)) return { ...counts, ok: false, reason: 'unknown' }
+    if (!left) writeSensitiveMode('without')
   }
   if (left) return { ...counts, ok: false, reason: left }
   return { ...counts, ok: counts.conflicts.length === 0, reason: null }
