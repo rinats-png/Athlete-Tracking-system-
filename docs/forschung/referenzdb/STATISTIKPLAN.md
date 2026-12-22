@@ -115,3 +115,12 @@ Geburts- und Testdatum; die geladene Kopie wurde gelöscht.
 - CMJ: Beide Verfahren der Sprunghöhe (Flugzeit, Absprunggeschwindigkeit) bleiben getrennt. Die Werte stammen aus einem Querschnitt; «Eingangswerte» entfällt.
 - Abgleich: Alle Gruppengrössen und Perzentile stimmen überein. Beim Sprint lagen 2 von 120 Intervallen knapp ausserhalb der Toleranz aus §8. Eine Probe
   mit 200 000 Ziehungen zeigt reines Ziehungsrauschen bei 2000 Ziehungen. Die Toleranz bleibt unverändert.
+
+**3, 22.12.2026, nach beiden Rechnungen (Ergebnisse bekannt). Korrektur Sprint.** Grundlage: Methodenteil und Datenerklärung von
+[10.1371/journal.pone.0215551](https://doi.org/10.1371/journal.pone.0215551), selbst gelesen, siehe [PROTOKOLLE.md](PROTOKOLLE.md).
+- Die Autoren haben zu **jeder** Zeit 0,5 s addiert, um auf «erste Bewegung» umzurechnen. Wir ziehen genau diese 0,5 s wieder ab. Der Abschnitt 20–40 m
+  ändert sich nicht. Ohne Abzug sähe jede Schrankenzeit rund 0,5 s zu gut aus.
+- Laut Artikel ist jede Person mit ihrem besten Lauf enthalten. Die Zahl heisst deshalb «Personen»; das ersetzt den ersten Punkt aus Nachtrag 2.
+- **Rechte ungeklärt:** Die Ablage steht unter CC0. Der Artikel sagt dagegen, die Daten gehörten dem norwegischen Verband, einzelne Personen könnten erkennbar
+  sein und die Daten könnten nicht geteilt werden. Die Werte werden zurückgehalten und stehen nicht mehr im Repository, bis der Betreiber entscheidet.
+  Gruppen Sport × Geschlecht entfallen ganz.

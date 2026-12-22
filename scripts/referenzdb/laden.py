@@ -3,6 +3,7 @@
     python3 -I scripts/referenzdb/laden.py [--ordner PFAD] [--nur id,id] [--schreiben]
 
 Jedes Modul in diesem Ordner mit DATENSATZ und rechnen(ordner) zählt mit.
+Zurückgehaltene Datensätze (`zurueckgehalten` in DATENSATZ) schreibt es nur in den Rohdatenordner.
 Rückkehrcode 1 bei Unterschieden oder Fehlern. Schaltet nichts frei.
 """
 import argparse
@@ -92,7 +93,11 @@ def main():
             print(f'{kennung}: FEHLER {type(e).__name__}: {e}')
             fehler += 1
             continue
-        ziel = WERTE / f'{kennung}.json'
+        gesperrt = m.DATENSATZ.get('zurueckgehalten')
+        werte = ordner / 'zurueckgehalten' if gesperrt else WERTE
+        if gesperrt:
+            print(f'{kennung}: zurückgehalten, nicht im Repository: {gesperrt}')
+        ziel = werte / f'{kennung}.json'
         neu = json.loads(text)
         anders = (list(unterschiede(json.loads(ziel.read_text('utf-8')), neu))
                   if ziel.exists() else ['Wertedatei fehlt'])
@@ -104,7 +109,7 @@ def main():
         for zeile in anders[:10]:
             print('   ', zeile[:200])
         if a.schreiben:
-            WERTE.mkdir(parents=True, exist_ok=True)
+            werte.mkdir(parents=True, exist_ok=True)
             ziel.write_text(text, 'utf-8')
         else:
             fehler += 1

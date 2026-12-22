@@ -30,9 +30,15 @@ def modul(datensatz_id):
 def sprint(m, erste, zweite):
     kz = {'zeit_10m': 't10', 'zeit_20m': 't20', 'zeit_30m': 't30', 'zeit_40m': 't40', 'abschnitt_20_40m': 't20_40'}
     alter = {'unter20': (None, 19), '20-29': (20, 29), '30-39': (30, 39)}
+    for x in erste:  # Die zweite Rechnung enthält den Zuschlag der Autoren noch, der Abschnitt hebt ihn auf.
+        if x['kennzahl'] != 'abschnitt_20_40m':
+            for p in PROZENTE:
+                if x[p] is not None:
+                    x[p] += m.ZUSCHLAG
+                    x['ki95'][p] = [u + m.ZUSCHLAG for u in x['ki95'][p]]
     a = {(kz[x['kennzahl']], x['geschlecht'], x['alter_von'], x['alter_bis'], x['merkmale'].get('sport')): x for x in erste}
     b = {(x['kennzahl'], x['geschlecht'], *alter.get(x['merkmale'].get('alter'), (None, None)),
-          m.SPORT.get(x['merkmale'].get('sport'))): x for x in zweite['gruppen']}
+          None): x for x in zweite['gruppen'] if 'sport' not in x['merkmale']}
     return a, b
 
 

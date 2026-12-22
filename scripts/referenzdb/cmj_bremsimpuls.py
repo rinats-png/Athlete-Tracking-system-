@@ -44,7 +44,8 @@ def rechnen(ordner):
                     unmoeglich += len(roh) - len(werte)
                     test = 'countermovement_jump' if kennzahl == 'sprunghoehe' and prefix == 'BILATERAL' else None
                     bedingungen = (['Gleiches Berechnungsverfahren der Sprunghöhe.',
-                                    'Armhaltung und Messgerät der Quelle sind nicht in der Datei beschrieben.']
+                                    'Kraftmessplatte, Hände an der Hüfte.',
+                                    'Die Quelle nennt das Mittel aus drei Sprüngen, nicht den höchsten.']
                                    if kennzahl == 'sprunghoehe' else
                                    ['Kraftmessplatte mit gleicher Phasendefinition.'])
                     gruppen.append(g.gruppe(
@@ -63,6 +64,6 @@ def rechnen(ordner):
         zuschreibung='Kozinc, Ž., Šarabon, N. (2025): Dataset for study on braking RFD and braking '
                      'impulse in countermovement jumps. Zenodo, doi 10.5281/zenodo.15525532.',
         lizenz='CC-BY-4.0',
-        auswahl='Verglichen wird mit körperlich aktiven jungen Basketballern und Studierenden aus '
-                'einer einzigen Studie, nicht mit der allgemeinen Bevölkerung.',
+        auswahl='Verglichen wird mit jungen slowenischen Auswahl-Basketballern und Sportstudierenden, nicht mit '
+                'der Bevölkerung und nicht mit anderen Sportarten.',
         ausschluesse=ausschluesse, gruppen=gruppen)

@@ -3,13 +3,15 @@ from collections import Counter
 
 import gemeinsam as g
 
-DATENSATZ = {'id': 'sprint-pjonbm', 'dateien': [{
+DATENSATZ = {'id': 'sprint-pjonbm',
+    'zurueckgehalten': 'Rechte widersprüchlich (Ablage CC0, Artikel: Daten des Verbands, nicht teilbar)',
+    'dateien': [{
     'name': 'original.xlsx',
     'url': 'https://dataverse.no/api/access/datafile/7965?format=original',
     'sha256': '4fe2b7e2c677d4c610118dadc079fe0cae8bf1c25a7ca206670b1bf054b73373',
 }]}
 
-SPORT = {
+SPORT = {  # nur zur Prüfung des Pflichtmerkmals
     'Alpine skiing': 'ski_alpin', 'Athletics jumping': 'leichtathletik_sprung',
     'Athletics sprinting': 'leichtathletik_sprint', 'Athletics throwing': 'leichtathletik_wurf',
     'Bandy': 'bandy', 'Basket': 'basketball', 'Beach/volleyball': 'volleyball_beachvolleyball',
@@ -22,9 +24,12 @@ SPORT = {
     'Weight/powerlifting': 'gewichtheben_kraftdreikampf',
 }
 
-_LICHT = ['Zeit mit Lichtschranken oder gleichwertiger Messanlage, nicht von Hand gestoppt.',
-          'Startstellung und Auslösung der Uhr wie in der Quelle; bis zur Klärung des Protokolls '
-          'nur als eigene Messvariante lesen.']
+# Die Autoren haben zu jeder Zeit 0,5 s addiert (10.1371/journal.pone.0215551, Methods).
+ZUSCHLAG = 0.5
+
+_LICHT = ['Lichtschranken, erste Schranke 0,5 m vor der Startlinie, Start aus dem Stand ohne Anlauf.',
+          'Feste, ebene Hallenbahn; bester Versuch.',
+          'Von den Quellzeiten sind die 0,5 s abgezogen, die die Autoren addiert hatten.']
 # Kennzahl, Test-ID, Passung, Bedingungen
 GROESSEN = [
     ('zeit_10m', 'sprint_10m', 'variante', _LICHT),
@@ -32,8 +37,8 @@ GROESSEN = [
     ('zeit_30m', 'sprint_30m', 'variante', _LICHT),
     ('zeit_40m', None, 'nicht', _LICHT),
     ('abschnitt_20_40m', 'flying_sprint_20m', 'variante',
-     ['Abschnitt 20 bis 40 m aus einem 40-m-Lauf, nicht ein eigener fliegender Lauf.',
-      'Zeit mit Lichtschranken oder gleichwertiger Messanlage.']),
+     ['Genau 20 m Anlauf aus dem Stand, Lichtschranken an beiden Enden.',
+      'Abschnitt aus einem 40-m-Lauf; nicht als Höchstgeschwindigkeit bezeichnen.']),
 ]
 ALTER = [(None, 19), (20, 29), (30, 39)]
 
@@ -53,7 +58,7 @@ def _lesen(ordner):
         elif not 0 < zeiten[0] < zeiten[1] < zeiten[2] < zeiten[3]:
             gruende['Zwischenzeiten nicht streng steigend (10 < 20 < 30 < 40 m)'] += 1
         else:
-            t10, t20, t30, t40 = zeiten
+            t10, t20, t30, t40 = (t - ZUSCHLAG for t in zeiten)
             personen.append({
                 'geschlecht': 'm' if wert['Sex'] == 'M' else 'w',
                 'alter': int(alter), 'sport': SPORT[wert['Sport']],
@@ -74,21 +79,19 @@ def rechnen(ordner):
                 schluessel=f'sprint|{geschlecht}|{von}|{bis}|{merkmale}|{kennzahl}',
                 test=test, passung=passung, bedingungen=bedingungen, kennzahl=kennzahl,
                 einheit='s', besser='niedrig', geschlecht=geschlecht,
-                alter_von=von, alter_bis=bis, merkmale=merkmale, n_art='messungen'))
+                alter_von=von, alter_bis=bis, merkmale=merkmale))
 
     for geschlecht in ('m', 'w'):
         alle = [p for p in personen if p['geschlecht'] == geschlecht]
         dazu(alle, geschlecht)
         for von, bis in ALTER:
             dazu([p for p in alle if (von or 0) <= p['alter'] <= bis], geschlecht, von, bis)
-        for sport in sorted({p['sport'] for p in alle}):
-            dazu([p for p in alle if p['sport'] == sport], geschlecht, merkmale={'sport': sport})
 
     return g.ergebnis(
         DATENSATZ['id'], art='empirisch',
         zuschreibung='Haugen, T., Seiler, S., Breitschädel, F. (2019): 40m sprint mechanics dataset '
                      'male and female athletes UiA/Olympiatoppen. DataverseNO, doi 10.18710/PJONBM.',
         lizenz='CC0-1.0',
-        auswahl='Verglichen wird mit norwegischen Athletinnen und Athleten, die beim Verband oder an '
-                'der Universität getestet wurden, nicht mit der allgemeinen Bevölkerung.',
+        auswahl='Verglichen wird mit norwegischen Nationalmannschaftsathleten bei ihrem besten Lauf; ein Platz '
+                'im unteren Bereich heisst dort noch lange nicht langsam.',
         ausschluesse=ausschluesse, gruppen=gruppen)
