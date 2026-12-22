@@ -7,6 +7,23 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12., 18:00 — Zweitrecherche, Referenzdatenbank, weitere Funde
+
+Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
+
+| Was | Wartet auf |
+|---|---|
+| Abgleich mit der Zweitrecherche (123 Tests), Protokollkorrekturen (u. a. «doppelt so viele Wenden» beim 100-m-Schwimmen ist falsch: drei statt einer) | Sitzungen Wissenschaft 1 und 2, Einbau Referenzen |
+| Referenzdatenbank aus offenen Datensätzen; Rohdaten liegen nur in den flüchtigen Cloud-Containern und sind über Skript und Prüfsumme neu ladbar. Dauerhafter privater Ablageort? | Datensitzungen; Ablageort: Betreiber |
+| Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
+| Fremden Bestand nach einem Kontowechsel sperren oder sichtbar lassen? Geräte, die sich noch mit der alten Fassung abgemeldet haben: hinnehmen oder einmal nachfragen? Zweitschrift ohne bekannten Besitzer anzeigen? | Betreiber |
+| Nie abgeglichene Symptome oder Schlafwerte, wenn der Athlet auf einem anderen Gerät gelöscht wird: heute gesichert und angezeigt | Betreiber (Grundsatz) |
+| 137 Schwellen und 13 von 51 Formeln auf Quellen geprüft (`cloud/s-wissenschaft-b`), 12 dringlich; darunter 4 × 30 s, Kampfrunden 3 gegen 5, 1-%-Regel im Training | Sitzung Korrekturen |
+| Produktentscheide aus der Schwellenprüfung: Meldung «e1RM unverändert» (Plateau) abschalten? HYROX-Stationsbewertung nach der eigenen Streuung? | Betreiber |
+| Gruppe B: `run_2_mile` (Armee 1988) ohne ausdrücklichen Lizenzhinweis; Marathon-Finisher bleibt ausgeschlossen; Rechte an Judogi-Tabellen | Betreiber |
+| Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche | Betreiber (berührt Nutzerdaten und RLS) |
+| Firefox und WebKit für die Abnahme in die Cloud-Umgebung aufnehmen | Betreiber |
+
 ## Stand 22.12., 16:35 — Nachsteuerung und neue Fehler im Abgleich
 
 Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/sprint/SITZUNGEN.md`.
@@ -33,7 +50,6 @@ Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtest
 | Dossier C06, T-Test Jungen 13 J.: P20 ist in der Quelle falsch gedruckt (11,96 statt 11,69 s); Dossier und Zweitlesung nachtragen | Sitzung Wissenschaft |
 | Dossier C19: Reliabilität des Mid-Thigh Pull stammt aus dem Abstract, Table 2 ist ungünstiger | Sitzung Wissenschaft |
 
-## Stand 22.12. — Audit Training (Zweig `cloud/p1-training`)
 ## Stand 22.12. — Audit Training (Zweige `cloud/p1-training`, `cloud/p1-plandatei`)
 
 T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `tests/trainingAudit.spec.ts`. Die Plandatei hat eine zweite Fassung (`docs/training-engine.md`, «Plan als Datei»): Bibliothekspläne gehen wieder ohne Verlust in Datei, Vorlage und Zuweisung (`tests/planFileV2.spec.ts`), ohne Datenbankmigration.
