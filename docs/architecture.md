@@ -17,7 +17,7 @@ die Regeln. Wer eine davon brechen müsste, hält an und fragt (Abschnitt 21).
 │  features/*  ──►  domain/* (reine Logik)  ◄──  data/* (Kataloge)  │
 │       │                                                           │
 │       ▼                                                           │
-│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v48)     │
+│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v51)     │
 │       │                                                           │
 │  lib/supabase/sync ──────────────┐   Service Worker (Workbox)     │
 └──────────────────────────────────┼────────────────────────────────┘
@@ -117,7 +117,8 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   wird nicht angefasst, sondern gemeldet; Importe werden validiert und mit
   benanntem Fehler abgelehnt (`newer_version`, `unknown_format`,
   `storage_full`, `invalid_json`).
-- **Weitere Schlüssel:** `kydon.sync.v1` (Sync-Zustand), `kydon.theme`,
+- **Weitere Schlüssel:** `kydon.sync.v1` (Sync-Zustand), `kydon.sync.base.v1`
+  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.theme`,
   `kydon.locale`, `kydon.coachStatus.v1` (letzter Zählstand), `kydon.billing.mode`.
   Alte `baseline.*`-Schlüssel werden beim Start umbenannt (`migrateStorage.ts`).
 
@@ -125,11 +126,27 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
 
 Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
 
-| Ebene | Tabelle | Inhalt | Konfliktregel |
+| Ebene | Tabelle | Inhalt | Schreiben |
 |---|---|---|---|
-| Dokument | `athlete_documents` | ein JSON je Athlet: Profil, Ergebnisse, Notizen | Compare-and-set auf `updated_at`; hier unverändert → neuerer Stand wird übernommen; beide geändert → Konflikt, Nutzer wählt, wessen Angaben gelten, einseitige Einträge bleiben immer (`domain/documentMerge.ts`) |
-| Serie | `athlete_series` | eine Zeile je Eintrag (Tagebuch, Einheit, Entscheidung, Mahlzeit) | Upsert in 200er-Paketen, neueres `updatedAt` gewinnt, Löschen als Grabstein `deleted_at`, inkrementeller Abruf |
+| Dokument | `athlete_documents` | ein JSON je Athlet: Profil, Ergebnisse, Pläne, Notizen | Update nur mit `revision = erwartet` |
+| Serie | `athlete_series` | eine Zeile je Eintrag (Tagebuch, Einheit, Entscheidung, Mahlzeit) | `rpc('push_series')`: je Zeile Vergleich-und-Setze gegen die Revision, Löschen als Grabstein |
 
+- **Reihenfolge sagt der Server, nicht die Geräteuhr.** Jeder Schreibvorgang
+  bekommt im Trigger die nächste Revision des Bestands (`sync_revisions`,
+  Migration `20261222100000`). Geräte lesen «alles über Revision N».
+- **Drei Stände je Datensatz** (`domain/syncMerge.ts`, `domain/syncSeries.ts`):
+  letzter gemeinsamer (Fingerabdruck), hiesiger, fremder. Eine Seite geändert →
+  sie gilt. Beide verschieden, oder gelöscht gegen geändert → Konflikt: jede
+  Seite behält ihre Fassung, das Profil stellt sie gegenüber (meine / andere /
+  beide), alles Übrige gleicht weiter ab. Tagebuchtag, Körperwert, Profil und
+  Stammangaben werden Feld für Feld verglichen.
+- **Zwei laufende Pläne** bleiben beide; der Nutzer wählt, der andere pausiert.
+- **Löschungen** stehen als Marken im Bestand (`deletions`, zentral gesetzt von
+  `markDeletions`). Was ohne Marke fehlt, gilt nicht als gelöscht.
+- **Warteschlange** ist der Unterschied zum gemeinsamen Stand (`countPending`),
+  keine eigene Liste; sie übersteht jeden Abbruch.
+- **Wiederherstellen** (`domain/restore.ts`) ergänzt nach Vorschau und Auswahl,
+  sichert davor in IndexedDB (letzte drei) und lässt sich rückgängig machen.
 - **Pool:** Beide Tabellen sind nach `owner_id` geschlüsselt. Ein Trainer im
   Team arbeitet im Bestand des Inhabers; `rpc('my_pool_owner')` liefert,
   welcher Pool gilt. Beim Wechsel wird der lokale Bestand ersetzt; beim
@@ -291,7 +308,9 @@ ein zweiter gebaut.
 | Kontolöschung | Edge Function `delete-account` |
 | Lokaler Datenbestand, jede Schreiboperation | `src/lib/store/AppDataProvider.tsx` → `localStore.saveData()` |
 | Form und Version der gespeicherten Daten | `src/lib/store/schema.ts` (zod, `MIGRATIONS`) |
-| Abgleich mit dem Server | `src/lib/supabase/sync.ts` (`syncOnce`) |
+| Abgleich mit dem Server | `src/lib/supabase/sync.ts` (`syncOnce`, `resolveConflict`) |
+| Zwei Stände vergleichen und zusammenführen | `src/domain/syncMerge.ts` (Dokument), `src/domain/syncSeries.ts` (Einträge) |
+| Sicherung zurückspielen (Vorschau, Auswahl, rückgängig) | `src/domain/restore.ts` |
 | Welcher Pool (eigener Bestand oder Team) | SQL `my_pool_owner()` / `can_use_pool()` |
 | Zugriff auf Serverdaten | RLS-Richtlinien in `supabase/migrations` |
 | Freischaltungen schreiben | Edge Function `stripe-webhook` (Stufenwechsel zusätzlich `change-plan`) |
@@ -392,10 +411,11 @@ SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung, sonst
      athleteWithoutSensitive (docs/datenschutz-art9-abgleich.md)
   →  rpc('my_pool_owner')  (Pool wechseln? dann lokalen Bestand ersetzen)
-  →  Dokumente: lesen, vergleichen, schreiben mit .eq('updated_at', erwartet)
-       ↳ abgelehnt → hier unverändert: übernehmen; sonst Konflikt, nichts überschrieben
-  →  Serien: Upsert in 200er-Paketen, dann Abruf seit seriesSyncedAt
-  →  mergeAthletes() / mergeSeriesRows()  →  saveData()
+  →  sync_revisions, Köpfe, geänderte Dokumente, Zeilen über dem Lesestand holen
+  →  Drei-Wege-Vergleich und saveData() in einem Zug (SyncTarget.write)
+  →  gemeinsamen Stand speichern (kydon.sync.base.v1)
+  →  schreiben: Grabsteine, Dokumente (.eq('revision', erwartet)), push_series
+       ↳ jemand war schneller → von vorn, nichts überschrieben
   →  kydon.sync.v1 aktualisiert
 ```
 
@@ -423,7 +443,7 @@ CoachPlanPanel / PlanSwitchOffer (nach use_change_plan)
 ```
 Link /team/beitreten#token  →  accept_team_invite(token)  (SHA-256-Vergleich)
   →  Wahl: eigenen Bestand mitnehmen oder nicht
-  →  syncOnce(replacePool)  →  Gerät arbeitet im Pool des Inhabers
+  →  syncOnce(SyncTarget.switchPool)  →  Gerät arbeitet im Pool des Inhabers
 ```
 
 ## 19. Was nie brechen darf
@@ -466,7 +486,7 @@ Link /team/beitreten#token  →  accept_team_invite(token)  (SHA-256-Vergleich)
 | Neue Sportart / Disziplin | `src/data/sportProfiles*.ts` | Achsen (`profileAxes.ts`), Bild (`sportArt.ts`), ggf. Batterie |
 | Neue Rechenregel | `src/domain/<thema>.ts`, reine Funktion | Prüffall in `tests/`, ohne Browser |
 | Neues gespeichertes Feld | `src/lib/store/schema.ts` | Migration, Version +1, Store-Methode in `AppDataProvider`, Prüffall für die Migration |
-| Neue Serienart (wächst pro Eintrag) | `athlete_series` mit neuem `kind` | Merge in `mergeSeriesRows`, Upsert in `sync.ts` |
+| Neue Serienart (wächst pro Eintrag) | `athlete_series` mit neuem `kind` | Bereich in `SERIES_AREAS` (`domain/syncRecords.ts`), Art in `KIND_OF` (`domain/syncSeries.ts`) |
 | Neuer Bildschirm | `src/features/<bereich>/<Name>Screen.tsx` | Route lazy in `App.tsx`, ggf. `<Gate>`, Texte in 8 Sprachen |
 | Neue bezahlte Funktion | Feature-Name in `src/data/pricing.ts` | `<Gate feature>` an der Route, Hinweis in `PricingScreen`, Prüffall |
 | Neue Servertabelle | neue Migration `supabase/migrations/<datum>_<name>.sql` | RLS + Richtlinien, `npm run security`, Szenario in `supabase/scenarios` |
