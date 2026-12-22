@@ -136,64 +136,6 @@
     "percentile": "percentile",
     "percentOfBest": "% du record"
   },
-  "welcome": {
-    "eyebrow": "KYDON – Performance Diagnostics",
-    "headline": "Sache où tu en es vraiment.",
-    "body": "Des tests propres à ton sport, des valeurs de référence sourcées, un profil de performance et le prochain test utile. Un plan d’entraînement peut en découler — uniquement à partir de règles fondées.",
-    "continueEmail": "Continuer avec l'e-mail",
-    "haveAccount": "J'ai un compte",
-    "viewDemo": "Voir la démo",
-    "legal": "En continuant, tu acceptes les conditions d'utilisation et confirmes avoir lu la politique de confidentialité.",
-    "startOwn": "Créer tes propres données",
-    "privacy": "La mesure se fait d’abord sur ton appareil, même hors ligne. Avec ton compte, tes données sont sauvegardées automatiquement sur des serveurs dans l’UE ; un entraîneur ne voit que ce que tu partages. L’export est toujours complet et gratuit.",
-    "points": [
-      "Diagnostic spécifique au sport",
-      "Valeurs de référence sourcées",
-      "Comparaison de performance",
-      "Progression personnelle"
-    ],
-    "halo": {
-      "version": "Performance Diagnostics · v1",
-      "navLabel": "Navigation de la page",
-      "nav": {
-        "what": "Ce qui est mesuré",
-        "how": "Approche",
-        "privacy": "Confidentialité"
-      },
-      "lines": [
-        "Sache",
-        "où tu en es",
-        "vraiment."
-      ],
-      "since": "sauvegardé dans l’UE",
-      "aboutLabel": "à propos de kydon",
-      "aboutHeadline": "Kydon mesure, situe et montre ce qui a réellement changé — et ce qui n'était qu'un bon jour.",
-      "aboutBody": "Des protocoles de test propres à chaque sport, des valeurs de référence sourcées, un profil de performance sur six axes et le prochain test utile. Pas de normes inventées, pas d’affirmation médicale.",
-      "cards": {
-        "protocol": {
-          "title": "Protocoles de test",
-          "body": "Chaque test avec sa procédure, son unité et ses conditions — pour que la mesure suivante soit comparable à la précédente."
-        },
-        "dimensions": {
-          "title": "Six axes",
-          "body": "Force maximale, force relative, endurance de force, endurance, puissance, agilité — évalués séparément, lus ensemble."
-        },
-        "reference": {
-          "title": "Référence et variation",
-          "body": "Ton percentile là où une référence documentée existe — et un changement seulement lorsqu'il dépasse ta propre variation."
-        }
-      },
-      "claim": "Measure. Benchmark. Develop.",
-      "missionLabel": "approche :",
-      "missionA": "Un diagnostic pour chaque",
-      "missionB": "ambition",
-      "systemNote": "Des systèmes de mesure pour les athlètes d'aujourd'hui.",
-      "missionBody": "Nous transformons des mesures brutes en profils clairs — du protocole de test au profil de performance jusqu'à l'évolution à long terme. Nous n'affirmons pas ce qui ne peut être montré : sans référence documentée, pas de percentile, et en dessous de ta propre erreur typique, pas de changement."
-    },
-    "legalTerms": "Conditions d'utilisation",
-    "legalPrivacy": "Politique de confidentialité",
-    "legalImprint": "Éditeur"
-  },
   "storage": {
     "blocked": "Le stockage de l'appareil est plein ou indisponible (mode privé). Les nouvelles saisies ne sont pas enregistrées de façon sûre — exporte tes données maintenant.",
     "migrated": "Tes données proviennent d'une version antérieure (version {{from}}) et ont été reprises. Rien n'a été perdu.",
@@ -1059,22 +1001,6 @@
       "now": "Aujourd'hui"
     }
   },
-  "intro": {
-    "label": "Séquence d'introduction",
-    "tagline": "Mesurer · Situer · Comprendre · Progresser",
-    "skip": "Passer",
-    "notMeasured": "pas encore mesuré",
-    "setting": "Séquence à l'ouverture",
-    "settingHint": "La courte séquence d'introduction au démarrage de l'app. Elle se joue au plus une fois par session et peut toujours être passée.",
-    "system": "Système prêt",
-    "stages": [
-      "Diagnostic de performance",
-      "Protocoles de test",
-      "Six axes",
-      "Comparaison à la référence",
-      "Kydon"
-    ]
-  },
   "focus": {
     "title": "Priorités d'entraînement",
     "hint": "Un constat issu du diagnostic, une priorité et ta phrase à ce sujet. Pas un plan d'entraînement.",
@@ -1115,82 +1041,6 @@
     "reportIntro": "Fixées par l'entraîneur. L'évaluation à côté est mesurée, pas estimée."
   },
   "auth": {
-    "eyebrow": "Connexion",
-    "claim": "Measure. Benchmark. Develop.",
-    "noBackend": "Aucun service n’est configuré pour cette version. KYDON a besoin d’un compte : la connexion n’est donc pas possible ici.",
-    "signIn": "Se connecter",
-    "register": "Créer un compte",
-    "email": "E-mail",
-    "password": "Mot de passe",
-    "passwordNotStored": "Transmis chiffré au service de connexion et non stocké sur cet appareil.",
-    "name": "Nom",
-    "defaultName": "Athlète",
-    "createAccount": "Créer un compte",
-    "next": "Suivant",
-    "back": "Retour",
-    "roleQuestion": "À quoi utilises-tu KYDON ?",
-    "role": {
-      "athlete": "Je veux me tester",
-      "coach": "J’encadre une équipe",
-      "both": "Les deux"
-    },
-    "roleHint": {
-      "athlete": "Tes propres valeurs, ton historique, tes rapports.",
-      "coach": "Plusieurs athlètes, tests de groupe, priorités d'entraînement par personne.",
-      "both": "Je veux utiliser KYDON pour mes propres tests de performance et pour encadrer mes athlètes. Les deux espaces restent séparés. Je décide moi-même quelles données je partage."
-    },
-    "planQuestion": "Quelle offre convient ? Modifiable à tout moment.",
-    "planNotYet": "Rien ne peut encore être acheté : il n'y a pas de traitement des paiements. Le choix est mémorisé et oriente ce que l'app propose — ce n'est pas une commande.",
-    "planSkip": "Décider plus tard",
-    "signOut": "Se déconnecter",
-    "signOutAndWipe": "Se déconnecter et effacer l'appareil",
-    "wipeConfirmTitle": "Supprimer toutes les données de cet appareil ?",
-    "wipeConfirmBody": "Les mesures, profils et réglages de cette app sont supprimés de cet appareil — définitivement. Ce qui a été synchronisé avec ton compte reste sur le serveur et revient à ta prochaine connexion. Ce qui a été ajouté depuis la dernière synchronisation n’existe alors plus que dans l’export.",
-    "wipeConfirm": "Supprimer définitivement",
-    "wipeCancel": "Annuler",
-    "deleteAccount": "Supprimer définitivement le compte",
-    "deleteAccountHint": "Supprime le compte et toutes les données conservées avec lui sur le serveur. Exportez d'abord ce que vous voulez garder.",
-    "deleteConfirmTitle": "Supprimer le compte et toutes les données ?",
-    "deleteConfirmBody": "Le compte, la copie sur le serveur et toutes les mesures seront supprimés. Les clients que vous suivez sans compte propre sont supprimés également ; ceux qui ont leur propre compte conservent leurs données. Cette étape est irréversible.",
-    "deleteConfirm": "Supprimer définitivement",
-    "deleteFailed": {
-      "not_configured": "Aucun service n’est configuré pour cette version ; il n’y a rien à supprimer sur un serveur.",
-      "offline": "Pas de connexion. Veuillez réessayer plus tard.",
-      "unauthorized": "La session a expiré. Reconnectez-vous puis réessayez.",
-      "failed": "La suppression a échoué. Rien n'a été supprimé."
-    },
-    "signedInAs": "Connecté en tant que {{name}}",
-    "planChosen": "Offre choisie : {{plan}}",
-    "planNone": "Aucune offre choisie pour l'instant.",
-    "signOutKeepsData": "Te déconnecter met fin à la connexion sur cet appareil. Tes mesures restent ici et sauvegardées dans ton compte — à ta prochaine connexion, tu reprends là où tu en étais.",
-    "backendNote": "KYDON a besoin d’un compte. La mesure se fait d’abord sur ton appareil, même hors ligne ; une fois connecté, tes données sont sauvegardées automatiquement sur des serveurs dans l’UE. Ce qui est déjà sur cet appareil est conservé.",
-    "passwordRule": "Au moins {{count}} caractères.",
-    "confirmTitle": "Confirme ton e-mail",
-    "confirmBody": "Nous avons envoyé un message à {{email}}. Ouvre le lien qu'il contient, puis tu pourras te connecter.",
-    "backToSignIn": "Retour à la connexion",
-    "forgotPassword": "Mot de passe oublié ?",
-    "resetSent": "Si un compte existe pour cette adresse, un message est en route.",
-    "resetNeedsEmail": "Saisis d'abord ton adresse e-mail ci-dessus — c'est là que part le lien pour un nouveau mot de passe.",
-    "resetTooMany": "Trop de liens ont été demandés à l'instant. Patiente un moment, puis réessaie.",
-    "working": "Un instant …",
-    "error": {
-      "invalid_credentials": "E-mail ou mot de passe incorrect.",
-      "email_taken": "Un compte existe déjà pour cet e-mail. Connecte-toi ou réinitialise le mot de passe.",
-      "weak_password": "Le mot de passe est trop court.",
-      "needs_confirmation": "Cet e-mail n'est pas encore confirmé. Le lien est dans ta boîte de réception.",
-      "too_many_attempts": "Trop de tentatives échouées. Patientez un instant, puis réessayez.",
-      "offline": "Pas de connexion. KYDON a besoin du réseau une fois pour la connexion — ensuite tu mesures aussi hors ligne.",
-      "not_configured": "Aucun projet n'est configuré pour cet appareil.",
-      "unknown": "Cela n'a pas fonctionné. Réessaie plus tard."
-    },
-    "recovery": {
-      "title": "Nouveau mot de passe",
-      "intro": "Pour {{email}}. Tu seras ensuite connecté·e.",
-      "newPassword": "Nouveau mot de passe",
-      "save": "Enregistrer le mot de passe",
-      "expired": "Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau via « Mot de passe oublié ? » sur l’écran de connexion.",
-      "samePassword": "Le nouveau mot de passe doit être différent de l’ancien."
-    },
     "planPrice": {
       "free": "gratuit, durablement",
       "once": "{{amount}} € une fois · jusqu’à ta date",
