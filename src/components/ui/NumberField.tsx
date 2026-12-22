@@ -50,7 +50,7 @@ export function NumberField({
       <div
         className={cn(
           'mt-1.5 flex items-center overflow-hidden rounded-[14px] border bg-surface-raised focus-within:border-accent',
-          errors.length > 0 ? 'border-critical' : 'border-line-strong',
+          errors.length > 0 ? 'border-critical' : 'border-line-strong has-[[data-number-state=range]]:border-critical',
         )}
       >
         <DecimalInput
@@ -73,12 +73,12 @@ export function NumberField({
       {errors.length > 0 ? (
         // role="alert" statt stiller roter Rahmen: Farbe allein erreicht
         // niemanden, der die Seite vorgelesen bekommt.
-        <p id={errorId} role="alert" className="mt-1 text-[11px] text-critical">
+        <p id={errorId} role="alert" className="mt-1 text-[12px] text-critical">
           {errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
         </p>
       ) : (
         (min != null || max != null) && (
-          <p className="mt-1 text-[11px] text-ink-muted">
+          <p className="mt-1 text-[12px] text-ink-muted">
             {min ?? '—'} – {max ?? '—'} {unit}
           </p>
         )

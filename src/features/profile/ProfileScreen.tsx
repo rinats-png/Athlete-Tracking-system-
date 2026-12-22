@@ -65,6 +65,29 @@ function Section({ id, children }: { id: (typeof SECTIONS)[number]['id']; childr
   )
 }
 
+/**
+ * Zahl, die beim Tippen gespeichert wird, aber nur innerhalb der Grenzen des
+ * Bestands: sonst stünde «1» auf dem Weg zu «180» im Profil, und beim nächsten
+ * Start liesse sich der Datensatz nicht lesen.
+ */
+function SavedNumberField({ value, onSave, min, max, ...rest }: { label: string; unit?: string; value: number | null; onSave: (v: number | null) => void; min: number; max: number; step?: number }) {
+  const [state, setState] = useState({ seen: value, typed: value })
+  // Von aussen geändert (Abgleich, Gurt): das Feld folgt. Eigenes Tippen bleibt stehen.
+  if (state.seen !== value) setState({ seen: value, typed: value })
+  return (
+    <NumberField
+      {...rest}
+      min={min}
+      max={max}
+      value={state.typed}
+      onChange={(v) => {
+        setState((x) => ({ ...x, typed: v }))
+        if (v == null || (v >= min && v <= max)) onSave(v)
+      }}
+    />
+  )
+}
+
 export function ProfileScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -194,7 +217,8 @@ export function ProfileScreen() {
                 type="date"
                 value={data.profile.birthDate ?? ''}
                 max={localDay()}
-                onChange={(e) => saveProfile({ birthDate: e.target.value || null })}
+                // Ein Geburtstag in der Zukunft ist keiner; `max` hält nur die Auswahl davon ab.
+                onChange={(e) => e.target.value <= localDay() && saveProfile({ birthDate: e.target.value || null })}
                 className="mt-1.5 h-12 w-full min-w-0 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
               />
               {age != null && (
@@ -204,29 +228,32 @@ export function ProfileScreen() {
               )}
             </label>
 
-            <NumberField
+            <SavedNumberField
+              key={`height-${activeAthleteId}`}
               label={t('profile.height')}
               unit="cm"
               value={data.profile.heightCm}
-              onChange={(v) => saveProfile({ heightCm: v })}
+              onSave={(v) => saveProfile({ heightCm: v })}
               min={80}
               max={260}
               step={1}
             />
-            <NumberField
+            <SavedNumberField
+              key={`rest-${activeAthleteId}`}
               label={t('dashboard.restingHr')}
               unit="bpm"
               value={data.profile.restingHr}
-              onChange={(v) => saveProfile({ restingHr: v })}
+              onSave={(v) => saveProfile({ restingHr: v })}
               min={20}
               max={120}
               step={1}
             />
-            <NumberField
+            <SavedNumberField
+              key={`max-${activeAthleteId}`}
               label={t('dashboard.maxHr')}
               unit="bpm"
               value={data.profile.maxHr}
-              onChange={(v) => saveProfile({ maxHr: v })}
+              onSave={(v) => saveProfile({ maxHr: v })}
               min={100}
               max={240}
               step={1}
@@ -262,7 +289,7 @@ export function ProfileScreen() {
                 variant="primary"
                 size="md"
                 className="w-full"
-                disabled={weight == null || (bodyFat != null && (bodyFat < 0 || bodyFat > 70))}
+                disabled={weight == null || weight < 20 || weight > 400 || (bodyFat != null && (bodyFat < 0 || bodyFat > 70))}
                 onClick={() => {
                   if (weight == null) return
                   const day = localDay()

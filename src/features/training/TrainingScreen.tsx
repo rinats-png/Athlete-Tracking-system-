@@ -149,9 +149,9 @@ export function TrainingScreen() {
               <>
                 <ul className="divide-y divide-line" data-testid="training-list">
                   {sorted.slice(0, shown).map((w) => (
-                    <li key={w.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                    <li key={w.id} className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 px-4 py-3">
                       <Thumb src={workoutImage(w)} />
-                      <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setEditing(w)} aria-label={`${t('training.list.edit')}: ${nameOf(w)}`}>
+                      <button type="button" className="min-h-11 min-w-0 flex-[1_1_9rem] text-left" onClick={() => setEditing(w)} aria-label={`${t('training.list.edit')}: ${nameOf(w)}`}>
                         <p className="font-display text-[15px] leading-snug hyphens-auto [overflow-wrap:anywhere] font-semibold">{nameOf(w)}</p>
                         <p className="text-[12px] text-ink-muted">
                           {formatDate(`${w.day}T12:00:00Z`, locale)} · {t('training.list.sets', { count: workoutSetCount(w) })} ·{' '}

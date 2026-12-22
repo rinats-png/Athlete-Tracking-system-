@@ -103,8 +103,8 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
         fraction={fraction}
         className="my-auto shrink-0"
         controls={<>
-          <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${active.field}`) })} onClick={() => step1(-1)} data-testid={`setlog-stage-minus-${active.field}`} className={cn(STAGE_BTN, 'kt-at-start size-14', LAND_HIDE)}><Minus size={24} aria-hidden /></button>
-          <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${active.field}`) })} onClick={() => step1(1)} data-testid={`setlog-stage-plus-${active.field}`} className={cn(STAGE_BTN, 'kt-at-end size-14', LAND_HIDE)}><Plus size={24} aria-hidden /></button>
+          <button type="button" aria-label={t('workout.focus.less', { field: t(`setlog.f.${active.field}`) })} onClick={() => step1(-1)} data-testid={`setlog-stage-minus-${active.field}`} className={cn(STAGE_BTN, 'kt-at-start size-[56px]', LAND_HIDE)}><Minus size={24} aria-hidden /></button>
+          <button type="button" aria-label={t('workout.focus.more', { field: t(`setlog.f.${active.field}`) })} onClick={() => step1(1)} data-testid={`setlog-stage-plus-${active.field}`} className={cn(STAGE_BTN, 'kt-at-end size-[56px]', LAND_HIDE)}><Plus size={24} aria-hidden /></button>
         </>}
       >
         <p className="text-[15px] leading-snug text-ink-secondary" data-testid="setlog-stage-set">

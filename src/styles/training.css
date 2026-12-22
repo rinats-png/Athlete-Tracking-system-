@@ -121,6 +121,8 @@
 .kt-ring > .kt-at-start { position: absolute; left: -3%; bottom: -3%; }
 .kt-ring > .kt-at-end { position: absolute; right: -3%; bottom: -3%; }
 .kt-ring > .kt-at-bottom { position: absolute; left: 50%; top: 80%; translate: -50% -50%; }
+/* Kleinste Schirme: die Taste rückt vom Hinweis «danach …» ab. */
+@media (max-width: 340px) { .kt-ring > .kt-at-bottom { top: 84%; } }
 
 /* --- Tasten und kleine Glasflächen ---------------------------------------- */
 /* Druck: leicht kleiner und flacher — über `scale`, damit die Lage (translate) der Taste bleibt. */

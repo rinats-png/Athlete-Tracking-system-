@@ -81,6 +81,9 @@ interface Draft {
   athleteNames: string[]
 }
 
+/** Eingetragen, aber ausserhalb der Grenzen des Bestands (Schema): der Datensatz wäre danach nicht lesbar. */
+const outside = (v: number | null, min: number, max: number) => v != null && (v < min || v > max)
+
 export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
   const { t } = useTranslation()
   const lang = useLocale()
@@ -128,7 +131,11 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
 
   const missing = [
     draft.sex == null && t('profile.sex'),
-    !draft.birthDate && t('profile.birthDate'),
+    (!draft.birthDate || draft.birthDate > localDay() || draft.birthDate < '1900') && t('profile.birthDate'),
+    outside(draft.heightCm, 80, 260) && t('profile.height'),
+    outside(draft.weightKg, 20, 400) && t('onboarding.profile.weight'),
+    outside(draft.trainingAgeYears, 0, 70) && t('onboarding.profile.trainingYears'),
+    outside(draft.sessionsPerWeek, 0, 21) && t('onboarding.profile.sessionsPerWeek'),
   ].filter((x): x is string => typeof x === 'string')
 
   const canContinue =

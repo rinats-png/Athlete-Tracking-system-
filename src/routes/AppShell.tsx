@@ -135,7 +135,7 @@ export function AppShell() {
         }
       >
         {storageBlocked && (
-          <p role="alert" data-testid="storage-blocked" className="mb-4 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] text-ink-secondary">
+          <p role="alert" data-testid="storage-blocked" className="mb-4 rounded-[14px] bg-critical/10 px-3.5 py-3 text-[13px] text-ink-secondary">
             {t('storage.blocked')}
           </p>
         )}

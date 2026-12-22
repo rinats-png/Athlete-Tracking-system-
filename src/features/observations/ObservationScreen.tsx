@@ -202,7 +202,7 @@ export function ObservationScreen() {
 
         {procedure && (
           <details className="border-t border-line" data-testid="observation-procedure">
-            <summary className="cursor-pointer px-4 py-2.5 text-[13px] font-semibold">
+            <summary className="min-h-11 cursor-pointer px-4 py-3 text-[13px] font-semibold">
               {t('procedure.title')}
             </summary>
             <ProcedureContent

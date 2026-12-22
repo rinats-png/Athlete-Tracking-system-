@@ -153,7 +153,7 @@ export function WorkoutEditor({
                       onClick={() => patchSet(ex.id, set.id, { kind: set.kind == null ? 'warmup' : set.kind === 'warmup' ? 'drop' : undefined })}
                       aria-label={t('training.editor.kind', { n: i + 1, kind: t(`setlog.kind.${set.kind ?? 'work'}`) })}
                       data-testid={`workout-kind-${i}`}
-                      className="readout min-h-11 min-w-9 self-start rounded-md border border-line px-1 pt-1 text-[12px] text-ink-muted"
+                      className="readout min-h-11 min-w-11 self-start rounded-md border border-line px-1 pt-1 text-[12px] text-ink-muted"
                     >
                       {set.kind ? t(`setlog.kindShort.${set.kind}`) : i + 1}
                     </button>
@@ -167,20 +167,20 @@ export function WorkoutEditor({
                       />
                     </label>
                     <div className="text-[12px]">
-                      <div className="flex gap-1" role="radiogroup" aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.modeLabel')}`}>
+                      <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.modeLabel')}`}>
                         {(['reps', 'time', 'distance'] as const).map((m) => (
-                          <button key={m} type="button" role="radio" aria-checked={modeOf(set) === m} data-testid={`set-mode-${m}`} onClick={() => modeOf(set) !== m && switchMode(ex.id, set, m)} className={cn('rounded-pill border px-2 py-0.5 text-[12px]', modeOf(set) === m ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>
+                          <button key={m} type="button" role="radio" aria-checked={modeOf(set) === m} data-testid={`set-mode-${m}`} onClick={() => modeOf(set) !== m && switchMode(ex.id, set, m)} className={cn('min-h-11 min-w-0 rounded-pill border px-2.5 text-[12px]', modeOf(set) === m ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>
                             {t(`training.editor.mode.${m}`)}
                           </button>
                         ))}
                       </div>
                       {set.reps != null ? (
-                      <div className="mt-1 flex items-stretch border border-line bg-surface">
+                      <div className="mt-1 flex items-stretch overflow-hidden rounded-[12px] border border-line-strong bg-surface-raised">
                         <button
                           type="button"
                           aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.fewerReps')}`}
                           onClick={() => patchSet(ex.id, set.id, { reps: Math.max(1, (set.reps ?? 1) - 1) })}
-                          className="min-h-11 w-10 text-ink-secondary hover:bg-accent-quiet"
+                          className="min-h-11 w-11 shrink-0 text-ink-secondary hover:bg-accent-quiet"
                         >
                           <Minus size={14} aria-hidden className="mx-auto" />
                         </button>
@@ -191,7 +191,7 @@ export function WorkoutEditor({
                           type="button"
                           aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.moreReps')}`}
                           onClick={() => patchSet(ex.id, set.id, { reps: Math.min(MAX_SET_REPS, (set.reps ?? 0) + 1) })}
-                          className="min-h-11 w-10 text-ink-secondary hover:bg-accent-quiet"
+                          className="min-h-11 w-11 shrink-0 text-ink-secondary hover:bg-accent-quiet"
                         >
                           <Plus size={14} aria-hidden className="mx-auto" />
                         </button>
@@ -235,7 +235,7 @@ export function WorkoutEditor({
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-9 w-9"
+                        className="size-11"
                         aria-label={`${t('training.editor.removeSet')} ${i + 1}`}
                         onClick={() => removeSet(ex.id, set.id)}
                       >

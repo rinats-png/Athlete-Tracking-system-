@@ -42,7 +42,7 @@ export function InsightCard({
     values.reviewOn = formatDate(`${insight.values.reviewOn}T12:00:00Z`, locale)
   }
   const tone =
-    insight.severity === 'review' ? 'border-l-warning' : insight.severity === 'warning' ? 'border-l-critical' : insight.severity === 'notice' ? 'border-l-accent' : 'border-l-line-strong'
+    insight.severity === 'review' ? 'border-l-warning' : insight.severity === 'warning' ? 'border-l-critical' : 'border-l-transparent'
 
   return (
     <li className={cn('border-l-2 px-4 py-3', tone)} data-testid="insight" data-rule={insight.ruleId}>

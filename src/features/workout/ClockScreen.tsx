@@ -200,8 +200,11 @@ export function ClockScreen() {
       actions: (n, per) => `${t('workout.clock.fight.total', { n })}${per ? ` (${per})` : ''}`,
     }) || null,
   ].filter((x) => x != null).join(' · ')
+  // Ein zweiter Tipp im selben Moment bucht nicht doppelt.
+  const booked = useRef(false)
   const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
-    if (!run.workout || !active) return
+    if (booked.current || !run.workout || !active) return
+    booked.current = true
     const durationMin = Math.min(600, Math.max(1, Math.round(trainedS / 60)))
     const result = extra?.result ?? null
     const rounds = result?.rounds ?? clockRoundsDone(active, state, taps, log)
@@ -347,12 +350,12 @@ export function ClockScreen() {
         fraction={state?.phase && !state.done && state.phase.durationS > 0 ? Math.min(1, state.remainingS / state.phase.durationS) : null}
         className={cn('my-auto shrink-0', !state?.done && 'kt-ring-lift')}
         controls={state?.done ? null : <>
-          {!tapping && <button type="button" onClick={() => rewind(rewindMs)} disabled={rewindMs <= 0} aria-label={t('stage.plus10')} data-testid="clock-rewind" className={cn(STAGE_BTN, 'kt-at-start size-14 text-[13px] font-semibold', LAND_HIDE)}><span className="flex flex-col items-center leading-none"><RotateCcw size={15} aria-hidden /><span className="mt-1">+10 s</span></span></button>}
-          <button type="button" onClick={() => (paused ? run.resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="clock-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[4.5rem]', LAND_HIDE)}>
+          {!tapping && <button type="button" onClick={() => rewind(rewindMs)} disabled={rewindMs <= 0} aria-label={t('stage.plus10')} data-testid="clock-rewind" className={cn(STAGE_BTN, 'kt-at-start size-[56px] text-[13px] font-semibold', LAND_HIDE)}><span className="flex flex-col items-center leading-none"><RotateCcw size={15} aria-hidden /><span className="mt-1">+10 s</span></span></button>}
+          <button type="button" onClick={() => (paused ? run.resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="clock-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[72px]', LAND_HIDE)}>
             {paused ? <Play size={30} fill="currentColor" aria-hidden /> : <Pause size={30} fill="currentColor" aria-hidden />}
           </button>
           {/* Angetippte Formen haben eine Arbeitsphase — «Weiter» hiesse beenden; die Ecke bleibt frei (höchstens sechs Bedienelemente). */}
-          {!(tapped && working) && <button type="button" onClick={skip} aria-label={t('workout.clock.skip')} data-testid="clock-skip" className={cn(STAGE_BTN, 'kt-at-end size-14', LAND_HIDE)}><SkipForward size={22} aria-hidden /></button>}
+          {!(tapped && working) && <button type="button" onClick={skip} aria-label={t('workout.clock.skip')} data-testid="clock-skip" className={cn(STAGE_BTN, 'kt-at-end size-[56px]', LAND_HIDE)}><SkipForward size={22} aria-hidden /></button>}
         </>}
       >
         <p className={cn('text-[19px] leading-tight font-semibold', state?.warn ? 'text-[var(--warning)]' : 'text-accent-text')} data-testid="clock-phase">{phaseLabel}</p>

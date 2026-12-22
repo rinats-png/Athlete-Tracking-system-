@@ -42,3 +42,25 @@ test('Flächenkopf mit Knopf: bei 320 px und Französisch zerfällt der Titel ni
   const zeilen = await titel.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)))
   expect(zeilen).toBeLessThanOrEqual(2)
 })
+
+test('Profil: ein unmögliches Gewicht lässt sich nicht speichern, eine halb getippte Körpergrösse landet nicht im Bestand', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const speichern = page.getByRole('button', { name: 'Gewicht speichern' })
+  await page.getByLabel('Körpergewicht', { exact: true }).fill('9999')
+  await expect(speichern).toBeDisabled()
+  await page.getByLabel('Körpergewicht', { exact: true }).fill('80')
+  await expect(speichern).toBeEnabled()
+  const groesse = page.getByLabel('Körpergrösse', { exact: true })
+  await groesse.fill('1')
+  await expect(groesse).toHaveValue('1')
+  const profil = () => page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+    return (d.athletes.find((a: { id: string }) => a.id === d.activeAthleteId) ?? d.athletes[0]).profile.heightCm
+  })
+  await groesse.fill('181')
+  await expect.poll(profil).toBe(181)
+  await groesse.fill('9')
+  await page.waitForTimeout(1500)
+  expect(await profil()).toBe(181)
+})

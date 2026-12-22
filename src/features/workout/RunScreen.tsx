@@ -181,8 +181,11 @@ export function RunScreen() {
     if (data) run.setData({ ...data, run: { ...data.run, last: null } })
     run.resume()
   }
+  // Ein zweiter Tipp im selben Moment bucht nicht doppelt.
+  const booked = useRef(false)
   const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
-    if (!run.workout || !data) return
+    if (booked.current || !run.workout || !data) return
+    booked.current = true
     const now = Date.now()
     const durationMin = measuredMinutes(run.workout, now)
     const moving = Math.round(workoutElapsedS(run.workout, now))
@@ -304,16 +307,16 @@ export function RunScreen() {
             className={cn('mt-2', r.phase !== 'done' && 'kt-ring-lift')}
             controls={<>
               {byHand ? (
-                <button type="button" onClick={() => spec2 && run.setData({ ...data, run: finishSegmentByHand(r, elapsed, spec2) })} aria-label={t('workout.run.segDone')} data-testid="run-seg-done" className={cn(STAGE_BTN, 'kt-at-start size-14', LAND_HIDE)}><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={17} aria-hidden /><span className="mt-1">{t('workout.run.segDoneShort')}</span></span></button>
+                <button type="button" onClick={() => spec2 && run.setData({ ...data, run: finishSegmentByHand(r, elapsed, spec2) })} aria-label={t('workout.run.segDone')} data-testid="run-seg-done" className={cn(STAGE_BTN, 'kt-at-start size-[56px]', LAND_HIDE)}><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={17} aria-hidden /><span className="mt-1">{t('workout.run.segDoneShort')}</span></span></button>
               ) : r.phase === 'free' && !paused ? (
-                <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} aria-label={t('workout.run.lap')} data-testid="run-lap" className={cn(STAGE_BTN, 'kt-at-start size-14', LAND_HIDE)}><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={17} aria-hidden /><span className="mt-1">{t('workout.run.lap')}</span></span></button>
+                <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} aria-label={t('workout.run.lap')} data-testid="run-lap" className={cn(STAGE_BTN, 'kt-at-start size-[56px]', LAND_HIDE)}><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={17} aria-hidden /><span className="mt-1">{t('workout.run.lap')}</span></span></button>
               ) : null}
               {r.phase !== 'done' && (
-                <button type="button" onClick={() => (paused ? resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="run-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[4.5rem]', LAND_HIDE)}>
+                <button type="button" onClick={() => (paused ? resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="run-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[72px]', LAND_HIDE)}>
                   {paused ? <Play size={30} fill="currentColor" aria-hidden /> : <Pause size={30} fill="currentColor" aria-hidden />}
                 </button>
               )}
-              <span className={cn('kt-at-end kt-chip grid size-14 place-items-center rounded-full text-center text-[12px] leading-tight text-ink-secondary', LAND_HIDE)} data-testid="run-splits-n">{t('stage.splitsN', { n: r.splits.length })}</span>
+              <span className={cn('kt-at-end kt-chip grid size-[56px] place-items-center rounded-full text-center text-[12px] leading-tight text-ink-secondary', LAND_HIDE)} data-testid="run-splits-n">{t('stage.splitsN', { n: r.splits.length })}</span>
             </>}
           >
             <p className="text-[18px] leading-tight font-semibold text-accent-text" data-testid="run-phase">{label}{restWord ? ` · ${restWord}` : ''}</p>

@@ -90,7 +90,7 @@ function DpaNotice() {
   if (!account || account.role !== 'coach') return null
   if (account.dpaAcceptedAt && account.dpaVersion === DPA_VERSION) return null
   return (
-    <p role="status" data-testid="dpa-notice" className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-relaxed text-ink-secondary">
+    <p role="status" data-testid="dpa-notice" className="mb-4 rounded-[14px] bg-[var(--k-tone-note)] px-3.5 py-3 text-[13px] leading-snug text-[var(--k-tone-note-ink)]">
       {account.dpaAcceptedAt ? t('coachDash.dpa.outdated') : t('coachDash.dpa.missing')}{' '}
       <Link to="/auftragsverarbeitung" className="underline underline-offset-2">
         {t('coachDash.dpa.open')}

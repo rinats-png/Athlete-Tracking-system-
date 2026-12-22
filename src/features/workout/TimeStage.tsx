@@ -42,7 +42,7 @@ export function TimeStage({ title, image, elapsedS, paused, sub, onPause, onResu
         fraction={null}
         className="kt-ring-lg kt-ring-lift my-auto shrink-0"
         controls={
-          <button type="button" onClick={paused ? onResume : onPause} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="time-stage-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[4.5rem]', LAND_HIDE)}>
+          <button type="button" onClick={paused ? onResume : onPause} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="time-stage-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[72px]', LAND_HIDE)}>
             {paused ? <Play size={30} fill="currentColor" aria-hidden /> : <Pause size={30} fill="currentColor" aria-hidden />}
           </button>
         }
