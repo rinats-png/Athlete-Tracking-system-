@@ -1,6 +1,8 @@
-import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
+import { REFERENCES } from '../src/data/references'
+import { disciplineById } from '../src/data/sportProfiles'
+import { TEST_CLASSIFICATION } from '../src/data/testClassification'
 import { strikeTest } from '../src/data/testProtocols'
 
 /**
@@ -21,8 +23,10 @@ test('K-029: gerade Schläge 30 s sind ein eigener Test ohne Zwischensumme und o
   expect(t.derivedMetrics).toEqual([])
   expect(t.instructions.de).toContain('Schlagkraft misst dieser Test nicht')
   expect(t.summary.de).toContain('Vergleichswerte gibt es nicht')
-  // Keine Referenz im Bestand, weder Norm noch Gruppenmittel.
-  for (const f of readdirSync('src/data', { recursive: true }) as string[]) if (/reference/i.test(f) && f.endsWith('.ts')) expect(readFileSync(`src/data/${f}`, 'utf8'), f).not.toContain('straight_punches_30s')
+  // Keine Referenz im Bestand, weder Norm noch Gruppenmittel; Boxen bietet den Test an.
+  expect(REFERENCES.filter((r) => JSON.stringify(r).includes('straight_punches_30s'))).toEqual([])
+  expect(JSON.stringify(disciplineById('boxing'))).toContain('straight_punches_30s')
+  expect(TEST_CLASSIFICATION.straight_punches_30s.dimensionMetrics).toEqual({ strength_endurance: 'reps' })
 })
 
 test.describe('Parametrisierte Protokolle', () => {

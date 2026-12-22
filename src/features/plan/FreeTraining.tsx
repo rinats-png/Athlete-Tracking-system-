@@ -269,16 +269,18 @@ function FreePlayer() {
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
     const raw = readActiveWorkout()
-    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
+    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState; warmParts?: number[] } | null) : null
     return d?.session && Array.isArray(d.session.blocks) && (!fromNav || fromNav.id === d.session.id) ? d : null
   })
   const session = fromNav ?? resumed?.session ?? null
+  // Auch im Zwischenstand: die Leiste «Training läuft» führt ohne Navigationszustand zurück.
+  const warmParts = navState?.warmParts ?? resumed?.warmParts
   const { exercises } = useLibrary(session != null)
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
   const [minutes, setMinutes] = useState<number | null>(null)
   const [rpe, setRpe] = useState<number | null>(null)
   const [card] = useState(startWithCard)
-  const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session } : undefined })
+  const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session, warmParts } : undefined })
 
   if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="inline-flex min-h-11 items-center text-accent-text underline">{t('start.title')}</Link>} />
 
@@ -314,7 +316,7 @@ function FreePlayer() {
         <h1 className="mt-1 font-display text-[36px] leading-none font-semibold">{sessionName(session, t)}</h1>
         <p className="mt-2 text-[12px] text-ink-secondary">{t('free.noSlot')}</p>
       </header>
-      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session })} />}
+      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session, warmParts })} />}
       <Panel className="mb-4">
         <div className="px-4 py-4">
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
@@ -326,7 +328,7 @@ function FreePlayer() {
             minor={isMinor(data.profile.birthDate, localDay())}
             blocks={trainingBlocks}
             canKeep={false}
-            warmParts={navState?.warmParts}
+            warmParts={warmParts}
             workouts={workouts}
             initial={resumed?.logger ?? null}
             autoCamera={navState?.camera === true && !resumed}
@@ -335,7 +337,7 @@ function FreePlayer() {
             onChange={(next) => {
               setLog(next)
               // Sätze mit im Zwischenstand: gesichert, falls die Einheit vergessen wird (A8).
-              if (run.workout) run.setData({ session, logger: next.logger, sets: next.sets })
+              if (run.workout) run.setData({ session, warmParts, logger: next.logger, sets: next.sets })
             }}
           />
         </div>

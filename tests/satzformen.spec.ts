@@ -145,6 +145,12 @@ test.describe('Gegenprüfung', () => {
     expect(repTotal(all, 8)).toEqual({ done: 100, plan: 100, open: 0 })
   })
 
+  test('Gelöst, Rest ohne Form erledigt: die Form taucht nicht wieder auf', () => {
+    const off = clearFormat(doSet(applyFormat(open(3, 60), 'gvt_10x10', steps('gvt_10x10')), 0, { reps: 10 }))
+    expect(currentFormat(off)).toBeUndefined()
+    expect(currentFormat(off.map((r) => ({ ...r, done: true })))).toBeUndefined()
+  })
+
   test('Laufende Form noch einmal angetippt: Geändertes bleibt', () => {
     const rows = applyFormat(open(3, 100), 'gvt_10x10', steps('gvt_10x10'))
     rows[4] = { ...rows[4], edited: true, values: { weightKg: 110, reps: 8 } }

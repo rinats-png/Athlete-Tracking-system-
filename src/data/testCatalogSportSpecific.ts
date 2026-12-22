@@ -224,7 +224,7 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     sortOrder: 507,
     name: { de: "Gerade Schläge 30 s", en: "Straight punches 30 s" },
     shortName: { de: "Gerade Schläge 30 s", en: "Straight punches 30 s" },
-    summary: { de: "Maximale Zahl gerader Schläge in 30 Sekunden. Ein eigener Test, nicht die erste Hälfte des 60-Sekunden-Tests: Man teilt sich die Kraft anders ein. Vergleichswerte gibt es nicht, nur den eigenen Verlauf.", en: "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test: pacing is different. There are no comparison values, only your own trend." },
+    summary: { de: "Maximale Zahl gerader Schläge in 30 Sekunden. Ein eigener Test, nicht die erste Hälfte des 60-Sekunden-Tests. Vergleichswerte gibt es nicht, nur den eigenen Verlauf.", en: "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend." },
     instructions: { de: "30 Sekunden gerade Schläge am Sandsack, links und rechts im Wechsel, so viele wie möglich bei voller Ausführung. Haken, Aufwärtshaken und halbe Schläge zählen nicht. Sackgewicht und Handschuhe in der Notiz festhalten. Gezählt wird die Zahl, nicht die Härte: Schlagkraft misst dieser Test nicht.", en: "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power." },
     equipmentIds: [['heavy_bag'], ['counter']],
     equipment: { de: 'Sandsack, Handschuhe, Zähler', en: 'Heavy bag, gloves, counter' },
