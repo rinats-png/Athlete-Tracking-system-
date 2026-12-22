@@ -162,7 +162,8 @@ export const werte = async (g: Geraet) => (await aktiver(g)).results.map((r) => 
 export const konflikte = (g: Geraet): Promise<Conflict[]> => g.page.evaluate(() => JSON.parse(localStorage.getItem('kydon.sync.base.v1') ?? '{"conflicts":[]}').conflicts)
 
 export async function geraetKurz(g: Geraet) {
-  const b = await bestand(g)
+  // Nach einer Räumung kann der Bestand fehlen, bis der erste Eintrag entsteht.
+  const b = (await bestand(g)) ?? ({ athletes: [] } as unknown as StoredData)
   return {
     geraet: g.name,
     athleten: b.athletes.map((a) => ({

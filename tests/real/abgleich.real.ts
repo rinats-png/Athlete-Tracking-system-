@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { SENSITIVE_CONSENT_VERSION } from '../../src/lib/sensitiveConsent'
 import { abgleichen, abmelden, aktiver, anmelden, befinden, bestand, einwilligen, entscheiden, geraet, geraetKurz, gesundheitImSpeicher, koerper, konflikte, korrigieren, loeschen, messen, ruhe, syncStand, tagebuch, tagebuchKennung, uhrStellen, ungesendet, werte, widerrufen, type Geraet, type Wahl } from './geraet'
+import { nachgleichen } from './handgriffe'
 import { anfrage, ausfuehren, dbKurz, dokumente, festhalten, konto, reihen, rpc, sql, zaehler, type Konto } from './stack'
 
 /**
@@ -1050,8 +1051,9 @@ for (const entfernt of [false, true])
     if (entfernt) expect((await rpc(inhaber.token, 'remove_team_member', { p_user_id: trainer.id })).status).toBeLessThan(300)
     await anmelden(c, trainer)
     await ruhe(c)
-    await abgleichen(c)
-    await abgleichen(c)
+    // Wer entfernt wurde, hat danach ein leeres Gerät und sieht die Ersteinrichtung statt des Profils.
+    await nachgleichen(c)
+    await nachgleichen(c)
     await abgleichen(a)
     const eigen = { dokumente: dokumente(trainer.id).map((d) => (d.document.results ?? []).map((r) => r.score)), reihen: reihen(trainer.id).map((r) => `${r.day} ${r.payload.weightKg}kg`) }
     await stand(entfernt ? '21-entfernt' : '21-im-team', [inhaber, trainer], [a, c], { eigen, ungesendet: (await ungesendet(c)).map((u) => u.count) })
