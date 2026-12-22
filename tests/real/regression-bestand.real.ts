@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { markDeletions } from '../../src/domain/syncRecords'
 import type { StoredData } from '../../src/lib/store/localStore'
-import { abgleichen, aktiver, anmelden, bestand, geraet, geraetKurz, konflikte, loeschen, messen, ruhe, syncStand, tagebuch, uhrStellen, werte, type Bestand, type Geraet } from './geraet'
+import { abgleichen, aktiver, anmelden, bestand, geraet, geraetKurz, konflikte, loeschen, messen, ruhe, syncStand, tagebuch, uhrStellen, werte, type Geraet } from './geraet'
 import { ausfuehren, dbKurz, dokumente, festhalten, konto, reihen, rpc, sql, zaehler, type Konto } from './stack'
 
 /**
@@ -39,12 +39,12 @@ async function stand(nr: string, k: Konto | Konto[], geraete: Geraet[], dazu: ob
 }
 
 /** Den Gerätespeicher setzen, während die App nicht läuft (sonst überschriebe sie ihn). */
-async function speicher(g: Geraet, aendern: (b: Bestand) => Bestand): Promise<void> {
+async function speicher(g: Geraet, aendern: (b: StoredData) => StoredData): Promise<void> {
   await g.page.goto('/icon-192.png')
   const next = aendern(await bestand(g))
   await g.page.evaluate((d) => localStorage.setItem('kydon.data.v1', JSON.stringify(d)), next)
 }
-const athletAendern = (g: Geraet, aendern: (a: Bestand['athletes'][number]) => Bestand['athletes'][number]) =>
+const athletAendern = (g: Geraet, aendern: (a: StoredData['athletes'][number]) => StoredData['athletes'][number]) =>
   speicher(g, (b) => ({ ...b, athletes: b.athletes.map((a) => (a.id === b.activeAthleteId ? aendern(a) : a)) }))
 
 /** Zwei angemeldete, abgeglichene Geräte desselben Kontos mit den Messungen `start`. */
