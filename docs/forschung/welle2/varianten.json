@@ -16,23 +16,110 @@
   "keine": "keine verwertbaren Referenzwerte"
  },
  "zaehlung": {
-  "tests": 32,
+  "tests": 43,
   "status": {
+   "nutzungsstatus_ungeklaert": 2,
    "quelle_ungeprueft": 2,
-   "variante_moeglich": 21,
-   "protokoll_abweichend": 6,
-   "nutzungsstatus_ungeklaert": 1,
-   "keine_quelle": 2
+   "variante_moeglich": 26,
+   "protokoll_abweichend": 10,
+   "keine_quelle": 2,
+   "fremdvergleich_nutzbar": 1
   },
-  "varianten": 59,
+  "varianten": 86,
   "einbau": {
-   "keine": 19,
-   "orientierung": 20,
-   "referenz": 14,
-   "nur_verweis": 6
+   "nur_verweis": 9,
+   "keine": 30,
+   "orientierung": 29,
+   "referenz": 18
   }
  },
  "tests": [
+  {
+   "slug": "approach_vertical_jump",
+   "gruppe": "A",
+   "status": "nutzungsstatus_ungeklaert",
+   "kurzbefund": "Gefunden wurden Perzentile der Sprunghöhe mit Anlauf nach Position aus dem NBA Draft Combine (Elite, n = 1048). Der Artikel ist CC BY, die Ausgangsdaten stehen aber unter Bedingungen, die nur nicht kommerzielle Nutzung erlauben; deshalb nur Verweis. Zudem sind Anlauflänge, Versuchszahl und Absprungart nicht angegeben. Die früher vorgesehene Volleyballquelle nennt Höhen über Boden und passt weiterhin nicht.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "approach_vertical_jump__vertec_anlauf",
+     "name": "Max vertical leap mit Anlauf am Vertec (NBA Combine)",
+     "status": "nutzungsstatus_ungeklaert",
+     "protokoll": {
+      "geraet": "Vertec; Standreichhöhe per Massband",
+      "ausgangsstellung": "Anlauf, Schrittzahl und Länge nicht angegeben; Absprung ein- oder beidbeinig frei wählbar und nicht erfasst",
+      "ablauf": "mit Anlauf so hoch wie möglich, Vertec berühren",
+      "last_strecke_zeit": "Anlaufstrecke nicht angegeben",
+      "versuche_pause": "nicht angegeben",
+      "wertung": "nicht angegeben",
+      "abbruch": "nicht angegeben",
+      "einheit": "m"
+     },
+     "protokoll_fundstelle": "Table 1; Limitations",
+     "abweichung_app": [
+      "App: standardisierter 2–3-Schritt-Anlauf; Quelle: «with a running start».",
+      "Versuchszahl/Wertung unbekannt.",
+      "App lässt auch Matte/Platte/Video zu; Quelle Reichhöhenverfahren."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Verfahren «Reichhöhe/Vertec», Anlaufart, ein-/beidbeinig; Position; Hinweis Elite-Basketball.",
+     "quelle": {
+      "zitat": "Ogata H, Henderson FJ, Yamashita D. Position-specific benchmarks for jump and reach metrics in the NBA draft combine. Int J Strength Cond 2026",
+      "doi": "10.47206/ijsc.v6i1.496",
+      "pmid": "",
+      "lizenz": "Artikel CC BY 4.0; Rechte an den Ausgangsdaten ungeklärt",
+      "lizenz_beleg": "Seitenfuss des PDF und Crossref: CC BY 4.0. Gegenläufig: Nutzungsbedingungen der Datenquelle, https://www.nba.com/termsofuse, Abschnitt 9",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Teilnehmer NBA Draft Combine 2004/05 bis 2022/23; Daten laut Arbeit von der offiziellen NBA-Website; je Position PG 213, SG 260, SF 198, PF 264, C 113",
+      "n": 1048,
+      "alter": "mindestens 19 J. im Draft-Jahr; Altersverteilung nicht angegeben",
+      "geschlecht": "m",
+      "land": "USA (Liga; Herkunft gemischt, nicht angegeben)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Table 6 (P5–P95 in Fünferschritten)",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Perzentile sind Bootstrap-Schätzwerte; die Zeilen 0 und 100 sind Grenzen eines 95-%-Intervalls, nicht Minimum und Maximum.",
+      "Versuchszahl und Wertung nicht angegeben; das offizielle Testprotokoll ist laut Arbeit nicht öffentlich.",
+      "Datenherkunft: offizielle Statistikseite der Liga. Deren Nutzungsbedingungen (Abschnitt «NBA Statistics», abgerufen am 22.12.2026) erlauben nur Berichterstattung oder private, nicht kommerzielle Nutzung mit Quellennennung. Das steht der CC-BY-Lizenz des Artikels für eine kommerzielle App entgegen.",
+      "Ein- und beidbeiniger Absprung sind gemischt."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Nach einer Freigabe nur Reichhöhen-Messungen mit Anlauf (App: 2–3 Schritte), und auch diese nur grob, weil der Anlauf der Quelle offen ist. Matte, Platte, optisch und Video nicht."
+     },
+     "einbau": "nur_verweis",
+     "einbau_auflagen": [
+      "Gesperrt, bis der Nutzer die Rechte an den Ausgangsdaten entschieden hat (Artikel CC BY 4.0, Datenherkunft nur nicht kommerziell)",
+      "Bei Freigabe: Elite-Vergleichsgruppe (Draft-Kandidaten) benennen, Position ausweisen, Zeilen 0 und 100 nie als Extremwerte zeigen, Liga- und Markenzeichen nicht verwenden",
+      "Offene Versuchszahl und Wertung anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Beide Lesungen gleich (95 von 95), Tabellenseite als Bild geprüft: Spalten PG, SG, SF, PF, C stimmen, alle Reihen monoton, P50 passt zu den Lagewerten in Table 2. Einwand betrifft nur die Rechte: wegen des Widerspruchs keine Werte ausgegeben. Geändert: Status und Einbau herabgestuft."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Pocek u. a. 2021, Volleyball Frauen U19",
+     "doi": "10.3390/ijerph18168377",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "Abschlag-/Blockhöhe über Boden, nicht Sprunghöhe; bleibt Fundstelle."
+    },
+    {
+     "zitat": "RSI/RSImod und Anlaufsprung, PLoS One 2022",
+     "doi": "10.1371/journal.pone.0264144",
+     "lizenz": "CC BY",
+     "gelesen": "nur Lizenz/Titel",
+     "bemerkung": "Zusammenhangsstudie, keine Norm."
+    }
+   ],
+   "empfehlung": "Eigenvergleich. Anlaufart und Absprungbein speichern. Werte erst nach einem Entscheid des Nutzers zu den Datenrechten, dann nur als Elite-Vergleich."
+  },
   {
    "slug": "bosco_jump_60s",
    "gruppe": "A",
@@ -1539,6 +1626,88 @@
    "empfehlung": "UKK-Fassung mit 40 s als neue Protokollfassung mit Kennzeichen «gestreckt» oder «auf den Knien» anbieten. Zellen unter n = 30 bleiben weg; die Knievariante nur als Orientierung für Frauen."
   },
   {
+   "slug": "peak_power_5s",
+   "gruppe": "A",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Keine frei lizenzierte, im Volltext geprüfte Norm für 5 s aus dem Rollen mit Leistungsmesser gefunden. Die nächste freie Quelle ist ein fliegender 6-s-Wingate auf elektronisch gebremstem Laborergometer (Reliabilität, n=27). Wingate-Spitzenleistung als 5-s-Mittel liefert keine freie Norm; Nikolaidis nennt das Intervall nicht.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "peak_power_5s__6s_fliegend",
+     "name": "Fliegender 6-s-Sprint, Labor",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "Velotron, elektronisch gebremst",
+      "ausgangsstellung": "fliegend aus 110 W, Trittfrequenz steigern, 5-s-Countdown, Last schaltet automatisch zu",
+      "ablauf": "6 min Aufwärmen mit 3 Antritten, 1 min Ruhe, 2:50 min bei 110 W, 6 s all-out",
+      "last_strecke_zeit": "7,5 % Körpermasse, 6 s",
+      "versuche_pause": "Basistag drei Versuche (15 min nach einem Stufentest), an drei weiteren Tagen je zwei; dazwischen Fahren bei 110 W",
+      "wertung": "höchste Leistung (Aufzeichnung 0,1 s), bester Versuch",
+      "abbruch": "nicht angegeben",
+      "einheit": "W"
+     },
+     "protokoll_fundstelle": "Methods; Tab. 1–2",
+     "abweichung_app": [
+      "6 statt 5 s",
+      "Spitzenwert 0,1 s statt 5-s-Leistung",
+      "Laborergometer mit fester Last statt Leistungsmesser"
+     ],
+     "umsetzbar": false,
+     "app_bedarf": "keiner; ein Laborergometer mit zuschaltbarer Last ergäbe ein anderes Mass",
+     "quelle": {
+      "zitat": "The intra-day and inter-day reliability of a 6-second Wingate to determine maximal peak power in endurance-trained athletes. PLoS One 2024",
+      "doi": "10.1371/journal.pone.0307325",
+      "pmid": "39240856",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "trainierte Rad-/Triathlonsportler",
+      "n": 27,
+      "alter": "ca. 34 (m), 38 (w)",
+      "geschlecht": "22 m / 5 w",
+      "land": "Kanada"
+     },
+     "referenzart": "nur_reliabilitaet",
+     "werte_fundstelle": "Tab. 2",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Acht ungültige von 243 Versuchen durch den Personenmittelwert ersetzt",
+      "SEM Tag 3: Tab. 1 26,3 W, Text 26,2 W"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen sind 5-s-Leistungen vom Leistungsmesser und bleiben untereinander vergleichbar (gleiches Gerät). Mit der höchsten Momentanleistung im Labor ist keine vergleichbar."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Messfehlerangabe nicht auf den 5-s-Feldtest übertragen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 2 am Volltext geprüft, beide Lesungen gleich. Reliabilität allein ist kein Referenzgewinn, deshalb keine Tabelle freigegeben. Ergänzt: Basistag nach einem Stufentest, danach zwei Versuche je Tag."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Performance and durability profiles in junior cyclists (Ger J Exerc Sport Res)",
+     "doi": "10.1007/s12662-026-01095-8",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "nein (nur automatische Seitenzusammenfassung)",
+     "bemerkung": "5-s-Rekordleistung aus Feld-Leistungsmesser, Männer 17–18, zwei Gruppen n<30 – keine Norm; Volltext noch zu prüfen"
+    },
+    {
+     "zitat": "Record-Power-Profile-Arbeiten zu Berufsradfahrern (z. B. Biol Sport 2023)",
+     "doi": "10.5114/biolsport.2023.114284",
+     "lizenz": "CC BY-SA",
+     "gelesen": "Lizenz/Ausschnitt",
+     "bemerkung": "SA – keine Werte"
+    }
+   ],
+   "empfehlung": "Eigenvergleich. Gerät, Startart (rollend), Mittelungsfenster 5 s und Sitz-/Stehposition in die Vorschrift schreiben; die App-Anzeige «Versuche» (3) mit dem generischen Text («mehrere») angleichen."
+  },
+  {
    "slug": "repeated_jump_15s",
    "gruppe": "A",
    "status": "protokoll_abweichend",
@@ -1634,6 +1803,199 @@
     }
    ],
    "empfehlung": "Eigenvergleich beibehalten. Keine Referenz einblenden."
+  },
+  {
+   "slug": "ruffier_dickson_test",
+   "gruppe": "A",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Die Formeln der App (Ruffier (P0+P1+P2−200)/10, Dickson ((P1−70)+2(P2−P0))/10) stimmen mit der gelesenen Fachliteratur überein. Die gelesenen Protokolle unterscheiden sich in der Körperlage der Messungen; keines entspricht genau «liegend – im Stehen – liegend». Freie, belastbare Referenzwerte (Perzentile, Klassen mit Primärquelle) wurden nicht gefunden.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "ruffier_dickson_test__gurt_liegend",
+     "name": "Brustgurt, Ruhe und Erholung liegend (Sartor)",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "Brustgurt (RR-Intervalle), Metronom",
+      "ausgangsstellung": "5 min liegen, dann aufstehen bis HF stabil, Start aus dem Stand",
+      "ablauf": "30 Kniebeugen bis ca. 90° in 45 s, Metronom 80/min; danach sofort liegend 3 min",
+      "last_strecke_zeit": "30 Wdh./45 s",
+      "versuche_pause": "Retest ≥1 Woche",
+      "wertung": "P0 = 15-s-Mittel Ruhe; P1 = Maximum der ersten 15 s Erholung; P2 = 15-s-Mittel von 1:00–1:15",
+      "abbruch": "nicht angegeben",
+      "einheit": "Index"
+     },
+     "protokoll_fundstelle": "Methoden (Squat-Test, Modellbildung)",
+     "abweichung_app": [
+      "Nach den Beugen liegend statt «im Stehen»",
+      "Takt per Metronom (App ohne Takt)",
+      "Beugetiefe 90° statt «tief»",
+      "definierte HF-Zeitfenster"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Metronom, Zeitfenster der Pulsmessung, Gurt",
+     "quelle": {
+      "zitat": "Sartor u. a. A 45-Second Self-Test for Cardiorespiratory Fitness. PLoS One 2016",
+      "doi": "10.1371/journal.pone.0168154",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "gesunde Erwachsene (Retest n=19)",
+      "n": 81,
+      "alter": "18–67",
+      "geschlecht": "63 m / 18 w",
+      "land": "Europa (mehrere Zentren)"
+     },
+     "referenzart": "nur_reliabilitaet",
+     "werte_fundstelle": "Abschnitt Repeatability",
+     "werte_csv": null,
+     "quellenfehler": [
+      "94 aufgenommen, 13 ausgeschlossen, 81 ausgewertet (kein Widerspruch)",
+      "Geschlecht und Alter der 19 Wiederholer nicht angegeben"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen (Ruhe liegend, sofort danach im Stehen, nach 1 min liegend) bleiben untereinander vergleichbar, wenn Lage und Messzeitpunkt eingehalten wurden. Gegen diese Quelle gelten sie nicht: P1 wurde dort im Liegen gemessen."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Keine Klassen und keine Fremdwerte anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Ablauf, Zeitfenster und ICC am Volltext geprüft. Reliabilität (n = 19) allein ist kein Referenzgewinn, deshalb keine Tabelle. Die Autoren raten ausdrücklich davon ab, den Index allein zur Einstufung der Fitness zu verwenden."
+    },
+    {
+     "id": "ruffier_dickson_test__sitzend",
+     "name": "Sitzende Messung (Kinder/Jugendliche)",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "12-Kanal-EKG, Metronom",
+      "ausgangsstellung": "5 min sitzen",
+      "ablauf": "30 Kniebeugen ca. 90°, Arme vorgestreckt, 45 s; danach 1 min sitzen",
+      "last_strecke_zeit": "30 Wdh./45 s",
+      "versuche_pause": "ein Test",
+      "wertung": "P0 nach 5 min Sitzen, P1 unmittelbar danach (Lage nicht angegeben), P2 nach 1 min Sitzen; Ruffier- und Dickson-Index",
+      "abbruch": "nicht angegeben",
+      "einheit": "Index"
+     },
+     "protokoll_fundstelle": "Methoden, Squat test; Tab. 1",
+     "abweichung_app": [
+      "Sitzen statt Liegen bei P0 und P2",
+      "Metronom"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Lage je Messung erfassen",
+     "quelle": {
+      "zitat": "Simple tests of cardiorespiratory fitness in a pediatric population. PLoS One 2020",
+      "doi": "10.1371/journal.pone.0238863",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "gesunde Kinder/Jugendliche, je Geschlecht n<30",
+      "n": 40,
+      "alter": "10–17 (Mittel 12,8)",
+      "geschlecht": "23 m / 17 w",
+      "land": "USA"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 1 (keine Norm)",
+     "werte_csv": null,
+     "quellenfehler": [],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen (Ruhe liegend, sofort danach im Stehen, nach 1 min liegend) bleiben untereinander vergleichbar, wenn Lage und Messzeitpunkt eingehalten wurden. Gegen diese Quelle gelten sie nicht: Ruhe- und Erholungspuls wurden dort im Sitzen gemessen."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Keine Norm: n = 40, je Geschlecht unter 30"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 1 und Ablauf geprüft, beide Lesungen gleich. Eine sitzende Variante brächte nur Mittelwerte von 40 Kindern; der Aufwand lohnt nicht, daher keine Tabelle freigegeben."
+    },
+    {
+     "id": "ruffier_dickson_test__fussball_frauen",
+     "name": "Ruffier-Werte Fussballerinnen",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "Stoppuhr, Pulsmesser",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "30 Kniebeugen in 45 s; Puls Ruhe, sofort, nach 1 min",
+      "last_strecke_zeit": "45 s",
+      "versuche_pause": "nicht angegeben",
+      "wertung": "als «Ruffier–Dickson» bezeichnet, gerechnet nach Ruffier-Formel",
+      "abbruch": "nicht angegeben",
+      "einheit": "bpm, Index"
+     },
+     "protokoll_fundstelle": "Methoden; Tab. 4",
+     "abweichung_app": [
+      "Körperlage, Takt und Beugetiefe in der Quelle nicht angegeben",
+      "Index «Ruffier–Dickson» ist nach Fussnote die Ruffier-Formel; Hauptkennzahl der App ist der Dickson-Index",
+      "In der Quelle nach Sprint-, Sprung-, Kraft- und Ausdauertests am selben Termin gemessen"
+     ],
+     "umsetzbar": false,
+     "app_bedarf": "keiner",
+     "quelle": {
+      "zitat": "Physical performance profiling in Moroccan women's football. BMC Sports Sci Med Rehabil 2025",
+      "doi": "10.1186/s13102-025-01453-3",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "Fussballerinnen, drei Ligen (21/28/60)",
+      "n": 109,
+      "alter": "14–32",
+      "geschlecht": "w",
+      "land": "Marokko"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 4 (keine Norm)",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Index heisst «Ruffier–Dickson», gerechnet nach der Ruffier-Formel",
+      "Erste und zweite Liga n < 30",
+      "Alter 14–32 J. im Text, Tab. 3 bis 35 J.",
+      "Streuung des Index auffällig klein gegenüber der Streuung der Pulswerte"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen (Ruhe liegend, sofort danach im Stehen, nach 1 min liegend) bleiben untereinander vergleichbar, wenn Lage und Messzeitpunkt eingehalten wurden. Gegen diese Quelle gelten sie nicht: Körperlage nicht angegeben, anderer Index als die Hauptkennzahl der App."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Nicht als Dickson-Werte verwenden; Protokoll unvollständig"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 4, Fussnote und Methoden geprüft, beide Lesungen gleich. Körperlage, Takt, Beugetiefe und Zählfenster fehlen, der Test lag am Ende einer langen Testreihe. Damit ist die Quelle nicht nachstellbar, keine Tabelle freigegeben."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Cardiorespiratory Fitness … Using the Ruffier Test as a Template. Can Respir J 2020",
+     "doi": "10.1155/2020/3407345",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "n=52; P0 im Stehen nach 5 min Liegen, P1 nach 15 s; keine Norm"
+    },
+    {
+     "zitat": "Joussellin: Le test de Ruffier, improprement appelé test de Ruffier-Dickson. Médecins du sport 2007",
+     "doi": "",
+     "lizenz": "ungeklärt",
+     "gelesen": "nein",
+     "bemerkung": "Verweis aus Sartor; Ursprungsfrage der Benennung"
+    }
+   ],
+   "empfehlung": "Eigenvergleich ohne Klassen (wie heute). Zu entscheiden: Lage direkt nach den Beugen eindeutig festlegen (stehend/liegend/sitzend ergibt andere Werte), Messzeitpunkt (z. B. erste 15 s), Metronom 80/min, Beugetiefe. Französische, spanische, polnische, russische und türkische Suche (OpenAlex) ergab keine verwendbare Norm; das ist keine erschöpfende Suche."
   },
   {
    "slug": "side_plank_endurance",
@@ -2998,6 +3360,448 @@
    "empfehlung": "Eigenvergleich. Entweder das App-Protokoll nicht länger wie den publizierten UFT benennen oder das Original beschaffen und erst danach als Variante bauen."
   },
   {
+   "slug": "cooper_12min",
+   "gruppe": "D",
+   "status": "variante_moeglich",
+   "kurzbefund": "Für den 12-min-Lauf selbst liegt keine frei lizenzierte Norm vor. Am besten belegt ist der 9-min-Lauf auf der 400-m-Bahn mit deutschen Perzentilen für 9–12 Jahre (152 Jungen, 88 Mädchen, CC BY). Hongkonger Perzentile (9 min: 9–17 J.; 6 min: 6–8 J., CC BY) sind mangels Streckenangabe nur Orientierung. Die Erwachsenennorm über 6 min ist CC BY-NC-ND und nur verweisbar.",
+   "offene_angabe": {
+    "frage": "Referenzperzentile Kinder und Erwachsene in freier Lizenz, auch 6-/9-/12-Minuten-Lauf?",
+    "antwort": "Kinder/Jugendliche: ja, für 6 und 9 min. Erwachsene: keine freie Norm gefunden (6 min nur CC BY-NC-ND; 12-min-Lauf nichts).",
+    "fundstelle": "10.3390/ijerph192215346 Tab. 4e/4f; 10.1371/journal.pone.0142393 Tab. 3",
+    "geklaert": true
+   },
+   "varianten": [
+    {
+     "id": "cooper_12min__9min_de",
+     "name": "9-Minuten-Lauf (Deutschland, Längsschnitt)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "400-m-Leichtathletikbahn im Freien; Belag nicht angegeben",
+      "ausgangsstellung": "Start auf «ready-set-go»; Körperstellung nicht angegeben",
+      "ablauf": "10 min standardisiertes Aufwärmen (lockeres Laufen, Seitschritte, Rückwärtslauf, Hopserlauf, submaximale Sprünge, kurze Sprints); 9 min möglichst weit laufen, Zwischenzeit jede Minute; ob Gehen erlaubt ist: nicht angegeben",
+      "last_strecke_zeit": "9 min",
+      "versuche_pause": "nicht angegeben",
+      "wertung": "maximale Distanz",
+      "abbruch": "nicht angegeben",
+      "einheit": "m"
+     },
+     "protokoll_fundstelle": "Methoden: Physical fitness tests; 9-min run test",
+     "abweichung_app": [
+      "9 statt 12 min",
+      "App erlaubt Gehpausen ausdrücklich, Quelle äussert sich nicht",
+      "App: Bahn oder vermessene Strecke; Quelle: nur 400-m-Bahn",
+      "Normbereich nur 9–12 Jahre"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Countdown 540 s mit Minutenansage, 400-m-Bahn, Distanz in m, Alter und Geschlecht",
+     "quelle": {
+      "zitat": "Physical Fitness Percentiles of German Children Aged 9–12 Years: Findings from a Longitudinal Study. PLoS One 2015",
+      "doi": "10.1371/journal.pone.0142393",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "gesunde Schulkinder aus 27 öffentlichen Grundschulen in Brandenburg, dieselben 240 Kinder viermal (2006–2009); 470 eingeladen, 364 mit gültigen Daten, ausgewertet nur die zu Beginn 9-Jährigen",
+      "n": 240,
+      "alter": "9–12",
+      "geschlecht": "152 m / 88 w",
+      "land": "Deutschland"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Tab. 1 (Mittel, SD), Tab. 3 (P10–P90)",
+     "werte_csv": "cooper_12min__9min_de.csv",
+     "quellenfehler": [
+      "Tab. 3, Jungen, Spalte P20 (alle vier Altersstufen, 9-min-Lauf): die Werte entsprechen rechnerisch P25 – gesperrt; derselbe Fehler liegt vermutlich im Sternlauf der Jungen bei P80",
+      "Abstract nennt für Jungen 11 und 12 J. als P40 1423 und 1433; Tab. 3 druckt 1523 und 1533, was rechnerisch stimmt – Tabellenwerte gelten",
+      "Einleitung nennt 268 Kinder, Methode und Tabellen 240",
+      "Bildlegende Fig. 3 schreibt «6-min run test» statt 9 min"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alle bisherigen App-Messungen «cooper_12min» sind 12-min-Distanzen und bleiben untereinander vergleichbar (gleiche Strecke vorausgesetzt). Keine davon gilt für diese Variante; nicht auf 9 min umrechnen, auch keine Zwischenzeit nachträglich einsetzen."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Eigener Test mit 9:00 min auf der 400-m-Bahn, nie mit 12-min-Werten mischen",
+      "Nur 9–12 Jahre (vollendetes Lebensjahr), getrennt nach Geschlecht; ausserhalb keine Einordnung",
+      "Kollektiv nennen: Brandenburger Schulkinder, Messjahre 2006–2009; nicht mit Hongkong mischen",
+      "Bei Jungen kein P20 anzeigen (gesperrt) und dort nicht aus dem gedruckten Wert interpolieren",
+      "Perzentile sind geglättete Modellwerte; Mädchen nur n = 88 je Alter"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tabelle 1 und 3 im Volltext-XML und unabhängig im Satz-PDF des Verlags gelesen: gleich. P40 Jungen 11 J.: Tab. 3 druckt 1523, der Abstract 1423. 1423 läge unter dem gedruckten P30 (1454) und entspräche nach der Verteilung aus P10/P50/P90 etwa P26; 1523 trifft P40 genau. Gültig ist 1523. Neu gefunden: derselbe Abstractfehler bei 12 J. (1433 statt 1533). Neu gefunden und von beiden Lesern übersehen: Die Spalte «P20» der Jungen liegt in allen vier Altersstufen rechnerisch bei P25 (24,9–25,0), bei den Mädchen korrekt bei P20; vier Zellen gesperrt. Stichprobe richtiggestellt (470 eingeladen, 364 gültig, 240 ausgewertet).",
+     "werte_anzahl": 84
+    },
+    {
+     "id": "cooper_12min__9min_hk",
+     "name": "9-Minuten-Lauf/Gehen (Kinder und Jugendliche)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "nicht angegeben (weder Streckenform noch Untergrund noch Messverfahren)",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "10–15 min Aufwärmen, Vorführung und mündliche Hinweise; Ausdauerlauf («run–walk») im Sportunterricht in Gruppen, abgeleitet vom 6-min-Gehtest",
+      "last_strecke_zeit": "9 min (9–17 J.)",
+      "versuche_pause": "nicht angegeben; Üben eine Woche vorher",
+      "wertung": "zurückgelegte Distanz",
+      "abbruch": "nicht angegeben",
+      "einheit": "m"
+     },
+     "protokoll_fundstelle": "Abschnitt 2.1.2; Tab. 4f",
+     "abweichung_app": [
+      "9 statt 12 min",
+      "Streckenform, Untergrund und Messgenauigkeit in der Quelle nicht angegeben (App: Bahn oder vermessene Strecke, auf 10 m)",
+      "Startart nicht angegeben"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Countdown 540 s, Alter und Geschlecht, Distanz",
+     "quelle": {
+      "zitat": "Age- and Sex-Specific Physical Fitness Reference and Association with Body Mass Index in Hong Kong Chinese Schoolchildren. Int J Environ Res Public Health 2022",
+      "doi": "10.3390/ijerph192215346",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "chinesische Schulkinder im Schulfitnessprogramm 2017/18; alle Tests zusammen 119 693, Teilnehmer am 9-min-Lauf nicht beziffert",
+      "n": null,
+      "alter": "9–17",
+      "geschlecht": "m/w",
+      "land": "Hongkong (China)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Tab. 4f",
+     "werte_csv": "cooper_12min__9min_hk.csv",
+     "quellenfehler": [
+      "Mittel der Gesamtstichprobe (Tab. 1) liegt höher, als die Perzentile mit den Altersanteilen erwarten lassen (Jungen 1366 gegenüber rund 1318 m, Mädchen 1240 gegenüber rund 1209 m, eigene Näherung); mögliche Ursache andere Zusammensetzung der Lauf-Teilstichprobe, in der Quelle nicht erklärt",
+      "n je Alter und Geschlecht für den Lauftest nicht angegeben; Spalte n leer",
+      "Text 3.1 nennt Jungen 1366,05 m, Tab. 1 1366,08 m"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alle bisherigen App-Messungen «cooper_12min» sind 12-min-Distanzen und bleiben untereinander vergleichbar (gleiche Strecke vorausgesetzt). Keine davon gilt für diese Variante; nicht auf 9 min umrechnen, auch keine Zwischenzeit nachträglich einsetzen."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Eigener Test mit 9:00 min; Durchführung nach festgelegter Bahn-Vorschrift, die in der Quelle fehlt – deshalb nur Orientierung",
+      "Kollektiv nennen: Schulkinder Hongkong 2017/18; nicht mit den deutschen Werten mischen oder mitteln",
+      "Keine Fallzahl je Zelle anzeigen, sie ist nicht veröffentlicht",
+      "Nur 9–17 Jahre (vollendetes Lebensjahr)"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 4f vollständig neu aus dem Volltext ausgelesen und mit beiden Lesungen verglichen: gleich. Alle 18 Reihen steigen monoton, die Altersverläufe sind plausibel. Einbau auf Orientierung begrenzt, weil Strecke, Wendepunkte, Untergrund und n je Lauftest fehlen.",
+     "werte_anzahl": 198
+    },
+    {
+     "id": "cooper_12min__6min_hk",
+     "name": "6-Minuten-Lauf/Gehen (6–8 Jahre)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "nicht angegeben (weder Streckenform noch Untergrund noch Messverfahren)",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "10–15 min Aufwärmen, Vorführung; Ausdauerlauf («run–walk») im Sportunterricht in Gruppen, abgeleitet vom 6-min-Gehtest",
+      "last_strecke_zeit": "6 min",
+      "versuche_pause": "nicht angegeben; Üben eine Woche vorher",
+      "wertung": "Distanz",
+      "abbruch": "nicht angegeben",
+      "einheit": "m"
+     },
+     "protokoll_fundstelle": "Abschnitt 2.1.2; Tab. 4e",
+     "abweichung_app": [
+      "6 statt 12 min",
+      "nur 6–8 Jahre",
+      "Strecke nicht angegeben"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Countdown 360 s",
+     "quelle": {
+      "zitat": "Age- and Sex-Specific Physical Fitness Reference and Association with Body Mass Index in Hong Kong Chinese Schoolchildren. Int J Environ Res Public Health 2022",
+      "doi": "10.3390/ijerph192215346",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "chinesische Schulkinder im Schulfitnessprogramm 2017/18; Teilnehmer am 6-min-Lauf nicht beziffert",
+      "n": null,
+      "alter": "6–8",
+      "geschlecht": "m/w",
+      "land": "Hongkong (China)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Tab. 4e",
+     "werte_csv": "cooper_12min__6min_hk.csv",
+     "quellenfehler": [
+      "Mittel der Gesamtstichprobe (Tab. 1) liegt höher, als die Perzentile mit den Altersanteilen erwarten lassen (Jungen 853 gegenüber rund 825 m, Mädchen 812 gegenüber rund 790 m, eigene Näherung); mögliche Ursache andere Zusammensetzung der Lauf-Teilstichprobe, in der Quelle nicht erklärt",
+      "n je Alter und Geschlecht für den Lauftest nicht angegeben; Spalte n leer"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alle bisherigen App-Messungen «cooper_12min» sind 12-min-Distanzen und bleiben untereinander vergleichbar (gleiche Strecke vorausgesetzt). Keine davon gilt für diese Variante; nicht auf 6 min umrechnen, auch keine Zwischenzeit nachträglich einsetzen."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Eigener Test mit 6:00 min, nur 6–8 Jahre",
+      "Nur Orientierung: Strecke, Untergrund und n je Zelle fehlen in der Quelle",
+      "Kollektiv nennen: Schulkinder Hongkong 2017/18",
+      "Nicht mit 6-min-Lauf um ein Volleyballfeld (viele Kurven) oder dem 6-min-Gehtest gleichsetzen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 4e vollständig neu ausgelesen und mit beiden Lesungen verglichen: gleich, alle sechs Reihen monoton. Unstimmigkeit zwischen Gesamtmittel und Perzentilen nachgerechnet; bei Jungen liegt das Gesamtmittel sogar über dem geschätzten Mittel der ältesten Stufe.",
+     "werte_anzahl": 66
+    },
+    {
+     "id": "cooper_12min__6min_erw",
+     "name": "6-Minuten-Lauf Erwachsene",
+     "status": "nutzungsstatus_ungeklaert",
+     "protokoll": {
+      "geraet": "54-m-Rundkurs um ein Volleyballfeld in der Halle",
+      "ausgangsstellung": "Läufer an den vier Ecken verteilt",
+      "ablauf": "möglichst viele Runden in 6 min, Laufen oder Gehen nach Bedarf; Restzeit nach 3 und 5 min angesagt, letzte 10 s heruntergezählt; am Ende sofort stehen bleiben",
+      "last_strecke_zeit": "6 min",
+      "versuche_pause": "ein Lauf; zwei Stunden Abstand zum Pendellauf",
+      "wertung": "volle Runden plus Reststrecke",
+      "abbruch": "nicht angegeben",
+      "einheit": "m"
+     },
+     "protokoll_fundstelle": "Methoden, Abschnitt zum 6-min-Lauf; Werte: Tab. 4 (nur Verweis)",
+     "abweichung_app": [
+      "6 statt 12 min",
+      "Halle mit engen Kurven statt Bahn"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "keiner, solange die Rechte nicht geklärt sind",
+     "quelle": {
+      "zitat": "The 6-minute Run Test: Validation and Reference Equations for Adults. Int J Sports Med",
+      "doi": "10.1055/a-2206-5291",
+      "pmid": "",
+      "lizenz": "CC BY-NC-ND",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC10907109)",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "gesunde Erwachsene ohne Leistungssport",
+      "n": 250,
+      "alter": "18–65",
+      "geschlecht": "134 m / 116 w",
+      "land": "nicht angegeben"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Tab. 4 – nur Verweis",
+     "werte_csv": null,
+     "quellenfehler": [],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alle bisherigen App-Messungen «cooper_12min» sind 12-min-Distanzen und bleiben untereinander vergleichbar (gleiche Strecke vorausgesetzt). Keine davon gilt für diese Variante; nicht auf 6 min umrechnen, auch keine Zwischenzeit nachträglich einsetzen."
+     },
+     "einbau": "nur_verweis",
+     "einbau_auflagen": [
+      "Keine Werte und keine daraus abgeleiteten Formeln übernehmen (CC BY-NC-ND); nur Quelle nennen"
+     ],
+     "lesestand": "eine",
+     "pruefnotiz": "Lizenztext im Volltext und bei Crossref bestätigt: CC BY-NC-ND, die Lizenz ist also klar und schliesst die Übernahme aus. Protokoll und Stichprobe, zuvor als «nicht ausgewertet» offen, am Volltext nachgetragen."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Mayorga-Vega u. a. 2016, Meta-Analyse Lauftests, PLoS One",
+     "doi": "10.1371/journal.pone.0151671",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "abstract (Vorarbeit C16)",
+     "bemerkung": "Gültigkeit, keine Norm"
+    },
+    {
+     "zitat": "International Standards for the 12-Minute Cooper Test on a Concept 2 Rowing Ergometer, J Hum Kinet 2025",
+     "doi": "10.5114/jhk/195638",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "abstract/Tabellentitel",
+     "bemerkung": "Rudern, nicht Lauf – nicht verwendbar"
+    }
+   ],
+   "empfehlung": "12-min-Test unverändert als Eigenvergleich. Zusätzlich einen getrennten 9-min-Lauf auf der 400-m-Bahn anbieten (9–12 J. mit deutschen Perzentilen; 13–17 J. nur Orientierung Hongkong). 6 min nur für 6–8 J. als Orientierung."
+  },
+  {
+   "slug": "force_velocity_jump_profile",
+   "gruppe": "D",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Die App legt weder Laststufen noch Sprungform fest (CMJ laut Anleitung). Zu CMJ-Lastprofilen wurde nur Reliabilität gefunden, keine Norm; die grosse Referenzsammlung (Jiménez-Reyes) ist Squat Jump und passt nicht. Ein festes Lastschema ist übernehmbar, bringt aber keine Referenzwerte.",
+   "offene_angabe": {
+    "frage": "Welche Laststufen verwendet die Originalquelle?",
+    "antwort": "Es gibt keinen einheitlichen Standard. Lindberg 2021 (SJ und CMJ): ohne Zusatzlast, dann 0,1 (Stab), 20, 40, 60, 80 kg; bei Schwächeren etwa 5 Lasten bis 80 % Körpergewicht. Nishioka 2025: ohne Last, mittlere (22,0 ± 4,6 kg) und hohe Last (43,9 ± 9,2 kg; so gewählt, dass SJ 10–15 cm erreicht). Jiménez-Reyes 2018 (nur SJ): 5–8 Lasten zwischen 10 und 90 kg zusätzlich zum lastfreien Sprung.",
+    "fundstelle": "PLoS One 0245791, Testing protocol; PLoS One 0331671, Procedures; PeerJ 5937, Methods",
+    "geklaert": true
+   },
+   "varianten": [
+    {
+     "id": "force_velocity_jump_profile__cmj_5lasten",
+     "name": "CMJ-Lastprofil mit festen Stufen (Lindberg)",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "Kraftplatte (Musclelab/AMTI), Linear-Encoder bzw. Flugzeit",
+      "ausgangsstellung": "lastfrei Hände an der Hüfte; CMJ-Tiefe mit Gummiband kontrolliert",
+      "ablauf": "CMJ je Laststufe; lineare Kraft-Geschwindigkeits-Regression, Pmax = F0·v0/4",
+      "last_strecke_zeit": "ohne Last, 0,1 (Stab), 20, 40, 60, 80 kg; Schwächere etwa 5 Lasten bis 80 % des Körpergewichts",
+      "versuche_pause": "2 gültige Versuche je Last, 2–3 min Pause",
+      "wertung": "Mittelwerte von Kraft und Geschwindigkeit je Last",
+      "abbruch": "nicht angegeben",
+      "einheit": "W/kg, N/kg, m/s"
+     },
+     "protokoll_fundstelle": "Testing protocol",
+     "abweichung_app": [
+      "App: Lasten nicht festgelegt, 2–3 Versuche je Last.",
+      "App erlaubt Kraftplatte oder Sprungmatte; Ergebnisse je Rechenweg verschieden."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Lasten, Sprungform (CMJ/SJ), Rechenweg und Gerät speichern.",
+     "quelle": {
+      "zitat": "Lindberg K u. a. Force-velocity profiling in athletes: reliability and agreement across methods. PLoS One 2021",
+      "doi": "10.1371/journal.pone.0245791",
+      "pmid": "33524058",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzzeile im Volltext-XML; Crossref by/4.0",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "27 trainierte Handball- und Eishockeyspieler (Hauptanalyse); bis 82 Personen in Teilanalysen (etwa 80 % Männer)",
+      "n": 27,
+      "alter": "21 ± 5 J.",
+      "geschlecht": "m (Hauptanalyse)",
+      "land": "Norwegen"
+     },
+     "referenzart": "nur_reliabilitaet",
+     "werte_fundstelle": "Tab. 3/4 (bereits in B06/zweitlesung reliabilitaet)",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Nach Urteil der Arbeit sind v0 und die Steigung des Profils nicht zuverlässig genug bestimmbar."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Alte Profile bleiben nur untereinander vergleichbar, wenn Laststufen, Sprungform, Gerät und Rechenweg gleich waren. Profile ohne notierte Laststufen nicht mit neuen vergleichen."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Reliabilität, keine Norm: nicht als Fremdvergleich anzeigen"
+     ],
+     "lesestand": "eine",
+     "pruefnotiz": "Methoden selbst gelesen; die offene Versuchszahl je Last ist geklärt (zwei gültige Versuche). Reliabilität allein bringt keinen Referenzgewinn, Status bleibt."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Nishioka u. a. 2025, Feldhockey n = 19, Reliabilität innerhalb einer Sitzung",
+     "doi": "10.1371/journal.pone.0331671",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "SJ 2 s, 3 Lastbedingungen."
+    },
+    {
+     "zitat": "Pleša, Kozinc, Šarabon 2021, CMJ-Kraft-Geschwindigkeit und Anlaufsprung Volleyball",
+     "doi": "10.3389/fphys.2021.763711",
+     "lizenz": "nicht geprüft",
+     "gelesen": "nein",
+     "bemerkung": "Nur Titel."
+    }
+   ],
+   "empfehlung": "Eigenvergleich. Laststufen als Pflichtangabe erfassen; als Vorschlag 5 Stufen. Keine Norm anzeigen."
+  },
+  {
+   "slug": "fv_profile_jump",
+   "gruppe": "D",
+   "status": "variante_moeglich",
+   "kurzbefund": "Jiménez-Reyes 2018 (CC BY, 553 Sportler) nutzt genau Samozino-Methode, SJ 90°/2 s und den Abdruckweg der App, aber 5–8 Zusatzlasten statt 1–2. Mit einem Mehrlast-Modus werden F0, v0 und Pmax nach Sportart/Niveau als Orientierung verfügbar, meist mit n < 30. Das heutige 2–3-Punkte-Profil passt nicht.",
+   "offene_angabe": {
+    "frage": "Welche Laststufen und welches Verfahren?",
+    "antwort": "Referenzsammlung: lastfreier SJ plus 5–8 Lasten 10–90 kg, randomisiert, 2 gültige Versuche je Last, 2 min Pause (4–5 min zwischen Lasten), bester Sprung; Flugzeit (OptoJump), Samozino-Gleichungen, Abdruckweg = Beinlänge (Darmbeinkamm–Zehen) minus Höhe in Ausgangsposition. Die 25/50-%-Vorgabe der App ist durch keine der gelesenen Quellen belegt.",
+    "fundstelle": "10.7717/peerj.5937, Methods «Force–velocity–power profile in jumping»",
+    "geklaert": true
+   },
+   "varianten": [
+    {
+     "id": "fv_profile_jump__mehrpunkt_sj",
+     "name": "SJ-Profil mit 5 oder mehr Zusatzlasten (Samozino)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "OptoJump Next; Sprinter und Rugbyspieler Kraftplatte (Flugzeit); Zusatzlast, Goniometer oder elastische Schnur",
+      "ausgangsstellung": "Hocke ca. 90° (80–100°)",
+      "ablauf": "2 s halten, ohne Ausholen; lastfrei Hände an der Hüfte, mit Last an der Stange",
+      "last_strecke_zeit": "SJ ohne Last plus 5–8 Lasten 10–90 kg",
+      "versuche_pause": "2 gültige Versuche je Last; 2 min Pause, 4–5 min zwischen Lasten",
+      "wertung": "je Last der höchste Sprung; lineare Regression; Pmax = F0·v0/4",
+      "abbruch": "Wiederholung bei Ausholbewegung",
+      "einheit": "F0 N/kg, v0 m/s, Pmax W/kg"
+     },
+     "protokoll_fundstelle": "Methods, Force–velocity–power profile in jumping",
+     "abweichung_app": [
+      "App: 1–2 Zusatzlasten statt 5–8.",
+      "App: «bester von zwei» passt; Lastwahl 25/50 % KM statt 10–90 kg.",
+      "Iliac-crest-Messung: App misst ab «Hüfte» – Messpunkt angleichen."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "bis zu 8 Lastzeilen (Last + Höhe), Regression mit allen Punkten, Sportart/Niveau.",
+     "quelle": {
+      "zitat": "Jiménez-Reyes P, Samozino P, García-Ramos A, et al. Relationship between vertical and horizontal force-velocity-power profiles in various sports and levels of practice. PeerJ 2018",
+      "doi": "10.7717/peerj.5937",
+      "pmid": "30479900",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzzeile im Volltext-XML (Creative Commons Attribution License); Crossref/Europe PMC cc by",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Sportler aus 14 Sportarten, vier Niveaus; Zellen n = 8–39",
+      "n": 553,
+      "alter": "16–34 J. (Gesamtstichprobe; je Zelle nicht angegeben)",
+      "geschlecht": "333 m, 220 w laut Text; Werte nach Geschlecht getrennt",
+      "land": "Spanien (Ethikvotum Murcia)"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 2, vertikale Spalten F0, v0, Pmax",
+     "werte_csv": "fv_profile_jump__mehrpunkt_sj.csv",
+     "quellenfehler": [
+      "Frauen Sportstudierende: Pmax ist mit F0 identisch (Kopierfehler; auch die gemischte Zeile widerspricht) – Pmax gesperrt, F0 und v0 passen zur gemischten Zeile.",
+      "Männer Sportstudierende: v0 passt weder zu F0 und Pmax derselben Zeile noch zur gemischten Zeile – v0 gesperrt, F0 und Pmax bleiben.",
+      "Rugby Männer: Pmax ist mit der angegebenen Sprunghöhe nur bei einem Abdruckweg von über 60 cm vereinbar (alle übrigen unauffälligen Zeilen 27–34 cm) – F0, v0 und Pmax gesperrt.",
+      "Basketball Männer: n je Niveau zwischen Tab. 1 und Tab. 2 vertauscht – n in der CSV leer.",
+      "Frauen: Zeilensumme 224, im Text 220. Gemischte Zeilen nicht übernommen (mehrere Kopierfehler).",
+      "Handball Männer: auffallend grosse Streuung von v0 und Pmax.",
+      "Die meisten Zellen haben n < 30."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Profile beruhen auf 2 oder 3 Punkten (höchstens zwei Zusatzlasten) und passen nicht; sie bleiben nur für den Eigenvergleich bei gleichen Lasten gültig. Fremdvergleich erst für neue Profile mit mindestens fünf Zusatzlasten."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur für Profile mit mindestens 5 Zusatzlasten, Squat Jump, 90°, 2 s Halten",
+      "Als Sportlergruppe mit Sportart, Niveau, Geschlecht und n beschriften; keine Norm, keine Perzentile",
+      "v0 und Profilsteigung sind wenig zuverlässig: keine Trainingsdiagnose daraus ableiten",
+      "Zellen mit n < 30 kennzeichnen; Sprint und Rugby Frauen als Kraftplatten-Messung ausweisen"
+     ],
+     "lesestand": "Drittentscheid",
+     "pruefnotiz": "196 gemeinsame Werte gleich gelesen und am Volltext bestätigt, senkrechte Spalten (nicht die waagrechten) sind richtig zugeordnet. Jede Zeile gegen F0·v0/4, gegen die gemischte Zeile und gegen die Sprunghöhe nachgerechnet. Neu gesperrt: Rugby Männer (6 Werte) und v0 Sportstudenten (2 Werte).",
+     "werte_anzahl": 188
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Lindberg u. a. 2021, Reliabilität FV-Profile",
+     "doi": "10.1371/journal.pone.0245791",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "v0 und Steigung schlecht reliabel, abhängig von Verfahren und Lastbereich."
+    }
+   ],
+   "empfehlung": "Mehrlast-Modus (≥5 Lasten) optional anbieten; heutigen 2–3-Punkt-Modus als Eigenvergleich ohne Referenz führen."
+  },
+  {
    "slug": "isometric_mid_thigh_pull",
    "gruppe": "D",
    "status": "variante_moeglich",
@@ -3675,6 +4479,317 @@
    "empfehlung": "Heutige Regel «erstes Absinken» als Hausprotokoll beibehalten (Eigenvergleich, ohne Fremdvergleich) und die widersprüchlichen Sätze der Vorschrift bereinigen. Zusätzlich die Variante «eine Korrektur, Ende beim zweiten Formbruch» anbieten: sie passt zu CAPL und NYFS. «Dritter Fehler» nur bei Bedarf für 12–16 Jahre. Abbruchregel je Messung speichern. Novak bleibt gesperrt."
   },
   {
+   "slug": "run_1_5_mile",
+   "gruppe": "D",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Kein nutzbarer Fremdvergleich. Der einzige frei lizenzierte Mittelwert (männliche US-Air-Force-Rekruten) stammt aus Daten mit unplausibel grosser Streuung und ohne beschriebenes Protokoll und wird gesperrt. Dienststandards der US-Streitkräfte wurden nicht gelesen und bleiben offen.",
+   "offene_angabe": {
+    "frage": "Freie Normen/Zeiten für 1,5 Meilen?",
+    "antwort": "Nein. Der einzige freie Mittelwert ist wegen Datenqualität und fehlendem Protokoll gesperrt; Behörden-Wertungstabellen nicht gelesen.",
+    "fundstelle": "10.7759/cureus.63391 Tab. 2",
+    "geklaert": false
+   },
+   "varianten": [
+    {
+     "id": "run_1_5_mile__usaf_bmt",
+     "name": "1,5 Meilen, Eingangstest der US-Air-Force-Grundausbildung",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "Strecke und Zeitmessgerät nicht angegeben",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "Fitnesstest in Woche 1 der Grundausbildung, vor dem Trainingsprogramm",
+      "last_strecke_zeit": "1,5 Meilen",
+      "versuche_pause": "je Messzeitpunkt ein Lauf (sonst nicht angegeben)",
+      "wertung": "Laufzeit",
+      "abbruch": "nicht angegeben",
+      "einheit": "s"
+     },
+     "protokoll_fundstelle": "Abschnitt Materials and methods; Tab. 2",
+     "abweichung_app": [
+      "Distanz gleich",
+      "Strecke, Untergrund, Höhenprofil, Startart und Zeitnahme in der Quelle nicht angegeben (App: Bahn oder vermessene Strecke, Stoppuhr)",
+      "Test am selben Termin mit Liegestützen und Sit-ups; Reihenfolge und Pausen nicht angegeben"
+     ],
+     "umsetzbar": false,
+     "app_bedarf": "keiner",
+     "quelle": {
+      "zitat": "Anthropomorphic and Physical Fitness Characteristics of United States Air Force Basic Military Training: Special Warfare Versus Nonspecial Warfare Recruits, FY 2019–2023. Cureus 2024",
+      "doi": "10.7759/cureus.63391",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "Rekruten Grundausbildung; Männer 17–30, Frauen ausgeschlossen",
+      "n": 98599,
+      "alter": "17–30",
+      "geschlecht": "m",
+      "land": "USA"
+     },
+     "referenzart": "keine",
+     "werte_fundstelle": "Tab. 2, Zeile 1.5-mile run – gesperrt",
+     "werte_csv": null,
+     "quellenfehler": [
+      "SD der Laufzeit bei allen Gruppen rund 5,5 min, unvereinbar mit einer normalen Laufzeitverteilung; durch Tab. 3 als echte Streuung der Daten bestätigt – Mittel und SD gesperrt",
+      "nur untere Ausschlussgrenze (6 min), keine obere",
+      "Altersgrenze uneinheitlich: 17–30 J. in der Methode, «mehr als 31 Jahre» ausgeschlossen im Ergebnisteil",
+      "Tab. 2, n der Körpergrösse als «3.313» gedruckt"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen über 2414 m bleiben untereinander vergleichbar (gleiche Strecke). Gegen diese Quelle gilt keine, weil Durchführung und Datenqualität offen sind."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Kein Fremdvergleich, auch kein Mittelwert anzeigen"
+     ],
+     "lesestand": "Drittentscheid",
+     "pruefnotiz": "Von «fremdvergleich_nutzbar» herabgestuft, Mittelwerte gesperrt. Gründe: (1) Strecke, Untergrund, Start und Zeitnahme stehen nicht im Artikel. (2) Die gedruckte SD von rund 5,5 min ist kein Druckfehler, den man weglassen könnte: Aus der Varianzanalyse (Tab. 3, MS/F) folgt dieselbe Streuung von rund 5,4 min, und auch die Effektgrösse 0,50 passt dazu. Die Ausreisser stecken also in den Daten; geprüft wurde nur eine Untergrenze von 6 min, keine Obergrenze. Damit ist auch der Mittelwert nicht belastbar. (3) Die Autoren nennen selbst grosse Datenlücken. (4) Rekruten in Woche 1 der Grundausbildung sind keine Sportler- oder Bevölkerungsnorm."
+    },
+    {
+     "id": "run_1_5_mile__usn_prt",
+     "name": "US Navy PRT Guide-5A (Wertungstabellen)",
+     "status": "quelle_ungeprueft",
+     "protokoll": {
+      "geraet": "nicht angegeben",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "nicht angegeben",
+      "last_strecke_zeit": "1,5 Meilen",
+      "versuche_pause": "nicht angegeben",
+      "wertung": "Punktestufen nach Alter/Geschlecht",
+      "abbruch": "nicht angegeben",
+      "einheit": "s"
+     },
+     "protokoll_fundstelle": "nicht gelesen",
+     "abweichung_app": [
+      "unbekannt – Dokument nicht abrufbar"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Grenzwerte je Alter/Geschlecht, falls später gelesen",
+     "quelle": {
+      "zitat": "US Navy, Guide-5A Physical Readiness Test (Dez. 2025 laut Suchtreffer)",
+      "doi": "",
+      "pmid": "",
+      "lizenz": "gemeinfrei zu erwarten (Werk einer US-Bundesbehörde), am Dokument nicht geprüft",
+      "lizenz_beleg": "kein Volltext gelesen",
+      "gelesen": "nein",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "population": {
+      "beschreibung": "Dienststandard, keine Bevölkerungsnorm",
+      "n": null,
+      "alter": "nicht angegeben",
+      "geschlecht": "m/w",
+      "land": "USA"
+     },
+     "referenzart": "grenzwerte",
+     "werte_fundstelle": "nicht gelesen",
+     "werte_csv": null,
+     "quellenfehler": [],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Alte App-Messungen über 2414 m bleiben Eigenvergleich. Ob sie zu den Dienststandards passen, ist erst nach Lektüre zu sagen."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Erst nach Lesen des Dokuments und zweiter Lesung entscheiden",
+      "Auch dann nur als Dienststandard bezeichnen, nicht als Norm"
+     ],
+     "lesestand": "eine",
+     "pruefnotiz": "Dokument nicht gelesen (Abruf der Erstrecherche mit HTTP 403 abgewiesen, von mir nicht erneut versucht). «lesestand: eine» meint nur den Suchtreffer; Werte liegen keine vor."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "A longitudinal analysis of the U.S. Air Force ROTC physical fitness assessment. Mil Med Res 2019",
+     "doi": "10.1186/s40779-019-0219-4",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll (Protokollabschnitt)",
+     "bemerkung": "1,5 Meilen auf 400-m-Bahn, kleine Gruppen – keine Norm"
+    },
+    {
+     "zitat": "NHRC-Berichte ADA328021, ADA375322, ADA400158 (DTIC)",
+     "doi": "",
+     "lizenz": "nicht geprüft",
+     "gelesen": "nein",
+     "bemerkung": "HTTP 403"
+    }
+   ],
+   "empfehlung": "Eigenvergleich bleibt, keine Anzeige von Fremdwerten. Falls Dienststandards gewünscht sind: Guide-5A bzw. DAFMAN 36-2905 von Hand laden, Rechte am Dokument prüfen und zweimal lesen."
+  },
+  {
+   "slug": "squat_jump",
+   "gruppe": "D",
+   "status": "variante_moeglich",
+   "kurzbefund": "Beide Haltezeiten sind publiziert. Für 2 s (90°, Hände an der Hüfte, optisch) gibt es frei lizenzierte Mittelwerte erwachsener Sportler nach Sportart und Niveau, meist mit n < 30; für 3 s Mittelwerte tunesischer Nachwuchs-Basketballer ohne n je Zelle. Beides taugt nur zur Orientierung, eine Norm mit Perzentilen fehlt. Der Katalogtext der App («drei Sekunden») widerspricht ihrer eigenen Vorschrift (2 s).",
+   "offene_angabe": {
+    "frage": "Haltezeit in der Hocke: 2 s oder 3 s?",
+    "antwort": "Die Originalquellen verwenden beides. Etwa 2 s: Jiménez-Reyes 2018 («about 2 s», 90°, Goniometer/Gummiband), ebenso Nishioka 2025 (2 s, 90°). 3 s: tunesische Referenzarbeiten Handball (10.3390/clinpract14010024) und Basketball (10.3390/children11111346). Es gibt also keine einzig richtige Angabe; die App-Vorschrift (2 s) ist belegt, der Katalogtext der App nennt noch «drei Sekunden» und widerspricht ihr.",
+    "fundstelle": "10.7717/peerj.5937, Methods; 10.1371/journal.pone.0331671, Procedures; 10.3390/children11111346, 2.3; 10.3390/clinpract14010024, Methods",
+    "geklaert": true
+   },
+   "varianten": [
+    {
+     "id": "squat_jump__halten2s_optisch",
+     "name": "Squat Jump, etwa 2 s Halten, optisches System",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "OptoJump Next (Microgate). Sprinter und Rugbyspieler wurden mit Kraftplatte (AMTI, Flugzeit) gemessen und sind hier nicht enthalten",
+      "ausgangsstellung": "stehend, dann Hocke ca. 90° Knie (80–100°)",
+      "ablauf": "Position ca. 2 s halten, ohne Ausholbewegung maximal springen; ohne Zusatzlast Hände an der Hüfte",
+      "last_strecke_zeit": "ohne Zusatzlast (Teil eines Lastprofils, Lasten randomisiert)",
+      "versuche_pause": "2 gültige Versuche je Last, 2 min Pause",
+      "wertung": "höchster Sprung",
+      "abbruch": "Versuch wiederholt bei Ausholbewegung oder nicht erfüllter Vorgabe",
+      "einheit": "m (Tabellenkopf nennt fälschlich cm)"
+     },
+     "protokoll_fundstelle": "Methods, Force–velocity–power profile in jumping",
+     "abweichung_app": [
+      "App: 3 Versuche, Quelle 2 gültige Versuche.",
+      "App lässt Matte, Platte, Video, Reichhöhe zu; Quelle optisch (Flugzeit).",
+      "Quelle: Sprünge im Rahmen eines Lastprofils in zufälliger Lastreihenfolge."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Haltezeit und Messverfahren als Felder; Vergleich nur bei optisch/2 s; Sportart, Niveau, Geschlecht.",
+     "quelle": {
+      "zitat": "Jiménez-Reyes P, Samozino P, García-Ramos A, et al. Relationship between vertical and horizontal force-velocity-power profiles in various sports and levels of practice. PeerJ 2018",
+      "doi": "10.7717/peerj.5937",
+      "pmid": "30479900",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzzeile im Volltext-XML (Creative Commons Attribution License); Crossref/Europe PMC cc by",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Sportler, vier Niveaus (Amateur bis international). Die Tabelle hier umfasst 12 der 14 Sportarten; Zellen n = 8–39, ausgewiesen wird die Gesamtstichprobe der Arbeit",
+      "n": 553,
+      "alter": "16–34 J. (Gesamtstichprobe; je Zelle nicht angegeben)",
+      "geschlecht": "333 m, 220 w laut Text; Werte nach Geschlecht getrennt",
+      "land": "Spanien (Ethikvotum Murcia)"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 2, Spalte SJ height",
+     "werte_csv": "squat_jump__halten2s_optisch.csv",
+     "quellenfehler": [
+      "Kopfzeile «SJ height (cm)», die Werte stehen in Metern (in der CSV als m; für die App mit 100 multiplizieren).",
+      "Basketball Männer: n je Niveau widerspricht sich zwischen Tab. 1 und Tab. 2 (12 und 16 vertauscht); die gemischte Zeile spricht für Tab. 1. In der CSV bleibt n dort leer.",
+      "Frauen: Zeilensumme 224, im Text 220.",
+      "Taekwondo gemischt gleich Karate gemischt, Fussball gemischt fälschlich «EL»: gemischte Zeilen nicht übernommen.",
+      "Sprint und Rugby aus dieser Variante gesperrt, weil nicht optisch gemessen."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Weiter gültig: alte Messungen mit gespeichertem Verfahren «optisches System», Händen an der Hüfte und 2 s Halten. Nicht: Messungen nach dem Katalogtext «drei Sekunden», mit Matte, Platte, Video oder Reichhöhe, und Messungen ohne Verfahrensangabe. Für den Eigenvergleich bleiben alle gleich durchgeführten Messungen gültig."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur bei Verfahren «optisches System» und bestätigter Haltezeit 2 s",
+      "Als Sportlergruppe mit Sportart, Niveau, Geschlecht und n beschriften; keine Norm, keine Perzentile ableiten",
+      "Werte sind auf 1 cm gerundet; Zellen mit n < 30 kennzeichnen",
+      "Niveaus und Sportarten nicht zusammenfassen"
+     ],
+     "lesestand": "Drittentscheid",
+     "pruefnotiz": "Alle Zeilen am Volltext gegen beide Lesungen abgeglichen (66 von 66 gleich), Spaltenzuordnung über die Tabellenköpfe bestätigt. Gemischte Zeilen aus den Einzelzeilen nachgerechnet: stimmig ausser Basketball-n und Taekwondo. Geändert: Sprint und Rugby (8 Werte) entfernt, Alter je Zelle geleert, n Basketball Männer geleert.",
+     "werte_anzahl": 58
+    },
+    {
+     "id": "squat_jump__halten3s_optisch",
+     "name": "Squat Jump 3 s Halten, optisches System (Nachwuchs-Basketball)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "Optojump (Microgate)",
+      "ausgangsstellung": "Knie etwa 90°; genaue Handposition nicht angegeben",
+      "ablauf": "3 s halten, ohne Ausholbewegung maximal springen, ohne Armeinsatz",
+      "last_strecke_zeit": "ohne Zusatzlast",
+      "versuche_pause": "2 Probesprünge, 3 Versuche, 2 min Pause",
+      "wertung": "höchster Versuch",
+      "abbruch": "gültig nur ohne Abwärtsbewegung",
+      "einheit": "cm"
+     },
+     "protokoll_fundstelle": "Methods 2.3, Vertical jump",
+     "abweichung_app": [
+      "Haltezeit 3 s statt 2 s.",
+      "Nur optisches Verfahren.",
+      "Armhaltung als «without the use of arms» beschrieben, Hände an der Hüfte nicht ausdrücklich.",
+      "Alle Sprünge mit 2 min Pause (App mindestens 30 s)."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Haltezeit erfassen; Alter/Geschlecht.",
+     "quelle": {
+      "zitat": "Aouichaoui C, Tounsi M, Racil G, et al. Age- and gender-specific reference values for physical performance in Tunisian youth basketball players. Children 2024",
+      "doi": "10.3390/children11111346",
+      "pmid": "39594921",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Europe PMC cc by; Crossref creativecommons.org/licenses/by/4.0",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Vereinsspieler Nachwuchs-Basketball, nach Angabe der Arbeit zufällig ausgewählt; n je Alterszelle nicht angegeben",
+      "n": 469,
+      "alter": "U13–U20 (Mittel 15,3 J.); Altersgrenzen der Klassen in Tab. 2 nicht angegeben",
+      "geschlecht": "239 m, 230 w",
+      "land": "Tunesien"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 2",
+     "werte_csv": "squat_jump__halten3s_optisch.csv",
+     "quellenfehler": [
+      "n je Zelle und Altersgrenzen der Klassen nicht angegeben.",
+      "Reliabilität: Variationskoeffizient mit einem Vertrauensintervall angegeben, das zu einem ICC gehört.",
+      "Andere Zelle derselben Tabelle fehlerhaft (20-m-Sprint Mädchen U15, SD grösser als das Mittel); die SJ-Zeilen sind unauffällig."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Nach heutiger Vorschrift (2 s) erhobene Messungen passen nicht. Nur Messungen, die nachweislich mit 3 s Halten und optischem System gemacht wurden, wären vergleichbar; das hat die App bisher nicht gespeichert."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur mit eigener Variante «3 s Halten» und optischem System",
+      "Als Nachwuchs-Basketball Tunesien beschriften, n je Zelle «nicht angegeben»",
+      "U-Klassen nicht in Lebensjahre umrechnen",
+      "Nicht mit der 2-s-Variante mischen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "16 von 16 Werten gleich gelesen und am Volltext bestätigt (Zeilen Jungen/Mädchen, Spalten U13–U20). Nachrangig: ohne n je Zelle keine Referenz.",
+     "werte_anzahl": 16
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Referenzwerte Handball 13–19 J. nach Reife, Clin Pract 2024 (3 s)",
+     "doi": "10.3390/clinpract14010024",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "Schon entschieden: nicht übernehmen (Plausibilität), Protokoll 3 s."
+    },
+    {
+     "zitat": "Normwerte Schulsport Mexiko (CMJ und SJ, ForceDecks, 5–16 J.), Front Sports Act Living 2026",
+     "doi": "10.3389/fspor.2026.1825451",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "Keine Werte übernommen: Haltezeit nicht angegeben, P10-Spalte der Jungen doppelt den Median und liegt über P25, n zählt offenbar Messungen statt Personen, widersprüchliche Angaben zum Zusatztraining."
+    },
+    {
+     "zitat": "Nikolaidis u. a. 2018, Fussball, SJ/CMJ nach Alter",
+     "doi": "10.3389/fphys.2018.01619",
+     "lizenz": "CC BY",
+     "gelesen": "voll (Methoden)",
+     "bemerkung": "Haltezeit nicht angegeben, 2 Versuche."
+    },
+    {
+     "zitat": "Arias-Álvarez u. a. 2026, chilenischer Nachwuchsfussball, SJ 2 s",
+     "doi": "10.3390/jfmk11030363",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "n = 24, keine Norm."
+    }
+   ],
+   "empfehlung": "Vorschrift bei 2 s belassen, Katalogtext («drei Sekunden») angleichen; Haltezeit als Angabe speichern. Referenz höchstens als Orientierung (Sportart/Niveau, optisch)."
+  },
+  {
    "slug": "trunk_peak_torque",
    "gruppe": "D",
    "status": "quelle_ungeprueft",
@@ -3798,6 +4913,171 @@
    "empfehlung": "Richtung, Winkelgeschwindigkeit, Gerät, Lage und Bewegungsumfang als Pflichtangaben erfassen. Volltext J Biomech von Hand beschaffen. Bis dahin nur Eigenvergleich bei gleicher Einstellung."
   },
   {
+   "slug": "wingate_30s",
+   "gruppe": "D",
+   "status": "variante_moeglich",
+   "kurzbefund": "Die App legt Bremslast, Ergometer und Startart nicht fest; deshalb passt heute keine Quelle. Mit einer festen Variante (7,5 % Körpermasse, mechanisch gebremst, stehender Start) werden Stufengrenzen polnischer Nationalkader im Eisschnelllauf (beide Geschlechter) als Orientierung nutzbar. Perzentile männlicher Fussballer (12 bis ≥22 J.) kommen als Orientierung hinzu, weil die Startart dort offen ist.",
+   "offene_angabe": {
+    "frage": "Startart (fliegend/stehend) in 10.3389/fphys.2018.01619?",
+    "antwort": "Nicht angegeben. Der Methodenteil nennt nur: so schnell wie möglich 30 s gegen Körpermasse × 0,075. Die Lücke lässt sich aus der Quelle nicht schliessen.",
+    "fundstelle": "Materials and Methods, Absatz «The WAnT was performed…»; Tab. 3",
+    "geklaert": false
+   },
+   "varianten": [
+    {
+     "id": "wingate_30s__monark75_stehend",
+     "name": "Wingate 7,5 %, stehender Start (Monark 874E)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "mechanisch gebremstes Ergometer Monark 874E, Rennrad-Pedale und -Sattel",
+      "ausgangsstellung": "im Sattel sitzend aus dem Stillstand, Kurbel ca. 45°, Füsse fixiert, Gesäss bleibt im Sattel; 3-s-Countdown und «Go»",
+      "ablauf": "5 min Aufwärmen mit 1,5–2,0 kg (m) bzw. 1,0–1,5 kg (w), 60–80 U/min, zwei Antritte 3–4 s; 4–5 min Pause; 30 s maximal",
+      "last_strecke_zeit": "7,5 % Körpermasse (auf 100 g), 30 s",
+      "versuche_pause": "ein Versuch je Termin; 4–5 min Ruhe nach dem Aufwärmen",
+      "wertung": "Spitze = höchste Leistung der schnellsten einzelnen Umdrehung (1000 Hz); Mittel über 30 s; W/kg",
+      "abbruch": "nicht angegeben",
+      "einheit": "W/kg"
+     },
+     "protokoll_fundstelle": "Methodology; Data processing",
+     "abweichung_app": [
+      "App legt keine Bremslast fest und speichert sie nicht als Feld (Quelle 7,5 %)",
+      "App-Schritte: beschleunigen, dann Last aufschalten (fliegend); Quelle: Start aus dem Stillstand mit aufliegender Last",
+      "App legt Ergometertyp und Bestimmung der Spitzenleistung nicht fest"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Pflichtfelder Bremslast (% Körpermasse), Ergometertyp, Startart, Bestimmung der Spitzenleistung; Anzeige W/kg (watts_per_kg der App ist die Mittelleistung)",
+     "quelle": {
+      "zitat": "Sitkowski u. a. Reference levels of mean and peak anaerobic power for male and female long-track speed skaters. Biol Sport 2025",
+      "doi": "10.5114/biolsport.2025.144407",
+      "pmid": "",
+      "lizenz": "CC BY (laut Volltext ohne Versionsnennung)",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "Junioren- und Senioren-Nationalkader Polens im Eisschnelllauf, 120 Personen, 213 Bestwerte je Altersklasse (m 12/26/41/44, w 14/25/28/23); einzelne Personen in mehreren Klassen",
+      "n": 213,
+      "alter": "13 bis ≥19",
+      "geschlecht": "72 m / 48 w (Bestwerte 123 / 90)",
+      "land": "Polen"
+     },
+     "referenzart": "grenzwerte",
+     "werte_fundstelle": "Tab. 1 (Männer), Tab. 2 (Frauen)",
+     "werte_csv": "wingate_30s__monark75_stehend.csv",
+     "quellenfehler": [
+      "Tab. 1, Mittelleistung Männer, Junior C, B und A: obere Grenze «High» und Grenze «Very high» widersprechen sich (Lücke, Überlappung, Lücke) – high_max und very_high_min gesperrt (6 Zellen)",
+      "Tab. 1, Mittelleistung Senior, «Very high» ohne «>» gedruckt; Wert schliesst an «High» an und stimmt rechnerisch, übernommen",
+      "Grenzwerte gehören an den äussersten Stufen beiden Seiten: very_high_min bedeutet «grösser als», very_low_max «kleiner als»"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte Wingate-Messungen der App enthalten weder Bremslast noch Ergometer noch Startart und gelten für diese Werte nicht. Ausnahme nur, wenn 7,5 %, mechanische Bremse und stehender Start durch Messprotokoll oder Gerätedatei nachträglich belegt sind. Untereinander bleiben alte Messungen Eigenvergleich, sofern Gerät und Last gleich waren."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur bei 7,5 % der Körpermasse, mechanisch gebremstem Ergometer mit Gewichtskorb und Start aus dem Stillstand",
+      "Als Elitewerte benennen: polnische Nationalkader Eisschnelllauf, Bestwert je Altersklasse – keine Bevölkerungsnorm",
+      "Stufen sind Mittel ± halbe SD-Schritte, keine Perzentile; Zellen mit n = 12–44",
+      "Mittelleistung Männer Junior C/B/A: Grenze zwischen «high» und «very high» fehlt; dort nicht zwischen beiden unterscheiden",
+      "Spitzenleistung nur vergleichen, wenn sie als schnellste einzelne Umdrehung bestimmt wurde"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 1 und 2 vollständig neu ausgelesen; Grenzen aus Mittel und SD nachgerechnet, alle übrigen stimmen auf ±0,02. Mittelleistung Männer: Die Erstlesung hatte die ganze Spalte weggelassen; freigegeben sind nun die widerspruchsfreien Grenzen (42 Zellen, Leser 2 und Drittlesung, in der CSV als «Drittentscheid» markiert). Gesperrt sind sechs widersprüchliche Zellen. Rechnerisch wäre jeweils high_max richtig und very_high_min falsch gedruckt; ohne Berichtigung der Quelle bleiben beide gesperrt. Statistiknamen vereinheitlicht (high_min, high_max …).",
+     "werte_anzahl": 186
+    },
+    {
+     "id": "wingate_30s__monark75_fussball",
+     "name": "Wingate 7,5 %, Fussball-Perzentile",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "Monark Ergomedic 874",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "10 min submaximal Rad, 10 min dynamisches Dehnen, 30 s maximal, verbale Anfeuerung",
+      "last_strecke_zeit": "Körpermasse × 0,075, 30 s",
+      "versuche_pause": "ein Test",
+      "wertung": "Spitze, Mittel (W, W/kg), Ermüdungsindex %; Intervall und Formel nicht angegeben",
+      "abbruch": "nicht angegeben",
+      "einheit": "W, W/kg, %"
+     },
+     "protokoll_fundstelle": "Materials and Methods; Tab. 3",
+     "abweichung_app": [
+      "App legt keine Bremslast und kein Ergometer fest",
+      "App: fliegender Ablauf mit Aufschalten der Last; Quelle nennt die Startart nicht",
+      "Aufwärmen der Quelle 10 min Rad plus 10 min dynamisches Dehnen, App 5–10 min mit Antritten",
+      "Formel des Ermüdungsindex in der Quelle nicht angegeben"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Bremslast und Ergometer erfassen; Perzentil nur als Orientierung",
+     "quelle": {
+      "zitat": "Nikolaidis u. a. Normative Data of the Wingate Anaerobic Test in 1 Year Age Groups of Male Soccer Players. Front Physiol 2018;9:1619",
+      "doi": "10.3389/fphys.2018.01619",
+      "pmid": "30498457",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext und Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme/Korrektur laut Crossref, OpenAlex, Europe PMC (erneut geprüft)"
+     },
+     "population": {
+      "beschreibung": "Fussballer aus Vereinen der Region Athen (3./4. Liga bzw. Nachwuchs), Messjahre 2009–2018; Tab. 3 umfasst 977 (12 bis ≥22 J.)",
+      "n": 995,
+      "alter": "12 bis ≥22 (Tab. 3)",
+      "geschlecht": "m",
+      "land": "Griechenland"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Tab. 3 (Spitzen- und Mittelleistung), n aus Tab. 2",
+     "werte_csv": "wingate_30s__monark75_fussball.csv",
+     "quellenfehler": [
+      "Ermüdungsindex ohne Formel – alle Perzentile gesperrt; ein höheres Perzentil hiesse dort zudem mehr Abfall",
+      "Abstract: «Hundred and ninety five» statt 995",
+      "Teilstichprobe 190 im Text, 192 in Tab. 1",
+      "Altersspanne uneinheitlich (bis 35 bzw. 39 J.); alter_bis der Gruppe ≥22 leer",
+      "Tab. 2: SD des Alters ≥22 als «.7» gedruckt, Ziffer fehlt vermutlich"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Alte Wingate-Messungen der App enthalten weder Bremslast noch Ergometer noch Startart und gelten für diese Werte nicht. Ausnahme nur, wenn 7,5 % und mechanische Bremse durch Messprotokoll oder Gerätedatei nachträglich belegt sind. Untereinander bleiben alte Messungen Eigenvergleich, sofern Gerät und Last gleich waren."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur männliche Fussballer; Kollektiv nennen (Region Athen, 3./4. Liga und Nachwuchs)",
+      "Nur bei 7,5 % der Körpermasse auf mechanisch gebremstem Ergometer",
+      "Startart und Zeitfenster der Spitzenleistung sind in der Quelle offen: Spitzenleistung nur mit diesem Hinweis, vorrangig Mittelleistung verwenden",
+      "Kein Vergleich des Ermüdungsindex",
+      "P5 und P95 bei kleinen Zellen (18–21 J., n = 28–53) nicht einzeln deuten"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 3 im Volltext-XML und unabhängig im Verlags-PDF gelesen: gleich; alle Reihen monoton; n-Summe aus Tab. 2 ergibt 995, davon 977 in Tab. 3. Ermüdungsindex (77 Werte) gesperrt, weil die Quelle keine Formel nennt; die App rechnet (Spitze − Minimum)/Spitze. Startart bleibt am Volltext ungeklärt.",
+     "werte_anzahl": 308
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Ozkaya u. a. Sports 2018 (10 % Last, fliegender Start, Reliabilität; Vorarbeit C02)",
+     "doi": "10.3390/sports6020031",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "Vorarbeit",
+     "bemerkung": "andere Last – nicht mit 7,5 % vergleichen"
+    },
+    {
+     "zitat": "Attia u. a. PLoS One 2014 (7,5 %, stehender Start, Reliabilität; Vorarbeit C02)",
+     "doi": "10.1371/journal.pone.0114444",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "Vorarbeit",
+     "bemerkung": "nur Reliabilität"
+    },
+    {
+     "zitat": "Ramírez-Vélez u. a. J Strength Cond Res 2016; Zupan u. a. 2009 (Perzentile m/w)",
+     "doi": "",
+     "lizenz": "nicht frei/ungeprüft",
+     "gelesen": "nein",
+     "bemerkung": "nur Verweis"
+    }
+   ],
+   "empfehlung": "Variante «7,5 %, mechanisch gebremst, stehender Start» mit Pflichtfeldern anbieten; die heutige Vorschrift (beschleunigen, dann Last aufschalten) bleibt als getrennter fliegender Ablauf Eigenvergleich. Für Frauen gibt es frei nur die Eliteorientierung Eisschnelllauf."
+  },
+  {
    "slug": "chin_up_max_reps",
    "gruppe": "Z2",
    "status": "keine_quelle",
@@ -3808,12 +5088,523 @@
    "empfehlung": "Beim Eigenvergleich bleiben; Werte nie aus dem Obergriff (Norwegen) übertragen."
   },
   {
+   "slug": "countermovement_jump",
+   "gruppe": "Z2",
+   "status": "fremdvergleich_nutzbar",
+   "kurzbefund": "Das heutige Protokoll (Hände an der Hüfte, drei Versuche, bester) passt streng zu Lesinski (optisch, Elite-Nachwuchs 12–15 J.) und im Wesentlichen zu Koivunen (Kontaktmatte, nur Mittel und SD); beide sind bereits entschieden und werden hier nur verwiesen. Neu ist eine eigene Variante mit freiem Armschwung (optisch, 7–17 J., Perzentile). Verfahren und Rechenweg unterscheiden sich um mehrere Zentimeter und dürfen nicht gemischt werden.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "countermovement_jump__optisch_lesinski",
+     "name": "CMJ wie heute, optisches System (Lesinski, Bestand)",
+     "status": "fremdvergleich_nutzbar",
+     "protokoll": {
+      "geraet": "Optojump (Microgate)",
+      "ausgangsstellung": "aufrechter Stand, Füsse schulterbreit, Hände an der Hüfte, mit Schuhen",
+      "ablauf": "Ausholbewegung, unmittelbar gefolgt vom explosiven Absprung, so hoch wie möglich",
+      "last_strecke_zeit": "ohne Last",
+      "versuche_pause": "3 Versuche; Pause nicht angegeben",
+      "wertung": "bester Versuch (Sprunghöhe)",
+      "abbruch": "nicht angegeben",
+      "einheit": "cm"
+     },
+     "protokoll_fundstelle": "Methods, CMJ und DJ",
+     "abweichung_app": [
+      "Keine im Ablauf; gilt nur beim Verfahren «optisches System».",
+      "Pausenlänge der Quelle nicht angegeben."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Verfahren erfassen (ist in der Einbauliste vorgesehen).",
+     "quelle": {
+      "zitat": "Lesinski M, et al. Maturation-, age-, and sex-specific anthropometric and physical fitness percentiles of German elite young athletes. PLoS One 2020",
+      "doi": "10.1371/journal.pone.0237423",
+      "pmid": "32790710",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Crossref by/4.0, OpenAlex und Europe PMC cc by",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Sportschul-Athleten verschiedener Sportarten (Elite-Nachwuchs); Gesamtstichprobe der Arbeit 703, CMJ-Alterszellen n = 42–86",
+      "n": 703,
+      "alter": "12–15 J. (Perzentile)",
+      "geschlecht": "m, w",
+      "land": "Deutschland"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Table 3 (P20–P80); Werte liegen in docs/forschung/blindlesung/lesinski_cmj.csv",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Jungen 12 J.: obere Grenze des Vertrauensintervalls in Table 1 falsch, nicht übernehmen (Drittentscheid, Rohdaten nachgerechnet).",
+      "Drop Jump derselben Arbeit bleibt gesperrt."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "ja",
+      "begruendung": "Weiter gültig: alle CMJ-Messungen mit gespeichertem Verfahren «optisches System» und Händen an der Hüfte, Alter 12–15. Nicht: Matte, Platte, Video, Reichhöhe, Messungen ohne Verfahrensangabe oder mit Armschwung."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Werte liegen in docs/forschung/blindlesung/lesinski_cmj.csv und sind dort als passend entschieden; hier bewusst keine zweite Tabelle",
+      "Nur Verfahren «optisches System», 12–15 Jahre, als Elite-Nachwuchs (Sportschule) beschriften"
+     ],
+     "lesestand": "Drittentscheid",
+     "pruefnotiz": "Protokoll am Volltext selbst gelesen: Hände an der Hüfte, 3 Versuche, bester, optisch – deckt sich mit der App. Stichprobe der Perzentile (12 J., beide Geschlechter) am Volltext gleich. Früherer Eintrag mischte Lesinski und Koivunen und ist jetzt getrennt."
+    },
+    {
+     "id": "countermovement_jump__matte_koivunen",
+     "name": "CMJ wie heute, Kontaktmatte (Koivunen, Bestand)",
+     "status": "fremdvergleich_nutzbar",
+     "protokoll": {
+      "geraet": "Kontaktmatte, Höhe aus der Flugzeit",
+      "ausgangsstellung": "Hände an der Hüfte, Blick geradeaus",
+      "ablauf": "CMJ so hoch wie möglich",
+      "last_strecke_zeit": "ohne Last",
+      "versuche_pause": "Fussball/Floorball 3 Versuche; übrige Datensätze 3–5 oder 3–6; 30 s Pause (für den Events-Datensatz angegeben)",
+      "wertung": "bester Versuch",
+      "abbruch": "Versuche mit fehlerhafter Technik (z. B. Kniebeugung bei der Landung) verworfen",
+      "einheit": "cm"
+     },
+     "protokoll_fundstelle": "Methods, CMJ measurement",
+     "abweichung_app": [
+      "Fussball/Floorball-Datensatz (bis 20 J. der weitaus grösste Teil) stimmt mit der App überein; die übrigen Datensätze lassen bis 5 oder 6 Versuche zu.",
+      "Nur Verfahren Kontaktmatte."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Verfahren erfassen (ist in der Einbauliste vorgesehen).",
+     "quelle": {
+      "zitat": "Koivunen et al. Effect of age and sex on lower extremity power production capacity throughout the lifespan based on 30 217 Finnish participant data. Scand J Med Sci Sports 2026",
+      "doi": "10.1111/sms.70322",
+      "pmid": "42316776",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext CC BY 4.0, Crossref by/4.0, Europe PMC cc by",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Fünf gepoolte finnische Datensätze, Gelegenheitsstichproben; bis 20 J. überwiegend Fussball/Floorball, Frauen 46–55 J. überwiegend eine Menopause-Kohorte",
+      "n": 30217,
+      "alter": "6–75 J.",
+      "geschlecht": "24 804 m, 5 413 w",
+      "land": "Finnland"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Table 1 und 2; Auszug in docs/forschung/dossiers/C06-sprung-sprint-agilitaet.md, Abschnitt 4.1",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Nur eine Jahreszahl im Text falsch, n-Summen stimmen (Drittentscheid).",
+      "Kleine Erwachsenenzellen, zum Teil n < 30."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "ja",
+      "begruendung": "Weiter gültig: alle CMJ-Messungen mit gespeichertem Verfahren «Kontaktmatte» und Händen an der Hüfte. Nicht: optisch, Platte, Video, Reichhöhe oder ohne Verfahrensangabe."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Werte liegen in docs/forschung/dossiers/C06-sprung-sprint-agilitaet.md, Abschnitt 4.1, und sind dort als verwendbar entschieden; hier bewusst keine zweite Tabelle",
+      "Nur Kontaktmatte; nur Mittel und SD, keine Perzentile ableiten; Zellen mit n < 30 nicht anzeigen",
+      "Ab 21 Jahren nur als Orientierung (kleine, nicht repräsentative Zellen)"
+     ],
+     "lesestand": "Drittentscheid",
+     "pruefnotiz": "Volltext nachgeladen und Protokoll selbst gelesen; Versuchszahl je Datensatz ergänzt. Tabellenwerte hier nicht erneut verglichen."
+    },
+    {
+     "id": "countermovement_jump__armschwung_optisch",
+     "name": "CMJ mit freiem Armschwung (Abalakov), optisches System",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "Optojump (Microgate), harter Boden, Sportschuhe",
+      "ausgangsstellung": "aufrechter Stand, Füsse parallel zwischen den Leisten",
+      "ablauf": "Ausholbewegung ohne Pause, freier Armschwung, stabile Landung, kein Versetzen",
+      "last_strecke_zeit": "ohne Last; Höhe aus Flugzeit",
+      "versuche_pause": "3 Versuche, 1 min Pause; Aufwärmen mit Übungssprüngen",
+      "wertung": "bester Versuch, auf 0,1 cm",
+      "abbruch": "Versuch ungültig bei Vor-/Rückverlagerung oder instabiler Landung",
+      "einheit": "cm"
+     },
+     "protokoll_fundstelle": "Materials and methods, Procedures",
+     "abweichung_app": [
+      "App: Hände an der Hüfte; Quelle: freier Armschwung.",
+      "Nur optisches Verfahren.",
+      "Quelle: 1 min Pause (App mindestens 30 s)."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Eigene Testvariante bzw. Feld «Armschwung ja/nein» plus Verfahren; Alter und Geschlecht.",
+     "quelle": {
+      "zitat": "Moreno-Gonzalez L, Manzano-Carrasco S, Felipe JL, et al. Normative reference values for the vertical jump test in sport-participating children and adolescents in Spain. BMC Pediatr 2026 (Article in Press)",
+      "doi": "10.1186/s12887-026-07796-1",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Abschnitt «Rights and permissions» im PDF: CC BY 4.0; Crossref-Lizenzfeld",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Gelegenheitsstichprobe sporttreibender Kinder/Jugendlicher aus einer Region Zentralspaniens (mind. 1 h an 2 Tagen/Woche); n je Jahrgang und Geschlecht 100–227",
+      "n": 3525,
+      "alter": "6–17 J.",
+      "geschlecht": "2076 m, 1449 w",
+      "land": "Spanien"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Table 1 (Mittel, SD, n), Table 2 (Jungen), Table 3 (Mädchen): P1–P99",
+     "werte_csv": "countermovement_jump__armschwung_optisch.csv",
+     "quellenfehler": [
+      "Vorabfassung («Article in Press», auch beim Abruf am 22.12.2026); die Endfassung ersetzt sie.",
+      "Alter 6: Rohmittel und P50 sind zwischen Jungen und Mädchen spiegelbildlich. Der Unterschied ist klein und auch durch die Glättung erklärbar, eine Vertauschung aber nicht auszuschliessen: Alter 6 ist für beide Geschlechter ganz gesperrt (22 Werte).",
+      "Jungen 15 J.: Modell-P50 liegt 1,7 cm über dem Rohmittel, 16 J.: 1,8 cm darunter (je etwa drei Standardfehler). Folge der Glättung, kein Lesefehler.",
+      "Die Perzentile sind für das ganze Lebensjahr vorhergesagt, obwohl der Tabellenkopf Spannen wie «7.0–7.9» nennt."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Keine alte CMJ-Messung gilt hier: Die App schreibt Hände an der Hüfte vor, mit Armschwung springt man höher. Auch alte Messungen ohne Angabe zur Armhaltung nicht umdeuten oder umrechnen."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur als eigene Variante «mit Armschwung»; nie mit «Hände an der Hüfte» vermischen, auch nicht im Verlauf",
+      "Nur Verfahren «optisches System», 7–17 Jahre",
+      "Vor Freigabe Endfassung der Arbeit gegen die Tabelle prüfen",
+      "Beschriftung: sporttreibende Kinder und Jugendliche aus Zentralspanien, keine Bevölkerungsnorm",
+      "P1, P3, P97 und P99 nicht anzeigen (Modellränder bei n um 100–230 je Jahr)",
+      "Modellperzentile und Rohmittel nicht in einer Anzeige mischen"
+     ],
+     "lesestand": "Drittentscheid",
+     "pruefnotiz": "264 von 264 Werten gleich gelesen; alle drei Tabellen selbst am PDF-Text gelesen, Abbildungen 1 und 2 passen zu den Tabellen. Perzentile in jeder Zeile monoton, n je Geschlecht ergibt 2076 und 1449. Geändert: Alter 6 gesperrt, Rohwerte und Modellperzentile als getrennte Kennzahlen.",
+     "werte_anzahl": 242
+    },
+    {
+     "id": "countermovement_jump__kraftplatte_impuls_rugby",
+     "name": "CMJ Hände an der Hüfte, Kraftplatte (Impuls), Mittel aus 3 – Rugby-League-Profis",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "eine Kraftplatte Kistler 9286AA, 1000 Hz",
+      "ausgangsstellung": "aufrecht, 1 s ruhig, Hände an der Hüfte",
+      "ablauf": "Ausholtiefe frei, so schnell und hoch wie möglich; Höhe aus Absprunggeschwindigkeit",
+      "last_strecke_zeit": "ohne Last",
+      "versuche_pause": "3 Versuche, etwa 1 min Pause",
+      "wertung": "Mittel der 3 Versuche",
+      "abbruch": "nicht angegeben",
+      "einheit": "cm"
+     },
+     "protokoll_fundstelle": "Materials and Methods",
+     "abweichung_app": [
+      "App wertet den besten Versuch, Quelle das Mittel aus drei.",
+      "Quelle nur Impulsmethode; die App speichert «Kraftplatte» ohne Rechenweg."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Verfahren «Kraftplatte» nach Rechenweg (Impuls/Flugzeit) unterscheiden; alle drei Versuche speichern, damit ein Mittel gebildet werden kann.",
+     "quelle": {
+      "zitat": "McMahon JJ, Ripley NJ, Comfort P. Force plate-derived countermovement jump normative data and benchmarks for professional rugby league players. Sensors 2022",
+      "doi": "10.3390/s22228669",
+      "pmid": "36433265",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext, Crossref by/4.0, OpenAlex und Europe PMC cc by",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Profis der Super League (59) und Championship (62), erste Woche der Vorbereitung; 66 Stürmer, 55 Hintermannschaft",
+      "n": 121,
+      "alter": "25 ± 4 J.",
+      "geschlecht": "m",
+      "land": "England"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Results (Text)",
+     "werte_csv": "countermovement_jump__kraftplatte_impuls_rugby.csv",
+     "quellenfehler": [],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Weiter gültig nur Kraftplatten-Messungen, deren Sprunghöhe nachweislich nach der Impulsmethode berechnet wurde und bei denen alle Versuche vorliegen. Der gespeicherte Bestwert liegt systematisch zu hoch. Nicht: Matte, optisch, Video, Reichhöhe, Flugzeit auf der Platte oder ohne Verfahrensangabe."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur Kraftplatte mit Impulsmethode, gleiche Wertung wie die Quelle",
+      "Als Profigruppe beschriften, keine Einordnung für Freizeitsportler, keine Perzentile ableiten",
+      "Rugby- und Basketballgruppe nie zusammenfassen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Werte im Ergebnistext selbst gelesen (Zuordnung Stürmer/Hintermannschaft stimmt), beide Lesungen gleich. Geändert: von der NCAA-Gruppe getrennt, weil Kollektiv, Wertung und Quelle verschieden sind.",
+     "werte_anzahl": 4
+    },
+    {
+     "id": "countermovement_jump__kraftplatte_impuls_ncaa",
+     "name": "CMJ Hände an der Hüfte, Kraftplatte (Impuls), Mittel der 2 besten – NCAA-I-Basketball",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "Hawkin Dynamics Gen5, zwei Kraftplatten, 1000 Hz",
+      "ausgangsstellung": "aufrecht, 1 s ruhig, Hände an der Hüfte",
+      "ablauf": "Ausholtiefe frei, so schnell und hoch wie möglich; Höhe aus Absprunggeschwindigkeit",
+      "last_strecke_zeit": "ohne Last",
+      "versuche_pause": "3 Versuche, mindestens 10 s Pause",
+      "wertung": "Mittel der zwei höchsten Versuche; bei zu frühem Bewegungsbeginn der andere gültige",
+      "abbruch": "Versuche mit zu frühem Bewegungsbeginn nicht gewertet",
+      "einheit": "m"
+     },
+     "protokoll_fundstelle": "Force Plate-Derived CMJ Test; Statistical Analysis",
+     "abweichung_app": [
+      "App wertet den besten Versuch, Quelle das Mittel der zwei besten.",
+      "Quelle nur Impulsmethode; die App speichert «Kraftplatte» ohne Rechenweg.",
+      "Pause der Quelle mindestens 10 s (App mindestens 30 s)."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Verfahren «Kraftplatte» nach Rechenweg (Impuls/Flugzeit) unterscheiden; alle drei Versuche speichern, damit ein Mittel gebildet werden kann.",
+     "quelle": {
+      "zitat": "Berberet D, et al. Unlocking basketball athletic performance: force plate-derived countermovement jump normative reference values from seven NCAA Division-I Power Five men’s college basketball teams. Int J Strength Cond 2024",
+      "doi": "10.47206/ijsc.v4i1.354",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Seitenfuss des PDF CC BY 4.0, Crossref by/4.0, OpenAlex cc-by",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Sieben College-Mannschaften (NCAA Division I, Power Five), Vorsaison 2023/24; 37 Forwards, 55 Guards; 4 Center ohne Sprungwerte",
+      "n": 92,
+      "alter": "etwa 21 J. (Forwards 21,1 ± 1,7; Guards 20,9 ± 1,5)",
+      "geschlecht": "m",
+      "land": "USA"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Table 3, Zeile Jump Height",
+     "werte_csv": "countermovement_jump__kraftplatte_impuls_ncaa.csv",
+     "quellenfehler": [
+      "Andere Zeilen derselben Tabelle unplausibel (relative Bremskraft, Vorzeichen der Bremsgeschwindigkeit); nicht übernommen."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Weiter gültig nur Kraftplatten-Messungen, deren Sprunghöhe nachweislich nach der Impulsmethode berechnet wurde und bei denen alle Versuche vorliegen. Der gespeicherte Bestwert liegt systematisch zu hoch. Nicht: Matte, optisch, Video, Reichhöhe, Flugzeit auf der Platte oder ohne Verfahrensangabe."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur Kraftplatte mit Impulsmethode, gleiche Wertung wie die Quelle",
+      "Als Profigruppe beschriften, keine Einordnung für Freizeitsportler, keine Perzentile ableiten",
+      "Rugby- und Basketballgruppe nie zusammenfassen",
+      "Quelle in Metern, App in cm"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tabellenzeile selbst gelesen, Spalten Forwards/Guards stimmen, beide Lesungen gleich; Lizenz jetzt auch über Crossref bestätigt (war offen).",
+     "werte_anzahl": 4
+    },
+    {
+     "id": "countermovement_jump__verfahren_matte_platte",
+     "name": "Verfahrensunterschied Kontaktmatte gegen Kraftplatte (kein eigener Test)",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "Kontaktmatte SmartJump auf Kraftplatte VALD ForceDecks",
+      "ausgangsstellung": "Hände an der Hüfte",
+      "ablauf": "CMJ (bei Ruf auch SJ), gleichzeitige Messung",
+      "last_strecke_zeit": "ohne Last",
+      "versuche_pause": "3 Versuche je Sprungform, 30 s Pause",
+      "wertung": "Versuch mit der grössten Höhe laut Kraftplatte",
+      "abbruch": "nicht angegeben",
+      "einheit": "cm"
+     },
+     "protokoll_fundstelle": "Methods",
+     "abweichung_app": [
+      "Keine Norm: belegt nur, dass die Verfahren nicht austauschbar sind."
+     ],
+     "umsetzbar": false,
+     "app_bedarf": "Verfahren bei jeder Messung speichern; nie zwischen Verfahren «besser/schlechter» sagen. Keine Umrechnung anwenden.",
+     "quelle": {
+      "zitat": "Ruf L, et al. Concurrent validity of countermovement and squat jump height assessed with a contact mat and force platform in professional soccer players. Front Sports Act Living 2024",
+      "doi": "10.3389/fspor.2024.1437230",
+      "pmid": "39045566",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext, Crossref by/4.0, Europe PMC cc by",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Profis eines deutschen Fussballvereins",
+      "n": 23,
+      "alter": "25,9 ± 5,3 J.",
+      "geschlecht": "m",
+      "land": "Deutschland"
+     },
+     "referenzart": "nur_reliabilitaet",
+     "werte_fundstelle": "Abstract und Results (Text)",
+     "werte_csv": "countermovement_jump__verfahren_matte_platte.csv",
+     "quellenfehler": [
+      "Richtung der Differenz nur aus der Diskussion ersichtlich (Matte höher als Platte).",
+      "n = 23, ein Gerätepaar.",
+      "ICC-Intervall SJ (Flugzeit/Flugzeit): Punktschätzer gleich oberer Grenze; nicht übernommen."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Belegt, dass alte Messungen mit verschiedenen Verfahren nicht untereinander vergleichbar sind; Messungen ohne Verfahrensangabe keinem Verfahren zuordnen."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Nur als Beleg für die Trennung nach Verfahren; keine Umrechnung zwischen Verfahren anwenden",
+      "Nie als Referenz oder Messfehler einer Einzelperson anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Zahlen im Abstract selbst gelesen, beide Lesungen gleich. Geändert: CMJ und Squat Jump als eigene Kennzahlen getrennt, von der Volleyballstudie getrennt.",
+     "werte_anzahl": 12
+    },
+    {
+     "id": "countermovement_jump__verfahren_video_imu",
+     "name": "Verfahrensunterschied Video-App und Bewegungssensor gegen Kraftplatte (kein eigener Test)",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "VALD ForceDecks (Impuls) gegen MyJump Lab 3 (240 fps) und Baiobit-IMU",
+      "ausgangsstellung": "Hände an der Hüfte",
+      "ablauf": "beidbeiniger CMJ, gleichzeitige Messung",
+      "last_strecke_zeit": "ohne Last",
+      "versuche_pause": "3 beidbeinige CMJ, 30 s Pause; zwei Sitzungen zusammengelegt",
+      "wertung": "Mittel der gültigen Versuche",
+      "abbruch": "Wiederholung bei falscher Technik",
+      "einheit": "cm"
+     },
+     "protokoll_fundstelle": "Methods; Table 1 mit Fussnote",
+     "abweichung_app": [
+      "Keine Norm: belegt nur, dass die Verfahren nicht austauschbar sind."
+     ],
+     "umsetzbar": false,
+     "app_bedarf": "Verfahren bei jeder Messung speichern; nie zwischen Verfahren «besser/schlechter» sagen. Keine Umrechnung anwenden.",
+     "quelle": {
+      "zitat": "Wilczyński B, et al. Agreement and reliability of force-plate, smartphone-based, and wearable-sensor countermovement jump assessments for neuromuscular monitoring in male professional volleyball players. Front Physiol 2026",
+      "doi": "10.3389/fphys.2026.1902583",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext, Crossref by/4.0, Europe PMC cc by",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Profis eines polnischen Volleyballvereins; 24 bzw. 22 Beobachtungen von 13 bzw. 12 Personen",
+      "n": 13,
+      "alter": "nicht geprüft (auch unter 18-Jährige möglich)",
+      "geschlecht": "m",
+      "land": "Polen"
+     },
+     "referenzart": "nur_reliabilitaet",
+     "werte_fundstelle": "Table 1, Zeilen CMJ",
+     "werte_csv": "countermovement_jump__verfahren_video_imu.csv",
+     "quellenfehler": [
+      "Grenzen der Übereinstimmung berücksichtigen die Messwiederholung je Person in der Hauptanalyse nicht.",
+      "Sehr kleine Gruppe."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Belegt, dass alte Messungen mit verschiedenen Verfahren nicht untereinander vergleichbar sind; Messungen ohne Verfahrensangabe keinem Verfahren zuordnen."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Nur als Beleg für die Trennung nach Verfahren; keine Umrechnung zwischen Verfahren anwenden",
+      "Nie als Referenz oder Messfehler einer Einzelperson anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tabellenzeilen selbst gelesen. Geändert: n von Personen auf Beobachtungen berichtigt (24 und 22), Personen in der Gruppenangabe.",
+     "werte_anzahl": 6
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Kjær u. a. 2016 (Kraftplattform, Hände an der Hüfte, bester von 3; Ausholbewegung und Rechenweg nicht genannt)",
+     "doi": "10.1186/s13102-016-0059-4",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll inkl. Anhang",
+     "bemerkung": "Als CMJ weiter offen (liste-a)."
+    },
+    {
+     "zitat": "Schulsport Mexiko, CMJ ohne Armschwung, Kraftplatte, 5–16 J.",
+     "doi": "10.3389/fspor.2026.1825451",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "Rechenweg und Handhaltung nicht angegeben, innere Widersprüche; keine Werte."
+    },
+    {
+     "zitat": "Gençoğlu u. a. 2023, Meta-Analyse My Jump",
+     "doi": "10.1038/s41598-023-46935-x",
+     "lizenz": "CC BY",
+     "gelesen": "nur Vorarbeit C06",
+     "bemerkung": "Validität App gegen Kraftplatte."
+    },
+    {
+     "zitat": "Petrigna u. a. 2019, Übersicht CMJ/SJ-Testverfahren Jugendlicher",
+     "doi": "10.3389/fphys.2019.01384",
+     "lizenz": "CC BY",
+     "gelesen": "teilweise",
+     "bemerkung": "Zeigt Uneinheitlichkeit der Protokolle."
+    }
+   ],
+   "empfehlung": "Verfahren immer erfassen und Lesinski/Koivunen wie geplant binden. «CMJ mit Armschwung» als eigene Variante anbieten, Freigabe erst nach Abgleich mit der Endfassung. Kraftplattenwerte nur als Orientierung für die jeweilige Profigruppe."
+  },
+  {
    "slug": "grip_strength",
    "gruppe": "Z2",
    "status": "variante_moeglich",
-   "kurzbefund": "Die App schreibt in der Kurzanleitung stehend mit 90° Ellbogen vor, in der Vorschrift «Sitz oder definierte Standposition», und speichert die Haltung nicht. Zu Stehen mit 90° Ellbogen passt keine geprüfte Quelle. Tomkinson (schon in der App, ab 20 Jahren nur Orientierung) gilt für sitzend mit gebeugtem Ellbogen und das Maximum beider Hände. Stehend mit hängendem Arm ist eine eigene Messvariante mit eigenen Werten.",
+   "kurzbefund": "Die App schreibt in der Kurzanleitung stehend mit 90° Ellbogen vor, in der Vorschrift «Sitz oder definierte Standposition», und speichert die Haltung nicht; zu Stehen mit 90° passt keine geprüfte Quelle. Für stehend mit gestrecktem Arm gibt es mit GenoFit (Irland, 18–79 Jahre, 9431 Personen, CC BY 4.0) nun freie Perzentile für das Mittel der Bestwerte beider Hände. Tomkinson (schon in der App, heute nur Orientierung) gilt nur für sitzend mit gebeugtem Ellbogen und das Maximum beider Hände.",
    "offene_angabe": null,
    "varianten": [
+    {
+     "id": "grip_strength__stehend_genofit",
+     "name": "Stehend, Arm gestreckt an der Seite, Mittel der Bestwerte beider Hände (GenoFit, Irland)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "digitales Jamar-Handdynamometer; Griffweite so, dass das mittlere Fingerglied etwa 90° zum Griff steht",
+      "ausgangsstellung": "stehend, Arm gestreckt an der Seite; Handgelenkstellung und Abstand zum Körper nicht angegeben",
+      "ablauf": "maximaler Druck mit beiden Händen; Reihenfolge und Anfeuerung nicht angegeben",
+      "last_strecke_zeit": "je Versuch mindestens 3 s",
+      "versuche_pause": "2 je Hand; Pause nicht angegeben",
+      "wertung": "Mittel aus dem höchsten Wert der rechten und dem höchsten Wert der linken Hand",
+      "abbruch": "nicht angegeben",
+      "einheit": "kg"
+     },
+     "protokoll_fundstelle": "Methods, Abschnitt «Grip strength testing»",
+     "abweichung_app": [
+      "App-Kurzanleitung: Ellbogen 90°; Quelle Arm gestreckt an der Seite",
+      "App 3 Versuche je Hand; Quelle 2 (mit 3 Versuchen fällt der Bestwert eher etwas höher aus)",
+      "App wertet je Hand, zweite Hand freiwillig; Quelle Mittel beider Bestwerte",
+      "App lässt den Gerätetyp offen; Quelle digitales Jamar",
+      "App-Pause 30–60 s; Quelle ohne Angabe"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Haltung «stehend, Arm gestreckt» erfassen, beide Hände Pflicht, 2 Versuche je Hand, Kennzahl Mittel der Bestwerte, Gerätetyp",
+     "quelle": {
+      "zitat": "Grip strength performance from 9431 participants of the GenoFit study: normative data and associated factors. GeroScience 2021;43:2533–2546 (PMC8599604)",
+      "doi": "10.1007/s11357-021-00410-5",
+      "pmid": "34213693",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext; Crossref (Verlagsfassung), OpenAlex und Europe PMC übereinstimmend; Tab. 2 ohne abweichende Quellenzeile",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "kein Vermerk (Crossref, OpenAlex, Europe PMC)"
+     },
+     "population": {
+      "beschreibung": "Erwachsene der GenoFit-Studie, zwei Kliniken in Irland, 2017–2020; ohne Beeinträchtigungen, die Muskelkraft oder -masse betreffen. Keine Zufallsstichprobe beschrieben; laut Autoren womöglich eher gesund, Bildung etwas über dem Landesschnitt. Herkunft nicht ausgewiesen",
+      "n": 9431,
+      "alter": "18–92 (Männer 18–92, Frauen 18–87); freigegebene Klassen 18–29 bis 70–79",
+      "geschlecht": "m/w",
+      "land": "Irland"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Tab. 2, S. 2537",
+     "werte_csv": "grip_strength__stehend_genofit.csv",
+     "quellenfehler": [
+      "Klassen ab 80 Jahren weggelassen (17 Männer, 13 Frauen; die Quelle nennt dort selbst keine Perzentile)",
+      "Ob die Perzentile in Tab. 2 je Altersklasse ausgezählt oder aus geglätteten Kurven stammen, ist nicht angegeben",
+      "Die Diskussion nennt den höchsten Mittelwert der Frauen 0,1 kg tiefer als Tab. 2 und Results; Tab. 2 gilt",
+      "Tab. 1: Die Gesamt-SD der Griffkraft über beide Geschlechter gleicht der von VO2max und passt nicht zu den Geschlechtswerten; nicht übernommen"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Bisherige App-Werte: Ellbogen laut Anleitung 90°, Haltung nicht gespeichert. Nur wenn eine Notiz «stehend, Arm gestreckt» belegt und beide Hände erfasst sind, lässt sich die Kennzahl nachbilden; sonst bleiben sie Eigenvergleich."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur bei erfasster Haltung «stehend, Arm gestreckt an der Seite» und Werten beider Hände",
+      "Kennzahl: Mittel aus Bestwert rechts und Bestwert links; nicht Maximum, Summe oder Einzelhand",
+      "Nur 18–79 Jahre; Zeile «alle Altersklassen» nicht zur Einordnung verwenden",
+      "Als «Studienteilnehmende Irland 2017–2020» benennen, nicht als repräsentative Bevölkerung",
+      "Gerätetyp erfassen; Quelle nutzt ein digitales Jamar",
+      "Quelle warnt: Perzentile stammen aus einem Querschnitt und sollen nicht den Verlauf einer Person beurteilen; Verlauf nur gegen den Messfehler",
+      "Nicht mit Japan, Kjær oder Tomkinson mischen; keine Sarkopenie-Grenzen aus der Quelle anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 2 in der Verlagsfassung (PDF) gegen den XML-Text geprüft: Spalten und Werte gleich. Beide Lesungen stimmen in allen 130 Werten überein. Perzentile durchgehend monoton, Klassen-n ergeben 4051 und 5380, mit n gewichtete Mittel treffen die Gesamtzeilen. Vier Werte der Klassen ab 80 (n < 30) entfernt, 126 freigegeben.",
+     "werte_anzahl": 126
+    },
     {
      "id": "grip_strength__stehend_nhanes",
      "name": "NHANES: stehend, Arm gestreckt am Körper, 3 je Hand, beste Hand",
@@ -4110,13 +5901,6 @@
    ],
    "weitere_quellen": [
     {
-     "zitat": "Grip strength performance from 9431 participants of the GenoFit study: normative data and associated factors, GeroScience 2021 (PMC8599604)",
-     "doi": "10.1007/s11357-021-00410-5",
-     "lizenz": "CC BY 4.0 (Volltext, Crossref)",
-     "gelesen": "voll (Methoden und Tabellenkopf)",
-     "bemerkung": "Beste neue Spur für die Fassung «stehend»: Irland, 18–92 Jahre, digitales Jamar, stehend, Arm gestreckt an der Seite, 2 Versuche je Hand (mindestens 3 s), Mittel der Bestwerte beider Hände; Tab. 2 mit P5–P95, Mittel und SD je Geschlecht und Altersklasse, ohne Herkunftsgliederung. Noch keine zwei Lesungen, deshalb keine Werte. Studienteilnehmende, keine Zufallsstichprobe."
-    },
-    {
      "zitat": "Normative Data on Grip Strength in a Population-Based Study with Adjusting Confounding Factors: Sixth Korea National Health and Nutrition Examination Survey (2014–2015), Int J Environ Res Public Health 2019;16:2235 (PMC6616518)",
      "doi": "10.3390/ijerph16122235",
      "lizenz": "CC BY 4.0",
@@ -4152,7 +5936,7 @@
      "bemerkung": "keine Werte übernommen; Volltext-XML nicht abrufbar"
     }
    ],
-   "empfehlung": "Zwei getrennte Fassungen mit Pflichtangabe der Haltung: (1) sitzend, Ellbogen gebeugt, beide Hände, Maximum → Tomkinson; (2) stehend, Arm hängt gestreckt, beide Hände, Mittel der Bestwerte → Japan als Orientierung. Für (2) zuerst GenoFit (Irland) zweitlesen: gleiche Kennzahl, Perzentile, keine Herkunftsangabe nötig. Stehend mit 90° bleibt Eigenvergleich."
+   "empfehlung": "Zwei getrennte Fassungen mit Pflichtangabe der Haltung und beiden Händen: (1) stehend, Arm gestreckt, Mittel der Bestwerte → GenoFit ab 18 Jahren als Referenz, Japan als Orientierung für 6–17 Jahre; (2) sitzend, Ellbogen gebeugt, Maximum beider Hände → Tomkinson ab 20 Jahren. Stehend mit 90° bleibt Eigenvergleich."
   },
   {
    "slug": "pull_up_max_reps",
@@ -4314,6 +6098,153 @@
    "empfehlung": "Obergriff strikt als eigene Fassung mit gespeicherter Griffart festschreiben und Norwegen für 17–21 Jahre anbieten. Unterhalb der ersten Zelle nur den Bereich nennen, keinen Perzentilwert."
   },
   {
+   "slug": "vertical_jump_reach",
+   "gruppe": "Z2",
+   "status": "variante_moeglich",
+   "kurzbefund": "«Aus dem Stand» und «mit Anlaufschritt» sind zwei verschiedene Tests, die App speichert den Unterschied nicht. Für den Sprung aus dem Stand mit Kreidemarke liefert Kjær (Norwegen, 20–64 J.) freie, an den Rohdaten bestätigte Werte; Versuchszahl, Wertung und Armschwung sind nicht berichtet, daher nur Orientierung. Die Werte aus dem NBA Draft Combine bleiben wegen der Rechte an den Ausgangsdaten ein Verweis.",
+   "offene_angabe": {
+    "frage": "Kjær 2016: genaue Ausführung und Versuchszahl des Vertical Jump?",
+    "antwort": "Anhang (Additional file 1): seitlich an der Wand mit frei gewähltem Fuss, Reichhöhe mit Kreide markieren, dann einen Fuss Abstand zur Wand, so hoch wie möglich springen und am höchsten Punkt markieren; Differenz auf den nächsten cm. Versuchszahl, Wertung, Armschwung und Pause sind NICHT angegeben (nur für Griffkraft und Kraftplattform steht «best of three»). Die Rohdatendatei enthält je Person nur einen VJ-Wert. Das zitierte Suni-Protokoll (Dissertation 2000) war nicht abrufbar.",
+    "fundstelle": "10.1186/s13102-016-0059-4, Additional file 1, Abschnitt Muscular power; Additional file 2, Spalte «VJ (cm)»",
+    "geklaert": false
+   },
+   "varianten": [
+    {
+     "id": "vertical_jump_reach__kjaer_stand",
+     "name": "Reichhöhe an der Wand aus dem Stand (Kjær)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "Wand, Kreide, Massband",
+      "ausgangsstellung": "mit frei gewähltem Fuss an der Wand stehend Reichhöhe markieren; zum Sprung einen Fuss von der Wand entfernt («one foot away»)",
+      "ablauf": "aus dem Stand so hoch wie möglich springen, am höchsten Punkt markieren",
+      "last_strecke_zeit": "kein Anlauf",
+      "versuche_pause": "nicht angegeben",
+      "wertung": "nicht angegeben",
+      "abbruch": "nicht angegeben",
+      "einheit": "cm, auf 1 cm gemessen"
+     },
+     "protokoll_fundstelle": "Additional file 1, Muscular power",
+     "abweichung_app": [
+      "App erlaubt auch einen Anlaufschritt; Quelle beschreibt den Sprung aus dem Stand.",
+      "App: 3 Versuche, bester; Quelle: Versuchszahl und Wertung nicht angegeben.",
+      "Armschwung in der Quelle nicht angegeben.",
+      "App lässt weitere Verfahren zu; Quelle nur Kreidemarke an der Wand."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Pflichtfeld «aus dem Stand / mit Anlaufschritt»; Verfahren Reichhöhe.",
+     "quelle": {
+      "zitat": "Kjær IG u. a. Normative values for musculoskeletal- and neuromotor fitness in apparently healthy Norwegian adults. BMC Sports Sci Med Rehabil 2016",
+      "doi": "10.1186/s13102-016-0059-4",
+      "pmid": "27891234",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext CC BY 4.0, Daten CC0; Europe PMC und OpenAlex cc by. Eine Kopie im Hochschul-Repositorium trägt NC-SA; massgeblich ist die Verlagsfassung",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Zufallsauswahl aus dem Bevölkerungsregister, augenscheinlich gesund; Gesamtstudie 726, Vertikalsprung nur an ausgewählten Testzentren (237 w, 247 m)",
+      "n": 484,
+      "alter": "20–64 J. in ganzen Jahren (jüngste Person 20,99, älteste 64,97)",
+      "geschlecht": "m, w",
+      "land": "Norwegen"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Table 2, Zeilen Vertical jump: Mittel, SD, Q1, Q3",
+     "werte_csv": "vertical_jump_reach__kjaer_stand.csv",
+     "quellenfehler": [
+      "20–29 J.: nur 16 Frauen und 25 Männer.",
+      "Geringe Teilnahme in der ersten Studienphase (32 %), nach Angabe der Arbeit eher zu gute Werte.",
+      "Altersspanne im Abstract 20–65, in Tabelle und Daten 20,0–64,9."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Weiter gültig: nur Messungen mit Verfahren «Reichhöhe», wenn nachträglich bestätigt ist, dass aus dem Stand gesprungen wurde. Nicht: Messungen mit Anlaufschritt, ohne Angabe Stand/Anlauf (bisher nicht gespeichert) oder mit Matte, Platte, optisch, Video."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "App auf «aus dem Stand» festlegen oder Stand/Anlauf als Pflichtangabe erfassen",
+      "Hinweis anzeigen: Versuchszahl, Wertung und Armschwung der Quelle nicht berichtet",
+      "Nur Verfahren «Reichhöhe»; Lebensjahr 20–64, ganze Jahre",
+      "20–29 J. (n < 30) kennzeichnen oder nicht anzeigen",
+      "Nur Mittel, SD, P25 und P75; keine weiteren Perzentile ableiten"
+     ],
+     "lesestand": "Drittentscheid",
+     "pruefnotiz": "48 von 48 Werten gleich; scheinbare Abweichungen im Vergleich waren nur Schreibweisen (Q1/p25, 29,9/29). Zusätzlich aus den Rohdaten (Additional file 2) nachgerechnet: n, Mittel, SD und Quartile aller zwölf Gruppen stimmen auf Rundung. Kennung auf kjaer_stand gesetzt, Tabelle ergänzt, Altersgrenzen auf ganze Jahre.",
+     "werte_anzahl": 48
+    },
+    {
+     "id": "vertical_jump_reach__vertec_stand",
+     "name": "Standing vertical leap am Vertec (NBA Combine)",
+     "status": "nutzungsstatus_ungeklaert",
+     "protokoll": {
+      "geraet": "Vertec; Standreichhöhe per Massband",
+      "ausgangsstellung": "Stand; Armhaltung nicht angegeben",
+      "ablauf": "senkrecht ohne Anlauf so hoch wie möglich, Vertec berühren",
+      "last_strecke_zeit": "kein Anlauf",
+      "versuche_pause": "nicht angegeben",
+      "wertung": "nicht angegeben",
+      "abbruch": "nicht angegeben",
+      "einheit": "m (Sprungreichhöhe minus Standreichhöhe)"
+     },
+     "protokoll_fundstelle": "Table 1",
+     "abweichung_app": [
+      "Gerät Vertec statt Wand.",
+      "Versuche/Wertung der Quelle unbekannt.",
+      "Armeinsatz nicht beschrieben.",
+      "App erlaubt Anlaufschritt."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Feld Stand/Anlauf, Gerät (Vertec/Wand), Position; Vergleich nur Basketball-Elite kennzeichnen.",
+     "quelle": {
+      "zitat": "Ogata H, Henderson FJ, Yamashita D. Position-specific benchmarks for jump and reach metrics in the NBA draft combine. Int J Strength Cond 2026",
+      "doi": "10.47206/ijsc.v6i1.496",
+      "pmid": "",
+      "lizenz": "Artikel CC BY 4.0; Rechte an den Ausgangsdaten ungeklärt",
+      "lizenz_beleg": "Seitenfuss des PDF und Crossref: CC BY 4.0. Gegenläufig: Nutzungsbedingungen der Datenquelle, https://www.nba.com/termsofuse, Abschnitt 9",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Teilnehmer NBA Draft Combine 2004/05 bis 2022/23; Daten laut Arbeit von der offiziellen NBA-Website; je Position PG 213, SG 260, SF 198, PF 264, C 113",
+      "n": 1048,
+      "alter": "mindestens 19 J. im Draft-Jahr; Altersverteilung nicht angegeben",
+      "geschlecht": "m",
+      "land": "USA (Liga; Herkunft gemischt, nicht angegeben)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Table 5 (P5–P95 in Fünferschritten)",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Perzentile sind Bootstrap-Schätzwerte; die Zeilen 0 und 100 sind Grenzen eines 95-%-Intervalls, nicht Minimum und Maximum.",
+      "Versuchszahl und Wertung nicht angegeben; das offizielle Testprotokoll ist laut Arbeit nicht öffentlich.",
+      "Datenherkunft: offizielle Statistikseite der Liga. Deren Nutzungsbedingungen (Abschnitt «NBA Statistics», abgerufen am 22.12.2026) erlauben nur Berichterstattung oder private, nicht kommerzielle Nutzung mit Quellennennung. Das steht der CC-BY-Lizenz des Artikels für eine kommerzielle App entgegen."
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Nach einer Freigabe nur Reichhöhen-Messungen, die sicher aus dem Stand gemacht wurden; alte Messungen ohne diese Angabe nicht."
+     },
+     "einbau": "nur_verweis",
+     "einbau_auflagen": [
+      "Gesperrt, bis der Nutzer die Rechte an den Ausgangsdaten entschieden hat (Artikel CC BY 4.0, Datenherkunft nur nicht kommerziell)",
+      "Bei Freigabe: Elite-Vergleichsgruppe (Draft-Kandidaten) benennen, Position ausweisen, Zeilen 0 und 100 nie als Extremwerte zeigen, Liga- und Markenzeichen nicht verwenden",
+      "Offene Versuchszahl und Wertung anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Beide Lesungen gleich (95 von 95), Tabellenseite als Bild geprüft: Spalten PG, SG, SF, PF, C stimmen, alle Reihen monoton, P50 passt zu den Lagewerten in Table 2. Einwand betrifft nur die Rechte: wegen des Widerspruchs keine Werte ausgegeben. Geändert: Status und Einbau herabgestuft."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Zuverlässigkeit Vertec gegen My Jump, PeerJ 2018",
+     "doi": "10.7717/peerj.4669",
+     "lizenz": "CC BY (nicht geprüft)",
+     "gelesen": "nein",
+     "bemerkung": "Nur Titel gefunden."
+    }
+   ],
+   "empfehlung": "Ablauf auf «aus dem Stand» festlegen (oder als Pflichtfeld erfassen); Anlaufsprünge gehören zu approach_vertical_jump. Kjær mit Hinweis «Versuchszahl nicht berichtet»."
+  },
+  {
    "slug": "weighted_pull_up_1rm",
    "gruppe": "Z2",
    "status": "keine_quelle",
@@ -4342,7 +6273,7 @@
    "slug": "swim_100m",
    "gruppe": "Zusatz",
    "status": "variante_moeglich",
-   "kurzbefund": "Born u. a. 2022 (CC BY 4.0) liefert für 100 m Freistil Perzentile je Geschlecht und Alter (11–20, 21–26 Jahre), getrennt nach Quer- und Längsschnitt. Es sind Jahresbestzeiten aus offiziellen Wettkämpfen auf der 25-m-Bahn. Die App misst eine Testzeit aus dem Startsprung ohne festes Feld für Bahnlänge und Wettkampf; nutzbar erst mit der zusätzlichen Variante. Die Werte sind von einem Leser auf zwei maschinellen Wegen ausgelesen, eine unabhängige Zweitlesung fehlt. Der Test gehört zur Sitzung der Gruppe B.",
+   "kurzbefund": "Born u. a. 2022 (CC BY 4.0) liefert für 100 m Freistil Perzentile je Geschlecht und Alter (11–20, 21–26 Jahre), getrennt nach Quer- und Längsschnitt. Es sind Jahresbestzeiten aus offiziellen Wettkämpfen auf der 25-m-Bahn. Die App misst eine Testzeit aus dem Startsprung ohne festes Feld für Bahnlänge und Wettkampf; nutzbar erst mit der zusätzlichen Variante. Zwei unabhängige Lesungen stimmen in allen 660 Werten überein. Der Test gehört zur Sitzung der Gruppe B.",
    "offene_angabe": null,
    "varianten": [
     {
@@ -4398,9 +6329,8 @@
       "vergleichbar": "bedingt",
       "begruendung": "Eigenvergleich: bisherige Messungen gelten weiter bei gleicher Bahnlänge und Startart. Fremdvergleich: nur Einträge, deren Notiz die 25-m-Bahn belegt und die nachträglich als offizielles Wettkampfergebnis bestätigt werden. Alle übrigen alten Einträge (Testzeiten, 50-m-Bahn, ohne Notiz): nein."
      },
-     "einbau": "orientierung",
+     "einbau": "referenz",
      "einbau_auflagen": [
-      "Vor dem Einbau als Referenz unabhängige Zweitlesung nachholen; danach ist die Einstufung «referenz» wie bei 50 m und 400 m gerechtfertigt",
       "Nur für ausdrücklich als offizielle Wettkampfzeit auf der 25-m-Bahn gekennzeichnete Einträge; nie für Trainings- oder Testzeiten, nie für die 50-m-Bahn",
       "Als Wettkampfwerte europäischer Vereins- und Leistungsschwimmender (LEN-Datenbank 2003–2019) beschriften, nicht als Bevölkerungsnorm",
       "Querschnitt und Längsschnitt sind verschiedene Kollektive: nie mischen, mitteln oder nahtlos wechseln. Standard = Querschnitt; Längsschnitt nur gesondert als «Schwimmende, die mit 21–26 Jahren noch aktiv waren»",
@@ -4410,8 +6340,8 @@
       "Anzeige auf P5–P95 begrenzen («unter P5» / «über P95»), da n je Zelle fehlt",
       "Quellenangabe mit CC BY 4.0 und Hinweis auf Auswahl und Rundung"
      ],
-     "lesestand": "eine",
-     "pruefnotiz": "Zwei maschinelle Auslesungen desselben Lesers (openpyxl; direkt aus Blatt-XML und sharedStrings): alle 4356 Perzentilzellen der vier Blätter FR_100 gleich, daraus 660 Zeilen. Das ist keine unabhängige Zweitlesung. Die Blattstruktur (Spalten, Alter, Geschlecht, Quer/Längs) ist über 3300 zweifach gelesene Nachbarwerte derselben Datei bestätigt; zusätzlich 48 Mittelwerte der Artikel-Tabellen 1 und 2 aus den 200-m-Blättern nachgerechnet. Alle 99 Perzentile je Altersstufe streng monoton, C99 = kürzeste Zeit. Einstufung «orientierung» allein wegen des Lesestands.",
+     "lesestand": "zwei",
+     "pruefnotiz": "Zwei maschinelle Auslesungen desselben Lesers (openpyxl; direkt aus Blatt-XML und sharedStrings): alle 4356 Perzentilzellen der vier Blätter FR_100 gleich, daraus 660 Zeilen. Danach unabhängige Zweitlesung durch einen anderen Leser: 660 von 660 Werten gleich. Die Blattstruktur (Spalten, Alter, Geschlecht, Quer/Längs) ist über 3300 zweifach gelesene Nachbarwerte derselben Datei bestätigt; zusätzlich 48 Mittelwerte der Artikel-Tabellen 1 und 2 aus den 200-m-Blättern nachgerechnet. Alle 99 Perzentile je Altersstufe streng monoton, C99 = kürzeste Zeit. Einstufung daher «referenz» wie bei 50 m und 400 m.",
      "werte_anzahl": 660
     }
    ],
@@ -4424,7 +6354,7 @@
      "bemerkung": "Langbahn-Gegenstück; Lizenz verhindert Übernahme, nur Verweis."
     }
    ],
-   "empfehlung": "Variante «offizielle Wettkampfzeit, 25 m» mit den Querschnitt-Perzentilen, sobald die Zweitlesung vorliegt; Bahnlänge und Wettkampfmerkmal als feste Felder ergänzen. Abstimmung mit der Sitzung der Gruppe B nötig."
+   "empfehlung": "Variante «offizielle Wettkampfzeit, 25 m» mit den Querschnitt-Perzentilen; Bahnlänge und Wettkampfmerkmal als feste Felder ergänzen. Abstimmung mit der Sitzung der Gruppe B nötig."
   },
   {
    "slug": "swim_400m",

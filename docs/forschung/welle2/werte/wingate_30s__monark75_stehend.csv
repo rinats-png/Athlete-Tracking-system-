@@ -1,0 +1,187 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,very_high_min,12.33,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,very_high_min,13.39,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,very_high_min,13.43,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,very_high_min,14.25,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,very_high_min,10.94,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,high_min,12.05,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,high_max,12.33,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,high_min,13.03,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,high_max,13.39,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,high_min,13.11,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,high_max,13.43,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,high_min,13.80,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,high_max,14.25,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,high_min,9.73,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,high_min,10.31,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,high_min,10.26,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,high_min,10.65,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,high_max,10.94,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,above_average_min,11.76,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,above_average_max,12.04,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,above_average_min,12.65,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,above_average_max,13.02,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,above_average_min,12.77,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,above_average_max,13.10,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,above_average_min,13.34,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,above_average_max,13.79,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,above_average_min,9.56,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,above_average_max,9.72,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,above_average_min,10.06,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,above_average_max,10.30,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,above_average_min,10.05,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,above_average_max,10.25,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,above_average_min,10.36,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,above_average_max,10.64,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,average_min,11.16,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,average_max,11.75,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,average_min,11.89,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,average_max,12.64,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,average_min,12.09,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,average_max,12.76,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,average_min,12.40,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,average_max,13.33,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,average_min,9.21,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,average_max,9.55,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,average_min,9.55,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,average_max,10.05,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,average_min,9.61,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,average_max,10.04,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,average_min,9.76,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,average_max,10.35,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,below_average_min,10.87,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,below_average_max,11.15,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,below_average_min,11.52,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,below_average_max,11.88,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,below_average_min,11.76,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,below_average_max,12.08,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,below_average_min,11.94,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,below_average_max,12.39,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,below_average_min,9.04,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,below_average_max,9.20,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,below_average_min,9.30,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,below_average_max,9.54,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,below_average_min,9.40,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,below_average_max,9.60,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,below_average_min,9.47,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,below_average_max,9.75,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,low_min,10.58,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,low_max,10.86,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,low_min,11.15,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,low_max,11.51,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,low_min,11.43,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,low_max,11.75,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,low_min,11.48,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,low_max,11.93,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,low_min,8.87,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,low_max,9.03,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,low_min,9.05,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,low_max,9.29,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,low_min,9.18,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,low_max,9.39,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,low_min,9.18,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,low_max,9.46,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,very_low_max,10.58,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,very_low_max,11.15,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,very_low_max,11.43,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,very_low_max,11.48,zwei
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",12,very_low_max,8.87,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",26,very_low_max,9.05,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",41,very_low_max,9.18,Drittentscheid
+10.5114/biolsport.2025.144407,Table 1,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,m,19,,"Eisschnelllauf Nationalkader Polen, Senior",44,very_low_max,9.18,Drittentscheid
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,very_high_min,11.18,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,very_high_min,11.81,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,very_high_min,12.14,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,very_high_min,12.16,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,very_high_min,9.05,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,very_high_min,9.43,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,very_high_min,9.49,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,very_high_min,9.69,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,high_min,10.85,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,high_max,11.18,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,high_min,11.40,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,high_max,11.81,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,high_min,11.74,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,high_max,12.14,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,high_min,11.80,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,high_max,12.16,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,high_min,8.80,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,high_max,9.05,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,high_min,9.15,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,high_max,9.43,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,high_min,9.21,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,high_max,9.49,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,high_min,9.42,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,high_max,9.69,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,above_average_min,10.52,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,above_average_max,10.84,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,above_average_min,10.97,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,above_average_max,11.39,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,above_average_min,11.32,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,above_average_max,11.73,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,above_average_min,11.42,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,above_average_max,11.79,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,above_average_min,8.54,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,above_average_max,8.79,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,above_average_min,8.85,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,above_average_max,9.14,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,above_average_min,8.91,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,above_average_max,9.20,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,above_average_min,9.13,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,above_average_max,9.41,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,average_min,9.84,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,average_max,10.51,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,average_min,10.11,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,average_max,10.96,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,average_min,10.48,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,average_max,11.31,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,average_min,10.66,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,average_max,11.41,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,average_min,8.02,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,average_max,8.53,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,average_min,8.25,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,average_max,8.84,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,average_min,8.31,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,average_max,8.90,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,average_min,8.55,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,average_max,9.12,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,below_average_min,9.50,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,below_average_max,9.83,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,below_average_min,9.69,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,below_average_max,10.10,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,below_average_min,10.06,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,below_average_max,10.47,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,below_average_min,10.29,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,below_average_max,10.65,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,below_average_min,7.77,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,below_average_max,8.01,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,below_average_min,7.95,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,below_average_max,8.24,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,below_average_min,8.02,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,below_average_max,8.30,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,below_average_min,8.26,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,below_average_max,8.54,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,low_min,9.17,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,low_max,9.49,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,low_min,9.26,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,low_max,9.68,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,low_min,9.65,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,low_max,10.05,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,low_min,9.92,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,low_max,10.28,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,low_min,7.51,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,low_max,7.76,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,low_min,7.65,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,low_max,7.94,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,low_min,7.72,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,low_max,8.01,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,low_min,7.97,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,low_max,8.25,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,very_low_max,9.17,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,very_low_max,9.26,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,very_low_max,9.65,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_peak,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,very_low_max,9.92,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,13,14,"Eisschnelllauf Nationalkader Polen, Junior C",14,very_low_max,7.51,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,15,16,"Eisschnelllauf Nationalkader Polen, Junior B",25,very_low_max,7.65,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,17,18,"Eisschnelllauf Nationalkader Polen, Junior A",28,very_low_max,7.72,zwei
+10.5114/biolsport.2025.144407,Table 2,wingate_30s,monark75_stehend,watts_per_kg_mean,W/kg,w,19,,"Eisschnelllauf Nationalkader Polen, Senior",23,very_low_max,7.97,zwei
