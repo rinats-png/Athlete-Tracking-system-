@@ -65,7 +65,7 @@ export function exerciseKeyOf(exerciseId: string | null, name: string, legacyOf:
 const workoutKey = (e: StoredWorkout['exercises'][number]) => (e.exerciseKey && e.exerciseKey !== 'custom' ? `l:${e.exerciseKey}` : `n:${e.customName.trim().toLowerCase()}`)
 
 /** Wert einer Übung in einer Einheit: bester e1RM (mit Gewicht) oder Wiederholungen gesamt. */
-function valueOf(sets: { weightKg: number | null; reps: number | null; rir: number | null }[]): { metric: SummaryMetric; value: number } | null {
+function valueOf(sets: { weightKg: number | null; reps: number | null; rir: number | null; rirOver5?: boolean }[]): { metric: SummaryMetric; value: number } | null {
   // Dieselbe Grenze wie Trainingslog und Bestwerte: Wdh + RIR ≤ 10 (R11.4).
   const loaded = sets.filter((s) => s.weightKg != null && s.weightKg > 0 && s.reps != null && e1rmReliable(s))
   if (loaded.length > 0) {
@@ -94,7 +94,7 @@ export function summarizeSession(sets: SetLogEntry[], history: StoredWorkout[], 
     for (const w of ordered) {
       const ex = w.exercises.filter((e) => workoutKey(e) === key)
       if (ex.length === 0) continue
-      const v = valueOf(ex.flatMap((e) => e.sets.filter(isWorkSet).map((x) => ({ weightKg: x.weightKg, reps: x.reps, rir: x.rir }))))
+      const v = valueOf(ex.flatMap((e) => e.sets.filter(isWorkSet).map((x) => ({ weightKg: x.weightKg, reps: x.reps, rir: x.rir, rirOver5: x.rirOver5 }))))
       if (v && v.metric === now.metric) series.push({ day: w.day, value: v.value })
     }
     const previous = series.at(-1) ?? null

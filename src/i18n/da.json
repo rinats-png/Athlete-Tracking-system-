@@ -1252,6 +1252,7 @@
       "repeatSet": "Gentag sæt",
       "newSet": "Tomt sæt",
       "e1rmUnsure": "(usikker over 10 gent. + RIR, ikke en rekord)",
+      "rirOver5": "Mere end 5 i reserve: ingen e1RM-vurdering",
       "duration": "Varighed",
       "rpe": "Anstrengelse (RPE 1–10)",
       "toDiary": "Indgår i dagens dagbog som pas med {{load}} AU.",

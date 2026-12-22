@@ -1,3 +1,4 @@
+import { workoutSetSchema } from '../src/lib/store/schema'
 import { expect, test } from '@playwright/test'
 
 import { loadSpike, loadSummary } from '../src/domain/load'
@@ -1730,7 +1731,6 @@ test.describe('Training', () => {
   })
 
   test('C-54 Mangel: RIR über 5 wird im Log zu «keine Angabe» und ergibt einen e1RM', () => {
-    test.fail(true, 'Mangel M-C12: RIR 6–10 verworfen, Log rechnet mit RIR 0')
     const entered = logSet(1, 100, 5, 7)
     // Anstrengung 12: laut eigener Grenze keine verlässliche Schätzung
     expect(summarizeSession([entered], [], () => 'back_squat').exercises[0].metric).toBe('reps')
@@ -2482,4 +2482,12 @@ test.describe('Rückblick und Bericht', () => {
     expect(focusOutcome({ ...focus, createdAt: `${TODAY}T23:00:00.000Z` }, results)).toEqual({ result: null, change: null })
     expect(focusOutcome({ ...focus, dimension: null }, results)).toEqual({ result: null, change: null })
   })
+})
+
+test('M-C12: «mehr als 5 in Reserve» übersteht das Schema, eine ältere App behält den Satz', () => {
+  const set = { id: 's1', weightKg: 100, reps: 5, rir: null, rirOver5: true }
+  expect(workoutSetSchema.parse(set).rirOver5).toBe(true)
+  // Die ältere Fassung kennt das Feld nicht: sie übergeht es und behält den Satz.
+  const old = workoutSetSchema.omit({ rirOver5: true }).parse(set)
+  expect(old).toMatchObject({ id: 's1', weightKg: 100, reps: 5, rir: null })
 })

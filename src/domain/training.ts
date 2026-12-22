@@ -52,8 +52,8 @@ export const E1RM_RELIABLE_MAX_REPS = 10
 export const setEffort = (set: Pick<StoredWorkoutSet, 'reps' | 'rir'>): number => (set.reps ?? 0) + (set.rir ?? 0)
 
 /** Liegt der Satz im belegten Bereich der e1RM-Schätzung (1 bis 10 Wdh + RIR)? */
-export const e1rmReliable = (set: Pick<StoredWorkoutSet, 'reps' | 'rir'>): boolean =>
-  (set.reps ?? 0) >= 1 && setEffort(set) <= E1RM_RELIABLE_MAX_REPS
+export const e1rmReliable = (set: Pick<StoredWorkoutSet, 'reps' | 'rir' | 'rirOver5'>): boolean =>
+  !set.rirOver5 && (set.reps ?? 0) >= 1 && setEffort(set) <= E1RM_RELIABLE_MAX_REPS
 
 /** Epley mit RIR. Ein Satz mit 1 Wdh bei RIR 0 IST der 1RM — dann keine Formel. */
 // Epley-Faustformel, Originalarbeit nicht geprüft; RIR-Zusatz ist eine Heuristik von KYDON.
@@ -101,7 +101,7 @@ export function isTimedSet(set: Pick<StoredWorkoutSet, 'reps' | 'durationS' | 'd
 }
 
 /** Zählt der Satz für Bestwert, Verlauf und Blockvergleich? Last UND belegter Wiederholungsbereich. */
-const countsForBest = (set: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir' | 'kind'>): boolean => hasLoad(set) && e1rmReliable(set)
+const countsForBest = (set: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir' | 'rirOver5' | 'kind'>): boolean => hasLoad(set) && e1rmReliable(set)
 
 /** Bester e1RM einer Übung innerhalb einer Einheit, oder null ohne belastete Sätze im belegten Bereich. */
 export function bestE1rmInWorkout(workout: StoredWorkout, exerciseKey: string): number | null {

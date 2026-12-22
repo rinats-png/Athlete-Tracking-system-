@@ -300,6 +300,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
             ...(!(s.reps != null && s.reps >= 1) && s.durationS != null && s.durationS >= 1 && s.durationS <= 36000 ? { durationS: Math.round(s.durationS) } : {}),
             ...(!(s.reps != null && s.reps >= 1) && s.distanceM != null && s.distanceM >= 1 && s.distanceM <= 100000 ? { distanceM: Math.round(s.distanceM) } : {}),
             rir: s.rir != null && s.rir >= 0 && s.rir <= 5 ? s.rir : null,
+            ...(s.rir != null && s.rir > 5 ? { rirOver5: true } : {}),
             ...(s.kind ? { kind: s.kind } : {}),
           }
         }),

@@ -1252,6 +1252,7 @@
       "repeatSet": "Repeat set",
       "newSet": "Empty set",
       "e1rmUnsure": "(uncertain above 10 reps + RIR, not a best)",
+      "rirOver5": "More than 5 in reserve: no e1RM estimate",
       "duration": "Duration",
       "rpe": "Effort (RPE 1–10)",
       "toDiary": "Goes into that day's diary as a session with {{load}} AU.",

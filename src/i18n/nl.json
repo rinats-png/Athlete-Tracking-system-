@@ -1252,6 +1252,7 @@
       "repeatSet": "Set herhalen",
       "newSet": "Lege set",
       "e1rmUnsure": "(onzeker boven 10 herh. + RIR, geen record)",
+      "rirOver5": "Meer dan 5 in reserve: geen e1RM-schatting",
       "duration": "Duur",
       "rpe": "Inspanning (RPE 1–10)",
       "toDiary": "Gaat in het dagboek van die dag als sessie met {{load}} AU.",
