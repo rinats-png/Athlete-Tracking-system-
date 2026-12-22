@@ -6,6 +6,7 @@ export { countPending, resolveConflict, syncOnce } from '../src/lib/supabase/syn
 export { claimStore, markAthleteDeleted, openTabFor, readSyncState, releaseStore } from '../src/lib/supabase/syncState'
 export { aiConsentState, grantAiConsent, retryPendingWithdrawal, withdrawAiConsent } from '../src/lib/aiConsent'
 export * as nebenwege from './ausgehendEingang'
+export { sharePayload } from '../src/lib/health/share'
 export { setSensitiveConsent } from '../src/lib/supabase/sensitiveConsent'
 export { syncHealthOnce } from '../src/lib/supabase/healthSync'
 export { mergeHealth } from '../src/lib/health/sync'

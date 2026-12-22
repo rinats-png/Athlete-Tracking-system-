@@ -59,7 +59,9 @@ Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und
 | Eine ältere App-Fassung zeigt nach Widerruf und neuer Einwilligung weiter «widerrufen», bis sie aktualisiert ist; sie löscht deshalb nichts | Auslieferung |
 | Wird ein ganzer Athlet gelöscht, bleiben seine verschlüsselten Zeilen in `health_entries` stehen: der Auslöser `athlete_document_tombstone` leert nur die Zeitreihen. Braucht eine Migration | Betreiber |
 | Ein Gerät, das länger als 90 Tage ohne Netz war, bringt Gelöschtes zurück: so lange bleibt der Löschvermerk auf dem Server | Betreiber |
-| Freigaben an Trainer (`health_shares`) sind Abschriften. Ob sie nach Löschung und Widerruf nachgezogen werden, ist nicht geprüft | Entwicklung |
+| Freigaben an Trainer (`health_shares`): Widerruf und Löschen der Person ziehen sie zurück. Wird nur ein einzelner Eintrag gelöscht, bleibt er in der Abschrift, bis sie aufgefrischt oder entzogen wird (so steht es am Bildschirm). Mitnehmen? | Betreiber |
+| Das Gesundheitsprofil liegt hinter der Stufe Elite. Nach einem Wechsel auf eine kleinere Stufe sind Widerruf und Entzug von Freigaben dort nicht mehr erreichbar | Betreiber |
+| Die Zyklusphase am Laborbefund geht nicht mehr mit der Laborfreigabe mit. Freigaben von vorher enthalten sie, bis sie aufgefrischt oder entzogen werden. Gehört sie unter die Einwilligung «Laborwerte» oder «Zyklus»? | Betreiber |
 
 ## Stand 22.12. — Abgleich: Bestand und Widerruf (Zweig `cloud/p0-bestand`)
 

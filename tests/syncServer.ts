@@ -33,6 +33,8 @@ export class FakeServer {
   consent: Row[] = []
   /** Die verschlüsselte Gesundheitsschicht: nur das eigene Konto, auch kein Trainer. */
   health: Row[] = []
+  /** Freigaben an Trainer: schreiben darf der Athlet, lesen auch der Trainer. Dessen Verknüpfung prüft die Nachbildung nicht. */
+  shares: Row[] = []
   private clock = 0
   revision = 0
   purgedThrough = 0
@@ -158,13 +160,14 @@ export class FakeServer {
       const answers = this.pushSeries(body)
       return fault === 'lost' ? route.abort('connectionreset') : json(200, answers)
     }
-    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/health_entries') ? this.health : null
+    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/health_entries') ? this.health : path.endsWith('/rest/v1/health_shares') ? this.shares : null
     if (!table) return path.includes('/rest/v1/') ? json(200, []) : route.abort()
 
     const filters = [...url.searchParams].filter(([k]) => !['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(k))
     // Zeilenschutz: Fremdes fehlt still, wie beim echten Dienst.
+    const own = table === this.health || table === this.shares
     const matches = (row: Row) =>
-      (table === this.health ? row.owner_id === user : row.owner_id === undefined || this.mayUse(user, row.owner_id)) &&
+      (own ? row.owner_id === user || (table === this.shares && method === 'GET' && row.coach_id === user) : row.owner_id === undefined || this.mayUse(user, row.owner_id)) &&
       filters.every(([key, value]) => {
         const [op, ...rest] = value.split('.')
         const arg = rest.join('.')
@@ -200,6 +203,11 @@ export class FakeServer {
       return answer(rows.slice(offset, offset + limit))
     }
 
+    if (method === 'DELETE') {
+      const rows = table.filter(matches)
+      for (const row of rows) table.splice(table.indexOf(row), 1)
+      return answer(rows)
+    }
     const body = req.postDataJSON() as Row | Row[]
     if (method === 'PATCH') {
       const rows = table.filter(matches)
@@ -218,7 +226,7 @@ export class FakeServer {
       const conflict = url.searchParams.get('on_conflict')?.split(',') ?? (table === this.documents ? ['owner_id', 'athlete_id'] : [])
       const written: Row[] = []
       for (const incoming of Array.isArray(body) ? body : [body]) {
-        if (table === this.health ? incoming.owner_id !== user : incoming.owner_id !== undefined && !this.mayUse(user, incoming.owner_id)) return json(403, { code: '42501', message: 'new row violates row-level security policy' })
+        if (own ? incoming.owner_id !== user : incoming.owner_id !== undefined && !this.mayUse(user, incoming.owner_id)) return json(403, { code: '42501', message: 'new row violates row-level security policy' })
         const found = table.find((r) => conflict.every((k) => r[k] === incoming[k]))
         if (found && !url.searchParams.get('on_conflict')) return json(409, { code: '23505', message: 'duplicate key' })
         // `on conflict do nothing`: die vorhandene Zeile bleibt, und in der Antwort fehlt sie.

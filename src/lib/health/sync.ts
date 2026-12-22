@@ -147,14 +147,48 @@ export interface HealthMeta {
   consents: Consent[]
   trainingKcalPerDay: number | null
 }
+/**
+ * Wann eine Einwilligung und ihr letzter Widerruf beim Server eintrafen, nach
+ * dessen Uhr. Das steht je Kategorie im Datensatz und wandert nicht, wenn
+ * jemand etwas anderes daran ändert. Fehlt es, kam die Angabe mit dem letzten
+ * Schreiben der Zeile (`at`).
+ */
+type Arrived = Partial<Record<HealthCategory, { grantedAt?: string; withdrawnAt?: string }>>
 /** Dasselbe vom Server. `at`: wann die Zeile dort zuletzt geschrieben wurde, nach dessen Uhr. */
-export type ServerMeta = HealthMeta & { at: string }
+export type ServerMeta = HealthMeta & { at: string; arrived?: Arrived }
 
 export function metaOf(data: unknown): HealthMeta | null {
   const meta = data as { consents?: unknown; trainingKcalPerDay?: unknown } | null
   if (!meta || typeof meta !== 'object' || !Array.isArray(meta.consents)) return null
   return { consents: meta.consents as Consent[], trainingKcalPerDay: typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null }
 }
+
+/** `metaOf` für eine Zeile vom Server, geschrieben um `at`. */
+export function serverMetaOf(data: unknown, at: string): ServerMeta | null {
+  const meta = metaOf(data)
+  const arrived = (data as { arrived?: unknown } | null)?.arrived
+  return meta && { ...meta, at, ...(arrived && typeof arrived === 'object' ? { arrived: arrived as Arrived } : {}) }
+}
+
+const arrivedAt = (theirs: ServerMeta, category: HealthCategory, field: 'grantedAt' | 'withdrawnAt'): string => {
+  const at = theirs.arrived?.[category]?.[field]
+  return typeof at === 'string' ? at : theirs.at
+}
+
+/** Was in `next` schon beim Server stand, mit dem Zeitpunkt, zu dem es eintraf. Neues bekommt ihn beim nächsten Schreiben. */
+function arrivals(next: Consent[], theirs: ServerMeta, refused: ReadonlySet<HealthCategory> = new Set()): Arrived {
+  const out: Arrived = {}
+  for (const c of next) {
+    const there = theirs.consents.find((x) => x.category === c.category)
+    if (!there) continue
+    const kept = (field: 'grantedAt' | 'withdrawnAt') => there[field] != null && (there[field] === c[field] || (field === 'withdrawnAt' && refused.has(c.category)))
+    out[c.category] = Object.fromEntries((['grantedAt', 'withdrawnAt'] as const).filter(kept).map((field) => [field, arrivedAt(theirs, c.category, field)]))
+  }
+  return out
+}
+
+/** Der Stand vom Server, unverändert, mit allen Zeitpunkten: so lässt er sich neu schreiben, ohne dass sie wandern. */
+export const pinned = (theirs: ServerMeta): ServerMeta => ({ ...theirs, arrived: arrivals(theirs.consents, theirs) })
 
 export const sameMeta = (a: HealthMeta, b: HealthMeta): boolean => a.trainingKcalPerDay === b.trainingKcalPerDay && sameConsents(a.consents, b.consents)
 
@@ -166,12 +200,13 @@ export const sameMeta = (a: HealthMeta, b: HealthMeta): boolean => a.trainingKca
  * den der Server noch nicht kennt, hebt auf, was dort steht. Steht umgekehrt
  * dort ein Widerruf, den dieses Gerät nicht kannte, und hier eine Einwilligung,
  * die jünger aussieht, dann ist offen, ob sie es ist: `doubt`. Wer die Uhr am
- * Server gemessen hat, fragt mit `valid` noch einmal; was dabei nicht besteht,
- * gilt als widerrufen.
+ * Server gemessen hat, fragt mit `valid` noch einmal, gegen das Eintreffen DES
+ * WIDERRUFS (`since`), nicht der letzten Änderung der Zeile; was dabei nicht
+ * besteht, gilt als widerrufen.
  */
-export function settleMeta(health: StoredAthlete['health'], known: HealthMeta | null, theirs: ServerMeta, valid?: (grantedAt: string) => boolean): { meta: HealthMeta; doubt: boolean } {
+export function settleMeta(health: StoredAthlete['health'], known: HealthMeta | null, theirs: ServerMeta, valid?: (grantedAt: string, since: string) => boolean): { meta: HealthMeta & { arrived: Arrived }; doubt: boolean } {
   const withdrawal = (m: HealthMeta | null, c: Consent) => m?.consents.find((x) => x.category === c.category)?.withdrawnAt ?? null
-  const isNew = (c: Consent) => c.withdrawnAt !== withdrawal(theirs, c) && (known ? c.withdrawnAt !== withdrawal(known, c) : (c.withdrawnAt ?? '') > theirs.at)
+  const isNew = (c: Consent) => c.withdrawnAt !== withdrawal(theirs, c) && (known ? c.withdrawnAt !== withdrawal(known, c) : (c.withdrawnAt ?? '') > arrivedAt(theirs, c.category, 'grantedAt'))
   let doubt = false
   const refused = new Set<HealthCategory>()
   for (const c of health.consents) {
@@ -179,12 +214,12 @@ export function settleMeta(health: StoredAthlete['health'], known: HealthMeta | 
     if (!there || !isWithdrawn(there) || isWithdrawn(c) || c.grantedAt == null || c.grantedAt <= there.withdrawnAt!) continue
     if (c.withdrawnAt === there.withdrawnAt || (known && withdrawal(known, c) === there.withdrawnAt)) continue
     if (!valid) doubt = true
-    else if (!valid(c.grantedAt)) refused.add(c.category)
+    else if (!valid(c.grantedAt, arrivedAt(theirs, c.category, 'withdrawnAt'))) refused.add(c.category)
   }
   const consents = mergeConsents(deliverWithdrawals(health.consents, theirs.consents, isNew), theirs.consents).map((c) => (refused.has(c.category) ? { ...c, withdrawnAt: c.grantedAt } : c))
   const [mine, there] = [health.trainingKcalPerDay, theirs.trainingKcalPerDay]
   const keep = known ? mine !== known.trainingKcalPerDay : (health.updatedAt ?? '') > theirs.at
-  return { meta: { consents, trainingKcalPerDay: keep ? mine : known ? there : (there ?? mine) }, doubt }
+  return { meta: { consents, trainingKcalPerDay: keep ? mine : known ? there : (there ?? mine), arrived: arrivals(consents, theirs, refused) }, doubt }
 }
 
 /** Ob die fremde Fassung die hiesige ablöst. */

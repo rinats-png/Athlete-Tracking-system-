@@ -42,6 +42,10 @@ const WEGE: Weg[] = [
   ['Check-ins zurücknehmen', 'account', (w) => w.withdrawCheckins()],
   ['Gesundheit freigeben', 'store', (w) => w.shareCategory('athlete-1', 'lab', filledStore().athletes[0].health, 'coach')],
   ['Freigabe entziehen', 'account', (w) => w.revokeShare('athlete-1', 'lab', 'coach')],
+  ['Freigabe nach einem Widerruf zurückziehen', 'account', async (w) => {
+    w.noteRetraction('athlete-1', 'lab')
+    return w.retractShares(() => filledStore())
+  }],
   ['Schlüsselpaar anlegen', 'account', async (w) => w.ensureEnvelope((await w.deriveKey('ABCD-EFGH-JKLM-NPQR-STUV-WXYZ', w.newSalt()))!)],
   ['Phrase anlegen', 'account', (w) => w.createHealthKey('ABCD-EFGH-JKLM-NPQR-STUV-WXYZ')],
   ['Phrase ersetzen: leert den Serverstand', 'store', (w) => w.resetHealthKey('ABCD-EFGH-JKLM-NPQR-STUV-WXYZ')],

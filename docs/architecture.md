@@ -193,8 +193,15 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   Einwilligungen werden vor den Einträgen geklärt und danach nachgesehen
   (`settleMeta`). Widerrufen ist, was `isWithdrawn` (`domain/health.ts`) sagt:
   der letzte Widerruf bleibt auch nach einer neuen Einwilligung stehen, und
-  was davor erfasst wurde, fällt darunter. Löschen heisst: Inhalt überschreiben
-  und als gelöscht vermerken.
+  was davor erfasst wurde, fällt darunter. Wann eine Einwilligung und ein
+  Widerruf beim Server eintrafen, steht je Kategorie im Datensatz (`arrived`)
+  und wandert nicht, wenn jemand etwas anderes daran ändert. Löschen heisst:
+  Inhalt überschreiben und als gelöscht vermerken.
+- **Freigaben an Trainer** (`health_shares`) sind Abschriften. Ein Widerruf und
+  das Löschen einer Person nehmen sie mit (`supabase/shareRetraction.ts`): auf
+  dem Gerät des Widerrufs vorgemerkt je Konto, auf jedem anderen durch Vergleich
+  mit dem Bestand, ohne Phrase und auch bei ausgeschaltetem Abgleich. Eine
+  laufende Freigabe steht immer zum Zurückziehen da.
 
 ## 6. Backend (Supabase)
 

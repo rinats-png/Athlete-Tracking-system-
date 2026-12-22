@@ -53,6 +53,7 @@ export function HealthScreen() {
       </p>
 
       {!allowed ? (
+        <>
         <Panel data-testid="health-age-gate">
           <PanelHeader title={t('health.age.title')} subtitle={t('health.age.subtitle', { age: HEALTH_MIN_AGE })} />
           <div className="px-4 py-3 text-[13px] leading-relaxed">
@@ -62,6 +63,10 @@ export function HealthScreen() {
             </Button>
           </div>
         </Panel>
+        <div className="mt-4">
+          <SharePanel revokeOnly />
+        </div>
+        </>
       ) : (
         <div className="space-y-4">
           <ConsentPanel />

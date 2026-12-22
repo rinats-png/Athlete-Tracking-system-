@@ -14,6 +14,7 @@ import { useTrainingReminders } from '@/features/push/useTrainingReminders'
 import { useCalendarFeedRefresh } from '@/features/plan/useCalendarFeedRefresh'
 import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
 import { useAutoSync } from '@/features/shared/useAutoSync'
+import { useShareRetraction } from '@/features/shared/useShareRetraction'
 import { AreaSwitch } from '@/features/dashboard/AreaSwitch'
 import { syncAccountRole } from '@/features/auth/roleSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
@@ -62,6 +63,7 @@ export function AppShell() {
   useTrainingReminders()
   useCalendarFeedRefresh()
   const syncAttention = useAutoSync()
+  useShareRetraction()
   // Die Rolle gehört zum Konto: Offenes nachholen, anderswo Gewähltes übernehmen.
   useEffect(() => {
     void syncAccountRole()
