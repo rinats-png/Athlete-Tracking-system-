@@ -3,6 +3,7 @@ import { TRAINING_RULES, TRAINING_SOURCES } from '@/data/trainingRules'
 import { templateById } from '@/data/planTemplates'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
+import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { useLocale } from '@/features/shared/useLocale'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 
@@ -35,6 +36,8 @@ export function SessionWhy({ session, block }: { session: StoredPlannedSession; 
     )
   }
   return (
+    <>
+    <SupervisionNote ruleId={session.ruleId} />
     <details className="mt-2 text-[13px]" data-testid={`why-${session.id}`}>
       <summary className="min-h-11 cursor-pointer py-2 text-accent-text" data-testid={`why-open-${session.id}`}>{t('why.title')}</summary>
       <div className="space-y-2 rounded-md border border-line bg-surface-sunken px-3 py-3">
@@ -72,5 +75,6 @@ export function SessionWhy({ session, block }: { session: StoredPlannedSession; 
         {session.coachModified && <p data-testid={`why-coach-${session.id}`}>{t('why.coach', { reason: session.coachModificationReason ?? '' })}</p>}
       </div>
     </details>
+    </>
   )
 }

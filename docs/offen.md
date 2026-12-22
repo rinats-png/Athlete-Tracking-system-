@@ -21,7 +21,12 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Mindestgrösse einer Vergleichsgruppe: **entschieden** (abgestuft ab 30, 50, 120, 200, 400 Personen, jede Person einmal), Wortlaut in [06-BETREIBERENTSCHEIDUNGEN-1900.md](masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md). Umsetzung in `src/domain`; Kraftdreikampf-Einträge zählen Personen mehrfach und verlieren die Einstufung bis zum Ersatz | Sitzung Referenzen |
 | Kiosk-Prüffall `tests/umbau-coach-reste.spec.ts:86` rot: Die Haltung (stehend oder sitzend) ist im Kiosk wählbar, der Fall wählt sie nicht | Sitzung Korrekturen |
 | **P0, Gesundheitsangaben:** (1) einzeln gelöschte Einträge bleiben auf dem Server; (2) widerruft ein Gerät, während ein zweites abgleicht, kann das zweite die Einwilligung wieder auf «erteilt» setzen; (3) Widerruf und neue Einwilligung vor dem nächsten Abgleich lassen alte Befunde auf dem Server; (4) nachgehende Geräteuhr: Zeilen leer, Einwilligung bleibt «erteilt». Quelle: Gegenprüfung der Trainingsmethoden, gegen den Stand des Abgleichs noch zu bestätigen | Abgleich, vor dem Einbau |
-| **Schutz unter 18 Jahren:** Peak Week, Kalorienumsatz, Gewichtsband und Stoffliste prüfen das Alter nicht; dazu fehlen Warnzeichen (Brustschmerz, Atemnot, Fieber) vor Maximaltests, im Gruppentest und im Kiosk. Vorschläge L1–L19 in [vorschlaege.md](forschung/schwellen/vorschlaege.md) | Sitzung Schutzregeln, vor jeder Beta |
+| **Schutzregeln** ([vorschlaege.md](forschung/schwellen/vorschlaege.md) Abschnitt 5): L1–L13, L19 sowie Nr. 11 und 12 umgesetzt auf `cloud/s-schutz` (KI-Lesung, keine Fachfreigabe). Zur Entscheidung: ein gespeichertes Gewichtsband ist unter 18 weder sicht- noch löschbar; ein selbst eingetragener Ruheumsatz aus dem Labor hat keine Altersprüfung; die Sperren sitzen in den Bildschirmen, nicht beim Speichern. Offen: restliche Risikogruppe (Abschnitte 1–4) | Sitzung Schutzregeln |
+| Schutzregeln, Reste aus der Gegenprüfung: `/plan/sprung` (Vorschau) und die Maximaltest-Einheit in `PLN_PL_PEAK_8W` ohne Sicherheitshinweis; «Koffein» bleibt als Messhinweis in zwei Kampfsportplänen und bei `hr_recovery_60s` stehen (keine Wirkungsaussage); Massezunahme warnt schon ab 0,1 kg; die 1-%-Warnung hängt nur am eingestellten Band; L19 greift nicht, wenn nur das meldende Gerät keine Einwilligung hat | Fachperson, Sitzung Schutzregeln |
+| Schutzregeln, Reste zu L19/L13: «Rückgängig» hebt nach Schmerz eine übernommene Absenkung wieder auf; «Schmerz bekannt» hängt nur an der Einwilligung dieses Geräts, auch wenn der Abgleich aus ist oder noch nicht lief; ein Trainerplan mit `rst_30m` ist unter 14 oder über 35 nicht annehmbar, der Trainer erfährt den Grund nicht | Sitzung Schutzregeln, Fachperson |
+| **Kontowechsel auf einem Gerät:** nach normalem Abmelden bleiben Einwilligung und Bestand liegen. Meldet sich ein anderes Konto an, sieht es den fremden Plan samt Schmerzmeldung, und «Schmerz unbekannt» fehlt (im Prüfbau nachgestellt). Eine nie abgeglichene Einwilligung ohne E-Mail könnte als die des nächsten Kontos hochgehen (nur gelesen). Vorschlag: Einwilligung an die Kontokennung binden. «Abmelden und Gerät räumen» ist sauber. Vor einer Freigabe für geteilte Geräte zu beheben | Bearbeiter Abgleich |
+| Schutzregeln, Reste zu den Lauf-Befunden: Hinweis unter jedem Befund sagt «was am deutlichsten steht», es gilt aber eine feste Rangfolge; Form −25,3 erscheint als «−25 … unter −25»; bei Überlast entfällt der Satz zum Umfangssprung; unter 5 abgeschlossenen Wochen gibt es nie eine Sprungwarnung, das steht nirgends | Sitzung Schutzregeln, Fachperson |
+| Prüffall `tests/fuelNav.spec.ts:28` rot, auch ohne die Änderungen der Schutzregeln: die Leiste hat 4 Knöpfe, erwartet werden 5 | Koordination |
 | 19 Fragen zu Schwellen (Mindestalter, Protein-Spanne, Wort «Frisch», Schmerzsperre auf dem zweiten Gerät …), gesammelt am Anfang von [vorschlaege.md](forschung/schwellen/vorschlaege.md). Bis dahin gilt der vorsichtigere Vorschlag | Betreiber, Recht, Fachperson |
 | Gruppentest (Trainingsnachbesserung, bereits integriert): falsches Messverfahren nach Datumswechsel, Eingabe «8-10» wird zu 100 | Sitzung Training, läuft |
 | Wiedereinstieg nach Verletzung: 8 Wege nur teilweise belegt, Kreuzband-Karte falsch; nur Entwurf, keine Oberfläche. Speicherort, Einwilligung, Sichtbarkeit und rechtliche Einordnung offen | Betreiber, Fachperson |
@@ -50,6 +55,12 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Zwei Prüffälle unter hoher Last rot, allein grün: `langzeit-ui` (Seite nach 5 s noch leer) und Bedienzeiten bei 250 Personen (Testtagbericht über 10 s, gedrosselt). Ladezeit der nachgeladenen Teile messen | Cloud (Regression) |
 | `umbau-maengel.spec.ts:240` (M7, knapper Abstand) ist rot, weil Griffkraft nur noch Orientierungswert ohne Stufe ist und es daher kein «nächstes Ziel» gibt. Kein Programmfehler. Der Fall braucht einen Test mit einstufbarer Referenz; nicht überspringen, die Anzeige bleibt sonst ungeprüft | Cloud (Referenzen) |
 | Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
+| Ohne Geburtsdatum zeigt die App jetzt auch Erwachsenen weder Kalorienumsatz noch Gewichtsband, mit Verweis aufs Profil (Schutz unter 18) | Betreiber (zur Kenntnis) |
+| Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab. Gewollt? Daten gehen dabei nicht verloren; bis zur Antwort unverändert | Betreiber (Produkt) |
+| Beobachtungswerte, genauer Umfang: Ein Ja brächte vier Messgrössen mit Vergleich (Y-Balance Beine und Arme, Schulterbeweglichkeit, FMS), Sit-and-Reach erst mit abgefragtem Nullpunkt | Betreiber (gehört zur Grundsatzfrage) |
+| Zyklusphase am Laborbefund: Gehört sie zur Einwilligung «Zyklus»? Bis zur Antwort gilt die vorsichtige Fassung: ohne Zyklus-Einwilligung nicht abfragen und nicht mit der Laborfreigabe an den Trainer geben (in Arbeit, `cloud/p0-gesamt`) | Betreiber (Datenschutz) |
+| «Nächstes Ziel» aus der Einstufung erscheint nach der Grössenregel bei keinem Test mehr. Karte entfernen oder bis zu passenden Referenzen stehen lassen? Bis zur Antwort bleibt der Code, sichtbar ist nichts | Betreiber (Produkt) |
+| Plateau-Meldung entfernt, HYROX-Station erst nach zwei gleichgerichteten Abweichungen beurteilt: in der empfohlenen Fassung gebaut, Widerspruch möglich | Betreiber (zur Kenntnis) |
 | Einladung: `athlete_invitations` verlangt eine E-Mail-Adresse und erlaubt Trainern direktes Schreiben; vor dem Bau über eine neue Migration lösen (Kriterien E1–E16 in `docs/sprint/ABNAHMEKRITERIEN-NEU.md`) | Cloud, nach Abnahme des Abgleichs |
 ## Stand Sitzung Methoden (übernommen mit f10a3a7a, Fortsetzung auf `cloud/s-methoden-2`)
 
@@ -91,7 +102,9 @@ Zehn weitere offene Datensätze (Ausdauer, Sprung, Sprint, Wurf, Unterarmstütz)
 | KiGGS/DEGS Laktat Rad (OSF u8h9b): beste gefundene Quelle für Laktatschwellen, aber ohne Lizenz; bräuchte eine Anfrage | Entscheidung des Nutzers |
 | Concept2, World Aquatics, World Athletics: gesperrt ohne schriftliche Zustimmung | Entscheidung des Nutzers |
 | Sieben Lizenz- und Auskunftsanfragen (Schwimmen, HYROX, drei Datensätze) sind entworfen, nichts versendet: [anfragen-leistung.md](forschung/anfragen-leistung.md) | Freigabe des Nutzers |
-| Von den 98 Tests ohne Quelle haben vier gute freie Rohdaten (1000 m, 5 km, 10 km, Marathon), zwei mit Vorbehalt: [VORSCHLAG-98.md](forschung/referenzdb/VORSCHLAG-98.md). Noch nichts gerechnet | Sitzung Leistungsdaten |
+| Von den 98 Tests ohne Quelle liess sich mit freien Rohdaten bisher keiner schliessen; 1000 m wegen Speicherfehlern verworfen: [VORSCHLAG-98.md](forschung/referenzdb/VORSCHLAG-98.md) | zur Kenntnis |
+| 98 Tests ohne Quelle: Rangliste, was je Test gebraucht wird (13 nur Festlegung oder Prüfung, 19 Anfrage, 27 eigener Datensatz als Konzept, 39 nichts): [BEDARF-98.md](forschung/referenzdb/BEDARF-98.md). Die 13 werden nach und nach gebaut (Messvarianten sind freigegeben). Frage: Welche Anfragen freigeben? | Entscheidung des Nutzers |
+| 1000 m: Zwei chinesische Hochschuldateien haben fehlerhafte Zeiten ([VORSCHLAG-98.md](forschung/referenzdb/VORSCHLAG-98.md)). Ob die 1000-m-Quellen aus Welle 2 (Jiangsu, ländliches China) denselben Fehler haben, ist ungeprüft; bis dahin nicht einbauen | Sitzung Referenzen |
 | Mendeley- und Dryad-Datensätze, die sich nur im Browser laden lassen (Verzeichnis, «nicht erreichbar») | Mensch lädt von Hand |
 | Eigene Varianten nötig: Shuttle-Run in FitnessGram-Fassung, Yo-Yo IR1 für Kinder über 16 m | Entscheidung des Nutzers |
 | Pflichtfeld Bahnlänge bei `swim_50m`, `swim_100m`, `swim_400m`; Mittelwert aus drei Sprüngen beim CMJ; Eingabeschritt 0,5 beim Shuttle-Run | Sitzung Referenzen |
@@ -121,9 +134,7 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 
 | Offen | Wartet auf |
 |---|---|
-| Acht Übungen (6, 25, 29, 36, 41, 42, 47, 55) stützen die Ausführung nur auf maschinell erzeugte Anleitungen: auf «Quelle fehlt» setzen | Datensitzung Bewegung |
-| Werte der Sportstudierenden haben keine Altersangabe: Wem werden sie gezeigt? | Betreiber, vor der Anzeige |
-| `pruefe.py`: fünf Lücken, vor allem fehlendes `zeigen_alter` bei einseitig offener Altersgruppe | Datensitzung Bewegung |
+| Nachtrag auf `cloud/r-daten-bewegung-2` (Übungsquellen, Altersstufe der Sportstudierenden, `pruefe.py` mit 54 Negativproben; unabhängig geprüft, Befunde behoben) gegenlesen | Sitzung Wissenschaft |
 
 ## Stand 22.12. — Gegenprüfung der Referenzdatenbank (Zweig `cloud/s-wissenschaft-ad`)
 
@@ -149,7 +160,7 @@ Ergebnis in `docs/forschung/referenzdb/UEBUNGEN-PRUEFUNG.md` (KI-Prüfung, keine
 
 ## Stand 22.12. — Referenzdatenbank, Teil Kampfsport, Bewegung, Reha und Projekte (Zweig `cloud/r-daten-bewegung`)
 
-Alle 55 Listeneinträge dieses Teils sind untersucht, dazu 72 eigene Funde ([Verzeichnis](forschung/referenzdb/verzeichnis-bewegung.json)). Doppelt durch KI geprüft, nicht menschlich. In der App ist
+Alle 55 Listeneinträge dieses Teils sind untersucht, dazu 114 eigene Funde ([Verzeichnis](forschung/referenzdb/verzeichnis-bewegung.json)). Verwendete Werte sind mindestens doppelt durch KI geprüft, viele Ablehnungen nur einfach, nichts menschlich. In der App ist
 nichts eingebaut. Nach den Mindestgrössen des Betreibers zeigbar ([Tabelle](forschung/referenzdb/NEUBEWERTUNG-BEWEGUNG.md)): 5 Gruppen mit Quartilen, 1 mit Median (Volleyball Juniorinnen),
 55 nur als Orientierung ohne Rang. Judo, Fechten, Karate und Ringen fallen als Vergleich weg.
 
@@ -158,17 +169,18 @@ nichts eingebaut. Nach den Mindestgrössen des Betreibers zeigbar ([Tabelle](for
 | Griffkraft ab 55 Jahren (Taiwan, 3332 Personen): Die Quelle druckt weder Einheit noch Gerät. Klären könnten das nur die Autoren | Betreiber (Kontaktaufnahme) |
 | CMJ von 183 boxenden Jugendlichen: Orientierung nur für 15- und 16-Jährige, weil die Quelle keine Altersgrenzen druckt | Einbau, Sitzung Referenzen |
 | «Knie zur Wand» in cm als neue Messgrösse? Geprüfte Werte von 693 Basketball-Jugendlichen liegen bereit | Koordination, danach Betreiber |
-| 57 Übungsvorschläge (noch auf `cloud/r-daten-bewegung`): Belege aus maschinell erzeugten Anleitungen zählen nicht, danach 35 Entwürfe, 16 ohne Quelle, 6 erst nach Prüfung durch einen Judo- oder Ringertrainer | Fachprüfung |
+| 56 Übungsvorschläge ([Übersicht](forschung/referenzdb/uebungen/README.md)): 50 Entwürfe mit Quelle für die Ausführung (17 davon nur teilweise), 6 erst nach Prüfung durch einen Judo- oder Ringertrainer | Fachprüfung |
 | Vor dem Einbau dieser Übungen: Warntexte in 8 Sprachen, Namen der neuen Geräte, Platz für Hinweise (auch Schwangerschaft), Aufsicht und Alter | Sitzung App |
-| Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) und 10.5061/dryad.8qb118r (Kinder, Sit-and-Reach) | Betreiber |
+| Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) | Betreiber |
+| Sit-and-Reach: Die App fragt nicht, welche Zahl an der Fusssohle steht; ohne das kein Vergleich. Variante beschrieben in [VARIANTE-SIT-AND-REACH.md](forschung/referenzdb/VARIANTE-SIT-AND-REACH.md), braucht eine Migration. Geprüfte Werte von Erwachsenen (Norwegen) und Basketballspielern (13 bis 15 Jahre) warten darauf | spätere Migration (Messvarianten) |
 | Geprüfte Gruppen einbauen; das Feld `publiziert_zeigen` ist mit dem Einbauplan abgestimmt. Y-Balance-Kader: Die Quelle nennt keine Altersgrenzen, nach dem Einbauplan also Quartile ohne Stufe | Sitzung Referenzen, nach Gegenprüfung |
 | Handkraft der Achtjährigen (10.3390/jfmk10010076) wirkt auffällig hoch; bis zur Klärung nicht verwenden | fachliche Prüfung |
 
 Regelverstösse beim Beschaffen, abgestellt: Rohdaten mit einzelnen Personennamen lagen rund 40 Minuten im Container (gelöscht, nie eingecheckt); einige Dateien wurden geladen, bevor der Artikel auf
 engere Rechte gelesen war; mehrere Verlagsseiten wurden abgerufen, ohne ihre Bedingungen für automatischen Zugriff zu prüfen.
 
-Übernommen ohne die Historie des Zweigs. Unabhängige Prüfung: [PRUEFUNG-BEWEGUNG.md](forschung/referenzdb/PRUEFUNG-BEWEGUNG.md). Offen daraus: Die drei Quartilgruppen der Sportstudierenden
-(Valencia) tragen keine Altersangabe; vor der Anzeige klären, wem sie gezeigt werden.
+Übernommen ohne die Historie des Zweigs. Unabhängige Prüfung: [PRUEFUNG-BEWEGUNG.md](forschung/referenzdb/PRUEFUNG-BEWEGUNG.md). Die drei Quartilgruppen der Sportstudierenden
+(Valencia) gelten jetzt nur für Männer von 18 bis 24 Jahren (123 Personen); die Quelle nennt das Alter je Person doch.
 
 ## Stand 22.12. — Kraftdreikampf, kleine Gruppen gegengeprüft (Zweig `cloud/s-wissenschaft-ad`)
 

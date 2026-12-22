@@ -231,3 +231,17 @@ Je Kennzahl 41 Gruppen mit 50–119 und 9 mit 30–49 Personen, 472 fachlich zur
 - Regelwerke anderer Verbände als der IPF und die Richtigkeit der Einträge in OpenPowerlifting.
 - Rechte an der Ausgangsdatenbank der Schwimmzeiten.
 - Ob gleichnamige Heber falsch zusammengeführt sind.
+
+## 8. 1000 m, 5 km, 10 km, Marathon, Ruffier-Dickson (Nachtrag 14)
+
+Zwei getrennte Rechnungen: 37 Gruppengrössen und 88 Perzentile gleich, die zweite ohne Blick auf die erste. Die Läufe prüfte danach ein unbeteiligter Agent. Alles KI, nichts menschlich. **Keine Gruppe wird übergeben.**
+
+- **1000 m:** verworfen. Zeiten mit 10, 20, 30, 40 oder 50 Sekunden fehlen in allen Blättern beider Quellen, 1 bis 5 Sekunden sind mehr als doppelt so häufig wie üblich. Vermutlich ging beim Speichern die Schlussnull verloren. Auch 800 m betroffen.
+- **Ruffier-Dickson:** Männer 18–29, 37 Personen, halbes Intervall 20 % der Mitte (Grenze 15 %). Übrige Gruppen unter 30.
+- **Läufe, Rechnung:** Die gedruckten Mediane des Artikels sind auf die Sekunde getroffen. Der Speicherfehler der 1000 m kommt hier nicht vor. Unstimmige Streckenpaare bei 50 von 1387 (5 km), 66 von 946 (10 km) und 17 von 1022 Personen (Marathon); P10 und P90 sind deshalb nicht belastbar.
+- **Läufe, Auswahl:** Im Marathon 16 bis 17 % schneller als New York 2013, je rund 43 Minuten. Für 5 und 10 km fehlt ein Aussenvergleich.
+- **5 km:** Männer 18–59 und Frauen 30–49 (sechs Gruppen) wären nach dem Plan als `variante` möglich, höchstens Median und Quartile. KYDON hat kein Merkmal «Rennen», deshalb zurück.
+- **10 km und Marathon:** ganz zurück. Nur einzelne Altersgruppen halten die Regeln ein; das lädt zum falschen Übertragen auf andere ein. Für die Marathonzeiten gilt zudem der Entscheid der Koordination: Wettkampfergebnisse sind keine Testwerte.
+- **Prüfrechnung «ohne Zeiten auf volle Minuten»:** untauglich. Langsamere runden öfter; streicht man diese Zeiten, wird der Rest zwingend schneller. Sie misst also Tempo, nicht Rundung. Sie bleibt trotzdem in Kraft, bis der Betreiber sie ersetzt.
+  Vorschlag: alle vollen Minuten gleichsinnig um 30 s verschieben, Vielfache von 5 Minuten um 150 s, Grenze 2 % für jedes gezeigte Perzentil. Danach blieben zurück: 5 km Männer 60–69; 10 km Männer 18–29, 40–49 und 60–69. Milder und strenger zugleich, aber nach Kenntnis der Ergebnisse vorgeschlagen.
+- **Versäumnis:** Nachtrag 14 rechnete eine Quelle, die Nachtrag 7 ausgeschlossen hatte, ohne das zu begründen.

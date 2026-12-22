@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { LoadHint } from '@/domain/progression'
 import { formatAmount } from '@/lib/format'
+import { PainUnknownNote } from './PainUnknownNote'
 import { useLocale } from '@/features/shared/useLocale'
 
 /** Der eine Hinweis zur Last im Fokus des Satz-Logs (`domain/progression.ts`): Bedingung und Quelle, nie ein Betrag. */
@@ -16,6 +17,7 @@ export function LoadHintCard({ hint }: { hint: LoadHint }) {
     <div className="mt-3 rounded-xl border border-accent/50 bg-accent-quiet px-3 py-2 text-[13px]" data-testid={text.id} data-state={hint.kind === 'double' ? hint.state : undefined}>
       <p className="font-semibold">{text.title}</p>
       <p className="mt-0.5 text-ink-secondary">{text.why}</p>
+      {(hint.kind === 'two_for_two' || (hint.kind === 'double' && (hint.state === 'raise' || hint.state === 'reserve'))) && <PainUnknownNote className="mt-1" />}
       <p className="mt-1 text-[11px] text-ink-muted">{text.source}</p>
     </div>
   )

@@ -1,6 +1,7 @@
-import type { SheetHint } from '@/features/plan/startFlow'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
+import type { SheetHint } from '@/features/plan/startFlow'
 import { Play, X } from 'lucide-react'
 import { PACE_RULES, PACE_SOURCES, type RiegelGroup } from '@/data/paceRules'
 import { formatMinSec, formatTarget, parseRunTarget, parseTarget, type RunTargetMode, type TargetUnit } from '@/domain/targetPace'
@@ -110,6 +111,8 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
         </div>
         <div className="flex-1 overflow-y-auto px-4 pb-3">
           <p className="mb-3 text-[12px] text-ink-secondary">{t('startSheet.onlyToday')}</p>
+
+          {progression && Object.values(progression).some((h) => h && h !== 'youth') && <PainUnknownNote className="mb-3" />}
 
           {(kind === 'strength' || kind === 'bodyweight' || kind === 'mixed') && (
             <ul className="space-y-3">

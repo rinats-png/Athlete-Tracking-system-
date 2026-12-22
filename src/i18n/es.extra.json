@@ -1307,7 +1307,7 @@
       "empty": "Todavía no se ha registrado nada.",
       "scale": "0 = nada, 3 = fuerte. Lo que no tocas cuenta como no registrado.",
       "legend": "{{from}} a {{to}} · las rayas son días sin entrada",
-      "safety": "En caso de desmayo, confusión, vómitos persistentes, taquicardia o dolores intensos: ayuda médica — no esta aplicación. Este aviso está siempre aquí; la aplicación no lee tus entradas para decidir si lo muestra."
+      "safety": "En caso de dolor en el pecho, falta de aire, desmayo, confusión, vómitos persistentes, taquicardia o dolores intensos: llama a emergencias o busca ayuda médica — no esta aplicación. Este aviso está siempre aquí; la aplicación no lee tus entradas para decidir si lo muestra."
     },
     "cycle": {
       "title": "Ciclo",
@@ -1564,7 +1564,8 @@
       "peak": "Semana pico",
       "show": "Día del evento",
       "post": "Post-competición"
-    }
+    },
+    "age": "Regla de KYDON, sin revisión científica: La Peak Week solo está disponible a partir de los 18 años. Sin fecha de nacimiento, la sección permanece cerrada. Las entradas existentes se pueden leer y borrar."
   },
   "coachPlan": {
     "title": "Tu nivel: {{tier}}",
@@ -1777,11 +1778,10 @@
       "several_days_below": "{{days}} de los últimos {{of}} días con un valor por debajo de tu propio rango.",
       "several_days_above": "{{days}} de los últimos {{of}} días con un valor por encima de tu propio rango.",
       "diary_sparse": "Solo está registrado el {{pct}} % de los últimos 14 días.",
-      "e1rm_flat_two_blocks": "El e1RM se ha mantenido igual durante dos bloques de cuatro semanas.",
       "review_date_passed": "Se ha alcanzado la fecha de revisión.",
       "two_lower_beyond_noise": "Los dos valores más recientes están más por debajo de tu mediana anterior de lo que explica tu dispersión.",
       "two_higher_beyond_noise": "Los dos valores más recientes están más por encima de tu mediana anterior de lo que explica tu dispersión.",
-      "station_beyond_own_noise": "La desviación es mayor que tu propia dispersión en esta estación.",
+      "station_beyond_own_noise": "Las dos simulaciones más recientes superan el límite de esta estación.",
       "sessions_below_band": "Al menos dos sesiones con dato quedaron por debajo del límite inferior.",
       "gi_repeated": "Al menos dos sesiones con molestias de 2 o 3 sobre 3.",
       "two_weeks_below_band": "Dos semanas seguidas por debajo de la banda.",
@@ -1845,10 +1845,6 @@
         "title": "Diario incompleto",
         "body": "Está registrado el {{pct}} % de los últimos 14 días. Por debajo de la mitad, las tendencias apenas se pueden leer."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM sin cambios",
-        "body": "Último {{current}} kg, en el bloque anterior {{previous}} kg. Un hallazgo, no una pauta."
-      },
       "decision_review_due": {
         "title": "Revisar decisión",
         "body": "«{{decision}}» debía revisarse el {{reviewOn}}."
@@ -1871,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} más lenta que de costumbre",
-        "body": "En la simulación más reciente, un {{delta}} % por encima de tu propia mediana — más que el {{detectable}} % que explica tu dispersión en esta estación."
+        "body": "En la simulación más reciente, un {{delta}} % por encima de tu propia mediana, y la anterior también estaba por encima. Un cambio es reconocible a partir del {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Ingesta en sesiones largas por debajo del rango",
@@ -2025,16 +2021,16 @@
       "wallBalls": "Wall Balls"
     },
     "verdict": {
-      "no_history": "primera simulación",
+      "no_history": "aún sin comparación con las mismas condiciones",
       "within_noise": "sin veredicto",
-      "slower": "más lenta de lo que explica tu dispersión (a partir del {{detectable}} %)",
-      "faster": "más rápida de lo que explica tu dispersión (a partir del {{detectable}} %)"
+      "slower": "en las dos últimas simulaciones, más lenta de lo que explica tu dispersión (a partir del {{detectable}} %)",
+      "faster": "en las dos últimas simulaciones, más rápida de lo que explica tu dispersión (a partir del {{detectable}} %)"
     },
     "hyrox": {
       "title": "Simulación HYROX",
       "empty": "Aún no hay simulaciones. Se registran ocho carreras y ocho estaciones por separado — de ahí salen la caída en carrera y la proporción de cada estación.",
-      "of_one": "Del {{date}} · frente a {{count}} simulación anterior",
-      "of_other": "Del {{date}} · frente a {{count}} simulaciones anteriores",
+      "of_one": "Del {{date}} · frente a {{count}} simulación anterior con las mismas condiciones",
+      "of_other": "Del {{date}} · frente a {{count}} simulaciones anteriores con las mismas condiciones",
       "total": "Total",
       "runs": "Carreras",
       "stations": "Estaciones",
@@ -2047,14 +2043,15 @@
       "largestShare": "Mayor proporción del tiempo: {{station}} — una descripción, aún no un hallazgo.",
       "share": "{{pct}} % del tiempo total",
       "vsMedian": "tu mediana {{median}}, {{delta}} %",
-      "method": "La mediana procede de tus simulaciones anteriores. Hay veredicto a partir de cuatro simulaciones anteriores: entonces se sabe cuánto varía en tu caso una estación de una vez a otra (al menos 3 %). Este umbral es una decisión de la app."
+      "method": "La caída en carrera compara las carreras 7–8 con las carreras 1–2. Solo se comparan simulaciones con las mismas condiciones. Regla de KYDON, sin revisión científica: Hay veredicto a partir de seis simulaciones en días distintos y solo si las dos más recientes se desvían hacia el mismo lado de la mediana de las anteriores (sin esas dos). La desviación debe ser mayor que tu variación habitual y, en las estaciones, de al menos un 3 %."
     },
     "combat": {
       "title": "Asaltos de deportes de combate",
       "empty": "Aún no hay asaltos registrados. De tres a cinco asaltos con la duración de competición, cada uno contado por separado — de ahí sale la caída por asaltos.",
       "decay": "Último frente al primer asalto: −{{pct}} % · {{date}}",
       "decayUp": "Último frente al primer asalto: +{{pct}} % · {{date}}",
-      "aria": "Acciones por asalto en barras"
+      "aria": "Acciones por asalto en barras",
+      "method": "Regla de KYDON, sin revisión científica: La caída por asaltos compara el último asalto con el primero, a partir de tres asaltos. Hay veredicto a partir de seis mediciones en días distintos con las mismas condiciones y solo si las dos más recientes se desvían hacia el mismo lado más que tu variación habitual."
     }
   },
   "fueling": {
@@ -2105,7 +2102,10 @@
       "lossAbove2": "más del 2 % de la masa corporal",
       "gi": "Gastrointestinal {{score}} de 3",
       "source": "Rangos según Thomas et al. (2016) y Jeukendrup (2014); 90 g/h presuponen mezclas de glucosa y fructosa y adaptación. Tasa de sudoración y la marca del 2 % según Sawka et al. (2007, ACSM). No se descuentan la orina ni el agua respiratoria.",
-      "feel": "Energía durante la sesión: {{score}} de 5"
+      "feel": "Energía durante la sesión: {{score}} de 5",
+      "gainOnly": "Aumento de masa {{gain}} %",
+      "gain": "Tasa de sudoración {{rate}} l/h, aumento de masa {{gain}} %",
+      "gainWarning": "Regla de KYDON, sin revisión científica: El {{day}} ganaste peso durante la sesión; no bebas más de lo necesario. Con vómitos, dolor de cabeza intenso o confusión, llama a emergencias."
     },
     "weight": {
       "title": "Banda de peso",
@@ -2122,7 +2122,9 @@
       "max": "Banda hasta (% por semana)",
       "unit": "%",
       "clear": "Quitar banda",
-      "note": "La banda la fijas tú, por ejemplo con tu entrenadora o tu asesoría nutricional. KYDON no propone ninguna. Solo aparece un aviso cuando dos semanas seguidas quedan del mismo lado."
+      "note": "La banda la fijas tú, por ejemplo con tu entrenadora o tu asesoría nutricional. KYDON no propone ninguna. Solo aparece un aviso cuando dos semanas seguidas quedan del mismo lado.",
+      "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, no hay banda de peso. Habla de las cuestiones de peso con tus padres y con un médico.",
+      "fastLoss": "Regla de KYDON, sin revisión científica: Perder más del 1 % por semana es mucho. Habla antes con medicina deportiva o con un profesional de la nutrición."
     },
     "rule": {
       "title": "Regla de tu disciplina",
@@ -2275,7 +2277,8 @@
           "what": "Puede mejorar el rendimiento en esfuerzos de alta intensidad de aproximadamente medio minuto a diez minutos.",
           "limits": "El hormigueo de la piel es frecuente. El efecto se construye durante semanas, no en un día."
         }
-      }
+      },
+      "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, KYDON no muestra información sobre sustancias para mejorar el rendimiento. Coméntalo con tus padres y con un médico."
     },
     "tournament": {
       "title": "Jornada de torneo: entre combates",
@@ -2736,7 +2739,7 @@
         "evidenced": "Respaldado por tus datos",
         "hint": "Un indicio, no un diagnóstico"
       },
-      "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico.",
+      "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico. Regla de KYDON, sin revisión científica: KYDON solo señala un salto de volumen a partir de 30 km semanales y un aumento de más del 30 %. Por debajo no hay aviso.",
       "period": "Periodo",
       "sourceNote": "Todos los valores se calculan con tus sesiones importadas en este dispositivo.",
       "form": {
@@ -2871,22 +2874,22 @@
       "easy_too_hard": {
         "lead": "Tus salidas suaves",
         "accent": "no son suaves",
-        "text": "{{above}} de {{total}} salidas suaves estuvieron por encima de la zona 2, es decir, desde {{zone3}} pulsaciones por minuto. Lo que parece suave suele ser ya el rango medio."
+        "text": "{{above}} de {{total}} salidas suaves estuvieron por encima de la zona 2, es decir, desde {{zone3}} pulsaciones por minuto. Regla de KYDON, sin revisión científica: KYDON estima qué es suave a partir del ritmo, la distancia y el nombre."
       },
       "volume_jump": {
         "lead": "Tu volumen ha",
         "accent": "dado un salto",
-        "text": "La última semana superó en un {{pct}} por ciento la media anterior: {{km}} km. Muchos corredores notan los saltos grandes antes de que el cuerpo se adapte."
+        "text": "La última semana superó en un {{pct}} por ciento la media anterior: {{km}} km. Regla de KYDON, sin revisión científica: Tras un salto así, presta más atención a las molestias."
       },
       "hard_too_hard": {
         "lead": "Las sesiones duras están",
         "accent": "en el umbral",
-        "text": "{{above}} de {{total}} sesiones duras alcanzaron la frecuencia cardiaca de umbral de {{thr}} pulsaciones — mucho estímulo con poca recuperación entre ellas."
+        "text": "{{above}} de {{total}} sesiones duras alcanzaron de media la frecuencia cardiaca de umbral de {{thr}} pulsaciones. Regla de KYDON, sin revisión científica: Aviso a partir de 3 sesiones duras en 12 semanas, si al menos la mitad llegó tan alto."
       },
       "overload": {
         "lead": "Estás",
         "accent": "muy cargado",
-        "text": "La forma está en {{form}}: la fatiga de los últimos días supera claramente tu fitness. Un valor descriptivo, no un veredicto."
+        "text": "La forma está en {{form}}: la fatiga de los últimos días supera claramente tu fitness. Un valor descriptivo, no un veredicto. Regla de KYDON, sin revisión científica: Aviso con una forma por debajo de −25."
       },
       "progress": {
         "lead": "Tu ritmo con la misma frecuencia cardiaca",
@@ -3527,7 +3530,8 @@
       "toBlock": "Al bloque activo",
       "pauses": "Tu plan actual quedará en pausa. Lo encontrarás en «Planes en pausa» y podrás reanudarlo allí."
     },
-    "openSession": "Sesión abierta: intención sin dosis documentada"
+    "openSession": "Sesión abierta: intención sin dosis documentada",
+    "supervision": "Regla de KYDON, sin revisión científica: Antes de los 18, entrena solo con supervisión cualificada y técnica limpia. Ningún intento máximo sin compañía."
   },
   "block": {
     "eyebrow": "Bloque",
@@ -4523,7 +4527,8 @@
       "too_easy": "Tus valoraciones ({{n}}) dicen: algo fácil. Propuesta: un poco más duro.",
       "too_hard": "Tus valoraciones ({{n}}) dicen: algo duro. Propuesta: un poco más fácil.",
       "pain": "Has indicado dolor. Los aumentos están bloqueados; propuesta: un poco más fácil. Si las molestias persisten, consulta a un médico.",
-      "easy_minor": "Tus valoraciones ({{n}}) dicen: más bien fácil. Con menos de 18 años, la app no propone subir la carga. Háblalo con el profesional que supervisa tu entrenamiento."
+      "easy_minor": "Tus valoraciones ({{n}}) dicen: más bien fácil. Con menos de 18 años, la app no propone subir la carga. Háblalo con el profesional que supervisa tu entrenamiento.",
+      "too_easy_held": "Tus valoraciones ({{n}}) dicen: más bien fácil. KYDON no propone aquí ningún aumento."
     },
     "useSuggestion": "Ver propuesta ({{pct}} %)",
     "manual": "Tu deseo",
@@ -4545,7 +4550,8 @@
       "durationMin": "Duración (min)"
     },
     "weekShort": "S{{n}}",
-    "sessionsOfWeek": "Sesiones de la semana {{n}}"
+    "sessionsOfWeek": "Sesiones de la semana {{n}}",
+    "painUnknown": "Regla de KYDON, sin revisión científica: Aquí no se ven los avisos de dolor de otros dispositivos. No aumentes si has tenido dolor en los últimos 14 días."
   },
   "setlog": {
     "invalid": "{{field}}: solo de {{min}} a {{max}}. No se ha cambiado nada, la serie sigue abierta.",
@@ -6649,7 +6655,12 @@
     "cameraEstimate": "El recuento con cámara es una estimación y no se ha verificado con un recuento en vídeo. Revisa el número después de cada serie.",
     "cameraManual": "Sin cámara: crea tu entrenamiento y anótalo a mano",
     "noMethod": "sin método de medición indicado",
-    "compareIf": "Se puede comparar con: {{groups}} — siempre que el método de medición y la ejecución coincidan con la fuente."
+    "compareIf": "Se puede comparar con: {{groups}} — siempre que el método de medición y la ejecución coincidan con la fuente.",
+    "heat": "Regla de KYDON, sin revisión científica: Aplaza este test si hace mucho calor. Ante confusión con calor, parar de inmediato, enfriar y llamar a emergencias.",
+    "warningSigns": "Regla de KYDON, sin revisión científica: Para de inmediato si sientes dolor en el pecho, falta de aire inusual, palpitaciones o sensación de desmayo. Si hay desmayo o no mejora pronto, llama a emergencias.",
+    "groupWarning": "Regla de KYDON, sin revisión científica: Quien tenga fiebre, una infección o molestias no hace hoy un test máximo. Con enfermedad cardíaca, embarazo o prohibición médica de hacer deporte, consultar antes con un médico. Parar de inmediato ante dolor en el pecho, falta de aire, palpitaciones, mareo o dolor; llamar a emergencias si hay desmayo o no mejora pronto.",
+    "abortNoHealth": "No anotes datos de salud, como molestias o diagnósticos.",
+    "notToday": "Regla de KYDON, sin revisión científica: No hagas el test con fiebre o una infección. Si tienes una enfermedad cardíaca, estás embarazada o un médico te ha prohibido hacer deporte, consulta antes con un médico."
   },
   "retest": {
     "title": "Planificar la repetición",
@@ -7368,6 +7379,13 @@
       "save": "Guardar contraseña",
       "expired": "Este enlace ha caducado o ya se ha utilizado. Solicita uno nuevo con «¿Has olvidado la contraseña?» en la pantalla de inicio de sesión.",
       "samePassword": "La nueva contraseña debe ser distinta de la anterior."
+    }
+  },
+  "nutrition": {
+    "reference": {
+      "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, KYDON no muestra el gasto calórico. Los niños y adolescentes aún están creciendo; habla de la alimentación con tus padres y con un médico.",
+      "observedRule": "Regla de KYDON, sin revisión científica: Estimación aproximada con 7700 kcal por kg de cambio de peso. El agua, poca grasa corporal o comidas sin registrar pueden desviarla mucho.",
+      "palRule": "Regla de KYDON, sin revisión científica: Los cinco niveles son una clasificación aproximada. Si entrenas mucho, tus necesidades pueden ser bastante mayores."
     }
   }
 }

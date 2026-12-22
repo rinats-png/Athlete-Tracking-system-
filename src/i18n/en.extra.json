@@ -1307,7 +1307,7 @@
       "empty": "Nothing recorded yet.",
       "scale": "0 = none, 3 = strong. What you do not tap counts as not recorded.",
       "legend": "{{from}} to {{to}} · dashes are days without an entry",
-      "safety": "For fainting, confusion, persistent vomiting, a racing heart or severe pain: seek medical help — not this app. This notice is always here; the app does not read your entries to decide whether to show it."
+      "safety": "For chest pain, shortness of breath, fainting, confusion, persistent vomiting, a racing heart or severe pain: call the emergency services or seek medical help — not this app. This notice is always here; the app does not read your entries to decide whether to show it."
     },
     "cycle": {
       "title": "Cycle",
@@ -1564,7 +1564,8 @@
       "peak": "Peak week",
       "show": "Show day",
       "post": "Post-contest"
-    }
+    },
+    "age": "KYDON rule, not scientifically reviewed: Peak week is only available from age 18. Without a date of birth the area stays closed. Existing entries can still be read and deleted."
   },
   "coachPlan": {
     "title": "Your tier: {{tier}}",
@@ -1777,11 +1778,10 @@
       "several_days_below": "{{days}} of the last {{of}} days with a value below your own usual range.",
       "several_days_above": "{{days}} of the last {{of}} days with a value above your own usual range.",
       "diary_sparse": "Only {{pct}} % of the last 14 days are recorded.",
-      "e1rm_flat_two_blocks": "The e1RM has stayed the same over two four-week blocks.",
       "review_date_passed": "The review date has been reached.",
       "two_lower_beyond_noise": "The two most recent values are further below your earlier median than your variation explains.",
       "two_higher_beyond_noise": "The two most recent values are further above your earlier median than your variation explains.",
-      "station_beyond_own_noise": "The deviation is larger than your own variation at this station.",
+      "station_beyond_own_noise": "Both of your latest simulations are above the limit for this station.",
       "sessions_below_band": "At least two sessions with an entry were below the lower limit.",
       "gi_repeated": "At least two sessions with symptoms of 2 or 3 out of 3.",
       "two_weeks_below_band": "Two weeks in a row below the band.",
@@ -1845,10 +1845,6 @@
         "title": "Diary incomplete",
         "body": "{{pct}} % of the last 14 days are recorded. Below half, trends are hard to read."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM unchanged",
-        "body": "Most recently {{current}} kg, in the block before {{previous}} kg. A finding, not a target."
-      },
       "decision_review_due": {
         "title": "Review decision",
         "body": "“{{decision}}” was due for review on {{reviewOn}}."
@@ -1871,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} slower than usual",
-        "body": "In the most recent simulation {{delta}} % above your own median — more than the {{detectable}} % your variation at this station explains."
+        "body": "In the most recent simulation {{delta}} % above your own median, and the one before was above it too. A change is detectable from {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Intake in long sessions below the range",
@@ -2025,16 +2021,16 @@
       "wallBalls": "Wall balls"
     },
     "verdict": {
-      "no_history": "first simulation",
+      "no_history": "no comparison with the same settings yet",
       "within_noise": "no verdict",
-      "slower": "slower than your variation explains (from {{detectable}} %)",
-      "faster": "faster than your variation explains (from {{detectable}} %)"
+      "slower": "slower in both of your latest simulations than your variation explains (from {{detectable}} %)",
+      "faster": "faster in both of your latest simulations than your variation explains (from {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX simulation",
       "empty": "No simulation yet. Eight runs and eight stations are recorded individually — run decay and station shares are derived from them.",
-      "of_one": "From {{date}} · against {{count}} earlier simulation",
-      "of_other": "From {{date}} · against {{count}} earlier simulations",
+      "of_one": "From {{date}} · against {{count}} earlier simulation with the same settings",
+      "of_other": "From {{date}} · against {{count}} earlier simulations with the same settings",
       "total": "Total",
       "runs": "Runs",
       "stations": "Stations",
@@ -2047,14 +2043,15 @@
       "largestShare": "Largest share of time: {{station}} — a description, not yet a finding.",
       "share": "{{pct}} % of total time",
       "vsMedian": "your median {{median}}, {{delta}} %",
-      "method": "The median comes from your earlier simulations. A verdict is given from four earlier simulations: by then it is known how much a station varies for you from one time to the next (at least 3 %). This threshold is a choice made by the app."
+      "method": "Run decay compares runs 7–8 with runs 1–2. Only simulations with the same settings are compared. KYDON rule, not scientifically reviewed: A verdict is given from six simulations on different days, and only if the two latest deviate in the same direction from the median of the earlier ones (without these two). The deviation must be larger than your usual variation, and at least 3 % at the stations."
     },
     "combat": {
       "title": "Combat sports rounds",
       "empty": "No rounds recorded yet. Three to five rounds at competition length, each counted individually — round decay is derived from them.",
       "decay": "Last against first round: −{{pct}} % · {{date}}",
       "decayUp": "Last against first round: +{{pct}} % · {{date}}",
-      "aria": "Actions per round as bars"
+      "aria": "Actions per round as bars",
+      "method": "KYDON rule, not scientifically reviewed: Round decay compares the last round with the first, from three rounds on. A verdict is given from six measurements on different days with the same settings, and only if the two latest deviate in the same direction by more than your usual variation."
     }
   },
   "fueling": {
@@ -2105,7 +2102,10 @@
       "lossAbove2": "over 2 % of body mass",
       "gi": "Gastrointestinal {{score}} of 3",
       "source": "Ranges after Thomas et al. (2016) and Jeukendrup (2014); 90 g/h presupposes glucose–fructose mixtures and gut training. Sweat rate and the 2 % mark after Sawka et al. (2007, ACSM). Urine and respiratory water are not subtracted.",
-      "feel": "Energy during the session: {{score}} of 5"
+      "feel": "Energy during the session: {{score}} of 5",
+      "gainOnly": "Weight gain {{gain}} %",
+      "gain": "Sweat rate {{rate}} l/h, mass gain {{gain}} %",
+      "gainWarning": "KYDON rule, not scientifically reviewed: On {{day}} you got heavier during the session; do not drink more than you need. With vomiting, severe headache or confusion, call the emergency services."
     },
     "weight": {
       "title": "Weight band",
@@ -2122,7 +2122,9 @@
       "max": "Band to (% per week)",
       "unit": "%",
       "clear": "Remove band",
-      "note": "You set the band yourself, for example with your coach or nutritionist. KYDON does not suggest one. A hint only appears once two weeks in a row fall on the same side."
+      "note": "You set the band yourself, for example with your coach or nutritionist. KYDON does not suggest one. A hint only appears once two weeks in a row fall on the same side.",
+      "minor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, there is no weight band. Discuss questions about weight with your parents and a doctor.",
+      "fastLoss": "KYDON rule, not scientifically reviewed: Losing more than 1% a week is a lot. Talk to sports medicine or a nutrition professional first."
     },
     "rule": {
       "title": "Rule for your discipline",
@@ -2275,7 +2277,8 @@
           "what": "Can improve performance in high-intensity efforts of roughly half a minute to ten minutes.",
           "limits": "Skin tingling is common. The effect builds over weeks, not a day."
         }
-      }
+      },
+      "minor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, KYDON shows no information on performance-enhancing substances. Discuss this with your parents and a doctor."
     },
     "tournament": {
       "title": "Tournament day: between bouts",
@@ -2736,7 +2739,7 @@
         "evidenced": "Backed by your data",
         "hint": "A hint, not a diagnosis"
       },
-      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice.",
+      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning.",
       "period": "Period",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
@@ -2871,22 +2874,22 @@
       "easy_too_hard": {
         "lead": "Your easy runs are",
         "accent": "not easy",
-        "text": "{{above}} of {{total}} easy runs were above zone 2, that is from {{zone3}} beats per minute. What feels easy is often already the middle range."
+        "text": "{{above}} of {{total}} easy runs were above zone 2, that is from {{zone3}} beats per minute. KYDON rule, not scientifically reviewed: KYDON estimates what counts as easy from pace, length and name."
       },
       "volume_jump": {
         "lead": "Your volume",
         "accent": "jumped",
-        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. Many runners notice bigger jumps before the body catches up."
+        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. KYDON rule, not scientifically reviewed: After a jump like this, watch more closely for complaints."
       },
       "hard_too_hard": {
         "lead": "Hard sessions sit",
         "accent": "at threshold",
-        "text": "{{above}} of {{total}} hard sessions reached the threshold heart rate of {{thr}} beats — a lot of stimulus with little recovery between."
+        "text": "{{above}} of {{total}} hard sessions averaged at or above the threshold heart rate of {{thr}} beats. KYDON rule, not scientifically reviewed: Shown from 3 hard sessions in 12 weeks when at least half were that high."
       },
       "overload": {
         "lead": "You are",
         "accent": "heavily loaded",
-        "text": "Form is at {{form}}: fatigue from the last days clearly exceeds your fitness. A descriptive value, not a verdict."
+        "text": "Form is at {{form}}: fatigue from the last days clearly exceeds your fitness. A descriptive value, not a verdict. KYDON rule, not scientifically reviewed: Shown when form is below −25."
       },
       "progress": {
         "lead": "Your pace at the same heart rate",
@@ -3527,7 +3530,8 @@
       "toBlock": "To the active block",
       "pauses": "Your current plan will be paused. You will find it under “Paused plans” and can resume it there."
     },
-    "openSession": "Open session: intent without a sourced dose"
+    "openSession": "Open session: intent without a sourced dose",
+    "supervision": "KYDON rule, not scientifically reviewed: Under 18, train only with qualified supervision and clean technique. No maximal attempts on your own."
   },
   "block": {
     "eyebrow": "Block",
@@ -4523,7 +4527,8 @@
       "too_easy": "Your feedback ({{n}}) says: rather easy. Suggestion: a little harder.",
       "too_hard": "Your feedback ({{n}}) says: rather hard. Suggestion: a little easier.",
       "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor.",
-      "easy_minor": "Your feedback ({{n}}) says: rather easy. Under 18, the app does not suggest an increase. Talk it over with the professional who supervises your training."
+      "easy_minor": "Your feedback ({{n}}) says: rather easy. Under 18, the app does not suggest an increase. Talk it over with the professional who supervises your training.",
+      "too_easy_held": "Your feedback ({{n}}) says: rather easy. KYDON does not suggest an increase here."
     },
     "useSuggestion": "View suggestion ({{pct}} %)",
     "manual": "Your own wish",
@@ -4545,7 +4550,8 @@
       "durationMin": "Duration (min)"
     },
     "weekShort": "W{{n}}",
-    "sessionsOfWeek": "Sessions in week {{n}}"
+    "sessionsOfWeek": "Sessions in week {{n}}",
+    "painUnknown": "KYDON rule, not scientifically reviewed: Pain reports from other devices are not visible here. Do not increase if you had pain in the last 14 days."
   },
   "setlog": {
     "invalid": "{{field}}: only {{min}} to {{max}}. Nothing was changed, the set is still open.",
@@ -6649,7 +6655,12 @@
     "cameraEstimate": "Camera counting is an estimate and has not been checked against video counting. Check the number after every set.",
     "cameraManual": "Without camera: build your own workout and record it by hand",
     "noMethod": "measurement method not stated",
-    "compareIf": "Can be compared with: {{groups}} — provided the measurement method and procedure match the source."
+    "compareIf": "Can be compared with: {{groups}} — provided the measurement method and procedure match the source.",
+    "heat": "KYDON rule, not scientifically reviewed: Postpone this test in great heat. If someone becomes confused in the heat, stop immediately, cool them and call the emergency services.",
+    "warningSigns": "KYDON rule, not scientifically reviewed: Stop immediately if you have chest pain, unusual shortness of breath, palpitations or feel faint. If you pass out or it does not ease quickly, call the emergency services.",
+    "groupWarning": "KYDON rule, not scientifically reviewed: Anyone with a fever, an infection or symptoms does no maximal test today. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Stop immediately with chest pain, shortness of breath, palpitations, dizziness or pain; call the emergency services if someone passes out or it does not ease quickly.",
+    "abortNoHealth": "Please do not enter health information, such as symptoms or diagnoses.",
+    "notToday": "KYDON rule, not scientifically reviewed: Do not test with a fever or an infection. With a heart condition, during pregnancy or if a doctor has told you not to exercise, get medical clearance first."
   },
   "retest": {
     "title": "Plan a retest",
@@ -7368,6 +7379,13 @@
       "save": "Save password",
       "expired": "This link has expired or has already been used. Request a new one via “Forgot your password?” on the sign-in screen.",
       "samePassword": "The new password must differ from the previous one."
+    }
+  },
+  "nutrition": {
+    "reference": {
+      "minor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, KYDON shows no energy expenditure. Children and teenagers are still growing; discuss questions about eating with your parents and a doctor.",
+      "observedRule": "KYDON rule, not scientifically reviewed: A rough estimate using 7,700 kcal per kg of weight change. Water, low body fat or missing meals can shift it considerably.",
+      "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
     }
   }
 }

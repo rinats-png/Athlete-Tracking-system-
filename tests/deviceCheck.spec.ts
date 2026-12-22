@@ -231,7 +231,7 @@ test.describe('Export und Ablage (rein)', () => {
     const lines = csv.split('\r\n')
     expect(lines).toHaveLength(3)
     expect(lines[0].split(',')).toEqual([...CSV_COLUMNS])
-    expect(lines[1]).toContain('"Kniebeuge, «tief»; =SUMME(A1)"')
+    expect(lines[1]).toContain(`"Kniebeuge, «tief»;' =SUMME(A1)"`)
     expect(lines[1]).toContain(',real,completed,,back_squat,')
     expect(lines[1]).toContain(',manual,10,9,9,0,-1,')
     // Zeitpunkte der Wiederholungen relativ zur ersten.
