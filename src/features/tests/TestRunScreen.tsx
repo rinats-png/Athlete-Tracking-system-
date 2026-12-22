@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { isEstimatedMax } from '@/domain/protocolMatch'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Info } from 'lucide-react'
@@ -211,7 +212,7 @@ export function TestRunScreen() {
         ? {
             version: protocolVersionFor(slug),
             // Wo das Verfahren zählt, gibt es keine Vorgabe: ohne Wahl bleibt es offen.
-            method: protocol.method ?? (asksMethod ? null : protocolSpec.methods[0]),
+            method: isEstimatedMax({ testSlug: slug, values: numericValues }) ? 'estimated_e1rm' : (protocol.method ?? (asksMethod ? null : protocolSpec.methods[0])),
             tester: protocol.tester?.trim() ?? '',
             deviation: protocol.deviation?.trim() ?? '',
             abortReason: protocol.abortReason?.trim() ?? '',
@@ -486,7 +487,8 @@ export function TestRunScreen() {
                 slug={slug}
                 last={lastResult}
                 spec={protocolSpec}
-                value={protocol}
+                // Mehrere Wiederholungen: die Auswahl zeigt, was gespeichert wird.
+                value={isEstimatedMax({ testSlug: slug, values: numericValues }) ? { ...protocol, method: 'estimated_e1rm' } : protocol}
                 onChange={(patch) => setProtocol((p) => ({ ...p, ...patch }))}
               />
             )}

@@ -1019,6 +1019,8 @@
     },
     "trendInsufficientHint": "Una recta de regresión se calcula a partir de tres mediciones. Dos puntos siempre forman una recta perfecta — eso no es una tendencia.",
     "trendUnclearHint": "Para concluir hacen falta al menos cinco mediciones en días distintos. Hasta entonces aquí solo hay una dirección provisional.",
+    "sinceBaseline": "Desde el inicio",
+    "sinceBaselineHint": "La primera medición comparable de cada prueba frente a la más reciente.",
     "trendBasis": "{{points}} mediciones, {{days}} días, R² {{r2}}",
     "compareAssessments": "Comparar dos sesiones",
     "compareHint": "Solo sesiones completadas. Los tests presentes en solo una de las dos se marcan en lugar de omitirse.",
@@ -3393,7 +3395,8 @@
     },
     "sessions": {
       "title": "Sesiones",
-      "none": "Con los días elegidos y los datos disponibles no resulta ninguna sesión."
+      "none": "Con los días elegidos y los datos disponibles no resulta ninguna sesión.",
+      "noGap": "Tus valores no muestran ahora ninguna carencia. Una comparación que solo sirve de orientación no basta para ello."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -4109,8 +4112,8 @@
     "shareDetails": "Cambios y series: tu entrenador ve cuándo mueves una sesión (día, hora) y las series que registras",
     "detailsNote": "Activado por defecto junto con «Hecho». Desactivarlo detiene los envíos futuros y borra lo que tu entrenador ya veía.",
     "detailsFailed": "El plan se ha aceptado, pero «Cambios y series» no se pudo desactivar. Desactívalo en el plan en cuanto vuelvas a tener conexión.",
-    "emptyUnits_one": "{{count}} sesión llegaría vacía porque su regla no se aplica a tu perfil. Añade tu deporte y tus años de entrenamiento en el perfil o pide otro plan.",
-    "emptyUnits_other": "{{count}} sesiones llegarían vacías porque sus reglas no se aplican a tu perfil. Añade tu deporte y tus años de entrenamiento en el perfil o pide otro plan."
+    "emptyUnits_one": "{{count}} sesión llegaría vacía porque su regla no se aplica a ti o aún no está revisada. Comprueba tu deporte y tus años de entrenamiento en el perfil o pide otro plan.",
+    "emptyUnits_other": "{{count}} sesiones llegarían vacías porque sus reglas no se aplican a ti o aún no están revisadas. Comprueba tu deporte y tus años de entrenamiento en el perfil o pide otro plan."
   },
   "assign": {
     "off": "Asignar plan",
@@ -4148,7 +4151,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Sesiones movidas",
     "noMoves": "Sin cambios.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Este plan contiene sesiones basadas en reglas. Solo llegan si el perfil de la persona indica deporte y años de entrenamiento y la regla se le aplica. Si no, no puede aceptar el plan."
   },
   "lib": {
     "save": "Guardar como plantilla",

@@ -5,6 +5,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { performanceBalance } from '../src/domain/analytics'
 import { axisCoverage, performanceScore } from '../src/domain/performanceScore'
 import { assessPerformance } from '../src/domain/performanceAssessment'
+import { changeReport } from '../src/domain/change'
 import { radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
@@ -40,7 +41,6 @@ test.describe('A04 Fachlogik', () => {
   })
 
   test('Schätzfehler der Critical-Speed-Anpassung ist nicht «mehr ist besser»', () => {
-    test.fail(true, 'Mangel A04-5: cs_see_m (Standardschätzfehler in Metern) erbt «higher_is_better» vom Test')
     expect(directionOf('critical_speed_run', 'cs_see_m')).not.toBe('higher_is_better')
   })
 
@@ -52,6 +52,8 @@ test.describe('A04 Fachlogik', () => {
     expect(assessPerformance(all, all[1]).observed!.changePercent).toBeCloseTo(10, 6)
     const schlecht = [r('sprint_30m', 5, '2026-01-01'), r('sprint_30m', 5.5, '2026-02-01')]
     expect(assessPerformance(schlecht, schlecht[1]).observed!.changePercent).toBeCloseTo(-10, 6)
+    expect(changeReport(all, all[1]).sincePrevious?.changePercent).toBe(10)
+    expect(changeReport(schlecht, schlecht[1]).sincePrevious?.changePercent).toBe(-10)
   })
 
   test('Netz: 0, 1, 2, viele Achsen — belegt zählt richtig, ohne Messung keine Schwäche', () => {
@@ -140,7 +142,7 @@ test.describe('A04 Oberfläche', () => {
     test(`Sprint ${name}: Ergebnis und Verlauf nennen Vorzeichen und Richtung gleich`, async ({ page }) => {
       await seed(page, series)
       await open(page, '/ergebnis/sprint_30m-4')
-      await expect(page.getByRole('main')).toContainText(new RegExp(`\\${sign}(9,8|9,9|10,0|10,2)\\s%`))
+      await expect(page.getByRole('main')).toContainText(new RegExp(`\\${sign}(9,9|10,0)\\s?%`))
       await expect(page.getByRole('main')).toContainText('Weniger ist besser')
       await open(page, '/verlauf/test/sprint_30m')
       await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', verdict)
@@ -154,6 +156,8 @@ test.describe('A04 Oberfläche', () => {
       mkdirSync(SHOTS, { recursive: true })
       await cell.screenshot({ path: `${SHOTS}/zelle-${name}.png` })
       await expect(cell).toContainText(sign, { timeout: 3000 })
+      // Die Tabelle zeigt die Zahl ohne Farbe; ob sie mehr ist als Schwankung, steht am Ergebnis.
+      expect(await cell.innerHTML()).not.toContain('text-delta')
     })
   }
 
@@ -161,8 +165,10 @@ test.describe('A04 Oberfläche', () => {
     await seed(page, [['countermovement_jump', [35, 35.4, 34.8, 35.2, 30]]])
     const cell = await tableChange(page)
     await expect(cell).toContainText('-14,8 %')
+    expect(await cell.innerHTML()).not.toContain('text-delta')
     await open(page, '/ergebnis/countermovement_jump-4')
-    await expect(page.getByRole('main')).toContainText(/-14,[58]\s%/)
+    // Das Ergebnis misst gegen das Mittel der vier Messungen davor (35,1 cm), die Tabelle gegen die letzte.
+    await expect(page.getByRole('main')).toContainText('-14,5 %')
     await open(page, '/verlauf/test/countermovement_jump')
     // Erste gegen letzte Messung: −14,3 %; das Urteil hängt am Messfehler, das Vorzeichen nicht.
     await expect(page.getByTestId('history-trend')).toContainText('-14,3 %')
@@ -170,10 +176,9 @@ test.describe('A04 Oberfläche', () => {
   })
 
   test('Verlauf: die absolute Differenz steht auch bei negativem Vorzeichen da', async ({ page }) => {
-    test.fail(true, 'Mangel A04-2: negative Sekundendifferenz erscheint als «—» (formatDuration), also bei jeder Verbesserung eines Zeittests')
     await seed(page, SPRINT_SCHNELLER)
     await open(page, '/verlauf/test/sprint_30m')
-    await expect(page.getByTestId('history-trend')).toContainText(/[−-]0,5 s/, { timeout: 3000 })
+    await expect(page.getByTestId('history-trend')).toContainText(/[−-]0,5\s?s/, { timeout: 3000 })
   })
 
   test('Analyse: Prozentzahlen in deutscher Schreibweise', async ({ page }) => {

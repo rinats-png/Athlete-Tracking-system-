@@ -3,7 +3,7 @@ import { methodChoicesFor } from '@/data/protocolV1'
 import { isPresetMethod, statedMethod } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 
-type Measured = Pick<StoredResult, 'testSlug' | 'protocol'>
+type Measured = Pick<StoredResult, 'testSlug' | 'protocol' | 'values'>
 
 /** Das angegebene Messverfahren in Kurzform, wo es zählt; sonst nichts. */
 export function MethodMark({ result }: { result: Measured }) {

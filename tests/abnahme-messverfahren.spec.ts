@@ -87,6 +87,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
       expect(changeReport(all, neu)).toMatchObject({ verdict: 'first', previous: null, otherProtocol: 4 })
       expect(isPersonalBest(all, neu)).toBe(false)
       expect(assessPerformance(all, neu)).toMatchObject({ stage: 'first', count: 1, otherProtocol: 4, previous: null, observed: null, tendency: null })
+      expect(changeReport(all, neu).sincePrevious).toBeNull()
       expect(comparableResults(all, slug).map((r) => r.id)).toEqual(['n'])
       expect(personalBests(all)[0]).toMatchObject({ attempts: 1, result: { id: 'n' } })
       expect(journey(all, [], asOf).filter((n) => n.kind === 'personal_best')).toEqual([])
@@ -133,14 +134,12 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
   })
 
   test('CMJ/SJ-Verhältnis nur aus demselben Messverfahren', () => {
-    test.fail(true, 'Mangel A03-2: eurReadout teilt eine Kraftplatten- durch eine Reichhöhen-Messung')
     const cmj = result('c', 'countermovement_jump', '2026-03-01', 40, 'reach_height', { metrics: { jumpHeightCm: 40 } })
     const sj = result('s', 'squat_jump', '2026-03-01', 30, 'force_plate', { metrics: { jumpHeightCm: 30 } })
     expect(eurReadout([cmj, sj])).toBeNull()
   })
 
   test('CSV: die nie bestätigte Vorgabe steht nicht als Lichtschranke in der Datei', () => {
-    test.fail(true, 'Mangel A03-5: der Export schreibt protocol.method roh, die App nennt dieselbe Angabe «nicht bestätigt»')
     const alt = result('a', 'illinois_agility', '2026-01-01', 16, 'light_gate')
     alt.protocol.version = '1.0'
     const csv = resultsToCsv(person('p', [alt]) as never, 'de')
@@ -238,7 +237,6 @@ test.describe('A03 Oberfläche', () => {
   })
 
   test('Einzelbericht nennt an jeder Messung das Verfahren', async ({ page }) => {
-    test.fail(true, 'Mangel A03-4: die Ergebnistabelle des Berichts listet Handzeit und Lichtschranke ohne jede Angabe untereinander')
     await seedSingle(page, GEMISCHT)
     await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('report-group-sprint_30m').first()).toBeVisible()
@@ -256,6 +254,8 @@ test.describe('A03 Oberfläche', () => {
     // Jonas (Handzeit 4,1 s) steht ausserhalb der Rangfolge, und die Seite sagt es.
     await expect(zeilen).toHaveText([/^\s*1\s*Mara/, /^\s*2\s*Timo/])
     await expect(page.getByRole('main')).toContainText('Nicht im Rang, weil mit anderer oder nicht angegebener Messmethode')
+    // Anders Gemessene stehen nicht im Rang; die Zahl der Ausgelassenen wird genannt.
+    await expect(zeilen.filter({ hasText: '4,1' })).toHaveCount(0)
   })
 
   test('Ergebnis im Trainermodus: Rang und Median nur innerhalb des Verfahrens', async ({ page }) => {
@@ -268,7 +268,6 @@ test.describe('A03 Oberfläche', () => {
   })
 
   test('1RM aus 8 Wiederholungen ist geschätzt und wird nicht als «direkt getestet» gespeichert', async ({ page }) => {
-    test.fail(true, 'Mangel A03-3: die Vorgabe «direktes 1RM» bleibt bei mehreren Wiederholungen stehen; die Schätzung wird mit echten 1RM verglichen')
     await seedSingle(page, [
       result('echt', 'back_squat_1rm', '2026-11-01', 130, 'direct_1rm', {
         values: { loadKg: 130, reps: 1 },
@@ -351,4 +350,24 @@ test.describe('A03 Oberfläche', () => {
     const i = kopf.split(',').indexOf('measurement_method')
     expect(zeilen.map((z) => z.split(',')[i])).toEqual(['light_gate', '', 'hand_stopwatch'])
   })
+})
+
+test('Athletenvergleich: anders Gemessene stehen nicht im Rang', () => {
+  const at = (id: string, score: number, m: string | null) => person(id, [result(id, 'sprint_30m', '2026-03-01', score, m)])
+  const c = compareOnTest('sprint_30m', [at('g1', 4.7, 'light_gate'), at('h1', 4.1, 'hand_stopwatch'), at('g2', 4.5, 'light_gate'), at('u', 4.0, null)])!
+  expect(c.entries.map((e) => [e.athleteId, e.rank])).toEqual([['g2', 1], ['g1', 2]])
+  expect(c).toMatchObject({ covered: 2, otherMethod: 2 })
+  // Andere Last ist eine andere Aufgabe.
+  const load = (id: string, score: number, loadKg: number) => person(id, [result(id, 'farmers_carry', '2026-03-01', score, null, { values: { loadKg, distanceM: 40 } })])
+  const last = compareOnTest('farmers_carry', [load('a', 30, 32), load('b', 20, 16)])!
+  expect(last).toMatchObject({ covered: 1, otherMethod: 1 })
+})
+
+test('1RM: gespeicherte Wiederholungen ordnen Altbestand als Schätzung ein, ohne ihn zu ändern', () => {
+  for (const slug of ['back_squat_1rm', 'bench_press_1rm', 'overhead_press_1rm', 'clean_1rm', 'weighted_pull_up_1rm']) {
+    const alt = result('a', slug, '2026-01-01', 125, 'direct_1rm', { values: { loadKg: 100, addedLoadKg: 100, reps: 8 } })
+    const echt = result('b', slug, '2026-02-01', 130, 'direct_1rm', { values: { loadKg: 130, addedLoadKg: 130, reps: 1 } })
+    expect(changeReport([alt, echt], echt), slug).toMatchObject({ verdict: 'first', otherProtocol: 1 })
+    expect(alt.protocol.method).toBe('direct_1rm')
+  }
 })

@@ -596,7 +596,7 @@ test.describe('A10 T6', () => {
     await page.getByTestId(`offer-open-${AID}`).click()
     await page.screenshot({ path: `${SHOTS}/t6-angebot.png`, fullPage: true })
     // Behoben durch Sperre mit Erklärung: solange Einheiten leer ankämen, ist «Annehmen» aus.
-    await expect(page.getByTestId('offer-empty')).toContainText(/Trage Sportart und Trainingsjahre im Profil ein/)
+    await expect(page.getByTestId('offer-empty')).toContainText(/Einheiten kämen leer an.*Prüfe Sportart und Trainingsjahre im Profil/)
     await expect(page.getByTestId(`offer-accept-${AID}`)).toBeDisabled()
     expect((await athlete(page)).trainingBlocks).toHaveLength(0)
     // Mit den Angaben kommt der Plan vollständig an.
@@ -721,7 +721,6 @@ test.describe('A10 F.7', () => {
   })
 
   test('ungültiger Gewichtstext: Satz zählt nicht als erfasst', async ({ page }) => {
-    test.fail(true, 'Mangel A10-5: ungültiger Text wird als «leer» behandelt und der Satz abgehakt (DecimalInput.tsx, SetLogger.tsx tick)')
     await seed(page)
     await buildFree(page, 'Ungültig', [SQUAT])
     await page.getByTestId('setlog-0-0-weightKg').fill('1,2,3')
@@ -854,7 +853,6 @@ test.describe('A10 Oberflächenbedingungen', () => {
     })
 
   test('Satz-Log: langer Übungsname schiebt die Seite bei 320 px nicht seitwärts', async ({ page }) => {
-    test.fail(true, 'Mangel A10-6: setlog-focus-name (30 px) bricht lange Wörter nicht um (SetLogger.tsx)')
     const goblet = exercises.find((e) => e.name === 'Goblet Squat (Kurzhantel/Kettlebell)')!
     await page.setViewportSize({ width: 320, height: 720 })
     await seed(page, { blocks: [todayBlock({ id: 's-a', title: 'Einheit A', picks: [pick(goblet.id)] })] })
@@ -908,7 +906,6 @@ test.describe('A10 Rand der Korrekturen', () => {
   })
 
   test('nicht abgehakte Eingabe der Einheit A übersteht Wechsel zu B und Neuladen', async ({ page }) => {
-    test.fail(true, 'Mangel A10-7: nur das Satz-Log der gezeigten Einheit wird festgehalten (SessionPlayerScreen.tsx units-Ref)')
     await seed(page, { blocks: [todayBlock({ id: 's-a', title: 'Einheit A', picks: [pick(SQUAT)] }, { id: 's-b', title: 'Einheit B', picks: [pick(BENCH)] })] })
     await go(page, '/plan/heute')
     await unit(page, 'Einheit A').click()
@@ -921,7 +918,6 @@ test.describe('A10 Rand der Korrekturen', () => {
   })
 
   test('Korrektur im Trainingslog gilt auch für die Planerledigung («zuletzt», Sicherung)', async ({ page }) => {
-    test.fail(true, 'Mangel A10-8: saveWorkout ändert die Sätze der Erledigung nicht (AppDataProvider.tsx)')
     await seed(page, { blocks: [todayBlock({ id: 's-a', title: 'Einheit A', picks: [pick(SQUAT)] })] })
     await go(page, '/plan/heute')
     await page.getByTestId('setlog-0-0-weightKg').fill('100')
