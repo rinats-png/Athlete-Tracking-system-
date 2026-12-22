@@ -126,7 +126,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('tests.searchSportPlaceholder')}
-            className="h-full w-full min-w-0 bg-transparent text-[16px] outline-none"
+            className="h-full min-h-11 w-full min-w-0 bg-transparent text-[16px] outline-none"
           />
         </label>
       </div>

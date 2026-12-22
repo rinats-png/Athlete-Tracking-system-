@@ -99,13 +99,13 @@ export function AssessmentSummaryScreen() {
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('assessments.noResults')}</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-[13px]">
+            <table className="w-full text-[13px] hyphens-auto">
               <thead>
                 <tr className="border-b border-line text-left text-ink-muted">
-                  <th scope="col" className="px-4 py-2 font-medium">{t('table.test')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('table.value')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('table.percentile')}</th>
-                  <th scope="col" className="px-4 py-2 font-medium">{t('table.quality')}</th>
+                  <th scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.test')}</th>
+                  <th scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.value')}</th>
+                  <th scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.percentile')}</th>
+                  <th scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.quality')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -116,7 +116,7 @@ export function AssessmentSummaryScreen() {
                   const candidate = test && result.score != null ? lookupCandidate(result, ratingContextOf(data.profile)) : null
                   return (
                     <tr key={result.id} className="border-b border-line last:border-b-0">
-                      <th scope="row" className="px-4 py-2.5 text-left font-normal">
+                      <th scope="row" className="py-2.5 pr-2 pl-[18px] text-left font-normal">
                         {pick(test?.name, locale) ?? result.testSlug}
                         {result.attemptSelection && (
                           <span className="ml-1.5 text-[11px] text-ink-muted">
@@ -124,11 +124,11 @@ export function AssessmentSummaryScreen() {
                           </span>
                         )}
                       </th>
-                      <td className="readout px-4 py-2.5 tabular-nums">
+                      <td className="readout px-2 py-2.5 whitespace-nowrap tabular-nums">
                         {formatResultValue(result, locale, data.profile.unitSystem)}
                         <OutdatedMark result={result} />
                       </td>
-                      <td className="px-4 py-2.5 tabular-nums text-ink-secondary">
+                      <td className="px-2 py-2.5 tabular-nums text-ink-secondary">
                         {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                         {candidate && (
                           <span className="block text-[11px] text-ink-muted">
@@ -137,7 +137,7 @@ export function AssessmentSummaryScreen() {
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-2.5">
+                      <td className="py-2.5 pr-[18px] pl-2">
                         <span
                           className={cn(
                             'text-[12px]',

@@ -302,7 +302,7 @@ function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
       <dt className="label-tag">{label}</dt>
-      <dd className="mt-0.5 truncate">{value}</dd>
+      <dd className="mt-0.5 [overflow-wrap:anywhere]">{value}</dd>
     </div>
   )
 }
