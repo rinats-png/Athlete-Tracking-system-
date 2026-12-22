@@ -40,6 +40,13 @@ import { assessTempo, repTempo } from '../src/domain/repTempo'
 import { analyzeBarPath, compareLoads, perspectiveOf, unprojectMatrix, velocityErrRel95 } from '../src/domain/barPath'
 import { interiorAngle, jointFlexion, periodicRange, segmentAngle, stepTiming, uprightAngle } from '../src/domain/gaitKinematics'
 import { compareProfiles, compareSections, meanBand } from '../src/domain/gaitProfile'
+import { gaitReport } from '../src/domain/gait'
+import { gaitProfile, FRONTAL_PERSPECTIVE_SHARE } from '../src/domain/gaitProfile'
+import { barLossLine, barPathEntry, barPathRelease, barPathSuits, compareReps, loadSetFrom } from '../src/domain/barPath'
+import { runInsights } from '../src/domain/insightEngine'
+import { weeklyReport } from '../src/domain/weeklyReport'
+import { focusOutcome } from '../src/domain/trainingFocus'
+import { getTest } from '../src/data/testCatalog'
 
 /**
  * Teil C: unabhängige Nachrechnung der Rechenwege zu Belastung, Erholung, Lauf,
@@ -2084,5 +2091,333 @@ test.describe('Bewegung', () => {
     expect(c).toHaveLength(1)
     near(c[0].threshold, 5, 1e-12)
     expect(c[0].beyondError).toBe(true)
+  })
+})
+
+// =====================================================================
+// Gangprofil: abgeleitete Werte aus einem gebauten Profil
+// =====================================================================
+test.describe('Gangprofil', () => {
+  const sd1 = (v: number[]) => Math.sqrt(sum(v.map((x) => (x - avg(v)) ** 2)) / (v.length - 1))
+  const BAND: Any = { cadence95: 3, contactMean95Ms: 4, strikeMean95: 1.5, strikeStep95: 3, kin: { kneeContact: 2, pelvisRangeRel: 0.004 }, stepSd95Ms: 25, stepAsym95: 4 }
+  const analysis = (cad: number, contacts: number[], angles: number[], extra: Any = {}): Any => ({
+    ok: true,
+    frameRate: 240,
+    effectiveFrameRate: 240,
+    duration: 8,
+    obliqueRatio: 0.1,
+    uncertainLegShare: 0,
+    swappedFrames: 0,
+    nearSide: 'L',
+    stepTime: 60 / cad,
+    cadence: { value: cad, contacts: contacts.length },
+    steps: contacts.map((c, i) => ({ side: i % 2 ? 'R' : 'L', scored: true, contactTime: c, strikeAngle: angles[i], tContact: (i * 60) / cad, tCoarse: (i * 60) / cad })),
+    ...extra,
+  })
+  const profile = (a: Any, over: Any = {}, speed: number | null = 3.4, band: Any = BAND, kin: Any = null) =>
+    gaitProfile({ view: 'side', fps: a.effectiveFrameRate, seekTiming: false, speedMs: speed, side: { analysis: a, report: gaitReport(a, band, { speedMs: speed }), band, kin }, ...over })
+  const val = (p: Any, m: string) => {
+    expect(p.metrics[m].shown, `${m}: ${p.metrics[m].reason}`).toBe(true)
+    return p.metrics[m]
+  }
+  const why = (p: Any, m: string) => (p.metrics[m].shown ? 'gezeigt' : p.metrics[m].reason)
+
+  test('C-74 Flugzeit, Schrittlänge, Kontaktzeit, Aufsatzwinkel samt Bändern', () => {
+    const r = rng(81)
+    for (let k = 0; k < 120; k++) {
+      const n = int(r, 3, 20)
+      const cad = int(r, 1500, 2000) / 10
+      const ct = [...Array(n)].map(() => int(r, 180, 300) / 1000)
+      const ang = [...Array(n)].map(() => int(r, -50, 150) / 10)
+      const v = int(r, 20, 60) / 10
+      const p = profile(analysis(cad, ct, ang), {}, v)
+      const c = 1000 * avg(ct)
+      const cBand = Math.max(Math.hypot(4, (1960 * sd1(ct)) / Math.sqrt(n)), 1000 / 240)
+      near(val(p, 'contactTime').value, c, 1e-9, 'Kontaktzeit')
+      near(val(p, 'contactTime').band, cBand, 1e-9, 'Kontaktband')
+      near(val(p, 'flightTime').value, 60000 / cad - c, 1e-9, 'Flugzeit')
+      // Fehlerfortpflanzung: d(60000/f)/df = −60000/f²
+      near(val(p, 'flightTime').band, Math.max(Math.hypot(cBand, (60000 / cad ** 2) * 3), 1000 / 240), 1e-9, 'Flugband')
+      near(val(p, 'stepLength').value, (v * 60) / cad, 1e-9, 'Schrittlänge')
+      near(val(p, 'stepLength').band, ((v * 60) / cad) * (3 / cad), 1e-9, 'Schrittlängenband')
+      near(val(p, 'footStrike').value, avg(ang), 1e-9)
+      near(val(p, 'footStrike').band, Math.hypot(1.5, (1.96 * sd1(ang)) / Math.sqrt(n)), 1e-9)
+    }
+    expect(why(profile(analysis(170, [0.2, 0.2, 0.2], [1, 1, 1]), {}, null), 'stepLength')).toBe('no_speed')
+    expect(why(profile(analysis(170, [0.2, 0.2], [1, 1])), 'flightTime')).toBe('needs_contact')
+    expect(why(profile(analysis(NaN, [0.2, 0.2, 0.2], [1, 1, 1])), 'stepLength')).toBe('too_few_contacts')
+  })
+
+  test('C-74 Perspektiv- und Bildratengrenzen', () => {
+    const ct = [0.21, 0.22, 0.23, 0.22]
+    const ang = [2, 3, 2, 3]
+    const kin: Any = {
+      near: {
+        summary: new Proxy({}, { get: (_t, m) => (m === 'kneeContact' || m === 'kneeSwingMax' ? { n: 4, mean: 20, sd: 2 } : m === 'pelvisRangeRel' ? { n: 3, mean: 0.05, sd: 0.01 } : { n: 2, mean: 1, sd: 1 }) }),
+        curves: {},
+        toeOffPct: { mean: 38 },
+        cycles: [],
+      },
+    }
+    const at = (fps: number, oblique: number) => profile(analysis(170, ct, ang, { frameRate: fps, effectiveFrameRate: fps, obliqueRatio: oblique }), {}, 3, BAND, kin)
+    const ok = at(240, 0.25)
+    near(val(ok, 'kneeContact').value, 20)
+    near(val(ok, 'kneeContact').band, Math.hypot(2, (t975(3) * 2) / Math.sqrt(4)), 2e-3)
+    near(val(ok, 'pelvisRangeRel').value, 5, 1e-9)
+    near(val(ok, 'pelvisRangeRel').band, 100 * Math.hypot(0.004, (t975(2) * 0.01) / Math.sqrt(3)), 2e-2)
+    expect(why(ok, 'trunkMean')).toBe('too_few_cycles')
+    expect(why(ok, 'footStrike')).toBe('gezeigt')
+    const schraeg = at(240, 0.2501)
+    expect([why(schraeg, 'footStrike'), why(schraeg, 'kneeContact'), why(schraeg, 'pelvisRangeRel')]).toEqual(['oblique', 'oblique', 'oblique'])
+    expect([why(at(100, 0), 'contactTime'), why(at(99.9, 0), 'contactTime'), why(at(99.9, 0), 'flightTime')]).toEqual(['gezeigt', 'frame_rate', 'frame_rate'])
+    expect([why(at(60, 0), 'kneeContact'), why(at(59.9, 0), 'kneeContact')]).toEqual(['gezeigt', 'frame_rate'])
+    // von vorn: Beckenschiefstand mit Perspektivanteil 1/cos 33° − 1
+    const share = 1 / Math.cos((33 * Math.PI) / 180) - 1
+    near(FRONTAL_PERSPECTIVE_SHARE, share, 1e-12)
+    const front = (hipRatio: number, speed: number | null = 3) =>
+      gaitProfile({
+        view: 'front',
+        fps: 60,
+        seekTiming: false,
+        speedMs: speed,
+        hipRatio,
+        frontal: { analysis: { frameRate: 60, cadence: { value: 168, contacts: 12 }, pelvicRange: { value: 8, n: 3 }, timing: null } as Any, band: { cadence95: 2.5, pelvic95: 1.2, stepSd95Ms: 30, stepAsym95: 5 } as Any },
+      })
+    const f = front(0.6)
+    near(val(f, 'pelvicObliquity').band, Math.hypot(1.2, share * 8), 1e-12)
+    near(val(f, 'stepLength').value, 3 / (168 / 60), 1e-12)
+    near(val(f, 'stepLength').band, (3 / (168 / 60)) * (2.5 / 168), 1e-12)
+    expect(why(front(0.25), 'pelvicObliquity')).toBe('view')
+    expect(why(front(0.6, 0), 'stepLength')).toBe('no_speed')
+    expect(why(f, 'contactTime')).toBe('view')
+    expect(why(f, 'kneeContact')).toBe('view')
+  })
+})
+
+// =====================================================================
+// Hantelbahn: abgeleitete Aussagen
+// =====================================================================
+test.describe('Hantelbahn Ableitungen', () => {
+  test('C-75 Verlustzeile, schnellste Wiederholung, Lastsatz, Speichern, Freigabe', () => {
+    expect(barLossLine(null)).toEqual({ key: 'none' })
+    expect(barLossLine({ percent: 0, bandPct: 5, withinNoise: true } as Any)).toEqual({ key: 'fastest' })
+    expect(barLossLine({ percent: 4, bandPct: 5, withinNoise: true } as Any)).toEqual({ key: 'noise', band: 5 })
+    expect(barLossLine({ percent: 12, bandPct: 5, withinNoise: false } as Any)).toEqual({ key: 'loss', percent: 12, band: 5 })
+    const r = rng(82)
+    for (let k = 0; k < 100; k++) {
+      const reps: Any[] = [...Array(int(r, 1, 8))].map((_, i) => ({ index: i + 1, meanVelocity: int(r, 100, 1200) / 1000, errRel95: int(r, 2, 20) / 100, relativePct: int(r, -50, 1100) / 10.37, velocityOk: r() > 0.2 }))
+      const ok = reps.filter((x) => x.velocityOk)
+      const best = ok.length ? ok.reduce((a, b) => (b.meanVelocity > a.meanVelocity ? b : a)) : null
+      expect(compareReps({ reps }).filter((x) => x.fastest).map((x) => x.index)).toEqual(best ? [best.index] : [])
+      expect(loadSetFrom({ reps }, 80)).toEqual(best ? { loadKg: 80, meanVelocity: best.meanVelocity, errRel95: best.errRel95 } : null)
+      const loss = { percent: int(r, 0, 400) / 9.3, bandPct: int(r, 0, 200) / 9.3, withinNoise: false }
+      const e = barPathEntry({ fps: 59.94, reps, velocityLoss: loss } as Any, { id: 'i', now: `${TODAY}T10:00:00Z`, exerciseId: 'x', plateCm: 45, withAbsolute: true }).barPath
+      expect([e.fps, e.reps]).toEqual([59.9, reps.length])
+      expect(e.velocityLoss).toEqual({ percent: r1(loss.percent), bandPct: r1(loss.bandPct), withinNoise: false })
+      const all = ok.length === reps.length
+      expect(e.relativePct).toEqual(all ? reps.map((x) => r1(Math.max(0, x.relativePct))) : [])
+      expect(e.meanVelocity).toEqual(all ? reps.map((x) => r2(x.meanVelocity)) : [])
+    }
+    for (const bad of [0, -1, 1000, NaN, Infinity]) expect(loadSetFrom({ reps: [{ meanVelocity: 1, errRel95: 0.1 } as Any] }, bad)).toBeNull()
+    for (let stage = 0; stage <= 6; stage++)
+      for (const state of ['reviewed', 'unreviewed'])
+        for (const mode of ['off', 'live', 'preview']) {
+          const valid = stage >= 5 && state === 'reviewed'
+          const got = barPathRelease({ stage, review: { state } } as Any, mode as Any)
+          expect(got.absolute).toBe(mode === 'off' ? 'hidden' : valid ? 'released' : mode === 'preview' ? 'preview' : 'hidden')
+          expect(got.loadAdvice).toEqual({ allowed: false, reason: valid ? 'noRule' : 'notValidated' })
+        }
+    const ex = (equipment: string[], patterns: string[]) => barPathSuits({ equipment, patterns })
+    expect([ex(['eq_barbell'], ['VERTICAL_PUSH']), ex(['eq_dumbbell'], ['VERTICAL_PUSH']), ex(['eq_barbell'], ['VERTICAL_PUSH', 'ISOMETRIC_FORCE']), ex(['eq_barbell'], [])]).toEqual([true, false, false, false])
+  })
+})
+
+// =====================================================================
+// Hinweisregeln an ihren Grenzen, über die Regel-Engine
+// =====================================================================
+test.describe('Hinweisregeln', () => {
+  const ctx = (over: Any = {}): Any => ({
+    today: TODAY,
+    axes: [],
+    results: [],
+    assessments: [],
+    profile: { sex: null, birthDate: null },
+    diary: [],
+    workouts: [],
+    decisions: [],
+    observations: [],
+    meals: [],
+    nutrition: {},
+    can: () => true,
+    ...over,
+  })
+  const hit = (c: Any, ruleId: string) => runInsights(c, []).active.filter((i) => i.ruleId === ruleId)
+
+  test('C-76 Versorgung unter der Spanne und Magenbeschwerden: ab 2 in 14 Tagen', () => {
+    const d = (ago: number, extra: Any) => entry(add(TODAY, -ago), [session(100, 5, extra)])
+    const low = { carbsG: 49 } // 49·60/100 = 29,4 → 29 g/h unter 30
+    const ok = { carbsG: 50 } // 30 g/h
+    const id = 'fueling_below_plan'
+    expect(hit(ctx({ diary: [d(0, low)] }), id)).toHaveLength(0)
+    expect(hit(ctx({ diary: [d(0, low), d(13, low)] }), id)[0].values).toEqual({ count: 2, perHour: 29 })
+    expect(hit(ctx({ diary: [d(0, low), d(14, low)] }), id)).toHaveLength(0)
+    expect(hit(ctx({ diary: [d(0, low), d(1, ok)] }), id)).toHaveLength(0)
+    near(hit(ctx({ diary: [d(0, low), d(1, low)] }), id)[0].confidence, 0.6)
+    near(hit(ctx({ diary: [d(0, low), d(1, low), d(2, low)] }), id)[0].confidence, 0.8)
+    expect(hit(ctx({ diary: [d(0, low), d(1, low)], can: (f: string) => f !== 'nutrition' }), id)).toHaveLength(0)
+    const gi = 'gi_issue_pattern'
+    expect(hit(ctx({ diary: [d(0, { giScore: 2 }), d(13, { giScore: 3 })] }), gi)[0].values.count).toBe(2)
+    expect(hit(ctx({ diary: [d(0, { giScore: 2 }), d(1, { giScore: 1 })] }), gi)).toHaveLength(0)
+    expect(hit(ctx({ diary: [d(0, { giScore: 2 }), d(14, { giScore: 3 })] }), gi)).toHaveLength(0)
+    const key = `${gi}:all`
+    const c = ctx({ diary: [d(0, { giScore: 2 }), d(1, { giScore: 2 })] })
+    const state = (until: string): Any => [{ key, dismissedAt: 'x', acknowledgedAt: null, cooldownUntil: until }]
+    expect(runInsights(c, state(TODAY)).suppressed).toBe(1)
+    expect(runInsights(c, state(add(TODAY, -1))).active.map((i) => i.key)).toContain(key)
+  })
+
+  test('C-76 Gewichtsrate: zwei Wochen auf derselben Seite ausserhalb der Spanne', () => {
+    const weeks = (w: number[]) => w.flatMap((kg, i) => [0, 1].map((j) => entry(add(TODAY, -7 * i - j), [], { weightKg: kg })))
+    const go = (w: number[], band: Any = { minPctWeek: -1, maxPctWeek: -0.5 }) => hit(ctx({ diary: weeks(w), nutrition: { weightRateBand: band } }), 'weight_rate_outside_target')
+    const got = go([98, 99.5, 101]) // −1,5 % und −1,5 %
+    expect(got.map((g) => g.subject)).toEqual(['below'])
+    expect([got[0].values.rate, got[0].values.previous]).toEqual([r1((98 / 99.5 - 1) * 100), r1((99.5 / 101 - 1) * 100)])
+    expect(go([99, 100, 101])).toHaveLength(0) // −1,0 % genau an der Grenze
+    expect(go([100, 100, 100]).map((g) => g.subject)).toEqual(['above'])
+    expect(go([98, 99.5, 100.2])).toHaveLength(0) // Vorwoche −0,7 % innerhalb
+    expect(go([100, 99, 100])).toHaveLength(0) // Seiten wechseln
+    expect(go([98, 99.5])).toHaveLength(0)
+    expect(go([98, 99.5, 101], null)).toHaveLength(0)
+  })
+
+  const circuit = (values: number[]) => values.map((v, i) => result('fatigue_circuit_4x30s', add(TODAY, -100 + i), { repsSet1: 1000, repsSet4: v }))
+
+  test('C-76 Durability: beide jüngsten Werte mehr als 3 Punkte neben dem Median', () => {
+    const base = [800, 800, 800, 800]
+    const n = (v: number[], id: string) => hit(ctx({ results: circuit(v) }), id)
+    expect(n([...base, 769, 769], 'durability_worsened')[0].values).toEqual({ latest: 76.9, baseline: 80, detectable: 3 })
+    expect(n([...base, 770, 770], 'durability_worsened')).toHaveLength(0)
+    expect(n([...base, 800, 700], 'durability_worsened')).toHaveLength(0)
+    expect(n([800, 800, 800, 700, 700], 'durability_worsened')).toHaveLength(0) // Grundlinie zu kurz
+    expect(n([...base, 831, 831], 'durability_improved')).toHaveLength(1)
+    expect(n([...base, 830, 830], 'durability_improved')).toHaveLength(0)
+    near(n([...base, 700, 700], 'durability_worsened')[0].confidence, 0.6)
+    near(n([800, 800, ...base, 700, 700], 'durability_worsened')[0].confidence, 0.8)
+    expect(hit(ctx({ results: circuit([...base, 700, 700]), can: (f: string) => f !== 'durability' }), 'durability_worsened')).toHaveLength(0)
+  })
+
+  const sim = (i: number, run78: number, station: number) => {
+    const v: Record<string, number> = {}
+    for (let k = 1; k <= 8; k++) v[`run${k}Seconds`] = k >= 7 ? run78 : 300
+    HYROX_STATIONS.forEach((st, k) => (v[`${st}Seconds`] = k === 0 ? station : 200))
+    return result('hyrox_simulation', add(TODAY, -100 + i), v)
+  }
+
+  test('C-76 Wettkampfsimulation: Laufabfall, Kampfabfall, langsamere Station', () => {
+    const sims = (n: number, last: [number, number], prev: [number, number] = [300, 200]) => [...[...Array(n)].map((_, i) => sim(i, prev[0], prev[1])), sim(n, last[0], last[1])]
+    const st = (n: number, s: number) => hit(ctx({ results: sims(n, [300, s]) }), 'hyrox_station_slower')
+    expect(st(4, 206)).toHaveLength(0) // genau 3 %
+    expect(st(4, 207)[0].values).toEqual({ station: HYROX_STATIONS[0], delta: 3.5, detectable: 3 })
+    expect(st(3, 250)).toHaveLength(0)
+    near(st(5, 207)[0].confidence, 0.6)
+    near(st(6, 207)[0].confidence, 0.8)
+    // Erhalt = 300 / Lauf 7+8: 100 % Grundlinie; 310 s → 96,8 % (−3,2), 309 s → 97,1 % (−2,9)
+    const decay = (run78: number) => hit(ctx({ results: [...sims(3, [300, 200]), sim(10, run78, 200), sim(11, run78, 200)] }), 'hyrox_run_decay')
+    expect(decay(310)[0].values).toEqual({ latest: 96.8, baseline: 100, detectable: 3 })
+    expect(decay(309)).toHaveLength(0)
+    const fight = (last: number) => hit(ctx({ results: [800, 800, 800, 800, last, last].map((v, i) => result('combat_rounds', add(TODAY, -60 + i), { round1Actions: 1000, round2Actions: 900, round3Actions: v })) }), 'combat_round_decay')
+    expect(fight(769)).toHaveLength(1)
+    expect(fight(770)).toHaveLength(0)
+    expect(hit(ctx({ results: circuit([800, 800, 800, 800, 700, 700]) }), 'combat_round_decay')).toHaveLength(0)
+  })
+
+  const weeksLoad = (now: number) => [now, 1000, 1000, 1000, 1000].flatMap((total, w) => [0, 1, 2].map((i) => entry(add(TODAY, -7 * w - i), [session(i === 0 ? total - 2 : 1, 1)])))
+
+  test('C-76 Lastsprung und Lastsprung mit Erholungsmarkern', () => {
+    expect(hit(ctx({ diary: weeksLoad(1300) }), 'load_spike_review')).toHaveLength(0)
+    const got = hit(ctx({ diary: weeksLoad(1301) }), 'load_spike_review')[0]
+    expect(got.values).toEqual({ load: 1301, typical: 1000, pct: 30 })
+    near(got.confidence, 3 / 7, 1e-12)
+    const marked = (fields: Any) => weeksLoad(1600).map((e) => ({ ...e, ...(jdn(TODAY) === jdn(e.day) ? fields : { sleepHours: 8, sleepQuality: 4 }) }))
+    expect(hit(ctx({ diary: marked({ sleepHours: 5, sleepQuality: 4 }) }), 'load_plus_recovery')).toHaveLength(0)
+    expect(hit(ctx({ diary: marked({ sleepHours: 5, sleepQuality: 1 }) }), 'load_plus_recovery')[0].values).toEqual({ pct: 60, markers: 2 })
+  })
+
+  test('C-76 Abweichung an 3 von 4 Tagen; lückenhaftes Tagebuch; Kraftplateau', () => {
+    const sleep = (low: number) => [...Array(20).keys()].map((i) => entry(add(TODAY, -i), [], { sleepHours: i < low ? 4 : 8 }))
+    expect(hit(ctx({ diary: sleep(3) }), 'sleep_deviation')[0].values).toEqual({ days: 3, of: 4 })
+    expect(hit(ctx({ diary: sleep(2) }), 'sleep_deviation')).toHaveLength(0)
+    const obs = (key: string, high: number, val: number) => [...Array(20).keys()].map((i) => ({ key, observedAt: `${add(TODAY, -i)}T12:00:00.000Z`, value: i < high ? val : 50 }) as Any)
+    expect(hit(ctx({ observations: obs('hrv_rmssd_ms', 3, 20) }), 'hrv_deviation')).toHaveLength(1)
+    expect(hit(ctx({ observations: obs('hrv_rmssd_ms', 2, 20) }), 'hrv_deviation')).toHaveLength(0)
+    expect(hit(ctx({ observations: obs('resting_hr_bpm', 3, 60) }), 'rhr_deviation')).toHaveLength(1)
+    expect(hit(ctx({ observations: obs('resting_hr_bpm', 3, 40) }), 'rhr_deviation')).toHaveLength(0)
+    const sparse = (filled: number, oldest: number) => [...[...Array(filled).keys()].map((i) => entry(add(TODAY, -i), [], { sleepHours: 7 })), entry(add(TODAY, -oldest), [], { sleepHours: 7 })]
+    expect(hit(ctx({ diary: sparse(5, 13) }), 'data_incomplete')[0].values.pct).toBe(Math.round((6 / 14) * 100))
+    expect(hit(ctx({ diary: sparse(6, 13) }), 'data_incomplete')).toHaveLength(0)
+    expect(hit(ctx({ diary: sparse(2, 12) }), 'data_incomplete')).toHaveLength(0)
+    const lifts = (cur: number) => [0, 9, 28, 37].map((ago, i) => ({ id: `p${i}`, day: add(TODAY, -ago), createdAt: `${add(TODAY, -ago)}T10:00:00Z`, exercises: [{ exerciseKey: 'back_squat', customName: '', sets: [{ id: `q${i}`, weightKg: i < 2 ? cur : 100, reps: 1, rir: null }] }] }) as Any)
+    expect(hit(ctx({ workouts: lifts(100.9) }), 'strength_plateau')).toHaveLength(1)
+    expect(hit(ctx({ workouts: lifts(101.1) }), 'strength_plateau')).toHaveLength(0)
+  })
+})
+
+// =====================================================================
+// Wochenrückblick, Wochenbericht, Schwerpunkt-Ergebnis
+// =====================================================================
+test.describe('Rückblick und Bericht', () => {
+  const asOf = new Date(`${TODAY}T12:00:00.000Z`)
+  const series = (slug: string, values: number[], lastAgo = 1) => values.map((v, i) => result(slug, add(TODAY, -(i === values.length - 1 ? lastAgo : 200 - 30 * i)), {}, { score: v }))
+  const JUMP = [2.0, 2.01, 1.99, 2.0, 2.2]
+  const RUN = [1300, 1302, 1298, 1300, 1235]
+  const settings: Any = { remindersEnabled: true, reminderIntervalDays: { standing_broad_jump: 28, run_5k: 28, cooper_12min: 28 } }
+
+  test('C-77 bester Fortschritt und überfällige Tests', () => {
+    const results = [...series('standing_broad_jump', JUMP), ...series('run_5k', RUN), result('cooper_12min', add(TODAY, -28), {}, { score: 2800 })]
+    const got = weekReview({ diary: [], results, reminders: settings }, asOf)
+    expect(got.results).toBe(2)
+    expect(got.win!.slug).toBe('standing_broad_jump') // +10 % vor +5 % (schneller)
+    near(got.win!.report.changePercent, 10, 1e-9)
+    const limit = ownLimit(JUMP.slice(0, 4))
+    near(got.win!.report.detectablePercent, r1((limit / 2) * 100), 1e-9)
+    const run = weekReview({ diary: [], results: series('run_5k', RUN), reminders: settings }, asOf)
+    near(run.win!.report.changePercent, 5, 1e-9)
+    expect(weekReview({ diary: [], results: series('run_5k', [1300, 1302, 1298, 1300, 1299]), reminders: settings }, asOf).win).toBeNull()
+    expect(got.overdue.map((o) => [o.slug, o.overdueDays])).toEqual([['cooper_12min', 0]])
+    expect(weekReview({ diary: [], results: [result('cooper_12min', add(TODAY, -27), {}, { score: 2800 })], reminders: settings }, asOf).overdue).toEqual([])
+    expect(weekReview({ diary: [], results, reminders: { ...settings, remindersEnabled: false } }, asOf).overdue).toEqual([])
+  })
+
+  test('C-77 Wochenbericht: Zahlen, Blockfakt und Empfängerfilter', () => {
+    const diary = [...Array(35).keys()].map((i) => entry(add(TODAY, -i), [session(60 + i, 5)], { energy: 3 }))
+    const block: Any = { status: 'active', updatedAt: TODAY, startDay: add(TODAY, -9), weeks: 4, rotation: false, sessions: [{ id: 'a', day: 1, weekFrom: 1, weekTo: null }, { id: 'b', day: 3, weekFrom: 1, weekTo: null }], completions: [{ sessionId: 'a', day: TODAY }], adjustments: [] }
+    const input: Any = { athlete: { profile: { sex: null, birthDate: null, sportId: null, reminderIntervalDays: {}, weeklyTarget: { sessions: null, loadAU: null } }, results: [], workouts: [], diary }, reminders: settings, trainingBlocks: [block] }
+    const week = sum([...Array(7).keys()].map((i) => (60 + i) * 5))
+    const prior = sum([...Array(28).keys()].map((i) => (67 + i) * 5))
+    const all = weeklyReport(input, 'athlete', asOf)
+    const f = (k: string) => all.facts.find((x) => x.key === k)!.params
+    expect(f('load')).toEqual({ week, mean: r1(prior / 4) })
+    expect(f('checkins')).toEqual({ days: 7 })
+    expect(f('block')).toEqual({ week: 2, weeks: 4, done: 1, planned: 2 })
+    const keys = all.facts.map((x) => x.key)
+    expect(keys.indexOf('block')).toBe(keys.length - 2)
+    expect(keys[keys.length - 1].startsWith('next')).toBe(true)
+    expect(weeklyReport(input, 'parents', asOf).facts.map((x) => x.key)).toEqual(keys.filter((k) => k !== 'checkins'))
+    expect(weeklyReport(input, 'association', asOf).facts.map((x) => x.key)).toEqual(keys.filter((k) => !['checkins', 'load', 'block'].includes(k)))
+    const withGoal = { ...input, athlete: { ...input.athlete, profile: { ...input.athlete.profile, weeklyTarget: { sessions: 5, loadAU: null } } } }
+    expect(weeklyReport(withGoal, 'athlete', asOf).facts.find((x) => x.key === 'plan')!.params).toEqual({ sessions: 7, sessionsTarget: 5, load: week, loadTarget: -1 })
+    expect(weeklyReport(withGoal, 'association', asOf).facts.some((x) => x.key === 'plan')).toBe(false)
+  })
+
+  test('C-77 Schwerpunkt-Ergebnis: jüngste Messung der Dimension nach dem Anlegen', () => {
+    const dimension = Object.keys(getTest('standing_broad_jump')!.dimensionMetrics)[0]
+    const results = series('standing_broad_jump', JUMP)
+    const focus: Any = { dimension, createdAt: `${add(TODAY, -100)}T00:00:00.000Z` }
+    const got = focusOutcome(focus, results)
+    expect(got.result!.id).toBe(results[4].id)
+    near(got.change!.changePercent, 10, 1e-9)
+    expect(got.change!.verdict).toBe('better')
+    expect(focusOutcome({ ...focus, createdAt: `${TODAY}T23:00:00.000Z` }, results)).toEqual({ result: null, change: null })
+    expect(focusOutcome({ ...focus, dimension: null }, results)).toEqual({ result: null, change: null })
   })
 })
