@@ -671,14 +671,14 @@
   },
   "emphasis": {
     "title": "Emphasis",
-    "volume": "{{minSessions}}–{{maxSessions}} sessions per week, re-test after {{minWeeks}}–{{maxWeeks}} weeks",
+    "volume": "KYDON rule, not scientifically reviewed: re-test after {{minWeeks}}–{{maxWeeks}} weeks.",
     "verifyWith": "Verify with: {{tests}}",
     "confidence": {
-      "high": "Well evidenced",
-      "medium": "Partly evidenced",
-      "low": "Weakly evidenced"
+      "high": "Axis measured at least three times",
+      "medium": "Axis measured twice",
+      "low": "Axis measured once at most"
     },
-    "disclaimer": "A performance recommendation, not medical or training-plan advice. What is named are the qualities of the axis and a volume as a range — no exercises, sets or repetitions. The time windows are a default of this app, not a prescription from the literature.",
+    "disclaimer": "A performance recommendation, not medical or training-plan advice. Only the qualities of the axis are named, no volume, exercises, sets or repetitions.",
     "focus": {
       "explosiveStrength": "Explosive strength",
       "jumpTechnique": "Jump technique",

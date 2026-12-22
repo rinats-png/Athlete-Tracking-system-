@@ -6,6 +6,7 @@ import { blocksFor } from '../src/domain/trainingPlan'
 import { exportPlan, importPlan, type ImportContext } from '../src/domain/planFile'
 import { createOwnBlock } from '../src/domain/trainingBlock'
 import { blockText } from '../src/features/plan/planText'
+import { allEmphasis } from '../src/domain/emphasis'
 
 /** Schwellenvorschläge, Paket 6 (docs/forschung/schwellen/vorschlaege.md). */
 
@@ -59,5 +60,26 @@ test.describe('Vorschlag 3: Power ohne Grenze je Satz', () => {
       if (!r.ok) throw new Error(r.error)
       expect(r.block.sessions[0], String(maxRepsPerSet)).toMatchObject({ kind: 'rule', ruleId: 'power_30_70' })
     }
+  })
+})
+
+test.describe('Vorschlag 8: Schwerpunkt ohne Einheiten je Woche', () => {
+  test('Fachlogik nennt nur das Zeitfenster zum Nachmessen', () => {
+    for (const e of allEmphasis()) expect(Object.keys(e), e.dimension).not.toContain('sessionsPerWeek')
+  })
+
+  test('alle Sprachen: kein Umfang, eigene Regel benannt, Messzahl statt Beleg', () => {
+    const rule: Record<string, string> = { de: 'KYDON-Regel, nicht wissenschaftlich geprüft:', en: 'KYDON rule, not scientifically reviewed:', es: 'Regla de KYDON, sin revisión científica:', fr: 'Règle KYDON, non vérifiée scientifiquement :', nl: 'KYDON-regel, niet wetenschappelijk getoetst:', sv: 'KYDON-regel, inte vetenskapligt granskad:', da: 'KYDON-regel, ikke videnskabeligt gennemgået:', nb: 'KYDON-regel, ikke vitenskapelig vurdert:' }
+    for (const lang of LANGS) {
+      const volume = text(lang, 'emphasis.volume')!
+      expect(volume.startsWith(rule[lang]), lang).toBe(true)
+      expect(volume, lang).not.toMatch(/Sessions/)
+      expect(volume, lang).toContain('{{minWeeks}}')
+      expect(volume, lang).toContain('{{maxWeeks}}')
+      // «Gut belegt» meinte nur die Zahl der Messungen.
+      expect(text(lang, 'emphasis.confidence.high'), lang).not.toMatch(/evidenced|belegt|fundamentado|étayé|onderbouwd|belagt/i)
+      for (const level of ['high', 'medium', 'low']) expect(text(lang, `emphasis.confidence.${level}`), lang).not.toBe(undefined)
+    }
+    expect(text('de', 'emphasis.disclaimer')).toBe('Performance-Empfehlung, keine medizinische oder trainingsplanerische Beratung. Benannt sind nur die Qualitäten der Achse, kein Umfang, keine Übungen, Sätze oder Wiederholungen.')
   })
 })

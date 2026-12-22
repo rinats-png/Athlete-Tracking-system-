@@ -166,7 +166,7 @@ test.describe('Hinweise', () => {
     // Trainingsschwerpunkt.
     //
     // Der Schwerpunkt weitet die Grenze NICHT auf: er nennt die Qualitäten
-    // der Achse und einen Umfang als Bandbreite, hat aber selbst kein Feld
+    // der Achse und ein Zeitfenster zum Nachmessen, hat aber selbst kein Feld
     // für Übungen, Sätze oder Wiederholungen. Das prüft
     // `flags-emphasis.spec.ts` an seinem eigenen Datentyp.
     const list = recommendations(

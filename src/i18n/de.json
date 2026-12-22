@@ -671,14 +671,14 @@
   },
   "emphasis": {
     "title": "Schwerpunkt",
-    "volume": "{{minSessions}}–{{maxSessions}} Einheiten pro Woche, Wiederholungsmessung nach {{minWeeks}}–{{maxWeeks}} Wochen",
+    "volume": "KYDON-Regel, nicht wissenschaftlich geprüft: Wiederholungsmessung nach {{minWeeks}}–{{maxWeeks}} Wochen.",
     "verifyWith": "Nachprüfen mit: {{tests}}",
     "confidence": {
-      "high": "Gut belegt",
-      "medium": "Eingeschränkt belegt",
-      "low": "Schwach belegt"
+      "high": "Achse mindestens dreimal gemessen",
+      "medium": "Achse zweimal gemessen",
+      "low": "Achse höchstens einmal gemessen"
     },
-    "disclaimer": "Performance-Empfehlung, keine medizinische oder trainingsplanerische Beratung. Benannt sind die Qualitäten der Achse und ein Umfang als Bandbreite — keine Übungen, Sätze oder Wiederholungen. Die Zeitfenster sind eine Voreinstellung dieser App und keine Vorgabe aus der Literatur.",
+    "disclaimer": "Performance-Empfehlung, keine medizinische oder trainingsplanerische Beratung. Benannt sind nur die Qualitäten der Achse, kein Umfang, keine Übungen, Sätze oder Wiederholungen.",
     "focus": {
       "explosiveStrength": "Explosivkraft",
       "jumpTechnique": "Sprungtechnik",

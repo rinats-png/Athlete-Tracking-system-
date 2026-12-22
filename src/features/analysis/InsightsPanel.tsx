@@ -170,8 +170,6 @@ function RecommendationRow({
           </p>
           <p className="mt-1 text-[12px] text-ink-secondary">
             {t('emphasis.volume', {
-              minSessions: recommendation.emphasis.sessionsPerWeek[0],
-              maxSessions: recommendation.emphasis.sessionsPerWeek[1],
               minWeeks: recommendation.emphasis.weeksToRetest[0],
               maxWeeks: recommendation.emphasis.weeksToRetest[1],
             })}

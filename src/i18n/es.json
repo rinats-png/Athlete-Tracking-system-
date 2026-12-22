@@ -671,14 +671,14 @@
   },
   "emphasis": {
     "title": "Énfasis",
-    "volume": "{{minSessions}}–{{maxSessions}} sesiones por semana, retest tras {{minWeeks}}–{{maxWeeks}} semanas",
+    "volume": "Regla de KYDON, sin revisión científica: nueva medición tras {{minWeeks}}–{{maxWeeks}} semanas.",
     "verifyWith": "Verificar con: {{tests}}",
     "confidence": {
-      "high": "Bien fundamentado",
-      "medium": "Parcialmente fundamentado",
-      "low": "Poco fundamentado"
+      "high": "Eje medido al menos tres veces",
+      "medium": "Eje medido dos veces",
+      "low": "Eje medido una vez como máximo"
     },
-    "disclaimer": "Una recomendación de rendimiento, no un consejo médico ni un plan de entrenamiento. Se nombran las cualidades del eje y un volumen como rango — sin ejercicios, series ni repeticiones. Las ventanas temporales son un valor por defecto de esta app, no una prescripción de la literatura.",
+    "disclaimer": "Una recomendación de rendimiento, no un consejo médico ni un plan de entrenamiento. Solo se nombran las cualidades del eje, sin volumen, ejercicios, series ni repeticiones.",
     "focus": {
       "explosiveStrength": "Fuerza explosiva",
       "jumpTechnique": "Técnica de salto",
