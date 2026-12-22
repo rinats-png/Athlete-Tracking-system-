@@ -28,3 +28,7 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Kurzfassung:
 - **Rolle «Beides»:** eigenes Profil vollständig vom Teambestand getrennt. Der bezahlte Trainertarif enthält die persönlichen Athleten-Pro-Funktionen; kein zweites Abonnement, kein Athletenplatz.
 - **Wissenschaft:** zweite Recherchewelle (Gruppen A–D); rund 37 Tests sind keine Obergrenze. Eigene Referenzdatenbank nur als Konzept, keine Erhebung ohne gesonderte Freigabe.
 - **Betrieb:** Rechenlast auf getrennte Cloud-Sitzungen verteilen; stabile Pakete unabhängig abnehmen; Design jetzt vollständig umsetzen (17B und Produktvorschauen verbindlich).
+
+## Nach dem 19:00-Bericht, 22.12.2026
+
+Vergleichsgruppen, Schwimmen/HYROX, Löschung des Arbeitszweigs, Athleteneinladungen, Qualitätssicherung: verbindlicher Wortlaut in [06-BETREIBERENTSCHEIDUNGEN-1900.md](../masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md).
