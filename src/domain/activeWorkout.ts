@@ -203,6 +203,18 @@ const ENDURANCE_INTENTS: readonly string[] = ['AEROBIC_BASE', 'THRESHOLD', 'VO2M
 /** Welche Art Tagebuch-Einheit zur Intention gehört. */
 export const diaryKindOf = (intent: string): 'strength' | 'endurance' => (ENDURANCE_INTENTS.includes(intent) ? 'endurance' : 'strength')
 
+/** Ergometer der Übungsdatenbank (Rudern, SkiErg, Air Bike). */
+export const ERGOMETER_IDS: readonly string[] = ['EX_COND_119_RUDERERGOMETER', 'EX_COND_120_SKIERG', 'EX_COND_121_ASSAULT_BIKE_AIR_BIKE']
+
+/**
+ * Art einer geführten Einheit. Selbst zusammengestellte tragen keine Absicht:
+ * nur Ergometer ist Ausdauer, jede Mischung bleibt Kraft.
+ */
+export function diaryKindOfSession(s: { kind: string; primaryIntent: string; blocks: ReadonlyArray<{ type: string; exerciseId?: string }> }): 'strength' | 'endurance' {
+  const onlyErgometer = s.kind === 'own' && s.blocks.length > 0 && s.blocks.every((b) => b.type === 'library_exercise' && ERGOMETER_IDS.includes(b.exerciseId ?? ''))
+  return onlyErgometer ? 'endurance' : diaryKindOf(s.primaryIntent)
+}
+
 /**
  * Früher als Kraft gespeicherte Ausdauereinheiten: Kennungen der
  * Tagebuch-Einheiten, deren Ursprung EINDEUTIG ist — eine Plan-Erledigung

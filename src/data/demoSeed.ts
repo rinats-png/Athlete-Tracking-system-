@@ -28,11 +28,9 @@ import { revisedVersionOf } from '@/domain/protocolRevision'
  *
  * WARUM JUDO: der Demobestand lief vorher auf Functional Fitness — einer
  * Disziplin, für die KEIN einziger ihrer Tests eine publizierte Referenz
- * trägt. Wer die Demo öffnete, sah die App also von ihrer schwächsten Seite:
- * ein Profil ohne jede Einordnung. Judo ist die am besten belegte Disziplin
- * im Katalog; sieben ihrer Tests haben eine Referenz mit Quelle. Damit zeigt
- * die Demo, was die App kann — und an Kreuzheben und Richtungswechsel
- * zugleich ehrlich, wo sie nichts sagen kann.
+ * trägt. Judo zeigt mit dem SJFT eine belegte Stufe; seit dem Rückzug
+ * unbelegter Referenzen trägt aber keine Achse ein Perzentil, deshalb bleibt
+ * die Anforderungslücke im Demobestand ohne Rangfolge (docs/offen.md).
  *
  * Erzeugt wird derselbe Datensatz, den auch der Gastmodus schreibt: die
  * Metriken laufen durch dieselbe Ableitung. Der Demomodus ist damit kein

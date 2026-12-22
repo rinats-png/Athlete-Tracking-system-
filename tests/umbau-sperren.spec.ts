@@ -48,7 +48,8 @@ test('kein zurückgezogener Wert ist noch Referenz', () => {
   for (const w of WITHDRAWN_REFERENCES) for (const id of w.ruleIds) expect(aktiv.has(id), id).toBe(false)
   // Aktiv bleiben die Referenzbasis und die eine nicht beanstandete Kohorte.
   expect(REFERENCES.filter((e) => !e.id).map((e) => e.source.study)).toEqual(['Fitness Assessment of Fencers'])
-  expect(REFERENCES.filter((e) => /vo2max/i.test(e.metricKey))).toEqual([])
+  // Die frühere VO2max (FRIEND) ist weg; gemessen verglichen wird nur mit den zweimal gelesenen Quellen.
+  expect(REFERENCES.filter((e) => /vo2max/i.test(e.metricKey) && !/^vo2max-(hunt3|amcohf)-/.test(ruleIdOf(e)))).toEqual([])
 })
 
 for (const w of WITHDRAWN_REFERENCES) {
@@ -61,8 +62,11 @@ for (const w of WITHDRAWN_REFERENCES) {
           expect(metric, `${testSlug} führt keine der Kennzahlen`).toBeTruthy()
           const sel = selectReferences(testSlug, { [metric!]: 50 }, { sex, ageYears, disciplineIds: disciplineId ? [disciplineId] : [] })
           expect(sel.all.filter((c) => c.comparison.entry.cohort === 'athlete'), `${testSlug} ${disciplineId} ${ageYears}`).toEqual([])
-          // Die Griffkraft behält die Bevölkerungswerte der Referenzbasis.
-          if (testSlug !== 'grip_strength') {
+          // Wo inzwischen eine belegte Quelle steht (Griffkraft, VO2max …), nennt die App deren Grund.
+          if (REFERENCES.some((e) => e.testSlug === testSlug && e.metricKey === metric)) {
+            expect(sel.all.filter((c) => w.ruleIds.includes(c.ruleId))).toEqual([])
+            expect(sel.all.length > 0 || sel.gap != null).toBe(true)
+          } else {
             expect(sel.all).toEqual([])
             // Treffen mehrere Sperren zu, zählt die dauerhaftere.
             const gruende = WITHDRAWN_REFERENCES.filter(

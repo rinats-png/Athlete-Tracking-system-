@@ -4015,20 +4015,19 @@
   "file": {
     "export": "Eksporter plan",
     "import": "Importer plan fra fil",
-    "importNote": "En KYDON-planfil (JSON). Appen tar aldri dose eller evidens fra filen: økter med kjent regel bygges på nytt fra regelregisteret, alt annet blir egne økter. Import går bare når ingen blokk er aktiv.",
-    "report": "{{fromRules}} økter fra regler, {{own}} egne økter, hvorav {{unknownRules}} med ukjent eller ikke tillatt regel, {{skipped}} hoppet over.",
+    "importNote": "En KYDON-planfil (JSON). Appen tar aldri evidens eller vurderingsstatus fra filen: regeløkter kommer fra regelregisteret, biblioteksøkter sammenlignes med biblioteket på denne enheten, alt annet blir egne økter. Import går bare når ingen blokk er aktiv.",
+    "report": "{{fromRules}} økter fra regler, {{fromLibrary}} fra biblioteket, {{own}} egne økter, hvorav {{unknownRules}} med ukjent eller ikke tillatt regel, {{skipped}} hoppet over.",
     "err": {
       "too_big": "Filen er for stor.",
       "not_json": "Filen er ikke gyldig JSON.",
-      "not_a_plan": "Filen er ikke en KYDON-plan."
+      "not_a_plan": "Filen er ikke en KYDON-plan.",
+      "newer": "Planen kommer fra en nyere versjon av appen. Oppdater appen og prøv igjen.",
+      "library": "Planen bygger på en biblioteksplan som denne versjonen av appen ikke har. Oppdater appen og prøv igjen.",
+      "unreviewed": "Planen inneholder biblioteksinnhold som ikke er faglig vurdert ennå, eller som er endret. Denne versjonen av appen tar den ikke over."
     },
     "loss": {
       "intro": "Dette kan ikke gjøres uten tap, så ingenting eksporteres, lagres eller tildeles. Planen inneholder:",
-      "conditioning": "utholdenhets- og kondisjonsdeler",
-      "dose": "tids-, distanse- eller tekstmål i stedet for repetisjoner",
-      "restRpe": "pauser, RPE-mål eller øvelsesnotater",
-      "parts": "blokker som filen ikke kan inneholde",
-      "limits": "for mange øvelser, for lange navn eller åpne antall sett"
+      "limits": "for mange eller for store økter"
     }
   },
   "hr": {
@@ -6547,6 +6546,12 @@
     "continue": "Fortsett",
     "pause": "Sett på pause",
     "isPaused": "Denne planen er på pause. Alle økter er beholdt."
+  },
+  "planSuspect": {
+    "title": "Denne planen er ufullstendig",
+    "conditioning": "Utholdenhetsdelen mangler i: {{sessions}}",
+    "dose": "En verdi med enhet eller intervall ble til et antall repetisjoner – {{items}}",
+    "action": "Årsaken var en tidligere feil ved lagring. Ingenting er slettet. Opprett planen på nytt fra biblioteket."
   },
   "development": {
     "title": "Din utvikling",

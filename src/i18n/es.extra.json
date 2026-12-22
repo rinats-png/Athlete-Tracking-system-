@@ -4015,20 +4015,19 @@
   "file": {
     "export": "Exportar plan",
     "import": "Importar plan desde archivo",
-    "importNote": "Un archivo de plan KYDON (JSON). La app nunca toma dosis ni evidencia del archivo: las sesiones con una regla conocida se reconstruyen desde el registro, el resto pasa a sesiones propias. Solo se puede importar sin un bloque activo.",
-    "report": "{{fromRules}} sesiones de reglas, {{own}} sesiones propias, de ellas {{unknownRules}} con una regla desconocida o no permitida, {{skipped}} omitidas.",
+    "importNote": "Un archivo de plan KYDON (JSON). La app nunca toma del archivo la evidencia ni el estado de revisión: las sesiones de reglas salen del registro, las de la biblioteca se contrastan con la biblioteca de este dispositivo, el resto pasa a sesiones propias. Solo se puede importar sin un bloque activo.",
+    "report": "{{fromRules}} sesiones de reglas, {{fromLibrary}} de la biblioteca, {{own}} sesiones propias, de ellas {{unknownRules}} con una regla desconocida o no permitida, {{skipped}} omitidas.",
     "err": {
       "too_big": "El archivo es demasiado grande.",
       "not_json": "El archivo no es un JSON válido.",
-      "not_a_plan": "El archivo no es un plan KYDON."
+      "not_a_plan": "El archivo no es un plan KYDON.",
+      "newer": "El plan viene de una versión más reciente de la app. Actualiza la app e inténtalo de nuevo.",
+      "library": "El plan se basa en un plan de la biblioteca que esta versión de la app no tiene. Actualiza la app e inténtalo de nuevo.",
+      "unreviewed": "El plan contiene contenido de la biblioteca aún sin revisar o modificado. Esta versión de la app no lo adopta."
     },
     "loss": {
       "intro": "No se puede hacer sin pérdidas, así que no se exporta, guarda ni asigna nada. El plan contiene:",
-      "conditioning": "partes de resistencia y acondicionamiento",
-      "dose": "objetivos de tiempo, distancia o texto en lugar de repeticiones",
-      "restRpe": "descansos, objetivos de RPE o notas de ejercicio",
-      "parts": "bloques que el archivo no puede contener",
-      "limits": "demasiados ejercicios, nombres demasiado largos o series sin número"
+      "limits": "sesiones demasiado numerosas o demasiado grandes"
     }
   },
   "hr": {
@@ -6547,6 +6546,12 @@
     "continue": "Continuar",
     "pause": "Pausar",
     "isPaused": "Este plan está en pausa. Conserva todas sus sesiones."
+  },
+  "planSuspect": {
+    "title": "Este plan está incompleto",
+    "conditioning": "Falta la parte de resistencia en: {{sessions}}",
+    "dose": "Un valor con unidad o un intervalo se convirtió en un número de repeticiones – {{items}}",
+    "action": "La causa fue un error anterior al guardar. No se ha borrado nada. Vuelve a crear el plan desde la biblioteca."
   },
   "development": {
     "title": "Tu evolución",

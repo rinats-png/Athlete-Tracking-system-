@@ -14,7 +14,7 @@ import { formatDate, formatNumber } from '@/lib/format'
 import { formatChange } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
-import { ScrollRegion } from './ScrollRegion'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
  * Wirksamkeitsnachweis — für den Druck gebaut, wie der Bericht.
