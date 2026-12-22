@@ -21,8 +21,8 @@
    "einheit": "cm",
    "besser": "hoch",
    "geschlecht": "w",
-   "alter_von": 10,
-   "alter_bis": 11,
+   "alter_von": null,
+   "alter_bis": null,
    "merkmale": {
     "altersklasse": "U12",
     "sport": "Basketball",
@@ -57,8 +57,8 @@
    "einheit": "cm",
    "besser": "hoch",
    "geschlecht": "m",
-   "alter_von": 10,
-   "alter_bis": 11,
+   "alter_von": null,
+   "alter_bis": null,
    "merkmale": {
     "altersklasse": "U12",
     "sport": "Basketball",
@@ -94,7 +94,7 @@
    "besser": "hoch",
    "geschlecht": "w",
    "alter_von": null,
-   "alter_bis": 13,
+   "alter_bis": null,
    "merkmale": {
     "altersklasse": "U14",
     "sport": "Basketball",
@@ -130,7 +130,7 @@
    "besser": "hoch",
    "geschlecht": "m",
    "alter_von": null,
-   "alter_bis": 13,
+   "alter_bis": null,
    "merkmale": {
     "altersklasse": "U14",
     "sport": "Basketball",
@@ -166,7 +166,7 @@
    "besser": "hoch",
    "geschlecht": "w",
    "alter_von": null,
-   "alter_bis": 15,
+   "alter_bis": null,
    "merkmale": {
     "altersklasse": "U16",
     "sport": "Basketball",
@@ -202,7 +202,7 @@
    "besser": "hoch",
    "geschlecht": "m",
    "alter_von": null,
-   "alter_bis": 15,
+   "alter_bis": null,
    "merkmale": {
     "altersklasse": "U16",
     "sport": "Basketball",
@@ -238,7 +238,7 @@
    "besser": "hoch",
    "geschlecht": "w",
    "alter_von": null,
-   "alter_bis": 16,
+   "alter_bis": null,
    "merkmale": {
     "altersklasse": "U17",
     "sport": "Basketball",
@@ -274,7 +274,7 @@
    "besser": "hoch",
    "geschlecht": "m",
    "alter_von": null,
-   "alter_bis": 16,
+   "alter_bis": null,
    "merkmale": {
     "altersklasse": "U17",
     "sport": "Basketball",
