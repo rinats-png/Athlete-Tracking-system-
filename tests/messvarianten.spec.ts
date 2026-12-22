@@ -218,3 +218,19 @@ test('Erste Angabe nach Messungen ohne Angabe: vor dem Speichern steht, dass ein
   await expect(page.getByTestId('result-variant').first()).toHaveText('Körperhaltung: Stehend')
   expect((await stored(page))[0].results[0].values).toEqual({ gripKg: 40, zukunft: 7, posture: 2 })
 })
+
+test('Kiosk: ein Testwechsel nimmt keine Variante mit', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    store.role = 'coach'
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  })
+  await page.goto('/trainer/kiosk?test=squat_jump', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('variant-holdSeconds').selectOption('2')
+  const test = page.getByTestId('kiosk-setup').locator('select').first()
+  await test.selectOption('pull_up_max_reps')
+  await expect(page.getByTestId('variant-pullGrip')).toHaveValue('')
+  await test.selectOption('squat_jump')
+  await expect(page.getByTestId('variant-holdSeconds')).toHaveValue('')
+})

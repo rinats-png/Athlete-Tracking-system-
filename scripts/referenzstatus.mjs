@@ -7,8 +7,9 @@
  *
  * «Tatsächlich nutzbar» steht in keiner Datei. Für jeden Vergleichswert wird
  * eine Messung gebaut, auf die er passen muss, und durch die Referenzauswahl
- * der App geschickt. Nutzbar ist ein Test, wenn dabei eine Stufe oder ein Rang
- * herauskommt. Alles andere kommt aus docs/forschung/teststatus.json.
+ * der App geschickt. Nutzbar ist ein Test, wenn die App dabei einen Vergleich
+ * zeigt; ob mit Stufe oder nur als Orientierung oder Gruppenmittel, wird
+ * getrennt gezählt. Alles andere kommt aus docs/forschung/teststatus.json.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -99,17 +100,20 @@ const gruppe = (es) => {
 const zeilen = TEST_CATALOG.map(({ slug }) => {
   const n = nutzung.get(slug)
   const z = jeTest.get(slug)
-  const nutzbar = !!n?.stufe.length
+  const nutzbar = !!(n?.stufe.length || n?.angabe.length)
+  const es = n?.stufe.length ? n.stufe : (n?.angabe ?? [])
   return {
     test: slug,
     status: nutzbar ? 'nutzbar' : z?.status,
-    quelle: nutzbar ? [...new Set(n.stufe.flatMap((e) => e.source.study.match(/10\.\d{4,}\/[^\s,;)]+/)?.[0].replace(/\.$/, '') ?? []))].join(', ') || z?.quelle : z?.quelle,
-    grund: nutzbar ? `Stufe oder Rang für ${gruppe(n.stufe)}` : z?.grund,
-    angabe: n?.angabe.length ? gruppe(n.angabe) : '',
+    quelle: nutzbar ? [...new Set(es.flatMap((e) => e.source.study.match(/10\.\d{4,}\/[^\s,;)]+/)?.[0].replace(/\.$/, '') ?? []))].join(', ') || z?.quelle : z?.quelle,
+    grund: nutzbar ? `${n.stufe.length ? 'Stufe' : 'Nur Orientierung oder Gruppenmittel'} für ${gruppe(es)}` : z?.grund,
+    mitStufe: !!n?.stufe.length,
+    angabe: n?.stufe.length && n.angabe.length ? gruppe(n.angabe) : '',
   }
 })
 const zahl = (s) => zeilen.filter((z) => z.status === s).length
-const nurAngabe = zeilen.filter((z) => z.status !== 'nutzbar' && z.angabe).length
+const mitStufe = zeilen.filter((z) => z.mitStufe).length
+const nurAngabe = zahl('nutzbar') - mitStufe
 
 const kopf = Object.entries(STATUS).map(([s, text]) => `| ${text} | ${zahl(s)} |`)
 const md = `# Status je Test: wissenschaftlicher Fremdvergleich
@@ -121,7 +125,7 @@ Erzeugt mit \`npm run status:referenzen -- --stand\`. Nicht von Hand ändern: «
 ${kopf.join('\n')}
 | **Summe** | **${zeilen.length}** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die eine passend durchgeführte Messung eine Stufe oder einen Rang erhält. Es heisst nicht, dass jede Person einen Vergleich bekommt. Weitere ${nurAngabe} Tests zeigen eine Angabe ohne Stufe (Orientierung oder Gruppenmittel).
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei ${mitStufe} dieser Tests gibt es eine Stufe, bei ${nurAngabe} nur eine Orientierung oder ein Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -135,7 +139,7 @@ if (process.argv.includes('--pruefen')) {
   if (alt !== md) fehler.push('docs/forschung/TESTSTATUS.md ist veraltet: npm run status:referenzen -- --stand')
 }
 for (const [s, text] of Object.entries(STATUS)) console.log(`${String(zahl(s)).padStart(4)}  ${text}`)
-console.log(`${String(zeilen.length).padStart(4)}  Tests; dazu ${nurAngabe} ohne Stufe, aber mit Angabe (Orientierung oder Gruppenmittel)`)
+console.log(`${String(zeilen.length).padStart(4)}  Tests; nutzbar: ${mitStufe} mit Stufe, ${nurAngabe} nur Orientierung oder Gruppenmittel`)
 console.log(`Nutzbar: ${zeilen.filter((z) => z.status === 'nutzbar').map((z) => z.test).join(', ')}`)
 if (fehler.length) {
   console.error(`Teststatus: ${fehler.length} Befund(e)`)

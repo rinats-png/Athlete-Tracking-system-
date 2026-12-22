@@ -1,26 +1,30 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-22T13:00.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-22T20:00.
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 5 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 9 |
 | zusätzliche Testvariante möglich | 6 |
-| Quelle gefunden, aber nicht ausreichend geprüft | 20 |
+| Quelle gefunden, aber nicht ausreichend geprüft | 16 |
 | Quelle vorhanden, Protokoll abweichend | 18 |
 | Nutzungsstatus ungeklärt | 13 |
 | keine Quelle gefunden | 98 |
 | **Summe** | **160** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die eine passend durchgeführte Messung eine Stufe oder einen Rang erhält. Es heisst nicht, dass jede Person einen Vergleich bekommt. Weitere 0 Tests zeigen eine Angabe ohne Stufe (Orientierung oder Gruppenmittel).
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 5 dieser Tests gibt es eine Stufe, bei 4 nur eine Orientierung oder ein Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
-| `back_squat_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe oder Rang für m+w 18–79 J. (powerlifting) | – |
-| `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe oder Rang für m+w 18–79 J. (powerlifting) | – |
-| `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe oder Rang für m+w 18–79 J. (powerlifting) | – |
-| `special_judo_fitness_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/sports7080194 | Stufe oder Rang für m 18+ J. (judo) | – |
-| `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0113637 | Stufe oder Rang für m 16+ J. (fencing); m+w 3–19 J. | m+w 20+ J. |
+| `back_squat_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | – |
+| `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | – |
+| `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | – |
+| `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jfmk11030250, 10.3389/fpubh.2020.00458 | Nur Orientierung oder Gruppenmittel für m+w 9–14 J. (handball); m+w 4–16 J. | – |
+| `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423 | Nur Orientierung oder Gruppenmittel für m+w 21–55 J.; m+w 12–15 J. | – |
+| `special_judo_fitness_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/sports7080194 | Stufe für m 18+ J. (judo) | – |
+| `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0113637 | Stufe für m+w 3–17 J. | m+w 18–19 J.; m+w 20+ J. |
+| `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Orientierung oder Gruppenmittel für m+w 55–75 J.; m+w 20–90 J. | – |
+| `yo_yo_ir1` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.00870 | Nur Orientierung oder Gruppenmittel für m+w 16–39 J. (basketball); m 16–39 J. (handball); m+w 16–39 J. (football) | – |
 | `wingate_30s` | zusätzliche Testvariante möglich | 10.3389/fphys.2018.01619 | Quelle nutzt 7,5 % der Körpermasse als Bremslast; die App legt die Last nicht fest | – |
 | `special_wrestling_fitness_test` | zusätzliche Testvariante möglich | 10.2478/hukin-2022-0069 | Variante mit Wurfpuppe und 20 s Pause; die App wirft am Partner | – |
 | `side_plank_endurance` | zusätzliche Testvariante möglich | 10.7717/peerj.14469 | Fussstellung nach McGill (oberer Fuss vor dem unteren) | – |
@@ -28,12 +32,10 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die eine passend du
 | `isometric_adduction_single_leg` | zusätzliche Testvariante möglich | 10.1371/journal.pone.0275650 | Quelle in Nm/kg; dafür fehlen Hebelarm und Lage | – |
 | `shuttle_4x10m` | zusätzliche Testvariante möglich | 10.3389/fpsyg.2021.627834 | Variante mit Schwammwechsel; die App läuft ohne | – |
 | `beep_test_20m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fpsyg.2021.627834 | Zweimal gelesen und entschieden; Einbau oder Bindung steht aus | – |
-| `standing_broad_jump` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fpubh.2020.00458 | Zweimal gelesen und entschieden; Einbau oder Bindung steht aus | – |
 | `sprint_10m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fphys.2023.1285952 | Vorlauf 0,5 m wie App; Gruppen nach Reife (APHV), nicht Alter | – |
 | `sprint_20m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fphys.2023.1285952 | Vorlauf 0,5 m wie App; Gruppen nach Reife (APHV), nicht Alter | – |
 | `sprint_30m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fphys.2023.1285952 | Vorlauf 0,5 m wie App; Gruppen nach Reife (APHV), nicht Alter | – |
 | `t_test_agility` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1371/journal.pone.0237423 | Kursmaße im Artikel nicht genannt | – |
-| `countermovement_jump` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1371/journal.pone.0237423 | Zweimal gelesen und entschieden; Einbau oder Bindung steht aus | – |
 | `squat_jump` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3390/clinpract14010024 | Gruppen nach Reife, Plausibilität der Arbeit verletzt | – |
 | `vertical_jump_reach` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1186/s13102-016-0059-4 | Quelle misst aus dem Stand; App erlaubt auch Anlaufschritt | – |
 | `fran` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1186/s40798-018-0156-x | Zweimal gelesen, selbst gemeldete Zeiten; höchstens Orientierung für Männer | – |
@@ -43,8 +45,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die eine passend du
 | `mcgill_flexor_endurance` | Quelle gefunden, aber nicht ausreichend geprüft | 10.7717/peerj.14469 | Geschlechter in der Quelle zusammen | – |
 | `trunk_extension_endurance` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fspor.2026.1804617 | Armhaltung und Abbruchregel nicht beschrieben | – |
 | `trunk_peak_torque` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1016/j.jbiomech.2026.113575 | Geschwindigkeit/Richtung in der App offen (nur Abstract) | – |
-| `vo2max_ergospirometry` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1371/journal.pone.0064319 | Zweimal gelesen und entschieden; Einbau oder Bindung steht aus | – |
-| `yo_yo_ir1` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fphys.2018.00870 | Zweimal gelesen und entschieden; Einbau oder Bindung steht aus | – |
 | `isometric_mid_thigh_pull` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3390/sports13120456 | Nur Abstract; geräteabhängig | – |
 | `seated_med_ball_throw` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fspor.2021.629453 | Nur bei 2 kg; 2 statt 3 Versuche, Beinstellung nicht genannt | – |
 | `clean_and_jerk_1rm` | Quelle vorhanden, Protokoll abweichend | 10.1371/journal.pone.0238369 | Nur Zweikampf-Total, kein Einzellift | – |
