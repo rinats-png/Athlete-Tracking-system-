@@ -174,6 +174,32 @@ test.describe('Bea ist gewählt und wird auf einem anderen Gerät gelöscht', ()
     expect((await keptFor(page)).diary.map((d) => d.weightKg)).toEqual([81])
   })
 
+  test('Körperwerte: Gewicht und Körperfett landen nicht bei Ada', async ({ browser }) => {
+    const { server, page } = await opened(browser, '/profil')
+    await page.getByLabel('Körpergewicht').first().fill('81')
+    await goneElsewhere(page, server)
+    await page.getByRole('button', { name: 'Gewicht speichern' }).click()
+    await page.waitForTimeout(1_500)
+    expect((await named(page, 'ada')).biometrics, 'Ada').toEqual([])
+    await refused(page)
+    expect((await keptFor(page)).biometrics.map((b) => b.bodyWeightKg)).toEqual([81])
+  })
+
+  test('Satzprotokoll: die eingetragene Einheit landet nicht bei Ada', async ({ browser }) => {
+    const { server, page } = await opened(browser, '/training')
+    await page.getByRole('button', { name: 'Neue Einheit' }).click()
+    await page.getByLabel('Übung hinzufügen').fill('knie')
+    await page.getByRole('option', { name: /Kniebeuge \(Langhantel\)/ }).click()
+    await page.getByLabel('Satz 1: Gewicht').fill('100')
+    await goneElsewhere(page, server)
+    await expect.soft(page.getByLabel('Satz 1: Gewicht')).toHaveValue('100')
+    await page.getByRole('button', { name: 'Einheit speichern' }).click()
+    await page.waitForTimeout(1_500)
+    expect((await named(page, 'ada')).workouts, 'Ada').toEqual([])
+    await refused(page)
+    expect((await keptFor(page)).workouts.map((w) => w.exercises[0].sets[0].weightKg)).toEqual([100])
+  })
+
   test('Video: die Auswertung landet nicht bei Ada und gilt nicht als gespeichert', async ({ browser }) => {
     test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Bereich nur im Vorschaubau sichtbar (VITE_TRAINING_PLAN=preview)')
     test.setTimeout(180_000)
@@ -284,6 +310,34 @@ test.describe('Die Station: nicht die gewählte Person, sondern eine der Liste',
     await expect.poll(async () => (await named(page, 'ada')).results.map((r) => r.score)).toEqual([40])
     await refused(page)
     await expect.soft(page.getByText(/^1 Ergebnis/)).toBeVisible()
+    expect((await keptFor(page)).results.map((r) => r.score)).toEqual([44])
+  })
+})
+
+test.describe('Testtag mit Ada und Bea', () => {
+  const day = new Date().toLocaleDateString('sv-SE')
+  const withDay = () => coach((d) => {
+    d.testDays = [{ id: 'td', title: 'Testtag', plannedOn: day, batterySlug: null, testSlugs: ['grip_strength'], athleteIds: ['ada', 'bea'], stationMinutes: 20, startTime: '09:00', breakMinutes: 5, conditions: { surface: '', temperatureC: null, equipment: '' }, createdAt: AT, completedAt: null }] as unknown as StoredData['testDays']
+  })
+
+  test('was den Tag betrifft, wird weiter gespeichert, auch solange Bea noch gezeigt wird', async ({ browser }) => {
+    const { server, page } = await opened(browser, '/trainer/testtag/td', withDay())
+    await goneElsewhere(page, server)
+    await expect.soft(notice(page)).toContainText('Bea')
+    await page.getByLabel('Untergrund').fill('Halle')
+    await expect.poll(async () => (await storeOf(page)).testDays[0].conditions.surface).toBe('Halle')
+    expect((await storeOf(page)).athletes.map((a) => a.id), 'niemand kommt dabei zurück').toEqual(['ada'])
+    expect(await copies(page)).toEqual([])
+  })
+
+  test('Station: Beas Wert liegt als Sicherung da, Adas ist gespeichert', async ({ browser }) => {
+    const { server, page } = await opened(browser, `/trainer/gruppentest?test=grip_strength&tag=${day}&testtag=td`, withDay())
+    await page.getByLabel('Ada', { exact: true }).fill('40')
+    await page.getByLabel('Bea', { exact: true }).fill('44')
+    await goneElsewhere(page, server)
+    await page.getByRole('button', { name: /Werte speichern/ }).click()
+    await expect.poll(async () => (await named(page, 'ada')).results.map((r) => r.score)).toEqual([40])
+    await refused(page)
     expect((await keptFor(page)).results.map((r) => r.score)).toEqual([44])
   })
 })
