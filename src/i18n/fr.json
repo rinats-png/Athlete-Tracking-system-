@@ -1417,7 +1417,7 @@
     },
     "best": {
       "title": "Records",
-      "why": "Meilleur e1RM par exercice, avec l'historique. Estimé par Epley avec RIR — pas un 1RM mesuré. Règle KYDON, non vérifiée scientifiquement : la réserve (RIR) compte comme des répétitions. Les 4 dernières semaines sont comparées aux 4 précédentes, à partir de quatre jours d’entraînement dans le bloc précédent ; une différence ne compte qu’au-delà de ta variation habituelle.",
+      "why": "Meilleur e1RM par exercice, avec l'historique. Estimé par Epley avec RIR — pas un 1RM mesuré. Règle KYDON, non vérifiée scientifiquement : la réserve (RIR) compte comme des répétitions. Les 4 dernières semaines sont comparées aux 4 précédentes, à partir de quatre jours d’entraînement dans le bloc précédent et deux dans le plus récent. Une différence ne compte qu’au-delà de ta variation habituelle, et à partir d’environ 3 % au moins (une répétition).",
       "empty": "Les records apparaissent avec la première séance.",
       "sessions_one": "{{count}} séance",
       "sessions_other": "{{count}} séances",
@@ -1425,7 +1425,7 @@
       "block": {
         "up": "4 dernières semaines {{delta}} % au-dessus des 4 précédentes",
         "down": "4 dernières semaines {{delta}} % en dessous des 4 précédentes",
-        "within_noise": "4 dernières semaines : aucune différence avec les 4 précédentes au-delà de ta variation habituelle"
+        "within_noise": "4 dernières semaines : aucune différence perceptible avec les 4 précédentes"
       }
     },
     "week": {

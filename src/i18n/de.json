@@ -1417,7 +1417,7 @@
     },
     "best": {
       "title": "Bestwerte",
-      "why": "Bester e1RM je Übung, mit Verlauf. Geschätzt nach Epley mit RIR — kein gemessener 1RM. KYDON-Regel, nicht wissenschaftlich geprüft: Die Reserve (RIR) zählt als Wiederholungen. Verglichen werden die letzten 4 Wochen mit den 4 davor, ab vier Trainingstagen im früheren Block; ein Unterschied gilt erst über deiner üblichen Schwankung.",
+      "why": "Bester e1RM je Übung, mit Verlauf. Geschätzt nach Epley mit RIR — kein gemessener 1RM. KYDON-Regel, nicht wissenschaftlich geprüft: Die Reserve (RIR) zählt als Wiederholungen. Verglichen werden die letzten 4 Wochen mit den 4 davor, ab vier Trainingstagen im früheren und zwei im jüngsten Block. Ein Unterschied gilt erst über deiner üblichen Schwankung, mindestens aber etwa 3 % (eine Wiederholung).",
       "empty": "Bestwerte entstehen mit der ersten Einheit.",
       "sessions_one": "{{count}} Einheit",
       "sessions_other": "{{count}} Einheiten",
@@ -1425,7 +1425,7 @@
       "block": {
         "up": "letzte 4 Wochen {{delta}} % über den 4 davor",
         "down": "letzte 4 Wochen {{delta}} % unter den 4 davor",
-        "within_noise": "letzte 4 Wochen: kein Unterschied zu den 4 davor, der über deine übliche Schwankung hinausgeht"
+        "within_noise": "letzte 4 Wochen: kein erkennbarer Unterschied zu den 4 davor"
       }
     },
     "week": {

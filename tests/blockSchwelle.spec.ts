@@ -141,7 +141,7 @@ test.describe('Plateau-Meldung entfällt', () => {
   const flat = blocks([100, 100, 100, 100], [100, 100, 100, 100])
 
   test('kein Signal im Cockpit', () => {
-    expect(cockpitSignals([], flat, DEFAULT_THRESHOLDS, END)).toEqual([])
+    expect(cockpitSignals([], DEFAULT_THRESHOLDS, END)).toEqual([])
   })
 
   test('kein Hinweis', () => {

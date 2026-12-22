@@ -1986,7 +1986,7 @@
     "title": "Ermüdungsresistenz",
     "why": "Wie viel deiner frischen Leistung unter Ermüdung bleibt — ermüdet in Prozent von frisch.",
     "empty": "Die Zahl kommt aus Tests, die frisch und ermüdet in sich tragen. Einer davon genügt für den Anfang:",
-    "method": "Ermüdungszirkel: Satz 4 zu Satz 1. Wiederholter Sprint: letzter zu höchstem Sprint. SJFT: Wurfrate der Serie C zu Serie A. Brick: frische 5-km-Pace (höchstens 56 Tage davor) zur Laufpace nach dem Rad. Eine Veränderung gilt erst, wenn die beiden jüngsten Werte weiter vom eigenen früheren Median abweichen als deine Streuung erklärt (mindestens 3 Prozentpunkte — eine Festlegung von KYDON).",
+    "method": "Ermüdungszirkel: Satz 4 zu Satz 1. Wiederholter Sprint: letzter zu höchstem Sprint. SJFT: Wurfrate der Serie C zu Serie A. Brick (nur bei genau 5 km Lauf): frische 5-km-Pace (höchstens 56 Tage davor) zur Laufpace nach dem Rad. Verglichen werden nur Messungen mit gleichen Vorgaben. Eine Veränderung gilt erst, wenn die beiden jüngsten Werte weiter vom eigenen früheren Median abweichen als deine Streuung erklärt (mindestens 3 Prozentpunkte — eine Festlegung von KYDON).",
     "detail": {
       "reps": "frisch {{fresh}} Wdh., ermüdet {{fatigued}} Wdh.",
       "W": "höchster Sprint {{fresh}} W, letzter {{fatigued}} W",
@@ -2042,7 +2042,7 @@
       "largestShare": "Grösster Zeitanteil: {{station}} — eine Beschreibung, noch kein Befund.",
       "share": "{{pct}} % der Gesamtzeit",
       "vsMedian": "dein Median {{median}}, {{delta}} %",
-      "method": "Der Laufabfall vergleicht die Läufe 7–8 mit den Läufen 1–2. Verglichen werden nur Simulationen mit gleichen Vorgaben. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Urteil gibt es ab sechs Simulationen und nur, wenn die beiden jüngsten auf dieselbe Seite abweichen. Die Abweichung muss größer sein als deine übliche Schwankung und mindestens 3 % betragen (beim Laufabfall 3 Prozentpunkte)."
+      "method": "Der Laufabfall vergleicht die Läufe 7–8 mit den Läufen 1–2. Verglichen werden nur Simulationen mit gleichen Vorgaben. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Urteil gibt es ab sechs Simulationen und nur, wenn die beiden jüngsten auf dieselbe Seite vom Median der früheren (ohne diese beiden) abweichen. Die Abweichung muss größer sein als deine übliche Schwankung und mindestens 3 % betragen (beim Laufabfall 3 Prozentpunkte)."
     },
     "combat": {
       "title": "Kampfsport-Runden",
@@ -2050,7 +2050,7 @@
       "decay": "Letzte gegen erste Runde: −{{pct}} % · {{date}}",
       "decayUp": "Letzte gegen erste Runde: +{{pct}} % · {{date}}",
       "aria": "Aktionen je Runde als Balken",
-      "method": "KYDON-Regel, nicht wissenschaftlich geprüft: Der Rundenabfall vergleicht die letzte Runde mit der ersten, ab drei Runden. Ein Urteil gibt es ab sechs Messungen mit gleichen Vorgaben."
+      "method": "KYDON-Regel, nicht wissenschaftlich geprüft: Der Rundenabfall vergleicht die letzte Runde mit der ersten, ab drei Runden. Ein Urteil gibt es ab sechs Messungen mit gleichen Vorgaben und nur, wenn die beiden jüngsten auf derselben Seite abweichen, um mehr als deine übliche Schwankung und mindestens 3 Prozentpunkte."
     }
   },
   "fueling": {

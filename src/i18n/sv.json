@@ -1417,7 +1417,7 @@
     },
     "best": {
       "title": "Rekord",
-      "why": "Bästa e1RM per övning, med historik. Uppskattat med Epley och RIR — inte ett uppmätt 1RM. KYDON-regel, inte vetenskapligt granskad: reserven (RIR) räknas som repetitioner. De senaste 4 veckorna jämförs med de 4 innan, från fyra träningsdagar i det tidigare blocket; en skillnad räknas först utöver din vanliga variation.",
+      "why": "Bästa e1RM per övning, med historik. Uppskattat med Epley och RIR — inte ett uppmätt 1RM. KYDON-regel, inte vetenskapligt granskad: reserven (RIR) räknas som repetitioner. De senaste 4 veckorna jämförs med de 4 innan, från fyra träningsdagar i det tidigare blocket och två i det senaste. En skillnad räknas först utöver din vanliga variation, och minst cirka 3 % (en repetition).",
       "empty": "Rekord dyker upp med första passet.",
       "sessions_one": "{{count}} pass",
       "sessions_other": "{{count}} pass",
@@ -1425,7 +1425,7 @@
       "block": {
         "up": "senaste 4 veckorna {{delta}} % över de 4 innan",
         "down": "senaste 4 veckorna {{delta}} % under de 4 innan",
-        "within_noise": "senaste 4 veckorna: ingen skillnad mot de 4 innan som går utöver din vanliga variation"
+        "within_noise": "senaste 4 veckorna: ingen urskiljbar skillnad mot de 4 innan"
       }
     },
     "week": {
