@@ -5,7 +5,7 @@ import { storedUser } from './session'
 import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
-import { deletedEntries, healthRecords, isWithdrawnRecord, mergeHealth, metaOf, planHealthPush, restoredEntries, sameMeta, settleMeta, type HealthMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
+import { deletedEntries, healthRecords, isWithdrawnRecord, mergeHealth, pinned, planHealthPush, restoredEntries, sameMeta, serverMetaOf, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 
@@ -325,31 +325,33 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
       if (!rows[0]) return 'again'
       seen = rows[0].at
       const envelope = (await decryptJson(key, rows[0].payload)) as { d?: unknown } | null
-      const meta = metaOf(envelope?.d)
-      if (meta) theirs = { ...meta, at: seen }
+      theirs = serverMetaOf(envelope?.d, seen)
       // Beschädigt: was hier steht, ersetzt es.
-      else unreadable.add(`${athleteId}/${metaId}`)
+      if (!theirs) unreadable.add(`${athleteId}/${metaId}`)
     }
     let mine = athlete(athleteId)
     if (!mine) return 'ok'
-    let next: HealthMeta = { consents: mine.health.consents, trainingKcalPerDay: mine.health.trainingKcalPerDay }
+    let next: Omit<ServerMeta, 'at'> = { consents: mine.health.consents, trainingKcalPerDay: mine.health.trainingKcalPerDay }
     let moved = false
     if (theirs && seen) {
       let settled = settleMeta(mine.health, was, theirs)
       if (settled.doubt) {
-        // Wie weit die Uhr hier vorgeht, sagt die Zeile selbst: sie wird ohne Änderung neu geschrieben. Die Laufzeit
-        // der Antwort zählt als Vorsprung, also gegen die Einwilligung.
-        const since = Date.parse(seen)
-        const now = await rewrite(athleteId, metaId, seen, {})
+        // Wie weit die Uhr hier vorgeht, sagt die Zeile selbst: sie wird neu geschrieben, mit demselben Inhalt. Die
+        // Laufzeit der Antwort zählt als Vorsprung, also gegen die Einwilligung.
+        const { at: _, ...same } = pinned(theirs)
+        const payload = await seal('meta', same)
+        if (!payload) return 'failed'
+        const now = await rewrite(athleteId, metaId, seen, { payload })
         if (now === 'failed') return now
         if (now === null) return 'again'
         const lead = Date.now() - Date.parse(now)
         seen = now
+        theirs = { ...same, at: now }
         mine = athlete(athleteId)
         if (!mine) return 'again'
-        settled = settleMeta(mine.health, was, theirs, (grantedAt) => {
+        settled = settleMeta(mine.health, was, theirs, (grantedAt, since) => {
           const at = Date.parse(grantedAt) - lead
-          return at > since && at <= Date.parse(now)
+          return at > Date.parse(since) && at <= Date.parse(now)
         })
       }
       next = settled.meta

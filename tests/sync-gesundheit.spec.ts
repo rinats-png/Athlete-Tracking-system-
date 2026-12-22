@@ -427,6 +427,64 @@ test('neues Gerät willigt neu ein und kennt den alten Widerruf nicht: seine Ang
   await settled(server, [c, a, b], ['l6'], true)
 })
 
+/** Ein neues Gerät hat nach dem Widerruf eingewilligt und etwas erfasst, noch ohne Abgleich. */
+async function regranted(server: KernServer) {
+  await pause()
+  const c = await Geraet.neu(server, storeOf(person('athlete-1', 'Ada')))
+  grant(c)
+  add(c, fresh('l6'))
+  await pause()
+  return c
+}
+
+test('der Zeitpunkt des Widerrufs wandert nicht, wenn andere Geräte danach etwas anderes ändern', async () => {
+  const { server, a, b } = await pair()
+  withdraw(a)
+  await ok(a)
+  const c = await regranted(server)
+  // Drei Schreibvorgänge an derselben Zeile: Trainingsverbrauch von A und B, eine andere Kategorie von B.
+  change(a, (h) => ({ ...h, trainingKcalPerDay: 500 }))
+  await ok(a)
+  await ok(b)
+  change(b, (h) => ({ ...h, trainingKcalPerDay: 600 }))
+  await ok(b)
+  change(b, (h) => grantConsent(h, 'symptoms', now()))
+  await ok(b)
+  await pause()
+  await settled(server, [c, a, b], ['l6'], true)
+  expect(c.athlete('athlete-1')!.health.trainingKcalPerDay).toBe(600)
+})
+
+test('ein zweiter Widerruf zählt ab seinem eigenen Eintreffen: was zwischen den beiden erfasst war, geht', async () => {
+  const { server, a, b } = await pair()
+  withdraw(a)
+  await ok(a)
+  await ok(b)
+  const c = await regranted(server)
+  grant(b)
+  await ok(b)
+  await pause()
+  withdraw(b)
+  await ok(b)
+  await pause()
+  change(a, (h) => ({ ...h, trainingKcalPerDay: 500 }))
+  await settled(server, [a, c, b], [], false)
+})
+
+test('ein Widerruf von einem Gerät ohne Stand gilt, auch wenn danach jemand anderes an der Zeile schrieb', async () => {
+  const { server, a, b } = await pair()
+  // Die Einwilligung auf dem Server kam von einer Uhr, die eine Stunde vorgeht; A hat sie noch nicht gesehen.
+  grant(b, new Date(Date.now() + 3_600_000).toISOString())
+  await ok(b)
+  await pause()
+  withdraw(a)
+  a.speicher.removeItem('kydon.health.sync.v1')
+  await pause()
+  change(b, (h) => ({ ...h, trainingKcalPerDay: 500 }))
+  await ok(b)
+  await settled(server, [a, b], [], false)
+})
+
 test('schreibt ständig ein anderes Gerät dazwischen, endet der Lauf mit Fehler, nicht still', async () => {
   const { server, a, b } = await pair()
   const request = server.request.bind(server)
