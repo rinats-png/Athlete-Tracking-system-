@@ -3,7 +3,7 @@ import { blockFonts, offlineServer, stubSession } from './helpers'
 import { buildPerfData, PERF_END_DAY } from './perfData'
 import { bestE1rmInWorkout, blockCompare, e1rmHistory, exerciseSummary } from '../src/domain/training'
 import { cockpitSignals } from '../src/domain/cockpit'
-import { detectionLimit, ownScatter } from '../src/domain/change'
+import { studentT975At } from '../src/domain/studentT'
 import { runInsights } from '../src/domain/insightEngine'
 import type { StoredData, StoredWorkout } from '../src/lib/store/localStore'
 import type { TrendPoint } from '../src/types/domain'
@@ -42,7 +42,13 @@ function blockCompareVorher(workouts: StoredWorkout[], exerciseKey: string, endD
   if (cur.length < 2 || prev.length < 4) return { verdict: 'insufficient', deltaPercent: null, current: null, previous: null }
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
   const delta = (mean(cur) - mean(prev)) / mean(prev)
-  const limit = detectionLimit(ownScatter(prev), prev.length, mean(prev) / 30, cur.length)!
+  // Nachweisgrenze selbst gerechnet: grössere der beiden Streuungen, je Block höchstens vier Tage, mindestens 1/30.
+  const n = prev.length
+  const m = mean(prev)
+  const successive = Math.sqrt(prev.slice(1).reduce((a, v, i) => a + (v - prev[i]) ** 2, 0) / (2 * (n - 1)))
+  const plain = Math.sqrt(prev.reduce((a, v) => a + (v - m) ** 2, 0) / (n - 1))
+  const spread = Math.max(studentT975At((2 * (n - 1) ** 2) / (3 * n - 4)) * successive, studentT975At(n - 1) * plain)
+  const limit = Math.max(spread * Math.sqrt(1 / Math.min(cur.length, 4) + 1 / 4), m / 30)
   return { verdict: Math.abs(mean(cur) - mean(prev)) <= limit * (1 + 1e-9) ? 'within_noise' : delta > 0 ? 'up' : 'down', deltaPercent: delta * 100, current: mean(cur), previous: mean(prev) }
 }
 

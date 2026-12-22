@@ -715,12 +715,15 @@ test.describe('R11.5 Langzeitsimulation: Trainingslog', () => {
           else {
             const delta = sum(cur) / cur.length / (sum(prev) / prev.length) - 1
             expect(got.deltaPercent!, `${s.profile.id} ${key} ${day}`).toBeCloseTo(delta * 100, 9)
-            // Eigene Rechnung der Nachweisgrenze (change.ts): Streuung aus Folgedifferenzen, mindestens eine Wiederholung.
+            // Eigene Rechnung der Nachweisgrenze: grössere Streuung (Folgedifferenzen oder um das Mittel),
+            // je Block höchstens vier Tage, mindestens eine Wiederholung.
             const n = prev.length
             const sd = Math.sqrt(sum(prev.slice(1).map((v, i) => (v - prev[i]) ** 2)) / (2 * (n - 1)))
             const t = studentT975At((2 * (n - 1) ** 2) / (3 * n - 4))
             const before = sum(prev) / n
-            const limit = Math.max(t * sd * Math.sqrt(1 / cur.length + 1 / n), before / 30)
+            const plain = Math.sqrt(sum(prev.map((v) => (v - before) ** 2)) / (n - 1))
+            const spread = Math.max(t * sd, studentT975At(n - 1) * plain)
+            const limit = Math.max(spread * Math.sqrt(1 / Math.min(cur.length, 4) + 1 / 4), before / 30)
             expect(got.verdict).toBe(Math.abs(delta * before) <= limit * (1 + 1e-9) ? 'within_noise' : delta > 0 ? 'up' : 'down')
           }
         }
