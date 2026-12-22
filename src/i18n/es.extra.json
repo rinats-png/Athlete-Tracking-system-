@@ -6995,21 +6995,19 @@
     "findings": "Ejes destacados",
     "findingsHint": "Ejes claramente por encima o por debajo de los demás.",
     "noFindings": "Ningún eje está claramente por encima o por debajo de los demás. Esta afirmación necesita al menos tres ejes con datos — con dos, uno siempre es el más débil.",
-    "findingsMethod": "Cada eje se compara con la media de los demás, no con la media global: si no, un eje débil arrastra su propia referencia. Se nombra aquí a partir de una brecha de 10 puntos. Los ejes sin medir no aparecen — una medición que falta no es un rendimiento débil.",
+    "findingsMethod": "Cada eje se compara con la media de los demás, no con la media global: si no, un eje débil arrastra su propia referencia. Regla de KYDON, sin revisión científica: Un eje se nombra a partir de una brecha de 10 puntos respecto a los demás. Los ejes sin medir no aparecen — una medición que falta no es un rendimiento débil.",
     "limiterGap": "está {{gap}} puntos por debajo de tus otros ejes",
     "strengthGap": "está {{gap}} puntos por encima de tus otros ejes",
     "basedOn_one": "{{count}} medición",
     "basedOn_other": "{{count}} mediciones",
     "evidence": {
-      "strong": "bien fundamentado",
-      "moderate": "parcialmente fundamentado",
-      "weak": "poco fundamentado — solo una medición hasta ahora"
+      "weak": "solo una medición hasta ahora"
     },
     "nextAssessment": "Próxima sesión",
     "nextNone": "Cuando se complete una evaluación, aquí aparecerá una sugerencia.",
     "overdue": "vencida",
     "nextBasis": {
-      "last_assessment": "{{days}} días después de tu última evaluación completada. El intervalo es un valor por defecto de esta app, no una prescripción de la literatura: se elige para que entre dos sesiones pueda darse un cambio mayor que la dispersión de la medición.",
+      "last_assessment": "{{days}} días después de tu última evaluación completada. El intervalo es un valor por defecto de esta app, no una prescripción de la literatura.",
       "last_result": "{{days}} días después de tu última medición — aún no hay ninguna evaluación completada.",
       "none": "Aún no hay base para una sugerencia.",
       "planned": "Fijada por ti."

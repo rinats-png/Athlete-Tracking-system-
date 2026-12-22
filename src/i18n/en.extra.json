@@ -6995,21 +6995,19 @@
     "findings": "Notable axes",
     "findingsHint": "Axes clearly above or below your others.",
     "noFindings": "No axis sits clearly above or below the others. This statement needs at least three evidenced axes — with two, one is always the weaker.",
-    "findingsMethod": "Each axis is compared against the mean of the others, not the overall mean: otherwise a weak axis drags down its own reference. It is named here from a gap of 10 points. Unmeasured axes do not appear — a missing measurement is not a weak performance.",
+    "findingsMethod": "Each axis is compared against the mean of the others, not the overall mean: otherwise a weak axis drags down its own reference. KYDON rule, not scientifically reviewed: An axis is named from a gap of 10 points to the others. Unmeasured axes do not appear — a missing measurement is not a weak performance.",
     "limiterGap": "sits {{gap}} points below your other axes",
     "strengthGap": "sits {{gap}} points above your other axes",
     "basedOn_one": "{{count}} measurement",
     "basedOn_other": "{{count}} measurements",
     "evidence": {
-      "strong": "well evidenced",
-      "moderate": "partly evidenced",
-      "weak": "weakly evidenced — only one measurement so far"
+      "weak": "only one measurement so far"
     },
     "nextAssessment": "Next session",
     "nextNone": "Once an assessment is completed, a suggestion appears here.",
     "overdue": "overdue",
     "nextBasis": {
-      "last_assessment": "{{days}} days after your last completed assessment. The interval is a default of this app, not a prescription from the literature: it is chosen so a change larger than measurement spread can occur between two sessions.",
+      "last_assessment": "{{days}} days after your last completed assessment. The interval is a default of this app, not a prescription from the literature.",
       "last_result": "{{days}} days after your last measurement — there is no completed assessment yet.",
       "none": "No basis for a suggestion yet.",
       "planned": "Set by you."

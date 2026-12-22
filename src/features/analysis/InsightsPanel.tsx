@@ -121,10 +121,10 @@ function FindingRow({ finding, kind }: { finding: AxisFinding; kind: 'limiter' |
             {t(`insights.${kind}Gap`, { gap: Math.abs(finding.gapToMean) })}
           </span>
         </p>
-        {/* Die Belegstärke steht direkt an der Aussage, nicht in einer Fussnote. */}
+        {/* Die Datenmenge steht direkt an der Aussage, nicht in einer Fussnote. */}
         <p className="mt-0.5 text-[12px] text-ink-muted">
-          {t('insights.basedOn', { count: finding.measurements })} ·{' '}
-          {t(`insights.evidence.${finding.evidence}`)}
+          {t('insights.basedOn', { count: finding.measurements })}
+          {finding.evidence === 'weak' && ` · ${t('insights.evidence.weak')}`}
         </p>
       </div>
     </li>
@@ -156,9 +156,7 @@ function RecommendationRow({
           test: pick(suggested[0]?.name, locale) ?? '',
         })}
       </p>
-      <p className="mt-1 text-[12px] text-ink-muted">
-        {t(`insights.evidence.${recommendation.evidence}`)}
-      </p>
+      {recommendation.evidence === 'weak' && <p className="mt-1 text-[12px] text-ink-muted">{t('insights.evidence.weak')}</p>}
       {/* Trainingsschwerpunkt (§30). Ausdrücklich als Performance-Empfehlung
           gekennzeichnet — was daraus für den Trainingsplan folgt, entscheidet
           der Athlet oder sein Trainer. */}

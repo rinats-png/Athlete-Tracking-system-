@@ -6995,21 +6995,19 @@
     "findings": "Bemærkelsesværdige akser",
     "findingsHint": "Akser tydeligt over eller under dine øvrige.",
     "noFindings": "Ingen akse ligger tydeligt over eller under de andre. Dette udsagn kræver mindst tre belagte akser — med to er den ene altid den svageste.",
-    "findingsMethod": "Hver akse sammenlignes med gennemsnittet af de øvrige, ikke med det samlede gennemsnit: ellers trækker en svag akse sin egen reference ned. Den nævnes her fra et gab på 10 point. Umålte akser vises ikke — en manglende måling er ikke en svag præstation.",
+    "findingsMethod": "Hver akse sammenlignes med gennemsnittet af de øvrige, ikke med det samlede gennemsnit: ellers trækker en svag akse sin egen reference ned. KYDON-regel, ikke videnskabeligt efterprøvet: En akse nævnes fra et gab på 10 point til de øvrige. Umålte akser vises ikke — en manglende måling er ikke en svag præstation.",
     "limiterGap": "ligger {{gap}} point under dine øvrige akser",
     "strengthGap": "ligger {{gap}} point over dine øvrige akser",
     "basedOn_one": "{{count}} måling",
     "basedOn_other": "{{count}} målinger",
     "evidence": {
-      "strong": "godt belagt",
-      "moderate": "delvist belagt",
-      "weak": "svagt belagt — kun én måling indtil videre"
+      "weak": "kun én måling indtil videre"
     },
     "nextAssessment": "Næste session",
     "nextNone": "Når en testrunde er afsluttet, vises et forslag her.",
     "overdue": "forfalden",
     "nextBasis": {
-      "last_assessment": "{{days}} dage efter din seneste afsluttede testrunde. Intervallet er en standard i denne app, ikke en forskrift fra litteraturen: det er valgt, så en ændring større end målespredningen kan opstå mellem to sessioner.",
+      "last_assessment": "{{days}} dage efter din seneste afsluttede testrunde. Intervallet er en standard i denne app, ikke en forskrift fra litteraturen.",
       "last_result": "{{days}} dage efter din seneste måling — der er ingen afsluttet testrunde endnu.",
       "none": "Intet grundlag for et forslag endnu.",
       "planned": "Fastsat af dig."

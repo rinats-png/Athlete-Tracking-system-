@@ -6995,21 +6995,19 @@
     "findings": "Opvallende assen",
     "findingsHint": "Assen die duidelijk boven of onder je andere liggen.",
     "noFindings": "Geen as ligt duidelijk boven of onder de andere. Deze uitspraak vereist minstens drie onderbouwde assen — bij twee is er altijd één de zwakkere.",
-    "findingsMethod": "Elke as wordt vergeleken met het gemiddelde van de andere, niet met het totaalgemiddelde: anders trekt een zwakke as zijn eigen referentie omlaag. Benoemd wordt hier vanaf een verschil van 10 punten. Ongemeten assen verschijnen niet — een ontbrekende meting is geen zwakke prestatie.",
+    "findingsMethod": "Elke as wordt vergeleken met het gemiddelde van de andere, niet met het totaalgemiddelde: anders trekt een zwakke as zijn eigen referentie omlaag. KYDON-regel, niet wetenschappelijk getoetst: Een as wordt genoemd vanaf een verschil van 10 punten met de andere. Ongemeten assen verschijnen niet — een ontbrekende meting is geen zwakke prestatie.",
     "limiterGap": "ligt {{gap}} punten onder je andere assen",
     "strengthGap": "ligt {{gap}} punten boven je andere assen",
     "basedOn_one": "{{count}} meting",
     "basedOn_other": "{{count}} metingen",
     "evidence": {
-      "strong": "goed onderbouwd",
-      "moderate": "deels onderbouwd",
-      "weak": "zwak onderbouwd — tot nu toe slechts één meting"
+      "weak": "tot nu toe slechts één meting"
     },
     "nextAssessment": "Volgende sessie",
     "nextNone": "Zodra een testsessie is afgerond, verschijnt hier een voorstel.",
     "overdue": "achterstallig",
     "nextBasis": {
-      "last_assessment": "{{days}} dagen na je laatste afgeronde testsessie. Het interval is een standaardwaarde van deze app, geen voorschrift uit de literatuur: het is zo gekozen dat tussen twee sessies een verandering groter dan de meetspreiding kan optreden.",
+      "last_assessment": "{{days}} dagen na je laatste afgeronde testsessie. Het interval is een standaardwaarde van deze app, geen voorschrift uit de literatuur.",
       "last_result": "{{days}} dagen na je laatste meting — er is nog geen afgeronde testsessie.",
       "none": "Nog geen basis voor een voorstel.",
       "planned": "Door jou vastgelegd."

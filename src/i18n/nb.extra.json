@@ -6995,21 +6995,19 @@
     "findings": "Akser som skiller seg ut",
     "findingsHint": "Akser tydelig over eller under de andre.",
     "noFindings": "Ingen akse ligger tydelig over eller under de andre. Denne uttalelsen krever minst tre dokumenterte akser — med to er én alltid den svakeste.",
-    "findingsMethod": "Hver akse sammenlignes med snittet av de andre, ikke med totalsnittet: ellers drar en svak akse ned sin egen referanse. Den nevnes her fra et gap på 10 poeng. Umålte akser vises ikke — en manglende måling er ikke en svak prestasjon.",
+    "findingsMethod": "Hver akse sammenlignes med snittet av de andre, ikke med totalsnittet: ellers drar en svak akse ned sin egen referanse. KYDON-regel, ikke vitenskapelig vurdert: En akse nevnes fra et gap på 10 poeng til de andre. Umålte akser vises ikke — en manglende måling er ikke en svak prestasjon.",
     "limiterGap": "ligger {{gap}} poeng under dine andre akser",
     "strengthGap": "ligger {{gap}} poeng over dine andre akser",
     "basedOn_one": "{{count}} måling",
     "basedOn_other": "{{count}} målinger",
     "evidence": {
-      "strong": "godt belagt",
-      "moderate": "delvis belagt",
-      "weak": "svakt belagt — bare én måling så langt"
+      "weak": "bare én måling så langt"
     },
     "nextAssessment": "Neste økt",
     "nextNone": "Når en testøkt er fullført, vises et forslag her.",
     "overdue": "forfalt",
     "nextBasis": {
-      "last_assessment": "{{days}} dager etter din siste fullførte testøkt. Intervallet er en standard i denne appen, ikke en anvisning fra litteraturen: det er valgt slik at en endring større enn målespredningen kan oppstå mellom to økter.",
+      "last_assessment": "{{days}} dager etter din siste fullførte testøkt. Intervallet er en standard i denne appen, ikke en anvisning fra litteraturen.",
       "last_result": "{{days}} dager etter din siste måling — det finnes ingen fullført testøkt ennå.",
       "none": "Ikke noe grunnlag for et forslag ennå.",
       "planned": "Satt av deg."

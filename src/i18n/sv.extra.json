@@ -6995,21 +6995,19 @@
     "findings": "Anmärkningsvärda axlar",
     "findingsHint": "Axlar tydligt över eller under dina övriga.",
     "noFindings": "Ingen axel ligger tydligt över eller under de andra. Utsagan kräver minst tre belagda axlar — med två är en alltid den svagare.",
-    "findingsMethod": "Varje axel jämförs med medelvärdet av de övriga, inte med totalmedelvärdet: annars drar en svag axel ner sin egen referens. Den namnges här från ett gap på 10 poäng. Omätta axlar visas inte — en saknad mätning är inte en svag prestation.",
+    "findingsMethod": "Varje axel jämförs med medelvärdet av de övriga, inte med totalmedelvärdet: annars drar en svag axel ner sin egen referens. KYDON-regel, inte vetenskapligt granskad: En axel namnges från ett gap på 10 poäng till de övriga. Omätta axlar visas inte — en saknad mätning är inte en svag prestation.",
     "limiterGap": "ligger {{gap}} poäng under dina övriga axlar",
     "strengthGap": "ligger {{gap}} poäng över dina övriga axlar",
     "basedOn_one": "{{count}} mätning",
     "basedOn_other": "{{count}} mätningar",
     "evidence": {
-      "strong": "väl belagt",
-      "moderate": "delvis belagt",
-      "weak": "svagt belagt — hittills bara en mätning"
+      "weak": "hittills bara en mätning"
     },
     "nextAssessment": "Nästa tillfälle",
     "nextNone": "När ett testtillfälle är slutfört visas ett förslag här.",
     "overdue": "försenat",
     "nextBasis": {
-      "last_assessment": "{{days}} dagar efter ditt senaste slutförda testtillfälle. Intervallet är ett standardvärde i appen, inte en föreskrift från litteraturen: det är valt så att en förändring större än mätspridningen kan uppstå mellan två tillfällen.",
+      "last_assessment": "{{days}} dagar efter ditt senaste slutförda testtillfälle. Intervallet är ett standardvärde i appen, inte en föreskrift från litteraturen.",
       "last_result": "{{days}} dagar efter din senaste mätning — det finns inget slutfört testtillfälle ännu.",
       "none": "Ingen grund för ett förslag ännu.",
       "planned": "Satt av dig."

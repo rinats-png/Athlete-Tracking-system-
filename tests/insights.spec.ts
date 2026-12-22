@@ -243,13 +243,14 @@ test.describe('Nächster Termin', () => {
 })
 
 test.describe('Hinweise im Bildschirm', () => {
-  test('jede Aussage trägt ihre Belegstärke sichtbar mit', async ({ page }) => {
+  test('jede Aussage trägt ihre Datenmenge sichtbar mit, keine Belegstärke', async ({ page }) => {
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
 
     await expect(page.getByText('Auffälligkeiten')).toBeVisible()
-    await expect(page.getByText(/gut belegt|eingeschränkt belegt|schwach belegt/).first()).toBeVisible()
+    await expect(page.getByText(/\d+ Messung(en)?/).first()).toBeVisible()
+    await expect(page.getByText(/gut belegt|eingeschränkt belegt|schwach belegt/i)).toHaveCount(0)
     await expect(page.getByText('Nächster Termin')).toBeVisible()
     // Die Herleitung des Terminvorschlags steht dabei, nicht in einer Fussnote.
     await expect(page.getByText(/Voreinstellung dieser App|letzte Messung/).first()).toBeVisible()

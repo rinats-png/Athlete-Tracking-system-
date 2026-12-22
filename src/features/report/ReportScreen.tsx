@@ -464,8 +464,8 @@ export function ReportScreen() {
                 <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
                 {t('insights.limiterGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
                 <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })},{' '}
-                  {t(`insights.evidence.${finding.evidence}`)}
+                  {t('insights.basedOn', { count: finding.measurements })}
+                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
                 </span>
               </li>
             ))}
@@ -474,8 +474,8 @@ export function ReportScreen() {
                 <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
                 {t('insights.strengthGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
                 <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })},{' '}
-                  {t(`insights.evidence.${finding.evidence}`)}
+                  {t('insights.basedOn', { count: finding.measurements })}
+                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
                 </span>
               </li>
             ))}
@@ -569,9 +569,7 @@ export function ReportScreen() {
                     })}
                   </span>
                 )}
-                <span className="block text-ink-muted">
-                  {t(`insights.evidence.${recommendation.evidence}`)}
-                </span>
+                {recommendation.evidence === 'weak' && <span className="block text-ink-muted">{t('insights.evidence.weak')}</span>}
               </li>
             ))}
           </ol>
