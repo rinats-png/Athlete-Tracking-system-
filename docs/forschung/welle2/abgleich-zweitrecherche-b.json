@@ -1,29 +1,29 @@
 {
  "stand": "2026-12-22",
  "hinweis": "Abgleich unserer 96 Tests ohne passende Quelle mit einer unabhängigen Zweitrecherche. Zwei getrennte KI-Lesungen am Original, abschließendes Urteil. Freigegeben oder eingebaut ist damit nichts. Aus der Zweitrecherche (in der Tabelle «Paket») selbst ist nichts übernommen.",
- "beurteilt": 48,
+ "beurteilt": 60,
  "von": 96,
  "zaehlung": {
   "verhaeltnis": {
-   "neue_quelle": 31,
-   "gleiche_quelle": 13,
+   "neue_quelle": 40,
+   "gleiche_quelle": 16,
    "widersprechendes_urteil": 4
   },
   "einstufung_paketquelle": {
-   "blockiert": 16,
-   "nur_einordnung": 16,
-   "nur_methode": 15,
+   "nur_einordnung": 21,
+   "blockiert": 19,
+   "nur_methode": 19,
    "eigene_variante": 1
   },
   "einstufung_gesamt": {
-   "nur_einordnung": 26,
+   "nur_einordnung": 33,
    "nur_methode": 10,
-   "eigene_variante": 5,
+   "eigene_variante": 9,
    "blockiert": 5,
-   "direkt": 2
+   "direkt": 3
   },
   "geaenderte_urteile": 1,
-  "fehler_in_der_zweitrecherche": 5
+  "fehler_in_der_zweitrecherche": 6
  },
  "tests": [
   {
@@ -540,6 +540,541 @@
    ],
    "wir_weiter": "Gegensuche nach Normen und Wiederholbarkeit dokumentiert, ohne Fund.",
    "lesungen_einig": true
+  },
+  {
+   "test": "hand_release_push_up",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Army Fitness Test (Übungsbeschreibungen)",
+     "autoren": "US Army",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://www.army.mil/aft/",
+     "gelesen": "voll (Seitentext direkt abgerufen)",
+     "population": "Dienstvorschrift, keine Stichprobe",
+     "n": "keine",
+     "kennzahl": "Ausführungsregeln",
+     "protokollvergleich": "Ablauf gleich: 2 Minuten, Arme zum T strecken, Ruhen nur in der oberen Stützposition",
+     "lizenz": "ungeklärt (US-Heer; auf der Seite kein Rechtevermerk gefunden, Gemeinfreiheit nach 17 USC 105 anzunehmen, aber nicht belegt)",
+     "lizenz_fundstelle": "army.mil/aft, ganzer Seitentext"
+    },
+    {
+     "titel": "Army Fitness Test Score Tables, gültig ab 1.6.2025 (Fassung genehmigt 15.5.2025)",
+     "autoren": "US Army",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://www.army.mil/e2/downloads/rv7/aft/AFT_Scoring_Scales_250601.pdf",
+     "gelesen": "teilweise",
+     "population": "Dienstvorschrift, keine Stichprobe",
+     "n": "keine",
+     "kennzahl": "Punkte je Wiederholungszahl",
+     "protokollvergleich": "Bewertungsmaßstab, keine Messreihe",
+     "lizenz": "ungeklärt (US-Heer; im PDF kein Rechtevermerk gefunden, Gemeinfreiheit nach 17 USC 105 anzunehmen, aber nicht belegt)",
+     "lizenz_fundstelle": "PDF, Kopf- und Fußzeilen"
+    },
+    {
+     "titel": "Body shape and performance on the US Army Combat Fitness Test: Insights from a 3D body image scanner",
+     "autoren": "Smith u. a.",
+     "jahr": 2023,
+     "doi": "10.1371/journal.pone.0283566",
+     "url": "https://doi.org/10.1371/journal.pone.0283566",
+     "gelesen": "teilweise (Methoden, Tabelle 1, Zusatzdatei S1; unsere Quelle, nicht im Paket)",
+     "population": "Kadetten der US-Militärakademie, 2021",
+     "n": "83 Frauen, 156 Männer",
+     "kennzahl": "Mittel ± SD je Geschlecht",
+     "protokollvergleich": "Gleiche Ausführung, aber dritte Disziplin der Batterie, also vorermüdet",
+     "lizenz": "CC0 1.0",
+     "lizenz_fundstelle": "Lizenzabsatz im Volltext (PMC10155989)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Das Paket liefert die Dienstvorschrift und eine Punktetabelle, keine Vergleichsgruppe. Der App-Ablauf stimmt mit der Vorschrift überein. Die Variante beruht allein auf unserer Kadettenquelle.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Freie Gruppenwerte (Smith u. a. 2023) für die benannte Batterievariante; das Paket hat keine.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "sprint_drag_carry",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Army Fitness Test (Übungsbeschreibungen)",
+     "autoren": "US Army",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://www.army.mil/aft/",
+     "gelesen": "voll (Seitentext direkt abgerufen)",
+     "population": "Dienstvorschrift, keine Stichprobe",
+     "n": "keine",
+     "kennzahl": "Ausführungsregeln",
+     "protokollvergleich": "Fünf Pendel über 2 × 25 m, 90-lb-Schlitten, zwei 40-lb-Kettlebells wie in der App. Seitwärts ohne Überkreuzen («Do not cross feet during the lateral.»), Blickrichtung hin und zurück gleich. Start in Bauchlage und Berühren der 25-m-Linie mit Fuß und Hand fehlen im App-Text.",
+     "lizenz": "ungeklärt (US-Heer; auf der Seite kein Rechtevermerk gefunden, Gemeinfreiheit nach 17 USC 105 anzunehmen, aber nicht belegt)",
+     "lizenz_fundstelle": "army.mil/aft, ganzer Seitentext"
+    },
+    {
+     "titel": "Army Fitness Test Score Tables, gültig ab 1.6.2025 (Fassung genehmigt 15.5.2025)",
+     "autoren": "US Army",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://www.army.mil/e2/downloads/rv7/aft/AFT_Scoring_Scales_250601.pdf",
+     "gelesen": "teilweise",
+     "population": "Dienstvorschrift, keine Stichprobe",
+     "n": "keine",
+     "kennzahl": "Punkte je Zeit",
+     "protokollvergleich": "Bewertungsmaßstab, keine Messreihe",
+     "lizenz": "ungeklärt (US-Heer; im PDF kein Rechtevermerk gefunden, Gemeinfreiheit nach 17 USC 105 anzunehmen, aber nicht belegt)",
+     "lizenz_fundstelle": "PDF, Kopf- und Fußzeilen"
+    },
+    {
+     "titel": "Body shape and performance on the US Army Combat Fitness Test: Insights from a 3D body image scanner",
+     "autoren": "Smith u. a.",
+     "jahr": 2023,
+     "doi": "10.1371/journal.pone.0283566",
+     "url": "https://doi.org/10.1371/journal.pone.0283566",
+     "gelesen": "teilweise (Methoden, Tabelle 1, Zusatzdatei S1; unsere Quelle, nicht im Paket)",
+     "population": "Kadetten der US-Militärakademie, 2021",
+     "n": "83 Frauen, 156 Männer",
+     "kennzahl": "Mittel ± SD je Geschlecht",
+     "protokollvergleich": "S1 beschreibt für den seitlichen Abschnitt einen «lateral shuffle», Schlitten 90 lb, zwei 40-lb-Kettlebells, Start in Bauchlage; vierte Disziplin der Batterie, also vorermüdet",
+     "lizenz": "CC0 1.0",
+     "lizenz_fundstelle": "Lizenzabsatz im Volltext (PMC10155989)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Am Original bestätigt: Überkreuzen ist verboten; auch unsere Kadetten liefen im Nachstellschritt (Zusatzdatei S1). Die vier Kadettenwerte bleiben richtig, sind aber mit einer nach deutschem App-Text gelaufenen Zeit nicht vergleichbar. Die Einstufung des Tests kippt dadurch nicht, der Textfehler muss aber vor dem Einbau der Variante behoben sein.",
+   "fehler_im_paket": [],
+   "wir_weiter": "App-Fehler: src/data/testCatalogExtended.ts:160 schreibt «seitliches Überkreuzlaufen». Ersatz genau dieser Worte: «seitwärts im Nachstellschritt, ohne die Füsse zu überkreuzen». Derselbe Satz steht als Kopie in src/i18n/content/en.json:2484 und muss mit. Das Paket hat den Fehler richtig benannt. Übrige Sprachen: keine schreibt Überkreuzen vor (en, da, nb Sidestep/Shuffle; fr «pas chassés»; es, sv neutral «seitliche Fortbewegung»); nl «zijwaarts schuiven» ist missverständlich (auch «seitwärts schieben»), besser «zijwaarts bewegen zonder de voeten te kruisen». Kein Text nennt das Verbot ausdrücklich. Auflagen vor Einbau der Kadettenvariante: erst Text korrigieren; Start in Bauchlage und Linienberührung mit Fuß und Hand in den Variantentext; Zeiten nach dem alten deutschen Text nicht mit der Gruppe vergleichen. Wie stark Überkreuzen die Zeit verändert, ist nicht belegt. CSV unverändert lassen.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "run_2_mile",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Army Fitness Test (Übungsbeschreibungen)",
+     "autoren": "US Army",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://www.army.mil/aft/",
+     "gelesen": "voll (Seitentext direkt abgerufen)",
+     "population": "Dienstvorschrift, keine Stichprobe",
+     "n": "keine",
+     "kennzahl": "Ausführungsregeln",
+     "protokollvergleich": "Distanz gleich. Vorschrift: Bahn oder befestigter Weg, kein unbefestigtes Gelände; der App-Text verlangt nur eben und lässt den Untergrund festhalten",
+     "lizenz": "ungeklärt (US-Heer; auf der Seite kein Rechtevermerk gefunden, Gemeinfreiheit nach 17 USC 105 anzunehmen, aber nicht belegt)",
+     "lizenz_fundstelle": "army.mil/aft, ganzer Seitentext"
+    },
+    {
+     "titel": "Army Fitness Test Score Tables, gültig ab 1.6.2025 (Fassung genehmigt 15.5.2025)",
+     "autoren": "US Army",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://www.army.mil/e2/downloads/rv7/aft/AFT_Scoring_Scales_250601.pdf",
+     "gelesen": "teilweise",
+     "population": "Dienstvorschrift, keine Stichprobe",
+     "n": "keine",
+     "kennzahl": "Punkte je Zeit",
+     "protokollvergleich": "Bewertungsmaßstab, keine Messreihe",
+     "lizenz": "ungeklärt (US-Heer; im PDF kein Rechtevermerk gefunden, Gemeinfreiheit nach 17 USC 105 anzunehmen, aber nicht belegt)",
+     "lizenz_fundstelle": "PDF, Kopf- und Fußzeilen"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Paketquellen sind Vorschrift und Punktetabelle ohne Stichprobe. Unsere Variante beruht auf den APFT-Perzentilen von 1988 (hier nicht neu geprüft).",
+   "fehler_im_paket": [],
+   "wir_weiter": "Gemeinfreie Perzentile (Knapik u. a.) als benannte Variante; das Paket hat keine Gruppenwerte.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "deadlift_3rm_aft",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Army Fitness Test (Übungsbeschreibungen)",
+     "autoren": "US Army",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://www.army.mil/aft/",
+     "gelesen": "voll (Seitentext direkt abgerufen)",
+     "population": "Dienstvorschrift, keine Stichprobe",
+     "n": "keine",
+     "kennzahl": "Ausführungsregeln",
+     "protokollvergleich": "Hexbar, drei zusammenhängende Wiederholungen. Höchstens zwei Wertungsversuche: nach Fehlversuch einer mit weniger, nach Erfolg wahlweise einer mit mehr Last. Die App speichert ein Ergebnis und verweist auf den offiziellen Ablauf, nennt die Versuchsgrenze aber nicht",
+     "lizenz": "ungeklärt (US-Heer; auf der Seite kein Rechtevermerk gefunden, Gemeinfreiheit nach 17 USC 105 anzunehmen, aber nicht belegt)",
+     "lizenz_fundstelle": "army.mil/aft, ganzer Seitentext"
+    },
+    {
+     "titel": "Army Fitness Test Score Tables (HQDA EXORD 218-25, Annex B), genehmigt 1.5.2025, gültig ab 1.6.2025",
+     "autoren": "US Army",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://www.goarmy.com/content/dam/goarmy/files/HQDA_EXORD_218-25__CC__Annex_B_-_Scoring_Tables__Final_.pdf",
+     "gelesen": "voll (Textvergleich mit der Fassung vom 15.5.2025)",
+     "population": "Dienstvorschrift, keine Stichprobe",
+     "n": "keine",
+     "kennzahl": "Punkte je Last (lb)",
+     "protokollvergleich": "Bewertungsmaßstab, keine Messreihe",
+     "lizenz": "ungeklärt (US-Heer; im PDF kein Rechtevermerk gefunden, Gemeinfreiheit nach 17 USC 105 anzunehmen, aber nicht belegt)",
+     "lizenz_fundstelle": "PDF, Kopf- und Fußzeilen"
+    },
+    {
+     "titel": "Body shape and performance on the US Army Combat Fitness Test: Insights from a 3D body image scanner",
+     "autoren": "Smith u. a.",
+     "jahr": 2023,
+     "doi": "10.1371/journal.pone.0283566",
+     "url": "https://doi.org/10.1371/journal.pone.0283566",
+     "gelesen": "teilweise (Methoden, Tabelle 1, Zusatzdatei S1; unsere Quelle, nicht im Paket)",
+     "population": "Kadetten der US-Militärakademie, 2021",
+     "n": "83 Frauen (Männer wegen der Obergrenze gesperrt)",
+     "kennzahl": "Mittel ± SD je Geschlecht",
+     "protokollvergleich": "S1: Hexbar, höchste Last für drei aufeinanderfolgende Wiederholungen, Boden leicht berührt, Wertung bis 340 lb; erste Disziplin. Zahl der Versuche dort nicht genannt",
+     "lizenz": "CC0 1.0",
+     "lizenz_fundstelle": "Lizenzabsatz im Volltext (PMC10155989)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "direkt",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "fremdvergleich_nutzbar",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "«fremdvergleich_nutzbar» bleibt haltbar, nur für Frauen 18–29: Die «1» in der App ist die Zahl der gespeicherten Ergebnisse, kein anderes Protokoll. Neue Auflage: Vergleich nur für Ergebnisse nach offiziellem Ablauf mit höchstens zwei Wertungsversuchen; ein frei gesteigertes 3RM kann höher ausfallen. «Historische Tabelle» ist kein Paketfehler: Die verlinkte Fassung vom 1.5.2025 wurde am 15.5.2025 ersetzt; ihre Kreuzheben-Seite ist mit der neuen wertgleich, abweichend ist nur der 2-Meilen-Lauf.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Freie Gruppenwerte für Frauen; das Paket hat nur Punkte. App-Hinweis: Versuchsgrenze (höchstens zwei Wertungsversuche) im Text ergänzen, bevor der Vergleich angezeigt wird. Punktetabellen, falls je genutzt, nur in der Fassung vom 15.5.2025.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "casualty_drag_20m",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Physiological characteristics predictive of passing military physical employment standard tasks for ground close combat occupations in men and women",
+     "autoren": "Feigel u. a.",
+     "jahr": 2024,
+     "doi": "10.1002/ejsc.12159",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369343/",
+     "gelesen": "teilweise (Methoden, Tabelle 1, Lizenz)",
+     "population": "Freizeitaktive Zivilpersonen ohne Militärausbildung, USA",
+     "n": "61 Männer, 46 Frauen",
+     "kennzahl": "Mittel ± SD der Zeit je Geschlecht; bestanden bis 60 s",
+     "protokollvergleich": "nein: 111-kg-Puppe, 20 m rückwärts, aber mit 11-kg-Schutzweste und Helm, auf Kunstrasen und nach einem Medizinballstoß",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "lizenz_fundstelle": "Lizenzabsatz im PMC-Volltext"
+    },
+    {
+     "titel": "Analyzing the Training Load Demands, and Influence of Sex and Body Mass, on the Tactical Task of a Casualty Drag via Surface Electromyography Wearable Technology",
+     "autoren": "Lockie u. a.",
+     "jahr": 2020,
+     "doi": "10.70252/rpjf6453",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7449319/",
+     "gelesen": "abstract",
+     "population": "Personen im Studierendenalter, USA",
+     "n": "25 Männer, 11 Frauen",
+     "kennzahl": "Zuggeschwindigkeit, Muskelaktivität",
+     "protokollvergleich": "nein: 123 kg über 15 m, besserer von zwei Versuchen",
+     "lizenz": "CC BY-ND 4.0 (Angabe der Zeitschrift; am Artikel kein Lizenztext)",
+     "lizenz_fundstelle": "DOAJ-Eintrag der Zeitschrift"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "Hauptquelle CC BY-NC-ND 4.0, Zweitquelle CC BY-ND",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Hauptquelle trennt nach Geschlecht mit genügend Personen, verbietet aber Bearbeitung und gewerbliche Nutzung und misst mit Weste und Helm. Das Paket nennt Weste und Helm nicht. Nur als Verweis brauchbar.",
+   "fehler_im_paket": [
+    {
+     "stelle": "rechte",
+     "paket_sagt": "Übernahmerechte offen",
+     "original_sagt": "Die Hauptquelle nennt ihre Lizenz ausdrücklich: CC BY-NC-ND 4.0, also keine Übernahme",
+     "fundstelle": "PMC11369343, Lizenzabsatz; Crossref"
+    }
+   ],
+   "wir_weiter": "Unsere britische (Rue u. a. 2024) und tschechische 20-m-Quelle sind frei lizenziert, passen aber ebenfalls nicht.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "loaded_march",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "1.5 mile run time and body mass predict 8 mile loaded march performance, irrespective of sex",
+     "autoren": "Coakley u. a.",
+     "jahr": 2019,
+     "doi": "10.1016/j.jsams.2018.07.007",
+     "url": "https://eprints.chi.ac.uk/id/eprint/3803/",
+     "gelesen": "teilweise (Methoden und Ergebnistabelle der Autorenfassung)",
+     "population": "Britische Soldatinnen und Soldaten",
+     "n": "87 Männer, 48 Frauen; 8 Frauen ohne Zielzeit",
+     "kennzahl": "Mittel ± SD der Marschzeit, Vorhersagegleichung",
+     "protokollvergleich": "nein: 4 Meilen im vorgegebenen Tempo, 3 min Pause, dann 4 Meilen auf Bestzeit; 25 kg einschließlich mitgeführtem, nicht getragenem Helm",
+     "lizenz": "widersprüchlich: «Open Government (OGL)» und CC BY-NC-ND 3.0; es gilt die strengere",
+     "lizenz_fundstelle": "Repositoriumsseite eprints.chi.ac.uk/3803, Dokumentangaben"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "Repositorium nennt zugleich OGL und CC BY-NC-ND 3.0; die strengere Angabe gilt",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Am Original geklärt: Helm mitgeführt, nicht getragen; Lizenz widersprüchlich angegeben. Halb getaktet und mit Pause, also kein Vergleich für einen durchgehenden Marsch auf Bestzeit. Die Paketangaben zu Ablauf und Personenzahl stimmen.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Die britische 2-km-Arbeit (Rue u. a. 2024) ist frei lizenziert und geprüft; auch sie reicht nicht.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "crawl_30m",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Human crawling performance and technique revealed by inertial measurement units",
+     "autoren": "Vitali u. a.",
+     "jahr": 2019,
+     "doi": "10.1016/j.jbiomech.2018.12.030",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30638720/",
+     "gelesen": "abstract",
+     "population": "Teilnehmende eines militärischen Hindernisparcours im Freien, im Abstract nicht näher beschrieben",
+     "n": "33",
+     "kennzahl": "Kriechgeschwindigkeit, Zyklusdauer, Koordination",
+     "protokollvergleich": "nicht prüfbar: Strecke und Kriechform stehen nicht im Abstract",
+     "lizenz": "Verlag (Elsevier), alle Rechte vorbehalten",
+     "lizenz_fundstelle": "PubMed-Datensatz, Copyright-Zeile"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Eine Methodenarbeit zur Sensormessung; im Abstract keine Werte über 30 m, der Volltext ist nicht frei. Kein Fortschritt für den Eigenvergleich.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Unser schwedischer 30-m-Kriechtest (Lindberg u. a. 2013) liegt näher am App-Test, hat aber höchstens 12 Personen je Gruppe.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "obstacle_course_sim",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Championship battle heats up as Algeria and Norway excel in obstacle run",
+     "autoren": "CISM / milsport.one",
+     "jahr": 2026,
+     "doi": null,
+     "url": "https://www.milsport.one/news/august-2026-082026/championship-battle-heats-up-as-algeria-and-norway-excel-in-obstacle-run",
+     "gelesen": "teilweise",
+     "population": "Teilnehmende der Weltmeisterschaft im Militärischen Fünfkampf",
+     "n": "nicht ausgewertet",
+     "kennzahl": "Wettkampfergebnisse (nicht ausgelesen)",
+     "protokollvergleich": "nein: genormte 500-m-Bahn mit 20 Hindernissen gegen selbst gebaute Bahn",
+     "lizenz": "ungeklärt (© milsport.one)",
+     "lizenz_fundstelle": "Fußzeile der Seite"
+    },
+    {
+     "titel": "CIOR-Seite (US Army Reserve)",
+     "autoren": "US Army Reserve",
+     "jahr": null,
+     "doi": null,
+     "url": "https://www.usar.army.mil/CIOR/",
+     "gelesen": "nicht erreichbar (HTTP 403)",
+     "population": "nicht gelesen",
+     "n": "nicht gelesen",
+     "kennzahl": "nicht gelesen",
+     "protokollvergleich": "nicht prüfbar",
+     "lizenz": "ungeklärt",
+     "lizenz_fundstelle": "nicht gelesen"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Angabe 500 m mit 20 Hindernissen stimmt. Es ist ein Wettkampfbericht zu einer genormten Bahn, für die selbst gebaute Bahn der App ohne Vergleichswert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Auch unsere Polizei- und Militärbahnen gelten nur für die jeweilige Originalanlage.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "stair_climb",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Determinants of stair climbing speeds in volunteer firefighters",
+     "autoren": "Latosinski u. a.",
+     "jahr": 2024,
+     "doi": "10.1016/j.ssci.2023.106398",
+     "url": "https://hdl.handle.net/10902/36473",
+     "gelesen": "abstract (Volltext im Repositorium bis 1.4.2027 gesperrt)",
+     "population": "Freiwillige Feuerwehrleute, 30,4 ± 8,2 Jahre",
+     "n": "63",
+     "kennzahl": "Steig- und Abstiegsgeschwindigkeit, Regression",
+     "protokollvergleich": "nein: vier Ausrüstungsstufen, Geschwindigkeit statt Zeit über festgelegte Stockwerke",
+     "lizenz": "CC BY-NC-ND 4.0 (Manuskript)",
+     "lizenz_fundstelle": "Repositorium, dc.rights und dc.embargo.lift"
+    },
+    {
+     "titel": "Neuromuscular determinants of simulated occupational performance in career firefighters",
+     "autoren": "Ryan u. a.",
+     "jahr": 2022,
+     "doi": "10.1016/j.apergo.2021.103555",
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S0003687021002027",
+     "gelesen": "abstract",
+     "population": "Männliche Berufsfeuerwehrleute",
+     "n": "41",
+     "kennzahl": "Zeit unter Last, Zusammenhänge",
+     "protokollvergleich": "nicht prüfbar: Höhe und Last stehen nicht im Abstract",
+     "lizenz": "Verlag (Elsevier), keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref-Lizenzfelder"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "CC BY-NC-ND mit Sperrfrist bzw. Verlagsrecht; beide nur im Abstract lesbar",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Arbeiten sind neu für uns, aber nur im Abstract lesbar und nicht frei nutzbar. Stockwerke und Last sind in der App frei, daher bleibt es beim Eigenvergleich.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Unsere frei lizenzierten Feuerwehrarbeiten sind im Volltext gelesen; auch sie passen nicht.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "farmers_carry",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "HYROX Single Rulebook 2025/26 (Farmers Carry)",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://hyrox.com/wp-content/uploads/2025/06/25_26-Singles-Rulebook_en_R1.pdf",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt (Nutzungsbedingungen)",
+     "lizenz_fundstelle": "Vorgabe der Koordination; hier nicht abgerufen"
+    },
+    {
+     "titel": "Structural screening and event-aware analysis of official HYROX split data: a retrospective study of top-ranked results",
+     "autoren": "Shi u. a.",
+     "jahr": 2026,
+     "doi": "10.1186/s13102-026-02187-6",
+     "url": "https://link.springer.com/article/10.1186/s13102-026-02187-6",
+     "gelesen": "teilweise",
+     "population": "Bestplatzierte Wettkampfergebnisse, Open und Pro, Männer und Frauen",
+     "n": "2000 Ergebnisse (500 je Gruppe), davon 1909 nach Prüfung; keine Personenzahl",
+     "kennzahl": "Zusammenhang von Laufeinteilung und Gesamtzeit",
+     "protokollvergleich": "nein: Wettkampf unter Vorermüdung; keine Farmers-Carry-Zeit im Haupttext",
+     "lizenz": "CC BY 4.0 für den Artikel; Ergebnisdaten vom Veranstalter",
+     "lizenz_fundstelle": "Crossref-Lizenzfeld"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Das Regelwerk wurde wegen der Nutzungsbedingungen nicht gelesen; die 200-m-Angabe des Pakets bleibt unbestätigt. Der Artikel untersucht das Lauftempo, nicht das Tragen; «Event» meint dort die Veranstaltung, nicht die Station. Unsere Variante bleibt unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Freie Werte je Geschlecht für 2 × 18 kg über 4 × 22,86 m (Lockie u. a. 2022, CC BY; hier nicht neu geprüft).",
+   "lesungen_einig": false
+  },
+  {
+   "test": "sled_push",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "An Investigation of the Sled Push Exercise: Quantification of Work, Kinematics, and Related Physical Characteristics",
+     "autoren": "Hoffmann",
+     "jahr": 2014,
+     "doi": null,
+     "url": "https://dc.etsu.edu/etd/2422/",
+     "gelesen": "abstract (PDF: HTTP 403)",
+     "population": "Sporttreibende, im Abstract nicht beziffert",
+     "n": "nicht genannt",
+     "kennzahl": "Reibungskoeffizienten, Geschwindigkeit bei drei Lasten",
+     "protokollvergleich": "nein: Lasten nach Körpergewicht, Geschwindigkeit statt Zeit über eine feste Strecke",
+     "lizenz": "ungeklärt («Copyright by the authors»)",
+     "lizenz_fundstelle": "Seite dc.etsu.edu/etd/2422, Abschnitt Copyright"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Reibungszahlen des Pakets stimmen mit dem Abstract überein. Die Arbeit stützt den Rat, Last und Untergrund festzuhalten, liefert aber keine Vergleichswerte.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Wir haben weitere Schlittenarbeiten geprüft; die beste frische 50-m-Messung hat nur 15 Männer je Gruppe und eine unklare Lizenz.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "sled_drag",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Backward Sled Pulling Load–Velocity Relationship in Youth: A Backward–Forward Comparison",
+     "autoren": "Uthoff, Cronin",
+     "jahr": 2020,
+     "doi": "10.1007/s42978-020-00069-y",
+     "url": "https://link.springer.com/article/10.1007/s42978-020-00069-y",
+     "gelesen": "abstract (laut beiden Lesungen; hier nur Titel, Autoren und Lizenz geprüft)",
+     "population": "Männliche Jugendliche, etwa 13 bis 14 Jahre",
+     "n": "21",
+     "kennzahl": "Last-Geschwindigkeits-Beziehung, Verlässlichkeit",
+     "protokollvergleich": "nein: Widerstandsläufe mit wechselnder Last statt feste Last und Strecke",
+     "lizenz": "Verlag (Springer), keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref-Lizenzfeld"
+    },
+    {
+     "titel": "Baseline Soldier Physical Readiness Requirements Study",
+     "autoren": "US Army (laut Paket)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://www.iadlest.org/Portals/0/AD1097586%20Baseline%20Soldier%20Physical%20Readiness%20Requirements%20Study.pdf",
+     "gelesen": "nicht erreichbar (HTTP 404 am 22.12.2026)",
+     "population": "nicht gelesen",
+     "n": "nicht gelesen",
+     "kennzahl": "nicht gelesen",
+     "protokollvergleich": "nicht prüfbar",
+     "lizenz": "ungeklärt",
+     "lizenz_fundstelle": "nicht gelesen"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Jugendstudie liegt unter 30 Personen und prüft ein anderes Verfahren. Der Armeebericht ist unter der Paketadresse nicht abrufbar; sein Inhalt bleibt ungeprüft, ein Inhaltsfehler ist damit nicht belegt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Wir haben mehrere frei lizenzierte Zugaufgaben eingeordnet; keine passt zu freier Last und Strecke.",
+   "lesungen_einig": false
   },
   {
    "test": "wall_balls_75",

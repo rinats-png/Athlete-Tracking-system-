@@ -9028,7 +9028,7 @@
      "population": "Übersichts-/Modellarbeit",
      "n": "nicht geprüft",
      "kennzahl": "Abhängigkeit der Spitzenleistung vom Stufenprotokoll",
-     "protokollvergleich": "Begründet, dass Stufendauer und Inkrement die Vergleichbarkeit bestimmen; Korrektur 10.1007/s00421-022-04910-w beachten",
+     "protokollvergleich": "Begründet, dass Stufendauer und Inkrement die Vergleichbarkeit bestimmen; Korrektur 10.1007/s00421-022-04910-w (gelesen): Kalibrierfaktor A in Gleichung 2 ist 0,00054196 statt 0,001752; die Gleichung nur mit dem berichtigten Faktor verwenden",
      "passung": "passt nicht",
      "fundstelle": "Abstract",
      "lizenz": "Verlag (Springer TDM)",
