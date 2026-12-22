@@ -1,24 +1,27 @@
-import type { StoredData } from '@/lib/store/localStore'
+import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
-import { grantsStanding, mergeConsents, wasEverWithdrawn } from '@/domain/health'
-import { mayRun, mergeNotes, type Retraction } from '@/lib/health/shareNotes'
+import { LIST_OF, grantsStanding, mergeConsents, wasEverWithdrawn } from '@/domain/health'
+import { entryMark, isWithdrawal, mayRun, mergeNotes, type ShareNote } from '@/lib/health/shareNotes'
+import { hashOf } from '@/domain/syncRecords'
 import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
 import { readServerMeta } from './healthMetaRow'
 import { mayLeave, outgoing } from './outgoing'
+import { noteEnded, readRetractions, writeRetractions } from './retractionQueue'
 import { storedUser } from './session'
+import { placeCopy } from './shareCopy'
 
 /**
- * Freigaben an Trainer zurückziehen, wenn die Einwilligung dahinter weg ist.
+ * Freigaben an Trainer zurückziehen, wenn die Einwilligung dahinter weg ist, und
+ * kürzen, wenn ein Eintrag daraus gelöscht ist.
  *
- * DER FEHLER, DEN DAS BEHEBT: der Widerruf einer Kategorie leerte den Bestand,
- * aber nicht die Abschrift in `health_shares`. Der Trainer las weiter, und die
- * Zeile, mit der man sie hätte zurückziehen können, verschwand mit.
+ * DER FEHLER, DEN DAS BEHEBT: Widerruf und Löschen leerten den Bestand, aber
+ * nicht die Abschrift in `health_shares`. Der Trainer las weiter, und nach einem
+ * Widerruf verschwand auch die Zeile, mit der man sie hätte zurückziehen können.
  *
  * ZWEI WEGE, weil einer allein nicht reicht:
- *   vorgemerkt   der Widerruf auf diesem Gerät, je Konto. Er wartet, bis genau
- *                dieses Konto Netz hat, auch nach einer neuen Einwilligung und
- *                auch, wenn das Gerät inzwischen einen anderen Bestand trägt.
+ *   vorgemerkt   der Widerruf oder die Löschung auf diesem Gerät, je Konto
+ *                (`retractionQueue.ts`).
  *   verglichen   was hier als widerrufen, unklar oder gelöscht steht, von welchem
  *                Gerät auch immer, gegen das, was am Konto noch freigegeben ist.
  *
@@ -28,77 +31,15 @@ import { storedUser } from './session'
  * jetzt durchkommt. Einen Umschlag, den hier niemand kennt, sucht das Gerät
  * zuerst auf dem Server.
  *
+ * GEKÜRZT WIRD, NICHT AUFGEFRISCHT: in die neue Abschrift kommt nur, was schon in
+ * der alten stand, in derselben Fassung und unter demselben Datum. Neues oder
+ * Geändertes gibt der Mensch frei, nie die App. Lässt sich nicht kürzen (fremder
+ * Bestand, kein Schlüssel des Trainers, unbekannter Inhalt), endet die Freigabe,
+ * und das Gesundheitsprofil sagt es.
+ *
  * Die Phrase braucht es dafür nicht, und der ausgeschaltete Abgleich hält es
- * nicht auf: gelöscht wird, nichts geht hinaus.
+ * nicht auf.
  */
-const KEY = 'kydon.health.retract.v1'
-/** Wie oft an diesem Konto hier schon ein Entzug vorgemerkt wurde: eine Freigabe, die gerade unterwegs ist, sieht danach nach. */
-const COUNT = 'kydon.health.retracted.v1'
-/** Freigaben, die die App von sich aus beendet hat, bis der Mensch es gesehen hat. */
-const ENDED = 'kydon.health.ended.v1'
-
-interface Pair {
-  athleteId: string
-  category: HealthCategory
-}
-export type EndedShare = Pair & { coachId: string }
-const same = (a: Pair, b: Pair) => a.athleteId === b.athleteId && a.category === b.category
-
-function readList<T extends Pair>(key: string, userId: string): T[] {
-  try {
-    const list = JSON.parse(localStorage.getItem(`${key}:${userId}`) ?? '[]') as unknown
-    return Array.isArray(list) ? (list as Partial<T>[]).filter((p): p is T => typeof p?.athleteId === 'string' && typeof p.category === 'string') : []
-  } catch {
-    return []
-  }
-}
-function writeList(key: string, userId: string, list: Pair[]): void {
-  try {
-    if (list.length === 0) localStorage.removeItem(`${key}:${userId}`)
-    else localStorage.setItem(`${key}:${userId}`, JSON.stringify(list))
-  } catch {
-    /* Kein Platz: der Vergleich mit dem Bestand holt es nach. */
-  }
-}
-const read = (userId: string) => readList<Retraction>(KEY, userId)
-const write = (userId: string, list: Retraction[]) => writeList(KEY, userId, list)
-
-/**
- * Was der Trainer von dieser Kategorie hat, muss weg: ein Widerruf von eben, oder
- * `envelopes`, die ausdrücklich gemeint sind.
- */
-export function noteRetraction(athleteId: string, category: HealthCategory, envelopes: string[] = []): void {
-  const userId = storedUser()?.id
-  if (!userId || !mayLeave('account', userId)) return
-  const list = read(userId)
-  const known = list.find((p) => same(p, { athleteId, category }))
-  const all = [...new Set([...(known?.envelopes ?? []), ...envelopes])]
-  write(userId, [...list.filter((p) => p !== known), { athleteId, category, ...(all.length > 0 ? { envelopes: all } : {}) }])
-  try {
-    localStorage.setItem(`${COUNT}:${userId}`, String(retractionCount(userId) + 1))
-  } catch {
-    /* Dann entscheidet der nächste Vergleich. */
-  }
-}
-export function retractionCount(userId: string): number {
-  try {
-    return Number(localStorage.getItem(`${COUNT}:${userId}`)) || 0
-  } catch {
-    return 0
-  }
-}
-
-/** Ob für diese Kategorie noch ein Entzug aussteht. Solange gibt es keine neue Freigabe: er träfe sie. */
-export const retractionPending = (athleteId: string, category: HealthCategory): boolean => read(storedUser()?.id ?? '').some((p) => same(p, { athleteId, category }))
-
-/** Welche Freigaben die App beendet hat, ohne dass hier jemand widerrufen hat. */
-export const endedShares = (): EndedShare[] => readList<EndedShare>(ENDED, storedUser()?.id ?? '')
-/** Gesehen, oder neu freigegeben. */
-export function dismissEnded(athleteId: string, category: HealthCategory, coachId?: string): void {
-  const userId = storedUser()?.id
-  if (userId) writeList(ENDED, userId, readList<EndedShare>(ENDED, userId).filter((e) => !same(e, { athleteId, category }) || (coachId != null && e.coachId !== coachId)))
-}
-
 interface ShareHead {
   coach_id: string
   athlete_id: string
@@ -109,12 +50,23 @@ interface ShareHead {
 
 type Store = Pick<StoredData, 'athletes' | 'deletions'>
 
-/** Was am Bestand entscheidet, ob eine Freigabe weg muss: ändert es sich, ist nachzusehen. */
+const LISTS = new Set<string>(Object.values(LIST_OF))
+/** Die gelöschten Einträge einer Kategorie, soweit das Gerät davon weiss. */
+const removedOf = (athlete: StoredAthlete | undefined, category: string) => (athlete?.deletions ?? []).filter((m) => m.gone && m.area === LIST_OF[category as HealthCategory])
+
+/** Was am Bestand entscheidet, ob eine Freigabe weg muss oder kürzer wird: ändert es sich, ist nachzusehen. */
 export const withdrawalsOf = (store: Store): string =>
   [
     ...store.athletes.flatMap((a) => a.health.consents.flatMap((c) => (wasEverWithdrawn(c) ? [`${a.id}/${c.category}/${JSON.stringify([c.withdrawnAt, c.grants, c.withdrawals])}`] : []))),
+    ...store.athletes.flatMap((a) => a.deletions.flatMap((m) => (m.gone && LISTS.has(m.area) ? [`${a.id}/${m.area}/${m.id}`] : []))),
     ...store.deletions.flatMap((m) => (m.area === 'person' && m.gone ? [m.id] : [])),
   ].join()
+
+/**
+ * `end`: durch den eigenen Widerruf, `unclear`: weil niemand sagen kann, ob die
+ * Zusage noch gilt, `entry`: weil Gelöschtes darin stehen kann.
+ */
+type Verdict = 'stays' | 'end' | 'unclear' | 'entry' | { without: ShareNote; athlete: StoredAthlete | undefined }
 
 /** Nie zwei zugleich: ein verspäteter Entzug träfe sonst eine Freigabe, die danach erteilt wurde. */
 let running: Promise<boolean> = Promise.resolve(true)
@@ -130,7 +82,7 @@ async function retract(store: () => Store): Promise<boolean> {
   if (!userId) return false
   /** Der Bestand sagt nur etwas über die Freigaben des Kontos, dem er gehört. */
   const own = () => mayLeave('store', userId)
-  const asked = read(userId)
+  const asked = readRetractions(userId)
   if (asked.length === 0 && !(own() && withdrawalsOf(store()) !== '')) return true
   const out = await outgoing('account')
   if (!out.ok || out.userId !== userId) return false
@@ -143,56 +95,90 @@ async function retract(store: () => Store): Promise<boolean> {
     if (!looked.has(athleteId)) looked.set(athleteId, await readServerMeta(out.supabase, userId, athleteId))
     return looked.get(athleteId)!
   }
-  /** Ob sie weg muss, und ob es dafür hier keinen Widerruf gibt. `null`: im Augenblick nicht zu sagen. */
-  const judge = async (share: ShareHead): Promise<{ ends: boolean; unasked?: boolean } | null> => {
+  /** Was mit einer laufenden Freigabe geschieht. `null`: im Augenblick nicht zu sagen. */
+  const judge = async (share: ShareHead): Promise<Verdict | null> => {
     const { athlete_id: athleteId, category } = share
-    const pending = read(userId).find((p) => p.athleteId === athleteId && p.category === category)
+    const pending = readRetractions(userId).find((p) => p.athleteId === athleteId && p.category === category)
     const athlete = own() ? store().athletes.find((a) => a.id === athleteId) : undefined
-    if (own() && !athlete && store().deletions.some((m) => m.area === 'person' && m.id === athleteId && m.gone)) return { ends: true }
-    if (!athlete && !pending) return { ends: false }
+    if (own() && !athlete && store().deletions.some((m) => m.area === 'person' && m.id === athleteId && m.gone)) return 'end'
+    if (!athlete && !pending) return 'stays'
     const memory = readMemory(userId)[athleteId]
     let consents = mergeConsents(athlete?.health.consents ?? [], memory?.consents ?? [])
     let notes = memory?.shares ?? []
     const e = await sha256Hex(share.envelope)
     const known = () => notes.some((n) => n.e === e)
-    const suspect = () => pending != null || wasEverWithdrawn(consents.find((c) => c.category === category))
+    const removed = removedOf(athlete, category)
+    const suspect = () => pending != null || removed.length > 0 || wasEverWithdrawn(consents.find((c) => c.category === category))
+    /** Ob die Liste der Vermerke vollständig ist: ohne Phrase kann ein anderes Gerät einen geschrieben haben, den dieses nicht liest. */
+    let certain = known()
     if (!known() && suspect()) {
       const there = await serverMeta(athleteId)
       if (there === 'failed') return null
       if (there) {
+        certain = true
         consents = mergeConsents(consents, there.meta.consents)
         notes = mergeNotes(notes, there.meta.shares)
       }
     }
-    if (mayRun(consents, { e, category }, notes, pending)) return { ends: false }
-    // Der eigene Widerruf erklärt sich selbst; alles andere gehört gesagt.
-    const consent = consents.find((c) => c.category === category)
     const its = notes.find((n) => n.e === e)
-    const withdrawn = its ? grantsStanding(consent, its.grants).includes('ended') : pending != null && !pending.envelopes
-    return { ends: true, unasked: !withdrawn }
+    if (!mayRun(consents, { e, category }, notes, pending)) {
+      // Der eigene Widerruf erklärt sich selbst; alles andere gehört gesagt.
+      const withdrawn = its ? grantsStanding(consents.find((c) => c.category === category), its.grants).includes('ended') : isWithdrawal(pending)
+      return withdrawn ? 'end' : 'unclear'
+    }
+    // Was zurückgeholt wurde, ist nicht mehr gelöscht.
+    const present = new Set(athlete?.health[LIST_OF[category as HealthCategory]].map((x) => x.id))
+    const queued = (pending?.ids ?? []).filter((id) => !present.has(id))
+    if (its?.has) {
+      const { has } = its
+      return [...queued, ...removed.map((m) => m.id)].some((id) => entryMark(id) in has) ? { without: its, athlete } : 'stays'
+    }
+    // Der Inhalt ist unbekannt: weg muss sie, wenn das Gelöschte darin stehen kann.
+    const since = its?.at ?? share.updated_at
+    return queued.length > 0 || (certain && removed.some((m) => Date.parse(m.at) > Date.parse(since))) ? 'entry' : 'stays'
+  }
+
+  /** Die Abschrift ohne das Gelöschte. `end`: das geht hier nicht. */
+  const shorten = async (share: ShareHead, { has, at }: ShareNote, athlete: StoredAthlete | undefined): Promise<'done' | 'open' | 'end'> => {
+    if (!athlete || !own() || !at) return 'end'
+    const from = await outgoing('store')
+    if (!from.ok || from.userId !== userId) return 'open'
+    const category = share.category as HealthCategory
+    const outcome = await placeCopy(
+      from,
+      athlete.health,
+      { athleteId: athlete.id, category, coachId: share.coach_id, takenAt: at },
+      (row) => from.send((db) => db.from('health_shares').update(row).eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', athlete.id).eq('category', category).eq('updated_at', share.updated_at).select('updated_at')),
+      (entry) => has?.[entryMark((entry as { id: string }).id)] === hashOf(entry),
+    )
+    return outcome === 'ok' ? 'done' : outcome === 'no_coach_key' ? 'end' : 'open'
   }
 
   let done = true
   const open = new Set<string>()
   for (const share of data as ShareHead[]) {
-    const verdict = await judge(share)
-    if (verdict && !verdict.ends) continue
-    // Nur diese Abschrift: eine inzwischen neu erteilte ist eine andere.
-    const dropped =
-      verdict &&
-      (await out.send((db) =>
-        db.from('health_shares').delete().eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', share.athlete_id).eq('category', share.category).eq('updated_at', share.updated_at),
-      ))
-    if (!dropped || dropped.error) {
-      done = false
-      open.add(`${share.athlete_id}/${share.category}`)
-    } else if (verdict.unasked) {
-      const ended = { athleteId: share.athlete_id, category: share.category as HealthCategory, coachId: share.coach_id }
-      writeList(ENDED, userId, [...readList<EndedShare>(ENDED, userId).filter((x) => !same(x, ended) || x.coachId !== ended.coachId), ended])
+    let verdict = await judge(share)
+    if (verdict === 'stays') continue
+    let settled = false
+    if (verdict && typeof verdict === 'object') {
+      const outcome = await shorten(share, verdict.without, verdict.athlete)
+      settled = outcome === 'done'
+      verdict = outcome === 'end' ? 'entry' : null
     }
+    if (verdict) {
+      // Nur diese Abschrift: eine inzwischen neu erteilte ist eine andere.
+      const { error: kept } = await out.send((db) =>
+        db.from('health_shares').delete().eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', share.athlete_id).eq('category', share.category).eq('updated_at', share.updated_at),
+      )
+      settled = !kept
+      if (settled && verdict !== 'end') noteEnded(userId, { athleteId: share.athlete_id, category: share.category as HealthCategory, coachId: share.coach_id, ...(verdict === 'entry' ? { why: verdict } : {}) })
+    }
+    if (settled) continue
+    done = false
+    open.add(`${share.athlete_id}/${share.category}`)
   }
   // Erledigt ist, was beim Lesen der Freigaben schon vorgemerkt war und wovon nichts offen blieb.
   const before = new Set(asked.map((p) => JSON.stringify(p)))
-  write(userId, read(userId).filter((p) => open.has(`${p.athleteId}/${p.category}`) || !before.has(JSON.stringify(p))))
-  return done && read(userId).length === 0
+  writeRetractions(userId, readRetractions(userId).filter((p) => open.has(`${p.athleteId}/${p.category}`) || !before.has(JSON.stringify(p))))
+  return done && readRetractions(userId).length === 0
 }

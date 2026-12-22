@@ -1489,7 +1489,7 @@
     "share": {
       "title": "Deling med en træner",
       "subtitle": "Per kategori, én ad gangen, kan trækkes tilbage når som helst.",
-      "intro": "En deling er en afskrift af dagens stand, krypteret til netop den træner. Nye poster når først frem, når du opfrisker den.",
+      "intro": "En deling er en afskrift af dagens stand, krypteret til netop den træner. Nye poster når først frem, når du opfrisker den. Sletter du en post, forsvinder den også fra afskriften.",
       "checking": "Kontrollerer …",
       "locked": "Indtast din frase først. Uden den kan appen ikke kryptere noget, en anden kan åbne.",
       "noCoach": "Ingen trænerkonto forbundet. En deling går kun til nogen, du er forbundet med.",
@@ -1513,6 +1513,7 @@
         "changed": "Samtykket til denne kategori er ændret, måske på en anden enhed. Intet blev delt."
       },
       "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbage, fordi det er uklart, om samtykket bag den stadig gælder. Du kan dele igen.",
+      "endedEntry": "{{category}} til {{coach}}: du har slettet en post. Appen kunne ikke fjerne den enkeltvis fra afskriften og har derfor trukket hele delingen tilbage. Du kan dele igen.",
       "endedSeen": "Forstået",
       "elsewhere": "Andre delinger fra denne konto",
       "unknownPerson": "Personen findes ikke på denne enhed"

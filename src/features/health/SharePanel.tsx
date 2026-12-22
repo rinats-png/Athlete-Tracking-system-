@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Share2, ShieldOff } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -7,10 +7,12 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { hasConsent } from '@/domain/health'
-import { staleShares } from '@/lib/health/share'
+import { sharePayload, staleShares } from '@/lib/health/share'
+import { differs } from '@/lib/health/shareNotes'
 import { keyState } from '@/lib/supabase/healthSync'
 import { ensureEnvelope, myCoaches, ownShares, revokeShare, shareCategory, type CoachRow, type OwnShare } from '@/lib/supabase/healthShare'
-import { dismissEnded, endedShares, retractShares } from '@/lib/supabase/shareRetraction'
+import { dismissEnded, endedShares } from '@/lib/supabase/retractionQueue'
+import { retractShares, withdrawalsOf } from '@/lib/supabase/shareRetraction'
 import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
 
 /**
@@ -22,7 +24,8 @@ import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
  *   1. **Es ist eine Abschrift, kein Fenster.** Der Trainer sieht den Stand
  *      vom Tag der Freigabe. Neue Einträge sieht er erst nach dem
  *      Auffrischen — deshalb steht das Datum an jeder Freigabe und ein
- *      Hinweis, wo sich seitdem etwas geändert hat.
+ *      Hinweis, wo sich seitdem etwas geändert hat. Nur Gelöschtes geht von
+ *      selbst auch dort weg.
  *   2. **Der Entzug löscht die Abschrift, nicht die Erinnerung.** Was der
  *      andere gelesen hat, holt keine App zurück. Das steht da, bevor man
  *      freigibt, nicht danach.
@@ -38,7 +41,7 @@ import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
 export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { activeAthleteId, athletes, health, syncTarget, mode } = useAppData()
+  const { activeAthleteId, athletes, health, store, syncTarget, mode } = useAppData()
   const [ready, setReady] = useState<'checking' | 'locked' | 'ready' | 'off'>('checking')
   const [coaches, setCoaches] = useState<CoachRow[]>([])
   const [shares, setShares] = useState<OwnShare[]>([])
@@ -70,23 +73,22 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
     void load()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  // Nach einem Widerruf geht die Freigabe von selbst; die Liste zeigt, was danach noch läuft.
-  const { consents } = health
+  // Nach einem Widerruf oder einer Löschung geht die Freigabe von selbst; die Liste zeigt, was danach noch läuft.
+  const withdrawals = useMemo(() => withdrawalsOf(store), [store])
   useEffect(() => {
     if (mode !== 'demo') void retractShares(syncTarget.read).then(refresh)
-  }, [consents, mode, syncTarget])
+  }, [withdrawals, mode, syncTarget])
+
+  const running = useMemo(() => shares.filter((s) => s.athleteId === athleteId), [shares, athleteId])
+  /** Wo eine neue Abschrift etwas anderes enthielte. Ohne Vermerk zum Inhalt entscheidet die Zeit. */
+  const stale = useMemo(
+    () => new Set(running.filter((s) => differs(s.note, sharePayload(health, s.category, '').entries) ?? staleShares(health, [{ category: s.category, takenAt: s.updatedAt }]).length > 0)),
+    [running, health],
+  )
 
   if (ready === 'off') return null
-  const running = shares.filter((s) => s.athleteId === athleteId)
   const elsewhere = shares.filter((s) => s.athleteId !== athleteId)
   if (revokeOnly && shares.length === 0) return null
-
-  const stale = new Set(
-    staleShares(
-      health,
-      running.map((s) => ({ category: s.category, takenAt: s.updatedAt })),
-    ),
-  )
 
   const shareOf = (coachId: string, category: HealthCategory) =>
     running.find((s) => s.coachId === coachId && s.category === category)
@@ -122,7 +124,7 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
           .filter((e) => e.athleteId === athleteId)
           .map((e) => (
             <div key={`${e.coachId}:${e.category}`} role="status" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid={`share-ended-${e.category}`}>
-              <p className="max-w-[62ch]">{t('health.share.ended', { category: t(`health.categories.${e.category}`), coach: coachName(e.coachId) })}</p>
+              <p className="max-w-[62ch]">{t(e.why === 'entry' ? 'health.share.endedEntry' : 'health.share.ended', { category: t(`health.categories.${e.category}`), coach: coachName(e.coachId) })}</p>
               <Button
                 type="button"
                 variant="outline"
@@ -171,8 +173,8 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
                         <span className="min-w-[12rem]">{t(`health.categories.${category}`)}</span>
                         {share ? (
                           <>
-                            <span className="text-[12px] text-ink-muted">{t('health.share.since', { date: formatDate(share.updatedAt, locale) })}</span>
-                            {mayGive && stale.has(category) && (
+                            <span className="text-[12px] text-ink-muted">{t('health.share.since', { date: formatDate(share.note?.at ?? share.updatedAt, locale) })}</span>
+                            {mayGive && stale.has(share) && (
                               <span className="text-[12px] text-warning" data-testid={`share-stale-${category}`}>
                                 {t('health.share.stale')}
                               </span>
@@ -207,7 +209,7 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
                 <li key={`${share.athleteId}:${share.coachId}:${share.category}`} className="flex flex-wrap items-center gap-x-3 gap-y-1" data-testid={`share-row-${share.category}`}>
                   <span className="min-w-[12rem]">{t(`health.categories.${share.category}`)}</span>
                   <span className="text-[12px] text-ink-muted">
-                    {[athletes.find((a) => a.id === share.athleteId)?.name || t('health.share.unknownPerson'), coachName(share.coachId), t('health.share.since', { date: formatDate(share.updatedAt, locale) })].join(' · ')}
+                    {[athletes.find((a) => a.id === share.athleteId)?.name || t('health.share.unknownPerson'), coachName(share.coachId), t('health.share.since', { date: formatDate(share.note?.at ?? share.updatedAt, locale) })].join(' · ')}
                   </span>
                   <Revoke disabled={busy === `${share.coachId}:${share.category}`} onRevoke={() => take(share)} />
                 </li>

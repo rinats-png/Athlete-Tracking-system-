@@ -407,6 +407,17 @@ export function newWithdrawals(before: StoredHealth, after: StoredHealth): Healt
   })
 }
 
+/** Welche Einträge eine Handlung einzeln gelöscht hat, ohne die Kategorie zu widerrufen. */
+export function removedEntries(before: StoredHealth, after: StoredHealth): { category: HealthCategory; ids: string[] }[] {
+  const withdrawn = newWithdrawals(before, after)
+  return HEALTH_CATEGORIES.flatMap((category) => {
+    if (withdrawn.includes(category) || listOf(before, category) === listOf(after, category)) return []
+    const left = new Set(listOf(after, category).map((e) => e.id))
+    const ids = listOf(before, category).flatMap((e) => (left.has(e.id) ? [] : [e.id]))
+    return ids.length > 0 ? [{ category, ids }] : []
+  })
+}
+
 /** Aus einer Sicherung geholt, deren Zusage nicht mehr gilt: das zählt als neu erfasst. `area`: die Liste im Bestand. */
 export function takenBack<T extends object>(health: StoredHealth, area: string, entry: T, at: string): T {
   const category = HEALTH_CATEGORIES.find((c) => LIST_OF[c] === area)

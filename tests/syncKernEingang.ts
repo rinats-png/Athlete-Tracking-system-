@@ -1,9 +1,9 @@
-import { answerConsent, changeHealth, newWithdrawals } from '../src/domain/health'
+import { answerConsent, changeHealth } from '../src/domain/health'
 import { markDeletions } from '../src/domain/syncRecords'
 import type { StoredData } from '../src/lib/store/localStore'
 import { parseStoredData, type HealthCategory } from '../src/lib/store/schema'
 import { keepMemory } from '../src/lib/supabase/healthMemory'
-import { noteRetraction } from '../src/lib/supabase/shareRetraction'
+import { noteHealthChange } from '../src/lib/supabase/retractionQueue'
 
 /**
  * Was `syncKern.ts` vom Abgleich bündelt: der unveränderte Quelltext der App.
@@ -32,5 +32,5 @@ export function beantworteZusage(athleteId: string, category: HealthCategory, gi
   const next: StoredData = { ...before, athletes: before.athletes.map((a) => (a.id === athleteId ? { ...a, health: changeHealth(a.health, (h) => answerConsent(h, category, gilt, at), at) } : a)) }
   localStorage.setItem('kydon.data.v1', JSON.stringify(keepMemory(before, markDeletions(before, next))))
   const health = (d: StoredData) => d.athletes.find((a) => a.id === athleteId)!.health
-  for (const c of newWithdrawals(health(before), health(next))) noteRetraction(athleteId, c)
+  noteHealthChange(athleteId, health(before), health(next))
 }
