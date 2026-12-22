@@ -1780,7 +1780,7 @@
       "review_date_passed": "Datoen for opfølgning er nået.",
       "two_lower_beyond_noise": "De to seneste værdier ligger længere under din tidligere median, end din spredning forklarer.",
       "two_higher_beyond_noise": "De to seneste værdier ligger længere over din tidligere median, end din spredning forklarer.",
-      "station_beyond_own_noise": "Afvigelsen er større end din egen spredning på denne station.",
+      "station_beyond_own_noise": "Begge de seneste simuleringer ligger over grænsen for denne station.",
       "sessions_below_band": "Mindst to pas med angivelse lå under den nedre grænse.",
       "gi_repeated": "Mindst to pas med gener på 2 eller 3 af 3.",
       "two_weeks_below_band": "To uger i træk under båndet.",
@@ -1866,7 +1866,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} langsommere end ellers",
-        "body": "I den seneste simulering {{delta}} % over din egen median — mere end de {{detectable}} %, som din spredning på denne station forklarer."
+        "body": "I den seneste simulering {{delta}} % over din egen median, og den forrige lå også over. En ændring kan ses fra {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Indtag i lange pas under spændet",
@@ -2022,8 +2022,8 @@
     "verdict": {
       "no_history": "første simulering",
       "within_noise": "uden vurdering",
-      "slower": "langsommere end din spredning forklarer (fra {{detectable}} %)",
-      "faster": "hurtigere end din spredning forklarer (fra {{detectable}} %)"
+      "slower": "langsommere i begge de seneste simuleringer, end din spredning forklarer (fra {{detectable}} %)",
+      "faster": "hurtigere i begge de seneste simuleringer, end din spredning forklarer (fra {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX-simulering",

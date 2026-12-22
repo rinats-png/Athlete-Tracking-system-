@@ -2,13 +2,15 @@ import { expect, test } from '@playwright/test'
 import { durabilityPoints } from '../src/domain/durability'
 import { sameProtocol } from '../src/domain/protocolMatch'
 import { hyroxBreakdown } from '../src/domain/raceSim'
+import { runInsights, type InsightContext } from '../src/domain/insightEngine'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { getTest } from '../src/data/testCatalog'
 import { HYROX_STATIONS } from '../src/data/testCatalogRaceSim'
 import type { StoredResult } from '../src/lib/store/localStore'
 
 /**
- * Wettkampfsimulationen: verglichen wird nur unter gleichen Vorgaben.
+ * Wettkampfsimulationen: verglichen wird nur unter gleichen Vorgaben, und ein
+ * Stationsurteil braucht sechs Simulationen und zwei gleichgerichtete (KYDON-Regel).
  */
 
 const TODAY = '2026-09-26'
@@ -54,6 +56,10 @@ function sim(offset: number, stations: Record<string, number> = {}, extra: Recor
 const sleds = (...times: number[]) => times.map((t, i) => sim(-1 - (times.length - 1 - i) * 20, { sledPush: t }))
 const sledRow = (results: StoredResult[]) => hyroxBreakdown(results)!.stations.find((s) => s.station === 'sledPush')!
 
+function ctx(results: StoredResult[]): InsightContext {
+  return { today: TODAY, axes: [], results, assessments: [], profile: { sex: 'male', birthDate: '1995-01-01' }, diary: [], workouts: [], decisions: [], observations: [], meals: [], nutrition: { pal: 1.55, weightRateBand: null }, can: () => true }
+}
+
 test.describe('Vergleich nur unter gleichen Vorgaben', () => {
   test('Runden: andere Pause beginnt eine neue Reihe', () => {
     const results = [combat(-40), combat(-30), combat(-1, { rest: 30 })]
@@ -88,3 +94,56 @@ test.describe('Vergleich nur unter gleichen Vorgaben', () => {
   })
 })
 
+test.describe('Stationsurteil erst ab sechs Simulationen und nur bei zweien', () => {
+  test('eine langsame Simulation: Zahl ohne Urteil', () => {
+    const results = sleds(178, 182, 180, 181, 180, 215)
+    expect(sledRow(results).verdict).toBe('within_noise')
+    expect(runInsights(ctx(results), []).active.filter((i) => i.ruleId === 'hyrox_station_slower')).toHaveLength(0)
+  })
+
+  test('beide jüngsten langsamer: Urteil und ein Hinweis mit beiden als Beleg', () => {
+    const results = sleds(178, 182, 180, 181, 214, 215)
+    const row = sledRow(results)
+    expect(row.verdict).toBe('slower')
+    expect(hyroxBreakdown(results)!.priorSims).toBe(4)
+    const hits = runInsights(ctx(results), []).active.filter((i) => i.ruleId === 'hyrox_station_slower')
+    expect(hits).toHaveLength(1)
+    expect(hits[0].evidence.map((e) => e.id)).toEqual([results[4].id, results[5].id])
+    expect(hits[0].ruleVersion).toBe('1.1.0')
+  })
+
+  test('beide jüngsten schneller: Urteil «schneller»', () => {
+    expect(sledRow(sleds(178, 182, 180, 181, 150, 151)).verdict).toBe('faster')
+  })
+
+  test('fünf Simulationen reichen nicht', () => {
+    const results = sleds(180, 180, 180, 215, 215)
+    expect(sledRow(results).verdict).toBe('within_noise')
+    expect(sledRow(results).detectablePct).toBeNull()
+  })
+
+  test('genau 3 % ist noch keine Abweichung', () => {
+    expect(sledRow(sleds(200, 200, 200, 200, 206, 206)).verdict).toBe('within_noise')
+    expect(sledRow(sleds(200, 200, 200, 200, 207, 207)).verdict).toBe('slower')
+  })
+
+  test('Zufallsreihen ohne Veränderung melden selten «langsamer»', () => {
+    // Fester Startwert (mulberry32), Normalverteilung nach Box-Muller, 3 % Streuung je Station.
+    let seed = 20261222
+    const u = () => {
+      seed = (seed + 0x6d2b79f5) | 0
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+    }
+    const z = () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u())
+    const SERIES = 40
+    let flagged = 0
+    for (let k = 0; k < SERIES; k++) {
+      const sims = Array.from({ length: 12 }, (_, i) => sim(-240 + i * 20, Object.fromEntries(HYROX_STATIONS.map((s) => [s, Math.round(STATION[s] * (1 + 0.03 * z()))]))))
+      // Jede Auswertung von der sechsten bis zur zwölften Simulation.
+      if ([6, 7, 8, 9, 10, 11, 12].some((n) => hyroxBreakdown(sims.slice(0, n))!.ownLimiter)) flagged++
+    }
+    expect(flagged).toBeLessThanOrEqual(SERIES / 4)
+  })
+})
