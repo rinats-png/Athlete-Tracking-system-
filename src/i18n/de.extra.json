@@ -4649,7 +4649,12 @@
       "name": "Name",
       "athlete": "Athlet",
       "store": "Bestand",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "profile": "Profil",
+      "settings": "Name, Notizen und Einstellungen",
+      "motionEntries": "Bewegungsanalysen",
+      "calibrations": "Kamera-Kalibrierungen",
+      "referenceReps": "Eigene Referenzwiederholungen"
     }
   },
   "sync": {
@@ -4661,14 +4666,9 @@
     "now": "Jetzt abgleichen",
     "working": "Gleicht ab …",
     "last": "Zuletzt abgeglichen: {{date}}",
-    "never": "Noch nie abgeglichen.",
     "result": "{{pushed}} hochgeladen, {{pulled}} geholt, {{series}} Einträge abgeglichen.",
     "offline": "Keine Verbindung. Der Abgleich holt es nach, sobald du wieder online bist.",
-    "conflictTitle": "Abweichender Stand",
-    "conflictBody": "Dieser Athlet wurde auf zwei Geräten verschieden geändert. KYDON hat nichts überschrieben. Entscheide, welche Angaben gelten.",
-    "conflictKeepLocal": "Angaben dieses Geräts behalten",
-    "conflictKeepServer": "Angaben aus dem Konto übernehmen",
-    "conflictExplain": "Gemeint sind Angaben, die es nur einmal gibt, etwa Name, Profil und Notizen. Ergebnisse und Pläne, die nur ein Gerät hat, bleiben in beiden Fällen erhalten.",
+    "conflictBody": "Diese Einträge wurden auf zwei Geräten verschieden geändert. Beide Fassungen sind erhalten. Wähle je Eintrag, welche gilt.",
     "whatLeaves": "Abgeglichen werden Messwerte, Profilangaben, Notizen, Trainingsschwerpunkte, Pläne sowie Tagebuch, Einheiten, Entscheidungen und Mahlzeiten. Nicht dabei: dein Passwort, importierte Läufe und Gesundheitsangaben — die haben ihren eigenen, verschlüsselten Weg. Gesundheitsnahe Angaben (Schlaf, Stress, Puls, Körperfett, Beschwerden) nur mit deiner ausdrücklichen Einwilligung.",
     "auto": "KYDON gleicht von selbst ab: nach dem Start, nach jeder Änderung und sobald wieder Netz da ist.",
     "paused": "Der Abgleich ist seit {{date}} ausgeschaltet.",
@@ -4686,6 +4686,26 @@
       "local": "Messen geht weiter wie bisher, auch ohne Netz. Du kannst den Abgleich jederzeit wieder einschalten; dann wird nachgeholt, was fehlt.",
       "confirm": "Trotzdem ausschalten",
       "keep": "Abgleich anlassen"
+    },
+    "mine": "Dieses Gerät",
+    "theirs": "Anderes Gerät",
+    "detail": "Angabe",
+    "keepMine": "Meine Version verwenden",
+    "keepTheirs": "Andere Version verwenden",
+    "keepBoth": "Beide behalten",
+    "deletedHere": "Auf diesem Gerät gelöscht, auf dem anderen danach noch geändert. «Meine Version» löscht den Eintrag überall, «Andere Version» holt ihn zurück.",
+    "deletedThere": "Auf dem anderen Gerät gelöscht, hier geändert. «Meine Version» behält den Eintrag, «Andere Version» löscht ihn auch hier.",
+    "otherDiffer": "Die Fassungen unterscheiden sich in weiteren Einzelheiten.",
+    "status": {
+      "synced": "Alles abgeglichen",
+      "working": "Gleicht ab …",
+      "never": "Noch nie abgeglichen",
+      "pending_one": "Eine Änderung wartet auf den Abgleich",
+      "pending_other": "{{count}} Änderungen warten auf den Abgleich",
+      "offline_one": "Ohne Netz: eine Änderung wartet auf diesem Gerät",
+      "offline_other": "Ohne Netz: {{count}} Änderungen warten auf diesem Gerät",
+      "conflicts_one": "Ein Eintrag braucht deine Entscheidung",
+      "conflicts_other": "{{count}} Einträge brauchen deine Entscheidung"
     }
   },
   "sensitiveConsent": {
@@ -6393,5 +6413,100 @@
     "sinceFirst": "Seit der ersten Messung",
     "isBest": "dieser Wert",
     "noNorm": "Dieser Vergleich braucht keine Norm: Er stellt dich nur deinen eigenen, gleich gemessenen Werten gegenüber."
+  },
+  "record": {
+    "status": {
+      "active": "läuft",
+      "paused": "pausiert",
+      "closed": "abgeschlossen"
+    },
+    "field": {
+      "date": "Datum",
+      "score": "Ergebnis",
+      "note": "Notiz",
+      "value": "Wert",
+      "weight": "Gewicht",
+      "bodyFat": "Körperfett (%)",
+      "restingHr": "Ruhepuls",
+      "maxHr": "Maximalpuls",
+      "session": "Einheit",
+      "title": "Titel",
+      "duration": "Dauer (min)",
+      "rpe": "RPE",
+      "name": "Name",
+      "status": "Stand",
+      "weeks": "Wochen",
+      "sessions": "Geplante Einheiten",
+      "completions": "Erledigte Einheiten",
+      "items": "Lebensmittel",
+      "decision": "Entscheidung",
+      "observation": "Beobachtung",
+      "expected": "Erwartet",
+      "actual": "Eingetreten",
+      "reviewOn": "Prüfen am",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "birthDate": "Geburtsdatum",
+      "height": "Grösse (cm)",
+      "sport": "Sportart",
+      "goal": "Ziel",
+      "sessionsPerWeek": "Einheiten je Woche",
+      "competition": "Wettkampf",
+      "archived": "Archiviert"
+    }
+  },
+  "restore": {
+    "title": "Sicherung zurückspielen",
+    "from": "Sicherung vom {{date}}.",
+    "fromUnknown": "Sicherung ohne Datum.",
+    "intro": "Nichts aus deinem jetzigen Bestand verschwindet. Wähle, was dazukommen soll.",
+    "foreign": "Diese Sicherung stammt aus einem anderen Konto. Ausgewählte Einträge kämen in dieses Konto und würden damit abgeglichen. Ich will das.",
+    "group": {
+      "new": "Neu: {{n}}",
+      "changed": "Geändert: {{n}}",
+      "conflict": "Mögliche Konflikte: {{n}}",
+      "deleted": "Inzwischen gelöscht: {{n}}",
+      "same": "Unverändert: {{n}}"
+    },
+    "hint": {
+      "new": "Fehlt im jetzigen Bestand.",
+      "changed": "Steht jetzt anders da. Ausgewählt gilt die Fassung der Sicherung.",
+      "conflict": "Nach der Sicherung noch geändert. Ausgewählt überschreibt die ältere Fassung die neuere.",
+      "deleted": "Du hast das bewusst gelöscht. Es kommt nur zurück, wenn du es hier auswählst, dann auch auf deinen anderen Geräten.",
+      "same": "Hier gibt es nichts zu tun."
+    },
+    "all": "Alle",
+    "show": "Einzeln ansehen",
+    "more": "{{count}} weitere zeigen",
+    "wholeAthlete": "ganzer Athlet, {{count}} Einträge",
+    "change": "{{label}}: jetzt {{now}}, danach {{then}}",
+    "safety": "Davor sichert KYDON den jetzigen Bestand auf diesem Gerät. Du kannst das Zurückspielen danach rückgängig machen.",
+    "apply_one": "Einen Eintrag zurückspielen",
+    "apply_other": "{{count}} Einträge zurückspielen",
+    "nothing": "Nichts ausgewählt",
+    "error": {
+      "no_backup": "Der jetzige Bestand liess sich nicht sichern (Speicher voll oder privater Modus). Es wurde nichts zurückgespielt.",
+      "changed": "Der Bestand hat sich gerade geändert. Prüfe die Vorschau und tippe noch einmal.",
+      "storage_full": "Der Gerätespeicher reicht nicht aus. Es wurde nichts zurückgespielt."
+    },
+    "last_one": "Am {{date}} wurde ein Eintrag zurückgespielt.",
+    "last_other": "Am {{date}} wurden {{count}} Einträge zurückgespielt.",
+    "undo": "Rückgängig",
+    "undone_one": "Ein Eintrag steht wieder wie vorher.",
+    "undone_other": "{{count}} Einträge stehen wieder wie vorher.",
+    "undoKept_one": "Einer wurde seither geändert und bleibt, wie er ist.",
+    "undoKept_other": "{{count}} wurden seither geändert und bleiben, wie sie sind.",
+    "undoFailed": "Das Rückgängigmachen ist nicht gelungen. Der Bestand ist unverändert."
+  },
+  "planChoice": {
+    "title": "Zwei Pläne laufen gleichzeitig",
+    "body": "Sie kommen von verschiedenen Geräten. Wähle den, der weiterläuft. Der andere pausiert und bleibt mit allen Einheiten erhalten.",
+    "pausedTitle": "Pausierte Pläne",
+    "pausedBody": "Mit allen Einheiten erhalten. Du kannst sie jederzeit fortsetzen.",
+    "pausedSwap": "Mit allen Einheiten erhalten. Setzt du einen fort, pausiert der laufende Plan.",
+    "line": "Start {{date}} · {{weeks}} Wochen · {{done}} erledigt",
+    "continue": "Fortsetzen",
+    "pause": "Pausieren",
+    "isPaused": "Dieser Plan pausiert. Er ist mit allen Einheiten erhalten."
   }
 }

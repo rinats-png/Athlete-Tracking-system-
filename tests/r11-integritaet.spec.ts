@@ -1,8 +1,9 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
-import { canonicalJson, documentAction, sameDocument } from '../src/lib/supabase/series'
+import { canonicalJson, sameDocument } from '../src/domain/fingerprint'
+import { FakeServer } from './syncServer'
 import { openDemo, openGuest, stubAuth } from './helpers'
 
 /**
@@ -405,6 +406,7 @@ test.describe('Gerätespeicher', () => {
     }, DATA)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await page.getByLabel('Importieren').setInputFiles({ name: 'export.json', mimeType: 'application/json', buffer: Buffer.from(text) })
+    await page.getByTestId('restore-apply').click()
     await expect.poll(async () => (await storedAthlete(page)).results.length).toBe(before.athletes[0].results.length)
     const after = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) as string), DATA)
     expect(after.athletes).toEqual(before.athletes)
@@ -546,110 +548,16 @@ test.describe('Abgleich: Regeln ohne Netz', () => {
     expect(canonicalJson({ a: 1, b: undefined })).toBe(canonicalJson({ a: 1 }))
     expect(sameDocument(local, { ...fromServer, id: 'b' })).toBe(false)
   })
-
-  test('Entscheidung je Dokument: unverändert, verlorene Antwort, fremder Stand, Änderung', () => {
-    const doc = { id: 'a', name: 'Ada' }
-    expect(documentAction(undefined, null, doc)).toBe('insert')
-    expect(documentAction({ document: { name: 'Ada', id: 'a' }, updated_at: 'T1' }, 'T1', doc)).toBe('skip')
-    // Eigener Schreibvorgang kam an, die Antwort nicht: kein Konflikt.
-    expect(documentAction({ document: { name: 'Ada', id: 'a' }, updated_at: 'T2' }, 'T1', doc)).toBe('adopt')
-    expect(documentAction({ document: { name: 'Ada', id: 'a' }, updated_at: 'T2' }, null, doc)).toBe('adopt')
-    // Anderes Gerät hat anderes geschrieben: Konflikt, nichts überschreiben.
-    expect(documentAction({ document: { name: 'Bea', id: 'a' }, updated_at: 'T2' }, 'T1', doc)).toBe('conflict')
-    expect(documentAction({ document: { name: 'Bea', id: 'a' }, updated_at: 'T1' }, 'T1', doc)).toBe('update')
-  })
 })
 
 // =============================================================================
 
-/**
- * Ein Abgleichsserver im Prüflauf: PostgREST im Kleinen, mit Fehlern auf
- * Bestellung. Er ordnet die Schlüssel jedes Dokuments um, so wie jsonb es tut.
- */
-function fakeServer(userId: string) {
-  let clock = Date.parse('2026-12-01T00:00:00.000Z')
-  const tick = () => new Date((clock += 1000)).toISOString()
-  const docs = new Map<string, { athlete_id: string; schema_version: number; document: unknown; updated_at: string; device_id: string }>()
-  const series = new Map<string, Record<string, unknown>>()
-  const calls: { method: string; table: string }[] = []
-  let failNext: null | { method: string; table: string; mode: '500' | 'lost' } = null
-  const reorder = (v: unknown): unknown => {
-    if (Array.isArray(v)) return v.map(reorder)
-    if (v && typeof v === 'object') return Object.fromEntries(Object.keys(v).sort().reverse().map((k) => [k, reorder((v as Record<string, unknown>)[k])]))
-    return v
-  }
-  const eq = (url: URL, field: string) => url.searchParams.get(field)?.replace(/^eq\./, '') ?? null
-
-  async function handle(route: Route) {
-    const req = route.request()
-    const url = new URL(req.url())
-    const json = (status: number, body: unknown) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
-    if (url.pathname.startsWith('/auth/v1/user')) return json(200, { id: userId, email: 'pruef@baseline.test', aud: 'authenticated', role: 'authenticated' })
-    if (url.pathname.startsWith('/auth/v1/')) return json(200, {})
-    if (url.pathname === '/rest/v1/rpc/my_pool_owner') return json(200, userId)
-    const table = url.pathname.replace('/rest/v1/', '')
-    const method = req.method()
-    calls.push({ method, table })
-    const failing = failNext && failNext.method === method && failNext.table === table ? failNext : null
-    if (failing?.mode === '500') {
-      failNext = null
-      return json(500, { message: 'Serverfehler im Prüflauf', code: 'XX000' })
-    }
-
-    let response: unknown = []
-    if (table === 'athlete_documents') {
-      if (method === 'GET') response = [...docs.values()].map((d) => ({ ...d, document: reorder(d.document) }))
-      else if (method === 'POST') {
-        const body = req.postDataJSON()
-        const row = { athlete_id: body.athlete_id, schema_version: body.schema_version, document: body.document, updated_at: tick(), device_id: body.device_id }
-        if (docs.has(row.athlete_id)) return json(409, { code: '23505', message: 'duplicate key' })
-        docs.set(row.athlete_id, row)
-        response = [{ updated_at: row.updated_at }]
-      } else if (method === 'PATCH') {
-        const id = eq(url, 'athlete_id') as string
-        const expected = eq(url, 'updated_at')
-        const row = docs.get(id)
-        if (row && row.updated_at === expected) {
-          const body = req.postDataJSON()
-          row.document = body.document
-          row.updated_at = tick()
-          response = [{ updated_at: row.updated_at }]
-        }
-      }
-    } else if (table === 'athlete_series') {
-      if (method === 'GET') {
-        const gt = url.searchParams.get('updated_at')?.replace(/^gt\./, '')
-        let rows = [...series.values()]
-        if (gt) rows = rows.filter((r) => (r.updated_at as string) > gt)
-        rows = rows.slice(Number(url.searchParams.get('offset') ?? 0)).slice(0, Number(url.searchParams.get('limit') ?? 1000))
-        response = rows
-      } else if (method === 'POST') {
-        for (const r of req.postDataJSON() as Record<string, unknown>[]) series.set(`${r.athlete_id}|${r.kind}|${r.entry_id}`, { ...r, updated_at: tick() })
-        response = []
-      }
-    }
-    if (failing?.mode === 'lost') {
-      // Der Server hat geschrieben — die Antwort kommt nie an.
-      failNext = null
-      return route.abort('connectionreset')
-    }
-    return json(method === 'POST' ? 201 : 200, response)
-  }
-  return {
-    handle,
-    docs,
-    series,
-    calls,
-    fail: (method: string, table: string, mode: '500' | 'lost') => (failNext = { method, table, mode }),
-  }
-}
-
 test.describe('Abgleich mit Störungen (gestubbter Server)', () => {
   test('verlorene Antwort und Serverfehler: kein falscher Konflikt, keine Doppelzeilen, unverändertes Dokument wird nicht neu geschrieben', async ({ page }) => {
     const userId = '00000000-0000-4000-8000-000000000001'
-    const server = fakeServer(userId)
+    const server = new FakeServer()
     await stubAuth(page)
-    await page.route('**/*.supabase.co/**', (route) => server.handle(route))
+    await server.attach(page)
     await openGuest(page)
     await page.evaluate(([key, uid]) => {
       const d = JSON.parse(localStorage.getItem(key) as string)
@@ -666,16 +574,16 @@ test.describe('Abgleich mit Störungen (gestubbter Server)', () => {
     await expect(syncNow).toBeVisible()
 
     // 1. Das Dokument kommt an, die Antwort geht verloren.
-    server.fail('POST', 'athlete_documents', 'lost')
+    server.faults.push({ match: (m, url) => m === 'POST' && url.includes('athlete_documents'), status: 'lost' })
     await syncNow.click()
     await expect(page.getByTestId('sync-failed')).toBeVisible()
-    expect(server.docs.size).toBe(1)
+    expect(server.documents.length).toBe(1)
 
     // 2. Erneut: kein Konflikt (gleicher Inhalt), Zeitreihen gehen hoch.
     await syncNow.click()
     await expect(page.getByText(/hochgeladen/)).toBeVisible()
-    await expect(page.getByText('Abweichender Stand')).toHaveCount(0)
-    expect(server.series.size).toBe(3)
+    await expect(page.getByTestId('conflict')).toHaveCount(0)
+    expect(server.series.length).toBe(3)
 
     // 3. Serverfehler beim Schreiben der Zeitreihen, dann Wiederholung.
     await page.evaluate((key) => {
@@ -685,22 +593,22 @@ test.describe('Abgleich mit Störungen (gestubbter Server)', () => {
       localStorage.setItem(key, JSON.stringify(d))
     }, DATA)
     await page.reload({ waitUntil: 'domcontentloaded' })
-    server.fail('POST', 'athlete_series', '500')
+    server.faults.push({ match: (_m, url) => url.includes('push_series'), status: 500 })
     await page.getByRole('button', { name: 'Jetzt abgleichen' }).click()
     await expect(page.getByTestId('sync-failed')).toBeVisible()
     await page.getByRole('button', { name: 'Jetzt abgleichen' }).click()
     await expect(page.getByText(/hochgeladen/)).toBeVisible()
-    expect(server.series.size, 'keine Doppelzeilen nach der Wiederholung').toBe(3)
-    expect(server.docs.size).toBe(1)
-    await expect(page.getByText('Abweichender Stand')).toHaveCount(0)
+    expect(server.series.length, 'keine Doppelzeilen nach der Wiederholung').toBe(3)
+    expect(server.documents.length).toBe(1)
+    await expect(page.getByTestId('conflict')).toHaveCount(0)
 
     // 4. Nichts geändert: das Dokument wird NICHT neu geschrieben, obwohl der
     //    Server die Schlüssel anders ordnet.
-    const patchesBefore = server.calls.filter((c) => c.method === 'PATCH' && c.table === 'athlete_documents').length
+    const patchesBefore = server.writes.length
     await page.getByRole('button', { name: 'Jetzt abgleichen' }).click()
     await expect(page.getByText(/hochgeladen/)).toBeVisible()
     await page.waitForTimeout(300)
-    const patchesAfter = server.calls.filter((c) => c.method === 'PATCH' && c.table === 'athlete_documents').length
+    const patchesAfter = server.writes.length
     expect(patchesAfter - patchesBefore).toBe(0)
   })
 })
@@ -708,9 +616,9 @@ test.describe('Abgleich mit Störungen (gestubbter Server)', () => {
 test.describe('Abgleich in zwei Tabs (gestubbter Server)', () => {
   test('nur ein Abgleich zugleich, und er liest den Bestand erst in der Sperre', async ({ page, context }) => {
     const userId = '00000000-0000-4000-8000-000000000001'
-    const server = fakeServer(userId)
+    const server = new FakeServer()
     await stubAuth(page)
-    await page.route('**/*.supabase.co/**', (route) => server.handle(route))
+    await server.attach(page)
     await openGuest(page)
     await page.evaluate(([key, uid]) => {
       const d = JSON.parse(localStorage.getItem(key) as string)
@@ -723,11 +631,11 @@ test.describe('Abgleich in zwei Tabs (gestubbter Server)', () => {
     }, [DATA, userId] as const)
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     const other = await context.newPage()
-    await other.route('**/*.supabase.co/**', (route) => server.handle(route))
+    await server.attach(other)
     await other.goto('/profil', { waitUntil: 'domcontentloaded' })
     await expect(other.getByRole('button', { name: 'Jetzt abgleichen' })).toBeVisible()
     // Die Abgleiche beim Öffnen sind durch: das Dokument liegt auf dem Server.
-    await expect.poll(() => server.docs.size).toBe(1)
+    await expect.poll(() => server.documents.length).toBe(1)
     await page.waitForTimeout(500)
 
     // Tab 1 hält die Sperre (wie ein laufender Abgleich).
@@ -756,9 +664,9 @@ test.describe('Abgleich in zwei Tabs (gestubbter Server)', () => {
     // Tab 2 gleicht mit dem Stand ab, der beim Eintritt in die Sperre galt —
     // nicht mit dem Schnappschuss vom Klick.
     await expect(other.getByText(/hochgeladen/)).toBeVisible()
-    const doc = [...server.docs.values()][0].document as { name: string }
+    const doc = server.documents[0].document as { name: string }
     expect(doc.name).toBe('Grace')
-    await expect(other.getByText('Abweichender Stand')).toHaveCount(0)
+    await expect(other.getByTestId('conflict')).toHaveCount(0)
   })
 })
 

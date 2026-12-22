@@ -1,3 +1,5 @@
+import { fingerprint } from '@/domain/fingerprint'
+
 /**
  * Abgleichsstand auf dem Gerät (`kydon.sync.v1`). Ohne Netz und ohne
  * Supabase-Client, damit der Bestand ihn im Startpaket nutzen kann.
@@ -6,25 +8,8 @@
 const STATE_KEY = 'kydon.sync.v1'
 
 export interface SyncState {
-  /** Zeitstempel des Servers je Athlet (Dokument), wie zuletzt gesehen. */
-  seen: Record<string, string>
-  /**
-   * Fingerabdruck des Dokuments je Athlet, wie es beim Stand `seen` auf dem
-   * Server lag. Passt der eigene Stand noch dazu, hat hier niemand etwas
-   * geändert — dann ist ein neuerer Serverstand kein Konflikt.
-   */
-  base: Record<string, string>
   lastSyncedAt: string | null
-  /** Bis wann Zeitreihen-Zeilen zuletzt geholt UND geschrieben wurden (Serverzeit). */
-  seriesSyncedAt: string | null
-  /**
-   * Gerätezeit, zu der der zuletzt vollständig geschriebene Bestand gelesen
-   * wurde. Was danach geändert wurde, geht beim nächsten Lauf hoch. Die
-   * Serverzeit taugt dafür nicht: ein Eintrag von WÄHREND des Laufs ist älter
-   * als die Zeilen, die der Lauf selbst schreibt.
-   */
-  seriesPushedAt: string | null
-  /** Athleten, deren Serverstand fremd ist. Solange gesetzt: Dokument nicht schreiben. */
+  /** Athleten mit offenen Entscheidungen; die Einzelheiten stehen in `syncBase.ts`. */
   conflicts: string[]
   /** Gegen welchen Bestand zuletzt abgeglichen wurde (owner_id). null = noch nie. */
   pool: string | null
@@ -34,49 +19,55 @@ export interface SyncState {
    */
   deleted: Record<string, string>
   /**
-   * Lokal gelöschte Zeitreihen-Einträge, deren Grabstein noch nicht auf dem
-   * Server steht. Ausdrücklich vorgemerkt, nie aus «fehlt lokal» abgeleitet:
-   * ein zurückgespielter älterer Bestand darf nichts löschen.
+   * Stand aus der Zeit vor den Revisionen (bis Bestandsfassung 50). Der erste
+   * neue Abgleich liest ihn einmal, damit er nicht alles für fremd hält.
    */
-  deletedEntries: Record<string, DeletedEntry>
-  /**
-   * Zuletzt eine Sicherung zurückgespielt und seither nicht vollständig
-   * abgeglichen. Löschungen von davor nehmen nichts mehr aus dem Bestand.
-   */
-  restoredAt: string | null
+  legacy: LegacyState | null
 }
 
-export interface DeletedEntry {
-  athlete_id: string
-  kind: 'diary' | 'workout' | 'decision' | 'meal'
-  entry_id: string
-  /** Zeitpunkt der Löschung. */
-  at: string
+export interface LegacyState {
+  /** Zeitstempel des Serverdokuments je Athlet, wie zuletzt gesehen. */
+  seen: Record<string, string>
+  /** Fingerabdruck des Dokuments je Athlet beim Stand `seen`. */
+  base: Record<string, string>
+  /** Bis zu welcher Serverzeit Zeitreihen gelesen waren. */
+  seriesSyncedAt: string | null
+  /** Bis zu welcher Gerätezeit Zeitreihen geschrieben waren. */
+  seriesPushedAt: string | null
+  deletedEntries: { athlete_id: string; kind: 'diary' | 'workout' | 'decision' | 'meal'; entry_id: string; at: string }[]
 }
 
-export const entryKey = (e: { athlete_id: string; kind: string; entry_id: string }): string => `${e.athlete_id}/${e.kind}/${e.entry_id}`
+export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null }
 
-export const EMPTY: SyncState = { seen: {}, base: {}, lastSyncedAt: null, seriesSyncedAt: null, seriesPushedAt: null, conflicts: [], pool: null, deleted: {}, deletedEntries: {}, restoredAt: null }
+const strings = (v: unknown): Record<string, string> =>
+  typeof v === 'object' && v ? (Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x === 'string')) as Record<string, string>) : {}
+const text = (v: unknown): string | null => (typeof v === 'string' ? v : null)
+
+/** Einen alten Stand erkennt man daran, dass er `seen` auf oberster Ebene trägt. */
+function legacyOf(parsed: Record<string, unknown>): LegacyState | null {
+  const source = (parsed.legacy ?? ('seen' in parsed ? parsed : null)) as Record<string, unknown> | null
+  if (!source) return null
+  const entries = source.deletedEntries
+  return {
+    seen: strings(source.seen),
+    base: strings(source.base),
+    seriesSyncedAt: text(source.seriesSyncedAt),
+    seriesPushedAt: text(source.seriesPushedAt),
+    deletedEntries: (Array.isArray(entries) ? entries : typeof entries === 'object' && entries ? Object.values(entries) : []) as LegacyState['deletedEntries'],
+  }
+}
 
 export function readSyncState(): SyncState {
   try {
     const raw = localStorage.getItem(STATE_KEY)
     if (!raw) return EMPTY
-    const parsed = JSON.parse(raw) as Partial<SyncState>
+    const parsed = JSON.parse(raw) as Record<string, unknown>
     return {
-      seen: typeof parsed.seen === 'object' && parsed.seen ? (parsed.seen as Record<string, string>) : {},
-      base: typeof parsed.base === 'object' && parsed.base ? (parsed.base as Record<string, string>) : {},
-      lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
-      seriesSyncedAt: typeof parsed.seriesSyncedAt === 'string' ? parsed.seriesSyncedAt : null,
-      seriesPushedAt: typeof parsed.seriesPushedAt === 'string' ? parsed.seriesPushedAt : null,
+      lastSyncedAt: text(parsed.lastSyncedAt),
       conflicts: Array.isArray(parsed.conflicts) ? parsed.conflicts.filter((c) => typeof c === 'string') : [],
-      pool: typeof parsed.pool === 'string' ? parsed.pool : null,
-      deleted:
-        typeof parsed.deleted === 'object' && parsed.deleted
-          ? Object.fromEntries(Object.entries(parsed.deleted).filter(([, v]) => typeof v === 'string'))
-          : {},
-      deletedEntries: typeof parsed.deletedEntries === 'object' && parsed.deletedEntries ? (parsed.deletedEntries as Record<string, DeletedEntry>) : {},
-      restoredAt: typeof parsed.restoredAt === 'string' ? parsed.restoredAt : null,
+      pool: text(parsed.pool),
+      deleted: strings(parsed.deleted),
+      legacy: legacyOf(parsed),
     }
   } catch {
     return EMPTY
@@ -100,28 +91,27 @@ export function onSyncStateChange(listener: () => void): () => void {
   return () => window.removeEventListener(CHANGE_EVENT, listener)
 }
 
+/** Letzter gemeinsamer Stand je Datensatz; Aufbau und Zugriff in `syncBase.ts`. */
+export const BASE_KEY = 'kydon.sync.base.v1'
+
 /**
- * Der Bestand wurde durch eine Sicherung ersetzt.
+ * Den gemeinsamen Stand vergessen.
  *
- * Was dieses Gerät vom Server gesehen hat, gilt für den ERSETZTEN Bestand.
- * Bliebe es stehen, hielte der nächste Abgleich die alte Sicherung für die
- * Fortsetzung des Serverstands und überschriebe ihn ohne Rückfrage. Also alles
- * vergessen: Dokumente vergleichen, Zeitreihen vollständig holen (der jüngere
- * Eintrag gewinnt), danach schreiben, was der Server nicht hat.
+ * Er beschreibt, was dieses Gerät UND der Server hatten. Wird der Bestand
+ * dieses Geräts durch einen anderen ersetzt (Zweitschrift nach einer Räumung,
+ * alles gelöscht), stimmt das nicht mehr: der nächste Abgleich hielte alles
+ * Fehlende für gelöscht und alles Ältere für geändert. Ohne gemeinsamen Stand
+ * vergleicht er von vorn — Fehlendes kommt vom Konto, Widersprüche entscheidet
+ * ein Mensch.
  */
-export function markRestored(athleteIds: string[], at = new Date().toISOString()): void {
+export function forgetSharedState(): void {
+  try {
+    localStorage.removeItem(BASE_KEY)
+  } catch {
+    /* Ohne Speicher gibt es nichts zu vergessen. */
+  }
   const state = readSyncState()
-  const restored = new Set(athleteIds)
-  writeSyncState({
-    ...state,
-    seen: {},
-    base: {},
-    conflicts: [],
-    seriesSyncedAt: null,
-    seriesPushedAt: null,
-    deleted: Object.fromEntries(Object.entries(state.deleted).filter(([id]) => !restored.has(id))),
-    restoredAt: at,
-  })
+  if (state.legacy || state.conflicts.length > 0) writeSyncState({ ...state, legacy: null, conflicts: [] })
 }
 
 /**
@@ -132,19 +122,16 @@ export function markRestored(athleteIds: string[], at = new Date().toISOString()
 export function markAthleteDeleted(athleteId: string, at = new Date().toISOString()): void {
   const state = readSyncState()
   // Nie abgeglichen: nichts auf dem Server. Der Besitzer steht schon, während der erste Abgleich läuft.
-  if (state.pool == null && Object.keys(state.seen).length === 0 && readSyncOwner() == null) return
+  if (state.pool == null && readSyncOwner() == null) return
   writeSyncState({ ...state, deleted: { ...state.deleted, [athleteId]: at } })
 }
 
-/** Gelöschte Zeitreihen-Einträge für den nächsten Abgleich vormerken. */
-export function markEntriesDeleted(entries: Omit<DeletedEntry, 'at'>[], at = new Date().toISOString()): void {
-  if (entries.length === 0) return
+/** Einen gelöschten Athleten ausdrücklich zurückholen: die Vormerkung entfällt. */
+export function unmarkAthleteDeleted(athleteId: string): void {
   const state = readSyncState()
-  // Nie abgeglichen: nichts auf dem Server. Der Besitzer steht schon, während der erste Abgleich läuft.
-  if (state.pool == null && Object.keys(state.seen).length === 0 && readSyncOwner() == null) return
-  const deletedEntries = { ...state.deletedEntries }
-  for (const e of entries) deletedEntries[entryKey(e)] = { ...e, at }
-  writeSyncState({ ...state, deletedEntries })
+  if (!(athleteId in state.deleted)) return
+  const { [athleteId]: _gone, ...deleted } = state.deleted
+  writeSyncState({ ...state, deleted })
 }
 
 /**
@@ -165,6 +152,12 @@ export function readSyncOwner(): string | null {
   }
 }
 
+/** Fingerabdruck des Kontos, zu dem der Bestand gehört — für Exportdateien, ohne die Kennung zu verraten. */
+export function ownerPrint(): string | null {
+  const owner = readSyncOwner()
+  return owner && fingerprint(`kydon-owner:${owner}`)
+}
+
 export function writeSyncOwner(userId: string): void {
   try {
     localStorage.setItem(OWNER_KEY, userId)
@@ -176,6 +169,7 @@ export function writeSyncOwner(userId: string): void {
 export function clearSyncState(): void {
   try {
     localStorage.removeItem(STATE_KEY)
+    localStorage.removeItem(BASE_KEY)
   } catch {
     /* Nichts zu räumen. */
   }

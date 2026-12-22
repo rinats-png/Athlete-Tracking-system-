@@ -1,6 +1,7 @@
 import type { HealthKeys } from '@/lib/health/crypto'
 import { parseStoredData, type LoadReport } from './schema'
 import type { StoredData } from './localStore'
+import type { AppliedEntry } from '@/domain/restore'
 
 /**
  * Zweitschrift des Bestands in IndexedDB.
@@ -15,7 +16,7 @@ import type { StoredData } from './localStore'
  * dort nur, wenn der `localStorage` leer zurückkommt, obwohl eine Zweitschrift
  * existiert — dann war es eine Räumung, und der Bestand kehrt zurück.
  *
- * Die Zweitschrift ist bewusst genau ein Datensatz unter einem festen
+ * Die laufende Zweitschrift ist bewusst genau ein Datensatz unter einem festen
  * Schlüssel. Kein Verlauf, keine Versionsstände: sie soll den letzten Stand
  * halten, nicht ein zweites Datenmodell werden.
  */
@@ -280,13 +281,90 @@ export async function clearBackup(): Promise<void> {
   if (!db) return
   try {
     const tx = db.transaction(STORE, 'readwrite')
-    tx.objectStore(STORE).delete(KEY)
+    // Alles, auch die Sicherungen vor einer Wiederherstellung.
+    tx.objectStore(STORE).clear()
     tx.oncomplete = () => db.close()
   } catch {
     db.close()
   }
   // Ein Gerät zu leeren heisst auch: nichts unter dem alten Namen zurücklassen.
   await deleteDatabase(LEGACY_DB_NAME)
+}
+
+/**
+ * Sicherungen vor einer Wiederherstellung: der Bestand davor und was
+ * zurückgespielt wurde. Die letzten drei bleiben; mit «alles löschen», dem
+ * Räumen des Geräts und einem Bestandswechsel gehen sie.
+ */
+export interface RestorePoint {
+  at: string
+  before: StoredData
+  applied: AppliedEntry[]
+}
+
+const POINT_PREFIX = 'restore:'
+const POINTS_KEEP = 3
+
+async function points<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore, done: (value: T) => void) => void, failed: T): Promise<T> {
+  const db = await openDb()
+  if (!db) return failed
+  try {
+    return await new Promise<T>((resolve) => {
+      let result = failed
+      const tx = db.transaction(STORE, mode)
+      tx.oncomplete = () => resolve(result)
+      tx.onerror = () => resolve(failed)
+      tx.onabort = () => resolve(failed)
+      work(tx.objectStore(STORE), (value) => (result = value))
+    })
+  } catch {
+    return failed
+  } finally {
+    db.close()
+  }
+}
+
+const isPoint = (key: IDBValidKey) => String(key).startsWith(POINT_PREFIX)
+
+export function writeRestorePoint(point: RestorePoint): Promise<boolean> {
+  return points('readwrite', (store, done) => {
+    store.put(point, POINT_PREFIX + point.at)
+    const keys = store.getAllKeys()
+    keys.onsuccess = () => {
+      for (const key of keys.result.filter(isPoint).sort().slice(0, -POINTS_KEEP)) store.delete(key)
+      done(true)
+    }
+  }, false)
+}
+
+/** Die jüngste Sicherung vor einer Wiederherstellung. */
+export function lastRestorePoint(): Promise<RestorePoint | null> {
+  return points<RestorePoint | null>('readonly', (store, done) => {
+    const keys = store.getAllKeys()
+    keys.onsuccess = () => {
+      const last = keys.result.filter(isPoint).sort().pop()
+      if (last === undefined) return
+      const value = store.get(last)
+      value.onsuccess = () => done(value.result as RestorePoint)
+    }
+  }, null)
+}
+
+export function dropRestorePoint(at: string): Promise<boolean> {
+  return points('readwrite', (store, done) => {
+    store.delete(POINT_PREFIX + at)
+    done(true)
+  }, false)
+}
+
+export function clearRestorePoints(): Promise<boolean> {
+  return points('readwrite', (store, done) => {
+    const keys = store.getAllKeys()
+    keys.onsuccess = () => {
+      for (const key of keys.result.filter(isPoint)) store.delete(key)
+      done(true)
+    }
+  }, false)
 }
 
 export interface Recovery {

@@ -4649,7 +4649,12 @@
       "name": "Navn",
       "athlete": "Atlet",
       "store": "Data",
-      "other": "Andet"
+      "other": "Andet",
+      "profile": "Profil",
+      "settings": "Navn, noter og indstillinger",
+      "motionEntries": "Bevægelsesanalyser",
+      "calibrations": "Kamerakalibreringer",
+      "referenceReps": "Egne referencegentagelser"
     }
   },
   "sync": {
@@ -4661,14 +4666,9 @@
     "now": "Synkronisér nu",
     "working": "Synkroniserer …",
     "last": "Senest synkroniseret: {{date}}",
-    "never": "Aldrig synkroniseret.",
     "result": "{{pushed}} sendt, {{pulled}} hentet, {{series}} poster synkroniseret.",
     "offline": "Ingen forbindelse. Synkroniseringen indhenter det, når du er online igen.",
-    "conflictTitle": "Afvigende tilstand",
-    "conflictBody": "Denne atlet er ændret forskelligt på to enheder. KYDON har intet overskrevet. Beslut, hvilke oplysninger der gælder.",
-    "conflictKeepLocal": "Behold denne enheds oplysninger",
-    "conflictKeepServer": "Brug oplysningerne fra kontoen",
-    "conflictExplain": "Det gælder oplysninger, der kun findes én gang, som navn, profil og noter. Resultater og planer, som kun én enhed har, bevares i begge tilfælde.",
+    "conflictBody": "Disse poster er ændret forskelligt på to enheder. Begge versioner er bevaret. Vælg for hver post, hvilken der gælder.",
     "whatLeaves": "Synkroniseres: målinger, profiloplysninger, noter, træningsprioriteter, planer samt dagbog, træningspas, beslutninger og måltider. Ikke med: din adgangskode, importerede løbeture og helbredsdata — de har deres egen krypterede vej. Helbredsrelaterede oplysninger (søvn, stress, puls, kropsfedt, gener) kun med dit udtrykkelige samtykke.",
     "auto": "KYDON synkroniserer af sig selv: efter start, efter hver ændring og så snart nettet er tilbage.",
     "paused": "Synkroniseringen har været slået fra siden {{date}}.",
@@ -4686,6 +4686,26 @@
       "local": "Måling fungerer som før, også uden net. Du kan altid slå synkroniseringen til igen; så indhentes det, der mangler.",
       "confirm": "Slå fra alligevel",
       "keep": "Behold synkronisering"
+    },
+    "mine": "Denne enhed",
+    "theirs": "Anden enhed",
+    "detail": "Oplysning",
+    "keepMine": "Brug min version",
+    "keepTheirs": "Brug den anden version",
+    "keepBoth": "Behold begge",
+    "deletedHere": "Slettet på denne enhed, men ændret på den anden. »Min version« sletter posten overalt, »den anden version« henter den tilbage.",
+    "deletedThere": "Slettet på den anden enhed, ændret her. »Min version« beholder posten, »den anden version« sletter den også her.",
+    "otherDiffer": "Versionerne adskiller sig i flere detaljer.",
+    "status": {
+      "synced": "Alt er synkroniseret",
+      "working": "Synkroniserer …",
+      "never": "Endnu aldrig synkroniseret",
+      "pending_one": "Én ændring venter på synkronisering",
+      "pending_other": "{{count}} ændringer venter på synkronisering",
+      "offline_one": "Offline: én ændring venter på denne enhed",
+      "offline_other": "Offline: {{count}} ændringer venter på denne enhed",
+      "conflicts_one": "Én post kræver din beslutning",
+      "conflicts_other": "{{count}} poster kræver din beslutning"
     }
   },
   "sensitiveConsent": {
@@ -6393,5 +6413,100 @@
     "sinceFirst": "Siden første måling",
     "isBest": "denne værdi",
     "noNorm": "Denne sammenligning kræver ingen norm: Den stiller dig kun op mod dine egne værdier, målt på samme måde."
+  },
+  "record": {
+    "status": {
+      "active": "kører",
+      "paused": "på pause",
+      "closed": "afsluttet"
+    },
+    "field": {
+      "date": "Dato",
+      "score": "Resultat",
+      "note": "Note",
+      "value": "Værdi",
+      "weight": "Vægt",
+      "bodyFat": "Kropsfedt (%)",
+      "restingHr": "Hvilepuls",
+      "maxHr": "Maksimalpuls",
+      "session": "Træningspas",
+      "title": "Titel",
+      "duration": "Varighed (min)",
+      "rpe": "RPE",
+      "name": "Navn",
+      "status": "Status",
+      "weeks": "Uger",
+      "sessions": "Planlagte pas",
+      "completions": "Gennemførte pas",
+      "items": "Fødevarer",
+      "decision": "Beslutning",
+      "observation": "Observation",
+      "expected": "Forventet",
+      "actual": "Udfald",
+      "reviewOn": "Følges op",
+      "firstName": "Fornavn",
+      "lastName": "Efternavn",
+      "birthDate": "Fødselsdato",
+      "height": "Højde (cm)",
+      "sport": "Sportsgren",
+      "goal": "Mål",
+      "sessionsPerWeek": "Pas pr. uge",
+      "competition": "Konkurrence",
+      "archived": "Arkiveret"
+    }
+  },
+  "restore": {
+    "title": "Gendan en sikkerhedskopi",
+    "from": "Sikkerhedskopi fra {{date}}.",
+    "fromUnknown": "Sikkerhedskopi uden dato.",
+    "intro": "Intet forsvinder fra dine nuværende data. Vælg, hvad der skal tilføjes.",
+    "foreign": "Denne sikkerhedskopi kommer fra en anden konto. Valgte poster ville komme ind i denne konto og blive synkroniseret med den. Det vil jeg.",
+    "group": {
+      "new": "Nyt: {{n}}",
+      "changed": "Ændret: {{n}}",
+      "conflict": "Mulige konflikter: {{n}}",
+      "deleted": "Slettet siden: {{n}}",
+      "same": "Uændret: {{n}}"
+    },
+    "hint": {
+      "new": "Mangler i de nuværende data.",
+      "changed": "Ser anderledes ud nu. Hvis du vælger det, gælder sikkerhedskopiens version.",
+      "conflict": "Ændret efter sikkerhedskopien. Hvis du vælger det, overskriver den ældre version den nyere.",
+      "deleted": "Du har slettet dette bevidst. Det kommer kun tilbage, hvis du vælger det her, og så også på dine andre enheder.",
+      "same": "Intet at gøre her."
+    },
+    "all": "Alle",
+    "show": "Vis enkeltvis",
+    "more": "Vis {{count}} flere",
+    "wholeAthlete": "hele atleten, {{count}} poster",
+    "change": "{{label}}: nu {{now}}, derefter {{then}}",
+    "safety": "KYDON gemmer først dine nuværende data på denne enhed. Du kan fortryde gendannelsen bagefter.",
+    "apply_one": "Gendan én post",
+    "apply_other": "Gendan {{count}} poster",
+    "nothing": "Intet valgt",
+    "error": {
+      "no_backup": "Dine nuværende data kunne ikke gemmes (hukommelsen er fuld, eller privat tilstand). Intet er gendannet.",
+      "changed": "Dine data er lige blevet ændret. Tjek forhåndsvisningen, og tryk igen.",
+      "storage_full": "Der er ikke plads nok på enheden. Intet er gendannet."
+    },
+    "last_one": "Én post blev gendannet {{date}}.",
+    "last_other": "{{count}} poster blev gendannet {{date}}.",
+    "undo": "Fortryd",
+    "undone_one": "Én post er som før.",
+    "undone_other": "{{count}} poster er som før.",
+    "undoKept_one": "Én er ændret siden og bliver, som den er.",
+    "undoKept_other": "{{count}} er ændret siden og bliver, som de er.",
+    "undoFailed": "Det kunne ikke fortrydes. Dine data er uændrede."
+  },
+  "planChoice": {
+    "title": "To planer kører samtidig",
+    "body": "De kommer fra forskellige enheder. Vælg den, der fortsætter. Den anden sættes på pause og beholder alle pas.",
+    "pausedTitle": "Planer på pause",
+    "pausedBody": "Bevaret med alle pas. Du kan fortsætte dem når som helst.",
+    "pausedSwap": "Bevaret med alle pas. Fortsætter du en, sættes den kørende plan på pause.",
+    "line": "Start {{date}} · {{weeks}} uger · {{done}} gennemført",
+    "continue": "Fortsæt",
+    "pause": "Sæt på pause",
+    "isPaused": "Denne plan er på pause. Alle pas er bevaret."
   }
 }

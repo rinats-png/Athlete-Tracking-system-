@@ -4649,7 +4649,12 @@
       "name": "Navn",
       "athlete": "Utøver",
       "store": "Data",
-      "other": "Annet"
+      "other": "Annet",
+      "profile": "Profil",
+      "settings": "Navn, notater og innstillinger",
+      "motionEntries": "Bevegelsesanalyser",
+      "calibrations": "Kamerakalibreringer",
+      "referenceReps": "Egne referanserepetisjoner"
     }
   },
   "sync": {
@@ -4661,14 +4666,9 @@
     "now": "Synkroniser nå",
     "working": "Synkroniserer …",
     "last": "Sist synkronisert: {{date}}",
-    "never": "Aldri synkronisert.",
     "result": "{{pushed}} lastet opp, {{pulled}} hentet, {{series}} oppføringer synkronisert.",
     "offline": "Ingen tilkobling. Synkroniseringen tar igjen når du er på nett igjen.",
-    "conflictTitle": "Avvikende tilstand",
-    "conflictBody": "Denne utøveren er endret ulikt på to enheter. KYDON har ikke overskrevet noe. Bestem hvilke opplysninger som gjelder.",
-    "conflictKeepLocal": "Behold opplysningene på denne enheten",
-    "conflictKeepServer": "Bruk opplysningene fra kontoen",
-    "conflictExplain": "Det gjelder opplysninger som bare finnes én gang, som navn, profil og notater. Resultater og planer som bare én enhet har, beholdes i begge tilfeller.",
+    "conflictBody": "Disse oppføringene er endret ulikt på to enheter. Begge versjonene er beholdt. Velg hvilken som gjelder for hver oppføring.",
     "whatLeaves": "Synkroniseres: målinger, profilopplysninger, notater, treningsprioriteringer, planer samt dagbok, økter, beslutninger og måltider. Ikke med: passordet ditt, importerte løpeturer og helsedata — de har sin egen krypterte vei. Helserelaterte opplysninger (søvn, stress, puls, kroppsfett, plager) bare med ditt uttrykkelige samtykke.",
     "auto": "KYDON synkroniserer av seg selv: etter oppstart, etter hver endring og så snart nettet er tilbake.",
     "paused": "Synkroniseringen har vært slått av siden {{date}}.",
@@ -4686,6 +4686,26 @@
       "local": "Måling fungerer som før, også uten nett. Du kan når som helst slå synkroniseringen på igjen; da hentes det inn som mangler.",
       "confirm": "Slå av likevel",
       "keep": "Behold synkronisering"
+    },
+    "mine": "Denne enheten",
+    "theirs": "Annen enhet",
+    "detail": "Opplysning",
+    "keepMine": "Bruk min versjon",
+    "keepTheirs": "Bruk den andre versjonen",
+    "keepBoth": "Behold begge",
+    "deletedHere": "Slettet på denne enheten, men endret på den andre. «Min versjon» sletter oppføringen overalt, «den andre versjonen» henter den tilbake.",
+    "deletedThere": "Slettet på den andre enheten, endret her. «Min versjon» beholder oppføringen, «den andre versjonen» sletter den også her.",
+    "otherDiffer": "Versjonene er ulike i flere detaljer.",
+    "status": {
+      "synced": "Alt er synkronisert",
+      "working": "Synkroniserer …",
+      "never": "Aldri synkronisert",
+      "pending_one": "Én endring venter på synkronisering",
+      "pending_other": "{{count}} endringer venter på synkronisering",
+      "offline_one": "Frakoblet: én endring venter på denne enheten",
+      "offline_other": "Frakoblet: {{count}} endringer venter på denne enheten",
+      "conflicts_one": "Én oppføring trenger din avgjørelse",
+      "conflicts_other": "{{count}} oppføringer trenger din avgjørelse"
     }
   },
   "sensitiveConsent": {
@@ -6393,5 +6413,100 @@
     "sinceFirst": "Siden første måling",
     "isBest": "denne verdien",
     "noNorm": "Denne sammenligningen trenger ingen norm: Den stiller deg bare opp mot dine egne verdier målt på samme måte."
+  },
+  "record": {
+    "status": {
+      "active": "pågår",
+      "paused": "på pause",
+      "closed": "avsluttet"
+    },
+    "field": {
+      "date": "Dato",
+      "score": "Resultat",
+      "note": "Notat",
+      "value": "Verdi",
+      "weight": "Vekt",
+      "bodyFat": "Kroppsfett (%)",
+      "restingHr": "Hvilepuls",
+      "maxHr": "Makspuls",
+      "session": "Økt",
+      "title": "Tittel",
+      "duration": "Varighet (min)",
+      "rpe": "RPE",
+      "name": "Navn",
+      "status": "Status",
+      "weeks": "Uker",
+      "sessions": "Planlagte økter",
+      "completions": "Gjennomførte økter",
+      "items": "Matvarer",
+      "decision": "Beslutning",
+      "observation": "Observasjon",
+      "expected": "Forventet",
+      "actual": "Utfall",
+      "reviewOn": "Følges opp",
+      "firstName": "Fornavn",
+      "lastName": "Etternavn",
+      "birthDate": "Fødselsdato",
+      "height": "Høyde (cm)",
+      "sport": "Idrett",
+      "goal": "Mål",
+      "sessionsPerWeek": "Økter per uke",
+      "competition": "Konkurranse",
+      "archived": "Arkivert"
+    }
+  },
+  "restore": {
+    "title": "Gjenopprett en sikkerhetskopi",
+    "from": "Sikkerhetskopi fra {{date}}.",
+    "fromUnknown": "Sikkerhetskopi uten dato.",
+    "intro": "Ingenting forsvinner fra dataene dine nå. Velg hva som skal legges til.",
+    "foreign": "Denne sikkerhetskopien kommer fra en annen konto. Valgte oppføringer havner i denne kontoen og synkroniseres med den. Det vil jeg.",
+    "group": {
+      "new": "Nytt: {{n}}",
+      "changed": "Endret: {{n}}",
+      "conflict": "Mulige konflikter: {{n}}",
+      "deleted": "Slettet siden: {{n}}",
+      "same": "Uendret: {{n}}"
+    },
+    "hint": {
+      "new": "Mangler i dataene nå.",
+      "changed": "Ser annerledes ut nå. Velger du det, gjelder versjonen i sikkerhetskopien.",
+      "conflict": "Endret etter sikkerhetskopien. Velger du det, overskriver den eldre versjonen den nyere.",
+      "deleted": "Du slettet dette med vilje. Det kommer bare tilbake hvis du velger det her, og da også på de andre enhetene dine.",
+      "same": "Ingenting å gjøre her."
+    },
+    "all": "Alle",
+    "show": "Vis enkeltvis",
+    "more": "Vis {{count}} til",
+    "wholeAthlete": "hele utøveren, {{count}} oppføringer",
+    "change": "{{label}}: nå {{now}}, deretter {{then}}",
+    "safety": "KYDON lagrer først dataene dine på denne enheten. Du kan angre gjenopprettingen etterpå.",
+    "apply_one": "Gjenopprett én oppføring",
+    "apply_other": "Gjenopprett {{count}} oppføringer",
+    "nothing": "Ingenting valgt",
+    "error": {
+      "no_backup": "Dataene dine kunne ikke lagres først (fullt minne eller privat modus). Ingenting er gjenopprettet.",
+      "changed": "Dataene dine ble nettopp endret. Sjekk forhåndsvisningen og trykk igjen.",
+      "storage_full": "Det er ikke nok plass på enheten. Ingenting er gjenopprettet."
+    },
+    "last_one": "Én oppføring ble gjenopprettet {{date}}.",
+    "last_other": "{{count}} oppføringer ble gjenopprettet {{date}}.",
+    "undo": "Angre",
+    "undone_one": "Én oppføring er som før.",
+    "undone_other": "{{count}} oppføringer er som før.",
+    "undoKept_one": "Én er endret siden og blir som den er.",
+    "undoKept_other": "{{count}} er endret siden og blir som de er.",
+    "undoFailed": "Det gikk ikke å angre. Dataene dine er uendret."
+  },
+  "planChoice": {
+    "title": "To planer pågår samtidig",
+    "body": "De kommer fra ulike enheter. Velg den som skal fortsette. Den andre settes på pause og beholder alle økter.",
+    "pausedTitle": "Planer på pause",
+    "pausedBody": "Beholdt med alle økter. Du kan fortsette dem når som helst.",
+    "pausedSwap": "Beholdt med alle økter. Fortsetter du en, settes den pågående planen på pause.",
+    "line": "Start {{date}} · {{weeks}} uker · {{done}} gjennomført",
+    "continue": "Fortsett",
+    "pause": "Sett på pause",
+    "isPaused": "Denne planen er på pause. Alle økter er beholdt."
   }
 }

@@ -25,6 +25,7 @@ import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { QuickStarts } from '@/features/today/QuickStarts'
 import { TodayFocus } from '@/features/today/TodayHero'
+import { PlanChoice } from './PlanChoice'
 import { localDay } from '@/domain/diary'
 
 /**
@@ -88,6 +89,7 @@ export function PlanHubScreen() {
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('planHub.title')} intro={competition ? t('planHub.competition', { name: competition.name || t('planHub.competitionUnnamed') }) : undefined} />
 
       <PlanOffersPanel />
+      <PlanChoice />
 
       {/* Immer zuerst: Training starten — die Einheit von heute oder frei, ein Tipp. */}
       {(() => {

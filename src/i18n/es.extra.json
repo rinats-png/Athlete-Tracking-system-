@@ -4649,7 +4649,12 @@
       "name": "Nombre",
       "athlete": "Atleta",
       "store": "Datos",
-      "other": "Otros"
+      "other": "Otros",
+      "profile": "Perfil",
+      "settings": "Nombre, notas y ajustes",
+      "motionEntries": "Análisis de movimiento",
+      "calibrations": "Calibraciones de la cámara",
+      "referenceReps": "Repeticiones de referencia propias"
     }
   },
   "sync": {
@@ -4661,14 +4666,9 @@
     "now": "Sincronizar ahora",
     "working": "Sincronizando …",
     "last": "Última sincronización: {{date}}",
-    "never": "Nunca sincronizado.",
     "result": "{{pushed}} subidos, {{pulled}} descargados, {{series}} entradas sincronizadas.",
     "offline": "Sin conexión. La sincronización se pondrá al día cuando vuelvas a estar en línea.",
-    "conflictTitle": "Estado divergente",
-    "conflictBody": "Este atleta se modificó de forma distinta en dos dispositivos. KYDON no ha sobrescrito nada. Decide qué datos valen.",
-    "conflictKeepLocal": "Conservar los datos de este dispositivo",
-    "conflictKeepServer": "Usar los datos de la cuenta",
-    "conflictExplain": "Se trata de datos únicos, como el nombre, el perfil y las notas. Los resultados y planes que solo tiene un dispositivo se conservan en ambos casos.",
+    "conflictBody": "Estas entradas se modificaron de forma distinta en dos dispositivos. Se conservan ambas versiones. Elige en cada entrada cuál vale.",
     "whatLeaves": "Se sincronizan: mediciones, datos de perfil, notas, prioridades de entrenamiento, planes, además de diario, sesiones, decisiones y comidas. No se incluyen: tu contraseña, las actividades importadas ni los datos de salud, que tienen su propio canal cifrado. Los datos relacionados con la salud (sueño, estrés, pulso, grasa corporal, molestias), solo con tu consentimiento explícito.",
     "auto": "KYDON sincroniza solo: al arrancar, tras cada cambio y en cuanto vuelve la conexión.",
     "paused": "La sincronización está desactivada desde el {{date}}.",
@@ -4686,6 +4686,26 @@
       "local": "Medir funciona igual que antes, también sin conexión. Puedes volver a activar la sincronización cuando quieras; entonces se recupera lo que falta.",
       "confirm": "Desactivar de todos modos",
       "keep": "Mantener la sincronización"
+    },
+    "mine": "Este dispositivo",
+    "theirs": "Otro dispositivo",
+    "detail": "Dato",
+    "keepMine": "Usar mi versión",
+    "keepTheirs": "Usar la otra versión",
+    "keepBoth": "Conservar ambas",
+    "deletedHere": "Eliminado en este dispositivo, pero modificado en el otro. «Mi versión» elimina la entrada en todas partes; «la otra versión» la recupera.",
+    "deletedThere": "Eliminado en el otro dispositivo, modificado aquí. «Mi versión» conserva la entrada; «la otra versión» la elimina también aquí.",
+    "otherDiffer": "Las versiones difieren en otros detalles.",
+    "status": {
+      "synced": "Todo sincronizado",
+      "working": "Sincronizando …",
+      "never": "Aún sin sincronizar",
+      "pending_one": "Un cambio espera la sincronización",
+      "pending_other": "{{count}} cambios esperan la sincronización",
+      "offline_one": "Sin conexión: un cambio espera en este dispositivo",
+      "offline_other": "Sin conexión: {{count}} cambios esperan en este dispositivo",
+      "conflicts_one": "Una entrada necesita tu decisión",
+      "conflicts_other": "{{count}} entradas necesitan tu decisión"
     }
   },
   "sensitiveConsent": {
@@ -6393,5 +6413,100 @@
     "sinceFirst": "Desde la primera medición",
     "isBest": "este valor",
     "noNorm": "Esta comparación no necesita norma: solo te compara con tus propios valores medidos del mismo modo."
+  },
+  "record": {
+    "status": {
+      "active": "en curso",
+      "paused": "en pausa",
+      "closed": "terminado"
+    },
+    "field": {
+      "date": "Fecha",
+      "score": "Resultado",
+      "note": "Nota",
+      "value": "Valor",
+      "weight": "Peso",
+      "bodyFat": "Grasa corporal (%)",
+      "restingHr": "Pulso en reposo",
+      "maxHr": "Pulso máximo",
+      "session": "Sesión",
+      "title": "Título",
+      "duration": "Duración (min)",
+      "rpe": "RPE",
+      "name": "Nombre",
+      "status": "Estado",
+      "weeks": "Semanas",
+      "sessions": "Sesiones previstas",
+      "completions": "Sesiones hechas",
+      "items": "Alimentos",
+      "decision": "Decisión",
+      "observation": "Observación",
+      "expected": "Esperado",
+      "actual": "Ocurrido",
+      "reviewOn": "Revisar el",
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "birthDate": "Fecha de nacimiento",
+      "height": "Altura (cm)",
+      "sport": "Deporte",
+      "goal": "Objetivo",
+      "sessionsPerWeek": "Sesiones por semana",
+      "competition": "Competición",
+      "archived": "Archivado"
+    }
+  },
+  "restore": {
+    "title": "Restaurar una copia",
+    "from": "Copia del {{date}}.",
+    "fromUnknown": "Copia sin fecha.",
+    "intro": "No desaparece nada de tus datos actuales. Elige qué añadir.",
+    "foreign": "Esta copia procede de otra cuenta. Las entradas elegidas pasarían a esta cuenta y se sincronizarían con ella. Quiero hacerlo.",
+    "group": {
+      "new": "Nuevo: {{n}}",
+      "changed": "Modificado: {{n}}",
+      "conflict": "Posibles conflictos: {{n}}",
+      "deleted": "Eliminado desde entonces: {{n}}",
+      "same": "Sin cambios: {{n}}"
+    },
+    "hint": {
+      "new": "Falta en los datos actuales.",
+      "changed": "Ahora es distinto. Si lo eliges, vale la versión de la copia.",
+      "conflict": "Modificado después de la copia. Si lo eliges, la versión antigua sobrescribe la nueva.",
+      "deleted": "Lo eliminaste a propósito. Solo vuelve si lo eliges aquí, y entonces también en tus otros dispositivos.",
+      "same": "Nada que hacer aquí."
+    },
+    "all": "Todo",
+    "show": "Ver una a una",
+    "more": "Mostrar {{count}} más",
+    "wholeAthlete": "atleta completo, {{count}} entradas",
+    "change": "{{label}}: ahora {{now}}, después {{then}}",
+    "safety": "Antes, KYDON guarda tus datos actuales en este dispositivo. Después podrás deshacer la restauración.",
+    "apply_one": "Restaurar una entrada",
+    "apply_other": "Restaurar {{count}} entradas",
+    "nothing": "Nada seleccionado",
+    "error": {
+      "no_backup": "No se pudieron guardar tus datos actuales (memoria llena o modo privado). No se ha restaurado nada.",
+      "changed": "Tus datos acaban de cambiar. Revisa la vista previa y toca de nuevo.",
+      "storage_full": "No hay memoria suficiente en el dispositivo. No se ha restaurado nada."
+    },
+    "last_one": "Se restauró una entrada el {{date}}.",
+    "last_other": "Se restauraron {{count}} entradas el {{date}}.",
+    "undo": "Deshacer",
+    "undone_one": "Una entrada vuelve a estar como antes.",
+    "undone_other": "{{count}} entradas vuelven a estar como antes.",
+    "undoKept_one": "Una se ha modificado desde entonces y se queda como está.",
+    "undoKept_other": "{{count}} se han modificado desde entonces y se quedan como están.",
+    "undoFailed": "No se pudo deshacer. Tus datos no han cambiado."
+  },
+  "planChoice": {
+    "title": "Hay dos planes en curso a la vez",
+    "body": "Vienen de dispositivos distintos. Elige el que continúa. El otro queda en pausa y conserva todas sus sesiones.",
+    "pausedTitle": "Planes en pausa",
+    "pausedBody": "Se conservan con todas sus sesiones. Puedes reanudarlos cuando quieras.",
+    "pausedSwap": "Se conservan con todas sus sesiones. Si reanudas uno, el plan en curso queda en pausa.",
+    "line": "Inicio {{date}} · {{weeks}} semanas · {{done}} hechas",
+    "continue": "Continuar",
+    "pause": "Pausar",
+    "isPaused": "Este plan está en pausa. Conserva todas sus sesiones."
   }
 }

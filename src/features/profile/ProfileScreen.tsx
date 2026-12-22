@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { AthleteContext } from './AthleteContext'
 import { SportsPanel } from './SportsPanel'
 import { GoalPanel } from './GoalPanel'
@@ -41,11 +41,15 @@ import type { Sex } from '@/types/domain'
 import { useLocale } from '@/features/shared/useLocale'
 import { importFileTooBig } from '@/domain/fileLimits'
 import { localDay } from '@/domain/diary'
+import type { ImportOutcome } from '@/lib/store/localStore'
+import { RestoreUndo } from './RestoreUndo'
+
+const RestoreSheet = lazy(() => import('./RestoreSheet').then((m) => ({ default: m.RestoreSheet })))
 
 export function ProfileScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveProfile, saveBiometric, resetAll, loadDemo, exportJson, importJson, mode, backupDue, markExported, recoveredAt } =
+  const { data, saveProfile, saveBiometric, resetAll, loadDemo, exportJson, mode, backupDue, markExported, recoveredAt } =
     useAppData()
 
   const latestWeight = data.biometrics.find((b) => b.bodyWeightKg != null)
@@ -60,6 +64,9 @@ export function ProfileScreen() {
   const age = ageFromBirthDate(data.profile.birthDate)
   const profileDiscipline = disciplineById(data.profile.disciplineId)
 
+  const [restoring, setRestoring] = useState<ImportOutcome | null>(null)
+  const [restored, setRestored] = useState(0)
+
   const download = () => {
     downloadFile(
       `kydon-export-${localDay()}.json`,
@@ -73,13 +80,11 @@ export function ProfileScreen() {
 
   const upload = (file: File) => {
     if (importFileTooBig(file.size)) return setImportError('file.err.too_big')
-    void file.text().then((text) => {
-      // `importJson` liefert einen Befund, kein Wahrheitswert. Die frühere
-      // Prüfung `!importJson(text)` war auf ein Objekt immer falsch — ein
-      // fehlgeschlagener Import wurde damit stillschweigend geschluckt und
-      // der Nutzer glaubte, seine Datei sei eingelesen.
-      const outcome = importJson(text)
+    void Promise.all([file.text(), import('@/lib/store/localStore')]).then(([text, { importData }]) => {
+      // Nur lesen und prüfen; was davon zurückkommt, wählt die Vorschau.
+      const outcome = importData(text)
       setImportError(outcome.ok ? null : `profile.importError.${outcome.error ?? 'unknown'}`)
+      setRestoring(outcome.ok ? outcome : null)
     })
   }
 
@@ -448,6 +453,8 @@ export function ProfileScreen() {
                     onChange={(e) => {
                       const file = e.target.files?.[0]
                       if (file) upload(file)
+                      // Dieselbe Datei noch einmal wählen können.
+                      e.target.value = ''
                     }}
                   />
                   {/* min-h-11 = 44 px: dieselbe Trefferfläche wie jeder
@@ -465,6 +472,19 @@ export function ProfileScreen() {
                   </Button>
                 )}
               </div>
+
+              <Suspense fallback={null}>
+                <RestoreUndo version={restored} />
+                {restoring && (
+                  <RestoreSheet
+                    file={restoring}
+                    onClose={(done) => {
+                      setRestoring(null)
+                      if (done) setRestored((n) => n + 1)
+                    }}
+                  />
+                )}
+              </Suspense>
 
               {importError && (
                 <p role="alert" className="text-[12px] text-critical">

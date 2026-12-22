@@ -422,7 +422,19 @@ export function blockReport(block: StoredTrainingBlock, results: StoredResult[],
   return { planned, done, metrics, finished }
 }
 
-/** Der Block, der gezeigt wird: der aktive, sonst der zuletzt geänderte abgeschlossene. */
+/**
+ * Diesen Plan fortsetzen. Es läuft höchstens einer: andere laufende pausieren
+ * mit allem, was darin steht. Abgeschlossen wird dabei keiner.
+ */
+export function continueBlock(blocks: StoredTrainingBlock[], id: string, now: string): StoredTrainingBlock[] {
+  if (!blocks.some((b) => b.id === id && b.status !== 'closed')) return blocks
+  return blocks.map((b) => {
+    const status = b.id === id ? 'active' : b.status === 'active' ? 'paused' : b.status
+    return status === b.status ? b : { ...b, status, updatedAt: now }
+  })
+}
+
+/** Der Block, der gezeigt wird: der aktive, sonst der zuletzt geänderte. */
 export function shownBlock(blocks: StoredTrainingBlock[]): StoredTrainingBlock | null {
   return blocks.find((b) => b.status === 'active') ?? [...blocks].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] ?? null
 }

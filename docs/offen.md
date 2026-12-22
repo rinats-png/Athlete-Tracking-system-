@@ -25,6 +25,16 @@ Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2
 - Korrigierbare Werte zweitlesen und nach Alter, Geschlecht und Gruppe über die Referenzbasis anbinden (AFT-Tabelle des Heeres, Gough 2025, Cooper).
 - Fechten-Griffkraft («Fitness Assessment of Fencers»): Primärquelle nicht gefunden, Eintrag ungeprüft aktiv.
 - Übrige Quellenzahlen in den Bewertungstexten der Testbibliothek (z. B. Shuttle, HYROX, Schlagkraft) sind nicht zweitgelesen.
+## Stand 22.12. — Abgleich mit Revisionen (Umbau, P0)
+
+Gebaut: serverseitige Revisionen, Zusammenführen je Datensatz, Gegenüberstellung mit drei Optionen, Pläne pausieren statt abschliessen, Wiederherstellen mit Vorschau und rückgängig, Löschmarken (Bestand 51). Aufbau: `docs/architecture.md` §5. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Migration `20261222100000_sync_revisions.sql` VOR der App einspielen; ohne sie gleicht die neue App nicht ab (sie schreibt dann nichts) | Betreiber |
+| Prüfung gegen eine echte Datenbank mit mehreren Geräten; die Prüffälle im Repo laufen gegen einen nachgebildeten Server | Prüfung |
+| Geräte mit einer älteren App rühren ein Dokument ab Bestand 51 nicht mehr an, bis sie aktualisiert sind | Auslieferung |
+| Verschlüsselte Gesundheitsschicht (`health_entries`) gleicht weiter nach Gerätezeit ab | eigener Auftrag |
 
 ## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
 

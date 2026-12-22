@@ -120,7 +120,7 @@ test.describe('Alte Exportdateien bleiben einlesbar', () => {
       data,
     })
     // Ein eingerichteter Bestand, damit die Navigation steht — der Import
-    // ersetzt ihn dann durch die Datei.
+    // zeigt erst die Vorschau.
     await openGuest(page)
     await openProfileViaNav(page)
     await page.getByLabel('Importieren').setInputFiles({
@@ -130,6 +130,8 @@ test.describe('Alte Exportdateien bleiben einlesbar', () => {
     })
     // Kein «kein KYDON-Export» — die alte Kennung gilt weiter …
     await expect(page.getByRole('alert')).toHaveCount(0)
+    await page.getByTestId('restore-all-changed').or(page.getByTestId('restore-all-new')).first().check()
+    await page.getByTestId('restore-apply').click()
     // … und der Bestand aus der Datei liegt jetzt unter dem neuen Schlüssel.
     await expect
       .poll(() =>

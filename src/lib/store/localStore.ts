@@ -280,15 +280,18 @@ export interface ExportEnvelope {
   schemaVersion: number
   appVersion: string
   createdAt: string
+  /** Fingerabdruck der Kontokennung: beim Einlesen in ein anderes Konto wird gewarnt. */
+  owner?: string
   data: StoredData
 }
 
-export function exportData(data: StoredData, appVersion = __APP_VERSION__): string {
+export function exportData(data: StoredData, appVersion = __APP_VERSION__, owner: string | null = null): string {
   const envelope: ExportEnvelope = {
     format: EXPORT_FORMAT,
     schemaVersion: CURRENT_SCHEMA_VERSION,
     appVersion,
     createdAt: new Date().toISOString(),
+    ...(owner ? { owner } : {}),
     data,
   }
   // Namensnennung nach ODbL §4.3, sobald eine Mahlzeit einen Wert aus Open
@@ -308,21 +311,27 @@ export interface ImportOutcome {
   data: StoredData | null
   report: LoadReport
   /** Verständlicher Grund, wenn der Import gar nicht möglich war. */
-  error: 'invalid_json' | 'unknown_format' | 'newer_version' | 'storage_full' | null
+  error: 'invalid_json' | 'unknown_format' | 'newer_version' | null
+  /** Zeitpunkt der Sicherung, wenn die Datei ihn nennt. */
+  createdAt: string | null
+  /** Aus welchem Konto die Datei stammt (Fingerabdruck), wenn sie es nennt. */
+  owner: string | null
 }
 
 /**
- * Import mit vollständiger Prüfung.
+ * Eine Sicherung lesen und vollständig prüfen. Gespeichert wird hier nichts:
+ * was davon in den Bestand kommt, wählt der Mensch (`domain/restore.ts`).
  *
  * Angenommen werden sowohl der Umschlag als auch ein blanker Bestand — ältere
  * Exporte hatten keinen Umschlag, und die dürfen nicht wertlos werden.
  */
 export function importData(json: string): ImportOutcome {
+  const failed = (error: ImportOutcome['error'], report = emptyReport()): ImportOutcome => ({ ok: false, data: null, report, error, createdAt: null, owner: null })
   let parsed: unknown
   try {
     parsed = JSON.parse(json)
   } catch {
-    return { ok: false, data: null, report: emptyReport(), error: 'invalid_json' }
+    return failed('invalid_json')
   }
 
   const candidate =
@@ -334,27 +343,17 @@ export function importData(json: string): ImportOutcome {
       : parsed
 
   if (!candidate || typeof candidate !== 'object' || !('version' in (candidate as object))) {
-    return { ok: false, data: null, report: emptyReport(), error: 'unknown_format' }
+    return failed('unknown_format')
   }
 
   // Solange ein Bestand aus einer neueren Fassung auf dem Gerät liegt, würde
   // ein Import ihn ersetzen — dieselbe Sperre wie beim Speichern.
-  if (writeLocked) return { ok: false, data: null, report: emptyReport(), error: 'newer_version' }
+  if (writeLocked) return failed('newer_version')
 
   const { data, report } = parseStoredData(candidate)
-  if (!data) {
-    return {
-      ok: false,
-      data: null,
-      report,
-      error: report.fromNewerVersion ? 'newer_version' : 'unknown_format',
-    }
-  }
-
-  if (!saveData(data)) {
-    return { ok: false, data: null, report, error: 'storage_full' }
-  }
-  return { ok: true, data, report, error: null }
+  if (!data) return failed(report.fromNewerVersion ? 'newer_version' : 'unknown_format', report)
+  const { createdAt, owner } = parsed as Partial<ExportEnvelope>
+  return { ok: true, data, report, error: null, createdAt: typeof createdAt === 'string' ? createdAt : null, owner: typeof owner === 'string' ? owner : null }
 }
 
 /** Kennungen ohne Zufallsquelle des Servers — `crypto` ist überall verfügbar. */

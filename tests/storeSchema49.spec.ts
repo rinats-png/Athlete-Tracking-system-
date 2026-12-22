@@ -3,7 +3,8 @@ import { openDemo } from './helpers'
 import { buildDemoData } from '../src/data/demoSeed'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import { exportData, type StoredData, type StoredWorkout } from '../src/lib/store/localStore'
-import { seriesRows, stripSeries } from '../src/lib/supabase/series'
+import { stripSeries } from '../src/lib/supabase/series'
+import { reconcileSeries } from '../src/domain/syncSeries'
 import { reportedSets } from '../src/domain/assignmentReport'
 import { gaitEntry, type GaitReport } from '../src/domain/gait'
 import { barPathEntry, type BarPathResult } from '../src/domain/barPath'
@@ -65,13 +66,13 @@ const workoutWith = (id: string, day: string, m: MotionSetSummaryV1 | null, weig
 
 test.describe('Schema 49: Fachlogik', () => {
   test('Migration 48 → 49 mit echtem Altbestand: alles bleibt, Kalibrierungen leer, nichts abgewiesen', () => {
-    expect(CURRENT_SCHEMA_VERSION).toBe(50)
+    expect(CURRENT_SCHEMA_VERSION).toBeGreaterThanOrEqual(50)
     const old = storeOf48()
     const before = deep(old)
     const up = parseStoredData(old)
     expect(up.report.migratedFrom).toBe(48)
     expect(up.report.rejected).toEqual([])
-    expect(up.data!.version).toBe(50)
+    expect(up.data!.version).toBe(CURRENT_SCHEMA_VERSION)
     // Die Eingabe bleibt unberührt (die Migration arbeitet auf Kopien).
     expect(old).toEqual(before)
     for (const [k, a] of up.data!.athletes.entries()) {
@@ -88,7 +89,7 @@ test.describe('Schema 49: Fachlogik', () => {
     expect(up.data!.athletes[0].workouts.length).toBeGreaterThan(0)
     expect(up.data!.athletes[0].workouts.every((w) => w.exercises.every((e) => e.sets.every((s) => !('motion' in s))))).toBe(true)
     // Ein sehr alter Stand läuft durch die ganze Kette bis 49.
-    expect(parseStoredData({ ...emptyData(), version: 30 }).data!.version).toBe(50)
+    expect(parseStoredData({ ...emptyData(), version: 30 }).data!.version).toBe(CURRENT_SCHEMA_VERSION)
   })
 
   test('Sätze ohne Bewegungsdaten bleiben gültig; beschädigte Bewegungsdaten kommen in die Quarantäne, das Training bleibt', () => {
@@ -121,7 +122,7 @@ test.describe('Schema 49: Fachlogik', () => {
     d.athletes[0].calibrations = [{ v: 1, id: 'c1', createdAt: '2026-12-01T09:00:00.000Z', algo: '1.0.0', view: 'side', distance: null, segments: { thigh: 1 }, neutral: {}, rom: {}, sideDiff: {}, tempo: { back_squat: 2 }, quality: 0.8 }]
     d.athletes[0].motionEntries = [...d.athletes[0].motionEntries, { id: 'j', kind: 'jump', measuredAt: '2026-12-01T11:00:00.000Z', unvalidated: true, analysisVersion: '0.1.0', createdAt: '2026-12-01T11:00:00.000Z', jump: { test: 'sj', realFps: 240, slowFactor: 1, manual: true, timebase: 'unchecked', dropHeightCm: null, reps: [], distanceCm: null, jumpSide: null, warnings: [] } }]
     const file = JSON.parse(exportData(d, 'test'))
-    expect(file.schemaVersion).toBe(50)
+    expect(file.schemaVersion).toBe(CURRENT_SCHEMA_VERSION)
     const again = parseStoredData(file.data)
     expect(again.report.rejected).toEqual([])
     expect(again.data).toEqual(d)
@@ -129,10 +130,9 @@ test.describe('Schema 49: Fachlogik', () => {
 
   test('Abgleich: Bewegungsdaten fahren mit der Trainingszeile, Kalibrierungen im Dokument; der Coach-Bericht nimmt sie nicht mit', () => {
     const a = { ...emptyData().athletes[0], workouts: [workoutWith('cam', '2026-12-01', motion('cam-m', '2026-12-01T10:00:00.000Z'))], calibrations: [] }
-    const rows = seriesRows(a)
-    const row = rows.find((r) => r.kind === 'workout')!
-    expect((row.payload as unknown as StoredWorkout).exercises[0].sets[0].motion?.id).toBe('cam-m')
-    expect(JSON.stringify(row.payload).length).toBeLessThan(256 * 1024)
+    const row = reconcileSeries(a, [], {}, [], { full: true, purgedThrough: 0 }).pushes.find((r) => r.area === 'workouts')!
+    expect((row.value as unknown as StoredWorkout).exercises[0].sets[0].motion?.id).toBe('cam-m')
+    expect(JSON.stringify(row.value).length).toBeLessThan(256 * 1024)
     expect(stripSeries(a).calibrations).toEqual([])
     expect('calibrations' in stripSeries(a)).toBe(true)
     // Der Bericht an den Coach bildet die Sätze Feld für Feld ab: keine Bewegungsdaten.
@@ -188,7 +188,7 @@ test.describe('Schema 49: Gerät und Bildschirm', () => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
       return { version: data.version, active: data.athletes.find((a: { id: string }) => a.id === data.activeAthleteId) }
     })
-    expect(after.version).toBe(50)
+    expect(after.version).toBe(CURRENT_SCHEMA_VERSION)
     expect(after.active.calibrations).toEqual([])
     expect(after.active.workouts).toEqual(before)
     expect(after.active.motionEntries.map((e: { id: string }) => e.id)).toEqual(['b48'])

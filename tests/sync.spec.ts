@@ -43,31 +43,6 @@ test.describe('Das Profil zeigt den Abgleich', () => {
   })
 })
 
-test.describe('Der Schreibvorgang', () => {
-  test('verlangt den Stand, den dieses Gerät zuletzt gesehen hat', () => {
-    /*
-     * Die Bedingung steht IN der Abfrage (`.eq('updated_at', expected)`), nicht
-     * als Prüfung davor. Zwischen einer Prüfung und einem Schreibvorgang passt
-     * genau der fremde Schreibvorgang, den es zu verhindern gilt — und das
-     * wäre der stille Datenverlust.
-     */
-    const code = readFileSync('src/lib/supabase/sync.ts', 'utf8')
-    expect(code).toContain(".eq('updated_at', expected as string)")
-    // Und bei fehlgeschlagenem Vergleich wird gemeldet statt geschrieben.
-    expect(code).toContain('conflicts.push(athlete.id)')
-  })
-
-  test('ein Bestand aus einer neueren Fassung wird nicht heruntergerechnet', () => {
-    const code = readFileSync('src/lib/supabase/sync.ts', 'utf8')
-    expect(code).toContain('row.schema_version > CURRENT_SCHEMA_VERSION')
-  })
-
-  test('geholte Athleten werden ergänzt, nicht ersetzt', () => {
-    const code = readFileSync('src/lib/store/AppDataProvider.tsx', 'utf8')
-    expect(code).toContain('const fresh = incoming.filter((a) => a && !known.has(a.id))')
-  })
-})
-
 test.describe('Die Regeln der Datenbank', () => {
   test('jede Tabelle hat Zeilenschutz und eine Regel je Vorgang', () => {
     // Ohne Kommentare: die Begründung im Kopf der Datei DARF von «for all»

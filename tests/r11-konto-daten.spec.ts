@@ -128,6 +128,10 @@ test.describe('Export und Import im Profil (V11)', () => {
     await nameAthlete(page, 'Zwischenstand')
     await page.reload({ waitUntil: 'domcontentloaded' })
     await page.getByLabel('Importieren').setInputFiles({ name: 'kydon-export.json', mimeType: 'application/json', buffer: Buffer.from(text) })
+    // Geändertes kommt nur auf ausdrückliche Auswahl zurück.
+    expect(await storedName(page)).toBe('Zwischenstand')
+    await page.getByTestId('restore-all-changed').check()
+    await page.getByTestId('restore-apply').click()
     await expect.poll(() => storedName(page)).toBe('Exportprobe')
     await expect(page.getByRole('alert')).toHaveCount(0)
   })

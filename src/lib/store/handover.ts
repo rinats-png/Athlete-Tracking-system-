@@ -102,7 +102,9 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
   // Ungeprüft übernommen fehlten einer alten Datei ganze Bereiche.
   const { athlete: incoming, quarantine } = readAthlete(envelope.athlete, envelope.schemaVersion)
   if (!incoming) return fail('no_athlete')
-  const taken = new Set(store.athletes.map((a) => a.id))
+  // Auch eine gelöschte Kennung ist vergeben: unter ihr löschte der Abgleich
+  // den Aufgenommenen gleich wieder.
+  const taken = new Set([...store.athletes.map((a) => a.id), ...store.deletions.filter((m) => m.area === 'person').map((m) => m.id)])
   const athlete: StoredAthlete = {
     ...incoming,
     id: taken.has(incoming.id) ? newId() : incoming.id,

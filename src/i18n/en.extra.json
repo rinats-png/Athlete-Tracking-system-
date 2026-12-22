@@ -4649,7 +4649,12 @@
       "name": "Name",
       "athlete": "Athlete",
       "store": "Data store",
-      "other": "Other"
+      "other": "Other",
+      "profile": "Profile",
+      "settings": "Name, notes and settings",
+      "motionEntries": "Movement analyses",
+      "calibrations": "Camera calibrations",
+      "referenceReps": "Own reference reps"
     }
   },
   "sync": {
@@ -4661,14 +4666,9 @@
     "now": "Sync now",
     "working": "Syncing …",
     "last": "Last synced: {{date}}",
-    "never": "Never synced.",
     "result": "{{pushed}} uploaded, {{pulled}} fetched, {{series}} entries synced.",
     "offline": "No connection. The sync will catch up once you are online again.",
-    "conflictTitle": "Diverging state",
-    "conflictBody": "This athlete was changed differently on two devices. KYDON overwrote nothing. Decide which details apply.",
-    "conflictKeepLocal": "Keep this device’s details",
-    "conflictKeepServer": "Use the details from the account",
-    "conflictExplain": "This is about details that exist only once, such as name, profile and notes. Results and plans that only one device has are kept either way.",
+    "conflictBody": "These entries were changed differently on two devices. Both versions are kept. Choose for each entry which one applies.",
     "whatLeaves": "Synced: measurements, profile details, notes, training focus, plans, plus diary, workouts, decisions and meals. Not included: your password, imported runs and health data — those have their own encrypted route. Health-related details (sleep, stress, heart rate, body fat, complaints) only with your explicit consent.",
     "auto": "KYDON syncs on its own: after start-up, after every change and as soon as the network is back.",
     "paused": "Sync has been off since {{date}}.",
@@ -4686,6 +4686,26 @@
       "local": "Measuring works as before, even offline. You can turn sync back on at any time; it then catches up on what is missing.",
       "confirm": "Turn off anyway",
       "keep": "Keep sync on"
+    },
+    "mine": "This device",
+    "theirs": "Other device",
+    "detail": "Detail",
+    "keepMine": "Use my version",
+    "keepTheirs": "Use the other version",
+    "keepBoth": "Keep both",
+    "deletedHere": "Deleted on this device, but changed on the other. “My version” deletes the entry everywhere, “the other version” brings it back.",
+    "deletedThere": "Deleted on the other device, changed here. “My version” keeps the entry, “the other version” deletes it here too.",
+    "otherDiffer": "The versions differ in further details.",
+    "status": {
+      "synced": "Everything synced",
+      "working": "Syncing …",
+      "never": "Never synced yet",
+      "pending_one": "One change is waiting to sync",
+      "pending_other": "{{count}} changes are waiting to sync",
+      "offline_one": "Offline: one change is waiting on this device",
+      "offline_other": "Offline: {{count}} changes are waiting on this device",
+      "conflicts_one": "One entry needs your decision",
+      "conflicts_other": "{{count}} entries need your decision"
     }
   },
   "sensitiveConsent": {
@@ -6393,5 +6413,100 @@
     "sinceFirst": "Since the first measurement",
     "isBest": "this value",
     "noNorm": "This comparison needs no norm: it only sets you against your own values measured the same way."
+  },
+  "record": {
+    "status": {
+      "active": "running",
+      "paused": "paused",
+      "closed": "completed"
+    },
+    "field": {
+      "date": "Date",
+      "score": "Result",
+      "note": "Note",
+      "value": "Value",
+      "weight": "Weight",
+      "bodyFat": "Body fat (%)",
+      "restingHr": "Resting heart rate",
+      "maxHr": "Maximum heart rate",
+      "session": "Session",
+      "title": "Title",
+      "duration": "Duration (min)",
+      "rpe": "RPE",
+      "name": "Name",
+      "status": "Status",
+      "weeks": "Weeks",
+      "sessions": "Planned sessions",
+      "completions": "Completed sessions",
+      "items": "Foods",
+      "decision": "Decision",
+      "observation": "Observation",
+      "expected": "Expected",
+      "actual": "What happened",
+      "reviewOn": "Review on",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "birthDate": "Date of birth",
+      "height": "Height (cm)",
+      "sport": "Sport",
+      "goal": "Goal",
+      "sessionsPerWeek": "Sessions per week",
+      "competition": "Competition",
+      "archived": "Archived"
+    }
+  },
+  "restore": {
+    "title": "Restore a backup",
+    "from": "Backup from {{date}}.",
+    "fromUnknown": "Backup without a date.",
+    "intro": "Nothing in your current data disappears. Choose what to add.",
+    "foreign": "This backup comes from another account. Selected entries would go into this account and sync with it. I want that.",
+    "group": {
+      "new": "New: {{n}}",
+      "changed": "Changed: {{n}}",
+      "conflict": "Possible conflicts: {{n}}",
+      "deleted": "Deleted since: {{n}}",
+      "same": "Unchanged: {{n}}"
+    },
+    "hint": {
+      "new": "Missing from your current data.",
+      "changed": "Reads differently now. If selected, the backup version applies.",
+      "conflict": "Changed after the backup. If selected, the older version overwrites the newer one.",
+      "deleted": "You deleted this on purpose. It only comes back if you select it here, and then on your other devices too.",
+      "same": "Nothing to do here."
+    },
+    "all": "All",
+    "show": "View individually",
+    "more": "Show {{count}} more",
+    "wholeAthlete": "whole athlete, {{count}} entries",
+    "change": "{{label}}: now {{now}}, then {{then}}",
+    "safety": "KYDON first saves your current data on this device. You can undo the restore afterwards.",
+    "apply_one": "Restore one entry",
+    "apply_other": "Restore {{count}} entries",
+    "nothing": "Nothing selected",
+    "error": {
+      "no_backup": "Your current data could not be saved first (storage full or private mode). Nothing was restored.",
+      "changed": "Your data has just changed. Check the preview and tap again.",
+      "storage_full": "There is not enough storage on this device. Nothing was restored."
+    },
+    "last_one": "One entry was restored on {{date}}.",
+    "last_other": "{{count}} entries were restored on {{date}}.",
+    "undo": "Undo",
+    "undone_one": "One entry is back as it was.",
+    "undone_other": "{{count}} entries are back as they were.",
+    "undoKept_one": "One has been changed since and stays as it is.",
+    "undoKept_other": "{{count}} have been changed since and stay as they are.",
+    "undoFailed": "Undo did not work. Your data is unchanged."
+  },
+  "planChoice": {
+    "title": "Two plans are running at once",
+    "body": "They come from different devices. Choose the one that continues. The other is paused and keeps all its sessions.",
+    "pausedTitle": "Paused plans",
+    "pausedBody": "Kept with all their sessions. You can continue them at any time.",
+    "pausedSwap": "Kept with all their sessions. If you continue one, the running plan is paused.",
+    "line": "Start {{date}} · {{weeks}} weeks · {{done}} done",
+    "continue": "Continue",
+    "pause": "Pause",
+    "isPaused": "This plan is paused. All its sessions are kept."
   }
 }
