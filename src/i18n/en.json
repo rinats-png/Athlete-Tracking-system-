@@ -1904,7 +1904,8 @@
   "lib": {
     "minutes": "{{n}} min",
     "restS": "Rest {{s}} s",
-    "sessionTag": "Library plan"
+    "sessionTag": "Library plan",
+    "unreviewed": "Not yet expert-reviewed – test phase. Doses come from rules that no expert review has approved yet. If in doubt, check with a coach."
   },
   "look": {
     "info": "More info",
@@ -1987,6 +1988,9 @@
         "limit2": "Other interval forms can be equivalent; 4 × 4 is not generally superior.",
         "title": "Intervals 4 × 4 minutes"
       }
+    },
+    "review": {
+      "unreviewed": "Not yet expert-reviewed"
     }
   },
   "pricing": {

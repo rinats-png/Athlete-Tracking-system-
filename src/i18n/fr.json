@@ -1904,7 +1904,8 @@
   "lib": {
     "minutes": "{{n}} min",
     "restS": "Repos {{s}} s",
-    "sessionTag": "Plan de la bibliothèque"
+    "sessionTag": "Plan de la bibliothèque",
+    "unreviewed": "Non encore validé par des experts – phase de test. Les dosages proviennent de règles qu'aucune relecture n'a encore approuvées. En cas de doute, voyez avec un entraîneur."
   },
   "look": {
     "info": "En savoir plus",
@@ -1987,6 +1988,9 @@
         "limit2": "D'autres formes d'intervalles peuvent être équivalentes ; 4 × 4 n'est pas supérieur en général.",
         "title": "Intervalles 4 × 4 minutes"
       }
+    },
+    "review": {
+      "unreviewed": "Pas encore validé par un expert"
     }
   },
   "pricing": {

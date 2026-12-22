@@ -3367,7 +3367,6 @@
       "EXTRAPOLATED": "extrapolée"
     },
     "review": {
-      "unreviewed": "Pas encore validé par un expert",
       "reviewed": "Vérifié par {{name}} le {{date}}"
     },
     "limits": "Limites des preuves",
@@ -4045,7 +4044,6 @@
     "loading": "Chargement de la bibliothèque …",
     "notFound": "Introuvable",
     "notFoundBody": "Cette entrée n'existe pas dans la bibliothèque.",
-    "unreviewed": "Non encore validé par des experts – phase de test. Les dosages proviennent de règles qu'aucune relecture n'a encore approuvées. En cas de doute, voyez avec un entraîneur.",
     "filter": {
       "pattern": "Schéma moteur",
       "equipment": "Matériel",

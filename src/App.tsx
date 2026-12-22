@@ -127,26 +127,29 @@ const COACH_TODAY = screen(() => import('@/features/coach/CoachToday'), 'CoachTo
  * Ziele der unteren Leiste holen, damit der erste Wechsel nicht darauf wartet.
  * Scheitert es, lädt der Wechsel selbst noch einmal.
  */
-function ladeLeistenziele() {
+async function ladeLeistenziele(coach: boolean) {
   const still = () => {}
-  void loadExtra().catch(still)
-  void import('@/features/tests/TestCatalogScreen').catch(still)
-  void import('@/features/analysis/AnalysisHome').catch(still)
-  void import('@/features/plan/PlanHubScreen').catch(still)
+  // Trainer: erst «Heute» selbst, sonst teilt sich die Startseite die Leitung mit dem Vorrat.
+  await Promise.all([loadExtra(), coach ? import('@/features/coach/CoachToday') : null]).catch(still)
+  const ziele = coach
+    ? [import('@/features/coach/CoachScreen'), import('@/features/coach/TestDayScreen'), import('@/features/coach/TeamHub'), import('@/features/plan/PlanHubScreen')]
+    : [import('@/features/performance/PerformanceScreen'), import('@/features/plan/PlanHubScreen')]
+  for (const ziel of ziele) void ziel.catch(still)
 }
 
 /** Startseite: Trainer sehen «Heute» mit der Teamlage, alle anderen die Übersicht. */
 function HomeRoute() {
   const { role } = useAppData()
   useEffect(() => {
+    const laden = () => void ladeLeistenziele(role === 'coach')
     // Safari kennt requestIdleCallback nicht.
     if (window.requestIdleCallback) {
-      const id = window.requestIdleCallback(ladeLeistenziele, { timeout: 4000 })
+      const id = window.requestIdleCallback(laden, { timeout: 4000 })
       return () => window.cancelIdleCallback(id)
     }
-    const id = setTimeout(ladeLeistenziele, 1500)
+    const id = setTimeout(laden, 1500)
     return () => clearTimeout(id)
-  }, [])
+  }, [role])
   return role === 'coach' ? COACH_TODAY : <AthleteToday />
 }
 

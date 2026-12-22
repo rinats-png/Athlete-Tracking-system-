@@ -1904,7 +1904,8 @@
   "lib": {
     "minutes": "{{n}} min",
     "restS": "Pause {{s}} s",
-    "sessionTag": "Bibliotekplan"
+    "sessionTag": "Bibliotekplan",
+    "unreviewed": "Ikke faglig gjennomgått ennå – testfase. Doseringene kommer fra regler som ingen gjennomgang har godkjent ennå. Avklar med en trener ved tvil."
   },
   "look": {
     "info": "Mer info",
@@ -1987,6 +1988,9 @@
         "limit2": "Andre intervallformer kan være likeverdige; 4 × 4 er ikke generelt overlegent.",
         "title": "Intervaller 4 × 4 minutter"
       }
+    },
+    "review": {
+      "unreviewed": "Ikke faglig kontrollert ennå"
     }
   },
   "pricing": {

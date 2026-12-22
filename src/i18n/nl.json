@@ -1904,7 +1904,8 @@
   "lib": {
     "minutes": "{{n}} min",
     "restS": "Rust {{s}} s",
-    "sessionTag": "Bibliotheekplan"
+    "sessionTag": "Bibliotheekplan",
+    "unreviewed": "Nog niet vakinhoudelijk gecontroleerd – testfase. Doseringen komen uit regels die nog geen review heeft goedgekeurd. Overleg bij twijfel met een trainer."
   },
   "look": {
     "info": "Meer info",
@@ -1987,6 +1988,9 @@
         "limit2": "Andere intervalvormen kunnen gelijkwaardig zijn; 4 × 4 is niet algemeen beter.",
         "title": "Intervallen 4 × 4 minuten"
       }
+    },
+    "review": {
+      "unreviewed": "Nog niet vakinhoudelijk gecontroleerd"
     }
   },
   "pricing": {

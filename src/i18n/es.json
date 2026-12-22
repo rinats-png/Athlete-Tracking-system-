@@ -1904,7 +1904,8 @@
   "lib": {
     "minutes": "{{n}} min",
     "restS": "Descanso {{s}} s",
-    "sessionTag": "Plan de la biblioteca"
+    "sessionTag": "Plan de la biblioteca",
+    "unreviewed": "Sin revisión experta – fase de prueba. Las dosis proceden de reglas que aún no ha aprobado ninguna revisión. En caso de duda, consúltalo con un entrenador."
   },
   "look": {
     "info": "Más información",
@@ -1987,6 +1988,9 @@
         "limit2": "Otras formas de intervalos pueden ser equivalentes; 4 × 4 no es superior en general.",
         "title": "Intervalos 4 × 4 minutos"
       }
+    },
+    "review": {
+      "unreviewed": "Aún sin revisión experta"
     }
   },
   "pricing": {

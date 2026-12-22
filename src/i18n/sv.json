@@ -1904,7 +1904,8 @@
   "lib": {
     "minutes": "{{n}} min",
     "restS": "Vila {{s}} s",
-    "sessionTag": "Biblioteksplan"
+    "sessionTag": "Biblioteksplan",
+    "unreviewed": "Ännu inte fackgranskat – testfas. Doseringar kommer från regler som ingen granskning har godkänt ännu. Stäm av med en tränare om du är osäker."
   },
   "look": {
     "info": "Mer info",
@@ -1987,6 +1988,9 @@
         "limit2": "Andra intervallformer kan vara likvärdiga; 4 × 4 är inte generellt överlägset.",
         "title": "Intervaller 4 × 4 minuter"
       }
+    },
+    "review": {
+      "unreviewed": "Ännu inte fackgranskat"
     }
   },
   "pricing": {

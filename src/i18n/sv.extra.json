@@ -3367,7 +3367,6 @@
       "EXTRAPOLATED": "extrapolerad"
     },
     "review": {
-      "unreviewed": "Ännu inte fackgranskat",
       "reviewed": "Granskad av {{name}} den {{date}}"
     },
     "limits": "Beläggens gränser",
@@ -4045,7 +4044,6 @@
     "loading": "Biblioteket laddas …",
     "notFound": "Hittades inte",
     "notFoundBody": "Posten finns inte i biblioteket.",
-    "unreviewed": "Ännu inte fackgranskat – testfas. Doseringar kommer från regler som ingen granskning har godkänt ännu. Stäm av med en tränare om du är osäker.",
     "filter": {
       "pattern": "Rörelsemönster",
       "equipment": "Utrustning",

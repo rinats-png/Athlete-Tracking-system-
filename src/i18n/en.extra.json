@@ -3367,7 +3367,6 @@
       "EXTRAPOLATED": "extrapolated"
     },
     "review": {
-      "unreviewed": "Not yet expert-reviewed",
       "reviewed": "Reviewed by {{name}} on {{date}}"
     },
     "limits": "Limits of the evidence",
@@ -4045,7 +4044,6 @@
     "loading": "Loading library …",
     "notFound": "Not found",
     "notFoundBody": "This entry does not exist in the library.",
-    "unreviewed": "Not yet expert-reviewed – test phase. Doses come from rules that no expert review has approved yet. If in doubt, check with a coach.",
     "filter": {
       "pattern": "Movement pattern",
       "equipment": "Equipment",

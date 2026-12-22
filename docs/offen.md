@@ -681,9 +681,13 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 ## Ladezeit nach der Teilung des Startpakets (22.12.)
 
 Startseite und Diagnostik liegen wieder im Startpaket, ihre Texte im Hauptwörterbuch;
-Leistenziele werden im Leerlauf geholt. Gemessen (CPU 4x, 150 ms, 1,6 Mbit, ohne
-Service Worker, Median aus 5): Kaltstart 5,18 → 3,16 s, /plan 932 → 38 ms,
-/diagnostik 117 → 108 ms (vor der Teilung mit derselben Messung 90 ms).
+Wörterbücher anderer Sprachen werden gleichzeitig geholt, Leistenziele im Leerlauf.
+Gemessen (CPU 4x, 150 ms, 1,6 Mbit, ohne Service Worker, Median aus 5), Kaltstart
+vor der Teilung / jetzt: Deutsch 3,12 / 3,12 s, Englisch 3,61 / 3,65 s,
+Französisch 5,16 / 4,67 s. /plan jetzt rund 0,37 s (vor der Teilung 1,0 s),
+/diagnostik 0,11 bis 0,16 s.
 
-**Offen:** Das Startpaket hat nur noch rund 12 KiB Luft bis 1500 KiB. Nicht auf
-einem echten Telefon gemessen.
+**Offen:** Trainerstart 4,6 s (Stand vor dieser Änderung ebenso): «Heute» und das
+Zusatzwörterbuch werden erst nach dem Startpaket angefordert. Englisch und
+Französisch liegen über 3,2 s. Das Startpaket hat nur noch rund 12 KiB Luft bis
+1500 KiB. Nicht auf einem echten Telefon gemessen.

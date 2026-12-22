@@ -1904,7 +1904,8 @@
   "lib": {
     "minutes": "{{n}} min",
     "restS": "Pause {{s}} s",
-    "sessionTag": "Bibliotheksplan"
+    "sessionTag": "Bibliotheksplan",
+    "unreviewed": "Fachlich ungeprüft – Testphase. Dosierungen stammen aus Regeln, die noch kein fachlicher Review freigegeben hat. Im Zweifel mit Trainer abstimmen."
   },
   "look": {
     "info": "Mehr dazu",
@@ -1987,6 +1988,9 @@
         "limit2": "Andere Intervallformen können gleichwertig sein; 4 × 4 ist nicht allgemein überlegen.",
         "title": "Intervalle 4 × 4 Minuten"
       }
+    },
+    "review": {
+      "unreviewed": "Fachlich noch nicht geprüft"
     }
   },
   "pricing": {

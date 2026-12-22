@@ -3367,7 +3367,6 @@
       "EXTRAPOLATED": "ekstrapolert"
     },
     "review": {
-      "unreviewed": "Ikke faglig kontrollert ennå",
       "reviewed": "Kontrollert av {{name}} den {{date}}"
     },
     "limits": "Beleggets grenser",
@@ -4045,7 +4044,6 @@
     "loading": "Biblioteket lastes …",
     "notFound": "Ikke funnet",
     "notFoundBody": "Oppføringen finnes ikke i biblioteket.",
-    "unreviewed": "Ikke faglig gjennomgått ennå – testfase. Doseringene kommer fra regler som ingen gjennomgang har godkjent ennå. Avklar med en trener ved tvil.",
     "filter": {
       "pattern": "Bevegelsesmønster",
       "equipment": "Utstyr",

@@ -3367,7 +3367,6 @@
       "EXTRAPOLATED": "geëxtrapoleerd"
     },
     "review": {
-      "unreviewed": "Nog niet vakinhoudelijk gecontroleerd",
       "reviewed": "Gecontroleerd door {{name}} op {{date}}"
     },
     "limits": "Grenzen van het bewijs",
@@ -4045,7 +4044,6 @@
     "loading": "Bibliotheek wordt geladen …",
     "notFound": "Niet gevonden",
     "notFoundBody": "Dit item bestaat niet in de bibliotheek.",
-    "unreviewed": "Nog niet vakinhoudelijk gecontroleerd – testfase. Doseringen komen uit regels die nog geen review heeft goedgekeurd. Overleg bij twijfel met een trainer.",
     "filter": {
       "pattern": "Bewegingspatroon",
       "equipment": "Materiaal",

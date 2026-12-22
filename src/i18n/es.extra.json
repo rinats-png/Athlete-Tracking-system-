@@ -3367,7 +3367,6 @@
       "EXTRAPOLATED": "extrapolada"
     },
     "review": {
-      "unreviewed": "Aún sin revisión experta",
       "reviewed": "Revisado por {{name}} el {{date}}"
     },
     "limits": "Límites de la evidencia",
@@ -4045,7 +4044,6 @@
     "loading": "Cargando biblioteca …",
     "notFound": "No encontrado",
     "notFoundBody": "Esta entrada no existe en la biblioteca.",
-    "unreviewed": "Sin revisión experta – fase de prueba. Las dosis proceden de reglas que aún no ha aprobado ninguna revisión. En caso de duda, consúltalo con un entrenador.",
     "filter": {
       "pattern": "Patrón de movimiento",
       "equipment": "Material",

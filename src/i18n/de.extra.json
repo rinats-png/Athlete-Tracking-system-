@@ -3367,7 +3367,6 @@
       "EXTRAPOLATED": "übertragen"
     },
     "review": {
-      "unreviewed": "Fachlich noch nicht geprüft",
       "reviewed": "Geprüft von {{name}} am {{date}}"
     },
     "limits": "Grenzen der Evidenz",
@@ -4045,7 +4044,6 @@
     "loading": "Bibliothek wird geladen …",
     "notFound": "Nicht gefunden",
     "notFoundBody": "Diesen Eintrag gibt es in der Bibliothek nicht.",
-    "unreviewed": "Fachlich ungeprüft – Testphase. Dosierungen stammen aus Regeln, die noch kein fachlicher Review freigegeben hat. Im Zweifel mit Trainer abstimmen.",
     "filter": {
       "pattern": "Bewegungsmuster",
       "equipment": "Gerät",
