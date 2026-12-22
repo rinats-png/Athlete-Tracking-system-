@@ -12,7 +12,7 @@
  *
  * Ohne Supabase-Import: die Registrierung liegt im Startpaket.
  */
-import { readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
+import { readSyncOwner, readSyncState, storeIsForeign } from '@/lib/supabase/syncState'
 
 /** Fassung des Einwilligungstexts. Eine neue Fassung gilt als «nicht gefragt». */
 export const SENSITIVE_CONSENT_VERSION = '2026-10-13'
@@ -122,9 +122,11 @@ export function writeSensitiveMode(mode: 'with' | 'without'): void {
  * Widerrufen, aber noch nicht bestätigt, dass im Konto nichts mehr steht.
  * Solange darf nirgends «alles abgeglichen» stehen. `team`: dieses Gerät
  * arbeitet im Bestand eines Teams; der eigene wird erst danach geräumt.
+ * Gehört der Bestand auf dem Gerät einem anderen Konto, gleicht es für das
+ * angemeldete nichts ab: dann gibt es hier auch nichts anzukündigen.
  */
 export function removalOpen(): null | 'own' | 'team' {
-  if (readSensitiveConsent().state !== 'withdrawn') return null
+  if (storeIsForeign() || readSensitiveConsent().state !== 'withdrawn') return null
   const mode = readSensitiveMode()
   const { pool } = readSyncState()
   if (pool != null && pool !== readSyncOwner()) return mode === 'with' ? 'team' : null
