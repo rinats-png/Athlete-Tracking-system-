@@ -582,7 +582,8 @@
     "noBodyWeight": "Relativ styrke kan ikke beregnes uden kropsvægt.",
     "repsUnreliable": "Over {{limit}} gentagelser varierer 1RM-estimatet betydeligt.",
     "deviceRequired": "I denne test afhænger resultatet af apparatet. Notér, hvad der blev brugt — ellers er værdien ikke sammenlignelig senere.",
-    "notANumber": "Intet entydigt tal – f.eks. {{example}}"
+    "notANumber": "Intet entydigt tal – f.eks. {{example}}",
+    "date": "Angiv en gyldig dato"
   },
   "attempts": {
     "title": "Forsøg",

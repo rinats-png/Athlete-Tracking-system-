@@ -582,7 +582,8 @@
     "noBodyWeight": "Relatieve kracht kan zonder lichaamsgewicht niet worden berekend.",
     "repsUnreliable": "Boven {{limit}} herhalingen varieert de 1RM-schatting aanzienlijk.",
     "deviceRequired": "Bij deze test hangt het resultaat af van het apparaat. Leg vast wat is gebruikt — anders is de waarde later niet vergelijkbaar.",
-    "notANumber": "Geen eenduidig getal – bijv. {{example}}"
+    "notANumber": "Geen eenduidig getal – bijv. {{example}}",
+    "date": "Vul een geldige datum in"
   },
   "attempts": {
     "title": "Pogingen",

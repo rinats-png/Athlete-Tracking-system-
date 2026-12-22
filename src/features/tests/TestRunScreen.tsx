@@ -157,6 +157,7 @@ export function TestRunScreen() {
     performedOn,
     equipment: measurementContext.equipment,
   })
+  const dayIssues = issuesFor(issues, 'performedOn')
   // Ohne Einwilligung werden im Trainermodus keine fremden Messwerte
   // erfasst. Im Einzelmodus misst jemand sich selbst — dort wäre die Frage
   // nach einer Einwilligung an sich selbst albern.
@@ -180,6 +181,7 @@ export function TestRunScreen() {
   const savingRef = useRef(false)
   const save = () => {
     if (blocked || savingRef.current) return
+    const performedAt = new Date(`${performedOn}T12:00:00`).toISOString()
     savingRef.current = true
     // Gespeichert werden nur ausgefüllte Versuche; die Markierung der
     // ungültigen folgt ihrem neuen Index.
@@ -191,7 +193,7 @@ export function TestRunScreen() {
       : []
     const result = recordResult({
       testSlug: test.slug,
-      performedAt: new Date(`${performedOn}T12:00:00`).toISOString(),
+      performedAt,
       values: numericValues,
       assessmentId: assessment?.id ?? null,
       attempts: aggregated ? kept.map((k) => k.attempt) : [],
@@ -349,9 +351,16 @@ export function TestRunScreen() {
                 type="date"
                 value={performedOn}
                 max={localDay()}
+                aria-invalid={dayIssues.length > 0 || undefined}
+                aria-describedby={dayIssues.length > 0 ? 'messdatum-fehler' : undefined}
                 onChange={(e) => setPerformedOn(e.target.value)}
                 className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
               />
+              {dayIssues.length > 0 && (
+                <span id="messdatum-fehler" role="alert" className="mt-1 block text-[11px] text-critical">
+                  {dayIssues.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
+                </span>
+              )}
             </label>
 
             {test.fields.map((field) =>

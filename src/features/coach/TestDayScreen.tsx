@@ -17,6 +17,7 @@ import { getTest } from '@/data/testCatalog'
 import { MAX_PARTICIPANTS, runPlan } from '@/domain/testDay'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
+import { isDay } from '@/domain/validation'
 import { localDay } from '@/domain/diary'
 
 /**
@@ -47,7 +48,7 @@ export function TestDayScreen() {
   const stations = battery?.testSlugs ?? []
   // Mehr nimmt der Speicher nicht an: ein grösserer Testtag ginge beim nächsten Laden verloren.
   const tooMany = picked.length > MAX_PARTICIPANTS
-  const canCreate = stations.length > 0 && picked.length > 0 && !tooMany
+  const canCreate = stations.length > 0 && picked.length > 0 && !tooMany && isDay(plannedOn)
 
   const create = () => {
     if (!canCreate) return
@@ -118,6 +119,7 @@ export function TestDayScreen() {
                 onChange={(e) => setPlannedOn(e.target.value)}
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
+              {!isDay(plannedOn) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
             </label>
             <label className="text-[13px]">
               <span className="label-tag">{t('testDay.battery')}</span>
