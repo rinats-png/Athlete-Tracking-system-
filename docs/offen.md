@@ -20,6 +20,14 @@ Stand: 22. Dezember 2026
 ## Stand 22.12. — Quellentexte bereinigt
 
 Unbelegte Zahlenanker und überholte Aussagen entfernt. Was eine Entscheidung braucht: [sprint/OFFEN-PROTOKOLLE.md](sprint/OFFEN-PROTOKOLLE.md).
+## Stand 22.12. — Regel «besser/schlechter» (Befunde B06)
+
+Behoben: Band der Formvorhersage (hielt statt 95 % nur 44–89 %) und der Median im Hinweis «Leistungsrückgang». Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Einzelvergleich, erste gegen letzte Messung, Trendwort und Untergrenze der Schwelle: drei Fragen mit Simulationszahlen und Empfehlung (`docs/sprint/OFFEN-AENDERUNGSREGEL.md`) | Betreiber |
+| Fachliche Freigabe des neuen Bandes der Formvorhersage (Prüfbogen U2); es ist bei wenigen Messungen deutlich breiter | fachliche Abnahme |
 
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 

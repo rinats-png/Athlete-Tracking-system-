@@ -1583,7 +1583,7 @@
       "unclear": "Objectif {{goal}} ouvert — la bande le chevauche"
     },
     "noProjection": "Une projection demande trois mesures dans le temps par test — et le jour J ne doit pas être plus loin que ce que les mesures permettent.",
-    "assumption": "La projection suppose que rien ne change. C'est exactement son affirmation : voilà où cela mène si rien ne change. La bande est ta propre variation."
+    "assumption": "La projection suppose que rien ne change. C'est exactement son affirmation : voilà où cela mène si rien ne change. La bande vient de ta propre variation : plus le jour est loin et moins il y a de mesures, plus elle s'élargit."
   },
   "between": {
     "title": "Entre les tests",

@@ -232,7 +232,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Standardabweichung der prozentualen Differenzen aufeinanderfolgender Messungen / √2; nachweisbar erst über 1,96 · √2 · typischer Fehler',
     reference: 'Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15',
-    note: 'Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf, enthält also auch echte Veränderung und ist eher zu gross — die vorsichtige Richtung. Ab vier Messungen.',
+    note: 'Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn, ein gleichmässiger Anstieg nicht. Aus wenigen Messungen ist er selbst unsicher, die Schwelle hält das 95-%-Band dann nicht genau ein. Ab vier Messungen.',
   },
   {
     metricKey: 'load_monotony',

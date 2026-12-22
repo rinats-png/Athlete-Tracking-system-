@@ -73,7 +73,7 @@ Einzelheiten: [abnahmemappe/messgenauigkeit-belastung.md](abnahmemappe/messgenau
 
 | | Stand nach R12.15 |
 |---|---|
-| V1 Vorhersageintervall der Formvorhersage | offen, Bogen U2 |
+| V1 Vorhersageintervall der Formvorhersage | umgesetzt 22.12.2026, Freigabe offen (Bogen U2) |
 | V2 Blockvergleich gegen eigene Streuung | offen, Bogen K5 |
 | V3 HRV auf ln RMSSD und 7-Tage-Mittel | offen, Bogen U4 |
 | V4 Erhaltungsdosis als Regel | Quelle (Spiering 2021) jetzt an MR_TS26; Regel ungeprüft |

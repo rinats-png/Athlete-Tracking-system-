@@ -80,6 +80,65 @@ test.describe('Formvorhersage', () => {
     expect(open.goalOutlook, 'ein Ziel mitten im Band bleibt offen').toBe('unclear')
   })
 
+  test('das Band ist das Vorhersageintervall der Geraden, von Hand nachgerechnet', () => {
+    // Tage 0, 30, 60, 90; Werte 40, 42, 41, 43; Stichtag Tag 120.
+    // Mittel 45 und 41,5; Sxx = 4500; Sxy = 120 → Steigung 0,026667; am Stichtag 43,5.
+    // Reste −0,3; 0,9; −0,9; 0,3 → s² = 1,8 / 2 = 0,9.
+    // t(0,975; 2) = 4,303; √(1 + 1/4 + 75²/4500) = √2,5; halbe Breite 4,303 · √(0,9 · 2,5) = 6,4545.
+    const t0 = Date.parse('2026-01-01T12:00:00.000Z')
+    const at = (d: number) => new Date(t0 + d * 86_400_000).toISOString()
+    const results = [40, 42, 41, 43].map((score, i) => ({ ...result('countermovement_jump', at(i * 30).slice(0, 10), score), performedAt: at(i * 30) }))
+    const p = projectForm(results, 'countermovement_jump', at(120).slice(0, 10), 46.5, new Date(at(90)))
+    expect(p.projected).toBe(43.5)
+    expect(p.band).toEqual([37.05, 49.95])
+    expect(p.goalOutlook, '46,5 liegt im Band, also offen statt «ausser Reichweite»').toBe('unclear')
+  })
+
+  test('das Band hält seine 95 %: auch bei vier Messungen und fernem Stichtag', () => {
+    // Fester Startwert, wahre Gerade + unabhängige Tagesstreuung von 3 %.
+    let state = 7
+    const uniform = () => {
+      state = (state + 0x6d2b79f5) | 0
+      let t = Math.imul(state ^ (state >>> 15), 1 | state)
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+    }
+    const gauss = () => Math.sqrt(-2 * Math.log(1 - uniform())) * Math.cos(2 * Math.PI * uniform())
+    const t0 = Date.parse('2026-01-01T12:00:00.000Z')
+    const at = (d: number) => new Date(t0 + d * 86_400_000).toISOString()
+    const runs = 3000
+    for (const [n, horizon] of [[4, 0.25], [4, 1], [4, 2], [6, 1], [10, 1]]) {
+      const span = (n - 1) * 30
+      const day = Math.round(span * (1 + horizon))
+      const truth = (d: number) => 100 + d / 30
+      let covered = 0
+      for (let r = 0; r < runs; r++) {
+        const results = Array.from({ length: n }, (_, i) => ({ ...result('cooper_12min', at(i * 30).slice(0, 10), truth(i * 30) + 3 * gauss()), performedAt: at(i * 30) }))
+        const { band } = projectForm(results, 'cooper_12min', at(day).slice(0, 10), null, new Date(at(span)))
+        const future = truth(day) + 3 * gauss()
+        if (band && future >= band[0] && future <= band[1]) covered++
+      }
+      // Zufallsfehler bei 3000 Läufen: 0,4 Prozentpunkte; erlaubt sind 1,5.
+      expect(covered / runs, `${n} Messungen, Stichtag ${horizon}-mal die Zeitspanne entfernt`).toBeGreaterThan(0.935)
+      expect(covered / runs, `${n} Messungen, ${horizon}×: nicht unnötig breit`).toBeLessThan(0.965)
+    }
+  })
+
+  test('je weiter der Stichtag, desto breiter das Band; keine Werte unter null, wo es keine gibt', () => {
+    const days = ['2026-01-01', '2026-02-01', '2026-03-01', '2026-04-01']
+    const cmj = days.map((d, i) => result('countermovement_jump', d, [40, 42, 41, 43][i]))
+    const width = (day: string) => {
+      const { band } = projectForm(cmj, 'countermovement_jump', day, null, asOf)
+      return band![1] - band![0]
+    }
+    expect(width('2026-06-01')).toBeGreaterThan(width('2026-05-01'))
+    expect(width('2026-08-01')).toBeGreaterThan(width('2026-06-01'))
+
+    const reps = days.map((d, i) => result('pull_up_max_reps', d, [8, 12, 9, 13][i]))
+    const { band } = projectForm(reps, 'pull_up_max_reps', '2026-07-01', null, asOf)
+    expect(band![0], 'Wiederholungen sind nie negativ').toBe(0)
+  })
+
   test('bei «kleiner ist besser» dreht sich die Zielaussage', () => {
     const results = ['2026-01-01', '2026-02-01', '2026-03-01', '2026-04-01'].map((d, i) => result('sprint_10m', d, 1.9 - i * 0.02))
     const p = projectForm(results, 'sprint_10m', '2026-05-01', 1.95, asOf)

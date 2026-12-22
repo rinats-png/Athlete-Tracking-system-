@@ -41,7 +41,7 @@ Belege zu jedem Punkt: `funktionsmatrix.md` (Kennungen in Klammern) und die Pake
 | B8 | Plan nach langer Pause: belegte Rückkehrregel beschaffen oder neutraler Hinweis «Plan neu starten?» | offen; Regel ohne Quelle verboten | `langzeitsimulation.md` Offen 1 |
 | B9 | Plausibilitätsfrage bei Tippfehlern (z. B. 9999 kg → wird Rekord): Schwelle festlegen | offen | `langzeitsimulation.md` Offen 2 |
 | B10 | Übungskatalog: Goblet-Dublette (`EX_STR_ACC_021`/`EX_KB_082`), Zahlen ohne Quelle in 7 Coachingtexten, Musterzuordnungen, Komplexität | offen | `uebungskatalog-pruefung.md` §6 |
-| B11 | Trendwort und Leave-one-out beim Messfehler; Formvorhersage ohne Steigungsunsicherheit; Blockvergleich 1 % ohne Quelle | offen; ändert, wann die App «besser/schlechter» sagt | `sportwissenschaft.md` U1b, U2, K5, §8 E5 |
+| B11 | Trendwort und Leave-one-out beim Messfehler; Formvorhersage ohne Steigungsunsicherheit; Blockvergleich 1 % ohne Quelle | offen; ändert, wann die App «besser/schlechter» sagt. Varianten mit Zahlen: `docs/sprint/OFFEN-AENDERUNGSREGEL.md`. Formvorhersage ist seit 22.12.2026 umgesetzt, Freigabe (Bogen U2) offen | `sportwissenschaft.md` U1b, U2, K5, §8 E5 |
 | B12 | Kampfsport-Block: beide Maximalkraft-Einheiten an aufeinanderfolgenden Tagen (Abstandsregel nur für `hybrid`) | offen | `funktionsmatrix.md` T04 |
 | B13 | Sinclair-Koeffizienten 2025–2028 bei der IWF klären | offen | `sportwissenschaft.md` §8 E4 |
 | B14 | ~~Text «Protokoll unbekannt …» bei heutigen Messungen~~ — behoben: Tests ohne dokumentiertes Protokoll zeigen «Für diesen Test ist noch kein Protokoll dokumentiert» (8 Sprachen) | erledigt | `funktionsmatrix.md` M15 |

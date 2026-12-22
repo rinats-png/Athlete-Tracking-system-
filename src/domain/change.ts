@@ -116,10 +116,15 @@ const empty = (verdict: ChangeVerdict, points: number, otherProtocol = 0): Chang
  * Der Faktor √2 fällt heraus, weil jede Differenz die Streuung zweier
  * Messungen enthält, gesucht ist aber die einer einzelnen.
  *
- * Die Schätzung enthält zwangsläufig auch echte Veränderung — wer zwischen
- * den Messungen besser wird, erhöht sie. Sie ist damit eher zu gross als zu
- * klein, und das ist die richtige Richtung: lieber eine Veränderung zu
- * vorsichtig als eine erfundene.
+ * WIE ECHTE VERÄNDERUNG EINGEHT: Ein einzelner Sprung vergrössert die
+ * Schätzung — bei vier Messungen so stark, dass er seine eigene Schwelle nie
+ * übertrifft. Ein gleichmässiger Anstieg vergrössert sie nicht, denn der
+ * Mittelwert der Differenzen wird abgezogen. «Eher zu gross, also vorsichtig»
+ * gilt deshalb nur für den Vergleich mit der Messung davor. Aus wenigen
+ * Messungen fällt die Schätzung im Einzelfall auch zu klein aus; erste gegen
+ * letzte Messung meldet dann zu oft eine Veränderung (bei vier Messungen in
+ * rund 14 statt 5 %). Zahlen und Varianten zur Entscheidung:
+ * docs/sprint/OFFEN-AENDERUNGSREGEL.md.
  */
 export function typicalErrorPercent(results: StoredResult[], testSlug: string, device?: string | null, like?: StoredResult): number | null {
   return typicalErrorOfSeries(comparableResults(results, testSlug, device, like).filter((r) => r.score !== 0).map((r) => r.score as number))

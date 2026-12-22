@@ -1,6 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import { MIN_TREND_POINTS } from '@/domain/analytics'
 import { comparableResults, typicalErrorPercent } from '@/domain/change'
+import { studentT975 } from '@/domain/studentT'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -14,9 +15,16 @@ import type { StoredResult } from '@/lib/store/localStore'
  * WIE GERECHNET WIRD: dieselbe Regression wie in `testTrend` (analytics.ts),
  * nur wird die Gerade nicht als Steigung ausgegeben, sondern am Stichtag
  * abgelesen. Um den Punkt liegt ein Band aus der EIGENEN Streuung dieses
- * Athleten in diesem Test (change.ts): ±1,96 typische Abweichungen. Es sagt
- * nicht «so wird es», sondern «innerhalb dieses Bandes lässt sich der Wert
- * am Stichtag von heute aus nicht enger eingrenzen».
+ * Athleten in diesem Test: das 95-%-Vorhersageintervall der Geraden,
+ * t(0,975; n − 2) · s · √(1 + 1/n + (x − x̄)²/Sxx), mit s aus den Abständen
+ * der Messungen von der Geraden. Darin steckt die Tagesschwankung der
+ * nächsten Messung UND die Unsicherheit der Geraden selbst — die wächst mit
+ * dem Abstand zum Stichtag und ist bei wenigen Messungen gross. Bis dahin
+ * galt ±1,96 typische Abweichungen ohne die Gerade: das Band hielt statt
+ * 95 % bei vier Messungen nur 44–74 % (`scripts/aenderungsregelSim.ts`,
+ * docs/sprint/OFFEN-AENDERUNGSREGEL.md). Es sagt nicht «so wird es», sondern
+ * «innerhalb dieses Bandes lässt sich der Wert am Stichtag von heute aus
+ * nicht enger eingrenzen».
  *
  * WAS HIER NICHT PASSIERT: keine Hochrechnung über den doppelten Zeitraum
  * hinaus, den die Messungen abdecken, und nie über ein Jahr — eine Gerade
@@ -42,9 +50,9 @@ export interface FormProjection {
   verdict: ProjectionVerdict
   /** Der abgelesene Wert am Stichtag, in der Einheit des Tests. */
   projected: number | null
-  /** Unter- und Obergrenze aus der eigenen Streuung. Null, solange sie unbekannt ist. */
+  /** Unter- und Obergrenze (95 %) für die Messung am Stichtag. Null, solange die eigene Streuung unbekannt ist. */
   band: [number, number] | null
-  /** Die typische Abweichung in Prozent, aus der das Band stammt. */
+  /** Die typische Abweichung in Prozent (change.ts); ohne sie gibt es kein Band. */
   typicalErrorPercent: number | null
   /** Letzter gemessener Wert. */
   latest: number | null
@@ -63,8 +71,6 @@ export interface FormProjection {
 export const MAX_HORIZON_FACTOR = 2
 /** Absolute Obergrenze des Horizonts in Tagen. */
 export const MAX_HORIZON_DAYS = 365
-/** Breite des Bandes in typischen Abweichungen (zweiseitig 95 %). */
-export const BAND_Z = 1.96
 
 const empty = (
   testSlug: string,
@@ -137,17 +143,18 @@ export function projectForm(
   const slope = sxy / sxx
   const intercept = meanY - slope * meanX
   const xTarget = (target - t0) / 86_400_000
-  const projected = Math.round((intercept + slope * xTarget) * 100) / 100
+  const atTarget = intercept + slope * xTarget
+  const projected = Math.round(atTarget * 100) / 100
   const rSquared = syy === 0 ? 1 : Math.max(0, Math.min(1, (sxy * sxy) / (sxx * syy)))
 
   const typical = typicalErrorPercent(results, testSlug)
+  const residualVariance = values.reduce((sum, y, i) => sum + (y - intercept - slope * days[i]) ** 2, 0) / (n - 2)
+  const half = studentT975(n - 2) * Math.sqrt(residualVariance * (1 + 1 / n + (xTarget - meanX) ** 2 / sxx))
+  // Wiederholungen, Zeiten oder Lasten unter null gibt es nicht — ein breites Band endet dort.
+  const field = test.fields.find((f) => f.key === test.primaryMetric)
+  const floor = atTarget >= 0 && field?.min != null && field.min >= 0 ? 0 : -Infinity
   const band: [number, number] | null =
-    typical == null
-      ? null
-      : [
-          Math.round(projected * (1 - (BAND_Z * typical) / 100) * 100) / 100,
-          Math.round(projected * (1 + (BAND_Z * typical) / 100) * 100) / 100,
-        ]
+    typical == null ? null : [Math.round(Math.max(floor, atTarget - half) * 100) / 100, Math.round((atTarget + half) * 100) / 100]
 
   let goalOutlook: GoalOutlook | null = null
   if (goal != null && Number.isFinite(goal)) {

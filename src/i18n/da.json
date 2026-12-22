@@ -1583,7 +1583,7 @@
       "unclear": "Mål {{goal}} åbent — båndet går hen over det"
     },
     "noProjection": "En fremskrivning kræver tre målinger over tid pr. test — og dagen må ikke ligge længere væk, end målingerne rækker.",
-    "assumption": "Fremskrivningen antager, at intet ændrer sig. Det er netop dens udsagn: her ender det, hvis intet ændrer sig. Båndet er din egen variation."
+    "assumption": "Fremskrivningen antager, at intet ændrer sig. Det er netop dens udsagn: her ender det, hvis intet ændrer sig. Båndet kommer af din egen variation: jo længere væk dagen er, og jo færre målinger der er, desto bredere bliver det."
   },
   "between": {
     "title": "Mellem tests",
