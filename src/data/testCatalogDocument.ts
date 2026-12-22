@@ -395,8 +395,8 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     name: { de: 'Bergauflauf', en: 'Uphill run test' },
     shortName: { de: 'Bergauf', en: 'Uphill' },
     summary: {
-      de: 'Steigleistung in Höhenmetern je Stunde. Am Berg entscheidet sie über die Zeit, und sie lässt sich aus einer Flachbestzeit nicht ableiten.',
-      en: 'Climbing performance in vertical metres per hour. On a climb it decides the time, and it cannot be derived from a flat personal best.',
+      de: 'Steigleistung in Höhenmetern je Stunde. Sie lässt sich aus einer Flachbestzeit nicht ableiten.',
+      en: 'Climbing performance in vertical metres per hour. It cannot be derived from a flat personal best.',
     },
     instructions: {
       de: 'Eine feste Steigung wählen und beibehalten. Distanz und Höhenmeter eintragen; daraus wird die Steigleistung gerechnet. Ein Wechsel der Strecke macht den Verlauf wertlos — die Steigung geht unmittelbar in das Ergebnis ein.',
@@ -427,8 +427,8 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     name: { de: 'Bergablauf', en: 'Downhill run test' },
     shortName: { de: 'Bergab', en: 'Downhill' },
     summary: {
-      de: 'Die exzentrische Seite des Geländelaufs. Sie begrenzt lange Trailrennen häufiger als die Steigleistung und wird selten gemessen.',
-      en: 'The eccentric side of trail running. It limits long trail races more often than climbing does, and is rarely measured.',
+      de: 'Die exzentrische Seite des Geländelaufs.',
+      en: 'The eccentric side of trail running.',
     },
     instructions: {
       de: 'Dieselbe Strecke wie beim Bergauflauf, in umgekehrter Richtung, kontrolliert schnell. Nicht in der Woche vor einem Wettkampf durchführen: die exzentrische Belastung braucht mehrere Tage Erholung. Bei Beschwerden abbrechen.',

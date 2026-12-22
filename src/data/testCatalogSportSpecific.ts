@@ -103,8 +103,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Special Judo Fitness Test', en: 'Special judo fitness test' },
     shortName: { de: 'SJFT', en: 'SJFT' },
     summary: {
-      de: 'Der etablierteste sportartspezifische Test im Kampfsport. Bildet die Wettkampfstruktur unmittelbar ab: wiederholte maximale Würfe mit unvollständiger Erholung.',
-      en: 'The most established sport-specific test in combat sports. It mirrors the competition structure directly: repeated maximal throws with incomplete recovery.',
+      de: 'Sportartspezifischer Test im Kampfsport. Bildet die Wettkampfstruktur unmittelbar ab: wiederholte maximale Würfe mit unvollständiger Erholung.',
+      en: 'A sport-specific test in combat sports. It mirrors the competition structure directly: repeated maximal throws with incomplete recovery.',
     },
     instructions: {
       de: 'Drei Serien Ippon-seoi-nage auf zwei Partner: 15 s, 30 s, 30 s, dazwischen jeweils 10 s Pause. Herzfrequenz direkt nach der letzten Serie und nach einer Minute Pause erfassen. Der Index ist die Summe beider Herzfrequenzen geteilt durch die Zahl aller Würfe — je kleiner, desto besser.',
@@ -143,8 +143,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Griffkraft (Handdynamometer)', en: 'Grip strength (dynamometer)' },
     shortName: { de: 'Griffkraft', en: 'Grip' },
     summary: {
-      de: 'Maximale isometrische Griffkraft. In allen Griffkampfsportarten regelmässig leistungsbegrenzend und in keiner Wettkampfleistung enthalten.',
-      en: 'Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.',
+      de: 'Maximale isometrische Griffkraft.',
+      en: 'Maximal isometric grip strength.',
     },
     instructions: {
       de: 'Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus.',
@@ -302,8 +302,8 @@ const loadedTask = (
 export const LOADED_TESTS: TestBlueprint[] = [
   loadedTask(
     'farmers_carry', 520, 'Farmers Carry', 'Farmers carry', 'Carry', 5, 900,
-    'Tragen unter Last über eine feste Strecke. Zusammengesetzte Aufgabe aus Griff-, Rumpf- und Beinarbeit — in Hybrid und Einsatzdienst regelmässig die begrenzende Grösse.',
-    'Carrying under load over a set distance. A composite task of grip, trunk and leg work — regularly the limiting quantity in hybrid and duty contexts.',
+    'Tragen unter Last über eine feste Strecke. Zusammengesetzte Aufgabe aus Griff-, Rumpf- und Beinarbeit.',
+    'Carrying under load over a set distance. A composite task of grip, trunk and leg work.',
     'Zwei gleiche Gewichte, aufrechter Gang, keine Ablage. Last und Strecke müssen zwischen zwei Messungen gleich sein, sonst ist die Zeit nicht vergleichbar.',
     'Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.',
     'Zwei Kurzhanteln oder Farmers-Griffe, vermessene Strecke',
@@ -322,8 +322,8 @@ export const LOADED_TESTS: TestBlueprint[] = [
   ),
   loadedTask(
     'sled_drag', 522, 'Sled Drag / Ziehen', 'Sled drag', 'Sled Drag', 5, 600,
-    'Ziehen einer Last, rückwärts oder am Gurt. Bildet die Rettungs- und Bergebewegung im Einsatzdienst am direktesten ab.',
-    'Dragging a load, backwards or on a harness. The closest representation of a rescue or extraction movement in duty contexts.',
+    'Ziehen einer Last, rückwärts oder am Gurt. Bildet die Rettungs- und Bergebewegung im Einsatzdienst ab.',
+    'Dragging a load, backwards or on a harness. It represents a rescue or extraction movement in duty contexts.',
     'Last über eine vermessene Strecke ziehen, ohne abzusetzen. Zugrichtung und Untergrund gehören in die Notiz.',
     'Drag the load over a measured distance without stopping. Direction of pull and surface belong in the note.',
     'Schlitten oder Gurtsystem, Gewichte, vermessene Strecke',
@@ -332,8 +332,8 @@ export const LOADED_TESTS: TestBlueprint[] = [
   ),
   loadedTask(
     'stair_climb', 523, 'Treppensteigen unter Last', 'Loaded stair climb', 'Treppe', 10, 1200,
-    'Steigen unter Zusatzlast. Für Feuerwehr und Rettungsdienst die tätigkeitsnächste Belastung überhaupt.',
-    'Climbing under added load. For firefighting and EMS the closest load to the actual task.',
+    'Steigen unter Zusatzlast.',
+    'Climbing under added load.',
     'Feste Stockwerkszahl mit fester Zuladung, ohne Pause. Stockwerke, Last und ob mit Atemschutz getragen wurde in der Notiz festhalten.',
     'A fixed number of floors with fixed load, without pause. Record floors, load and whether breathing apparatus was worn.',
     'Treppenhaus, Gewichtsweste oder Ausrüstung',
@@ -395,8 +395,8 @@ export const HYBRID_TESTS: TestBlueprint[] = [
     name: { de: 'Burpee Broad Jump 80 m', en: 'Burpee broad jump 80 m' },
     shortName: { de: 'Burpee Jump', en: 'Burpee jump' },
     summary: {
-      de: 'Verbindet Schnellkraft mit Kraftausdauer unter hoher Atemlast. Die Station, die im Hybridformat am stärksten auf beide Achsen gleichzeitig zieht.',
-      en: 'Combines power with strength endurance under high respiratory load. The station that draws on both axes simultaneously more than any other.',
+      de: 'Verbindet Schnellkraft mit Kraftausdauer unter hoher Atemlast.',
+      en: 'Combines power with strength endurance under high respiratory load.',
     },
     instructions: {
       de: '80 m im Wechsel aus Burpee und Weitsprung aus dem Stand, auf Zeit. Brust und Oberschenkel müssen den Boden berühren.',
@@ -555,8 +555,8 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
     name: { de: 'Spitzenleistung 5 s', en: 'Peak power 5 s' },
     shortName: { de: 'Peak Power', en: 'Peak power' },
     summary: {
-      de: 'Maximale Leistung über fünf Sekunden aus dem Rollen. Im Bahnradsport die zentrale Grösse, auf der Strasse entscheidend für den Zielsprint.',
-      en: 'Maximal power over five seconds from a rolling start. The central quantity in track cycling and decisive for the finish sprint on the road.',
+      de: 'Maximale Leistung über fünf Sekunden aus dem Rollen.',
+      en: 'Maximal power over five seconds from a rolling start.',
     },
     instructions: {
       de: 'Drei Versuche mit vollständiger Erholung dazwischen. Aus dem Rollen antreten, nicht aus dem Stand — sonst misst man die Anfahrt statt der Spitzenleistung.',
@@ -637,8 +637,8 @@ export const SWIM_TESTS: TestBlueprint[] = [
       [['pool'], ['stopwatch']],
   ),
   timeTrial(
-    'swim_400m', 561, 400, 200, 3600, '400 m Schwimmen', '400 m swim', '400 m', 'Die gebräuchlichste Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung.',
-    'The most common distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.',
+    'swim_400m', 561, 400, 200, 3600, '400 m Schwimmen', '400 m swim', '400 m', 'Eine Distanz zur Beurteilung der Grundlagenausdauer im Wasser. Lang genug für einen klaren Schwellenanteil, kurz genug für eine regelmässige Wiederholung.',
+    'A distance for assessing aerobic base in the water. Long enough for a clear threshold share, short enough to repeat regularly.',
     'Gleichmässig eingeteilt, maximale Zeit. Bahnlänge und ob mit Neoprenanzug geschwommen wurde gehören in die Notiz.',
     'Evenly paced, maximal effort. Pool length and whether a wetsuit was worn belong in the note.',
     'Schwimmbahn, Stoppuhr', 'Pool lane, stopwatch',
