@@ -5,7 +5,8 @@ import { changeReport, comparableResults } from '../src/domain/change'
 import { personalBests } from '../src/domain/historyQuery'
 import { comparableByProtocol, isOutdatedProtocol, revisedVersionOf } from '../src/domain/protocolRevision'
 import { selectForResult } from '../src/domain/referenceSelection'
-import { protocolInfoSchema, type StoredResult } from '../src/lib/store/schema'
+import type { StoredResult } from '../src/lib/store/localStore'
+import { protocolInfoSchema } from '../src/lib/store/schema'
 
 /**
  * Messungen nach der früheren Anleitung (SJFT 12 m, SWFT 30 s Pause,
@@ -67,7 +68,9 @@ test('keine Referenz für Messungen nach der früheren Anleitung', () => {
 test('Oberfläche: Hinweis am alten Ergebnis, neue Eingabe trägt die Version', async ({ page }) => {
   await openGuest(page)
   await page.goto('/tests/gi_grip_hang')
-  await page.getByRole('spinbutton', { name: 'Zeit' }).fill('41')
+  // Haltezeit in Minuten und Sekunden.
+  await page.getByRole('spinbutton', { name: 'Zeit' }).fill('0')
+  await page.getByRole('spinbutton', { name: 'sek' }).fill('41')
   await page.getByRole('checkbox', { name: /Leistungsgrenze/ }).check()
   await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
   await page.waitForURL(/\/ergebnis\//)
