@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { parseActiveWorkout, type ActiveWorkout } from '@/domain/activeWorkout'
-import { readSyncOwner } from '@/lib/supabase/syncState'
+import { readSyncOwner, tabAccount } from '@/lib/supabase/syncState'
 
 /**
  * Zwischenstand der laufenden Einheit auf diesem Gerät (`domain/activeWorkout.ts`).
@@ -18,12 +18,6 @@ import { readSyncOwner } from '@/lib/supabase/syncState'
 const KEY = 'kydon.workout.active.v1'
 const EVENT = 'kydon:active-workout'
 
-let account: string | null = null
-/** Das Konto, unter dem dieser Reiter geöffnet wurde (`store/foreignStore.ts`). */
-export function workoutsFor(user: string | null): void {
-  account = user
-}
-
 let person: string | null = null
 /** Wer gerade gewählt ist: mit dieser Person beginnt die nächste Einheit. */
 export function workoutPerson(id: string): void {
@@ -32,6 +26,7 @@ export function workoutPerson(id: string): void {
 
 function keyNow(): string {
   const owner = readSyncOwner()
+  const account = tabAccount()
   return account && owner && owner !== account ? `${KEY}:${account}` : KEY
 }
 

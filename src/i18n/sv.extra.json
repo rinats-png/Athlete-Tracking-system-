@@ -4757,6 +4757,7 @@
     "unsentUnknown_other": "På den här enheten fanns en sparad kopia från {{date}} med {{count}} poster. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
     "foreign": {
       "window": "Det här fönstret är fortfarande öppet för det tidigare kontot, men nu är ett annat konto inloggat. Här sparas inget mer i datan. Säkra det du har skrivit in med ”Spara” och ladda sedan om fönstret.",
+      "hidden": "Appen visar hälsouppgifter och uppgifter om mående i den här datan bara för kontot som den tillhör.",
       "begin": "Börja med egen data",
       "beginHint": "Den nuvarande datan blir kvar på enheten som en sparad kopia för sitt konto.",
       "copies": "Till dina sparade kopior",

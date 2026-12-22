@@ -4757,6 +4757,7 @@
     "unsentUnknown_other": "This device held a saved copy from {{date}} with {{count}} entries. It is not known which account it belongs to, so it was not used and is not synced. If it is yours, save it as a file and import it in your profile.",
     "foreign": {
       "window": "This window is still open for the previous account, but a different one is signed in now. Nothing more is saved to the records here. Keep your entry with “Save”, then reload the window.",
+      "hidden": "The app shows health details and well-being entries from this data only to the account it belongs to.",
       "begin": "Start your own records",
       "beginHint": "The existing records stay on this device as a saved copy for their account.",
       "copies": "Go to your saved copies",

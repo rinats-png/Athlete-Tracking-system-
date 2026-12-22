@@ -168,6 +168,18 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   nicht verloren: sie liegt als Sicherung für das Konto da, unter dem der Reiter
   geöffnet wurde (`foreignKeep.ts`). «Eigenen Bestand beginnen» sichert zuerst
   den fremden Bestand für sein Konto und gibt danach den Speicher frei.
+  Gesundheitsangaben und Gesundheitsnahes zeigt der Hinweisfall nicht
+  (`withoutPrivate`); im Bestand selbst bleiben sie.
+- **Tor für alle anderen Schreibaufrufe** (`supabase/outgoing.ts`): Kalender-Abo,
+  Push, Planzuweisung, Freigaben, KI-Texte, Kasse. `outgoing('store')` für
+  Inhalte aus dem Bestand: er muss dem angemeldeten Konto gehören.
+  `outgoing('account')` für Handlungen am Konto selbst (widerrufen, abbestellen):
+  die darf auch, wer vor einem fremden Bestand sitzt, aber nicht aus einem
+  Reiter, der noch unter einem anderen Konto offen steht. Geschrieben wird über
+  `send`, das unmittelbar vor der Anfrage noch einmal prüft. Was auf Netz wartet
+  (Widerruf der KI-Einwilligung), trägt sein Konto und wartet auf genau dieses.
+  `tests/ausgehend.spec.ts` durchsucht den Quelltext: ein neuer Schreibaufruf
+  ohne Tor fällt dort auf.
 - **Bindung:** Ein Lauf gilt für Konto, Pool und Räumungsstand
   (`kydon.sync.epoch`), mit denen er begann, und prüft sie vor jedem
   Vergleichen, Speichern und Schreiben. Der Räumungsstand wechselt, sobald der
@@ -409,6 +421,7 @@ Edge Functions →  _shared · Datenbank
   (`getSupabase().from(…)`, `.rpc(…)`). Sie gehen über eine Funktion in
   `src/lib/…`. Bekannte Ausnahme: `features/admin/useIsAdmin.ts` — beim
   nächsten Anfassen nach `lib/supabase/analyticsAdmin.ts` ziehen.
+- Ausser dem Abgleich schreibt nichts am Tor `lib/supabase/outgoing.ts` vorbei (§5).
 - Bildschirme schreiben nie selbst in `localStorage` für Fachdaten; nur über
   den Store. Einstellungen (`kydon.theme`, `kydon.locale` …) sind erlaubt.
 - Der Client schreibt nie in `entitlements`, `coach_usage`, `teams`,

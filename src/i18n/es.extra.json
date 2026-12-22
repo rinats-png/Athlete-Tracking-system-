@@ -4757,6 +4757,7 @@
     "unsentUnknown_other": "Este dispositivo tenía una copia del {{date}} con {{count}} entradas. No se sabe a qué cuenta pertenece, así que no se ha usado ni se sincroniza. Si es tuya, guárdala como archivo e impórtala en tu perfil.",
     "foreign": {
       "window": "Esta ventana sigue abierta con la cuenta anterior, pero ahora hay otra cuenta con la sesión iniciada. Aquí ya no se guarda nada en los datos. Asegura tu entrada con «Guardar» y vuelve a cargar la ventana.",
+      "hidden": "La app muestra los datos de salud y bienestar de estos registros solo a la cuenta a la que pertenecen.",
       "begin": "Empezar tus propios datos",
       "beginHint": "Los datos actuales se quedan en este dispositivo como copia para su cuenta.",
       "copies": "Ver tus copias",

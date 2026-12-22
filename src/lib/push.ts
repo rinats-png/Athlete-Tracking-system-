@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
+import { outgoing } from '@/lib/supabase/outgoing'
 
 /**
  * Push-Benachrichtigungen (Web Push).
@@ -129,18 +130,16 @@ export async function enablePush(locale: string): Promise<PushState> {
       applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
     }))
   const json = subscription.toJSON()
-  const supabase = await getSupabase()
-  if (!supabase || !json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return 'off'
-  const { error } = await supabase.from('push_subscriptions').upsert(
-    {
-      user_id: userId,
-      endpoint: json.endpoint,
-      p256dh: json.keys.p256dh,
-      auth: json.keys.auth,
-      locale: locale.slice(0, 2),
-    },
-    { onConflict: 'endpoint' },
-  )
+  const out = await outgoing('account')
+  if (!out.ok || out.userId !== userId || !json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return 'off'
+  const row = {
+    user_id: userId,
+    endpoint: json.endpoint,
+    p256dh: json.keys.p256dh,
+    auth: json.keys.auth,
+    locale: locale.slice(0, 2),
+  }
+  const { error } = await out.send((supabase) => supabase.from('push_subscriptions').upsert(row, { onConflict: 'endpoint' }))
   if (error) return 'off'
   writeFlag(true)
   window.dispatchEvent(new Event(PUSH_CHANGED))
@@ -148,21 +147,19 @@ export async function enablePush(locale: string): Promise<PushState> {
 }
 
 export async function disablePush(): Promise<PushState> {
+  const out = await outgoing('account')
   writeFlag(false)
   if (!pushSupported()) return 'unsupported'
   const registration = await navigator.serviceWorker.getRegistration()
   const subscription = await registration?.pushManager.getSubscription()
   if (subscription) {
-    const supabase = await getSupabase()
-    await supabase?.from('push_subscriptions').delete().eq('endpoint', subscription.endpoint)
+    if (out.ok) await out.send((supabase) => supabase.from('push_subscriptions').delete().eq('endpoint', subscription.endpoint))
     await subscription.unsubscribe().catch(() => false)
   }
-  const supabase = await getSupabase()
-  const userId = await currentUserId()
-  if (supabase && userId) {
-    await supabase.from('push_due').delete().eq('user_id', userId)
-    await supabase.from('push_agenda').delete().eq('user_id', userId)
-    await supabase.from('push_training').delete().eq('user_id', userId)
+  if (out.ok) {
+    await out.send((supabase) => supabase.from('push_due').delete().eq('user_id', out.userId))
+    await out.send((supabase) => supabase.from('push_agenda').delete().eq('user_id', out.userId))
+    await out.send((supabase) => supabase.from('push_training').delete().eq('user_id', out.userId))
   }
   return 'off'
 }
@@ -173,17 +170,17 @@ export async function disablePush(): Promise<PushState> {
  */
 export async function syncPushDue(dueOn: string | null): Promise<void> {
   if (!readFlag()) return
-  const userId = await currentUserId()
-  const supabase = await getSupabase()
-  if (!userId || !supabase) return
+  const out = await outgoing('store')
+  if (!out.ok) return
+  const { supabase, userId } = out
   if (!dueOn) {
-    await supabase.from('push_due').delete().eq('user_id', userId)
+    await out.send((db) => db.from('push_due').delete().eq('user_id', userId))
     return
   }
   const dueAt = new Date(`${dueOn}T09:00:00`).toISOString()
   const { data } = await supabase.from('push_due').select('due_at').eq('user_id', userId).maybeSingle()
   if (data && new Date(data.due_at).toISOString() === dueAt) return
-  await supabase.from('push_due').upsert({ user_id: userId, due_at: dueAt, sent_for: null })
+  await out.send((db) => db.from('push_due').upsert({ user_id: userId, due_at: dueAt, sent_for: null }))
 }
 
 /**
@@ -192,17 +189,17 @@ export async function syncPushDue(dueOn: string | null): Promise<void> {
  */
 export async function syncPushAgenda(kind: 'competition' | 'assessment', notifyOn: string | null): Promise<void> {
   if (!readFlag()) return
-  const userId = await currentUserId()
-  const supabase = await getSupabase()
-  if (!userId || !supabase) return
+  const out = await outgoing('store')
+  if (!out.ok) return
+  const { supabase, userId } = out
   if (!notifyOn) {
-    await supabase.from('push_agenda').delete().eq('user_id', userId).eq('kind', kind)
+    await out.send((db) => db.from('push_agenda').delete().eq('user_id', userId).eq('kind', kind))
     return
   }
   const dueAt = new Date(`${notifyOn}T09:00:00`).toISOString()
   const { data } = await supabase.from('push_agenda').select('due_at').eq('user_id', userId).eq('kind', kind).maybeSingle()
   if (data && new Date(data.due_at).toISOString() === dueAt) return
-  await supabase.from('push_agenda').upsert({ user_id: userId, kind, due_at: dueAt, sent_for: null })
+  await out.send((db) => db.from('push_agenda').upsert({ user_id: userId, kind, due_at: dueAt, sent_for: null }))
 }
 
 /**
@@ -214,14 +211,14 @@ export async function syncPushAgenda(kind: 'competition' | 'assessment', notifyO
  */
 export async function syncPushTraining(instants: Date[]): Promise<boolean> {
   if (!readFlag()) return false
-  const userId = await currentUserId()
-  const supabase = await getSupabase()
-  if (!userId || !supabase) return false
+  const out = await outgoing('store')
+  if (!out.ok) return false
+  const { userId } = out
   const wanted = [...new Set(instants.filter((d) => !Number.isNaN(d.getTime())).map((d) => d.toISOString()))].sort().slice(0, 20)
-  const { error: delError } = await supabase.from('push_training').delete().eq('user_id', userId)
+  const { error: delError } = await out.send((db) => db.from('push_training').delete().eq('user_id', userId))
   if (delError) return false
   if (wanted.length === 0) return true
-  const { error } = await supabase.from('push_training').insert(wanted.map((due_at) => ({ user_id: userId, due_at })))
+  const { error } = await out.send((db) => db.from('push_training').insert(wanted.map((due_at) => ({ user_id: userId, due_at }))))
   return !error
 }
 
@@ -237,11 +234,11 @@ export async function readTopics(): Promise<PushTopic[]> {
 }
 
 export async function saveTopics(topics: PushTopic[]): Promise<boolean> {
-  const supabase = await getSupabase()
+  const out = await outgoing('account')
   const registration = await navigator.serviceWorker?.getRegistration()
   const subscription = await registration?.pushManager.getSubscription()
-  if (!supabase || !subscription) return false
-  const { error } = await supabase.from('push_subscriptions').update({ topics }).eq('endpoint', subscription.endpoint)
+  if (!out.ok || !subscription) return false
+  const { error } = await out.send((supabase) => supabase.from('push_subscriptions').update({ topics }).eq('endpoint', subscription.endpoint))
   return !error
 }
 
@@ -255,19 +252,18 @@ export async function readNotifyCoach(): Promise<boolean> {
 }
 
 export async function saveNotifyCoach(on: boolean): Promise<boolean> {
-  const supabase = await getSupabase()
-  const userId = await currentUserId()
-  if (!supabase || !userId) return false
-  const { error } = await supabase.from('push_prefs').upsert({ user_id: userId, notify_coach: on })
+  const out = await outgoing('account')
+  if (!out.ok) return false
+  const { error } = await out.send((supabase) => supabase.from('push_prefs').upsert({ user_id: out.userId, notify_coach: on }))
   return !error
 }
 
 type SendResult = { ok: boolean; status: number; sent?: number; recipients?: number; skipped?: string }
 
 async function invoke(body: Record<string, unknown>): Promise<SendResult> {
-  const supabase = await getSupabase()
-  if (!supabase) return { ok: false, status: 0 }
-  const { data, error } = await supabase.functions.invoke('push', { body })
+  const out = await outgoing('account')
+  if (!out.ok) return { ok: false, status: 0 }
+  const { data, error } = await out.send((supabase) => supabase.functions.invoke('push', { body }))
   if (error) {
     const status = (error as { context?: { status?: number } }).context?.status ?? 0
     return { ok: false, status }
