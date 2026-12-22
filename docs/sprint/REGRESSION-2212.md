@@ -154,3 +154,24 @@ Demobestand angepasst wird oder die Demo diese Fläche ohne Rangfolge zeigt. Der
 
 Der Speicherfall in `r12Performance` misst 200 Hantelweg-Einträge (unter einem Zehntel der Quote). Zulässig sind nach dem
 Zusammenführen 600; das wäre rechnerisch rund das Dreifache und ist nicht eigens geprüft.
+
+## Ladezeit vor und nach der Aufteilung des Startpakets
+
+Gemessen direkt um die Zusammenführung `c14adfb7` (vorher `94cd7fa1`), gegengeprüft mit `e1700171` und `754a089a`
+(gleiche Werte). Chromium, Telefonformat, CPU 4-fach gedrosselt, Netz 150 ms Verzögerung und 1,6 Mbit/s, Service Worker
+gesperrt, Browser-Cache vor jeder Runde geleert (also erster Besuch), Demobestand, Median aus 5 Runden.
+Zeit bis die Überschrift des Bildschirms steht.
+
+| Weg | vorher | nachher | Unterschied |
+|---|---|---|---|
+| Kaltstart `/` | 3063 ms | 4896 ms | **+1833 ms** |
+| Wechsel `/diagnostik` | 48 ms | 376 ms | **+328 ms** |
+| Wechsel `/plan` | 719 ms | 842 ms | +123 ms |
+| Wechsel `/profil` | 1137 ms | 1205 ms | +68 ms (auf `754a089a`: 1141 ms) |
+| Wechsel `/tests/grip_strength/details` | 776 ms | 839 ms | +63 ms |
+| Wechsel `/suche`, `/verlauf`, `/team` | 545 / 747 / 101 ms | 577 / 770 / 106 ms | +5 bis +32 ms |
+
+Das Startpaket ist nur von 445 auf 405 KB (gzip) geschrumpft. Die Startseite wird seither selbst nachgeladen; die
+Verzögerung beim Start kommt vermutlich daher, dass dieses Teilpaket und der Zusatzteil des Wörterbuchs erst nach dem
+Startpaket angefordert werden. Diese Ursache ist nicht einzeln nachgemessen. Nicht gemessen: Folgebesuche mit aktivem
+Service Worker, dort liegen die Teilpakete im Cache und der Netzanteil entfällt. Nichts umgebaut.
