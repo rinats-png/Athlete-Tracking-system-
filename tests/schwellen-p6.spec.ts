@@ -8,6 +8,7 @@ import { createOwnBlock } from '../src/domain/trainingBlock'
 import { blockText } from '../src/features/plan/planText'
 import { allEmphasis } from '../src/domain/emphasis'
 import { PROGRESSION_RULES } from '../src/data/progressionRules'
+import { recentLastSets } from '../src/domain/progression'
 
 /** Schwellenvorschläge, Paket 6 (docs/forschung/schwellen/vorschlaege.md). */
 
@@ -105,4 +106,14 @@ test.describe('Vorschlag 78: 2-für-2 fordert nicht zum Steigern auf', () => {
       expect(text(lang, 'setlog.progression.source'), lang).toContain('NSCA')
     }
   })
+})
+
+test('Vorschlag 78, Nebenfund: ein Drop-Satz ist nicht der letzte Arbeitssatz', () => {
+  const set = (n: number, reps: number, kind?: 'warmup' | 'drop') => ({ part: 0, exerciseId: 'X', name: 'X', set: n, reps, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null, ...(kind ? { kind } : {}) })
+  const blocks = [{ completions: [
+    { day: '2026-10-23', sets: [set(1, 8), set(2, 8), set(3, 14, 'drop')] },
+    { day: '2026-10-20', sets: [set(1, 12, 'drop')] },
+  ] }] as never
+  // Ohne Arbeitssatz zählt die Einheit nicht.
+  expect(recentLastSets('X', blocks, 2)).toEqual([{ day: '2026-10-23', reps: 8 }])
 })

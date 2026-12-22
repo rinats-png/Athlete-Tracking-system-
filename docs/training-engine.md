@@ -243,4 +243,4 @@ Quelle — ausdrücklich keine Empfehlung, und nur bei sauberer Technik. Um wie 
 gesteigert wird, entscheidet der Mensch; die Steigerungsbeträge der Quelle
 sind nicht übernommen, solange der Volltext nicht gegengelesen ist.
 Ziel ist die obere Zahl der geplanten Wiederholungen («6–8» → 8),
-Aufwärmsätze zählen nicht (`src/domain/progression.ts`).
+Aufwärm- und Drop-Sätze zählen nicht (`src/domain/progression.ts`).
