@@ -19,7 +19,6 @@ for (const [name, km] of [
   ['ein Wert von fünf mit drei Nachkommastellen', ['10,02', '8,41', '5,125', '6,30', '7,77']],
 ] as const) {
   test(`M-D02: deutscher Export mit Dezimalkomma, ${name}`, async ({ page }) => {
-    test.fail(true, 'Mangel M-D02: Komma mit genau drei Ziffern dahinter gilt immer als Tausendertrennung (activityImport.ts readNumber)')
     await openDemo(page)
     await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
     const zeilen = km.map((d, i) => `2026-12-0${i + 1} 08:00:00;Laufen;L${i};${d};00:40:00;150`)

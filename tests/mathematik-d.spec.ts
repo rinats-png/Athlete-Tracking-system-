@@ -356,7 +356,6 @@ test('D-07 Zahlen und Dauern aus CSV', () => {
 })
 
 test('D-08 führende Null ist kein Tausenderpunkt (M-D02)', () => {
-  test.fail(true, 'Mangel M-D02: «0,850» wird zu 850')
   near(readNumber('0,850'), 0.85, 1e-12, 'M-D02')
 })
 
