@@ -1645,6 +1645,14 @@ const levelOf = (p: number) => (p >= 97.7 ? 'elite' : p >= 84.1 ? 'very_good' : 
 test.describe('Vergleichsliste der Bewertung', () => {
   const KEYS = ['previous', 'baseline', 'average', 'best', 'longterm', 'reference', 'sport', 'organisation']
 
+  test('A-80c Durchschnitt erst ab der fünften Messung (LEISTUNGSBEWERTUNG Nr. 4)', () => {
+    const available = [3, 4, 5].map((n) => {
+      const list = Array.from({ length: n }, (_, d) => res('plank_hold', 90 + d, d * 7))
+      return assessPerformance(list, list[n - 1]).comparisons.find((c) => c.key === 'average')!.available
+    })
+    expect(available).toEqual([false, false, true])
+  })
+
   test('A-80 acht Vergleiche nach LEISTUNGSBEWERTUNG Nr. 1–6: eigene Messungen', () => {
     const r = rng(80)
     const verdicts = new Set<string>()
@@ -1694,7 +1702,8 @@ test.describe('Vergleichsliste der Bewertung', () => {
         expect([c.longterm.available, c.longterm.reason]).toEqual([false, 'too_few'])
       } else {
         judged('baseline', earlier.slice(0, 1))
-        judged('average', earlier.slice(-4))
+        // Unter fünf Messungen: eigener Fall M-A06.
+        if (n >= 5) judged('average', earlier.slice(-4))
       }
       const best = lower ? Math.min(...earlier) : Math.max(...earlier)
       own('best', [best])

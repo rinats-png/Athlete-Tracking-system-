@@ -2527,7 +2527,8 @@
       "band": "Konstgjort test",
       "bandText": "{{runs}} konstgjorda lopp med {{fps}} bilder/s och {{noise}} px brus; {{found}} av {{expected}} isättningar hittade.",
       "bandConditions": "Efterliknat som i den här videon: {{missing}} % saknade bilder, {{uncertain}} % osäkert igenkända ben.",
-      "bandFrontal": "{{runs}} syntetiska lopp framifrån/bakifrån med {{fps}} bilder/s och {{noise}} px brus; {{found}} analyserade."
+      "bandFrontal": "{{runs}} syntetiska lopp framifrån/bakifrån med {{fps}} bilder/s och {{noise}} px brus; {{found}} analyserade.",
+      "noBand": "KYDON-regel, inte vetenskapligt granskad: Om bildpunkterna är för oroliga eller för osäkra, eller om för många bilder saknas, visar vi inget värde. Annars skulle felmarginalen bli för smal."
     },
     "demo": {
       "button": "Exempel med en syntetisk löpare",
@@ -2649,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Bäckensnedställning, utslag",
-      "sub": "bildvinkel för höftlinjen, genomsnittlig rörelse över {{n}} dubbelsteg; en sned kamera förstorar den upp till 19 % – ingår i felet"
+      "sub": "Höftlinjens bildvinkel, medelrörelse över {{n}} dubbelsteg. KYDON-regel, inte vetenskapligt granskad: En sned kamera gör vinkeln för stor. Därför räknar vi med upp till 39 % fel."
     },
     "sections": {
       "title": "Början och slutet av videon",
@@ -4801,7 +4802,9 @@
       "motionEntries": "Rörelseanalyser",
       "calibrations": "Kamerakalibreringar",
       "referenceReps": "Egna referensrepetitioner"
-    }
+    },
+    "trimmed_one": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}.",
+    "trimmed_other": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}."
   },
   "sync": {
     "title": "Synkning med kontot",
@@ -5032,9 +5035,10 @@
         "wristsOverhead": "Händer över huvudet",
         "flight": "Fötter från golvet"
       },
+      "criterionNote": "KYDON-regel, inte vetenskapligt granskad: Kameran jämför bara ledpunkter. Det är inget domarbeslut och kan vara för generöst.",
       "criterionTally": "{{criterion}}: nått i {{yes}} av {{of}} rep",
       "criterion": {
-        "ipf_squat_depth": "Djup enligt IPF:s tävlingsregel"
+        "ipf_squat_depth": "Höftpunkt under knäpunkt"
       },
       "unreviewed": "Regel ej granskad · förhandsvisning",
       "say": {
@@ -5042,7 +5046,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Målet nått.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Tävlingsdjup inte nått."
+          "ipf_squat_depth": "{{count}}. Höftpunkten inte under knäpunkten."
         }
       },
       "flip": "Byt kamera",
@@ -5487,6 +5491,7 @@
       },
       "hints": "Tips",
       "noHints": "Inga tips i det här setet.",
+      "ruleNote": "KYDON-regel, inte vetenskapligt granskad: Om inspelningen är för osäker visar KYDON inget värde. Tips om rörelsen kommer oftast först efter två avvikande repetitioner.",
       "notCounted": "Inte räknade: {{count}}",
       "maybePartial": "{{count}} repetitioner registrerade. {{maybe}} till möjligen utförda (litet rörelseomfång). Lägg till med +1 om de hör till.",
       "history": "Tidigare pass",
@@ -5565,7 +5570,7 @@
     "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna sparas med planen.",
     "min": "min",
     "max": "max",
-    "none": "Ingen ändring möjlig: {{n}} positioner är vid sin gräns, {{open}} har inget intervall i sin regel.",
+    "none": "Ingen ändring möjlig. Vid gränsen: {{n}} (utan egen inställning uppåt högst 30 % över den ursprungliga planen; under ”Egna gränser per position” kan du tillåta mer). Utan intervall i regeln: {{open}}.",
     "preview": "{{n}} ändringar; {{limit}} positioner blir kvar eftersom de är vid sin gräns.",
     "bound": {
       "rule": "intervall för regeln ”{{rule}}” {{min}}–{{max}}, ogranskad",
@@ -6842,7 +6847,8 @@
       "same_as_previous": "Med två mätningar är det samma sak som den senaste mätningen.",
       "too_few": "Det kräver tre mätningar på olika dagar.",
       "no_sport": "Din idrott saknas i profilen.",
-      "no_organisation": "För det här testet finns inga krav från någon organisation inlagda."
+      "no_organisation": "För det här testet finns inga krav från någon organisation inlagda.",
+      "needs_five": "Från femte mätningen: jämförelse med medelvärdet av de fyra föregående."
     },
     "otherNote": "Det här visar var du står jämfört med gruppen. Det säger inget om din egen utveckling."
   },

@@ -2527,7 +2527,8 @@
       "band": "Kunstig prøve",
       "bandText": "{{runs}} kunstige løp med {{fps}} bilder/s og {{noise}} px støy; {{found}} av {{expected}} fotisett funnet.",
       "bandConditions": "Etterlignet som i denne videoen: {{missing}} % manglende bilder, {{uncertain}} % usikkert gjenkjente bein.",
-      "bandFrontal": "{{runs}} kunstige løp forfra/bakfra med {{fps}} bilder/s og {{noise}} px støy; {{found}} analysert."
+      "bandFrontal": "{{runs}} kunstige løp forfra/bakfra med {{fps}} bilder/s og {{noise}} px støy; {{found}} analysert.",
+      "noBand": "KYDON-regel, ikke vitenskapelig vurdert: Er bildepunktene for urolige eller for usikre, eller mangler det for mange bilder, viser vi ingen verdi. Ellers ville feilmarginen bli for smal."
     },
     "demo": {
       "button": "Eksempel med en kunstig løper",
@@ -2649,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Bekkenskjevhet, utslag",
-      "sub": "bildevinkel av hoftelinjen, gjennomsnittlig bevegelse over {{n}} dobbeltskritt; et skrått kamera forstørrer den opptil 19 % – med i feilen"
+      "sub": "Hoftelinjens bildevinkel, gjennomsnittlig bevegelse over {{n}} dobbeltsteg. KYDON-regel, ikke vitenskapelig vurdert: Et skrått kamera gjør vinkelen for stor. Derfor regner vi med opptil 39 % feil."
     },
     "sections": {
       "title": "Start og slutt i videoen",
@@ -4801,7 +4802,9 @@
       "motionEntries": "Bevegelsesanalyser",
       "calibrations": "Kamerakalibreringer",
       "referenceReps": "Egne referanserepetisjoner"
-    }
+    },
+    "trimmed_one": "Testdager med mer enn 250 deltakere er kortet ned til 250: {{count}}.",
+    "trimmed_other": "Testdager med mer enn 250 deltakere er kortet ned til 250: {{count}}."
   },
   "sync": {
     "title": "Synkronisering med kontoen",
@@ -5032,9 +5035,10 @@
         "wristsOverhead": "Hender over hodet",
         "flight": "Føtter fra gulvet"
       },
+      "criterionNote": "KYDON-regel, ikke vitenskapelig vurdert: Kameraet sammenligner bare leddpunkter. Det er ingen dommeravgjørelse og kan være for mildt.",
       "criterionTally": "{{criterion}}: nådd i {{yes}} av {{of}} rep",
       "criterion": {
-        "ipf_squat_depth": "Dybde etter IPFs konkurranseregel"
+        "ipf_squat_depth": "Hoftepunkt under knepunkt"
       },
       "unreviewed": "Regel ikke gjennomgått · forhåndsvisning",
       "say": {
@@ -5042,7 +5046,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Målet nådd.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Konkurransedybde ikke nådd."
+          "ipf_squat_depth": "{{count}}. Hoftepunktet ikke under knepunktet."
         }
       },
       "flip": "Bytt kamera",
@@ -5487,6 +5491,7 @@
       },
       "hints": "Hint",
       "noHints": "Ingen hint i dette settet.",
+      "ruleNote": "KYDON-regel, ikke vitenskapelig vurdert: Er opptaket for usikkert, viser KYDON ingen verdi. Tips om bevegelsen kommer som regel først etter to avvikende repetisjoner.",
       "notCounted": "Ikke telt: {{count}}",
       "maybePartial": "{{count}} repetisjoner registrert. {{maybe}} til muligens utført (lite bevegelsesutslag). Legg til med +1 hvis de hører med.",
       "history": "Tidligere økter",
@@ -5565,7 +5570,7 @@
     "boundsNote": "Står feltet tomt, gjelder taket uten regel (±{{pct}} % rundt den opprinnelige verdien). Grensene lagres sammen med planen.",
     "min": "min.",
     "max": "maks.",
-    "none": "Ingen endring mulig: {{n}} posisjoner er ved grensen sin, {{open}} har ikke noe intervall i regelen sin.",
+    "none": "Ingen endring mulig. Ved grensen: {{n}} (uten egen innstilling oppover høyst 30 % over den opprinnelige planen; under «Egne grenser per posisjon» kan du tillate mer). Uten intervall i regelen: {{open}}.",
     "preview": "{{n}} endringer; {{limit}} posisjoner blir, fordi de er ved grensen sin.",
     "bound": {
       "rule": "intervall for regelen «{{rule}}» {{min}}–{{max}}, ikke kontrollert",
@@ -6842,7 +6847,8 @@
       "same_as_previous": "Med to målinger er det det samme som siste måling.",
       "too_few": "Det krever tre målinger på ulike dager.",
       "no_sport": "Idretten din mangler i profilen.",
-      "no_organisation": "Det er ikke lagt inn krav fra en organisasjon for denne testen."
+      "no_organisation": "Det er ikke lagt inn krav fra en organisasjon for denne testen.",
+      "needs_five": "Fra femte måling: sammenligning med gjennomsnittet av de fire forrige."
     },
     "otherNote": "Dette viser hvor du står sammenlignet med gruppen. Det sier ingenting om din egen utvikling."
   },

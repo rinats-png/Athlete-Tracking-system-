@@ -2527,7 +2527,8 @@
       "band": "Künstliche Prüfung",
       "bandText": "{{runs}} künstliche Läufe mit {{fps}} Bildern/s und {{noise}} px Rauschen; {{found}} von {{expected}} Aufsätzen gefunden.",
       "bandConditions": "Nachgebildet wie in diesem Video: {{missing}} % fehlende Bilder, {{uncertain}} % unsicher erkannte Beine.",
-      "bandFrontal": "{{runs}} künstliche Läufe von vorn/hinten mit {{fps}} Bildern/s und {{noise}} px Rauschen; {{found}} ausgewertet."
+      "bandFrontal": "{{runs}} künstliche Läufe von vorn/hinten mit {{fps}} Bildern/s und {{noise}} px Rauschen; {{found}} ausgewertet.",
+      "noBand": "KYDON-Regel, nicht wissenschaftlich geprüft: Sind die Bildpunkte zu unruhig oder zu unsicher oder fehlen zu viele Bilder, zeigen wir keinen Wert. Das Fehlerband wäre sonst zu schmal."
     },
     "demo": {
       "button": "Beispiel mit künstlichem Läufer",
@@ -2649,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Beckenschiefstand, Spanne",
-      "sub": "Bildwinkel der Hüftlinie, mittlere Bewegung über {{n}} Doppelschritte; eine schräge Kamera vergrößert ihn bis 19 % – im Fehler enthalten"
+      "sub": "Bildwinkel der Hüftlinie, mittlere Bewegung über {{n}} Doppelschritte. KYDON-Regel, nicht wissenschaftlich geprüft: Eine schräge Kamera macht den Winkel zu groß. Dafür rechnen wir bis zu 39 % Fehler ein."
     },
     "sections": {
       "title": "Anfang und Ende des Videos",
@@ -4801,7 +4802,9 @@
       "motionEntries": "Bewegungsanalysen",
       "calibrations": "Kamera-Kalibrierungen",
       "referenceReps": "Eigene Referenzwiederholungen"
-    }
+    },
+    "trimmed_one": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}.",
+    "trimmed_other": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}."
   },
   "sync": {
     "title": "Abgleich mit dem Konto",
@@ -5032,9 +5035,10 @@
         "wristsOverhead": "Hände über dem Kopf",
         "flight": "Füße vom Boden"
       },
+      "criterionNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera vergleicht nur Gelenkpunkte. Das ist kein Kampfrichterurteil und kann zu großzügig sein.",
       "criterionTally": "{{criterion}}: {{yes}} von {{of}} Wdh erreicht",
       "criterion": {
-        "ipf_squat_depth": "Tiefe nach IPF-Wettkampfregel"
+        "ipf_squat_depth": "Hüftpunkt unter Kniepunkt"
       },
       "unreviewed": "Regel ungeprüft · Vorschau",
       "say": {
@@ -5042,7 +5046,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Ziel erreicht.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Tiefe nach Wettkampfregel nicht erreicht."
+          "ipf_squat_depth": "{{count}}. Hüftpunkt nicht unter dem Kniepunkt."
         }
       },
       "flip": "Kamera wechseln",
@@ -5487,6 +5491,7 @@
       },
       "hints": "Hinweise",
       "noHints": "Keine Hinweise in diesem Satz.",
+      "ruleNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Ist die Aufnahme zu unsicher, zeigt KYDON keinen Wert. Hinweise zur Bewegung kommen meist erst nach zwei auffälligen Wiederholungen.",
       "notCounted": "Nicht gezählt: {{count}}",
       "maybePartial": "{{count}} Wiederholungen erkannt. {{maybe}} weitere möglicherweise ausgeführt (kleiner Umfang). Mit +1 ergänzbar.",
       "history": "Frühere Einheiten",
@@ -5565,7 +5570,7 @@
     "boundsNote": "Leer gelassen gilt die Kappung ohne Regel (±{{pct}} % um den ursprünglichen Wert). Die Grenzen werden mit dem Plan gespeichert.",
     "min": "min.",
     "max": "max.",
-    "none": "Keine Änderung möglich: {{n}} Positionen stehen an ihrer Grenze, {{open}} haben keine Spanne in ihrer Regel.",
+    "none": "Keine Änderung möglich. An der Grenze: {{n}} (ohne eigene Vorgabe nach oben höchstens 30 % über dem ursprünglichen Plan; unter «Eigene Grenzen je Position» kannst du mehr zulassen). Ohne Spanne in der Regel: {{open}}.",
     "preview": "{{n}} Änderungen; {{limit}} Positionen bleiben, weil sie an ihrer Grenze stehen.",
     "bound": {
       "rule": "Spanne der Regel «{{rule}}» {{min}}–{{max}}, ungeprüft",
@@ -6842,7 +6847,8 @@
       "same_as_previous": "Bei zwei Messungen ist das dasselbe wie die letzte Messung.",
       "too_few": "Dafür braucht es drei Messungen an verschiedenen Tagen.",
       "no_sport": "Dafür fehlt deine Sportart im Profil.",
-      "no_organisation": "Für diesen Test sind keine Anforderungen einer Organisation hinterlegt."
+      "no_organisation": "Für diesen Test sind keine Anforderungen einer Organisation hinterlegt.",
+      "needs_five": "Ab der fünften Messung: Vergleich mit dem Mittel der vier vorherigen."
     },
     "otherNote": "Das zeigt, wo du gegenüber dieser Gruppe stehst. Über deine eigene Entwicklung sagt es nichts."
   },

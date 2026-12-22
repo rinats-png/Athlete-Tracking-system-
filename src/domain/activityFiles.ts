@@ -434,9 +434,12 @@ export function parseGpx(input: string, timeZone: string, nowMs = Date.now()): A
   let cadN = 0
   for (const trk of tracks) {
     let from = 0
+    // Zwischen Spuren und Abschnitten (trkseg) war nichts aufgezeichnet: der Sprung zählt nicht als Strecke.
+    prev = null
     while (count < MAX_TRACKPOINTS) {
       const open = findOpenTag(trk.content, 'trkpt', from)
       if (!open) break
+      if (trk.content.slice(from, open.tagStart).includes('</trkseg>')) prev = null
       let content = ''
       if (open.selfClosing) from = open.contentStart
       else {

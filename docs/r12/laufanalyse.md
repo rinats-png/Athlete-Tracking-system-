@@ -1,6 +1,6 @@
 # R12.10 Professionelle Laufanalyse aus dem Video
 
-Stand: R12.10, Auswertungsfassung `GAIT_ANALYSIS_VERSION = 1.1.0`.
+Stand: R12.10, Auswertungsfassung `GAIT_ANALYSIS_VERSION = 1.2.0`.
 **Entwicklungsstufe 3 (synthetisch geprüft)** für alles, was hier steht. Keine Kennzahl ist an echten Aufnahmen
 geprüft (Stufe 4), keine gegen ein Referenzsystem validiert (Stufe 5), nichts auf einem echten Telefon verifiziert
 (Stufe 6). Jeder Wert erscheint mit Band (95 %) und dem Hinweis «nicht validiert».
@@ -79,7 +79,7 @@ Fußaufsatz, keine Schrittzeiten.
 | Merkmal | Regel | Grund / Herkunft |
 |---|---|---|
 | seitlich | Hüftabstand / Rumpflänge ≤ 0,25 (Median) | Schwelle aus dem Prüfstand `lauf.py`, wie `GAIT_MAX_OBLIQUE` (R11) |
-| von vorn / hinten | Schulterabstand / Rumpflänge ≥ 0,65 (`FRONTAL_SHOULDER_RATIO`) | Festlegung: in der künstlichen Figur ≈ 33° Drehung aus der Frontalebene |
+| von vorn / hinten | Schulterabstand / Rumpflänge ≥ 0,65 (`FRONTAL_SHOULDER_RATIO`) | Festlegung: in der künstlichen Figur (Verhältnis 0,78) ≈ 33° Drehung aus der Frontalebene; breitere Schultern erlauben mehr |
 | vorn oder hinten | Nase und beide Augen sicher erkannt in ≥ 50 % der Bilder = von vorn | Festlegung |
 | schräg | dazwischen | weniger Kennzahlen, nicht falsche |
 | Bewegung | quert ≥ 1 Beinlänge Beckenweg; nähert sich ≥ 15 % Größenänderung; sonst bleibt am Ort | Festlegung |
@@ -113,7 +113,7 @@ Doppelschritte des kameranahen Beins, Fehlerband mit Winkeln. Band der Winkel = 
 | Ellbogenbeugung | S | Schulter, Ellbogen, Handgelenk | 180° − Innenwinkel, Mittel | ≥ 25 B/s | Handgelenk oft unscharf | — | 3 |
 | Seitenunterschied Schrittzeit | S, V/H | Aufsätze | (links − rechts) / Mittel · 100 aus den Zeiten Aufsatz → Aufsatz der anderen Seite | ≥ 25 B/s, echte Zeitpunkte, ≥ 3 je Seite | Band = √(Kette² + Statistik²), Statistik aus einer Rasteranpassung (§6) | — | 3 |
 | Schrittvariabilität | S, V/H | Aufsätze | Streuung aller Schrittzeiten, ms | ≥ 25 B/s, echte Zeitpunkte, ≥ 8 Schrittzeiten | **Messgrenze**: Streuung, die die Kette bei einem streng gleichmäßigen Läufer misst; darunter «unter der Messgrenze» | — | 3 |
-| Beckenschiefstand | V/H | Hüften | Neigung Hüfte links→rechts gegen die Bildwaagerechte; Spanne der über alle Doppelschritte gemeinsam angepassten Schwingung (2 Harmonische, Versatz je Zyklus) | ≥ 25 B/s, ≥ 3 Doppelschritte, Hüftabstand > 0,25 | Bildwinkel: bis 33° Drehung → bis 1,19-fach zu groß, als Anteil 0,19 des Werts ins Band | — | 3 |
+| Beckenschiefstand | V/H | Hüften | Neigung Hüfte links→rechts gegen die Bildwaagerechte; Spanne der über alle Doppelschritte gemeinsam angepassten Schwingung (2 Harmonische, Versatz je Zyklus) | ≥ 25 B/s, ≥ 3 Doppelschritte, Hüftabstand > 0,25, Schulterabstand ≥ 0,65 | Bildwinkel durch Drehung zu groß: Anteil 0,9/0,65 − 1 ≈ 0,385 des Werts ins Band (eigene Setzung, Schultern bis 0,9 Rumpflängen) | — | 3 |
 | Laufstil unter Ermüdung | S | wie die Kennzahl | erste gegen zweite Hälfte: Frequenz, Kontaktzeit, Rumpfneigung, Hüftstreckung, Kniebeugung Schwung | ≥ 3 Werte je Hälfte, Band mit Abschnittsfehler | §6 | — | 3 |
 | Seitenunterschied der **Winkel** | — | — | — | nicht angeboten: in der Seitenansicht ist das kamerafernere Bein großteils verdeckt | Vorschlag: Hin- und Rücklauf (zwei Videos) | — | 0 |
 | Fußaufsatz von hinten (Rückfuß) | — | — | — | nicht angeboten | Auflösung der Ferse von hinten unklar | — | 0 |
@@ -133,6 +133,12 @@ R11 (`GAIT_MIN_FPS`).
 Dieselbe Kette läuft am **künstlichen Läufer** (`gaitSynthetic.ts`) mit der Bildrate des Videos, dem im Video
 gemessenen Punktrauschen und den Störungen des Videos (fehlende Bilder, schwankende Abstände, unsichere Beinpunkte;
 R11.9 O2). Die Wahrheit ist bekannt; gezeigt wird die Abweichung als Band.
+
+**Außerhalb des nachgebildeten Bereichs kein Band (Fassung 1.2.0, eigene Setzung, nicht wissenschaftlich geprüft).**
+Entspricht das gemessene Rauschen mehr als 25 px der Prüffigur, fehlt der Rauschwert, sind mehr als 60 % der Bilder
+weg oder mehr als 60 % der Beinpunkte unsicher, oder schwanken die Abstände um mehr als 0,45, wird kein zweiter Lauf
+gerechnet: kein Band, also kein Wert (`no_band`). Früher wurde auf diese Grenzen gekappt oder ersatzweise mit 3 px
+gerechnet; das Band war dann zu schmal. Auch innerhalb der Grenzen bleibt das Band eine Untergrenze.
 
 **Rangschranke statt Perzentil (Befund dieser Runde).** Bisher war das Band das 95. Perzentil aus 8 Durchläufen.
 Bei einem Wert je Durchlauf (Mittel, Frequenz, Winkel) deckt das im Mittel nur etwa 85 % ab: Bei austauschbaren Werten

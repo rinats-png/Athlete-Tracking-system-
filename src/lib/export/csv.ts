@@ -74,14 +74,15 @@ const AFTER_SEPARATOR = /([;\t\r\n])('*)(?=(?:[^\S\t\r\n]|")*[=+\-@＝＋－＠]
 /** Die Schutzzeichen von {@link escapeField} wieder abnehmen. */
 export function stripGuards(text: string): string {
   const inner = text.replace(AFTER_SEPARATOR, (_, separator: string, marks: string) => separator + marks.slice(1))
-  return /^'(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(inner) ? inner.slice(1) : inner
+  return /^'(?='*(?:[\t\r\n]|\s*[=+\-@＝＋－＠]))/.test(inner) ? inner.slice(1) : inner
 }
 
 export function escapeField(value: unknown): string {
   if (value == null) return ''
   if (typeof value === 'number') return String(value)
   let text = String(value)
-  const leading = /^(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(text)
+  // Eigene Apostrophe davor zählen mit, sonst nähme stripGuards einen davon weg.
+  const leading = /^'*(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(text)
   text = text.replace(AFTER_SEPARATOR, "$1'$2")
   if (leading) text = `'${text}`
   if (/["\n\r,;]/.test(text)) text = `"${text.replace(/"/g, '""')}"`
