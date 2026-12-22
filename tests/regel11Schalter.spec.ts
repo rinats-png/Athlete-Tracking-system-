@@ -126,7 +126,7 @@ test('Freies Training: Satzformen nur mit Schalter; eine gespeicherte bleibt les
 
 test('Übungstexte: berichtigte Aussagen, Zahlen als eigene Vorgabe gekennzeichnet', async ({ page }) => {
   const read = (c: string) => readFileSync(new URL(`../src/data/library/exerciseTexts/${c}.json`, import.meta.url), 'utf8')
-  expect(read('BW')).toContain('rund 51 % Risikoreduktion')
+  expect(read('BW')).toContain('Programme mit Nordic Curls senkten das Risiko in Metaanalysen um rund 51 %')
   expect(read('BW')).not.toContain('49–51')
   expect(read('MOB')).not.toMatch(/30 s bringen wenig|2–3 Wochen tägliche|günstigste/)
   const core = JSON.parse(read('CORE')) as Record<string, { transfer: string }>
