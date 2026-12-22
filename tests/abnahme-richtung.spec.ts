@@ -171,7 +171,6 @@ test.describe('A04 Oberfläche', () => {
   })
 
   test('Verlauf: die absolute Differenz steht auch bei negativem Vorzeichen da', async ({ page }) => {
-    test.fail(true, 'Mangel A04-2: negative Sekundendifferenz erscheint als «—» (formatDuration), also bei jeder Verbesserung eines Zeittests')
     await seed(page, SPRINT_SCHNELLER)
     await open(page, '/verlauf/test/sprint_30m')
     await expect(page.getByTestId('history-trend')).toContainText(/[−-]0,5 s/, { timeout: 3000 })
