@@ -1,9 +1,9 @@
 # Sicherung des alten Arbeitszweigs `cloud/r-daten-leistung`
 
-Erzeugt mit `scripts/referenzdb/sicherung.py`. Alter Stand `ab455832b78e`, verglichen mit `bfabdf342dbd` auf `cloud/r-daten-verzeichnis`; gemeinsame Basis `38366a70224e`.
+Erzeugt mit `scripts/referenzdb/sicherung.py`. Alter Stand `ab455832b78e`, verglichen mit `c82697aeef6a` auf `cloud/r-daten-verzeichnis`; gemeinsame Basis `38366a70224e`.
 Erfasst sind alle Dateien, die der alte Zweig seit der Basis in irgendeinem Commit angelegt oder geändert hat. Alles andere stammt aus der Basis und liegt ohnehin im gemeinsamen Zweig.
 
-46 Dateien: 15 gleich übernommen, 29 in neuerer Fassung, 2 absichtlich nicht.
+46 Dateien: 14 gleich übernommen, 30 in neuerer Fassung, 2 absichtlich nicht.
 
 Unabhängig gegengeprüft (KI, eigenes Skript): Vollständigkeit, Prüfsummen und Inhalt bestätigt, kein zulässiger Inhalt verloren. Danach kamen die Auflagen aus PRUEFUNG.md §7 und die Neurechnung nach Nachtrag 13 hinzu, ebenfalls gegengelesen.
 
@@ -13,17 +13,17 @@ Prüfsummen: SHA-256 des Dateiinhalts. «–»: im Stand nicht vorhanden.
 |---|---|---|---|
 | `.gitignore` | übernommen, Byte für Byte gleich | `e184ae3cd86d1cb7d401068bbb0636adf627cddf36e2c00265e7ad6366c291fd` | `e184ae3cd86d1cb7d401068bbb0636adf627cddf36e2c00265e7ad6366c291fd` |
 | `docs/forschung/referenzdb/PROTOKOLLE.md` | neuere Fassung; Zahlen der gesperrten Sprintdaten entfernt, Einstufung der Sprunghöhe Schottland berichtigt | `bdd209b5719b959a9f49a8c8289a84dd49e83b6b2791c516ca1f7a7804c76064` | `773601530fbac225376d79bee4983f70e6099885c606311ff2f23cbd76777249` |
-| `docs/forschung/referenzdb/PRUEFUNG.md` | neuere Fassung mit §6; Zahlen der gesperrten Schwimm- und Sprintdaten entfernt | `53ebeb2ec51fb0e67a90e1d9fcb37cf743601fe4a451133806aebfc0a7d2ece2` | `2979a42f6046bad1b6a4145790a85f44ccae7226ddb141ff82b11a1c54503471` |
-| `docs/forschung/referenzdb/README.md` | Zähler neu erzeugt | `0b9acc2c30a9244751906d93c631b29ba5ab07a4a295a21f17f738f6ce3eb747` | `be9d21fc77c5a610b2492f071352a44693ab616f5ea066cd1ae821410ce4634d` |
+| `docs/forschung/referenzdb/PRUEFUNG.md` | neuere Fassung mit §6; Zahlen der gesperrten Schwimm- und Sprintdaten entfernt | `53ebeb2ec51fb0e67a90e1d9fcb37cf743601fe4a451133806aebfc0a7d2ece2` | `9a95d95964bcd8985e3d2d23462b948055f0227eaf8a3f4d67a845bea5288eba` |
+| `docs/forschung/referenzdb/README.md` | Zähler neu erzeugt | `0b9acc2c30a9244751906d93c631b29ba5ab07a4a295a21f17f738f6ce3eb747` | `95d53581159f3fef3f798377d877525e391b1831db1f10c95c84245cc49893e2` |
 | `docs/forschung/referenzdb/SCHEMA.md` | neuere Fassung: Darstellungsstufen des Betreibers, Erklärung zu «frei» | `3c55e1054141b1b93c6a2f39afc7c598a897a5e9d7134bcbdafcd555659d1783` | `6f538ad02e3d89efc2ab756679040f4ce256f4bdc170a255501bf3d2e2aa19a8` |
-| `docs/forschung/referenzdb/STATISTIKPLAN.md` | neuere Fassung mit Nachtrag 10 bis 13 | `1e13603e7b8d94ec1f60e161f7fca50918a257a5c9e365dc513678a73c33426e` | `a13c62ee469f9a11fc91929a16da176ff6de4026cf0d6a0eac7f255d22c5d4d8` |
+| `docs/forschung/referenzdb/STATISTIKPLAN.md` | neuere Fassung mit Nachtrag 10 bis 13 | `1e13603e7b8d94ec1f60e161f7fca50918a257a5c9e365dc513678a73c33426e` | `919c9739ee4fc77fb8203dc960b59fe934e7cf51b73d7180dfc776e4bc06bb5e` |
 | `docs/forschung/referenzdb/teil-inventur.json` | neuere Fassung: Copyleft gilt nicht mehr als frei | `ec6edd311ba5f0284e2b1d7bc548d573e3204b81f9b4763bd74fdd9a609a042a` | `4f3c747f6168d53dbbf2f23930519d6a163bfa81c26e70222c365746a6bf39d5` |
 | `docs/forschung/referenzdb/teil-kern.json` | übernommen ohne den Verweis auf die Schwimmwerte | `69c14e9d86665e07420283790a17ef1a7a5d2248e5f947dd363a4f76948b9b32` | `0cc81d2df9532ba290e28f495c429485355d26b1ab207e8e9f5d0dbab56c0233` |
 | `docs/forschung/referenzdb/teil-quellen.json` | neuere Fassung: zwei offene Einträge entschieden | `283610b91cdc55a2b3a6363debe446c85e499a28f875023f4c52af87b5eb2259` | `6fd79a7bdcc686c1ae32dbc8a39db7be2cc16ccfe9e8904938551a866df09a9e` |
-| `docs/forschung/referenzdb/teil-suche-ausdauer.json` | übernommen, Byte für Byte gleich | `4b315190dddb429f2ce2c0ac0ae2eda8d812266bea7a6453d6998ea2c9812f5d` | `4b315190dddb429f2ce2c0ac0ae2eda8d812266bea7a6453d6998ea2c9812f5d` |
-| `docs/forschung/referenzdb/teil-suche-kraft.json` | neuere Fassung: Ergebnis der unabhängigen Prüfung | `2e4978fdb85ebb792b30a1f9bcfadcd1dbe26cc93f3c0f51abe820d7ced97d09` | `2d8f87c7193248cc4e8cd9232541bf4a06003b15d56cab70113fa4a36945e412` |
-| `docs/forschung/referenzdb/verzeichnis.json` | aus den Teildateien neu erzeugt | `bb4dc2abde83c4c268758d46bf7aea7a8dd3d53395270a297a098239d8d7e70c` | `eee8ca423a880fa341af06a355f1dd51428c20881284a4387b439753115f5347` |
-| `docs/forschung/referenzdb/werte/china-studierende-20293.json` | gleiche Perzentile; Stufen und Gründe nach Nachtrag 10 und 11 | `9a2645b32ccf568a3e1b558e4b7d1e3fd79c43e4812f704f0dc00449fde24aa5` | `49b08886bae7d3fb58bcc4d1f8255fc5eef0d0189eb2eab329d573be7a2f9b57` |
+| `docs/forschung/referenzdb/teil-suche-ausdauer.json` | neuere Fassung (Nachtrag 11) | `4b315190dddb429f2ce2c0ac0ae2eda8d812266bea7a6453d6998ea2c9812f5d` | `3365185f90866d1694a9b2971dc03d56b93b166124e75a4fbabd1f6b7fef80ec` |
+| `docs/forschung/referenzdb/teil-suche-kraft.json` | neuere Fassung: Ergebnis der unabhängigen Prüfung | `2e4978fdb85ebb792b30a1f9bcfadcd1dbe26cc93f3c0f51abe820d7ced97d09` | `6fa55c196f30d730feb876fb88423e8d1a5f2432848170d76cd300a88bf31de5` |
+| `docs/forschung/referenzdb/verzeichnis.json` | aus den Teildateien neu erzeugt | `bb4dc2abde83c4c268758d46bf7aea7a8dd3d53395270a297a098239d8d7e70c` | `72ad7a6d4e8fddba49e5581ab456e601ed763d4a1cc5e61a0bc79ad542bb3676` |
+| `docs/forschung/referenzdb/werte/china-studierende-20293.json` | gleiche Perzentile; Stufen und Gründe nach Nachtrag 10 und 11 | `9a2645b32ccf568a3e1b558e4b7d1e3fd79c43e4812f704f0dc00449fde24aa5` | `3403eebf83da1600bdb7d8b8335a925e08b4656e8c78bf7f26eb011baeaeb45b` |
 | `docs/forschung/referenzdb/werte/cmj-15525532.json` | gleiche Perzentile; Altersspanne entfernt, Stufen und Gründe nach Nachtrag 10 und 11 | `fdb383d99c2daa27ec5d1350671f7ebb93521cb1fe59da7c1a12de47ff15c82f` | `577630008cfadb7dad79aed41b3c68139e61f72dd9ec3a821514b0cb4bd91d5c` |
 | `docs/forschung/referenzdb/werte/conte-college-15-meilen.json` | gleiche Perzentile; Stufen und Gründe nach Nachtrag 10 und 11 | `da192a6ef54844d81be210563431d49e5afaa07d4b6bd66a83498cfbfd601fad` | `167ec1223d9edb0dc963dd316b4b1720d782d3b9c18d750c188e8ee277fad9f6` |
 | `docs/forschung/referenzdb/werte/fussball-elite-pmc9080430.json` | gleiche Werte; nur Quellen- und Begleittext geändert | `c4ce2db775e044d054a6f48164421f15b197f94f95a1a568a5272ee56d0f488e` | `878acce0916f38be6aaa2299b061aec858b16eb08e4b1e341a07a769ead9edb1` |
@@ -38,7 +38,7 @@ Prüfsummen: SHA-256 des Dateiinhalts. «–»: im Stand nicht vorhanden.
 | `docs/forschung/referenzdb/werte/schwimmen-born.json` | **absichtlich nicht**: Rechte an der Ausgangsdatenbank (Rangliste) offen, Betreiber: vorerst keine Nutzung | `1d32d93ca4564ab57b077f2d83482cf1dc0bde0a2625dec2cc079cb7b35399d3` | `–` |
 | `docs/forschung/referenzdb/werte/sprint-pjonbm.json` | **absichtlich nicht**: lag nur in früheren Commits; Rechte widersprüchlich, sehr kleine Gruppen | `–` | `–` |
 | `docs/forschung/referenzdb/werte/sprung-untrainiert-17298.json` | gleiche Perzentile; Stufen und Gründe nach Nachtrag 10 und 11 | `065b788db377151780a9aab3fdfd88f37950b1785af1056ddfe0e4411a6d8b0f` | `50090642f9fca84cada6033bcd6c90a7925e0a775664f8e2affbdf201dc5d9c8` |
-| `docs/offen.md` | nicht als Datei: gilt die Fassung des gemeinsamen Zweigs; die noch offenen Punkte des alten Abschnitts stehen dort | `e0ea454ae4bc7b421d7b64d7d173924818cc387f491bbae6c839ed16a00a0de6` | `8be3ba0b873f17e7e94d68866833f35ee2eab9b91a53022b018845854d5ce05f` |
+| `docs/offen.md` | nicht als Datei: gilt die Fassung des gemeinsamen Zweigs; die noch offenen Punkte des alten Abschnitts stehen dort | `e0ea454ae4bc7b421d7b64d7d173924818cc387f491bbae6c839ed16a00a0de6` | `707bff82cf42d5c75af3e01f56655e7698c399f6b82190da5feb53dbcb72afc8` |
 | `scripts/referenzdb/abgleich.py` | übernommen, Byte für Byte gleich | `0838a6234769e9e63dff4848ba80841a0d885ccf35a55c0967865b8a98351b99` | `0838a6234769e9e63dff4848ba80841a0d885ccf35a55c0967865b8a98351b99` |
 | `scripts/referenzdb/cmj_bremsimpuls.py` | neuere Fassung: Gründe nach Nachtrag 11, Altersspanne entfernt (stand nicht im Artikel) | `457e80f3a06741b2551ece22ccb04fec22c4a24d7533fb2ca42470b1e5bddc6f` | `060c357abc0b55c5c8b9e1bfa4b3917aec45911b5966699aa149c4df1f8e09c5` |
 | `scripts/referenzdb/college_lauf.py` | übernommen, Byte für Byte gleich | `9c77962f202902542d3734e4534c03ce5c819b78013b8c46cd4b6aa16d327936` | `9c77962f202902542d3734e4534c03ce5c819b78013b8c46cd4b6aa16d327936` |
@@ -54,6 +54,6 @@ Prüfsummen: SHA-256 des Dateiinhalts. «–»: im Stand nicht vorhanden.
 | `scripts/referenzdb/shuttle_katalonien.py` | übernommen, Byte für Byte gleich | `5d291e6aef22bdae941fd75bc5dfe92ab7c8007c8f16d2b304f58a22414114d0` | `5d291e6aef22bdae941fd75bc5dfe92ab7c8007c8f16d2b304f58a22414114d0` |
 | `scripts/referenzdb/shuttle_tschechien.py` | übernommen, Byte für Byte gleich | `0ac18d64ad89760f086a91111a918cfe175343edd98f50878aae190ca0936fb2` | `0ac18d64ad89760f086a91111a918cfe175343edd98f50878aae190ca0936fb2` |
 | `scripts/referenzdb/sprint.py` | übernommen, Byte für Byte gleich | `bb400fe135a327fe6f058061781d082556f737cd5ae634f7f115357bf42cfc51` | `bb400fe135a327fe6f058061781d082556f737cd5ae634f7f115357bf42cfc51` |
-| `scripts/referenzdb/sprung_sprint.py` | neuere Fassung: Gründe nach der unabhängigen Prüfung | `85c8369ac344bc64d8e2bc76f4ba2a17640084d149123568b30c7130a65715e7` | `b4fa0548662cde8b6b0593ba9a51f08d63720df5fde890d1d4a43186b01fbc2b` |
+| `scripts/referenzdb/sprung_sprint.py` | neuere Fassung: Gründe nach der unabhängigen Prüfung | `85c8369ac344bc64d8e2bc76f4ba2a17640084d149123568b30c7130a65715e7` | `eb31ca9f7678e87140cdd4cf2deb80b2abf18313e834915395153a4f3139f1ed` |
 | `scripts/referenzdb/spss.py` | übernommen, Byte für Byte gleich | `becb7a694c648ebb5929b40c84505fc2025eea7d446e65176c858b6d87301e78` | `becb7a694c648ebb5929b40c84505fc2025eea7d446e65176c858b6d87301e78` |
 | `scripts/referenzdb/verzeichnis.py` | neuere Fassung (Nachtrag 11) | `bef60e617b712c42c07d84218623ed5ae8e048967a95c09964f2239bd9f0efa1` | `83d90909e622cdfd076139682c2651a23d1a36fa1e5a51a966378d10d7ad91ed` |
