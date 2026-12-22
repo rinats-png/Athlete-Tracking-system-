@@ -23,6 +23,6 @@ test('der Bau bricht ab, sobald eine Kürzung einen Vergleich ändert', () => {
   const kurz = entpackt(verpackt(voll))
   expect(() => sicherGleich(voll, kurz)).not.toThrow()
   const mitAuflage = kurz.findIndex((e) => e.verfahren.appVorgaben && BASIS_REFERENCES.some((r) => r.id === e.id))
-  const ohne = kurz.map((e, i) => (i === mitAuflage ? { ...e, verfahren: { ...e.verfahren, appVorgaben: null } } : e))
+  const ohne = kurz.map((e, i) => (i === mitAuflage ? { ...e, verfahren: { ...e.verfahren, appVorgaben: undefined } } : e))
   expect(() => sicherGleich(voll, ohne)).toThrow('vergleicht anders')
 })
