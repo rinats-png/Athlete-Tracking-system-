@@ -1080,7 +1080,8 @@
     "report": "Rapport",
     "rawData": "Rådata",
     "recalculated": "Bedömningen har räknats om: sedan värdet sparades (referensläge {{version}}) har jämförelseunderlaget ändrats (nu {{current}}). Ditt uppmätta värde är oförändrat.",
-    "withdrawn": "Bedömningen har räknats om: dåtidens jämförelsegrupp (referensläge {{version}}) gäller inte längre för detta värde. Ditt uppmätta värde är oförändrat."
+    "withdrawn": "Bedömningen har räknats om: dåtidens jämförelsegrupp (referensläge {{version}}) gäller inte längre för detta värde. Ditt uppmätta värde är oförändrat.",
+    "targetLineClose": "För ”{{level}}” kräver den här referensen {{value}}. Avståndet till ditt värde är mindre än den visade noggrannheten."
   },
   "reminders": {
     "eyebrow": "Historik",

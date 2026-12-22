@@ -1080,7 +1080,8 @@
     "report": "Rapport",
     "rawData": "Rådata",
     "recalculated": "Vurderingen er beregnet på nytt: siden verdien ble lagret (referansestand {{version}}), er sammenligningsgrunnlaget endret (nå {{current}}). Den målte verdien din er uendret.",
-    "withdrawn": "Vurderingen er beregnet på nytt: sammenligningsgruppen fra den gang (referansestand {{version}}) gjelder ikke lenger for denne verdien. Den målte verdien din er uendret."
+    "withdrawn": "Vurderingen er beregnet på nytt: sammenligningsgruppen fra den gang (referansestand {{version}}) gjelder ikke lenger for denne verdien. Den målte verdien din er uendret.",
+    "targetLineClose": "For «{{level}}» krever denne referansen {{value}}. Avstanden til verdien din er mindre enn den viste nøyaktigheten."
   },
   "reminders": {
     "eyebrow": "Historikk",

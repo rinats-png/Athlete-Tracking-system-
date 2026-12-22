@@ -1080,7 +1080,8 @@
     "report": "Report",
     "rawData": "Raw data",
     "recalculated": "Classification recalculated: since you saved this (reference state {{version}}) the basis of comparison has changed (now {{current}}). Your measured value is unchanged.",
-    "withdrawn": "Classification recalculated: the comparison group used then (reference state {{version}}) no longer applies to this value. Your measured value is unchanged."
+    "withdrawn": "Classification recalculated: the comparison group used then (reference state {{version}}) no longer applies to this value. Your measured value is unchanged.",
+    "targetLineClose": "For “{{level}}” this reference requires {{value}}. The gap to your value is smaller than the displayed precision."
   },
   "reminders": {
     "eyebrow": "History",

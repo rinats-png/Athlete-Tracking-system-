@@ -1080,7 +1080,8 @@
     "report": "Rapport",
     "rawData": "Données brutes",
     "recalculated": "Classement recalculé : depuis l’enregistrement (état des références {{version}}), la base de comparaison a changé (aujourd’hui {{current}}). Ta valeur mesurée est inchangée.",
-    "withdrawn": "Classement recalculé : le groupe de comparaison d’alors (état des références {{version}}) ne s’applique plus à cette valeur. Ta valeur mesurée est inchangée."
+    "withdrawn": "Classement recalculé : le groupe de comparaison d’alors (état des références {{version}}) ne s’applique plus à cette valeur. Ta valeur mesurée est inchangée.",
+    "targetLineClose": "Pour « {{level}} », cette référence demande {{value}}. L'écart avec ta valeur est plus petit que la précision affichée."
   },
   "reminders": {
     "eyebrow": "Historique",

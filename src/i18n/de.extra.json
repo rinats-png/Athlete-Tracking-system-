@@ -1080,7 +1080,8 @@
     "report": "Bericht",
     "rawData": "Rohdaten",
     "recalculated": "Einordnung neu berechnet: Seit dem Speichern (Referenzstand {{version}}) hat sich die Vergleichsgrundlage geändert (heute {{current}}). Dein Messwert ist unverändert.",
-    "withdrawn": "Einordnung neu berechnet: Die Vergleichsgruppe von damals (Referenzstand {{version}}) gilt für diesen Wert nicht mehr. Dein Messwert ist unverändert."
+    "withdrawn": "Einordnung neu berechnet: Die Vergleichsgruppe von damals (Referenzstand {{version}}) gilt für diesen Wert nicht mehr. Dein Messwert ist unverändert.",
+    "targetLineClose": "Für «{{level}}» verlangt diese Referenz {{value}}. Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit."
   },
   "reminders": {
     "eyebrow": "Verlauf",

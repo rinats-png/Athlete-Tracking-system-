@@ -1080,7 +1080,8 @@
     "report": "Rapport",
     "rawData": "Rådata",
     "recalculated": "Vurderingen er genberegnet: siden værdien blev gemt (referencestand {{version}}), er sammenligningsgrundlaget ændret (nu {{current}}). Din målte værdi er uændret.",
-    "withdrawn": "Vurderingen er genberegnet: dengangs sammenligningsgruppe (referencestand {{version}}) gælder ikke længere for denne værdi. Din målte værdi er uændret."
+    "withdrawn": "Vurderingen er genberegnet: dengangs sammenligningsgruppe (referencestand {{version}}) gælder ikke længere for denne værdi. Din målte værdi er uændret.",
+    "targetLineClose": "For “{{level}}” kræver denne reference {{value}}. Afstanden til din værdi er mindre end den viste nøjagtighed."
   },
   "reminders": {
     "eyebrow": "Historik",
