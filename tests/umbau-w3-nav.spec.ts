@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openDemo, openGuest, readDict } from './helpers'
-import { dockItemsFor, dockKeyForPath, navKeyForPath, NAV_ITEMS } from '../src/features/dashboard/BottomNav'
+import { dockItemsFor, dockKeyForPath, headerProfileFor, navKeyForPath, NAV_ITEMS } from '../src/features/dashboard/BottomNav'
 import { diagnosticFocus } from '../src/domain/nextTest'
 import { dueTests } from '../src/domain/reminders'
 import { searchAll, searchSports, sportDocs, testDocs } from '../src/domain/search'
@@ -88,11 +88,11 @@ test.describe('Navigation: Fachlogik', () => {
     }
   })
 
-  test('Dock ohne Trainingsbereich: vier Positionen, Profil an vierter Stelle', () => {
+  test('Dock auch ohne Plan-Schalter: «Entwickeln» an vierter Stelle, Profil in der Kopfzeile', () => {
     // Ohne Vite-Umfeld ist der Bau-Schalter aus.
     const dock = dockItemsFor('solo')
-    expect(dock.map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePerformance', 'dockProfile'])
-    for (const p of ['/profil', '/mehr', '/fuel', '/ernaehrung', '/tagebuch']) expect(dockKeyForPath(p, dock), p).toBe('dockProfile')
+    expect(dock.map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePerformance', 'athletePlan'])
+    for (const p of ['/profil', '/mehr', '/fuel', '/ernaehrung', '/tagebuch']) expect(dockKeyForPath(p, [headerProfileFor('solo')]), p).toBe('dockProfile')
     expect(dockItemsFor('coach').map((i) => i.key)).toEqual(['coachToday', 'coachAthletes', 'coachTest', 'coachTeam', 'dockProfile'])
   })
 
