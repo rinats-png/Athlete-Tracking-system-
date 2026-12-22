@@ -4547,7 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: bare {{min}} til {{max}}. Ingenting er endret, settet er fortsatt åpent.",
-    "missing": "{{field}} mangler. Settet er fortsatt åpent og teller først når du fyller det ut.",
+    "missing": "Det mangler en verdi ({{field}}). Settet er fortsatt åpent og teller først når du fyller den ut.",
     "title": "Settlogg",
     "count": "Loggede sett: {{n}}",
     "note": "Kryss av et sett når det er gjort. Forhåndsutfylte tall teller først når de er krysset av.",
@@ -4598,6 +4598,19 @@
       "title": "Forhåndsvisning · ikke gjennomgått: tid for mer vekt?",
       "why": "De siste {{n}} øktene dine lå du i siste sett minst {{over}} repetisjoner over målet ({{target}}): {{reps}}. Hvor mye du øker, bestemmer du.",
       "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Ennå ikke faglig gjennomgått."
+    },
+    "double": {
+      "title": "Forhåndsvisning · ikke kontrollert: først repetisjoner, så belastning",
+      "raise": "Forrige gang {{reps}} med {{kg}} kg: hvert sett i toppen av intervallet ({{target}}) og minst {{rir}} repetisjoner i reserve. Var teknikken ren, kan du vurdere et lite steg opp i belastning. Hvor mye bestemmer du.",
+      "hold": "Forrige gang {{reps}} med {{kg}} kg. Bli på denne belastningen til alle planlagte sett når {{target}} repetisjoner.",
+      "close": "Forrige gang {{reps}} med {{kg}} kg: toppen av intervallet er nådd, men med færre enn {{rir}} repetisjoner i reserve. Bli på denne belastningen litt til.",
+      "reserve": "Forrige gang {{reps}} med {{kg}} kg: toppen av intervallet er nådd. Noter i dag under RIR hvor mange flere repetisjoner som hadde vært mulige i hvert sett. Først da kan neste steg vurderes. Tallet er et anslag.",
+      "source": "Vår egen praksisregel, ennå ikke kontrollert av en fagperson. Se også: Larsen mfl. 2021, Plotkin mfl. 2022."
+    },
+    "youth": {
+      "title": "Først teknikken, så mer belastning",
+      "why": "Barn og unge trener styrke bare under tilsyn av en kvalifisert voksen fagperson. Belastningen økes først når fagpersonen har sett teknikken din, aldri bare ut fra tall eller alder.",
+      "source": "Forhåndsvisning, ennå ikke kontrollert av en fagperson. Se også: Chaabene mfl. 2025."
     },
     "superset": "Supersett {{letter}}",
     "gear": "Hva har du her?",

@@ -4547,7 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}} : uniquement de {{min}} à {{max}}. Rien n’a été modifié, la série reste ouverte.",
-    "missing": "{{field}} : valeur manquante. La série reste ouverte et ne compte qu’avec cette valeur.",
+    "missing": "Il manque une donnée ({{field}}). La série reste ouverte et ne compte qu’avec elle.",
     "title": "Journal des séries",
     "count": "Séries saisies : {{n}}",
     "note": "Cochez une série une fois réalisée. Les valeurs préremplies ne comptent qu’une fois cochées.",
@@ -4598,6 +4598,19 @@
       "title": "Aperçu · non vérifié : temps d’augmenter la charge ?",
       "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. L’augmentation, c’est toi qui la choisis.",
       "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Pas encore vérifiée par un expert."
+    },
+    "double": {
+      "title": "Aperçu · non vérifié : d’abord les répétitions, puis la charge",
+      "raise": "La dernière fois {{reps}} avec {{kg}} kg : chaque série en haut de la fourchette ({{target}}), avec au moins {{rir}} répétitions en réserve. Si ta technique était propre, une petite hausse de charge est envisageable. C’est toi qui décides de combien.",
+      "hold": "La dernière fois {{reps}} avec {{kg}} kg. Garde cette charge jusqu’à ce que toutes les séries prévues atteignent {{target}} répétitions.",
+      "close": "La dernière fois {{reps}} avec {{kg}} kg : haut de la fourchette atteint, mais avec moins de {{rir}} répétitions en réserve. Garde encore cette charge.",
+      "reserve": "La dernière fois {{reps}} avec {{kg}} kg : haut de la fourchette atteint. Aujourd’hui, note sous RIR combien de répétitions auraient encore été possibles à chaque série. C’est seulement ainsi que l’étape suivante peut être évaluée. Ce nombre est une estimation.",
+      "source": "Règle pratique maison, pas encore vérifiée par un spécialiste. Voir aussi : Larsen et al. 2021, Plotkin et al. 2022."
+    },
+    "youth": {
+      "title": "D’abord la technique, puis plus de charge",
+      "why": "Les enfants et les adolescents ne font de la musculation que sous la surveillance d’un professionnel adulte qualifié. La charge n’augmente qu’après que ce professionnel a vu ta technique, jamais seulement d’après des chiffres ou l’âge.",
+      "source": "Aperçu, pas encore vérifié par un spécialiste. Voir aussi : Chaabene et al. 2025."
     },
     "superset": "Superset {{letter}}",
     "gear": "Qu'as-tu ici ?",

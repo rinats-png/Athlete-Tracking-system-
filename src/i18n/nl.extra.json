@@ -4547,7 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: alleen {{min}} tot {{max}}. Er is niets gewijzigd, de set staat nog open.",
-    "missing": "{{field}} ontbreekt. De set staat nog open en telt pas mee als je dit invult.",
+    "missing": "Er ontbreekt een waarde ({{field}}). De set staat nog open en telt pas mee als je die invult.",
     "title": "Setlog",
     "count": "Sets vastgelegd: {{n}}",
     "note": "Vink een set af als hij gedaan is. Vooraf ingevulde getallen tellen pas met een vinkje.",
@@ -4598,6 +4598,19 @@
       "title": "Voorbeeld · ongecontroleerd: tijd voor meer gewicht?",
       "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Hoeveel je verhoogt, bepaal je zelf.",
       "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Nog niet inhoudelijk gecontroleerd."
+    },
+    "double": {
+      "title": "Voorbeeld · niet gecontroleerd: eerst herhalingen, dan gewicht",
+      "raise": "Vorige keer {{reps}} met {{kg}} kg: elke set aan de bovenkant ({{target}}) en minstens {{rir}} herhalingen over. Was je techniek goed, dan kun je een kleine stap meer gewicht overwegen. Hoeveel, bepaal je zelf.",
+      "hold": "Vorige keer {{reps}} met {{kg}} kg. Blijf bij dit gewicht tot alle geplande sets {{target}} herhalingen halen.",
+      "close": "Vorige keer {{reps}} met {{kg}} kg: bovenkant gehaald, maar met minder dan {{rir}} herhalingen over. Blijf voorlopig bij dit gewicht.",
+      "reserve": "Vorige keer {{reps}} met {{kg}} kg: bovenkant gehaald. Vul vandaag bij RIR in hoeveel herhalingen er per set nog mogelijk waren geweest. Pas dan is de volgende stap te beoordelen. Het getal is een schatting.",
+      "source": "Eigen praktijkregel, nog niet door een deskundige gecontroleerd. Zie ook: Larsen e.a. 2021, Plotkin e.a. 2022."
+    },
+    "youth": {
+      "title": "Eerst de techniek, dan meer gewicht",
+      "why": "Kinderen en jongeren doen alleen aan krachttraining onder toezicht van een gekwalificeerde volwassen deskundige. Meer gewicht komt pas als die deskundige je techniek heeft gezien, nooit alleen op basis van getallen of leeftijd.",
+      "source": "Voorbeeld, nog niet door een deskundige gecontroleerd. Zie ook: Chaabene e.a. 2025."
     },
     "superset": "Superset {{letter}}",
     "gear": "Wat heb je hier?",

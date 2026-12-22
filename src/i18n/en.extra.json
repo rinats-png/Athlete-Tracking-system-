@@ -4547,7 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: only {{min}} to {{max}}. Nothing was changed, the set is still open.",
-    "missing": "{{field}} missing. The set is still open and only counts once you enter it.",
+    "missing": "One entry is missing ({{field}}). The set is still open and only counts once you add it.",
     "title": "Set log",
     "count": "Sets logged: {{n}}",
     "note": "Tick a set once it is done. Prefilled numbers only count once ticked.",
@@ -4598,6 +4598,19 @@
       "title": "Preview · unreviewed: time for more load?",
       "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. How much to add is your call.",
       "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Not yet reviewed by an expert."
+    },
+    "double": {
+      "title": "Preview · unreviewed: Reps first, then load",
+      "raise": "Last time {{reps}} with {{kg}} kg: every set at the top of the range ({{target}}), at least {{rir}} reps in reserve. If your technique was clean, a small step up in load is an option. How much is up to you.",
+      "hold": "Last time {{reps}} with {{kg}} kg. Stay at this load until all planned sets reach {{target}} reps.",
+      "close": "Last time {{reps}} with {{kg}} kg: top of the range reached, but with fewer than {{rir}} reps in reserve. Stay at this load for now.",
+      "reserve": "Last time {{reps}} with {{kg}} kg: top of the range reached. Today, enter under RIR how many more reps would have been possible in each set. Only then can the next step be judged. The number is an estimate.",
+      "source": "Our own practice rule, not yet reviewed by an expert. Related: Larsen et al. 2021, Plotkin et al. 2022."
+    },
+    "youth": {
+      "title": "Technique first, then more load",
+      "why": "Children and teenagers should do strength training only under the supervision of a qualified adult professional. Add load only once that professional has seen your technique, never based on numbers or age alone.",
+      "source": "Preview, not yet reviewed by an expert. Related: Chaabene et al. 2025."
     },
     "superset": "Superset {{letter}}",
     "gear": "What do you have here?",

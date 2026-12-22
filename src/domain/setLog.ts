@@ -67,16 +67,29 @@ export const missingCount = (fields: readonly SetField[], values: Partial<Record
 /**
  * Eine Zahl in einem Satz ändern. Ungültiges öffnet den Satz wieder. Wird in
  * einem erledigten Satz die Wiederholungszahl gelöscht, ist er offen, bis
- * wieder eine dasteht: der Haken kommt dann zurück, denn gesetzt hat ihn der
- * Athlet schon (`lapsed`).
+ * wieder eine dasteht. In der Liste (`inList`) kommt der Haken dann zurück,
+ * denn gesetzt hat ihn der Athlet schon (`lapsed`). In Fokus, Vollbild und
+ * Kamera nicht: dort spränge mitten im Tippen der nächste Satz ins Feld.
  */
-export function withValue<R extends { done: boolean; lapsed?: boolean; edited?: boolean; values: Partial<Record<SetField, number | null>> }>(row: R, fields: readonly SetField[], field: SetField, value: number | null): R {
-  const { lapsed, ...rest } = row
+export function withValue<R extends { done: boolean; lapsed?: boolean; short?: boolean; edited?: boolean; values: Partial<Record<SetField, number | null>> }>(row: R, fields: readonly SetField[], field: SetField, value: number | null, inList: boolean): R {
+  const { lapsed, short, ...rest } = row
   const values = { ...row.values, [field]: value }
-  const ticked = (row.done || lapsed === true) && invalidSetFields(values).length === 0
+  const valid = invalidSetFields(values).length === 0
   const open = missingCount(fields, values).length > 0
-  return { ...rest, edited: true, values, done: ticked && !open, ...(ticked && open ? { lapsed: true } : {}) } as unknown as R
+  const ticked = row.done || (lapsed === true && inList)
+  return {
+    ...rest,
+    edited: true,
+    values,
+    done: valid && !open && ticked,
+    ...(valid && open && (row.done || lapsed) ? { lapsed: true } : {}),
+    ...(open && short ? { short: true } : {}),
+  } as unknown as R
 }
+
+/** Ein alter Zwischenstand kann abgehakte Sätze ohne Zählangabe enthalten: sie sind offen. */
+export const reopenUncounted = <R extends { done: boolean; was?: unknown; values: Partial<Record<SetField, number | null>> }>(rows: Record<number, R[]>): Record<number, R[]> =>
+  Object.fromEntries(Object.entries(rows).map(([k, list]) => [k, list.map((r) => (r.done && !r.was && !counts(r.values) ? { ...r, done: false, lapsed: true } : r))]))
 
 /** Die Sätze, wie sie im Trainingslog stehen: je Übung eine Gruppe. Ein Satz zählt mit Wiederholungen, Zeit oder Strecke (ab Schema 45). */
 function setGroups(sets: SetLogEntry[]): SetLogEntry[][] {

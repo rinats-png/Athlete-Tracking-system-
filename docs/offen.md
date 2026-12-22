@@ -59,6 +59,8 @@ Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei 
 | Einzeln gelöschte Gesundheitseinträge erreichen den Server nicht: `planHealthPush` bildet dafür nie einen Löschvermerk. Auch der Widerruf einer Kategorie räumt den Server nicht in jedem Fall | Bearbeiter des Abgleichs (P0) |
 | Kampfzeiten Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai: Verbandsseiten untersagen das Auslesen oder waren nicht prüfbar. Die Uhr startet neutral, die Zeit stellt der Nutzer ein. Zahlen von Hand nachtragen oder Verbände anfragen? | Betreiber |
 | Alle Uhr- und Satzformate sind ungeprüft (nur Lesung durch Modelle) | Fachperson |
+| Doppelte Progression («jeder Satz am oberen Ende, zwei in Reserve») und «Technik vor Last» unter 18: Bedingung und Wortlaut prüfen. Beide nur im Vorschaubau | Fachperson |
+| Nachwuchs: Technikstufe je Übung festhalten braucht ein neues Datenfeld (Bestandsfassung, Sichtbarkeit für Trainer) | Betreiber |
 | `bear_complex`: Die Pause im Katalog der Datenbank (`rest_seconds: 120`) weicht vom Protokoll ab (3–5 Minuten). Ob der Wert irgendwo wirkt, ist nicht geprüft; Migration nicht nebenbei ändern | Cloud |
 
 ## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-verzeichnis`)

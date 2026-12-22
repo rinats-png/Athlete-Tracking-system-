@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { copyRow } from '../src/domain/setFormats'
-import { missingCount, withValue } from '../src/domain/setLog'
+import { missingCount, reopenUncounted, withValue } from '../src/domain/setLog'
 import { openGuest } from './helpers'
 
 /**
@@ -37,7 +37,7 @@ test('Haken ohne Wiederholungen: Satz bleibt offen mit Hinweis, danach steht er 
   await expect(page.getByTestId('setlog-missing-0-0')).toHaveCount(0)
   await tick(page).click()
   await expect(tick(page)).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.getByTestId('setlog-missing-0-0')).toHaveText('Wdh. fehlt. Der Satz ist noch offen und zählt erst mit dieser Angabe.')
+  await expect(page.getByTestId('setlog-missing-0-0')).toHaveText('Eine Angabe fehlt (Wdh.). Der Satz ist noch offen und zählt erst damit.')
   // Nichts ergänzt.
   await expect(page.getByTestId('setlog-0-0-reps')).toHaveValue('')
   await page.getByTestId('setlog-0-0-reps').fill('5')
@@ -69,6 +69,29 @@ test('Wiederholungen in einem erledigten Satz gelöscht und neu getippt: offen, 
   expect(await logged(page)).toEqual([[80, 6]])
 })
 
+test('Gelöscht, dann in der Fokuskarte zweistellig getippt: nur dieser Satz ändert sich', async ({ page }) => {
+  await start(page)
+  await page.getByTestId('setlog-0-0-reps').fill('5')
+  await tick(page).click()
+  await page.getByTestId('setlog-0-0-reps').fill('')
+  await page.getByTestId('setlog-focus-reps').click()
+  await page.keyboard.type('12')
+  await expect(page.getByTestId('setlog-0-0-reps')).toHaveValue('12')
+  await expect(page.getByTestId('setlog-0-1-reps')).not.toHaveValue(/2/)
+  await expect(tick(page)).toHaveAttribute('aria-pressed', 'false')
+  await page.getByTestId('setlog-done-set').click()
+  await page.getByTestId('setlog-rest-skip').click()
+  await expect(tick(page)).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('Der Hinweis gehört zum Satz: gelöscht ist auch er weg', async ({ page }) => {
+  await start(page)
+  await tick(page).click()
+  await page.getByTestId('setlog-menu-0-0').click()
+  await page.getByTestId('setlog-delete-0-0').click()
+  await expect(page.getByTestId('setlog-missing-0-0')).toHaveCount(0)
+})
+
 test('Regel: eine der Angaben genügt; 0 ist keine Wiederholung; der Haken kehrt nur nach dem Löschen zurück', () => {
   expect(missingCount(['weightKg', 'reps', 'rir'], { weightKg: 80 })).toEqual(['reps'])
   expect(missingCount(['weightKg', 'reps', 'rir'], { weightKg: 80, reps: 0 })).toEqual(['reps'])
@@ -76,14 +99,18 @@ test('Regel: eine der Angaben genügt; 0 ist keine Wiederholung; der Haken kehrt
   expect(missingCount(['reps', 'durationS', 'rpe'], {})).toEqual(['reps', 'durationS'])
   const f = ['weightKg', 'reps'] as const
   const row = { done: true, values: { weightKg: 80, reps: 5 } }
-  const gone = withValue(row, f, 'reps', null)
+  const gone = withValue(row, f, 'reps', null, true)
   expect(gone).toMatchObject({ done: false, lapsed: true })
   // Eine andere Zahl holt den Haken nicht zurück, die Wiederholungen schon.
-  const other = withValue(gone, f, 'weightKg', 82.5)
+  const other = withValue(gone, f, 'weightKg', 82.5, true)
   expect(other).toMatchObject({ done: false, lapsed: true })
-  expect(withValue(other, f, 'reps', 6)).toMatchObject({ done: true, values: { weightKg: 82.5, reps: 6 } })
+  expect(withValue(other, f, 'reps', 6, true)).toMatchObject({ done: true, values: { weightKg: 82.5, reps: 6 } })
+  // Fokus, Vollbild und Kamera setzen den Haken nie selbst: sonst spränge mitten im Tippen der nächste Satz ins Feld.
+  expect(withValue(gone, f, 'reps', 1, false)).toEqual({ done: false, edited: true, values: { weightKg: 80, reps: 1 } })
+  // Alter Zwischenstand: abgehakt ohne Zahl heisst offen; ein Satz vor einem Tausch bleibt, wie er ist.
+  expect(reopenUncounted({ 0: [row, { done: true, values: { weightKg: 80 } }, { done: true, was: {}, values: {} }] } as never)[0].map((r) => r.done)).toEqual([true, false, true])
   // Ungültiges öffnet endgültig, ein nie abgehakter Satz bleibt offen, die Kopie erbt nichts.
-  expect(withValue(row, f, 'reps', 999)).not.toHaveProperty('lapsed')
-  expect(withValue({ done: false, values: {} }, f, 'reps', 5).done).toBe(false)
+  expect(withValue(row, f, 'reps', 999, true)).not.toHaveProperty('lapsed')
+  expect(withValue({ done: false, values: {} }, f, 'reps', 5, true).done).toBe(false)
   expect(copyRow(gone)).not.toHaveProperty('lapsed')
 })

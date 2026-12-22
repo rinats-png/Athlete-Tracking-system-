@@ -4547,7 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: nur {{min}} bis {{max}}. Nichts wurde geändert, der Satz ist noch offen.",
-    "missing": "{{field}} fehlt. Der Satz ist noch offen und zählt erst mit dieser Angabe.",
+    "missing": "Eine Angabe fehlt ({{field}}). Der Satz ist noch offen und zählt erst damit.",
     "title": "Satz-Log",
     "count": "Sätze erfasst: {{n}}",
     "note": "Haken setzen, wenn der Satz gemacht ist. Vorbefüllte Zahlen zählen erst mit Haken.",
@@ -4598,6 +4598,19 @@
       "title": "Vorschau · ungeprüft: Zeit für mehr Last?",
       "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Um wie viel du steigerst, entscheidest du.",
       "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Fachlich noch nicht geprüft."
+    },
+    "double": {
+      "title": "Vorschau · ungeprüft: Erst Wiederholungen, dann Last",
+      "raise": "Letztes Mal {{reps}} mit {{kg}} kg: jeder Satz am oberen Ende ({{target}}), mindestens {{rir}} Wiederholungen in Reserve. War die Technik sauber, kommt ein kleiner Schritt mehr Last infrage. Wie viel, entscheidest du.",
+      "hold": "Letztes Mal {{reps}} mit {{kg}} kg. Bleib bei dieser Last, bis alle geplanten Sätze {{target}} Wiederholungen erreichen.",
+      "close": "Letztes Mal {{reps}} mit {{kg}} kg: oberes Ende erreicht, aber mit weniger als {{rir}} Wiederholungen in Reserve. Bleib noch bei dieser Last.",
+      "reserve": "Letztes Mal {{reps}} mit {{kg}} kg: oberes Ende erreicht. Trag heute unter RIR ein, wie viele Wiederholungen je Satz noch möglich gewesen wären. Erst dann lässt sich der nächste Schritt einordnen. Die Zahl ist eine Schätzung.",
+      "source": "Eigene Praxisregel, fachlich noch nicht geprüft. Dazu: Larsen u. a. 2021, Plotkin u. a. 2022."
+    },
+    "youth": {
+      "title": "Zuerst die Technik, dann mehr Last",
+      "why": "Kinder und Jugendliche trainieren Kraft nur unter Aufsicht einer qualifizierten erwachsenen Fachperson. Mehr Last kommt erst, wenn die Fachperson deine Technik gesehen hat, nie allein nach Zahlen oder Alter.",
+      "source": "Vorschau, fachlich noch nicht geprüft. Dazu: Chaabene u. a. 2025."
     },
     "superset": "Supersatz {{letter}}",
     "gear": "Was hast du hier?",

@@ -43,6 +43,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { cyclicDefaults, paceOffers, runDefaults, sessionHasLoad, sheetParts, sheetProgression, startHref, targetKey } from '@/features/plan/startFlow'
 import { localDay } from '@/domain/diary'
+import { isMinor } from '@/domain/minor'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -119,6 +120,7 @@ function SessionPlayer() {
   const locale = useLocale()
   const activeBlock = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = localDay()
+  const minor = isMinor(data.profile.birthDate, today)
   // Gewählt über die Startauswahl oder den Kalender: auch eine Einheit eines anderen Tages.
   const [params, setParams] = useSearchParams()
   // Läuft die verlangte Einheit noch, während ihr Plan schon abgelöst ist (neuer Block übernommen), wird sie dort beendet.
@@ -527,6 +529,7 @@ function SessionPlayer() {
             session={session}
             exercises={exercises}
             planSubs={planSubs}
+            minor={minor}
             blocks={trainingBlocks}
             workouts={workouts}
             initial={initial}
@@ -610,7 +613,7 @@ function SessionPlayer() {
             title={sessionName(session, t)}
             kind={plan.kind}
             parts={parts}
-            progression={parts ? sheetProgression(session, parts, trainingBlocks, today) : undefined}
+            progression={parts ? sheetProgression(session, parts, { byId, blocks: trainingBlocks, workouts, today, minor }) : undefined}
             run={isRun ? runDefaults(sug) : undefined}
             paceOffers={isRun ? paceOffers(sug, data.results, locale, today, data.profile) : undefined}
             cyclic={plan.kind === 'cyclic' ? (cyclicDefaults(session, plan) ?? undefined) : undefined}

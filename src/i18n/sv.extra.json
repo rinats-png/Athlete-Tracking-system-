@@ -4547,7 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: endast {{min}} till {{max}}. Inget har ändrats, setet är fortfarande öppet.",
-    "missing": "{{field}} saknas. Setet är fortfarande öppet och räknas först när du fyller i det.",
+    "missing": "Ett värde saknas ({{field}}). Setet är fortfarande öppet och räknas först när du fyller i det.",
     "title": "Setlogg",
     "count": "Loggade set: {{n}}",
     "note": "Bocka av ett set när det är gjort. Förifyllda värden räknas först när de är bockade.",
@@ -4598,6 +4598,19 @@
       "title": "Förhandsvisning · ej granskad: dags för mer vikt?",
       "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Hur mycket du ökar bestämmer du.",
       "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Ännu inte fackgranskad."
+    },
+    "double": {
+      "title": "Förhandsvisning · ogranskat: först repetitioner, sedan belastning",
+      "raise": "Förra gången {{reps}} med {{kg}} kg: varje set i toppen av intervallet ({{target}}) och minst {{rir}} repetitioner i reserv. Om tekniken var ren kan du överväga ett litet steg upp i belastning. Hur mycket bestämmer du.",
+      "hold": "Förra gången {{reps}} med {{kg}} kg. Stanna på den här belastningen tills alla planerade set når {{target}} repetitioner.",
+      "close": "Förra gången {{reps}} med {{kg}} kg: toppen av intervallet nådd, men med färre än {{rir}} repetitioner i reserv. Stanna på den här belastningen ett tag till.",
+      "reserve": "Förra gången {{reps}} med {{kg}} kg: toppen av intervallet nådd. Skriv i dag under RIR hur många fler repetitioner som hade varit möjliga i varje set. Först då går nästa steg att bedöma. Siffran är en uppskattning.",
+      "source": "Vår egen praktiska regel, ännu inte granskad av en fackperson. Se även: Larsen m.fl. 2021, Plotkin m.fl. 2022."
+    },
+    "youth": {
+      "title": "Först tekniken, sedan mer belastning",
+      "why": "Barn och ungdomar styrketränar bara under uppsikt av en kvalificerad vuxen fackperson. Belastningen ökas först när fackpersonen har sett din teknik, aldrig enbart utifrån siffror eller ålder.",
+      "source": "Förhandsvisning, ännu inte granskad av en fackperson. Se även: Chaabene m.fl. 2025."
     },
     "superset": "Superset {{letter}}",
     "gear": "Vad har du här?",

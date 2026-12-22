@@ -5,7 +5,7 @@ import { lastSetsAnywhere } from '@/domain/setLog'
 import type { StartSuggestion } from '@/domain/sessionStart'
 import { isSetPart, strengthSheet, type SheetPart, type StartPlan } from '@/domain/trainingStart'
 import { distanceFromPlan, paceFromTest, restKindFromPlan, targetFromPlan, timeTrialOf, UNIT_OF_SPORT, type TargetUnit } from '@/domain/targetPace'
-import { PROGRESSION_RULES } from '@/data/progressionRules'
+import { DOUBLE_PROGRESSION, PROGRESSION_RULES, YOUTH_TECHNIQUE_FIRST } from '@/data/progressionRules'
 import { PACE_RULES } from '@/data/paceRules'
 import { catalogKeyOf, exerciseIdOfKey } from '@/domain/catalogKey'
 import { getTest } from '@/data/testCatalog'
@@ -14,7 +14,7 @@ import type { AppLocale } from '@/i18n/locales'
 import { planMode } from '@/domain/planMode'
 import { riegelExponent, riegelGroup } from '@/domain/riegel'
 import { ageFromBirthDate } from '@/lib/format'
-import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
+import { loadHint, type LoadHint } from '@/domain/progression'
 import type { StoredPlannedSession, StoredResult, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
 import { readTargets } from '@/lib/workoutPrefs'
 import { blockText } from './planText'
@@ -73,17 +73,20 @@ export function sheetParts(session: StoredPlannedSession, plan: StartPlan, ctx: 
   )
 }
 
-/** Progressionshinweis je Position (nur, wo die Regel in diesem Bau gilt und spricht). */
-export function sheetProgression(session: StoredPlannedSession, parts: SheetPart[], blocks: StoredTrainingBlock[], today: string): Record<number, boolean> {
-  const rule = PROGRESSION_RULES[0]
-  const out: Record<number, boolean> = {}
-  if (!progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return out
+/** Der Hinweis zur Last nach den Regeln dieses Baus (`data/progressionRules.ts`). */
+export const loadHintOf = (ctx: Omit<Parameters<typeof loadHint>[0], 'mode' | 'rules'>): LoadHint | null =>
+  loadHint({ ...ctx, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN), rules: { twoForTwo: PROGRESSION_RULES[0], double: DOUBLE_PROGRESSION, youth: YOUTH_TECHNIQUE_FIRST } })
+
+/** Je Position der Hinweis, wenn eine Regel für mehr Last spricht; der Zwischenstand steht erst im Satz-Log. */
+export function sheetProgression(session: StoredPlannedSession, parts: SheetPart[], ctx: { byId: Map<string, LibraryExercise> | null; blocks: StoredTrainingBlock[]; workouts: StoredWorkout[]; today: string; minor: boolean }): Record<number, 'double' | 'progression'> {
+  const out: Record<number, 'double' | 'progression'> = {}
   for (const sp of parts) {
     const p = session.blocks[sp.part]
     if (p.type !== 'library_exercise' || !sp.load) continue
-    const recent = recentLastSets(p.exerciseId, blocks, rule.consecutiveSessions)
-    // Kein Hinweis in der Entlastungswoche, bei Schmerz, nach einer Pause oder gegen eine Rücknahme (R11.5).
-    out[sp.part] = suggestsIncrease(rule, recent, targetRepsOf(p.reps)) && progressionBlockers({ today, session, blocks, recent }).length === 0
+    const ex = ctx.byId?.get(p.exerciseId)
+    const hint = loadHintOf({ exerciseId: p.exerciseId, planned: { reps: p.reps, sets: p.sets }, hasReserve: ex != null && setFieldsFor(ex.parameters).includes('rir'), lastDay: lastSetsAnywhere(p.exerciseId, p.name, ctx.blocks, ctx.workouts, catalogKeyOf)?.day ?? null, minor: ctx.minor, today: ctx.today, session, blocks: ctx.blocks })
+    if (hint?.kind === 'two_for_two') out[sp.part] = 'progression'
+    else if (hint?.kind === 'double' && hint.state === 'raise') out[sp.part] = 'double'
   }
   return out
 }

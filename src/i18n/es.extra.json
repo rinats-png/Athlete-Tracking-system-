@@ -4547,7 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: solo de {{min}} a {{max}}. No se ha cambiado nada, la serie sigue abierta.",
-    "missing": "{{field}}: falta el dato. La serie sigue abierta y solo cuenta con este dato.",
+    "missing": "Falta un dato ({{field}}). La serie sigue abierta y solo cuenta cuando lo añadas.",
     "title": "Registro de series",
     "count": "Series registradas: {{n}}",
     "note": "Marca la serie cuando esté hecha. Los valores precargados solo cuentan al marcarlos.",
@@ -4598,6 +4598,19 @@
       "title": "Vista previa · sin revisar: ¿hora de subir la carga?",
       "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. Cuánto subir lo decides tú.",
       "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Aún sin revisión experta."
+    },
+    "double": {
+      "title": "Vista previa · sin revisar: primero repeticiones, luego carga",
+      "raise": "La última vez {{reps}} con {{kg}} kg: todas las series en el límite superior ({{target}}) y al menos {{rir}} repeticiones en reserva. Si la técnica fue limpia, puedes plantearte subir un poco la carga. Cuánto, lo decides tú.",
+      "hold": "La última vez {{reps}} con {{kg}} kg. Mantén esta carga hasta que todas las series previstas lleguen a {{target}} repeticiones.",
+      "close": "La última vez {{reps}} con {{kg}} kg: límite superior alcanzado, pero con menos de {{rir}} repeticiones en reserva. Mantén esta carga por ahora.",
+      "reserve": "La última vez {{reps}} con {{kg}} kg: límite superior alcanzado. Anota hoy en RIR cuántas repeticiones más habrían sido posibles en cada serie. Solo así se puede valorar el siguiente paso. El número es una estimación.",
+      "source": "Regla práctica propia, aún sin revisar por un especialista. Véase: Larsen et al. 2021, Plotkin et al. 2022."
+    },
+    "youth": {
+      "title": "Primero la técnica, luego más carga",
+      "why": "Los niños y adolescentes solo entrenan fuerza bajo la supervisión de un profesional adulto cualificado. La carga sube solo cuando ese profesional ha visto tu técnica, nunca solo por números o por edad.",
+      "source": "Vista previa, aún sin revisar por un especialista. Véase: Chaabene et al. 2025."
     },
     "superset": "Superserie {{letter}}",
     "gear": "¿Qué tienes aquí?",

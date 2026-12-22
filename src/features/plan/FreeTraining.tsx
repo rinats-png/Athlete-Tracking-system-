@@ -30,6 +30,7 @@ import { cn } from '@/lib/utils'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { REST_CHOICES, startWithCard } from '@/lib/workoutPrefs'
 import { localDay } from '@/domain/diary'
+import { isMinor } from '@/domain/minor'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -241,7 +242,7 @@ function FreePlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
-  const { trainingBlocks, logFreeSession, workouts, activeAthleteId } = useAppData()
+  const { data, trainingBlocks, logFreeSession, workouts, activeAthleteId } = useAppData()
   const navState = location.state as { session?: StoredPlannedSession; camera?: boolean } | null
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
@@ -300,6 +301,7 @@ function FreePlayer() {
             session={session}
             exercises={exercises}
             planSubs={{}}
+            minor={isMinor(data.profile.birthDate, localDay())}
             blocks={trainingBlocks}
             canKeep={false}
             workouts={workouts}

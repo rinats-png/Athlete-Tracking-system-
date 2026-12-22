@@ -2,19 +2,21 @@
 
 Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.md](ABGLEICH-METHODEN.md).
 
-**In `cloud/integration` tatsächlich eingebaut: 39 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu und liegen **fachlich ungeprüft hinter dem Vorschauschalter**. Nichts ist abgenommen.
+**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 40 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2 mit `cloud/s-methoden-3`; diese 31 liegen **fachlich ungeprüft hinter dem Vorschauschalter**. Nichts ist abgenommen.
 
 | Stand | Anzahl |
 |---|---|
-| in der Integration bedienbar | 39 |
-| in der Integration nur teilweise | 23 |
+| in der Integration bedienbar | 40 |
+| in der Integration nur teilweise | 22 |
 | nur Entwurf | 10 |
 | fehlt, nicht hier geplant | 8 |
 | nicht geplant | 4 |
 | Summe | 84 |
 
-- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 39 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
+- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 40 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
 - Bei 58 bis 62 und 65 bis 70 heisst «bedienbar»: Runden, Seite und gezählte Aktionen. Ob die Aufgabe der Methode selbst ausgeführt wurde, sieht die App nicht. Die Paare 59/60, 61/62 und 65/66 teilen sich eine Uhr und einen Prüffall.
+- 2 ist eine eigene Praxisregel: keine Quelle hat sie geprüft. Sie erhöht keine Last und nennt keinen Betrag.
+- 14 bleibt teilweise: Unter 18 ersetzt «Technik vor Last» jeden Steigerungshinweis (ohne Geburtsdatum greift das nicht). Eine festgehaltene Technikstufe fehlt; sie braucht ein neues Datenfeld.
 - 46 zählt als teilweise: «Technik» ist nur der Name der Einheit, einen eigenen Schwerpunkt dafür gibt es im Plan nicht.
 - «Nur teilweise» zählt nicht als eingebaut. `methodenTeilweise` belegt, dass die Übungen heute ausgeführt und festgehalten werden können, und nennt je Methode, was fehlt. Ein grüner Fall macht sie nicht vollständig.
 - Alle Trainingsbildschirme brauchen den Schalter `VITE_TRAINING_PLAN`. Die Uhrformate und Satzformen sind fachlich ungeprüft.
@@ -22,7 +24,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | Nr. | Methode | Stand | Bildschirm | Commit | Prüffall |
 |---|---|---|---|---|---|
 | 1 | German Volume Training · 10 × 10 | in der Integration bedienbar | Freies Training, Einheit im Plan | f10a3a7a | methodenDurchfuehrung, satzformen (K-037) |
-| 2 | Doppelte Progression mit Reserve | in der Integration nur teilweise | Satz-Log im Plan | Bestand | r11-langzeit, exerciseCatalog (nur Hinweis) |
+| 2 | Doppelte Progression mit Reserve | in der Integration bedienbar | Einheit im Plan | cloud/s-methoden-3 | doppelteProgression |
 | 3 | Cluster-Sätze | in der Integration bedienbar | Freies Training, Einheit im Plan | f10a3a7a | methodenDurchfuehrung, satzformen (Cluster) |
 | 4 | Reduktionssätze | in der Integration bedienbar | Freies Training, Einheit im Plan | f10a3a7a | methodenDurchfuehrung, satzformen (Reduktion) |
 | 5 | Rest-Pause | in der Integration bedienbar | Freies Training, Einheit im Plan | f10a3a7a | methodenDurchfuehrung, satzformen (Rest-Pause) |
@@ -34,7 +36,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 11 | Komplex- und Kontrasttraining | in der Integration bedienbar | Freies Training | f10a3a7a | methodenDurchfuehrung, satzformen (Kontrast) |
 | 12 | Schlittensprints | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 13 | Geplanter und reaktiver Richtungswechsel | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
-| 14 | Nachwuchs · Technik vor Last | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
+| 14 | Nachwuchs · Technik vor Last | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | doppelteProgression, methodenTeilweise |
 | 15 | Ältere Einsteiger · Alltagskraft | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 16 | Rollstuhlsport · Belastung der oberen Extremität | fehlt, nicht hier geplant | — | — | — |
 | 17 | 10 × 60 s hart mit 60 s locker | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (K-034, K-036) |

@@ -55,7 +55,7 @@ export function currentFormat(rows: FormatRow[]): string | undefined {
 
 /** Kopie eines Satzes: Zahlen und Satzform ja, Haken, Handeingabe und Bewegungsdaten nein. */
 export function copyRow<R extends FormatRow>(row: R): R {
-  const { edited: _e, motion: _m, lapsed: _l, was, fmt, goal, restS, share, ...rest } = row as R & { motion?: unknown; lapsed?: unknown }
+  const { edited: _e, motion: _m, lapsed: _l, short: _s, was, fmt, goal, restS, share, ...rest } = row as R & { motion?: unknown; lapsed?: unknown; short?: unknown }
   const form = was ? {} : { ...(fmt ? { fmt } : {}), ...(goal !== undefined ? { goal } : {}), ...(restS != null ? { restS } : {}), ...(share != null ? { share } : {}) }
   return { ...rest, ...form, done: false, values: { ...row.values } } as unknown as R
 }

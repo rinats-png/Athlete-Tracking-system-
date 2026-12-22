@@ -1,4 +1,4 @@
-import type { ProgressionRule } from '@/data/progressionRules'
+import type { DoubleProgressionRule, LoadRule, ProgressionRule } from '@/data/progressionRules'
 import type { PlanMode } from '@/domain/planMode'
 import type { SetLogEntry } from '@/domain/setLog'
 import { reviewFeedback } from '@/domain/adaptation'
@@ -32,7 +32,7 @@ export function recentLastSets(exerciseId: string, blocks: StoredTrainingBlock[]
 }
 
 /** Ist die Regel in diesem Bau sichtbar? Ungeprüft nur in der Vorschau. */
-export const progressionVisible = (rule: ProgressionRule, mode: PlanMode): boolean => mode === 'preview' || (mode === 'live' && rule.review.state === 'reviewed')
+export const progressionVisible = (rule: Pick<LoadRule, 'review'>, mode: PlanMode): boolean => mode === 'preview' || (mode === 'live' && rule.review.state === 'reviewed')
 
 /** Spricht die Regel für eine Steigerung? Braucht so viele Einheiten, wie die Regel verlangt, sonst nein. */
 export function suggestsIncrease(rule: ProgressionRule, recent: { reps: number }[], targetReps: number | null): boolean {
@@ -86,4 +86,81 @@ export function progressionBlockers(ctx: {
     if (r.suggestedPct != null && r.suggestedPct < 0) out.push('feedback_down')
   }
   return out
+}
+
+/** Stand der doppelten Progression nach der letzten Einheit mit dieser Übung. */
+export interface DoubleState {
+  /** `raise`: Bedingung erfüllt · `reserve`: Reserve nicht eingetragen · `close`: zu wenig Reserve · `hold`: noch nicht am oberen Ende. */
+  state: 'raise' | 'reserve' | 'close' | 'hold'
+  day: string
+  reps: number[]
+  weightKg: number
+  top: number
+}
+
+/** Obere Zahl einer Wiederholungs-SPANNE («6–8» → 8); ein einzelnes Ziel ist keine Spanne. */
+export function rangeTopOf(planned: string | null | undefined): number | null {
+  const m = planned?.match(/^\s*(\d+)\s*[–-]\s*(\d+)/)
+  return m && Number(m[2]) > Number(m[1]) && targetRepsOf(planned) === Number(m[2]) ? Number(m[2]) : null
+}
+
+/**
+ * Doppelte Progression: zählt nur die jüngste Einheit und nur gerade
+ * Arbeitssätze mit derselben Last. Ohne Spanne, ohne Last, mit gemischten
+ * Lasten oder nach einer Entlastungseinheit sagt die Regel nichts.
+ */
+export function doubleProgression(rule: DoubleProgressionRule, exerciseId: string, blocks: StoredTrainingBlock[], planned: { reps: string | null | undefined; sets: number | null }): DoubleState | null {
+  const top = rangeTopOf(planned.reps)
+  if (top == null) return null
+  const latest = blocks
+    .flatMap((b) => b.completions.map((c) => ({ day: c.day, reduced: b.sessions.find((s) => s.id === c.sessionId)?.note === 'reduced', work: (c.sets ?? []).filter((s: SetLogEntry) => s.exerciseId === exerciseId && s.kind !== 'warmup' && s.reps != null) })))
+    .filter((x) => x.work.length > 0)
+    .sort((a, z) => z.day.localeCompare(a.day))[0]
+  if (!latest || latest.reduced) return null
+  const kg = latest.work[0].weightKg
+  if (kg == null || kg <= 0 || latest.work.some((s) => s.kind === 'drop' || s.weightKg !== kg)) return null
+  const sets = [...latest.work].sort((a, z) => a.set - z.set)
+  const reps = sets.map((s) => s.reps as number)
+  const full = reps.every((n) => n >= top) && reps.length >= (planned.sets ?? 1)
+  const state = !full ? 'hold' : sets.some((s) => s.rir != null && s.rir < rule.minReserve) ? 'close' : sets.some((s) => s.rir == null) ? 'reserve' : 'raise'
+  return { state, day: latest.day, reps, weightKg: kg, top }
+}
+
+/** Der eine Hinweis zur Last, den eine Übung heute bekommt. */
+export type LoadHint =
+  | { kind: 'youth' }
+  | { kind: 'two_for_two'; rule: ProgressionRule; target: number; recent: { day: string; reps: number }[] }
+  | ({ kind: 'double'; rule: DoubleProgressionRule } & DoubleState)
+
+/**
+ * Genau ein Hinweis, nie zwei: unter 18 nur «Technik vor Last»; sonst eine
+ * erfüllte Steigerung, zuletzt der Zwischenstand der doppelten Progression.
+ * Ungeprüfte Regeln und gesperrte Lagen (`progressionBlockers`) sagen nichts.
+ */
+export function loadHint(ctx: {
+  mode: PlanMode
+  rules: { twoForTwo: ProgressionRule; double: DoubleProgressionRule; youth: LoadRule }
+  minor: boolean
+  exerciseId: string
+  planned: { reps: string | null | undefined; sets: number | null }
+  /** Hat die Übung ein Feld für die Reserve? Ohne es sagt die doppelte Progression nichts. */
+  hasReserve: boolean
+  /** Letzter Tag mit dieser Übung, auch frei trainiert. Ist er jünger als die letzte Plan-Einheit, gilt deren Last nicht mehr. */
+  lastDay: string | null
+  today: string
+  session: Pick<StoredPlannedSession, 'id' | 'note'>
+  blocks: StoredTrainingBlock[]
+}): LoadHint | null {
+  const { rules, mode, today, session, blocks } = ctx
+  if (ctx.minor) return progressionVisible(rules.youth, mode) ? { kind: 'youth' } : null
+  const free = (recent: { day: string }[]) => progressionBlockers({ today, session, blocks, recent }).length === 0
+  const d = ctx.hasReserve && progressionVisible(rules.double, mode) ? doubleProgression(rules.double, ctx.exerciseId, blocks, ctx.planned) : null
+  const double: LoadHint | null = d && !(ctx.lastDay != null && ctx.lastDay > d.day) && free([d]) ? { kind: 'double', rule: rules.double, ...d } : null
+  if (d?.state === 'raise' && double) return double
+  if (progressionVisible(rules.twoForTwo, mode)) {
+    const target = targetRepsOf(ctx.planned.reps)
+    const recent = recentLastSets(ctx.exerciseId, blocks, rules.twoForTwo.consecutiveSessions)
+    if (target != null && suggestsIncrease(rules.twoForTwo, recent, target) && free(recent)) return { kind: 'two_for_two', rule: rules.twoForTwo, target, recent }
+  }
+  return double
 }
