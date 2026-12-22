@@ -94,6 +94,8 @@ export function ageAllows(birthDate: string | null, asOf: Date = new Date()): bo
 // =============================================================================
 
 export interface LabPoint {
+  /** Kennung des Befunds: am selben Tag kann es mehrere geben. */
+  id: string
   day: string
   value: number
   unit: string
@@ -107,7 +109,7 @@ export function labSeries(labs: StoredLabEntry[], marker: string): LabPoint[] {
   return labs
     .filter((l) => l.marker === marker)
     .sort((a, b) => a.day.localeCompare(b.day))
-    .map((l) => ({ day: l.day, value: l.value, unit: l.unit, refLow: l.refLow, refHigh: l.refHigh, lab: l.lab }))
+    .map((l) => ({ id: l.id, day: l.day, value: l.value, unit: l.unit, refLow: l.refLow, refHigh: l.refHigh, lab: l.lab }))
 }
 
 export interface MarkerSummary {
@@ -120,7 +122,7 @@ export interface MarkerSummary {
 export function labMarkers(labs: StoredLabEntry[]): MarkerSummary[] {
   const out = new Map<string, MarkerSummary>()
   for (const l of [...labs].sort((a, b) => a.day.localeCompare(b.day))) {
-    const point: LabPoint = { day: l.day, value: l.value, unit: l.unit, refLow: l.refLow, refHigh: l.refHigh, lab: l.lab }
+    const point: LabPoint = { id: l.id, day: l.day, value: l.value, unit: l.unit, refLow: l.refLow, refHigh: l.refHigh, lab: l.lab }
     const current = out.get(l.marker)
     out.set(l.marker, { marker: l.marker, count: (current?.count ?? 0) + 1, latest: point })
   }
