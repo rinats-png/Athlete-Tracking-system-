@@ -15,6 +15,10 @@ RUFFIER = {'id': 'ruffier-dryad-vh610', 'ordner': 'dryad-vh610', 'dateien': [
 LAEUFE = (('run_5k', 'k5', 720, 5400, 'variante'), ('run_10k', 'k10', 1560, 10800, 'variante'),
           ('marathon_finish_time', 'mf', 7200, 28800, 'wettkampffeld'))
 
+INSELN = 'Unabhängige Prüfung: ganz zurück; die Auswahl ist stark verzerrt und nur einzelne, nicht zusammenhängende Altersgruppen halten die Regeln ein.'
+GRUND = {'run_5k': 'KYDON hat beim 5-km-Test kein Merkmal «Rennen»; ohne eigene, benannte Variante kein Vergleich.', 'run_10k': INSELN,
+         'marathon_finish_time': 'Entscheid der Koordination: Zielzeiten aus Wettkämpfen sind keine Testwerte. ' + INSELN}
+
 
 def laufzeiten(ordner):
     r = Rechnung(VICKERS['id'])
@@ -33,17 +37,18 @@ def laufzeiten(ordner):
                 bis = max(29, von + 9)
                 da = [(t, s) for f, a, t, s in zeilen if f == code and von <= a <= bis]
                 x = r.gruppe(test, [t for t, _ in da], ge=ge, alter=(von, bis), einheit='s', schritt=1, kennzahl='zeit', besser='niedrig',
-                             passung=passung, grund=None, bedingungen=[
+                             passung=passung, grund=GRUND[test], bedingungen=[
                                  'Selbst angegebene Zeiten von Freizeitläufern.', 'Onlineumfrage 2014 auf einer US-Nachrichtenseite; nicht gegen Ergebnislisten geprüft.',
-                                 'Rennen auf unterschiedlich schweren Strecken.', KEIN_LEISTUNGSSPORT])
+                                 'Rennen auf unterschiedlich schweren Strecken; einzelne Zeiten sind Mittel aus zwei Rennen.', KEIN_LEISTUNGSSPORT])
                 if x['n'] >= g.MINDEST_ANZEIGE:
                     r.probe(x, 'ohne sehr schwere und sehr schnelle Strecken', [t for t, s in da if s not in ('1', '5')], 0.02)
                     r.probe(x, 'ohne Zeiten auf volle Minuten', [t for t, _ in da if t % 60], 0.02)
                     zu_ungenau(x)
     return r.fertig('Vickers A.J., Vertosick E.A. (2016): An empirical study of race times in recreational endurance runners. '
                     'BMC Sports Science, Medicine and Rehabilitation 8:26, doi 10.1186/s13102-016-0052-y.',
-                    'Verglichen wird mit Freizeitläufern, die 2014 auf einer US-Nachrichtenseite freiwillig ihre Rennzeiten angaben. '
-                    'Sie waren im Schnitt schneller als die Teilnehmer des New York Marathon.')
+                    'Verglichen wird mit Läufern, die 2014 bei einer Onlineumfrage in den USA ihre Rennzeiten selbst eingetragen haben, jeweils über mindestens zwei Strecken. '
+                    'Sie sind schneller als der Durchschnitt: Im Marathon lagen sie rund 40 Minuten vor den Teilnehmern des New York Marathon. '
+                    'Langsamer als die Mitte hier heisst deshalb nicht langsam.')
 
 
 def ruffier(ordner):

@@ -26,7 +26,9 @@ Alle Quellen CC BY 4.0, Platz 6 CC0.
 - **`run_1000m` entfällt.** In allen Blättern beider Quellen fehlen Zeiten mit 10, 20, 30, 40 und 50 Sekunden vollständig, 1 bis 5 Sekunden sind mehr als doppelt so häufig wie üblich.
   Vermutlich wurde aus 4:10 beim Speichern 4:01. Das ist nicht rückrechenbar und betrifft auch die 800 m der Frauen.
 - **`ruffier_dickson_test` entfällt vorerst.** Nach Alter getrennt bleiben 37 Männer von 18 bis 29 Jahren; das halbe Intervall liegt über 15 % der Mitte.
-- 5 km, 10 km und Marathon: gerechnet, unabhängige Prüfung läuft.
+- **`run_5k`, `run_10k`, `marathon_finish_time`: keine Gruppe übergeben.** Nur 5 km kommt überhaupt in Frage, für sechs Gruppen und nur mit einer eigenen Variante «Rennen». Einzelheiten: [PRUEFUNG.md](PRUEFUNG.md) §8.
+- **Fehler dieses Vorschlags:** Welle 2 hatte die Laufquelle schon als «passt nicht» eingestuft, Nachtrag 7 schloss sie aus, und die Koordination hatte Marathonzeiten aus Wettkämpfen ausgeschlossen. Das stand hier nicht.
+- **Ergebnis:** Aus den gerechneten Kandidaten schliesst derzeit keiner eine Lücke.
 
 ## Empfehlung
 

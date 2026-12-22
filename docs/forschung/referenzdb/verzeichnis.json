@@ -5325,7 +5325,7 @@
    "personen": 2303,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "5 km, 10 km und Marathon je Geschlecht und Altersjahrzehnt gerechnet (Nachtrag 14); zweite Rechnung und unabhängige Prüfung laufen. Nichts übergeben.",
+   "grund": "5 km, 10 km und Marathon doppelt gerechnet und unabhängig geprüft, keine Gruppe übergeben (PRUEFUNG.md §8): Selbst angegebene Zeiten, Auswahl deutlich schneller als üblich; 5 km bräuchte eine eigene Variante «Rennen»; Marathon ist durch Entscheid der Koordination ausgeschlossen.",
    "tests": [
     "run_5k",
     "run_10k",
@@ -5334,7 +5334,7 @@
    "werte": [
     "vickers-laufzeiten-freizeit.json"
    ],
-   "geprueft_von": "ki_einfach"
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
    "id": "vitamin-d-uk-4492585",

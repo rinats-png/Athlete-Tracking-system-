@@ -53,7 +53,7 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 | [ruffier-dryad-vh610.json](werte/ruffier-dryad-vh610.json) | empirisch | 2 | 0 | 0 | 0 | 0 | `ruffier_dickson_test` | ki_einfach |
 | [rugby-league-u15-155047.json](werte/rugby-league-u15-155047.json) | empirisch | 3 | 3 | 3 | 3 | 0 | `countermovement_jump`, `seated_med_ball_throw`, `sprint_10m` | ki_doppelt_und_unabhaengig |
 | [sprung-untrainiert-17298.json](werte/sprung-untrainiert-17298.json) | empirisch | 8 | 8 | 8 | 8 | 0 | `vertical_jump_reach` | ki_doppelt_und_unabhaengig |
-| [vickers-laufzeiten-freizeit.json](werte/vickers-laufzeiten-freizeit.json) | empirisch | 30 | 21 | 12 | 5 | 0 | `marathon_finish_time`, `run_10k`, `run_5k` | ki_einfach |
+| [vickers-laufzeiten-freizeit.json](werte/vickers-laufzeiten-freizeit.json) | empirisch | 30 | 21 | 12 | 5 | 0 | `marathon_finish_time`, `run_10k`, `run_5k` | ki_doppelt_und_unabhaengig |
 
 «Übergeben» heisst: nach Prüfung ohne Zurückstellungsgrund. Wie viel gezeigt werden darf, sagt `hausvorschlag` je Gruppe:
 
@@ -247,7 +247,7 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | – | [Vertikalsprung und Kniebeugenkraft, Unicamp](https://doi.org/10.25824/redu/EHAGXN) | CC-BY-NC-4.0 | lizenzbedingt ausgeschlossen | Nicht kommerziell: für KYDON ausgeschlossen. Nicht geladen. |
 | – | [Bioimpedanz und Fitness bei Jugendlichen, Unicamp](https://doi.org/10.25824/redu/P9OBOC) | CC-BY-NC-4.0 | lizenzbedingt ausgeschlossen | Nicht kommerziell: für KYDON ausgeschlossen. Nicht geladen. |
 | – | [1RM-Schätzung aus der Stangengeschwindigkeit](https://zenodo.org/records/22184533) | CC-BY-4.0 | fachlich ausgeschlossen | 22 Kraftdreikämpfer mit 16303 Wiederholungen: viele Messungen, zu wenige Personen. |
-| – | [An empirical study of race times in recreational endurance runners](https://figshare.com/articles/dataset/_/4442066) | CC-BY-4.0 | geladen, nicht verwendet | 5 km, 10 km und Marathon je Geschlecht und Altersjahrzehnt gerechnet (Nachtrag 14); zweite Rechnung und unabhängige Prüfung laufen. Nichts übergeben. |
+| – | [An empirical study of race times in recreational endurance runners](https://figshare.com/articles/dataset/_/4442066) | CC-BY-4.0 | geladen, nicht verwendet | 5 km, 10 km und Marathon doppelt gerechnet und unabhängig geprüft, keine Gruppe übergeben (PRUEFUNG.md §8): Selbst angegebene Zeiten, Auswahl deutlich schneller als üblich; 5 km bräuchte eine eigene Variante «Rennen»; Marathon ist durch Entscheid der Koordination ausgeschlossen. |
 | – | [Vitamin D und Leistung, Studierende UK](https://zenodo.org/records/4492585) | CC-BY-4.0 | fachlich ausgeschlossen | 49 Personen im Frühjahr, Sportler und Kontrollgruppe gemischt: unter der Mindestzahl. |
 | – | [Erfolgreiche und weniger erfolgreiche Nachwuchsvolleyballer](https://zenodo.org/records/6457677) | CC-BY-4.0 | geladen, nicht verwendet | 152 Mädchen und 48 Jungen, U14 und U16: CMJ auf Kraftplatte, 20 m mit Foto-App, Mittel aus zwei Versuchen statt Bestwert. Standweitsprung enthält 0,065 m, also Eingabefehler. Nur Mädchen je Altersklasse über 50. |
 | – | [Fitnesstests von 60 166 Studierenden](https://zenodo.org/records/20721060) | ungeklaert | nicht erreichbar | Dateien nicht mehr öffentlich. |

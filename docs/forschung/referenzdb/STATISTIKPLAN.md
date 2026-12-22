@@ -327,3 +327,4 @@ Stufen nach Nachtrag 11. Bis zur unabhängigen Prüfung wird nichts übergeben.
   - `variante`: Ruhepuls im Liegen, danach Aufstehen; Knie bis 90 Grad; Puls nach der Belastung im Liegen, Höchstwert der ersten 15 s. KYDON misst direkt nach der Belastung im Stehen.
   - Der Artikel zeigt, dass der Index die Ausdauer schlecht einteilt. Der Vergleich darf nicht als Fitnessurteil dargestellt werden.
 - **Keine dieser Gruppen** taugt als Vergleich für Kampfsportler oder Leistungssportler. Das steht in jeder Gruppe.
+- **Nach der Prüfung (Ergebnisse bekannt):** Nachtrag 7 hatte die Laufquelle als nicht passend ausgeschlossen; Nachtrag 14 hob das ohne Begründung auf. Der Ausschluss gilt wieder. Keine Regel wurde geändert. Ergebnis und Vorschlag zur Rundungsregel: [PRUEFUNG.md](PRUEFUNG.md) §8.
