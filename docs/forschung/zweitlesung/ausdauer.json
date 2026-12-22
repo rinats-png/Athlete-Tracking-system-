@@ -1,0 +1,888 @@
+{
+ "lesung": "KI-Zweitlesung, unabhängig; Extraktion ohne Kenntnis der Erstlesung. Keine Freigabe.",
+ "datum": "2026-12-22",
+ "quellen": [
+  {
+   "id": "schmitz2018",
+   "gegenstand": "a",
+   "zitat": "Schmitz B, Pfeifer C, Kreitz K, Borowski M, Faldum A, Brand SM. The Yo-Yo Intermittent Tests: A Systematic Review and Structured Compendium of Test Results. Front Physiol. 2018;9:870.",
+   "doi": "10.3389/fphys.2018.00870",
+   "pmid": "30026706",
+   "pmcid": "PMC6041409",
+   "lizenz": "CC BY 4.0",
+   "lizenz_nachweis": "PMC-Lizenzfeld, Crossref",
+   "status": "keine Korrektur oder Rücknahme in PubMed und Crossref gefunden",
+   "gelesen": "Volltext und Abbildungen 2–3; Zusatzdateien nicht gelesen",
+   "population": "gesund, ab 16 Jahren; zusammengefasste Studienmittel bis August 2017",
+   "test": "Yo-Yo Intermittent Recovery Level 1",
+   "kennzahl": "Gesamtstrecke",
+   "einheit": "m",
+   "fundstelle": "Abbildung 2",
+   "hinweis": "Perzentile (20/40/60/80 %) nur grafisch und aus Normalverteilungsannahme; nicht übernommen.",
+   "werte": [
+    {
+     "sportart": "Soccer",
+     "geschlecht": "m",
+     "niveau": "Top-Elite",
+     "studien": 21,
+     "n": 288,
+     "mittel_m": 2302,
+     "sd_m": 509
+    },
+    {
+     "sportart": "Soccer",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 22,
+     "n": 429,
+     "mittel_m": 2126,
+     "sd_m": 456
+    },
+    {
+     "sportart": "Soccer",
+     "geschlecht": "m",
+     "niveau": "Sub-Elite",
+     "studien": 37,
+     "n": 802,
+     "mittel_m": 1891,
+     "sd_m": 466
+    },
+    {
+     "sportart": "Soccer",
+     "geschlecht": "m",
+     "niveau": "Amateur",
+     "studien": 15,
+     "n": 340,
+     "mittel_m": 1743,
+     "sd_m": 529
+    },
+    {
+     "sportart": "Soccer",
+     "geschlecht": "w",
+     "niveau": "Sub-Elite/Elite",
+     "studien": 15,
+     "n": 212,
+     "mittel_m": 1197,
+     "sd_m": 502
+    },
+    {
+     "sportart": "Soccer",
+     "geschlecht": "w",
+     "niveau": "Amateur",
+     "studien": 3,
+     "n": 19,
+     "mittel_m": 920,
+     "sd_m": 322
+    },
+    {
+     "sportart": "Basketball",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 7,
+     "n": 109,
+     "mittel_m": 1891,
+     "sd_m": 694
+    },
+    {
+     "sportart": "Basketball",
+     "geschlecht": "m",
+     "niveau": "Sub-Elite",
+     "studien": 5,
+     "n": 68,
+     "mittel_m": 1408,
+     "sd_m": 514
+    },
+    {
+     "sportart": "Basketball",
+     "geschlecht": "m",
+     "niveau": "Amateur",
+     "studien": 1,
+     "n": 14,
+     "mittel_m": 996,
+     "sd_m": 464
+    },
+    {
+     "sportart": "Basketball",
+     "geschlecht": "w",
+     "niveau": "Sub-Elite/Elite",
+     "studien": 3,
+     "n": 44,
+     "mittel_m": 738,
+     "sd_m": 255
+    },
+    {
+     "sportart": "Handball",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 4,
+     "n": 89,
+     "mittel_m": 1845,
+     "sd_m": 406
+    },
+    {
+     "sportart": "Handball",
+     "geschlecht": "m",
+     "niveau": "Sub-Elite",
+     "studien": 3,
+     "n": 103,
+     "mittel_m": 1371,
+     "sd_m": 401
+    },
+    {
+     "sportart": "Handball",
+     "geschlecht": "w",
+     "niveau": "Elite",
+     "studien": 2,
+     "n": 47,
+     "mittel_m": 1576,
+     "sd_m": 311
+    },
+    {
+     "sportart": "Rugby/RS/GF",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 10,
+     "n": 369,
+     "mittel_m": 1536,
+     "sd_m": 385
+    },
+    {
+     "sportart": "Rugby/GF",
+     "geschlecht": "m",
+     "niveau": "Sub-Elite",
+     "studien": 23,
+     "n": 652,
+     "mittel_m": 1519,
+     "sd_m": 482
+    },
+    {
+     "sportart": "Rugby/RS",
+     "geschlecht": "w",
+     "niveau": "Elite",
+     "studien": 3,
+     "n": 52,
+     "mittel_m": 894,
+     "sd_m": 327
+    },
+    {
+     "sportart": "Rugby",
+     "geschlecht": "m",
+     "niveau": "Amateur",
+     "studien": 4,
+     "n": 75,
+     "mittel_m": 955,
+     "sd_m": 416
+    },
+    {
+     "sportart": "Football",
+     "geschlecht": "m",
+     "niveau": "Sub-Elite/Elite",
+     "studien": 4,
+     "n": 62,
+     "mittel_m": 1903,
+     "sd_m": 735
+    },
+    {
+     "sportart": "Futsal",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 7,
+     "n": 105,
+     "mittel_m": 1362,
+     "sd_m": 366
+    },
+    {
+     "sportart": "Futsal",
+     "geschlecht": "w",
+     "niveau": "Amateur",
+     "studien": 1,
+     "n": 29,
+     "mittel_m": 1319,
+     "sd_m": 249
+    },
+    {
+     "sportart": "Hockey",
+     "geschlecht": "w",
+     "niveau": "Elite",
+     "studien": 2,
+     "n": 44,
+     "mittel_m": 1255,
+     "sd_m": 344
+    },
+    {
+     "sportart": "Hockey",
+     "geschlecht": "w",
+     "niveau": "Sub-Elite",
+     "studien": 2,
+     "n": 40,
+     "mittel_m": 1140,
+     "sd_m": 405
+    },
+    {
+     "sportart": "Referees",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 8,
+     "n": 129,
+     "mittel_m": 1791,
+     "sd_m": 505
+    },
+    {
+     "sportart": "Referees",
+     "geschlecht": "m",
+     "niveau": "Sub-Elite",
+     "studien": 2,
+     "n": 25,
+     "mittel_m": 1221,
+     "sd_m": 284
+    },
+    {
+     "sportart": "Referees",
+     "geschlecht": "m",
+     "niveau": "Amateur",
+     "studien": 2,
+     "n": 31,
+     "mittel_m": 1363,
+     "sd_m": 351
+    },
+    {
+     "sportart": "Referees",
+     "geschlecht": "w",
+     "niveau": "Sub-Elite",
+     "studien": 1,
+     "n": 5,
+     "mittel_m": 408,
+     "sd_m": 125
+    },
+    {
+     "sportart": "Cricket",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 2,
+     "n": 24,
+     "mittel_m": 1929,
+     "sd_m": 251
+    },
+    {
+     "sportart": "Cricket",
+     "geschlecht": "m",
+     "niveau": "Sub-Elite",
+     "studien": 1,
+     "n": 27,
+     "mittel_m": 1049,
+     "sd_m": 285
+    },
+    {
+     "sportart": "X-country Skiing",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 1,
+     "n": 8,
+     "mittel_m": 2180,
+     "sd_m": 617
+    },
+    {
+     "sportart": "X-country Skiing",
+     "geschlecht": "m",
+     "niveau": "Amateur",
+     "studien": 1,
+     "n": 18,
+     "mittel_m": 1553,
+     "sd_m": 451
+    },
+    {
+     "sportart": "Netball",
+     "geschlecht": "w",
+     "niveau": "Sub-Elite",
+     "studien": 3,
+     "n": 26,
+     "mittel_m": 1311,
+     "sd_m": 119
+    },
+    {
+     "sportart": "Tennis",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 1,
+     "n": 14,
+     "mittel_m": 2216,
+     "sd_m": 123
+    },
+    {
+     "sportart": "Squash",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 1,
+     "n": 9,
+     "mittel_m": 1182,
+     "sd_m": 414
+    },
+    {
+     "sportart": "Volleyball",
+     "geschlecht": "w",
+     "niveau": "Elite",
+     "studien": 1,
+     "n": 13,
+     "mittel_m": 556,
+     "sd_m": 206
+    },
+    {
+     "sportart": "Hurling",
+     "geschlecht": "m",
+     "niveau": "Elite",
+     "studien": 1,
+     "n": 30,
+     "mittel_m": 2468,
+     "sd_m": 409
+    },
+    {
+     "sportart": "Ultimate Frisbee",
+     "geschlecht": "m",
+     "niveau": "Sub-Elite",
+     "studien": 1,
+     "n": 15,
+     "mittel_m": 1790,
+     "sd_m": 382
+    },
+    {
+     "sportart": "Recreational",
+     "geschlecht": "m",
+     "niveau": "-",
+     "studien": 13,
+     "n": 211,
+     "mittel_m": 1339,
+     "sd_m": 534
+    },
+    {
+     "sportart": "Recreational",
+     "geschlecht": "w",
+     "niveau": "-",
+     "studien": 2,
+     "n": 47,
+     "mittel_m": 864,
+     "sd_m": 298
+    },
+    {
+     "sportart": "Inactive",
+     "geschlecht": "m",
+     "niveau": "-",
+     "studien": 4,
+     "n": 102,
+     "mittel_m": 706,
+     "sd_m": 584
+    }
+   ]
+  },
+  {
+   "id": "loe2013",
+   "gegenstand": "b",
+   "zitat": "Loe H, Rognmo Ø, Saltin B, Wisløff U. Aerobic capacity reference data in 3816 healthy men and women 20–90 years. PLoS One. 2013;8(5):e64319.",
+   "doi": "10.1371/journal.pone.0064319",
+   "pmid": "23691196",
+   "pmcid": "PMC3654926",
+   "lizenz": "CC BY 4.0",
+   "lizenz_nachweis": "PMC-Lizenzfeld, Crossref",
+   "status": "Korrektur 2013 (doi 10.1371/annotation/e3115a8e-ca9d-4d33-87ef-f355f07db28e): in Tabelle 2 der PDF standen Werte 50–59 unter 20–29. Gelesen wurde die XML-Fassung; dort unterscheiden sich beide Blöcke.",
+   "gelesen": "Volltext (XML) und Korrekturtext",
+   "population": "HUNT3 Fitness, Norwegen (Nord-Trøndelag), 2006–2008, ohne Herz-, Lungen-, Krebserkrankung und Blutdruckmittel",
+   "test": "Laufband, individuelles Stufenprotokoll; VO2max gemessen (MetaMax II)",
+   "kennzahl": "VO2max",
+   "einheit": "ml·kg−1·min−1",
+   "fundstelle": "Tabelle 2",
+   "werte": [
+    {
+     "alter": "20–29",
+     "geschlecht": "m",
+     "n": 199,
+     "mittel": 54.4,
+     "sd": 8.4,
+     "L_min_mittel": 4.32,
+     "L_min_sd": 0.71
+    },
+    {
+     "alter": "20–29",
+     "geschlecht": "w",
+     "n": 215,
+     "mittel": 43.0,
+     "sd": 7.7,
+     "L_min_mittel": 2.78,
+     "L_min_sd": 0.46
+    },
+    {
+     "alter": "30–39",
+     "geschlecht": "m",
+     "n": 324,
+     "mittel": 49.1,
+     "sd": 7.5,
+     "L_min_mittel": 4.22,
+     "L_min_sd": 0.63
+    },
+    {
+     "alter": "30–39",
+     "geschlecht": "w",
+     "n": 359,
+     "mittel": 40.0,
+     "sd": 6.8,
+     "L_min_mittel": 2.75,
+     "L_min_sd": 0.48
+    },
+    {
+     "alter": "40–49",
+     "geschlecht": "m",
+     "n": 526,
+     "mittel": 47.2,
+     "sd": 7.7,
+     "L_min_mittel": 4.03,
+     "L_min_sd": 0.61
+    },
+    {
+     "alter": "40–49",
+     "geschlecht": "w",
+     "n": 493,
+     "mittel": 38.4,
+     "sd": 6.9,
+     "L_min_mittel": 2.65,
+     "L_min_sd": 0.44
+    },
+    {
+     "alter": "50–59",
+     "geschlecht": "m",
+     "n": 466,
+     "mittel": 42.6,
+     "sd": 7.4,
+     "L_min_mittel": 3.65,
+     "L_min_sd": 0.59
+    },
+    {
+     "alter": "50–59",
+     "geschlecht": "w",
+     "n": 428,
+     "mittel": 34.4,
+     "sd": 5.7,
+     "L_min_mittel": 2.36,
+     "L_min_sd": 0.37
+    },
+    {
+     "alter": "60–69",
+     "geschlecht": "m",
+     "n": 300,
+     "mittel": 39.2,
+     "sd": 6.7,
+     "L_min_mittel": 3.3,
+     "L_min_sd": 0.55
+    },
+    {
+     "alter": "60–69",
+     "geschlecht": "w",
+     "n": 240,
+     "mittel": 31.1,
+     "sd": 5.1,
+     "L_min_mittel": 2.16,
+     "L_min_sd": 0.33
+    },
+    {
+     "alter": "+70",
+     "geschlecht": "m",
+     "n": 76,
+     "mittel": 35.3,
+     "sd": 6.5,
+     "L_min_mittel": 2.81,
+     "L_min_sd": 0.5
+    },
+    {
+     "alter": "+70",
+     "geschlecht": "w",
+     "n": 53,
+     "mittel": 28.3,
+     "sd": 5.2,
+     "L_min_mittel": 1.85,
+     "L_min_sd": 0.35
+    }
+   ]
+  },
+  {
+   "id": "houtkamp2026",
+   "gegenstand": "c",
+   "zitat": "Houtkamp D, Pool-Goudzwaard AL, Takken T, Chettouf S, Van de Wiel A, Bautmans I, Bongers BC. Reference values for cardiopulmonary exercise testing-derived parameters for cardiorespiratory fitness in Dutch community-dwelling 55- to 75-year-old adults. Eur J Appl Physiol. 126:1067 (DOI 10.1007/s00421-025-05978-w).",
+   "doi": "10.1007/s00421-025-05978-w",
+   "pmid": "40965602",
+   "pmcid": "PMC12948906",
+   "lizenz": "CC BY 4.0",
+   "lizenz_nachweis": "PMC-Lizenzfeld, Crossref",
+   "status": "keine Korrektur oder Rücknahme in PubMed und Crossref gefunden",
+   "gelesen": "Volltext (XML); Online Resource 1 nicht gelesen",
+   "population": "AMCOHF-Kohorte Amersfoort (Niederlande), 55–75 Jahre, zu Hause lebend. NICHT die LowLands-Registry.",
+   "test": "Fahrradergometer, Rampe 15–30 W/min, Atemgasanalyse (Metalyzer 3B)",
+   "kennzahl": "VO2peak (Ausbelastung nach altersabhängigem RER/HF-Kriterium)",
+   "einheit": "ml·kg−1·min−1",
+   "fundstelle": "Tabelle 2 (GAM-Perzentile, n=323 w, 309 m); Tabelle 1 (Mittelwerte L/min)",
+   "werte": [
+    {
+     "alter": "55–59",
+     "geschlecht": "w",
+     "koerperhoehe_cm": 169,
+     "koerpermasse_kg": 73.3,
+     "P3": 20.2,
+     "P10": 23.1,
+     "P25": 26.0,
+     "P50": 29.3,
+     "P75": 32.5,
+     "P90": 35.4,
+     "P97": 38.3
+    },
+    {
+     "alter": "60–64",
+     "geschlecht": "w",
+     "koerperhoehe_cm": 168,
+     "koerpermasse_kg": 69.9,
+     "P3": 19.3,
+     "P10": 22.2,
+     "P25": 25.1,
+     "P50": 28.4,
+     "P75": 32.6,
+     "P90": 34.5,
+     "P97": 37.4
+    },
+    {
+     "alter": "65–69",
+     "geschlecht": "w",
+     "koerperhoehe_cm": 166,
+     "koerpermasse_kg": 67.6,
+     "P3": 18.3,
+     "P10": 21.1,
+     "P25": 24.1,
+     "P50": 27.3,
+     "P75": 30.5,
+     "P90": 33.5,
+     "P97": 36.3
+    },
+    {
+     "alter": "70–75",
+     "geschlecht": "w",
+     "koerperhoehe_cm": 165,
+     "koerpermasse_kg": 66.6,
+     "P3": 16.9,
+     "P10": 19.7,
+     "P25": 22.7,
+     "P50": 25.9,
+     "P75": 29.1,
+     "P90": 32.1,
+     "P97": 34.9
+    },
+    {
+     "alter": "55–59",
+     "geschlecht": "m",
+     "koerperhoehe_cm": 183,
+     "koerpermasse_kg": 87.4,
+     "P3": 27.2,
+     "P10": 30.0,
+     "P25": 33.0,
+     "P50": 36.2,
+     "P75": 39.4,
+     "P90": 42.4,
+     "P97": 45.2
+    },
+    {
+     "alter": "60–64",
+     "geschlecht": "m",
+     "koerperhoehe_cm": 182,
+     "koerpermasse_kg": 85.4,
+     "P3": 24.8,
+     "P10": 27.7,
+     "P25": 30.6,
+     "P50": 33.8,
+     "P75": 37.1,
+     "P90": 40.0,
+     "P97": 42.9
+    },
+    {
+     "alter": "65–69",
+     "geschlecht": "m",
+     "koerperhoehe_cm": 180,
+     "koerpermasse_kg": 83.9,
+     "P3": 22.3,
+     "P10": 25.1,
+     "P25": 28.1,
+     "P50": 31.3,
+     "P75": 34.5,
+     "P90": 37.5,
+     "P97": 40.3
+    },
+    {
+     "alter": "70–75",
+     "geschlecht": "m",
+     "koerperhoehe_cm": 180,
+     "koerpermasse_kg": 83.2,
+     "P3": 19.7,
+     "P10": 22.6,
+     "P25": 25.5,
+     "P50": 28.8,
+     "P75": 32.0,
+     "P90": 34.9,
+     "P97": 38.8
+    }
+   ],
+   "tabelle1": [
+    {
+     "alter": "55–59",
+     "geschlecht": "w",
+     "n_eingeschlossen": 73,
+     "V_O2peak_L_min_mittel": 2.1,
+     "sd": 0.38
+    },
+    {
+     "alter": "60–64",
+     "geschlecht": "w",
+     "n_eingeschlossen": 98,
+     "V_O2peak_L_min_mittel": 1.96,
+     "sd": 0.36
+    },
+    {
+     "alter": "65–69",
+     "geschlecht": "w",
+     "n_eingeschlossen": 107,
+     "V_O2peak_L_min_mittel": 1.86,
+     "sd": 0.29
+    },
+    {
+     "alter": "70–75",
+     "geschlecht": "w",
+     "n_eingeschlossen": 58,
+     "V_O2peak_L_min_mittel": 1.69,
+     "sd": 0.27
+    },
+    {
+     "alter": "55–59",
+     "geschlecht": "m",
+     "n_eingeschlossen": 50,
+     "V_O2peak_L_min_mittel": 3.14,
+     "sd": 0.58
+    },
+    {
+     "alter": "60–64",
+     "geschlecht": "m",
+     "n_eingeschlossen": 77,
+     "V_O2peak_L_min_mittel": 2.89,
+     "sd": 0.43
+    },
+    {
+     "alter": "65–69",
+     "geschlecht": "m",
+     "n_eingeschlossen": 103,
+     "V_O2peak_L_min_mittel": 2.62,
+     "sd": 0.43
+    },
+    {
+     "alter": "70–75",
+     "geschlecht": "m",
+     "n_eingeschlossen": 95,
+     "V_O2peak_L_min_mittel": 2.38,
+     "sd": 0.47
+    }
+   ]
+  },
+  {
+   "id": "vandersteeg2021",
+   "gegenstand": "c (Kontext: die eigentliche LowLands-Registry)",
+   "zitat": "van der Steeg GE, Takken T. Reference values for maximum oxygen uptake relative to body mass in Dutch/Flemish subjects aged 6–65 years: the LowLands Fitness Registry. Eur J Appl Physiol. 2021;121:1189–1196.",
+   "doi": "10.1007/s00421-021-04596-6",
+   "pmid": "33521869",
+   "pmcid": "PMC7966187",
+   "lizenz": "CC BY 4.0",
+   "lizenz_nachweis": "PMC-Lizenzfeld, Crossref",
+   "status": "keine Korrektur in Crossref oder PMC-Verknüpfung",
+   "gelesen": "Volltext (XML)",
+   "population": "LowLands Fitness Registry (NL/BE), Gesundheitschecks; bekannte Sportler, Rauchende, BMI>30 ausgeschlossen",
+   "test": "Fahrradergometer, Atemgasanalyse; Ausbelastung RER≥1,0 und ≥85 % HFmax",
+   "kennzahl": "VO2max",
+   "einheit": "ml·kg−1·min−1",
+   "fundstelle": "Tabelle 2 (Mittel ± SD), Tabelle 3 (Gleichungen)",
+   "werte": [
+    {
+     "alter": "5–9",
+     "geschlecht": "m",
+     "mittel": 45.86,
+     "sd": 5.94,
+     "n": 40
+    },
+    {
+     "alter": "10–14",
+     "geschlecht": "m",
+     "mittel": 49.65,
+     "sd": 8.76,
+     "n": 134
+    },
+    {
+     "alter": "15–19",
+     "geschlecht": "m",
+     "mittel": 50.63,
+     "sd": 7.97,
+     "n": 271
+    },
+    {
+     "alter": "20–29",
+     "geschlecht": "m",
+     "mittel": 47.67,
+     "sd": 6.49,
+     "n": 1127
+    },
+    {
+     "alter": "30–39",
+     "geschlecht": "m",
+     "mittel": 45.5,
+     "sd": 7.62,
+     "n": 934
+    },
+    {
+     "alter": "40–49",
+     "geschlecht": "m",
+     "mittel": 42.61,
+     "sd": 8.4,
+     "n": 809
+    },
+    {
+     "alter": "50–59",
+     "geschlecht": "m",
+     "mittel": 38.5,
+     "sd": 8.97,
+     "n": 324
+    },
+    {
+     "alter": "≥60",
+     "geschlecht": "m",
+     "mittel": 38.54,
+     "sd": 8.9,
+     "n": 32
+    },
+    {
+     "alter": "5–9",
+     "geschlecht": "w",
+     "mittel": 41.48,
+     "sd": 5.83,
+     "n": 31
+    },
+    {
+     "alter": "10–14",
+     "geschlecht": "w",
+     "mittel": 42.0,
+     "sd": 6.46,
+     "n": 96
+    },
+    {
+     "alter": "15–19",
+     "geschlecht": "w",
+     "mittel": 40.53,
+     "sd": 6.29,
+     "n": 74
+    },
+    {
+     "alter": "20–29",
+     "geschlecht": "w",
+     "mittel": 39.51,
+     "sd": 8.76,
+     "n": 244
+    },
+    {
+     "alter": "30–39",
+     "geschlecht": "w",
+     "mittel": 35.84,
+     "sd": 8.03,
+     "n": 246
+    },
+    {
+     "alter": "40–49",
+     "geschlecht": "w",
+     "mittel": 34.19,
+     "sd": 8.66,
+     "n": 164
+    },
+    {
+     "alter": "50–59",
+     "geschlecht": "w",
+     "mittel": 31.0,
+     "sd": 8.81,
+     "n": 76
+    },
+    {
+     "alter": "≥60",
+     "geschlecht": "w",
+     "mittel": 29.45,
+     "sd": 7.83,
+     "n": 10
+    }
+   ],
+   "gleichungen": [
+    {
+     "geschlecht": "m",
+     "kurve": "Median",
+     "gleichung": "− 0.0049 × age2 + 0.0884 × age + 48.263",
+     "R2": 0.9859,
+     "SEE": 1.4364
+    },
+    {
+     "geschlecht": "m",
+     "kurve": "Lower limit of normal",
+     "gleichung": "0.0002 × age3 − 0.0227 × age2 + 0.5809 × age + 31.909",
+     "R2": 0.9996,
+     "SEE": 1.4934
+    },
+    {
+     "geschlecht": "m",
+     "kurve": "Upper limit of normal",
+     "gleichung": "0.00005 × age3 − 0.0065 × age2 + 0.0655 × age + 64.801",
+     "R2": 0.9758,
+     "SEE": 0.5529
+    },
+    {
+     "geschlecht": "w",
+     "kurve": "Median",
+     "gleichung": "− 0.0021 × age2 − 0.1407 × age + 43.066",
+     "R2": 0.9989,
+     "SEE": 0.5775
+    },
+    {
+     "geschlecht": "w",
+     "kurve": "Lower limit of normal",
+     "gleichung": "0.0017 × age2 − 0.3995 × age + 35.084",
+     "R2": 0.9982,
+     "SEE": 0.4981
+    },
+    {
+     "geschlecht": "w",
+     "kurve": "Upper limit of normal",
+     "gleichung": "0.0001 × age3 − 0.0153 × age2 + 0.5674 × age + 51.612",
+     "R2": 0.9894,
+     "SEE": 1.3213
+    }
+   ]
+  },
+  {
+   "id": "frauenfussball2025",
+   "gegenstand": "a (Kontext)",
+   "zitat": "Benchmarking the Physical Performance Qualities in Women's Football: A Systematic Review and Meta-analysis Across the Performance Scale. Sports Med. 2025; Korrektur 2026.",
+   "doi": "10.1007/s40279-025-02251-0",
+   "pmid": "40887564",
+   "pmcid": "PMC13314896",
+   "lizenz": "CC BY 4.0",
+   "lizenz_nachweis": "PMC-Lizenzfeld",
+   "status": "Korrektur doi 10.1007/s40279-025-02337-9 (keine Werte betroffen). WARNUNG: Die Literaturliste enthält drei inzwischen zurückgezogene Studien (PMID 38045739, 33919800, 38556845), deren Abstracts Yo-Yo nennen. Ob sie in den gepoolten Wert eingingen, ist nicht geprüft (Supplement nicht gelesen).",
+   "gelesen": "Volltext (XML) ohne Abbildungen und Supplement",
+   "population": "Fußballerinnen, Teamalter im Mittel ab 16, Stufen 2–5 gemischt",
+   "test": "Yo-Yo IR1",
+   "kennzahl": "Gesamtstrecke",
+   "einheit": "m",
+   "fundstelle": "Tabelle 3",
+   "werte": [
+    {
+     "estimates": 146,
+     "gruppen": 107,
+     "studien": 66,
+     "mittel_m": 1143,
+     "sd_m": 275,
+     "KI90_mittel": "1060 to 1227",
+     "PI90": "560 to 1727"
+    }
+   ]
+  }
+ ]
+}
