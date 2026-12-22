@@ -614,14 +614,14 @@
   },
   "emphasis": {
     "title": "Priorité",
-    "volume": "{{minSessions}}–{{maxSessions}} séances par semaine, retest après {{minWeeks}}–{{maxWeeks}} semaines",
+    "volume": "Règle KYDON, non vérifiée scientifiquement : retest après {{minWeeks}}–{{maxWeeks}} semaines.",
     "verifyWith": "Vérifier avec : {{tests}}",
     "confidence": {
-      "high": "Bien étayé",
-      "medium": "Partiellement étayé",
-      "low": "Faiblement étayé"
+      "high": "Axe mesuré au moins trois fois",
+      "medium": "Axe mesuré deux fois",
+      "low": "Axe mesuré au plus une fois"
     },
-    "disclaimer": "Une recommandation de performance, pas un avis médical ni un plan d'entraînement. Sont nommées les qualités de l'axe et un volume sous forme de fourchette — pas d'exercices, de séries ni de répétitions. Les fenêtres de temps sont un réglage par défaut de cette app, pas une prescription de la littérature.",
+    "disclaimer": "Une recommandation de performance, pas un avis médical ni un plan d'entraînement. Seules les qualités de l'axe sont nommées : ni volume, ni exercices, séries ou répétitions.",
     "focus": {
       "explosiveStrength": "Force explosive",
       "jumpTechnique": "Technique de saut",

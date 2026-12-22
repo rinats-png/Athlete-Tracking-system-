@@ -3440,8 +3440,8 @@
       "interval": "{{reps}} × {{work}} min werk, {{rec}} min actieve rust, {{min}}–{{max}} % van de maximale hartslag",
       "sprint": "{{sets}} sets × {{reps}} × {{dist}} m, maximaal, rust hooguit {{rec}} s",
       "strength": "{{sets}} sets op {{min}}–{{max}} % 1RM. De trainer kiest de oefening.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, hooguit {{reps}} herhalingen per set, maximale bewegingsintentie. De trainer kiest oefening en sets.",
-      "jumps": "De trainer kiest sprongvormen en omvang."
+      "jumps": "De trainer kiest sprongvormen en omvang.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximale bewegingsintentie. De coach kiest oefening, sets en herhalingen."
     },
     "evidence": {
       "strength": "Bewijs: {{level}}",
@@ -3484,14 +3484,15 @@
       "text": "Aan het einde van week {{week}} wordt opnieuw gemeten: {{tests}}.",
       "none": "Zonder trainingen is er geen meting aan het einde van het blok."
     },
-    "budget": "Hoge intensiteit: {{used}} van {{max}} trainingen per week (harde rondes tellen mee).",
+    "budget": "KYDON-regel, niet wetenschappelijk getoetst: hooguit {{max}} zware trainingen per week. Gepland: {{used}}, harde rondes tellen mee.",
     "note": "Dit plan is een voorstel uit opgeslagen regels en geen medisch of therapeutisch advies. De trainer past aan en beslist.",
     "rules": {
       "vo2_4x4": {
         "title": "Intervallen 4 × 4 minuten",
         "limit0": "De sterkte van het bewijs geldt voor de ontwikkeling van VO₂max, niet voor prestaties in de sport.",
         "limit1": "Direct bewijs voor hybride en vechtsport voor precies deze vorm is laag.",
-        "limit2": "Andere intervalvormen kunnen gelijkwaardig zijn; 4 × 4 is niet algemeen beter."
+        "limit2": "Andere intervalvormen kunnen gelijkwaardig zijn; 4 × 4 is niet algemeen beter.",
+        "limit3": "KYDON-regel, niet wetenschappelijk getoetst: slechts één training per week en pas na een jaar training. De bewijsgraad geldt voor het programma van de studie, niet voor deze lagere frequentie."
       },
       "rst_30m": {
         "title": "Herhaalde sprints, 3 sets × 6 × 30 m",
@@ -3508,7 +3509,7 @@
       },
       "power_30_70": {
         "title": "Power op 30 tot 70 % 1RM",
-        "limit0": "Hooguit 24 herhalingen per set, maximale concentrische bewegingsintentie; de bron noemt geen frequentie.",
+        "limit0": "Maximale concentrische bewegingsintentie. KYDON legt sets en herhalingen niet vast; de bron noemt geen frequentie.",
         "limit1": "Bij vechtsport verbeterde krachttraining ook specifieke acties; vrouwen ondervertegenwoordigd."
       },
       "plyo_combat": {
@@ -3711,7 +3712,7 @@
     "openDose": "Open: geen onderbouwde dosis, de training noemt alleen de intentie",
     "unknown": "Dit sjabloon bestaat niet.",
     "structure": "Opbouw",
-    "structureNote": "Cijfers staan alleen waar een regel uit het register ze noemt. De rest bepaal jij of je trainer.",
+    "structureNote": "KYDON-regel, niet wetenschappelijk getoetst: bloklengte, instapweken en frequentie van open trainingen. De dosis bepaal jij of je coach.",
     "fit": {
       "cta": "Aanpassen en overnemen",
       "title": "Plan aanpassen",
@@ -3773,15 +3774,15 @@
       },
       "grappling_return": {
         "name": "Terugkeer na een pauze grappling",
-        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis."
+        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis. Na een blessure of ziekte eerst medisch laten controleren."
       },
       "striking_return": {
         "name": "Terugkeer na een pauze striking",
-        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis."
+        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis. Na een blessure of ziekte eerst medisch laten controleren."
       },
       "hybrid_return": {
         "name": "Terugkeer na een pauze hybride",
-        "sum": "Vier weken terug in de training: eerst herstel, dan basis, kracht en gevechtsrondes. Alleen structuur, geen onderbouwde dosis."
+        "sum": "Vier weken terug in de training: eerst herstel, dan basis en kracht. Alleen structuur, geen onderbouwde dosis. Na een blessure of ziekte eerst medisch laten controleren."
       }
     }
   },
@@ -3881,7 +3882,7 @@
     "singleNote": "Geldt alleen voor deze datum; de andere weken blijven zoals ze zijn.",
     "warn": {
       "key_adjacent": "Op de dag ervoor of erna staat al een zware sessie — plan twee zware dagen achter elkaar bewust.",
-      "event_close": "Dicht bij de wedstrijd — zware sessies vlak ervoor kosten frisheid.",
+      "event_close": "Dicht bij de wedstrijd: plan deze training bewust.",
       "crowded": "Op deze dag staan al twee sessies.",
       "outside_block": "De dag ligt buiten het blok; weekcontrole en verslag tellen de sessie toch mee."
     },
@@ -3927,7 +3928,8 @@
       "update": "Agenda bijwerken",
       "done": "Bestand gemaakt. Open het nu zodat je agenda de afspraken overneemt – bij een nieuwe export vervangt hij bestaande afspraken in plaats van ze te verdubbelen.",
       "cancelled": "Als geannuleerd meegeleverd: {{count}}."
-    }
+    },
+    "warnNote": "KYDON-regel, niet wetenschappelijk getoetst: deze meldingen willen je alleen attent maken. Ze blokkeren niets en geven niets vrij."
   },
   "own": {
     "tag": "Eigen training",
@@ -4052,7 +4054,7 @@
     "intent": "Intentie: {{intent}}",
     "template": "Uit het sjabloon “{{name}}”.",
     "rule": "De dosis komt uit de regel “{{rule}}” (versie {{version}}). KYDON heeft haar niet aangepast.",
-    "day": "De dag volgt de planningsregels: hoogstens één training per dag, geen training met hoge intensiteit naast harde rondes, hoogstens drie van hoge intensiteit per week. Dit zijn keuzes van de app, geen studiewaarden.",
+    "day": "KYDON-regel, niet wetenschappelijk getoetst: hooguit één training per dag, geen zware prikkel naast harde rondes, hooguit drie zware prikkels per week. Noemt de regel geen frequentie, dan plant KYDON één training per week.",
     "own": "Je hebt deze training zelf gemaakt. Het is jouw beslissing en niet door studies onderbouwd.",
     "open": "Deze training noemt alleen de intentie. Er is geen onderbouwde dosis, daarom staan hier geen cijfers.",
     "retest": "Aan het einde van het blok gemeten: {{test}}",
@@ -4523,14 +4525,14 @@
       "too_early": "Een voorstel op basis van je feedback komt op zijn vroegst 3 dagen na de start.",
       "too_few": "Nog te weinig feedback ({{n}} van minstens 2 in de laatste 14 dagen).",
       "fits": "Je feedback ({{n}}) zegt: passend. Geen voorstel nodig.",
-      "too_easy": "Je feedback ({{n}}) zegt: eerder licht. Voorstel: iets zwaarder.",
+      "too_easy": "Je feedback ({{n}}) zegt: eerder licht. Of je iets verandert, bepaal jij of je coach.",
       "too_hard": "Je feedback ({{n}}) zegt: eerder zwaar. Voorstel: iets lichter.",
       "pain": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd; voorstel: iets lichter. Bij aanhoudende klachten een arts raadplegen.",
       "too_easy_held": "Je terugkoppeling ({{n}}) zegt: eerder licht. KYDON stelt hier geen verhoging voor."
     },
     "useSuggestion": "Voorstel bekijken ({{pct}} %)",
     "manual": "Eigen wens",
-    "manualNote": "Het percentage is een wens, geen vermenigvuldiger: ±10 verandert de inspanning (RPE ±1), ±20 één set, ±30 twee sets – altijd binnen de regelgrenzen en alleen voor komende sessies.",
+    "manualNote": "KYDON-regel, niet wetenschappelijk getoetst: ±10 verandert de inspanning (RPE ±1), ±20 een set, ±30 twee sets; bij duuronderdelen verandert de duur met dit percentage. Altijd binnen de regelgrenzen en alleen voor komende trainingen.",
     "preview": "{{n}} wijzigingen; {{limit}} posities blijven, omdat ze op de regelgrens staan.",
     "none": "Geen wijziging mogelijk: alle {{n}} posities staan al op de grens van hun regel.",
     "blocked": "Verhogen is geblokkeerd, omdat er in de laatste 14 dagen pijn is gemeld.",
@@ -4600,9 +4602,9 @@
       "bar": "Stang {{kg}} kg"
     },
     "progression": {
-      "title": "Voorbeeld · ongecontroleerd: tijd voor meer gewicht?",
-      "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Hoeveel je verhoogt, bepaal je zelf.",
-      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Nog niet inhoudelijk gecontroleerd."
+      "title": "Voorbeeld · ongecontroleerd: 2-voor-2-regel gehaald",
+      "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Dit is geen aanbeveling: of en hoeveel je verhoogt, bepaal je zelf, en alleen met een zuivere techniek.",
+      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Het effect is hier niet onderbouwd. Nog niet inhoudelijk gecontroleerd."
     },
     "superset": "Superset {{letter}}",
     "gear": "Wat heb je hier?",
@@ -5549,7 +5551,7 @@
   },
   "ownAdapt": {
     "mark": "Eigen grenzen, geen gecontroleerde regel. De stappen ±10/20/30 zijn een wijzigingswens uit het productconcept, geen studieregel. Sessies uit een regel blijven binnen het bereik ervan; eigen sessies binnen de grenzen die jij vastlegt – anders hooguit ±30% rond de oorspronkelijk geplande waarde (begrenzing zonder regel).",
-    "manualNote": "Het percentage is een wens, geen vermenigvuldiger: ±10 verandert de herhalingen met één, ±20 één set, ±30 twee sets; intervallen veranderen de herhalingen, sessies met alleen duur de minuten. Alleen voor komende data.",
+    "manualNote": "KYDON-regel, niet wetenschappelijk getoetst: ±10 verandert de herhalingen met één, ±20 een set, ±30 twee sets; intervallen veranderen de herhalingen, trainingen met alleen duur veranderen de minuten met dit percentage. Alleen komende afspraken.",
     "boundsTitle": "Eigen grenzen per positie",
     "boundsNote": "Leeg gelaten geldt de begrenzing zonder regel (±{{pct}}% rond de oorspronkelijke waarde). De grenzen worden met het plan opgeslagen.",
     "min": "min.",
@@ -5601,8 +5603,10 @@
       "gate_closed": "KYDON beveelt pas een plan aan als de beoordelingspoort gehaald is.",
       "tests_missing": "Voor een aanbeveling heeft elke verplichte test een meting binnen zijn maximale leeftijd nodig.",
       "no_plan": "De bibliotheek heeft nog geen passend plan voor jouw sport.",
-      "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle."
-    }
+      "unreviewed_hidden": "Er zijn passende plannen, maar hun regels zijn nog niet gecontroleerd. Ze verschijnen na de controle.",
+      "only_advanced": "Passende schema’s zijn er alleen voor gevorderden. KYDON beveelt je er geen aan."
+    },
+    "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: de keuze volgt eigen afspraken, bijvoorbeeld wedstrijdfase vanaf 12 weken voor de datum. Met minder dan een jaar training staat geen plan voor gevorderden bovenaan."
   },
   "coachMaxAge": {
     "title": "Maximale leeftijd van metingen",

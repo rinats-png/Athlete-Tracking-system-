@@ -54,6 +54,9 @@ export const TRAINING_RULES: EvidenceRule[] = [
     prescription: {
       // Die Interventionsstudien nutzten häufig drei Einheiten je Woche. Im Plan
       // gilt die Obergrenze aus dem Budget für hohe Intensität, nicht diese Zahl.
+      // Untergrenzen (1 je Woche, 6 Wochen) und 1 Trainingsjahr: Festlegungen von
+      // KYDON, nicht aus helgerud_2007. Geplant wird nur die untere Häufigkeit;
+      // blockDurationWeeks wird nicht ausgewertet.
       frequencyPerWeek: [1, 3],
       intensity: { type: 'hr_percent_max', min: 90, max: 95 },
       repetitions: [4, 4],
@@ -70,6 +73,7 @@ export const TRAINING_RULES: EvidenceRule[] = [
         'Stärke gilt für die Entwicklung der VO₂max, nicht für die Leistung in der Sportart.',
         'Direkte Evidenz für Hybrid und Kampfsport zu genau dieser Form ist niedrig.',
         'Andere Intervallformen (3 bis 5 Minuten, kurze Intervalle) können gleichwertig sein; 4 × 4 ist nicht allgemein überlegen.',
+        'KYDON-Regel, nicht wissenschaftlich geprüft: nur eine Einheit je Woche und erst ab einem Jahr Training. Die Evidenzangabe gilt für das Programm der Studie, nicht für diese geringere Häufigkeit.',
       ],
     },
     safety: { contraindicationTags: [], requiresCoachApproval: false, forbiddenForAutoPrescription: false },
@@ -149,15 +153,15 @@ export const TRAINING_RULES: EvidenceRule[] = [
   },
   {
     id: 'power_30_70',
-    version: '1.0.0',
+    version: '1.1.0',
     title: 'Power bei 30 bis 70 % 1RM',
     intent: 'POWER',
     targetAdaptation: ['power'],
     eligibleFamilies: ['combat_grappling', 'combat_striking', 'hybrid'],
     eligiblePhases: ['GPP', 'BUILD', 'SPECIFIC'],
     prescription: {
+      // Keine Wiederholungen je Satz: die Quelle nennt keine Grenze je Satz.
       intensity: { type: 'percent_1rm', min: 30, max: 70 },
-      repsPerSet: [1, 24],
     },
     evidence: {
       strength: 'MODERATE',
@@ -166,7 +170,7 @@ export const TRAINING_RULES: EvidenceRule[] = [
       evidenceTypes: ['consensus', 'systematic_review'],
       sourceIds: ['acsm_2026', 'combat_strength_2023'],
       limitations: [
-        'Höchstens 24 Wiederholungen pro Satz, maximale konzentrische Bewegungsabsicht; eine Frequenz nennt die Quelle nicht.',
+        'Maximale konzentrische Bewegungsabsicht. Sätze und Wiederholungen legt KYDON nicht fest; eine Frequenz nennt die Quelle nicht.',
         'Im Kampfsport verbesserte Krafttraining auch spezifische Aktionen (Judo, Karate, Fechten, Boxen); Frauen unterrepräsentiert.',
       ],
     },

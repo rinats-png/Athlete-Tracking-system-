@@ -3440,8 +3440,8 @@
       "interval": "{{reps}} × {{work}} min de trabajo, {{rec}} min de pausa activa, {{min}}–{{max}} % de la frecuencia cardíaca máxima",
       "sprint": "{{sets}} series × {{reps}} × {{dist}} m, máximo, pausa de {{rec}} s como mucho",
       "strength": "{{sets}} series al {{min}}–{{max}} % 1RM. El entrenador elige el ejercicio.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, como mucho {{reps}} repeticiones por serie, intención de movimiento máxima. El entrenador elige ejercicio y series.",
-      "jumps": "El entrenador elige las formas de salto y el volumen."
+      "jumps": "El entrenador elige las formas de salto y el volumen.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, intención de movimiento máxima. El ejercicio, las series y las repeticiones las elige el entrenador."
     },
     "evidence": {
       "strength": "Evidencia: {{level}}",
@@ -3484,14 +3484,15 @@
       "text": "Al final de la semana {{week}} se mide de nuevo: {{tests}}.",
       "none": "Sin sesiones no hay medición al final del bloque."
     },
-    "budget": "Alta intensidad: {{used}} de {{max}} sesiones por semana (los rounds duros cuentan).",
+    "budget": "Regla de KYDON, sin revisión científica: como máximo {{max}} sesiones duras por semana. Planificadas: {{used}}, los rounds duros cuentan.",
     "note": "Este plan es una propuesta a partir de reglas guardadas y no un consejo médico ni terapéutico. El entrenador cambia y decide.",
     "rules": {
       "vo2_4x4": {
         "title": "Intervalos 4 × 4 minutos",
         "limit0": "La solidez se refiere al desarrollo del VO₂max, no al rendimiento en el deporte.",
         "limit1": "La evidencia directa para híbrido y deportes de combate en esta forma exacta es baja.",
-        "limit2": "Otras formas de intervalos pueden ser equivalentes; 4 × 4 no es superior en general."
+        "limit2": "Otras formas de intervalos pueden ser equivalentes; 4 × 4 no es superior en general.",
+        "limit3": "Regla de KYDON, sin revisión científica: solo una sesión por semana y a partir de un año de entrenamiento. El nivel de evidencia vale para el programa del estudio, no para esta frecuencia menor."
       },
       "rst_30m": {
         "title": "Sprints repetidos, 3 series × 6 × 30 m",
@@ -3508,7 +3509,7 @@
       },
       "power_30_70": {
         "title": "Potencia al 30 al 70 % 1RM",
-        "limit0": "Como mucho 24 repeticiones por serie, intención de movimiento concéntrica máxima; la fuente no indica frecuencia.",
+        "limit0": "Intención concéntrica máxima. KYDON no fija series ni repeticiones; la fuente no indica frecuencia.",
         "limit1": "En deportes de combate, el entrenamiento de fuerza también mejoró acciones específicas; mujeres infrarrepresentadas."
       },
       "plyo_combat": {
@@ -3711,7 +3712,7 @@
     "openDose": "Abierta: sin dosis documentada, la sesión solo indica la intención",
     "unknown": "Esta plantilla no existe.",
     "structure": "Estructura",
-    "structureNote": "Las cifras solo aparecen donde una regla del registro las da. Lo demás lo decides tú o tu entrenador.",
+    "structureNote": "Regla de KYDON, sin revisión científica: duración del bloque, semanas de entrada y frecuencia de las sesiones abiertas. La dosis la fijas tú o tu entrenador.",
     "fit": {
       "cta": "Ajustar y adoptar",
       "title": "Ajustar el plan",
@@ -3773,15 +3774,15 @@
       },
       "grappling_return": {
         "name": "Vuelta tras una pausa agarre",
-        "sum": "Cuatro semanas para volver a entrenar: primero recuperación, luego base, fuerza y asaltos de combate. Solo estructura, sin dosis documentada."
+        "sum": "Cuatro semanas para volver a entrenar: primero recuperación, luego base, fuerza y asaltos de combate. Solo estructura, sin dosis documentada. Tras una lesión o enfermedad, consulta antes a un médico."
       },
       "striking_return": {
         "name": "Vuelta tras una pausa golpeo",
-        "sum": "Cuatro semanas para volver a entrenar: primero recuperación, luego base, fuerza y asaltos de combate. Solo estructura, sin dosis documentada."
+        "sum": "Cuatro semanas para volver a entrenar: primero recuperación, luego base, fuerza y asaltos de combate. Solo estructura, sin dosis documentada. Tras una lesión o enfermedad, consulta antes a un médico."
       },
       "hybrid_return": {
         "name": "Vuelta tras una pausa híbrido",
-        "sum": "Cuatro semanas para volver a entrenar: primero recuperación, luego base, fuerza y asaltos de combate. Solo estructura, sin dosis documentada."
+        "sum": "Cuatro semanas para volver a entrenar: primero recuperación, luego base y fuerza. Solo estructura, sin dosis documentada. Tras una lesión o enfermedad, consulta antes a un médico."
       }
     }
   },
@@ -3881,7 +3882,7 @@
     "singleNote": "Solo afecta a esta fecha; las demás semanas siguen igual.",
     "warn": {
       "key_adjacent": "Ya hay una sesión dura el día anterior o siguiente: planifica dos días duros seguidos a conciencia.",
-      "event_close": "Cerca de la competición: sesiones duras justo antes restan frescura.",
+      "event_close": "Cerca de la competición: planifica esta sesión con intención.",
       "crowded": "Ese día ya hay dos sesiones.",
       "outside_block": "El día está fuera del bloque; la revisión semanal y el informe cuentan igualmente la sesión."
     },
@@ -3927,7 +3928,8 @@
       "update": "Actualizar calendario",
       "done": "Archivo creado. Ábrelo ahora para que tu calendario adopte las citas: en una nueva exportación sustituye las citas existentes en lugar de duplicarlas.",
       "cancelled": "Incluidas como canceladas: {{count}}."
-    }
+    },
+    "warnNote": "Regla de KYDON, sin revisión científica: estos avisos solo quieren llamar tu atención. No bloquean ni autorizan nada."
   },
   "own": {
     "tag": "Sesión propia",
@@ -4052,7 +4054,7 @@
     "intent": "Intención: {{intent}}",
     "template": "De la plantilla «{{name}}».",
     "rule": "La dosis viene de la regla «{{rule}}» (versión {{version}}). KYDON no la ha cambiado.",
-    "day": "El día sigue las reglas de planificación: como máximo una sesión al día, ninguna de alta intensidad junto a asaltos duros, como máximo tres de alta intensidad por semana. Son decisiones de la app, no valores de estudios.",
+    "day": "Regla de KYDON, sin revisión científica: como máximo una sesión al día, ningún estímulo intenso junto a rounds duros, como máximo tres estímulos intensos por semana. Si la regla no indica frecuencia, KYDON planifica una sesión por semana.",
     "own": "Creaste esta sesión tú mismo. Es tu decisión y no está respaldada por estudios.",
     "open": "Esta sesión solo indica la intención. No hay dosis documentada, por eso aquí no hay cifras.",
     "retest": "Medido al final del bloque: {{test}}",
@@ -4523,14 +4525,14 @@
       "too_early": "Una propuesta basada en tus valoraciones llega como pronto 3 días después del inicio.",
       "too_few": "Aún pocas valoraciones ({{n}} de al menos 2 en los últimos 14 días).",
       "fits": "Tus valoraciones ({{n}}) dicen: adecuado. No hace falta propuesta.",
-      "too_easy": "Tus valoraciones ({{n}}) dicen: algo fácil. Propuesta: un poco más duro.",
+      "too_easy": "Tus valoraciones ({{n}}) dicen: algo fácil. Si cambias algo lo decides tú o tu entrenador.",
       "too_hard": "Tus valoraciones ({{n}}) dicen: algo duro. Propuesta: un poco más fácil.",
       "pain": "Has indicado dolor. Los aumentos están bloqueados; propuesta: un poco más fácil. Si las molestias persisten, consulta a un médico.",
       "too_easy_held": "Tus valoraciones ({{n}}) dicen: más bien fácil. KYDON no propone aquí ningún aumento."
     },
     "useSuggestion": "Ver propuesta ({{pct}} %)",
     "manual": "Tu deseo",
-    "manualNote": "El porcentaje es un deseo, no un multiplicador: ±10 cambia el esfuerzo (RPE ±1), ±20 una serie, ±30 dos series, siempre dentro de los límites de la regla y solo para sesiones futuras.",
+    "manualNote": "Regla de KYDON, sin revisión científica: ±10 cambia el esfuerzo (RPE ±1), ±20 una serie, ±30 dos series; en las partes de resistencia la duración cambia en ese porcentaje. Siempre dentro de los límites de la regla y solo en sesiones futuras.",
     "preview": "{{n}} cambios; {{limit}} elementos se mantienen porque están en el límite.",
     "none": "Ningún cambio posible: los {{n}} elementos ya están en el límite de su regla.",
     "blocked": "Aumentar está bloqueado porque se indicó dolor en los últimos 14 días.",
@@ -4600,9 +4602,9 @@
       "bar": "Barra {{kg}} kg"
     },
     "progression": {
-      "title": "Vista previa · sin revisar: ¿hora de subir la carga?",
-      "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. Cuánto subir lo decides tú.",
-      "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Aún sin revisión experta."
+      "title": "Vista previa · sin revisar: regla 2 por 2 cumplida",
+      "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. No es una recomendación: si subes y cuánto lo decides tú, y solo con buena técnica.",
+      "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Su efecto no está acreditado aquí. Aún sin revisión experta."
     },
     "superset": "Superserie {{letter}}",
     "gear": "¿Qué tienes aquí?",
@@ -5549,7 +5551,7 @@
   },
   "ownAdapt": {
     "mark": "Límites propios, no una regla revisada. Los pasos ±10/20/30 son un deseo de cambio del concepto del producto, no una regla de estudio. Las sesiones de una regla se quedan en su rango; las tuyas, en los límites que fijes – si no, como máximo ±30 % del valor planificado originalmente (tope sin regla).",
-    "manualNote": "El porcentaje es un deseo, no un multiplicador: ±10 cambia las repeticiones en una, ±20 una serie, ±30 dos series; los intervalos cambian las repeticiones, las sesiones solo de duración los minutos. Solo para fechas próximas.",
+    "manualNote": "Regla de KYDON, sin revisión científica: ±10 cambia una repetición, ±20 una serie, ±30 dos series; en intervalos cambian las repeticiones y en sesiones solo por tiempo los minutos en ese porcentaje. Solo citas futuras.",
     "boundsTitle": "Límites propios por posición",
     "boundsNote": "Si se deja vacío, rige el tope sin regla (±{{pct}} % del valor original). Los límites se guardan con el plan.",
     "min": "mín.",
@@ -5601,8 +5603,10 @@
       "gate_closed": "KYDON solo recomienda un plan después de superar la puerta de evaluación.",
       "tests_missing": "Para una recomendación, cada test obligatorio necesita una medición dentro de su antigüedad máxima.",
       "no_plan": "La biblioteca aún no tiene un plan adecuado para tu deporte.",
-      "unreviewed_hidden": "Hay planes adecuados, pero sus reglas aún no están revisadas. Aparecerán tras la revisión."
-    }
+      "unreviewed_hidden": "Hay planes adecuados, pero sus reglas aún no están revisadas. Aparecerán tras la revisión.",
+      "only_advanced": "Los planes adecuados son solo para avanzados. KYDON no te recomienda ninguno."
+    },
+    "ruleNote": "Regla de KYDON, sin revisión científica: la selección sigue criterios propios, por ejemplo fase de competición desde 12 semanas antes de la fecha. Con menos de un año de entrenamiento, ningún plan avanzado aparece primero."
   },
   "coachMaxAge": {
     "title": "Antigüedad máxima de las mediciones",

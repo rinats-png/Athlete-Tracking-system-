@@ -329,7 +329,8 @@ function withinRule(parts: StoredPlannedSession['blocks'], rule: EvidenceRule): 
       const ref = built[i]
       if (part.type === 'interval' && ref.type === 'interval') return canonical({ ...part, repetitions: 0 }) === canonical({ ...ref, repetitions: 0 }) && fits(part.repetitions, ref.repetitions, p.repetitions)
       if (part.type === 'sprint_repeats' && ref.type === 'sprint_repeats') return canonical({ ...part, sets: 0, repetitions: 0 }) === canonical({ ...ref, sets: 0, repetitions: 0 }) && fits(part.sets, ref.sets, p.sets) && fits(part.repetitions, ref.repetitions, p.repetitions)
-      if (part.type === 'strength' && ref.type === 'strength') return canonical({ ...part, sets: 0, reps: 0 }) === canonical({ ...ref, sets: 0, reps: 0 }) && fits(part.sets, ref.sets, p.sets) && fits(part.reps, ref.reps, p.repsPerSet)
+      // maxRepsPerSet bleibt außen vor: ältere Dateien tragen noch die frühere Grenze je Satz.
+      if (part.type === 'strength' && ref.type === 'strength') return canonical({ ...part, sets: 0, reps: 0, maxRepsPerSet: null }) === canonical({ ...ref, sets: 0, reps: 0, maxRepsPerSet: null }) && fits(part.sets, ref.sets, p.sets) && fits(part.reps, ref.reps, p.repsPerSet)
       return canonical(part) === canonical(ref)
     })
   )

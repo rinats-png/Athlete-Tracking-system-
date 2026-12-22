@@ -3440,8 +3440,8 @@
       "interval": "{{reps}} × {{work}} min arbeid, {{rec}} min aktiv pause, {{min}}–{{max}} % av makspuls",
       "sprint": "{{sets}} sett × {{reps}} × {{dist}} m, maksimalt, pause høyst {{rec}} s",
       "strength": "{{sets}} sett på {{min}}–{{max}} % 1RM. Treneren velger øvelsen.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, høyst {{reps}} repetisjoner per sett, maksimal bevegelsesintensjon. Treneren velger øvelse og sett.",
-      "jumps": "Treneren velger hoppformer og omfang."
+      "jumps": "Treneren velger hoppformer og omfang.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maksimal bevegelsesintensjon. Treneren velger øvelse, sett og repetisjoner."
     },
     "evidence": {
       "strength": "Belegg: {{level}}",
@@ -3484,14 +3484,15 @@
       "text": "På slutten av uke {{week}} måles det på nytt: {{tests}}.",
       "none": "Uten økter finnes det ingen måling ved blokkens slutt."
     },
-    "budget": "Høy intensitet: {{used}} av {{max}} økter per uke (harde runder teller med).",
+    "budget": "KYDON-regel, ikke vitenskapelig vurdert: høyst {{max}} harde økter per uke. Planlagt: {{used}}, harde runder teller med.",
     "note": "Planen er et forslag fra lagrede regler og ikke medisinsk eller terapeutisk råd. Treneren endrer og bestemmer.",
     "rules": {
       "vo2_4x4": {
         "title": "Intervaller 4 × 4 minutter",
         "limit0": "Styrken gjelder utviklingen av VO₂max, ikke prestasjon i idretten.",
         "limit1": "Direkte belegg for hybrid og kampsport for akkurat denne formen er lavt.",
-        "limit2": "Andre intervallformer kan være likeverdige; 4 × 4 er ikke generelt overlegent."
+        "limit2": "Andre intervallformer kan være likeverdige; 4 × 4 er ikke generelt overlegent.",
+        "limit3": "KYDON-regel, ikke vitenskapelig vurdert: bare én økt per uke og først etter ett års trening. Evidensgraden gjelder studiens program, ikke denne lavere hyppigheten."
       },
       "rst_30m": {
         "title": "Gjentatte sprinter, 3 sett × 6 × 30 m",
@@ -3508,7 +3509,7 @@
       },
       "power_30_70": {
         "title": "Power ved 30 til 70 % 1RM",
-        "limit0": "Høyst 24 repetisjoner per sett, maksimal konsentrisk bevegelsesintensjon; kilden oppgir ingen frekvens.",
+        "limit0": "Maksimal konsentrisk bevegelsesintensjon. KYDON fastsetter ikke sett eller repetisjoner; kilden oppgir ingen frekvens.",
         "limit1": "I kampsport bedret styrketrening også spesifikke handlinger; kvinner underrepresentert."
       },
       "plyo_combat": {
@@ -3711,7 +3712,7 @@
     "openDose": "Åpen: ingen belagt dose, økten oppgir bare hensikten",
     "unknown": "Denne malen finnes ikke.",
     "structure": "Oppbygging",
-    "structureNote": "Tall står bare der en regel i registeret oppgir dem. Alt annet bestemmer du eller treneren din.",
+    "structureNote": "KYDON-regel, ikke vitenskapelig vurdert: blokklengde, oppstartsuker og hyppighet for åpne økter. Dosen bestemmer du eller treneren din.",
     "fit": {
       "cta": "Tilpass og ta i bruk",
       "title": "Tilpass planen",
@@ -3773,15 +3774,15 @@
       },
       "grappling_return": {
         "name": "Retur etter pause grappling",
-        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose."
+        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose. Etter skade eller sykdom: avklar med lege først."
       },
       "striking_return": {
         "name": "Retur etter pause striking",
-        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose."
+        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose. Etter skade eller sykdom: avklar med lege først."
       },
       "hybrid_return": {
         "name": "Retur etter pause hybrid",
-        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose."
+        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis og styrke. Bare struktur, ingen belagt dose. Etter skade eller sykdom: avklar med lege først."
       }
     }
   },
@@ -3881,7 +3882,7 @@
     "singleNote": "Gjelder bare denne datoen; de andre ukene er uendret.",
     "warn": {
       "key_adjacent": "Dagen før eller etter er det allerede en hard økt — planlegg to harde dager på rad bevisst.",
-      "event_close": "Nær konkurransen — harde økter rett før koster friskhet.",
+      "event_close": "Nær konkurransen: planlegg denne økten bevisst.",
       "crowded": "Det er allerede to økter denne dagen.",
       "outside_block": "Dagen ligger utenfor blokken; ukesjekk og rapport teller likevel økten."
     },
@@ -3927,7 +3928,8 @@
       "update": "Oppdater kalender",
       "done": "Filen er laget. Åpne den nå så kalenderen tar over avtalene – ved en ny eksport erstatter den eksisterende avtaler i stedet for å doble dem.",
       "cancelled": "Tatt med som avlyst: {{count}}."
-    }
+    },
+    "warnNote": "KYDON-regel, ikke vitenskapelig vurdert: disse merknadene skal gjøre deg oppmerksom. De sperrer ingenting og godkjenner ingenting."
   },
   "own": {
     "tag": "Egen økt",
@@ -4052,7 +4054,7 @@
     "intent": "Hensikt: {{intent}}",
     "template": "Fra malen «{{name}}».",
     "rule": "Dosen kommer fra regelen «{{rule}}» (versjon {{version}}). KYDON har ikke endret den.",
-    "day": "Dagen følger planreglene: høyst én økt per dag, ingen høyintensiv økt ved siden av harde runder, høyst tre høyintensive økter per uke. Dette er appens valg, ikke studieverdier.",
+    "day": "KYDON-regel, ikke vitenskapelig vurdert: høyst én økt per dag, ingen hard belastning ved siden av harde runder, høyst tre harde belastninger per uke. Oppgir regelen ingen hyppighet, planlegger KYDON én økt per uke.",
     "own": "Du laget denne økten selv. Den er din avgjørelse og ikke belagt av studier.",
     "open": "Denne økten oppgir bare hensikten. Det finnes ingen belagt dose, derfor står det ingen tall her.",
     "retest": "Måles ved slutten av blokken: {{test}}",
@@ -4523,14 +4525,14 @@
       "too_early": "Et forslag ut fra tilbakemeldingene dine kommer tidligst 3 dager etter start.",
       "too_few": "For få tilbakemeldinger ennå ({{n}} av minst 2 de siste 14 dagene).",
       "fits": "Tilbakemeldingene dine ({{n}}) sier: passe. Ikke behov for forslag.",
-      "too_easy": "Tilbakemeldingene dine ({{n}}) sier: nokså lett. Forslag: litt tyngre.",
+      "too_easy": "Tilbakemeldingene dine ({{n}}) sier: nokså lett. Om noe skal endres, bestemmer du eller treneren din.",
       "too_hard": "Tilbakemeldingene dine ({{n}}) sier: nokså tungt. Forslag: litt lettere.",
       "pain": "Du har meldt smerter. Økninger er sperret; forslag: litt lettere. Ved vedvarende plager, kontakt lege.",
       "too_easy_held": "Tilbakemeldingene dine ({{n}}) sier: ganske lett. KYDON foreslår ingen økning her."
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
-    "manualNote": "Prosenten er et ønske, ikke en multiplikator: ±10 endrer anstrengelsen (RPE ±1), ±20 ett sett, ±30 to sett – alltid innenfor regelgrensene og bare for kommende økter.",
+    "manualNote": "KYDON-regel, ikke vitenskapelig vurdert: ±10 endrer anstrengelsen (RPE ±1), ±20 ett sett, ±30 to sett; i utholdenhetsdeler endres varigheten med denne prosentandelen. Alltid innenfor regelens grenser og bare for kommende økter.",
     "preview": "{{n}} endringer; {{limit}} poster står fordi de er ved regelgrensen.",
     "none": "Ingen endring mulig: alle {{n}} poster er allerede ved regelgrensen.",
     "blocked": "Økning er sperret fordi det er meldt smerter de siste 14 dagene.",
@@ -4600,9 +4602,9 @@
       "bar": "Stang {{kg}} kg"
     },
     "progression": {
-      "title": "Forhåndsvisning · ikke gjennomgått: tid for mer vekt?",
-      "why": "De siste {{n}} øktene dine lå du i siste sett minst {{over}} repetisjoner over målet ({{target}}): {{reps}}. Hvor mye du øker, bestemmer du.",
-      "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Ennå ikke faglig gjennomgått."
+      "title": "Forhåndsvisning · ikke gjennomgått: 2-for-2-regelen oppfylt",
+      "why": "De siste {{n}} øktene dine lå du i siste sett minst {{over}} repetisjoner over målet ({{target}}): {{reps}}. Dette er ingen anbefaling: om og hvor mye du øker, bestemmer du, og bare med ren teknikk.",
+      "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Virkningen er ikke dokumentert her. Ennå ikke faglig gjennomgått."
     },
     "superset": "Supersett {{letter}}",
     "gear": "Hva har du her?",
@@ -5549,7 +5551,7 @@
   },
   "ownAdapt": {
     "mark": "Egne grenser, ingen kontrollert regel. Trinnene ±10/20/30 er et endringsønske fra produktkonseptet, ikke en studieregel. Økter fra en regel holder seg innenfor dens intervall; egne økter innenfor grensene du setter – ellers høyst ±30 % rundt den opprinnelig planlagte verdien (tak uten regel).",
-    "manualNote": "Prosenten er et ønske, ikke en multiplikator: ±10 endrer repetisjoner med én, ±20 ett sett, ±30 to sett; intervaller endrer repetisjonene, rene varighetsøkter minuttene. Bare for kommende datoer.",
+    "manualNote": "KYDON-regel, ikke vitenskapelig vurdert: ±10 endrer repetisjonene med én, ±20 ett sett, ±30 to sett; intervaller endrer repetisjonene, rene tidsøkter endrer minuttene med denne prosentandelen. Bare kommende avtaler.",
     "boundsTitle": "Egne grenser per posisjon",
     "boundsNote": "Står feltet tomt, gjelder taket uten regel (±{{pct}} % rundt den opprinnelige verdien). Grensene lagres sammen med planen.",
     "min": "min.",
@@ -5601,8 +5603,10 @@
       "gate_closed": "KYDON anbefaler først en plan når vurderingsporten er bestått.",
       "tests_missing": "En anbefaling krever at hver obligatoriske test har en måling innenfor sin høyeste alder.",
       "no_plan": "Biblioteket har ennå ingen passende plan for idretten din.",
-      "unreviewed_hidden": "Det finnes passende planer, men reglene deres er ennå ikke kontrollert. De vises etter kontrollen."
-    }
+      "unreviewed_hidden": "Det finnes passende planer, men reglene deres er ennå ikke kontrollert. De vises etter kontrollen.",
+      "only_advanced": "Passende planer finnes bare for viderekomne. KYDON anbefaler deg ingen av dem."
+    },
+    "ruleNote": "KYDON-regel, ikke vitenskapelig vurdert: utvalget følger egne valg, for eksempel konkurransefase fra 12 uker før datoen. Med under ett års trening står ingen plan for viderekomne øverst."
   },
   "coachMaxAge": {
     "title": "Høyeste alder for målinger",

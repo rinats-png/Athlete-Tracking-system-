@@ -186,13 +186,11 @@ test.describe("Grösste Verschlechterung", () => {
 });
 
 test.describe("Trainingsschwerpunkte", () => {
-  test("jede Achse hat einen Schwerpunkt mit Fokus, Umfang und Nachweis", () => {
+  test("jede Achse hat einen Schwerpunkt mit Fokus, Zeitfenster und Nachweis", () => {
     const all = allEmphasis();
     expect(all).toHaveLength(PERFORMANCE_DIMENSIONS.length);
     for (const e of all) {
       expect(e.focusKeys.length, e.dimension).toBeGreaterThan(0);
-      expect(e.sessionsPerWeek[0], e.dimension).toBeGreaterThan(0);
-      expect(e.sessionsPerWeek[1], e.dimension).toBeGreaterThanOrEqual(e.sessionsPerWeek[0]);
       expect(e.weeksToRetest[1], e.dimension).toBeGreaterThanOrEqual(e.weeksToRetest[0]);
       // Der Nachweis muss wirklich auf diese Achse einzahlen.
       expect(e.verifyWith.length, e.dimension).toBeGreaterThan(0);
@@ -202,11 +200,10 @@ test.describe("Trainingsschwerpunkte", () => {
     }
   });
 
-  test("der Umfang ist eine Bandbreite, keine Punktzahl", () => {
+  test("das Zeitfenster ist eine Bandbreite, keine Punktzahl", () => {
     for (const e of allEmphasis()) {
-      // Eine Punktzahl («3,5 Einheiten pro Woche») würde eine Genauigkeit
+      // Eine einzelne Wochenzahl würde eine Genauigkeit
       // vortäuschen, die niemand belegen kann.
-      expect(e.sessionsPerWeek[1], e.dimension).toBeGreaterThan(e.sessionsPerWeek[0]);
       expect(e.weeksToRetest[1], e.dimension).toBeGreaterThan(e.weeksToRetest[0]);
     }
   });
@@ -216,7 +213,7 @@ test.describe("Trainingsschwerpunkte", () => {
     // Wiederholungen. Bricht dieser Test, wurde die Grenze verschoben.
     for (const e of allEmphasis()) {
       expect(Object.keys(e).sort()).toEqual(
-        ["dimension", "focusKeys", "sessionsPerWeek", "verifyWith", "weeksToRetest"].sort(),
+        ["dimension", "focusKeys", "verifyWith", "weeksToRetest"].sort(),
       );
     }
   });

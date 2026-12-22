@@ -563,8 +563,6 @@ export function ReportScreen() {
                   <span className="block text-ink-secondary">
                     {recommendation.emphasis.focusKeys.map((key) => t(key)).join(' · ')} ·{' '}
                     {t('emphasis.volume', {
-                      minSessions: recommendation.emphasis.sessionsPerWeek[0],
-                      maxSessions: recommendation.emphasis.sessionsPerWeek[1],
                       minWeeks: recommendation.emphasis.weeksToRetest[0],
                       maxWeeks: recommendation.emphasis.weeksToRetest[1],
                     })}

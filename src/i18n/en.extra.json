@@ -3440,8 +3440,8 @@
       "interval": "{{reps}} × {{work}} min work, {{rec}} min active rest, {{min}}–{{max}} % of maximum heart rate",
       "sprint": "{{sets}} sets × {{reps}} × {{dist}} m, maximal, rest at most {{rec}} s",
       "strength": "{{sets}} sets at {{min}}–{{max}} % 1RM. The coach chooses the exercise.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, at most {{reps}} repetitions per set, maximal movement intent. The coach chooses exercise and sets.",
-      "jumps": "The coach chooses jump forms and volume."
+      "jumps": "The coach chooses jump forms and volume.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximal intent to move. The coach chooses exercise, sets and reps."
     },
     "evidence": {
       "strength": "Evidence: {{level}}",
@@ -3484,14 +3484,15 @@
       "text": "At the end of week {{week}} you measure again: {{tests}}.",
       "none": "Without sessions there is no measurement at the end of the block."
     },
-    "budget": "High intensity: {{used}} of {{max}} sessions per week (hard rounds count).",
+    "budget": "KYDON rule, not scientifically reviewed: at most {{max}} hard sessions per week. Planned: {{used}}, hard rounds count.",
     "note": "This plan is a suggestion from stored rules and not medical or therapeutic advice. The coach changes and decides.",
     "rules": {
       "vo2_4x4": {
         "title": "Intervals 4 × 4 minutes",
         "limit0": "The strength applies to the development of VO₂max, not to performance in the sport.",
         "limit1": "Direct evidence for hybrid and combat sports for exactly this form is low.",
-        "limit2": "Other interval forms can be equivalent; 4 × 4 is not generally superior."
+        "limit2": "Other interval forms can be equivalent; 4 × 4 is not generally superior.",
+        "limit3": "KYDON rule, not scientifically reviewed: only one session per week and only after one year of training. The evidence rating applies to the study programme, not to this lower frequency."
       },
       "rst_30m": {
         "title": "Repeated sprints, 3 sets × 6 × 30 m",
@@ -3508,7 +3509,7 @@
       },
       "power_30_70": {
         "title": "Power at 30 to 70 % 1RM",
-        "limit0": "At most 24 repetitions per set, maximal concentric movement intent; the source gives no frequency.",
+        "limit0": "Maximal concentric intent. KYDON does not set sets or reps; the source states no frequency.",
         "limit1": "In combat sports, strength training also improved specific actions; women under-represented."
       },
       "plyo_combat": {
@@ -3711,7 +3712,7 @@
     "openDose": "Open: no sourced dose, the session only names the intent",
     "unknown": "This template does not exist.",
     "structure": "Structure",
-    "structureNote": "Numbers appear only where a rule in the registry gives them. Everything else is up to you or your coach.",
+    "structureNote": "KYDON rule, not scientifically reviewed: block length, starting weeks and frequency of open sessions. You or your coach set the dose.",
     "fit": {
       "cta": "Adjust and adopt",
       "title": "Adjust plan",
@@ -3773,15 +3774,15 @@
       },
       "grappling_return": {
         "name": "Return after a break grappling",
-        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose."
+        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose. After injury or illness, get medical clearance first."
       },
       "striking_return": {
         "name": "Return after a break striking",
-        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose."
+        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose. After injury or illness, get medical clearance first."
       },
       "hybrid_return": {
         "name": "Return after a break hybrid",
-        "sum": "Four weeks back into training: recovery first, then base, strength and combat rounds. Structure only, no sourced dose."
+        "sum": "Four weeks back into training: recovery first, then base and strength. Structure only, no sourced dose. After injury or illness, get medical clearance first."
       }
     }
   },
@@ -3881,7 +3882,7 @@
     "singleNote": "Applies to this one date only; other weeks stay as they are.",
     "warn": {
       "key_adjacent": "A hard session is already on the day before or after — plan back-to-back hard days on purpose.",
-      "event_close": "Close to the competition — hard sessions right before cost freshness.",
+      "event_close": "Close to the competition: plan this session deliberately.",
       "crowded": "There are already two sessions on this day.",
       "outside_block": "The day lies outside the block; weekly check and report still count the session."
     },
@@ -3927,7 +3928,8 @@
       "update": "Update calendar",
       "done": "File created. Open it now so your calendar takes over the events – on a later export it replaces existing events instead of duplicating them.",
       "cancelled": "Included as cancelled: {{count}}."
-    }
+    },
+    "warnNote": "KYDON rule, not scientifically reviewed: these notes are meant to draw your attention. They block nothing and clear nothing."
   },
   "own": {
     "tag": "Own session",
@@ -4052,7 +4054,7 @@
     "intent": "Intent: {{intent}}",
     "template": "From the template “{{name}}”.",
     "rule": "The dose comes from the rule “{{rule}}” (version {{version}}). KYDON did not change it.",
-    "day": "The day follows the planning rules: at most one session per day, no high-intensity session next to hard rounds, at most three high-intensity sessions per week. These are the app’s rules, not study values.",
+    "day": "KYDON rule, not scientifically reviewed: at most one session per day, no high-intensity session next to hard rounds, at most three high-intensity efforts per week. If a rule states no frequency, KYDON plans one session per week.",
     "own": "You created this session yourself. It is your decision and not backed by studies.",
     "open": "This session only names the intent. No sourced dose exists for it, so there are no numbers here.",
     "retest": "Measured at the end of the block: {{test}}",
@@ -4523,14 +4525,14 @@
       "too_early": "A suggestion based on your feedback comes no earlier than 3 days after the start.",
       "too_few": "Not enough feedback yet ({{n}} of at least 2 in the last 14 days).",
       "fits": "Your feedback ({{n}}) says: about right. No suggestion needed.",
-      "too_easy": "Your feedback ({{n}}) says: rather easy. Suggestion: a little harder.",
+      "too_easy": "Your feedback ({{n}}) says: rather easy. Whether to change anything is up to you or your coach.",
       "too_hard": "Your feedback ({{n}}) says: rather hard. Suggestion: a little easier.",
       "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor.",
       "too_easy_held": "Your feedback ({{n}}) says: rather easy. KYDON does not suggest an increase here."
     },
     "useSuggestion": "View suggestion ({{pct}} %)",
     "manual": "Your own wish",
-    "manualNote": "The percentage is a wish, not a multiplier: ±10 changes effort (RPE ±1), ±20 one set, ±30 two sets – always within the rule limits and only for upcoming sessions.",
+    "manualNote": "KYDON rule, not scientifically reviewed: ±10 changes effort (RPE ±1), ±20 one set, ±30 two sets; in endurance parts the duration changes by this percentage. Always within the rule limits and only for upcoming sessions.",
     "preview": "{{n}} changes; {{limit}} items stay because they are at the rule limit.",
     "none": "No change possible: all {{n}} affected items are already at their rule limit.",
     "blocked": "Increasing is locked because pain was reported in the last 14 days.",
@@ -4600,9 +4602,9 @@
       "bar": "Bar {{kg}} kg"
     },
     "progression": {
-      "title": "Preview · unreviewed: time for more load?",
-      "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. How much to add is your call.",
-      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Not yet reviewed by an expert."
+      "title": "Preview · unreviewed: 2-for-2 rule met",
+      "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. This is not a recommendation: whether and how much to add is your call, and only with clean technique.",
+      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Its effect is not substantiated here. Not yet reviewed by an expert."
     },
     "superset": "Superset {{letter}}",
     "gear": "What do you have here?",
@@ -5549,7 +5551,7 @@
   },
   "ownAdapt": {
     "mark": "Your own limits, not a reviewed rule. The ±10/20/30 steps are a change request from the product concept, not a study rule. Sessions from a rule stay within its range; your own sessions within the limits you set – otherwise at most ±30% around the originally planned value (cap without a rule).",
-    "manualNote": "The percentage is a request, not a multiplier: ±10 changes reps by one, ±20 one set, ±30 two sets; intervals change the repetitions, duration-only sessions the minutes. Upcoming dates only.",
+    "manualNote": "KYDON rule, not scientifically reviewed: ±10 changes reps by one, ±20 one set, ±30 two sets; intervals change repetitions, duration-only sessions change the minutes by this percentage. Upcoming sessions only.",
     "boundsTitle": "Your own limits per item",
     "boundsNote": "If left empty, the cap without a rule applies (±{{pct}}% around the original value). The limits are saved with the plan.",
     "min": "min",
@@ -5601,8 +5603,10 @@
       "gate_closed": "KYDON recommends a plan only after the assessment gate is passed.",
       "tests_missing": "For a recommendation, each required test needs a measurement within its maximum age.",
       "no_plan": "The library has no matching plan for your sport yet.",
-      "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review."
-    }
+      "unreviewed_hidden": "Matching plans exist, but their rules have not been reviewed yet. They will appear after review.",
+      "only_advanced": "The matching plans are for advanced athletes only. KYDON does not recommend any of them to you."
+    },
+    "ruleNote": "KYDON rule, not scientifically reviewed: the selection follows our own settings, for example competition phase from 12 weeks before the date. With less than one year of training, no advanced plan is ranked first."
   },
   "coachMaxAge": {
     "title": "Maximum age of measurements",

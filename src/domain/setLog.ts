@@ -100,6 +100,9 @@ export function workoutFromSets(
       id: ctx.newId(),
       exerciseKey: legacy ?? 'custom',
       customName: legacy ? '' : first.name.slice(0, 80),
+      // Das Trainingslog kennt RIR nur 0–5 (schema.ts). Höhere Werte bleiben «nicht
+      // eingeschätzt» und werden nicht auf 5 gekappt; der e1RM rechnet dann mit 0 und
+      // fällt eher zu tief aus.
       sets: list.map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? null, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}), ...(s.motion ? { motion: s.motion } : {}) })),
     }
   })

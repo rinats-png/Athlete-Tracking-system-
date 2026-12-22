@@ -17,7 +17,7 @@ const block = (...completions: ReturnType<typeof done>[]) => ({ startDay: '2026-
 test.describe('Regel', () => {
   test('ohne sichtbare Schmerzangaben kein Vorschlag zum Steigern', () => {
     const b = block(done('2026-10-06', 1), done('2026-10-08', 2))
-    expect(reviewFeedback(b, '2026-10-09', true)).toMatchObject({ reason: 'too_easy', suggestedPct: 10 })
+    expect(reviewFeedback(b, '2026-10-09', true)).toMatchObject({ reason: 'too_easy', suggestedPct: null })
     expect(reviewFeedback(b, '2026-10-09', false)).toMatchObject({ reason: 'too_easy_held', suggestedPct: null })
   })
 

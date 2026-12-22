@@ -3440,8 +3440,8 @@
       "interval": "{{reps}} × {{work}} Min. Arbeit, {{rec}} Min. aktive Pause, {{min}}–{{max}} % der maximalen Herzfrequenz",
       "sprint": "{{sets}} Sätze × {{reps}} × {{dist}} m, maximal, Pause höchstens {{rec}} s",
       "strength": "{{sets}} Sätze bei {{min}}–{{max}} % 1RM. Die Übung wählt der Trainer.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, höchstens {{reps}} Wiederholungen je Satz, maximale Bewegungsabsicht. Übung und Sätze wählt der Trainer.",
-      "jumps": "Sprungformen und Umfang wählt der Trainer."
+      "jumps": "Sprungformen und Umfang wählt der Trainer.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximale Bewegungsabsicht. Übung, Sätze und Wiederholungen wählt der Trainer."
     },
     "evidence": {
       "strength": "Evidenz: {{level}}",
@@ -3484,14 +3484,15 @@
       "text": "Am Ende von Woche {{week}} wird erneut gemessen: {{tests}}.",
       "none": "Ohne Einheiten gibt es keine Messung am Blockende."
     },
-    "budget": "Hohe Intensität: {{used}} von {{max}} Einheiten pro Woche (harte Runden zählen mit).",
+    "budget": "KYDON-Regel, nicht wissenschaftlich geprüft: höchstens {{max}} harte Einheiten je Woche. Geplant sind {{used}}, harte Runden zählen mit.",
     "note": "Dieser Plan ist ein Vorschlag aus hinterlegten Regeln und kein ärztlicher oder therapeutischer Rat. Der Trainer ändert und entscheidet.",
     "rules": {
       "vo2_4x4": {
         "title": "Intervalle 4 × 4 Minuten",
         "limit0": "Die Stärke gilt für die Entwicklung der VO₂max, nicht für die Leistung in der Sportart.",
         "limit1": "Direkte Evidenz für Hybrid und Kampfsport zu genau dieser Form ist niedrig.",
-        "limit2": "Andere Intervallformen können gleichwertig sein; 4 × 4 ist nicht allgemein überlegen."
+        "limit2": "Andere Intervallformen können gleichwertig sein; 4 × 4 ist nicht allgemein überlegen.",
+        "limit3": "KYDON-Regel, nicht wissenschaftlich geprüft: nur eine Einheit je Woche und erst ab einem Jahr Training. Die Evidenzangabe gilt für das Programm der Studie, nicht für diese geringere Häufigkeit."
       },
       "rst_30m": {
         "title": "Wiederholte Sprints, 3 Sätze × 6 × 30 m",
@@ -3508,7 +3509,7 @@
       },
       "power_30_70": {
         "title": "Power bei 30 bis 70 % 1RM",
-        "limit0": "Höchstens 24 Wiederholungen pro Satz, maximale konzentrische Bewegungsabsicht; eine Frequenz nennt die Quelle nicht.",
+        "limit0": "Maximale konzentrische Bewegungsabsicht. Sätze und Wiederholungen legt KYDON nicht fest; eine Frequenz nennt die Quelle nicht.",
         "limit1": "Im Kampfsport verbesserte Krafttraining auch spezifische Aktionen; Frauen unterrepräsentiert."
       },
       "plyo_combat": {
@@ -3711,7 +3712,7 @@
     "openDose": "Offen: keine belegte Dosis, die Einheit nennt nur die Absicht",
     "unknown": "Diese Vorlage gibt es nicht.",
     "structure": "Aufbau",
-    "structureNote": "Zahlen stehen nur dort, wo eine Regel des Registers sie nennt. Alles andere legst du oder dein Trainer fest.",
+    "structureNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Blocklänge, Einstiegswochen und Häufigkeit offener Einheiten. Die Dosis legst du oder dein Trainer fest.",
     "fit": {
       "cta": "Anpassen und übernehmen",
       "title": "Plan anpassen",
@@ -3773,15 +3774,15 @@
       },
       "grappling_return": {
         "name": "Rückkehr nach Pause Grappling",
-        "sum": "Vier Wochen zurück ins Training: erst Erholung, dann Grundlage, Kraft und Kampfrunden. Nur Struktur, keine belegte Dosis."
+        "sum": "Vier Wochen zurück ins Training: erst Erholung, dann Grundlage, Kraft und Kampfrunden. Nur Struktur, keine belegte Dosis. Nach Verletzung oder Krankheit vorher ärztlich abklären."
       },
       "striking_return": {
         "name": "Rückkehr nach Pause Striking",
-        "sum": "Vier Wochen zurück ins Training: erst Erholung, dann Grundlage, Kraft und Kampfrunden. Nur Struktur, keine belegte Dosis."
+        "sum": "Vier Wochen zurück ins Training: erst Erholung, dann Grundlage, Kraft und Kampfrunden. Nur Struktur, keine belegte Dosis. Nach Verletzung oder Krankheit vorher ärztlich abklären."
       },
       "hybrid_return": {
         "name": "Rückkehr nach Pause Hybrid",
-        "sum": "Vier Wochen zurück ins Training: erst Erholung, dann Grundlage, Kraft und Kampfrunden. Nur Struktur, keine belegte Dosis."
+        "sum": "Vier Wochen zurück ins Training: erst Erholung, dann Grundlage und Kraft. Nur Struktur, keine belegte Dosis. Nach Verletzung oder Krankheit vorher ärztlich abklären."
       }
     }
   },
@@ -3881,7 +3882,7 @@
     "singleNote": "Gilt nur für diesen einen Termin; die anderen Wochen bleiben, wie sie sind.",
     "warn": {
       "key_adjacent": "Am Tag davor oder danach liegt schon eine harte Einheit — zwei harte Tage hintereinander bewusst planen.",
-      "event_close": "Nah am Wettkampf — harte Einheiten kurz davor kosten Frische.",
+      "event_close": "Nah am Wettkampf: Diese Einheit bewusst planen.",
       "crowded": "An diesem Tag liegen schon zwei Einheiten.",
       "outside_block": "Der Tag liegt außerhalb des Blocks; Wochenprüfung und Bericht zählen die Einheit trotzdem."
     },
@@ -3927,7 +3928,8 @@
       "update": "Kalender aktualisieren",
       "done": "Datei erstellt. Öffne sie jetzt, damit dein Kalender die Termine übernimmt – bei einem erneuten Export ersetzt er bestehende Termine, statt sie zu verdoppeln.",
       "cancelled": "Als abgesagt mitgeliefert: {{count}}."
-    }
+    },
+    "warnNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Diese Hinweise sollen dich aufmerksam machen. Sie sperren nichts und geben nichts frei."
   },
   "own": {
     "tag": "Eigene Einheit",
@@ -4052,7 +4054,7 @@
     "intent": "Absicht: {{intent}}",
     "template": "Aus der Vorlage „{{name}}“.",
     "rule": "Die Dosierung stammt aus der Regel „{{rule}}“ (Version {{version}}). KYDON hat sie nicht verändert.",
-    "day": "Der Tag folgt den Planungsregeln: höchstens eine Einheit je Tag, kein hoher Reiz neben harten Runden, höchstens drei hohe Reize je Woche. Das sind Festlegungen der App, keine Studienwerte.",
+    "day": "KYDON-Regel, nicht wissenschaftlich geprüft: höchstens eine Einheit je Tag, kein hoher Reiz neben harten Runden, höchstens drei hohe Reize je Woche. Nennt die Regel keine Häufigkeit, plant KYDON eine Einheit je Woche.",
     "own": "Diese Einheit hast du selbst angelegt. Sie ist deine Entscheidung und nicht durch Studien belegt.",
     "open": "Diese Einheit nennt nur die Absicht. Für sie liegt keine belegte Dosis vor, deshalb stehen hier keine Zahlen.",
     "retest": "Am Blockende gemessen: {{test}}",
@@ -4523,14 +4525,14 @@
       "too_early": "Ein Vorschlag aus deinen Rückmeldungen kommt frühestens 3 Tage nach dem Start.",
       "too_few": "Noch zu wenige Rückmeldungen ({{n}} von mindestens 2 in den letzten 14 Tagen).",
       "fits": "Deine Rückmeldungen ({{n}}) sagen: passt. Kein Vorschlag nötig.",
-      "too_easy": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. Vorschlag: etwas schwerer.",
+      "too_easy": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. Ob du etwas änderst, entscheidest du oder dein Trainer.",
       "too_hard": "Deine Rückmeldungen ({{n}}) sagen: eher schwer. Vorschlag: etwas leichter.",
       "pain": "Du hast Schmerzen gemeldet. Steigerungen sind gesperrt; Vorschlag: etwas leichter. Bei anhaltenden Beschwerden ärztlich abklären.",
       "too_easy_held": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. KYDON schlägt hier keine Steigerung vor."
     },
     "useSuggestion": "Vorschlag ansehen ({{pct}} %)",
     "manual": "Eigener Wunsch",
-    "manualNote": "Die Prozentzahl ist ein Wunsch, kein Multiplikator: ±10 ändert die Anstrengung (RPE ±1), ±20 einen Satz, ±30 zwei Sätze – immer nur innerhalb der Regelgrenzen und nur für kommende Einheiten.",
+    "manualNote": "KYDON-Regel, nicht wissenschaftlich geprüft: ±10 ändert die Anstrengung (RPE ±1), ±20 einen Satz, ±30 zwei Sätze; bei Ausdauerteilen ändert sich die Dauer um diese Prozentzahl. Immer nur innerhalb der Regelgrenzen und nur für kommende Einheiten.",
     "preview": "{{n}} Änderungen; {{limit}} Positionen bleiben, weil sie an der Regelgrenze stehen.",
     "none": "Keine Änderung möglich: alle {{n}} betroffenen Positionen stehen schon an der Grenze ihrer Regel.",
     "blocked": "Steigern ist gesperrt, weil in den letzten 14 Tagen Schmerzen gemeldet wurden.",
@@ -4600,9 +4602,9 @@
       "bar": "Stange {{kg}} kg"
     },
     "progression": {
-      "title": "Vorschau · ungeprüft: Zeit für mehr Last?",
-      "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Um wie viel du steigerst, entscheidest du.",
-      "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Fachlich noch nicht geprüft."
+      "title": "Vorschau · ungeprüft: 2-für-2-Regel erfüllt",
+      "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Das ist keine Empfehlung: Ob und um wie viel du steigerst, entscheidest du, und nur bei sauberer Technik.",
+      "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Ihre Wirkung ist hier nicht belegt. Fachlich noch nicht geprüft."
     },
     "superset": "Supersatz {{letter}}",
     "gear": "Was hast du hier?",
@@ -5549,7 +5551,7 @@
   },
   "ownAdapt": {
     "mark": "Eigene Grenzen, keine geprüfte Regel. Die Stufen ±10/20/30 sind ein Änderungswunsch aus dem Produktkonzept, keine Studienregel. Einheiten aus einer Regel bleiben in deren Spanne; eigene Einheiten in den Grenzen, die du festlegst – sonst höchstens ±30 % um den ursprünglich geplanten Wert (Kappung ohne Regel).",
-    "manualNote": "Die Prozentzahl ist ein Wunsch, kein Multiplikator: ±10 ändert Wiederholungen um eins, ±20 einen Satz, ±30 zwei Sätze; Intervalle ändern die Wiederholungen, reine Dauer-Einheiten die Minuten. Nur für kommende Termine.",
+    "manualNote": "KYDON-Regel, nicht wissenschaftlich geprüft: ±10 ändert Wiederholungen um eins, ±20 einen Satz, ±30 zwei Sätze; Intervalle ändern die Wiederholungen, reine Dauer-Einheiten die Minuten um diese Prozentzahl. Nur für kommende Termine.",
     "boundsTitle": "Eigene Grenzen je Position",
     "boundsNote": "Leer gelassen gilt die Kappung ohne Regel (±{{pct}} % um den ursprünglichen Wert). Die Grenzen werden mit dem Plan gespeichert.",
     "min": "min.",
@@ -5601,8 +5603,10 @@
       "gate_closed": "Erst nach bestandenem Bewertungstor empfiehlt KYDON einen Plan.",
       "tests_missing": "Für eine Empfehlung braucht jeder Pflichttest eine Messung innerhalb seines Höchstalters.",
       "no_plan": "Für deine Sportart gibt es in der Bibliothek noch keinen passenden Plan.",
-      "unreviewed_hidden": "Passende Pläne gibt es, aber ihre Regeln sind fachlich noch ungeprüft. Sie erscheinen erst nach der Prüfung."
-    }
+      "unreviewed_hidden": "Passende Pläne gibt es, aber ihre Regeln sind fachlich noch ungeprüft. Sie erscheinen erst nach der Prüfung.",
+      "only_advanced": "Passende Pläne gibt es nur für Fortgeschrittene. KYDON empfiehlt dir keinen davon."
+    },
+    "ruleNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Auswahl folgt eigenen Festlegungen, zum Beispiel Wettkampfphase ab 12 Wochen vor dem Termin. Unter einem Jahr Trainingsalter steht kein Plan für Fortgeschrittene an erster Stelle."
   },
   "coachMaxAge": {
     "title": "Höchstalter der Messungen",

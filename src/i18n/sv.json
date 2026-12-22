@@ -614,14 +614,14 @@
   },
   "emphasis": {
     "title": "Tyngdpunkt",
-    "volume": "{{minSessions}}–{{maxSessions}} pass per vecka, omtest efter {{minWeeks}}–{{maxWeeks}} veckor",
+    "volume": "KYDON-regel, inte vetenskapligt granskad: omtest efter {{minWeeks}}–{{maxWeeks}} veckor.",
     "verifyWith": "Verifiera med: {{tests}}",
     "confidence": {
-      "high": "Väl belagt",
-      "medium": "Delvis belagt",
-      "low": "Svagt belagt"
+      "high": "Axeln mätt minst tre gånger",
+      "medium": "Axeln mätt två gånger",
+      "low": "Axeln mätt högst en gång"
     },
-    "disclaimer": "En prestationsrekommendation, inte medicinsk rådgivning eller ett träningsprogram. Det som namnges är axelns kvaliteter och en volym som intervall — inga övningar, set eller repetitioner. Tidsfönstren är ett standardvärde i appen, inte en föreskrift från litteraturen.",
+    "disclaimer": "En prestationsrekommendation, inte medicinsk rådgivning eller ett träningsprogram. Bara axelns kvaliteter namnges: ingen volym, inga övningar, set eller repetitioner.",
     "focus": {
       "explosiveStrength": "Explosiv styrka",
       "jumpTechnique": "Hoppteknik",

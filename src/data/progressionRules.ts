@@ -6,8 +6,8 @@ import type { EvidenceStrength, EvidenceType, ReviewState, TrainingSource } from
  * Quelle, Evidenzangabe, Grenzen, Prüfstatus. Ungeprüft erscheint eine Regel
  * nur im Vorschaubau (`VITE_TRAINING_PLAN=preview`).
  *
- * Eine Progressionsregel DOSIERT NICHT. Sie sagt, wann die Quelle eine
- * Laststeigerung für angezeigt hält, und nennt die Bedingung. Um wie viel,
+ * Eine Progressionsregel DOSIERT NICHT. Sie sagt, wann die Bedingung der
+ * Quelle erfüllt ist, und fordert nicht zum Steigern auf. Ob und um wie viel,
  * entscheidet der Mensch — die Steigerungsbeträge der Quelle sind nicht
  * übernommen, solange niemand den Volltext gegengelesen hat.
  */
@@ -35,7 +35,7 @@ export const PROGRESSION_SOURCES: Record<string, TrainingSource> = {
 export const PROGRESSION_RULES: ProgressionRule[] = [
   {
     id: 'two_for_two',
-    version: '1.0.0',
+    version: '1.0.1',
     title: '2-für-2-Regel',
     repsOverTarget: 2,
     consecutiveSessions: 2,
@@ -47,6 +47,7 @@ export const PROGRESSION_RULES: ProgressionRule[] = [
         'Lehrbuchempfehlung der NSCA, keine Interventionsstudie zu genau dieser Regel.',
         'Gilt für Übungen mit Wiederholungsziel und Last; nicht für Halte-, Sprung- oder Ausdauerübungen.',
         'Die Steigerungsbeträge der Quelle sind bewusst nicht übernommen (Volltext nicht geprüft).',
+        'Kein Beleg für die Wirkung; der Hinweis ist keine Empfehlung zu mehr Last.',
       ],
     },
     review: { state: 'unreviewed' },

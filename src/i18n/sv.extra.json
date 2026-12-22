@@ -3440,8 +3440,8 @@
       "interval": "{{reps}} × {{work}} min arbete, {{rec}} min aktiv vila, {{min}}–{{max}} % av maxpulsen",
       "sprint": "{{sets}} set × {{reps}} × {{dist}} m, maximalt, vila högst {{rec}} s",
       "strength": "{{sets}} set vid {{min}}–{{max}} % 1RM. Tränaren väljer övningen.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, högst {{reps}} repetitioner per set, maximal rörelseintention. Tränaren väljer övning och set.",
-      "jumps": "Tränaren väljer hoppformer och omfattning."
+      "jumps": "Tränaren väljer hoppformer och omfattning.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximal rörelseintention. Tränaren väljer övning, set och repetitioner."
     },
     "evidence": {
       "strength": "Belägg: {{level}}",
@@ -3484,14 +3484,15 @@
       "text": "I slutet av vecka {{week}} mäts det igen: {{tests}}.",
       "none": "Utan pass finns ingen mätning vid blockets slut."
     },
-    "budget": "Hög intensitet: {{used}} av {{max}} pass per vecka (hårda ronder räknas med).",
+    "budget": "KYDON-regel, inte vetenskapligt granskad: högst {{max}} hårda pass per vecka. Planerat: {{used}}, hårda ronder räknas med.",
     "note": "Planen är ett förslag från lagrade regler och inget medicinskt eller terapeutiskt råd. Tränaren ändrar och bestämmer.",
     "rules": {
       "vo2_4x4": {
         "title": "Intervaller 4 × 4 minuter",
         "limit0": "Styrkan gäller utvecklingen av VO₂max, inte prestationen i idrotten.",
         "limit1": "Direkta belägg för hybrid och kampsport för just den här formen är låga.",
-        "limit2": "Andra intervallformer kan vara likvärdiga; 4 × 4 är inte generellt överlägset."
+        "limit2": "Andra intervallformer kan vara likvärdiga; 4 × 4 är inte generellt överlägset.",
+        "limit3": "KYDON-regel, inte vetenskapligt granskad: bara ett pass per vecka och först efter ett års träning. Evidensgraden gäller studiens program, inte denna lägre frekvens."
       },
       "rst_30m": {
         "title": "Upprepade sprinter, 3 set × 6 × 30 m",
@@ -3508,7 +3509,7 @@
       },
       "power_30_70": {
         "title": "Power vid 30 till 70 % 1RM",
-        "limit0": "Högst 24 repetitioner per set, maximal koncentrisk rörelseintention; källan anger ingen frekvens.",
+        "limit0": "Maximal koncentrisk rörelseintention. KYDON bestämmer inte set eller repetitioner; källan anger ingen frekvens.",
         "limit1": "I kampsport förbättrade styrketräning också specifika handlingar; kvinnor underrepresenterade."
       },
       "plyo_combat": {
@@ -3711,7 +3712,7 @@
     "openDose": "Öppet: ingen belagd dos, passet anger bara avsikten",
     "unknown": "Den här mallen finns inte.",
     "structure": "Struktur",
-    "structureNote": "Siffror står bara där en regel i registret anger dem. Allt annat bestämmer du eller din tränare.",
+    "structureNote": "KYDON-regel, inte vetenskapligt granskad: blocklängd, startveckor och hur ofta öppna pass läggs. Dosen bestämmer du eller din tränare.",
     "fit": {
       "cta": "Anpassa och ta över",
       "title": "Anpassa planen",
@@ -3773,15 +3774,15 @@
       },
       "grappling_return": {
         "name": "Återgång efter uppehåll grappling",
-        "sum": "Fyra veckor tillbaka i träningen: först återhämtning, sedan bas, styrka och kampronder. Bara struktur, ingen belagd dos."
+        "sum": "Fyra veckor tillbaka i träningen: först återhämtning, sedan bas, styrka och kampronder. Bara struktur, ingen belagd dos. Efter skada eller sjukdom: stäm av med läkare först."
       },
       "striking_return": {
         "name": "Återgång efter uppehåll striking",
-        "sum": "Fyra veckor tillbaka i träningen: först återhämtning, sedan bas, styrka och kampronder. Bara struktur, ingen belagd dos."
+        "sum": "Fyra veckor tillbaka i träningen: först återhämtning, sedan bas, styrka och kampronder. Bara struktur, ingen belagd dos. Efter skada eller sjukdom: stäm av med läkare först."
       },
       "hybrid_return": {
         "name": "Återgång efter uppehåll hybrid",
-        "sum": "Fyra veckor tillbaka i träningen: först återhämtning, sedan bas, styrka och kampronder. Bara struktur, ingen belagd dos."
+        "sum": "Fyra veckor tillbaka i träningen: först återhämtning, sedan bas och styrka. Bara struktur, ingen belagd dos. Efter skada eller sjukdom: stäm av med läkare först."
       }
     }
   },
@@ -3881,7 +3882,7 @@
     "singleNote": "Gäller bara detta datum; övriga veckor är oförändrade.",
     "warn": {
       "key_adjacent": "Dagen före eller efter finns redan ett hårt pass — planera två hårda dagar i rad medvetet.",
-      "event_close": "Nära tävlingen — hårda pass strax innan kostar fräschör.",
+      "event_close": "Nära tävlingen: planera det här passet medvetet.",
       "crowded": "Den dagen finns redan två pass.",
       "outside_block": "Dagen ligger utanför blocket; veckokontroll och rapport räknar ändå passet."
     },
@@ -3927,7 +3928,8 @@
       "update": "Uppdatera kalender",
       "done": "Filen är skapad. Öppna den nu så att kalendern tar över händelserna – vid en ny export ersätter den befintliga händelser i stället för att dubblera dem.",
       "cancelled": "Medskickade som inställda: {{count}}."
-    }
+    },
+    "warnNote": "KYDON-regel, inte vetenskapligt granskad: de här påpekandena ska göra dig uppmärksam. De spärrar inget och godkänner inget."
   },
   "own": {
     "tag": "Eget pass",
@@ -4052,7 +4054,7 @@
     "intent": "Avsikt: {{intent}}",
     "template": "Från mallen ”{{name}}”.",
     "rule": "Dosen kommer från regeln ”{{rule}}” (version {{version}}). KYDON har inte ändrat den.",
-    "day": "Dagen följer planeringsreglerna: högst ett pass per dag, inget högintensivt pass bredvid hårda ronder, högst tre högintensiva pass per vecka. Det är appens val, inte studievärden.",
+    "day": "KYDON-regel, inte vetenskapligt granskad: högst ett pass per dag, inget hårt pass intill hårda ronder, högst tre hårda belastningar per vecka. Anger regeln ingen frekvens planerar KYDON ett pass per vecka.",
     "own": "Du skapade passet själv. Det är ditt beslut och inte belagt av studier.",
     "open": "Passet anger bara avsikten. Det finns ingen belagd dos, därför står det inga siffror här.",
     "retest": "Mäts vid blockets slut: {{test}}",
@@ -4523,14 +4525,14 @@
       "too_early": "Ett förslag utifrån din återkoppling kommer tidigast 3 dagar efter start.",
       "too_few": "För lite återkoppling ännu ({{n}} av minst 2 de senaste 14 dagarna).",
       "fits": "Din återkoppling ({{n}}) säger: lagom. Inget förslag behövs.",
-      "too_easy": "Din återkoppling ({{n}}) säger: ganska lätt. Förslag: lite tyngre.",
+      "too_easy": "Din återkoppling ({{n}}) säger: ganska lätt. Om något ska ändras bestämmer du eller din tränare.",
       "too_hard": "Din återkoppling ({{n}}) säger: ganska tungt. Förslag: lite lättare.",
       "pain": "Du har rapporterat smärta. Ökningar är spärrade; förslag: lite lättare. Kontakta läkare vid ihållande besvär.",
       "too_easy_held": "Din återkoppling ({{n}}) säger: ganska lätt. KYDON föreslår ingen ökning här."
     },
     "useSuggestion": "Visa förslag ({{pct}} %)",
     "manual": "Egen önskan",
-    "manualNote": "Procenten är en önskan, ingen multiplikator: ±10 ändrar ansträngningen (RPE ±1), ±20 ett set, ±30 två set – alltid inom regelgränserna och bara för kommande pass.",
+    "manualNote": "KYDON-regel, inte vetenskapligt granskad: ±10 ändrar ansträngningen (RPE ±1), ±20 ett set, ±30 två set; i uthållighetsdelar ändras tiden med den procentsatsen. Alltid inom regelns gränser och bara för kommande pass.",
     "preview": "{{n}} ändringar; {{limit}} poster står kvar eftersom de är vid regelgränsen.",
     "none": "Ingen ändring möjlig: alla {{n}} poster är redan vid sin regelgräns.",
     "blocked": "Att öka är spärrat eftersom smärta rapporterats de senaste 14 dagarna.",
@@ -4600,9 +4602,9 @@
       "bar": "Stång {{kg}} kg"
     },
     "progression": {
-      "title": "Förhandsvisning · ej granskad: dags för mer vikt?",
-      "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Hur mycket du ökar bestämmer du.",
-      "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Ännu inte fackgranskad."
+      "title": "Förhandsvisning · ej granskad: 2-för-2-regeln uppfylld",
+      "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Det här är ingen rekommendation: om och hur mycket du ökar bestämmer du, och bara med ren teknik.",
+      "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Dess effekt är inte belagd här. Ännu inte fackgranskad."
     },
     "superset": "Superset {{letter}}",
     "gear": "Vad har du här?",
@@ -5549,7 +5551,7 @@
   },
   "ownAdapt": {
     "mark": "Egna gränser, ingen granskad regel. Stegen ±10/20/30 är en ändringsönskan från produktkonceptet, inte en studieregel. Pass från en regel stannar inom dess intervall; egna pass inom de gränser du sätter – annars högst ±30 % kring det ursprungligen planerade värdet (tak utan regel).",
-    "manualNote": "Procenten är en önskan, ingen multiplikator: ±10 ändrar repetitionerna med en, ±20 ett set, ±30 två set; intervaller ändrar repetitionerna, rena tidspass minuterna. Endast för kommande datum.",
+    "manualNote": "KYDON-regel, inte vetenskapligt granskad: ±10 ändrar repetitionerna med en, ±20 ett set, ±30 två set; intervaller ändrar repetitionerna, rena tidspass ändrar minuterna med den procentsatsen. Bara kommande tillfällen.",
     "boundsTitle": "Egna gränser per position",
     "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna sparas med planen.",
     "min": "min",
@@ -5601,8 +5603,10 @@
       "gate_closed": "KYDON rekommenderar en plan först när bedömningsgrinden är passerad.",
       "tests_missing": "För en rekommendation behöver varje obligatoriskt test en mätning inom sin högsta ålder.",
       "no_plan": "Biblioteket har ännu ingen passande plan för din idrott.",
-      "unreviewed_hidden": "Det finns passande planer, men deras regler är ännu inte granskade. De visas efter granskningen."
-    }
+      "unreviewed_hidden": "Det finns passande planer, men deras regler är ännu inte granskade. De visas efter granskningen.",
+      "only_advanced": "Passande program finns bara för avancerade. KYDON rekommenderar inget av dem till dig."
+    },
+    "ruleNote": "KYDON-regel, inte vetenskapligt granskad: urvalet följer egna val, till exempel tävlingsfas från 12 veckor före datumet. Med mindre än ett års träning hamnar inget program för avancerade först."
   },
   "coachMaxAge": {
     "title": "Högsta ålder för mätningar",

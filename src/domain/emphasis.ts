@@ -11,21 +11,16 @@ import type { Evidence } from '@/domain/insights'
  * die der Auftrag verlangt.
  *
  * Was hier steht, ist bewusst eng: die Qualitäten, die eine Achse per
- * Definition ausmachen, plus ein Zeitfenster, in dem sich bei dieser Qualität
- * überhaupt eine messbare Veränderung einstellen kann. Kein Übungsplan, keine
- * Sätze, keine Wiederholungen — das ist die Arbeit eines Trainers, und die
- * App kennt weder Vorgeschichte noch Belastbarkeit des Athleten.
- *
- * Der Umfang ist als Bandbreite angegeben, weil eine Punktzahl («3,5 Einheiten
- * pro Woche») eine Genauigkeit vortäuschen würde, die niemand belegen kann.
+ * Definition ausmachen, plus ein Terminvorschlag zum Nachmessen. Kein
+ * Trainingsumfang, kein Übungsplan, keine Sätze, keine Wiederholungen — das
+ * ist die Arbeit eines Trainers, und die App kennt weder Vorgeschichte noch
+ * Belastbarkeit des Athleten.
  */
 
 export interface Emphasis {
   dimension: PerformanceDimension
   /** Qualitäten, die diese Achse ausmachen. i18n-Schlüssel. */
   focusKeys: string[]
-  /** Einheiten je Woche, als Spanne. */
-  sessionsPerWeek: [number, number]
   /** Zeitfenster in Wochen, nach dem eine Wiederholungsmessung sinnvoll ist. */
   weeksToRetest: [number, number]
   /** Tests, mit denen sich der Fortschritt auf dieser Achse prüfen lässt. */
@@ -41,32 +36,26 @@ export interface Emphasis {
 const EMPHASIS: Record<PerformanceDimension, Omit<Emphasis, 'dimension' | 'verifyWith'>> = {
   power: {
     focusKeys: ['emphasis.focus.explosiveStrength', 'emphasis.focus.jumpTechnique', 'emphasis.focus.rateOfForce'],
-    sessionsPerWeek: [2, 3],
     weeksToRetest: [4, 6],
   },
   agility: {
     focusKeys: ['emphasis.focus.changeOfDirection', 'emphasis.focus.deceleration', 'emphasis.focus.acceleration'],
-    sessionsPerWeek: [2, 3],
     weeksToRetest: [4, 6],
   },
   max_strength: {
     focusKeys: ['emphasis.focus.heavyCompound', 'emphasis.focus.technique', 'emphasis.focus.progressiveOverload'],
-    sessionsPerWeek: [2, 4],
     weeksToRetest: [8, 12],
   },
   relative_strength: {
     focusKeys: ['emphasis.focus.bodyweightStrength', 'emphasis.focus.strengthToMass'],
-    sessionsPerWeek: [2, 4],
     weeksToRetest: [8, 12],
   },
   strength_endurance: {
     focusKeys: ['emphasis.focus.repeatedEfforts', 'emphasis.focus.lactateTolerance', 'emphasis.focus.pacing'],
-    sessionsPerWeek: [2, 3],
     weeksToRetest: [6, 8],
   },
   endurance: {
     focusKeys: ['emphasis.focus.aerobicBase', 'emphasis.focus.threshold', 'emphasis.focus.runningEconomy'],
-    sessionsPerWeek: [3, 5],
     weeksToRetest: [8, 12],
   },
 }

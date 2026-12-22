@@ -53,6 +53,8 @@ import { localDay } from '@/domain/diary'
  * Vorschaumodus (`VITE_TRAINING_PLAN=preview`) und sagt es dazu.
  */
 
+// 12 Wochen, Einsteiger unter 1 Jahr, Phasenstrafe 2, 2 Alternativen: Festlegungen
+// von KYDON. Reine Rangfolge, keine Dosis.
 export const EVENT_PHASE_WEEKS = 12
 
 export type TestFreshness = 'ok' | 'stale' | 'missing'
@@ -98,7 +100,7 @@ export interface PlanRecommendation {
   totalRules: number
 }
 
-export type CoachStatus = 'ready' | 'gate_closed' | 'tests_missing' | 'no_plan' | 'unreviewed_hidden'
+export type CoachStatus = 'ready' | 'gate_closed' | 'tests_missing' | 'no_plan' | 'unreviewed_hidden' | 'only_advanced'
 
 export interface CoachResult {
   status: CoachStatus
@@ -226,7 +228,10 @@ export function coachRecommendation(input: CoachInput): CoachResult {
   // Regel 11: ungeprüfte Pläne nur hinter dem Vorschauschalter.
   const shown = input.mode === 'preview' ? candidates : candidates.filter((c) => c.reviewed)
   if (shown.length === 0) return { ...base, status: 'unreviewed_hidden' }
-  shown.sort((a, b) => FIT_ORDER[a.fit] - FIT_ORDER[b.fit] || Number(b.trainsGap) - Number(a.trainsGap) || a.penalty - b.penalty || a.plan.plan_id.localeCompare(b.plan.plan_id))
+  // Ein Plan für Fortgeschrittene steht unter einem Jahr Trainingsalter nie an erster Stelle.
+  const tooHigh = (c: PlanRecommendation) => c.warnings.some((w) => w.code === 'level_high')
+  shown.sort((a, b) => Number(tooHigh(a)) - Number(tooHigh(b)) || FIT_ORDER[a.fit] - FIT_ORDER[b.fit] || Number(b.trainsGap) - Number(a.trainsGap) || a.penalty - b.penalty || a.plan.plan_id.localeCompare(b.plan.plan_id))
   const strip = ({ penalty: _p, ...r }: PlanRecommendation & { penalty: number }): PlanRecommendation => r
+  if (tooHigh(shown[0])) return { ...base, status: 'only_advanced', alternatives: shown.slice(0, 3).map(strip) }
   return { ...base, status: 'ready', best: strip(shown[0]), alternatives: shown.slice(1, 3).map(strip) }
 }

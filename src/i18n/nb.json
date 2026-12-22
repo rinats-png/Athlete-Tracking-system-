@@ -614,14 +614,14 @@
   },
   "emphasis": {
     "title": "Vektlegging",
-    "volume": "{{minSessions}}–{{maxSessions}} økter per uke, retest etter {{minWeeks}}–{{maxWeeks}} uker",
+    "volume": "KYDON-regel, ikke vitenskapelig vurdert: retest etter {{minWeeks}}–{{maxWeeks}} uker.",
     "verifyWith": "Kontroller med: {{tests}}",
     "confidence": {
-      "high": "Godt belagt",
-      "medium": "Delvis belagt",
-      "low": "Svakt belagt"
+      "high": "Aksen målt minst tre ganger",
+      "medium": "Aksen målt to ganger",
+      "low": "Aksen målt høyst én gang"
     },
-    "disclaimer": "En prestasjonsanbefaling, ikke medisinsk råd eller treningsplan. Det som nevnes, er aksens egenskaper og et volum som spenn — ingen øvelser, sett eller repetisjoner. Tidsvinduene er en standard i denne appen, ikke en anvisning fra litteraturen.",
+    "disclaimer": "En prestasjonsanbefaling, ikke medisinsk råd eller treningsplan. Bare aksens egenskaper nevnes: intet volum, ingen øvelser, sett eller repetisjoner.",
     "focus": {
       "explosiveStrength": "Eksplosiv styrke",
       "jumpTechnique": "Hoppteknikk",
