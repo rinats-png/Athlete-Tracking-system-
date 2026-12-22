@@ -1,0 +1,58 @@
+# Einbauplan für Zulieferungen der Referenzdatenbank
+
+Stand 22.12.2026, Entwurf der Referenzsitzung. **Noch nichts davon ist eingebaut.** Der Plan sagt den liefernden Sitzungen, was ein
+Gruppenwert mitbringen muss, und hält fest, was die App dafür noch lernen muss. Grundlage: [EIGENE-REFERENZDATENBANK.md](../EIGENE-REFERENZDATENBANK.md).
+
+## Was je Gruppe geliefert wird
+
+| Angabe | Regel |
+|---|---|
+| Art | genau eine: `empirisch` (aus Einzelwerten ausgezählt), `modelliert` (aus einer Kurve oder aus Mittel und Streuung), `publiziert` (so in der Quelle gedruckt) |
+| Test und Kennzahl | Kennung aus dem Testkatalog; passt der Ablauf nicht genau, die Abweichung nennen statt zuordnen |
+| Personen und Werte | beide Zahlen getrennt; ein Wert je Person, sonst die Zählregel nennen (Jahresbestzeit, letzter Start) |
+| Alter | Grenzen in vollendeten Jahren und die Altersregel der Quelle, siehe unten |
+| Geschlecht, Sportart, Niveau, Gewichtsklasse | nur, was die Quelle wirklich trennt; Klassen mit Jahr und Verband |
+| Merkmale der Messung | Bahnlänge, Stil, Zeitnahme, Anlauf, Wettkampf oder Training; `unbekannt` ist eine gültige Angabe |
+| Stützstellen | nur besetzte; nichts über den Rand hinaus fortsetzen, nichts zwischen Altersgruppen einschieben |
+| Herkunft | Quelle, Fassung, Abrufdatum, Prüfsumme, Lizenz mit Fundstelle, Skript |
+
+Keine Namen, keine Kennungen, keine Einzelwerte. Ohne erlaubende Lizenz bleibt es bei der Fundstelle.
+
+## (a) Art des Werts
+
+`ReferenceEntry` bekommt ein Feld für die Art, die Bewertungsbasis nennt sie in einem Wort. Es ersetzt `method` nicht: `method` sagt, wie die App
+rechnet, die Art sagt, wie der Wert entstand. Bestehende Einträge erhalten sie aus der Lesung, nicht aus einer Vermutung; Dodds 2014 ist zum Beispiel
+modelliert, obwohl Perzentile gedruckt sind. Die Angabe steht am Eintrag und nicht an der Messung, eine Migration ist dafür nicht nötig.
+
+## (b) Merkmale
+
+| Merkmal | In der App | Was fehlt |
+|---|---|---|
+| Schwimmstil | eigener Test je Lage | nichts |
+| Bahnlänge 25/50 m | freiwillige Angabe bei Freistil, Pflichtzahl bei den Lagen | nichts |
+| Wettkampf oder Training | freiwillige Angabe `raceTime` | «Jahresbestzeit» als eigene Aussage: Eine beliebige Wettkampfzeit fällt gegen Jahresbestzeiten zu schlecht aus |
+| Zeitnahme | Messverfahren (Lichtschranke, Stoppuhr, App) | nichts für den Bestand; vollautomatische Zeitnahme erst, wenn eine Quelle sie verlangt |
+| Anlauf, fliegender Sprint | nur als Hinweis in der Anleitung | Zahlenfeld in Metern, das Reihen trennt |
+| Wettkampfversuch | nichts | Angabe «Wettkampf» oder «Training» bei Maximalkraft und Gewichtheben |
+| Historische Gewichtsklasse | Freitext im Profil, kein Jahr | Vergleich über das Körpergewicht am Messtag, nicht über den Namen der Klasse. Klassen verschiedener Jahre werden nie gleichgesetzt |
+
+Neue Angaben sind Kennzahlen in `values` wie die bisherigen Varianten und brauchen voraussichtlich keine Migration. Zeigt sich beim Bau das
+Gegenteil, ist Schemaversion 53 vorgesehen und wird vorher mit der Koordination abgestimmt.
+
+**Eine Rückfrage statt falscher Zuordnung.** Fehlt genau ein Merkmal und würde es eine Gruppe öffnen, fragt das Ergebnis danach, einmal und mit
+«Weiss ich nicht». Fehlen mehrere, fragt die App nach dem, das die meisten Gruppen entscheidet, und nicht nacheinander nach allen. Bleibt es
+unbekannt, gibt es keinen Vergleich. Der Grund «Angabe fehlt» besteht schon (`…_unknown` in `exclusionOf`), es fehlt nur die Frage dazu.
+
+## (c) Altersregel je Quelle
+
+Die App rechnet heute überall mit dem Alter am Messtag. Schwimmen und Gewichtheben ordnen oft nach Jahrgang (Kalenderjahr minus Geburtsjahr). Beide
+Regeln liegen bis zu einem Jahr auseinander und dürfen nicht vermischt werden. Geplant: ein Feld am Eintrag mit `messtag` oder `jahrgang`,
+Vorgabe `messtag`. Nennt die Quelle keine Regel, wird die Gruppe nicht mit einer Stufe eingebaut.
+
+## Reihenfolge und Abnahme
+
+1. Art und Altersregel mit roten Prüffällen, noch ohne neue Werte.
+2. Anlauf und Wettkampfversuch, dann die Rückfrage.
+3. Werte je Zulieferung: zweite Lesung, Einbau, fachliche Freigabe durch eine andere Stelle.
+
+Messlatte sind die Fälle K-001 bis K-033 der Zweitrecherche. Sie liegen ausserhalb dieses Repositorys und sind für diesen Entwurf **noch nicht gelesen**.

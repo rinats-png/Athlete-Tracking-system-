@@ -89,7 +89,8 @@ Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtest
 | Messvarianten: 18 weitere Tests auf `cloud/s-referenzen-abnahme` eingebaut; Rest (Klimmzug mit Zusatzlast, Farmers Carry, Bronco, Laktatstufen u. a.) mit eigener Variante offen | Sitzung Referenzen |
 | Festlegungen der App ohne Quelle (SJFT ab 18 Jahren und Index ab 6,9; 3 Prozentpunkte, 3 % und 1 % als kleinste Veränderung): beibehalten oder streichen? Die 1 % beim e1RM liegen unter dem veröffentlichten Messfehler (Median 4,2 %). Liste in `docs/forschung/EINBAU.md` | Entscheidung des Nutzers |
 | Offene Leistungslücke im berechneten Plan (Vorschau): Seit die Griffkraft nur noch orientiert, trägt für Kampfsport und Hybrid keine Referenz mehr ein Perzentil mit Stufe. Der Plan findet deshalb keine belegte Lücke und schlägt keinen Block vor. Quelle suchen oder Regel für Lücken ändern? | Entscheidung des Nutzers |
-| Sprint-Drag-Carry, Wenden, fliegende 20 m: berichtigt auf `cloud/s-referenzen-abnahme`; Übersetzungen nicht muttersprachlich gegengelesen. Offen: Feld für die Anlauflänge und Bahnlänge bei 100 m Freistil | Sitzung Referenzen |
+| Reaktive Agilität: Die Anleitung nennt Median und Bestwert, gespeichert wird eine Auswahl, vorbelegt mit dem Bestwert. Der Ablauf ist ein App-Standard ohne Quelle. Vorschlag: nur bei diesem Test den Median vorbelegen, ältere Ergebnisse unverändert lassen und als eigene Reihe führen. Das ändert künftige Werte und ist deshalb nicht gebaut | Koordination |
+| Sprint-Drag-Carry, Wenden, fliegende 20 m: berichtigt auf `cloud/s-referenzen-abnahme`, dazu Bauchlage beim Start, Umkehr mit Fuss und Hand sowie höchstens zwei Wertungsversuche beim 3RM-Kreuzheben. Frühere deutsche Zeiten im Sprint-Drag-Carry können mit Überkreuzen gelaufen sein; Übersetzungen nicht muttersprachlich gegengelesen. Offen: Feld für die Anlauflänge beim fliegenden Sprint | Sitzung Referenzen |
 | Eigene Referenzdatenbank: ob überhaupt, Mindestzahlen, erster Test, Prüfperson und Budget (`docs/forschung/EIGENE-REFERENZDATENBANK.md` §14) | Entscheidung des Nutzers |
 | `taaa_test`: Die Quelle kennt keinen Punktwert. Umstellung auf Tritte je Intervall braucht eine Migration | Entscheidung des Nutzers |
 | NBA-Combine-Sprungwerte: Artikel CC BY, Nutzungsbedingungen der Datenquelle enger. Werte gesperrt | Entscheidung des Nutzers |
@@ -237,7 +238,7 @@ Fremdvergleich jetzt bei **9 von 160 Tests** (vorher 2): neu Kniebeuge, Bankdrü
 
 ## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
 
-Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft: bis 17 mit Stufe, nur sitzend gemessen; 18 und 19 Orientierung), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–21 und ab 22, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
+Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft: nur Orientierung, genau 5, 10 und 15 Jahre, sitzend), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–21 und ab 22, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
 
 | Was | Wartet auf |
 |---|---|
