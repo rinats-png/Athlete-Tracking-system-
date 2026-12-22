@@ -1,11 +1,13 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { outgoing } from './outgoing'
-import { HEALTH_SYNC_KEY as STATE_KEY, claimStore, foreignHere, readEpoch, renewEpoch } from './syncState'
+import { clearPeople, gonePeople, scopeOf } from './healthPerson'
+import { readHealthRun, writeHealthRun, type KnownRow } from './healthRun'
+import { claimStore, foreignHere, readEpoch, renewEpoch } from './syncState'
 import { storedUser } from './session'
 import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
-import { deletedEntries, healthRecords, isWithdrawnRecord, mergeHealth, pinned, planHealthPush, restoredEntries, sameMeta, serverMetaOf, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
+import { deletedEntries, healthRecords, isWithdrawnRecord, mergeHealth, pinned, planHealthPush, restoredEntries, sameMeta, serverMetaOf, settleMeta, withdrawalsOnly, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 
@@ -152,44 +154,6 @@ export async function dropHealthOnServer(): Promise<boolean> {
   return true
 }
 
-/**
- * Was dieses Gerät vom Server weiss, je Athlet und Zeile — kein Zeitpunkt des
- * letzten Laufs. Eine Zeile gilt als neu, wenn ihr `updated_at` ein anderes ist
- * als das gemerkte; so fehlt auch keine, die in der Lücke zwischen Lesen und
- * Merken kam, und die Uhr des Geräts spielt nicht mit. `updated_at` setzt der
- * Server bei jeder Änderung selbst (`touch_updated_at`).
- */
-interface KnownRow {
-  /** `updated_at` der Zeile. */
-  at: string
-  /** Welche Fassung des Eintrags darin steht: dessen `updatedAt`; `''`: gelöscht. */
-  mine: string
-}
-interface Known {
-  meta: ServerMeta | null
-  rows: Record<string, KnownRow>
-}
-type HealthRun = Record<string, Known>
-
-/** Ein Stand von vor dieser Fassung (`{ at, local, merged }`) sagt nichts über einzelne Zeilen: er gilt als keiner. */
-function readHealthRun(): HealthRun {
-  try {
-    const run = JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null') as { athletes?: HealthRun } | null
-    return run?.athletes ?? {}
-  } catch {
-    return {}
-  }
-}
-
-function writeHealthRun(run: HealthRun | null): void {
-  try {
-    if (run == null) localStorage.removeItem(STATE_KEY)
-    else localStorage.setItem(STATE_KEY, JSON.stringify({ athletes: run }))
-  } catch {
-    /* Ohne Speicher gilt der Stand für diese Sitzung. */
-  }
-}
-
 export interface HealthSyncReport {
   ok: boolean
   pushed: number
@@ -242,6 +206,9 @@ const PASSES = 6
  * Eintrag zurück, auch keine, die ein anderes Gerät inzwischen geändert hat.
  * Danach heisst eine lebende Zeile, dass ihn jemand zurückgeholt hat.
  *
+ * GELÖSCHTE PERSONEN gleicht der Lauf nicht mehr ab, auch wenn dieses Gerät sie
+ * noch führt; ihre Zeilen räumt er am Ende (`healthPerson.ts`).
+ *
  * `read` gibt den Bestand, wie er gerade ist: der Mensch arbeitet weiter,
  * während der Lauf auf das Netz wartet.
  */
@@ -268,10 +235,12 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
   const report = { pushed: 0, pulled: 0 }
   const unreadable = new Set<string>()
 
+  const scope = scopeOf(supabase, uid, read, holds)
   const table = () => supabase.from('health_entries')
   const athlete = (id: string) => read().athletes.find((a) => a.id === id)
   const seal = (entryId: string, data: unknown) => encryptJson(key, { e: entryId, d: data })
-  const save = () => holds() && writeHealthRun(known)
+  // Nur, was dieser Lauf abgleicht: der Abgleich der Dokumente räumt daneben vielleicht eine gelöschte Person.
+  const save = () => holds() && writeHealthRun({ ...readHealthRun(), ...Object.fromEntries(read().athletes.flatMap((a) => (known[a.id] ? [[a.id, known[a.id]]] : []))) })
 
   /** Eine Zeile schreiben, wenn sie noch so dasteht wie gelesen. Gibt ihr neues `updated_at`; `null`: jemand war schneller. */
   const rewrite = async (athleteId: string, id: string, seen: string, change: { payload?: string; deleted_at?: null }): Promise<string | null | 'failed'> => {
@@ -316,7 +285,12 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
 
   /** Einwilligungen und Einstellungen eines Athleten: überall derselbe Stand, bevor ein Eintrag gelesen oder geschrieben wird. */
   const settle = async (athleteId: string, head: Head | undefined): Promise<Step> => {
-    const was = known[athleteId]?.meta ?? null
+    let mine = athlete(athleteId)
+    if (!mine) return 'ok'
+    const last = known[athleteId]?.meta ?? null
+    // Fehlt hier eine Einwilligung, die schon gemeinsam war, dann war die Person weg und ist neu gekommen: der
+    // gemerkte Stand ist der von damals und sagt nicht, was sich hier geändert hat.
+    const was = last?.consents.some((c) => !mine!.health.consents.some((x) => x.category === c.category)) ? null : last
     let theirs: ServerMeta | null = head && was?.at === head.updated_at ? was : null
     let seen = head?.updated_at ?? null
     if (head && !theirs) {
@@ -329,13 +303,15 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
       // Beschädigt: was hier steht, ersetzt es.
       if (!theirs) unreadable.add(`${athleteId}/${metaId}`)
     }
-    let mine = athlete(athleteId)
+    mine = athlete(athleteId)
     if (!mine) return 'ok'
     let next: Omit<ServerMeta, 'at'> = { consents: mine.health.consents, trainingKcalPerDay: mine.health.trainingKcalPerDay }
     let moved = false
-    if (theirs && seen) {
-      let settled = settleMeta(mine.health, was, theirs)
-      if (settled.doubt) {
+    // Hat der Server keine Zeile (mehr), gelten die Widerrufe weiter, von denen dieses Gerät weiss.
+    const source = theirs ?? (head ? null : withdrawalsOnly(null, last))
+    if (source) {
+      let settled = settleMeta(mine.health, was, source)
+      if (settled.doubt && theirs && seen) {
         // Wie weit die Uhr hier vorgeht, sagt die Zeile selbst: sie wird neu geschrieben, mit demselben Inhalt. Die
         // Laufzeit der Antwort zählt als Vorsprung, also gegen die Einwilligung.
         const { at: _, ...same } = pinned(theirs)
@@ -374,7 +350,8 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
         save()
       }
     }
-    if (!theirs || !sameMeta(next, theirs)) {
+    // Eine zurückgeholte Person: die Zeile ist noch als gelöscht vermerkt.
+    if (!theirs || !sameMeta(next, theirs) || head?.deleted_at) {
       const payload = await seal('meta', next)
       if (!payload) return 'failed'
       const at = seen ? await rewrite(athleteId, metaId, seen, { payload, deleted_at: null }) : ((await insert(athleteId, [{ entry_id: metaId, payload }])) ?? 'failed')
@@ -555,7 +532,11 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
   const run = async (): Promise<Step> => {
     const heads = await allHeads()
     if (!heads) return 'failed'
-    const athletes = read().athletes.map((a) => a.id)
+    const here = read().athletes.map((a) => a.id)
+    const people = [...new Set([...here, ...heads.keys()])]
+    const gone = await gonePeople(scope, people)
+    if (!gone) return 'failed'
+    const athletes = here.filter((id) => !gone.has(id))
     let again = false
     for (const id of athletes) {
       const step = await settle(id, heads.get(id)?.get(metaId))
@@ -573,7 +554,8 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     }
     if (again) return 'again'
     const calm = await unchanged(athletes, written)
-    return calm == null ? 'failed' : calm ? 'ok' : 'again'
+    if (!calm) return calm == null ? 'failed' : 'again'
+    return (await clearPeople(scope, [...gone], async () => key)) ? 'ok' : 'failed'
   }
 
   for (let i = 0; i < PASSES; i++) {

@@ -46,6 +46,8 @@ export class FakeServer {
   poolOwner = USER
   /** Dasselbe je Konto, wenn mehrere Konten mitspielen. */
   pools: Record<string, string> = {}
+  /** Als wäre 20261222150000_health_person_tombstone.sql eingespielt: der Grabstein nimmt die Gesundheitszeilen mit. */
+  clearsHealth = false
   /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
   maxRows = 1000
   /** Längere Adressen lehnt der Dienst ab — gemessen am lokalen Stack: 200 Kennungen gehen, 250 nicht. */
@@ -218,6 +220,7 @@ export class FakeServer {
         if (table === this.documents) this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
         if (!buried) continue
         row.document = {}
+        if (this.clearsHealth) this.health = this.health.filter((r) => r.owner_id !== row.owner_id || r.athlete_id !== row.athlete_id || r.deleted_at)
         for (const r of this.series.filter((r) => r.athlete_id === row.athlete_id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
       }
       return answer(rows)
