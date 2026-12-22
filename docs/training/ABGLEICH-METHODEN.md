@@ -94,6 +94,33 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 83 | Beweglichkeit | Tanz und Ballett · Aktive Arabesque | teilweise | Beinschwingen; aktiv und passiv nicht getrennt | **Aktiv und passiv getrennt, Hinweis je Sportart** |
 | 84 | Stabilität | Volleyball · Sprunggelenk und Gleichgewicht | fehlt | Weder Gleichgewichtstest noch Übungen auf dem Brett | Sitzung Referenzdatenbank 2 |
 
+## Was den 20 teilweisen Methoden fehlt
+
+«Ohne neues Datenfeld» heisst: ohne Änderung am gespeicherten Bestand. Ein neuer Katalogtest oder Übungseintrag zählt nicht als Datenfeld. «Technisch» heisst: baubar, aber ohne Beleg oder Rechte nicht zu bauen.
+
+| Nr. | Was fehlt | Ohne neues Datenfeld | Bemerkung |
+|---|---|---|---|
+| 8 | Tempo je Satz im Training und ein Hinweis beim Tempoverlust | nein | Messwert je Satz ist ein neues Feld; vorher den Messfehler der Kamera klären |
+| 12 | Schlittenlast aus dem eigenen Tempoverlust | ja, nur als Rechner | Zeit ohne und mit Schlitten eintippen, Verlust in Prozent zeigen; keine Zielzone, solange keine belegt ist. Ergebnis würde nicht gespeichert |
+| 13 | Zeiten links und rechts getrennt | ja | Eigener Katalogtest mit zwei Zeiten, ohne Norm; ein Urteil zur Seite nur gegen den eigenen Messfehler |
+| 14 | Technikstufe je Übung | nein | Betreiberfrage in `docs/offen.md` |
+| 15 | Eigener Einstieg | bleibt ungebaut | Einzeln angepasste Dosis nötig; Fachperson |
+| 30 | Spielerzahl und Feldgrösse als eigene Angaben | nein | Heute Notiz (höchstens 200 Zeichen) |
+| 38 | Genutzter Bewegungsumfang je Satz | nein | Die gelesenen Teile der Quelle vergleichen voll und teilweise nicht getrennt; Nutzen offen |
+| 39 | Knie zur Wand in Zentimetern, je Seite | ja | Als Winkel in Grad schon eintragbar. In Zentimetern: eigener Katalogtest ohne Norm. Die gelesene Studie nennt rund 1 cm Messfehler, aber für Verletzte unter geschulter Messung: nicht als Schwelle übernehmen |
+| 44 | Zusammengestelltes Fussball-Aufwärmen | ja, technisch | Weg wie bei Nr. 37 vorhanden; wartet auf Rechte am Programm oder eine Folge von einer Fachperson |
+| 46 | Beleg, dass die Trennung nützt | nichts zu bauen | Einheiten sind nach Art getrennt; Nutzen wurde nicht untersucht |
+| 64 | Eigene Folge für aktive Hüftbeweglichkeit | ja, technisch | Kein Beleg: Untersucht wurde Dehnen mit Partner |
+| 71 | Stützübungen an Ringen | ja | Katalogeintrag und Bild; geht heute als eigene Übung. Zahlen der Studie widersprechen sich |
+| 72 | Hüftrotation messen | offen | Winkel braucht Messverfahren mit bekanntem Fehler |
+| 77 | Programm Landen und Richtungswechsel | ja, technisch | Beleg gilt dem ganzen Aufwärmprogramm der Studie; Rechte und Fachperson |
+| 78 | Heimprogramm Beinachse und Rumpf | ja, technisch | Wie Nr. 77, Dosis aus dem Volltext nicht geprüft |
+| 79 | Bewegungsweite festhalten | offen | Braucht ein Messverfahren; Studien mit 8 und 18 Turnerinnen |
+| 80 | Hebelstufen benennen | ja, als Text | Haltezeit links/rechts gibt es als Test. Stufen brauchen den Volltext der Studie |
+| 81 | Programm Hüfte und Rumpf | ja, technisch | Beleg nur mit Anleitung; ohne Anleitung laut Autoren offen |
+| 82 | Schwung- und Nachziehbein getrennt | ja | Zwei Übungseinträge; kein Beleg für den Nutzen (nur Wettkampfanalyse) |
+| 83 | Aktive Arabesque als Übung | ja | Ein Übungseintrag; nicht untersucht |
+
 ## Die zehn Uhren
 
 | Uhr | Bestand vorher | Jetzt |
