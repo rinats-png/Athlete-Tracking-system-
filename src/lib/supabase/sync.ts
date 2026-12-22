@@ -173,6 +173,12 @@ const SERIES_COLUMNS = 'athlete_id, kind, entry_id, payload, device_id, revision
 /** Schreibpakete: höchstens so viele Zeilen und so viele Zeichen je Anfrage. */
 const PUSH_ROWS = 200
 const PUSH_CHARS = 1_500_000
+/**
+ * Zeichen für Kennungen je Anfrage, so gezählt, wie sie in der Adresse stehen.
+ * Der Dienst lehnt lange Adressen ab (414, zwischen 200 und 250 Kennungen);
+ * mit dem Rest der Anfrage bleibt jede deutlich unter 4000.
+ */
+const ID_CHARS = 3000
 /** War jemand schneller, beginnt der Lauf von vorn — so oft höchstens. */
 const ROUNDS = 4
 
@@ -420,8 +426,8 @@ class Run {
         .eq('owner_id', this.uid)
         .order('athlete_id')
         .range(all.length, all.length + PAGE - 1)
-      if (error) throw new Interrupted()
-      const rows = (data ?? []) as DocumentHead[]
+      if (error || !data) throw new Interrupted()
+      const rows = data as DocumentHead[]
       all.push(...rows)
       if (rows.length < PAGE) return all
     }
@@ -429,14 +435,14 @@ class Run {
 
   private async documents(ids: string[]): Promise<Map<string, { document: unknown; revision: number }>> {
     const out = new Map<string, { document: unknown; revision: number }>()
-    for (let i = 0; i < ids.length; i += 20) {
+    for (const group of idGroups(ids, 20)) {
       const { data, error } = await this.supabase
         .from('athlete_documents')
         .select('athlete_id, document, revision')
         .eq('owner_id', this.uid)
-        .in('athlete_id', ids.slice(i, i + 20))
-      if (error) throw new Interrupted()
-      for (const row of (data ?? []) as { athlete_id: string; document: unknown; revision: number }[]) out.set(row.athlete_id, row)
+        .in('athlete_id', group)
+      if (error || !data) throw new Interrupted()
+      for (const row of data as { athlete_id: string; document: unknown; revision: number }[]) out.set(row.athlete_id, row)
     }
     return out
   }
@@ -448,8 +454,9 @@ class Run {
     for (;;) {
       const query = this.supabase.from('athlete_series').select(SERIES_COLUMNS).eq('owner_id', this.uid).gt('revision', from)
       const { data, error } = await (athleteIds ? query.in('athlete_id', athleteIds) : query).order('revision').limit(PAGE)
-      if (error) throw new Interrupted()
-      const rows = (data ?? []) as SeriesRow[]
+      // Eine Antwort ohne Liste ist keine leere Liste: sonst gälte alles als anderswo gelöscht.
+      if (error || !data) throw new Interrupted()
+      const rows = data as SeriesRow[]
       all.push(...rows)
       if (rows.length < PAGE) return all
       from = rows[rows.length - 1].revision
@@ -484,7 +491,8 @@ class Run {
       if (!own || !known || known.revision !== head.revision || open || this.rereads(id) || known.mine !== fingerprint(this.documentOf(own))) wanted.push(id)
     }
     const contents = await this.documents(wanted)
-    const past = history.length > 0 ? await this.rowsAfter(0, history) : []
+    const past: SeriesRow[] = []
+    for (const ids of idGroups(history)) past.push(...(await this.rowsAfter(0, ids)))
     // Wer entfernt wurde, liest ohne Fehlermeldung leere Listen — als hätte der
     // Server alles verloren. Deshalb nach dem Lesen noch einmal fragen.
     if (this.uid !== this.me) {
@@ -982,16 +990,16 @@ class Run {
     if (ids.length === 0) return pushes
     const there = new Map<string, RawRow>()
     const locked = new Set<string>()
-    for (let i = 0; i < ids.length; i += 100) {
+    for (const group of idGroups(ids)) {
       const { data, error } = await this.supabase
         .from('athlete_series')
         .select(SERIES_COLUMNS)
         .eq('owner_id', this.uid)
         .eq('athlete_id', athleteId)
         .eq('kind', KIND_OF.diary)
-        .in('entry_id', ids.slice(i, i + 100))
-      if (error) throw new Interrupted()
-      const { rows, held } = this.readRows(athleteId, (data ?? []) as SeriesRow[])
+        .in('entry_id', group)
+      if (error || !data) throw new Interrupted()
+      const { rows, held } = this.readRows(athleteId, data as SeriesRow[])
       for (const r of rows) there.set(r.id, r)
       for (const key of held) locked.add(key)
     }
@@ -1136,6 +1144,23 @@ function withOpen(items: Record<string, Shared>, server: StoredAthlete, conflict
 /** Vormerkungen am Ende: was der Lauf erledigt hat, fällt weg; was währenddessen dazukam, bleibt. */
 function stillPending(now: Record<string, string>, atStart: Record<string, string>, left: Record<string, string>): Record<string, string> {
   return Object.fromEntries(Object.entries(now).filter(([id]) => !(id in atStart) || id in left))
+}
+
+/** Kennungen auf Anfragen verteilen; eine Kennung mit Umlauten oder Schriftzeichen zählt mehrfach. */
+function idGroups(ids: string[], most = 100): string[][] {
+  const out: string[][] = []
+  let chars = 0
+  for (const id of ids) {
+    // Kodiert, dazu Komma und Anführungszeichen (je drei Zeichen).
+    const size = new URLSearchParams([['', id]]).toString().length + 8
+    if (out.length === 0 || out[out.length - 1].length >= most || chars + size > ID_CHARS) {
+      out.push([])
+      chars = 0
+    }
+    out[out.length - 1].push(id)
+    chars += size
+  }
+  return out
 }
 
 function batches(pushes: SeriesPush[]): SeriesPush[][] {
