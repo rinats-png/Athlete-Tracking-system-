@@ -5565,7 +5565,7 @@
     "boundsNote": "Laissé vide, le plafond sans règle s’applique (±{{pct}} % autour de la valeur d’origine). Les limites sont enregistrées avec le plan.",
     "min": "min",
     "max": "max",
-    "none": "Aucune modification possible : {{n}} positions sont à leur limite, {{open}} n’ont pas de plage dans leur règle.",
+    "none": "Aucune modification possible. À la limite : {{n}} (sans réglage de ta part, à la hausse, au plus 30 % au-dessus du plan d’origine ; sous « Tes limites par position », tu peux autoriser plus). Sans plage dans la règle : {{open}}.",
     "preview": "{{n}} modifications ; {{limit}} positions restent, car elles sont à leur limite.",
     "bound": {
       "rule": "plage de la règle « {{rule}} » {{min}}–{{max}}, non vérifiée",
@@ -6840,7 +6840,8 @@
       "same_as_previous": "Avec deux mesures, c'est la même chose que la dernière mesure.",
       "too_few": "Il faut pour cela trois mesures à des jours différents.",
       "no_sport": "Ton sport manque dans ton profil.",
-      "no_organisation": "Aucune exigence d'une organisation n'est enregistrée pour ce test."
+      "no_organisation": "Aucune exigence d'une organisation n'est enregistrée pour ce test.",
+      "needs_five": "À partir de la cinquième mesure : comparaison avec la moyenne des quatre précédentes."
     },
     "otherNote": "Cela montre où tu te situes par rapport à ce groupe. Cela ne dit rien de ta propre évolution."
   },

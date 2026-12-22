@@ -5565,7 +5565,7 @@
     "boundsNote": "Står feltet tomt, gælder loftet uden regel (±{{pct}} % omkring den oprindelige værdi). Grænserne gemmes sammen med planen.",
     "min": "min.",
     "max": "maks.",
-    "none": "Ingen ændring mulig: {{n}} positioner er ved deres grænse, {{open}} har intet interval i deres regel.",
+    "none": "Ingen ændring mulig. Ved grænsen: {{n}} (uden egen indstilling opad højst 30 % over den oprindelige plan; under »Egne grænser pr. position« kan du tillade mere). Uden interval i reglen: {{open}}.",
     "preview": "{{n}} ændringer; {{limit}} positioner bliver, fordi de er ved deres grænse.",
     "bound": {
       "rule": "interval for reglen »{{rule}}« {{min}}–{{max}}, ikke kontrolleret",
@@ -6840,7 +6840,8 @@
       "same_as_previous": "Med to målinger er det det samme som den seneste måling.",
       "too_few": "Det kræver tre målinger på forskellige dage.",
       "no_sport": "Din sport mangler i profilen.",
-      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test."
+      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test.",
+      "needs_five": "Fra femte måling: sammenligning med gennemsnittet af de fire forrige."
     },
     "otherNote": "Det viser, hvor du står i forhold til gruppen. Det siger intet om din egen udvikling."
   },

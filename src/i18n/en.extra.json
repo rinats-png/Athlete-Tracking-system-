@@ -5565,7 +5565,7 @@
     "boundsNote": "If left empty, the cap without a rule applies (±{{pct}}% around the original value). The limits are saved with the plan.",
     "min": "min",
     "max": "max",
-    "none": "No change possible: {{n}} items are at their limit, {{open}} have no range in their rule.",
+    "none": "No change possible. At the limit: {{n}} (without your own setting upwards at most 30% above the original plan; under “Your own limits per item” you can allow more). Without a range in the rule: {{open}}.",
     "preview": "{{n}} changes; {{limit}} items stay because they are at their limit.",
     "bound": {
       "rule": "range of rule “{{rule}}” {{min}}–{{max}}, unreviewed",
@@ -6840,7 +6840,8 @@
       "same_as_previous": "With two measurements this is the same as the last measurement.",
       "too_few": "This needs three measurements on different days.",
       "no_sport": "Your sport is missing in your profile.",
-      "no_organisation": "No requirements of an organisation are stored for this test."
+      "no_organisation": "No requirements of an organisation are stored for this test.",
+      "needs_five": "From the fifth measurement: comparison with the mean of the four before it."
     },
     "otherNote": "This shows where you stand compared with this group. It says nothing about your own development."
   },
