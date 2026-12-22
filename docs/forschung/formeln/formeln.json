@@ -1,0 +1,1195 @@
+{
+ "stand": "Endurteil",
+ "fertig": 13,
+ "von": 51,
+ "formeln": [
+  {
+   "index": 0,
+   "metricKey": "one_rm_kg",
+   "code": [
+    "src/lib/metrics/strength.ts:33",
+    "src/lib/metrics/derive.ts:80",
+    "src/domain/training.ts:57",
+    "src/data/testCatalog.ts:260",
+    "src/domain/validation.ts:31"
+   ],
+   "register_gleich_code": false,
+   "quellen": [
+    {
+     "titel": "Poundage chart, in: Boyd Epley Workout",
+     "autoren": "Epley B",
+     "jahr": 1985,
+     "doi": null,
+     "url": "https://www.topendsports.com/testing/calculators/1repmax.htm",
+     "fundstelle": "S. 86 (nur über Drittzitat)",
+     "was_die_quelle_sagt": "Original nicht zugänglich; Zitat aus Websuche (Rechnerseite)",
+     "wert_in_quelle": "1RM = Last × (1 + Wdh/30)",
+     "geltung": "Trainerhandbuch, keine Stichprobe",
+     "gelesen": "sekundaer"
+    },
+    {
+     "titel": "The effects of resistance based post-activation performance enhancement on reaction time and change of direction in basketball players",
+     "autoren": "Genç S, Günay AR, Günay E",
+     "jahr": 2025,
+     "doi": "10.1371/journal.pone.0320437",
+     "url": "https://europepmc.org/article/PMC/PMC11940757",
+     "fundstelle": "Methods, One repetition maximum test",
+     "was_die_quelle_sagt": "nennt die Epley-Formel",
+     "wert_in_quelle": "1RM = Last × Wdh × 0,0333 + Last",
+     "geltung": "Sekundärzitat; 0,0333 ≈ 1/30",
+     "gelesen": "sekundaer"
+    },
+    {
+     "titel": "Prediction of one repetition maximum strength from multiple repetition maximum testing and anthropometry",
+     "autoren": "Reynolds JM, Gordon TJ, Robergs RA",
+     "jahr": 2006,
+     "doi": "10.1519/R-15304.1",
+     "url": "https://doi.org/10.1519/R-15304.1",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Für lineare Gleichungen nicht mehr als 10 Wiederholungen (Beinpresse und Brustpresse)",
+     "wert_in_quelle": "≤ 10 Wdh",
+     "geltung": "70 Personen, 18–69 Jahre; nur diese zwei Übungen",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Maximal Number of Repetitions at Percentages of the One Repetition Maximum: A Meta-Regression and Moderator Analysis of Sex, Age, Training Status, and Exercise",
+     "autoren": "Nuzzo JL, Pinto MD, Nosaka K, Steele J",
+     "jahr": 2023,
+     "doi": "10.1007/s40279-023-01937-7",
+     "url": "https://europepmc.org/article/PMC/PMC10933212",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Beziehung Wiederholungen ~ %1RM am besten mit natürlichen kubischen Splines beschrieben; eigene Tabellen für Bankdrücken und Beinpresse",
+     "wert_in_quelle": "keine Zahl übernommen",
+     "geltung": "269 Studien, 7289 Personen; CC BY 4.0",
+     "gelesen": "abstract"
+    }
+   ],
+   "gleichung_in_quelle": "1RM = w · (1 + r/30) (Epley, nur sekundär)",
+   "koeffizienten_stimmen": "ja",
+   "einheiten": {
+    "quelle": "kg",
+    "app": "kg",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "Reynolds: Grenze 10 Wdh, belegt für Bein- und Brustpresse",
+    "app": "Testeingabe 1–10 Wdh (overhead_press_1rm ebenso; clean_1rm und Sinclair-Tests 1–3); angewendet auf Kniebeuge, Kreuzheben, Überkopfdrücken, Umsetzen u. a. Im Log zählt Wdh+RIR ≤ 10",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "keine Angabe",
+    "app": "Metriken werden in src/lib/metrics/derive.ts auf 3 Nachkommastellen gerundet (put); relative_strength_bw aus ungerundetem 1RM",
+    "befund": "unkritisch"
+   },
+   "rechenprobe": {
+    "eingabe": "100 kg × 5; 100 kg × 10; 100 kg × 1",
+    "erwartet_nach_quelle": "116,667; 133,333; (Formel: 103,33, Festlegung: 100)",
+    "code_ergibt": "116,667; 133,333; 100",
+    "gleich": true
+   },
+   "zitat_richtig": "Epley 1985 nicht am Original prüfbar; Reynolds 2006, 20(3):584–592 bestätigt",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "Streuung wächst mit der Wiederholungszahl; höchstens zehn bei linearen Gleichungen",
+     "befund": "belegt",
+     "fundstelle": "Reynolds, Abstract"
+    },
+    {
+     "aussage": "Testeingabe höchstens zehn; Log: Wdh+RIR über zehn zählt nicht",
+     "befund": "belegt",
+     "fundstelle": "testCatalog.ts:260, training.ts:40-55"
+    },
+    {
+     "aussage": "(nicht im Register) r = 1 gibt die Last selbst; im Log wird RIR zu den Wdh addiert",
+     "befund": "nicht pruefbar",
+     "fundstelle": "Festlegungen der App: strength.ts:39, training.ts:50-61"
+    }
+   ],
+   "urteil": "nicht_am_original_pruefbar",
+   "vorschlag": "Behalten. Registertext ergänzen: 1 Wiederholung = Last selbst, im Trainingslog zählen Wiederholungen plus RIR. Geltung ehrlich nennen: die Zehnergrenze ist nur an Brust- und Beinpresse gezeigt. Kommentar «gut belegt» in src/lib/metrics/strength.ts abschwächen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Rechnung entspricht der überall gleich zitierten Formel; Schätzwert ist als Schätzung bekannt",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Urteil von «stimmt_mit_auflage» auf «nicht_am_original_pruefbar»",
+    "begruendung": "Beide Lesungen stützen sich auf dieselben Zweitzitate. Das belegt die Verbreitung der Formel, nicht das Original.",
+    "pruefpunkte": {
+     "gleichung": "stimmt mit zwei Sekundärangaben überein (1/30 bzw. 0,0333)",
+     "gueltigkeitsbereich": "weiter als die Quelle: Grenze von zehn Wiederholungen nur an zwei Übungen belegt, App nutzt sie für alle Übungen",
+     "einheiten": "stimmt (kg)",
+     "rundung": "keine Zwischenrundung; Speicherung auf 3 Stellen",
+     "registertext": "unvollständig: Sonderfall 1 Wiederholung und RIR fehlen",
+     "belegstufe": "KEIN Vollbeleg: Epley 1985 nur sekundär, Reynolds nur Abstract"
+    }
+   }
+  },
+  {
+   "index": 1,
+   "metricKey": "vo2max_ml_kg_min",
+   "code": [
+    "src/lib/metrics/endurance.ts:18",
+    "src/lib/metrics/endurance.ts:37",
+    "src/lib/metrics/endurance.ts:67",
+    "src/data/testCatalog.ts:168"
+   ],
+   "register_gleich_code": true,
+   "quellen": [
+    {
+     "titel": "A means of assessing maximal oxygen intake. Correlation between field and treadmill testing",
+     "autoren": "Cooper KH",
+     "jahr": 1968,
+     "doi": "10.1001/jama.1968.03140030033008",
+     "url": "https://lida.sport-iat.de/ta/Record/4077559?lng=en",
+     "fundstelle": "Abstract (Datenbankeintrag)",
+     "was_die_quelle_sagt": "115 männliche Offiziere und Mannschaften der US Air Force; Korrelation Feldtest–Labor 0,897. Gleichung steht nicht im Abstract",
+     "wert_in_quelle": "r = 0,897",
+     "geltung": "junge/erwachsene Männer, US Air Force",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Unlocking the connection: hematological status, dietary iron intake and endurance in Indian female athletes",
+     "autoren": "Jegatheesan SL, Kumbamoorthy SS, Sanjaykumar S, Rajkumar NCJ",
+     "jahr": 2025,
+     "doi": "10.20463/pan.2025.0005",
+     "url": "https://europepmc.org/article/PMC/PMC12127808",
+     "fundstelle": "Methods, Endurance assessment",
+     "was_die_quelle_sagt": "zitiert die Cooper-Gleichung",
+     "wert_in_quelle": "(d − 504,9)/44,73",
+     "geltung": "nur als Zweitzitat der Gleichung; CC BY-NC",
+     "gelesen": "sekundaer"
+    },
+    {
+     "titel": "The multistage 20 metre shuttle run test for aerobic fitness",
+     "autoren": "Léger LA, Mercier D, Gadoury C, Lambert J",
+     "jahr": 1988,
+     "doi": "10.1080/02640418808729800",
+     "url": "https://doi.org/10.1080/02640418808729800",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "speed = 8 + 0,5·Stufe; Y = 31,025 + 3,238X − 3,248A + 0,1536AX; Erwachsene mit A = 18",
+     "wert_in_quelle": "r = 0,71 (188 Kinder 8–19 J.); r = 0,90 (77 Erwachsene 18–50 J.)",
+     "geltung": "Start 8,5 km/h, +0,5 km/h je Minute",
+     "gelesen": "abstract"
+    }
+   ],
+   "gleichung_in_quelle": "Cooper: VO2max = (d − 504,9)/44,73 (sekundär). Léger: Y = 31,025 + 3,238·X − 3,248·A + 0,1536·A·X, X = 8 + 0,5·Stufe",
+   "koeffizienten_stimmen": "ja",
+   "einheiten": {
+    "quelle": "ml/kg/min; m; km/h; Jahre",
+    "app": "gleich",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "Cooper: Männer US Air Force. Léger: 8–19 J., Erwachsene 18–50 J.",
+    "app": "Cooper: alle Geschlechter und Alter, 500–6000 m. Léger: ab 8 Jahren ohne Obergrenze, halbe Stufen linear; Feld shuttle wird nicht verrechnet",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "keine Angabe",
+    "app": "Metriken werden in src/lib/metrics/derive.ts auf 3 Nachkommastellen gerundet (put)",
+    "befund": "unkritisch"
+   },
+   "rechenprobe": {
+    "eingabe": "Cooper 2800 m; 500 m; 6000 m. Léger Stufe 1 mit 8 J.; Stufe 10 mit 30 J.",
+    "erwartet_nach_quelle": "51,31; kein sinnvoller Wert; 122,9 (Extrapolation); 43,01; 50,60",
+    "code_ergibt": "51,310; null; 122,850; 43,009; 50,597",
+    "gleich": true
+   },
+   "zitat_richtig": "Cooper JAMA 203(3):201–204 und Léger J Sports Sci 6(2):93–101 bestätigt",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "r = 0,71 (Kinder) bzw. 0,90 (Erwachsene)",
+     "befund": "belegt",
+     "fundstelle": "Léger, Abstract"
+    },
+    {
+     "aussage": "unter 505 m gibt es keinen Wert",
+     "befund": "belegt",
+     "fundstelle": "rechnerisch: Nullstelle 504,9 m (505 m ergibt 0,002)"
+    },
+    {
+     "aussage": "Cooper gilt für 12-Minuten-Lauf auf ebener, vermessener Strecke",
+     "befund": "nicht pruefbar",
+     "fundstelle": "Volltext nicht frei"
+    }
+   ],
+   "urteil": "stimmt_mit_auflage",
+   "vorschlag": "Behalten. Im Register ergänzen: Cooper an 115 Männern der US Air Force; Léger Erwachsene 18–50 Jahre. Die Feldobergrenze 6000 m (src/data/testCatalog.ts:171) ergibt rund 123 ml/kg/min und taugt nicht als Plausibilitätsgrenze; für einen neuen Wert liegt hier keine Quelle vor.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Rechnung richtig; die Stichproben sind im Register nicht vollständig genannt",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Rechenproben nachgerechnet: 2800 m 51,31; Stufe 10 mit 30 Jahren 50,60; Stufe 6 mit 12 Jahren 47,94.",
+    "pruefpunkte": {
+     "gleichung": "Léger: Koeffizienten stehen wörtlich im Abstract und stimmen. Cooper: stimmt mit Sekundärangabe",
+     "gueltigkeitsbereich": "weiter als die Quellen: Cooper auch für Frauen und Jugendliche, Léger auch über 50 Jahre; halbe Stufen sind Festlegung der App",
+     "einheiten": "stimmt",
+     "rundung": "keine Zwischenrundung; Speicherung auf 3 Stellen",
+     "registertext": "richtig, Stichproben unvollständig",
+     "belegstufe": "Léger Abstract (Gleichung enthalten); Cooper-Gleichung nur sekundär, KEIN Vollbeleg"
+    }
+   }
+  },
+  {
+   "index": 2,
+   "metricKey": "peak_power_w",
+   "code": [
+    "src/lib/metrics/index.ts:27-43",
+    "src/lib/metrics/derive.ts:70-75",
+    "src/data/testCatalogAdditions.ts:145-200",
+    "src/data/testCatalogLibrary.ts:705-722"
+   ],
+   "register_gleich_code": true,
+   "quellen": [
+    {
+     "titel": "Cross-validation of three jump power equations",
+     "autoren": "Sayers SP, Harackiewicz DV, Harman EA, Frykman PN, Rosenstein MT",
+     "jahr": 1999,
+     "doi": "10.1097/00005768-199904000-00013",
+     "url": "https://doi.org/10.1097/00005768-199904000-00013",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "SJ-Gleichung, Sprunghöhe im Jump-and-Reach gemessen, Leistung auf Kraftmessplatte; SEE 355 W; Unterschätzung < 1 %; mit CMJ-Daten 2,7 % Überschätzung",
+     "wert_in_quelle": "60,7·h + 45,3·m − 2055",
+     "geltung": "108 College-Sportler und Nichtsportler, m/w",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Evaluation of power prediction equations: peak vertical jumping power in women",
+     "autoren": "Canavan PK, Vescovi JD",
+     "jahr": 2004,
+     "doi": "10.1249/01.MSS.0000139802.96395.AC",
+     "url": "https://doi.org/10.1249/01.MSS.0000139802.96395.AC",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Bei 20 Frauen wich die Sayers-Schätzung vom Messwert ab; eigene CMJ-Gleichung 65,1·h + 25,8·m − 1413,1 (SEE 120,8 W)",
+     "wert_in_quelle": "R = 0,92",
+     "geltung": "20 College-Frauen; Armhaltung im Abstract nicht genannt",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Lower-limb power cannot be estimated accurately from vertical jump tests",
+     "autoren": "Tessier JF, Basset FA, Simoneau M, Teasdale N",
+     "jahr": 2013,
+     "doi": "10.2478/hukin-2013-0040",
+     "url": "https://europepmc.org/article/PMC/PMC3827754",
+     "fundstelle": "Results, Minimal Difference",
+     "was_die_quelle_sagt": "Individueller Mindestunterschied der Sayers-Schätzung 689–822 W",
+     "wert_in_quelle": "821,7 W bzw. 689,3 W",
+     "geltung": "67 trainierte, 20 hochtrainierte Personen",
+     "gelesen": "teilweise"
+    }
+   ],
+   "gleichung_in_quelle": "PP (W) = 60,7·Höhe(cm) + 45,3·Masse(kg) − 2055",
+   "koeffizienten_stimmen": "ja",
+   "einheiten": {
+    "quelle": "W; cm (Jump-and-Reach); kg",
+    "app": "W; cm; kg",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "College-Alter, m/w; SJ und CMJ auf Kraftmessplatte, Höhe gleichzeitig mit Jump-and-Reach; kein Anlauf beschrieben",
+    "app": "alle Alter; CMJ und SJ (CMJ mit Händen in den Hüften), Reichhöhe «mit Anlaufschritt oder aus dem Stand», dazu Anlaufsprung mit 2–3 Schritten; 15–90 cm",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "keine Angabe",
+    "app": "Metriken werden in src/lib/metrics/derive.ts auf 3 Nachkommastellen gerundet (put)",
+    "befund": "unkritisch"
+   },
+   "rechenprobe": {
+    "eingabe": "40 cm/75 kg; 15 cm/40 kg; 14,9 cm",
+    "erwartet_nach_quelle": "3770,5; 667,5; (App: kein Wert)",
+    "code_ergibt": "3770,5; 667,5; null",
+    "gleich": true
+   },
+   "zitat_richtig": "Med Sci Sports Exerc 31(4):572–577 bestätigt",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "an SJ-Daten aufgestellt, SEE 355 W, CMJ 2,7 % zu hoch",
+     "befund": "belegt",
+     "fundstelle": "Abstract (gilt für Jump-and-Reach-Höhe)"
+    },
+    {
+     "aussage": "15–90 cm ist App-Grenze",
+     "befund": "belegt",
+     "fundstelle": "Abstract nennt keine Spanne"
+    },
+    {
+     "aussage": "Codekommentar: «für den Countermovement Jump ermittelte Gleichung»",
+     "befund": "falsch",
+     "fundstelle": "src/lib/metrics/index.ts:8-9; Abstract: aus SJ-Daten abgeleitet (derselbe Kommentar sagt es weiter unten richtig)"
+    }
+   ],
+   "urteil": "abweichung",
+   "vorschlag": "1. src/lib/metrics/derive.ts:71 nur rechnen, wenn der Test peak_power_w in derivedMetrics führt; damit entfällt der Anlaufsprung. 2. Reichhöhe: Stand oder Anlaufschritt festlegen (Produktentscheid); mit Anlauf keinen Wattwert. 3. Register: Höhe in der Quelle per Jump-and-Reach gemessen, kein Anlauf. 4. Kommentar in src/lib/metrics/index.ts:8-9 berichtigen. Keine Ersatzgleichung einbauen (Canavan: 20 Frauen, nur Abstract).",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Bei der Reichhöhe mit Anlaufschritt sieht der Nutzer einen Wattwert außerhalb des geprüften Protokolls, ohne Hinweis",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Anlaufsprung genauer gefasst; Einheiten auf «stimmt»; Reichhöhe mit Anlaufschritt ergänzt",
+    "begruendung": "Beim Anlaufsprung wird der Wert berechnet und gespeichert, aber auf Eingabe- und Ergebnisseite nicht gezeigt (derivedMetrics leer). Er erscheint nur mittelbar: der Bericht führt die Formel als verwendet auf (src/features/report/ReportScreen.tsx:86-88). Sichtbar ist der Wert bei CMJ, SJ und Reichhöhe. Tessier 2013 rät ausdrücklich davon ab, die Schätzung zur Verlaufsbeobachtung Einzelner zu nutzen (Mindestdifferenz 689–822 W).",
+    "pruefpunkte": {
+     "gleichung": "stimmt wörtlich mit dem Abstract",
+     "gueltigkeitsbereich": "NICHT eingehalten bei approach_vertical_jump und bei vertical_jump_reach mit Anlaufschritt; bei CMJ/SJ anderes Messverfahren als in der Quelle",
+     "einheiten": "stimmt (cm, kg, W); offen ist das Messverfahren der Höhe, nicht die Einheit",
+     "rundung": "keine Zwischenrundung; Speicherung auf 3 Stellen",
+     "registertext": "richtig, aber Messverfahren und Ausschluss des Anlaufs fehlen",
+     "belegstufe": "Sayers nur Abstract (Gleichung enthalten), KEIN Vollbeleg; Tessier im Volltext nachgelesen"
+    }
+   }
+  },
+  {
+   "index": 3,
+   "metricKey": "sjft_index",
+   "code": [
+    "src/lib/metrics/index.ts:66",
+    "src/data/testCatalogSportSpecific.ts:76",
+    "src/data/testProcedureLibrary.ts:104,116"
+   ],
+   "register_gleich_code": true,
+   "quellen": [
+    {
+     "titel": "Meta-Analysis to Determine Normative Values for the Special Judo Fitness Test in Male Athletes: 20+ Years of Sport-Specific Data and the Lasting Legacy of Stanisław Sterkowicz",
+     "autoren": "Sterkowicz-Przybycień K, Fukuda DH, Franchini E",
+     "jahr": 2019,
+     "doi": "10.3390/sports7080194",
+     "url": "https://europepmc.org/article/PMC/PMC6723689",
+     "fundstelle": "Einleitung, Abschnitt 1, Gl. (1)",
+     "was_die_quelle_sagt": "A 15 s, B und C 30 s, je 10 s passive Pause; zwei Partner ähnlicher Grösse und Masse, Start 3 m von jedem Partner; Ippon-seoi-nage; HF sofort und nach 1 min; Index = (HF Ende + HF 1 min)/Würfe; Test 1995 von Sterkowicz",
+     "wert_in_quelle": "Protokoll und Formel wie angegeben",
+     "geltung": "männliche Judoka; CC BY 4.0",
+     "gelesen": "voll"
+    }
+   ],
+   "gleichung_in_quelle": "Index = (HF_final + HF_1min)/Würfe",
+   "koeffizienten_stimmen": "ja",
+   "einheiten": {
+    "quelle": "Schläge/min je Wurf",
+    "app": "bpm/Wurf",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "Judo, Standardprotokoll mit 3 m Abstand je Partner",
+    "app": "Kurzanleitung ohne Abstand, die ausführliche Vorschrift nennt 3 m je Partner (6 m gesamt); Partner ähnlicher Größe steht beim Material",
+    "stimmt": true
+   },
+   "rundung": {
+    "quelle": "Tabellenwerte auf 0,01",
+    "app": "Metriken werden in src/lib/metrics/derive.ts auf 3 Nachkommastellen gerundet (put)",
+    "befund": "unkritisch"
+   },
+   "rechenprobe": {
+    "eingabe": "Würfe gesamt 27, HF 170 und 140; Würfe 0",
+    "erwartet_nach_quelle": "11,48; nicht definiert",
+    "code_ergibt": "11,481; null",
+    "gleich": true
+   },
+   "zitat_richtig": "Register 'Sterkowicz' ohne Jahr; laut Metaanalyse 1995. Originalarbeit nicht beschafft",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "Kleinerer Wert ist besser",
+     "befund": "belegt",
+     "fundstelle": "Abschnitt 1"
+    },
+    {
+     "aussage": "nur mit 15/30/30 s und zwei Partnern vergleichbar",
+     "befund": "belegt",
+     "fundstelle": "Abschnitt 1 (Protokollbeschreibung)"
+    }
+   ],
+   "urteil": "stimmt",
+   "vorschlag": "Behalten. Quelle im Register vervollständigen: Sterkowicz 1995 nach Sterkowicz-Przybycień et al. 2019. Der Ringer-Index (swft_index) nutzt dieselbe Funktion, hat aber keinen eigenen Registereintrag: ergänzen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Rechnung und Protokoll stimmen; nur die Quellenangabe ist dünn",
+   "endurteil": {
+    "bestaetigt": false,
+    "zweitlesung": "gleich",
+    "geaendert": "ja: Vorwurf «Abstand fehlt» verworfen, Dringlichkeit mittel → niedrig",
+    "begruendung": "Die Erstlesung kannte nur die Kurzanleitung. src/data/testProcedureLibrary.ts:104 und :116 nennen 3 m je Partner und 6 m gesamt.",
+    "pruefpunkte": {
+     "gleichung": "stimmt",
+     "gueltigkeitsbereich": "eingehalten; Protokoll 15/30/30 s, 10 s Pause, 3 m je Partner steht in der Vorschrift",
+     "einheiten": "stimmt (Schläge/min je Wurf)",
+     "rundung": "keine Zwischenrundung; Speicherung auf 3 Stellen",
+     "registertext": "richtig, Jahr fehlt",
+     "belegstufe": "Gleichung in der Metaanalyse 2019 gelesen; Originalarbeit 1995 nicht beschafft"
+    }
+   }
+  },
+  {
+   "index": 4,
+   "metricKey": "ftp_watt",
+   "code": [
+    "src/lib/metrics/index.ts:171",
+    "src/data/testCatalogSportSpecific.ts:478",
+    "src/data/testProcedure.ts:816-821"
+   ],
+   "register_gleich_code": true,
+   "quellen": [
+    {
+     "titel": "Functional threshold power in cyclists: validity of the concept and physiological responses",
+     "autoren": "Borszcz FK, Tramontin AF, Bossi AH, Carminatti LJ, Costa VP",
+     "jahr": 2018,
+     "doi": "10.1055/s-0044-101546",
+     "url": "https://kar.kent.ac.uk/69657",
+     "fundstelle": "Abstract; Methoden, 20-min-Zeitfahren (Autorenmanuskript, Z. 172–183)",
+     "was_die_quelle_sagt": "FTP20 = 95 % nicht verschieden von IAT/FTP60; Bias −1 bis −5 W, LoA [−40;32] bis [−62;60] W. Vor der 20-min-Fahrt Aufwärmprotokoll nach Allen & Coggan: 20 min leicht, 3×1 min schnelle Trittfrequenz, 5 min leicht, 5 min maximal, 10 min leicht. Korrektur 10.1055/a-0639-1221 existiert, Inhalt nicht gelesen",
+     "wert_in_quelle": "0,95",
+     "geltung": "23 trainierte männliche Radfahrer",
+     "gelesen": "teilweise"
+    },
+    {
+     "titel": "Relationship between the critical power test and a 20-min functional threshold power test in cycling",
+     "autoren": "Karsten B, Petrigna L, Klose A, Bianco A, Townsend N, Triska C",
+     "jahr": 2021,
+     "doi": "10.3389/fphys.2020.613151",
+     "url": "https://europepmc.org/article/PMC/PMC7862708",
+     "fundstelle": "Einleitung; Methoden",
+     "was_die_quelle_sagt": "FTP = 95 % der 20-min-Leistung nach Allen & Coggan; Test nach nur 5 min Einfahren bei 100 W, ohne maximale Vorbelastung; CP − FTP 7 ± 13 W. Die Autoren nennen offen, dass der Einfluss des Aufwärmprotokolls auf die FTP ungeklärt ist",
+     "wert_in_quelle": "0,95",
+     "geltung": "17 trainierte Radfahrer/Triathleten",
+     "gelesen": "teilweise"
+    }
+   ],
+   "gleichung_in_quelle": "FTP = 0,95 × mittlere Leistung über 20 min (Allen & Coggan, Buch, nur sekundär)",
+   "koeffizienten_stimmen": "ja",
+   "einheiten": {
+    "quelle": "W",
+    "app": "W",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "trainierte Radfahrer. Borszcz: 46 min Aufwärmen mit 5 min maximal. Karsten: nur 5 min bei 100 W",
+    "app": "alle; Vorschrift: 20 min Einfahren mit drei kurzen Antritten und 1 min nahe Zieltempo (src/data/testProcedure.ts:816-821), kein 5-min-Maximalabschnitt; 50–600 W",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "keine Angabe",
+    "app": "Metriken werden in src/lib/metrics/derive.ts auf 3 Nachkommastellen gerundet (put); W/kg aus ungerundeter FTP",
+    "befund": "unkritisch"
+   },
+   "rechenprobe": {
+    "eingabe": "200 W; 280 W",
+    "erwartet_nach_quelle": "190; 266",
+    "code_ergibt": "190; 266",
+    "gleich": true
+   },
+   "zitat_richtig": "Int J Sports Med 39(10):737–742 bestätigt",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "Übereinstimmungsgrenzen etwa ±40 bis ±60 W",
+     "befund": "belegt",
+     "fundstelle": "Abstract: [−40;32] bis [−62;60] W"
+    },
+    {
+     "aussage": "im Mittel kaum Abweichung zur IAT",
+     "befund": "belegt",
+     "fundstelle": "Abstract"
+    }
+   ],
+   "urteil": "stimmt_mit_auflage",
+   "vorschlag": "Behalten. Codekommentar («nur für das Standardprotokoll mit vorangehendem Öffnungsintervall») und Vorschrift widersprechen sich: entweder Aufwärmen nach Allen & Coggan übernehmen (Produktentscheid, 8 Sprachen) oder im Register sagen, dass die App ohne 5-min-Maximalabschnitt misst.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Wert ist als Feldschätzung mit weiten Grenzen gekennzeichnet; Richtung und Größe eines Protokolleffekts sind nicht belegt",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "ja: Dringlichkeit mittel → niedrig",
+    "begruendung": "Die Aussage «ohne Vorbelastung ungeprüft» war zu stark: Karsten et al. nutzten 0,95 nach nur 5 min Einfahren und nennen den Einfluss des Aufwärmens ungeklärt.",
+    "pruefpunkte": {
+     "gleichung": "stimmt (0,95)",
+     "gueltigkeitsbereich": "abweichend: Vorschrift ohne den 5-min-Maximalabschnitt aus Borszcz",
+     "einheiten": "stimmt (W)",
+     "rundung": "keine Zwischenrundung; W/kg aus ungerundeter FTP",
+     "registertext": "richtig; Protokollunterschied fehlt",
+     "belegstufe": "Allen & Coggan (Buch) nur sekundär; Borszcz im Manuskript und Karsten im Volltext teilweise gelesen"
+    }
+   }
+  },
+  {
+   "index": 5,
+   "metricKey": "grip_score",
+   "code": [
+    "src/domain/sportScores.ts:60",
+    "src/domain/sportScores.ts:83"
+   ],
+   "register_gleich_code": true,
+   "quellen": [],
+   "gleichung_in_quelle": "ohne Quelle",
+   "koeffizienten_stimmen": "nicht pruefbar",
+   "einheiten": {
+    "quelle": "—",
+    "app": "kg/kg und s → 0–100",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "—",
+    "app": "Spannen 0,4–1,0 (nur rechte Hand/Feld gripKg) und 20–120 s, ohne Geschlecht; wird in keiner Oberfläche berechnet (Import nur in tests/sport-scores.spec.ts)",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "—",
+    "app": "keine",
+    "befund": ""
+   },
+   "rechenprobe": {
+    "eingabe": "Griff 0,7·KG, Hang 70 s",
+    "erwartet_nach_quelle": "—",
+    "code_ergibt": "50,0",
+    "gleich": true
+   },
+   "zitat_richtig": "keine Quelle angegeben",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "Kombination ist nicht belegt",
+     "befund": "nicht pruefbar",
+     "fundstelle": "keine passende Arbeit gefunden"
+    }
+   ],
+   "urteil": "festlegung_der_app",
+   "vorschlag": "Produktentscheid: Eintrag und Funktion entfernen oder erst bei einer Anzeige wieder aufnehmen. Kein belegter Ersatz gefunden.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Wird in keiner Oberfläche berechnet; das Profil führt die Formel trotzdem in der Liste der vorläufigen Rechnungen",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "composite grip strength endurance score judo grappling validation"
+    ]
+   },
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Aufrufe gesucht: außer in src/domain/sportScores.ts nur in tests/sport-scores.spec.ts.",
+    "pruefpunkte": {
+     "gleichung": "keine Quelle",
+     "gueltigkeitsbereich": "Spannen 0,4–1,0 und 20–120 s ohne Quelle, ohne Geschlecht",
+     "einheiten": "stimmt in sich",
+     "rundung": "keine Rundung",
+     "registertext": "gleich Code, offen als vorläufig geführt",
+     "belegstufe": "ohne Quelle"
+    }
+   }
+  },
+  {
+   "index": 6,
+   "metricKey": "fight_endurance_score",
+   "code": [
+    "src/domain/sportScores.ts:69-70",
+    "src/domain/sportScores.ts:113-137",
+    "src/data/profileAxes.ts:107-115",
+    "src/data/sportProfiles.ts:234,293",
+    "src/lib/scoring.ts:72-116"
+   ],
+   "register_gleich_code": false,
+   "quellen": [
+    {
+     "titel": "Meta-Analysis to Determine Normative Values for the Special Judo Fitness Test in Male Athletes: 20+ Years of Sport-Specific Data and the Lasting Legacy of Stanisław Sterkowicz",
+     "autoren": "Sterkowicz-Przybycień K, Fukuda DH, Franchini E",
+     "jahr": 2019,
+     "doi": "10.3390/sports7080194",
+     "url": "https://europepmc.org/article/PMC/PMC6723689",
+     "fundstelle": "Table 3 (im Repo entries.generated.ts übernommen)",
+     "was_die_quelle_sagt": "Senioren: ≤ 10,47 excellent, 11,69–14,22 regular, ≥ 15,44 very poor. Junioren: ≤ 11,04 excellent, ≥ 15,93 very poor",
+     "wert_in_quelle": "10,47; 15,44; 11,04; 15,93",
+     "geltung": "männliche Judoka, nur SJFT",
+     "gelesen": "teilweise"
+    }
+   ],
+   "gleichung_in_quelle": "ohne Quelle (Verrechnung)",
+   "koeffizienten_stimmen": "nicht pruefbar",
+   "einheiten": {
+    "quelle": "—",
+    "app": "Index und % → 0–100",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "SJFT-Werte gelten nicht für SWFT (3×30 s, 20 s Pause)",
+    "app": "nimmt das Minimum aus SJFT- und SWFT-Index und den kleinsten Abfall aus sechs verschiedenen Tests",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "—",
+    "app": "keine",
+    "befund": ""
+   },
+   "rechenprobe": {
+    "eingabe": "SJFT 10,47, bester Abfall 20 %",
+    "erwartet_nach_quelle": "—",
+    "code_ergibt": "Teilwerte 69,1 und 57,1 → 63,1",
+    "gleich": true
+   },
+   "zitat_richtig": "keine Quelle angegeben",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "'normierter SJFT-Index' (Code: auch SWFT-Index, kleinerer von beiden)",
+     "befund": "falsch",
+     "fundstelle": "sportScores.ts:118-121"
+    },
+    {
+     "aussage": "Kommentar '16 (sehr gut) bis 8 (Weltklasse)' in SCORE_SCALES",
+     "befund": "falsch",
+     "fundstelle": "16 ergibt 0 Punkte und liegt laut Table 3 bei very poor"
+    }
+   ],
+   "urteil": "festlegung_der_app",
+   "vorschlag": "Kleinste Lösung: Achse fight_endurance aus src/data/sportProfiles.ts:234 und :293 nehmen (Produktentscheid). Kommentar in src/domain/sportScores.ts:69 berichtigen: 16 ist das schlechte Ende (0 Punkte), 8 das gute (100 Punkte), beide gesetzt; «Weltklasse» streichen. Vor einer Anzeige: SJFT und SWFT nicht mischen und nicht das Minimum aus sechs verschiedenen Ermüdungstests nehmen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Der Wert wird nie gebildet, die Achse «Kampfausdauer» bleibt bei Judo und BJJ immer leer; die App kann dazu «Hier fehlt noch jede Messung — die grösste Lücke im Profil» zeigen, auch nach einem SJFT",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "combat sports composite fatigue index Special Judo Fitness Test combined score validity"
+    ]
+   },
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "ja: Dringlichkeit niedrig → mittel wegen der dauerhaft leeren Achse",
+    "begruendung": "Rechenrichtung der Skala ist richtig, der Kommentar ist falsch. Nachgerechnet: Index 16 → 0; 15,44 → 7,0; 14,22 → 22,2; 11,69 → 53,9; 10,47 (excellent) → nur 69,1; 8 → 100. Leere Achse: src/features/overview/OverviewScreen.tsx:95,259 und src/features/analysis/AnalysisHome.tsx:92,116.",
+    "pruefpunkte": {
+     "gleichung": "keine Quelle für die Verrechnung",
+     "gueltigkeitsbereich": "Skala 16→8 gilt ohne Unterschied für SJFT und SWFT, Frauen und Junioren; die Tabelle gilt nur für männliche Judoka im SJFT",
+     "einheiten": "Index und Prozent werden je auf 0–100 gestreckt; in sich schlüssig",
+     "rundung": "keine Rundung",
+     "registertext": "falsch: nennt nur den SJFT-Index, Code nimmt den kleineren aus SJFT und SWFT",
+     "belegstufe": "Table 3 im Volltext gelesen; für den Sammelwert ohne Quelle"
+    }
+   }
+  },
+  {
+   "index": 7,
+   "metricKey": "run_economy_score",
+   "code": [
+    "src/domain/sportScores.ts:148",
+    "src/domain/areas.ts:34",
+    "src/data/profileAxes.ts:132",
+    "src/data/sportProfiles.ts:639,658,675,691,709,984,1002"
+   ],
+   "register_gleich_code": true,
+   "quellen": [],
+   "gleichung_in_quelle": "ohne Quelle",
+   "koeffizienten_stimmen": "nicht pruefbar",
+   "einheiten": {
+    "quelle": "—",
+    "app": "s/km / s/km → 0–100",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "—",
+    "app": "Verhältnis 1,15–0,92; 10-km- hat Vorrang vor 5-km-Zeit; Ergebnis hängt von Renndauer ab",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "—",
+    "app": "keine",
+    "befund": ""
+   },
+   "rechenprobe": {
+    "eingabe": "Verhältnis nach Riegel-Exponent 1,06 (Annahme nur zur Probe): 10 km in 40 min; in 60 min; 5 km in 20 min",
+    "erwartet_nach_quelle": "—",
+    "code_ergibt": "58,1; 47,8; 75,1 bei gleicher relativer Ausdauer",
+    "gleich": true
+   },
+   "zitat_richtig": "keine Quelle angegeben",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "ersetzt Spiroergometrie nicht",
+     "befund": "nicht pruefbar",
+     "fundstelle": "Aussage zur Laufökonomie, hier nicht recherchiert"
+    }
+   ],
+   "urteil": "festlegung_der_app",
+   "vorschlag": "Kleinste Lösung: Achse run_economy aus den sieben Disziplinen nehmen (Produktentscheid). Sollte der Wert je gezeigt werden, anderer Name: er vergleicht Tempi und misst keine Laufökonomie.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Wie Kampfausdauer: Achse «Laufökonomie (Näherung)» in sieben Disziplinen, die nie gefüllt wird und als fehlende Messung erscheinen kann",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "keine gezielte Suche: die Kennzahl ist ein Tempoverhältnis ohne physiologische Entsprechung"
+    ]
+   },
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "ja: Dringlichkeit niedrig → mittel wegen der dauerhaft leeren Achse",
+    "begruendung": "Aufrufe gesucht: Funktion nur in Prüffällen genutzt, Achse aber in src/data/profileAxes.ts:126-134 und in den Sportprofilen aktiv.",
+    "pruefpunkte": {
+     "gleichung": "keine Quelle",
+     "gueltigkeitsbereich": "Spanne 1,15–0,92 ohne Quelle; Ergebnis hängt von der Renndauer ab",
+     "einheiten": "stimmt in sich (s/km)",
+     "rundung": "keine Rundung",
+     "registertext": "gleich Code, offen als vorläufig geführt",
+     "belegstufe": "ohne Quelle"
+    }
+   }
+  },
+  {
+   "index": 8,
+   "metricKey": "bike_threshold_score",
+   "code": [
+    "src/lib/metrics/index.ts:116",
+    "src/data/testCatalogSportSpecific.ts:493"
+   ],
+   "register_gleich_code": true,
+   "quellen": [],
+   "gleichung_in_quelle": "ohne Quelle",
+   "koeffizienten_stimmen": "nicht pruefbar",
+   "einheiten": {
+    "quelle": "W/kg",
+    "app": "W/kg → 0–100",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "—",
+    "app": "1,5–6,0 W/kg, gleich für Frauen, Männer und jedes Alter",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "—",
+    "app": "Metriken werden in src/lib/metrics/derive.ts auf 3 Nachkommastellen gerundet (put)",
+    "befund": ""
+   },
+   "rechenprobe": {
+    "eingabe": "280 W/70 kg; FTP ≤ 1,5 W/kg",
+    "erwartet_nach_quelle": "—",
+    "code_ergibt": "51,1; 0",
+    "gleich": true
+   },
+   "zitat_richtig": "keine Quelle angegeben",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "W/kg an der Schwelle ist etabliert",
+     "befund": "nicht pruefbar",
+     "fundstelle": "hier keine Quelle geprüft"
+    },
+    {
+     "aussage": "braucht ein belegtes Referenzkollektiv",
+     "befund": "belegt",
+     "fundstelle": "keines im Code"
+    }
+   ],
+   "urteil": "festlegung_der_app",
+   "vorschlag": "Produktentscheid: Punktwert ausblenden. W/kg (ftp_watt_per_kg) wird bereits daneben gezeigt und trägt auch die Profilachse.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Punktwert 0–100 steht auf der Ergebnisseite; seine Grenzen wirken wie eine Norm, haben aber keine Quelle. Er ist als «vorläufig» markiert",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "keine freie FTP-Normtabelle gesucht über diese Prüfung hinaus"
+    ]
+   },
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "ja: Aussage zu niedrigeren Punkten bei Frauen gestrichen (nicht belegt)",
+    "begruendung": "280 W bei 70 kg ergeben 51,1 Punkte. Verhältnis zu Regel 6 (keine Platzhalter-Normen) ist ungeklärt.",
+    "pruefpunkte": {
+     "gleichung": "keine Quelle für die Streckung",
+     "gueltigkeitsbereich": "1,5–6,0 W/kg ohne Quelle, ohne Geschlecht und Alter",
+     "einheiten": "stimmt (W/kg)",
+     "rundung": "keine Zwischenrundung; Speicherung auf 3 Stellen",
+     "registertext": "gleich Code, offen als vorläufig geführt",
+     "belegstufe": "ohne Quelle"
+    }
+   }
+  },
+  {
+   "index": 9,
+   "metricKey": "swim_technique_score",
+   "code": [
+    "src/lib/metrics/index.ts:143",
+    "src/data/testCatalogSportSpecific.ts:643"
+   ],
+   "register_gleich_code": true,
+   "quellen": [
+    {
+     "titel": "Energy expenditure during front crawl swimming: predicting success in middle-distance events",
+     "autoren": "Costill DL, Kovaleski J, Porter D, Kirwan J, Fielding R, King D",
+     "jahr": 1985,
+     "doi": "10.1055/s-2008-1025849",
+     "url": "https://doi.org/10.1055/s-2008-1025849",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Beste Vorhersage der VO2max: fettfreie Masse zusammen mit Stroke Index (r = 0,97); beste Einzelvorhersage der 400-yd-Leistung: Strecke je Zug (r = 0,88). Der Stroke Index wird im Abstract nicht definiert",
+     "wert_in_quelle": "r = 0,97 (Kombination) und r = 0,88",
+     "geltung": "39 Wettkampfschwimmer, Kraul",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Tracking performance and its underlying characteristics in talented swimmers: a longitudinal study during the junior-to-senior transition",
+     "autoren": "Post AK, Koning RH, Visscher C, Elferink-Gemser MT",
+     "jahr": 2023,
+     "doi": "10.3389/fphys.2023.1221567",
+     "url": "https://europepmc.org/article/PMC/PMC10446966",
+     "fundstelle": "Methoden, Stroke index",
+     "was_die_quelle_sagt": "SI = Schwimmgeschwindigkeit × Zuglänge, Zuglänge in m je Zyklus (Eintauchen derselben Hand), 10-m-Abschnitt bei maximaler Geschwindigkeit; Verweis auf Costill 1985",
+     "wert_in_quelle": "SI = v·SL",
+     "geltung": "29 Nachwuchsschwimmer",
+     "gelesen": "teilweise"
+    }
+   ],
+   "gleichung_in_quelle": "SI = v · SL (Stroke index; v in m/s, SL in m je Armzyklus)",
+   "koeffizienten_stimmen": "ja",
+   "einheiten": {
+    "quelle": "m²·s⁻¹ je Zyklus",
+    "app": "m × m/s; das Feld sagt nicht, ob je Zyklus oder je Armzug",
+    "stimmt": false
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "Kraul, Geschwindigkeit, bei der die Zuglänge gemessen wurde",
+    "app": "beliebige Lage; Schwellenpace; Skala 0,8–3,2 ohne Quelle, ohne Geschlecht/Alter",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "—",
+    "app": "Metriken werden in src/lib/metrics/derive.ts auf 3 Nachkommastellen gerundet (put)",
+    "befund": ""
+   },
+   "rechenprobe": {
+    "eingabe": "SL 2,0 m, Pace 90 s/100 m; SL 1,0 m bei gleicher Pace",
+    "erwartet_nach_quelle": "SI 2,222; 1,111",
+    "code_ergibt": "Punkte 59,3; 13,0 (Skalierung der App)",
+    "gleich": true
+   },
+   "zitat_richtig": "Register nennt keine Quelle; das Produkt selbst ist publiziert",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "«Wirkungsgrad» und «Verrechnung ist hier gesetzt»",
+     "befund": "falsch",
+     "fundstelle": "Das Produkt v · Zuglänge ist der veröffentlichte Stroke Index (Post et al. 2023), kein Wirkungsgrad. Gesetzt ist nur die Streckung 0,8–3,2 auf 0–100"
+    }
+   ],
+   "urteil": "festlegung_der_app",
+   "vorschlag": "Zuerst das Feld klären: Strecke je Armzyklus (Eintauchen derselben Hand), beim Schwellentempo gemessen. Dann Produktentscheid: Stroke Index als Rohwert (m²/s) statt Punktwert. Registertext berichtigen. Costill 1985 vor einer Nennung als Formelquelle im Volltext prüfen; Post et al. 2023 definiert die Größe.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Punktwert ohne belegte Skala wird gezeigt (als «vorläufig»); wer je Armzug statt je Zyklus misst, bekommt etwa den halben Rohwert",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Urteil «abweichung» → «festlegung_der_app»; Costill-Zahlen berichtigt",
+    "begruendung": "2,0 m bei 90 s/100 m ergibt 2,22 m²/s und 59,3 Punkte; 1,0 m ergibt 13,0 Punkte.",
+    "pruefpunkte": {
+     "gleichung": "Produkt v · Zuglänge richtig; Streckung auf 0–100 ohne Quelle",
+     "gueltigkeitsbereich": "abweichend: Quelle misst bei maximaler Geschwindigkeit, App beim Schwellentempo; Lage nicht festgelegt",
+     "einheiten": "unklar: je Zyklus oder je Armzug",
+     "rundung": "keine Zwischenrundung; Speicherung auf 3 Stellen",
+     "registertext": "falsch bezeichnet («Wirkungsgrad», Produkt sei gesetzt)",
+     "belegstufe": "Definition bei Post et al. im Volltext gelesen; Costill nur Abstract, KEIN Vollbeleg"
+    }
+   }
+  },
+  {
+   "index": 10,
+   "metricKey": "fatigue_index_percent",
+   "code": [
+    "src/lib/metrics/index.ts:95-102",
+    "src/data/testCatalogDocument.ts:188-196",
+    "src/data/testCatalogDocument.ts:201",
+    "src/data/testCatalogDocument.ts:534",
+    "src/data/testCatalogSportSpecific.ts:578",
+    "src/data/testDeriveShared.ts:20-45",
+    "src/data/testCatalogLibrary.ts:620",
+    "src/domain/durability.ts:128-130"
+   ],
+   "register_gleich_code": false,
+   "quellen": [
+    {
+     "titel": "The Reliability and Validity of Fatigue Measures During Multiple-Sprint Work: An Issue Revisited",
+     "autoren": "Glaister M, Howatson G, Pattison JR, McInnes G",
+     "jahr": 2008,
+     "doi": "10.1519/JSC.0b013e318181ab80",
+     "url": "https://research.stmarys.ac.uk/id/eprint/107/1/Glaister-Reliability-and-Validity-of-Fatigue-Measures.pdf",
+     "fundstelle": "Autorenmanuskript, Formeln F1–F8 und Diskussion",
+     "was_die_quelle_sagt": "F1 erster gegen letzten Sprint, F2 schnellster gegen langsamsten, F4 Percentage decrement. F1 setzt voraus, dass Bester und Schlechtester am Anfang und Ende liegen; F2 überschätzt durch Messrauschen, weil nur Extremwerte eingehen. Empfohlen: F4",
+     "wert_in_quelle": "F4 = 100 × Gesamtzeit / (Anzahl × beste Zeit) − 100",
+     "geltung": "10 aktive Männer, 12×30 m",
+     "gelesen": "teilweise"
+    },
+    {
+     "titel": "The reliability and validity of fatigue measures during short-duration maximal-intensity intermittent cycling",
+     "autoren": "Glaister M, Stone MH, Stewart AM, Hughes M, Moir GL",
+     "jahr": 2004,
+     "doi": "10.1519/1533-4287(2004)18<459:TRAVOF>2.0.CO;2",
+     "url": "https://doi.org/10.1519/1533-4287(2004)18%3C459:TRAVOF%3E2.0.CO;2",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Differenz erster/letzter Sprint unzuverlässig; Percentage decrement empfohlen",
+     "wert_in_quelle": "ICC 0,78–0,86 (übrige Formeln)",
+     "geltung": "aktive Männer, 20×5 s Rad",
+     "gelesen": "abstract"
+    }
+   ],
+   "gleichung_in_quelle": "F1 = (letzter − erster) / erster × 100; F2 = (langsamster − schnellster) / schnellster × 100; F4 = 100 × Gesamtzeit / (Anzahl × beste Zeit) − 100 (alle für Sprintzeiten)",
+   "koeffizienten_stimmen": "nicht pruefbar",
+   "einheiten": {
+    "quelle": "%",
+    "app": "%",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "Sprintserien mit allen Einzelwerten",
+    "app": "Zirkel: max−min; Radsprint: bester gegen letzten; Schlag/JJAPT: erste 30 s gegen Rest je 30 s; Griff: Seitenunterschied mit derselben Funktion",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "—",
+    "app": "Metriken werden in src/lib/metrics/derive.ts auf 3 Nachkommastellen gerundet (put); testCatalogLibrary rundet zusätzlich auf 0,1",
+    "befund": "unkritisch; doppelte Rundung nur beim 30-s-Ruderergometer (0,1)"
+   },
+   "rechenprobe": {
+    "eingabe": "Zirkel 30/28/26/24; 30/28/26/29; 28/30/26/24; 20/24/26/28",
+    "erwartet_nach_quelle": "laut Nutzertext (erster gegen letzten Satz): 20,0; 3,3; 14,3; kein Abfall",
+    "code_ergibt": "20,0; 13,3; 20,0; 28,6",
+    "gleich": false
+   },
+   "zitat_richtig": "Register nennt keine Quelle",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "Rechnung in der Sprintliteratur üblich",
+     "befund": "belegt",
+     "fundstelle": "Glaister 2008, F2 (für Sprintzeiten); empfohlen wird dort F4"
+    },
+    {
+     "aussage": "Formel (bester − schlechtester) / bester",
+     "befund": "falsch",
+     "fundstelle": "gilt für Zirkel, Wingate und 30-s-Ruderergometer; beim Radsprint bester gegen letzten, bei Schlag- und Wiederholungstests erste 30 s gegen den Rest"
+    }
+   ],
+   "urteil": "abweichung",
+   "vorschlag": "Kleinste Lösung: in src/data/testCatalogDocument.ts:194 fatigueIndexPercent(repsSet1, repsSet4) rechnen. Das passt zum Nutzertext und zur Ermüdungsresistenz; bei Steigerung entsteht kein Wert. Gespeicherte Ergebnisse tragen den alten Wert: aus den Rohsätzen neu rechnen (Migration mit Version +1), sonst mischt der Verlauf zwei Rechnungen. Alternative (Produktentscheid): Percentage decrement über alle vier Sätze samt neuem Text; die Formel ist an Sprints geprüft, nicht an Wiederholungen, und zeigt bei steigenden Sätzen ebenfalls einen Abfall. Register um die Varianten je Test ergänzen.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Nachgewiesen falsche Aussage beim Zirkel: bei steigenden Sätzen zeigt die App einen Abfall, obwohl der Text den Abfall vom ersten zum letzten Satz ankündigt",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich zur Quelle; den Widerspruch zum Nutzertext nennt nur die Erstlesung",
+    "geaendert": "Vorschlag berichtigt; Umfang auf den Zirkel begrenzt",
+    "begruendung": "Für 20/24/26/28 zeigt die App 28,6 % Ermüdungsindex, die Ermüdungsresistenz desselben Ergebnisses 140 % Erhalt (src/domain/durability.ts:129). Bei gleichmäßig fallenden Sätzen sind beide Rechnungen gleich. Percentage decrement löst den Fehler nicht: 12,5 % «Abfall» bei demselben Beispiel. Erster gegen letzten ist laut Glaister 2004 weniger zuverlässig, daher weiter als vorläufig führen.",
+    "pruefpunkte": {
+     "gleichung": "Zirkel: max−min statt erster gegen letzten Satz, stimmt nicht mit dem Nutzertext überein. Wingate und Ruderergometer: Spitze gegen Minimum, wie im Register",
+     "gueltigkeitsbereich": "Formeln an Sprintserien geprüft; Übertragung auf Wiederholungen im Zirkel nicht belegt",
+     "einheiten": "stimmt (%)",
+     "rundung": "unkritisch; Ruderergometer zusätzlich auf 0,1 gerundet",
+     "registertext": "falsch für Radsprint, Schlag- und Wiederholungstests",
+     "belegstufe": "Glaister 2008 im Autorenmanuskript gelesen (Formeln, Diskussion); Glaister 2004 nur Abstract"
+    }
+   }
+  },
+  {
+   "index": 11,
+   "metricKey": "load_spike",
+   "code": [
+    "src/domain/load.ts:151",
+    "src/domain/load.ts:153",
+    "src/domain/insightEngine.ts:338",
+    "src/features/load/LoadScreen.tsx:151"
+   ],
+   "register_gleich_code": false,
+   "quellen": [
+    {
+     "titel": "A new approach to monitoring exercise training",
+     "autoren": "Foster C et al.",
+     "jahr": 2001,
+     "doi": "10.1519/00124278-200102000-00019",
+     "url": "https://doi.org/10.1519/00124278-200102000-00019",
+     "fundstelle": "Abstract (PMID 11708692)",
+     "was_die_quelle_sagt": "Session-RPE ist ein gültiges Verfahren, Trainingsbelastung zu beziffern; keine Wochenschwelle",
+     "wert_in_quelle": "keine Schwelle",
+     "geltung": "Rad (gleichmäßig, Intervall) und Basketball",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Excessive Progression in Weekly Running Distance and Risk of Running-Related Injuries: An Association Which Varies According to Type of Injury",
+     "autoren": "Nielsen RØ, Parner ET, Nohr EA, Sørensen H, Lind M, Rasmussen S",
+     "jahr": 2014,
+     "doi": "10.2519/jospt.2014.5164",
+     "url": "https://doi.org/10.2519/jospt.2014.5164",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Über alle Verletzungen kein signifikanter Unterschied zwischen den Steigerungsgruppen; bei > 30 % nur für distanzbezogene Verletzungen HR 1,59 (0,96–2,66; P = 0,07), explorativ",
+     "wert_in_quelle": "30 %",
+     "geltung": "874 Laufanfänger, Kilometer, nicht sRPE",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study",
+     "autoren": "Schuster Brandt Frandsen J, Hulme A, Parner ET, Møller M, Lindman I, Abrahamson J, Sjørup Simonsen N, Sandell Jacobsen J, Ramskov D, Skejø S, Malisoux L, Bertelsen ML, Nielsen RO",
+     "jahr": 2025,
+     "doi": "10.1136/bjsports-2024-109380",
+     "url": "https://doi.org/10.1136/bjsports-2024-109380",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Erhöhte Rate, wenn eine einzelne Einheit mehr als 10 % über dem längsten Lauf der letzten 30 Tage liegt; für den Vergleich Woche zu Woche kein Zusammenhang",
+     "wert_in_quelle": "10 %",
+     "geltung": "5205 Läufer; Distanz je Einheit, nicht Wochenlast",
+     "gelesen": "abstract"
+    }
+   ],
+   "gleichung_in_quelle": "keine Gleichung zur 30-%-Schwelle",
+   "koeffizienten_stimmen": "nicht pruefbar",
+   "einheiten": {
+    "quelle": "AU (sRPE)",
+    "app": "AU",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "Studien: Laufdistanz",
+    "app": "alle Sportarten; laufende Woche ≥ 3 Tage mit Eintrag, Vergleich nur mit Vorwochen mit ≥ 3 Tagen, mindestens 2 von 4",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "—",
+    "app": "typicalWeek wird vor dem Vergleich auf ganze Einheiten gerundet (src/domain/load.ts, Rückgabe von loadSummary); Vergleich danach ungerundet, Anzeige gerundet",
+    "befund": "Zwischenrundung kann den Grenzfall kippen: Mittel 1000,5 und Woche 1301 sind 30,03 %, der Code sieht 29,97 % und meldet nichts. Praktisch belanglos"
+   },
+   "rechenprobe": {
+    "eingabe": "Vorwochen 1000 AU, diese 1300; 1304; nur eine gültige Vorwoche",
+    "erwartet_nach_quelle": "—",
+    "code_ergibt": "false; true (30 %); false",
+    "gleich": true
+   },
+   "zitat_richtig": "Foster 1998, Med Sci Sports Exerc 30(7):1164–1168 und 2001 J Strength Cond Res per DOI bestätigt",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "30 % ist Festlegung, kein Verletzungsgrenzwert",
+     "befund": "belegt",
+     "fundstelle": "Nielsen nur explorativ und auf Laufkilometer"
+    },
+    {
+     "aussage": "Vergleich mit 'vier Wochen davor'",
+     "befund": "falsch",
+     "fundstelle": "load.ts: nur Wochen mit ≥ 3 Einträgen, ab 2 Wochen"
+    }
+   ],
+   "urteil": "festlegung_der_app",
+   "vorschlag": "Behalten. Registertext ergänzen: nur Vorwochen mit mindestens drei Einträgen, mindestens zwei davon, laufende Woche mindestens drei. Bei Gelegenheit ungerundet vergleichen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Ehrlich als Festlegung gekennzeichnet; keine Aussage zum Verletzungsrisiko",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Foster 2001 jetzt als Abstract gelesen; Zwischenrundung ergänzt",
+    "begruendung": "1300 gegen 1000 löst nicht aus, 1301 löst aus. Die Anzeige kann «30 %» lauten, obwohl die Regel «mehr als 30» heißt.",
+    "pruefpunkte": {
+     "gleichung": "richtig umgesetzt; 30 % ohne Quelle",
+     "gueltigkeitsbereich": "Studien zu Laufkilometern, nicht zu sRPE; Frandsen findet Woche zu Woche keinen Zusammenhang",
+     "einheiten": "stimmt (AU)",
+     "rundung": "Zwischenrundung der typischen Woche, nur im Grenzfall wirksam",
+     "registertext": "ungenau: «vier Wochen davor» sind nur Wochen mit genug Einträgen",
+     "belegstufe": "alle drei Quellen nur Abstract, KEIN Vollbeleg"
+    }
+   }
+  },
+  {
+   "index": 12,
+   "metricKey": "durability_retention_pct",
+   "code": [
+    "src/domain/durability.ts:38",
+    "src/domain/durability.ts:125",
+    "src/domain/durability.ts:214",
+    "src/features/load/DurabilityPanel.tsx:26"
+   ],
+   "register_gleich_code": false,
+   "quellen": [
+    {
+     "titel": "The importance of 'durability' in the physiological profiling of endurance athletes",
+     "autoren": "Maunder E, Seiler S, Mildenhall MJ, Kilding AE, Plews DJ",
+     "jahr": 2021,
+     "doi": "10.1007/s40279-021-01459-0",
+     "url": "https://doi.org/10.1007/s40279-021-01459-0",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Durability = Zeitpunkt und Ausmass der Verschlechterung physiologischer Kennwerte bei langer Belastung",
+     "wert_in_quelle": "keine Schwelle",
+     "geltung": "Ausdauerathleten",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "The Reliability and Validity of Fatigue Measures During Multiple-Sprint Work: An Issue Revisited",
+     "autoren": "Glaister M, Howatson G, Pattison JR, McInnes G",
+     "jahr": 2008,
+     "doi": "10.1519/JSC.0b013e318181ab80",
+     "url": "https://doi.org/10.1519/JSC.0b013e318181ab80",
+     "fundstelle": "Autorenmanuskript, F7",
+     "was_die_quelle_sagt": "F7 beschreibt einen Erhalt: mittlere Geschwindigkeit aller Sprints gegen das Mittel der ersten zwei. Das ist nicht der Quotient der App (ein letzter gegen einen ersten Wert)",
+     "wert_in_quelle": "keine 3-Punkte-Schwelle",
+     "geltung": "Sprintserien",
+     "gelesen": "teilweise"
+    }
+   ],
+   "gleichung_in_quelle": "ohne Quelle (Quotient und 3-Punkte-Untergrenze)",
+   "koeffizienten_stimmen": "nicht pruefbar",
+   "einheiten": {
+    "quelle": "—",
+    "app": "% von frisch",
+    "stimmt": true
+   },
+   "gueltigkeitsbereich": {
+    "quelle": "Durability in der Literatur: lange Ausdauerbelastung",
+    "app": "kurze Tests (Zirkel, Sprint, SJFT C/A, Brick, HYROX, Kampfrunden); Urteil erst ab 6 Punkten",
+    "stimmt": false
+   },
+   "rundung": {
+    "quelle": "—",
+    "app": "retentionPct auf 0,1 gerundet, Median und Schwelle daraus; detectablePp auf 0,1",
+    "befund": "unkritisch"
+   },
+   "rechenprobe": {
+    "eingabe": "Zirkel Satz1 30, Satz4 24; fresh = 0",
+    "erwartet_nach_quelle": "80,0; kein Punkt",
+    "code_ergibt": "80,0; null",
+    "gleich": true
+   },
+   "zitat_richtig": "Register nennt keine Quelle",
+   "zusatzaussagen_im_register": [
+    {
+     "aussage": "Liste der Quotienten",
+     "befund": "falsch",
+     "fundstelle": "unvollständig: HYROX-Läufe und Kampfrunden fehlen; der Kommentar in src/domain/durability.ts:117 spricht noch von vier Quellen, der Dateikopf nennt alle sechs"
+    },
+    {
+     "aussage": "Schwelle aus eigener Streuung mit 3 Prozentpunkten Untergrenze",
+     "befund": "belegt",
+     "fundstelle": "durability.ts:214"
+    },
+    {
+     "aussage": "Untergrenze durch publizierten Messfehler je Test ersetzen",
+     "befund": "nicht pruefbar",
+     "fundstelle": "kein solcher Messfehler für diese Quotienten gefunden"
+    }
+   ],
+   "urteil": "festlegung_der_app",
+   "vorschlag": "Behalten. Registerformel um HYROX (Mittel Läufe 1–2 / 7–8, Zeit) und Kampfrunden (letzte / erste) ergänzen. Kommentar in src/domain/durability.ts:117 berichtigen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Registertext unvollständig, aber kein falsches Urteil: die Veränderung wird gegen die eigene Streuung geprüft",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "durability retention fatigued fresh reliability typical error power output",
+     "fatigue index reliability multiple sprint"
+    ]
+   },
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "ja: Dringlichkeit mittel → niedrig; Dateikopf-Vorwurf berichtigt",
+    "begruendung": "Urteil erst ab vier früheren und zwei jüngsten Werten, beide jenseits der Schwelle. Die Untergrenze von 3 Punkten ist gesetzt und im Register so benannt.",
+    "pruefpunkte": {
+     "gleichung": "Quotient richtig umgesetzt; keine Quelle für genau diese Quotienten",
+     "gueltigkeitsbereich": "Durability meint in der Literatur lange Ausdauerbelastung, die App überwiegend kurze Tests",
+     "einheiten": "stimmt (%)",
+     "rundung": "Zwischenrundung: Erhalt auf 0,1 vor Median und Streuung, höchstens 0,05 Punkte; Schwelle selbst ungerundet verglichen",
+     "registertext": "unvollständig (zwei von sechs Quellen fehlen)",
+     "belegstufe": "Maunder nur Abstract; Glaister 2008 teilweise gelesen, anderer Quotient"
+    }
+   }
+  }
+ ]
+}
