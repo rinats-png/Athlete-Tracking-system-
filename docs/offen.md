@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Speicher der Videoanalyse
+
+Behoben: die WebGL-Nummern der Erkennung werden wiederverwendet (`docs/r12/performance.md` §13). Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Schon geladene Geräte behalten das alte Ladeskript im Zwischenspeicher «pose» (B2) | Entscheidung Koordinator |
+| Vermerk «geändert» zu MediaPipe auch in `public/third-party-notices.txt` (steht bisher nur in der geänderten Datei) | Freigabe (Rechtstext) |
+
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 
 Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2, dazu aus der Abnahme P0: Uhr mit Pausen (SWFT, SJFT), Partnerzahl SWFT, Bild Anzuggriff, Datenqualität mit nachgetragenem Alter, Kennzeichnung alter Protokollwerte (M1 und M13 liegen bei der Vergleichsgruppen-Auswahl und dem Gruppenrang).

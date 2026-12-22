@@ -883,3 +883,40 @@ Einmergen unberührt). `npm run lint` grün.
   `motionRecord`: 96/96.
 - Gegenprobe alter Bau 090cfa7 (`bel-vorher-*`): GPU-Ausfall 0/10 erholt,
   offene Bild-Rückrufe 1 → 10.
+
+## 13. Speicherwachstum der Videoanalyse behoben (22.12.)
+
+**Ursache** (Heap-Schnappschuss nach 20 Analysen, Basis d7813e4): Die
+WebGL-Schicht im Ladeskript von tasks-vision 1.1.0 vergibt Nummern aus einem
+gemeinsamen Zähler und füllt jede Tabelle bis dorthin auf. `GL.textures`,
+`GL.framebuffers` und `GL.syncs` waren je 60 KB groß und fast leer; sie
+wachsen mit jedem Bild, solange die Erkennung lebt (Einzelstück, ganze
+Sitzung). Alle übrigen Tabellen blieben gleich.
+
+**Behebung:** `scripts/mediapipeGl.ts` ersetzt beim Kopieren nach
+`public/mediapipe` die eine Funktion `getNewId`: vergeben wird die kleinste
+freie Nummer. Passt die Stelle nicht (andere Fassung), bricht der Bau ab.
+Prüffälle: `tests/mediapipeGl.spec.ts`.
+
+| `tests/r12Belastung.spec.ts` «Videoanalyse», 20 Zyklen | vorher | nachher |
+|---|---|---|
+| JS-Objekte, Zyklus 1 → 20 | 6 197 → 6 358 KB | 6 148 → 6 155 KB |
+| Steigung je Analyse (ab Zyklus 3) | +8,0 KB | +0,6 KB |
+| Zuwachs der Feldspeicher, Zyklus 3 → 20 | +129 KB | +1,8 KB |
+
+Die Leckregel schlug auf der Basis in diesem Lauf nicht an (der in §12.2
+genannte Wert war +13,5 KB je Analyse, hier +8,0 KB).
+
+**Echte Erkennung, Original gegen geändert** (Modell lite, Testbilder, ohne
+App): 400 Bilder auf GPU, Feldspeicher 143 → 237 KB gegen 104 → 104 KB;
+160 Bilder auf CPU, 70 → 71 KB gegen 69 → 69 KB. Die Punkte der ersten
+80 Bilder sind auf beiden Wegen bitgleich.
+
+**Offen:**
+
+- Wer die Erkennung schon einmal geladen hat, behält das alte Ladeskript im
+  Zwischenspeicher «pose» (bis zu ein Jahr, Befund B2 der
+  Auslieferungsprüfung). Nicht geändert: ein neuer Name lüde auch die Modelle
+  neu und brauchte dafür Netz.
+- Die Erkennung wird beim Verlassen weiter nicht geschlossen (V3); der
+  Renderer-Speicher mit geladenem Modell bleibt. Telefonmessung fehlt.
