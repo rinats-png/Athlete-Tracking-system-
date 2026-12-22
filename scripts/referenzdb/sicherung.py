@@ -16,7 +16,7 @@ NICHT = {
 GRUND = {
     R + 'PROTOKOLLE.md': 'neuere Fassung; Zahlen der gesperrten Sprintdaten entfernt, Einstufung der Sprunghöhe Schottland berichtigt',
     R + 'PRUEFUNG.md': 'neuere Fassung mit §6; Zahlen der gesperrten Schwimm- und Sprintdaten entfernt',
-    R + 'STATISTIKPLAN.md': 'neuere Fassung mit Nachtrag 10 und 11',
+    R + 'STATISTIKPLAN.md': 'neuere Fassung mit Nachtrag 10 bis 13',
     R + 'SCHEMA.md': 'neuere Fassung: Darstellungsstufen des Betreibers, Erklärung zu «frei»',
     R + 'teil-kern.json': 'übernommen ohne den Verweis auf die Schwimmwerte',
     R + 'teil-inventur.json': 'neuere Fassung: Copyleft gilt nicht mehr als frei',
@@ -29,6 +29,9 @@ GRUND = {
     R + 'werte/fussball-elite-pmc9080430.json': 'gleiche Werte; nur Quellen- und Begleittext geändert',
     R + 'werte/openpowerlifting.json': 'neu gerechnet nach Nachtrag 11 bis 13: vertauschte Namen zusammengeführt (Mediane höchstens 2,5 % anders), Orientierungswerte, Hinweise, Stufen und Gründe',
     'docs/offen.md': 'nicht als Datei: gilt die Fassung des gemeinsamen Zweigs; die noch offenen Punkte des alten Abschnitts stehen dort',
+    S + 'opl.py': 'neuere Fassung (Nachtrag 11 bis 13)',
+    S + 'cmj_bremsimpuls.py': 'neuere Fassung: Gründe nach Nachtrag 11, Altersspanne entfernt (stand nicht im Artikel)',
+    R + 'werte/cmj-15525532.json': 'gleiche Perzentile; Altersspanne entfernt, Stufen und Gründe nach Nachtrag 10 und 11',
     S + 'schwimmen.py': 'neuere Fassung: Satz gesperrt, schreibt keine Werte',
     S + 'sprung_sprint.py': 'neuere Fassung: Gründe nach der unabhängigen Prüfung',
 }
@@ -70,7 +73,7 @@ Erfasst sind alle Dateien, die der alte Zweig seit der Basis in irgendeinem Comm
 
 {len(pfade)} Dateien: {z['gleich']} gleich übernommen, {z['neuer']} in neuerer Fassung, {z['nicht']} absichtlich nicht.
 
-Unabhängig gegengeprüft (KI, eigenes Skript): Vollständigkeit, Prüfsummen und Inhalt bestätigt, kein zulässiger Inhalt verloren. Danach kamen nur die Auflagen aus PRUEFUNG.md §7 hinzu.
+Unabhängig gegengeprüft (KI, eigenes Skript): Vollständigkeit, Prüfsummen und Inhalt bestätigt, kein zulässiger Inhalt verloren. Danach kamen die Auflagen aus PRUEFUNG.md §7 und die Neurechnung nach Nachtrag 13 hinzu, ebenfalls gegengelesen.
 
 Prüfsummen: SHA-256 des Dateiinhalts. «–»: im Stand nicht vorhanden.
 

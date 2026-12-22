@@ -37,7 +37,7 @@ Eigenes Skript aus den Rohdaten, nicht nur eine Stichprobe, sondern alle Gruppen
 **Mittel**
 5. **Gegenläufige Richtung:** Beim Schwimmen heisst P95 «schneller als 95 %», beim Sprint ist P95 die langsame Seite. Die Anzeige muss `perzentil_richtung` und `besser` auswerten; dafür braucht es einen Prüffall.
 6. **CMJ, zwei Mediane je Gruppe:** Flugzeit 31,4 cm, Absprunggeschwindigkeit 30,8 cm. PROTOKOLLE.md lässt nur den Impuls zu, die Datei führt beide als `variante`. KYDON erfasst nur «Kraftplatte», nicht das Berechnungsverfahren.
-7. **CMJ, Alter fehlt:** `alter_von` und `alter_bis` sind leer, obwohl die Basketballer 13,9–20,7 Jahre alt sind. So würde auch ein 35-Jähriger eingeordnet.
+7. **CMJ, Alter fehlt:** `alter_von` und `alter_bis` sind leer, obwohl überwiegend Jugendliche gemessen wurden (17,5 ± 1,8 Jahre). So würde auch ein 35-Jähriger eingeordnet. Der Artikel druckt keine Spanne, deshalb bleiben die Felder leer; ohne eigene Altersgrenze darf nichts gezeigt werden.
 8. **Klassen 43 kg (Frauen) und 53 kg (Männer)** gibt es laut IPF-Regelwerk 2026 §1.2 nur für Sub-Junioren und Junioren. Die Datei führt sie in allen Altersgruppen. Ab 24 Jahren gehören diese Personen in 47 und 59 kg.
 
 **Leicht**
@@ -139,7 +139,7 @@ Das Alter zählt: Männer unter 17 Jahren haben einen Median von 30,0 cm, ab 17 
 Beide Berechnungsverfahren weichen je Person um −1,9 bis +5,7 cm voneinander ab, im Mittel um 0,7 cm.
 
 **Auflagen**
-1. Nur die zwei Basketball-Gruppen aus der Absprunggeschwindigkeit, nur für 14 bis 20 Jahre und nur mit Hauptsportart Basketball.
+1. Nur die zwei Basketball-Gruppen aus der Absprunggeschwindigkeit, nur für Jugendliche und junge Erwachsene (Grenze vor einer Anzeige festlegen, der Artikel druckt keine Spanne) und nur mit Hauptsportart Basketball.
 2. Nur gegen das Mittel aus drei Sprüngen. Solange die App nur den Bestwert führt: nicht anzeigen.
 3. Berechnungsverfahren abfragen. Flugzeit-Gruppen auf `nicht` setzen.
 4. Altersgrenzen, Originaltitel, Hinweis auf die eigene Auswertung und Lizenzlink eintragen.
@@ -203,15 +203,16 @@ Je Kennzahl 41 Gruppen mit 50–119 und 9 mit 30–49 Personen, 472 fachlich zur
 - **Doppelzählung:** hier nicht gefunden, in der späteren Nachrechnung doch (vertauschte Vor- und Nachnamen, siehe unten). 75 von 342 Frauen (70–79, geprüft) stehen in mehreren Gewichtsklassen; Personenzahlen der Klassen deshalb nie addieren.
 - **Fehlendes Alter:** in den Altersklassen 50–79 höchstens 7 %, bei 70–79 (geprüft) 1–2 %.
 - **Alter 70–79:** Ab 75 liegt die Last je Körpergewicht meist tiefer, in der Hauptgruppe um 0 bis 11 %.
-- **Herkunft:** Ein Land oder Verband kann den Median kleiner Gruppen verschieben. Ohne die USA steigt das Bankdrücken der Frauen bis 76 kg von 42,5 auf 50 kg; ohne den japanischen Verband sinkt die Kniebeuge der Männer 70–79 bis 59 kg von 100 auf 90 kg.
-- **Umkehrungen, nicht geglättet, Intervalle überlappen:** Männer 70–79 bis 59 kg über bis 66 kg (alle drei Übungen); Frauen 70–79 Kniebeuge bis 57 über bis 63 kg, Kreuzheben bis 69 über bis 76 kg, Kniebeuge und Kreuzheben bis 84 über 84+; Bankdrücken Frauen 50–59 bis 47 über bis 52 kg.
+- **Herkunft:** Ein Land oder Verband kann den Median kleiner Gruppen verschieben. Ohne die USA steigt das Bankdrücken der Frauen bis 76 kg von 42,5 auf 50 kg; ohne den japanischen Verband sinkt die Kniebeuge der Männer 70–79 bis 59 kg von 100 auf 90 kg (Stand vor Nachtrag 13, heute 97,5 kg).
+- **Umkehrungen, nicht geglättet, Intervalle überlappen:** Männer 70–79 bis 59 kg über bis 66 kg (nach Nachtrag 13 nicht mehr beim Kreuzheben in Kilogramm); Frauen 70–79 Kniebeuge bis 57 über bis 63 kg, Kreuzheben bis 69 über bis 76 kg, Kniebeuge und Kreuzheben bis 84 über 84+; Bankdrücken Frauen 50–59 bis 47 über bis 52 kg.
 - **Datenschutz:** Mediane ab 30 Personen aus öffentlicher, gemeinfreier Quelle sind unbedenklich. Kein Minimum, kein Maximum, keine Einzelwerte.
 
 **Zweite unabhängige Nachrechnung ([PRUEFUNG-KDK-KLEIN.md](PRUEFUNG-KDK-KLEIN.md)) und Umsetzung (Nachtrag 13).** Der Bericht beschreibt den Stand davor. Umgesetzt sind:
 - Vertauschte Vor- und Nachnamen zählen als eine Person. Nur Männer 70–79 bis 59 kg wechselt die Stufe: 48 statt 50 Personen, sechs Einträge vom Median zum Orientierungswert. Kein Median ändert sich um mehr als 2,5 %.
 - Bleiben 97 kleine Gruppen: jetzt 75 mit Median und 22 mit Orientierungswert. Insgesamt weiter 801 übergeben, 3 wegen Unsicherheit zurück.
 - Blinde Zweitrechnung nach Nachtrag 13: alle 804 Personenzahlen und alle 4584 Werte gleich, alle 100 Urteile zur Unsicherheit gleich.
-- Herkunft jetzt mit eigener Zahl je kleiner Gruppe, nach dem Wettkampfort. In Kilogramm hoben Startende ohne Altersangabe im Median weniger (3 bis 15 % in der Zweitrechnung); der Hinweis unterscheidet das jetzt nach Kennzahl.
+- Herkunft jetzt mit eigener Zahl je kleiner Gruppe, nach dem Wettkampfort. Startende ohne Altersangabe hoben im Median weniger, in Kilogramm (3 bis 15 %) und je Körpergewicht (1 bis 8 %, vom Gegenleser gerechnet, alle Altersgruppen zusammen). Der Hinweis «keine klare Richtung» entfällt deshalb ganz.
+- Gegengelesen von einem unbeteiligten Agenten: alle 888 Raw-Einträge ab 20 Jahren nachgerechnet, Personenzahlen und Mittelwerte gleich, Herkunftsanteile gleich. Der Bericht oben nennt für das Bankdrücken je Körpergewicht der Männer 70–79 bis 59 kg 1,14; alle drei übrigen Rechnungen ergeben 1,13.
 - Knapp an der Grenze von 15 %: Kniebeuge je Körpergewicht Frauen 70–79 bis 52 kg (übergeben) und nicht als geprüft vermerkt (zurück). Mit anderen Ziehungen könnte es anders ausgehen.
 
 **Auflagen für die Anzeige**

@@ -141,7 +141,7 @@ Geburts- und Testdatum; die geladene Kopie wurde gelöscht.
   Stützausrüstung fehlt das Alter nicht zufällig.
 - Nachgerechnet für alle übrigen Raw-Gruppen (Einzelwettkampf, nicht als geprüft vermerkt), offene Klasse, je Person der jüngste Start, Last je Körpergewicht: Der Median mit
   Altersangabe weicht vom Median aller Starts höchstens 0,01 kg/kg ab. Das stützt die Übergabe auch dieser Erwachsenengruppen; es ist eine einfache, nicht doppelte Rechnung.
-- Schwimmen: nur der Querschnitt. CMJ: nur Basketball, 14–20 Jahre, Absprunggeschwindigkeit, nur gegen das Mittel aus drei Sprüngen; Flugzeit jetzt `nicht`.
+- Schwimmen: nur der Querschnitt. CMJ: nur Basketball (die frühere Altersangabe stammte aus Einzelwerten und ist entfernt), Absprunggeschwindigkeit, nur gegen das Mittel aus drei Sprüngen; Flugzeit jetzt `nicht`.
 - Sprint: Lizenz `ungeklaert`, weiter zurückgehalten. Bedingungen, Auswahlsätze und Lizenzlinks nach den Auflagen ergänzt.
 
 **6, 22.12.2026, Festlegung der Koordination, Ergebnisse bekannt.** Bis der Betreiber entscheidet, gilt strenger: übergeben wird erst ab 120 Personen, P10/P90 erst ab 400
@@ -302,3 +302,4 @@ Die Zahl 15 ist eine Setzung nach Kenntnis der Werte: Bei 12 % fielen 8 Gruppen 
 - **Grenze von 15 % (Nachtrag 12):** eine nachträgliche Setzung, gewählt nach Kenntnis der Werte. Sie gilt ab jetzt unverändert für jeden künftigen Datenstand, mit 2000 Ziehungen und festem Startwert (§5).
   Sie unterscheidet Altersgruppen nicht zuverlässig. Pflicht für jede Anzeige ist deshalb: Innerhalb des Intervalls heisst es «im Bereich der Mitte».
 - **Herkunft:** Jede Gruppe mit 30 bis 119 Personen nennt die ein oder zwei häufigsten Länder des Wettkampforts mit eigener Zahl, das zweite ab 10 von 100. Keine Sammelspannen mehr.
+- **Nach dem Gegenlesen (Ergebnisse bekannt):** Der Hinweis zu Starts ohne Altersangabe lautet einheitlich «Im Mittel hoben sie weniger». Keine Zahl ändert sich.

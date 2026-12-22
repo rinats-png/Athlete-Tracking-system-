@@ -153,7 +153,7 @@ def kennwerte(werte, schritt, schluessel):
     return k
 
 
-def bedingungen(ausruestung, art, doping, test, ohne_alter, einheit):
+def bedingungen(ausruestung, art, doping, test, ohne_alter):
     ausr = {'raw': 'Ohne Kniebandagen und ohne Stützanzug (Raw; Kniehülsen (Sleeves) erlaubt).',
             'wraps': 'In einer Klasse, in der Kniebandagen erlaubt sind (Wraps).',
             'single-ply': 'In einlagiger Stützausrüstung (Single-ply).',
@@ -169,8 +169,7 @@ def bedingungen(ausruestung, art, doping, test, ohne_alter, einheit):
         else 'Start in einer Kategorie, die nicht als dopinggeprüft vermerkt ist.',
     ] + (['Konventionell und Sumo sind in der Quelle nicht getrennt.'] if test == 'deadlift_1rm' else []) + [
         f'Bei {ohne_alter:.0f} von 100 Starts dieser Wertung und dieses Geschlechts fehlt das Alter; sie zählen hier nicht mit. '
-        + ('Im Mittel hoben sie weniger.' if doping == 'geprueft' else 'In Kilogramm hoben sie im Mittel weniger.' if einheit == 'kg'
-           else 'Je Körpergewicht war keine klare Richtung zu sehen.')]
+        + 'Im Mittel hoben sie weniger.']
 
 
 LAENDER = {'USA': 'in den USA', 'Russia': 'in Russland', 'Australia': 'in Australien', 'France': 'in Frankreich', 'Finland': 'in Finnland',
@@ -184,7 +183,7 @@ def herkunft(wettkampforte):
     """Ein oder zwei häufigste Länder des Wettkampforts (Nachtrag 13)."""
     n = len(wettkampforte)
     erste_zwei = sorted(Counter(wettkampforte).items(), key=lambda x: (-x[1], x[0]))[:2]
-    teile = [f'{100 * z / n:.0f} {LAENDER[land]}' for i, (land, z) in enumerate(erste_zwei) if i == 0 or z / n >= 0.1]
+    teile = [f'{100 * z / n:.0f} {LAENDER.get(land, f'im Land «{land}»')}' for i, (land, z) in enumerate(erste_zwei) if i == 0 or z / n >= 0.1]
     return f'Von 100 Personen dieser Gruppe starteten rund {" und ".join(teile)}.'
 
 
@@ -241,7 +240,7 @@ def gruppen_bauen(sammlung, alter_fehlt):
             werte = [w[1 + i] for w in sammlung[schluessel].values()]
             auftraege.append((werte, schritt, seed))
             gruppen.append({'test': test, 'passung': 'wettkampffeld',
-                            'bedingungen': bedingungen(ausr, art, dop, test, anteil, einheit)
+                            'bedingungen': bedingungen(ausr, art, dop, test, anteil)
                             + hinweise(ausr, sex, kl, alter, [w[6] for w in sammlung[schluessel].values()]), 'kennzahl': kennzahl,
                             'einheit': einheit, 'besser': 'hoch', 'geschlecht': GESCHLECHT[sex],
                             'alter_von': alter[0], 'alter_bis': alter[1], 'merkmale': merkmale,

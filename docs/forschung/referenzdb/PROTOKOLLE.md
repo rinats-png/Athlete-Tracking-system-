@@ -101,7 +101,7 @@ Veröffentlichung: Kozinc, Smajla, Nishiumi, Hirose, Šarabon 2026, Isokinetics 
 | Merkmal | Befund | Fundstelle | gelesen |
 |---|---|---|---|
 | Personen | 206: 151 Basketball, 55 Sportstudierende. 127 Männer, 79 Frauen; ein Satz sagt «male participants», Zahl und Datei widerlegen ihn | K §2.1; Datei | V, D |
-| Alter | 17,5 ± 1,8 Jahre; Basketball 13,9–20,7, Studierende 18,9–21,6 | K §2.1; Datei | V, D |
+| Alter | 17,5 ± 1,8 Jahre über alle 206 Personen; eine Spanne druckt der Artikel nicht | K §2.1 | V |
 | Niveau | Basketball: National- oder Regionalauswahl; Studierende: aktiv, ohne Wettkampfsport | K §2.1 | V |
 | Gerät | Kraftplatte Kistler 9260AA6, 1000 Hz | K §2.2 | V |
 | Sprunghöhe | aus Impuls und Abhebegeschwindigkeit, h = v²/2g. Die Datei führt daneben eine Spalte aus der Flugzeit | K §2.3; Datei | V, D |
