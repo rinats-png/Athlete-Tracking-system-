@@ -15,5 +15,13 @@ export function planMode(flag: string | undefined): PlanMode {
 /** Ungeprüftes nur in der Vorschau (CLAUDE.md, Regel 11); fachlich Geprüftes auch im Betrieb. */
 export const statusVisible = (status: 'unreviewed' | 'reviewed', mode: PlanMode): boolean => mode === 'preview' || (mode === 'live' && status === 'reviewed')
 
+/**
+ * Darf die App aus Rückmeldungen von sich aus eine Steigerung vorschlagen? Die
+ * Schwellen dafür sind eine eigene, ungeprüfte KYDON-Regel: nur in der Vorschau
+ * (Betreiberentscheidung 07, Abschnitt 2). Vorschläge zum Entlasten und eigene
+ * Wünsche des Nutzers hängen nicht daran.
+ */
+export const suggestsMoreLoad = (mode: PlanMode): boolean => mode === 'preview'
+
 /** Ist der Trainingsbereich in diesem Bau sichtbar? */
 export const planEnabled = (): boolean => planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'

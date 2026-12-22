@@ -9,6 +9,7 @@ import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { useLibrary } from './useLibrary'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
+import { planMode, suggestsMoreLoad } from '@/domain/planMode'
 
 /**
  * «Training anpassen» für Bibliothekspläne: ein Vorschlag aus den
@@ -21,7 +22,7 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { data, trainingBlocks, saveTrainingBlock } = useAppData()
   const { index } = useLibrary()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today, painKnownHere(), trainingBlocks, isMinor(data.profile.birthDate, today)), [block, today, trainingBlocks, data.profile.birthDate])
+  const review = useMemo(() => reviewFeedback(block, today, painKnownHere() && suggestsMoreLoad(planMode(import.meta.env?.VITE_TRAINING_PLAN)), trainingBlocks, isMinor(data.profile.birthDate, today)), [block, today, trainingBlocks, data.profile.birthDate])
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
   const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today, trainingBlocks) : null), [pct, index, block, today, trainingBlocks])
