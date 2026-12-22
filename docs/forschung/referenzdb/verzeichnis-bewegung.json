@@ -1914,6 +1914,30 @@
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
+   "id": "bw-boxen-studierende",
+   "titel": "Boxen, Studierende",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "datensatz",
+   "quelle": null,
+   "doi": "10.17632/jbfhmz2xh7",
+   "url": null,
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Repositoriums-/Artikelmetadaten",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": 45,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "45 Personen laut Beschreibung; nicht geladen.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-boxerinnen-24",
    "titel": "Boxerinnen, Schlagkraft an der Wandplatte",
    "paket_nr": null,
@@ -2152,6 +2176,40 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-grappling-brasilien",
+   "titel": "Grappling Brasilien, Handkraft und SJFT",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "datensatz",
+   "quelle": "https://figshare.com/articles/dataset/_/21989768",
+   "doi": "10.6084/m9.figshare.21989768",
+   "url": "https://figshare.com/articles/dataset/_/21989768",
+   "version": "v1",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "DataCite rightsList; Artikel 10.1097/MD.0000000000044255 CC BY. Hinweis: OSF-Präregistrierung 10.17605/osf.io/tgp94 CC BY-NC-ND (nicht Datensatz/Artikel) – Koordination bitte bestätigen",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "raw.data.SBJJFT.xlsx",
+     "url": "https://figshare.com/articles/dataset/_/21989768",
+     "bytes": 74519,
+     "sha256": "94f039d2854b3ec37dec0eaf7de9abdd9fb548dbf60b0cb304871743a228a850"
+    }
+   ],
+   "zeilen": null,
+   "personen": 150,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "56 erwachsene Männer (19 bis 55 Jahre): Handkraft je Hand liesse sich als Variante vergleichen, die Gruppe ist aber kleiner als 120. Die Handkraft hängt in den Daten nicht vom Körpergewicht ab, was ungewöhnlich ist. SJFT: Pausen widersprüchlich beschrieben, ein unmöglicher Puls. Junioren von 7 bis 17 Jahren gemischt und zwei Kennungen doppelt: nicht verwendbar. figshare 24498613 enthält dieselben Personen.",
+   "tests": [
+    "grip_strength",
+    "special_judo_fitness_test"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
    "id": "bw-handkraft-jujutsu-karate-2023",
    "titel": "HGS Jujutsu/Karate, Appl. Sci. 2023",
    "paket_nr": null,
@@ -2368,6 +2426,30 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-judo-bjj-klimmzug",
+   "titel": "Judo und BJJ, Klimmzug am Judogi",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "supplement",
+   "quelle": null,
+   "doi": "10.7717/peerj.4851",
+   "url": null,
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Repositoriums-/Artikelmetadaten",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": 40,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "16 und 24 Personen laut Artikel; die Beilage hat mehr Zeilen, der Grund ist nicht geklärt.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-judo-brasilien-2026",
    "titel": "Judo Brasilien Verein, Sports 2026 (PMC13611476)",
    "paket_nr": null,
@@ -2394,6 +2476,30 @@
    "messungen_verwertbar": 0,
    "entscheidung": "fachlich_ausgeschlossen",
    "grund": "27 m und 9 w zusammengelegt.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-judo-frauen-griff",
+   "titel": "Judo Frauen, wiederholte Griffkraft",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "datensatz",
+   "quelle": null,
+   "doi": "10.6084/m9.figshare.35077213",
+   "url": null,
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Repositoriums-/Artikelmetadaten",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": 30,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "30 Frauen, sechsmal drei Sekunden Griffkraft: zu wenige und anderer Ablauf.",
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_einfach"
@@ -2680,6 +2786,30 @@
     "bw-oberkoerper-y-balance-handball.json"
    ],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-pencak-silat-elite",
+   "titel": "Pencak Silat, Elite",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "datensatz",
+   "quelle": null,
+   "doi": "10.17632/d4py3vnnzw",
+   "url": null,
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Repositoriums-/Artikelmetadaten",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Rund 20 Zeilen je Blatt. Die Datei enthielt Namenskürzel; geladene Kopie gelöscht.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
   },
   {
    "id": "bw-pencak-silat-kinder",
@@ -3591,6 +3721,39 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-taekwondo-iran-ttest",
+   "titel": "Taekwondo Iran, T-Test",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "supplement",
+   "quelle": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8926267.1/",
+   "doi": "10.1371/journal.pone.0264910",
+   "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8926267.1/",
+   "version": "PMC8926267.1",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Artikel-Volltext, PMC-Metadaten",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "pone.0264910.s004.xlsx",
+     "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8926267.1/",
+     "bytes": 12112,
+     "sha256": "3775b366108df8aeaf26a7ebd819a1ebc1b57d4b7618bb80c7a696383c2caa4e"
+    }
+   ],
+   "zeilen": null,
+   "personen": 50,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "50 Männer von 17 bis 35 Jahren, Handstoppuhr, besserer von 2 Läufen: als Variante vergleichbar, aber kleiner als 120. Der Artikel nennt 18 bis 35 Jahre, in den Daten sind neun 17-jährig. Dieselben Personen wie im schon erfassten TAAA-Wert, nicht zusätzlich zählen.",
+   "tests": [
+    "t_test_agility"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
    "id": "bw-taekwondo-jugend-fskt",
    "titel": "Jugend-Taekwondo, FSKT 5×10 s",
    "paket_nr": null,
@@ -3620,6 +3783,30 @@
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-taekwondo-rast",
+   "titel": "Taekwondo Männer, RAST und Bruce",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "datensatz",
+   "quelle": null,
+   "doi": "10.6084/m9.figshare.30971245",
+   "url": null,
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Repositoriums-/Artikelmetadaten",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": 24,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "24 Personen: zu wenige.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
   },
   {
    "id": "bw-uebungen-exercemus-exercises",

@@ -7,6 +7,25 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Referenzdatenbank, Teil Kampfsport, Bewegung, Reha und Projekte (Zweig `cloud/r-daten-bewegung`)
+
+Alle 55 Listeneinträge dieses Teils sind untersucht, dazu 72 eigene Funde ([Verzeichnis](forschung/referenzdb/verzeichnis-bewegung.json)). Doppelt durch KI geprüft, nicht menschlich. In der App ist
+nichts eingebaut. Zeigbar wären nach heutigen Regeln fünf Gruppen mit Quartilen (Sportstudierende: CMJ, Squat Jump, Rumpfstrecker; Y-Balance: Eishockey und Volleyball Männer, Junioren) und
+42 Gruppen nur als Orientierung ohne Rang.
+
+| Offen | Wartet auf |
+|---|---|
+| Gruppen mit 20 bis 29 Personen zeigen? Daran hängen Judo, Fechten und Karate (`forschung/referenzdb/wartend/`), ausserdem die Einzelgruppen von BJJ und Ringen | Betreiber |
+| BJJ (44) und Ringen (49), aus zwei gedruckten Teilgruppen zusammengerechnet: verwenden? | Betreiber |
+| Griffkraft ab 55 Jahren (Taiwan, 3332 Personen): Die Quelle druckt weder Einheit noch Gerät. Klären könnten das nur die Autoren | Betreiber (Kontaktaufnahme) |
+| «Knie zur Wand» in cm als neue Messgrösse? Geprüfte Werte von 693 Basketball-Jugendlichen liegen bereit | Koordination, danach Betreiber |
+| Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) und 10.5061/dryad.8qb118r (Kinder, Sit-and-Reach) | Betreiber |
+| Feld `publiziert_zeigen` gegen den Einbauplan prüfen, geprüfte Gruppen einbauen | Sitzung Referenzen |
+| Handkraft der Achtjährigen (10.3390/jfmk10010076) wirkt auffällig hoch; bis zur Klärung nicht verwenden | fachliche Prüfung |
+
+Regelverstösse beim Beschaffen, abgestellt: Rohdaten mit einzelnen Personennamen lagen rund 40 Minuten im Container (gelöscht, nie eingecheckt); einige Dateien wurden geladen, bevor der Artikel auf
+engere Rechte gelesen war; mehrere Verlagsseiten wurden abgerufen, ohne ihre Bedingungen für automatischen Zugriff zu prüfen.
+
 ## Stand 22.12., 18:00 — Zweitrecherche, Referenzdatenbank, weitere Funde
 
 Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
