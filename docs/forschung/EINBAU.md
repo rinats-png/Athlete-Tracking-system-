@@ -266,6 +266,40 @@ Beide Lesungen stammen von KI, eine Fachprüfung fehlt.
 - Taekwondo: Die Zeiten liegen in der Zusatzdatei s004, die innen «S3 File» heisst. Die 17-Jährigen der Datei sind ausgeschlossen.
 - Jiu-Jitsu: Die Quelle druckt zwei zufällig geteilte Gruppen zu je 22; zusammengerechnet hat KYDON.
 
+### Feste Messvarianten für neun Tests (Stand 2026-12-22T23:30)
+
+Die Variante ist ein freiwilliges Auswahlfeld. Ohne Angabe gibt es keinen Fremdvergleich, auch bei alten Messungen; geraten wird nichts.
+Die Angaben liegen in den Messwerten, eine Schemaänderung ist dafür nicht nötig. Blinde Zweitlesung: `blindlesung/varianten.csv`. Beide Lesungen stammen von KI, eine Fachprüfung fehlt.
+
+| Test | Variante | Gruppe | Personen | Quelle |
+|---|---|---|---|---|
+| `bronco_shuttle_1200m` | Rasen, Stollenschuhe, Fuss auf oder über die Linie; dazu Spielposition | Super Rugby, Männer sechs Positionen, Frauen nur dritte Reihe | 31–80, Frauen 34 | [10.1519/jsc.0000000000005381](https://doi.org/10.1519/jsc.0000000000005381) |
+| `shuttle_5x5m` | beide Füsse über die Linie | Schulkinder Québec, je Lebensjahr 6–12 | 101–277 | [10.3390/ijerph22030417](https://doi.org/10.3390/ijerph22030417) |
+| `inverted_row_max_reps` | modifizierter Klimmzug, Brust zum Band | Kinder USA, 6–11 und 12–15 | 231–370 | NCHS Data Brief 139, gemeinfrei |
+| `strength_10rm` | Bankdrücken mit der Langhantel, nur dieser Wert | Studenten USA, 18–25, je Gewichtsklasse | 44–301 | [10.47206/ijsc.v1i1.40](https://doi.org/10.47206/ijsc.v1i1.40) |
+| `farmers_carry` | 2 × 18 kg, 4 × 22,86 m, Absetzen erlaubt | Bewerbende der Feuerwehr, Kalifornien | 274 Männer, 31 Frauen | [10.3390/ijerph192113918](https://doi.org/10.3390/ijerph192113918) |
+| `multiple_jump_test` | Mittel der 5 besten von 10 Sprüngen, optisches Gitter | Freizeitaktive ab 18 | 45 Männer, 46 Frauen | [10.3390/sports14110482](https://doi.org/10.3390/sports14110482) |
+| `weighted_pull_up_1rm` | direktes 1RM, Griff wie Quelle | Spezialeinheit der Polizei, Australien | 47 | [10.1186/s13102-022-00502-5](https://doi.org/10.1186/s13102-022-00502-5) |
+| `lactate_step_test` | zwei feste Protokolle, nie gemischt | Berufsfussball 3./4. Liga; Nachwuchskader 13–18 | 152; 45 und 55 | [10.3389/fphys.2019.00886](https://doi.org/10.3389/fphys.2019.00886), [10.1007/s00421-022-05084-1](https://doi.org/10.1007/s00421-022-05084-1) |
+| `fv_profile_ergometer` | 4 × 7 s gegen 2, 3, 4 und 5 kg; nur Maximalleistung | Fussball regional; Freizeitläuferinnen Marathon | 158; 33 | [10.3389/fphys.2018.01563](https://doi.org/10.3389/fphys.2018.01563), [10.3389/fpsyg.2021.729247](https://doi.org/10.3389/fpsyg.2021.729247) |
+
+Überall nur Orientierung oder Abstand zum Mittel, nirgends eine Note. Beim Rudern über 2000 m lässt sich jetzt zusätzlich der Drag Factor eintragen; er sperrt keinen Vergleich.
+
+**Grenzen**
+
+- **Bronco:** gelesen ist das frei lizenzierte Autorenmanuskript, nicht die Verlagsfassung. Weitere Frauenpositionen haben unter 30 Personen oder nur Modellwerte, die die Messwerte verfehlen.
+- **Farmers Carry:** Der Tabellenkopf nennt 274 Männer, nachgerechnet haben 269 einen Wert. Für die Grössenregel macht das keinen Unterschied. Last und Strecke prüft die App nicht gegen die gewählte Variante.
+- **10RM:** Zwei Tabellen der Quelle weichen je Klasse um höchstens zwei Personen ab; eingetragen ist die kleinere Zahl. Männer in derselben Klasse werden mit dem Körpergewicht am Messtag zugeordnet.
+- **Altersgrenzen** nennt nicht jede Quelle. Wo KYDON eine gesetzt hat (Farmers Carry, Sprungtest, Klimmzug, Bronco), steht das im Hinweis.
+- **NCHS:** Der Server des Herausgebers wies den direkten Abruf ab; gelesen wurde dieselbe öffentliche Datei über einen anderen Abruf. Weitere Abrufe dort unterbleiben.
+
+**Zurückgestellt**
+
+- `fv_profile_jump`: Die Quelle braucht mindestens fünf Zusatzlasten, die App ein bis zwei; eine Tabelle ist in sich fehlerhaft.
+- `run_1000m`: gesperrt, siehe oben.
+- `taaa_test`: Die Quelle zählt Tritte, die App «Punkte» ohne Definition. Das Ersetzen der Hauptkennzahl ist eine Schemaänderung und braucht vorher eine fachliche Festlegung.
+- `reactive_agility`: nur Vorschlag, siehe `offen.md`.
+
 ## Bestehende Vergleiche berichtigt
 
 ### Auswahl: Abweichung und fehlende Angabe
