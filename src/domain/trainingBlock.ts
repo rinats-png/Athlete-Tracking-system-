@@ -238,6 +238,15 @@ export function missedOccurrences(block: StoredTrainingBlock, today: string): Oc
 }
 
 /**
+ * Verpasste Termine, die sich noch nachholen lassen: nach Blockende nur bis
+ * {@link MOVE_GRACE_DAYS} Tage — danach lehnt `moveOccurrence` jeden Tag ab,
+ * dann wird auch nichts mehr angeboten.
+ */
+export function catchUpOccurrences(block: StoredTrainingBlock, today: string): Occurrence[] {
+  return dayNum(today) > dayNum(blockEndDay(block)) + MOVE_GRACE_DAYS ? [] : missedOccurrences(block, today)
+}
+
+/**
  * Offene Termine zum Durchführen: heute, verpasste (jüngste zuerst) und die
  * kommenden bis `horizonDays` voraus. Jede lässt sich heute erledigen; der
  * Abschluss zählt für ihren Plantermin (`planDay`), nicht für heute.
@@ -467,6 +476,17 @@ export function continueBlock(blocks: StoredTrainingBlock[], id: string, now: st
     const status = b.id === id ? 'active' : b.status === 'active' ? 'paused' : b.status
     return status === b.status ? b : { ...b, status, updatedAt: now }
   })
+}
+
+/**
+ * Einen Block speichern. Ein NEUER laufender Block löst den bisherigen ab
+ * (pausiert, nichts geht verloren) — sonst liefen zwei Pläne, und Heute,
+ * Player und Blockansicht zeigten weiter den alten.
+ */
+export function putBlock(blocks: StoredTrainingBlock[], block: StoredTrainingBlock, now: string): StoredTrainingBlock[] {
+  const isNew = !blocks.some((b) => b.id === block.id)
+  const next = [...blocks.filter((b) => b.id !== block.id), { ...block, updatedAt: now }]
+  return isNew && block.status === 'active' ? continueBlock(next, block.id, now) : next
 }
 
 /** Der Block, der gezeigt wird: der aktive, sonst der zuletzt geänderte. */

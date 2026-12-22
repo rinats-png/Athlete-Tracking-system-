@@ -222,16 +222,22 @@ export function FreeBuildScreen() {
   )
 }
 
+/** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 export function FreePlayerScreen() {
+  const { activeAthleteId } = useAppData()
+  return <FreePlayer key={activeAthleteId} />
+}
+
+function FreePlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
-  const { trainingBlocks, logFreeSession, workouts } = useAppData()
+  const { trainingBlocks, logFreeSession, workouts, activeAthleteId } = useAppData()
   const navState = location.state as { session?: StoredPlannedSession; camera?: boolean } | null
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
     const raw = readActiveWorkout()
-    const d = raw?.kind === 'free' ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
+    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
     return d?.session && Array.isArray(d.session.blocks) && (!fromNav || fromNav.id === d.session.id) ? d : null
   })
   const session = fromNav ?? resumed?.session ?? null

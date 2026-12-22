@@ -10,7 +10,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
 import { calendarEvents, type CalendarEvent } from '@/domain/calendarEvents'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
-import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, missedOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence } from '@/domain/trainingBlock'
+import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, catchUpOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence } from '@/domain/trainingBlock'
 import { sessionName } from '@/features/plan/planText'
 import { buildPlanIcs, type PlanIcsEvent } from '@/lib/export/ics'
 import { exportPending, planEventUid, planExport } from '@/lib/export/icsSync'
@@ -112,7 +112,7 @@ export function PlanCalendarScreen() {
   const shown = anchor ?? (today < block.startDay ? block.startDay : today > end ? end : today)
   const all = occurrences(block, today)
   const picked = all.find((o) => keyOf(o) === pickedKey) ?? null
-  const missed = missedOccurrences(block, today)
+  const missed = catchUpOccurrences(block, today)
   const isMissed = (o: Occurrence) => !o.done && o.date < today
   const recurring = picked != null && picked.session.weekFrom !== picked.session.weekTo
 

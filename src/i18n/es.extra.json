@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Adoptar como bloque",
       "hint": "El bloque empieza el próximo lunes. Después puedes cambiar sesiones; cada cambio necesita un motivo.",
-      "toBlock": "Al bloque activo"
+      "toBlock": "Al bloque activo",
+      "pauses": "Tu plan actual quedará en pausa. Lo encontrarás en «Planes en pausa» y podrás reanudarlo allí."
     },
     "openSession": "Sesión abierta: intención sin dosis documentada"
   },

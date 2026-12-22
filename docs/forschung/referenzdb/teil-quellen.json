@@ -58,8 +58,8 @@
   "zeilen": null,
   "personen": null,
   "messungen_verwertbar": 0,
-  "entscheidung": "geladen_nicht_verwendet",
-  "grund": "Keine Einzelwerte veröffentlicht, nur gedruckte Perzentile je Gewichtsklasse (398 Jungen, 414 Mädchen, 13–17 Jahre, WM 2019, 2021–2023). Die Klassen haben meist unter 50 Personen, also unter unserer Mindestzahl. Tabellen 1 und 3 liegen bereits in docs/forschung/welle2/werte.",
+  "entscheidung": "betreiber",
+  "grund": "Nur gedruckte Perzentile je Gewichtsklasse (398 Jungen, 414 Mädchen, 13–17 Jahre, WM 2019, 2021–2023; je Klasse 30 bis 57). Nach den neuen Mindestgrössen reicht die Zahl für Orientierungswerte oder Mediane. Offen sind zwei andere Fragen: Die Lasten stammen laut Artikel von der Ergebnisseite des Weltverbands, deren Rechte ungeklärt sind (wie beim Schwimmen), und ob jede Person nur einmal zählt, ist nicht geprüft. Tabellen: docs/forschung/welle2/werte (iwf_jugend, ebenso iwf_senior).",
   "tests": [
    "snatch_1rm",
    "clean_and_jerk_1rm"
@@ -85,8 +85,8 @@
   "zeilen": null,
   "personen": null,
   "messungen_verwertbar": 0,
-  "entscheidung": "offen",
-  "grund": "Das Projekt gibt seine Daten gemeinfrei, hat sie aber laut README von den Ergebnisseiten der Verbände ausgelesen, unter anderem mit der Bibliothek sport80. Sport:80 verbietet automatisches Auslesen und gewerbliche Nutzung (Terms of Use, Abschnitte 3, 4 und 19); für Verbands-Unterseiten gelten vorrangig deren eigene Bedingungen, die nicht gelesen sind, und die Seite der IWF war nicht erreichbar. Nicht heruntergeladen.",
+  "entscheidung": "lizenz_ausgeschlossen",
+  "grund": "Das Projekt gibt seine Daten gemeinfrei, hat sie aber laut README von den Ergebnisseiten der Verbände ausgelesen, unter anderem mit der Bibliothek sport80. Sport:80 verbietet automatisches Auslesen und gewerbliche Nutzung (Terms of Use, Abschnitte 3, 4 und 19); für Verbands-Unterseiten gelten vorrangig deren eigene Bedingungen, die nicht gelesen sind, und die Seite der IWF war nicht erreichbar. Nicht heruntergeladen. Abgeschlossen als lizenzbedingt ausgeschlossen: Die Erlaubnis der Verbände ist nicht belegt; wieder öffnen kann das nur der Betreiber.",
   "tests": [
    "snatch_1rm",
    "clean_and_jerk_1rm"
@@ -323,8 +323,8 @@
   "zeilen": null,
   "personen": null,
   "messungen_verwertbar": 0,
-  "entscheidung": "offen",
-  "grund": "Ergebnislisten von zehn US-Marathons. Woher sie stammen und ob die Hochschule sie freigeben durfte, ist nicht angegeben, und ein Begleitartikel war nicht zu finden. Nicht heruntergeladen; Spalten, Personenbezug und Netto-/Bruttozeit daher unbekannt.",
+  "entscheidung": "lizenz_ausgeschlossen",
+  "grund": "Ergebnislisten von zehn US-Marathons. Woher sie stammen und ob die Hochschule sie freigeben durfte, ist nicht angegeben, und ein Begleitartikel war nicht zu finden. Nicht heruntergeladen; Spalten, Personenbezug und Netto-/Bruttozeit daher unbekannt. Abgeschlossen als lizenzbedingt ausgeschlossen: Die Rechte an den Ergebnislisten sind nicht belegt; wieder öffnen kann das nur der Betreiber.",
   "tests": [
    "marathon_finish_time"
   ],

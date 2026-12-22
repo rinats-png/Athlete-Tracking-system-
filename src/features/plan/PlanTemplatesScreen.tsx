@@ -143,7 +143,7 @@ export function PlanTemplateFitScreen() {
   const { t } = useTranslation()
   const { id } = useParams()
   const navigate = useNavigate()
-  const { data, saveTrainingBlock } = useAppData()
+  const { data, saveTrainingBlock, trainingBlocks } = useAppData()
   const tpl = templateById(id)
   const profile = data.profile
   const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
@@ -273,6 +273,7 @@ export function PlanTemplateFitScreen() {
         {t('plan.adopt.button')}
       </button>
       <p className="mt-2 text-[12px] text-ink-secondary">{t('plan.adopt.hint')}</p>
+      {trainingBlocks.some((b) => b.status === 'active') && <p className="mt-1 text-[12px] text-ink-secondary" data-testid="plan-adopt-pauses">{t('plan.adopt.pauses')}</p>}
     </div>
   )
 }

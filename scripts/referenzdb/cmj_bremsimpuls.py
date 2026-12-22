@@ -57,8 +57,11 @@ def rechnen(ordner):
                         kennzahl=kennzahl, einheit=einheit, besser='hoch', geschlecht=geschlecht,
                         alter_von=14 if basketball else None, alter_bis=20 if basketball else None,
                         merkmale={'population': population, 'sprung': sprung, 'verfahren': verfahren})
-                    x['zurueck_grund'] = ('Zu wenige Personen.' if x['n'] < g.MINDEST_ANZEIGE else
-                                          'Kein passender KYDON-Test oder anderes Verfahren.' if x['passung'] == 'nicht' else None)
+                    gruende = ['Kein passender KYDON-Test oder anderes Verfahren.' if x['passung'] == 'nicht' else
+                               'Die Quelle nennt das Mittel aus drei Sprüngen, KYDON wertet den besten.']
+                    if x['n'] < g.MINDEST_ANZEIGE:
+                        gruende.append('Zu wenige Personen.')
+                    x['zurueck_grund'] = ' '.join(gruende)
                     gruppen.append(x)
     ausschluesse = []
     if len(daten) > len(gueltig):
