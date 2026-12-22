@@ -9,18 +9,19 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. 20 Funde sind offen, sechs davon schwer, je mit rotem Prüffall in `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
+Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, sieben neue Funde. 25 Funde sind offen, fünf davon schwer, je mit rotem Prüffall in `tests/fremdpruefung-entzug.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
+| Schwer: Gibt ein Gerät, das vom Widerruf noch nichts weiss, den alten Befund frei und wird danach neu eingewilligt, bleibt die Abschrift beim Trainer (E2) | Entwicklung |
+| Mittel: Falsche Uhr löscht eine neue Freigabe oder neue Angaben; ältere App-Fassung macht W1 wieder möglich; Freigabe eines früheren Profils ist nicht zurückziehbar (E1, E8, E7, E9) | Entwicklung |
+| Leicht: Alter Vermerk löscht eine neue Freigabe; Freigabe, die beim Widerruf unterwegs war, bleibt bis zum nächsten Öffnen (E3, E6) | Entwicklung |
 | Schwer: Vor fremdem Bestand gibt «Athlet ausgeben» im Trainermodus die Gesundheitsangaben des Athleten mit aus (T3) | Entwicklung |
 | Schwer: Löscht das zweite Konto sich selbst, geht der Bestand des ersten auf diesem Gerät ohne Warnung mit verloren (T5) | Entwicklung; ob warnen oder behalten: Betreiber |
 | Mittel: Die Datei der abgewiesenen Einträge gibt dem zweiten Konto Rohwerte des ersten; «Einschränkungen» und Pulszonen bleiben sichtbar (T4, T1) | Entwicklung |
 | Leicht: Die Suche nach Schreibaufrufen ohne Tor übersieht andere Schreibweisen wie `supabase?.from` (T8) | Entwicklung |
 | Das Freitextfeld «Einschränkungen» wird auch ohne Einwilligung in gesundheitsnahe Angaben abgeglichen. Gehört es auf diese Liste? | Betreiber |
 | Schwer: Bei «Beides» stellt ein Bereichswechsel in einem zweiten Fenster das erste von selbst um; der offene Wert landet im eigenen Profil (Z10) | Entwicklung |
-| Schwer: Eine neue Zusage auf einem weiteren Gerät kann als widerrufen gelten; die danach erfassten Gesundheitsangaben werden gelöscht (W1, W2) | Entwicklung |
-| Schwer: Nach dem Widerruf einer Gesundheitskategorie bleibt die Abschrift beim Trainer lesbar und lässt sich nicht mehr zurückziehen (W7) | Entwicklung |
 | Mittel: Alte Einträge eines Geräts mit vorgehender Uhr kommen nach neuer Zusage zurück; Schreiben mit altem Schlüssel während «Neue Phrase»; Laborwerte bleiben in der Sicherung vor einer Wiederherstellung (W3, W4, W8) | Entwicklung |
 | Die Zyklusphase am Laborbefund wird ohne Zyklus-Einwilligung erfasst und mit freigegeben. Gehört sie zur Kategorie Zyklus? | Betreiber |
 | Schwer: Nach «Weiter» im Hinweis steht der Wert der gelöschten Person noch im Feld und geht beim Speichern an die nächste (Z2) | Entwicklung |

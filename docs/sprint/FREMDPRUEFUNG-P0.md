@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Entzug der Freigaben an `15001be0`:** W1, W2 und W7 sind dort nicht mehr nachstellbar. Sieben neue Funde (E1, E2, E3, E6 bis E9), einer davon schwer (E2). Insgesamt offen: 25, davon fünf schwere (Z2, Z10, T3, T5, E2). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **Tor und Schranke an `92a348e4`:** FP1 bis FP4 und FP11 sind dort nicht mehr nachstellbar. Fünf neue Funde (T1, T3, T4, T5, T8), zwei davon schwer (T3, T5). Insgesamt offen: 20, davon sechs schwere (Z2, Z10, W1, W7, T3, T5). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **Paket B an `686e7b45` (Widerruf und Löschung der Gesundheitsangaben):** fünf neue Funde, zwei davon schwer (W1 mit W2, W7). Insgesamt offen: 20, davon sechs schwere (FP1, FP2, Z2, Z10, W1, W7). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -233,3 +235,41 @@ Dieselbe Liste entscheidet, was ohne Einwilligung abgeglichen wird. Das Freitext
 - Der Rundgang sucht feste Werte. Eine Aussage, die ohne Zahl auf einen Gesundheitswert schliessen lässt, fände er nicht.
 - Kontowechsel in dem Augenblick, in dem der Dienst-Client nach der Prüfung noch seine Sitzung liest.
 - Der echte Server.
+
+## Entzug der Freigaben an `15001be0`
+
+Gelesen: der Unterschied zu `92a348e4`. Prüffälle: `tests/fremdpruefung-entzug.spec.ts`, dazu T10 in `tests/fremdpruefung-tor.spec.ts`, je dreimal, jedes Mal gleich.
+
+**Behoben:** W1, W2, W7 (je dreimal grün). **Weiter rot:** W3, W4, W8 sowie T1, T3, T4, T5 (je dreimal). Die mitgelieferten 194 Fälle in `freigabe-entzug`, `sync-gesundheit`, `ausgehend` und `health-share` sind grün (ein Lauf).
+
+### Neue Funde
+
+| Fall | Schwere | Schritte | Fundstelle |
+|---|---|---|---|
+| E2 | **schwer** | Alle Uhren gehen richtig. A widerruft Laborwerte. B weiss davon noch nichts und gibt den alten Befund frei. A willigt neu ein, beide gleichen ab. Der alte Befund ist auf beiden Geräten weg, die Abschrift beim Trainer bleibt lesbar, auch nach neuem Öffnen der App. Ohne die neue Einwilligung wird sie entfernt. | `src/lib/supabase/shareRetraction.ts`, `mustRetract`: vergleicht nur mit dem Widerruf. Eine Abschrift, die vor der geltenden Einwilligung (`grantedAt`) entstand, gilt als gültig |
+| E1 | mittel | Die Uhr des Geräts geht eine Stunde vor. Widerrufen, neu einwilligen, neu freigeben. Beim nächsten Öffnen ist die neue Freigabe ohne Meldung weg. Nach dem Quelltext wiederholt sich das, bis die richtige Zeit den Widerruf eingeholt hat. | dieselbe Stelle: `updated_at` nach der Uhr des Servers gegen `withdrawnAt` nach der des Geräts |
+| E8 | mittel | As Uhr geht eine Stunde vor, A widerruft. C, ein neues Gerät mit richtiger Uhr, willigt danach neu ein und trägt einen Befund ein. Nach dem Abgleich ist der Befund auf C weg. Gegenstück zur bekannten nachgehenden Uhr, hier liegt der Fehler aber beim anderen Gerät. | `src/lib/health/sync.ts`, `settleMeta`: `c.grantedAt <= there.withdrawnAt` entscheidet, bevor die Uhr gemessen wird |
+| E7 | mittel | Wie W1, aber die Zeile wird zuletzt von einer älteren App geschrieben. Die kennt `arrived` nicht und lässt es weg. Cs gültige Zusage gilt wieder als widerrufen, der neue Befund ist weg. Betrifft die Zeit, bis alle Geräte die neue Fassung haben. | `src/lib/health/sync.ts`, `arrivedAt`: Rückfall auf den Zeitpunkt der Zeile |
+| E9 | mittel | Freigegeben aus einem Bestand, der nie abgeglichen wurde, danach das Gerät neu eingerichtet. Das neue Profil hat eine andere Kennung. Die laufende Freigabe wird weder gezeigt noch zurückgezogen. Es bleibt nur, die Verbindung zum Trainer zu beenden. | `src/features/health/SharePanel.tsx`: `running` zeigt nur Freigaben der gewählten Person |
+| E3 | leicht | As Entzug kam nicht durch und bleibt vorgemerkt. B zieht zurück, willigt neu ein und gibt neu frei. Öffnet A die App, löscht der alte Vermerk Bs neue Freigabe. Es geht nichts nach aussen, der Trainer verliert nur den Zugang. | `src/lib/supabase/shareRetraction.ts`, `retract`: der Vermerk trägt keinen Zeitpunkt |
+| E6 | leicht | Widerrufen, während eine Freigabe noch unterwegs ist. Sie kommt nach dem Entzug an und bleibt lesbar, bis die App neu geöffnet wird. | `src/lib/supabase/healthShare.ts`, `shareCategory`: der ausstehende Entzug wird nur am Anfang geprüft |
+
+### Was den Angriffen standhielt
+
+- E4: An zwei Trainer freigegeben und nur einem entzogen: der andere behält die Freigabe, ein späterer Widerruf nimmt auch sie.
+- E5: Person ohne Netz gelöscht, der Entzug kam nie an: ein zweites und ein neu eingerichtetes Gerät ziehen ihre Freigabe nach dem Abgleich zurück.
+- E1: Mit richtiger und mit nachgehender Uhr geht die alte Freigabe, und die neue bleibt.
+- E8: Drei weitere Uhrenfälle. Geht Cs Uhr vor, bleibt eine Zusage nach dem Widerruf, und eine davor fällt weg. Geht As Uhr nach, fällt die frühere Zusage ebenfalls weg.
+- Kontowechsel mit ausstehendem Entzug: durch die mitgelieferten Fälle gedeckt.
+
+### Fremder Bestand: Suche und Trainerseiten (T10)
+
+Rundgang als B im Trainermodus über elf Trainerseiten mit Suche, dazu die Suche mit zwei Angaben als Suchwort. Keiner der gesuchten Werte war zu sehen. Die Suche liest nur Kataloge und die Sportart. Im Wochenbericht zählt B 0 Tage mit Check-in, A zählt 1.
+
+Zwei Einschränkungen: Auch A sieht auf diesen Seiten keinen der Merkwerte, der Rundgang belegt dort also wenig. Aussagekräftig ist die Zählung der Check-ins. Und der Wochenbericht nennt B für Ada «Check-in an 0 Tagen», obwohl es einen gab; geprüft, kopiert und weitergegeben wäre das eine falsche Angabe.
+
+### Nicht geprüft
+
+- Der echte Server, darunter die Zugriffsregeln für `health_shares`.
+- FP und Z wurden an diesem Stand nicht wiederholt.
+- Fotos in der Anzeige und in einer Freigabe.
