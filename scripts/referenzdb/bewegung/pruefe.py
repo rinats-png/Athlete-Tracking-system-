@@ -1,95 +1,114 @@
 #!/usr/bin/env python3
-"""Prüft Verzeichnis und Werte der Referenzdatenbank, Teil Bewegung.
+"""Prüft Verzeichnis und Gruppenwerte des Teils Bewegung gegen SCHEMA.md und STATISTIKPLAN.md.
 
-Aufruf:  python3 -I scripts/referenzdb/bewegung/pruefe.py docs/forschung/referenzdb
-Nur Standardbibliothek, kein Netz. Bricht mit Code 1 ab, sobald etwas nicht stimmt.
+Aufruf:  python3 -I scripts/referenzdb/bewegung/pruefe.py docs/forschung/referenzdb [src/data]
+Nur Standardbibliothek, kein Netz. Endet mit Code 1, sobald etwas nicht stimmt.
 """
-import csv
 import json
 import re
 import sys
-from collections import defaultdict
 from pathlib import Path
 
-SPALTEN = ['quelle_doi', 'tabelle', 'test', 'variante', 'kennzahl', 'einheit', 'geschlecht', 'alter_von',
-           'alter_bis', 'gruppe', 'n', 'statistik', 'wert', 'lesestand', 'art']
-LIZENZ = {'frei', 'share_alike', 'nc', 'nd', 'ungeklaert', 'vorbehalt'}
-ART = {'empirisch', 'modelliert', 'publiziert'}
-GESCHLECHT = {'m', 'w', 'gemischt'}
-LESESTAND = {'eins', 'zwei', 'zwei_geprueft'}
-MIN_N_PERZENTIL, MIN_N_RAND = 30, 100
+PFLICHT = ['id', 'titel', 'paket_nr', 'feld', 'art', 'quelle', 'doi', 'url', 'version', 'abruf', 'lizenz', 'lizenz_fundstelle',
+           'lizenz_urteil', 'dateien', 'zeilen', 'personen', 'messungen_verwertbar', 'entscheidung', 'grund', 'tests', 'werte',
+           'geprueft_von']
+ERLAUBT = {
+    'art': {'datensatz', 'supplement', 'code', 'rangliste', 'publikation', 'dienst'},
+    'lizenz_urteil': {'frei', 'ausgeschlossen', 'ungeklaert'},
+    'entscheidung': {'verwendet', 'geladen_nicht_verwendet', 'lizenz_ausgeschlossen', 'fachlich_ausgeschlossen', 'keine_daten',
+                     'nicht_erreichbar', 'betreiber', 'offen'},
+    'geprueft_von': {'ki_einfach', 'ki_doppelt', 'ki_doppelt_und_unabhaengig'},
+}
+PERZENTILE = ['p5', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95']
+MINDEST = {'p50': 50, 'p25': 120, 'p75': 120, 'p10': 200, 'p90': 200, 'p5': 400, 'p95': 400}
 MAIL = re.compile(r'[\w.+-]+@[\w-]+\.[a-z]{2,}', re.I)
 
 
-def perzentil(statistik):
-    if statistik == 'median':
-        return 50.0
-    m = re.fullmatch(r'p(\d+(?:\.\d+)?)', statistik)
-    return float(m.group(1)) if m else None
+def pruefe_eintrag(e):
+    ort = e.get('id', '?')
+    for feld in PFLICHT:
+        if feld not in e:
+            yield f'{ort}: Feld {feld} fehlt'
+    if not re.fullmatch(r'bw-[a-z0-9-]+', ort):
+        yield f'{ort}: Id nicht in der Form bw-…'
+    for feld, werte in ERLAUBT.items():
+        if e.get(feld) not in werte:
+            yield f'{ort}: {feld} = {e.get(feld)!r}'
+    if e.get('entscheidung') == 'verwendet' and (e.get('lizenz_urteil') != 'frei' or not e.get('werte')):
+        yield f'{ort}: verwendet ohne freie Lizenz oder ohne Werte'
+    if e.get('werte') and e.get('entscheidung') != 'verwendet':
+        yield f'{ort}: Werte vorhanden, aber nicht verwendet'
+    if not e.get('grund'):
+        yield f'{ort}: Grund fehlt'
+    for d in e.get('dateien') or []:
+        if not re.fullmatch(r'[0-9a-f]{64}', d.get('sha256') or '') or not d.get('bytes'):
+            yield f"{ort}: Prüfsumme oder Grösse fehlt bei {d.get('name')}"
 
 
-def main(wurzel):
-    fehler = []
-    verzeichnis = json.loads((wurzel / 'verzeichnis-bewegung.json').read_text(encoding='utf-8'))
-    frei, nummern = set(), []
-    for e in verzeichnis['eintraege']:
-        ort = f"Verzeichnis «{e.get('name')}»"
-        if e.get('lizenz_entscheid') not in LIZENZ:
-            fehler.append(f'{ort}: Lizenzentscheid fehlt oder unbekannt')
-        if e.get('nr') is not None:
-            nummern.append(e['nr'])
-        if e.get('lizenz_entscheid') == 'frei' and e.get('doi'):
-            frei.add(e['doi'].lower())
-        if e.get('geladen') and not all(d.get('sha256') for d in e.get('dateien') or [{}]):
-            fehler.append(f'{ort}: geladen, aber Prüfsumme fehlt')
-        if e.get('verwertbar') and e.get('lizenz_entscheid') != 'frei':
-            fehler.append(f'{ort}: verwertbar ohne freie Lizenz')
-        if not e.get('entscheid') or not e.get('grund'):
-            fehler.append(f'{ort}: Entscheid oder Grund fehlt')
-    if len(nummern) != len(set(nummern)):
-        fehler.append('Verzeichnis: Listennummer doppelt')
-    zeilen = 0
-    for datei in verzeichnis.get('wertedateien', []):
-        pfad = wurzel / 'werte' / datei
-        with pfad.open(encoding='utf-8', newline='') as f:
-            leser = csv.DictReader(f)
-            if leser.fieldnames != SPALTEN:
-                fehler.append(f'{datei}: Spalten {leser.fieldnames}')
-                continue
-            kurven, gesehen = defaultdict(dict), set()
-            for nr, z in enumerate(leser, 2):
-                zeilen += 1
-                ort = f'{datei}:{nr}'
-                schluessel = tuple(z[s] for s in SPALTEN if s not in ('wert', 'lesestand'))
-                if schluessel in gesehen:
-                    fehler.append(f'{ort}: Zeile doppelt')
-                gesehen.add(schluessel)
-                if z['quelle_doi'].lower() not in frei:
-                    fehler.append(f"{ort}: Quelle {z['quelle_doi']} nicht als frei im Verzeichnis")
-                if z['art'] not in ART or z['geschlecht'] not in GESCHLECHT or z['lesestand'] not in LESESTAND:
-                    fehler.append(f'{ort}: Art, Geschlecht oder Lesestand ungültig')
-                try:
-                    n, wert = int(z['n']), float(z['wert'])
-                except ValueError:
-                    fehler.append(f'{ort}: n oder Wert keine Zahl')
-                    continue
-                p = perzentil(z['statistik'])
-                if p is not None:
-                    kurven[tuple(z[s] for s in SPALTEN if s not in ('wert', 'lesestand', 'statistik'))][p] = wert
-                    if z['art'] == 'empirisch' and n < (MIN_N_RAND if p < 10 or p > 90 else MIN_N_PERZENTIL):
-                        fehler.append(f'{ort}: n = {n} zu klein für {z["statistik"]}')
-            for k, kurve in kurven.items():
-                werte = [kurve[p] for p in sorted(kurve)]
-                if werte != sorted(werte) and werte != sorted(werte, reverse=True):
-                    fehler.append(f'{datei}: Perzentile nicht monoton bei {k[7:11]}')
-    for pfad in wurzel.rglob('*'):
-        if pfad.is_file() and MAIL.search(pfad.read_text(encoding='utf-8', errors='ignore')):
+def pruefe_gruppe(ort, g, art, tests):
+    n = g.get('n')
+    if not isinstance(n, int) or n < 1:
+        yield f'{ort}: n fehlt'
+        return
+    if g.get('test') is not None and tests and g['test'] not in tests:
+        yield f"{ort}: Test {g['test']} nicht im Katalog"
+    if g.get('passung') not in {'direkt', 'variante', 'wettkampffeld', 'nicht'}:
+        yield f'{ort}: Passung ungültig'
+    if g.get('geschlecht') not in {'m', 'w', 'alle'} or g.get('besser') not in {'hoch', 'niedrig'}:
+        yield f'{ort}: Geschlecht oder Richtung ungültig'
+    if g.get('n_art') not in {'personen', 'messungen'}:
+        yield f'{ort}: n_art ungültig'
+    kurve = [(p, g[p]) for p in PERZENTILE if g.get(p) is not None]
+    if [w for _, w in kurve] != sorted(w for _, w in kurve):
+        yield f'{ort}: Perzentile nicht steigend'
+    if art == 'empirisch':
+        for p, _ in kurve:
+            if n < MINDEST[p]:
+                yield f'{ort}: {p} bei n = {n} unter der Mindestzahl'
+            if p not in (g.get('ki95') or {}):
+                yield f'{ort}: Intervall zu {p} fehlt'
+    elif not g.get('fundstelle'):
+        yield f'{ort}: Fundstelle fehlt'
+    if not kurve and g.get('mittel') is None and not g.get('perzentile'):
+        yield f'{ort}: Gruppe ohne Wert'
+
+
+def main(wurzel, quellcode):
+    fehler, gruppen = [], 0
+    tests = set()
+    if quellcode:
+        tests |= {t['test'] for t in json.loads((wurzel.parent / 'teststatus.json').read_text(encoding='utf-8'))}
+        tests |= set(re.findall(r"\bkey: '([a-z0-9_]+)'", (quellcode / 'observations.ts').read_text(encoding='utf-8')))
+    eintraege = json.loads((wurzel / 'verzeichnis-bewegung.json').read_text(encoding='utf-8'))['eintraege']
+    ids = [e.get('id') for e in eintraege]
+    andere = wurzel / 'verzeichnis.json'
+    if andere.exists():
+        ids += [e.get('id') for e in json.loads(andere.read_text(encoding='utf-8'))['eintraege']]
+    nummern = [e['paket_nr'] for e in eintraege if e.get('paket_nr') is not None]
+    if len(set(ids)) != len(ids) or len(set(nummern)) != len(nummern):
+        fehler.append('Id oder Listennummer doppelt')
+    for e in eintraege:
+        fehler += pruefe_eintrag(e)
+        for t in e.get('tests') or []:
+            if tests and t not in tests:
+                fehler.append(f"{e['id']}: Test {t} nicht im Katalog")
+        for name in e.get('werte') or []:
+            w = json.loads((wurzel / 'werte' / name).read_text(encoding='utf-8'))
+            if w.get('datensatz') != e['id'] or w.get('art') not in {'empirisch', 'modelliert', 'publiziert'}:
+                fehler.append(f'{name}: Datensatz oder Art ungültig')
+            if not w.get('zuschreibung') or not w.get('auswahl') or w.get('lizenz') != e['lizenz']:
+                fehler.append(f'{name}: Zuschreibung, Auswahl oder Lizenz fehlt oder weicht ab')
+            for i, g in enumerate(w['gruppen'], 1):
+                gruppen += 1
+                fehler += pruefe_gruppe(f'{name}#{i}', g, w['art'], tests)
+    for pfad in [wurzel / 'verzeichnis-bewegung.json', *(wurzel / 'werte').glob('bw-*')]:
+        if MAIL.search(pfad.read_text(encoding='utf-8')):
             fehler.append(f'{pfad.name}: E-Mail-Adresse enthalten')
-    print(f"{len(verzeichnis['eintraege'])} Einträge, {len(verzeichnis.get('wertedateien', []))} Wertedateien, {zeilen} Zeilen")
+    print(f'{len(eintraege)} Einträge, davon {len(nummern)} aus der Projektliste; {gruppen} Gruppen; {len(tests)} bekannte Kennungen')
     for f in fehler:
         print('FEHLER', f)
     return 1 if fehler else 0
 
 
 if __name__ == '__main__':
-    sys.exit(main(Path(sys.argv[1])))
+    sys.exit(main(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None))
