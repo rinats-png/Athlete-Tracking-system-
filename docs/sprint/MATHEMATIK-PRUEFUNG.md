@@ -1,6 +1,6 @@
 # Mathematische Gesamtprüfung
 
-Stand 22.12.2026, Prüfstand `cloud/integration` `4f2df7c3` zuzüglich der Prüffälle auf `cloud/s-abnahme`. Prüfer: KI-Sitzung «Unabhängige Abnahme»,
+Stand 22.12.2026, Prüfstand `cloud/integration` `eebf016d`: 306 von 306 Prüffällen wie erwartet (nachgerechnet auf `4f2df7c3`, danach wiederholt). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
 hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurde nichts geändert.
 
 ## Ergebnis
@@ -21,6 +21,7 @@ hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurd
 - Bei «Regel der App» ist nur belegt, dass der Code die beschriebene Regel richtig rechnet, nicht dass die Regel fachlich richtig ist. Ob die Formeln der Literatur entsprechen, steht in [formeln.md](../forschung/formeln/formeln.md); dort als Abweichung Geführtes gilt weiter, auch wenn der Weg hier «geprüft» heisst (Beispiel: Laufbelastung Nr. 18).
 - Ein abweichender Grenzfall ist als eigener Weg gezählt, damit er nicht im geprüften Hauptweg verschwindet.
 - Mehrfach erfasste Wege zählen einmal (31 Einträge aus Teil B entfallen, sie stehen in A, C oder D). Bilderkennung ist je Bereich ein offener Eintrag, keine Zahl einzelner Formeln.
+- **Noch nicht aufgenommen:** die seit `4f2df7c3` neu hinzugekommenen Rechenwege in `setFormats.ts`, `superset.ts`, `fightLog.ts`, `returnToTraining.ts`, `clockResult.ts` und die neuen Uhrformen in `workoutClock.ts` (Blöcke, Auslaufen, Leiter, auf Zeit). Sie sind in der Zahl nicht enthalten.
 - Wirksamkeit: In jedem Teil wurden Sollwerte absichtlich verfälscht (z. B. n statt n−1, Epley 31 statt 30, 1,96 statt t); die zugehörigen Fälle wurden rot. Verfälscht wurde die Nachrechnung, nicht der Produktcode.
 - Abweichungen stehen als `test.fail(true, 'Mangel M-…')` und werden von selbst rot, sobald sie behoben sind.
 
