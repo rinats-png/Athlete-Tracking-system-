@@ -613,6 +613,9 @@ test.describe('Feste Messvarianten', () => {
       expect(jump(cm / 100 / 0.2), `${cm} cm`).toBeNull()
       expect(jump(Math.sqrt((8 * cm) / 100 / 9.81) / 0.2), `${cm} cm`).toBe('rsiMismatch')
     }
+    // Aus den fünf besten Sprüngen gemittelt liegt der Index etwas über dem Quotienten der Mittel aller zehn.
+    const beste = (rsi: number) => entryConflict('multiple_jump_test', { meanJumpHeightCm: 24, meanContactTimeMs: 200, rsi })
+    expect([beste(1.5), beste(1.6), beste(1.7), beste(1.05), beste(1)]).toEqual([null, null, 'rsiMismatch', null, 'rsiMismatch'])
     const issues = validateTestInput(getTest('farmers_carry')!, { durationSeconds: 28, loadKg: 10, distanceM: 20, carryForm: 1 }, { bodyWeightKg: 80 })
     expect(issues.map((i) => [i.field, i.severity, i.messageKey])).toEqual([['loadKg', 'warning', 'validation.carryMismatch']])
     expect(hasErrors(issues)).toBe(false)

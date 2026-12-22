@@ -273,7 +273,7 @@ Die Angaben liegen in den Messwerten, eine Schemaänderung ist dafür nicht nöt
 
 | Test | Variante | Gruppe | Personen | Quelle |
 |---|---|---|---|---|
-| `bronco_shuttle_1200m` | Rasen, Stollenschuhe, Fuss auf oder über die Linie; dazu Spielposition | Super Rugby, Männer sechs Positionen, Frauen nur dritte Reihe | 31–80, Frauen 34 | [10.1519/jsc.0000000000005381](https://doi.org/10.1519/jsc.0000000000005381) |
+| `bronco_shuttle_1200m` | Rasen, Stollenschuhe, Fuss bei jeder Wende auf der Linie; dazu Spielposition | Super Rugby, Männer sechs Positionen, Frauen nur dritte Reihe | 31–80, Frauen 34 | [10.1519/jsc.0000000000005381](https://doi.org/10.1519/jsc.0000000000005381) |
 | `shuttle_5x5m` | beide Füsse über die Linie | Schulkinder Québec, je Lebensjahr 6–12 | 101–277 | [10.3390/ijerph22030417](https://doi.org/10.3390/ijerph22030417) |
 | `inverted_row_max_reps` | modifizierter Klimmzug, Brust zum Band | Kinder USA, 6–11 und 12–15 | 231–370 | NCHS Data Brief 139, gemeinfrei |
 | `strength_10rm` | Bankdrücken mit der Langhantel, nur dieser Wert | Studenten USA, 18–25, je Gewichtsklasse | 44–301 | [10.47206/ijsc.v1i1.40](https://doi.org/10.47206/ijsc.v1i1.40) |
