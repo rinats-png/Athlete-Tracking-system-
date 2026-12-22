@@ -7,6 +7,18 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Referenzmodell: Pflichtfelder, Auswahl nach Merkmalen, Nachrechnen (AP-06, AP-08, AP-09)
+
+Gebaut, nicht unabhängig abgenommen: fehlende Felder des Referenzschemas samt Bauprüfung (`src/data/referenceBase/`), Auswahl nur bei bekannten und passenden Merkmalen (`requires`, `src/domain/referenceSelection.ts`), Archiv früherer Fassungen und Prüfung je Referenzstand (`src/data/referencesArchive.ts`). Keine neuen Zahlenwerte; Prüffälle `tests/referenzmodell.spec.ts`. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Bestand: Zeile, Spalte, Leser (KI oder Mensch), Protokollversion, Messunsicherheit und Reliabilität stehen auf `null` | Nachlesen an der Quelle |
+| Die 31 zurückgezogenen Altvergleiche sind nicht nachrechenbar, ihre Werte stehen bewusst nicht im Bestand. Neue Einordnungen liessen sich zusätzlich am Ergebnis festhalten (Stufe, Perzentil, Gruppe im Feld `reference`) | Erhöhung des Gerätebestands |
+| Leistungsniveau, Position und Gewichtsklasse gelten nach dem heutigen Profil, nicht nach dem Stand am Messtag | Erhöhung des Gerätebestands |
+| Position und Disziplin teilen sich ein Freitextfeld; verglichen wird nur bei gleichem Wortlaut | Auswahlliste, sobald eine Norm sie verlangt |
+| Zeilen nur mit Mittelwert und Streuung bleiben ohne Vergleich (sonst gerechnetes Perzentil) | Fachentscheidung |
+
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 
 Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2, dazu aus der Abnahme P0: Uhr mit Pausen (SWFT, SJFT), Partnerzahl SWFT, Bild Anzuggriff, Datenqualität mit nachgetragenem Alter, Kennzeichnung alter Protokollwerte (M1 und M13 liegen bei der Vergleichsgruppen-Auswahl und dem Gruppenrang).

@@ -1007,7 +1007,13 @@
       "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
       "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
       "reference_withdrawn": "El valor de comparación anterior de este test se ha retirado: la revisión de la fuente no lo confirmó para este grupo. El valor sigue siendo comparable contigo mismo.",
-      "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia."
+      "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia.",
+      "no_level": "Los valores de comparación valen para un nivel de rendimiento concreto. Tu perfil no indica ninguno para este deporte.",
+      "no_position": "Los valores de comparación valen para una posición o prueba concreta. Tu perfil no indica ninguna para este deporte.",
+      "no_weight_class": "Los valores de comparación valen para una categoría de peso concreta. Tu perfil no indica ninguna para este deporte.",
+      "no_method": "Los valores de comparación valen para un método de medición concreto. En esta medición no consta cómo se midió.",
+      "other_method": "Los valores de comparación valen para un método de medición distinto del tuyo. El valor sigue siendo comparable contigo mismo.",
+      "other_group": "Los valores de comparación valen para otro nivel, otra posición u otra categoría de peso. El valor sigue siendo comparable contigo mismo."
     },
     "basisPercentile": "desde el percentil {{percentile}} frente a {{group}}",
     "basisBand": "desde la banda «{{band}}» de la fuente, frente a {{group}}",

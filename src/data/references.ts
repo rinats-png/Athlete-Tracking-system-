@@ -1,8 +1,10 @@
 import type { ScoringDirection, Sex } from '@/types/domain'
-import { P_ANCHORS, type ReferenceBand, type ReferenceEntry, type WithheldReference } from './referenceModel'
-import { BASIS_REFERENCES, BASIS_WITHHELD } from './referencesBase'
-import { EXTENDED_WITHHELD } from './referencesExtended'
-import { WITHDRAWN_WITHHELD } from './referencesWithdrawn'
+import { P_ANCHORS, type ReferenceBand, type ReferenceEntry, type WithheldReference } from './referenceModel.ts'
+import { BASIS_REFERENCES, BASIS_WITHHELD } from './referencesBase.ts'
+import { EXTENDED_WITHHELD } from './referencesExtended.ts'
+import { WITHDRAWN_WITHHELD } from './referencesWithdrawn.ts'
+
+// Endung `.ts`, weil `scripts/checkReferenceBase.mjs` den Bestand direkt mit Node lädt.
 
 /**
  * Referenzwerte aus publizierten Quellen.
@@ -74,6 +76,7 @@ const BASE_REFERENCES: ReferenceEntry[] = [
     metricKey: 'gripKg',
     cohort: 'athlete',
     cohortLabel: { de: 'Fechten, nationalteamnah (rechte Hand)', en: 'Fencing, near national team (right hand)' },
+    categories: ['R4'],
     disciplineIds: ['fencing'],
     sex: 'male',
     ageMin: 16,
@@ -338,6 +341,8 @@ function matches(
 ): boolean {
   if (entry.metricKey !== metricKey) return false
   if (entry.testSlug !== '*' && entry.testSlug !== testSlug) return false
+  // Niveau, Position oder Messmethode kennt diese Suche nicht — dann kein Treffer.
+  if (entry.requires) return false
   if (entry.sex !== 'all' && entry.sex !== sex) return false
   // Ohne Alter nur Referenzen ohne Altersgrenze — nie ein Ersatzwert.
   if (age == null) {
@@ -367,44 +372,47 @@ export function compareToReferences(
 ): ReferenceComparison[] {
   if (value == null || !Number.isFinite(value)) return []
 
-  return REFERENCES.filter((entry) => matches(entry, testSlug, metricKey, sex, age, disciplineId)).map(
-    (entry) => {
-      // Die Richtung der Quelle gilt vor der übergebenen; sie stimmen überein
-      // (Prüffall), aber der Eintrag weiss es genauer.
-      const direction = entry.direction ?? passedDirection
-      let percentile: number | null = null
-      let sdFromMean: number | null = null
-      let band: ReferenceBand | null = null
-      let percentOfAnchor: number | null = null
-      let percentFromMedian: number | null = null
-
-      if (entry.method === 'mean_sd' && entry.mean != null && entry.sd) {
-        // Vorzeichen zur Leistung drehen: bei «kleiner ist besser» liegt ein
-        // Wert UNTER dem Mittel über dem Mittel im Sinne der Leistung.
-        const raw = (value - entry.mean) / entry.sd
-        sdFromMean = direction === 'lower_is_better' ? -raw : raw
-        // Modellperzentil (Normalverteilung angenommen): nie P0 oder P100.
-        percentile = Math.min(99, Math.max(1, normalCdf(sdFromMean) * 100))
-      } else if (entry.method === 'percentiles' && entry.values) {
-        percentile = interpolate(entry.values, value, entry.percentileAnchors)
-      } else if (entry.method === 'bands' && entry.bands) {
-        const v = roundTo(value, entry.bandRounding)
-        band = entry.bands.find((b) => b.upTo == null || v <= b.upTo) ?? null
-      } else if (entry.method === 'anchor' && entry.anchor) {
-        percentOfAnchor = (value / entry.anchor) * 100
-      } else if (entry.method === 'median' && entry.median) {
-        const raw = ((value - entry.median) / entry.median) * 100
-        percentFromMedian = direction === 'lower_is_better' ? -raw : raw
-      }
-
-      if (entry.orientationOnly) {
-        // Nur zur Orientierung: das Perzentil wandert in ein eigenes Feld.
-        // Stufe, Profil und Bericht lesen `percentile` — dort steht nichts.
-        return { entry, percentile: null, orientationPercentile: percentile, sdFromMean: null, band: null, percentOfAnchor: null, percentFromMedian: null }
-      }
-      return { entry, percentile, sdFromMean, band, percentOfAnchor, percentFromMedian }
-    },
+  return REFERENCES.filter((entry) => matches(entry, testSlug, metricKey, sex, age, disciplineId)).map((entry) =>
+    compareToEntry(entry, value, passedDirection),
   )
+}
+
+/** Der Vergleich eines Messwerts mit genau einer Referenz — ob sie zur Person passt, ist schon entschieden. */
+export function compareToEntry(entry: ReferenceEntry, value: number, passedDirection: ScoringDirection): ReferenceComparison {
+  // Die Richtung der Quelle gilt vor der übergebenen; sie stimmen überein
+  // (Prüffall), aber der Eintrag weiss es genauer.
+  const direction = entry.direction ?? passedDirection
+  let percentile: number | null = null
+  let sdFromMean: number | null = null
+  let band: ReferenceBand | null = null
+  let percentOfAnchor: number | null = null
+  let percentFromMedian: number | null = null
+
+  if (entry.method === 'mean_sd' && entry.mean != null && entry.sd) {
+    // Vorzeichen zur Leistung drehen: bei «kleiner ist besser» liegt ein
+    // Wert UNTER dem Mittel über dem Mittel im Sinne der Leistung.
+    const raw = (value - entry.mean) / entry.sd
+    sdFromMean = direction === 'lower_is_better' ? -raw : raw
+    // Modellperzentil (Normalverteilung angenommen): nie P0 oder P100.
+    percentile = Math.min(99, Math.max(1, normalCdf(sdFromMean) * 100))
+  } else if (entry.method === 'percentiles' && entry.values) {
+    percentile = interpolate(entry.values, value, entry.percentileAnchors)
+  } else if (entry.method === 'bands' && entry.bands) {
+    const v = roundTo(value, entry.bandRounding)
+    band = entry.bands.find((b) => b.upTo == null || v <= b.upTo) ?? null
+  } else if (entry.method === 'anchor' && entry.anchor) {
+    percentOfAnchor = (value / entry.anchor) * 100
+  } else if (entry.method === 'median' && entry.median) {
+    const raw = ((value - entry.median) / entry.median) * 100
+    percentFromMedian = direction === 'lower_is_better' ? -raw : raw
+  }
+
+  if (entry.orientationOnly) {
+    // Nur zur Orientierung: das Perzentil wandert in ein eigenes Feld.
+    // Stufe, Profil und Bericht lesen `percentile` — dort steht nichts.
+    return { entry, percentile: null, orientationPercentile: percentile, sdFromMean: null, band: null, percentOfAnchor: null, percentFromMedian: null }
+  }
+  return { entry, percentile, sdFromMean, band, percentOfAnchor, percentFromMedian }
 }
 
 /**

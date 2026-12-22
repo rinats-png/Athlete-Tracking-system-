@@ -1,4 +1,7 @@
 import { z } from 'zod'
+import { PERFORMANCE_LEVELS } from '../../types/domain.ts'
+import { MEASUREMENT_METHODS } from '../protocolV1.ts'
+import { REFERENZKATEGORIEN } from './kategorien.ts'
 
 /**
  * Form der versionierten Referenzbasis (Auftrag, Abschnitt E).
@@ -37,6 +40,16 @@ const statistikSchema = z.discriminatedUnion('art', [
     werte: z.array(z.strictObject({ p: zahl.gt(0).lt(100), wert: zahl })).min(1),
     mittelwert: zahl.nullable(),
     sd: zahl.positive().nullable(),
+    /** Veröffentlichter Median; steht P50 in der Reihe, ist es derselbe Wert. */
+    median: zahl.nullable(),
+  }),
+  z.strictObject({
+    /** Nur Kennwerte, keine veröffentlichte Verteilung. */
+    art: z.literal('kennwerte'),
+    beschreibung: text,
+    mittelwert: zahl.nullable(),
+    sd: zahl.positive().nullable(),
+    median: zahl.nullable(),
   }),
   z.strictObject({
     art: z.literal('stufen'),
@@ -49,9 +62,35 @@ const statistikSchema = z.discriminatedUnion('art', [
   }),
 ])
 
+/**
+ * Veröffentlichte Messunsicherheit des Verfahrens. Sie stammt oft aus einer
+ * anderen Arbeit als die Normwerte, deshalb trägt jede Angabe ihre Quelle.
+ */
+const messunsicherheitSchema = z.strictObject({
+  /** Standardfehler der Messung, typischer Fehler, kleinste nachweisbare Veränderung (90/95 %). */
+  art: z.enum(['sem', 'typischer_fehler', 'mdc90', 'mdc95']),
+  wert: zahl.positive(),
+  /** Einheit der Kennzahl oder Prozent des Messwerts (Variationskoeffizient). */
+  bezug: z.enum(['einheit', 'prozent']),
+  quelle: text,
+})
+
+const reliabilitaetSchema = z.strictObject({
+  art: z.enum(['icc', 'pearson_r', 'spearman_rho', 'kappa']),
+  wert: zahl.min(-1).max(1),
+  ki95: z.tuple([zahl.min(-1).max(1), zahl.min(-1).max(1)]).nullable(),
+  /** Modell und Anlage der Wiederholung, etwa «ICC(2,1), Test–Retest nach 7 Tagen». */
+  modell: textOderNull,
+  n: z.number().int().positive().nullable(),
+  quelle: text,
+})
+
 export const quelleSchema = z.strictObject({
   titel: text,
   tabelle: textOderNull,
+  /** Zeile und Spalte der Tabelle im Wortlaut der Quelle. */
+  zeile: textOderNull,
+  spalte: textOderNull,
   seite: textOderNull,
   doi: textOderNull,
   pmid: textOderNull,
@@ -60,14 +99,30 @@ export const quelleSchema = z.strictObject({
   jahr: z.number().int().min(1950).max(2100).nullable(),
 })
 
+/** Prüfstatus einer Zeile, vom schwächsten zum stärksten; `beanstandet` steht ausserhalb der Reihe. */
+export const PRUEFSTATUS = ['ungeprueft', 'einfach_gelesen', 'zweitgelesen_mit_auflage', 'zweitgelesen', 'drittgelesen', 'beanstandet'] as const
+
+/** Mit zwei unabhängigen Lesungen (Sprintauftrag §9) — nur solche Zeilen dürfen vergleichen. */
+export const FREIGABEFAEHIG: readonly (typeof PRUEFSTATUS)[number][] = ['zweitgelesen_mit_auflage', 'zweitgelesen', 'drittgelesen']
+
 export const eintragSchema = z.strictObject({
   id: idSchema,
   version: z.number().int().positive(),
+  /** Jede Fassung mit Datum und Änderung; die letzte ist `version`. */
+  historie: z.array(z.strictObject({ version: z.number().int().positive(), datum: z.iso.date(), aenderung: text })).min(1),
+  /** Wen die Zeile abdeckt; muss zu den Merkmalen passen (`kategorien.ts`). */
+  kategorien: z.array(z.enum(REFERENZKATEGORIEN)).min(1),
   testSlug: text,
   metricKey: text,
   einheit: z.enum(['kg', 'Würfe', 'bpm/Wurf']),
   richtung: z.enum(['higher_is_better', 'lower_is_better']),
   verfahren: z.strictObject({
+    /** Fassung des Protokolls, wie die Quelle sie nennt. */
+    protokollversion: textOderNull,
+    /** Fassungen der App-Anleitung, für die der Vergleich gilt. `null` = die Quelle verlangt keine. */
+    appProtokolle: z.array(text).min(1).nullable(),
+    /** Messmethoden der App, für die der Vergleich gilt. `null` = die Quelle verlangt keine. */
+    appMethoden: z.array(z.enum(MEASUREMENT_METHODS)).min(1).nullable(),
     messverfahren: text,
     materialGeraet: textOderNull,
     erfassung: z.enum(['direkt', 'direkt_adjustiert', 'geschaetzt']),
@@ -92,26 +147,39 @@ export const eintragSchema = z.strictObject({
     annahme: textOderNull,
   }),
   geschlecht: z.enum(['male', 'female', 'all']),
+  // Verlangte Merkmale: was hier steht, muss bei der Person bekannt sein und passen.
+  // `null` = die Quelle unterscheidet danach nicht.
   sport: textOderNull,
-  niveau: textOderNull,
+  /** Disziplin INNERHALB der Sportart, etwa eine Strecke oder ein Stil. */
+  disziplin: textOderNull,
+  /** Auf die Stufen der App abgebildet, daneben der Wortlaut der Quelle. */
+  niveau: z.strictObject({ stufen: z.array(z.enum(PERFORMANCE_LEVELS)).min(1), angabeQuelle: text }).nullable(),
   position: textOderNull,
   gewichtsklasse: textOderNull,
   land: textOderNull,
   n: z.number().int().positive().nullable(),
   nBedeutung: textOderNull,
+  /** Grösse der Untergruppe, aus der genau diese Zeile stammt. `null` = Quelle nennt sie nicht (eindeutig). */
+  nUntergruppe: z.number().int().positive().nullable(),
   statistik: statistikSchema,
+  messunsicherheit: z.array(messunsicherheitSchema).min(1).nullable(),
+  reliabilitaet: z.array(reliabilitaetSchema).min(1).nullable(),
   grenzinklusion: z.enum(['bis_einschliesslich', 'nicht_anwendbar']),
   quelle: quelleSchema,
   qualitaet: z.enum(['A', 'B', 'C', 'D']),
   nutzung: z.strictObject({
     /** Zahlen stehen nur unter freier Lizenz mit Namensnennung im Produkt. */
     art: z.literal('cc_by'),
+    /** Nur `freigegeben` vergleicht; alles andere führt die Auswahl als gesperrte Norm. */
+    status: z.enum(['freigegeben', 'gesperrt', 'zurueckgezogen']),
     lizenz: text,
     namensnennung: text,
   }),
   pruefung: z.strictObject({
-    status: z.literal('zweitgelesen_mit_auflage'),
+    status: z.enum(PRUEFSTATUS),
     datum: z.iso.date(),
+    /** Wer gelesen hat. Eine KI-Lesung heisst auch so; `null` = nicht festgehalten. */
+    leser: z.enum(['ki', 'mensch']).nullable(),
     /** Punkt der Zweitlesung. */
     punkt: text,
     /** Wie weit diese Zeile selbst nachgelesen wurde. */

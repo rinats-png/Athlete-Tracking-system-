@@ -1084,6 +1084,7 @@
     "recalculated": "Bedömningen har räknats om: sedan värdet sparades (referensläge {{version}}) har jämförelseunderlaget ändrats (nu {{current}}). Ditt uppmätta värde är oförändrat.",
     "withdrawn": "Den dåvarande referensregeln (referensläge {{version}}) används inte längre. Det som står här följer dagens läge ({{current}}). Ditt mätvärde är oförändrat.",
     "formerGroup": "Då jämfört med: {{group}}.",
+    "formerRating": "Dåvarande bedömning: {{rating}}.",
     "targetLineClose": "För ”{{level}}” kräver den här referensen {{value}}. Avståndet till ditt värde är mindre än den visade noggrannheten."
   },
   "reminders": {

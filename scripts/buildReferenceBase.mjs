@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ergaenzeFelder } from './referenzfelder.mjs'
 
 const [ordner, schalter] = process.argv.slice(2)
 if (!ordner) {
@@ -262,7 +263,9 @@ function ringen(e) {
 }
 
 const bauen = { PMC4256164: griffkraft, PMC11863340: griffkraft, PMC6723689: judoMeta, PMC9465761: ringen }
-const eintraege = erst.filter((e) => bauen[pmcidVon(e.quelle.url)]).map((e) => bauen[pmcidVon(e.quelle.url)](e))
+const eintraege = erst
+  .filter((e) => bauen[pmcidVon(e.quelle.url)])
+  .map((e) => ergaenzeFelder(bauen[pmcidVon(e.quelle.url)](e), zweit.stand))
 
 // ---------------------------------------------------------------------------
 // Fundstellen ohne Zahlen

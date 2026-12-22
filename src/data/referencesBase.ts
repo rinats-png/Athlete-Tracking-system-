@@ -1,6 +1,6 @@
-import { REFERENZBASIS } from './referenceBase/index'
+import { REFERENZBASIS } from './referenceBase/index.ts'
 import type { ReferenzEintrag } from './referenceBase/schema'
-import type { ReferenceBand, ReferenceEntry, WithheldReference } from './referenceModel'
+import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldReference } from './referenceModel'
 
 /**
  * Die zweitgelesene Referenzbasis (`referenceBase/`) in der Form, mit der die
@@ -102,24 +102,50 @@ function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?
   return { ageMin: min, ageMax: max ?? 120 }
 }
 
+/** Was die Quelle über Sportart, Alter und Geschlecht hinaus verlangt; `undefined`, wenn nichts. */
+function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
+  const { appMethoden, appProtokolle } = e.verfahren
+  const requires: ReferenceRequirements = {
+    ...(e.niveau ? { performanceLevels: e.niveau.stufen } : {}),
+    ...(e.disziplin ? { event: e.disziplin } : {}),
+    ...(e.position ? { position: e.position } : {}),
+    ...(e.gewichtsklasse ? { weightClass: e.gewichtsklasse } : {}),
+    ...(appMethoden ? { methods: appMethoden } : {}),
+    ...(appProtokolle ? { protocolVersions: appProtokolle } : {}),
+  }
+  return Object.keys(requires).length ? requires : undefined
+}
+
+/** Die Werte in der Form der Auswahl; `null`, wenn die Quelle keine vergleichbare Angabe macht. */
+function werteAus(s: ReferenzEintrag['statistik']) {
+  switch (s.art) {
+    case 'perzentile':
+      return { method: 'percentiles' as const, values: s.werte.map((w) => w.wert), percentileAnchors: s.werte.map((w) => w.p) }
+    case 'stufen':
+      return {
+        method: 'bands' as const,
+        bands: s.stufen.map((x) => ({ upTo: x.bis, label: STUFE[x.stufe] })),
+        bandRounding: s.rundung,
+      }
+    case 'kennwerte':
+      // Mittelwert und Streuung allein ergäben ein gerechnetes Perzentil, kein
+      // veröffentlichtes — so ein Eintrag bleibt in der Basis und vergleicht nicht.
+      return s.median !== null ? { method: 'median' as const, median: s.median } : null
+  }
+}
+
 function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
   const bindung = BINDUNG[e.gruppe.id]
   const label = bezeichnung(e)
   const ages = alter(e)
-  if (!bindung || bindung === 'gesperrt' || !label || !ages) return null
+  const werte = werteAus(e.statistik)
+  if (!bindung || bindung === 'gesperrt' || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
 
-  const s = e.statistik
-  const werte =
-    s.art === 'perzentile'
-      ? { method: 'percentiles' as const, values: s.werte.map((w) => w.wert), percentileAnchors: s.werte.map((w) => w.p) }
-      : {
-          method: 'bands' as const,
-          bands: s.stufen.map((x) => ({ upTo: x.bis, label: STUFE[x.stufe] })),
-          bandRounding: s.rundung,
-        }
   const note = e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
   // Ein Protokollhinweis ohne Übersetzung bliebe unsichtbar oder deutsch — dann lieber nicht anbinden.
   if (e.verfahren.protokollhinweis && !note) return null
+
+  const requires = verlangt(e)
 
   return {
     id: e.id,
@@ -127,7 +153,9 @@ function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
     metricKey: e.metricKey,
     cohort: e.gruppe.kohorte,
     cohortLabel: label,
+    categories: e.kategorien,
     ...(e.sport ? { disciplineIds: [e.sport] } : {}),
+    ...(requires ? { requires } : {}),
     sex: e.geschlecht,
     ...ages,
     ...werte,
@@ -152,10 +180,17 @@ export function referencesFromBase(eintraege: readonly ReferenzEintrag[]): Refer
   return eintraege.map(alsReferenz).filter((e): e is ReferenceEntry => e != null).sort(nachId)
 }
 
-/** Gesperrte Gruppen der Basis als Norm ohne Werte. */
+/** Warum eine Zeile nicht vergleichen darf; `null`, wenn sie darf oder noch niemand entschieden hat. */
+function sperrgrund(e: ReferenzEintrag): WithheldReference['reason'] | null {
+  if (BINDUNG[e.gruppe.id] === 'gesperrt') return 'protocol'
+  if (e.nutzung.status === 'gesperrt') return 'license'
+  return e.nutzung.status === 'zurueckgezogen' ? 'review' : null
+}
+
+/** Gesperrte Gruppen und Zeilen der Basis als Norm ohne Werte. */
 export function withheldFromBase(eintraege: readonly ReferenzEintrag[]): WithheldReference[] {
   return eintraege
-    .filter((e) => BINDUNG[e.gruppe.id] === 'gesperrt' && e.alter.min != null)
+    .filter((e) => e.alter.min != null && sperrgrund(e) != null)
     .map((e) => ({
       testSlug: e.testSlug,
       metricKeys: [e.metricKey],
@@ -163,7 +198,7 @@ export function withheldFromBase(eintraege: readonly ReferenzEintrag[]): Withhel
       ageMin: e.alter.min!,
       ageMax: e.alter.max ?? 120,
       ...(e.sport ? { disciplineIds: [e.sport] } : {}),
-      reason: 'protocol' as const,
+      reason: sperrgrund(e)!,
       basisId: e.id,
     }))
     .sort(nachId)

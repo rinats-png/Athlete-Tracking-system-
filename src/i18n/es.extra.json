@@ -1084,6 +1084,7 @@
     "recalculated": "Clasificación recalculada: desde que se guardó (estado de referencias {{version}}) ha cambiado la base de comparación (hoy {{current}}). Tu valor medido no cambia.",
     "withdrawn": "La regla de referencia de entonces (versión de referencias {{version}}) ya no se utiliza. Lo que ves aquí sigue la versión actual ({{current}}). Tu valor medido no ha cambiado.",
     "formerGroup": "Entonces se comparó con: {{group}}.",
+    "formerRating": "Valoración de entonces: {{rating}}.",
     "targetLineClose": "Para «{{level}}» esta referencia exige {{value}}. La distancia a tu valor es menor que la precisión mostrada."
   },
   "reminders": {

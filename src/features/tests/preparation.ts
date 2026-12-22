@@ -1,8 +1,7 @@
 import type { ReferenceEntry } from '@/data/references'
 import type { TestDefinition } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
-import { exclusionOf, metricKeysFor, selectReferences, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
-import type { Sex } from '@/types/domain'
+import { exclusionOf, metricKeysFor, selectReferences, type RatingContext, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
 
 /**
  * Vor dem Test: zwei reine Fragen an den Katalog, ohne React und Speicher.
@@ -29,11 +28,15 @@ export function needsEffortConfirmation(test: Pick<TestDefinition, 'slug'>): boo
   return !SUBMAXIMAL.has(test.slug)
 }
 
-export type ReferencePerson = {
-  sex: Sex | null
-  birthDate: string | null
-  disciplineIds: string[]
-}
+export type ReferencePerson = RatingContext
+
+/** Messmethode und Anleitungsfassung stehen vor dem Test noch nicht fest und gelten als unbekannt. */
+const subjectBefore = (person: ReferencePerson, measuredOn: string): SubjectContext => ({
+  sex: person.sex,
+  ageYears: ageAt(person.birthDate, measuredOn),
+  disciplineIds: person.disciplineIds,
+  mainSport: person.mainSport,
+})
 
 /**
  * Die Vergleichsgruppen, die zu dieser Person am Messtag passen.
@@ -48,11 +51,7 @@ export function matchingReferences(
   person: ReferencePerson,
   measuredOn: string,
 ): ReferenceEntry[] {
-  const subject: SubjectContext = {
-    sex: person.sex,
-    ageYears: ageAt(person.birthDate, measuredOn),
-    disciplineIds: person.disciplineIds,
-  }
+  const subject = subjectBefore(person, measuredOn)
   return references.filter((entry) => exclusionOf(entry, subject) == null)
 }
 
@@ -64,10 +63,6 @@ export function matchingReferences(
  */
 export function withheldGap(test: TestDefinition, person: ReferencePerson, measuredOn: string): RatingGap | null {
   const values = Object.fromEntries(metricKeysFor(test).map((key) => [key, 1]))
-  const { gap } = selectReferences(test.slug, values, {
-    sex: person.sex,
-    ageYears: ageAt(person.birthDate, measuredOn),
-    disciplineIds: person.disciplineIds,
-  })
-  return gap == null || ['no_value', 'no_sex', 'no_age', 'no_reference', 'anchor_only', 'median_only', 'orientation_only'].includes(gap) ? null : gap
+  const { gap } = selectReferences(test.slug, values, subjectBefore(person, measuredOn))
+  return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn'].includes(gap) ? gap : null
 }

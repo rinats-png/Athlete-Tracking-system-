@@ -129,7 +129,7 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
   const discipline = input.disciplineId ? disciplineById(input.disciplineId) : undefined
   const scored = input.results.filter((r) => r.score != null)
   const context = ratingContextOf(input)
-  const subject = { sex: context.sex, ageYears: ageFromBirthDate(input.birthDate, asOf), disciplineIds: context.disciplineIds }
+  const subject = { sex: context.sex, ageYears: ageFromBirthDate(input.birthDate, asOf), disciplineIds: context.disciplineIds, mainSport: context.mainSport }
 
   // Kandidaten: Tests der Hauptsportart, dazu die universellen.
   const pool = new Map<string, { role: 'sport' | 'universal'; core: boolean }>()
