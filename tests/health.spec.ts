@@ -354,6 +354,22 @@ test.describe('Im Bildschirm', () => {
     await expect(page.getByTestId('photo-panel')).toHaveCount(0)
   })
 
+  test('zwei Befunde am selben Tag: der Papierkorb löscht genau seine Zeile', async ({ page }) => {
+    await asElite(page)
+    await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('consent-lab').getByRole('button', { name: 'Einwilligen' }).click()
+    for (const value of ['60', '70']) {
+      await page.getByRole('button', { name: 'Befund eintragen' }).click()
+      await page.getByLabel('Wert', { exact: true }).fill(value)
+      await page.getByRole('button', { name: 'Speichern' }).click()
+    }
+    await page.getByTestId('lab-panel').locator('li > button').first().click()
+    await page.getByTestId('lab-panel').locator('li li').filter({ hasText: /^70/ }).getByRole('button', { name: 'Löschen' }).click()
+    await expect
+      .poll(() => page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].health.labs as { value: number }[]).map((l) => l.value)))
+      .toEqual([60])
+  })
+
   test('Peak Week protokolliert, ohne etwas vorzugeben', async ({ page }) => {
     await asElite(page)
     await page.goto('/peakweek', { waitUntil: 'domcontentloaded' })
