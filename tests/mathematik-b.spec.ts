@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { getTest } from '../src/data/testCatalog'
 import { deriveMetrics } from '../src/lib/metrics/derive'
+import { sinclairPoints } from '../src/lib/metrics/strength'
 import {
   estimateOneRepMax,
   peakPowerSayers,
@@ -131,23 +132,27 @@ test.describe('Kraft', () => {
   const sinclair = (total: number, bw: number, a: number, b: number) =>
     bw >= b ? total : total * 10 ** (a * (Math.log(bw / b) / Math.LN10) ** 2)
 
-  test('B-04 Sinclair Männer', () => {
+  test('B-04 Sinclair Männer: Formel stimmt, wird aber nicht mehr angewendet', () => {
     for (let i = 0; i < N; i++) {
       const w = num(40, 200)
       const r = int(2, 3)
       const bw = num(50, 200)
-      near(d('snatch_1rm', { loadKg: w, reps: r }, { bodyWeightKg: bw, sex: 'male' }).sinclair_points, sinclair((w * (30 + r)) / 30, bw, 0.722762521, 193.609))
+      near(sinclairPoints(w, bw, 'male'), sinclair(w, bw, 0.722762521, 193.609))
+      for (const slug of ['snatch_1rm', 'clean_1rm', 'back_squat_1rm']) {
+        for (const sex of ['male', 'female', null] as const) {
+          const m = d(slug, { loadKg: w, reps: r }, { bodyWeightKg: bw, sex })
+          expect('sinclair_points' in m, slug).toBe(false)
+          near(m.one_rm_kg, (w * (30 + r)) / 30)
+          near(m.relative_strength_bw, (w * (30 + r)) / 30 / bw)
+        }
+      }
     }
-    near(d('clean_1rm', { loadKg: 150, reps: 1 }, { bodyWeightKg: 193.609 }).sinclair_points, 150)
-    expect('sinclair_points' in d('snatch_1rm', { loadKg: 100, reps: 1 }, { sex: null })).toBe(false)
-    expect('sinclair_points' in d('back_squat_1rm', { loadKg: 100, reps: 1 })).toBe(false)
+    near(sinclairPoints(150, 193.609, 'male'), 150)
   })
 
-  test('B-05 Sinclair Frauen', () => {
-    test.fail(true, 'Mangel M-B05 (bekannt, formeln.md Nr. 26): b der Frauen 153,655 statt 153,757')
-    for (const bw of [40, 49, 55, 64, 76, 87]) {
-      near(d('snatch_1rm', { loadKg: 100, reps: 1 }, { bodyWeightKg: bw, sex: 'female' }).sinclair_points, sinclair(100, bw, 0.787004341, 153.757), TOL, `Frau ${bw} kg`)
-    }
+  test('B-05 Sinclair Frauen (Formel ohne heutigen Aufrufer)', () => {
+    test.fail(true, 'Mangel M-B05 (bekannt, formeln.md Nr. 26; seit der Abschaltung ohne Wirkung): b der Frauen 153,655 statt 153,757')
+    for (const bw of [40, 49, 55, 64, 76, 87]) near(sinclairPoints(100, bw, 'female'), sinclair(100, bw, 0.787004341, 153.757), TOL, `Frau ${bw} kg`)
   })
 
   test('B-06 Zusatzlast-Klimmzug: bewegte Gesamtlast als 1RM', () => {
@@ -922,8 +927,17 @@ test.describe('Anzeige', () => {
     expect(txt(59.95, 's')).toEqual({ value: '59,95', unit: 's' })
     expect(txt(1.9, 's')).toEqual({ value: '1,9', unit: 's' })
     expect(txt(-0.35, 's')).toEqual({ value: '-0,35', unit: 's' })
-    expect(txt(-75.4, 's')).toEqual({ value: '-1:15', unit: '' })
-    expect(txt(3599.6, 's')).toEqual({ value: '1:00:00', unit: '' })
+    // Über einer Minute bleibt stehen, was auf Hundertstel gemessen ist (K-010-1); Gerechnetes wird auf Sekunden gerundet.
+    expect(txt(-75.4, 's')).toEqual({ value: '-1:15,40', unit: '' })
+    expect(txt(3599.6, 's')).toEqual({ value: '59:59,60', unit: '' })
+    expect(txt(200 / 3, 's')).toEqual({ value: '1:07', unit: '' })
+    expect(txt(3599.6001, 's')).toEqual({ value: '1:00:00', unit: '' })
+    for (let i = 0; i < 2000; i++) {
+      const c = int(6000, 2_000_000) // Hundertstel als ganze Zahl
+      const [h, m, s, z] = [Math.floor(c / 360_000), Math.floor(c / 6000) % 60, Math.floor(c / 100) % 60, c % 100]
+      const p = (x: number) => String(x).padStart(2, '0')
+      expect(txt(c / 100, 's').value).toBe(`${h ? `${h}:${p(m)}` : m}:${p(s)}${z ? `,${p(z)}` : ''}`)
+    }
     const de = (x: number, dec: number) => new Intl.NumberFormat('de', { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(x)
     for (let i = 0; i < N; i++) {
       const v = num(10, 3000, 2)
