@@ -1,0 +1,3100 @@
+{
+ "stand": "2026-12-22",
+ "anzahl": 57,
+ "eintraege": [
+  {
+   "rang": 1,
+   "id_vorschlag": "VORSCHLAG_UCHI_KOMI_PARTNER",
+   "name": "Uchi-komi mit Partner",
+   "name_en": "Partner uchi-komi",
+   "aliases": [
+    "Eindrehen",
+    "Wurfeingang",
+    "uchikomi"
+   ],
+   "gruppe": "Wurfeingänge",
+   "category": "COND",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_partner"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "COACH_RECOMMENDED",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [
+    "partner_contact"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Ganzkörper",
+   "beschreibung": "Der Eingang in eine Wurftechnik wird wiederholt bis zum Gleichgewichtsbruch geübt, ohne den Wurf zu Ende zu führen. Der Partner steht stabil, hält Haltung und Griff wie vereinbart und gibt dem Zug nur so weit nach, dass beide sicher stehen.",
+   "errors": "Kein Zug an den Armen vor dem Eindrehen; Rücken rund statt Absenken aus den Beinen; Tempo geht vor sauberer Fußstellung.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Trainer empfohlen: Partnerübung mit Wurfansatz, freie Mattenfläche nötig."
+   },
+   "luecke": "Kein Wurfeingang im Übungsbestand. Bestandstest uchi_komi_fitness_test (src/data/testCatalogDocument.ts) ohne passende Übung.",
+   "anlass": [
+    {
+     "quelle": "Franchini et al. 2014 (PubMed, Zusammenfassung gelesen)",
+     "url": "https://doi.org/10.1519/JSC.0000000000000281"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "nicht verglichen"
+  },
+  {
+   "rang": 2,
+   "id_vorschlag": "VORSCHLAG_UCHI_KOMI_BAND",
+   "name": "Uchi-komi mit Band",
+   "name_en": "Band uchi-komi",
+   "aliases": [
+    "Banduchikomi",
+    "Tandoku-renshu mit Band"
+   ],
+   "gruppe": "Wurfeingänge",
+   "category": "COND",
+   "patterns": [
+    "CONDITIONING_CYCLIC_MIXED"
+   ],
+   "equipment": [
+    "eq_resistance_band"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Rumpf, Rücken, Beine",
+   "beschreibung": "Das Band wird auf Brusthöhe an einem festen Pfosten befestigt, die beiden Enden vertreten Ärmel und Revers. Vor Beginn Band und Befestigung prüfen. Aus dem Stand den Wurfeingang gegen den Bandzug ausführen und kontrolliert zurückgehen.",
+   "errors": "Befestigung nicht geprüft; vom Band zurückreißen lassen; Eingang nur aus den Armen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Befestigungspunkt und Band vor Beginn prüfen."
+   },
+   "luecke": "Wurfeingang ohne Partner fehlt vollständig. Bestandstest uchi_komi_fitness_test (src/data/testCatalogDocument.ts) ohne passende Übung.",
+   "anlass": [
+    {
+     "quelle": "Forenbeitrag/Praxisquelle Uchi-komi-Band (nur Suchtreffer, schwach)",
+     "url": "https://www.bjjee.com/?p=67417"
+    },
+    {
+     "quelle": "Franchini et al. 2014 (PubMed, Zusammenfassung gelesen)",
+     "url": "https://doi.org/10.1519/JSC.0000000000000281"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "nicht verglichen"
+  },
+  {
+   "rang": 3,
+   "id_vorschlag": "VORSCHLAG_NAGE_KOMI",
+   "name": "Nage-komi (Wurfwiederholungen)",
+   "name_en": "Nage-komi",
+   "aliases": [
+    "Wurftraining",
+    "Werfen auf Weichboden"
+   ],
+   "gruppe": "Wurfeingänge",
+   "category": "COND",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_partner"
+   ],
+   "complexity": "HIGH",
+   "coachGate": "COACH_REQUIRED",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [
+    "partner_contact",
+    "head_contact_fall",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Ganzkörper",
+   "beschreibung": "Die Wurftechnik wird vollständig ausgeführt, der Partner fällt auf eine dafür geeignete Matte. Beide beherrschen die Technik und die Fallschule, bevor sie werfen. Der Werfende hält den Zug am Arm, bis der Partner sicher liegt.",
+   "errors": "Partner ohne sichere Fallschule; zu harte oder zu kleine Fläche; Zug am Arm des Partners zu früh gelöst.",
+   "aufsicht": {
+    "noetig": true,
+    "grund": "Wurf und Sturz am Partner; nur im angeleiteten Training, unter 18 Jahren ohne Ausnahme."
+   },
+   "luecke": "Kein Wurf am Partner im Bestand.",
+   "anlass": [
+    {
+     "quelle": "Franchini et al. 2014 (PubMed, Zusammenfassung gelesen)",
+     "url": "https://doi.org/10.1519/JSC.0000000000000281"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "nicht verglichen"
+  },
+  {
+   "rang": 4,
+   "id_vorschlag": "VORSCHLAG_GI_KLIMMZUG",
+   "name": "Judogi- oder Handtuch-Klimmzug",
+   "name_en": "Gi / towel pull-up",
+   "aliases": [
+    "Kimono-Klimmzug",
+    "Towel Pull-up"
+   ],
+   "gruppe": "Griff",
+   "category": "BW",
+   "patterns": [
+    "VERTICAL_PULL"
+   ],
+   "equipment": [
+    "eq_pullup_bar"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "elbow_grip_load",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Latissimus, Unterarme",
+   "beschreibung": "Eine Judojacke oder ein festes Handtuch liegt so über der Stange, dass zwei gleich lange Enden herabhängen und nicht rutschen. Beide Enden fest umschließen und aus dem gestreckten Hang hochziehen. Danach kontrolliert wieder in den Hang ablassen.",
+   "errors": "Schwung aus den Beinen; ungleich lange Stoffenden; Stoff rutscht über die Stange.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Stoff und Stange auf Tragfähigkeit prüfen."
+   },
+   "luecke": "Bestandstest judogi_chin_up_reps/-hold (src/data/testCatalogLibrary.ts) ohne passende Übung.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "2746",
+     "url": "https://wger.de/api/v2/exerciseinfo/2746/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 5,
+   "id_vorschlag": "VORSCHLAG_GI_HANG",
+   "name": "Hang am Judogi oder Handtuch",
+   "name_en": "Towel grip dead hang",
+   "aliases": [
+    "Griffhang am Anzug",
+    "Towel Hang"
+   ],
+   "gruppe": "Griff",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_pullup_bar"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "ISOMETRIC_FORCE_TIME"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "rest_s"
+   ],
+   "caution": [
+    "elbow_grip_load",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Unterarme",
+   "beschreibung": "Zwei Stoffenden rutschfest über die Stange legen und frei daran hängen. Ob die Arme gestreckt oder gebeugt bleiben, wird vorher festgelegt und bis zum Schluss beibehalten. Rechtzeitig absteigen, bevor der Griff aufgeht.",
+   "errors": "Armwinkel wechselt während des Haltens; Schultern sacken unkontrolliert ab; Abspringen aus großer Höhe.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Niedrige Absprunghöhe wählen."
+   },
+   "luecke": "Bestandstest judogi_chin_up_reps/-hold (src/data/testCatalogLibrary.ts) ohne passende Übung; auch Bestandstest grip_hang_time (src/data/testCatalogSportSpecific.ts) ohne passende Übung.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "2732",
+     "url": "https://wger.de/api/v2/exerciseinfo/2732/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 6,
+   "id_vorschlag": "VORSCHLAG_DEAD_HANG",
+   "name": "Hang an der Stange",
+   "name_en": "Dead hang",
+   "aliases": [
+    "Passives Hängen",
+    "Griffhalten"
+   ],
+   "gruppe": "Griff",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_pullup_bar"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "ISOMETRIC_FORCE_TIME"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load",
+    "elbow_grip_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Unterarme",
+   "beschreibung": "Freier Hang mit gestreckten Armen an der Stange, die Griffart wird vorher festgelegt. Der Körper bleibt ruhig. Beendet wird mit einem kontrollierten Abstieg, bevor der Griff aufgeht.",
+   "errors": "Pendeln; Daumen nicht um die Stange; Stange zu hoch zum sicheren Absteigen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Sicheres Auf- und Absteigen."
+   },
+   "luecke": "Bestandstest grip_hang_time (src/data/testCatalogSportSpecific.ts) ohne passende Übung.",
+   "anlass": [
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:dead-hang",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 7,
+   "id_vorschlag": "VORSCHLAG_SEILKLETTERN",
+   "name": "Seilklettern",
+   "name_en": "Rope climb",
+   "aliases": [
+    "Tauklettern"
+   ],
+   "gruppe": "Griff",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_climbing_rope"
+   ],
+   "complexity": "HIGH",
+   "coachGate": "COACH_RECOMMENDED",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "fall_from_height",
+    "elbow_grip_load",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Latissimus, Unterarme",
+   "beschreibung": "Am hängenden Seil mit oder ohne Fußklemme nach oben klettern und Griff für Griff kontrolliert wieder absteigen. Nur so hoch klettern, dass die Kraft sicher für den Rückweg reicht. Darunter liegt eine Weichmatte.",
+   "errors": "Am Seil herunterrutschen (Hautverbrennung); Fußklemme löst sich unbemerkt; loslassen statt absteigen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Trainer empfohlen wegen Sturzhöhe; unter 18 Jahren nur unter Aufsicht."
+   },
+   "luecke": "Kein Klettern im Bestand, obwohl Ausstattung «Kletterseil» im App-Katalog steht.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Rope_Climb",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "wger",
+     "kennung": "2747",
+     "url": "https://wger.de/api/v2/exerciseinfo/2747/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 8,
+   "id_vorschlag": "VORSCHLAG_SPRAWL",
+   "name": "Sprawl",
+   "name_en": "Sprawl",
+   "aliases": [
+    "Beinangriff abwehren"
+   ],
+   "gruppe": "Boden und Aufstehen",
+   "category": "BW",
+   "patterns": [
+    "CONDITIONING_CYCLIC_MIXED"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [
+    "lumbar_trunk_load",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Hüfte, Rumpf, Schultern",
+   "beschreibung": "Aus der Kampfstellung die Hände zum Boden führen, die Beine nach hinten werfen und die Hüfte tief absenken. Danach ohne Umweg in die Ausgangsstellung zurückkehren.",
+   "errors": "Auf den Knien landen; Hüfte bleibt hoch; Blick auf den Boden.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Matte; bei Partnerbezug Aufsicht."
+   },
+   "luecke": "Weder Sprawl noch Gleichwertiges im Bestand (Burpee ist eine andere Bewegung).",
+   "anlass": [
+    {
+     "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
+     "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 9,
+   "id_vorschlag": "VORSCHLAG_HUEFTFLUCHT",
+   "name": "Hüftflucht",
+   "name_en": "Shrimp (hip escape)",
+   "aliases": [
+    "Shrimping",
+    "Ebi"
+   ],
+   "gruppe": "Boden und Aufstehen",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Rumpf, Gesäß",
+   "beschreibung": "In Rückenlage ein Bein aufstellen, sich auf die Schulter drehen und mit dem Fuß abdrücken, sodass die Hüfte vom gedachten Gegner weg nach hinten rutscht. Danach die Seite wechseln und so die Matte entlangwandern.",
+   "errors": "Flach auf dem Rücken bleiben; nur mit den Armen schieben; Kopf unkontrolliert auf der Matte.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Einzelübung auf der Matte."
+   },
+   "luecke": "Grundbewegung der Bodenlage fehlt. (Die «Shrimp Squat» anderer Datenbanken ist eine andere Übung.)",
+   "anlass": [
+    {
+     "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
+     "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 10,
+   "id_vorschlag": "VORSCHLAG_BRUECKE_ROLLE",
+   "name": "Brücke mit Drehung über die Schulter",
+   "name_en": "Bridge and roll (upa)",
+   "aliases": [
+    "Upa",
+    "Befreiungsbrücke"
+   ],
+   "gruppe": "Boden und Aufstehen",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "cervical_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Gesäß, Rumpf",
+   "beschreibung": "In Rückenlage mit aufgestellten Füßen die Hüfte kräftig heben und über eine Schulter zur Seite drehen. Die Last liegt auf Schulter und Füßen. Der Kopf wird zur Gegenseite genommen und trägt keine Last.",
+   "errors": "Last auf Kopf oder Nacken; Füße zu weit weg; Drehung ohne Hüftstreckung.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Ohne Partner auf der Matte."
+   },
+   "luecke": "Glute Bridge ist vorhanden, die Brücke mit Drehung nicht.",
+   "anlass": [
+    {
+     "quelle": "Wikipedia «Bridge (grappling)» (nur Suchtreffer)",
+     "url": "https://en.wikipedia.org/wiki/Bridge_(grappling)"
+    },
+    {
+     "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
+     "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 11,
+   "id_vorschlag": "VORSCHLAG_TECHNISCHES_AUFSTEHEN",
+   "name": "Technisches Aufstehen",
+   "name_en": "Technical stand-up",
+   "aliases": [
+    "Tactical get-up"
+   ],
+   "gruppe": "Boden und Aufstehen",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight",
+    "eq_mat"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Ganzkörper",
+   "beschreibung": "Aus dem Sitz auf eine Hand und den Gegenfuß stützen, die Hüfte anheben und das freie Bein nach hinten durchziehen. Im Stand bleibt eine Hand schützend vorn.",
+   "errors": "Kopf sinkt nach vorn; beide Füße vor dem Körper; Stützhand zu nah an der Hüfte.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Einzelübung."
+   },
+   "luecke": "Turkish Get-up ist vorhanden, das kampfsportliche Aufstehen nicht.",
+   "anlass": [
+    {
+     "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
+     "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 12,
+   "id_vorschlag": "VORSCHLAG_FALL_RUECKWAERTS",
+   "name": "Fallschule rückwärts",
+   "name_en": "Back breakfall (ushiro ukemi)",
+   "aliases": [
+    "Ushiro-ukemi"
+   ],
+   "gruppe": "Boden und Aufstehen",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_mat"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "COACH_REQUIRED",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "head_contact_fall",
+    "cervical_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Nacken, Rumpf",
+   "beschreibung": "Aus der Hocke mit rundem Rücken nach hinten abrollen, das Kinn bleibt an der Brust. Beide Arme schlagen seitlich neben dem Körper flach auf die Matte. Erst wenn der Kopf sicher frei bleibt, wird aus höherer Stellung geübt.",
+   "errors": "Hinterkopf berührt die Matte; Abstützen mit den Händen nach hinten; Arme schlagen auf oder über Schulterhöhe ab.",
+   "aufsicht": {
+    "noetig": true,
+    "grund": "Sturzübung: nur mit Trainer lernen, unter 18 Jahren nur im angeleiteten Training."
+   },
+   "luecke": "Keine Fallschule im Bestand.",
+   "anlass": [
+    {
+     "quelle": "Lockhart et al. 2022 (PubMed, Zusammenfassung gelesen)",
+     "url": "https://doi.org/10.3390/ijerph19074259"
+    },
+    {
+     "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
+     "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 13,
+   "id_vorschlag": "VORSCHLAG_FALL_SEITWAERTS",
+   "name": "Fallschule seitwärts",
+   "name_en": "Side breakfall (yoko ukemi)",
+   "aliases": [
+    "Yoko-ukemi"
+   ],
+   "gruppe": "Boden und Aufstehen",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_mat"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "COACH_REQUIRED",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "head_contact_fall",
+    "cervical_load",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Rumpf, Nacken",
+   "beschreibung": "Aus der Hocke ein Bein vor dem Körper zur Gegenseite schieben und über Gesäß und Körperseite abrollen. Der Arm derselben Seite schlägt flach auf die Matte. Das Kinn bleibt an der Brust, der Kopf berührt die Matte nicht.",
+   "errors": "Auf Ellenbogen oder Hand auffangen; flach auf den Rücken fallen; Kopf sinkt ab.",
+   "aufsicht": {
+    "noetig": true,
+    "grund": "Sturzübung: nur mit Trainer lernen, unter 18 Jahren nur im angeleiteten Training."
+   },
+   "luecke": "Keine Fallschule im Bestand.",
+   "anlass": [
+    {
+     "quelle": "Lockhart et al. 2022 (PubMed, Zusammenfassung gelesen)",
+     "url": "https://doi.org/10.3390/ijerph19074259"
+    },
+    {
+     "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
+     "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 14,
+   "id_vorschlag": "VORSCHLAG_VORWAERTSROLLE",
+   "name": "Fallschule vorwärts (Schulterrolle)",
+   "name_en": "Forward shoulder roll",
+   "aliases": [
+    "Mae-mawari-ukemi",
+    "Judorolle"
+   ],
+   "gruppe": "Boden und Aufstehen",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_mat"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "COACH_REQUIRED",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "head_contact_fall",
+    "cervical_load",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Rumpf, Schultergürtel",
+   "beschreibung": "Über den gerundeten Arm diagonal von der Schulter zur gegenüberliegenden Hüfte abrollen. Der Kopf wird zur Seite genommen, das Kinn bleibt an der Brust. Der Kopf berührt die Matte nicht.",
+   "errors": "Über den Kopf rollen; Arm knickt ein; gerade über die Wirbelsäule rollen.",
+   "aufsicht": {
+    "noetig": true,
+    "grund": "Sturzübung: nur mit Trainer lernen, unter 18 Jahren nur im angeleiteten Training."
+   },
+   "luecke": "Keine Rolle im Bestand (die «Forward Shoulder Roll» bei Open Exercise ist Schulterkreisen).",
+   "anlass": [
+    {
+     "quelle": "Lockhart et al. 2022 (PubMed, Zusammenfassung gelesen)",
+     "url": "https://doi.org/10.3390/ijerph19074259"
+    },
+    {
+     "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
+     "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 15,
+   "id_vorschlag": "VORSCHLAG_NACKEN_FLEXION_ISO",
+   "name": "Nackenbeugen gegen Widerstand (haltend)",
+   "name_en": "Isometric neck flexion",
+   "aliases": [
+    "Nacken isometrisch vorn"
+   ],
+   "gruppe": "Nacken",
+   "category": "CORE",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "ISOMETRIC_FORCE_TIME"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "rest_s"
+   ],
+   "caution": [
+    "cervical_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Halsbeuger",
+   "beschreibung": "Aufrecht sitzen oder stehen, eine Hand liegt an der Stirn. Der Kopf drückt gegen die Hand, ohne sich zu bewegen; der Druck wird langsam auf- und wieder abgebaut. Bei Schmerz, Schwindel oder Kribbeln aufhören.",
+   "errors": "Ruckartiger Druckaufbau; Kinn schiebt nach vorn; Luft anhalten.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Bei Nackenbeschwerden vorher fachlich abklären."
+   },
+   "luecke": "Im Bestand gibt es keine einzige Nackenübung; die Muskelgruppe «neck» führt nur Shrugs.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Isometric_Neck_Exercise_-_Front_And_Back",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 16,
+   "id_vorschlag": "VORSCHLAG_NACKEN_EXTENSION_ISO",
+   "name": "Nackenstrecken gegen Widerstand (haltend)",
+   "name_en": "Isometric neck extension",
+   "aliases": [
+    "Nacken isometrisch hinten"
+   ],
+   "gruppe": "Nacken",
+   "category": "CORE",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "ISOMETRIC_FORCE_TIME"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "rest_s"
+   ],
+   "caution": [
+    "cervical_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Nackenstrecker",
+   "beschreibung": "Aufrecht sitzen oder stehen, beide Hände oder ein Handtuch liegen am Hinterkopf. Der Kopf drückt nach hinten gegen den Widerstand und bleibt dabei in der Mitte. Bei Schmerz, Schwindel oder Kribbeln aufhören.",
+   "errors": "Überstrecken; Arme reißen am Kopf; Oberkörper kippt mit.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Bei Nackenbeschwerden vorher fachlich abklären."
+   },
+   "luecke": "Im Bestand gibt es keine einzige Nackenübung; die Muskelgruppe «neck» führt nur Shrugs.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Isometric_Neck_Exercise_-_Front_And_Back",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 17,
+   "id_vorschlag": "VORSCHLAG_NACKEN_SEITLICH_ISO",
+   "name": "Seitneigen des Nackens gegen Widerstand (haltend)",
+   "name_en": "Isometric neck lateral flexion",
+   "aliases": [
+    "Nacken isometrisch seitlich"
+   ],
+   "gruppe": "Nacken",
+   "category": "CORE",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "ISOMETRIC_FORCE_TIME"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "cervical_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "seitliche Halsmuskeln",
+   "beschreibung": "Aufrecht sitzen oder stehen und eine Handfläche seitlich an den Kopf legen. Kopf und Hand drücken gleich stark gegeneinander, nach außen ist keine Bewegung zu sehen. Danach die Seite wechseln; bei Schmerz, Schwindel oder Kribbeln aufhören.",
+   "errors": "Druck kommt ruckartig; Oberkörper lehnt sich in die Hand; Luft anhalten.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Bei Nackenbeschwerden vorher fachlich abklären."
+   },
+   "luecke": "Im Bestand gibt es keine einzige Nackenübung; die Muskelgruppe «neck» führt nur Shrugs.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Isometric_Neck_Exercise_-_Sides",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:isometric-neck-lateral-flexion",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 18,
+   "id_vorschlag": "VORSCHLAG_CHIN_TUCK",
+   "name": "Doppelkinn-Übung (Chin Tuck)",
+   "name_en": "Chin tuck",
+   "aliases": [
+    "Kinnrückzug"
+   ],
+   "gruppe": "Nacken",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "cervical_load",
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "tiefe Halsbeuger",
+   "beschreibung": "Aufrecht sitzen und den ganzen Kopf ohne Neigung ein kleines Stück nach hinten schieben. Kurz bleiben, dann locker nach vorn zurückkommen. Die Bewegung ist klein und geht ohne Druck.",
+   "errors": "Kinn senkt sich zur Brust; Bewegung wird mit Kraft ans Ende gedrückt; Oberkörper lehnt sich zurück.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Im Bestand gibt es keine einzige Nackenübung; die Muskelgruppe «neck» führt nur Shrugs.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "1006",
+     "url": "https://wger.de/api/v2/exerciseinfo/1006/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:chin-tuck",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    },
+    {
+     "quelle": "open-rehab-exercises",
+     "kennung": "ex-chin-tuck",
+     "url": "https://github.com/cutemo0953/open-rehab-exercises",
+     "lizenz_eintrag": "CC BY 4.0"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 19,
+   "id_vorschlag": "VORSCHLAG_NACKEN_KOPFGESCHIRR",
+   "name": "Nackenstrecken mit Kopfgeschirr",
+   "name_en": "Head harness neck extension",
+   "aliases": [
+    "Nackengurt",
+    "Neck harness"
+   ],
+   "gruppe": "Nacken",
+   "category": "STR_ACC",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_neck_harness"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "COACH_RECOMMENDED",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "load_kg",
+    "rest_s"
+   ],
+   "caution": [
+    "cervical_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Nackenstrecker",
+   "beschreibung": "Im Sitzen mit leicht vorgeneigtem Oberkörper hängt die Last am Kopfgeschirr. Den Kopf langsam aus leichter Beugung zurückführen, bis er in Verlängerung der Wirbelsäule steht, nicht darüber hinaus. Bei Schmerz, Schwindel oder Kribbeln aufhören.",
+   "errors": "Schwung aus dem Oberkörper; Kopf geht in die Überstreckung; Last wird erhöht, bevor die Führung sitzt.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Trainer empfohlen: Zusatzlast auf der Halswirbelsäule; unter 18 Jahren nur mit Trainer."
+   },
+   "luecke": "Im Bestand gibt es keine einzige Nackenübung; die Muskelgruppe «neck» führt nur Shrugs.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Seated_Head_Harness_Neck_Resistance",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 21,
+   "id_vorschlag": "VORSCHLAG_PENETRATION_STEP",
+   "name": "Eindringschritt zum Beinangriff",
+   "name_en": "Penetration step (wrestling shot)",
+   "aliases": [
+    "Shot",
+    "Beinangriff-Eingang"
+   ],
+   "gruppe": "Wurfeingänge",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "knee_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Beine, Gesäß",
+   "beschreibung": "Aus der Kampfstellung die Höhe senken und mit dem vorderen Fuß tief nach vorn treten. Das vordere Knie kommt kurz und weich auf die Matte, das hintere Bein zieht nach. Der Oberkörper bleibt aufrecht, der Blick nach vorn.",
+   "errors": "Vorbeugen aus der Hüfte; Knie schlägt hart auf; Kopf sinkt nach unten.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Matte."
+   },
+   "luecke": "Ringerischer Eingang fehlt.",
+   "anlass": [
+    {
+     "quelle": "Coaches Insider, Penetration drills (nur Suchtreffer)",
+     "url": "https://coachesinsider.com/wrestling/penetration-footwork-drills-with-zeke-jones-arizona-state-university"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 22,
+   "id_vorschlag": "VORSCHLAG_PUMMELING",
+   "name": "Pummeln (Unterhakkampf)",
+   "name_en": "Pummeling",
+   "aliases": [
+    "Pummel",
+    "Underhook-Drill"
+   ],
+   "gruppe": "Griff",
+   "category": "COND",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_partner"
+   ],
+   "complexity": "LOW",
+   "coachGate": "COACH_RECOMMENDED",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [
+    "partner_contact",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Schultergürtel, Rumpf",
+   "beschreibung": "Zwei Partner stehen Brust an Brust und führen abwechselnd einen Arm unter der Achsel des anderen durch. Zuerst im gleichmäßigen Rhythmus, später mit vereinbarter Gegenwehr. Die Köpfe bleiben seitlich versetzt.",
+   "errors": "Steif und aufrecht stehen; Ellenbogen stehen ab; Köpfe stoßen zusammen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Trainer empfohlen: Körperkontakt mit Partner."
+   },
+   "luecke": "Kein Partnerkontakt-Drill im Bestand.",
+   "anlass": [
+    {
+     "quelle": "Wikipedia «Grappling position» (Stichwort pummel im Text)",
+     "url": "https://en.wikipedia.org/wiki/Grappling_position"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 23,
+   "id_vorschlag": "VORSCHLAG_GRIFFKAMPF",
+   "name": "Griffkampf-Drill",
+   "name_en": "Grip fighting drill (kumi-kata)",
+   "aliases": [
+    "Kumi-kata",
+    "Griffduell"
+   ],
+   "gruppe": "Griff",
+   "category": "COND",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_partner"
+   ],
+   "complexity": "LOW",
+   "coachGate": "COACH_RECOMMENDED",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [
+    "partner_contact",
+    "elbow_grip_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Unterarme, Schultergürtel",
+   "beschreibung": "Beide Partner suchen ihren Griff an der Jacke und lösen den Griff des anderen, ohne zu werfen. Ziel und Abbruchsignal vorher absprechen.",
+   "errors": "Nur ziehen statt die Stellung zu verbessern; Finger im Ärmel einhaken; mit dem Kopf voran arbeiten.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Trainer empfohlen: Körperkontakt, Finger werden stark belastet."
+   },
+   "luecke": "Griffkampf ist im Bestand nicht abgebildet.",
+   "anlass": [
+    {
+     "quelle": "Kashiwagura & Franchini 2022, Scoping Review Griffkampf (nur Suchtreffer)",
+     "url": "https://doaj.org/article/6bad160bc81f4308b12558525e1bf789"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "nicht verglichen"
+  },
+  {
+   "rang": 24,
+   "id_vorschlag": "VORSCHLAG_SCHATTENBOXEN",
+   "name": "Schattenboxen",
+   "name_en": "Shadow boxing",
+   "aliases": [
+    "Schattenkampf",
+    "Shadowboxing"
+   ],
+   "gruppe": "Schlag und Ausweichen",
+   "category": "COND",
+   "patterns": [
+    "CONDITIONING_CYCLIC_MIXED"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "ROUNDS_TIME_REPS"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Ganzkörper",
+   "beschreibung": "Schläge, Deckung und Beinarbeit gegen einen gedachten Gegner, ohne Gerät und ohne Kontakt. Vorher eine Aufgabe festlegen, etwa Führhand oder Meidbewegung.",
+   "errors": "Nur die Arme arbeiten, die Füße stehen; Hände kommen nach dem Schlag nicht zurück; Schläge enden im durchgestreckten Arm.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Freie Fläche."
+   },
+   "luecke": "Bestandstests punch_test_60s/_180s und Ausstattung «Sandsack oder Pratzen» ohne passende Übung.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Shadow_Boxing",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:straight-punch",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 25,
+   "id_vorschlag": "VORSCHLAG_SANDSACK",
+   "name": "Boxsackarbeit",
+   "name_en": "Heavy bag work",
+   "aliases": [
+    "Boxsack",
+    "Sacktraining",
+    "Sandsackarbeit"
+   ],
+   "gruppe": "Schlag und Ausweichen",
+   "category": "COND",
+   "patterns": [
+    "CONDITIONING_CYCLIC_MIXED"
+   ],
+   "equipment": [
+    "eq_heavy_bag"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "ROUNDS_TIME_REPS"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Ganzkörper",
+   "beschreibung": "Schläge oder Tritte gegen einen hängenden oder stehenden Boxsack, mit Bandagen und Handschuhen. Das Handgelenk bleibt beim Treffen gerade. Nach jeder Kombination in die Deckung zurückkehren und den Abstand neu einstellen.",
+   "errors": "Abgeknicktes Handgelenk; den Sack schieben statt treffen; Deckung bleibt unten.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Anfänger lassen die Schlagtechnik zeigen."
+   },
+   "luecke": "Bestandstests punch_test_60s/_180s und Ausstattung «Sandsack oder Pratzen» ohne passende Übung.",
+   "anlass": [
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:boxing",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    },
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Heavy_Bag_Thrust",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "anlass_schwach": true,
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 26,
+   "id_vorschlag": "VORSCHLAG_PRATZEN",
+   "name": "Pratzenarbeit",
+   "name_en": "Pad work",
+   "aliases": [
+    "Mitts",
+    "Pratzentraining"
+   ],
+   "gruppe": "Schlag und Ausweichen",
+   "category": "COND",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_partner"
+   ],
+   "complexity": "LOW",
+   "coachGate": "COACH_RECOMMENDED",
+   "loadTypes": [
+    "ROUNDS_TIME_REPS"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [
+    "partner_contact",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Ganzkörper",
+   "beschreibung": "Ein Partner hält Pratzen und zeigt Ziele an, der andere reagiert mit Schlägen oder Tritten darauf. Kombinationen und Signale vorher absprechen. Der Haltende nimmt die Treffer mit gebeugten Armen nah am Körper an.",
+   "errors": "Pratzen dem Schlag mit Wucht entgegenschlagen; Ziele zu weit außen halten; Deckung vergessen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Trainer empfohlen: Der Partner muss das Halten beherrschen."
+   },
+   "luecke": "Bestandstests punch_test_60s/_180s und Ausstattung «Sandsack oder Pratzen» ohne passende Übung.",
+   "anlass": [
+    {
+     "quelle": "Wikipedia «Bob and weave» (nur Suchtreffer)",
+     "url": "https://en.wikipedia.org/wiki/Bob_and_weave"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "anlass_schwach": true,
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 27,
+   "id_vorschlag": "VORSCHLAG_SLIP",
+   "name": "Seitliches Ausweichen (Slip)",
+   "name_en": "Slip",
+   "aliases": [
+    "Meidbewegung seitlich"
+   ],
+   "gruppe": "Schlag und Ausweichen",
+   "category": "COND",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Rumpf, Beine",
+   "beschreibung": "Aus der Kampfstellung Kopf und Schulter knapp neben die gedachte Schlaglinie drehen, das Gewicht leicht verlagern und zurückkehren. Der Blick bleibt beim Gegenüber.",
+   "errors": "Aus dem Nacken statt aus Rumpf und Knien; zu großer Ausschlag; Hände sinken.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Ohne Kontakt; mit Partner Aufsicht."
+   },
+   "luecke": "Keine Meidbewegung im Bestand.",
+   "anlass": [
+    {
+     "quelle": "Wikipedia «Slipping» (nur Suchtreffer)",
+     "url": "https://en.wikipedia.org/wiki/Slipping"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 28,
+   "id_vorschlag": "VORSCHLAG_ABTAUCHEN_ROLLEN",
+   "name": "Abtauchen und Rollen",
+   "name_en": "Bob and weave",
+   "aliases": [
+    "Bob and weave",
+    "Roll under"
+   ],
+   "gruppe": "Schlag und Ausweichen",
+   "category": "COND",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "rounds",
+    "work_s_or_reps",
+    "rest_s"
+   ],
+   "caution": [
+    "knee_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Beine, Rumpf",
+   "beschreibung": "Die Knie beugen und unter einer gedachten Schlagbahn hindurch von einer Seite zur anderen wechseln. Der Oberkörper bleibt aufrecht, die Hände bleiben oben. Eine gespannte Leine auf Schulterhöhe hilft bei der Orientierung.",
+   "errors": "Aus der Hüfte vorbeugen; Blick zum Boden; Füße parallel.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Ohne Kontakt."
+   },
+   "luecke": "Keine Meidbewegung im Bestand.",
+   "anlass": [
+    {
+     "quelle": "Wikipedia «Bob and weave» (nur Suchtreffer)",
+     "url": "https://en.wikipedia.org/wiki/Bob_and_weave"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 29,
+   "id_vorschlag": "VORSCHLAG_SIT_OUT",
+   "name": "Sit-through (Durchschieben aus dem Vierfüßerstand)",
+   "name_en": "Sit-through",
+   "aliases": [
+    "Sit-out (ähnlich)",
+    "Kick-through"
+   ],
+   "gruppe": "Boden und Aufstehen",
+   "category": "BW",
+   "patterns": [
+    "CONDITIONING_CYCLIC_MIXED"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Rumpf, Schultern",
+   "beschreibung": "Aus dem Vierfüßerstand mit schwebenden Knien eine Hand lösen und das Bein der Gegenseite unter dem Körper hindurch zur freien Seite strecken. Über denselben Weg zurück in den Stand auf Händen und Füßen, dann die Seite wechseln.",
+   "errors": "Stützhand steht zu weit vor der Schulter; Bein wird geworfen statt geführt; Atem stockt beim Wechsel.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Einzelübung."
+   },
+   "luecke": "Bear Crawl und Mountain Climbers vorhanden, Sit-out nicht.",
+   "anlass": [
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:sit-through",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 30,
+   "id_vorschlag": "VORSCHLAG_GRANBY",
+   "name": "Granby-Rolle",
+   "name_en": "Granby roll",
+   "aliases": [
+    "Schulterrolle am Boden"
+   ],
+   "gruppe": "Boden und Aufstehen",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_mat"
+   ],
+   "complexity": "HIGH",
+   "coachGate": "COACH_REQUIRED",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "cervical_load",
+    "shoulder_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Rumpf, Schultergürtel",
+   "beschreibung": "Aus dem Sitz seitlich über die obere Schulterpartie abrollen und auf der anderen Seite wieder in die Ausgangshaltung kommen. Der Kopf wird zur Seite genommen, der Körper bleibt eng. Die Last auf den Schultern halten, nie auf Kopf oder Nacken.",
+   "errors": "Auf dem Nacken rollen; gestreckte Beine bremsen die Drehung; Schwung ohne Kontrolle.",
+   "aufsicht": {
+    "noetig": true,
+    "grund": "Drehung nahe der Halswirbelsäule: nur mit Trainer, unter 18 Jahren nur im angeleiteten Training."
+   },
+   "luecke": "Keine Bodenrolle im Bestand.",
+   "anlass": [
+    {
+     "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
+     "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+  },
+  {
+   "rang": 31,
+   "id_vorschlag": "VORSCHLAG_PLATE_PINCH",
+   "name": "Scheiben-Pinchgriff halten",
+   "name_en": "Plate pinch hold",
+   "aliases": [
+    "Pinch Grip"
+   ],
+   "gruppe": "Griff",
+   "category": "STR_ACC",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_plate"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "load_kg",
+    "rest_s"
+   ],
+   "caution": [
+    "elbow_grip_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Daumen, Unterarme",
+   "beschreibung": "Eine glatte Scheibe oder zwei Scheiben, deren glatte Seiten nach außen zeigen, im Stand mit gestrecktem Arm zwischen Daumen und Fingern halten. Ablegen, solange der Griff noch sicher ist. Die Füße stehen neben der Fallbahn.",
+   "errors": "Scheiben verrutschen gegeneinander; Schulter zieht zur Last hinunter; Handgelenk knickt ab.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Fallende Last."
+   },
+   "luecke": "Bestandstest grip_strength vorhanden, Übungsdatenbank ohne Griffübung außer Farmers Walk.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Plate_Pinch",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "wger",
+     "kennung": "1430",
+     "url": "https://wger.de/api/v2/exerciseinfo/1430/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:plate-pinch",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 32,
+   "id_vorschlag": "VORSCHLAG_WRIST_ROLLER",
+   "name": "Handgelenkroller",
+   "name_en": "Wrist roller",
+   "aliases": [
+    "Aufrollen"
+   ],
+   "gruppe": "Griff",
+   "category": "STR_ACC",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_wrist_roller"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "load_kg",
+    "rest_s"
+   ],
+   "caution": [
+    "elbow_grip_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Unterarme",
+   "beschreibung": "An einem Stab hängt ein Gewicht an einer Schnur. Die Hände drehen den Stab abwechselnd und wickeln die Schnur auf, danach wird sie ebenso Zug um Zug wieder abgewickelt.",
+   "errors": "Gewicht fällt beim Abwickeln durch; Oberkörper lehnt sich zurück; ganze Arme statt Handgelenke drehen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Bestandstest grip_strength vorhanden, Übungsdatenbank ohne Griffübung außer Farmers Walk.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Wrist_Roller",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "wger",
+     "kennung": "2740",
+     "url": "https://wger.de/api/v2/exerciseinfo/2740/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:wrist-roller",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 33,
+   "id_vorschlag": "VORSCHLAG_HANDGELENK_BEUGEN",
+   "name": "Handgelenkbeugen",
+   "name_en": "Wrist curl",
+   "aliases": [
+    "Unterarmcurl"
+   ],
+   "gruppe": "Griff",
+   "category": "STR_ACC",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_dumbbell",
+    "eq_barbell"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "load_kg",
+    "rest_s"
+   ],
+   "caution": [
+    "elbow_grip_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Unterarmbeuger",
+   "beschreibung": "Im Sitzen ruhen die Unterarme auf den Oberschenkeln oder einer Bank, die Handflächen zeigen nach oben. Die Hände hängen über den Rand, senken das Gewicht und heben es durch Beugen der Handgelenke wieder an.",
+   "errors": "Halbe Bewegung; Ellenbogen wandern nach vorn; Stange liegt nur in den Fingerspitzen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Bestandstest grip_strength vorhanden, Übungsdatenbank ohne Griffübung außer Farmers Walk.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "51",
+     "url": "https://wger.de/api/v2/exerciseinfo/51/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:dumbbell-wrist-curl",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 34,
+   "id_vorschlag": "VORSCHLAG_HANDGELENK_STRECKEN",
+   "name": "Handgelenkstrecken",
+   "name_en": "Reverse wrist curl",
+   "aliases": [
+    "Reverse Wrist Curl"
+   ],
+   "gruppe": "Griff",
+   "category": "STR_ACC",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_dumbbell",
+    "eq_barbell"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "load_kg",
+    "rest_s"
+   ],
+   "caution": [
+    "elbow_grip_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Unterarmstrecker",
+   "beschreibung": "Im Sitzen ruhen die Unterarme auf den Oberschenkeln oder einer Bank, die Handrücken zeigen nach oben. Die Hände senken das Gewicht und heben es durch Strecken der Handgelenke langsam wieder an.",
+   "errors": "Schwung aus dem Oberkörper; Griff lockert sich in der unteren Stellung; Handgelenk weicht zur Seite aus.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Bestandstest grip_strength vorhanden, Übungsdatenbank ohne Griffübung außer Farmers Walk.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "48",
+     "url": "https://wger.de/api/v2/exerciseinfo/48/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:barbell-reverse-wrist-curl",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 35,
+   "id_vorschlag": "VORSCHLAG_PRO_SUPINATION",
+   "name": "Unterarmdrehung mit Hebel",
+   "name_en": "Pronation / supination",
+   "aliases": [
+    "Hammerdrehen"
+   ],
+   "gruppe": "Griff",
+   "category": "STR_ACC",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_dumbbell"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "load_kg",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "elbow_grip_load"
+   ],
+   "transferDefault": "RELATED",
+   "hauptmuskel": "Unterarmdreher",
+   "beschreibung": "Der Unterarm liegt auf Bank oder Oberschenkel, die Hand hält eine Kurzhantel, die nur auf einer Seite beladen ist. Den Unterarm langsam nach innen und außen drehen, der Ellenbogen bleibt liegen.",
+   "errors": "Bewegung aus der Schulter; Schwungholen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Bestandstest grip_strength vorhanden, Übungsdatenbank ohne Griffübung außer Farmers Walk.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Dumbbell_Lying_Pronation",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "wger",
+     "kennung": "2736",
+     "url": "https://wger.de/api/v2/exerciseinfo/2736/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-rehab-exercises",
+     "kennung": "ex-forearm-pronation-supination",
+     "url": "https://github.com/cutemo0953/open-rehab-exercises",
+     "lizenz_eintrag": "CC BY 4.0"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "anlass_schwach": true,
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 36,
+   "id_vorschlag": "VORSCHLAG_WIPERS",
+   "name": "Scheibenwischer (Beine seitlich führen)",
+   "name_en": "Windshield wipers",
+   "aliases": [
+    "Wipers"
+   ],
+   "gruppe": "Rumpfrotation",
+   "category": "CORE",
+   "patterns": [
+    "ROTATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "lumbar_trunk_load"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "schräge Bauchmuskeln",
+   "beschreibung": "In Rückenlage die Arme seitlich ausbreiten und die Beine anheben. Die Beine geschlossen langsam zu einer Seite senken, zurück zur Mitte und zur anderen Seite führen. Mit gebeugten Knien ist die Übung leichter.",
+   "errors": "Beine fallen zur Seite; Schultergürtel dreht mit; Beine sinken tiefer, als sich der Rücken ruhig halten lässt.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Rumpfbelastung beachten."
+   },
+   "luecke": "Bodennahe Rumpfrotation fehlt.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "1743",
+     "url": "https://wger.de/api/v2/exerciseinfo/1743/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:bent-knee-iron-cross",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "anlass_schwach": true,
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 37,
+   "id_vorschlag": "VORSCHLAG_V_UP",
+   "name": "Klappmesser (V-Up)",
+   "name_en": "V-up",
+   "aliases": [
+    "Jackknife"
+   ],
+   "gruppe": "Rumpf",
+   "category": "CORE",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "lumbar_trunk_load"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "gerade Bauchmuskeln",
+   "beschreibung": "Rückenlage, Arme über dem Kopf, Beine lang. Rumpf und Beine heben sich zur selben Zeit, sodass die Hände Richtung Füße greifen und das Gesäß die Auflage bildet. Wer die gestreckte Form noch nicht halten kann, beugt die Knie.",
+   "errors": "Beine und Rumpf kommen nacheinander hoch; Atem wird über mehrere Wiederholungen angehalten; Rückweg wird fallen gelassen statt gebremst.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Rumpfbelastung beachten."
+   },
+   "luecke": "Kein dynamisches Klappmesser im Bestand.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "2689",
+     "url": "https://wger.de/api/v2/exerciseinfo/2689/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:tuck-v-up",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    },
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Jackknife_Sit-Up",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "neu formuliert nach möglichem Verdacht"
+  },
+  {
+   "rang": 38,
+   "id_vorschlag": "VORSCHLAG_BAND_PULL_APART",
+   "name": "Band auseinanderziehen",
+   "name_en": "Band pull-apart",
+   "aliases": [
+    "Pull-Apart"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_resistance_band"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "hintere Schulter, Schulterblattmuskeln",
+   "beschreibung": "Im Stand ein Band mit beiden Händen vor der Brust halten, die Arme sind lang. Die Hände gleichmäßig nach außen führen, bis das Band nahe an der Brust ist. Unter Spannung wieder nach vorn kommen.",
+   "errors": "Band schnellt zurück; eine Seite zieht stärker; Kopf schiebt nach vorn.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Nur Face Pull vorhanden.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Band_Pull_Apart",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "wger",
+     "kennung": "1380",
+     "url": "https://wger.de/api/v2/exerciseinfo/1380/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:band-pull-apart",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 39,
+   "id_vorschlag": "VORSCHLAG_AUSSENROTATION_BAND",
+   "name": "Schulter-Außenrotation mit Band",
+   "name_en": "Band external rotation",
+   "aliases": [
+    "External Rotation mit Band"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_resistance_band"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Außenrotatoren",
+   "beschreibung": "Seitlich zur Bandbefestigung stehen, der Oberarm liegt am Rumpf und der Ellenbogen ist rechtwinklig gebeugt. Die Hand gegen den Bandzug vom Bauch weg nach außen führen und langsam zurückkommen.",
+   "errors": "Band hängt in der Ausgangsstellung ohne Spannung; Hand schnellt auf dem Rückweg zurück; Ellenbogen löst sich vom Rumpf.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Bei Schulterbeschwerden fachlich abklären."
+   },
+   "luecke": "Keine gezielte Rotatorenübung im Bestand.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "External_Rotation_with_Band",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "neu formuliert nach möglichem Verdacht"
+  },
+  {
+   "rang": 40,
+   "id_vorschlag": "VORSCHLAG_SCAPULA_PUSHUP",
+   "name": "Schulterblatt-Liegestütz",
+   "name_en": "Scapular push-up",
+   "aliases": [
+    "Serratus Push-up"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "vorderer Sägemuskel",
+   "beschreibung": "Im Liegestütz mit gestreckten Armen den Brustkorb zwischen den Schultern leicht sinken lassen und danach wieder nach oben schieben. Nur die Schulterblätter bewegen sich, Rumpf und Arme bleiben fest.",
+   "errors": "Bewegung ist hastig und kaum sichtbar; Kopf nickt mit; Hände stehen zu weit vor den Schultern.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Keine Schulterblattkontrolle im Bestand.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "2681",
+     "url": "https://wger.de/api/v2/exerciseinfo/2681/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:scapular-push-up",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 41,
+   "id_vorschlag": "VORSCHLAG_PRONE_YTW",
+   "name": "Y-T-W in Bauchlage",
+   "name_en": "Prone Y-T-W raise",
+   "aliases": [
+    "YTWL"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "untere und mittlere Trapezmuskeln",
+   "beschreibung": "In Bauchlage die Arme knapp vom Boden heben: zuerst schräg nach oben (Y), dann seitlich (T), dann mit gebeugten Ellenbogen am Körper (W). Der Blick geht zum Boden, der Nacken bleibt lang.",
+   "errors": "Brustkorb hebt mit ab; Arme werden hochgeworfen; Buchstaben gehen ohne Pause ineinander über.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Fehlt neben Superman.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "2454",
+     "url": "https://wger.de/api/v2/exerciseinfo/2454/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:prone-y-t-w-raise",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 42,
+   "id_vorschlag": "VORSCHLAG_WALL_SLIDE",
+   "name": "Wandgleiten der Arme",
+   "name_en": "Wall slide",
+   "aliases": [
+    "Serratus Wall Slide"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load",
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Schultergürtel",
+   "beschreibung": "Mit dem Gesicht zur Wand stehen und beide Unterarme anlegen. Die Unterarme langsam nach oben gleiten lassen, so weit der Rumpf ruhig bleibt, und wieder zurückführen.",
+   "errors": "Bauch schiebt zur Wand; Arme gleiten ungleich hoch; Bewegung wird mit Druck erzwungen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Fehlt im Bestand.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "716",
+     "url": "https://wger.de/api/v2/exerciseinfo/716/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:wall-slide",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    },
+    {
+     "quelle": "open-rehab-exercises",
+     "kennung": "ex-wall-slides",
+     "url": "https://github.com/cutemo0953/open-rehab-exercises",
+     "lizenz_eintrag": "CC BY 4.0"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "anlass_schwach": true,
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 43,
+   "id_vorschlag": "VORSCHLAG_CLAMSHELL",
+   "name": "Muschel (Clamshell)",
+   "name_en": "Clamshell",
+   "aliases": [
+    "Hüft-Außenrotation liegend"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight",
+    "eq_resistance_band"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "seitliches Gesäß",
+   "beschreibung": "Auf der Seite liegen, Hüfte und Knie sind angewinkelt, die Fersen berühren sich. Das obere Bein aus der Hüfte aufdrehen und wieder schließen. Das Becken steht dabei senkrecht zum Boden.",
+   "errors": "Oberkörper kippt mit; Bewegung wird mit Schwung geholt; Bein fällt ungebremst zurück.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Registry ohne Abduktionsübung; der Trainingslog-Katalog führt nur die Abduktoren-Maschine.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "1823",
+     "url": "https://wger.de/api/v2/exerciseinfo/1823/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:clamshell",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    },
+    {
+     "quelle": "open-rehab-exercises",
+     "kennung": "ex-clam-shell",
+     "url": "https://github.com/cutemo0953/open-rehab-exercises",
+     "lizenz_eintrag": "CC BY 4.0"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 44,
+   "id_vorschlag": "VORSCHLAG_BAND_SEITSCHRITTE",
+   "name": "Seitschritte mit Miniband",
+   "name_en": "Lateral band walk",
+   "aliases": [
+    "Lateral Band Walk"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_resistance_band"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "seitliches Gesäß",
+   "beschreibung": "Ein kurzes Band liegt oberhalb der Knie oder um die Knöchel. Mit leicht gebeugten Knien seitwärts gehen: Ein Bein öffnet den Schritt, das andere folgt nur so weit, dass das Band straff bleibt.",
+   "errors": "Schritte werden zu groß; Fußspitzen drehen nach außen; Hüfte richtet sich beim Gehen auf.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Fehlt im Bestand.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Monster_Walk",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:banded-monster-walk",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "anlass_schwach": true,
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 45,
+   "id_vorschlag": "VORSCHLAG_EINBEINSTAND",
+   "name": "Einbeinstand",
+   "name_en": "Single-leg balance",
+   "aliases": [
+    "Balance einbeinig"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "REPS_TIME"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "side",
+    "rest_s"
+   ],
+   "caution": [],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Fuß- und Hüftmuskulatur",
+   "beschreibung": "Neben einer Wand auf einem Bein stehen und das andere Bein frei anheben. Das Standbein ist nicht durchgedrückt, der Fuß trägt an Ferse und Vorfuß. Augen schließen oder ein weicher Untergrund machen die Aufgabe schwerer.",
+   "errors": "Zehen krallen sich in den Boden; Standknie ist durchgedrückt; Augen werden geschlossen, bevor der Stand ruhig ist.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Wand oder festen Halt neben sich haben."
+   },
+   "luecke": "Keine Gleichgewichtsübung im Bestand.",
+   "anlass": [
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:single-leg-stance",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    },
+    {
+     "quelle": "open-rehab-exercises",
+     "kennung": "ex-single-leg-balance",
+     "url": "https://github.com/cutemo0953/open-rehab-exercises",
+     "lizenz_eintrag": "CC BY 4.0"
+    },
+    {
+     "quelle": "wger",
+     "kennung": "2667",
+     "url": "https://wger.de/api/v2/exerciseinfo/2667/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 46,
+   "id_vorschlag": "VORSCHLAG_HIP_AIRPLANE",
+   "name": "Hüft-Flugzeug",
+   "name_en": "Hip airplane",
+   "aliases": [
+    "Hip Airplane"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM",
+    "ROTATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Gesäß",
+   "beschreibung": "Auf einem Bein stehen, den Oberkörper nach vorn neigen und das freie Bein nach hinten strecken. Das Becken über dem Standbein langsam zur Seite öffnen und wieder zum Boden schließen. Zu Beginn eine Hand an der Wand lassen.",
+   "errors": "Freies Bein sinkt ab; Standfuß kippt nach innen; Schultern drehen, das Becken bleibt stehen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Halt bereitstellen."
+   },
+   "luecke": "Standbeinrotation fehlt.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "2447",
+     "url": "https://wger.de/api/v2/exerciseinfo/2447/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:hip-airplane",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 47,
+   "id_vorschlag": "VORSCHLAG_COSSACK",
+   "name": "Kosaken-Kniebeuge",
+   "name_en": "Cossack squat",
+   "aliases": [
+    "Seitliche Tiefkniebeuge"
+   ],
+   "gruppe": "Beweglichkeit",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM",
+    "SQUAT_KNEE_DOMINANT"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "knee_load",
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Adduktoren, Gesäß",
+   "beschreibung": "In sehr breitem Stand das Gewicht auf ein Bein verlagern und in die tiefe Hocke gehen. Das andere Bein bleibt lang, die Fußspitze zeigt nach oben. Über die Mitte zur anderen Seite wechseln.",
+   "errors": "Stand ist zu schmal; Knie zeigt in eine andere Richtung als der Fuß; Tiefe wird mit Schwung geholt.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Nur im beherrschten Bereich."
+   },
+   "luecke": "Frontale Hüftbeweglichkeit fehlt.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "1407",
+     "url": "https://wger.de/api/v2/exerciseinfo/1407/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:cossack-squat",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 48,
+   "id_vorschlag": "VORSCHLAG_ADDUKTOR_ROCKBACK",
+   "name": "Adduktoren-Rückschieben",
+   "name_en": "Quadruped adductor rockback",
+   "aliases": [
+    "Adductor Rockback"
+   ],
+   "gruppe": "Beweglichkeit",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "DURATION_ROM"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Adduktoren",
+   "beschreibung": "Auf Händen und einem Knie stützen, das andere Bein seitlich ausstrecken. Das Gesäß Richtung Ferse schieben, bis innen am gestreckten Bein ein leichter Zug entsteht, dann wieder nach vorn kommen.",
+   "errors": "Rücken wird rund; Bewegung federt am Ende; Zug wird bis in den Schmerz gesteigert.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Fehlt im Bestand.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "2614",
+     "url": "https://wger.de/api/v2/exerciseinfo/2614/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:quadruped-adductor-rockback",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 49,
+   "id_vorschlag": "VORSCHLAG_SCHMETTERLING",
+   "name": "Schmetterlingsdehnung",
+   "name_en": "Butterfly stretch",
+   "aliases": [
+    "Adduktorendehnung sitzend"
+   ],
+   "gruppe": "Beweglichkeit",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "DURATION_ROM"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "rest_s"
+   ],
+   "caution": [
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Adduktoren",
+   "beschreibung": "Auf dem Boden sitzen, die Fußsohlen liegen aneinander und die Knie sind seitlich abgelegt. Das Becken aufrichten und den Oberkörper mit langem Rücken ein wenig nach vorn neigen.",
+   "errors": "Hände drücken die Knie nach unten; Becken kippt nach hinten; Haltung wird trotz Schmerz fortgesetzt.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Fehlt im Bestand.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "1843",
+     "url": "https://wger.de/api/v2/exerciseinfo/1843/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:butterfly-stretch",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 50,
+   "id_vorschlag": "VORSCHLAG_HAMSTRING_DEHNUNG",
+   "name": "Dehnung der Oberschenkelrückseite",
+   "name_en": "Hamstring stretch",
+   "aliases": [
+    "Beinrückseite dehnen"
+   ],
+   "gruppe": "Beweglichkeit",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "DURATION_ROM"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "hamstring_high_tension",
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "hintere Oberschenkel",
+   "beschreibung": "Im Sitzen ein Bein ausstrecken und den Oberkörper aus der Hüfte nach vorn neigen, bis hinten am Oberschenkel ein leichter Zug entsteht. Im Liegen stattdessen das gestreckte Bein mit einem Handtuch oder Gurt heranführen.",
+   "errors": "Zug wird bis in den Schmerz gesteigert; Becken kippt nach hinten; Position wird ruckartig verlassen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Keine statische Dehnung der Rückseite im Bestand.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Hamstring_Stretch",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:seated-active-hamstring-stretch",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    },
+    {
+     "quelle": "open-rehab-exercises",
+     "kennung": "ex-hamstring-stretch",
+     "url": "https://github.com/cutemo0953/open-rehab-exercises",
+     "lizenz_eintrag": "CC BY 4.0"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 51,
+   "id_vorschlag": "VORSCHLAG_THREAD_NEEDLE",
+   "name": "Nadel einfädeln",
+   "name_en": "Thread the needle",
+   "aliases": [
+    "Brustwirbelrotation im Vierfüßler"
+   ],
+   "gruppe": "Beweglichkeit",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM",
+    "ROTATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "DURATION_ROM"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "oberer Rücken",
+   "beschreibung": "Im Vierfüßerstand einen Arm unter dem Körper zur Gegenseite schieben, die Schulter sinkt Richtung Boden. Danach denselben Arm zur Decke öffnen, der Blick folgt der Hand.",
+   "errors": "Hüfte wandert zur Seite; Gewicht auf dem Nacken; hastig.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Ergänzt Open Book.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "2776",
+     "url": "https://wger.de/api/v2/exerciseinfo/2776/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 52,
+   "id_vorschlag": "VORSCHLAG_LAT_DEHNUNG",
+   "name": "Lat- und Schulterdehnung kniend",
+   "name_en": "Kneeling lat stretch",
+   "aliases": [
+    "Bench Prayer Stretch"
+   ],
+   "gruppe": "Beweglichkeit",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM"
+   ],
+   "equipment": [
+    "eq_bodyweight",
+    "eq_box"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "DURATION_ROM"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load",
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Latissimus",
+   "beschreibung": "Vor einer Bank oder einem Kasten knien und beide Ellenbogen darauf ablegen. Das Becken nach hinten schieben und den Oberkörper zwischen den Armen sinken lassen, bis seitlich am Rücken ein leichter Zug entsteht.",
+   "errors": "Unterer Rücken hängt durch; Schmerz in der Schulter wird übergangen; Ellenbogen rutschen von der Auflage.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Fehlt im Bestand.",
+   "anlass": [
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:bench-prayer-stretch",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "anlass_schwach": true,
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 53,
+   "id_vorschlag": "VORSCHLAG_INCHWORM",
+   "name": "Raupengang (Inchworm)",
+   "name_en": "Inchworm",
+   "aliases": [
+    "Walkout"
+   ],
+   "gruppe": "Beweglichkeit",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM",
+    "ANTI_EXTENSION_STABILITY"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Ganzkörper",
+   "beschreibung": "Aus dem Stand die Hände vor den Füßen aufsetzen und in den Liegestütz vorlaufen. Danach mit kleinen Schritten die Füße zu den Händen führen und aufrichten.",
+   "errors": "Hüfte sackt durch; Hände zu weit; Luft anhalten.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Fehlt im Bestand.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Inchworm",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:plank-walkout",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 54,
+   "id_vorschlag": "VORSCHLAG_HANDGELENK_MOBI",
+   "name": "Handgelenk-Mobilisation",
+   "name_en": "Wrist circles and rocks",
+   "aliases": [
+    "Handgelenkkreisen"
+   ],
+   "gruppe": "Beweglichkeit",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "DURATION_ROM"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "rest_s"
+   ],
+   "caution": [
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Unterarme",
+   "beschreibung": "Die Handgelenke locker in beide Richtungen kreisen. Danach im Vierfüßerstand die Hände flach aufsetzen und das Gewicht mit leichtem Druck vor- und zurückwiegen.",
+   "errors": "Volle Last auf kalten Gelenken; in Schmerz hineinbewegen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Keine Handgelenkvorbereitung im Bestand.",
+   "anlass": [
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Wrist_Circles",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "wger",
+     "kennung": "2543",
+     "url": "https://wger.de/api/v2/exerciseinfo/2543/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:wrist-circle",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 55,
+   "id_vorschlag": "VORSCHLAG_NACKEN_MOBI",
+   "name": "Nacken-Mobilisation",
+   "name_en": "Neck mobility",
+   "aliases": [
+    "Nackenbewegungen"
+   ],
+   "gruppe": "Beweglichkeit",
+   "category": "MOB",
+   "patterns": [
+    "MOBILITY_ROM"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "DURATION_ROM"
+   ],
+   "parameters": [
+    "sets",
+    "duration_s",
+    "rest_s"
+   ],
+   "caution": [
+    "cervical_load",
+    "avoid_forced_rom"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "Halsmuskeln",
+   "beschreibung": "Im Sitzen den Kopf langsam beugen, strecken, drehen und zur Seite neigen, eine Richtung nach der anderen. Nur so weit gehen, wie es ohne Druck möglich ist. Bei Schwindel, Schmerz oder Kribbeln aufhören.",
+   "errors": "Schnelles Kreisen; mit den Händen nachziehen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Bei Schwindel oder Schmerz abbrechen."
+   },
+   "luecke": "Im Bestand gibt es keine einzige Nackenübung; die Muskelgruppe «neck» führt nur Shrugs.",
+   "anlass": [
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:neck-rotation-stretch",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    },
+    {
+     "quelle": "free-exercise-db",
+     "kennung": "Side_Neck_Stretch",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 56,
+   "id_vorschlag": "VORSCHLAG_LANDMINE_PRESS",
+   "name": "Landmine-Drücken einarmig",
+   "name_en": "Landmine press",
+   "aliases": [
+    "Schräges Drücken"
+   ],
+   "gruppe": "Kraft",
+   "category": "STR_ACC",
+   "patterns": [
+    "VERTICAL_PUSH",
+    "ANTI_ROTATION"
+   ],
+   "equipment": [
+    "eq_landmine"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "EXTERNAL_LOAD"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "load_kg",
+    "side",
+    "rest_s"
+   ],
+   "caution": [
+    "shoulder_load"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "vordere Schulter, Trizeps",
+   "beschreibung": "Eine Langhantel ist am Boden verankert, das freie Ende liegt in einer Hand vor der Schulter. Die Stange schräg nach vorn oben drücken und kontrolliert zurückführen. Der Rumpf dreht nicht mit.",
+   "errors": "Hohlkreuz; Rumpf dreht unkontrolliert; Stange rutscht aus der Halterung.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Verankerung prüfen."
+   },
+   "luecke": "Nur Landmine-Rotation vorhanden.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "346",
+     "url": "https://wger.de/api/v2/exerciseinfo/346/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:landmine-press",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 57,
+   "id_vorschlag": "VORSCHLAG_TIBIALIS",
+   "name": "Fußheben (Schienbeinmuskel)",
+   "name_en": "Tibialis raise",
+   "aliases": [
+    "Dorsalextension"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "LOW",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "vorderer Schienbeinmuskel",
+   "beschreibung": "Mit dem Rücken an eine Wand lehnen, die Füße stehen ein Stück davor. Die Vorfüße anheben, die Fersen bleiben am Boden, und langsam wieder senken.",
+   "errors": "Gesäß löst sich; Schwung; nur die Zehen bewegen.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": ""
+   },
+   "luecke": "Nur Waden, kein Gegenspieler im Bestand.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "1200",
+     "url": "https://wger.de/api/v2/exerciseinfo/1200/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:tibialis-raise",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  },
+  {
+   "rang": 58,
+   "id_vorschlag": "VORSCHLAG_REVERSE_NORDIC",
+   "name": "Reverse Nordic",
+   "name_en": "Reverse Nordic curl",
+   "aliases": [
+    "Kniestrecker exzentrisch kniend"
+   ],
+   "gruppe": "Stabilisation",
+   "category": "BW",
+   "patterns": [
+    "ACCESSORY_ISOLATION"
+   ],
+   "equipment": [
+    "eq_bodyweight"
+   ],
+   "complexity": "MODERATE",
+   "coachGate": "SELF_GUIDED_WITH_CUES",
+   "loadTypes": [
+    "BODYWEIGHT"
+   ],
+   "parameters": [
+    "sets",
+    "reps",
+    "rest_s"
+   ],
+   "caution": [
+    "knee_load"
+   ],
+   "transferDefault": "GENERAL",
+   "hauptmuskel": "vorderer Oberschenkel",
+   "beschreibung": "Aufrecht knien, Oberschenkel und Rumpf bilden eine Linie. Den Körper als Einheit langsam nach hinten neigen und sich mit der vorderen Oberschenkelmuskulatur wieder aufrichten. Nur so weit gehen, wie die Linie hält.",
+   "errors": "Abknicken in der Hüfte; Fallenlassen; zu weit beim ersten Versuch.",
+   "aufsicht": {
+    "noetig": false,
+    "grund": "Kniebelastung beachten."
+   },
+   "luecke": "Nur Nordic Hamstring vorhanden.",
+   "anlass": [
+    {
+     "quelle": "wger",
+     "kennung": "909",
+     "url": "https://wger.de/api/v2/exerciseinfo/909/",
+     "lizenz_eintrag": "CC-BY-SA 4"
+    },
+    {
+     "quelle": "open-exercise",
+     "kennung": "oec:reverse-nordic-curl",
+     "url": "https://github.com/openexercise/open-exercise",
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    }
+   ],
+   "pruefstatus": "DRAFT_UNREVIEWED",
+   "uebernahmepruefung": "kein Verdacht"
+  }
+ ]
+}

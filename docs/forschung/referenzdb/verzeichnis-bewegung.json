@@ -57,6 +57,30 @@
    "kydon_stand": "src/components/ui/Sheet.tsx:37-73 vollständig; ohne diese Logik: StartSheet.tsx:102, FinishSheet.tsx:70, CameraCounter.tsx:647, CalibrationScreen.tsx:423, SetFeedbackSummary.tsx:40"
   },
   {
+   "id": "bw-fit3d",
+   "titel": "Fit3D",
+   "paket_nr": 4,
+   "feld": "Bewegungsanalyse",
+   "art": "datensatz",
+   "quelle": "fit3d.imar.ro",
+   "doi": null,
+   "url": "https://fit3d.imar.ro/",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "vorbehalt",
+   "lizenz_fundstelle": "https://fit3d.imar.ro/legal; /download («you have to be logged in»)",
+   "lizenz_urteil": "ausgeschlossen",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "lizenz_ausgeschlossen",
+   "grund": "Nur nichtkommerzielle Forschung, Konto nötig, keine Weitergabe. Die Angabe «offen» in der Projektliste stimmt nicht.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-projekt-005",
    "titel": "Kinovea",
    "paket_nr": 5,
@@ -244,6 +268,272 @@
    "geprueft_von": "ki_doppelt",
    "nutzen_urteil": "kein Bedarf",
    "kydon_stand": "src/domain/reactionTime.ts; src/features/tests/ReactionRunner.tsx; docs/reaktionszeit.md"
+  },
+  {
+   "id": "bw-sprunglandungen-innsbruck",
+   "titel": "Sechs Sprunglandungen nach VKB-Verletzung (Innsbruck)",
+   "paket_nr": 24,
+   "feld": "Reha/Sprung",
+   "art": "datensatz",
+   "quelle": "figshare.com",
+   "doi": "10.6084/m9.figshare.28890545.v1",
+   "url": "https://figshare.com/articles/dataset/_/28890545",
+   "version": "1",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "OAI dc:rights und DataCite; Artikel 10.1038/s41597-025-05934-5 «Data Records»; Figshare-API v2 license=null",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "ACL_questionnaires.xlsx",
+     "url": "https://figshare.com/articles/dataset/_/28890545",
+     "bytes": 21231,
+     "sha256": "98ed4dc2dc256134603619eef9a3a6f555a77af2645016dba31b19e1daab6b63"
+    },
+    {
+     "name": "labeling_CMJ.xlsx",
+     "url": "https://figshare.com/articles/dataset/_/28890545",
+     "bytes": 17846,
+     "sha256": "36a7e954933011938f06d4b63d7cca590cb01868eb7e3545bf4c02603dd9a260"
+    },
+    {
+     "name": "labeling_DJ.xlsx",
+     "url": "https://figshare.com/articles/dataset/_/28890545",
+     "bytes": 17972,
+     "sha256": "13ea221c737e8e4acf96f34b656b46793e49711fac83329a571e8ee42f1d64c4"
+    },
+    {
+     "name": "labeling_SLH_left.xlsx",
+     "url": "https://figshare.com/articles/dataset/_/28890545",
+     "bytes": 18393,
+     "sha256": "665088b3e0a426526698559afa90acb4b3a842cdd3ab58f201cf346cd56a3660"
+    },
+    {
+     "name": "labeling_SLH_right.xlsx",
+     "url": "https://figshare.com/articles/dataset/_/28890545",
+     "bytes": 18375,
+     "sha256": "131f91bd0808df85a693c9ec8cca2b9f559f3fa50211ab6922fea94cbd41140f"
+    },
+    {
+     "name": "participant_log.xlsx",
+     "url": "https://figshare.com/articles/dataset/_/28890545",
+     "bytes": 20739,
+     "sha256": "8291061610196121d11c341c7e90936e98ace9cbc1a857f7f7a2b2402a795e01"
+    },
+    {
+     "name": "figures.m",
+     "url": "https://figshare.com/articles/dataset/_/28890545",
+     "bytes": 4447,
+     "sha256": "4926c0de144da88c8b5ad6f7722287acaa234fb29d0b7c3f4b67cbccef418ea5"
+    },
+    {
+     "name": "description_markers.docx",
+     "url": "https://figshare.com/articles/dataset/_/28890545",
+     "bytes": 14650,
+     "sha256": "a6246297d4b861221e747f7c9740ec1a531862dbcd2b0fb36081139ddf3f6051"
+    },
+    {
+     "name": "jump24_c3d_manifest.txt (510 C3D)",
+     "url": "https://figshare.com/articles/dataset/_/28890545",
+     "bytes": 866583520,
+     "sha256": "12c890b7f191cdf69f6fa381e4092979ab6884b45a4e72048ee9944df33be0af"
+    }
+   ],
+   "zeilen": null,
+   "personen": 43,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "43 Personen, davon 22 ohne frühere Knieverletzung; je Geschlecht 10 bis 12. Unter der Mindestzahl, deshalb keine Werte.",
+   "tests": [
+    "countermovement_jump",
+    "drop_jump_rsi"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-uci-physio",
+   "titel": "UCI Physical Therapy Exercises",
+   "paket_nr": 25,
+   "feld": "Sensorik",
+   "art": "datensatz",
+   "quelle": "archive.ics.uci.edu",
+   "doi": "10.24432/C5JK60",
+   "url": "https://archive.ics.uci.edu/dataset/730",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Datensatzseite UCI, Abschnitt License",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "pte.zip",
+     "url": "https://archive.ics.uci.edu/dataset/730",
+     "bytes": 47879945,
+     "sha256": "cfc6459ee437f9f42ff7681480763ad7627279c527c44c60a0e3ed68bbb0af49"
+    }
+   ],
+   "zeilen": null,
+   "personen": 5,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Nur Bewegungssensoren von 5 Personen, kein Video und keine Gelenkpunkte: weder Vergleichswerte noch Prüfdaten für die Kamera.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-ui-prmd",
+   "titel": "UI-PRMD",
+   "paket_nr": 26,
+   "feld": "Bewegung/Reha",
+   "art": "datensatz",
+   "quelle": "www.idahofallshighered.org",
+   "doi": "10.5281/zenodo.23104965",
+   "url": "https://www.idahofallshighered.org/vakanski/ui-prmd.html",
+   "version": "Zenodo 2018-01-11",
+   "abruf": "2026-12-22",
+   "lizenz": "PDDL-1.0",
+   "lizenz_fundstelle": "Projektseite und README.md im Zenodo-Satz (Zenodo-Lizenzfeld leer)",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "README.md",
+     "url": "https://www.idahofallshighered.org/vakanski/ui-prmd.html",
+     "bytes": 8014,
+     "sha256": "d411dddc51dec53071934d2b164e5fcebff8b54eacd6c0eb55ef31441ee27868"
+    },
+    {
+     "name": "liste.tsv",
+     "url": "https://www.idahofallshighered.org/vakanski/ui-prmd.html",
+     "bytes": 286644,
+     "sha256": "f4d81a3c82b6db93d94b53c29e56997fb55623639c0f9a5ddd501c63036b281a"
+    },
+    {
+     "name": "m01_s01_e01_angles.txt",
+     "url": "https://www.idahofallshighered.org/vakanski/ui-prmd.html",
+     "bytes": 47611,
+     "sha256": "ea7c092e06c1efc5bfacf989547d703e6a85cf2e0c4b94bd1327138f229b4d7e"
+    },
+    {
+     "name": "m01_s01_e01_angles.txt",
+     "url": "https://www.idahofallshighered.org/vakanski/ui-prmd.html",
+     "bytes": 226315,
+     "sha256": "cea69438beb26e0c159eecf2c59b5db435afc4d3bb7d899d433b0eadcca1394b"
+    }
+   ],
+   "zeilen": null,
+   "personen": 10,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "10 gesunde Personen mit Gelenkpunkten: taugt höchstens als Prüfdaten für eine Wiederholungszählung, nicht als Vergleichswerte. Projektseite gesperrt, Kopie auf Zenodo geladen.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-uebungen-free-exercise-db",
+   "titel": "free-exercise-db",
+   "paket_nr": 37,
+   "feld": "Übungskatalog",
+   "art": "datensatz",
+   "quelle": "github.com",
+   "doi": null,
+   "url": "https://github.com/yuhonas/free-exercise-db",
+   "version": "a304abf2afcf2d2e89db658431f2a1ae52b5ebf1",
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "LICENSE, README.md Abschnitt «License & Attribution»",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [
+    {
+     "name": "exercises.json",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "bytes": 1026280,
+     "sha256": "92bc8e1dc8f083023edfdf3e10eae7e829e9f64d3d3631d7d268b438b38dc248"
+    }
+   ],
+   "zeilen": 897,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. Unlicense des Zusammenstellers sagt nichts über fremde Rechte; Herkunft laut README wrkout/exercises.json, dessen Textquelle nicht angegeben ist.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-uebungen-wger-oeffentliche-api",
+   "titel": "wger (öffentliche API)",
+   "paket_nr": 38,
+   "feld": "Übungskatalog",
+   "art": "datensatz",
+   "quelle": "wger.de",
+   "doi": null,
+   "url": "https://wger.de/api/v2/",
+   "version": "API, ohne Versionsnummer",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-SA-4.0",
+   "lizenz_fundstelle": "API-Felder license je exerciseinfo/translation/image/video; wger/core/fixtures/licenses.json; LICENSE.txt",
+   "lizenz_urteil": "ausgeschlossen",
+   "dateien": [
+    {
+     "name": "license.json",
+     "url": "https://wger.de/api/v2/",
+     "bytes": 750,
+     "sha256": "75e9ac1821939c2310143eb2955d3cb09793b7366bae257d6c662a385aba4c89"
+    },
+    {
+     "name": "language.json",
+     "url": "https://wger.de/api/v2/",
+     "bytes": 2941,
+     "sha256": "fb8ebad387f9d36fe2372dbf529ca51afaee54ecc917dd70556989a6c6b8036a"
+    },
+    {
+     "name": "equipment.json",
+     "url": "https://wger.de/api/v2/",
+     "bytes": 410,
+     "sha256": "300f095fa1f4543b0743a4ec26e2dbb55caabc97baf00034be9348183e15b68d"
+    },
+    {
+     "name": "muscle.json",
+     "url": "https://wger.de/api/v2/",
+     "bytes": 3998,
+     "sha256": "ea1badd943d9a59c04ce5e110b0673571865a002467869a741d08b293a4efa35"
+    },
+    {
+     "name": "exercisecategory.json",
+     "url": "https://wger.de/api/v2/",
+     "bytes": 231,
+     "sha256": "5ad836f8b5b1007d20036d41cf2549b49212fc832d0c1de1ab196986d1f94e66"
+    },
+    {
+     "name": "exerciseinfo.json",
+     "url": "https://wger.de/api/v2/",
+     "bytes": 2677330,
+     "sha256": "10e6924e54679f29044857ba7e97da5fa23c9a12d65f0e4a9db73f86b1bd2eb5"
+    },
+    {
+     "name": "exerciseimage.json",
+     "url": "https://wger.de/api/v2/",
+     "bytes": 225749,
+     "sha256": "784f91aa8fa709fd37c6101b6b3e17afa73e8e794a0d2e8dbc99d9d5d6d4dc47"
+    },
+    {
+     "name": "video.json",
+     "url": "https://wger.de/api/v2/",
+     "bytes": 77841,
+     "sha256": "6360d6b08eac7f5a2959ab326f0a0c4a59e959798645a5caf042a6c48f1ee42b"
+    }
+   ],
+   "zeilen": 988,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "lizenz_ausgeschlossen",
+   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. Überwiegend CC BY-SA. Code AGPL-3.0+ (nicht verwendet).",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
   },
   {
    "id": "bw-projekt-039",
@@ -759,6 +1049,73 @@
    "kydon_stand": "src/domain/reactionTime.ts; docs/reaktionszeit.md"
   },
   {
+   "id": "bw-laufband-kinematik",
+   "titel": "Running Injury Clinic Kinematic Dataset",
+   "paket_nr": 74,
+   "feld": "Gang/Lauf",
+   "art": "datensatz",
+   "quelle": "plus.figshare.com",
+   "doi": "10.25452/figshare.plus.24255795.v2",
+   "url": "https://plus.figshare.com/articles/dataset/_/24255795",
+   "version": "2",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Figshare+-API license; Artikel PMC11564798",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "README.txt",
+     "url": "https://plus.figshare.com/articles/dataset/_/24255795",
+     "bytes": 11153,
+     "sha256": "9f9d9c079e2aafa682fbd33e652358fc2eeb837e7a20a449f03da3c90c9d1552"
+    },
+    {
+     "name": "run_data_meta.csv",
+     "url": "https://plus.figshare.com/articles/dataset/_/24255795",
+     "bytes": 365451,
+     "sha256": "c6cabfdf1c728c2a035d8f491bbf6781159d3e13d4bb7c271c4952fed48142c7"
+    },
+    {
+     "name": "walk_data_meta.csv",
+     "url": "https://plus.figshare.com/articles/dataset/_/24255795",
+     "bytes": 395637,
+     "sha256": "62673b7bc007cfb0914d747e63b07d4bb9b4fbd284415c6d7928e543a9eff6d7"
+    }
+   ],
+   "zeilen": 3920,
+   "personen": 1798,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "1798 Personen, aber selbst gewähltes Laufbandtempo: kein KYDON-Test misst das. Verletzungsangaben sind Gesundheitsdaten und bleiben draussen.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-uebungen-open-rehab-exercises",
+   "titel": "open-rehab-exercises",
+   "paket_nr": 75,
+   "feld": "Übungskatalog",
+   "art": "datensatz",
+   "quelle": "github.com",
+   "doi": null,
+   "url": "https://github.com/cutemo0953/open-rehab-exercises",
+   "version": "e6b73ace2d07836d1a3363f4630214fea64128f1",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "LICENSE (doppelt: Inhalte CC BY 4.0, Code MIT)",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": 76,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. Reha nach Knie/Hand-OP u. a.; kaum Überschneidung.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
    "id": "bw-projekt-087",
    "titel": "DrawTactics",
    "paket_nr": 87,
@@ -975,6 +1332,30 @@
    "kydon_stand": "src/domain/testDay.ts:27 MAX_GROUP_SIZE wird nirgends benutzt; TestDayScreen.tsx:58 legt ohne Hinweis an"
   },
   {
+   "id": "bw-uebungen-open-exercise-catalogue",
+   "titel": "Open Exercise Catalogue",
+   "paket_nr": 97,
+   "feld": "Übungskatalog",
+   "art": "datensatz",
+   "quelle": "github.com",
+   "doi": null,
+   "url": "https://github.com/openexercise/open-exercise",
+   "version": "0726c59db524467306cdd2ac82762b61632d5a30",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-SA-4.0",
+   "lizenz_fundstelle": "catalogue/LICENSE, README.md, provenance je Datei",
+   "lizenz_urteil": "ausgeschlossen",
+   "dateien": [],
+   "zeilen": 822,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "lizenz_ausgeschlossen",
+   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. SA, aus wger abgeleitet (keine unabhängige zweite Quelle), ungeprüft. Schema/Vokabular Apache-2.0.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
    "id": "bw-projekt-099",
    "titel": "FineDiving",
    "paket_nr": 99,
@@ -1135,6 +1516,733 @@
    "geprueft_von": "ki_doppelt",
    "nutzen_urteil": "ausgeschlossen",
    "kydon_stand": "keine Entsprechung gesucht, weil ausgeschlossen"
+  },
+  {
+   "id": "bw-adduktion-hueftwinkel",
+   "titel": "Exzentrische Adduktion je Hüftwinkel",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.15783466",
+   "url": "https://zenodo.org/records/15783466",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "16 Personen, anderes Protokoll; nicht geladen.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-back-saver-kinder",
+   "titel": "MBSSRT Kinder 6–12",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "data.mendeley.com",
+   "doi": "10.17632/sw3s886gfn",
+   "url": "https://data.mendeley.com/datasets/sw3s886gfn",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Abgewandelter Back-Saver-Test ohne passenden KYDON-Test. Die Datei enthält Namen; sie wurde ungelesen gelöscht.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-backfit-rumpfausdauer",
+   "titel": "BACKFIT Rumpfausdauer",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.15689261",
+   "url": "https://zenodo.org/records/15689261",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Patientendaten bei Rückenschmerz: keine Vergleichsgruppe; nicht geladen.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-compound-hop",
+   "titel": "Compound hop index",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.10785384",
+   "url": "https://zenodo.org/records/10785384",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "vorbehalt",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "betreiber",
+   "grund": "Zugang nur auf Antrag.",
+   "tests": [
+    "single_leg_hop"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-copenhagen-biomechanik",
+   "titel": "Copenhagen-Adduktion Biomechanik",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.17863720",
+   "url": "https://zenodo.org/records/17863720",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "15 Personen mit Kraftmessgerät, kein Feldtest; nicht geladen.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-dropjump-rsi",
+   "titel": "RSI/DJ Dataset Plesa",
+   "paket_nr": null,
+   "feld": "Sprung",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.5558333",
+   "url": "https://zenodo.org/records/5558333",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Zenodo-Lizenzfeld",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "Dataset_RSIStudy_PlesaEtAl.xlsx",
+     "url": "https://zenodo.org/records/5558333",
+     "bytes": 15053,
+     "sha256": "23665d3475300893dc9ef80d3da2c587316ba5e1d0fb3baa7ae6ee774acee58c"
+    }
+   ],
+   "zeilen": null,
+   "personen": 40,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "40 Personen: unter der Mindestzahl; Fallhöhe und Geschlecht nicht dokumentiert.",
+   "tests": [
+    "drop_jump_rsi"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-fitness-kinder-xinjiang",
+   "titel": "Xinjiang Fitness Kinder (Dryad)",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "datadryad.org",
+   "doi": "10.5061/dryad.8qb118r",
+   "url": "https://datadryad.org/dataset/doi:10.5061/dryad.8qb118r",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC0-1.0",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "nicht_erreichbar",
+   "grund": "Abruf vom Archiv abgelehnt (403); laut Beschreibung 17 618 Kinder. Lohnt einen Abruf von Hand durch den Betreiber.",
+   "tests": [
+    "sit_and_reach_cm"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-hop-indien",
+   "titel": "Single-leg hop, Indien 18–23",
+   "paket_nr": null,
+   "feld": "Sprung",
+   "art": "datensatz",
+   "quelle": "data.mendeley.com",
+   "doi": "10.17632/xrr4mrphsv.1",
+   "url": "https://data.mendeley.com/datasets/xrr4mrphsv/1",
+   "version": "1",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Mendeley public-api data_licence",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "DATA AKSH 1.xlsx",
+     "url": "https://data.mendeley.com/datasets/xrr4mrphsv/1",
+     "bytes": 54499,
+     "sha256": "c50f3614c96df7c73ceb28abbf0333e0cd2f581d6b377a0fe983236cfbdc960e"
+    }
+   ],
+   "zeilen": 375,
+   "personen": 375,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Bei den Männern wiederholen 26 von 187 Zeilen vier Messwerte einer früheren Zeile, meist mit anderem Alter; der Seitenvergleich ist durchweg falsch gerechnet und die Einheit nicht genannt.",
+   "tests": [
+    "single_leg_hop"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-hop-nachwuchsfussball",
+   "titel": "Einbein-/Dreisprung Nachwuchsfussball",
+   "paket_nr": null,
+   "feld": "Sprung",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.19469588",
+   "url": "https://zenodo.org/records/19469588",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Zenodo-Lizenzfeld",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "Dataset_sym16020186_merged.xlsx",
+     "url": "https://zenodo.org/records/19469588",
+     "bytes": 16993,
+     "sha256": "cebc8dc971d2aec6e0c019358ceba63593ea8f492cb5b174ffe3120bcfe9032d"
+    }
+   ],
+   "zeilen": null,
+   "personen": 35,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "35 Personen: unter der Mindestzahl.",
+   "tests": [
+    "single_leg_hop"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-huefte-profifussball",
+   "titel": "Hüft-Ab-/Adduktion Profifussball (BORDaR)",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "doi.org",
+   "doi": "10.18746/bmth.data.00000593",
+   "url": "https://doi.org/10.18746/bmth.data.00000593",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "Keine Lizenzangabe beim Archiv, nicht geladen.",
+   "tests": [
+    "isometric_adduction_single_leg"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-huefte-rueckschlagsport",
+   "titel": "Hüft-ROM/Abduktionskraft Rückschlagsport",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "data.mendeley.com",
+   "doi": "10.17632/ymw68zrnhk",
+   "url": "https://data.mendeley.com/datasets/ymw68zrnhk",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "SPSS MASTER-jqnlFo.sav",
+     "url": "https://data.mendeley.com/datasets/ymw68zrnhk",
+     "bytes": 7905,
+     "sha256": "bd98600683be507d210167082f32640476464ffb2d749074d9f5d6c42c1bf4c6"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "41 Personen: unter der Mindestzahl; kein KYDON-Test für diese Hüftmasse.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-koala-hop",
+   "titel": "KOALA Single-leg hop",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.19702684",
+   "url": "https://zenodo.org/records/19702684",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "vorbehalt",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "betreiber",
+   "grund": "Zugang nur auf Antrag.",
+   "tests": [
+    "single_leg_hop"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-lunge-30-50",
+   "titel": "Weight-Bearing-Lunge, Erwachsene 30–50",
+   "paket_nr": null,
+   "feld": "Beweglichkeit",
+   "art": "datensatz",
+   "quelle": "data.mendeley.com",
+   "doi": "10.17632/s9k2p7x2wv",
+   "url": "https://data.mendeley.com/datasets/s9k2p7x2wv",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Mendeley public-api data_licence",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "Data Thesis Final.xlsx",
+     "url": "https://data.mendeley.com/datasets/s9k2p7x2wv",
+     "bytes": 43684,
+     "sha256": "2784cf88d303af97a8530208bedbef82673e262a541307d49af4b76c2923f5f4"
+    }
+   ],
+   "zeilen": 500,
+   "personen": 500,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "102 von 500 Zeilen sind exakte Kopien früherer Zeilen in allen Spalten. Bis die Herkunft geklärt ist, keine Werte.",
+   "tests": [
+    "ankle_dorsiflexion_deg"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-oberkoerper-y-balance",
+   "titel": "Upper Quarter Y-Balance, Normdaten",
+   "paket_nr": null,
+   "feld": "Schulter/Gleichgewicht",
+   "art": "datensatz",
+   "quelle": "figshare.com",
+   "doi": "10.6084/m9.figshare.5705479.v1",
+   "url": "https://figshare.com/articles/dataset/_/5705479",
+   "version": "1",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Figshare OAI dc:rights und DataCite; API v2 license=null",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "Normative data (Excluded).sav",
+     "url": "https://figshare.com/articles/dataset/_/5705479",
+     "bytes": 18512,
+     "sha256": "3fcf3a31e3b871b1f1c59f46810b7e2ba0f9698831975939584775696e888868"
+    }
+   ],
+   "zeilen": 95,
+   "personen": 95,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "95 Personen. Zurückgestellt: unklar, welche Spalte der Wertung der Autoren entspricht (bester oder mittlerer Versuch) und ob Stütz- oder Reicharm gemeint ist.",
+   "tests": [
+    "uq_y_balance_pct"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-polizeianwaerter",
+   "titel": "Körperliche Eignung Polizeianwärter",
+   "paket_nr": null,
+   "feld": "Kondition",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.23946553",
+   "url": "https://zenodo.org/records/23946553",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Zenodo-Lizenzfeld",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "Data set_article.xlsx",
+     "url": "https://zenodo.org/records/23946553",
+     "bytes": 79759,
+     "sha256": "a54f279f606791423321262b86b48432130f5642df98695a7d1dce1766298bfc"
+    }
+   ],
+   "zeilen": 552,
+   "personen": 552,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Unterarmstütz bei 180 s abgebrochen (448 von 552 am Deckel); beim Sit-and-Reach ist das Protokoll nicht dokumentiert.",
+   "tests": [
+    "sit_and_reach_cm",
+    "plank_hold"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-schulter-tennis",
+   "titel": "Passive Schulterrotation Tennis",
+   "paket_nr": null,
+   "feld": "Schulter",
+   "art": "datensatz",
+   "quelle": "data.mendeley.com",
+   "doi": "10.17632/n6mst95499",
+   "url": "https://data.mendeley.com/datasets/n6mst95499",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Mendeley public-api data_licence",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "Glenohumeral Passive Rotational Range of Motion Measurements of the Dominant & Non-Dominant Shoulder. Prior To & Following Serving & Groundstroke Tasks..xls",
+     "url": "https://data.mendeley.com/datasets/n6mst95499",
+     "bytes": 61440,
+     "sha256": "08189025471e6f717050624b24a9e1f043600193c6f36c539c3750169919ed1d"
+    }
+   ],
+   "zeilen": null,
+   "personen": 29,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "29 Personen: unter der Mindestzahl; Geschlecht und Alter fehlen.",
+   "tests": [
+    "shoulder_rom_deg"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-schulter-volleyball-handball",
+   "titel": "Schulter IR/ER Volleyball und Handball (Frauen)",
+   "paket_nr": null,
+   "feld": "Schulter",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.15600034",
+   "url": "https://zenodo.org/records/15600034",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Zenodo-Lizenzfeld",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "DataSet_ShoulderIRER_HandballVolleyball.xlsx",
+     "url": "https://zenodo.org/records/15600034",
+     "bytes": 42678,
+     "sha256": "032a348dd01a434044ae966490be9440d3ef43a8df08aad67af37d7cad776712"
+    }
+   ],
+   "zeilen": null,
+   "personen": 49,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "49 Frauen: unter der Mindestzahl.",
+   "tests": [
+    "shoulder_rom_deg",
+    "shoulder_er_ir_ratio"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-sitreach-dorsalflexion",
+   "titel": "Sit-and-Reach und Dorsalflexion, Reproduzierbarkeit",
+   "paket_nr": null,
+   "feld": "Beweglichkeit",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.22029635",
+   "url": "https://zenodo.org/records/22029635",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Zenodo-Lizenzfeld",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "StetchingReproducibilityStudy_RawData.xlsx",
+     "url": "https://zenodo.org/records/22029635",
+     "bytes": 17695,
+     "sha256": "8148ab06b4b1579fdf9b5265f45f8018ffaafec120576f7994750befea792420"
+    }
+   ],
+   "zeilen": null,
+   "personen": 26,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "26 Personen: unter der Mindestzahl; Nullpunkt der Messbox nicht genannt.",
+   "tests": [
+    "sit_and_reach_cm",
+    "ankle_dorsiflexion_deg"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-sportstudierende-valencia",
+   "titel": "Fitness-Feldtests Sportstudierende Valencia",
+   "paket_nr": null,
+   "feld": "Kondition",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.18190244",
+   "url": "https://zenodo.org/records/18190244",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Zenodo-Lizenzfeld und LICENSE/README (README: «Recommended: CC BY 4.0»)",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "CF_data_dictionary.csv",
+     "url": "https://zenodo.org/records/18190244",
+     "bytes": 1439,
+     "sha256": "8cb6691a183b682016492d18810ad855ed3f30cb7959ecea1ed8b1b84e982d73"
+    },
+    {
+     "name": "CF_dataset_final.csv",
+     "url": "https://zenodo.org/records/18190244",
+     "bytes": 14614,
+     "sha256": "93fafbe8a3c8f9f3cd1f227fc1bf35eeebac14f49bfe50ba5ea6b8d9eb1cdc2e"
+    },
+    {
+     "name": "CITATION.cff",
+     "url": "https://zenodo.org/records/18190244",
+     "bytes": 767,
+     "sha256": "bb2315c2eafe7f3b1594fba80b1475f15ff37477359abba396e7d37f06825f53"
+    },
+    {
+     "name": "LICENSE",
+     "url": "https://zenodo.org/records/18190244",
+     "bytes": 505,
+     "sha256": "7dbe6a7129b3596cd793c08dd7b2a212b5734d24b07236a46a9990d88c4cc9bd"
+    },
+    {
+     "name": "Protocolo.docx",
+     "url": "https://zenodo.org/records/18190244",
+     "bytes": 19174,
+     "sha256": "c14076484efba4d3066f63810da6b7e50fc70066646711cde2d6809310e0b032"
+    },
+    {
+     "name": "README.md",
+     "url": "https://zenodo.org/records/18190244",
+     "bytes": 3890,
+     "sha256": "aabb540f9f87d7da8aab09e846702d69e75c6c2e30c420182287ee308618e0d9"
+    },
+    {
+     "name": "README_DataMDPI.md",
+     "url": "https://zenodo.org/records/18190244",
+     "bytes": 698,
+     "sha256": "0f1c15383ba81925876af555e75612949114dea0cfd6da42e978006d741ead87"
+    },
+    {
+     "name": "variables_CF.txt",
+     "url": "https://zenodo.org/records/18190244",
+     "bytes": 993,
+     "sha256": "00ee6943c0bfbd354279691af871b39b31da3f47cfd1ed30aa56a49e770db878"
+    }
+   ],
+   "zeilen": 156,
+   "personen": 156,
+   "messungen_verwertbar": 384,
+   "entscheidung": "verwendet",
+   "grund": "Männer (n = 128): CMJ, Squat Jump und Rumpfstrecker als eigene Variante. Frauen (n = 28) unter der Mindestzahl. Beugehang passt nicht zum gestreckten Hang der App, der Abalakov-Messweg ist widersprüchlich.",
+   "tests": [
+    "countermovement_jump",
+    "squat_jump",
+    "trunk_extension_endurance"
+   ],
+   "werte": [
+    "bw-sportstudierende-valencia.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-sprung-perzentile-kinder",
+   "titel": "Vertical-jump-Perzentile",
+   "paket_nr": null,
+   "feld": "Bewegung",
+   "art": "datensatz",
+   "quelle": "zenodo.org",
+   "doi": "10.5281/zenodo.18658001",
+   "url": "https://zenodo.org/records/18658001",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Metadaten der Datensatzseite",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "Data.xlsx",
+     "url": "https://zenodo.org/records/18658001",
+     "bytes": 176711,
+     "sha256": "87567930c9e116c7132236d994ba1a3a7b8ef07ac84a993944765c6ff298cb20"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Kinder; ohne Beschreibung und Messprotokoll, deshalb nicht ausgewertet.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-uebungen-exercemus-exercises",
+   "titel": "exercemus/exercises",
+   "paket_nr": null,
+   "feld": "Übungskatalog",
+   "art": "datensatz",
+   "quelle": "github.com",
+   "doi": null,
+   "url": "https://github.com/exercemus/exercises",
+   "version": "0ee5b742928b0c910883fa1c0c2cfaf26c4ee180",
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "README.md «Licensing Notes», LICENSE",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [
+    {
+     "name": "exercises.json",
+     "url": "https://github.com/exercemus/exercises",
+     "bytes": 749638,
+     "sha256": "e3b990d1cc7ae0f4a2754522289650293014500af1344e4c8cce396caff50d51"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. MIT gilt laut README nur für den Code; Inhalte aus wrkout und wger.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-uebungen-hasaneyldrm-exercises-dataset",
+   "titel": "hasaneyldrm/exercises-dataset",
+   "paket_nr": null,
+   "feld": "Übungskatalog",
+   "art": "datensatz",
+   "quelle": "github.com",
+   "doi": null,
+   "url": "https://github.com/hasaneyldrm/exercises-dataset",
+   "version": "7455efae41b330c265e7cd4b78dfa848e7ce5ebd",
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "LICENSE «MEDIA EXCEPTION», NOTICE.md",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [
+    {
+     "name": "exercises.json",
+     "url": "https://github.com/hasaneyldrm/exercises-dataset",
+     "bytes": 17391530,
+     "sha256": "656634224b8977b99a6d765470ee123260d4979715eaa4e7c0b7c8bb0d79f93d"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. Herkunft von Namen/Texten nicht offengelegt; Medien ausdrücklich nicht frei.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-uebungen-wrkout-exercises-json",
+   "titel": "wrkout/exercises.json",
+   "paket_nr": null,
+   "feld": "Übungskatalog",
+   "art": "datensatz",
+   "quelle": "github.com",
+   "doi": null,
+   "url": "https://github.com/wrkout/exercises.json",
+   "version": "5994bea047eee4d39a2c0872be3dd8fdd258ba31",
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "LICENSE.md, README.md",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [],
+   "zeilen": 873,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. Vorstufe von free-exercise-db; Textherkunft nicht angegeben; README verweist für kommerzielle Nutzung auf ein kostenpflichtiges Angebot desselben Umfelds.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
   }
  ]
 }

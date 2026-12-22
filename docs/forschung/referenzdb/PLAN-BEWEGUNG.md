@@ -14,3 +14,15 @@ erst danach. Wo Teilergebnisse schon bekannt waren, steht es dabei. Die zweite R
 
 Kleine Datensätze (unter 50 Personen: Sit-and-Reach mit Dorsalflexion, Schulterrotation Handball, Volleyball und Tennis, Einbeinsprung Fussball) liefern keine
 Gruppenwerte. Nicht gerechnet werden Datensätze mit auffälliger Integrität oder unbekanntem Protokoll; Gründe stehen im Verzeichnis.
+
+## Nachtrag nach der blinden Zweitrechnung (22.12.2026, 17:14 UTC)
+
+Geschrieben, als die Ergebnisse beider Rechnungen bekannt waren. Es ändert nur, was veröffentlicht wird, keine Rechenregel.
+
+- **Sportstudierende:** Werte beider Rechnungen gleich. Übernommen werden CMJ, Squat Jump und Rumpfstrecker der Männer, jeweils als eigene Variante. Der Beugehang
+  entfällt, weil die App den gestreckten Hang misst. Die Intervalle rechnet `scripts/referenzdb/bewegung/rechne_sportstudierende.py`; sie können von anderen
+  Ziehungen um wenige Einheiten abweichen (Rumpfstrecker, oberes Quartil: obere Grenze 117 oder 120 s).
+- **Oberkörper-Y-Balance:** zurückgestellt. Die Autoren werten vermutlich das Mittel aus dem zweiten und dritten Versuch, gerechnet wurde eine andere Spalte. Ein Wechsel
+  der Spalte nach Kenntnis der Werte braucht zuerst einen Beleg aus dem Volltext.
+- **Sprunglandungen:** nur 10 bis 12 Personen je Gruppe, keine Werte. Zwei Gruppen wichen um höchstens 0,1 cm ab, weil der Umgang mit kurzen Unterbrechungen der
+  Flugphase nicht geregelt war.
