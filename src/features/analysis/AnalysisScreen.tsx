@@ -164,7 +164,7 @@ export function AnalysisDeepDive() {
         {comparisons.length === 0 ? (
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('analysis.needTwoPerTest')}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-[13px]">
               <thead>
                 <tr className="border-b border-line text-left text-ink-muted">
@@ -284,7 +284,7 @@ export function AnalysisDeepDive() {
             {beforeId === afterId ? (
               <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('analysis.samePair')}</p>
             ) : (
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full min-w-[560px] text-[13px]">
                   <thead>
                     <tr className="border-b border-line text-left text-ink-muted">

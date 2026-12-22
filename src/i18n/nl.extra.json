@@ -4713,7 +4713,7 @@
       "pace": {
         "none": "Tempovergelijking vanaf de derde herhaling (begin van de set = de eerste twee).",
         "unknown": "Tempo niet vergelijkbaar: te weinig betrouwbaar herkende beelden of geen betrouwbare tijd.",
-        "romReduced": "Bewegingsuitslag verkleind.",
+        "romReduced": "Bewegingsuitslag kleiner.",
         "romIncreased": "Bewegingsuitslag vergroot – tempo niet vergelijkbaar.",
         "concentricLonger": "Hefase langer dan aan het begin van de set.",
         "faster": "Beweging sneller dan aan het begin van de set.",

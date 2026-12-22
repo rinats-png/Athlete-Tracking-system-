@@ -2046,6 +2046,7 @@
     "failed": "That didn’t work. Please try again later.",
     "state": {
       "unsupported": "This browser does not support push notifications.",
+      "unavailable": "The push status cannot be read in this browser right now. Reload the page to try again.",
       "needs_install": "On iPhone, push only works from the installed app: in Safari tap “Share → Add to Home Screen”, then open KYDON from there.",
       "signed_out": "Push needs an account. Sign in, then you can turn it on here.",
       "denied": "Notifications are blocked in your browser. Allow them in the site settings."

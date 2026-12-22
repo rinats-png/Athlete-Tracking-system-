@@ -134,7 +134,7 @@ export function HistoryHome() {
             ) : undefined
           }
         />
-        <div className="overflow-x-auto px-4 pt-3">
+        <div tabIndex={0} className="overflow-x-auto px-4 pt-3">
           <SegmentedControl<Range>
             label={t('historyHome.range.all')}
             value={range}

@@ -2046,6 +2046,7 @@
     "failed": "No ha funcionado. Inténtalo de nuevo más tarde.",
     "state": {
       "unsupported": "Este navegador no admite notificaciones push.",
+      "unavailable": "Ahora mismo no se puede consultar el estado de las notificaciones push en este navegador. Recarga la página para volver a intentarlo.",
       "needs_install": "En iPhone, el push solo funciona desde la app instalada: en Safari «Compartir → Añadir a pantalla de inicio» y abre KYDON desde allí.",
       "signed_out": "El push necesita una cuenta. Inicia sesión y actívalo aquí.",
       "denied": "Las notificaciones están bloqueadas en tu navegador. Permítelas en la configuración del sitio."

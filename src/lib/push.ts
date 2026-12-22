@@ -29,7 +29,7 @@ const FLAG_KEY = 'kydon.push.v1'
 /** Ereignis, sobald Push eingeschaltet wurde — dann wird das Datum gemeldet. */
 export const PUSH_CHANGED = 'kydon-push-changed'
 
-export type PushState = 'unsupported' | 'needs_install' | 'signed_out' | 'denied' | 'off' | 'on'
+export type PushState = 'unsupported' | 'needs_install' | 'signed_out' | 'denied' | 'off' | 'on' | 'unavailable'
 
 function isIos(): boolean {
   return /iPad|iPhone|iPod/.test(navigator.userAgent)
@@ -85,10 +85,22 @@ export async function pushState(): Promise<PushState> {
   if (!pushSupported()) return isIos() && !isStandalone() ? 'needs_install' : 'unsupported'
   if (!(await currentUserId())) return 'signed_out'
   if (Notification.permission === 'denied') return 'denied'
-  const registration = await navigator.serviceWorker.getRegistration()
-  const subscription = await registration?.pushManager.getSubscription()
-  return subscription && readFlag() ? 'on' : 'off'
+  // Ohne lokale Merkung ist Push in jedem Fall aus: dann den Browser gar nicht
+  // erst fragen — in WebKit kann schon diese Abfrage die Seite festsetzen (F05).
+  if (!readFlag()) return 'off'
+  // Die Abfrage beim Browser kann scheitern (Firefox) oder nie antworten:
+  // dann ehrlich «nicht verfügbar», statt ohne Zustand stehen zu bleiben.
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const query = async (): Promise<PushState> => {
+    const registration = await navigator.serviceWorker.getRegistration()
+    const subscription = await registration?.pushManager.getSubscription()
+    return subscription ? 'on' : 'off'
+  }
+  const timeout = new Promise<PushState>((resolve) => { timer = setTimeout(() => resolve('unavailable'), STATE_TIMEOUT_MS) })
+  return Promise.race([query(), timeout]).catch((): PushState => 'unavailable').finally(() => clearTimeout(timer))
 }
+
+const STATE_TIMEOUT_MS = 4000
 
 function urlBase64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
   const padded = (base64 + '='.repeat((4 - (base64.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/')

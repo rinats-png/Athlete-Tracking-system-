@@ -2046,6 +2046,7 @@
     "failed": "Det gikk ikke. Prøv igjen senere.",
     "state": {
       "unsupported": "Denne nettleseren støtter ikke push-varsler.",
+      "unavailable": "Push-statusen kan ikke leses av i denne nettleseren akkurat nå. Last inn siden på nytt for å prøve igjen.",
       "needs_install": "På iPhone fungerer push bare fra den installerte appen: i Safari «Del → Legg til på Hjem-skjerm», og åpne KYDON derfra.",
       "signed_out": "Push krever en konto. Logg inn, så kan du slå det på her.",
       "denied": "Varsler er blokkert i nettleseren. Tillat dem i nettstedsinnstillingene."
