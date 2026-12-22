@@ -1516,7 +1516,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       exportAthleteJson: (athleteId) => exportAthlete(storeRef.current, athleteId),
       importAthleteJson: (json) => {
-        const outcome = importAthlete(json, storeRef.current)
+        const outcome = importAthlete(json, latest())
+        if (outcome.quarantine.length > 0) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))
         if (outcome.ok && outcome.data) commitStore(outcome.data)
         return outcome
       },
