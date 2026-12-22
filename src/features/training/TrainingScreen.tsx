@@ -138,7 +138,7 @@ export function TrainingScreen() {
         </Panel>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <Panel>
             <PanelHeader title={t('training.list.title')} note={t('training.list.why')} />
@@ -189,7 +189,7 @@ export function TrainingScreen() {
                 {bests.map(({ s, def, history, block }) => {
                   const name = def ? pick(def.name, locale) : s.customName
                   return (
-                    <li key={`${s.exerciseKey}:${s.customName}`} className="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_10rem]">
+                    <li key={`${s.exerciseKey}:${s.customName}`} className="grid grid-cols-1 gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_10rem]">
                       <div className="flex min-w-0 items-center gap-3">
                         <Thumb src={exerciseThumbUrl(s.exerciseKey) ?? AREA_IMAGES.training} />
                         <div className="min-w-0">

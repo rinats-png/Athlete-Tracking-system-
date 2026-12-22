@@ -108,7 +108,7 @@ export function SearchScreen() {
       <Link to={to} data-testid={testId} className="flex min-h-16 items-center gap-3 px-4 py-2 transition-colors hover:bg-accent-quiet">
         {thumb}
         <span className="min-w-0 flex-1">
-          <span className="block text-[14px] font-medium">{title}</span>
+          <span className="block text-[14px] font-medium hyphens-auto [overflow-wrap:anywhere]">{title}</span>
           {sub && <span className="mt-0.5 block text-[12px] text-ink-secondary">{sub}</span>}
           {extra}
         </span>
@@ -125,7 +125,7 @@ export function SearchScreen() {
           <li key={doc.id} className="flex min-h-16 items-center gap-3 px-4 py-2">
             <Thumb src={intentImage(INTENT_OF_TEMPLATE[s.template])} />
             <span className="min-w-0 flex-1">
-              <span className="block text-[14px] font-medium">{name(doc)}</span>
+              <span className="block text-[14px] font-medium hyphens-auto [overflow-wrap:anywhere]">{name(doc)}</span>
               <span className="mt-0.5 block text-[12px] text-ink-secondary">{t('search.sessionSub', { plan: s.planTitle, week: s.week })}</span>
               {fitLines(doc)}
             </span>
@@ -147,7 +147,7 @@ export function SearchScreen() {
             <Link to={`/tests/${doc.id}/details`} data-testid={`search-test-${doc.id}`} className="flex min-w-0 flex-1 items-center gap-3">
               <Thumb src={testThumbImage(doc.id)} />
               <span className="min-w-0 flex-1">
-                <span className="block text-[14px] font-medium">{name(doc)}</span>
+                <span className="block text-[14px] font-medium hyphens-auto [overflow-wrap:anywhere]">{name(doc)}</span>
                 {test && <span className="mt-0.5 block text-[12px] text-ink-secondary">{t(`categoriesShort.${test.category}`)}</span>}
               </span>
             </Link>

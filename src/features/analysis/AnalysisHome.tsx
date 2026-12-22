@@ -111,7 +111,7 @@ export function AnalysisHome() {
         <h2 className="relative text-[14px] font-medium text-ink-secondary">{t('overview.potential')}</h2>
         {potential ? (
           <div className="relative">
-            <p className="mt-1.5 text-[27px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">{axisLabel(potential.axisId, t, locale)}</p>
+            <p className="mt-1.5 text-[27px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink hyphens-auto [overflow-wrap:anywhere]">{axisLabel(potential.axisId, t, locale)}</p>
             <p className="mt-1.5 max-w-[34ch] text-[14px] leading-snug text-ink-secondary">
               {'hasData' in potential && !potential.hasData ? t('overview.potentialUnmeasured') : t('overview.potentialBody')}
             </p>

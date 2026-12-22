@@ -1,5 +1,6 @@
 import { comparableResults } from '@/domain/change'
 import { useMemo } from 'react'
+import { ScrollRegion } from '@/features/coach/ScrollRegion'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Play } from 'lucide-react'
@@ -193,7 +194,7 @@ export function TestDetailScreen() {
               <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('testInfo.noScience')}</p>
             ) : (
 
-              <div className="overflow-x-auto">
+              <ScrollRegion label={t('testInfo.science')}>
                 <table className="w-full min-w-[640px] border-collapse text-[12px]">
                   <thead>
                     <tr className="border-b border-line text-left">
@@ -208,7 +209,7 @@ export function TestDetailScreen() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </ScrollRegion>
             )}
           </Panel>
         </div>

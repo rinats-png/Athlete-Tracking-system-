@@ -88,7 +88,7 @@ export function BatteryScreen() {
           title={t('battery.progress', { done: doneCount, total: rows.length })}
           subtitle={t('battery.duration', { minutes: battery.durationMinutes })}
         />
-        <div role="progressbar" aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={rows.length} className="mx-4 mb-1 h-1.5 overflow-hidden rounded-pill bg-[var(--k-track)]">
+        <div role="progressbar" aria-label={t('battery.progress', { done: doneCount, total: rows.length })} aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={rows.length} className="mx-4 mb-1 h-1.5 overflow-hidden rounded-pill bg-[var(--k-track)]">
           <div className="h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${(doneCount / Math.max(1, rows.length)) * 100}%` }} />
         </div>
         <ul className="divide-y divide-line">

@@ -55,11 +55,15 @@ const COLUMNS = [
  * Inhalt als Formel ausführt. Das Notizfeld ist Nutzereingabe, und eine
  * Exportdatei, die beim Öffnen etwas ausführt, ist ein Sicherheitsproblem —
  * nicht nur ein Anzeigefehler.
+ * Auch führende Leerzeichen und die Vollbreitenzeichen ＝＋－＠ zählen: manche
+ * Tabellenprogramme übergehen bzw. übersetzen sie beim Einlesen. Zahlen bleiben
+ * unberührt — «-12» als Zahl ist keine Formel und soll eine Zahl bleiben.
  */
 export function escapeField(value: unknown): string {
   if (value == null) return ''
+  if (typeof value === 'number') return String(value)
   let text = String(value)
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`
+  if (/^(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(text)) text = `'${text}`
   if (/["\n\r,;]/.test(text)) text = `"${text.replace(/"/g, '""')}"`
   return text
 }

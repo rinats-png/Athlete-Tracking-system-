@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { openGuest } from './helpers'
+import { CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
 
 /**
  * Konto Pflicht, Abgleich automatisch.
@@ -246,4 +247,42 @@ test.describe('Konto Pflicht', () => {
     const app = readFileSync('src/App.tsx', 'utf8')
     expect(app).toContain('if (!account || !(hasStoredSession() || sessionLost()))')
   })
+})
+
+test.describe('Nach einem Schemawechsel', () => {
+  // Ein Stand von vor den Revisionen (ohne Schemavermerk) und ein gemeinsamer
+  // Stand, den eine ältere Bestandsfassung bis Revision 5 gelesen hat.
+  const older = {
+    'kydon.sync.v1': (id: string) => ({ seen: {}, seriesSyncedAt: '2026-10-01T00:00:00.000Z', pool: id }),
+    'kydon.sync.base.v1': (id: string) => ({ pool: id, schema: 50, cursor: 5, documents: {}, series: {}, conflicts: [] }),
+  }
+  for (const [key, state] of Object.entries(older)) {
+    test(`holt das Gerät die Zeitreihen einmal vollständig nach, danach nur Neues (${key})`, async ({ page }) => {
+      const calls = await fakeServer(page)
+      await page.route('**/rest/v1/sync_revisions**', (route) => {
+        const row = { revision: 7, purged_through: 0 }
+        const single = (route.request().headers()['accept'] ?? '').includes('pgrst.object')
+        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(single ? row : [row]) })
+      })
+      await openGuest(page)
+      await page.evaluate(
+        ({ id, key, value }) => {
+          localStorage.setItem('kydon.sync.user', id)
+          localStorage.setItem(key, value)
+        },
+        { id: USER.id, key, value: JSON.stringify(state(USER.id)) },
+      )
+      await syncDefault(page)
+      const reads = () => calls.filter((c) => c.method === 'GET' && c.url.includes('athlete_series') && c.url.includes('payload')).map((c) => c.url)
+      const base = () => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.sync.base.v1') ?? 'null') as { schema: number; cursor: number } | null)
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await expect.poll(() => reads().length, { timeout: 15_000 }).toBeGreaterThan(0)
+      expect(reads()[0]).toContain('revision=gt.0&')
+      await expect.poll(base).toMatchObject({ schema: CURRENT_SCHEMA_VERSION, cursor: 7 })
+      const before = reads().length
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await expect.poll(() => reads().length, { timeout: 15_000 }).toBeGreaterThan(before)
+      expect(reads().at(-1)).toContain('revision=gt.7&')
+    })
+  }
 })
