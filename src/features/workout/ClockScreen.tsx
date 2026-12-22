@@ -192,8 +192,8 @@ export function ClockScreen() {
   }
   const autoNote = !active ? '' : [
     active.steps ? t(active.sides === 'each' ? 'workout.clock.note.stepsEach' : 'workout.clock.note.steps', { steps: active.steps.join('-') }) : null,
-    // «Auf Zeit»: die Zeit ist das Ergebnis; das Tagebuch kennt nur ganze Minuten.
-    active.kind === 'forTime' ? t('workout.clock.note.time', { time: formatClock(Math.floor(Math.max(0, Math.min(elapsed, state?.totalS ?? elapsed) - active.prepS))) }) : null,
+    // «Auf Zeit»: die Zeit ist nur dann das Ergebnis, wenn alles geschafft ist; das Tagebuch kennt nur ganze Minuten.
+    active.kind === 'forTime' && tapProgress(active, taps).finished ? t('workout.clock.note.time', { time: formatClock(Math.floor(Math.max(0, Math.min(elapsed, state?.totalS ?? elapsed) - active.prepS))) }) : null,
     fightNote(parseFight(data?.fight), data?.actions ?? [], {
       side: (x) => t(`workout.clock.fight.side.${x}`),
       opponent: (o, kg) => `${t(`workout.clock.fight.opponent.${o}`)}${kg != null ? ` ${kg.toLocaleString(locale)} kg` : ''}`,
@@ -211,7 +211,7 @@ export function ClockScreen() {
     if (!back) logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note })
     run.clear()
     if (back) {
-      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps } } })
+      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps, note } } })
       return
     }
     const s: SummaryState = { title: run.workout.title, kind: 'clock', durationMin, rpe, hr: null, summary: null, distanceM: result?.distanceM ?? null, rounds, reps, back: '/plan' }
@@ -412,7 +412,7 @@ export function ClockScreen() {
           // «Gemessen» nur, was die Uhr oder ein Tipp wirklich belegt.
           measured={data?.unseen && !tapped ? [] : ['rounds']}
           hint={hint || null}
-          noteMax={Math.max(20, Math.min(150, NOTE_ROOM - run.workout.title.length - (autoNote ? autoNote.length + 3 : 0) - 3))}
+          noteMax={Math.max(20, Math.min(150, NOTE_ROOM - (back ? 80 : run.workout.title.length) - (autoNote ? autoNote.length + 3 : 0) - 3))}
           onSave={save}
           onDiscard={() => { run.clear(); navigate(back ?? '/plan') }}
           onCancel={() => setFinishing(false)}

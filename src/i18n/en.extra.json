@@ -4627,7 +4627,7 @@
         "reverse_pyramid": "Reverse pyramid"
       },
       "about": {
-        "gvt_10x10": "Ten sets at the same load, 90 s rest. No better than 5 × 10 in small studies. Log what you manage.",
+        "gvt_10x10": "Ten sets at the same load, 90 s rest. Log what you manage.",
         "volume_5x10": "Five sets at the same load, 90 s rest.",
         "cluster": "Three blocks of 3 × 2, 20 s rest within the block, then the full rest.",
         "rest_pause": "One set, 20 s rest, continue at the same load, once more. You enter the reps.",

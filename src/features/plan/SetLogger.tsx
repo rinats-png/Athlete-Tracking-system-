@@ -23,7 +23,7 @@ import { PROGRESSION_RULES } from '@/data/progressionRules'
 import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
 import { localDay } from '@/domain/diary'
 import { planMode } from '@/domain/planMode'
-import { applyFormat, carryFormat, clearFormat } from '@/domain/setFormats'
+import { applyFormat, carryFormat, clearFormat, copyRow } from '@/domain/setFormats'
 import { RepTotalLine, SetFormatPicker } from '@/features/plan/SetFormatPicker'
 import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatAmount, formatNumber } from '@/lib/format'
@@ -413,7 +413,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     setRows((r) => {
       const list = r[i] ?? []
       if (list.length >= 20) return r
-      return { ...r, [i]: [...list.slice(0, n + 1), { done: false, values: { ...list[n].values }, kind: list[n].kind }, ...list.slice(n + 1)] }
+      return { ...r, [i]: [...list.slice(0, n + 1), copyRow(list[n]), ...list.slice(n + 1)] }
     })
   const deleteSet = (i: number, n: number) => {
     const row = rows[i]?.[n]
@@ -475,7 +475,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         // Nur das Bild DIESER Übung, sonst ein neutrales Sportbild (A7).
         image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
         target: [list[n].fmt ? list[n].goal : reps, p.type === 'library_exercise' && p.rpe != null ? `RPE ${p.rpe}` : null].filter(Boolean).join(' · ') || null,
-        targetReps: plannedDose(reps).reps,
+        targetReps: list[n].fmt ? (list[n].goal ?? null) : plannedDose(reps).reps,
         weightKg: values.weightKg ?? null,
         summary: [values.weightKg != null ? `${kg(values.weightKg)} kg` : null, values.reps != null ? `× ${values.reps}` : null].filter(Boolean).join(' '),
         last: lastSet ? t('workout.focus.last', { value: [lastSet.weightKg != null ? `${kg(lastSet.weightKg)} kg` : '', lastSet.reps != null ? `× ${lastSet.reps}` : '', lastSet.durationS != null ? `${lastSet.durationS} s` : ''].filter(Boolean).join(' ') }) : null,

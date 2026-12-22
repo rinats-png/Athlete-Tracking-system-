@@ -52,3 +52,8 @@ test('Warnzeichen sperrt alles; danach zählt nur eine später erteilte Freigabe
   const after = { ...p, releases: [...p.releases, release('running', '2026-12-15')] }
   expect([taskState(after, 'running', '2026-12-15').released, taskState(after, 'contact', '2026-12-15').released]).toEqual([true, false])
 })
+
+test('Zwei Freigaben am selben Tag: die zuletzt eingetragene gilt', () => {
+  const p = plan({ ...release('running'), scope: '30 min' }, { ...release('running'), scope: '5 min' })
+  expect(taskState(p, 'running', '2026-12-30')).toMatchObject({ released: true, release: { scope: '5 min' } })
+})

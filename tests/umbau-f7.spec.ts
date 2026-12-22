@@ -121,7 +121,9 @@ test.describe('Bildschirme', () => {
     await expect(page.getByTestId('finish-invalid-rounds')).toBeVisible()
     await expect(page.getByTestId('finish-save')).toBeDisabled()
     await page.getByTestId('finish-rounds').fill('2')
+    await page.getByTestId('finish-note').fill('Linke Seite schwerer')
     await page.getByTestId('finish-save').click()
+    await expect(page.getByTestId('player-workout-note')).toHaveText('Linke Seite schwerer')
 
     await expect(page.getByTestId('player-from-workout')).toBeVisible()
     await expect(page.getByTestId('setlog-count')).toContainText('1')

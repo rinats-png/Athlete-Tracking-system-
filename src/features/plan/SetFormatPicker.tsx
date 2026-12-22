@@ -3,14 +3,14 @@ import { useTranslation } from 'react-i18next'
 import { ExternalLink, ListOrdered } from 'lucide-react'
 import { SET_FORMATS, setFormat, type SetFormat } from '@/data/setFormats'
 import { planMode } from '@/domain/planMode'
-import { repTotal, type FormatRow } from '@/domain/setFormats'
+import { currentFormat, repTotal, type FormatRow } from '@/domain/setFormats'
 import { cn } from '@/lib/utils'
 
 /** Satzform einer Übung wählen (`domain/setFormats.ts`): ein Knopf, eine Reihe Auswahl, ein Satz dazu. */
 export function SetFormatPicker({ index, rows, onPick }: { index: number; rows: FormatRow[]; onPick: (f: SetFormat | null) => void }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
-  const picked = setFormat(rows.find((r) => r.fmt)?.fmt)
+  const picked = setFormat(currentFormat(rows))
   const preview = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview'
   const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')
   return (

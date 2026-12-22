@@ -184,7 +184,7 @@ export function SessionPlayerScreen() {
 
   // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
   const location = useLocation()
-  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null; hr?: HrSummary | null } } | null)?.fromWorkout ?? null
+  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null; note?: string; hr?: HrSummary | null } } | null)?.fromWorkout ?? null
   // Mit `auto=1` einmal je Öffnen starten — bei Kraft erst, wenn die Übungsdatenbank weiß, welche Übung eine Last trägt.
   useEffect(() => {
     if (!auto || begun.current || !session || !plan || fromWorkout) return
@@ -433,6 +433,7 @@ export function SessionPlayerScreen() {
       substitutions: log.swaps.filter((x) => x.keep).map(({ from, fromName, to, toName }) => ({ from, fromName, to, toName })),
       // Ergebnis aus Rundenuhr oder Lauf (Schema 47): Runden, Wdh, Strecke an der Erledigung.
       result: fromWorkout ? { rounds: fromWorkout.rounds ?? null, reps: fromWorkout.reps ?? null, distanceM: fromWorkout.distanceM } : null,
+      note: fromWorkout?.note,
     })
     // Zugewiesener Block: Fortschritt nachmelden (best effort, ohne Netz geht es später).
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: pulse?.avg ?? null, maxHr: pulse?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
@@ -489,6 +490,7 @@ export function SessionPlayerScreen() {
             <Link to={`/plan/lauf?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-run" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Play size={15} aria-hidden />{t('player.startRun')}</Link>
           </div>
           {fromWorkout && <p className="text-[13px] text-accent-text" data-testid="player-from-workout">{fromWorkout.distanceM ? t('player.fromWorkoutDist', { min: fromWorkout.durationMin, km: (fromWorkout.distanceM / 1000).toFixed(2).replace('.', ',') }) : t('player.fromWorkout', { min: fromWorkout.durationMin })}{fromWorkout.rounds != null ? ` · ${t('stage.result.rounds')} ${fromWorkout.rounds}` : ''}{fromWorkout.reps != null ? ` · ${t('workout.summary.reps')} ${fromWorkout.reps}` : ''}</p>}
+          {fromWorkout?.note && <p className="text-[13px] text-ink-secondary" data-testid="player-workout-note">{fromWorkout.note}</p>}
           <p className="text-[11px] text-ink-muted">{t('player.startNote')}</p>
         </div>
       </Panel>

@@ -179,6 +179,26 @@ test.describe('Oberfläche', () => {
     await expect(page.getByTestId('finish-hint')).toBeVisible()
   })
 
+  test('Auf Zeit: abgebrochen steht keine Zeit in der Notiz, geschafft schon; 30/15 zeigt die Blöcke', async ({ page }) => {
+    const notes = () => page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => (localStorage.getItem(k) ?? '').includes('"athletes"'))!)!)).match(/frei:[^"]*/g) ?? [])
+    await page.getByTestId('clock-more').click()
+    await page.getByTestId('clock-preset-blocks_30_15').click()
+    await expect(page.getByTestId('clock-blocks')).toHaveValue('1')
+    for (const done of [1, 3]) {
+      await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
+      await page.getByTestId('clock-more').click()
+      await page.getByTestId('clock-preset-for_time').click()
+      await page.getByTestId('clock-start').click()
+      await away(page, 40)
+      for (let i = 0; i < done; i++) await page.getByTestId('clock-tap').click()
+      if (done < 3) { await page.getByTestId('clock-pause').click(); await page.getByTestId('clock-finish').click() }
+      await page.getByTestId('finish-rpe-6').click()
+      await page.getByTestId('finish-save').click()
+      await expect(page).toHaveURL(/fertig/)
+      expect((await notes()).filter((n) => /\d+:\d{2}/.test(n)).length).toBe(done < 3 ? 0 : 1)
+    }
+  })
+
   test('Vorzeitig weiter: Runde nicht gezählt, Dauer nicht aufgebläht', async ({ page }) => {
     await page.getByTestId('clock-preset-boxing').click()
     await page.getByTestId('clock-start').click()

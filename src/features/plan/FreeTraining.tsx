@@ -11,7 +11,7 @@ import { readActiveWorkout } from '@/lib/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { libraryPlanUsable, librarySession } from '@/domain/library'
 import { diaryKindOfSession } from '@/domain/activeWorkout'
-import { canStartCustom, customSession, MAX_FREE_EXERCISES, wholeRepsInput, type FreePick } from '@/domain/freeSession'
+import { canStartCustom, customSession, MAX_FREE_EXERCISES, removePick, wholeRepsInput, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { AREA_IMAGES, exerciseThumbImage, goalImage, sessionImage } from '@/data/visuals'
@@ -211,7 +211,7 @@ export function FreeBuildScreen() {
                     {REST_CHOICES.map((s) => <option key={s} value={s}>{s === 0 ? t('profile.training.restOff') : t('free.restN', { s })}</option>)}
                   </select>
                 )}
-                <button type="button" aria-label={t('free.remove')} onClick={() => setPicks(picks.filter((_, j) => j !== i))} className="inline-flex size-11 items-center justify-center text-ink-muted"><X size={16} aria-hidden /></button>
+                <button type="button" aria-label={t('free.remove')} onClick={() => setPicks(removePick(picks, i))} className="inline-flex size-11 items-center justify-center text-ink-muted"><X size={16} aria-hidden /></button>
                 {i > 0 && (
                   <label className="flex min-h-11 basis-full items-center gap-3 text-[13px]">
                     <input type="checkbox" checked={p.pair ?? false} onChange={(e) => update(i, { pair: e.target.checked })} data-testid={`free-pair-${i}`} className="size-5" />

@@ -42,7 +42,7 @@ export const CLOCK_FORMATS: readonly ClockFormat[] = [
   { id: 'four_by_four', group: 'intervals', spec: iv(240, 180, 4, { warnS: 10 }), basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },
   { id: 'sit_30_240', group: 'intervals', spec: iv(30, 240, 4), basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },
   // Nur das Verhältnis; Runden und Blöcke wählt der Nutzer. Fundstelle des Versuchs steht in der Doku, seine Zahlen übernehmen wir nicht.
-  { id: 'blocks_30_15', group: 'intervals', spec: iv(30, 15, 10), basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },
+  { id: 'blocks_30_15', group: 'intervals', spec: iv(30, 15, 10, { blocks: 1, blockRestS: 180 }), basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },
   { id: 'sprints_30m', group: 'intervals', spec: iv(30, 20, 6, { openWork: true, metres: 30, warnS: 0 }), basis: 'study', source: { label: 'Thurlow 2023', url: pubmed(37222864) }, evidence: 'LOW', status: 'unreviewed' },
   { id: 'for_time', group: 'circuit', spec: { kind: 'forTime', workS: 1200, restS: 0, rounds: 3, warnS: 10, prepS: 10 }, basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },
   { id: 'ladder', group: 'circuit', spec: { kind: 'ladder', workS: 1200, restS: 0, rounds: 1, warnS: 10, prepS: 10, steps: [2, 4, 6, 8, 6, 4, 2] }, basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },

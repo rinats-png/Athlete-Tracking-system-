@@ -4627,7 +4627,7 @@
         "reverse_pyramid": "Pyramide inversée"
       },
       "about": {
-        "gvt_10x10": "Dix séries à la même charge, 90 s de pause. Pas mieux que 5 × 10 dans de petites études. Note ce que tu fais.",
+        "gvt_10x10": "Dix séries à la même charge, 90 s de pause. Note ce que tu fais.",
         "volume_5x10": "Cinq séries à la même charge, 90 s de pause.",
         "cluster": "Trois blocs de 3 × 2, 20 s de pause dans le bloc, puis la pause complète.",
         "rest_pause": "Une série, 20 s de pause, on continue à la même charge, encore une fois. Tu saisis les répétitions.",

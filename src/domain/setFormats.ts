@@ -35,43 +35,72 @@ export interface FormatRow {
   /** Pause nach diesem Satz; geht der Pause der Übung vor, auch im Supersatz. */
   restS?: number
   share?: number
+  /** Vor einem Tausch erledigt: gehört zu einer anderen Übung. */
+  was?: unknown
 }
 
 const LOAD_STEP = 2.5
 /** Nächste Last darunter im üblichen Schritt; nie 0 und nie mehr als die volle Last. */
 export const shareOf = (kg: number, share: number): number => Math.min(kg, Math.max(LOAD_STEP, Math.floor((kg * share) / LOAD_STEP + 1e-9) * LOAD_STEP))
 
+/** Arbeitssatz mit voller Last, mit der Übung, die jetzt dran ist. */
+const plain = (r: FormatRow): boolean => r.kind == null && r.share == null && !r.was
+
+/** Kennung der Satzform: aus den offenen Sätzen; ist alles erledigt, aus den erledigten der jetzigen Übung. */
+export function currentFormat(rows: FormatRow[]): string | undefined {
+  const mine = rows.filter((r) => !r.was && r.kind !== 'warmup')
+  const open = mine.filter((r) => !r.done)
+  return (open.length > 0 ? open : mine).find((r) => r.fmt)?.fmt
+}
+
+/** Kopie eines Satzes: Zahlen und Satzform ja, Haken, Handeingabe und Bewegungsdaten nein. */
+export function copyRow<R extends FormatRow>(row: R): R {
+  const { edited: _e, motion: _m, was, fmt, goal, restS, share, ...rest } = row as R & { motion?: unknown }
+  const form = was ? {} : { ...(fmt ? { fmt } : {}), ...(goal !== undefined ? { goal } : {}), ...(restS != null ? { restS } : {}), ...(share != null ? { share } : {}) }
+  return { ...rest, ...form, done: false, values: { ...row.values } } as unknown as R
+}
+
 /**
- * Satzform auf eine Übung legen. Erledigte Sätze bleiben, wie sie sind; die
- * Form füllt nur die offenen Zeilen, beginnend dort, wo die Übung steht.
+ * Satzform auf eine Übung legen. Erledigte Sätze und Aufwärmsätze bleiben, wie
+ * sie sind; die Form ersetzt nur die offenen Arbeitssätze. Angerechnet werden
+ * nur erledigte Sätze derselben Form; ist sie durch, beginnt sie von vorn.
  */
 export function applyFormat<R extends FormatRow>(rows: R[], id: string, steps: FormatStep[]): R[] {
-  const done = rows.filter((r) => r.done)
-  const open = rows.find((r) => !r.done) ?? rows[rows.length - 1]
-  if (!open) return rows
-  const kg = open.values.weightKg ?? null
-  const rest = steps.slice(Math.min(done.length, steps.length - 1), MAX_ROWS)
-  const next = rest.map((s) => {
-    const { kind: _k, edited: _e, fmt: _f, goal: _g, restS: _r, share: _s, motion: _m, was: _w, ...base } = open as R & { motion?: unknown; was?: unknown }
-    const values = { ...open.values }
+  const kept = rows.filter((r) => r.done || r.kind === 'warmup')
+  const base = rows.find((r) => !r.done && plain(r)) ?? rows.filter(plain).pop() ?? rows.find((r) => !r.done) ?? rows[rows.length - 1]
+  if (!base) return rows
+  const kg = base.values.weightKg ?? null
+  const did = rows.filter((r) => r.done && r.fmt === id && r.kind !== 'warmup' && !r.was).length
+  const next = steps.slice(did % steps.length).map((s) => {
+    const { kind: _k, ...row } = copyRow<FormatRow>({ ...base, fmt: id, goal: s.reps, restS: s.restS, share: s.share, was: undefined })
+    const values = { ...row.values }
     if ('reps' in values) values.reps = s.reps
     if ('weightKg' in values && kg != null && s.share != null) values.weightKg = shareOf(kg, s.share)
-    return { ...base, done: false, values, fmt: id, goal: s.reps, ...(s.restS != null ? { restS: s.restS } : {}), ...(s.share != null ? { share: s.share, kind: 'drop' as const } : {}) } as unknown as R
+    return { ...row, values, ...(s.share != null ? { kind: 'drop' as const } : {}) } as unknown as R
   })
-  return [...done, ...next].slice(0, MAX_ROWS)
+  return [...kept, ...next].slice(0, MAX_ROWS)
 }
 
-/** Satzform lösen: offene Zeilen verlieren Pause, Anteil und Ziel; Zahlen und Erledigtes bleiben. */
+/**
+ * Satzform lösen: offene Zeilen verlieren Pause, Anteil und Ziel; Erledigtes und
+ * Eingetragenes bleibt. Eine vorgeschlagene verringerte Last wird wieder voll.
+ */
 export function clearFormat<R extends FormatRow>(rows: R[]): R[] {
+  let full: number | null = null
   return rows.map((r) => {
+    if (plain(r)) full = r.values.weightKg ?? full
     if (r.done || !r.fmt) return r
     const { fmt: _f, goal: _g, restS: _r, share, kind, ...rest } = r
-    return { ...rest, ...(kind && share == null ? { kind } : {}) } as R
+    const values = share != null && !r.edited && full != null && 'weightKg' in r.values ? { ...r.values, weightKg: full } : r.values
+    return { ...rest, values, ...(kind && share == null ? { kind } : {}) } as unknown as R
   })
 }
 
-/** Alle Sätze gleich viele Wiederholungen und keine Anteile (10 × 10, 5 × 10). */
-const even = (rows: FormatRow[]): boolean => new Set(rows.filter((r) => r.fmt).map((r) => `${r.goal}|${r.share ?? 1}`)).size <= 1
+/** Alle Sätze gleich: festes Ziel, gleiche Pause, volle Last (10 × 10, 5 × 10). Offene Ziele und Cluster zählen nicht dazu. */
+const even = (rows: FormatRow[]): boolean => {
+  const form = rows.filter((r) => r.fmt)
+  return form.every((r) => r.goal != null && r.share == null) && new Set(form.map((r) => `${r.goal}|${r.restS}`)).size <= 1
+}
 
 /**
  * Werte des erledigten Satzes weitergeben. Ohne Satzform und bei gleichen

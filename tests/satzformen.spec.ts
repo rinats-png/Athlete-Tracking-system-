@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { setFormat, SET_FORMATS } from '../src/data/setFormats'
-import { applyFormat, carryFormat, clearFormat, repTotal, shareOf, type FormatRow } from '../src/domain/setFormats'
-import { customSession, type FreePick } from '../src/domain/freeSession'
+import { applyFormat, carryFormat, clearFormat, copyRow, currentFormat, repTotal, shareOf, type FormatRow } from '../src/domain/setFormats'
+import { customSession, removePick, type FreePick } from '../src/domain/freeSession'
 import { rowsWithFields } from '../src/domain/setLog'
 import { supersetGroups } from '../src/domain/superset'
 import { openGuest } from './helpers'
@@ -31,13 +31,13 @@ test.describe('Fachlogik', () => {
     rows = doSet(rows, 0, { reps: 5 })
     const gvt = applyFormat(rows, 'volume_5x10', steps('volume_5x10'))
     expect(gvt[0]).toEqual(rows[0])
-    expect(gvt).toHaveLength(5)
+    expect(gvt).toHaveLength(6)
     const off = clearFormat(gvt)
     expect(off.some((r) => r.fmt || r.restS != null || r.goal != null)).toBe(false)
-    expect(off.map((r) => r.values.weightKg)).toEqual(Array(5).fill(80))
-    // Alles erledigt: eine offene Zeile kommt dazu, nichts verschwindet.
+    expect(off.map((r) => r.values.weightKg)).toEqual(Array(6).fill(80))
+    // Alles erledigt: die Form kommt ganz dazu, nichts verschwindet.
     const all = open(12, 50, 10).map((r) => ({ ...r, done: true }))
-    expect(applyFormat(all, 'pyramid', steps('pyramid'))).toHaveLength(13)
+    expect(applyFormat(all, 'pyramid', steps('pyramid'))).toHaveLength(15)
   })
 
   test('Cluster: 20 s im Block, danach die Pause der Übung; die Last wandert, die Zahl nicht', () => {
@@ -74,6 +74,74 @@ test.describe('Fachlogik', () => {
       expect(f.status).toBe('unreviewed')
       expect(f.steps.length).toBeLessThanOrEqual(20)
     }
+  })
+})
+
+test.describe('Gegenprüfung', () => {
+  const warm = (weightKg: number, done: boolean): FormatRow => ({ done, kind: 'warmup', values: { weightKg, reps: 8 } })
+  const kg = (rows: FormatRow[]) => rows.map((r) => r.values.weightKg)
+
+  test('Aufwärmsätze zählen nicht zur Satzform, erledigt oder offen', () => {
+    const drop = applyFormat([warm(40, true), ...open(2, 100, 5)], 'drop_sets', steps('drop_sets'))
+    expect(kg(drop)).toEqual([40, 100, 80, 60])
+    expect(drop.map((r) => r.kind)).toEqual(['warmup', undefined, 'drop', 'drop'])
+    const gvt = applyFormat([warm(20, true), warm(40, true), ...open(3, 60)], 'gvt_10x10', steps('gvt_10x10'))
+    expect(gvt).toHaveLength(12)
+    expect(repTotal(gvt, null).plan).toBe(100)
+    const waiting = applyFormat([warm(40, false), ...open(3, 60)], 'volume_5x10', steps('volume_5x10'))
+    expect(waiting[0]).toEqual(warm(40, false))
+    expect(kg(waiting)).toEqual([40, 60, 60, 60, 60, 60])
+  })
+
+  test('Nur Sätze derselben Form zählen: nach drei normalen Sätzen beginnt die Reduktion mit der vollen Last', () => {
+    const did = open(3, 100, 5).map((r) => ({ ...r, done: true }))
+    expect(kg(applyFormat(did, 'drop_sets', steps('drop_sets')))).toEqual([100, 100, 100, 100, 80, 60])
+    // Mitten in der Form noch einmal gewählt: es bleibt beim Rest.
+    const half = doSet(applyFormat(open(3, 100), 'drop_sets', steps('drop_sets')), 0, { reps: 8 })
+    expect(kg(applyFormat(half, 'drop_sets', steps('drop_sets')))).toEqual([100, 80, 60])
+    // Von der Reduktion zu gleichen Sätzen: volle Last, nicht die verringerte.
+    expect(kg(applyFormat(half, 'volume_5x10', steps('volume_5x10')))).toEqual([100, 100, 100, 100, 100, 100])
+  })
+
+  test('Rest-Pause und Cluster füllen keine gemachten Wiederholungen vor', () => {
+    const rest = doSet(applyFormat(open(3, 80), 'rest_pause', steps('rest_pause')), 0, { reps: 12, weightKg: 70 })
+    expect(rest.map((r) => r.values.reps)).toEqual([12, null, null])
+    expect(kg(rest)).toEqual([70, 70, 70])
+    const cl = doSet(applyFormat(open(3, 80), 'cluster', steps('cluster')), 0, { reps: 1 })
+    expect(cl.slice(1).every((r) => r.values.reps === 2)).toBe(true)
+  })
+
+  test('Reduktion gelöst: offene Sätze stehen wieder auf der vollen Last, Eingetragenes bleibt', () => {
+    const rows = applyFormat(open(3, 100), 'drop_sets', steps('drop_sets'))
+    expect(kg(clearFormat(rows))).toEqual([100, 100, 100])
+    rows[2] = { ...rows[2], edited: true, values: { ...rows[2].values, weightKg: 55 } }
+    expect(kg(clearFormat(rows))).toEqual([100, 100, 55])
+  })
+
+  test('Gewählte Form: gelöst oder nach einem Tausch steht der Knopf auf «Normale Sätze»', () => {
+    const half = doSet(applyFormat(open(3, 60), 'gvt_10x10', steps('gvt_10x10')), 0, { reps: 10 })
+    expect(currentFormat(half)).toBe('gvt_10x10')
+    expect(currentFormat(half.map((r) => ({ ...r, done: true })))).toBe('gvt_10x10')
+    expect(currentFormat(clearFormat(half))).toBeUndefined()
+    expect(currentFormat([{ ...half[0], was: { id: 'x' } }, ...open(1, 40)])).toBeUndefined()
+  })
+
+  test('Kopierter Satz behält Pause, Anteil und Ziel, aber keinen Haken', () => {
+    const rows = doSet(applyFormat(open(3, 100), 'drop_sets', steps('drop_sets')), 0, { reps: 8 })
+    expect(copyRow(rows[1])).toEqual({ ...rows[1], done: false })
+    const copy = copyRow({ ...rows[0], motion: {} } as FormatRow)
+    expect(copy).toMatchObject({ done: false, fmt: 'drop_sets', restS: 0 })
+    expect(Object.keys(copy)).not.toContain('edited')
+    expect(Object.keys(copy)).not.toContain('motion')
+  })
+
+  test('Übung entfernt: wer mit ihr verbunden war, hängt nicht plötzlich an einer anderen', () => {
+    const pick = (name: string, pair = false): FreePick => ({ exerciseId: '', name, sets: 3, reps: '5', pair })
+    expect(removePick([pick('x'), pick('a'), pick('b', true)], 1).map((p) => p.pair)).toEqual([false, false])
+    // Dreiergruppe: die übrigen beiden bleiben verbunden.
+    expect(removePick([pick('x'), pick('a', true), pick('b', true)], 1).map((p) => p.pair)).toEqual([false, true])
+    expect(removePick([pick('a'), pick('b', true)], 0).map((p) => p.pair)).toEqual([false])
+    expect(removePick([pick('x'), pick('a')], 1).map((p) => p.name)).toEqual(['x'])
   })
 })
 

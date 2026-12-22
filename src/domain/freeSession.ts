@@ -28,6 +28,12 @@ export interface FreePick {
 
 export const MAX_FREE_EXERCISES = 12
 
+/** Übung entfernen. Wer nur mit ihr verbunden war, steht danach allein und hängt nicht an der nächsten davor. */
+export function removePick(picks: FreePick[], i: number): FreePick[] {
+  const linked = i > 0 && (picks[i]?.pair ?? false)
+  return picks.filter((_, j) => j !== i).map((p, j) => (j === i && p.pair && !linked ? { ...p, pair: false } : p))
+}
+
 /** Buchstaben für verbundene Übungen; mehr als sechs Gruppen gibt es bei zwölf Übungen nicht. */
 function pairLetters(picks: FreePick[]): (SupersetLetter | undefined)[] {
   const out: (SupersetLetter | undefined)[] = picks.map(() => undefined)

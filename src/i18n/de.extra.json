@@ -4627,7 +4627,7 @@
         "reverse_pyramid": "Umgekehrte Pyramide"
       },
       "about": {
-        "gvt_10x10": "Zehn Sätze mit gleicher Last, 90 s Pause. In kleinen Studien nicht besser als 5 × 10. Trag ein, was du schaffst.",
+        "gvt_10x10": "Zehn Sätze mit gleicher Last, 90 s Pause. Trag ein, was du schaffst.",
         "volume_5x10": "Fünf Sätze mit gleicher Last, 90 s Pause.",
         "cluster": "Drei Blöcke zu 3 × 2, im Block 20 s Pause, danach die volle Pause.",
         "rest_pause": "Ein Satz, 20 s Pause, weiter mit derselben Last, noch einmal. Wiederholungen trägst du ein.",

@@ -57,8 +57,8 @@ const counts = (r: TaskRelease, today: string) => DAY.test(r.day) && r.day <= to
 
 /** Stand einer Aufgabe. Kennt absichtlich weder Messwerte noch Uhr. */
 export function taskState(plan: ReturnPlan, task: ReturnTask, today: string): TaskState {
-  const mine = plan.releases.filter((r) => r.task === task && counts(r, today)).sort((a, b) => b.day.localeCompare(a.day))
-  const latest = mine[0]
+  // Am selben Tag gilt die zuletzt eingetragene: eine Berichtigung geht vor.
+  const latest = plan.releases.filter((r) => r.task === task && counts(r, today)).reduce<TaskRelease | undefined>((a, b) => (a && a.day > b.day ? a : b), undefined)
   if (plan.concussionOn && (!latest || latest.day <= plan.concussionOn)) return { released: false, reason: 'concussion' }
   if (plan.warningOn && (!latest || latest.day <= plan.warningOn)) return { released: false, reason: 'warning' }
   if (plan.haltedOn && latest && latest.day <= plan.haltedOn) return { released: false, reason: 'halted' }
