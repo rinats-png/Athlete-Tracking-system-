@@ -435,7 +435,7 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     await expect.poll(async () => { const d = await zwei(page); return d.eins.workouts.length + d.zwei.workouts.length }).toBe(1)
   })
 
-  test('neuer Block während der Einheit: «Zurück» führt wieder zu den abgehakten Sätzen', async ({ page }) => {
+  for (const status of ['paused', 'closed']) test(`neuer Block während der Einheit (alter ${status}): «Zurück» führt wieder zu den abgehakten Sätzen`, async ({ page }) => {
     await zweiMitDemselbenPlan(page)
     await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('setlog-tick-0-0').click()
@@ -443,14 +443,14 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     const path = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).path as string, KEY)
     await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
     // Wie nach der Übernahme eines neuen Plans (putBlock): der alte ist pausiert, der neue hat andere Einheiten.
-    await page.evaluate(() => {
+    await page.evaluate((status) => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       const a = data.athletes.find((x: { id: string }) => x.id === data.activeAthleteId)
       const alt = a.trainingBlocks.find((b: { status: string }) => b.status === 'active')
-      alt.status = 'paused'
+      alt.status = status
       a.trainingBlocks.push({ ...alt, id: 'neu', status: 'active', sessions: alt.sessions.map((s: { id: string }) => ({ ...s, id: `neu-${s.id}` })) })
       localStorage.setItem('kydon.data.v1', JSON.stringify(data))
-    })
+    }, status)
     await page.goto(path, { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
   })
