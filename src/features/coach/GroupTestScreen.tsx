@@ -391,7 +391,7 @@ const EntryRow = memo(function EntryRow({
   if (locked) {
     return (
       <li className="flex items-center gap-3 px-4 py-2" data-testid={`group-locked-${id}`}>
-        <span className="w-2/5 min-w-0 truncate text-[14px]">{name}</span>
+        <span className="w-2/5 min-w-0 [overflow-wrap:anywhere] text-[14px]">{name}</span>
         <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12px] text-ink-secondary">
           <span>
             {t('kiosk.blocked')}
@@ -419,7 +419,7 @@ const EntryRow = memo(function EntryRow({
     const issues = rawIssues(test, fields, values)
     return (
       <li className="px-4 py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
-        <span className="block truncate text-[14px]">
+        <span className="block [overflow-wrap:anywhere] text-[14px]">
           {name}
           {skipped && <span className="ml-2 text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
         </span>
@@ -444,7 +444,7 @@ const EntryRow = memo(function EntryRow({
   return (
     // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
     <li className="flex items-center gap-3 px-4 py-2 [contain-intrinsic-size:auto_92px] [content-visibility:auto]">
-      <span className="w-2/5 min-w-0 truncate text-[14px]">
+      <span className="w-2/5 min-w-0 [overflow-wrap:anywhere] text-[14px]">
         {name}
         {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
       </span>
