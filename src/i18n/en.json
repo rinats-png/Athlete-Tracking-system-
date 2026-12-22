@@ -452,6 +452,7 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Heart rate at end",
+    "hrAfter1min": "Heart rate after 1 min",
     "hrAfter60Bpm": "Heart rate after 60 s",
     "successfulAttempts": "Successful attempts",
     "posture": "Posture",

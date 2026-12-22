@@ -142,7 +142,6 @@ test('7 Sprachen: Zahlen wie im Deutschen (ohne Marathon, siehe A08-3)', () => {
 })
 
 test('Mangel A08-3: Marathonstrecke in da und es als 42,195 km', () => {
-  test.fail(true, 'Mangel A08-3: da/es zeigen «42.195 km» (Punkt ist dort Tausendertrennzeichen)')
   expect(numberDiffs('marathon_finish_time')).toEqual([])
 })
 
@@ -183,7 +182,6 @@ const CONTRADICTIONS: [string, string, () => void][] = [
 ]
 for (const [id, title, check] of CONTRADICTIONS) {
   test(`Mangel ${id}: ${title}`, () => {
-    test.fail(id !== 'A08-6', `Mangel ${id}: Widerspruch in Anleitung/Feld`) // A08-6 ist behoben
     check()
   })
 }

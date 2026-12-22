@@ -452,6 +452,7 @@
     "squat10RmKg": "Sentadilla 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Frecuencia cardíaca al final",
+    "hrAfter1min": "Frecuencia cardíaca tras 1 min",
     "hrAfter60Bpm": "Frecuencia cardíaca tras 60 s",
     "successfulAttempts": "Intentos válidos",
     "posture": "Postura",
