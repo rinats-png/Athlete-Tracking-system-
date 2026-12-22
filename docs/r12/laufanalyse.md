@@ -54,8 +54,8 @@ Winkelhilfen rechnen mit dem Skelettmodul `src/domain/skeleton` (R12.4: `signedA
 **Bildabstand:** Median der Abstände. Fehlt die Hälfte der Bilder oder mehr, ist der Median selbst schon eine Lücke;
 dann zählt der kleinste Abstand, sofern mindestens 90 % der Abstände (± 0,2) Vielfache davon sind (eigene Setzung).
 Bei zugleich stark schwankender Bildrate bleibt es beim Median, der Ausfall kann dann zu klein erscheinen. Das
-Fehlerband rechnet mit derselben Bildrate und demselben Ausfall. Künstliche Läufer (je 40, 60 und 120 Bilder/s): bei
-55 und 60 % Ausfall lag die Kadenz in 4 von 102 gezeigten Fällen außerhalb des Bands; ab 60 % gibt es keinen Wert.
+Fehlerband rechnet mit derselben Bildrate und demselben Ausfall. Über 50 % Ausfall gibt es keinen Wert, von der
+Seite wie von vorn.
 
 | Größe | Bestimmung |
 |---|---|
@@ -141,7 +141,7 @@ gemessenen Punktrauschen und den Störungen des Videos (fehlende Bilder, schwank
 R11.9 O2). Die Wahrheit ist bekannt; gezeigt wird die Abweichung als Band.
 
 **Außerhalb des nachgebildeten Bereichs kein Band (Fassung 1.2.0, eigene Setzung, nicht wissenschaftlich geprüft).**
-Entspricht das gemessene Rauschen mehr als 25 px der Prüffigur, fehlt der Rauschwert, sind mehr als 60 % der Bilder
+Entspricht das gemessene Rauschen mehr als 25 px der Prüffigur, fehlt der Rauschwert, sind mehr als 50 % der Bilder
 weg oder mehr als 60 % der Beinpunkte unsicher, oder schwanken die Abstände um mehr als 0,45, wird kein zweiter Lauf
 gerechnet: kein Band, also kein Wert (`no_band`). Früher wurde auf diese Grenzen gekappt oder ersatzweise mit 3 px
 gerechnet; das Band war dann zu schmal. Auch innerhalb der Grenzen bleibt das Band eine Untergrenze.

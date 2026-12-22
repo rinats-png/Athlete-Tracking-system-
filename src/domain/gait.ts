@@ -1078,7 +1078,8 @@ export const GAIT_ANALYSIS_VERSION = '1.2.1'
 // Beckenbewegung von vorn breiter (Anteil 0,9/0,65 − 1 statt 1/cos 33° − 1),
 // bei schmalem Schulterbild kein Beckenwert.
 // 1.2.1: Bildrate und Bildausfall stimmen auch, wenn mehr als die Hälfte der
-// Bilder fehlt; das Band rechnet mit derselben Bildrate.
+// Bilder fehlt; das Band rechnet mit derselben Bildrate. Über 50 % Ausfall
+// kein Wert.
 
 export type GaitEntry = Extract<StoredMotionEntry, { kind: 'gait' }>
 

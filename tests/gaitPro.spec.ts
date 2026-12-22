@@ -68,7 +68,7 @@ test.describe('Laufanalyse R11.9: offene Befunde', () => {
     expect(Number.isFinite(hard.cadence95)).toBe(true)
     // unsinnige Angaben werden begrenzt, nicht übernommen
     const clipped = await errorBandForVideo(60, 0.01, { probeRuns: 1, runs: 1, seed: 5, conditions: { dropShare: 5, jitter: -1 } })
-    expect(clipped.conditions).toEqual({ dropShare: 0.6, jitter: 0, lowVisShare: 0 })
+    expect(clipped.conditions).toEqual({ dropShare: 0.5, jitter: 0, lowVisShare: 0 })
   })
 
   test('O3: vorzeitig beendetes Lesen wird gemeldet', () => {
@@ -122,12 +122,12 @@ test.describe('Laufanalyse: außerhalb des nachgebildeten Bereichs kein Band (Sc
       expect([f.noisePx, f.cadence95, f.stepAsym95, f.stepSd95Ms, f.pelvic95].every(Number.isNaN)).toBe(true)
       expect(f.found).toBe(0)
     }
-    for (const conditions of [{ dropShare: 0.61 }, { lowVisShare: 0.61 }, { jitter: 0.46 }]) {
+    for (const conditions of [{ dropShare: 0.51 }, { lowVisShare: 0.61 }, { jitter: 0.46 }]) {
       expectNoBand(await errorBandForVideo(60, 0.01, { ...opts, conditions }))
       expect((await errorBandFrontal(60, 0.004, { ...opts, conditions })).cadence95).toBeNaN()
     }
     // an der Grenze selbst wird noch gerechnet
-    const edge = await errorBandForVideo(60, 0.01, { ...opts, conditions: { dropShare: 0.6, lowVisShare: 0.6, jitter: 0.45 } })
+    const edge = await errorBandForVideo(60, 0.01, { ...opts, conditions: { dropShare: 0.5, lowVisShare: 0.6, jitter: 0.45 } })
     expect(Number.isFinite(edge.noisePx)).toBe(true)
   })
 })
