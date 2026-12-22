@@ -398,8 +398,8 @@ export function consistency(acts: StoredActivity[], today: string): Consistency 
 
 // --- Namen: lockere und harte Einheiten ------------------------------------------
 
-const QUALITY = /×|\d\s*x\s*\d|schwelle|tempo|intervall|rennen|wettkampf|steigerung|einlaufen|threshold|interval|race|tempo/i
-const HARD = /×|\d\s*x\s*\d|intervall|schwelle|tempo|threshold|interval/i
+const QUALITY = /×|\d\s*x\s*\d|schwelle|tempo|intervall|rennen|wettkampf|steigerung|einlaufen|threshold|interval|race|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel|wedstrijd|competici|compétition|konkurr|tävling/i
+const HARD = /×|\d\s*x\s*\d|intervall|schwelle|tempo|threshold|interval|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel/i
 export const soundsLikeQuality = (name: string) => QUALITY.test(name)
 export const soundsHard = (name: string) => HARD.test(name)
 

@@ -2142,7 +2142,7 @@
         "none_in_race": "Trengs som regel ikke under selve løpet; det som kommer før veier tyngre.",
         "g30_60": "Under konkurranse 30–60 g karbohydrater per time, avhengig av varighet og toleranse.",
         "g30_90": "Under konkurranse 30–60 g per time, fra cirka 2,5 timer opptil cirka 90 g per time med flere karbohydrattyper.",
-        "g60_90": "Under konkurranse vanligvis 60–90 g karbohydrater per time, med flere karbohydrattyper og øvd på forhånd.",
+        "g60_90": "Under konkurranse opptil omtrent 90 g karbohydrater per time, med flere karbohydrattyper og øvd på forhånd.",
         "advanced": "90–120 g per time først etter magetrening og aldri som standard; grunnlaget for det er tydelig svakere.",
         "between_bouts": "Som regel ingenting under kampen; mellom kampene små mengder lettfordøyelige karbohydrater og væske, så langt det tåles.",
         "breaks": "I pauser, time-outer og til pause små mengder karbohydrater og væske, så langt det tåles."
@@ -2808,7 +2808,7 @@
         "outlook": {
           "ambitious": "Ambisiøst",
           "realistic": "Realistisk",
-          "safe": "Trygt"
+          "safe": "Forsiktig"
         },
         "outlookText": "Målet ditt {{target}} sammenlignet med spennet {{low}} til {{high}}.",
         "note": "Tidene er et spenn, ikke et løfte. De forutsetter flat løype, en god dag og passende trening; varme, terreng og dagsform forskyver dem."

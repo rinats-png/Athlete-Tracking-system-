@@ -2142,7 +2142,7 @@
         "none_in_race": "Im Rennen selbst meist nicht nötig; vorher zählt mehr.",
         "g30_60": "Im Wettkampf 30–60 g Kohlenhydrate pro Stunde, je nach Dauer und Verträglichkeit.",
         "g30_90": "Im Wettkampf 30–60 g pro Stunde, ab etwa 2,5 Stunden bis etwa 90 g pro Stunde mit mehreren Kohlenhydratarten.",
-        "g60_90": "Im Wettkampf üblicherweise 60–90 g Kohlenhydrate pro Stunde, mit mehreren Kohlenhydratarten und vorher geübt.",
+        "g60_90": "Im Wettkampf bis etwa 90 g Kohlenhydrate pro Stunde, mit mehreren Kohlenhydratarten und vorher geübt.",
         "advanced": "90–120 g pro Stunde nur nach Magen-Darm-Training und nie als Standard; die Evidenz dafür ist deutlich schwächer.",
         "between_bouts": "Während des Kampfes meist nichts; zwischen den Kämpfen kleine, leicht verdauliche Kohlenhydrate und Flüssigkeit, soweit verträglich.",
         "breaks": "In Pausen, Auszeiten und Halbzeit kleine Mengen Kohlenhydrate und Flüssigkeit, soweit verträglich."
@@ -2808,7 +2808,7 @@
         "outlook": {
           "ambitious": "Ehrgeizig",
           "realistic": "Realistisch",
-          "safe": "Sicher"
+          "safe": "Zurückhaltend"
         },
         "outlookText": "Dein Ziel {{target}} liegt gegenüber der Spanne {{low}} bis {{high}}.",
         "note": "Die Zeiten sind eine Spanne, keine Zusage. Sie gelten für flache Strecken, gute Tage und passendes Training; Hitze, Gelände und Tagesform verschieben sie."

@@ -1529,7 +1529,7 @@
     "noCategory": "Geen sport in het profiel",
     "noCategoryBody": "Een sportmodule heeft een sport nodig. Vul die in het profiel in, dan staan je cijfers hier.",
     "criticalSpeed": "Kritische snelheid",
-    "criticalSpeedSub": "Uit twee maximale runs van verschillende duur.",
+    "criticalSpeedSub": "Uit twee maximale runs van verschillende duur (2 tot 15 minuten).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Afstandsreserve {{meters}} m",
     "fromTwoRuns": "Uit {{first}} en {{second}}.",

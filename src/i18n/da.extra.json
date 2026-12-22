@@ -2142,7 +2142,7 @@
         "none_in_race": "Behøves som regel ikke under selve løbet; det, der kommer før, vejer tungere.",
         "g30_60": "Under konkurrence 30–60 g kulhydrat i timen, afhængigt af varighed og tolerance.",
         "g30_90": "Under konkurrence 30–60 g i timen, fra omkring 2,5 timer op til omkring 90 g i timen med flere kulhydrattyper.",
-        "g60_90": "Under konkurrence typisk 60–90 g kulhydrat i timen, med flere kulhydrattyper og øvet på forhånd.",
+        "g60_90": "Under konkurrence op til cirka 90 g kulhydrat i timen, med flere kulhydrattyper og øvet på forhånd.",
         "advanced": "90–120 g i timen først efter mavetræning og aldrig som standard; grundlaget for det er tydeligt svagere.",
         "between_bouts": "Som regel intet under kampen; mellem kampene små mængder let fordøjeligt kulhydrat og væske, så vidt det tåles.",
         "breaks": "I pauser, timeouts og ved halvleg små mængder kulhydrat og væske, så vidt det tåles."
@@ -2808,7 +2808,7 @@
         "outlook": {
           "ambitious": "Ambitiøst",
           "realistic": "Realistisk",
-          "safe": "Sikkert"
+          "safe": "Forsigtigt"
         },
         "outlookText": "Dit mål {{target}} sammenlignet med spændet {{low}} til {{high}}.",
         "note": "Tiderne er et spænd, ikke et løfte. De forudsætter flad rute, en god dag og passende træning; varme, terræn og dagsform forskyder dem."

@@ -1122,8 +1122,8 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
     expect(intraSessionBand(74).kind).toBe('small')
     expect(intraSessionBand(75)).toEqual({ kind: 'range', lo: 30, hi: 60 })
     expect(intraSessionBand(150)).toEqual({ kind: 'range', lo: 30, hi: 60 })
-    expect(intraSessionBand(151)).toEqual({ kind: 'range', lo: 60, hi: 90 })
-    expect(text('intra_carbs_g_per_h')).toContain('30–60 g/h für 75–150 min, 60–90 g/h')
+    expect(intraSessionBand(151)).toEqual({ kind: 'range', lo: 30, hi: 90 })
+    expect(text('intra_carbs_g_per_h')).toContain('30–60 g/h für 75–150 min, darüber bis etwa 90 g/h')
   })
 
   test('B-69 Schweissrate ohne erfasste Trinkmenge wird nicht berechnet', () => {

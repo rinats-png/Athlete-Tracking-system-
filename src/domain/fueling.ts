@@ -118,7 +118,8 @@ export function intraSessionBand(durationMin: number): IntraBand {
   if (durationMin < 45) return { kind: 'none' }
   if (durationMin < 75) return { kind: 'small' }
   if (durationMin <= 150) return { kind: 'range', lo: 30, hi: 60 }
-  return { kind: 'range', lo: 60, hi: 90 }
+  // Über 150 min nennen die Leitlinien nur eine Obergrenze («bis 90»), keine Untergrenze von 60.
+  return { kind: 'range', lo: 30, hi: 90 }
 }
 
 export interface SessionFueling {

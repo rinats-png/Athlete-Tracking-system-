@@ -1417,11 +1417,10 @@ test.describe('Ernährung', () => {
       else if (m < 75) expect(got).toEqual({ kind: 'small' })
       else expect(got).toEqual({ kind: 'range', lo: 30, hi: 60 })
     }
-    expect(intraSessionBand(151)).toEqual({ kind: 'range', lo: 60, hi: 90 })
+    expect(intraSessionBand(151)).toEqual({ kind: 'range', lo: 30, hi: 90 })
   })
 
   test('C-42 abweichend (bekannt, formeln #23): über 150 min gilt 60 g/h als Untergrenze', () => {
-    test.fail(true, 'Mangel M-C11: 48 g/h bei 151 min «unter der Spanne»')
     expect(sessionFueling(session(150, 5, { carbsG: 120 }), TODAY).belowBand).toBe(false)
     expect(sessionFueling(session(151, 5, { carbsG: 121 }), TODAY).belowBand).toBe(false)
   })
@@ -1450,7 +1449,7 @@ test.describe('Ernährung', () => {
     const gut = planFuel({ ...base, kind: 'training', durationMin: 120, gutTroubleGPerH: 45 })
     expect(gut.during.band).toEqual({ kind: 'range', lo: 30, hi: 45 })
     expect(gut.during.gutCapGPerH).toBe(45)
-    expect(planFuel({ ...base, rule: rule('triathlon_sprint'), durationMin: 170 }).during.band).toEqual({ kind: 'range', lo: 60, hi: 60 })
+    expect(planFuel({ ...base, rule: rule('triathlon_sprint'), durationMin: 170 }).during.band).toEqual({ kind: 'range', lo: 30, hi: 60 })
     expect(planFuel({ ...base, rule: rule('judo') }).during).toMatchObject({ band: { kind: 'none' }, betweenBouts: true })
     expect(planFuel({ ...base, rule: rule('run_5k_discipline'), durationMin: 30 }).before.loadNotNeeded).toBe(true)
   })

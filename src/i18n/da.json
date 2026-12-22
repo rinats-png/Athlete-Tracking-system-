@@ -1529,7 +1529,7 @@
     "noCategory": "Ingen sport i profilen",
     "noCategoryBody": "Et sportmodul har brug for en sport. Skriv den i profilen, så står dine tal her.",
     "criticalSpeed": "Kritisk hastighed",
-    "criticalSpeedSub": "Ud fra to maksimale løb af forskellig varighed.",
+    "criticalSpeedSub": "Ud fra to maksimale løb af forskellig varighed (2 til 15 minutter).",
     "criticalSpeedPace": "{{pace}} pr. km",
     "reserve": "Distancereserve {{meters}} m",
     "fromTwoRuns": "Ud fra {{first}} og {{second}}.",

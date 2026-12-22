@@ -1529,7 +1529,7 @@
     "noCategory": "Aucun sport dans le profil",
     "noCategoryBody": "Un module sport a besoin d’un sport. Renseigne-le dans le profil et tes indicateurs apparaîtront ici.",
     "criticalSpeed": "Vitesse critique",
-    "criticalSpeedSub": "À partir de deux courses maximales de durées différentes.",
+    "criticalSpeedSub": "À partir de deux courses maximales de durées différentes (de 2 à 15 minutes).",
     "criticalSpeedPace": "{{pace}} au km",
     "reserve": "Réserve de distance {{meters}} m",
     "fromTwoRuns": "À partir de {{first}} et {{second}}.",
