@@ -2,6 +2,7 @@ import { consentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredAthlete, StoredTestDay } from '@/lib/store/localStore'
+import { variantValues } from '@/domain/testVariants'
 import type { TestDefinition } from '@/data/testCatalog'
 
 /**
@@ -23,6 +24,7 @@ export function useStationSave() {
     entries: Record<string, number | null>,
     plan: StoredTestDay | null | undefined,
     method: string | null,
+    variant: Record<string, number | null> = {},
   ): number => {
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     // Die Werte stehen je Personen-ID — die Aktion schreibt sie in EINEM Vorgang.
@@ -30,7 +32,7 @@ export function useStationSave() {
     for (const athlete of athletes) {
       const value = entries[athlete.id]
       if (value == null || blocked(athlete)) continue
-      values[athlete.id] = { [test.primaryMetric]: value }
+      values[athlete.id] = { [test.primaryMetric]: value, ...variantValues(test.slug, variant) }
     }
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl

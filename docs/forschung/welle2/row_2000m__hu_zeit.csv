@@ -1,0 +1,7 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+row_2000m,m,15-16,"lizenzierte ungarische Vereinsruderer (nationale/internationale Wettkämpfe), Concept2 D",55,mittel,7.51,min (dezimal),10.3390/ijerph19138115,"Tab. 1, Time 2000 m, Men"
+row_2000m,m,15-16,"lizenzierte ungarische Vereinsruderer (nationale/internationale Wettkämpfe), Concept2 D",55,sd,0.51,min (dezimal),10.3390/ijerph19138115,"Tab. 1, Time 2000 m, Men"
+row_2000m,w,15-16,"lizenzierte ungarische Vereinsruderer (nationale/internationale Wettkämpfe), Concept2 D",36,mittel,8.34,min (dezimal),10.3390/ijerph19138115,"Tab. 1, Time 2000 m, Women"
+row_2000m,w,15-16,"lizenzierte ungarische Vereinsruderer (nationale/internationale Wettkämpfe), Concept2 D",36,sd,0.47,min (dezimal),10.3390/ijerph19138115,"Tab. 1, Time 2000 m, Women"
+row_2000m,m,17-18,"lizenzierte ungarische Vereinsruderer (nationale/internationale Wettkämpfe), Concept2 D",52,mittel,6.87,min (dezimal),10.3390/ijerph19138115,"Tab. 2, Time 2000 m, Men"
+row_2000m,m,17-18,"lizenzierte ungarische Vereinsruderer (nationale/internationale Wettkämpfe), Concept2 D",52,sd,0.41,min (dezimal),10.3390/ijerph19138115,"Tab. 2, Time 2000 m, Men"

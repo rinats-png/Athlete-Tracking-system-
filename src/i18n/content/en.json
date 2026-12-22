@@ -483,10 +483,6 @@
     "en": "Very poor",
     "de": "Very poor"
   },
-  "Fencing, near national team (right hand)": {
-    "en": "Fencing, near national team (right hand)",
-    "de": "Fechten, nationalteamnah (rechte Hand)"
-  },
   "Good": {
     "en": "Good",
     "de": "Good"
@@ -1375,9 +1371,9 @@
     "en": "Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.",
     "de": "Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung. Die Differenz zum CMJ zeigt, wie gut der Dehnungs-Verkürzungs-Zyklus genutzt wird."
   },
-  "Hold a squat position still for three seconds, then jump maximally with no dip. Any countermovement invalidates the attempt.": {
-    "en": "Hold a squat position still for three seconds, then jump maximally with no dip. Any countermovement invalidates the attempt.",
-    "de": "Hocke einnehmen, drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Jeder Ausholimpuls macht den Versuch ungültig."
+  "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.": {
+    "en": "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.",
+    "de": "Hocke einnehmen, zwei oder drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Die Haltezeit immer gleich wählen und angeben. Jeder Ausholimpuls macht den Versuch ungültig."
   },
   "Vertical jump (reach)": {
     "en": "Vertical jump (reach)",
@@ -1391,9 +1387,9 @@
     "en": "Jump height as the difference between standing reach and the highest point touched. Needs no measurement system, but is less precise than CMJ and SJ.",
     "de": "Sprunghöhe als Differenz zwischen Standreichhöhe und höchstem erreichtem Punkt. Braucht kein Messsystem, ist dafür ungenauer als CMJ und SJ."
   },
-  "Mark standing reach against the wall with an outstretched arm. Then jump maximally and mark the highest point touched. The difference is the result.": {
-    "en": "Mark standing reach against the wall with an outstretched arm. Then jump maximally and mark the highest point touched. The difference is the result.",
-    "de": "Standreichhöhe mit ausgestrecktem Arm an der Wand markieren. Dann mit Anlaufschritt oder aus dem Stand maximal springen und den höchsten Punkt markieren. Die Differenz ist das Ergebnis."
+  "Mark standing reach against the wall with an outstretched arm. Then jump maximally from a standstill or with an approach step, always the same way, and mark the highest point touched. The difference is the result.": {
+    "en": "Mark standing reach against the wall with an outstretched arm. Then jump maximally from a standstill or with an approach step, always the same way, and mark the highest point touched. The difference is the result.",
+    "de": "Standreichhöhe mit ausgestrecktem Arm an der Wand markieren. Dann aus dem Stand oder mit Anlaufschritt maximal springen, immer gleich, und den höchsten Punkt markieren. Die Differenz ist das Ergebnis."
   },
   "Repeated jumps 15 s": {
     "en": "Repeated jumps 15 s",
@@ -1599,9 +1595,9 @@
     "en": "Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.",
     "de": "Maximale isometrische Griffkraft. In allen Griffkampfsportarten regelmässig leistungsbegrenzend und in keiner Wettkampfleistung enthalten."
   },
-  "Stand upright, arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.": {
-    "en": "Stand upright, arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.",
-    "de": "Aufrecht stehen, Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
+  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.": {
+    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.",
+    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
   },
   "Dead hang": {
     "en": "Dead hang",
@@ -2695,9 +2691,9 @@
     "en": "Relative punch power with the PowerKube system.",
     "de": "Relative Schlagleistung mit PowerKube-System."
   },
-  "Record body weight. Calibrate the PowerKube. Test jab, cross and hook separately.": {
-    "en": "Record body weight. Calibrate the PowerKube. Test jab, cross and hook separately.",
-    "de": "Körpergewicht erfassen. PowerKube kalibrieren. Jab, Cross und Hook getrennt testen."
+  "Record body weight. Calibrate the PowerKube. Test each punch type and body side separately.": {
+    "en": "Record body weight. Calibrate the PowerKube. Test each punch type and body side separately.",
+    "de": "Körpergewicht erfassen. PowerKube kalibrieren. Jede Schlagart und Körperseite getrennt testen."
   },
   "PowerKube punch power system, gloves, scale": {
     "en": "PowerKube punch power system, gloves, scale",
@@ -3047,9 +3043,9 @@
     "en": "Keep arm swing, footwear and surface the same.",
     "de": "Armeinsatz, Schuhe und Untergrund gleich halten."
   },
-  "From a held squat, about 90 degrees at the knee, still for two seconds.": {
-    "en": "From a held squat, about 90 degrees at the knee, still for two seconds.",
-    "de": "Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei Sekunden ruhig stehen."
+  "From a held squat, about 90 degrees at the knee, still for two or three seconds.": {
+    "en": "From a held squat, about 90 degrees at the knee, still for two or three seconds.",
+    "de": "Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei oder drei Sekunden ruhig stehen."
   },
   "No dip before take-off — any countermovement voids the attempt.": {
     "en": "No dip before take-off — any countermovement voids the attempt.",
@@ -3367,9 +3363,9 @@
     "en": "Stop on pain in hand, wrist or elbow.",
     "de": "Bei Schmerz in Hand, Handgelenk oder Ellenbogen abbrechen."
   },
-  "Keep the arm position: at the side or extended gives different values.": {
-    "en": "Keep the arm position: at the side or extended gives different values.",
-    "de": "Armhaltung gleich halten: am Körper anliegend oder ausgestreckt ergibt verschiedene Werte."
+  "Keep body posture and arm position: seated or standing, at the side or extended gives different values.": {
+    "en": "Keep body posture and arm position: seated or standing, at the side or extended gives different values.",
+    "de": "Körper- und Armhaltung gleich halten: sitzend oder stehend, am Körper anliegend oder ausgestreckt ergibt verschiedene Werte."
   },
   "Use the same device and the same grip span.": {
     "en": "Use the same device and the same grip span.",
@@ -3487,9 +3483,9 @@
     "en": "Take a squat position of approx. 90°.",
     "de": "Kniebeugeposition ca. 90° einnehmen."
   },
-  "Hold statically for 2 s.": {
-    "en": "Hold statically for 2 s.",
-    "de": "2 s statisch halten."
+  "Hold statically for 2 or 3 s; state the hold time.": {
+    "en": "Hold statically for 2 or 3 s; state the hold time.",
+    "de": "2 oder 3 s statisch halten; Haltezeit angeben."
   },
   "Jump maximally without countermovement.": {
     "en": "Jump maximally without countermovement.",
@@ -3499,9 +3495,9 @@
     "en": "Three attempts.",
     "de": "Drei Versuche."
   },
-  "2 s hold phase.": {
-    "en": "2 s hold phase.",
-    "de": "2 s Haltephase."
+  "2 or 3 s hold phase, always the same.": {
+    "en": "2 or 3 s hold phase, always the same.",
+    "de": "2 oder 3 s Haltephase, immer gleich."
   },
   "Linear acceleration performance.": {
     "en": "Linear acceleration performance.",
@@ -4031,9 +4027,9 @@
     "en": "Save device, glove, punch type, distance, stance and target height; do not compare values from different systems directly.",
     "de": "Gerät, Handschuh, Schlagart, Distanz, Stand und Zielhöhe speichern; Werte verschiedener Systeme nicht direkt vergleichen."
   },
-  "Peak force in N per jab/cross/hook; device-dependent.": {
-    "en": "Peak force in N per jab/cross/hook; device-dependent.",
-    "de": "Peak Force N je Jab/Cross/Hook; geräteabhängig."
+  "Peak force in N, separately for each punch type and body side; device-dependent.": {
+    "en": "Peak force in N, separately for each punch type and body side; device-dependent.",
+    "de": "Peak Force in N, getrennt nach Schlagart und Körperseite; geräteabhängig."
   },
   "PowerKube, standardised gloves, scale.": {
     "en": "PowerKube, standardised gloves, scale.",
@@ -4047,9 +4043,9 @@
     "en": "Calibrate the PowerKube.",
     "de": "PowerKube kalibrieren."
   },
-  "Test jab, cross and hook separately.": {
-    "en": "Test jab, cross and hook separately.",
-    "de": "Jab, Cross und Hook getrennt testen."
+  "Test each punch type and body side separately.": {
+    "en": "Test each punch type and body side separately.",
+    "de": "Jede Schlagart und Körperseite getrennt testen."
   },
   "3 maximal valid attempts per punch type.": {
     "en": "3 maximal valid attempts per punch type.",
@@ -7775,10 +7771,6 @@
     "en": "30-15 IFT",
     "de": "30-15 IFT"
   },
-  "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it. Compared with a lab measurement it can be off by about ±5 ml/kg/min; this is not the measurement error between two test days.": {
-    "en": "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it. Compared with a lab measurement it can be off by about ±5 ml/kg/min; this is not the measurement error between two test days.",
-    "de": "30 Sekunden Pendellauf, 15 Sekunden Pause, mit steigendem Tempo. Ergebnis ist die Endgeschwindigkeit; daraus eine geschätzte VO2max. Gegenüber einer Labormessung kann sie um etwa ±5 ml/kg/min danebenliegen; das ist nicht der Messfehler zwischen zwei Testtagen."
-  },
   "Shuttle run over 40 m to an audio signal: 30 s running, 15 s walking. Start at 8 km/h, each stage 0.5 km/h faster. The result is the speed of the last completed stage.": {
     "en": "Shuttle run over 40 m to an audio signal: 30 s running, 15 s walking. Start at 8 km/h, each stage 0.5 km/h faster. The result is the speed of the last completed stage.",
     "de": "Pendellauf über 40 m nach Tonsignal: 30 s laufen, 15 s gehen. Start bei 8 km/h, jede Stufe 0,5 km/h schneller. Ergebnis ist die Geschwindigkeit der letzten vollständig gelaufenen Stufe."
@@ -8331,25 +8323,17 @@
     "en": "International population (69 countries and regions), orientation only",
     "de": "Bevölkerung international (69 Länder und Regionen), nur zur Orientierung"
   },
-  "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.": {
-    "en": "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.",
-    "de": "Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar."
+  "Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.": {
+    "en": "Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.",
+    "de": "Gilt für das Bezugsprotokoll der Quelle: sitzend, hydraulisches Dynamometer, bester Wert beider Hände. Im Stehen, mit einem anderen Gerät oder nur mit der rechten Hand gemessen, ist der Vergleich eingeschränkt."
   },
-  "Judo, male juniors (U21) — meta-analysis, index": {
-    "en": "Judo, male juniors (U21) — meta-analysis, index",
-    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Index"
+  "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.": {
+    "en": "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.",
+    "de": "Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand."
   },
-  "Judo, male seniors — meta-analysis, index": {
-    "en": "Judo, male seniors — meta-analysis, index",
-    "de": "Judo, männliche Senioren — Metaanalyse, Index"
-  },
-  "Judo, male juniors (U21) — meta-analysis, throws": {
-    "en": "Judo, male juniors (U21) — meta-analysis, throws",
-    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Würfe"
-  },
-  "Judo, male seniors — meta-analysis, throws": {
-    "en": "Judo, male seniors — meta-analysis, throws",
-    "de": "Judo, männliche Senioren — Metaanalyse, Würfe"
+  "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.": {
+    "en": "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.",
+    "de": "Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung."
   },
   "Best value per hand in kg.": {
     "en": "Best value per hand in kg.",
@@ -8434,6 +8418,110 @@
   "Powerlifting without supportive equipment, competition entries: squat": {
     "en": "Powerlifting without supportive equipment, competition entries: squat",
     "de": "Kraftdreikampf ohne unterstützende Ausrüstung, Wettkampfeinträge: Kniebeuge"
+  },
+  "Adults aged 55 to 75 in the Netherlands, cycle ergometer": {
+    "en": "Adults aged 55 to 75 in the Netherlands, cycle ergometer",
+    "de": "Erwachsene von 55 bis 75 Jahren in den Niederlanden, Fahrradergometer"
+  },
+  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": {
+    "en": "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.",
+    "de": "Modellwerte für eine Person mittlerer Grösse und Masse, auf dem Fahrrad bis zur Ausbelastung gemessen. Weichen Grösse oder Gewicht bei dir deutlich ab, passt das Perzentil weniger gut."
+  },
+  "Healthy adults in Norway, treadmill (HUNT3)": {
+    "en": "Healthy adults in Norway, treadmill (HUNT3)",
+    "de": "Gesunde Erwachsene in Norwegen, Laufband (HUNT3)"
+  },
+  "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": {
+    "en": "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.",
+    "de": "Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert."
+  },
+  "Men's basketball, professional level": {
+    "en": "Men's basketball, professional level",
+    "de": "Basketball Männer, Profiniveau"
+  },
+  "Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.": {
+    "en": "Average across many studies, from age 16; therefore only the distance to the average and no rank. KYDON matched the levels in the source to your performance level.",
+    "de": "Mittel über viele Studien, ab 16 Jahren; deshalb nur der Abstand zum Mittel und kein Rang. Welches Niveau der Quelle zu deinem Leistungsniveau passt, hat KYDON zugeordnet."
+  },
+  "Women's basketball, national to professional level": {
+    "en": "Women's basketball, national to professional level",
+    "de": "Basketball Frauen, nationales bis Profiniveau"
+  },
+  "Men's handball, professional level": {
+    "en": "Men's handball, professional level",
+    "de": "Handball Männer, Profiniveau"
+  },
+  "Men's football, regional level": {
+    "en": "Men's football, regional level",
+    "de": "Fussball Männer, regionales Niveau"
+  },
+  "Men's football, professional level": {
+    "en": "Men's football, professional level",
+    "de": "Fussball Männer, Profiniveau"
+  },
+  "Women's football, national to professional level": {
+    "en": "Women's football, national to professional level",
+    "de": "Fussball Frauen, nationales bis Profiniveau"
+  },
+  "Men's football, national level below professional": {
+    "en": "Men's football, national level below professional",
+    "de": "Fussball Männer, nationales Niveau unterhalb der Profis"
+  },
+  "Men's football, international professional level": {
+    "en": "Men's football, international professional level",
+    "de": "Fussball Männer, internationales Profiniveau"
+  },
+  "Adults in Finland, jump on a contact mat": {
+    "en": "Adults in Finland, jump on a contact mat",
+    "de": "Erwachsene in Finnland, Sprung auf der Kontaktmatte"
+  },
+  "Hands on hips, height from flight time. The group comes from testing events and studies and is not a random sample; therefore only the distance to the average.": {
+    "en": "Hands on hips, height from flight time. The group comes from testing events and studies and is not a random sample; therefore only the distance to the average.",
+    "de": "Hände an den Hüften, Höhe aus der Flugzeit. Die Gruppe stammt aus Messveranstaltungen und Studien und ist keine Zufallsauswahl; deshalb nur der Abstand zum Mittel."
+  },
+  "Young athletes at sports schools in Germany, measured optically": {
+    "en": "Young athletes at sports schools in Germany, measured optically",
+    "de": "Nachwuchs an Sportschulen in Deutschland, optisch gemessen"
+  },
+  "18 sports combined, at least 10 hours of training per week, hands on hips. Young athletes of the same age differ in physical maturity; the percentile is therefore for orientation only.": {
+    "en": "18 sports combined, at least 10 hours of training per week, hands on hips. Young athletes of the same age differ in physical maturity; the percentile is therefore for orientation only.",
+    "de": "18 Sportarten gemischt, mindestens 10 Stunden Training pro Woche, Hände an den Hüften. Bei gleichem Alter unterscheiden sich Nachwuchssportler durch ihre körperliche Reife; das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Youth handball, clubs in Tunisia": {
+    "en": "Youth handball, clubs in Tunisia",
+    "de": "Nachwuchs im Handball, Vereine in Tunesien"
+  },
+  "Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.": {
+    "en": "Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.",
+    "de": "Kleine Gruppen von 40 bis 91 Personen aus einem Land, mindestens 6 Stunden Training pro Woche. Die körperliche Reife wurde nicht erfasst; das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Children and adolescents in Germany (MoMo)": {
+    "en": "Children and adolescents in Germany (MoMo)",
+    "de": "Kinder und Jugendliche in Deutschland (MoMo)"
+  },
+  "The source uses the best of two attempts, the app the best of three. The source does not state arm swing or measuring point. The percentile is therefore for orientation only.": {
+    "en": "The source uses the best of two attempts, the app the best of three. The source does not state arm swing or measuring point. The percentile is therefore for orientation only.",
+    "de": "Die Quelle wertet den besten von zwei Versuchen, die App den besten von drei. Armschwung und Messpunkt nennt die Quelle nicht. Das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Judo, male juniors (up to 21 years) — meta-analysis, index": {
+    "en": "Judo, male juniors (up to 21 years) — meta-analysis, index",
+    "de": "Judo, männliche Junioren (bis 21 Jahre) — Metaanalyse, Index"
+  },
+  "Judo, male seniors (over 21 years) — meta-analysis, index": {
+    "en": "Judo, male seniors (over 21 years) — meta-analysis, index",
+    "de": "Judo, männliche Senioren (über 21 Jahre) — Metaanalyse, Index"
+  },
+  "Judo, male juniors (up to 21 years) — meta-analysis, throws": {
+    "en": "Judo, male juniors (up to 21 years) — meta-analysis, throws",
+    "de": "Judo, männliche Junioren (bis 21 Jahre) — Metaanalyse, Würfe"
+  },
+  "Judo, male seniors (over 21 years) — meta-analysis, throws": {
+    "en": "Judo, male seniors (over 21 years) — meta-analysis, throws",
+    "de": "Judo, männliche Senioren (über 21 Jahre) — Metaanalyse, Würfe"
+  },
+  "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it. Compared with a lab measurement it can be off by about ±5 ml/kg/min; this is not the measurement error between two test days.": {
+    "en": "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it. Compared with a lab measurement it can be off by about ±5 ml/kg/min; this is not the measurement error between two test days.",
+    "de": "30 Sekunden Pendellauf, 15 Sekunden Pause, mit steigendem Tempo. Ergebnis ist die Endgeschwindigkeit; daraus eine geschätzte VO2max. Gegenüber einer Labormessung kann sie um etwa ±5 ml/kg/min danebenliegen; das ist nicht der Messfehler zwischen zwei Testtagen."
   },
   "Hand-timed — hand times typically read faster than light-gate times and are not directly comparable.": {
     "en": "Hand-timed — hand times typically read faster than light-gate times and are not directly comparable.",

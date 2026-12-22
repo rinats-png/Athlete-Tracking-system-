@@ -18,6 +18,7 @@ import type { StoredResult } from '@/lib/store/localStore'
  *   - eine vermerkte Abweichung oder ein Abbruch,
  *   - wie aus mehreren Versuchen ein Wert wurde (bester, Mittel, …),
  *   - die Vorgaben, die der Test als Eingabe führt (Last, Strecke, Bahnlänge …),
+ *   - die Messvariante (`data/testVariants.ts`): sitzend, Jab links, Obergriff …,
  *   - bei gerätegebundenen Tests das Gerät.
  */
 
@@ -81,6 +82,7 @@ export function protocolKey(result: StoredResult): string {
     text(protocol?.abortReason),
     selection == null || selection === 'best' ? null : selection,
     ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
+    ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice').map((f) => result.values[f.key] ?? null),
   ])
 }
 

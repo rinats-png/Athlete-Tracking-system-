@@ -1,0 +1,5 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+sprint_drag_carry,w,18-29,US-Militärakademie Kadetten,83,mittel,119.50,s,10.1371/journal.pone.0283566,Tabelle 1
+sprint_drag_carry,w,18-29,US-Militärakademie Kadetten,83,sd,12.80,s,10.1371/journal.pone.0283566,Tabelle 1
+sprint_drag_carry,m,18-29,US-Militärakademie Kadetten,156,mittel,92.17,s,10.1371/journal.pone.0283566,Tabelle 1
+sprint_drag_carry,m,18-29,US-Militärakademie Kadetten,156,sd,11.13,s,10.1371/journal.pone.0283566,Tabelle 1

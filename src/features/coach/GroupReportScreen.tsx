@@ -1,7 +1,7 @@
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ScrollRegion } from './ScrollRegion'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { TestDayReport } from './TestDayReport'
 import { useTranslation } from 'react-i18next'
 import { axisLabel } from '@/data/profileAxes'

@@ -30,8 +30,10 @@ export function deriveMetrics(
   }
 
   // Rohwerte, die selbst als Metrik dienen, unverändert übernehmen.
+  // Eine Messvariante ist eine Angabe zur Durchführung, keine Kennzahl.
+  const variants = new Set(test.fields.filter((f) => f.type === 'choice').map((f) => f.key))
   for (const [key, value] of Object.entries(values)) {
-    if (Number.isFinite(value)) put(key, value)
+    if (Number.isFinite(value) && !variants.has(key)) put(key, value)
   }
 
   // Was diesen Test ausmacht, rechnet der Test selbst. Die Funktion steht in

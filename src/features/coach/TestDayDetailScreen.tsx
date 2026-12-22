@@ -14,7 +14,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { attendanceOf, isComplete, MAX_PARTICIPANTS, progressOf, roundWindow, runPlan, stationForGroup, stationState, withAttendance } from '@/domain/testDay'
-import { ScrollRegion } from './ScrollRegion'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { StationResults } from './StationResults'
@@ -69,6 +69,7 @@ export function TestDayDetailScreen() {
   const [chosenPerson, setPerson] = useState<string | null>(null)
   /** Messverfahren gilt je Station; ohne Wahl bleibt es unbekannt. */
   const [methods, setMethods] = useState<Record<string, string | null>>({})
+  const [variants, setVariants] = useState<Record<string, Record<string, number | null>>>({})
   const [saved, setSaved] = useState('')
 
   // Team plus alle, die schon eingetragen sind (auch inzwischen Archivierte).
@@ -110,7 +111,7 @@ export function TestDayDetailScreen() {
 
   const saveValue = (value: number) => {
     if (!test || !person) return
-    const written = stationSave.save([person], test, day.plannedOn, { [person.id]: value }, day, methods[test.slug] ?? null)
+    const written = stationSave.save([person], test, day.plannedOn, { [person.id]: value }, day, methods[test.slug] ?? null, variants[test.slug])
     if (written === 0) return
     setSaved(t('testDay.savedFor', { name: nameOf(person.id) }))
     // Weiter in der Reihenfolge der Meldeliste.
@@ -157,6 +158,8 @@ export function TestDayDetailScreen() {
                 blocked={stationSave.blocked(person)}
                 method={methods[current.slug] ?? null}
                 onMethod={(m) => setMethods((all) => ({ ...all, [current.slug]: m }))}
+                variant={variants[current.slug] ?? {}}
+                onVariant={(key, v) => setVariants((all) => ({ ...all, [current.slug]: { ...all[current.slug], [key]: v } }))}
                 onSave={saveValue}
                 onAbsent={person.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => saveTestDay(withAttendance(day, person.id, 'absent'))}
               />

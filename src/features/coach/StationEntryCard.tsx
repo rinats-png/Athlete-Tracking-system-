@@ -4,6 +4,8 @@ import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { DecimalInput } from '@/components/ui/DecimalInput'
 import { MethodField } from '@/features/shared/MethodField'
+import { VariantFields } from '@/features/shared/VariantFields'
+import { variantFieldsOf } from '@/domain/testVariants'
 import { methodChoicesFor } from '@/data/protocolV1'
 import { hasErrors, valueIssues } from '@/domain/validation'
 import type { TestDefinition } from '@/data/testCatalog'
@@ -22,6 +24,8 @@ export function StationEntryCard({
   blocked,
   method,
   onMethod,
+  variant,
+  onVariant,
   onSave,
   onAbsent,
 }: {
@@ -32,6 +36,8 @@ export function StationEntryCard({
   blocked: boolean
   method: string | null
   onMethod: (method: string | null) => void
+  variant: Record<string, number | null>
+  onVariant: (key: string, value: number | null) => void
   onSave: (value: number) => void
   onAbsent?: () => void
 }) {
@@ -58,6 +64,12 @@ export function StationEntryCard({
       {methodChoicesFor(test.slug).length > 0 && (
         <div className="mt-4 rounded-[18px] bg-surface p-3 text-ink">
           <MethodField slug={test.slug} value={method} onChange={onMethod} />
+        </div>
+      )}
+
+      {variantFieldsOf(test.slug).length > 0 && (
+        <div className="mt-4 rounded-[18px] bg-surface p-3 text-ink">
+          <VariantFields slug={test.slug} values={variant} onChange={onVariant} />
         </div>
       )}
 

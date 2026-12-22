@@ -51,7 +51,7 @@ export function WeeklyReportScreen() {
       case 'form':
         return t('brief.form.text', { level: t(`performance.level.${String(p.level)}`) })
       case 'finding':
-        return t('brief.finding.text', { name: name(p.slug), percent: num(p.percent), detectable: num(p.detectable) })
+        return t('brief.finding.text', { name: name(p.slug), amount: num(p.amount), limit: num(p.limit), unit: p.unit })
       case 'noFinding':
         return t('brief.finding.none')
       case 'load':

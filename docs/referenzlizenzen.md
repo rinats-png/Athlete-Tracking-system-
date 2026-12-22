@@ -28,7 +28,7 @@ die Primärquelle geprüft ist:
 
 | Quelle | Tests | Stand |
 |---|---|---|
-| Fitness Assessment of Fencers | grip_strength (Fechten, Männer) | Arbeit über Europe PMC nicht gefunden (22.12.2026); weder bestätigt noch widerlegt |
+| Fitness Assessment of Fencers | grip_strength (Fechten, Männer) | Arbeit über Europe PMC nicht gefunden (22.12.2026); zurückgezogen, bis eine Quelle vorliegt |
 
 ## Nach der Zweitlesung entfernt (22.12.2026)
 
@@ -109,7 +109,7 @@ damit an jedem Vergleich.
 
 | Quelle | Tests |
 |---|---|
-| Fitness Assessment of Fencers (noch nicht zweitgelesen) | grip_strength |
+| keine (Fechten-Griffkraft am 22.12.2026 zurückgezogen) | — |
 
 ## Pflege
 

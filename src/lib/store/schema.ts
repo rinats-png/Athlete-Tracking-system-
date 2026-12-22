@@ -900,7 +900,8 @@ const planIntensitySchema = z.discriminatedUnion('type', [
  */
 const supersetSchema = z.enum(['A', 'B', 'C', 'D', 'E', 'F']).optional()
 
-const planPartSchema = z.discriminatedUnion('type', [
+/** Auch die Plandatei prüft damit (`domain/planFile.ts`): sie trägt genau, was der Bestand trägt. */
+export const planPartSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('interval'), modality: z.enum(['run', 'bike', 'row', 'ski', 'mixed']), repetitions: z.number().int().min(1).max(100), workSeconds: z.number().int().min(1).max(7200), recoverySeconds: z.number().int().min(0).max(7200), intensity: planIntensitySchema }),
   z.object({ type: z.literal('sprint_repeats'), sets: z.number().int().min(1).max(20), repetitions: z.number().int().min(1).max(50), distanceM: z.number().int().min(1).max(1000), maxRecoverySeconds: z.number().int().min(0).max(600) }),
   z.object({ type: z.literal('strength'), exerciseKey: z.string().nullable(), sets: z.number().int().min(1).max(20).nullable(), reps: z.number().int().min(1).max(100).nullable(), maxRepsPerSet: z.number().int().min(1).max(100).nullable(), loadTarget: planIntensitySchema }),

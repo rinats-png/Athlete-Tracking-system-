@@ -137,7 +137,7 @@ function griffkraft(e) {
       // Auflage der Zweitlesung: die internationalen Werte nur mit Protokollhinweis.
       protokollhinweis: dodds
         ? null
-        : 'Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar.',
+        : 'Gilt für das Bezugsprotokoll der Quelle: sitzend, hydraulisches Dynamometer, bester Wert beider Hände. Im Stehen, mit einem anderen Gerät oder nur mit der rechten Hand gemessen, ist der Vergleich eingeschränkt.',
     },
     gruppe: dodds
       ? { id: 'gb_bevoelkerung', bezeichnung: e.gruppe, kohorte: 'population' }
