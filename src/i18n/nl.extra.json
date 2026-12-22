@@ -2528,7 +2528,7 @@
       "bandText": "{{runs}} kunstmatige lopen met {{fps}} beelden/s en {{noise}} px ruis; {{found}} van {{expected}} landingen gevonden.",
       "bandConditions": "Nagebootst zoals in deze video: {{missing}} % ontbrekende beelden, {{uncertain}} % onzeker herkende benen.",
       "bandFrontal": "{{runs}} synthetische lopen van voren/achteren met {{fps}} beelden/s en {{noise}} px ruis; {{found}} geanalyseerd.",
-      "noBand": "KYDON-regel, niet wetenschappelijk getoetst: Als de beeldpunten te onrustig zijn, tonen we geen waarde. De foutmarge zou anders te smal zijn."
+      "noBand": "KYDON-regel, niet wetenschappelijk getoetst: Als de beeldpunten te onrustig of te onzeker zijn, of als er te veel beelden ontbreken, tonen we geen waarde. De foutmarge zou anders te smal zijn."
     },
     "demo": {
       "button": "Voorbeeld met een synthetische loper",

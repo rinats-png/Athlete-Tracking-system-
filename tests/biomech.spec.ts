@@ -385,13 +385,29 @@ test.describe('Schräge Frontaufnahme ohne Kalibrierung (Schwellen nr 40)', () =
     expect(falsch).toEqual([])
   })
 
+  // Oben nicht ganz gestreckt, Ellbogen vor dem Körper: beide Arme gleich.
+  test('Schulterdrücken: symmetrisch, nicht durchgestreckt, schräg gefilmt — kein Hinweis auf einen Seitenunterschied', () => {
+    const falsch: string[] = []
+    for (const [name, upper] of [['fast gestreckt', { e: 158, phi: 60 }], ['Ellbogen vorn', { e: 140, phi: 75 }]] as const)
+      for (const body of ['mittel', 'langbeinig', 'kompakt'] as const)
+        for (const yaw of [65, 70, 110, 115]) {
+          const top = { upper, fore: { e: 178, phi: 20 } }
+          const move: Movement = { ...MOVES.shoulder_press, pose: between(standing({ arms: [PRESS_START, PRESS_START] } as Partial<Pose>), standing({ arms: [top, top] } as Partial<Pose>)) }
+          const run = perform('shoulder_press', move, { body, cam: { ...yawCam(yaw), distance: Infinity } })
+          expect(run.reps.length, `${name} ${body} ${yaw}`).toBeGreaterThanOrEqual(3)
+          const shown = repFeaturesFor(run.features, 'shoulder_press', 'nutzer')
+          const d = detectHints({ ...inputFromCounter(run.counter, cameraVelocityLoss(run.counter)), repFeatures: shown, observations: setObservations(shown, 'setStart'), families: FEATURE_FAMILIES })
+          if (d.candidates.some((c) => c.id === 'obs.sideDiff')) falsch.push(`${name} ${body} ${yaw}`)
+        }
+    expect(falsch).toEqual([])
+  })
+
   test('Seitenvergleich am Ellbogen gesperrt: nur Prüfmodus, ohne erfundene Abweichungszahl', () => {
-    for (const ex of PULLS)
+    for (const ex of [...PULLS, 'shoulder_press'])
       for (const id of [...ELBOW, 'elbow_flex_diff.cal']) {
         expect(featureStatus(id, ex), `${ex} ${id}`).toBe('nurPruefmodus')
         expect(featureRelease(id.replace('.cal', ''), ex)).toBeNull()
       }
-    for (const id of ELBOW) expect(featureStatus(id, 'shoulder_press')).toBe('verlaesslich')
     const run = perform('pull_up', 'pull_up', { cam: ORTHO_FRONT })
     // Wert oder Auslassungsgrund: im Prüfmodus beides, in der Nutzeransicht keines
     const ids = (a: 'nutzer' | 'pruefmodus') => {

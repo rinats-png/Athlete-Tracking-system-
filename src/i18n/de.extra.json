@@ -2528,7 +2528,7 @@
       "bandText": "{{runs}} künstliche Läufe mit {{fps}} Bildern/s und {{noise}} px Rauschen; {{found}} von {{expected}} Aufsätzen gefunden.",
       "bandConditions": "Nachgebildet wie in diesem Video: {{missing}} % fehlende Bilder, {{uncertain}} % unsicher erkannte Beine.",
       "bandFrontal": "{{runs}} künstliche Läufe von vorn/hinten mit {{fps}} Bildern/s und {{noise}} px Rauschen; {{found}} ausgewertet.",
-      "noBand": "KYDON-Regel, nicht wissenschaftlich geprüft: Bei zu unruhigen Bildpunkten zeigen wir keinen Wert. Das Fehlerband wäre sonst zu schmal."
+      "noBand": "KYDON-Regel, nicht wissenschaftlich geprüft: Sind die Bildpunkte zu unruhig oder zu unsicher oder fehlen zu viele Bilder, zeigen wir keinen Wert. Das Fehlerband wäre sonst zu schmal."
     },
     "demo": {
       "button": "Beispiel mit künstlichem Läufer",

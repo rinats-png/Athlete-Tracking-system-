@@ -2528,7 +2528,7 @@
       "bandText": "{{runs}} synthetic runs at {{fps}} frames/s and {{noise}} px noise; {{found}} of {{expected}} contacts found.",
       "bandConditions": "Reproduced as in this video: {{missing}} % missing frames, {{uncertain}} % uncertainly detected legs.",
       "bandFrontal": "{{runs}} synthetic runs from the front/behind at {{fps}} frames/s with {{noise}} px noise; {{found}} analysed.",
-      "noBand": "KYDON rule, not scientifically reviewed: If the image points are too unsteady, we show no value. Otherwise the error band would be too narrow."
+      "noBand": "KYDON rule, not scientifically reviewed: If the image points are too unsteady or too uncertain, or too many frames are missing, we show no value. Otherwise the error band would be too narrow."
     },
     "demo": {
       "button": "Example with a synthetic runner",
