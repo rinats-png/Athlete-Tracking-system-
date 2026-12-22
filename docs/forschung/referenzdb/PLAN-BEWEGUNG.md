@@ -20,12 +20,15 @@ Gruppenwerte. Nicht gerechnet werden Datensätze mit auffälliger Integrität od
 Geschrieben, als die Ergebnisse beider Rechnungen bekannt waren. Es ändert nur, was veröffentlicht wird, keine Rechenregel.
 
 - **Sportstudierende:** Werte beider Rechnungen gleich. Übernommen werden CMJ, Squat Jump und Rumpfstrecker der Männer, jeweils als eigene Variante. Der Beugehang
-  entfällt, weil die App den gestreckten Hang misst. Die Intervalle rechnet `scripts/referenzdb/bewegung/rechne_sportstudierende.py`; sie können von anderen
+  entfällt, weil die App den gestreckten Hang misst. Die Intervalle rechnet `scripts/referenzdb/sportstudierende.py`; sie können von anderen
   Ziehungen um wenige Einheiten abweichen (Rumpfstrecker, oberes Quartil: obere Grenze 117 oder 120 s).
 - **Oberkörper-Y-Balance:** zurückgestellt. Die Autoren werten vermutlich das Mittel aus dem zweiten und dritten Versuch, gerechnet wurde eine andere Spalte. Ein Wechsel
   der Spalte nach Kenntnis der Werte braucht zuerst einen Beleg aus dem Volltext.
 - **Sprunglandungen:** nur 10 bis 12 Personen je Gruppe, keine Werte. Zwei Gruppen wichen um höchstens 0,1 cm ab, weil der Umgang mit kurzen Unterbrechungen der
   Flugphase nicht geregelt war.
+
+- **Rundung:** Das Modul läuft über den gemeinsamen Befehl `scripts/referenzdb/laden.py` und rundet wie dort auf die Auflösung der Quelle. Der Rumpfstrecker steht
+  deshalb in ganzen Sekunden (Median 77,5 wird 78).
 
 ## Publizierte Tabellen (22.12.2026, 17:17 UTC)
 

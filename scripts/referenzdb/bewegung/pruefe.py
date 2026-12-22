@@ -69,7 +69,7 @@ def pruefe_gruppe(ort, g, art, tests):
                 yield f'{ort}: Intervall zu {p} fehlt'
     elif not g.get('fundstelle'):
         yield f'{ort}: Fundstelle fehlt'
-    if not kurve and g.get('mittel') is None and not g.get('perzentile'):
+    if not kurve and g.get('mittel') is None and not g.get('perzentile') and not (art == 'empirisch' and n < MINDEST['p50']):
         yield f'{ort}: Gruppe ohne Wert'
 
 
