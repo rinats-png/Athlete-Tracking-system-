@@ -87,6 +87,17 @@ export function performanceScore(axes: RadarAxis[]): PerformanceScore {
 }
 
 /**
+ * Gemessen ist nicht belegt: eine Achse ohne Wert auf der Skala (keine
+ * Referenz, oder erst eine Messung) zählt nicht als abgedeckt.
+ */
+export function axisCoverage(axes: RadarAxis[]): { rated: number; measuredUnrated: number } {
+  return {
+    rated: axes.filter((a) => a.score != null).length,
+    measuredUnrated: axes.filter((a) => a.hasData && a.score == null).length,
+  }
+}
+
+/**
  * Wie viele belegte Achsen noch fehlen, bis eine Zusammenfassung entsteht.
  * Damit kann die App sagen, was sie braucht, statt nur ein Feld leer zu lassen.
  */

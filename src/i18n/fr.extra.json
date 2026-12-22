@@ -549,7 +549,7 @@
     },
     "method": "La tendance est une décision majoritaire sur les tests pour lesquels on peut en calculer une — volontairement pas une moyenne de pentes, car des pourcents par 30 jours ne se moyennent pas de façon sensée entre tests différents. « Demande de l'attention » n'est pas un jugement sur la personne mais un renvoi à l'une des raisons indiquées. Un test ne compte que si son changement dépasse la propre erreur de mesure.",
     "emptyTitle": "Pas encore d'athlètes",
-    "emptyBody": "Ajoute la première personne sous « Athlètes que tu entraînes » dans ton profil.",
+    "emptyBody": "Touche « Ajouter un athlète » dans l’espace entraîneur. Un nom suffit.",
     "soloTitle": "Le mode entraîneur est désactivé",
     "soloBody": "Cet espace montre plusieurs athlètes entraînés côte à côte. En mode solo, ce serait un tableau avec exactement une ligne — le tableau de bord le dit mieux.",
     "switchMode": "Changer de mode",

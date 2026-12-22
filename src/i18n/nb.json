@@ -130,7 +130,11 @@
     "modeHintPopulation": "Persentil mot den nevnte sammenligningsgruppen.",
     "hatchMeaning": "Skravert: ikke dekket",
     "mixedBasis": "Aksene måles mot ulike grupper. Sammenlign bare akser som står på samme linje.",
-    "otherBasisTests": "Ikke med i akseverdien fordi de er vurdert mot en annen gruppe – tester: {{count}}."
+    "otherBasisTests": "Ikke med i akseverdien fordi de er vurdert mot en annen gruppe – tester: {{count}}.",
+    "noneRated": "Ingen akse har en referanse ennå, derfor vises det ikke noe radardiagram.",
+    "noneRatedPersonal": "Ingen akse er målt to ganger ennå, derfor vises det ikke noe radardiagram.",
+    "measuredUnrated": "Målt, men uten referanse: {{count}}",
+    "measuredOnce": "Målt bare én gang: {{count}}"
   },
   "dashboard": {
     "greeting": "Prestasjonsprofil",
@@ -1271,7 +1275,12 @@
     "toReport": "Før inn i rapport",
     "toPricing": "Pakker",
     "noiseAdvantage": "Fordelen med å vite dette: du endrer ikke programmet nå — på grunn av et tall som ser annerledes ut i morgen.",
-    "firstProtocol": "Dette er din første måling under disse betingelsene. Tidligere målinger med annen metode, protokoll eller belastning sammenlignes ikke: {{count}}."
+    "firstProtocol": "Dette er din første måling under disse betingelsene. Tidligere målinger med annen metode, protokoll eller belastning sammenlignes ikke: {{count}}.",
+    "plus": {
+      "higher_is_better": "Pluss = verdien har økt",
+      "lower_is_better": "Pluss = verdien har sunket"
+    },
+    "firstToLast": "Første mot siste måling"
   },
   "score": {
     "title": "Sammendrag",
@@ -2120,7 +2129,8 @@
         "within_noise": "innenfor støyen, ingen påvist forskjell",
         "unknown_error": "målefeil ennå ukjent",
         "first": "første måling"
-      }
+      },
+      "unsure": "ubelagt"
     },
     "gap": {
       "title": "Største målbare gap",

@@ -75,7 +75,9 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
             <ul className="mt-2 divide-y divide-line border border-line">
               {athletes.map((athlete) => (
                 <li key={athlete.id} className="px-3 py-2.5">
-                  <div className="flex items-center gap-2">
+                  {/* Eigene Zeile für den Namen, wenn es eng wird: die Knöpfe bleiben 44 px,
+                      Löschen steht mit Abstand zum Archivieren. */}
+                  <div className="flex flex-wrap items-center gap-2">
                     <input
                       type="text"
                       value={athlete.name}
@@ -85,7 +87,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                         name: nameOf(athlete.id),
                       })}
                       onChange={(e) => renameAthlete(athlete.id, e.target.value)}
-                      className="h-11 min-w-0 flex-1 border border-line bg-surface-sunken px-2.5 text-[16px]"
+                      className="h-11 min-w-0 flex-[1_1_12rem] border border-line bg-surface-sunken px-2.5 text-[16px]"
                     />
                     <Button
                       variant={athlete.id === activeAthleteId ? 'primary' : 'outline'}
@@ -98,6 +100,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     <Button
                       variant="ghost"
                       size="icon"
+                      className="ml-auto shrink-0"
                       aria-label={t(athlete.archived ? 'coach.restore' : 'coach.archive')}
                       onClick={() => archiveAthlete(athlete.id, !athlete.archived)}
                     >
@@ -110,6 +113,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     <Button
                       variant="ghost"
                       size="icon"
+                      className="ml-3 shrink-0"
                       aria-label={t('coach.delete')}
                       disabled={athletes.length < 2}
                       onClick={() => setConfirmDelete(athlete.id)}

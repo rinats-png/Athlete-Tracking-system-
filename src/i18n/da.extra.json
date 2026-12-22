@@ -549,7 +549,7 @@
     },
     "method": "Tendensen er en flertalsafgørelse på tværs af de tests, hvor en overhovedet kan beregnes — bevidst ikke et gennemsnit af hældninger, fordi procent pr. 30 dage ikke meningsfuldt kan midles på tværs af forskellige tests. “Kræver opmærksomhed” er ikke en bedømmelse af personen, men en henvisning til en af de nævnte årsager. En test tæller kun, hvis ændringen er større end den egen målefejl.",
     "emptyTitle": "Ingen atleter endnu",
-    "emptyBody": "Tilføj den første person under “Atleter, du træner” i din profil.",
+    "emptyBody": "Tryk på “Tilføj atlet” i trænerområdet. Et navn er nok.",
     "soloTitle": "Trænertilstand er slået fra",
     "soloBody": "Dette område viser flere trænede atleter side om side. I solotilstand ville det være en tabel med præcis én række — det siger oversigten bedre.",
     "switchMode": "Skift tilstand",

@@ -166,6 +166,7 @@ export function AnalysisHome() {
 
       <Panel className="mt-4">
         <PanelHeader
+          className="flex-wrap"
           title={t('analysisHome.benchmark')}
           note={t('analysisHome.benchmarkHint')}
           action={
@@ -236,10 +237,11 @@ function SportProfilePanel({ sportId, name }: { sportId: string; name: string })
     <Panel>
       <PanelHeader title={`${t('analysisHome.profiles')} · ${name}`} subtitle={t('analysisHome.profileNote')} />
       <ScoreSummary score={performanceScore(axes)} axes={axes} />
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-1 px-4 py-3 text-[13px] sm:grid-cols-3">
+      {/* So viele Spalten, wie Name UND Wert ungekürzt nebeneinander Platz haben. */}
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-x-4 gap-y-1 px-4 py-3 text-[13px]">
         {axes.map((axis) => (
           <li key={axis.axisId} className="flex items-baseline justify-between gap-2 border-b border-line py-1">
-            <span className="truncate">{axisLabel(axis.axisId, t, locale)}</span>
+            <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{axisLabel(axis.axisId, t, locale)}</span>
             <span className="readout shrink-0" title={axis.hasData && axis.score == null ? t('overview.axisNoRating') : undefined}>
               {axis.score != null ? `${formatNumber(axis.score, locale, 0)} / 100` : axis.hasData ? t('overview.axisNoRatingShort') : '—'}
             </span>

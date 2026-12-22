@@ -6,6 +6,7 @@ import { HatchPattern, stripeFan, useHatchId } from './marks'
 import { formatNumber, formatDate } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
 import { axesByBasis } from '@/domain/comparisonBasis'
+import { axisCoverage } from '@/domain/performanceScore'
 import { pick } from '@/i18n/pick'
 import type { AppLocale, PerformanceDimension, RadarAxis, ScoreMode } from '@/types/domain'
 
@@ -115,7 +116,7 @@ export function RadarProfile({
     return 'middle' as const
   }
 
-  const covered = axes.filter((axis) => axis.hasData).length
+  const { rated, measuredUnrated } = axisCoverage(axes)
   const bases = mode === 'population' ? axesByBasis(axes).filter((group) => group[0].basis) : []
   const leftOut = mode === 'population' ? axes.reduce((sum, axis) => sum + (axis.otherBasisTests ?? 0), 0) : 0
 
@@ -135,7 +136,12 @@ export function RadarProfile({
         </Button>
       </div>
 
-      {view === 'chart' ? (
+      {view === 'chart' && rated === 0 ? (
+        // Ein Netz aus lauter Schraffur sagt nichts; der Grund steht stattdessen da.
+        <p className="px-4 py-4 text-[13px] leading-relaxed text-ink-secondary" data-testid="radar-none">
+          {t(mode === 'population' ? 'radar.noneRated' : 'radar.noneRatedPersonal')}
+        </p>
+      ) : view === 'chart' ? (
         <div className="px-2 pt-1">
           <svg
             viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
@@ -396,8 +402,9 @@ export function RadarProfile({
         </div>
       )}
       <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
-        {t('radar.coverage', { count: covered, total: axes.length })} ·{' '}
-        {mode === 'population' ? t('radar.modeHintPopulation') : t('radar.modeHintPersonalBest')}
+        {t('radar.coverage', { count: rated, total: axes.length })}
+        {measuredUnrated > 0 && ` · ${t(mode === 'population' ? 'radar.measuredUnrated' : 'radar.measuredOnce', { count: measuredUnrated })}`}
+        {rated > 0 && ` · ${t(mode === 'population' ? 'radar.modeHintPopulation' : 'radar.modeHintPersonalBest')}`}
       </p>
     </div>
   )

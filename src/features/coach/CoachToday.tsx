@@ -20,6 +20,7 @@ import { CoverImage } from '@/components/ui/CoverImage'
 import { fetchLinkedCheckins, type LinkedCheckins } from '@/lib/supabase/checkinShare'
 import { localDay, shiftDay } from '@/domain/diary'
 import { ScrollRegion } from './ScrollRegion'
+import { AddAthleteButton } from './AddAthleteButton'
 
 /**
  * Heute — die Startseite des Trainers (Produktdoktrin §36).
@@ -38,7 +39,7 @@ export function CoachToday() {
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)
 
   if (status.total === 0) {
-    return <EmptyState title={t('coachDash.emptyTitle')} body={t('coachDash.emptyBody')} />
+    return <EmptyState title={t('coachDash.emptyTitle')} body={t('coachDash.emptyBody')} action={<AddAthleteButton />} />
   }
 
   const share = (n: number) => `${Math.round((n / status.total) * 100)}%`

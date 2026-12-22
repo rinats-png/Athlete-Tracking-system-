@@ -130,7 +130,11 @@
     "modeHintPopulation": "Percentile against the comparison group named.",
     "hatchMeaning": "Hatched: not covered",
     "mixedBasis": "The axes are measured against different groups. Only compare axes listed on the same line.",
-    "otherBasisTests": "Not included in the axis value because rated against another group – tests: {{count}}."
+    "otherBasisTests": "Not included in the axis value because rated against another group – tests: {{count}}.",
+    "noneRated": "No axis has a reference yet, so there is no radar chart.",
+    "noneRatedPersonal": "No axis has been measured twice yet, so there is no radar chart.",
+    "measuredUnrated": "Measured but without a reference: {{count}}",
+    "measuredOnce": "Measured only once so far: {{count}}"
   },
   "dashboard": {
     "greeting": "Performance profile",
@@ -1271,7 +1275,12 @@
     "toReport": "Record in report",
     "toPricing": "Bundles",
     "noiseAdvantage": "The advantage of knowing this: those who don't change their programme now — over a number that looks different tomorrow.",
-    "firstProtocol": "This is your first measurement under these conditions. Earlier measurements with a different method, protocol or load are not compared: {{count}}."
+    "firstProtocol": "This is your first measurement under these conditions. Earlier measurements with a different method, protocol or load are not compared: {{count}}.",
+    "plus": {
+      "higher_is_better": "Plus = value went up",
+      "lower_is_better": "Plus = value went down"
+    },
+    "firstToLast": "First against latest measurement"
   },
   "score": {
     "title": "Summary",
@@ -2120,7 +2129,8 @@
         "within_noise": "within noise, no proven difference",
         "unknown_error": "measurement error not yet known",
         "first": "first measurement"
-      }
+      },
+      "unsure": "unproven"
     },
     "gap": {
       "title": "Largest measurable gap",

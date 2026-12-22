@@ -130,7 +130,11 @@
     "modeHintPopulation": "Percentil frente al grupo de comparación indicado.",
     "hatchMeaning": "Rayado: no cubierto",
     "mixedBasis": "Los ejes se refieren a grupos distintos. Compara entre sí solo los ejes de una misma línea.",
-    "otherBasisTests": "No incluidos en el valor del eje por referirse a otro grupo – pruebas: {{count}}."
+    "otherBasisTests": "No incluidos en el valor del eje por referirse a otro grupo – pruebas: {{count}}.",
+    "noneRated": "Todavía ningún eje tiene referencia, por eso no hay diagrama radial.",
+    "noneRatedPersonal": "Todavía ningún eje se ha medido dos veces, por eso no hay diagrama radial.",
+    "measuredUnrated": "Medidos, pero sin referencia: {{count}}",
+    "measuredOnce": "Medidos solo una vez: {{count}}"
   },
   "dashboard": {
     "greeting": "Perfil de rendimiento",
@@ -1271,7 +1275,12 @@
     "toReport": "Documentar en el informe",
     "toPricing": "Paquetes",
     "noiseAdvantage": "La ventaja de saberlo: quien lo sabe no cambia su programa ahora — por un número que mañana será distinto.",
-    "firstProtocol": "Es tu primera medición en estas condiciones. Las mediciones anteriores con otro método, protocolo o carga no se comparan: {{count}}."
+    "firstProtocol": "Es tu primera medición en estas condiciones. Las mediciones anteriores con otro método, protocolo o carga no se comparan: {{count}}.",
+    "plus": {
+      "higher_is_better": "Más = el valor subió",
+      "lower_is_better": "Más = el valor bajó"
+    },
+    "firstToLast": "Primera frente a última medición"
   },
   "score": {
     "title": "Resumen",
@@ -2120,7 +2129,8 @@
         "within_noise": "dentro del ruido, sin diferencia demostrada",
         "unknown_error": "error de medición aún desconocido",
         "first": "primera medición"
-      }
+      },
+      "unsure": "sin probar"
     },
     "gap": {
       "title": "Mayor brecha medible",

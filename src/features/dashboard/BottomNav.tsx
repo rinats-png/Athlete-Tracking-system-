@@ -198,8 +198,8 @@ export function BottomNav({
     if (typeof navigator.vibrate === 'function') navigator.vibrate(8)
     onNavigate?.(key)
   }
-  // Athleten sehen die Namen unter den Symbolen; beim Trainer bleibt das Dock, wie es war.
-  const labelled = items.some((i) => i.key === 'athleteToday')
+  // Athleten und Trainer sehen die Namen unter den Symbolen.
+  const labelled = items.some((i) => i.key === 'athleteToday' || i.key === 'coachToday')
   const slot = ({ key, icon: Icon }: NavItem) => {
     const isActive = key === active
     if (labelled)

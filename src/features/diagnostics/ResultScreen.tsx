@@ -23,6 +23,7 @@ import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
 import { changeReport, missingForError, type ChangeReport } from '@/domain/change'
+import { DirectionNote } from '@/features/shared/DirectionNote'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { formatDate, formatDuration, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
@@ -635,6 +636,7 @@ function ChangeBlock({ result, change, missing }: { result: StoredResult; change
           {t('change.sincePrevious', { days: change.daysSincePrevious ?? 0 })}
         </span>
       </p>
+      {change.changePercent != null && <DirectionNote slug={result.testSlug} />}
       {previous && difference != null && (
         <p className="mt-1 text-[13px]" data-testid="self-comparison">
           {t('result.previous', {

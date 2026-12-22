@@ -130,7 +130,11 @@
     "modeHintPopulation": "Percentiel ten opzichte van de genoemde vergelijkingsgroep.",
     "hatchMeaning": "Gearceerd: niet gedekt",
     "mixedBasis": "De assen staan tegenover verschillende groepen. Vergelijk alleen assen die op dezelfde regel staan.",
-    "otherBasisTests": "Niet in de aswaarde, omdat ze tegenover een andere groep staan – tests: {{count}}."
+    "otherBasisTests": "Niet in de aswaarde, omdat ze tegenover een andere groep staan – tests: {{count}}.",
+    "noneRated": "Nog geen enkele as heeft een referentie, daarom is er geen radardiagram.",
+    "noneRatedPersonal": "Nog geen enkele as is twee keer gemeten, daarom is er geen radardiagram.",
+    "measuredUnrated": "Gemeten, maar zonder referentie: {{count}}",
+    "measuredOnce": "Pas één keer gemeten: {{count}}"
   },
   "dashboard": {
     "greeting": "Prestatieprofiel",
@@ -1271,7 +1275,12 @@
     "toReport": "In rapport vastleggen",
     "toPricing": "Bundels",
     "noiseAdvantage": "Het voordeel van dit te weten: wie dit weet, gooit zijn programma niet om — voor een getal dat er morgen anders uitziet.",
-    "firstProtocol": "Dit is je eerste meting onder deze omstandigheden. Eerdere metingen met een andere methode, een ander protocol of een andere last worden niet vergeleken: {{count}}."
+    "firstProtocol": "Dit is je eerste meting onder deze omstandigheden. Eerdere metingen met een andere methode, een ander protocol of een andere last worden niet vergeleken: {{count}}.",
+    "plus": {
+      "higher_is_better": "Plus = waarde gestegen",
+      "lower_is_better": "Plus = waarde gedaald"
+    },
+    "firstToLast": "Eerste tegenover laatste meting"
   },
   "score": {
     "title": "Samenvatting",
@@ -2120,7 +2129,8 @@
         "within_noise": "binnen de ruis, geen bewezen verschil",
         "unknown_error": "meetfout nog onbekend",
         "first": "eerste meting"
-      }
+      },
+      "unsure": "onbewezen"
     },
     "gap": {
       "title": "Grootste meetbare kloof",

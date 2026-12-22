@@ -549,7 +549,7 @@
     },
     "method": "Trenden er en flertallsavgjørelse over testene der en i det hele tatt kan beregnes — bevisst ikke et snitt av stigningstall, fordi prosent per 30 dager ikke kan snittes meningsfullt på tvers av ulike tester. «Trenger oppmerksomhet» er ingen dom over personen, men en peker til én av de oppgitte grunnene. En test teller bare hvis endringen er større enn den egne målefeilen.",
     "emptyTitle": "Ingen utøvere ennå",
-    "emptyBody": "Legg til den første personen under «Utøvere du trener» i profilen din.",
+    "emptyBody": "Trykk på «Legg til utøver» i trenerområdet. Et navn er nok.",
     "soloTitle": "Trenermodus er av",
     "soloBody": "Dette området viser flere utøvere side om side. I solomodus ville det vært en tabell med nøyaktig én rad — dashbordet sier det bedre.",
     "switchMode": "Bytt modus",

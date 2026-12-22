@@ -98,6 +98,20 @@ export function judgeChange(
   return { verdict, detectablePercent: Math.round(threshold * 10) / 10 }
 }
 
+/** Richtung eines Tests: die eine Quelle für «mehr» oder «weniger ist besser». */
+export const directionOf = (testSlug: string) => getTest(testSlug)?.direction ?? null
+
+/**
+ * Prozentänderung in Testrichtung: positiv heisst in Richtung «besser», bei
+ * «weniger ist besser» also ein gesunkener Wert. Ob das belegt ist, sagt erst
+ * {@link judgeChange}. Von null aus gibt es keine Prozentangabe.
+ */
+export function directedPercent(testSlug: string, from: number, to: number): number | null {
+  if (from === 0) return null
+  const raw = ((to - from) / Math.abs(from)) * 100
+  return directionOf(testSlug) === 'lower_is_better' ? -raw : raw
+}
+
 const empty = (verdict: ChangeVerdict, points: number, otherProtocol = 0): ChangeReport => ({
   verdict,
   changePercent: null,
@@ -235,9 +249,7 @@ export function changeReport(results: StoredResult[], result: StoredResult): Cha
     return { ...empty('unknown_error', series.length, otherProtocol), previous, daysSincePrevious }
   }
 
-  const raw = ((result.score - previous.score) / Math.abs(previous.score)) * 100
-  const changePercent =
-    Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
+  const changePercent = Math.round(directedPercent(result.testSlug, previous.score, result.score)! * 10) / 10
 
   const typical = typicalErrorOfSeries(series.map((r) => r.score as number))
   const { verdict, detectablePercent } = judgeChange(changePercent, typical)

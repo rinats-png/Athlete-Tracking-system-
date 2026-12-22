@@ -23,6 +23,7 @@ import { radarProfile } from '@/lib/scoring'
 import { axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { DirectionNote } from '@/features/shared/DirectionNote'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
@@ -188,6 +189,7 @@ export function AnalysisDeepDive() {
                         <span className="block text-[11px] text-ink-muted">
                           {t('analysis.overDays', { count: row.daysBetween })}
                         </span>
+                        <DirectionNote slug={row.testSlug} />
                       </th>
                       <td className="readout px-4 py-2.5 tabular-nums text-ink-secondary">
                         {formatResultValue(row.baseline, locale, data.profile.unitSystem)}

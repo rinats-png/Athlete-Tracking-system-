@@ -549,7 +549,7 @@
     },
     "method": "The trend is a majority decision across the tests for which one can be computed at all — deliberately not a mean of slopes, because percent per 30 days cannot be meaningfully averaged across different tests. “Needs attention” is not a judgement of the person but a pointer to one of the stated reasons. A test only counts if its change exceeds the athlete’s own measurement error.",
     "emptyTitle": "No athletes yet",
-    "emptyBody": "Add the first person under “Athletes you coach” in your profile.",
+    "emptyBody": "Tap “Add athlete” in the coach area. A name is enough.",
     "soloTitle": "Coach mode is off",
     "soloBody": "This area shows several coached athletes side by side. In solo mode it would be a table with exactly one row — the dashboard says that better.",
     "switchMode": "Change mode",
