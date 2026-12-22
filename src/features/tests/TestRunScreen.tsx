@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Info } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -34,7 +34,9 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { testImageUrl } from '@/data/testImages'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { PhotoCard } from '@/components/ui/PhotoCard'
+import { CoverImage } from '@/components/ui/CoverImage'
+import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
+import { Fold } from './Fold'
 import { ReactionRunner } from './ReactionRunner'
 import { localDay } from '@/domain/diary'
 
@@ -142,6 +144,12 @@ export function TestRunScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [test, numericValues, performedOn, data.profile.birthDate, data.profile.sex])
 
+  // «Vorhandenes Ergebnis eintragen» führt direkt zur Erfassung.
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#ergebnis-erfassen') document.getElementById('ergebnis-erfassen')?.scrollIntoView({ block: 'start' })
+  }, [hash])
+
   if (!test) {
     return (
       <Panel className="p-6">
@@ -153,6 +161,7 @@ export function TestRunScreen() {
     )
   }
 
+  const image = testImageUrl(test.slug)
   const gated = needsEffortConfirmation(test)
   const effortKey = `${slug}:${activeAthleteId}`
   const locked = gated && confirmedFor !== effortKey
@@ -265,23 +274,28 @@ export function TestRunScreen() {
 
       <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={pick(test.summary, locale)} />
 
-      {/* Der Test als Blickfang (Fotokarte der Vorlage); darunter Protokoll
-          und Messreihe gerade untereinander. */}
-      {testImageUrl(test.slug) && (
-        <PhotoCard image={testImageUrl(test.slug)} className="mb-4 min-h-[176px] gap-1 p-5" data-testid="test-run-hero">
-          <span className="text-[13px] opacity-85">{pick(test.equipment, locale)}</span>
-          <span className="line-clamp-3 max-w-[30ch] text-[17px] leading-snug font-semibold">{pick(test.summary, locale)}</span>
-        </PhotoCard>
+      {/* Das Testbild als ruhige Fläche; Material und Ablauf stehen darunter. */}
+      {image && image !== NEUTRAL_IMAGE && (
+        <div className="photo-card mb-3 aspect-[350/140] w-full lg:aspect-[350/70]" data-testid="test-run-hero">
+          <CoverImage src={image} className="photo-card__img" lazy={false} />
+        </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-5">
-        <Panel className="lg:col-span-3">
-          <PanelHeader title={t('prep.title')} />
-          <PreparationPanel test={test} measuredOn={performedOn || undefined} />
+      <div className="grid items-start gap-3 lg:grid-cols-5 [&>*]:min-w-0">
+        <div className="space-y-3 lg:col-span-3">
+          <Fold title={t('testDetail.guide')} hint={t('testDetail.guideHint')} open={t('testDetail.guideOpen')} testId="test-guide">
+            <PreparationPanel test={test} measuredOn={performedOn || undefined} />
+          </Fold>
 
-          <ProcedureDetails test={test} />
+          <Panel>
+            <dl className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-[18px] py-4 text-[14px]">
+              <dt className="font-semibold">{t('testDetail.need')}</dt>
+              <dd className="min-w-0 flex-1 basis-40 text-right [overflow-wrap:anywhere]">{pick(test.equipment, locale)}</dd>
+            </dl>
 
-          <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary">
+            <ProcedureDetails test={test} />
+
+          <p className="border-t border-line px-[18px] py-3 text-[13px] text-ink-secondary">
             <span className="font-semibold">{t('prep.measuredQuestion')}</span>{' '}
             <a href="#ergebnis-erfassen" className="inline-flex min-h-11 items-center underline underline-offset-2"
               onClick={(e) => {
@@ -346,11 +360,12 @@ export function TestRunScreen() {
               onChange={(next) => setValues((current) => ({ ...current, [stageField.key]: next }))}
             />
           )}
-        </Panel>
+          </Panel>
+        </div>
 
-        <Panel className="lg:col-span-2" id="ergebnis-erfassen">
+        <Panel className="scroll-mt-20 lg:col-span-2" id="ergebnis-erfassen">
           <PanelHeader title={t('tests.enterResult')} />
-          <div className="space-y-4 px-4 py-4">
+          <div className="space-y-4 px-[18px] pb-[18px] [&_input.readout]:h-14 [&_input.readout]:text-[22px]">
             <label className="block">
               <span className="label-tag">{t('tests.performedOn')}</span>
               <input
@@ -520,8 +535,8 @@ export function TestRunScreen() {
 
             <Button
               variant="primary"
-              size="md"
-              className="w-full"
+              size="lg"
+              className="min-h-[52px] w-full"
               disabled={blocked || saved}
               onClick={save}
             >

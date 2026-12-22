@@ -87,3 +87,16 @@ export function withheldGap(test: TestDefinition, person: ReferencePerson, measu
   const { gap } = selectReferences(test.slug, values, subjectBefore(person, measuredOn))
   return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn', 'age_open'].includes(gap) ? gap : null
 }
+
+/**
+ * Der erste Satz der Kurzbeschreibung als Überschrift, der Rest als Text.
+ * Abkürzungen («z. B.») beenden keinen Satz.
+ */
+export function splitLead(text: string): [string, string] {
+  for (const match of text.matchAll(/[.!?](?=\s+[\p{Lu}«"])/gu)) {
+    const head = text.slice(0, match.index + 1)
+    if (head.length < 20 || /(^|\s)\p{L}\.$/u.test(head)) continue
+    return [head, text.slice(match.index + 1).trim()]
+  }
+  return [text, '']
+}

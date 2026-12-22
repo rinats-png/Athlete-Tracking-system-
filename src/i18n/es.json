@@ -796,7 +796,15 @@
     "lower_is_better": "Más bajo es mejor",
     "attempts": "Intentos según protocolo",
     "needs": "Requiere",
-    "bodyWeight": "Peso corporal en el perfil"
+    "bodyWeight": "Peso corporal en el perfil",
+    "measuredHead": "¿Qué se mide?",
+    "need": "Necesitas",
+    "compareRow": "Comparación",
+    "ownMeasurements": "Tus mediciones anteriores",
+    "guide": "Instrucciones e idoneidad",
+    "guideOpen": "Abrir",
+    "guideHint": "Lee las instrucciones y los criterios de interrupción antes de empezar.",
+    "prepareStart": "Preparar inicio"
   },
   "emphasis": {
     "title": "Énfasis",

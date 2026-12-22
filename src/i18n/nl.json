@@ -796,7 +796,15 @@
     "lower_is_better": "Lager is beter",
     "attempts": "Pogingen volgens protocol",
     "needs": "Vereist",
-    "bodyWeight": "Lichaamsgewicht in profiel"
+    "bodyWeight": "Lichaamsgewicht in profiel",
+    "measuredHead": "Wat wordt gemeten?",
+    "need": "Je hebt nodig",
+    "compareRow": "Vergelijking",
+    "ownMeasurements": "Je eerdere metingen",
+    "guide": "Uitleg en geschiktheid",
+    "guideOpen": "Openen",
+    "guideHint": "Lees voor de start de uitleg en de stopcriteria.",
+    "prepareStart": "Start voorbereiden"
   },
   "emphasis": {
     "title": "Accent",

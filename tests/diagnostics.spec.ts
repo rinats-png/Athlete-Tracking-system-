@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, openGuest } from './helpers'
+import { openDemo, openGuest, openDetails } from './helpers'
 
 /**
  * Übersicht und Diagnostik (Konzept §6–§18) als Abläufe: was jemand sieht,
@@ -80,6 +80,7 @@ test.describe('Diagnostik', () => {
   test('die Testdetailseite zeigt Protokoll, Modus und die wissenschaftliche Grundlage', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/grip_strength/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByText('Protokoll').first()).toBeVisible()
     await expect(page.getByText('Testmodus')).toBeVisible()
     await expect(page.getByText('Wissenschaftliche Grundlage')).toBeVisible()
@@ -93,6 +94,7 @@ test.describe('Diagnostik', () => {
     // genau darum geht es hier: die Seite darf keinen erfinden.
     await openGuest(page)
     await page.goto('/tests/rope_climb/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByText(/keine publizierte Referenz/)).toBeVisible()
   })
 })

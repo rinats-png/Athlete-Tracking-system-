@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openGuest } from './helpers'
+import { openGuest, openDetails } from './helpers'
 
 /**
  * Durchführungsvorschriften.
@@ -21,6 +21,7 @@ test.describe('Durchführungsvorschrift', () => {
   }) => {
     await openGuest(page)
     await page.goto('/tests/back_squat_1rm/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
 
     const panel = page.getByText('Durchführung', { exact: true }).locator('..')
     await expect(panel).toBeVisible()
@@ -51,6 +52,7 @@ test.describe('Durchführungsvorschrift', () => {
     // Für diesen Test ist keine eigene Vorschrift hinterlegt; was zu sehen ist,
     // folgt aus dem Testmodus und darf nicht als Protokoll durchgehen (§81).
     await page.goto('/tests/rope_climb/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
 
     await expect(page.getByText('Durchführung', { exact: true })).toBeVisible()
     await expect(page.getByText('allgemein', { exact: true })).toBeVisible()

@@ -58,14 +58,14 @@ export function DurationField({
             setMinutes(e.target.value)
             push(e.target.value, seconds)
           }}
-          className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+          className="readout h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
         <span className="readout text-ink-muted">:</span>
         <DecimalInput
           placeholder="sek"
           value={seconds}
           onValue={(s) => push(minutes, s)}
-          className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+          className="readout h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
       </div>
       {errors.length > 0 && (

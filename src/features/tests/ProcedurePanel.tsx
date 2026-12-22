@@ -20,12 +20,14 @@ import { TestImage } from './TestImage'
  * gekennzeichnet. Ohne diese Kennzeichnung läse sich ein allgemeiner
  * Hinweis wie ein geprüftes Protokoll.
  */
-export function ProcedurePanel({ test }: { test: TestDefinition }) {
+export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; bare?: boolean }) {
   const { t } = useTranslation()
   const { source } = procedureFor(test)
+  // `bare`: Inhalt einer aufklappbaren Karte, ohne eigene Fläche darin.
+  const Frame = bare ? 'div' : Panel
 
   return (
-    <Panel>
+    <Frame>
       <PanelHeader
         title={t('procedure.title')}
         subtitle={t('procedure.intro')}
@@ -35,7 +37,7 @@ export function ProcedurePanel({ test }: { test: TestDefinition }) {
         <p className="border-b border-line px-4 py-2 text-[12px] text-ink-muted">{t('procedure.genericHint')}</p>
       )}
       <ProcedureBody test={test} />
-    </Panel>
+    </Frame>
   )
 }
 

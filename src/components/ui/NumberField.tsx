@@ -49,7 +49,7 @@ export function NumberField({
       </label>
       <div
         className={cn(
-          'mt-1.5 flex items-center border bg-surface-sunken focus-within:border-accent',
+          'mt-1.5 flex items-center rounded-[var(--radius-sm)] border bg-surface-sunken focus-within:border-accent',
           errors.length > 0 ? 'border-critical' : 'border-line',
         )}
       >

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, openDetails } from './helpers'
 import { METHOD_EVIDENCE, evidenceForTest } from '../src/data/methodEvidence'
 import { getTest } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
@@ -58,6 +58,7 @@ test.describe('Am Test sichtbar', () => {
   test('der Abschnitt steht getrennt und verlinkt die Studie', async ({ page }) => {
     await openDemo(page)
     await page.goto('/tests/sprint_10m/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
 
     await expect(page.getByText('Methodenbeleg')).toBeVisible()
     await expect(page.getByText(/nicht, dass es einen Normwert dafür gibt/)).toBeVisible()

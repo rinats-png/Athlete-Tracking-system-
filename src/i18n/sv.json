@@ -796,7 +796,15 @@
     "lower_is_better": "Lägre är bättre",
     "attempts": "Försök enligt protokoll",
     "needs": "Kräver",
-    "bodyWeight": "Kroppsvikt i profilen"
+    "bodyWeight": "Kroppsvikt i profilen",
+    "measuredHead": "Vad mäts?",
+    "need": "Du behöver",
+    "compareRow": "Jämförelse",
+    "ownMeasurements": "Dina tidigare mätningar",
+    "guide": "Instruktion och lämplighet",
+    "guideOpen": "Öppna",
+    "guideHint": "Läs instruktionen och avbrottskriterierna före start.",
+    "prepareStart": "Förbered start"
   },
   "emphasis": {
     "title": "Tyngdpunkt",

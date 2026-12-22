@@ -796,7 +796,15 @@
     "lower_is_better": "Lavere er bedre",
     "attempts": "Forsøg ifølge protokol",
     "needs": "Kræver",
-    "bodyWeight": "Kropsvægt i profilen"
+    "bodyWeight": "Kropsvægt i profilen",
+    "measuredHead": "Hvad måles der?",
+    "need": "Du skal bruge",
+    "compareRow": "Sammenligning",
+    "ownMeasurements": "Dine tidligere målinger",
+    "guide": "Vejledning og egnethed",
+    "guideOpen": "Åbn",
+    "guideHint": "Læs vejledningen og stopkriterierne før start.",
+    "prepareStart": "Forbered start"
   },
   "emphasis": {
     "title": "Fokus",

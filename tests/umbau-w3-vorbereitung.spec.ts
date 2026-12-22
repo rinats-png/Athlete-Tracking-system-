@@ -3,7 +3,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { procedureFor } from '../src/data/testProcedure'
 import { REFERENCES } from '../src/data/references'
 import { matchingReferences, needsEffortConfirmation } from '../src/features/tests/preparation'
-import { openGuest } from './helpers'
+import { openGuest, openDetails } from './helpers'
 
 /**
  * Welle 3, Testvorbereitung und Erfassung (F3): was vor dem Test dasteht,
@@ -38,6 +38,7 @@ test.describe('Vorschaltblock', () => {
     test.setTimeout(180_000)
     await openGuest(page)
     await page.goto('/tests/cooper_12min/details', { waitUntil: 'domcontentloaded' })
+    await openDetails(page)
     await expect(page.getByTestId('preparation')).toBeVisible()
     for (const item of TEST_CATALOG.filter((t) => procedureFor(t).source === 'specific')) {
       await visit(page, `/tests/${item.slug}/details`)
@@ -115,6 +116,7 @@ test.describe('Bedienung', () => {
     await openGuest(page)
     for (const slug of ['cooper_12min', 'countermovement_jump', 'back_squat_1rm']) {
       await page.goto(`/tests/${slug}`, { waitUntil: 'domcontentloaded' })
+      await openDetails(page)
       await expect(page.getByTestId('preparation')).toBeVisible()
       const unnamed = await page.$$eval('main input, main select, main textarea', (nodes) =>
         nodes
@@ -132,6 +134,7 @@ test.describe('Bedienung', () => {
       for (const slug of ['cooper_12min', 'copenhagen_adductor_hold', 'countermovement_jump']) {
         for (const path of [`/tests/${slug}`, `/tests/${slug}/details`]) {
           await page.goto(path, { waitUntil: 'domcontentloaded' })
+          await openDetails(page)
           await expect(page.getByTestId('preparation')).toBeVisible()
           await page.addStyleTag({ content: `html { font-size: ${scale}% }` })
           const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

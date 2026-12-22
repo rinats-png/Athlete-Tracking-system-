@@ -49,7 +49,10 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
     test.protocol.durationSeconds != null
       ? formatDuration(test.protocol.durationSeconds)
       : pick(procedure.timeSpec, locale)
-  const material = [pick(test.equipment, locale), pick(procedure.setup, locale)].filter(Boolean)
+  // Ein Aufbau, der Material nennt, ersetzt die Kurzangabe des Katalogs:
+  // beides untereinander stand doppelt da. Die Kurzangabe steht über der
+  // Karte unter «Du brauchst».
+  const material = [pick(procedure.setup, locale) || pick(test.equipment, locale)].filter(Boolean)
 
   return (
     <div data-testid="preparation">

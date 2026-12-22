@@ -796,7 +796,15 @@
     "lower_is_better": "Plus bas est mieux",
     "attempts": "Tentatives selon le protocole",
     "needs": "Requiert",
-    "bodyWeight": "Poids de corps dans le profil"
+    "bodyWeight": "Poids de corps dans le profil",
+    "measuredHead": "Qu’est-ce qui est mesuré ?",
+    "need": "Il vous faut",
+    "compareRow": "Comparaison",
+    "ownMeasurements": "Vos mesures précédentes",
+    "guide": "Consignes et aptitude",
+    "guideOpen": "Ouvrir",
+    "guideHint": "Lisez les consignes et les critères d’arrêt avant de commencer.",
+    "prepareStart": "Préparer le départ"
   },
   "emphasis": {
     "title": "Priorité",
