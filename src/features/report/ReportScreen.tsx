@@ -16,7 +16,7 @@ import { ageAt } from '@/domain/age'
 import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
 import { getTest } from '@/data/testCatalog'
 import type { JudgedComparison } from '@/domain/change'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatNumber } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
 import { activeFocuses, focusOutcome } from '@/domain/trainingFocus'
 import { formatChange, formatResultValue } from '@/lib/resultView'
@@ -444,7 +444,7 @@ export function ReportScreen() {
                         ? t('analysis.trendLabel.insufficient', { count: trend.points })
                         : trend.label === 'unclear' && trend.tendency
                           ? t(`analysis.tendency.${trend.tendency}`)
-                          : `${t(`analysis.trendLabel.${trend.label}`)} · R² ${(trend.rSquared ?? 0).toFixed(2)}`}
+                          : `${t(`analysis.trendLabel.${trend.label}`)} · R² ${formatNumber(trend.rSquared ?? 0, locale, 2)}`}
                     </td>
                   </tr>
                 )

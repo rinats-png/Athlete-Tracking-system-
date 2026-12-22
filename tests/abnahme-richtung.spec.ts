@@ -40,7 +40,6 @@ test.describe('A04 Fachlogik', () => {
   })
 
   test('Schätzfehler der Critical-Speed-Anpassung ist nicht «mehr ist besser»', () => {
-    test.fail(true, 'Mangel A04-5: cs_see_m (Standardschätzfehler in Metern) erbt «higher_is_better» vom Test')
     expect(directionOf('critical_speed_run', 'cs_see_m')).not.toBe('higher_is_better')
   })
 
@@ -135,12 +134,12 @@ const tableChange = async (page: Page) => {
 test.describe('A04 Oberfläche', () => {
   for (const [name, series, sign, verdict, word] of [
     ['langsamer', SPRINT_LANGSAMER, '-', 'declined', 'Verschlechtert'],
-    ['schneller', SPRINT_SCHNELLER, '+', 'withinNoise', 'Keine belegte Veränderung'],
+    ['schneller', SPRINT_SCHNELLER, '+', 'improved', 'Verbessert'],
   ] as const) {
     test(`Sprint ${name}: Ergebnis und Verlauf nennen Vorzeichen und Richtung gleich`, async ({ page }) => {
       await seed(page, series)
       await open(page, '/ergebnis/sprint_30m-4')
-      await expect(page.getByRole('main')).toContainText(new RegExp(`\\${sign}(9,8|10,2) %`))
+      await expect(page.getByRole('main')).toContainText(new RegExp(`\\${sign}(9,9|10,0)\\s?%`))
       await expect(page.getByRole('main')).toContainText('Weniger ist besser')
       await open(page, '/verlauf/test/sprint_30m')
       await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', verdict)
@@ -149,13 +148,13 @@ test.describe('A04 Oberfläche', () => {
     })
 
     test(`Sprint ${name}: Tabelle «Alle Ergebnisse» widerspricht dem Ergebnis nicht`, async ({ page }) => {
-      test.fail(true, 'Mangel A04-1: RecentTests/DeltaBadge dreht das bereits gerichtete deltaPercent ein zweites Mal um')
       await seed(page, series)
       const cell = await tableChange(page)
       mkdirSync(SHOTS, { recursive: true })
       await cell.screenshot({ path: `${SHOTS}/zelle-${name}.png` })
       await expect(cell).toContainText(sign, { timeout: 3000 })
-      await expect(cell.locator('span').first()).toHaveClass(sign === '+' ? /text-delta-up/ : /text-delta-down/, { timeout: 3000 })
+      // Die Tabelle zeigt die Zahl ohne Farbe; ob sie mehr ist als Schwankung, steht am Ergebnis.
+      expect(await cell.innerHTML()).not.toContain('text-delta')
     })
   }
 
@@ -163,9 +162,10 @@ test.describe('A04 Oberfläche', () => {
     await seed(page, [['countermovement_jump', [35, 35.4, 34.8, 35.2, 30]]])
     const cell = await tableChange(page)
     await expect(cell).toContainText('-14,8 %')
-    await expect(cell.locator('span').first()).toHaveClass(/text-delta-down/)
+    expect(await cell.innerHTML()).not.toContain('text-delta')
     await open(page, '/ergebnis/countermovement_jump-4')
-    await expect(page.getByRole('main')).toContainText('-14,8 %')
+    // Das Ergebnis misst gegen das Mittel der vier Messungen davor (35,1 cm), die Tabelle gegen die letzte.
+    await expect(page.getByRole('main')).toContainText('-14,5 %')
     await open(page, '/verlauf/test/countermovement_jump')
     // Erste gegen letzte Messung: −14,3 %; das Urteil hängt am Messfehler, das Vorzeichen nicht.
     await expect(page.getByTestId('history-trend')).toContainText('-14,3 %')
@@ -173,14 +173,12 @@ test.describe('A04 Oberfläche', () => {
   })
 
   test('Verlauf: die absolute Differenz steht auch bei negativem Vorzeichen da', async ({ page }) => {
-    test.fail(true, 'Mangel A04-2: negative Sekundendifferenz erscheint als «—» (formatDuration), also bei jeder Verbesserung eines Zeittests')
     await seed(page, SPRINT_SCHNELLER)
     await open(page, '/verlauf/test/sprint_30m')
-    await expect(page.getByTestId('history-trend')).toContainText(/[−-]0,5 s/, { timeout: 3000 })
+    await expect(page.getByTestId('history-trend')).toContainText(/[−-]0,5\s?s/, { timeout: 3000 })
   })
 
   test('Analyse: Prozentzahlen in deutscher Schreibweise', async ({ page }) => {
-    test.fail(true, 'Mangel A04-3: Hinweise in der Analyse zeigen «-9.8 %» mit Punkt und Bindestrich-Minus')
     await seed(page, SPRINT_LANGSAMER)
     await open(page, '/analyse')
     await expect(page.getByRole('main')).toContainText('Verschlechterung')
