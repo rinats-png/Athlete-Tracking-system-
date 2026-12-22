@@ -1986,7 +1986,7 @@
     "title": "Træthedsresistens",
     "why": "Hvor meget af din friske præstation der bevares under træthed — træt i procent af frisk.",
     "empty": "Tallet kommer fra tests, der i sig selv rummer både frisk og træt. Én af dem er nok til at begynde med:",
-    "method": "Træthedscirkel: sæt 4 mod sæt 1. Gentagne sprint: sidste mod højeste sprint. SJFT: kastrate i serie C mod serie A. Brick: frisk 5-km-pace (højst 56 dage før) mod løbepace efter cyklen. En ændring gælder først, når de to seneste værdier afviger mere fra egen tidligere median, end din spredning forklarer (mindst 3 procentpoint — fastsat af KYDON).",
+    "method": "Træthedscirkel: sæt 4 mod sæt 1. Gentagne sprint: sidste mod højeste sprint. SJFT: kastrate i serie C mod serie A. Brick (kun ved præcis 5 km løb): frisk 5-km-pace (højst 56 dage før) mod løbepace efter cyklen. Kun målinger med samme forudsætninger sammenlignes. En ændring gælder først, når de to seneste værdier afviger mere fra egen tidligere median, end din spredning forklarer (mindst 3 procentpoint — fastsat af KYDON).",
     "detail": {
       "reps": "frisk {{fresh}} gent., træt {{fatigued}} gent.",
       "W": "højeste sprint {{fresh}} W, sidste {{fatigued}} W",
@@ -2042,7 +2042,7 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, endnu ikke et fund.",
       "share": "{{pct}} % af den samlede tid",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Løbefaldet sammenligner løb 7–8 med løb 1–2. Kun simuleringer med samme forudsætninger sammenlignes. KYDON-regel, ikke videnskabeligt gennemgået: En vurdering gives fra seks simuleringer og kun, hvis de to seneste afviger til samme side. Afvigelsen skal være større end din sædvanlige variation og mindst 3 % (3 procentpoint for løbefaldet)."
+      "method": "Løbefaldet sammenligner løb 7–8 med løb 1–2. Kun simuleringer med samme forudsætninger sammenlignes. KYDON-regel, ikke videnskabeligt gennemgået: En vurdering gives fra seks simuleringer og kun, hvis de to seneste afviger til samme side fra medianen af de tidligere (uden disse to). Afvigelsen skal være større end din sædvanlige variation og mindst 3 % (3 procentpoint for løbefaldet)."
     },
     "combat": {
       "title": "Kampsportsrunder",
@@ -2050,7 +2050,7 @@
       "decay": "Sidste mod første runde: −{{pct}} % · {{date}}",
       "decayUp": "Sidste mod første runde: +{{pct}} % · {{date}}",
       "aria": "Aktioner pr. runde som søjler",
-      "method": "KYDON-regel, ikke videnskabeligt gennemgået: Rundefaldet sammenligner sidste runde med den første, fra tre runder. En vurdering gives fra seks målinger med samme forudsætninger."
+      "method": "KYDON-regel, ikke videnskabeligt gennemgået: Rundefaldet sammenligner sidste runde med den første, fra tre runder. En vurdering gives fra seks målinger med samme forudsætninger og kun, hvis de to seneste afviger til samme side, mere end din sædvanlige variation og mindst 3 procentpoint."
     }
   },
   "fueling": {

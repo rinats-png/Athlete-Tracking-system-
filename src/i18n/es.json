@@ -1266,7 +1266,7 @@
     },
     "best": {
       "title": "Marcas",
-      "why": "Mejor e1RM por ejercicio, con su historial. Estimado por Epley con RIR; no es un 1RM medido. Regla de KYDON, sin revisión científica: la reserva (RIR) cuenta como repeticiones. Se comparan las últimas 4 semanas con las 4 anteriores, a partir de cuatro días de entrenamiento en el bloque anterior; una diferencia solo cuenta si supera tu variación habitual.",
+      "why": "Mejor e1RM por ejercicio, con su historial. Estimado por Epley con RIR; no es un 1RM medido. Regla de KYDON, sin revisión científica: la reserva (RIR) cuenta como repeticiones. Se comparan las últimas 4 semanas con las 4 anteriores, a partir de cuatro días de entrenamiento en el bloque anterior y dos en el más reciente. Una diferencia solo cuenta si supera tu variación habitual, y como mínimo alrededor del 3 % (una repetición).",
       "empty": "Las marcas aparecen con la primera sesión.",
       "sessions_one": "{{count}} sesión",
       "sessions_other": "{{count}} sesiones",
@@ -1274,7 +1274,7 @@
       "block": {
         "up": "últimas 4 semanas {{delta}} % por encima de las 4 anteriores",
         "down": "últimas 4 semanas {{delta}} % por debajo de las 4 anteriores",
-        "within_noise": "últimas 4 semanas: ninguna diferencia con las 4 anteriores que supere tu variación habitual"
+        "within_noise": "últimas 4 semanas: ninguna diferencia apreciable con las 4 anteriores"
       }
     },
     "week": {

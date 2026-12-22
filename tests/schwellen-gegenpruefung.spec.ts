@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { DURABILITY_VERSION } from '../src/domain/durability'
 
 /** Texte nach der Gegenprüfung: sie müssen auch dann stimmen, wenn die jüngste Messung andere Vorgaben hat. */
 const SOLL = {
@@ -23,4 +24,26 @@ for (const [lang, soll] of Object.entries(SOLL)) {
     expect(zeilen.length).toBeGreaterThan(1)
     for (const [key, text] of zeilen) expect(text, key).toContain(soll.gleich)
   })
+
+  test(`${lang}: Methodentext der Ermüdungsresistenz nennt Vorgaben und 5 km`, () => {
+    const { method } = read(`${lang}.extra`).durability
+    expect(method).toContain(soll.nur)
+    expect(method).toContain(soll.brick)
+  })
+
+  test(`${lang}: Blockvergleich nennt zwei Tage im jüngsten Block und etwa 3 %`, () => {
+    const { best } = read(lang).training
+    expect(best.block.within_noise).toBe(soll.block)
+    expect(best.why).toContain('3 %')
+  })
+
+  test(`${lang}: Sportanalyse nennt Bezug und 3 Prozentpunkte`, () => {
+    const { hyrox, combat } = read(`${lang}.extra`).sportAnalysis
+    expect(hyrox.method).toContain(soll.median)
+    expect(combat.method).toContain(soll.runden)
+  })
 }
+
+test('die geänderte Rechnung der Ermüdungsresistenz trägt eine neue Version', () => {
+  expect(DURABILITY_VERSION).toBe('1.1.0')
+})

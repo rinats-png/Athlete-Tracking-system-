@@ -96,7 +96,6 @@ function drop(recent: { mean: number | null; n: number }, base: { mean: number |
  */
 export function cockpitSignals(
   diary: StoredDiaryEntry[],
-  _workouts: StoredWorkout[],
   thresholds: CockpitThresholds,
   today = localDay(),
 ): Signal[] {

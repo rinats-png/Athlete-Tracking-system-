@@ -35,7 +35,7 @@ import { comparableByProtocol } from '@/domain/protocolRevision'
  */
 
 export const DURABILITY_ALGORITHM = 'durability_retention_pct'
-export const DURABILITY_VERSION = '1.0.0'
+export const DURABILITY_VERSION = '1.1.0'
 /** Untergrenze der erkennbaren Veränderung, in Prozentpunkten. Vorläufig. */
 export const DURABILITY_MIN_CHANGE_PP = 3
 /** So viele frühere Werte braucht die eigene Streuung. */

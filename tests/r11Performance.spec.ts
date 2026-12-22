@@ -77,7 +77,7 @@ test.describe('R11.7 Fachlogik bei grossen Beständen', () => {
       }
       return ms
     }
-    const cockpit = best(() => cockpitSignals(a.diary, a.workouts, a.cockpit, PERF_END_DAY))
+    const cockpit = best(() => cockpitSignals(a.diary, a.cockpit, PERF_END_DAY))
     const insights = best(() =>
       runInsights({ today: PERF_END_DAY, axes: [], results: a.results, assessments: a.assessments, profile: { sex: 'male', birthDate: a.profile.birthDate }, diary: a.diary, workouts: a.workouts, decisions: [], observations: [], meals: [], nutrition: a.nutrition, can: () => true }, []),
     )

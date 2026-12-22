@@ -1266,7 +1266,7 @@
     },
     "best": {
       "title": "Bests",
-      "why": "Best e1RM per exercise, with its history. Estimated by Epley with RIR — not a measured 1RM. KYDON rule, not scientifically reviewed: reps in reserve (RIR) count as repetitions. The last 4 weeks are compared with the 4 before, from four training days in the earlier block; a difference only counts beyond your usual variation.",
+      "why": "Best e1RM per exercise, with its history. Estimated by Epley with RIR — not a measured 1RM. KYDON rule, not scientifically reviewed: reps in reserve (RIR) count as repetitions. The last 4 weeks are compared with the 4 before, from four training days in the earlier block and two in the latest. A difference only counts beyond your usual variation, and at least about 3 % (one repetition).",
       "empty": "Bests appear with the first session.",
       "sessions_one": "{{count}} session",
       "sessions_other": "{{count}} sessions",
@@ -1274,7 +1274,7 @@
       "block": {
         "up": "last 4 weeks {{delta}} % above the 4 before",
         "down": "last 4 weeks {{delta}} % below the 4 before",
-        "within_noise": "last 4 weeks: no difference from the 4 before that goes beyond your usual variation"
+        "within_noise": "last 4 weeks: no detectable difference from the 4 before"
       }
     },
     "week": {

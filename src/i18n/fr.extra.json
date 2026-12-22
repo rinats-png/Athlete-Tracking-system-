@@ -1986,7 +1986,7 @@
     "title": "Résistance à la fatigue",
     "why": "La part de ta performance à frais qui reste sous fatigue — fatigué en pourcent de frais.",
     "empty": "Le chiffre provient de tests qui contiennent en eux un état frais et un état fatigué. Un seul suffit pour commencer :",
-    "method": "Circuit de fatigue : série 4 par rapport à la série 1. Sprints répétés : dernier sprint par rapport au meilleur. SJFT : cadence de projections de la série C par rapport à la série A. Enchaînement : allure fraîche sur 5 km (au plus 56 jours avant) par rapport à l'allure de course après le vélo. Un changement n'est retenu que lorsque les deux valeurs les plus récentes s'écartent davantage de ta propre médiane antérieure que ta dispersion ne l'explique (au moins 3 points de pourcentage — une convention de KYDON).",
+    "method": "Circuit de fatigue : série 4 par rapport à la série 1. Sprints répétés : dernier sprint par rapport au meilleur. SJFT : cadence de projections de la série C par rapport à la série A. Enchaînement (uniquement avec exactement 5 km de course) : allure fraîche sur 5 km (au plus 56 jours avant) par rapport à l'allure de course après le vélo. Seules les mesures réalisées dans les mêmes conditions sont comparées. Un changement n'est retenu que lorsque les deux valeurs les plus récentes s'écartent davantage de ta propre médiane antérieure que ta dispersion ne l'explique (au moins 3 points de pourcentage — une convention de KYDON).",
     "detail": {
       "reps": "frais {{fresh}} rép., fatigué {{fatigued}} rép.",
       "W": "meilleur sprint {{fresh}} W, dernier {{fatigued}} W",
@@ -2042,7 +2042,7 @@
       "largestShare": "Plus grande part du temps : {{station}} — une description, pas encore un constat.",
       "share": "{{pct}} % du temps total",
       "vsMedian": "ta médiane {{median}}, {{delta}} %",
-      "method": "Le ralentissement en course compare les courses 7–8 aux courses 1–2. Seules les simulations réalisées dans les mêmes conditions sont comparées. Règle KYDON, non vérifiée scientifiquement : un verdict est donné à partir de six simulations et seulement si les deux plus récentes s’écartent du même côté. L’écart doit dépasser ta variation habituelle et atteindre au moins 3 % (3 points de pourcentage pour le ralentissement en course)."
+      "method": "Le ralentissement en course compare les courses 7–8 aux courses 1–2. Seules les simulations réalisées dans les mêmes conditions sont comparées. Règle KYDON, non vérifiée scientifiquement : un verdict est donné à partir de six simulations et seulement si les deux plus récentes s’écartent du même côté de la médiane des précédentes (sans ces deux-là). L’écart doit dépasser ta variation habituelle et atteindre au moins 3 % (3 points de pourcentage pour le ralentissement en course)."
     },
     "combat": {
       "title": "Reprises de sports de combat",
@@ -2050,7 +2050,7 @@
       "decay": "Dernière reprise par rapport à la première : −{{pct}} % · {{date}}",
       "decayUp": "Dernière reprise par rapport à la première : +{{pct}} % · {{date}}",
       "aria": "Actions par reprise en barres",
-      "method": "Règle KYDON, non vérifiée scientifiquement : la baisse sur les reprises compare la dernière reprise à la première, à partir de trois reprises. Un verdict est donné à partir de six mesures réalisées dans les mêmes conditions."
+      "method": "Règle KYDON, non vérifiée scientifiquement : la baisse sur les reprises compare la dernière reprise à la première, à partir de trois reprises. Un verdict est donné à partir de six mesures réalisées dans les mêmes conditions et seulement si les deux plus récentes s’écartent du même côté de plus que ta variation habituelle et d’au moins 3 points de pourcentage."
     }
   },
   "fueling": {

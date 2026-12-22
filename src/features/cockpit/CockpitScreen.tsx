@@ -41,7 +41,7 @@ export function CockpitScreen() {
   const [reviewing, setReviewing] = useState<{ id: string; actual: string } | null>(null)
 
   const overview = useMemo(() => cockpitOverview(diary, today), [diary, today])
-  const signals = useMemo(() => cockpitSignals(diary, workouts, cockpit, today), [diary, workouts, cockpit, today])
+  const signals = useMemo(() => cockpitSignals(diary, cockpit, today), [diary, cockpit, today])
   const overdue = useMemo(() => overdueDecisions(decisions, today), [decisions, today])
   const sorted = useMemo(
     () => [...decisions].sort((a, b) => (a.status === 'open' ? 0 : 1) - (b.status === 'open' ? 0 : 1) || b.decidedOn.localeCompare(a.decidedOn)),
