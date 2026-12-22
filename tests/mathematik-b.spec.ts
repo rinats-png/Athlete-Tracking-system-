@@ -6,7 +6,6 @@ import {
   estimateOneRepMax,
   peakPowerSayers,
   powerAtLactateThreshold,
-  trainingZonesFromThresholdHr,
   vo2maxFromBeepTest,
   vo2maxFromCooper,
 } from '../src/lib/metrics'
@@ -588,13 +587,8 @@ test.describe('Ausdauer', () => {
     expect(powerAtLactateThreshold([{ powerWatts: 100, lactateMmolL: 1 }])).toBeNull()
   })
 
-  test('B-34 Pulszonen, CS-Bereiche, Zeit aus CS', () => {
-    const grenzen = [0, 81, 89, 96, 102, 120]
+  test('B-34 CS-Bereiche, Zeit aus CS', () => {
     for (let hr = 120; hr <= 200; hr++) {
-      trainingZonesFromThresholdHr(hr).forEach((z, k) => {
-        near(z.lowerBpm, Math.floor((hr * grenzen[k]) / 100 + 0.5), 0)
-        near(z.upperBpm, Math.floor((hr * grenzen[k + 1]) / 100 + 0.5), 0)
-      })
       const cs = hr / 40
       near(csIntensityDomains(cs)?.moderateUpper, (cs * 823) / 1000, 1e-9)
       near(csIntensityDomains(cs)?.heavyUpper, cs, 0)

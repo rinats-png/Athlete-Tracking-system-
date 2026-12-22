@@ -53,7 +53,7 @@ Pro Regel: stimmt die Quelle mit der Aussage überein, passt die Population, sin
 
 ## Pilot Grappling (Etappe 9c)
 
-**Regeln im Register** (alle `unreviewed`, Quellen ohne Volltextprüfung): `vo2_4x4`, `rst_30m` (3 Sätze × 6 × 30 m, 2×/Woche, 6 Wochen), `max_strength_80` (ab 80 % 1RM, 2 bis 3 Sätze, mindestens 2×/Woche), `power_30_70` (30 bis 70 % 1RM, höchstens 24 Wiederholungen über alle Sätze), `plyo_combat` (2 bis 3×/Woche, 4 bis 12 Wochen). Die Dosierungen stammen aus der Recherche (Kap. 2.2 bis 2.7 und die Ergänzungen v3); bei zwei Stufen (allgemein hoch, Kampfsport mittel) gilt die vorsichtigere.
+**Regeln im Register** (alle `unreviewed`, Quellen ohne Volltextprüfung): `vo2_4x4`, `rst_30m` (3 Sätze × 6 × 30 m, 2×/Woche, 6 Wochen), `max_strength_80` (ab 80 % 1RM, 2 bis 3 Sätze, mindestens 2×/Woche), `power_30_70` (30 bis 70 % 1RM, ohne Sätze und Wiederholungen), `plyo_combat` (2 bis 3×/Woche, 4 bis 12 Wochen). Die Dosierungen stammen aus der Recherche (Kap. 2.2 bis 2.7 und die Ergänzungen v3); bei zwei Stufen (allgemein hoch, Kampfsport mittel) gilt die vorsichtigere.
 
 **Planbauer** (`src/domain/trainingPlan.ts`): nimmt die Anforderungslücke der Disziplin (`requirementGap`), nur offene Lücken mit mindestens zwei Messungen, wählt je Lücke die erste passende Regel, verteilt auf freie Tage und schließt mit einer Messung am Blockende. Er benennt, was er nicht plant und warum: zu wenige Messungen, keine Regel, keine Pulsziele ohne bekannte HFmax, kein freier Tag, zu lang, Budget ausgeschöpft, keine offene Lücke.
 
@@ -233,9 +233,14 @@ Vorschaubau.
 |---|---|---|---|---|
 | `two_for_two` | im letzten Arbeitssatz ≥ 2 Wdh über dem Ziel, in 2 Einheiten nacheinander | NSCA, Haff & Triplett 2016 (Lehrbuch) | LOW (Expertenempfehlung) | ungeprüft |
 
+Zwei freie Studien (10.1371/journal.pone.0354725, 10.7717/peerj.21376) haben
+die Regel bei krafterfahrenen jungen Erwachsenen angewandt; ihre Wirkung haben
+sie nicht geprüft. Sie zählen nicht als Beleg.
+
 Die Regel **dosiert nicht**: Der Player zeigt im Fokus des ersten Satzes
-einen Hinweis mit Bedingung, den beiden Werten und der Quelle. Um wie viel
+einen Hinweis, dass die Bedingung erfüllt ist, mit den beiden Werten und der
+Quelle — ausdrücklich keine Empfehlung, und nur bei sauberer Technik. Um wie viel
 gesteigert wird, entscheidet der Mensch; die Steigerungsbeträge der Quelle
 sind nicht übernommen, solange der Volltext nicht gegengelesen ist.
 Ziel ist die obere Zahl der geplanten Wiederholungen («6–8» → 8),
-Aufwärmsätze zählen nicht (`src/domain/progression.ts`).
+Aufwärm- und Drop-Sätze zählen nicht (`src/domain/progression.ts`).

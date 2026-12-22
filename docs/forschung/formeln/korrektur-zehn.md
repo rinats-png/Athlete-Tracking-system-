@@ -38,3 +38,8 @@ höhere Zahl an Einheiten fällt im Lastsprung weniger auf.
 - Nr. 10: Bei Steigerung steht weiter keine Erklärung.
 - Nr. 14: Prüfdatum unverändert, die Quellen wurden nicht neu gelesen.
 - Wochenrückblick: zeigt Summen, fehlende Tage zählen dort als 0.
+
+## Zusammenführung mit der Integration
+
+Power 30–70 %: Die Integration streicht die Wiederholungszahl (geprüft, eingemischt).
+Die Fassung «24 über alle Sätze» aus diesem Zweig ist samt Prüffall entfernt.

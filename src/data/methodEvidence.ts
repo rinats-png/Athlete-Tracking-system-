@@ -2,8 +2,8 @@
  * Methodenbelege aus ClinicalTrials.gov.
  *
  * WAS DAS IST UND WAS AUSDRÜCKLICH NICHT: eine Registereintragung belegt,
- * dass ein Verfahren in einer angemeldeten Studie als Messgrösse geführt
- * wird. Sie belegt KEINEN Normwert, keine Wirksamkeit und keine
+ * dass eine Messgrösse in einer angemeldeten Studie erfasst wird — nicht
+ * unbedingt mit unserem Ablauf. Sie belegt KEINEN Normwert, keine Wirksamkeit und keine
  * Studienqualität — das Referenzhandbuch schreibt genau das an fast jede
  * Zeile: «Wert als Norm verfügbar? Nein — Register beschreibt Outcomes,
  * keine Normwerte.»
@@ -13,9 +13,9 @@
  * angezeigt. Ein NCT-Verweis neben einem Referenzwert würde als
  * wissenschaftliche Absicherung gelesen, die er nicht ist.
  *
- * Der Nutzen ist ein anderer und trotzdem echt: er zeigt, dass ein Verfahren
- * in registrierter Forschung so gemessen wird — und wo man nachlesen kann,
- * wie.
+ * Der Nutzen ist ein anderer und trotzdem echt: er zeigt, dass eine Messgrösse
+ * in registrierter Forschung erfasst wird — nicht unbedingt mit unserem
+ * Ablauf — und wo man nachlesen kann.
  */
 
 export interface MethodEvidence {
@@ -57,11 +57,11 @@ export const METHOD_EVIDENCE: MethodEvidence[] = [
     },
     outcomes: {
       de: 'Reaktionszeit, reaktive Agilität, Einbeinstand, Y-Balance, Hand-Auge- und Fuss-Auge-Koordination, Propriozeption, Handkraft und Judogi-Klimmzug bei 10- bis 18-Jährigen.',
-      en: 'Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception, grip strength and judogi pull-up in 10- to 18-year-olds.',
+      en: 'Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception, handgrip strength and judogi pull-up in 10- to 18-year-olds.',
     },
     caveat: {
       de: 'Das Register liefert dafür keine belegte Norm. Bei Jugendlichen gehört ausserdem der Reifegrad neben das Lebensalter.',
-      en: 'The registry provides no substantiated norm for these. In adolescents, maturity belongs beside chronological age.',
+      en: 'The registry provides no sourced norm for these. In adolescents, maturity belongs beside chronological age.',
     },
   },
   {
@@ -72,12 +72,12 @@ export const METHOD_EVIDENCE: MethodEvidence[] = [
       en: 'Cycling — threshold power and peak power output as endpoints',
     },
     outcomes: {
-      de: 'Functional Threshold Power und Peak Power Output, im Labor und im Feld.',
-      en: 'Functional threshold power and peak power output, in the laboratory and in the field.',
+      de: 'Functional Threshold Power und Peak Power Output.',
+      en: 'Functional threshold power and peak power output.',
     },
     caveat: {
-      de: 'Keine numerischen Normwerte im Register. Die Wattquelle — Trainer, Powermeter, Ergometer — gehört zum Messwert.',
-      en: 'No numeric norms in the registry. The power source — trainer, power meter, ergometer — is part of the measurement.',
+      de: 'Das Register nennt die Messgrössen, aber kein Testprotokoll und keine Normwerte. Die Wattquelle — Trainer, Powermeter, Ergometer — gehört zum Messwert.',
+      en: 'The registry names the measures, but no test protocol and no norms. The power source — trainer, power meter, ergometer — is part of the measurement.',
     },
   },
   {

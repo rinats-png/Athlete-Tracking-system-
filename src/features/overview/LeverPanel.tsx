@@ -5,7 +5,7 @@ import { useBilling } from '@/features/billing/BillingProvider'
 import { ArrowRight } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
-import { axisLabel, axisById } from '@/data/profileAxes'
+import { axisLabel, axisById, isPendingAxis } from '@/data/profileAxes'
 import {
   OPEN_AXIS_MAX_SCORE,
   OPEN_AXIS_MIN_REQUIREMENT,
@@ -59,12 +59,17 @@ export function LeverPanel({
         </ol>
       )}
 
-      {!compact && gap.unmeasured.length > 0 && (
-        <p className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted">
-          {t('lever.unmeasured')}{' '}
-          {gap.unmeasured.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
-        </p>
-      )}
+      {!compact &&
+        ([
+          ['lever.unmeasured', gap.unmeasured.filter((r) => !isPendingAxis(r.axisId))],
+          ['lever.pending', gap.unmeasured.filter((r) => isPendingAxis(r.axisId))],
+        ] as const).map(([key, list]) =>
+          list.length === 0 ? null : (
+            <p key={key} className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted">
+              {t(key)} {list.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
+            </p>
+          ),
+        )}
       {!compact && gap.unweighted.length > 0 && (
         <p className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted">
           {t('lever.unweighted')}{' '}

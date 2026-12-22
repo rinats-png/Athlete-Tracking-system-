@@ -122,7 +122,7 @@ export function blocksFor(rule: EvidenceRule): SessionBlock[] {
     return [{ type: 'sprint_repeats', sets: p.sets[0], repetitions: p.repetitions[0], distanceM: p.distanceM[0], maxRecoverySeconds: p.recoverySeconds[1] }]
   }
   if ((rule.intent === 'MAX_STRENGTH' || rule.intent === 'POWER') && p.intensity && p.intensity.type !== 'max_effort') {
-    return [{ type: 'strength', exerciseKey: null, sets: p.sets ? p.sets[0] : null, reps: null, maxRepsPerSet: (p.totalReps ?? p.repsPerSet)?.[1] ?? null, loadTarget: p.intensity }]
+    return [{ type: 'strength', exerciseKey: null, sets: p.sets ? p.sets[0] : null, reps: null, maxRepsPerSet: p.repsPerSet ? p.repsPerSet[1] : null, loadTarget: p.intensity }]
   }
   if (rule.intent === 'PLYOMETRIC') return [{ type: 'jumps', note: 'plyometric' }]
   return []

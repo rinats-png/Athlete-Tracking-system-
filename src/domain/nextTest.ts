@@ -1,6 +1,6 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
-import { axisById } from '@/data/profileAxes'
+import { axisById, isPendingAxis } from '@/data/profileAxes'
 import { referencesForTest } from '@/domain/testModel'
 import { UNIVERSAL_TEST_SLUGS } from '@/domain/diagnosticProfile'
 import { assessQuality } from '@/domain/dataQuality'
@@ -142,8 +142,9 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
 
   // Die Achse mit dem grössten offenen Bedarf: leer vor schwach belegt.
   const axes = radarProfile(scored, 'population', asOf, input.disciplineId, context)
+  // Eine Achse ohne Messwert kann kein Test füllen: sie darf die schwächste nicht verdrängen.
   const weakest =
-    axes.find((a) => !a.hasData) ??
+    axes.find((a) => !a.hasData && !isPendingAxis(a.axisId)) ??
     [...axes].filter((a) => a.score != null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0] ??
     null
 

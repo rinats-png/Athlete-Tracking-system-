@@ -10,8 +10,9 @@ export type OneRmFormula = 'epley' | 'brzycki' | 'lombardi'
 /**
  * Schätzung des 1RM aus einem Mehrfachwiederholungssatz.
  *
- * Standard ist Epley — bis 10 Wiederholungen üblich (Grenze nach Reynolds 2006, dort nur Bein- und Brustpresse) und
- * international am weitesten verbreitet. Die verwendete Formel wird beim
+ * Standard ist Epley (1985). Gültigkeitsgrenze nach Reynolds et al. (2006):
+ * höchstens zehn Wiederholungen; die Streuung wächst mit der Wiederholungszahl
+ * (siehe `formulaRegistry`). Die verwendete Formel wird beim
  * Ergebnis mitgespeichert (result_metrics.formula), damit Werte aus
  * verschiedenen Zeiten vergleichbar bleiben.
  *
