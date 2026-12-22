@@ -2999,10 +2999,10 @@
      "kürek ergometresi 2000 m sporcular",
      "(\"rowing ergometer\" OR \"indoor rowing\") AND (masters OR \"age-related\") AND (decline OR \"world records\" OR ranking)",
      "Zenodo/Figshare: rowing ergometer performance data",
-     "1000 m rowing ergometer performance young rowers prediction (Treffer zu 2000 m geprüft)"
+     "1000 m rowing ergometer performance young rowers prediction"
     ],
     "nicht_erreichbar": [
-     "rua.ua.es (JHSE-Perzentile: PDF ohne lesbaren Text, Seite 503)"
+     "rua.ua.es (JHSE-Perzentile: statt der PDF nur eine HTML-Seite, Übersichtsseite 503)"
     ],
     "zitationen_verfolgt": [
      "10.3390/ijerph19138115 (vorwärts)",
@@ -3275,7 +3275,9 @@
      "ergometr wioślarski 500 m studenci normy",
      "500 m rowing ergometer test recreationally trained men women time"
     ],
-    "nicht_erreichbar": [],
+    "nicht_erreichbar": [
+     "efsupit.ro (10.7752/jpes.2012.03042: HTML-Schranke statt PDF)"
+    ],
     "zitationen_verfolgt": []
    },
    "naechster_schritt": "Rechte beim Verlag/den Autoren erst nach Freigabe des Nutzers anfragen; bis dahin nur Fundstelle.",
