@@ -9,14 +9,18 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. 15 Funde sind offen, je mit rotem Prüffall in `tests/fremdpruefung-p0.spec.ts` oder `tests/fremdpruefung-zuordnung.spec.ts`. **Keine Abnahme.**
+Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. 20 Funde sind offen, sechs davon schwer, je mit rotem Prüffall in `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
 | Schwer: Nach einem Kontowechsel geht der Plan des ersten Kontos in das Kalender-Abo des zweiten (FP1) | Entwicklung |
 | Schwer: Ein wartender KI-Widerruf trifft das nächste Konto statt des eigenen (FP2) | Entwicklung |
 | Schwer: Bei «Beides» stellt ein Bereichswechsel in einem zweiten Fenster das erste von selbst um; der offene Wert landet im eigenen Profil (Z10) | Entwicklung |
-| Mittel: Nach «Weiter» im Hinweis steht der Wert der gelöschten Person noch im Feld und geht beim Speichern an die nächste (Z2) | Entwicklung |
+| Schwer: Eine neue Zusage auf einem weiteren Gerät kann als widerrufen gelten; die danach erfassten Gesundheitsangaben werden gelöscht (W1, W2) | Entwicklung |
+| Schwer: Nach dem Widerruf einer Gesundheitskategorie bleibt die Abschrift beim Trainer lesbar und lässt sich nicht mehr zurückziehen (W7) | Entwicklung |
+| Mittel: Alte Einträge eines Geräts mit vorgehender Uhr kommen nach neuer Zusage zurück; Schreiben mit altem Schlüssel während «Neue Phrase»; Laborwerte bleiben in der Sicherung vor einer Wiederherstellung (W3, W4, W8) | Entwicklung |
+| Die Zyklusphase am Laborbefund wird ohne Zyklus-Einwilligung erfasst und mit freigegeben. Gehört sie zur Kategorie Zyklus? | Betreiber |
+| Schwer: Nach «Weiter» im Hinweis steht der Wert der gelöschten Person noch im Feld und geht beim Speichern an die nächste (Z2) | Entwicklung |
 | Mittel: Nach dem Neuladen fehlt der Hinweis auf die gelöschte Person, und ihr getippter Wert im Gruppentest ist still weg (Z1, Z8) | Entwicklung |
 | Mittel und leicht: Push-Termine, KI-Text, Planannahme, Löschung nach «Eigenen Bestand beginnen», Importmeldung, Name an der Sicherung, unlesbare Kennung ohne Bericht (FP3, FP4, FP5, FP10, FP11, Z7, Z13) | Entwicklung |
 | Eine offene Eingabe gehört der Person, für die sie begonnen wurde, und wandert beim Wechsel nicht mit (FP14, FP15; entschieden von der steuernden Sitzung) | Entwicklung |

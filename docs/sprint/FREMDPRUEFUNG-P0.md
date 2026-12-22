@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Paket B an `686e7b45` (Widerruf und Löschung der Gesundheitsangaben):** fünf neue Funde, zwei davon schwer (W1 mit W2, W7). Insgesamt offen: 20, davon sechs schwere (FP1, FP2, Z2, Z10, W1, W7). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **Nachprüfung an `f429ba7b`:** FP6, FP9, FP12 und FP13 sind dort nicht mehr nachstellbar. Sechs neue Funde (Z1, Z2, Z7, Z8, Z10, Z13). Offen sind damit 15, davon drei schwere (FP1, FP2, Z10). Weiter nicht abgenommen. Einzelheiten am Ende. Alles davor beschreibt den Stand `454a270`.
 
 Stand 22.12.2026. Geprüft: `cloud/p0-gesamt` @ `454a270`, begonnen an `cb6e54d`. Verglichen mit `74b35733` und `cloud/integration` @ `417ae47`.
@@ -131,7 +133,7 @@ Geprüft wurde die Behebung der falschen Athletenzuordnung (`8cefc837`). Prüff�
 | Fall | Schwere | Schritte | Fundstelle |
 |---|---|---|---|
 | Z10 | **schwer** | Konto mit «Beides», Trainerbereich, Testwert für Bea eintippen. In einem zweiten Fenster auf den Bereich «Athlet» wechseln. Das erste Fenster stellt sich von selbst auf das eigene Profil um, die Eingabe bleibt gefüllt. «Ergebnis speichern» legt Beas Wert ohne Hinweis im eigenen Profil ab. Keine Löschung, kein Netz nötig. | `src/features/dashboard/AreaSwitch.tsx:22`: Der Effekt ruft `switchArea` auf jedem Bildschirm auf, nicht nur auf Knopfdruck. Dazu `src/routes/AppShell.tsx:150` |
-| Z2 | mittel | Testwert für Bea eintippen, sie wird anderswo gelöscht. Im Hinweis «Weiter» antippen, dann «Ergebnis speichern». Das Feld ist noch mit Beas Wert gefüllt, er steht danach bei Ada. | `settle` in `src/lib/store/AppDataProvider.tsx`; `src/features/shared/GonePersonNotice.tsx` |
+| Z2 | **schwer** (von der steuernden Sitzung hochgestuft, zuerst mittel) | Testwert für Bea eintippen, sie wird anderswo gelöscht. Im Hinweis «Weiter» antippen, dann «Ergebnis speichern». Das Feld ist noch mit Beas Wert gefüllt, er steht danach bei Ada. | `settle` in `src/lib/store/AppDataProvider.tsx`; `src/features/shared/GonePersonNotice.tsx` |
 | Z8 | mittel | Im Gruppentest einen Wert für Bea eintippen, sie wird anderswo gelöscht, Seite neu laden. Beas Zeile ist weg, ohne Hinweis und ohne Sicherung. | `src/features/coach/GroupTestScreen.tsx` (`strays`); die Liste der Verschwundenen steht nur im Arbeitsspeicher |
 | Z1 | mittel | Bea ist gewählt und wird anderswo gelöscht, Seite neu laden. Derselbe Bildschirm ist offen, jetzt für Ada, ohne Hinweis. Wer den Wert neu eintippt, gibt ihn Ada. | wie Z8 |
 | Z7 | leicht | Die Sicherung ist im Profil zu finden und lässt sich speichern. Sie nennt aber nicht, für wen sie ist. | `src/features/profile/UnsentCopies.tsx` |
@@ -157,3 +159,36 @@ Die steuernde Sitzung hat entschieden: Eine Eingabe gehört der Person, für die
 - Kontowechsel zwischen dem Verschwinden und dem Speichern: nur gelesen. Die Sicherungen werden nach Konto gefiltert.
 - Mehrfaches Speichern: von der Bearbeitung als bekannt gemeldet, nicht erneut geprüft.
 - Gesundheitsangaben auf diesem Stand: auf Wunsch der Bearbeitung ausgelassen.
+
+## Paket B an `686e7b45`: Widerruf und Löschung der Gesundheitsangaben
+
+Gelesen: der ganze Unterschied zu `f429ba7b`. Prüffälle: `tests/fremdpruefung-widerruf.spec.ts`, je dreimal, jedes Mal gleich. Die mitgelieferten Fälle in `sync-gesundheit`, `widerruf`, `health-crypto`, `health-photos` und `health-share` sind grün (ein Lauf).
+
+### Neue Funde
+
+| Fall | Schwere | Schritte | Fundstelle |
+|---|---|---|---|
+| W1, W2 | **schwer** | A widerruft Laborwerte und gleicht ab. C, ein neues Gerät, willigt danach neu ein und trägt einen Befund ein, noch ohne Abgleich. A ändert nur den Trainingsverbrauch und gleicht ab. Dann gleicht C ab: Die neue Zusage gilt als widerrufen, der neue Befund ist auf C gelöscht und stand nie auf dem Server. Der Lauf meldet Erfolg. Alle Uhren gehen richtig. W2: dasselbe ohne Änderung auf A, wenn bei C genau eine Antwort verloren geht oder die App in dem Moment schliesst (sechste Anfrage des Laufs). | `src/lib/supabase/healthSync.ts`, `settle`: `since` ist der letzte Schreibzeitpunkt der ganzen Zeile `meta`, nicht der des Widerrufs. Jede Änderung daran schiebt ihn vor, auch die eigene Messung `rewrite(…, {})` |
+| W7 | **schwer** | Laborwerte sind für einen Trainer freigegeben. Widerrufen und löschen. Die Abschrift bleibt auf dem Server und für den Trainer lesbar. Zugleich verschwindet die Zeile, mit der man sie zurückziehen könnte. | `src/features/health/ConsentPanel.tsx:88` löscht keine Freigabe; `src/features/health/SharePanel.tsx`, `granted.map` zeigt nur Kategorien mit Einwilligung |
+| W3 | mittel | Bs Uhr geht eine Stunde vor. B erfasst einen Befund, noch ohne Abgleich. A widerruft und willigt neu ein. Nach dem Abgleich steht Bs alter Befund wieder auf allen Geräten. | `src/domain/health.ts`, `isWithdrawnEntry`: vergleicht `createdAt` von Bs Uhr mit dem Widerruf von As Uhr |
+| W4 | mittel | B gleicht ab. Während des Laufs legt A eine neue Phrase an. B schreibt danach weiter mit dem alten Schlüssel, im Prüffall vier Zeilen. Niemand kann sie mehr lesen, also räumt sie auch kein späterer Widerruf. | `src/lib/supabase/healthSync.ts`, `syncHealthOnce`: prüft den Schlüssel nur am Anfang |
+| W8 | mittel | Nach einer Wiederherstellung widerrufen. Die Sicherung «vor der Wiederherstellung» auf dem Gerät enthält die Laborwerte weiter. Der Text vor dem Widerruf sagt «endgültig gelöscht» und nennt den Export die einzige Kopie. Im Prüffall wurde die Sicherung direkt abgelegt, in der Form von `writeRestorePoint`. | `src/lib/store/backup.ts`, `writeRestorePoint`; der Widerruf räumt nur den Bestand |
+
+W7 und W8 kommen nicht aus diesem Paket: Die betroffenen Stellen sind darin unverändert.
+
+### Beobachtung ohne eigenen Fall
+
+Ein Laborbefund trägt die Zyklusphase mit (`cyclePhase`). Das Formular fragt sie ohne Einwilligung für den Zyklus ab, sie bleibt nach deren Widerruf stehen und geht mit einer Laborfreigabe an den Trainer. Ob sie zur Kategorie Zyklus gehört, ist eine Entscheidung des Betreibers.
+
+### Was den Angriffen standhielt
+
+- W5: Eine alte Sicherung als Bestand eines neuen Geräts bringt nach dem Widerruf nichts zurück, auch nicht nach neuer Zusage.
+- W6: Kontowechsel an jeder Stelle des Laufs: danach wird nichts mehr geschrieben und nichts mehr eingearbeitet.
+- Nachgetragene Messtage, Abbruch an jeder Anfrage und das Ende nach sechs Durchgängen mit Fehler: durch die mitgelieferten Fälle gedeckt. Dass der Bildschirm den Fehler auch zeigt, ist nur gelesen.
+- Anzeige: Die Bereiche der sechs Kategorien und die Fotos in der Peak Week fragen `hasConsent`, das `isWithdrawn` nutzt. Eine Weitergabe an KI-Funktionen wurde beim Durchsuchen nicht gefunden. Nur gelesen.
+
+### Nicht geprüft
+
+- Der echte Server und die Migration `20261222140000`: läuft laut Bearbeitung in einer anderen Sitzung.
+- Die früheren Fälle FP und Z wurden an `686e7b45` nicht wiederholt.
+- Beiseitegelegte Sicherungen (`unsent`) und Zweitschriften nach einem Widerruf: nicht eigens nachgestellt.
