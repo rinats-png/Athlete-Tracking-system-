@@ -21,6 +21,7 @@ test('Oberfläche: Verlust erscheint, vertauschte Zeiten werden benannt, nichts 
   await box.getByLabel('Zeit ohne').fill('3,00')
   await box.getByLabel('Zeit mit').fill('4,00')
   await expect(box.getByTestId('sled-result')).toHaveText('Du bist mit Schlitten 25,0 % langsamer.')
+  await expect(box).not.toContainText('—')
   await box.scrollIntoViewIfNeeded()
   await box.screenshot({ path: test.info().outputPath('schlitten.png') })
   await box.getByLabel('Zeit mit').fill('2,00')

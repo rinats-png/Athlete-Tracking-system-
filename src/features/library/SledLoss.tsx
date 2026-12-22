@@ -18,8 +18,8 @@ export function SledLoss() {
       <div className="space-y-3 px-4 pb-4 text-[14px]">
         <p className="text-ink-secondary">{t('lib.sled.intro')}</p>
         <div className="grid grid-cols-2 gap-3">
-          <NumberField label={t('lib.sled.free')} unit="s" value={free} onChange={setFree} min={0} step={0.01} />
-          <NumberField label={t('lib.sled.with')} unit="s" value={sled} onChange={setSled} min={0} step={0.01} />
+          <NumberField label={t('lib.sled.free')} unit="s" value={free} onChange={setFree} step={0.01} />
+          <NumberField label={t('lib.sled.with')} unit="s" value={sled} onChange={setSled} step={0.01} />
         </div>
         <p role="status" data-testid="sled-result" className="font-semibold">
           {r.state === 'ok' ? t('lib.sled.result', { percent: formatNumber(r.percent, i18n.language as AppLocale, 1) }) : r.state === 'faster' ? t('lib.sled.faster') : ''}
