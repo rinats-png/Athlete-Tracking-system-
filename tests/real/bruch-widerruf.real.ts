@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { SENSITIVE_CONSENT_VERSION } from '../../src/lib/sensitiveConsent'
-import { emptyData } from '../../src/lib/store/schema'
 import { abgleichen, abmelden, aktiver, anmelden, befinden, bestand, einwilligen, geraet, geraetKurz, koerper, messen, ruhe, syncStand, type Geraet } from './geraet'
-import { bestandSetzen, fundstellen, haltestelle, laufZuEnde, nachgleichen, speicher } from './handgriffe'
+import { bestandSetzen, eingerichtet, fundstellen, haltestelle, laufZuEnde, nachgleichen, speicher } from './handgriffe'
 import { API, anfrage, ausfuehren, dbKurz, dokumente, festhalten, konto, reihen, sql, type Konto } from './stack'
 
 /**
@@ -37,18 +36,6 @@ const modus = (g: Geraet) => g.page.evaluate(() => localStorage.getItem('kydon.s
 const zurAnmeldung = async (g: Geraet) => {
   await g.page.getByRole('button', { name: 'Abmelden', exact: true }).click()
   await expect(g.page.locator('input[type=password]')).toBeVisible({ timeout: 30_000 })
-}
-
-/** Die Ersteinrichtung auf einem geleerten Gerät abschliessen: ein leerer, eingerichteter Bestand. */
-async function eingerichtet(g: Geraet) {
-  const leer = emptyData()
-  leer.athletes[0].profile.onboardingCompletedAt = new Date().toISOString()
-  await g.page.evaluate((s) => {
-    localStorage.setItem('kydon.intro', 'off')
-    localStorage.setItem('kydon.whatsnew.seen', '9999-12-31')
-    localStorage.setItem('kydon.mode', 'own')
-    localStorage.setItem('kydon.data.v1', s)
-  }, JSON.stringify(leer))
 }
 
 /** Konto A mit Einwilligung, Ruhepuls 48 und Schlaf 6,5 im Konto und auf dem Gerät. */

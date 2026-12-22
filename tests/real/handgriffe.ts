@@ -1,4 +1,5 @@
 import { expect, type Page, type Request } from '@playwright/test'
+import { emptyData } from '../../src/lib/store/schema'
 import { ruhe, type Geraet } from './geraet'
 import { API, dokumente, reihen } from './stack'
 
@@ -132,3 +133,14 @@ export async function bestandSetzen(g: Geraet, patch: { profile?: Record<string,
   }, patch)
 }
 
+/** Die Ersteinrichtung auf einem Gerät ohne Bestand abschliessen: ein leerer, eingerichteter Bestand. */
+export async function eingerichtet(g: Geraet) {
+  const leer = emptyData()
+  leer.athletes[0].profile.onboardingCompletedAt = new Date().toISOString()
+  await g.page.evaluate((s) => {
+    localStorage.setItem('kydon.intro', 'off')
+    localStorage.setItem('kydon.whatsnew.seen', '9999-12-31')
+    localStorage.setItem('kydon.mode', 'own')
+    localStorage.setItem('kydon.data.v1', s)
+  }, JSON.stringify(leer))
+}
