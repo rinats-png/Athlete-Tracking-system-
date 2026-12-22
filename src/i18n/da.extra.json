@@ -4148,7 +4148,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Flyttede træninger",
     "noMoves": "Ingen flytninger.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Planen indeholder regelbaserede pas. De ankommer kun, hvis personens profil har sportsgren og træningsår, og reglen gælder. Ellers kan personen ikke acceptere planen."
   },
   "lib": {
     "save": "Gem som skabelon",

@@ -4148,7 +4148,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Verplaatste trainingen",
     "noMoves": "Geen verplaatsingen.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Dit plan bevat trainingen op basis van regels. Ze komen alleen aan als in het profiel van de persoon een sport en trainingsjaren staan en de regel van toepassing is. Anders kan die persoon het plan niet aannemen."
   },
   "lib": {
     "save": "Opslaan als sjabloon",

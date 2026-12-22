@@ -4148,7 +4148,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Sesiones movidas",
     "noMoves": "Sin cambios.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Este plan contiene sesiones basadas en reglas. Solo llegan si el perfil de la persona indica deporte y años de entrenamiento y la regla se le aplica. Si no, no puede aceptar el plan."
   },
   "lib": {
     "save": "Guardar como plantilla",

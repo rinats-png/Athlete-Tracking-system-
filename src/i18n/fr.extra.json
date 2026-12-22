@@ -4148,7 +4148,8 @@
     "setsOf": "{{name}} : {{sets}}",
     "moves": "Séances déplacées",
     "noMoves": "Aucun déplacement.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Ce plan contient des séances issues de règles. Elles n’arrivent que si le profil de la personne indique un sport et des années d’entraînement et si la règle s’applique. Sinon, elle ne peut pas accepter le plan."
   },
   "lib": {
     "save": "Enregistrer comme modèle",

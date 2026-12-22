@@ -4148,7 +4148,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Moved sessions",
     "noMoves": "No moves.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "This plan contains rule-based sessions. They only arrive if the person’s profile has a sport and training years and the rule applies to them. Otherwise they cannot accept the plan."
   },
   "lib": {
     "save": "Save as template",

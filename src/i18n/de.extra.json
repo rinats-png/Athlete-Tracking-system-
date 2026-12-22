@@ -4148,7 +4148,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Verschobene Termine",
     "noMoves": "Keine Verschiebungen.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Dieser Plan enthält Regel-Einheiten. Sie kommen nur an, wenn im Profil der Person Sportart und Trainingsjahre stehen und die Regel dafür gilt. Sonst kann sie den Plan nicht annehmen."
   },
   "lib": {
     "save": "Als Vorlage speichern",

@@ -4148,7 +4148,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Flyttede økter",
     "noMoves": "Ingen flyttinger.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Planen inneholder regelbaserte økter. De kommer bare frem hvis personens profil har idrett og treningsår og regelen gjelder. Ellers kan personen ikke godta planen."
   },
   "lib": {
     "save": "Lagre som mal",

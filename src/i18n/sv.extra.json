@@ -4148,7 +4148,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Flyttade pass",
     "noMoves": "Inga flyttar.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Planen innehåller regelbaserade pass. De kommer bara fram om personens profil har idrott och träningsår och regeln gäller. Annars kan personen inte acceptera planen."
   },
   "lib": {
     "save": "Spara som mall",
