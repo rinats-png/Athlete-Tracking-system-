@@ -105,7 +105,7 @@ export function CockpitScreen() {
       </Panel>
 
       {/* --- Zum Hinschauen ---------------------------------------------- */}
-      <Panel ticked className="mb-4" data-testid="cockpit-signals">
+      <Panel className="mb-4" data-testid="cockpit-signals">
         <PanelHeader title={t('cockpit.signals.title')} note={t('cockpit.signals.why')} />
         {signals.length === 0 && overdue.length === 0 ? (
           <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('cockpit.signals.none')}</p>
@@ -144,7 +144,7 @@ export function CockpitScreen() {
 
       {/* --- Formular ------------------------------------------------------ */}
       {editing && (
-        <Panel ticked float className="mb-4 px-4 py-4">
+        <Panel className="mb-4 px-4 py-4">
           <DecisionForm
             initial={editing}
             workouts={workouts}
@@ -161,6 +161,7 @@ export function CockpitScreen() {
       {/* --- Entscheidungen ---------------------------------------------- */}
       <Panel className="mb-4">
         <PanelHeader
+          className="flex-wrap [&>div:first-child]:min-w-[13rem]"
           title={t('cockpit.log.title')}
           note={t('cockpit.log.why')}
           action={
@@ -221,7 +222,7 @@ export function CockpitScreen() {
                     )}
                   </div>
                   {reviewing?.id === d.id && (
-                    <div className="mt-3 border border-line bg-surface-sunken p-3">
+                    <div className="mt-3 rounded-[18px] bg-surface-sunken p-3">
                       <label className="block text-[13px]">
                         <span className="label-tag">{t('cockpit.decision.actual')}</span>
                         <textarea
@@ -230,7 +231,7 @@ export function CockpitScreen() {
                           maxLength={600}
                           value={reviewing.actual}
                           onChange={(e) => setReviewing({ id: d.id, actual: e.target.value })}
-                          className="mt-1.5 w-full border border-line bg-surface px-3 py-2 text-[15px]"
+                          className="mt-1.5 w-full rounded-[14px] border border-line bg-surface px-3 py-2 text-[16px]"
                         />
                       </label>
                       <div className="mt-2 flex gap-2">

@@ -94,7 +94,7 @@ export function AthleteCompare() {
             return (
               <label
                 key={athlete.id}
-                className={`flex min-h-11 cursor-pointer items-center gap-2 border px-3 text-[13px] ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}
+                className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border px-3.5 text-[13px] ${on ? 'border-[var(--line-strong)] bg-accent-quiet' : 'border-line text-ink-secondary'}`}
               >
                 <input
                   type="checkbox"

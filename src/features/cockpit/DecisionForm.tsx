@@ -52,7 +52,7 @@ function Text({ label, value, onChange, required = false }: { label: string; val
         maxLength={600}
         rows={2}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1.5 w-full border border-line bg-surface-sunken px-3 py-2 text-[15px] leading-snug"
+        className="mt-1.5 w-full rounded-[14px] border border-line bg-surface-sunken px-3 py-2 text-[15px] leading-snug"
       />
     </label>
   )
@@ -125,11 +125,11 @@ export function DecisionForm({
       <div className="grid gap-4 sm:grid-cols-3">
         <label className="text-[13px]">
           <span className="label-tag">{t('cockpit.decision.decidedOn')}</span>
-          <input type="date" aria-label={t('cockpit.decision.decidedOn')} value={d.decidedOn} max={today} onChange={(e) => e.target.value && set({ decidedOn: e.target.value })} className="mt-1.5 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" aria-label={t('cockpit.decision.decidedOn')} value={d.decidedOn} max={today} onChange={(e) => e.target.value && set({ decidedOn: e.target.value })} className="mt-1.5 min-h-11 w-full rounded-[14px] border border-line bg-surface-sunken px-3 text-[16px]" />
         </label>
         <label className="text-[13px]">
           <span className="label-tag">{t('cockpit.decision.reviewOn')}</span>
-          <input type="date" aria-label={t('cockpit.decision.reviewOn')} value={d.reviewOn ?? ''} onChange={(e) => set({ reviewOn: e.target.value || null })} className="mt-1.5 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" aria-label={t('cockpit.decision.reviewOn')} value={d.reviewOn ?? ''} onChange={(e) => set({ reviewOn: e.target.value || null })} className="mt-1.5 min-h-11 w-full rounded-[14px] border border-line bg-surface-sunken px-3 text-[16px]" />
         </label>
         <label className="text-[13px]">
           <span className="label-tag">{t('cockpit.decision.metric')}</span>
@@ -140,7 +140,7 @@ export function DecisionForm({
               const [kind, ...rest] = e.target.value.split(':')
               set({ metric: e.target.value ? { kind: kind as 'diary' | 'exercise' | 'test', key: rest.join(':') } : null })
             }}
-            className="mt-1.5 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[15px]"
+            className="mt-1.5 min-h-11 w-full rounded-[14px] border border-line bg-surface-sunken px-3 text-[15px]"
           >
             <option value="">{t('cockpit.decision.noMetric')}</option>
             <optgroup label={t('diary.title')}>

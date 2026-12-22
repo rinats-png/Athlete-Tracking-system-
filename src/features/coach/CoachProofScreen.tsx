@@ -57,7 +57,7 @@ export function CoachProofScreen() {
         <EmptyState title={t('coachDash.proof.title')} body={t('coachDash.proof.empty')} />
       ) : (
         <>
-          <div className="mb-4 grid gap-px bg-line sm:grid-cols-3 lg:grid-cols-6" data-testid="proof-stats">
+          <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-testid="proof-stats">
             <Stat label={t('coachDash.proof.measured')} value={String(proof.athletesMeasured)} />
             <Stat label={t('coachDash.proof.withGain')} value={String(proof.athletesWithGain)} tone="good" />
             <Stat label={t('coachDash.proof.gains')} value={String(proof.totalGains)} tone="good" />
@@ -144,8 +144,8 @@ export function CoachProofScreen() {
 
 function Stat({ label, value, tone = 'neutral' }: { label: string; value: string; tone?: 'neutral' | 'good' | 'warn' }) {
   return (
-    <div className="bg-plane px-4 py-3">
-      <span className="label-tag">{label}</span>
+    <div className="panel min-w-0 px-[18px] py-3">
+      <span className="label-tag block hyphens-auto [overflow-wrap:anywhere]">{label}</span>
       <p
         className={cn(
           'readout mt-1 font-display text-[26px] leading-none font-semibold tabular-nums',
