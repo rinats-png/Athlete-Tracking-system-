@@ -1590,6 +1590,45 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-bjj-polen-2026",
+   "titel": "BJJ-Elite Männer Polen, Grappler Quest, J Clin Med 2026",
+   "paket_nr": null,
+   "feld": "BJJ",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/jcm15135176",
+   "doi": "10.3390/jcm15135176",
+   "url": "https://doi.org/10.3390/jcm15135176",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS <permissions> im Europe-PMC-Volltext; Crossref license",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC13362745.xml",
+     "url": "https://doi.org/10.3390/jcm15135176",
+     "bytes": 345702,
+     "sha256": "1fe71477fca228371ae00db773cca862cc2117ff2bfdd82a191abf17bb3860b8"
+    }
+   ],
+   "zeilen": null,
+   "personen": 44,
+   "messungen_verwertbar": 220,
+   "entscheidung": "verwendet",
+   "grund": "10 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung.",
+   "tests": [
+    "bench_press_1rm",
+    "grip_strength",
+    "judogi_chin_up_hold",
+    "judogi_chin_up_reps",
+    "standing_broad_jump"
+   ],
+   "werte": [
+    "bw-bjj-polen-2026.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
    "id": "bw-compound-hop",
    "titel": "Compound hop index",
    "paket_nr": null,
@@ -1695,6 +1734,37 @@
    "tests": [
     "sit_and_reach_cm"
    ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-handkraft-jujutsu-karate-2023",
+   "titel": "HGS Jujutsu/Karate, Appl. Sci. 2023",
+   "paket_nr": null,
+   "feld": "Ju-Jutsu",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/app13179900",
+   "doi": "10.3390/app13179900",
+   "url": "https://doi.org/10.3390/app13179900",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Verlags-PDF",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "a.pdf",
+     "url": "https://doi.org/10.3390/app13179900",
+     "bytes": 1505556,
+     "sha256": "887344054dea231cfc9a021179b947655bef4e9fe22f26800a255b4de9f30110"
+    }
+   ],
+   "zeilen": null,
+   "personen": 178,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Werte unplausibel (Gesamtmittel 80 kg, KERN MAP); ebenso PMC8073408 (10.3390/ijerph18084347, Judo 91,5 kg).",
+   "tests": [],
    "werte": [],
    "geprueft_von": "ki_einfach"
   },
@@ -1822,6 +1892,73 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-judo-brasilien-2026",
+   "titel": "Judo Brasilien Verein, Sports 2026 (PMC13611476)",
+   "paket_nr": null,
+   "feld": "Judo 15-22 J.",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/sports14090379",
+   "doi": "10.3390/sports14090379",
+   "url": "https://doi.org/10.3390/sports14090379",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Volltextvermerk",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC13611476.xml",
+     "url": "https://doi.org/10.3390/sports14090379",
+     "bytes": 122410,
+     "sha256": "39bd266b64035ad184b5e509dc44e541ebd44d672735dd31852e795d76a4d00f"
+    }
+   ],
+   "zeilen": null,
+   "personen": 36,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "27 m und 9 w zusammengelegt.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-judo-schule-deutschland-2020",
+   "titel": "Junge Judoka Leistungsschule Deutschland, IJERPH 2020",
+   "paket_nr": null,
+   "feld": "Judo Jugend w/m",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/ijerph17197169",
+   "doi": "10.3390/ijerph17197169",
+   "url": "https://doi.org/10.3390/ijerph17197169",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS <permissions> im Europe-PMC-Volltext; Crossref license",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC7579507.xml",
+     "url": "https://doi.org/10.3390/ijerph17197169",
+     "bytes": 138045,
+     "sha256": "b2fb4fe600465b28cd33447a2bd03733fdbd6755f5d035680e26bf05a0d4fdd2"
+    }
+   ],
+   "zeilen": null,
+   "personen": 44,
+   "messungen_verwertbar": 43,
+   "entscheidung": "verwendet",
+   "grund": "2 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung.",
+   "tests": [
+    "countermovement_jump",
+    "grip_strength"
+   ],
+   "werte": [
+    "bw-judo-schule-deutschland-2020.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
    "id": "bw-koala-hop",
    "titel": "KOALA Single-leg hop",
    "paket_nr": null,
@@ -1943,6 +2080,302 @@
    "tests": [
     "sit_and_reach_cm",
     "plank_hold"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-ringer-12-14-2025",
+   "titel": "Ringer 12-14 J., J Mens Health 2025",
+   "paket_nr": null,
+   "feld": "Ringen Kinder",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.22514/jomh.2025.027",
+   "doi": "10.22514/jomh.2025.027",
+   "url": "https://doi.org/10.22514/jomh.2025.027",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Verlags-PDF, Lizenzzeile",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "a.pdf",
+     "url": "https://doi.org/10.22514/jomh.2025.027",
+     "bytes": 2300820,
+     "sha256": "94399aa6ead9a4784dbbdab1eed91d4345727c5d5e5b31b8249d04f82a5f2458"
+    }
+   ],
+   "zeilen": null,
+   "personen": 33,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Streuungen unplausibel (Alter SD 6,18; Körperhöhe SD 1,14; Medizinball SD 10 cm bei 400-690 cm).",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-ringer-beweglichkeit-2026",
+   "titel": "Jugendringer Beweglichkeit, JFMK 2026",
+   "paket_nr": null,
+   "feld": "Ringen Jugend w/m",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/jfmk11010057",
+   "doi": "10.3390/jfmk11010057",
+   "url": "https://doi.org/10.3390/jfmk11010057",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS <permissions> im Europe-PMC-Volltext; Crossref license",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC12921888.xml",
+     "url": "https://doi.org/10.3390/jfmk11010057",
+     "bytes": 128581,
+     "sha256": "2087ebaf74d2cbd84aed052859bd76a1154891c2f9243f2c4b0443f89ec1bcc8"
+    }
+   ],
+   "zeilen": null,
+   "personen": 120,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Je Gruppe 30 Kinder oder Jugendliche. Die App hat einen Sit-and-Reach-Test, aber die Quelle nennt den Nullpunkt der Messbox nicht; die Werte sind deshalb nicht vergleichbar.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-ringer-jugend-2026",
+   "titel": "Ringer Jugend Trainingslager, Sports 2026",
+   "paket_nr": null,
+   "feld": "Ringen Jugend m",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/sports14120565",
+   "doi": "10.3390/sports14120565",
+   "url": "https://doi.org/10.3390/sports14120565",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzkasten im Verlags-PDF; OpenAlex cc-by (Crossref 429)",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "a.pdf",
+     "url": "https://doi.org/10.3390/sports14120565",
+     "bytes": 885786,
+     "sha256": "c143f9cab64bd63edfd153bb77dbbee08295c3aca751ae01da293760d9fbd391"
+    }
+   ],
+   "zeilen": null,
+   "personen": 25,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "25 Ringer von 13 bis 18 Jahren in einer Gruppe; Klimmzüge nach Liegestützen und Sit-ups, also womöglich vorermüdet. SWFT mit anderem Ablauf.",
+   "tests": [
+    "pull_up_max_reps"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-ringer-kroatien-2023",
+   "titel": "Kroatische GR-Ringer Medaille/ohne, JFMK 2023",
+   "paket_nr": null,
+   "feld": "Ringen",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/jfmk8030090",
+   "doi": "10.3390/jfmk8030090",
+   "url": "https://doi.org/10.3390/jfmk8030090",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS <permissions> im Europe-PMC-Volltext; Crossref license",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC10366759.xml",
+     "url": "https://doi.org/10.3390/jfmk8030090",
+     "bytes": 79825,
+     "sha256": "cda83fd7f905c68894fb4215fd20d7347d139779e18efcccde38416acceda251"
+    }
+   ],
+   "zeilen": null,
+   "personen": 49,
+   "messungen_verwertbar": 49,
+   "entscheidung": "verwendet",
+   "grund": "2 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung.",
+   "tests": [
+    "countermovement_jump"
+   ],
+   "werte": [
+    "bw-ringer-kroatien-2023.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-ringer-kroatien-2025",
+   "titel": "Kroatische Ringer nach Erfahrung, Sport Mont 2025",
+   "paket_nr": null,
+   "feld": "Ringen m 16-19",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.26773/smj.250606",
+   "doi": "10.26773/smj.250606",
+   "url": "https://doi.org/10.26773/smj.250606",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "sportmont.ucg.ac.me ?sekcija=page&p=51, Abschnitt 1.5; PDF selbst ohne Vermerk",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "a.pdf",
+     "url": "https://doi.org/10.26773/smj.250606",
+     "bytes": 166885,
+     "sha256": "d4375ed1c8b9e8edcd1f32a82685d7c336da6fac37b190665622e0b9b4cb6fe6"
+    }
+   ],
+   "zeilen": null,
+   "personen": 47,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Wahrscheinlich dieselbe Stichprobe wie jfmk8030090 (gleiche Ethiknummer); nicht als zusätzliche Personen verwenden.",
+   "tests": [
+    "special_wrestling_fitness_test",
+    "countermovement_jump",
+    "grip_strength"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-ringer-polen-2021",
+   "titel": "Polnische Elite-Ringer erfolgreich/weniger, PLoS ONE 2021",
+   "paket_nr": null,
+   "feld": "Ringen Männer",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1371/journal.pone.0247565",
+   "doi": "10.1371/journal.pone.0247565",
+   "url": "https://doi.org/10.1371/journal.pone.0247565",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS <permissions> im Europe-PMC-Volltext; Crossref license",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC7932093.xml",
+     "url": "https://doi.org/10.1371/journal.pone.0247565",
+     "bytes": 109923,
+     "sha256": "81f8126c1028a2b28e980c9b962dff3607a340b9276766c00fe3b405ad3203aa"
+    }
+   ],
+   "zeilen": null,
+   "personen": 168,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "85 und 83 Elite-Ringer, Standweitsprung nur mit Standardfehler. Armschwung und Kniewinkel waren frei gewählt, deshalb lässt sich keine nachstellbare Variante bilden. Klimmzugwerte unplausibel.",
+   "tests": [
+    "standing_broad_jump"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-ringer-tuerkei-2014",
+   "titel": "Junioren Freistil/GR Türkei, J Hum Kinet 2014",
+   "paket_nr": null,
+   "feld": "Ringen Junioren",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.2478/hukin-2014-0052",
+   "doi": "10.2478/hukin-2014-0052",
+   "url": "https://doi.org/10.2478/hukin-2014-0052",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "JATS <permissions> gegen Crossref license; OpenAlex-Kopien cc-by-nc-nd",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [
+    {
+     "name": "PMC4120459.xml",
+     "url": "https://doi.org/10.2478/hukin-2014-0052",
+     "bytes": 48313,
+     "sha256": "8bed2af501435ace8324e864276dbdf8a28c66b843933c61ce9e7ce8c4ad8654"
+    }
+   ],
+   "zeilen": null,
+   "personen": 126,
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "Keine Zahlen übernommen. Inhalt: n=70/56, Wingate, VO2max (20-m-Shuttle), 10/30 m, Griff, Sit-and-Reach (Tab. 2-3).",
+   "tests": [
+    "countermovement_jump",
+    "grip_strength"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-ringerinnen-japan-2020",
+   "titel": "Japanische Ringerinnen U12 bis Nationalteam, Sports 2020",
+   "paket_nr": null,
+   "feld": "Ringen Frauen/Jugend",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/sports8060081",
+   "doi": "10.3390/sports8060081",
+   "url": "https://doi.org/10.3390/sports8060081",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS <permissions> im Europe-PMC-Volltext; Crossref license",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC7353630.xml",
+     "url": "https://doi.org/10.3390/sports8060081",
+     "bytes": 116038,
+     "sha256": "c178e74a0f0b53881e2de8d61371edab4d41bdae80c34142924b158f593a31aa"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Zellen n=7-16; Griffhaltung nicht beschrieben; Seilklettern 4 m aus dem Sitz (App: 5 min). Tab. 2-4.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-sambo-kadetten-2021",
+   "titel": "Sambo Kadetten-WM, EQOL 2021",
+   "paket_nr": null,
+   "feld": "Sambo Kadetten w/m",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.31382/eqol.210601",
+   "doi": "10.31382/eqol.210601",
+   "url": "https://doi.org/10.31382/eqol.210601",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "nicht am Original bestaetigt",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [
+    {
+     "name": "a.pdf",
+     "url": "https://doi.org/10.31382/eqol.210601",
+     "bytes": 451780,
+     "sha256": "e0552ff69eed4771e27d02148117c221f4d0bf8e4ea0937d9d81a5446eb44797"
+    }
+   ],
+   "zeilen": null,
+   "personen": 70,
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "Nur je Gewichtsklasse (10 je Geschlecht), Haltung nicht beschrieben.",
+   "tests": [
+    "grip_strength"
    ],
    "werte": [],
    "geprueft_von": "ki_einfach"
@@ -2155,6 +2588,39 @@
    "entscheidung": "geladen_nicht_verwendet",
    "grund": "Kinder; ohne Beschreibung und Messprotokoll, deshalb nicht ausgewertet.",
    "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-swft-wiederholt-2024",
+   "titel": "SWFT wiederholt, Appl. Sci. 2024 (Prüfauftrag)",
+   "paket_nr": null,
+   "feld": "Ringen GR 17 J.",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/app14093677",
+   "doi": "10.3390/app14093677",
+   "url": "https://doi.org/10.3390/app14093677",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS <permissions> im Europe-PMC-Volltext; Crossref license",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "a.pdf",
+     "url": "https://doi.org/10.3390/app14093677",
+     "bytes": 1738387,
+     "sha256": "f581b7b9fc68df22a2bf4fa45b16631126b47d8e680c76d0a3683b31ac0b1060"
+    }
+   ],
+   "zeilen": null,
+   "personen": 29,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "n=13+16 unter 20; Puppe (Suplex; 23/25/30 kg, Lücken in den Gewichtsklassen). Widerspruch bestätigt: Methode 3x30 s mit 20 s Pause (=130 s), Abschnitt 2.3 sagt SWFT dauert 3 min. 7 min Pause zum 2. Durchgang; nur Durchgang 1 vergleichbar. Gleiche Ethiknummer wie jfmk8030090.",
+   "tests": [
+    "special_wrestling_fitness_test"
+   ],
    "werte": [],
    "geprueft_von": "ki_einfach"
   },

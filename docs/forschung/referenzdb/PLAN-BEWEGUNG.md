@@ -26,3 +26,14 @@ Geschrieben, als die Ergebnisse beider Rechnungen bekannt waren. Es ändert nur,
   der Spalte nach Kenntnis der Werte braucht zuerst einen Beleg aus dem Volltext.
 - **Sprunglandungen:** nur 10 bis 12 Personen je Gruppe, keine Werte. Zwei Gruppen wichen um höchstens 0,1 cm ab, weil der Umgang mit kurzen Unterbrechungen der
   Flugphase nicht geregelt war.
+
+## Publizierte Tabellen (22.12.2026, 17:20 UTC)
+
+Festgelegt nach der ersten und zweiten Lesung der Griffsport-Tabellen, also in Kenntnis dieser Werte; für Schlag- und Trittsport und Beweglichkeit vor deren Ergebnis.
+
+- Zwei unabhängige Lesungen am Original; die zweite kennt die erste nicht. Abweichungen werden am Original geklärt, sonst bleibt der Wert draussen.
+- Nur Mittel und Standardabweichung, wie gedruckt. Keine Perzentile, keine Stufe, keine Zusammenlegung von Gruppen. Bei Trainingsstudien nur der Vortest.
+- Mindestens 20 Personen je Gruppe, und dann höchstens Orientierung. Die Durchsicht in `docs/forschung/welle2/gruppe-b.md` verlangte 30; ob Gruppen von 20 bis 29 in der
+  App erscheinen, ist nicht entschieden.
+- Nur wenn ein Athlet die Messung nachstellen kann. Lässt die Quelle Haltung, Tiefe, Armeinsatz oder Nullpunkt offen, wird nichts übernommen.
+- Gleiche Personen in mehreren Arbeiten zählen einmal (kroatische Ringer: drei Arbeiten mit derselben Genehmigungsnummer).

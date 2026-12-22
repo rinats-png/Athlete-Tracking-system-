@@ -1,0 +1,76 @@
+{
+ "schema": 1,
+ "datensatz": "bw-ringer-kroatien-2023",
+ "art": "publiziert",
+ "zuschreibung": "https://doi.org/10.3390/jfmk8030090, CC BY 4.0; Gruppenwerte aus der Tabelle übernommen",
+ "lizenz": "CC-BY-4.0",
+ "auswahl": "Junge griechisch-römische Ringer der kroatischen Spitze, zwei kleine Gruppen: keine Norm für den Sport.",
+ "plan": "PLAN-BEWEGUNG.md, Abschnitt publizierte Tabellen",
+ "ausschluesse": [],
+ "gruppen": [
+  {
+   "test": "countermovement_jump",
+   "passung": "direkt",
+   "bedingungen": [
+    "Nur bei Messung mit optischem System (Flugzeit), nicht gegen Kraftplatte oder Reichhöhe."
+   ],
+   "kennzahl": "CMJ: Sprunghoehe",
+   "einheit": "cm",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": null,
+   "alter_bis": null,
+   "merkmale": {
+    "sport": "ringen",
+    "gruppe": "Medaille",
+    "alter_mittel": 18.0
+   },
+   "n": 26,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 37.22,
+   "sd": 5.75,
+   "fundstelle": "Tab. 1",
+   "lesestand": "zwei",
+   "hausvorschlag": "keine"
+  },
+  {
+   "test": "countermovement_jump",
+   "passung": "direkt",
+   "bedingungen": [
+    "Nur bei Messung mit optischem System (Flugzeit), nicht gegen Kraftplatte oder Reichhöhe."
+   ],
+   "kennzahl": "CMJ: Sprunghoehe",
+   "einheit": "cm",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": null,
+   "alter_bis": null,
+   "merkmale": {
+    "sport": "ringen",
+    "gruppe": "ohne Medaille",
+    "alter_mittel": 17.46
+   },
+   "n": 23,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 33.08,
+   "sd": 5.6,
+   "fundstelle": "Tab. 1",
+   "lesestand": "zwei",
+   "hausvorschlag": "keine"
+  }
+ ]
+}

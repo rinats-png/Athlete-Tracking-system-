@@ -1,0 +1,77 @@
+{
+ "schema": 1,
+ "datensatz": "bw-judo-schule-deutschland-2020",
+ "art": "publiziert",
+ "zuschreibung": "https://doi.org/10.3390/ijerph17197169, CC BY 4.0; Gruppenwerte aus der Tabelle übernommen",
+ "lizenz": "CC-BY-4.0",
+ "auswahl": "Rund 14-jährige Judoka einer Eliteschule des Sports zu Saisonbeginn: keine Norm für den Sport.",
+ "plan": "PLAN-BEWEGUNG.md, Abschnitt publizierte Tabellen",
+ "ausschluesse": [],
+ "gruppen": [
+  {
+   "test": "grip_strength",
+   "passung": "direkt",
+   "bedingungen": [
+    "Nur bei Haltung sitzend.",
+    "Nur für die dominante Hand; die App speichert rechts und links, nicht die Dominanz."
+   ],
+   "kennzahl": "Griffkraft: Handkraft",
+   "einheit": "kg",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": null,
+   "alter_bis": null,
+   "merkmale": {
+    "sport": "judo",
+    "gruppe": "Pre",
+    "alter_mittel": 14.1
+   },
+   "n": 23,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 32.0,
+   "sd": 5.5,
+   "fundstelle": "Tab. 2",
+   "lesestand": "zwei",
+   "hausvorschlag": "keine"
+  },
+  {
+   "test": "countermovement_jump",
+   "passung": "direkt",
+   "bedingungen": [
+    "Nur bei Messung mit optischem System (Flugzeit)."
+   ],
+   "kennzahl": "CMJ: Sprunghoehe",
+   "einheit": "cm",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": null,
+   "alter_bis": null,
+   "merkmale": {
+    "sport": "judo",
+    "gruppe": "Pre",
+    "alter_mittel": 14.1
+   },
+   "n": 20,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 29.0,
+   "sd": 4.6,
+   "fundstelle": "Tab. 2",
+   "lesestand": "zwei",
+   "hausvorschlag": "keine"
+  }
+ ]
+}
