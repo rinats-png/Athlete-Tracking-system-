@@ -18,7 +18,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { rateResult } from '@/domain/rating'
 import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
-import { nextStep, paceFigure, reclassification } from '@/domain/meaning'
+import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
 import { changeReport, missingForError, type ChangeReport } from '@/domain/change'
@@ -192,7 +192,7 @@ export function ResultScreen() {
               }
             />
           ) : (
-            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(`rating.gap.${rating.gap ?? 'no_reference'}`)}</p>
+            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(gapKey(result.testSlug, rating.gap))}</p>
           )}
           </div>
           {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
@@ -231,7 +231,7 @@ export function ResultScreen() {
                         group: pick(primary.entry.cohortLabel, locale),
                       })
                     : t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })
-                  : `${t('rating.none')} ${t(`rating.gap.${rating.gap ?? 'no_reference'}`)}`}
+                  : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
                 {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
               </p>
               <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>

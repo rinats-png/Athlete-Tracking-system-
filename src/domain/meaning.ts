@@ -3,6 +3,7 @@ import { procedureFor } from '@/data/testProcedure'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { disciplineById } from '@/data/sportProfiles'
 import { changeReport } from '@/domain/change'
+import { referencesForTest } from '@/domain/testModel'
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
@@ -39,6 +40,8 @@ export interface MeaningLine {
   /** Ohne Präfix; die Oberfläche stellt `meaning.` davor. */
   key: string
   params?: Record<string, string | number>
+  /** Vollständiger Schlüssel, wenn der Text schon an anderer Stelle steht (sonst `meaning.` + key). */
+  fullKey?: string
   /** Freitext aus den Daten (Durchführungsvorschrift), schon in der Sprache. */
   text?: string
   /** Ziel eines weiterführenden Verweises, sofern der Satz einen trägt. */
@@ -117,6 +120,17 @@ export function reclassification(result: StoredResult, context: RatingContext): 
   return now.ruleId !== stamp.ruleId || stamp.referenceVersion !== REFERENCE_VERSION ? 'recalculated' : null
 }
 
+/**
+ * Warum es keine Stufe gibt, als i18n-Schlüssel. «Keine Referenz» gilt nur,
+ * wenn für den Test wirklich keine hinterlegt ist — passt bloss keine Gruppe
+ * zu Sportart, Alter oder Geschlecht, steht das da.
+ */
+export function gapKey(testSlug: string, gap: Rating['gap']): string {
+  const test = getTest(testSlug)
+  if ((gap ?? 'no_reference') === 'no_reference' && test && referencesForTest(test).length > 0) return 'prep.selfNoMatch'
+  return `rating.gap.${gap ?? 'no_reference'}`
+}
+
 export function meaningLines(input: MeaningInput): MeaningLine[] {
   const { result, rating, results, locale, nextInput } = input
   const test = getTest(result.testSlug)
@@ -142,8 +156,11 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
       params: { band: pick(primary.band.label, locale), group: pick(primary.entry.cohortLabel, locale) },
     })
   } else {
-    // Keine Referenz ist auch eine Auskunft — und die häufigste.
-    lines.push({ key: 'noReference' })
+    // Keine Referenz ist auch eine Auskunft — und die häufigste. Gibt es eine,
+    // die nur keine Stufe trägt (Orientierung, gesperrte Norm, fehlende
+    // Profilangabe), steht dieser Grund da statt «es gibt keine».
+    const reason = gapKey(result.testSlug, rating.gap)
+    lines.push(reason === 'rating.gap.no_reference' ? { key: 'noReference' } : { key: 'noLevel', fullKey: reason })
   }
 
   // --- 2. Gegenüber der eigenen Vorgeschichte ------------------------------
