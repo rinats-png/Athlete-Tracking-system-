@@ -998,7 +998,7 @@
     },
     "balance": "Équilibre",
     "balanceHint": "Écart entre l'axe mesuré le plus fort et le plus faible.",
-    "balanceTooFew": "Cela demande au moins deux axes étayés.",
+    "balanceTooFew": "Cela demande au moins deux axes avec des mesures.",
     "strongest": "Axe le plus fort",
     "weakest": "Axe le plus faible",
     "spread": "Écart",

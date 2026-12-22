@@ -998,7 +998,7 @@
     },
     "balance": "Ausgewogenheit",
     "balanceHint": "Abstand zwischen stärkster und schwächster gemessener Achse.",
-    "balanceTooFew": "Dafür braucht es mindestens zwei belegte Achsen.",
+    "balanceTooFew": "Dafür braucht es mindestens zwei Achsen mit Messwerten.",
     "strongest": "Stärkste Achse",
     "weakest": "Schwächste Achse",
     "spread": "Abstand",

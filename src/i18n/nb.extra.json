@@ -998,7 +998,7 @@
     },
     "balance": "Balanse",
     "balanceHint": "Gap mellom sterkeste og svakeste målte akse.",
-    "balanceTooFew": "Dette krever minst to belagte akser.",
+    "balanceTooFew": "Dette krever minst to akser med måleverdier.",
     "strongest": "Sterkeste akse",
     "weakest": "Svakeste akse",
     "spread": "Gap",

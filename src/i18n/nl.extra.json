@@ -998,7 +998,7 @@
     },
     "balance": "Balans",
     "balanceHint": "Verschil tussen de sterkste en de zwakste gemeten as.",
-    "balanceTooFew": "Hiervoor zijn minstens twee onderbouwde assen nodig.",
+    "balanceTooFew": "Hiervoor zijn minstens twee assen met meetwaarden nodig.",
     "strongest": "Sterkste as",
     "weakest": "Zwakste as",
     "spread": "Verschil",
