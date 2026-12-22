@@ -4713,7 +4713,7 @@
       "pace": {
         "none": "Tempoet sammenlignes fra tredje repetisjon (starten av settet = de to første).",
         "unknown": "Tempo kan ikke sammenlignes: for få sikkert gjenkjente bilder eller ingen pålitelig tid.",
-        "romReduced": "Bevegelsesutslag redusert.",
+        "romReduced": "Bevegelsesutslag mindre.",
         "romIncreased": "Bevegelsesutslag økt – tempo kan ikke sammenlignes.",
         "concentricLonger": "Løftefasen er lengre enn ved starten av settet.",
         "faster": "Bevegelsen er raskere enn ved starten av settet.",

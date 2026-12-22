@@ -4713,7 +4713,7 @@
       "pace": {
         "none": "Tempot jämförs från tredje repetitionen (setets början = de två första).",
         "unknown": "Tempot går inte att jämföra: för få säkert igenkända bilder eller ingen tillförlitlig tid.",
-        "romReduced": "Rörelseomfånget har minskat.",
+        "romReduced": "Rörelseomfånget är mindre.",
         "romIncreased": "Rörelseomfånget har ökat – tempot går inte att jämföra.",
         "concentricLonger": "Lyftfasen är längre än i början av setet.",
         "faster": "Rörelsen är snabbare än i början av setet.",
