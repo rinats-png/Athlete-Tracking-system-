@@ -17,7 +17,7 @@
  */
 import type { Localized } from '@/i18n/pick'
 import type { TestDefinition } from '@/data/testCatalog'
-import type { Discipline } from '@/data/sportProfiles'
+import { CATEGORY_SEARCH_TERMS, SPORT_CATEGORIES, type Discipline } from '@/data/sportProfiles'
 import type { LibraryExercise, PlanHead, PlanWeek } from '@/domain/libraryTypes'
 import { DIMS_OF_GOAL, GOALS_OF_DISCIPLINE, fold } from '@/domain/library'
 import { aliasesOfRegistryExercise } from '@/data/exerciseAliases'
@@ -71,6 +71,9 @@ export interface SearchHit {
 export function normalizeSearch(s: string): string {
   return fold(s)
     .replace(/₂/g, '2')
+    // ø und æ zerlegt NFD nicht: «Løb» bliebe sonst «l b».
+    .replace(/ø/g, 'o')
+    .replace(/æ/g, 'ae')
     .replace(/(\d)\s*[x×*]\s*(?=\d)/g, '$1x')
     .replace(/\bvo2\s*-?\s*max\b/g, 'vo2max')
     .replace(/[^a-z0-9]+/g, ' ')
@@ -98,14 +101,34 @@ const uniq = <T,>(xs: T[]) => [...new Set(xs)]
 // ---------------------------------------------------------------------------
 
 export function sportDocs(disciplines: Discipline[]): SearchDoc[] {
-  return disciplines.map((d) => ({
-    kind: 'sport',
-    id: d.id,
-    name: d.name,
-    primary: normalizeSearch([...localizedTexts(d.name), ...(d.aliases ?? [])].join(' ')),
-    secondary: '',
-    focus: [],
-  }))
+  return disciplines.map((d) => {
+    const category = SPORT_CATEGORIES.find((c) => c.id === d.categoryId)
+    const names = [
+      ...localizedTexts(d.name),
+      ...(d.aliases ?? []),
+      ...(category ? localizedTexts(category.name) : []),
+      ...(CATEGORY_SEARCH_TERMS[d.categoryId] ?? []),
+    ]
+    return {
+      kind: 'sport',
+      id: d.id,
+      name: d.name,
+      primary: normalizeSearch(uniq(names).join(' ')),
+      secondary: '',
+      focus: [],
+      aliases: names.map(normalizeSearch),
+    }
+  })
+}
+
+/**
+ * Sportarten zur Eingabe, beste zuerst — für die Listen im Einstieg und im
+ * Testbereich. Ohne Eingabe bleibt die übergebene Reihenfolge.
+ */
+export function searchSports(disciplines: Discipline[], query: string): Discipline[] {
+  if (!normalizeSearch(query)) return disciplines
+  const byId = new Map(disciplines.map((d) => [d.id, d]))
+  return searchAll(sportDocs(disciplines), query).map((hit) => byId.get(hit.doc.id)!)
 }
 
 /** Ziele eines Tests: Kategorie, Ergänzungstabelle, VO2max aus der Kennzahl. */

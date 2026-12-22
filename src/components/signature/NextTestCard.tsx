@@ -39,7 +39,7 @@ export function NextTestCard({
       )}
       style={style}
     >
-      <span className="label-tag block text-accent-ink/60">{t('nextTest.eyebrow')}</span>
+      <span className="label-tag block !text-accent-ink">{t('nextTest.eyebrow')}</span>
       <span className="mt-1 flex items-center gap-2 text-[16px] leading-snug font-semibold">
         <span className="min-w-0">{title}</span>
         <ArrowRight size={16} className="shrink-0" aria-hidden />

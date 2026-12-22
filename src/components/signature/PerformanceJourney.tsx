@@ -29,7 +29,7 @@ export function PerformanceJourney({
   if (nodes.length < 2) return null
 
   return (
-    <div className={cn('overflow-x-auto', className)}>
+    <div tabIndex={0} className={cn('overflow-x-auto', className)}>
       <ol className="relative flex min-w-[520px] items-start pt-1">
         <span
           aria-hidden

@@ -845,7 +845,7 @@
     },
     "sport": {
       "title": "Ton sport principal",
-      "body": "Il décide des tests suggérés en premier et des groupes d'athlètes auxquels tu es comparé. D'autres sports viennent à l'étape suivante.",
+      "body": "Il détermine les tests proposés en premier et les groupes d’athlètes auxquels tu es comparé. Tu peux ajouter d’autres sports plus tard dans le profil.",
       "search": "Chercher un sport",
       "searchPlaceholder": "Chercher — p. ex. judo, marathon, pompier",
       "noMatch": "Aucun sport trouvé pour « {{query}} ». « Condition physique générale » convient à tout ce qui n'est pas dans la liste.",
@@ -910,20 +910,6 @@
         "data": "Tes données t’appartiennent. Elles sont d’abord sur ton appareil, et la mesure fonctionne hors ligne. Avec ton compte, elles sont aussi sauvegardées automatiquement sur des serveurs dans l’UE. Un entraîneur ne voit que ce que tu partages, et tu peux retirer chaque partage. L’export est toujours complet et gratuit."
       }
     },
-    "role": {
-      "title": "Pour toi ou pour d'autres ?",
-      "body": "Cela décide de tout le parcours à venir. Modifiable à tout moment dans le profil.",
-      "options": {
-        "solo": {
-          "label": "Pour moi",
-          "hint": "Tu te mesures toi-même et suis ta propre évolution."
-        },
-        "coach": {
-          "label": "J'entraîne d'autres personnes",
-          "hint": "Tu testes des athlètes, gères leurs profils et analyses des groupes."
-        }
-      }
-    },
     "person": {
       "title": "Tes informations",
       "body": "Chacune décide du groupe auquel tu es comparé. Sans elles, une valeur peut être stockée mais pas située — et situer des valeurs est ce pour quoi cette app est faite."
@@ -958,6 +944,33 @@
       "startFirst": "Créer la première session",
       "firstTitle": "Premier bilan",
       "toCoach": "Vers l'espace entraîneur"
+    },
+    "way": {
+      "title": "Comment veux-tu commencer ?",
+      "body": "Nous demandons le temps et le matériel seulement pour te recommander quelque chose.",
+      "options": {
+        "check": {
+          "label": "Bilan de forme",
+          "hint": "Un état général, sans sport."
+        },
+        "sport": {
+          "label": "Diagnostic sportif",
+          "hint": "Des tests adaptés à ton sport."
+        },
+        "single": {
+          "label": "Test unique",
+          "hint": "Tu choisis toi-même un test dans le catalogue."
+        }
+      }
+    },
+    "time": {
+      "label": "De combien de temps disposes-tu ?",
+      "options": {
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min et +"
+      },
+      "hint": "Détermine le nombre de tests proposés pour commencer."
     }
   },
   "ageClass": {
@@ -1428,12 +1441,14 @@
     "back": "Retour",
     "roleQuestion": "À quoi utilises-tu KYDON ?",
     "role": {
-      "athlete": "Pour moi",
-      "coach": "J'entraîne d'autres personnes"
+      "athlete": "Je veux me tester",
+      "coach": "J’encadre une équipe",
+      "both": "Les deux"
     },
     "roleHint": {
       "athlete": "Tes propres valeurs, ton historique, tes rapports.",
-      "coach": "Plusieurs athlètes, tests de groupe, priorités d'entraînement par personne."
+      "coach": "Plusieurs athlètes, tests de groupe, priorités d'entraînement par personne.",
+      "both": "Tu te testes et tu encadres des athlètes."
     },
     "planQuestion": "Quelle offre convient ? Modifiable à tout moment.",
     "planNotYet": "Rien ne peut encore être acheté : il n'y a pas de traitement des paiements. Le choix est mémorisé et oriente ce que l'app propose — ce n'est pas une commande.",
@@ -2031,6 +2046,7 @@
     "failed": "Cela n’a pas fonctionné. Réessaie plus tard.",
     "state": {
       "unsupported": "Ce navigateur ne prend pas en charge les notifications push.",
+      "unavailable": "L’état des notifications push ne peut pas être lu dans ce navigateur pour le moment. Rechargez la page pour réessayer.",
       "needs_install": "Sur iPhone, le push ne fonctionne que depuis l’app installée : dans Safari « Partager → Sur l’écran d’accueil », puis ouvre KYDON depuis là.",
       "signed_out": "Le push nécessite un compte. Connecte-toi, puis active-le ici.",
       "denied": "Les notifications sont bloquées dans ton navigateur. Autorise-les dans les réglages du site."

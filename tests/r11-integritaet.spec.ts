@@ -27,9 +27,10 @@ const dir = new URL('../src/data/library/', import.meta.url)
 const exercises = JSON.parse(readFileSync(new URL('exerciseRegistry.json', dir), 'utf8')) as LibraryExercise[]
 const index = JSON.parse(readFileSync(new URL('programIndex.json', dir), 'utf8')) as ProgramIndex
 const weeksOf = (id: string) => JSON.parse(readFileSync(new URL(`plans/${id}.json`, dir), 'utf8')) as PlanWeek[]
-const today = () => new Date().toISOString().slice(0, 10)
+/** Ortsdatum wie in der App (`localDay`), nicht UTC — sonst kippt der Lauf nach Mitternacht (F19). */
+const today = () => new Date().toLocaleDateString('sv-SE')
 const mondayOfToday = () => {
-  const d = new Date()
+  const d = new Date(`${today()}T00:00:00Z`)
   const wd = ((d.getUTCDay() + 6) % 7) + 1
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - (wd - 1))).toISOString().slice(0, 10)
 }

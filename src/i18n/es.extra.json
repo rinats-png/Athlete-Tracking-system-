@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Asistencia",
+    "attendanceHint": "Desmarca a quien falte: no contará en el plan ni en el progreso.",
+    "presentOf": "Participan {{present}} de {{total}}",
+    "tooMany": "Máximo {{max}} participantes por jornada de pruebas.",
     "title": "Jornada de test",
     "plural": "Jornadas de test",
     "intro": "Una sesión, varios atletas, varias estaciones. La app reparte los grupos y dice quién está dónde y cuándo.",
@@ -4714,7 +4718,7 @@
       "pace": {
         "none": "Comparación del tempo a partir de la tercera repetición (inicio de la serie = las dos primeras).",
         "unknown": "Tempo no comparable: muy pocos fotogramas detectados con seguridad o sin tiempo fiable.",
-        "romReduced": "Rango de movimiento reducido.",
+        "romReduced": "Rango de movimiento menor.",
         "romIncreased": "Rango de movimiento aumentado – tempo no comparable.",
         "concentricLonger": "Fase de subida más larga que al inicio de la serie.",
         "faster": "Movimiento más rápido que al inicio de la serie.",
@@ -5065,8 +5069,8 @@
       "viewFront": "Coloca la cámara de frente.",
       "visibility": "No se ve lo suficiente para el análisis: {{parts}}.",
       "fewFrames": "Demasiado pocas imágenes para el análisis. Más luz puede ayudar.",
-      "romReduced": "Recorrido reducido respecto al inicio de la serie.",
-      "romReducedUncertain": "Recorrido probablemente reducido respecto al inicio de la serie – justo por encima del error de medición.",
+      "romReduced": "Recorrido menor que al inicio de la serie.",
+      "romReducedUncertain": "Recorrido probablemente menor que al inicio de la serie – justo por encima del error de medición.",
       "romIncreased": "Recorrido mayor que al inicio de la serie.",
       "romIncreasedUncertain": "Recorrido probablemente mayor que al inicio de la serie – justo por encima del error de medición.",
       "tempoSlower": "Movimiento claramente más lento que al principio.",

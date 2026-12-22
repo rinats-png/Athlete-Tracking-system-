@@ -97,3 +97,29 @@ export function nextOpen(order: string[], done: Set<string>, currentId: string |
   }
   return null
 }
+
+/** Innerhalb dieser Spanne gilt ein gleicher Eintrag als dieselbe Aktion (Doppeltippen). */
+export const REPEAT_SAVE_MS = 10_000
+
+const sameNumbers = (a: Record<string, number>, b: Record<string, number>) =>
+  Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([k, v]) => b[k] === v)
+
+/**
+ * Ob diese Messung gerade eben schon gespeichert wurde. Ein bewusster
+ * Neuversuch hat andere Werte oder kommt später.
+ */
+export function isRepeatSave(
+  results: StoredAthlete['results'],
+  next: { testSlug: string; performedAt: string; values: Record<string, number>; attempts: Record<string, number>[] },
+  now = Date.now(),
+): boolean {
+  return results.some(
+    (r) =>
+      r.testSlug === next.testSlug &&
+      r.performedAt === next.performedAt &&
+      now - Date.parse(r.createdAt) < REPEAT_SAVE_MS &&
+      sameNumbers(r.values, next.values) &&
+      r.attempts.length === next.attempts.length &&
+      r.attempts.every((attempt, i) => sameNumbers(attempt, next.attempts[i])),
+  )
+}

@@ -47,9 +47,12 @@ async function bjjMitLuecke(page: Page, opts: { aktuell: boolean }) {
   }, { weak: WEAK, aktuell: opts.aktuell })
 }
 
-/** Montag am oder nach heute (UTC), wie mondayOnOrAfter. */
+/** Heute als Ortsdatum (wie `localDay` in der App), als UTC-Mitternacht zum Rechnen (F19). */
+const heuteOrt = () => new Date(`${new Date().toLocaleDateString('sv-SE')}T00:00:00Z`)
+
+/** Montag am oder nach heute, wie mondayOnOrAfter. */
 function naechsterMontag(): string {
-  const now = new Date()
+  const now = heuteOrt()
   const wd = ((now.getUTCDay() + 6) % 7) + 1
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + ((8 - wd) % 7))).toISOString().slice(0, 10)
 }
@@ -123,7 +126,7 @@ test.describe('Langzeitentwicklung mit Block (T15)', () => {
     const weeks = page.locator('[data-testid^="dev-week-"]')
     await expect(weeks).toHaveCount(12)
     // Die letzte Säule ist die Woche mit dem heutigen Tag (Montag als Wochenbeginn).
-    const now = new Date()
+    const now = heuteOrt()
     const wd = ((now.getUTCDay() + 6) % 7) + 1
     const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - (wd - 1))).toISOString().slice(0, 10)
     await expect(weeks.last()).toHaveAttribute('data-testid', `dev-week-${monday}`)

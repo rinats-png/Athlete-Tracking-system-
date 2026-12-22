@@ -1,3 +1,4 @@
+import { useAthleteNames } from './useAthleteNames'
 import { useTranslation } from 'react-i18next'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { Printer } from 'lucide-react'
@@ -23,6 +24,7 @@ export function ConsentPanel({
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  const nameOf = useAthleteNames()
   const status = consentStatus(athlete)
   const consent = athlete.consent
 
@@ -51,7 +53,7 @@ export function ConsentPanel({
           type="text"
           value={consent.grantedBy}
           maxLength={120}
-          aria-label={`${t('consent.by')}: ${athlete.name || athlete.id}`}
+          aria-label={`${t('consent.by')}: ${nameOf(athlete.id)}`}
           onChange={(e) => onChange({ ...consent, grantedBy: e.target.value })}
           className="mt-1 h-11 w-full border border-line bg-surface-sunken px-2.5 text-[16px]"
         />

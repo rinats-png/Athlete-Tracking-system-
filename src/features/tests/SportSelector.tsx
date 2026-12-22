@@ -7,6 +7,8 @@ import { SPORT_CATEGORIES, DISCIPLINES, disciplineById, coreSlugs } from '@/data
 import { cn } from '@/lib/utils'
 import { SportArt } from '@/components/signature/SportArt'
 import { pick } from '@/i18n/pick'
+import { useLocale } from '@/features/shared/useLocale'
+import { searchSports } from '@/domain/search'
 
 /**
  * Sportartwahl als Einstieg in den Testbereich.
@@ -30,23 +32,17 @@ import { pick } from '@/i18n/pick'
  * Leute tatsächlich gehen.
  */
 export function SportSelector({ compact = false }: { compact?: boolean }) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { data, saveProfile } = useAppData()
-  const lang = i18n.language.startsWith('en') ? 'en' : 'de'
+  const lang = useLocale()
   const selected = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : undefined
 
   // Bei getroffener Wahl bleibt die Liste zu — sie hat ihren Zweck erfüllt.
   const [open, setOpen] = useState(!selected)
   const [query, setQuery] = useState('')
 
-  const matches = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    if (!needle) return DISCIPLINES
-    return DISCIPLINES.filter((d) => {
-      const haystack = [d.name.de, d.name.en, ...(d.aliases ?? [])].join(' ').toLowerCase()
-      return haystack.includes(needle)
-    })
-  }, [query])
+  const searching = query.trim() !== ''
+  const matches = useMemo(() => searchSports(DISCIPLINES, query), [query])
 
   const choose = (id: string) => {
     const discipline = disciplineById(id)
@@ -56,6 +52,42 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
     })
     setOpen(false)
     setQuery('')
+  }
+
+  const row = (discipline: (typeof DISCIPLINES)[number]) => {
+                  const isSelected = discipline.id === selected?.id
+                  return (
+                    <li key={discipline.id}>
+                      <button
+                        type="button"
+                        onClick={() => choose(discipline.id)}
+                        aria-pressed={isSelected}
+                        className={cn(
+                          'flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left transition-colors',
+                          isSelected ? 'bg-accent/12' : 'hover:bg-accent-quiet',
+                        )}
+                      >
+                        <SportArt
+                          disciplineId={discipline.id}
+                          categoryId={discipline.categoryId}
+                          className="size-10 shrink-0 rounded-[10px]"
+                          position="50% 40%"
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[15px] font-medium">
+                            {pick(discipline.name, lang)}
+                          </span>
+                          <span className="block text-[12px] text-ink-muted">
+                            {searching && `${pick(SPORT_CATEGORIES.find((c) => c.id === discipline.categoryId)?.name, lang)} · `}
+                            {t('tests.coreCount', { count: coreSlugs(discipline).length })}
+                          </span>
+                        </span>
+                        {isSelected && (
+                          <Check size={16} className="shrink-0 text-accent-text" aria-hidden />
+                        )}
+                      </button>
+                    </li>
+                  )
   }
 
   if (selected && !open) {
@@ -100,7 +132,8 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
       </div>
 
       <div className="max-h-[60vh] overflow-y-auto">
-        {SPORT_CATEGORIES.map((category) => {
+        {searching && <ul>{matches.map(row)}</ul>}
+        {!searching && SPORT_CATEGORIES.map((category) => {
           const inCategory = matches.filter((d) => d.categoryId === category.id)
           if (inCategory.length === 0) return null
           return (
@@ -111,40 +144,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
                 {pick(category.name, lang)}
               </h3>
               <ul>
-                {inCategory.map((discipline) => {
-                  const isSelected = discipline.id === selected?.id
-                  return (
-                    <li key={discipline.id}>
-                      <button
-                        type="button"
-                        onClick={() => choose(discipline.id)}
-                        aria-pressed={isSelected}
-                        className={cn(
-                          'flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left transition-colors',
-                          isSelected ? 'bg-accent/12' : 'hover:bg-accent-quiet',
-                        )}
-                      >
-                        <SportArt
-                          disciplineId={discipline.id}
-                          categoryId={discipline.categoryId}
-                          className="size-10 shrink-0 rounded-[10px]"
-                          position="50% 40%"
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[15px] font-medium">
-                            {pick(discipline.name, lang)}
-                          </span>
-                          <span className="block text-[12px] text-ink-muted">
-                            {t('tests.coreCount', { count: coreSlugs(discipline).length })}
-                          </span>
-                        </span>
-                        {isSelected && (
-                          <Check size={16} className="shrink-0 text-accent-text" aria-hidden />
-                        )}
-                      </button>
-                    </li>
-                  )
-                })}
+                {inCategory.map(row)}
               </ul>
             </section>
           )

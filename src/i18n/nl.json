@@ -845,7 +845,7 @@
     },
     "sport": {
       "title": "Je hoofdsport",
-      "body": "Bepaalt welke tests als eerste worden voorgesteld en met welke atletengroepen je wordt vergeleken. Verdere sporten volgen in de volgende stap.",
+      "body": "Die bepaalt welke tests eerst worden voorgesteld en met welke groepen sporters je wordt vergeleken. Meer sporten voeg je later toe in je profiel.",
       "search": "Sport zoeken",
       "searchPlaceholder": "Zoeken — bijv. judo, marathon, brandweer",
       "noMatch": "Geen sport gevonden voor \"{{query}}\". \"Algemene fitheid\" past bij alles wat niet in de lijst staat.",
@@ -910,20 +910,6 @@
         "data": "Je gegevens zijn van jou. Ze staan eerst op je apparaat, en meten werkt ook zonder netwerk. Met je account worden ze daarnaast automatisch geback-upt op servers in de EU. Een trainer ziet alleen wat jij deelt, en je kunt elke deling intrekken. De export is altijd volledig en gratis."
       }
     },
-    "role": {
-      "title": "Voor jezelf of voor anderen?",
-      "body": "Dit bepaalt het hele vervolg. Je kunt het altijd wijzigen in het profiel.",
-      "options": {
-        "solo": {
-          "label": "Voor mezelf",
-          "hint": "Je meet jezelf en volgt je eigen ontwikkeling."
-        },
-        "coach": {
-          "label": "Ik train anderen",
-          "hint": "Je test atleten, beheert hun profielen en analyseert groepen."
-        }
-      }
-    },
     "person": {
       "title": "Je gegevens",
       "body": "Elk hiervan bepaalt met welke groep je wordt vergeleken. Zonder deze gegevens kan een waarde worden opgeslagen maar niet geplaatst — en waarden plaatsen is waarvoor deze app is gemaakt."
@@ -958,6 +944,33 @@
       "startFirst": "Eerste sessie aanmaken",
       "firstTitle": "Eerste testsessie",
       "toCoach": "Naar het trainersgedeelte"
+    },
+    "way": {
+      "title": "Hoe wil je beginnen?",
+      "body": "We vragen alleen naar tijd en materiaal als we iets aanbevelen.",
+      "options": {
+        "check": {
+          "label": "Fitheidscheck",
+          "hint": "Een algemeen beeld, zonder sport."
+        },
+        "sport": {
+          "label": "Sportdiagnostiek",
+          "hint": "Tests die bij je sport passen."
+        },
+        "single": {
+          "label": "Losse test",
+          "hint": "Je kiest zelf een test uit de catalogus."
+        }
+      }
+    },
+    "time": {
+      "label": "Hoeveel tijd heb je?",
+      "options": {
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min+"
+      },
+      "hint": "Bepaalt hoeveel tests we voorstellen om te beginnen."
     }
   },
   "ageClass": {
@@ -1428,12 +1441,14 @@
     "back": "Terug",
     "roleQuestion": "Waarvoor gebruik je KYDON?",
     "role": {
-      "athlete": "Voor mezelf",
-      "coach": "Ik train anderen"
+      "athlete": "Ik wil mezelf testen",
+      "coach": "Ik begeleid een team",
+      "both": "Beide"
     },
     "roleHint": {
       "athlete": "Je eigen waarden, je historie, je rapporten.",
-      "coach": "Meerdere atleten, groepstests, trainingsfocus per persoon."
+      "coach": "Meerdere atleten, groepstests, trainingsfocus per persoon.",
+      "both": "Je test jezelf en begeleidt sporters."
     },
     "planQuestion": "Welk niveau past? Je kunt dit altijd wijzigen.",
     "planNotYet": "Er kan nog niets worden gekocht: er is geen betalingsverwerking. De keuze wordt onthouden en bepaalt wat de app aanbiedt — het is geen bestelling.",
@@ -2031,6 +2046,7 @@
     "failed": "Dat is niet gelukt. Probeer het later opnieuw.",
     "state": {
       "unsupported": "Deze browser ondersteunt geen pushmeldingen.",
+      "unavailable": "De pushstatus kan nu niet worden opgevraagd in deze browser. Laad de pagina opnieuw om het nog eens te proberen.",
       "needs_install": "Op de iPhone werkt push alleen vanuit de geïnstalleerde app: in Safari „Deel → Zet op beginscherm”, open KYDON daarna vanaf daar.",
       "signed_out": "Voor push heb je een account nodig. Log in, dan kun je het hier inschakelen.",
       "denied": "Meldingen zijn in je browser geblokkeerd. Sta ze toe in de website-instellingen."

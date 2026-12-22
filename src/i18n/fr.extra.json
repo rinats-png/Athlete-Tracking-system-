@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Participation",
+    "attendanceHint": "Décochez les personnes absentes : elles ne comptent alors ni dans le planning ni dans la progression.",
+    "presentOf": "{{present}} sur {{total}} participent",
+    "tooMany": "{{max}} participants au maximum par journée de tests.",
     "title": "Journée de tests",
     "plural": "Journées de tests",
     "intro": "Une session, plusieurs athlètes, plusieurs stations. L'app répartit les groupes et dit qui est où, et quand.",
@@ -4714,7 +4718,7 @@
       "pace": {
         "none": "Comparaison du tempo à partir de la troisième répétition (début de série = les deux premières).",
         "unknown": "Tempo non comparable : trop peu d’images détectées avec certitude ou pas de durée fiable.",
-        "romReduced": "Amplitude de mouvement réduite.",
+        "romReduced": "Amplitude de mouvement plus petite.",
         "romIncreased": "Amplitude de mouvement augmentée – tempo non comparable.",
         "concentricLonger": "Phase de levée plus longue qu’en début de série.",
         "faster": "Mouvement plus rapide qu’en début de série.",
@@ -5065,8 +5069,8 @@
       "viewFront": "Place la caméra de face.",
       "visibility": "Pas assez visible pour l’analyse : {{parts}}.",
       "fewFrames": "Trop peu d’images pour l’analyse. Plus de lumière peut aider.",
-      "romReduced": "Amplitude réduite par rapport au début de la série.",
-      "romReducedUncertain": "Amplitude probablement réduite par rapport au début de la série – juste au-dessus de l’erreur de mesure.",
+      "romReduced": "Amplitude plus petite qu’au début de la série.",
+      "romReducedUncertain": "Amplitude probablement plus petite qu’au début de la série – juste au-dessus de l’erreur de mesure.",
       "romIncreased": "Amplitude plus grande qu’au début de la série.",
       "romIncreasedUncertain": "Amplitude probablement plus grande qu’au début de la série – juste au-dessus de l’erreur de mesure.",
       "tempoSlower": "Mouvement nettement plus lent qu’au début.",

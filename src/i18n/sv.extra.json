@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Deltagande",
+    "attendanceHint": "Avmarkera den som saknas: personen räknas då varken i schemat eller i framstegen.",
+    "presentOf": "{{present}} av {{total}} deltar",
+    "tooMany": "Högst {{max}} deltagare per testdag.",
     "title": "Testdag",
     "plural": "Testdagar",
     "intro": "Ett tillfälle, flera atleter, flera stationer. Appen delar upp grupperna och säger vem som är var, när.",
@@ -4714,7 +4718,7 @@
       "pace": {
         "none": "Tempot jämförs från tredje repetitionen (setets början = de två första).",
         "unknown": "Tempot går inte att jämföra: för få säkert igenkända bilder eller ingen tillförlitlig tid.",
-        "romReduced": "Rörelseomfånget har minskat.",
+        "romReduced": "Rörelseomfånget är mindre.",
         "romIncreased": "Rörelseomfånget har ökat – tempot går inte att jämföra.",
         "concentricLonger": "Lyftfasen är längre än i början av setet.",
         "faster": "Rörelsen är snabbare än i början av setet.",

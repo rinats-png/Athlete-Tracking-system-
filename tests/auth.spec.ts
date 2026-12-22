@@ -86,7 +86,7 @@ test.describe('Registrierung', () => {
     await page.getByRole('tab', { name: 'Konto anlegen' }).click()
 
     await expect(page.getByText('Wofür benutzt du KYDON?')).toBeVisible()
-    await page.getByRole('button', { name: /Ich betreue andere/ }).click()
+    await page.getByRole('button', { name: /Ich betreue ein Team/ }).click()
 
     // Der Trainer sieht Trainerstufen, nicht Report-Kontingente.
     await expect(page.getByText('Coach S')).toBeVisible()
@@ -112,9 +112,26 @@ test.describe('Registrierung', () => {
     await openColdStart(page)
     await formed(page)
     await page.getByRole('tab', { name: 'Konto anlegen' }).click()
-    await page.getByRole('button', { name: /Für mich selbst/ }).click()
+    await page.getByRole('button', { name: /Ich möchte mich testen/ }).click()
     await page.getByRole('button', { name: 'Später entscheiden' }).click()
     await expect(page.getByLabel('Name')).toBeVisible()
+  })
+})
+
+test.describe('Rückweg von der Bestätigungsseite', () => {
+  test('führt zur Anmeldung, die E-Mail steht schon da', async ({ page }) => {
+    await stubAuth(page)
+    await openColdStart(page)
+    await formed(page)
+    await page.getByRole('tab', { name: 'Konto anlegen' }).click()
+    await page.getByRole('button', { name: /^Beides/ }).click()
+    await page.getByRole('button', { name: 'Später entscheiden' }).click()
+    await page.getByLabel('E-Mail').fill('sam@example.org')
+    await page.getByLabel('Passwort').fill('einLangesPasswort')
+    await page.getByRole('button', { name: 'Konto anlegen' }).click()
+    await page.getByRole('button', { name: 'Zurück zur Anmeldung' }).click()
+    await expect(page.getByRole('tab', { name: 'Anmelden' })).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByLabel('E-Mail')).toHaveValue('sam@example.org')
   })
 })
 
@@ -235,7 +252,7 @@ test.describe('Der Anmeldedienst', () => {
     await openColdStart(page)
     await formed(page)
     await page.getByRole('tab', { name: 'Konto anlegen' }).click()
-    await page.getByRole('button', { name: /Für mich selbst/ }).click()
+    await page.getByRole('button', { name: /Ich möchte mich testen/ }).click()
     await page.getByRole('button', { name: 'Später entscheiden' }).click()
     await page.getByLabel('E-Mail').fill('schon@da.example')
     await page.getByLabel('Passwort').fill('einLangesPasswort')

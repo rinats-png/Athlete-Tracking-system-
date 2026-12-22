@@ -293,7 +293,7 @@ export function ReportScreen() {
       </Section>
 
       <Section no={++sectionNo} title={t('coverage.title')}>
-        <div className="overflow-x-auto print:overflow-visible">
+        <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
         <table className="report-table text-[12px]">
           <thead>
             <tr>
@@ -331,7 +331,7 @@ export function ReportScreen() {
       </Section>
 
       <Section no={++sectionNo} title={t('report.measurements')}>
-        <div className="overflow-x-auto print:overflow-visible">
+        <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
         <table className="report-table text-[12px]">
           <thead>
             <tr>
@@ -381,7 +381,7 @@ export function ReportScreen() {
 
       {comparisons.length > 0 && (
         <Section no={++sectionNo} title={t('analysis.sinceBaseline')}>
-          <div className="overflow-x-auto print:overflow-visible">
+          <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
           <table className="report-table text-[12px]">
             <thead>
               <tr>
@@ -466,7 +466,7 @@ export function ReportScreen() {
             date: formatDate(previousAssessment.performedOn, locale),
           })}
         >
-          <div className="overflow-x-auto print:overflow-visible">
+          <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
           <table className="report-table text-[12px]">
             <thead>
               <tr>
@@ -562,7 +562,7 @@ export function ReportScreen() {
       {openFocuses.length > 0 && (
         <Section no={++sectionNo} title={t('focus.reportTitle')}>
           <p className="mb-2 text-[11px] leading-relaxed text-ink-muted">{t('focus.reportIntro')}</p>
-          <div className="overflow-x-auto print:overflow-visible">
+          <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
           <table className="report-table text-[11px] leading-relaxed">
             <thead>
               <tr>

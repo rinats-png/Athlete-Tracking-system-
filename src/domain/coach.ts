@@ -1,3 +1,4 @@
+import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { activeFocuses } from '@/domain/trainingFocus'
 import { radarProfile, baselineIndex } from '@/lib/scoring'
@@ -103,8 +104,8 @@ export function athleteRows(
   athletes: StoredAthlete[],
   asOf: Date = new Date(),
 ): AthleteRow[] {
-  return athletes
-    .filter((a) => !a.archived)
+  const names = athleteNames(athletes)
+  return teamRoster(athletes)
     .map((athlete): AthleteRow => {
       const data = toView(athlete)
       const axes = radarProfile(data.results, 'population', asOf, data.profile.disciplineId, ratingContextOf(data.profile))
@@ -133,7 +134,7 @@ export function athleteRows(
 
       return {
         id: athlete.id,
-        name: athlete.name || athlete.profile.firstName || '',
+        name: names.get(athlete.id) ?? '',
         overall: baselineIndex(axes),
         confidence,
         trend,
@@ -163,8 +164,7 @@ export function coachSummary(
   const month = localDay(asOf).slice(0, 7)
 
 
-  const assessmentsThisMonth = athletes
-    .filter((a) => !a.archived)
+  const assessmentsThisMonth = teamRoster(athletes)
     .reduce(
       (sum, athlete) =>
         sum +

@@ -1,0 +1,24 @@
+// Erzeugt von scripts/buildReferenceBase.mjs (Stand der Zweitlesung 2026-12-22).
+// Nicht von Hand ändern.
+import type { Fundstelle } from './schema.ts'
+
+/** Nur Fundstellen: abgelehnt, nicht nutzbar oder noch nicht zweitgelesen. Keine Werte. */
+export const FUNDSTELLEN: Fundstelle[] = [
+  {"id":"pmc5931161","grund":"lizenz_nicht_kommerziell","testSlugs":["special_judo_fitness_test","judogi_chin_up_hold","judogi_chin_up_reps"],"titel":"Agostinho et al. 2018 J Exerc Rehabil 14:244","tabelle":"Table 3; Table 4; Table 5; Table 6; Table 7; Table 8; Table 9; Table 10","doi":"10.12965/jer.1836020.010","pmid":"29740559","pmcid":"PMC5931161","url":"https://europepmc.org/article/PMC/PMC5931161","jahr":2018},
+  {"id":"pmc5116214","grund":"zweitlesung_fehlt","testSlugs":["grip_strength","modified_push_up_40s","sit_and_reach","vertical_jump"],"titel":"Kjær et al., Normative values for musculoskeletal- and neuromotor fitness in Norwegian adults, BMC Sports Sci Med Rehabil","tabelle":"Table 2","doi":"10.1186/s13102-016-0059-4","pmid":"27891234","pmcid":"PMC5116214","url":"https://europepmc.org/article/PMC/PMC5116214","jahr":2016},
+  {"id":"pmc9806264","grund":"zweitlesung_fehlt","testSlugs":["two_min_step","arm_curl_30s","chair_stand_30s","timed_up_and_go"],"titel":"Xu et al., Normative values functional fitness Suzhou, Front Physiol","tabelle":"Table 4; Table 5","doi":"10.3389/fphys.2022.1063888","pmid":"36601348","pmcid":"PMC9806264","url":"https://europepmc.org/article/PMC/PMC9806264","jahr":2022},
+  {"id":"pmc8074447","grund":"zweitlesung_fehlt","testSlugs":["grip_strength","chair_stand_30s","two_min_step"],"titel":"Sex- and age-specific normative values OUTDOOR ACTIVE, BMC Geriatr","tabelle":"Table 2","doi":"10.1186/s12877-021-02188-9","pmid":"33902490","pmcid":"PMC8074447","url":"https://europepmc.org/article/PMC/PMC8074447","jahr":2021},
+  {"id":"pmc7425964","grund":"zweitlesung_fehlt","testSlugs":["countermovement_jump"],"titel":"Lesinski et al., Maturation-, age-, and sex-specific percentiles of German elite young athletes, PLoS ONE","tabelle":"Table 3","doi":"10.1371/journal.pone.0237423","pmid":"32790710","pmcid":"PMC7425964","url":"https://europepmc.org/article/PMC/PMC7425964","jahr":2020},
+  {"id":"pmc4919021","grund":"abgelehnt","testSlugs":["*"],"titel":"Kaminsky, Arena, Myers, Mayo Clin Proc 90(11):1515-23","tabelle":"Table 3","doi":"10.1016/j.mayocp.2015.07.026","pmid":"26455884","pmcid":"PMC4919021","url":"https://europepmc.org/article/PMC/PMC4919021","jahr":2015},
+  {"id":"pmid-31883698","grund":"abgelehnt","testSlugs":["*"],"titel":"Peterman et al., Mayo Clin Proc 95(2):255-264","tabelle":"Abstract (Volltext nicht abrufbar)","doi":"10.1016/j.mayocp.2019.06.013","pmid":"31883698","pmcid":null,"url":"https://pubmed.ncbi.nlm.nih.gov/31883698/","jahr":2020},
+  {"id":"zwift-pace-groups","grund":"abgelehnt","testSlugs":["ftp_20min"],"titel":"Zwift Support: Category Enforcement Pace Groups","tabelle":"Tabellen Open/Women Only","doi":null,"pmid":null,"pmcid":null,"url":"https://support.zwift.com/en_us/category-enforcement-pace-groups-rkhtvQuqT","jahr":null},
+  {"id":"pmc9985767","grund":"lizenz_nicht_kommerziell","testSlugs":[],"titel":null,"tabelle":null,"doi":null,"pmid":null,"pmcid":"PMC9985767","url":"https://europepmc.org/article/PMC/PMC9985767","jahr":null},
+  {"id":"pmc11472560","grund":"lizenz_nicht_kommerziell","testSlugs":[],"titel":null,"tabelle":null,"doi":null,"pmid":null,"pmcid":"PMC11472560","url":"https://europepmc.org/article/PMC/PMC11472560","jahr":null},
+  {"id":"pmid-34809986","grund":"lizenz_nicht_kommerziell","testSlugs":[],"titel":null,"tabelle":null,"doi":null,"pmid":"34809986","pmcid":null,"url":"https://pubmed.ncbi.nlm.nih.gov/34809986/","jahr":null},
+  {"id":"pmc12209290","grund":"zweitlesung_fehlt","testSlugs":[],"titel":null,"tabelle":null,"doi":null,"pmid":null,"pmcid":"PMC12209290","url":"https://europepmc.org/article/PMC/PMC12209290","jahr":null},
+  {"id":"pmc10293570","grund":"zweitlesung_fehlt","testSlugs":[],"titel":null,"tabelle":null,"doi":null,"pmid":null,"pmcid":"PMC10293570","url":"https://europepmc.org/article/PMC/PMC10293570","jahr":null},
+  {"id":"pmc5306420","grund":"zweitlesung_fehlt","testSlugs":[],"titel":null,"tabelle":null,"doi":null,"pmid":null,"pmcid":"PMC5306420","url":"https://europepmc.org/article/PMC/PMC5306420","jahr":null},
+  {"id":"brianmac","grund":"lizenz_ungeklaert","testSlugs":["sprint_30m"],"titel":"brianmac","tabelle":null,"doi":null,"pmid":null,"pmcid":null,"url":null,"jahr":null},
+  {"id":"nih-toolbox","grund":"lizenz_ungeklaert","testSlugs":["grip_strength"],"titel":"NIH Toolbox","tabelle":null,"doi":null,"pmid":null,"pmcid":null,"url":null,"jahr":null},
+  {"id":"franchini-2009","grund":"lizenz_ungeklaert","testSlugs":["special_judo_fitness_test"],"titel":"Franchini 2009","tabelle":null,"doi":null,"pmid":null,"pmcid":null,"url":null,"jahr":null},
+]

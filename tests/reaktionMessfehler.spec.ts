@@ -93,7 +93,7 @@ test.describe('Reaktionszeit: Messfehler je Gerät (Bildschirme)', () => {
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
     const cell = page.getByTestId('analysis-change-reaction_simple_tap')
     await cell.scrollIntoViewIfNeeded()
-    await expect(cell).toContainText('+9.1 %')
+    await expect(cell).toContainText('+9,1 %')
     await expect(page.getByTestId('analysis-noise-reaction_simple_tap')).toContainText('keine Aussage')
     await expect(page.getByTestId('analysis-device-reaction_simple_tap')).toContainText(B)
   })

@@ -42,6 +42,10 @@ import { localDay } from '@/domain/diary'
  * laufende Einheit gesichert (übersteht Neuladen und den Weg über die Leiste
  * «Training läuft»). Fehlt beides, sagt der Player das und führt zurück.
  *
+ * Zusammenstellen und Durchführen gehen auch bei ausgeschaltetem Planschalter
+ * (ohne Regelvorschläge), sonst führten «Kraft frei» und die Kamera ins Leere.
+ * Nur der Katalog aus Plänen bleibt dann zu (Regel 11).
+ *
  * Gespeichert wird in jeder Stufe, auch ohne Plus (Entscheidung 13.10.2026):
  * Tagebuch und Trainingslog bekommen die Einheit; nur die Auswertung im
  * Trainingslog bleibt eine Frage der Stufe. Danach die Zusammenfassung.
@@ -137,8 +141,6 @@ export function FreeBuildScreen() {
     return exercises.filter((e) => e.name.toLowerCase().includes(q) && !picks.some((p) => p.exerciseId === e.id)).slice(0, 8)
   }, [exercises, query, picks])
 
-  if (off()) return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-
   const update = (i: number, patch: Partial<FreePick>) => setPicks(picks.map((p, j) => (j === i ? { ...p, ...patch } : p)))
   const start = () => {
     if (!canStartCustom(title, picks)) return
@@ -223,7 +225,6 @@ export function FreePlayerScreen() {
   const [card] = useState(startWithCard)
   const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session } : undefined })
 
-  if (off()) return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="inline-flex min-h-11 items-center text-accent-text underline">{t('start.title')}</Link>} />
 
   // Eingetragen geht vor gemessen. Ohne beides wird keine Dauer erfunden.

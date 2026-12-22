@@ -1,3 +1,4 @@
+import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { radarProfile } from '@/lib/scoring'
 import { axisIdsFor } from '@/lib/scoring'
@@ -122,6 +123,7 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[]): TestComp
     return higher ? bv - av : av - bv
   })
 
+  const names = athleteNames(athletes)
   const entries: CompareEntry[] = sorted.map((r, i) => {
     const value = r.result.score as number
     // Gleiche Werte teilen den Rang — sonst behauptete die Liste einen
@@ -130,7 +132,7 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[]): TestComp
     const rank = previous != null && previous === value ? -1 : i + 1
     return {
       athleteId: r.athlete.id,
-      name: r.athlete.name || r.athlete.profile.firstName || r.athlete.id,
+      name: names.get(r.athlete.id) ?? '',
       value,
       performedAt: r.result.performedAt,
       rank,
@@ -171,12 +173,13 @@ export function compareOnAxes(
     athletes.map((a) => [a.id, radarProfile(a.results, 'personal_best', asOf, disciplineId)]),
   )
 
+  const names = athleteNames(athletes)
   return axisIdsFor(disciplineId).map((axisId) => {
     const scores = athletes.map((athlete) => {
       const axis = profiles.get(athlete.id)?.find((x) => x.axisId === axisId)
       return {
         athleteId: athlete.id,
-        name: athlete.name || athlete.profile.firstName || athlete.id,
+        name: names.get(athlete.id) ?? '',
         score: axis?.hasData ? axis.score : null,
       }
     })

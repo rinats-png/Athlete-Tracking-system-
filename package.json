@@ -6,7 +6,8 @@
   "description": "Kydon — Progressive Web App für periodische Leistungsdiagnostik. Measure. Benchmark. Develop.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "check:refbase": "node scripts/checkReferenceBase.mjs",
+    "build": "npm run check:refbase && tsc -b && vite build",
     "preview": "vite preview",
     "lint": "tsc -b --noEmit",
     "audit:policies": "node scripts/auditPolicies.mjs",

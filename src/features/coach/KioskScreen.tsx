@@ -1,3 +1,5 @@
+import { useAthleteNames } from './useAthleteNames'
+import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -48,11 +50,11 @@ export function KioskScreen() {
   const [fields, setFields] = useState(blank)
   const [flash, setFlash] = useState<string | null>(null)
 
+  const nameOf = useAthleteNames()
   const test = slug ? getTest(slug) : undefined
   const roster = useMemo(() => {
     const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(slug))
-    const all = athletes.filter((a) => !a.archived)
-    return dayPlan ? all.filter((a) => dayPlan.athleteIds.includes(a.id)) : all
+    return dayPlan ? athletes.filter((a) => !a.archived && dayPlan.athleteIds.includes(a.id)) : teamRoster(athletes)
   }, [athletes, testDays, day, slug])
   const done = useMemo(() => doneOnDay(roster, slug, day), [roster, slug, day])
   const order = useMemo(() => roster.map((a) => a.id), [roster])
@@ -80,7 +82,7 @@ export function KioskScreen() {
     const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, preview, dayPlan?.conditions)
     if (!ok) return
     const value = Object.values(preview.values)[0]
-    setFlash(t('kiosk.saved', { name: selectedAthlete.name || t('group.unnamed'), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
+    setFlash(t('kiosk.saved', { name: nameOf(selectedAthlete.id), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
     const nowDone = new Set(done).add(selectedAthlete.id)
     const next = nextOpen(order.filter((id) => !blocked(roster.find((a) => a.id === id)!)), nowDone, selectedAthlete.id)
     setFields(blank())
@@ -152,13 +154,16 @@ export function KioskScreen() {
             </div>
           )}
 
-          {!selectedAthlete && roster.length > 0 && done.size < roster.length && (
+          {/* Die Liste bleibt auch nach dem letzten Wert: so ist ein bewusster Neuversuch möglich. */}
+          {!selectedAthlete && roster.length > 0 && (
             <>
+              {done.size < roster.length && (
               <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={() => { const n = nextOpen(order.filter((id) => !blocked(roster.find((a) => a.id === id)!)), done, null); if (n) pick1(n) }} data-testid="kiosk-next-open">
                 {t('kiosk.nextOpen')}
                 <ChevronRight size={20} aria-hidden />
               </Button>
-              <ul className="grid gap-2 sm:grid-cols-2" data-testid="kiosk-list">
+              )}
+              <ul className={cn('grid gap-2 sm:grid-cols-2', done.size === roster.length && 'mt-3')} data-testid="kiosk-list">
                 {roster.map((a) => {
                   const isDone = done.has(a.id)
                   const isBlocked = blocked(a)
@@ -171,7 +176,7 @@ export function KioskScreen() {
                         data-testid={`kiosk-athlete-${a.id}`}
                         className={cn('flex min-h-16 w-full items-center gap-3 rounded-lg border px-4 text-left text-[17px]', isDone ? 'border-accent bg-accent-quiet' : 'border-line bg-surface', isBlocked && 'opacity-50')}
                       >
-                        <span className="min-w-0 flex-1 truncate">{a.name || t('group.unnamed')}</span>
+                        <span className="min-w-0 flex-1 truncate">{nameOf(a.id)}</span>
                         {isDone && <Check size={20} aria-hidden className="text-accent-text" />}
                         {isBlocked && <span className="text-[11px] text-ink-muted">{t('kiosk.blocked')}</span>}
                       </button>
@@ -183,8 +188,8 @@ export function KioskScreen() {
           )}
 
           {selectedAthlete && (
-            <section data-testid="kiosk-entry" aria-label={selectedAthlete.name}>
-              <p className="font-display text-[34px] leading-tight font-semibold" data-testid="kiosk-athlete-name">{selectedAthlete.name || t('group.unnamed')}</p>
+            <section data-testid="kiosk-entry" aria-label={nameOf(selectedAthlete.id)}>
+              <p className="font-display text-[34px] leading-tight font-semibold" data-testid="kiosk-athlete-name">{nameOf(selectedAthlete.id)}</p>
               <ul className="mt-3 space-y-3">
                 {fields.map((f, i) => {
                   const isBest = bestIdx === i

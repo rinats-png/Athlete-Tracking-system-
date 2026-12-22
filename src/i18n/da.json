@@ -845,7 +845,7 @@
     },
     "sport": {
       "title": "Din hovedsport",
-      "body": "Den afgør, hvilke tests der foreslås først, og hvilke atletgrupper du sammenlignes med. Yderligere sportsgrene følger i næste trin.",
+      "body": "Den afgør, hvilke test der foreslås først, og hvilke atletgrupper du sammenlignes med. Flere sportsgrene kan du tilføje senere i profilen.",
       "search": "Søg sport",
       "searchPlaceholder": "Søg — fx judo, marathon, brandmand",
       "noMatch": "Ingen sport fundet for \"{{query}}\". \"Generel fitness\" passer til alt, der ikke er på listen.",
@@ -910,20 +910,6 @@
         "data": "Dine data tilhører dig. De ligger først på din enhed, og måling virker også uden net. Med din konto sikkerhedskopieres de desuden automatisk på servere i EU. En træner ser kun det, du deler, og du kan trække enhver deling tilbage. Eksporten er altid komplet og gratis."
       }
     },
-    "role": {
-      "title": "Til dig selv eller til andre?",
-      "body": "Dette afgør hele forløbet fremover. Du kan altid ændre det i profilen.",
-      "options": {
-        "solo": {
-          "label": "Til mig selv",
-          "hint": "Du måler dig selv og følger din egen udvikling."
-        },
-        "coach": {
-          "label": "Jeg træner andre",
-          "hint": "Du tester atleter, administrerer deres profiler og analyserer grupper."
-        }
-      }
-    },
     "person": {
       "title": "Dine oplysninger",
       "body": "Hver af disse afgør, hvilken gruppe du sammenlignes med. Uden dem kan en værdi gemmes, men ikke placeres — og at placere værdier er det, denne app er bygget til."
@@ -958,6 +944,33 @@
       "startFirst": "Opret den første session",
       "firstTitle": "Første testrunde",
       "toCoach": "Til trænerområdet"
+    },
+    "way": {
+      "title": "Hvordan vil du starte?",
+      "body": "Vi spørger kun om tid og udstyr, når vi anbefaler noget.",
+      "options": {
+        "check": {
+          "label": "Fitnesstjek",
+          "hint": "Et generelt billede uden sportsgren."
+        },
+        "sport": {
+          "label": "Sportsdiagnostik",
+          "hint": "Test der passer til din sport."
+        },
+        "single": {
+          "label": "Enkelt test",
+          "hint": "Du vælger selv en test i kataloget."
+        }
+      }
+    },
+    "time": {
+      "label": "Hvor meget tid har du?",
+      "options": {
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min+"
+      },
+      "hint": "Bestemmer, hvor mange test vi foreslår til start."
     }
   },
   "ageClass": {
@@ -1428,12 +1441,14 @@
     "back": "Tilbage",
     "roleQuestion": "Hvad bruger du KYDON til?",
     "role": {
-      "athlete": "Til mig selv",
-      "coach": "Jeg træner andre"
+      "athlete": "Jeg vil teste mig selv",
+      "coach": "Jeg træner et hold",
+      "both": "Begge dele"
     },
     "roleHint": {
       "athlete": "Dine egne værdier, din historik, dine rapporter.",
-      "coach": "Flere atleter, gruppetests, træningsfokus pr. person."
+      "coach": "Flere atleter, gruppetests, træningsfokus pr. person.",
+      "both": "Du tester dig selv og træner atleter."
     },
     "planQuestion": "Hvilken pakke passer? Du kan altid ændre det.",
     "planNotYet": "Intet kan købes endnu: der er ingen betalingsbehandling. Valget huskes og former, hvad appen tilbyder — det er ikke en bestilling.",
@@ -2031,6 +2046,7 @@
     "failed": "Det lykkedes ikke. Prøv igen senere.",
     "state": {
       "unsupported": "Denne browser understøtter ikke push-notifikationer.",
+      "unavailable": "Push-status kan ikke aflæses i denne browser lige nu. Genindlæs siden for at prøve igen.",
       "needs_install": "På iPhone virker push kun fra den installerede app: i Safari „Del → Føj til hjemmeskærm“, og åbn så KYDON derfra.",
       "signed_out": "Push kræver en konto. Log ind, så kan du slå det til her.",
       "denied": "Notifikationer er blokeret i din browser. Tillad dem i webstedets indstillinger."

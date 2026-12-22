@@ -170,6 +170,10 @@
     }
   },
   "testDay": {
+    "attendance": "Attendance",
+    "attendanceHint": "Untick anyone who is absent: they then count neither in the schedule nor in the progress.",
+    "presentOf": "{{present}} of {{total}} taking part",
+    "tooMany": "At most {{max}} participants per test day.",
     "title": "Test day",
     "plural": "Test days",
     "intro": "One session, several athletes, several stations. The app splits the groups and says who is where, when.",
@@ -4714,7 +4718,7 @@
       "pace": {
         "none": "Tempo comparison from the third rep on (start of set = the first two).",
         "unknown": "Tempo not comparable: too few reliably detected frames or no reliable timing.",
-        "romReduced": "Range of motion reduced.",
+        "romReduced": "Range of motion smaller.",
         "romIncreased": "Range of motion increased – tempo not comparable.",
         "concentricLonger": "Lifting phase longer than at the start of the set.",
         "faster": "Movement faster than at the start of the set.",
@@ -5065,8 +5069,8 @@
       "viewFront": "Please position the camera facing you.",
       "visibility": "Not visible enough for the analysis: {{parts}}.",
       "fewFrames": "Too few frames for the analysis. More light may help.",
-      "romReduced": "Range of motion reduced compared with the start of the set.",
-      "romReducedUncertain": "Range of motion probably reduced compared with the start of the set – just above the measurement error.",
+      "romReduced": "Range of motion smaller compared with the start of the set.",
+      "romReducedUncertain": "Range of motion probably smaller compared with the start of the set – just above the measurement error.",
       "romIncreased": "Range of motion larger than at the start of the set.",
       "romIncreasedUncertain": "Range of motion probably larger than at the start of the set – just above the measurement error.",
       "tempoSlower": "Movement clearly slower than at the start.",

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { ChevronRight, Library, PenLine, Wrench } from 'lucide-react'
 import { Panel } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -36,7 +35,8 @@ export function TrainingStartScreen() {
   const todo = useMemo(() => (block ? openToDo(block, today) : null), [block, today])
   const review = useReviewState(block)
 
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  // Schalter aus: kein Plan und kein Katalog, aber immer ein Weg zum Eintragen.
+  const off = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off'
 
   const dateText = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })
   const row = (o: Occurrence, primary: boolean) => (
@@ -81,7 +81,7 @@ export function TrainingStartScreen() {
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('start.title')} image={AREA_IMAGES.training} />
       <SearchEntry testId="start-search" className="mb-4" />
 
-      <Panel className="mb-4" data-testid="start-plan">
+      {!off && <Panel className="mb-4" data-testid="start-plan">
         {block && todo ? (
           <>
             {review === 'unreviewed' && <div className="px-4 pt-3"><ReviewMark state={review} testId="start-unreviewed" /></div>}
@@ -97,13 +97,13 @@ export function TrainingStartScreen() {
             <Link to="/plan/programme" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('planHub.empty.ready')}</Link>
           </div>
         )}
-      </Panel>
+      </Panel>}
 
       <Panel data-testid="start-free">
         <p className="label-tag px-4 pt-3">{t('start.free')}</p>
         <ul className="divide-y divide-line">
           {way('/training?neu=1', 'start-log', PenLine, 'log')}
-          {way('/plan/frei/katalog', 'start-catalog', Library, 'catalog')}
+          {!off && way('/plan/frei/katalog', 'start-catalog', Library, 'catalog')}
           {way('/plan/frei/neu', 'start-build', Wrench, 'build')}
         </ul>
       </Panel>

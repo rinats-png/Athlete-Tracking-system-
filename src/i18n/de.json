@@ -845,7 +845,7 @@
     },
     "sport": {
       "title": "Deine Hauptsportart",
-      "body": "Sie bestimmt, welche Tests zuerst vorgeschlagen werden und gegen welche Athletengruppen verglichen wird. Weitere Sportarten kommen im nächsten Schritt.",
+      "body": "Sie bestimmt, welche Tests zuerst vorgeschlagen werden und gegen welche Athletengruppen verglichen wird. Weitere Sportarten ergänzt du später im Profil.",
       "search": "Sportart suchen",
       "searchPlaceholder": "Suchen — z. B. Judo, Marathon, Feuerwehr",
       "noMatch": "Keine Sportart gefunden für «{{query}}». «Allgemeine Fitness» passt für alles, was nicht in der Liste steht.",
@@ -910,20 +910,6 @@
         "data": "Deine Daten gehören dir. Sie liegen zuerst auf deinem Gerät, Messen geht auch ohne Netz. Mit deinem Konto werden sie automatisch zusätzlich auf Servern in der EU gesichert. Ein Trainer sieht nur, was du ihm freigibst, und du kannst jede Freigabe zurückziehen. Der Export ist immer vollständig und kostenlos."
       }
     },
-    "role": {
-      "title": "Für dich oder für andere?",
-      "body": "Das entscheidet den ganzen weiteren Weg. Ändern lässt es sich später jederzeit im Profil.",
-      "options": {
-        "solo": {
-          "label": "Für mich selbst",
-          "hint": "Du misst dich und verfolgst deine eigene Entwicklung."
-        },
-        "coach": {
-          "label": "Ich betreue andere",
-          "hint": "Du testest Athleten, verwaltest ihre Profile und wertest Gruppen aus."
-        }
-      }
-    },
     "person": {
       "title": "Deine Angaben",
       "body": "Jede dieser Angaben entscheidet, mit welcher Gruppe du verglichen wirst. Ohne sie lässt sich ein Wert speichern, aber nicht einordnen — und Einordnen ist, wofür diese App gebaut ist."
@@ -958,6 +944,33 @@
       "startFirst": "Ersten Termin anlegen",
       "firstTitle": "Erste Diagnostik",
       "toCoach": "Zum Trainerbereich"
+    },
+    "way": {
+      "title": "Wie willst du starten?",
+      "body": "Zeit und Material fragen wir nur, wenn wir dir etwas empfehlen.",
+      "options": {
+        "check": {
+          "label": "Fitness-Check",
+          "hint": "Ein allgemeiner Stand, ohne Sportart."
+        },
+        "sport": {
+          "label": "Sportdiagnostik",
+          "hint": "Tests passend zu deiner Sportart."
+        },
+        "single": {
+          "label": "Einzeltest",
+          "hint": "Du wählst selbst einen Test aus dem Katalog."
+        }
+      }
+    },
+    "time": {
+      "label": "Wie viel Zeit hast du?",
+      "options": {
+        "15": "15 Min.",
+        "30": "30 Min.",
+        "60": "60 Min.+"
+      },
+      "hint": "Bestimmt, wie viele Tests wir zum Start vorschlagen."
     }
   },
   "ageClass": {
@@ -1428,12 +1441,14 @@
     "back": "Zurück",
     "roleQuestion": "Wofür benutzt du KYDON?",
     "role": {
-      "athlete": "Für mich selbst",
-      "coach": "Ich betreue andere"
+      "athlete": "Ich möchte mich testen",
+      "coach": "Ich betreue ein Team",
+      "both": "Beides"
     },
     "roleHint": {
       "athlete": "Deine eigenen Werte, dein Verlauf, deine Reports.",
-      "coach": "Mehrere Athleten, Gruppentests, Trainingsschwerpunkte je Person."
+      "coach": "Mehrere Athleten, Gruppentests, Trainingsschwerpunkte je Person.",
+      "both": "Du testest dich selbst und betreust Athleten."
     },
     "planQuestion": "Welche Stufe passt? Du kannst das später jederzeit ändern.",
     "planNotYet": "Noch kann nichts gekauft werden: es gibt keine Zahlungsabwicklung. Die Wahl wird gemerkt und prägt, was die App anbietet — sie ist keine Bestellung.",
@@ -2031,6 +2046,7 @@
     "failed": "Das hat nicht geklappt. Versuch es später noch einmal.",
     "state": {
       "unsupported": "Dieser Browser unterstützt keine Push-Benachrichtigungen.",
+      "unavailable": "Der Push-Status lässt sich in diesem Browser gerade nicht abfragen. Lade die Seite neu, um es noch einmal zu versuchen.",
       "needs_install": "Auf dem iPhone geht Push nur aus der installierten App: in Safari «Teilen → Zum Home-Bildschirm», dann KYDON von dort öffnen.",
       "signed_out": "Für Push brauchst du ein Konto. Melde dich an, dann kannst du es hier einschalten.",
       "denied": "Benachrichtigungen sind im Browser blockiert. Erlaube sie in den Website-Einstellungen."
