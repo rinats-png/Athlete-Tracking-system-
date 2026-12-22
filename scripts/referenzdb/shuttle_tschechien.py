@@ -24,9 +24,10 @@ def rechnen(ordner):
             gruppen.append(x)
     return g.ergebnis(
         DATENSATZ['id'], art='empirisch',
-        zuschreibung='Rubín L. et al. (2022): Article dataset: Normative-referenced values for health-related fitness among Czech youth. '
-                     'figshare, doi 10.6084/m9.figshare.19945802.v1.',
+        zuschreibung='Rubín L. (2022): Article dataset: "Normative-referenced values for health-related fitness among Czech youth". '
+                     'figshare, doi 10.6084/m9.figshare.19945802.v1. '
+                     'Eigene Auswertung durch KYDON. Lizenz: https://creativecommons.org/licenses/by/4.0/',
         lizenz='CC-BY-4.0',
-        auswahl='Jugendliche aus 32 Schulen in acht tschechischen Städten, 2013 bis 2016; keine Zufallsauswahl.',
+        auswahl='Jugendliche aus 32 Schulen in acht tschechischen Städten, 2013 bis 2016; freiwillige Teilnahme, keine Sportschulen.',
         ausschluesse=[{'grund': 'ohne Alter oder Ergebnis', 'zeilen': len(daten) - len(mit)}],
         gruppen=gruppen)

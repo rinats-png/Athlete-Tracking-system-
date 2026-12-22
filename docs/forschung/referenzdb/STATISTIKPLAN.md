@@ -161,3 +161,9 @@ Perzentile der hier festgelegten Gruppen. Quantile, Intervalle und Mindestzahlen
   12–14, 15–16, 17–18. Alle Gruppen sind zurückgestellt, solange KYDON diese Variante nicht führt.
 - Nicht gerechnet: selbst angegebene Rennzeiten (Vickers; in Welle 2 als nicht passend beurteilt), Yo-Yo IR1 in der Kinderfassung über 16 m (Test fehlt in KYDON),
   geschätzte VO2peak (Ingle), sowie Datensätze unter 120 Personen je Gruppe (Chongqing, Moreno) oder mit widersprüchlichen Angaben (Almeida-Neto).
+
+**8, 22.12.2026, nach der unabhängigen Prüfung der Ausdauerdatensätze (Ergebnisse bekannt).** Keine Zahl ändert sich, keine Gruppe aus Nachtrag 7 wird übergeben. Gründe: [PRUEFUNG.md](PRUEFUNG.md) §5.
+Für künftige Datensätze gilt zusätzlich:
+- Erstreckt sich die Erhebung über mehr als zwei Jahre, wird der Median der ersten und der zweiten Zeithälfte verglichen. Weichen beide um mehr als 5 % voneinander ab, wird die Gruppe zurückgestellt.
+- Nennt die Datei Schule, Verein oder Kurs, werden für die Intervalle diese Einheiten gezogen, nicht einzelne Personen. Fehlt die Angabe bei einer Klumpenstichprobe, nennt eine Bedingung, dass die Intervalle zu schmal sind.
+- `direkt` nur, wenn Strecke oder Gerät, Messung, Ausführung und Wertung in der Quelle beschrieben sind.

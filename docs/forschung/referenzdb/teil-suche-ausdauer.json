@@ -23,16 +23,16 @@
     ],
     "zeilen": 12937,
     "personen": null,
-    "messungen_verwertbar": 1056,
+    "messungen_verwertbar": 0,
     "entscheidung": "geladen_nicht_verwendet",
-    "grund": "Gerechnet: 18 bis 24 Jahre, gelaufen, ab 2010. Für die Übergabe vorgesehen sind nur die Männer (1056 Messungen). Die Frauen (1112) sind zurückgestellt: Ohne Altersbedingung weicht der Median um 2,1 % ab, Grenze 2 %. Einzelne Personen können mehrfach vorkommen. Die unabhängige Prüfung steht aus.",
+    "grund": "Doppelt gerechnet und unabhängig geprüft, zurückgestellt: Strecke, Zeitmessung und Laufregel sind nicht belegt, und die Zeiten verschlechtern sich innerhalb der Gruppe deutlich (Median 2016–2019 gegen 2020–2023: Männer +7 %, Frauen +17 %).",
     "tests": [
       "run_1_5_mile"
     ],
     "werte": [
       "conte-college-15-meilen.json"
     ],
-    "geprueft_von": "ki_doppelt"
+    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
     "id": "katalonien-20m-shuttle",
@@ -58,16 +58,16 @@
     ],
     "zeilen": 1701,
     "personen": 1701,
-    "messungen_verwertbar": 798,
+    "messungen_verwertbar": 0,
     "entscheidung": "geladen_nicht_verwendet",
-    "grund": "Gerechnet: 2010 bis 2019, 15 bis 16 Jahre, 425 Jungen und 373 Mädchen. Fassung nach Léger wie in KYDON. Die unabhängige Prüfung steht aus.",
+    "grund": "Doppelt gerechnet und unabhängig geprüft, zurückgestellt: Die Fassung passt zu KYDON, aber die Zählweise der Stufen ist nicht beschrieben, und das Niveau liegt auffällig über europäischen Referenzwerten.",
     "tests": [
       "beep_test_20m"
     ],
     "werte": [
       "katalonien-20m-shuttle.json"
     ],
-    "geprueft_von": "ki_doppelt"
+    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
     "id": "rubin-tschechien-fitness-jugend",
@@ -93,7 +93,7 @@
     ],
     "zeilen": 1173,
     "personen": 1173,
-    "messungen_verwertbar": 1087,
+    "messungen_verwertbar": 0,
     "entscheidung": "geladen_nicht_verwendet",
     "grund": "Gerechnet, aber zurückgestellt: Die Quelle nutzt die FitnessGram-Fassung (Start 8,0, dann 9,0 km/h) und zählt Bahnen. KYDON führt die Fassung nach Léger mit Stufen; nötig wäre eine eigene Variante. Die Datei enthält auch modifizierte Liegestütze im Takt (eine Wiederholung je 3 s); noch nicht gerechnet.",
     "tests": [
@@ -103,7 +103,7 @@
     "werte": [
       "rubin-tschechien-fitness-jugend.json"
     ],
-    "geprueft_von": "ki_doppelt"
+    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
     "id": "fit-first-teen-yoyo",

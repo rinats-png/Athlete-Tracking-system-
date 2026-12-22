@@ -161,6 +161,22 @@ Die Gruppen 30–39 Jahre (22 und 21 Personen) sind zu Recht leer. Skispringer, 
 3. Anlauf beim fliegenden Sprint abfragen; ohne Angabe kein Vergleich.
 4. Gruppen unter 50 Personen auch mit ihrer Zahl nicht zeigen, weil Einzelne erkennbar sein könnten.
 
+## 5. Ausdauer: 1,5-Meilen-Lauf (USA), 20-m-Shuttle-Run (Barcelona, Tschechien)
+
+Zweite Prüfung am 22.12.2026 durch einen Agenten, der nicht mitgearbeitet hat. **Keine Gruppe wird übergeben.** Alle 10 Gruppen nachgerechnet: n und Perzentile stimmen überein.
+
+**1,5-Meilen-Lauf.** Vorgesehen war `direkt`, das widerspricht §9: Strecke, Zeitmessung und Laufregel sind nicht beschrieben. Alter liegt nur für 2016 und 2018–2023 vor. Innerhalb der
+Gruppe steigt der Median von 2016–2019 auf 2020–2023 bei Männern um 7 %, bei Frauen um 17 %; ein gemeinsames Perzentil beschreibt keine einheitliche Gruppe. Zieht man ganze Kurse statt
+einzelner Messungen, wird das Intervall des Medians breiter (Männer 669–694 statt 672–690 s, Frauen 845–900 statt 855–878 s). 9 % der «gelaufenen» Zeiten der Frauen liegen im Gehtempo.
+Die 2-%-Regel ist bei den Frauen richtig angewandt, misst aber den Zeittrend und nicht das Alter.
+Freigabe frühestens mit belegtem Protokoll, engem Zeitraum, Intervallen nach Kursen und engerer Altersgrenze.
+
+**Shuttle-Run Barcelona.** Die Fassung (Start 8,5 km/h, +0,5 je Minute) passt zu KYDON. Offen ist, ob die begonnene oder die letzte vollständige Stufe zählt und was eine halbe Stufe bedeutet;
+eine halbe Stufe verschiebt den Rang um rund 10 Punkte. Der Median liegt etwa zwei bis drei Stufen über europäischen Referenzwerten (Gegenprobe, nicht übernommen).
+**KYDON beschreibt die Wertung selbst uneinheitlich:** `testProcedure.ts` wertet die letzte vollständige Stufe, `protocolV1.ts` die letzte vollständige Strecke. Das ist vor jeder Übergabe zu klären.
+
+**Shuttle-Run Tschechien.** Zu Recht nur Variante. Falls KYDON sie führt: ohne 15–16 Jahre, nur Quartile, 12–14 Jahre nicht als eine Gruppe.
+
 ## Nicht geprüft
 
 - Bootstrap-Intervalle, in keinem Datensatz nachgerechnet.

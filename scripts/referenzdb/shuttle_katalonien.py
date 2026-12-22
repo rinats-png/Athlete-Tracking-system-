@@ -17,15 +17,18 @@ def rechnen(ordner):
     gruppen = []
     for code, ge in (('1', 'm'), ('2', 'w')):
         x = g.gruppe([z[1] for z in kern if z[0] == code], schritt=0.5, schluessel=f'katalonien|{ge}', test='beep_test_20m',
-                     passung='direkt',
-                     bedingungen=['Fassung nach Léger: Start 8,5 km/h, je Minute 0,5 km/h schneller. Andere Fassungen sind nicht vergleichbar.'],
+                     passung='nicht',
+                     bedingungen=['Fassung nach Léger: Start 8,5 km/h, je Minute 0,5 km/h schneller. Andere Fassungen sind nicht vergleichbar.',
+                                  'Mehrere Schulen, in der Datei nicht erkennbar; die Intervalle sind deshalb zu schmal.'],
                      kennzahl='stufe', einheit='Stufe', besser='hoch', geschlecht=ge, alter_von=15, alter_bis=16)
-        x['zurueck_grund'] = g.AUSSTEHEND
+        x['zurueck_grund'] = ('Ungeklärt, ob die begonnene oder die letzte vollständige Stufe zählt und was eine halbe Stufe bedeutet; '
+                              'das Niveau liegt auffällig hoch.')
         gruppen.append(x)
     return g.ergebnis(
         DATENSATZ['id'], art='empirisch',
         zuschreibung='Arboix-Alió J. et al. (2020): Temporal trend of cardiorespiratory endurance in urban Catalan high school students '
-                     'over a 20 year period. PeerJ 8:e10365, doi 10.7717/peerj.10365.',
+                     'over a 20 year period. PeerJ 8:e10365, doi 10.7717/peerj.10365. '
+                     'Eigene Auswertung durch KYDON. Lizenz: https://creativecommons.org/licenses/by/4.0/',
         lizenz='CC-BY-4.0',
         auswahl='Schülerinnen und Schüler von 15 bis 16 Jahren aus mehreren Schulen in Barcelona, 2010 bis 2019, eher aus '
                 'wohlhabenderen Gegenden; keine Zufallsauswahl.',
