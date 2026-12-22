@@ -137,6 +137,7 @@
     "percentOfBest": "% av bästa"
   },
   "storage": {
+    "reimportRuns": "Avvisade löppass: importera originalfilen igen under Analys → Löpning. De gamla posterna sparas.",
     "blocked": "Enhetens lagring är full eller otillgänglig (privat läge). Nya inmatningar är inte säkert sparade — exportera dina data nu.",
     "migrated": "Dina data kommer från en äldre version (version {{from}}) och har förts över. Inget gick förlorat.",
     "newerVersion": "Dessa data sparades av en nyare version av KYDON. Den här appen är äldre och rör dem inte: de visas inte och ändringar i den här sessionen sparas inte. Uppdatera appen innan du fortsätter.",

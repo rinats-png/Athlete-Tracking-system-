@@ -137,6 +137,7 @@
     "percentOfBest": "% du record"
   },
   "storage": {
+    "reimportRuns": "Courses rejetées : importez à nouveau le fichier d'origine sous Analyse → Courses. Les anciennes entrées sont conservées.",
     "blocked": "Le stockage de l'appareil est plein ou indisponible (mode privé). Les nouvelles saisies ne sont pas enregistrées de façon sûre — exporte tes données maintenant.",
     "migrated": "Tes données proviennent d'une version antérieure (version {{from}}) et ont été reprises. Rien n'a été perdu.",
     "newerVersion": "Ces données ont été enregistrées par une version plus récente de KYDON. Cette app est plus ancienne et n'y touche pas : elles ne sont pas affichées et les modifications de cette session ne sont pas enregistrées. Mets l'app à jour avant de continuer.",

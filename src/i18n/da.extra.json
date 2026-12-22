@@ -2673,6 +2673,13 @@
       "runs": "Løb"
     },
     "preview": {
+      "ambiguous": "«{{sample}}»: filen viser ikke, hvilket tegn der adskiller decimalerne.",
+      "commaDecimal": "Komma er decimaltegnet",
+      "dotDecimal": "Punktum er decimaltegnet",
+      "implausible_one": "{{count}} pas med usandsynlig distance eller tempo. Tjek filen, før du overtager.",
+      "implausible_other": "{{count}} pas med usandsynlig distance eller tempo. Tjek filen, før du overtager.",
+      "replaced_one": "{{count}} pas findes allerede med anderledes læste værdier; «Overtag» erstatter det.",
+      "replaced_other": "{{count}} pas findes allerede med anderledes læste værdier; «Overtag» erstatter dem.",
       "title": "Det her genkendte jeg",
       "source": "Kilde: {{source}} · tidszone {{tz}}",
       "period": "{{n}} træninger fra {{from}} til {{to}}",
@@ -2682,6 +2689,8 @@
     },
     "addedNone": "Intet nyt: alle træninger var der allerede.",
     "stored": {
+      "implausible_one": "{{count}} gemt pas har en usandsynlig distance. Importér den oprindelige fil igen.",
+      "implausible_other": "{{count}} gemte pas har en usandsynlig distance. Importér den oprindelige fil igen.",
       "title": "I dine data",
       "empty": "Intet importeret endnu.",
       "period": "{{n}} træninger fra {{from}} til {{to}}",
