@@ -158,21 +158,36 @@ export function aggregateAttempts(
   return { ...closest, [context.key]: median }
 }
 
+/** Kennzahlen, die aus der Last EINES Versuchs gerechnet werden: das Feld, das je Versuch steht. */
+const LOAD_FIELD_OF: Record<string, string> = { one_rm_kg: 'loadKg', total_load_kg: 'addedLoadKg' }
+
+/** Pflichtfelder, die für alle Versuche gleich sind und einmal eingetragen werden. */
+const SAME_FOR_ALL = new Set(['reps', 'ballKg'])
+
+/** Ergebnis aus mehreren Belastungen: ein Modell über Zeitfahren oder Lasten, eine Zählung über Versuche. */
+const RESULT_OVER_SEVERAL_ATTEMPTS = new Set([
+  'critical_power_test',
+  'fv_profile_ergometer',
+  'force_velocity_jump_profile',
+  'opener_simulation',
+])
+
 /**
- * Welches Feld trägt die Leistung eines Tests?
+ * Welches Feld trägt EIN Versuch — und gibt es überhaupt eines?
  *
- * Der Testkatalog nennt die primäre Metrik; bei abgeleiteten Metriken (1RM aus
- * Last und Wiederholungen) ist das kein Eingabefeld. Dann wird nach dem ersten
- * Pflichtfeld sortiert — dem Feld, das der Athlet tatsächlich steigert.
+ * Die Versuchstabelle schreibt den gewerteten Versuch in dieses Feld. Das ist
+ * nur richtig, wo ein Versuch genau einer Kennzahl entspricht. Sonst (mehrere
+ * Übungen, Seiten, Sätze oder Sprints) gibt es `null`: die Einzelfelder
+ * gelten, und nichts wird überschrieben.
  */
 export function attemptContextFor(testSlug: string): AttemptContext | null {
   const test = getTest(testSlug)
-  if (!test) return null
-  const field =
-    test.fields.find((f) => f.key === test.primaryMetric) ??
-    test.fields.find((f) => f.required)
-  if (!field) return null
-  return { key: field.key, direction: test.direction }
+  if (!test || RESULT_OVER_SEVERAL_ATTEMPTS.has(testSlug)) return null
+  const key = LOAD_FIELD_OF[test.primaryMetric] ?? test.primaryMetric
+  if (!test.fields.some((f) => f.key === key)) return null
+  // Jedes weitere Pflichtfeld wäre ein zweiter Messwert je Versuch.
+  if (test.fields.some((f) => f.required && f.key !== key && !SAME_FOR_ALL.has(f.key))) return null
+  return { key, direction: test.direction }
 }
 
 /**

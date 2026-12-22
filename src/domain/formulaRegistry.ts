@@ -62,7 +62,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: '95 % der mittleren Leistung über 20 Minuten',
     reference: 'Allen & Coggan — Trainingsmethodik mit Leistungsmessung; Prüfung: Borszcz et al. (2018), Int J Sports Med 39(10):737–742',
-    note: 'Etablierte Schätzung der Schwellenleistung, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar.',
+    note: 'Etablierte Schätzung der Schwellenleistung, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar. Das beschreibt die Gültigkeit, nicht den Messfehler zwischen Testtagen.',
   },
 
   // --- Vorläufig: von dieser App festgelegt, noch zu ersetzen -------------
@@ -230,9 +230,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'typical_error_percent',
     source: 'published',
-    formula: 'Standardabweichung der prozentualen Differenzen aufeinanderfolgender Messungen / √2; nachweisbar erst über 1,96 · √2 · typischer Fehler',
+    formula: 'Standardabweichung der prozentualen Differenzen aufeinanderfolgender Messungen / √2; nachweisbar erst über 1,96 · √2 · typischer Fehler (diese Schwelle ist eine Festlegung der App)',
     reference: 'Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15',
-    note: 'Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn, ein gleichmässiger Anstieg nicht. Aus wenigen Messungen ist er selbst unsicher, die Schwelle hält das 95-%-Band dann nicht genau ein. Ab vier Messungen.',
+    note: 'Hopkins bestimmt den typischen Fehler aus Wiederholungsmessungen ohne Training dazwischen. Hier stammt er aus dem Verlauf: ein einzelner Sprung vergrössert ihn, ein gleichmässiger Anstieg nicht. Aus wenigen Messungen ist er selbst unsicher, die Schwelle hält das 95-%-Band dann nicht genau ein. Ab vier Messungen. Die Schwelle 1,96 · √2 ist eine Festlegung der App, keine Vorgabe von Hopkins.',
   },
   {
     metricKey: 'load_monotony',
@@ -296,13 +296,13 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Steigung der Geraden Strecke = CS · Zeit + D′ über 2–3 maximale Läufe von je 2–15 min; im 3-Minuten-Test: mittlere Geschwindigkeit der letzten 30 s',
     reference: 'Monod & Scherrer (1965); Galbraith et al. (2014); Pettitt, Jamnick & Clark (2012)',
-    note: 'Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014). CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min zählen nicht.',
+    note: 'Gültigkeit: Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014), kein Messfehler zwischen Testtagen. CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min zählen nicht.',
   },
   {
     metricKey: 'd_prime_m',
     source: 'published',
     formula: 'Achsenabschnitt der Geraden Strecke = CS · Zeit + D′; im 3-Minuten-Test: Strecke über CS',
-    reference: 'Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012)',
+    reference: 'Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)',
     note: 'Schlecht reproduzierbar (CV 13 %, Galbraith 2014; SEM 27 % im 3-Minuten-Test, Busso 2024) und kein Mass der anaeroben Kapazität (Zagatto & Gobatto 2012). Nur als Rohwert gezeigt, ohne Einordnung.',
   },
   {
@@ -316,15 +316,15 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     metricKey: 'mas_kmh',
     source: 'published',
     formula: 'Strecke in 5 min / 300 s · 3,6',
-    reference: 'Berthon et al. (1997)',
-    note: 'SEM 0,15–0,34 km/h, r = 0,94 gegen die Laufband-MAS. Eine VO2max wird daraus bewusst nicht geschätzt — dieselben Autoren halten das nicht für ausreichend genau.',
+    reference: 'Dabonneville et al. (2003); Berthon et al. (1997)',
+    note: 'Messfehler bei Wiederholung: SEM 0,15–0,34 km/h (Dabonneville 2003). Gültigkeit: r = 0,94 gegen die Laufband-MAS (Berthon 1997). Eine VO2max wird daraus bewusst nicht geschätzt — Berthon und Kollegen halten das nicht für ausreichend genau.',
   },
   {
     metricKey: 'vo2max_ift_ml_kg_min',
     source: 'published',
     formula: '28,3 − 2,15·G − 0,741·Alter − 0,0357·Masse + 0,0586·Alter·V_IFT + 1,03·V_IFT (G = 1 Männer, 2 Frauen)',
-    reference: 'Buchheit (2008)',
-    note: 'Ein Schätzwert: gegen Spiroergometrie bei Fussballern Standardfehler 4,9 ml/kg/min, Bias +4,1 (2025). Braucht Alter, Geschlecht und Körpergewicht.',
+    reference: 'Buchheit (2008); Prüfung der Gültigkeit: Cheng et al. (2025)',
+    note: 'Ein Schätzwert. Gültigkeit gegen Spiroergometrie bei Fussballern: Standardfehler 4,9 ml/kg/min, Bias +4,1 (Cheng 2025) — kein Messfehler zwischen Testtagen. Braucht Alter, Geschlecht und Körpergewicht.',
   },
   {
     metricKey: 'ruffier_index',
@@ -344,15 +344,15 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     metricKey: 'stair_power_w',
     source: 'published',
     formula: 'Körpermasse · 9,81 · Höhe zwischen Stufe 3 und 9 / Zeit',
-    reference: 'Margaria, Aghemo & Rovelli (1966); Kalamen (1968)',
-    note: 'Anlauf und Messmethode verändern den Wert um etwa 9 % (Huskey 1989) — deshalb geräteabhängig. Die Formel begünstigt schwere Athleten (Nedeljkovic 2007).',
+    reference: 'Margaria, Aghemo & Rovelli (1966); Kalamen (1968); Huskey et al. (1989)',
+    note: 'Rampe und Treppe ergeben etwa 9 % verschiedene Werte (Huskey 1989) — ein Unterschied der Aufstiegsart, kein Messfehler. Deshalb geräteabhängig. Die Formel begünstigt schwere Athleten (Nedeljkovic 2007).',
   },
   {
     metricKey: 'rsi_m_s',
     source: 'published',
     formula: 'Sprunghöhe (m) / Bodenkontaktzeit (s); Höhe aus der Flugzeit h = g·t²/8, wenn das Messsystem sie liefert',
     reference: 'Young (1995); Bosco, Luhtanen & Komi (1983); Markwick et al. (2015)',
-    note: 'CV 2–3 % bei 20–50 cm Fallhöhe (Markwick 2015). Werte verschiedener Fallhöhen sind nicht vergleichbar.',
+    note: 'CV 2–3 % bei 20–50 cm Fallhöhe, gemessen innerhalb eines Tages (Markwick 2015) — kein Messfehler zwischen Testtagen; für 30 cm ist kein Wert belegt. Werte verschiedener Fallhöhen sind nicht vergleichbar.',
   },
   {
     metricKey: 'bosco_power_w_per_kg',
