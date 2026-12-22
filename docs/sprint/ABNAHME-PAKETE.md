@@ -156,6 +156,18 @@ TE-1, TE-2, TE-3, A13-3, A13-5 und A14-13 **behoben**: eigene Fälle grün, auf 
 geändertes Gewicht zählt für heute, Körperfett und Ruhepuls von heute bleiben. A14-16 besteht weiter. Gelaufen sind nur die betroffenen Fälle,
 nicht die ganze Abnahme. Tageseinträge: kein offener Mangel mehr bekannt, Nachweis fehlt: Firefox, WebKit.
 
+Zweite Runde, gezielt zum Personenwechsel (`tests/abnahme-personenwechsel.spec.ts`):
+
+| Gegenstand | Ergebnis |
+|---|---|
+| Gewicht im Einstieg bewusst geleert | grün: nichts gelöscht, nichts angelegt |
+| Offene Formulare für Labor, Mittel und Symptome beim Wechsel | grün: danach leer |
+| Peak Week, offener Tageseintrag beim Wechsel | grün, auf `9e3ceb23` rot |
+| Rolle «Beides», Wechsel in den eigenen Bereich | grün; der Bereichswechsel verlässt die Seite, die Eingabe endet damit |
+| In `ef1ed154` auf Modulebene gehobene Formulare | Symptome, Peak Week und Profilgewicht sind an die Person gebunden, kein Fund |
+| Übrige Bildschirme mit angefangener Eingabe | **neu PW-1, PW-2, PW-3**; alle drei schon auf `7e108656`, also kein Rückschritt |
+| K-041-1 | **zurückgenommen als schwerer Mangel**: Mein Fall gab dem eigenen Profil einen Namen; ein benanntes führt die App bewusst als Athleten (`isOwnProfile`). Ohne Namen, wie die App es anlegt, fehlt es in allen zehn Traineransichten und zählt nicht mit. Offen als Frage an den Betreiber, ob das auch für ein benanntes gelten soll (N3: «nie als Athlet») |
+
 ### A17 Schutzregeln
 
 **Nicht abnahmefähig** (geringer Mangel A17-1; Nachweis fehlt: Firefox, WebKit). KI-Prüfung; die in `vorschlaege.md` verlangte Fachprüfung fehlt weiter.
@@ -195,7 +207,7 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`, Uhrfälle `eebf016d` (a
 | K-036 | grün, Sperren im Browser nachgebildet, nicht am Telefon |
 | K-038 | Abbruch behält die geschafften Runden. K-038-1 behoben auf `eebf016d`. Verpasste Minuten nennt der Abschluss, grün auf `eebf016d`; im gespeicherten Eintrag stehen sie nicht mehr |
 | K-039 | Summe, Runden und Folge der Wiederholungen grün auf `eebf016d`; die Übung, bei der abgebrochen wurde, steht nicht im Eintrag |
-| K-041 | **Mangel K-041-1** |
+| K-041 | grün mit eigenem Profil ohne Namen; K-041-1 zurückgestuft, siehe Nachprüfung `7b8d885e` |
 | K-042 | bis 250 über A13 geprüft, ohne Netz grün, keine Nullen; Wiederanmeldung nicht geprüft |
 | K-043 | übertragen wird nichts. **Mangel K-043-1**, wartet auf eine Entscheidung des Betreibers (`docs/offen.md`) |
 | K-046 | grün gegen den nachgebildeten Server (zweites eigenes Gerät, Trainerkopie); kein Nachweis gegen den echten Dienst |
@@ -273,6 +285,9 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | TE-1 | mittel bis schwer | **Behoben** (`7b8d885e`). «Einstieg erneut durchlaufen» löscht Körperfett und Ruhepuls von heute und speichert ein altes Gewicht als Messung von heute; der Hinweis verspricht, dass Messwerte bleiben (`OnboardingFlow.tsx:149`) | Profil, Schritt zur Person ohne Änderung weiter |
 | TE-2 | mittel | **Behoben** (`7b8d885e`). Labor- und Medikamentenformular verlieren Getipptes, sobald sich im Gesundheitsbereich etwas ändert (`LabForm`, `MedForm` in der Elternkomponente) | Wert tippen, dann Zyklusphase antippen |
 | TE-3 | mittel | **Behoben** (`7b8d885e`). Rückschritt aus `ef1ed154`: ein angefangener Peak-Week-Wettkampf geht beim Personenwechsel mit und wird bei der anderen Person gespeichert | «Neuer Wettkampf», Name, Person wechseln, «Speichern» |
+| PW-1 | schwer | Nach dem Personenwechsel in der Kopfzeile bleibt die angefangene Eingabe stehen; «Speichern» legt sie bei der anderen Person ab. Nachgestellt: Testergebnis (5RM), Tagebucheinheit, Beobachtungswert, Trainingseinheit, Entscheidung im Cockpit. Eingaben bleiben auch in «Eigener Plan» und Laufanalyse stehen, Speichern dort nicht geprüft; HRV-Messung, Hantelweg und Sprunganalyse nur im Code gesehen: kein Schlüssel je Person | Trainer, zwei Personen, Test öffnen, Werte tippen, Person wechseln, «Ergebnis speichern» |
+| PW-2 | mittel | Offene Rückfrage zum Widerruf der Gesundheitseinwilligung bleibt beim Wechsel offen und gilt dann für die andere Person | Gesundheit, Labor «Widerrufen», Person wechseln |
+| PW-3 | mittel | Fotoformular verliert Notiz und Bildauswahl bei jeder Änderung im Gesundheitsbestand (Muster TE-2; Komponente liegt in `PhotoPanel`) | Foto öffnen, Notiz tippen, Zyklustag antippen |
 | A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
@@ -295,7 +310,7 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | A14-15 | gering | Begründung auf der grünen Karte 4,49:1 statt 4,5:1 (hell), neu auf `a89c6753`, **behoben** mit `758dec8b` | `/uebersicht` |
 | K-050-1 | schwer | Der Monatslauf kann die Referenzbasis nicht lesen: `entries.generated.ts` ist seit `c83bc685` kompakt, `bestand.py:16` erwartet je Zeile JSON. Auch die Sperre nach einer Retraktion fällt aus | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 28 von 60 mit Fehler; auf `38366a70` 48 von 48 grün |
 | K-050-2 | mittel | **Behoben** (`82918b17`, 63 von 63 grün). Acht Prüffälle des Monatslaufs sind rot: `tests/test_archive.py` setzt ein Repo ohne Verzeichnis voraus, `konfig.repo` zeigt im Lauf aber auf das echte, das seit `51bbe2a2` ein `verzeichnis.json` enthält. Fehler der Prüffälle, nicht des Laufs: ohne die Datei sind alle grün. Seit `45e13c70` ruft `npm run check:monatslauf` sie auf; auch dieser Befehl ist auf `4f2df7c3` rot | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 8 von 63 rot |
-| K-041-1 | schwer | Eigenes Profil steht in Startseite, Neuzugängen, Heatmap, Vergleich und Wochenbericht; Startseite und Heatmap zählen «4 Athleten» statt 3 (Entscheidung N3: nie als Athlet) | Rolle «Beides», drei Betreute |
+| K-041-1 | Frage | **Zurückgestuft** (`7b8d885e`): gilt nur, wenn das eigene Profil einen Namen trägt. Eigenes Profil steht in Startseite, Neuzugängen, Heatmap, Vergleich und Wochenbericht; Startseite und Heatmap zählen «4 Athleten» statt 3 (Entscheidung N3: nie als Athlet) | Rolle «Beides», drei Betreute |
 | K-043-1 | schwer | Nach einfachem «Abmelden» sieht das nächste Konto Werte und ungesendete Messung der ersten Person; ein Hinweis nennt den fremden Bestand. `docs/architecture.md` §10 sagt «Abmelden leert das Gerät» | messen ohne Netz, abmelden, anderes Konto |
 | K-027-1 | mittel | Bosco 60 s wertet unmögliche Eingaben: 12 Sprünge mit 48 s Flugzeit ergeben 481 W/kg | `/tests/bosco_jump_60s` |
 | K-038-1 | mittel | **Behoben** (`eebf016d`). Mit «Weiter» übersprungene Arbeit zählt als geschaffte Runde | Intervalluhr, Runde 1 überspringen, beenden |

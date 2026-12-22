@@ -94,7 +94,7 @@ async function durchPerson(page: Page, gewicht?: string) {
   for (let i = 0; i < 6; i++) {
     const step = (await athlet(page)).profile.onboardingStep
     const vorher = await page.getByLabel(/Geburtsdatum/).count()
-    if (vorher > 0 && gewicht) await page.getByRole('spinbutton', { name: /gewicht/i }).fill(gewicht)
+    if (vorher > 0 && gewicht != null) await page.getByRole('spinbutton', { name: /gewicht/i }).fill(gewicht)
     await page.getByRole('button', { name: /^(Weiter|Los geht|Starten)/ }).first().click()
     if (vorher > 0) {
       await expect.poll(async () => (await athlet(page)).profile.onboardingStep).toBeGreaterThan(step)
@@ -181,5 +181,16 @@ test('Einstieg erneut durchlaufen: ein geändertes Gewicht zählt für heute, da
   expect((await athlet(page)).biometrics.map((b: Any) => [b.measuredOn, b.bodyWeightKg, b.bodyFatPercent, b.restingHr])).toEqual([
     [tag(), 78, 15, 48],
     [tag(60), 82, 18, 48],
+  ])
+})
+
+test('Einstieg erneut durchlaufen: ein geleertes Gewicht löscht nichts und legt nichts an', async ({ page }) => {
+  await start(page, { athlet: { biometrics: [messung(tag(), 80, 15), messung(tag(60), 82, 18)] } })
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Einstieg erneut durchlaufen' }).click()
+  await durchPerson(page, '')
+  expect((await athlet(page)).biometrics.map((b: Any) => [b.measuredOn, b.bodyWeightKg, b.bodyFatPercent])).toEqual([
+    [tag(), 80, 15],
+    [tag(60), 82, 18],
   ])
 })
