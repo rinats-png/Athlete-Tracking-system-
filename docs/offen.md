@@ -9,12 +9,14 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, acht neue Funde. 26 Funde sind offen, fünf davon schwer, je mit rotem Prüffall in `tests/fremdpruefung-zusage.spec.ts`, `tests/fremdpruefung-entzug.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
+Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, elf neue Funde. 29 Funde sind offen, fünf davon schwer, je mit rotem Prüffall in `tests/fremdpruefung-person.spec.ts`, `tests/fremdpruefung-zusage.spec.ts`, `tests/fremdpruefung-entzug.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
 | Schwer: Gibt ein Gerät, das vom Widerruf noch nichts weiss, den alten Befund frei und wird danach neu eingewilligt, bleibt die Abschrift beim Trainer (E2) | Entwicklung |
 | Mittel: Legt ein Gerät, das den Widerruf nicht kennt, eine neue Phrase an, bringt ein lange ausgeschaltetes Gerät widerrufene Einträge ins Konto zurück (G4) | Entwicklung |
+| Mittel: Widerrufen, Person gelöscht, aus alter Sicherung zurückgeholt: die Einwilligung gilt wieder, wenn über 90 Tage vergangen sind (P2) oder ein Gerät ohne Phrase gelöscht hat (P3) | Entwicklung |
+| Mittel: Die Migration `20261222150000_health_person_tombstone.sql` löscht den Widerruf mit, wenn das löschende Gerät ihn noch nicht kennt (P10). Bis das behoben ist: nicht einspielen | Entwicklung |
 | Ein Gerät hat eingewilligt, ohne einen Widerruf auf einem anderen zu kennen; die Reihenfolge ist nicht feststellbar. Nachfragen und bis dahin nur auf dem Gerät halten (so plant es die steuernde Sitzung), oder gilt immer der Widerruf? | Betreiber |
 | Mittel: Falsche Uhr löscht eine neue Freigabe oder neue Angaben; ältere App-Fassung macht W1 wieder möglich; Freigabe eines früheren Profils ist nicht zurückziehbar (E1, E8, E7, E9) | Entwicklung |
 | Leicht: Alter Vermerk löscht eine neue Freigabe; Freigabe, die beim Widerruf unterwegs war, bleibt bis zum nächsten Öffnen (E3, E6) | Entwicklung |

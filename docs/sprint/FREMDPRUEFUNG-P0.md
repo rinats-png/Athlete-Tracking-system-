@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Gelöschte Person (G9 im Bau), gemessen an `26c1cce9`:** Das Räumen hält. Drei neue Funde betreffen das Gedächtnis für Widerrufe (P2, P3, P10). Insgesamt offen: 29, davon fünf schwere. Einzelheiten ganz am Ende.
+
 > **Vorbereitung auf «Kennung je Zusage», gemessen an `15001be0`:** ein weiterer Fund (G4), dazu eine Spielart von E2 mit älterer App (G5). Insgesamt offen: 26, davon fünf schwere. Einzelheiten ganz am Ende.
 
 > **Entzug der Freigaben an `15001be0`:** W1, W2 und W7 sind dort nicht mehr nachstellbar. Sieben neue Funde (E1, E2, E3, E6 bis E9), einer davon schwer (E2). Insgesamt offen: 25, davon fünf schwere (Z2, Z10, T3, T5, E2). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -313,3 +315,23 @@ Vorsichtige Fassung bis zur Antwort des Betreibers, vorgegeben von der steuernde
 Dazu neu in `tests/fremdpruefung-zusage.spec.ts`: G10 (die laufende Freigabe einer unklaren Zusage ist zurückgezogen, eine neue gibt es nicht) und G11 (Antwort ja, Antwort nein). Beide sind rot; G11 kann erst grün werden, wenn es die Nachfrage gibt. Der Fall ruft sie über `antworte` in `tests/zusageHilfen.ts` auf. Dass die App den Rückzug und die Nachfrage auch zeigt, prüft noch kein Fall.
 
 Die Prüffälle erfassen Einträge jetzt über `changeHealth`, wie die App. Alle Fälle in den drei Dateien liefen dreimal, jedes Mal gleich.
+
+## Gelöschte Person an `26c1cce9`
+
+Prüffälle: `tests/fremdpruefung-person.spec.ts`, 13 Läufe je Durchgang, dreimal, jedes Mal gleich: zehn grün, drei rot. Die mitgelieferten Fälle (`gesundheit-person`, `freigabe-entzug`, `sync-gesundheit`, `ausgehend`, `health-share`) waren in einem Lauf grün, 215 von 215. Die E-, W- und G-Fälle geben dreimal dasselbe Bild wie an `15001be0`; T-, FP- und Z-Fälle sind an diesem Stand nicht wiederholt.
+
+**Hält:** Gerät mit altem Bestand nach über 90 Tagen, gleich was es zuerst abgleicht (P1); Sicherung nach einer Woche (P2); zurückgeholt und nochmals gelöscht (P4), auch mit Widerruf dazwischen (P5); neu angelegt oder als Athletendatei aufgenommen (P6); ein nie abgeglichener Wert auf dem zweiten Gerät (P7); Zeilen, die eine ältere App noch einmal schreibt, nach dem nächsten Start (P8; nachgestellt durch Zurücklegen der alten Zeilen); Athletendatei auf einem neuen Gerät vor dessen erstem Abgleich (P9).
+
+**Neue Funde**, alle nach demselben Muster: Laborwerte widerrufen, Person gelöscht, aus einer Sicherung von vor dem Widerruf zurückgeholt. Danach gilt die widerrufene Einwilligung wieder, und Widerrufenes steht im Konto.
+
+| Fund | Schwere | Wann | Ursache |
+|---|---|---|---|
+| P2 | mittel | über 90 Tage nach dem Löschen, auf einem neuen Gerät. **Heilt nicht**, auch wenn das Gerät abgleicht, das widerrufen hat | Der Vermerk über Widerrufe steht in einer als gelöscht vermerkten Zeile, und `purge_expired()` entfernt solche nach 90 Tagen. Das Gerät, das den Widerruf noch kennt, zieht sein Wissen nur heran, wenn der Server keine Zeile hat (`healthSync.ts`, `source = theirs ?? …`); hier steht dort schon die neue mit der alten Zusage |
+| P3 | mittel | ein Gerät ohne Phrase löscht und holt zurück. Heilt, sobald das widerrufende Gerät abgleicht | Ohne Schlüssel entfernt `clearPeople` die lebende Zeile mit den Einwilligungen, ohne den Widerruf festzuhalten (`healthPerson.ts`) |
+| P10 | mittel, nur mit der Migration | ein Gerät mit Phrase, das den Widerruf noch nicht abgeglichen hat, löscht und holt zurück. Heilt wie P3. Ohne Migration grün | Der Auslöser `health_person_tombstone` löscht die Zeile mit den Einwilligungen, bevor die App sie lesen kann |
+
+P10 spricht dagegen, die Migration so einzuspielen: Sie nimmt der App den einzigen Ort, an dem der Widerruf stand. Die Migration selbst ist hier nur nachgestellt (`clearsHealth`), nicht in einer Datenbank ausgeführt.
+
+**Beobachtung, kein Fund dieses Umbaus:** Wer nach einem Widerruf eine alte Athletendatei auf demselben Gerät aufnimmt, bekommt eine zweite Person mit neuer Kennung und der alten, geltenden Einwilligung. Das gilt mit und ohne Löschung (einmal nachgestellt, kein Prüffall).
+
+**Geändert:** In E2 darf die Freigabe von B auch abgelehnt werden; es zählt, was der Trainer am Ende liest. In E8 verlangt die unklare Fassung seit `369fcae0` keine leere Liste mehr. In der eindeutigen Fassung («A hatte Cs Zusage vor dem Widerruf abgeglichen») bleibt sie verlangt, weil dort feststeht, dass der Eintrag widerrufen ist.

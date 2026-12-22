@@ -112,7 +112,8 @@ for (const again of [false, true]) {
     expect(await retract(a)).toBe(true)
     await ok(a)
     await pause()
-    expect((await give(b)).ok, 'B hat den alten Stand').toBe(true)
+    // B darf auch ablehnen, wenn der Server den Widerruf schon kennt: es zählt, was der Trainer am Ende liest.
+    await give(b)
     await pause()
     if (again) {
       grant(a)
