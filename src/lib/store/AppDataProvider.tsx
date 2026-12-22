@@ -192,7 +192,7 @@ export interface AppDataValue {
    * dieselbe Tagebuch-Einheit.
    */
   workouts: StoredWorkout[]
-  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: WorkoutOrigin }) => void
+  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: WorkoutOrigin; athleteId?: string }) => void
   /** Trainingsblöcke des aktiven Athleten (Training Engine). */
   trainingBlocks: StoredTrainingBlock[]
   /** Eigene Planvorlagen mit Versionen (Trainingsbereich Etappe 12). */
@@ -1040,7 +1040,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => {
-            if (a.id !== current.activeAthleteId) return a
+            // `athleteId`: eine vergessene Einheit gehört dem, der sie begonnen hat.
+            if (a.id !== (opts?.athleteId ?? current.activeAthleteId)) return a
             const previous = a.workouts.find((w) => w.id === workout.id) ?? null
             const sessionId = workout.diarySessionId ?? previous?.diarySessionId ?? newId()
             // RPE ausdrücklich «nicht erfasst»: beim Sichern einer vergessenen

@@ -94,7 +94,13 @@ function targetOf(session: StoredPlannedSession): { min: number; max: number } |
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.ceil(s % 60)) % 60).padStart(2, '0')}`
 
+/** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 export function SessionPlayerScreen() {
+  const { activeAthleteId } = useAppData()
+  return <SessionPlayer key={activeAthleteId} />
+}
+
+function SessionPlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { data, trainingBlocks, completePlannedSession, workouts } = useAppData()

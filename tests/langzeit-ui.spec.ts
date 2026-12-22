@@ -210,3 +210,193 @@ test.describe('Zwölf Wochen über die Oberfläche', () => {
     expect(a.diary.flatMap((e: { sessions: unknown[] }) => e.sessions)).toHaveLength(n)
   })
 })
+
+/** Eigener Zwölf-Wochen-Plan mit einer Einheit am Montag (Kniebeuge), heute Montag der ersten Woche. */
+async function planMitEinerEinheit(page: Page) {
+  await page.goto('/plan/eigen', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('own-name').fill('Kalt')
+  await page.getByTestId('own-weeks').fill('12')
+  await page.getByTestId('own-create-button').click()
+  await page.getByTestId('own-day').selectOption('1')
+  await page.getByTestId('own-title').fill('Montag Beine')
+  await page.getByTestId('own-add-button').click()
+  await expect(page.getByTestId('own-list')).toContainText('Montag Beine')
+  const s = (await block(page)).sessions[0]
+  await page.getByTestId(`own-ex-search-${s.id}`).fill('kniebeuge')
+  await page.locator('[data-testid^="own-ex-hit-"]').first().click()
+  await page.getByTestId(`own-ex-reps-${s.id}`).fill('5')
+  await page.getByTestId(`own-ex-add-${s.id}`).click()
+  await expect(page.getByTestId(`own-ex-${s.id}`)).toBeVisible()
+}
+
+/** Der Service Worker steuert die Seite und hat den Vorab-Zwischenspeicher gefüllt. */
+async function serviceWorkerBereit(page: Page) {
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await expect.poll(() => page.evaluate(async () => {
+    let n = 0
+    for (const name of (await caches.keys()).filter((x) => x.includes('precache'))) n += (await (await caches.open(name)).keys()).length
+    return n
+  }), { timeout: 60_000 }).toBeGreaterThan(50)
+}
+
+test.describe('Kaltstart ohne Netz', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  test.describe.configure({ timeout: 180_000 })
+
+  test('App neu öffnen ohne Netz, sechs Wochen später: messen, trainieren, Bestand bleibt; Anmeldung abgelaufen', async ({ page, context }) => {
+    await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
+    await openGuest(page)
+    await planMitEinerEinheit(page)
+    await serviceWorkerBereit(page)
+    await page.close()
+
+    await context.setOffline(true)
+    // Sechs Wochen später: die gespeicherte Sitzung ist abgelaufen, auffrischen geht nicht.
+    const kalt = await context.newPage()
+    const fehler: string[] = []
+    kalt.on('pageerror', (e) => fehler.push(String(e)))
+    await kalt.clock.setSystemTime(new Date(`${day(7, 1)}T07:00:00+01:00`))
+    await kalt.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(kalt.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 30_000 })
+    // Ein vorher nie geöffneter Test und der Player, beide aus dem Vorab-Zwischenspeicher.
+    await messen(kalt, 'standing_broad_jump', ['2.31'])
+    await trainieren(kalt)
+    let a = await athlete(kalt)
+    expect(a.results).toHaveLength(1)
+    expect(a.trainingBlocks[0].completions).toHaveLength(1)
+    expect(a.workouts).toHaveLength(1)
+    // App schliessen und noch einmal ohne Netz öffnen.
+    await kalt.close()
+    const nochmal = await context.newPage()
+    await nochmal.goto('/plan/block', { waitUntil: 'domcontentloaded' })
+    await expect(nochmal.getByTestId('block-check-7')).toContainText('1 von 1', { timeout: 30_000 })
+    a = await athlete(nochmal)
+    expect(a.workouts).toHaveLength(1)
+    expect(await nochmal.evaluate(() => localStorage.getItem('kydon.auth')), 'kein Netz heisst nicht abgemeldet').not.toBeNull()
+    expect(fehler).toEqual([])
+    await context.setOffline(false)
+  })
+})
+
+test.describe('Wiederanmeldung', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+
+  test('Dienst beendet die Sitzung mitten in der Einheit: neu anmelden, Sätze und Bestand bleiben', async ({ page }) => {
+    await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
+    await openGuest(page)
+    await planMitEinerEinheit(page)
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('setlog-tick-0-0').click()
+    await page.getByTestId('setlog-tick-0-1').click()
+    const vorher = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
+    // Der Dienst lehnt das Auffrischen ab: die Sitzung ist weg.
+    await page.route('**/*.supabase.co/**', (route) => {
+      const url = route.request().url()
+      if (url.includes('/auth/v1/token') && url.includes('grant_type=refresh_token')) return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ code: 400, error_code: 'refresh_token_not_found', msg: 'Invalid Refresh Token' }) })
+      if (url.includes('/auth/v1/token')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ access_token: 'neu', token_type: 'bearer', expires_in: 3600, refresh_token: 'neu', user: { id: '00000000-0000-4000-8000-000000000001', email: 'pruef@baseline.test' } }) })
+      if (url.includes('/auth/v1/user')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: '00000000-0000-4000-8000-000000000001', email: 'pruef@baseline.test' }) })
+      if (url.includes('/rest/v1/athlete_documents')) return route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
+      return route.abort()
+    })
+    await page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('kydon.auth')!)
+      localStorage.setItem('kydon.auth', JSON.stringify({ ...s, expires_at: Math.floor(Date.now() / 1000) - 10 }))
+      localStorage.removeItem('kydon.sync.enabled')
+    })
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'signedOut', { timeout: 20_000 })
+    await expect(page.getByTestId('setlog-count')).toContainText('2')
+
+    await page.getByRole('button', { name: 'Neu anmelden' }).click()
+    await expect(page.getByRole('tab', { name: 'Anmelden' })).toBeVisible({ timeout: 20_000 })
+    await page.locator('[data-state="formed"]').waitFor({ state: 'attached' })
+    await page.getByLabel('E-Mail').fill('pruef@baseline.test')
+    await page.getByLabel('Passwort').fill('einLangesPasswort')
+    await page.getByRole('button', { name: 'Anmelden' }).click()
+    await expect(page.getByRole('tab', { name: 'Anmelden' })).toHaveCount(0, { timeout: 20_000 })
+
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('setlog-count')).toContainText('2')
+    await page.getByTestId('player-rpe-7').click()
+    await page.getByTestId('player-done').click()
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    const a = await athlete(page)
+    expect(a.trainingBlocks[0].completions).toHaveLength(1)
+    expect(a.trainingBlocks[0].completions[0].sets).toHaveLength(2)
+    expect(a.id).toBe(vorher.athletes[0].id)
+    await expect(page.getByTestId('sync-attention')).toHaveCount(0)
+  })
+})
+
+test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+
+  /** Trainerbestand: zwei Athleten mit demselben Bibliotheksplan (gleiche Einheiten-Kennungen). Aktiv ist der erste. */
+  async function zweiMitDemselbenPlan(page: Page) {
+    await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
+    await openGuest(page)
+    await page.goto('/plan/programme/PLN_STR_BASE_8W', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('prog-adopt-button').click()
+    await expect.poll(async () => (await athlete(page)).trainingBlocks.length).toBe(1)
+    await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const a = d.athletes[0]
+      a.name = 'Athlet Eins'
+      const b = structuredClone(a)
+      b.id = 'zweiter-athlet'
+      b.name = 'Athlet Zwei'
+      b.trainingBlocks[0].id = 'block-zwei'
+      d.athletes.push(b)
+      d.role = 'coach'
+      d.activeAthleteId = a.id
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    })
+  }
+  const wechseln = async (page: Page, name: string) => {
+    await page.getByRole('button', { name: /Athlet (Eins|Zwei)/ }).first().click()
+    await page.getByRole('option', { name: new RegExp(name) }).click()
+  }
+  const zwei = async (page: Page) => {
+    const d = await bestand(page)
+    return { eins: d.athletes[0], zwei: d.athletes[1] }
+  }
+
+  test('Wechsel mitten in der Einheit: der andere sieht die Sätze nicht; «Weitermachen» führt zurück', async ({ page }) => {
+    await zweiMitDemselbenPlan(page)
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('setlog-tick-0-0').click()
+    await page.getByTestId('setlog-tick-0-1').click()
+    await expect(page.getByTestId('setlog-count')).toContainText('2')
+
+    await wechseln(page, 'Athlet Zwei')
+    await expect(page.getByTestId('workout-conflict')).toBeVisible()
+    await expect(page.getByTestId('workout-conflict')).toContainText('Athlet Eins')
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'false')
+
+    await page.getByTestId('workout-conflict').getByRole('link').click()
+    await expect(page.getByTestId('workout-conflict')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /Athlet Eins/ }).first()).toBeVisible()
+    await expect(page.getByTestId('setlog-count')).toContainText('2')
+    await page.getByTestId('player-rpe-7').click()
+    await page.getByTestId('player-done').click()
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    const { eins, zwei: z } = await zwei(page)
+    expect(eins.trainingBlocks[0].completions[0].sets).toHaveLength(2)
+    expect(z.trainingBlocks[0].completions).toHaveLength(0)
+    expect(z.workouts).toHaveLength(0)
+  })
+
+  test('Vergessene Einheit: sie wird beim richtigen Athleten gesichert', async ({ page }) => {
+    await zweiMitDemselbenPlan(page)
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('setlog-tick-0-0').click()
+    await wechseln(page, 'Athlet Zwei')
+    await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+    await page.clock.setSystemTime(new Date(`${START}T12:00:00+01:00`))
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(async () => { const d = await zwei(page); return d.eins.workouts.length + d.zwei.workouts.length }).toBe(1)
+    const { eins, zwei: z } = await zwei(page)
+    expect(eins.workouts).toHaveLength(1)
+    expect(z.workouts).toHaveLength(0)
+  })
+})
