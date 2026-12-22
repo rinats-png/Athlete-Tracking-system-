@@ -6,6 +6,7 @@ import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { statedMethod } from '@/domain/protocolMatch'
+import { variantKeyOf } from '@/domain/testVariants'
 
 /**
  * Fragen an KYDON (Produktdoktrin §30, §31): feste Fragen, deterministische
@@ -150,7 +151,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
         const s = series(results, slugOf)
         if (s.length < 2) continue
         checked++
-        const combos = new Set(s.map((r) => [statedMethod(r) ?? '', r.context.surface, r.context.equipment].join('|')))
+        const combos = new Set(s.map((r) => [statedMethod(r) ?? '', variantKeyOf(r).replaceAll('/', '') && variantKeyOf(r), r.context.surface, r.context.equipment].join('|')))
         const known = [...combos].filter((c) => c.replace(/\|/g, '') !== '')
         if (known.length > 1) differing.push(fact('methodsDiffer', { slug: slugOf, n: known.length }))
       }

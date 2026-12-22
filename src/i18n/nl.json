@@ -527,7 +527,13 @@
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Hartslag aan het einde",
     "hrAfter60Bpm": "Hartslag na 60 s",
-    "successfulAttempts": "Geslaagde pogingen"
+    "successfulAttempts": "Geslaagde pogingen",
+    "posture": "Lichaamshouding",
+    "holdSeconds": "Vasthoudtijd",
+    "takeOff": "Afzet",
+    "punchType": "Stoottype",
+    "bodySide": "Lichaamszijde",
+    "pullGrip": "Greep"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -638,7 +644,8 @@
     "repsUnreliable": "Boven {{limit}} herhalingen varieert de 1RM-schatting aanzienlijk.",
     "deviceRequired": "Bij deze test hangt het resultaat af van het apparaat. Leg vast wat is gebruikt — anders is de waarde later niet vergelijkbaar.",
     "notANumber": "Geen eenduidig getal – bijv. {{example}}",
-    "date": "Vul een geldige datum in"
+    "date": "Vul een geldige datum in",
+    "choice": "Kies een van de mogelijkheden"
   },
   "attempts": {
     "title": "Pogingen",
@@ -1072,7 +1079,9 @@
       "implausible_value": "Een opgeslagen waarde ligt buiten wat deze test kan meten. Hij wordt niet ingedeeld — controleer de invoer.",
       "age_open": "Voor jouw leeftijd is niet duidelijk tot welke leeftijdsklasse van de bron je hoort. Tot dan is er geen vergelijking. De waarde blijft vergelijkbaar met jezelf.",
       "protocol_deviation": "Bij deze meting is een afwijking van het protocol of een afbreking genoteerd. De vergelijkingswaarden gelden alleen voor de volledige uitvoering.",
-      "other_setting": "De vergelijkingswaarden gelden alleen voor een bepaalde instelling, zoals één herhaling of een vast balgewicht. Je meting wijkt daarvan af en blijft vergelijkbaar met jezelf."
+      "other_setting": "De vergelijkingswaarden gelden alleen voor een bepaalde instelling, zoals één herhaling of een vast balgewicht. Je meting wijkt daarvan af en blijft vergelijkbaar met jezelf.",
+      "no_variant": "De vergelijkingswaarden gelden voor één bepaalde uitvoering van de test. Bij deze meting is niet vastgelegd hoe die is uitgevoerd; je kunt dat aanvullen door de waarde te corrigeren.",
+      "other_variant": "De vergelijkingswaarden gelden voor een andere uitvoering van de test dan jouw meting. De waarde blijft vergelijkbaar met jezelf."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
@@ -1292,7 +1301,7 @@
     "errorBasis": "Pas een verschil van meer dan {{limit}} is meer dan je gebruikelijke variatie.",
     "errorUnknown": "Je gebruikelijke variatie is vanaf vijf metingen bekend. Tot dan staat hier geen beter of slechter.",
     "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken.",
-    "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken.",
+    "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, uitvoering, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken.",
     "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen."
   },
   "calendar": {
@@ -2357,5 +2366,40 @@
   "sheet": {
     "close": "Sluiten",
     "infoTitle": "Uitleg"
+  },
+  "variants": {
+    "title": "Uitvoering",
+    "hint": "De uitvoering verandert de waarde. Alleen wat gelijk is uitgevoerd, wordt vergeleken; zonder opgave alleen met metingen zonder opgave.",
+    "changed": "Vorige keer anders uitgevoerd. Deze waarde wordt niet met de eerdere vergeleken.",
+    "firstStated": "Eerdere metingen vermelden de uitvoering niet en worden niet met deze vergeleken. Was die gelijk, vul haar daar aan onder ‘Waarde corrigeren’.",
+    "withReference": "vergelijkingswaarden beschikbaar",
+    "suggestion": "Voorstel: {{variant}}. Daarvoor bestaan onderbouwde vergelijkingswaarden.",
+    "posture": {
+      "1": "Zittend",
+      "2": "Staand"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s"
+    },
+    "takeOff": {
+      "1": "Uit stand",
+      "2": "Met aanlooppas"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Hoek",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Links",
+      "2": "Rechts"
+    },
+    "pullGrip": {
+      "1": "Bovenhands",
+      "2": "Neutrale greep",
+      "3": "Onderhands"
+    }
   }
 }

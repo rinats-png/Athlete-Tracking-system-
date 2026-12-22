@@ -22,6 +22,8 @@ import { matchesRoster } from '@/domain/rosterFilter'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { methodChoicesFor } from '@/data/protocolV1'
+import { VariantFields, VariantMark } from '@/features/shared/VariantFields'
+import { variantFieldsOf, variantValues } from '@/domain/testVariants'
 import { MethodField } from '@/features/shared/MethodField'
 import { testImageUrl } from '@/data/testImages'
 import { AREA_IMAGES } from '@/data/visuals'
@@ -61,6 +63,8 @@ export function KioskScreen() {
   const [fields, setFields] = useState(blank)
   /** Einmal je Station gewählt, gilt für alle; ohne Wahl bleibt es unbekannt. */
   const [method, setMethod] = useState<string | null>(null)
+  /** Ebenso die Messvariante. */
+  const [variant, setVariant] = useState<Record<string, number | null>>({})
   const [flash, setFlash] = useState<string | null>(null)
   const nameOf = useAthleteNames()
 
@@ -105,7 +109,8 @@ export function KioskScreen() {
   const save = () => {
     if (!test || !selectedAthlete || !preview) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
-    const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, preview, dayPlan?.conditions, method)
+    const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }
+    const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, measured, dayPlan?.conditions, method)
     if (!ok) return
     const value = Object.values(preview.values)[0]
     setFlash(t('kiosk.saved', { name: nameOf(selectedAthlete.id), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
@@ -205,6 +210,12 @@ export function KioskScreen() {
             </div>
           )}
 
+          {!selectedAthlete && roster.length > 0 && variantFieldsOf(slug).length > 0 && (
+            <div className="my-3">
+              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant((s) => ({ ...s, [key]: v }))} />
+            </div>
+          )}
+
           {/* Die Liste bleibt auch nach dem letzten Wert: so ist ein bewusster Neuversuch möglich. */}
           {!selectedAthlete && roster.length > 0 && (
             <>
@@ -246,6 +257,11 @@ export function KioskScreen() {
               {methodChoicesFor(slug).length > 0 && (
                 <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">
                   {t('protocol.method')}: {t(method ? `protocol.methods.${method}` : 'protocol.methodUnstated')}
+                </p>
+              )}
+              {variantFieldsOf(slug).length > 0 && (
+                <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-variant">
+                  {t('variants.title')}<VariantMark result={{ testSlug: slug, values: variantValues(slug, variant) }} />
                 </p>
               )}
               <ul className="mt-3 space-y-3">

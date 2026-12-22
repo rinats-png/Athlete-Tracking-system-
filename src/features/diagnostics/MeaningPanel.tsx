@@ -88,8 +88,8 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
 
   const roster = useMemo(() => teamRoster(athletes), [athletes])
   const comparison = useMemo(
-    () => (role === 'coach' ? compareOnTest(result.testSlug, roster) : null),
-    [role, roster, result.testSlug],
+    () => (role === 'coach' ? compareOnTest(result.testSlug, roster, result) : null),
+    [role, roster, result],
   )
 
   // Das Eigenprofil des Trainers gehört nicht zur Gruppe — weder im Rang noch als Leser.
@@ -112,7 +112,9 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
       <PanelHeader title={t('meaning.group.title')} subtitle={t('meaning.group.hint')} />
       <div className="px-4 py-3">
         {mine == null || comparison == null || comparison.covered < 2 ? (
-          <p className="text-[13px] text-ink-secondary">{t('meaning.group.alone')}</p>
+          <p className="text-[13px] text-ink-secondary">
+            {comparison?.otherMethod ? t('compare.gaps.method', { count: comparison.otherMethod }) : t('meaning.group.alone')}
+          </p>
         ) : (
           <>
             <p className="readout text-[20px]">
@@ -131,7 +133,7 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
             {comparison.gaps.length > 0 && (
               <ul className="mt-2 space-y-1 text-[12px] text-ink-muted">
                 {comparison.gaps.map((gap) => (
-                  <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays })}</li>
+                  <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays, count: comparison.otherMethod })}</li>
                 ))}
               </ul>
             )}

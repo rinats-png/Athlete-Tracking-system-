@@ -527,7 +527,13 @@
     "press10RmKg": "Développé 10RM",
     "hrEndBpm": "Fréquence cardiaque à la fin",
     "hrAfter60Bpm": "Fréquence cardiaque après 60 s",
-    "successfulAttempts": "Essais réussis"
+    "successfulAttempts": "Essais réussis",
+    "posture": "Position du corps",
+    "holdSeconds": "Temps de maintien",
+    "takeOff": "Appel",
+    "punchType": "Type de coup",
+    "bodySide": "Côté du corps",
+    "pullGrip": "Prise"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -638,7 +644,8 @@
     "repsUnreliable": "Au-delà de {{limit}} répétitions, l'estimation du 1RM varie considérablement.",
     "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard.",
     "notANumber": "Nombre non valide ou ambigu – p. ex. {{example}}",
-    "date": "Saisis une date valide"
+    "date": "Saisis une date valide",
+    "choice": "Veuillez choisir une des options"
   },
   "attempts": {
     "title": "Tentatives",
@@ -1072,7 +1079,9 @@
       "implausible_value": "Une valeur enregistrée sort de ce que ce test peut mesurer. Elle n'est pas classée — vérifie la saisie.",
       "age_open": "Pour ton âge, la classe d'âge de la source n'est pas clarifiée. D'ici là, il n'y a pas de comparaison. La valeur reste comparable avec toi-même.",
       "protocol_deviation": "Un écart au protocole ou un arrêt est noté pour cette mesure. Les valeurs de comparaison ne valent que pour l'exécution complète.",
-      "other_setting": "Les valeurs de comparaison ne valent que pour une consigne précise, par exemple une seule répétition ou un poids de ballon fixe. Ta mesure s'en écarte et reste comparable avec toi-même."
+      "other_setting": "Les valeurs de comparaison ne valent que pour une consigne précise, par exemple une seule répétition ou un poids de ballon fixe. Ta mesure s'en écarte et reste comparable avec toi-même.",
+      "no_variant": "Les valeurs de référence valent pour une exécution précise du test. Cette mesure n’indique pas comment il a été exécuté ; tu peux le compléter en corrigeant la valeur.",
+      "other_variant": "Les valeurs de référence valent pour une autre exécution du test que ta mesure. La valeur reste comparable avec toi-même."
     },
     "basisPercentile": "d'après le percentile {{percentile}} par rapport à {{group}}",
     "basisBand": "d'après la bande « {{band}} » de la source, par rapport à {{group}}",
@@ -1292,7 +1301,7 @@
     "errorBasis": "Seul un écart de plus de {{limit}} dépasse ta variation habituelle.",
     "errorUnknown": "Ta variation habituelle est connue à partir de cinq mesures. D'ici là, rien n'indique ici mieux ou moins bien.",
     "deviceOnly": "Uniquement les mesures sur cet appareil : {{device}}. Les autres appareils mesurent différemment et ne sont pas comparés.",
-    "otherProtocol": "Hors de la courbe, car mesuré autrement (méthode, protocole ou charge) : {{count}}. Seules les mesures prises dans les mêmes conditions sont comparées.",
+    "otherProtocol": "Hors de la courbe, car mesuré autrement (méthode, exécution, protocole ou charge) : {{count}}. Seules les mesures prises dans les mêmes conditions sont comparées.",
     "noBasis": "On ne peut pas dire ici si c'est plus que la variation."
   },
   "calendar": {
@@ -2357,5 +2366,40 @@
   "sheet": {
     "close": "Fermer",
     "infoTitle": "Explication"
+  },
+  "variants": {
+    "title": "Variante",
+    "hint": "La façon d’exécuter le test change la valeur. Seules des exécutions identiques sont comparées ; sans indication, uniquement avec d’autres mesures sans indication.",
+    "changed": "Exécuté autrement la dernière fois. Cette valeur n’est pas comparée aux précédentes.",
+    "firstStated": "Les mesures précédentes n’indiquent pas l’exécution et ne sont pas comparées à celle-ci. Si elle était identique, ajoute-la sous « Corriger la valeur ».",
+    "withReference": "valeurs de référence disponibles",
+    "suggestion": "Suggestion : {{variant}}. Des valeurs de référence documentées existent pour cette variante.",
+    "posture": {
+      "1": "Assis",
+      "2": "Debout"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s"
+    },
+    "takeOff": {
+      "1": "Sans élan",
+      "2": "Avec un pas d’élan"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Crochet",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Gauche",
+      "2": "Droite"
+    },
+    "pullGrip": {
+      "1": "Pronation",
+      "2": "Prise neutre",
+      "3": "Supination"
+    }
   }
 }
