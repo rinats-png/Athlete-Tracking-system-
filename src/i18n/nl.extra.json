@@ -2108,7 +2108,8 @@
       "source": "Bereiken volgens Thomas et al. (2016) en Jeukendrup (2014); 90 g/h veronderstelt glucose-fructosemengsels en gewenning. Zweetsnelheid en de 2-%-grens volgens Sawka et al. (2007, ACSM). Urine en ademvocht zijn niet afgetrokken.",
       "feel": "Energie tijdens de training: {{score}} van 5",
       "gain": "Zweetsnelheid {{rate}} l/h, massatoename {{gain}} %",
-      "gainWarning": "KYDON-regel, niet wetenschappelijk getoetst: Je bent tijdens de training zwaarder geworden; drink niet meer dan nodig. Bel bij braken, hevige hoofdpijn of verwardheid het alarmnummer."
+      "gainWarning": "KYDON-regel, niet wetenschappelijk getoetst: Op {{day}} ben je tijdens de training zwaarder geworden; drink niet meer dan nodig. Bel bij braken, hevige hoofdpijn of verwardheid het alarmnummer.",
+      "gainOnly": "Gewichtstoename {{gain}} %"
     },
     "weight": {
       "title": "Gewichtsband",
@@ -6632,7 +6633,8 @@
     "warningSigns": "KYDON-regel, niet wetenschappelijk getoetst: Stop direct bij pijn op de borst, ongewone kortademigheid, hartkloppingen of het gevoel flauw te vallen. Bel het alarmnummer bij flauwvallen of als het niet snel afneemt.",
     "notToday": "KYDON-regel, niet wetenschappelijk getoetst: Test niet bij koorts of een infectie. Overleg eerst met een arts bij een hartaandoening, tijdens zwangerschap of als een arts je sporten heeft verboden.",
     "groupWarning": "KYDON-regel, niet wetenschappelijk getoetst: Wie koorts, een infectie of klachten heeft, doet vandaag geen maximale test. Bij een hartaandoening, zwangerschap of een medisch sportverbod eerst met een arts overleggen. Direct stoppen bij pijn op de borst, kortademigheid, hartkloppingen, duizeligheid of pijn; bel het alarmnummer bij flauwvallen of als het niet snel afneemt.",
-    "heat": "KYDON-regel, niet wetenschappelijk getoetst: Stel deze test uit bij grote hitte. Bij verwardheid door de hitte direct stoppen, koelen en het alarmnummer bellen."
+    "heat": "KYDON-regel, niet wetenschappelijk getoetst: Stel deze test uit bij grote hitte. Bij verwardheid door de hitte direct stoppen, koelen en het alarmnummer bellen.",
+    "abortNoHealth": "Vul hier geen gezondheidsgegevens in, zoals klachten of diagnoses."
   },
   "retest": {
     "title": "Herhaaltest plannen",

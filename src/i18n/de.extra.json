@@ -2108,7 +2108,8 @@
       "source": "Spannen nach Thomas et al. (2016) und Jeukendrup (2014); 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Schweissrate und die 2-%-Marke nach Sawka et al. (2007, ACSM). Urin und Atemwasser sind nicht abgezogen.",
       "feel": "Energie in der Einheit: {{score}} von 5",
       "gain": "Schweissrate {{rate}} l/h, Massezunahme {{gain}} %",
-      "gainWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Du bist in der Einheit schwerer geworden; trink nicht mehr als nötig. Bei Erbrechen, starkem Kopfschmerz oder Verwirrtheit wähle den Notruf."
+      "gainWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Am {{day}} bist du in der Einheit schwerer geworden; trink nicht mehr als nötig. Bei Erbrechen, starkem Kopfschmerz oder Verwirrtheit wähle den Notruf.",
+      "gainOnly": "Massezunahme {{gain}} %"
     },
     "weight": {
       "title": "Gewichtsband",
@@ -6632,7 +6633,8 @@
     "warningSigns": "KYDON-Regel, nicht wissenschaftlich geprüft: Brich sofort ab bei Brustschmerz, ungewöhnlicher Atemnot, Herzstolpern oder Ohnmachtsgefühl. Bei Ohnmacht oder wenn es nicht rasch nachlässt, wähle den Notruf.",
     "notToday": "KYDON-Regel, nicht wissenschaftlich geprüft: Teste nicht mit Fieber oder Infekt. Bei Herzleiden, in der Schwangerschaft oder nach ärztlichem Sportverbot kläre den Test vorher ärztlich ab.",
     "groupWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Wer Fieber, einen Infekt oder Beschwerden hat, macht heute keinen Maximaltest. Bei Herzleiden, Schwangerschaft oder ärztlichem Sportverbot vorher ärztlich abklären. Bei Brustschmerz, Atemnot, Herzstolpern, Schwindel oder Schmerz sofort abbrechen; bei Ohnmacht oder wenn es nicht rasch nachlässt, den Notruf wählen.",
-    "heat": "KYDON-Regel, nicht wissenschaftlich geprüft: Verschiebe diesen Test bei grosser Hitze. Bei Verwirrtheit in der Hitze sofort abbrechen, kühlen und den Notruf wählen."
+    "heat": "KYDON-Regel, nicht wissenschaftlich geprüft: Verschiebe diesen Test bei grosser Hitze. Bei Verwirrtheit in der Hitze sofort abbrechen, kühlen und den Notruf wählen.",
+    "abortNoHealth": "Bitte keine Gesundheitsangaben eintragen, zum Beispiel Beschwerden oder Diagnosen."
   },
   "retest": {
     "title": "Wiederholung planen",

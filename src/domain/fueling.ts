@@ -172,9 +172,9 @@ export function recentFueling(diary: StoredDiaryEntry[], today: string, days = 2
  * `rows` steht jüngste zuerst. KYDON-Regel, nicht wissenschaftlich geprüft;
  * Kleidung oder Essen können die Zunahme auch erklären.
  */
-export function latestSessionGain(rows: SessionFueling[]): boolean {
+export function latestSessionGain(rows: SessionFueling[]): string | null {
   const day = rows.find((r) => r.massLossPct != null)?.day
-  return rows.some((r) => r.day === day && r.massLossPct != null && r.massLossPct < 0)
+  return day != null && rows.some((r) => r.day === day && r.massLossPct != null && r.massLossPct < 0) ? day : null
 }
 
 // --- Gewichtsband ------------------------------------------------------------

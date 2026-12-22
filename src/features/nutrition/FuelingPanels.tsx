@@ -122,6 +122,7 @@ function SessionFuelingPanel({ day }: { day: string }) {
   const { diary } = useAppData()
   const rows = useMemo(() => recentFueling(diary, day, 28), [diary, day])
 
+  const gainDay = latestSessionGain(rows)
   return (
     <Panel className="mb-4" data-testid="fuel-sessions">
       <PanelHeader title={t('fueling.sessions.title')} subtitle={rows.length === 0 ? t('fueling.sessions.empty') : t('fueling.sessions.why')} />
@@ -144,7 +145,12 @@ function SessionFuelingPanel({ day }: { day: string }) {
                 <p className="mt-0.5 text-[11px] text-ink-muted">
                   {f.sweatRateLph != null &&
                     (f.massLossPct != null && f.massLossPct < 0 ? (
-                      <span className="text-warning">{t('fueling.sessions.gain', { rate: formatNumber(f.sweatRateLph, locale, 2), gain: formatNumber(-f.massLossPct, locale, 1) })}</span>
+                      <span className="text-warning">
+                        {/* Ohne erfasste Trinkmenge käme eine negative Rate heraus: dann nur die Zunahme. */}
+                        {f.sweatRateLph > 0
+                          ? t('fueling.sessions.gain', { rate: formatNumber(f.sweatRateLph, locale, 2), gain: formatNumber(-f.massLossPct, locale, 1) })
+                          : t('fueling.sessions.gainOnly', { gain: formatNumber(-f.massLossPct, locale, 1) })}
+                      </span>
                     ) : (
                       t('fueling.sessions.sweat', { rate: formatNumber(f.sweatRateLph, locale, 2), loss: formatNumber(f.massLossPct, locale, 1) })
                     ))}
@@ -157,8 +163,8 @@ function SessionFuelingPanel({ day }: { day: string }) {
           ))}
         </ul>
       )}
-      {latestSessionGain(rows) && (
-        <p role="note" className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-warning" data-testid="fuel-gain-warning">{t('fueling.sessions.gainWarning')}</p>
+      {gainDay && (
+        <p role="note" className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-warning" data-testid="fuel-gain-warning">{t('fueling.sessions.gainWarning', { day: formatDate(`${gainDay}T12:00:00Z`, locale) })}</p>
       )}
       <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.sessions.source')}</p>
     </Panel>

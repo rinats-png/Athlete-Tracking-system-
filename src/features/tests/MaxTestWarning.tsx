@@ -9,11 +9,14 @@ import { heatSensitive, needsEffortConfirmation } from './preparation'
  */
 export function MaxTestWarning({ test }: { test: TestDefinition | undefined }) {
   const { t } = useTranslation()
-  if (!test || !needsEffortConfirmation(test)) return null
+  if (!test) return null
+  const max = needsEffortConfirmation(test)
+  const hot = heatSensitive(test)
+  if (!max && !hot) return null
   return (
     <p role="note" className="mb-3 rounded-[var(--radius-md)] border border-line-strong px-4 py-3 text-[13px] leading-relaxed text-warning" data-testid="group-warning">
-      {t('prep.groupWarning')}
-      {heatSensitive(test) && <span className="mt-1 block">{t('prep.heat')}</span>}
+      {max && <span className="block">{t('prep.groupWarning')}</span>}
+      {hot && <span className="mt-1 block">{t('prep.heat')}</span>}
     </p>
   )
 }

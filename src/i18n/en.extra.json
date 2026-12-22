@@ -2108,7 +2108,8 @@
       "source": "Ranges after Thomas et al. (2016) and Jeukendrup (2014); 90 g/h presupposes glucose–fructose mixtures and gut training. Sweat rate and the 2 % mark after Sawka et al. (2007, ACSM). Urine and respiratory water are not subtracted.",
       "feel": "Energy during the session: {{score}} of 5",
       "gain": "Sweat rate {{rate}} l/h, mass gain {{gain}} %",
-      "gainWarning": "KYDON rule, not scientifically reviewed: You got heavier during the session; do not drink more than you need. With vomiting, severe headache or confusion, call the emergency services."
+      "gainWarning": "KYDON rule, not scientifically reviewed: On {{day}} you got heavier during the session; do not drink more than you need. With vomiting, severe headache or confusion, call the emergency services.",
+      "gainOnly": "Weight gain {{gain}} %"
     },
     "weight": {
       "title": "Weight band",
@@ -6632,7 +6633,8 @@
     "warningSigns": "KYDON rule, not scientifically reviewed: Stop immediately if you have chest pain, unusual shortness of breath, palpitations or feel faint. If you pass out or it does not ease quickly, call the emergency services.",
     "notToday": "KYDON rule, not scientifically reviewed: Do not test with a fever or an infection. With a heart condition, during pregnancy or if a doctor has told you not to exercise, get medical clearance first.",
     "groupWarning": "KYDON rule, not scientifically reviewed: Anyone with a fever, an infection or symptoms does no maximal test today. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Stop immediately with chest pain, shortness of breath, palpitations, dizziness or pain; call the emergency services if someone passes out or it does not ease quickly.",
-    "heat": "KYDON rule, not scientifically reviewed: Postpone this test in great heat. If someone becomes confused in the heat, stop immediately, cool them and call the emergency services."
+    "heat": "KYDON rule, not scientifically reviewed: Postpone this test in great heat. If someone becomes confused in the heat, stop immediately, cool them and call the emergency services.",
+    "abortNoHealth": "Please do not enter health information, such as symptoms or diagnoses."
   },
   "retest": {
     "title": "Plan a retest",

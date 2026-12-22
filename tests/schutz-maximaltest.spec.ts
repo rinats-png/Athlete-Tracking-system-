@@ -63,3 +63,10 @@ test.describe('Trainerbereich', () => {
     await expect(sheet).toContainText('Abbruch')
   })
 })
+
+test('am Feld «Abbruchgrund» steht: keine Gesundheitsangaben eintragen', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('checkbox', { name: /Leistungsgrenze/ }).check()
+  await expect(page.getByTestId('abort-no-health')).toContainText('keine Gesundheitsangaben')
+})

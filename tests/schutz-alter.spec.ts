@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
-import { isKnownAdult } from '../src/domain/minor'
+import { isKnownAdult, showsFuelNote } from '../src/domain/minor'
+import index from '../src/data/library/programIndex.json' with { type: 'json' }
 import { bmrMifflin } from '../src/domain/nutrition'
 import { contextNotes } from '../src/domain/fuelPlan'
 import { runInsights, type InsightContext } from '../src/domain/insightEngine'
@@ -119,4 +120,14 @@ test('Programmseite, Erwachsene: der Verpflegungssatz bleibt', async ({ page }) 
   await asAthlete(page, `${year - 30}-01-01`)
   await page.goto('/plan/programme/PLN_HYROX_PERF_12W', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('main')).toContainText('Koffein nur individuell erprobt')
+})
+
+test('Programmseite Kampfsport: der schützende Satz zur Gewichtsklasse bleibt auch unter 18', async ({ page }) => {
+  await asAthlete(page, `${year - 16}-01-01`)
+  await page.goto('/plan/programme/PLN_COMBAT_GRAPPLING_BASE_8W', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main')).toContainText('keine aktive Gewichtsmanipulation')
+})
+
+test('jeder Plan, dessen Verpflegungssatz einen Stoff nennt, ist markiert', () => {
+  for (const p of index.plans) expect(showsFuelNote(p.plan_id, null, TODAY), p.plan_id).toBe(!/koffein|kreatin|bicarbonat|bikarbonat|alanin|nitrat/i.test(p.fuel_note))
 })

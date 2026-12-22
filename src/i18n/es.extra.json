@@ -2108,7 +2108,8 @@
       "source": "Rangos según Thomas et al. (2016) y Jeukendrup (2014); 90 g/h presuponen mezclas de glucosa y fructosa y adaptación. Tasa de sudoración y la marca del 2 % según Sawka et al. (2007, ACSM). No se descuentan la orina ni el agua respiratoria.",
       "feel": "Energía durante la sesión: {{score}} de 5",
       "gain": "Tasa de sudoración {{rate}} l/h, aumento de masa {{gain}} %",
-      "gainWarning": "Regla de KYDON, sin revisión científica: Has ganado peso durante la sesión; no bebas más de lo necesario. Con vómitos, dolor de cabeza intenso o confusión, llama a emergencias."
+      "gainWarning": "Regla de KYDON, sin revisión científica: El {{day}} ganaste peso durante la sesión; no bebas más de lo necesario. Con vómitos, dolor de cabeza intenso o confusión, llama a emergencias.",
+      "gainOnly": "Aumento de masa {{gain}} %"
     },
     "weight": {
       "title": "Banda de peso",
@@ -6632,7 +6633,8 @@
     "warningSigns": "Regla de KYDON, sin revisión científica: Para de inmediato si sientes dolor en el pecho, falta de aire inusual, palpitaciones o sensación de desmayo. Si hay desmayo o no mejora pronto, llama a emergencias.",
     "notToday": "Regla de KYDON, sin revisión científica: No hagas el test con fiebre o una infección. Si tienes una enfermedad cardíaca, estás embarazada o un médico te ha prohibido hacer deporte, consulta antes con un médico.",
     "groupWarning": "Regla de KYDON, sin revisión científica: Quien tenga fiebre, una infección o molestias no hace hoy un test máximo. Con enfermedad cardíaca, embarazo o prohibición médica de hacer deporte, consultar antes con un médico. Parar de inmediato ante dolor en el pecho, falta de aire, palpitaciones, mareo o dolor; llamar a emergencias si hay desmayo o no mejora pronto.",
-    "heat": "Regla de KYDON, sin revisión científica: Aplaza este test si hace mucho calor. Ante confusión con calor, parar de inmediato, enfriar y llamar a emergencias."
+    "heat": "Regla de KYDON, sin revisión científica: Aplaza este test si hace mucho calor. Ante confusión con calor, parar de inmediato, enfriar y llamar a emergencias.",
+    "abortNoHealth": "No anotes datos de salud, como molestias o diagnósticos."
   },
   "retest": {
     "title": "Planificar la repetición",

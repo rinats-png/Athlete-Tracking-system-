@@ -2108,7 +2108,8 @@
       "source": "Spænd efter Thomas et al. (2016) og Jeukendrup (2014); 90 g/t forudsætter glukose-fruktose-blandinger og tilvænning. Svedrate og 2-%-grænsen efter Sawka et al. (2007, ACSM). Urin og vand fra åndedrættet er ikke fratrukket.",
       "feel": "Energi under træningen: {{score}} af 5",
       "gain": "Svedrate {{rate}} l/t, masseøgning {{gain}} %",
-      "gainWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Du blev tungere under træningen; drik ikke mere end nødvendigt. Ring 112 ved opkastning, stærk hovedpine eller forvirring."
+      "gainWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den {{day}} blev du tungere under træningen; drik ikke mere end nødvendigt. Ring 112 ved opkastning, stærk hovedpine eller forvirring.",
+      "gainOnly": "Vægtøgning {{gain}} %"
     },
     "weight": {
       "title": "Vægtbånd",
@@ -6632,7 +6633,8 @@
     "warningSigns": "KYDON-regel, ikke videnskabeligt efterprøvet: Stop straks ved brystsmerter, usædvanlig åndenød, hjertebanken eller følelse af at besvime. Ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
     "notToday": "KYDON-regel, ikke videnskabeligt efterprøvet: Test ikke med feber eller infektion. Ved hjertesygdom, under graviditet eller hvis en læge har forbudt dig at dyrke sport, skal du først tale med en læge.",
     "groupWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den, der har feber, infektion eller gener, laver ikke maksimaltest i dag. Ved hjertesygdom, graviditet eller lægeligt sportsforbud skal man først tale med en læge. Stop straks ved brystsmerter, åndenød, hjertebanken, svimmelhed eller smerter; ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
-    "heat": "KYDON-regel, ikke videnskabeligt efterprøvet: Udskyd denne test i stærk varme. Ved forvirring i varmen: stop straks, afkøl og ring 112."
+    "heat": "KYDON-regel, ikke videnskabeligt efterprøvet: Udskyd denne test i stærk varme. Ved forvirring i varmen: stop straks, afkøl og ring 112.",
+    "abortNoHealth": "Skriv ikke helbredsoplysninger, for eksempel symptomer eller diagnoser."
   },
   "retest": {
     "title": "Planlæg gentest",

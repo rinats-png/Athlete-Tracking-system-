@@ -29,8 +29,8 @@ export function needsEffortConfirmation(test: Pick<TestDefinition, 'slug'>): boo
 }
 
 /**
- * Schwere Belastungen, die meist im Freien oder warm stattfinden und nicht zur
- * Dimension Ausdauer zählen. KYDON-Regel, nicht wissenschaftlich geprüft.
+ * Schwere Belastungen ausserhalb der Dimension Ausdauer, die im Freien oder
+ * warm stattfinden können. KYDON-Regel, nicht wissenschaftlich geprüft.
  */
 const HOT_LOADS = new Set([
   'murph',
@@ -44,11 +44,18 @@ const HOT_LOADS = new Set([
   'stair_climb',
   'repeated_sprint_ability',
   'repeated_sprint_bike',
+  'cindy_20min_amrap',
+  'assault_bike_10min_cal',
+  'combat_rounds',
+  'grappling_circuit_5min',
+  'sandbag_lunges_100m',
+  'burpee_broad_jump_80m',
+  'row_1000m',
 ])
 
 /** Zeigt die Vorbereitung den Hinweis zur Hitze? Keine Gradzahl. */
 export function heatSensitive(test: Pick<TestDefinition, 'slug' | 'dimension'>): boolean {
-  return needsEffortConfirmation(test) && (test.dimension === 'endurance' || HOT_LOADS.has(test.slug))
+  return test.dimension === 'endurance' || HOT_LOADS.has(test.slug)
 }
 
 export type ReferencePerson = RatingContext

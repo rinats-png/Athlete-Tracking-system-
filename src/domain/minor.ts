@@ -24,3 +24,13 @@ export function isKnownAdult(birthDate: string | null | undefined, today: string
   const age = ageAt(birthDate ?? null, today)
   return age != null && age >= ADULT_AGE
 }
+
+/**
+ * Programme, deren Verpflegungssatz einen leistungssteigernden Stoff nennt. Die
+ * übrigen Sätze bleiben auch unter 18 stehen: einige schützen (keine
+ * Gewichtsmanipulation). Ein Prüffall gleicht die Liste mit den Daten ab.
+ */
+const PLANS_NAMING_SUBSTANCES = new Set(['PLN_HYROX_PERF_12W'])
+
+export const showsFuelNote = (planId: string, birthDate: string | null | undefined, today: string): boolean =>
+  !PLANS_NAMING_SUBSTANCES.has(planId) || isKnownAdult(birthDate, today)

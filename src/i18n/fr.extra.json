@@ -2108,7 +2108,8 @@
       "source": "Fourchettes selon Thomas et al. (2016) et Jeukendrup (2014) ; 90 g/h supposent des mélanges glucose-fructose et une accoutumance. Taux de sudation et seuil de 2 % selon Sawka et al. (2007, ACSM). L'urine et l'eau respiratoire ne sont pas déduites.",
       "feel": "Énergie pendant la séance : {{score}} sur 5",
       "gain": "Taux de sudation {{rate}} l/h, prise de masse {{gain}} %",
-      "gainWarning": "Règle KYDON, non vérifiée scientifiquement : Tu as pris du poids pendant la séance ; ne bois pas plus que nécessaire. En cas de vomissements, de fort mal de tête ou de confusion, appelle les secours."
+      "gainWarning": "Règle KYDON, non vérifiée scientifiquement : Le {{day}}, tu as pris du poids pendant la séance ; ne bois pas plus que nécessaire. En cas de vomissements, de fort mal de tête ou de confusion, appelle les secours.",
+      "gainOnly": "Prise de masse {{gain}} %"
     },
     "weight": {
       "title": "Plage de poids",
@@ -6632,7 +6633,8 @@
     "warningSigns": "Règle KYDON, non vérifiée scientifiquement : Arrête immédiatement en cas de douleur dans la poitrine, d’essoufflement inhabituel, de palpitations ou de sensation de malaise. En cas d’évanouissement ou si cela ne passe pas vite, appelle les secours.",
     "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical.",
     "groupWarning": "Règle KYDON, non vérifiée scientifiquement : Toute personne ayant de la fièvre, une infection ou des symptômes ne passe pas de test maximal aujourd’hui. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demander d’abord un avis médical. Arrêter immédiatement en cas de douleur dans la poitrine, d’essoufflement, de palpitations, de vertiges ou de douleur ; appeler les secours en cas d’évanouissement ou si cela ne passe pas vite.",
-    "heat": "Règle KYDON, non vérifiée scientifiquement : Reporte ce test en cas de forte chaleur. En cas de confusion due à la chaleur, arrêter immédiatement, refroidir et appeler les secours."
+    "heat": "Règle KYDON, non vérifiée scientifiquement : Reporte ce test en cas de forte chaleur. En cas de confusion due à la chaleur, arrêter immédiatement, refroidir et appeler les secours.",
+    "abortNoHealth": "N’indique pas de données de santé, par exemple des symptômes ou des diagnostics."
   },
   "retest": {
     "title": "Planifier un nouveau test",

@@ -22,14 +22,17 @@ test.describe('Regel', () => {
   })
 
   test('Zunahme zählt nur, wenn sie am jüngsten gewogenen Tag liegt', () => {
-    expect(latestSessionGain(recentFueling([weighed(-3, 70, 70.6), weighed(0, 70, 69)], today))).toBe(false)
-    expect(latestSessionGain(recentFueling([weighed(-3, 70, 69), weighed(0, 70, 70.4)], today))).toBe(true)
-    expect(latestSessionGain([])).toBe(false)
+    expect(latestSessionGain(recentFueling([weighed(-3, 70, 70.6), weighed(0, 70, 69)], today))).toBeNull()
+    expect(latestSessionGain(recentFueling([weighed(-3, 70, 69), weighed(0, 70, 70.4)], today))).toBe(day(0))
+    expect(latestSessionGain([])).toBeNull()
   })
 
   test('Hitzezeile: Ausdauer und schwere Belastungen im Freien, nicht der Sprung', () => {
     for (const slug of ['cooper_12min', 'run_5k', 'loaded_march', 'murph']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
-    for (const slug of ['standing_broad_jump', 'vt1_talk_test']) expect(heatSensitive(getTest(slug)!), slug).toBe(false)
+    // L10: alle Tests der Dimension Ausdauer, auch die submaximalen.
+    for (const slug of ['hr_drift_test', 'vt1_talk_test', 'submax_efficiency_bike']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
+    for (const slug of ['cindy_20min_amrap', 'assault_bike_10min_cal', 'combat_rounds', 'grappling_circuit_5min', 'sandbag_lunges_100m', 'burpee_broad_jump_80m', 'row_1000m']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
+    expect(heatSensitive(getTest('standing_broad_jump')!)).toBe(false)
   })
 
   test('WBGT nennt keine Grenze von 28 °C mehr, in keiner Sprache', () => {
@@ -76,6 +79,17 @@ test.describe('Bildschirm', () => {
     await expect(panel).not.toContainText('Masseverlust -')
     await expect(panel.getByTestId('fuel-gain-warning')).toHaveCount(1)
     await expect(panel.getByTestId('fuel-gain-warning')).toContainText('Notruf')
+    // Die Warnung nennt den Tag, auf den sie sich bezieht.
+    await expect(panel.getByTestId('fuel-gain-warning')).toContainText(/Am \d{1,2}\. \S+ \d{4}/)
+  })
+
+  test('ohne Trinkmenge keine unmögliche Schweissrate', async ({ page }) => {
+    const dry = weighed(0, 70, 70.4)
+    dry.sessions[0].fluidMl = null
+    await withDiary(page, [dry])
+    const panel = page.getByTestId('fuel-sessions')
+    await expect(panel).toContainText('Massezunahme 0,6 %')
+    await expect(panel).not.toContainText('Schweissrate -')
   })
 
   test('Hitzehinweis vor dem Ausdauertest', async ({ page }) => {
