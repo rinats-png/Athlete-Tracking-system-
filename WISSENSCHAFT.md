@@ -7,7 +7,7 @@ CC BY-NC-ND, ungeklärt) und keine Volltexte. Die geprüften, für die App freig
 
 ## 1. Stand in Zahlen (Definitionen in [MASTERSTATUS.md](MASTERSTATUS.md))
 
-- 160 Leistungstests im Katalog. In der App ist für 17 Tests irgendein Fremdvergleich ausgewählt; nur für 2 Tests sind die Zahlen
+- Stand 22.12., 16:55: 9 von 160 Tests haben einen zahlengleich mehrfach gelesenen, belegten Fremdvergleich (Griffkraft, SJFT, Kniebeuge, Bankdrücken, Kreuzheben, VO2max gemessen, Yo-Yo IR1, CMJ, Standweitsprung), jeweils nur für die Gruppen der Quelle. Ausgangslage am Morgen: 160 Leistungstests im Katalog. In der App ist für 17 Tests irgendein Fremdvergleich ausgewählt; nur für 2 Tests sind die Zahlen
   unabhängig zweitgelesen und stimmen mit dem App-Eintrag überein. **Erklärung der Differenz 17 gegen 2:** 15 der 17 Vergleiche stammen aus
   dem Altbestand ohne dokumentierte Zweitlesung; die spätere Prüfung der 15 gezeigten Fremdvergleiche bestätigte keinen unverändert (7 korrigieren, 8 sperren).
 - Referenzbasis: Dodds (Griffkraft, Allgemeinbevölkerung) 36 Einträge, Tomkinson (Griffkraft Erwachsene international) 34, SJFT-Meta-Analyse 4, SWFT 2.

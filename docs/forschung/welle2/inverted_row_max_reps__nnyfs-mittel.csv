@@ -1,0 +1,9 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+inverted_row_max_reps,m,6-11,US-Allgemeinbevölkerung (Band-Variante),352,mittel,5.0,Wdh.,,"db139_table.pdf, Datentabelle zu Figure 3"
+inverted_row_max_reps,m,6-11,US-Allgemeinbevölkerung (Band-Variante),352,se,0.4,Wdh.,,"db139_table.pdf, Datentabelle zu Figure 3"
+inverted_row_max_reps,m,12-15,US-Allgemeinbevölkerung (Band-Variante),242,mittel,9.8,Wdh.,,"db139_table.pdf, Datentabelle zu Figure 3"
+inverted_row_max_reps,m,12-15,US-Allgemeinbevölkerung (Band-Variante),242,se,0.6,Wdh.,,"db139_table.pdf, Datentabelle zu Figure 3"
+inverted_row_max_reps,w,6-11,US-Allgemeinbevölkerung (Band-Variante),370,mittel,4.3,Wdh.,,"db139_table.pdf, Datentabelle zu Figure 3"
+inverted_row_max_reps,w,6-11,US-Allgemeinbevölkerung (Band-Variante),370,se,0.3,Wdh.,,"db139_table.pdf, Datentabelle zu Figure 3"
+inverted_row_max_reps,w,12-15,US-Allgemeinbevölkerung (Band-Variante),231,mittel,3.7,Wdh.,,"db139_table.pdf, Datentabelle zu Figure 3"
+inverted_row_max_reps,w,12-15,US-Allgemeinbevölkerung (Band-Variante),231,se,0.4,Wdh.,,"db139_table.pdf, Datentabelle zu Figure 3"

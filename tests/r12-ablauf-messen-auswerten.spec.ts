@@ -42,13 +42,13 @@ test.describe('Ausrüstungsfilter im Katalog (M24)', () => {
 })
 
 test.describe('Veränderung gegen den eigenen Messfehler, Verlauf und Analyse (E03, V02, V06)', () => {
-  test('eine Messreihe aufbauen: zuerst «Messfehler unbekannt», dann Veränderung im Rauschen, dann eine belegte Veränderung — im Ergebnis, im Verlauf und in der Analyse', async ({ page }) => {
+  test('eine Messreihe aufbauen: zuerst der Ausgangswert, dann Veränderung im Rauschen, dann eine belegte Veränderung — im Ergebnis, im Verlauf und in der Analyse', async ({ page }) => {
     await openGuest(page)
     await profilAngaben(page, 'Männlich', '1995-03-02')
 
     // Erste Messung: es gibt noch keine Veränderung.
     await messen(page, 'countermovement_jump', [40], tag(-90))
-    await expect(page.getByText('Das ist deine erste Messung in diesem Test.')).toBeVisible()
+    await expect(page.getByTestId('development-baseline')).toContainText('Das ist dein Ausgangswert')
 
     // Weitere Messungen mit üblicher Tagesschwankung.
     await messen(page, 'countermovement_jump', [41], tag(-75))
@@ -56,17 +56,17 @@ test.describe('Veränderung gegen den eigenen Messfehler, Verlauf und Analyse (E
     await messen(page, 'countermovement_jump', [41], tag(-45))
     // Ein Wert im Rauschen: der Verlauf nennt keine Veränderung.
     await messen(page, 'countermovement_jump', [41.5], tag(-30))
-    await expect(page.getByText(/Zu wenig, um es von deiner üblichen Schwankung/)).toBeVisible()
+    await expect(page.getByTestId('change-certainty')).toHaveText('Innerhalb der üblichen Schwankung')
 
     // Navigation: Mehr → Verlauf.
     await ueberMehr(page, 'Verlauf')
     await expect(page.getByRole('heading', { name: 'Countermovement Jump' })).toBeVisible()
     await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', 'withinNoise')
-    await expect(page.getByTestId('history-error')).toContainText('Dein Messfehler')
+    await expect(page.getByTestId('history-error')).toContainText('mehr als deine übliche Schwankung')
 
     // Danach ein deutlich anderer Wert: jetzt ist die Veränderung belegt.
     await messen(page, 'countermovement_jump', [52], tag(0))
-    await expect(page.getByText('Belegte Veränderung')).toBeVisible()
+    await expect(page.getByTestId('change-certainty')).toHaveText('Besser, mehr als die übliche Schwankung')
     await ueberMehr(page, 'Verlauf')
     await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', 'improved')
     // Zeitraum wechseln: «1 Monat» zeigt noch die letzte Messung, die erste (vor 90 Tagen) fällt heraus.

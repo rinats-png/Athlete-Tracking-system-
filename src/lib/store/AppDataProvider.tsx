@@ -13,7 +13,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
 import { clearSkipped } from '@/domain/testDay'
-import { diaryKindOf, type ActiveWorkout } from '@/domain/activeWorkout'
+import { diaryKindOf, diaryKindOfSession, type ActiveWorkout } from '@/domain/activeWorkout'
 import {
   bodyWeightAt,
   clearData,
@@ -37,6 +37,7 @@ import {
   type StoredDiaryEntry,
   type StoredWorkout,
   type StoredTrainingBlock,
+  type StoredPlannedSession,
   type StoredPlanTemplate,
   type StoredCustomExercise,
   type StoredActivity,
@@ -413,15 +414,19 @@ export interface AppDataValue {
 }
 
 /** Woher eine neue Einheit im Trainingslog stammt, wenn sie nicht dort eingetippt wurde. */
-type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'>
+type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'> & { data?: unknown }
 
 /**
  * Die Tagebuch-Art einer neuen Einheit: Lauf und Uhr sind Ausdauer, eine
- * geplante Einheit folgt ihrer Absicht (`/plan/heute?s=<Einheit>`), alles
- * andere ist Kraft.
+ * geplante Einheit folgt ihrer Absicht (`/plan/heute?s=<Einheit>`), eine freie
+ * reine Ergometer-Einheit ist Ausdauer, alles andere Kraft.
  */
 function originKindOf(blocks: StoredTrainingBlock[], origin: WorkoutOrigin | undefined): 'strength' | 'endurance' {
   if (origin?.kind === 'run' || origin?.kind === 'clock') return 'endurance'
+  if (origin?.kind === 'free') {
+    const s = (origin.data as { session?: StoredPlannedSession } | null | undefined)?.session
+    return s && Array.isArray(s.blocks) ? diaryKindOfSession(s) : 'strength'
+  }
   const id = origin?.kind === 'plan' ? new URLSearchParams(origin.path.split('?')[1]).get('s') : null
   const planned = id ? blocks.flatMap((b) => b.sessions).find((s) => s.id === id) : undefined
   return planned ? diaryKindOf(planned.primaryIntent) : 'strength'

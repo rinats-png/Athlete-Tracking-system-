@@ -1,0 +1,13 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,CMJ: Kontaktmatte (Flugzeit) minus Kraftplatte (Impuls),cm,m,,,Profifussball Deutschland,23,mean_differenz,3.2,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,CMJ: Kontaktmatte (Flugzeit) minus Kraftplatte (Impuls),cm,m,,,Profifussball Deutschland,23,ci95_lo,2.3,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,CMJ: Kontaktmatte (Flugzeit) minus Kraftplatte (Impuls),cm,m,,,Profifussball Deutschland,23,ci95_hi,4.1,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,Squat Jump: Kontaktmatte (Flugzeit) minus Kraftplatte (Impuls),cm,m,,,Profifussball Deutschland,23,mean_differenz,2.7,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,Squat Jump: Kontaktmatte (Flugzeit) minus Kraftplatte (Impuls),cm,m,,,Profifussball Deutschland,23,ci95_lo,1.8,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,Squat Jump: Kontaktmatte (Flugzeit) minus Kraftplatte (Impuls),cm,m,,,Profifussball Deutschland,23,ci95_hi,3.6,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,CMJ: Kontaktmatte (Flugzeit) minus Kraftplatte (Flugzeit),cm,m,,,Profifussball Deutschland,23,mean_differenz,1.0,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,CMJ: Kontaktmatte (Flugzeit) minus Kraftplatte (Flugzeit),cm,m,,,Profifussball Deutschland,23,ci95_lo,0.8,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,CMJ: Kontaktmatte (Flugzeit) minus Kraftplatte (Flugzeit),cm,m,,,Profifussball Deutschland,23,ci95_hi,1.2,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,Squat Jump: Kontaktmatte (Flugzeit) minus Kraftplatte (Flugzeit),cm,m,,,Profifussball Deutschland,23,mean_differenz,0.9,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,Squat Jump: Kontaktmatte (Flugzeit) minus Kraftplatte (Flugzeit),cm,m,,,Profifussball Deutschland,23,ci95_lo,0.7,zwei
+10.3389/fspor.2024.1437230,Abstract und Results (Text),countermovement_jump,verfahren_matte_platte,Squat Jump: Kontaktmatte (Flugzeit) minus Kraftplatte (Flugzeit),cm,m,,,Profifussball Deutschland,23,ci95_hi,1.1,zwei

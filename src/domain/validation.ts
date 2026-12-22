@@ -105,6 +105,11 @@ export function valueIssues(test: TestDefinition, fieldKey: string, value: numbe
 function checkRange(field: TestField, value: number): ValidationIssue[] {
   const issues: ValidationIssue[] = []
 
+  // Eine Variante ausserhalb der Auswahl hat keine Bedeutung.
+  if (field.type === 'choice') {
+    return field.choices?.includes(value) ? [] : [{ field: field.key, severity: 'error', messageKey: 'validation.choice' }]
+  }
+
   if (field.type === 'integer' && !Number.isInteger(value)) {
     issues.push({ field: field.key, severity: 'error', messageKey: 'validation.integer' })
   }
