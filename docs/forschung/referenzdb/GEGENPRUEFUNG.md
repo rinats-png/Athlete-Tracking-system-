@@ -44,7 +44,7 @@ Unter den eigenen Auswertungen ist kein Wert `direkt` vergleichbar, unter den pu
 ## Befunde, nach Dringlichkeit
 
 1. **Sprintwerte stehen weiter öffentlich in der Historie.** Der Plan sagt, sie stünden nicht mehr im Repository. Gelöscht sind sie nur in der neuesten Fassung;
-   im früheren Commit `49ebd65` desselben Zweigs ist die Datei samt den Gruppen Sport × Geschlecht weiter abrufbar. Ein Merge brächte diese Historie in den
+   in früheren Ständen desselben Zweigs ist die Datei samt den Gruppen Sport × Geschlecht weiter abrufbar. Ein Merge brächte diese Historie in den
    gemeinsamen Zweig. Entfernen ginge nur durch Umschreiben der Historie, was in dieser Phase verboten ist. Das muss der Betreiber entscheiden.
 2. **Einzelperson in `PROTOKOLLE.md`** (in `53ba0d1` behoben, in der Historie noch enthalten)**.** Abschnitt 1, Zeile «Datenfehler», nennt eine Kennung mit Sportart, Geschlecht und Messwert. Der Artikel warnt gerade davor, dass
    einzelne Personen erkennbar sein könnten. Vorschlag: nur «eine Zeile mit unmöglicher Zeit ausgeschlossen».
