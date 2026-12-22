@@ -2681,6 +2681,8 @@
       "implausible_other": "{{count}} økter med usannsynlig distanse eller fart. Sjekk filen før du tar dem inn.",
       "replaced_one": "{{count}} økt finnes allerede med annerledes leste verdier; «Ta inn» erstatter den.",
       "replaced_other": "{{count}} økter finnes allerede med annerledes leste verdier; «Ta inn» erstatter dem.",
+      "duplicates_one": "{{count}} økt kan være en dublett: samme dag, tittel og varighet som en lagret, men andre verdier. Begge beholdes.",
+      "duplicates_other": "{{count}} økter kan være dubletter: samme dag, tittel og varighet som lagrede, men andre verdier. Alle beholdes.",
       "title": "Dette kjente jeg igjen",
       "source": "Kilde: {{source}} · tidssone {{tz}}",
       "period": "{{n}} økter fra {{from}} til {{to}}",

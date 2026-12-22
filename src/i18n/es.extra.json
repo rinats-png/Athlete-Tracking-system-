@@ -2681,6 +2681,8 @@
       "implausible_other": "{{count}} sesiones con distancia o ritmo inverosímil. Revisa el archivo antes de aplicar.",
       "replaced_one": "{{count}} sesión ya está guardada con valores leídos de otra forma; «Aplicar» la sustituye.",
       "replaced_other": "{{count}} sesiones ya están guardadas con valores leídos de otra forma; «Aplicar» las sustituye.",
+      "duplicates_one": "{{count}} sesión puede estar duplicada: mismo día, título y duración que una guardada, pero valores distintos. Se conservan las dos.",
+      "duplicates_other": "{{count}} sesiones pueden estar duplicadas: mismo día, título y duración que las guardadas, pero valores distintos. Se conservan todas.",
       "title": "Lo que he reconocido",
       "source": "Fuente: {{source}} · zona horaria {{tz}}",
       "period": "{{n}} sesiones del {{from}} al {{to}}",

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { parseActivityExport, readNumber, replacedActivities } from '../src/domain/activityImport'
+import { parseActivityExport, readNumber, replacedActivities, possibleDuplicates } from '../src/domain/activityImport'
 import { openDemo } from './helpers'
 
 const csv = (distances: string[], sep = ';') =>
@@ -44,8 +44,13 @@ test('ersetzt wird nur dieselbe Einheit, eins zu eins', () => {
   // Eine andere Strecke ist eine andere Einheit, auch bei gleichem Titel und gleicher Dauer.
   expect(replacedActivities(zwei, day(['abends;3,0;00:45:00']))).toEqual([])
   // Falsch gelesen über 1000 km liegt leer im Bestand: die richtige Lesung ersetzt sie.
+  // Mit Uhrzeit ist es dieselbe Einheit; ohne Uhrzeit könnte es eine andere sein: beide bleiben, als mögliche Dublette.
   const leer = zwei.map((a) => ({ ...a, id: `alt-${a.name}`, distanceM: null }))
-  expect(replacedActivities(leer, day(['abends;8,0;00:45:00'])).map((a) => a.name)).toEqual(['abends'])
+  expect(replacedActivities(leer, day(['abends;8,0;00:45:00']))).toEqual([])
+  expect(possibleDuplicates(leer, day(['abends;8,0;00:45:00'])).map((a) => a.name)).toEqual(['abends'])
+  const uhr = (rows: string[]) => parseActivityExport(['Datum;Aktivitätstyp;Titel;Distanz;Zeit', ...rows.map((r) => `2026-12-01 08:00:00;Laufen;${r}`)].join('\n'), 'Europe/Berlin')!.activities
+  const alt = uhr(['abends;8,0;00:45:00']).map((a) => ({ ...a, id: 'alt', distanceM: null }))
+  expect(replacedActivities(alt, uhr(['abends;8,0;00:45:00'])).map((a) => a.id)).toEqual(['alt'])
   // Gerätedatei (Startzeit auf die Sekunde): jede neu gelesene Fassung ersetzt, auch mit kürzerer Strecke.
   const gpx = (a: (typeof zwei)[number], distanceM: number) => ({ ...a, source: 'gpx' as const, id: `g${distanceM}`, distanceM })
   expect(replacedActivities([gpx(zwei[0], 20237)], [gpx(zwei[0], 222)]).map((a) => a.id)).toEqual(['g20237'])

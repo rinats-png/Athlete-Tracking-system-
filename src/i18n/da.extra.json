@@ -2681,6 +2681,8 @@
       "implausible_other": "{{count}} pas med usandsynlig distance eller tempo. Tjek filen, før du overtager.",
       "replaced_one": "{{count}} pas findes allerede med anderledes læste værdier; «Overtag» erstatter det.",
       "replaced_other": "{{count}} pas findes allerede med anderledes læste værdier; «Overtag» erstatter dem.",
+      "duplicates_one": "{{count}} pas er måske en dublet: samme dag, titel og varighed som et gemt, men andre værdier. Begge bevares.",
+      "duplicates_other": "{{count}} pas er måske dubletter: samme dag, titel og varighed som gemte, men andre værdier. Alle bevares.",
       "title": "Det her genkendte jeg",
       "source": "Kilde: {{source}} · tidszone {{tz}}",
       "period": "{{n}} træninger fra {{from}} til {{to}}",

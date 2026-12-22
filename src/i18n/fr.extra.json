@@ -2681,6 +2681,8 @@
       "implausible_other": "{{count}} séances avec une distance ou une allure invraisemblable. Vérifiez le fichier avant d'appliquer.",
       "replaced_one": "{{count}} séance est déjà enregistrée avec des valeurs lues autrement ; « Appliquer » la remplace.",
       "replaced_other": "{{count}} séances sont déjà enregistrées avec des valeurs lues autrement ; « Appliquer » les remplace.",
+      "duplicates_one": "{{count}} séance est peut-être un doublon : même jour, titre et durée qu’une séance enregistrée, mais d’autres valeurs. Les deux sont conservées.",
+      "duplicates_other": "{{count}} séances sont peut-être des doublons : même jour, titre et durée que des séances enregistrées, mais d’autres valeurs. Toutes sont conservées.",
       "title": "Ce que j'ai reconnu",
       "source": "Source : {{source}} · fuseau {{tz}}",
       "period": "{{n}} séances du {{from}} au {{to}}",

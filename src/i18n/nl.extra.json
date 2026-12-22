@@ -2681,6 +2681,8 @@
       "implausible_other": "{{count}} sessies met een onwaarschijnlijke afstand of tempo. Controleer het bestand vóór het overnemen.",
       "replaced_one": "{{count}} sessie staat al met anders gelezen waarden opgeslagen; «Overnemen» vervangt die.",
       "replaced_other": "{{count}} sessies staan al met anders gelezen waarden opgeslagen; «Overnemen» vervangt ze.",
+      "duplicates_one": "{{count}} sessie is mogelijk dubbel: zelfde dag, titel en duur als een opgeslagen sessie, maar andere waarden. Beide blijven bewaard.",
+      "duplicates_other": "{{count}} sessies zijn mogelijk dubbel: zelfde dag, titel en duur als opgeslagen sessies, maar andere waarden. Alle blijven bewaard.",
       "title": "Dit heb ik herkend",
       "source": "Bron: {{source}} · tijdzone {{tz}}",
       "period": "{{n}} trainingen van {{from}} tot {{to}}",

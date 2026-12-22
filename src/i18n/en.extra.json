@@ -2681,6 +2681,8 @@
       "implausible_other": "{{count}} sessions with an implausible distance or pace. Please check the file before applying.",
       "replaced_one": "{{count}} session is already stored with differently read values; «Apply» replaces it.",
       "replaced_other": "{{count}} sessions are already stored with differently read values; «Apply» replaces them.",
+      "duplicates_one": "{{count}} session may be a duplicate: same day, title and duration as a stored one, but different values. Both are kept.",
+      "duplicates_other": "{{count}} sessions may be duplicates: same day, title and duration as stored ones, but different values. All are kept.",
       "title": "What I found",
       "source": "Source: {{source}} · time zone {{tz}}",
       "period": "{{n}} sessions from {{from}} to {{to}}",

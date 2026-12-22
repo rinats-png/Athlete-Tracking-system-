@@ -255,8 +255,9 @@ const reread = (a: ParsedActivity, b: ParsedActivity) => {
   // Gerätedateien tragen den Startzeitpunkt auf die Sekunde: gleicher Schlüssel heisst gleiche Datei.
   if (a.source === 'gpx' || a.source === 'tcx' || a.source === 'fit') return true
   if (b.distanceM == null) return false
-  // Leer gespeichert wurde, was falsch gelesen über 1000 km lag.
-  if (a.distanceM == null) return b.distanceM >= 1000
+  // Leer gespeichert wurde, was falsch gelesen über 1000 km lag. Ohne Uhrzeit (Start um 0 Uhr) kann
+  // es aber eine andere Einheit desselben Tags sein: dann lieber doppelt als verloren.
+  if (a.distanceM == null) return b.hour !== 0 && b.distanceM >= 1000
   const [small, big] = [a.distanceM, b.distanceM].sort((x, y) => x - y)
   return small > 0 && Math.abs(big / 1000 - small) <= 1
 }
@@ -277,6 +278,14 @@ export function replacedActivities<T extends ParsedActivity>(stored: T[], incomi
   }
   const fresh = group(incoming.filter((a) => !storedIds.has(a.id)))
   return [...group(stored.filter((a) => !incomingIds.has(a.id)))].flatMap(([key, old]) => (old.length === 1 && fresh.get(key)?.length === 1 && reread(old[0], fresh.get(key)![0]) ? old : []))
+}
+
+/** Neue Einheiten, neben denen eine gleiche im Bestand stehen bleibt (gleicher Start, Titel, gleiche Dauer). */
+export function possibleDuplicates(stored: ParsedActivity[], incoming: ParsedActivity[]): ParsedActivity[] {
+  const gone = new Set(replacedActivities(stored, incoming).map((a) => a.id))
+  const have = new Set(stored.map((a) => a.id))
+  const kept = new Set(stored.filter((a) => !gone.has(a.id)).map(rereadKey))
+  return incoming.filter((a) => !have.has(a.id) && kept.has(rereadKey(a)))
 }
 
 /**

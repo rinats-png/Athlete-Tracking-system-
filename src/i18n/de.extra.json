@@ -2681,6 +2681,8 @@
       "implausible_other": "{{count}} Einheiten mit unplausibler Strecke oder unplausiblem Tempo. Bitte prüfe die Datei vor dem Übernehmen.",
       "replaced_one": "{{count}} Einheit steht schon mit anders gelesenen Werten im Bestand; «Übernehmen» ersetzt sie.",
       "replaced_other": "{{count}} Einheiten stehen schon mit anders gelesenen Werten im Bestand; «Übernehmen» ersetzt sie.",
+      "duplicates_one": "{{count}} Einheit ist vielleicht doppelt: gleicher Tag, Titel und gleiche Dauer wie eine gespeicherte, aber andere Werte. Beide bleiben erhalten.",
+      "duplicates_other": "{{count}} Einheiten sind vielleicht doppelt: gleicher Tag, Titel und gleiche Dauer wie gespeicherte, aber andere Werte. Alle bleiben erhalten.",
       "title": "Das habe ich erkannt",
       "source": "Quelle: {{source}} · Zeitzone {{tz}}",
       "period": "{{n}} Einheiten vom {{from}} bis {{to}}",

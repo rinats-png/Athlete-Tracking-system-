@@ -2681,6 +2681,8 @@
       "implausible_other": "{{count}} pass med orimlig sträcka eller orimligt tempo. Kontrollera filen innan du tar in dem.",
       "replaced_one": "{{count}} pass finns redan med annorlunda lästa värden; «Ta in» ersätter det.",
       "replaced_other": "{{count}} pass finns redan med annorlunda lästa värden; «Ta in» ersätter dem.",
+      "duplicates_one": "{{count}} pass kan vara en dubblett: samma dag, titel och längd som ett sparat, men andra värden. Båda behålls.",
+      "duplicates_other": "{{count}} pass kan vara dubbletter: samma dag, titel och längd som sparade, men andra värden. Alla behålls.",
       "title": "Det här kände jag igen",
       "source": "Källa: {{source}} · tidszon {{tz}}",
       "period": "{{n}} pass från {{from}} till {{to}}",

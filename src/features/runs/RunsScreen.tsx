@@ -8,7 +8,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { deviceTimeZone, isImplausible, parseActivityExport, replacedActivities, type ActivitySport, type DecimalMark, type ImportReport } from '@/domain/activityImport'
+import { deviceTimeZone, isImplausible, parseActivityExport, possibleDuplicates, replacedActivities, type ActivitySport, type DecimalMark, type ImportReport } from '@/domain/activityImport'
 import { ACTIVITY_FILE_MAX_BYTES, parseActivityFile, reportFromFiles, type ActivityFileError } from '@/domain/activityFiles'
 import { formatDate, formatNumber } from '@/lib/format'
 import { AnalysisTabs } from './AnalysisTabs'
@@ -91,6 +91,7 @@ function Runs() {
       .join(' · ')
   const choose = (mark: DecimalMark) => csvText != null && show(parseActivityExport(csvText, deviceTimeZone(), mark))
   const replaced = useMemo(() => (report ? replacedActivities(activities, report.activities).length : 0), [report, activities])
+  const doubles = useMemo(() => (report ? possibleDuplicates(activities, report.activities).length : 0), [report, activities])
   const suspicious = useMemo(() => activities.filter(isImplausible).length, [activities])
   const day = (d: string) => formatDate(`${d}T12:00:00Z`, locale)
 
@@ -169,6 +170,9 @@ function Runs() {
             )}
             {!report.ambiguousNumber && replaced > 0 && (
               <p className="mt-2 text-[13px]" data-testid="runs-replaced">{t('runs.preview.replaced', { count: replaced })}</p>
+            )}
+            {!report.ambiguousNumber && doubles > 0 && (
+              <p className="mt-2 text-[13px] text-warning" data-testid="runs-duplicates">{t('runs.preview.duplicates', { count: doubles })}</p>
             )}
             <div className="mt-3 flex gap-2">
               <Button
