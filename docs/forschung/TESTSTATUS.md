@@ -4,15 +4,15 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 27 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 21 |
 | zusätzliche Testvariante möglich | 34 |
 | Quelle gefunden, aber nicht ausreichend geprüft | 14 |
 | Quelle vorhanden, Protokoll abweichend | 58 |
-| Nutzungsstatus ungeklärt | 8 |
+| Nutzungsstatus ungeklärt | 14 |
 | keine Quelle gefunden | 19 |
 | **Summe** | **160** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 4 dieser Tests gibt es eine Stufe, bei 17 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 6 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 4 dieser Tests gibt es eine Stufe, bei 11 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 6 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -32,13 +32,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 20+ J. | – |
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s12889-018-5891-x | Nur Orientierung für m+w 8–12 J. | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–39 J. (football) | – |
-| `swim_100m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung für m+w 11–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |
-| `swim_400m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung für m+w 12–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |
-| `swim_100m_backstroke` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung für m+w 11–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |
-| `swim_100m_breaststroke` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung für m+w 11–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |
-| `swim_100m_butterfly` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung für m+w 11–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |
 | `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Orientierung für m+w 55–75 J.; m+w 20–90 J. | – |
-| `swim_50m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung für m+w 10–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |
 | `run_1000m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-023-31190-x, 10.1371/journal.pone.0335194 | Nur Gruppenmittel für m 13–17 J.; m 18–24 J. | – |
 | `yo_yo_ir1` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.00870 | Nur Gruppenmittel für m+w 16–39 J. (basketball); m 16–39 J. (handball); m+w 16–39 J. (football) | – |
 | `modified_push_up_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Orientierung für m+w 20–64 J. | – |
@@ -149,10 +143,16 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `casualty_drag_20m` | Quelle vorhanden, Protokoll abweichend | 10.1002/ejsc.12227 | Britische Heereswerte und tschechische Rohdaten für 20 m mit 110 kg sind frei, aber vorermüdet, mit Gefechtsausrüstung und (Heer) ohne Trennung der Geschlechter. Kein ehrlicher Vergleich möglich. | – |
 | `reaction_simple_tap` | Quelle vorhanden, Protokoll abweichend | 10.1038/s41514-021-00067-6 | Große freie Web-Stichproben zur Einfachreaktion (CC BY) existieren, aber mit Tastatur oder gemischten Geräten und anderem Ablauf | – |
 | `reaction_choice_tap` | Quelle vorhanden, Protokoll abweichend | 10.3389/fnagi.2020.00062 | Keine Normen für eine Vier-Felder-Wahlreaktion per Touch gefunden; die freien großen Wahlreaktionsdaten nutzen eine andere Aufgabe, die Vier-Feld-Aufgabe liegt frei nur mit Tastatur und n = 20 vor | – |
+| `swim_100m` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
+| `swim_400m` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
+| `swim_100m_backstroke` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
+| `swim_100m_breaststroke` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
+| `swim_100m_butterfly` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
 | `gi_grip_hang` | Nutzungsstatus ungeklärt | 10.12965/jer.1836020.010 | Inhaltlich derselbe Versuch wie judogi_chin_up_hold; passende Werte nur für Judo-Nachwuchs unter CC BY-NC, für erwachsene BJJ-Athleten nichts Ausreichendes | – |
 | `judogi_chin_up_reps` | Nutzungsstatus ungeklärt | 10.12965/jer.1836020.010 | Protokoll passt zu Agostinho 2018 (Kadetten/Junioren, n je Gruppe ≥35), Lizenz CC BY-NC; keine freie Alternative mit ausreichendem n | – |
 | `judogi_chin_up_hold` | Nutzungsstatus ungeklärt | 10.12965/jer.1836020.010 | Protokoll passt zu Agostinho 2018 (Ende bei Armstreckung; App: Kinn sinkt), Lizenz CC BY-NC. Freie BJJ-Quelle zu klein und anderes Abbruchkriterium | – |
 | `fencing_endurance_test` | Nutzungsstatus ungeklärt | 10.18725/oparu-4274 | Das Ulmer Stufenprotokoll ist in zwei frei lesbaren Dissertationen beschrieben: 7 m, Start 3 km/h, +1 km/h je 3 min, 30 s Pause, Abbruch bei Erschöpfung oder dreimaligem Verfehlen | – |
+| `swim_50m` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
 | `row_500m` | Nutzungsstatus ungeklärt | 10.5604/20831862.1133936 | Passend: 500-m-Werte für 196 inaktive Studentinnen (Polen), aber CC BY-NC-ND – nur Fundstelle. Für Männer eine nicht gelesene Schwesterarbeit (NC-ND) | – |
 | `row_30s_power` | Nutzungsstatus ungeklärt | 10.2478/hukin-2014-0041 | Zwei relevante Quellen für männliche Ruderer: n=38 (Lizenz widersprüchlich) und n=297 Nachwuchs 12–18 J. (nur Abstract, Bezahlschranke) | – |
 | `approach_vertical_jump` | Nutzungsstatus ungeklärt | 10.47206/ijsc.v6i1.496 | Gefunden wurden Perzentile der Sprunghöhe mit Anlauf nach Position aus dem NBA Draft Combine (Elite, n = 1048) | – |

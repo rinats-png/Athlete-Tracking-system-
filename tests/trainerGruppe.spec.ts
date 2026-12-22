@@ -49,7 +49,7 @@ function juniorenRinger() {
 
 test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
   test('vier von fünf unter der Anforderung werden als Muster der Gruppe benannt, mit Nenner', async ({ page }) => {
-    await doddsMitStufe(page)
+    const geprueft = await doddsMitStufe(page)
     await openStore(page, juniorenRinger())
     await page.goto('/trainer/heatmap', { waitUntil: 'domcontentloaded' })
 
@@ -74,6 +74,7 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
     // Zahlen im Format der Sprache, auch im Methodensatz.
     await expect(page.getByText(/Anforderung der Disziplin ab 0,7 und Perzentil unter 50/)).toBeVisible()
     await expect(page.getByText(/ab 0\.7/)).toHaveCount(0)
+    geprueft()
   })
 
   test('ohne geprüfte Referenz steht «ohne Referenz» da, kein Muster und keine Null', async ({ page }) => {
@@ -92,7 +93,7 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
   test('ein archivierter Athlet fällt aus Zeilen und Nenner heraus', async ({ page }) => {
     const store = juniorenRinger()
     store.athletes.find((a) => a.id === 'kader-ole')!.archived = true
-    await doddsMitStufe(page)
+    const geprueft = await doddsMitStufe(page)
     await openStore(page, store)
     await page.goto('/trainer/heatmap', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('heatmap-group')).toContainText('4 Athleten')
@@ -101,6 +102,7 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
     // Drei offene reichen nicht für ein Muster (Mindestzahl vier).
     await expect(page.getByTestId('heatmap-pattern')).toHaveCount(0)
     await expect(page.getByText(/Kein Muster/)).toBeVisible()
+    geprueft()
   })
 })
 

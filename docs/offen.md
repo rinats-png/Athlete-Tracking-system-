@@ -17,7 +17,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Referenzdatenbank: erste Datensätze gerechnet und unabhängig nachgerechnet, noch nichts in der App. Rohdaten nur in flüchtigen Cloud-Containern, per Skript neu ladbar. Dauerhafter privater Ablageort? | Datensitzungen; Ablageort: Betreiber |
 | Sprintdaten Olympiatoppen: Das Archiv nennt CC0, der Artikel sagt, die Daten gehörten dem Verband und seien nicht weiterzugeben. Werte zurückgehalten, im aktuellen Stand gelöscht. In der öffentlichen Historie eines Arbeitszweigs stehen noch zusammengefasste Sprintwerte und zwei Personenkennungen aus Forschungsdaten (ohne Namen). Entfernen ginge nur durch Umschreiben der Historie oder Löschen des Zweigs | Betreiber |
 | Kraftdreikampf (OpenPowerlifting): Das Projekt gibt die Daten gemeinfrei, sammelt sie aber von Verbänden, deren Rechte nicht geprüft sind. Betrifft auch die schon eingebauten Werte aus van den Hoek 2024 | rechtliche Prüfung |
-| Vergleichswerte aus offiziellen Ranglisten (HYROX, Schwimmen Born 2022) nutzen, wenn nur der Artikel frei lizenziert ist? | Betreiber, rechtliche Prüfung |
+| Vergleichswerte aus offiziellen Ranglisten (HYROX, Schwimmen Born 2022) nutzen, wenn nur der Artikel frei lizenziert ist? Die sechs Schwimmtests sind bis dahin gesperrt; HYROX ist nicht eingebaut | Betreiber, rechtliche Prüfung |
 | Mindestgrösse einer Vergleichsgruppe. Vorläufig: Median und Quartile ab 120 Personen, P10/P90 ab 400. Gruppen mit 20–29 Personen als blosse Orientierung zeigen? (14 publizierte Kampfsportwerte hängen daran) | Betreiber |
 | Kiosk und Gruppentest: Griffkraft ab 18 braucht die Angabe stehend oder sitzend, sonst kein Vergleich (`tests/umbau-coach-reste.spec.ts:86` rot) | Sitzung Korrekturen |
 | Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
@@ -62,10 +62,8 @@ nur als eigene Variante und Orientierung: Illinois (Nachwuchsfussball) und Ruffi
 
 | Offen | Wartet auf |
 |---|---|
-| Drei Protokollfehler samt sechs Folgestellen einbauen (`docs/forschung/welle2/protokollfehler-vorschlag.json`); Übersetzungen muttersprachlich gegenlesen | Sitzung Referenzen; Gegenlesung durch einen Menschen |
+| Drei Protokollfehler auf `cloud/s-referenzen-abnahme` behoben; der Vorschlag `docs/forschung/welle2/protokollfehler-vorschlag.json` ist überholt. Übersetzungen muttersprachlich gegenlesen | Gegenlesung durch einen Menschen |
 | HYROX: Regelwerk gesperrt (Nutzungsbedingungen untersagen KI-Nutzung). Dürfen Werte aus freien Artikeln, deren Daten aus den offiziellen Ranglisten stammen, in die App? | Entscheidung des Nutzers |
-| Reaktive Agilität: Vorschrift nennt Median und Bestwert, vorbelegt und gespeichert wird nur der Bestwert | Sitzung Referenzen |
-| Ringertest: Einträge führen die Gruppe als Männer, die Quelle nennt kein Geschlecht (`entries.generated.ts`, `EINBAULISTE.md`) | Sitzung Referenzen |
 | Judogi-Hang: Testbild und `docs/bildauftrag.md` zeigen gestreckte statt gebeugte Arme | Bildsitzung |
 | `TESTSTATUS.md` bei `casualty_drag_20m`, `eccentric_adductor_strength`, `copenhagen_adductor_hold` veraltet | Koordination |
 | Neue Varianten in `varianten.json` ergänzen; Sprintzeiten aus Andrašić 2021 (5, 10, 20 m) prüfen | Forschung, nach Freigabe der Reihenfolge |

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { REFERENZBASIS } from '../src/data/referenceBase/index'
 import { REFERENCES, type ReferenceEntry } from '../src/data/references'
-import { readByAi } from '../src/data/referencesBase'
+import { BINDUNG, readByAi, referencesFromBase } from '../src/data/referencesBase'
 import { possibleReferences, profileWouldHelp } from '../src/features/tests/preparation'
 import { selectReferences, type RatingGap, type SubjectContext } from '../src/domain/referenceSelection'
 import type { PerformanceLevel } from '../src/types/domain'
@@ -44,7 +44,7 @@ test.describe('Bestand gegen beide Lesungen', () => {
   })
 
   test('jede übernommene Zeile nennt Lizenz, Quelle, Hinweis und den ehrlichen Prüfstand', () => {
-    const neu = REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki')
+    const neu = REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki' && BINDUNG[e.gruppe.id] !== 'rechte_offen')
     expect(neu.length).toBeGreaterThan(0)
     for (const e of neu) {
       const r = regel(e.id)
@@ -459,18 +459,28 @@ test.describe('Gruppe C: Ausdauer und Zeiten', () => {
     ])
   })
 
-  test('Schwimmen: nur Wettkampf auf der 25-m-Bahn, alle vier Beckenlagen', () => {
+  test('Schwimmen: gesperrt, bis die Rechte an den Ausgangsdaten geklärt sind; eine Zeile hebt die Sperre auf', () => {
     const werte = { durationSeconds: 55, raceTime: 1, poolLengthM: 25 }
     const s = (sport: string, alter = 16) => person(sport, 'competitive', alter)
-    for (const sport of ['freestyle', 'backstroke', 'breaststroke', 'butterfly']) expect(befund('swim_100m', werte, s(sport)), sport).toEqual(['schwimmen-born-100m-male-16'])
-    expect(befund('swim_100m', werte, s('freestyle', 24))).toEqual(['schwimmen-born-100m-male-21-26'])
-    for (const [was, sport, over] of [
-      ['Freiwasser', 'open_water', {}], ['Training', 'freestyle', { raceTime: 2 }], ['Langbahn', 'freestyle', { poolLengthM: 50 }],
-    ] as const) expect(selectReferences('swim_100m', { ...werte, ...over }, s(sport)).all, was).toEqual([])
-    // Schneller = höheres Perzentil; die Lagentests führen die Bahnlänge als Zahl.
-    const p = [54, 56].map((durationSeconds) => selectReferences('swim_100m', { ...werte, durationSeconds }, s('freestyle')).all[0].comparison)
-    expect((p[0].orientationPercentile ?? 100) > (p[1].orientationPercentile ?? 0)).toBe(true)
-    expect(befund('swim_100m_backstroke', werte, s('backstroke'))).toEqual(['schwimmen-born-100m_backstroke-male-16'])
+    for (const [slug, sport] of [
+      ['swim_50m', 'freestyle'], ['swim_100m', 'freestyle'], ['swim_400m', 'freestyle'],
+      ['swim_100m_backstroke', 'backstroke'], ['swim_100m_breaststroke', 'breaststroke'], ['swim_100m_butterfly', 'butterfly'],
+    ] as const) {
+      const wahl = selectReferences(slug, werte, s(sport))
+      expect(wahl.all, slug).toEqual([])
+      expect(wahl.gap, slug).toBe('license_pending')
+    }
+    const schwimmen = REFERENZBASIS.eintraege.filter((e) => e.gruppe.id === 'schwimmen_kurzbahn')
+    expect(referencesFromBase(schwimmen)).toEqual([])
+    const sperre = BINDUNG.schwimmen_kurzbahn
+    BINDUNG.schwimmen_kurzbahn = 'orientierung'
+    try {
+      const frei = referencesFromBase(schwimmen)
+      expect(frei).toHaveLength(schwimmen.length)
+      expect(frei.every((e) => e.orientationOnly && e.direction === 'lower_is_better')).toBe(true)
+    } finally {
+      BINDUNG.schwimmen_kurzbahn = sperre
+    }
   })
 
   test('Wingate: 7,5 % Bremslast, Fussball; 21 Jahre fehlt in der Quelle', () => {

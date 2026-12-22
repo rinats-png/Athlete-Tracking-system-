@@ -20,11 +20,14 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
  *   gesperrt      Kein Fremdvergleich. Die Gruppe wird als gesperrte Norm
  *                 geführt, damit die Oberfläche den Grund nennen kann.
  *
+ *   rechte_offen  Fachlich geprüft, aber die Nutzung der Ausgangsdaten ist nicht
+ *                 geklärt. Kein Vergleich; die Oberfläche nennt diesen Grund.
+ *
  * Eine Gruppe ohne Entscheidung geht NICHT ein: neue Einträge der Basis
  * bleiben draussen, bis jemand hier festlegt, wofür sie taugen.
  */
 
-type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt'
+type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt' | 'rechte_offen'
 
 /**
  * Sportarten einer Quelle, die in der App mehrere Disziplinen sind. Die Quelle
@@ -93,8 +96,9 @@ export const BINDUNG: Record<string, Bindung> = {
   sprung_fussball: 'orientierung',
   // Mangine et al. 2018: selbst gemeldet; die Perzentile der Quelle sind gerechnet und bleiben draussen.
   crossfit_selbst: 'mittelwert',
-  // Born et al. 2022: Jahresbestzeiten; eine einzelne Wettkampfzeit ist etwas anderes.
-  schwimmen_kurzbahn: 'orientierung',
+  // Born et al. 2022: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen.
+  // Nach der Klärung genügt hier 'orientierung' (Jahresbestzeiten; eine einzelne Wettkampfzeit ist etwas anderes).
+  schwimmen_kurzbahn: 'rechte_offen',
   // Tremblay et al. 2018 (CAPL): eine Korrektur erlaubt; Jungen nicht über das Alter geglättet.
   plank_kanada: 'orientierung',
   // Nikolaidis et al. 2018: 7,5 % Bremslast; Start und Haltung offen.
@@ -252,7 +256,7 @@ function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
   const label = bezeichnung(e)
   const ages = alter(e)
   const werte = bindung ? werteAus(e.statistik, bindung) : null
-  if (!bindung || bindung === 'gesperrt' || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
+  if (!bindung || bindung === 'gesperrt' || bindung === 'rechte_offen' || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
 
   const note = dodds ? (ages.ageMin === 15 ? HINWEIS_15 : HINWEIS_SITZEND) : e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
   // Ein Protokollhinweis ohne Übersetzung bliebe unsichtbar oder deutsch — dann lieber nicht anbinden.
@@ -297,7 +301,7 @@ export function referencesFromBase(eintraege: readonly ReferenzEintrag[]): Refer
 /** Warum eine Zeile nicht vergleichen darf; `null`, wenn sie darf oder noch niemand entschieden hat. */
 function sperrgrund(e: ReferenzEintrag): WithheldReference['reason'] | null {
   if (BINDUNG[e.gruppe.id] === 'gesperrt') return 'protocol'
-  if (e.nutzung.status === 'gesperrt') return 'license'
+  if (BINDUNG[e.gruppe.id] === 'rechte_offen' || e.nutzung.status === 'gesperrt') return 'license'
   return e.nutzung.status === 'zurueckgezogen' ? 'review' : null
 }
 
