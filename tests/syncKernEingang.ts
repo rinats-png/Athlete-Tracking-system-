@@ -5,6 +5,8 @@
 export { countPending, resolveConflict, syncOnce } from '../src/lib/supabase/sync'
 export { markAthleteDeleted, readSyncState, releaseStore } from '../src/lib/supabase/syncState'
 export { setSensitiveConsent } from '../src/lib/supabase/sensitiveConsent'
+export { syncHealthOnce } from '../src/lib/supabase/healthSync'
+export { mergeHealth } from '../src/lib/health/sync'
 export { readSyncBase } from '../src/lib/supabase/syncBase'
 export { readUnsent, unsentData } from '../src/lib/store/unsent'
 export { markDeletions } from '../src/domain/syncRecords'

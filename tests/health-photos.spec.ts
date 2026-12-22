@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { MIN_EVIDENCE_LENGTH, cipherBytes } from './helpers'
 import { photoDays, photosOfDay, withdrawConsent } from '../src/domain/health'
 import { deriveKey, encryptJson, newSalt, opaqueId } from '../src/lib/health/crypto'
-import { healthRecords, planHealthPush, type RemoteHealthRow } from '../src/lib/health/sync'
+import { healthRecords, planHealthPush } from '../src/lib/health/sync'
 import {
   CURRENT_SCHEMA_VERSION,
   HEALTH_CATEGORIES,
@@ -123,22 +123,14 @@ test.describe('Was der Server von den Fotos sieht', () => {
     expect(await opaqueId(a, 'meta')).not.toBe(await opaqueId(fremd, 'meta'))
   })
 
-  test('ein Foto wird als Datensatz geführt und beim Abgleich mitgeschrieben', async () => {
+  test('ein Foto wird als Datensatz geführt und beim Abgleich mitgeschrieben', () => {
     const athlete = emptyAthlete('a1')
     athlete.health = { ...emptyHealth(), photos: [photo('p1', '2026-09-01', 'frontRelaxed', '2026-09-01T10:00:00.000Z')] }
     const records = healthRecords(athlete)
     expect(records.find((r) => r.entryId === 'photo:p1')?.kind).toBe('photo')
 
-    const keys = (await deriveKey(PHRASE, newSalt()))!
-    const withTags = []
-    for (const r of records) withTags.push({ ...r, remoteId: (await opaqueId(keys, r.entryId))! })
-
-    const fremdeZeile: RemoteHealthRow = { athlete_id: 'a1', entry_id: 'eine-fremde-kennung', payload: 'v1.a.b', updated_at: '2026-08-01T00:00:00.000Z' }
-    const plan = planHealthPush(withTags, [fremdeZeile], 'a1', '2026-08-15T00:00:00.000Z')
-    expect(plan.upserts.map((r) => r.entryId)).toContain('photo:p1')
-    // Die Zeile, die lokal fehlt und vor dem letzten Abgleich da war,
-    // bekommt einen Grabstein — der Vergleich läuft über die stumme Kennung.
-    expect(plan.tombstones).toEqual(['eine-fremde-kennung'])
+    // Gelöschte Fotos: tests/sync-gesundheit.spec.ts.
+    expect(planHealthPush(records, '2026-08-15T00:00:00.000Z').map((r) => r.entryId)).toContain('photo:p1')
   })
 })
 

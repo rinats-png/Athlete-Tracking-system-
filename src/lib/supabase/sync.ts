@@ -29,6 +29,7 @@ import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { markCleared, pushPending, resolveSensitiveConsent, type ConsentState } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
 import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
+import { deviceId } from './device'
 import { storedUser } from './session'
 import { claimStore, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, writeSyncState, type LegacyState } from './syncState'
 
@@ -99,24 +100,6 @@ import { claimStore, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoc
 // braucht `markAthleteDeleted` schon im Startpaket, der Abgleich selbst wird
 // erst nachgeladen.
 export { readSyncState, markAthleteDeleted, onSyncStateChange, type SyncState } from './syncState'
-
-/**
- * Kennung dieses Geräts: erkennt die eigenen Zeilen wieder, wenn die Antwort
- * auf einen Schreibvorgang verloren ging.
- */
-function deviceId(): string {
-  try {
-    const key = 'kydon.device'
-    let id = localStorage.getItem(key)
-    if (!id) {
-      id = Math.random().toString(36).slice(2, 10)
-      localStorage.setItem(key, id)
-    }
-    return id
-  } catch {
-    return ''
-  }
-}
 
 export interface SyncReport {
   ok: boolean

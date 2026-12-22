@@ -13,7 +13,7 @@ import {
   newSalt,
   normalizePhrase,
 } from '../src/lib/health/crypto'
-import { hasHealthData, healthRecords, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '../src/lib/health/sync'
+import { deletedEntries, hasHealthData, healthRecords, mergeHealth, planHealthPush, type IncomingHealth } from '../src/lib/health/sync'
 import { emptyAthlete } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredLabEntry } from '../src/lib/store/localStore'
 import { MIN_EVIDENCE_LENGTH, cipherBytes, openGuest } from './helpers'
@@ -150,20 +150,17 @@ test.describe('Datensätze', () => {
 
   test('ohne Stand geht alles hoch; mit Stand nur, was sich geändert hat', () => {
     const a = athleteWith([lab('l1', '2026-09-01', '2026-09-01T08:00:00.000Z'), lab('l2', '2026-09-03', '2026-09-03T08:00:00.000Z')], '2026-09-01T08:00:00.000Z')
-    expect(planHealthPush(healthRecords(a), [], a.id, null).upserts).toHaveLength(3)
-    const later = planHealthPush(healthRecords(a), [], a.id, '2026-09-02T00:00:00.000Z')
-    expect(later.upserts.map((r) => r.entryId)).toEqual(['lab:l2'])
+    expect(planHealthPush(healthRecords(a), null)).toHaveLength(3)
+    const later = planHealthPush(healthRecords(a), '2026-09-02T00:00:00.000Z')
+    expect(later.map((r) => r.entryId)).toEqual(['lab:l2'])
   })
 
-  test('Grabstein nur für Zeilen, die der Server VOR dem letzten Abgleich hatte', () => {
-    const a = athleteWith([lab('l1', '2026-09-01', '2026-09-01T08:00:00.000Z')], '2026-09-01T08:00:00.000Z')
-    const remote: RemoteHealthRow[] = [
-      { athlete_id: a.id, entry_id: 'lab:weg', payload: 'v1.a.b', updated_at: '2026-09-01T00:00:00.000Z', deleted_at: null },
-      { athlete_id: a.id, entry_id: 'lab:neu', payload: 'v1.a.b', updated_at: '2026-09-05T00:00:00.000Z', deleted_at: null },
-      { athlete_id: 'fremd', entry_id: 'lab:andere', payload: 'v1.a.b', updated_at: '2026-09-01T00:00:00.000Z', deleted_at: null },
-    ]
-    const plan = planHealthPush(healthRecords(a), remote, a.id, '2026-09-02T00:00:00.000Z')
-    expect(plan.tombstones).toEqual(['lab:weg'])
+  test('gelöscht ist nur, was eine Löschmarke trägt; zurückgeholt zählt wie geändert', () => {
+    const AT = '2026-09-01T08:00:00.000Z'
+    const mark = (area: string, id: string, gone: boolean) => ({ area, id, at: '2026-09-05T08:00:00.000Z', n: 1, gone })
+    const a = { ...athleteWith([lab('l1', '2026-09-01', AT), lab('l2', '2026-09-01', AT)], AT), deletions: [mark('labs', 'weg', true), mark('peakWeeks', 'w1', true), mark('labs', 'l1', false), mark('results', 'r1', true)] }
+    expect([...deletedEntries(a).keys()]).toEqual(['lab:weg', 'peak:w1'])
+    expect(planHealthPush(healthRecords(a), '2026-09-02T00:00:00.000Z').map((r) => r.entryId)).toEqual(['lab:l1'])
   })
 })
 

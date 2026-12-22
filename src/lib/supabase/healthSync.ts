@@ -1,9 +1,10 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { HEALTH_SYNC_KEY as STATE_KEY, claimStore, readEpoch, renewEpoch, storeIsForeign } from './syncState'
 import { storedUser } from './session'
+import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
-import { healthRecords, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
+import { deletedEntries, healthRecords, mergeHealth, planHealthPush, type IncomingHealth } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
 import type { StoredData } from '@/lib/store/localStore'
 
@@ -137,7 +138,7 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
   if (error) return { ok: false, reason: 'failed' }
   await putHealthKey(acc.id, key)
   // Der nächste Abgleich schreibt alles neu: ohne Stand gilt «alles ist neu».
-  writeHealthSyncedAt(null)
+  writeHealthRun(null)
   return { ok: true, key }
 }
 
@@ -150,23 +151,37 @@ export async function dropHealthOnServer(): Promise<boolean> {
   const { error } = await supabase.from('health_entries').delete().eq('owner_id', acc.id)
   if (error) return false
   await supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', acc.id)
-  writeHealthSyncedAt(null)
+  writeHealthRun(null)
   return true
 }
 
-function readHealthSyncedAt(): string | null {
+/**
+ * Der letzte vollständige Lauf. `at`: die jüngste Zeile, die er auf dem Server
+ * sah (dessen Uhr). `local` und `merged`: wann er begann und wann Fremdes
+ * eingearbeitet war, nach der Uhr dieses Geräts — nur damit lassen sich eigene
+ * Änderungen und Löschungen vergleichen. Eine Löschung, die der Lauf selbst
+ * eingearbeitet hat, kennt der Server schon. Beide fehlen bei Ständen von vor
+ * dem 22.12.2026.
+ */
+interface HealthRun {
+  at: string | null
+  local: string | null
+  merged: string | null
+}
+
+function readHealthRun(): HealthRun {
   try {
-    const raw = localStorage.getItem(STATE_KEY)
-    return raw ? (JSON.parse(raw) as { at?: string }).at ?? null : null
+    const run = JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null') as Partial<HealthRun> | null
+    return { at: run?.at ?? null, local: run?.local ?? null, merged: run?.merged ?? null }
   } catch {
-    return null
+    return { at: null, local: null, merged: null }
   }
 }
 
-function writeHealthSyncedAt(at: string | null): void {
+function writeHealthRun(run: HealthRun | null): void {
   try {
-    if (at == null) localStorage.removeItem(STATE_KEY)
-    else localStorage.setItem(STATE_KEY, JSON.stringify({ at }))
+    if (run == null) localStorage.removeItem(STATE_KEY)
+    else localStorage.setItem(STATE_KEY, JSON.stringify(run))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
@@ -184,13 +199,18 @@ export interface HealthSyncReport {
 
 const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: false, pushed: 0, pulled: 0, unreadable: 0, reason })
 
-function deviceId(): string {
-  try {
-    return localStorage.getItem('kydon.device') ?? ''
-  } catch {
-    return ''
-  }
+/** Eine Zeile ohne ihren Inhalt. */
+interface Head {
+  athlete_id: string
+  entry_id: string
+  device_id: string
+  updated_at: string
+  deleted_at: string | null
 }
+
+const HEADS = 1000
+/** Mit Inhalt: ein Foto kann 256 kB gross sein. */
+const PAYLOADS = 20
 
 /**
  * Einmal abgleichen — holen, einarbeiten, schreiben.
@@ -198,8 +218,13 @@ function deviceId(): string {
  * Reihenfolge wie beim Dokument: erst holen. Wer auf einem zweiten Gerät
  * einen Befund eingetragen hat, soll ihn sehen, bevor sein eigener Stand
  * hochgeht.
+ *
+ * Was hier gelöscht wurde, gilt, bis der Server es weiss: bis dahin holt keine
+ * Zeile den Eintrag zurück, auch keine, die ein anderes Gerät inzwischen
+ * geändert hat. Danach heisst eine neue Zeile, dass ihn jemand zurückgeholt hat.
  */
 export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge: (athleteId: string, incoming: IncomingHealth[]) => number): Promise<HealthSyncReport> {
+  const started = new Date().toISOString()
   if (!isSupabaseConfigured()) return fail('unavailable')
   const supabase = await getSupabase()
   if (!supabase) return fail('unavailable')
@@ -212,110 +237,98 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const epoch = readEpoch() ?? renewEpoch()
   const holds = () => readEpoch() === epoch && storedUser()?.id === uid
 
-  const since = readHealthSyncedAt()
+  const last = readHealthRun()
   const device = deviceId()
   let pushed = 0
   let pulled = 0
   let unreadable = 0
+  const stop = (): HealthSyncReport => ({ ok: false, pushed, pulled, unreadable, reason: 'failed' })
 
   // --- 1. Holen -------------------------------------------------------------
-  let query = supabase.from('health_entries').select('athlete_id, entry_id, payload, device_id, updated_at, deleted_at').eq('owner_id', uid)
-  if (since) query = query.gt('updated_at', since)
-  const { data: rows, error } = await query
-  if (error) return fail('failed')
-  const remote = (rows ?? []) as RemoteHealthRow[]
+  // Erst alle Zeilen ohne Inhalt: der Server gibt auf einmal nur einen Teil
+  // heraus, und fürs Löschen zählen auch die alten.
+  const heads: Head[] = []
+  for (;;) {
+    const { data, error } = await supabase.from('health_entries').select('athlete_id, entry_id, device_id, updated_at, deleted_at').eq('owner_id', uid).order('athlete_id').order('entry_id').range(heads.length, heads.length + HEADS - 1)
+    if (error || !data) return fail('failed')
+    if (data.length === 0) break
+    heads.push(...(data as Head[]))
+  }
+  const table: HealthTable = {
+    liveIds: async (athleteId) => heads.filter((h) => h.athlete_id === athleteId && !h.deleted_at).map((h) => h.entry_id),
+    payloads: async (athleteId, ids) => {
+      const { data, error } = await supabase.from('health_entries').select('entry_id, payload').eq('owner_id', uid).eq('athlete_id', athleteId).in('entry_id', ids)
+      return error || !data ? null : data.map((r) => ({ id: String(r.entry_id), payload: String(r.payload) }))
+    },
+    bury: async (athleteId, id, payload) => {
+      if (!holds()) return false
+      const { error } = await supabase.from('health_entries').update({ payload, deleted_at: new Date().toISOString(), device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id)
+      return !error
+    },
+  }
 
   // --- 2. Entschlüsseln und einarbeiten ------------------------------------
+  // Ein Gerät ohne Stand kennt auch seine eigenen Zeilen nicht mehr.
+  const news = new Map<string, Head[]>()
+  for (const h of heads) if (last.at == null || (h.updated_at > last.at && h.device_id !== device)) news.set(h.athlete_id, [...(news.get(h.athlete_id) ?? []), h])
   const byAthlete = new Map<string, IncomingHealth[]>()
-  for (const row of remote.filter((r) => r.device_id !== device)) {
-    const plain = await decryptJson(key, row.payload)
-    const envelope = plain as { e?: unknown; d?: unknown } | null
-    if (!envelope || typeof envelope.e !== 'string') {
-      // Ein fremder Schlüssel oder ein beschädigter Block. Nicht abbrechen:
-      // die übrigen Zeilen sind davon unberührt, und der Bildschirm nennt
-      // die Zahl, statt sie zu verschweigen.
-      unreadable += 1
-      continue
+  for (const [athleteId, rows] of news) {
+    const athlete = store.athletes.find((a) => a.id === athleteId)
+    const deleted = athlete ? deletedEntries(athlete) : new Map<string, string>()
+    const byId = new Map(rows.map((h) => [h.entry_id, h]))
+    const incoming: IncomingHealth[] = []
+    for (let i = 0; i < rows.length; i += PAYLOADS) {
+      const payloads = await table.payloads(athleteId, rows.slice(i, i + PAYLOADS).map((h) => h.entry_id))
+      if (!payloads) return stop()
+      for (const { id, payload } of payloads) {
+        const row = byId.get(id)!
+        const envelope = (await decryptJson(key, payload)) as { e?: unknown; d?: unknown } | null
+        if (!envelope || typeof envelope.e !== 'string') {
+          // Ein fremder Schlüssel oder ein beschädigter Block. Nicht abbrechen:
+          // die übrigen Zeilen sind davon unberührt, und der Bildschirm nennt
+          // die Zahl, statt sie zu verschweigen.
+          unreadable += 1
+          continue
+        }
+        const gone = deleted.get(envelope.e)
+        // Ohne Stand entscheidet der Zeitpunkt der Zeile; im Zweifel bleibt der Eintrag.
+        if (gone && !row.deleted_at && gone > (last.merged ?? row.updated_at)) continue
+        incoming.push({ entryId: envelope.e, deleted: Boolean(row.deleted_at), data: row.deleted_at ? null : envelope.d })
+      }
     }
-    const list = byAthlete.get(row.athlete_id) ?? []
-    list.push({ entryId: envelope.e, deleted: Boolean(row.deleted_at), data: row.deleted_at ? null : envelope.d })
-    byAthlete.set(row.athlete_id, list)
+    byAthlete.set(athleteId, incoming)
   }
   if (!holds()) return fail('failed')
   for (const [athleteId, incoming] of byAthlete) pulled += onMerge(athleteId, incoming)
+  const merged = new Date().toISOString()
 
   // --- 3. Schreiben ---------------------------------------------------------
   for (const athlete of store.athletes) {
-    const merged = mergeHealth(athlete, byAthlete.get(athlete.id) ?? []).athlete
-    const records = []
-    for (const record of healthRecords(merged)) {
-      const remoteId = await opaqueId(key, record.entryId)
-      if (!remoteId) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
-      records.push({ ...record, remoteId })
-    }
-    const plan = planHealthPush(records, remote, athlete.id, since)
-
+    const own = mergeHealth(athlete, byAthlete.get(athlete.id) ?? []).athlete
     const batch: { owner_id: string; athlete_id: string; entry_id: string; payload: string; device_id: string; deleted_at: null }[] = []
-    for (const record of plan.upserts) {
+    for (const record of planHealthPush(healthRecords(own), last.local ?? last.at)) {
+      const entryId = await opaqueId(key, record.entryId)
       const payload = await encryptJson(key, { e: record.entryId, d: record.data })
-      if (!payload) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
-      batch.push({ owner_id: uid, athlete_id: athlete.id, entry_id: record.remoteId ?? record.entryId, payload, device_id: device, deleted_at: null })
+      if (!entryId || !payload) return stop()
+      batch.push({ owner_id: uid, athlete_id: athlete.id, entry_id: entryId, payload, device_id: device, deleted_at: null })
     }
     for (let i = 0; i < batch.length; i += 100) {
-      if (!holds()) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
-      const { error: upsertError } = await supabase.from('health_entries').upsert(batch.slice(i, i + 100), { onConflict: 'owner_id,athlete_id,entry_id' })
-      if (upsertError) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
+      if (!holds()) return stop()
+      const { error } = await supabase.from('health_entries').upsert(batch.slice(i, i + 100), { onConflict: 'owner_id,athlete_id,entry_id' })
+      if (error) return stop()
       pushed += Math.min(100, batch.length - i)
     }
-    for (const entryId of plan.tombstones) {
-      if (!holds()) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
-      const { error: tombError } = await supabase
-        .from('health_entries')
-        // Auch der Grabstein braucht eine Nutzlast, die der Form genügt —
-        // der Inhalt ist bedeutungslos, die Zeile ist die Nachricht.
-        .update({ deleted_at: new Date().toISOString(), device_id: device })
-        .eq('owner_id', uid)
-        .eq('athlete_id', athlete.id)
-        .eq('entry_id', entryId)
-      if (tombError) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
-      pushed += 1
-    }
-  }
 
-  // --- 4. Widerruf ----------------------------------------------------------
-  const table: HealthTable = {
-    liveIds: async (athleteId) => {
-      const ids: string[] = []
-      for (let from = 0; ; from += 1000) {
-        const { data, error: idError } = await supabase.from('health_entries').select('entry_id').eq('owner_id', uid).eq('athlete_id', athleteId).is('deleted_at', null).order('entry_id').range(from, from + 999)
-        if (idError || !data) return null
-        ids.push(...data.map((r) => String(r.entry_id)))
-        if (data.length < 1000) return ids
-      }
-    },
-    payloads: async (athleteId, ids) => {
-      const { data, error: readError } = await supabase.from('health_entries').select('entry_id, payload').eq('owner_id', uid).eq('athlete_id', athleteId).in('entry_id', ids)
-      return readError || !data ? null : data.map((r) => ({ id: String(r.entry_id), payload: String(r.payload) }))
-    },
-    bury: async (athleteId, id, payload) => {
-      const { error: buryError } = await supabase.from('health_entries').update({ payload, deleted_at: new Date().toISOString(), device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id)
-      return !buryError
-    },
-  }
-  for (const athlete of store.athletes) {
-    const buried = await purgeWithdrawn(mergeHealth(athlete, byAthlete.get(athlete.id) ?? []).athlete, key, table)
-    if (buried == null) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
+    // --- 4. Widerruf und Löschungen -----------------------------------------
+    const buried = await purgeWithdrawn(own, key, table)
+    if (buried == null) return stop()
     pushed += buried
   }
 
-  const { data: newest } = await supabase
-    .from('health_entries')
-    .select('updated_at')
-    .eq('owner_id', uid)
-    .order('updated_at', { ascending: false })
-    .limit(1)
-    .maybeSingle()
-  if (holds()) writeHealthSyncedAt(newest?.updated_at ?? since)
+  // Nur bis zu dem, was dieser Lauf gesehen hat: was ein anderes Gerät
+  // währenddessen schrieb, kommt beim nächsten Mal.
+  const at = heads.reduce<string | null>((max, h) => (max == null || h.updated_at > max ? h.updated_at : max), last.at)
+  if (holds()) writeHealthRun({ at, local: started, merged })
 
   return { ok: true, pushed, pulled, unreadable, reason: null }
 }

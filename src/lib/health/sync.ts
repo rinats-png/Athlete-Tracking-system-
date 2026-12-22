@@ -28,12 +28,6 @@ export type HealthKind = 'lab' | 'symptom' | 'cycle' | 'self' | 'med' | 'peak' |
 export interface HealthRecord {
   /** `<art>:<id>`, bei meta nur `meta`. Nur lokal — und im Chiffrat. */
   entryId: string
-  /**
-   * Die stumme Kennung, die als entry_id auf den Server geht: der HMAC von
-   * {@link entryId}. Sie wird erst gebildet, wenn ein Schlüssel da ist,
-   * deshalb ist sie hier optional; ohne sie gilt {@link entryId}.
-   */
-  remoteId?: string
   kind: HealthKind
   /** Für die Auswahl beim Schreiben. Steht auch in `data`. */
   updatedAt: string | null
@@ -41,6 +35,13 @@ export interface HealthRecord {
 }
 
 const ID = (kind: HealthKind, id: string) => `${kind}:${id}`
+
+/** Bereich im Bestand → Art (`domain/syncRecords.ts`). */
+const KIND_OF = new Map<string, HealthKind>([['labs', 'lab'], ['symptoms', 'symptom'], ['cycle', 'cycle'], ['selfImage', 'self'], ['meds', 'med'], ['photos', 'photo'], ['peakWeeks', 'peak']])
+
+/** Löschmarken der Gesundheitsschicht: Kennung → Zeitpunkt. `gone: false` heisst zurückgeholt. */
+const marksOf = (athlete: StoredAthlete, gone: boolean): Map<string, string> =>
+  new Map(athlete.deletions.flatMap((m) => (m.gone === gone && KIND_OF.has(m.area) ? [[ID(KIND_OF.get(m.area)!, m.id), m.at] as const] : [])))
 
 /** Alles, was dieser Athlet an Gesundheitsdaten trägt — als Datensätze. */
 export function healthRecords(athlete: StoredAthlete): HealthRecord[] {
@@ -53,8 +54,14 @@ export function healthRecords(athlete: StoredAthlete): HealthRecord[] {
       data: { consents: h.consents, trainingKcalPerDay: h.trainingKcalPerDay },
     },
   ]
+  // Zurückgeholt zählt wie geändert: auf dem Server ist der Eintrag gelöscht.
+  const back = marksOf(athlete, false)
   const add = (kind: HealthKind, list: { id: string; updatedAt: string }[]) => {
-    for (const entry of list) out.push({ entryId: ID(kind, entry.id), kind, updatedAt: entry.updatedAt, data: entry })
+    for (const entry of list) {
+      const entryId = ID(kind, entry.id)
+      const at = back.get(entryId) ?? ''
+      out.push({ entryId, kind, updatedAt: at > entry.updatedAt ? at : entry.updatedAt, data: entry })
+    }
   }
   add('lab', h.labs)
   add('symptom', h.symptoms)
@@ -66,41 +73,23 @@ export function healthRecords(athlete: StoredAthlete): HealthRecord[] {
   return out
 }
 
-export interface RemoteHealthRow {
-  athlete_id: string
-  entry_id: string
-  payload: string
-  device_id?: string
-  updated_at?: string
-  deleted_at?: string | null
-}
+/**
+ * Was zu schreiben ist: was sich hier seit dem letzten Abgleich geändert hat —
+ * oder alles, wenn es noch keinen gab. `lastRun` ist der Beginn des letzten
+ * Laufs nach der Uhr dieses Geräts, wie die Zeitstempel der Datensätze.
+ */
+export const planHealthPush = (records: HealthRecord[], lastRun: string | null): HealthRecord[] => records.filter((r) => lastRun == null || r.updatedAt == null || r.updatedAt > lastRun)
 
 /**
- * Was zu schreiben ist.
+ * Was hier ausdrücklich gelöscht wurde: Kennung und Zeitpunkt nach der Uhr
+ * dieses Geräts.
  *
- *   upserts     Datensätze, die sich seit dem letzten Abgleich geändert
- *               haben — oder alle, wenn es noch keinen gab.
- *   tombstones  Kennungen, die der Server VOR dem letzten Abgleich hatte und
- *               die lokal fehlen. Was er NACH dem letzten Abgleich bekam und
- *               lokal fehlt, ist neu von einem anderen Gerät.
- *
- * Der Grabstein ist hier besonders wichtig: Ein Widerruf der Einwilligung
- * löscht die Kategorie lokal, und genau dieser Vergleich trägt die Löschung
- * zum Server und von dort auf jedes andere Gerät.
+ * Gelesen wird das allein an den Löschmarken des Bestands. Dass ein Eintrag
+ * nur fehlt, heisst nichts: das Gerät kann leer sein oder eine ältere
+ * Zweitschrift tragen, und niemand hat dort etwas gelöscht.
  */
-export function planHealthPush(
-  records: HealthRecord[],
-  remote: RemoteHealthRow[],
-  athleteId: string,
-  lastSyncedAt: string | null,
-): { upserts: HealthRecord[]; tombstones: string[] } {
-  const localIds = new Set(records.map((r) => r.remoteId ?? r.entryId))
-  const upserts = records.filter((r) => lastSyncedAt == null || r.updatedAt == null || r.updatedAt > lastSyncedAt)
-  const tombstones = remote
-    .filter((r) => r.athlete_id === athleteId && !r.deleted_at && !localIds.has(r.entry_id))
-    .filter((r) => lastSyncedAt != null && typeof r.updated_at === 'string' && r.updated_at <= lastSyncedAt)
-    .map((r) => r.entry_id)
-  return { upserts, tombstones }
+export function deletedEntries(athlete: StoredAthlete): Map<string, string> {
+  return marksOf(athlete, true)
 }
 
 /** Ein entschlüsselter Datensatz vom Server, mitsamt seiner Zeile. */

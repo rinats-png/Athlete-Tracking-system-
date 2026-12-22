@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { build, type Plugin } from 'vite'
 import type { Route } from '@playwright/test'
+import type { HealthKeys } from '../src/lib/health/crypto'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
 import { stubSession } from './helpers'
@@ -39,6 +40,8 @@ const ohneIndexedDb: Plugin = {
          export const markBackupNewer = () => {}
          export const clearBackupNewer = () => {}
          export const isBackupNewer = () => false
+         export const getHealthKey = async () => null
+         export const putHealthKey = async () => true
          export const recoverFromBackup = async () => null`,
 }
 
@@ -219,6 +222,20 @@ export class Geraet {
 
   sync() {
     return this.k.syncOnce(this.target)
+  }
+
+  /** Der verschlüsselte Abgleich der Gesundheitsschicht, wie ihn das Gesundheitsprofil auslöst. */
+  syncHealth(key: HealthKeys) {
+    return this.k.syncHealthOnce(this.data, key, (id, incoming) => {
+      let changed = 0
+      this.act((d) => ({ ...d, athletes: d.athletes.map((a) => {
+        if (a.id !== id) return a
+        const r = this.k.mergeHealth(a, incoming)
+        changed += r.changed
+        return r.athlete
+      }) }))
+      return changed
+    })
   }
 
   decide(c: Parameters<Kern['resolveConflict']>[1], choice: Parameters<Kern['resolveConflict']>[2]) {
