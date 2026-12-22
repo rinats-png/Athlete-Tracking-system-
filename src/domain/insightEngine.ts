@@ -9,7 +9,7 @@ import { DURABILITY_RULES } from '@/domain/durability'
 import { RACE_SIM_RULES } from '@/domain/raceSim'
 import { FUELING_RULES } from '@/domain/fueling'
 import { confidenceLabel, type ConfidenceLabel } from '@/domain/metricContract'
-import { daysOutside, readinessContext } from '@/domain/readinessContext'
+import { daysOutside, median, readinessContext } from '@/domain/readinessContext'
 import { blockCompare, exerciseSummary } from '@/domain/training'
 import type {
   StoredAssessment,
@@ -295,7 +295,8 @@ const performancePr: InsightRule = {
  */
 const performanceRegression: InsightRule = {
   id: 'performance_regression',
-  version: '1.1.0',
+  // 1.1.1: Median bei gerader Anzahl als Mittel der beiden mittleren (vorher der obere).
+  version: '1.1.1',
   category: 'performance',
   severity: 'notice',
   cooldownDays: 21,
@@ -311,8 +312,7 @@ const performanceRegression: InsightRule = {
       const typical = typicalErrorPercent(series.slice(0, -2), slug)
       if (typical == null) continue
       const detectable = typical * DETECTION_FACTOR
-      const baseline = series.slice(0, -2).map((r) => r.score as number)
-      const ref = baseline.slice().sort((a, b) => a - b)[Math.floor(baseline.length / 2)]
+      const ref = median(series.slice(0, -2).map((r) => r.score as number))
       if (!ref) continue
       const worseBy = (r: StoredResult) => {
         const raw = (((r.score as number) - ref) / Math.abs(ref)) * 100
