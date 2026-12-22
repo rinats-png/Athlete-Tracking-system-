@@ -1,0 +1,15 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p20,2,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p30,3,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p40,5,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p50,7,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p60,8,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p70,10,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p80,11,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p90,13,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p95,15,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,w,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",11927,p90,2,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,w,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",11927,p95,4,wdh,10.1007/s00421-021-04784-4,"Online Resource 6 (MOESM2), Pull-ups"
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,median,7,wdh,10.1007/s00421-021-04784-4,Tab. 1
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p25,3,wdh,10.1007/s00421-021-04784-4,Tab. 1
+pull_up_max_reps,m,17-21,"Musterungsbewerber Norwegen (Obergriff, Balken)",18847,p75,10,wdh,10.1007/s00421-021-04784-4,Tab. 1

@@ -1,0 +1,5 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+marathon_finish_time,m,alle,"Finisher Berlin-Marathon 2008-2018 (offizielle Zeiten, Zeitlimit 6:15)",294200,mittel,4:02:41,h:mm:ss,10.3390/ijerph16112022,"Abschnitt 3 Results, erster Absatz"
+marathon_finish_time,m,alle,"Finisher Berlin-Marathon 2008-2018 (offizielle Zeiten, Zeitlimit 6:15)",294200,sd,0:41:42,h:mm:ss,10.3390/ijerph16112022,"Abschnitt 3 Results, erster Absatz"
+marathon_finish_time,w,alle,"Finisher Berlin-Marathon 2008-2018 (offizielle Zeiten, Zeitlimit 6:15)",93022,mittel,4:28:37,h:mm:ss,10.3390/ijerph16112022,"Abschnitt 3 Results, erster Absatz"
+marathon_finish_time,w,alle,"Finisher Berlin-Marathon 2008-2018 (offizielle Zeiten, Zeitlimit 6:15)",93022,sd,0:39:41,h:mm:ss,10.3390/ijerph16112022,"Abschnitt 3 Results, erster Absatz"
