@@ -5548,7 +5548,7 @@
     "boundsNote": "Si se deja vacío, rige el tope sin regla (±{{pct}} % del valor original). Los límites se guardan con el plan.",
     "min": "mín.",
     "max": "máx.",
-    "none": "No es posible ningún cambio: {{n}} posiciones están en su límite, {{open}} no tienen rango en su regla.",
+    "none": "No es posible ningún cambio. En el límite: {{n}} (sin ajuste propio, como máximo un 30 % respecto al plan original; en «Límites propios por posición» puedes permitir más). Sin rango en la regla: {{open}}.",
     "preview": "{{n}} cambios; {{limit}} posiciones se mantienen porque están en su límite.",
     "bound": {
       "rule": "rango de la regla «{{rule}}» {{min}}–{{max}}, sin revisar",

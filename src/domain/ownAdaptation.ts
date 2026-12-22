@@ -106,8 +106,9 @@ export function originalValue(block: StoredTrainingBlock, sessionId: string, par
 
 /** Kappung ohne Regel um den ursprünglichen Wert. */
 export function capRange(original: number, field: OwnField): Range {
-  // Nach innen gerundet: bei wenigen Sätzen lieber nicht ändern als die Zusage brechen (2 → 3 wären +50 %).
-  const lo = Math.max(HARD[field][0], Math.ceil((original * (100 - OWN_CAP_PCT)) / 100))
+  // Oben nach innen gerundet: bei wenigen Sätzen lieber nicht erhöhen als die Zusage brechen (2 → 3 wären +50 %).
+  // Unten bleibt immer ein Schritt möglich (nach Schmerz muss leichter gehen).
+  const lo = Math.max(HARD[field][0], Math.min(Math.ceil((original * (100 - OWN_CAP_PCT)) / 100), original - 1))
   const hi = Math.min(HARD[field][1], Math.floor((original * (100 + OWN_CAP_PCT)) / 100))
   return [lo, Math.max(lo, hi)]
 }

@@ -5548,7 +5548,7 @@
     "boundsNote": "Leer gelassen gilt die Kappung ohne Regel (±{{pct}} % um den ursprünglichen Wert). Die Grenzen werden mit dem Plan gespeichert.",
     "min": "min.",
     "max": "max.",
-    "none": "Keine Änderung möglich: {{n}} Positionen stehen an ihrer Grenze, {{open}} haben keine Spanne in ihrer Regel.",
+    "none": "Keine Änderung möglich. An der Grenze: {{n}} (ohne eigene Vorgabe höchstens 30 % vom ursprünglichen Plan; unter «Eigene Grenzen je Position» kannst du mehr zulassen). Ohne Spanne in der Regel: {{open}}.",
     "preview": "{{n}} Änderungen; {{limit}} Positionen bleiben, weil sie an ihrer Grenze stehen.",
     "bound": {
       "rule": "Spanne der Regel «{{rule}}» {{min}}–{{max}}, ungeprüft",

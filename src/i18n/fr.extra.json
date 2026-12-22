@@ -5548,7 +5548,7 @@
     "boundsNote": "Laissé vide, le plafond sans règle s’applique (±{{pct}} % autour de la valeur d’origine). Les limites sont enregistrées avec le plan.",
     "min": "min",
     "max": "max",
-    "none": "Aucune modification possible : {{n}} positions sont à leur limite, {{open}} n’ont pas de plage dans leur règle.",
+    "none": "Aucune modification possible. À la limite : {{n}} (sans réglage de ta part, au plus 30 % par rapport au plan d’origine ; sous « Tes limites par position », tu peux autoriser plus). Sans plage dans la règle : {{open}}.",
     "preview": "{{n}} modifications ; {{limit}} positions restent, car elles sont à leur limite.",
     "bound": {
       "rule": "plage de la règle « {{rule}} » {{min}}–{{max}}, non vérifiée",

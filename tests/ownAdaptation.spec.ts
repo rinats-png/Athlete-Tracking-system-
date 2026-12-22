@@ -53,10 +53,12 @@ test.describe('Anpassung eigener Pläne', () => {
     expect(p20.changes.find((c) => c.sessionId === 's1')).toMatchObject({ field: 'sets', from: '4', to: '5' })
     const m20 = proposeOwnAdjustment(vier, -20, { today, bounds: {}, rules })
     expect(m20.changes.find((c) => c.sessionId === 's1')).toMatchObject({ field: 'sets', from: '4', to: '3' })
-    // Bei 3 Sätzen wäre ein Satz ±33 %: die Position bleibt und wird als «an der Grenze» gezählt.
+    // Bei 3 Sätzen wäre ein Satz mehr +33 %: die Position bleibt und wird als «an der Grenze» gezählt.
     const drei = proposeOwnAdjustment(b, 20, { today, bounds: {}, rules })
     expect(drei.changes.find((c) => c.sessionId === 's1')).toBeUndefined()
     expect(drei.atLimit).toBeGreaterThan(0)
+    // Weniger bleibt möglich: nach gemeldetem Schmerz muss leichter gehen.
+    expect(proposeOwnAdjustment(b, -20, { today, bounds: {}, rules }).changes.find((c) => c.sessionId === 's1')).toMatchObject({ from: '3', to: '2' })
     // −30 hieße 4 → 2 Sätze: unter der Kappung (3–5), die Position bleibt.
     const m30 = proposeOwnAdjustment(vier, -30, { today, bounds: {}, rules })
     expect(m30.changes.find((c) => c.sessionId === 's1')).toBeUndefined()
@@ -160,8 +162,8 @@ test.describe('Anpassung eigener Pläne', () => {
 })
 
 test('M-C13: bei kleinen Werten lieber nicht ändern als mehr als 30 %', () => {
-  expect(capRange(2, 'reps')).toEqual([2, 2])
-  expect(capRange(3, 'sets')).toEqual([3, 3])
+  expect(capRange(2, 'reps')).toEqual([1, 2])
+  expect(capRange(3, 'sets')).toEqual([2, 3])
   expect(capRange(10, 'reps')).toEqual([7, 13])
   expect(capRange(45, 'durationMin')).toEqual([32, 58])
 })

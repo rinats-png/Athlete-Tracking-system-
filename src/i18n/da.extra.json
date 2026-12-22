@@ -5548,7 +5548,7 @@
     "boundsNote": "Står feltet tomt, gælder loftet uden regel (±{{pct}} % omkring den oprindelige værdi). Grænserne gemmes sammen med planen.",
     "min": "min.",
     "max": "maks.",
-    "none": "Ingen ændring mulig: {{n}} positioner er ved deres grænse, {{open}} har intet interval i deres regel.",
+    "none": "Ingen ændring mulig. Ved grænsen: {{n}} (uden egen indstilling højst 30 % fra den oprindelige plan; under »Egne grænser pr. position« kan du tillade mere). Uden interval i reglen: {{open}}.",
     "preview": "{{n}} ændringer; {{limit}} positioner bliver, fordi de er ved deres grænse.",
     "bound": {
       "rule": "interval for reglen »{{rule}}« {{min}}–{{max}}, ikke kontrolleret",

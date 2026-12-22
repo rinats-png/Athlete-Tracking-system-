@@ -5548,7 +5548,7 @@
     "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna sparas med planen.",
     "min": "min",
     "max": "max",
-    "none": "Ingen ändring möjlig: {{n}} positioner är vid sin gräns, {{open}} har inget intervall i sin regel.",
+    "none": "Ingen ändring möjlig. Vid gränsen: {{n}} (utan egen inställning högst 30 % från den ursprungliga planen; under ”Egna gränser per position” kan du tillåta mer). Utan intervall i regeln: {{open}}.",
     "preview": "{{n}} ändringar; {{limit}} positioner blir kvar eftersom de är vid sin gräns.",
     "bound": {
       "rule": "intervall för regeln ”{{rule}}” {{min}}–{{max}}, ogranskad",

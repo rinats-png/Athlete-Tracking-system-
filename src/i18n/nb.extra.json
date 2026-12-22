@@ -5548,7 +5548,7 @@
     "boundsNote": "Står feltet tomt, gjelder taket uten regel (±{{pct}} % rundt den opprinnelige verdien). Grensene lagres sammen med planen.",
     "min": "min.",
     "max": "maks.",
-    "none": "Ingen endring mulig: {{n}} posisjoner er ved grensen sin, {{open}} har ikke noe intervall i regelen sin.",
+    "none": "Ingen endring mulig. Ved grensen: {{n}} (uten egen innstilling høyst 30 % fra den opprinnelige planen; under «Egne grenser per posisjon» kan du tillate mer). Uten intervall i regelen: {{open}}.",
     "preview": "{{n}} endringer; {{limit}} posisjoner blir, fordi de er ved grensen sin.",
     "bound": {
       "rule": "intervall for regelen «{{rule}}» {{min}}–{{max}}, ikke kontrollert",
