@@ -17,9 +17,14 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Referenzdatenbank ([Übersicht](forschung/referenzdb/README.md)): 704 Kraftdreikampf-Gruppen doppelt gerechnet und unabhängig nachgerechnet (KI, keine Fachprüfung), noch nicht in der App. Rohdaten nur in flüchtigen Cloud-Containern, per `scripts/referenzdb/laden.py` neu ladbar, läuft monatlich mit. Dauerhafter privater Ablageort? | Einbau: Sitzung Referenzen; Ablageort: Betreiber |
 | Sprintdaten Olympiatoppen: Das Archiv nennt CC0, der Artikel sagt, die Daten gehörten dem Verband und seien nicht weiterzugeben. Werte zurückgehalten, im aktuellen Stand gelöscht. In der öffentlichen Historie eines Arbeitszweigs stehen noch zusammengefasste Sprintwerte und zwei Personenkennungen aus Forschungsdaten (ohne Namen). Entfernen ginge nur durch Umschreiben der Historie oder Löschen des Zweigs | Betreiber |
 | Kraftdreikampf (OpenPowerlifting): Das Projekt gibt die Daten gemeinfrei, sammelt sie aber von Verbänden, deren Rechte nicht geprüft sind. Betrifft auch die schon eingebauten Werte aus van den Hoek 2024 | rechtliche Prüfung |
-| Vergleichswerte aus offiziellen Ranglisten (HYROX, Schwimmen Born 2022) nutzen, wenn nur der Artikel frei lizenziert ist? Bis dahin gesperrt; bei einem Ja kämen 6 Schwimmtests als Orientierung dazu | Betreiber, rechtliche Prüfung |
+| Vergleichswerte aus offiziellen Ranglisten (HYROX, Schwimmen Born 2022) nutzen, wenn nur der Artikel frei lizenziert ist? Bis dahin gesperrt und aus dem aktuellen Dateistand entfernt; bei einem Ja kämen 6 Schwimmtests als Orientierung dazu | Betreiber, rechtliche Prüfung |
 | Mindestgrösse einer Vergleichsgruppe. Vorläufig: Median und Quartile ab 120 Personen, P10/P90 ab 400. Gruppen mit 20–29 Personen als blosse Orientierung zeigen? (14 publizierte Kampfsportwerte hängen daran) | Betreiber |
-| Kiosk und Gruppentest: Griffkraft ab 18 braucht die Angabe stehend oder sitzend, sonst kein Vergleich (`tests/umbau-coach-reste.spec.ts:86` rot) | Sitzung Korrekturen |
+| Kiosk-Prüffall `tests/umbau-coach-reste.spec.ts:86` rot: Die Haltung (stehend oder sitzend) ist im Kiosk wählbar, der Fall wählt sie nicht | Sitzung Korrekturen |
+| Einzeln gelöschte Gesundheitseinträge werden auf dem Server nicht gelöscht | Abgleich, vor dem Einbau |
+| Gruppentest (Trainingsnachbesserung, bereits integriert): falsches Messverfahren nach Datumswechsel, Eingabe «8-10» wird zu 100 | Sitzung Training, läuft |
+| Wiedereinstieg nach Verletzung: 8 Wege nur teilweise belegt, Kreuzband-Karte falsch; nur Entwurf, keine Oberfläche. Speicherort, Einwilligung, Sichtbarkeit und rechtliche Einordnung offen | Betreiber, Fachperson |
+| Kampfzeiten der Verbände: starten neutral mit 3×3:00, weil die Seiten das Auslesen untersagen oder ungeprüft sind. Von Hand nachtragen? | Betreiber |
+| Öffentlichen Arbeitszweig der Leistungsdaten löschen (alte Zwischenstände mit Sprintwerten und Kennungen)? Aktuelle Dateien sind in der Integration | Betreiber |
 | Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
 | Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
 | Messfehler aller 160 Tests geprüft (`docs/forschung/messfehler/`): 9 Werte für 7 Tests könnten ein Urteil vor der 5. Messung tragen, nur mit Auflagen; für 77 Tests keine passende Quelle. Vorher muss die App das Messverfahren beim Messfehler prüfen | Sitzung Korrekturen, dann Einbau |
@@ -66,7 +71,7 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
-## Stand 22.12. — Gegenprüfung der Referenzdatenbank, Zwischenstand (Zweig `cloud/s-wissenschaft-ad`)
+## Stand 22.12. — Gegenprüfung der Referenzdatenbank (Zweig `cloud/s-wissenschaft-ad`)
 
 Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Freigabe). Schwimmen, Sprunghöhe, Kraftdreikampf und Sportstudierende stimmen in der Nachrechnung.
 
@@ -74,7 +79,10 @@ Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Fre
 |---|---|
 | Sprintwerte mit ungeklärten Rechten stehen noch in der Historie von `cloud/r-daten-leistung` (Commit `49ebd65`). Vor einem Merge klären, wie sie draussen bleiben | Entscheidung des Nutzers |
 | Schwimmen und HYROX: Artikel frei, Ausgangsdaten aus Ranglisten mit ungeklärten Bedingungen. Beide Fälle gleich entscheiden | Entscheidung des Nutzers |
-| Gruppen mit 20 bis 29 Personen (Illinois, Ruffier-Dickson, drei wartende Kampfsportdateien): zeigen oder nicht? | Entscheidung des Nutzers |
+| Gruppen mit 20 bis 29 Personen (Judo, Illinois, Ruffier-Dickson): zeigen oder nicht? | Entscheidung des Nutzers |
+| BJJ (44) und Ringen (49) aus je zwei berichteten Gruppen zusammenrechnen und als solche kennzeichnen? | Entscheidung des Nutzers |
+| `bw-senioren-taiwan` neu bewerten (Griffkraft ab 55 Jahren übersehen); `hausvorschlag` bei publizierten Werten klären | Datensitzung Bewegung |
+| Copyleft-Angabe bei sechs Einträgen im Verzeichnis Leistung angleichen | Datensitzung Leistung |
 | Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
 
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
