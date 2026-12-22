@@ -529,7 +529,9 @@
     "soloTitle": "Le test de groupe appartient au mode entraîneur",
     "soloBody": "En mode entraîneur, tu gères plusieurs athlètes et peux les tester à une station, à tour de rôle.",
     "toKiosk": "Saisir en mode kiosque",
-    "otherMethod": "Méthode de mesure différente ou manquante, non prise en compte"
+    "otherMethod": "Méthode de mesure différente ou manquante, non prise en compte",
+    "openFields_one": "Champs obligatoires restants : {{count}}",
+    "openFields_other": "Champs obligatoires restants : {{count}}"
   },
   "coachDash": {
     "title": "Espace entraîneur",

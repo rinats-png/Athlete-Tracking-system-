@@ -529,7 +529,9 @@
     "soloTitle": "El test de grupo pertenece al modo entrenador",
     "soloBody": "En modo entrenador gestionas varios atletas y puedes testarlos por turnos en una estación.",
     "toKiosk": "Registrar en modo quiosco",
-    "otherMethod": "Método de medición distinto o no indicado, no incluido"
+    "otherMethod": "Método de medición distinto o no indicado, no incluido",
+    "openFields_one": "Campos obligatorios pendientes: {{count}}",
+    "openFields_other": "Campos obligatorios pendientes: {{count}}"
   },
   "coachDash": {
     "title": "Área de entrenador",

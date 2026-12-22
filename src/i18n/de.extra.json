@@ -529,7 +529,9 @@
     "soloTitle": "Der Gruppentest gehört zum Trainermodus",
     "soloBody": "Im Trainermodus verwaltest du mehrere Athleten und kannst sie an einer Station nacheinander testen.",
     "toKiosk": "Im Kiosk-Modus erfassen",
-    "otherMethod": "Andere oder fehlende Messmethode, nicht eingerechnet"
+    "otherMethod": "Andere oder fehlende Messmethode, nicht eingerechnet",
+    "openFields_one": "Offene Pflichtfelder: {{count}}",
+    "openFields_other": "Offene Pflichtfelder: {{count}}"
   },
   "coachDash": {
     "title": "Trainerbereich",

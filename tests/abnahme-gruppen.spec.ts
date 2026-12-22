@@ -366,7 +366,6 @@ async function abgeschnitten(page: Page, sel: string) {
 }
 
 test('Lange gleiche Namen bei 320 px: die Kennung bleibt sichtbar', async ({ page }) => {
-  test.fail(true, 'Mangel A13-3: Namen werden mit Auslassung gekürzt, die unterscheidende Kennung am Ende verschwindet')
   const basis = bestand(14, { namen: (i) => `Maximiliane Alexandra Mustermann-Beispiel` + (i > 11 ? ` ${i}` : '') })
   basis.testDays = [testTag(team(basis).map((a) => a.id)) as unknown as StoredTestDay]
   await openStore(page, basis)
@@ -587,10 +586,27 @@ test('Ohne Netz: Gruppentest und Kiosk speichern bei 250 Personen', async ({ pag
 test.beforeAll(() => mkdirSync(BILDER, { recursive: true }))
 
 test('Kiosk bei 320 px mit langen Namen: kein waagrechtes Rollen', async ({ page }) => {
-  test.fail(true, 'Mangel A13-5: ein langer Name macht die Kiosk-Liste breiter als den Bildschirm')
   await openStore(page, bestand(14, { namen: (i) => `Maximiliane Alexandra Mustermann-Beispiel ${i}` }))
   await page.setViewportSize({ width: 320, height: 700 })
   await geh(page, '/trainer/kiosk?test=grip_strength')
   await expect(page.getByTestId('kiosk-list').getByRole('button')).toHaveCount(14)
   expect(await quer(page)).toBeLessThanOrEqual(1)
+})
+
+test('A13-3: 12 gleiche lange Namen bei 320 px – die Kennung ist überall ganz zu lesen', async ({ page }) => {
+  const name = 'Maximiliane Alexandra Mustermann-Beispielhausen'
+  const store = bestand(12, { namen: () => name })
+  const ids = store.athletes.filter((a) => !a.isSelf && !a.archived).map((a) => a.id)
+  await openStore(page, bestand(12, { namen: () => name, testDays: [testTag(ids)] }))
+  await page.setViewportSize({ width: 320, height: 700 })
+  for (const pfad of ['/trainer/kiosk?test=grip_strength', '/trainer/testtag/tag-1', '/trainer/gruppentest?test=grip_strength']) {
+    await geh(page, pfad)
+    // Jedes Vorkommen einer Kennung: weder abgeschnitten noch rechts aus dem Bild.
+    const schlecht = await page.locator('main span, main p').evaluateAll((els) =>
+      els.filter((e) => e.children.length === 0 && /#[0-9A-Z]{4}/.test(e.textContent ?? '')).filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth).length)
+    const gefunden = await page.locator('main').getByText(/#[0-9A-Z]{4}/).count()
+    expect(gefunden, pfad).toBeGreaterThanOrEqual(12)
+    expect(schlecht, pfad).toBe(0)
+    expect(await quer(page), pfad).toBeLessThanOrEqual(1)
+  }
 })
