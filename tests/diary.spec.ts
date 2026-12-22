@@ -105,6 +105,17 @@ test.describe('Rechnung, geprüft gegen den Testbericht v4.0.0', () => {
     expect(acuteChronic(full, '2026-01-28')).toBeCloseTo(1, 5)
   })
 
+  test('das Belastungsverhältnis braucht vier Wochen Aufzeichnung, nicht nur 14 Einträge', () => {
+    const days = (n: number, from: number) => Array.from({ length: n }, (_, i) =>
+      entry(new Date(Date.UTC(2026, 0, from + i)).toISOString().slice(0, 10), { sessions: [session(60, 5)] }))
+    // Zwei Wochen lückenlos: die zwei Wochen davor sind nicht beobachtet, nicht trainingsfrei.
+    expect(acuteChronic(days(14, 15), '2026-01-28')).toBeNull()
+    // Erster Eintrag am ersten Tag des Fensters, dazwischen Ruhetage ohne Eintrag.
+    expect(acuteChronic([...days(1, 1), ...days(14, 15)], '2026-01-28')).not.toBeNull()
+    // Ältere Einträge belegen die Aufzeichnung ebenso.
+    expect(acuteChronic([...days(1, -20), ...days(14, 15)], '2026-01-28')).not.toBeNull()
+  })
+
   test('Vollständigkeit: Check-in-Grafiken!M13 = 0,9643 bei einer Lücke in 28 Tagen', () => {
     const entries: StoredDiaryEntry[] = []
     for (let i = 0; i < 28; i++) {

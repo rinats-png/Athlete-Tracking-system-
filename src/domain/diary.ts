@@ -140,11 +140,15 @@ export function loadSum(entries: StoredDiaryEntry[], endDay: string, days = 7): 
  * workload ratio ist umstritten; als Vorhersage von Verletzungen taugt er
  * nicht. Als Beschreibung — «diese Woche war das 1,4-fache deiner letzten
  * vier» — ist er ehrlich und nützlich. Null, solange keine vier Wochen da
- * sind: ein Quotient aus drei Tagen wäre Zahlenzauber.
+ * sind: ein Quotient aus drei Tagen wäre Zahlenzauber. Vier Wochen heisst,
+ * der erste Eintrag liegt mindestens so weit zurück; ein Ruhetag ohne Eintrag
+ * zählt als null, die Zeit vor dem ersten Eintrag ist dagegen unbekannt.
  */
 export const CHRONIC_DAYS = 28
 export const ACUTE_DAYS = 7
 export function acuteChronic(entries: StoredDiaryEntry[], endDay: string): number | null {
+  const windowStart = shiftDay(endDay, 1 - CHRONIC_DAYS)
+  if (!entries.some((e) => e.day <= windowStart)) return null
   const chronicEntries = window(entries, endDay, CHRONIC_DAYS).filter((w) => w.entry != null)
   if (chronicEntries.length < CHRONIC_DAYS * 0.5) return null
   const chronic = loadSum(entries, endDay, CHRONIC_DAYS) / CHRONIC_DAYS

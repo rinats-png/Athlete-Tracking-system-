@@ -2102,6 +2102,7 @@
       "perHour": "{{value}} g/h",
       "below": "unter der Spanne",
       "sweat": "Schweissrate {{rate}} l/h, Masseverlust {{loss}} %",
+      "massLoss": "Masseverlust {{loss}} %",
       "lossAbove2": "über 2 % der Körpermasse",
       "gi": "Magen-Darm {{score}} von 3",
       "source": "Spannen nach Thomas et al. (2016) und Jeukendrup (2014); 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Schweissrate und die 2-%-Marke nach Sawka et al. (2007, ACSM). Urin und Atemwasser sind nicht abgezogen.",

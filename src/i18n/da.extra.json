@@ -2102,6 +2102,7 @@
       "perHour": "{{value}} g/t",
       "below": "under spændet",
       "sweat": "Svedrate {{rate}} l/t, massetab {{loss}} %",
+      "massLoss": "Massetab {{loss}} %",
       "lossAbove2": "over 2 % af kropsmassen",
       "gi": "Mave-tarm {{score}} af 3",
       "source": "Spænd efter Thomas et al. (2016) og Jeukendrup (2014); 90 g/t forudsætter glukose-fruktose-blandinger og tilvænning. Svedrate og 2-%-grænsen efter Sawka et al. (2007, ACSM). Urin og vand fra åndedrættet er ikke fratrukket.",

@@ -2102,6 +2102,7 @@
       "perHour": "{{value}} g/h",
       "below": "onder het bereik",
       "sweat": "Zweetsnelheid {{rate}} l/h, massaverlies {{loss}} %",
+      "massLoss": "Massaverlies {{loss}} %",
       "lossAbove2": "meer dan 2 % van de lichaamsmassa",
       "gi": "Maag-darm {{score}} van 3",
       "source": "Bereiken volgens Thomas et al. (2016) en Jeukendrup (2014); 90 g/h veronderstelt glucose-fructosemengsels en gewenning. Zweetsnelheid en de 2-%-grens volgens Sawka et al. (2007, ACSM). Urine en ademvocht zijn niet afgetrokken.",

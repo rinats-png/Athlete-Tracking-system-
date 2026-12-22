@@ -2102,6 +2102,7 @@
       "perHour": "{{value}} g/h",
       "below": "under intervallet",
       "sweat": "Svetthastighet {{rate}} l/h, viktförlust {{loss}} %",
+      "massLoss": "Viktförlust {{loss}} %",
       "lossAbove2": "över 2 % av kroppsvikten",
       "gi": "Mag-tarm {{score}} av 3",
       "source": "Intervall enligt Thomas et al. (2016) och Jeukendrup (2014); 90 g/h förutsätter glukos-fruktosblandningar och tillvänjning. Svetthastighet och 2 %-gränsen enligt Sawka et al. (2007, ACSM). Urin och vatten i utandningsluften är inte fråndragna.",

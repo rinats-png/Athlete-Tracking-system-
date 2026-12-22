@@ -2102,6 +2102,7 @@
       "perHour": "{{value}} g/h",
       "below": "sous la fourchette",
       "sweat": "Taux de sudation {{rate}} l/h, perte de masse {{loss}} %",
+      "massLoss": "Perte de masse {{loss}} %",
       "lossAbove2": "plus de 2 % de la masse corporelle",
       "gi": "Troubles digestifs {{score}} sur 3",
       "source": "Fourchettes selon Thomas et al. (2016) et Jeukendrup (2014) ; 90 g/h supposent des mélanges glucose-fructose et une accoutumance. Taux de sudation et seuil de 2 % selon Sawka et al. (2007, ACSM). L'urine et l'eau respiratoire ne sont pas déduites.",

@@ -2102,6 +2102,7 @@
       "perHour": "{{value}} g/h",
       "below": "below the range",
       "sweat": "Sweat rate {{rate}} l/h, mass loss {{loss}} %",
+      "massLoss": "Mass loss {{loss}} %",
       "lossAbove2": "over 2 % of body mass",
       "gi": "Gastrointestinal {{score}} of 3",
       "source": "Ranges after Thomas et al. (2016) and Jeukendrup (2014); 90 g/h presupposes glucose–fructose mixtures and gut training. Sweat rate and the 2 % mark after Sawka et al. (2007, ACSM). Urine and respiratory water are not subtracted.",
