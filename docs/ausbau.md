@@ -108,7 +108,8 @@ und Ist stehen in getrennten Spalten.* Übersetzt in Kydons Sprache:
 
 > Die App rechnet einen **Referenzwert** nach einer benannten Formel mit
 > benannter Quelle und benanntem Fehler — «Grundumsatz nach Mifflin-St Jeor,
-> 1990, Schätzfehler etwa ±10 %» — und stellt daneben, was tatsächlich
+> 1990, bei Sportlern nur in rund der Hälfte der Fälle auf ±10 % genau» (nur
+> für belegt Erwachsene) — und stellt daneben, was tatsächlich
 > gegessen wurde. Sie sagt nie «iss 3.265 kcal». Sie sagt: «Die Formel
 > schätzt 3.265 kcal. Du lagst im Schnitt bei 2.398. Dein beobachteter
 > Umsatz über 28 Tage liegt bei 2.909.»
@@ -592,7 +593,8 @@ er weh tut, ist keiner mehr — deshalb steht das hier und nicht im Code.
   sofort neben dem Satz, «Satz wiederholen» kopiert den letzten.
 - Rechnung geprüft gegen den Testbericht: e1RM Epley mit RIR 108 kg
   (`Trainingslog!J5`), Sätze je Primärmuskel 6 (`Muskelvolumen!V5`).
-  Blockvergleich 4 gegen 4 Wochen sagt «unverändert», nie «Plateau brechen».
+  Blockvergleich 4 gegen 4 Wochen nennt «über»/«unter» erst jenseits der
+  eigenen Schwankung (change.ts), nie «Plateau brechen».
 - Eine Wahrheit für die Last: Dauer und RPE der Einheit erzeugen die
   Session-Last im Tagebuch desselben Tages (verknüpft über
   `diarySessionId`); Löschen nimmt sie mit.
@@ -603,8 +605,9 @@ er weh tut, ist keiner mehr — deshalb steht das hier und nicht im Code.
 
 - Die Signale des Coach-Cockpits v4 als Hinweise: Schlaf, Energie und
   Stress sieben gegen achtundzwanzig Tage, Gewichtsänderung je Woche,
-  Adhärenz, e1RM-Block unverändert, Datenlage dünn — jede Schwelle ein
-  Regler am Athleten, Startwerte aus v4. Ein Signal heisst hinschauen,
+  Adhärenz, Datenlage dünn — jede Schwelle ein Regler am Athleten,
+  Startwerte aus v4. Die Plateau-Meldung aus v4 ist entfernt: «kein
+  erkennbarer Unterschied» ist der Normalfall, kein Befund. Ein Signal heisst hinschauen,
   nicht handeln; keine Farbe, keine Rangfolge.
 - Das Decision-Log mit den Feldern aus v4 (Anlass, Bereich, Beobachtung,
   Entscheidung, Begründung, Erwartung, Überprüfen am, tatsächliche Wirkung,
@@ -631,7 +634,7 @@ er weh tut, ist keiner mehr — deshalb steht das hier und nicht im Code.
 - Nährwerte je 100 g liegen IN der Position: was gegessen wurde, ändert
   sich nicht rückwirkend, wenn die Quelle sich ändert (§89).
 - Referenz statt Ziel (Abschnitt 4 eingelöst): Grundumsatz Mifflin-St Jeor
-  mit Quelle und ±10 %, Gesamtumsatz mit PAL als Selbstauskunft, und der
+  mit Quelle und Hinweis zur Ungenauigkeit (nur ab 18), Gesamtumsatz mit PAL als Selbstauskunft, und der
   **beobachtete Umsatz** aus Zufuhr und Gewicht ab 14 Tagen — gemessen
   schlägt geschätzt. Der Bildschirm sagt «kein Ziel», und der Prüffall
   sucht nach «Ziel», «solltest», «iss».

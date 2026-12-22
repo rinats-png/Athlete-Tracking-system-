@@ -1213,17 +1213,20 @@ test.describe('Lauf', () => {
     runs.forEach((x, i) => (v[`run${i + 1}Seconds`] = x))
     HYROX_STATIONS.forEach((s, i) => (v[`${s}Seconds`] = st[i]))
     if (rox != null) v.roxzoneSeconds = rox
-    return result('hyrox_simulation', day, v)
+    // Die App speichert zu jeder vollständigen Simulation die Gesamtzeit als Wert.
+    return result('hyrox_simulation', day, v, { score: sum(Object.values(v)) })
   }
 
   test('C-35 HYROX-Aufschlüsselung und Kampfrunden', () => {
     const r = rng(44)
     const seen = new Set<string>()
-    for (let k = 0; k < 25; k++) {
-      const n = int(r, 0, 7)
-      const prior = [...Array(n)].map((_, p) => sim(add(TODAY, -100 + p), [...Array(8)].map(() => int(r, 240, 300)), [...Array(8)].map(() => int(r, 190, 215)), 300))
-      const runs = [...Array(8)].map(() => int(r, 240, 360))
+    for (let k = 0; k < 80; k++) {
+      const n = int(r, 0, 9)
       const st = [...Array(8)].map(() => int(r, 150, 280))
+      const prior = [...Array(n)].map((_, p) =>
+        sim(add(TODAY, -100 + p), [...Array(8)].map(() => int(r, 240, 300)), p === n - 1 && n >= 5 ? st.map((x) => x + int(r, -15, 15)) : [...Array(8)].map(() => int(r, 190, 215)), 300),
+      )
+      const runs = [...Array(8)].map(() => int(r, 240, 360))
       const rox = r() < 0.5 ? null : int(r, 100, 500)
       const b = hyroxBreakdown([sim(TODAY, runs, st, rox), ...prior])!
       const total = sum(runs) + sum(st) + (rox ?? 0)
@@ -1232,23 +1235,34 @@ test.describe('Lauf', () => {
       const slow = b.stations.filter((x) => x.verdict === 'slower').sort((x, y) => y.deltaPct! - x.deltaPct!)
       expect(b.ownLimiter).toBe(slow[0]?.station ?? null)
       near(b.runDecayPct, r1(((runs[6] + runs[7]) / (runs[0] + runs[1]) - 1) * 100), 0.051)
+      // Ab sechs Simulationen: Bezug ohne die zwei jüngsten, die zweitjüngste muss bestätigen.
+      const judged = n >= 5
+      const reference = judged ? prior.slice(0, -1) : prior
+      expect(b.priorSims).toBe(reference.length)
+      expect(b.confirmation?.resultId ?? null).toBe(judged ? prior[n - 1].id : null)
       b.stations.forEach((row, i) => {
         near(row.sharePct, r1((st[i] / total) * 100), 1e-9)
         if (n === 0) return expect(row.verdict).toBe('no_history')
-        const hist = prior.map((p) => p.values[`${HYROX_STATIONS[i]}Seconds`])
+        const at = (p: Any) => p.values[`${HYROX_STATIONS[i]}Seconds`] as number
+        const hist = reference.map(at)
         const m = med(hist)
-        near(row.deltaPct, r1(((st[i] - m) / m) * 100), 1e-9)
-        if (n < 4) return expect(row.detectablePct).toBeNull()
-        const lim = Math.max(3, ownLimit(hist.map((h: number) => (h / m) * 100)))
+        const pct = (s: number) => ((s - m) / m) * 100
+        near(row.deltaPct, r1(pct(st[i])), 1e-9)
+        if (!judged) {
+          expect(row.detectablePct).toBeNull()
+          return expect(row.verdict).toBe('within_noise')
+        }
+        const lim = Math.max(3, ownLimit(hist.map((h) => (h / m) * 100)))
         near(row.detectablePct, lim, 0.051)
-        const d = ((st[i] - m) / m) * 100
-        if (Math.abs(Math.abs(d) - lim) < 0.11) return
-        const want = d > lim ? 'slower' : d < -lim ? 'faster' : 'within_noise'
+        const both = [pct(st[i]), pct(at(prior[n - 1]))]
+        if (both.some((d) => Math.abs(Math.abs(d) - lim) < 0.02)) return
+        const want = both.every((d) => d > lim) ? 'slower' : both.every((d) => d < -lim) ? 'faster' : 'within_noise'
+        if (want === 'within_noise' && Math.abs(both[0]) > lim) seen.add('unbestätigt')
         seen.add(want)
         expect(row.verdict).toBe(want)
       })
     }
-    expect(seen.size).toBe(3)
+    expect([...seen].sort()).toEqual(['faster', 'slower', 'unbestätigt', 'within_noise'])
     expect(hyroxBreakdown([])).toBeNull()
     const c = combatBreakdown([result('combat_rounds', TODAY, { round1Actions: 40, round2Actions: 35, round3Actions: 31 })])!
     near(c.decayPct, 22.5, 1e-9)
@@ -1543,12 +1557,14 @@ test.describe('Ernährung', () => {
   test('C-48 Grundumsatz Mifflin-St Jeor und Gesamtumsatz × PAL', () => {
     for (let kg = 40; kg <= 140; kg += 10)
       for (let cm = 150; cm <= 200; cm += 10)
-        for (let age = 16; age <= 76; age += 15) {
+        for (const age of [18, 19, 33, 48, 63, 78]) {
           const male = 10 * kg + 6.25 * cm - 5 * age + 5
           near(bmrMifflin({ weightKg: kg, heightCm: cm, ageYears: age, sex: 'male' }), male, 1e-9)
           near(bmrMifflin({ weightKg: kg, heightCm: cm, ageYears: age, sex: 'female' }), male - 166, 1e-9)
           for (const pal of [1.2, 1.375, 1.55, 1.725, 1.9]) near(tdeeFromBmr(male, pal), Math.round(male * pal), 0)
         }
+    // Schutzregel: unter 18 keine Zahl, ab dem 18. Geburtstag wieder.
+    for (const age of [8, 16, 17]) for (const sex of ['male', 'female'] as const) expect(bmrMifflin({ weightKg: 70, heightCm: 180, ageYears: age, sex })).toBeNull()
     expect(bmrMifflin({ weightKg: 70, heightCm: 180, ageYears: 30, sex: 'other' })).toBeNull()
     expect(bmrMifflin({ weightKg: null, heightCm: 180, ageYears: 30, sex: 'male' })).toBeNull()
     expect(tdeeFromBmr(null, 1.5)).toBeNull()
@@ -1640,23 +1656,41 @@ test.describe('Training', () => {
     expect(sum(Object.values(per))).toBe(2)
   })
 
-  test('C-52 Blockvergleich: Mittel der Bestwerte 28 gegen 28 Tage, unter 1 % unverändert', () => {
-    const block = (cur: number[], prev: number[]) =>
-      tr.blockCompare([...cur.map((v, i) => workout(add(TODAY, -i * 9), [set(v, 1)])), ...prev.map((v, i) => workout(add(TODAY, -28 - i * 9), [set(v, 1)]))], 'back_squat', TODAY)
+  test('C-52 Blockvergleich: beste Werte je Trainingstag, Unterschied erst über der eigenen Schwankung', () => {
+    const block = (cur: number[], prev: number[], extra: Any[] = []) =>
+      tr.blockCompare([...extra, ...cur.map((v, i) => workout(add(TODAY, -i * 5), [set(v, 1)])), ...prev.map((v, i) => workout(add(TODAY, -28 - i * 3), [set(v, 1)]))], 'back_squat', TODAY)
     const r = rng(62)
-    for (let k = 0; k < 100; k++) {
-      const c = [...Array(int(r, 2, 3))].map(() => int(r, 90, 110))
-      const p = [...Array(int(r, 2, 3))].map(() => int(r, 90, 110))
-      const d = avg(c) / avg(p) - 1
-      const got = block(c, p)
+    const seen = new Set<string>()
+    for (let k = 0; k < 600; k++) {
+      const shift = int(r, -150, 150) / 10
+      const c = [...Array(int(r, 2, 6))].map(() => int(r, 95, 105) + shift)
+      const p = [...Array(int(r, 4, 9))].map(() => int(r, 92, 108))
+      // Eine zweite, schwächere Einheit am selben Tag ändert nichts.
+      const got = block(c, p, [workout(TODAY, [set(50, 1)]), workout(add(TODAY, -28), [set(50, 1)])])
+      const mean = avg(p)
       near(got.current, avg(c), 1e-9)
-      near(got.previous, avg(p), 1e-9)
-      near(got.deltaPercent, 100 * d, 1e-9)
-      expect(got.verdict).toBe(Math.abs(d) < 0.01 - 1e-12 ? 'unchanged' : d > 0 ? 'up' : 'down')
+      near(got.previous, mean, 1e-9)
+      near(got.deltaPercent, 100 * (avg(c) / mean - 1), 1e-9)
+      const n = p.length
+      const old = [...p].reverse() // ältester Tag zuerst
+      const steps = Math.sqrt(sum(old.slice(1).map((v, i) => (v - old[i]) ** 2)) / (2 * (n - 1)))
+      const spread = Math.sqrt(sum(p.map((v) => (v - mean) ** 2)) / (n - 1))
+      // Je Block zählen höchstens vier Tage; mindestens eine Wiederholung (Epley 1/30).
+      const width = Math.sqrt(1 / Math.min(4, c.length) + 1 / Math.min(4, n))
+      const limit = Math.max(tAt((2 * (n - 1) ** 2) / (3 * n - 4)) * steps * width, tAt(n - 1) * spread * width, mean / 30)
+      const d = avg(c) - mean
+      if (Math.abs(Math.abs(d) - limit) < 0.002 * limit) continue
+      const want = Math.abs(d) < limit ? 'within_noise' : d > 0 ? 'up' : 'down'
+      seen.add(want)
+      expect(got.verdict).toBe(want)
     }
-    expect(block([100.9, 100.9], [100, 100]).verdict).toBe('unchanged')
-    expect(block([101.1, 101.1], [100, 100]).verdict).toBe('up')
-    expect(block([100], [100, 100]).verdict).toBe('insufficient')
+    expect(seen.size).toBe(3)
+    const flat = [90, 90, 90, 90] // Streuung 0: Grenze ist eine Wiederholung, 90/30 = 3 kg
+    expect(block([93, 93], flat).verdict).toBe('within_noise')
+    expect(block([93.1, 93.1], flat).verdict).toBe('up')
+    expect(block([86.9, 86.9], flat).verdict).toBe('down')
+    expect(block([93.1], flat).verdict).toBe('insufficient')
+    expect(block([93.1, 93.1], [90, 90, 90]).verdict).toBe('insufficient')
     expect(tr.blockCompare([], 'back_squat', TODAY).deltaPercent).toBeNull()
   })
 
@@ -2296,7 +2330,7 @@ test.describe('Hinweisregeln', () => {
 
   test('C-76 Gewichtsrate: zwei Wochen auf derselben Seite ausserhalb der Spanne', () => {
     const weeks = (w: number[]) => w.flatMap((kg, i) => [0, 1].map((j) => entry(add(TODAY, -7 * i - j), [], { weightKg: kg })))
-    const go = (w: number[], band: Any = { minPctWeek: -1, maxPctWeek: -0.5 }) => hit(ctx({ diary: weeks(w), nutrition: { weightRateBand: band } }), 'weight_rate_outside_target')
+    const go = (w: number[], band: Any = { minPctWeek: -1, maxPctWeek: -0.5 }, birthDate: string | null = '1990-01-01') => hit(ctx({ diary: weeks(w), nutrition: { weightRateBand: band }, profile: { sex: null, birthDate } }), 'weight_rate_outside_target')
     const got = go([98, 99.5, 101]) // −1,5 % und −1,5 %
     expect(got.map((g) => g.subject)).toEqual(['below'])
     expect([got[0].values.rate, got[0].values.previous]).toEqual([r1((98 / 99.5 - 1) * 100), r1((99.5 / 101 - 1) * 100)])
@@ -2306,6 +2340,11 @@ test.describe('Hinweisregeln', () => {
     expect(go([100, 99, 100])).toHaveLength(0) // Seiten wechseln
     expect(go([98, 99.5])).toHaveLength(0)
     expect(go([98, 99.5, 101], null)).toHaveLength(0)
+    // Schutzregel: nur mit belegtem Alter ab 18, ab dem Geburtstag selbst.
+    const [y, rest] = [Number(TODAY.slice(0, 4)), TODAY.slice(4)]
+    expect(go([98, 99.5, 101], undefined, `${y - 18}${rest}`)).toHaveLength(1)
+    expect(go([98, 99.5, 101], undefined, add(`${y - 18}${rest}`, 1))).toHaveLength(0)
+    expect(go([98, 99.5, 101], undefined, null)).toHaveLength(0)
   })
 
   const circuit = (values: number[]) => values.map((v, i) => result('fatigue_circuit_4x30s', add(TODAY, -100 + i), { repsSet1: 1000, repsSet4: v }))
@@ -2328,17 +2367,21 @@ test.describe('Hinweisregeln', () => {
     const v: Record<string, number> = {}
     for (let k = 1; k <= 8; k++) v[`run${k}Seconds`] = k >= 7 ? run78 : 300
     HYROX_STATIONS.forEach((st, k) => (v[`${st}Seconds`] = k === 0 ? station : 200))
-    return result('hyrox_simulation', add(TODAY, -100 + i), v)
+    return result('hyrox_simulation', add(TODAY, -100 + i), v, { score: sum(Object.values(v)) })
   }
 
   test('C-76 Wettkampfsimulation: Laufabfall, Kampfabfall, langsamere Station', () => {
     const sims = (n: number, last: [number, number], prev: [number, number] = [300, 200]) => [...[...Array(n)].map((_, i) => sim(i, prev[0], prev[1])), sim(n, last[0], last[1])]
-    const st = (n: number, s: number) => hit(ctx({ results: sims(n, [300, s]) }), 'hyrox_station_slower')
-    expect(st(4, 206)).toHaveLength(0) // genau 3 %
-    expect(st(4, 207)[0].values).toEqual({ station: HYROX_STATIONS[0], delta: 3.5, detectable: 3 })
-    expect(st(3, 250)).toHaveLength(0)
-    near(st(5, 207)[0].confidence, 0.6)
-    near(st(6, 207)[0].confidence, 0.8)
+    // n frühere mit 200 s, dann die zwei jüngsten.
+    const st = (n: number, second: number, last: number) => hit(ctx({ results: [...[...Array(n)].map((_, i) => sim(i, 300, 200)), sim(n, 300, second), sim(n + 1, 300, last)] }), 'hyrox_station_slower')
+    expect(st(4, 206, 206)).toHaveLength(0) // genau 3 %
+    expect(st(4, 207, 207)[0].values).toEqual({ station: HYROX_STATIONS[0], delta: 3.5, detectable: 3 })
+    expect(st(4, 207, 207)[0].evidence).toHaveLength(2)
+    expect(st(4, 200, 250)).toHaveLength(0) // die zweitjüngste bestätigt nicht
+    expect(st(4, 250, 200)).toHaveLength(0)
+    expect(st(3, 250, 250)).toHaveLength(0) // fünf Simulationen reichen nicht
+    near(st(5, 207, 207)[0].confidence, 0.6)
+    near(st(6, 207, 207)[0].confidence, 0.8)
     // Erhalt = 300 / Lauf 7+8: 100 % Grundlinie; 310 s → 96,8 % (−3,2), 309 s → 97,1 % (−2,9)
     const decay = (run78: number) => hit(ctx({ results: [...sims(3, [300, 200]), sim(10, run78, 200), sim(11, run78, 200)] }), 'hyrox_run_decay')
     expect(decay(310)[0].values).toEqual({ latest: 96.8, baseline: 100, detectable: 3 })
@@ -2361,7 +2404,7 @@ test.describe('Hinweisregeln', () => {
     expect(hit(ctx({ diary: marked({ sleepHours: 5, sleepQuality: 1 }) }), 'load_plus_recovery')[0].values).toEqual({ pct: 60, markers: 2 })
   })
 
-  test('C-76 Abweichung an 3 von 4 Tagen; lückenhaftes Tagebuch; Kraftplateau', () => {
+  test('C-76 Abweichung an 3 von 4 Tagen; lückenhaftes Tagebuch; keine Plateau-Meldung', () => {
     const sleep = (low: number) => [...Array(20).keys()].map((i) => entry(add(TODAY, -i), [], { sleepHours: i < low ? 4 : 8 }))
     expect(hit(ctx({ diary: sleep(3) }), 'sleep_deviation')[0].values).toEqual({ days: 3, of: 4 })
     expect(hit(ctx({ diary: sleep(2) }), 'sleep_deviation')).toHaveLength(0)
@@ -2374,9 +2417,10 @@ test.describe('Hinweisregeln', () => {
     expect(hit(ctx({ diary: sparse(5, 13) }), 'data_incomplete')[0].values.pct).toBe(Math.round((6 / 14) * 100))
     expect(hit(ctx({ diary: sparse(6, 13) }), 'data_incomplete')).toHaveLength(0)
     expect(hit(ctx({ diary: sparse(2, 12) }), 'data_incomplete')).toHaveLength(0)
-    const lifts = (cur: number) => [0, 9, 28, 37].map((ago, i) => ({ id: `p${i}`, day: add(TODAY, -ago), createdAt: `${add(TODAY, -ago)}T10:00:00Z`, exercises: [{ exerciseKey: 'back_squat', customName: '', sets: [{ id: `q${i}`, weightKg: i < 2 ? cur : 100, reps: 1, rir: null }] }] }) as Any)
-    expect(hit(ctx({ workouts: lifts(100.9) }), 'strength_plateau')).toHaveLength(1)
-    expect(hit(ctx({ workouts: lifts(101.1) }), 'strength_plateau')).toHaveLength(0)
+    // «Kein erkennbarer Unterschied» ist der Normalfall und keine Meldung mehr.
+    const lifts = [0, 9, 28, 33, 38, 43].map((ago, i) => ({ id: `p${i}`, day: add(TODAY, -ago), createdAt: `${add(TODAY, -ago)}T10:00:00Z`, exercises: [{ exerciseKey: 'back_squat', customName: '', sets: [{ id: `q${i}`, weightKg: 100, reps: 1, rir: null }] }] }) as Any)
+    expect(tr.blockCompare(lifts, 'back_squat', TODAY).verdict).toBe('within_noise')
+    expect(runInsights(ctx({ workouts: lifts }), []).active.filter((i) => /plateau|e1rm/.test(`${i.ruleId} ${i.whyNow}`))).toHaveLength(0)
   })
 })
 

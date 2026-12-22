@@ -1860,7 +1860,7 @@
   "Record WBGT before and during the exercise.": "Registrer WBGT før og under belastningen.",
   "Device not stabilized/wrongly positioned.": "Måleren er ikke stabiliseret/forkert placeret.",
   "Record measuring height/location, sun/shade and device.": "Dokumenter målehøjde/-sted, sol/skygge og måler.",
-  "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.": "°C WBGT. Kildefilen nævner >28 °C som en ACSM-relateret grænse for udsættelse af konkurrencer, omtalt i registerbeskrivelsen; lokale regler har forrang.",
+  "°C WBGT. Local rules take precedence.": "°C WBGT. Lokale regler har forrang.",
   "Local muscle oxygenation at rest and during exercise.": "Lokal muskeliltning i hvile og under belastning.",
   "NIRS sensor (e.g. MOXY), fixation.": "NIRS-sensor (f.eks. MOXY), fiksering.",
   "Mark the measuring site anatomically.": "Marker målestedet anatomisk.",

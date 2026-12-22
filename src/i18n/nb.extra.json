@@ -1307,7 +1307,7 @@
       "empty": "Ingenting registrert ennå.",
       "scale": "0 = ingenting, 3 = sterkt. Det du ikke trykker på, regnes som ikke registrert.",
       "legend": "{{from}} til {{to}} · streker er dager uten oppføring",
-      "safety": "Ved besvimelse, forvirring, vedvarende oppkast, hjertebank eller sterke smerter: legehjelp — ikke denne appen. Denne meldingen står alltid her; appen leser ikke oppføringene dine for å avgjøre om den skal vise den."
+      "safety": "Ved brystsmerter, tungpust, besvimelse, forvirring, vedvarende oppkast, hjertebank eller sterke smerter: ring nødnummeret eller søk legehjelp — ikke denne appen. Denne meldingen står alltid her; appen leser ikke oppføringene dine for å avgjøre om den skal vise den."
     },
     "cycle": {
       "title": "Syklus",
@@ -1564,7 +1564,8 @@
       "peak": "Toppuke",
       "show": "Konkurransedag",
       "post": "Etter konkurranse"
-    }
+    },
+    "age": "KYDON-regel, ikke vitenskapelig vurdert: Peak week finnes først fra 18 år. Uten fødselsdato forblir området stengt. Eksisterende oppføringer kan fortsatt leses og slettes."
   },
   "coachPlan": {
     "title": "Ditt nivå: {{tier}}",
@@ -1777,11 +1778,10 @@
       "several_days_below": "{{days}} av de siste {{of}} dagene med verdi under din egen variasjonsbredde.",
       "several_days_above": "{{days}} av de siste {{of}} dagene med verdi over din egen variasjonsbredde.",
       "diary_sparse": "Bare {{pct}} % av de siste 14 dagene er registrert.",
-      "e1rm_flat_two_blocks": "e1RM har stått stille gjennom to fireukersblokker.",
       "review_date_passed": "Datoen for gjennomgang er nådd.",
       "two_lower_beyond_noise": "De to siste verdiene ligger lenger under din tidligere median enn spredningen din forklarer.",
       "two_higher_beyond_noise": "De to siste verdiene ligger lenger over din tidligere median enn spredningen din forklarer.",
-      "station_beyond_own_noise": "Avviket er større enn din egen spredning på denne stasjonen.",
+      "station_beyond_own_noise": "Begge de siste simuleringene ligger over grensen for denne stasjonen.",
       "sessions_below_band": "Minst to økter med opplysning lå under den nedre grensen.",
       "gi_repeated": "Minst to økter med plager 2 eller 3 av 3.",
       "two_weeks_below_band": "To uker på rad under båndet.",
@@ -1845,10 +1845,6 @@
         "title": "Dagbok med hull",
         "body": "{{pct}} % av de siste 14 dagene er registrert. Under halvparten kan forløp knapt leses."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM uendret",
-        "body": "Sist {{current}} kg, i blokken før {{previous}} kg. Et funn, ingen instruks."
-      },
       "decision_review_due": {
         "title": "Gjennomgå beslutning",
         "body": "«{{decision}}» skulle gjennomgås {{reviewOn}}."
@@ -1871,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} langsommere enn vanlig",
-        "body": "I den siste simuleringen {{delta}} % over din egen median — mer enn de {{detectable}} % som spredningen din på denne stasjonen forklarer."
+        "body": "I den siste simuleringen {{delta}} % over din egen median, og den forrige lå også over. En endring kan påvises fra {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Inntak i lange økter under spennet",
@@ -2025,16 +2021,16 @@
       "wallBalls": "Wall balls"
     },
     "verdict": {
-      "no_history": "første simulering",
+      "no_history": "ingen sammenligning med samme forutsetninger ennå",
       "within_noise": "ingen vurdering",
-      "slower": "langsommere enn spredningen din forklarer (fra {{detectable}} %)",
-      "faster": "raskere enn spredningen din forklarer (fra {{detectable}} %)"
+      "slower": "langsommere i begge de siste simuleringene enn spredningen din forklarer (fra {{detectable}} %)",
+      "faster": "raskere i begge de siste simuleringene enn spredningen din forklarer (fra {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX-simulering",
       "empty": "Ingen simulering ennå. Åtte løp og åtte stasjoner registreres hver for seg — av dem beregnes tempofall og stasjonsandeler.",
-      "of_one": "Fra {{date}} · mot {{count}} tidligere simulering",
-      "of_other": "Fra {{date}} · mot {{count}} tidligere simuleringer",
+      "of_one": "Fra {{date}} · mot {{count}} tidligere simulering med samme forutsetninger",
+      "of_other": "Fra {{date}} · mot {{count}} tidligere simuleringer med samme forutsetninger",
       "total": "Totalt",
       "runs": "Løp",
       "stations": "Stasjoner",
@@ -2047,14 +2043,15 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, ennå ikke et funn.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen kommer fra dine tidligere simuleringer. En vurdering gis fra fire tidligere simuleringer: da er det kjent hvor mye en stasjon varierer fra gang til gang hos deg (minst 3 %). Denne terskelen er appens eget valg."
+      "method": "Tempofallet sammenligner løp 7–8 med løp 1–2. Bare simuleringer med samme forutsetninger sammenlignes. KYDON-regel, ikke vitenskapelig vurdert: En vurdering gis fra seks simuleringer på ulike dager og bare hvis de to siste avviker til samme side fra medianen av de tidligere (uten disse to). Avviket må være større enn din vanlige variasjon, på stasjonene minst 3 %."
     },
     "combat": {
       "title": "Kampsportrunder",
       "empty": "Ingen runder registrert ennå. Tre til fem runder i konkurranselengde, hver telt for seg — av dem beregnes rundefallet.",
       "decay": "Siste mot første runde: −{{pct}} % · {{date}}",
       "decayUp": "Siste mot første runde: +{{pct}} % · {{date}}",
-      "aria": "Aksjoner per runde som søyler"
+      "aria": "Aksjoner per runde som søyler",
+      "method": "KYDON-regel, ikke vitenskapelig vurdert: Rundefallet sammenligner siste runde med den første, fra tre runder. En vurdering gis fra seks målinger på ulike dager med samme forutsetninger og bare hvis de to siste avviker til samme side, mer enn din vanlige variasjon."
     }
   },
   "fueling": {
@@ -2105,7 +2102,10 @@
       "lossAbove2": "over 2 % av kroppsmassen",
       "gi": "Mage-tarm {{score}} av 3",
       "source": "Spenn etter Thomas et al. (2016) og Jeukendrup (2014); 90 g/h forutsetter glukose-fruktose-blandinger og tilvenning. Svetterate og 2 %-grensen etter Sawka et al. (2007, ACSM). Urin og vann i utåndingsluften er ikke trukket fra.",
-      "feel": "Energi under økten: {{score}} av 5"
+      "feel": "Energi under økten: {{score}} av 5",
+      "gainOnly": "Vektøkning {{gain}} %",
+      "gain": "Svetterate {{rate}} l/h, masseøkning {{gain}} %",
+      "gainWarning": "KYDON-regel, ikke vitenskapelig vurdert: Den {{day}} ble du tyngre under økten; ikke drikk mer enn nødvendig. Ring nødnummeret ved oppkast, sterk hodepine eller forvirring."
     },
     "weight": {
       "title": "Vektbånd",
@@ -2122,7 +2122,9 @@
       "max": "Bånd til (% per uke)",
       "unit": "%",
       "clear": "Fjern bånd",
-      "note": "Båndet setter du selv, for eksempel sammen med treneren din eller en ernæringsrådgiver. KYDON foreslår ikke noe. En merknad vises først når to uker på rad ligger på samme side."
+      "note": "Båndet setter du selv, for eksempel sammen med treneren din eller en ernæringsrådgiver. KYDON foreslår ikke noe. En merknad vises først når to uker på rad ligger på samme side.",
+      "minor": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år eller uten fødselsdato i profilen finnes det ikke noe vektbånd. Ta spørsmål om vekt med foreldrene dine og en lege.",
+      "fastLoss": "KYDON-regel, ikke vitenskapelig vurdert: Å gå ned mer enn 1 % i uken er mye. Snakk først med idrettsmedisinsk fagperson eller ernæringsfaglig personell."
     },
     "rule": {
       "title": "Regel for din gren",
@@ -2275,7 +2277,8 @@
           "what": "Kan forbedre prestasjonen ved høyintensive anstrengelser på omtrent et halvt til ti minutter.",
           "limits": "Prikking i huden er vanlig. Effekten bygges opp over uker, ikke over en dag."
         }
-      }
+      },
+      "minor": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år eller uten fødselsdato i profilen viser KYDON ingen opplysninger om prestasjonsfremmende midler. Ta det opp med foreldrene dine og en lege."
     },
     "tournament": {
       "title": "Konkurransedag: mellom kampene",
@@ -2745,7 +2748,7 @@
         "evidenced": "Støttet av dataene dine",
         "hint": "Et hint, ingen diagnose"
       },
-      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd.",
+      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder et hopp i mengden først fra 30 km i uka og mer enn 30 % økning. Under det kommer ingen advarsel.",
       "period": "Periode",
       "sourceNote": "Alle verdier beregnes fra øktene du har importert, på denne enheten.",
       "form": {
@@ -2880,22 +2883,22 @@
       "easy_too_hard": {
         "lead": "De rolige turene dine er",
         "accent": "ikke rolige",
-        "text": "{{above}} av {{total}} rolige turer lå over sone 2, altså fra {{zone3}} slag per minutt. Det som føles rolig, er ofte allerede mellomområdet."
+        "text": "{{above}} av {{total}} rolige turer lå over sone 2, altså fra {{zone3}} slag per minutt. KYDON-regel, ikke vitenskapelig vurdert: KYDON anslår hva som er rolig ut fra tempo, lengde og navn."
       },
       "volume_jump": {
         "lead": "Volumet ditt har",
         "accent": "hoppet",
-        "text": "Forrige uke lå {{pct}} prosent over snittet før: {{km}} km. Mange løpere merker store hopp før kroppen rekker å henge med."
+        "text": "Forrige uke lå {{pct}} prosent over snittet før: {{km}} km. KYDON-regel, ikke vitenskapelig vurdert: Følg ekstra med på plager etter et slikt hopp."
       },
       "hard_too_hard": {
         "lead": "Harde økter ligger",
         "accent": "ved terskel",
-        "text": "{{above}} av {{total}} harde økter nådde terskelpulsen på {{thr}} slag — mye stimulans med lite hvile imellom."
+        "text": "{{above}} av {{total}} harde økter nådde i snitt terskelpulsen på {{thr}} slag. KYDON-regel, ikke vitenskapelig vurdert: Vises fra 3 harde økter på 12 uker når minst halvparten lå så høyt."
       },
       "overload": {
         "lead": "Du er",
         "accent": "sterkt belastet",
-        "text": "Formen ligger på {{form}}: trettheten fra de siste dagene overstiger tydelig kondisjonen din. En beskrivende verdi, ingen dom."
+        "text": "Formen ligger på {{form}}: trettheten fra de siste dagene overstiger tydelig kondisjonen din. En beskrivende verdi, ingen dom. KYDON-regel, ikke vitenskapelig vurdert: Vises ved en form under −25."
       },
       "progress": {
         "lead": "Tempoet ditt ved samme puls",
@@ -3536,7 +3539,8 @@
       "toBlock": "Til aktiv blokk",
       "pauses": "Den pågående planen din settes på pause. Du finner den under «Planer på pause» og kan fortsette den der."
     },
-    "openSession": "Åpen økt: hensikt uten belagt dose"
+    "openSession": "Åpen økt: hensikt uten belagt dose",
+    "supervision": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år bør du bare trene med kyndig tilsyn og ren teknikk. Ingen maksforsøk alene."
   },
   "block": {
     "eyebrow": "Blokk",
@@ -4530,7 +4534,8 @@
       "fits": "Tilbakemeldingene dine ({{n}}) sier: passe. Ikke behov for forslag.",
       "too_easy": "Tilbakemeldingene dine ({{n}}) sier: nokså lett. Forslag: litt tyngre.",
       "too_hard": "Tilbakemeldingene dine ({{n}}) sier: nokså tungt. Forslag: litt lettere.",
-      "pain": "Du har meldt smerter. Økninger er sperret; forslag: litt lettere. Ved vedvarende plager, kontakt lege."
+      "pain": "Du har meldt smerter. Økninger er sperret; forslag: litt lettere. Ved vedvarende plager, kontakt lege.",
+      "too_easy_held": "Tilbakemeldingene dine ({{n}}) sier: ganske lett. KYDON foreslår ingen økning her."
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
@@ -4552,7 +4557,8 @@
       "durationMin": "Varighet (min)"
     },
     "weekShort": "U{{n}}",
-    "sessionsOfWeek": "Økter uke {{n}}"
+    "sessionsOfWeek": "Økter uke {{n}}",
+    "painUnknown": "KYDON-regel, ikke vitenskapelig vurdert: Smertemeldinger fra andre enheter vises ikke her. Ikke øk hvis du har hatt smerter de siste 14 dagene."
   },
   "setlog": {
     "invalid": "{{field}}: bare {{min}} til {{max}}. Ingenting er endret, settet er fortsatt åpent.",
@@ -6628,7 +6634,12 @@
     "cameraEstimate": "Kameratellingen er et anslag og er ikke kontrollert mot videotelling. Sjekk tallet etter hvert sett.",
     "cameraManual": "Uten kamera: sett sammen økten selv og registrer for hånd",
     "noMethod": "målemetode ikke oppgitt",
-    "compareIf": "Kan sammenlignes med: {{groups}} — forutsatt at målemetode og gjennomføring passer til kilden."
+    "compareIf": "Kan sammenlignes med: {{groups}} — forutsatt at målemetode og gjennomføring passer til kilden.",
+    "heat": "KYDON-regel, ikke vitenskapelig vurdert: Utsett denne testen i sterk varme. Ved forvirring i varmen: avbryt straks, kjøl ned og ring nødnummeret.",
+    "warningSigns": "KYDON-regel, ikke vitenskapelig vurdert: Avbryt straks ved brystsmerter, uvanlig tungpust, hjertebank eller følelse av å besvime. Ring nødnummeret ved besvimelse eller hvis det ikke gir seg raskt.",
+    "groupWarning": "KYDON-regel, ikke vitenskapelig vurdert: Den som har feber, infeksjon eller plager, tar ikke maksimaltest i dag. Ved hjertesykdom, graviditet eller legens treningsforbud må det avklares med lege først. Avbryt straks ved brystsmerter, tungpust, hjertebank, svimmelhet eller smerter; ring nødnummeret ved besvimelse eller hvis det ikke gir seg raskt.",
+    "abortNoHealth": "Ikke skriv inn helseopplysninger, for eksempel plager eller diagnoser.",
+    "notToday": "KYDON-regel, ikke vitenskapelig vurdert: Ikke test med feber eller infeksjon. Ved hjertesykdom, under graviditet eller hvis en lege har nektet deg å trene, må du avklare det med lege først."
   },
   "retest": {
     "title": "Planlegg ny test",
@@ -7347,6 +7358,13 @@
       "save": "Lagre passord",
       "expired": "Lenken er utløpt eller allerede brukt. Be om en ny via «Glemt passordet?» på innloggingsskjermen.",
       "samePassword": "Det nye passordet må være forskjellig fra det forrige."
+    }
+  },
+  "nutrition": {
+    "reference": {
+      "minor": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år eller uten fødselsdato i profilen viser KYDON ikke noe kaloriforbruk. Barn og unge vokser fortsatt; ta spørsmål om mat med foreldrene dine og en lege.",
+      "observedRule": "KYDON-regel, ikke vitenskapelig vurdert: Grovt anslag med 7700 kcal per kg vektendring. Vann, lite kroppsfett eller manglende måltider kan forskyve det mye.",
+      "palRule": "KYDON-regel, ikke vitenskapelig vurdert: De fem nivåene er en grov inndeling. Med mye trening kan behovet ditt være klart høyere."
     }
   }
 }

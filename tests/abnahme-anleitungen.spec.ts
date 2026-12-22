@@ -313,7 +313,6 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 test('Mangel A08-13: Durchführungsseite des Beep-Tests passt in 320 px', async ({ page }) => {
-  test.fail(true, 'Mangel A08-13: /tests/beep_test_20m läuft bei 320 px um 63 px über')
   await page.setViewportSize({ width: 320, height: 720 })
   await start(page, 'de', 'light')
   await open(page, '/tests/beep_test_20m')

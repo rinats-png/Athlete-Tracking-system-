@@ -1307,7 +1307,7 @@
       "empty": "Nog niets vastgelegd.",
       "scale": "0 = niets, 3 = sterk. Wat je niet aantikt, geldt als niet vastgelegd.",
       "legend": "{{from}} tot {{to}} · streepjes zijn dagen zonder invoer",
-      "safety": "Bij flauwvallen, verwardheid, aanhoudend braken, hartkloppingen of hevige pijn: medische hulp — niet deze app. Deze melding staat hier altijd; de app leest je invoer niet om te bepalen of ze die toont."
+      "safety": "Bij pijn op de borst, kortademigheid, flauwvallen, verwardheid, aanhoudend braken, hartkloppingen of hevige pijn: alarmnummer of medische hulp — niet deze app. Deze melding staat hier altijd; de app leest je invoer niet om te bepalen of ze die toont."
     },
     "cycle": {
       "title": "Cyclus",
@@ -1564,7 +1564,8 @@
       "peak": "Piekweek",
       "show": "Wedstrijddag",
       "post": "Na de wedstrijd"
-    }
+    },
+    "age": "KYDON-regel, niet wetenschappelijk getoetst: Peak week is er pas vanaf 18 jaar. Zonder geboortedatum blijft het onderdeel dicht. Bestaande invoer blijft leesbaar en verwijderbaar."
   },
   "coachPlan": {
     "title": "Je niveau: {{tier}}",
@@ -1777,11 +1778,10 @@
       "several_days_below": "{{days}} van de laatste {{of}} dagen met een waarde onder je eigen bandbreedte.",
       "several_days_above": "{{days}} van de laatste {{of}} dagen met een waarde boven je eigen bandbreedte.",
       "diary_sparse": "Slechts {{pct}} % van de laatste 14 dagen is vastgelegd.",
-      "e1rm_flat_two_blocks": "De e1RM is over twee blokken van vier weken gelijk gebleven.",
       "review_date_passed": "De evaluatiedatum is bereikt.",
       "two_lower_beyond_noise": "De twee meest recente waarden liggen verder onder je eerdere mediaan dan je spreiding verklaart.",
       "two_higher_beyond_noise": "De twee meest recente waarden liggen verder boven je eerdere mediaan dan je spreiding verklaart.",
-      "station_beyond_own_noise": "De afwijking is groter dan je eigen spreiding op dit station.",
+      "station_beyond_own_noise": "Beide meest recente simulaties liggen boven de grens voor dit station.",
       "sessions_below_band": "Minstens twee sessies met opgave lagen onder de ondergrens.",
       "gi_repeated": "Minstens twee sessies met klachten 2 of 3 van 3.",
       "two_weeks_below_band": "Twee weken op rij onder de band.",
@@ -1845,10 +1845,6 @@
         "title": "Dagboek onvolledig",
         "body": "{{pct}} % van de laatste 14 dagen is vastgelegd. Onder de helft zijn verlopen nauwelijks te lezen."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM onveranderd",
-        "body": "Laatst {{current}} kg, in het blok daarvoor {{previous}} kg. Een bevinding, geen voorschrift."
-      },
       "decision_review_due": {
         "title": "Besluit evalueren",
         "body": "“{{decision}}” zou op {{reviewOn}} geëvalueerd worden."
@@ -1871,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} langzamer dan anders",
-        "body": "In de meest recente simulatie {{delta}} % boven je eigen mediaan — meer dan de {{detectable}} % die je spreiding op dit station verklaart."
+        "body": "In de meest recente simulatie {{delta}} % boven je eigen mediaan, en de vorige lag er ook boven. Een verandering is herkenbaar vanaf {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Inname in lange sessies onder het bereik",
@@ -2025,16 +2021,16 @@
       "wallBalls": "Wall balls"
     },
     "verdict": {
-      "no_history": "eerste simulatie",
+      "no_history": "nog geen vergelijking met dezelfde instellingen",
       "within_noise": "zonder oordeel",
-      "slower": "langzamer dan je spreiding verklaart (vanaf {{detectable}} %)",
-      "faster": "sneller dan je spreiding verklaart (vanaf {{detectable}} %)"
+      "slower": "in beide laatste simulaties langzamer dan je spreiding verklaart (vanaf {{detectable}} %)",
+      "faster": "in beide laatste simulaties sneller dan je spreiding verklaart (vanaf {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX-simulatie",
       "empty": "Nog geen simulatie. Vastgelegd worden acht loopstukken en acht stations afzonderlijk — daaruit ontstaan loopverval en stationsaandelen.",
-      "of_one": "Van {{date}} · t.o.v. {{count}} eerdere simulatie",
-      "of_other": "Van {{date}} · t.o.v. {{count}} eerdere simulaties",
+      "of_one": "Van {{date}} · t.o.v. {{count}} eerdere simulatie met dezelfde instellingen",
+      "of_other": "Van {{date}} · t.o.v. {{count}} eerdere simulaties met dezelfde instellingen",
       "total": "Totaal",
       "runs": "Loopstukken",
       "stations": "Stations",
@@ -2047,14 +2043,15 @@
       "largestShare": "Grootste tijdsaandeel: {{station}} — een beschrijving, nog geen bevinding.",
       "share": "{{pct}} % van de totale tijd",
       "vsMedian": "je mediaan {{median}}, {{delta}} %",
-      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (minstens 3 %). Deze drempel is een keuze van de app."
+      "method": "Het loopverval vergelijkt loop 7–8 met loop 1–2. Alleen simulaties met dezelfde instellingen worden vergeleken. KYDON-regel, niet wetenschappelijk getoetst: Een oordeel is er vanaf zes simulaties op verschillende dagen en alleen als de twee meest recente naar dezelfde kant afwijken van de mediaan van de eerdere (zonder deze twee). De afwijking moet groter zijn dan je gebruikelijke schommeling, op de stations minstens 3 %."
     },
     "combat": {
       "title": "Vechtsportrondes",
       "empty": "Nog geen rondes vastgelegd. Drie tot vijf rondes van wedstrijdlengte, elk apart geteld — daaruit ontstaat het rondeverval.",
       "decay": "Laatste t.o.v. eerste ronde: −{{pct}} % · {{date}}",
       "decayUp": "Laatste t.o.v. eerste ronde: +{{pct}} % · {{date}}",
-      "aria": "Acties per ronde als balken"
+      "aria": "Acties per ronde als balken",
+      "method": "KYDON-regel, niet wetenschappelijk getoetst: Het rondeverval vergelijkt de laatste ronde met de eerste, vanaf drie rondes. Een oordeel is er vanaf zes metingen op verschillende dagen met dezelfde instellingen en alleen als de twee meest recente naar dezelfde kant afwijken, meer dan je gebruikelijke schommeling."
     }
   },
   "fueling": {
@@ -2105,7 +2102,10 @@
       "lossAbove2": "meer dan 2 % van de lichaamsmassa",
       "gi": "Maag-darm {{score}} van 3",
       "source": "Bereiken volgens Thomas et al. (2016) en Jeukendrup (2014); 90 g/h veronderstelt glucose-fructosemengsels en gewenning. Zweetsnelheid en de 2-%-grens volgens Sawka et al. (2007, ACSM). Urine en ademvocht zijn niet afgetrokken.",
-      "feel": "Energie tijdens de training: {{score}} van 5"
+      "feel": "Energie tijdens de training: {{score}} van 5",
+      "gainOnly": "Gewichtstoename {{gain}} %",
+      "gain": "Zweetsnelheid {{rate}} l/h, massatoename {{gain}} %",
+      "gainWarning": "KYDON-regel, niet wetenschappelijk getoetst: Op {{day}} ben je tijdens de training zwaarder geworden; drink niet meer dan nodig. Bel bij braken, hevige hoofdpijn of verwardheid het alarmnummer."
     },
     "weight": {
       "title": "Gewichtsband",
@@ -2122,7 +2122,9 @@
       "max": "Band tot (% per week)",
       "unit": "%",
       "clear": "Band verwijderen",
-      "note": "De band stel je zelf in, bijvoorbeeld met je trainer of voedingsdeskundige. KYDON stelt er geen voor. Een aandachtspunt verschijnt pas als twee weken op rij aan dezelfde kant liggen."
+      "note": "De band stel je zelf in, bijvoorbeeld met je trainer of voedingsdeskundige. KYDON stelt er geen voor. Een aandachtspunt verschijnt pas als twee weken op rij aan dezelfde kant liggen.",
+      "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel is er geen gewichtsband. Bespreek vragen over gewicht met je ouders en een arts.",
+      "fastLoss": "KYDON-regel, niet wetenschappelijk getoetst: Meer dan 1 % per week afvallen is veel. Praat eerst met een sportarts of voedingsdeskundige."
     },
     "rule": {
       "title": "Regel voor jouw discipline",
@@ -2275,7 +2277,8 @@
           "what": "Kan prestaties bij zeer intensieve inspanningen van ongeveer een halve tot tien minuten verbeteren.",
           "limits": "Tintelingen van de huid komen vaak voor. Het effect bouwt zich over weken op, niet in één dag."
         }
-      }
+      },
+      "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel toont KYDON geen informatie over prestatiebevorderende middelen. Bespreek dit met je ouders en een arts."
     },
     "tournament": {
       "title": "Toernooidag: tussen de gevechten",
@@ -2745,7 +2748,7 @@
         "evidenced": "Onderbouwd door je gegevens",
         "hint": "Een aanwijzing, geen diagnose"
       },
-      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies.",
+      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing.",
       "period": "Periode",
       "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
@@ -2880,22 +2883,22 @@
       "easy_too_hard": {
         "lead": "Je rustige loopjes zijn",
         "accent": "niet rustig",
-        "text": "{{above}} van {{total}} rustige loopjes lagen boven zone 2, dus vanaf {{zone3}} slagen per minuut. Wat rustig voelt, is vaak al het middenbereik."
+        "text": "{{above}} van {{total}} rustige loopjes lagen boven zone 2, dus vanaf {{zone3}} slagen per minuut. KYDON-regel, niet wetenschappelijk getoetst: KYDON schat wat rustig is op basis van tempo, lengte en naam."
       },
       "volume_jump": {
         "lead": "Je omvang is",
         "accent": "gesprongen",
-        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. Veel lopers merken grote sprongen voordat het lichaam kan volgen."
+        "text": "De laatste week lag {{pct}} procent boven het gemiddelde ervoor: {{km}} km. KYDON-regel, niet wetenschappelijk getoetst: Let na zo’n sprong extra op klachten."
       },
       "hard_too_hard": {
         "lead": "Zware sessies liggen",
         "accent": "op de drempel",
-        "text": "{{above}} van {{total}} zware sessies bereikten de drempelhartslag van {{thr}} slagen — veel prikkel met weinig herstel ertussen."
+        "text": "{{above}} van {{total}} zware sessies bereikten gemiddeld de drempelhartslag van {{thr}} slagen. KYDON-regel, niet wetenschappelijk getoetst: Melding vanaf 3 zware trainingen in 12 weken als minstens de helft zo hoog lag."
       },
       "overload": {
         "lead": "Je bent",
         "accent": "zwaar belast",
-        "text": "De vorm staat op {{form}}: de vermoeidheid van de laatste dagen is duidelijk groter dan je fitheid. Een beschrijvende waarde, geen oordeel."
+        "text": "De vorm staat op {{form}}: de vermoeidheid van de laatste dagen is duidelijk groter dan je fitheid. Een beschrijvende waarde, geen oordeel. KYDON-regel, niet wetenschappelijk getoetst: Melding bij een vorm onder −25."
       },
       "progress": {
         "lead": "Je tempo bij gelijke hartslag",
@@ -3536,7 +3539,8 @@
       "toBlock": "Naar het actieve blok",
       "pauses": "Je huidige plan wordt gepauzeerd. Je vindt het onder ‘Gepauzeerde plannen’ en kunt het daar hervatten."
     },
-    "openSession": "Open training: intentie zonder onderbouwde dosis"
+    "openSession": "Open training: intentie zonder onderbouwde dosis",
+    "supervision": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 alleen trainen onder deskundig toezicht en met zuivere techniek. Geen maximale pogingen alleen."
   },
   "block": {
     "eyebrow": "Blok",
@@ -4530,7 +4534,8 @@
       "fits": "Je feedback ({{n}}) zegt: passend. Geen voorstel nodig.",
       "too_easy": "Je feedback ({{n}}) zegt: eerder licht. Voorstel: iets zwaarder.",
       "too_hard": "Je feedback ({{n}}) zegt: eerder zwaar. Voorstel: iets lichter.",
-      "pain": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd; voorstel: iets lichter. Bij aanhoudende klachten een arts raadplegen."
+      "pain": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd; voorstel: iets lichter. Bij aanhoudende klachten een arts raadplegen.",
+      "too_easy_held": "Je terugkoppeling ({{n}}) zegt: eerder licht. KYDON stelt hier geen verhoging voor."
     },
     "useSuggestion": "Voorstel bekijken ({{pct}} %)",
     "manual": "Eigen wens",
@@ -4552,7 +4557,8 @@
       "durationMin": "Duur (min)"
     },
     "weekShort": "W{{n}}",
-    "sessionsOfWeek": "Sessies in week {{n}}"
+    "sessionsOfWeek": "Sessies in week {{n}}",
+    "painUnknown": "KYDON-regel, niet wetenschappelijk getoetst: Pijnmeldingen van andere apparaten zijn hier niet zichtbaar. Verhoog niet als je de afgelopen 14 dagen pijn had."
   },
   "setlog": {
     "invalid": "{{field}}: alleen {{min}} tot {{max}}. Er is niets gewijzigd, de set staat nog open.",
@@ -6628,7 +6634,12 @@
     "cameraEstimate": "De cameratelling is een schatting en niet getoetst aan een videotelling. Controleer het aantal na elke set.",
     "cameraManual": "Zonder camera: stel zelf een training samen en leg die met de hand vast",
     "noMethod": "meetmethode niet opgegeven",
-    "compareIf": "Te vergelijken met: {{groups}} — mits meetmethode en uitvoering bij de bron passen."
+    "compareIf": "Te vergelijken met: {{groups}} — mits meetmethode en uitvoering bij de bron passen.",
+    "heat": "KYDON-regel, niet wetenschappelijk getoetst: Stel deze test uit bij grote hitte. Bij verwardheid door de hitte direct stoppen, koelen en het alarmnummer bellen.",
+    "warningSigns": "KYDON-regel, niet wetenschappelijk getoetst: Stop direct bij pijn op de borst, ongewone kortademigheid, hartkloppingen of het gevoel flauw te vallen. Bel het alarmnummer bij flauwvallen of als het niet snel afneemt.",
+    "groupWarning": "KYDON-regel, niet wetenschappelijk getoetst: Wie koorts, een infectie of klachten heeft, doet vandaag geen maximale test. Bij een hartaandoening, zwangerschap of een medisch sportverbod eerst met een arts overleggen. Direct stoppen bij pijn op de borst, kortademigheid, hartkloppingen, duizeligheid of pijn; bel het alarmnummer bij flauwvallen of als het niet snel afneemt.",
+    "abortNoHealth": "Vul hier geen gezondheidsgegevens in, zoals klachten of diagnoses.",
+    "notToday": "KYDON-regel, niet wetenschappelijk getoetst: Test niet bij koorts of een infectie. Overleg eerst met een arts bij een hartaandoening, tijdens zwangerschap of als een arts je sporten heeft verboden."
   },
   "retest": {
     "title": "Herhaaltest plannen",
@@ -7347,6 +7358,13 @@
       "save": "Wachtwoord opslaan",
       "expired": "Deze link is verlopen of al gebruikt. Vraag via ‘Wachtwoord vergeten?’ op het inlogscherm een nieuwe aan.",
       "samePassword": "Het nieuwe wachtwoord moet verschillen van het vorige."
+    }
+  },
+  "nutrition": {
+    "reference": {
+      "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel toont KYDON geen calorieverbruik. Kinderen en jongeren groeien nog; bespreek vragen over eten met je ouders en een arts.",
+      "observedRule": "KYDON-regel, niet wetenschappelijk getoetst: Grove schatting met 7700 kcal per kg gewichtsverandering. Water, weinig lichaamsvet of ontbrekende maaltijden kunnen die sterk verschuiven.",
+      "palRule": "KYDON-regel, niet wetenschappelijk getoetst: De vijf niveaus zijn een grove indeling. Bij veel training kan je behoefte duidelijk hoger zijn."
     }
   }
 }

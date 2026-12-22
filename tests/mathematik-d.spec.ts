@@ -572,7 +572,7 @@ test('D-18 Signale: 7 gegen 28 Tage, Datenlücken (mit Zeitumstellung und Zeitzo
         const days = Array.from({ length: 40 }, (_, i) => add(TODAY, -i)).filter(() => r() > 0.25)
         const diary = days.map((d) => entry(d, { sleepHours: int(r, 8, 20) / 2, energy: int(r, 1, 10), stress: int(r, 1, 10), adherence: int(r, 1, 5) }))
         const get = (field: string, span: number) => (diary as unknown as Record<string, unknown>[]).filter((e) => (e.day as string) >= add(TODAY, 1 - span) && (e.day as string) <= TODAY).map((e) => e[field] as number)
-        const out = cockpitSignals(diary, [], DEFAULT_THRESHOLDS, TODAY)
+        const out = cockpitSignals(diary, DEFAULT_THRESHOLDS, TODAY)
         const byKey = new Map(out.map((s) => [s.key, s.values as Record<string, number>]))
         for (const [field, key, sign, limit] of [['sleepHours', 'sleep_below_baseline', -1, 15], ['energy', 'energy_below_baseline', -1, 15], ['stress', 'stress_above_baseline', 1, 25]] as const) {
           const a = get(field, 7)
