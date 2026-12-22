@@ -409,3 +409,21 @@ test('übervoller Testtag: die Meldung sagt «gekürzt», nicht «fehlt»', asyn
   await expect(notice).not.toContainText('participants_trimmed')
   await expect(notice).not.toContainText('fehlt in der Auswertung')
 })
+
+test('K-010 Kurvenachse: enge Schwimmzeiten behalten drei verschiedene Marken im Bild', async ({ page }) => {
+  await open(page, '/tests/swim_50m')
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    data.athletes[0].results = [60.5, 59.9, 59.2].map((score, i) => ({
+      id: `s${i}`, testSlug: 'swim_50m', score, values: { durationSeconds: score }, metrics: { durationSeconds: score },
+      performedAt: `2026-0${i + 1}-10T12:00:00.000Z`, createdAt: `2026-0${i + 1}-10T12:00:00.000Z`,
+    }))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.goto('/verlauf/test/swim_50m', { waitUntil: 'domcontentloaded' })
+  const marks = page.locator('svg text').filter({ hasText: /^\d+[:,.]\d\d/ })
+  await expect(marks.first()).toBeVisible()
+  const texts = await marks.allTextContents()
+  expect(new Set(texts).size).toBe(texts.length)
+  expect(await marks.evaluateAll((els) => els.every((e) => Number(e.getAttribute('y')) >= 0))).toBe(true)
+})
