@@ -147,6 +147,9 @@ export const ACUTE_DAYS = 7
 export function acuteChronic(entries: StoredDiaryEntry[], endDay: string): number | null {
   const chronicEntries = window(entries, endDay, CHRONIC_DAYS).filter((w) => w.entry != null)
   if (chronicEntries.length < CHRONIC_DAYS * 0.5) return null
+  // Das Fenster muss ganz abgedeckt sein: Tage vor dem ersten Eintrag sind unbekannt, nicht Ruhe.
+  const covered = shiftDay(endDay, -(CHRONIC_DAYS - 1))
+  if (!entries.some((e) => e.day <= covered)) return null
   const chronic = loadSum(entries, endDay, CHRONIC_DAYS) / CHRONIC_DAYS
   if (chronic <= 0) return null
   const acute = loadSum(entries, endDay, ACUTE_DAYS) / ACUTE_DAYS

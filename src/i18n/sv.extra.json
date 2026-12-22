@@ -2939,7 +2939,8 @@
       },
       "risk": {
         "title": "Belastningskvot",
-        "text": "Senaste 7 dagarna mot de 4 veckorna före: {{ac}}. Enformighet {{mono}}. Beskrivande, inget trafikljus."
+        "text": "Senaste 7 dagarna mot de 4 veckorna före: {{ac}}. Enformighet {{mono}}. Beskrivande, inget trafikljus.",
+        "textNoMono": "De senaste 7 dagarna mot de 4 veckorna före: {{ac}}. Beskrivande, inget trafikljus."
       },
       "race": {
         "title": "Halvmaraton",

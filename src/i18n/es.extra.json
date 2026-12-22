@@ -2939,7 +2939,8 @@
       },
       "risk": {
         "title": "Relación de carga",
-        "text": "Últimos 7 días frente a las 4 semanas anteriores: {{ac}}. Monotonía {{mono}}. Descriptivo, no un semáforo."
+        "text": "Últimos 7 días frente a las 4 semanas anteriores: {{ac}}. Monotonía {{mono}}. Descriptivo, no un semáforo.",
+        "textNoMono": "Últimos 7 días frente a las 4 semanas anteriores: {{ac}}. Descriptivo, no es un semáforo."
       },
       "race": {
         "title": "Media maratón",

@@ -2939,7 +2939,8 @@
       },
       "risk": {
         "title": "Rapport de charge",
-        "text": "7 derniers jours contre les 4 semaines précédentes : {{ac}}. Monotonie {{mono}}. Descriptif, pas un feu tricolore."
+        "text": "7 derniers jours contre les 4 semaines précédentes : {{ac}}. Monotonie {{mono}}. Descriptif, pas un feu tricolore.",
+        "textNoMono": "7 derniers jours par rapport aux 4 semaines précédentes : {{ac}}. Descriptif, pas un feu tricolore."
       },
       "race": {
         "title": "Semi-marathon",

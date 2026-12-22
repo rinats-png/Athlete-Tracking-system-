@@ -1213,7 +1213,7 @@
       "trendMeta": "7-daags gemiddelde tegen de 7 ervoor",
       "trendNeeds": "vereist 3 wegingen in elk van twee weken",
       "ratio": "Belastingsverhouding {{ratio}} (7 tegen 28 dagen)",
-      "ratioNeeds": "verhouding vanaf 14 vastgelegde dagen van 28",
+      "ratioNeeds": "Verhouding na vier weken dagboek met 14 vastgelegde dagen",
       "completeness": "{{pct}} % van de laatste 14 dagen vastgelegd",
       "noJudgement": "Niets hier is een aanbeveling."
     },

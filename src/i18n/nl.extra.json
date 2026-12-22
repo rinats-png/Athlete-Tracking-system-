@@ -2939,7 +2939,8 @@
       },
       "risk": {
         "title": "Belastingsverhouding",
-        "text": "Laatste 7 dagen tegenover de 4 weken ervoor: {{ac}}. Eentonigheid {{mono}}. Beschrijvend, geen stoplicht."
+        "text": "Laatste 7 dagen tegenover de 4 weken ervoor: {{ac}}. Eentonigheid {{mono}}. Beschrijvend, geen stoplicht.",
+        "textNoMono": "Laatste 7 dagen tegenover de 4 weken ervoor: {{ac}}. Beschrijvend, geen stoplicht."
       },
       "race": {
         "title": "Halve marathon",

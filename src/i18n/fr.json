@@ -1213,7 +1213,7 @@
       "trendMeta": "moyenne 7 jours contre les 7 précédents",
       "trendNeeds": "nécessite 3 pesées dans chacune des deux semaines",
       "ratio": "Rapport de charge {{ratio}} (7 vs 28 jours)",
-      "ratioNeeds": "rapport à partir de 14 jours saisis sur 28",
+      "ratioNeeds": "Rapport après quatre semaines de journal avec 14 jours saisis",
       "completeness": "{{pct}} % des 14 derniers jours saisis",
       "noJudgement": "Rien ici n'est une recommandation."
     },

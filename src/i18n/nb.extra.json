@@ -2939,7 +2939,8 @@
       },
       "risk": {
         "title": "Belastningsforhold",
-        "text": "Siste 7 dager mot de 4 ukene før: {{ac}}. Ensformighet {{mono}}. Beskrivende, ikke et trafikklys."
+        "text": "Siste 7 dager mot de 4 ukene før: {{ac}}. Ensformighet {{mono}}. Beskrivende, ikke et trafikklys.",
+        "textNoMono": "Siste 7 dager mot de 4 ukene før: {{ac}}. Beskrivende, ikke et trafikklys."
       },
       "race": {
         "title": "Halvmaraton",

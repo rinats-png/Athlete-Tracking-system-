@@ -2939,7 +2939,8 @@
       },
       "risk": {
         "title": "Belastungsverhältnis",
-        "text": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Monotonie {{mono}}. Beschreibend, keine Ampel."
+        "text": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Monotonie {{mono}}. Beschreibend, keine Ampel.",
+        "textNoMono": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Beschreibend, keine Ampel."
       },
       "race": {
         "title": "Halbmarathon",

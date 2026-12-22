@@ -2939,7 +2939,8 @@
       },
       "risk": {
         "title": "Load ratio",
-        "text": "Last 7 days against the 4 weeks before: {{ac}}. Monotony {{mono}}. Descriptive, not a traffic light."
+        "text": "Last 7 days against the 4 weeks before: {{ac}}. Monotony {{mono}}. Descriptive, not a traffic light.",
+        "textNoMono": "Last 7 days against the 4 weeks before: {{ac}}. Descriptive, not a traffic light."
       },
       "race": {
         "title": "Half marathon",
