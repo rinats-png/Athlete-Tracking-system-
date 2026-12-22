@@ -111,6 +111,8 @@ def kennwerte(werte, schritt, schluessel):
     if zulaessig:
         for p, (u, o) in zip(zulaessig, intervalle(s, [p / 100 for p in zulaessig], schluessel)):
             k['ki95'][f'p{p}'] = [g.runden(u, schritt), g.runden(o, schritt)]
+    if g.hausvorschlag(n) == 'orientierung':
+        k['orientierung'] = g.orientierung(s, schritt, lambda w, a: intervalle(w, a, schluessel))
     k['hausvorschlag'] = g.hausvorschlag(n)
     return k
 

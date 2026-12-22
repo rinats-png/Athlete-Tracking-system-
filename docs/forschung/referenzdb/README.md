@@ -39,7 +39,7 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 
 | Wertedatei | Art | Gruppen | mit Median | mit Quartilen | mit P10 und P90 | übergeben | Tests | geprüft |
 |---|---|---|---|---|---|---|---|---|
-| [openpowerlifting.json](werte/openpowerlifting.json) | empirisch | 1760 | 1496 | 1342 | 1208 | 704 | `back_squat_1rm`, `bench_press_1rm`, `deadlift_1rm` | ki_doppelt_und_unabhaengig |
+| [openpowerlifting.json](werte/openpowerlifting.json) | empirisch | 1760 | 1496 | 1342 | 1208 | 804 | `back_squat_1rm`, `bench_press_1rm`, `deadlift_1rm` | ki_doppelt_und_unabhaengig |
 | [cmj-15525532.json](werte/cmj-15525532.json) | empirisch | 24 | 12 | 0 | 0 | 0 | `countermovement_jump` | ki_doppelt_und_unabhaengig |
 | [jugend-14518979.json](werte/jugend-14518979.json) | empirisch | 16 | 0 | 0 | 0 | 0 | `countermovement_jump` | ki_doppelt |
 | [china-studierende-20293.json](werte/china-studierende-20293.json) | empirisch | 10 | 10 | 10 | 10 | 0 | `standing_broad_jump` | ki_doppelt_und_unabhaengig |
@@ -53,7 +53,15 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 | [rugby-league-u15-155047.json](werte/rugby-league-u15-155047.json) | empirisch | 3 | 3 | 3 | 3 | 0 | `countermovement_jump`, `seated_med_ball_throw`, `sprint_10m` | ki_doppelt_und_unabhaengig |
 | [sprung-untrainiert-17298.json](werte/sprung-untrainiert-17298.json) | empirisch | 8 | 8 | 8 | 8 | 0 | `vertical_jump_reach` | ki_doppelt_und_unabhaengig |
 
-«Übergeben» heisst: nach Prüfung ohne Zurückstellungsgrund und mit mindestens 120 Personen. Nur diese Gruppen gelten als verwertbar.
+«Übergeben» heisst: nach Prüfung ohne Zurückstellungsgrund. Wie viel gezeigt werden darf, sagt `hausvorschlag` je Gruppe:
+
+| Personen | Stufe | übergebene Gruppen |
+|---|---|---|
+| 30–49 | `orientierung` | 18 |
+| 50–119 | `median` | 82 |
+| 120–199 | `quartile` | 56 |
+| 200–399 | `p10p90` | 110 |
+| ab 400 | `p5p95` | 538 |
 
 Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werden nicht addiert.
 

@@ -16,7 +16,8 @@ from pathlib import Path
 STARTWERT = 20261222
 ZIEHUNGEN = 2000
 MINDESTZAHL = {5: 400, 10: 200, 25: 120, 50: 50, 75: 120, 90: 200, 95: 400}
-MINDEST_ANZEIGE = 120  # Koordination 22.12.: darunter wird nichts übergeben, bis der Betreiber entscheidet
+MINDEST_ANZEIGE = 30  # Betreiber 22.12.2026: darunter nur persönlicher Vergleich
+STUFEN = ((400, 'p5p95'), (200, 'p10p90'), (120, 'quartile'), (50, 'median'), (30, 'orientierung'))
 AUSSTEHEND = 'Unabhängige Prüfung steht aus.'  # Zurückstellungsgrund bis zur Prüfung
 PLAN = 'STATISTIKPLAN.md Fassung 1'
 
@@ -104,9 +105,17 @@ def runden(x, schritt):
 
 
 def hausvorschlag(n):
-    if n is None or n < 120:
-        return 'keine'
-    return 'p10p90' if n >= 400 else 'quartile'
+    """Höchste erlaubte Darstellung nach Gruppengrösse (Betreiber 22.12.2026, Nachtrag 11)."""
+    for mindest, stufe in STUFEN:
+        if n is not None and n >= mindest:
+            return stufe
+    return 'keine'
+
+
+def orientierung(sortiert, schritt, grenzen):
+    """30 bis 49 Personen: nur ein Mittelpunkt der Gruppe, bewusst nicht als p50 geführt."""
+    u, o = grenzen(sortiert, [0.5])[0]
+    return {'median': runden(quantil(sortiert, 0.5), schritt), 'ki95': [runden(u, schritt), runden(o, schritt)]}
 
 
 def bootstrap(sortiert, anteile, schluessel, klumpen=None):
@@ -155,6 +164,8 @@ def gruppe(werte, *, schritt, schluessel, test, passung, bedingungen, kennzahl, 
         grenzen = bootstrap(s, [p / 100 for p in zulaessig], schluessel, klumpen)
         for p, (u, o) in zip(zulaessig, grenzen):
             g['ki95'][f'p{p}'] = [runden(u, schritt), runden(o, schritt)]
+    if hausvorschlag(n) == 'orientierung':
+        g['orientierung'] = orientierung(s, schritt, lambda w, a: bootstrap(w, a, schluessel, klumpen))
     g['hausvorschlag'] = hausvorschlag(n)
     return g
 
