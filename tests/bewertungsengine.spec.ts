@@ -764,8 +764,8 @@ test('fehlende Angabe: nur ein Grund, der sich mit der Angabe auch beheben läss
       }
     }
   }
-  // Gesperrte Norm ohne Geschlecht: «keine Referenz» stimmt mit und ohne die Angabe.
+  // Die Quelle zum Ringertest nennt kein Geschlecht: die Sperre gilt für alle gleich, keine Zuordnung zu Männern.
   const ringer = (sex: Sex | null) => selectReferences('special_wrestling_fitness_test', { swft_index: 15 }, { sex, ageYears: 25, disciplineIds: ['wrestling'] }).gap
-  expect([ringer(null), ringer('female'), ringer('male')]).toEqual(['no_reference', 'no_reference', 'comparison_locked'])
+  expect([ringer(null), ringer('female'), ringer('male')]).toEqual(['comparison_locked', 'comparison_locked', 'comparison_locked'])
   fertig()
 })

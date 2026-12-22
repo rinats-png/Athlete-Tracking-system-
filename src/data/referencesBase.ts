@@ -44,7 +44,7 @@ export const BINDUNG: Record<string, Bindung> = {
   judo_meta_maenner: 'stufe',
   // Marković et al. 2022: Suplex auf eine Puppe, 20 s Pause; die App lässt
   // am Partner werfen. Die Werte passen nicht zur Messung.
-  ringen_rs_maenner: 'gesperrt',
+  ringen_rs: 'gesperrt',
   // Ab hier: Protokollabgleich und Begründung je Gruppe in docs/forschung/EINBAU.md.
   // van den Hoek et al. 2024: Wettkampfversuch ÷ Körpergewicht, ohne Ausrüstung.
   kdk_kniebeuge: 'stufe',

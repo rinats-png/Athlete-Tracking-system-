@@ -83,8 +83,8 @@ test('Grenzwert und Nachbarwert landen in der richtigen Stufe', () => {
   expect(stufe(META_JUNIOR, 15.93)).toBe('very_poor')
   expect(stufe(META_SENIOR, 15.43)).toBe('poor')
   expect(stufe(META_SENIOR, 15.44)).toBe('very_poor')
-  expect(stufe('swft-totalThrows-male', 19)).toBe('bad')
-  expect(stufe('swft-totalThrows-male', 35)).toBe('superior')
+  expect(stufe('swft-totalThrows-all', 19)).toBe('bad')
+  expect(stufe('swft-totalThrows-all', 35)).toBe('superior')
 })
 
 test('IDs: doppelt, fehlend oder leer', () => {
