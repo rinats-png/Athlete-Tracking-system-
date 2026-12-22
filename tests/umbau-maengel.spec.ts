@@ -7,8 +7,9 @@ import { changeReport } from '../src/domain/change'
 import { kioskResult } from '../src/domain/kiosk'
 import { gapKey, meaningLines, reclassification } from '../src/domain/meaning'
 import { nextTests, type NextTestInput } from '../src/domain/nextTest'
-import type { Rating } from '../src/domain/rating'
+import { rateResult, type Rating } from '../src/domain/rating'
 import { ruleIdOf } from '../src/domain/referenceSelection'
+import { targetForNextLevel } from '../src/domain/targetValue'
 import { referencesForTest } from '../src/domain/testModel'
 import { isDay, validateTestInput, valueIssues } from '../src/domain/validation'
 import { withheldGap } from '../src/features/tests/preparation'
@@ -109,11 +110,9 @@ test.describe('M11: unmögliche Werte', () => {
   })
 
   test('die nachträgliche Korrektur umgeht die Grenzen nicht', async ({ page }) => {
-    await openGuest(page)
-    await page.goto('/tests/grip_strength', { waitUntil: 'domcontentloaded' })
-    await page.getByLabel(/^Griffkraft/).first().fill('40')
-    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
-    await page.waitForURL('**/ergebnis/**')
+    const r = result('grip_strength', { gripKg: 40 })
+    await seed(page, [r])
+    await open(page, r)
     await page.getByRole('button', { name: 'Wert korrigieren' }).click()
     const form = page.locator('form').filter({ has: page.locator('input[type="date"]') })
     await form.locator('input[inputmode="decimal"]').first().fill('4000')
@@ -150,15 +149,15 @@ const ratingOn = (slug: string, metricKey: string, percentile: number, method: '
 const linesOf = (r: StoredResult, rating: Rating, results = [r], locale: 'de' | 'en' = 'de') =>
   meaningLines({ result: r, rating, results, locale, nextInput: nextInput({ results }) })
 
-async function seed(page: Page, results: StoredResult[], locale = 'de') {
+async function seed(page: Page, results: StoredResult[], locale = 'de', disciplineId: string | null = null) {
   await openGuest(page)
-  await page.evaluate(({ list, lang }) => {
+  await page.evaluate(({ list, lang, sport }) => {
     const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
-    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1998-01-01' })
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1998-01-01', disciplineId: sport })
     store.athletes[0].results = list
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     localStorage.setItem('kydon.locale', lang)
-  }, { list: results, lang: locale })
+  }, { list: results, lang: locale, sport: disciplineId })
 }
 const open = async (page: Page, r: StoredResult) => {
   await page.goto(`/ergebnis/${r.id}`, { waitUntil: 'domcontentloaded' })
@@ -223,8 +222,6 @@ test('M6: Sprintzeiten tragen Hundertstel, gerundet wird vor dem Zerlegen', asyn
 })
 
 test('M7: ein Abstand unter der Anzeigegenauigkeit steht nie als «0 schneller» da', () => {
-  const source = readFileSync('src/features/diagnostics/TargetAndShare.tsx', 'utf8')
-  expect(source).toContain("tooSmall ? 'result.targetLineClose'")
   // 0,05 s sind sichtbar, 0,004 s nicht.
   expect(formatMeasurement(0.05, 's', 'de').value).toMatch(/[1-9]/)
   expect(formatMeasurement(0.004, 's', 'de').value).not.toMatch(/[1-9]/)
@@ -232,6 +229,22 @@ test('M7: ein Abstand unter der Anzeigegenauigkeit steht nie als «0 schneller»
     expect(extra(locale).result.targetLineClose, locale).toContain('{{value}}')
     expect(extra(locale).result.targetLineClose, locale).not.toContain('{{distance}}')
   }
+})
+
+test('M7: am Ergebnis steht der knappe Abstand in Worten', async ({ page }) => {
+  const context = { sex: 'male' as const, birthDate: '1998-01-01', disciplineIds: ['mma'] }
+  const at = (jumpHeightCm: number) => {
+    const r = result('countermovement_jump', { jumpHeightCm })
+    const rating = rateResult(r, context)
+    return { r, target: targetForNextLevel(rating.comparison, rating.level, r.score, 'higher_is_better') }
+  }
+  // Sprunghöhen in Zehntelzentimetern: eine liegt unter 0,5 cm vor der nächsten Stufe.
+  const near = Array.from({ length: 700 }, (_, i) => at(10 + i / 10)).find((x) => x.target && x.target.distance < 0.4)
+  test.skip(!near, 'zurzeit keine freigegebene Sprungreferenz')
+  await seed(page, [near!.r], 'de', 'mma')
+  await open(page, near!.r)
+  await expect(page.getByText('Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit.')).toBeVisible()
+  await expect(page.locator('main')).not.toContainText('— 0 cm')
 })
 
 test('M8: der Untertitel behauptet weder vier Sätze noch nur eigene Daten', () => {

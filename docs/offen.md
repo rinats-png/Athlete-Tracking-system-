@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Mängel der unabhängigen Abnahme
+
+Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2 (M1 und M13 liegen bei der Vergleichsgruppen-Auswahl und dem Gruppenrang).
+
+| Was | Wartet auf |
+|---|---|
+| Gruppentest: 38 von 160 Tests haben als Leistungswert eine abgeleitete Kennzahl ohne eigenes Feld (z. B. `one_rm_kg`). Der Katalog nennt dafür keine Spanne, ein Tippfehler wird dort nicht erkannt | Fachentscheidung über Spannen |
+| `planFit`: Taekwondo, Karate, Ju-Jutsu, Pencak Silat und Fechten sind keinem Planziel zugeordnet, Kampfsportvorlagen gelten dort als «Anderer Schwerpunkt» | Fachentscheidung |
+
 ## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
 
 Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft bis 19, Stufe), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–20 und 21+, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
