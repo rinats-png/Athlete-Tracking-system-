@@ -80,8 +80,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     en: 'How much force can be produced once.',
   }),
   relative_strength: dimensionAxis('relative_strength', {
-    de: 'Kraft im Verhältnis zum eigenen Körpergewicht — in Gewichtsklassen die entscheidende Grösse.',
-    en: 'Strength relative to body weight — the decisive quantity in weight classes.',
+    de: 'Kraft im Verhältnis zum eigenen Körpergewicht.',
+    en: 'Strength relative to body weight.',
   }),
   strength_endurance: dimensionAxis('strength_endurance', {
     de: 'Wie oft eine kraftvolle Aktion wiederholt werden kann, bevor sie einbricht.',
@@ -150,8 +150,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'bike_threshold',
     name: { de: 'Schwellenleistung Rad', en: 'Bike threshold' },
     meaning: {
-      de: 'Dauerleistung je Körpergewicht — die Grösse, die am Berg entscheidet.',
-      en: 'Sustainable power per body weight — the quantity that decides on a climb.',
+      de: 'Dauerleistung je Körpergewicht.',
+      en: 'Sustainable power per body weight.',
     },
     source: { kind: 'metric', metricKey: 'ftp_watt_per_kg', direction: 'higher_is_better' },
   },
@@ -168,8 +168,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'load_carriage',
     name: { de: 'Tragleistung', en: 'Load carriage' },
     meaning: {
-      de: 'Zusatzlast je Körpergewicht. Im Einsatz die häufigste Form der Belastung.',
-      en: 'Additional load per body weight. On duty the most common form of loading.',
+      de: 'Zusatzlast je Körpergewicht.',
+      en: 'Additional load per body weight.',
     },
     source: { kind: 'metric', metricKey: 'load_relative', direction: 'higher_is_better' },
   },
@@ -177,8 +177,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'climbing',
     name: { de: 'Steigleistung', en: 'Climbing' },
     meaning: {
-      de: 'Höhenmeter je Stunde. Am Berg entscheidet sie über die Zeit.',
-      en: 'Vertical metres per hour. On a climb it decides the time.',
+      de: 'Höhenmeter je Stunde.',
+      en: 'Vertical metres per hour.',
     },
     source: { kind: 'metric', metricKey: 'vertical_speed_m_per_h', direction: 'higher_is_better' },
   },

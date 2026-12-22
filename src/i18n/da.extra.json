@@ -167,7 +167,7 @@
       "noData": "Der findes ingen måling for denne akse i gruppen.",
       "print": "Udskriv rapport",
       "generated": "Oprettet den {{date}}",
-      "medianHint": "Median frem for gennemsnit: en enkelt outlier flytter gennemsnittet mere, end en træningsblok flytter gruppen."
+      "medianHint": "Median frem for gennemsnit: en enkelt outlier flytter gennemsnittet."
     }
   },
   "testDay": {
@@ -528,7 +528,10 @@
     "soloTitle": "Gruppetesten hører til trænertilstand",
     "soloBody": "I trænertilstand administrerer du flere atleter og kan teste dem ved én station efter tur.",
     "toKiosk": "Registrér i kioskfunktion",
-    "otherMethod": "Anden eller manglende målemetode, ikke medregnet"
+    "otherMethod": "Anden eller manglende målemetode, ikke medregnet",
+    "otherRounds": "Andet eller manglende antal runder eller andre betingelser, ikke medregnet",
+    "forRounds_one": "for {{count}} runde",
+    "forRounds_other": "for {{count}} runder"
   },
   "coachDash": {
     "title": "Trænerområde",
@@ -7007,7 +7010,7 @@
   "insights": {
     "findings": "Bemærkelsesværdige akser",
     "findingsHint": "Akser tydeligt over eller under dine øvrige.",
-    "noFindings": "Ingen akse ligger tydeligt over eller under de andre. Dette udsagn kræver mindst tre belagte akser — med to er den ene altid den svageste.",
+    "noFindings": "Ingen akse ligger tydeligt over eller under de andre. Dette udsagn kræver mindst tre akser med målinger — med to er den ene altid den svageste.",
     "findingsMethod": "Hver akse sammenlignes med gennemsnittet af de øvrige, ikke med det samlede gennemsnit: ellers trækker en svag akse sin egen reference ned. KYDON-regel, ikke videnskabeligt efterprøvet: En akse nævnes fra et gab på 10 point til de øvrige. Umålte akser vises ikke — en manglende måling er ikke en svag præstation.",
     "limiterGap": "ligger {{gap}} point under dine øvrige akser",
     "strengthGap": "ligger {{gap}} point over dine øvrige akser",

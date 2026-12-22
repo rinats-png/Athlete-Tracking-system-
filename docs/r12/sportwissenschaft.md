@@ -46,7 +46,6 @@ Sortiert nach Schwere. Jede Zeile hat einen Prüfbogen.
 | niedrig | `src/data/testCatalogFieldV2.ts:702` | Burpee-Test «CV unter 3 %» ohne Quelle (8 Sprachen). | [M2](abnahmemappe/messgenauigkeit-belastung.md#m2) |
 | niedrig | `src/domain/load.ts:104` | Monotonie nur über Tage mit Eintrag; nach Foster zählen Ruhetage mit 0. | [M5](abnahmemappe/messgenauigkeit-belastung.md#m5) |
 | niedrig | `src/i18n/de.extra.json:2610` (`runs.finding.volume_jump`) | Zweiter Satz deutet Überlastung an und spricht ohne Quelle über «viele Läufer». | [E10](abnahmemappe/formeln.md#e10) |
-| niedrig | `src/lib/metrics/endurance.ts:147` | `TRAINING_ZONES` unbelegt und unbenutzt (R11 V7). | [E12](abnahmemappe/formeln.md#e12) |
 
 Weitere Befunde je Regel und Formel (Population, Gültigkeit, offene
 Fragen) stehen in den Bögen.

@@ -180,7 +180,8 @@ function RecommendationRow({
             })}
           </p>
           <p className="mt-1.5 text-[11px] leading-relaxed text-ink-muted">
-            {t(`emphasis.confidence.${recommendation.emphasisConfidence}`)} ·{' '}
+            {/* Bei «low» steht die Datenmenge schon oben (insights.evidence.weak). */}
+            {recommendation.emphasisConfidence !== 'low' && `${t(`emphasis.confidence.${recommendation.emphasisConfidence}`)} · `}
             {t('emphasis.disclaimer')}
           </p>
         </div>

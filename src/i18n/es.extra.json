@@ -167,7 +167,7 @@
       "noData": "No existe medición de este eje en el grupo.",
       "print": "Imprimir informe",
       "generated": "Creado el {{date}}",
-      "medianHint": "Mediana en lugar de media: un solo valor atípico desplaza la media más de lo que un bloque de entrenamiento desplaza al grupo."
+      "medianHint": "Mediana en lugar de media: un solo valor atípico desplaza la media."
     }
   },
   "testDay": {
@@ -528,7 +528,10 @@
     "soloTitle": "El test de grupo pertenece al modo entrenador",
     "soloBody": "En modo entrenador gestionas varios atletas y puedes testarlos por turnos en una estación.",
     "toKiosk": "Registrar en modo quiosco",
-    "otherMethod": "Método de medición distinto o no indicado, no incluido"
+    "otherMethod": "Método de medición distinto o no indicado, no incluido",
+    "otherRounds": "Número de rondas distinto o no indicado, u otras condiciones, no incluido",
+    "forRounds_one": "para {{count}} ronda",
+    "forRounds_other": "para {{count}} rondas"
   },
   "coachDash": {
     "title": "Área de entrenador",
