@@ -156,6 +156,9 @@ TE-1, TE-2, TE-3, A13-3, A13-5 und A14-13 **behoben**: eigene Fälle grün, auf 
 geändertes Gewicht zählt für heute, Körperfett und Ruhepuls von heute bleiben. A14-16 besteht weiter. Gelaufen sind nur die betroffenen Fälle,
 nicht die ganze Abnahme. Tageseinträge: kein offener Mangel mehr bekannt, Nachweis fehlt: Firefox, WebKit.
 
+Barrierefreiheit vollständig auf diesem Stand: 99 von 99 wie erwartet, in einem Lauf ohne Abbruch. 14 Fälle davon belegen weiter
+offene Mängel (A14-1 bis A14-10, A14-12, A14-14, A14-16). Nur Chromium; Firefox, WebKit und Bildschirmleser fehlen.
+
 Zweite Runde, gezielt zum Personenwechsel (`tests/abnahme-personenwechsel.spec.ts`):
 
 | Gegenstand | Ergebnis |
