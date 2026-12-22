@@ -239,7 +239,6 @@ test.describe('A03 Oberfläche', () => {
   })
 
   test('Einzelbericht nennt an jeder Messung das Verfahren', async ({ page }) => {
-    test.fail(true, 'Mangel A03-4: die Ergebnistabelle des Berichts listet Handzeit und Lichtschranke ohne jede Angabe untereinander')
     await seedSingle(page, GEMISCHT)
     await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('report-group-sprint_30m').first()).toBeVisible()
