@@ -22,6 +22,18 @@ export const KENNZAHLEN: Record<
     swft_index: { einheit: 'bpm/Wurf', richtung: 'lower_is_better', min: 5, max: 40 },
     totalThrows: { einheit: 'Würfe', richtung: 'higher_is_better', min: 1, max: 80 },
   },
+  vo2max_ergospirometry: {
+    vo2max_ml_kg_min: { einheit: 'ml/kg/min', richtung: 'higher_is_better', min: 10, max: 95 },
+  },
+  yo_yo_ir1: {
+    totalDistanceM: { einheit: 'm', richtung: 'higher_is_better', min: 40, max: 4000 },
+  },
+  countermovement_jump: {
+    jumpHeightCm: { einheit: 'cm', richtung: 'higher_is_better', min: 5, max: 120 },
+  },
+  standing_broad_jump: {
+    distanceM: { einheit: 'm', richtung: 'higher_is_better', min: 0.5, max: 4 },
+  },
   ...Object.fromEntries(
     ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'].map((slug) => [
       slug,

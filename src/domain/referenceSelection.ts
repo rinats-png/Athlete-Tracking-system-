@@ -303,8 +303,9 @@ function requirementsNotMet(entry: ReferenceEntry, subject: SubjectContext): Exc
   if (requires.protocolVersions) {
     if (!subject.protocolVersion) reasons.push('protocol_unknown')
     else if (!requires.protocolVersions.includes(subject.protocolVersion)) reasons.push('protocol_mismatch')
-    if (subject.protocolDeviated) reasons.push('protocol_deviation')
   }
+  // Wer Verfahren oder Fassung verlangt, meint den vollständigen Ablauf: Abbruch und Abweichung zählen.
+  if ((requires.protocolVersions || requires.methods) && subject.protocolDeviated) reasons.push('protocol_deviation')
   if (requires.methods) {
     if (!subject.method) reasons.push('method_unknown')
     else if (!(requires.methods as string[]).includes(subject.method)) reasons.push('method_mismatch')
@@ -419,10 +420,12 @@ export function selectReferences(
     if (all.some((c) => c.comparison.entry.orientationOnly)) gap = 'orientation_only'
     else if (all.length) gap = gapOfComparison(all[0].comparison)
     else if (!keys.length) gap = 'no_value'
-    else if (missing) gap = missing[1]
-    else if (withheld) gap = WITHHELD_GAP[withheld.reason]
+    else if (missing?.[0].endsWith('_unknown')) gap = missing[1]
+    // Fehlt nur Geschlecht oder Alter, passt sonst alles: das geht jeder Norm vor, die nicht passt oder gesperrt ist.
     else if (excluded.sex_unknown) gap = 'no_sex'
     else if (excluded.age_unknown) gap = 'no_age'
+    else if (missing) gap = missing[1]
+    else if (withheld) gap = WITHHELD_GAP[withheld.reason]
     else gap = 'no_reference'
   }
   return { primary, percentile: primary?.comparison.percentile != null ? primary : null, all, excluded, gap }
