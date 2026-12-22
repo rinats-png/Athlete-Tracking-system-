@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
@@ -26,7 +26,7 @@ export function AssignScreen() {
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const review = useReviewState(block)
   // Verlustbehaftet wird nicht zugewiesen: der Athlet bekäme leere oder andere Einheiten.
-  const losses = block ? planFileLosses(block) : []
+  const losses = useMemo(() => (block ? planFileLosses(block) : []), [block])
   const [athletes, setAthletes] = useState<LinkedAthlete[] | null>(null)
   const [assignments, setAssignments] = useState<Assignment[]>([])
   const [target, setTarget] = useState<string | null>(null)
