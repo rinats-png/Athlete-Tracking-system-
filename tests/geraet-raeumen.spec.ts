@@ -157,7 +157,7 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
     await expect(page.getByText('Es wurde nichts entfernt')).toHaveCount(0)
     await answer(page, 401, 'unauthorized')
     await page.getByTestId('delete-account-confirm').click()
-    await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toHaveCount(2)
     await expect(offer(page), 'die abgelaufene Sitzung klärt nichts').toBeVisible()
     await answer(page, 500, 'delete_failed')
     await page.getByTestId('delete-account-confirm').click()
@@ -208,17 +208,22 @@ test.describe('K9 vor fremdem Bestand eingetragen und sofort neu geladen', () =>
     expect(entering).toContain('3210')
     expect((JSON.parse(entering!) as { copy: { user: string } }[]).map((e) => e.copy.user)).toEqual([TRAINER])
     // USER räumt sein Konto: der Bestand geht, das Angefangene von TRAINER nicht.
-    await page.evaluate((user) => {
+    const signedIn = await page.evaluate((user) => {
+      const before = Object.entries(localStorage).filter(([k]) => /^kydon\.(auth|account)/.test(k))
       const s = JSON.parse(localStorage.getItem('kydon.auth')!)
       s.user.id = user
       localStorage.setItem('kydon.auth', JSON.stringify(s))
       sessionStorage.clear()
+      return before
     }, USER)
     await answer(page, 200, '')
     await profile(page)
     await remove(page)
     await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 20_000 })
     await expect.poll(async () => of(await lies(page), ['QBESTAND'])).toEqual([])
+    // TRAINER meldet sich wieder an: die Eingabe liegt in der Sicherung.
+    await page.evaluate((entries) => entries.forEach(([k, v]) => localStorage.setItem(k, v)), signedIn)
+    await page.reload({ waitUntil: 'domcontentloaded' })
     await expect.poll(() => copies(page), { timeout: 30_000 }).toEqual([[3210]])
   })
 })

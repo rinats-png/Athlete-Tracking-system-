@@ -159,7 +159,7 @@ export function AccountPanel() {
                 {deleteError}
               </p>
             )}
-            {unclearHere && !busy && <DeletionUnclear user={unclearHere} />}
+            {unclearHere && !busy && <DeletionUnclear user={unclearHere} answer />}
             <div className="flex flex-wrap gap-2">
               <Button
                 type="button"
@@ -238,12 +238,13 @@ export function AccountPanel() {
  * Gerät räumt die App dann nicht von selbst, bietet es aber an, denn mit einem
  * gelöschten Konto käme niemand mehr an die Daten heran.
  */
-function DeletionUnclear({ user }: { user: string }) {
+/** `answer`: die Antwort auf den eben versuchten Schritt, gleich vorgelesen. */
+function DeletionUnclear({ user, answer = false }: { user: string; answer?: boolean }) {
   const { t } = useTranslation()
   const [asking, setAsking] = useState(false)
   const [busy, setBusy] = useState(false)
   return (
-    <div role="status" className="mt-3 space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" data-testid="delete-unclear">
+    <div role={answer ? 'alert' : 'status'} className="mt-3 space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" data-testid="delete-unclear">
       <p>{t('auth.deleteUnclear.body')}</p>
       {asking && <p className="font-semibold">{t('auth.deleteUnclear.warning')}</p>}
       <div className="flex flex-wrap gap-2">
