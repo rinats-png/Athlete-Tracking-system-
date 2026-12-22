@@ -1777,7 +1777,6 @@
       "several_days_below": "{{days}} av de senaste {{of}} dagarna med värde under ditt eget spann.",
       "several_days_above": "{{days}} av de senaste {{of}} dagarna med värde över ditt eget spann.",
       "diary_sparse": "Bara {{pct}} % av de senaste 14 dagarna är registrerade.",
-      "e1rm_flat_two_blocks": "e1RM har legat still över två fyraveckorsblock.",
       "review_date_passed": "Uppföljningsdatumet är nått.",
       "two_lower_beyond_noise": "De två senaste värdena ligger längre under din tidigare median än din spridning förklarar.",
       "two_higher_beyond_noise": "De två senaste värdena ligger längre över din tidigare median än din spridning förklarar.",
@@ -1844,10 +1843,6 @@
       "data_incomplete": {
         "title": "Dagbok med luckor",
         "body": "{{pct}} % av de senaste 14 dagarna är registrerade. Under hälften går förlopp knappt att läsa."
-      },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM oförändrat",
-        "body": "Senast {{current}} kg, i blocket innan {{previous}} kg. Ett fynd, ingen föreskrift."
       },
       "decision_review_due": {
         "title": "Följ upp beslut",

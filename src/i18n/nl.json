@@ -1416,7 +1416,7 @@
     },
     "best": {
       "title": "Records",
-      "why": "Beste e1RM per oefening, met verloop. Geschat via Epley met RIR — geen gemeten 1RM.",
+      "why": "Beste e1RM per oefening, met verloop. Geschat via Epley met RIR — geen gemeten 1RM. KYDON-regel, niet wetenschappelijk getoetst: de reserve (RIR) telt als herhalingen. De laatste 4 weken worden vergeleken met de 4 ervoor, vanaf vier trainingsdagen in het eerdere blok; een verschil telt pas boven je gebruikelijke schommeling.",
       "empty": "Records ontstaan met de eerste sessie.",
       "sessions_one": "{{count}} sessie",
       "sessions_other": "{{count}} sessies",
@@ -1424,7 +1424,7 @@
       "block": {
         "up": "laatste 4 weken {{delta}} % boven de 4 ervoor",
         "down": "laatste 4 weken {{delta}} % onder de 4 ervoor",
-        "unchanged": "laatste 4 weken onveranderd tegenover de 4 ervoor"
+        "within_noise": "laatste 4 weken: geen verschil met de 4 ervoor dat boven je gebruikelijke schommeling uitgaat"
       }
     },
     "week": {
@@ -1484,7 +1484,6 @@
       "stress_above_baseline": "Stress: gem7 {{recent}} ligt {{pct}} % boven gem28 {{base}}.",
       "weight_change_fast": "Gewicht: {{kg}} kg in zeven dagen ({{pct}} %), buiten het ingestelde kader van {{limit}} % per week.",
       "adherence_low": "Plantrouw: gem7 {{recent}} van 5, onder de ingestelde drempel {{limit}}.",
-      "plateau": "{{exercise}}: e1RM van de laatste vier weken ({{current}} kg) onveranderd tegenover de vier ervoor ({{previous}} kg).",
       "data_thin": "Volledigheid {{pct}} % van de laatste 14 dagen, onder de ingestelde {{limit}} %."
     },
     "decision": {

@@ -16,6 +16,7 @@ import { progressionBlockers, recentLastSets, suggestsIncrease, targetRepsOf } f
 import { consistency, weekStart as runWeekStart, weeklyVolume } from '../src/domain/runMetrics'
 import { setVolumeKg, workoutFromSets, type SetLogEntry } from '../src/domain/setLog'
 import { blockCompare, e1rm, e1rmHistory, exerciseSummary, setsPerMuscle, workoutSetCount, workoutVolume } from '../src/domain/training'
+import { studentT975At } from '../src/domain/studentT'
 import { blockReport, blockWeek, missedOccurrences, mondayOf as blockMondayOf, occurrences, openSessionsOn, plannedTotal, weekChecks } from '../src/domain/trainingBlock'
 import { mondayOf as stripMondayOf, weekStrip } from '../src/domain/weekStrip'
 import { summarizeSession } from '../src/domain/workoutSummary'
@@ -696,22 +697,31 @@ test.describe('R11.5 Langzeitsimulation: Trainingslog', () => {
         }
         expect(setsPerMuscle(upTo(s.workouts, day), day, 7), `${s.profile.id} ${day}`).toEqual(expected)
         for (const key of ['back_squat', 'bench_press']) {
-          const cur: number[] = []
-          const prev: number[] = []
+          // Trainingstag → bester e1RM des Tages.
+          const curDays = new Map<string, number>()
+          const prevDays = new Map<string, number>()
           for (const w of ledgerOf(s, day)) {
             const sets = w.ex.filter((e) => e.key === key).flatMap((e) => e.sets).filter((x) => !x.warmup && x.weightKg > 0 && x.reps != null && bestwertTauglich(x))
             if (sets.length === 0) continue
             const b = Math.max(...sets.map((x) => epley(x.weightKg, x.reps, x.rir)))
             const age = dayNo(day) - dayNo(w.day)
-            if (age < 28) cur.push(b)
-            else if (age < 56) prev.push(b)
+            const block = age < 28 ? curDays : age < 56 ? prevDays : null
+            block?.set(w.day, Math.max(b, block.get(w.day) ?? 0))
           }
+          const cur = [...curDays.values()]
+          const prev = [...prevDays].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v)
           const got = blockCompare(upTo(s.workouts, day), key, day)
-          if (cur.length < 2 || prev.length < 2) expect(got.verdict).toBe('insufficient')
+          if (cur.length < 2 || prev.length < 4) expect(got.verdict).toBe('insufficient')
           else {
             const delta = sum(cur) / cur.length / (sum(prev) / prev.length) - 1
             expect(got.deltaPercent!, `${s.profile.id} ${key} ${day}`).toBeCloseTo(delta * 100, 9)
-            expect(got.verdict).toBe(Math.abs(delta) < 0.01 ? 'unchanged' : delta > 0 ? 'up' : 'down')
+            // Eigene Rechnung der Nachweisgrenze (change.ts): Streuung aus Folgedifferenzen, mindestens eine Wiederholung.
+            const n = prev.length
+            const sd = Math.sqrt(sum(prev.slice(1).map((v, i) => (v - prev[i]) ** 2)) / (2 * (n - 1)))
+            const t = studentT975At((2 * (n - 1) ** 2) / (3 * n - 4))
+            const before = sum(prev) / n
+            const limit = Math.max(t * sd * Math.sqrt(1 / cur.length + 1 / n), before / 30)
+            expect(got.verdict).toBe(Math.abs(delta * before) <= limit * (1 + 1e-9) ? 'within_noise' : delta > 0 ? 'up' : 'down')
           }
         }
       }

@@ -3,6 +3,7 @@ import { blockFonts, offlineServer, stubSession } from './helpers'
 import { buildPerfData, PERF_END_DAY } from './perfData'
 import { bestE1rmInWorkout, blockCompare, e1rmHistory, exerciseSummary } from '../src/domain/training'
 import { cockpitSignals } from '../src/domain/cockpit'
+import { detectionLimit, ownScatter } from '../src/domain/change'
 import { runInsights } from '../src/domain/insightEngine'
 import type { StoredData, StoredWorkout } from '../src/lib/store/localStore'
 import type { TrendPoint } from '../src/types/domain'
@@ -26,20 +27,23 @@ function e1rmHistoryVorher(workouts: StoredWorkout[], exerciseKey: string): Tren
 }
 function blockCompareVorher(workouts: StoredWorkout[], exerciseKey: string, endDay: string) {
   const days = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000)
-  const cur: number[] = []
-  const prev: number[] = []
+  const curDays = new Map<string, number>()
+  const prevDays = new Map<string, number>()
   for (const w of workouts) {
     const best = bestE1rmInWorkout(w, exerciseKey)
     if (best == null) continue
     const age = days(w.day, endDay)
     if (age < 0) continue
-    if (age < 28) cur.push(best)
-    else if (age < 56) prev.push(best)
+    const block = age < 28 ? curDays : age < 56 ? prevDays : null
+    block?.set(w.day, Math.max(best, block.get(w.day) ?? 0))
   }
-  if (cur.length < 2 || prev.length < 2) return { verdict: 'insufficient', deltaPercent: null, current: null, previous: null }
+  const cur = [...curDays.values()]
+  const prev = [...prevDays].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v)
+  if (cur.length < 2 || prev.length < 4) return { verdict: 'insufficient', deltaPercent: null, current: null, previous: null }
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
   const delta = (mean(cur) - mean(prev)) / mean(prev)
-  return { verdict: Math.abs(delta) < 0.01 ? 'unchanged' : delta > 0 ? 'up' : 'down', deltaPercent: delta * 100, current: mean(cur), previous: mean(prev) }
+  const limit = detectionLimit(ownScatter(prev), prev.length, mean(prev) / 30, cur.length)!
+  return { verdict: Math.abs(mean(cur) - mean(prev)) <= limit * (1 + 1e-9) ? 'within_noise' : delta > 0 ? 'up' : 'down', deltaPercent: delta * 100, current: mean(cur), previous: mean(prev) }
 }
 
 test.describe('R11.7 Fachlogik bei grossen Beständen', () => {

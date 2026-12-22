@@ -1777,7 +1777,6 @@
       "several_days_below": "{{days}} of the last {{of}} days with a value below your own usual range.",
       "several_days_above": "{{days}} of the last {{of}} days with a value above your own usual range.",
       "diary_sparse": "Only {{pct}} % of the last 14 days are recorded.",
-      "e1rm_flat_two_blocks": "The e1RM has stayed the same over two four-week blocks.",
       "review_date_passed": "The review date has been reached.",
       "two_lower_beyond_noise": "The two most recent values are further below your earlier median than your variation explains.",
       "two_higher_beyond_noise": "The two most recent values are further above your earlier median than your variation explains.",
@@ -1844,10 +1843,6 @@
       "data_incomplete": {
         "title": "Diary incomplete",
         "body": "{{pct}} % of the last 14 days are recorded. Below half, trends are hard to read."
-      },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM unchanged",
-        "body": "Most recently {{current}} kg, in the block before {{previous}} kg. A finding, not a target."
       },
       "decision_review_due": {
         "title": "Review decision",

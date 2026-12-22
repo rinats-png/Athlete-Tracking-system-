@@ -1416,7 +1416,7 @@
     },
     "best": {
       "title": "Bests",
-      "why": "Best e1RM per exercise, with its history. Estimated by Epley with RIR — not a measured 1RM.",
+      "why": "Best e1RM per exercise, with its history. Estimated by Epley with RIR — not a measured 1RM. KYDON rule, not scientifically reviewed: reps in reserve (RIR) count as repetitions. The last 4 weeks are compared with the 4 before, from four training days in the earlier block; a difference only counts beyond your usual variation.",
       "empty": "Bests appear with the first session.",
       "sessions_one": "{{count}} session",
       "sessions_other": "{{count}} sessions",
@@ -1424,7 +1424,7 @@
       "block": {
         "up": "last 4 weeks {{delta}} % above the 4 before",
         "down": "last 4 weeks {{delta}} % below the 4 before",
-        "unchanged": "last 4 weeks unchanged versus the 4 before"
+        "within_noise": "last 4 weeks: no difference from the 4 before that goes beyond your usual variation"
       }
     },
     "week": {
@@ -1484,7 +1484,6 @@
       "stress_above_baseline": "Stress: avg7 {{recent}} is {{pct}} % above avg28 {{base}}.",
       "weight_change_fast": "Weight: {{kg}} kg in seven days ({{pct}} %), beyond the set frame of {{limit}} % per week.",
       "adherence_low": "Plan adherence: avg7 {{recent}} of 5, below the set threshold {{limit}}.",
-      "plateau": "{{exercise}}: e1RM of the last four weeks ({{current}} kg) unchanged versus the four before ({{previous}} kg).",
       "data_thin": "Completeness {{pct}} % of the last 14 days, below the set {{limit}} %."
     },
     "decision": {
