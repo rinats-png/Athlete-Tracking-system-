@@ -20,13 +20,15 @@ T1–T11 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 
 ## Stand 22.12. — Browserprüfung des Abgleichs (`docs/sprint/ABNAHME-ABGLEICH-BROWSER.md`)
 
-Geprüft an `c53d72e` mit nachgestelltem Server, nicht abgenommen. Offen:
+Geprüft an `c53d72e` mit nachgestelltem Server. F1 bis F4 sowie Nr. 1, 2, 5, 6 und 10 der Gegenprüfung (`docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`) sind auf `cloud/p0-abmelden` behoben: Abmelden behält Herkunft, gemeinsamen Stand und Vormerkungen; ein Lauf gilt nur für das Konto, den Bestand und den Räumungsstand, mit denen er begann (`docs/architecture.md` §5). Fälle: `tests/abnahme-abgleich.spec.ts`, `tests/sync-abmelden.spec.ts`. Nicht abgenommen: alle Fälle laufen gegen den nachgestellten Server. Offen:
 
 | Was | Wartet auf |
 |---|---|
-| F1 (schwer): «Abmelden» und wieder anmelden kopiert den Teambestand ins eigene Konto des Trainers, auch nach dem Entfernen aus dem Team | Entwicklung, vor jeder Auslieferung |
-| F2 (schwer): ein gelöschter Athlet kommt still zurück, wenn vor dem Abgleich ab- und wieder angemeldet wird | Entwicklung, vor jeder Auslieferung |
-| F3, F4: über 2000 Löschmarken gehen Löschungen verloren, bei nachgehender Uhr gerade die frischen | Entwicklung |
+| Szenarien 21, 21b und 22 gegen echtes Supabase wiederholen | Prüfung |
+| Meldet sich ein anderes Konto an, bleibt der fremde Bestand sichtbar und wird nicht abgeglichen; was dort eingetragen wird, geht später in das Konto des Besitzers. Sperren oder so lassen? | Betreiber |
+| Restfall von F1: Wer sich noch mit einer älteren Fassung abgemeldet hat und seither aus dem Team entfernt wurde, bekommt den Teambestand beim nächsten Abgleich weiterhin ins eigene Konto. Das Gerät weiss es nicht mehr, und der Fall sieht aus wie ein gewöhnliches Einzelkonto. Ist das Mitglied noch im Team, bleibt alles als Sicherung und geht nirgendwohin | Betreiber: hinnehmen, oder nach dem Update einmal nachfragen? |
+| Zweitschrift ohne bekannten Besitzer: sie liegt nach einer Räumung als Sicherung bereit («nicht bekannt, zu welchem Konto») und ist dort für das angemeldete Konto sichtbar, auch wenn sie von jemand anderem stammt. So lassen? | Betreiber |
+| Über 5000 noch nicht übertragene Löschungen je Athlet fallen die ältesten heraus (Grenze des Schemas) | nichts |
 
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 
@@ -113,7 +115,7 @@ Nachgebessert nach der unabhängigen Gegenprüfung (Einwilligung im Team, Wechse
 
 | Was | Wartet auf |
 |---|---|
-| Zweitschriften aus der Zeit vor dieser Fassung kennen ihren Besitzer nicht: räumt der Browser den Gerätespeicher und meldet sich dann ein anderes Konto an, bekommt es sie wie bisher. Mit dem ersten Speichern in der neuen Fassung ist es behoben | nichts; läuft aus |
+| Zweitschriften aus der Zeit vor dieser Fassung kennen ihren Besitzer nicht: nach einer Räumung werden sie nicht übernommen, sondern als Sicherung beiseitegelegt. Der Besitzer wird beim nächsten Start nachgetragen, auch wenn sich am Bestand nichts ändert | nichts; läuft aus |
 | Fehlt der gemeinsame Stand beim Verlassen eines Teams, zählt als ungesendet nur, was nach dem letzten Abgleich entstand; Einträge ohne Zeitstempel und ältere, nie übertragene Änderungen gelten dann als Teambestand und bleiben nicht zurück | Betreiber, falls anders gewünscht |
 | Widerruft ein Trainer im Team, behält sein Gerät die bis dahin erhaltenen gesundheitsnahen Angaben (`docs/datenschutz-art9-abgleich.md`, Grenzen) | Betreiber (rechtliche Bewertung) |
 
