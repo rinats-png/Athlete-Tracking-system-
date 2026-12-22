@@ -133,7 +133,7 @@
     "scoringNote": "Appen placerar bara ett resultat i sammanhang där en belagd referens finns lagrad.",
     "figure": "Skiss",
     "imageAlt": "Illustration till testet: {{name}}",
-    "houseRule": "KYDON-regel, inte vetenskapligt granskad: Uppvärmning, uppvärmningsset, vila och intervall före omtest bestämmer KYDON där ingen källa anges här."
+    "houseRule": "KYDON-regel, inte vetenskapligt granskad: Uppvärmning, uppvärmningsset, vila och intervall före omtest bestämmer KYDON."
   },
   "compare": {
     "title": "Atletjämförelse",
@@ -2761,7 +2761,7 @@
         "evidenced": "Styrkt av dina data",
         "hint": "En fingervisning, ingen diagnos"
       },
-      "findingNote": "En iakttagelse beskriver vad som syns tydligast i dina data. Den ersätter varken träning eller medicinsk rådgivning. KYDON-regel, inte vetenskapligt granskad: KYDON rapporterar ett volymsprång först från 30 km per vecka och mer än 30 % ökning. Därunder ges ingen varning. Det krävs också fem avslutade veckor med data.",
+      "findingNote": "En iakttagelse beskriver vad som syns tydligast i dina data. Den ersätter varken träning eller medicinsk rådgivning. KYDON-regel, inte vetenskapligt granskad: KYDON rapporterar ett volymsprång först från 30 km per vecka och mer än 30 % ökning. Därunder ges ingen varning. Det krävs också två avslutade veckor med data; jämförelsen görs med snittet av högst fyra veckor före.",
       "period": "Period",
       "sourceNote": "Alla värden räknas ut från dina importerade pass på den här enheten.",
       "form": {
@@ -2922,7 +2922,8 @@
       "steady": {
         "lead": "Just nu",
         "accent": "ingen notis",
-        "text": "Avslutade veckor med minst tre löppass: {{hits}} av {{weeks}}. Ingen flagga är inget klartecken."
+        "text": "Avslutade veckor med minst tre löppass: {{hits}} av {{weeks}}. Ingen flagga är inget klartecken.",
+        "textNoWeek": "Ännu ingen avslutad vecka med data. Ingen notis betyder inte att allt är i ordning."
       },
       "num": {
         "easyAboveZ3": "över zon 2",

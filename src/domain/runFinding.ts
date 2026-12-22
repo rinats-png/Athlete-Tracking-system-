@@ -92,7 +92,8 @@ export function findFinding(m: RunMetrics): Finding {
   return {
     kind: 'steady',
     numbers: [
-      { key: 'weeksHit', value: m.consistency.hitsLastSix },
+      // Ohne abgeschlossene Woche gibt es nichts zu zählen: kein «0 von 0».
+      ...(m.consistency.weeksLastSix > 0 ? [{ key: 'weeksHit', value: m.consistency.hitsLastSix }] : []),
       { key: 'activeDays', value: m.consistency.activeDays },
       { key: 'runs', value: m.totals.runs },
     ],
@@ -129,7 +130,7 @@ export function findInsights(m: RunMetrics): Insight[] {
     const p = m.predictions.list.find((x) => x.key === 'half')!
     out.push({ key: 'race', value: { type: 'seconds', s: p.low }, params: { low: p.low, high: p.high }, basis: m.predictions.baseRaceId ? 'evidenced' : 'hint' })
   }
-  out.push({ key: 'consistency', value: { type: 'text', text: `${m.consistency.hitsLastSix}/${m.consistency.weeksLastSix}` }, params: { hits: m.consistency.hitsLastSix, weeks: m.consistency.weeksLastSix }, basis: 'evidenced' })
+  if (m.consistency.weeksLastSix > 0) out.push({ key: 'consistency', value: { type: 'text', text: `${m.consistency.hitsLastSix}/${m.consistency.weeksLastSix}` }, params: { hits: m.consistency.hitsLastSix, weeks: m.consistency.weeksLastSix }, basis: 'evidenced' })
   if (m.habit.before9Share != null) {
     out.push({ key: 'habit', value: { type: 'number', n: Math.round(m.habit.before9Share * 100), digits: 0 }, unit: 'percent', params: { share: Math.round(m.habit.before9Share * 100), weekday: m.habit.mostCommon?.weekday ?? 0, hour: m.habit.mostCommon?.hour ?? 0 }, basis: m.totals.runs >= 20 ? 'evidenced' : 'hint' })
   }

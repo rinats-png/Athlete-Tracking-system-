@@ -1403,7 +1403,7 @@
     },
     "thresholds": {
       "title": "Schwellen",
-      "why": "KYDON-Regel, nicht wissenschaftlich geprüft: Alle Startwerte sind gewählt, nicht belegt; stell sie passend zu diesem Menschen ein. Kein Signal heisst nicht, dass alles in Ordnung ist.",
+      "why": "KYDON-Regel, nicht wissenschaftlich geprüft: Alle Startwerte sind gewählt, nicht belegt; stell sie passend zu diesem Menschen ein. Kein Signal heißt nicht, dass alles in Ordnung ist.",
       "sleepDropPct": "Schlaf unter Baseline ab",
       "energyDropPct": "Energie unter Baseline ab",
       "stressRisePct": "Stress über Baseline ab",

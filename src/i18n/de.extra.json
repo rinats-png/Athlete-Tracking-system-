@@ -133,7 +133,7 @@
     "scoringNote": "Eine Einordnung gibt die App nur, wo eine belegte Referenz hinterlegt ist.",
     "figure": "Skizze",
     "imageAlt": "Illustration zum Test: {{name}}",
-    "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Aufwärmen, Aufwärmsätze, Pausen und Wiederholungsabstände legt KYDON fest, soweit hier keine Quelle steht."
+    "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Aufwärmen, Aufwärmsätze, Pausen und Wiederholungsabstände legt KYDON fest."
   },
   "compare": {
     "title": "Athletenvergleich",
@@ -2761,7 +2761,7 @@
         "evidenced": "Belegt durch deine Daten",
         "hint": "Hinweis, keine Diagnose"
       },
-      "findingNote": "Ein Befund beschreibt, was in deinen Daten am deutlichsten steht. Er ersetzt weder Training noch ärztlichen Rat. KYDON-Regel, nicht wissenschaftlich geprüft: Einen Umfangssprung meldet KYDON erst ab 30 Wochenkilometern und mehr als 30 % Zuwachs. Darunter gibt es keine Warnung. Und erst, wenn fünf abgeschlossene Wochen vorliegen.",
+      "findingNote": "Ein Befund beschreibt, was in deinen Daten am deutlichsten steht. Er ersetzt weder Training noch ärztlichen Rat. KYDON-Regel, nicht wissenschaftlich geprüft: Einen Umfangssprung meldet KYDON erst ab 30 Wochenkilometern und mehr als 30 % Zuwachs. Darunter gibt es keine Warnung. Und erst, wenn zwei abgeschlossene Wochen mit Daten vorliegen; verglichen wird mit dem Schnitt der bis zu vier Wochen davor.",
       "period": "Zeitraum",
       "sourceNote": "Alle Werte werden aus deinen importierten Einheiten auf diesem Gerät berechnet.",
       "form": {
@@ -2922,7 +2922,8 @@
       "steady": {
         "lead": "Gerade",
         "accent": "kein Hinweis",
-        "text": "Abgeschlossene Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}. Kein Hinweis ist keine Entwarnung."
+        "text": "Abgeschlossene Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}. Kein Hinweis ist keine Entwarnung.",
+        "textNoWeek": "Noch keine abgeschlossene Woche mit Daten. Kein Hinweis ist keine Entwarnung."
       },
       "num": {
         "easyAboveZ3": "über Zone 2",

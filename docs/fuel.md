@@ -149,10 +149,9 @@ Markennamen, keine Dosierungsanweisung, keine Rangliste nach Ziel.
   trägt einen sichtbaren Hinweis und fehlt unter 18 Jahren oder ohne Geburtsdatum.
   Offen beim Betreiber: eigene Spannen behalten (Nr. 16), 1,6–2,2 oder 1,4–2,0 g/kg (Nr. 162).
 - Morton et al. (2018) ist eine Meta-Analyse zu **Krafttraining**. Für Ausdauer
-  ist 1,6–2,2 g/kg damit übertragen; das Abzeichen zeigt «Übertragen» nur, wenn die
-  Regel so gekennzeichnet ist — für die Proteinspanne fehlt noch ein eigenes
-  Evidenzobjekt (ACSM 2016 nennt 1,2–2,0 für Ausdauer). Entscheidung 5 gilt, die
-  Kennzeichnung ist offen.
+  ist 1,6–2,2 g/kg damit übertragen. Das sagt der sichtbare Hinweissatz (Nachtrag
+  oben); ein eigenes Evidenzobjekt mit Abzeichen hat die Proteinspanne nicht
+  (ACSM 2016 nennt 1,2–2,0 für Ausdauer).
 
 - Quelle der Protein-Spanne 1,6–2,2: Morton et al. (2018, Meta-Analyse,
   PMID 28698222) belegt 1,6 als Plateau; die Obergrenze 2,2 ist der obere Rand

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { findInsights } from '../src/domain/runFinding'
+import { findFinding, findInsights } from '../src/domain/runFinding'
 import { easyPaceVisible } from '../src/domain/planMode'
 import { computeRunMetrics, shiftDay } from '../src/domain/runMetrics'
 import type { StoredActivity } from '../src/lib/store/localStore'
@@ -125,6 +125,25 @@ test.describe('Kurzer Bestand: Wochen vor der ersten Einheit sind unbekannt, nic
     expect(m.consistency.hitsLastSix).toBe(2)
     expect(m.consistency.weeksLastSix).toBe(2)
     expect(findInsights(m).find((x) => x.key === 'consistency')!.value).toEqual({ type: 'text', text: '2/2' })
+  })
+
+  test('ab zwei abgeschlossenen Wochen zählt der Sprung gegen die bekannten Vorwochen, das Wochenziel erst ab vier', () => {
+    const lang = computeRunMetrics(weeks([30, 30, 30, 60, 3]))!
+    expect(lang.jump).toMatchObject({ km: expect.closeTo(60, 6), pct: 100 })
+    const kurz = computeRunMetrics(weeks([20, 60, 3]))!
+    expect(kurz.jump).toMatchObject({ km: expect.closeTo(60, 6), pct: 200 })
+    expect(kurz.weeklyGoal).toBeNull()
+    expect(computeRunMetrics(weeks([60, 3]))!.jump).toBeNull()
+    expect(computeRunMetrics(weeks([30, 30, 30, 3]))!.jump).toBeNull()
+  })
+
+  test('nur die laufende Woche: kein «0/0» und kein «0 von 0»', () => {
+    const m = computeRunMetrics(weeks([3]))!
+    expect(m.consistency.weeksLastSix).toBe(0)
+    expect(findInsights(m).map((x) => x.key)).not.toContain('consistency')
+    const f = findFinding({ ...m, jump: null, form: null, paceAtHr: null, intensity: { ...m.intensity, easyRuns12w: [], hardSessions12w: 0 } })
+    expect(f.kind).toBe('steady')
+    expect(f.numbers.map((n) => n.key)).not.toContain('weeksHit')
   })
 
   test('echte leere Wochen mitten im Verlauf zählen weiter als 0: die Pause lässt die Warnung stehen', () => {

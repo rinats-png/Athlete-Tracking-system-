@@ -81,7 +81,7 @@ function FindingPanel({ m }: { m: RunMetrics }) {
         <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.02] tracking-[0.02em]">
           {t(`runs.finding.${f.kind}.lead`)} <span className="whitespace-nowrap text-accent-text">{t(`runs.finding.${f.kind}.accent`)}</span>
         </h2>
-        <p className="mt-2 text-[14px] text-ink-secondary">{t(`runs.finding.${f.kind}.text`, f.params)}</p>
+        <p className="mt-2 text-[14px] text-ink-secondary">{t(f.kind === 'steady' && f.params.weeks === 0 ? 'runs.finding.steady.textNoWeek' : `runs.finding.${f.kind}.text`, f.params)}</p>
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2 px-4 pb-4">
         {f.numbers.map((n) => (
@@ -280,17 +280,20 @@ function WeekPanel({ m }: { m: RunMetrics }) {
     <Panel className="mb-4" data-testid="runs-week">
       <PanelHeader title={t('runs.dash.week.title')} subtitle={goal ? t('runs.dash.week.sub') : t('runs.dash.week.noGoal')} />
       <div className="px-4 py-3">
-        <div className="flex items-center gap-4">
-          <svg viewBox="0 0 140 140" width="132" role="img" aria-label={goal ? t('runs.dash.week.ringsAlt', { week: Math.round(weekPct * 100), hits, weeks: weeksSeen }) : t('runs.dash.week.ringsAltNoGoal', { hits, weeks: weeksSeen })}>
-            <Ring r={58} value={weekPct} color="var(--accent)" />
-            <Ring r={42} value={consistPct} color="var(--accent-glow)" />
-          </svg>
-          <div className="flex-1 text-[13px]">
-            <div className="flex justify-between"><span>{t('runs.dash.week.ringWeek')}</span><b className="readout font-normal">{goal ? `${Math.round(weekPct * 100)} %` : '–'}</b></div>
-            <div className="flex justify-between"><span>{t('runs.dash.week.ringConsistency')}</span><b className="readout font-normal">{hits}/{weeksSeen}</b></div>
-            {goal && <p className="mt-2 text-[11px] text-ink-muted">{t('runs.dash.week.derived')}</p>}
+        {/* Ringe erst mit einer abgeschlossenen Woche; davor gäbe es nur «0/0». */}
+        {weeksSeen > 0 && (
+          <div className="flex items-center gap-4">
+            <svg viewBox="0 0 140 140" width="132" role="img" aria-label={goal ? t('runs.dash.week.ringsAlt', { week: Math.round(weekPct * 100), hits, weeks: weeksSeen }) : t('runs.dash.week.ringsAltNoGoal', { hits, weeks: weeksSeen })}>
+              <Ring r={58} value={weekPct} color="var(--accent)" />
+              <Ring r={42} value={consistPct} color="var(--accent-glow)" />
+            </svg>
+            <div className="flex-1 text-[13px]">
+              <div className="flex justify-between"><span>{t('runs.dash.week.ringWeek')}</span><b className="readout font-normal">{goal ? `${Math.round(weekPct * 100)} %` : '–'}</b></div>
+              <div className="flex justify-between"><span>{t('runs.dash.week.ringConsistency')}</span><b className="readout font-normal">{hits}/{weeksSeen}</b></div>
+              {goal && <p className="mt-2 text-[11px] text-ink-muted">{t('runs.dash.week.derived')}</p>}
+            </div>
           </div>
-        </div>
+        )}
         <div className="mt-3 flex justify-end">
           <SegmentedControl label={t('runs.dash.period')} value={weeks} onChange={setWeeks} options={[{ value: '12', label: t('runs.dash.week.w12') }, { value: '26', label: t('runs.dash.week.w26') }, { value: '52', label: t('runs.dash.week.w52') }]} />
         </div>
@@ -311,7 +314,7 @@ function WeekPanel({ m }: { m: RunMetrics }) {
         {goal && <p className="text-[11px] text-ink-muted">{t('runs.dash.week.goalLine', { km: formatNumber(goal, locale, 0) })}</p>}
         <div className="mt-3 grid grid-cols-2 gap-2">
           {[
-            ['runs.finding.num.weeksHit', `${hits}/${weeksSeen}`],
+            ...(weeksSeen > 0 ? [['runs.finding.num.weeksHit', `${hits}/${weeksSeen}`]] : []),
             ['runs.dash.week.active', m.consistency.activeDays],
           ].map(([k, v]) => (
             <div key={k as string} className="rounded-md bg-surface-sunken px-3 py-2.5">

@@ -352,19 +352,21 @@ export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
 
 /**
  * Sprung: jüngste abgeschlossene Woche ab 30 km, mehr als 30 % über dem
- * Schnitt der vier Wochen davor.
+ * Schnitt der bekannten Wochen davor (höchstens vier). Schon ab zwei
+ * abgeschlossenen Wochen im Bestand, damit eine echte Warnung bei kurzem
+ * Bestand nicht verloren geht; das Wochenziel bleibt bei vier.
  *
  * Die 30 % stammen aus Nielsen et al. (2014), J Orthop Sports Phys Ther
  * 44(10):739–747, PMID 25155475: Laufanfänger mit mehr als 30 % Steigerung
  * hatten mehr umfangsbedingte Verletzungen (HR 1,59; 95-%-KI 0,96–2,66;
  * explorativ, nicht signifikant). Die Studie verglich mit der Vorwoche über
- * zwei Wochen; der Vergleich mit dem Vier-Wochen-Schnitt und die
+ * zwei Wochen; der Vergleich mit dem Schnitt der bis zu vier Vorwochen und die
  * Mindestmenge von 30 km sind Festlegungen dieser App. Ein Hinweis zum
  * Hinschauen, kein Grenzwert für Verletzungsrisiko.
  */
 export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: number } | null {
   const closed = weeks.filter((w) => w.closed && w.recorded !== false)
-  if (closed.length < 5) return null
+  if (closed.length < 2) return null
   const last = closed[closed.length - 1]
   const avg = mean(closed.slice(-5, -1).map((w) => w.km))
   return last.km >= 30 && avg > 0 && last.km > avg * 1.3 ? { start: last.start, km: last.km, pct: Math.round((last.km / avg - 1) * 100) } : null

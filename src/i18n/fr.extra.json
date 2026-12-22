@@ -133,7 +133,7 @@
     "scoringNote": "L’application ne situe un résultat que là où une référence documentée est enregistrée.",
     "figure": "Schéma",
     "imageAlt": "Illustration du test : {{name}}",
-    "houseRule": "Règle KYDON, non vérifiée scientifiquement : L’échauffement, les séries d’échauffement, les pauses et les délais avant répétition sont fixés par KYDON lorsqu’aucune source n’est indiquée ici."
+    "houseRule": "Règle KYDON, non vérifiée scientifiquement : L’échauffement, les séries d’échauffement, les pauses et les délais avant répétition sont fixés par KYDON."
   },
   "compare": {
     "title": "Comparaison d'athlètes",
@@ -2761,7 +2761,7 @@
         "evidenced": "Appuyé par tes données",
         "hint": "Un indice, pas un diagnostic"
       },
-      "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON ne signale un bond de volume qu’à partir de 30 km par semaine et plus de 30 % d’augmentation. En dessous, aucune alerte. Il faut aussi cinq semaines complètes de données.",
+      "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON ne signale un bond de volume qu’à partir de 30 km par semaine et plus de 30 % d’augmentation. En dessous, aucune alerte. Il faut aussi deux semaines complètes de données ; la comparaison porte sur la moyenne des quatre semaines précédentes au plus.",
       "period": "Période",
       "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
       "form": {
@@ -2922,7 +2922,8 @@
       "steady": {
         "lead": "Pour l’instant",
         "accent": "aucun signalement",
-        "text": "Semaines complètes avec au moins trois sorties : {{hits}} sur {{weeks}}. L’absence de remarque n’est pas un feu vert."
+        "text": "Semaines complètes avec au moins trois sorties : {{hits}} sur {{weeks}}. L’absence de remarque n’est pas un feu vert.",
+        "textNoWeek": "Pas encore de semaine complète de données. L’absence de signalement n’est pas un feu vert."
       },
       "num": {
         "easyAboveZ3": "au-dessus zone 2",

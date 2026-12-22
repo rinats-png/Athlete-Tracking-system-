@@ -133,7 +133,7 @@
     "scoringNote": "Appen indplacerer kun et resultat, hvor en dokumenteret reference er lagret.",
     "figure": "Skitse",
     "imageAlt": "Illustration til testen: {{name}}",
-    "houseRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Opvarmning, opvarmningssæt, pauser og intervaller før gentagelse fastlægger KYDON, hvor der ikke står en kilde her."
+    "houseRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Opvarmning, opvarmningssæt, pauser og intervaller før gentagelse fastlægger KYDON."
   },
   "compare": {
     "title": "Atletsammenligning",
@@ -2761,7 +2761,7 @@
         "evidenced": "Understøttet af dine data",
         "hint": "Et fingerpeg, ingen diagnose"
       },
-      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON melder først et spring i mængden fra 30 km om ugen og mere end 30 % stigning. Derunder er der ingen advarsel. Der skal også være fem afsluttede uger med data.",
+      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON melder først et spring i mængden fra 30 km om ugen og mere end 30 % stigning. Derunder er der ingen advarsel. Der skal også være to afsluttede uger med data; der sammenlignes med gennemsnittet af op til fire uger før.",
       "period": "Periode",
       "sourceNote": "Alle værdier beregnes ud fra dine importerede pas på denne enhed.",
       "form": {
@@ -2922,7 +2922,8 @@
       "steady": {
         "lead": "Lige nu",
         "accent": "ingen besked",
-        "text": "Afsluttede uger med mindst tre løbeture: {{hits}} af {{weeks}}. Ingen bemærkning er ikke en friseddel."
+        "text": "Afsluttede uger med mindst tre løbeture: {{hits}} af {{weeks}}. Ingen bemærkning er ikke en friseddel.",
+        "textNoWeek": "Endnu ingen afsluttet uge med data. Ingen besked betyder ikke, at alt er i orden."
       },
       "num": {
         "easyAboveZ3": "over zone 2",

@@ -133,7 +133,7 @@
     "scoringNote": "Appen plasserer bare et resultat der en dokumentert referanse er lagret.",
     "figure": "Skisse",
     "imageAlt": "Illustrasjon til testen: {{name}}",
-    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Oppvarming, oppvarmingssett, pauser og intervaller før ny test fastsetter KYDON der det ikke står noen kilde her."
+    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Oppvarming, oppvarmingssett, pauser og intervaller før ny test fastsetter KYDON."
   },
   "compare": {
     "title": "Utøversammenligning",
@@ -2761,7 +2761,7 @@
         "evidenced": "Støttet av dataene dine",
         "hint": "Et hint, ingen diagnose"
       },
-      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder et hopp i mengden først fra 30 km i uka og mer enn 30 % økning. Under det kommer ingen advarsel. Det kreves også fem fullførte uker med data.",
+      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder et hopp i mengden først fra 30 km i uka og mer enn 30 % økning. Under det kommer ingen advarsel. Det kreves også to fullførte uker med data; det sammenlignes med snittet av opptil fire uker før.",
       "period": "Periode",
       "sourceNote": "Alle verdier beregnes fra øktene du har importert, på denne enheten.",
       "form": {
@@ -2922,7 +2922,8 @@
       "steady": {
         "lead": "Akkurat nå",
         "accent": "ingen melding",
-        "text": "Avsluttede uker med minst tre løpeturer: {{hits}} av {{weeks}}. Ingen merknad er ingen klarering."
+        "text": "Avsluttede uker med minst tre løpeturer: {{hits}} av {{weeks}}. Ingen merknad er ingen klarering.",
+        "textNoWeek": "Ingen fullført uke med data ennå. Ingen melding betyr ikke at alt er i orden."
       },
       "num": {
         "easyAboveZ3": "over sone 2",

@@ -133,7 +133,7 @@
     "scoringNote": "La app solo clasifica un resultado donde hay una referencia documentada.",
     "figure": "Esquema",
     "imageAlt": "Ilustración de la prueba: {{name}}",
-    "houseRule": "Regla de KYDON, sin revisión científica: El calentamiento, las series de aproximación, las pausas y los intervalos entre repeticiones los fija KYDON cuando aquí no figura ninguna fuente."
+    "houseRule": "Regla de KYDON, sin revisión científica: El calentamiento, las series de aproximación, las pausas y los intervalos entre repeticiones los fija KYDON."
   },
   "compare": {
     "title": "Comparación de atletas",
@@ -2761,7 +2761,7 @@
         "evidenced": "Respaldado por tus datos",
         "hint": "Un indicio, no un diagnóstico"
       },
-      "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico. Regla de KYDON, sin revisión científica: KYDON solo señala un salto de volumen a partir de 30 km semanales y un aumento de más del 30 %. Por debajo no hay aviso. Además, necesita cinco semanas completas de datos.",
+      "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico. Regla de KYDON, sin revisión científica: KYDON solo señala un salto de volumen a partir de 30 km semanales y un aumento de más del 30 %. Por debajo no hay aviso. Además, necesita dos semanas completas de datos; se compara con el promedio de hasta cuatro semanas anteriores.",
       "period": "Periodo",
       "sourceNote": "Todos los valores se calculan con tus sesiones importadas en este dispositivo.",
       "form": {
@@ -2922,7 +2922,8 @@
       "steady": {
         "lead": "Ahora",
         "accent": "sin avisos",
-        "text": "Semanas completas con al menos tres carreras: {{hits}} de {{weeks}}. Que no haya aviso no significa que no haya riesgo."
+        "text": "Semanas completas con al menos tres carreras: {{hits}} de {{weeks}}. Que no haya aviso no significa que no haya riesgo.",
+        "textNoWeek": "Aún no hay ninguna semana completa de datos. Que no haya avisos no significa que todo vaya bien."
       },
       "num": {
         "easyAboveZ3": "sobre zona 2",

@@ -133,7 +133,7 @@
     "scoringNote": "The app classifies a result only where a sourced reference is stored.",
     "figure": "Sketch",
     "imageAlt": "Illustration for the test: {{name}}",
-    "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals wherever no source is given here."
+    "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals."
   },
   "compare": {
     "title": "Athlete comparison",
@@ -2761,7 +2761,7 @@
         "evidenced": "Backed by your data",
         "hint": "A hint, not a diagnosis"
       },
-      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning. It also needs five completed weeks of data.",
+      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning. It also needs two completed weeks of data; the comparison is with the average of up to four weeks before.",
       "period": "Period",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
@@ -2922,7 +2922,8 @@
       "steady": {
         "lead": "Right now",
         "accent": "no note",
-        "text": "Completed weeks with at least three runs: {{hits}} of {{weeks}}. No hint does not mean all clear."
+        "text": "Completed weeks with at least three runs: {{hits}} of {{weeks}}. No hint does not mean all clear.",
+        "textNoWeek": "No completed week of data yet. No note is not an all-clear."
       },
       "num": {
         "easyAboveZ3": "above zone 2",

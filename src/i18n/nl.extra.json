@@ -133,7 +133,7 @@
     "scoringNote": "De app plaatst een resultaat alleen in context waar een onderbouwde referentie is opgeslagen.",
     "figure": "Schets",
     "imageAlt": "Illustratie bij de test: {{name}}",
-    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast waar hier geen bron staat."
+    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast."
   },
   "compare": {
     "title": "Atletenvergelijking",
@@ -2761,7 +2761,7 @@
         "evidenced": "Onderbouwd door je gegevens",
         "hint": "Een aanwijzing, geen diagnose"
       },
-      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing. Daarvoor zijn ook vijf volledige weken met gegevens nodig.",
+      "findingNote": "Een bevinding beschrijft wat het sterkst opvalt in je gegevens. Ze vervangt noch training noch medisch advies. KYDON-regel, niet wetenschappelijk getoetst: KYDON meldt een sprong in omvang pas vanaf 30 km per week en meer dan 30 % toename. Daaronder is er geen waarschuwing. Daarvoor zijn ook twee volledige weken met gegevens nodig; er wordt vergeleken met het gemiddelde van maximaal vier weken daarvoor.",
       "period": "Periode",
       "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
@@ -2922,7 +2922,8 @@
       "steady": {
         "lead": "Nu",
         "accent": "geen melding",
-        "text": "Afgeronde weken met minstens drie loopjes: {{hits}} van {{weeks}}. Geen aandachtspunt betekent niet dat alles in orde is."
+        "text": "Afgeronde weken met minstens drie loopjes: {{hits}} van {{weeks}}. Geen aandachtspunt betekent niet dat alles in orde is.",
+        "textNoWeek": "Nog geen volledige week met gegevens. Geen melding betekent niet dat alles in orde is."
       },
       "num": {
         "easyAboveZ3": "boven zone 2",
