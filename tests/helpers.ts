@@ -284,7 +284,13 @@ export async function stubAuth(
 export function readDict(lang: string): Record<string, any> {
   const read = (name: string) =>
     JSON.parse(readFileSync(new URL(`../src/i18n/${name}`, import.meta.url), 'utf-8'))
-  return { ...read(`${lang}.json`), ...read(`${lang}.extra.json`) }
+  // Tief zusammengeführt wie in der App (addResourceBundle): ein Namensraum kann in beiden Teilen liegen.
+  const merge = (x: Record<string, any>, y: Record<string, any>): Record<string, any> => {
+    const out = { ...x }
+    for (const [k, v] of Object.entries(y)) out[k] = typeof v === 'object' && typeof out[k] === 'object' ? merge(out[k], v) : v
+    return out
+  }
+  return merge(read(`${lang}.json`), read(`${lang}.extra.json`))
 }
 
 /**

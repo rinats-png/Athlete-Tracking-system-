@@ -13,7 +13,9 @@ test.describe('Bedingungen und Reise', () => {
     expect(contextNotes('normal', 'none')).toEqual([])
   })
   test('Hitze, Kälte, Reise, Zeitzonen wählen die passenden Hinweise', () => {
-    expect(contextNotes('hot', 'none').map((n) => n.id)).toEqual(['hot_sweat', 'hot_fluid', 'hot_caffeine'])
+    expect(contextNotes('hot', 'none', true).map((n) => n.id)).toEqual(['hot_sweat', 'hot_fluid', 'hot_caffeine'])
+    // Ohne belegtes Erwachsenenalter fehlt der Hinweis zu Koffein.
+    expect(contextNotes('hot', 'none').map((n) => n.id)).toEqual(['hot_sweat', 'hot_fluid'])
     expect(contextNotes('cold', 'none').map((n) => n.id)).toEqual(['cold_thirst'])
     expect(contextNotes('normal', 'trip').map((n) => n.id)).toEqual(['trip_access', 'trip_arrival'])
     expect(contextNotes('normal', 'zones').map((n) => n.id)).toEqual(['trip_access', 'trip_arrival', 'zones_timing'])

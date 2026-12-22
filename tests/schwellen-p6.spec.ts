@@ -18,7 +18,7 @@ import { FORMULA_REGISTRY } from '../src/domain/formulaRegistry'
 const LANGS = ['de', 'en', 'es', 'fr', 'nl', 'sv', 'da', 'nb']
 
 /** Kennzeichnung eigener Regeln. */
-const RULE: Record<string, string> = { de: 'KYDON-Regel, nicht wissenschaftlich geprüft:', en: 'KYDON rule, not scientifically reviewed:', es: 'Regla de KYDON, sin revisión científica:', fr: 'Règle KYDON, non vérifiée scientifiquement :', nl: 'KYDON-regel, niet wetenschappelijk getoetst:', sv: 'KYDON-regel, inte vetenskapligt granskad:', da: 'KYDON-regel, ikke videnskabeligt gennemgået:', nb: 'KYDON-regel, ikke vitenskapelig vurdert:' }
+const RULE: Record<string, string> = { de: 'KYDON-Regel, nicht wissenschaftlich geprüft:', en: 'KYDON rule, not scientifically reviewed:', es: 'Regla de KYDON, sin revisión científica:', fr: 'Règle KYDON, non vérifiée scientifiquement :', nl: 'KYDON-regel, niet wetenschappelijk getoetst:', sv: 'KYDON-regel, inte vetenskapligt granskad:', da: 'KYDON-regel, ikke videnskabeligt efterprøvet:', nb: 'KYDON-regel, ikke vitenskapelig vurdert:' }
 
 /** Text eines Schlüssels aus Grund- oder Zusatzdatei der Sprache; `undefined`, wenn er fehlt. */
 function text(lang: string, key: string): string | undefined {

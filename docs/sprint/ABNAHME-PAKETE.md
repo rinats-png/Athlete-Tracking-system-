@@ -109,7 +109,7 @@ Eigene Prüffälle auf einem frischen Bau. Die Kennzeichnung «erwartet rot» is
 | A09-1 bis A09-4 | **behoben** |
 | A10-5 bis A10-8 | **behoben** |
 | A11-1, A11-3, A11-4 | **behoben** |
-| K-050-1 | **im Kern behoben**: der Monatslauf liest die Referenzbasis wieder. Rest K-050-2 |
+| K-050-1 | **behoben**, der Rest K-050-2 ebenfalls (nachgeprüft auf `ee2c1156`) |
 | A01-1 bis A01-4, A05-4, A07-1, A08-2 bis A08-4, A08-12, A08-13, A11-2, A13-1 bis A13-5, A14-1 bis A14-10, A14-12 bis A14-15, übrige K-Mängel | **bestehen weiter** |
 | nicht erneut geprüft | A07-2, A08-5, A08-7 bis A08-11; axe, Tastatur und Zoom über alle Seiten zuletzt auf `a89c6753` |
 
@@ -138,7 +138,7 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, son
 | K-043 | übertragen wird nichts. **Mangel K-043-1**, wartet auf eine Entscheidung des Betreibers (`docs/offen.md`) |
 | K-046 | grün gegen den nachgebildeten Server (zweites eigenes Gerät, Trainerkopie); kein Nachweis gegen den echten Dienst |
 | K-048 | Altersregel grün über A02; **verletzt durch A05-1**: die Einstufung der Kindergriffkraft springt am Geburtstag |
-| K-050 | K-050-1 im Kern behoben, **Mangel K-050-2** |
+| K-050 | grün auf `ee2c1156`: K-050-1 und K-050-2 behoben. Eigene Gegenprobe: jede der 12 Quellen einzeln zurückgezogen, gesperrt sind genau ihre Einträge, zusammen 175 von 175; eine unlesbare Referenzdatei bricht den Lauf ab. Ohne Netz geprüft |
 | K-004, 006, 009, 013, 014, 018, 022, 033 | Gegenbeispiel hält. Bahnlänge, Lage, Wettkampfstatus und Versuchszahl erfasst die App nicht, sie kann sie also nicht einzeln nachfordern |
 | K-001 bis 003, 005, 007, 008, 011, 012, 016, 017, 019 bis 021, 023, 024, 028, 029, 035, 040, 044, 045 | noch nicht umgesetzt: Vergleichsgruppe, Test oder Funktion fehlt |
 
@@ -208,7 +208,7 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, son
 | A14-11 | gering | Tabelle im Diagnostik-Abschluss ohne Tastaturzugang. Auf `a89c6753` **nicht mehr nachstellbar** | `/diagnostik/…/abschluss` |
 | A14-15 | gering | Begründung auf der grünen Karte 4,49:1 statt 4,5:1 (hell), neu auf `a89c6753` | `/uebersicht` |
 | K-050-1 | schwer | Der Monatslauf kann die Referenzbasis nicht lesen: `entries.generated.ts` ist seit `c83bc685` kompakt, `bestand.py:16` erwartet je Zeile JSON. Auch die Sperre nach einer Retraktion fällt aus | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 28 von 60 mit Fehler; auf `38366a70` 48 von 48 grün |
-| K-050-2 | mittel | Acht Prüffälle des Monatslaufs sind rot: `tests/test_archive.py` setzt ein Repo ohne Verzeichnis voraus, `konfig.repo` zeigt im Lauf aber auf das echte, das seit `51bbe2a2` ein `verzeichnis.json` enthält. Fehler der Prüffälle, nicht des Laufs: ohne die Datei sind alle grün. Seit `45e13c70` ruft `npm run check:monatslauf` sie auf; auch dieser Befehl ist auf `4f2df7c3` rot | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 8 von 63 rot |
+| K-050-2 | mittel | **Behoben** (`82918b17`, 63 von 63 grün). Acht Prüffälle des Monatslaufs sind rot: `tests/test_archive.py` setzt ein Repo ohne Verzeichnis voraus, `konfig.repo` zeigt im Lauf aber auf das echte, das seit `51bbe2a2` ein `verzeichnis.json` enthält. Fehler der Prüffälle, nicht des Laufs: ohne die Datei sind alle grün. Seit `45e13c70` ruft `npm run check:monatslauf` sie auf; auch dieser Befehl ist auf `4f2df7c3` rot | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 8 von 63 rot |
 | K-041-1 | schwer | Eigenes Profil steht in Startseite, Neuzugängen, Heatmap, Vergleich und Wochenbericht; Startseite und Heatmap zählen «4 Athleten» statt 3 (Entscheidung N3: nie als Athlet) | Rolle «Beides», drei Betreute |
 | K-043-1 | schwer | Nach einfachem «Abmelden» sieht das nächste Konto Werte und ungesendete Messung der ersten Person; ein Hinweis nennt den fremden Bestand. `docs/architecture.md` §10 sagt «Abmelden leert das Gerät» | messen ohne Netz, abmelden, anderes Konto |
 | K-027-1 | mittel | Bosco 60 s wertet unmögliche Eingaben: 12 Sprünge mit 48 s Flugzeit ergeben 481 W/kg | `/tests/bosco_jump_60s` |

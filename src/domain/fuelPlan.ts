@@ -225,13 +225,14 @@ export type Travel = 'none' | 'trip' | 'zones'
 /**
  * Hinweise für die gewählten Bedingungen. Ändert keine Spanne — die Vorlage
  * nennt dafür keine Zahlen. Eine Reise mit Zeitzonenwechsel schliesst die
- * Reise ein.
+ * Reise ein. Ohne belegtes Erwachsenenalter fehlt der Hinweis zu Koffein
+ * (KYDON-Regel, nicht wissenschaftlich geprüft).
  */
-export function contextNotes(conditions: Conditions, travel: Travel): FuelNote[] {
+export function contextNotes(conditions: Conditions, travel: Travel, adult = false): FuelNote[] {
   const on = new Set<ContextKey>()
   if (conditions === 'hot') on.add('hot')
   if (conditions === 'cold') on.add('cold')
   if (travel !== 'none') on.add('trip')
   if (travel === 'zones') on.add('zones')
-  return FUEL_NOTES.filter((n) => on.has(n.applies))
+  return FUEL_NOTES.filter((n) => on.has(n.applies) && (adult || n.id !== 'hot_caffeine'))
 }

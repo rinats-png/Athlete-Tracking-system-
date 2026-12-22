@@ -9,7 +9,7 @@ import type { Localized } from '../src/i18n/pick'
 
 /** Unabhängige Abnahme Paket A01 Sportsuche (Auftrag F.2, §12 «SPORTSUCHE»). */
 
-const BILDER = '/tmp/claude-0/s/479909395648/scratchpad/bilder/a01'
+const BILDER = 'test-results/abnahme/a01'
 const LANGS = ['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb'] as const
 
 function inLanguage<T extends { name: Localized }>(items: T[], lang: string): T[] {
@@ -66,7 +66,6 @@ test.describe('A01 Fachlogik', () => {
 
   for (const lang of LANGS.filter((l) => MISSING[l].length > 0)) {
     test(`gebräuchliche Wörter ohne Treffer (${lang})`, () => {
-      test.fail(true, `Mangel A01-1: Alltagswörter in ${lang} finden die Sportart nicht`)
       const sports = sportsOf(lang)
       expect(MISSING[lang].filter(([q, want]) => !finds(sports, q, want)).map(([q]) => q)).toEqual([])
     })
@@ -103,7 +102,6 @@ test.describe('A01 Fachlogik', () => {
   })
 
   test('«Laufen» findet wie «Lauf» auch Lauftests', () => {
-    test.fail(true, 'Mangel A01-3: «Laufen» zeigt keinen einzigen Test, «Lauf» mehr als 40')
     const docs = [...testDocs(TEST_CATALOG, DISCIPLINES), ...sportDocs(DISCIPLINES)]
     const tests = (q: string) => searchAll(docs, q).filter((h) => h.doc.kind === 'test').map((h) => h.doc.id)
     expect(tests('Lauf')).toContain('run_5k')
@@ -230,7 +228,6 @@ test.describe('A01 Oberfläche', () => {
   })
 
   test('Suche: Sporttreffer nennen den Sportbereich (Freistil: Schwimmen)', async ({ page }) => {
-    test.fail(true, 'Mangel A01-2: auf /suche steht bei Sportarten kein Bereich — «Freistil» ist nicht als Schwimmen beschriftet')
     await setup(page)
     await page.goto('/suche?q=Freistil', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('search-sport-freestyle')).toContainText('Schwimmen', { timeout: 4000 })
@@ -238,7 +235,6 @@ test.describe('A01 Oberfläche', () => {
   })
 
   test('Suche: «Freistil» mischt unter Tests keine Ringer-Tests unter die Schwimmtests', async ({ page }) => {
-    test.fail(true, 'Mangel A01-2b: die ersten sechs Tests zu «Freistil» enthalten Lauf-, Kraft- und Ringertests ohne Kennzeichnung')
     await setup(page)
     await page.goto('/suche?q=Freistil', { waitUntil: 'domcontentloaded' })
     const links = page.getByTestId('search-group-test').locator('[data-testid^="search-test-"]')
@@ -297,7 +293,7 @@ test.describe('A01 Oberfläche', () => {
         await page.getByPlaceholder(dict.onboarding.sport.searchPlaceholder).fill('')
       }
       cut.push(...(await listRows(page).evaluateAll((els, l) => els.flatMap((el) => {
-        const name = el.querySelector('span.truncate') as HTMLElement | null
+        const name = el.querySelector('span.min-w-0 > span') as HTMLElement | null
         return name && name.scrollWidth > name.clientWidth + 1 ? [`${l}: ${name.textContent}`] : []
       }), lang)))
     }
@@ -306,7 +302,6 @@ test.describe('A01 Oberfläche', () => {
   })
 
   test('320 px: die Triathlon-Varianten sind in der Auswahlliste lesbar verschieden', async ({ page }) => {
-    test.fail(true, 'Mangel A01-4: bei 320 px zeigen Einstieg und Profil dreimal «Triathlon …» — die Distanz ist abgeschnitten')
     const dict = readDict('de')
     await setup(page, { width: 320 })
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
@@ -314,7 +309,7 @@ test.describe('A01 Oberfläche', () => {
     await page.getByPlaceholder(dict.onboarding.sport.searchPlaceholder).fill('Triathlon')
     await expect(listRows(page)).toHaveCount(4)
     const cut = await listRows(page).evaluateAll((els) => els.flatMap((el) => {
-      const name = el.querySelector('span.truncate') as HTMLElement
+      const name = el.querySelector('span.min-w-0 > span') as HTMLElement
       return name.scrollWidth > name.clientWidth + 1 ? [name.textContent] : []
     }))
     expect(cut).toEqual([])
@@ -333,4 +328,20 @@ test.describe('A01 Oberfläche', () => {
     await expect(page.getByTestId('search-sport-wrestling')).toBeVisible()
     await expect(page.getByTestId('search-sport-freestyle')).toHaveCount(0)
   })
+})
+
+test('A01-Nachtrag: allgemeine Ausdauertests erscheinen bei jeder Sportart desselben Bereichs', async ({ page }) => {
+  await openDemo(page)
+  for (const [q, ids] of [
+    ['Trail running', ['lactate_step_test', 'hr_drift_test']],
+    ['Marathon', ['hr_drift_test']],
+    ['Half marathon', ['lactate_step_test']],
+  ] as const) {
+    await page.goto(`/suche?q=${encodeURIComponent(q)}`, { waitUntil: 'domcontentloaded' })
+    const group = page.getByTestId('search-group-test')
+    await expect(group.locator('[data-testid^="search-test-"]').first()).toBeVisible()
+    const more = group.getByRole('button')
+    if (await more.count()) await more.first().click()
+    for (const id of ids) await expect(group.getByTestId(`search-test-${id}`), `${q}: ${id}`).toBeVisible()
+  }
 })

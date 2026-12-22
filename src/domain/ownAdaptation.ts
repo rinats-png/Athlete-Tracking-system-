@@ -1,7 +1,7 @@
 import type { EvidenceRule, Range } from '@/domain/trainingTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import { blockWeek } from '@/domain/trainingBlock'
-import { SESSION_PART, type Change, type IntentPct, type Proposal } from '@/domain/adaptation'
+import { SESSION_PART, type Change, type IntentPct, type Proposal, painRecently } from '@/domain/adaptation'
 
 /**
  * Adaptive Anpassung für EIGENE und BERECHNETE Pläne (Trainingsbibliothek,
@@ -150,10 +150,10 @@ function target(part: StoredPlannedSession['blocks'][number], step: number): { f
 export function proposeOwnAdjustment(
   block: StoredTrainingBlock,
   pct: IntentPct,
-  opts: { today: string; bounds: OwnBounds; rules: EvidenceRule[] },
+  /** `blocks`: alle Blöcke des Athleten, damit Schmerz auch aus einem früheren sperrt. */
+  opts: { today: string; bounds: OwnBounds; rules: EvidenceRule[]; blocks?: StoredTrainingBlock[] },
 ): OwnProposal {
-  const dayNum = (d: string) => Date.parse(`${d}T00:00:00Z`) / 86_400_000
-  const painRecent = block.completions.some((c) => c.pain && dayNum(opts.today) - dayNum(c.day) <= 14 && dayNum(c.day) <= dayNum(opts.today))
+  const painRecent = painRecently([block, ...(opts.blocks ?? [])], opts.today)
   if (pct > 0 && painRecent) return { pct, changes: [], atLimit: 0, blocked: true, bounds: [], noRuleRange: 0 }
   const byId = new Map(opts.rules.map((r) => [r.id, r]))
   const step = Math.abs(pct) / 10

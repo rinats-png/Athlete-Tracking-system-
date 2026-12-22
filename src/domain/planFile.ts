@@ -228,6 +228,8 @@ export interface ImportContext {
   disciplineId: string | null
   family: StoredTrainingBlock['family']
   trainingAgeYears: number | null
+  /** Lebensalter für Regeln mit Altersgrenze; fehlt = unbekannt. */
+  ageYears?: number | null
   mode: PlanMode
   /** Zuweisung des Trainers: Kennung des Blocks und feste Einheitenkennungen (`<kurz>-<Index>`), damit der Fortschritt zuordenbar bleibt. */
   assignmentId?: string
@@ -278,7 +280,7 @@ const taken = (sessions: StoredPlannedSession[], session: StoredPlannedSession, 
 /** Die Regel des Registers, wenn die Datei eine nennt und sie für diese Person in diesem Modus gilt. */
 function usableRule(ruleId: string | null, phase: string, ctx: ImportContext): EvidenceRule | null {
   const known = ruleId ? TRAINING_RULES.find((r) => r.id === ruleId) : null
-  const usable = known && ctx.family && eligibleRules({ family: ctx.family, intent: known.intent, phase: phase as Phase, mode: ctx.mode, trainingAgeYears: ctx.trainingAgeYears }, TRAINING_RULES).some((r) => r.id === known.id)
+  const usable = known && ctx.family && eligibleRules({ family: ctx.family, intent: known.intent, phase: phase as Phase, mode: ctx.mode, trainingAgeYears: ctx.trainingAgeYears, ageYears: ctx.ageYears }, TRAINING_RULES).some((r) => r.id === known.id)
   return usable ? known : null
 }
 

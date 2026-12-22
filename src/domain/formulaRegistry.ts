@@ -253,7 +253,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'Jüngste abgeschlossene Woche ab 30 km mehr als 30 % über dem Schnitt der vier Wochen davor',
     reference: null,
-    note: 'Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747: explorative Kohorte mit Laufanfängern, über 30 % Steigerung ging mit mehr umfangsbedingten Verletzungen einher (HR 1,59; 95-%-KI 0,96–2,66, nicht signifikant). Vergleichsbasis vier Wochen und die 30-km-Untergrenze sind Festlegungen dieser App. Hinweis, kein Risikowert.',
+    note: 'Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Explorative Kohorte mit Laufanfängern: über 30 % Steigerung ging mit mehr umfangsbedingten Verletzungen einher (HR 1,59; 95-%-KI 0,96–2,66, nicht signifikant). Vergleichsbasis vier Wochen und die 30-km-Untergrenze sind Festlegungen dieser App. Hinweis, kein Risikowert.',
   },
   {
     metricKey: 'run_taper_projection',

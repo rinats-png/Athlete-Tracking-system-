@@ -79,7 +79,7 @@ export function StageCounter({
           {mm}:{ss}
         </span>
       </div>
-      <div className="mt-2 flex items-center gap-3">
+      <div className="mt-2 flex flex-wrap items-center gap-3">
         <Button
           variant="outline"
           size="sm"
