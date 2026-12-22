@@ -31,20 +31,19 @@ export function klassengrenzen(geschlecht: string, klasse: string): { ueber: num
   return offen ? { ueber: zahl, bis: null } : { ueber: grenzen[grenzen.indexOf(zahl) - 1], bis: zahl }
 }
 
-function name(art: string, doping: string, klasse: string): Text {
-  const zahl = Math.abs(Number.parseInt(klasse, 10))
-  const offen = klasse.endsWith('+')
+function name(geschlecht: string, art: string, doping: string, klasse: string): Text {
+  const { ueber, bis } = klasse ? klassengrenzen(geschlecht, klasse) : { ueber: 0, bis: null }
   const de = [
     art === 'dreikampf' ? 'Wettkampffeld Kraftdreikampf' : 'Wettkampffeld Einzelwettkampf in dieser Übung',
     'Raw',
     doping === 'geprueft' ? 'dopinggeprüft' : 'nicht als dopinggeprüft vermerkt',
-    ...(klasse ? [offen ? `über ${zahl} kg` : `bis ${zahl} kg`] : []),
+    ...(klasse ? [bis == null ? `über ${ueber} kg` : `über ${ueber} bis ${bis} kg`] : []),
   ]
   const en = [
     art === 'dreikampf' ? 'Competition field powerlifting, full meet' : 'Competition field, single-lift meet in this lift',
     'raw',
     doping === 'geprueft' ? 'drug-tested' : 'not listed as drug-tested',
-    ...(klasse ? [offen ? `over ${zahl} kg` : `up to ${zahl} kg`] : []),
+    ...(klasse ? [bis == null ? `over ${ueber} kg` : `over ${ueber} up to ${bis} kg`] : []),
   ]
   return { de: de.join(', '), en: en.join(', ') }
 }
@@ -58,6 +57,7 @@ function hinweis(test: string, doping: string, klasse: string, [prozent, weniger
   return {
     de: [
       'Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben.',
+      ...(klasse.endsWith('+') ? ['Diese Klasse ist nach oben offen; das Körpergewicht reicht darin weit auseinander.'] : []),
       ...(klasse ? [] : ['Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen.']),
       ...(test === 'deadlift_1rm' ? ['Konventionell und Sumo sind nicht getrennt.'] : []),
       `Bei ${prozent} von 100 Starts fehlt das Alter, sie zählen nicht mit; ${weniger ? 'im Mittel hoben sie weniger' : 'eine klare Richtung war nicht zu sehen'}.`,
@@ -68,6 +68,7 @@ function hinweis(test: string, doping: string, klasse: string, [prozent, weniger
     ].join(' '),
     en: [
       'Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle.',
+      ...(klasse.endsWith('+') ? ['This class has no upper limit; body weights in it vary widely.'] : []),
       ...(klasse ? [] : ['All weight classes together, load divided by body weight; this favours light people.']),
       ...(test === 'deadlift_1rm' ? ['Conventional and sumo stance are not separated.'] : []),
       `Age is missing for ${prozent} of 100 starts, which are not counted; ${weniger ? 'on average they lifted less' : 'no clear direction was visible'}.`,
@@ -84,7 +85,7 @@ const reihen = Object.entries(OPL_GRUPPEN).map(([schluessel, alter]) => {
   return {
     test, geschlecht, art, doping, klasse, alter, schluessel,
     gruppe: ['opl', test, SEX[geschlecht], art, doping, ...(klasse ? [klasse] : [])].join('_'),
-    name: name(art, doping, klasse),
+    name: name(geschlecht, art, doping, klasse),
     hinweis: hinweis(test, doping, klasse, OPL_OHNE_ALTER[[test, geschlecht, art, doping].join('|')]),
   }
 })

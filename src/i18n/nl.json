@@ -760,7 +760,7 @@
       "median_only": "De bron noemt alleen de groepsmediaan, geen spreiding — dat toont een afstand, geen niveau.",
       "orientation_only": "Het protocol of de groep van de bron past niet precies bij je meting. De vergelijking staat er daarom alleen ter oriëntatie, met een opmerking over het verschil — een niveau volgt daar niet uit.",
       "small_sample": "De vergelijkingsgroep telt maar 30 tot 49 personen. Daarom zie je alleen de middelste waarde als grove oriëntatie; een niveau of rang zou met zo weinig personen niet betrouwbaar zijn.",
-      "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier waar je binnen het wedstrijdveld ligt, maar geen niveau.",
+      "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier de vergelijking met het wedstrijdveld, maar geen niveau.",
       "sample_unproven": "Voor deze meting zijn er vergelijkingswaarden, maar de groep is te klein of de bron toont niet aan hoeveel verschillende personen erin zitten. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
       "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",

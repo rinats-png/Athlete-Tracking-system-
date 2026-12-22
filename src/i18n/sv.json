@@ -760,7 +760,7 @@
       "median_only": "Källan anger bara gruppens median, ingen spridning — det visar ett avstånd, inte en nivå.",
       "orientation_only": "Källans protokoll eller grupp stämmer inte exakt med din mätning. Jämförelsen visas därför bara som orientering, med en anmärkning om skillnaden — någon nivå ger den inte.",
       "small_sample": "Jämförelsegruppen har bara 30 till 49 personer. Därför visas bara gruppens mittvärde som grov orientering; en nivå eller en rang vore inte tillförlitlig med så få personer.",
-      "field_only": "Jämförelsen gäller bara personer som har deltagit i tävlingar, inte alla som tränar. Därför visas var du ligger inom tävlingsfältet, men ingen nivå.",
+      "field_only": "Jämförelsen gäller bara personer som har deltagit i tävlingar, inte alla som tränar. Därför visas jämförelsen med tävlingsfältet, men ingen nivå.",
       "sample_unproven": "Det finns jämförelsevärden för den här mätningen, men gruppen är för liten eller så styrker källan inte hur många olika personer den omfattar. Därför jämför KYDON här bara med dina egna värden.",
       "comparison_locked": "Det finns en publicerad norm för det här testet, men dess protokoll skiljer sig från appens — en jämförelse vore inte giltig. Värdet förblir jämförbart med dig själv.",
       "license_pending": "Det finns en publicerad norm för den här gruppen, men användningen är inte klarlagd — den visas inte. Värdet förblir jämförbart med dig själv.",

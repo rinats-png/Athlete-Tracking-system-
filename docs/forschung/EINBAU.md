@@ -27,8 +27,8 @@ App misst, und ob daraus ein Vergleich wird: **eingebaut**, **mit Auflage eingeb
 ## Eingebaut
 
 > **Seit 22.12.2026, Stand T23:30, geht die [Regel der Gruppengrössen](GRUPPENGROESSEN.md) vor.** Was unten «Stufe» oder «Orientierung» heisst, beschreibt die
-> fachliche Eignung. Was davon erscheint, begrenzt zusätzlich die belegte Personenzahl. Ohne Vergleich sind dadurch van den Hoek 2024, SJFT, MoMo, Beep-Test, Fran und
-> Grace; kein Test trägt mehr eine Stufe.
+> fachliche Eignung. Was davon erscheint, begrenzt zusätzlich die belegte Personenzahl. Ohne Vergleich sind dadurch van den Hoek 2024, SJFT, MoMo, Beep-Test, Fran,
+> Grace und Yo-Yo IR1; kein Test trägt mehr eine Stufe.
 
 ### Kniebeuge, Bankdrücken, Kreuzheben: Kraftdreikampf (Werte in der Basis, ohne Vergleich)
 
@@ -101,7 +101,7 @@ Nur bei Angabe «Fahrrad». Orientierung statt Stufe, weil die Perzentile Modell
 Gleichung gerechnete Zahl wäre keine gelesene Zelle; bei den Profis ist die Übertragung auf andere Fussballer nicht belegt.
 Wer unter 55 auf dem Fahrrad misst, bekommt deshalb keinen Vergleich.
 
-### Yo-Yo IR1 (mit Auflage eingebaut, Mittelwert)
+### Yo-Yo IR1 (Werte in der Basis, ohne Vergleich)
 
 Schmitz et al. 2018, 10.3389/fphys.2018.00870, CC BY 4.0, Abbildung 2. Erstlesung C01 §4.4, Zweitlesung `ausdauer.json`, blinde
 Lesung `schmitz_yoyoir1.csv` (dort zusätzlich gegen die Forestplots der Zusatzdatei): Mittel, SD, n und Studienzahl der acht

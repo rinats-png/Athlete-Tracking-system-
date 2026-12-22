@@ -760,7 +760,7 @@
       "median_only": "Die Quelle nennt nur den Median der Gruppe, keine Streuung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
       "orientation_only": "Das Protokoll oder die Gruppe der Quelle passt nicht genau zu deiner Messung. Der Vergleich steht deshalb nur zur Orientierung da, mit Hinweis auf den Unterschied — eine Stufe ergibt sich daraus nicht.",
       "small_sample": "Die Vergleichsgruppe hat nur 30 bis 49 Personen. Zu sehen ist deshalb nur ihr mittlerer Wert als grobe Orientierung; eine Stufe oder ein Rang wäre bei so wenigen Personen nicht verlässlich.",
-      "field_only": "Verglichen wird nur mit Personen, die bei Wettkämpfen angetreten sind, nicht mit allen Trainierenden. Deshalb steht hier, wo du innerhalb des Wettkampffelds liegst, aber keine Stufe.",
+      "field_only": "Verglichen wird nur mit Personen, die bei Wettkämpfen angetreten sind, nicht mit allen Trainierenden. Deshalb steht hier der Vergleich mit dem Wettkampffeld, aber keine Stufe.",
       "sample_unproven": "Für diese Messung gibt es Vergleichswerte, aber die Gruppe ist zu klein oder die Quelle belegt nicht, wie viele verschiedene Personen sie umfasst. Deshalb vergleicht KYDON hier nur mit deinen eigenen Werten.",
       "comparison_locked": "Für diesen Test gibt es eine publizierte Norm, aber ihr Protokoll weicht von dem der App ab — ein Vergleich wäre nicht zulässig. Der Wert bleibt vergleichbar mit dir selbst.",
       "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst.",

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { pruefeReferenzbasis } from '../src/data/referenceBase/check'
 import { REFERENZBASIS } from '../src/data/referenceBase/index'
@@ -6,6 +7,8 @@ import { compareToEntry, REFERENCES, WITHHELD_REFERENCES } from '../src/data/ref
 import type { ReferenceEntry } from '../src/data/referenceModel'
 import { formerRatingOf, selectReferences } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { emptyData } from '../src/lib/store/schema'
+import { resetState } from './helpers'
 import { withReference } from './referenceFixture'
 
 /**
@@ -182,3 +185,46 @@ test('die Texte der Regel stehen in allen 8 Sprachen und sind übersetzt', () =>
   })
   expect(new Set(texte).size).toBe(8)
 })
+
+/**
+ * Dieselbe Messung an jeder Stelle, an der ein Vergleich steht: Ergebnis, Analyse, Testseite.
+ * Bankdrücken, Frauen 70 bis 79, geprüft; Personen je Klasse aus docs/forschung/referenzdb/werte/openpowerlifting.json.
+ */
+for (const [name, koerper, last, soll] of [
+  ['42 Personen, im Bereich der Mitte', 80, 45, ['kleine Stichprobe', '42 Personen', '95-%-Bereich 42,5 kg bis 50,0 kg', 'im Bereich der Mitte']],
+  ['42 Personen, ausserhalb', 80, 70, ['kleine Stichprobe', '42 Personen', '95-%-Bereich 42,5 kg bis 50,0 kg']],
+  ['99 Personen, im Bereich der Mitte', 60, 41, ['im Bereich der Mitte', '95-%-Bereich 37,5 kg bis 42,5 kg']],
+  ['99 Personen, ausserhalb', 60, 50, ['+25', '95-%-Bereich 37,5 kg bis 42,5 kg']],
+] as const)
+  for (const theme of ['light', 'dark'])
+    test(`Oberfläche ${theme}, 320 px: ${name}`, async ({ page }) => {
+      const data = emptyData()
+      Object.assign(data.athletes[0].profile, { sex: 'female', birthDate: '1953-01-01', disciplineId: 'powerlifting', onboardingCompletedAt: '2026-01-01T00:00:00.000Z' })
+      data.athletes[0].biometrics = [{ id: 'b1', measuredOn: '2026-01-01', bodyWeightKg: koerper, createdAt: '2026-01-01T08:00:00.000Z' }] as never
+      await resetState(page)
+      await page.evaluate(([d, t]) => { localStorage.setItem('kydon.data.v1', d); localStorage.setItem('kydon.mode', 'guest'); localStorage.setItem('kydon.locale', 'de'); localStorage.setItem('kydon.theme', t) }, [JSON.stringify(data), theme])
+      await page.setViewportSize({ width: 320, height: 720 })
+      await page.goto('/tests/bench_press_1rm', { waitUntil: 'domcontentloaded' })
+      const felder = page.locator('main input[inputmode="decimal"], main input[inputmode="numeric"], main input[type="number"]')
+      await felder.nth(0).fill(String(last))
+      await felder.nth(1).fill('1')
+      for (const feld of ['liftEvent', 'liftGear', 'dopingTested']) await page.getByTestId(`variant-${feld}`).selectOption('1')
+      await page.getByRole('button', { name: /speichern/i }).first().click()
+      await page.waitForURL('**/ergebnis/**')
+      const main = page.locator('main')
+      const pruefe = async (wo: string) => {
+        for (const text of soll) await expect(main, wo).toContainText(text, { useInnerText: true })
+        const inhalt = (await main.innerText()).replace(/\s+/g, ' ')
+        expect(inhalt, wo).not.toMatch(/Perzentil \d|innerhalb des Wettkampffelds|(unteren|oberen) Viertel/)
+        if (name.startsWith('42')) expect(inhalt, wo).not.toMatch(/[+−-]\d+ % (zum|gegenüber|vom)/)
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), wo).toBeLessThanOrEqual(320)
+      }
+      await pruefe('Ergebnis')
+      // Zwei Marken allein ergäben eine Achse, auf der auch fast gleiche Werte an den Enden liegen.
+      await expect(page.locator('.spectrum-axis')).toHaveCount(0)
+      const befund = await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze()
+      expect(befund.violations.map((v) => v.id)).toEqual([])
+      await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
+      await expect(main).toContainText('Wettkampffeld')
+      await pruefe('Analyse')
+    })

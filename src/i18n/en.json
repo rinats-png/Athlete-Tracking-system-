@@ -760,7 +760,7 @@
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
       "orientation_only": "The source’s protocol or group does not match your measurement exactly. The comparison is therefore shown for orientation only, with a note on the difference — it does not yield a level.",
       "small_sample": "The comparison group has only 30 to 49 people. Only its middle value is therefore shown as a rough orientation; a level or rank would not be reliable with so few people.",
-      "field_only": "The comparison is only with people who entered competitions, not with everyone who trains. It therefore shows where you are within the competition field, but no level.",
+      "field_only": "The comparison is only with people who entered competitions, not with everyone who trains. It therefore shows the comparison with the competition field, but no level.",
       "sample_unproven": "There are comparison values for this measurement, but the group is too small or the source does not prove how many different people it includes. KYDON therefore compares only with your own values here.",
       "comparison_locked": "A published norm exists for this test, but its protocol differs from the app’s — a comparison would not be valid. The value stays comparable with yourself.",
       "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself.",

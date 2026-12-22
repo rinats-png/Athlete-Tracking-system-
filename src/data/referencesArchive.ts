@@ -76,6 +76,13 @@ const NACH_GROESSE: ArchivedReference[] = (
   [
     ['2026-12-22T13:00', frueherAngebunden(['kdk_kniebeuge', 'kdk_bankdruecken', 'kdk_kreuzheben'], 'stufe')],
     ['2026-12-22T15:00', frueherAngebunden(['vo2_fahrrad'])],
+    [
+      '2026-12-22T16:00',
+      frueherAngebunden(
+        ['fussball_top', 'fussball_elite', 'fussball_national', 'fussball_regional', 'fussball_frauen', 'basketball_maenner', 'basketball_frauen', 'handball_maenner'].map((g) => `yyir1_${g}`),
+        'mittelwert',
+      ),
+    ],
     ['2026-12-22T17:00', frueherAngebunden(['cmj_optisch']).filter((e) => ['male-13', 'female-12'].some((x) => e.id!.endsWith(x)))],
     ['2026-12-22T18:00', frueherAngebunden(['sprung_momo'])],
     ['2026-12-22T19:00', frueherAngebunden(['judo_meta_maenner'])],

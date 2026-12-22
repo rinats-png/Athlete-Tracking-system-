@@ -583,7 +583,7 @@ export function formerRatingOf(result: StoredResult): Candidate | null {
   if (!entry || value == null || !Number.isFinite(value)) return null
   const direction = directionOf(result.testSlug, entry.metricKey)
   // Wie viele Personen die Gruppe zählt, ist oft erst später belegt worden; die Regel der Gruppengrössen gilt auch rückwirkend.
-  const persons = entry.persons ?? entry.source.n ?? REFERENCES.find((e) => ruleIdOf(e) === stamp.ruleId)?.persons
+  const persons = REFERENCES.find((e) => ruleIdOf(e) === stamp.ruleId)?.persons ?? entry.persons ?? entry.source.n
   const comparison = compareToEntry(persons == null ? entry : { ...entry, persons }, value, direction)
   return comparison.shown ? candidateOf(comparison, entry.metricKey, direction, []) : null
 }

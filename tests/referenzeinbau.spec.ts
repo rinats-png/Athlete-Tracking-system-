@@ -157,39 +157,12 @@ test.describe('VO2max gemessen (HUNT3 Laufband, AMCOHF Fahrrad)', () => {
   })
 })
 
-test.describe('Yo-Yo IR1 (Schmitz et al. 2018)', () => {
-  const YY = 'yo_yo_ir1'
-  const strecke = { totalDistanceM: 1891 }
-  const ids = (s: SubjectContext) => selectReferences(YY, strecke, s).all.map((c) => c.ruleId).sort()
-
-  test('je Sportart und Niveau nur der Abstand zum Mittel', () => {
-    const sel = selectReferences(YY, strecke, person('football', 'competitive', 24))
-    expect([sel.primary, sel.percentile, sel.gap]).toEqual([null, null, 'mean_only'])
-    const national = sel.all.find((c) => c.ruleId === 'yyir1-soccer-sub-elite-male')!
-    expect([national.comparison.percentFromMean, national.comparison.percentile, national.comparison.sdFromMean, national.level]).toEqual([0, null, null, null])
-    expect(national.comparison.entry.source.n).toBe(802)
-    // Wettkampfniveau heisst in KYDON regional oder national: beide Gruppen stehen da, benannt.
-    expect(ids(person('football', 'competitive', 24))).toEqual(['yyir1-soccer-amateur-male', 'yyir1-soccer-sub-elite-male'])
-    expect(ids(person('football', 'elite', 24))).toEqual(['yyir1-soccer-elite-male', 'yyir1-soccer-top-elite-male'])
-    expect(ids(person('football', 'elite', 24, { sex: 'female' }))).toEqual(['yyir1-soccer-sub-elite-elite-female'])
-    expect(ids(person('basketball', 'elite', 24))).toEqual(['yyir1-basketball-elite-male'])
-    expect(ids(person('basketball', 'elite', 24, { sex: 'female' }))).toEqual(['yyir1-basketball-sub-elite-elite-female'])
-    expect(ids(person('handball', 'elite', 24))).toEqual(['yyir1-handball-elite-male'])
-  })
-
-  test('Alter 16 bis 39, sonst kein Vergleich', () => {
-    expect([15, 16, 39, 40].map((a) => ids(person('handball', 'elite', a)).length)).toEqual([0, 1, 1, 0])
-    keinVergleich(YY, strecke, [
-      ['Freizeitniveau', person('football', 'recreational', 24), 'other_group'],
-      ['Niveau nicht angegeben', person('football', null, 24), 'no_level'],
-      ['Basketball unterhalb der Profis: regionale Werte fehlen', person('basketball', 'competitive', 24), 'other_group'],
-      ['Handballerinnen: nur zwei Studien', person('handball', 'elite', 24, { sex: 'female' }), 'no_reference'],
-      ['Rugby: in der Quelle mit anderen Sportarten vermischt', person('rugby', 'elite', 24), 'no_reference'],
-      ['ohne Sportart', person(null, 'elite', 24), 'no_reference'],
-      ['ohne Alter', person('football', 'elite', null), 'no_age'],
-      ['ohne Geschlecht', person('football', 'elite', 24, { sex: null }), 'no_sex'],
-    ])
-  })
+test('Yo-Yo IR1 (Schmitz et al. 2018): Personen je Gruppe nicht belegt, deshalb kein Vergleich', () => {
+  // Gepoolte Studien, einzelne bis zu fünfmal in einer Gruppe; die Werte bleiben in der Basis.
+  for (const [sport, niveau] of [['football', 'elite'], ['football', 'competitive'], ['basketball', 'elite'], ['handball', 'elite']] as const) {
+    const sel = selectReferences('yo_yo_ir1', { totalDistanceM: 1891 }, person(sport, niveau, 24))
+    expect([sel.all.length, sel.primary, sel.gap], `${sport} ${niveau}`).toEqual([0, null, 'sample_unproven'])
+  }
 })
 
 test.describe('Counter Movement Jump (Koivunen Kontaktmatte, Lesinski optisch)', () => {

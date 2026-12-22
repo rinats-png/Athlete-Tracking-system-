@@ -65,14 +65,15 @@ export const BINDUNG: Record<string, Bindung> = {
   // AMCOHF (Houtkamp et al. 2026), Fahrrad: Modellwerte bei mittlerer Grösse und Masse.
   vo2_fahrrad: 'orientierung',
   // Schmitz et al. 2018, Yo-Yo IR1: nur Mittelwertvergleich freigegeben.
-  yyir1_fussball_top: 'mittelwert',
-  yyir1_fussball_elite: 'mittelwert',
-  yyir1_fussball_national: 'mittelwert',
-  yyir1_fussball_regional: 'mittelwert',
-  yyir1_fussball_frauen: 'mittelwert',
-  yyir1_basketball_maenner: 'mittelwert',
-  yyir1_basketball_frauen: 'mittelwert',
-  yyir1_handball_maenner: 'mittelwert',
+  // Schmitz et al. 2018: gepoolte Studien, einzelne bis zu fünfmal in einer Gruppe, Personen je Studie nicht genannt (GRUPPENGROESSEN.md).
+  yyir1_fussball_top: 'mehrfach',
+  yyir1_fussball_elite: 'mehrfach',
+  yyir1_fussball_national: 'mehrfach',
+  yyir1_fussball_regional: 'mehrfach',
+  yyir1_fussball_frauen: 'mehrfach',
+  yyir1_basketball_maenner: 'mehrfach',
+  yyir1_basketball_frauen: 'mehrfach',
+  yyir1_handball_maenner: 'mehrfach',
   // Koivunen et al. 2026, Kontaktmatte: Mittelwert und Streuung, keine Perzentile.
   cmj_matte: 'mittelwert',
   // Lesinski et al. 2020, optisch, 12–15 Jahre: gemischte Sportarten, Reife nicht erfasst.

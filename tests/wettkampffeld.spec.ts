@@ -203,7 +203,7 @@ test('Oberfläche: Wettkampf angeben, speichern, Vergleich mit Hinweis und ohne 
   await felder.nth(1).fill('1')
   await page.getByRole('button', { name: /speichern/i }).first().click()
   await page.waitForURL('**/ergebnis/**')
-  await expect(page.locator('main')).toContainText('Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 83 kg')
+  await expect(page.locator('main')).toContainText('Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 74 bis 83 kg')
   // Der Vergleich steht im Entwicklungsblock und in der Liste der Gruppen, beide Male derselbe und mit Hinweis.
   const hinweise = await page.getByTestId('orientation-note').allTextContents()
   expect(hinweise.length).toBeGreaterThan(0)

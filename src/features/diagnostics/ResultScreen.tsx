@@ -11,7 +11,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, centerLabel, centerText, percentileLabel, personsText, standingText } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, centerLine, centerText, percentileLabel, personsText, standingText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
@@ -389,6 +389,7 @@ function ComparisonBlock({
   const { t } = useTranslation()
   const locale = useLocale()
   const { entry, shown } = comparison
+  const center = centerLine(comparison, t, locale)
   const direction = getTest(entry.testSlug)?.direction ?? 'higher_is_better'
 
   /**
@@ -396,6 +397,8 @@ function ComparisonBlock({
    * `mean_sd` lassen sich Mittel, Elitebereich und Untergrenze ableiten,
    * bei einem blossen Median nicht. Eine erfundene Marke wäre hier
    * besonders schädlich, weil eine Achse Genauigkeit suggeriert.
+   * Mittelpunkt und eigener Wert allein ergeben keine Achse: sie lägen immer
+   * an den Enden, auch wenn sie fast gleich sind. Dort steht die Zeile darunter.
    */
   // Streut die Gruppe um weniger als 1, trägt erst die zweite Stelle den Unterschied (Sprintzeiten).
   const digits = entry.sd != null && entry.sd < 1 ? 2 : 1
@@ -405,8 +408,6 @@ function ComparisonBlock({
     marks.push({ key: 'cutoff', label: t('result.cutoff'), value: entry.mean - sign * entry.sd })
     marks.push({ key: 'mean', label: t('result.groupMean', { group: '' }).trim(), value: entry.mean })
     marks.push({ key: 'elite', label: t('result.elite'), value: entry.mean + sign * 2 * entry.sd })
-  } else if (shown?.center && !shown.percentiles.length && !shown.bands.length) {
-    marks.push({ key: shown.center.kind, label: centerLabel(shown.center.kind, t), value: shown.center.value })
   }
   if (ownValue != null && marks.length > 0) {
     marks.push({ key: 'you', label: t('result.you'), value: ownValue, own: true })
@@ -444,6 +445,7 @@ function ComparisonBlock({
       <p className="readout text-[22px]" data-testid="result-standing">
         {standingText(comparison, t, locale)}
       </p>
+      {center && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="result-center">{center}</p>}
       {isModelPercentile(comparison) && (
         <p className="text-[12px] text-ink-muted">{t('result.modelPercentile')}</p>
       )}

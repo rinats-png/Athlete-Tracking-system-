@@ -26,7 +26,7 @@ export function standingText(comparison: ReferenceComparison, t: TFunction, loca
   if (smallSample) {
     const text = t('result.smallSample', {
       center: centerLabel(smallSample.kind, t),
-      value: formatReferenceValue(comparison.entry, smallSample.value, locale),
+      value: centerText(comparison.entry, smallSample.value, t, locale),
       n: comparison.shown?.persons,
     })
     return nearCenter ? `${text} · ${t('result.nearCenter')}` : text
@@ -74,6 +74,12 @@ export function centerText(entry: ReferenceComparison['entry'], value: number, t
   return t('result.centerRange', { value: mitte, from, to })
 }
 
+/** «Median 141 kg (95-%-Bereich 137 bis 145)»: gehört zum Abstand dazu. `null`, wo ein Rang steht oder die kleine Stichprobe ihn schon nennt. */
+export function centerLine({ entry, shown, smallSample }: ReferenceComparison, t: TFunction, locale: AppLocale): string | null {
+  if (!shown?.center || smallSample || shown.percentiles.length || shown.bands.length) return null
+  return `${centerLabel(shown.center.kind, t)} ${centerText(entry, shown.center.value, t, locale)}`
+}
+
 /** «n = 120», bei einer belegten Untergrenze «mindestens 120 Personen». */
 export const personsText = (entry: ReferenceComparison['entry'], t: TFunction): string =>
   entry.persons != null
@@ -87,6 +93,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
   const { t } = useTranslation()
   const locale = useLocale()
   const { entry } = comparison
+  const center = centerLine(comparison, t, locale)
   // Nur zur Orientierung: Perzentil ja, Stufe nein.
   const level = entry.orientationOnly
     ? null
@@ -100,6 +107,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
       <span className="min-w-0">
         <span className="label-tag">{t(`result.groups.${entry.cohort}`)}</span>
         <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
+        {center && <span className="block text-[12px] text-ink-secondary">{center}</span>}
         <span className="block text-[11px] text-ink-muted">
           {t('result.quality', { quality: entry.quality })} · {entry.source.study} · {personsText(entry, t)}
           {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}

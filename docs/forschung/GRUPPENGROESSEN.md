@@ -20,8 +20,8 @@ Jede Person zählt einmal. Ausserhalb der äussersten erlaubten Marke steht nur 
 
 ## Ergebnis
 
-**Tests mit Fremdvergleich: vorher 21, nachher 17. Tests mit Stufe (Note): vorher 4, nachher keiner.** «Vorher» ist Stand 4e67124c, «nachher» dieser Umbau.
-Eine Stufe braucht mindestens 120 belegte Personen **und** ein passendes Protokoll. Die beiden Quellen, die bisher Stufen trugen, zählen Personen mehrfach;
+**Tests mit Fremdvergleich: vorher 21, nachher 16. Tests mit Stufe (Note): vorher 4, nachher keiner.** «Vorher» ist Stand 4e67124c, «nachher» dieser Umbau.
+Eine Stufe braucht mindestens 120 belegte Personen **und** ein passendes Protokoll. Bei den beiden Quellen, die bisher Stufen trugen, zählen Personen mehrfach oder vielleicht mehrfach;
 alle übrigen dienen aus fachlichen Gründen nur zur Orientierung oder nennen nur Mittelwerte.
 
 | Test | Vorher (Gruppen) | 30–49 | Mitte und Abstand | Viertel | P10–P90 | P5–P95 | Ohne Vergleich | Grund |
@@ -42,13 +42,13 @@ alle übrigen dienen aus fachlichen Gründen nur zur Orientierung oder nennen nu
 | Wingate 30 s | 10 Orientierung | 2 | 6 | 1 | 1 | – | – | 40–211 Personen |
 | Medizinballstoss sitzend | 3 Orientierung | – | 3 | – | – | – | – | 70–97 Personen |
 | Rudern 2000 m | 5 Mittel | 1 | 4 | – | – | – | – | eine Gruppe unter 50 |
-| Yo-Yo IR1 | 8 Mittel | 1 | 7 | – | – | – | – | Basketball Frauen 44 Personen |
+| Yo-Yo IR1 | 8 Mittel | – | – | – | – | – | 8 | gepoolte Studien, einzelne mehrfach in einer Gruppe |
 | Squat Jump | 2 Mittel | 2 | – | – | – | – | – | beide unter 50 |
 | Unterarmstütz | 10 Orientierung | – | – | – | – | 10 | – | unverändert, 531–1580 Personen |
 | Klimmzüge | 2 Orientierung | – | – | – | – | 2 | – | unverändert, über 11 000 Personen |
 | Lauf 1000 m | 3 Mittel | – | 3 | – | – | – | – | nur Mittelwerte, trotz sehr grosser Gruppen kein Rang |
 
-Zusammen 590 Gruppen vorher, 552 nachher. Der Ringertest bleibt gesperrt (anderer Ablauf); nach der Grösse (50–119) wäre ohnehin keine Stufe erlaubt.
+Zusammen 590 Gruppen vorher, 544 nachher. Der Ringertest bleibt gesperrt (anderer Ablauf); nach der Grösse (50–119) wäre ohnehin keine Stufe erlaubt.
 Schwimmen und HYROX: keine Nutzung. Die Schwimmwerte stehen auch nicht mehr im Auslieferungspaket.
 
 Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung aus einer Gruppe, die heute keine belegte Grösse hat, wird nicht mehr wiederholt.
@@ -70,15 +70,17 @@ Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung a
 |---|---|---|
 | van den Hoek 2024, Kraftdreikampf | Wettkampfeinträge; dieselbe Person mehrfach | kein Vergleich |
 | Sterkowicz-Przybycień 2019, SJFT ([10.3390/sports7080194](https://doi.org/10.3390/sports7080194)) | Metaanalyse; Arbeitsgruppen stehen mit mehreren Studien darin. Sicher ist nur die grösste Einzelstudie: 53 Senioren, 45 Junioren. Die Klassen sind aus Mittel und Streuung gerechnet | kein Vergleich |
+| Schmitz 2018, Yo-Yo IR1 ([10.3389/fphys.2018.00870](https://doi.org/10.3389/fphys.2018.00870)) | gepoolte Mittel; `n` ist über die Studien aufsummiert. Laut Zusatzdatei steht dieselbe Studie bis zu fünfmal in einer Gruppe (Profis international: eine Arbeit fünfmal unter 21; nationales Niveau: eine fünfmal unter 37), Personen je Studie nennt sie nicht. Sicher ist nur der Durchschnitt je Studie, höchstens 23 | kein Vergleich, gleicher Massstab wie beim SJFT |
 | Tomkinson 2025, Griffkraft | Personen je Altersklasse nicht genannt. Untergrenze aus einer der vereinten Studien, Landi 2020 ([10.1002/jcsm.12610](https://doi.org/10.1002/jcsm.12610)), Tab. 2 und 3: 25 bis 79 Jahre | 25–79 mit dieser Untergrenze, darunter und darüber kein Vergleich |
-| Dodds 2014, Griffkraft | mit 5 Jahren bis zu zwei Messungen je Kind: gezählt wird die Hälfte. 10 und 15 Jahre: Angabe der Quelle | nur mit genau 5, 10 und 15 Jahren |
+| Dodds 2014, Griffkraft | mit 5 Jahren bis zu zwei Messungen je Kind: gezählt wird die Hälfte. 10 und 15 Jahre: Angabe der Quelle, gezählt über ±2,5 Jahre. Mit genau 15 hat keine der Studien gemessen; der Wert ist geschätzt, das steht am Vergleich | nur mit genau 5, 10 und 15 Jahren |
 | MoMo, Standweitsprung (PMC7516256) | nur Gesamtzahlen | kein Vergleich |
 | DAFIS, Beep-Test (PMC7932997) | 4868 Jungen und 4916 Mädchen über 10–18 Jahre zusammen | kein Vergleich |
 | Mangine 2018, Fran und Grace (PMC6102159) | Personen je Workout nicht genannt | kein Vergleich |
 | AMCOHF 2026, VO₂max Fahrrad ([10.1007/s00421-025-05978-w](https://doi.org/10.1007/s00421-025-05978-w)) | Gruppengrösse abzüglich aller Personen desselben Geschlechts ohne gemessenen Wert: Männer 34, 61, 87, 79; Frauen 60, 85, 94, 45 | mit dieser Untergrenze |
 | OpenPowerlifting, Männer 70–79 bis 59 kg | 50, davon wohl zwei unter vertauschtem Namen doppelt ([Prüfung](referenzdb/PRUEFUNG-KDK-KLEIN.md)) | 48, also kleine Stichprobe |
 
-Übrige Quellen: Personenzahl je Gruppe wie gedruckt.
+Übrige Quellen: Personenzahl je Gruppe wie gedruckt. Bei Nowak 2024 (Sprung Fussball, eine Akademie, 2018–2022) ist offen, ob Spieler in mehreren Jahren
+vorkommen. Gemessen wurde einmal im Jahr, im Juni; innerhalb eines Lebensjahrs steht dieselbe Person damit in der Regel nur einmal.
 
 ## Altersangaben
 
@@ -90,5 +92,6 @@ Sprung und Wingate Fussball sowie Beep-Test sagt die Quelle nicht, ob mit «12 J
 
 - **Tomkinson:** Die Perzentile stammen aus simulierten Daten (Mittel und Streuung vieler Studien, danach eine Kurve). Die App zeigt sie weiter als veröffentlichte Perzentile zur
   Orientierung. Ob das zum Grundsatz «nichts aus Mittel und Streuung in Perzentile umrechnen» passt, entscheidet die Fachstelle; umgerechnet hat hier die Quelle, nicht KYDON.
+- **Griffkraft mit 15 Jahren (Dodds):** Darf ein Modellwert als Vergleich stehen, wenn niemand in diesem Alter gemessen wurde?
 - **Unsicherheit ab 120 Personen:** Für Viertel und Rang ist kein Unsicherheitsbereich hinterlegt. Nahe einer Grenze kann das Viertel zufällig sein.
 - **Vergleich im eigenen Team** des Trainers: Der Entscheid nennt ihn nicht, er ist hier nicht geändert (Frage V14 der [Abnahmekriterien](../sprint/ABNAHMEKRITERIEN-NEU.md)).

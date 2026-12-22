@@ -9103,65 +9103,9 @@
     "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 6 of 100 starts, which are not counted; no clear direction was visible. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
     "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Konventionell und Sumo sind nicht getrennt. Bei 6 von 100 Starts fehlt das Alter, sie zählen nicht mit; eine klare Richtung war nicht zu sehen. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
   },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 47 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 47 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 47 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 52 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 52 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 52 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 57 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 57 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 57 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 63 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 63 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 63 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 69 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 69 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 69 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 76 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 76 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 76 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 84 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 84 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 84 kg"
-  },
   "Competition field powerlifting, full meet, raw, drug-tested, over 84 kg": {
     "en": "Competition field powerlifting, full meet, raw, drug-tested, over 84 kg",
     "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 84 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 59 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 59 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 59 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 66 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 66 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 66 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 74 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 74 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 74 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 83 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 83 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 83 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 93 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 93 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 93 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 105 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 105 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 105 kg"
-  },
-  "Competition field powerlifting, full meet, raw, drug-tested, up to 120 kg": {
-    "en": "Competition field powerlifting, full meet, raw, drug-tested, up to 120 kg",
-    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, bis 120 kg"
   },
   "Competition field powerlifting, full meet, raw, drug-tested, over 120 kg": {
     "en": "Competition field powerlifting, full meet, raw, drug-tested, over 120 kg",
@@ -9178,5 +9122,69 @@
   "Competition field, single-lift meet in this lift, raw, not listed as drug-tested": {
     "en": "Competition field, single-lift meet in this lift, raw, not listed as drug-tested",
     "de": "Wettkampffeld Einzelwettkampf in dieser Übung, Raw, nicht als dopinggeprüft vermerkt"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 43 up to 47 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 43 up to 47 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 43 bis 47 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 47 up to 52 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 47 up to 52 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 47 bis 52 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 52 up to 57 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 52 up to 57 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 52 bis 57 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 57 up to 63 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 57 up to 63 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 57 bis 63 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 63 up to 69 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 63 up to 69 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 63 bis 69 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 69 up to 76 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 69 up to 76 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 69 bis 76 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 76 up to 84 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 76 up to 84 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 76 bis 84 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 53 up to 59 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 53 up to 59 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 53 bis 59 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 59 up to 66 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 59 up to 66 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 59 bis 66 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 66 up to 74 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 66 up to 74 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 66 bis 74 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 74 up to 83 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 74 up to 83 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 74 bis 83 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 83 up to 93 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 83 up to 93 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 83 bis 93 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 93 up to 105 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 93 up to 105 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 93 bis 105 kg"
+  },
+  "Competition field powerlifting, full meet, raw, drug-tested, over 105 up to 120 kg": {
+    "en": "Competition field powerlifting, full meet, raw, drug-tested, over 105 up to 120 kg",
+    "de": "Wettkampffeld Kraftdreikampf, Raw, dopinggeprüft, über 105 bis 120 kg"
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. This class has no upper limit; body weights in it vary widely. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. This class has no upper limit; body weights in it vary widely. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Diese Klasse ist nach oben offen; das Körpergewicht reicht darin weit auseinander. Bei 13 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. This class has no upper limit; body weights in it vary widely. Conventional and sumo stance are not separated. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
+    "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. This class has no upper limit; body weights in it vary widely. Conventional and sumo stance are not separated. Age is missing for 13 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Drug-tested refers to the category, not to each person. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
+    "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Diese Klasse ist nach oben offen; das Körpergewicht reicht darin weit auseinander. Konventionell und Sumo sind nicht getrennt. Bei 13 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Dopinggeprüft meint die Kategorie, nicht die einzelne Person. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
   }
 }
