@@ -1,6 +1,6 @@
 # R12.10 Professionelle Laufanalyse aus dem Video
 
-Stand: R12.10, Auswertungsfassung `GAIT_ANALYSIS_VERSION = 1.2.0`.
+Stand: R12.10, Auswertungsfassung `GAIT_ANALYSIS_VERSION = 1.2.1`.
 **Entwicklungsstufe 3 (synthetisch geprüft)** für alles, was hier steht. Keine Kennzahl ist an echten Aufnahmen
 geprüft (Stufe 4), keine gegen ein Referenzsystem validiert (Stufe 5), nichts auf einem echten Telefon verifiziert
 (Stufe 6). Jeder Wert erscheint mit Band (95 %) und dem Hinweis «nicht validiert».
@@ -51,11 +51,17 @@ Winkelhilfen rechnen mit dem Skelettmodul `src/domain/skeleton` (R12.4: `signedA
 
 ## 2. Zeitbasis
 
+**Bildabstand:** Median der Abstände. Fehlt die Hälfte der Bilder oder mehr, ist der Median selbst schon eine Lücke;
+dann zählt der kleinste Abstand, sofern mindestens 90 % der Abstände (± 0,2) Vielfache davon sind (eigene Setzung).
+Bei zugleich stark schwankender Bildrate bleibt es beim Median, der Ausfall kann dann zu klein erscheinen. Das
+Fehlerband rechnet mit derselben Bildrate und demselben Ausfall. Künstliche Läufer (je 40, 60 und 120 Bilder/s): bei
+55 und 60 % Ausfall lag die Kadenz in 4 von 102 gezeigten Fällen außerhalb des Bands; ab 60 % gibt es keinen Wert.
+
 | Größe | Bestimmung |
 |---|---|
 | Bildzeitpunkte | `mediaTime` je gelesenem Bild; gleiche oder rückläufige Zeitstempel = dasselbe Bild (gezählt, verworfen) |
-| Bildrate laut Datei | 1 / Median der Bildabstände |
-| Lücke | Abstand > 1,5 × Median (`GAP_FACTOR`); fehlende Bilder je Lücke = round(Abstand / Median) − 1 |
+| Bildrate laut Datei | 1 / Bildabstand (siehe oben) |
+| Lücke | Abstand > 1,5 × Bildabstand (`GAP_FACTOR`); fehlende Bilder je Lücke = round(Abstand / Bildabstand) − 1 |
 | fehlende Bilder | beim Lesen verloren + ohne erkannte Person + Lücken; Anteil an allen erwarteten Bildern |
 | wirksame Bildrate | Bilder mit Messwert / Dauer — daran hängen alle Mindestbildraten (§4), nicht an der Dateirate |
 | variable Bildrate | Variationskoeffizient der regulären Abstände > 5 % (`VARIABLE_JITTER`) |

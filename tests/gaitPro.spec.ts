@@ -85,7 +85,7 @@ test.describe('Laufanalyse R11.9: offene Befunde', () => {
   })
 
   test('Fassung der Auswertung ist erhöht', () => {
-    expect(GAIT_ANALYSIS_VERSION).toBe('1.2.0')
+    expect(GAIT_ANALYSIS_VERSION).toBe('1.2.1')
   })
 })
 
@@ -221,6 +221,32 @@ test.describe('Laufanalyse: Zeitbasis', () => {
   test('Bildzahl laut Datei zählt, auch wenn die Abstände gleichmäßig sind', () => {
     const t = Array.from({ length: 200 }, (_, i) => i / 30)
     expect(gaitTimebase({ t, timing: 'frame', containerFrames: 240 })!.missingFrames).toBe(40)
+  })
+
+  test('fehlende Bilder: der Anteil stimmt auch, wenn mehr als die Hälfte fehlt', () => {
+    for (const fps of [30, 60, 120])
+      for (const drop of [0, 0.1, 0.3, 0.45, 0.55, 0.6, 0.7, 0.8]) {
+        const r = rng(100 * drop + fps)
+        const t = Array.from({ length: 1200 }, (_, i) => i / fps).filter(() => r.uniform() >= drop)
+        const tb = gaitTimebase({ t, timing: 'frame' })!
+        // Wahrheit: was zwischen erstem und letztem gelesenen Bild fehlt
+        const all = Math.round((t[t.length - 1] - t[0]) * fps) + 1
+        expect(tb.missingShare, `${fps} B/s, ${drop}`).toBeCloseTo(1 - t.length / all, 2)
+        expect(tb.nominalFps, `${fps} B/s, ${drop}`).toBeCloseTo(fps, 3)
+        expect(tb.variable, `${fps} B/s, ${drop}`).toBe(false)
+      }
+  })
+
+  test('schwankende Bildrate ist kein Bildausfall', () => {
+    for (const spread of [0.05, 0.2, 0.3]) {
+      const r = rng(5)
+      let x = 0
+      const t = Array.from({ length: 400 }, () => (x += (1 / 30) * (1 + r.uniform(-spread, spread))))
+      const tb = gaitTimebase({ t, timing: 'frame' })!
+      expect(tb.missingShare, `${spread}`).toBeLessThan(0.01)
+      expect(tb.nominalFps, `${spread}`).toBeGreaterThan(28)
+      expect(tb.nominalFps, `${spread}`).toBeLessThan(33)
+    }
   })
 
   test('schwankende Abstände heißen variabel', () => {

@@ -1068,7 +1068,7 @@ export function gaitReport(
  * Wert später seiner Rechnung zugeordnet werden kann. Erhöhen, wenn sich an
  * der Messkette oder am Fehlerband etwas ändert, das Werte verschiebt.
  */
-export const GAIT_ANALYSIS_VERSION = '1.2.0'
+export const GAIT_ANALYSIS_VERSION = '1.2.1'
 // 1.1.0 (R12.10): Schwellen an der wirksamen Bildrate, Kontaktzeit-Band nie
 // unter einem Bildintervall, Fehlerband mit nachgebildeten Bildausfällen,
 // Band je Durchlauf als Rangschranke aus 24 Durchläufen statt Perzentil aus 8
@@ -1077,6 +1077,8 @@ export const GAIT_ANALYSIS_VERSION = '1.2.0'
 // Rauschwert, zu viele Störungen) kein Band und damit kein Wert; Band der
 // Beckenbewegung von vorn breiter (Anteil 0,9/0,65 − 1 statt 1/cos 33° − 1),
 // bei schmalem Schulterbild kein Beckenwert.
+// 1.2.1: Bildrate und Bildausfall stimmen auch, wenn mehr als die Hälfte der
+// Bilder fehlt; das Band rechnet mit derselben Bildrate.
 
 export type GaitEntry = Extract<StoredMotionEntry, { kind: 'gait' }>
 

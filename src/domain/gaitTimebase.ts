@@ -24,6 +24,9 @@
  * FESTLEGUNGEN DIESER APP (technisch, nicht sportwissenschaftlich):
  *   - Lücke ab 1,5 Medianabständen: ein fehlendes Bild verdoppelt den Abstand;
  *     die Mitte zwischen 1 und 2 trennt beides.
+ *   - Raster statt Median, wenn die Hälfte der Bilder oder mehr fehlt
+ *     (`baseStep`): der häufigste Abstand umfasst dann schon zwei Bilder, und
+ *     der Median hielte Lücken für den normalen Bildabstand.
  *   - «variable Bildrate» ab 5 % Variationskoeffizient der Abstände — nur eine
  *     Beschreibung; das Fehlerband rechnet ohnehin mit der gemessenen Schwankung.
  *   - Zeitlupe erst ab einem Faktor 1,2: darunter ist es eine Rundung der
@@ -35,6 +38,9 @@ import { median, std } from './gaitSignals'
 
 /** Abstand, ab dem zwischen zwei Bildern eines fehlt (Vielfaches des Medians). */
 export const GAP_FACTOR = 1.5
+/** Raster: Anteil der Abstände, die ein Vielfaches des kleinsten sein müssen, und die Toleranz (Anteil eines Bildabstands). */
+const GRID_SHARE = 0.9
+const GRID_TOLERANCE = 0.2
 /** Ab diesem Variationskoeffizienten der Abstände heißt die Bildrate «variabel». */
 export const VARIABLE_JITTER = 0.05
 /** Ab diesem Verhältnis Aufnahmerate/Dateirate gilt ein Video als Zeitlupe. */
@@ -70,13 +76,13 @@ export interface Timebase {
   slowSource: 'none' | 'metadata' | 'user'
   /** Aufnahmerate, wenn eine Zeitlupe herausgerechnet wurde. */
   captureFps: number | null
-  /** Bildrate der Datei: Median der Abstände in Medienzeit. */
+  /** Bildrate der Datei aus dem Bildabstand in Medienzeit (`baseStep`). */
   fileFps: number
-  /** Bildrate in Echtzeit: Median der Abstände. */
+  /** Bildrate in Echtzeit aus dem Bildabstand. */
   nominalFps: number
   /** Wirksame Bildrate in Echtzeit: gelesene Bilder je Sekunde, Lücken eingerechnet. */
   effectiveFps: number
-  /** Bildintervall in Echtzeit (Median), s. */
+  /** Bildabstand in Echtzeit (`baseStep`), s. */
   frameIntervalS: number
   /** Größter Abstand zweier gelesener Bilder in Echtzeit, s. */
   maxIntervalS: number
@@ -93,6 +99,22 @@ export interface Timebase {
   duplicates: number
   /** Dauer in Echtzeit, s. */
   durationS: number
+}
+
+/**
+ * Bildabstand der Datei: der Median der Abstände. Fehlt die Hälfte der Bilder
+ * oder mehr, ist der Median selbst schon eine Lücke. Dann zählt der kleinste
+ * Abstand, aber nur, wenn fast alle anderen Vielfache davon sind; sonst (etwa
+ * bei schwankender Bildrate) bleibt es beim Median.
+ */
+function baseStep(steps: number[]): number {
+  const med = median(steps)
+  const low = [...steps].sort((a, b) => a - b)[Math.floor(0.1 * (steps.length - 1))]
+  const base = median(steps.filter((d) => d <= GAP_FACTOR * low))
+  // Lücke nach derselben Grenze wie unten: sonst ist der Median der Bildabstand
+  if (!(base > 0) || med <= GAP_FACTOR * base) return med
+  const onGrid = steps.filter((d) => Math.abs(d / base - Math.round(d / base)) <= GRID_TOLERANCE).length
+  return onGrid >= GRID_SHARE * steps.length ? base : med
 }
 
 /**
@@ -118,7 +140,7 @@ export function gaitTimebase(input: TimebaseInput): Timebase | null {
   if (kept.length < 2) return null
   const tm = kept.map((i) => raw[i])
   const steps = tm.slice(1).map((x, k) => x - tm[k])
-  const medFile = median(steps)
+  const medFile = baseStep(steps)
   if (!(medFile > 0)) return null
   const fileFps = 1 / medFile
 
