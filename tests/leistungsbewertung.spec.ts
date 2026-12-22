@@ -85,7 +85,8 @@ test.describe('Stufen', () => {
       expect(a.tendency).toMatchObject({ direction: 'better', provisional: true, points: values.length })
       expect(a.reliable.verdict, `${values}`).toBeNull()
       expect(option(a, 'longterm').available).toBe(true)
-      expect(option(a, 'average')).toMatchObject({ available: true, verdict: 'unknown_error' })
+      // LEISTUNGSBEWERTUNG Nr. 4: das Mittel der vier vorherigen erst ab der fünften.
+      expect(option(a, 'average'), `${values}`).toMatchObject({ available: false, reason: 'needs_five' })
     }
   })
 

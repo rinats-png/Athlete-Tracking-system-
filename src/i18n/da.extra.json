@@ -6818,7 +6818,8 @@
       "same_as_previous": "Med to målinger er det det samme som den seneste måling.",
       "too_few": "Det kræver tre målinger på forskellige dage.",
       "no_sport": "Din sport mangler i profilen.",
-      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test."
+      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test.",
+      "needs_five": "Fra femte måling: sammenligning med gennemsnittet af de fire forrige."
     },
     "otherNote": "Det viser, hvor du står i forhold til gruppen. Det siger intet om din egen udvikling."
   },

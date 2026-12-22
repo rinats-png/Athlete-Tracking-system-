@@ -6818,7 +6818,8 @@
       "same_as_previous": "Bij twee metingen is dat hetzelfde als de laatste meting.",
       "too_few": "Daarvoor zijn drie metingen op verschillende dagen nodig.",
       "no_sport": "Je sport ontbreekt in je profiel.",
-      "no_organisation": "Voor deze test zijn geen eisen van een organisatie opgeslagen."
+      "no_organisation": "Voor deze test zijn geen eisen van een organisatie opgeslagen.",
+      "needs_five": "Vanaf de vijfde meting: vergelijking met het gemiddelde van de vier daarvoor."
     },
     "otherNote": "Dit laat zien waar je staat ten opzichte van deze groep. Over je eigen ontwikkeling zegt het niets."
   },

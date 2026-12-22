@@ -6818,7 +6818,8 @@
       "same_as_previous": "With two measurements this is the same as the last measurement.",
       "too_few": "This needs three measurements on different days.",
       "no_sport": "Your sport is missing in your profile.",
-      "no_organisation": "No requirements of an organisation are stored for this test."
+      "no_organisation": "No requirements of an organisation are stored for this test.",
+      "needs_five": "From the fifth measurement: comparison with the mean of the four before it."
     },
     "otherNote": "This shows where you stand compared with this group. It says nothing about your own development."
   },

@@ -6818,7 +6818,8 @@
       "same_as_previous": "Avec deux mesures, c'est la même chose que la dernière mesure.",
       "too_few": "Il faut pour cela trois mesures à des jours différents.",
       "no_sport": "Ton sport manque dans ton profil.",
-      "no_organisation": "Aucune exigence d'une organisation n'est enregistrée pour ce test."
+      "no_organisation": "Aucune exigence d'une organisation n'est enregistrée pour ce test.",
+      "needs_five": "À partir de la cinquième mesure : comparaison avec la moyenne des quatre précédentes."
     },
     "otherNote": "Cela montre où tu te situes par rapport à ce groupe. Cela ne dit rien de ta propre évolution."
   },

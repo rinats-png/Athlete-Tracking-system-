@@ -6818,7 +6818,8 @@
       "same_as_previous": "Bei zwei Messungen ist das dasselbe wie die letzte Messung.",
       "too_few": "Dafür braucht es drei Messungen an verschiedenen Tagen.",
       "no_sport": "Dafür fehlt deine Sportart im Profil.",
-      "no_organisation": "Für diesen Test sind keine Anforderungen einer Organisation hinterlegt."
+      "no_organisation": "Für diesen Test sind keine Anforderungen einer Organisation hinterlegt.",
+      "needs_five": "Ab der fünften Messung: Vergleich mit dem Mittel der vier vorherigen."
     },
     "otherNote": "Das zeigt, wo du gegenüber dieser Gruppe stehst. Über deine eigene Entwicklung sagt es nichts."
   },

@@ -106,8 +106,9 @@ export function originalValue(block: StoredTrainingBlock, sessionId: string, par
 
 /** Kappung ohne Regel um den ursprünglichen Wert. */
 export function capRange(original: number, field: OwnField): Range {
-  const lo = Math.max(HARD[field][0], Math.floor(original * (1 - OWN_CAP_PCT / 100)))
-  const hi = Math.min(HARD[field][1], Math.ceil(original * (1 + OWN_CAP_PCT / 100)))
+  // Nach innen gerundet: bei wenigen Sätzen lieber nicht ändern als die Zusage brechen (2 → 3 wären +50 %).
+  const lo = Math.max(HARD[field][0], Math.ceil((original * (100 - OWN_CAP_PCT)) / 100))
+  const hi = Math.min(HARD[field][1], Math.floor((original * (100 + OWN_CAP_PCT)) / 100))
   return [lo, Math.max(lo, hi)]
 }
 
@@ -199,7 +200,8 @@ export function proposeOwnAdjustment(
       }
     } else if (s.plannedDurationMin != null) {
       const from = s.plannedDurationMin
-      const to = Math.round(from * (1 + pct / 100))
+      // Zur heutigen Dauer hin gerundet, sonst fiele +30 % knapp aus der Kappung.
+      const to = (pct > 0 ? Math.floor : Math.ceil)((from * (100 + pct)) / 100)
       const own = validOwn(opts.bounds[boundKey(s.id, SESSION_PART)]?.durationMin, 'durationMin')
       const bound: OwnBound = own ? { source: 'own', range: own, ruleId: null } : { source: 'cap', range: capRange(originalValue(block, s.id, SESSION_PART, 'durationMin', from), 'durationMin'), ruleId: null }
       push(s, SESSION_PART, 'durationMin', from, to, bound)

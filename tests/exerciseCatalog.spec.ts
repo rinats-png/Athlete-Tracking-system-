@@ -244,3 +244,7 @@ test.describe('Übungskatalog: geplante Dosis', () => {
     expect(seen).toBeGreaterThan(0)
   })
 })
+
+test('M-D04: «AMRAP−2» belegt keine Wiederholungszahl vor', () => {
+  for (const dose of ['AMRAP−2', 'AMRAP −2', 'AMRAP-2']) expect(plannedDose(dose), dose).toEqual({ reps: null, durationS: null, distanceM: null })
+})

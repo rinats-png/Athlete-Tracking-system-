@@ -6818,7 +6818,8 @@
       "same_as_previous": "Med två mätningar är det samma sak som den senaste mätningen.",
       "too_few": "Det kräver tre mätningar på olika dagar.",
       "no_sport": "Din idrott saknas i profilen.",
-      "no_organisation": "För det här testet finns inga krav från någon organisation inlagda."
+      "no_organisation": "För det här testet finns inga krav från någon organisation inlagda.",
+      "needs_five": "Från femte mätningen: jämförelse med medelvärdet av de fyra föregående."
     },
     "otherNote": "Det här visar var du står jämfört med gruppen. Det säger inget om din egen utveckling."
   },
