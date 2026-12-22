@@ -33,7 +33,8 @@ import {
  *     beliebiger Strecke, rechnet aber nur mit denen im gültigen Bereich
  *     (Protokoll mit drei Läufen: Galbraith et al. 2014).
  *   - `run_5min_mas` statt `run_6min_mas`: der belegte Test misst fünf
- *     Minuten (Berthon et al. 1997, SEM 0,15–0,34 km/h). Eine VO2max wird
+ *     Minuten (Berthon et al. 1997, Gültigkeit; Messfehler SEM 0,15–0,34 km/h
+ *     nach Dabonneville et al. 2003). Eine VO2max wird
  *     daraus nicht geschätzt — dieselben Autoren schreiben, dass das nicht
  *     mit vertretbarer Genauigkeit geht.
  *   - `bolt_breath_hold` fehlt: keine Reliabilität gefunden und kein
@@ -208,8 +209,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: '30-15 Intermittent Fitness Test', en: '30-15 Intermittent Fitness Test' },
     shortName: { de: '30-15 IFT', en: '30-15 IFT' },
     summary: {
-      de: '30 Sekunden Pendellauf, 15 Sekunden Pause, mit steigendem Tempo. Ergebnis ist die Endgeschwindigkeit; daraus eine geschätzte VO2max (Fehler etwa ±5 ml/kg/min).',
-      en: '30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it (error about ±5 ml/kg/min).',
+      de: '30 Sekunden Pendellauf, 15 Sekunden Pause, mit steigendem Tempo. Ergebnis ist die Endgeschwindigkeit; daraus eine geschätzte VO2max. Gegenüber einer Labormessung kann sie um etwa ±5 ml/kg/min danebenliegen; das ist nicht der Messfehler zwischen zwei Testtagen.',
+      en: '30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it. Compared with a lab measurement it can be off by about ±5 ml/kg/min; this is not the measurement error between two test days.',
     },
     instructions: {
       de: 'Pendellauf über 40 m nach Tonsignal: 30 s laufen, 15 s gehen. Start bei 8 km/h, jede Stufe 0,5 km/h schneller. Ergebnis ist die Geschwindigkeit der letzten vollständig gelaufenen Stufe.',

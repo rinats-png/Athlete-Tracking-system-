@@ -26,7 +26,7 @@ export function kioskSupported(testSlug: string): boolean {
   const test = getTest(testSlug)
   if (!test) return false
   const field = test.fields.find((f) => f.key === test.primaryMetric)
-  return field != null && test.fields.filter((f) => f.required).length <= 1
+  return field != null && test.fields.filter((f) => f.required).length <= 1 && attemptContextFor(testSlug) != null
 }
 
 export interface AttemptInput {

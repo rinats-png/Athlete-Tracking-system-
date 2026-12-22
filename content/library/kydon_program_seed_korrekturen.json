@@ -700,6 +700,11 @@
       },
       "to": null,
       "grund": "Prüfbogen M1 (docs/r12/abnahmemappe/messgenauigkeit-belastung.md): Hopkins 2000 ist eine Methodenarbeit; der angezeigte testspezifische Wert steht dort nicht. Bis zur fachlichen Entscheidung ausgeblendet (Regel 6: kein Referenzwert ohne Quelle). Vorschlag für die Wiederaufnahme mit geprüfter Quelle steht im Bogen."
-    }
+    },
+    {"nr": 38, "test_id": "TEST_5K_TT", "field": "measurement_error_note", "from": "Wetter, Wind und Pacing verzerren ~1–2 % (Regel 7).", "to": "Wetter, Wind und Pacing verzerren das Ergebnis (Regel 7).", "grund": "Die Messfehlerzahl hat keine Quelle (Regel 6, docs/forschung/zweitlesung/reliabilitaet.md); entfernt, kein Ersatzwert."},
+    {"nr": 39, "test_id": "TEST_10K_TT", "field": "measurement_error_note", "from": "Wetter/Tagesform ~1–2 % (Regel 7).", "to": "Wetter und Tagesform verzerren das Ergebnis (Regel 7).", "grund": "Die Messfehlerzahl hat keine Quelle (Regel 6, docs/forschung/zweitlesung/reliabilitaet.md); entfernt, kein Ersatzwert."},
+    {"nr": 40, "test_id": "TEST_5RM_DIRECT", "field": "measurement_error_note", "from": "Tagesform/Technik ~2,5–5 kg (Regel 7); e1RM nur als interne Progressionshilfe, nicht als Testmetrik.", "to": "Tagesform und Technik (Regel 7); e1RM nur als interne Progressionshilfe, nicht als Testmetrik.", "grund": "Die Messfehlerzahl hat keine Quelle (Regel 6, docs/forschung/zweitlesung/reliabilitaet.md); entfernt, kein Ersatzwert."},
+    {"nr": 41, "test_id": "TEST_3RM_DIRECT", "field": "measurement_error_note", "from": "Tagesform ~2,5 kg (Regel 7).", "to": "Tagesform (Regel 7).", "grund": "Die Messfehlerzahl hat keine Quelle (Regel 6, docs/forschung/zweitlesung/reliabilitaet.md); entfernt, kein Ersatzwert."},
+    {"nr": 42, "test_id": "TEST_10RM_DIRECT", "field": "measurement_error_note", "from": "Ermüdungslage ~5 % (Regel 7).", "to": "Ermüdungslage (Regel 7).", "grund": "Die Messfehlerzahl hat keine Quelle (Regel 6, docs/forschung/zweitlesung/reliabilitaet.md); entfernt, kein Ersatzwert."}
   ]
 }

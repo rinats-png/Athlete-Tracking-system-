@@ -4,7 +4,7 @@ import type { WithheldReference } from './referenceModel'
  * SJFT nach Agostinho et al. 2018 (PMC5931161): die Tabellen stehen unter
  * CC BY-NC und damit nicht im Produkt. Geführt wird nur, FÜR WEN es eine
  * Norm gäbe — damit die Auswahl «Lizenz offen» sagt statt «keine Referenz».
- * Männliche Junioren 18–20 fehlen hier, weil für sie die Metaanalyse gilt.
+ * Männliche Junioren 18–21 fehlen hier, weil für sie die Metaanalyse gilt.
  */
 const agostinho = (sex: WithheldReference['sex'], ageMin: number, ageMax: number): WithheldReference => ({
   testSlug: 'special_judo_fitness_test',

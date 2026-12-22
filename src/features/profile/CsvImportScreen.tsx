@@ -18,6 +18,7 @@ import {
 } from '@/lib/csvImport'
 import { pick } from '@/i18n/pick'
 import { importFileTooBig } from '@/domain/fileLimits'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
  * Werte aus einer Tabelle übernehmen (Excel-Export als CSV).
@@ -191,7 +192,7 @@ export function CsvImportScreen() {
             )}
 
             {preview.rows.length > 0 && (
-              <div className="mt-3 overflow-x-auto">
+              <ScrollRegion label={t('csvImport.title')} className="mt-3">
                 <table className="w-full min-w-[420px] text-[13px]">
                   <thead>
                     <tr className="border-b border-line text-left text-ink-muted">
@@ -221,7 +222,7 @@ export function CsvImportScreen() {
                     {t('csvImport.andMore', { count: preview.rows.length - 8 })}
                   </p>
                 )}
-              </div>
+              </ScrollRegion>
             )}
 
             {written == null ? (
