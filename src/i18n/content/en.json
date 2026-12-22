@@ -2383,10 +2383,6 @@
     "en": "Six efforts with short rest. In a race it is not the first effort that decides but the sixth — and the drop between them is the actual measurement.",
     "de": "Sechs Antritte mit kurzer Pause. Im Rennen entscheidet nicht der erste Antritt, sondern der sechste — und der Abfall dazwischen ist der eigentliche Messwert."
   },
-  "Six 10 s sprints from a rolling start with 30 s easy between. Enter the highest and the lowest peak power. Always the same number of sprints and the same rest — both enter the fatigue index directly.": {
-    "en": "Six 10 s sprints from a rolling start with 30 s easy between. Enter the highest and the lowest peak power. Always the same number of sprints and the same rest — both enter the fatigue index directly.",
-    "de": "Sechs Sprints à 10 s aus dem Rollen, dazwischen 30 s locker. Höchste und niedrigste Spitzenleistung eintragen. Immer dieselbe Zahl an Sprints und dieselbe Pausenlänge — beides geht direkt in den Ermüdungsindex ein."
-  },
   "Power meter or ergometer": {
     "en": "Power meter or ergometer",
     "de": "Leistungsmesser oder Ergometer"
@@ -2831,10 +2827,6 @@
     "en": "Short multidirectional acceleration and turning ability.",
     "de": "Kurze multidirektionale Beschleunigungs- und Wendefähigkeit."
   },
-  "Start behind line A. Sprint 5 m to line B and touch/cross the line. Back to A.": {
-    "en": "Start behind line A. Sprint 5 m to line B and touch/cross the line. Back to A.",
-    "de": "Start hinter Linie A. 5 m zu Linie B sprinten und Linie berühren/überqueren. Zurück zu A."
-  },
   "Marked course with two lines 5 m apart, stopwatch or timing system": {
     "en": "Marked course with two lines 5 m apart, stopwatch or timing system",
     "de": "Markierte Strecke mit zwei Linien im Abstand von 5 m, Stoppuhr oder Zeitmessung"
@@ -2885,7 +2877,7 @@
   },
   "Fix the setup for the back squat before the first heavy set: grip and stance width, rack position, aids.": {
     "en": "Fix the setup for the back squat before the first heavy set: grip and stance width, rack position, aids.",
-    "de": "Aufbau der Kniebeuge vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
+    "de": "Den Aufbau (Kniebeuge) vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
   },
   "After warm-up, at most three to five heavy singles with 3 to 5 minutes rest. The heaviest load with valid execution counts.": {
     "en": "After warm-up, at most three to five heavy singles with 3 to 5 minutes rest. The heaviest load with valid execution counts.",
@@ -2925,7 +2917,7 @@
   },
   "Fix the setup for the bench press before the first heavy set: grip and stance width, rack position, aids.": {
     "en": "Fix the setup for the bench press before the first heavy set: grip and stance width, rack position, aids.",
-    "de": "Aufbau der Bankdrücken vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
+    "de": "Den Aufbau (Bankdrücken) vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
   },
   "The bar touches the chest and is pressed to full arm extension; the hips stay on the bench.": {
     "en": "The bar touches the chest and is pressed to full arm extension; the hips stay on the bench.",
@@ -2933,7 +2925,7 @@
   },
   "Fix the setup for the deadlift before the first heavy set: grip and stance width, rack position, aids.": {
     "en": "Fix the setup for the deadlift before the first heavy set: grip and stance width, rack position, aids.",
-    "de": "Aufbau der Kreuzheben vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
+    "de": "Den Aufbau (Kreuzheben) vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
   },
   "The bar is lifted to a standing position with hips and knees extended.": {
     "en": "The bar is lifted to a standing position with hips and knees extended.",
@@ -2941,7 +2933,7 @@
   },
   "Fix the setup for the overhead press before the first heavy set: grip and stance width, rack position, aids.": {
     "en": "Fix the setup for the overhead press before the first heavy set: grip and stance width, rack position, aids.",
-    "de": "Aufbau der Überkopfdrücken vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
+    "de": "Den Aufbau (Überkopfdrücken) vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
   },
   "The bar is pressed overhead without leg drive and held there under control.": {
     "en": "The bar is pressed overhead without leg drive and held there under control.",
@@ -2949,7 +2941,7 @@
   },
   "Fix the setup for the clean before the first heavy set: grip and stance width, rack position, aids.": {
     "en": "Fix the setup for the clean before the first heavy set: grip and stance width, rack position, aids.",
-    "de": "Aufbau der Umsetzen vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
+    "de": "Den Aufbau (Umsetzen) vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
   },
   "The bar is received on the shoulders in one movement and controlled standing upright.": {
     "en": "The bar is received on the shoulders in one movement and controlled standing upright.",
@@ -2957,7 +2949,7 @@
   },
   "Fix the setup for the snatch before the first heavy set: grip and stance width, rack position, aids.": {
     "en": "Fix the setup for the snatch before the first heavy set: grip and stance width, rack position, aids.",
-    "de": "Aufbau der Reissen vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
+    "de": "Den Aufbau (Reissen) vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
   },
   "The bar travels from floor to overhead in one movement and is controlled standing.": {
     "en": "The bar travels from floor to overhead in one movement and is controlled standing.",
@@ -2965,7 +2957,7 @@
   },
   "Fix the setup for the clean and jerk before the first heavy set: grip and stance width, rack position, aids.": {
     "en": "Fix the setup for the clean and jerk before the first heavy set: grip and stance width, rack position, aids.",
-    "de": "Aufbau der Umsetzen und Stossen vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
+    "de": "Den Aufbau (Umsetzen und Stossen) vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
   },
   "Both parts are completed; the bar finishes overhead with arms and legs extended.": {
     "en": "Both parts are completed; the bar finishes overhead with arms and legs extended.",
@@ -2973,7 +2965,7 @@
   },
   "Fix the setup for the weighted pull-up before the first heavy set: grip and stance width, rack position, aids.": {
     "en": "Fix the setup for the weighted pull-up before the first heavy set: grip and stance width, rack position, aids.",
-    "de": "Aufbau der Klimmzug mit Zusatzlast vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
+    "de": "Den Aufbau (Klimmzug mit Zusatzlast) vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel."
   },
   "From straight arms until the chin clears the bar; no hip swing.": {
     "en": "From straight arms until the chin clears the bar; no hip swing.",
@@ -3459,10 +3451,6 @@
     "en": "Stand upright.",
     "de": "Aufrecht stehen."
   },
-  "Hold hands on hips according to the chosen variant.": {
-    "en": "Hold hands on hips according to the chosen variant.",
-    "de": "Hände gemäß gewählter Variante an Hüften halten."
-  },
   "Perform a rapid countermovement.": {
     "en": "Perform a rapid countermovement.",
     "de": "Schnelle Gegenbewegung ausführen."
@@ -3594,10 +3582,6 @@
   "3 attempts.": {
     "en": "3 attempts.",
     "de": "3 Versuche."
-  },
-  "Best distance in cm.": {
-    "en": "Best distance in cm.",
-    "de": "Bestweite cm."
   },
   "Judo-specific anaerobic/aerobic performance capacity; records throws and heart rate response.": {
     "en": "Judo-specific anaerobic/aerobic performance capacity; records throws and heart rate response.",
@@ -4015,10 +3999,6 @@
     "en": "Device, ROM, angular velocity, seat/fixation position must be saved.",
     "de": "Gerät, ROM, Winkelgeschwindigkeit, Sitz-/Fixierposition zwingend speichern."
   },
-  "Peak torque in Nm and, if applicable, flexor/extensor ratio. No universal norm in the source.": {
-    "en": "Peak torque in Nm and, if applicable, flexor/extensor ratio. No universal norm in the source.",
-    "de": "Peak Torque Nm und ggf. Flexor/Extensor-Verhältnis. Keine universelle Norm in Quelle."
-  },
   "Calibrated punch force system/force plate, gloves, defined target height.": {
     "en": "Calibrated punch force system/force plate, gloves, defined target height.",
     "de": "Kalibriertes Punch-Force-System/Kraftplatte, Handschuhe, definierte Zielhöhe."
@@ -4182,10 +4162,6 @@
   "Same load levels, device, jump technique and arm rule.": {
     "en": "Same load levels, device, jump technique and arm rule.",
     "de": "Gleiche Laststufen, Gerät, Sprungtechnik und Armregel."
-  },
-  "F0, V0, Pmax or jump height/power; no universal karate norm in the source.": {
-    "en": "F0, V0, Pmax or jump height/power; no universal karate norm in the source.",
-    "de": "F0, V0, Pmax bzw. Sprunghöhe/Power; keine universelle Karate-Norm in Quelle."
   },
   "Kick target/electronic vest, timer/audio, counter.": {
     "en": "Kick target/electronic vest, timer/audio, counter.",
@@ -5155,10 +5131,6 @@
     "en": "Timing gates, 20 m.",
     "de": "Timing Gates, 20 m."
   },
-  "As for the 10-m sprint; finish gate at 20 m.": {
-    "en": "As for the 10-m sprint; finish gate at 20 m.",
-    "de": "Wie 10-m-Sprint; Zielgate bei 20 m."
-  },
   "20 m.": {
     "en": "20 m.",
     "de": "20 m."
@@ -5367,17 +5339,9 @@
     "en": "Progressive swim-specific endurance up to the highest sustainable stage.",
     "de": "Progressive schwimmspezifische Ausdauer bis zur höchsten haltbaren Stufe."
   },
-  "Swimming pool, audio/pace system, timing.": {
-    "en": "Swimming pool, audio/pace system, timing.",
-    "de": "Schwimmbecken, Audio/Pace-System, Zeitmessung."
-  },
   "Start at the prescribed initial speed.": {
     "en": "Start at the prescribed initial speed.",
     "de": "Mit vorgegebener Anfangsgeschwindigkeit starten."
-  },
-  "Increase speed in steps according to the app audio.": {
-    "en": "Increase speed in steps according to the app audio.",
-    "de": "Geschwindigkeit stufenweise gemäß App-Audio erhöhen."
   },
   "Turn according to a uniform rule.": {
     "en": "Turn according to a uniform rule.",
@@ -5387,17 +5351,9 @@
     "en": "Until the pace can no longer be maintained.",
     "de": "Bis Tempo nicht mehr gehalten wird."
   },
-  "Stage protocol according to app version.": {
-    "en": "Stage protocol according to app version.",
-    "de": "Stufenprotokoll gemäß App-Version."
-  },
   "Target time repeatedly missed, medical stop.": {
     "en": "Target time repeatedly missed, medical stop.",
     "de": "Zielzeit wiederholt verfehlt, medizinischer Abbruch."
-  },
-  "App standard v1.0: identical audio/stage file, pool length and start type.": {
-    "en": "App standard v1.0: identical audio/stage file, pool length and start type.",
-    "de": "App-Standard v1.0: identische Audio-/Stufendatei, Beckenlänge und Startart."
   },
   "Last completed stage/speed; source describes reproducibility, not a universal norm.": {
     "en": "Last completed stage/speed; source describes reproducibility, not a universal norm.",
@@ -5486,10 +5442,6 @@
   "Same device, same test durations and model equation.": {
     "en": "Same device, same test durations and model equation.",
     "de": "Gleiches Gerät, gleiche Testdauern und Modellgleichung."
-  },
-  "CP W and W′ kJ; do not equate with FTP.": {
-    "en": "CP W and W′ kJ; do not equate with FTP.",
-    "de": "CP W und W′ kJ; nicht mit FTP gleichsetzen."
   },
   "Instrumented ergometer/power meter/force sensor.": {
     "en": "Instrumented ergometer/power meter/force sensor.",
@@ -6211,14 +6163,6 @@
     "en": "Vertical explosive strength.",
     "de": "Vertikale Explosivkraft."
   },
-  "Jump system/force plate.": {
-    "en": "Jump system/force plate.",
-    "de": "Jump-System/Kraftplatte."
-  },
-  "Perform the CMJ according to the standard.": {
-    "en": "Perform the CMJ according to the standard.",
-    "de": "CMJ nach Standard durchführen."
-  },
   "Pre-planned change-of-direction speed.": {
     "en": "Pre-planned change-of-direction speed.",
     "de": "Vorgeplante Richtungswechselgeschwindigkeit."
@@ -6254,10 +6198,6 @@
   "Best time s; lower = better.": {
     "en": "Best time s; lower = better.",
     "de": "Bestzeit s; niedriger = besser."
-  },
-  "Acceleration/sprint performance in fast bowlers.": {
-    "en": "Acceleration/sprint performance in fast bowlers.",
-    "de": "Beschleunigung/Sprintleistung bei Fast Bowlern."
   },
   "Timing gates, 40-yard course.": {
     "en": "Timing gates, 40-yard course.",
@@ -6859,10 +6799,6 @@
     "en": "Hex/trap bar and official loads",
     "de": "Hex-/Trap-Bar und offizielle Lasten"
   },
-  "cm/power; source: athletic cohorts, no universal CT norm. General: cm; use age-/sex-specific percentiles.": {
-    "en": "cm/power; source: athletic cohorts, no universal CT norm. General: cm; use age-/sex-specific percentiles.",
-    "de": "cm/Power; Quelle: sportliche Kohorten, keine universelle CT-Norm. Allgemein: cm; alters-/geschlechtsspezifische Perzentile verwenden."
-  },
   "Maximal dynamic lower-body strength.": {
     "en": "Maximal dynamic lower-body strength.",
     "de": "Maximale dynamische Unterkörperkraft."
@@ -7103,17 +7039,9 @@
     "en": "Lower until the chest touches the floor.",
     "de": "Absenken bis Brust Boden."
   },
-  "Release/extend the hands in compliance with the rules according to the AFT version.": {
-    "en": "Release/extend the hands in compliance with the rules according to the AFT version.",
-    "de": "Hände regelkonform lösen/ausstrecken gemäß AFT-Version."
-  },
   "Repeat.": {
     "en": "Repeat.",
     "de": "Wiederholen."
-  },
-  "Save the current AFT time limit.": {
-    "en": "Save the current AFT time limit.",
-    "de": "Aktuelle AFT-Zeitvorgabe speichern."
   },
   "Anaerobic work capacity, sprint, pull, lateral movement and load carrying.": {
     "en": "Anaerobic work capacity, sprint, pull, lateral movement and load carrying.",
@@ -7159,17 +7087,9 @@
     "en": "Keep the body straight from head to heels.",
     "de": "Körper von Kopf bis Fersen gerade."
   },
-  "Hold the position according to the AFT rule.": {
-    "en": "Hold the position according to the AFT rule.",
-    "de": "Position gemäß AFT-Regel halten."
-  },
   "Stop the time on abort/rule violation.": {
     "en": "Stop the time on abort/rule violation.",
     "de": "Zeit stoppen bei Abbruch/Regelverletzung."
-  },
-  "Until maximum score or abort.": {
-    "en": "Until maximum score or abort.",
-    "de": "Bis maximaler Score bzw. Abbruch."
   },
   "Aerobic running performance over two miles.": {
     "en": "Aerobic running performance over two miles.",
@@ -7266,10 +7186,6 @@
   "Invalid repetition or medical abort.": {
     "en": "Invalid repetition or medical abort.",
     "de": "Ungültige Wiederholung oder medizinischer Abbruch."
-  },
-  "Use only current official AFT rules/scoring tables.": {
-    "en": "Use only current official AFT rules/scoring tables.",
-    "de": "Nur aktuelle offizielle AFT-Regeln/Scoringtabellen verwenden."
   },
   "Seven standardised movement patterns as a functional screening; not a direct performance test.": {
     "en": "Seven standardised movement patterns as a functional screening; not a direct performance test.",
@@ -7458,10 +7374,6 @@
   "Target missed, squat depth missing, wrong load.": {
     "en": "Target missed, squat depth missing, wrong load.",
     "de": "Ziel verfehlt, Squattiefe fehlt, falsche Last."
-  },
-  "Use the current AFT technique and time limit.": {
-    "en": "Use the current AFT technique and time limit.",
-    "de": "Aktuelle AFT-Technik und Zeitvorgabe verwenden."
   },
   "No-reps for technique errors.": {
     "en": "No-reps for technique errors.",
@@ -7862,10 +7774,6 @@
   "30-15 IFT": {
     "en": "30-15 IFT",
     "de": "30-15 IFT"
-  },
-  "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it (error about ±5 ml/kg/min).": {
-    "en": "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it (error about ±5 ml/kg/min).",
-    "de": "30 Sekunden Pendellauf, 15 Sekunden Pause, mit steigendem Tempo. Ergebnis ist die Endgeschwindigkeit; daraus eine geschätzte VO2max (Fehler etwa ±5 ml/kg/min)."
   },
   "Shuttle run over 40 m to an audio signal: 30 s running, 15 s walking. Start at 8 km/h, each stage 0.5 km/h faster. The result is the speed of the last completed stage.": {
     "en": "Shuttle run over 40 m to an audio signal: 30 s running, 15 s walking. Start at 8 km/h, each stage 0.5 km/h faster. The result is the speed of the last completed stage.",
@@ -8483,25 +8391,9 @@
     "en": "CSS = (T400 − T200) / 2 in s/100 m.",
     "de": "CSS = (T400 − T200) / 2 in s/100 m."
   },
-  "Reps/score.": {
-    "en": "Reps/score.",
-    "de": "Wiederholungen/Punktzahl."
-  },
   "Total time.": {
     "en": "Total time.",
     "de": "Gesamtzeit."
-  },
-  "Hold time/score.": {
-    "en": "Hold time/score.",
-    "de": "Haltezeit/Punktzahl."
-  },
-  "Time/score.": {
-    "en": "Time/score.",
-    "de": "Zeit/Punktzahl."
-  },
-  "Load/score.": {
-    "en": "Load/score.",
-    "de": "Last/Punktzahl."
   },
   "Powerlifting without supportive equipment, competition entries: bench press": {
     "en": "Powerlifting without supportive equipment, competition entries: bench press",
@@ -8622,5 +8514,353 @@
   "Judo, male seniors (over 21 years) — meta-analysis, throws": {
     "en": "Judo, male seniors (over 21 years) — meta-analysis, throws",
     "de": "Judo, männliche Senioren (über 21 Jahre) — Metaanalyse, Würfe"
+  },
+  "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it. Compared with a lab measurement it can be off by about ±5 ml/kg/min; this is not the measurement error between two test days.": {
+    "en": "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it. Compared with a lab measurement it can be off by about ±5 ml/kg/min; this is not the measurement error between two test days.",
+    "de": "30 Sekunden Pendellauf, 15 Sekunden Pause, mit steigendem Tempo. Ergebnis ist die Endgeschwindigkeit; daraus eine geschätzte VO2max. Gegenüber einer Labormessung kann sie um etwa ±5 ml/kg/min danebenliegen; das ist nicht der Messfehler zwischen zwei Testtagen."
+  },
+  "Hand-timed — hand times typically read faster than light-gate times and are not directly comparable.": {
+    "en": "Hand-timed — hand times typically read faster than light-gate times and are not directly comparable.",
+    "de": "Handzeit — Handstoppungen liegen typischerweise unter der Lichtschrankenzeit und sind nicht direkt vergleichbar."
+  },
+  "Standardised warm-up of about 10 minutes; keep its content the same on repeat.": {
+    "en": "Standardised warm-up of about 10 minutes; keep its content the same on repeat.",
+    "de": "Standardisiertes Aufwärmen von etwa 10 Minuten; Inhalt bei der Wiederholung gleich halten."
+  },
+  "Repeat measurement no earlier than 48 hours later, ideally at the same time of day.": {
+    "en": "Repeat measurement no earlier than 48 hours later, ideally at the same time of day.",
+    "de": "Wiederholungsmessung frühestens nach 48 Stunden, möglichst zur selben Tageszeit."
+  },
+  "Léger (1988) version. A different version gives different levels and is a protocol deviation.": {
+    "en": "Léger (1988) version. A different version gives different levels and is a protocol deviation.",
+    "de": "Fassung nach Léger (1988). Eine andere Fassung ergibt andere Stufen und ist eine Protokollabweichung."
+  },
+  "Ends after two consecutive missed lines; the last fully completed shuttle counts.": {
+    "en": "Ends after two consecutive missed lines; the last fully completed shuttle counts.",
+    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Strecke."
+  },
+  "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.": {
+    "en": "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.",
+    "de": "Protokoll v1.0: direkt getestetes 1RM ist der Standard, 3–5 Minuten Pause zwischen den schweren Versuchen. Ein aus mehreren Wiederholungen nach Epley geschätztes 1RM ist eine eigene Methode und wird als solche gekennzeichnet."
+  },
+  "Depth: the hip crease drops below the top of the knee.": {
+    "en": "Depth: the hip crease drops below the top of the knee.",
+    "de": "Tiefe: die Hüftfalte kommt unter die Oberkante des Knies."
+  },
+  "Estimated 1RM (Epley) — not directly comparable with a tested 1RM.": {
+    "en": "Estimated 1RM (Epley) — not directly comparable with a tested 1RM.",
+    "de": "Geschätztes 1RM (Epley) — nicht direkt mit einem getesteten 1RM vergleichbar."
+  },
+  "Conventional deadlift is the standard. Sumo is a separate method and must be recorded as a protocol deviation.": {
+    "en": "Conventional deadlift is the standard. Sumo is a separate method and must be recorded as a protocol deviation.",
+    "de": "Konventionelles Kreuzheben ist der Standard. Sumo ist eine eigene Methode und muss als Protokollabweichung vermerkt werden."
+  },
+  "Belt allowed, lifting straps not; record both in the «equipment» field.": {
+    "en": "Belt allowed, lifting straps not; record both in the «equipment» field.",
+    "de": "Gürtel erlaubt, Zughilfen (Straps) nicht; beides im Feld «Ausrüstung» festhalten."
+  },
+  "A brief, visible pause on the chest; no bouncing.": {
+    "en": "A brief, visible pause on the chest; no bouncing.",
+    "de": "Kurze, sichtbare Pause auf der Brust; kein Abfedern."
+  },
+  "Feet flat on the floor, hips and shoulder blades on the bench.": {
+    "en": "Feet flat on the floor, hips and shoulder blades on the bench.",
+    "de": "Füsse flach am Boden, Gesäss und Schulterblätter auf der Bank."
+  },
+  "Clean and jerk: judged by competitive weightlifting (IWF) rules. Power variants (received above parallel) are a different exercise and belong in the note, not in this result.": {
+    "en": "Clean and jerk: judged by competitive weightlifting (IWF) rules. Power variants (received above parallel) are a different exercise and belong in the note, not in this result.",
+    "de": "Umsetzen und Stossen: Wertung nach den Regeln des Wettkampf-Gewichthebens (IWF). Power-Varianten (Fangen über der Parallelen) sind eine eigene Übung und gehören in die Notiz, nicht in dieses Ergebnis."
+  },
+  "Maximum-load test with at most six attempts; the heaviest valid load counts.": {
+    "en": "Maximum-load test with at most six attempts; the heaviest valid load counts.",
+    "de": "Maximallasttest mit höchstens sechs Versuchen, die schwerste gültige Last zählt."
+  },
+  "Snatch: judged by competitive weightlifting (IWF) rules. Power variants (received above parallel) are a different exercise and belong in the note, not in this result.": {
+    "en": "Snatch: judged by competitive weightlifting (IWF) rules. Power variants (received above parallel) are a different exercise and belong in the note, not in this result.",
+    "de": "Reissen: Wertung nach den Regeln des Wettkampf-Gewichthebens (IWF). Power-Varianten (Fangen über der Parallelen) sind eine eigene Übung und gehören in die Notiz, nicht in dieses Ergebnis."
+  },
+  "Protocol v1.0: 3–5 minutes rest between rounds of increasing load.": {
+    "en": "Protocol v1.0: 3–5 minutes rest between rounds of increasing load.",
+    "de": "Protokoll v1.0: 3–5 Minuten Pause zwischen den Runden mit steigender Last."
+  },
+  "One round: 7 repetitions of power clean, front squat, push press, back squat, push press without setting the bar down. Setting it down invalidates the round.": {
+    "en": "One round: 7 repetitions of power clean, front squat, push press, back squat, push press without setting the bar down. Setting it down invalidates the round.",
+    "de": "Eine Runde: 7 Wiederholungen der Folge Power Clean, Front Squat, Push Press, Back Squat, Push Press, ohne die Hantel abzusetzen. Wird abgesetzt, ist die Runde ungültig."
+  },
+  "Pull-up: chin over the bar. Push-up: chest touches the floor, arms straight at the top. Air squat: hip below the knee, full extension at the top.": {
+    "en": "Pull-up: chin over the bar. Push-up: chest touches the floor, arms straight at the top. Air squat: hip below the knee, full extension at the top.",
+    "de": "Klimmzug: das Kinn kommt über die Stange. Liegestütz: Brust berührt den Boden, Arme oben gestreckt. Air Squat: die Hüfte kommt unter das Knie, oben volle Streckung."
+  },
+  "Strict, kipping or butterfly pull-ups are allowed; record the variant in the note.": {
+    "en": "Strict, kipping or butterfly pull-ups are allowed; record the variant in the note.",
+    "de": "Klimmzüge strikt, mit Kipping oder Butterfly sind erlaubt; die Variante gehört in die Notiz."
+  },
+  "Record the bike model in the «equipment» field — calories from different models are not comparable.": {
+    "en": "Record the bike model in the «equipment» field — calories from different models are not comparable.",
+    "de": "Das Gerätemodell im Feld «Ausrüstung» festhalten — Kalorien verschiedener Modelle sind nicht vergleichbar."
+  },
+  "Start lying prone, hands at shoulder level, head at the start line.": {
+    "en": "Start lying prone, hands at shoulder level, head at the start line.",
+    "de": "Start in Bauchlage, Hände auf Schulterhöhe, Kopf zur Startlinie."
+  },
+  "Two attempts with full recovery; the fastest valid one counts. A knocked-over cone invalidates the attempt.": {
+    "en": "Two attempts with full recovery; the fastest valid one counts. A knocked-over cone invalidates the attempt.",
+    "de": "Zwei Versuche mit vollständiger Erholung; der schnellste gültige zählt. Eine umgestossene Markierung macht den Versuch ungültig."
+  },
+  "Protocol v1.0: three attempts, the longest valid one counts. Measured to the rearmost heel.": {
+    "en": "Protocol v1.0: three attempts, the longest valid one counts. Measured to the rearmost heel.",
+    "de": "Protokoll v1.0: drei Versuche, der weiteste gültige zählt. Gemessen wird bis zur hintersten Ferse."
+  },
+  "Wall and measuring tape or measurement system": {
+    "en": "Wall and measuring tape or measurement system",
+    "de": "Wand und Massband oder Messsystem"
+  },
+  "Six 10 s sprints from a rolling start with 30 s easy between. Enter the highest peak power and the peak power of the last sprint. Always the same number of sprints and the same rest — both enter the fatigue index directly.": {
+    "en": "Six 10 s sprints from a rolling start with 30 s easy between. Enter the highest peak power and the peak power of the last sprint. Always the same number of sprints and the same rest — both enter the fatigue index directly.",
+    "de": "Sechs Sprints à 10 s aus dem Rollen, dazwischen 30 s locker. Höchste Spitzenleistung und die Spitzenleistung des letzten Sprints eintragen. Immer dieselbe Zahl an Sprints und dieselbe Pausenlänge — beides geht direkt in den Ermüdungsindex ein."
+  },
+  "Start behind line A. Sprint 5 m to line B and touch or cross it, then return to A. Five 5 m legs in total.": {
+    "en": "Start behind line A. Sprint 5 m to line B and touch or cross it, then return to A. Five 5 m legs in total.",
+    "de": "Start hinter Linie A. 5 m zu Linie B sprinten und die Linie berühren oder überqueren, dann zurück zu A. Insgesamt fünf Abschnitte zu je 5 m."
+  },
+  "Warm up generally, then rehearse the test movement with rising intensity.": {
+    "en": "Warm up generally, then rehearse the test movement with rising intensity.",
+    "de": "Allgemein aufwärmen, dann die Bewegung des Tests mit steigender Intensität vorbereiten."
+  },
+  "Attempts and rest as in the instructions for this test; where they give none, keep them the same every time.": {
+    "en": "Attempts and rest as in the instructions for this test; where they give none, keep them the same every time.",
+    "de": "Versuche und Pausen so wie in der Anleitung dieses Tests; wo sie nichts vorgibt, bei jeder Messung gleich halten."
+  },
+  "The sequence matches the description and the result was recorded in full.": {
+    "en": "The sequence matches the description and the result was recorded in full.",
+    "de": "Der Ablauf entspricht der Beschreibung, und das Ergebnis wurde vollständig erfasst."
+  },
+  "Stop on pain or dizziness; do not record that attempt.": {
+    "en": "Stop on pain or dizziness; do not record that attempt.",
+    "de": "Bei Schmerz oder Schwindel abbrechen; diesen Versuch nicht eintragen."
+  },
+  "Keep warm-up, surface, footwear, time of day and rest length the same on repeat.": {
+    "en": "Keep warm-up, surface, footwear, time of day and rest length the same on repeat.",
+    "de": "Aufwärmen, Untergrund, Schuhe, Tageszeit und Pausenlänge bei der Wiederholung gleich halten."
+  },
+  "Warm up and rehearse every movement of the round for a few repetitions.": {
+    "en": "Warm up and rehearse every movement of the round for a few repetitions.",
+    "de": "Aufwärmen und jede Übung des Durchgangs mit wenigen Wiederholungen vorbereiten."
+  },
+  "Set and note loads, heights and distances before the start.": {
+    "en": "Set and note loads, heights and distances before the start.",
+    "de": "Lasten, Höhen und Weiten vor dem Start einstellen und notieren."
+  },
+  "One attempt over the fixed time. Count complete repetitions.": {
+    "en": "One attempt over the fixed time. Count complete repetitions.",
+    "de": "Ein Versuch über die feste Zeit. Gezählt werden vollständige Wiederholungen."
+  },
+  "Only repetitions meeting the movement standard in full are counted.": {
+    "en": "Only repetitions meeting the movement standard in full are counted.",
+    "de": "Nur Wiederholungen zählen, die den Bewegungsstandard vollständig erfüllen."
+  },
+  "Stop on pain, or when the movement standard can no longer be held.": {
+    "en": "Stop on pain, or when the movement standard can no longer be held.",
+    "de": "Bei Schmerz oder wenn der Bewegungsstandard dauerhaft nicht mehr eingehalten wird: abbrechen."
+  },
+  "Keep loads, heights, distances, order and movement standard identical each time.": {
+    "en": "Keep loads, heights, distances, order and movement standard identical each time.",
+    "de": "Lasten, Höhen, Weiten, Reihenfolge und Bewegungsstandard bei jeder Wiederholung gleich halten."
+  },
+  "One practice attempt below full effort to check the sequence and the markings.": {
+    "en": "One practice attempt below full effort to check the sequence and the markings.",
+    "de": "Einen Probeversuch unter Wettkampftempo, um Ablauf und Markierungen zu prüfen."
+  },
+  "Several attempts with full recovery between them. The best one counts.": {
+    "en": "Several attempts with full recovery between them. The best one counts.",
+    "de": "Mehrere Versuche mit vollständiger Pause dazwischen. Gewertet wird der beste."
+  },
+  "Stop on pain, dizziness, or when the movement can no longer be performed cleanly. An aborted attempt is not recorded.": {
+    "en": "Stop on pain, dizziness, or when the movement can no longer be performed cleanly. An aborted attempt is not recorded.",
+    "de": "Bei Schmerz, Schwindel oder wenn die Bewegung nicht mehr sauber gelingt: abbrechen. Ein abgebrochener Versuch wird nicht eingetragen."
+  },
+  "Warm up until the target intensity is briefly reached, then five easy minutes.": {
+    "en": "Warm up until the target intensity is briefly reached, then five easy minutes.",
+    "de": "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+  },
+  "Check timer and signal before the start.": {
+    "en": "Check timer and signal before the start.",
+    "de": "Zeitmessung und Signalgeber vor dem Start prüfen."
+  },
+  "One attempt. The duration is fixed; what is achieved within it is measured.": {
+    "en": "One attempt. The duration is fixed; what is achieved within it is measured.",
+    "de": "Ein Versuch. Die Dauer steht fest; gemessen wird, was in dieser Zeit erreicht wird."
+  },
+  "The full duration was completed and the achieved value read at the end.": {
+    "en": "The full duration was completed and the achieved value read at the end.",
+    "de": "Die volle Zeit wurde durchgehalten und der erreichte Wert am Ende abgelesen."
+  },
+  "Stop on pain, dizziness or nausea. An abort is not a poor result, it is no result.": {
+    "en": "Stop on pain, dizziness or nausea. An abort is not a poor result, it is no result.",
+    "de": "Bei Schmerz, Schwindel oder Übelkeit abbrechen. Ein Abbruch ist kein schlechtes Ergebnis, sondern keines."
+  },
+  "Keep duration, start signal, environment and point in the training week the same.": {
+    "en": "Keep duration, start signal, environment and point in the training week the same.",
+    "de": "Dauer, Startsignal, Umgebung und Zeitpunkt im Trainingsverlauf gleich halten."
+  },
+  "Warm up with rising load until close to the expected pace.": {
+    "en": "Warm up with rising load until close to the expected pace.",
+    "de": "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo."
+  },
+  "Fix the course, turning points and start/finish line before the attempt.": {
+    "en": "Fix the course, turning points and start/finish line before the attempt.",
+    "de": "Strecke, Wendepunkte und Start-/Ziellinie vor dem Versuch festlegen."
+  },
+  "One timed attempt. A second one on the same day measures fatigue, not performance.": {
+    "en": "One timed attempt. A second one on the same day measures fatigue, not performance.",
+    "de": "Ein Versuch auf Zeit. Ein zweiter am selben Tag misst Ermüdung, nicht Leistung."
+  },
+  "The whole course or task was completed and time taken from first movement to the end.": {
+    "en": "The whole course or task was completed and time taken from first movement to the end.",
+    "de": "Die ganze Strecke oder Aufgabe wurde bewältigt und die Zeit von der ersten Bewegung bis zum Ende genommen."
+  },
+  "Stop on pain or dizziness; do not record a partial time.": {
+    "en": "Stop on pain or dizziness; do not record a partial time.",
+    "de": "Bei Schmerz oder Schwindel abbrechen; die Teilzeit nicht eintragen."
+  },
+  "Keep course, surface, weather, footwear and time of day the same on repeat.": {
+    "en": "Keep course, surface, weather, footwear and time of day the same on repeat.",
+    "de": "Strecke, Untergrund, Wetter, Schuhe und Tageszeit bei der Wiederholung gleich halten."
+  },
+  "Warm up easily and treat the first stages as part of the warm-up.": {
+    "en": "Warm up easily and treat the first stages as part of the warm-up.",
+    "de": "Locker aufwärmen und die ersten Stufen als Teil des Aufwärmens verstehen."
+  },
+  "Check the signal source, its volume and the course markings before the start.": {
+    "en": "Check the signal source, its volume and the course markings before the start.",
+    "de": "Signalgeber, Lautstärke und Streckenmarkierung vor dem Start prüfen."
+  },
+  "One attempt. Load rises in fixed stages until exhaustion.": {
+    "en": "One attempt. Load rises in fixed stages until exhaustion.",
+    "de": "Ein Versuch. Die Belastung steigt in festen Stufen bis zur Ausbelastung."
+  },
+  "Each stage was completed in full; the last fully completed stage counts.": {
+    "en": "Each stage was completed in full; the last fully completed stage counts.",
+    "de": "Jede Stufe wurde vollständig bewältigt; die zuletzt vollständig erreichte Stufe zählt."
+  },
+  "The test ends at the protocol's termination criterion — or earlier on pain, dizziness or nausea.": {
+    "en": "The test ends at the protocol's termination criterion — or earlier on pain, dizziness or nausea.",
+    "de": "Der Test endet nach der Abbruchbedingung des Protokolls — oder früher bei Schmerz, Schwindel oder Übelkeit."
+  },
+  "Keep the stage protocol, signal source, course length and surface the same.": {
+    "en": "Keep the stage protocol, signal source, course length and surface the same.",
+    "de": "Stufenprotokoll, Signalquelle, Streckenlänge und Untergrund gleich halten."
+  },
+  "One attempt over the fixed time. Count complete rounds plus the reps of the round in progress.": {
+    "en": "One attempt over the fixed time. Count complete rounds plus the reps of the round in progress.",
+    "de": "Ein Versuch über die feste Zeit. Gezählt werden vollständige Runden und die Wiederholungen der angefangenen Runde."
+  },
+  "After warm-up, at most six heavy singles with 3 to 5 minutes rest. The heaviest load with valid execution counts.": {
+    "en": "After warm-up, at most six heavy singles with 3 to 5 minutes rest. The heaviest load with valid execution counts.",
+    "de": "Nach dem Aufwärmen höchstens sechs schwere Einzelversuche mit 3 bis 5 Minuten Pause. Gewertet wird die höchste Last mit gültiger Ausführung."
+  },
+  "Each line is touched by hand. Without the touch the attempt is invalid.": {
+    "en": "Each line is touched by hand. Without the touch the attempt is invalid.",
+    "de": "Jede Linie wird mit der Hand berührt. Ohne Berührung ist der Versuch ungültig."
+  },
+  "Two attempts with at least 3 minutes rest. The fastest valid one counts.": {
+    "en": "Two attempts with at least 3 minutes rest. The fastest valid one counts.",
+    "de": "Zwei Versuche mit mindestens 3 Minuten Pause. Gewertet wird der schnellste gültige."
+  },
+  "Best distance in m.": {
+    "en": "Best distance in m.",
+    "de": "Bestweite in m."
+  },
+  "F0, V0, Pmax or jump height/power. The app has no norm for this.": {
+    "en": "F0, V0, Pmax or jump height/power. The app has no norm for this.",
+    "de": "F0, V0, Pmax bzw. Sprunghöhe/Power. Die App hat dafür keine Norm."
+  },
+  "Sprint maximally through the 20 m finish.": {
+    "en": "Sprint maximally through the 20 m finish.",
+    "de": "Maximal durch das 20-m-Ziel sprinten."
+  },
+  "Swimming pool, your own pace signal, timing.": {
+    "en": "Swimming pool, your own pace signal, timing.",
+    "de": "Schwimmbecken, eigener Taktgeber, Zeitmessung."
+  },
+  "Increase speed in steps, following your own pace signal.": {
+    "en": "Increase speed in steps, following your own pace signal.",
+    "de": "Geschwindigkeit stufenweise erhöhen, nach dem eigenen Taktgeber."
+  },
+  "Stages of 100 or 200 m each with a fixed increase.": {
+    "en": "Stages of 100 or 200 m each with a fixed increase.",
+    "de": "Stufen über je 100 oder 200 m mit fester Steigerung."
+  },
+  "Same stages, same pace signal, same pool length and start type.": {
+    "en": "Same stages, same pace signal, same pool length and start type.",
+    "de": "Gleiche Stufen, gleicher Taktgeber, gleiche Beckenlänge und Startart."
+  },
+  "CP W and W′ kJ; do not equate with FTP. Enter the calculated CP, not the power of a single time trial.": {
+    "en": "CP W and W′ kJ; do not equate with FTP. Enter the calculated CP, not the power of a single time trial.",
+    "de": "CP W und W′ kJ; nicht mit FTP gleichsetzen. Eingetragen wird die berechnete CP, nicht die Leistung eines einzelnen Zeitfahrens."
+  },
+  "Wall or measurement system for reach height, measuring tape.": {
+    "en": "Wall or measurement system for reach height, measuring tape.",
+    "de": "Wand oder Messsystem für die Reichhöhe, Massband."
+  },
+  "Mark standing reach with an outstretched arm.": {
+    "en": "Mark standing reach with an outstretched arm.",
+    "de": "Standreichhöhe mit ausgestrecktem Arm markieren."
+  },
+  "Jump maximally with an approach step or from standing and mark the highest point.": {
+    "en": "Jump maximally with an approach step or from standing and mark the highest point.",
+    "de": "Mit Anlaufschritt oder aus dem Stand maximal springen und den höchsten Punkt markieren."
+  },
+  "The difference to standing reach is the result.": {
+    "en": "The difference to standing reach is the result.",
+    "de": "Die Differenz zur Standreichhöhe ist das Ergebnis."
+  },
+  "Jump height in cm. The app has no norm for this; compare with your own results.": {
+    "en": "Jump height in cm. The app has no norm for this; compare with your own results.",
+    "de": "Sprunghöhe in cm. Die App hat dafür keine Norm; vergleiche mit deinen eigenen Werten."
+  },
+  "Acceleration and sprint performance.": {
+    "en": "Acceleration and sprint performance.",
+    "de": "Beschleunigung und Sprintleistung."
+  },
+  "Lift the hands, extend the arms sideways into a T, place the hands back.": {
+    "en": "Lift the hands, extend the arms sideways into a T, place the hands back.",
+    "de": "Hände heben, Arme seitlich zu einem T strecken, Hände zurücksetzen."
+  },
+  "2 minutes.": {
+    "en": "2 minutes.",
+    "de": "2 Minuten."
+  },
+  "Always 2 minutes and the same technique.": {
+    "en": "Always 2 minutes and the same technique.",
+    "de": "Immer 2 Minuten und dieselbe Technik."
+  },
+  "Valid repetitions. The app does not calculate AFT points.": {
+    "en": "Valid repetitions. The app does not calculate AFT points.",
+    "de": "Gültige Wiederholungen. AFT-Punkte berechnet die App nicht."
+  },
+  "Hold the position until the hips visibly sink.": {
+    "en": "Hold the position until the hips visibly sink.",
+    "de": "Position halten, bis die Hüfte sichtbar absinkt."
+  },
+  "Until the hips visibly sink.": {
+    "en": "Until the hips visibly sink.",
+    "de": "Bis die Hüfte sichtbar absinkt."
+  },
+  "Time in min:s. The app does not calculate AFT points.": {
+    "en": "Time in min:s. The app does not calculate AFT points.",
+    "de": "Zeit in min:s. AFT-Punkte berechnet die App nicht."
+  },
+  "Use only current official AFT rules.": {
+    "en": "Use only current official AFT rules.",
+    "de": "Nur aktuelle offizielle AFT-Regeln verwenden."
+  },
+  "Load in kg. The app does not calculate AFT points.": {
+    "en": "Load in kg. The app does not calculate AFT points.",
+    "de": "Last in kg. AFT-Punkte berechnet die App nicht."
+  },
+  "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": {
+    "en": "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.",
+    "de": "Peak Torque Nm und ggf. Flexor/Extensor-Verhältnis. Die App hat dafür keine Norm."
   }
 }

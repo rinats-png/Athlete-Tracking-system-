@@ -147,6 +147,9 @@ async function sichtbar(loc, ms) {
 export async function vorbereiten(ctx) {
   const { page, basis } = ctx
   await page.goto(`${basis}/`, { waitUntil: 'domcontentloaded' })
+  // Erst wenn die App steht, ist die Sprache erkannt und gemerkt. Vorher gesetzt, überschrieb
+  // der Start «de» wieder mit der Browsersprache, und der Demo-Knopf hieß anders.
+  await page.getByRole('button').first().waitFor({ timeout: 60_000 })
   await page.evaluate(() => {
     localStorage.clear()
     sessionStorage.clear()

@@ -5,6 +5,7 @@ import { expect, test } from '@playwright/test'
 import { buildPerfData } from './perfData'
 import { barPathEntry, type BarPathResult } from '../src/domain/barPath'
 import { checkChain } from '../src/domain/gaitSynthetic'
+import { MERGE_ROOM } from '../src/domain/listLimit'
 import { CURRENT_SCHEMA_VERSION, parseStoredData } from '../src/lib/store/schema'
 import { STORAGE_KEY } from '../src/lib/store/localStore'
 import { detectOrDiscard, detectorClock } from '../src/lib/videoPose'
@@ -156,14 +157,17 @@ test.describe('R12.16 Speichergrenze mit Bewegungsdaten', () => {
     })
   })
 
-  test('mehr als 200 Einträge kommen nicht durch die Prüfung des Bestands', () => {
+  // Die App behält je Athlet 200 Einträge; die Prüfung des Bestands lässt das MERGE_ROOM-Fache
+  // zu, damit beim Zusammenführen zweier voller Geräte nichts wegfällt (Bestand 51).
+  test('mehr Einträge als der Zusammenführungsraum kommen nicht durch die Prüfung des Bestands', () => {
+    const grenze = 200 * MERGE_ROOM
     const { data } = buildPerfData({ workouts: 5 })
-    const entries = Array.from({ length: 201 }, (_, i) => worstBarPathEntry(i))
+    const entries = Array.from({ length: grenze + 1 }, (_, i) => worstBarPathEntry(i))
     const mit = { ...data, version: CURRENT_SCHEMA_VERSION, athletes: data.athletes.map((a, i) => (i === 0 ? { ...a, motionEntries: entries } : a)) }
     const parsed = parseStoredData(JSON.parse(JSON.stringify(mit)))
-    // Der Bestand bleibt erhalten; die ersten 200 bleiben, der Rest geht in die Quarantäne (Bericht).
+    // Der Bestand bleibt erhalten; bis zur Grenze bleibt alles, der Rest geht in die Quarantäne (Bericht).
     expect(parsed.data).not.toBeNull()
-    expect(parsed.data?.athletes[0].motionEntries).toHaveLength(200)
+    expect(parsed.data?.athletes[0].motionEntries).toHaveLength(grenze)
     expect(parsed.report.quarantine.map((q) => q.kind)).toEqual(['motionEntries'])
     expect(parsed.data?.athletes[0].workouts).toHaveLength(5)
   })

@@ -11,7 +11,11 @@ Datenbank gelaufen und nirgends eingespielt. **Nicht abgenommen.**
 - Athleten- und Trainerbereich, Wechsel auf «Heute», «Mehr» und im Profil; «Beides» im Profil ein- und ausschaltbar.
 - Eigenes Profil: nicht in Teamzahlen, Auswahl, Athletenliste und Stufenzählung.
 
-## Zu entscheiden
+## Entschieden am 22.12., 16:00 (Nachsteuerung Ziffer 5)
+
+Vollständige Trennung vom Teambestand; der bezahlte Trainertarif enthält Athleten-Pro für den Kontoinhaber, das eigene Profil belegt keinen Platz; getrennte Einwilligungen und Datenschutzhinweise werden vorbereitet, die rechtliche Prüfung bleibt offen. Umsetzung: Sitzung Supabase. Die Tabelle zeigt die ursprünglichen Fragen.
+
+## Ursprüngliche Fragen
 
 | Nr. | Frage | Empfehlung |
 |---|---|---|

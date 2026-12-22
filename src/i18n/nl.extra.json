@@ -656,7 +656,23 @@
       "done_one": "{{count}} atleet toegevoegd.",
       "done_other": "{{count}} atleten toegevoegd."
     },
-    "importTarget": "Importeren voor"
+    "importTarget": "Importeren voor",
+    "filter": {
+      "search": "Atleten zoeken",
+      "sport": "Sport",
+      "allSports": "Alle sporten",
+      "noSport": "Zonder sport",
+      "shown": "{{shown}} van {{total}} getoond",
+      "none": "Niemand past bij de zoekopdracht.",
+      "more": "Nog {{count}} tonen",
+      "onlyShown": "Alleen getoonde kiezen",
+      "removeShown": "Getoonde afvinken",
+      "showNames": "Namen tonen",
+      "hideNames": "Namen verbergen",
+      "people_one": "{{count}} persoon",
+      "people_other": "{{count}} personen",
+      "mixedAxes": "De selectie bevat verschillende sporten: vergeleken wordt op de algemene assen."
+    }
   },
   "profile": {
     "title": "Profiel",
@@ -1999,7 +2015,7 @@
       "largestShare": "Grootste tijdsaandeel: {{station}} — een beschrijving, nog geen bevinding.",
       "share": "{{pct}} % van de totale tijd",
       "vsMedian": "je mediaan {{median}}, {{delta}} %",
-      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (× 1,96·√2, minstens 3 %)."
+      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (× 1,96·√2, minstens 3 %). Deze drempel is een keuze van de app."
     },
     "combat": {
       "title": "Vechtsportrondes",
@@ -4392,7 +4408,8 @@
       "So": "Zo"
     },
     "retest": "Hertest aan het eind",
-    "errorNote": "Meetfout (nog zonder bron; tot dan geen oordeel \"beter/slechter\"):",
+    "errorNote": "Dit kan het resultaat vertekenen:",
+    "noTypicalError": "Voor deze test is er geen onderbouwde meetfout.",
     "rules": "Regels achter het plan",
     "rulesNote": "Elke dosis moet binnen deze methoderegels blijven – ook na elke aanpassing. Alle regels wachten nog op vakinhoudelijke controle.",
     "cutoff": "Stoppen bij",

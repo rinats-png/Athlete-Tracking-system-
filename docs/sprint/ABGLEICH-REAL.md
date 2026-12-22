@@ -1,93 +1,111 @@
 # Realprüfung Abgleich und Zugriffsschutz am lokalen Supabase-Stack (22.12.2026)
 
-Nachprüfung der 16 Szenarien aus [supabase-lokal.md](../audit/supabase-lokal.md) mit dem heutigen Stand (AP-02).
-Erwartungen nach der Nutzerentscheidung ([ENTSCHEIDUNGEN.md](../../ENTSCHEIDUNGEN.md), N8 und N9).
+Vollständige Wiederholung auf dem zusammengeführten Stand, dazu die Szenarien 17 bis 22. Der vorige Lauf (`cf8b9c1`, 15 von 16 grün)
+steht in der Versionsgeschichte dieser Datei. Erwartungen nach der Nutzerentscheidung ([ENTSCHEIDUNGEN.md](../../ENTSCHEIDUNGEN.md), N8 und N9).
 
-**Ergebnis: 15 von 16 Szenarien grün (vorher 6), Szenario 12 in einer von fünf Varianten rot. Zugriffsschutz: 98 von 98
-eigenen Prüfpunkten und 6 von 6 Fällen aus `authz-live.spec.ts` grün. Der Abgleich ist damit nicht abgenommen:
-der rote Fall ist offen, und die Grenzen unten gelten.**
+**Ergebnis auf `c53d72e`: 01 bis 19 grün, auch der früher rote Fall von 12. Rot sind 21 und 22 (Abmelden und wieder anmelden) und bei
+Szenario 20 zwei der vier Fälle (20c, 20d: viele Athleten auf einmal). Zugriffsschutz: 110 von 110 eigenen Prüfpunkten und 6 von 6 Fällen
+aus `authz-live.spec.ts` grün. Der Abgleich ist damit nicht abgenommen.**
 
 ## Geprüfter Stand
 
-- App-Bau aus `cf8b9c1` (Abgleichscode zuletzt geändert in `a676ba8`), Prüfsumme über `src` und `supabase`: `17e47d7c68469ec5`.
-- Bis `454d36e` (13:22 UTC) sind `src/lib/supabase`, `src/domain/sync*`, `restore`, `unsent`, `useAutoSync`, `SyncAttentionNotice`
-  und `supabase/` unverändert. Geändert hat sich u. a. `AppDataProvider.tsx` (Alter am Messtag in den Ansichten); auf diesem
-  jüngeren Stand wurde **nicht** neu gebaut und nicht erneut gelaufen.
+- App-Bau aus `c53d72e` in einem eigenen Arbeitsverzeichnis, Prüfsumme über `src` und `supabase`: `97a6f8f170542f0d`, nach den Läufen unverändert.
+- Alle 49 Migrationen eingespielt. `20261222120000` (Rolle «Beides») ein zweites Mal eingespielt: keine Änderung. Sie wurde lokal direkt per
+  SQL eingespielt und fehlt deshalb im Migrationsverzeichnis der Datenbank; der gewöhnliche Einspielweg ist für sie nicht geprüft.
+- Bis `ec72439` (15:39 UTC) sind Abgleich, Anmeldung und `supabase/` unverändert, im Speicher nur `AppDataProvider.tsx` geändert.
+  Dieser jüngere Stand wurde **nicht** gebaut und nicht geprüft.
 - Supabase-CLI 3.7.0, echte Datenbank, echter Anmeldedienst mit der Vorgabe von 150 Sitzungsauffrischungen je 5 Minuten.
-  Alle 48 Migrationen eingespielt; `20261222110000_new_user_identity.sql` kam in dieser Prüfung **nur auf dem lokalen Stack** dazu.
-- Keine Produktionsadresse im Bau; der Browser weist jede Adresse ausser 127.0.0.1 ab. In keinem Szenario gab es einen Versuch.
-- Je Gerät ein eigener Browserkontext mit eigener Sitzung, synthetische Konten je Fall, Bedienung über die Oberfläche.
-  Nach jedem Fall wurden Gerätespeicher **und** Datenbankzeilen gelesen (an den Zugriffsregeln vorbei).
+- Keine Produktionsadresse im Bau; der Browser weist jede Adresse ausser 127.0.0.1 ab.
+- Je Gerät ein eigener Browserkontext mit eigener Sitzung, synthetische Konten je Fall. Bedienung über die Oberfläche, Ausnahmen stehen unter
+  «Grenzen». Nach jedem Fall wurden Gerätespeicher **und** Datenbankzeilen gelesen (an den Zugriffsregeln vorbei).
 
 ## Szenarien
 
 Zahlen sind Cooper-Distanzen in Metern, wenn nichts anderes dasteht. «Überall» heisst: Datenbank, Gerät A und Gerät B.
 
-| Nr | Szenario | Vorher | Jetzt | Tatsächlich gespeichert |
-|---|---|---|---|---|
-| 01 | Unabhängige Messungen, gleichzeitig gesendet | rot | **grün** | 3000, 3100, 3200 überall, keine Rückfrage |
-| 01b | Zufällig derselbe Wert, je Gerät eigens gemessen (neu) | – | **grün** | 3000, 3100, 3100 überall; keine der beiden verworfen |
-| 02 | Derselbe Messwert auf beiden korrigiert | rot | **grün** | Bis zur Wahl: Datenbank 3111, B 3222, beide Werte angezeigt. «Meine Version» → 3222 überall, «Andere Version» → 3111 überall, «Beide behalten» → 3111 und 3222 überall |
-| 03 | Nur anderswo geändert | grün | **grün** | 3150 und 80 kg überall, ohne Rückfrage |
-| 04 | Vier Tage offline | rot | **grün** | Alle 5 Messungen und 4 Tagebuchtage überall; genau 1 Sitzungsauffrischung, danach Ruhe |
-| 05 | Abbruch vor dem Server / Antwort verloren, je Dokument und Zeitreihe | grün | **grün** | 5 Messungen, 4 Tage, jede genau einmal; kein Konflikt mit sich selbst |
-| 06 | Fünfmal wiederholt, zwei Geräte | grün | **grün** | Zähler (2), Dokument- und Zeilenrevision unverändert |
-| 07 | Auf A gelöscht, B offline unverändert | grün | **grün** | Nur 3100 überall, Löschmarke im Dokument |
-| 08 | Auf A gelöscht, B offline mit neuer Messung | rot | **grün** | 3100 und 3300 überall; die gelöschte 3000 kommt nicht zurück |
-| 08b | Auf A gelöscht, B hat genau diese korrigiert (neu) | – | **grün** | Es wird gefragt («Auf dem anderen Gerät gelöscht»). Behalten → 3055 und 3100, gelöscht lassen → 3100, je überall |
-| 09 | Alte Sicherung zurückspielen | rot | **grün** | Vorschau: 1 gelöscht, 1 geändert, 2 gleich, nichts davon angekreuzt; Ansehen ändert nichts. Gelöschtes ausdrücklich geholt → 3000, 3150, 3200 überall (Korrektur 3150 bleibt). Rückgängig → 3150, 3200 überall |
-| 10 | Zwei laufende Trainingspläne | rot | **grün** | Beide `active` mit ihrer Einheit überall, Hinweis auf beiden Geräten. Nach der Wahl: A `active`, B `paused`, überall, Einheiten erhalten |
-| 11 | Uhr von A drei Tage vor | rot | **grün** | 80 gegen 81 kg am selben Tag wird gezeigt; gewählte 81 kg überall. In rund 40 s 24 Anfragen, keine Auffrischungsschleife |
-| 12 | Derselbe Tagebuchtag auf zwei Geräten | rot | **rot** (1 von 5) | Siehe unten |
-| 13 | Benutzerwechsel ohne Räumen | grün | **grün** | Zweites Konto: 0 Zeilen, Hinweis «anderes Konto»; nach dem Rückwechsel 3000 und 3333 im ersten |
-| 14 | Widerrufene Sitzung | rot | **grün** | Hinweis sofort und nach Neustart; Datenbank 3000, Gerät 3000/3200, Messen geht weiter (3300). Nach neuer Anmeldung 3000, 3200, 3300 in Datenbank und auf B |
-| 15 | Trainer entfernt, Messung noch nicht gesendet | rot | **grün** | Ungesendete 3333 bleibt als eigene Sicherung und steht als einzige Messung in der gespeicherten Datei; Team behält 3000/3222, eigenes Konto 0 Zeilen |
-| 16 | Zwei Konten parallel | grün | **grün** | 3001/61 kg und 3002/62 kg, getrennt |
+| Nr | Szenario | Ergebnis | Tatsächlich gespeichert |
+|---|---|---|---|
+| 01 | Unabhängige Messungen, gleichzeitig gesendet | **grün** | 3000, 3100, 3200 überall, keine Rückfrage |
+| 01b | Zufällig derselbe Wert, je Gerät eigens gemessen | **grün** | 3000, 3100, 3100 überall; keine der beiden verworfen |
+| 02 | Derselbe Messwert auf beiden korrigiert | **grün** | Bis zur Wahl: Datenbank 3111, B 3222, beide Werte angezeigt. «Meine Version» → 3222 überall, «Andere Version» → 3111 überall, «Beide behalten» → 3111 und 3222 überall |
+| 03 | Nur anderswo geändert | **grün** | 3150 und 80 kg überall, ohne Rückfrage |
+| 04 | Vier Tage offline | **grün** | Alle 5 Messungen und 4 Tagebuchtage überall; genau 1 Sitzungsauffrischung, danach Ruhe |
+| 05 | Abbruch vor dem Server / Antwort verloren, je Dokument und Zeitreihe | **grün** | 5 Messungen, 4 Tage, jede genau einmal; kein Konflikt mit sich selbst |
+| 06 | Fünfmal wiederholt, zwei Geräte | **grün** | Zähler (2), Dokument- und Zeilenrevision unverändert |
+| 07 | Auf A gelöscht, B offline unverändert | **grün** | Nur 3100 überall, Löschmarke im Dokument |
+| 08 | Auf A gelöscht, B offline mit neuer Messung | **grün** | 3100 und 3300 überall; die gelöschte 3000 kommt nicht zurück |
+| 08b | Auf A gelöscht, B hat genau diese korrigiert | **grün** | Es wird gefragt («Auf dem anderen Gerät gelöscht»). Behalten → 3055 und 3100, gelöscht lassen → 3100, je überall |
+| 09 | Alte Sicherung zurückspielen | **grün** | Vorschau: 1 gelöscht, 1 geändert, 2 gleich, nichts davon angekreuzt; Ansehen ändert nichts. Gelöschtes ausdrücklich geholt → 3000, 3150, 3200 überall (Korrektur 3150 bleibt). Rückgängig → 3150, 3200 überall |
+| 10 | Zwei laufende Trainingspläne | **grün** | Beide `active` mit ihrer Einheit überall, Hinweis auf beiden Geräten. Nach der Wahl: A `active`, B `paused`, überall, Einheiten erhalten |
+| 11 | Uhr von A drei Tage vor | **grün** | 80 gegen 81 kg am selben Tag wird gezeigt; gewählte 81 kg überall. In rund 40 s 26 Anfragen, keine Auffrischungsschleife |
+| 12 | Derselbe Tagebuchtag auf zwei Geräten (A 71 kg, B 72 kg), beide Kennungsfolgen, beide Wahlen | **grün** (4 von 4) | Bis zur Wahl Datenbank 71, B 72. «Meine Version» → 72 überall, «Andere Version» → 71 überall; A wird in keinem Fall erneut gefragt. Der früher rote Fall (Kennung von B bleibt, «Meine Version») ist behoben |
+| 12b | Derselbe Tag, A Gewicht, B Notiz | **grün** | 70 kg und Notiz überall, ohne Rückfrage |
+| 13 | Benutzerwechsel ohne Räumen | **grün** | Zweites Konto: 0 Zeilen, Hinweis «anderes Konto»; nach dem Rückwechsel 3000 und 3333 im ersten |
+| 14 | Widerrufene Sitzung | **grün** | Hinweis sofort und nach Neustart; Datenbank 3000, Gerät 3000/3200, Messen geht weiter (3300). Nach neuer Anmeldung 3000, 3200, 3300 in Datenbank und auf B |
+| 15 | Trainer entfernt, Messung noch nicht gesendet | **grün** | Ungesendete 3333 bleibt als eigene Sicherung und steht als einzige Messung in der gespeicherten Datei; Team behält 3000/3222, eigenes Konto 0 Zeilen |
+| 16 | Zwei Konten parallel | **grün** | 3001/61 kg und 3002/62 kg, getrennt |
+| 17 | Teamtrainer ohne Einwilligung gleicht ab und ändert | **grün** | Datenbank und Gerät des Inhabers danach: Ruhepuls 52, Körperfett 14 %, gestern 7,5 h/Stress 2, heute 8 h. Die Änderungen des Trainers (Gewicht, Messung 3222) kamen an. Im Gerätespeicher des Trainers keine Gesundheitsangabe, in seinem eigenen Konto 0 Zeilen |
+| 17b | Trainer willigt ein und widerruft | **grün** | Die Angaben des Inhabers bleiben in Datenbank und auf seinem Gerät |
+| 18 | Neues Gerät, Abfrage der Einwilligung scheitert: einmal mit 500, einmal ohne Verbindung | **grün** (2 von 2) | Erster Abgleich schreibt 0 Zeilen; Datenbank bleibt 52, 14 %, 7,5 h/Stress 2, auch nach einer Gewichtsänderung ohne Auskunft. Nach der nächsten Antwort alles auf beiden Geräten |
+| 18b | Gegenprobe: eigener ausdrücklicher Widerruf | **grün** | Datenbank geräumt, beide Geräte behalten die Angaben, das zweite schreibt sie nicht zurück |
+| 19 | Teambeitritt «im eigenen Konto lassen», Löschungen und Testtag noch nicht übertragen | **grün** | Eigenes Konto: 3002, 3003, 66 kg; Bea und 3001 gelöscht. Team: nur 3000. Der Testtag liegt in der Sicherung und in der gespeicherten Datei. Nach dem Austritt 3002, 3003 und 66 kg auf dem Gerät, Testtag nach dem Zurückspielen wieder da |
+| 20 | 1250 Tagebuchzeilen | **grün** | 1250 in Datenbank, auf A und auf dem neuen Gerät; Holen schreibt nichts, zwei Änderungen ergeben genau zwei Schreibvorgänge |
+| 20b | 1050 Athleten, neue Geräte | **grün** | 1050 auf dem neuen Gerät; nach einer Löschung 1049 in Datenbank und auf zwei Geräten, genau der gewählte fehlt |
+| 20c | Abgeglichenes Gerät, inzwischen kamen 250 Athleten dazu | **rot** | Gerät hat weiter 1 Athleten, seine neue Messung 3100 fehlt in der Datenbank, der Abgleich wird nicht fertig |
+| 20d | 250 Athleten mit Ruhepuls, dann Widerruf der Einwilligung | **rot** | In der Datenbank stehen weiter alle 250 Ruhepulse; der Bildschirm zeigt «Alles abgeglichen» |
+| 21 | Teamtrainer meldet sich ab und wieder an, weiter im Team | **rot** | In seinem eigenen Konto liegen danach Dokument (3000) und Tagebuchzeile (75 kg) des Teams. Teambestand unverändert |
+| 21 | Dasselbe, inzwischen entfernt | **rot** | Wie oben; zusätzlich bleibt der Teambestand (3000) auf seinem Gerät |
+| 21b | Wie 21, weiter im Team, mit einer ungesendeten Messung | **rot** | 3333 steht nur im eigenen Konto des Trainers (3000, 3333). Sie fehlt im Team (3000), in der Sicherung und auf dem Gerät |
+| 22 | Athlet und Messung gelöscht, vor dem Abgleich ab- und wieder angemeldet | **rot** | Bea ist wieder da: auf A, auf B, in der Datenbank. Die gelöschte 3001 bleibt auf A gelöscht, dort wird gefragt; bis zur Antwort steht sie in Datenbank und auf B |
 
-### Szenario 12 im Einzelnen
+## Rote Fälle
 
-Beide Geräte legen denselben Tag neu an (A 71 kg, B 72 kg), A gleicht zuerst ab, B entscheidet. Der Widerspruch wird in jedem Fall
-gezeigt, vorher ist nichts überschrieben (Datenbank 71, B 72). Es bleibt die kleinere der beiden Kennungen; Kennungen sind Zufall,
-deshalb stellt der Fall beide Reihenfolgen fest ein.
+### 21, 21b, 22: Abmelden vergisst, wem der Bestand gehört und was gelöscht wurde
 
-| Bleibende Kennung | Wahl auf B | Datenbank | B | A danach | |
-|---|---|---|---|---|---|
-| die von A | «Meine Version» | 72 | 72 | 72, keine Frage | grün |
-| die von A | «Andere Version» | 71 | 71 | 71, keine Frage | grün |
-| die von B | «Meine Version» | 72 | 72 | **71, wird erneut gefragt** | **rot** |
-| die von B | «Andere Version» | 71 | 71 | 71, keine Frage | grün |
-| 12b: A Gewicht, B Notiz | keine nötig | 70 kg + Notiz | gleich | gleich | grün |
+**Ursache:** `src/features/auth/AccountPanel.tsx:101` ruft beim gewöhnlichen Abmelden `clearSyncState()` auf, obwohl die Daten auf dem Gerät
+bleiben. Damit gehen die Zuordnung zum Team, die vorgemerkten Löschungen und der gemeinsame Stand verloren.
 
-**Ursache:** `src/domain/syncSeries.ts:100`. Kommt derselbe Tag unter einer anderen Kennung an, vergleicht
-`decide('diary', entry, row.value, undefined)` ohne den gemeinsamen Stand des eigenen Eintrags. Ein seit dem letzten Abgleich
-unveränderter Eintrag gilt dadurch als konkurrierende Änderung.
+- 21: `src/lib/supabase/sync.ts:243` (`state.pool ?? me`) hält den Teambestand danach für den eigenen und sendet ihn ins eigene Konto.
+- 21b ist der schwerere Fall: Die Messung ist zwar gespeichert, aber am falschen Ort, und niemand im Team erfährt davon.
+- 22: Ohne die Vormerkung gilt der gelöschte Athlet als anderswo neu und kommt zurück.
 
-**Folge:** Kein Datenverlust, aber eine überflüssige Rückfrage auf dem Gerät, das nichts geändert hat (gegen N8: nur anderswo
-Geändertes kommt von selbst). Wer dort «Meine Version» wählt, macht die Entscheidung vom anderen Gerät rückgängig. Bei zufälligen
-Kennungen betrifft es etwa jeden zweiten solchen Fall; im ersten Lauf trat es ungestellt in Szenario 11 auf.
+Die Korrektur entsteht auf `cloud/p0-abmelden`. **Sie ist hier nicht geprüft; danach ist ein weiterer Lauf nötig.**
 
-**Vorschlag (nicht eingebaut):** den gemeinsamen Stand mitgeben, ``base[`${area}/${id}`]?.[1]`` statt `undefined`. In einer Kopie
-ausprobiert: der unveränderte Eintrag übernimmt 81 ohne Frage, ein auch hier geänderter wird weiter gefragt, `sync-merge.spec.ts`
-bleibt grün (30 von 30). Der Lauf gegen den Stack mit dieser Änderung steht aus.
+### 20c, 20d: Bei rund 200 bis 250 Athleten auf einmal wird die Anfrage zu lang
+
+**Ursache:** `src/lib/supabase/sync.ts:450` hängt alle betroffenen Kennungen in die Adresse (`athlete_id=in.(…)`), aufgerufen in Zeile 487.
+Bei 250 Kennungen hat sie rund 10 000 Zeichen; der lokale Dienst antwortet mit 414, der Durchgang bricht ab. Einzeln gemessen gehen
+200 Kennungen (8029 Zeichen) durch, 250 nicht. In 20c und 20d scheiterten je zwei Versuche hintereinander.
+
+**Folge:** Betroffen ist ein bereits abgeglichenes Gerät, wenn viele Athleten auf einmal neu sind (20c) oder alle neu gelesen werden, etwa nach
+dem Widerruf (20d). Der Durchgang bricht vor jedem Schreiben ab: Es wird nichts gelöscht, aber auch die eigene neue Messung geht nicht
+hinaus, und der nächste Versuch scheitert an derselben Stelle. Beim Widerruf bleiben die Gesundheitsangaben auf dem Server, während
+der Bildschirm «Alles abgeglichen» meldet. Ein neues Gerät ist nicht betroffen (20b), es liest ohne diese Liste.
+**Welche Länge der Dienst in der Produktion annimmt, ist nicht geprüft.**
+
+**Vorschlag (nicht eingebaut, nicht erprobt):** die Kennungen in Gruppen abfragen, etwa zu je 100.
 
 ## Weitere Befunde
 
-1. **Nach dem Entfernen aus dem Team keine Erklärung (15).** Das Gerät landet im Einstieg («Schritt 1 von 6»). Dass die
-   Zugehörigkeit endete und eine Messung ungesendet gesichert ist, steht dort nicht; der Hinweis erscheint erst nach dem Einstieg.
-   Er hängt in `src/routes/AppShell.tsx:128`, der Einstieg liegt davor (`src/App.tsx`, `OnboardingGate`). Kein Datenverlust.
-2. **Teambeitritt ohne Bestätigung.** Mit leerem Gerät gelingt der Beitritt (Mitgliedszeile vorhanden, Teambestand da), aber statt
-   «beigetreten» steht wieder das leere Formular da und fragt, was mit «1 Athleten auf diesem Gerät» geschehen soll: es ist der
-   des Teams. In beiden Läufen, die so weit kamen. Vermutete Ursache aus dem Code, nicht einzeln nachgestellt: der geräumte
-   Bestand schaltet kurz auf den Einstieg, `JoinTeam` (`src/features/coach/TeamPanel.tsx`) wird neu aufgebaut und vergisst `joined`.
-3. **Nicht lesbare Sicherungsdatei: keine Meldung.** `src/features/profile/ProfileScreen.tsx:83` fängt einen Lesefehler nicht ab. Aufgefallen,
-   weil die Vorschau in den ersten beiden Läufen von 09 stumm ausblieb, als die Datei als Pfad mit Umlauten übergeben wurde;
-   mit demselben Inhalt direkt übergeben ist 09 grün. Dass der Pfad der Grund war, ist daraus geschlossen, nicht gesondert belegt.
+1. **Nach dem Entfernen aus dem Team keine Erklärung (15), besteht weiter.** Das Gerät landet im Einstieg. Dass die Zugehörigkeit endete und
+   eine Messung ungesendet gesichert ist, steht dort nicht. Der Hinweis hängt in `src/routes/AppShell.tsx:134`, der Einstieg liegt davor
+   (`src/App.tsx:351`, `OnboardingGate`). Kein Datenverlust.
+2. **Teambeitritt ohne Bestätigung, besteht weiter.** Mit leerem Gerät gelingt der Beitritt, danach steht aber wieder das leere Formular da und
+   fragt, was mit «1 Athleten auf diesem Gerät» geschehen soll: es ist der des Teams. Vermutete Ursache aus dem Code:
+   `JoinTeam` (`src/features/coach/TeamPanel.tsx`) wird neu aufgebaut und vergisst den Beitritt.
+3. **Nicht lesbare Sicherungsdatei: keine Meldung.** `src/features/profile/ProfileScreen.tsx:85` fängt einen Lesefehler weiterhin nicht ab
+   (im Code nachgesehen, nicht erneut nachgestellt).
+4. **«Abmelden» beendet die Sitzungen aller Geräte des Kontos (22).** So dokumentiert ([sicherheit.md](../sicherheit.md), Abschnitt 5);
+   das zweite Gerät muss sich danach neu anmelden.
 
 ## Zugriffsschutz
 
-`tests/real/rls.real.ts`, 98 von 98 grün. Anfragen gehen über die öffentliche Schnittstelle mit dem Token des jeweiligen Kontos;
-eine falsch gestellte Anfrage zählt nicht als Abweisung.
+`tests/real/rls.real.ts`, 110 von 110 grün (12 davon neu für die Rolle «Beides»). Anfragen gehen über die öffentliche Schnittstelle mit dem
+Token des jeweiligen Kontos; eine falsch gestellte Anfrage zählt nicht als Abweisung.
 
+- **Rolle «Beides»:** Nur ein Trainerkonto kann den Schalter setzen, nur das eigene; ein Athletenkonto wird abgewiesen (Prüfbedingung 23514).
+  Fremde und Unangemeldete lesen und ändern ihn nicht, `pool_measured_count` ist für Clients gesperrt (401/403), Freischaltungen entstehen
+  keine. Gezählt werden 2 Athleten mit, 3 ohne «Beides». Teammitglieder sehen den Bestand, nicht die Kontozeile.
 - **Abdeckung:** Alle Tabellen haben Zeilenschutz. Vier ohne Regel (`analytics_events`, `push_events`, `push_log`, `push_releases`)
   sind für Clients geschlossen (403).
 - **Alter Befund behoben:** Neue Konten bekommen `accounts`, `profiles` und `athletes`. Ein vor der Migration angelegtes Konto hatte
@@ -108,9 +126,13 @@ Per SQL gesät wurden Freischaltung (Teamstufe) und Einladung, weil beides sonst
 
 - Nur Chromium, nur Telefonbreite, ohne Service Worker. «Offline» heisst: Anfragen an den Dienst werden abgebrochen.
 - Die falsche Uhr ist im Browser nachgestellt; mehrere Tage offline sind gestellte Uhrzeiten, keine gewartete Zeit.
-- Kleine Bestände. Nicht geprüft: über 1000 Zeilen, Altdokumente, Gesundheitseinträge, Edge Functions (liefen nicht), Push, mehr als zwei Geräte.
-- 01–08, 10, 12–14 und 16 stammen aus einem Gesamtlauf; 09, 11 und 15 aus Einzelläufen danach auf demselben Bau, nach Korrekturen
-  **an den Prüfskripten**. 11 war auch im Gesamtlauf grün und stellt seitdem die Kennungen fest ein (siehe 12).
+- Über die Schnittstelle statt die Oberfläche: Teamaustritt in 19 (dieser Bau zeigt das Teamfeld ohne Abrechnung nicht), Entfernen eines
+  Mitglieds, die zusätzlichen Athleten in 20b bis 20d und die Einwilligung in 20d.
+- **Gegenprobe auf dem alten Bau `cf8b9c1`:** 18 (Fehler 500) schlägt dort an, Schlaf und Stress verschwinden aus der Datenbank. 17 und 19
+  scheitern dort schon am Aufbau; dass sie den ursprünglichen Fehler erkennen würden, ist nicht belegt.
+- Nicht geprüft: Altdokumente, der eigene verschlüsselte Weg der Gesundheitseinträge, Edge Functions (liefen nicht), Push, mehr als drei Geräte.
+- 01 bis 16 stammen aus einem Gesamtlauf (25 von 25), 15 danach einzeln wiederholt. 17 bis 22 sind Einzelläufe auf demselben Bau. 19, 20b und
+  22 liefen mehrfach: 19 und 22 nach Fehlern **im Prüfskript**, 20b wurde umgebaut, nachdem der erste Lauf den Fehler aus 20c zeigte.
 - Echte Geräte und die Produktionsumgebung sind nicht Teil dieser Prüfung.
 
 ## Wiederholen

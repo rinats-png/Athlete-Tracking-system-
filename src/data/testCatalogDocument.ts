@@ -541,8 +541,8 @@ export const DOCUMENT_CYCLING_TESTS: TestBlueprint[] = [
       en: 'Six efforts with short rest. In a race it is not the first effort that decides but the sixth — and the drop between them is the actual measurement.',
     },
     instructions: {
-      de: 'Sechs Sprints à 10 s aus dem Rollen, dazwischen 30 s locker. Höchste und niedrigste Spitzenleistung eintragen. Immer dieselbe Zahl an Sprints und dieselbe Pausenlänge — beides geht direkt in den Ermüdungsindex ein.',
-      en: 'Six 10 s sprints from a rolling start with 30 s easy between. Enter the highest and the lowest peak power. Always the same number of sprints and the same rest — both enter the fatigue index directly.',
+      de: 'Sechs Sprints à 10 s aus dem Rollen, dazwischen 30 s locker. Höchste Spitzenleistung und die Spitzenleistung des letzten Sprints eintragen. Immer dieselbe Zahl an Sprints und dieselbe Pausenlänge — beides geht direkt in den Ermüdungsindex ein.',
+      en: 'Six 10 s sprints from a rolling start with 30 s easy between. Enter the highest peak power and the peak power of the last sprint. Always the same number of sprints and the same rest — both enter the fatigue index directly.',
     },
     equipmentIds: [['power_meter', 'bike_erg']],
     equipment: { de: 'Leistungsmesser oder Ergometer', en: 'Power meter or ergometer' },
