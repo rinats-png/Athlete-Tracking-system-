@@ -1,0 +1,16 @@
+# Rechenregeln, Teil Kampfsport und Bewegung
+
+Ergänzt [STATISTIKPLAN.md](STATISTIKPLAN.md) (Fassung 1, Zweig der Leistungsdaten) um eigene Datensätze. Dessen Mindestzahlen, Quantilverfahren (Typ 7) und Intervalle
+(Bootstrap, 2000 Ziehungen über Personen) gelten unverändert. Unter 50 Personen je Gruppe nennen wir nur die Zahl.
+
+**Zur Reihenfolge, offen gesagt:** Die Regeln wurden je Datensatz im Arbeitsordner festgehalten, bevor gerechnet wurde (Uhrzeiten unten). Hier eingecheckt wurden sie
+erst danach. Wo Teilergebnisse schon bekannt waren, steht es dabei. Die zweite Rechnung kennt die Ergebnisse der ersten nicht.
+
+| Datensatz | Festgelegt (22.12.2026, UTC) | Person und gezählter Wert | Ausschluss | Gruppen und Grössen | Vorher bekannt |
+|---|---|---|---|---|---|
+| Sprunglandungen (10.6084/m9.figshare.28890545) | 16:56 | je Person der beste von bis zu drei unermüdeten Versuchen; Flugzeit aus der Bodenkraft (Schwelle 20 N) | Flugzeit unter 0,05 oder über 1 s, Höhe unter 2 oder über 80 cm | Geschlecht, nur ohne frühere Knieverletzung; CMJ beidbeinig | einzelne Sprunghöhen eines Beins im Protokoll der Autoren |
+| Sportstudierende (10.5281/zenodo.18190244) | zwischen 17:01 und 17:03 | ein Wert je Person wie geliefert | leer, 0 oder kleiner, Sprung über 90 cm | Geschlecht; CMJ, Squat Jump, Rumpfstrecker-Halten, Beugehang | keine Werte |
+| Oberkörper-Y-Balance (10.6084/m9.figshare.5705479) | 17:04 | je Arm Mittel der drei normierten Richtungen | fehlende Richtung, Composite unter 40 oder über 160 % | alle; Geschlecht | keine Werte |
+
+Kleine Datensätze (unter 50 Personen: Sit-and-Reach mit Dorsalflexion, Schulterrotation Handball, Volleyball und Tennis, Einbeinsprung Fussball) liefern keine
+Gruppenwerte. Nicht gerechnet werden Datensätze mit auffälliger Integrität oder unbekanntem Protokoll; Gründe stehen im Verzeichnis.
