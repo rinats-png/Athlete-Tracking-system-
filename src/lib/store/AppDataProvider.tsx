@@ -14,7 +14,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
 import { clearSkipped } from '@/domain/testDay'
-import { diaryKindOf, diaryKindOfSession, type ActiveWorkout } from '@/domain/activeWorkout'
+import { diaryKindOf, diaryKindOfSession, planNote, type ActiveWorkout } from '@/domain/activeWorkout'
 import {
   bodyWeightAt,
   clearData,
@@ -209,7 +209,7 @@ export interface AppDataValue {
   /** Diesen Plan fortsetzen; ein anderer laufender pausiert (`continueBlock`). */
   continueTrainingBlock: (id: string) => void
   /** Eine geplante Einheit als erledigt eintragen: Block und Tagebuch (Last) in einem Schritt. */
-  completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: SetLogEntry[]; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null }) => void
+  completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: SetLogEntry[]; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null; note?: string }) => void
   /** Freies Training (ohne Termin im Plan): Einheit ins Tagebuch, Sätze ins Trainingslog. Hakt keinen Termin ab. */
   logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: SetLogEntry[]; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string }) => void
   /** Aktivitäten aus einem Import übernehmen; schon vorhandene (gleiche Kennung) bleiben, wie sie sind. Gibt die Zahl neuer zurück. */
@@ -1110,7 +1110,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const now = new Date().toISOString()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, trainingBlocks: continueBlock(a.trainingBlocks, id, now) } : a)) })
       },
-      completePlannedSession: ({ blockId, sessionId, day, durationMin, rpe, kind, hr, feedback, pain, planDay, sets, swaps, title, substitutions, result }) => {
+      completePlannedSession: ({ blockId, sessionId, day, durationMin, rpe, kind, hr, feedback, pain, planDay, sets, swaps, title, substitutions, result, note }) => {
         const current = latest()
         const now = new Date().toISOString()
         commitStore({
@@ -1124,7 +1124,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             // Bewegungsdaten (R12.9) stehen nur am Training, nicht doppelt an der Erledigung.
             const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planDayFor(block, planDay ?? day, day), sets: logged.map(withoutMotion), swaps: (swaps ?? []).slice(0, 12), ...completionResultFields(result) }
             if (isRecordedCompletion(block, completion)) return a
-            const session = { id: diarySessionId, kind, durationMin, rpe, note: `plan:${sessionId}`.slice(0, 200) }
+            const session = { id: diarySessionId, kind, durationMin, rpe, note: planNote(sessionId, note) }
             const existing = a.diary.find((e) => e.day === day)
             const diary = existing
               ? a.diary.map((e) => (e.day === day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))

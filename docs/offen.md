@@ -47,6 +47,18 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Das Security Gate auf GitHub wird auf den Arbeitszweigen nicht fertig: Alle Browserfälle brauchen über zwei Stunden, erlaubt sind 30 Minuten. Letzter ganz grüner Lauf am 07.12. auf einem Designzweig. Typen, Zugriffsregeln, Schwachstellen und Geheimnissuche laufen vorher und greifen. Aufteilung in Arbeit | Cloud (Regression) |
 | Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
 | Einladung: `athlete_invitations` verlangt eine E-Mail-Adresse und erlaubt Trainern direktes Schreiben; vor dem Bau über eine neue Migration lösen (Kriterien E1–E16 in `docs/sprint/ABNAHMEKRITERIEN-NEU.md`) | Cloud, nach Abnahme des Abgleichs |
+## Stand Sitzung Methoden (Zweig `cloud/s-methoden`)
+
+Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten sind umgesetzt, nicht abgenommen. Unterlagen in `docs/training/`. Stand je Methode (84): `docs/training/METHODENSTAND.md`.
+Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben. **K-046 (Widerruf) ist damit offen**.
+
+| Was | Wartet auf |
+|---|---|
+| Wiedereinstieg nach Verletzung: nur Entwurf und reine Logik (`docs/training/ENTWURF-WIEDEREINSTIEG.md`). Speicherort, Einwilligung, Sichtbarkeit, Einordnung als Medizinprodukt offen | Betreiber, rechtliche Prüfung, Fachperson |
+| Einzeln gelöschte Gesundheitseinträge erreichen den Server nicht: `planHealthPush` bildet dafür nie einen Löschvermerk. Auch der Widerruf einer Kategorie räumt den Server nicht in jedem Fall | Bearbeiter des Abgleichs (P0) |
+| Kampfzeiten Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai: Verbandsseiten untersagen das Auslesen oder waren nicht prüfbar. Die Uhr startet neutral, die Zeit stellt der Nutzer ein. Zahlen von Hand nachtragen oder Verbände anfragen? | Betreiber |
+| Alle Uhr- und Satzformate sind ungeprüft (nur Lesung durch Modelle) | Fachperson |
+
 ## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-verzeichnis`)
 
 Zehn weitere offene Datensätze (Ausdauer, Sprung, Sprint, Wurf, Unterarmstütz) sind doppelt gerechnet und durch KI unabhängig geprüft. Daraus wird **keine** Gruppe übergeben; Gründe in `docs/forschung/referenzdb/PRUEFUNG.md` §5 und §6.

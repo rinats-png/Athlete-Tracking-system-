@@ -2,6 +2,7 @@ import { HEALTH_CATEGORIES, HEALTH_CONSENT_VERSION, HEALTH_MIN_AGE, PHOTO_POSES,
 import { ageFromBirthDate } from '@/lib/format'
 import type { StoredHealth, StoredLabEntry, StoredPeakWeek, StoredPhotoEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { LIST_OF } from '@/domain/healthLists'
 
 /**
  * Die Gesundheitsschicht (S5) — die Rechnung dahinter.
@@ -50,16 +51,6 @@ export function allConsents(health: StoredHealth): CategoryConsent[] {
 export function grantConsent(health: StoredHealth, category: HealthCategory, at: string): StoredHealth {
   const rest = health.consents.filter((c) => c.category !== category)
   return { ...health, consents: [...rest, { category, grantedAt: at, withdrawnAt: null, version: HEALTH_CONSENT_VERSION }] }
-}
-
-/** Welche Liste zu welcher Kategorie gehört. Eine Stelle, damit der Widerruf nichts übersieht. */
-const LIST_OF: Record<HealthCategory, keyof StoredHealth> = {
-  lab: 'labs',
-  symptoms: 'symptoms',
-  cycle: 'cycle',
-  selfImage: 'selfImage',
-  meds: 'meds',
-  photos: 'photos',
 }
 
 /**
