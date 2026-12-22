@@ -4,15 +4,13 @@ import { memo, useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
-import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { Panel } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { NumberField } from '@/components/ui/NumberField'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { consentStatus } from '@/domain/consent'
-import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { methodChoicesFor } from '@/data/protocolV1'
@@ -22,14 +20,21 @@ import { kioskSupported } from '@/domain/kiosk'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
+import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
 import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
+import { StationProgress } from './StationProgress'
+import { useStationSave } from './useStationSave'
+import { useSportName } from './RosterFilter'
+import { formatDate } from '@/lib/format'
 import { MethodField } from '@/features/shared/MethodField'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import type { TestDefinition } from '@/data/testCatalog'
+
+const FIELD = 'mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]'
 
 /**
  * Ein Test, alle Athleten nacheinander (Konzept §37).
@@ -47,8 +52,9 @@ import type { TestDefinition } from '@/data/testCatalog'
 export function GroupTestScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, recordForGroup, testDays } = useAppData()
-  const billing = useBilling()
+  const { role, athletes, testDays, data } = useAppData()
+  const stationSave = useStationSave()
+  const sportName = useSportName()
 
   // Aus dem Testtag heraus stehen Station und Termin schon fest. Wer an der
   // Station steht, soll sie nicht noch einmal aus zwei Listen heraussuchen —
@@ -108,29 +114,18 @@ export function GroupTestScreen() {
 
   const save = () => {
     if (!test || implausible || !isDay(day)) return
-    const performedAt = new Date(`${day}T12:00:00`).toISOString()
-    // Die Werte stehen je Personen-ID — die Aktion schreibt sie in EINEM Vorgang.
-    const values: Record<string, Record<string, number>> = {}
-    for (const athlete of active) {
-      const value = entries[athlete.id]
-      if (value == null) continue
-      // Bei einem nachweislich minderjaehrigen Athleten ohne Einwilligung
-      // wird nicht geschrieben — auch nicht "aus Versehen" im Zug einer
-      // Gruppe, wo es niemandem auffiele.
-      if (!consentStatus(athlete).mayRecord) continue
-      // Nach abgelaufener Frist: neue Athleten erst nach dem Stufenwechsel.
-      // Wer im Abojahr schon gezählt ist, wird weiter gemessen.
-      if (!billing.mayMeasure(athlete)) continue
-      values[athlete.id] = { [test.primaryMetric]: value }
-    }
-    // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
-    // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl
-    // sie einmal erfasst wurden.
-    setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions, method))
+    setWritten(stationSave.save(active, test, day, entries, dayPlan, method))
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
     // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
     setEntries({})
   }
+
+  // Kennung als Brotkrumen: Organisation, gemeinsame Sportart, Termin.
+  const sports = new Set(active.map((a) => a.profile.disciplineId).filter(Boolean))
+  const crumbs = [data.branding.organisation || t('coachDash.title'), sports.size === 1 ? sportName([...sports][0]!) : '', isDay(day) ? formatDate(`${day}T12:00:00Z`, locale) : ''].filter(Boolean).join(' / ')
+  const measured = test ? active.filter((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length : 0
+  const openCount = active.filter((a) => !skipped.has(a.id) && !a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length
+  const entering = test && active.length > 0 && written == null
 
   return (
     <>
@@ -140,159 +135,187 @@ export function GroupTestScreen() {
           {t('coachDash.title')}
         </Link>
       </Button>
-      <ScreenHeader eyebrow={t('coachDash.title')} title={t('group.title')} intro={t('group.intro')} />
-      {billing.limit && (
+      <ScreenHeader
+        eyebrow={crumbs}
+        title={t('group.title')}
+        intro={t('group.intro')}
+        action={
+          dayPlan && (
+            <Button asChild variant="outline" size="md" className="w-full sm:w-auto">
+              <Link to={`/trainer/gruppenbericht?testtag=${dayPlan.id}`}>{t('testDay.report')}</Link>
+            </Button>
+          )
+        }
+      />
+      {stationSave.limit && (
         <div className="mb-4">
-          <LimitNotice limit={billing.limit} compact />
+          <LimitNotice limit={stationSave.limit} compact />
         </div>
       )}
 
-      <Panel>
-        <PanelHeader title={t('group.station')} note={t('group.stationHint')} />
-        <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="label-tag">{t('table.test')}</span>
-            <select
-              className="mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[14px]"
-              value={slug}
-              onChange={(e) => {
-                setSlug(e.target.value)
-                setEntries({})
-                setMethod(null)
-                setWritten(null)
-              }}
-            >
-              <option value="">{t('group.chooseTest')}</option>
-              {TEST_CATALOG.map((entry) => (
-                <option key={entry.slug} value={entry.slug}>
-                  {pick(entry.name, locale)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className="label-tag">{t('group.day')}</span>
-            <input
-              type="date"
-              className="mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
-              value={day}
-              onChange={(e) => {
-                setDay(e.target.value)
-                setWritten(null)
-              }}
-            />
-            {!isDay(day) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
-          </label>
-          {dayPlans.length > 1 && (
-            <TestDaySelect
-              days={dayPlans}
-              value={dayPlan!.id}
-              onChange={(id) => {
-                setTestDayId(id)
-                setEntries({})
-                setWritten(null)
-              }}
-            />
-          )}
-        </div>
-      </Panel>
-
-      {test && active.length === 0 && (
-        <Panel className="mt-4">
-          <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('group.noAthletes')}</p>
-        </Panel>
-      )}
-
-      {test && isDay(day) && kioskSupported(slug) && active.length > 0 && written == null && (
-        <Button asChild variant="outline" size="md" className="mt-4">
-          <Link to={`/trainer/kiosk?test=${slug}&tag=${day}${dayPlan ? `&testtag=${dayPlan.id}` : ''}`} data-testid="group-to-kiosk">{t('group.toKiosk')}</Link>
-        </Button>
-      )}
-
-      {test && active.length > 0 && written == null && (
-        <Panel className="mt-4">
-          <PanelHeader
-            title={`${pick(test.name, locale)} · ${test.primaryUnit}`}
-            subtitle={t('group.rowHint')}
-          />
-          {methodChoicesFor(slug).length > 0 && (
-            <div className="border-b border-line px-4 pb-3">
-              <MethodField slug={slug} value={method} onChange={setMethod} />
+      <div className={cn('grid gap-3', entering && 'lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:items-start lg:gap-x-5')}>
+        <div className="flex min-w-0 flex-col gap-3">
+          <Panel className="p-[18px]">
+            <h2 className="section-title">{test ? pick(test.name, locale) : t('group.station')}</h2>
+            <p className="mt-1 text-[13px] leading-snug text-ink-secondary">
+              {test ? [pick(test.equipment, locale), t('coach.filter.people', { count: active.length })].join(' · ') : t('group.stationHint')}
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <label className="block">
+                <span className="label-tag">{t('table.test')}</span>
+                <select
+                  className={FIELD}
+                  value={slug}
+                  onChange={(e) => {
+                    setSlug(e.target.value)
+                    setEntries({})
+                    setMethod(null)
+                    setWritten(null)
+                  }}
+                >
+                  <option value="">{t('group.chooseTest')}</option>
+                  {TEST_CATALOG.map((entry) => (
+                    <option key={entry.slug} value={entry.slug}>
+                      {pick(entry.name, locale)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="label-tag">{t('group.day')}</span>
+                <input
+                  type="date"
+                  className={FIELD}
+                  value={day}
+                  onChange={(e) => {
+                    setDay(e.target.value)
+                    setWritten(null)
+                  }}
+                />
+                {!isDay(day) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
+              </label>
+              {dayPlans.length > 1 && (
+                <TestDaySelect
+                  days={dayPlans}
+                  value={dayPlan!.id}
+                  onChange={(id) => {
+                    setTestDayId(id)
+                    setEntries({})
+                    setWritten(null)
+                  }}
+                />
+              )}
             </div>
+            {test && active.length > 0 && (
+              <div className="mt-4">
+                <StationProgress measured={measured} open={openCount} skipped={active.length - measured - openCount} absent={0} />
+              </div>
+            )}
+          </Panel>
+
+          {test && active.length === 0 && (
+            <Panel className="p-[18px]">
+              <p className="text-[14px] text-ink-secondary">{t('group.noAthletes')}</p>
+            </Panel>
           )}
-          <RosterFilter filter={filter} className="border-b border-line px-4 py-3" />
-          <ul className="divide-y divide-line">
-            {rows.map((athlete) => (
-              <EntryRow
-                key={athlete.id}
-                id={athlete.id}
-                name={nameOf(athlete.id)}
-                test={test}
-                value={entries[athlete.id] ?? null}
-                skipped={skipped.has(athlete.id)}
-                onChange={setEntry}
-              />
-            ))}
-          </ul>
-          <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3">
-            <Button onClick={save} disabled={filled === 0 || implausible || !isDay(day)}>
-              <Check size={15} aria-hidden />
+
+          {entering && (
+            <Panel className="p-[18px]">
+              <h2 className="section-title">{`${pick(test.name, locale)} · ${test.primaryUnit}`}</h2>
+              <p className="mt-1 text-[13px] leading-snug text-ink-secondary">{t('group.rowHint')}</p>
+              {methodChoicesFor(slug).length > 0 && (
+                <div className="mt-3">
+                  <MethodField slug={slug} value={method} onChange={setMethod} />
+                </div>
+              )}
+              <RosterFilter filter={filter} className="mt-3" />
+              <ul className="mt-2 divide-y divide-line">
+                {rows.map((athlete) => (
+                  <EntryRow
+                    key={athlete.id}
+                    id={athlete.id}
+                    name={nameOf(athlete.id)}
+                    test={test}
+                    value={entries[athlete.id] ?? null}
+                    skipped={skipped.has(athlete.id)}
+                    onChange={setEntry}
+                  />
+                ))}
+              </ul>
+            </Panel>
+          )}
+
+          {written != null && stats && (
+            <Panel className="p-[18px]">
+              <h2 className="section-title">{t('group.result')}</h2>
+              <p className="mt-1 text-[13px] leading-snug text-ink-secondary">{t('group.resultHint')}</p>
+              <p role="status" className="mt-3 rounded-[14px] bg-[var(--k-tone-ok)] px-3 py-2 text-[14px] font-semibold text-[color:var(--k-tone-ok-ink)]">
+                {t('group.written', { count: written })}
+              </p>
+              <dl className="mt-3 divide-y divide-line text-[15px]">
+                <Row label={t('group.median')} value={fmt(stats.median, locale)} />
+                <Row label={t('group.best')} value={fmt(stats.best, locale)} />
+                <Row label={t('group.worst')} value={fmt(stats.worst, locale)} />
+                <Row
+                  label={t('group.spread')}
+                  value={
+                    stats.q1 == null || stats.q3 == null
+                      ? t('group.spreadTooFew', { count: MIN_FOR_SPREAD })
+                      : `${fmt(stats.q1, locale)} – ${fmt(stats.q3, locale)}`
+                  }
+                />
+                <Row
+                  label={t('group.measured')}
+                  value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
+                />
+                {stats.otherMethod > 0 && <Row label={t('group.otherMethod')} value={String(stats.otherMethod)} />}
+                {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
+              </dl>
+              <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
+              <Button variant="primary" size="md" className="mt-3 w-full sm:w-auto" onClick={() => setWritten(null)}>
+                {t('group.nextStation')}
+              </Button>
+            </Panel>
+          )}
+
+          {test && recorded && (
+            <Panel className="p-[18px]">
+              <Button variant="outline" size="sm" aria-expanded={showValues} onClick={() => setShowValues((v) => !v)} data-testid="group-values">
+                {t('testDay.values')}
+              </Button>
+              {showValues && (
+                <div className="mt-2">
+                  <StationResults athletes={active} testSlug={slug} day={day} testDay={dayPlan} />
+                </div>
+              )}
+            </Panel>
+          )}
+        </div>
+
+        {entering && (
+          <div className="deep-card min-w-0 p-5 sm:p-6 lg:sticky lg:top-24" data-testid="group-save-card">
+            <p className="eyebrow">{t('testDay.entry')}</p>
+            <p className="mt-2 text-[24px] leading-tight font-bold [overflow-wrap:anywhere] hyphens-auto">{pick(test.shortName, locale)}</p>
+            <p className="readout mt-3 text-[15px] text-[color:var(--k-deep-soft)]">
+              {t('group.progress', { filled, total: active.filter((a) => !skipped.has(a.id) || entries[a.id] != null).length })}
+            </p>
+            {implausible && <p role="status" className="mt-2 text-[13px] font-semibold text-[#FFD9A0]">{t('tests.fixErrors')}</p>}
+            <Button variant="primary" size="lg" className="mt-4 w-full" onClick={save} disabled={filled === 0 || implausible || !isDay(day)}>
+              <Check size={16} aria-hidden />
               {t('group.save', { count: filled })}
             </Button>
-            <span className="text-[13px] text-ink-muted">
-              {implausible && <span role="status">{t('tests.fixErrors')} </span>}
-              {t('group.progress', { filled, total: active.filter((a) => !skipped.has(a.id) || entries[a.id] != null).length })}
-            </span>
+            {isDay(day) && kioskSupported(slug) && (
+              <Link
+                to={`/trainer/kiosk?test=${slug}&tag=${day}${dayPlan ? `&testtag=${dayPlan.id}` : ''}`}
+                data-testid="group-to-kiosk"
+                className="mt-2 flex min-h-11 items-center justify-center text-center text-[15px] underline-offset-4 hover:underline"
+              >
+                {t('group.toKiosk')}
+              </Link>
+            )}
           </div>
-        </Panel>
-      )}
-
-      {written != null && stats && (
-        <Panel className="mt-4">
-          <PanelHeader title={t('group.result')} note={t('group.resultHint')} />
-          <div className="px-4 py-4">
-            <p role="status" className="text-[14px] text-good">
-              {t('group.written', { count: written })}
-            </p>
-            <dl className="mt-3 space-y-1 text-[14px]">
-              <Row label={t('group.median')} value={fmt(stats.median, locale)} />
-              <Row label={t('group.best')} value={fmt(stats.best, locale)} />
-              <Row label={t('group.worst')} value={fmt(stats.worst, locale)} />
-              <Row
-                label={t('group.spread')}
-                value={
-                  stats.q1 == null || stats.q3 == null
-                    ? t('group.spreadTooFew', { count: MIN_FOR_SPREAD })
-                    : `${fmt(stats.q1, locale)} – ${fmt(stats.q3, locale)}`
-                }
-              />
-              <Row
-                label={t('group.measured')}
-                value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
-              />
-              {stats.otherMethod > 0 && <Row label={t('group.otherMethod')} value={String(stats.otherMethod)} />}
-              {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
-            </dl>
-            <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
-            <Button variant="outline" size="sm" className="mt-3" onClick={() => setWritten(null)}>
-              {t('group.nextStation')}
-            </Button>
-          </div>
-        </Panel>
-      )}
-
-      {test && recorded && (
-        <Panel className="mt-4 px-4 py-3">
-          <Button variant="outline" size="sm" aria-expanded={showValues} onClick={() => setShowValues((v) => !v)} data-testid="group-values">
-            {t('testDay.values')}
-          </Button>
-          {showValues && (
-            <div className="mt-2">
-              <StationResults athletes={active} testSlug={slug} day={day} testDay={dayPlan} />
-            </div>
-          )}
-        </Panel>
-      )}
+        )}
+      </div>
     </>
   )
 }
@@ -319,12 +342,12 @@ const EntryRow = memo(function EntryRow({
   const { t } = useTranslation()
   return (
     // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
-    <li className="flex items-center gap-3 px-4 py-2 [contain-intrinsic-size:auto_92px] [content-visibility:auto]">
-      <span className="w-2/5 min-w-0 truncate text-[14px]">
+    <li className="flex items-center gap-3 py-2 [contain-intrinsic-size:auto_60px] [content-visibility:auto]">
+      <span className="w-2/5 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">
         {name}
         {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
       </span>
-      <div className="flex-1">
+      <div className="min-w-0 flex-1 [&_label]:sr-only [&_label+div]:mt-0 [&_label+div]:rounded-[14px]">
         <NumberField
           label={name}
           unit={test.primaryUnit}
@@ -343,7 +366,7 @@ const fmt = (value: number | null, locale: AppLocale) =>
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-3">
+    <div className="flex justify-between gap-3 py-2">
       <dt className="text-ink-muted">{label}</dt>
       <dd className="readout text-right">{value}</dd>
     </div>
