@@ -59,8 +59,9 @@ Zehn weitere offene Datensätze (Ausdauer, Sprung, Sprint, Wurf, Unterarmstütz)
 | KiGGS/DEGS Laktat Rad (OSF u8h9b): beste gefundene Quelle für Laktatschwellen, aber ohne Lizenz; bräuchte eine Anfrage | Entscheidung des Nutzers |
 | Concept2, World Aquatics, World Athletics: gesperrt ohne schriftliche Zustimmung | Entscheidung des Nutzers |
 | Sieben Lizenz- und Auskunftsanfragen (Schwimmen, HYROX, drei Datensätze) sind entworfen, nichts versendet: [anfragen-leistung.md](forschung/anfragen-leistung.md) | Freigabe des Nutzers |
-| 5 km: eigene Variante «Rennen, selbst angegebene Zeit» einführen? Nur dann kämen sechs Vergleichsgruppen in Frage, aus einer Umfrage mit überdurchschnittlich schnellen Läufern ([Prüfung §8](forschung/referenzdb/PRUEFUNG.md)). Sonst bleibt der Ausschluss | Entscheidung des Nutzers |
-| Von den 98 Tests ohne Quelle liess sich mit freien Rohdaten bisher keiner schliessen; 1000 m wegen Speicherfehlern verworfen: [VORSCHLAG-98.md](forschung/referenzdb/VORSCHLAG-98.md) | zur Kenntnis |
+| 5 km: bleibt ausgeschlossen, der Entscheid zu Finisherzeiten gilt (Koordination, 22.12.2026). [Prüfung §8](forschung/referenzdb/PRUEFUNG.md) bleibt unverändert | erledigt |
+| 98 Tests ohne Quelle: Rangliste, was je Test gebraucht wird (13 nur Festlegung oder Prüfung, 19 Anfrage, 27 eigener Datensatz als Konzept, 39 nichts): [BEDARF-98.md](forschung/referenzdb/BEDARF-98.md). Frage: Welche Varianten bauen, welche Anfragen freigeben? | Entscheidung des Nutzers |
+| 1000 m: Zwei chinesische Hochschuldateien haben fehlerhafte Zeiten ([VORSCHLAG-98.md](forschung/referenzdb/VORSCHLAG-98.md)). Ob die 1000-m-Quellen aus Welle 2 (Jiangsu, ländliches China) denselben Fehler haben, ist ungeprüft; bis dahin nicht einbauen | Sitzung Referenzen |
 | Mendeley- und Dryad-Datensätze, die sich nur im Browser laden lassen (Verzeichnis, «nicht erreichbar») | Mensch lädt von Hand |
 | Eigene Varianten nötig: Shuttle-Run in FitnessGram-Fassung, Yo-Yo IR1 für Kinder über 16 m | Entscheidung des Nutzers |
 | Pflichtfeld Bahnlänge bei `swim_50m`, `swim_100m`, `swim_400m`; Mittelwert aus drei Sprüngen beim CMJ; Eingabeschritt 0,5 beim Shuttle-Run | Sitzung Referenzen |
