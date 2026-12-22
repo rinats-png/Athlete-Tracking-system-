@@ -2758,7 +2758,7 @@
         "evidenced": "Backed by your data",
         "hint": "A hint, not a diagnosis"
       },
-      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning.",
+      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a volume jump from 30 km per week and more than 30 % growth. Below that there is no warning. It also needs five completed weeks of data.",
       "period": "Period",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {

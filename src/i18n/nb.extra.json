@@ -2758,7 +2758,7 @@
         "evidenced": "Støttet av dataene dine",
         "hint": "Et hint, ingen diagnose"
       },
-      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder et hopp i mengden først fra 30 km i uka og mer enn 30 % økning. Under det kommer ingen advarsel.",
+      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder et hopp i mengden først fra 30 km i uka og mer enn 30 % økning. Under det kommer ingen advarsel. Det kreves også fem fullførte uker med data.",
       "period": "Periode",
       "sourceNote": "Alle verdier beregnes fra øktene du har importert, på denne enheten.",
       "form": {

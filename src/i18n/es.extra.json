@@ -2758,7 +2758,7 @@
         "evidenced": "Respaldado por tus datos",
         "hint": "Un indicio, no un diagnóstico"
       },
-      "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico. Regla de KYDON, sin revisión científica: KYDON solo señala un salto de volumen a partir de 30 km semanales y un aumento de más del 30 %. Por debajo no hay aviso.",
+      "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico. Regla de KYDON, sin revisión científica: KYDON solo señala un salto de volumen a partir de 30 km semanales y un aumento de más del 30 %. Por debajo no hay aviso. Además, necesita cinco semanas completas de datos.",
       "period": "Periodo",
       "sourceNote": "Todos los valores se calculan con tus sesiones importadas en este dispositivo.",
       "form": {

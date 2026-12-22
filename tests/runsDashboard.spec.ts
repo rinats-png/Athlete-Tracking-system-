@@ -191,6 +191,7 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
     expect(de.finding.easy_too_hard.text).not.toContain('Wer locker meint')
     for (const k of ['hard_too_hard', 'volume_jump', 'easy_too_hard', 'overload']) expect(de.finding[k].text, k).toContain('KYDON-Regel')
     expect(de.dash.findingNote).toContain('30 Wochenkilometern')
+    expect(de.dash.findingNote).toContain('fünf abgeschlossene Wochen')
   })
 })
 
