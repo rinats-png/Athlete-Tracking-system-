@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Regel «besser/schlechter» (Befunde B06)
+
+Behoben: Band der Formvorhersage (hielt statt 95 % nur 44–89 %) und der Median im Hinweis «Leistungsrückgang». Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Einzelvergleich, erste gegen letzte Messung, Trendwort und Untergrenze der Schwelle: drei Fragen mit Simulationszahlen und Empfehlung (`docs/sprint/OFFEN-AENDERUNGSREGEL.md`) | Betreiber |
+| Fachliche Freigabe des neuen Bandes der Formvorhersage (Prüfbogen U2); es ist bei wenigen Messungen deutlich breiter | fachliche Abnahme |
+
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 
 Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2, dazu aus der Abnahme P0: Uhr mit Pausen (SWFT, SJFT), Partnerzahl SWFT, Bild Anzuggriff, Datenqualität mit nachgetragenem Alter, Kennzeichnung alter Protokollwerte (M1 und M13 liegen bei der Vergleichsgruppen-Auswahl und dem Gruppenrang).
