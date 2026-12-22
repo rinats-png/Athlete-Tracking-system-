@@ -1,3 +1,4 @@
+import { stripGuards } from '@/lib/export/csv'
 import { parseVariants } from '@/domain/testVariants'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { MEASUREMENT_METHODS } from '@/data/protocolV1'
@@ -192,9 +193,6 @@ export interface CsvPreview {
   skipped: { line: number; reason: 'no_date' | 'no_value' | 'unknown_test' }[]
 }
 
-/** Den Apostroph wieder abnehmen, den der Export gegen Formeln voranstellt (`escapeField`). */
-const unescapeText = (text: string): string => (/^'(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(text) ? text.slice(1) : text)
-
 /**
  * Was aus der Tabelle würde, wenn man sie übernimmt.
  *
@@ -221,7 +219,7 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
       return
     }
     let taken = 0
-    const note = noteIndex >= 0 ? unescapeText(cells[noteIndex] ?? '') : ''
+    const note = noteIndex >= 0 ? stripGuards(cells[noteIndex] ?? '') : ''
     const extra = note ? { note } : {}
     if (long) {
       const testSlug = (cells[slugIndex] ?? '').trim()

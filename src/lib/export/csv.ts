@@ -61,12 +61,29 @@ const COLUMNS = [
  * Auch führende Leerzeichen und die Vollbreitenzeichen ＝＋－＠ zählen: manche
  * Tabellenprogramme übergehen bzw. übersetzen sie beim Einlesen. Zahlen bleiben
  * unberührt — «-12» als Zahl ist keine Formel und soll eine Zahl bleiben.
+ *
+ * Ein Programm mit deutschem Gebietsschema trennt am Semikolon und beginnt dann
+ * mitten im Text eine Zelle. Deshalb steht auch hinter Semikolon, Tabulator
+ * und Zeilenumbruch ein Apostroph vor einem Formelzeichen. Schon vorhandene
+ * Apostrophe an dieser Stelle zählen mit, damit {@link stripGuards} genau einen
+ * wieder abnimmt und der eigene Import verlustfrei bleibt.
  */
+/** Trenner, dann die Apostrophe, dann (nach Leerzeichen oder Anführungszeichen) ein Formelzeichen. */
+const AFTER_SEPARATOR = /([;\t\r\n])('*)(?=(?:[^\S\t\r\n]|")*[=+\-@＝＋－＠])/g
+
+/** Die Schutzzeichen von {@link escapeField} wieder abnehmen. */
+export function stripGuards(text: string): string {
+  const inner = text.replace(AFTER_SEPARATOR, (_, separator: string, marks: string) => separator + marks.slice(1))
+  return /^'(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(inner) ? inner.slice(1) : inner
+}
+
 export function escapeField(value: unknown): string {
   if (value == null) return ''
   if (typeof value === 'number') return String(value)
   let text = String(value)
-  if (/^(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(text)) text = `'${text}`
+  const leading = /^(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(text)
+  text = text.replace(AFTER_SEPARATOR, "$1'$2")
+  if (leading) text = `'${text}`
   if (/["\n\r,;]/.test(text)) text = `"${text.replace(/"/g, '""')}"`
   return text
 }
