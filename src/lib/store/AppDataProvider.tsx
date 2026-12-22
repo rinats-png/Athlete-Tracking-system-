@@ -1,4 +1,4 @@
-import { replacedActivities } from '@/domain/activityImport'
+import { alignIds, replacedActivities } from '@/domain/activityImport'
 import { DERIVE_VERSION } from '@/domain/metricContract'
 import { carryRetiredMetrics } from '@/domain/retiredMetrics'
 import { isEstimatedMax } from '@/domain/protocolMatch'
@@ -1020,7 +1020,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const current = latest()
         const active = current.athletes.find((a) => a.id === current.activeAthleteId)
         const have = new Set((active?.activities ?? []).map((a) => a.id))
-        const fresh = list.filter((a) => !have.has(a.id))
+        const fresh = alignIds(active?.activities ?? [], list).filter((a) => !have.has(a.id))
         if (fresh.length === 0) return 0
         // Dieselbe Einheit, anders gelesen, ersetzt die alte, sonst stünde sie doppelt da.
         const again = new Set(replacedActivities(active?.activities ?? [], list).map((a) => a.id))

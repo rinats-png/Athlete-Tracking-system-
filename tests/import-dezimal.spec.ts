@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { parseActivityExport, readNumber, replacedActivities, possibleDuplicates } from '../src/domain/activityImport'
+import { parseActivityExport, readNumber, replacedActivities, possibleDuplicates, alignIds } from '../src/domain/activityImport'
 import { openDemo } from './helpers'
 
 const csv = (distances: string[], sep = ';') =>
@@ -106,4 +106,19 @@ test('Vorschau fragt bei Mehrdeutigkeit, warnt und ersetzt falsch gelesene Einhe
   await page.getByTestId('runs-apply').click()
   await expect.poll(() => stored(page)).toEqual([1500, 400])
   await expect(page.getByTestId('runs-suspicious')).toHaveCount(0)
+})
+
+test('zwei Läufe gleicher Strecke am selben Tag ohne Uhrzeit bleiben beide, auch in zwei Importen', () => {
+  const day = (rows: string[]) => parseActivityExport(['Datum;Aktivitätstyp;Titel;Distanz;Zeit', ...rows.map((r) => `2026-12-01;Laufen;${r}`)].join('\n'), 'Europe/Berlin')!.activities
+  const beide = day(['morgens;8,0;00:45:00', 'abends;8,0;00:47:00'])
+  expect(beide.map((a) => a.name).sort()).toEqual(['abends', 'morgens'])
+  expect(new Set(beide.map((a) => a.id)).size).toBe(2)
+  // Der zweite kommt später: eigene Kennung, nichts wird ersetzt.
+  const erst = day(['morgens;8,0;00:45:00'])
+  const spaeter = alignIds(erst, day(['abends;8,0;00:47:00']))
+  expect(spaeter[0].id).not.toBe(erst[0].id)
+  expect(replacedActivities(erst, spaeter)).toEqual([])
+  // Bestand mit der alten, kurzen Kennung: derselbe Lauf wird wiedererkannt.
+  const alt = erst.map((a) => ({ ...a, id: a.id.split('~')[0] }))
+  expect(alignIds(alt, day(['morgens;8,0;00:45:00']))[0].id).toBe(alt[0].id)
 })

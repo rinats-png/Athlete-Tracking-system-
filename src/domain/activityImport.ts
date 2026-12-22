@@ -232,6 +232,26 @@ function makeId(source: string, startedAt: string, sport: string, distanceM: num
 }
 
 /**
+ * Ohne Uhrzeit haben zwei Läufe gleicher Strecke am selben Tag denselben Start.
+ * Dann unterscheidet ein Kürzel aus Titel und Dauer die Kennungen.
+ */
+const contentMark = (a: Pick<ParsedActivity, 'name' | 'movingS' | 'elapsedS'>): string => {
+  let h = 0
+  for (const c of `${a.name}|${a.movingS}|${a.elapsedS}`) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  return h.toString(36)
+}
+
+/** Gleicht Kennungen an den Bestand an: derselbe Lauf, früher ohne Kürzel gespeichert, behält seine. */
+export function alignIds(stored: ParsedActivity[], incoming: ParsedActivity[]): ParsedActivity[] {
+  const byId = new Map(stored.map((a) => [a.id, a]))
+  return incoming.map((a) => {
+    const short = a.id.split('~')[0]
+    const old = short === a.id ? undefined : byId.get(short)
+    return old && contentMark(old) === contentMark(a) ? { ...a, id: short } : a
+  })
+}
+
+/**
  * Grobe Plausibilität, keine Norm: über 500 km (Rad 2000 km), zu Fuss schneller
  * als 10 m/s, oder unter 100 m in über zehn Minuten Lauf — so sieht ein falsch
  * gelesenes Trennzeichen aus.
@@ -267,7 +287,8 @@ const reread = (a: ParsedActivity, b: ParsedActivity) => {
  * nur eindeutig eins zu eins, und nie eine, die selbst wieder in der Datei steht — sonst bleibt
  * alles stehen.
  */
-export function replacedActivities<T extends ParsedActivity>(stored: T[], incoming: ParsedActivity[]): T[] {
+export function replacedActivities<T extends ParsedActivity>(stored: T[], read: ParsedActivity[]): T[] {
+  const incoming = alignIds(stored, read)
   const incomingIds = new Set(incoming.map((a) => a.id))
   const storedIds = new Set(stored.map((a) => a.id))
   const group = <A extends ParsedActivity>(list: A[]) => {
@@ -280,7 +301,8 @@ export function replacedActivities<T extends ParsedActivity>(stored: T[], incomi
 }
 
 /** Neue Einheiten, neben denen eine gleiche im Bestand stehen bleibt (gleicher Start, Titel, gleiche Dauer). */
-export function possibleDuplicates(stored: ParsedActivity[], incoming: ParsedActivity[]): ParsedActivity[] {
+export function possibleDuplicates(stored: ParsedActivity[], read: ParsedActivity[]): ParsedActivity[] {
+  const incoming = alignIds(stored, read)
   const gone = new Set(replacedActivities(stored, incoming).map((a) => a.id))
   const have = new Set(stored.map((a) => a.id))
   const kept = new Set(stored.filter((a) => !gone.has(a.id)).map(rereadKey))
@@ -391,6 +413,7 @@ export function parseActivityExport(text: string, timeZone: string, chosen?: Dec
       calories: firstValue(row, 'calories', num),
       cadence: cadence != null && cadence > 0 ? Math.round(cadence) : null,
     }
+    if (!/\d:\d\d/.test(cell(row, firstOf('date')) ?? '')) a.id += `~${contentMark(a)}`
     out.set(a.id, a)
   }
   const activities = [...out.values()].sort((a, b) => a.startedAt.localeCompare(b.startedAt))
