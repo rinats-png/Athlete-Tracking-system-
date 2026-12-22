@@ -6554,10 +6554,10 @@
     "isPaused": "Denne planen er på pause. Alle økter er beholdt."
   },
   "planSuspect": {
-    "title": "Denne planen er ufullstendig",
+    "title": "Denne planen er trolig ufullstendig",
     "conditioning": "Utholdenhetsdelen mangler i: {{sessions}}",
     "dose": "En verdi med enhet eller intervall ble til et antall repetisjoner – {{items}}",
-    "action": "Årsaken var en tidligere feil ved lagring. Ingenting er slettet. Opprett planen på nytt fra biblioteket."
+    "action": "Pauser og anstrengelsesmål kan også mangle. Årsaken var en tidligere feil ved lagring. Ingenting er slettet. Opprett planen på nytt fra biblioteket."
   },
   "development": {
     "title": "Din utvikling",

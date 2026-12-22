@@ -6554,10 +6554,10 @@
     "isPaused": "Ce plan est en pause. Toutes ses séances sont conservées."
   },
   "planSuspect": {
-    "title": "Ce plan est incomplet",
+    "title": "Ce plan est probablement incomplet",
     "conditioning": "Partie endurance manquante dans : {{sessions}}",
     "dose": "Une valeur avec unité ou une fourchette est devenue un nombre de répétitions – {{items}}",
-    "action": "La cause est une ancienne erreur d’enregistrement. Rien n’a été supprimé. Recréez le plan depuis la bibliothèque."
+    "action": "Les récupérations et les consignes d’effort peuvent aussi manquer. La cause est une ancienne erreur d’enregistrement. Rien n’a été supprimé. Recréez le plan depuis la bibliothèque."
   },
   "development": {
     "title": "Ton évolution",
