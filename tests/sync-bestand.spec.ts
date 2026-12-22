@@ -542,6 +542,46 @@ test.describe('Beispieldaten (Nr. 3)', () => {
   })
 })
 
+test.describe('Der gemeinsame Stand ist verloren', () => {
+  /** Mit Einwilligung abgeglichen, dann eine Einheit gelöscht — noch nicht gesendet —, und der Stand ging mit einer Räumung verloren. */
+  async function lost(cleared: boolean) {
+    const server = new KernServer()
+    server.consentOf(USER, true)
+    const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { workouts: [workout('w1', 'A'), workout('w2', 'B')], diary: [day('2026-12-19', { sleepHours: 7, note: 'alt' })] })))
+    expect((await a.sync()).ok).toBe(true)
+    a.edit('athlete-1', (x) => ({ workouts: x.workouts.filter((w) => w.id !== 'w1') }))
+    if (cleared) {
+      // Ein anderes Gerät hat widerrufen und geräumt.
+      server.consentOf(USER, false)
+      const consent = server.consent.find((c) => c.user_id === USER)!
+      consent.cleared_withdrawal = consent.withdrawn_at
+    }
+    a.speicher.removeItem('kydon.sync.base.v1')
+    a.speicher.setItem('kydon.sync.epoch', 'neu')
+    return { server, a }
+  }
+
+  for (const cleared of [false, true]) {
+    test(`eine ungesendete Löschung fragt, statt still zurückzukommen${cleared ? ' — auch wenn der Lauf zuerst Nachzügler räumt' : ''}`, async () => {
+      const { server, a } = await lost(cleared)
+      const report = await a.sync()
+      expect(report).toMatchObject({ ok: false, conflicts: ['athlete-1'] })
+      expect(a.athlete('athlete-1')!.workouts.map((w) => w.id)).toEqual(['w2'])
+      expect(a.conflicts.map((c) => `${c.area}/${c.id}`)).toEqual(['workouts/w1'])
+      if (cleared) expect(sleepOf(server)).toEqual([null])
+    })
+  }
+
+  test('auch ein älterer Tag im Tagebuch überschreibt dann nichts', async () => {
+    const { server, a } = await lost(true)
+    const row = server.live('diary')[0]
+    server.stamp(Object.assign(row, { payload: { ...(row.payload as object), note: 'anderswo neuer', updatedAt: '2026-12-21T10:00:00.000Z' } }))
+    a.edit('athlete-1', (x) => ({ diary: x.diary.map((e) => ({ ...e, note: 'hier' })) }))
+    await a.sync()
+    expect((server.live('diary')[0].payload as Diary).note).toBe('anderswo neuer')
+  })
+})
+
 test('Zwei Geräte löschen denselben Eintrag: auch in der App ist danach Ruhe', async ({ browser }) => {
   const server = new FakeServer()
   const a = await device(browser, server, filledStore())

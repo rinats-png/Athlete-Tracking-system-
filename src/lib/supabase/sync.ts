@@ -1195,7 +1195,9 @@ class Run {
         // Liegt die fremde Zeile schon hinter dem Lesestand, käme sie nicht noch einmal.
         if (answer.status === 'gone' || (answer.revision != null && base.cursor != null && answer.revision <= base.cursor)) base.cursor = null
       })
-      this.save()
+      // Ohne gemeinsamen Stand (`sweep` vor dem ersten Vergleich) nichts festhalten: ein halber gälte dem
+      // Lauf danach als ganzer, und was hier gelöscht wurde, käme ohne Frage zurück.
+      if (!this.unsure) this.save()
     }
     return clean
   }
