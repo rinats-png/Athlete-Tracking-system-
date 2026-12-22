@@ -14,7 +14,7 @@ import { resultFields, totalReps } from '../src/domain/workoutResult'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { openGuest } from './helpers'
+import { openGuest, uhr20zu10 } from './helpers'
 import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, syncRun, withResult } from './syncServer'
 
 /**
@@ -90,7 +90,7 @@ test.describe('K-034 bis K-039 Uhr und Ergebnis', () => {
   test('Sperre in der Pause am Bildschirm: Phase und Runde stimmen, Wiederholungen bleiben leer', async ({ page }) => {
     await page.clock.install({ time: new Date('2026-12-10T10:00:00Z') })
     await open(page, '/plan/uhr')
-    await page.getByTestId('clock-preset-tabata').click()
+    await uhr20zu10(page)
     await page.getByTestId('clock-start').click()
     await page.clock.runFor(35_000) // 10 Vorlauf + 20 Arbeit + 5 → Pause 1
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', 'rest')
@@ -114,7 +114,7 @@ test.describe('K-034 bis K-039 Uhr und Ergebnis', () => {
 
   test('übersprungene Arbeit zählt nicht als gemessene Runde', async ({ page }) => {
     await open(page, '/plan/uhr')
-    await page.getByTestId('clock-preset-tabata').click()
+    await uhr20zu10(page)
     await page.getByTestId('clock-start').click()
     await page.getByTestId('clock-skip').click() // Vorlauf
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', /work|warn/)

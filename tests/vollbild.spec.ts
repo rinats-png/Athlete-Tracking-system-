@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, uhr20zu10 } from './helpers'
 
 /**
  * Vollbild-Workout (docs/vollbild-workout.md, Entscheidung 27.10.2026:
@@ -46,7 +46,7 @@ test.describe('Vollbild-Workout', () => {
     await upright(page)
     await openDemo(page)
     await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('clock-preset-tabata').click()
+    await uhr20zu10(page)
     await page.getByTestId('clock-start').click()
     await page.getByTestId('clock-skip').click()
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', /work|warn/)
@@ -72,17 +72,20 @@ test.describe('Vollbild-Workout', () => {
     await expect(page.getByTestId('finish-measured-rounds')).toBeVisible()
     await expect(page.getByTestId('finish-rounds')).toHaveValue('0')
     await page.getByTestId('finish-plus-rounds').click()
-    await page.getByTestId('finish-repsPerRound').fill('12')
+    // Wiederholungen je Runde fragt nur die Vorlage «Tabata» ab, der neutrale Zeitgeber nicht.
+    const mitWdh = process.env.VITE_TRAINING_PLAN === 'preview'
+    if (mitWdh) await page.getByTestId('finish-repsPerRound').fill('12')
+    else await expect(page.getByTestId('finish-repsPerRound')).toHaveCount(0)
     await page.getByTestId('finish-note').fill('Burpees')
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/vollbild-ergebnis.png` })
     await page.getByTestId('finish-rpe-8').click()
     await page.getByTestId('finish-save').click()
     await expect(page.getByTestId('summary-rounds')).toContainText('1')
-    await expect(page.getByTestId('summary-reps')).toContainText('12')
+    if (mitWdh) await expect(page.getByTestId('summary-reps')).toContainText('12')
     const a = await athlete(page)
     const today = new Date().toISOString().slice(0, 10)
     const session = a.diary.find((d: { day: string }) => d.day === today).sessions.at(-1)
-    expect(session).toMatchObject({ rpe: 8, rounds: 1, reps: 12 })
+    expect(session).toMatchObject({ rpe: 8, rounds: 1, ...(mitWdh ? { reps: 12 } : {}) })
     expect(session.note).toContain('Burpees')
   })
 
