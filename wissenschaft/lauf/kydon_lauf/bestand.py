@@ -39,6 +39,13 @@ def extrakte() -> list:
     return sorted((konfig.WURZEL.parent / "extrakte").glob("*.json"))
 
 
+BEOBACHTET = "zweitrecherche"
+
+
+def nur_beobachtet(v: dict) -> bool:
+    return v["verwendet_in"] == {BEOBACHTET}
+
+
 DOI_IM_TEXT = r"10\.\d{4,9}/[^\s;,\"'<>\\]+"
 
 
@@ -49,6 +56,8 @@ def ueberwachte_quellen() -> dict[str, dict]:
     def merke(doi, pmid, wo):
         doi = doi_norm(doi)
         k = doi or (f"pmid:{pmid}" if pmid else None)
+        if k not in aus and not doi:          # gleiche PMID schon unter ihrer DOI geführt
+            k = next((n for n, e in aus.items() if pmid and e["pmid"] == str(pmid)), k)
         if k:
             e = aus.setdefault(k, {"doi": doi, "pmid": None, "verwendet_in": set()})
             e["pmid"] = e["pmid"] or (str(pmid) if pmid else None)
@@ -69,4 +78,7 @@ def ueberwachte_quellen() -> dict[str, dict]:
             merke(d.rstrip(".)]"), None, "inventar")
         for p in re.findall(r"PMID:?\s*(\d{6,9})", text):
             merke(None, p, "inventar")
+    # Zweitrecherche: beobachtet, aber nicht geprüft (eigene Herkunft, kein Bestand).
+    for e in konfig.beobachtet()["publikationen"]:
+        merke(e.get("doi"), e.get("pmid"), BEOBACHTET)
     return aus

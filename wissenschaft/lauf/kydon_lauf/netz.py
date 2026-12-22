@@ -24,6 +24,10 @@ class KontingentFehler(NetzFehler):
 class AnfrageFehler(Exception):
     """4xx: die Anfrage selbst ist falsch; Wiederholen hilft nicht."""
 
+    def __init__(self, text: str, code: int | None = None):
+        super().__init__(text)
+        self.code = code
+
 
 class SperrFehler(AnfrageFehler):
     """Domain steht auf der Sperrliste."""
@@ -101,7 +105,7 @@ class Netz:
                     if nach.isdigit() and int(nach) > 120:          # Tageskontingent
                         raise KontingentFehler(fehler) from None
                 elif e.code < 500:
-                    raise AnfrageFehler(fehler) from None
+                    raise AnfrageFehler(fehler, e.code) from None
             except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
                 fehler = f"{type(e).__name__} {host}: {getattr(e, 'reason', e)}"
         raise NetzFehler(fehler)
