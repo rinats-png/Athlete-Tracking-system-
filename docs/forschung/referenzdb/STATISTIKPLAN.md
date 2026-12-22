@@ -124,3 +124,14 @@ Geburts- und Testdatum; die geladene Kopie wurde gelöscht.
 - **Rechte ungeklärt:** Die Ablage steht unter CC0. Der Artikel sagt dagegen, die Daten gehörten dem norwegischen Verband, einzelne Personen könnten erkennbar
   sein und die Daten könnten nicht geteilt werden. Die Werte werden zurückgehalten und stehen nicht mehr im Repository, bis der Betreiber entscheidet.
   Gruppen Sport × Geschlecht entfallen ganz.
+
+**4, 22.12.2026, nach beiden Rechnungen (Ergebnisse bekannt). OpenPowerlifting, Klärungen.** Keine Änderung der Gruppen aus §7.
+- Der jüngste Wettkampf wird je Übung bestimmt: es zählt der jüngste mit gültigem Wert in dieser Übung. Bei zwei Einträgen am selben Tag zählt die höhere Last.
+- Personen werden über den Namen der Quelle zusammengeführt. Gleichnamige unterscheidet die Quelle durch Nummern; verbleibende Verwechslungen sind möglich.
+- Einzelwettkämpfe nur in Raw (Bankdrücken, Kreuzheben). Einzelwettkämpfe in Stützausrüstung werden nicht übernommen.
+- Zeilen ohne Altersangabe entfallen (rund 483 000). Ob das bestimmte Verbände stärker trifft, ist nicht geprüft.
+- Auffällige Körpergewichte unter 25 kg bleiben stehen; es wird nichts nach Gefühl entfernt.
+- Die Datei ändert sich laufend. Werte gelten für den genannten Datenstand; ein neuer Stand wird gemeldet und vor der Übernahme neu geprüft.
+- Abgleich: 1760 Gruppen, alle Gruppengrössen und alle 8596 Perzentile stimmen überein. 448 von 8596 Intervallen (5,2 %) liegen ausserhalb der Toleranz aus §8.
+  Die Abweichungen haben keine Richtung (mittlere Differenz der Grenzen höchstens 0,03 kg) und betragen höchstens 5 kg. Gehobene Lasten springen in Stufen,
+  deshalb springt auch eine Intervallgrenze. Die Toleranz bleibt; die Intervalle gelten als Näherung mit dieser Unschärfe.

@@ -23,7 +23,7 @@ import gemeinsam as g  # noqa: E402
 REPO = HIER.parents[1]
 WERTE = REPO / 'docs' / 'forschung' / 'referenzdb' / 'werte'
 STANDARD = REPO.parent / 'forschungsdaten'
-OHNE = ('gemeinsam', 'laden')
+OHNE = ('gemeinsam', 'laden', 'abgleich')
 
 
 def module():
@@ -47,7 +47,9 @@ def holen(ordner, datensatz):
         with urllib.request.urlopen(anfrage, timeout=120) as antwort, open(teil, 'wb') as f:
             shutil.copyfileobj(antwort, f)
         summe = g.pruefsumme(teil)
-        if summe != d['sha256']:
+        if summe != d['sha256'] and datensatz.get('veraenderlich'):
+            print(f"{d['name']}: neuer Stand, SHA-256 {summe}. Vor dem Übernehmen neu abgleichen und prüfen.")
+        elif summe != d['sha256']:
             teil.unlink()
             raise ValueError(f"{d['name']}: Prüfsumme {summe} statt {d['sha256']}")
         os.replace(teil, ziel)
@@ -86,9 +88,10 @@ def main():
     for kennung, m in alle.items():  # nacheinander
         if nur and kennung not in nur:
             continue
+        rohdaten = ordner / m.DATENSATZ.get('ordner', kennung)
         try:
-            holen(ordner / kennung, m.DATENSATZ)
-            text = g.als_json(m.rechnen(ordner / kennung))
+            holen(rohdaten, m.DATENSATZ)
+            text = g.als_json(m.rechnen(rohdaten))
         except Exception as e:  # ein Datensatz hält die übrigen nicht auf
             print(f'{kennung}: FEHLER {type(e).__name__}: {e}')
             fehler += 1

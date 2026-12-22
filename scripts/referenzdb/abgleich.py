@@ -56,7 +56,15 @@ def cmj(m, erste, zweite):
 
 
 def opl(m, erste, zweite):
-    return ({m.schluessel(x): x for x in erste}, {m.schluessel_kontrolle(x): x for x in zweite['gruppen']})
+    uebung = {'back_squat_1rm': 'kniebeuge', 'bench_press_1rm': 'bankdruecken', 'deadlift_1rm': 'kreuzheben'}
+    kz = {'last': 'last_kg', 'last_je_koerpergewicht': 'last_je_kg'}
+    a = {(x['merkmale']['ausruestung'], x['merkmale']['wettkampfart'], x['merkmale']['doping'] == 'geprueft', uebung[x['test']],
+          x['geschlecht'], x['merkmale'].get('gewichtsklasse', '').lstrip('-') or None, x['alter_von'], x['alter_bis'],
+          kz[x['kennzahl']]): x for x in erste}
+    # Einzelwettkämpfe in Stützausrüstung verlangt der Plan nicht; nur die zweite Rechnung hat sie.
+    b = {(x['ausruestung'].lower(), x['art'], x['geprueft'], x['uebung'], x['geschlecht'], x['klasse'], x['alter_von'], x['alter_bis'],
+          x['kennzahl']): x for x in zweite['gruppen'] if x['art'] == 'dreikampf' or x['ausruestung'] == 'Raw'}
+    return a, b
 
 
 def schwimmen(m, erste, zweite):
@@ -84,7 +92,7 @@ def main():
     zuordnung, datei, schritt = ARTEN[datensatz_id]
     m = modul(datensatz_id)
     g.runden = lambda x, s: x
-    erste = m.rechnen(DATEN / datensatz_id)['gruppen']
+    erste = m.rechnen(DATEN / m.DATENSATZ.get('ordner', datensatz_id))['gruppen']
     zweite = json.loads((DATEN / 'kontrolle' / f'{datei}.json').read_text('utf-8'))
     if zuordnung is None:
         return 1 if schwimmen(m, erste, zweite) else 0
