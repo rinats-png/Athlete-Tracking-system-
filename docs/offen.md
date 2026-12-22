@@ -7,6 +7,22 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12., 18:00 — Zweitrecherche, Referenzdatenbank, weitere Funde
+
+Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
+
+| Was | Wartet auf |
+|---|---|
+| Abgleich mit der Zweitrecherche (123 Tests), Protokollkorrekturen (u. a. «doppelt so viele Wenden» beim 100-m-Schwimmen ist falsch: drei statt einer) | Sitzungen Wissenschaft 1 und 2, Einbau Referenzen |
+| Referenzdatenbank aus offenen Datensätzen; Rohdaten liegen nur in den flüchtigen Cloud-Containern und sind über Skript und Prüfsumme neu ladbar. Dauerhafter privater Ablageort? | Datensitzungen; Ablageort: Betreiber |
+| Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
+| Fremden Bestand nach einem Kontowechsel sperren oder sichtbar lassen? Geräte, die sich noch mit der alten Fassung abgemeldet haben: hinnehmen oder einmal nachfragen? Zweitschrift ohne bekannten Besitzer anzeigen? | Betreiber |
+| Nie abgeglichene Symptome oder Schlafwerte, wenn der Athlet auf einem anderen Gerät gelöscht wird: heute gesichert und angezeigt | Betreiber (Grundsatz) |
+| 137 Schwellen und 13 von 51 Formeln auf Quellen geprüft (`cloud/s-wissenschaft-b`), 12 dringlich; darunter 4 × 30 s, Kampfrunden 3 gegen 5, 1-%-Regel im Training | Sitzung Korrekturen |
+| Produktentscheide aus der Schwellenprüfung: Meldung «e1RM unverändert» (Plateau) abschalten? HYROX-Stationsbewertung nach der eigenen Streuung? | Betreiber |
+| Gruppe B: `run_2_mile` (Armee 1988) ohne ausdrücklichen Lizenzhinweis; Marathon-Finisher bleibt ausgeschlossen; Rechte an Judogi-Tabellen | Betreiber |
+| Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche | Betreiber (berührt Nutzerdaten und RLS) |
+| Firefox und WebKit für die Abnahme in die Cloud-Umgebung aufnehmen | Betreiber |
 ## Stand Sitzung Training — Abnahmemängel A10
 
 A10-1 bis A10-8 behoben (`cloud/s-training-nachbesserung`, Prüffälle `tests/a10Maengel.spec.ts`). Die erwarteten Fehlschläge zu A10-1 bis A10-8 in `tests/abnahme-training.spec.ts` sind zu entfernen.
@@ -22,7 +38,6 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Was | Wartet auf |
 |---|---|
 | 15 neue Fehler im Abgleich (F1–F4 in der Browserprüfung, Nr. 1–11 in `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`), davon 1 kritisch: Löschen während eines laufenden Abgleichs; Szenario 21 (Kontowechsel) rot | Entwicklung (läuft), danach neue unabhängige Prüfung und voller Echtlauf |
-| Versuchstabelle überschreibt bei zusammengesetzten Tests ein Pflichtfeld (P0) | Entwicklung (läuft) |
 | Rolle «Beides»: Trennung vom Teambestand und Pro-Funktionen im Trainertarif entschieden, noch nicht gebaut; rechtliche Prüfung bleibt nötig | Sitzung Supabase |
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
@@ -42,7 +57,6 @@ Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtest
 | Dossier C06, T-Test Jungen 13 J.: P20 ist in der Quelle falsch gedruckt (11,96 statt 11,69 s); Dossier und Zweitlesung nachtragen | Sitzung Wissenschaft |
 | Dossier C19: Reliabilität des Mid-Thigh Pull stammt aus dem Abstract, Table 2 ist ungünstiger | Sitzung Wissenschaft |
 
-## Stand 22.12. — Audit Training (Zweig `cloud/p1-training`)
 ## Stand 22.12. — Audit Training (Zweige `cloud/p1-training`, `cloud/p1-plandatei`)
 
 T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `tests/trainingAudit.spec.ts`. Die Plandatei hat eine zweite Fassung (`docs/training-engine.md`, «Plan als Datei»): Bibliothekspläne gehen wieder ohne Verlust in Datei, Vorlage und Zuweisung (`tests/planFileV2.spec.ts`), ohne Datenbankmigration.
@@ -121,10 +135,8 @@ Die eindeutigen Fälle sind berichtigt, die übrigen gelistet in [sprint/PROTOKO
 
 | Was | Wartet auf |
 |---|---|
-| Versuchstabelle überschreibt bei zusammengesetzten Tests (RSA, 3/5/10RM, Kraftausdauer 4×30 s u. a.) das erste Pflichtfeld | Entscheidung, dann eigener Auftrag |
 | Squat Jump (2 und 3 s), Griffkraft (sitzend/stehend), Schlagkraft nach Schlagart, Ausfallschritt-Zeit: als getrennte Varianten entschieden (22.12., 16:00) | Entwicklung (Sitzung Referenzen, läuft) |
 | Versuchstabelle behoben; früher mit Tabelle gespeicherte Ergebnisse der 14 Tests können ein falsches Feld tragen. Hinweis am Ergebnis in der App? | Nutzer |
-| Squat Jump (2 oder 3 s), Griffkraft (Pause, Dauer, Stellung), Ausfallschritt-Zeit, Schlagkraft ohne Schlagart | Fachentscheidung, neue Protokollfassung |
 
 ## Stand 22.12. — Speicher der Videoanalyse
 
@@ -150,7 +162,7 @@ Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2
 
 - Folge für Erwachsene: ohne geprüfte Referenz bleiben Profilachsen «ohne Referenz», die Gruppen-Heatmap zeigt dort kein Muster und der berechnete Plan findet dort keine offene Lücke (bei Erwachsenen im BJJ entsteht so kein Block). Fachliche Entscheidung, ob der Plan dann auf Eigenwerte ausweichen soll.
 - Korrigierbare Werte zweitlesen und nach Alter, Geschlecht und Gruppe über die Referenzbasis anbinden (AFT-Tabelle des Heeres, Gough 2025, Cooper).
-- Fechten-Griffkraft («Fitness Assessment of Fencers»): Primärquelle nicht gefunden, Eintrag ungeprüft aktiv.
+- Fechten-Griffkraft («Fitness Assessment of Fencers»): Primärquelle nicht gefunden, am 22.12.2026 zurückgezogen. Rückkehr nur mit gelesener Quelle.
 - Übrige Quellenzahlen in den Bewertungstexten der Testbibliothek (z. B. Shuttle, HYROX, Schlagkraft) sind nicht zweitgelesen.
 ## Stand 22.12. — Abgleich mit Revisionen (Umbau, P0)
 
@@ -185,7 +197,7 @@ Fremdvergleich jetzt bei **9 von 160 Tests** (vorher 2): neu Kniebeuge, Bankdrü
 
 ## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
 
-Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft bis 19, Stufe), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–21 und ab 22, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
+Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft: bis 17 mit Stufe, nur sitzend gemessen; 18 und 19 Orientierung), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–21 und ab 22, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
 
 | Was | Wartet auf |
 |---|---|

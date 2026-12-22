@@ -83,6 +83,8 @@ test('6: ohne Geschlecht keine geschlechtsgetrennte Gruppe', () => {
 test('7: Ergebnis, Radar, Bericht und CSV nennen dieselbe Regel und dasselbe Perzentil', () => {
   const context = ctx(['fencing'])
   const r = result('grip_strength', { gripKg: 35 })
+  // Modellgruppe zum Nachstellen; im Bestand steht keine mit Mittelwert und Streuung.
+  withReference({ testSlug: 'grip_strength', metricKey: 'gripKg', method: 'mean_sd', mean: 33, sd: 9, disciplineIds: ['fencing'], cohortLabel: { de: 'Prüfgruppe Fechten', en: 'Test group fencing' } }, () => {
   const rating = rateResult(r, context)
   const candidate = lookupCandidate(r, context)!
   expect(ruleIdOf(rating.comparison!.entry)).toBe(candidate.ruleId)
@@ -93,9 +95,10 @@ test('7: Ergebnis, Radar, Bericht und CSV nennen dieselbe Regel und dasselbe Per
   const csv = resultsToCsv({ ...data, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')
   expect(csv).toContain(candidate.ruleId)
   expect(csv).toContain(String(candidate.comparison.percentile))
-  expect(csv).toContain('Fechten, nationalteamnah')
+  expect(csv).toContain('Prüfgruppe Fechten')
   expect(csv).toContain(',model,')
   expect(percentileShort(candidate.comparison)).toMatch(/^≈P\d+$/)
+  })
 })
 
 test('8: Alter zum Messdatum, nicht zum heutigen Tag', () => {
