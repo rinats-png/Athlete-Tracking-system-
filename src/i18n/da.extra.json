@@ -3481,7 +3481,7 @@
       "text": "I slutningen af uge {{week}} måles der igen: {{tests}}.",
       "none": "Uden sessioner er der ingen måling ved blokkens slutning."
     },
-    "budget": "Høj intensitet: {{used}} af {{max}} sessioner pr. uge (hårde runder tæller med).",
+    "budget": "Høj intensitet: {{used}} af {{max}} sessioner pr. uge (hårde runder tæller med). Grænsen på {{max}} er sat af appen.",
     "note": "Planen er et forslag fra gemte regler og ikke medicinsk eller terapeutisk rådgivning. Træneren ændrer og beslutter.",
     "rules": {
       "vo2_4x4": {
@@ -4376,9 +4376,10 @@
     "methodNote": {
       "warmup": "Strækøvelser i bevægelse lige før belastning hang i gennemsnit sammen med en lille, kortvarig fremgang i præstation.",
       "handball": "Håndbold: et skulderprogram i opvarmningen hjalp elitehold lidt; et andet studie blandt amatører fandt ingen forskel.",
-      "wrestling": "Brydning: hos 20 juniorer forbedrede ekstra kropstræning bro og kast over hovedet. Studiet er lille.",
-      "running": "Løb: begyndere fik færre benskader med vejledt hofte- og kropstræning end med udstrækning. Uden vejledning er det uvist."
-    }
+      "wrestling": "Brydning: hos 20 juniorer forbedrede ekstra træning af kropsstammen bro og medicinboldkast over hovedet. Studiet er lille.",
+      "running": "Løb: begyndere fik færre benskader med vejledt træning af hofte og kropsstamme end med udstrækning. Uden vejledning er det uvist."
+    },
+    "doseNote": "Tider, distancer og gentagelser i beskrivelsen er vores eget forslag, ikke en dokumenteret dosis. Endnu ikke fagligt gennemgået."
   },
   "fuelPlan": {
     "title": "Planlagt i dag",
@@ -5080,15 +5081,15 @@
     },
     "clock": {
       "title": "Runder og intervaller",
-      "intro": "Et ur til kampsportsrunder, Tabata, EMOM, AMRAP og intervaller. Lyd, vibration og stemme — skærmen forbliver tændt.",
+      "intro": "Et ur til runder, arbejde hvert minut og intervaller. Lyd, vibration og stemme — skærmen forbliver tændt.",
       "presets": "Skabeloner",
       "preset": {
         "boxing": "Boksning 12 × 3:00",
         "mma": "MMA 3 × 5:00",
         "grappling": "Grappling 5 × 6:00",
         "tabata": "Tabata",
-        "emom": "EMOM",
-        "amrap": "AMRAP",
+        "emom": "Hvert minut (EMOM)",
+        "amrap": "Tæl runder (AMRAP)",
         "intervals": "Intervaller",
         "steady_60_60": "60/60 jævnt",
         "max_60_60": "60/60 så meget som muligt",
@@ -5108,7 +5109,8 @@
         "kick_bursts": "Spark: korte serier",
         "boxing_olympic": "Olympisk boksning",
         "bjj": "BJJ",
-        "run_station": "Løb + station"
+        "run_station": "Løb + station",
+        "rounds": "Runder"
       },
       "work": "Arbejde (sek)",
       "total": "Samlet tid (sek)",
@@ -5142,18 +5144,24 @@
       "about": {
         "steady_60_60": "Alle runder i samme tempo. Studiet var på cykel.",
         "max_60_60": "Så meget som muligt i hver runde. Ikke det samme som 60/60 jævnt.",
-        "four_by_four": "Fire lange intervaller med tre rolige minutter imellem.",
-        "sit_30_240": "Fire sprinter med lange pauser. Meget hårdt, varm godt op først.",
-        "blocks_30_15": "Kort arbejde, kortere pause. Du vælger selv runder og blokke.",
-        "sprints_30m": "Tryk efter hver sprint, så starter pausen.",
+        "four_by_four": "Fire lange intervaller med tre rolige minutter imellem. Disse tider forekommer i studier.",
+        "sit_30_240": "Fire sprinter med lange pauser. Meget hårdt, varm godt op først. Disse tider forekommer i studier.",
+        "blocks_30_15": "Kort arbejde, kortere pause. 30/15 og tre minutter mellem blokkene forekommer i studier. Runder og blokke er vores startværdi.",
+        "sprints_30m": "Tryk efter hver sprint, så går pausen i gang. Den længste tid pr. sprint er vores startværdi.",
         "for_time": "Uret tæller op, til alle runder er trykket af.",
         "ladder": "Én øvelse, gentagelserne stiger og falder igen.",
         "box_bursts": "Fem sekunders hurtige slag på sækken, femten sekunder roligt.",
         "kick_bursts": "Seks sekunders spark, ti sekunders pause. Studiet begyndte med tre blokke.",
         "rules": "Kamptid efter reglerne ({{name}}).",
         "own": "Neutral indstilling. Sæt runder, kamptid og pause efter dit regelsæt.",
-        "practice": "Almindeligt praksisformat, ikke fra et studie.",
-        "run_station": "Løb og en station på skift, ét tryk pr. del. Vejen imellem tæller med i næste del. Vores egen variant, kan ikke sammenlignes med en konkurrence."
+        "run_station": "Løb og en station på skift, ét tryk pr. del. Vejen imellem tæller med i næste del. Vores egen variant, kan ikke sammenlignes med en konkurrence.",
+        "boxing_olympic": "Kamptid efter reglerne ({{name}}) for elite og U19. U17 bokser 2 minutter.",
+        "start": "Vores startværdi, ikke fra et studie. Alt kan ændres.",
+        "timer": "En timer med vores startværdier, ikke en træningsanvisning. Alt kan ændres.",
+        "boxing": "Tolv runder à tre minutter med et minuts pause imellem.",
+        "mma": "Tre runder à fem minutter med et minuts pause imellem.",
+        "grappling": "Fem runder à seks minutter med et minuts pause imellem.",
+        "tabata": "Otte runder med 20 sekunders arbejde og 10 sekunders pause. Studiet fra 1997 havde seks til syv runder på cykel."
       },
       "source": "Kilde: {{name}} · endnu ikke fagligt godkendt",
       "cap": "Højst (sek.)",
@@ -5212,7 +5220,8 @@
         "count": "Tæl gyldige aktioner"
       },
       "tapRun": "Løb færdigt",
-      "runMetres": "Løbedistance pr. runde (m)"
+      "runMetres": "Løbedistance pr. runde (m)",
+      "unreviewed": "Endnu ikke fagligt godkendt."
     },
     "punch": {
       "enable": "Tæl slag (mikrofon, forhåndsvisning)",

@@ -69,6 +69,7 @@ export function ExerciseDetailScreen() {
                 <li key={i} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent-quiet text-[12px] text-accent-text">{i + 1}</span><span>{s}</span></li>
               ))}
             </ol>
+            {/\d/.test(x.steps.join(' ')) && <p className="mt-3 text-[12px] text-ink-secondary" data-testid="ex-dose-note">{t('lib.doseNote')}</p>}
             {x.cues && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.cues')}</span><br />{x.cues}</p>}
             {x.errors && <p className="mt-3 text-[13px]"><span className="label-tag">{t('lib.errors')}</span><br />{x.errors}</p>}
           </div>

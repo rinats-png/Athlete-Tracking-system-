@@ -3481,7 +3481,7 @@
       "text": "Aan het einde van week {{week}} wordt opnieuw gemeten: {{tests}}.",
       "none": "Zonder trainingen is er geen meting aan het einde van het blok."
     },
-    "budget": "Hoge intensiteit: {{used}} van {{max}} trainingen per week (harde rondes tellen mee).",
+    "budget": "Hoge intensiteit: {{used}} van {{max}} trainingen per week (harde rondes tellen mee). De grens van {{max}} is door de app bepaald.",
     "note": "Dit plan is een voorstel uit opgeslagen regels en geen medisch of therapeutisch advies. De trainer past aan en beslist.",
     "rules": {
       "vo2_4x4": {
@@ -4376,9 +4376,10 @@
     "methodNote": {
       "warmup": "Bewegend rekken kort voor de inspanning ging gemiddeld samen met een kleine, korte prestatiewinst.",
       "handball": "Handbal: een schouderprogramma in de warming-up hielp topteams iets; een tweede studie bij amateurs vond geen verschil.",
-      "wrestling": "Worstelen: bij 20 junioren verbeterde extra romptraining de brug en de bovenhandse worp. De studie is klein.",
+      "wrestling": "Worstelen: bij 20 junioren verbeterde extra romptraining de brug en de medicijnbalworp boven het hoofd. De studie is klein.",
       "running": "Hardlopen: beginners hadden minder beenblessures met begeleide heup- en romptraining dan met rekken. Zonder begeleiding is dat onbekend."
-    }
+    },
+    "doseNote": "Tijden, afstanden en herhalingen in de beschrijving zijn ons eigen voorstel, geen bewezen dosis. Nog niet inhoudelijk gecontroleerd."
   },
   "fuelPlan": {
     "title": "Vandaag gepland",
@@ -5080,15 +5081,15 @@
     },
     "clock": {
       "title": "Rondes en intervallen",
-      "intro": "Een klok voor vechtsportrondes, Tabata, EMOM, AMRAP en intervallen. Geluid, trilling en stem — het scherm blijft aan.",
+      "intro": "Een klok voor rondes, werk per minuut en intervallen. Geluid, trilling en stem — het scherm blijft aan.",
       "presets": "Sjablonen",
       "preset": {
         "boxing": "Boksen 12 × 3:00",
         "mma": "MMA 3 × 5:00",
         "grappling": "Grappling 5 × 6:00",
         "tabata": "Tabata",
-        "emom": "EMOM",
-        "amrap": "AMRAP",
+        "emom": "Elke minuut (EMOM)",
+        "amrap": "Rondes tellen (AMRAP)",
         "intervals": "Intervallen",
         "steady_60_60": "60/60 gelijkmatig",
         "max_60_60": "60/60 zo veel mogelijk",
@@ -5108,7 +5109,8 @@
         "kick_bursts": "Trappen: korte series",
         "boxing_olympic": "Olympisch boksen",
         "bjj": "BJJ",
-        "run_station": "Lopen + station"
+        "run_station": "Lopen + station",
+        "rounds": "Rondes"
       },
       "work": "Werk (sec)",
       "total": "Totale tijd (sec)",
@@ -5142,18 +5144,24 @@
       "about": {
         "steady_60_60": "Elke ronde even snel. Het onderzoek was op de fiets.",
         "max_60_60": "Elke ronde zo veel mogelijk. Niet hetzelfde als 60/60 gelijkmatig.",
-        "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen.",
-        "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen.",
-        "blocks_30_15": "Korte inspanning, kortere rust. Rondes en blokken stel je zelf in.",
-        "sprints_30m": "Tik na elke sprint, dan start de rust.",
+        "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen. Deze tijden komen in studies voor.",
+        "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen. Deze tijden komen in studies voor.",
+        "blocks_30_15": "Korte inspanning, kortere rust. 30/15 en drie minuten tussen de blokken komen in studies voor. Rondes en blokken zijn onze startwaarde.",
+        "sprints_30m": "Tik na elke sprint, dan loopt de rust. De maximale tijd per sprint is onze startwaarde.",
         "for_time": "De klok telt op tot alle rondes zijn aangetikt.",
         "ladder": "Eén oefening, de herhalingen lopen op en weer af.",
         "box_bursts": "Vijf seconden snelle stoten op de zak, vijftien seconden rustig.",
         "kick_bursts": "Zes seconden trappen, tien seconden rust. Het onderzoek begon met drie blokken.",
         "rules": "Partijduur volgens het reglement ({{name}}).",
         "own": "Neutrale voorinstelling. Stel rondes, wedstrijdtijd en rust in volgens jouw reglement.",
-        "practice": "Gangbaar praktijkformat, niet uit een onderzoek.",
-        "run_station": "Lopen en een station afwisselend, één tik per deel. De weg ertussen telt bij het volgende deel. Eigen variant, niet te vergelijken met een wedstrijd."
+        "run_station": "Lopen en een station afwisselend, één tik per deel. De weg ertussen telt bij het volgende deel. Eigen variant, niet te vergelijken met een wedstrijd.",
+        "boxing_olympic": "Partijduur volgens het reglement ({{name}}) voor elite en U19. U17 bokst 2 minuten.",
+        "start": "Onze startwaarde, niet uit een studie. Alles is aan te passen.",
+        "timer": "Een timer met onze startwaarden, geen trainingsvoorschrift. Alles is aan te passen.",
+        "boxing": "Twaalf rondes van drie minuten, met een minuut rust ertussen.",
+        "mma": "Drie rondes van vijf minuten, met een minuut rust ertussen.",
+        "grappling": "Vijf rondes van zes minuten, met een minuut rust ertussen.",
+        "tabata": "Acht rondes met 20 seconden arbeid en 10 seconden rust. De studie uit 1997 had zes tot zeven rondes op de fiets."
       },
       "source": "Bron: {{name}} · nog niet vakkundig vrijgegeven",
       "cap": "Hoogstens (sec)",
@@ -5212,7 +5220,8 @@
         "count": "Geldige acties tellen"
       },
       "tapRun": "Loop klaar",
-      "runMetres": "Loopafstand per ronde (m)"
+      "runMetres": "Loopafstand per ronde (m)",
+      "unreviewed": "Nog niet vakkundig vrijgegeven."
     },
     "punch": {
       "enable": "Stoten tellen (microfoon, preview)",

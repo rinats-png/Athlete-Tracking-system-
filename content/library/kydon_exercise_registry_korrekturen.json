@@ -886,6 +886,55 @@
       "replace": "; [Critical Appraisal, PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12363431/)",
       "with": "",
       "reason": "R12.15: Die verlinkte Arbeit (Quintana-Cepedal et al. 2025, Scand J Med Sci Sports, PMID 40827942) ist in PubMed als zurückgezogen markiert. Der Link entfällt; ob die Einschränkung stehen bleibt und welche Quelle sie trägt, entscheidet die Abnahme."
+    },
+    {
+      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "field": "transfer",
+      "replace": "zeigen ca. 49–51 % Risikoreduktion",
+      "with": "zeigen rund 51 % Risikoreduktion",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): 0,49 ist das verbleibende Risikoverhältnis, nicht die Senkung; beide Arbeiten ergeben rund 51 %."
+    },
+    {
+      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+      "field": "execution",
+      "replace": ", zu kurze Haltezeiten (< 30 s bringen wenig Adaptation)",
+      "with": "",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): Konrad u. a. 2024, die genannte Quelle, fanden keine bedeutsame Rolle der Dauer."
+    },
+    {
+      "exercise_id": "EX_MOB_098_TIEFE_HOCKEN_HALTEPOSITION",
+      "field": "transfer",
+      "replace": "Als tägliche „Positionspflege“ (2 × 60–90 s) ist sie die günstigste Mobilitätsinvestition.",
+      "with": "Unsere Vorgabe zum Üben: täglich 2 × 60–90 s. Eine belegte Dosis ist das nicht.",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): Dosis und «günstigste» ohne Quelle; als eigene Vorgabe gekennzeichnet."
+    },
+    {
+      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+      "field": "transfer",
+      "replace": "ist die direkteste Methode, sie zu verbessern; 2–3 Wochen tägliche Mobilisation erhöhen den Winkel messbar und damit die technische Qualität aller tiefen Kniebeuge-Muster.",
+      "with": "ist eine Möglichkeit, daran zu arbeiten. Wie lange es bis zu einer Veränderung dauert, ist hier nicht belegt.",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): Zu «2–3 Wochen» und «direkteste» nennt der Text keine Quelle."
+    },
+    {
+      "exercise_id": "EX_CORE_109_PALLOF_PRESS",
+      "field": "transfer",
+      "replace": "Sie ist die sicherste Eintrittskarte in das Rotationskraft-Training:",
+      "with": "Sie ist ein möglicher Einstieg in das Rotationskraft-Training:",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): «sicherste» ohne Quelle."
+    },
+    {
+      "exercise_id": "EX_CORE_110_DEAD_BUG",
+      "field": "transfer",
+      "replace": "die funktionellste und sicherste Anti-Extensions-Form für Anfänger und LWS-sensible Athleten.",
+      "with": "eine einfache Form des Anti-Extensions-Trainings für den Einstieg.",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): «funktionellste», «sicherste» und die Eignung bei empfindlichem Rücken ohne Quelle."
+    },
+    {
+      "exercise_id": "EX_CORE_115_SUITCASE_CARRY",
+      "field": "transfer",
+      "replace": "ist die einzige Übung, die Anti-Lateralflexions-Rumpfkraft unter Geh-Belastung trainiert:",
+      "with": "trainiert Anti-Lateralflexions-Rumpfkraft unter Geh-Belastung:",
+      "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): «einzige Übung» ohne Quelle."
     }
   ]
 }

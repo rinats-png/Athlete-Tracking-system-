@@ -3481,7 +3481,7 @@
       "text": "At the end of week {{week}} you measure again: {{tests}}.",
       "none": "Without sessions there is no measurement at the end of the block."
     },
-    "budget": "High intensity: {{used}} of {{max}} sessions per week (hard rounds count).",
+    "budget": "High intensity: {{used}} of {{max}} sessions per week (hard rounds count). The limit of {{max}} is set by the app.",
     "note": "This plan is a suggestion from stored rules and not medical or therapeutic advice. The coach changes and decides.",
     "rules": {
       "vo2_4x4": {
@@ -4376,9 +4376,10 @@
     "methodNote": {
       "warmup": "Moving stretches shortly before effort went along with a small, short-lived performance gain on average.",
       "handball": "Handball: a shoulder programme in the warm-up helped elite teams a little; a second study in amateurs found no difference.",
-      "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead throw. The study is small.",
+      "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead medicine ball throw. The study is small.",
       "running": "Running: beginners had fewer leg injuries with supervised hip and trunk training than with stretching. Without supervision this is open."
-    }
+    },
+    "doseNote": "Times, distances and repetitions in the description are our own suggestion, not a proven dose. Not yet reviewed by an expert."
   },
   "fuelPlan": {
     "title": "Planned today",
@@ -5080,15 +5081,15 @@
     },
     "clock": {
       "title": "Rounds and intervals",
-      "intro": "A clock for combat-sport rounds, Tabata, EMOM, AMRAP and intervals. Sound, vibration and voice — the screen stays on.",
+      "intro": "A clock for rounds, every-minute work and intervals. Sound, vibration and voice — the screen stays on.",
       "presets": "Presets",
       "preset": {
         "boxing": "Boxing 12 × 3:00",
         "mma": "MMA 3 × 5:00",
         "grappling": "Grappling 5 × 6:00",
         "tabata": "Tabata",
-        "emom": "EMOM",
-        "amrap": "AMRAP",
+        "emom": "Every minute (EMOM)",
+        "amrap": "Count rounds (AMRAP)",
         "intervals": "Intervals",
         "steady_60_60": "60/60 steady",
         "max_60_60": "60/60 all you can",
@@ -5108,7 +5109,8 @@
         "kick_bursts": "Kicks: short bursts",
         "boxing_olympic": "Olympic boxing",
         "bjj": "BJJ",
-        "run_station": "Run + station"
+        "run_station": "Run + station",
+        "rounds": "Rounds"
       },
       "work": "Work (sec)",
       "total": "Total time (sec)",
@@ -5142,18 +5144,24 @@
       "about": {
         "steady_60_60": "Every round at the same pace. The study was done on a bike.",
         "max_60_60": "As much as you can every round. Not the same as 60/60 steady.",
-        "four_by_four": "Four long intervals with three easy minutes between.",
-        "sit_30_240": "Four sprints with long rests. Very hard, warm up well first.",
-        "blocks_30_15": "Short effort, shorter rest. You set rounds and blocks yourself.",
-        "sprints_30m": "Tap after each sprint, then the rest starts.",
+        "four_by_four": "Four long intervals with three easy minutes between. These times appear in studies.",
+        "sit_30_240": "Four sprints with long rests. Very hard, warm up well first. These times appear in studies.",
+        "blocks_30_15": "Short effort, shorter rest. 30/15 and three minutes between blocks appear in studies. Rounds and blocks are our starting values.",
+        "sprints_30m": "Tap after each sprint, then the rest starts. The maximum time per sprint is our starting value.",
         "for_time": "The clock counts up until every round is tapped.",
         "ladder": "One exercise, the reps go up and back down.",
         "box_bursts": "Five seconds of fast punches on the bag, fifteen seconds easy.",
         "kick_bursts": "Six seconds of kicks, ten seconds rest. The study started with three blocks.",
         "rules": "Bout time from the rules ({{name}}).",
         "own": "Neutral default. Set rounds, bout time and rest to match your rule book.",
-        "practice": "Common practice format, not taken from a study.",
-        "run_station": "Alternate a run and one station, one tap per section. The walk between counts towards the next section. Our own version, not comparable to a race."
+        "run_station": "Alternate a run and one station, one tap per section. The walk between counts towards the next section. Our own version, not comparable to a race.",
+        "boxing_olympic": "Bout time from the rules ({{name}}) for Elite and U19. U17 boxes 2 minutes.",
+        "start": "Our starting value, not taken from a study. You can change everything.",
+        "timer": "A timer with our starting values, not a training recommendation. You can change everything.",
+        "boxing": "Twelve rounds of three minutes with one minute of rest between.",
+        "mma": "Three rounds of five minutes with one minute of rest between.",
+        "grappling": "Five rounds of six minutes with one minute of rest between.",
+        "tabata": "Eight rounds of 20 seconds of work and 10 seconds of rest. The 1997 study used six to seven rounds on a bike."
       },
       "source": "Source: {{name}} · not yet reviewed by an expert",
       "cap": "At most (sec)",
@@ -5212,7 +5220,8 @@
         "count": "Count valid actions"
       },
       "tapRun": "Run done",
-      "runMetres": "Run distance per round (m)"
+      "runMetres": "Run distance per round (m)",
+      "unreviewed": "Not yet reviewed by an expert."
     },
     "punch": {
       "enable": "Count punches (microphone, preview)",

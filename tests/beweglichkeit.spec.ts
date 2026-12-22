@@ -16,7 +16,8 @@ test('Sätze: Quelle, ungeprüft, nur für vorhandene Disziplinen und die eigene
   const known = DISCIPLINE_BY_ID as unknown as Map<string, unknown> | Record<string, unknown>
   const has = (id: string) => (known instanceof Map ? known.has(id) : id in known)
   for (const n of METHOD_NOTES) {
-    expect(n.source.url).toMatch(/^https:\/\/pubmed/)
+    for (const s of n.sources) expect(s.url).toMatch(/^https:\/\/pubmed/)
+    if (n.id === 'handball') expect(n.sources).toHaveLength(2)
     expect(n.status).toBe('unreviewed')
     for (const d of n.disciplines ?? []) expect(has(d), d).toBe(true)
   }

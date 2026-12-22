@@ -65,7 +65,7 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 54 | Reha | Vorderer Knieschmerz | fehlt | — | Entwurf Wiedereinstieg, Fachperson nötig |
 | 55 | Reha | Rückenschmerzen · Aktivität wieder aufnehmen | fehlt | — | Entwurf Wiedereinstieg, Fachperson nötig |
 | 56 | Reha | Kampfsport · Verdacht auf Gehirnerschütterung | fehlt | Kein Hinweis und keine Sperre | Entwurf Wiedereinstieg, ärztlich |
-| 57 | Kampfsport | Boxen · Kurze Serien am Sandsack | fehlt | Runden vorhanden, keine kurzen Serien | **Uhr: «Kurze Schlagserien» 3 × 14 × 3/10** |
+| 57 | Kampfsport | Boxen · Kurze Serien am Sandsack | fehlt | Runden vorhanden, keine kurzen Serien | **Uhr: «Boxen: Kurzserien» 10 × 5/15 s, eigener Startwert** |
 | 58 | Kampfsport | Boxen · Beinarbeit und Führhand | teilweise | Seilspringen als Übung, Runden; Führhand nicht festgehalten | **Auslage je Runde, Aktionen zählen** |
 | 59 | Kampfsport | Judo · Vom ersten Kontakt zum Griff | teilweise | Judotests, Rundenuhr | **Seite, Partner, Aktionen je Runde** |
 | 60 | Kampfsport | Judo · Technikspezifische Wurfeingänge | teilweise | Uchi-komi-Tests vorhanden | **Seite, Puppe mit Masse, Aktionen je Runde** |
@@ -76,9 +76,9 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 65 | Kampfsport | BJJ · Guard halten oder passieren | teilweise | BJJ-Runden | **Position als Seite, Aktionen je Runde** |
 | 66 | Kampfsport | BJJ · Griffwechsel im Gi | teilweise | Runden, Griffkrafttests | **Aktionen je Runde** |
 | 67 | Kampfsport | MMA · Zwischen Stand und Boden wechseln | teilweise | MMA-Runden | **Aktionen je Runde** |
-| 68 | Kampfsport | Muay Thai · Beobachten und entscheiden | teilweise | Runden | **Muay-Thai-Zeiten, Auslage, Aktionen** |
+| 68 | Kampfsport | Muay Thai · Beobachten und entscheiden | teilweise | Runden | **Uhr mit neutraler Vorgabe (3 × 3 min), Auslage, Aktionen** |
 | 69 | Kampfsport | Kickboxen · Kurze Kombination mit Ausstieg | teilweise | Runden | **Kickboxzeiten, Auslage, Aktionen** |
-| 70 | Kampfsport | Karate · Distanzwechsel im Kumite | fehlt | Keine Kampfzeit für Karate | **Karatezeit, Auslage, Aktionen** |
+| 70 | Kampfsport | Karate · Distanzwechsel im Kumite | fehlt | Keine Kampfzeit für Karate | **Uhr mit neutraler Vorgabe (3 × 3 min), Auslage, Aktionen** |
 | 71 | Stabilität | Klettern · Schulterblattkontrolle im Stütz | teilweise | Liegestütz; Ringe fehlen | Sitzung Referenzdatenbank 2 |
 | 72 | Beweglichkeit | Golf · Rotation der vorderen Hüfte | teilweise | 90/90 Hip Switch, Open Book | **Aktiv und passiv getrennt, Hinweis je Sportart** |
 | 73 | Beweglichkeit | Tennis · Innenrotation der Schlagarmschulter | fehlt | Dehnung der hinteren Schulter fehlt | Sitzung Referenzdatenbank 2, Fachperson |

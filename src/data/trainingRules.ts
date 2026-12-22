@@ -91,7 +91,7 @@ export const TRAINING_RULES: EvidenceRule[] = [
       sets: [3, 3],
       repetitions: [6, 6],
       distanceM: [30, 30],
-      // Pause: die Studienlage nennt «höchstens 60 Sekunden»; eine genauere Pause legt sie nicht fest.
+      // Pause: eingeschlossen waren Versuche mit höchstens 60 Sekunden; am häufigsten waren 20 Sekunden (Thurlow 2023), eine Empfehlung ist das nicht.
       recoverySeconds: [0, 60],
       blockDurationWeeks: [6, 6],
     },

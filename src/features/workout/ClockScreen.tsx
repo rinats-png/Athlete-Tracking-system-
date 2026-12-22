@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Pause, Play, RotateCcw, SkipForward, X } from 'lucide-react'
-import { CLOCK_LIMITS, CLOCK_PRESETS, clockAt, clockCues, clockPhases, countsUp, formatClock, isTapped, legTimes, normalizeClock, parseSteps, tapProgress, totalRounds, type ClockSpec, type ClockState } from '@/domain/workoutClock'
+import { CLOCK_LIMITS, clockAt, clockCues, clockPhases, countsUp, formatClock, isTapped, legTimes, normalizeClock, parseSteps, tapProgress, totalRounds, type ClockSpec, type ClockState } from '@/domain/workoutClock'
 import { workoutElapsedS } from '@/domain/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { safeBack } from '@/domain/sessionStart'
 import { clockPrefill, clockRoundsDone, type ClockLog } from '@/domain/clockResult'
 import { resultFields, totalReps, type WorkoutResult } from '@/domain/workoutResult'
 import { countAction, EMPTY_FIGHT, fightNote, hasFight, parseFight, sideInRound, type FightSetup } from '@/domain/fightLog'
-import { clockFormat } from '@/data/clockFormats'
+import { clockFormat, CLOCK_TIMERS } from '@/data/clockFormats'
 import { clockImage } from '@/data/visuals'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { announce, cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
@@ -22,7 +22,7 @@ import { WorkoutConflict } from './WorkoutConflict'
 import { FinishSheet, type ResultField } from './FinishSheet'
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, STAGE_COL, StageBackdrop, type StagePhase, StageChip, StageHeader, StagePortal, StageRing } from './Stage'
 import { PunchCounter } from './PunchCounter'
-import { ClockFormats, FightFields } from './ClockFormats'
+import { ClockFormats, clockPresetIds, FightFields } from './ClockFormats'
 import type { SummaryState } from './WorkoutSummaryScreen'
 import { localDay } from '@/domain/diary'
 
@@ -43,7 +43,6 @@ import { localDay } from '@/domain/diary'
  * Schläge zählen per Mikrofon nur im Vorschaubau und als «Schätzung».
  */
 type Preset = string
-const PRESETS: Preset[] = ['boxing', 'mma', 'grappling', 'tabata', 'emom', 'amrap', 'intervals']
 const PATH = '/plan/uhr'
 
 interface ClockData extends ClockLog {
@@ -93,11 +92,11 @@ export function ClockScreen() {
   const back = safeBack((readActiveWorkout()?.data as ClockData | undefined)?.back ?? params.get('back'))
   const planText = params.get('plan')?.slice(0, 200) ?? null
   const fromPlan = Number(params.get('rounds')) > 0 && Number(params.get('workS')) > 0
-  const [preset, setPreset] = useState<Preset>(fromPlan ? 'intervals' : 'boxing')
+  const [preset, setPreset] = useState<Preset>(fromPlan ? 'intervals' : 'rounds')
   const [spec, setSpec] = useState<ClockSpec>(() =>
     fromPlan
-      ? normalizeClock({ ...CLOCK_PRESETS.intervals, rounds: Number(params.get('rounds')), workS: Number(params.get('workS')), restS: Math.max(0, Number(params.get('restS')) || 0) })
-      : CLOCK_PRESETS.boxing,
+      ? normalizeClock({ ...CLOCK_TIMERS.intervals, rounds: Number(params.get('rounds')), workS: Number(params.get('workS')), restS: Math.max(0, Number(params.get('restS')) || 0) })
+      : CLOCK_TIMERS.rounds,
   )
   const title = t(`workout.clock.preset.${preset}`)
   const [stepsText, setStepsText] = useState('')
@@ -165,7 +164,7 @@ export function ClockScreen() {
   const setField = (k: keyof typeof CLOCK_LIMITS, v: number) => setSpec((s) => ({ ...s, [k]: v }))
   const pick = (p: Preset) => {
     setPreset(p)
-    const next = clockFormat(p)?.spec ?? CLOCK_PRESETS[p] ?? CLOCK_PRESETS.boxing
+    const next = clockFormat(p)?.spec ?? CLOCK_TIMERS[p] ?? CLOCK_TIMERS.rounds
     setSpec(next)
     setStepsText(next.steps?.join(', ') ?? '')
   }
@@ -278,7 +277,7 @@ export function ClockScreen() {
         {planText && <p className="mt-3 rounded-xl border border-accent px-3 py-2 text-[13px]" data-testid="clock-plan">{t('workout.fromPlan', { text: planText })}</p>}
         {run.conflict && <div className="mt-4"><WorkoutConflict other={run.conflict} onReplace={start} /></div>}
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t('workout.clock.presets')}>
-          {PRESETS.map((p) => (
+          {clockPresetIds().map((p) => (
             <button key={p} type="button" aria-pressed={p === preset} onClick={() => pick(p)} data-testid={`clock-preset-${p}`} className={cn('min-h-11 rounded-pill border px-4 text-[14px]', p === preset ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface')}>
               {t(`workout.clock.preset.${p}`)}
             </button>

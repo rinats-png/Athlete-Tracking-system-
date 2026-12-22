@@ -57,9 +57,10 @@ Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten sind umgesetzt, ni
 
 Unabhängige Prüfung der 40 eingebauten Methoden ([Bericht](training/PRUEFUNG-METHODEN-2.md)): 20 stimmen, 15 kennzeichnen, 5 ändern, keine streichen. Offen daraus:
 
-- Betreiber: Dürfen ungeprüfte Uhrformate und Satzformen auch ohne Vorschauschalter sichtbar sein (Regel 11)? Vorschlag: nur 17, 20 und 63 ausblenden.
-- App-Code: sieben alte Uhr-Voreinstellungen kennzeichnen; Wortlaut bei 19, 21, 22; Übungstexte Nordic Curl und tiefe Hocke berichtigen; sechs Übersetzungsfehler.
-- Sitzung Methoden: `METHODENSTAND.md` und `ABGLEICH-METHODEN.md` nachführen.
+- Auf `cloud/s-methoden-3` umgesetzt, nicht abgenommen: Uhrformate und Satzformen nur noch mit Vorschauschalter, dort mit Herkunft und Prüfstatus; ohne Schalter vier neutrale Zeitgeber. Wortlaut, Übungstexte und Übersetzungsfehler berichtigt, Prüffall `regel11Schalter` in beiden Bauarten.
+- Betreiber: `netlify.toml` baut mit `preview`. Solange das so ist, sieht auch die Auslieferung die ungeprüften Formate (Entscheidung `off` steht aus, siehe unten).
+- Fachperson oder Quellensuche: gleichartige Aussagen ohne Quelle in weiteren Übungstexten («sicherste Form» bei Landmine-Rotation, Katze-Kuh und Bergsprints, «einzige Übung» beim Beinstrecker, «direkteste» an zwei Stellen).
+
 Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben. **K-046 (Widerruf) ist damit offen**.
 
 | Was | Wartet auf |

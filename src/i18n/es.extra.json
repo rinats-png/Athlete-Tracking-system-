@@ -3481,7 +3481,7 @@
       "text": "Al final de la semana {{week}} se mide de nuevo: {{tests}}.",
       "none": "Sin sesiones no hay medición al final del bloque."
     },
-    "budget": "Alta intensidad: {{used}} de {{max}} sesiones por semana (los rounds duros cuentan).",
+    "budget": "Alta intensidad: {{used}} de {{max}} sesiones por semana (los rounds duros cuentan). El límite de {{max}} lo fija la app.",
     "note": "Este plan es una propuesta a partir de reglas guardadas y no un consejo médico ni terapéutico. El entrenador cambia y decide.",
     "rules": {
       "vo2_4x4": {
@@ -4376,9 +4376,10 @@
     "methodNote": {
       "warmup": "Los estiramientos en movimiento justo antes del esfuerzo se asociaron de media a una pequeña mejora breve del rendimiento.",
       "handball": "Balonmano: un programa de hombro en el calentamiento ayudó un poco a equipos de élite; un segundo estudio con aficionados no halló diferencias.",
-      "wrestling": "Lucha: en 20 júniores, el trabajo extra de tronco mejoró el puente y el lanzamiento por encima de la cabeza. El estudio es pequeño.",
+      "wrestling": "Lucha: en 20 júniores, el trabajo extra de tronco mejoró el puente y el lanzamiento de balón medicinal por encima de la cabeza. El estudio es pequeño.",
       "running": "Carrera: los principiantes tuvieron menos lesiones de pierna con trabajo guiado de cadera y tronco que con estiramientos. Sin guía, no se sabe."
-    }
+    },
+    "doseNote": "Los tiempos, distancias y repeticiones de la descripción son nuestra propia propuesta, no una dosis demostrada. Aún sin revisión experta."
   },
   "fuelPlan": {
     "title": "Previsto para hoy",
@@ -5080,15 +5081,15 @@
     },
     "clock": {
       "title": "Rounds e intervalos",
-      "intro": "Un reloj para rounds de deportes de combate, Tabata, EMOM, AMRAP e intervalos. Sonido, vibración y voz — la pantalla sigue encendida.",
+      "intro": "Un reloj para rondas, trabajo por minuto e intervalos. Sonido, vibración y voz — la pantalla sigue encendida.",
       "presets": "Plantillas",
       "preset": {
         "boxing": "Boxeo 12 × 3:00",
         "mma": "MMA 3 × 5:00",
         "grappling": "Grappling 5 × 6:00",
         "tabata": "Tabata",
-        "emom": "EMOM",
-        "amrap": "AMRAP",
+        "emom": "Cada minuto (EMOM)",
+        "amrap": "Contar rondas (AMRAP)",
         "intervals": "Intervalos",
         "steady_60_60": "60/60 constante",
         "max_60_60": "60/60 al máximo",
@@ -5108,7 +5109,8 @@
         "kick_bursts": "Patadas: series cortas",
         "boxing_olympic": "Boxeo olímpico",
         "bjj": "BJJ",
-        "run_station": "Carrera + estación"
+        "run_station": "Carrera + estación",
+        "rounds": "Rondas"
       },
       "work": "Trabajo (s)",
       "total": "Tiempo total (s)",
@@ -5142,18 +5144,24 @@
       "about": {
         "steady_60_60": "Todos los intervalos al mismo ritmo. El estudio se hizo en bicicleta.",
         "max_60_60": "Lo máximo posible en cada intervalo. Distinto del 60/60 constante.",
-        "four_by_four": "Cuatro intervalos largos con tres minutos suaves entre ellos.",
-        "sit_30_240": "Cuatro sprints con pausas largas. Muy duro, calienta bien antes.",
-        "blocks_30_15": "Esfuerzo corto, descanso más corto. Tú eliges las rondas y los bloques.",
-        "sprints_30m": "Toca tras cada sprint y empieza el descanso.",
+        "four_by_four": "Cuatro intervalos largos con tres minutos suaves entre ellos. Estos tiempos aparecen en estudios.",
+        "sit_30_240": "Cuatro sprints con pausas largas. Muy duro, calienta bien antes. Estos tiempos aparecen en estudios.",
+        "blocks_30_15": "Esfuerzo corto, descanso más corto. 30/15 y tres minutos entre bloques aparecen en estudios. Las rondas y los bloques son nuestro valor inicial.",
+        "sprints_30m": "Toca después de cada sprint y empieza la pausa. El tiempo máximo por sprint es nuestro valor inicial.",
         "for_time": "El reloj avanza hasta marcar todas las rondas.",
         "ladder": "Un ejercicio, las repeticiones suben y bajan.",
         "box_bursts": "Cinco segundos de golpes rápidos al saco, quince segundos suaves.",
         "kick_bursts": "Seis segundos de patadas, diez de descanso. El estudio empezó con tres bloques.",
         "rules": "Tiempo de combate según el reglamento ({{name}}).",
         "own": "Ajuste neutro. Pon los asaltos, la duración y el descanso según tu reglamento.",
-        "practice": "Formato práctico habitual, no procede de un estudio.",
-        "run_station": "Carrera y estación en alternancia, un toque por tramo. El trayecto cuenta para el tramo siguiente. Variante propia, no comparable con una competición."
+        "run_station": "Carrera y estación en alternancia, un toque por tramo. El trayecto cuenta para el tramo siguiente. Variante propia, no comparable con una competición.",
+        "boxing_olympic": "Tiempo de combate según el reglamento ({{name}}) para élite y U19. U17 boxea 2 minutos.",
+        "start": "Nuestro valor inicial, no procede de un estudio. Todo se puede cambiar.",
+        "timer": "Un temporizador con nuestros valores iniciales, no una pauta de entrenamiento. Todo se puede cambiar.",
+        "boxing": "Doce asaltos de tres minutos con un minuto de pausa entre ellos.",
+        "mma": "Tres asaltos de cinco minutos con un minuto de pausa entre ellos.",
+        "grappling": "Cinco asaltos de seis minutos con un minuto de pausa entre ellos.",
+        "tabata": "Ocho rondas de 20 segundos de trabajo y 10 segundos de pausa. El estudio de 1997 tenía de seis a siete rondas en bicicleta."
       },
       "source": "Fuente: {{name}} · aún sin validar por un experto",
       "cap": "Como máximo (s)",
@@ -5212,7 +5220,8 @@
         "count": "Contar acciones válidas"
       },
       "tapRun": "Carrera terminada",
-      "runMetres": "Distancia de carrera por ronda (m)"
+      "runMetres": "Distancia de carrera por ronda (m)",
+      "unreviewed": "Aún sin validar por un experto."
     },
     "punch": {
       "enable": "Contar golpes (micrófono, vista previa)",

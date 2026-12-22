@@ -1,0 +1,150 @@
+import { expect, test, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { CLOCK_FORMATS, CLOCK_TIMERS, NAMED_PRESETS } from '../src/data/clockFormats'
+import { SET_FORMATS } from '../src/data/setFormats'
+import { statusVisible } from '../src/domain/planMode'
+import { openGuest } from './helpers'
+
+/**
+ * Regel 11: ungeprüfte Uhrformate und Satzformen nur hinter dem Vorschauschalter,
+ * dort mit Herkunft und Prüfstatus. Ohne Schalter bleiben neutrale Uhr, freies
+ * Training und Gespeichertes benutzbar. Läuft in beiden Bauarten:
+ * `VITE_TRAINING_PLAN=off scripts/cloud/bau.sh <ausgabe>` und ohne Vorsatz (Vorschau).
+ */
+const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
+const KEY = 'kydon.workout.active.v1'
+
+const sessions = (page: Page) => page.evaluate(() => {
+  const raw = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+  return raw.athletes.find((a: { id: string }) => a.id === raw.activeAthleteId).diary.flatMap((e: { sessions: unknown[] }) => e.sessions) as { note: string }[]
+})
+
+test('Schalter: Ungeprüftes nur in der Vorschau, Geprüftes auch im Betrieb', () => {
+  expect([statusVisible('unreviewed', 'off'), statusVisible('unreviewed', 'live'), statusVisible('unreviewed', 'preview')]).toEqual([false, false, true])
+  expect([statusVisible('reviewed', 'off'), statusVisible('reviewed', 'live')]).toEqual([false, true])
+  // Kein Format trägt eine Freigabe, die niemand erteilt hat.
+  expect([...CLOCK_FORMATS, ...NAMED_PRESETS, ...SET_FORMATS].every((f) => f.status === 'unreviewed')).toBe(true)
+})
+
+test('Uhr: ohne Schalter nur neutrale Zeitgeber, mit Schalter jedes Format mit Herkunft und Prüfstatus', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/uhr')
+  const ids = () => page.locator('[data-testid^="clock-preset-"]').evaluateAll((xs) => xs.map((x) => (x as HTMLElement).dataset.testid!.replace('clock-preset-', '')))
+  await expect(page.getByTestId('clock-preset-rounds')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByTestId('clock-timer-about')).toContainText('keine Trainingsvorgabe')
+  if (!PREVIEW) {
+    expect(await ids()).toEqual(Object.keys(CLOCK_TIMERS))
+    await expect(page.getByTestId('clock-more')).toHaveCount(0)
+    await expect(page.getByTestId('clock-setup')).not.toContainText(/Tabata|Studie|12 × 3/)
+    return
+  }
+  await page.getByTestId('clock-more').click()
+  const named = [...NAMED_PRESETS, ...CLOCK_FORMATS].map((f) => f.id)
+  expect((await ids()).sort()).toEqual([...Object.keys(CLOCK_TIMERS), ...named].sort())
+  for (const id of named) {
+    await page.getByTestId(`clock-preset-${id}`).click()
+    const about = page.getByTestId('clock-format-about')
+    await expect(about, id).toContainText(/[Ff]achlich noch nicht freigegeben/)
+    await expect(about, id).toContainText(/Startwert|Studie|Regelwerk|Quelle/)
+    await expect(about, id).not.toContainText('Übliches Praxisformat')
+  }
+  // Zeiten, die in Studien vorkommen, heissen nicht mehr «nicht aus einer Studie».
+  for (const id of ['sit_30_240', 'four_by_four', 'blocks_30_15']) {
+    await page.getByTestId(`clock-preset-${id}`).click()
+    await expect(page.getByTestId('clock-format-about'), id).toContainText('kommen in Studien vor')
+    await expect(page.getByTestId('clock-format-about'), id).not.toContainText('nicht aus einer Studie')
+  }
+  await page.getByTestId('clock-preset-boxing_olympic').click()
+  await expect(page.getByTestId('clock-format-about')).toContainText('U17 boxt 2 Minuten')
+})
+
+test('Uhr: ein neutraler Zeitgeber läuft bis ins Tagebuch', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/uhr')
+  await page.getByTestId('clock-rounds').fill('1')
+  await page.getByTestId('clock-start').click()
+  await page.getByTestId('clock-skip').click()
+  await page.getByTestId('clock-pause').click()
+  await page.getByTestId('clock-finish').click()
+  await page.getByTestId('finish-rounds').fill('1')
+  await page.getByTestId('finish-rpe-6').click()
+  await page.getByTestId('finish-save').click()
+  await expect(page).toHaveURL(/fertig/)
+  expect((await sessions(page))[0].note).toContain('Runden')
+})
+
+test('Uhr: ein schon laufendes benanntes Format läuft in jedem Bau weiter', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/uhr')
+  await page.getByTestId('clock-start').click()
+  await expect(page.getByTestId('clock-run')).toBeVisible()
+  await page.evaluate((k) => {
+    const w = JSON.parse(localStorage.getItem(k)!)
+    Object.assign(w, { title: 'Tabata' })
+    Object.assign(w.data, { preset: 'tabata', spec: { kind: 'tabata', workS: 20, restS: 10, rounds: 8, warnS: 3, prepS: 10 } })
+    localStorage.setItem(k, JSON.stringify(w))
+  }, KEY)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('clock-run')).toContainText('Tabata')
+  await expect(page.getByTestId('clock-chip-round')).toContainText('/8')
+})
+
+test('Freies Training: Satzformen nur mit Schalter; eine gespeicherte bleibt lesbar und aufhebbar', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/frei/neu')
+  await page.getByTestId('free-search').fill('goblet')
+  await page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT').click()
+  await page.getByTestId('free-build-start').click()
+  await page.getByTestId('setlog-stage-close').click()
+  await expect(page.getByTestId('setlog-tick-0-0')).toBeVisible()
+  if (PREVIEW) {
+    await page.getByTestId('setfmt-open-0').click()
+    for (const f of SET_FORMATS) await expect(page.getByTestId(`setfmt-0-${f.id}`)).toBeVisible()
+    await page.getByTestId('setfmt-0-cluster').click()
+    await expect(page.getByTestId('setfmt-source-0')).toContainText('fachlich ungeprüft')
+    return
+  }
+  await expect(page.getByTestId('setfmt-open-0')).toHaveCount(0)
+  // Zwischenstand aus einem Vorschaubau: offene Sätze tragen eine Satzform.
+  await page.getByTestId('setlog-0-0-reps').fill('8')
+  await page.waitForFunction((k) => !!JSON.parse(localStorage.getItem(k) ?? '{}').data?.logger?.rows, KEY)
+  await page.evaluate((k) => {
+    const w = JSON.parse(localStorage.getItem(k)!)
+    for (const r of Object.values(w.data.logger.rows as Record<string, Record<string, unknown>[]>)[0]) Object.assign(r, { fmt: 'cluster', goal: 2, restS: 20 })
+    localStorage.setItem(k, JSON.stringify(w))
+  }, KEY)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('setfmt-open-0')).toContainText('Cluster')
+  await expect(page.getByTestId('setfmt-about-0')).toHaveCount(0)
+  await page.getByTestId('setfmt-open-0').click()
+  await expect(page.locator('[data-testid^="setfmt-0-"]')).toHaveCount(1)
+  await page.getByTestId('setfmt-0-none').click()
+  await expect(page.getByTestId('setfmt-open-0')).toHaveCount(0)
+  await expect(page.getByTestId('setlog-tick-0-0')).toBeVisible()
+})
+
+test('Übungstexte: berichtigte Aussagen, Zahlen als eigene Vorgabe gekennzeichnet', async ({ page }) => {
+  const read = (c: string) => readFileSync(new URL(`../src/data/library/exerciseTexts/${c}.json`, import.meta.url), 'utf8')
+  expect(read('BW')).toContain('rund 51 % Risikoreduktion')
+  expect(read('BW')).not.toContain('49–51')
+  expect(read('MOB')).not.toMatch(/30 s bringen wenig|2–3 Wochen tägliche|günstigste/)
+  const core = JSON.parse(read('CORE')) as Record<string, { transfer: string }>
+  for (const id of ['EX_CORE_109_PALLOF_PRESS', 'EX_CORE_110_DEAD_BUG', 'EX_CORE_111_BIRD_DOG', 'EX_CORE_115_SUITCASE_CARRY']) expect(core[id].transfer, id).not.toMatch(/sicherste|einzige Übung/)
+  await openGuest(page)
+  await page.goto('/plan/uebungen/EX_CORE_109_PALLOF_PRESS')
+  await expect(page.getByTestId('ex-dose-note')).toContainText('keine belegte Dosis')
+})
+
+test('Übersetzungen: Rumpf heisst Rumpf, Richtungswechsel keine Finten, Medizinball genannt', () => {
+  const json = (p: string) => JSON.parse(readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8'))
+  const pallof = (l: string) => Object.values(json(`data/library/i18n/${l}/texts_CORE.json`) as Record<string, string>).filter((x) => x.includes('Pallof press') || x.includes('Pallof walk')).join(' ')
+  for (const l of ['da', 'nb']) expect(pallof(l), l).not.toContain('Overkroppen')
+  for (const l of ['sv', 'nb']) expect(pallof(l), l).not.toContain('finter')
+  const da = json('i18n/da.extra.json').lib.methodNote
+  expect(da.wrestling + da.running).not.toContain('kropstræning')
+  const fr = json('i18n/fr.extra.json').workout.clock
+  expect(fr.preset.for_time).toBe('For time')
+  expect(fr.about.blocks_30_15).not.toContain('répétitions')
+  const ball = { de: 'Medizinball', en: 'medicine ball', fr: 'médecine-ball', es: 'balón medicinal', nl: 'medicijnbal', da: 'medicinbold', sv: 'medicinboll', nb: 'medisinball' }
+  for (const [l, word] of Object.entries(ball)) expect(json(`i18n/${l}.extra.json`).lib.methodNote.wrestling, l).toContain(word)
+})
