@@ -124,6 +124,20 @@ export default defineConfig({
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
+    /**
+     * Firefox und WebKit für die Abnahme (O6). In der Cloud-Umgebung nicht installiert;
+     * sie laufen über `.github/workflows/browser-abnahme.yml`. Telefongrösse wie bei `phone`.
+     * Der feste Chromium-Pfad darf hier nicht greifen.
+     */
+    ...(['firefox', 'webkit'] as const).map((name) => ({
+      name,
+      use: {
+        ...devices[name === 'firefox' ? 'Desktop Firefox' : 'Desktop Safari'],
+        viewport: { width: 412, height: 915 },
+        hasTouch: true,
+        launchOptions: {},
+      },
+    })),
   ],
   webServer: ohneServer
     ? undefined
