@@ -4109,8 +4109,8 @@
     "shareDetails": "Flytninger og sæt: din træner ser, når du flytter en træning (dag, klokkeslæt), og de sæt, du registrerer",
     "detailsNote": "Som standard slået til sammen med “Gennemført”. Slår du det fra, stopper fremtidige meldinger, og det, træneren allerede kunne se, slettes.",
     "detailsFailed": "Planen er accepteret, men “Flytninger og sæt” kunne ikke slås fra. Slå det fra ved planen, når du er online igen.",
-    "emptyUnits_one": "{{count}} pas ville ankomme tomt, fordi reglen ikke gælder for din profil. Angiv din sportsgren og dine træningsår i profilen, eller bed om en anden plan.",
-    "emptyUnits_other": "{{count}} pas ville ankomme tomme, fordi reglerne ikke gælder for din profil. Angiv din sportsgren og dine træningsår i profilen, eller bed om en anden plan."
+    "emptyUnits_one": "{{count}} pas ville ankomme tomt, fordi reglen ikke gælder for dig eller ikke er kontrolleret endnu. Tjek din sportsgren og dine træningsår i profilen, eller bed om en anden plan.",
+    "emptyUnits_other": "{{count}} pas ville ankomme tomme, fordi reglerne ikke gælder for dig eller ikke er kontrolleret endnu. Tjek din sportsgren og dine træningsår i profilen, eller bed om en anden plan."
   },
   "assign": {
     "off": "Tildel plan",

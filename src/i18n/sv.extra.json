@@ -4109,8 +4109,8 @@
     "shareDetails": "Flyttar och set: tränaren ser när du flyttar ett pass (dag, tid) och de set du loggar per pass",
     "detailsNote": "På som standard tillsammans med ”Klart”. Stänger du av det stoppas framtida rapporter och det tränaren redan kunde se raderas.",
     "detailsFailed": "Planen är accepterad, men ”Flyttar och set” gick inte att stänga av. Stäng av det vid planen när du är uppkopplad igen.",
-    "emptyUnits_one": "{{count}} pass skulle komma fram tomt eftersom regeln inte gäller för din profil. Ange din idrott och dina träningsår i profilen eller be om en annan plan.",
-    "emptyUnits_other": "{{count}} pass skulle komma fram tomma eftersom reglerna inte gäller för din profil. Ange din idrott och dina träningsår i profilen eller be om en annan plan."
+    "emptyUnits_one": "{{count}} pass skulle komma fram tomt eftersom regeln inte gäller för dig eller inte är granskad än. Kontrollera din idrott och dina träningsår i profilen eller be om en annan plan.",
+    "emptyUnits_other": "{{count}} pass skulle komma fram tomma eftersom reglerna inte gäller för dig eller inte är granskade än. Kontrollera din idrott och dina träningsår i profilen eller be om en annan plan."
   },
   "assign": {
     "off": "Tilldela plan",

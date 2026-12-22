@@ -249,7 +249,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     const id = current(i, p).id
     const e = id ? byId.get(id) : undefined
     const fields: SetField[] = e ? setFieldsFor(e.parameters) : p.type === 'library_exercise' ? ['weightKg', 'reps', 'rpe'] : LEGACY_FIELDS
-    return fieldsForDose(fields, plannedReps(p))
+    // Die Vorgabe gilt der geplanten Übung; ein Ersatz behält seine eigenen Felder.
+    return swaps.some((s) => s.part === i) ? fields : fieldsForDose(fields, plannedReps(p))
   }
 
   // Neue Einheit oder getauschte Übung: Zeilen neu anlegen (mit dem, was beim letzten Mal war).

@@ -4109,8 +4109,8 @@
     "shareDetails": "Cambios y series: tu entrenador ve cuándo mueves una sesión (día, hora) y las series que registras",
     "detailsNote": "Activado por defecto junto con «Hecho». Desactivarlo detiene los envíos futuros y borra lo que tu entrenador ya veía.",
     "detailsFailed": "El plan se ha aceptado, pero «Cambios y series» no se pudo desactivar. Desactívalo en el plan en cuanto vuelvas a tener conexión.",
-    "emptyUnits_one": "{{count}} sesión llegaría vacía porque su regla no se aplica a tu perfil. Añade tu deporte y tus años de entrenamiento en el perfil o pide otro plan.",
-    "emptyUnits_other": "{{count}} sesiones llegarían vacías porque sus reglas no se aplican a tu perfil. Añade tu deporte y tus años de entrenamiento en el perfil o pide otro plan."
+    "emptyUnits_one": "{{count}} sesión llegaría vacía porque su regla no se aplica a ti o aún no está revisada. Comprueba tu deporte y tus años de entrenamiento en el perfil o pide otro plan.",
+    "emptyUnits_other": "{{count}} sesiones llegarían vacías porque sus reglas no se aplican a ti o aún no están revisadas. Comprueba tu deporte y tus años de entrenamiento en el perfil o pide otro plan."
   },
   "assign": {
     "off": "Asignar plan",
