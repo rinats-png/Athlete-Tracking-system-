@@ -2042,7 +2042,7 @@
       "largestShare": "Largest share of time: {{station}} — a description, not yet a finding.",
       "share": "{{pct}} % of total time",
       "vsMedian": "your median {{median}}, {{delta}} %",
-      "method": "Run decay compares runs 7–8 with runs 1–2. Only simulations with the same settings are compared. KYDON rule, not scientifically reviewed: A verdict is given from six simulations on, and only if the two latest deviate in the same direction from the median of the earlier ones (without these two). The deviation must be larger than your usual variation, and at least 3 % at the stations."
+      "method": "Run decay compares runs 7–8 with runs 1–2. Only simulations with the same settings are compared. KYDON rule, not scientifically reviewed: A verdict is given from six simulations on different days, and only if the two latest deviate in the same direction from the median of the earlier ones (without these two). The deviation must be larger than your usual variation, and at least 3 % at the stations."
     },
     "combat": {
       "title": "Combat sports rounds",
@@ -2050,7 +2050,7 @@
       "decay": "Last against first round: −{{pct}} % · {{date}}",
       "decayUp": "Last against first round: +{{pct}} % · {{date}}",
       "aria": "Actions per round as bars",
-      "method": "KYDON rule, not scientifically reviewed: Round decay compares the last round with the first, from three rounds on. A verdict is given from six measurements with the same settings, and only if the two latest deviate in the same direction by more than your usual variation."
+      "method": "KYDON rule, not scientifically reviewed: Round decay compares the last round with the first, from three rounds on. A verdict is given from six measurements on different days with the same settings, and only if the two latest deviate in the same direction by more than your usual variation."
     }
   },
   "fueling": {

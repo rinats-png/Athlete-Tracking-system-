@@ -2042,7 +2042,7 @@
       "largestShare": "Plus grande part du temps : {{station}} — une description, pas encore un constat.",
       "share": "{{pct}} % du temps total",
       "vsMedian": "ta médiane {{median}}, {{delta}} %",
-      "method": "Le ralentissement en course compare les courses 7–8 aux courses 1–2. Seules les simulations réalisées dans les mêmes conditions sont comparées. Règle KYDON, non vérifiée scientifiquement : un verdict est donné à partir de six simulations et seulement si les deux plus récentes s’écartent du même côté de la médiane des précédentes (sans ces deux-là). L’écart doit dépasser ta variation habituelle et, aux stations, atteindre au moins 3 %."
+      "method": "Le ralentissement en course compare les courses 7–8 aux courses 1–2. Seules les simulations réalisées dans les mêmes conditions sont comparées. Règle KYDON, non vérifiée scientifiquement : un verdict est donné à partir de six simulations à des jours différents et seulement si les deux plus récentes s’écartent du même côté de la médiane des précédentes (sans ces deux-là). L’écart doit dépasser ta variation habituelle et, aux stations, atteindre au moins 3 %."
     },
     "combat": {
       "title": "Reprises de sports de combat",
@@ -2050,7 +2050,7 @@
       "decay": "Dernière reprise par rapport à la première : −{{pct}} % · {{date}}",
       "decayUp": "Dernière reprise par rapport à la première : +{{pct}} % · {{date}}",
       "aria": "Actions par reprise en barres",
-      "method": "Règle KYDON, non vérifiée scientifiquement : la baisse sur les reprises compare la dernière reprise à la première, à partir de trois reprises. Un verdict est donné à partir de six mesures réalisées dans les mêmes conditions et seulement si les deux plus récentes s’écartent du même côté de plus que ta variation habituelle."
+      "method": "Règle KYDON, non vérifiée scientifiquement : la baisse sur les reprises compare la dernière reprise à la première, à partir de trois reprises. Un verdict est donné à partir de six mesures prises à des jours différents, réalisées dans les mêmes conditions et seulement si les deux plus récentes s’écartent du même côté de plus que ta variation habituelle."
     }
   },
   "fueling": {

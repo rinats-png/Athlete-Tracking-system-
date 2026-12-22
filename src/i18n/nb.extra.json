@@ -2042,7 +2042,7 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, ennå ikke et funn.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Tempofallet sammenligner løp 7–8 med løp 1–2. Bare simuleringer med samme forutsetninger sammenlignes. KYDON-regel, ikke vitenskapelig vurdert: En vurdering gis fra seks simuleringer og bare hvis de to siste avviker til samme side fra medianen av de tidligere (uten disse to). Avviket må være større enn din vanlige variasjon, på stasjonene minst 3 %."
+      "method": "Tempofallet sammenligner løp 7–8 med løp 1–2. Bare simuleringer med samme forutsetninger sammenlignes. KYDON-regel, ikke vitenskapelig vurdert: En vurdering gis fra seks simuleringer på ulike dager og bare hvis de to siste avviker til samme side fra medianen av de tidligere (uten disse to). Avviket må være større enn din vanlige variasjon, på stasjonene minst 3 %."
     },
     "combat": {
       "title": "Kampsportrunder",
@@ -2050,7 +2050,7 @@
       "decay": "Siste mot første runde: −{{pct}} % · {{date}}",
       "decayUp": "Siste mot første runde: +{{pct}} % · {{date}}",
       "aria": "Aksjoner per runde som søyler",
-      "method": "KYDON-regel, ikke vitenskapelig vurdert: Rundefallet sammenligner siste runde med den første, fra tre runder. En vurdering gis fra seks målinger med samme forutsetninger og bare hvis de to siste avviker til samme side, mer enn din vanlige variasjon."
+      "method": "KYDON-regel, ikke vitenskapelig vurdert: Rundefallet sammenligner siste runde med den første, fra tre runder. En vurdering gis fra seks målinger på ulike dager med samme forutsetninger og bare hvis de to siste avviker til samme side, mer enn din vanlige variasjon."
     }
   },
   "fueling": {

@@ -2042,7 +2042,7 @@
       "largestShare": "Grösster Zeitanteil: {{station}} — eine Beschreibung, noch kein Befund.",
       "share": "{{pct}} % der Gesamtzeit",
       "vsMedian": "dein Median {{median}}, {{delta}} %",
-      "method": "Der Laufabfall vergleicht die Läufe 7–8 mit den Läufen 1–2. Verglichen werden nur Simulationen mit gleichen Vorgaben. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Urteil gibt es ab sechs Simulationen und nur, wenn die beiden jüngsten auf dieselbe Seite vom Median der früheren (ohne diese beiden) abweichen. Die Abweichung muss größer sein als deine übliche Schwankung, an den Stationen mindestens 3 %."
+      "method": "Der Laufabfall vergleicht die Läufe 7–8 mit den Läufen 1–2. Verglichen werden nur Simulationen mit gleichen Vorgaben. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Urteil gibt es ab sechs Simulationen an verschiedenen Tagen und nur, wenn die beiden jüngsten auf dieselbe Seite vom Median der früheren (ohne diese beiden) abweichen. Die Abweichung muss größer sein als deine übliche Schwankung, an den Stationen mindestens 3 %."
     },
     "combat": {
       "title": "Kampfsport-Runden",
@@ -2050,7 +2050,7 @@
       "decay": "Letzte gegen erste Runde: −{{pct}} % · {{date}}",
       "decayUp": "Letzte gegen erste Runde: +{{pct}} % · {{date}}",
       "aria": "Aktionen je Runde als Balken",
-      "method": "KYDON-Regel, nicht wissenschaftlich geprüft: Der Rundenabfall vergleicht die letzte Runde mit der ersten, ab drei Runden. Ein Urteil gibt es ab sechs Messungen mit gleichen Vorgaben und nur, wenn die beiden jüngsten auf derselben Seite abweichen, um mehr als deine übliche Schwankung."
+      "method": "KYDON-Regel, nicht wissenschaftlich geprüft: Der Rundenabfall vergleicht die letzte Runde mit der ersten, ab drei Runden. Ein Urteil gibt es ab sechs Messungen an verschiedenen Tagen mit gleichen Vorgaben und nur, wenn die beiden jüngsten auf derselben Seite abweichen, um mehr als deine übliche Schwankung."
     }
   },
   "fueling": {
