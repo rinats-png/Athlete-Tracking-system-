@@ -1750,7 +1750,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Athleten und bleiben — ein gelöschter Plan darf keine Daten mitnehmen.
         commitStore({ ...current, testDays: current.testDays.filter((d) => d.id !== id) })
       },
-      exportAthleteJson: (athleteId) => exportAthlete(aimed(), athleteId),
+      // Vor einem fremden Bestand nur, was dort zu sehen ist; gefragt wird im Augenblick des Ausgebens.
+      exportAthleteJson: (athleteId) => exportAthlete(foreignNow() ? withoutPrivate(aimed()) : aimed(), athleteId),
       importAthleteJson: (json) => {
         const outcome = importAthlete(json, latest())
         if (outcome.quarantine.length > 0) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))
@@ -1863,7 +1864,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           ),
         }),
       audit: active.audit,
-      exportJson: () => exportData(open, undefined, ownerPrint()),
+      exportJson: () => exportData(foreignNow() ? withoutPrivate(stored) : stored, undefined, ownerPrint()),
       backupDue: backupReminder(stored),
       markExported: () => commitStore({ ...aimed(), lastExportAt: new Date().toISOString() }),
       recoveredAt,
