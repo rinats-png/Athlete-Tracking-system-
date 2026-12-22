@@ -204,3 +204,147 @@ Empfehlung: Strain nur bei vollständig bekannter Woche; Ruhetag ausdrücklich e
 - Quellen zu den Skalenenden von SJFT und SWFT (Nr. 6).
 - Die Mängel S1 bis S3 wurden an den Rechenfunktionen nachgewiesen und die Anzeigewege im Code verfolgt, nicht mit Bildschirmaufnahmen belegt.
 - Synchronisation alter Ergebnisse zwischen Geräten; ganze Prüfsammlung und andere Bildschirmgrössen; übrige Einträge des Registers.
+
+---
+
+# Nachprüfung
+
+Geprüft: Stand `b9b29c4f` am 22.12.2026, mit den alten Rechenfällen, neuen Fällen und Aufnahmen aus einem Prüfbau mit gesäten Daten. Am Produktcode wurde nichts geändert.
+
+## Gesamturteil
+
+**Noch nicht freigabereif.** Die drei ursprünglichen Rechenfehler sind nicht mehr auslösbar. Vier Punkte hindern:
+
+1. **N1 (neu):** Nicht eingetragene Ruhetage lösen einen falschen Lasthinweis aus.
+2. **N2 (neu):** Ein älterer, schwächerer Lauf lässt eine gültige kritische Geschwindigkeit verschwinden oder verschiebt sie.
+3. **S2, Rest:** Für alte Zirkel steht im Sportmodul «Noch nicht gemessen», in der Auswertung der alte Wert ohne Hinweis.
+4. **M4:** Registertexte weiterhin nur deutsch.
+
+## Urteil je Mangel
+
+| Mangel | Urteil | Nachweis |
+|---|---|---|
+| S1 Belastungsverhältnis | **behoben** | Alteintrag vor 200 Tagen: kein Wert (vorher 2,00); 21 Tage ohne RPE: kein Wert (4,00); letzte Woche ohne RPE: kein Wert (0). Am Bildschirm bestätigt. Nebenwirkung siehe N1 |
+| S2 alte Zirkelwerte | **teilweise** | alt 13,3 und neu 3,3: Sportmodul zeigt 3,3 ohne Veränderung (vorher −10). Erklärung für den Nutzer fehlt |
+| S3 kritische Geschwindigkeit | **teilweise** | nur noch eine Rechnung; 0,72 m/s und 0,175 m/s werden nicht mehr ausgegeben. Neu: N2 |
+| M4 Übersetzungen | **offen** | eingeräumt; `CRITICAL_SPEED_FORMULA` sagt zudem weiter «aus zwei maximalen Läufen» |
+| M5 Strain | **teilweise** | Strain nur bei sieben bekannten Tagen. Monotonie 857,73 bei 6 × 300 und 1 × 301 bleibt; der Registertext nennt es, der Bildschirm nicht |
+| M6 Lastsprung | **teilweise** | alte Fälle (75 %, 133 %) weg; dafür N1 |
+| M7 Erholungsband | **teilweise** | neues Tagebuch und Woche ohne RPE: kein Urteil mehr; dafür N1 |
+| M8 Kampfausdauer | **behoben** | alter Zirkelwert zählt nicht: ohne neue Messung kein Wert, mit neuer 75,0 |
+| M9 ausgeschlossene Läufe | **teilweise** | Hinweis im Sportmodul, aber nur neben einem Wert; der Critical-Speed-Test selbst meldet nichts |
+| M10 Glaister im Register | **behoben** | Hinweis vorhanden |
+| Leichte Punkte 0, 10, 12, 14, 29 | **behoben** | Kommentare, HYROX und Kampfrunden, Regelversion 1.0.1, «ohne Aktivität» |
+| M-C01, M-B39 | offen | weiter als bekannte Mängel markiert |
+
+## Neue Mängel
+
+### N1 (schwer): fehlende Ruhetage werden zu Trainingstagen
+
+`src/domain/diary.ts`, `weekLoad` und `acuteChronic`. Fünf bekannte Tage werden auf sieben hochgerechnet. Wer Ruhetage nicht einträgt, bekommt die Last der Trainingstage auch für sie.
+
+Jede Woche fünfmal 300, Vorwochen mit eingetragenen Ruhetagen:
+
+| Laufende Woche | Verhältnis (wahr 1,00) | Sprung (wahr 0 %) | Belastung 7 Tage |
+|---|---|---|---|
+| Ruhetage eingetragen | 1,00 | 0 % | im Band |
+| nur heute noch nicht eingetragen | 1,13 | +17 % | **darüber** |
+| beide Ruhetage fehlen | **1,30** | **+40 %, Hinweis** | **darüber** |
+
+Am Bildschirm steht dann gleichzeitig «7 Tage 1.500 AU», «Übliche Woche 1.500 AU», «Zur Vorwoche 0 %» und «Diese Woche liegt 40 % über deiner üblichen Woche». Das Tagebuch zeigt «üblich 1.500 AU, 2.100 AU, darüber».
+Der mittlere Fall tritt jeden Tag bis zum abendlichen Eintrag auf, wenn heute ein Ruhetag ist.
+
+`korrektur-zehn.md` nennt nur die Gegenrichtung (Hinweise werden seltener).
+Meine Empfehlung «unbekannt statt 0» meinte: bei zu vielen unbekannten Tagen kein Vergleich, nicht Hochrechnen.
+Empfehlung: Sprung und Band nur aus vollständig bekannten Wochen, den laufenden Tag ohne Eintrag auslassen und das Fenster gestern enden lassen, und am Bildschirm sagen, dass ein Ruhetag ein Eintrag ohne Einheit ist.
+
+### N2 (mittel, freigabehindernd): alte Läufe verfälschen die Gerade
+
+`src/domain/sportModule.ts:123-149`. Statt des jüngsten Paars gehen jetzt alle Läufe aus 90 Tagen ein, auch mehrere derselben Strecke.
+
+| Läufe | Soll aus eigener Rechnung | Ist |
+|---|---|---|
+| 1,5 Meilen 540 s, Cooper 3000 m, beide aktuell | 3,256 m/s; 656 m | gleich |
+| dazu Cooper 2800 m vor 78 Tagen | Gerade 2,700; 956 | **kein Wert** |
+| dazu Cooper 2600 m vor 78 Tagen | Gerade 2,144; 1256 | **kein Wert** |
+| dazu 1,5 Meilen in 620 s vor 79 Tagen | Gerade 3,362; 502 | 3,362; 502 |
+
+Wer sich verbessert, verliert also seinen Wert ohne Hinweis (am Bildschirm bestätigt) oder bekommt eine Mischung aus zwei Formständen. Der eigene Kommentar der Funktion warnt genau davor.
+Empfehlung: je Strecke nur den jüngsten Lauf verwenden.
+
+## S2: wer den Ermüdungsindex liest
+
+| Stelle | Alter Wert | Sieht der Nutzer, warum? |
+|---|---|---|
+| Sportmodul `sportModule.ts:49` | ausgeschlossen | **nein**: «Noch nicht gemessen», «0 von 4 gemessen» |
+| Profilradar, auch im Bericht, `scoring.ts:91,105` | ausgeschlossen | **nein**: Achse ohne Wert |
+| Kampfausdauer `sportScores.ts:54` | ausgeschlossen | nein |
+| Auswertung `ResultScreen.tsx:139-155` | **angezeigt, 13,33** | **nein**, kein Hinweis auf die frühere Rechnung |
+| Bericht, «Herkunft der Rechenwerte» | Zahl nicht gezeigt | nennt die neue Formel auch für das alte Ergebnis |
+| Verlauf, Vergleich, Ziele, Trainersicht | lesen die Wiederholungssumme, nicht den Index | entfällt |
+| CSV | enthält den Index nicht | entfällt |
+| JSON-Sicherung | enthalten, mit `deriveVersion` | technisch erkennbar |
+| KYDON-Fragen, Coach Copilot, Kohortenvergleich, Radarfunktion der Datenbank | kein Lesezugriff auf den Index gefunden; die Datenbankfunktion ruft der Client nicht auf | entfällt |
+| Ermüdungsresistenz `durability.ts` | rechnet aus den Sätzen, nicht betroffen | entfällt |
+
+Der Ausschluss statt einer Neuberechnung ist fachlich zulässig. «Noch nicht gemessen» ist aber eine falsche Aussage über eine vorhandene Messung.
+Empfehlung: eigener Text («nach früherer Rechnung, nicht vergleichbar») im Sportmodul, im Radar und an der Zahl in der Auswertung, in acht Sprachen.
+Wird ein altes Ergebnis bearbeitet, rechnet die App es ohne Ansage neu und stempelt es als neu.
+
+## S3: die Grenze von 70 %
+
+Es gibt nur noch `criticalSpeedFromRuns`. Die Grenze ist im Code und im Register als vorläufige Setzung von KYDON gekennzeichnet; **eine Quelle fehlt**, und `korrektur-zehn.md` erwähnt sie nicht.
+
+Aus dem Modell folgt: Anteil = CS / (CS + D′/T), mit T = Dauer des längsten Laufs. Verworfen wird, wenn D′ grösser ist als 0,43 · CS · T. Die Profile sind angenommene, fehlerfreie Werte, keine Messdaten.
+
+| Profil (CS in m/s, D′ in m) | 2 + 4 min | 3 + 5 min | 3 + 7 + 12 min | 2 + 15 min |
+|---|---|---|---|---|
+| Anfänger 2,4; 120 | 83 % | 86 % | 94 % | 95 % |
+| Anfänger 2,4; 250 | **70 %, verworfen** | 74 % | 87 % | 90 % |
+| Freizeit 3,2; 180 | 81 % | 84 % | 93 % | 94 % |
+| Mannschaftssport 3,5; 300 | 74 % | 78 % | 89 % | 91 % |
+| Mannschaftssport 3,3; 400 | **66 %, verworfen** | 71 % | 86 % | 88 % |
+| Gut trainiert 4,5; 150 | 88 % | 90 % | 96 % | 96 % |
+| Spitze Mittelstrecke 5,6; 300 | 82 % | 85 % | 93 % | 94 % |
+| Spitze Langstrecke 5,9; 120 | 92 % | 94 % | 97 % | 98 % |
+| Sprinttyp 3,2; 450 | **63 %, verworfen** | **68 %, verworfen** | 84 % | 86 % |
+
+Ergebnis: Mit einem langen Lauf ab etwa 7 min verwirft die Grenze keines dieser Profile. Echte Ergebnisse gehen nur verloren, wenn alle Läufe kurz sind und die Reserve gross ist. Dann ist die Schätzung ohnehin unsicher.
+Umgekehrt ist sie durchlässig: 1200 m in 240 s und 2700 m in 720 s ergeben 3,125 m/s mit D′ 450 m, obwohl der lange Lauf schwach sein kann. Bei 720 s lässt sie D′ bis 30 % der Strecke zu.
+Als Schutz gegen Unmögliches vertretbar, kein Gütenachweis. Beim Verwerfen erfährt der Nutzer den Grund nicht: Im Sportmodul fehlt der Abschnitt, im Critical-Speed-Test steht nur «Kein auswertbarer Wert».
+
+## Eingemischte Zweige
+
+`git diff 7a86b89c b9b29c4f -- src/domain src/data` durchgesehen:
+
+- **Nr. 12:** Schwelle aus der eigenen Streuung, mindestens ein Ableseschritt; Brick nur über 5 km; gleiche Rundenzahl. Alle sechs Quellen rechnen wie zuvor (80; 80; 83,3; 86,6; 75; 92,3). Der Bildschirmtext passt.
+- **Nr. 0:** «mehr als 5 in Reserve» ohne Zahl zählt nicht für die Schätzung. 100 × 5 bei RIR 2 bleibt 123,33.
+- **Nr. 14:** Tagesspannen unverändert. Geändert ist die Zufuhr während der Einheit (über 150 min 30–90 statt 60–90 g/h), das ist nicht Nr. 14.
+- **Nr. 6, 10, 30, 34:** keine Änderung ausser den oben genannten.
+
+Neue Rechenfehler durch das Einmischen habe ich in den zehn Formeln nicht gefunden. N1 und N2 stammen aus der Korrektur selbst.
+
+## `korrektur-zehn.md`
+
+Die Angaben zur Lesetiefe von Foster, Haddad, Reynolds, Maunder, Impellizzeri, Lolli, Plews und Galbraith passen zu dem, was öffentlich lesbar ist; ob die Sitzung sie gelesen hat, kann ich nicht nachweisen. Die genannten Prüffälle B und C gibt es. Falsch oder veraltet:
+
+- **Nr. 30, «Fehlende Tage zählen weiter 0»:** widerspricht dem Code und dem eigenen Abschnitt darunter.
+- **Nr. 11 und 34, «unverändert, Text ergänzt»:** Die Rechnung ist geändert (Hochrechnung ab fünf Tagen).
+- **Nr. 37:** Die 70-%-Grenze und die Ausgleichsgerade über alle Läufe fehlen. Poole 2016 steht als Beleg für das Zeitfenster im Code, aber nicht in der Tabelle.
+- **Nr. 29:** Die Bedingung für den Strain fehlt.
+- **Nr. 10:** Der Registertext beruft sich auf Glaister 2004; die Tabelle nennt nur 2008 als «heute nein».
+- **Nr. 11, «keine nennt die 30 % als Grenze»:** Nielsen 2014 verwendet «mehr als 30 %» als Gruppe. Richtig ist: kein belegter Grenzwert.
+- **Referenzrechnungen:** C-19 heisst noch «mind. 3 Punkte». C-03 prüft nur voll erfasste Wochen, B-28 nur einwandfreie Läufe; N1 und N2 fallen dort nicht auf.
+
+## Prüfläufe und Aufnahmen
+
+- Prüfbau vollständig, `npm run lint` und `checkLocale` für sieben Sprachen ohne Befund.
+- 349 Prüffälle bestanden (`phone`), keiner fehlgeschlagen, einschliesslich der als Fehlschlag markierten bekannten Mängel.
+- Zwölf Bildschirme mit gesäten Daten aufgenommen und als Text ausgelesen (S1, S2, S3, N1, N2). Die Bilder liegen nur im Arbeitsverzeichnis der Prüfung, nicht im Repository.
+- Nebenbefund: In der Auswertung des Zirkels steht der rohe Schlüssel `metrics.reps`, im Sportmodul stehen `run_1_5_mile` und `cooper_12min` statt der Testnamen.
+
+## Ungeprüft
+
+- Trainersicht und Abgleich zwischen Geräten nur im Code verfolgt, nicht am Bildschirm.
+- Andere Sprachen und Bildschirmgrössen, die ganze Prüfsammlung, übrige Registereinträge.
+- Die im ersten Teil genannten ungelesenen Quellen.
