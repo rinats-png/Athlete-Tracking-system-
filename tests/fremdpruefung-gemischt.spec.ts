@@ -5,6 +5,7 @@ import { openPayload, openSealedKey } from '../src/lib/health/envelope'
 import type { StoredAthlete, StoredData, StoredLabEntry, StoredPhotoEntry } from '../src/lib/store/localStore'
 import { AltGeraet, AUSGELIEFERT, vorhanden } from './altKern'
 import { FakeServer, TRAINER, USER, device } from './syncServer'
+import { parseStoredData } from '../src/lib/store/schema'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
 
 /**
@@ -270,6 +271,52 @@ for (const partner of ['die neue', 'ebenfalls die ältere'] as const) {
     console.log(`M3 ${partner}: auf dem älteren Gerät gilt die Einwilligung wieder: ${alt.k.hasConsent(alt.health, 'lab')}; der Befund steht am Server: ${(await oben(server)).includes('x')}`)
   })
 }
+
+test('M4 zur Kenntnis: wann ein Eintrag der älteren App auf ihrem Gerät liegen bleibt, obwohl alle Uhren richtig gehen', async () => {
+  test.skip(!vorhanden(AUSGELIEFERT), 'die ältere Fassung fehlt in dieser Kopie der Versionsgeschichte')
+  // Feste Zeiten statt Zufall: der Server und das ältere Gerät lesen dieselbe Uhr.
+  const start = Date.parse('2026-12-20T08:00:00.000Z')
+  const um = (s: number) => new Date(start + s * 1000).toISOString()
+  const versuch = async (fall: 'nach dem Abgleich' | 'während des Abgleichs', partner: 'die neue' | 'die ältere') => {
+    const server = new MitTrainer()
+    let t = 0
+    server.time = () => start + t * 1000
+    const alt = await AltGeraet.neu(server)
+    const zweites = partner === 'die neue' ? await neu(server) : await AltGeraet.neu(server)
+    const abAlt = async () => expect((await alt.sync(key)).ok).toBe(true)
+    alt.change((h) => alt.k.grantConsent(h, 'lab', um(0)), um(0))
+    await abAlt()
+    t = 10
+    if (fall === 'nach dem Abgleich') {
+      // Zuerst erfasst, dann schreibt ein anderes Gerät, dann gleicht das ältere ab.
+      alt.change((h) => dazu(h, 'lab', 'x', um(10)), um(10))
+    } else {
+      // Der Lauf hat den Bestand schon gelesen, da erfasst der Mensch; danach schreibt der Lauf selbst.
+      alt.change((h) => dazu(h, 'lab', 'vorher', um(10)), um(10))
+      t = 12
+      const lauf = alt.sync(key)
+      alt.change((h) => dazu(h, 'lab', 'x', um(11)), um(11))
+      expect((await lauf).ok).toBe(true)
+    }
+    t = 20
+    if (zweites instanceof AltGeraet) expect((await zweites.sync(key)).ok).toBe(true)
+    else await ab(zweites)
+    for (t = 30; t < 90; t += 10) await abAlt()
+    const e = { hier: ids(alt.health, 'lab').includes('x'), dort: (await oben(server)).includes('x'), umgestiegen: false }
+    // Dasselbe Gerät bekommt die neue App: sie übernimmt den Bestand und gleicht selbst ab.
+    const bestand = parseStoredData(JSON.parse(JSON.stringify((alt as unknown as { data: unknown }).data))).data
+    if (!bestand) throw new Error('Bestand nicht übernommen')
+    const danach = await neu(server, bestand)
+    await ab(danach)
+    e.umgestiegen = (await oben(server)).includes('x')
+    return e
+  }
+  for (const partner of ['die neue', 'die ältere'] as const) for (const fall of ['nach dem Abgleich', 'während des Abgleichs'] as const) {
+    const e = await versuch(fall, partner)
+    console.log(`M4 erfasst ${fall}, zweites Gerät hat ${partner} App: auf dem älteren Gerät ${e.hier}, am Server nach sechs weiteren Abgleichen ${e.dort}, nach dem Umstieg auf die neue App ${e.umgestiegen}`)
+    expect(e.umgestiegen).toBe(true)
+  }
+})
 
 // --- Fotos in voller Grösse -----------------------------------------------------
 

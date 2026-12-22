@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Wechsel der App-Fassung, gemessen an `1a5a718f`:** Ein offenes Fenster der bisherigen App (`fcb5f5c8`) übernimmt die neue Fassung nicht, auch nicht nach dem Neuladen, sondern erst, wenn alle Fenster zu waren (V1). Zwei neue Funde (V1, V4). Insgesamt offen: 26, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **Gemischte App-Fassungen und Fotos, gemessen an `1a5a718f`:** Was auf einem neuen Gerät widerrufen, verworfen oder gelöscht wurde, war in 240 Zufallsläufen überall weg. Ein neuer, leichter Fund (M2). Ein Widerruf in der älteren App kann verloren gehen, auch ohne die neue Fassung (M3). Insgesamt offen: 24, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **Kürzen der Trainerabschrift, gemessen an `1a5a718f`:** hält, auch bei Kontowechsel, Abbruch und zwei Trainern. Zwei neue, leichte Funde (S1, S6). Insgesamt offen: 23, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -441,7 +443,7 @@ Prüffälle: `tests/fremdpruefung-gemischt.spec.ts` (M, F), je dreimal. «Älter
 
 - Was auf einem neuen Gerät widerrufen, verworfen oder gelöscht wurde, war am Ende auf beiden neuen Geräten, am Server und beim Trainer weg (274 Einträge).
 - Keine Freigabe stand ohne geltende Einwilligung.
-- Mit richtigen Uhren fehlte nichts ohne Grund auf allen Geräten. In einem von drei Durchgängen blieb ein Eintrag der älteren App nur auf ihrem Gerät; die Ursache ist nicht untersucht.
+- Mit richtigen Uhren fehlte nichts ohne Grund auf allen Geräten. In einem von drei Durchgängen blieb ein Eintrag der älteren App nur auf ihrem Gerät. Das lag am nachgestellten Server, siehe nächster Abschnitt.
 - In 9 von 480 Vergleichen (je Lauf Laborwerte und Fotos) waren sich die neuen Geräte uneinig: 3 mit richtigen, 6 mit falschen Uhren. Fünf sind im Einzelnen angesehen: Jedes Mal fragt ein Gerät nach und das andere hält denselben Eintrag für gültig, wie in M2.
 
 **Schwächen der älteren App, für die Entscheidung über ihre Ablösung:**
@@ -457,3 +459,30 @@ Prüffälle: `tests/fremdpruefung-gemischt.spec.ts` (M, F), je dreimal. «Älter
 - Unklare Einwilligung in der App: Auf sechs Seiten ist kein Bild zu sehen, keines geht im Klartext hinaus, und nach «verwerfen» liegt es weder im Speicher des Browsers noch in der Zweitschrift (F3).
 
 **Nicht geprüft:** echter Server, eine Freigabe über 8 MB (rechnerisch ab rund 40 Fotos in voller Grösse), Foto aufnehmen über die Kamera.
+
+## Liegen gebliebener Eintrag und Wechsel der App-Fassung an `1a5a718f`
+
+**Der Eintrag, der nur auf dem älteren Gerät blieb: kein Datenverlust.**
+
+- Ursache im Zufallslauf: Die nachgestellte Serveruhr rückt bei jedem Schreiben mindestens 1 ms vor und lief der echten Uhr dadurch um wenige Millisekunden voraus. Für die ältere App sah der neue Eintrag schon abgeglichen aus. Mit kürzeren Pausen blieben in 720 Läufen 70 Einträge so liegen, alle noch auf dem älteren Gerät. Wartete jeder Schritt auf die Serveruhr, blieb in 720 Läufen keiner so liegen.
+- Dabei fielen in Lauf 50 zwei Einträge ganz weg (in 2 von 3 Durchgängen). Das ist U2 im Kleinen und kommt vom Prüftempo: Folgen Zusage und Widerruf in derselben Millisekunde, legt die App den Widerruf bis zu eine halbe Sekunde später (`after` in `healthConsent.ts`), und was die ältere App in dieser halben Sekunde erfasst, gilt als widerrufen. Von Hand ist das bei richtiger Uhr nicht zu erwarten.
+- Denselben Fehler gibt es auch mit richtigen Uhren (M4, feste Zeiten, dreimal gleich): Erfasst jemand etwas, **während** der Gesundheitsabgleich läuft, schickt die ältere App es auch bei sechs weiteren Abgleichen nicht ab. Diesen Abgleich startet dort nur ein Knopf, der Fall ist also selten.
+- Der Eintrag bleibt auf dem Gerät. Nach dem Umstieg auf die neue App geht er beim ersten Abgleich hoch. Verloren ist er nur, wenn das Gerät vorher verloren geht oder geleert wird.
+
+**Wann läuft die neue Fassung?** Prüffälle: `tests/fremdpruefung-fassung.spec.ts` (V), zwei echte Bauten und ein echter Service Worker in Chromium, je dreimal. Aufruf: `KYDON_ALT=<Bau von fcb5f5c8> KYDON_DIST=<Prüfbau>`; ohne diese Angaben werden sie übersprungen.
+
+| Fund | Schwere | Was geschieht | Ursache |
+|---|---|---|---|
+| V1 | mittel | Die bisherige App ist offen, die neue Fassung wird ausgeliefert. Das Fenster bleibt alt: nach der Rückkehr in die App, nach dreimal Neuladen und auch in einem zweiten Fenster. Erst wenn **alle** Fenster zu waren, startet die neue. Kein Hinweis sagt es. So lange gelten M3, U2 und alles weiter, was die neue Fassung behebt | Die bisherige App ist mit `autoUpdate` gebaut und erwartet, dass sich der neue Service Worker selbst aktiviert. Der neue ist mit `prompt` gebaut und wartet auf `SKIP_WAITING`. Das schickt nur die neue App (`vite.config.ts`, `src/lib/pwaUpdate.ts`) |
+| V4 | leicht | Zwei Fenster der neuen App: Wechselt eines den Bildschirm und übernimmt die nächste Fassung, lädt auch das andere neu, mitten in dem, was dort steht. R11.6 schliesst das nur für das eigene Fenster aus. Gemessen ist das Neuladen, nicht der Verlust einer bestimmten Eingabe | Beide Fenster laden neu, sobald der neue Service Worker übernimmt (`registerSW`, Ereignis `controlling`) |
+
+**In der Praxis:**
+
+- **Installierte App auf dem Telefon:** Sie wechselt, wenn das System sie beendet oder der Mensch sie wegwischt. Blosses Weglegen und Wiederholen genügt nicht.
+- **Wochenlang offenes Fenster, vor allem am Rechner:** Es bleibt alt, ohne Grenze. Die App fragt zwar beim Start, stündlich, bei der Rückkehr und bei neuem Netz nach, kann die gefundene Fassung aber nicht übernehmen.
+- **Ohne Netz:** Die alte Fassung startet weiter. Kommt das Netz wieder, bleibt das offene Fenster alt; nach dem Schliessen startet die neue (V5).
+- **Danach, von der neuen zur übernächsten Fassung:** Sie wartet und kommt beim nächsten Bildschirmwechsel, nie mitten auf dem Bildschirm (V3).
+
+**Möglicher Ausweg für V1:** Aktiviert sich die erste neue Fassung sofort, übernimmt das offene alte Fenster sie von selbst (V6, ein Versuch mit einer zusätzlichen Zeile im Service Worker). Der Preis: Das alte Fenster lädt neu, auch mitten in einer Eingabe. Das tut es heute bei jeder Auslieferung (V2). Ab der übernächsten Fassung muss wieder das Warten gelten.
+
+**Nicht geprüft:** iPhone und Safari, eine wirklich installierte App, welche Fassung tatsächlich ausgeliefert ist (angenommen: `main` bei `fcb5f5c8`), und wie sich die alte App nach den neuen Migrationen am echten Server verhält. In 2 von 25 Durchgängen von V4 lud das erste Fenster nicht innerhalb von 20 Sekunden neu; das ist nicht geklärt.
