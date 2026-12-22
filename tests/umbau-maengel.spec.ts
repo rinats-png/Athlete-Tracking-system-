@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { REFERENCE_VERSION } from '../src/data/referenceModel'
-import { REFERENCES, WITHHELD_REFERENCES } from '../src/data/references'
+import { compareToEntry, REFERENCES, WITHHELD_REFERENCES } from '../src/data/references'
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { testImageUrl } from '../src/data/testImages'
 import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
@@ -11,7 +11,7 @@ import { assessQuality } from '../src/domain/dataQuality'
 import { kioskResult } from '../src/domain/kiosk'
 import { gapKey, meaningLines, reclassification } from '../src/domain/meaning'
 import { nextTests, type NextTestInput } from '../src/domain/nextTest'
-import { rateResult, type Rating } from '../src/domain/rating'
+import { type Rating } from '../src/domain/rating'
 import { ruleIdOf } from '../src/domain/referenceSelection'
 import { targetForNextLevel } from '../src/domain/targetValue'
 import { referencesForTest } from '../src/domain/testModel'
@@ -22,7 +22,7 @@ import { formatDuration, formatMeasurement, formatNumber } from '../src/lib/form
 import { deriveMetrics, primaryValue } from '../src/lib/metrics/derive'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
-import { doddsMitStufe, mitStufe, withReference } from './referenceFixture'
+import { withReference } from './referenceFixture'
 
 /** Mängel der unabhängigen Abnahme vom 22.12.2026, je Mangel ein Regressionsfall. Fiktive Daten. */
 
@@ -238,24 +238,34 @@ test('M7: ein Abstand unter der Anzeigegenauigkeit steht nie als «0 schneller»
   }
 })
 
-test('M7: am Ergebnis steht der knappe Abstand in Worten', async ({ page }) => {
-  // Mit 15 sitzend gemessen; die Referenz trägt für diesen Fall eine Stufe.
-  const context = { sex: 'male' as const, birthDate: '1998-01-01', disciplineIds: [] }
-  const zurueck = mitStufe('grip-dodds-male-15')
-  const at = (gripKg: number) => {
-    const r = result('grip_strength', { gripKg, posture: 1 }, { performedAt: '2013-05-01T09:00:00.000Z', ageYears: 15 })
-    const rating = rateResult(r, context)
-    return { r, target: targetForNextLevel(rating.comparison, rating.level, r.score, 'higher_is_better') }
+test('M7: der Rechenkern nennt den knappen Abstand, mit einer erfundenen Gruppe', () => {
+  // Der Bestand trägt keine Stufe mehr (Regel der Gruppengrössen); die Rechnung bleibt für künftige Quellen geprüft.
+  withReference({ testSlug: 'grip_strength', metricKey: 'gripKg', method: 'mean_sd', mean: 50, sd: 8, disciplineIds: undefined }, (entry) => {
+    const ziel = (gripKg: number) => targetForNextLevel(compareToEntry(entry, gripKg, 'higher_is_better'), 'average', gripKg, 'higher_is_better')
+    const weit = ziel(35)!
+    expect(weit.distance).toBeGreaterThan(1)
+    const knapp = ziel(weit.value - 0.004)!
+    expect(knapp.value).toBeCloseTo(weit.value, 6)
+    expect(formatMeasurement(knapp.distance, 'kg', 'de').value).not.toMatch(/[1-9]/)
+    expect(ziel(weit.value + 0.004)).toBeNull()
+  })
+})
+
+test('M7: ohne Stufe im Bestand behauptet kein Ergebnis ein nächstes Ziel', async ({ page }) => {
+  // Kein Eintrag trägt eine Stufe, also gibt es für keinen Test ein nächstes Ziel.
+  expect(REFERENCES.filter((e) => !e.orientationOnly && !['mean', 'median'].includes(e.method)).map((e) => e.id)).toEqual([])
+  const zeile = extra('de').result
+  const griff = result('grip_strength', { gripKg: 30, posture: 1 }, { performedAt: '2013-05-01T09:00:00.000Z', ageYears: 15 })
+  const beuge = result('back_squat_1rm', { loadKg: 200, reps: 1, liftEvent: 1, liftGear: 1, dopingTested: 1 }, { bodyWeightKg: 83, protocol: { version: '1.0', method: 'direct_1rm', tester: '', deviation: '', abortReason: '', invalidAttempts: [] } })
+  await seed(page, [griff, beuge], 'de', 'powerlifting')
+  for (const [r, vergleich] of [[griff, 'Perzentil'], [beuge, 'innerhalb des Wettkampffelds']] as const) {
+    await open(page, r)
+    // Der Vergleich selbst steht da, nur kein Ziel.
+    await expect(page.locator('main'), r.testSlug).toContainText(vergleich)
+    await expect(page.locator('main'), r.testSlug).not.toContainText(zeile.target)
+    await expect(page.locator('main'), r.testSlug).not.toContainText('verlangt diese Referenz')
+    await expect(page.locator('main'), r.testSlug).not.toContainText('— 0 kg')
   }
-  const near = Array.from({ length: 6000 }, (_, i) => at(20 + i / 100)).find((x) => x.target && x.target.distance < 0.04)
-  zurueck()
-  expect(near).toBeTruthy()
-  const geprueft = await doddsMitStufe(page)
-  await seed(page, [near!.r])
-  geprueft()
-  await open(page, near!.r)
-  await expect(page.getByText('Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit.')).toBeVisible()
-  await expect(page.locator('main')).not.toContainText('— 0 kg')
 })
 
 test('M8: der Untertitel behauptet weder vier Sätze noch nur eigene Daten', () => {

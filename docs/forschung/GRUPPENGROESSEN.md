@@ -18,9 +18,18 @@ Interne Produktregel, keine Schwelle aus einer Quelle. Sie öffnet nie etwas: Pr
 
 Jede Person zählt einmal. Ausserhalb der äussersten erlaubten Marke steht nur «unter» oder «über». Ein Mittelwert heisst Mittel und wird nie zum Rang.
 
+### Was ab 120 Personen auf dem Bildschirm steht
+
+- **Kniebeuge, Bankdrücken, Kreuzheben (352 Gruppen):** Das Viertel in Worten, «Unterstes Viertel», «Zweites Viertel von unten», «Zweites Viertel von oben» oder «Oberstes
+  Viertel innerhalb des Wettkampffelds». Ab 200 Personen steht der Rang dabei. **Das ist die grobe Einstufung des Entscheids.**
+- **Andere Tests mit Quartilen:** ein Bereich oder Rang, als Orientierung gekennzeichnet, zum Beispiel «zwischen Perzentil 25 und 50». Dieselbe Auskunft, aber ohne das Wort «Viertel».
+- **Quellen ohne Quartile (etwa VO₂max, 1000 m, CMJ mit Mittelwert):** nur der Abstand zur Mitte. Ein Viertel lässt sich daraus nicht ablesen und wird nicht errechnet.
+- **Nirgends:** eine Note von «Schwach» bis «Elite». Sie verlangt zusätzlich eine Gruppe, die zur Person und zum Protokoll passt, nicht nur zum Wettkampffeld. Deshalb erscheint auch
+  «Bis zur nächsten Stufe» bei keinem Test.
+
 ## Ergebnis
 
-**Tests mit Fremdvergleich: vorher 21, nachher 16. Tests mit Stufe (Note): vorher 4, nachher keiner.** «Vorher» ist Stand 4e67124c, «nachher» dieser Umbau.
+**Tests mit Fremdvergleich: vorher 21, nachher 16. Tests mit Note («Schwach» bis «Elite»): vorher 4, nachher keiner. Grobe Einstufung nach Vierteln: Kniebeuge, Bankdrücken und Kreuzheben.** «Vorher» ist Stand 4e67124c, «nachher» dieser Umbau.
 Eine Stufe braucht mindestens 120 belegte Personen **und** ein passendes Protokoll. Bei den beiden Quellen, die bisher Stufen trugen, zählen Personen mehrfach oder vielleicht mehrfach;
 alle übrigen dienen aus fachlichen Gründen nur zur Orientierung oder nennen nur Mittelwerte.
 
@@ -73,11 +82,24 @@ Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung a
 | Schmitz 2018, Yo-Yo IR1 ([10.3389/fphys.2018.00870](https://doi.org/10.3389/fphys.2018.00870)) | gepoolte Mittel; `n` ist über die Studien aufsummiert. Laut Zusatzdatei steht dieselbe Studie bis zu fünfmal in einer Gruppe (Profis international: eine Arbeit fünfmal unter 21; nationales Niveau: eine fünfmal unter 37), Personen je Studie nennt sie nicht. Sicher ist nur der Durchschnitt je Studie, höchstens 23 | kein Vergleich, gleicher Massstab wie beim SJFT |
 | Tomkinson 2025, Griffkraft | Personen je Altersklasse nicht genannt. Untergrenze aus einer der vereinten Studien, Landi 2020 ([10.1002/jcsm.12610](https://doi.org/10.1002/jcsm.12610)), Tab. 2 und 3: 25 bis 79 Jahre | 25–79 mit dieser Untergrenze, darunter und darüber kein Vergleich |
 | Dodds 2014, Griffkraft | mit 5 Jahren bis zu zwei Messungen je Kind: gezählt wird die Hälfte. 10 und 15 Jahre: Angabe der Quelle, gezählt über ±2,5 Jahre. Mit genau 15 hat keine der Studien gemessen; der Wert ist geschätzt, das steht am Vergleich | nur mit genau 5, 10 und 15 Jahren |
-| MoMo, Standweitsprung (PMC7516256) | nur Gesamtzahlen | kein Vergleich |
-| DAFIS, Beep-Test (PMC7932997) | 4868 Jungen und 4916 Mädchen über 10–18 Jahre zusammen | kein Vergleich |
+| MoMo, Standweitsprung (PMC7516256) | nur Altersbänder, siehe unten | kein Vergleich |
+| DAFIS, Beep-Test (PMC7932997) | 4868 Jungen und 4916 Mädchen über 10–18 Jahre zusammen, siehe unten | kein Vergleich |
 | Mangine 2018, Fran und Grace (PMC6102159) | Personen je Workout nicht genannt | kein Vergleich |
 | AMCOHF 2026, VO₂max Fahrrad ([10.1007/s00421-025-05978-w](https://doi.org/10.1007/s00421-025-05978-w)) | Gruppengrösse abzüglich aller Personen desselben Geschlechts ohne gemessenen Wert: Männer 34, 61, 87, 79; Frauen 60, 85, 94, 45 | mit dieser Untergrenze |
 | OpenPowerlifting | jede Person einmal, mit ihrem jüngsten Wettkampf. Vertauschte Vor- und Nachnamen sind seit [Nachtrag 13](referenzdb/PRUEFUNG.md) zusammengeführt; dadurch sind Männer 70–79 bis 59 kg nur noch 48 Personen | Personenzahl der Auswertung |
+
+### Gesucht: Personen je Lebensjahr bei Beep-Test und Standweitsprung
+
+Gelesen am 22.12.2026, niemand angeschrieben. Für beide Tests fand sich keine belegte Zahl und keine belegte Untergrenze je Lebensjahr.
+
+| Unterlage | Was sie nennt | Warum es nicht reicht |
+|---|---|---|
+| MoMo, Zusatzdatei Tab. 1 | Jungen/Mädchen: 4–5 J. 165/165, 6–10 J. 571/594, 11–13 J. 441/425, 14–17 J. 463/454 | Altersbänder; Teilnehmende insgesamt, nicht je Test |
+| MoMo, Fact Sheet Kraft (KIT) | Standweitsprung Welle 1, Jungen: 4–5 J. 215, 6–10 J. 512, 11–13 J. 367, 14–17 J. 433 | Altersbänder; andere Zählung als im Artikel |
+| MoMo, Abschlussbericht der ersten Erhebung 2003–2006 | Mittelwerte je Lebensjahr, Personen nur gesamt (4504) | andere Erhebung als die Perzentile, keine Zahl je Lebensjahr |
+| DAFIS, Schwesterarbeit [10.3390/ijerph19073963](https://doi.org/10.3390/ijerph19073963), Zusatztabellen S1–S12 | dieselben 15 287 Personen in Zweijahresgruppen, etwa 3060 mit 10–12 J. | beide Geschlechter und alle Tests zusammen; der Beep-Test nur als Summe (4837 Jungen, 4886 Mädchen) |
+
+Aus einem Altersband auf ein Lebensjahr zu teilen wäre eine Schätzung. Eine Zählung je Lebensjahr können nur die Autoren liefern; das bräuchte eine Freigabe des Betreibers.
 
 Übrige Quellen: Personenzahl je Gruppe wie gedruckt. Bei Nowak 2024 (Sprung Fussball, eine Akademie, 2018–2022) ist offen, ob Spieler in mehreren Jahren
 vorkommen. Gemessen wurde einmal im Jahr, im Juni; innerhalb eines Lebensjahrs steht dieselbe Person damit in der Regel nur einmal.
