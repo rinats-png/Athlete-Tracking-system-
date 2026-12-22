@@ -2291,7 +2291,7 @@
     "newerVersion": "Ton compte contient des données d’une version plus récente de KYDON. Elles restent intactes. Mets l’app à jour pour les voir ici.",
     "plans": "Deux plans d’entraînement sont en cours en même temps. Les deux sont conservés — choisis celui qui continue.",
     "openPlans": "Voir les plans",
-    "unsent": "Certaines entrées n’étaient pas synchronisées lors du changement de données. Elles sont enregistrées sur cet appareil."
+    "unsent": "Cet appareil contient une copie avec des entrées qui ne sont pas synchronisées."
   },
   "quickStart": {
     "title": "C’est parti — sans plan",

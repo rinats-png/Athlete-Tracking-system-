@@ -4727,6 +4727,8 @@
     },
     "unsent_one": "On {{date}} this device switched to different data. One entry had not been synced yet. It exists only here: save it as a file, then it can be imported into the previous data.",
     "unsent_other": "On {{date}} this device switched to different data. {{count}} entries had not been synced yet. They exist only here: save them as a file, then they can be imported into the previous data.",
+    "unsentUnknown_one": "This device held a saved copy from {{date}} with one entry. It is not known which account it belongs to, so it was not used and is not synced. If it is yours, save it as a file and import it in your profile.",
+    "unsentUnknown_other": "This device held a saved copy from {{date}} with {{count}} entries. It is not known which account it belongs to, so it was not used and is not synced. If it is yours, save it as a file and import it in your profile.",
     "unsentSave": "Save as file",
     "unsentDrop": "Discard",
     "unsentAsk": "Really discard? This cannot be undone.",

@@ -12,6 +12,7 @@ import type { Choice, Conflict } from '@/domain/syncMerge'
 import { UnsentCopies } from './UnsentCopies'
 import { ConflictList } from './ConflictList'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
+import { storeIsForeign } from '@/lib/supabase/syncState'
 
 /**
  * Der Abgleich mit dem Konto.
@@ -118,6 +119,9 @@ export function SyncPanel() {
     else setBusy(false)
   }
 
+  // Zahlen, Zeitpunkte und offene Entscheidungen gehörten einem anderen Konto.
+  const foreign = storeIsForeign()
+
   // Eine Zeile, die sagt, woran man ist — das Dringendste zuerst.
   const status = busy ? 'working' : conflicts.length > 0 ? 'conflicts' : !online ? 'offline' : state.lastSyncedAt == null ? 'never' : pending > 0 ? 'pending' : 'synced'
   const frozenAt = state.lastSyncedAt ? formatDate(state.lastSyncedAt, locale) : null
@@ -147,6 +151,10 @@ export function SyncPanel() {
               {t('sync.enable')}
             </Button>
           </>
+        ) : foreign ? (
+          <p className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-ink-secondary" data-testid="sync-foreign" role="status">
+            {t('syncAttention.otherAccount')}
+          </p>
         ) : (
           <>
             <p className="font-medium" role="status" data-testid="sync-status" data-state={status} data-pending={pending}>
@@ -160,7 +168,6 @@ export function SyncPanel() {
             {report?.reason === 'not_signed_in' && <p className="text-ink-secondary" data-testid="sync-signed-out">{t('sync.signedOut')}</p>}
             {report?.reason === 'unknown' && <p className="text-ink-secondary" data-testid="sync-failed" role="status">{t('sync.failed')}</p>}
             {report?.reason === 'newer_version' && <p className="text-ink-secondary">{t('storage.newerTitle')}</p>}
-            {report?.reason === 'other_account' && <p className="text-ink-secondary">{t('syncAttention.otherAccount')}</p>}
             {report && report.reason == null && (
               <p className="text-ink-secondary">
                 {t('sync.result', { pushed: report.pushed, pulled: report.pulled, series: report.seriesPushed + report.seriesPulled })}

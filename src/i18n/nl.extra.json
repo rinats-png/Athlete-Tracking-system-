@@ -4727,6 +4727,8 @@
     },
     "unsent_one": "Op {{date}} is dit apparaat overgegaan op andere gegevens. Eén item was nog niet gesynchroniseerd. Het staat alleen hier: sla het op als bestand, dan kan het in de vorige gegevens worden geïmporteerd.",
     "unsent_other": "Op {{date}} is dit apparaat overgegaan op andere gegevens. {{count}} items waren nog niet gesynchroniseerd. Ze staan alleen hier: sla ze op als bestand, dan kunnen ze in de vorige gegevens worden geïmporteerd.",
+    "unsentUnknown_one": "Op dit apparaat stond een kopie van {{date}} met één item. Het is niet bekend bij welk account die hoort. Daarom is de kopie niet overgenomen en wordt die niet gesynchroniseerd. Is die van jou, sla de kopie dan op als bestand en importeer die in je profiel.",
+    "unsentUnknown_other": "Op dit apparaat stond een kopie van {{date}} met {{count}} items. Het is niet bekend bij welk account die hoort. Daarom is de kopie niet overgenomen en wordt die niet gesynchroniseerd. Is die van jou, sla de kopie dan op als bestand en importeer die in je profiel.",
     "unsentSave": "Opslaan als bestand",
     "unsentDrop": "Verwijderen",
     "unsentAsk": "Echt verwijderen? Dit kan niet ongedaan worden gemaakt.",

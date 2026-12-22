@@ -6,16 +6,15 @@ import { formatDate } from '@/lib/format'
 import { downloadFile } from '@/lib/export/csv'
 import { exportData } from '@/lib/store/localStore'
 import { dropUnsent, onUnsentChange, readUnsent, unsentData, type UnsentCopy } from '@/lib/store/unsent'
-import { readSyncOwner } from '@/lib/supabase/syncState'
 
 /** Einträge, die beim Wechsel des Bestands noch nicht im Konto waren: als Datei speichern oder verwerfen. */
 export function UnsentCopies() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const [copies, setCopies] = useState(() => readUnsent(readSyncOwner()))
+  const [copies, setCopies] = useState(() => readUnsent())
   const [asking, setAsking] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
-  useEffect(() => onUnsentChange(() => setCopies(readUnsent(readSyncOwner()))), [])
+  useEffect(() => onUnsentChange(() => setCopies(readUnsent())), [])
 
   const save = async (c: UnsentCopy) => {
     const data = await unsentData(c.at)
@@ -25,7 +24,7 @@ export function UnsentCopies() {
 
   return copies.map((c) => (
     <div key={c.at} className="space-y-2 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2" data-testid="sync-unsent" data-count={c.count}>
-      <p className="text-ink-secondary">{t('sync.unsent', { count: c.count, date: formatDate(c.at, locale) })}</p>
+      <p className="text-ink-secondary">{t(c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}</p>
       {asking === c.at && <p className="font-medium">{t('sync.unsentAsk')}</p>}
       {failed && <p role="alert" className="text-critical">{t('sync.unsentFailed')}</p>}
       <div className="flex flex-wrap gap-2">

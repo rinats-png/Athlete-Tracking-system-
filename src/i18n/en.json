@@ -2291,7 +2291,7 @@
     "newerVersion": "Your account holds data from a newer KYDON version. It stays untouched. Update the app to see it here.",
     "plans": "Two training plans are running at once. Both are kept — choose which one continues.",
     "openPlans": "Open plans",
-    "unsent": "Some entries had not been synced when the data on this device changed. They are saved on this device."
+    "unsent": "This device holds a saved copy with entries that are not being synced."
   },
   "quickStart": {
     "title": "Go now — no plan needed",

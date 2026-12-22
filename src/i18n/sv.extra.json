@@ -4727,6 +4727,8 @@
     },
     "unsent_one": "Den {{date}} bytte den här enheten till andra data. En post var ännu inte synkroniserad. Den finns bara här: spara den som fil, så kan den importeras i de tidigare uppgifterna.",
     "unsent_other": "Den {{date}} bytte den här enheten till andra data. {{count}} poster var ännu inte synkroniserade. De finns bara här: spara dem som fil, så kan de importeras i de tidigare uppgifterna.",
+    "unsentUnknown_one": "På den här enheten fanns en sparad kopia från {{date}} med en post. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
+    "unsentUnknown_other": "På den här enheten fanns en sparad kopia från {{date}} med {{count}} poster. Det är inte känt vilket konto den hör till. Den har därför inte tagits över och synkroniseras inte. Är den din, spara den som fil och importera den i din profil.",
     "unsentSave": "Spara som fil",
     "unsentDrop": "Kasta",
     "unsentAsk": "Vill du verkligen kasta? Det går inte att ångra.",

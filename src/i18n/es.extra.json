@@ -4727,6 +4727,8 @@
     },
     "unsent_one": "El {{date}} este dispositivo cambió a otros datos. Una entrada aún no se había sincronizado. Solo está aquí: guárdala como archivo para poder importarla en los datos anteriores.",
     "unsent_other": "El {{date}} este dispositivo cambió a otros datos. {{count}} entradas aún no se habían sincronizado. Solo están aquí: guárdalas como archivo para poder importarlas en los datos anteriores.",
+    "unsentUnknown_one": "Este dispositivo tenía una copia del {{date}} con una entrada. No se sabe a qué cuenta pertenece, así que no se ha usado ni se sincroniza. Si es tuya, guárdala como archivo e impórtala en tu perfil.",
+    "unsentUnknown_other": "Este dispositivo tenía una copia del {{date}} con {{count}} entradas. No se sabe a qué cuenta pertenece, así que no se ha usado ni se sincroniza. Si es tuya, guárdala como archivo e impórtala en tu perfil.",
     "unsentSave": "Guardar como archivo",
     "unsentDrop": "Descartar",
     "unsentAsk": "¿Descartar de verdad? No se puede deshacer.",

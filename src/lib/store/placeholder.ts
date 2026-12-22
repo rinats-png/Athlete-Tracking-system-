@@ -1,4 +1,6 @@
-import type { StoredAthlete } from './localStore'
+import { sameDocument } from '@/domain/fingerprint'
+import type { StoredAthlete, StoredData } from './localStore'
+import { emptyAthlete } from './schema'
 
 /**
  * Ein Athlet, der nur Einrichtungsangaben trägt: Profil, Körpermasse und
@@ -42,4 +44,10 @@ export function isFreshSetup(a: StoredAthlete): boolean {
  */
 export function isBlankPlaceholder(a: StoredAthlete): boolean {
   return isFreshSetup(a) && a.assessments.length === 0 && a.biometrics.length === 0
+}
+
+/** Ein Bestand, in dem noch niemand etwas eingetragen hat — auch kein Profil. */
+export function isUntouched(store: StoredData): boolean {
+  const blank = emptyAthlete().profile
+  return store.testDays.length === 0 && store.deletions.length === 0 && store.athletes.every((a) => isBlankPlaceholder(a) && sameDocument(a.profile, blank))
 }

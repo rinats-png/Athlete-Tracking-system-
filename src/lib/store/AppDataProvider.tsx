@@ -2,7 +2,7 @@ import { DERIVE_VERSION } from '@/domain/metricContract'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
+import { backupNow, backupOwner, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -74,7 +74,10 @@ import type { KioskResult } from '@/domain/kiosk'
 import { continueBlock, isRecordedCompletion, planDayFor } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
-import { adoptOwnership, forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { adoptOwnership, claimStore, forgetSharedState, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { storedUser } from '@/lib/supabase/session'
+import { isUntouched } from './placeholder'
+import { forgetUnsent, setAside } from './unsent'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
@@ -589,8 +592,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // In der Zwischenzeit wurde schon geschrieben: dann gilt das Neue.
       if (storeRef.current !== initial.data) return
       // Mit der Räumung ging auch die Marke, wem dieser Bestand gehört. Ohne
-      // sie bekäme ihn das nächste Konto, das sich hier anmeldet.
-      if (recovery.ownership && !adoptOwnership(recovery.ownership)) return
+      // sie bekäme ihn das nächste Konto, das sich hier anmeldet. Kennt ihn auch
+      // die Zweitschrift nicht (vor dem 22.12.2026), wird nicht geraten.
+      const owned = recovery.ownership?.user != null
+      if (owned ? !adoptOwnership(recovery.ownership!) : readSyncOwner() == null && storedUser() != null) {
+        void setAside(recovery)
+        return
+      }
       storeRef.current = recovery.data
       // Die Zweitschrift kann älter sein als der letzte Abgleich.
       forgetSharedState()
@@ -607,6 +615,27 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // Einmal beim Start, nicht bei jeder Änderung.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode])
+
+  const rejected = loadReport.rejected.length
+  /**
+   * Der Bestand gehört dem Konto, das hier etwas einträgt — auch, wenn der
+   * Abgleich aus ist oder noch nie lief. Sonst gälte er nach dem Abmelden als
+   * herrenlos und landete im nächsten Konto, das sich hier anmeldet. Dasselbe
+   * gilt für die Zweitschrift: sie wird auch dann nachgeführt, wenn ein
+   * Abgleich nur die Herkunft geklärt und am Bestand nichts geändert hat.
+   */
+  useEffect(() => {
+    if (mode === 'demo' || isUntouched(store)) return
+    claimStore()
+    const follow = () => {
+      // Hat sie den neueren Stand (Quote voll), liess sich hier nicht alles
+      // lesen oder ist der Bestand gerade gelöscht worden, darf dieser hier sie
+      // nicht ersetzen.
+      if (rejected === 0 && readSyncOwner() != null && !isWriteLocked() && !isBackupNewer() && !isUntouched(storeRef.current)) backupOwner(storeRef.current)
+    }
+    follow()
+    return onSyncStateChange(follow)
+  }, [mode, store, rejected])
 
   useEffect(() => {
     if (mode === 'demo' && countResults(initial.data) === 0 && countResults(store) > 0) {
@@ -1606,13 +1635,18 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           label: data.assessments.find((a) => a.id === id)?.title ?? '',
         }),
       resetAll: () => {
+        const fresh = emptyData()
+        storeRef.current = fresh
+        // Zuerst: ein Abgleich, der gerade läuft — auch in einem anderen Tab —,
+        // hielte den leeren Bestand sonst für lauter gelöschte Angaben. Das
+        // Gerät ist leer, das Konto nicht: der nächste Abgleich holt es wieder.
+        forgetSharedState()
+        // War es der Bestand eines anderen Kontos, ist das Gerät jetzt frei.
+        if (storeIsForeign()) releaseStore()
         clearData()
         lastRawRef.current = null
         void clearBackup()
-        // Das Gerät ist leer, das Konto nicht: der nächste Abgleich holt es wieder.
-        forgetSharedState()
-        const fresh = emptyData()
-        storeRef.current = fresh
+        forgetUnsent()
         setStore(fresh)
         setStorageBlocked(false)
       },

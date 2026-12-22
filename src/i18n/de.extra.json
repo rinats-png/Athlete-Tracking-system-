@@ -4727,6 +4727,8 @@
     },
     "unsent_one": "Am {{date}} hat der Bestand auf diesem Gerät gewechselt. Ein Eintrag war noch nicht übertragen. Er liegt nur hier: Speichere ihn als Datei, dann lässt er sich im früheren Bestand importieren.",
     "unsent_other": "Am {{date}} hat der Bestand auf diesem Gerät gewechselt. {{count}} Einträge waren noch nicht übertragen. Sie liegen nur hier: Speichere sie als Datei, dann lassen sie sich im früheren Bestand importieren.",
+    "unsentUnknown_one": "Auf diesem Gerät lag eine Sicherung vom {{date}} mit einem Eintrag. Zu welchem Konto sie gehört, ist nicht bekannt. Sie wurde deshalb nicht übernommen und wird nicht abgeglichen. Gehört sie dir, speichere sie als Datei und importiere sie im Profil.",
+    "unsentUnknown_other": "Auf diesem Gerät lag eine Sicherung vom {{date}} mit {{count}} Einträgen. Zu welchem Konto sie gehört, ist nicht bekannt. Sie wurde deshalb nicht übernommen und wird nicht abgeglichen. Gehört sie dir, speichere sie als Datei und importiere sie im Profil.",
     "unsentSave": "Als Datei speichern",
     "unsentDrop": "Verwerfen",
     "unsentAsk": "Wirklich verwerfen? Das lässt sich nicht zurücknehmen.",

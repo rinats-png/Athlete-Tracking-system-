@@ -4727,6 +4727,8 @@
     },
     "unsent_one": "{{date}} byttet denne enheten til andre data. Én oppføring var ennå ikke synkronisert. Den finnes bare her: Lagre den som fil, så kan den importeres i de tidligere dataene.",
     "unsent_other": "{{date}} byttet denne enheten til andre data. {{count}} oppføringer var ennå ikke synkronisert. De finnes bare her: Lagre dem som fil, så kan de importeres i de tidligere dataene.",
+    "unsentUnknown_one": "På denne enheten lå en lagret kopi fra {{date}} med én oppføring. Det er ikke kjent hvilken konto den hører til. Den er derfor ikke tatt i bruk og synkroniseres ikke. Er den din, lagre den som fil og importer den i profilen din.",
+    "unsentUnknown_other": "På denne enheten lå en lagret kopi fra {{date}} med {{count}} oppføringer. Det er ikke kjent hvilken konto den hører til. Den er derfor ikke tatt i bruk og synkroniseres ikke. Er den din, lagre den som fil og importer den i profilen din.",
     "unsentSave": "Lagre som fil",
     "unsentDrop": "Forkast",
     "unsentAsk": "Vil du virkelig forkaste? Det kan ikke angres.",

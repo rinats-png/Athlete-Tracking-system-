@@ -4727,6 +4727,8 @@
     },
     "unsent_one": "Le {{date}}, cet appareil est passé à d’autres données. Une entrée n’était pas encore synchronisée. Elle n’existe qu’ici : enregistre-la dans un fichier pour pouvoir l’importer dans les données précédentes.",
     "unsent_other": "Le {{date}}, cet appareil est passé à d’autres données. {{count}} entrées n’étaient pas encore synchronisées. Elles n’existent qu’ici : enregistre-les dans un fichier pour pouvoir les importer dans les données précédentes.",
+    "unsentUnknown_one": "Cet appareil contenait une copie du {{date}} avec une entrée. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
+    "unsentUnknown_other": "Cet appareil contenait une copie du {{date}} avec {{count}} entrées. On ne sait pas à quel compte elle appartient : elle n’a donc pas été reprise et n’est pas synchronisée. Si elle est à toi, enregistre-la dans un fichier et importe-la dans ton profil.",
     "unsentSave": "Enregistrer dans un fichier",
     "unsentDrop": "Supprimer",
     "unsentAsk": "Vraiment supprimer ? C’est irréversible.",

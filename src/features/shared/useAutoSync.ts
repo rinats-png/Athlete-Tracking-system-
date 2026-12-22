@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { hasStoredSession, onSessionLost, sessionLost } from '@/lib/supabase/session'
 import { onUnsentChange, readUnsent } from '@/lib/store/unsent'
 import { onSyncPreferenceChange, syncEnabled } from '@/lib/supabase/syncPreference'
-import { onSyncStateChange, readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
+import { onSyncStateChange, readSyncState, storeIsForeign } from '@/lib/supabase/syncState'
 import { planMode } from '@/domain/planMode'
 
 /**
@@ -37,16 +37,17 @@ const RETRY_MAX_MS = 15 * 60_000
 export function useAutoSync(): SyncAttention {
   const { mode, store, syncTarget } = useAppData()
   const [enabled, setEnabled] = useState(syncEnabled)
+  // Offene Entscheidungen eines anderen Kontos sind nicht die des angemeldeten.
   const [attention, setAttention] = useState<SyncAttention>(() =>
-    readSyncState().conflicts.length > 0 ? 'conflict' : null,
+    storeIsForeign() ? 'otherAccount' : readSyncState().conflicts.length > 0 ? 'conflict' : null,
   )
 
   // Der Dienst hat die Sitzung beendet: das zeigt sich mitten im Betrieb und
   // auch ohne einen Lauf des Abgleichs.
   const [lost, setLost] = useState(sessionLost)
   useEffect(() => onSessionLost(() => setLost(true)), [])
-  const [unsent, setUnsent] = useState(() => readUnsent(readSyncOwner()).length > 0)
-  useEffect(() => onUnsentChange(() => setUnsent(readUnsent(readSyncOwner()).length > 0)), [])
+  const [unsent, setUnsent] = useState(() => readUnsent().length > 0)
+  useEffect(() => onUnsentChange(() => setUnsent(readUnsent().length > 0)), [])
 
   const running = useRef(false)
   const again = useRef(false)

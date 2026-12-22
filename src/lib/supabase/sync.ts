@@ -29,7 +29,8 @@ import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { resolveSensitiveConsent } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
 import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
-import { printOf, readSyncOwner, readSyncState, writeSyncOwner, writeSyncState, type LegacyState } from './syncState'
+import { storedUser } from './session'
+import { claimStore, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, writeSyncState, type LegacyState } from './syncState'
 
 /**
  * Synchronisierung: der Bestand als Zweitschrift auf dem Server.
@@ -85,6 +86,11 @@ import { printOf, readSyncOwner, readSyncState, writeSyncOwner, writeSyncState, 
  *     heraus geht vorher alles dorthin, auch Löschungen; kommt es nicht an,
  *     wird noch nicht gewechselt.
  *
+ * EIN LAUF GILT NUR, SOLANGE NIEMAND DAZWISCHENKOMMT. Er ist an das Konto, den
+ * Bestand und den Räumungsstand gebunden, mit denen er begann ({@link Binding}).
+ * «Alle Daten löschen», abmelden oder das Gerät leeren — auch in einem anderen
+ * Tab — beenden ihn vor dem nächsten Vergleichen, Speichern oder Schreiben.
+ *
  * ZEITREIHEN — Tagebuch, Einheiten, Entscheidungen, Mahlzeiten — liegen als je
  * eine Zeile in `athlete_series`, alles andere im Dokument des Athleten.
  */
@@ -92,7 +98,7 @@ import { printOf, readSyncOwner, readSyncState, writeSyncOwner, writeSyncState, 
 // Der Abgleichsstand liegt in einer eigenen kleinen Datei: der Bestand
 // braucht `markAthleteDeleted` schon im Startpaket, der Abgleich selbst wird
 // erst nachgeladen.
-export { readSyncState, clearSyncState, markAthleteDeleted, onSyncStateChange, type SyncState } from './syncState'
+export { readSyncState, markAthleteDeleted, onSyncStateChange, type SyncState } from './syncState'
 
 /**
  * Kennung dieses Geräts: erkennt die eigenen Zeilen wieder, wenn die Antwort
@@ -182,6 +188,19 @@ class Interrupted extends Error {}
 /** Mitten im Lauf dem Team beigetreten oder daraus entfernt: was gelesen wurde, gilt nicht mehr. */
 class PoolChanged extends Interrupted {}
 
+/** Abgemeldet, geräumt oder alles gelöscht: der Lauf rührt nichts mehr an, auch nicht den Abgleichsstand. */
+class Superseded extends Interrupted {}
+
+/** Wofür ein Lauf gilt: Konto, Bestand (owner_id) und Räumungsstand. */
+interface Binding {
+  me: string
+  uid: string
+  epoch: string | null
+}
+
+const holds = ({ me, uid, epoch }: Binding): boolean =>
+  readEpoch() === epoch && readSyncOwner() === me && storedUser()?.id === me && (readSyncState().pool ?? me) === uid
+
 const AREA_OF = Object.fromEntries(SERIES_AREAS.map((a) => [KIND_OF[a], a])) as Record<string, SeriesArea>
 
 const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesPulled: 0, conflicts: [], reason })
@@ -197,8 +216,8 @@ export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
   return withSyncLock(() => syncUnlocked(target))
 }
 
-/** Sperre für Abgleich und Entscheidungen; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher. */
-function withSyncLock<T>(run: () => Promise<T>): Promise<T> {
+/** Sperre für Abgleich, Entscheidungen und den Beitritt zu einem Team; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher. */
+export function withSyncLock<T>(run: () => Promise<T>): Promise<T> {
   const locks = typeof navigator !== 'undefined' ? (navigator as Navigator & { locks?: LockManager }).locks : undefined
   if (!locks?.request) return run()
   return locks.request('kydon-sync', () => run()) as Promise<T>
@@ -220,11 +239,18 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
   // angemeldet ist; danach nur noch ihm.
   const owner = readSyncOwner()
   if (owner && owner !== me) return fail('other_account')
-  if (!owner) writeSyncOwner(me)
+  // Während der Antwort abgemeldet oder gewechselt.
+  if (storedUser()?.id !== me) return fail('unknown')
+  // Bis zum 22.12.2026 vergass das Abmelden, aus welchem Bestand die Daten stammen.
+  const strayed = owner === me && readSyncState().pool == null
+  claimStore(me)
+  const epoch = readEpoch() ?? renewEpoch()
+  const here = (): Binding => ({ me, uid: readSyncState().pool ?? me, epoch })
 
   // Dürfen gesundheitsnahe Angaben in diesem Lauf mit? Nur mit Einwilligung
   // auf dem Server. Wechselt die Antwort, liest der Lauf jeden Athleten neu.
   const consent = await resolveSensitiveConsent(supabase, me, auth.user?.email ?? null)
+  if (!holds(here())) return fail('unknown')
   // Keine Auskunft, obwohl die Angaben bisher mitgingen: diesen Lauf auslassen.
   if (consent == null && readSensitiveMode() === 'with') return fail('unknown')
   const ruleIn = (pool: string): SensitiveRule => sensitiveRule(consent, pool === me, readSensitiveMode() === 'without')
@@ -234,6 +260,7 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
   const { data: poolData, error: poolError } = await supabase.rpc('my_pool_owner')
   const uid: string = !poolError && typeof poolData === 'string' ? poolData : me
 
+  if (!holds(here())) return fail('unknown')
   const state = readSyncState()
   // Arbeitet dieses Gerät in einem Team, ist «keine Antwort» kein Austritt:
   // der Teambestand verliesse sonst wegen eines Serverfehlers das Gerät,
@@ -248,21 +275,25 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
     // Zuerst ins eigene Konto, was dort noch fehlt — vor allem Löschungen: sie
     // stehen in keiner Sicherung, und der Eintrag käme beim Zurückkehren wieder.
     // Wer seinen Bestand mitnimmt und nie abgeglichen hat, schickt dort nichts hin.
-    if (previous === me && (!carry || readSyncBase()?.pool === me) && countPending(target.read()) > 0) {
-      const last = await runIn(supabase, target, me, me, ruleIn(me))
+    // Ist die Herkunft unbekannt, geht nichts ins eigene Konto: es kann der Bestand eines Teams sein.
+    if (previous === me && !strayed && (!carry || readSyncBase()?.pool === me) && countPending(target.read()) > 0) {
+      const last = await runIn(supabase, target, { me, uid: me, epoch }, ruleIn(me))
       // Unlesbares im Konto hält niemanden auf: es bleibt dort liegen, die hiesige Fassung kommt in die Sicherung.
       if (last.reason === 'unknown') return last
     }
-    if (!carry && !(await leavePool(target, me, previous, state.lastSyncedAt))) return fail('unknown')
+    if (!carry && !(await leavePool(target, { me, uid: previous, epoch }, state.lastSyncedAt, strayed))) return fail('unknown')
     clearCarryChoice()
     poolSwitched = true
     // Gleich festhalten: nach einem Abbruch darf der Wechsel nicht ein zweites Mal räumen.
     writeSyncBase(emptyBase(uid))
     writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null })
+  } else if (!poolError) {
+    // Kein Wechsel: eine Wahl von einem Beitritt, der nicht zustande kam, gilt nicht für den nächsten.
+    clearCarryChoice()
   }
 
   try {
-    const report = await runIn(supabase, target, me, uid, ruleIn(uid))
+    const report = await runIn(supabase, target, { me, uid, epoch }, ruleIn(uid))
     return { ...report, poolSwitched }
   } catch (error) {
     if (!(error instanceof PoolChanged)) throw error
@@ -272,19 +303,20 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
 }
 
 /** Ein ganzer Lauf gegen einen Bestand. Wechselt der Bestand dabei, wirft er {@link PoolChanged}. */
-async function runIn(supabase: SupabaseClient, target: SyncTarget, me: string, uid: string, rule: SensitiveRule): Promise<SyncReport> {
+async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Binding, rule: SensitiveRule): Promise<SyncReport> {
   // Ab dem ersten Schreibvorgang können dort Angaben von diesem Gerät liegen.
   if (rule === 'with') writeSensitiveMode('with')
-  const run = new Run(supabase, target, me, uid, rule)
+  const run = new Run(supabase, target, binding, rule)
   let settled = false
   try {
     for (let round = 0; round < ROUNDS && !settled; round++) settled = await run.round()
   } catch (error) {
     if (!(error instanceof Interrupted)) throw error
-    run.saveState(false)
+    if (holds(binding)) run.saveState(false)
     if (error instanceof PoolChanged) throw error
     return { ...run.counts(), ok: false, reason: 'unknown' }
   }
+  if (!holds(binding)) return { ...run.counts(), ok: false, reason: 'unknown' }
   run.saveState(settled)
   const counts = run.counts()
   if (!settled) return { ...counts, ok: false, reason: 'unknown' }
@@ -301,15 +333,18 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, me: string, u
  *
  * Das Sichern braucht einen Augenblick. Kam in der Zwischenzeit etwas dazu, gilt
  * die Sicherung nicht und wird erneuert; geräumt wird ohne Wartepunkt nach der Prüfung.
+ *
+ * `strayed`: niemand weiss, aus welchem Bestand die Daten stammen. Dann bleibt alles in der Sicherung.
  */
-async function leavePool(target: SyncTarget, me: string, previous: string, lastSyncedAt: string | null): Promise<boolean> {
-  for (let attempt = 0; attempt < 5; attempt++) {
+async function leavePool(target: SyncTarget, binding: Binding, lastSyncedAt: string | null, strayed: boolean): Promise<boolean> {
+  const { me, uid: previous } = binding
+  for (let attempt = 0; attempt < 5 && holds(binding); attempt++) {
     const saved = readSyncBase()
     const store = target.read()
     const unsent = unsentOnly(store, saved?.pool === previous ? saved : null, previous === me ? undefined : { since: lastSyncedAt })
     const at = new Date().toISOString()
-    if (unsent && !(await keepUnsent({ at, count: unsent.count, user: me, owner: printOf(previous) }, unsent.data))) return false
-    if (target.read() === store) {
+    if (unsent && !(await keepUnsent({ at, count: unsent.count, user: me, owner: strayed ? '' : printOf(previous) }, unsent.data))) return false
+    if (holds(binding) && target.read() === store) {
       target.switchPool()
       return true
     }
@@ -337,7 +372,11 @@ interface PushPlan {
 }
 
 class Run {
+  private readonly me: string
+  private readonly uid: string
   private readonly base: SyncBase
+  /** Es gibt keinen gemeinsamen Stand: noch nie abgeglichen, oder er ging mit einer Räumung verloren. */
+  private unsure: boolean
   private readonly device = deviceId()
   private pushed = 0
   private pulled = 0
@@ -352,13 +391,15 @@ class Run {
   constructor(
     private readonly supabase: SupabaseClient,
     private readonly target: SyncTarget,
-    private readonly me: string,
-    private readonly uid: string,
+    private readonly binding: Binding,
     private readonly rule: SensitiveRule,
   ) {
+    this.me = binding.me
+    this.uid = binding.uid
     this.withSensitive = rule === 'with'
     const saved = readSyncBase()
-    this.base = saved?.pool === uid ? saved : emptyBase(uid)
+    this.unsure = saved?.pool !== this.uid
+    this.base = saved?.pool === this.uid ? saved : emptyBase(this.uid)
     // Eine neuere App liest womöglich, was die ältere liegen lassen musste.
     if (this.base.schema !== CURRENT_SCHEMA_VERSION) {
       this.base.schema = CURRENT_SCHEMA_VERSION
@@ -381,7 +422,13 @@ class Run {
     })
   }
 
+  /** Vor jedem Vergleichen und jedem Schreiben: gilt dieser Lauf noch? */
+  private check(): void {
+    if (!holds(this.binding)) throw new Superseded()
+  }
+
   private save(): void {
+    this.check()
     // Ohne gespeicherten gemeinsamen Stand nicht schreiben: der nächste Lauf
     // hielte die eigenen Zeilen für fremde.
     if (!writeSyncBase(this.base)) throw new Interrupted()
@@ -493,6 +540,7 @@ class Run {
       if (pool !== this.uid) throw new PoolChanged()
     }
 
+    this.check()
     const plan = this.reconcile({ heads, contents, delta, past, history: new Set(history), full, purgedThrough, revision, legacy })
     const clean = await this.push(plan)
     return clean && !plan.repeat
@@ -519,6 +567,15 @@ class Run {
     const state = readSyncState()
     const store = this.separate(stored, heads, contents, legacy)
     const pending = { ...state.deleted }
+    if (this.unsure) {
+      // Mit dem Gerätespeicher ging womöglich eine Vormerkung verloren. Die Marke
+      // sagt nicht, ob die Löschung schon oben war: lebt der Athlet dort, fragt der Abgleich.
+      for (const m of stored.deletions) {
+        const head = heads.get(m.id)
+        if (m.area === 'person' && m.gone && head && !head.deleted_at && !stored.athletes.some((a) => a.id === m.id)) pending[m.id] ??= m.at
+      }
+    }
+    const adopted = Object.fromEntries(Object.entries(pending).filter(([id]) => !(id in state.deleted)))
     let deletions = store.deletions
     const now = new Date().toISOString()
 
@@ -579,7 +636,7 @@ class Run {
           return []
         })
       }
-      const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread })
+      const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure })
       base.series[raw.id] = plan.base
       if (this.rule === 'strip') {
         // Räumen: jede Zeile, an der dort noch etwas Zurückgehaltenes steht — auch, wenn sich sonst nichts geändert hat.
@@ -630,7 +687,9 @@ class Run {
         yielding.set(id, athlete)
         continue
       }
-      if (head && !head.deleted_at && this.uid === this.me && !seen && isFreshSetup(athlete)) {
+      // Was schon einmal abgeglichen war, ist nicht frisch — es hat nur seinen gemeinsamen Stand verloren.
+      const fresh = state.lastSyncedAt == null || athlete.createdAt > state.lastSyncedAt
+      if (head && !head.deleted_at && this.uid === this.me && !seen && fresh && isFreshSetup(athlete)) {
         yielding.set(id, athlete)
         continue
       }
@@ -828,14 +887,13 @@ class Run {
 
     base.conflicts = conflicts
     if (base.cursor != null || !repeat) base.cursor = input.delta.reduce((max, r) => Math.max(max, r.revision), Math.max(input.revision, base.cursor ?? 0))
-    try {
-      this.save()
-    } catch (error) {
+    if (!writeSyncBase(base)) {
       // Und umgekehrt: ohne gemeinsamen Stand gälte das Geholte als hier entstanden.
       if (written !== stored) this.target.write(stored)
-      throw error
+      throw new Interrupted()
     }
-    writeSyncState({ ...readSyncState(), pool: this.uid, deleted: stillPending(readSyncState().deleted, state.deleted, pending), conflicts: this.counts().conflicts })
+    this.unsure = false
+    writeSyncState({ ...readSyncState(), pool: this.uid, deleted: { ...adopted, ...stillPending(readSyncState().deleted, state.deleted, pending) }, conflicts: this.counts().conflicts })
     return { documents, tombstones, series, embedded, repeat }
   }
 
@@ -875,6 +933,7 @@ class Run {
     const missed = new Set<string>()
 
     for (const t of plan.tombstones) {
+      this.check()
       const { data, error } = await supabase
         .from('athlete_documents')
         .update({ deleted_at: t.at, device_id: this.device })
@@ -900,6 +959,7 @@ class Run {
     for (const [id, old] of plan.embedded) if (!(await this.pushSeries(id, plan.series.get(id) ?? [], old))) clean = false
 
     for (const d of plan.documents) {
+      this.check()
       const payload = { owner_id: uid, athlete_id: d.id, schema_version: CURRENT_SCHEMA_VERSION, document: d.document, device_id: this.device, ...(d.revive ? { deleted_at: null } : {}) }
       const table = supabase.from('athlete_documents')
       /*
@@ -938,6 +998,7 @@ class Run {
     let clean = true
     const known = (base.series[athleteId] ??= {})
     for (const batch of batches(this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes)) {
+      this.check()
       const { data, error } = await supabase.rpc('push_series', {
         p_owner: uid,
         p_rows: batch.map((p) => ({
@@ -1202,7 +1263,8 @@ export async function resolveConflict(target: SyncTarget, conflict: Pick<Conflic
 }
 
 function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 'area' | 'id'>, choice: Choice): boolean {
-  if (isWriteLocked()) return false
+  // Über den Bestand eines anderen Kontos entscheidet niemand hier.
+  if (isWriteLocked() || storeIsForeign()) return false
   const base = readSyncBase()
   const c = base?.conflicts.find((x) => conflictKey(x) === conflictKey(which))
   if (!base || !c) return false

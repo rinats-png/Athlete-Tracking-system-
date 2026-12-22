@@ -2291,7 +2291,7 @@
     "newerVersion": "I kontot finns data från en nyare KYDON-version. De lämnas orörda. Uppdatera appen så visas de här.",
     "plans": "Två träningsplaner pågår samtidigt. Båda finns kvar — välj vilken som ska fortsätta.",
     "openPlans": "Till planerna",
-    "unsent": "När data byttes fanns poster som inte var synkroniserade. De är sparade på den här enheten."
+    "unsent": "På den här enheten finns en sparad kopia med poster som inte synkroniseras."
   },
   "quickStart": {
     "title": "Kör direkt — utan plan",

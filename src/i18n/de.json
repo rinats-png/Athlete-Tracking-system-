@@ -2291,7 +2291,7 @@
     "newerVersion": "Im Konto liegen Daten aus einer neueren KYDON-Version. Sie bleiben unberührt. Aktualisiere die App, damit sie hier erscheinen.",
     "plans": "Zwei Trainingspläne laufen gleichzeitig. Beide sind erhalten — wähle, welcher weiterläuft.",
     "openPlans": "Zu den Plänen",
-    "unsent": "Beim Wechsel des Bestands waren Einträge noch nicht übertragen. Sie sind auf diesem Gerät gesichert."
+    "unsent": "Auf diesem Gerät liegt eine Sicherung mit Einträgen, die nicht abgeglichen werden."
   },
   "quickStart": {
     "title": "Sofort los — ohne Plan",

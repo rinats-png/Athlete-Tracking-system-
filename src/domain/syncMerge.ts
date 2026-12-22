@@ -1,5 +1,6 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
 import {
+  DELETIONS_KEEP,
   DOC_AREAS,
   arrange,
   entriesOf,
@@ -150,7 +151,7 @@ export function decide(
   base: Shared | undefined,
   mm?: DeletionMark,
   tm?: DeletionMark,
-  /** Der Server trägt keine Marken (Stand einer älteren App): was fehlt, ist gelöscht. */
+  /** Dem Server fehlen Marken (Stand einer älteren App, volle Liste): was fehlt, ist gelöscht. */
   trustAbsence = false,
 ): Verdict {
   if (mine && theirs) {
@@ -243,6 +244,12 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
   const serverMarks = new Map(theirMarks)
   for (const [key, mark] of mineMarks) if (docMark(mark)) serverMarks.set(key, newerMark(mark, theirMarks.get(key))!)
   for (const [key, mark] of theirMarks) localMarks.set(key, newerMark(mineMarks.get(key), mark)!)
+  // Ist die Liste dort voll, kann die Marke zu einer Löschung schon verdrängt
+  // sein. Was gemeinsam da war und dort fehlt, ist dann gelöscht.
+  const trustAbsence = options.trustAbsence || (base !== undefined && theirMarks.size >= DELETIONS_KEEP)
+  const there = new Set(DOC_AREAS.flatMap((area) => [...entriesOf(remote, area).keys()].map((id) => `${area}/${id}`)))
+  /** Noch nicht im Konto: hier gelöscht, dort noch da — oder hier zurückgeholt, dort noch gelöscht. */
+  const open = (m: DeletionMark) => (m.gone ? there.has(markKey(m)) : theirMarks.get(markKey(m))?.gone === true)
 
   const report = (area: RecordArea, id: string, v: Verdict) => {
     if (!v.conflict) return
@@ -263,7 +270,7 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
     for (const id of new Set([...m.keys(), ...t.keys()])) {
       const key = `${area}/${id}`
       const theirs = t.get(id)
-      const v = decide(area, m.get(id), theirs, base?.[key], mineMarks.get(key), theirMarks.get(key), options.trustAbsence)
+      const v = decide(area, m.get(id), theirs, base?.[key], mineMarks.get(key), theirMarks.get(key), trustAbsence)
       if (v.local) localOut.set(id, v.local)
       if (v.server) serverOut.set(id, v.server)
       if (theirs) nextBase[key] = sharedOf(area, theirs, v.conflict ? (isFieldArea(area) && v.conflict.fields.length > 0 ? v.conflict.fields : [OPEN]) : [])
@@ -293,8 +300,8 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
   const insightState = joinInsights(own.insightState, remote.insightState)
   const createdAt = own.createdAt < remote.createdAt ? own.createdAt : remote.createdAt
   return {
-    local: { ...local, audit, insightState, createdAt, deletions: packMarks(localMarks.values()) },
-    server: { ...server, audit, insightState, createdAt, deletions: packMarks(serverMarks.values()) },
+    local: { ...local, audit, insightState, createdAt, deletions: packMarks(localMarks.values(), open, docMark) },
+    server: { ...server, audit, insightState, createdAt, deletions: packMarks(serverMarks.values(), open) },
     base: nextBase,
     conflicts,
   }

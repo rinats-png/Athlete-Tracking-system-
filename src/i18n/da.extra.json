@@ -4727,6 +4727,8 @@
     },
     "unsent_one": "Den {{date}} skiftede denne enhed til andre data. Én post var endnu ikke synkroniseret. Den findes kun her: Gem den som fil, så kan den importeres i de tidligere data.",
     "unsent_other": "Den {{date}} skiftede denne enhed til andre data. {{count}} poster var endnu ikke synkroniseret. De findes kun her: Gem dem som fil, så kan de importeres i de tidligere data.",
+    "unsentUnknown_one": "På denne enhed lå en gemt kopi fra {{date}} med én post. Det vides ikke, hvilken konto den hører til. Den er derfor ikke overtaget og synkroniseres ikke. Er den din, så gem den som fil og importér den i din profil.",
+    "unsentUnknown_other": "På denne enhed lå en gemt kopi fra {{date}} med {{count}} poster. Det vides ikke, hvilken konto den hører til. Den er derfor ikke overtaget og synkroniseres ikke. Er den din, så gem den som fil og importér den i din profil.",
     "unsentSave": "Gem som fil",
     "unsentDrop": "Kassér",
     "unsentAsk": "Vil du virkelig kassere? Det kan ikke fortrydes.",

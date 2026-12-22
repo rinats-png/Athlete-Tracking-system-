@@ -2291,7 +2291,7 @@
     "newerVersion": "I kontoen ligger data fra en nyere KYDON-version. De forbliver urørte. Opdater appen for at se dem her.",
     "plans": "To træningsplaner kører samtidig. Begge er bevaret — vælg, hvilken der fortsætter.",
     "openPlans": "Til planerne",
-    "unsent": "Da data skiftede, var nogle poster ikke synkroniseret. De er gemt på denne enhed."
+    "unsent": "På denne enhed ligger en gemt kopi med poster, der ikke synkroniseres."
   },
   "quickStart": {
     "title": "Kom i gang nu — uden plan",
