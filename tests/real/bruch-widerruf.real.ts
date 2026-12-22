@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { SENSITIVE_CONSENT_VERSION } from '../../src/lib/sensitiveConsent'
-import { abgleichen, abmelden, aktiver, anmelden, befinden, bestand, einwilligen, geraet, geraetKurz, koerper, messen, ruhe, syncStand, tagebuch, type Geraet } from './geraet'
+import { emptyData } from '../../src/lib/store/schema'
+import { abgleichen, abmelden, aktiver, anmelden, befinden, bestand, einwilligen, geraet, geraetKurz, koerper, messen, ruhe, syncStand, type Geraet } from './geraet'
 import { bestandSetzen, fundstellen, haltestelle, laufZuEnde, nachgleichen, speicher } from './handgriffe'
-import { anfrage, ausfuehren, dbKurz, dokumente, festhalten, konto, reihen, sql, type Konto } from './stack'
+import { API, anfrage, ausfuehren, dbKurz, dokumente, festhalten, konto, reihen, sql, type Konto } from './stack'
 
 /**
  * Bruchversuche zum Widerruf (Art. 9 DSGVO) und zum Sichern: jemand meldet sich
@@ -36,6 +37,18 @@ const modus = (g: Geraet) => g.page.evaluate(() => localStorage.getItem('kydon.s
 const zurAnmeldung = async (g: Geraet) => {
   await g.page.getByRole('button', { name: 'Abmelden', exact: true }).click()
   await expect(g.page.locator('input[type=password]')).toBeVisible({ timeout: 30_000 })
+}
+
+/** Die Ersteinrichtung auf einem geleerten Gerät abschliessen: ein leerer, eingerichteter Bestand. */
+async function eingerichtet(g: Geraet) {
+  const leer = emptyData()
+  leer.athletes[0].profile.onboardingCompletedAt = new Date().toISOString()
+  await g.page.evaluate((s) => {
+    localStorage.setItem('kydon.intro', 'off')
+    localStorage.setItem('kydon.whatsnew.seen', '9999-12-31')
+    localStorage.setItem('kydon.mode', 'own')
+    localStorage.setItem('kydon.data.v1', s)
+  }, JSON.stringify(leer))
 }
 
 /** Konto A mit Einwilligung, Ruhepuls 48 und Schlaf 6,5 im Konto und auf dem Gerät. */
@@ -77,6 +90,49 @@ test('W1 offener Widerruf von A (ohne Netz), abgemeldet, B meldet sich an: die E
   expect.soft((await aktiver(g)).profile.restingHr, 'das Gerät behält die Angaben').toBe(48)
 })
 
+test('W1b wie W1, aber B löscht den fremden Bestand vom Gerät und arbeitet weiter: der offene Widerruf von A trifft B nicht', async ({ browser }) => {
+  const { k: a, g } = await mitGesundheit(browser, 'w1c')
+  const b = await konto('w1d')
+  await einwilligungVon(b)
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  g.netz = false
+  await g.page.getByTestId('sensitive-withdraw').click()
+  await expect(g.page.getByTestId('sensitive-setting-state')).toHaveAttribute('data-state', 'withdrawn', { timeout: 30_000 })
+  await zurAnmeldung(g)
+  await anmelden(g, b)
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await g.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
+  await g.page.getByRole('button', { name: 'Ja, löschen' }).click()
+  await expect.poll(async () => ((await bestand(g))?.athletes ?? []).some((x) => x.profile.restingHr === 48)).toBe(false)
+  await nachgleichen(g)
+  await nachgleichen(g)
+  await stand('w1b', [a, b], g)
+  expect.soft(nachweis(b)?.gilt, 'der Widerruf von A wurde für B eingetragen').toBe(true)
+  // Ob A den Widerruf nachholen kann, hängt am Gerät; im Konto A darf ihn niemand anders bestätigt haben.
+  expect.soft(nachweis(a)?.geraeumt ?? null, 'für A als geräumt vermerkt, ohne dass es geschah').toBeNull()
+})
+
+test('W1c wie W1, aber B entscheidet auf diesem Gerät selbst über die eigene Einwilligung: der offene Widerruf von A geht dabei nicht verloren', async ({ browser }) => {
+  const { k: a, g } = await mitGesundheit(browser, 'w1e')
+  const b = await konto('w1f')
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  g.netz = false
+  await g.page.getByTestId('sensitive-withdraw').click()
+  await expect(g.page.getByTestId('sensitive-setting-state')).toHaveAttribute('data-state', 'withdrawn', { timeout: 30_000 })
+  await zurAnmeldung(g)
+  await anmelden(g, b)
+  await einwilligen(g)
+  const beiB = nachweis(b)
+  await abmelden(g)
+  await anmelden(g, a)
+  await nachgleichen(g)
+  await nachgleichen(g)
+  await stand('w1c', [a, b], g, { beiB })
+  expect.soft(beiB?.gilt, 'die Einwilligung von B kommt an').toBe(true)
+  expect.soft(nachweis(a)?.gilt, 'der Widerruf von A ging verloren').toBe(false)
+  expect.soft(gesundheit(a), 'nach dem Widerruf steht im Konto A nichts Gesundheitsnahes mehr').toEqual([])
+})
+
 test('W2 offene Einwilligung von A (ohne Netz), abgemeldet, B meldet sich an: für B wird nichts eingetragen', async ({ browser }) => {
   const [a, b] = [await konto('w2a'), await konto('w2b')]
   const g = await neu(browser, 'Gerät')
@@ -114,7 +170,7 @@ const STELLEN = {
 for (const [wo, trifft] of Object.entries(STELLEN))
   for (const wechsel of ['Abmelden', 'zweites Konto', 'Gerät leeren'] as const)
     test(`W3 Widerruf, dann ${wechsel}, während geräumt wird (${wo})`, async ({ browser }) => {
-      const nr = `w3-${wo.split(' ')[1].toLowerCase()}-${wechsel.split(' ')[0].toLowerCase()}`
+      const nr = `w3-${wo.split(' ')[1].toLowerCase()}-${{ Abmelden: 'ab', 'zweites Konto': 'konto', 'Gerät leeren': 'leer' }[wechsel]}`
       const { k: a, g } = await mitGesundheit(browser, nr)
       const b = await konto(`${nr}-b`)
       if (wechsel === 'zweites Konto') {
@@ -152,6 +208,8 @@ for (const [wo, trifft] of Object.entries(STELLEN))
         await abmelden(g)
       }
       await anmelden(g, a)
+      // Ein geleertes Gerät gleicht erst nach der Ersteinrichtung ab; bis dahin bleibt der Rest im Konto.
+      if (wechsel === 'Gerät leeren') await eingerichtet(g)
       await nachgleichen(g)
       await nachgleichen(g)
       await stand(nr, [a, b], g, { zwischen, status: await g.page.getByTestId('sync-status').getAttribute('data-state', { timeout: 5_000 }).catch(() => null) })
@@ -189,6 +247,11 @@ test('W5 Gerät leeren im zweiten Reiter, während im ersten Ungesendetes eines 
   // Der Augenblick zwischen «Inhalt gesichert» und «vermerkt» dauert hier vier Sekunden.
   await g.context.addInitScript(() => {
     const put = IDBObjectStore.prototype.put
+    const setItem = Storage.prototype.setItem
+    Storage.prototype.setItem = function (k: string, v: string) {
+      if (k === 'kydon.unsent.v1') setItem.call(localStorage, 'pruef.verweis', `${localStorage.getItem('pruef.verweis') ?? ''} ${Date.now()}:${v.length}`)
+      return setItem.call(this, k, v)
+    }
     IDBObjectStore.prototype.put = function (value: unknown, key?: IDBValidKey) {
       if (typeof key === 'string' && key.startsWith('unsent:') && localStorage.getItem('pruef.langsam')) {
         const tx = this.transaction
@@ -209,13 +272,15 @@ test('W5 Gerät leeren im zweiten Reiter, während im ersten Ungesendetes eines 
   g.netz = false
   await bestandSetzen(g, { name: 'Vera Vorgaengerin', notes: 'VERTRAULICH-Pflaume' })
   await messen(g, 3000)
+  // Ohne Einwilligung bleibt der Schlaf auf dem Gerät: er steht nur hier und muss gesichert werden, wenn der Athlet geht.
+  await befinden(g, { schlaf: 6.5 })
   await abgleichen(g)
   const id = (await bestand(g)).activeAthleteId
-  await messen(g, 3100)
-  await tagebuch(g, { notiz: 'VERTRAULICH-Tagebuch' })
   // Ein anderes Gerät löscht den Athleten.
   expect((await anfrage(k.token, 'PATCH', `/rest/v1/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.${id}`, { deleted_at: new Date().toISOString(), device_id: 'anderes-geraet' })).status).toBeLessThan(300)
   const zweiter = await g.context.newPage()
+  // Der zweite Reiter gleicht nicht selbst ab: sonst liefe das Sichern dort und stürbe mit dem Verlassen der Seite.
+  await zweiter.route(`${API}/rest/**`, (route) => route.abort('internetdisconnected'))
   await zweiter.goto('/profil', { waitUntil: 'domcontentloaded' })
   await expect(zweiter.getByTestId('sign-out-wipe')).toBeVisible({ timeout: 20_000 })
   await zweiter.getByTestId('sign-out-wipe').click()
@@ -224,14 +289,18 @@ test('W5 Gerät leeren im zweiten Reiter, während im ersten Ungesendetes eines 
   g.netz = true
   await g.page.getByTestId('sync-panel').getByRole('button', { name: 'Jetzt abgleichen' }).click()
   await expect.poll(() => zweiter.evaluate(() => localStorage.getItem('pruef.sichert')), { timeout: 40_000, intervals: [50], message: 'Ausgangslage: es wird gesichert' }).not.toBeNull()
+  await g.page.evaluate(() => { (window as unknown as { lebt: boolean }).lebt = true })
   await zweiter.getByTestId('sign-out-wipe-confirm').click()
+  const geleert = Date.now()
   await expect(zweiter.locator('input[type=password]')).toBeVisible({ timeout: 40_000 })
   await zweiter.waitForTimeout(7_000)
   await laufZuEnde(zweiter)
+  const lebt = await g.page.evaluate(() => (window as unknown as { lebt?: boolean }).lebt === true)
   const alles = await speicher(zweiter)
   const reste = Object.fromEntries(['Vera Vorgaengerin', 'VERTRAULICH'].map((m) => [m, fundstellen(alles, m)]).filter(([, wo]) => wo.length > 0))
   const verweise = JSON.parse(alles['local:kydon.unsent.v1'] ?? '[]') as unknown[]
-  festhalten('w5', { reste, verweise, schluessel: Object.keys(alles), datenbank: dbKurz(k.id) })
+  const zeiten = { ersterReiterLief: lebt, sichert: alles['local:pruef.sichert'], geleert, verweis: alles['local:pruef.verweis'] ?? null }
+  festhalten('w5', { zeiten, reste, verweise, schluessel: Object.keys(alles), datenbank: dbKurz(k.id) })
   expect.soft(reste, 'nach dem Leeren liegt der alte Bestand wieder auf dem Gerät').toEqual({})
   expect.soft(verweise, 'ein Verweis auf eine Sicherung blieb zurück').toEqual([])
 })

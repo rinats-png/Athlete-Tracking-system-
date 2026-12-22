@@ -796,6 +796,10 @@ async function zweiAthleten(g: Geraet): Promise<[string, string]> {
 }
 async function athletLoeschen(g: Geraet, name: string): Promise<void> {
   await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  // Grosse Teams: die Liste zeigt nur eine Seite, gefunden wird über die Suche.
+  await expect(g.page.getByRole('button', { name: 'Athlet löschen' }).first()).toBeVisible({ timeout: 60_000 })
+  const suche = g.page.getByTestId('roster-search')
+  if (await suche.count()) await suche.fill(name)
   await person(g, name).getByRole('button', { name: 'Athlet löschen' }).click()
   await person(g, name).getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
   await expect.poll(async () => (await bestand(g)).athletes.some((x) => x.name === name), { timeout: 30_000 }).toBe(false)
@@ -1110,7 +1114,11 @@ test('22 Athlet gelöscht, vor dem Abgleich ab- und wieder angemeldet: er kehrt 
   await abgleichen(a)
   // «Abmelden» beendet die Sitzungen aller Geräte dieses Kontos (Vorgabe des Anmeldedienstes): B meldet sich neu an.
   b.netz = true
+  // Der Knopf ist bedienbar, bis die Antwort des Anmeldedienstes da ist: erst danach nachsehen.
+  const antwort = b.page.waitForResponse((r) => r.url().includes('/auth/v1/user') && r.request().method() === 'GET', { timeout: 30_000 })
   await b.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await antwort
+  await b.page.waitForTimeout(1_000)
   const sitzungB = await expect(b.page.getByTestId('sync-panel').getByRole('button', { name: 'Jetzt abgleichen' })).toBeEnabled({ timeout: 8_000 }).then(() => 'gilt weiter', () => 'beendet')
   if (sitzungB === 'beendet') {
     await b.page.goto('/', { waitUntil: 'domcontentloaded' })

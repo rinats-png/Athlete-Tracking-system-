@@ -22,7 +22,7 @@ import { MERGE_ROOM } from '@/domain/listLimit'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 51
+export const CURRENT_SCHEMA_VERSION = 52
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -2680,6 +2680,13 @@ export const MIGRATIONS: Migration[] = [
       deletions: data.deletions ?? [],
       athletes: (data.athletes ?? []).map((athlete: any) => ({ ...athlete, deletions: athlete?.deletions ?? deletionsFromAudit(athlete) })),
     }),
+  },
+  {
+    from: 51,
+    to: 52,
+    describe: 'Das eigene Profil trägt nach der Trennung vom Teambestand eine Kennung «own-…» (domain/ownProfile.ts). Die Form bleibt gleich; die Fassung steigt, damit ältere Apps einen solchen Bestand nicht für einen Teambestand halten',
+    // Umbenannt wird hier nichts: wer ein Profil ist, sagt die Person, und verschieben kann es nur der Server.
+    run: (data: any) => ({ ...data, version: 52 }),
   },
 ]
 
