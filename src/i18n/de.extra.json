@@ -4766,8 +4766,18 @@
       "blocked": "Nicht geändert: Dieser Bestand gehört zu einem anderen Konto.",
       "failed": "Der bisherige Bestand liess sich nicht sichern. Es wurde nichts verändert. Schaffe Platz auf dem Gerät und versuche es noch einmal."
     },
+    "gone": {
+      "shown": "«{{name}}» ist nicht mehr in deinem Bestand, zum Beispiel auf einem anderen Gerät gelöscht. Was du hier noch einträgst, kommt zu niemand anderem. Es bleibt als Sicherung auf diesem Gerät.",
+      "unnamed": "Diese Person",
+      "absent": "Die Eingabe für {{names}} gehört zu niemandem mehr in deinem Bestand.",
+      "unsure": "Für wen diese Eingabe war, ist nicht mehr zu erkennen. Prüfe, wer gewählt ist, tippe auf «Weiter» und trage sie dort neu ein.",
+      "blocked": "Nicht geändert: Diese Person ist nicht mehr in deinem Bestand.",
+      "next": "Weiter mit {{name}}",
+      "go": "Weiter"
+    },
     "unsentStore": "Am {{date}} hat auf diesem Gerät ein anderes Konto begonnen. Dein Bestand liegt seither als Sicherung hier, Einträge: {{count}}. Was schon abgeglichen war, kommt aus deinem Konto zurück. Für alles andere speichere die Sicherung als Datei und importiere sie im Profil.",
     "unsentEntered": "Am {{date}} eingetragen, als dieses Gerät nichts in den Bestand speichern konnte, weil er zu einem anderen Konto gehörte. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie in deinem Bestand.",
+    "unsentGone": "Am {{date}} eingetragen für eine Person, die nicht mehr in deinem Bestand war. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie im Profil, wenn du sie behalten willst.",
     "unsentSave": "Als Datei speichern",
     "unsentDrop": "Verwerfen",
     "unsentAsk": "Wirklich verwerfen? Das lässt sich nicht zurücknehmen.",

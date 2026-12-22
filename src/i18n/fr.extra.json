@@ -4766,8 +4766,18 @@
       "blocked": "Aucune modification : ces données appartiennent à un autre compte.",
       "failed": "Impossible de sauvegarder les données actuelles. Rien n’a été modifié. Libère de la place sur l’appareil et réessaie."
     },
+    "gone": {
+      "shown": "« {{name}} » ne fait plus partie de tes données, par exemple parce que cette personne a été supprimée sur un autre appareil. Ce que tu saisis encore ici n’est attribué à personne d’autre. C’est conservé dans une copie sur cet appareil.",
+      "unnamed": "Cette personne",
+      "absent": "La saisie pour {{names}} ne correspond plus à personne dans tes données.",
+      "unsure": "Impossible de savoir pour qui était cette saisie. Vérifie qui est sélectionné, touche « Continuer » et saisis-la de nouveau.",
+      "blocked": "Aucune modification : cette personne ne fait plus partie de tes données.",
+      "next": "Continuer avec {{name}}",
+      "go": "Continuer"
+    },
     "unsentStore": "Le {{date}}, un autre compte a commencé sur cet appareil. Depuis, tes données s’y trouvent dans une copie, entrées : {{count}}. Ce qui était déjà synchronisé revient depuis ton compte. Pour le reste, enregistre la copie dans un fichier et importe-la dans ton profil.",
     "unsentEntered": "Saisi le {{date}}, alors que cet appareil ne pouvait rien enregistrer parce que ses données appartenaient à un autre compte. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans tes propres données.",
+    "unsentGone": "Saisi le {{date}} pour une personne qui ne faisait plus partie de tes données. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans ton profil si tu veux les garder.",
     "unsentSave": "Enregistrer dans un fichier",
     "unsentDrop": "Supprimer",
     "unsentAsk": "Vraiment supprimer ? C’est irréversible.",

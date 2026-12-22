@@ -26,6 +26,9 @@ export type Foreign = null | 'store' | 'window'
 /** Was aus der letzten abgewiesenen Eingabe wurde: gesichert, nicht gesichert, oder es gab nichts zu sichern. */
 export type Refused = null | 'kept' | 'lost' | 'blocked'
 
+/** Warum eine Eingabe abgewiesen wurde: fremder Bestand, oder die gemeinte Person gibt es hier nicht mehr (`domain/goneAthletes.ts`). */
+export type RefusedFor = 'foreign' | 'gone'
+
 export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
   // Abmelden lädt die App neu: das Konto dieses Reiters steht beim Start fest.
   const [openedBy] = useState(() => {
@@ -45,6 +48,7 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
 
   const [foreign, setForeign] = useState<Foreign>(foreignNow)
   const [refused, setRefused] = useState<Refused>(null)
+  const [refusedGone, setRefusedGone] = useState<Refused>(null)
   useEffect(() => {
     const check = () => {
       const now = foreignNow()
@@ -67,18 +71,21 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
 
   const running = useRef<Promise<void>>(Promise.resolve())
   const refuse = useCallback(
-    (before: StoredData, next: StoredData) => {
+    (before: StoredData, next: StoredData, reason: RefusedFor = 'foreign') => {
       setForeign(foreignNow())
       const owner = readSyncOwner()
+      const say = reason === 'gone' ? setRefusedGone : setRefused
+      // Jede Abweisung ist eine neue Antwort, auch wenn sie gleich ausfällt.
+      say(null)
       // Nacheinander: jede Eingabe baut auf der Sicherung der vorigen auf.
       running.current = running.current
         .then(() => import('./foreignKeep'))
-        .then((m) => m.keepEntered(openedBy, owner, before, next))
+        .then((m) => m.keepEntered(openedBy, owner, before, next, reason))
         .catch(() => 'lost' as const)
-        .then(setRefused)
+        .then(say)
     },
     [foreignNow, openedBy],
   )
 
-  return { foreign, foreignNow, refused, refuse, refusing: running }
+  return { foreign, foreignNow, refused, refusedGone, setRefusedGone, refuse, refusing: running }
 }

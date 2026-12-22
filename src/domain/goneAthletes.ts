@@ -1,0 +1,100 @@
+import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import { emptyAthlete } from '@/lib/store/schema'
+import { isBlankPlaceholder } from '@/lib/store/placeholder'
+import { ownProfileOf } from './accountAreas'
+
+/**
+ * Wer aus dem Bestand verschwunden ist, während dieser Reiter offen war, ohne
+ * dass es hier jemand wollte: auf einem anderen Gerät oder in einem anderen
+ * Fenster gelöscht, oder mit dem Teambestand gegangen.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: War es die gewählte Person, rückte still die
+ * erste der Liste nach. Eine offene Eingabe blieb stehen, und «Speichern» legte
+ * den Wert der einen bei der anderen ab.
+ *
+ * Deshalb wechselt die App die Person nie von selbst. Gezeigt wird weiter die,
+ * die gemeint war, bis jemand weitergeht. Was für sie noch eingetragen wird,
+ * nimmt der Bestand nicht an; es liegt danach als Sicherung da
+ * (`lib/store/foreignKeep.ts`).
+ *
+ * Nur im Arbeitsspeicher: der Bestand, der Abgleich und jeder Export kennen
+ * diese Personen nicht mehr. Rein: kein React, kein Speicher.
+ */
+export interface Gone {
+  /** Der zuletzt bekannte Stand, auch derer, die gerade nicht gewählt waren (Gruppentest, Kiosk). */
+  people: StoredAthlete[]
+  /** Wen dieser Reiter weiter zeigt. */
+  shown: string | null
+  /**
+   * Der leere Platzhalter eines frischen Geräts ist mehreren Personen gewichen.
+   * Gezeigt wird schon der neue Bestand. Eine Eingabe, die noch auf demselben
+   * Bildschirm steht, hat aber niemand für eine davon begonnen. Gilt, bis
+   * jemand weitergeht oder den Bildschirm wechselt.
+   */
+  unsure: string | null
+  /** Für wen zuletzt eine Eingabe abgewiesen wurde. */
+  last: string[]
+}
+
+export const NOBODY: Gone = { people: [], shown: null, unsure: null, last: [] }
+
+const has = (store: StoredData, id: string) => store.athletes.some((a) => a.id === id)
+
+/** Name und was eine Messung zum Einordnen braucht: die Angaben selbst gehören einem Bestand, der dieses Gerät verlassen hat. */
+const bareOf = (a: StoredAthlete): StoredAthlete => {
+  const blank = emptyAthlete(a.id)
+  const { onboardingCompletedAt, sex, birthDate } = a.profile
+  return { ...blank, name: a.name, isSelf: a.isSelf, createdAt: a.createdAt, consent: a.consent, profile: { ...blank.profile, onboardingCompletedAt, sex, birthDate } }
+}
+
+/** Wer die Stelle der gewählten Person einnimmt, wenn es sie nicht mehr gibt: im eigenen Bereich das eigene Profil. */
+export const nextActive = (athletes: StoredAthlete[], role: StoredData['role']): string => ((role === 'solo' ? ownProfileOf(athletes) : null) ?? athletes.find((a) => !a.archived) ?? athletes[0]).id
+
+/** Nach einem Schreibvorgang, den hier niemand ausgelöst hat. `bare`: der ganze Bestand hat das Gerät verlassen. */
+export function departed(gone: Gone, before: StoredData, after: StoredData, bare = false): Gone {
+  const left = before.athletes.filter((a) => !has(after, a.id))
+  const people = [...gone.people.filter((p) => !has(after, p.id) && !left.some((a) => a.id === p.id)), ...left].map((a) => (bare ? bareOf(a) : a))
+  const still = (id: string | null) => (id != null && !has(after, id) ? id : null)
+  const active = left.find((a) => a.id === before.activeAthleteId)
+  const last = gone.last.filter((id) => !has(after, id))
+  if (gone.shown != null || !active) return people.length === 0 ? NOBODY : { people, shown: still(gone.shown), unsure: still(gone.unsure), last }
+  if (!isBlankPlaceholder(active)) return { people, shown: active.id, unsure: null, last }
+  const clear = after.athletes.length < 2 || (after.role === 'solo' && ownProfileOf(after.athletes) != null)
+  return { people, shown: null, unsure: clear ? null : active.id, last }
+}
+
+/** Der Bestand, wie ihn dieser Reiter zeigt: mit der Person, die er noch zeigt. */
+export function shownStore(store: StoredData, gone: Gone): StoredData {
+  const person = gone.people.find((p) => p.id === gone.shown)
+  return person ? { ...store, athletes: [...store.athletes, person], activeAthleteId: person.id } : store
+}
+
+/** Der Bestand, auf dem eine Eingabe rechnet: mit allen, für die sie gemeint sein kann. */
+export function aimedStore(store: StoredData, gone: Gone): StoredData {
+  if (gone.people.length === 0) return store
+  return { ...store, athletes: [...store.athletes, ...gone.people], activeAthleteId: gone.shown ?? gone.unsure ?? store.activeAthleteId }
+}
+
+/** Eine Person, von der nur noch die Kennung bekannt ist (laufende Einheit nach dem Neuladen). */
+export const withPerson = (gone: Gone, id: string): Gone => (gone.people.some((p) => p.id === id) ? gone : { ...gone, people: [...gone.people, emptyAthlete(id)] })
+
+/**
+ * Trennt, was eine Handlung in den Bestand schreibt, von dem, was sie für eine
+ * verschwundene Person einträgt. `next: null`: für den Bestand ist nichts dabei.
+ */
+export function splitGone(store: StoredData, gone: Gone, wanted: StoredData): { next: StoredData | null; refused: { before: StoredData; next: StoredData } | null; gone: Gone } {
+  if (gone.people.length === 0) return { next: wanted, refused: null, gone }
+  const strays = wanted.athletes.filter((a) => !has(store, a.id) && gone.people.some((p) => p.id === a.id))
+  const rest = wanted.athletes.filter((a) => !strays.includes(a))
+  const athletes = rest.length === store.athletes.length && rest.every((a, i) => a === store.athletes[i]) ? store.athletes : rest
+  const next = { ...wanted, athletes, activeAthleteId: athletes.some((a) => a.id === wanted.activeAthleteId) ? wanted.activeAthleteId : store.activeAthleteId }
+  const same = (Object.keys(next) as (keyof StoredData)[]).every((key) => next[key] === store[key])
+  const changed = strays.filter((a) => !gone.people.includes(a))
+  if (changed.length === 0) return { next: same ? null : next, refused: null, gone }
+  const people = gone.people.map((p) => changed.find((a) => a.id === p.id) ?? p)
+  return {
+    next: same ? null : next,
+    refused: { before: { ...store, athletes: gone.people }, next: { ...store, athletes: people } },
+    gone: { ...gone, people, last: changed.map((a) => a.id) },
+  }
+}

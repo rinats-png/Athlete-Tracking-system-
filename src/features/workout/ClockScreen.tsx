@@ -134,7 +134,7 @@ export function ClockScreen() {
     const rounds = result?.rounds ?? clockRoundsDone(active, state, data?.amrapRounds ?? 0)
     const reps = result ? totalReps(result) : null
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!back) logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note: extra?.note })
+    if (!back && !logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note: extra?.note })) return
     run.clear()
     if (back) {
       navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps } } })

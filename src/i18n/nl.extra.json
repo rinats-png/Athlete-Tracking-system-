@@ -4766,8 +4766,18 @@
       "blocked": "Niets gewijzigd: deze gegevens horen bij een ander account.",
       "failed": "Van de huidige gegevens kon geen kopie worden gemaakt. Er is niets gewijzigd. Maak ruimte vrij op het apparaat en probeer het opnieuw."
     },
+    "gone": {
+      "shown": "‘{{name}}’ staat niet meer in je gegevens, bijvoorbeeld omdat deze persoon op een ander apparaat is verwijderd. Wat je hier nog invoert, komt bij niemand anders terecht. Het blijft als kopie op dit apparaat staan.",
+      "unnamed": "Deze persoon",
+      "absent": "De invoer voor {{names}} hoort bij niemand meer in je gegevens.",
+      "unsure": "Het is niet meer te zien voor wie deze invoer was. Kijk wie er gekozen is, tik op ‘Verder’ en voer het daar opnieuw in.",
+      "blocked": "Niets gewijzigd: deze persoon staat niet meer in je gegevens.",
+      "next": "Verder met {{name}}",
+      "go": "Verder"
+    },
     "unsentStore": "Op {{date}} is op dit apparaat een ander account begonnen. Sindsdien staan je gegevens hier als kopie, items: {{count}}. Wat al gesynchroniseerd was, komt terug uit je account. Sla de kopie voor al het andere op als bestand en importeer die in je profiel.",
     "unsentEntered": "Ingevoerd op {{date}}, toen dit apparaat niets kon opslaan omdat de gegevens bij een ander account hoorden. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je eigen gegevens.",
+    "unsentGone": "Ingevoerd op {{date}} voor een persoon die niet meer in je gegevens stond. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je profiel als je ze wilt bewaren.",
     "unsentSave": "Opslaan als bestand",
     "unsentDrop": "Verwijderen",
     "unsentAsk": "Echt verwijderen? Dit kan niet ongedaan worden gemaakt.",

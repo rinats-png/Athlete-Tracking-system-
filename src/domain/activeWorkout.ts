@@ -51,6 +51,11 @@ export interface ActiveWorkout {
    * Verwerfen zurück. Ihre Laufzeit zählt weiter. Nie tiefer als eine Stufe.
    */
   parent?: ActiveWorkout
+  /**
+   * Mit wem sie begonnen hat: für diese Person wird sie gespeichert, auch wenn
+   * inzwischen jemand anders gewählt ist. Fehlt bei älteren Zwischenständen.
+   */
+  athleteId?: string
 }
 
 export const WORKOUT_KINDS: readonly WorkoutKind[] = ['plan', 'free', 'run', 'clock', 'camera']
@@ -105,6 +110,7 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     ...(num(o.lastActiveAt) ? { lastActiveAt: o.lastActiveAt } : {}),
     ...(validPlannedMin(o.plannedMin) ? { plannedMin: o.plannedMin } : {}),
     ...parentOf(o.parent),
+    ...(typeof o.athleteId === 'string' && o.athleteId ? { athleteId: o.athleteId } : {}),
   }
 }
 

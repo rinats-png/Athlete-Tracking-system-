@@ -1,12 +1,14 @@
 import { entered, entriesIn, withEntered } from '@/domain/unsent'
 import { printOf, readSyncState } from '@/lib/supabase/syncState'
 import type { StoredData } from './localStore'
+import type { RefusedFor } from './foreignStore'
 import { keepUnsent, readUnsent, unsentData } from './unsent'
 
 /**
  * Sichern, was mit einem fremden Bestand auf dem Gerät zu tun hat
- * (`foreignStore.ts`): abgewiesene Eingaben und den Bestand selbst. Nachgeladen,
- * sobald hier ein fremder Bestand liegt.
+ * (`foreignStore.ts`): abgewiesene Eingaben und den Bestand selbst. Ebenso, was
+ * jemand für eine Person einträgt, die es hier nicht mehr gibt
+ * (`domain/goneAthletes.ts`). Nachgeladen, sobald es so weit sein könnte.
  */
 
 /** Welche Sicherung dieser Reiter führt — auch nach dem Neuladen dieselbe. */
@@ -24,10 +26,11 @@ const openCopy = (at?: string): string | null => {
 let kept: { at: string; data: StoredData; saved: boolean } | null = null
 
 /** Die Eingabe für `user` sichern. `blocked`: es war keine, nur gelöscht oder umgestellt. */
-export async function keepEntered(user: string | null, owner: string | null, before: StoredData, next: StoredData): Promise<'kept' | 'lost' | 'blocked'> {
+export async function keepEntered(user: string | null, owner: string | null, before: StoredData, next: StoredData, reason: RefusedFor): Promise<'kept' | 'lost' | 'blocked'> {
+  const kind = reason === 'gone' ? 'gone' : 'entered'
   const more = entered(before, next, user === owner)
   if (!more) return 'blocked'
-  const listed = (at: string) => readUnsent(user).some((c) => c.at === at && c.kind === 'entered')
+  const listed = (at: string) => readUnsent(user).some((c) => c.at === at && c.kind === kind)
   if (!kept) {
     const at = openCopy()
     const earlier = at && listed(at) ? await unsentData(at) : null
@@ -38,7 +41,7 @@ export async function keepEntered(user: string | null, owner: string | null, bef
   const data = open ? withEntered(open.data, more) : more
   const at = open?.at ?? new Date().toISOString()
   const pool = user === owner ? readSyncState().pool : null
-  const saved = user != null && (await keepUnsent({ at, count: entriesIn(data), user, owner: printOf(pool ?? user), kind: 'entered' }, data))
+  const saved = user != null && (await keepUnsent({ at, count: entriesIn(data), user, owner: printOf(pool ?? user), kind }, data))
   kept = { at, data, saved: saved || (open?.saved ?? false) }
   if (saved) openCopy(at)
   return saved ? 'kept' : 'lost'

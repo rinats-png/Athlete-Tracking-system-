@@ -22,6 +22,7 @@ import {
 import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, mergeDocuments, settleShared, sharedDocument, sharedOf, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
+import { nextActive } from '@/domain/goneAthletes'
 import { dropUnsent, keepUnsent, readUnsent, type UnsentCopy } from '@/lib/store/unsent'
 import { carriesSeries, stripSeries } from './series'
 import { meansSignedOut } from './authError'
@@ -29,6 +30,7 @@ import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { markCleared, pushPending, resolveSensitiveConsent, type ConsentState } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
 import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
+import { deviceId } from './device'
 import { storedUser } from './session'
 import { claimStore, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, writeSyncState, type LegacyState } from './syncState'
 
@@ -99,24 +101,6 @@ import { claimStore, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoc
 // braucht `markAthleteDeleted` schon im Startpaket, der Abgleich selbst wird
 // erst nachgeladen.
 export { readSyncState, markAthleteDeleted, onSyncStateChange, type SyncState } from './syncState'
-
-/**
- * Kennung dieses Geräts: erkennt die eigenen Zeilen wieder, wenn die Antwort
- * auf einen Schreibvorgang verloren ging.
- */
-function deviceId(): string {
-  try {
-    const key = 'kydon.device'
-    let id = localStorage.getItem(key)
-    if (!id) {
-      id = Math.random().toString(36).slice(2, 10)
-      localStorage.setItem(key, id)
-    }
-    return id
-  } catch {
-    return ''
-  }
-}
 
 export interface SyncReport {
   ok: boolean
@@ -996,7 +980,7 @@ class Run {
     // Ein Bestand ohne Athleten ist nicht darstellbar: dann ein leerer.
     if (athletes.length === 0) athletes = [emptyAthlete()]
     if (changed || deletions !== stored.deletions || athletes.length !== store.athletes.length) {
-      const activeAthleteId = athletes.some((a) => a.id === store.activeAthleteId) ? store.activeAthleteId : athletes[0].id
+      const activeAthleteId = athletes.some((a) => a.id === store.activeAthleteId) ? store.activeAthleteId : nextActive(athletes, store.role)
       // Nicht dauerhaft gespeichert (Speicher voll): dann darf der gemeinsame
       // Stand nicht behaupten, dieses Gerät habe die neuen Einträge.
       if (!this.target.write({ ...store, athletes, activeAthleteId, deletions })) {
@@ -1493,7 +1477,7 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
     }
     const rest = store.athletes.filter((a) => a.id !== c.id)
     const athletes = rest.length > 0 ? rest : [emptyAthlete()]
-    return finish({ ...store, athletes, activeAthleteId: athletes.some((a) => a.id === store.activeAthleteId) ? store.activeAthleteId : athletes[0].id, deletions: remark(store.deletions, 'person', [c.id], [], at) })
+    return finish({ ...store, athletes, activeAthleteId: athletes.some((a) => a.id === store.activeAthleteId) ? store.activeAthleteId : nextActive(athletes, store.role), deletions: remark(store.deletions, 'person', [c.id], [], at) })
   }
 
   const index = store.athletes.findIndex((a) => a.id === c.athleteId)

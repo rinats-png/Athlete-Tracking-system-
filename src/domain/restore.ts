@@ -1,6 +1,7 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { emptyAthlete } from '@/lib/store/schema'
+import { withdrawnLists } from './health'
 import { ATHLETE_FIELDS, LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, twinKey, valueOf, withList, type Entry, type FieldArea, type ListArea } from './syncRecords'
 
 /**
@@ -10,7 +11,8 @@ import { ATHLETE_FIELDS, LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, l
  * steht, verschwindet; Gelöschtes und Geändertes kommt nur zurück, wenn es
  * jemand ausdrücklich auswählt. Tage, Körperwerte, Profil und Pläne werden
  * dabei ergänzt: später Dazugekommenes bleibt, von der Sicherung kommen ihre
- * Angaben. Einwilligungen kommen für vorhandene Athleten nie aus einer Datei.
+ * Angaben. Einwilligungen kommen für vorhandene Athleten nie aus einer Datei,
+ * und zu einer widerrufenen Gesundheitskategorie bietet sie nichts an.
  *
  * Die Löschmarken führt der Speicher nach (`markDeletions`): was hier wieder
  * auftaucht, gilt damit auch für andere Geräte als ausdrücklich zurückgeholt.
@@ -112,7 +114,9 @@ export function planRestore(
     const gone = new Set(mine.deletions.filter((m) => m.gone).map(markKey))
     compare(mine.id, 'profile', '', mine.profile as unknown as Entry, theirs.profile as unknown as Entry, false)
     compare(mine.id, 'athlete', '', mine as unknown as Entry, theirs as unknown as Entry, false)
+    const closed = withdrawnLists(mine.health)
     for (const area of LIST_AREAS) {
+      if (closed.has(area)) continue
       const own = entriesOf(mine, area)
       const days = area === 'diary' ? new Map([...own.values()].map((e) => [e.day, e])) : null
       const twins = TWINS.has(area) ? new Map([...own.values()].map((e) => [twinKey(e), e])) : null

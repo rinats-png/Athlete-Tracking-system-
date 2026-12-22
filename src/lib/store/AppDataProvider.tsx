@@ -80,8 +80,9 @@ import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
 import { adoptOwnership, claimStore, forgetSharedState, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 import { dropUnsent, forgetUnsent, setAside } from './unsent'
-import { handOverActiveWorkout } from '@/lib/activeWorkout'
+import { handOverActiveWorkout, readActiveWorkout, workoutPerson } from '@/lib/activeWorkout'
 import { useForeignStore, type Foreign, type Refused } from './foreignStore'
+import { NOBODY, aimedStore, departed, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
@@ -212,9 +213,9 @@ export interface AppDataValue {
   /** Diesen Plan fortsetzen; ein anderer laufender pausiert (`continueBlock`). */
   continueTrainingBlock: (id: string) => void
   /** Eine geplante Einheit als erledigt eintragen: Block und Tagebuch (Last) in einem Schritt. */
-  completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: SetLogEntry[]; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null }) => void
+  completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: SetLogEntry[]; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null }) => boolean
   /** Freies Training (ohne Termin im Plan): Einheit ins Tagebuch, Sätze ins Trainingslog. Hakt keinen Termin ab. */
-  logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: SetLogEntry[]; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string }) => void
+  logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: SetLogEntry[]; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string }) => boolean
   /** Aktivitäten aus einem Import übernehmen; schon vorhandene (gleiche Kennung) bleiben, wie sie sind. Gibt die Zahl neuer zurück. */
   importActivities: (list: StoredActivity[]) => number
   /** Einheiten aus Strong/Hevy übernehmen; schon vorhandene (gleiche Kennung) bleiben unberührt. Gibt die Zahl der neuen zurück. */
@@ -243,7 +244,8 @@ export interface AppDataValue {
    * nur Kennzahlen, fest «nicht validiert», neueste zuerst, höchstens 200.
    */
   motionEntries: StoredMotionEntry[]
-  saveMotionEntry: (entry: StoredMotionEntry) => void
+  /** Gibt zurück, ob der Bestand ihn angenommen hat. */
+  saveMotionEntry: (entry: StoredMotionEntry) => boolean
   deleteMotionEntry: (id: string) => void
   /**
    * Individuelle Kalibrierungen der Kamera (R12.7, ab Version 49): jüngste
@@ -399,6 +401,12 @@ export interface AppDataValue {
   foreign: Foreign
   /** Was aus der letzten abgewiesenen Eingabe wurde. */
   refused: Refused
+  /** Wer verschwunden ist, während dieser Reiter offen war (`domain/goneAthletes.ts`), und was aus der letzten Eingabe für so jemanden wurde. */
+  gone: Gone
+  refusedGone: Refused
+  /** Weiter mit der Person, die jetzt im Bestand gewählt ist. */
+  settle: () => void
+  screenOpened: () => void
   /**
    * Eigenen Bestand beginnen: der fremde wird für sein Konto auf dem Gerät
    * gesichert, erst danach ist der Speicher frei. `false`: nichts verändert.
@@ -427,7 +435,7 @@ export interface AppDataValue {
 }
 
 /** Woher eine neue Einheit im Trainingslog stammt, wenn sie nicht dort eingetippt wurde. */
-type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'> & { data?: unknown }
+type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path' | 'athleteId'> & { data?: unknown }
 
 /**
  * Die Tagebuch-Art einer neuen Einheit: Lauf und Uhr sind Ausdauer, eine
@@ -517,7 +525,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    */
   const [initial] = useState(() => loadData())
   const [seeding] = useState(() => mode === 'demo' && isUntouched(initial.data))
-  const [store, setStore] = useState<StoredData>(() => (seeding ? buildDemoData() : mode === 'demo' ? repairDemoTexts(initial.data) : initial.data))
+  const [stored, setStore] = useState<StoredData>(() => (seeding ? buildDemoData() : mode === 'demo' ? repairDemoTexts(initial.data) : initial.data))
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**
    * Bericht des Ladens. Ein zweiter Tab kann ihn ändern: schreibt dort eine
@@ -535,10 +543,31 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * den Stand fest, sobald er geschrieben ist, nicht erst, sobald er
    * gerendert ist.
    */
-  const storeRef = useRef<StoredData>(store)
+  const storeRef = useRef<StoredData>(stored)
   /** Der Stand beim Start; in der Demo die eben angelegten Beispieldaten. */
-  const [start] = useState(store)
-  const { foreign, foreignNow, refused, refuse, refusing } = useForeignStore(mode, storeRef)
+  const [start] = useState(stored)
+  const { foreign, foreignNow, refused, refusedGone, setRefusedGone, refuse, refusing } = useForeignStore(mode, storeRef)
+  /** Wer verschwunden ist, während dieser Reiter offen war (`domain/goneAthletes.ts`). */
+  const [gone, setGoneState] = useState<Gone>(NOBODY)
+  const goneRef = useRef(gone)
+  const setGone = useCallback((next: Gone) => {
+    if (next === goneRef.current) return
+    // Vorab laden: gebraucht wird es vielleicht erst ohne Netz.
+    if (next.people.length > 0) void import('./foreignKeep').catch(() => undefined)
+    goneRef.current = next
+    setGoneState(next)
+  }, [])
+  /** Jemand hat entschieden, für wen es weitergeht. Was noch offen ist, bleibt zuordenbar. */
+  const settle = useCallback(() => {
+    setRefusedGone(null)
+    if (goneRef.current.people.length > 0) setGone({ ...goneRef.current, shown: null, unsure: null, last: [] })
+  }, [setGone, setRefusedGone])
+  /** Ein neuer Bildschirm: was dort steht, ist für die Person begonnen, die er zeigt. */
+  const screenOpened = useCallback(() => {
+    if (goneRef.current.shown == null) settle()
+  }, [settle])
+  /** Was die Ansichten zeigen. Bestand, Abgleich und Export nehmen `stored`. */
+  const store = useMemo(() => shownStore(stored, gone), [stored, gone])
   const [recoveredAt, setRecoveredAt] = useState<string | null>(null)
   /** Der Speichertext, auf dem `storeRef` steht. Weicht er ab, hat ein anderer Tab geschrieben. */
   const lastRawRef = useRef<string | null | undefined>(undefined)
@@ -563,6 +592,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // auch nicht über seine noch zurückgehaltene Zweitschrift (R11.13).
       dropPendingBackup()
       const empty = emptyData()
+      setGone(NOBODY)
       storeRef.current = empty
       setStore(empty)
       return
@@ -577,11 +607,12 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // Unlesbares nicht übernehmen — und nichts darüberschreiben, was dieser
     // Tab nicht gelesen hat: lieber der eigene, bekannte Stand.
     if (outcome.absent || outcome.unavailable) return
-    const activeId = storeRef.current.activeAthleteId
+    const activeId = goneRef.current.shown ?? storeRef.current.activeAthleteId
     const data = outcome.data.athletes.some((a) => a.id === activeId) ? { ...outcome.data, activeAthleteId: activeId } : outcome.data
+    setGone(departed(goneRef.current, storeRef.current, data))
     storeRef.current = data
     setStore(data)
-  }, [])
+  }, [setGone])
 
   /**
    * Der Stand, auf dem ein Schreibvorgang aufbaut. Das `storage`-Ereignis
@@ -592,6 +623,21 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     if (raw !== lastRawRef.current) adoptExternal(raw)
     return storeRef.current
   }, [adoptExternal])
+
+  /** Der Stand, auf dem eine Eingabe rechnet: auch mit denen, die es im Bestand nicht mehr gibt. */
+  const aimed = useCallback(() => {
+    const now = latest()
+    return aimedStore(now, goneRef.current)
+  }, [latest])
+  /** Für wen eine laufende Einheit gespeichert wird: für den, mit dem sie begonnen hat. */
+  const traineeOf = useCallback((id: string | undefined): string => {
+    if (!id) return aimed().activeAthleteId
+    // Nach dem Neuladen ist von einer gelöschten Person nur noch die Kennung bekannt.
+    if (!aimed().athletes.some((a) => a.id === id)) setGone(withPerson(goneRef.current, id))
+    return id
+  }, [aimed, setGone])
+  /** Ob der Bestand Eingaben für diese Person annimmt. */
+  const accepts = useCallback((id: string) => foreignNow() == null && storeRef.current.athletes.some((a) => a.id === id), [foreignNow])
 
   /**
    * Wiederherstellung nach einer Räumung des Gerätespeichers.
@@ -664,7 +710,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * Abgleich nur die Herkunft geklärt und am Bestand nichts geändert hat.
    */
   useEffect(() => {
-    if (mode === 'demo' || isUntouched(store)) return
+    if (mode === 'demo' || isUntouched(stored)) return
     claimStore()
     const follow = () => {
       // Hat sie den neueren Stand (Quote voll), liess sich hier nicht alles
@@ -676,11 +722,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     }
     follow()
     return onSyncStateChange(follow)
-  }, [mode, store, rejected, latest])
+  }, [mode, stored, rejected, latest])
 
   useEffect(() => {
     if (seeding) {
-      if (!persist(store) && !isWriteLocked()) setStorageBlocked(true)
+      if (!persist(stored) && !isWriteLocked()) setStorageBlocked(true)
     }
     // Nur beim Moduswechsel, nicht bei jeder Änderung.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -710,23 +756,39 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   /** Zählt Schreibvorgänge, damit ein spät fertiger Rückfall keine veraltete Marke setzt. */
   const writeGen = useRef(0)
   const commitStore = useCallback(
-    (next: StoredData, options?: { plain: true }): boolean => {
+    (next: StoredData, options?: { plain: true; bare?: boolean }): boolean => {
       // Die eine Stelle, an der jeder Schreibweg vorbeikommt: in den Bestand
       // eines anderen Kontos schreibt niemand (`foreignStore.ts`). Der Abgleich
       // prüft selbst, für wen er läuft, und hat nichts zu sichern.
-      if (options?.plain ? mode !== 'demo' && storeIsForeign() : foreignNow()) {
-        const now = storeRef.current
-        if (options?.plain) return false
-        if (next.athletes === now.athletes && next.testDays === now.testDays && next.branding === now.branding) {
-          // Nur die Ansicht: ein anderer Athlet, der andere Bereich. Sie gilt für diese Sitzung.
-          storeRef.current = next
-          setStore(next)
-        } else refuse(now, next)
-        return false
+      const now = storeRef.current
+      if (options?.plain) {
+        if (mode !== 'demo' && storeIsForeign()) return false
+        // Hier verschwindet jemand, ohne dass es jemand an diesem Reiter wollte.
+        const { shown } = goneRef.current
+        if (shown != null && next.athletes.some((a) => a.id === shown)) next = { ...next, activeAthleteId: shown }
+        setGone(departed(goneRef.current, now, next, options.bare))
+      } else {
+        // Und in den Bestand kommt niemand über eine Eingabe zurück, der dort
+        // gelöscht ist; sie landet aber auch bei niemand anderem.
+        const parts = splitGone(now, goneRef.current, next)
+        if (parts.refused) {
+          refuse(parts.refused.before, parts.refused.next, foreignNow() ? 'foreign' : 'gone')
+          setGone(parts.gone)
+        }
+        if (!parts.next) return false
+        next = parts.next
+        if (foreignNow()) {
+          if (next.athletes === now.athletes && next.testDays === now.testDays && next.branding === now.branding) {
+            // Nur die Ansicht: ein anderer Athlet, der andere Bereich. Sie gilt für diese Sitzung.
+            storeRef.current = next
+            setStore(next)
+          } else refuse(now, next)
+          return false
+        }
+        // Was eine Handlung gelöscht hat, bekommt hier seine Löschmarke. Der
+        // Abgleich und das Zurückspielen bringen ihre Marken selbst mit (`plain`).
+        next = markDeletions(now, next)
       }
-      // Was eine Handlung gelöscht hat, bekommt hier seine Löschmarke. Der
-      // Abgleich und das Zurückspielen bringen ihre Marken selbst mit (`plain`).
-      if (!options?.plain) next = markDeletions(storeRef.current, next)
       storeRef.current = next
       setStore(next)
       // Bei einem Bestand aus einer neueren Fassung wird bewusst nicht
@@ -758,7 +820,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       if (mode !== 'demo') scheduleBackup(next)
       return true
     },
-    [mode, persist, foreignNow, refuse],
+    [mode, persist, foreignNow, refuse, setGone],
   )
 
   /** Sicht auf den aktiven Athleten eines beliebigen Stands. */
@@ -785,6 +847,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   // Messdatum. Schreiben, Abgleich und Export nehmen weiter den Bestand.
   const athletesView = useMemo(() => store.athletes.map(athleteAtMeasurementAge), [store.athletes])
   const activeView = athleteAtMeasurementAge(active)
+  // Beim Zeichnen, nicht danach: ein Bildschirm kann sofort beim Öffnen eine Einheit beginnen.
+  workoutPerson(active.id)
 
   const data: AthleteData = useMemo(
     () => ({
@@ -811,17 +875,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       const entry: ValidatedAudit | null = event
         ? { ...event, id: newId(), at: new Date().toISOString() }
         : null
-      const source = latest()
-      const activeId = source.athletes.some((a) => a.id === source.activeAthleteId)
-        ? source.activeAthleteId
-        : source.athletes[0].id
+      const source = aimed()
       const next = update(viewOf(source))
 
       commitStore({
         ...source,
         branding: next.branding,
         athletes: source.athletes.map((athlete) =>
-          athlete.id === activeId
+          athlete.id === source.activeAthleteId
             ? {
                 ...athlete,
                 profile: next.profile,
@@ -834,7 +895,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         ),
       })
     },
-    [commitStore],
+    [commitStore, aimed],
   )
 
   const recordResult = useCallback<AppDataValue['recordResult']>(
@@ -842,7 +903,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       const test = getTest(testSlug)
       if (!test) return null
 
-      const view = viewOf(latest())
+      const source = aimed()
+      const view = viewOf(source)
       const context = {
         bodyWeightKg: bodyWeightAt(view, performedAt),
         ageYears: ageAt(view.profile.birthDate, performedAt),
@@ -884,9 +946,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         label: test.name.de,
       })
       // Nicht angenommen: die Eingabe bleibt stehen, der Hinweis sagt, wo sie liegt.
-      return foreignNow() ? null : result
+      return accepts(source.activeAthleteId) ? result : null
     },
-    [commitAthlete, latest, foreignNow],
+    [commitAthlete, aimed, accepts],
   )
 
 
@@ -903,10 +965,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       update: (current: StoredFocus[]) => StoredFocus[],
       event: { action: ValidatedAudit['action']; id: string },
     ) => {
-      const source = latest()
-      const activeId = source.athletes.some((a) => a.id === source.activeAthleteId)
-        ? source.activeAthleteId
-        : source.athletes[0].id
+      const source = aimed()
       const entry: ValidatedAudit = {
         id: newId(),
         at: new Date().toISOString(),
@@ -918,7 +977,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       commitStore({
         ...source,
         athletes: source.athletes.map((athlete) =>
-          athlete.id === activeId
+          athlete.id === source.activeAthleteId
             ? {
                 ...athlete,
                 focuses: keepWithin(update(athlete.focuses), athlete.focuses.length, FOCUS_HARD_LIMIT),
@@ -928,7 +987,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         ),
       })
     },
-    [commitStore],
+    [commitStore, aimed],
   )
 
   /** Fest über die Lebensdauer: ein laufender Abgleich hält ihn über mehrere Zeichnungen. */
@@ -941,7 +1000,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Branding und Exportdatum bleiben, sie gehören dem Gerät.
         const current = latest()
         void clearRestorePoints()
-        commitStore({ ...emptyData(), role: current.role, branding: current.branding, lastExportAt: current.lastExportAt }, { plain: true })
+        commitStore({ ...emptyData(), role: current.role, branding: current.branding, lastExportAt: current.lastExportAt }, { plain: true, bare: true })
       },
     }),
     [commitStore, latest],
@@ -952,15 +1011,17 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       mode,
       data,
       role: store.role,
-      setRole: (role) => commitStore({ ...latest(), role }),
+      setRole: (role) => commitStore({ ...aimed(), role }),
       athletes: athletesView,
       activeAthleteId: active.id,
       switchAthlete: (id) => {
-        if (store.athletes.some((a) => a.id === id)) {
-          commitStore({ ...latest(), activeAthleteId: id })
+        if (stored.athletes.some((a) => a.id === id)) {
+          settle()
+          commitStore({ ...aimed(), activeAthleteId: id })
         }
       },
       switchArea: (area) => {
+        settle()
         const source = latest()
         if (area === 'coach') {
           commitStore({ ...source, role: 'coach', activeAthleteId: coachTarget(source.athletes, readCoachAthlete(), source.activeAthleteId) })
@@ -985,8 +1046,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Der jeweils letzte geschriebene Stand, nicht der zuletzt
         // gerenderte: zwei Athleten kurz hintereinander angelegt, und der
         // erste wäre sonst wieder weg.
-        const source = latest()
+        const source = aimed()
         const athlete = coachedAthlete(name)
+        if (activate) settle()
         // Ein neu angelegter Athlet wird sofort der aktive: alles andere wäre
         // ein zusätzlicher Klick für den einzigen sinnvollen nächsten Schritt.
         commitStore({
@@ -999,21 +1061,21 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // Mehrfachaufnahme: EIN Schreibvorgang, der aktive Athlet bleibt.
       addAthletes: (names, disciplineId) => {
         if (names.length === 0) return 0
-        const source = latest()
+        const source = aimed()
         commitStore({ ...source, athletes: [...source.athletes, ...names.map((name) => coachedAthlete(name, disciplineId))] })
         return names.length
       },
       renameAthlete: (id, name) =>
         commitStore({
-          ...latest(),
-          athletes: latest().athletes.map((a) =>
+          ...aimed(),
+          athletes: aimed().athletes.map((a) =>
             a.id === id ? { ...a, name: name.slice(0, 120) } : a,
           ),
         }),
       observations:
         store.athletes.find((a) => a.id === store.activeAthleteId)?.observations ?? [],
       addObservation: (entry) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) =>
@@ -1031,7 +1093,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       diary: store.athletes.find((a) => a.id === store.activeAthleteId)?.diary ?? [],
       saveDiaryEntry: (day, patch) => {
-        const current = latest()
+        const current = aimed()
         const now = new Date().toISOString()
         commitStore({
           ...current,
@@ -1065,7 +1127,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       diaryFields: store.athletes.find((a) => a.id === store.activeAthleteId)?.diaryFields ?? [],
       setDiaryFields: (fields) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) =>
@@ -1077,25 +1139,28 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       activities: store.athletes.find((a) => a.id === store.activeAthleteId)?.activities ?? [],
       shareCheckins: store.athletes.find((a) => a.id === store.activeAthleteId)?.shareCheckins ?? false,
       setShareCheckins: (on) => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, shareCheckins: on } : a)) })
       },
       importActivities: (list) => {
-        const current = latest()
-        const active = current.athletes.find((a) => a.id === current.activeAthleteId)
+        // Der eben gelaufene Lauf gehört zur laufenden Einheit, alles andere zur gewählten Person.
+        const run = readActiveWorkout()
+        const who = traineeOf(run && list.some((a) => a.id === `kydon-run-${run.startedAt}`) ? run.athleteId : undefined)
+        const current = aimed()
+        const active = current.athletes.find((a) => a.id === who)
         const have = new Set((active?.activities ?? []).map((a) => a.id))
         const fresh = list.filter((a) => !have.has(a.id))
         if (fresh.length === 0) return 0
         commitStore({
           ...current,
           athletes: current.athletes.map((a) =>
-            a.id === current.activeAthleteId ? { ...a, activities: [...a.activities, ...fresh].sort((x, y) => x.startedAt.localeCompare(y.startedAt)) } : a,
+            a.id === who ? { ...a, activities: [...a.activities, ...fresh].sort((x, y) => x.startedAt.localeCompare(y.startedAt)) } : a,
           ),
         })
         return fresh.length
       },
       importWorkouts: (list) => {
-        const current = latest()
+        const current = aimed()
         const active = current.athletes.find((a) => a.id === current.activeAthleteId)
         const have = new Set((active?.workouts ?? []).map((w) => w.id))
         const now = new Date().toISOString()
@@ -1106,16 +1171,17 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         return fresh.length
       },
       clearActivities: () => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, activities: [] } : a)) })
       },
       saveWorkout: (workout, opts) => {
-        const current = latest()
+        const who = traineeOf(opts?.origin?.athleteId)
+        const current = aimed()
         const now = new Date().toISOString()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => {
-            if (a.id !== current.activeAthleteId) return a
+            if (a.id !== who) return a
             const previous = a.workouts.find((w) => w.id === workout.id) ?? null
             const sessionId = workout.diarySessionId ?? previous?.diarySessionId ?? newId()
             // RPE ausdrücklich «nicht erfasst»: beim Sichern einer vergessenen
@@ -1148,15 +1214,15 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       planTemplates: store.athletes.find((a) => a.id === store.activeAthleteId)?.planTemplates ?? [],
       customExercises: store.athletes.find((a) => a.id === store.activeAthleteId)?.customExercises ?? [],
       saveCustomExercises: (list) => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, customExercises: keepWithin(list, a.customExercises.length, 50) } : a)) })
       },
       savePlanTemplates: (list) => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, planTemplates: keepWithin(list, a.planTemplates.length, 20) } : a)) })
       },
       saveTrainingBlock: (block) => {
-        const current = latest()
+        const current = aimed()
         const now = new Date().toISOString()
         commitStore({
           ...current,
@@ -1164,16 +1230,16 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         })
       },
       deleteTrainingBlock: (id) => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, trainingBlocks: a.trainingBlocks.filter((b) => b.id !== id) } : a)) })
       },
       continueTrainingBlock: (id) => {
-        const current = latest()
+        const current = aimed()
         const now = new Date().toISOString()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, trainingBlocks: continueBlock(a.trainingBlocks, id, now) } : a)) })
       },
       completePlannedSession: ({ blockId, sessionId, day, durationMin, rpe, kind, hr, feedback, pain, planDay, sets, swaps, title, substitutions, result }) => {
-        const current = latest()
+        const current = aimed()
         const now = new Date().toISOString()
         commitStore({
           ...current,
@@ -1198,14 +1264,16 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             return { ...a, diary, workouts: workout ? compactWorkoutsMotion([...a.workouts, workout]) : a.workouts, trainingBlocks: a.trainingBlocks.map((b) => (b.id === blockId ? withSubs({ ...b, completions: [...b.completions, completion], updatedAt: now }) : b)) }
           }),
         })
+        return accepts(current.activeAthleteId)
       },
       logFreeSession: ({ day, title, durationMin, rpe, kind, sets, result, note }) => {
-        const current = latest()
+        const who = traineeOf(readActiveWorkout()?.athleteId)
+        const current = aimed()
         const now = new Date().toISOString()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => {
-            if (a.id !== current.activeAthleteId) return a
+            if (a.id !== who) return a
             const diarySessionId = newId()
             // Die Notiz beginnt mit der Kennung «frei:Titel»; eine eigene Notiz hängt dahinter.
             const session = { id: diarySessionId, kind, durationMin, rpe, note: `frei:${title}${note?.trim() ? ` · ${note.trim()}` : ''}`.slice(0, 200), ...(result ?? {}) }
@@ -1217,10 +1285,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             return { ...a, diary, workouts: workout ? compactWorkoutsMotion([...a.workouts, workout]) : a.workouts }
           }),
         })
+        return accepts(who)
       },
       decisions: store.athletes.find((a) => a.id === store.activeAthleteId)?.decisions ?? [],
       saveDecision: (decision) => {
-        const current = latest()
+        const current = aimed()
         const now = new Date().toISOString()
         commitStore({
           ...current,
@@ -1233,7 +1302,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       cockpit: store.athletes.find((a) => a.id === store.activeAthleteId)?.cockpit ?? { sleepDropPct: 15, energyDropPct: 15, stressRisePct: 25, weightChangePctWeek: 1, adherenceBelow: 4, minCompletenessPct: 70 },
       saveCockpit: (patch) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, cockpit: { ...a.cockpit, ...patch } } : a)),
@@ -1241,7 +1310,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       motionEntries: store.athletes.find((a) => a.id === store.activeAthleteId)?.motionEntries ?? [],
       saveMotionEntry: (entry) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) =>
@@ -1250,37 +1319,38 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
               : a,
           ),
         })
+        return accepts(current.activeAthleteId)
       },
       deleteMotionEntry: (id) => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, motionEntries: (a.motionEntries ?? []).filter((m) => m.id !== id) } : a)) })
       },
       calibrations: store.athletes.find((a) => a.id === store.activeAthleteId)?.calibrations ?? [],
       saveCalibration: (record) => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, calibrations: keepCalibrations(a.calibrations ?? [], record) } : a)) })
       },
       deleteCalibration: (id) => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, calibrations: (a.calibrations ?? []).filter((c) => c.id !== id) } : a)) })
       },
       referenceReps: store.athletes.find((a) => a.id === store.activeAthleteId)?.referenceReps ?? [],
       saveReferenceReps: (record) => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, referenceReps: keepReferences(a.referenceReps ?? [], record) } : a)) })
       },
       deleteReferenceReps: (id) => {
-        const current = latest()
+        const current = aimed()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, referenceReps: (a.referenceReps ?? []).filter((r) => r.id !== id) } : a)) })
       },
       coachMaxAge: cleanMaxAgeSettings(store.athletes.find((a) => a.id === store.activeAthleteId)?.coachMaxAge ?? null),
       saveCoachMaxAge: (settings) => {
-        const current = latest()
+        const current = aimed()
         const clean = cleanMaxAgeSettings(settings)
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, coachMaxAge: clean } : a)) })
       },
       saveOwnBounds: (blockId, bounds) => {
-        const current = latest()
+        const current = aimed()
         const now = new Date().toISOString()
         const clean = cleanBounds(bounds)
         commitStore({
@@ -1294,7 +1364,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       insightState: store.athletes.find((a) => a.id === store.activeAthleteId)?.insightState ?? [],
       updateInsightState: (fn) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, insightState: fn(a.insightState ?? []) } : a)),
@@ -1302,14 +1372,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       meals: store.athletes.find((a) => a.id === store.activeAthleteId)?.meals ?? [],
       saveMeal: (meal) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, meals: [...a.meals.filter((m) => m.id !== meal.id), meal] } : a)),
         })
       },
       deleteMeal: (id) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, meals: a.meals.filter((m) => m.id !== id) } : a)),
@@ -1318,7 +1388,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       nutrition: store.athletes.find((a) => a.id === store.activeAthleteId)?.nutrition ?? { pal: 1.55, weightRateBand: null },
       health: store.athletes.find((a) => a.id === store.activeAthleteId)?.health ?? { consents: [], labs: [], symptoms: [], cycle: [], selfImage: [], meds: [], photos: [], trainingKcalPerDay: null, updatedAt: null },
       updateHealth: (fn) => {
-        const current = latest()
+        const current = aimed()
         // Der Zeitstempel wird HIER gesetzt, an der einen Stelle, durch die
         // jede Aenderung laeuft: der verschluesselte Abgleich braucht ihn fuer
         // Einwilligungen und Einstellungen, die selbst keinen tragen.
@@ -1330,7 +1400,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       peakWeeks: store.athletes.find((a) => a.id === store.activeAthleteId)?.peakWeeks ?? [],
       savePeakWeek: (week) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) =>
@@ -1353,21 +1423,21 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         return total
       },
       deletePeakWeek: (id) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, peakWeeks: a.peakWeeks.filter((w) => w.id !== id) } : a)),
         })
       },
       saveNutrition: (patch) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, nutrition: { ...a.nutrition, ...patch } } : a)),
         })
       },
       deleteWorkout: (id) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => {
@@ -1383,7 +1453,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         })
       },
       deleteObservation: (id) => {
-        const current = latest()
+        const current = aimed()
         commitStore({
           ...current,
           athletes: current.athletes.map((a) =>
@@ -1395,14 +1465,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       setConsent: (id, consent) =>
         commitStore({
-          ...latest(),
-          athletes: latest().athletes.map((a) => (a.id === id ? { ...a, consent } : a)),
+          ...aimed(),
+          athletes: aimed().athletes.map((a) => (a.id === id ? { ...a, consent } : a)),
         }),
       archiveAthlete: (id, archived) => {
         const remaining = store.athletes.filter((a) => a.id !== id && !a.archived)
         commitStore({
-          ...latest(),
-          athletes: latest().athletes.map((a) => (a.id === id ? { ...a, archived } : a)),
+          ...aimed(),
+          athletes: aimed().athletes.map((a) => (a.id === id ? { ...a, archived } : a)),
           // Wer den aktiven Athleten archiviert, soll nicht auf einem
           // ausgeblendeten Bestand stehen bleiben.
           activeAthleteId:
@@ -1414,6 +1484,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       deleteAthlete: (id) => {
         // Der letzte Athlet lässt sich nicht löschen — ein Bestand ohne
         // Athleten ist nicht darstellbar. Zum Leeren gibt es "alles löschen".
+        if (!stored.athletes.some((a) => a.id === id)) return settle()
         const rest = latest().athletes.filter((a) => a.id !== id)
         if (rest.length === 0) return
         // Für den Abgleich vormerken — sonst holt er den Athleten vom Server zurück.
@@ -1423,14 +1494,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         commitStore({
           ...latest(),
           athletes: rest,
-          activeAthleteId: id === active.id ? rest[0].id : store.activeAthleteId,
+          activeAthleteId: id === stored.activeAthleteId ? rest[0].id : stored.activeAthleteId,
         })
       },
       loadReport,
       bodyWeightAt: (iso) => bodyWeightAt(data, iso),
       saveProfile: (patch) =>
         commitAthlete((current) => ({ ...current, profile: { ...current.profile, ...patch } })),
-      saveBranding: (patch) => commitStore({ ...latest(), branding: { ...store.branding, ...patch } }),
+      saveBranding: (patch) => commitStore({ ...aimed(), branding: { ...store.branding, ...patch } }),
       saveBiometric: (entry) =>
         commitAthlete((current) =>
           upsertBiometric(current, { ...entry, id: newId(), createdAt: new Date().toISOString() }),
@@ -1447,7 +1518,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       recordForGroup: (testSlug, performedAt, values, conditions, method = null) => {
         const test = getTest(testSlug)
         if (!test) return 0
-        const source = latest()
+        const source = aimed()
         let written = 0
         const saved = new Set<string>()
         const athletes = source.athletes.map((athlete) => {
@@ -1455,9 +1526,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           if (!input || Object.keys(input).length === 0) return athlete
           // Unmögliche Werte erreichen den Bestand auf keinem Weg.
           if (Object.entries(input).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return athlete
+          const counts = accepts(athlete.id) ? 1 : 0
           // Doppeltes Speichern derselben Aktion: zählt als gespeichert, entsteht aber nicht neu.
           if (isRepeatSave(athlete.results, { testSlug, performedAt, values: input, attempts: [] })) {
-            written++
+            written += counts
             return athlete
           }
           const view = {
@@ -1495,7 +1567,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           }
           saved.add(athlete.id)
           result.reference = referenceStampOf(result, ratingContextOf(athlete.profile)) ?? undefined
-          written++
+          written += counts
           const entry: ValidatedAudit = {
             id: newId(),
             at: new Date().toISOString(),
@@ -1515,11 +1587,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         if (athletes.some((a, i) => a !== source.athletes[i])) {
           commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, performedAt.slice(0, 10)) })
         }
-        return foreignNow() ? 0 : written
+        return written
       },
       recordKioskResult: (athleteId, testSlug, performedAt, res, conditions, method = null) => {
         const test = getTest(testSlug)
-        const source = latest()
+        const source = aimed()
         const athlete = source.athletes.find((a) => a.id === athleteId)
         if (!test || !athlete || res.attempts.length === 0) return false
         if (Object.entries(res.values).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return false
@@ -1575,10 +1647,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
               : a,
           ),
         })
-        return foreignNow() == null
+        return accepts(athleteId)
       },
       setResultPhoto: (id, dataUrl) => {
-        const data = viewOf(latest())
+        const data = viewOf(aimed())
         const target = data.results.find((r) => r.id === id)
         if (!target) return
         commitAthlete(
@@ -1599,7 +1671,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         )
       },
       editResult: (id, patch) => {
-        const data = viewOf(latest())
+        const data = viewOf(aimed())
         const previous = data.results.find((r) => r.id === id)
         if (!previous) return null
         const test = getTest(previous.testSlug)
@@ -1644,7 +1716,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         return next
       },
       deleteResult: (id) => {
-        const data = viewOf(latest())
+        const data = viewOf(aimed())
         const removed = data.results.find((r) => r.id === id)
         commitAthlete((current) => removeResult(current, id), {
           action: 'deleted',
@@ -1655,7 +1727,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       testDays: store.testDays,
       saveTestDay: (day) => {
-        const current = latest()
+        const current = aimed()
         const exists = current.testDays.some((d) => d.id === day.id)
         commitStore({
           ...current,
@@ -1665,16 +1737,19 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         })
       },
       deleteTestDay: (id) => {
-        const current = latest()
+        const current = aimed()
         // Nur die Planung verschwindet. Die Messwerte des Tages liegen bei den
         // Athleten und bleiben — ein gelöschter Plan darf keine Daten mitnehmen.
         commitStore({ ...current, testDays: current.testDays.filter((d) => d.id !== id) })
       },
-      exportAthleteJson: (athleteId) => exportAthlete(storeRef.current, athleteId),
+      exportAthleteJson: (athleteId) => exportAthlete(aimed(), athleteId),
       importAthleteJson: (json) => {
         const outcome = importAthlete(json, latest())
         if (outcome.quarantine.length > 0) void import('./quarantine').then((m) => m.keepInQuarantine(outcome.quarantine))
-        if (outcome.ok && outcome.data) commitStore(outcome.data)
+        if (outcome.ok && outcome.data) {
+          setGone(NOBODY)
+          commitStore(outcome.data)
+        }
         return outcome
       },
       saveAssessment: (assessment) =>
@@ -1693,6 +1768,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }),
       resetAll: () => {
         const fresh = emptyData()
+        setGone(NOBODY)
         storeRef.current = fresh
         // Zuerst: ein Abgleich, der gerade läuft — auch in einem anderen Tab —,
         // hielte den leeren Bestand sonst für lauter gelöschte Angaben. Das
@@ -1713,6 +1789,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       foreign,
       refused,
+      gone,
+      refusedGone,
+      settle,
+      screenOpened,
       beginOwnStore: async () => {
         // Was noch unterwegs ist, zuerst: eine abgewiesene Eingabe, die Wiederherstellung beim Start.
         await Promise.all([refusing.current, recovering.current])
@@ -1729,6 +1809,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           return false
         }
         const fresh = emptyData()
+        setGone(NOBODY)
         storeRef.current = fresh
         forgetSharedState()
         releaseStore()
@@ -1743,7 +1824,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         setStorageBlocked(false)
         return true
       },
-      store,
+      store: stored,
       currentStore: () => storeRef.current,
       syncTarget,
       focuses: active.focuses,
@@ -1768,15 +1849,15 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       athleteNotes: active.notes,
       saveAthleteNotes: (notes) =>
         commitStore({
-          ...latest(),
-          athletes: latest().athletes.map((a) =>
+          ...aimed(),
+          athletes: aimed().athletes.map((a) =>
             a.id === active.id ? { ...a, notes: notes.slice(0, 4000) } : a,
           ),
         }),
       audit: active.audit,
-      exportJson: () => exportData(store, undefined, ownerPrint()),
-      backupDue: backupReminder(store),
-      markExported: () => commitStore({ ...latest(), lastExportAt: new Date().toISOString() }),
+      exportJson: () => exportData(stored, undefined, ownerPrint()),
+      backupDue: backupReminder(stored),
+      markExported: () => commitStore({ ...aimed(), lastExportAt: new Date().toISOString() }),
       recoveredAt,
       restoreBackup: async (backup, plan, selected) => {
         const at = new Date().toISOString()
@@ -1794,6 +1875,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           return 'changed'
         }
         for (const a of applied) if (a.area === 'person') unmarkAthleteDeleted(a.id)
+        // Zurückgeholt ist nicht mehr verschwunden.
+        setGone(NOBODY)
         if (commitStore(next)) return 'done'
         // Kein Platz: der Stand davor bleibt der gültige.
         commitStore(before, { plain: true })
@@ -1806,13 +1889,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const current = latest()
         const { data: next, undone, kept } = undoRestore(current, point.before, point.applied)
         for (const a of point.applied) if (a.area === 'person' && !next.athletes.some((x) => x.id === a.id) && current.athletes.some((x) => x.id === a.id)) markAthleteDeleted(a.id)
+        setGone(NOBODY)
         if (!commitStore(next)) return null
         await dropRestorePoint(point.at)
         return { undone, kept }
       },
       storageBlocked,
     }),
-    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
+    [mode, data, stored, store, gone, refusedGone, settle, screenOpened, setGone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

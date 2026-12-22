@@ -4766,8 +4766,18 @@
       "blocked": "Intet ændret: Disse data hører til en anden konto.",
       "failed": "De nuværende data kunne ikke sikres. Intet er ændret. Frigør plads på enheden, og prøv igen."
     },
+    "gone": {
+      "shown": "»{{name}}« er ikke længere i dine data, for eksempel fordi personen er slettet på en anden enhed. Det, du indtaster her, havner ikke hos en anden. Det bliver på enheden som en gemt kopi.",
+      "unnamed": "Denne person",
+      "absent": "Indtastningen for {{names}} hører ikke længere til nogen i dine data.",
+      "unsure": "Det kan ikke længere ses, hvem indtastningen var til. Se efter, hvem der er valgt, tryk på »Fortsæt«, og indtast den igen der.",
+      "blocked": "Intet ændret: Personen er ikke længere i dine data.",
+      "next": "Fortsæt med {{name}}",
+      "go": "Fortsæt"
+    },
     "unsentStore": "Den {{date}} begyndte en anden konto på denne enhed. Siden da ligger dine data her som en gemt kopi, poster: {{count}}. Det, der allerede var synkroniseret, kommer tilbage fra din konto. For alt andet skal du gemme kopien som fil og importere den i profilen.",
     "unsentEntered": "Indtastet den {{date}}, da enheden ikke kunne gemme noget, fordi dataene hørte til en anden konto. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i dine egne data.",
+    "unsentGone": "Indtastet den {{date}} for en person, der ikke længere var i dine data. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i profilen, hvis du vil beholde dem.",
     "unsentSave": "Gem som fil",
     "unsentDrop": "Kassér",
     "unsentAsk": "Vil du virkelig kassere? Det kan ikke fortrydes.",

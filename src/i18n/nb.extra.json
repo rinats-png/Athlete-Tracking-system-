@@ -4766,8 +4766,18 @@
       "blocked": "Ingenting endret: Disse dataene tilhører en annen konto.",
       "failed": "De nåværende dataene kunne ikke sikkerhetskopieres. Ingenting er endret. Frigjør plass på enheten og prøv igjen."
     },
+    "gone": {
+      "shown": "«{{name}}» er ikke lenger i dataene dine, for eksempel fordi personen er slettet på en annen enhet. Det du skriver inn her, havner ikke hos noen andre. Det blir liggende som en lagret kopi på enheten.",
+      "unnamed": "Denne personen",
+      "absent": "Det du skrev inn for {{names}}, hører ikke lenger til noen i dataene dine.",
+      "unsure": "Det går ikke lenger an å se hvem dette var for. Sjekk hvem som er valgt, trykk på «Fortsett», og skriv det inn der på nytt.",
+      "blocked": "Ingenting endret: Personen er ikke lenger i dataene dine.",
+      "next": "Fortsett med {{name}}",
+      "go": "Fortsett"
+    },
     "unsentStore": "{{date}} begynte en annen konto på denne enheten. Siden da ligger dataene dine her som en lagret kopi, oppføringer: {{count}}. Det som allerede var synkronisert, kommer tilbake fra kontoen din. For alt annet lagrer du kopien som fil og importerer den i profilen.",
     "unsentEntered": "Skrevet inn {{date}}, da enheten ikke kunne lagre noe fordi dataene tilhørte en annen konto. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i dine egne data.",
+    "unsentGone": "Skrevet inn {{date}} for en person som ikke lenger var i dataene dine. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i profilen hvis du vil beholde dem.",
     "unsentSave": "Lagre som fil",
     "unsentDrop": "Forkast",
     "unsentAsk": "Vil du virkelig forkaste? Det kan ikke angres.",

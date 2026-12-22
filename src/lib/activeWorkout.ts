@@ -24,6 +24,12 @@ export function workoutsFor(user: string | null): void {
   account = user
 }
 
+let person: string | null = null
+/** Wer gerade gewählt ist: mit dieser Person beginnt die nächste Einheit. */
+export function workoutPerson(id: string): void {
+  person = id
+}
+
 function keyNow(): string {
   const owner = readSyncOwner()
   return account && owner && owner !== account ? `${KEY}:${account}` : KEY
@@ -55,7 +61,7 @@ export function readActiveWorkout(): ActiveWorkout | null {
 
 export function writeActiveWorkout(w: ActiveWorkout | null): void {
   try {
-    if (w) localStorage.setItem(keyNow(), JSON.stringify(w))
+    if (w) localStorage.setItem(keyNow(), JSON.stringify({ ...w, athleteId: w.athleteId ?? w.parent?.athleteId ?? person ?? undefined }))
     else localStorage.removeItem(keyNow())
   } catch {
     // Privater Modus oder voller Speicher: die Einheit läuft weiter, übersteht nur kein Neuladen.

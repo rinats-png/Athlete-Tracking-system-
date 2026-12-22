@@ -24,8 +24,9 @@ export interface UnsentCopy {
   /**
    * `store`: der ganze Bestand, beiseitegelegt, weil hier ein anderes Konto begonnen hat.
    * `entered`: eingetragen, während auf dem Gerät der Bestand eines anderen Kontos lag.
+   * `gone`: eingetragen für jemanden, der auf einem anderen Gerät schon gelöscht war.
    */
-  kind?: 'store' | 'entered'
+  kind?: 'store' | 'entered' | 'gone'
 }
 
 const KEY = `${STORAGE_PREFIX}unsent.v1`
