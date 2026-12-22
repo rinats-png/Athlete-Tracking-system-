@@ -55,6 +55,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Zwei Prüffälle unter hoher Last rot, allein grün: `langzeit-ui` (Seite nach 5 s noch leer) und Bedienzeiten bei 250 Personen (Testtagbericht über 10 s, gedrosselt). Ladezeit der nachgeladenen Teile messen | Cloud (Regression) |
 | `umbau-maengel.spec.ts:240` (M7, knapper Abstand) ist rot, weil Griffkraft nur noch Orientierungswert ohne Stufe ist und es daher kein «nächstes Ziel» gibt. Kein Programmfehler. Der Fall braucht einen Test mit einstufbarer Referenz; nicht überspringen, die Anzeige bleibt sonst ungeprüft | Cloud (Referenzen) |
 | Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
+| Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
 | Auslieferung mit `preview` oder `off` (`netlify.toml`)? Mit `preview` sehen Nutzer ungeprüfte Trainingsregeln, Uhr- und Satzformen (gekennzeichnet), mit `off` nur neutrale Zeitgeber und freies Training. Empfehlung: `off`, bis eine Fachperson geprüft hat | Betreiber |
 | Technikstufe je Übung (Methode Nr. 14) braucht ein neues Datenfeld. Aufnehmen? | Betreiber |
 | Ohne Geburtsdatum zeigt die App jetzt auch Erwachsenen weder Kalorienumsatz noch Gewichtsband, mit Verweis aufs Profil (Schutz unter 18) | Betreiber (zur Kenntnis) |
