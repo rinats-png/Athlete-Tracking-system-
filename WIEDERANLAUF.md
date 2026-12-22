@@ -33,7 +33,7 @@ Prüferregel: A und B getrennt, Vergleich per Skript; Abweichung → dritte Prü
 ## Wiederaufnahme in der Cloud (Checkliste)
 
 1. [CLOUD-START.md](CLOUD-START.md) lesen, `npm ci`, `npm run lint`, `npm run check:refbase`.
-2. Zustand prüfen: `git log --oneline -10`, `git branch -a`; die drei nicht integrierten lokalen Zweige (siehe [MASTERSTATUS.md](MASTERSTATUS.md)) sind in der Cloud **nicht** vorhanden.
+2. Zustand prüfen: `git log --oneline -10`, `git branch -a`; die drei nicht integrierten Zweige `umbau/sp-maengel`, `umbau/sp-a11y`, `umbau/sp-p0sync` (siehe [MASTERSTATUS.md](MASTERSTATUS.md)) liegen als Zweige im Repository, sind aber noch **nicht** gemergt: zuerst prüfen und in den Arbeitszweig integrieren (Konflikte mit `documentMerge.ts`, `schema.ts` möglich); die ungesicherten lokalen Änderungen fehlen.
 3. P0-Pakete zuerst: Sync/Datenverlust (mit echtem lokalen Teststack, sonst als blockiert führen), Alter am Messzeitpunkt, Protokollfehler.
 4. Wissenschaft: mindestens die Hälfte der Agentenkapazität, sofern genug unabhängige Aufgaben und Netzzugang bestehen ([WISSENSCHAFT.md](WISSENSCHAFT.md)).
 5. Berichte dreimal täglich (07:00, 13:00, 19:00 Europe/Berlin) nur auf ausdrücklichen Wunsch als Cloud-Zeitplan neu einrichten (Kosten/Kontingent beachten). Pflichtinhalt: Fortschritt in drei getrennten Werten, seit letztem Bericht Erledigtes, laufende Arbeit, Offenes nach Priorität, Fehler/Entscheidungen, Tests, Ressourcen, vier getrennte Prognosen (optimistisch/realistisch/pessimistisch), Plan bis zum nächsten Bericht. Stufen trennen: implementiert, integriert, getestet, fachlich geprüft, abgenommen.

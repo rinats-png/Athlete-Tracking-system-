@@ -1,6 +1,6 @@
 # SPRINTPLAN (Übergabe)
 
-> Übernommen aus dem lokalen Plan vom 22.12.2026 und bereinigt. Zeiten beziehen sich auf den ursprünglichen Sprint (22.12. 13:00 bis 25.12.); in der Cloud-Sitzung neu terminieren. Pakete und Reihenfolge gelten weiter. Zweig-/Worktree-Namen (`umbau/sp-*`) bezeichnen lokale Arbeitszweige; die drei noch nicht integrierten stehen in [MASTERSTATUS.md](MASTERSTATUS.md). Verweise auf `audit/…`, `privat/…`, `berichte/…` meinen lokale Arbeitsdateien; bereinigte Audits liegen unter [docs/audit/](docs/audit/), der Rest steht in [docs/AUSSCHLUSS.md](docs/AUSSCHLUSS.md).
+> Übernommen aus dem lokalen Plan vom 22.12.2026 und bereinigt. Zeiten beziehen sich auf den ursprünglichen Sprint (22.12. 13:00 bis 25.12.); in der Cloud-Sitzung neu terminieren. Pakete und Reihenfolge gelten weiter. Zweig-/Worktree-Namen (`umbau/sp-*`) bezeichnen lokale Arbeitszweige; die drei noch nicht integrierten (`sp-maengel`, `sp-a11y`, `sp-p0sync`) liegen als Zweige im Repository und stehen in [MASTERSTATUS.md](MASTERSTATUS.md). Verweise auf `audit/…`, `privat/…`, `berichte/…` meinen lokale Arbeitsdateien; bereinigte Audits liegen unter [docs/audit/](docs/audit/), der Rest steht in [docs/AUSSCHLUSS.md](docs/AUSSCHLUSS.md).
 
 **Zuerst WIEDERANLAUF.md lesen (Masterauftrag ab 13:01, Agentenaufteilung); dieser Plan ist die ältere Grundlage.** Anspruchsvolles mit der stärksten verfügbaren Modellstufe (Stufe A).
 
