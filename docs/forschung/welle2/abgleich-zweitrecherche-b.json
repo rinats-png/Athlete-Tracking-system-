@@ -1,29 +1,29 @@
 {
  "stand": "2026-12-22",
  "hinweis": "Abgleich unserer 96 Tests ohne passende Quelle mit einer unabhängigen Zweitrecherche. Zwei getrennte KI-Lesungen am Original, abschließendes Urteil. Freigegeben oder eingebaut ist damit nichts. Aus der Zweitrecherche (in der Tabelle «Paket») selbst ist nichts übernommen.",
- "beurteilt": 36,
+ "beurteilt": 48,
  "von": 96,
  "zaehlung": {
   "verhaeltnis": {
-   "neue_quelle": 22,
-   "gleiche_quelle": 12,
-   "widersprechendes_urteil": 2
+   "neue_quelle": 31,
+   "gleiche_quelle": 13,
+   "widersprechendes_urteil": 4
   },
   "einstufung_paketquelle": {
-   "nur_methode": 14,
-   "blockiert": 12,
-   "nur_einordnung": 9,
+   "blockiert": 16,
+   "nur_einordnung": 16,
+   "nur_methode": 15,
    "eigene_variante": 1
   },
   "einstufung_gesamt": {
-   "nur_einordnung": 17,
-   "nur_methode": 9,
+   "nur_einordnung": 26,
+   "nur_methode": 10,
    "eigene_variante": 5,
-   "blockiert": 4,
-   "direkt": 1
+   "blockiert": 5,
+   "direkt": 2
   },
-  "geaenderte_urteile": 0,
-  "fehler_in_der_zweitrecherche": 4
+  "geaenderte_urteile": 1,
+  "fehler_in_der_zweitrecherche": 5
  },
  "tests": [
   {
@@ -1038,6 +1038,466 @@
    "lesungen_einig": false
   },
   {
+   "test": "row_30s_power",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Modification of the Wingate Anaerobic Power Test for Rowing: Optimization of the Resistance Setting",
+     "autoren": "Mandic, Quinney, Bell",
+     "jahr": 2004,
+     "doi": "10.1055/s-2004-815849",
+     "url": "https://doi.org/10.1055/s-2004-815849",
+     "gelesen": "abstract",
+     "population": "Rudernde, Leicht- und Schwergewicht",
+     "n": "31 (17 m, 14 w), Teilgruppen 6 bis 11",
+     "kennzahl": "Widerstandsfaktor für höchste 5-s-Spitze und höchstes 30-s-Mittel",
+     "protokollvergleich": "Nicht gleich: umgebautes Gjessing-Ergometer mit eingestellter Bremskraft; Concept II nur zum Vergleich.",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenz, Europe PMC nicht frei"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "blockiert",
+   "blockiert_grund": {
+    "paketquelle": "Nur Abstract zugänglich, keine freie Lizenz, dort keine Wattwerte; Gruppen ohnehin unter 30.",
+    "gesamt": "Auch unsere zwei Quellen sind nicht frei nutzbar (Lizenz widersprüchlich bzw. Bezahlschranke)."
+   },
+   "urteil_gruppe_b_bisher": "nutzungsstatus_ungeklaert",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die neue Arbeit bestimmt Bremswiderstände und liefert keine zugänglichen Vergleichswerte. Als Hinweis brauchbar: Laut Abstract fällt die 5-s-Spitze am Concept II niedriger aus als am umgebauten Gerät, das 30-s-Mittel nicht.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Akça 2014 (Concept2, voll gelesen) und Mikulic 2010 (n = 297) liegen näher am Gerät der App.",
+   "lesungen_einig": true,
+   "lesungen_hinweis": ""
+  },
+  {
+   "test": "run_5k",
+   "verhaeltnis": "widersprechendes_urteil",
+   "quellen": [
+    {
+     "titel": "Running Pace Percentile Values for Brazilian Non-Professional Road Runners",
+     "autoren": "Thuany u. a.",
+     "jahr": 2021,
+     "doi": "10.3390/healthcare9070829",
+     "url": "https://doi.org/10.3390/healthcare9070829",
+     "gelesen": "voll",
+     "population": "Brasilianische Freizeitläufer aus fünf Regionen, 18–72 Jahre, Online-Befragung, N = 1152 (440 w, 712 m)",
+     "n": "5 km bevorzugt: 134 w, 166 m (Tab. 3)",
+     "kennzahl": "P25/P50/P75 des selbst berichteten besten Tempos in s/km je Geschlecht und bevorzugter Distanz (Tab. 3)",
+     "protokollvergleich": "Nicht gleich: Die Befragten nannten ihr bestes Tempo auf ihrer Lieblingsdistanz (Abschnitt 2.3). Zeitpunkt, Strecke, Zeitmessung und Lauf oder Wettkampf sind nicht erhoben; die App misst einen einzelnen Zeitlauf über vermessene 5 km.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenzsatz im Volltext PMC8304551 und Crossref (Verlagsfassung)",
+     "werte": {
+      "status": "nur Dokumentation, nicht als Vergleich in der App freigegeben",
+      "einheit": "s/km, kleiner = schneller, P25 = schnelleres Viertel",
+      "fundstelle": "Tab. 3",
+      "beide_lesungen_gleich": true,
+      "am_original_nachgelesen": true,
+      "frauen": {
+       "n": 134,
+       "P25": 320,
+       "P50": 360,
+       "P75": 420
+      },
+      "maenner": {
+       "n": 166,
+       "P25": 240,
+       "P50": 280,
+       "P75": 339.25
+      }
+     },
+     "widersprueche": [
+      {
+       "stelle": "Männer 10 km: Tab. 1 nennt 213, Tab. 3 nennt 216",
+       "befund": "216 ist richtig, 213 ein Druckfehler in Tab. 1. Nur mit 216 stimmen die Gesamtzahl 377, die Männersumme 712 (samt 37 ohne Angabe), der gedruckte Anteil 32,0 % (216 von 675) und das gedruckte Chi-Quadrat 19,2 (nachgerechnet 19,22; mit 213 ergäbe es 19,63).",
+       "folge": "Zahl geklärt, für sich kein Hindernis."
+      },
+      {
+       "stelle": "Tab. 2, Zeilen 65–69 (57 m, 53 w) und über 70 (161 m, 83 w)",
+       "befund": "Diese Fallzahlen können nicht stimmen. Mit ihnen läge das Durchschnittsalter rechnerisch bei mindestens 46,2 (Männer) und 45,4 Jahren (Frauen), Tab. 1 nennt 37,8 und 37,9. Bei 57 Männern fehlt zudem P75, bei 53 Frauen sind alle drei Perzentile gleich; beides passt nur zu sehr wenigen Personen. Die Ursache steht nicht im Artikel; denkbar sind fehlende Altersangaben in diesen Zeilen (Vermutung).",
+       "folge": "Tab. 2 ist nicht verwendbar, auch nicht für jüngere Altersgruppen, weil 354 von 1152 Personen (218 m, 136 w) keinem glaubhaften Alter zugeordnet sind. Die Alterskurven (Abb. 1 und 2) beruhen auf Tempo und Alter ohne Distanz und sind ebenfalls nicht zu verwenden. Tab. 3 hängt nicht vom Alter ab und geht rechnerisch auf."
+      },
+      {
+       "stelle": "Tab. 1, Trainingshäufigkeit",
+       "befund": "302 + 377 = 679, gedruckt 678; 678 + 473 = 1151 statt 1152.",
+       "folge": "Kleiner Druckfehler, senkt aber das Vertrauen in die Sorgfalt der Tabellen."
+      }
+     ]
+    },
+    {
+     "titel": "Medical encounters at community-based physical activity events (parkrun) in the UK",
+     "autoren": "Pedlar u. a.",
+     "jahr": 2021,
+     "doi": "10.1136/bjsports-2021-104256",
+     "url": "https://discovery.ucl.ac.uk/id/eprint/10141873/1/Kipps_BJSM%20Parkrun%20manuscript_post-acceptance.pdf",
+     "gelesen": "teilweise",
+     "population": "Teilnehmende an 5-km-parkruns im Vereinigten Königreich 2014–2019, ohne Junioren (bis 14 Jahre)",
+     "n": "29 476 294 Teilnahmen; mindestens 2 090 129 Personen (Table 1)",
+     "kennzahl": "Median und Quartilsabstand der Zielzeit je Geschlecht; Werte nicht übernommen",
+     "protokollvergleich": "Nicht gleich: Laufen und Gehen bei einer Veranstaltung, viele Strecken, Mehrfachteilnahmen, kein Maximaltest.",
+     "lizenz": "ungeklärt",
+     "lizenz_fundstelle": "Manuskript ohne Lizenzvermerk, Crossref ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Thuany ist frei und groß genug, beschreibt aber ein selbst berichtetes Besttempo und keinen Testwert; auch als eigene Variante untauglich, weil kein Messablauf beschrieben ist. Das Raster nach Alter scheidet zusätzlich wegen unmöglicher Fallzahlen aus. parkrun ist Veranstaltungsstatistik ohne geklärte Lizenz.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Quelle war bei uns bereits als «passt nicht» geführt. Neu belegt ist, dass die Alterszeilen 65+ in Tab. 2 falsch sein müssen; das Paket nennt nur die fehlende Trennung nach Distanz.",
+   "lesungen_einig": true,
+   "lesungen_hinweis": "Werte, Fallzahlen, Lizenz und Einstufung gleich gelesen; Zweitlesung nannte es einen Grenzfall zur eigenen Variante."
+  },
+  {
+   "test": "run_10k",
+   "verhaeltnis": "widersprechendes_urteil",
+   "quellen": [
+    {
+     "titel": "Running Pace Percentile Values for Brazilian Non-Professional Road Runners",
+     "autoren": "Thuany u. a.",
+     "jahr": 2021,
+     "doi": "10.3390/healthcare9070829",
+     "url": "https://doi.org/10.3390/healthcare9070829",
+     "gelesen": "voll",
+     "population": "Brasilianische Freizeitläufer aus fünf Regionen, 18–72 Jahre, Online-Befragung, N = 1152 (440 w, 712 m)",
+     "n": "10 km bevorzugt: 161 w, 216 m (Tab. 3)",
+     "kennzahl": "P25/P50/P75 des selbst berichteten besten Tempos in s/km je Geschlecht und bevorzugter Distanz (Tab. 3)",
+     "protokollvergleich": "Nicht gleich: Die Befragten nannten ihr bestes Tempo auf ihrer Lieblingsdistanz (Abschnitt 2.3). Zeitpunkt, Strecke, Zeitmessung und Lauf oder Wettkampf sind nicht erhoben; die App misst einen einzelnen Zeitlauf über vermessene 10 km.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenzsatz im Volltext PMC8304551 und Crossref (Verlagsfassung)",
+     "werte": {
+      "status": "nur Dokumentation, nicht als Vergleich in der App freigegeben",
+      "einheit": "s/km, kleiner = schneller, P25 = schnelleres Viertel",
+      "fundstelle": "Tab. 3",
+      "beide_lesungen_gleich": true,
+      "am_original_nachgelesen": true,
+      "frauen": {
+       "n": 161,
+       "P25": 340,
+       "P50": 360,
+       "P75": 405
+      },
+      "maenner": {
+       "n": 216,
+       "P25": 280,
+       "P50": 308,
+       "P75": 340
+      }
+     },
+     "widersprueche": [
+      {
+       "stelle": "Männer 10 km: Tab. 1 nennt 213, Tab. 3 nennt 216",
+       "befund": "216 ist richtig, 213 ein Druckfehler in Tab. 1. Nur mit 216 stimmen die Gesamtzahl 377, die Männersumme 712 (samt 37 ohne Angabe), der gedruckte Anteil 32,0 % (216 von 675) und das gedruckte Chi-Quadrat 19,2 (nachgerechnet 19,22; mit 213 ergäbe es 19,63).",
+       "folge": "Zahl geklärt, für sich kein Hindernis."
+      },
+      {
+       "stelle": "Tab. 2, Zeilen 65–69 (57 m, 53 w) und über 70 (161 m, 83 w)",
+       "befund": "Diese Fallzahlen können nicht stimmen. Mit ihnen läge das Durchschnittsalter rechnerisch bei mindestens 46,2 (Männer) und 45,4 Jahren (Frauen), Tab. 1 nennt 37,8 und 37,9. Bei 57 Männern fehlt zudem P75, bei 53 Frauen sind alle drei Perzentile gleich; beides passt nur zu sehr wenigen Personen. Die Ursache steht nicht im Artikel; denkbar sind fehlende Altersangaben in diesen Zeilen (Vermutung).",
+       "folge": "Tab. 2 ist nicht verwendbar, auch nicht für jüngere Altersgruppen, weil 354 von 1152 Personen (218 m, 136 w) keinem glaubhaften Alter zugeordnet sind. Die Alterskurven (Abb. 1 und 2) beruhen auf Tempo und Alter ohne Distanz und sind ebenfalls nicht zu verwenden. Tab. 3 hängt nicht vom Alter ab und geht rechnerisch auf."
+      },
+      {
+       "stelle": "Tab. 1, Trainingshäufigkeit",
+       "befund": "302 + 377 = 679, gedruckt 678; 678 + 473 = 1151 statt 1152.",
+       "folge": "Kleiner Druckfehler, senkt aber das Vertrauen in die Sorgfalt der Tabellen."
+      }
+     ]
+    },
+    {
+     "titel": "Performance Trends in Large 10-km Road Running Races in the United States",
+     "autoren": "Cushman, Markert, Rho",
+     "jahr": 2014,
+     "doi": "10.1519/JSC.0000000000000249",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4317364/",
+     "gelesen": "voll",
+     "population": "Zieleinläufe unter 60 min bei zehn großen US-Läufen",
+     "n": "408 296 laut Text; Männer und Frauen zusammen nur 406 098",
+     "kennzahl": "Zielzeiten je Geschlecht, nur unter 60 min; Werte nicht übernommen",
+     "protokollvergleich": "Nicht gleich: Wettkampfzeiten, alle Langsameren ausgeschlossen.",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "PMC-Autorenmanuskript, Crossref ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Gleiche Lage wie bei 5 km: selbst berichtetes Besttempo ohne Messablauf, daher weder Fremdvergleich noch eigene Variante. Der Widerspruch 213/216 ist zugunsten von 216 geklärt, das ändert die Einstufung nicht. Die US-Arbeit ist abgeschnittene Wettkampfstatistik ohne freie Lizenz.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Quelle war bei uns bereits als «passt nicht» geführt, mit dem richtigen n = 216. Den Widerspruch, den das Paket offen lässt, haben wir rechnerisch aufgelöst.",
+   "lesungen_einig": true,
+   "lesungen_hinweis": "Werte, Fallzahlen, Lizenz und Einstufung gleich gelesen."
+  },
+  {
+   "test": "marathon_finish_time",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Increased Participation and Decreased Performance in Recreational Master Athletes in “Berlin Marathon” 1974–2019",
+     "autoren": "Reusser u. a.",
+     "jahr": 2021,
+     "doi": "10.3389/fphys.2021.631237",
+     "url": "https://doi.org/10.3389/fphys.2021.631237",
+     "gelesen": "voll",
+     "population": "Finisher ab 18 Jahren, Zeiten zwischen 2 und 6 h",
+     "n": "696 225 Zieleinläufe",
+     "kennzahl": "Varianzanalysen; Zeiten nur in Abbildungen, keine Tabelle mit Gruppenwerten",
+     "protokollvergleich": "Wettkampfergebnisse eines Laufs, Zeitart in den gelesenen Stellen nicht genannt.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Volltext PMC8273432"
+    },
+    {
+     "titel": "Associations between environmental factors and running performance: An observational study of the Berlin Marathon",
+     "autoren": "Weiss u. a.",
+     "jahr": 2024,
+     "doi": "10.1371/journal.pone.0312097",
+     "url": "https://doi.org/10.1371/journal.pone.0312097",
+     "gelesen": "voll",
+     "population": "Finisher Berlin 1999–2019",
+     "n": "668 509 (520 521 m; Frauen 147 988 im Abstract, 148 988 im Text; nur 147 988 ergibt die Summe)",
+     "kennzahl": "Tempo und Wettereinfluss; keine Zielzeiten je Geschlecht als Tabelle",
+     "protokollvergleich": "Wettkampfergebnisse, Schwerpunkt Wetter.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Europe PMC, PMC11482731"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": "quelle_vorhanden_protokoll_abweichend",
+   "begruendung": "Entscheid der Koordination: Finisherzeiten sind Wettkampfergebnisse, keine Testwerte. Finisherzeiten sind Wettkampfergebnisse und bleiben als Vergleich ausgeschlossen. Beide Arbeiten nutzen weitgehend dieselben Berliner Ergebnisse und enthalten keine Gruppentabelle. Kein Anlass zum Einbau.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Nikolaidis 2019 (gleicher Lauf, Mittel ± SD je Geschlecht) ist die bessere Einordnungsquelle, bleibt aber aus demselben Grund draußen.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Erstlesung: eigene_variante, gestützt auf unsere Nikolaidis-Quelle; Zweitlesung: nur_methode für die Paketquellen. Entschieden: Wettkampfergebnis = nur_einordnung.",
+   "offener_punkt": "Unser bisheriger Status «zusaetzliche_testvariante_moeglich» (amtliche Marathonzeit) widerspricht der Vorgabe, Finisherzeiten als Vergleich auszuschließen. Nicht durch das Paket ausgelöst, deshalb hier nicht geändert; Statuswort sollte die Koordination angleichen."
+  },
+  {
+   "test": "triathlon_sprint_time",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Yokohama 2024 Age Group Sprint Official Results",
+     "autoren": "Veranstalter",
+     "jahr": 2024,
+     "doi": null,
+     "url": "https://yokohamatriathlon.jp/wts/pdf/2024result_age_sprint.pdf",
+     "gelesen": "nicht erreichbar",
+     "population": "nicht gelesen",
+     "n": "nicht gelesen",
+     "kennzahl": "nicht gelesen",
+     "protokollvergleich": "nicht prüfbar; Wettkampfergebnis",
+     "lizenz": "alle Rechte vorbehalten",
+     "lizenz_fundstelle": "Fußzeile der Fehlerseite"
+    },
+    {
+     "titel": "Results, 2024 World Triathlon Age-Group Championships Torremolinos",
+     "autoren": "World Triathlon",
+     "jahr": 2024,
+     "doi": null,
+     "url": "https://triathlon.org/events/2024-world-triathlon-age-group-championships-torremolinos/results?program=635447",
+     "gelesen": "teilweise",
+     "population": "Für die Weltmeisterschaft qualifizierte Altersklassen-Athleten",
+     "n": "nicht ausgelesen",
+     "kennzahl": "Einzelergebnisse, keine Gruppenwerte",
+     "protokollvergleich": "Wettkampf auf eigenem Kurs; Rangliste bewusst nicht ausgelesen.",
+     "lizenz": "alle Rechte vorbehalten",
+     "lizenz_fundstelle": "Fußzeile der Seite"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": {
+    "paketquelle": "Nur Ergebnislisten ohne Nutzungsfreigabe, eine davon nicht erreichbar.",
+    "gesamt": null
+   },
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Einzelne Ergebnislisten sind keine Testwerte und nicht freigegeben. Frei ist nur unsere Quelle Sousa 2021, die ausschließlich Profis betrifft.",
+   "fehler_im_paket": [
+    {
+     "stelle": "url",
+     "paket_sagt": "Offizielle Ergebnisliste unter der angegebenen PDF-Adresse",
+     "original_sagt": "Adresse antwortet mit HTTP 404; Aussagen zu den Spalten sind nicht prüfbar",
+     "fundstelle": "Eigener Abruf am 22.12.2026 (UTC)"
+    }
+   ],
+   "wir_weiter": "Sousa 2021 (CC BY, n = 16 667) als freie Einordnung.",
+   "lesungen_einig": true,
+   "lesungen_hinweis": ""
+  },
+  {
+   "test": "triathlon_olympic_time",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Age and gender interactions in short distance triathlon performance",
+     "autoren": "Etter u. a.",
+     "jahr": 2013,
+     "doi": "10.1080/02640414.2012.760747",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23356412/",
+     "gelesen": "voll (freie Manuskriptfassung hal-00784209)",
+     "population": "Finisher Zürich Triathlon 2000–2010",
+     "n": "7939 Zieleinläufe (1666 w, 6273 m); Zeiten nur für die besten fünf je Jahr, gesamt und je Altersklasse",
+     "kennzahl": "Zeiten der jeweils besten fünf; Werte nicht übernommen",
+     "protokollvergleich": "Distanz gleich, aber Wettkampf und Spitzenauswahl.",
+     "lizenz": "keine freie Lizenz (HAL-Hinterlegungslizenz)",
+     "lizenz_fundstelle": "Lizenzfeld bei HAL, Titelblatt des Manuskripts; Crossref ohne Lizenz"
+    },
+    {
+     "titel": "The age-related decline in Olympic distance triathlon performance differs between males and females",
+     "autoren": "Etter u. a.",
+     "jahr": 2013,
+     "doi": null,
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23715250/",
+     "gelesen": "abstract",
+     "population": "Finisher Zürich Triathlon 2000–2010",
+     "n": "7939 (gleiche Zahlen)",
+     "kennzahl": "Alterseffekt; keine Zeiten im Abstract",
+     "protokollvergleich": "Wettkampf.",
+     "lizenz": "ungeklärt",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": {
+    "paketquelle": "Keine freie Lizenz; die einzigen Zeiten betreffen die besten fünf.",
+    "gesamt": null
+   },
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Arbeiten beruhen auf demselben Bestand, wie das Paket richtig sagt. Die gelesenen Zeiten sind eine Spitzenauswahl aus einem Wettkampf und nicht frei nutzbar.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Sousa 2021 und Gadelha 2020 (beide CC BY, Elite) als freie Einordnung.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Erstlesung kannte nur das Abstract und sah keine Zeiten; am Manuskript bestätigt, dass es Zeiten der besten fünf gibt."
+  },
+  {
+   "test": "run_1000m",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Secular trends in physical fitness and cardiovascular risks among Chinese college students: an analysis of five successive national surveys between 2000 and 2019",
+     "autoren": "Cai u. a.",
+     "jahr": 2025,
+     "doi": "10.1016/j.lanwpc.2025.101560",
+     "url": "https://doi.org/10.1016/j.lanwpc.2025.101560",
+     "gelesen": "voll",
+     "population": "Studierende 19–22 Jahre, 30 Provinzen Chinas",
+     "n": "241 710 gesamt; 1000 m nur Männer, 2019: 20 912",
+     "kennzahl": "Median und Quartilsabstand der 1000-m-Zeit je Erhebung; Werte nicht übernommen",
+     "protokollvergleich": "Distanz und Kennzahl gleich, geschultes Personal; Strecke, Start, Zeitmessgerät und Reihenfolge im Artikel nicht beschrieben. Frauen liefen 800 m.",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "lizenz_fundstelle": "Lizenzsatz im Volltext PMC12053983 und Crossref"
+    },
+    {
+     "titel": "国家学生体质健康标准 (Punktetabellen, Sportabteilung Tongji)",
+     "autoren": "Tongji-Universität",
+     "jahr": 2018,
+     "doi": null,
+     "url": "https://sports.tongji.edu.cn/jwjx/gjxstzjkbz.htm",
+     "gelesen": "teilweise (durch beide Lesungen, im Endurteil nicht erneut geöffnet)",
+     "population": "Studierende in China",
+     "n": "keine Stichprobe",
+     "kennzahl": "Punktgrenzen",
+     "protokollvergleich": "Anforderung, keine Verteilung.",
+     "lizenz": "ungeklärt",
+     "lizenz_fundstelle": "Urheberrechtsvermerk in der Fußzeile"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "direkt",
+   "blockiert_grund": {
+    "paketquelle": "CC BY-NC-ND verbietet die Übernahme; die Punktetabelle ist ungeklärt und nur eine Anforderung.",
+    "gesamt": null
+   },
+   "urteil_gruppe_b_bisher": "fremdvergleich_nutzbar",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Das Urteil fremdvergleich_nutzbar bleibt und stützt sich weiter allein auf unsere CC-BY-Gruppen für Männer und Jungen. Cai ist landesweit angelegt, bringt aber wegen der Lizenz keine nutzbaren Werte und wegen der 800 m nichts für Frauen. Inhaltlich widerspricht nichts unserem Urteil; der Trend über die Erhebungen bestätigt, dass Land und Erhebungsjahr immer dabeistehen müssen.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Yin 2025 und Li 2023 (CC BY, zweimal gelesen) mit Zuordnung nach Alter; das Paket hat keine freie Quelle.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Nur scheinbar uneinig: «direkt» meinte unsere Quellen, «blockiert» die Paketquelle."
+  },
+  {
+   "test": "brick_bike_run",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Effects of Cycling on Subsequent Running Performance, Stride Length, and Muscle Oxygen Saturation in Triathletes",
+     "autoren": "Olcina u. a.",
+     "jahr": 2019,
+     "doi": "10.3390/sports7050115",
+     "url": "https://doi.org/10.3390/sports7050115",
+     "gelesen": "voll",
+     "population": "Trainierte Triathleten, Sprint- und olympische Distanz",
+     "n": "10 (8 m, 2 w)",
+     "kennzahl": "Strecke im 12-min-Lauf, allein und nach dem Rad (Mittel ± SD)",
+     "protokollvergleich": "Nicht gleich: feste Laufzeit statt fester Strecke, Radteil als Zeitfahren.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Volltext PMC6572577"
+    },
+    {
+     "titel": "Discovering the sluggishness of triathlon running - using the attractor method to quantify the impact of the bike-run transition",
+     "autoren": "Weich u. a.",
+     "jahr": 2022,
+     "doi": "10.3389/fspor.2022.1065741",
+     "url": "https://doi.org/10.3389/fspor.2022.1065741",
+     "gelesen": "voll",
+     "population": "Gut trainierte, nicht zur Elite zählende Triathleten",
+     "n": "22 (10 w, 12 m)",
+     "kennzahl": "Bewegungsmuster und Dauer der Übergangsphase, keine Laufzeiten als Gruppenwert",
+     "protokollvergleich": "Nicht gleich: festes Format 40 km Rad und 10 km Lauf, Ziel ist die Bewegungsanalyse.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Europe PMC, PMC9802668"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Gruppen sind kleiner als 30 und folgen eigenen Abläufen. Die Differenz von 195 m stimmt mit dem Original überein, ist aber kein Richtwert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Olcina bei uns schon geführt; dazu Vleck 2012 zum Ablauf Rad-Lauf. Beide Paketquellen sind CC BY, das Paket führt sie als offen.",
+   "lesungen_einig": true,
+   "lesungen_hinweis": ""
+  },
+  {
+   "test": "threshold_run_30min",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "A Comparison of Methods for Estimating the Lactate Threshold",
+     "autoren": "McGehee, Tanner, Houmard",
+     "jahr": 2005,
+     "doi": "10.1519/15444.1",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16095403/",
+     "gelesen": "abstract",
+     "population": "Wettkampfläufer und Triathleten",
+     "n": "27",
+     "kennzahl": "Schätzfehler für Tempo und Herzfrequenz an der Schwelle",
+     "protokollvergleich": "30-min-Zeitlauf wie in der App; Untergrund und Auswertefenster der Herzfrequenz stehen nicht im Abstract.",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenz, Europe PMC nicht frei"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_gefunden_nicht_ausreichend_geprueft",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Gleiche Quelle wie bei uns, sie prüft die Schätzgüte und liefert im Abstract keine Vergleichswerte. Mit n = 27 wäre auch der Volltext kein Fremdvergleich. Das Fenster «letzte 20 Minuten» ist im Abstract nicht belegt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Gleicher Stand.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "nur_methode gegen blockiert: Entscheidend ist das Fehlen von Vergleichswerten, die Lizenz kommt erst danach."
+  },
+  {
    "test": "critical_speed_run",
    "verhaeltnis": "gleiche_quelle",
    "quellen": [
@@ -1279,6 +1739,124 @@
    "fehler_im_paket": [],
    "wir_weiter": "Gegenbefund Quinn war bekannt. Vorschlag für den App-Text: «liegt im Gruppenmittel oft in der Nähe der ersten ventilatorischen Schwelle; bei einzelnen Personen kann sie deutlich abweichen». Persinger 2004 und Rodríguez-Marroyo 2013 als Fundstellen aufnehmen; Rechtslage erlaubt nur den Verweis.",
    "lesungen_einig": false
+  },
+  {
+   "test": "hr_drift_test",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Decoupling of Internal and External Workload During a Marathon: An Analysis of Durability in 82,303 Recreational Runners",
+     "autoren": "Smyth u. a.",
+     "jahr": 2022,
+     "doi": "10.1007/s40279-022-01680-5",
+     "url": "https://doi.org/10.1007/s40279-022-01680-5",
+     "gelesen": "voll",
+     "population": "Freizeitläufer im Marathon, Daten einer Laufplattform",
+     "n": "82 303 (13 125 w, 69 178 m); eine Tabellenüberschrift nennt 83 303, die Summe ergibt 82 303",
+     "kennzahl": "Verhältnis von Herzfrequenz- zu Tempobelastung je Abschnitt",
+     "protokollvergleich": "Nicht gleich: Wettkampf über 42 km und Verhältniszahl statt Herzfrequenz zweier Hälften bei gleichmäßigem Lauf ab 60 min.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Europe PMC, PMC9388405"
+    },
+    {
+     "titel": "Durability of Parameters Associated With Endurance Running in Marathoners",
+     "autoren": "Hunter, Muniz-Pumares",
+     "jahr": 2025,
+     "doi": "10.1002/ejsc.70073",
+     "url": "https://doi.org/10.1002/ejsc.70073",
+     "gelesen": "voll",
+     "population": "Teilnehmende am London-Marathon 2024",
+     "n": "18 (11 m, 7 w); Marathon-Herzfrequenz n = 17",
+     "kennzahl": "Laborwerte vor und nach 90 min Lauf an der Schwelle; Entkopplung im Marathon",
+     "protokollvergleich": "Nicht gleich: Belastung an der Schwelle, andere Kennzahl.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Europe PMC, PMC12547624"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die große Arbeit misst eine andere Kennzahl im Wettkampf, die neue ist zu klein. Eine allgemeine Prozentgrenze lässt sich daraus nicht ableiten; das sagt auch das Paket.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Smyth bei uns bereits als nicht vergleichbar geführt; beide Quellen sind CC BY, das Paket führt sie als offen.",
+   "lesungen_einig": true,
+   "lesungen_hinweis": ""
+  },
+  {
+   "test": "uphill_run_test",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Biomechanical Adaptations and Performance Indicators in Short Trail Running",
+     "autoren": "Björklund u. a.",
+     "jahr": 2019,
+     "doi": "10.3389/fphys.2019.00506",
+     "url": "https://doi.org/10.3389/fphys.2019.00506",
+     "gelesen": "voll",
+     "population": "Leistungsstarke Trailläufer, 29 ± 5 Jahre",
+     "n": "17 (13 m, 4 w); Abschnittszeiten nur n = 14",
+     "kennzahl": "Runden- und Abschnittszeiten (Mittel ± SD); Zusammenhang mit Laborwerten",
+     "protokollvergleich": "Nicht gleich: zwei Runden zu rund 3,5 km auf eigenem Kurs mit wechselndem Gelände, Bergauf- und Bergabstücke als Teile davon. Die vertikale Geschwindigkeit stammt aus dem Stufentest im Labor.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref (Verlagsfassung) und Europe PMC, PMC6503082"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Streckengebundene Zeiten einer Gruppe von 14 bis 17 Personen lassen sich nicht auf eine frei gewählte Steigung übertragen. Der Eigenvergleich auf derselben Strecke bleibt richtig.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Quelle ist neu für uns und CC BY; am Ergebnis ändert sie nichts.",
+   "lesungen_einig": true,
+   "lesungen_hinweis": ""
+  },
+  {
+   "test": "downhill_run_test",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Trail Runners Cannot Reach VO2max during a Maximal Incremental Downhill Test",
+     "autoren": "Lemire u. a.",
+     "jahr": 2020,
+     "doi": "10.1249/MSS.0000000000002240",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31815832/",
+     "gelesen": "abstract",
+     "population": "Gut trainierte Ausdauersportler",
+     "n": "8",
+     "kennzahl": "Sauerstoffaufnahme und Tempo bei −15 %, eben und +15 %",
+     "protokollvergleich": "Nicht gleich: Stufentest auf dem Laufband statt Zeit auf einer Gefällestrecke.",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenz, Europe PMC nicht frei"
+    },
+    {
+     "titel": "Biomechanical Adaptations and Performance Indicators in Short Trail Running",
+     "autoren": "Björklund u. a.",
+     "jahr": 2019,
+     "doi": "10.3389/fphys.2019.00506",
+     "url": "https://doi.org/10.3389/fphys.2019.00506",
+     "gelesen": "voll",
+     "population": "Leistungsstarke Trailläufer, 29 ± 5 Jahre",
+     "n": "17 (13 m, 4 w); Abschnittszeiten nur n = 14",
+     "kennzahl": "Runden- und Abschnittszeiten (Mittel ± SD); Zusammenhang mit Laborwerten",
+     "protokollvergleich": "Nicht gleich: zwei Runden zu rund 3,5 km auf eigenem Kurs mit wechselndem Gelände, Bergauf- und Bergabstücke als Teile davon. Die vertikale Geschwindigkeit stammt aus dem Stufentest im Labor.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref (Verlagsfassung) und Europe PMC, PMC6503082"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Labor mit 8 und eigener Kurs mit 14 bis 17 Personen ergeben keine Vergleichswerte für eine frei gewählte Strecke. Lemire allein wäre blockiert; die Einstufung gilt für Björklund als bessere Quelle.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Gleiche Schlussfolgerung: Eigenvergleich auf identischer Strecke.",
+   "lesungen_einig": true,
+   "lesungen_hinweis": ""
   },
   {
    "test": "ftp_20min",

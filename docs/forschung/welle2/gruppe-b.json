@@ -6,9 +6,9 @@
  "von": 96,
  "zaehlung": {
   "fremdvergleich_nutzbar": 3,
-  "zusaetzliche_testvariante_moeglich": 16,
+  "zusaetzliche_testvariante_moeglich": 15,
   "nutzungsstatus_ungeklaert": 6,
-  "quelle_vorhanden_protokoll_abweichend": 47,
+  "quelle_vorhanden_protokoll_abweichend": 48,
   "quelle_gefunden_nicht_ausreichend_geprueft": 7,
   "keine_quelle_gefunden": 17
  },
@@ -6852,9 +6852,9 @@
   {
    "familie": "07-rennzeiten",
    "test": "marathon_finish_time",
-   "status": "zusaetzliche_testvariante_moeglich",
+   "status": "quelle_vorhanden_protokoll_abweichend",
    "weitere_status": [],
-   "kurzbefund": "Ohne neue Angabe nicht ehrlich vergleichbar. Mit einer eigenen Variante «amtliche Marathonzeit» ist Mittel ± SD der Berliner Finisher 2008–2018 (Männer 294.200, Frauen 93.022, CC BY) als «Vergleich mit Finishern dieses Laufs» möglich, nicht als Norm. Der Einbau ist eine Produktentscheidung.",
+   "kurzbefund": "Entscheid der Koordination vom 22.12.2026: Wettkampfergebnisse sind keine Testwerte, die Finisherzeiten bleiben draußen (nur Fundstelle). Früherer Befund: Ohne neue Angabe nicht ehrlich vergleichbar. Mit einer eigenen Variante «amtliche Marathonzeit» ist Mittel ± SD der Berliner Finisher 2008–2018 (Männer 294.200, Frauen 93.022, CC BY) als «Vergleich mit Finishern dieses Laufs» möglich, nicht als Norm. Der Einbau ist eine Produktentscheidung.",
    "quellen": [
     {
      "titel": "The Age-Related Performance Decline in Marathon Running: The Paradigm of the Berlin Marathon",
