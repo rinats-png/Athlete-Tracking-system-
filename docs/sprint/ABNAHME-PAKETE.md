@@ -54,7 +54,7 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | A02 | **nicht abnahmefähig** (Mangel A02-1) | Altersregel selbst hält: eigene Rechnung gleich `ageAt` über drei Zeitzonen, 29. Februar, Zukunftsdatum, Bereichsenden, Nachtrag und Korrektur; Rohbestand unverändert; `abnahme-messalter`. Zeitzonen im Browser nicht geprüft |
 | A03 | **nicht abnahmefähig** | Mängel A03-1 bis A03-5; Bestwert, Verlauf und Jahresrückblick trennen in 7 Verfahrenspaaren richtig; `abnahme-messverfahren`. Mit gemischten Verfahren nicht in der Oberfläche geprüft: Kiosk, Testtag-, Gruppen- und Wochenbericht |
 | A04 | **nicht abnahmefähig** | Mängel A04-1 bis A04-3, A04-5; ohne Messung keine Schwäche, kein Gesamtwert über gemischte Gruppen; `abnahme-richtung` |
-| A05 | **nicht abnahmefähig** | Mängel A05-1 bis A05-4 (unten); `abnahme-referenzauswahl` |
+| A05 | **nicht abnahmefähig** | Mängel A05-1, A05-2, A05-4 (auch auf `6d0e397b`; A05-4 trifft dort auch neue Vergleiche wie den Yo-Yo-Test); `abnahme-referenzauswahl` |
 | A06 | **abnahmefähig** (Einschränkung) | 18 absichtliche Fehler in getrenntem Arbeitsbaum: `check:engine` allein findet 12, zusammen mit `check:refbase` und den übrigen Referenzfällen 17. Unerkannt: Vergleich «nur zur Orientierung» trägt eine Stufe (`candidateOf`), auch in 45 Oberflächenfällen. Für die Abnahme müssen die drei Läufe zusammen laufen, `check:engine` allein genügt nicht |
 | A07 | **nicht abnahmefähig** (geringer Mangel A07-1) | 159 von 159 Zahlen stimmen mit Table 3 und 4 im Verlags-PDF (UniSC Research Bank) überein; die drei fehlenden sind dort verdruckt. 8 Sprachen, 320 px, hell/dunkel, ohne Netz, fünf Wiederholungen und fehlendes Gewicht geprüft; `abnahme-kraftdreikampf` |
 | A09 | **nicht abnahmefähig** | Mängel A09-1 bis A09-4; Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
@@ -77,7 +77,7 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | A04-5 | gering | `cs_see_m`, ein Schätzfehler, gilt als «höher ist besser»; heute ohne sichtbare Wirkung | Fachlogik |
 | A05-1 | schwer | Dodds-Griffkraft wird über ±2 Jahre angewendet. Die Quelle (PMC4256164, Tabelle 2) nennt die Werte «for the exact ages shown»; ±2,5 Jahre gilt dort nur für die Fallzahl | Junge, 22 kg: mit 12 Jahren P90 «sehr gut», mit 13 rund P14 «schwach» |
 | A05-2 | schwer | Fecht-Griffkraft (`references.ts`) ohne DOI, ohne n, ohne Zweitlesung vergibt Stufen für 16 bis 120 Jahre; `check:refbase` prüft ihre Herkunft nicht | Fechten, männlich, 55 Jahre, Freizeit, 45 kg: P89 «sehr gut» |
-| A05-3 | mittel | SJFT rechnet Junioren 18 bis 20, Senioren ab 21; entschieden ist bis einschliesslich 21 und über 21 | Judoka, 21 Jahre. In `cloud/integration` seither geändert, Nachprüfung steht aus |
+| A05-3 | mittel | SJFT rechnet Junioren 18 bis 20, Senioren ab 21; entschieden ist bis einschliesslich 21 und über 21 | Judoka, 21 Jahre. **Behoben**, nachgeprüft auf `6d0e397b` |
 | A05-4 | schwer | Vermerkte Abweichung und Abbruch sperren nur den Kraftdreikampf (`requirementsNotMet`), nicht Griffkraft und SJFT | Griffkraft mit Eintrag bei «Abweichung» |
 | A07-1 | gering | Bei 320 px reicht «180,0 kg» bis über den Kartenrand (300,8 gegen 300 px) und wird angeschnitten | Kniebeuge 180 kg speichern |
 | A07-2 | gering | Text «Von 100 Personen …», die Quelle zählt Wettkampfeinträge; dieselbe Person kommt mehrfach vor (der Hinweis steht erst unter «Quelle») | Ergebnis Kniebeuge |

@@ -30,7 +30,6 @@ test('A05-2: jede Regel mit Stufe stammt aus der zweitgelesenen Basis und trägt
 })
 
 test('A05-3: SJFT-Junioren bis einschliesslich 21, Senioren darüber', () => {
-  test.fail(true, 'Mangel A05-3: Altersgrenze 20/21 statt 21/22')
   const alter = REFERENCES.filter((e) => e.testSlug === 'special_judo_fitness_test').map((e) => [e.ageMin, e.ageMax])
   expect(alter.filter(([, max]) => max < 100).every(([, max]) => max === 21)).toBe(true)
   expect(alter.filter(([, max]) => max > 100).every(([min]) => min === 22)).toBe(true)
