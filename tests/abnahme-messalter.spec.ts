@@ -169,11 +169,12 @@ async function seed(page: Page, birthDate: string | null, ageYears: number | nul
 const rawResults = (page: Page) =>
   page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results.map((r: Record<string, unknown>) => [r.id, r.performedAt, r.values, r.metrics, r.score, r.ageYears])))
 
-async function percentile(page: Page, id: string): Promise<string> {
+/** Die Einordnung in die gezeigte Gruppe. Je nach deren Grösse ein Perzentil oder der Abstand zum Median. */
+async function einordnung(page: Page, id: string): Promise<string> {
   await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
-  const hit = page.getByRole('main').getByText(/^Perzentil \d+/).first()
-  await expect(hit).toBeVisible()
-  return (await hit.textContent())!.match(/\d+/)![0]
+  const hit = page.getByTestId('result-standing').first()
+  await expect(hit).toHaveText(/\d+/)
+  return (await hit.textContent())!.trim()
 }
 
 async function csv(page: Page): Promise<Record<string, string>[]> {
@@ -193,7 +194,7 @@ test.describe('A02 Oberfläche', () => {
   test('Gruppengrenze 34/35: Ergebnis und CSV wechseln die Gruppe am Geburtstag, Rohbestand bleibt', async ({ page }) => {
     await seed(page, BORN)
     const before = await rawResults(page)
-    const [vor, nach] = [await percentile(page, 'r0'), await percentile(page, 'r1')]
+    const [vor, nach] = [await einordnung(page, 'r0'), await einordnung(page, 'r1')]
     expect(vor).not.toBe(nach)
     const rows = await csv(page)
     expect(rows.map((r) => r.age_years ?? r.age)).toEqual(['34', '35'])
@@ -204,7 +205,7 @@ test.describe('A02 Oberfläche', () => {
     await seed(page, null, null)
     await page.goto('/ergebnis/r0', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('main')).toContainText(/vergleichbare Messung/i)
-    await expect(page.getByRole('main').getByText(/^Perzentil \d+/)).toHaveCount(0)
+    await expect(page.getByTestId('result-standing')).toHaveCount(0)
     const before = await rawResults(page)
     expect((await csv(page)).map((r) => [r.age_years ?? r.age, r.percentile])).toEqual([['', ''], ['', '']])
     await expect(page.getByRole('main')).not.toContainText(/\d+ Jahre ·/)
@@ -212,28 +213,28 @@ test.describe('A02 Oberfläche', () => {
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByRole('main').locator('input[type=date]').first().fill(BORN)
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].profile.birthDate)).toBe(BORN)
-    const p34 = await percentile(page, 'r0')
+    const p34 = await einordnung(page, 'r0')
     await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('main')).toContainText('35 Jahre')
 
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByRole('main').locator('input[type=date]').first().fill('1966-12-02')
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].profile.birthDate)).toBe('1966-12-02')
-    expect(await percentile(page, 'r0')).not.toBe(p34)
+    expect(await einordnung(page, 'r0')).not.toBe(p34)
     expect((await csv(page)).map((r) => r.age_years ?? r.age)).toEqual(['59', '60'])
     expect(await rawResults(page)).toBe(before)
   })
 
   test('Coachmodus: gleiche Gruppe am Ergebnis wie in der Athletenansicht', async ({ page }) => {
     await seed(page, BORN)
-    const athlet = [await percentile(page, 'r0'), await percentile(page, 'r1')]
+    const athlet = [await einordnung(page, 'r0'), await einordnung(page, 'r1')]
     await page.evaluate(() => {
       const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       s.role = 'coach'
       localStorage.setItem('kydon.data.v1', JSON.stringify(s))
     })
     await reload(page)
-    expect([await percentile(page, 'r0'), await percentile(page, 'r1')]).toEqual(athlet)
+    expect([await einordnung(page, 'r0'), await einordnung(page, 'r1')]).toEqual(athlet)
   })
 
   for (const theme of ['light', 'dark'] as const) {
@@ -247,7 +248,7 @@ test.describe('A02 Oberfläche', () => {
       await page.waitForFunction(() => !!navigator.serviceWorker.controller)
       for (const url of ['/ergebnis/r1', '/bericht']) await page.goto(url, { waitUntil: 'load' })
       await context.setOffline(true)
-      await percentile(page, 'r1')
+      await einordnung(page, 'r1')
       mkdirSync(SHOTS, { recursive: true })
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       expect(await fits()).toBeLessThanOrEqual(0)
