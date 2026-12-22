@@ -9,7 +9,7 @@ import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
 import { isModelPercentile, referenceStampOf, type RatingContext } from '@/domain/referenceSelection'
-import { formatDuration } from '@/lib/format'
+import { formatDuration, formatNumber } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
@@ -185,8 +185,10 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
             ? 'changeBetter'
             : 'changeWorse',
       params: {
-        percent: magnitude.toFixed(1),
-        detectable: change.detectablePercent.toFixed(1),
+        percent: formatNumber(magnitude, locale, 1),
+        // Schwankung und Nachweisgrenze sind zwei Grössen — dieselben wie unter «Veränderung».
+        error: formatNumber(change.typicalErrorPercent, locale, 1),
+        detectable: formatNumber(change.detectablePercent, locale, 1),
         days: change.daysSincePrevious ?? 0,
       },
     })
