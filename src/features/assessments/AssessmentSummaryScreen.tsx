@@ -129,7 +129,11 @@ export function AssessmentSummaryScreen() {
                         {formatResultValue(result, locale, data.profile.unitSystem)}
                         <OutdatedMark result={result} />
                       </td>
-                      <td role="cell" className="px-2 py-2.5 tabular-nums text-ink-secondary max-sm:col-span-2 max-sm:p-0 max-sm:pt-1">
+                      <td
+                        role="cell"
+                        // Ohne Einordnung steht in der Zeilenliste kein verlorener Strich.
+                        className={cn('px-2 py-2.5 tabular-nums text-ink-secondary max-sm:col-span-2 max-sm:p-0 max-sm:pt-1', !candidate && 'max-sm:sr-only')}
+                      >
                         {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                         {candidate && (
                           <span className="block text-[11px] text-ink-muted">

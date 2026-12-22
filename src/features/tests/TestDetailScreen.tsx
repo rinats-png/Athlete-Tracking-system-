@@ -114,17 +114,6 @@ export function TestDetailScreen() {
             <p className="eyebrow">{t('testDetail.measuredHead')}</p>
             <h2 className="mt-1.5 text-[21px] leading-[1.25] font-bold tracking-[-0.025em] hyphens-auto [overflow-wrap:anywhere]">{measured}</h2>
             <p className="mt-2 text-[14px] leading-relaxed text-ink-secondary">{pick(test.summary, locale)}</p>
-            <dl className="mt-3 space-y-2 border-t border-line pt-3 text-[14px]">
-              {[
-                [t('testDetail.need'), pick(test.equipment, locale)],
-                [t('testDetail.compareRow'), compare],
-              ].map(([label, value]) => (
-                <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                  <dt className="font-semibold">{label}</dt>
-                  <dd className="min-w-0 flex-1 basis-40 text-right [overflow-wrap:anywhere] max-[359px]:text-left">{value}</dd>
-                </div>
-              ))}
-            </dl>
           </Panel>
 
           <div className="pt-1 text-center">
@@ -138,6 +127,20 @@ export function TestDetailScreen() {
               {t('prep.enterExisting')}
             </Link>
           </div>
+
+          <Panel className="p-4" data-testid="test-need">
+            <dl className="space-y-2 text-[14px]">
+              {[
+                [t('testDetail.need'), pick(test.equipment, locale)],
+                [t('testDetail.compareRow'), compare],
+              ].map(([label, value]) => (
+                <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                  <dt className="font-semibold">{label}</dt>
+                  <dd className="min-w-0 flex-1 basis-40 text-right [overflow-wrap:anywhere] max-[359px]:text-left">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Panel>
 
           <SafetyNotice test={test} />
 

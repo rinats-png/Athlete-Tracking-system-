@@ -123,3 +123,16 @@ test('Zahlenfeld: ein Rahmen um Zahl und Einheit, der Fokus liegt darauf', async
   await input.focus()
   await expect.poll(async () => (await style()).color).not.toBe(before.color)
 })
+
+test('Detailseite bei 390 × 844: Haupttaste und Zweitlink ohne Rollen sichtbar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await openDemo(page)
+  for (const slug of ['cooper_12min', 'special_judo_fitness_test']) {
+    await page.goto(`/tests/${slug}/details`, { waitUntil: 'domcontentloaded' })
+    const link = page.getByRole('link', { name: 'Vorhandenes Ergebnis eintragen' })
+    await expect(link).toBeVisible()
+    const nav = (await page.getByRole('navigation', { name: 'Hauptnavigation' }).filter({ visible: true }).last().boundingBox())!
+    const box = (await link.boundingBox())!
+    expect(box.y + box.height, slug).toBeLessThanOrEqual(nav.y)
+  }
+})
