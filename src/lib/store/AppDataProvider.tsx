@@ -2,7 +2,7 @@ import { DERIVE_VERSION } from '@/domain/metricContract'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, backupOwner, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
+import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -631,11 +631,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // Hat sie den neueren Stand (Quote voll), liess sich hier nicht alles
       // lesen oder ist der Bestand gerade gelöscht worden, darf dieser hier sie
       // nicht ersetzen.
-      if (rejected === 0 && readSyncOwner() != null && !isWriteLocked() && !isBackupNewer() && !isUntouched(storeRef.current)) backupOwner(storeRef.current)
+      if (rejected > 0 || readSyncOwner() == null || isWriteLocked() || isBackupNewer() || !backupOwnerStale()) return
+      const now = latest()
+      if (!isUntouched(now)) backupOwner(now)
     }
     follow()
     return onSyncStateChange(follow)
-  }, [mode, store, rejected])
+  }, [mode, store, rejected, latest])
 
   useEffect(() => {
     if (mode === 'demo' && countResults(initial.data) === 0 && countResults(store) > 0) {
