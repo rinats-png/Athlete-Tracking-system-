@@ -246,7 +246,9 @@ export function PerformanceOrb({
 
         <path
           ref={pathRef}
-          fill="color-mix(in oklab, var(--series-1) 30%, transparent)"
+          // Ohne eine einzige belegte Achse gibt es keine Fläche: nur der
+          // Umriss durch die offenen Knoten, kein «Profil».
+          fill={dims.some((d) => d.score != null) ? 'color-mix(in oklab, var(--series-1) 30%, transparent)' : 'none'}
           stroke="var(--series-1)"
           strokeWidth={1.4}
         />

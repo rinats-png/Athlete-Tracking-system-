@@ -155,7 +155,7 @@ export function PerformanceScreen() {
           </ul>
         </Panel>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+        <Panel className="grid divide-y divide-line px-[18px] py-1 lg:col-span-2 lg:grid-cols-2 lg:gap-x-8">
           <Card title={t('performance.cards.strongest')} testId="perf-strongest">
             {best ? (
               <>
@@ -198,7 +198,7 @@ export function PerformanceScreen() {
               <p className="text-[13px] text-ink-secondary">{t('performance.cards.none')}</p>
             )}
           </Card>
-        </div>
+        </Panel>
 
         <RowGroup className="lg:col-span-2" title={t('performance.linksTitle')}>
           {(
@@ -226,11 +226,12 @@ function Row({ label, value, testId }: { label: string; value: string; testId?: 
   )
 }
 
+/** Eine Aussage als ruhige Zeile in der gemeinsamen Karte — keine Karte in der Karte. */
 function Card({ title, testId, children }: { title: string; testId: string; children: React.ReactNode }) {
   return (
-    <Panel className="px-4 py-4" data-testid={testId}>
-      <p className="label-tag mb-1">{title}</p>
+    <div className="min-w-0 py-4" data-testid={testId}>
+      <p className="eyebrow mb-1.5">{title}</p>
       {children}
-    </Panel>
+    </div>
   )
 }

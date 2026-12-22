@@ -128,7 +128,7 @@ export function OverviewScreen() {
     return (
       <>
         <ScreenHeader eyebrow={t('overview.eyebrow')} title={pick(discipline?.name, locale) ?? t('overview.title')} intro={t('overview.emptyBody')} />
-        <h2 className="label-tag mb-2">{t('overview.startTests')}</h2>
+        <h2 className="section-title">{t('overview.startTests')}</h2>
         <div className="grid gap-3 md:grid-cols-3">
           {plan.recommendedStart.map((entry) => (
             <TestCard key={entry.slug} slug={entry.slug} results={data.results} context={context} reminders={reminders} />
@@ -187,9 +187,9 @@ export function OverviewScreen() {
 
         <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
           {topAxes.map((axis, i) => (
-            <li key={axis.axisId}>
+            <li key={axis.axisId} className="flex">
               <ValueCard
-                className="rise"
+                className="rise w-full"
                 style={{ ['--rise-delay' as string]: `${150 + i * 90}ms` }}
                 label={axisLabel(axis.axisId, t, locale)}
                 value={axis.score == null ? '—' : formatNumber(axis.score, locale, 0)}
@@ -295,7 +295,7 @@ export function OverviewScreen() {
                 <li key={result.id}>
                   <Link to={`/ergebnis/${result.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
                     <span className="min-w-0">
-                      <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
+                      <span className="block text-[14px] font-medium [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
                       <span className="block text-[11px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
                       <OutdatedMark result={result} />
                     </span>
