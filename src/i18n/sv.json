@@ -395,7 +395,6 @@
     "squat10RmKg": "Knäböj 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Puls i slutet",
-    "hrAfter1min": "Puls efter 1 min",
     "hrAfter60Bpm": "Puls efter 60 s",
     "successfulAttempts": "Lyckade försök",
     "posture": "Kroppsställning",
@@ -403,7 +402,9 @@
     "takeOff": "Avstamp",
     "punchType": "Slagtyp",
     "bodySide": "Kroppssida",
-    "pullGrip": "Grepp"
+    "pullGrip": "Grepp",
+    "turnLeftS": "Tid, vändning på vänster ben",
+    "turnRightS": "Tid, vändning på höger ben"
   },
   "metrics": {
     "reps": "Repetitioner",
@@ -494,7 +495,20 @@
     "run_taper_projection": "Formprognos vid nedtrappning",
     "lactate_threshold_4mmol": "Laktattröskel 4 mmol/l",
     "readiness_band": "Beredskap mot ditt eget spann",
-    "e1rm_block_compare": "e1RM-blockjämförelse"
+    "e1rm_block_compare": "e1RM-blockjämförelse",
+    "reps": "Repetitioner",
+    "durationSeconds": "Tid",
+    "peakForceN": "Toppkraft",
+    "reboundHeightCm": "Hopphöjd",
+    "hopDistanceCm": "Hopplängd, svagare sida (cm)",
+    "limbSymmetryIndex": "Svagare sida i % av den starkare",
+    "meanSprintTimeS": "Genomsnittlig sprinttid (s)",
+    "rsaDecrementPercent": "Prestationsfall över sprinterna (%)",
+    "total5RmKg": "Summa av de tre 5RM (kg)",
+    "hrDropBpm": "Pulsfall (bpm)",
+    "total3RmKg": "Summa av de tre 3RM (kg)",
+    "total10RmKg": "Summa av de tre 10RM (kg)",
+    "slowerSideTimeS": "Tid, långsammare sida (s)"
   },
   "categoriesShort": {
     "endurance": "Uthållighet",

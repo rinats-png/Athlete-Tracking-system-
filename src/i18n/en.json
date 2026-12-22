@@ -263,7 +263,7 @@
     "throwsB": "Throws set B",
     "throwsC": "Throws set C",
     "hrEnd": "HR immediately after",
-    "hrAfter1min": "HR after 1 min",
+    "hrAfter1min": "Heart rate after 1 min",
     "gripKg": "Grip strength right",
     "gripLeftKg": "Grip strength left",
     "repsFirst30": "Of which in first 30 s",
@@ -395,7 +395,6 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Heart rate at end",
-    "hrAfter1min": "Heart rate after 1 min",
     "hrAfter60Bpm": "Heart rate after 60 s",
     "successfulAttempts": "Successful attempts",
     "posture": "Posture",
@@ -403,7 +402,9 @@
     "takeOff": "Take-off",
     "punchType": "Punch type",
     "bodySide": "Body side",
-    "pullGrip": "Grip"
+    "pullGrip": "Grip",
+    "turnLeftS": "Time, turn on left leg",
+    "turnRightS": "Time, turn on right leg"
   },
   "metrics": {
     "reps": "Repetitions",
@@ -494,7 +495,20 @@
     "run_taper_projection": "Taper form projection",
     "lactate_threshold_4mmol": "Lactate threshold 4 mmol/L",
     "readiness_band": "Readiness against your own range",
-    "e1rm_block_compare": "e1RM block comparison"
+    "e1rm_block_compare": "e1RM block comparison",
+    "reps": "Repetitions",
+    "durationSeconds": "Time",
+    "peakForceN": "Peak force",
+    "reboundHeightCm": "Jump height",
+    "hopDistanceCm": "Hop distance, weaker side (cm)",
+    "limbSymmetryIndex": "Weaker side as % of the stronger",
+    "meanSprintTimeS": "Mean sprint time (s)",
+    "rsaDecrementPercent": "Performance drop across the sprints (%)",
+    "total5RmKg": "Total of the three 5RM (kg)",
+    "hrDropBpm": "Heart rate drop (bpm)",
+    "total3RmKg": "Total of the three 3RM (kg)",
+    "total10RmKg": "Total of the three 10RM (kg)",
+    "slowerSideTimeS": "Time, slower side (s)"
   },
   "categoriesShort": {
     "endurance": "Endurance",
