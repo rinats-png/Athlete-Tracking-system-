@@ -72,6 +72,31 @@ test.describe('A11 Fachlogik', () => {
     }
   })
 
+  /** Kurze Zufallstexte aus Formelzeichen, Trennern, Anführungszeichen und Leerzeichen; fester Startwert. */
+  const zufallstexte = () => {
+    let seed = 20261222
+    const zufall = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648
+    const zeichen = ['=', '+', '-', '@', '＝', ';', '\t', '\n', '\r', '"', "'", ' ', '\u00a0', ',', 'a', '1']
+    return Array.from({ length: 20_000 }, () => Array.from({ length: 1 + Math.floor(zufall() * 8) }, () => zeichen[Math.floor(zufall() * zeichen.length)]).join(''))
+  }
+  /** Der Text beginnt schon selbst mit Apostroph und Formelzeichen (A11-5). */
+  const SCHON_GESCHUETZT = /^'(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/
+  const verlust = (texte: string[]) => texte.filter((t) => stripGuards(rfc(`id,${escapeField(t)},2`)[0][1]) !== t).map((t) => JSON.stringify(t))
+
+  test('20 000 Zufallstexte: an Komma, Semikolon und Tabulator getrennt keine Formelzelle, der Import liest den Text unverändert', () => {
+    // Auch ein einzelner Wagenrücklauf kann eine neue Zeile beginnen; Leerzeichen davor zählen mit.
+    const STRENG = /^[^\S\t\r\n]*[=+\-@＝＋－＠]/
+    const texte = zufallstexte()
+    const offen = texte.filter((t) => [',', ';', '\t'].some((trenner) => rfc(`id,${escapeField(t)},2`, trenner).flat().flatMap((c) => c.split(/[\r\n]/)).some((c) => STRENG.test(c))))
+    expect(offen.slice(0, 10).map((t) => JSON.stringify(t))).toEqual([])
+    expect(verlust(texte.filter((t) => !SCHON_GESCHUETZT.test(t))).slice(0, 10)).toEqual([])
+  })
+
+  test('A11-5: ein Text, der selbst mit Apostroph und Formelzeichen beginnt, kommt unverändert zurück', () => {
+    test.fail(true, 'Mangel A11-5: «\'=schon» wird beim Wiedereinlesen zu «=schon»')
+    expect(verlust(["'=schon", "'+49 30", "'-5 °C", "'@Name"])).toEqual([])
+  })
+
   test('der Schutz ist eindeutig umkehrbar, auch wenn der Text selbst schon einen Apostroph dort trägt', () => {
     for (const text of ['a;=1', "a;'=1", "a;''=1", "a; '=1", 'a;=1;+2', "=a;'@b", "x\n'-1", "a;'b", "'schon"]) {
       expect(stripGuards(rfc(`${escapeField(text)},1`)[0][0]), JSON.stringify(text)).toBe(text)
