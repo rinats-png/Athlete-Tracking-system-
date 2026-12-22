@@ -24,7 +24,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.4'
+const VERSION = 'forschung.5'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -439,7 +439,89 @@ function cmjOptisch() {
   })
 }
 
-const QUELLEN = [kraftdreikampf, vo2maxLaufband, vo2maxFahrrad, yoyo, cmjMatte, cmjOptisch]
+/** Zentimeter der Quelle in Meter der App; nur das Komma wandert. */
+const inMeter = (cm) => Number((cm / 100).toFixed(4))
+
+/** Standweitsprung Deutschland, MoMo (Niessner et al. 2020, Supplement Tab. 5): 4–16 Jahre. */
+function sprungMomo() {
+  const q = json('jugend').quellen[0]
+  const blind = blindlesung('momo_standweitsprung')
+  return tabelle('C11-kinder-jugend', '### 4.1 `standing_broad_jump`').flatMap(([g, alter, ...rest]) => {
+    const exakt = zahl(alter)
+    // Die App kennt vollendete Jahre; dafür steht die Zeile in der Jahresmitte. 17,5 führt die Quelle nicht.
+    if (Number.isInteger(exakt)) return []
+    const jahr = Math.floor(exakt)
+    const z = q.zeilen.filter((x) => x.geschlecht === g && x.alter === exakt)
+    sicher(z.length === 1, `MoMo ${g} ${alter}: ${z.length} Zeilen`)
+    const werte = q.perzentile.map((p, i) => [
+      p, inMeter(drei(`MoMo ${g} ${alter} P${p}`, rest[i], z[0].werte[i], blind({ geschlecht: g, alter_von: exakt, statistik: `P${p}` }).wert)),
+    ])
+    return [eintrag({
+      id: `slj-momo-${SEX[g]}-${jahr}`,
+      gruppe: 'sprung_momo', test: 'standing_broad_jump', kennzahl: 'distanceM', einheit: 'm', kohorte: 'population',
+      methoden: ['tape_measure'], fassungen: ['1.0'],
+      messverfahren: 'Beidbeiniger Standweitsprung, zwei Versuche, bester; Armschwung und Messpunkt nennt die Quelle nicht',
+      bereich: 'Kinder und Jugendliche in Deutschland, gewichtete Bevölkerungsstichprobe 2009–2012', land: 'Deutschland',
+      alter: { min: jahr, max: jahr, angabeQuelle: `${alter} Jahre`, annahme: 'Die Quelle nennt exakte Alter in halben Jahren; für ein vollendetes Lebensjahr gilt hier die Zeile der Jahresmitte.' },
+      geschlecht: SEX[g],
+      statistik: perzentile('Geglättete Perzentile P5–P95 (LMS), Zentimeter in Meter umgerechnet', werte),
+      nBedeutung: 'n je Alter nicht angegeben; die Quelle nennt nur Altersgruppen',
+      qualitaet: 'B',
+      namensnennung: 'Niessner et al. (2020), Front Public Health 8:458, https://doi.org/10.3389/fpubh.2020.00458, © The Author(s), CC BY 4.0',
+      punkt: 'zweitlesung/jugend.json (Q1); entscheide.md §2; blindlesung/momo_standweitsprung.csv',
+      quelle: {
+        titel: 'Niessner et al. (2020), Front Public Health 8:458, Motorik-Modul-Studie (MoMo)',
+        seite: null, doi: '10.3389/fpubh.2020.00458', pmid: '33014968', pmcid: 'PMC7516256',
+        url: 'https://doi.org/10.3389/fpubh.2020.00458', jahr: 2020,
+      },
+      fund: { tabelle: 'Supplement, Tab. 5', zeile: `${g === 'm' ? 'männlich' : 'weiblich'}, ${alter} Jahre`, spalte: 'P5–P95 (cm)' },
+    })]
+  })
+}
+
+/** Standweitsprung Nachwuchs-Handball, Tunesien (Krichen et al. 2026, Table 5). */
+function sprungHandball() {
+  const zeilen = json('sprung-mobilitaet').quellen[2].tabellen.find((t) => t.fundstelle === 'Table 5').zeilen
+  const start = zeilen.findIndex((z) => z[0] === 'Horizontal jump (m)')
+  const P = [5, 10, 25, 50, 75, 90, 95]
+  // n steht im Dossier im Satz über der Tabelle, in der Zweitlesung bei der Population.
+  const N = { U11: { m: 75, w: 55 }, U13: { m: 67, w: 91 }, U15: { m: 40, w: 42 } }
+  const nZweit = json('sprung-mobilitaet').quellen[2].population.n
+  const satz = lies('dossiers/C06-sprung-sprint-agilitaet.md')
+  sicher(satz.includes('U11 75 m / 55 w, U13 67 / 91, U15 40 / 42'), 'Krichen: n im Dossier geändert')
+  return tabelle('C06-sprung-sprint-agilitaet', '### 4.3 Standweitsprung, Nachwuchs-Handball').map(([kopf, ...rest]) => {
+    const [g, klasse] = kopf.split(' ')
+    const unter = Number(klasse.slice(1))
+    const zeile = zeilen[start + ['U11', 'U13', 'U15'].indexOf(klasse)]
+    sicher(zeile[1] === klasse && (zeile[0] === '' || klasse === 'U11'), `Krichen ${kopf}: falsche Zeile`)
+    const ab = g === 'm' ? 2 : 9
+    return eintrag({
+      id: `slj-krichen-${SEX[g]}-${klasse.toLowerCase()}`,
+      gruppe: 'sprung_handball', test: 'standing_broad_jump', kennzahl: 'distanceM', einheit: 'm', kohorte: 'athlete',
+      sport: 'handball',
+      niveau: { stufen: ['trained', 'advanced', 'competitive'], angabeQuelle: 'Vereine und regionale Zentren, mindestens 2 Jahre und 6 h Training pro Woche' },
+      methoden: ['tape_measure'], fassungen: ['1.0'],
+      messverfahren: 'Beidbeiniger Standweitsprung mit Armschwung, drei Versuche, weitester; bis zur hinteren Ferse',
+      geraet: 'Massband', land: 'Tunesien',
+      bereich: 'Nachwuchs-Handball in Vereinen und regionalen Zentren, 9–15 Jahre, 2022',
+      alter: { min: unter - 2, max: unter - 1, angabeQuelle: klasse, annahme: `«Unter ${unter}» als vollendete Jahre ${unter - 2} und ${unter - 1} gelesen.` },
+      geschlecht: SEX[g],
+      statistik: perzentile('Perzentile P5–P95 je Alterskategorie', P.map((p, i) => [p, beide(`Krichen ${kopf} P${p}`, rest[i], zeile[ab + i])])),
+      n: beide(`Krichen ${kopf} n`, N[klasse][g], nZweit[klasse][g]), nBedeutung: 'Personen je Alterskategorie und Geschlecht',
+      qualitaet: 'C',
+      namensnennung: 'Krichen et al. (2026), J Funct Morphol Kinesiol 11(3):250, https://doi.org/10.3390/jfmk11030250, © the authors, CC BY 4.0',
+      punkt: 'zweitlesung/sprung-mobilitaet.json (Krichen); entscheide.md §2',
+      quelle: {
+        titel: 'Krichen et al., Anthropometric and Physical Performance Reference Values in Young Handball Players Aged 9-15 Years',
+        seite: null, doi: '10.3390/jfmk11030250', pmid: '42496389', pmcid: 'PMC13397843',
+        url: 'https://doi.org/10.3390/jfmk11030250', jahr: 2026,
+      },
+      fund: { tabelle: 'Table 5', zeile: `Horizontal jump (m), ${klasse}`, spalte: `${g === 'm' ? 'Boys' : 'Girls'} 5–95 %` },
+    })
+  })
+}
+
+const QUELLEN = [kraftdreikampf, vo2maxLaufband, vo2maxFahrrad, yoyo, cmjMatte, cmjOptisch, sprungMomo, sprungHandball]
 
 // --- Schreiben -------------------------------------------------------------------
 

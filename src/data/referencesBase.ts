@@ -58,6 +58,10 @@ export const BINDUNG: Record<string, Bindung> = {
   cmj_matte: 'mittelwert',
   // Lesinski et al. 2020, optisch, 12–15 Jahre: gemischte Sportarten, Reife nicht erfasst.
   cmj_optisch: 'orientierung',
+  // Niessner et al. 2020 (MoMo): zwei statt drei Versuche, Messpunkt und Armschwung nicht genannt.
+  sprung_momo: 'orientierung',
+  // Krichen et al. 2026, Handball-Nachwuchs: passendes Protokoll, kleine Gruppen aus einem Land.
+  sprung_handball: 'orientierung',
 }
 
 /**

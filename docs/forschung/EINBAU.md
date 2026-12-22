@@ -130,6 +130,39 @@ Sportarten gemischt sind und die Reife nicht erfasst wird.
 
 **Abweichung von der Einbauliste:** Sie bindet alle Marken; die sieben betroffenen sind hier ausgelassen.
 
+### Standweitsprung: Kinder und Jugendliche in Deutschland (mit Auflage eingebaut, Orientierung)
+
+Niessner et al. 2020 (MoMo), 10.3389/fpubh.2020.00458, CC BY 4.0, Supplement Tab. 5. Erstlesung C11 §4.1, Zweitlesung `jugend.json`,
+blinde Lesung `momo_standweitsprung.csv`: 26 verwendete Zeilen, 234 Werte in allen drei Lesungen gleich.
+
+| Punkt | Quelle | App | Urteil |
+|---|---|---|---|
+| Ausführung | beidbeinig; Armschwung nicht genannt | beidbeinig, Armschwung erlaubt | offen, Hinweis am Vergleich |
+| Messpunkt | nicht genannt | hinterste Ferse | offen, Hinweis am Vergleich |
+| Versuche | 2, bester | 3, bester | App-Wert eher höher; nur Orientierung |
+| Einheit | cm | m | Komma verschoben, sonst unverändert |
+| Alter | exakte Alter in halben Jahren, 4 bis 17 | vollendete Jahre | Zeile der Jahresmitte (10 Jahre → 10,5); 17 fehlt, weil 17,5 fehlt |
+| Gruppe, n | gewichtete Bevölkerungsstichprobe; n je Alter nicht angegeben | Bevölkerung | passt; n bleibt leer |
+
+Erwachsene bekommen keinen Vergleich: dafür liegt keine freigegebene Quelle vor.
+
+### Standweitsprung: Handball-Nachwuchs in Tunesien (mit Auflage eingebaut, Orientierung)
+
+Krichen et al. 2026, 10.3390/jfmk11030250, CC BY 4.0, Table 5. Erstlesung C06 §4.3, Zweitlesung `sprung-mobilitaet.json`; die dritte
+Lesung in `sportarten.json` kannte die Dossiers und zählt nicht als blind. 6 Zeilen, 42 Werte und n gleich.
+
+| Punkt | Quelle | App | Urteil |
+|---|---|---|---|
+| Ausführung, Messpunkt | Armschwung erlaubt, hintere Ferse, Massband | ebenso | passt |
+| Versuche, Einheit | 3, weitester; m | 3, bester; m | passt |
+| Alter | U11, U13, U15 | – | 9–10, 11–12, 13–14; so gelesen, am Eintrag vermerkt |
+| Gruppe | Vereine und regionale Zentren, ab 2 Jahren und 6 h Training pro Woche | Sportart Handball, Niveau Trainiert bis Wettkampf | passt |
+
+Orientierung statt Stufe: 40 bis 91 Personen je Gruppe, ein Land, Reife nicht erfasst.
+
+**Nicht eingebaut:** Standweitsprung Galicien (Iglesias-Soler et al. 2021). Für dieselbe Altersgruppe stünden sonst zwei
+Bevölkerungen mit verschiedenen Rängen nebeneinander; die deutsche Stichprobe ist gewichtet, die spanische nicht zufällig.
+
 ## Bestehende Vergleiche berichtigt
 
 ### Auswahl: Abweichung und fehlende Angabe

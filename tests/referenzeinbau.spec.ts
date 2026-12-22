@@ -276,6 +276,54 @@ test.describe('Counter Movement Jump (Koivunen Kontaktmatte, Lesinski optisch)',
   })
 })
 
+test.describe('Standweitsprung (MoMo, Handball-Nachwuchs)', () => {
+  const SLJ = 'standing_broad_jump'
+  const weite = (distanceM: number) => ({ distanceM })
+  const band = { method: 'tape_measure', protocolVersion: '1.0' } as const
+  const kind = (alter: number | null, over: Partial<SubjectContext> = {}) => person(null, null, alter, { ...band, ...over })
+  const wen = (s: SubjectContext) => selectReferences(SLJ, weite(1.45), s).all.map((c) => c.ruleId).sort()
+
+  test('Bevölkerung: Perzentil nur zur Orientierung, Meter statt Zentimeter', () => {
+    // Quelle, Jungen 10,5 Jahre: P50 = 145,60 cm.
+    const sel = selectReferences(SLJ, weite(1.456), kind(10))
+    expect([sel.all.map((c) => c.ruleId), sel.all[0].comparison.orientationPercentile, sel.all[0].level, sel.primary, sel.gap]).toEqual([
+      ['slj-momo-male-10'], 50, null, null, 'orientation_only',
+    ])
+    expect(regel('slj-momo-female-4').values![0]).toBe(0.624)
+    expect(eintraege('slj-momo-').flatMap((e) => e.values!).every((v) => v > 0.5 && v < 2.5)).toBe(true)
+  })
+
+  test('Alter: 4 bis 16, danach keine Zeile', () => {
+    expect([3, 4, 16, 17, 30].map((a) => wen(kind(a)))).toEqual([[], ['slj-momo-male-4'], ['slj-momo-male-16'], [], []])
+    expect(eintraege('slj-momo-')).toHaveLength(26)
+  })
+
+  test('Handball: eigene Gruppe neben der Bevölkerung, nie gemittelt', () => {
+    const spieler = (alter: number, niveau: PerformanceLevel = 'competitive', sport = 'handball') => person(sport, niveau, alter, band)
+    expect(wen(spieler(12))).toEqual(['slj-krichen-male-u13', 'slj-momo-male-12'])
+    const sel = selectReferences(SLJ, weite(1.45), spieler(12))
+    expect(sel.all.map((c) => [c.ruleId, c.comparison.orientationPercentile != null, c.level]).sort()).toEqual([
+      ['slj-krichen-male-u13', true, null], ['slj-momo-male-12', true, null],
+    ])
+    expect([sel.primary, sel.percentile]).toEqual([null, null])
+    expect([8, 9, 10, 11, 14, 15].map((a) => wen(spieler(a)).filter((id) => id.includes('krichen'))[0] ?? null)).toEqual([
+      null, 'slj-krichen-male-u11', 'slj-krichen-male-u11', 'slj-krichen-male-u13', 'slj-krichen-male-u15', null,
+    ])
+    // Andere Sportart oder Freizeitniveau: nur die Bevölkerung.
+    expect(wen(spieler(12, 'recreational'))).toEqual(['slj-momo-male-12'])
+    expect(wen(spieler(12, 'competitive', 'football'))).toEqual(['slj-momo-male-12'])
+  })
+
+  test('Protokoll und fehlende Angaben', () => {
+    keinVergleich(SLJ, weite(1.45), [
+      ['andere Fassung', kind(10, { protocolVersion: '0.9' }), 'other_method'],
+      ['Abweichung vermerkt', kind(10, { protocolDeviated: true }), 'protocol_deviation'],
+      ['ohne Alter', kind(null), 'no_age'],
+      ['ohne Geschlecht', kind(10, { sex: null }), 'no_sex'],
+    ])
+  })
+})
+
 // --- In der Oberfläche ---------------------------------------------------------
 
 test('Ergebnis Kniebeuge: Perzentil, Quelle, Lizenz, Hinweis und Prüfstand stehen beim Vergleich', async ({ page }) => {

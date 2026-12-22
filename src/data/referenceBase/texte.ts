@@ -79,4 +79,18 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
       en: '18 sports combined, at least 10 hours of training per week, hands on hips. Young athletes of the same age differ in physical maturity; the percentile is therefore for orientation only.',
     },
   },
+  sprung_momo: {
+    name: { de: 'Kinder und Jugendliche in Deutschland (MoMo)', en: 'Children and adolescents in Germany (MoMo)' },
+    hinweis: {
+      de: 'Die Quelle wertet den besten von zwei Versuchen, die App den besten von drei. Armschwung und Messpunkt nennt die Quelle nicht. Das Perzentil dient deshalb nur zur Orientierung.',
+      en: 'The source uses the best of two attempts, the app the best of three. The source does not state arm swing or measuring point. The percentile is therefore for orientation only.',
+    },
+  },
+  sprung_handball: {
+    name: { de: 'Nachwuchs im Handball, Vereine in Tunesien', en: 'Youth handball, clubs in Tunisia' },
+    hinweis: {
+      de: 'Kleine Gruppen von 40 bis 91 Personen aus einem Land, mindestens 6 Stunden Training pro Woche. Die körperliche Reife wurde nicht erfasst; das Perzentil dient deshalb nur zur Orientierung.',
+      en: 'Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.',
+    },
+  },
 }
