@@ -68,11 +68,16 @@ export const maxQuantile95 = (m: number): number => probit(0.95 ** (1 / Math.max
  * Referenzwerte, keine Körpernorm): Verhältnis Schulterbreite/Rumpflänge in
  * reiner Frontansicht. Für die Seitenansicht wird ein KLEINES Verhältnis
  * angenommen (ψ eher überschätzt, u eher zu groß), für die Frontansicht ein
- * GROSSES (Abweichung von vorn eher überschätzt). Mit Kalibrierung in der
- * Frontansicht ersetzt der eigene Wert beide.
+ * GROSSES: 1,06, eigene Setzung — oberes Ende der Spanne der eigenen
+ * künstlichen Körper (0,73–1,06). Ohne Frontkalibrierung wird die Drehung
+ * eher überschätzt, u eher zu groß. Echte Aufnahmen können außerhalb der
+ * Spanne liegen. Mit Kalibrierung in der Frontansicht ersetzt der eigene Wert
+ * beide. Der Seitenvergleich am Ellbogen ist bei Klimmzug und Latzug
+ * gesperrt (`release.ts`): liegen die Arme nicht in der Bildebene, deckt u
+ * die Drehung nicht ab, auch nicht mit Frontkalibrierung.
  */
 export const FRONT_RATIO_LOW = 0.6
-export const FRONT_RATIO_HIGH = 0.8
+export const FRONT_RATIO_HIGH = 1.06
 /**
  * Annahme: größte Vor-/Rückverlagerung der Hüfte in einer Wiederholung
  * (Rumpflängen), die in der Frontansicht bei Gierwinkel ψ als Seitenweg

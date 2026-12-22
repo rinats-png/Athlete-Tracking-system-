@@ -5468,6 +5468,7 @@
       },
       "hints": "Hinweise",
       "noHints": "Keine Hinweise in diesem Satz.",
+      "ruleNote": "KYDON-Regel, nicht wissenschaftlich geprüft: Ist die Aufnahme zu unsicher, zeigt KYDON keinen Wert. Hinweise zur Bewegung kommen meist erst nach zwei auffälligen Wiederholungen.",
       "notCounted": "Nicht gezählt: {{count}}",
       "maybePartial": "{{count}} Wiederholungen erkannt. {{maybe}} weitere möglicherweise ausgeführt (kleiner Umfang). Mit +1 ergänzbar.",
       "history": "Frühere Einheiten",
