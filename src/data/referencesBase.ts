@@ -27,9 +27,9 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
 type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt'
 
 export const BINDUNG: Record<string, Bindung> = {
-  // Dodds et al. 2014: Kinder und Jugendliche (Stützstellen, ±2,5 Jahre).
+  // Dodds et al. 2014: Kinder und Jugendliche (Stützstellen, ±2,5 Jahre). Haltung: siehe `haltungDodds`.
   gb_bevoelkerung: 'stufe',
-  // Tomkinson et al. 2025: auf «sitzend» harmonisiert, die App misst stehend.
+  // Tomkinson et al. 2025: auf «sitzend», hydraulisches Gerät und beste Hand harmonisiert.
   international_bevoelkerung: 'orientierung',
   // Sterkowicz-Przybycień, Fukuda & Franchini 2019: Metaanalyse, nur Männer.
   judo_meta_maenner: 'stufe',
@@ -41,6 +41,27 @@ export const BINDUNG: Record<string, Bindung> = {
   kdk_kniebeuge: 'stufe',
   kdk_bankdruecken: 'stufe',
   kdk_kreuzheben: 'stufe',
+  // HUNT3 (Loe et al. 2013), Laufband: nur Mittelwert und Streuung freigegeben.
+  vo2_laufband: 'mittelwert',
+  // AMCOHF (Houtkamp et al. 2026), Fahrrad: Modellwerte bei mittlerer Grösse und Masse.
+  vo2_fahrrad: 'orientierung',
+  // Schmitz et al. 2018, Yo-Yo IR1: nur Mittelwertvergleich freigegeben.
+  yyir1_fussball_top: 'mittelwert',
+  yyir1_fussball_elite: 'mittelwert',
+  yyir1_fussball_national: 'mittelwert',
+  yyir1_fussball_regional: 'mittelwert',
+  yyir1_fussball_frauen: 'mittelwert',
+  yyir1_basketball_maenner: 'mittelwert',
+  yyir1_basketball_frauen: 'mittelwert',
+  yyir1_handball_maenner: 'mittelwert',
+  // Koivunen et al. 2026, Kontaktmatte: Mittelwert und Streuung, keine Perzentile.
+  cmj_matte: 'mittelwert',
+  // Lesinski et al. 2020, optisch, 12–15 Jahre: gemischte Sportarten, Reife nicht erfasst.
+  cmj_optisch: 'orientierung',
+  // Niessner et al. 2020 (MoMo): zwei statt drei Versuche, Messpunkt und Armschwung nicht genannt.
+  sprung_momo: 'orientierung',
+  // Krichen et al. 2026, Handball-Nachwuchs: passendes Protokoll, kleine Gruppen aus einem Land.
+  sprung_handball: 'orientierung',
 }
 
 /**
@@ -77,8 +98,8 @@ function bezeichnung(e: ReferenzEintrag): ReferenceEntry['cohortLabel'] | null {
       const junior = e.alter.max != null
       const index = e.metricKey === 'sjft_index'
       return {
-        de: `Judo, männliche ${junior ? 'Junioren (U21)' : 'Senioren'} — Metaanalyse, ${index ? 'Index' : 'Würfe'}`,
-        en: `Judo, male ${junior ? 'juniors (U21)' : 'seniors'} — meta-analysis, ${index ? 'index' : 'throws'}`,
+        de: `Judo, männliche ${junior ? 'Junioren (bis 21 Jahre)' : 'Senioren (über 21 Jahre)'} — Metaanalyse, ${index ? 'Index' : 'Würfe'}`,
+        en: `Judo, male ${junior ? 'juniors (up to 21 years)' : 'seniors (over 21 years)'} — meta-analysis, ${index ? 'index' : 'throws'}`,
       }
     }
     default:
@@ -93,11 +114,38 @@ function bezeichnung(e: ReferenzEintrag): ReferenceEntry['cohortLabel'] | null {
  */
 export const PROTOKOLLHINWEIS: Record<string, NonNullable<ReferenceEntry['protocolNote']>> = {
   international_bevoelkerung: {
-    de: 'Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar.',
-    en: 'Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.',
+    de: 'Gilt für das Bezugsprotokoll der Quelle: sitzend, hydraulisches Dynamometer, bester Wert beider Hände. Im Stehen, mit einem anderen Gerät oder nur mit der rechten Hand gemessen, ist der Vergleich eingeschränkt.',
+    en: 'Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.',
   },
   ...Object.fromEntries(Object.entries(GRUPPENTEXT).map(([id, text]) => [id, text.hinweis])),
 }
+
+/**
+ * Haltung bei Dodds et al. (Table 1, Dossier C03 §3): unter 16 Jahren haben die
+ * Studien nur sitzend gemessen, danach gemischt. Die Stützstellen 5, 10 und 15
+ * gelten deshalb nur für sitzend Gemessenes; die Stützstelle 20 passt zu keiner
+ * einzelnen Haltung und bleibt Orientierung.
+ */
+const HINWEIS_SITZEND: NonNullable<ReferenceEntry['protocolNote']> = {
+  de: 'Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand.',
+  en: 'Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.',
+}
+const HINWEIS_GEMISCHT: NonNullable<ReferenceEntry['protocolNote']> = {
+  de: 'Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung.',
+  en: 'At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.',
+}
+const nurSitzend = (e: ReferenzEintrag) => (e.alter.min ?? 0) < 16
+
+/**
+ * SJFT-Metaanalyse, Altersgruppen im Wortlaut der Quelle: «junior (≤21 years
+ * old)» und «senior (>21 years old)» (10.3390/sports7080194). So entschieden
+ * vom Betreiber; die Basis führt noch 18–20 und ab 21 aus der Zweitlesung.
+ *
+ * Das sind Gruppen einer Studie, keine Wettkampfklassen: «U21» darf hier weder
+ * als Name noch als Grenze stehen. Die untere Grenze 18 steht NICHT in der
+ * Quelle, sie ist eine Annahme der App.
+ */
+const SJFT_JUNIOREN_BIS = 21
 
 /** Altersgrenzen, mit denen die Auswahl rechnet. `null` = nicht anbinden. */
 function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?: number } | null {
@@ -109,8 +157,14 @@ function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?
     if (e.gruppe.id === 'gb_bevoelkerung') ageMax = Math.min(ageMax, DODDS_BIS_ALTER)
     return ageMin > ageMax ? null : { ageMin, ageMax, ageAnchor: min }
   }
+  if (e.gruppe.id === 'judo_meta_maenner') {
+    return max == null ? { ageMin: SJFT_JUNIOREN_BIS + 1, ageMax: 120 } : { ageMin: min, ageMax: SJFT_JUNIOREN_BIS }
+  }
   return { ageMin: min, ageMax: max ?? 120 }
 }
+
+/** Code «sitzend» aus `VARIANT_CODES.posture` (`testVariants.ts`). */
+const POSTURE_SEATED = 1
 
 /** Was die Quelle über Sportart, Alter und Geschlecht hinaus verlangt; `undefined`, wenn nichts. */
 function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
@@ -123,6 +177,7 @@ function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
     ...(appMethoden ? { methods: appMethoden } : {}),
     ...(appProtokolle ? { protocolVersions: appProtokolle } : {}),
     ...(appVorgaben ? { values: appVorgaben } : {}),
+    ...(e.gruppe.id === 'gb_bevoelkerung' && nurSitzend(e) ? { values: { posture: POSTURE_SEATED } } : {}),
   }
   return Object.keys(requires).length ? requires : undefined
 }
@@ -156,13 +211,14 @@ function werteAus(s: ReferenzEintrag['statistik'], bindung: Bindung) {
 }
 
 function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
-  const bindung = BINDUNG[e.gruppe.id]
+  const dodds = e.gruppe.id === 'gb_bevoelkerung'
+  const bindung = dodds && !nurSitzend(e) ? 'orientierung' : BINDUNG[e.gruppe.id]
   const label = bezeichnung(e)
   const ages = alter(e)
   const werte = bindung ? werteAus(e.statistik, bindung) : null
   if (!bindung || bindung === 'gesperrt' || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
 
-  const note = e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
+  const note = dodds ? (nurSitzend(e) ? HINWEIS_SITZEND : HINWEIS_GEMISCHT) : e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
   // Ein Protokollhinweis ohne Übersetzung bliebe unsichtbar oder deutsch — dann lieber nicht anbinden.
   if (e.verfahren.protokollhinweis && !note) return null
 

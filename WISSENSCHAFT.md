@@ -2,14 +2,16 @@
 
 Diese Datei fasst die wissenschaftliche Arbeit zusammen. Sie enthält **keine Zahlenreihen aus lizenzbeschränkten Quellen** (CC BY-NC,
 CC BY-NC-ND, ungeklärt) und keine Volltexte. Die geprüften, für die App freigegebenen Referenzen stehen als Code in
-`src/data/referenceBase/` (76 Einträge, 17 Fundstellen, Build-Prüfung `npm run check:refbase`). Auftragswortlaut:
+`src/data/referenceBase/` (175 Einträge aus 17 Quellen, 32 zurückgezogen, Build-Prüfung `npm run check:refbase`). Auftragswortlaut:
 [docs/masterauftraege/MASTERORDER.md](docs/masterauftraege/MASTERORDER.md) §4 bis §13 und [AUFTRAG-WISSENSCHAFTSLAUF.md](docs/masterauftraege/AUFTRAG-WISSENSCHAFTSLAUF.md).
 
 ## 1. Stand in Zahlen (Definitionen in [MASTERSTATUS.md](MASTERSTATUS.md))
 
-- 160 Leistungstests im Katalog. In der App ist für 17 Tests irgendein Fremdvergleich ausgewählt; nur für 2 Tests sind die Zahlen
-  unabhängig zweitgelesen und stimmen mit dem App-Eintrag überein. **Erklärung der Differenz 17 gegen 2:** 15 der 17 Vergleiche stammen aus
-  dem Altbestand ohne dokumentierte Zweitlesung; die spätere Prüfung der 15 gezeigten Fremdvergleiche bestätigte keinen unverändert (7 korrigieren, 8 sperren).
+- Stand 22.12., 16:55: 9 von 160 Tests haben einen mehrfach gelesenen, belegten Fremdvergleich, jeweils nur für die Gruppen der Quelle: Kniebeuge, Kreuzheben,
+  Bankdrücken, Standweitsprung, CMJ, SJFT, Griffkraft, VO2max gemessen, Yo-Yo IR1. Fünf davon mit Einstufung, vier nur als Orientierung oder Gruppenmittel.
+- Zweite Recherchewelle abgeschlossen (`docs/forschung/welle2/`): Gruppen A, C, D 50 von 50 entschieden, dazu 3 Schwimmtests; 98 Varianten, davon 55 als zusätzliche
+  Testvariante möglich. Einbauart über alle 98: 19 Referenz, 37 nur Orientierung, 9 nur Verweis, 33 ohne Werte. Gruppe B 96 von 96: 3 direkt, 16 als Variante, 6 Nutzung ungeklärt, 47 abweichend, 7 unzureichend, 17 ohne Quelle.
+- Ausgangslage am Morgen: 17 Tests mit Fremdvergleich, davon nur 2 mit belegter Zweitlesung. 15 stammten aus dem Altbestand; ihre Prüfung bestätigte keinen unverändert (7 korrigieren, 8 sperren).
 - Referenzbasis: Dodds (Griffkraft, Allgemeinbevölkerung) 36 Einträge, Tomkinson (Griffkraft Erwachsene international) 34, SJFT-Meta-Analyse 4, SWFT 2.
   SWFT ist als Vergleich **gesperrt** (Protokollabweichung, siehe [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md) L2).
 - Erstlesung Priorität 1: 204 Gruppen geprüft; Zweitlesung (unabhängig) für die Risikofälle abgeschlossen. Priorität 2: 643 Einträge, Zweitlesung begonnen, nicht abgeschlossen.

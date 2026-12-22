@@ -6,8 +6,9 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
-import { PRESET_METHODS, PROTOCOL_VERSION, methodChoicesFor } from '@/data/protocolV1'
-import { statedMethod } from '@/domain/protocolMatch'
+import { PRESET_METHODS, PROTOCOL_VERSION, methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
+import { isEstimatedMax, statedMethod } from '@/domain/protocolMatch'
+import { VariantFields } from '@/features/shared/VariantFields'
 import { MethodField } from '@/features/shared/MethodField'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -92,11 +93,17 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     const time = result.performedAt.slice(10)
     // Mit der ausdrücklichen Angabe endet die stille Vorgabe von Protokoll v1.0.
     const stated = PRESET_METHODS[result.testSlug]?.since
-    const protocol =
-      method === statedMethod(result)
+    // Die Wiederholungen wurden auf eine berichtigt: die Schätzung von vorher gilt nicht mehr.
+    const lifted = isEstimatedMax(result) && !isEstimatedMax({ testSlug: result.testSlug, values: parsed }) && method === 'estimated_e1rm'
+    const protocol = lifted
+      ? { method: protocolSpecFor(result.testSlug) ? 'direct_1rm' : null }
+      : method === statedMethod(result)
         ? undefined
         : { method, ...(stated && result.protocol.version === PROTOCOL_VERSION ? { version: stated } : {}) }
-    editResult(result.id, { values: parsed, performedAt: `${day}${time}`, protocol })
+    // Was eine neuere App-Fassung festgehalten hat und diese nicht kennt, bleibt stehen.
+    const known = new Set(test.fields.map((f) => f.key))
+    const unknown = Object.fromEntries(Object.entries(result.values).filter(([key]) => !known.has(key)))
+    editResult(result.id, { values: { ...unknown, ...parsed }, performedAt: `${day}${time}`, protocol })
     setSaved(true)
     setOpen(false)
   }
@@ -105,7 +112,12 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     <Panel className="no-print">
       <PanelHeader title={t('editResult.title')} note={t('editResult.hint')} />
       <form className="space-y-3 px-4 py-4" onSubmit={submit}>
-        {test.fields.map((field) => (
+        <VariantFields
+          slug={result.testSlug}
+          values={parsed}
+          onChange={(key, v) => setValues((s) => ({ ...s, [key]: v == null ? '' : String(v) }))}
+        />
+        {test.fields.filter((f) => f.type !== 'choice').map((field) => (
           <label key={field.key} className="block">
             <span className="label-tag">
               {t(`fields.${field.key}`)}

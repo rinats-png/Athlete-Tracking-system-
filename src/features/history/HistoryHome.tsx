@@ -16,11 +16,13 @@ import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults, directedPercent, judgeChange, typicalErrorPercent } from '@/domain/change'
+import { comparableDevice, comparableResults, judgeAgainst } from '@/domain/change'
+import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
-import { formatDate, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
+import { formatDate, formatMeasurement } from '@/lib/format'
+import { formatChange, formatDifference, formatLimit } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
@@ -67,18 +69,16 @@ export function HistoryHome() {
   const activeSlug = selected ?? measured[0]?.slug ?? null
   const test = activeSlug ? getTest(activeSlug) : null
   const device = activeSlug ? comparableDevice(data.results, activeSlug) : null
-  const points = useMemo(() => {
+  const shown = useMemo(() => {
     if (!activeSlug) return []
     const days = RANGE_DAYS[range]
     const cutoff = days == null ? 0 : Date.now() - days * 86_400_000
-    return comparableResults(data.results, activeSlug, device)
-      .filter((r) => new Date(r.performedAt).getTime() >= cutoff)
-      .map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol }))
+    return comparableResults(data.results, activeSlug, device).filter((r) => new Date(r.performedAt).getTime() >= cutoff)
   }, [data.results, activeSlug, range, device])
+  const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol })), [shown])
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
-  const error = activeSlug ? typicalErrorPercent(data.results, activeSlug, device) : null
 
   if (measured.length === 0) {
     return <EmptyState title={t('historyHome.emptyTitle')} body={t('historyHome.emptyBody')} />
@@ -86,11 +86,9 @@ export function HistoryHome() {
 
   const first = points[0] ?? null
   const last = points[points.length - 1] ?? null
-  const delta = first && last && points.length >= 2 ? last.value - first.value : null
-  // Prozent überall in Testrichtung (positiv = Richtung besser), wie in Übersicht und
-  // Analyse; die Differenz in der Einheit behält ihr Messvorzeichen. Dann gegen den eigenen Messfehler.
-  const deltaPercent = delta != null && first && test ? directedPercent(test.slug, first.value, last!.value) : null
-  const judged = deltaPercent == null ? null : judgeChange(deltaPercent, error)
+  // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
+  const judged = shown.length >= 2 ? judgeAgainst(data.results, shown[shown.length - 1], [shown[0]]) : null
+  const change = judged && test ? formatChange(test.slug, judged, locale) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
   const fmt = (v: number) => {
@@ -160,11 +158,11 @@ export function HistoryHome() {
                 Veränderung im gewählten Zeitraum; grün nur, wenn sie über dem
                 eigenen Messfehler liegt (Regel 7). */}
             <div className="px-4 pt-4">
-              <p className="text-[14px] text-ink-secondary">{deltaPercent != null ? t('historyHome.change') : t('historyHome.latest')}</p>
+              <p className="text-[14px] text-ink-secondary">{change ? t('historyHome.change') : t('historyHome.latest')}</p>
               <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')}>
-                {deltaPercent != null ? `${formatSigned(deltaPercent, locale, 1)} %` : last ? fmt(last.value) : '—'}
+                {change ?? (last ? fmt(last.value) : '—')}
               </p>
-              <p className="mt-1 text-[13px] text-ink-muted">{deltaPercent != null && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
+              <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
               {test && <DirectionNote slug={test.slug} />}
               {last && <OutdatedMark result={last} className="mt-1" />}
             </div>
@@ -188,8 +186,8 @@ export function HistoryHome() {
               <div>
                 <dt className="label-tag">{t('historyHome.change')}</dt>
                 <dd className="readout mt-0.5">
-                  {delta == null ? '—' : `${delta > 0 ? '+' : ''}${fmt(delta)}`}
-                  {deltaPercent != null && <span className="ml-1 text-ink-muted">({formatSigned(deltaPercent, locale, 1)} %)</span>}
+                  {!judged || !test ? '—' : formatDifference(test.slug, judged.difference, locale, { near: first!.value, units: data.profile.unitSystem })}
+                  {judged?.changePercent != null && <span className="ml-1 text-ink-muted">({change})</span>}
                 </dd>
               </div>
               <div>
@@ -199,9 +197,7 @@ export function HistoryHome() {
                 </dd>
                 {improved && (
                   <dd className="text-[11px] text-ink-muted" data-testid="history-error">
-                    {error == null || judged?.detectablePercent == null
-                      ? t('historyHome.errorUnknown')
-                      : t('historyHome.errorBasis', { error: formatNumber(error, locale, 1), detect: formatNumber(judged.detectablePercent, locale, 1) })}
+                    {judged?.detectable == null || !test ? t(judged?.reason === 'too_few' ? 'historyHome.errorUnknown' : 'historyHome.noBasis') : t('historyHome.errorBasis', { limit: formatLimit(test.slug, judged, locale) })}
                   </dd>
                 )}
               </div>
@@ -215,6 +211,13 @@ export function HistoryHome() {
           </>
         )}
       </Panel>
+
+      {/* Die jüngste Messung im Einzelnen: jeder Vergleich, umschaltbar. Die Kurve steht schon darüber. */}
+      {comparable.length > 0 && (
+        <Panel className="mt-4 px-4 py-4">
+          <DevelopmentBlock key={activeSlug} results={data.results} result={comparable[comparable.length - 1]} chart={false} />
+        </Panel>
+      )}
 
       {activeSlug && <PlanRetest slug={activeSlug} className="mt-4" />}
 

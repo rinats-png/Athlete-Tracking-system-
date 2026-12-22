@@ -146,6 +146,184 @@ test.describe('Kraftdreikampf (van den Hoek et al. 2024)', () => {
   })
 })
 
+test.describe('VO2max gemessen (HUNT3 Laufband, AMCOHF Fahrrad)', () => {
+  const VO2 = 'vo2max_ergospirometry'
+  const wert = (vo2max_ml_kg_min: number) => ({ vo2max_ml_kg_min })
+  const laeufer = (alter: number | null, over: Partial<SubjectContext> = {}) => person(null, null, alter, { method: 'treadmill', ...over })
+  const radler = (alter: number | null, over: Partial<SubjectContext> = {}) => person(null, null, alter, { method: 'cycle_ergometer', ...over })
+
+  test('Laufband: nur der Abstand zum Mittel, kein Rang und keine Stufe', () => {
+    const sel = selectReferences(VO2, wert(54.4 * 1.1), laeufer(25))
+    expect([sel.all.map((c) => c.ruleId), sel.primary, sel.percentile, sel.gap]).toEqual([['vo2max-hunt3-male-20-29'], null, null, 'mean_only'])
+    const { comparison, level } = sel.all[0]
+    expect([Math.round(comparison.percentFromMean!), comparison.percentile, comparison.sdFromMean, level]).toEqual([10, null, null, null])
+    // n je Zelle, nie die Gesamtzahl aus dem Titel der Arbeit.
+    expect(eintraege('vo2max-hunt3-').map((e) => e.source.n)).not.toContain(3816)
+    expect(comparison.entry.source.n).toBe(199)
+    expect(comparison.entry.source.study).toContain('Korrektur 2013')
+  })
+
+  test('Fahrrad: Perzentil zur Orientierung, gesperrte Zellen fehlen', () => {
+    const sel = selectReferences(VO2, wert(36.2), radler(57))
+    expect([sel.all[0].ruleId, sel.all[0].comparison.orientationPercentile, sel.primary, sel.gap]).toEqual(['vo2max-amcohf-male-55-59', 50, null, 'orientation_only'])
+    const frau = regel('vo2max-amcohf-female-60-64')
+    expect([frau.percentileAnchors, frau.withheldAnchors]).toEqual([[3, 10, 25, 50, 90, 97], [75]])
+    // Der gesperrte Wert 32,6 läge zwischen P50 und P90: dort steht nur der Bereich.
+    expect(selectReferences(VO2, wert(32.6), radler(62, { sex: 'female' })).all[0].comparison.percentileRange).toEqual({ from: 50, to: 90 })
+    const mann = regel('vo2max-amcohf-male-70-75')
+    expect([mann.percentileAnchors, mann.withheldAnchors]).toEqual([[3, 10, 25, 50, 75, 90], undefined])
+  })
+
+  test('Altersgrenzen, Verfahren und fehlende Angaben', () => {
+    const wen = (s: SubjectContext) => selectReferences(VO2, wert(40), s).all.map((c) => c.ruleId)[0] ?? null
+    expect([19, 20, 69, 70, 90, 91].map((a) => wen(laeufer(a)))).toEqual([
+      null, 'vo2max-hunt3-male-20-29', 'vo2max-hunt3-male-60-69', 'vo2max-hunt3-male-70plus', 'vo2max-hunt3-male-70plus', null,
+    ])
+    expect([54, 55, 75, 76].map((a) => wen(radler(a)))).toEqual([null, 'vo2max-amcohf-male-55-59', 'vo2max-amcohf-male-70-75', null])
+    keinVergleich(VO2, wert(40), [
+      ['auf dem Fahrrad, 30 Jahre: das Laufband passt nicht', radler(30), 'other_method'],
+      ['Verfahren nicht angegeben', laeufer(30, { method: null }), 'no_method'],
+      ['Abweichung vermerkt', laeufer(30, { protocolDeviated: true }), 'protocol_deviation'],
+      ['ohne Geschlecht', laeufer(30, { sex: null }), 'no_sex'],
+      ['ohne Alter', laeufer(null), 'no_age'],
+    ])
+    // Laufband und Fahrrad stehen nie nebeneinander.
+    expect(selectReferences(VO2, wert(30), radler(65)).all.every((c) => c.ruleId.startsWith('vo2max-amcohf-'))).toBe(true)
+    expect(selectReferences(VO2, wert(30), laeufer(65)).all.every((c) => c.ruleId.startsWith('vo2max-hunt3-'))).toBe(true)
+  })
+})
+
+test.describe('Yo-Yo IR1 (Schmitz et al. 2018)', () => {
+  const YY = 'yo_yo_ir1'
+  const strecke = { totalDistanceM: 1891 }
+  const ids = (s: SubjectContext) => selectReferences(YY, strecke, s).all.map((c) => c.ruleId).sort()
+
+  test('je Sportart und Niveau nur der Abstand zum Mittel', () => {
+    const sel = selectReferences(YY, strecke, person('football', 'competitive', 24))
+    expect([sel.primary, sel.percentile, sel.gap]).toEqual([null, null, 'mean_only'])
+    const national = sel.all.find((c) => c.ruleId === 'yyir1-soccer-sub-elite-male')!
+    expect([national.comparison.percentFromMean, national.comparison.percentile, national.comparison.sdFromMean, national.level]).toEqual([0, null, null, null])
+    expect(national.comparison.entry.source.n).toBe(802)
+    // Wettkampfniveau heisst in KYDON regional oder national: beide Gruppen stehen da, benannt.
+    expect(ids(person('football', 'competitive', 24))).toEqual(['yyir1-soccer-amateur-male', 'yyir1-soccer-sub-elite-male'])
+    expect(ids(person('football', 'elite', 24))).toEqual(['yyir1-soccer-elite-male', 'yyir1-soccer-top-elite-male'])
+    expect(ids(person('football', 'elite', 24, { sex: 'female' }))).toEqual(['yyir1-soccer-sub-elite-elite-female'])
+    expect(ids(person('basketball', 'elite', 24))).toEqual(['yyir1-basketball-elite-male'])
+    expect(ids(person('basketball', 'elite', 24, { sex: 'female' }))).toEqual(['yyir1-basketball-sub-elite-elite-female'])
+    expect(ids(person('handball', 'elite', 24))).toEqual(['yyir1-handball-elite-male'])
+  })
+
+  test('Alter 16 bis 39, sonst kein Vergleich', () => {
+    expect([15, 16, 39, 40].map((a) => ids(person('handball', 'elite', a)).length)).toEqual([0, 1, 1, 0])
+    keinVergleich(YY, strecke, [
+      ['Freizeitniveau', person('football', 'recreational', 24), 'other_group'],
+      ['Niveau nicht angegeben', person('football', null, 24), 'no_level'],
+      ['Basketball unterhalb der Profis: regionale Werte fehlen', person('basketball', 'competitive', 24), 'other_group'],
+      ['Handballerinnen: nur zwei Studien', person('handball', 'elite', 24, { sex: 'female' }), 'no_reference'],
+      ['Rugby: in der Quelle mit anderen Sportarten vermischt', person('rugby', 'elite', 24), 'no_reference'],
+      ['ohne Sportart', person(null, 'elite', 24), 'no_reference'],
+      ['ohne Alter', person('football', 'elite', null), 'no_age'],
+      ['ohne Geschlecht', person('football', 'elite', 24, { sex: null }), 'no_sex'],
+    ])
+  })
+})
+
+test.describe('Counter Movement Jump (Koivunen Kontaktmatte, Lesinski optisch)', () => {
+  const CMJ = 'countermovement_jump'
+  const hoehe = (jumpHeightCm: number) => ({ jumpHeightCm })
+  const matte = (alter: number | null, over: Partial<SubjectContext> = {}) => person(null, null, alter, { method: 'contact_mat', ...over })
+  const optisch = (alter: number | null, over: Partial<SubjectContext> = {}) => person('football', 'elite', alter, { method: 'optical_system', ...over })
+  const wen = (s: SubjectContext) => selectReferences(CMJ, hoehe(27), s).all.map((c) => c.ruleId)
+
+  test('Kontaktmatte: Erwachsene, nur der Abstand zum Mittel', () => {
+    const sel = selectReferences(CMJ, hoehe(34.9 * 0.9), matte(28))
+    expect([sel.all.map((c) => c.ruleId), sel.gap]).toEqual([['cmj-koivunen-male-26-30'], 'mean_only'])
+    expect([Math.round(sel.all[0].comparison.percentFromMean!), sel.all[0].comparison.percentile, sel.all[0].level]).toEqual([-10, null, null])
+    // Bis 20 stammt die Tabelle fast nur aus Fussball und Floorball, über 50 (Männer) sind es zu wenige.
+    expect([20, 21, 50, 51].map((a) => wen(matte(a)))).toEqual([[], ['cmj-koivunen-male-21-25'], ['cmj-koivunen-male-46-50'], []])
+    expect([55, 56, 63].map((a) => wen(matte(a, { sex: 'female' })))).toEqual([['cmj-koivunen-female-51-55'], [], []])
+  })
+
+  test('Optisch: Nachwuchs von 12 bis 15, Perzentil zur Orientierung', () => {
+    const sel = selectReferences(CMJ, hoehe(28.5), optisch(14))
+    expect([sel.all[0].ruleId, sel.all[0].comparison.orientationPercentile, sel.primary, sel.gap]).toEqual(['cmj-lesinski-male-14', 50, null, 'orientation_only'])
+    // Die Sportart ist gemischt, das Niveau nicht.
+    expect(wen(optisch(14, { disciplineIds: ['handball'], mainSport: { ...optisch(14).mainSport!, disciplineId: 'handball' } }))).toEqual(['cmj-lesinski-male-14'])
+    expect([11, 12, 13, 14, 15, 16].map((a) => wen(optisch(a)).length)).toEqual([0, 1, 1, 1, 1, 0])
+    expect([11, 12, 13, 14, 15, 16].map((a) => wen(optisch(a, { sex: 'female' })).length)).toEqual([0, 1, 1, 1, 1, 0])
+    // Wo die Rohdaten der Arbeit der Tabelle widersprechen, fehlt die Marke; dazwischen steht nur der Bereich.
+    expect(regel('cmj-lesinski-female-13').percentileAnchors).toEqual([40, 50, 60, 80])
+    expect(regel('cmj-lesinski-male-13').percentileAnchors).toEqual([20, 40])
+    expect([regel('cmj-lesinski-female-12').percentileAnchors, regel('cmj-lesinski-female-12').withheldAnchors]).toEqual([[20, 80], [40, 50, 60]])
+    const zwischen = selectReferences(CMJ, hoehe(23.5), optisch(12, { sex: 'female' })).all[0].comparison
+    expect([zwischen.orientationPercentile, zwischen.percentileRange]).toEqual([null, { from: 20, to: 80 }])
+    expect(selectReferences(CMJ, hoehe(28.4), optisch(13)).all[0].comparison.percentileRange).toEqual({ from: 40, to: null })
+  })
+
+  test('Verfahren, Niveau und fehlende Angaben', () => {
+    keinVergleich(CMJ, hoehe(27), [
+      ['Kraftmessplatte', matte(28, { method: 'force_plate' }), 'other_method'],
+      ['Video-App', matte(28, { method: 'video_app' }), 'other_method'],
+      ['optisch gemessener Erwachsener', matte(28, { method: 'optical_system' }), 'other_method'],
+      ['Nachwuchs auf der Matte', optisch(14, { method: 'contact_mat' }), 'other_method'],
+      ['Verfahren nicht angegeben', matte(28, { method: null }), 'no_method'],
+      ['Freizeitsport mit 14', person('football', 'recreational', 14, { method: 'optical_system' }), 'other_group'],
+      ['Niveau nicht angegeben', person('football', null, 14, { method: 'optical_system' }), 'no_level'],
+      ['Abweichung vermerkt', matte(28, { protocolDeviated: true }), 'protocol_deviation'],
+      ['ohne Alter', matte(null), 'no_age'],
+      ['ohne Geschlecht', matte(28, { sex: null }), 'no_sex'],
+    ])
+  })
+})
+
+test.describe('Standweitsprung (MoMo, Handball-Nachwuchs)', () => {
+  const SLJ = 'standing_broad_jump'
+  const weite = (distanceM: number) => ({ distanceM })
+  const band = { method: 'tape_measure', protocolVersion: '1.0' } as const
+  const kind = (alter: number | null, over: Partial<SubjectContext> = {}) => person(null, null, alter, { ...band, ...over })
+  const wen = (s: SubjectContext) => selectReferences(SLJ, weite(1.45), s).all.map((c) => c.ruleId).sort()
+
+  test('Bevölkerung: Perzentil nur zur Orientierung, Meter statt Zentimeter', () => {
+    // Quelle, Jungen 10,5 Jahre: P50 = 145,60 cm.
+    const sel = selectReferences(SLJ, weite(1.456), kind(10))
+    expect([sel.all.map((c) => c.ruleId), sel.all[0].comparison.orientationPercentile, sel.all[0].level, sel.primary, sel.gap]).toEqual([
+      ['slj-momo-male-10'], 50, null, null, 'orientation_only',
+    ])
+    expect(regel('slj-momo-female-4').values![0]).toBe(0.624)
+    expect(eintraege('slj-momo-').flatMap((e) => e.values!).every((v) => v > 0.5 && v < 2.5)).toBe(true)
+  })
+
+  test('Alter: 4 bis 16, danach keine Zeile', () => {
+    expect([3, 4, 16, 17, 30].map((a) => wen(kind(a)))).toEqual([[], ['slj-momo-male-4'], ['slj-momo-male-16'], [], []])
+    expect(eintraege('slj-momo-')).toHaveLength(26)
+  })
+
+  test('Handball: eigene Gruppe neben der Bevölkerung, nie gemittelt', () => {
+    const spieler = (alter: number, niveau: PerformanceLevel = 'competitive', sport = 'handball') => person(sport, niveau, alter, band)
+    expect(wen(spieler(12))).toEqual(['slj-krichen-male-u13', 'slj-momo-male-12'])
+    const sel = selectReferences(SLJ, weite(1.45), spieler(12))
+    expect(sel.all.map((c) => [c.ruleId, c.comparison.orientationPercentile != null, c.level]).sort()).toEqual([
+      ['slj-krichen-male-u13', true, null], ['slj-momo-male-12', true, null],
+    ])
+    expect([sel.primary, sel.percentile]).toEqual([null, null])
+    expect([8, 9, 10, 11, 14, 15].map((a) => wen(spieler(a)).filter((id) => id.includes('krichen'))[0] ?? null)).toEqual([
+      null, 'slj-krichen-male-u11', 'slj-krichen-male-u11', 'slj-krichen-male-u13', 'slj-krichen-male-u15', null,
+    ])
+    // Andere Sportart oder Freizeitniveau: nur die Bevölkerung.
+    expect(wen(spieler(12, 'recreational'))).toEqual(['slj-momo-male-12'])
+    expect(wen(spieler(12, 'competitive', 'football'))).toEqual(['slj-momo-male-12'])
+  })
+
+  test('Protokoll und fehlende Angaben', () => {
+    keinVergleich(SLJ, weite(1.45), [
+      ['andere Fassung', kind(10, { protocolVersion: '0.9' }), 'other_method'],
+      ['Abweichung vermerkt', kind(10, { protocolDeviated: true }), 'protocol_deviation'],
+      ['ohne Alter', kind(null), 'no_age'],
+      ['ohne Geschlecht', kind(10, { sex: null }), 'no_sex'],
+    ])
+  })
+})
+
 // --- In der Oberfläche ---------------------------------------------------------
 
 test('Ergebnis Kniebeuge: Perzentil, Quelle, Lizenz, Hinweis und Prüfstand stehen beim Vergleich', async ({ page }) => {

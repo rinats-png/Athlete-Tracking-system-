@@ -1,4 +1,5 @@
 import { DERIVE_VERSION } from '@/domain/metricContract'
+import { isEstimatedMax } from '@/domain/protocolMatch'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
@@ -13,7 +14,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
 import { clearSkipped } from '@/domain/testDay'
-import { diaryKindOf, type ActiveWorkout } from '@/domain/activeWorkout'
+import { diaryKindOf, diaryKindOfSession, type ActiveWorkout } from '@/domain/activeWorkout'
 import {
   bodyWeightAt,
   clearData,
@@ -37,6 +38,7 @@ import {
   type StoredDiaryEntry,
   type StoredWorkout,
   type StoredTrainingBlock,
+  type StoredPlannedSession,
   type StoredPlanTemplate,
   type StoredCustomExercise,
   type StoredActivity,
@@ -56,7 +58,7 @@ import {
   type StoredResult,
   type StoredPlanCompletion,
 } from './localStore'
-import { workoutFromSets, type SetLogEntry } from '@/domain/setLog'
+import { workoutFromSets, correctedSets, type SetLogEntry } from '@/domain/setLog'
 import { keepWithin } from '@/domain/listLimit'
 import { compactWorkoutsMotion, keepCalibrations, keepMotionEntries, withoutMotion } from '@/domain/motionRecord'
 import type { CalibrationRecordV1 } from '@/domain/biomech/types'
@@ -72,7 +74,8 @@ import { isEmptyEntry } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
-import { continueBlock, isRecordedCompletion, planDayFor } from '@/domain/trainingBlock'
+import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
+import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
 import { adoptOwnership, forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
@@ -192,7 +195,7 @@ export interface AppDataValue {
    * dieselbe Tagebuch-Einheit.
    */
   workouts: StoredWorkout[]
-  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: WorkoutOrigin }) => void
+  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: WorkoutOrigin; athleteId?: string }) => void
   /** Trainingsblöcke des aktiven Athleten (Training Engine). */
   trainingBlocks: StoredTrainingBlock[]
   /** Eigene Planvorlagen mit Versionen (Trainingsbereich Etappe 12). */
@@ -413,15 +416,19 @@ export interface AppDataValue {
 }
 
 /** Woher eine neue Einheit im Trainingslog stammt, wenn sie nicht dort eingetippt wurde. */
-type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'>
+type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'> & { data?: unknown }
 
 /**
  * Die Tagebuch-Art einer neuen Einheit: Lauf und Uhr sind Ausdauer, eine
- * geplante Einheit folgt ihrer Absicht (`/plan/heute?s=<Einheit>`), alles
- * andere ist Kraft.
+ * geplante Einheit folgt ihrer Absicht (`/plan/heute?s=<Einheit>`), eine freie
+ * reine Ergometer-Einheit ist Ausdauer, alles andere Kraft.
  */
 function originKindOf(blocks: StoredTrainingBlock[], origin: WorkoutOrigin | undefined): 'strength' | 'endurance' {
   if (origin?.kind === 'run' || origin?.kind === 'clock') return 'endurance'
+  if (origin?.kind === 'free') {
+    const s = (origin.data as { session?: StoredPlannedSession } | null | undefined)?.session
+    return s && Array.isArray(s.blocks) ? diaryKindOfSession(s) : 'strength'
+  }
   const id = origin?.kind === 'plan' ? new URLSearchParams(origin.path.split('?')[1]).get('s') : null
   const planned = id ? blocks.flatMap((b) => b.sessions).find((s) => s.id === id) : undefined
   return planned ? diaryKindOf(planned.primaryIntent) : 'strength'
@@ -794,6 +801,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         protocol: {
           ...EMPTY_PROTOCOL,
           ...protocol,
+          // Aus mehreren Wiederholungen gerechnet: nie als «direkt getestet» speichern (A03-3).
+          ...(isEstimatedMax({ testSlug, values }) ? { method: 'estimated_e1rm' } : {}),
           version: protocol?.version === null ? null : (revisedVersionOf(testSlug) ?? protocol?.version ?? null),
         },
         notes,
@@ -1037,10 +1046,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       saveWorkout: (workout, opts) => {
         const current = latest()
         const now = new Date().toISOString()
+        // Kennt der Bestand die Person nicht (der Abgleich hat die Kennung gewechselt), gilt der gewählte Athlet.
+        const owner = current.athletes.some((a) => a.id === opts?.athleteId) ? opts!.athleteId : current.activeAthleteId
         commitStore({
           ...current,
           athletes: current.athletes.map((a) => {
-            if (a.id !== current.activeAthleteId) return a
+            // `athleteId`: eine vergessene Einheit gehört dem, der sie begonnen hat.
+            if (a.id !== owner) return a
             const previous = a.workouts.find((w) => w.id === workout.id) ?? null
             const sessionId = workout.diarySessionId ?? previous?.diarySessionId ?? newId()
             // RPE ausdrücklich «nicht erfasst»: beim Sichern einer vergessenen
@@ -1063,9 +1075,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             }
             diary = diary.filter((e) => !isEmptyEntry(e))
             const saved: StoredWorkout = { ...workout, diarySessionId: session ? sessionId : null, updatedAt: now }
+            const trainingBlocks = !previous ? a.trainingBlocks : a.trainingBlocks.map((b) => (b.completions.some((c) => c.diarySessionId === previous.diarySessionId && c.sets?.length) ? { ...b, updatedAt: now, completions: b.completions.map((c) => (c.diarySessionId === previous.diarySessionId && c.sets ? { ...c, sets: correctedSets(c.sets, previous, saved) } : c)) } : b))
             const others = a.workouts.filter((w) => w.id !== workout.id)
             // Mit Bewegungsdaten: Grenzen im Gerätespeicher (R12.9) einhalten.
-            return { ...a, diary, workouts: saved.exercises.some((ex) => ex.sets.some((x) => x.motion)) ? compactWorkoutsMotion([...others, saved]) : [...others, saved] }
+            return { ...a, diary, trainingBlocks, workouts: saved.exercises.some((ex) => ex.sets.some((x) => x.motion)) ? compactWorkoutsMotion([...others, saved]) : [...others, saved] }
           }),
         })
       },
@@ -1085,7 +1098,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const now = new Date().toISOString()
         commitStore({
           ...current,
-          athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, trainingBlocks: [...a.trainingBlocks.filter((b) => b.id !== block.id), { ...block, updatedAt: now }] } : a)),
+          athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, trainingBlocks: putBlock(a.trainingBlocks, block, now) } : a)),
         })
       },
       deleteTrainingBlock: (id) => {
@@ -1344,6 +1357,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Für den Abgleich vormerken — sonst holt er den Athleten vom Server zurück.
         // Sofort, nicht nachgeladen: wird die App jetzt geschlossen, muss die Marke stehen.
         markAthleteDeleted(id)
+        // Die laufende Einheit der gelöschten Person geht mit ihr.
+        const running = readActiveWorkout()
+        if (running?.athleteId === id) writeActiveWorkout(running.parent && running.parent.athleteId !== id ? running.parent : null)
+        else if (running?.parent?.athleteId === id) writeActiveWorkout({ ...running, parent: undefined })
         commitStore({
           ...latest(),
           athletes: rest,

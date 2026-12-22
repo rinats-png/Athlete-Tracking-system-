@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { loadExtra } from '@/i18n'
 import { planMode } from '@/domain/planMode'
 import { PUSH_CHANGED, pushFlag, syncPushTraining } from '@/lib/push'
 import { localInstant, localNow, localNotifyState, showLocalNotification } from '@/lib/trainingReminders'
@@ -68,8 +69,10 @@ export function useTrainingReminders(): void {
         if (ms <= 0 || ms > LOCAL_WINDOW_MS) continue
         timers.push(
           window.setTimeout(() => {
-            const body = s.time ? t('cal.remind.notifyBodyAt', { time: s.time }) : t('cal.remind.notifyBody')
-            void showLocalNotification(t('cal.remind.notifyTitle'), body, `kydon-training-${s.sessionId}-${s.planned}`, '/plan/heute').catch(() => undefined)
+            void loadExtra().then(() => {
+              const body = s.time ? t('cal.remind.notifyBodyAt', { time: s.time }) : t('cal.remind.notifyBody')
+              return showLocalNotification(t('cal.remind.notifyTitle'), body, `kydon-training-${s.sessionId}-${s.planned}`, '/plan/heute')
+            }).catch(() => undefined)
           }, ms),
         )
       }

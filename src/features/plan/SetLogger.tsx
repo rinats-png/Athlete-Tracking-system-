@@ -1,7 +1,8 @@
+import { defaultRestS } from '@/lib/workoutPrefs'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
-import { plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
+import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
 import { carryForward, invalidSetFields, lastSetsAnywhere, previousSet, rowsAfterSwap, rowsWithFields, SET_LIMITS, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
@@ -129,8 +130,6 @@ const focusFields = (fields: SetField[]): SetField[] => {
 }
 
 const LEGACY_FIELDS: SetField[] = ['weightKg', 'reps', 'rir']
-/** Pause, wenn der Plan keine nennt (freies Training): änderbar mit ±15 s. */
-const DEFAULT_REST_S = 90
 
 const loggable = (p: Part) => p.type === 'library_exercise' || p.type === 'strength' || p.type === 'exercise'
 const plannedSets = (p: Part) => (p.type === 'library_exercise' || p.type === 'strength' || p.type === 'exercise' ? (p.sets ?? 1) : 1)
@@ -249,7 +248,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const fieldsOf = (i: number, p: Part): SetField[] => {
     const id = current(i, p).id
     const e = id ? byId.get(id) : undefined
-    return e ? setFieldsFor(e.parameters) : p.type === 'library_exercise' ? ['weightKg', 'reps', 'rpe'] : LEGACY_FIELDS
+    const fields: SetField[] = e ? setFieldsFor(e.parameters) : p.type === 'library_exercise' ? ['weightKg', 'reps', 'rpe'] : LEGACY_FIELDS
+    // Die Vorgabe gilt der geplanten Übung; ein Ersatz behält seine eigenen Felder.
+    return swaps.some((s) => s.part === i) ? fields : fieldsForDose(fields, plannedReps(p))
   }
 
   // Neue Einheit oder getauschte Übung: Zeilen neu anlegen (mit dem, was beim letzten Mal war).
@@ -364,6 +365,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       setStage(false)
       return
     }
+    // Unlesbarer Text im Feld (rot markiert) kommt als «leer» an: nicht abhaken, sondern hinspringen.
+    const bad = !was && document.querySelector<HTMLInputElement>(`:is([data-testid^="setlog-${i}-${n}-"], [data-testid^="setlog-focus-"])[data-number-state="invalid"]`)
+    if (bad) {
+      bad.focus()
+      return
+    }
     const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }
     // Erledigt: die offenen Folgesätze übernehmen Gewicht und Wdh dieses Satzes (A7).
     setRows((r) => {
@@ -371,7 +378,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       const list = r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row))
       return { ...r, [i]: was ? list : carryForward(list, n) }
     })
-    const rest = restOf(p) ?? DEFAULT_REST_S
+    const rest = restOf(p) ?? defaultRestS()
     // Im Supersatz geht es ohne Pause zur nächsten Übung der Runde.
     const roundDone = (() => {
       const c = counts(next)
@@ -523,7 +530,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 {t('workout.focus.exercise', { n: focus.order, of: parts.length })}
                 {focus.superset && <span className="ml-2 rounded-pill bg-accent-quiet px-2 text-accent-text" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
               </p>
-              <p className="font-display text-[30px] leading-none font-semibold" data-testid="setlog-focus-name">{focus.name}</p>
+              <p className="font-display text-[30px] leading-none font-semibold [overflow-wrap:anywhere]" data-testid="setlog-focus-name">{focus.name}</p>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">

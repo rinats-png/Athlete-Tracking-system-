@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, Minus, Plus, X } from 'lucide-react'
@@ -10,7 +10,8 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { libraryPlanUsable, librarySession } from '@/domain/library'
-import { canStartCustom, customSession, MAX_FREE_EXERCISES, type FreePick } from '@/domain/freeSession'
+import { diaryKindOfSession } from '@/domain/activeWorkout'
+import { canStartCustom, customSession, MAX_FREE_EXERCISES, wholeRepsInput, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { AREA_IMAGES, exerciseThumbImage, goalImage, sessionImage } from '@/data/visuals'
@@ -24,10 +25,10 @@ import { measuredMinutes, validMinutes } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { catalogKeyOf } from '@/domain/catalogKey'
-import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
+import { blockText, sessionName, sessionSource } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
 import { CoverImage } from '@/components/ui/CoverImage'
-import { startWithCard } from '@/lib/workoutPrefs'
+import { REST_CHOICES, startWithCard } from '@/lib/workoutPrefs'
 import { localDay } from '@/domain/diary'
 
 /**
@@ -165,6 +166,11 @@ export function FreeBuildScreen() {
             <span className="label-tag">{t('free.search')}</span>
             <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} disabled={picks.length >= MAX_FREE_EXERCISES} data-testid="free-search" className={field} />
           </label>
+          {query.trim().length >= 2 && picks.length < MAX_FREE_EXERCISES && !picks.some((p) => p.name.toLowerCase() === query.trim().toLowerCase()) && (
+            <button type="button" onClick={() => { setPicks([...picks, { exerciseId: '', name: query.trim().slice(0, 60), sets: 3, reps: null }]); setQuery('') }} data-testid="free-add-own" className="inline-flex min-h-11 items-center gap-2 text-[13px] text-accent-text underline underline-offset-2">
+              <Plus size={14} aria-hidden />{t('free.addOwn', { name: query.trim().slice(0, 60) })}
+            </button>
+          )}
           {!exercises && <p className="text-[13px] text-ink-secondary">{t('lib.loading')}</p>}
           {hits.length > 0 && (
             <ul className="divide-y divide-line rounded-md border border-line" data-testid="free-hits">
@@ -188,14 +194,20 @@ export function FreeBuildScreen() {
           {picks.length === 0 && <p className="text-[14px] text-ink-secondary">{t('free.empty')}</p>}
           <ul className="divide-y divide-line">
             {picks.map((p, i) => (
-              <li key={p.exerciseId} className="flex flex-wrap items-center gap-2 py-2">
+              <li key={p.exerciseId || `own-${p.name}`} className="flex flex-wrap items-center gap-2 py-2">
                 <span className="min-w-0 flex-1 basis-40 text-[14px]">{p.name}</span>
                 <span className="flex items-center gap-1" role="group" aria-label={t('free.sets')}>
                   <button type="button" aria-label={t('free.fewer')} onClick={() => update(i, { sets: Math.max(1, p.sets - 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Minus size={14} aria-hidden /></button>
                   <span className="readout w-14 text-center text-[13px]" data-testid={`free-sets-${i}`}>{t('free.setsN', { n: p.sets })}</span>
                   <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(20, p.sets + 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Plus size={14} aria-hidden /></button>
                 </span>
-                <input value={p.reps ?? ''} maxLength={20} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: e.target.value || null })} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
+                <input value={p.reps ?? ''} maxLength={p.exerciseId ? 20 : 3} inputMode={p.exerciseId ? undefined : 'numeric'} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: (p.exerciseId ? e.target.value : wholeRepsInput(e.target.value)) || null })} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
+                {p.exerciseId && (
+                  <select value={p.restS ?? ''} aria-label={t('free.rest')} onChange={(e) => update(i, { restS: e.target.value === '' ? null : Number(e.target.value) })} data-testid={`free-rest-${i}`} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[16px]">
+                    <option value="">{t('free.restDefault')}</option>
+                    {REST_CHOICES.map((s) => <option key={s} value={s}>{s === 0 ? t('profile.training.restOff') : t('free.restN', { s })}</option>)}
+                  </select>
+                )}
                 <button type="button" aria-label={t('free.remove')} onClick={() => setPicks(picks.filter((_, j) => j !== i))} className="inline-flex size-11 items-center justify-center text-ink-muted"><X size={16} aria-hidden /></button>
               </li>
             ))}
@@ -210,16 +222,22 @@ export function FreeBuildScreen() {
   )
 }
 
+/** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 export function FreePlayerScreen() {
+  const { activeAthleteId } = useAppData()
+  return <FreePlayer key={activeAthleteId} />
+}
+
+function FreePlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
-  const { trainingBlocks, logFreeSession, workouts } = useAppData()
+  const { trainingBlocks, logFreeSession, workouts, activeAthleteId } = useAppData()
   const navState = location.state as { session?: StoredPlannedSession; camera?: boolean } | null
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
     const raw = readActiveWorkout()
-    const d = raw?.kind === 'free' ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
+    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
     return d?.session && Array.isArray(d.session.blocks) && (!fromNav || fromNav.id === d.session.id) ? d : null
   })
   const session = fromNav ?? resumed?.session ?? null
@@ -235,11 +253,15 @@ export function FreePlayerScreen() {
   // Eingetragen geht vor gemessen. Ohne beides wird keine Dauer erfunden.
   const durationMin = minutes ?? (run.workout ? measuredMinutes(run.workout, run.now) : null)
   const minutesProblem = durationMin == null ? 'player.minutesMissing' : validMinutes(durationMin) ? null : 'player.minutesInvalid'
+  // Ein zweiter Tipp, während die Abschlussansicht noch lädt, bucht sonst doppelt.
+  const saved = useRef(false)
   const save = () => {
+    if (saved.current) return
     if (rpe == null || durationMin == null || minutesProblem) return
     const today = localDay()
     const summary = summarizeSession(log.sets, workouts, catalogKeyOf)
-    logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOf(session.primaryIntent), sets: log.sets })
+    saved.current = true
+    logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOfSession(session), sets: log.sets })
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }
     navigate('/plan/fertig', { state })

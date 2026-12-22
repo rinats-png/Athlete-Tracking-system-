@@ -123,17 +123,6 @@ export function formatSigned(value: number | null | undefined, locale: AppLocale
   }).format(value)
 }
 
-/** Vorzeichenbehaftete Prozentangabe für Delta-Anzeigen. */
-export function formatDelta(value: number | null | undefined, locale: AppLocale): string {
-  if (value == null || !Number.isFinite(value)) return '—'
-  const formatted = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-    signDisplay: 'exceptZero',
-  }).format(value)
-  return `${formatted} %`
-}
-
 export function formatDate(iso: string | null | undefined, locale: AppLocale): string {
   if (!iso) return '—'
   return dayFormat(locale).format(new Date(iso))
@@ -163,11 +152,12 @@ export function formatMeasurement(
     case 's':
       // Kurze Zeiten sind Sekunden im Format der Sprache, mit Hundertsteln,
       // wo welche gemessen sind: beim Sprint entscheiden sie («1,95 s»).
-      if (value >= 0 && value < 60) {
+      // Auch eine Differenz (schnellere Zeit: negativ) steht mit Vorzeichen da.
+      if (Math.abs(value) < 60) {
         const rounded = Math.round(value * 100) / 100
         return { value: formatNumber(rounded, locale, Number.isInteger(Math.round(rounded * 100) / 10) ? 1 : 2), unit: 's' }
       }
-      return { value: formatDuration(value), unit: '' }
+      return { value: `${value < 0 ? '-' : ''}${formatDuration(Math.abs(value))}`, unit: '' }
     case 'kg':
       return units === 'imperial'
         ? { value: formatNumber(value / KG_PER_LB, locale, 1), unit: 'lb' }
@@ -200,7 +190,8 @@ export function formatMeasurement(
       // Sprunghöhen in Fuss anzugeben wäre unbrauchbar grob.
       return units === 'imperial'
         ? { value: formatNumber(value / 2.54, locale, 1), unit: 'in' }
-        : { value: formatNumber(value, locale, 0), unit: 'cm' }
+        : // Gemessen wird auf halbe und Zehntelzentimeter: 42,5 cm sind nicht 43 cm.
+          { value: formatNumber(value, locale, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit: 'cm' }
 
     default:
       return { value: formatNumber(value, locale, value < 10 ? 2 : 0), unit }

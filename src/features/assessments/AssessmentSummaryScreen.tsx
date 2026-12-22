@@ -21,6 +21,7 @@ import { isModelPercentile, percentileShort, ratingContextOf } from '@/domain/re
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
  * Abschluss einer Diagnostik.
@@ -98,7 +99,7 @@ export function AssessmentSummaryScreen() {
         {results.length === 0 ? (
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('assessments.noResults')}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <ScrollRegion label={t('assessments.results')}>
             <table className="w-full text-[13px] hyphens-auto">
               <thead>
                 <tr className="border-b border-line text-left text-ink-muted">
@@ -154,7 +155,7 @@ export function AssessmentSummaryScreen() {
                 })}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         )}
       </Panel>
 

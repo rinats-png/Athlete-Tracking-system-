@@ -3,7 +3,7 @@ import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Plus } from 'lucide-react'
+import { ArrowLeft, Plus, X } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -13,7 +13,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { TEST_BATTERIES } from '@/data/testBatteries'
-import { getTest } from '@/data/testCatalog'
+import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { MAX_PARTICIPANTS, runPlan } from '@/domain/testDay'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
@@ -47,11 +47,18 @@ export function TestDayScreen() {
   const [startTime, setStartTime] = useState('')
   const [breakMinutes, setBreakMinutes] = useState(0)
 
+  // Ohne Batterie werden die Stationen einzeln gewählt.
+  const [own, setOwn] = useState<string[]>([])
   const battery = TEST_BATTERIES.find((b) => b.slug === batterySlug) ?? null
-  const stations = battery?.testSlugs ?? []
+  const stations = battery?.testSlugs ?? own
   // Mehr nimmt der Speicher nicht an: ein grösserer Testtag ginge beim nächsten Laden verloren.
   const tooMany = picked.length > MAX_PARTICIPANTS
-  const canCreate = stations.length > 0 && picked.length > 0 && !tooMany && isDay(plannedOn)
+  // Dieselben Grenzen wie im Speicher (schema.ts): sonst fehlt der Testtag nach dem Neuladen.
+  const rangeProblem = (value: number, min: number, max: number) =>
+    !Number.isInteger(value) ? t('validation.integer') : value < min ? t('validation.min', { min, unit: 'min' }) : value > max ? t('validation.max', { max, unit: 'min' }) : null
+  const stationProblem = rangeProblem(stationMinutes, 5, 120)
+  const breakProblem = rangeProblem(breakMinutes, 0, 60)
+  const canCreate = stations.length > 0 && stations.length <= 20 && picked.length > 0 && !tooMany && isDay(plannedOn) && !stationProblem && !breakProblem
 
   const create = () => {
     if (!canCreate) return
@@ -74,6 +81,7 @@ export function TestDayScreen() {
     })
     setOpen(false)
     setTitle('')
+    setOwn([])
   }
 
   if (role !== 'coach') {
@@ -110,6 +118,7 @@ export function TestDayScreen() {
               <input
                 type="text"
                 value={title}
+                maxLength={120}
                 onChange={(e) => setTitle(e.target.value)}
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
@@ -145,10 +154,12 @@ export function TestDayScreen() {
                 type="number"
                 min={5}
                 max={120}
-                value={stationMinutes}
-                onChange={(e) => setStationMinutes(Number(e.target.value) || 20)}
+                value={Number.isNaN(stationMinutes) ? '' : stationMinutes}
+                onChange={(e) => setStationMinutes(e.target.value === '' ? NaN : Number(e.target.value))}
+                data-testid="testday-station-minutes"
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
+              {stationProblem && <span role="alert" className="mt-1 block text-[11px] text-critical">{stationProblem}</span>}
             </label>
             <label className="text-[13px]">
               <span className="label-tag">{t('testDay.startTime')}</span>
@@ -166,11 +177,12 @@ export function TestDayScreen() {
                 type="number"
                 min={0}
                 max={60}
-                value={breakMinutes}
-                onChange={(e) => setBreakMinutes(Math.max(0, Math.min(60, Number(e.target.value) || 0)))}
+                value={Number.isNaN(breakMinutes) ? '' : breakMinutes}
+                onChange={(e) => setBreakMinutes(e.target.value === '' ? NaN : Number(e.target.value))}
                 data-testid="testday-break"
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
+              {breakProblem && <span role="alert" className="mt-1 block text-[11px] text-critical">{breakProblem}</span>}
             </label>
           </div>
 
@@ -215,6 +227,34 @@ export function TestDayScreen() {
           </div>
 
           <div className="border-t border-line px-4 py-3">
+            {!battery && (
+              <div className="mb-2">
+                <label className="block text-[13px]">
+                  <span className="label-tag">{t('testDay.addStation')}</span>
+                  <select
+                    value=""
+                    // Der Speicher fasst 20 Stationen je Testtag (schema.ts).
+                    disabled={own.length >= 20}
+                    onChange={(e) => e.target.value && setOwn((list) => [...list, e.target.value])}
+                    data-testid="testday-add-station"
+                    className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                  >
+                    <option value="">{t('group.chooseTest')}</option>
+                    {TEST_CATALOG.filter((entry) => !own.includes(entry.slug)).map((entry) => (
+                      <option key={entry.slug} value={entry.slug}>{pick(entry.name, locale)}</option>
+                    ))}
+                  </select>
+                </label>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {own.map((slug) => (
+                    <Button key={slug} variant="outline" size="sm" onClick={() => setOwn((list) => list.filter((s) => s !== slug))} data-testid={`testday-remove-${slug}`} aria-label={t('testDay.removeStation', { name: pick(getTest(slug)?.name, locale) ?? slug })}>
+                      {pick(getTest(slug)?.shortName, locale) ?? slug}
+                      <X size={14} aria-hidden />
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
             {stations.length === 0 ? (
               <p className="text-[12px] text-ink-muted">{t('testDay.needStations')}</p>
             ) : (

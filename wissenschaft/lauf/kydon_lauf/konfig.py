@@ -44,6 +44,13 @@ def quellen() -> dict:
         return tomllib.load(f)
 
 
+def beobachtet() -> dict:
+    """Aus der Zweitrecherche übernommene Kennungen: beobachtet, nicht geprüft."""
+    f = WURZEL / "config" / "beobachtet.json"
+    d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    return {"publikationen": d.get("publikationen", []), "datensaetze": d.get("datensaetze", [])}
+
+
 def katalog() -> dict:
     f = WURZEL / "config" / "katalog.json"
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"tests": [], "disziplinen": []}

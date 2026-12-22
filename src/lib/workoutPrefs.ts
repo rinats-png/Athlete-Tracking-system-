@@ -15,7 +15,29 @@
 const CARD_KEY = 'kydon.workout.startCard'
 const TARGETS_KEY = 'kydon.workout.targets.v1'
 const AUTOSAVED_KEY = 'kydon.workout.autosaved.v1'
+const REST_KEY = 'kydon.workout.restS'
 const EVENT = 'kydon:workout-autosaved'
+
+/** Satzpause in Sekunden, wo die Einheit keine eigene nennt (eigene und berechnete Pläne). */
+export const DEFAULT_REST_S = 90
+export const REST_CHOICES = [0, 30, 60, 90, 120, 180, 240, 300] as const
+
+export function defaultRestS(): number {
+  try {
+    const v = Number(localStorage.getItem(REST_KEY) ?? DEFAULT_REST_S)
+    return (REST_CHOICES as readonly number[]).includes(v) ? v : DEFAULT_REST_S
+  } catch {
+    return DEFAULT_REST_S
+  }
+}
+
+export function setDefaultRestS(seconds: number): void {
+  try {
+    localStorage.setItem(REST_KEY, String(seconds))
+  } catch {
+    /* dann gilt weiter die Vorgabe */
+  }
+}
 
 export function startWithCard(): boolean {
   try {

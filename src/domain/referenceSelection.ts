@@ -1,4 +1,5 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
+import { isEstimatedMax } from '@/domain/protocolMatch'
 import { ageAt } from '@/domain/age'
 import { compareToEntry, REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
@@ -7,6 +8,7 @@ import { referenceAt } from '@/data/referencesArchive'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { PerformanceLevel, ScoringDirection, Sex } from '@/types/domain'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { isVariantKey } from '@/domain/testVariants'
 
 /**
  * Die EINE Auswahl der Referenz — für Ergebnis, Testdetail, Profil, Bericht,
@@ -139,7 +141,7 @@ export function subjectOf(result: StoredResult, context: RatingContext): Subject
     ageYears: context.birthDate ? ageAt(context.birthDate, result.performedAt) : (result.ageYears ?? null),
     disciplineIds: context.disciplineIds,
     mainSport: context.mainSport,
-    method: result.protocol?.method ?? null,
+    method: isEstimatedMax(result) ? 'estimated_e1rm' : (result.protocol?.method ?? null),
     protocolVersion: result.protocol?.version ?? null,
     protocolDeviated: !!((result.protocol?.deviation ?? '').trim() || (result.protocol?.abortReason ?? '').trim()),
   }
@@ -156,7 +158,7 @@ export type ExclusionReason =
   | 'sex_unknown' | 'age_unknown' | 'sex_mismatch' | 'age_mismatch' | 'discipline_mismatch'
   // Von der Quelle verlangt (`ReferenceEntry.requires`): unbekannt schliesst aus wie abweichend.
   | 'protocol_unknown' | 'protocol_mismatch' | 'protocol_deviation' | 'method_unknown' | 'method_mismatch'
-  | 'setting_unknown' | 'setting_mismatch'
+  | 'setting_unknown' | 'setting_mismatch' | 'variant_unknown' | 'variant_mismatch'
   | 'level_unknown' | 'level_mismatch' | 'position_unknown' | 'position_mismatch'
   | 'weight_class_unknown' | 'weight_class_mismatch'
 /**
@@ -177,6 +179,8 @@ export type ExclusionReason =
  *   other_method        die Norm gilt für ein anderes Messverfahren oder eine andere Anleitung
  *   protocol_deviation  an der Messung ist eine Abweichung vom Protokoll vermerkt
  *   other_setting       eine Vorgabe der Quelle ist nicht erfüllt (Einzelwiederholung, Ballgewicht)
+ *   no_variant, other_variant  die Norm gilt für eine Durchführung (sitzend, Haltezeit …),
+ *                       die an der Messung fehlt oder abweicht
  *   other_group         die Norm gilt für ein anderes Niveau, eine andere Position oder Gewichtsklasse
  */
 export type RatingGap =
@@ -184,7 +188,7 @@ export type RatingGap =
   | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
   | 'orientation_only' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn'
   | 'no_level' | 'no_position' | 'no_weight_class' | 'no_method' | 'other_method' | 'other_group'
-  | 'protocol_deviation' | 'other_setting'
+  | 'protocol_deviation' | 'other_setting' | 'no_variant' | 'other_variant'
 
 const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
   protocol: 'comparison_locked',
@@ -204,9 +208,11 @@ const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
   ['weight_class_unknown', 'no_weight_class'],
   ['method_unknown', 'no_method'],
   ['protocol_unknown', 'no_method'],
+  ['variant_unknown', 'no_variant'],
   ['protocol_deviation', 'protocol_deviation'],
   ['setting_unknown', 'other_setting'],
   ['setting_mismatch', 'other_setting'],
+  ['variant_mismatch', 'other_variant'],
   ['method_mismatch', 'other_method'],
   ['protocol_mismatch', 'other_method'],
   ['level_mismatch', 'other_group'],
@@ -303,16 +309,18 @@ function requirementsNotMet(entry: ReferenceEntry, subject: SubjectContext): Exc
   if (requires.protocolVersions) {
     if (!subject.protocolVersion) reasons.push('protocol_unknown')
     else if (!requires.protocolVersions.includes(subject.protocolVersion)) reasons.push('protocol_mismatch')
-    if (subject.protocolDeviated) reasons.push('protocol_deviation')
   }
+  // Wer Verfahren oder Fassung verlangt, meint den vollständigen Ablauf: Abbruch und Abweichung zählen.
+  if ((requires.protocolVersions || requires.methods) && subject.protocolDeviated) reasons.push('protocol_deviation')
   if (requires.methods) {
     if (!subject.method) reasons.push('method_unknown')
     else if (!(requires.methods as string[]).includes(subject.method)) reasons.push('method_mismatch')
   }
   for (const [key, wanted] of Object.entries(requires.values ?? {})) {
     const value = subject.values?.[key]
-    if (value == null) reasons.push('setting_unknown')
-    else if (value !== wanted) reasons.push('setting_mismatch')
+    const kind = isVariantKey(entry.testSlug, key) ? 'variant' : 'setting'
+    if (value == null) reasons.push(`${kind}_unknown`)
+    else if (value !== wanted) reasons.push(`${kind}_mismatch`)
   }
   const main = subject.mainSport
   const own = !entry.disciplineIds || (main?.disciplineId != null && entry.disciplineIds.includes(main.disciplineId))
@@ -353,6 +361,22 @@ export function exclusionOf(entry: ReferenceEntry, subject: SubjectContext): Exc
   } else if (subject.ageYears < entry.ageMin || subject.ageYears > entry.ageMax) reasons.push('age_mismatch')
   reasons.push(...requirementsNotMet(entry, subject))
   return reasons.find((reason) => !reason.endsWith('_unknown')) ?? reasons[0] ?? null
+}
+
+/**
+ * Die Messvarianten, für die es einen Vergleich mit Stufe oder Rang gibt; mit
+ * Person nur die, deren Gruppe ihr nicht widerspricht. Die Oberfläche schlägt
+ * sie vor, vorbelegt wird nichts.
+ */
+export function referencedChoices(testSlug: string, key: string, person?: SubjectContext): number[] {
+  const fits = (entry: ReferenceEntry) => {
+    const reason = person && exclusionOf(entry, { ...person, values: entry.requires?.values })
+    return !reason || reason.endsWith('_unknown')
+  }
+  const wanted = REFERENCES.flatMap((e) =>
+    e.testSlug === testSlug && !e.orientationOnly && e.requires?.values?.[key] != null && fits(e) ? [e.requires.values[key]] : [],
+  )
+  return [...new Set(wanted)]
 }
 
 function candidateOf(comparison: ReferenceComparison, metricKey: string, direction: ScoringDirection, reasons: SelectionReason[]): Candidate {
@@ -419,10 +443,12 @@ export function selectReferences(
     if (all.some((c) => c.comparison.entry.orientationOnly)) gap = 'orientation_only'
     else if (all.length) gap = gapOfComparison(all[0].comparison)
     else if (!keys.length) gap = 'no_value'
-    else if (missing) gap = missing[1]
-    else if (withheld) gap = WITHHELD_GAP[withheld.reason]
+    else if (missing?.[0].endsWith('_unknown')) gap = missing[1]
+    // Fehlt nur Geschlecht oder Alter, passt sonst alles: das geht jeder Norm vor, die nicht passt oder gesperrt ist.
     else if (excluded.sex_unknown) gap = 'no_sex'
     else if (excluded.age_unknown) gap = 'no_age'
+    else if (missing) gap = missing[1]
+    else if (withheld) gap = WITHHELD_GAP[withheld.reason]
     else gap = 'no_reference'
   }
   return { primary, percentile: primary?.comparison.percentile != null ? primary : null, all, excluded, gap }

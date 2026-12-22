@@ -18,6 +18,7 @@ import {
 } from '@/lib/csvImport'
 import { pick } from '@/i18n/pick'
 import { importFileTooBig } from '@/domain/fileLimits'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
  * Werte aus einer Tabelle übernehmen (Excel-Export als CSV).
@@ -72,10 +73,10 @@ export function CsvImportScreen() {
       const result = recordResult({
         testSlug: row.testSlug,
         performedAt: new Date(`${row.day}T12:00:00`).toISOString(),
-        values: { [test.primaryMetric]: row.value },
-        notes: t('csvImport.noteMarker'),
+        values: { ...row.variants, [test.primaryMetric]: row.value },
+        notes: row.note ?? t('csvImport.noteMarker'),
         // Nach welcher Anleitung die Datei gemessen wurde, ist unbekannt.
-        protocol: { version: null },
+        protocol: { version: null, ...(row.method ? { method: row.method } : {}) },
       })
       if (result) count++
     }
@@ -151,16 +152,17 @@ export function CsvImportScreen() {
                       const value = e.target.value
                       setRole(
                         index,
-                        value === 'ignore'
-                          ? { kind: 'ignore' }
-                          : value === 'date'
-                            ? { kind: 'date' }
-                            : { kind: 'test', slug: value },
+                        value === 'ignore' || value === 'date' || value === 'testColumn' || value === 'value' || value === 'note'
+                          ? { kind: value }
+                          : { kind: 'test', slug: value },
                       )
                     }}
                   >
                     <option value="ignore">{t('csvImport.roleIgnore')}</option>
                     <option value="date">{t('csvImport.roleDate')}</option>
+                    <option value="testColumn">{t('csvImport.roleTestColumn')}</option>
+                    <option value="value">{t('csvImport.roleValue')}</option>
+                    <option value="note">{t('csvImport.roleNote')}</option>
                     {TEST_CATALOG.map((test) => (
                       <option key={test.slug} value={test.slug}>
                         {pick(test.name, locale)}
@@ -191,7 +193,7 @@ export function CsvImportScreen() {
             )}
 
             {preview.rows.length > 0 && (
-              <div className="mt-3 overflow-x-auto">
+              <ScrollRegion label={t('csvImport.title')} className="mt-3">
                 <table className="w-full min-w-[420px] text-[13px]">
                   <thead>
                     <tr className="border-b border-line text-left text-ink-muted">
@@ -221,7 +223,7 @@ export function CsvImportScreen() {
                     {t('csvImport.andMore', { count: preview.rows.length - 8 })}
                   </p>
                 )}
-              </div>
+              </ScrollRegion>
             )}
 
             {written == null ? (

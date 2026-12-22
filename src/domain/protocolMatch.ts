@@ -18,6 +18,7 @@ import type { StoredResult } from '@/lib/store/localStore'
  *   - eine vermerkte Abweichung oder ein Abbruch,
  *   - wie aus mehreren Versuchen ein Wert wurde (bester, Mittel, …),
  *   - die Vorgaben, die der Test als Eingabe führt (Last, Strecke, Bahnlänge …),
+ *   - die Messvariante (`data/testVariants.ts`): sitzend, Jab links, Obergriff …,
  *   - bei gerätegebundenen Tests das Gerät.
  */
 
@@ -53,7 +54,18 @@ export const CONDITION_FIELDS: Record<string, string[]> = {
 
 const text = (value: string | null | undefined) => (value ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
 
-type WithProtocol = Pick<StoredResult, 'testSlug' | 'protocol'>
+type WithProtocol = Pick<StoredResult, 'testSlug' | 'protocol'> & Partial<Pick<StoredResult, 'values'>>
+
+/**
+ * Ein 1RM aus mehreren Wiederholungen ist gerechnet (Epley), nicht gehoben —
+ * gleich, was als Verfahren am Ergebnis steht. Gilt für jeden Test mit Last
+ * und Wiederholungen, dessen Wert ein 1RM oder die Gesamtlast ist.
+ */
+export function isEstimatedMax({ testSlug, values }: Pick<WithProtocol, 'testSlug' | 'values'>): boolean {
+  const test = getTest(testSlug)
+  if (!test || !(Number(values?.reps) > 1)) return false
+  return (test.primaryMetric === 'one_rm_kg' || test.primaryMetric === 'total_load_kg') && test.fields.some((f) => f.key === 'reps')
+}
 
 /** Das Verfahren stand als stille Vorgabe am Ergebnis und wurde nie bestätigt ({@link PRESET_METHODS}). */
 export function isPresetMethod({ testSlug, protocol }: WithProtocol): boolean {
@@ -63,6 +75,7 @@ export function isPresetMethod({ testSlug, protocol }: WithProtocol): boolean {
 
 /** Das angegebene Messverfahren; null = unbekannt. Geraten oder umgeschrieben wird nichts. */
 export function statedMethod(result: WithProtocol): string | null {
+  if (isEstimatedMax(result)) return 'estimated_e1rm'
   return isPresetMethod(result) ? null : (result.protocol?.method ?? null)
 }
 
@@ -81,6 +94,7 @@ export function protocolKey(result: StoredResult): string {
     text(protocol?.abortReason),
     selection == null || selection === 'best' ? null : selection,
     ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
+    ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice').map((f) => result.values[f.key] ?? null),
   ])
 }
 
