@@ -2,19 +2,20 @@
 
 Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.md](ABGLEICH-METHODEN.md).
 
-**In `cloud/integration` tatsächlich eingebaut: 40 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu und liegen **fachlich ungeprüft hinter dem Vorschauschalter**. Nichts ist abgenommen.
+**In `cloud/integration` tatsächlich eingebaut: 39 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu und liegen **fachlich ungeprüft hinter dem Vorschauschalter**. Nichts ist abgenommen.
 
 | Stand | Anzahl |
 |---|---|
-| in der Integration bedienbar | 40 |
-| in der Integration nur teilweise | 22 |
+| in der Integration bedienbar | 39 |
+| in der Integration nur teilweise | 23 |
 | nur Entwurf | 10 |
 | fehlt, nicht hier geplant | 8 |
 | nicht geplant | 4 |
 | Summe | 84 |
 
-- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 40 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
-- Bei 58 bis 62 und 65 bis 70 heisst «bedienbar»: Runden, Seite und gezählte Aktionen. Ob die Aufgabe der Methode selbst ausgeführt wurde, sieht die App nicht. Die Paare 59/60, 61/62 und 65/66 teilen sich eine Uhr und einen Prüffall. Bei 46 ist «Technik» nur der Name der Einheit, einen eigenen Schwerpunkt dafür gibt es nicht.
+- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 39 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
+- Bei 58 bis 62 und 65 bis 70 heisst «bedienbar»: Runden, Seite und gezählte Aktionen. Ob die Aufgabe der Methode selbst ausgeführt wurde, sieht die App nicht. Die Paare 59/60, 61/62 und 65/66 teilen sich eine Uhr und einen Prüffall.
+- 46 zählt als teilweise: «Technik» ist nur der Name der Einheit, einen eigenen Schwerpunkt dafür gibt es im Plan nicht.
 - «Nur teilweise» zählt nicht als eingebaut. `methodenTeilweise` belegt, dass die Übungen heute ausgeführt und festgehalten werden können, und nennt je Methode, was fehlt. Ein grüner Fall macht sie nicht vollständig.
 - Alle Trainingsbildschirme brauchen den Schalter `VITE_TRAINING_PLAN`. Die Uhrformate und Satzformen sind fachlich ungeprüft.
 
@@ -65,7 +66,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 43 | Hintere Kette · Nordic als Präventionsbaustein | in der Integration bedienbar | Freies Training | Bestand | methodenBestand |
 | 44 | Fussball · strukturiertes Aufwärmen | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 45 | Judo · IPPON als Aufwärmalternative | nicht geplant | — | — | — |
-| 46 | Kraft, Technik und Kondition trennen | in der Integration bedienbar | Eigener Plan | Bestand | methodenBestand, planOwn |
+| 46 | Kraft, Technik und Kondition trennen | in der Integration nur teilweise | Einheit im Plan | Bestand | methodenBestand |
 | 47 | Wiedereinstieg als Prozess | nur Entwurf | — | f10a3a7a (nur Logik) | wiedereinstieg |
 | 48 | Aussenbandverletzung am Sprunggelenk · PAASS | nur Entwurf | — | f10a3a7a (nur Logik) | wiedereinstieg |
 | 49 | Nach Rekonstruktion des vorderen Kreuzbands | nur Entwurf | — | f10a3a7a (nur Logik) | wiedereinstieg |
@@ -107,7 +108,6 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 
 ## Bekannte Lücken
 
-- Ein abgehakter Satz ohne Wiederholungen, Zeit oder Strecke kommt nicht ins Trainingslog, und es gibt keinen Hinweis darauf.
 - Eine Übung hat höchstens 20 Sätze. Wer nach zwölf Sätzen noch 10 × 10 wählt, bekommt nur acht dazu.
 - Eine Notiz aus der Uhr geht verloren, wenn die Plan-Einheit vor dem Speichern verlassen und neu geöffnet wird.
 - Haltezeit statt Wiederholungen erscheint im freien Training erst, wenn die Dauer eingetragen ist, zum Beispiel «30 s».

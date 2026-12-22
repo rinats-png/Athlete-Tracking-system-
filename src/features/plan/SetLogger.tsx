@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
-import { invalidSetFields, lastSetsAnywhere, previousSet, rowsAfterSwap, rowsWithFields, SET_LIMITS, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
+import { invalidSetFields, lastSetsAnywhere, missingCount, previousSet, rowsAfterSwap, rowsWithFields, SET_LIMITS, withValue, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
@@ -99,6 +99,8 @@ export interface Row {
   kind?: 'warmup' | 'drop'
   /** Von Hand geändert: dann übernimmt die Zeile nichts vom vorigen Satz. */
   edited?: boolean
+  /** War abgehakt, bis die Wiederholungszahl gelöscht wurde (`withValue`). */
+  lapsed?: boolean
   /** Bewegungsdaten, wenn die Kamera den Satz gezählt hat (R12.9); wird nicht mitkopiert. */
   motion?: MotionSetSummaryV1
   /** Vor einem Tausch erledigt: die Übung, mit der der Satz gemacht wurde. */
@@ -225,6 +227,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const [stage, setStage] = useState(initial?.stage ?? startStage)
   const swipeX = useRef<number | null>(null)
   const [menu, setMenu] = useState<{ i: number; n: number } | null>(null)
+  const [short, setShort] = useState<{ i: number; n: number } | null>(null)
   const [undo, setUndo] = useState<{ i: number; n: number; row: Row } | null>(null)
   const [barKg, setBarKg] = useState(readBar)
   const locale = useLocale()
@@ -351,24 +354,33 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 
   if (parts.length === 0) return null
 
+  const countFields = (i: number): SetField[] => {
+    const part = parts.find((x) => x.i === i)
+    return part ? fieldsOf(i, part.p) : []
+  }
+  /** Hinweis am Satz, dem die Zählangabe fehlt: nach dem Haken, nicht schon vorher. */
+  const missingText = (i: number, n: number): string | null => {
+    const row = rows[i]?.[n]
+    if (!row || row.was || !(row.done || row.lapsed || (short?.i === i && short.n === n))) return null
+    const need = missingCount(countFields(i), row.values)
+    return need.length > 0 ? t('setlog.missing', { field: need.map((f) => t(`setlog.f.${f}`)).join(' / ') }) : null
+  }
+
   // Eingaben bleiben stehen, wie sie getippt wurden. Ungültiges wird nicht
   // begrenzt: der Satz gilt dann nicht als erledigt, und die Zeile sagt warum.
   const setValue = (i: number, n: number, f: SetField, v: string) =>
     setRows((r) => ({
       ...r,
-      [i]: r[i].map((row, k) => {
-        if (k !== n) return row
-        const values = { ...row.values, [f]: v === '' ? null : Number(v) }
-        return { ...row, edited: true, values, done: row.done && invalidSetFields(values).length === 0 }
-      }),
+      [i]: r[i].map((row, k) => (k === n ? withValue(row, countFields(i), f, v === '' ? null : Number(v)) : row)),
     }))
   const invalidText = (values: Row['values']) => invalidSetFields(values).map((f) => t('setlog.invalid', { field: t(`setlog.f.${f}`), min: SET_LIMITS[f].min, max: SET_LIMITS[f].max })).join(' ')
   /**
    * Haken setzen oder lösen. Die Pause startet nur aus dem Fokus («Satz
    * fertig»): die Liste ist zum Nachtragen da, und wer nachträgt, will keinen
-   * Ring vor den übrigen Zeilen.
+   * Ring vor den übrigen Zeilen. `counted`: von der Kamera gezählt, steht erst
+   * nach dem nächsten Rendern in `rows`.
    */
-  const tick = (i: number, n: number, p: Part, startRest = false) => {
+  const tick = (i: number, n: number, p: Part, startRest = false, counted?: number) => {
     const was = rows[i]?.[n]?.done
     // Mit ungültiger Eingabe wird nichts abgehakt; die Meldung steht in der Karte.
     if (!was && invalidSetFields(rows[i]?.[n]?.values ?? {}).length > 0) {
@@ -379,6 +391,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     const bad = !was && document.querySelector<HTMLInputElement>(`:is([data-testid^="setlog-${i}-${n}-"], [data-testid^="setlog-focus-"])[data-number-state="invalid"]`)
     if (bad) {
       bad.focus()
+      return
+    }
+    // Ohne Wiederholungen, Zeit oder Strecke käme der Satz nicht ins Trainingslog: er bleibt offen und sagt, was fehlt.
+    if (!was && missingCount(fieldsOf(i, p), { ...rows[i]?.[n]?.values, ...(counted != null ? { reps: counted } : {}) }).length > 0) {
+      setStage(false)
+      setShort({ i, n })
       return
     }
     const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }
@@ -573,6 +591,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
           {invalidSetFields(rows[focus.i]?.[focus.n]?.values ?? {}).length > 0 && (
             <p role="alert" className="mt-2.5 text-[13px] text-warning" data-testid="setlog-focus-invalid">{invalidText(rows[focus.i]?.[focus.n]?.values ?? {})}</p>
           )}
+          {missingText(focus.i, focus.n) && <p role="alert" className="mt-2.5 text-[13px] text-warning" data-testid="setlog-focus-missing">{missingText(focus.i, focus.n)}</p>}
           {focus.barbell && (() => {
             const kg = rows[focus.i]?.[focus.n]?.values.weightKg ?? null
             if (kg == null || kg <= 0) return null
@@ -665,7 +684,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               setValue(focus.i, focus.n, 'reps', String(reps))
               setRows((r) => ({ ...r, [focus.i]: r[focus.i].map((row, k) => (k === focus.n ? { ...row, motion: motion ?? undefined } : row)) }))
               setCamera(false)
-              tick(focus.i, focus.n, focus.p, true)
+              tick(focus.i, focus.n, focus.p, true, reps)
             }}
           />
         </Suspense>
@@ -786,6 +805,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                     invalidSetFields(r.values).length > 0 ? (
                       <tr key={`${n}-invalid`}>
                         <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning" data-testid={`setlog-invalid-${i}-${n}`}>{invalidText(r.values)}</td>
+                      </tr>
+                    ) : null,
+                    missingText(i, n) ? (
+                      <tr key={`${n}-missing`}>
+                        <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning" data-testid={`setlog-missing-${i}-${n}`}>{missingText(i, n)}</td>
                       </tr>
                     ) : null,
                     menu?.i === i && menu.n === n ? (

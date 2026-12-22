@@ -4547,6 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: alleen {{min}} tot {{max}}. Er is niets gewijzigd, de set staat nog open.",
+    "missing": "{{field}} ontbreekt. De set staat nog open en telt pas mee als je dit invult.",
     "title": "Setlog",
     "count": "Sets vastgelegd: {{n}}",
     "note": "Vink een set af als hij gedaan is. Vooraf ingevulde getallen tellen pas met een vinkje.",

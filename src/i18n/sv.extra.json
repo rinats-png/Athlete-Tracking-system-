@@ -4547,6 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: endast {{min}} till {{max}}. Inget har ändrats, setet är fortfarande öppet.",
+    "missing": "{{field}} saknas. Setet är fortfarande öppet och räknas först när du fyller i det.",
     "title": "Setlogg",
     "count": "Loggade set: {{n}}",
     "note": "Bocka av ett set när det är gjort. Förifyllda värden räknas först när de är bockade.",

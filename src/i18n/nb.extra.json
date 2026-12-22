@@ -4547,6 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: bare {{min}} til {{max}}. Ingenting er endret, settet er fortsatt åpent.",
+    "missing": "{{field}} mangler. Settet er fortsatt åpent og teller først når du fyller det ut.",
     "title": "Settlogg",
     "count": "Loggede sett: {{n}}",
     "note": "Kryss av et sett når det er gjort. Forhåndsutfylte tall teller først når de er krysset av.",

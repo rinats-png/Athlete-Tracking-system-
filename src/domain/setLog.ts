@@ -49,14 +49,39 @@ export function invalidSetFields(values: Partial<Record<SetField, number | null>
   })
 }
 
-const repsOk = (s: SetLogEntry) => s.reps != null && s.reps >= 1 && s.reps <= MAX_SET_REPS
-const timeOk = (s: SetLogEntry) => s.durationS != null && s.durationS >= 1 && s.durationS <= 36000
-const distOk = (s: SetLogEntry) => s.distanceM != null && s.distanceM >= 1 && s.distanceM <= 100000
+type Counted = { reps?: number | null; durationS?: number | null; distanceM?: number | null }
+const repsOk = (s: Counted) => s.reps != null && s.reps >= 1 && s.reps <= MAX_SET_REPS
+const timeOk = (s: Counted) => s.durationS != null && s.durationS >= 1 && s.durationS <= 36000
+const distOk = (s: Counted) => s.distanceM != null && s.distanceM >= 1 && s.distanceM <= 100000
+/** Zählt der Satz im Trainingslog? Last oder Anstrengung allein genügen nicht. */
+const counts = (s: Counted) => repsOk(s) || timeOk(s) || distOk(s)
+
+/**
+ * Was einem Satz noch fehlt, damit er zählt: die Zählfelder dieser Übung, von
+ * denen eines genügt. Leer, wenn er zählt. Ohne diese Angabe verschwände ein
+ * abgehakter Satz still aus dem Trainingslog.
+ */
+export const missingCount = (fields: readonly SetField[], values: Partial<Record<SetField, number | null>>): SetField[] =>
+  counts(values) ? [] : fields.filter((f) => f === 'reps' || f === 'durationS' || f === 'distanceM')
+
+/**
+ * Eine Zahl in einem Satz ändern. Ungültiges öffnet den Satz wieder. Wird in
+ * einem erledigten Satz die Wiederholungszahl gelöscht, ist er offen, bis
+ * wieder eine dasteht: der Haken kommt dann zurück, denn gesetzt hat ihn der
+ * Athlet schon (`lapsed`).
+ */
+export function withValue<R extends { done: boolean; lapsed?: boolean; edited?: boolean; values: Partial<Record<SetField, number | null>> }>(row: R, fields: readonly SetField[], field: SetField, value: number | null): R {
+  const { lapsed, ...rest } = row
+  const values = { ...row.values, [field]: value }
+  const ticked = (row.done || lapsed === true) && invalidSetFields(values).length === 0
+  const open = missingCount(fields, values).length > 0
+  return { ...rest, edited: true, values, done: ticked && !open, ...(ticked && open ? { lapsed: true } : {}) } as unknown as R
+}
 
 /** Die Sätze, wie sie im Trainingslog stehen: je Übung eine Gruppe. Ein Satz zählt mit Wiederholungen, Zeit oder Strecke (ab Schema 45). */
 function setGroups(sets: SetLogEntry[]): SetLogEntry[][] {
   const groups = new Map<string, SetLogEntry[]>()
-  for (const s of sets.filter((x) => repsOk(x) || timeOk(x) || distOk(x))) {
+  for (const s of sets.filter(counts)) {
     const key = `${s.part}:${s.exerciseId ?? s.name}`
     groups.set(key, [...(groups.get(key) ?? []), s])
   }

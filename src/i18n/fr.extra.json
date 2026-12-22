@@ -4547,6 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}} : uniquement de {{min}} à {{max}}. Rien n’a été modifié, la série reste ouverte.",
+    "missing": "{{field}} : valeur manquante. La série reste ouverte et ne compte qu’avec cette valeur.",
     "title": "Journal des séries",
     "count": "Séries saisies : {{n}}",
     "note": "Cochez une série une fois réalisée. Les valeurs préremplies ne comptent qu’une fois cochées.",

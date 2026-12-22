@@ -4547,6 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: only {{min}} to {{max}}. Nothing was changed, the set is still open.",
+    "missing": "{{field}} missing. The set is still open and only counts once you enter it.",
     "title": "Set log",
     "count": "Sets logged: {{n}}",
     "note": "Tick a set once it is done. Prefilled numbers only count once ticked.",

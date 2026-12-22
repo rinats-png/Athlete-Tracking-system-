@@ -4547,6 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: solo de {{min}} a {{max}}. No se ha cambiado nada, la serie sigue abierta.",
+    "missing": "{{field}}: falta el dato. La serie sigue abierta y solo cuenta con este dato.",
     "title": "Registro de series",
     "count": "Series registradas: {{n}}",
     "note": "Marca la serie cuando esté hecha. Los valores precargados solo cuentan al marcarlos.",

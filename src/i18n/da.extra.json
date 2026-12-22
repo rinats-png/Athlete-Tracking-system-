@@ -4547,6 +4547,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: kun {{min}} til {{max}}. Intet er ændret, sættet er stadig åbent.",
+    "missing": "{{field}} mangler. Sættet er stadig åbent og tæller først, når du udfylder det.",
     "title": "Sætlog",
     "count": "Loggede sæt: {{n}}",
     "note": "Sæt flueben, når sættet er lavet. Forudfyldte tal tæller først med flueben.",

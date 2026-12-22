@@ -241,6 +241,7 @@ test.describe('Im freien Training', () => {
     await expect(page.getByTestId('setlog-superset-1')).toBeVisible()
     await expect(page.getByTestId('setfmt-open-0')).toHaveCount(0)
     const first = await page.getByTestId('setlog-focus-name').textContent()
+    await page.getByTestId('setlog-focus-reps').fill('5')
     await page.getByTestId('setlog-done-set').click()
     await expect(page.getByTestId('setlog-focus-name')).not.toHaveText(first!)
   })
