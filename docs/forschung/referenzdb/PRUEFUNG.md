@@ -116,7 +116,7 @@ Gleiche Rohdaten, also **kein unabhängiger Beleg**, nur eine Plausibilitätspro
 **Lizenz: richtig.** Artikel, Rights and permissions: CC BY 4.0. Die Zusatzdatei trägt keinen eigenen Vermerk. Die Rechte an der Ausgangsdatenbank sind offen, wie in PROTOKOLLE.md vermerkt.
 
 **Plausibilität.** In allen 264 Gruppen ist ein höheres Perzentil schneller. Zu wissen:
-- Von 20 auf 21–26 Jahre wird der Median in fast allen Gruppen langsamer (Frauen 400 m, Querschnitt: 286,25 auf 292,69 s). Im Querschnitt wird P95 zugleich schneller. Eine 21-Jährige mit gleicher Zeit steigt also im Rang, ohne schneller zu sein. Das kommt aus der breiten Altersgruppe und den Personen darin, nicht aus einem Rechenfehler.
+- Von 20 auf 21–26 Jahre wird der Median in fast allen Gruppen langsamer. Im Querschnitt wird P95 zugleich schneller. Eine 21-Jährige mit gleicher Zeit steigt also im Rang, ohne schneller zu sein. Das kommt aus der breiten Altersgruppe und den Personen darin, nicht aus einem Rechenfehler.
 - Der Längsschnitt ist fast überall schneller, weil nur zählt, wer mit 21–26 Jahren noch antrat.
 - Die langsamsten 3,06 % der Zeiten haben die Autoren entfernt. Am langsamen Ende wirkt ein Wert dadurch etwas schlechter.
 - Daten von 2003 bis 2019. Dieselbe Person zählt in mehreren Jahren. Personenzahlen je Gruppe sind unbekannt.
@@ -152,8 +152,8 @@ Der Abzug von genau 0,5 s ist sachlich richtig, und die Mittelwerte der Datei st
 
 **Rechte.** Die Ablage nennt CC0 1.0. Der Artikel sagt, die Daten gehörten dem Verband, einzelne Personen könnten erkennbar sein und die Daten «cannot be shared». Das Zurückhalten ist richtig.
 
-**Plausibilität.** Zeiten, Geschlechtsunterschied und Altersverlauf sind stimmig. Männer: 10 m im Median 1,55 s, 40 m 5,18 s.
-Die Gruppen 30–39 Jahre (22 und 21 Personen) sind zu Recht leer. Skispringer, Fechter und Sprinter sind gemischt; der Sportmix prägt das Ergebnis.
+**Plausibilität.** Zeiten, Geschlechtsunterschied und Altersverlauf sind stimmig. Die Zahlen selbst stehen wegen der offenen Rechte nicht hier.
+Die Gruppen 30–39 Jahre sind zu klein und zu Recht leer. Skispringer, Fechter und Sprinter sind gemischt; der Sportmix prägt das Ergebnis.
 
 **Auflagen, falls die Rechte geklärt werden**
 1. `lizenz` bis dahin auf `ungeklaert` setzen.

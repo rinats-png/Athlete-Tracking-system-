@@ -27,14 +27,14 @@ diese Ablage als Datenquelle. Die README nennt stattdessen die Arbeit zu Handbal
 | Merkmal | Befund | Fundstelle | gelesen |
 |---|---|---|---|
 | Personen | 666 (Text: 235 Frauen, 431 Männer; Tabelle 1 und Datei: 246 und 420, Widerspruch in der Quelle), 23 Sportarten, norwegische Nationalmannschaften, 128 mit WM- oder Olympiamedaille | PLOS, Methods | V |
-| Alter | 15,6 bis 39,4 Jahre, 84 Personen unter 18 | Datei, eigene Rechnung | D |
+| Alter | Jugendliche und Erwachsene bis 39 Jahre | Datei, eigene Rechnung | D |
 | Zeitraum | 1995–2018; Messjahr je Zeile fehlt | PLOS, Methods; Datei | V, D |
 | Startart | Stand, Start aus eigenem Antrieb nach Freigabe | PLOS, Methods | V |
 | Auslöser 1995–2011 | Matte 60 × 60 cm unter der Bahn an der Startlinie; Zeit läuft, wenn der **vordere Fuss abhebt** | PLOS, Methods | V |
 | Auslöser ab Januar 2011 | Einzelschranke **60 cm vor der Startlinie, 50 cm hoch** | PLOS, Methods | V |
 | Alt gegen neu | 40 m: 0,00 ± 0,02 s Unterschied (n = 50) | PLOS, Methods | V |
 | **Zuschlag** | **Zu allen Zeiten wurden 0,5 s addiert** (Umrechnung auf «erste Bewegung»); alle dargestellten Zeiten entsprechen Blockstart ohne Reaktionszeit | PLOS, Methods | V |
-| Zuschlag auch in der Datei | Ja: Mittel der Datei = Tabelle 1 der Arbeit (Ski alpin Männer 2,04 / 3,30 / 4,48 / 5,64 s) | Datei gegen PLOS Tab. 1 | V, D |
+| Zuschlag auch in der Datei | Ja: Mittel der Datei = Tabelle 1 der Arbeit | Datei gegen PLOS Tab. 1 | V, D |
 | Zwischenzeiten | Schranken alle 10 m; bis 2011 geteilter Strahl (130 und 150 cm), danach Doppelstrahl | PLOS, Methods | V |
 | Bahn | Halle, 40 m, Mondotrack FTS 8 mm | PLOS, Methods | V |
 | Schuhe | unklar, in den gelesenen Methoden nicht gefunden | PLOS | V |
@@ -62,7 +62,7 @@ diese Ablage als Datenquelle. Die README nennt stattdessen die Arbeit zu Handbal
 Widerspruch in der App (schon in Dossier C06 §189 vermerkt): Zeitbeginn «erste Bewegung» gilt nur für Handzeit, bei Schranken zählt der Durchlauf.
 
 **Urteil `flying_sprint_20m`: `variante`** («Abschnitt 20–40 m aus einem 40-m-Sprint»). Der Zuschlag steckt in beiden Zeiten und fällt weg. Bedingungen: Lichtschranken an beiden Enden, Anlauf aus dem Stand **20 m**, die Untergrenze der App.
-Bei 30 m Anlauf `nicht`. Ob die Schranken ab 2011 von der Startlinie oder von der ersten Schranke aus gemessen sind (Anlauf 20,0 oder 20,6 m), ist unklar. Grund, eigene Rechnung (n = 665): 388 Personen laufen 30–40 m schneller als 20–30 m, das mittlere Tempo 20–40 m liegt bei 96 % der modellierten Höchstgeschwindigkeit V0.
+Bei 30 m Anlauf `nicht`. Ob die Schranken ab 2011 von der Startlinie oder von der ersten Schranke aus gemessen sind (Anlauf 20,0 oder 20,6 m), ist unklar. Grund, eigene Rechnung (n = 665): 388 Personen laufen 30–40 m schneller als 20–30 m.
 Der Lauf wurde zudem nach der besten Gesamtleistung gewählt, nicht nach dem besten Abschnitt. Nicht als «maximale Sprintgeschwindigkeit» beschriften.
 
 **Rechte, vor Übernahme klären:** Die Ablage steht unter CC0 1.0 (Dataverse, D). Die Datenerklärung in PLOS sagt aber, die Daten gehörten dem norwegischen Verband, einzelne Personen könnten erkennbar sein,
