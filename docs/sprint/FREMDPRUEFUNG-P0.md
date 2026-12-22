@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Vorbereitung auf «Kennung je Zusage», gemessen an `15001be0`:** ein weiterer Fund (G4), dazu eine Spielart von E2 mit älterer App (G5). Insgesamt offen: 26, davon fünf schwere. Einzelheiten ganz am Ende.
+
 > **Entzug der Freigaben an `15001be0`:** W1, W2 und W7 sind dort nicht mehr nachstellbar. Sieben neue Funde (E1, E2, E3, E6 bis E9), einer davon schwer (E2). Insgesamt offen: 25, davon fünf schwere (Z2, Z10, T3, T5, E2). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **Tor und Schranke an `92a348e4`:** FP1 bis FP4 und FP11 sind dort nicht mehr nachstellbar. Fünf neue Funde (T1, T3, T4, T5, T8), zwei davon schwer (T3, T5). Insgesamt offen: 20, davon sechs schwere (Z2, Z10, W1, W7, T3, T5). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -273,3 +275,23 @@ Zwei Einschränkungen: Auch A sieht auf diesen Seiten keinen der Merkwerte, der 
 - Der echte Server, darunter die Zugriffsregeln für `health_shares`.
 - FP und Z wurden an diesem Stand nicht wiederholt.
 - Fotos in der Anzeige und in einer Freigabe.
+
+## Vorbereitet: Kennung je Zusage
+
+Die steuernde Sitzung stellt den Umbau so auf: Einträge, Freigaben und Vermerke tragen die Zusage, unter der sie entstanden, statt dass Uhrzeiten verschiedener Geräte verglichen werden. Gebaut ist davon noch nichts. Die Gegenfälle in `tests/fremdpruefung-zusage.spec.ts` prüfen nur das Verhalten. Gemessen an `15001be0`, je dreimal, jedes Mal gleich:
+
+| Fall | Was gelten muss | Heute |
+|---|---|---|
+| G1 | C kennt den Widerruf nicht und willigte vor oder nach ihm ein: Cs Eintrag ist nicht verloren und nicht ungefragt gesendet | rot: «vor» ist er weg, «nach» wird er gesendet |
+| G2 | Eine ältere App schreibt die Einwilligungen neu: Widerrufenes lebt nicht wieder auf | grün |
+| G3 | As Zusage kommt durch eine ältere App zu C, C widerruft: As Einträge gehen | grün |
+| G4 | «Neue Phrase» auf einem Gerät, das den Widerruf nicht kennt: Bs widerrufene Einträge kommen nicht ins Konto zurück | **rot, neuer Fund, mittel** |
+| G5 | Nach neuer Zusage frischt eine ältere App die Freigabe mit altem Befund auf: sie geht | rot, Spielart von E2 |
+| G6 | Widerruf auf einem Gerät ohne Phrase: die Freigabe geht | grün |
+| G7 | Freigabe vermerkt, Schreiben gescheitert: der zweite Versuch gilt auf jedem Gerät | grün |
+| G8 | Eine Änderung an einem widerrufenen Eintrag holt ihn nicht zurück | grün |
+| G9 | As Lauf bricht irgendwo ab: der Eintrag unter der neuen Zusage bleibt | grün |
+
+G4 im Einzelnen: A widerruft und gleicht ab. Ein leeres Gerät legt eine neue Phrase an, dabei löscht `resetHealthKey` alle Zeilen, auch den Widerruf. B war so lange aus und gleicht danach mit der neuen Phrase ab: der widerrufene Befund steht wieder im Konto. Das Löschen ist im Prüffall nachgestellt.
+
+G1 folgt der Vorgabe der steuernden Sitzung (halten und einmal nachfragen); die Entscheidung des Betreibers steht aus. Gilt sie, widersprechen ihr die bisherigen Erwartungen in W1, W2, E7 und E8, wonach die Zusage von selbst gilt oder fällt.
