@@ -3378,7 +3378,7 @@
    "personen": 301,
    "messungen_verwertbar": 1204,
    "entscheidung": "verwendet",
-   "grund": "301 Tennis-Jugendliche in vier Gruppen nach Geschlecht und Alter (51 bis 94), passive Rotation je Seite, nur Mittel und Streuung, regionaler und nationaler Kader gemischt. Nur Orientierung ohne Stufe. Mädchen ab 15 Jahren nicht zeigen: Dort sind nur 23 aus dem regionalen Kader gesichert. Das Kraftverhältnis Aussen- zu Innenrotation (zweimal gelesen) wird nicht übernommen: Alter nicht getrennt, Armstellung und Verrechnung der Versuche widersprüchlich beschrieben. Nur Ablage: In der App ist das ein Beobachtungswert ohne Vergleich mit anderen; bis zum Entscheid des Betreibers nicht anzeigen, auch wenn die Personenzahl reicht.",
+   "grund": "301 Tennis-Jugendliche in vier Gruppen nach Geschlecht und Alter (51 bis 94), passive Rotation je Seite, nur Mittel und Streuung, regionaler und nationaler Kader gemischt. Nur Orientierung ohne Stufe. Mädchen ab 15 Jahren nicht zeigen: Dort sind nur 23 aus dem regionalen Kader gesichert. Das Kraftverhältnis Aussen- zu Innenrotation (zweimal gelesen) wird nicht übernommen: die nach Alter getrennten Tabellen fehlen in den Zusatzdateien, Armstellung und Verrechnung der Versuche widersprüchlich beschrieben. Nur Ablage: In der App ist das ein Beobachtungswert ohne Vergleich mit anderen; bis zum Entscheid des Betreibers nicht anzeigen, auch wenn die Personenzahl reicht.",
    "tests": [
     "shoulder_rom_deg"
    ],
@@ -4058,7 +4058,7 @@
    "personen": 70,
    "messungen_verwertbar": null,
    "entscheidung": "fachlich_ausgeschlossen",
-   "grund": "70 Männer, Winkel unter Belastung, zweimal gelesen. Rechts 49,4 und links 56,4 Grad im Mittel: Der Unterschied von 7 Grad ist nicht erklärt und deutet auf einen Messfehler.",
+   "grund": "70 Männer, zweimal gelesen, nur Mittel und Streuung. Unter Belastung rechts 49,4 und links 56,4 Grad: Den Unterschied von 7 Grad erklärt die Quelle nicht; ein Messfehler ist unsere Vermutung. Die zweite Messung ohne Belastung (Goniometer, Knie 90 Grad, rechts 27,4, links 27,3) ist unauffällig, aber nicht der Ablauf, den die App zuerst beschreibt, und mit der Messung unter Belastung nicht vergleichbar. Erst nutzbar, wenn die App beide Verfahren trennt.",
    "tests": [
     "ankle_dorsiflexion_deg"
    ],
@@ -4214,7 +4214,7 @@
    "personen": null,
    "messungen_verwertbar": null,
    "entscheidung": "fachlich_ausgeschlossen",
-   "grund": "Der Ablauf des Tests ist nicht klar beschrieben.",
+   "grund": "Nullpunkt (Zehen = 0) und Perzentile sind genannt, der Ablauf ist aber widersprüchlich beschrieben: einmal im Sitzen, einmal im Stehen.",
    "tests": [
     "sit_and_reach_cm"
    ],
@@ -4336,8 +4336,8 @@
    "url": "https://doi.org/10.1155/2014/384149",
    "version": null,
    "abruf": "2026-12-22",
-   "lizenz": "CC-BY-4.0",
-   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz": "CC-BY",
+   "lizenz_fundstelle": "Volltext-XML: CC BY ohne Angabe der Fassung",
    "lizenz_urteil": "frei",
    "dateien": [],
    "zeilen": null,

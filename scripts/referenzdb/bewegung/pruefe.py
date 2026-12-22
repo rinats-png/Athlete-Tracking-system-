@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prüft Verzeichnis und Gruppenwerte des Teils Bewegung gegen SCHEMA.md und STATISTIKPLAN.md.
 
-Aufruf:  python3 -I scripts/referenzdb/bewegung/pruefe.py docs/forschung/referenzdb [src/data]
+Aufruf:  python3 -I scripts/referenzdb/bewegung/pruefe.py docs/forschung/referenzdb src/data
 Nur Standardbibliothek, kein Netz. Endet mit Code 1, sobald etwas nicht stimmt.
 """
 import json
@@ -219,10 +219,11 @@ def main(wurzel, quellcode):
     fehler = []
     benannt, offen_gruppen, gruppen = set(), set(), 0
     tests, beobachtung = set(), set()
-    if quellcode:
-        tests |= {t['test'] for t in lies(wurzel.parent / 'teststatus.json')}
-        beobachtung |= set(re.findall(r"\bkey: '([a-z0-9_]+)'", (quellcode / 'observations.ts').read_text(encoding='utf-8')))
-        tests |= beobachtung
+    tests |= {t['test'] for t in lies(wurzel.parent / 'teststatus.json')}
+    beobachtung |= set(re.findall(r"\bkey: '([a-z0-9_]+)'", (quellcode / 'observations.ts').read_text(encoding='utf-8')))
+    tests |= beobachtung
+    if not beobachtung:
+        fehler.append('observations.ts: keine Kennung gelesen')
     eintraege = lies(wurzel / 'verzeichnis-bewegung.json')['eintraege']
     ids = [e.get('id') for e in eintraege]
     andere = wurzel / 'verzeichnis.json'
@@ -258,4 +259,6 @@ def main(wurzel, quellcode):
 
 
 if __name__ == '__main__':
-    sys.exit(main(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None))
+    if len(sys.argv) != 3:
+        sys.exit('Aufruf: pruefe.py docs/forschung/referenzdb src/data')
+    sys.exit(main(Path(sys.argv[1]), Path(sys.argv[2])))

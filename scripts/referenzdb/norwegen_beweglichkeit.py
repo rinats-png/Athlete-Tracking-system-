@@ -1,6 +1,7 @@
 """Sit-and-Reach Erwachsener in Norwegen (Kjær u. a. 2016, Zusatzdatei 2, CC0).
 
 Läuft über laden.py, nur mit --nur: Die App legt noch nicht fest, welche Zahl an der Fusssohle gilt.
+Einige Werte sind negativ, also mehr als 23 cm vor der Fusssohle; sie stecken auch in der gedruckten Tabelle 2, erklärt sind sie nicht.
 Bis dahin liegt das Ergebnis unter docs/forschung/referenzdb/wartend und zeigt nichts an.
 """
 import gemeinsam as g
@@ -27,7 +28,7 @@ def rechnen(ordner):
             werte = [w for c, a, w in personen if c == code and von <= a < bis + 1 and w is not None]
             x = g.gruppe(werte, schritt=0.1, schluessel=f'norwegen|sitandreach|{geschlecht}|{von}', test='sit_and_reach_cm', passung='variante',
                          bedingungen=['Die Fusssohle liegt bei 23 cm: Wer genau bis zur Sohle reicht, hat 23 cm.',
-                                      'Beine gestreckt, Fersen am Kasten, eine Hand auf der anderen, nach 10 bis 15 Minuten Aufwärmen.',
+                                      'Beine und Rücken gestreckt, Fersen am Kasten, eine Hand auf der anderen, 2 Sekunden gehalten, nach 10 bis 15 Minuten Aufwärmen.',
                                       'Schuhe und Zahl der Versuche nennt die Quelle nicht.'],
                          kennzahl='Reichweite', einheit='cm', besser='hoch', geschlecht=geschlecht, alter_von=von, alter_bis=bis,
                          merkmale={'population': 'Erwachsene, Zufallsauswahl', 'land': 'Norwegen', 'nullpunkt': 'Fusssohle = 23 cm'})
@@ -41,5 +42,5 @@ def rechnen(ordner):
         zuschreibung='Kjær u. a. (2016), BMC Sports Science, Medicine and Rehabilitation, doi 10.1186/s13102-016-0059-4, Zusatzdatei 2. '
                      'Eigene Auswertung durch KYDON. Daten: https://creativecommons.org/publicdomain/zero/1.0/',
         lizenz='CC0-1.0',
-        auswahl='Verglichen wird mit Erwachsenen aus Norwegen. Die Teilnahme war freiwillig; laut Quelle sind die Teilnehmenden eher fitter als die Bevölkerung.',
+        auswahl='Verglichen wird mit Erwachsenen aus Norwegen. Die Teilnahme war freiwillig; laut Quelle sind die Teilnehmenden möglicherweise fitter als die Bevölkerung.',
         ausschluesse=[{'grund': 'kein Wert im Sit-and-Reach', 'anzahl': sum(w is None for _, _, w in personen)}], gruppen=gruppen)
