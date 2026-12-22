@@ -43,3 +43,37 @@ O4 hell und dunkel · O5 ohne Netz · O6 Firefox und WebKit (Abschnitt G verlang
 | A14 | Barrierefreiheit aller Seiten (G4) | O | axe, Tastatur, Fokus, 200 % Zoom, Namen für Bildschirmleser, reduzierte Bewegung |
 
 Nicht Teil dieser Abnahme: Abgleich, Rolle «Beides», Wiederherstellung (hängen am Abgleich).
+
+## 3. Ergebnis
+
+Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung. Prüffälle `tests/abnahme-*.spec.ts`; ein belegter Mangel steht dort mit
+`test.fail(true, 'Mangel …')` und wird von selbst rot, sobald er behoben ist.
+
+| Nr. | Ergebnis | Belege und Mängel |
+|---|---|---|
+| A05 | **nicht abnahmefähig** | Mängel A05-1 bis A05-4 (unten); `abnahme-referenzauswahl` |
+| A06 | **abnahmefähig** (Einschränkung) | 18 absichtliche Fehler in getrenntem Arbeitsbaum: `check:engine` allein findet 12, zusammen mit `check:refbase` und den übrigen Referenzfällen 17. Unerkannt: Vergleich «nur zur Orientierung» trägt eine Stufe (`candidateOf`), auch in 45 Oberflächenfällen. Für die Abnahme müssen die drei Läufe zusammen laufen, `check:engine` allein genügt nicht |
+| A07 | **nicht abnahmefähig** (geringer Mangel A07-1) | 159 von 159 Zahlen stimmen mit Table 3 und 4 im Verlags-PDF (UniSC Research Bank) überein; die drei fehlenden sind dort verdruckt. 8 Sprachen, 320 px, hell/dunkel, ohne Netz, fünf Wiederholungen und fehlendes Gewicht geprüft; `abnahme-kraftdreikampf` |
+| A09 | **nicht abnahmefähig** | Mängel A09-1 bis A09-4; Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
+
+### Mängel und Nachstellen
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| A05-1 | schwer | Dodds-Griffkraft wird über ±2 Jahre angewendet. Die Quelle (PMC4256164, Tabelle 2) nennt die Werte «for the exact ages shown»; ±2,5 Jahre gilt dort nur für die Fallzahl | Junge, 22 kg: mit 12 Jahren P90 «sehr gut», mit 13 rund P14 «schwach» |
+| A05-2 | schwer | Fecht-Griffkraft (`references.ts`) ohne DOI, ohne n, ohne Zweitlesung vergibt Stufen für 16 bis 120 Jahre; `check:refbase` prüft ihre Herkunft nicht | Fechten, männlich, 55 Jahre, Freizeit, 45 kg: P89 «sehr gut» |
+| A05-3 | mittel | SJFT rechnet Junioren 18 bis 20, Senioren ab 21; entschieden ist bis einschliesslich 21 und über 21 | Judoka, 21 Jahre |
+| A05-4 | schwer | Vermerkte Abweichung und Abbruch sperren nur den Kraftdreikampf (`requirementsNotMet`), nicht Griffkraft und SJFT | Griffkraft mit Eintrag bei «Abweichung» |
+| A07-1 | gering | Bei 320 px reicht «180,0 kg» bis über den Kartenrand (300,8 gegen 300 px) und wird angeschnitten | Kniebeuge 180 kg speichern |
+| A07-2 | gering | Text «Von 100 Personen …», die Quelle zählt Wettkampfeinträge; dieselbe Person kommt mehrfach vor (der Hinweis steht erst unter «Quelle») | Ergebnis Kniebeuge |
+| A09-1 | mittel | Gezeigt werden die drei Tests mit bestem Bestimmtheitsmass. In der Simulation (zehn Tests ohne Trend, je vier Messungen) decken ihre Bänder 86 % statt 95 % | Prüffall «auch was die App auswählt» |
+| A09-2 | mittel | Bei drei Messungen steht ein Vorhersagewert ohne Band | drei Messungen über 56 Tage |
+| A09-3 | mittel | Gleiche ganze Zahlen ergeben ein Band der Breite null | Klimmzüge 10, 10, 10, 10 |
+| A09-4 | gering | Unsicherheit steht nur als Zahlenpaar in Klammern, nicht gezeichnet | Übersicht mit Wettkampf |
+
+## 4. Firefox und WebKit: extern blockiert
+
+Unter `/opt/pw-browsers` liegt nur Chromium (samt ffmpeg). `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` ist gesetzt, die Umgebung untersagt `playwright install` und
+fremde Playwright-Fassungen, die Paketquellen bieten kein Firefox an. Playwright 1.62.1 braucht firefox r1538 und webkit r2336.
+Kleinster Weg: Der Betreiber nimmt diese beiden Builds samt Systembibliotheken in das Abbild oder Einrichtungsskript der Umgebung auf.
+Bis dahin fehlt O6 bei **jedem** Oberflächenpaket; keines kann «abnahmefähig» werden, auch ohne Mangel. Eine Emulation in Chromium ersetzt das nicht.
