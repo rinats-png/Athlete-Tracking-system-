@@ -1,29 +1,29 @@
 {
  "stand": "2026-12-22",
  "hinweis": "Abgleich unserer 96 Tests ohne passende Quelle mit einer unabhängigen Zweitrecherche. Zwei getrennte KI-Lesungen am Original, abschließendes Urteil. Freigegeben oder eingebaut ist damit nichts. Aus der Zweitrecherche (in der Tabelle «Paket») selbst ist nichts übernommen.",
- "beurteilt": 72,
+ "beurteilt": 84,
  "von": 96,
  "zaehlung": {
   "verhaeltnis": {
-   "neue_quelle": 49,
-   "gleiche_quelle": 19,
+   "neue_quelle": 58,
+   "gleiche_quelle": 22,
    "widersprechendes_urteil": 4
   },
   "einstufung_paketquelle": {
-   "nur_methode": 25,
-   "nur_einordnung": 24,
-   "blockiert": 21,
+   "nur_methode": 29,
+   "nur_einordnung": 27,
+   "blockiert": 26,
    "eigene_variante": 2
   },
   "einstufung_gesamt": {
-   "nur_einordnung": 38,
-   "nur_methode": 14,
+   "nur_einordnung": 45,
+   "nur_methode": 18,
    "eigene_variante": 11,
-   "blockiert": 6,
+   "blockiert": 7,
    "direkt": 3
   },
   "geaenderte_urteile": 1,
-  "fehler_in_der_zweitrecherche": 7
+  "fehler_in_der_zweitrecherche": 13
  },
  "tests": [
   {
@@ -3158,7 +3158,657 @@
    "fehler_im_paket": [],
    "wir_weiter": "Zwei freie Datensätze mit Gruppenwerten (Nikolaidis 2021 und 2018) und festgelegter Variante.",
    "lesungen_einig": true
+  },
+  {
+   "test": "flying_sprint_20m",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "40m sprint mechanics dataset male and female athletes UiA/Olympiatoppen (DataverseNO, Fassung 1.1)",
+     "autoren": "Haugen, Seiler, Breitschadel",
+     "jahr": 2020,
+     "doi": "10.18710/PJONBM",
+     "url": "https://doi.org/10.18710/PJONBM",
+     "gelesen": "ReadMe, Datendatei (Zählung und Abgleich mit Artikeltabelle), gespeicherte Repositoriumsangaben; PLoS-Artikel: Methode, Tab. 1, Datenerklärung, Zusatzdatei S1. IJSPP-Artikel nicht im Volltext.",
+     "population": "Norwegische Nationalkader, 23 Sportarten, Tests 1995–2018 (Repositorium: 1995–2017)",
+     "n": "666 Personen, nicht Läufe: 666 Zeilen mit 666 verschiedenen IDs, je Person der beste Lauf; 420 Männer, 246 Frauen. n>=30 je Sportart und Geschlecht nur: Fussball W 93 (40 m: 92 nutzbar) und M 57, Eishockey M 34, Kampfsport M 32, Handball W 32",
+     "kennzahl": "Kumulierte Zeiten 10/20/30/40 m je Person; 20–40 m nur als Differenz, hier nicht gerechnet",
+     "protokollvergleich": "Abschnitt 20–40 m eines maximalen 40-m-Laufs aus dem Stand, Halle, Schranken je 10 m, neue Versuche bis zum Plateau. App: eigener Test mit etwa 20–30 m Anlauf, drei Versuche. 20 m Anlauf liegt am unteren Rand der App-Spanne; der Artikel nennt für Mannschaftssportler das Tempomaximum erst bei etwa 25–30 m, für Sprinter später. Der Abschnitt enthält also noch Beschleunigung und ist kein MSS-Wert. Startsystem und der Zuschlag von 0,5 s heben sich in der Differenz auf; der Wechsel der Schrankentechnik 2011 bleibt.",
+     "lizenz": "CC0 1.0 laut Repositorium; Berechtigung wegen gegenteiliger Eigentümeraussage offen",
+     "lizenz_fundstelle": "Dataverse-Datensatz (Lizenzfeld), DataCite rightsList; Gegenstelle: Datenerklärung in 10.1371/journal.pone.0215551"
+    },
+    {
+     "titel": "Sprint mechanical variables in elite athletes: Are force-velocity profiles sport specific or individual?",
+     "autoren": "Haugen, Breitschädel, Seiler",
+     "jahr": 2019,
+     "doi": "10.1371/journal.pone.0215551",
+     "url": "https://doi.org/10.1371/journal.pone.0215551",
+     "gelesen": "teilweise (Methode, Tab. 1, Datenerklärung, S1)",
+     "population": "wie oben",
+     "n": "666; Abstract 431 M / 235 W, Tab. 1 summiert 420 M / 246 W",
+     "kennzahl": "Mittel ± SD der kumulierten Zeiten je Sportart und Geschlecht",
+     "protokollvergleich": "wie oben; aus Tab. 1 folgt für 20–40 m nur ein Gruppenmittel (Differenz der Mittel, Rundung beachten), keine Streuung und keine Perzentile",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenzblock PMC6655540 und Crossref"
+    },
+    {
+     "titel": "Specificity of acceleration, maximum speed, and agility in professional soccer players",
+     "autoren": "Little, Williams",
+     "jahr": 2005,
+     "doi": "10.1519/14253.1",
+     "url": "https://doi.org/10.1519/14253.1",
+     "gelesen": "abstract",
+     "population": "Profifußballer",
+     "n": "106",
+     "kennzahl": "Korrelationen/Testwerte (nur Abstract)",
+     "protokollvergleich": "10 m, 20 m fliegend, Zickzack; Anlauf im Abstract nicht genannt | Gegen App: offen",
+     "lizenz": "Verlag, keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenzangabe, Europe PMC nicht Open Access"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Nur Rohdatensatz: Die CC0-Angabe und die Eigentümeraussage im Artikel widersprechen sich; Betreiberentscheid nötig. Little 2005: Verlag, Anlauf ungenannt.",
+   "urteil_gruppe_b_bisher": "quelle_gefunden_nicht_ausreichend_geprueft",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Rohdaten sind dieselben, deren Weitergabe der Verband laut Artikel untersagt hat; eine spätere Zustimmung des Verbands ist nirgends belegt. Bis zum Entscheid blockiert, bei Freigabe wäre es eigene_variante («20–40 m aus dem Stand», nur Gruppen mit n>=30). Unabhängig davon ist Tab. 1 des Artikels unter CC BY frei, liefert aber nur Gruppenmittel ohne Streuung.",
+   "fehler_im_paket": [
+    {
+     "stelle": "flying_sprint_20m, rechte",
+     "paket_sagt": "DataverseNO CC0 1.0, eigene Ableitung (kein Hinweis auf einen Vorbehalt)",
+     "original_sagt": "Der Artikel zum selben Datensatz (gleiche DOI) erklärt, die Daten gehörten dem norwegischen Verband, dieser habe die Weitergabe ausgeschlossen, Zugang nur auf Anfrage",
+     "fundstelle": "PLoS-Artikel, Data Availability",
+     "art": "Auslassung"
+    }
+   ],
+   "wir_weiter": "Vier CC-BY-Quellen geprüft und Ausschlussgründe je Quelle dokumentiert (Bujnovsky, Mainer-Pardos, Kalata, Zech).",
+   "lesungen_einig": false,
+   "rechtepruefung": {
+    "datenerklaerung_artikel_woertlich": "The data underlying this study are owned by the Norwegian Olympic Federation (NOF). Because there are some unique athletes in the dataset, and their results may identify them, NOF has determined that the underlying data cannot be shared.",
+    "repositorium_woertlich": "license: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0); Beschreibung: «The data was collected as part of training monitoring. The data forms the background for several published studies.»",
+    "readme_woertlich": "This file contains anonymized data from the Norwegian Olympic Federation’s sprint test database.",
+    "eingestellt_von": "Depositor: Seiler (Mitautor, Universität Agder). Autoren: Haugen und Breitschädel (Verband laut Affiliation), Seiler. Produzent: Norwegian Olympic Federation; Verteiler: University of Agder. Das ReadMe enthält keine Rechte- oder Zustimmungserklärung des Verbands.",
+    "zeitfolge": "Artikel angenommen 03.04.2019; Hinterlegung 24.06.2019; Artikel erschienen 24.07.2019; Datensatz öffentlich 19.05.2020; Fassung 1.1 am 28.09.2023. Die CC0-Veröffentlichung liegt also nach der Sperraussage, ein Widerruf der Aussage ist nicht dokumentiert.",
+    "datenvergleich": "Gleiche DOI, 666 Personen, Fallzahl in allen Sportart-Geschlecht-Zellen gleich Tab. 1. Mittel stimmen bis auf Rundung, ausser Fussball W 40 m (Datei hat bei ID 486 einen unmöglichen 40-m-Wert von 0,5 s, Tab. 1 offenbar ohne ihn), kleinen Abweichungen bei Telemark M (bis 0,02 s) und Fussball M (0,01 s). Der Datensatz ist damit praktisch der Artikelbestand.",
+    "fuer_die_freigabe": "Dieselbe Datenerklärung nennt die DOI und sagt, Forschende könnten die Quelle zur Überprüfung nutzen (also nur Replikation). Spätere öffentliche Freigabe durch einen Mitautor in einem institutionellen Repositorium; zwei von drei Autoren beim Verband; Verband als Produzent genannt; seit 2020 öffentlich.",
+    "dagegen": "Zugehörigkeit zum Verband ist keine belegte Vertretungsmacht. Der Grund der Sperre war Wiedererkennbarkeit; CC0 regelt Urheber- und Datenbankrechte, nicht den Datenschutz. Sportart, Geschlecht, Alter und Körpermasse stehen je Person in der Datei; der Artikel nennt fehlende Einwilligung (bestehende Trainingsdaten).",
+    "ergebnis": "Vorbehalt bleibt, Entscheidung beim Betreiber.",
+    "optionen": [
+     "A: Rohdaten nicht verwenden, höchstens Tab. 1 (CC BY) als Gruppenmittel zitieren – vorsichtig, sofort möglich",
+     "B: CC0 gelten lassen, nur aggregierte Gruppen n>=30, keine Einzelzeilen in Repo oder App, Vorbehalt dokumentieren",
+     "C: Bestätigung durch Verband oder Autorenschaft einholen (Kontakt nur mit Freigabe des Nutzers)"
+    ],
+    "empfehlung": "A bis zu einer Bestätigung nach C",
+    "nicht_geprueft": "Live-Abruf des Repositoriums heute gesperrt (403), daher gespeicherte Schnittstellenantwort desselben Tages und DataCite live; Unterschiede zwischen Fassung 1.0 und 1.1 sowie Hinterlegungsvertrag nicht am Original gelesen."
+   },
+   "pruefnotiz": "Paketangabe 665 auswertbare Läufe bestätigt (ID 486 ausgeschlossen). Die 324 schnelleren Schlussabschnitte sind mit der auf 0,01 s gerundeten Textdatei nicht nachvollziehbar (dort 350); das Paket nutzt die ungerundete Tabelle, daher kein Fehler festgestellt."
+  },
+  {
+   "test": "five_bound_test",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "The five-jump test for distance as a field test to assess lower limb explosive power in soccer players",
+     "autoren": "Chamari u. a.",
+     "jahr": 2008,
+     "doi": "10.1519/jsc.0b013e31816a57c6",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18438217/",
+     "gelesen": "abstract",
+     "population": "U23-Nationalmannschaft Fußball Tunesien",
+     "n": "15",
+     "kennzahl": "Zusammenhänge mit Labortests",
+     "protokollvergleich": "5JT, absolut und auf Beinlänge/Masse bezogen | Gegen App: offen (Start im Abstract nicht beschrieben)",
+     "lizenz": "Verlag, keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenz"
+    },
+    {
+     "titel": "Longitudinal Seasonal Development of Anthropometric and Physical Performance Characteristics in Youth Trained Soccer Players",
+     "autoren": "Selmi u. a.",
+     "jahr": 2026,
+     "doi": "10.3390/sports14070308",
+     "url": "https://www.mdpi.com/2075-4663/14/7/308",
+     "gelesen": "teilweise",
+     "population": "Nachwuchsfußballer, rund 14,6 Jahre",
+     "n": "27",
+     "kennzahl": "Weite im Saisonverlauf; Zahlen laut Zweitlesung in Zusatztabelle S1, nicht abrufbar",
+     "protokollvergleich": "Fünf Wechselsprünge aus dem Stand, Füße bei Absprung und Landung zusammen, Armschwung erlaubt | Gegen App: weitgehend ja (Armschwung in der App nicht geregelt)",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und PMC13417309 (Seitenmetadaten nennen zusätzlich by/3.0)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Nur Chamari 2008: Verlag, nur Abstract.",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Selmi 2026 ist frei und im Ablauf nah an der App, aber n=27 und die Werte sind im Haupttext nicht ablesbar. Chamari hat 15 Personen und ist geschlossen. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Sieben freie Quellen mit Tabellenprüfung, darunter Zweitlesung Ben Mansour (SD unvereinbar mit Prüfgröße).",
+   "lesungen_einig": false
+  },
+  {
+   "test": "punch_test_60s",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Anaerobic Performance Profiling in Elite Amateur Boxers",
+     "autoren": "Venckunas u. a.",
+     "jahr": 2024,
+     "doi": "10.3390/sports12090231",
+     "url": "https://doi.org/10.3390/sports12090231",
+     "gelesen": "voll",
+     "population": "Männliche Olympiaboxer eines Vereins, nationale Medaillengewinner, 18–30 Jahre",
+     "n": "12",
+     "kennzahl": "Schlagzahl 30 s sowie Sekunde 1–5 und 26–30, Mittel, SD, Spanne",
+     "protokollvergleich": "Ein Durchgang 30 s maximale kräftige Geraden am 35-kg-Sack, Wettkampfhandschuhe, rund 20 min Aufwärmen, Zählung per Zeitlupe | Gegen App: nein: 30 s statt 60 s, nur Geraden",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und PMC11435942",
+     "werte": [
+      {
+       "variable": "Sackschläge in 30 s",
+       "n": 12,
+       "mittelwert": 162.7,
+       "sd": 23.0,
+       "min": 124,
+       "max": 191,
+       "einheit": "Schläge"
+      },
+      {
+       "variable": "Sackschläge Sekunde 1–5",
+       "n": 12,
+       "mittelwert": 28.6,
+       "sd": 2.5,
+       "min": 25,
+       "max": 31,
+       "einheit": "Schläge"
+      },
+      {
+       "variable": "Sackschläge Sekunde 26–30",
+       "n": 12,
+       "mittelwert": 22.9,
+       "sd": 2.6,
+       "min": 17,
+       "max": 26,
+       "einheit": "Schläge"
+      }
+     ],
+     "werte_fundstelle": "Table 1; Paketzeilen von der Erstlesung bestätigt, Mittel und SD blind gleich gelesen, Spannen im Endurteil nachgelesen"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "30 s gerade Schläge am 35-kg-Sack sind halb so lang wie der App-Test und nur 12 Boxer wurden gemessen. Keine Hochrechnung auf 60 s. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zusätzlich Calabrese 2026 (progressiver Schlagtest) geprüft.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "kick_test_60s",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Establishing frequency speed of kick test classificatory tables in male and female taekwondo athletes",
+     "autoren": "Ferreira da Silva Santos u. a.",
+     "jahr": 2019,
+     "doi": "10.26582/k.51.2.12",
+     "url": "https://hrcak.srce.hr/file/331678",
+     "gelesen": "Lizenz im Endurteil am Original; Inhalt Erstlesung teilweise, Zweitlesung voll",
+     "population": "Taekwondo, Männer und Frauen",
+     "n": "115 m / 70 w laut Arbeit",
+     "kennzahl": "Klassifikationstabellen Trittzahl",
+     "protokollvergleich": "FSKT: 10 s einzeln oder 5 x 10 s mit je 10 s Pause, Bandal-Chagi | Gegen App: nein: App 60 s durchgehend bzw. 4 x 30 s / 30 s mit freier Aktion",
+     "lizenz": "CC BY-NC 4.0",
+     "lizenz_fundstelle": "Lizenzblock und Metadaten DC.Rights auf der Artikelseite ojs.srce.hr/kinesiology/article/view/6621; gleichlautend Zeitschriftenseite «About»"
+    },
+    {
+     "titel": "Anaerobic Sport-Specific Tests for Taekwondo: A Narrative Review with Guidelines for the Assessment",
+     "autoren": "Apollaro u. a.",
+     "jahr": 2024,
+     "doi": "10.3390/sports12100278",
+     "url": "https://www.mdpi.com/2075-4663/12/10/278",
+     "gelesen": "teilweise (Zweitlesung: Volltext PMC11511156)",
+     "population": "Übersicht",
+     "n": "-",
+     "kennzahl": "Trittzahlen anderer Tests, sekundär",
+     "protokollvergleich": "Übersicht zu 30-s-, 10-s- und Mehrfachtests; kein 60-s-Tritttest gefunden",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC11511156 und Crossref (Zweitlesung)"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "blockiert",
+   "blockiert_grund": "CC BY-NC 4.0 (am Original bestätigt) und anderes Protokoll (10 s bzw. 5 x 10 s).",
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Tabellen sind nichtkommerziell und gehören zu einem anderen Test. Die freie Übersicht nennt keinen 60-s-Tritttest. Die Zweitlesung fand auf der Artikelseite keine Lizenz; sie steht dort.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zusätzlich Ulupınar 2020 und die koreanische Referenzarbeit geprüft.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "punch_test_180s",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Physical Response to Pad- and Bag-Based Boxing-Specific Training Modalities",
+     "autoren": "Finlay u. a.",
+     "jahr": 2020,
+     "doi": "10.1519/jsc.0000000000002928",
+     "url": "https://doi.org/10.1519/jsc.0000000000002928",
+     "gelesen": "abstract",
+     "population": "Männliche Elite-Amateurboxer",
+     "n": "14",
+     "kennzahl": "Herzfrequenz, VO2, Laktat, RPE, PlayerLoad",
+     "protokollvergleich": "BSEP 3 x 3 min am Sack bzw. an Pratzen | Gegen App: nein: keine maximale Schlagzahl über 180 s",
+     "lizenz": "CC BY-NC-ND (Manuskriptfassung laut OpenAlex)",
+     "lizenz_fundstelle": "OpenAlex; Repositorium Edge Hill antwortet 403"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund": "Finlay 2020: Verlagsfassung geschlossen, Manuskript laut OpenAlex CC BY-NC-ND und nicht abrufbar. Der russische Standard bleibt rechtlich ungeklärt.",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Gemessen wurde die Belastungsreaktion auf 3 x 3 min, laut Abstract keine Schlagzahl. Auch bei freier Lizenz wäre es nur Methode. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Russischer Standard als Fundstelle, Wu 2024 und Calabrese 2026.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "combat_rounds",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "The activity profile of elite male amateur boxing",
+     "autoren": "Davis u. a.",
+     "jahr": 2015,
+     "doi": "10.1123/ijspp.2013-0474",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24912199/",
+     "gelesen": "abstract",
+     "population": "Männliche Eliteboxer",
+     "n": "39 Boxer, 29 Kämpfe",
+     "kennzahl": "Aktionen je Minute (Wettkampf, keine Testwerte)",
+     "protokollvergleich": "Videoanalyse von 29 olympischen Halbfinals/Finals, 3 x 3 min | Gegen App: nein: Wettkampfanalyse, kein Test",
+     "lizenz": "Verlag, keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenz"
+    },
+    {
+     "titel": "Cardio-Respiratory Endurance Responses Following a Simulated 3 × 3 Minutes Amateur Boxing Contest in Elite Level Boxers",
+     "autoren": "El-Ashker u. a.",
+     "jahr": 2018,
+     "doi": "10.3390/sports6040119",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6315673/",
+     "gelesen": "teilweise",
+     "population": "Männliche Elite-Amateurboxer",
+     "n": "11",
+     "kennzahl": "physiologische Antwort",
+     "protokollvergleich": "Simulierter Kampf 3 x 3 min gegen Pratzen; Schlagzahlen in Table 1 sind Vorgabe der Simulation, kein Ergebnis. App zählt frei gewählte Aktionen.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC-Lizenztext"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund": "Nur Davis 2015: Verlag, nur Abstract, zudem Wettkampfwerte.",
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "El-Ashker 2018 gibt die Schläge vor und misst Sauerstoff und Puls bei 11 Boxern. Davis 2015 beschreibt Wettkämpfe, das sind keine Testwerte. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "",
+   "lesungen_einig": false
+  },
+  {
+   "test": "peak_punch_force",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Development of a boxing dynamometer and its punch force discrimination efficacy",
+     "autoren": "Smith u. a.",
+     "jahr": 2000,
+     "doi": "10.1080/02640410050074377",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10902679/",
+     "gelesen": "abstract",
+     "population": "Boxer: Elite, Fortgeschrittene, Anfänger (Geschlecht im Abstract nicht genannt)",
+     "n": "7 / 8 / 8",
+     "kennzahl": "Maximalkraft, Mittel und Standardfehler",
+     "protokollvergleich": "Eigenes triaxiales Dynamometer mit Puppe, maximale Geraden | Gegen App: nein: Einzelgerät",
+     "lizenz": "Verlag, keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenz"
+    },
+    {
+     "titel": "Biomechanical Analysis of the Cross, Hook, and Uppercut in Junior vs. Elite Boxers",
+     "autoren": "Dinu, Louis",
+     "jahr": 2020,
+     "doi": "10.3389/fspor.2020.598861",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7739747/",
+     "gelesen": "teilweise",
+     "population": "Männliche Amateurboxer, Elite und Junioren",
+     "n": "15 / 8",
+     "kennzahl": "geschätzte Kraft, Geschwindigkeit, Gelenkanteile",
+     "protokollvergleich": "IMU-Anzug; Schlagkraft aus Kinematik geschätzt, nicht am Ziel gemessen | Gegen App: nein",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC-Lizenztext"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Nur Smith 2000: Verlag, nur Abstract.",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Dinu 2020 ist frei, schätzt die Kraft aber aus Bewegungssensoren bei 15 und 8 Boxern. Smith 2000 nutzt ein Einzelgerät, 7 bis 8 Personen und Standardfehler statt SD. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Finlay 2023, Liu 2022, Mosler 2026 und Wu 2024 zusätzlich.",
+   "lesungen_einig": false,
+   "pruefnotiz": "Die Paketangabe «23 Männer» ist im Abstract nicht belegt (Geschlecht nicht genannt); Volltext geschlossen, daher weder bestätigt noch als Fehler gewertet."
+  },
+  {
+   "test": "powerkube_punch_power",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Reliability and Practical Use of a Commercial Device for Measuring Punch and Kick Impact Kinetics",
+     "autoren": "Del Vecchio u. a.",
+     "jahr": 2022,
+     "doi": "10.3390/sports10120206",
+     "url": "https://www.mdpi.com/2075-4663/10/12/206",
+     "gelesen": "teilweise",
+     "population": "Laborversuch am Gerät; drei Profis nur als Fallbeispiele",
+     "n": "40 Fallversuche je Bedingung; 3 Personen",
+     "kennzahl": "Geräteabweichung",
+     "protokollvergleich": "Fallversuche unter vier Bedingungen; Fallbeispiele dreier Profis | Gegen App: nein",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC9784821, Lizenztext"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Paketquelle prüft das Gerät mit Fallversuchen, die Spanne 15,9 bis 41,4 % stimmt. Unsere Quelle Pinto 2025 hat 69 Personen, beschreibt aber die Auswertung der Schläge nicht. Urteil bleibt.",
+   "fehler_im_paket": [
+    {
+     "stelle": "powerkube_punch_power, rechte",
+     "paket_sagt": "Offen – vor Übernahme klären",
+     "original_sagt": "CC BY 4.0",
+     "fundstelle": "PMC9784821 Lizenztext und Crossref",
+     "art": "Lücke"
+    }
+   ],
+   "wir_weiter": "Pinto 2025 (69 Personen, CC BY) samt Folgearbeiten; das Paket hat keine Personenwerte.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "repeated_throws_30s",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Avaliação específica no judô: uma revisão de métodos (englisch: Especific evaluation in judo)",
+     "autoren": "Detanico, dos Santos",
+     "jahr": 2012,
+     "doi": "10.5007/1980-0037.2012v14n6p738",
+     "url": "https://www.scielo.br/j/rbcdh/a/Yqk8hvLcQ9Kr6JPgbs6vgtB/?lang=en",
+     "gelesen": "teilweise",
+     "population": "Übersicht",
+     "n": "-",
+     "kennzahl": "keine",
+     "protokollvergleich": "SJFT: zwei Partner, 15/30/30 s, je 10 s Pause | Gegen App: nein: App ein Partner, einmal 30 s",
+     "lizenz": "CC BY (Lizenzzeichen, ohne Versionsnummer im PDF)",
+     "lizenz_fundstelle": "Titelseite des Zeitschriften-PDF; Crossref ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Übersicht beschreibt den SJFT und andere Judotests, keine 30-s-Wurfreihe mit einem Partner. Unsere nächste Quelle bleibt DT30 an der Puppe mit n=28. Urteil bleibt.",
+   "fehler_im_paket": [
+    {
+     "stelle": "repeated_throws_30s, rechte",
+     "paket_sagt": "Nutzungsrechte offen",
+     "original_sagt": "CC BY",
+     "fundstelle": "Titelseite des Zeitschriften-PDF",
+     "art": "Lücke"
+    }
+   ],
+   "wir_weiter": "DT30 (Bai 2024, Zweitlesung) und sechs weitere Arbeiten.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "grappling_circuit_5min",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Jiu-Jitsu-Specific Performance Test: Reliability Analysis and Construct Validity in Competitive Athletes (und Dissertation UFSC)",
+     "autoren": "da Silva Junior u. a.",
+     "jahr": 2022,
+     "doi": "10.1519/jsc.0000000000003429",
+     "url": "https://repositorio.ufsc.br/bitstream/handle/123456789/215880/PGEF0566-D.pdf",
+     "gelesen": "teilweise",
+     "population": "BJJ, Anfänger (weiß bis violett) und Fortgeschrittene (braun, schwarz), Brasilien",
+     "n": "60: 19 / 41; Guard/Passer 30 / 30",
+     "kennzahl": "Wiederholungen je Satz, Mittel ± SD",
+     "protokollvergleich": "JJAPT: 5 x 60 s Butterfly-Lifts, 45 s Pause | Gegen App: nein: App durchgehender 5-min-Zirkel",
+     "lizenz": "nicht frei: Artikel mit Verlagsvermerk, Dissertation ohne Lizenzangabe",
+     "lizenz_fundstelle": "Verlagsvermerk im eingebundenen Artikel des Dissertations-PDF; Crossref ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund": "JJAPT-Werte: keine freie Lizenz.",
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "JJAPT besteht aus 5 x 1 min einer Technik mit 45 s Pause, die App nutzt einen durchgehenden 5-min-Zirkel. Die Werte (19 Anfänger, 41 Fortgeschrittene) wären eher für den vorhandenen Test jjapt von Belang, sind aber nicht frei. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Vier weitere Arbeiten zu verwandten Tests.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "fatigue_circuit_4x30s",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Establishing frequency speed of kick test classificatory tables in male and female taekwondo athletes",
+     "autoren": "Ferreira da Silva Santos u. a.",
+     "jahr": 2019,
+     "doi": "10.26582/k.51.2.12",
+     "url": "https://hrcak.srce.hr/file/331678",
+     "gelesen": "Lizenz im Endurteil am Original; Inhalt Erstlesung teilweise, Zweitlesung voll",
+     "population": "Taekwondo, Männer und Frauen",
+     "n": "115 m / 70 w laut Arbeit",
+     "kennzahl": "Klassifikationstabellen Trittzahl",
+     "protokollvergleich": "FSKT: 10 s einzeln oder 5 x 10 s mit je 10 s Pause, Bandal-Chagi | Gegen App: nein: App 60 s durchgehend bzw. 4 x 30 s / 30 s mit freier Aktion",
+     "lizenz": "CC BY-NC 4.0",
+     "lizenz_fundstelle": "Lizenzblock und Metadaten DC.Rights auf der Artikelseite ojs.srce.hr/kinesiology/article/view/6621; gleichlautend Zeitschriftenseite «About»"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund": "CC BY-NC 4.0 und anderes Protokoll.",
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "5 x 10 s Tritte mit 10 s Pause passen nicht auf 4 x 30 s mit freier Aktion. Eine übergreifende Norm kann es bei freier Aktion nicht geben. Urteil bleibt.",
+   "fehler_im_paket": [
+    {
+     "stelle": "fatigue_circuit_4x30s, rechte",
+     "paket_sagt": "Offen – vor Übernahme klären (beim Tritttest steht für dieselbe Arbeit CC BY-NC)",
+     "original_sagt": "CC BY-NC 4.0",
+     "fundstelle": "Artikelseite ojs.srce.hr, Lizenzblock",
+     "art": "Lücke"
+    }
+   ],
+   "wir_weiter": "",
+   "lesungen_einig": true
+  },
+  {
+   "test": "sprawl_test_60s",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Tests for the Assessment of Sport-Specific Performance in Olympic Combat Sports: A Systematic Review With Practical Recommendations",
+     "autoren": "Chaabene u. a.",
+     "jahr": 2018,
+     "doi": "10.3389/fphys.2018.00386",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5902544/",
+     "gelesen": "teilweise",
+     "population": "Übersicht",
+     "n": "-",
+     "kennzahl": "keine",
+     "protokollvergleich": "Übersicht; Textsuche ohne Sprawl- oder Burpee-Test | Gegen App: nein",
+     "lizenz": "CC BY",
+     "lizenz_fundstelle": "PMC-Lizenztext"
+    },
+    {
+     "titel": "Considerations When Assessing Endurance in Combat Sport Athletes",
+     "autoren": "Barley u. a.",
+     "jahr": 2019,
+     "doi": "10.3389/fphys.2019.00205",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6419021/",
+     "gelesen": "teilweise",
+     "population": "Übersicht",
+     "n": "-",
+     "kennzahl": "keine",
+     "protokollvergleich": "Übersicht; Textsuche ohne Sprawl-Test | Gegen App: nein",
+     "lizenz": "CC BY",
+     "lizenz_fundstelle": "PMC-Lizenztext"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Übersichten enthalten keinen Sprawl-Test. Nächste Quelle bleibt unser LD15 (15 s, n=28). Urteil bleibt.",
+   "fehler_im_paket": [
+    {
+     "stelle": "sprawl_test_60s, rechte",
+     "paket_sagt": "Übernahmerechte offen",
+     "original_sagt": "CC BY für beide Übersichten",
+     "fundstelle": "PMC5902544 und PMC6419021, Lizenztext",
+     "art": "Lücke"
+    }
+   ],
+   "wir_weiter": "LD15 (Bai 2024): dieselbe Bewegung mit Messwerten; das Paket kennt sie bei diesem Test nicht.",
+   "lesungen_einig": false
   }
  ],
- "zusatz": []
+ "zusatz": [
+  {
+   "test": "zusatz_special_wrestling_fitness_test",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Repetition of the Exhaustive Wrestling-Specific Test Leads to More Effective Differentiation between Quality Categories of Youth Wrestlers",
+     "autoren": "Skugor u. a.",
+     "jahr": 2024,
+     "doi": "10.3390/app14093677",
+     "url": "https://doi.org/10.3390/app14093677",
+     "gelesen": "voll",
+     "population": "Männliche Greco-Ringer Kroatien, Kadetten/Junioren, 17 ± 1 Jahre (Abstract: 17,62 ± 1,86)",
+     "n": "13 Medaillengewinner / 16 übrige, zusammen 29",
+     "kennzahl": "Wurfzahl, Index HF, Index Laktat, Mittel ± SD",
+     "protokollvergleich": "3 x 30 s Suplex auf Puppe (23/25/30 kg), dazwischen 20 s Pause = 130 s (Abb. 1, Abschnitt 2.2; Marković 2022 ebenso). Der Satz in 2.3, der SWFT dauere 3 min, passt nicht dazu. Zweiter Durchgang nach 7 min | Gegen App: Zeitraster und Indexformel ja; Puppe/Suplex statt Partner (App-Anleitung) nein; Durchgang 2 ist vorermüdet und gehört nicht zum App-Test",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Titelseite des Verlags-PDF",
+     "werte": [
+      {
+       "durchgang": 1,
+       "variable": "Wurfzahl",
+       "gruppe": "Medaille",
+       "n": 13,
+       "mittelwert": 26.08,
+       "sd": 3.99,
+       "einheit": "Würfe"
+      },
+      {
+       "durchgang": 1,
+       "variable": "Wurfzahl",
+       "gruppe": "übrige",
+       "n": 16,
+       "mittelwert": 23.87,
+       "sd": 2.42,
+       "einheit": "Würfe"
+      },
+      {
+       "durchgang": 1,
+       "variable": "Index 1",
+       "gruppe": "Medaille",
+       "n": 13,
+       "mittelwert": 13.49,
+       "sd": 2.29,
+       "einheit": "(Schläge/min)/Wurf"
+      },
+      {
+       "durchgang": 1,
+       "variable": "Index 1",
+       "gruppe": "übrige",
+       "n": 16,
+       "mittelwert": 14.55,
+       "sd": 1.58,
+       "einheit": "(Schläge/min)/Wurf"
+      },
+      {
+       "durchgang": 2,
+       "variable": "Wurfzahl",
+       "gruppe": "Medaille",
+       "n": 13,
+       "mittelwert": 24.5,
+       "sd": 2.43,
+       "einheit": "Würfe"
+      },
+      {
+       "durchgang": 2,
+       "variable": "Wurfzahl",
+       "gruppe": "übrige",
+       "n": 16,
+       "mittelwert": 21.6,
+       "sd": 2.47,
+       "einheit": "Würfe"
+      },
+      {
+       "durchgang": 2,
+       "variable": "Index 1",
+       "gruppe": "Medaille",
+       "n": 13,
+       "mittelwert": 14.39,
+       "sd": 1.68,
+       "einheit": "(Schläge/min)/Wurf"
+      },
+      {
+       "durchgang": 2,
+       "variable": "Index 1",
+       "gruppe": "übrige",
+       "n": 16,
+       "mittelwert": 16.29,
+       "sd": 2.5,
+       "einheit": "(Schläge/min)/Wurf"
+      }
+     ],
+     "werte_fundstelle": "Table 1; Paketzeilen durch Erstlesung bestätigt, Zweitlesung blind gleich, im Endurteil nachgelesen"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "nicht in Gruppe B; Teststatus variante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Zeitraster 3 x 30 s mit 20 s Pause (130 s) und Index 1 entsprechen der App, geworfen wird aber eine Puppe, und die Gruppen haben nur 13 und 16 Personen. Die Puppenvariante trägt weiterhin unsere Quelle Marković 2022. Durchgang 2 ist vorermüdet und zählt nicht für den App-Test.",
+   "fehler_im_paket": [
+    {
+     "stelle": "Detailzahlen.csv, SWFT-Zeilen, Geschlecht",
+     "paket_sagt": "k. A. im Methodenabschnitt",
+     "original_sagt": "nur männliche Teilnehmer",
+     "fundstelle": "Abschnitt 4.3",
+     "art": "Lücke"
+    }
+   ],
+   "wir_weiter": "docs/forschung/welle2/varianten.md führt die Puppen-Variante schon mit Marković 2022 und Škugor 2023 (10.3390/jfmk8030090, gleiche Puppengewichte, n=26/23); die Arbeit von 2024 ist kleiner. Ob sich die Stichproben überschneiden, ist nicht geprüft.",
+   "lesungen_einig": true,
+   "pruefnotiz": "Die 3 Minuten stehen in Abschnitt 2.3 (Testing Procedures), nicht in der Diskussion; docs/forschung/welle2/abgleich-zweitrecherche-a.md Zeile 56 nennt die Diskussion und stuft die Quelle in Zeile 19 als «variante» ein. Der Laktatindex ist nicht aufgenommen, weil nur die Zweitlesung ihn auflistet."
+  }
+ ]
 }

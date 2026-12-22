@@ -2,12 +2,12 @@
 
 Abgleich unserer 96 Tests ohne passende Quelle mit einer unabhängigen Zweitrecherche. Zwei getrennte KI-Lesungen am Original, abschließendes Urteil. Freigegeben oder eingebaut ist damit nichts. Aus der Zweitrecherche (in der Tabelle «Paket») selbst ist nichts übernommen.
 
-Beurteilt: 72 von 96 Tests.
+Beurteilt: 84 von 96 Tests.
 
-- Verhältnis: neue Quelle 49, gleiche Quelle 19, widerspricht 4
-- Einstufung der Quelle aus der Zweitrecherche: nur Methode 25, nur Einordnung 24, blockiert 21, eigene Variante 2
-- Einstufung mit unseren Quellen zusammen: nur Einordnung 38, nur Methode 14, eigene Variante 11, blockiert 6, direkt 3
-- Geänderte Urteile: 1. Bestätigte Fehler in der Zweitrecherche: 7.
+- Verhältnis: neue Quelle 58, gleiche Quelle 22, widerspricht 4
+- Einstufung der Quelle aus der Zweitrecherche: nur Methode 29, nur Einordnung 27, blockiert 26, eigene Variante 2
+- Einstufung mit unseren Quellen zusammen: nur Einordnung 45, nur Methode 18, eigene Variante 11, blockiert 7, direkt 3
+- Geänderte Urteile: 1. Bestätigte Fehler in der Zweitrecherche: 13.
 
 «Blockiert» heißt: Lizenz, Nutzungsbedingungen oder fehlender Zugang verhindern die Übernahme.
 
@@ -91,6 +91,22 @@ Beurteilt: 72 von 96 Tests.
 | submax_efficiency_bike | neue Quelle | nur Methode | nur Einordnung | Neu ist nur ein Kongressabstract zum selben Test; entgegen der Erstlesung ist er über Crossref lesbar, bringt aber nichts Zusätzliches. Urteil bleibt. | Dieselbe Kennzahl bei 19 Profis (Moreillon 2026, frei) und weitere Arbeiten zum LSCT. |
 | repeated_sprint_bike | gleiche Quelle | nur Einordnung | nur Einordnung | Gleiche Quelle, beide Gruppen unter 30. Paketangaben stimmen. Urteil bleibt. | Lizenz geklärt (CC BY 4.0), Verbandsprotokoll zusätzlich eingeordnet. |
 | fv_profile_ergometer | neue Quelle | nur Methode | eigene Variante | Keine neuen Vergleichswerte. Rudsits empfiehlt Polynome statt der linearen Beziehung; das ist ein Vorbehalt zu unserer linearen Variante, kein Grund zur Änderung. Die eigene Variante stammt nur aus unseren Quellen. | Zwei freie Datensätze mit Gruppenwerten (Nikolaidis 2021 und 2018) und festgelegter Variante. |
+| flying_sprint_20m | neue Quelle | blockiert | nur Einordnung | Die Rohdaten sind dieselben, deren Weitergabe der Verband laut Artikel untersagt hat; eine spätere Zustimmung des Verbands ist nirgends belegt. Bis zum Entscheid blockiert, bei Freigabe wäre es eigene_variante («20–40 m aus dem Stand», nur Gruppen mit n>=30). Unabhängig davon ist Tab. 1 des Artikels unter CC BY frei, liefert aber nur Gruppenmittel ohne Streuung. Sperre: Nur Rohdatensatz: Die CC0-Angabe und die Eigentümeraussage im Artikel widersprechen sich; Betreiberentscheid nötig. Little 2005: Verlag, Anlauf ungenannt. | Vier CC-BY-Quellen geprüft und Ausschlussgründe je Quelle dokumentiert (Bujnovsky, Mainer-Pardos, Kalata, Zech). |
+| five_bound_test | neue Quelle | nur Einordnung | nur Einordnung | Selmi 2026 ist frei und im Ablauf nah an der App, aber n=27 und die Werte sind im Haupttext nicht ablesbar. Chamari hat 15 Personen und ist geschlossen. Urteil bleibt. Sperre: Nur Chamari 2008: Verlag, nur Abstract. | Sieben freie Quellen mit Tabellenprüfung, darunter Zweitlesung Ben Mansour (SD unvereinbar mit Prüfgröße). |
+| punch_test_60s | gleiche Quelle | nur Einordnung | nur Einordnung | 30 s gerade Schläge am 35-kg-Sack sind halb so lang wie der App-Test und nur 12 Boxer wurden gemessen. Keine Hochrechnung auf 60 s. Urteil bleibt. | Zusätzlich Calabrese 2026 (progressiver Schlagtest) geprüft. |
+| kick_test_60s | gleiche Quelle | blockiert | blockiert | Die Tabellen sind nichtkommerziell und gehören zu einem anderen Test. Die freie Übersicht nennt keinen 60-s-Tritttest. Die Zweitlesung fand auf der Artikelseite keine Lizenz; sie steht dort. Sperre: CC BY-NC 4.0 (am Original bestätigt) und anderes Protokoll (10 s bzw. 5 x 10 s). | Zusätzlich Ulupınar 2020 und die koreanische Referenzarbeit geprüft. |
+| punch_test_180s | neue Quelle | blockiert | nur Methode | Gemessen wurde die Belastungsreaktion auf 3 x 3 min, laut Abstract keine Schlagzahl. Auch bei freier Lizenz wäre es nur Methode. Urteil bleibt. Sperre: Finlay 2020: Verlagsfassung geschlossen, Manuskript laut OpenAlex CC BY-NC-ND und nicht abrufbar. Der russische Standard bleibt rechtlich ungeklärt. | Russischer Standard als Fundstelle, Wu 2024 und Calabrese 2026. |
+| combat_rounds | neue Quelle | nur Methode | nur Methode | El-Ashker 2018 gibt die Schläge vor und misst Sauerstoff und Puls bei 11 Boxern. Davis 2015 beschreibt Wettkämpfe, das sind keine Testwerte. Urteil bleibt. Sperre: Nur Davis 2015: Verlag, nur Abstract, zudem Wettkampfwerte. | – |
+| peak_punch_force | neue Quelle | nur Einordnung | nur Einordnung | Dinu 2020 ist frei, schätzt die Kraft aber aus Bewegungssensoren bei 15 und 8 Boxern. Smith 2000 nutzt ein Einzelgerät, 7 bis 8 Personen und Standardfehler statt SD. Urteil bleibt. Sperre: Nur Smith 2000: Verlag, nur Abstract. | Finlay 2023, Liu 2022, Mosler 2026 und Wu 2024 zusätzlich. |
+| powerkube_punch_power | gleiche Quelle | nur Methode | nur Einordnung | Die Paketquelle prüft das Gerät mit Fallversuchen, die Spanne 15,9 bis 41,4 % stimmt. Unsere Quelle Pinto 2025 hat 69 Personen, beschreibt aber die Auswertung der Schläge nicht. Urteil bleibt. | Pinto 2025 (69 Personen, CC BY) samt Folgearbeiten; das Paket hat keine Personenwerte. |
+| repeated_throws_30s | neue Quelle | nur Methode | nur Einordnung | Die Übersicht beschreibt den SJFT und andere Judotests, keine 30-s-Wurfreihe mit einem Partner. Unsere nächste Quelle bleibt DT30 an der Puppe mit n=28. Urteil bleibt. | DT30 (Bai 2024, Zweitlesung) und sechs weitere Arbeiten. |
+| grappling_circuit_5min | neue Quelle | blockiert | nur Methode | JJAPT besteht aus 5 x 1 min einer Technik mit 45 s Pause, die App nutzt einen durchgehenden 5-min-Zirkel. Die Werte (19 Anfänger, 41 Fortgeschrittene) wären eher für den vorhandenen Test jjapt von Belang, sind aber nicht frei. Urteil bleibt. Sperre: JJAPT-Werte: keine freie Lizenz. | Vier weitere Arbeiten zu verwandten Tests. |
+| fatigue_circuit_4x30s | neue Quelle | blockiert | nur Methode | 5 x 10 s Tritte mit 10 s Pause passen nicht auf 4 x 30 s mit freier Aktion. Eine übergreifende Norm kann es bei freier Aktion nicht geben. Urteil bleibt. Sperre: CC BY-NC 4.0 und anderes Protokoll. | – |
+| sprawl_test_60s | neue Quelle | nur Methode | nur Einordnung | Beide Übersichten enthalten keinen Sprawl-Test. Nächste Quelle bleibt unser LD15 (15 s, n=28). Urteil bleibt. | LD15 (Bai 2024): dieselbe Bewegung mit Messwerten; das Paket kennt sie bei diesem Test nicht. |
+
+## Zusätzlich geprüfte Zahlenauszüge
+
+- **special_wrestling_fitness_test** (nur Einordnung): Zeitraster 3 x 30 s mit 20 s Pause (130 s) und Index 1 entsprechen der App, geworfen wird aber eine Puppe, und die Gruppen haben nur 13 und 16 Personen. Die Puppenvariante trägt weiterhin unsere Quelle Marković 2022. Durchgang 2 ist vorermüdet und zählt nicht für den App-Test.
 
 ## Fehler in der Zweitrecherche, am Original bestätigt
 
@@ -103,6 +119,12 @@ Beurteilt: 72 von 96 Tests.
 | wall_sit_hold | Testpruefung-123.csv, wall_sit_hold, url | https://www.specialolympics.ca/sites/default/files/SOBC_FunctionalTestingManual_2022.pdf#page=14 | Adresse liefert 404; abrufbar ist https://specialolympics.ca/media/qkmnidc0/sobc-functionaltestingmanual-apr2022.pdf | eigener Abruf |
 | casualty_drag_20m | rechte | Übernahmerechte offen | Die Hauptquelle nennt ihre Lizenz ausdrücklich: CC BY-NC-ND 4.0, also keine Übernahme | PMC11369343, Lizenzabsatz; Crossref |
 | triathlon_sprint_time | url | Offizielle Ergebnisliste unter der angegebenen PDF-Adresse | Adresse antwortet mit HTTP 404; Aussagen zu den Spalten sind nicht prüfbar | Eigener Abruf am 22.12.2026 (UTC) |
+| flying_sprint_20m | flying_sprint_20m, rechte | DataverseNO CC0 1.0, eigene Ableitung (kein Hinweis auf einen Vorbehalt) | Der Artikel zum selben Datensatz (gleiche DOI) erklärt, die Daten gehörten dem norwegischen Verband, dieser habe die Weitergabe ausgeschlossen, Zugang nur auf Anfrage | PLoS-Artikel, Data Availability |
+| powerkube_punch_power | powerkube_punch_power, rechte | Offen – vor Übernahme klären | CC BY 4.0 | PMC9784821 Lizenztext und Crossref |
+| repeated_throws_30s | repeated_throws_30s, rechte | Nutzungsrechte offen | CC BY | Titelseite des Zeitschriften-PDF |
+| fatigue_circuit_4x30s | fatigue_circuit_4x30s, rechte | Offen – vor Übernahme klären (beim Tritttest steht für dieselbe Arbeit CC BY-NC) | CC BY-NC 4.0 | Artikelseite ojs.srce.hr, Lizenzblock |
+| sprawl_test_60s | sprawl_test_60s, rechte | Übernahmerechte offen | CC BY für beide Übersichten | PMC5902544 und PMC6419021, Lizenztext |
+| zusatz_special_wrestling_fitness_test | Detailzahlen.csv, SWFT-Zeilen, Geschlecht | k. A. im Methodenabschnitt | nur männliche Teilnehmer | Abschnitt 4.3 |
 
 ## Geprüfte Quellen
 
@@ -221,3 +243,22 @@ Beurteilt: 72 von 96 Tests.
 - Tortu u. a. 2024: [Energy system contributions in repeated sprint tests: protocol and sex comparison](https://doi.org/10.5114/jhk/175862). Gelesen: teilweise (Methoden, Gruppentabelle). Lizenz: CC BY 4.0.
 - Rudsits u. a. 2018: [Force-velocity test on a stationary cycle ergometer: methodological recommendations](https://doi.org/10.1152/japplphysiol.00719.2017). Gelesen: abstract. Lizenz: ungeklärt, keine Lizenz angegeben.
 - Driss, Vandewalle 2013: [The measurement of maximal (anaerobic) power output on a cycle ergometer: a critical review](https://doi.org/10.1155/2013/589361). Gelesen: nicht erneut (beide Lesungen einig). Lizenz: CC BY 3.0.
+- Haugen, Seiler, Breitschadel 2020: [40m sprint mechanics dataset male and female athletes UiA/Olympiatoppen (DataverseNO, Fassung 1.1)](https://doi.org/10.18710/PJONBM). Gelesen: ReadMe, Datendatei (Zählung und Abgleich mit Artikeltabelle), gespeicherte Repositoriumsangaben; PLoS-Artikel: Methode, Tab. 1, Datenerklärung, Zusatzdatei S1. IJSPP-Artikel nicht im Volltext.. Lizenz: CC0 1.0 laut Repositorium; Berechtigung wegen gegenteiliger Eigentümeraussage offen.
+- Haugen, Breitschädel, Seiler 2019: [Sprint mechanical variables in elite athletes: Are force-velocity profiles sport specific or individual?](https://doi.org/10.1371/journal.pone.0215551). Gelesen: teilweise (Methode, Tab. 1, Datenerklärung, S1). Lizenz: CC BY 4.0.
+- Little, Williams 2005: [Specificity of acceleration, maximum speed, and agility in professional soccer players](https://doi.org/10.1519/14253.1). Gelesen: abstract. Lizenz: Verlag, keine freie Lizenz.
+- Chamari u. a. 2008: [The five-jump test for distance as a field test to assess lower limb explosive power in soccer players](https://doi.org/10.1519/jsc.0b013e31816a57c6). Gelesen: abstract. Lizenz: Verlag, keine freie Lizenz.
+- Selmi u. a. 2026: [Longitudinal Seasonal Development of Anthropometric and Physical Performance Characteristics in Youth Trained Soccer Players](https://doi.org/10.3390/sports14070308). Gelesen: teilweise. Lizenz: CC BY 4.0.
+- Venckunas u. a. 2024: [Anaerobic Performance Profiling in Elite Amateur Boxers](https://doi.org/10.3390/sports12090231). Gelesen: voll. Lizenz: CC BY 4.0.
+- Ferreira da Silva Santos u. a. 2019: [Establishing frequency speed of kick test classificatory tables in male and female taekwondo athletes](https://doi.org/10.26582/k.51.2.12). Gelesen: Lizenz im Endurteil am Original; Inhalt Erstlesung teilweise, Zweitlesung voll. Lizenz: CC BY-NC 4.0.
+- Apollaro u. a. 2024: [Anaerobic Sport-Specific Tests for Taekwondo: A Narrative Review with Guidelines for the Assessment](https://doi.org/10.3390/sports12100278). Gelesen: teilweise (Zweitlesung: Volltext PMC11511156). Lizenz: CC BY 4.0.
+- Finlay u. a. 2020: [Physical Response to Pad- and Bag-Based Boxing-Specific Training Modalities](https://doi.org/10.1519/jsc.0000000000002928). Gelesen: abstract. Lizenz: CC BY-NC-ND (Manuskriptfassung laut OpenAlex).
+- Davis u. a. 2015: [The activity profile of elite male amateur boxing](https://doi.org/10.1123/ijspp.2013-0474). Gelesen: abstract. Lizenz: Verlag, keine freie Lizenz.
+- El-Ashker u. a. 2018: [Cardio-Respiratory Endurance Responses Following a Simulated 3 × 3 Minutes Amateur Boxing Contest in Elite Level Boxers](https://doi.org/10.3390/sports6040119). Gelesen: teilweise. Lizenz: CC BY 4.0.
+- Smith u. a. 2000: [Development of a boxing dynamometer and its punch force discrimination efficacy](https://doi.org/10.1080/02640410050074377). Gelesen: abstract. Lizenz: Verlag, keine freie Lizenz.
+- Dinu, Louis 2020: [Biomechanical Analysis of the Cross, Hook, and Uppercut in Junior vs. Elite Boxers](https://doi.org/10.3389/fspor.2020.598861). Gelesen: teilweise. Lizenz: CC BY 4.0.
+- Del Vecchio u. a. 2022: [Reliability and Practical Use of a Commercial Device for Measuring Punch and Kick Impact Kinetics](https://doi.org/10.3390/sports10120206). Gelesen: teilweise. Lizenz: CC BY 4.0.
+- Detanico, dos Santos 2012: [Avaliação específica no judô: uma revisão de métodos (englisch: Especific evaluation in judo)](https://doi.org/10.5007/1980-0037.2012v14n6p738). Gelesen: teilweise. Lizenz: CC BY (Lizenzzeichen, ohne Versionsnummer im PDF).
+- da Silva Junior u. a. 2022: [Jiu-Jitsu-Specific Performance Test: Reliability Analysis and Construct Validity in Competitive Athletes (und Dissertation UFSC)](https://doi.org/10.1519/jsc.0000000000003429). Gelesen: teilweise. Lizenz: nicht frei: Artikel mit Verlagsvermerk, Dissertation ohne Lizenzangabe.
+- Chaabene u. a. 2018: [Tests for the Assessment of Sport-Specific Performance in Olympic Combat Sports: A Systematic Review With Practical Recommendations](https://doi.org/10.3389/fphys.2018.00386). Gelesen: teilweise. Lizenz: CC BY.
+- Barley u. a. 2019: [Considerations When Assessing Endurance in Combat Sport Athletes](https://doi.org/10.3389/fphys.2019.00205). Gelesen: teilweise. Lizenz: CC BY.
+- Skugor u. a. 2024: [Repetition of the Exhaustive Wrestling-Specific Test Leads to More Effective Differentiation between Quality Categories of Youth Wrestlers](https://doi.org/10.3390/app14093677). Gelesen: voll. Lizenz: CC BY 4.0.
