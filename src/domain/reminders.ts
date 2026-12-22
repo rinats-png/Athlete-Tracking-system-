@@ -73,11 +73,9 @@ export function planRetest(slug: string, days: number, settings: ReminderSetting
   return { remindersEnabled: true, reminderIntervalDays: { ...settings.reminderIntervalDays, [slug]: clean } }
 }
 
-/** Ausdrücklich geplante Wiederholungen (eigener Abstand), nächster Termin zuerst. */
+/** Ausdrücklich geplante Wiederholungen (eigener Abstand), frühester Termin zuerst. */
 export function plannedRetests(results: StoredResult[], settings: ReminderSettings, asOf: Date = new Date()): DueTest[] {
-  return dueTests(results, settings, asOf)
-    .filter((d) => settings.reminderIntervalDays[d.slug] != null)
-    .reverse()
+  return dueTests(results, settings, asOf).filter((d) => settings.reminderIntervalDays[d.slug] != null)
 }
 
 /** Nur die überfälligen — und nur, wenn Erinnerungen eingeschaltet sind. */
