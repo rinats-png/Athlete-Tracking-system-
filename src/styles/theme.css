@@ -1369,10 +1369,6 @@ h2.font-display { letter-spacing: -0.025em; }
   .k-ring [data-arc] { stroke:CanvasText; }
 }
 
-/* Fokuskarte auf «Heute»: Text links, runde Starttaste rechts unten im
-   geschützten Bereich (Vorlage). Ersetzt den Platzhalter-Innenabstand der
-   allgemeinen .k-sculpt. */
-.today-focus { padding: 22px 22px 20px 22px; }
 
 /* Fotoband: läuft nach unten über eine Maske in den Grund aus. */
 .k-photo-band {

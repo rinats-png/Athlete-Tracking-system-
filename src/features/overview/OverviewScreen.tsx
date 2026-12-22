@@ -7,7 +7,9 @@ import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { SportArt } from '@/components/signature/SportArt'
 import { RatingWord } from '@/features/shared/RatingScale'
-import { TestCard } from '@/features/shared/TestCard'
+import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
+import { describeTest } from '@/domain/testModel'
+import { testThumbImage } from '@/data/testImages'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -57,13 +59,12 @@ const CompetitionPanel = lazy(() => import('./CompetitionPanel').then((m) => ({ 
  * Messwerte — der Messwert bleibt in der Ergebnisliste und im Verlauf
  * sichtbar (§20).
  */
-export function OverviewScreen() {
+export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seitentitel («Übersicht» ohne Ergebnisse). */ lead?: React.ReactNode } = {}) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, observations } = useAppData()
   const profile = data.profile
   const discipline = disciplineById(profile.disciplineId)
-  const context = ratingContextOf(profile)
   const reminders = reminderSettingsOf(profile)
 
   const axes = useMemo(
@@ -128,15 +129,26 @@ export function OverviewScreen() {
     return (
       <>
         <ScreenHeader eyebrow={t('overview.eyebrow')} title={pick(discipline?.name, locale) ?? t('overview.title')} intro={t('overview.emptyBody')} />
-        <h2 className="label-tag mb-2">{t('overview.startTests')}</h2>
-        <div className="grid gap-3 md:grid-cols-3">
-          {plan.recommendedStart.map((entry) => (
-            <TestCard key={entry.slug} slug={entry.slug} results={data.results} context={context} reminders={reminders} />
-          ))}
-        </div>
+        {lead && <div className="mb-7">{lead}</div>}
+        {/* Bildliste statt Karten: noch ohne Werte hätte jede Karte nur leere Felder. */}
+        <RowGroup flat title={t('overview.startTests')} testId="overview-start">
+          {plan.recommendedStart.map((entry) => {
+            const model = describeTest(entry.slug)
+            if (!model) return null
+            return (
+              <Row
+                key={entry.slug}
+                to={`/tests/${entry.slug}`}
+                lead={<RowThumb image={testThumbImage(entry.slug)} />}
+                title={pick(model.test.name, locale)}
+                sub={`${t(`categories.${model.test.category}`)} · ${t(`testCard.mode.${model.mode}`)}`}
+              />
+            )
+          })}
+        </RowGroup>
         {/* Der leere Bestand ist der Moment, in dem die tägliche Gewohnheit
             beginnt — nicht erst nach der ersten Messung. */}
-        <DiaryTodayCard className="mt-4 md:max-w-sm" />
+        <DiaryTodayCard className="mt-6 md:max-w-sm" />
       </>
     )
   }
@@ -167,6 +179,7 @@ export function OverviewScreen() {
           )
         }
       />
+      {lead && <div className="mb-7">{lead}</div>}
 
       {overdue.length > 0 && (
         <Link to="/verlauf/erinnerungen" className="mb-4 flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-md)] border border-warning/40 bg-warning/10 px-4 py-2 text-[13px]">

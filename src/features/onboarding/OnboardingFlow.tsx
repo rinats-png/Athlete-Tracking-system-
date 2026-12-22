@@ -229,14 +229,14 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
           <span className="label-tag">
             {t('onboarding.stepOf', { step: clamped + 1, total: steps.length })}
           </span>
-          <span aria-hidden className="h-1 max-w-28 flex-1 overflow-hidden rounded-pill bg-[var(--k-track)]">
-            <span className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${((clamped + 1) / steps.length) * 100}%` }} />
+          <span aria-hidden className="h-1 max-w-28 flex-1 overflow-hidden rounded-pill bg-[var(--k-progress-track)]">
+            <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${((clamped + 1) / steps.length) * 100}%` }} />
           </span>
         </div>
-        <h1 ref={heading} tabIndex={-1} className="mt-2 font-display text-[30px] leading-[1.1] font-semibold break-words text-ink sm:text-[40px]">
+        <h1 ref={heading} tabIndex={-1} className="mt-2 font-display text-[32px] leading-[1.12] font-bold break-words text-ink sm:text-[40px]">
           {t(`onboarding.${step}.title`)}
         </h1>
-        <p className="mt-2.5 max-w-[56ch] text-[14px] leading-relaxed text-ink-secondary">
+        <p className="mt-2.5 max-w-[56ch] text-[15px] leading-relaxed text-ink-secondary">
           {t(`onboarding.${step}.body`)}
         </p>
       </header>
@@ -258,9 +258,9 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                 <button
                   type="button"
                   onClick={() => chooseWay(way)}
-                  className="flex min-h-20 w-full flex-col items-start justify-center gap-1 rounded-[var(--radius-md)] border border-glass-border bg-surface-raised px-4 py-3 text-left shadow-[inset_0_1px_0_var(--glass-edge)] transition-colors hover:bg-accent-quiet"
+                  className="flex min-h-20 w-full flex-col items-start justify-center gap-1 rounded-[20px] border border-line bg-surface-raised px-[18px] py-4 text-left transition-colors hover:bg-accent-quiet"
                 >
-                  <span className="text-[16px] font-medium">{t(`onboarding.way.options.${way}.label`)}</span>
+                  <span className="text-[17px] font-bold tracking-[-0.015em]">{t(`onboarding.way.options.${way}.label`)}</span>
                   <span className="text-[13px] leading-snug text-ink-secondary">
                     {t(`onboarding.way.options.${way}.hint`)}
                   </span>
@@ -300,14 +300,14 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                         })
                       }
                       className={cn(
-                        'flex min-h-20 w-full flex-col items-start gap-1 rounded-[var(--radius-md)] border px-4 shadow-[inset_0_1px_0_var(--glass-edge)] py-3 text-left transition-colors',
+                        'flex min-h-20 w-full flex-col items-start gap-1 rounded-[20px] border px-[18px] py-4 text-left transition-colors',
                         active
                           ? 'border-accent bg-accent-quiet'
-                          : 'border-glass-border bg-surface-raised hover:bg-accent-quiet',
+                          : 'border-line bg-surface-raised hover:bg-accent-quiet',
                       )}
                     >
-                      <span className="text-[15px] font-medium">{pick(preset.name, lang)}</span>
-                      <span className="text-[12px] leading-snug text-ink-secondary">
+                      <span className="text-[16px] font-semibold tracking-[-0.01em]">{pick(preset.name, lang)}</span>
+                      <span className="text-[13px] leading-snug text-ink-secondary">
                         {pick(preset.hint, lang)}
                       </span>
                     </button>
@@ -315,7 +315,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                 )
               })}
             </ul>
-            <p className="text-[12px] leading-relaxed text-ink-muted">
+            <p className="text-[13px] leading-snug text-ink-muted">
               {t('onboarding.equipment.hint')}
             </p>
             <div>
@@ -331,7 +331,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
                   }))}
                 />
               </div>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-ink-muted">{t('onboarding.time.hint')}</p>
+              <p className="mt-1.5 text-[13px] leading-snug text-ink-muted">{t('onboarding.time.hint')}</p>
             </div>
           </div>
         )}
@@ -425,7 +425,7 @@ function AthletesStep({
                 add()
               }
             }}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
         <Button variant="outline" onClick={add} disabled={value.trim() === ''}>
@@ -447,12 +447,12 @@ function AthletesStep({
         </ul>
       )}
       {existing > 0 && (
-        <p className="flex items-start gap-2 text-[12px] leading-relaxed text-ink-muted">
+        <p className="flex items-start gap-2 text-[13px] leading-snug text-ink-muted">
           <X size={14} className="mt-0.5 shrink-0" aria-hidden />
           {t('onboarding.athletes.firstIsYou')}
         </p>
       )}
-      <p className="text-[12px] leading-relaxed text-ink-muted">{t('onboarding.athletes.hint')}</p>
+      <p className="text-[13px] leading-snug text-ink-muted">{t('onboarding.athletes.hint')}</p>
     </div>
   )
 }
@@ -473,7 +473,7 @@ function ProfileStep({
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       <section className="space-y-4">
-        <h2 className="label-tag">{t('onboarding.profile.required')}</h2>
+        <h2 className="section-title">{t('onboarding.profile.required')}</h2>
         <div>
           <span className="label-tag">{t('profile.sex')}</span>
           <div className="mt-1.5">
@@ -488,7 +488,7 @@ function ProfileStep({
               ]}
             />
           </div>
-          <p className="mt-1.5 text-[11px] leading-snug text-ink-muted">{t('profile.sexHint')}</p>
+          <p className="mt-1.5 text-[13px] leading-snug text-ink-muted">{t('profile.sexHint')}</p>
         </div>
         <label className="block">
           <span className="label-tag">{t('profile.birthDate')}</span>
@@ -497,9 +497,9 @@ function ProfileStep({
             value={draft.birthDate}
             max={localDay()}
             onChange={(e) => patch({ birthDate: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
-          <span className="mt-1 block text-[11px] leading-snug text-ink-muted">
+          <span className="mt-1 block text-[13px] leading-snug text-ink-muted">
             {age != null
               ? `${t('onboarding.profile.age')}: ${age} ${t('onboarding.profile.years')}${klass ? ` · ${t('onboarding.profile.ageClass')}: ${t(`ageClass.${klass}`)}` : ''}`
               : t('onboarding.profile.birthDateWhy')}
@@ -512,10 +512,10 @@ function ProfileStep({
         )}
       </section>
       <section className="space-y-4">
-        <h2 className="label-tag">{t('onboarding.profile.optional')}</h2>
+        <h2 className="section-title">{t('onboarding.profile.optional')}</h2>
         <NumberField label={t('profile.height')} unit="cm" value={draft.heightCm} onChange={(v) => patch({ heightCm: v })} min={80} max={260} step={1} />
         <NumberField label={t('onboarding.profile.weight')} unit="kg" value={draft.weightKg} onChange={(v) => patch({ weightKg: v })} min={20} max={400} step={0.1} />
-        <p className="text-[12px] leading-relaxed text-ink-muted">
+        <p className="text-[13px] leading-snug text-ink-muted">
           {t('onboarding.profile.weightWhy')}
         </p>
         <NumberField label={t('onboarding.profile.trainingYears')} value={draft.trainingAgeYears} onChange={(v) => patch({ trainingAgeYears: v })} min={0} max={70} step={1} />
@@ -525,7 +525,7 @@ function ProfileStep({
           <select
             value={draft.performanceLevel ?? ''}
             onChange={(e) => patch({ performanceLevel: (e.target.value || null) as PerformanceLevel | null })}
-            className="mt-1.5 h-11 w-full min-w-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full min-w-0 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           >
             <option value="">{t('onboarding.profile.levelNone')}</option>
             {PERFORMANCE_LEVELS.map((level) => (
@@ -607,13 +607,13 @@ function PlanStep({
     const test = getTest(entry.slug)
     if (!test) return null
     return (
-      <li key={entry.slug} className="flex items-start gap-3 border-b border-line px-4 py-3 last:border-0">
+      <li key={entry.slug} className="flex items-start gap-3 border-b border-line px-[18px] py-3.5 last:border-0">
         {position != null && (
           <span className="readout w-6 shrink-0 text-[20px] leading-none text-accent-text">{position}</span>
         )}
         <div className="min-w-0">
-          <p className="font-medium">{pick(test.name, lang)}</p>
-          <p className="mt-0.5 text-[12px] text-ink-muted">
+          <p className="text-[16px] font-semibold tracking-[-0.01em]">{pick(test.name, lang)}</p>
+          <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">
             {entry.reasons.map((r) => t(`onboarding.result.reasons.${r}`)).join(' · ')}
           </p>
         </div>
@@ -626,7 +626,7 @@ function PlanStep({
       <Atmosphere className="h-[300px]" />
       <header className="shrink-0 pb-2">
         <span className="label-tag">{t('onboarding.result.eyebrow')}</span>
-        <h1 ref={heading} tabIndex={-1} className="mt-2 font-display text-[30px] leading-[1.1] font-semibold break-words text-ink sm:text-[40px]">
+        <h1 ref={heading} tabIndex={-1} className="mt-2 font-display text-[32px] leading-[1.12] font-bold break-words text-ink sm:text-[40px]">
           {discipline
             ? t('onboarding.result.title', { sport: pick(discipline.name, lang) })
             : t('onboarding.result.titleGeneral')}
@@ -641,13 +641,13 @@ function PlanStep({
       <div className="mt-4 space-y-4">
         {!coach && (
           <>
-            <section className="panel panel-ticked">
-              <h2 className="label-tag border-b border-line px-4 py-3">{t('onboarding.result.start')}</h2>
+            <section className="panel overflow-hidden">
+              <h2 className="section-title border-b border-line px-[18px] py-3.5">{t('onboarding.result.start')}</h2>
               <ul>{profile.recommendedStart.map((entry, i) => row(entry, i + 1))}</ul>
             </section>
             {profile.further.length > 0 && (
               <section className="panel">
-                <h2 className="label-tag border-b border-line px-4 py-3">{t('onboarding.result.further')}</h2>
+                <h2 className="section-title border-b border-line px-[18px] py-3.5">{t('onboarding.result.further')}</h2>
                 <ul>{profile.further.map((entry) => row(entry))}</ul>
               </section>
             )}
@@ -658,12 +658,12 @@ function PlanStep({
         </p>
       </div>
 
-      <footer className="mt-6 flex shrink-0 flex-col gap-2 sm:flex-row sm:justify-between">
+      <footer className="mt-6 flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:justify-between">
         <Button variant="ghost" onClick={onBack}>
           <ArrowLeft size={15} aria-hidden />
           {t('onboarding.back')}
         </Button>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
           <Button variant="outline" onClick={() => leave('/')}>
             {t('onboarding.toOverview')}
           </Button>

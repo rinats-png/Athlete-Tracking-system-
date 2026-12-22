@@ -51,7 +51,7 @@ export function SportList({
             active && 'bg-accent-quiet',
           )}
         >
-          <span className="flex min-w-0 items-center gap-2">
+          <span className="flex min-w-0 items-center gap-3">
             {multiple && (
               <span
                 aria-hidden
@@ -66,19 +66,19 @@ export function SportList({
             <SportArt
               disciplineId={discipline.id}
               categoryId={discipline.categoryId}
-              className="size-10 shrink-0 rounded-[10px]"
+              className="size-12 shrink-0 rounded-[14px]"
               position="50% 40%"
             />
             <span className="min-w-0">
-              <span className="block truncate text-[15px] font-medium">{pick(discipline.name, lang)}</span>
+              <span className="block text-[16px] leading-snug font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{pick(discipline.name, lang)}</span>
               {searching && (
-                <span className="block truncate text-[12px] text-ink-muted">
+                <span className="block truncate text-[13px] text-ink-muted">
                   {pick(SPORT_CATEGORIES.find((c) => c.id === discipline.categoryId)?.name, lang)}
                 </span>
               )}
             </span>
           </span>
-          <span className="shrink-0 text-[12px] text-ink-muted">
+          <span className="shrink-0 text-[13px] text-ink-muted">
             {t('tests.coreCount', { count: coreSlugs(discipline).length })}
           </span>
         </button>
@@ -100,7 +100,7 @@ export function SportList({
         />
       </label>
 
-      <div className="mt-3 min-h-0 flex-1 overflow-y-auto rounded-[var(--radius-md)] border border-glass-border bg-surface-raised">
+      <div className="mt-3 min-h-0 flex-1 overflow-y-auto rounded-[20px] border border-line bg-surface-raised">
         {searching && <ul>{matches.map(row)}</ul>}
         {!searching && SPORT_CATEGORIES.map((category) => {
           const inCategory = matches.filter((d) => d.categoryId === category.id)

@@ -1,7 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react'
-import { KydonFocus } from '@/components/kydon/KydonFormen'
-import { useTheme } from '@/lib/theme'
 import { useLocale } from '@/features/shared/useLocale'
 import { DISCIPLINES } from '@/data/sportProfiles'
 import { SportArt } from '@/components/signature/SportArt'
@@ -15,7 +13,7 @@ import { BrandMark } from '@/components/kydon/BrandMark'
  * Der Einstieg: welcher Bestand — der eigene oder der Beispielsatz.
  *
  * Redesign nach 63461/63462 (docs/redesign.md): ruhiges Morgen- bzw.
- * Abendlicht hinter Marke und Begrüßung, darunter EINE geformte Fokusfläche
+ * Abendlicht hinter Marke und Begrüßung, darunter EINE ruhige Karte
  * mit dem klaren nächsten Schritt («Eigenen Bestand anlegen»), daneben leise
  * die Demo. Was KYDON misst und wie es denkt, folgt in ruhigen Glasgruppen;
  * lange Texte stehen in einer lesbaren Spalte. Keine Versalzeilen, keine
@@ -30,7 +28,6 @@ import { BrandMark } from '@/components/kydon/BrandMark'
 export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { resolved } = useTheme()
 
   const headline = t('welcome.halo.lines', { returnObjects: true }) as string[]
   /* Die erste Karte trägt ein Sportmotiv in beiden Fassungen; die beiden
@@ -69,8 +66,8 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
         {/* --- Begrüßung und nächster Schritt ----------------------------- */}
         <section className="grid gap-6 pt-10 pb-12 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-20 lg:pb-20">
           <div className="lg:col-span-7">
-            <p className="label-tag">{t('welcome.eyebrow')}</p>
-            <h1 className="font-display mt-2 text-[clamp(32px,8.4vw,60px)] leading-[1.06] font-semibold text-ink">
+            <p className="eyebrow">{t('welcome.eyebrow')}</p>
+            <h1 className="font-display mt-2 text-[clamp(32px,8.4vw,60px)] leading-[1.08] font-bold text-ink">
               {headline.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -80,8 +77,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
           </div>
 
           <div className="lg:col-span-5">
-            <KydonFocus dark={resolved === 'dark'} className="today-focus">
-              <div className="relative">
+            <div className="panel p-[22px]">
                 <span className="inline-flex items-center gap-1.5 rounded-pill border border-glass-border bg-glass-strong px-3 py-1 text-[13px] font-medium text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
                   <ShieldCheck size={14} className="text-accent-text" aria-hidden />
                   {t('welcome.halo.since')}
@@ -104,17 +100,16 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
                     {t('welcome.viewDemo')}
                   </button>
                 </div>
-              </div>
-            </KydonFocus>
+            </div>
           </div>
         </section>
 
         {/* --- Was gemessen wird ----------------------------------------- */}
         <section id="what" className="scroll-mt-6 pb-12">
           <div className="grid gap-4 lg:grid-cols-12 lg:gap-10">
-            <p className="label-tag first-letter:uppercase lg:col-span-4">{t('welcome.halo.aboutLabel')}</p>
+            <p className="eyebrow lg:col-span-4">{t('welcome.halo.aboutLabel')}</p>
             <div className="lg:col-span-8">
-              <h2 className="font-display max-w-[28ch] text-[24px] leading-[1.2] font-semibold sm:text-[32px]">
+              <h2 className="font-display max-w-[28ch] text-[24px] leading-[1.2] font-bold sm:text-[32px]">
                 {t('welcome.halo.aboutHeadline')}
               </h2>
               <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-ink-secondary sm:text-[16px]">
@@ -140,7 +135,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
                   <div className="absolute inset-0 bg-gradient-to-r from-[var(--surface)] via-[color-mix(in_oklab,var(--surface)_40%,transparent)] to-transparent md:bg-gradient-to-t" />
                 </div>
                 <div className="relative mt-auto max-w-[62%] p-[18px] md:max-w-none md:p-5">
-                  <h3 className="text-[20px] leading-tight font-semibold">{t(`welcome.halo.cards.${card.key}.title`)}</h3>
+                  <h3 className="text-[20px] leading-tight font-bold">{t(`welcome.halo.cards.${card.key}.title`)}</h3>
                   <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary">
                     {t(`welcome.halo.cards.${card.key}.body`)}
                   </p>
@@ -154,8 +149,8 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
         <section id="how" className="scroll-mt-6 pb-12">
           <div className="panel grid gap-6 p-[22px] sm:p-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
-              <p className="label-tag first-letter:uppercase">{t('welcome.halo.missionLabel')}</p>
-              <h2 className="font-display mt-2 text-[27px] leading-[1.15] font-semibold sm:text-[36px]">
+              <p className="eyebrow">{t('welcome.halo.missionLabel')}</p>
+              <h2 className="font-display mt-2 text-[27px] leading-[1.15] font-bold sm:text-[36px]">
                 {t('welcome.halo.missionA')} {t('welcome.halo.missionB')}
               </h2>
               <p className="mt-3 text-[13px] text-ink-muted">{t('welcome.halo.claim')}</p>
@@ -167,7 +162,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (mode: 'own' | 'demo') => 
               <p className="mt-4 text-[13px] text-ink-muted">{t('welcome.halo.systemNote')}</p>
               <p
                 id="privacy"
-                className="mt-5 flex max-w-[56ch] scroll-mt-6 items-start gap-2.5 rounded-[var(--radius-md)] border border-glass-border bg-accent-quiet px-4 py-3 text-[14px] leading-relaxed text-ink-secondary"
+                className="mt-5 flex max-w-[56ch] scroll-mt-6 items-start gap-2.5 rounded-[var(--radius-md)] bg-[var(--k-tone-ok)] px-4 py-3 text-[14px] leading-relaxed text-ink-secondary"
               >
                 <ShieldCheck size={16} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />
                 {t('welcome.privacy')}

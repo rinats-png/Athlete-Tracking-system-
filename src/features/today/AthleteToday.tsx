@@ -54,11 +54,7 @@ export function AthleteToday() {
   if (!data.results.some((r) => r.score != null))
     return (
       <>
-        {/* Vor der H1 der Übersicht: der Kartentitel ist hier keine Überschrift. */}
-        <div className="mb-5">
-          <MeasureCard titleAs="p" />
-        </div>
-        <OverviewScreen />
+        <OverviewScreen lead={<MeasureCard titleAs="p" />} />
         <Suspense fallback={quickFallback('mt-5')}>
           <QuickStarts className="mt-5" />
         </Suspense>

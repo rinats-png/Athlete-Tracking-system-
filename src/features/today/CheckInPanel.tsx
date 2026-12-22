@@ -68,10 +68,10 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
     <>
       <div className={cn('panel flex min-h-16 items-center gap-3 px-4 py-3', className)} data-testid="checkin-row">
         <span className="min-w-0 flex-1">
-          <span className="block text-[16px]">{t('checkin.screenTitle')}</span>
-          <span className="block truncate text-[13px] text-ink-secondary">{savedAny ? summary : t('checkin.rowSub')}</span>
+          <span className="block text-[17px] font-bold tracking-[-0.015em]">{t('checkin.screenTitle')}</span>
+          <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">{savedAny ? summary : t('checkin.rowSub')}</span>
         </span>
-        <button type="button" onClick={() => { setStep(0); setDone(false); setOpen(true) }} data-testid="checkin-open" className="min-h-11 rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">
+        <button type="button" onClick={() => { setStep(0); setDone(false); setOpen(true) }} data-testid="checkin-open" className="min-h-11 rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold">
           {savedAny ? t('checkin.edit') : t('checkin.open')}
         </button>
       </div>
@@ -92,7 +92,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
                   role="radio"
                   aria-checked={values[field] === n}
                   onClick={() => setValues((cur) => ({ ...cur, [field]: n }))}
-                  className={cn('grid size-14 place-items-center rounded-full text-[19px] font-semibold', values[field] === n ? 'bg-accent text-accent-ink' : 'bg-surface-raised')}
+                  className={cn('grid size-14 place-items-center rounded-full text-[19px] font-semibold', values[field] === n ? 'k-action !p-0' : 'border border-line bg-surface-raised')}
                 >
                   {n}
                 </button>
@@ -101,11 +101,11 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
             <div className="mt-1.5 flex justify-between text-[12px] text-ink-secondary"><span>{t('checkin.scale.low')}</span><span>{t('checkin.scale.high')}</span></div>
             <p className="mt-5 text-center text-[12px] text-ink-muted">{t('checkin.note')}</p>
             <div className="mt-4 flex gap-2">
-              {step > 0 && <button type="button" onClick={() => setStep(step - 1)} data-testid="checkin-back" className="min-h-14 rounded-pill bg-surface-raised px-5 text-[15px] font-semibold">{t('checkin.back')}</button>}
+              {step > 0 && <button type="button" onClick={() => setStep(step - 1)} data-testid="checkin-back" className="min-h-14 rounded-pill border border-line bg-surface-raised px-5 text-[15px] font-semibold">{t('checkin.back')}</button>}
               {last ? (
-                <button type="button" onClick={() => void save()} disabled={!any} data-testid="checkin-save" className="min-h-14 flex-1 rounded-pill bg-accent text-[16px] font-semibold text-accent-ink disabled:opacity-45">{t('checkin.save')}</button>
+                <button type="button" onClick={() => void save()} disabled={!any} data-testid="checkin-save" className="min-h-14 flex-1 k-action text-[16px] font-semibold disabled:opacity-45">{t('checkin.save')}</button>
               ) : (
-                <button type="button" onClick={() => setStep(step + 1)} data-testid="checkin-next" className="min-h-14 flex-1 rounded-pill bg-accent text-[16px] font-semibold text-accent-ink">{t('checkin.next')}</button>
+                <button type="button" onClick={() => setStep(step + 1)} data-testid="checkin-next" className="min-h-14 flex-1 k-action text-[16px] font-semibold">{t('checkin.next')}</button>
               )}
             </div>
           </div>
@@ -127,7 +127,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
               </div>
             )}
             <div className="mt-4 flex items-center gap-3">
-              <button type="button" onClick={() => setOpen(false)} data-testid="checkin-done" className="min-h-14 flex-1 rounded-pill bg-accent text-[16px] font-semibold text-accent-ink">{t('checkin.done')}</button>
+              <button type="button" onClick={() => setOpen(false)} data-testid="checkin-done" className="min-h-14 flex-1 k-action text-[16px] font-semibold">{t('checkin.done')}</button>
               <Link to="/tagebuch" className="inline-flex min-h-11 items-center px-2 text-[14px] text-accent-text underline underline-offset-2">{t('checkin.diary')}</Link>
             </div>
           </div>
