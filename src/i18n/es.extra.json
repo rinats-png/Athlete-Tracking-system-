@@ -3438,7 +3438,7 @@
       "interval": "{{reps}} × {{work}} min de trabajo, {{rec}} min de pausa activa, {{min}}–{{max}} % de la frecuencia cardíaca máxima",
       "sprint": "{{sets}} series × {{reps}} × {{dist}} m, máximo, pausa de {{rec}} s como mucho",
       "strength": "{{sets}} series al {{min}}–{{max}} % 1RM. El entrenador elige el ejercicio.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, como mucho {{reps}} repeticiones por serie, intención de movimiento máxima. El entrenador elige ejercicio y series.",
+      "strengthMax": "{{min}}–{{max}} % 1RM, como mucho {{reps}} repeticiones entre todas las series, intención de movimiento máxima. El entrenador elige ejercicio y series.",
       "jumps": "El entrenador elige las formas de salto y el volumen."
     },
     "evidence": {
@@ -3506,7 +3506,7 @@
       },
       "power_30_70": {
         "title": "Potencia al 30 al 70 % 1RM",
-        "limit0": "Como mucho 24 repeticiones por serie, intención de movimiento concéntrica máxima; la fuente no indica frecuencia.",
+        "limit0": "Como mucho 24 repeticiones entre todas las series, intención de movimiento concéntrica máxima; la fuente no indica frecuencia.",
         "limit1": "En deportes de combate, el entrenamiento de fuerza también mejoró acciones específicas; mujeres infrarrepresentadas."
       },
       "plyo_combat": {

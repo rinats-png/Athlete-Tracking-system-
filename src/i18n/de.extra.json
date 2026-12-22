@@ -3438,7 +3438,7 @@
       "interval": "{{reps}} × {{work}} Min. Arbeit, {{rec}} Min. aktive Pause, {{min}}–{{max}} % der maximalen Herzfrequenz",
       "sprint": "{{sets}} Sätze × {{reps}} × {{dist}} m, maximal, Pause höchstens {{rec}} s",
       "strength": "{{sets}} Sätze bei {{min}}–{{max}} % 1RM. Die Übung wählt der Trainer.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, höchstens {{reps}} Wiederholungen je Satz, maximale Bewegungsabsicht. Übung und Sätze wählt der Trainer.",
+      "strengthMax": "{{min}}–{{max}} % 1RM, höchstens {{reps}} Wiederholungen über alle Sätze, maximale Bewegungsabsicht. Übung und Sätze wählt der Trainer.",
       "jumps": "Sprungformen und Umfang wählt der Trainer."
     },
     "evidence": {
@@ -3506,7 +3506,7 @@
       },
       "power_30_70": {
         "title": "Power bei 30 bis 70 % 1RM",
-        "limit0": "Höchstens 24 Wiederholungen pro Satz, maximale konzentrische Bewegungsabsicht; eine Frequenz nennt die Quelle nicht.",
+        "limit0": "Höchstens 24 Wiederholungen über alle Sätze, maximale konzentrische Bewegungsabsicht; eine Frequenz nennt die Quelle nicht.",
         "limit1": "Im Kampfsport verbesserte Krafttraining auch spezifische Aktionen; Frauen unterrepräsentiert."
       },
       "plyo_combat": {

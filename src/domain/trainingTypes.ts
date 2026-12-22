@@ -86,6 +86,8 @@ export interface EvidenceRule {
     distanceM?: Range
     /** Wiederholungen je Satz bei Kraft und Power; fehlt, wenn die Quelle keine nennt. */
     repsPerSet?: Range
+    /** Wiederholungen über alle Sätze zusammen (Wiederholungen × Sätze). */
+    totalReps?: Range
     workSeconds?: Range
     recoverySeconds?: Range
     blockDurationWeeks?: Range
@@ -126,7 +128,7 @@ export type SessionBlock =
   /** Wiederholte Sprints über eine feste Strecke. Pause: Obergrenze der Studienlage. */
   | { type: 'sprint_repeats'; sets: number; repetitions: number; distanceM: number; maxRecoverySeconds: number }
   /** Die Übung wählt der Trainer (`exerciseKey: null`); die Regel legt nur Last und Sätze fest. */
-  | { type: 'strength'; exerciseKey: string | null; sets: number | null; reps: number | null; maxRepsPerSet: number | null; loadTarget: IntensityTarget }
+  | { type: 'strength'; exerciseKey: string | null; sets: number | null; reps: number | null; /* Der Name stammt aus dem Speicherformat; bei `totalReps` die Grenze über alle Sätze. */ maxRepsPerSet: number | null; loadTarget: IntensityTarget }
   | { type: 'jumps'; note: 'plyometric' }
   | { type: 'combat_rounds'; roundType: 'bag' | 'pads' | 'sparring' | 'grappling' | 'mixed'; rounds: number; roundSeconds: number; restSeconds: number; targetRpe: Range }
 

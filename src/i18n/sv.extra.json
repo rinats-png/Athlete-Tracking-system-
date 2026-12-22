@@ -3438,7 +3438,7 @@
       "interval": "{{reps}} × {{work}} min arbete, {{rec}} min aktiv vila, {{min}}–{{max}} % av maxpulsen",
       "sprint": "{{sets}} set × {{reps}} × {{dist}} m, maximalt, vila högst {{rec}} s",
       "strength": "{{sets}} set vid {{min}}–{{max}} % 1RM. Tränaren väljer övningen.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, högst {{reps}} repetitioner per set, maximal rörelseintention. Tränaren väljer övning och set.",
+      "strengthMax": "{{min}}–{{max}} % 1RM, högst {{reps}} repetitioner över alla set, maximal rörelseintention. Tränaren väljer övning och set.",
       "jumps": "Tränaren väljer hoppformer och omfattning."
     },
     "evidence": {
@@ -3506,7 +3506,7 @@
       },
       "power_30_70": {
         "title": "Power vid 30 till 70 % 1RM",
-        "limit0": "Högst 24 repetitioner per set, maximal koncentrisk rörelseintention; källan anger ingen frekvens.",
+        "limit0": "Högst 24 repetitioner över alla set, maximal koncentrisk rörelseintention; källan anger ingen frekvens.",
         "limit1": "I kampsport förbättrade styrketräning också specifika handlingar; kvinnor underrepresenterade."
       },
       "plyo_combat": {
