@@ -14,7 +14,7 @@ export type ResultField = 'rounds' | 'repsPerRound' | 'extraReps' | 'distanceM'
  * nur die Anstrengung (RPE 1–10), denn die Last im Tagebuch braucht sie.
  * Oder Verwerfen. Die Dauer ist die gemessene; sie steht oben.
  */
-export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fields = [], initial, measured = [] }: {
+export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fields = [], initial, measured = [], hint, noteMax = 150 }: {
   onSave: (rpe: number, extra: { result: WorkoutResult; note: string }) => void
   onDiscard: () => void
   onCancel: () => void
@@ -27,6 +27,10 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
   initial?: Partial<WorkoutResult>
   /** Vorausgefüllte Felder, die aus einer Messung stammen. */
   measured?: ResultField[]
+  /** Was vor dem Speichern zu prüfen ist (z. B. Runden ohne Bestätigung). */
+  hint?: string | null
+  /** Platz für die eigene Notiz, wenn die Einheit schon Angaben mitbringt. */
+  noteMax?: number
 }) {
   const { t } = useTranslation()
   const [rpe, setRpe] = useState<number | null>(null)
@@ -107,6 +111,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
             )}
           </div>
         )}
+        {hint && <p className="mt-2 text-[13px] text-ink-secondary" data-testid="finish-hint">{hint}</p>}
         {invalid.map((k) => (
           <p key={k} role="alert" className="mt-2 text-[13px] text-warning" data-testid={`finish-invalid-${k}`}>
             {k === 'distanceM'
@@ -126,7 +131,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
         </div>
         <label className="mt-3 block">
           <span className="sr-only">{t('stage.result.note')}</span>
-          <textarea value={note} maxLength={150} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('stage.result.note')} data-testid="finish-note" className="block w-full rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[15px]" />
+          <textarea value={note} maxLength={noteMax} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('stage.result.note')} data-testid="finish-note" className="block w-full rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[15px]" />
         </label>
         <button type="button" disabled={rpe == null || invalid.length > 0} onClick={() => rpe != null && invalid.length === 0 && onSave(rpe, { result: clampResult(result), note: note.trim() })} data-testid="finish-save" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold disabled:opacity-45">{t('workout.save')}</button>
         <div className="mt-2 flex justify-between gap-2">
