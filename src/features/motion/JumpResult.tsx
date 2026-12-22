@@ -10,6 +10,7 @@ import { downloadFile } from '@/lib/export/csv'
 import { jumpProtocol, referenceCheck, sideDifference, type Banded, type JumpClip, type JumpEvent, type JumpReport, type JumpValue } from '@/domain/jump'
 import type { Side } from '@/domain/gait'
 import type { JumpRead } from './jumpRun'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
  * Ergebnis der Sprungauswertung: jeder Wert mit Band, zurückgehaltene Werte
@@ -114,7 +115,7 @@ export function JumpResult({
               </div>
             )}
             <p className="pb-2 text-[12px] text-ink-muted">{t('jump.result.meanNote')}</p>
-            <div className="overflow-x-auto">
+            <ScrollRegion label={t('jump.result.count')}>
               <table className="w-full text-[13px] tabular-nums">
                 <thead>
                   <tr className="text-left text-ink-secondary">
@@ -137,7 +138,7 @@ export function JumpResult({
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </div>
         ) : first ? (
           <div className="grid grid-cols-2 gap-3 px-4 pb-4">

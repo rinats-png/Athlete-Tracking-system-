@@ -7,7 +7,7 @@
  */
 export * from './types'
 export { BIOMECH_SOURCES, type BiomechSource, type BiomechSourceId } from './sources'
-export { BIOMECH_FEATURES, FEATURE_BY_ID, FEATURE_FAMILIES, featuresForRule, MAX_U, PRIORITY_EXERCISES, TIME_ONLY_RULES, type BiomechFeature, type CalibrationUse, type FeatureFamily, type FeaturePlane, type NeedsCalibration } from './catalog'
+export { BIOMECH_FEATURES, FEATURE_BY_ID, FEATURE_FAMILIES, featuresForRule, fppaErrorText, MAX_U, PRIORITY_EXERCISES, TIME_ONLY_RULES, type BiomechFeature, type CalibrationUse, type FeatureFamily, type FeaturePlane, type NeedsCalibration } from './catalog'
 export { BUFFER_S, closeBiomechRep, collectNewReps, pushBiomechFrame, repContext, startBiomech, type BiomechState } from './collector'
 export { beyond, featureValue, setObservations, START_REPS, type ObservationRef } from './observations'
 export {

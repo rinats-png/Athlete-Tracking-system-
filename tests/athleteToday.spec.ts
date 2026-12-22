@@ -105,14 +105,14 @@ test('Bildschirm: Heute zeigt Veränderung, Lücke und nächsten Test; ohne Rohs
   expect(text).not.toMatch(/\b(bereit|Risiko|Streak)\b/i)
   expect(text).not.toMatch(/\d\s?% bereit/)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
-  // Telefon und Tablet: das Dock nach Vorlage, Schnellaktion in der Mitte.
-  // Ab lg übernimmt die Kopfzeile; die Schnellaktion steht dort neben der Suche.
+  // Telefon und Tablet: die Leiste nach Vorlage 17B, ab lg die Kopfzeile.
+  // Die Schnellaktionen stehen auf jeder Breite in der Kopfzeile.
   const wide = (page.viewportSize()?.width ?? 0) >= 1024
   const plan = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
   const tabs = ['Übersicht', 'Messen', 'Leistungsprofil', ...(plan ? ['Entwickeln'] : [])]
-  const labels = [...tabs, ...(wide ? ['Mehr'] : ['Schnellaktionen öffnen', ...(plan ? [] : ['Profil'])])]
+  const labels = [...tabs, ...(wide ? ['Mehr'] : plan ? [] : ['Profil'])]
   for (const label of labels) await expect(nav.getByRole('button', { name: label, exact: true })).toBeVisible()
-  if (wide) await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
+  await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
 })
 
 test('Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, ohne Gesamtwert', async ({ page }) => {

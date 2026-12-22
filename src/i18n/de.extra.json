@@ -2015,7 +2015,7 @@
       "largestShare": "Grösster Zeitanteil: {{station}} — eine Beschreibung, noch kein Befund.",
       "share": "{{pct}} % der Gesamtzeit",
       "vsMedian": "dein Median {{median}}, {{delta}} %",
-      "method": "Der Median stammt aus deinen früheren Simulationen. Ein Urteil gibt es ab vier früheren Simulationen: dann ist bekannt, wie stark eine Station bei dir von Mal zu Mal schwankt (× 1,96·√2, mindestens 3 %)."
+      "method": "Der Median stammt aus deinen früheren Simulationen. Ein Urteil gibt es ab vier früheren Simulationen: dann ist bekannt, wie stark eine Station bei dir von Mal zu Mal schwankt (× 1,96·√2, mindestens 3 %). Diese Schwelle ist eine Festlegung der App."
     },
     "combat": {
       "title": "Kampfsport-Runden",
@@ -4016,20 +4016,19 @@
   "file": {
     "export": "Plan exportieren",
     "import": "Plan aus Datei importieren",
-    "importNote": "Eine KYDON-Plandatei (JSON). Dosis und Evidenz übernimmt die App nie aus der Datei: Einheiten mit bekannter Regel werden aus dem Regelregister neu gebaut, alles andere wird zu eigenen Einheiten. Importiert wird nur, wenn kein aktiver Block läuft.",
-    "report": "{{fromRules}} Einheiten aus Regeln, {{own}} eigene Einheiten, davon {{unknownRules}} mit unbekannter oder nicht zulässiger Regel, {{skipped}} übersprungen.",
+    "importNote": "Eine KYDON-Plandatei (JSON). Evidenz und Prüfstand übernimmt die App nie aus der Datei: Regeleinheiten kommen aus dem Regelregister, Bibliothekseinheiten werden mit der Bibliothek dieses Geräts abgeglichen, alles andere wird zu eigenen Einheiten. Importiert wird nur, wenn kein aktiver Block läuft.",
+    "report": "{{fromRules}} Einheiten aus Regeln, {{fromLibrary}} aus der Bibliothek, {{own}} eigene Einheiten, davon {{unknownRules}} mit unbekannter oder nicht zulässiger Regel, {{skipped}} übersprungen.",
     "err": {
       "too_big": "Die Datei ist zu groß.",
       "not_json": "Die Datei ist kein gültiges JSON.",
-      "not_a_plan": "Die Datei ist kein KYDON-Plan."
+      "not_a_plan": "Die Datei ist kein KYDON-Plan.",
+      "newer": "Der Plan stammt aus einer neueren App-Fassung. Aktualisiere die App und versuche es erneut.",
+      "library": "Der Plan stützt sich auf einen Bibliotheksplan, den diese App-Fassung nicht hat. Aktualisiere die App und versuche es erneut.",
+      "unreviewed": "Der Plan enthält fachlich noch nicht geprüfte oder veränderte Bibliotheksinhalte. Diese App-Fassung übernimmt ihn nicht."
     },
     "loss": {
       "intro": "Verlustfrei geht das nicht, deshalb wird nichts exportiert, gespeichert oder zugewiesen. Der Plan hat:",
-      "conditioning": "Ausdauer- und Konditionsteile",
-      "dose": "Zeit-, Strecken- oder Textvorgaben statt Wiederholungen",
-      "restRpe": "Pausen, RPE-Vorgaben oder Übungshinweise",
-      "parts": "Blöcke, die die Datei nicht tragen kann",
-      "limits": "zu viele Übungen, zu lange Namen oder offene Satzzahlen"
+      "limits": "zu viele oder zu große Einheiten"
     }
   },
   "hr": {
@@ -4408,7 +4407,8 @@
       "So": "So"
     },
     "retest": "Retest am Ende",
-    "errorNote": "Messfehler (noch ohne belegte Quelle; bis dahin keine Bewertung «besser/schlechter»):",
+    "errorNote": "Das kann das Ergebnis verzerren:",
+    "noTypicalError": "Für diesen Test gibt es keinen belegten Messfehler.",
     "rules": "Regeln hinter dem Plan",
     "rulesNote": "Jede Dosis muss in den Grenzen dieser Methodenregeln liegen – auch nach jeder Anpassung. Alle Regeln sind noch fachlich ungeprüft.",
     "cutoff": "Abbruch",
@@ -6556,5 +6556,11 @@
     "continue": "Fortsetzen",
     "pause": "Pausieren",
     "isPaused": "Dieser Plan pausiert. Er ist mit allen Einheiten erhalten."
+  },
+  "planSuspect": {
+    "title": "Dieser Plan ist unvollständig",
+    "conditioning": "Ausdauerteil fehlt in: {{sessions}}",
+    "dose": "Aus einer Angabe mit Einheit oder Spanne wurde eine Wiederholungszahl – {{items}}",
+    "action": "Ursache war ein früherer Fehler beim Speichern. Nichts wurde gelöscht. Lege den Plan neu aus der Bibliothek an."
   }
 }

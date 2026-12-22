@@ -72,7 +72,7 @@ export const rpc = (token: string | null, name: string, args: Zeile = {}) => anf
 
 // --- Was im Bestand eines Kontos steht -------------------------------------------
 
-export interface DbDokument { athlete_id: string; revision: number; deleted_at: string | null; document: Zeile & { results?: Zeile[]; trainingBlocks?: Zeile[]; deletions?: Zeile[] } }
+export interface DbDokument { athlete_id: string; revision: number; deleted_at: string | null; document: Zeile & { results?: Zeile[]; trainingBlocks?: Zeile[]; deletions?: Zeile[]; biometrics?: Zeile[]; profile?: Zeile } }
 export interface DbReihe { athlete_id: string; kind: string; entry_id: string; revision: number; deleted_at: string | null; day: string; payload: Zeile }
 
 export const dokumente = (owner: string) => sql<DbDokument>(`select athlete_id, revision, deleted_at, document from public.athlete_documents where owner_id = '${owner}' order by athlete_id`)
@@ -88,9 +88,10 @@ export function dbKurz(owner: string) {
       geloescht: d.deleted_at != null,
       messungen: (d.document.results ?? []).map((r) => `${String(r.id).slice(0, 8)}=${r.score}`),
       plaene: (d.document.trainingBlocks ?? []).map((b) => `${b.name}:${b.status}`),
+      koerper: { ruhepuls: d.document.profile?.restingHr ?? null, werte: (d.document.biometrics ?? []).map((m) => `${m.measuredOn} ${m.bodyWeightKg ?? '-'}kg ${m.bodyFatPercent ?? '-'}%`) },
       loeschmarken: (d.document.deletions ?? []).map((m) => `${m.area}/${String(m.id).slice(0, 8)} n${m.n}${m.gone ? '' : ' zurück'}`),
     })),
-    reihen: reihen(owner).map((r) => ({ athlet: r.athlete_id, art: r.kind, tag: r.day, revision: r.revision, geloescht: r.deleted_at != null, gewicht: r.payload.weightKg ?? null, notiz: r.payload.note || null })),
+    reihen: reihen(owner).map((r) => ({ athlet: r.athlete_id, art: r.kind, tag: r.day, revision: r.revision, geloescht: r.deleted_at != null, gewicht: r.payload.weightKg ?? null, schlaf: r.payload.sleepHours ?? null, stress: r.payload.stress ?? null, notiz: r.payload.note || null })),
     zaehler: zaehler(owner),
   }
 }
