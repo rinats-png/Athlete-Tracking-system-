@@ -67,7 +67,7 @@ import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { diarySessionAfterSave } from '@/domain/workoutDiary'
-import { hasErrors, valueIssues } from '@/domain/validation'
+import { crossIssues, hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
@@ -1395,7 +1395,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           const input = values[athlete.id]
           if (!input || Object.keys(input).length === 0) return athlete
           // Unmögliche Werte erreichen den Bestand auf keinem Weg.
-          if (Object.entries(input).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return athlete
+          if (hasErrors(crossIssues(input)) || Object.entries(input).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return athlete
           // Doppeltes Speichern derselben Aktion: zählt als gespeichert, entsteht aber nicht neu.
           if (isRepeatSave(athlete.results, { testSlug, performedAt, values: input, attempts: [] })) {
             written++
