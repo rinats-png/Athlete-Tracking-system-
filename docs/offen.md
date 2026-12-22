@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Browserprüfung des Abgleichs (`docs/sprint/ABNAHME-ABGLEICH-BROWSER.md`)
+
+Geprüft an `c53d72e` mit nachgestelltem Server, nicht abgenommen. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| F1 (schwer): «Abmelden» und wieder anmelden kopiert den Teambestand ins eigene Konto des Trainers, auch nach dem Entfernen aus dem Team | Entwicklung, vor jeder Auslieferung |
+| F2 (schwer): ein gelöschter Athlet kommt still zurück, wenn vor dem Abgleich ab- und wieder angemeldet wird | Entwicklung, vor jeder Auslieferung |
+| F3, F4: über 2000 Löschmarken gehen Löschungen verloren, bei nachgehender Uhr gerade die frischen | Entwicklung |
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 
 | Was | Wartet auf |
