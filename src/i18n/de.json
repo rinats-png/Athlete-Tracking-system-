@@ -540,7 +540,7 @@
       "equipment": "Ungültig: Gerät",
       "other": "Ungültig: anderer Grund"
     },
-    "hintSides": "Jede Zeile ist ein Versuch je Seite (Versuch 1, 2, 3). Gewertet wird je Seite der Bestwert oder der Mittelwert, alle Versuche bleiben erhalten."
+    "hintSides": "Jede Zeile ist ein Versuch je Seite (Versuch 1, 2, 3). Gewertet wird je Seite der Bestwert oder der Mittelwert, alle Versuche bleiben erhalten. Ist nur eine Seite ungültig, ihr Feld leer lassen."
   },
   "quality": {
     "status": {

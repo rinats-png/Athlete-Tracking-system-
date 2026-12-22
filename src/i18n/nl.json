@@ -540,7 +540,7 @@
       "equipment": "Ongeldig: materiaal",
       "other": "Ongeldig: andere reden"
     },
-    "hintSides": "Elke rij is één poging per kant (poging 1, 2, 3). Per kant telt de beste of het gemiddelde; alle pogingen blijven bewaard."
+    "hintSides": "Elke rij is één poging per kant (poging 1, 2, 3). Per kant telt de beste of het gemiddelde; alle pogingen blijven bewaard. Is maar één kant ongeldig, laat dat veld dan leeg."
   },
   "quality": {
     "status": {

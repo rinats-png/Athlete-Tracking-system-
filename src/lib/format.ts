@@ -159,7 +159,9 @@ export function formatMeasurement(
       }
       {
         // Gemessene Hundertstel bleiben auch über einer Minute («1:07,43»).
-        const hundredths = Math.round(Math.abs(value) * 100)
+        // Nur was auf Hundertstel gemessen ist: Gerechnetes (Achsenmarken, Mittel) bekommt keine.
+        const exact = Math.abs(value) * 100
+        const hundredths = Math.abs(exact - Math.round(exact)) < 1e-6 ? Math.round(exact) : 0
         const fraction = hundredths % 100
         const whole = formatDuration(fraction ? (hundredths - fraction) / 100 : Math.abs(value))
         const separator = formatNumber(0.5, locale, 1).charAt(1)

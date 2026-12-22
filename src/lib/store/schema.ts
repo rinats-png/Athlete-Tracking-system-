@@ -2825,6 +2825,7 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // beschädigte Zusammenfassung kommt mit Rohwert in den Bericht und fällt
   // allein weg, statt das ganze Training mitzunehmen.
   working = quarantineSetMotion(working, report)
+  quarantineOverfullDays(working, report)
 
   // Erst das Ganze versuchen; scheitert es, Datensatz für Datensatz retten.
   const whole = storedDataSchema.safeParse(working)
@@ -2897,6 +2898,19 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // dann nur mit den Athleten — die Felder oben sind im Bericht benannt.
   reject(report, 'store', '-', firstIssue(salvaged.error), top)
   return { data: { ...emptyData(), athletes, activeAthleteId: activeId }, report }
+}
+
+/**
+ * Ein übervoller Testtag wird vom Schema auf 250 gekürzt: der Rohwert kommt
+ * vorher in den Bericht, damit die Zuordnung nicht stillschweigend fehlt.
+ */
+function quarantineOverfullDays(working: any, report: LoadReport): void {
+  if (!Array.isArray(working?.testDays)) return
+  for (const [index, day] of working.testDays.entries()) {
+    if ([day?.athleteIds, day?.absentIds].some((ids) => Array.isArray(ids) && ids.length > 250)) {
+      reject(report, 'testDay', entryId(day, index), 'participants_trimmed', day)
+    }
+  }
 }
 
 /**

@@ -540,7 +540,7 @@
       "equipment": "Ogiltigt: utrustning",
       "other": "Ogiltigt: annan orsak"
     },
-    "hintSides": "Varje rad är ett försök per sida (försök 1, 2, 3). För varje sida räknas det bästa eller medelvärdet, och alla försök sparas."
+    "hintSides": "Varje rad är ett försök per sida (försök 1, 2, 3). För varje sida räknas det bästa eller medelvärdet, och alla försök sparas. Är bara ena sidan ogiltig, lämna dess fält tomt."
   },
   "quality": {
     "status": {

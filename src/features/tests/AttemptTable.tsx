@@ -63,10 +63,12 @@ export function AttemptTable({
         <>
           <ul className="mt-2 space-y-2">
             {attempts.map((attempt, index) => (
-              <li key={index} className="flex items-center gap-2">
+              <li key={index} className={otherKey ? 'flex items-center gap-2 flex-wrap' : 'flex items-center gap-2'}>
                 <span className="w-6 shrink-0 text-[12px] text-ink-muted tabular-nums">
                   {index + 1}.
                 </span>
+                {/* Zwei Seiten brauchen auf dem Telefon eine eigene Zeile. */}
+                <div className={otherKey ? 'order-last grid w-full grid-cols-2 gap-2 pl-8' : 'contents'}>
                 {(otherKey ? [valueKey, otherKey] : [valueKey]).map((key) => (
                   <DecimalInput
                     key={key}
@@ -81,9 +83,10 @@ export function AttemptTable({
                       next[index] = row
                       onChange(next)
                     }}
-                    className="h-11 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                    className="h-11 w-full min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                   />
                 ))}
+                </div>
                 {unit && <span className="shrink-0 text-[12px] text-ink-muted">{unit}</span>}
                 <Button
                   variant="ghost"

@@ -540,7 +540,7 @@
       "equipment": "Invalide : matériel",
       "other": "Invalide : autre motif"
     },
-    "hintSides": "Chaque ligne est un essai par côté (essai 1, 2, 3). Le meilleur ou la moyenne compte pour chaque côté, et tous les essais sont conservés."
+    "hintSides": "Chaque ligne est un essai par côté (essai 1, 2, 3). Le meilleur ou la moyenne compte pour chaque côté, et tous les essais sont conservés. Si un seul côté n’est pas valide, laisse son champ vide."
   },
   "quality": {
     "status": {
