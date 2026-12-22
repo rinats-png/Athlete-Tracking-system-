@@ -11,6 +11,7 @@ import { AttemptTable } from './AttemptTable'
 import { StageCounter } from './StageCounter'
 import { ContextFields } from './ContextFields'
 import { ProtocolFields } from './ProtocolFields'
+import { VariantFields } from '@/features/shared/VariantFields'
 import { MethodField } from '@/features/shared/MethodField'
 import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolV1'
 import { ProcedureDetails } from './ProcedurePanel'
@@ -370,7 +371,14 @@ export function TestRunScreen() {
               )}
             </label>
 
-            {test.fields.map((field) =>
+            <VariantFields
+              slug={slug}
+              values={values}
+              onChange={(key, v) => setValues((s) => ({ ...s, [key]: v }))}
+              last={lastResult}
+            />
+
+            {test.fields.filter((f) => f.type !== 'choice').map((field) =>
               field.type === 'duration' ? (
                 <DurationField
                   key={field.key}

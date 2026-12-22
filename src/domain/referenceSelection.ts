@@ -7,6 +7,7 @@ import { referenceAt } from '@/data/referencesArchive'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { PerformanceLevel, ScoringDirection, Sex } from '@/types/domain'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { isVariantKey } from '@/domain/testVariants'
 
 /**
  * Die EINE Auswahl der Referenz — für Ergebnis, Testdetail, Profil, Bericht,
@@ -156,7 +157,7 @@ export type ExclusionReason =
   | 'sex_unknown' | 'age_unknown' | 'sex_mismatch' | 'age_mismatch' | 'discipline_mismatch'
   // Von der Quelle verlangt (`ReferenceEntry.requires`): unbekannt schliesst aus wie abweichend.
   | 'protocol_unknown' | 'protocol_mismatch' | 'protocol_deviation' | 'method_unknown' | 'method_mismatch'
-  | 'setting_unknown' | 'setting_mismatch'
+  | 'setting_unknown' | 'setting_mismatch' | 'variant_unknown' | 'variant_mismatch'
   | 'level_unknown' | 'level_mismatch' | 'position_unknown' | 'position_mismatch'
   | 'weight_class_unknown' | 'weight_class_mismatch'
 /**
@@ -177,6 +178,8 @@ export type ExclusionReason =
  *   other_method        die Norm gilt für ein anderes Messverfahren oder eine andere Anleitung
  *   protocol_deviation  an der Messung ist eine Abweichung vom Protokoll vermerkt
  *   other_setting       eine Vorgabe der Quelle ist nicht erfüllt (Einzelwiederholung, Ballgewicht)
+ *   no_variant, other_variant  die Norm gilt für eine Durchführung (sitzend, Haltezeit …),
+ *                       die an der Messung fehlt oder abweicht
  *   other_group         die Norm gilt für ein anderes Niveau, eine andere Position oder Gewichtsklasse
  */
 export type RatingGap =
@@ -184,7 +187,7 @@ export type RatingGap =
   | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
   | 'orientation_only' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn'
   | 'no_level' | 'no_position' | 'no_weight_class' | 'no_method' | 'other_method' | 'other_group'
-  | 'protocol_deviation' | 'other_setting'
+  | 'protocol_deviation' | 'other_setting' | 'no_variant' | 'other_variant'
 
 const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
   protocol: 'comparison_locked',
@@ -204,9 +207,11 @@ const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
   ['weight_class_unknown', 'no_weight_class'],
   ['method_unknown', 'no_method'],
   ['protocol_unknown', 'no_method'],
+  ['variant_unknown', 'no_variant'],
   ['protocol_deviation', 'protocol_deviation'],
   ['setting_unknown', 'other_setting'],
   ['setting_mismatch', 'other_setting'],
+  ['variant_mismatch', 'other_variant'],
   ['method_mismatch', 'other_method'],
   ['protocol_mismatch', 'other_method'],
   ['level_mismatch', 'other_group'],
@@ -311,8 +316,9 @@ function requirementsNotMet(entry: ReferenceEntry, subject: SubjectContext): Exc
   }
   for (const [key, wanted] of Object.entries(requires.values ?? {})) {
     const value = subject.values?.[key]
-    if (value == null) reasons.push('setting_unknown')
-    else if (value !== wanted) reasons.push('setting_mismatch')
+    const kind = isVariantKey(entry.testSlug, key) ? 'variant' : 'setting'
+    if (value == null) reasons.push(`${kind}_unknown`)
+    else if (value !== wanted) reasons.push(`${kind}_mismatch`)
   }
   const main = subject.mainSport
   const own = !entry.disciplineIds || (main?.disciplineId != null && entry.disciplineIds.includes(main.disciplineId))

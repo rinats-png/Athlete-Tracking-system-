@@ -6,6 +6,7 @@ import { axisById } from '@/data/profileAxes'
 import type { RadarAxis } from '@/types/domain'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { statedMethod } from '@/domain/protocolMatch'
+import { variantKeyOf } from '@/domain/testVariants'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -156,7 +157,7 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[]): TestComp
   const distinct = (pick: (r: StoredResult) => string | null) =>
     new Set(raw.map((r) => pick(r.result)).filter((v) => v != null && v !== '')).size > 1
   // Auch «angegeben» gegen «unbekannt» ist ein Vorbehalt.
-  if (new Set(raw.map((r) => statedMethod(r.result))).size > 1) gaps.push('method')
+  if (new Set(raw.map((r) => `${statedMethod(r.result) ?? ''}|${variantKeyOf(r.result)}`)).size > 1) gaps.push('method')
   if (distinct((r) => r.context.surface)) gaps.push('surface')
   if (distinct((r) => r.context.equipment)) gaps.push('equipment')
   if (distinct((r) => r.context.timeOfDay)) gaps.push('time_of_day')

@@ -615,8 +615,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
   ),
   squat_jump: verticalJump(
     bi(
-      'Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei Sekunden ruhig stehen.',
-      'From a held squat, about 90 degrees at the knee, still for two seconds.',
+      'Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei oder drei Sekunden ruhig stehen.',
+      'From a held squat, about 90 degrees at the knee, still for two or three seconds.',
     ),
     [
       bi(

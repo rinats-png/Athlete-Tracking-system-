@@ -1,5 +1,6 @@
 import type { TestBlueprint, TestField } from './testCatalog'
 import type { EquipmentId } from './equipment'
+import { variantField } from './testVariants'
 import { estimateOneRepMax } from '@/lib/metrics'
 
 /**
@@ -138,6 +139,7 @@ const jump = (
   instructionsDe: string,
   instructionsEn: string,
   material: Partial<Pick<TestBlueprint, 'equipmentIds' | 'equipment'>> = {},
+  variants: TestField[] = [],
 ): TestBlueprint => ({
   slug,
   // Matte, Reichhöhe und Video ergeben verschiedene Werte für denselben Sprung.
@@ -146,6 +148,7 @@ const jump = (
   primaryUnit: 'cm',
   fields: [
     { key: 'jumpHeightCm', type: 'number', unit: 'cm', required: true, min: 5, max: 120, step: 0.5 },
+    ...variants,
     ...HR_RPE,
   ],
   protocol: { mode: 'attempts', attempts: 3 },
@@ -185,8 +188,10 @@ export const JUMP_TESTS: TestBlueprint[] = [
     'SJ',
     'Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung. Die Differenz zum CMJ zeigt, wie gut der Dehnungs-Verkürzungs-Zyklus genutzt wird.',
     'Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.',
-    'Hocke einnehmen, drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Jeder Ausholimpuls macht den Versuch ungültig.',
-    'Hold a squat position still for three seconds, then jump maximally with no dip. Any countermovement invalidates the attempt.',
+    'Hocke einnehmen, zwei oder drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Die Haltezeit immer gleich wählen und angeben. Jeder Ausholimpuls macht den Versuch ungültig.',
+    'Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.',
+    {},
+    [variantField('holdSeconds')],
   ),
   jump(
     'vertical_jump_reach',
@@ -203,6 +208,7 @@ export const JUMP_TESTS: TestBlueprint[] = [
       equipmentIds: [['tape_measure', 'jump_mat']],
       equipment: { de: 'Wand und Massband oder Messsystem', en: 'Wall and measuring tape or measurement system' },
     },
+    [variantField('takeOff')],
   ),
 ]
 
@@ -302,6 +308,7 @@ export const STRENGTH_TESTS: TestBlueprint[] = [
     primaryUnit: 'Wdh.',
     fields: [
       { key: 'reps', type: 'integer', unit: 'Wdh.', required: true, min: 0, max: 100 },
+      variantField('pullGrip', [1, 2]),
       ...HR_RPE,
     ],
     protocol: { mode: 'attempts', attempts: 1 },
@@ -328,6 +335,7 @@ export const STRENGTH_TESTS: TestBlueprint[] = [
     fields: [
       { key: 'addedLoadKg', type: 'number', unit: 'kg', required: true, min: 0, max: 120, step: 1.25 },
       { key: 'reps', type: 'integer', unit: 'Wdh.', required: true, min: 1, max: 5 },
+      variantField('pullGrip'),
       ...HR_RPE,
     ],
     protocol: { mode: 'attempts', attempts: 5 },

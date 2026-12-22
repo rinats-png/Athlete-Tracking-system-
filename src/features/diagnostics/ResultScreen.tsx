@@ -35,7 +35,9 @@ import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { formerRatingOf, percentileShort, ruleIdOf } from '@/domain/referenceSelection'
 import { pick } from '@/i18n/pick'
+import { isVariantKey } from '@/domain/testVariants'
 import { methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
+import { VariantLine } from '@/features/shared/VariantFields'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
@@ -369,7 +371,9 @@ function RawData({ result }: { result: StoredResult }) {
           <div key={key} className="flex justify-between gap-3">
             <dt className="text-ink-muted">{t(`fields.${key}`)}</dt>
             <dd className="readout text-right">
-              {new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(raw)}
+              {isVariantKey(result.testSlug, key)
+                ? t(`variants.${key}.${raw}`)
+                : new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(raw)}
               {unitOf(key) ? `\u00a0${unitOf(key)}` : ''}
             </dd>
           </div>
@@ -695,6 +699,7 @@ function ProtocolLine({ result, documented }: { result: StoredResult; documented
     return (
       <div className="mt-3 space-y-1 text-[12px] text-ink-muted" data-testid="result-protocol">
         <MethodLine result={result} />
+        <VariantLine result={result} />
         <p>{t(documented ? 'protocol.unknown' : 'protocol.undocumented')}</p>
         {(protocol?.invalidAttempts.length ?? 0) > 0 && <p>{t('protocol.invalidCount', { count: protocol!.invalidAttempts.length })}</p>}
       </div>
@@ -709,6 +714,7 @@ function ProtocolLine({ result, documented }: { result: StoredResult; documented
   return (
     <div className="mt-3 space-y-1 text-[12px] text-ink-secondary" data-testid="result-protocol">
       <MethodLine result={result} />
+      <VariantLine result={result} />
       <p>{parts.join(' · ')}</p>
       {protocol.deviation && (
         <p>

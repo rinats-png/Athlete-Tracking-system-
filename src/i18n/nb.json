@@ -480,7 +480,13 @@
     "rtValidTrials": "Gyldige forsøk",
     "rtFalseStarts": "Tyvstarter",
     "rtErrors": "Feil (feil felt)",
-    "refreshHz": "Oppdateringsfrekvens"
+    "refreshHz": "Oppdateringsfrekvens",
+    "posture": "Kroppsstilling",
+    "holdSeconds": "Holdetid",
+    "takeOff": "Fraspark",
+    "punchType": "Slagtype",
+    "bodySide": "Kroppsside",
+    "pullGrip": "Grep"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -591,7 +597,8 @@
     "repsUnreliable": "Over {{limit}} repetisjoner varierer 1RM-estimatet betydelig.",
     "deviceRequired": "For denne testen avhenger resultatet av apparatet. Noter hva som ble brukt — ellers er verdien ikke sammenlignbar senere.",
     "notANumber": "Ikke et entydig tall – f.eks. {{example}}",
-    "date": "Oppgi en gyldig dato"
+    "date": "Oppgi en gyldig dato",
+    "choice": "Velg ett av alternativene"
   },
   "attempts": {
     "title": "Forsøk",
@@ -1025,7 +1032,9 @@
       "implausible_value": "En lagret verdi ligger utenfor det denne testen kan måle. Den blir ikke vurdert — kontroller det som er lagt inn.",
       "age_open": "For alderen din er det ikke avklart hvilken aldersklasse i kilden du hører til. Inntil da finnes det ingen sammenligning. Verdien forblir sammenlignbar med deg selv.",
       "protocol_deviation": "Det er notert et avvik fra protokollen eller et avbrudd for denne målingen. Sammenligningsverdiene gjelder bare for fullstendig gjennomføring.",
-      "other_setting": "Sammenligningsverdiene gjelder bare for en bestemt betingelse, for eksempel én enkelt repetisjon eller en fast ballvekt. Målingen din avviker og forblir sammenlignbar med deg selv."
+      "other_setting": "Sammenligningsverdiene gjelder bare for en bestemt betingelse, for eksempel én enkelt repetisjon eller en fast ballvekt. Målingen din avviker og forblir sammenlignbar med deg selv.",
+      "no_variant": "Referanseverdiene gjelder for en bestemt utførelse av testen. Ved denne målingen er det ikke notert hvordan den ble utført; du kan legge det til ved å korrigere verdien.",
+      "other_variant": "Referanseverdiene gjelder for en annen utførelse av testen enn din måling. Verdien kan fortsatt sammenlignes med deg selv."
     },
     "basisPercentile": "fra persentil {{percentile}} mot {{group}}",
     "basisBand": "fra kildens bånd «{{band}}», mot {{group}}",
@@ -2321,5 +2330,39 @@
   "sheet": {
     "close": "Lukk",
     "infoTitle": "Forklaring"
+  },
+  "variants": {
+    "title": "Utførelse",
+    "hint": "Utførelsen endrer verdien. Bare det som er utført likt, sammenlignes.",
+    "changed": "Utført annerledes sist. Verdien sammenlignes ikke med de tidligere.",
+    "withReference": "referanseverdier finnes",
+    "suggestion": "Forslag: {{variant}}. Det finnes dokumenterte referanseverdier for dette.",
+    "posture": {
+      "1": "Sittende",
+      "2": "Stående"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s"
+    },
+    "takeOff": {
+      "1": "Fra stillestående",
+      "2": "Med tilløpssteg"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Krok",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Venstre",
+      "2": "Høyre"
+    },
+    "pullGrip": {
+      "1": "Overhåndsgrep",
+      "2": "Nøytralt grep",
+      "3": "Underhåndsgrep"
+    }
   }
 }

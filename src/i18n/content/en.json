@@ -1375,9 +1375,9 @@
     "en": "Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.",
     "de": "Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung. Die Differenz zum CMJ zeigt, wie gut der Dehnungs-Verkürzungs-Zyklus genutzt wird."
   },
-  "Hold a squat position still for three seconds, then jump maximally with no dip. Any countermovement invalidates the attempt.": {
-    "en": "Hold a squat position still for three seconds, then jump maximally with no dip. Any countermovement invalidates the attempt.",
-    "de": "Hocke einnehmen, drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Jeder Ausholimpuls macht den Versuch ungültig."
+  "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.": {
+    "en": "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.",
+    "de": "Hocke einnehmen, zwei oder drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Die Haltezeit immer gleich wählen und angeben. Jeder Ausholimpuls macht den Versuch ungültig."
   },
   "Vertical jump (reach)": {
     "en": "Vertical jump (reach)",
@@ -1599,9 +1599,9 @@
     "en": "Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.",
     "de": "Maximale isometrische Griffkraft. In allen Griffkampfsportarten regelmässig leistungsbegrenzend und in keiner Wettkampfleistung enthalten."
   },
-  "Stand upright, arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.": {
-    "en": "Stand upright, arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.",
-    "de": "Aufrecht stehen, Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
+  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.": {
+    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.",
+    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
   },
   "Dead hang": {
     "en": "Dead hang",
@@ -3047,9 +3047,9 @@
     "en": "Keep arm swing, footwear and surface the same.",
     "de": "Armeinsatz, Schuhe und Untergrund gleich halten."
   },
-  "From a held squat, about 90 degrees at the knee, still for two seconds.": {
-    "en": "From a held squat, about 90 degrees at the knee, still for two seconds.",
-    "de": "Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei Sekunden ruhig stehen."
+  "From a held squat, about 90 degrees at the knee, still for two or three seconds.": {
+    "en": "From a held squat, about 90 degrees at the knee, still for two or three seconds.",
+    "de": "Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei oder drei Sekunden ruhig stehen."
   },
   "No dip before take-off — any countermovement voids the attempt.": {
     "en": "No dip before take-off — any countermovement voids the attempt.",
@@ -3487,9 +3487,9 @@
     "en": "Take a squat position of approx. 90°.",
     "de": "Kniebeugeposition ca. 90° einnehmen."
   },
-  "Hold statically for 2 s.": {
-    "en": "Hold statically for 2 s.",
-    "de": "2 s statisch halten."
+  "Hold statically for 2 or 3 s; state the hold time.": {
+    "en": "Hold statically for 2 or 3 s; state the hold time.",
+    "de": "2 oder 3 s statisch halten; Haltezeit angeben."
   },
   "Jump maximally without countermovement.": {
     "en": "Jump maximally without countermovement.",
@@ -3499,9 +3499,9 @@
     "en": "Three attempts.",
     "de": "Drei Versuche."
   },
-  "2 s hold phase.": {
-    "en": "2 s hold phase.",
-    "de": "2 s Haltephase."
+  "2 or 3 s hold phase, always the same.": {
+    "en": "2 or 3 s hold phase, always the same.",
+    "de": "2 oder 3 s Haltephase, immer gleich."
   },
   "Linear acceleration performance.": {
     "en": "Linear acceleration performance.",

@@ -1,0 +1,41 @@
+import type { TestField } from './testCatalog'
+
+/**
+ * Untersuchte Varianten eines Tests: Angaben zur Durchführung, die den Wert
+ * verschieben und deshalb zur Messung gehören (Körperhaltung, Haltezeit,
+ * Schlagart, Körperseite, Griff).
+ *
+ * WO SIE STEHEN: als Kennzahl in `values`, wie Ballgewicht oder Fallhöhe.
+ * Damit trennen Verlauf, Bestwert, Vergleich und Referenzauswahl sie über
+ * dieselben Regeln wie jede andere Vorgabe (`protocolKey`, `requires.values`),
+ * und der Bestand braucht keine Migration. Das Messverfahren (Matte,
+ * Lichtschranke …) steht weiterhin in `protocol.method`, das Gerät im Kontext.
+ *
+ * NIE PFLICHT, NIE GERATEN: ohne Angabe ist die Variante unbekannt. Ältere
+ * Messungen bleiben, wie sie sind, und lassen sich über «Wert korrigieren»
+ * ergänzen.
+ *
+ * Eine vergebene Zahl behält ihre Bedeutung für immer; neue kommen dazu.
+ */
+export const VARIANT_CODES = {
+  /** Körperhaltung */
+  posture: { 1: 'seated', 2: 'standing' },
+  /** Haltezeit in der Hocke: die Zahl ist die Dauer in Sekunden */
+  holdSeconds: { 2: '2_s', 3: '3_s' },
+  takeOff: { 1: 'standing', 2: 'approach_step' },
+  punchType: { 1: 'jab', 2: 'cross', 3: 'hook', 4: 'uppercut' },
+  bodySide: { 1: 'left', 2: 'right' },
+  pullGrip: { 1: 'overhand', 2: 'neutral', 3: 'underhand' },
+} as const satisfies Record<string, Record<number, string>>
+
+export type VariantKey = keyof typeof VARIANT_CODES
+
+/** Das Auswahlfeld einer Variante; `choices` schränkt ein, wo ein Test nicht alle zulässt. */
+export const variantField = (key: VariantKey, choices: readonly number[] = Object.keys(VARIANT_CODES[key]).map(Number)): TestField => ({
+  key,
+  type: 'choice',
+  required: false,
+  min: Math.min(...choices),
+  max: Math.max(...choices),
+  choices,
+})

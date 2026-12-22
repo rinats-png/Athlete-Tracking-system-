@@ -26,6 +26,8 @@ import { localDay } from '@/domain/diary'
 import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
+import { VariantFields } from '@/features/shared/VariantFields'
+import { variantFieldsOf, variantValues } from '@/domain/testVariants'
 import { MethodField } from '@/features/shared/MethodField'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
@@ -64,6 +66,8 @@ export function GroupTestScreen() {
   const [entries, setEntries] = useState<Record<string, number | null>>({})
   /** Ein Messverfahren für die ganze Station; ohne Wahl bleibt es unbekannt. */
   const [method, setMethod] = useState<string | null>(null)
+  /** Eine Messvariante für die ganze Station; ohne Wahl bleibt sie unbekannt. */
+  const [variant, setVariant] = useState<Record<string, number | null>>({})
   const [written, setWritten] = useState<number | null>(null)
   const [showValues, setShowValues] = useState(false)
 
@@ -121,7 +125,7 @@ export function GroupTestScreen() {
       // Nach abgelaufener Frist: neue Athleten erst nach dem Stufenwechsel.
       // Wer im Abojahr schon gezählt ist, wird weiter gemessen.
       if (!billing.mayMeasure(athlete)) continue
-      values[athlete.id] = { [test.primaryMetric]: value }
+      values[athlete.id] = { [test.primaryMetric]: value, ...variantValues(test.slug, variant) }
     }
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl
@@ -159,6 +163,7 @@ export function GroupTestScreen() {
                 setSlug(e.target.value)
                 setEntries({})
                 setMethod(null)
+                setVariant({})
                 setWritten(null)
               }}
             >
@@ -218,6 +223,11 @@ export function GroupTestScreen() {
           {methodChoicesFor(slug).length > 0 && (
             <div className="border-b border-line px-4 pb-3">
               <MethodField slug={slug} value={method} onChange={setMethod} />
+            </div>
+          )}
+          {variantFieldsOf(slug).length > 0 && (
+            <div className="border-b border-line px-4 py-3">
+              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant((s) => ({ ...s, [key]: v }))} />
             </div>
           )}
           <RosterFilter filter={filter} className="border-b border-line px-4 py-3" />
