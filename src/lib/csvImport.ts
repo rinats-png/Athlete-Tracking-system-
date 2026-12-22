@@ -33,40 +33,61 @@ function detectDelimiter(firstLine: string): string {
   return best.n > 0 ? best.d : ';'
 }
 
-/** Eine Zeile in Felder zerlegen, mit Beachtung von "…" und doppelten "". */
-function splitLine(line: string, delimiter: string): string[] {
-  const out: string[] = []
+/**
+ * Die Datei in Zeilen und Felder zerlegen, mit Beachtung von "…" und doppelten "".
+ *
+ * Zeilen werden erst HIER getrennt, nicht vorher: eine Notiz mit Zeilenumbruch
+ * steht in Anführungszeichen und gehört zu einem Feld. Wer zuerst nach Zeilen
+ * trennt, verliert jeden Wert dahinter. Ein Anführungszeichen mitten im Feld
+ * (5" Hantel) oder ohne Gegenstück ist gewöhnlicher Text.
+ */
+function splitRows(text: string, delimiter: string): string[][] {
+  const rows: string[][] = []
+  let row: string[] = []
   let field = ''
   let quoted = false
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i]
+  const endRow = () => {
+    row.push(field.trim())
+    if (row.some((f) => f !== '')) rows.push(row)
+    row = []
+    field = ''
+  }
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
     if (quoted) {
       if (c === '"') {
-        if (line[i + 1] === '"') {
+        if (text[i + 1] === '"') {
           field += '"'
           i++
         } else quoted = false
       } else field += c
-    } else if (c === '"') quoted = true
+    } else if (c === '"' && field.trim() === '' && closes(text, i + 1)) quoted = true
     else if (c === delimiter) {
-      out.push(field.trim())
+      row.push(field.trim())
       field = ''
-    } else field += c
+    } else if (c === '\n') endRow()
+    else if (c === '\r' && text[i + 1] === '\n') continue
+    else field += c
   }
-  out.push(field.trim())
-  return out
+  endRow()
+  return rows
+}
+
+/** Gibt es ab hier ein schliessendes Anführungszeichen (kein verdoppeltes)? */
+function closes(text: string, from: number): boolean {
+  for (let i = text.indexOf('"', from); i >= 0; i = text.indexOf('"', i + 2)) {
+    if (text[i + 1] !== '"') return true
+  }
+  return false
 }
 
 export function parseCsv(text: string): CsvTable | null {
   // Byte-Order-Mark: Excel schreibt ihn, und ohne dieses Entfernen hiesse die
-  // erste Spalte «﻿Datum» und würde nie zugeordnet.
-  const clean = text.replace(/^﻿/, '')
-  const lines = clean.split(/\r?\n/).filter((l) => l.trim() !== '')
-  if (lines.length < 2) return null
-  const delimiter = detectDelimiter(lines[0])
-  const headers = splitLine(lines[0], delimiter)
-  if (headers.length < 2) return null
-  const rows = lines.slice(1).map((l) => splitLine(l, delimiter))
+  // erste Spalte «\uFEFFDatum» und würde nie zugeordnet.
+  const clean = text.replace(/^\uFEFF/, '')
+  const delimiter = detectDelimiter(clean.split(/\r?\n/).find((l) => l.trim() !== '') ?? '')
+  const [headers, ...rows] = splitRows(clean, delimiter)
+  if (!headers || headers.length < 2 || rows.length === 0) return null
   return { headers, rows, delimiter }
 }
 

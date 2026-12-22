@@ -217,7 +217,6 @@ test.describe('A11 Oberfläche', () => {
   })
 
   test('Tabelle mit Zeilenumbruch in einer Zelle: kein Wert geht verloren', async ({ page }) => {
-    test.fail(true, 'Mangel A11-1: parseCsv trennt Zeilen vor den Anführungszeichen (lib/csvImport.ts)')
     await openGuest(page)
     const csv = 'Datum;Weitsprung;Notiz;Weitsprung 2\n01.05.2026;2,35;"Zeile 1\nZeile 2";2,5\n'
     await importCsv(page, csv, { Datum: 'date', Weitsprung: BJ, 'Weitsprung 2': BJ })
@@ -240,4 +239,8 @@ test.describe('A11 Oberfläche', () => {
     expect(t.rows.map((r) => r.note)).toContain(`'${note}`)
     expect(t.rows.flatMap((r) => Object.values(r)).filter((c) => FORMULA.test(c))).toEqual([])
   })
+})
+
+test('Lesen: Anführungszeichen mitten im Text oder ohne Gegenstück verschluckt keine Zeilen', () => {
+  expect(parseCsv('a;b\r\n5" Hantel;1\r\n"offen;2\r\nx;3')!.rows).toEqual([['5" Hantel', '1'], ['"offen', '2'], ['x', '3']])
 })
