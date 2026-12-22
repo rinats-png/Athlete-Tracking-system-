@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "datensatz": "bw-boxen-jugend-mexiko",
+ "art": "publiziert",
+ "zuschreibung": "Merlo u. a. (2023): Profiling the Physical Performance of Young Boxers with Unsupervised Machine Learning: A Cross-Sectional Study. Sports, doi 10.3390/sports11070131. Gruppenwerte aus der Tabelle übernommen. Lizenz: https://creativecommons.org/licenses/by/4.0/",
+ "lizenz": "CC-BY-4.0",
+ "auswahl": "Verglichen wird mit jungen Männern, die sich an einer Boxschule in Mexiko-Stadt beworben haben, nicht mit Leistungsboxern.",
+ "plan": "PLAN-BEWEGUNG.md, Abschnitt publizierte Tabellen",
+ "ausschluesse": [],
+ "gruppen": [
+  {
+   "test": "countermovement_jump",
+   "passung": "variante",
+   "bedingungen": [
+    "Hände auf den Hüften, rasch bis etwa 90 Grad Kniewinkel, Start auf Signal.",
+    "Höhe aus der Flugzeit einer Kontaktmatte.",
+    "Zahl der Versuche und Wertung nennt die Quelle nicht.",
+    "Nur Orientierung: In derselben Tabelle liegen bei den Frauen zwei Mediane ausserhalb ihrer Quartile."
+   ],
+   "kennzahl": "CMJ",
+   "einheit": "cm",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": null,
+   "alter_bis": null,
+   "merkmale": {
+    "sportart": "Boxen",
+    "niveau": "Bewerber einer Boxschule, Mexiko-Stadt",
+    "erfahrung": "widersprüchlich: über 1 Jahr oder über 3 Jahre"
+   },
+   "n": 183,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": 25,
+   "p50": 29.6,
+   "p75": 34.25,
+   "p90": null,
+   "p95": null,
+   "mittel": null,
+   "sd": null,
+   "fundstelle": "Tabelle 1",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "orientierung"
+  }
+ ]
+}

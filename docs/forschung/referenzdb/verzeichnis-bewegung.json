@@ -243,6 +243,61 @@
    "kydon_stand": "src/domain/workoutClock.ts:89 begrenzt die Vorwarnung schon auf die halbe Arbeitszeit; SessionPlayerScreen.tsx:533 fest 5 s und ohne Ton"
   },
   {
+   "id": "bw-rundtritt-dehnmessstreifen",
+   "titel": "Rundtritt in Muay Thai, Karate und Taekwondo",
+   "paket_nr": 13,
+   "feld": "Kampfsport",
+   "art": "datensatz",
+   "quelle": "https://research.usc.edu.au/esploro/outputs/dataset/99451041302621",
+   "doi": "10.4227/39/58dc40a141223",
+   "url": "https://research.usc.edu.au/esploro/outputs/dataset/99451041302621",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "USC-Repositorium, DataCite rightsList; Artikel 10.1371/journal.pone.0182645",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "data.zip",
+     "url": "https://research.usc.edu.au/esploro/outputs/dataset/99451041302621",
+     "bytes": 162167,
+     "sha256": "b5bb18a9fbaabc7a22b18115fc91355f42af8687681eca5afbe1d3db8e12fead"
+    }
+   ],
+   "zeilen": null,
+   "personen": 24,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "24 Personen, 8 je Disziplin; Trefferkraft an einem Zielpolster, kein KYDON-Test. Die gedruckten Mittel und Streuungen der Trefferkraft liessen sich exakt nachrechnen.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-single-sensor-boxing",
+   "titel": "Single-Sensor Boxing Dataset",
+   "paket_nr": 14,
+   "feld": "Kampfsport",
+   "art": "datensatz",
+   "quelle": "https://github.com/112034564/single-sensor-boxing-dataset",
+   "doi": null,
+   "url": "https://github.com/112034564/single-sensor-boxing-dataset",
+   "version": "commit fd3c3bed11f8d9cb3bb9702471e39e088b200e21",
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "Verzeichnisliste und README am Commit",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [],
+   "zeilen": null,
+   "personen": 50,
+   "messungen_verwertbar": 0,
+   "entscheidung": "lizenz_ausgeschlossen",
+   "grund": "Keine Lizenzdatei und kein Rechtevermerk; die Angabe «offen» in der Projektliste ist nicht belegt. Nur Dateinamen und README angesehen.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-projekt-023",
    "titel": "jsPsych",
    "paket_nr": 23,
@@ -939,6 +994,110 @@
    "geprueft_von": "ki_doppelt",
    "nutzen_urteil": "kein Bedarf",
    "kydon_stand": "kein Technikkatalog, nicht vorgesehen"
+  },
+  {
+   "id": "bw-boxen-auslage",
+   "titel": "Boxen in Normal- und Rechtsauslage",
+   "paket_nr": 66,
+   "feld": "Kampfsport",
+   "art": "datensatz",
+   "quelle": "https://zenodo.org/records/17186871",
+   "doi": "10.5281/zenodo.17186871",
+   "url": "https://zenodo.org/records/17186871",
+   "version": "2025-09-23",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-NC-ND-4.0",
+   "lizenz_fundstelle": "Zenodo-API; Crossref/DOAJ zu 10.2478/bhk-2026-0003",
+   "lizenz_urteil": "ausgeschlossen",
+   "dateien": [
+    {
+     "name": "raw.zip",
+     "url": "https://zenodo.org/records/17186871",
+     "bytes": 391883834,
+     "sha256": "e8986c5ff0d888041b1f9de26118f2a240cc71cdde85df70399cb702b8ba0fcf"
+    },
+    {
+     "name": "summary.xlsx",
+     "url": "https://zenodo.org/records/17186871",
+     "bytes": 56680,
+     "sha256": "56d7ad958539361155f1038806f077235d9620a0ee32fcdfc0bbd3bcc2271f81"
+    },
+    {
+     "name": "code.ipynb",
+     "url": "https://zenodo.org/records/17186871",
+     "bytes": 59073,
+     "sha256": "bdcee0750250c91cd5bb81f3710f9f4c9a76b8b45fa95d6884a30819e9572882"
+    }
+   ],
+   "zeilen": null,
+   "personen": 30,
+   "messungen_verwertbar": 0,
+   "entscheidung": "lizenz_ausgeschlossen",
+   "grund": "Datensatz CC BY 4.0, Begleitartikel CC BY-NC-ND 4.0: die engere Angabe gilt. Rohdateien enthielten teils Personennamen; geladene Kopie gelöscht.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-boxen-imu",
+   "titel": "Schlagdaten eines Bewegungssensors",
+   "paket_nr": 67,
+   "feld": "Kampfsport",
+   "art": "datensatz",
+   "quelle": "https://zenodo.org/records/14965635",
+   "doi": "10.5281/zenodo.14965635",
+   "url": "https://zenodo.org/records/14965635",
+   "version": "2025-03-04",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Zenodo-API (Lizenzfeld; Beschreibung ohne Vorbehalt); Begleitartikel nicht gesucht",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "Lead_hook.csv",
+     "url": "https://zenodo.org/records/14965635",
+     "bytes": 3080564,
+     "sha256": "5a63d22fabd520992c502025c09fdfecaec6a1da5cfcdb05ab0779af91400ce9"
+    },
+    {
+     "name": "Lead_jab.csv",
+     "url": "https://zenodo.org/records/14965635",
+     "bytes": 1460494,
+     "sha256": "f3edbd2ed817307b7dd00a6397c43919a544f4780dff11c15d739c54f398c5ae"
+    },
+    {
+     "name": "Lead_uppercut.csv",
+     "url": "https://zenodo.org/records/14965635",
+     "bytes": 1800448,
+     "sha256": "c137d655acd56038456c9b4eca7064f067b9346483bf1e4d6853171ab46539d1"
+    },
+    {
+     "name": "Rear_hook.csv",
+     "url": "https://zenodo.org/records/14965635",
+     "bytes": 1526528,
+     "sha256": "be00ed5e8cfc0d285fd5361e4ab9227e089e013a0c2eeedfa329298d86c2b4b4"
+    },
+    {
+     "name": "Rear_jab.csv",
+     "url": "https://zenodo.org/records/14965635",
+     "bytes": 1444707,
+     "sha256": "80ef9babefa670f4e54acad6f608fa53134c675beef9414df0c5f0b696ce5ced"
+    },
+    {
+     "name": "Rear_uppercut.csv",
+     "url": "https://zenodo.org/records/14965635",
+     "bytes": 2040441,
+     "sha256": "2aa6f79220b3b6601c4af72d25e8482541b1f9ede6d8a0fa743cbe9c4e2194fb"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Sechs Dateien ohne Schlüssel zu Person, Schlag oder Hand und ohne Kraft: kein Wert je Person möglich. Begleitartikel nicht gesucht.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
   },
   {
    "id": "bw-projekt-068",
@@ -1658,6 +1817,134 @@
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
+   "id": "bw-boxen-college",
+   "titel": "College-Boxer vor einer Trainingsstudie",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/jfmk11030310",
+   "doi": "10.3390/jfmk11030310",
+   "url": "https://doi.org/10.3390/jfmk11030310",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC13510493.xml",
+     "url": "https://doi.org/10.3390/jfmk11030310",
+     "bytes": 109768,
+     "sha256": "63d3b3db65ec2a120ac264c02871a0a8d5198e4ad18fdbda50d0356b02b352c8"
+    }
+   ],
+   "zeilen": null,
+   "personen": 28,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Je Gruppe 14 Personen; Kraft als ungeklärter Gerätewert.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-boxen-elite-china",
+   "titel": "Elite-Boxer China",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.7717/peerj.17271",
+   "doi": "10.7717/peerj.17271",
+   "url": "https://doi.org/10.7717/peerj.17271",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC11055509.xml",
+     "url": "https://doi.org/10.7717/peerj.17271",
+     "bytes": 174557,
+     "sha256": "ab1c8588c23763431cd85f84b3de424d495d289cbcc2ed39deaf5fed24a40631"
+    }
+   ],
+   "zeilen": null,
+   "personen": 149,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "149 Männer mit Bewertungsstufen und Rohdaten, aber kein Testablauf ist beschrieben; auch der Sprint über 30 m ist deshalb nicht vergleichbar. Bestätigt den früheren Entscheid.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-boxen-jugend-mexiko",
+   "titel": "Junge Boxerinnen und Boxer, Mexiko-Stadt",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/sports11070131",
+   "doi": "10.3390/sports11070131",
+   "url": "https://doi.org/10.3390/sports11070131",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC10384265.xml",
+     "url": "https://doi.org/10.3390/sports11070131",
+     "bytes": 123045,
+     "sha256": "db7842275e5abe6ac28689acc23b957b52cb890749c15785cbc69afb8efdafbb"
+    }
+   ],
+   "zeilen": null,
+   "personen": 227,
+   "messungen_verwertbar": 183,
+   "entscheidung": "verwendet",
+   "grund": "Nur der CMJ der 183 Männer. Bei den 44 Frauen widersprechen sich Median und Quartile; Handkraft ohne Haltung und Seite, Schlagkraft mit unklarer Anzeige.",
+   "tests": [
+    "countermovement_jump"
+   ],
+   "werte": [
+    "bw-boxen-jugend-mexiko.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-boxerinnen-24",
+   "titel": "Boxerinnen, Schlagkraft an der Wandplatte",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3389/fphys.2026.2014944",
+   "doi": "10.3389/fphys.2026.2014944",
+   "url": "https://doi.org/10.3389/fphys.2026.2014944",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC13808855.xml",
+     "url": "https://doi.org/10.3389/fphys.2026.2014944",
+     "bytes": 129812,
+     "sha256": "db3c7a555e5b2aa6622bfda77b87e2d47d9c87c2ce7387afcdeb581417af04a1"
+    }
+   ],
+   "zeilen": null,
+   "personen": 24,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "24 Boxerinnen, Wandplatte in N je kg; erst einmal gelesen und unter 30 Personen.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-compound-hop",
    "titel": "Compound hop index",
    "paket_nr": null,
@@ -1767,6 +2054,73 @@
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
    "grund": "Kinder von 2 bis 13 Jahren, bei 120 s abgebrochen, viele am Deckel; nur Mittel und Streuung.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-fechten-tunesien",
+   "titel": "Fechten, Nationalmannschaft Tunesien",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/ijerph17124545",
+   "doi": "10.3390/ijerph17124545",
+   "url": "https://doi.org/10.3390/ijerph17124545",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC7345253.xml",
+     "url": "https://doi.org/10.3390/ijerph17124545",
+     "bytes": 117492,
+     "sha256": "60d72b443969d284b502cab87ca586a55fc785443ee03a4195341180603893a0"
+    }
+   ],
+   "zeilen": null,
+   "personen": 39,
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "21 Männer: wartet auf den Betreiberentscheid zu Gruppen mit 20 bis 29 Personen, Werte unter wartend/. 18 Frauen sind zu wenige.",
+   "tests": [
+    "countermovement_jump",
+    "sprint_10m",
+    "sprint_20m",
+    "t_test_agility"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-fechterinnen-elite",
+   "titel": "Elite-Fechterinnen je Waffe",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.7717/peerj.20879",
+   "doi": "10.7717/peerj.20879",
+   "url": "https://doi.org/10.7717/peerj.20879",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC12951885.xml",
+     "url": "https://doi.org/10.7717/peerj.20879",
+     "bytes": 95878,
+     "sha256": "64906f3a8b9e5202d8ba35b97c8637d40731daeafef40b6cd044bda97b099182"
+    }
+   ],
+   "zeilen": null,
+   "personen": 45,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Gruppen mit 17, 12 und 16 Personen: zu klein.",
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_einfach"
@@ -2079,6 +2433,71 @@
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
+   "id": "bw-kampfsport-kinder-acht",
+   "titel": "Achtjährige aus Karate, Judo und Ringen",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/jfmk10010076",
+   "doi": "10.3390/jfmk10010076",
+   "url": "https://doi.org/10.3390/jfmk10010076",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC11942753.xml",
+     "url": "https://doi.org/10.3390/jfmk10010076",
+     "bytes": 90789,
+     "sha256": "c8fbc399124b19b12928fd767af54f9b63113ae0c565b41210d57610edf8d80e"
+    }
+   ],
+   "zeilen": null,
+   "personen": 60,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "60 Kinder, Zahl je Sportart nicht gedruckt. Die Handkraft (Mittel 25,86 kg) wirkt für Achtjährige auffällig hoch; bis zur Klärung nicht verwenden. Standweitsprung ohne Angabe zum Armeinsatz.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-karate-polen",
+   "titel": "Karate, Kader Polen",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/ijerph18094423",
+   "doi": "10.3390/ijerph18094423",
+   "url": "https://doi.org/10.3390/ijerph18094423",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC8122661.xml",
+     "url": "https://doi.org/10.3390/ijerph18094423",
+     "bytes": 134766,
+     "sha256": "a34f82daab523e35befc08516ef0326dfcd0c575310d0aba6b9a6fd383b7f7db"
+    }
+   ],
+   "zeilen": null,
+   "personen": 32,
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "20 Männer: wartet auf den Betreiberentscheid zu Gruppen mit 20 bis 29 Personen, Werte unter wartend/. 12 Frauen sind zu wenige. Bankdrücken erst einmal gelesen und nicht enthalten.",
+   "tests": [
+    "grip_strength",
+    "standing_broad_jump"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
    "id": "bw-knie-zur-wand-basketball",
    "titel": "Kniebeuge-Ausfallschritt Jugendbasketball Katalonien",
    "paket_nr": null,
@@ -2261,6 +2680,43 @@
     "bw-oberkoerper-y-balance-handball.json"
    ],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-pencak-silat-kinder",
+   "titel": "Pencak Silat, Kinder 10 bis 12 Jahre",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.15561/26649837.2024.0302",
+   "doi": "10.15561/26649837.2024.0302",
+   "url": "https://doi.org/10.15561/26649837.2024.0302",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "PDF-Text, Lizenzvermerk letzte Seite",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "a.pdf",
+     "url": "https://doi.org/10.15561/26649837.2024.0302",
+     "bytes": 269714,
+     "sha256": "ff5fdf830cc634567425b53df8f8e153df37dd109c05ed088293457d362c6f2b"
+    },
+    {
+     "name": "a.txt",
+     "url": "https://doi.org/10.15561/26649837.2024.0302",
+     "bytes": 52301,
+     "sha256": "50abbceada95b42d80481a2681834ba2a7ed4f62592b0286b8366737167c964f"
+    }
+   ],
+   "zeilen": null,
+   "personen": 210,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Personenzahlen gehen nicht auf (111 und 109 gegen 210), Grenzen sind aus Mittel und Streuung abgeleitet.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
   },
   {
    "id": "bw-polizeianwaerter",
@@ -2887,11 +3343,13 @@
    "zeilen": null,
    "personen": 3332,
    "messungen_verwertbar": 0,
-   "entscheidung": "fachlich_ausgeschlossen",
-   "grund": "3332 ältere Menschen, Back Scratch und Chair Sit-and-Reach: beide Tests führt KYDON nicht.",
-   "tests": [],
+   "entscheidung": "offen",
+   "grund": "Griffkraft von 3332 Personen ab 55 Jahren in 16 Gruppen, zweimal gelesen. Die Quelle druckt weder Einheit noch Gerät; Kilogramm ist nur erschlossen. Werte unter wartend/. Back Scratch und Chair Sit-and-Reach führt KYDON nicht.",
+   "tests": [
+    "grip_strength"
+   ],
    "werte": [],
-   "geprueft_von": "ki_einfach"
+   "geprueft_von": "ki_doppelt"
   },
   {
    "id": "bw-sitreach-dorsalflexion",
@@ -3100,6 +3558,68 @@
    ],
    "werte": [],
    "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-taekwondo-fskt-elite",
+   "titel": "Taekwondo, FSKT 10 s und 5×10 s",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1038/s41598-023-40365-5",
+   "doi": "10.1038/s41598-023-40365-5",
+   "url": "https://doi.org/10.1038/s41598-023-40365-5",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC10447555.xml",
+     "url": "https://doi.org/10.1038/s41598-023-40365-5",
+     "bytes": 115069,
+     "sha256": "648c1bb19f930e5bf34fe86c543281acb827bfda43d33ae124f118d049d9c3d1"
+    }
+   ],
+   "zeilen": null,
+   "personen": 52,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Gruppen mit 10 bis 16 Personen; KYDON hat keinen FSKT.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-taekwondo-jugend-fskt",
+   "titel": "Jugend-Taekwondo, FSKT 5×10 s",
+   "paket_nr": null,
+   "feld": "Kampfsport",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/nu17071202",
+   "doi": "10.3390/nu17071202",
+   "url": "https://doi.org/10.3390/nu17071202",
+   "version": "Verlagsfassung",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "JATS-XML (Europe PMC), Element <license>: CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC11990529.xml",
+     "url": "https://doi.org/10.3390/nu17071202",
+     "bytes": 218484,
+     "sha256": "ceb52b29eb94fbc85d1caf773aee8862cd259f5609d771cc4205f522700f02ae"
+    }
+   ],
+   "zeilen": null,
+   "personen": 35,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "35 Jugendliche; KYDON hat keinen FSKT. Ein Wert der Jungen (8,0 ± 10,6) ist unplausibel.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
    "id": "bw-uebungen-exercemus-exercises",
