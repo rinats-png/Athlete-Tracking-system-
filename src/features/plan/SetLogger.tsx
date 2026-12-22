@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
-import { carryForward, invalidSetFields, lastSetsAnywhere, SET_LIMITS, type SetLogEntry } from '@/domain/setLog'
+import { carryForward, invalidSetFields, lastSetsAnywhere, previousSet, rowsAfterSwap, rowsWithFields, SET_LIMITS, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
@@ -12,7 +12,7 @@ import { blockText } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
 import { exerciseStageImage } from '@/data/visuals'
 import { pictureProps } from '@/data/exerciseImages'
-import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
+import { catalogKeyOf, exerciseIdOfKey } from '@/domain/catalogKey'
 import { cameraRuleFor } from '@/domain/repCounter'
 import { RestRing } from '@/features/workout/RestRing'
 import { SetStage } from '@/features/workout/SetStage'
@@ -72,6 +72,9 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * dieser Einheit (`carryForward`), sonst vom letzten Mal aus Plan UND
  * Trainingslog (`lastSetsAnywhere`), sonst aus dem Plan (A7). Bild nur der
  * aktuellen Übung, sonst ein neutrales Sportbild (`exerciseStageImage`).
+ *
+ * Erledigte Sätze überstehen einen Tausch: sie bleiben bei der Übung, mit der
+ * sie gemacht wurden (`Row.was`), und stehen als feste Zeile in der Liste.
  */
 
 type Part = StoredPlannedSession['blocks'][number]
@@ -92,6 +95,8 @@ export interface Row {
   edited?: boolean
   /** Bewegungsdaten, wenn die Kamera den Satz gezählt hat (R12.9); wird nicht mitkopiert. */
   motion?: MotionSetSummaryV1
+  /** Vor einem Tausch erledigt: die Übung, mit der der Satz gemacht wurde. */
+  was?: LoggedExercise
 }
 
 /** Werte des Einstellungsblatts je Position (nur für diese Einheit). */
@@ -135,7 +140,7 @@ const restOf = (p: Part) => (p.type === 'library_exercise' ? p.restS : null)
 function seed(p: Part, fields: SetField[], last: SetLogEntry[] | undefined, override?: SetOverrides[number]): Row[] {
   const dose = plannedDose(plannedReps(p))
   const rows = Array.from({ length: Math.min(20, override?.sets ?? plannedSets(p)) }, (_, i) => {
-    const prev = last?.find((s) => s.set === i + 1) ?? last?.[last.length - 1]
+    const prev = previousSet(last, i)
     const values: Row['values'] = {}
     for (const f of fields) {
       if (f === 'reps') values.reps = dose.reps
@@ -236,11 +241,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     const sw = swaps.find((s) => s.part === i)
     if (sw) return { id: sw.to, name: sw.toName }
     if (p.type === 'library_exercise') return { id: p.exerciseId, name: p.name }
-    if (p.type === 'exercise') return { id: null, name: p.name }
-    return { id: null, name: blockText(p, t) }
+    if (p.type === 'exercise') return { id: exerciseIdOfKey(p.exerciseKey), name: p.name }
+    return { id: exerciseIdOfKey(p.type === 'strength' ? p.exerciseKey : null), name: blockText(p, t) }
   }
   /** Letztes Mal dieser Übung (Plan und Trainingslog). */
-  const lastOf = (id: string | null, name: string) => (id ? lastSetsAnywhere(id, name, blocks, workouts, (x) => REGISTRY_TO_LEGACY[x]) : null)
+  const lastOf = (id: string | null, name: string) => (id ? lastSetsAnywhere(id, name, blocks, workouts, catalogKeyOf) : null)
   const fieldsOf = (i: number, p: Part): SetField[] => {
     const id = current(i, p).id
     const e = id ? byId.get(id) : undefined
@@ -251,21 +256,25 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   // Dieselbe Übung behält ihre Zeilen — auch wenn die Übungsdatenbank erst
   // später lädt und sich damit die Felder ändern. Sonst gingen erledigte
   // Sätze verloren (und ein gesicherter Stand beim Fortsetzen).
-  const seededFor = useRef<{ session: string; ids: Record<number, string | null> } | null>(restored.current ? { session: session.id, ids: Object.fromEntries(parts.map(({ p, i }) => [i, current(i, p).id])) } : null)
+  const seededFor = useRef<{ session: string; ex: Record<number, LoggedExercise> } | null>(restored.current ? { session: session.id, ex: Object.fromEntries(parts.map(({ p, i }) => [i, current(i, p)])) } : null)
   const key = parts.map(({ p, i }) => `${i}:${current(i, p).id}:${fieldsOf(i, p).join(',')}`).join('|')
   useEffect(() => {
-    const before = seededFor.current?.session === session.id ? seededFor.current.ids : null
-    const ids: Record<number, string | null> = {}
+    const before = seededFor.current?.session === session.id ? seededFor.current.ex : null
+    const ex = Object.fromEntries(parts.map(({ p, i }) => [i, current(i, p)]))
     setRows((old) => {
       const next: Record<number, Row[]> = {}
       for (const { p, i } of parts) {
-        const id = current(i, p).id
-        ids[i] = id
-        next[i] = before && before[i] === id && old[i] ? old[i] : seed(p, fieldsOf(i, p), lastOf(id, current(i, p).name)?.sets, overrides?.[i])
+        const now = ex[i]
+        const fresh = seed(p, fieldsOf(i, p), lastOf(now.id, now.name)?.sets, overrides?.[i])
+        const was = before?.[i]
+        if (!was || !old[i]) next[i] = fresh
+        else if (was.id !== now.id) next[i] = rowsAfterSwap(old[i], was, now, fresh)
+        // Gleiche Übung: die Zeilen bleiben. Neue Felder gibt es erst, wenn die Datenbank da ist.
+        else next[i] = exercises ? rowsWithFields(old[i], fresh) : old[i]
       }
       return next
     })
-    seededFor.current = { session: session.id, ids }
+    seededFor.current = { session: session.id, ex }
     restored.current = false
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.id, key])
@@ -276,7 +285,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       const c = current(i, p)
       ;(rows[i] ?? []).forEach((r, n) => {
         if (!r.done) return
-        sets.push({ part: i, exerciseId: c.id, name: c.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null, ...(r.kind ? { kind: r.kind } : {}), ...(r.motion ? { motion: r.motion } : {}) })
+        const done = r.was ?? c
+        sets.push({ part: i, exerciseId: done.id, name: done.name.slice(0, 120) || '—', set: n + 1, reps: r.values.reps ?? null, weightKg: r.values.weightKg ?? null, rir: r.values.rir ?? null, rpe: r.values.rpe ?? null, durationS: r.values.durationS ?? null, distanceM: r.values.distanceM ?? null, ...(r.kind ? { kind: r.kind } : {}), ...(r.motion ? { motion: r.motion } : {}) })
       })
     }
     onChange({ sets, swaps, logger: { rows, swaps, restEnd, restTotal, stage } })
@@ -433,7 +443,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       const fields = focusFields(fieldsOf(i, p))
       const ex = c.id ? byId.get(c.id) : undefined
       const last = lastOf(c.id, c.name)
-      const lastSet = last?.sets.find((x) => x.set === n + 1) ?? last?.sets.at(-1)
+      const warmup = list[n].kind === 'warmup'
+      const lastSet = previousSet(last?.sets, list.slice(0, n).filter((r) => !r.was && (r.kind === 'warmup') === warmup).length, warmup)
       const reps = plannedReps(p)
       const values = list[n].values
       return {
@@ -457,7 +468,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         progression: (() => {
           const rule = PROGRESSION_RULES[0]
           const target = targetRepsOf(reps)
-          if (n !== 0 || !c.id || !fieldsOf(i, p).includes('weightKg') || !progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return null
+          if (n !== 0 || !c.id || p.type !== 'library_exercise' || !fieldsOf(i, p).includes('weightKg') || !progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return null
           const recent = recentLastSets(c.id, blocks, rule.consecutiveSessions)
           // Kein Hinweis in der Entlastungswoche, bei Schmerz, nach einer Pause oder gegen eine Rücknahme (R11.5).
           return suggestsIncrease(rule, recent, target) && progressionBlockers({ today: localDay(), session, blocks, recent }).length === 0 ? { rule, target: target as number, recent } : null
@@ -724,7 +735,13 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                   </tr>
                 </thead>
                 <tbody>
-                  {(rows[i] ?? []).flatMap((r, n) => [
+                  {(rows[i] ?? []).flatMap((r, n) => r.was ? [
+                    <tr key={n} className="text-ink-secondary" data-testid={`setlog-was-${i}-${n}`}>
+                      <td className="py-1 text-center font-semibold">{r.kind ? t(`setlog.kindShort.${r.kind}`) : n + 1}</td>
+                      <td colSpan={fields.length} className="py-2 text-[12px]">{`${r.was.name}: ${[r.values.weightKg != null ? `${kg(r.values.weightKg)} kg` : '', r.values.reps != null ? `× ${r.values.reps}` : '', r.values.durationS != null ? `${r.values.durationS} s` : '', r.values.distanceM != null ? `${r.values.distanceM} m` : ''].filter(Boolean).join(' ')}`}</td>
+                      <td className="py-1 text-right"><span role="img" aria-label={t('setlog.tick', { n: n + 1 })} className="inline-grid min-h-11 min-w-11 place-items-center text-accent-text"><Check size={18} aria-hidden /></span></td>
+                    </tr>,
+                  ] : [
                     <tr key={n} className={cn(r.done && 'text-accent-text')}>
                       <td className="py-1 font-semibold">
                         <button

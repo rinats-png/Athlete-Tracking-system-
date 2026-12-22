@@ -7,7 +7,7 @@ import { isSetPart, strengthSheet, type SheetPart, type StartPlan } from '@/doma
 import { distanceFromPlan, paceFromTest, restKindFromPlan, targetFromPlan, timeTrialOf, UNIT_OF_SPORT, type TargetUnit } from '@/domain/targetPace'
 import { PROGRESSION_RULES } from '@/data/progressionRules'
 import { PACE_RULES } from '@/data/paceRules'
-import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
+import { catalogKeyOf, exerciseIdOfKey } from '@/domain/catalogKey'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import type { AppLocale } from '@/i18n/locales'
@@ -57,8 +57,8 @@ export function sheetParts(session: StoredPlannedSession, plan: StartPlan, ctx: 
     (i) => {
       const p = session.blocks[i]
       const name = p.type === 'library_exercise' || p.type === 'exercise' ? p.name : blockText(p, ctx.t)
-      const id = p.type === 'library_exercise' ? p.exerciseId : p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null
-      const last = id ? lastSetsAnywhere(id, name, ctx.blocks, ctx.workouts, (x) => REGISTRY_TO_LEGACY[x]) : null
+      const id = p.type === 'library_exercise' ? p.exerciseId : p.type === 'strength' || p.type === 'exercise' ? exerciseIdOfKey(p.exerciseKey) : null
+      const last = id ? lastSetsAnywhere(id, name, ctx.blocks, ctx.workouts, catalogKeyOf) : null
       const work = last?.sets.filter((s) => s.kind !== 'warmup') ?? []
       const lastWeighted = [...work].reverse().find((s) => s.weightKg != null)
       return {

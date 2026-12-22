@@ -5,18 +5,25 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { planMode } from '@/domain/planMode'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
-import { exportPlan, importPlan, PLAN_FILE_MAX_BYTES, type ImportReport } from '@/domain/planFile'
+import { exportPlan, importPlan, planFileLosses, PLAN_FILE_MAX_BYTES, type ImportReport } from '@/domain/planFile'
+import { lossText, PlanLossNote } from '@/features/plan/PlanLossNote'
 import { saveAsTemplate } from '@/domain/planLibrary'
 import { localDay } from '@/domain/diary'
 
 /** Export eines Blocks als Datei. Die Datei trägt Struktur und Eigenes, keine Gesundheitsdaten. */
 export function PlanExportButton({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
+  const [refused, setRefused] = useState(false)
+  const losses = refused ? planFileLosses(block) : []
   return (
+    <>
     <button
       type="button"
       data-testid="plan-export"
       onClick={() => {
+        // Was die Datei nicht tragen kann, wird nicht umgedeutet: dann keine Datei.
+        if (planFileLosses(block).length > 0) return setRefused(true)
+        setRefused(false)
         const url = URL.createObjectURL(new Blob([exportPlan(block)], { type: 'application/json' }))
         const a = document.createElement('a')
         a.href = url
@@ -29,6 +36,8 @@ export function PlanExportButton({ block }: { block: StoredTrainingBlock }) {
       <Download size={15} aria-hidden />
       {t('file.export')}
     </button>
+    {losses.length > 0 && <PlanLossNote losses={losses} testId="plan-export-loss" />}
+    </>
   )
 }
 
@@ -83,7 +92,7 @@ export function SaveTemplateButton({ block }: { block: StoredTrainingBlock }) {
   const [message, setMessage] = useState<string | null>(null)
   const save = () => {
     const r = saveAsTemplate(planTemplates, block, name, newId, new Date().toISOString())
-    if (!r.ok) return setMessage(t(`lib.err.${r.error}`))
+    if (!r.ok) return setMessage(r.error === 'not_representable' ? lossText(planFileLosses(block), t) : t(`lib.err.${r.error}`))
     savePlanTemplates(r.list)
     setMessage(t('lib.saved', { name: name.trim(), version: r.version }))
     setOpen(false)
