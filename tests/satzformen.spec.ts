@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import { setFormat, SET_FORMATS } from '../src/data/setFormats'
-import { applyFormat, carryFormat, clearFormat, copyRow, currentFormat, repTotal, shareOf, type FormatRow } from '../src/domain/setFormats'
+import { applyFormat, carryFormat, clearFormat, copyRow, currentFormat, formatShortfall, repTotal, shareOf, type FormatRow } from '../src/domain/setFormats'
 import { customSession, removePick, type FreePick } from '../src/domain/freeSession'
-import { rowsWithFields } from '../src/domain/setLog'
+import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION, maxRowsFor, rowsWithFields } from '../src/domain/setLog'
+import { storedDataSchema } from '../src/lib/store/schema'
 import { supersetGroups } from '../src/domain/superset'
 import { openGuest } from './helpers'
 
@@ -178,6 +179,45 @@ test.describe('Gegenprüfung', () => {
   })
 })
 
+test.describe('Satzgrenze: nie still kürzen', () => {
+  const done = (n: number): FormatRow[] => open(n, 50, 10).map((r) => ({ ...r, done: true }))
+
+  test('Passt die Form nicht vollständig, wird nichts angewendet und die Zahlen dazu stehen fest', () => {
+    const rows = [...done(12), ...open(1, 50, 10)]
+    expect(applyFormat(rows, 'gvt_10x10', steps('gvt_10x10'))).toBe(rows)
+    expect(formatShortfall(rows, 'gvt_10x10', steps('gvt_10x10'))).toEqual({ need: 10, free: 8 })
+    // Aufwärmsätze brauchen ihren Platz mit.
+    const warm = [...Array.from({ length: 11 }, (): FormatRow => ({ done: false, kind: 'warmup', values: { reps: 8 } })), ...open(3, 60)]
+    expect(applyFormat(warm, 'gvt_10x10', steps('gvt_10x10'))).toBe(warm)
+    expect(formatShortfall(warm, 'gvt_10x10', steps('gvt_10x10'))).toEqual({ need: 10, free: 9 })
+  })
+
+  test('Genau bis zur Grenze passt die Form ganz', () => {
+    const rows = applyFormat(done(10), 'gvt_10x10', steps('gvt_10x10'))
+    expect(rows).toHaveLength(MAX_SETS_PER_EXERCISE)
+    expect(formatShortfall(done(10), 'gvt_10x10', steps('gvt_10x10'))).toBeNull()
+    // Die laufende Form noch einmal angetippt: kein Hinweis.
+    expect(formatShortfall(rows, 'gvt_10x10', steps('gvt_10x10'))).toBeNull()
+  })
+
+  test('Grenze je Training: andere Übungen belegen Plätze', () => {
+    const others = Object.fromEntries(Array.from({ length: 8 }, (_, i) => [i + 1, open(19)]))
+    expect(maxRowsFor({ 0: open(3), ...others }, 0)).toBe(MAX_SETS_PER_SESSION - 152)
+    expect(maxRowsFor({ 0: open(3) }, 0)).toBe(MAX_SETS_PER_EXERCISE)
+    expect(applyFormat(open(3, 60), 'gvt_10x10', steps('gvt_10x10'), 8)).toEqual(open(3, 60))
+    expect(formatShortfall(open(3, 60), 'gvt_10x10', steps('gvt_10x10'), 8)).toEqual({ need: 10, free: 8 })
+  })
+
+  test('Gespeichert: 20 Sätze bleiben ganz, der Bestand nimmt genau die gemeinsame Grenze', () => {
+    const sets = (n: number) => Array.from({ length: n }, (_, i) => ({ part: 0, exerciseId: null, name: 'A', set: i + 1, reps: 10 }))
+    const completion = (n: number) => ({ sessionId: 's', day: '2026-01-02', durationMin: 30, rpe: 5, sets: sets(n) })
+    const shape = storedDataSchema.shape.athletes.element.shape.trainingBlocks
+    const block = (n: number) => shape.safeParse([{ id: 'b', name: 'B', completions: [completion(n)] }])
+    expect(block(MAX_SETS_PER_EXERCISE).error?.issues.filter((x) => x.path.includes('sets')) ?? []).toEqual([])
+    expect(block(MAX_SETS_PER_EXERCISE + 1).error?.issues.some((x) => x.path.includes('set'))).toBe(true)
+  })
+})
+
 test('Offene Ziele bleiben offen, wenn die Übungsdatenbank nachlädt', () => {
   const rows = applyFormat(open(3, 100, 8), 'rest_pause', steps('rest_pause'))
   expect(rowsWithFields(rows, open(3, null, 8)).map((r) => r.values.reps)).toEqual([null, null, null])
@@ -204,6 +244,60 @@ test.describe('Im freien Training', () => {
     await page.getByTestId('free-build-start').click()
     await page.getByTestId('setlog-stage-close').click()
   }
+
+  test('Grenze: zu lange Form wird nicht angewendet, «Satz hinzufügen» sagt warum', async ({ page }) => {
+    await start(page, ['goblet|EX_KB_082_GOBLET_SQUAT'])
+    const sets = page.locator('[data-testid^="setlog-tick-0-"]')
+    for (let i = 3; i < 12; i++) await page.getByTestId('setlog-add-0').click()
+    await expect(sets).toHaveCount(12)
+    for (let i = 0; i < 12; i++) {
+      await page.getByTestId(`setlog-0-${i}-reps`).fill('5')
+      await page.getByTestId(`setlog-tick-0-${i}`).click()
+    }
+    await page.getByTestId('setfmt-open-0').click()
+    await page.getByTestId('setfmt-0-gvt_10x10').click()
+    await expect(sets).toHaveCount(12)
+    await expect(page.getByTestId('setfmt-toolong-0')).toContainText('10 × 10')
+    await expect(page.getByTestId('setfmt-toolong-0')).toContainText('Nötige Sätze: 10, noch frei: 8.')
+    await page.getByTestId('setfmt-0-volume_5x10').click()
+    await expect(sets).toHaveCount(17)
+    await expect(page.getByTestId('setfmt-toolong-0')).toHaveCount(0)
+    for (let i = 17; i < 20; i++) await page.getByTestId('setlog-add-0').click()
+    await expect(sets).toHaveCount(20)
+    await expect(page.getByTestId('setlog-add-0')).toBeDisabled()
+    await expect(page.getByTestId('setlog-max-0')).toContainText('Höchstens 20 Sätze je Übung.')
+    // Löschen, neu anlegen, Rückgängig: kein 21. Satz, der beim Speichern wegfiele.
+    await page.getByTestId('setlog-menu-0-19').click()
+    await page.getByTestId('setlog-delete-0-19').click()
+    await page.getByTestId('setlog-add-0').click()
+    await expect(page.getByTestId('setlog-undo-0').getByRole('button')).toBeDisabled()
+    await expect(sets).toHaveCount(20)
+    // Laufender Zwischenstand mit genau 20 Sätzen: nach dem Neuladen vollständig.
+    await page.reload()
+    await expect(sets).toHaveCount(20)
+    await expect(page.getByTestId('setlog-max-0')).toBeVisible()
+  })
+
+  test('Grenze je Training: 180 geplante Sätze bleiben stehen, der 161. wird nicht abgehakt', async ({ page }) => {
+    await openGuest(page)
+    await page.goto('/plan/frei/neu')
+    for (let i = 0; i < 9; i++) {
+      await page.getByTestId('free-search').fill(`Gerät ${i}`)
+      await page.getByTestId('free-add-own').click()
+      await page.getByTestId(`free-reps-${i}`).fill('5')
+      const more = page.getByTestId('free-picks').getByRole('listitem').nth(i).getByRole('group').getByRole('button').nth(1)
+      while (await more.isEnabled()) await more.click()
+      await expect(page.getByTestId(`free-sets-max-${i}`)).toContainText('Höchstens 20 Sätze je Übung.')
+    }
+    await page.getByTestId('free-build-start').click()
+    await page.getByTestId('setlog-stage-close').click()
+    await expect(page.locator('[data-testid^="setlog-tick-"]')).toHaveCount(180)
+    await expect(page.getByTestId('setlog-max-session')).toContainText('Höchstens 160 Sätze je Training.')
+    for (let i = 0; i < 160; i++) await page.getByTestId(`setlog-tick-${Math.floor(i / 20)}-${i % 20}`).click()
+    await page.getByTestId('setlog-tick-8-0').click()
+    await expect(page.getByTestId('setlog-tick-8-0')).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.getByTestId('setlog-count')).toContainText('160')
+  })
 
   test('10 × 10: Sätze, Ziel, Summe ohne Urteil, Rückweg', async ({ page }) => {
     await start(page, ['goblet|EX_KB_082_GOBLET_SQUAT'])

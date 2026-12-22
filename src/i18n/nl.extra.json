@@ -4668,7 +4668,13 @@
         "pyramid": "12, 10, 8 herhalingen. Jij stelt het gewicht per set in.",
         "reverse_pyramid": "8, 10, 12 herhalingen. Jij stelt het gewicht per set in."
       },
-      "own": "Rust en verdeling zijn ons startpunt, alles is aan te passen."
+      "own": "Rust en verdeling zijn ons startpunt, alles is aan te passen.",
+      "tooLong": "{{name}} is niet toegepast omdat niet alle sets passen. Benodigde sets: {{need}}, nog vrij: {{free}}. Verwijder sets, kies een kortere vorm of doe die in een nieuwe training."
+    },
+    "max": {
+      "exercise": "Maximaal {{max}} sets per oefening.",
+      "delete": "Wil je een set toevoegen, verwijder er dan eerst een.",
+      "session": "Maximaal {{max}} sets per training. Begin een nieuwe training voor meer sets."
     }
   },
   "fit": {

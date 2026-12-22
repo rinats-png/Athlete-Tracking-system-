@@ -4668,7 +4668,13 @@
         "pyramid": "12, 10, 8 repetitioner. Du ställer in vikten för varje set.",
         "reverse_pyramid": "8, 10, 12 repetitioner. Du ställer in vikten för varje set."
       },
-      "own": "Vila och upplägg är vårt utgångsläge, allt går att ändra."
+      "own": "Vila och upplägg är vårt utgångsläge, allt går att ändra.",
+      "tooLong": "{{name}} användes inte eftersom alla set inte får plats. Set som behövs: {{need}}, lediga: {{free}}. Ta bort set, välj ett kortare upplägg eller gör det i ett nytt pass."
+    },
+    "max": {
+      "exercise": "Högst {{max}} set per övning.",
+      "delete": "Ta först bort ett set för att lägga till ett nytt.",
+      "session": "Högst {{max}} set per pass. Starta ett nytt pass för fler set."
     }
   },
   "fit": {

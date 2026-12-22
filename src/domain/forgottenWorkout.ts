@@ -1,6 +1,6 @@
 import type { StoredWorkout } from '@/lib/store/localStore'
 import { forgottenAssumedPlanned, forgottenElapsedS, type ActiveWorkout } from './activeWorkout'
-import { workoutFromSets, type SetLogEntry } from './setLog'
+import { MAX_SETS_PER_SESSION, workoutFromSets, type SetLogEntry } from './setLog'
 import { localDay } from '@/domain/diary'
 
 /**
@@ -53,5 +53,5 @@ export function forgottenWorkout(w: ActiveWorkout, ctx: { id: string; now: strin
 export function setsOf(data: unknown): SetLogEntry[] {
   const list = (data as { sets?: unknown } | null)?.sets
   if (!Array.isArray(list)) return []
-  return list.filter((s): s is SetLogEntry => !!s && typeof s === 'object' && typeof (s as SetLogEntry).set === 'number' && typeof (s as SetLogEntry).part === 'number' && typeof (s as SetLogEntry).name === 'string').slice(0, 160)
+  return list.filter((s): s is SetLogEntry => !!s && typeof s === 'object' && typeof (s as SetLogEntry).set === 'number' && typeof (s as SetLogEntry).part === 'number' && typeof (s as SetLogEntry).name === 'string').slice(0, MAX_SETS_PER_SESSION)
 }

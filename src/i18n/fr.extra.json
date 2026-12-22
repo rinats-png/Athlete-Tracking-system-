@@ -4668,7 +4668,13 @@
         "pyramid": "12, 10, 8 répétitions. Tu règles la charge de chaque série.",
         "reverse_pyramid": "8, 10, 12 répétitions. Tu règles la charge de chaque série."
       },
-      "own": "Pauses et répartition sont notre point de départ, tout est modifiable."
+      "own": "Pauses et répartition sont notre point de départ, tout est modifiable.",
+      "tooLong": "{{name}} n’a pas été appliqué, car toutes les séries ne rentrent pas. Séries nécessaires : {{need}}, places libres : {{free}}. Supprimez des séries, choisissez un format plus court ou faites-le dans une nouvelle séance."
+    },
+    "max": {
+      "exercise": "{{max}} séries au maximum par exercice.",
+      "delete": "Pour ajouter une série, supprimez-en une d’abord.",
+      "session": "{{max}} séries au maximum par séance. Commencez une nouvelle séance pour les séries suivantes."
     }
   },
   "fit": {

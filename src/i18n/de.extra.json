@@ -4668,7 +4668,13 @@
         "pyramid": "12, 10, 8 Wiederholungen. Die Last je Satz stellst du ein.",
         "reverse_pyramid": "8, 10, 12 Wiederholungen. Die Last je Satz stellst du ein."
       },
-      "own": "Pausen und Aufteilung sind unser Startwert, alles ist änderbar."
+      "own": "Pausen und Aufteilung sind unser Startwert, alles ist änderbar.",
+      "tooLong": "{{name}} wurde nicht angewendet, weil nicht alle Sätze passen. Nötige Sätze: {{need}}, noch frei: {{free}}. Lösche Sätze, wähle eine kürzere Form oder mache sie in einem neuen Training."
+    },
+    "max": {
+      "exercise": "Höchstens {{max}} Sätze je Übung.",
+      "delete": "Für einen neuen Satz lösche zuerst einen.",
+      "session": "Höchstens {{max}} Sätze je Training. Beginne für weitere Sätze ein neues Training."
     }
   },
   "fit": {

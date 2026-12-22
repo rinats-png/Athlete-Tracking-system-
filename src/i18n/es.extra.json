@@ -4668,7 +4668,13 @@
         "pyramid": "12, 10, 8 repeticiones. Tú ajustas la carga de cada serie.",
         "reverse_pyramid": "8, 10, 12 repeticiones. Tú ajustas la carga de cada serie."
       },
-      "own": "Los descansos y el reparto son nuestro punto de partida, todo se puede cambiar."
+      "own": "Los descansos y el reparto son nuestro punto de partida, todo se puede cambiar.",
+      "tooLong": "{{name}} no se ha aplicado porque no caben todas las series. Series necesarias: {{need}}, libres: {{free}}. Borra series, elige un formato más corto o hazlo en un entrenamiento nuevo."
+    },
+    "max": {
+      "exercise": "Como máximo {{max}} series por ejercicio.",
+      "delete": "Para añadir una serie, borra antes otra.",
+      "session": "Como máximo {{max}} series por entrenamiento. Empieza un entrenamiento nuevo para las demás series."
     }
   },
   "fit": {
