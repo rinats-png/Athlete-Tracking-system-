@@ -458,7 +458,7 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 
 ### Registertexte
 
-51 Texte in `src/domain/formulaRegistry.ts` gegen den Code gelesen: 41 passend, 10 falsch oder unvollständig (alle schon in formeln.md).
+51 Texte in `src/domain/formulaRegistry.ts` gegen den Code gelesen: 42 passend, 9 falsch oder unvollständig (alle schon in formeln.md).
 
 | Nr. in formeln.md | Kennzahl | Befund |
 |---|---|---|
@@ -468,7 +468,6 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | 11 | load_spike | M-B71: Mindestdaten (Wochen ≥3 Einträge, ≥2) nicht genannt. Prüffall B-71. |
 | 12 | durability_retention_pct | M-B64: HYROX und Kampfrunden fehlen. Prüffall B-64. |
 | 14 | fuel_sport_carbs_g_per_kg | M-B67: Kampf, Fechten, Mannschaft fehlen. Prüffall B-67. |
-| 29 | load_monotony | M-B72: Tagebuch lässt fehlende Tage weg. Prüffall B-72. |
 | 30 | acute_chronic_ratio | M-B74: Mindestdaten nicht genannt. Prüffall B-74. |
 | 34 | readiness_band | M-B77: Mindeststreuung, Höchstalter, Lastfenster nicht genannt. Prüffall B-77. |
 | 37 | critical_speed_m_s | Sportmodul ignoriert das Zeitfenster. Prüffall B-35. |
