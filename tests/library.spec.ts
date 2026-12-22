@@ -9,6 +9,8 @@ import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libr
  * zusammenpassen, ob ein Plan lockerer ist als seine strengste Methode —,
  * prüft dieser Fall bei jedem Bau.
  */
+const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
+const OFF = 'Bildschirm nur mit Trainingsplan; ohne ihn prüft der Fall «ohne Schalter»'
 const dir = new URL('../src/data/library/', import.meta.url)
 const exercises = JSON.parse(readFileSync(new URL('exerciseRegistry.json', dir), 'utf8')) as LibraryExercise[]
 const index = JSON.parse(readFileSync(new URL('programIndex.json', dir), 'utf8')) as ProgramIndex
@@ -196,7 +198,18 @@ test('Mengenangaben: Einheit entscheidet über die Grenze', async () => {
 })
 
 test.describe('Übungsdatenbank: Bildschirm', () => {
+  test('ohne Schalter: Datenbank und Programme sagen, dass der Trainingsplan nicht eingeschaltet ist', async ({ page }) => {
+    test.skip(PREVIEW, 'nur im Bau ohne Trainingsplan')
+    const { openDemo } = await import('./helpers')
+    await openDemo(page)
+    for (const [path, id] of [['/plan/uebungen', 'exdb-list'], ['/plan/programme', 'program-library']]) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
+      await expect(page.getByText('Der Trainingsplan ist in dieser Fassung nicht eingeschaltet.')).toBeVisible()
+      await expect(page.getByTestId(id)).toHaveCount(0)
+    }
+  })
   test('128 Übungen, Filter nach Muster und «allein ausführbar», Detail mit Belastungshinweis, Schritten, Ersatz und ungeprüftem Transfer', async ({ page }) => {
+    test.skip(!PREVIEW, OFF)
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
@@ -228,6 +241,7 @@ test.describe('Übungsdatenbank: Bildschirm', () => {
     expect(over).toBeLessThanOrEqual(0)
   })
   test('R10.4 Datenbank mobil: Liste beim Öffnen sichtbar, Filter im Glas, aktive Filter entfernbar, Zurücksetzen', async ({ page }) => {
+    test.skip(!PREVIEW, OFF)
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     await page.setViewportSize({ width: 390, height: 844 })
@@ -307,6 +321,7 @@ test.describe('Programmbibliothek: Übernehmen', () => {
   })
 
   test('Bildschirm: alle Pläne und Vorlagen, Passendes oben, Ziel filtern, jeder Plan startbar, Hintergrund aufklappbar', async ({ page }) => {
+    test.skip(!PREVIEW, OFF)
     const { openDemo } = await import('./helpers')
     const { PLAN_TEMPLATES } = await import('../src/data/planTemplates')
     await openDemo(page)
@@ -404,6 +419,7 @@ test.describe('Adaptive Anpassung', () => {
   })
 
   test('Bildschirm: Rückmeldung im Player, Anpassung im Block mit Vorschau, Übernehmen erzeugt Version 2, Zurücknehmen Version 3', async ({ page }) => {
+    test.skip(!PREVIEW, OFF)
     const { openDemo } = await import('./helpers')
     const block = await mkBlock('PLN_STR_BASE_8W', '2026-01-05')
     await openDemo(page)
