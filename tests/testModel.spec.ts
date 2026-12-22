@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG, getTest } from '../src/data/testCatalog'
 import { describeTest, testMode } from '../src/domain/testModel'
+import { VO2_POPULATION, withReference } from './referenceFixture'
 
 /**
  * Der Test als ein Objekt (Konzept §30): Sportart, Protokoll, Equipment,
@@ -38,13 +39,11 @@ test.describe('Testmodell', () => {
   })
 
   test('Referenzen für «jeden Test mit dieser Kennzahl» gelten auch für den Cooper-Test', () => {
-    const model = describeTest('cooper_12min')!
+    const model = withReference(VO2_POPULATION, () => describeTest('cooper_12min')!)
     expect(model.references.some((r) => r.metricKey === 'vo2max_ml_kg_min')).toBe(true)
   })
 
   test('ohne Referenz gibt es keine Evidenzstufe — und keine erfundene', () => {
-    // Beispiel war der Unterarmstütz; er hat inzwischen einen Bezugswert aus
-    // dem US Army Fitness Test. Der Seilklettergang hat keinen.
     const model = describeTest('rope_climb')!
     expect(model.references).toEqual([])
     expect(model.evidence.quality).toBeNull()
@@ -52,10 +51,12 @@ test.describe('Testmodell', () => {
   })
 
   test('ein Bezugswert allein ist eine Evidenzstufe, aber keine Bevölkerungsreferenz', () => {
-    // Der Unterarmstütz hat jetzt genau das: den Höchstwert des US Army
-    // Fitness Test, gebunden an die Behördendisziplinen. Er trägt eine
-    // Datenqualität, aber er sagt nichts über die Allgemeinbevölkerung.
-    const model = describeTest('plank_hold')!
+    // Ein Bezugswert für eine Sportart trägt eine Datenqualität, sagt aber
+    // nichts über die Allgemeinbevölkerung. Der Bestand hat derzeit keinen.
+    const model = withReference(
+      { testSlug: 'plank_hold', metricKey: 'durationSeconds', method: 'anchor', anchor: 100, disciplineIds: ['military'] },
+      () => describeTest('plank_hold')!,
+    )
     expect(model.references.length).toBeGreaterThan(0)
     expect(model.evidence.quality).not.toBeNull()
     expect(model.hasPopulationReference).toBe(false)

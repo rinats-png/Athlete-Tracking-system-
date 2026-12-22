@@ -45,7 +45,7 @@ export function SegmentedControl<T extends string>({
               // Aktives Segment in beiden Modi hell mit dunkler Schrift (Vorlage).
               'h-11 min-w-11 rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap transition-[background-color,color,box-shadow]',
               selected
-                ? 'bg-[#FBFAF7] text-[#0F172A] shadow-[0_2px_8px_rgb(0_0_0/0.10)]'
+                ? 'bg-[var(--segment-on)] text-[var(--segment-on-ink)] font-semibold shadow-[0_2px_8px_rgb(0_0_0/0.10)]'
                 : 'text-ink-secondary hover:text-ink',
             )}
           >

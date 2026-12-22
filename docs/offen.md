@@ -7,14 +7,22 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Altvergleiche zurückgezogen (Umbau, Sprint sperren)
+
+31 Vergleichswerte sind nach der Quellenprüfung deaktiviert (`src/data/referencesWithdrawn.ts`, Tabelle in `docs/referenzlizenzen.md`); es gibt derzeit keinen Fremdvergleich für VO2max, Cooper, Klimmzug, Sprünge, Sprint 10 m, CSS, MAP, Griffausdauer und AFT. Der Vergleich mit sich selbst läuft weiter. Offen:
+
+- Folge für Erwachsene: ohne geprüfte Referenz bleiben Profilachsen «ohne Referenz», die Gruppen-Heatmap zeigt dort kein Muster und der berechnete Plan findet dort keine offene Lücke (bei Erwachsenen im BJJ entsteht so kein Block). Fachliche Entscheidung, ob der Plan dann auf Eigenwerte ausweichen soll.
+- Korrigierbare Werte zweitlesen und nach Alter, Geschlecht und Gruppe über die Referenzbasis anbinden (AFT-Tabelle des Heeres, Gough 2025, Cooper).
+- Fechten-Griffkraft («Fitness Assessment of Fencers»): Primärquelle nicht gefunden, Eintrag ungeprüft aktiv.
+- Übrige Quellenzahlen in den Bewertungstexten der Testbibliothek (z. B. Shuttle, HYROX, Schlagkraft) sind nicht zweitgelesen.
+
 ## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
 
 Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft bis 19, Stufe), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–20 und 21+, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
 
 | Was | Wartet auf |
 |---|---|
-| «Regel zurückgezogen» am Ergebnis anzeigen: `referenceStampStatus()` liefert `withdrawn`, Text `rating.ruleWithdrawn` steht in 8 Sprachen; die Anzeige gehört in die Ergebnisansicht (W3-E) | Zusammenführung W3-E |
-| CSV, Radar und Bericht nehmen den Perzentil-Kandidaten: bei einer Bandregel (SJFT) bleiben Regelkennung und Perzentil dort leer, das Ergebnis nennt die Bandregel | Entscheidung, ob der Export auch Bandregeln führen soll |
+| Kiosk und Gruppenaufnahme speichern keine Protokollversion: ihre Messungen gelten als «Protokoll unbekannt» und werden nicht mit Einzelmessungen verglichen (`src/domain/protocolMatch.ts`) | Protokollangabe dort miterfassen |
 | Ungeprüfte Einträge (`unclear`, `published_table`, Cooper 1968 u. a.) stehen unverändert — sie waren nicht Teil der Zweitlesung | Zweitlesung |
 | Dodds 25–90 Jahre (Erwachsene) nicht angebunden, weil ab 20 Tomkinson gilt | Fachentscheidung, falls Dodds für Erwachsene gewünscht |
 

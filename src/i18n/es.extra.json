@@ -319,7 +319,8 @@
       "alone": "Nadie más de la lista ha medido aún este test. A partir de dos mediciones aparece aquí una comparación."
     },
     "percentileModel": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{below}} quedarían por debajo de tu valor y ≈{{above}} por encima.",
-    "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día."
+    "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día.",
+    "changeFirstProtocol": "Aún no hay una medición anterior en las mismas condiciones. Las mediciones con otro método, protocolo o carga no muestran un cambio en ti, sino una medición distinta."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos incluye también la fase de aceleración.",
@@ -915,7 +916,7 @@
     "date": "Fecha",
     "method": "Sobre el método",
     "methodConfidence": "La confianza se compone a partes iguales de cobertura de ejes, actualidad, calidad de datos y profundidad. No está ponderada porque una ponderación no podría justificarse.",
-    "methodNorms": "Los percentiles se basan en valores de referencia provisionales de esta aplicación (baseline_v0_placeholder). Aún no se han contrastado con una muestra normativa publicada y deben leerse como contexto, no como hallazgo normativo.",
+    "methodNorms": "Cada percentil se refiere al grupo de comparación indicado junto al valor. Los percentiles marcados con ≈ se estiman a partir de la media y la dispersión de la fuente. Los percentiles de grupos distintos no se combinan.",
     "methodDerived": "Valores derivados: 1RM según Epley, VO2max según Cooper a partir de la distancia de carrera. Ambas son fórmulas de estimación; su dispersión crece con el número de repeticiones y con el terreno irregular, respectivamente.",
     "branding": "Personalizar informe",
     "brandingHint": "Nombre y logotipo para los informes impresos.",
@@ -1006,7 +1007,8 @@
     "withinNoise": "dentro de tu variación del {{error}} %",
     "noVerdict": "sin conclusión: error de medición aún desconocido",
     "deviceOnly": "solo mediciones en {{device}}",
-    "otherDevice": "otro dispositivo: no comparable"
+    "otherDevice": "otro dispositivo: no comparable",
+    "otherProtocol": "otro protocolo – no comparable"
   },
   "result": {
     "modelPercentile": "Estimación por modelo a partir de media y desviación estándar",
@@ -1078,7 +1080,8 @@
     "report": "Informe",
     "rawData": "Datos brutos",
     "recalculated": "Clasificación recalculada: desde que se guardó (estado de referencias {{version}}) ha cambiado la base de comparación (hoy {{current}}). Tu valor medido no cambia.",
-    "withdrawn": "Clasificación recalculada: el grupo de comparación de entonces (estado de referencias {{version}}) ya no se aplica a este valor. Tu valor medido no cambia."
+    "withdrawn": "La regla de referencia de entonces (versión de referencias {{version}}) ya no se utiliza. Lo que ves aquí sigue la versión actual ({{current}}). Tu valor medido no ha cambiado.",
+    "formerGroup": "Entonces se comparó con: {{group}}."
   },
   "reminders": {
     "eyebrow": "Historial",
@@ -3066,7 +3069,8 @@
       "reference": "Percentil respecto a la referencia",
       "age_one": "Test hace {{count}} día",
       "age_other": "Test hace {{count}} días",
-      "open": "por debajo de la mitad de la referencia con exigencia alta"
+      "open": "por debajo de la mitad de la referencia con exigencia alta",
+      "personal": "{{percent}} % de tu mejor marca"
     },
     "status": {
       "noReference": "sin referencia",
@@ -3089,7 +3093,8 @@
       "overview": "Resumen detallado",
       "values": "Todos los valores",
       "reminders": "Repeticiones previstas"
-    }
+    },
+    "view": "Comparar con"
   },
   "week": {
     "eyebrow": "Resumen",
@@ -3202,7 +3207,8 @@
       "methodsDiffer": "{{name}}: {{n}} condiciones de medición distintas, la comparación es limitada.",
       "allComparable": "En {{count}} pruebas con repeticiones, las condiciones registradas coinciden.",
       "level": "Fiabilidad de los datos: {{level}}.",
-      "component": "{{name}}: {{value}} %"
+      "component": "{{name}}: {{value}} %",
+      "otherProtocol": "Medidos en otras condiciones y, por tanto, no comparados: {{n}}."
     },
     "comp": {
       "coverage": "Cobertura",
@@ -4556,6 +4562,7 @@
     "eyebrow": "Entrenamiento libre",
     "catalogTitle": "Sesión del catálogo",
     "catalogIntro": "Elige un plan y una sesión de él. El plan no se adopta.",
+    "catalogNone": "Todavía no hay ningún plan revisado por especialistas. Crea la sesión tú mismo.",
     "pickSession": "Elige una sesión",
     "week": "Semana",
     "items": "Partes: {{n}}",
@@ -4655,9 +4662,10 @@
     "result": "{{pushed}} subidos, {{pulled}} descargados, {{series}} entradas sincronizadas.",
     "offline": "Sin conexión. La sincronización se pondrá al día cuando vuelvas a estar en línea.",
     "conflictTitle": "Estado divergente",
-    "conflictBody": "Este atleta se modificó en otro dispositivo. KYDON no ha sobrescrito nada — ambos estados están intactos. Guarda primero tu exportación y luego decide.",
-    "conflictKeepLocal": "Subir este registro",
-    "conflictExplain": "El estado del servidor se sustituye. La otra dirección — descargar el estado del servidor — pasa por exportar, «borrar todo» y una sincronización nueva.",
+    "conflictBody": "Este atleta se modificó de forma distinta en dos dispositivos. KYDON no ha sobrescrito nada. Decide qué datos valen.",
+    "conflictKeepLocal": "Conservar los datos de este dispositivo",
+    "conflictKeepServer": "Usar los datos de la cuenta",
+    "conflictExplain": "Se trata de datos únicos, como el nombre, el perfil y las notas. Los resultados y planes que solo tiene un dispositivo se conservan en ambos casos.",
     "whatLeaves": "Se sincronizan: mediciones, datos de perfil, notas, prioridades de entrenamiento, planes, además de diario, sesiones, decisiones y comidas. No se incluyen: tu contraseña, las actividades importadas ni los datos de salud, que tienen su propio canal cifrado. Los datos relacionados con la salud (sueño, estrés, pulso, grasa corporal, molestias), solo con tu consentimiento explícito.",
     "auto": "KYDON sincroniza solo: al arrancar, tras cada cambio y en cuanto vuelve la conexión.",
     "paused": "La sincronización está desactivada desde el {{date}}.",
@@ -5275,7 +5283,9 @@
       "optional": "opcional",
       "note": "Nota – ¿cómo fue?",
       "less": "{{field}} menos",
-      "more": "{{field}} más"
+      "more": "{{field}} más",
+      "invalid": "{{field}}: solo números enteros de {{min}} a {{max}}.",
+      "invalidDistance": "{{field}}: solo de {{min}} a {{max}} km."
     }
   },
   "ownAdapt": {
@@ -6370,5 +6380,15 @@
     "listEmpty": "Aún no hay nada previsto. Abre un test en el historial y elige el intervalo.",
     "remove": "Quitar",
     "removeNamed": "Quitar la planificación de {{test}}"
+  },
+  "ownCompare": {
+    "title": "Tu propia comparación",
+    "best": "Mejor valor",
+    "first": "Primera medición",
+    "count": "Mediciones comparables",
+    "ofBest": "Proporción del mejor valor",
+    "sinceFirst": "Desde la primera medición",
+    "isBest": "este valor",
+    "noNorm": "Esta comparación no necesita norma: solo te compara con tus propios valores medidos del mismo modo."
   }
 }

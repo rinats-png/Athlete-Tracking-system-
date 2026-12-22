@@ -49,6 +49,7 @@ export function RecentTests({
                   </div>
                   <span className="text-[11px] text-ink-muted">
                     {t(`dimensions.${test.dimension}`)}
+                    {test.outdatedProtocol && ` · ${t('protocol.outdatedShort')}`}
                     {derived && (
                       <>
                         {' · '}

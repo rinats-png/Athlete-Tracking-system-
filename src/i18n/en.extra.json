@@ -319,7 +319,8 @@
       "alone": "Nobody else in the roster has measured this test yet. From two measurements, a comparison appears here."
     },
     "percentileModel": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
-    "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day."
+    "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day.",
+    "changeFirstProtocol": "No earlier measurement under the same conditions yet. Measurements with a different method, protocol or load do not show a change in you, but a different measurement."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints it also contains the acceleration phase.",
@@ -915,7 +916,7 @@
     "date": "Date",
     "method": "On the method",
     "methodConfidence": "Confidence is composed in equal parts of axis coverage, recency, data quality and depth. It is unweighted because a weighting could not be justified.",
-    "methodNorms": "Percentiles rest on provisional reference values of this application (baseline_v0_placeholder). They have not yet been reconciled against a published normative sample and should be read as context, not as a normative finding.",
+    "methodNorms": "Each percentile refers to the comparison group named next to the value. Percentiles marked ≈ are estimated from the source's mean and spread. Percentiles from different groups are not combined.",
     "methodDerived": "Derived values: 1RM by Epley, VO2max by Cooper from running distance. Both are estimation formulas; their spread grows with the number of repetitions and with uneven terrain respectively.",
     "branding": "Customise report",
     "brandingHint": "Name and logo for printed reports.",
@@ -1006,7 +1007,8 @@
     "withinNoise": "within your {{error}} % variation",
     "noVerdict": "no statement – measurement error not yet known",
     "deviceOnly": "only measurements on {{device}}",
-    "otherDevice": "different device – not comparable"
+    "otherDevice": "different device – not comparable",
+    "otherProtocol": "different protocol – not comparable"
   },
   "result": {
     "modelPercentile": "Model estimate from mean and standard deviation",
@@ -1078,7 +1080,8 @@
     "report": "Report",
     "rawData": "Raw data",
     "recalculated": "Classification recalculated: since you saved this (reference state {{version}}) the basis of comparison has changed (now {{current}}). Your measured value is unchanged.",
-    "withdrawn": "Classification recalculated: the comparison group used then (reference state {{version}}) no longer applies to this value. Your measured value is unchanged."
+    "withdrawn": "The reference rule used back then (reference state {{version}}) is no longer in use. What you see here follows today's state ({{current}}). Your measured value is unchanged.",
+    "formerGroup": "Compared back then with: {{group}}."
   },
   "reminders": {
     "eyebrow": "History",
@@ -3066,7 +3069,8 @@
       "reference": "Percentile against the reference",
       "age_one": "Test {{count}} day ago",
       "age_other": "Test {{count}} days ago",
-      "open": "below the reference midpoint with a high requirement"
+      "open": "below the reference midpoint with a high requirement",
+      "personal": "{{percent}} % of your personal best"
     },
     "status": {
       "noReference": "no reference",
@@ -3089,7 +3093,8 @@
       "overview": "Detailed overview",
       "values": "All values",
       "reminders": "Planned retests"
-    }
+    },
+    "view": "Compare with"
   },
   "week": {
     "eyebrow": "Review",
@@ -3202,7 +3207,8 @@
       "methodsDiffer": "{{name}}: {{n}} different measurement conditions, the comparison is limited.",
       "allComparable": "For {{count}} tests with repeats, the recorded conditions match.",
       "level": "Data confidence: {{level}}.",
-      "component": "{{name}}: {{value}} %"
+      "component": "{{name}}: {{value}} %",
+      "otherProtocol": "Measured under different conditions and therefore not compared: {{n}}."
     },
     "comp": {
       "coverage": "Coverage",
@@ -4556,6 +4562,7 @@
     "eyebrow": "Free training",
     "catalogTitle": "Session from the catalogue",
     "catalogIntro": "Pick a plan and a session from it. The plan itself is not adopted.",
+    "catalogNone": "No plan has passed expert review yet. Build the session yourself.",
     "pickSession": "Pick a session",
     "week": "Week",
     "items": "Parts: {{n}}",
@@ -4655,9 +4662,10 @@
     "result": "{{pushed}} uploaded, {{pulled}} fetched, {{series}} entries synced.",
     "offline": "No connection. The sync will catch up once you are online again.",
     "conflictTitle": "Diverging state",
-    "conflictBody": "This athlete was changed on another device. KYDON overwrote nothing — both states are intact. Save your export first, then decide.",
-    "conflictKeepLocal": "Upload this record",
-    "conflictExplain": "The server state is replaced. The other direction — fetching the server state — goes through export, “delete everything” and a fresh sync.",
+    "conflictBody": "This athlete was changed differently on two devices. KYDON overwrote nothing. Decide which details apply.",
+    "conflictKeepLocal": "Keep this device’s details",
+    "conflictKeepServer": "Use the details from the account",
+    "conflictExplain": "This is about details that exist only once, such as name, profile and notes. Results and plans that only one device has are kept either way.",
     "whatLeaves": "Synced: measurements, profile details, notes, training focus, plans, plus diary, workouts, decisions and meals. Not included: your password, imported runs and health data — those have their own encrypted route. Health-related details (sleep, stress, heart rate, body fat, complaints) only with your explicit consent.",
     "auto": "KYDON syncs on its own: after start-up, after every change and as soon as the network is back.",
     "paused": "Sync has been off since {{date}}.",
@@ -5275,7 +5283,9 @@
       "optional": "optional",
       "note": "Note – how did it go?",
       "less": "{{field}} less",
-      "more": "{{field}} more"
+      "more": "{{field}} more",
+      "invalid": "{{field}}: whole numbers from {{min}} to {{max}} only.",
+      "invalidDistance": "{{field}}: {{min}} to {{max}} km only."
     }
   },
   "ownAdapt": {
@@ -6370,5 +6380,15 @@
     "listEmpty": "Nothing planned yet. Open a test in your history and choose the interval.",
     "remove": "Remove",
     "removeNamed": "Remove the plan for {{test}}"
+  },
+  "ownCompare": {
+    "title": "Your own comparison",
+    "best": "Best value",
+    "first": "First measurement",
+    "count": "Comparable measurements",
+    "ofBest": "Share of best value",
+    "sinceFirst": "Since the first measurement",
+    "isBest": "this value",
+    "noNorm": "This comparison needs no norm: it only sets you against your own values measured the same way."
   }
 }

@@ -46,6 +46,15 @@ export function clampResult(r: Partial<Record<keyof WorkoutResult, unknown>>): W
   }
 }
 
+/** Getippte Felder, die so nicht gespeichert werden können. Leer ist gültig; Strecke in Metern darf Bruchteile haben. */
+export function invalidResultFields(r: WorkoutResult): (keyof WorkoutResult)[] {
+  return (Object.keys(RESULT_LIMITS) as (keyof WorkoutResult)[]).filter((k) => {
+    const v = r[k]
+    const { min, max } = RESULT_LIMITS[k]
+    return v != null && !(v >= min && v <= max && (k === 'distanceM' || Number.isInteger(v)))
+  })
+}
+
 /**
  * Wiederholungen gesamt: Runden × Wiederholungen je Runde + zusätzliche.
  * Ohne Wiederholungen je Runde zählen nur die zusätzlichen; ist beides leer,

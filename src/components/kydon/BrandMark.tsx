@@ -1,46 +1,68 @@
+import signetSvg from '@/assets/brand/signet.svg?raw'
+import wortmarkeSvg from '@/assets/brand/wortmarke.svg?raw'
 import { cn } from '@/lib/utils'
 
-/** Geometrie der Vier-Kachel-Marke (R7-Tafeln, in R8 verbindlich): vier
- *  gerundete, schräg gestellte Kacheln im 32er-Raster; die rechte obere
- *  trägt den Akzent. Dieselben Maße in `public/favicon.svg`,
- *  `landing/index.html` und `scripts/appIcons.mjs`. */
-export const KACHELN: ReadonlyArray<{ x: number; y: number; akzent?: boolean }> = [
-  { x: 7.6, y: 6 },
-  { x: 19.1, y: 6, akzent: true },
-  { x: 7.6, y: 17.1 },
-  { x: 19.1, y: 17.1 },
-]
+/**
+ * Zerlegt ein Markenoriginal in Ausschnitt und Zeichnung; die Geometrie bleibt
+ * unberührt. Die Formen werden als React-Elemente gezeichnet, nie als HTML
+ * eingesetzt (Regel «kein ungeprüftes HTML»).
+ */
+function teile(svg: string) {
+  const attr = (tag: string, name: string) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1]
+  const viewBox = attr(/<svg[^>]*>/.exec(svg)![0], 'viewBox')!
+  const gruppe = /<g[^>]*>/.exec(svg)![0]
+  const [, , breite, hoehe] = viewBox.split(' ').map(Number)
+  return {
+    viewBox,
+    verhaeltnis: breite / hoehe,
+    gruppe: { transform: attr(gruppe, 'transform'), fill: attr(gruppe, 'fill'), color: attr(gruppe, 'color') },
+    kreise: [...svg.matchAll(/<circle[^>]*>/g)].map(([t]) => ({ cx: attr(t, 'cx'), cy: attr(t, 'cy'), r: attr(t, 'r'), fill: attr(t, 'fill') })),
+    pfade: [...svg.matchAll(/<path[^>]*>/g)].map(([t]) => ({ d: attr(t, 'd'), fill: attr(t, 'fill'), fillRule: attr(t, 'fill-rule') as 'evenodd' | 'nonzero' | undefined })),
+  }
+}
+
+const SIGNET = teile(signetSvg)
+const WORTMARKE = teile(wortmarkeSvg)
+
+/** Der Schriftzug folgt dem Erscheinungsbild (`--k-logo`), das Signet bleibt im Markengrün. */
+const logoFarbe = (farbe?: string) => (farbe === '#2A2E35' ? 'var(--k-logo, #2A2E35)' : farbe)
+
+function Zeichnung({ marke, farbe = (f) => f }: { marke: ReturnType<typeof teile>; farbe?: (f?: string) => string | undefined }) {
+  return (
+    <g transform={marke.gruppe.transform} fill={farbe(marke.gruppe.fill)} color={farbe(marke.gruppe.color)}>
+      {marke.kreise.map((k, i) => (
+        <circle key={i} {...k} fill={farbe(k.fill)} />
+      ))}
+      {marke.pfade.map((p, i) => (
+        <path key={i} {...p} fill={farbe(p.fill)} />
+      ))}
+    </g>
+  )
+}
 
 /**
- * Bild- und Wortmarke für Kopf der App und die Flächen davor (Anmeldung,
- * Sequenz, Bestandswahl). Vier-Kachel-Marke: hell Graphit mit grüner,
- * dunkel Silber mit Champagner-Akzentkachel — die Farben kommen aus
- * `--k-logo`/`--k-logo-accent` (theme.css), die Form bleibt gleich
- * (docs/redesign.md «Logo»). Die frühere Puls-Kachel liegt in der
- * Git-Geschichte (Commit 3235336) als Rückfall.
+ * Marke 17B für den Kopf der App und die Flächen davor (Anmeldung, Sequenz,
+ * Bestandswahl): Signet und gezeichneter Schriftzug nebeneinander, aus den
+ * unveränderten Originalen in `src/assets/brand/`. Der zugängliche Name
+ * «KYDON» steht genau einmal als Text.
+ *
+ * `eng`: unter 360 px bleibt nur das Signet sichtbar (Kopfzeile des Trainers,
+ * die daneben den Athletenwechsel braucht).
  */
-export function BrandMark({ size = 30, className, label = true }: { size?: number; className?: string; label?: boolean }) {
+export function BrandMark({ size = 30, className, label = true, eng = false }: { size?: number; className?: string; label?: boolean; eng?: boolean }) {
+  const hoehe = Math.round(size * 0.87)
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="shrink-0" data-marke="vier-kachel">
-        <g transform="translate(2.65 0) skewX(-17)">
-          {KACHELN.map((k) => (
-            <rect
-              key={`${k.x}-${k.y}`}
-              x={k.x}
-              y={k.y}
-              width="10"
-              height="9.6"
-              rx="3.4"
-              fill={k.akzent ? 'var(--k-logo-accent, #16A34A)' : 'var(--k-logo, #2A2E35)'}
-            />
-          ))}
-        </g>
+    <span className={cn('inline-flex shrink-0 items-center gap-[7px]', className)} data-marke="17b">
+      <svg width={hoehe * SIGNET.verhaeltnis} height={hoehe} viewBox={SIGNET.viewBox} aria-hidden focusable="false" className="shrink-0">
+        <Zeichnung marke={SIGNET} />
       </svg>
       {label && (
-        <span className="font-semibold tracking-[0.2em] text-ink" style={{ fontSize: Math.round(size * 0.63) }}>
-          KYDON
-        </span>
+        <>
+          <svg width={hoehe * WORTMARKE.verhaeltnis} height={hoehe} viewBox={WORTMARKE.viewBox} aria-hidden focusable="false" className={cn('shrink-0', eng && 'max-[359px]:hidden')}>
+            <Zeichnung marke={WORTMARKE} farbe={logoFarbe} />
+          </svg>
+          <span className="sr-only">KYDON</span>
+        </>
       )}
     </span>
   )

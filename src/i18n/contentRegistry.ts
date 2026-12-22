@@ -31,8 +31,6 @@ export async function loadContentRoots(): Promise<unknown[]> {
     import('@/data/profileAxes'),
     import('@/data/referenceModel'),
     import('@/data/references'),
-    import('@/data/referencesExtended'),
-    import('@/data/referencesHandbook'),
     import('@/data/sportProfiles'),
     import('@/data/sportProfilesAdditions'),
     import('@/data/sportRationale'),

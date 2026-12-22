@@ -1,8 +1,9 @@
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
-import { judgeChange, typicalErrorPercent } from '@/domain/change'
+import { judgeChange, comparableResults, typicalErrorPercent } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Der Wirksamkeitsnachweis — was sich über ein Jahr Betreuung belegen lässt.
@@ -94,7 +95,7 @@ function median(values: number[]): number | null {
 }
 
 function changesFor(results: StoredResult[], from: number, to: number): ProofChange[] {
-  const inWindow = results.filter((r) => {
+  const inWindow = comparableByProtocol(results).filter((r) => {
     if (r.score == null) return false
     const t = new Date(r.performedAt).getTime()
     return t >= from && t <= to
@@ -106,7 +107,10 @@ function changesFor(results: StoredResult[], from: number, to: number): ProofCha
   for (const [slug, list] of bySlug) {
     const test = getTest(slug)
     if (!test || list.length < 2) continue
-    const series = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+    // Erste und letzte Messung nur unter demselben Protokoll (`protocolMatch.ts`).
+    const latest = list.reduce((a, b) => (b.performedAt > a.performedAt ? b : a))
+    const series = comparableResults(list, slug, undefined, latest)
+    if (series.length < 2) continue
     const first = series[0].score as number
     const last = series[series.length - 1].score as number
     if (first === 0) continue
@@ -114,7 +118,7 @@ function changesFor(results: StoredResult[], from: number, to: number): ProofCha
     const changePercent = Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
     // Die Streuung aus der GESAMTEN Historie, nicht nur dem Fenster: mehr
     // Messungen, bessere Schätzung — und derselbe Wert wie am Ergebnis.
-    const typical = typicalErrorPercent(results, slug)
+    const typical = typicalErrorPercent(results, slug, undefined, latest)
     const judged = judgeChange(changePercent, typical).verdict
     const verdict: ProofVerdict = judged === 'better' ? 'gain' : judged === 'worse' ? 'drop' : judged
     out.push({

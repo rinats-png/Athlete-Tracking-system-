@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Perzentil",
     "emptyTitle": "Noch kein Profil",
     "emptyBody": "Absolviere mindestens einen Test je Achse, damit das Profil entsteht.",
-    "coverage": "{{count}} von 6 Achsen belegt",
+    "coverage": "{{count}} von {{total}} Achsen belegt",
     "modeHintPersonalBest": "100 = deine bisher beste Leistung auf dieser Achse. Zeigt Form relativ zu dir selbst.",
-    "modeHintPopulation": "Perzentil gegenüber trainierten Erwachsenen deines Alters und Geschlechts.",
-    "hatchMeaning": "Schraffur: nicht belegt"
+    "modeHintPopulation": "Perzentil gegenüber der genannten Vergleichsgruppe.",
+    "hatchMeaning": "Schraffur: nicht belegt",
+    "mixedBasis": "Die Achsen stehen gegen verschiedene Gruppen. Vergleiche nur Achsen miteinander, die in derselben Zeile stehen.",
+    "otherBasisTests": "Nicht im Achsenwert, weil gegen eine andere Gruppe eingeordnet – Tests: {{count}}."
   },
   "dashboard": {
     "greeting": "Leistungsprofil",
@@ -1000,14 +1002,17 @@
       "median_only": "Die Quelle nennt nur den Median der Gruppe, keine Streuung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
       "orientation_only": "Die Quelle misst nach einem anderen Protokoll als die App. Ihr Perzentil steht deshalb nur zur Orientierung da, mit Hinweis zum Protokoll — eine Stufe ergibt sich daraus nicht.",
       "comparison_locked": "Für diesen Test gibt es eine publizierte Norm, aber ihr Protokoll weicht von dem der App ab — ein Vergleich wäre nicht zulässig. Der Wert bleibt vergleichbar mit dir selbst.",
-      "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst."
+      "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst.",
+      "reference_withdrawn": "Der frühere Vergleichswert für diesen Test ist zurückgezogen: Die Prüfung der Quelle hat ihn für diese Gruppe nicht bestätigt. Der Wert bleibt vergleichbar mit dir selbst.",
+      "old_protocol": "Nach einer früheren Anleitung gemessen — keine Einordnung gegenüber Referenzwerten."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
     "caveat": "Die Stufen liegen bei −1, 0, +1 und +2 Standardabweichungen einer Normalverteilung. Sie sind gesetzt, nicht aus den Daten abgeleitet, und ein Referenzwert ist eine Vergleichsgrundlage, kein physiologischer Grenzwert.",
     "scaleLabel": "Einordnungsskala",
     "orientationPercentile": "Perzentil {{percentile}} · nur Orientierung",
-    "ruleWithdrawn": "Regel zurückgezogen"
+    "ruleWithdrawn": "Regel zurückgezogen",
+    "ruleRecalculated": "Einordnung neu berechnet"
   },
   "overview": {
     "eyebrow": "Deine Leistung",
@@ -1217,7 +1222,8 @@
     "noVerdict": "Keine Aussage",
     "errorBasis": "Dein Messfehler: {{error}} %, belegt ab {{detect}} %",
     "errorUnknown": "Messfehler noch unbekannt (ab 4 Messungen) – darum weder besser noch schlechter.",
-    "deviceOnly": "Nur Messungen auf diesem Gerät: {{device}}. Andere Geräte messen anders und werden nicht verglichen."
+    "deviceOnly": "Nur Messungen auf diesem Gerät: {{device}}. Andere Geräte messen anders und werden nicht verglichen.",
+    "otherProtocol": "Nicht in der Kurve, weil anders gemessen (Methode, Protokoll oder Last): {{count}}. Verglichen wird nur, was unter denselben Bedingungen gemessen wurde."
   },
   "calendar": {
     "eyebrow": "Verlauf",
@@ -1261,14 +1267,17 @@
     "provenBody": "Das ist mehr als Tagesform. Genau dafür ist der Bericht: die Veränderung mit Streuung, Referenz und Herkunft festgehalten — für dich, deinen Trainer oder den Verein.",
     "toReport": "Im Bericht festhalten",
     "toPricing": "Kontingent",
-    "noiseAdvantage": "Der Vorteil daran, das zu wissen: wer es nicht weiss, ändert jetzt sein Programm — wegen einer Zahl, die morgen anders aussieht."
+    "noiseAdvantage": "Der Vorteil daran, das zu wissen: wer es nicht weiss, ändert jetzt sein Programm — wegen einer Zahl, die morgen anders aussieht.",
+    "firstProtocol": "Das ist deine erste Messung unter diesen Bedingungen. Frühere Messungen mit anderer Methode, anderem Protokoll oder anderer Last werden nicht verglichen: {{count}}."
   },
   "score": {
     "title": "Zusammenfassung",
     "coverage": "aus {{rated}} von {{total}} Achsen mit belegter Referenz",
     "tooFew": "Für eine Zusammenfassung fehlen noch {{count}} Achsen mit belegter Referenz. Aus ein oder zwei Achsen wäre es keine Zusammenfassung, sondern diese Achsen unter anderem Namen.",
     "measuredWithoutReference": "{{count}} weitere Achsen hast du gemessen, für sie gibt es aber keine belegte Referenz. Sie gehen nicht in die Zahl ein — als Null gezählt würden sie dich schlechter aussehen lassen, als du gemessen wurdest.",
-    "caveat": "Das Mittel der Perzentile deiner belegten Achsen. Kein Fitnesswert, keine Bewertung deiner Person, und zwischen Sportarten nicht vergleichbar — die Referenzgruppen sind verschieden."
+    "caveat": "Das Mittel der Perzentile deiner Achsen gegen dieselbe Vergleichsgruppe. Kein Fitnesswert, keine Bewertung deiner Person, und zwischen Sportarten nicht vergleichbar.",
+    "provisional": "vorläufig",
+    "otherBasis": "Eingeordnete Achsen gegen andere Vergleichsgruppen: {{count}} (Vergleichsgrundlagen insgesamt: {{groups}}). Perzentile verschiedener Gruppen werden nicht zu einer Zahl verrechnet."
   },
   "goal": {
     "title": "Dein Ziel",
@@ -2038,7 +2047,10 @@
       "tape_measure": "Massband",
       "audio_protocol": "Audio-Protokoll",
       "rep_count": "Wiederholungen gezählt"
-    }
+    },
+    "outdated": "Gemessen nach einer früheren Anleitung; die Durchführung dieses Tests wurde seither berichtigt. Der Wert bleibt erhalten, wird aber nicht mit neueren Messungen oder Referenzwerten verglichen.",
+    "outdatedShort": "Frühere Anleitung",
+    "excluded": "Ältere Messungen nach früherer Anleitung fehlen in diesem Vergleich: Sie sind nicht mit den neuen vergleichbar."
   },
   "push": {
     "title": "Push-Benachrichtigungen",
@@ -2086,7 +2098,7 @@
     "notifyCoachHint": "Wenn du mit einem Trainer verbunden bist, erfährt er per Push, DASS du etwas eingetragen hast – nicht was. Du kannst das hier ausschalten."
   },
   "athleteToday": {
-    "eyebrow": "Heute",
+    "eyebrow": "Deine Diagnostik",
     "greeting": {
       "morning": "Guten Morgen{{name}}",
       "day": "Guten Tag{{name}}",
@@ -2156,7 +2168,8 @@
       "resume": {
         "chip": "Offene Messung",
         "title": "Messung fortsetzen",
-        "progress": "{{done}} von {{total}} Tests erfasst"
+        "progress": "{{done}} von {{total}} Tests erfasst",
+        "go": "Weiter messen"
       },
       "retest": {
         "chip": "Wiederholung fällig",
@@ -2170,11 +2183,18 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Ersten Test wählen",
-        "sub": "Nach der ersten Messung steht hier dein Stand."
+        "sub": "Nach der ersten Messung steht hier dein Stand.",
+        "go": "Test wählen"
       }
     },
     "training": {
       "title": "Training"
+    },
+    "coverageMissing": "Noch offen: {{names}}.",
+    "coverageComplete": "Alle Kerntests sind erfasst.",
+    "singles": {
+      "title": "Einzeltests",
+      "all": "Alle Tests"
     }
   },
   "performance": {

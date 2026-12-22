@@ -1,3 +1,4 @@
+import { comparableResults } from '@/domain/change'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -15,7 +16,9 @@ import { EMPTY_QUERY, queryHistory, type HistoryQuery } from '@/domain/historyQu
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
+import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 export function HistoryScreen() {
   const { t } = useTranslation()
@@ -45,10 +48,8 @@ export function HistoryScreen() {
 
   const points = useMemo(() => {
     if (!activeSlug) return []
-    return data.results
-      .filter((r) => r.testSlug === activeSlug && r.score != null)
-      .sort((a, b) => new Date(a.performedAt).getTime() - new Date(b.performedAt).getTime())
-      .map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
+    // Eine Kurve verbindet nur Messungen unter demselben Protokoll.
+    return comparableResults(data.results, activeSlug).map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
   }, [data.results, activeSlug])
 
   if (data.results.length === 0) {
@@ -121,6 +122,7 @@ export function HistoryScreen() {
                   height={220}
                 />
               </div>
+              <ExcludedNote results={data.results} comparable={comparableResults(data.results, activeSlug ?? '')} className="px-2 pt-2 text-[11px] text-ink-muted" />
             </div>
           </Panel>
         )}
@@ -141,6 +143,7 @@ export function HistoryScreen() {
                     <p className="truncate text-[13px]">{pick(test?.name, locale) ?? result.testSlug}</p>
                     <p className="text-[11px] text-ink-muted">
                       {formatDate(result.performedAt, locale)}
+                      {isOutdatedProtocol(result) && ` · ${t('protocol.outdatedShort')}`}
                     </p>
                   </div>
                   <Button

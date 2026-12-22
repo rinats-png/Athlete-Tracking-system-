@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Percentile",
     "emptyTitle": "No profile yet",
     "emptyBody": "Complete at least one test per axis to build the profile.",
-    "coverage": "{{count}} of 6 axes covered",
+    "coverage": "{{count}} of {{total}} axes covered",
     "modeHintPersonalBest": "100 = your best result on this axis so far. Shows form relative to yourself.",
-    "modeHintPopulation": "Percentile against trained adults of your age and sex.",
-    "hatchMeaning": "Hatched: not covered"
+    "modeHintPopulation": "Percentile against the comparison group named.",
+    "hatchMeaning": "Hatched: not covered",
+    "mixedBasis": "The axes are measured against different groups. Only compare axes listed on the same line.",
+    "otherBasisTests": "Not included in the axis value because rated against another group – tests: {{count}}."
   },
   "dashboard": {
     "greeting": "Performance profile",
@@ -1000,14 +1002,17 @@
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
       "orientation_only": "The source measures with a different protocol than the app. Its percentile is therefore shown for orientation only, with a note on the protocol — it does not yield a level.",
       "comparison_locked": "A published norm exists for this test, but its protocol differs from the app’s — a comparison would not be valid. The value stays comparable with yourself.",
-      "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself."
+      "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself.",
+      "reference_withdrawn": "The earlier comparison value for this test has been withdrawn: checking the source did not confirm it for this group. The value stays comparable with yourself.",
+      "old_protocol": "Measured under earlier instructions — no rating against reference values."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
     "caveat": "The levels sit at −1, 0, +1 and +2 standard deviations of a normal distribution. They are set, not derived from the data, and a reference value is a basis for comparison, not a physiological limit.",
     "scaleLabel": "Rating scale",
     "orientationPercentile": "Percentile {{percentile}} · orientation only",
-    "ruleWithdrawn": "Rule withdrawn"
+    "ruleWithdrawn": "Rule withdrawn",
+    "ruleRecalculated": "Rating recalculated"
   },
   "overview": {
     "eyebrow": "Your performance",
@@ -1217,7 +1222,8 @@
     "noVerdict": "No statement",
     "errorBasis": "Your measurement error: {{error}} %, proven from {{detect}} %",
     "errorUnknown": "Measurement error not yet known (from 4 measurements) – so neither better nor worse.",
-    "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared."
+    "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared.",
+    "otherProtocol": "Not in the curve because measured differently (method, protocol or load): {{count}}. Only measurements taken under the same conditions are compared."
   },
   "calendar": {
     "eyebrow": "History",
@@ -1261,14 +1267,17 @@
     "provenBody": "This is more than a good day. That is what the report is for: the change recorded with variation, reference and provenance — for you, your coach or the club.",
     "toReport": "Record in report",
     "toPricing": "Bundles",
-    "noiseAdvantage": "The advantage of knowing this: those who don't change their programme now — over a number that looks different tomorrow."
+    "noiseAdvantage": "The advantage of knowing this: those who don't change their programme now — over a number that looks different tomorrow.",
+    "firstProtocol": "This is your first measurement under these conditions. Earlier measurements with a different method, protocol or load are not compared: {{count}}."
   },
   "score": {
     "title": "Summary",
     "coverage": "from {{rated}} of {{total}} axes with a sourced reference",
     "tooFew": "A summary still needs {{count}} more axes with a sourced reference. From one or two axes it would not be a summary, just those axes under another name.",
     "measuredWithoutReference": "You measured {{count}} further axes, but there is no sourced reference for them. They do not enter the number — counted as zero they would make you look worse than you were measured.",
-    "caveat": "The mean of the percentiles of your sourced axes. Not a fitness value, not a judgement of you, and not comparable across sports — the reference groups differ."
+    "caveat": "The mean of the percentiles of your axes against the same comparison group. Not a fitness score, not a judgement of you, and not comparable between sports.",
+    "provisional": "provisional",
+    "otherBasis": "Axes rated against other comparison groups: {{count}} (comparison bases in total: {{groups}}). Percentiles from different groups are not combined into one number."
   },
   "goal": {
     "title": "Your goal",
@@ -2038,7 +2047,10 @@
       "tape_measure": "Tape measure",
       "audio_protocol": "Audio protocol",
       "rep_count": "Repetitions counted"
-    }
+    },
+    "outdated": "Measured under earlier instructions; how this test is performed has since been corrected. The value is kept but is not compared with newer measurements or reference values.",
+    "outdatedShort": "Earlier instructions",
+    "excluded": "Older measurements taken under earlier instructions are left out of this comparison: they are not comparable with the new ones."
   },
   "push": {
     "title": "Push notifications",
@@ -2086,7 +2098,7 @@
     "notifyCoachHint": "If you are connected to a coach, they learn by push THAT you logged something — not what. You can turn this off here."
   },
   "athleteToday": {
-    "eyebrow": "Today",
+    "eyebrow": "Your diagnostics",
     "greeting": {
       "morning": "Good morning{{name}}",
       "day": "Good afternoon{{name}}",
@@ -2156,7 +2168,8 @@
       "resume": {
         "chip": "Open assessment",
         "title": "Continue measuring",
-        "progress": "{{done}} of {{total}} tests recorded"
+        "progress": "{{done}} of {{total}} tests recorded",
+        "go": "Continue measuring"
       },
       "retest": {
         "chip": "Retest due",
@@ -2170,11 +2183,18 @@
       "first": {
         "chip": "Diagnostics",
         "title": "Choose your first test",
-        "sub": "After your first measurement, your status appears here."
+        "sub": "After your first measurement, your status appears here.",
+        "go": "Choose a test"
       }
     },
     "training": {
       "title": "Training"
+    },
+    "coverageMissing": "Still open: {{names}}.",
+    "coverageComplete": "All core tests are recorded.",
+    "singles": {
+      "title": "Individual tests",
+      "all": "All tests"
     }
   },
   "performance": {

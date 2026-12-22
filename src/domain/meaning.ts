@@ -1,16 +1,16 @@
 import { getTest } from '@/data/testCatalog'
 import { procedureFor } from '@/data/testProcedure'
-import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { disciplineById } from '@/data/sportProfiles'
 import { changeReport } from '@/domain/change'
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
-import { isModelPercentile, referenceStampOf, type RatingContext } from '@/domain/referenceSelection'
+import { isModelPercentile, referenceStampStatus, type RatingContext } from '@/domain/referenceSelection'
 import { formatDuration } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
  * Was ein Messwert bedeutet — in Sätzen statt in Fachbegriffen.
@@ -108,13 +108,13 @@ export type Reclassification = 'recalculated' | 'withdrawn' | null
 /**
  * Gilt noch die Regel, nach der beim Speichern eingeordnet wurde? Ohne
  * Stempel (Altbestand) lässt sich das nicht sagen — dann kein Hinweis.
+ * Das Urteil selbst fällt an einer Stelle: `referenceStampStatus`.
  */
 export function reclassification(result: StoredResult, context: RatingContext): Reclassification {
-  const stamp = result.reference
-  if (!stamp) return null
-  const now = referenceStampOf(result, context)
-  if (!now) return 'withdrawn'
-  return now.ruleId !== stamp.ruleId || stamp.referenceVersion !== REFERENCE_VERSION ? 'recalculated' : null
+  // Frühere Anleitung: das sagt der Protokollhinweis, keine «zurückgezogene Regel».
+  if (isOutdatedProtocol(result)) return null
+  const status = referenceStampStatus(result, context)
+  return status === 'current' ? null : status
 }
 
 export function meaningLines(input: MeaningInput): MeaningLine[] {
@@ -149,7 +149,7 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   // --- 2. Gegenüber der eigenen Vorgeschichte ------------------------------
   const change = changeReport(results, result)
   if (change.verdict === 'first') {
-    lines.push({ key: 'changeFirst' })
+    lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
   } else if (change.verdict === 'unknown_error') {
     lines.push({ key: 'changeUnknown', params: { points: change.points } })
   } else if (change.changePercent != null && change.detectablePercent != null) {

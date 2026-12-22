@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Persentil",
     "emptyTitle": "Ingen profil ennå",
     "emptyBody": "Fullfør minst én test per akse for å bygge profilen.",
-    "coverage": "{{count}} av 6 akser dekket",
+    "coverage": "{{count}} av {{total}} akser dekket",
     "modeHintPersonalBest": "100 = ditt beste resultat på denne aksen så langt. Viser form i forhold til deg selv.",
-    "modeHintPopulation": "Persentil mot trente voksne med din alder og ditt kjønn.",
-    "hatchMeaning": "Skravert: ikke dekket"
+    "modeHintPopulation": "Persentil mot den nevnte sammenligningsgruppen.",
+    "hatchMeaning": "Skravert: ikke dekket",
+    "mixedBasis": "Aksene måles mot ulike grupper. Sammenlign bare akser som står på samme linje.",
+    "otherBasisTests": "Ikke med i akseverdien fordi de er vurdert mot en annen gruppe – tester: {{count}}."
   },
   "dashboard": {
     "greeting": "Prestasjonsprofil",
@@ -1000,14 +1002,17 @@
       "median_only": "Kilden oppgir bare gruppens median, ingen spredning — det viser en avstand, ikke et nivå.",
       "orientation_only": "Kilden måler etter en annen protokoll enn appen. Persentilen vises derfor bare til orientering, med en merknad om protokollen — den gir ikke et nivå.",
       "comparison_locked": "Det finnes en publisert norm for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
-      "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv."
+      "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv.",
+      "reference_withdrawn": "Den tidligere sammenligningsverdien for denne testen er trukket tilbake: gjennomgangen av kilden bekreftet den ikke for denne gruppen. Verdien forblir sammenlignbar med deg selv.",
+      "old_protocol": "Målt etter en tidligere instruksjon — ingen vurdering mot referanseverdier."
     },
     "basisPercentile": "fra persentil {{percentile}} mot {{group}}",
     "basisBand": "fra kildens bånd «{{band}}», mot {{group}}",
     "caveat": "Nivåene ligger ved −1, 0, +1 og +2 standardavvik i en normalfordeling. De er fastsatt, ikke utledet fra dataene, og en referanseverdi er et sammenligningsgrunnlag, ikke en fysiologisk grense.",
     "scaleLabel": "Vurderingsskala",
     "orientationPercentile": "Persentil {{percentile}} · bare til orientering",
-    "ruleWithdrawn": "Regelen er trukket tilbake"
+    "ruleWithdrawn": "Regelen er trukket tilbake",
+    "ruleRecalculated": "Vurderingen er beregnet på nytt"
   },
   "overview": {
     "eyebrow": "Din prestasjon",
@@ -1217,7 +1222,8 @@
     "noVerdict": "Ingen vurdering",
     "errorBasis": "Din målefeil: {{error}} %, påvist fra {{detect}} %",
     "errorUnknown": "Målefeilen er ennå ukjent (fra 4 målinger) – derfor verken bedre eller dårligere.",
-    "deviceOnly": "Bare målinger på denne enheten: {{device}}. Andre enheter måler annerledes og sammenlignes ikke."
+    "deviceOnly": "Bare målinger på denne enheten: {{device}}. Andre enheter måler annerledes og sammenlignes ikke.",
+    "otherProtocol": "Ikke i kurven fordi det er målt annerledes (metode, protokoll eller belastning): {{count}}. Bare målinger under samme betingelser sammenlignes."
   },
   "calendar": {
     "eyebrow": "Historikk",
@@ -1261,14 +1267,17 @@
     "provenBody": "Dette er mer enn en god dag. Det er det rapporten er til: endringen dokumentert med variasjon, referanse og opphav — for deg, treneren din eller klubben.",
     "toReport": "Før inn i rapport",
     "toPricing": "Pakker",
-    "noiseAdvantage": "Fordelen med å vite dette: du endrer ikke programmet nå — på grunn av et tall som ser annerledes ut i morgen."
+    "noiseAdvantage": "Fordelen med å vite dette: du endrer ikke programmet nå — på grunn av et tall som ser annerledes ut i morgen.",
+    "firstProtocol": "Dette er din første måling under disse betingelsene. Tidligere målinger med annen metode, protokoll eller belastning sammenlignes ikke: {{count}}."
   },
   "score": {
     "title": "Sammendrag",
     "coverage": "fra {{rated}} av {{total}} akser med kildebelagt referanse",
     "tooFew": "Et sammendrag trenger fortsatt {{count}} akser til med kildebelagt referanse. Fra én eller to akser ville det ikke vært et sammendrag, bare de aksene under et annet navn.",
     "measuredWithoutReference": "Du har målt {{count}} akser til, men det finnes ingen kildebelagt referanse for dem. De inngår ikke i tallet — talt som null ville de fått deg til å se svakere ut enn du ble målt.",
-    "caveat": "Snittet av persentilene for dine kildebelagte akser. Ikke en formverdi, ikke en dom over deg, og ikke sammenlignbart på tvers av idretter — referansegruppene er ulike."
+    "caveat": "Gjennomsnittet av persentilene for aksene dine mot den samme sammenligningsgruppen. Ikke et formtall, ikke en vurdering av deg som person og ikke sammenlignbart mellom idretter.",
+    "provisional": "foreløpig",
+    "otherBasis": "Akser vurdert mot andre sammenligningsgrupper: {{count}} (sammenligningsgrunnlag totalt: {{groups}}). Persentiler fra ulike grupper slås ikke sammen til ett tall."
   },
   "goal": {
     "title": "Målet ditt",
@@ -2038,7 +2047,10 @@
       "tape_measure": "Målebånd",
       "audio_protocol": "Lydprotokoll",
       "rep_count": "Repetisjoner telt"
-    }
+    },
+    "outdated": "Målt etter en tidligere instruksjon; utførelsen av denne testen er siden rettet. Verdien beholdes, men sammenlignes ikke med nyere målinger eller referanseverdier.",
+    "outdatedShort": "Tidligere instruksjon",
+    "excluded": "Eldre målinger etter en tidligere instruksjon mangler i denne sammenligningen: de kan ikke sammenlignes med de nye."
   },
   "push": {
     "title": "Push-varsler",
@@ -2086,7 +2098,7 @@
     "notifyCoachHint": "Er du knyttet til en trener, får han vite via push AT du har registrert noe — ikke hva. Du kan slå det av her."
   },
   "athleteToday": {
-    "eyebrow": "I dag",
+    "eyebrow": "Din diagnostikk",
     "greeting": {
       "morning": "God morgen{{name}}",
       "day": "God dag{{name}}",
@@ -2156,7 +2168,8 @@
       "resume": {
         "chip": "Åpen måling",
         "title": "Fortsett målingen",
-        "progress": "{{done}} av {{total}} tester registrert"
+        "progress": "{{done}} av {{total}} tester registrert",
+        "go": "Mål videre"
       },
       "retest": {
         "chip": "Tid for ny test",
@@ -2170,11 +2183,18 @@
       "first": {
         "chip": "Diagnostikk",
         "title": "Velg din første test",
-        "sub": "Etter første måling ser du statusen din her."
+        "sub": "Etter første måling ser du statusen din her.",
+        "go": "Velg test"
       }
     },
     "training": {
       "title": "Trening"
+    },
+    "coverageMissing": "Gjenstår: {{names}}.",
+    "coverageComplete": "Alle kjernetester er registrert.",
+    "singles": {
+      "title": "Enkelttester",
+      "all": "Alle tester"
     }
   },
   "performance": {

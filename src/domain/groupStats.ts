@@ -1,5 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete } from '@/lib/store/localStore'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Was eine Gruppe an einer Station gemessen hat.
@@ -46,12 +47,14 @@ export function groupStats(
 ): GroupStats {
   const test = getTest(testSlug)
   const values: number[] = []
-  for (const athlete of athletes) {
+  const hits = athletes.flatMap((athlete) => {
     const hit = athlete.results.find(
       (r) => r.testSlug === testSlug && r.score != null && r.performedAt.slice(0, 10) === performedOn,
     )
-    if (hit?.score != null) values.push(hit.score)
-  }
+    return hit ? [hit] : []
+  })
+  // Am selben Tag nach zwei Anleitungen gemessen (älterer App-Stand): nicht mischen.
+  for (const hit of comparableByProtocol(hits)) values.push(hit.score as number)
 
   const empty: GroupStats = {
     testSlug,

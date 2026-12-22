@@ -79,9 +79,14 @@ export function FreeCatalogScreen() {
 
   return (
     <div data-testid="free-catalog">
-      <ScreenHeader eyebrow={t('start.title')} title={t('free.catalogTitle')} intro={t('free.catalogIntro')} />
-      <UnreviewedBanner />
-      {!plan ? (
+      <ScreenHeader eyebrow={t('start.title')} title={t('free.catalogTitle')} intro={plans.length > 0 ? t('free.catalogIntro') : undefined} />
+      {plans.length > 0 && <UnreviewedBanner />}
+      {plans.length === 0 ? (
+        <div data-testid="free-catalog-none">
+          <p className="text-[14px] text-ink-secondary">{t('free.catalogNone')}</p>
+          <Link to="/plan/frei/neu" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('start.build')}</Link>
+        </div>
+      ) : !plan ? (
         <ul className="divide-y divide-line border-y border-line">
           {plans.map((p) => (
             <li key={p.plan_id}>

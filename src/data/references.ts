@@ -1,8 +1,8 @@
 import type { ScoringDirection, Sex } from '@/types/domain'
 import { P_ANCHORS, type ReferenceBand, type ReferenceEntry, type WithheldReference } from './referenceModel'
 import { BASIS_REFERENCES, BASIS_WITHHELD } from './referencesBase'
-import { EXTENDED_REFERENCES, EXTENDED_WITHHELD } from './referencesExtended'
-import { HANDBOOK_REFERENCES } from './referencesHandbook'
+import { EXTENDED_WITHHELD } from './referencesExtended'
+import { WITHDRAWN_WITHHELD } from './referencesWithdrawn'
 
 /**
  * Referenzwerte aus publizierten Quellen.
@@ -61,198 +61,14 @@ export type {
   WithheldReference,
 } from './referenceModel'
 
-
-// --- Wiederkehrende Kohortenbezeichnungen -----------------------------------
-
-const CONTROLS = {
-  de: 'Nicht-athletische Erwachsene (Kontrollgruppe)',
-  en: 'Non-athletic adults (control group)',
-}
-const ACTIVE = {
-  de: 'Aktive gesunde Erwachsene, Ø 40 Jahre',
-  en: 'Active healthy adults, mean age 40',
-}
-const LAB_NOTE = {
-  de: 'Quelle misst im Labor (Spiroergometrie). Ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung und liegt systematisch daneben.',
-  en: 'The source measures in a laboratory (spiroergometry). A field estimate such as Cooper or beep test is an approximation and deviates systematically.',
-}
-
+/**
+ * Grundbestand. Nach der Quellenprüfung vom 22.12.2026 steht hier nur noch,
+ * was sie nicht beanstandet hat; alles übrige ist zurückgezogen und mit Grund
+ * in `referencesWithdrawn.ts` geführt. Griffkraft und SJFT kommen aus der
+ * Referenzbasis (`referencesBase.ts`).
+ */
 const BASE_REFERENCES: ReferenceEntry[] = [
-  // ======================= BEVÖLKERUNG =====================================
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: CONTROLS,
-    sex: 'male',
-    ageMin: 18,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 34.17,
-    sd: 2.75,
-    source: { study: 'VO2max Athletes vs Nonathletes (Kontrollgruppe)', n: null, license: 'published_values' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: CONTROLS,
-    sex: 'female',
-    ageMin: 18,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 24.15,
-    sd: 5.35,
-    source: { study: 'VO2max Athletes vs Nonathletes (Kontrollgruppe)', n: null, license: 'published_values' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: ACTIVE,
-    sex: 'all',
-    ageMin: 18,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 47.4,
-    sd: 6.0,
-    source: { study: 'VO2max-Schätzungsvergleich, aktive gesunde Erwachsene', n: 99, license: 'published_values' },
-    quality: 'B',
-  },
-  // Aerobe Kapazität nach Alter: das FRIEND-Register (Peterman et al. 2019)
-  // steht nur noch als Fundstelle in der Referenzbasis. Belegt waren dort nur
-  // zwei Dekaden, die vier dazwischen waren fortgeschrieben — das ist keine
-  // Norm, und die Nutzung der Tabelle ist nicht geklärt.
-
-  // Griffkraft: Perzentile aus der Referenzbasis (`referencesBase.ts`) —
-  // Dodds et al. 2014 bis 19 Jahre, Tomkinson et al. 2025 ab 20 nur zur
-  // Orientierung. Die früheren Gipfelwerte (Dodds) und die NIH-Toolbox-Anker
-  // sind entfernt: die einen ersetzt, die anderen ohne geklärte Nutzung.
-
-  // ======================= KAMPFSPORT ======================================
-  // SJFT: die Klassifikation steht jetzt in der Referenzbasis
-  // (Sterkowicz-Przybycień, Fukuda & Franchini 2019, Junioren und Senioren,
-  // `referencesBase.ts`). Die frühere Fassung mit zwei Grenzen und einem
-  // «mittleren Bereich» ist ersetzt.
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Judo — Reviewbandbreite', en: 'Judo — review range' },
-    disciplineIds: ['judo'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'bands',
-    bands: [
-      { upTo: 44, label: { de: 'Unter der Reviewbandbreite', en: 'Below the review range' } },
-      { upTo: 60, label: { de: 'Innerhalb der Reviewbandbreite', en: 'Within the review range' } },
-      { upTo: null, label: { de: 'Oberes Bandende (Elite)', en: 'Upper end (elite)' } },
-    ],
-    source: { study: 'Review Physical/Physiological Characteristics Judo', n: null, license: 'published_values' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'athlete',
-    cohortLabel: { de: 'BJJ — Reviewbandbreite', en: 'BJJ — review range' },
-    disciplineIds: ['bjj'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'bands',
-    bands: [
-      { upTo: 42, label: { de: 'Unter der Reviewbandbreite', en: 'Below the review range' } },
-      { upTo: 52, label: { de: 'Innerhalb der Reviewbandbreite', en: 'Within the review range' } },
-      { upTo: null, label: { de: 'Oberes Bandende (Elite)', en: 'Upper end (elite)' } },
-    ],
-    source: { study: 'Systematic Review BJJ', n: null, license: 'published_values' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
-  {
-    testSlug: 'grip_hang_time',
-    metricKey: 'durationSeconds',
-    cohort: 'athlete',
-    cohortLabel: {
-      de: 'BJJ hochklassig — statischer Gi-Griff',
-      en: 'High-level BJJ — static gi grip',
-    },
-    disciplineIds: ['bjj'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 54.4,
-    sd: 13.4,
-    source: { study: 'Review-Zitat aus Primärstudie, Gi Grip Endurance', n: null, license: 'published_values' },
-    quality: 'C',
-    protocolNote: {
-      de: 'Die Quelle hält am Judogi, dieser Test an der Reckstange. Der Vergleich ist deshalb nur grob — am Gi ist die Haltezeit üblicherweise kürzer.',
-      en: 'The source holds a judogi, this test uses a bar. The comparison is therefore rough — grip times on a gi are usually shorter.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'athlete',
-    cohortLabel: { de: 'MMA Elite', en: 'Elite MMA' },
-    disciplineIds: ['mma'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 63.23,
-    sd: 5.5,
-    source: { study: 'Anthropometric/Physiological Profile Elite MMA', n: null, license: 'published_values' },
-    quality: 'C',
-    protocolNote: LAB_NOTE,
-  },
-  {
-    testSlug: 'pull_up_max_reps',
-    metricKey: 'reps',
-    cohort: 'athlete',
-    cohortLabel: { de: 'MMA Elite', en: 'Elite MMA' },
-    disciplineIds: ['mma'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'bands',
-    // Die Quelle nennt den Mittelwert 11,2 und ein unteres Kohortenende bei
-    // 8–9, aber keine Streuung. Ohne SD kein Perzentil.
-    bands: [
-      { upTo: 8, label: { de: 'Unter dem Kohortenbereich', en: 'Below the cohort range' } },
-      { upTo: 11.2, label: { de: 'Im Kohortenbereich', en: 'Within the cohort range' } },
-      { upTo: null, label: { de: 'Über dem Kohortenmittel', en: 'Above the cohort mean' } },
-    ],
-    source: { study: 'Anthropometric/Physiological Profile Elite MMA, Chin-up-Test', n: null, license: 'published_values' },
-    quality: 'C',
-  },
-  {
-    testSlug: 'sprint_10m',
-    metricKey: 'durationSeconds',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Karate Elite (Kumite)', en: 'Elite karate (kumite)' },
-    disciplineIds: ['karate'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 1.97,
-    sd: 0.06,
-    source: { study: 'Maximal Strength/Sprint/Jump Study, Photozellen', n: null, license: 'published_values' },
-    quality: 'C',
-    protocolNote: {
-      de: 'Quelle misst mit Lichtschranken. Handgestoppte Zeiten fallen typischerweise 0,2–0,3 s schneller aus und sind nicht direkt vergleichbar.',
-      en: 'The source uses photocells. Hand-timed results are typically 0.2–0.3 s faster and not directly comparable.',
-    },
-  },
+  // Noch nicht gegen die Primärquelle geprüft (docs/referenzlizenzen.md).
   {
     testSlug: 'grip_strength',
     metricKey: 'gripKg',
@@ -268,97 +84,24 @@ const BASE_REFERENCES: ReferenceEntry[] = [
     source: { study: 'Fitness Assessment of Fencers', n: null, license: 'published_values' },
     quality: 'C',
   },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Pencak Silat, regionale Kaderathleten', en: 'Pencak silat, regional squad athletes' },
-    disciplineIds: ['pencak_silat'],
-    sex: 'all',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 49.63,
-    sd: 4.95,
-    source: { study: 'Regionale Studien (u. a. Bumi Siliwangi)', n: null, license: 'unclear' },
-    quality: 'C',
-  },
-
-  // ======================= AUSDAUER ========================================
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Distanzläuferinnen (Marathon)', en: 'Female distance runners (marathon)' },
-    disciplineIds: ['marathon', 'half_marathon'],
-    sex: 'female',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 56.5,
-    sd: 6.2,
-    source: { study: 'Marathon Performance in Female Distance Runners', n: 35, license: 'published_values' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
-
-  // ======================= RADSPORT ========================================
-  {
-    testSlug: 'ramp_test_bike',
-    metricKey: 'peakPowerW',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Trainierte Radsportler (maximale Rampenleistung)', en: 'Trained cyclists (maximal aerobic power)' },
-    disciplineIds: ['road_race', 'time_trial', 'track_cycling', 'mtb', 'gravel', 'triathlon_olympic', 'triathlon_70_3', 'triathlon_ironman'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 352,
-    sd: 49,
-    source: { study: 'Reliability/Validity FTP20', n: 22, license: 'published_values' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Die Quelle nennt die maximale Rampenleistung (MAP). Sie ist der Spitzenwert eines Stufentests und nicht die Schwellenleistung.',
-      en: 'The source reports maximal aerobic power (MAP), the peak of a ramp test — not threshold power.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Trainierte Radsportler', en: 'Trained cyclists' },
-    disciplineIds: ['road_race', 'time_trial', 'track_cycling', 'mtb', 'gravel'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 59.4,
-    sd: 5.6,
-    source: { study: 'Reliability/Validity FTP20', n: 22, license: 'published_values' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
 ]
 
 /**
- * Alle Referenzwerte: der Grundbestand, die zweitgelesene Referenzbasis und
- * die Ergänzungen aus der erweiterten Quelltabelle. Eine Liste, weil die
- * Auswertung nicht wissen muss, aus welcher Datei ein Eintrag stammt — die
- * Quelle steht am Eintrag. Die Reihenfolge trägt keine Bedeutung: die
- * Auswahl (`domain/referenceSelection.ts`) ordnet selbst.
+ * Alle Referenzwerte: der Grundbestand und die zweitgelesene Referenzbasis.
+ * Eine Liste, weil die Auswertung nicht wissen muss, aus welcher Datei ein
+ * Eintrag stammt — die Quelle steht am Eintrag. Die Reihenfolge trägt keine
+ * Bedeutung: die Auswahl (`domain/referenceSelection.ts`) ordnet selbst.
  */
-export const REFERENCES: ReferenceEntry[] = [
-  ...BASE_REFERENCES,
-  ...BASIS_REFERENCES,
-  ...EXTENDED_REFERENCES,
-  ...HANDBOOK_REFERENCES,
-]
+export const REFERENCES: ReferenceEntry[] = [...BASE_REFERENCES, ...BASIS_REFERENCES]
 
 /**
- * Belegte Normen ohne Fremdvergleich (Protokoll weicht ab, Lizenz offen).
+ * Normen ohne Fremdvergleich (Protokoll weicht ab, Lizenz offen, zurückgezogen).
  * Ohne Werte — die Auswahl nennt damit den Grund statt «keine Referenz».
  */
-export const WITHHELD_REFERENCES: WithheldReference[] = [...BASIS_WITHHELD, ...EXTENDED_WITHHELD]
+export const WITHHELD_REFERENCES: WithheldReference[] = [...BASIS_WITHHELD, ...EXTENDED_WITHHELD, ...WITHDRAWN_WITHHELD]
+
+// Protokoll vor Lizenz: ein Protokollunterschied bleibt, auch wenn die Lizenz geklärt wird.
+const GRUND_RANG: Record<WithheldReference['reason'], number> = { protocol: 0, license: 1, review: 2 }
 
 /** Passt eine gesperrte Norm auf diese Messung? Dieselben Regeln wie bei den Werten. */
 export function withheldFor(
@@ -378,8 +121,7 @@ export function withheldFor(
       age <= w.ageMax &&
       (!w.disciplineIds || (disciplineId != null && w.disciplineIds.includes(disciplineId))),
   )
-  // Protokoll vor Lizenz: ein Protokollunterschied bleibt, auch wenn die Lizenz geklärt wird.
-  return passend.sort((a, b) => (a.reason === b.reason ? (a.basisId < b.basisId ? -1 : 1) : a.reason === 'protocol' ? -1 : 1))[0] ?? null
+  return passend.sort((a, b) => GRUND_RANG[a.reason] - GRUND_RANG[b.reason] || (a.basisId < b.basisId ? -1 : 1))[0] ?? null
 }
 
 /**
@@ -456,17 +198,17 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
   {
     subject: 'US Army Fitness Test: Kreuzheben (Maximum Deadlift)',
     reason:
-      'Der Höchstwert von 350 lbs (158,8 kg) gilt für ein DREI-Wiederholungs-Maximum am Hex-Bar. Diese App führt das Einer-Maximum am Langhantel-Kreuzheben. Beide Zahlen heissen «Kreuzheben» und sind nicht dasselbe: ein Dreier-Maximum liegt rund zehn Prozent unter dem Einer-Maximum, und der Hex-Bar hebt das Ergebnis noch einmal. Der Bezugswert kommt, sobald die App das Dreier-Maximum als eigenen Test führt.',
+      'Der Höchstwert der Tabelle hängt von Altersklasse und Spalte ab und gilt für ein DREI-Wiederholungs-Maximum am Hex-Bar. Diese App führt das Einer-Maximum am Langhantel-Kreuzheben. Beide Zahlen heissen «Kreuzheben» und sind nicht dasselbe: ein Dreier-Maximum liegt rund zehn Prozent unter dem Einer-Maximum, und der Hex-Bar hebt das Ergebnis noch einmal. Der Bezugswert kommt, sobald die App das Dreier-Maximum als eigenen Test führt.',
   },
   {
     subject: 'Judogi-Klimmzug (isometrisch und dynamisch)',
     reason:
-      'Die Quelle nennt Fünf-Stufen-Tabellen, die vorliegende Zusammenfassung gibt davon nur die Excellent-Schwellen wieder (Kadetten 90 s isometrisch / 32 Wiederholungen, Junioren 76 s / 31). Ohne die übrigen Stufen bliebe eine Klassifikation, die nur «Excellent» und «alles andere» kennt — dafür fehlt der App ausserdem der Test.',
+      'Die Quelle nennt Fünf-Stufen-Tabellen (Agostinho et al. 2018), steht aber unter CC BY-NC und damit nicht in einer Produktnutzung. Der Test bleibt mit dir selbst vergleichbar.',
   },
   {
     subject: 'Karate KSAT und Taekwondo TAAA-Test',
     reason:
-      'Beide Tests sind validiert und ihre Kennwerte beziffert (KSAT: Ausbelastungszeit 896 ± 133 s). Die vorliegende Quelle beschreibt die Protokolle aber nicht in der Genauigkeit, die eine wiederholbare Anleitung braucht — und ein Test, dessen Ablauf zwei Menschen verschieden ausführen, misst die Ausführung statt der Leistung. Die VO2max-Werte der jeweiligen Kohorten sind übernommen.',
+      'Beide Tests sind validiert und ihre Kennwerte beziffert. Die vorliegende Quelle beschreibt die Protokolle aber nicht in der Genauigkeit, die eine wiederholbare Anleitung braucht — und ein Test, dessen Ablauf zwei Menschen verschieden ausführen, misst die Ausführung statt der Leistung.',
   },
   {
     subject: 'HYROX-Gesamtzeit und Triathlon-Zielzeiten',

@@ -63,17 +63,9 @@ const TABLES: [string, string, 'male' | 'female' | 'all', number, number, string
   ['special_judo_fitness_test', 'totalThrows', 'male', 18, 20, 'judo', [20, 22, 26, 28], 1],
   ['special_judo_fitness_test', 'sjft_index', 'male', 21, 120, 'judo', [10.47, 11.68, 14.22, 15.43], 0.01],
   ['special_judo_fitness_test', 'totalThrows', 'male', 21, 120, 'judo', [21, 23, 27, 29], 1],
-  ['*', 'vo2max_ml_kg_min', 'male', 16, 120, 'judo', [44, 60], 0.1],
-  ['*', 'vo2max_ml_kg_min', 'male', 16, 120, 'bjj', [42, 52], 0.1],
-  ['pull_up_max_reps', 'reps', 'male', 16, 120, 'mma', [8, 11.2], 0.1],
-  ['cooper_12min', 'distanceM', 'male', 20, 29, null, [1599, 2199, 2399, 2800], 1],
-  ['cooper_12min', 'distanceM', 'male', 30, 39, null, [1499, 1999, 2299, 2700], 1],
-  ['cooper_12min', 'distanceM', 'male', 40, 49, null, [1399, 1699, 2099, 2500], 1],
-  ['cooper_12min', 'distanceM', 'male', 50, 120, null, [1299, 1599, 1999, 2400], 1],
-  ['swim_css_test', 'css_pace_s_100m', 'all', 14, 120, 'freestyle', [85, 100, 120, 150], 0.1],
 ]
 
-test('Es gibt genau diese 12 Bandtabellen', () => {
+test('Es gibt genau diese 4 Bandtabellen', () => {
   expect(REFERENCES.filter((e) => e.method === 'bands').length).toBe(TABLES.length)
 })
 

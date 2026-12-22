@@ -22,7 +22,9 @@ const athlete = (id: string, name: string, results: number): StoredAthlete =>
     profile: { firstName: name },
     biometrics: [],
     assessments: [],
-    results: Array.from({ length: results }, (_, i) => ({ id: `${id}-r${i}` })),
+    results: Array.from({ length: results }, (_, i) => ({
+      id: `${id}-r${i}`, testSlug: 'cooper_12min', performedAt: '2026-01-01T00:00:00.000Z', values: {}, metrics: {}, score: null, createdAt: '2026-01-01T00:00:00.000Z',
+    })),
     archived: false,
     notes: '',
     focuses: [],

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
 import { PLAN_TEMPLATES } from '../src/data/planTemplates'
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { eligibleRules } from '../src/domain/trainingRules'
@@ -131,6 +131,7 @@ test.describe('Vorlagen: Taper und Rückkehr', () => {
 })
 
 test.describe('Vorlagen: Bildschirme', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   const prepare = async (page: import('@playwright/test').Page) => {
     await openDemo(page)
     await page.evaluate(() => {
@@ -175,7 +176,12 @@ test.describe('Vorlagen: Bildschirme', () => {
   test('Anpassen: fehlende Ausstattung streicht Plätze mit Grund, Übernehmen legt den Block an', async ({ page }) => {
     await prepare(page)
     await page.goto('/plan/vorlagen/grappling_gpp/anpassen', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('fit-sessions')).toContainText('Maximalkraft')
+    // Im Betrieb (`on`) ist die Regel ungeprüft: der Platz wird mit Grund gestrichen statt geplant.
+    if (PLAN_LIVE) {
+      await expect(page.getByTestId('fit-sessions')).not.toContainText('Maximalkraft')
+      await expect(page.getByTestId('fit-skipped')).toContainText('Maximalkraft')
+      await expect(page.getByTestId('fit-skipped')).not.toContainText('Ausstattung fehlt')
+    } else await expect(page.getByTestId('fit-sessions')).toContainText('Maximalkraft')
     await page.getByTestId('fit-equipment-weights').click()
     await expect(page.getByTestId('fit-skipped')).toContainText('Ausstattung fehlt')
     await expect(page.getByTestId('fit-sessions')).not.toContainText('Maximalkraft')

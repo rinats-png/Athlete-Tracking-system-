@@ -1,6 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import { changeReport } from '@/domain/change'
 import { assessQuality, isOutlier } from '@/domain/dataQuality'
+import { sameProtocol } from '@/domain/protocolMatch'
 import { isPersonalBest } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -60,7 +61,8 @@ export function flagsFor(result: StoredResult, history: StoredResult[]): Flag[] 
         r.testSlug === result.testSlug &&
         r.id !== result.id &&
         r.score != null &&
-        r.performedAt < result.performedAt,
+        r.performedAt < result.performedAt &&
+        sameProtocol(r, result),
     )
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
 

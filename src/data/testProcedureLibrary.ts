@@ -33,7 +33,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Drei Versuche pro Hand durchführen.", "Perform three attempts per hand."),
     ],
     timeSpec: bi("3–5 s je Versuch; 30–60 s Pause.", "3–5 s per attempt; 30–60 s rest."),
-    scoring: bi("Bestwert je Hand in kg. Allgemeine Quellenanker: Männer Peak-Median ~51 kg; Frauen ~31 kg; alters-/geschlechtsspezifische Norm verwenden. Allgemein: kg. Quellen: UK Peak M ~51 kg, F ~31 kg; NIH z.B. M 25–29 dominant 49,7 kg.", "Best value per hand in kg. General source anchors: men peak median ~51 kg; women ~31 kg; use the age-/sex-specific norm. General: kg. Sources: UK Peak M ~51 kg, F ~31 kg; NIH e.g. M 25–29 dominant 49.7 kg."),
+    scoring: bi("Bestwert je Hand in kg.", "Best value per hand in kg."),
   },
   countermovement_jump: {
     goal: bi("Vertikale Explosivkraft der unteren Extremitäten.", "Vertical explosive strength of the lower extremities."),
@@ -59,7 +59,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Drei Versuche.", "Three attempts."),
     ],
     timeSpec: bi("2 s Haltephase.", "2 s hold phase."),
-    scoring: bi("Sprunghöhe cm; Quellenanker Elite MMA 29,8±4,5 cm.", "Jump height in cm; source anchor elite MMA 29.8±4.5 cm."),
+    scoring: bi("Sprunghöhe in cm.", "Jump height in cm."),
   },
   sprint_10m: {
     goal: bi("Lineare Beschleunigungsleistung.", "Linear acceleration performance."),
@@ -71,7 +71,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("3 Versuche mit vollständiger Erholung.", "3 attempts with full recovery."),
     ],
     distanceSpec: bi("10,00 m Timing-Distanz.", "10.00 m timing distance."),
-    scoring: bi("Bestzeit s. Elite-Kumite-Quellenanker 1,97±0,06 s.", "Best time in s. Elite kumite source anchor 1.97±0.06 s."),
+    scoring: bi("Bestzeit in s.", "Best time in s."),
   },
   sprint_30m: {
     goal: bi("Lineare Sprintgeschwindigkeit.", "Linear sprint speed."),
@@ -82,7 +82,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("3 Versuche, vollständige Erholung.", "3 attempts, full recovery."),
     ],
     distanceSpec: bi("30 m.", "30 m."),
-    scoring: bi("Bestzeit s. Laufen: Bestzeit s. Quellen-Norm: M Excellent <4,0; Good 4,0–4,2; Average 4,3–4,4; Fair 4,5–4,6; Poor >4,6. F: <4,5; 4,5–4,6; 4,7–4,8; 4,9–5,0; >5,0. Rugby: 10-,20-,30-m-Splits.", "Best time s. Running: best time s. Source norm: M Excellent <4.0; Good 4.0–4.2; Average 4.3–4.4; Fair 4.5–4.6; Poor >4.6. F: <4.5; 4.5–4.6; 4.7–4.8; 4.9–5.0; >5.0. Rugby: 10-, 20-, 30-m splits."),
+    scoring: bi("Bestzeit in s. Rugby: Zwischenzeiten bei 10, 20 und 30 m.", "Best time in s. Rugby: 10-, 20-, 30-m splits."),
   },
   standing_broad_jump: {
     goal: bi("Horizontale Explosivkraft.", "Horizontal explosive strength."),
@@ -101,7 +101,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     prepare: [],
     valid: [],
     goal: bi("Judokaspezifische anaerobe/aerobe Leistungsfähigkeit; erfasst Würfe und Herzfrequenzreaktion.", "Judo-specific anaerobic/aerobic performance capacity; records throws and heart rate response."),
-    setup: bi("2 Judoka als Wurfpartner, Mattenfläche, drei markierte Positionen A–B–C mit je 6 m zwischen A und B sowie B und C, Pulsmessung, Timer.", "2 judoka as throwing partners, mat area, three marked positions A–B–C with 6 m each between A and B and between B and C, heart rate measurement, timer."),
+    setup: bi("2 Judoka als Wurfpartner, Mattenfläche, drei markierte Positionen A–B–C: die Partner bei A und C stehen 6 m auseinander, B liegt in der Mitte (je 3 m), Pulsmessung, Timer.", "2 judoka as throwing partners, mat area, three marked positions A–B–C: the partners at A and C stand 6 m apart, B is in the middle (3 m each), heart rate measurement, timer."),
     steps: [
       bi("Testperson steht bei B; Partner stehen bei A und C.", "Test subject stands at B; partners stand at A and C."),
       bi("15 s lang abwechselnd Ippon-seoi-nage zwischen A und C ausführen.", "Perform ippon-seoi-nage alternately between A and C for 15 s."),
@@ -113,10 +113,10 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Herzfrequenz unmittelbar nach Ende und nach 1 min erfassen.", "Record heart rate immediately after the end and after 1 min."),
     ],
     timeSpec: bi("15 s/10 s/30 s/10 s/30 s; HF zusätzlich nach 1 min.", "15 s/10 s/30 s/10 s/30 s; HR additionally after 1 min."),
-    distanceSpec: bi("6 m B–A und 6 m B–C.", "6 m B–A and 6 m B–C."),
+    distanceSpec: bi("3 m B–A und 3 m B–C (Partner 6 m auseinander).", "3 m B–A and 3 m B–C (partners 6 m apart)."),
     abort: [bi("Bauch-/Brustschmerz, Schwindel, Verletzung, unsichere Wurftechnik; ungültige Würfe nicht zählen.", "Abdominal/chest pain, dizziness, injury, unsafe throwing technique; do not count invalid throws.")],
     standardise: [bi("Standard-SJFT: 15 s + 30 s + 30 s, jeweils 10 s Pause; gleiche Partner, Matte, Technik und Distanz.", "Standard SJFT: 15 s + 30 s + 30 s, each with 10 s rest; same partners, mat, technique and distance.")],
-    scoring: bi("Gesamtwürfe; SJFT-Index = (HF direkt + HF nach 1 min) / Gesamtwürfe. Niedrigerer Index = besser. Quellenwerte: Junior m Excellent ≤10,40; Good 10,41–11,29; Regular 11,30–13,52; Poor 13,53–14,18; Very poor ≥14,19. Kadett m Excellent ≤11,15; Very poor ≥15,93.", "Total throws; SJFT index = (HR immediately + HR after 1 min) / total throws. Lower index = better. Source values: junior male Excellent ≤10.40; Good 10.41–11.29; Regular 11.30–13.52; Poor 13.53–14.18; Very poor ≥14.19. Cadet male Excellent ≤11.15; Very poor ≥15.93."),
+    scoring: bi("Gesamtwürfe; SJFT-Index = (HF direkt + HF nach 1 min) / Gesamtwürfe. Niedrigerer Index = besser.", "Total throws; SJFT index = (HR immediately + HR after 1 min) / total throws. Lower index = better."),
   },
   special_wrestling_fitness_test: {
     prepare: [],
@@ -133,7 +133,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Unsichere Wurftechnik, Verletzung, Partnerproblem; ungültige Würfe nicht zählen.", "Unsafe throwing technique, injury, partner problem; do not count invalid throws.")],
     standardise: [bi("Nur identische SWFT/SWPT-Variante vergleichen; gleiche Partnergewichte, Wurftechnik, Fläche und Zeitstruktur.", "Compare only identical SWFT/SWPT variants; same partner weights, throwing technique, area and time structure.")],
-    scoring: bi("Würfe und Index. Quellenklassifikation: Superior ≥35 Würfe / Index ≤9,6; Excellent 33–34 / 9,7–10,8; Very good 30–32 /10,9–12,0; Good 25–29 /12,1–14,5; Poor 23–24 /14,6–15,8; Very poor 20–22 /15,9–17,0; Bad ≤19 /≥17,1.", "Throws and index. Source classification: Superior ≥35 throws / index ≤9.6; Excellent 33–34 / 9.7–10.8; Very good 30–32 / 10.9–12.0; Good 25–29 / 12.1–14.5; Poor 23–24 / 14.6–15.8; Very poor 20–22 / 15.9–17.0; Bad ≤19 / ≥17.1."),
+    scoring: bi("Würfe und Index.", "Throws and index."),
   },
   punch_test_180s: {
     prepare: [],
@@ -166,7 +166,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Loslassen, technische Unfähigkeit fortzufahren, Schmerzen; Teilwiederholungen zählen nicht.", "Letting go, technical inability to continue, pain; partial repetitions do not count.")],
     standardise: [bi("Gleicher Judogi, gleiche Griffhöhe/-breite, vollständige Streckung unten, identische Wiederholungsdefinition.", "Same judogi, same grip height/width, full extension at the bottom, identical repetition definition.")],
-    scoring: bi("Maximale gültige Wiederholungen. Quellenanker: Kadett m Excellent ≥32; Junior m Excellent ≥31. BJJ (Gi Grip Dynamic Repetitions): Reps; höher = besser.", "Maximum valid repetitions. Source anchor: cadet male Excellent ≥32; junior male Excellent ≥31. BJJ (Gi Grip Dynamic Repetitions): reps; higher = better."),
+    scoring: bi("Maximale gültige Wiederholungen; höher = besser.", "Maximum valid repetitions; higher = better."),
   },
   judogi_chin_up_hold: {
     prepare: [],
@@ -184,7 +184,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     timeSpec: bi("Maximale Haltezeit.", "Maximum hold time."),
     abort: [bi("Kinn fällt unter Griffhöhe, Hand löst sich, externe Hilfe, Schmerz.", "Chin drops below grip height, hand releases, external help, pain.")],
     standardise: [bi("Gleicher Judogi, Griff, Ellenbogen-/Kinnstandard; keine zusätzliche Unterstützung.", "Same judogi, grip, elbow/chin standard; no additional support.")],
-    scoring: bi("Haltezeit in Sekunden. Quellenanker: Kadett m Excellent ≥90 s; Junior m Excellent ≥76 s. BJJ (Gi Grip Endurance): Haltezeit s. Quellenband High-Level etwa 40–62 s; erfahren 41–45 s; Anfänger etwa 28–36 s.", "Hold time in seconds. Source anchor: cadet male Excellent ≥90 s; junior male Excellent ≥76 s. BJJ (Gi Grip Endurance): hold time in s. Source range high-level about 40–62 s; experienced 41–45 s; beginners about 28–36 s."),
+    scoring: bi("Haltezeit in Sekunden.", "Hold time in seconds."),
   },
   chin_up_max_reps: {
     prepare: [],
@@ -200,7 +200,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Teil-ROM, Kipping, Loslassen.", "Partial ROM, kipping, letting go.")],
     standardise: [bi("Griffbreite und Kipping-Regel konstant; App-Standard: kein Kipping.", "Keep grip width and kipping rule constant; app standard: no kipping.")],
-    scoring: bi("Reps. Elite-Kohortenanker 11,2; unteres Kohortenende ca. 8–9.", "Reps. Elite cohort anchor 11.2; lower end of the cohort approx. 8–9."),
+    scoring: bi("Gültige Wiederholungen.", "Valid repetitions."),
   },
   mcgill_flexor_endurance: {
     prepare: [],
@@ -337,7 +337,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     timeSpec: bi("Bis Ausbelastung.", "Until exhaustion."),
     abort: [bi("Medizinische Abbruchkriterien, freiwillige Erschöpfung.", "Medical stopping criteria, voluntary exhaustion.")],
     standardise: [bi("Modus und Rampenprotokoll nicht wechseln; gleiche Kalibrierung.", "Do not change mode and ramp protocol; same calibration.")],
-    scoring: bi("BJJ: ml/kg/min. Quellenband BJJ ca. 42–52. MMA: ml/kg/min; Quellen: 63,23±5,50 in einer Elitekohorte, weitere Kohorten ca. 48,1–60; obere Werte ~68–69. Laufband: ml/kg/min. FRIEND z.B. M 20–29 44,5; 40–49 39,0; 60–69 34,1; F 33,9 /28,9 /22,6. Radfahren: ml/kg/min; trainiert ca. 50–60, Elite bis ~80–90+ laut Quellenband.", "BJJ: ml/kg/min. BJJ source range approx. 42–52. MMA: ml/kg/min; sources: 63.23±5.50 in an elite cohort, other cohorts approx. 48.1–60; upper values ~68–69. Treadmill: ml/kg/min. FRIEND e.g. M 20–29 44.5; 40–49 39.0; 60–69 34.1; F 33.9 /28.9 /22.6. Cycling: ml/kg/min; trained approx. 50–60, elite up to ~80–90+ per source range."),
+    scoring: bi("VO2max in ml/kg/min.", "VO2max in ml/kg/min."),
   },
   ksat_karate: {
     prepare: [],
@@ -354,7 +354,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     timeSpec: bi("Bis Erschöpfung; Quelle: mittlere TTE ~896 s.", "Until exhaustion; source: mean TTE ~896 s."),
     abort: [bi("Tempo mehrfach verfehlt, Technik nicht mehr regelkonform, medizinischer Abbruch.", "Pace missed repeatedly, technique no longer compliant with the rules, medical stop.")],
     standardise: [bi("Nur identisches KSAT-Protokoll; gleiche Technikfolge, Fläche und Audiodatei.", "Identical KSAT protocol only; same technique sequence, area and audio file.")],
-    scoring: bi("Time to exhaustion. Quellenanker 896±133 s; HRpeak ≥99% HRmax; Laktat 6,23±1,03 mmol/L; VO2max 53,0±6,6.", "Time to exhaustion. Source anchor 896±133 s; HRpeak ≥99% HRmax; lactate 6.23±1.03 mmol/L; VO2max 53.0±6.6."),
+    scoring: bi("Zeit bis zur Erschöpfung.", "Time to exhaustion."),
   },
   force_velocity_jump_profile: {
     prepare: [],
@@ -483,7 +483,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     timeSpec: bi("12:00 min.", "12:00 min."),
     distanceSpec: bi("Maximale Distanz.", "Maximum distance."),
-    scoring: bi("Distanz m. M 20–29: Excellent >2800, Good 2400–2800, Average 2200–2399, Fair 1600–2199, Poor <1600. F 20–29: >2700, 2200–2700, 1800–2199, 1500–1799, <1500.", "Distance m. M 20–29: Excellent >2800, Good 2400–2800, Average 2200–2399, Fair 1600–2199, Poor <1600. F 20–29: >2700, 2200–2700, 1800–2199, 1500–1799, <1500."),
+    scoring: bi("Distanz in m.", "Distance in m."),
   },
   sprint_20m: {
     goal: bi("Beschleunigungsleistung über 20 m.", "Acceleration performance over 20 m."),
@@ -516,7 +516,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("FTP-Schätzung = 95% der 20-min-Durchschnittsleistung.", "FTP estimate = 95% of the 20-min average power."),
     ],
     timeSpec: bi("20:00 min Testintervall.", "20:00 min test interval."),
-    scoring: bi("FTP W und W/kg. Praxisanker Quelle: Cat C <2,625; B <3,36; A 4,20–4,59; Pro Conti 5,8–6,4; World Tour ≥6,4 W/kg.", "FTP W and W/kg. Practice anchor source: Cat C <2.625; B <3.36; A 4.20–4.59; Pro Conti 5.8–6.4; World Tour ≥6.4 W/kg."),
+    scoring: bi("FTP in W und W/kg.", "FTP in W and W/kg."),
   },
   wingate_30s: {
     goal: bi("Anaerobe Peak- und Mean-Power sowie Fatigue.", "Anaerobic peak and mean power as well as fatigue."),
@@ -557,7 +557,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     timeSpec: bi("Protokollabhängig.", "Protocol-dependent."),
     abort: [bi("Kadenz mehrfach unter Schwelle, medizinischer Abbruch.", "Cadence repeatedly below threshold, medical stop.")],
     standardise: [bi("Stufenlänge, Leistungsinkrement, Kadenzregel identisch.", "Stage length, power increment, cadence rule identical.")],
-    scoring: bi("MAP W und W/kg; Quellenkohorte 352±49 W.", "MAP W and W/kg; source cohort 352±49 W."),
+    scoring: bi("MAP in W und W/kg.", "MAP in W and W/kg."),
   },
   swim_css_test: {
     prepare: [],
@@ -574,7 +574,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     distanceSpec: bi("400 m und 200 m.", "400 m and 200 m."),
     abort: [bi("Falsche Distanz, Timingfehler, Stilwechsel.", "Wrong distance, timing error, stroke change.")],
     standardise: [bi("Gleiches Becken, Startart, Schwimmstil und Timing.", "Same pool, start type, swimming stroke and timing.")],
-    scoring: bi("CSS = (T400 − T200) / 2 in s/100 m. Quellenbänder: Elite 1:10–1:25; Advanced 1:25–1:40; Intermediate 1:40–2:00; Improver 2:00–2:30; Beginner ≥2:30.", "CSS = (T400 − T200) / 2 in s/100 m. Source ranges: Elite 1:10–1:25; Advanced 1:25–1:40; Intermediate 1:40–2:00; Improver 2:00–2:30; Beginner ≥2:30."),
+    scoring: bi("CSS = (T400 − T200) / 2 in s/100 m.", "CSS = (T400 − T200) / 2 in s/100 m."),
   },
   swim_incremental: {
     prepare: [],
@@ -1062,7 +1062,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     timeSpec: bi("Aktuelle AFT-Zeitvorgabe speichern.", "Save the current AFT time limit."),
     abort: [bi("No-reps bei Technikfehler.", "No-reps for technique errors.")],
     standardise: [bi("Aktuelle AFT-Technik und Zeitvorgabe verwenden.", "Use the current AFT technique and time limit.")],
-    scoring: bi("Reps/Score; Quellenanker 61 Reps als Maximalwert in damaliger Tabelle.", "Reps/score; source anchor 61 reps as maximum value in the table at the time."),
+    scoring: bi("Wiederholungen/Punktzahl.", "Reps/score."),
   },
   sprint_drag_carry: {
     prepare: [],
@@ -1079,7 +1079,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     distanceSpec: bi("25-m-Bahn mit mehreren Hin-/Rückabschnitten.", "25-m lane with several out-and-back sections."),
     abort: [bi("Falsche Reihenfolge/Last/Distanz.", "Wrong order/load/distance.")],
     standardise: [bi("Offizielle Lasten, 25-m-Bahn und Reihenfolge.", "Official loads, 25 m lane and order.")],
-    scoring: bi("Zeit; Quellenanker 1:30 für Maximalwert.", "Time; source anchor 1:30 for maximum value."),
+    scoring: bi("Gesamtzeit.", "Total time."),
   },
   plank_hold: {
     goal: bi("Isometrische Rumpfkraftausdauer.", "Isometric core strength endurance."),
@@ -1091,7 +1091,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Zeit stoppen bei Abbruch/Regelverletzung.", "Stop the time on abort/rule violation."),
     ],
     timeSpec: bi("Bis maximaler Score bzw. Abbruch.", "Until maximum score or abort."),
-    scoring: bi("Haltezeit/Score; Quellenanker 3:35 Maximalwert.", "Hold time/score; source anchor 3:35 maximum value."),
+    scoring: bi("Haltezeit/Punktzahl.", "Hold time/score."),
   },
   run_2_mile: {
     goal: bi("Aerobe Laufleistung über zwei Meilen.", "Aerobic running performance over two miles."),
@@ -1101,7 +1101,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Gesamtzeit erfassen.", "Record the total time."),
     ],
     distanceSpec: bi("2 mi = 3.218,688 m.", "2 mi = 3,218.688 m."),
-    scoring: bi("Zeit/Score; Quellenanker 13:25 Maximalwert in damaliger Tabelle.", "Time/score; source anchor 13:25 maximum value in the table of that time."),
+    scoring: bi("Zeit/Punktzahl.", "Time/score."),
   },
   isometric_mid_thigh_pull: {
     prepare: [],
@@ -1146,7 +1146,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Ungültige Wiederholung oder medizinischer Abbruch.", "Invalid repetition or medical abort.")],
     standardise: [bi("Nur aktuelle offizielle AFT-Regeln/Scoringtabellen verwenden.", "Use only current official AFT rules/scoring tables.")],
-    scoring: bi("Last/Score. Quellenanker Maximalwert 350 lb.", "Load/score. Source anchor maximum value 350 lb."),
+    scoring: bi("Last/Punktzahl.", "Load/score."),
   },
 }
 

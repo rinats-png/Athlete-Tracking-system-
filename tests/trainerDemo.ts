@@ -16,8 +16,8 @@ import { resetState } from './helpers'
  * deren Werte so gesetzt sind, dass jede Aussage der Flächen einmal vorkommt:
  *
  *  - Kraftausdauer: Alex trägt seine Demowerte, die vier anderen 58 % und
- *    60 % davon (bei «weniger ist besser» umgekehrt) → vier von fünf unter der
- *    Anforderung, ein Muster der Gruppe;
+ *    60 % davon (bei «weniger ist besser» umgekehrt). Ohne geprüfte
+ *    Referenz bleibt die Achse «ohne Referenz»;
  *  - Griffkraft-Reihen für den Nachweis: Jonas mit einem Sprung über die
  *    eigene Streuung (belegte Verbesserung), Tim mit einem Abfall (belegter
  *    Rückgang), Mira ohne Veränderung (innerhalb der Schwankung), Ole mit nur

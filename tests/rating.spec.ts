@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { RATING_THRESHOLDS, rateResult, ratingFromPercentile } from '../src/domain/rating'
+import { withReference } from './referenceFixture'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { revisedVersionOf } from '../src/domain/protocolRevision'
 
 /**
  * Die Einordnung Schwach → Durchschnitt → Gut → Sehr gut → Elite.
@@ -23,6 +25,7 @@ const result = (
     values,
     metrics,
     score: Object.values(values)[0] ?? null,
+    protocol: { version: revisedVersionOf(testSlug), invalidAttempts: [] },
     bodyWeightKg: 78,
     ageYears: 28,
     sex: 'male',
@@ -49,38 +52,32 @@ test.describe('Einordnung', () => {
   })
 
   test('Mittelwert der Athletenkohorte ergibt «Gut» an der Grenze zu Durchschnitt', () => {
-    // MMA: VO₂max 55,5 ± 7,3 (Schick et al. 2010). Der Mittelwert ist P50 —
-    // die Untergrenze von «Gut».
-    //
-    // Vorher stand hier die ältere Elitekohorte mit 63,23 ± 5,50. Sie gibt es
-    // weiterhin, sie steht als zweiter Vergleich daneben; führend ist jetzt
-    // die benannte Studie mit Datenqualität B statt C.
-    const rating = rateResult(
-      result('cooper_12min', { distanceM: 3000 }, { vo2max_ml_kg_min: 55.5 }),
-      male(['mma']),
-    )
-    expect(rating.basis).toBe('percentile')
-    expect(rating.level).toBe('good')
-    expect(rating.comparison?.entry.cohort).toBe('athlete')
-    expect(rating.metricKey).toBe('vo2max_ml_kg_min')
-    // Die Bevölkerungsreferenz bleibt als Alternative erhalten (§17).
-    expect(rating.alternatives.some((c) => c.entry.cohort === 'population')).toBe(true)
+    // Der Mittelwert ist P50 — die Untergrenze von «Gut».
+    withReference({ testSlug: '*', metricKey: 'vo2max_ml_kg_min', method: 'mean_sd', mean: 50, sd: 5 }, () => {
+      const rating = rateResult(result('cooper_12min', { distanceM: 3000 }, { vo2max_ml_kg_min: 50 }), male(['mma']))
+      expect(rating.basis).toBe('percentile')
+      expect(rating.level).toBe('good')
+      expect(rating.comparison?.entry.cohort).toBe('athlete')
+      expect(rating.metricKey).toBe('vo2max_ml_kg_min')
+    })
   })
 
   test('zwei Standardabweichungen über dem Athletenmittel sind Elite, zwei darunter schwach', () => {
-    // 55,5 ± 7,3 → zwei Standardabweichungen sind 70,1 und 40,9.
-    const high = rateResult(result('cooper_12min', { distanceM: 3500 }, { vo2max_ml_kg_min: 70.1 }), male(['mma']))
-    const low = rateResult(result('cooper_12min', { distanceM: 2000 }, { vo2max_ml_kg_min: 40.9 }), male(['mma']))
-    expect(high.level).toBe('elite')
-    expect(low.level).toBe('weak')
+    withReference({ testSlug: '*', metricKey: 'vo2max_ml_kg_min', method: 'mean_sd', mean: 50, sd: 5 }, () => {
+      const high = rateResult(result('cooper_12min', { distanceM: 3500 }, { vo2max_ml_kg_min: 60.1 }), male(['mma']))
+      const low = rateResult(result('cooper_12min', { distanceM: 2000 }, { vo2max_ml_kg_min: 39.9 }), male(['mma']))
+      expect(high.level).toBe('elite')
+      expect(low.level).toBe('weak')
+    })
   })
 
   test('bei «kleiner ist besser» ist der schnellere Wert die bessere Stufe', () => {
-    // Karate-Sprint 10 m: 1,97 ± 0,06 s. 1,84 s liegt mehr als zwei SD besser.
-    const fast = rateResult(result('sprint_10m', { durationSeconds: 1.84 }), male(['karate']))
-    const slow = rateResult(result('sprint_10m', { durationSeconds: 2.12 }), male(['karate']))
-    expect(fast.level).toBe('elite')
-    expect(slow.level).toBe('weak')
+    withReference({ testSlug: 'sprint_10m', metricKey: 'durationSeconds', method: 'mean_sd', mean: 2, sd: 0.1 }, () => {
+      const fast = rateResult(result('sprint_10m', { durationSeconds: 1.79 }), male(['mma']))
+      const slow = rateResult(result('sprint_10m', { durationSeconds: 2.21 }), male(['mma']))
+      expect(fast.level).toBe('elite')
+      expect(slow.level).toBe('weak')
+    })
   })
 
   test('publizierte Bänder ergeben eine Stufe, ohne ein Perzentil zu erfinden', () => {
@@ -97,9 +94,11 @@ test.describe('Einordnung', () => {
   })
 
   test('die Athletenkohorte der eigenen Sportart trägt die Stufe, nicht die Bevölkerung', () => {
-    const rating = rateResult(result('cooper_12min', { distanceM: 3000 }, { vo2max_ml_kg_min: 55 }), male(['judo']))
+    const rating = rateResult(result('grip_strength', { gripKg: 43 }), male(['fencing']))
     expect(rating.comparison?.entry.cohort).toBe('athlete')
-    expect(rating.comparison?.entry.disciplineIds).toContain('judo')
+    expect(rating.comparison?.entry.disciplineIds).toContain('fencing')
+    // Die Bevölkerungsreferenz bleibt als Alternative erhalten (§17).
+    expect(rating.alternatives.some((c) => c.entry.cohort === 'population')).toBe(true)
   })
 
   test('Griffkraft Erwachsener: Perzentil nur zur Orientierung, keine Stufe', () => {

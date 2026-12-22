@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { estimateOneRepMax, vo2maxFromCooper } from '../src/lib/metrics'
 import { lookupPercentile } from '../src/domain/benchmark'
 import { radarProfile } from '../src/lib/scoring'
+import { VO2_POPULATION, withReference } from './referenceFixture'
 import type { StoredResult } from '../src/lib/store/localStore'
 
 /**
@@ -53,9 +54,9 @@ test.describe('Perzentil nur aus belegten Referenzen', () => {
   })
 
   test('eine belegte Referenz liefert eines', () => {
-    // VO2max: mean_sd der nicht-athletischen Kontrollgruppe.
+    // Eine Kohorte mit Mittelwert und Streuung (erfunden, siehe Fixture).
     const value = result('cooper_12min', { distanceM: 2800 }, { vo2max_ml_kg_min: 45 })
-    const percentile = lookupPercentile(value)
+    const percentile = withReference(VO2_POPULATION, () => lookupPercentile(value))
     expect(percentile).not.toBeNull()
     expect(percentile!).toBeGreaterThan(50)
   })
@@ -69,12 +70,14 @@ test.describe('Perzentil nur aus belegten Referenzen', () => {
 
   test('ohne passende Kohorte gibt es kein Perzentil', () => {
     // Die Griffkraft-Referenzen sind nach Geschlecht getrennt: ohne Angabe
-    // passt keine. Bei der VO2max gibt es eine neutrale Kohorte, dort bleibt
-    // die Antwort erhalten — das ist der Unterschied zwischen «keine Daten»
+    // passt keine. Gibt es eine neutrale Kohorte, bleibt die
+    // Antwort erhalten — das ist der Unterschied zwischen «keine Daten»
     // und «Daten, die für dich nicht gelten».
     expect(lookupPercentile(result('grip_strength', { gripKg: 50 }, {}, { sex: null }))).toBeNull()
     expect(
-      lookupPercentile(result('cooper_12min', { distanceM: 2800 }, { vo2max_ml_kg_min: 45 }, { sex: null })),
+      withReference(VO2_POPULATION, () =>
+        lookupPercentile(result('cooper_12min', { distanceM: 2800 }, { vo2max_ml_kg_min: 45 }, { sex: null })),
+      ),
     ).not.toBeNull()
   })
 })

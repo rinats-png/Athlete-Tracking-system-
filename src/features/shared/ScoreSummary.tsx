@@ -23,6 +23,11 @@ export function ScoreSummary({ score, axes }: { score: PerformanceScore; axes: R
         <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
           {t('score.tooFew', { count: missingAxesForScore(axes) })}
         </p>
+        {score.otherBasisAxes > 0 && (
+          <p className="mt-1 text-[12px] text-ink-muted" data-testid="score-other-basis">
+            {t('score.otherBasis', { count: score.otherBasisAxes, groups: score.basisCount })}
+          </p>
+        )}
         {score.measuredWithoutReference > 0 && (
           <p className="mt-1 text-[12px] text-ink-muted">
             {t('score.measuredWithoutReference', { count: score.measuredWithoutReference })}
@@ -34,7 +39,7 @@ export function ScoreSummary({ score, axes }: { score: PerformanceScore; axes: R
 
   return (
     <div className="px-4 py-4">
-      <span className="label-tag">{t('score.title')}</span>
+      <span className="label-tag">{t('score.title')}{score.provisional && ` · ${t('score.provisional')}`}</span>
       <div className="mt-1 flex items-baseline gap-3">
         <span className="readout text-[44px] leading-none font-light tabular-nums">
           {formatNumber(score.value, locale, 0)}
@@ -50,6 +55,11 @@ export function ScoreSummary({ score, axes }: { score: PerformanceScore; axes: R
         />
       </div>
       <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">{t('score.caveat')}</p>
+      {score.otherBasisAxes > 0 && (
+        <p className="mt-1 text-[12px] text-ink-muted" data-testid="score-other-basis">
+          {t('score.otherBasis', { count: score.otherBasisAxes, groups: score.basisCount })}
+        </p>
+      )}
       {score.measuredWithoutReference > 0 && (
         <p className="mt-1 text-[12px] text-ink-muted">
           {t('score.measuredWithoutReference', { count: score.measuredWithoutReference })}

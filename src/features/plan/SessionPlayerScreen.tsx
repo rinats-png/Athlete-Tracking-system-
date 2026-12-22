@@ -24,6 +24,7 @@ import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
 import { measuredMinutes, validMinutes } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
+import { mergeHr, parseHrSummary, parseIntervalTimer } from '@/domain/workoutResume'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { announce, cueDone, cueRest, cueWork, unlockCues } from '@/lib/workoutCues'
@@ -123,7 +124,7 @@ export function SessionPlayerScreen() {
   const elsewhere = auto && (plan?.target === 'run' || plan?.target === 'clock')
   // Geplante Dauer: über drei Stunden verschiebt sie das automatische Sichern (domain/activeWorkout.ts).
   const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: !elsewhere, plannedMin: session?.plannedDurationMin ?? null })
-  const saved = run.workout?.data as { logger?: SetLoggerState; sets?: SetLogEntry[]; finish?: unknown } | null
+  const saved = (run.workout ?? run.parked)?.data as { logger?: SetLoggerState; sets?: SetLogEntry[]; finish?: unknown; timer?: unknown; hr?: unknown } | null
   const [initial] = useState<SetLoggerState | null>(() => saved?.logger ?? null)
   /**
    * Abschlussangaben im Zwischenstand (R11.6): Anstrengung, Dauer, Rückmeldung
@@ -133,16 +134,23 @@ export function SessionPlayerScreen() {
    */
   const restoreFinish = useRef<FinishDraft | null>(finishDraftOf(saved?.finish))
   const lastFinish = useRef<FinishDraft>(restoreFinish.current ?? EMPTY_FINISH)
-  const lastLogged = useRef<{ logger: SetLoggerState; sets: SetLogEntry[] } | null>(saved?.logger ? { logger: saved.logger, sets: saved.sets ?? [] } : null)
+  // Sätze vor Lauf oder Uhr (gemischte Einheit): dann gilt die eigene Laufzeit, nicht die des Laufs.
+  const [hadSets] = useState(() => (saved?.sets?.length ?? 0) > 0)
+  // Intervalluhr und Puls aus dem Zwischenstand, je einmal für die Einheit, mit der geöffnet wurde.
+  const restored = useRef({ session: session?.id, timer: saved?.timer, hr: parseHrSummary(saved?.hr) })
 
   const steps = useMemo(() => (session ? stepsOf(session) : []), [session])
   const [step, setStep] = useState(0)
   const [running, setRunning] = useState(false)
   const [remaining, setRemaining] = useState(0)
   const endAt = useRef(0)
+  // Uhr in diesem Durchgang benutzt: erst dann gehört ihr Stand in den Zwischenstand.
+  const timerUsed = useRef(false)
     const [rpe, setRpe] = useState<number | null>(() => restoreFinish.current?.rpe ?? null)
   const [minutes, setMinutes] = useState<number | null>(() => restoreFinish.current?.minutes ?? null)
-  const [hr, setHr] = useState<HrSummary | null>(null)
+  const [liveHr, setHr] = useState<HrSummary | null>(null)
+  const priorHr = session?.id === restored.current.session ? restored.current.hr : null
+  const hr = mergeHr(priorHr, liveHr)
   const [feedback, setFeedback] = useState<number | null>(() => restoreFinish.current?.feedback ?? null)
   const [pain, setPain] = useState(() => restoreFinish.current?.pain ?? false)
   // Vollbild der Intervalle (Ansatz A): öffnet beim Start, ✕ führt zurück in die Einheit.
@@ -159,7 +167,7 @@ export function SessionPlayerScreen() {
 
   // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
   const location = useLocation()
-  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null; hr?: { avg: number; max: number } | null } } | null)?.fromWorkout ?? null
+  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null; hr?: HrSummary | null } } | null)?.fromWorkout ?? null
   // Mit `auto=1` einmal je Öffnen starten — bei Kraft erst, wenn die Übungsdatenbank weiß, welche Übung eine Last trägt.
   useEffect(() => {
     if (!auto || begun.current || !session || !plan || fromWorkout) return
@@ -171,18 +179,22 @@ export function SessionPlayerScreen() {
 
   useEffect(() => {
     if (!fromWorkout) return
-    setMinutes(fromWorkout.durationMin)
+    if (!hadSets) setMinutes(fromWorkout.durationMin)
     setRpe(fromWorkout.rpe)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key])
 
   useEffect(() => {
-    setStep(0)
-    setRunning(false)
-    setRemaining(steps[0]?.seconds ?? 0)
+    const timer = session?.id === restored.current.session ? parseIntervalTimer(restored.current.timer, steps.length) : null
+    // Lief die Uhr, holt der Takt die verstrichene Zeit nach (feste Zeitpunkte).
+    if (timer?.endAt != null) endAt.current = timer.endAt
+    timerUsed.current = timer != null
+    setStep(timer?.step ?? 0)
+    setRunning(timer?.endAt != null)
+    setRemaining(timer ? (timer.endAt != null ? Math.max(0, (timer.endAt - Date.now()) / 1000) : timer.remaining) : (steps[0]?.seconds ?? 0))
     // Leer = die gemessene Dauer (steht als Platzhalter im Feld). Beim
     // Fortsetzen nach dem Neuladen die gesicherte Angabe — einmal.
-    setMinutes(restoreFinish.current?.minutes ?? null)
+    setMinutes(restoreFinish.current?.minutes ?? (!hadSets ? (fromWorkout?.durationMin ?? null) : null))
     restoreFinish.current = null
     setHr(null)
   }, [session?.id, steps])
@@ -194,7 +206,7 @@ export function SessionPlayerScreen() {
     const finish: FinishDraft = { rpe, minutes, feedback, pain }
     if (JSON.stringify(finish) === JSON.stringify(lastFinish.current)) return
     lastFinish.current = finish
-    if (run.workout) run.setData({ ...(lastLogged.current ?? {}), finish })
+    run.mergeData({ finish })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rpe, minutes, feedback, pain])
 
@@ -231,6 +243,20 @@ export function SessionPlayerScreen() {
     }, 250)
     return () => clearInterval(id)
   }, [running, steps, step])
+
+  // Intervalluhr in den Zwischenstand: bei Start, Halt und Schrittwechsel. Unberührt wird nichts geschrieben.
+  useEffect(() => {
+    // Auch das Ende einer Ein-Schritt-Uhr zählt: sonst liefe sie nach dem Neuladen erneut ab.
+    if (running || step > 0) timerUsed.current = true
+    if (steps.length === 0 || !timerUsed.current) return
+    run.mergeData({ timer: { step, remaining, endAt: running ? endAt.current : null } }, false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, step, running ? 0 : remaining])
+
+  useEffect(() => {
+    if (liveHr) run.mergeData({ hr: mergeHr(priorHr, liveHr) }, false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveHr])
 
   if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
   if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
@@ -333,7 +359,8 @@ export function SessionPlayerScreen() {
   const durationMin = minutes ?? (run.workout ? measuredMinutes(run.workout, run.now) : null)
   const minutesProblem = durationMin == null ? 'player.minutesMissing' : validMinutes(durationMin) ? null : 'player.minutesInvalid'
   // Puls vom Gurt hier, sonst der aus dem Lauf, der für diese Einheit lief.
-  const pulse = hr ?? fromWorkout?.hr ?? null
+  // Beides (gemischte Einheit): nach Zahl der Werte zusammengeführt.
+  const pulse = mergeHr(hr, fromWorkout?.hr ?? null)
 
   const done = () => {
     if (rpe == null || durationMin == null || minutesProblem) return
@@ -435,8 +462,7 @@ export function SessionPlayerScreen() {
               setLog(next)
               setOpenSets(Object.values(next.logger.rows).flat().filter((r) => !r.done).length)
               // Die erfassten Sätze stehen mit im Zwischenstand: gesichert, falls die Einheit vergessen wird (A8).
-              lastLogged.current = { logger: next.logger, sets: next.sets }
-              if (run.workout) run.setData({ logger: next.logger, sets: next.sets, finish: lastFinish.current })
+              run.mergeData({ logger: next.logger, sets: next.sets })
             }}
           />
           <SessionWhy session={session} block={block} />

@@ -1,3 +1,4 @@
+import { comparableResults } from '@/domain/change'
 import { useMemo } from 'react'
 import { ScrollRegion } from '@/features/coach/ScrollRegion'
 import { Link, useParams } from 'react-router-dom'
@@ -9,6 +10,8 @@ import { TrendChart } from '@/components/charts/TrendChart'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
+import { PersonalComparisonBlock } from '@/features/shared/PersonalComparison'
+import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -59,7 +62,8 @@ export function TestDetailScreen() {
   const { test } = model
   const latest = history[0] ?? null
   const rating = latest ? rateResult(latest, context) : null
-  const points = [...history].reverse().map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
+  const comparable = comparableResults(data.results, slug ?? '')
+  const points = comparable.map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
 
   return (
     <>
@@ -224,6 +228,7 @@ export function TestDetailScreen() {
                 {rating && !rating.level && (
                   <p className="mt-2 text-[12px] text-ink-secondary">{t(`rating.gap.${rating.gap ?? 'no_reference'}`)}</p>
                 )}
+                <PersonalComparisonBlock results={data.results} result={latest} noNorm={!rating?.comparison} className="mt-4 border-t border-line pt-3" />
                 <Button asChild variant="outline" size="sm" className="mt-3">
                   <Link to={`/ergebnis/${latest.id}`}>{t('testInfo.seeResult')}</Link>
                 </Button>
@@ -239,6 +244,7 @@ export function TestDetailScreen() {
                 <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
                   <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
                 </div>
+                <ExcludedNote results={history} comparable={comparable} className="px-2 pt-2 text-[11px] text-ink-muted" />
               </div>
               <Button asChild variant="ghost" size="sm" className="m-2">
                 <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>

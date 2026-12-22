@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import { lookupCandidate } from '@/domain/benchmark'
-import { isModelPercentile, ratingContextOf } from '@/domain/referenceSelection'
+import { isModelPercentile, ratingContextOf, subjectOf } from '@/domain/referenceSelection'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { assessQuality } from '@/domain/dataQuality'
 import type { AppLocale } from '@/types/domain'
@@ -76,7 +76,8 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
     .map((result) => {
       const test = getTest(result.testSlug)
       const quality = assessQuality(result)
-      const reference = lookupCandidate(result, ratingContextOf(data.profile))
+      const context = ratingContextOf(data.profile)
+      const reference = lookupCandidate(result, context)
       return [
         result.id,
         result.assessmentId ?? '',
@@ -90,13 +91,14 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         test?.primaryUnit ?? '',
         test?.direction ?? '',
         reference?.comparison.percentile ?? '',
-        reference ? (isModelPercentile(reference.comparison) ? 'model' : 'published') : '',
+        !reference ? '' : reference.comparison.percentile == null ? 'band' : isModelPercentile(reference.comparison) ? 'model' : 'published',
         pick(reference?.comparison.entry.cohortLabel, locale) ?? '',
         reference?.ruleId ?? '',
         reference ? REFERENCE_VERSION : '',
         quality.status,
         result.bodyWeightKg ?? '',
-        result.ageYears ?? '',
+        // Alter am Messdatum, wie beim Perzentil daneben.
+        subjectOf(result, context).ageYears ?? '',
         result.sex ?? '',
         result.attemptSelection ?? '',
         result.attempts.length,

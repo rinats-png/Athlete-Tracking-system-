@@ -39,9 +39,9 @@ export function ScreenHeader({
       {art}
       {image && <img {...pictureProps(image, 56)} alt="" decoding="async" className="size-14 shrink-0 rounded-[var(--radius-md)] bg-surface-sunken object-cover shadow-[var(--elev-1)]" data-testid="screen-thumb" />}
       <div className="min-w-0 flex-1">
-        <span className="text-[14px] text-ink-secondary">{eyebrow}</span>
+        <span className="eyebrow block">{eyebrow}</span>
         <div className="flex items-center gap-1">
-          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[30px] leading-[1.1] font-semibold sm:text-[36px]">{title}</h1>
+          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.1] font-bold sm:text-[40px]">{title}</h1>
           {intro && (
             <button
               type="button"

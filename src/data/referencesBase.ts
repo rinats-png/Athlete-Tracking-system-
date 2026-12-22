@@ -30,7 +30,7 @@ export const BINDUNG: Record<string, Bindung> = {
   // Sterkowicz-Przybycień, Fukuda & Franchini 2019: Metaanalyse, nur Männer.
   judo_meta_maenner: 'stufe',
   // Marković et al. 2022: Suplex auf eine Puppe, 20 s Pause; die App lässt
-  // am Partner werfen, mit 30 s Pause. Die Werte passen nicht zur Messung.
+  // am Partner werfen. Die Werte passen nicht zur Messung.
   ringen_rs_maenner: 'gesperrt',
 }
 

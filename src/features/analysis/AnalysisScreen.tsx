@@ -318,6 +318,8 @@ export function AnalysisDeepDive() {
                             </span>
                           ) : row.otherDevice ? (
                             <span className="text-[12px] text-ink-muted">{t('analysis.otherDevice')}</span>
+                          ) : row.otherProtocol ? (
+                            <span className="text-[12px] text-ink-muted" data-testid="analysis-other-protocol">{t('analysis.otherProtocol')}</span>
                           ) : (
                             <>
                               <ChangeBadge value={row.changePercent} proven={row.verdict === 'better' || row.verdict === 'worse'} />

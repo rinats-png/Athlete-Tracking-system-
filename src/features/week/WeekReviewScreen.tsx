@@ -45,7 +45,7 @@ export function WeekReviewScreen() {
         <ul className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-pill bg-[var(--k-track)] p-1 shadow-[inset_0_1px_2px_rgb(var(--shadow-hue)/calc(var(--k-scale)*0.9))]">
           {([['segWeek', '/woche'], ['segNutrition', '/ernaehrung'], ['segTraining', '/plan'], ['segInsights', '/hinweise']] as const).map(([k, to]) => (
             <li key={k}>
-              <Link to={to} aria-current={to === '/woche' ? 'page' : undefined} className={to === '/woche' ? 'flex h-10 items-center rounded-pill bg-[#FBFAF7] px-4 text-[14px] font-medium whitespace-nowrap text-[#0F172A] shadow-[inset_0_1px_0_#fff,var(--elev-1)]' : 'flex h-10 items-center rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap text-ink-secondary hover:text-ink'}>
+              <Link to={to} aria-current={to === '/woche' ? 'page' : undefined} className={to === '/woche' ? 'flex h-10 items-center rounded-pill bg-[var(--segment-on)] px-4 text-[14px] font-semibold whitespace-nowrap text-[var(--segment-on-ink)] shadow-[inset_0_1px_0_#fff,var(--elev-1)]' : 'flex h-10 items-center rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap text-ink-secondary hover:text-ink'}>
                 {t(`week.coach.${k}`)}
               </Link>
             </li>

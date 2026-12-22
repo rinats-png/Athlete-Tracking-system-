@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 import { calendarWeek } from '../src/domain/trainingBlock'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
 
@@ -20,6 +20,7 @@ test('Fachlogik: Kalenderwoche hat sieben Tage, beachtet Wochenspanne, Streichun
 })
 
 test.describe('Plankalender: Bildschirm', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   const prepare = async (page: import('@playwright/test').Page) => {
     await openDemo(page)
     await page.evaluate((sess) => {
@@ -92,7 +93,13 @@ test.describe('Plankalender: Bildschirm', () => {
   test('Ziehen auf einen Tag wählt ihn als Ziel; Bestätigen verschiebt', async ({ page }) => {
     await prepare(page)
     await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('cal-session-s1').dragTo(page.getByTestId('cal-day-2'))
+    // Von Hand statt `dragTo`: Chromium braucht über dem Ziel zwei Mausbewegungen, damit
+    // `dragover` sicher vor dem Loslassen ankommt — unter Last ging das Ablegen sonst verloren.
+    await page.getByTestId('cal-session-s1').hover()
+    await page.mouse.down()
+    await page.getByTestId('cal-day-2').hover()
+    await page.getByTestId('cal-day-2').hover()
+    await page.mouse.up()
     await expect(page.getByTestId('cal-move')).toContainText('Di')
     await page.getByTestId('cal-confirm').click()
     await expect(page.getByTestId('cal-day-2')).toContainText('Grundlagenausdauer')

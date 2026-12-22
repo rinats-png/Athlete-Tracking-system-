@@ -1,7 +1,9 @@
+import { protocolKey } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { comparableResults, typicalErrorPercent, DETECTION_FACTOR } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Jahr eines Zeitpunkts nach dem ORTSTAG des Geräts (R11.5): eine Messung an
@@ -81,8 +83,9 @@ export function yearReview(
     // Gerätegebundene Tests (Reaktionszeit am Bildschirm): erste und letzte
     // Messung des Jahres nur auf dem Gerät, auf dem auch der Messfehler
     // geschätzt wird (change.ts) — ein Gerätewechsel ist keine Entwicklung.
-    const comparable = new Set(comparableResults(results, testSlug).map((r) => r.id))
-    const list = all.filter((r) => comparable.has(r.id))
+    // Dasselbe gilt für das Protokoll: massgeblich ist die letzte Messung des Jahres.
+    const latest = all.reduce((a, b) => (b.performedAt > a.performedAt ? b : a))
+    const list = comparableResults(all, testSlug, undefined, latest)
     if (list.length < 2) continue
     const sorted = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
     const first = sorted[0].score as number
@@ -95,7 +98,7 @@ export function yearReview(
     // Das Mass kommt aus der GESAMTEN Historie, nicht nur aus dem Jahr: die
     // Streuung eines Tests ist eine Eigenschaft des Tests und des Athleten,
     // keine des Kalenders.
-    const error = typicalErrorPercent(results, testSlug)
+    const error = typicalErrorPercent(results, testSlug, undefined, latest)
     changes.push({
       testSlug,
       first,
@@ -131,20 +134,22 @@ export function yearReview(
  * Messungen des Jahres, die besser waren als alles davor.
  *
  * Verglichen wird gegen die gesamte Historie vor der Messung, nicht nur gegen
- * das Jahr — sonst wäre die erste Messung jedes Januars ein «Bestwert».
+ * das Jahr, und nur unter demselben Protokoll — sonst wäre die erste Messung jedes Januars ein «Bestwert».
  */
 function countPersonalBests(results: StoredResult[], year: number): number {
   const bySlug = new Map<string, StoredResult[]>()
-  for (const result of results) {
+  for (const result of comparableByProtocol(results)) {
     if (result.score == null) continue
-    const list = bySlug.get(result.testSlug) ?? []
+    const critical = getTest(result.testSlug)?.deviceBound === 'critical'
+    const key = `${result.testSlug}|${critical ? (result.context?.equipment ?? '').trim().toLowerCase() : ''}|${protocolKey(result)}`
+    const list = bySlug.get(key) ?? []
     list.push(result)
-    bySlug.set(result.testSlug, list)
+    bySlug.set(key, list)
   }
 
   let count = 0
-  for (const [testSlug, list] of bySlug) {
-    const test = getTest(testSlug)
+  for (const list of bySlug.values()) {
+    const test = getTest(list[0].testSlug)
     if (!test) continue
     const sorted = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
     let best: number | null = null

@@ -127,7 +127,7 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
 
 | Ebene | Tabelle | Inhalt | Konfliktregel |
 |---|---|---|---|
-| Dokument | `athlete_documents` | ein JSON je Athlet: Profil, Ergebnisse, Notizen | Compare-and-set auf `updated_at`; bei Abweichung Konflikt, beide Stände bleiben, Nutzer entscheidet |
+| Dokument | `athlete_documents` | ein JSON je Athlet: Profil, Ergebnisse, Notizen | Compare-and-set auf `updated_at`; hier unverändert → neuerer Stand wird übernommen; beide geändert → Konflikt, Nutzer wählt, wessen Angaben gelten, einseitige Einträge bleiben immer (`domain/documentMerge.ts`) |
 | Serie | `athlete_series` | eine Zeile je Eintrag (Tagebuch, Einheit, Entscheidung, Mahlzeit) | Upsert in 200er-Paketen, neueres `updatedAt` gewinnt, Löschen als Grabstein `deleted_at`, inkrementeller Abruf |
 
 - **Pool:** Beide Tabellen sind nach `owner_id` geschlüsselt. Ein Trainer im
@@ -393,7 +393,7 @@ SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
      athleteWithoutSensitive (docs/datenschutz-art9-abgleich.md)
   →  rpc('my_pool_owner')  (Pool wechseln? dann lokalen Bestand ersetzen)
   →  Dokumente: lesen, vergleichen, schreiben mit .eq('updated_at', erwartet)
-       ↳ abgelehnt → Konflikt, beide Stände bleiben
+       ↳ abgelehnt → hier unverändert: übernehmen; sonst Konflikt, nichts überschrieben
   →  Serien: Upsert in 200er-Paketen, dann Abruf seit seriesSyncedAt
   →  mergeAthletes() / mergeSeriesRows()  →  saveData()
   →  kydon.sync.v1 aktualisiert

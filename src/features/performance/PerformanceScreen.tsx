@@ -1,12 +1,14 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Row as UiRow, RowGroup } from '@/components/ui/Row'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { LatestTrend } from './LatestTrend'
 import { useLocale } from '@/features/shared/useLocale'
 import { confidenceTone } from '@/features/today/AthleteToday'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -17,7 +19,9 @@ import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
+import type { AxisBasis, ScoreMode } from '@/types/domain'
 import { ratingContextOf } from '@/domain/referenceSelection'
+import { formatNumber } from '@/lib/format'
 
 /**
  * Performance — das Leistungsprofil des Athleten (Produktdoktrin §8–§10, §14).
@@ -33,7 +37,11 @@ export function PerformanceScreen() {
   const { data, workouts } = useAppData()
   const { profile, results } = data
   const today = useMemo(() => athleteToday({ profile, results, workouts }), [profile, results, workouts])
-  const axes = useMemo(() => radarProfile(results.filter((r) => r.score != null), 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [results, profile])
+  const [mode, setMode] = useState<ScoreMode>('population')
+  const axes = useMemo(() => radarProfile(results.filter((r) => r.score != null), mode, new Date(), profile.disciplineId, ratingContextOf(profile)), [results, profile, mode])
+  const percentile = (score: number | null, basis: AxisBasis | null) => `${basis?.evidence === 'model' ? '≈' : ''}P${Math.round(score ?? 0)}`
+  const groupOf = (basis: AxisBasis | null) => (basis ? pick(basis.label, locale) : null)
+  const gapBasis = today.dimensions.find((d) => d.axisId === today.gap?.axisId)?.basis ?? null
   const discipline = disciplineById(profile.disciplineId)
   const covered = today.dimensions.filter((d) => d.status === 'referenced').length
   const oldest = today.dimensions.reduce<number | null>((acc, d) => (d.ageDays != null && (acc == null || d.ageDays > acc) ? d.ageDays : acc), null)
@@ -47,6 +55,10 @@ export function PerformanceScreen() {
       <ScreenHeader eyebrow={pick(discipline?.name, locale) ?? t('performance.eyebrow')} title={t('performance.title')} intro={t('performance.intro')} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="empty:hidden lg:col-span-2">
+          <LatestTrend results={results} />
+        </div>
+
         <Panel float data-testid="perf-basis">
           <PanelHeader
             title={t('performance.basis.title')}
@@ -77,11 +89,23 @@ export function PerformanceScreen() {
         </Panel>
 
         <Panel>
-          <PanelHeader title={t('performance.radar.title')} />
+          <PanelHeader title={mode === 'population' ? t('performance.radar.title') : t('radar.title')} subtitle={mode === 'population' ? undefined : t('radar.modePersonalBest')} />
+          <div className="px-4 pt-3">
+            {/* Ohne Normen trägt der Vergleich mit der eigenen Bestleistung das Profil. */}
+            <SegmentedControl<ScoreMode>
+              label={t('performance.view')}
+              value={mode}
+              onChange={setMode}
+              options={[
+                { value: 'population', label: t('radar.population') },
+                { value: 'personal_best', label: t('radar.personalBest') },
+              ]}
+            />
+          </div>
           <div className="px-2 pb-2">
             {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
             <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
-              <RadarProfile axes={axes} mode="population" locale={locale} />
+              <RadarProfile axes={axes} mode={mode} locale={locale} />
             </div>
           </div>
           <p className="px-4 pb-3 text-center text-[12px] text-ink-muted">{t('performance.radar.note')}</p>
@@ -95,25 +119,31 @@ export function PerformanceScreen() {
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <span className="min-w-0 text-[15px] font-medium hyphens-auto [overflow-wrap:anywhere]">{axisLabel(d.axisId, t, locale)}</span>
                   {d.status === 'referenced' ? (
-                    <span className="readout text-[18px]">P{Math.round(d.score ?? 0)}</span>
+                    <span className="readout text-[18px]">{percentile(d.score, d.basis)}</span>
                   ) : (
                     <span className="rounded-md bg-surface-raised px-2 py-0.5 text-[12px] text-ink-secondary">
                       {t(`performance.status.${d.status}`)}
                     </span>
                   )}
                 </div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
-                  {d.status === 'referenced' ? (
-                    <i className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${Math.max(2, Math.min(100, d.score ?? 0))}%` }} />
-                  ) : (
-                    <i className="block h-full w-full" style={{ background: 'repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px)' }} />
-                  )}
-                </div>
+                {d.status === 'referenced' ? (
+                  <div className="percentile-track mt-3" aria-hidden>
+                    <i className="percentile-track__mark" style={{ left: `${Math.max(0, Math.min(100, d.score ?? 0))}%` }} />
+                  </div>
+                ) : (
+                  <div className="mt-3 h-[9px] rounded-pill" aria-hidden style={{ background: 'repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px)' }} />
+                )}
+                {d.status === 'referenced' && (
+                  <div aria-hidden className="mt-2 flex justify-between text-[11px] text-ink-muted tabular-nums">
+                    {[0, 25, 50, 75, 100].map((n) => <span key={n}>{n}</span>)}
+                  </div>
+                )}
                 <p className="mt-1 text-[12px] text-ink-muted">
                   {d.status === 'unmeasured'
                     ? t('performance.dimensions.unmeasured')
                     : [
-                        d.status === 'noReference' ? t('performance.dimensions.noReference') : t('performance.dimensions.reference'),
+                        d.status === 'noReference' ? t('performance.dimensions.noReference') : (groupOf(d.basis) ?? t('performance.dimensions.reference')),
+                        d.personal != null ? t('performance.dimensions.personal', { percent: formatNumber(d.personal, locale, 1) }) : null,
                         d.ageDays != null ? t('performance.dimensions.age', { count: d.ageDays }) : null,
                         d.open ? t('performance.dimensions.open') : null,
                       ]
@@ -130,7 +160,7 @@ export function PerformanceScreen() {
             {best ? (
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(best.axisId, t, locale)}</p>
-                <p className="text-[12px] text-ink-secondary">P{Math.round(best.score ?? 0)}</p>
+                <p className="text-[12px] text-ink-secondary">{[percentile(best.score, best.basis), groupOf(best.basis)].filter(Boolean).join(' · ')}</p>
               </>
             ) : (
               <p className="text-[13px] text-ink-secondary">{t('performance.cards.none')}</p>
@@ -141,6 +171,7 @@ export function PerformanceScreen() {
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(today.gap.axisId, t, locale)}</p>
                 <p className="text-[12px] text-ink-secondary">{t('performance.cards.gapNote', { score: Math.round(today.gap.score ?? 0) })}</p>
+                {groupOf(gapBasis) && <p className="text-[12px] text-ink-muted">{groupOf(gapBasis)}</p>}
               </>
             ) : (
               <p className="text-[13px] text-ink-secondary">{t('performance.cards.gapNone')}</p>

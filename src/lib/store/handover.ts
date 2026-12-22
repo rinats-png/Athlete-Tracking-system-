@@ -1,5 +1,7 @@
 import { CURRENT_SCHEMA_VERSION, newId } from '@/lib/store/localStore'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import { readAthlete } from '@/lib/store/readAthlete'
+import type { QuarantineEntry } from '@/lib/store/schema'
 
 /**
  * Übergabe eines einzelnen Athleten.
@@ -55,6 +57,8 @@ export interface HandoverOutcome {
   athleteId: string | null
   /** Wie viele Messwerte mitgekommen sind. */
   results: number
+  /** Was sich nicht lesen liess, mit Rohwert — gehört in die Quarantäne, nicht in den Papierkorb. */
+  quarantine: QuarantineEntry[]
   error: HandoverError
 }
 
@@ -73,6 +77,7 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
     data: null,
     athleteId: null,
     results: 0,
+    quarantine: [],
     error,
   })
 
@@ -93,7 +98,10 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
   if (envelope.schemaVersion > CURRENT_SCHEMA_VERSION) return fail('newer_version')
   if (!envelope.athlete || typeof envelope.athlete !== 'object') return fail('no_athlete')
 
-  const incoming = envelope.athlete
+  // Derselbe Weg wie der eigene Bestand: ältere Fassungen anheben, alles prüfen.
+  // Ungeprüft übernommen fehlten einer alten Datei ganze Bereiche.
+  const { athlete: incoming, quarantine } = readAthlete(envelope.athlete, envelope.schemaVersion)
+  if (!incoming) return fail('no_athlete')
   const taken = new Set(store.athletes.map((a) => a.id))
   const athlete: StoredAthlete = {
     ...incoming,
@@ -108,6 +116,7 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
     data: { ...store, athletes: [...store.athletes, athlete] },
     athleteId: athlete.id,
     results: athlete.results?.length ?? 0,
+    quarantine,
     error: null,
   }
 }

@@ -8,6 +8,12 @@ const STATE_KEY = 'kydon.sync.v1'
 export interface SyncState {
   /** Zeitstempel des Servers je Athlet (Dokument), wie zuletzt gesehen. */
   seen: Record<string, string>
+  /**
+   * Fingerabdruck des Dokuments je Athlet, wie es beim Stand `seen` auf dem
+   * Server lag. Passt der eigene Stand noch dazu, hat hier niemand etwas
+   * geändert — dann ist ein neuerer Serverstand kein Konflikt.
+   */
+  base: Record<string, string>
   lastSyncedAt: string | null
   /** Bis wann Zeitreihen-Zeilen zuletzt geholt UND geschrieben wurden (Serverzeit). */
   seriesSyncedAt: string | null
@@ -21,8 +27,8 @@ export interface SyncState {
   /**
    * Schemaversion, mit der die Zeitreihen zuletzt abgeglichen wurden. Eine
    * ältere Fassung legt Zeilen, die sie nicht versteht (ab 50: leeres
-   * Satzgewicht, über 100 Wiederholungen), beim Laden in die Quarantäne —
-   * und holt sie nie wieder. Deshalb holt die neue Fassung einmal alles.
+   * Satzgewicht, über 100 Wiederholungen), beim Laden in die Quarantäne und
+   * holt sie nie wieder. Deshalb holt die neue Fassung einmal alles.
    */
   seriesSchema: number | null
   /** Athleten, deren Serverstand fremd ist. Solange gesetzt: Dokument nicht schreiben. */
@@ -40,6 +46,11 @@ export interface SyncState {
    * ein zurückgespielter älterer Bestand darf nichts löschen.
    */
   deletedEntries: Record<string, DeletedEntry>
+  /**
+   * Zuletzt eine Sicherung zurückgespielt und seither nicht vollständig
+   * abgeglichen. Löschungen von davor nehmen nichts mehr aus dem Bestand.
+   */
+  restoredAt: string | null
 }
 
 export interface DeletedEntry {
@@ -52,7 +63,7 @@ export interface DeletedEntry {
 
 export const entryKey = (e: { athlete_id: string; kind: string; entry_id: string }): string => `${e.athlete_id}/${e.kind}/${e.entry_id}`
 
-export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, seriesPushedAt: null, seriesSchema: null, conflicts: [], pool: null, deleted: {}, deletedEntries: {} }
+export const EMPTY: SyncState = { seen: {}, base: {}, lastSyncedAt: null, seriesSyncedAt: null, seriesPushedAt: null, seriesSchema: null, conflicts: [], pool: null, deleted: {}, deletedEntries: {}, restoredAt: null }
 
 export function readSyncState(): SyncState {
   try {
@@ -61,6 +72,7 @@ export function readSyncState(): SyncState {
     const parsed = JSON.parse(raw) as Partial<SyncState>
     return {
       seen: typeof parsed.seen === 'object' && parsed.seen ? (parsed.seen as Record<string, string>) : {},
+      base: typeof parsed.base === 'object' && parsed.base ? (parsed.base as Record<string, string>) : {},
       lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
       seriesSyncedAt: typeof parsed.seriesSyncedAt === 'string' ? parsed.seriesSyncedAt : null,
       seriesPushedAt: typeof parsed.seriesPushedAt === 'string' ? parsed.seriesPushedAt : null,
@@ -72,6 +84,7 @@ export function readSyncState(): SyncState {
           ? Object.fromEntries(Object.entries(parsed.deleted).filter(([, v]) => typeof v === 'string'))
           : {},
       deletedEntries: typeof parsed.deletedEntries === 'object' && parsed.deletedEntries ? (parsed.deletedEntries as Record<string, DeletedEntry>) : {},
+      restoredAt: typeof parsed.restoredAt === 'string' ? parsed.restoredAt : null,
     }
   } catch {
     return EMPTY
@@ -84,6 +97,39 @@ export function writeSyncState(state: SyncState): void {
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(CHANGE_EVENT))
+}
+
+const CHANGE_EVENT = 'kydon:sync-state'
+
+/** Meldet jeden neuen Abgleichsstand dieses Tabs — Hinweis und Profil zeigen denselben. */
+export function onSyncStateChange(listener: () => void): () => void {
+  window.addEventListener(CHANGE_EVENT, listener)
+  return () => window.removeEventListener(CHANGE_EVENT, listener)
+}
+
+/**
+ * Der Bestand wurde durch eine Sicherung ersetzt.
+ *
+ * Was dieses Gerät vom Server gesehen hat, gilt für den ERSETZTEN Bestand.
+ * Bliebe es stehen, hielte der nächste Abgleich die alte Sicherung für die
+ * Fortsetzung des Serverstands und überschriebe ihn ohne Rückfrage. Also alles
+ * vergessen: Dokumente vergleichen, Zeitreihen vollständig holen (der jüngere
+ * Eintrag gewinnt), danach schreiben, was der Server nicht hat.
+ */
+export function markRestored(athleteIds: string[], at = new Date().toISOString()): void {
+  const state = readSyncState()
+  const restored = new Set(athleteIds)
+  writeSyncState({
+    ...state,
+    seen: {},
+    base: {},
+    conflicts: [],
+    seriesSyncedAt: null,
+    seriesPushedAt: null,
+    deleted: Object.fromEntries(Object.entries(state.deleted).filter(([id]) => !restored.has(id))),
+    restoredAt: at,
+  })
 }
 
 /**
@@ -93,7 +139,8 @@ export function writeSyncState(state: SyncState): void {
  */
 export function markAthleteDeleted(athleteId: string, at = new Date().toISOString()): void {
   const state = readSyncState()
-  if (state.pool == null && Object.keys(state.seen).length === 0) return // nie abgeglichen: nichts auf dem Server
+  // Nie abgeglichen: nichts auf dem Server. Der Besitzer steht schon, während der erste Abgleich läuft.
+  if (state.pool == null && Object.keys(state.seen).length === 0 && readSyncOwner() == null) return
   writeSyncState({ ...state, deleted: { ...state.deleted, [athleteId]: at } })
 }
 

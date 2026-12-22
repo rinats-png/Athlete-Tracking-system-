@@ -1,6 +1,7 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Sportartspezifische Sammelwerte (§81, vorläufig).
@@ -47,7 +48,7 @@ function bestMetric(
   metric: string,
   direction: 'higher' | 'lower',
 ): number | null {
-  const values = results
+  const values = comparableByProtocol(results)
     .filter((r) => r.testSlug === slug)
     .map((r) => r.metrics?.[metric])
     .filter((v): v is number => v != null && Number.isFinite(v))

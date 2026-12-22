@@ -429,8 +429,7 @@ verarbeitet nur eigene Dateinamen). `npm audit fix` wurde verworfen: es stuft
 leerem Satzgewicht oder über 100 Wiederholungen beim nächsten Laden in die
 Quarantäne; die Serverzeile bleibt. Ab Schema 50 holt ein Gerät nach dem
 Versionssprung die Zeitreihen einmal vollständig nach. Nicht behebbar für
-Geräte, die auf der alten Fassung bleiben. Offen: die Abfrage blättert nicht
-(Zeilengrenze des Servers, auch beim Erstabgleich).
+Geräte, die auf der alten Fassung bleiben.
 
 ### 17 CI/CD Security Gate — ✓
 `.github/workflows/security-gate.yml`, von billig nach teuer geordnet:

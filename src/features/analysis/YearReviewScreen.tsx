@@ -75,7 +75,7 @@ export function YearReviewScreen() {
       title: pick(sport?.name, locale) ?? t('year.generalProfile'),
       subtitle: String(review.year),
       score: score.value,
-      coverage: t('score.coverage', { rated: score.ratedAxes, total: score.totalAxes }),
+      coverage: `${t('score.coverage', { rated: score.ratedAxes, total: score.totalAxes })}${score.provisional ? ` · ${t('score.provisional')}` : ''}`,
       axes: axes.map((axis) => ({ label: axisLabel(axis.axisId, t, locale), score: axis.score })),
       changes: review.changes.slice(0, 6).map((change) => ({
         label: pick(getTest(change.testSlug)?.shortName, locale) ?? change.testSlug,
