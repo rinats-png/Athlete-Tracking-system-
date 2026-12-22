@@ -4818,7 +4818,7 @@
         "eingeschraenkteZusatzwerte": "Valeurs supplémentaires limitées",
         "eingeschraenktBeobachtbar": "Partiellement observable",
         "nichtBewertbar": "Non évaluable"
-    },
+      },
       "ref": {
         "within": "Amplitude dans ta référence (± {{u}}).",
         "change": "Amplitude par rapport à ta référence : {{delta}} (± {{u}})."
@@ -5203,7 +5203,9 @@
       "optional": "facultatif",
       "note": "Note – comment ça s’est passé ?",
       "less": "{{field}} moins",
-      "more": "{{field}} plus"
+      "more": "{{field}} plus",
+      "invalid": "{{field}} : nombres entiers de {{min}} à {{max}} uniquement.",
+      "invalidDistance": "{{field}} : de {{min}} à {{max}} km uniquement."
     }
   },
   "ownAdapt": {
@@ -5745,7 +5747,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Spatiale (expérimentale)",
       "adaptiv": "Adaptative (expérimentale)"
-  },
+    },
     "guided": {
       "title": "Procédure de test guidée",
       "intro": "Quatorze étapes pour la recette sur le {{device}}. Pour chaque étape : lire les instructions, les exécuter, noter le résultat. L'app saisit elle-même les mesures, dans la mesure où le navigateur les fournit.",

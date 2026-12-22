@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Minus, Plus } from 'lucide-react'
-import { clampResult, EMPTY_RESULT, RESULT_LIMITS, type WorkoutResult } from '@/domain/workoutResult'
+import { clampResult, EMPTY_RESULT, invalidResultFields, RESULT_LIMITS, type WorkoutResult } from '@/domain/workoutResult'
 import { cn } from '@/lib/utils'
 import { DecimalInput } from '@/components/ui/DecimalInput'
 
@@ -33,7 +33,10 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
   const [confirmDiscard, setConfirmDiscard] = useState(false)
   const [result, setResult] = useState<WorkoutResult>(() => clampResult({ ...EMPTY_RESULT, ...initial }))
   const [note, setNote] = useState('')
-  const set = (k: ResultField, v: number | null) => setResult((r) => clampResult({ ...r, [k]: v }))
+  // Getipptes bleibt stehen, wie es dasteht: Ungültiges wird nicht begrenzt oder
+  // gerundet, sondern gemeldet, und bis dahin wird nicht gespeichert.
+  const set = (k: ResultField, v: number | null) => setResult((r) => ({ ...r, [k]: v }))
+  const invalid = invalidResultFields(result).filter((k) => fields.includes(k as ResultField)) as ResultField[]
 
   const stepper = (k: Exclude<ResultField, 'distanceM'>) => {
     const v = result[k]
@@ -91,7 +94,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
                     <DecimalInput
                       value={result.distanceM != null ? result.distanceM / 1000 : null}
                       placeholder={t('stage.result.optional')}
-                      onValue={(x) => set('distanceM', x == null ? null : Math.min(1000, Math.max(0, x)) * 1000)}
+                      onValue={(x) => set('distanceM', x == null ? null : x * 1000)}
                       data-testid="finish-distanceM"
                       className="readout w-24 [appearance:textfield] bg-transparent text-right font-display text-[26px] leading-none font-semibold outline-none placeholder:text-[15px] placeholder:font-normal [&::-webkit-inner-spin-button]:appearance-none"
                     />
@@ -104,6 +107,13 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
             )}
           </div>
         )}
+        {invalid.map((k) => (
+          <p key={k} role="alert" className="mt-2 text-[13px] text-warning" data-testid={`finish-invalid-${k}`}>
+            {k === 'distanceM'
+              ? t('stage.result.invalidDistance', { field: t(`stage.result.${k}`), min: RESULT_LIMITS[k].min / 1000, max: RESULT_LIMITS[k].max / 1000 })
+              : t('stage.result.invalid', { field: t(`stage.result.${k}`), min: RESULT_LIMITS[k].min, max: RESULT_LIMITS[k].max })}
+          </p>
+        ))}
         <div role="radiogroup" aria-label={t('player.rpe')} className="mt-4">
           <span className="label-tag">{t('player.rpe')} *</span>
           <div className="mt-1.5 grid grid-cols-10 gap-1">
@@ -118,7 +128,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
           <span className="sr-only">{t('stage.result.note')}</span>
           <textarea value={note} maxLength={150} rows={2} onChange={(e) => setNote(e.target.value)} placeholder={t('stage.result.note')} data-testid="finish-note" className="block w-full rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[15px]" />
         </label>
-        <button type="button" disabled={rpe == null} onClick={() => rpe != null && onSave(rpe, { result, note: note.trim() })} data-testid="finish-save" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold disabled:opacity-45">{t('workout.save')}</button>
+        <button type="button" disabled={rpe == null || invalid.length > 0} onClick={() => rpe != null && invalid.length === 0 && onSave(rpe, { result: clampResult(result), note: note.trim() })} data-testid="finish-save" className="k-action mt-4 min-h-14 w-full text-[17px] font-semibold disabled:opacity-45">{t('workout.save')}</button>
         <div className="mt-2 flex justify-between gap-2">
           <button type="button" onClick={onCancel} data-testid="finish-continue" className="min-h-11 px-2 text-[14px] text-ink-secondary">{t('workout.continue')}</button>
           {confirmDiscard ? (

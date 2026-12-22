@@ -4818,7 +4818,7 @@
         "eingeschraenkteZusatzwerte": "Extra values limited",
         "eingeschraenktBeobachtbar": "Partly observable",
         "nichtBewertbar": "Cannot be assessed"
-    },
+      },
       "ref": {
         "within": "Range within your reference (± {{u}}).",
         "change": "Range compared with your reference: {{delta}} (± {{u}})."
@@ -5203,7 +5203,9 @@
       "optional": "optional",
       "note": "Note – how did it go?",
       "less": "{{field}} less",
-      "more": "{{field}} more"
+      "more": "{{field}} more",
+      "invalid": "{{field}}: whole numbers from {{min}} to {{max}} only.",
+      "invalidDistance": "{{field}}: {{min}} to {{max}} km only."
     }
   },
   "ownAdapt": {
@@ -5745,7 +5747,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Spatial (experimental)",
       "adaptiv": "Adaptive (experimental)"
-  },
+    },
     "guided": {
       "title": "Guided test procedure",
       "intro": "Fourteen steps for acceptance testing on the {{device}}. For each step: read the instructions, carry them out, record the result. The app captures measurements itself wherever the browser provides them.",

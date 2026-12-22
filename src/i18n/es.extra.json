@@ -4818,7 +4818,7 @@
         "eingeschraenkteZusatzwerte": "Valores adicionales limitados",
         "eingeschraenktBeobachtbar": "Observable con limitaciones",
         "nichtBewertbar": "No evaluable"
-    },
+      },
       "ref": {
         "within": "Rango dentro de tu referencia (± {{u}}).",
         "change": "Rango frente a tu referencia: {{delta}} (± {{u}})."
@@ -5203,7 +5203,9 @@
       "optional": "opcional",
       "note": "Nota – ¿cómo fue?",
       "less": "{{field}} menos",
-      "more": "{{field}} más"
+      "more": "{{field}} más",
+      "invalid": "{{field}}: solo números enteros de {{min}} a {{max}}.",
+      "invalidDistance": "{{field}}: solo de {{min}} a {{max}} km."
     }
   },
   "ownAdapt": {
@@ -5745,7 +5747,7 @@
       "2d": "2D (estándar)",
       "raeumlich": "Espacial (experimental)",
       "adaptiv": "Adaptativo (experimental)"
-  },
+    },
     "guided": {
       "title": "Procedimiento de prueba guiado",
       "intro": "Catorce pasos para la aceptación en el {{device}}. En cada paso: leer las instrucciones, ejecutarlas, anotar el resultado. La app registra las mediciones por sí misma en la medida en que el navegador las ofrece.",

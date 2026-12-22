@@ -4818,7 +4818,7 @@
         "eingeschraenkteZusatzwerte": "Extra värden begränsade",
         "eingeschraenktBeobachtbar": "Delvis observerbar",
         "nichtBewertbar": "Kan inte bedömas"
-    },
+      },
       "ref": {
         "within": "Omfång inom din referens (± {{u}}).",
         "change": "Omfång jämfört med din referens: {{delta}} (± {{u}})."
@@ -5203,7 +5203,9 @@
       "optional": "valfritt",
       "note": "Anteckning – hur gick det?",
       "less": "{{field}} mindre",
-      "more": "{{field}} mer"
+      "more": "{{field}} mer",
+      "invalid": "{{field}}: endast heltal från {{min}} till {{max}}.",
+      "invalidDistance": "{{field}}: endast {{min}} till {{max}} km."
     }
   },
   "ownAdapt": {
@@ -5745,7 +5747,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Rumslig (experimentell)",
       "adaptiv": "Adaptiv (experimentell)"
-  },
+    },
     "guided": {
       "title": "Guidat testförlopp",
       "intro": "Fjorton steg för godkännande på {{device}}. För varje steg: läs instruktionen, utför den, notera resultatet. Appen registrerar själv mätvärden i den mån webbläsaren levererar dem.",

@@ -19,18 +19,29 @@ import { useTicker } from './useTicker'
  * Hook und jeder Tipp auf den Bildschirm der Einheit (höchstens alle 30 s
  * vermerkt) zählt als letzte Aktivität.
  */
-export function useWorkoutSession(input: { kind: WorkoutKind; title: string; path: string | null; data?: unknown; autoStart?: boolean; plannedMin?: number | null; unit?: string }) {
+export function useWorkoutSession(input: { kind: WorkoutKind; title: string; path: string | null; data?: unknown; autoStart?: boolean; plannedMin?: number | null; unit?: string; parentPath?: string | null }) {
   const active = useActiveWorkout()
   // `unit`: Kennung der Einheit, wo eine Adresse mehrere trägt (freies Training).
   // Ein Zwischenstand einer anderen Einheit ist dann ein Konflikt, nicht «meiner».
-  const { path, unit } = input
+  const { path, unit, parentPath } = input
   const owns = useCallback((w: ActiveWorkout) => {
     if (path == null || w.path !== path) return false
     const other = (w.data as { session?: { id?: unknown } } | null)?.session?.id
     return unit == null || other == null || other === unit
   }, [path, unit])
   const mine = active && owns(active) ? active : null
-  const conflict = active != null && mine == null
+  // Lauf oder Uhr aus der laufenden Plan-Einheit (`parentPath`): kein Konflikt, sie ruht darunter.
+  const isParent = (w: ActiveWorkout) => parentPath != null && w.kind === 'plan' && w.path === parentPath
+  const conflict = active != null && mine == null && !isParent(active)
+  // Die eigene Einheit ruht unter Lauf oder Uhr.
+  const parked = mine == null && active?.parent && owns(active.parent) ? active.parent : null
+  const begin = (data: unknown): ActiveWorkout | null => {
+    if (input.path == null) return null
+    const fresh = startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin })
+    const cur = readActiveWorkout()
+    const parent = cur && (isParent(cur) ? cur : cur.parent && isParent(cur.parent) ? cur.parent : null)
+    return parent ? { ...fresh, parent: { ...parent, parent: undefined } } : fresh
+  }
   const started = useRef(false)
 
   useEffect(() => {
@@ -60,6 +71,15 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     if (cur && owns(cur)) writeActiveWorkout(activity ? touchWorkout(fn(cur), Date.now()) : fn(cur))
   }, [owns])
 
+  /** Felder in den Zwischenstand legen, ohne die übrigen zu ersetzen — auch in eine ruhende Einheit. */
+  const mergeData = useCallback((part: object, activity = true) => {
+    const cur = readActiveWorkout()
+    if (!cur) return
+    const merge = (w: ActiveWorkout): ActiveWorkout => ({ ...w, data: { ...(w.data as object | null), ...part } })
+    if (owns(cur)) writeActiveWorkout(activity ? touchWorkout(merge(cur), Date.now()) : merge(cur))
+    else if (cur.parent && owns(cur.parent)) writeActiveWorkout({ ...cur, parent: merge(cur.parent) })
+  }, [owns])
+
   // Tippen oder Tasten auf dem Bildschirm der Einheit zählt als Aktivität.
   const mineNow = mine != null
   useEffect(() => {
@@ -83,11 +103,13 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   return {
     workout: mine,
     conflict: conflict ? active : null,
+    parked,
+    mergeData,
     elapsedS: mine ? workoutElapsedS(mine, now) : 0,
     now,
     start: (data?: unknown) => {
-      if (input.path == null) return
-      writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin }))
+      const next = begin(data ?? undefined)
+      if (next) writeActiveWorkout(next)
     },
     /** Zwischenstand ersetzen; `activity: false` für Automatik (Standortpunkt ohne Strecke, Phasenwechsel nach Zeit). */
     setData: (data: unknown, opts?: { activity?: boolean }) => patch((w) => ({ ...w, data }), opts?.activity ?? true),
@@ -97,15 +119,17 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     rewind: (ms: number) => patch((w) => ({ ...w, startedAt: Math.min(w.startedAt + Math.max(0, ms), (w.pausedAt ?? Date.now()) - w.pausedMs) })),
     pause: () => patch((w) => pauseWorkout(w, Date.now())),
     resume: () => patch((w) => resumeWorkout(w, Date.now())),
-    /** Gespeichert oder verworfen: der Zwischenstand verschwindet. */
+    /** Gespeichert oder verworfen: der Zwischenstand verschwindet; eine ruhende Plan-Einheit kommt zurück. */
     clear: () => {
       const cur = readActiveWorkout()
-      if (!cur || input.path == null || owns(cur)) writeActiveWorkout(null)
+      if (!cur || input.path == null || owns(cur)) writeActiveWorkout(cur?.parent ? touchWorkout(cur.parent, Date.now()) : null)
+      else if (cur.parent && owns(cur.parent)) writeActiveWorkout({ ...cur, parent: undefined })
     },
     /** Eine andere laufende Einheit verwerfen und diese starten. */
     replace: (data?: unknown) => {
-      if (input.path == null) return
-      writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin }))
+      // Ruht die eigene Einheit unter Lauf oder Uhr, kommt sie mit ihrem Stand zurück statt leer neu.
+      const next = parked ? touchWorkout(parked, Date.now()) : begin(data)
+      if (next) writeActiveWorkout(next)
     },
   }
 }

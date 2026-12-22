@@ -4818,7 +4818,7 @@
         "eingeschraenkteZusatzwerte": "Zusatzwerte eingeschränkt",
         "eingeschraenktBeobachtbar": "Eingeschränkt beobachtbar",
         "nichtBewertbar": "Nicht bewertbar"
-    },
+      },
       "ref": {
         "within": "Umfang im Bereich deiner Referenz (± {{u}}).",
         "change": "Umfang gegenüber deiner Referenz: {{delta}} (± {{u}})."
@@ -5203,7 +5203,9 @@
       "optional": "optional",
       "note": "Notiz – wie lief es?",
       "less": "{{field}} weniger",
-      "more": "{{field}} mehr"
+      "more": "{{field}} mehr",
+      "invalid": "{{field}}: nur ganze Zahlen von {{min}} bis {{max}}.",
+      "invalidDistance": "{{field}}: nur {{min}} bis {{max}} km."
     }
   },
   "ownAdapt": {
@@ -5745,7 +5747,7 @@
       "2d": "2D (Standard)",
       "raeumlich": "Räumlich (experimentell)",
       "adaptiv": "Adaptiv (experimentell)"
-  },
+    },
     "guided": {
       "title": "Geführter Testablauf",
       "intro": "Vierzehn Schritte für die Abnahme auf dem {{device}}. Je Schritt: Anleitung lesen, ausführen, Ergebnis festhalten. Messwerte erfasst die App selbst, soweit der Browser sie liefert.",

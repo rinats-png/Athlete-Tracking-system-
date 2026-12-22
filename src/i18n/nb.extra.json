@@ -4818,7 +4818,7 @@
         "eingeschraenkteZusatzwerte": "Ekstra verdier begrenset",
         "eingeschraenktBeobachtbar": "Delvis observerbar",
         "nichtBewertbar": "Kan ikke vurderes"
-    },
+      },
       "ref": {
         "within": "Utslag innenfor referansen din (± {{u}}).",
         "change": "Utslag sammenlignet med referansen din: {{delta}} (± {{u}})."
@@ -5203,7 +5203,9 @@
       "optional": "valgfritt",
       "note": "Notat – hvordan gikk det?",
       "less": "{{field}} mindre",
-      "more": "{{field}} mer"
+      "more": "{{field}} mer",
+      "invalid": "{{field}}: kun heltall fra {{min}} til {{max}}.",
+      "invalidDistance": "{{field}}: kun {{min}} til {{max}} km."
     }
   },
   "ownAdapt": {
@@ -5745,7 +5747,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Romlig (eksperimentell)",
       "adaptiv": "Adaptiv (eksperimentell)"
-  },
+    },
     "guided": {
       "title": "Veiledet testforløp",
       "intro": "Fjorten trinn for godkjenning på {{device}}. For hvert trinn: les veiledningen, utfør den, noter resultatet. Appen registrerer selv målinger så langt nettleseren leverer dem.",

@@ -4818,7 +4818,7 @@
         "eingeschraenkteZusatzwerte": "Extra waarden beperkt",
         "eingeschraenktBeobachtbar": "Beperkt waarneembaar",
         "nichtBewertbar": "Niet te beoordelen"
-    },
+      },
       "ref": {
         "within": "Uitslag binnen je referentie (± {{u}}).",
         "change": "Uitslag ten opzichte van je referentie: {{delta}} (± {{u}})."
@@ -5203,7 +5203,9 @@
       "optional": "optioneel",
       "note": "Notitie – hoe ging het?",
       "less": "{{field}} minder",
-      "more": "{{field}} meer"
+      "more": "{{field}} meer",
+      "invalid": "{{field}}: alleen hele getallen van {{min}} tot {{max}}.",
+      "invalidDistance": "{{field}}: alleen {{min}} tot {{max}} km."
     }
   },
   "ownAdapt": {
@@ -5745,7 +5747,7 @@
       "2d": "2D (standaard)",
       "raeumlich": "Ruimtelijk (experimenteel)",
       "adaptiv": "Adaptief (experimenteel)"
-  },
+    },
     "guided": {
       "title": "Begeleide testprocedure",
       "intro": "Veertien stappen voor de acceptatietest op de {{device}}. Per stap: instructie lezen, uitvoeren, resultaat vastleggen. De app legt metingen zelf vast voor zover de browser ze levert.",
