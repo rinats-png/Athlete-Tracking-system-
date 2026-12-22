@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Attendance",
-    "attendanceHint": "Untick anyone who is absent: they then count neither in the schedule nor in the progress.",
+    "attendanceHint": "Mark anyone missing as absent: they count neither in the schedule nor in the progress and are listed separately in the report. Untick those not planned.",
     "presentOf": "{{present}} of {{total}} taking part",
     "tooMany": "At most {{max}} participants per test day.",
     "title": "Test day",
@@ -222,7 +222,21 @@
     "startTime": "Start (time of day, optional)",
     "breakMinutes": "Break between rounds (minutes)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Kiosk"
+    "kiosk": "Kiosk",
+    "absent": "Absent",
+    "absentFor": "{{name}} absent",
+    "absentCount": "Absent: {{count}}",
+    "presentCount": "Taking part: {{count}}",
+    "values": "View values",
+    "correct": "View and correct",
+    "skip": "Skip station",
+    "unskip": "Measure after all",
+    "skippedState": "Skipped",
+    "openState": "Open",
+    "skippedCount": "Skipped: {{count}}",
+    "report": "Test day report",
+    "reportIntro": "Attendance and results per station.",
+    "reportHint": "Recorded is counted against those present minus those who skipped. Median, best and weakest value cover only the people measured."
   },
   "consent": {
     "title": "Consent",
@@ -303,7 +317,9 @@
       "rank": "Rank {{rank}} of {{count}}",
       "median": "Group median: {{median}}",
       "alone": "Nobody else in the roster has measured this test yet. From two measurements, a comparison appears here."
-    }
+    },
+    "percentileModel": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
+    "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints it also contains the acceleration phase.",
@@ -623,7 +639,19 @@
       "unknown_format": "This is not a KYDON handover file.",
       "newer_version": "The file comes from a newer version of the app. Update first.",
       "no_athlete": "The file contains no athlete."
-    }
+    },
+    "bulk": {
+      "open": "Add several",
+      "label": "One name per line",
+      "duplicates_one": "{{count}} name is repeated or already in use. It gets an identifier.",
+      "duplicates_other": "{{count}} names are repeated or already in use. They get an identifier.",
+      "limit": "At most {{max}} at a time. Not included: {{count}}.",
+      "add_one": "Add {{count}} athlete",
+      "add_other": "Add {{count}} athletes",
+      "done_one": "{{count}} athlete added.",
+      "done_other": "{{count}} athletes added."
+    },
+    "importTarget": "Import for"
   },
   "profile": {
     "title": "Profile",
@@ -908,7 +936,12 @@
     "formulas": "Origin of the calculated values",
     "formulaSource": "Source: {{source}}.",
     "formulaProvisional": "Provisional: defined by this app, not a published formula.",
-    "themeHint": "On screen the report follows the chosen appearance. Printed and as a PDF it always sits on a light background — it saves ink and reads best on paper."
+    "themeHint": "On screen the report follows the chosen appearance. Printed and as a PDF it always sits on a light background — it saves ink and reads best on paper.",
+    "testCount": "Tests measured",
+    "comparison": "Comparison",
+    "selfOnly": "no comparison group, only your own values",
+    "anchorOnly": "reference point without a level",
+    "notMeasured": "Not measured: {{names}}. A missing test is not rated."
   },
   "analysis": {
     "title": "Analysis",
@@ -1031,7 +1064,21 @@
     "metricTitle": "What this metric is",
     "share": "Copy line",
     "shared": "Copied.",
-    "shareHint": "One line to pass on — date, test, value and, where available, the classification."
+    "shareHint": "One line to pass on — date, test, value and, where available, the classification.",
+    "pace": "That is {{pace}} {{unit}}.",
+    "sources": "Source and figures",
+    "previous": "Previous value {{value}} from {{date}}",
+    "diffMore": "{{amount}} more than then",
+    "diffLess": "{{amount}} less than then",
+    "diffSame": "same value as then",
+    "noiseWithin": "Within measurement error",
+    "realChange": "Real change",
+    "errorUnknown": "Measurement error not yet known",
+    "planRetest": "Plan a retest",
+    "report": "Report",
+    "rawData": "Raw data",
+    "recalculated": "Classification recalculated: since you saved this (reference state {{version}}) the basis of comparison has changed (now {{current}}). Your measured value is unchanged.",
+    "withdrawn": "Classification recalculated: the comparison group used then (reference state {{version}}) no longer applies to this value. Your measured value is unchanged."
   },
   "reminders": {
     "eyebrow": "History",
@@ -3039,7 +3086,9 @@
       "history": "History",
       "analysis": "Analysis",
       "report": "Report",
-      "overview": "Detailed overview"
+      "overview": "Detailed overview",
+      "values": "All values",
+      "reminders": "Planned retests"
     }
   },
   "week": {
@@ -3888,7 +3937,30 @@
     "closed": "A calculated plan still lacks:",
     "reliabilityMissing": "Overall data reliability is still too low.",
     "planTests": "Plan tests",
-    "preview": "Developer preview: calculate anyway"
+    "preview": "Developer preview: calculate anyway",
+    "alt": {
+      "title": "Other ways forward",
+      "noPlan": "There is no suitable calculated plan for {{sport}} yet. KYDON does not substitute a plan from another sport.",
+      "noCompute": "There is no calculated plan for {{sport}} yet. Your measurements and report still stand.",
+      "closed": "For a reliable assessment, still missing:",
+      "free": {
+        "name": "Free training",
+        "why": "You choose and log the exercises yourself. Useful if you already know what you want to train."
+      },
+      "own": {
+        "name": "Personal plan",
+        "why": "You put sessions and weeks together yourself. KYDON does not prescribe a dose."
+      },
+      "block": {
+        "name": "Development block",
+        "why": "A time-limited block from the library, then measure again. No gap is established yet; check that the plan fits your sport.",
+        "whyGap": "A time-limited block, because your largest established gap is {{dimension}}. Check that the plan fits your sport, then measure again."
+      },
+      "external": {
+        "name": "Outside coaching",
+        "why": "Hand your report to a coach or practice and train with them."
+      }
+    }
   },
   "why": {
     "title": "Why this session?",
@@ -6259,5 +6331,46 @@
         "percent": "{{v}}%"
       }
     }
+  },
+  "prep": {
+    "title": "Before the test",
+    "purpose": "Purpose",
+    "material": "Equipment and setup",
+    "duration": "Duration",
+    "instructions": "Instructions",
+    "suitability": "Suitability",
+    "abort": "When to stop",
+    "context": "Comparison",
+    "notStored": "not recorded here",
+    "suitabilityNote": "KYDON does not check whether this test is suitable for you. General note, not medical advice.",
+    "compare": "Can be compared with: {{groups}}",
+    "selfNoReference": "Self-comparison only: no comparison group is recorded for this test.",
+    "selfNoMatch": "Self-comparison only: none of the recorded groups matches your profile.",
+    "profileMissing": "Without sex and date of birth in your profile, fewer comparison groups are available.",
+    "measuredQuestion": "Already measured?",
+    "measuredHint": "Enter the result with test date and protocol.",
+    "enterExisting": "Enter an existing result",
+    "lastMeasured": "Last measured on {{date}} · {{protocol}}",
+    "noProtocol": "no protocol noted",
+    "confirm": "This test goes to the limit of performance. I have read when to stop, feel fit enough today and will stop if something is wrong.",
+    "confirmNeeded": "Do not start without confirming. You can still enter a result you already have.",
+    "confirmed": "Confirmed – you can start.",
+    "cameraEstimate": "Camera counting is an estimate and has not been checked against video counting. Check the number after every set.",
+    "cameraManual": "Without camera: build your own workout and record it by hand"
+  },
+  "retest": {
+    "title": "Plan a retest",
+    "since": "Interval counted from the last measurement on {{date}}.",
+    "tooOld": "The last measurement is from {{date}}. Measure again now, then plan the next retest.",
+    "weeks": "{{n}} weeks",
+    "planned": "Planned for {{date}}.",
+    "due": "Due since {{date}}.",
+    "off": "Reminders are off; the date stays saved.",
+    "now": "Measure now",
+    "manage": "All reminders",
+    "listTitle": "Planned retests",
+    "listEmpty": "Nothing planned yet. Open a test in your history and choose the interval.",
+    "remove": "Remove",
+    "removeNamed": "Remove the plan for {{test}}"
   }
 }

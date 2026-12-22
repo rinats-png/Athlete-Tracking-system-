@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import { BarChart3, CalendarRange, ClipboardList, Ellipsis, Flame, House, User, Users, UsersRound, Utensils } from 'lucide-react'
+import { BarChart3, CalendarRange, ClipboardList, Ellipsis, House, TrendingUp, User, Users, UsersRound } from 'lucide-react'
 import { navPick, primeNavSound } from '@/lib/navSound'
 import { ActionOrb } from '@/components/signature/ActionOrb'
 import { cn } from '@/lib/utils'
@@ -42,9 +42,10 @@ import { planEnabled } from '@/domain/planMode'
  */
 
 /**
- * Die fünf Hauptbereiche des Athleten (Produktdoktrin §6): Heute, Performance,
- * Test, Fuel, Mehr. Verlauf, Analyse und Bericht gehören zu Performance; Profil,
- * Tagebuch, Training und Rechtliches liegen unter Mehr. Die Adressen blieben.
+ * Die Bereiche des Athleten: Übersicht, Messen, Leistungsprofil, Entwickeln
+ * und Mehr. Verlauf, Analyse und Bericht gehören zum Leistungsprofil; Profil,
+ * Tagebuch, Ernährung (Fuel) und Rechtliches liegen unter Mehr. Die Adressen
+ * blieben, die Schlüssel auch — nur die Namen sind neu.
  */
 export const NAV_ITEMS = [
   { key: 'athleteToday', icon: House, path: '/', alsoMatches: ['/uebersicht', '/checkin', '/woche'] },
@@ -54,20 +55,19 @@ export const NAV_ITEMS = [
     path: '/diagnostik',
     alsoMatches: ['/tests', '/sport', '/batterie', '/ergebnis', '/beobachtung', '/hrv-messung'],
   },
-  // Training (Etappe 1 des neuen Trainingsbereichs): Hub, Block, Player, Berechnung.
-  { key: 'athletePlan', icon: CalendarRange, path: '/plan', alsoMatches: ['/training'] },
   {
     key: 'athletePerformance',
     icon: BarChart3,
     path: '/performance',
     alsoMatches: ['/verlauf', '/analyse', '/bericht', '/community', '/hinweise', '/einseiter'],
   },
-  { key: 'fuel', icon: Flame, path: '/fuel', alsoMatches: ['/ernaehrung'] },
+  // Entwickeln: Training-Hub, Block, Player, Berechnung. Nur mit Trainingsbereich.
+  { key: 'athletePlan', icon: TrendingUp, path: '/plan', alsoMatches: ['/training'] },
   {
     key: 'athleteMore',
     icon: Ellipsis,
     path: '/mehr',
-    alsoMatches: ['/profil', '/tagebuch', '/cockpit', '/belastung', '/gesundheit', '/peakweek', '/sportmodul', '/sportanalyse', '/freigaben', '/team', '/preise', '/impressum', '/datenschutz', '/nutzungsbedingungen', '/auftragsverarbeitung'],
+    alsoMatches: ['/profil', '/tagebuch', '/fuel', '/ernaehrung', '/cockpit', '/belastung', '/gesundheit', '/peakweek', '/sportmodul', '/sportanalyse', '/freigaben', '/team', '/preise', '/impressum', '/datenschutz', '/nutzungsbedingungen', '/auftragsverarbeitung'],
   },
 ] as const
 
@@ -103,16 +103,14 @@ export type NavKey = AthleteNavKey | CoachNavKey | DockKey
 export type NavItem = { key: NavKey; icon: typeof House; path: string; alsoMatches: readonly string[] }
 export type NavRole = 'solo' | 'coach'
 
-/** Reihenfolge ohne Trainingsbereich: Test sitzt in der Mitte der fünf. */
-const WITHOUT_PLAN = ['athleteToday', 'athletePerformance', 'athleteTest', 'fuel', 'athleteMore']
-
 /** Trainer ohne Trainingsbereich: die fünf Bereiche der Doktrin, Test in der Mitte. */
 const COACH_WITHOUT_PLAN = ['coachToday', 'coachAthletes', 'coachTest', 'coachTeam', 'coachMore']
 
 export function navItemsFor(role: NavRole): readonly NavItem[] {
   if (role === 'coach') return planEnabled() ? COACH_NAV_ITEMS : COACH_WITHOUT_PLAN.map((key) => COACH_NAV_ITEMS.find((i) => i.key === key)!)
   if (planEnabled()) return NAV_ITEMS
-  return WITHOUT_PLAN.map((key) => NAV_ITEMS.find((i) => i.key === key)!)
+  // Ohne Trainingsbereich gäbe es hinter «Entwickeln» nichts zu entwickeln.
+  return NAV_ITEMS.filter((i) => i.key !== 'athletePlan')
 }
 
 export function pathForNavKey(key: NavKey): string {
@@ -136,32 +134,33 @@ export function navKeyForPath(pathname: string, role: NavRole = 'solo', items: r
 }
 
 /**
- * Die Leiste unten (Lupen-Dock) zeigt mehr als die Kopfzeile: die
- * Hauptbereiche und danach, was bisher nur unter «Mehr» lag. «Mehr» selbst
- * heißt in der Leiste «Einstellungen» und steht am Ende; dort liegen weiter
- * Konto, Rechtliches und alles Übrige. Die Adressen bleiben dieselben.
- */
-/**
- * DAS DOCK (Redesign nach 63461/63462): fünf feste Positionen, von links
- * nach rechts Heute, Leistung, Plus (`ActionOrb`), Ernährung, Profil —
- * für Trainer Heute, Athleten, Plus, Team, Profil. Alle übrigen Ziele
- * bleiben erreichbar: Diagnostik, Test und Training über das Plus, alles
- * Weitere über Profil → Mehr (`MoreScreen`), auf großen Bildschirmen über
- * die Kopfzeile. Das Profil trägt dabei die frühere «Mehr»-Zuordnung, damit
- * die aktive Markierung auf diesen Seiten stimmt.
+ * DAS DOCK (Redesign nach 63461/63462): vier Positionen um den Plus-Knopf
+ * (`ActionOrb`). Athlet: Übersicht, Messen, Plus, Leistungsprofil, Entwickeln
+ * — mit sichtbaren Namen; das Profil sitzt dann in der Kopfzeile
+ * (`headerProfileFor`) und führt zu «Mehr». Ohne Trainingsbereich steht das
+ * Profil an vierter Stelle. Trainer unverändert: Heute, Athleten, Plus, Team,
+ * Profil. Das Profil trägt die frühere «Mehr»-Zuordnung, damit die aktive
+ * Markierung auf diesen Seiten stimmt.
  */
 const PROFILE_DOCK = { key: 'dockProfile', icon: User, path: '/profil' } as const
 
 export type DockKey = 'dockProfile'
 
+function profileItem(main: readonly NavItem[]): NavItem {
+  const more = main.find((i) => i.key === 'athleteMore' || i.key === 'coachMore')!
+  return { ...PROFILE_DOCK, alsoMatches: ['/mehr', ...more.alsoMatches.filter((p) => p !== '/profil')] }
+}
+
 export function dockItemsFor(role: NavRole): readonly NavItem[] {
   const main = navItemsFor(role)
-  const more = main.find((i) => i.key === 'athleteMore' || i.key === 'coachMore')!
-  const profile: NavItem = { ...PROFILE_DOCK, alsoMatches: ['/mehr', ...more.alsoMatches.filter((p) => p !== '/profil')] }
   const pick = (key: NavKey) => main.find((i) => i.key === key)!
-  if (role === 'coach') return [pick('coachToday'), pick('coachAthletes'), pick('coachTeam'), profile]
-  const fuel = { ...pick('fuel'), icon: Utensils }
-  return [pick('athleteToday'), pick('athletePerformance'), fuel, profile]
+  if (role === 'coach') return [pick('coachToday'), pick('coachAthletes'), pick('coachTeam'), profileItem(main)]
+  return [pick('athleteToday'), pick('athleteTest'), pick('athletePerformance'), planEnabled() ? pick('athletePlan') : profileItem(main)]
+}
+
+/** Der Profil-Eintrag der Kopfzeile — nur wenn er im Dock keinen Platz hat. */
+export function headerProfileFor(role: NavRole): NavItem | null {
+  return dockItemsFor(role).some((i) => i.key === 'dockProfile') ? null : profileItem(navItemsFor(role))
 }
 
 /** Aktive Dock-Position — oder keine, wenn die Seite zu keiner der vier gehört (etwa Diagnostik). */
@@ -199,8 +198,35 @@ export function BottomNav({
     if (typeof navigator.vibrate === 'function') navigator.vibrate(8)
     onNavigate?.(key)
   }
+  // Athleten sehen die Namen unter den Symbolen; beim Trainer bleibt das Dock, wie es war.
+  const labelled = items.some((i) => i.key === 'athleteToday')
   const slot = ({ key, icon: Icon }: NavItem) => {
     const isActive = key === active
+    if (labelled)
+      return (
+        <li key={key} className="flex min-w-0 flex-1 justify-center">
+          <button
+            type="button"
+            aria-current={isActive ? 'page' : undefined}
+            onClick={() => choose(key)}
+            data-testid={`dock-${key}`}
+            className="flex min-h-14 w-full min-w-11 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
+          >
+            <span
+              aria-hidden
+              className={cn(
+                'grid h-7 w-11 shrink-0 place-items-center rounded-pill transition-[background-color,color,box-shadow] duration-[var(--motion-fast)]',
+                isActive ? 'bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]' : 'text-ink-secondary',
+              )}
+            >
+              <Icon size={20} strokeWidth={isActive ? 2.1 : 1.8} />
+            </span>
+            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-manual [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-semibold text-ink' : 'text-ink-secondary')}>
+              {t(`nav.short.${key}`)}
+            </span>
+          </button>
+        </li>
+      )
     return (
       <li key={key} className="flex flex-1 justify-center">
         <button
@@ -230,12 +256,12 @@ export function BottomNav({
       aria-label={t('nav.primary')}
       style={visualInset > 0 ? { bottom: visualInset } : undefined}
       data-visual-inset={visualInset || undefined}
-      className="no-print fixed inset-x-0 bottom-0 z-40 px-[max(14px,env(safe-area-inset-left))] pb-[calc(env(safe-area-inset-bottom)+12px)] lg:hidden"
+      className={cn('no-print fixed inset-x-0 bottom-0 z-40 pb-[calc(env(safe-area-inset-bottom)+12px)] lg:hidden', labelled ? 'px-[max(8px,env(safe-area-inset-left))]' : 'px-[max(14px,env(safe-area-inset-left))]')}
     >
-      <div data-testid="nav-dock" className="nav-glass mx-auto flex h-[68px] max-w-md items-center rounded-pill px-2">
+      <div data-testid="nav-dock" className={cn('nav-glass mx-auto flex h-[68px] max-w-md items-center rounded-pill', labelled ? 'px-1.5' : 'px-2')}>
         <ul className="flex w-full items-center">
           {items.slice(0, 2).map(slot)}
-          <li className="flex flex-1 justify-center">
+          <li className={cn('flex justify-center', labelled ? 'shrink-0 px-0.5' : 'flex-1')}>
             <ActionOrb placement="dock" />
           </li>
           {items.slice(2).map(slot)}

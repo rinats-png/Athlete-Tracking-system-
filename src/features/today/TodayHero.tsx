@@ -35,7 +35,7 @@ export function TodayLandscape() {
 }
 
 /** Große Fokuskarte: links Etikett, Titel, Angaben; rechts unten die runde Starttaste. */
-export function TodayFocus({ chip, title, sub, extra, to, label, testId, goTestId }: {
+export function TodayFocus({ chip, title, sub, extra, to, label, testId, goTestId, titleAs: Title = 'h2' }: {
   chip: ReactNode
   title: string
   sub?: ReactNode
@@ -44,13 +44,15 @@ export function TodayFocus({ chip, title, sub, extra, to, label, testId, goTestI
   label: string
   testId?: string
   goTestId?: string
+  /** `p`, wenn die Karte vor der H1 der Seite steht. */
+  titleAs?: 'h2' | 'p'
 }) {
   const { resolved } = useTheme()
   return (
     <KydonFocus dark={resolved === 'dark'} className="today-focus">
       <div data-testid={testId} className="relative min-h-[150px] pr-16">
         <span className="k-chip inline-flex items-center gap-1.5 rounded-pill px-3 py-1 text-[13px] font-medium text-ink">{chip}</span>
-        <h2 className="mt-3 text-[clamp(24px,7vw,30px)] leading-[1.12] font-semibold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto text-ink">{title}</h2>
+        <Title className="mt-3 text-[clamp(24px,7vw,30px)] leading-[1.12] font-semibold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto text-ink">{title}</Title>
         {sub && <p className="mt-1 text-[15px] text-ink-secondary">{sub}</p>}
         {extra}
         <Link

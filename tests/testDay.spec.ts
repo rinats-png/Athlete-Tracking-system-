@@ -22,6 +22,8 @@ const day: StoredTestDay = {
   batterySlug: 'general_fitness',
   testSlugs: ['countermovement_jump', 'shuttle_5_10_5', 'pull_up_max_reps', 'cooper_12min'],
   athleteIds: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+  absentIds: [],
+  skipped: [],
   stationMinutes: 20,
   startTime: null,
   breakMinutes: 0,

@@ -21,6 +21,8 @@ import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
 import { localDay } from '@/domain/diary'
+import { stationState } from '@/domain/testDay'
+import { StationResults } from './StationResults'
 
 /**
  * Ein Test, alle Athleten nacheinander (Konzept §37).
@@ -54,19 +56,20 @@ export function GroupTestScreen() {
   )
   const [entries, setEntries] = useState<Record<string, number | null>>({})
   const [written, setWritten] = useState<number | null>(null)
+  const [showValues, setShowValues] = useState(false)
 
   const test = slug ? getTest(slug) : undefined
   // Gehört die Station zu einem Testtag, stehen nur dessen Teilnehmende in
   // der Liste (abwesende nicht); sonst das Team ohne Archivierte und Eigenprofil.
+  const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(slug))
   const active = useMemo(() => {
-    const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(slug))
     return dayPlan ? athletes.filter((a) => !a.archived && dayPlan.athleteIds.includes(a.id)) : teamRoster(athletes)
-  }, [athletes, testDays, day, slug])
+  }, [athletes, dayPlan])
   const nameOf = useAthleteNames()
-  const stats = useMemo(
-    () => (written != null && slug ? groupStats(active, slug, day) : null),
-    [written, active, slug, day],
-  )
+  // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
+  const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
+  const stats = written != null && slug ? groupStats(active.filter((a) => !skipped.has(a.id)), slug, day) : null
+  const recorded = slug && active.some((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day))
 
   if (role !== 'coach') {
     return (
@@ -104,7 +107,6 @@ export function GroupTestScreen() {
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl
     // sie einmal erfasst wurden.
-    const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(test.slug))
     setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions))
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
     // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
@@ -186,6 +188,7 @@ export function GroupTestScreen() {
               <li key={athlete.id} className="flex items-center gap-3 px-4 py-2">
                 <span className="w-2/5 min-w-0 truncate text-[14px]">
                   {nameOf(athlete.id)}
+                  {skipped.has(athlete.id) && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
                 </span>
                 <div className="flex-1">
                   <NumberField
@@ -207,7 +210,7 @@ export function GroupTestScreen() {
               {t('group.save', { count: filled })}
             </Button>
             <span className="text-[13px] text-ink-muted">
-              {t('group.progress', { filled, total: active.length })}
+              {t('group.progress', { filled, total: active.filter((a) => !skipped.has(a.id) || entries[a.id] != null).length })}
             </span>
           </div>
         </Panel>
@@ -236,12 +239,26 @@ export function GroupTestScreen() {
                 label={t('group.measured')}
                 value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
               />
+              {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
             <Button variant="outline" size="sm" className="mt-3" onClick={() => setWritten(null)}>
               {t('group.nextStation')}
             </Button>
           </div>
+        </Panel>
+      )}
+
+      {test && recorded && (
+        <Panel className="mt-4 px-4 py-3">
+          <Button variant="outline" size="sm" aria-expanded={showValues} onClick={() => setShowValues((v) => !v)} data-testid="group-values">
+            {t('testDay.values')}
+          </Button>
+          {showValues && (
+            <div className="mt-2">
+              <StationResults athletes={active} testSlug={slug} day={day} testDay={dayPlan} />
+            </div>
+          )}
         </Panel>
       )}
     </>

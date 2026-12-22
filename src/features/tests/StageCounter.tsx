@@ -23,6 +23,7 @@ export function StageCounter({
   max,
   onChange,
   label,
+  locked = false,
 }: {
   value: number | null
   step: number
@@ -30,6 +31,8 @@ export function StageCounter({
   max: number
   onChange: (next: number) => void
   label: string
+  /** Vor der Bestätigung eines Ausbelastungstests zählt und läuft nichts. */
+  locked?: boolean
 }) {
   const { t } = useTranslation()
   const [seconds, setSeconds] = useState(0)
@@ -43,6 +46,10 @@ export function StageCounter({
     }, 500)
     return () => window.clearInterval(id)
   }, [running])
+
+  useEffect(() => {
+    if (locked) setRunning(false)
+  }, [locked])
 
   const current = value ?? min
   const bump = (delta: number) => {
@@ -78,14 +85,14 @@ export function StageCounter({
           size="sm"
           aria-label={t('stages.down')}
           onClick={() => bump(-step)}
-          disabled={current <= min}
+          disabled={locked || current <= min}
         >
           <Minus size={16} aria-hidden />
         </Button>
         <output className="readout min-w-16 text-center text-[28px] tabular-nums">
           {value == null ? '—' : value}
         </output>
-        <Button variant="outline" size="sm" aria-label={t('stages.up')} onClick={() => bump(step)}>
+        <Button variant="outline" size="sm" aria-label={t('stages.up')} onClick={() => bump(step)} disabled={locked}>
           <Plus size={16} aria-hidden />
         </Button>
         <Button variant="ghost" size="sm" onClick={reset} className="ml-auto">

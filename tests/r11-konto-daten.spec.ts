@@ -48,7 +48,7 @@ test.describe('Stufenwahl bei der Registrierung (K01, Regel 10)', () => {
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 10_000 })
     await page.getByRole('tab', { name: 'Create account' }).click()
-    await page.getByRole('button', { name: /For myself/ }).click()
+    await page.getByRole('button', { name: /I want to test myself/ }).click()
     await expect(page.getByText('free, permanently')).toBeVisible()
     await expect(page.getByText('49 € / year')).toBeVisible()
     await expect(page.getByText(/kostenlos|Jahr/)).toHaveCount(0)

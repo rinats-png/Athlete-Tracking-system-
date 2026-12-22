@@ -30,11 +30,11 @@
       "coachTest": "Test",
       "coachTeam": "Lag",
       "coachMore": "Mer",
-      "athleteToday": "Idag",
-      "athletePerformance": "Prestation",
-      "athleteTest": "Test",
+      "athleteToday": "Över­sikt",
+      "athletePerformance": "Presta­tions­profil",
+      "athleteTest": "Mätning",
       "athleteMore": "Mer",
-      "athletePlan": "Träning",
+      "athletePlan": "Utveck­ling",
       "coachPlan": "Träning",
       "dockDiary": "Dagbok",
       "dockLoad": "Belastning",
@@ -57,11 +57,11 @@
     "coachTest": "Test",
     "coachTeam": "Lag",
     "coachMore": "Mer",
-    "athleteToday": "Idag",
-    "athletePerformance": "Prestation",
-    "athleteTest": "Test",
+    "athleteToday": "Översikt",
+    "athletePerformance": "Prestationsprofil",
+    "athleteTest": "Mätning",
     "athleteMore": "Mer",
-    "athletePlan": "Träning",
+    "athletePlan": "Utveckling",
     "coachPlan": "Träning"
   },
   "actions": {
@@ -997,12 +997,17 @@
       "no_age": "Utan födelsedatum passar ingen åldersklass.",
       "no_reference": "Det finns ingen robust referens för det här testet. Värdet förblir jämförbart med dig själv.",
       "anchor_only": "Källan anger bara ett enda ankarvärde, ingen fördelning — det visar ett avstånd, inte en nivå.",
-      "median_only": "Källan anger bara gruppens median, ingen spridning — det visar ett avstånd, inte en nivå."
+      "median_only": "Källan anger bara gruppens median, ingen spridning — det visar ett avstånd, inte en nivå.",
+      "orientation_only": "Källan mäter med ett annat protokoll än appen. Dess percentil visas därför bara som orientering, med en anmärkning om protokollet — någon nivå ger den inte.",
+      "comparison_locked": "Det finns en publicerad norm för det här testet, men dess protokoll skiljer sig från appens — en jämförelse vore inte giltig. Värdet förblir jämförbart med dig själv.",
+      "license_pending": "Det finns en publicerad norm för den här gruppen, men användningen är inte klarlagd — den visas inte. Värdet förblir jämförbart med dig själv."
     },
     "basisPercentile": "från percentil {{percentile}} mot {{group}}",
     "basisBand": "från källans band \"{{band}}\", mot {{group}}",
     "caveat": "Nivåerna ligger vid −1, 0, +1 och +2 standardavvikelser i en normalfördelning. De är satta, inte härledda ur data, och ett referensvärde är en jämförelsegrund, inte en fysiologisk gräns.",
-    "scaleLabel": "Klassningsskala"
+    "scaleLabel": "Klassningsskala",
+    "orientationPercentile": "Percentil {{percentile}} · endast orientering",
+    "ruleWithdrawn": "Regeln har dragits tillbaka"
   },
   "overview": {
     "eyebrow": "Din prestation",
@@ -2146,6 +2151,30 @@
       "weekCountNoPlan": "{{done}} pass",
       "activeMinutes": "min aktiv den här veckan",
       "start": "Starta passet"
+    },
+    "measure": {
+      "resume": {
+        "chip": "Öppen mätning",
+        "title": "Fortsätt mätningen",
+        "progress": "{{done}} av {{total}} tester registrerade"
+      },
+      "retest": {
+        "chip": "Dags för omtest",
+        "sub": "Senast mätt {{date}} · intervall {{days}} dagar",
+        "go": "Mät igen"
+      },
+      "state": {
+        "chip": "Ditt nuvarande läge",
+        "go": "Visa senaste resultatet"
+      },
+      "first": {
+        "chip": "Diagnostik",
+        "title": "Välj ditt första test",
+        "sub": "Efter den första mätningen ser du ditt läge här."
+      }
+    },
+    "training": {
+      "title": "Träning"
     }
   },
   "performance": {

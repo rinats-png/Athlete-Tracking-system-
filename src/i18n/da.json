@@ -30,11 +30,11 @@
       "coachTest": "Test",
       "coachTeam": "Hold",
       "coachMore": "Mere",
-      "athleteToday": "I dag",
-      "athletePerformance": "Præstation",
-      "athleteTest": "Test",
+      "athleteToday": "Over­sigt",
+      "athletePerformance": "Præsta­tions­profil",
+      "athleteTest": "Måling",
       "athleteMore": "Mere",
-      "athletePlan": "Træning",
+      "athletePlan": "Udvik­ling",
       "coachPlan": "Træning",
       "dockDiary": "Dagbog",
       "dockLoad": "Belastning",
@@ -57,11 +57,11 @@
     "coachTest": "Test",
     "coachTeam": "Hold",
     "coachMore": "Mere",
-    "athleteToday": "I dag",
-    "athletePerformance": "Præstation",
-    "athleteTest": "Test",
+    "athleteToday": "Oversigt",
+    "athletePerformance": "Præstationsprofil",
+    "athleteTest": "Måling",
     "athleteMore": "Mere",
-    "athletePlan": "Træning",
+    "athletePlan": "Udvikling",
     "coachPlan": "Træning"
   },
   "actions": {
@@ -997,12 +997,17 @@
       "no_age": "Uden fødselsdato passer ingen aldersklasse.",
       "no_reference": "Der findes ingen robust reference for denne test. Værdien forbliver sammenlignelig med dig selv.",
       "anchor_only": "Kilden angiver kun et enkelt ankerpunkt, ingen fordeling — det viser en afstand, ikke et niveau.",
-      "median_only": "Kilden angiver kun gruppens median, ingen spredning — det viser en afstand, ikke et niveau."
+      "median_only": "Kilden angiver kun gruppens median, ingen spredning — det viser en afstand, ikke et niveau.",
+      "orientation_only": "Kilden måler efter en anden protokol end appen. Dens percentil vises derfor kun til orientering, med en bemærkning om protokollen — den giver ikke et niveau.",
+      "comparison_locked": "Der findes en publiceret norm for denne test, men dens protokol afviger fra appens — en sammenligning ville ikke være gyldig. Værdien forbliver sammenlignelig med dig selv.",
+      "license_pending": "Der findes en publiceret norm for denne gruppe, men brugen er ikke afklaret — den vises ikke. Værdien forbliver sammenlignelig med dig selv."
     },
     "basisPercentile": "fra percentil {{percentile}} mod {{group}}",
     "basisBand": "fra kildens bånd \"{{band}}\", mod {{group}}",
     "caveat": "Niveauerne ligger ved −1, 0, +1 og +2 standardafvigelser i en normalfordeling. De er fastsat, ikke udledt af data, og en referenceværdi er et sammenligningsgrundlag, ikke en fysiologisk grænse.",
-    "scaleLabel": "Skala for indplacering"
+    "scaleLabel": "Skala for indplacering",
+    "orientationPercentile": "Percentil {{percentile}} · kun til orientering",
+    "ruleWithdrawn": "Reglen er trukket tilbage"
   },
   "overview": {
     "eyebrow": "Din præstation",
@@ -2146,6 +2151,30 @@
       "weekCountNoPlan": "{{done}} træninger",
       "activeMinutes": "min aktiv denne uge",
       "start": "Start træning"
+    },
+    "measure": {
+      "resume": {
+        "chip": "Åben måling",
+        "title": "Fortsæt målingen",
+        "progress": "{{done}} af {{total}} test registreret"
+      },
+      "retest": {
+        "chip": "Gentest er forfalden",
+        "sub": "Sidst målt {{date}} · interval {{days}} dage",
+        "go": "Mål igen"
+      },
+      "state": {
+        "chip": "Din nuværende status",
+        "go": "Se seneste resultat"
+      },
+      "first": {
+        "chip": "Diagnostik",
+        "title": "Vælg din første test",
+        "sub": "Efter den første måling ser du din status her."
+      }
+    },
+    "training": {
+      "title": "Træning"
     }
   },
   "performance": {

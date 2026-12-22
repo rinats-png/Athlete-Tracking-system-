@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { openGuest } from "./helpers";
+import type { Page } from "@playwright/test";
+
+/** Cooper ist ein Maximaltest: die Uhr startet erst nach der Bestätigung. */
+const confirmEffort = (page: Page) => page.getByTestId("effort-gate").getByRole("checkbox").check();
 
 /**
  * Die Uhr während eines Tests. Ein Fehler hier macht nicht die Anzeige
@@ -26,6 +30,7 @@ test.describe("Zeitvorgabe", () => {
     await openGuest(page);
 
     await page.goto("/tests/cooper_12min", { waitUntil: "domcontentloaded" });
+    await confirmEffort(page);
     await page.getByRole("button", { name: /Start/ }).first().click();
     await page.waitForTimeout(300);
 
@@ -43,6 +48,7 @@ test.describe("Zeitvorgabe", () => {
 
     // Uhrzeit vorspulen, ohne die Zeit real verstreichen zu lassen: ein
     // Zähler auf Tick-Basis bliebe stehen, die Wanduhr springt.
+    await confirmEffort(page);
     await page.getByRole("button", { name: /Start/ }).first().click();
     // Erst nach einer vollen Sekunde ändert sich die Anzeige: gerundet wird
     // aufwärts, damit «12:00» nicht sofort auf «11:59» springt.
@@ -53,6 +59,7 @@ test.describe("Zeitvorgabe", () => {
   test("die Uhr lässt sich anhalten und zurücksetzen", async ({ page }) => {
     await openGuest(page);
     await page.goto("/tests/cooper_12min", { waitUntil: "domcontentloaded" });
+    await confirmEffort(page);
     await page.getByRole("button", { name: /Start/ }).first().click();
     await page.waitForTimeout(1400);
     await page.getByRole("button", { name: /Pause/ }).click();

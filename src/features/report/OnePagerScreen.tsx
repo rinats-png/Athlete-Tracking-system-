@@ -12,6 +12,7 @@ import { axisLabel } from '@/data/profileAxes'
 import { confidenceScore } from '@/domain/analytics'
 import { changeReport } from '@/domain/change'
 import { rateResult } from '@/domain/rating'
+import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { formatDate, formatSigned } from '@/lib/format'
@@ -40,7 +41,6 @@ export function OnePagerScreen() {
   const locale = useLocale()
   const { data, athletes, activeAthleteId } = useAppData()
 
-  const athlete = athletes.find((a) => a.id === activeAthleteId) ?? null
   const context = ratingContextOf(data.profile)
   const discipline = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
 
@@ -72,8 +72,7 @@ export function OnePagerScreen() {
     )
   }
 
-  const name =
-    athlete?.name || data.profile.firstName || t('onePager.for')
+  const name = athleteNames(athletes).get(activeAthleteId) || t('onePager.for')
   const covered = axes.filter((a) => a.hasData).length
 
   return (
@@ -127,7 +126,7 @@ export function OnePagerScreen() {
               {axes.map((axis) => (
                 <tr key={axis.axisId} className="border-b border-line/50">
                   <td className="py-1 pr-2">{axisLabel(axis.axisId, t, locale)}</td>
-                  <td className="readout py-1 pr-2">{axis.hasData ? axis.score : '—'}</td>
+                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t('performance.status.unmeasured')}</td>
                   <td className="py-1">
                     <span
                       className="coverage-bar align-middle"
@@ -168,9 +167,12 @@ export function OnePagerScreen() {
                 return (
                   <tr key={result.id} className="border-b border-line/50">
                     <td className="py-1 pr-2">{pick(test?.name, locale) ?? result.testSlug}</td>
-                    <td className="readout py-1 pr-2">{formatResultValue(result, locale)}</td>
+                    <td className="readout py-1 pr-2">{formatResultValue(result, locale, data.profile.unitSystem)}</td>
                     <td className="py-1 pr-2">
                       {rating.level ? t(`rating.levels.${rating.level}`) : '—'}
+                      <span className="block text-[11px] text-ink-muted" data-testid={`onepager-group-${result.testSlug}`}>
+                        {rating.comparison ? pick(rating.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
+                      </span>
                     </td>
                     <td className="py-1 text-ink-secondary">
                       {change.verdict === 'first'

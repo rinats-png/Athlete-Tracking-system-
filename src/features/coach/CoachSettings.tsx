@@ -8,6 +8,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
 import { downloadFile } from '@/lib/export/csv'
+import { BulkAddAthletes } from './BulkAddAthletes'
 import { ConsentForm, ConsentPanel } from './ConsentPanel'
 import type { HandoverOutcome } from '@/lib/store/handover'
 import type { AppLocale } from '@/types/domain'
@@ -69,6 +70,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                 {t('coach.addAthlete')}
               </Button>
             </div>
+            <BulkAddAthletes />
 
             <ul className="mt-2 divide-y divide-line border border-line">
               {athletes.map((athlete) => (

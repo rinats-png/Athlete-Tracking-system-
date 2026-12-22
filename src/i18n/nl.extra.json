@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Deelname",
-    "attendanceHint": "Vink wie ontbreekt uit: die telt dan niet mee in het schema of de voortgang.",
+    "attendanceHint": "Markeer wie ontbreekt als afwezig: die telt niet mee in het schema of de voortgang en staat apart in het rapport. Vink uit wie niet was ingepland.",
     "presentOf": "{{present}} van {{total}} doen mee",
     "tooMany": "Maximaal {{max}} deelnemers per testdag.",
     "title": "Testdag",
@@ -222,7 +222,21 @@
     "startTime": "Begin (tijdstip, optioneel)",
     "breakMinutes": "Pauze tussen de rondes (minuten)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Kiosk"
+    "kiosk": "Kiosk",
+    "absent": "Afwezig",
+    "absentFor": "{{name}} afwezig",
+    "absentCount": "Afwezig: {{count}}",
+    "presentCount": "Deelnemers: {{count}}",
+    "values": "Waarden bekijken",
+    "correct": "Bekijken en corrigeren",
+    "skip": "Station overslaan",
+    "unskip": "Toch meten",
+    "skippedState": "Overgeslagen",
+    "openState": "Open",
+    "skippedCount": "Overgeslagen: {{count}}",
+    "report": "Rapport van de testdag",
+    "reportIntro": "Deelname en resultaten per station.",
+    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is."
   },
   "consent": {
     "title": "Toestemming",
@@ -303,7 +317,9 @@
       "rank": "Rang {{rank}} van {{count}}",
       "median": "Groepsmediaan: {{median}}",
       "alone": "Niemand anders in de lijst heeft deze test al gemeten. Vanaf twee metingen verschijnt hier een vergelijking."
-    }
+    },
+    "percentileModel": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{below}} onder jouw waarde zitten en ≈{{above}} erboven.",
+    "limitSwim": "Om de volgende meting vergelijkbaar te houden: hetzelfde bad, dezelfde slag, startwijze, tijdmeting en tijd van de dag."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints bevat ze ook de versnellingsfase.",
@@ -623,7 +639,19 @@
       "unknown_format": "Dit is geen KYDON-overdrachtsbestand.",
       "newer_version": "Het bestand komt uit een nieuwere versie van de app. Werk eerst bij.",
       "no_athlete": "Het bestand bevat geen atleet."
-    }
+    },
+    "bulk": {
+      "open": "Meerdere toevoegen",
+      "label": "Eén naam per regel",
+      "duplicates_one": "{{count}} naam komt dubbel voor of bestaat al. Die krijgt een kenmerk.",
+      "duplicates_other": "{{count}} namen komen dubbel voor of bestaan al. Die krijgen een kenmerk.",
+      "limit": "Maximaal {{max}} tegelijk. Niet overgenomen: {{count}}.",
+      "add_one": "{{count}} atleet toevoegen",
+      "add_other": "{{count}} atleten toevoegen",
+      "done_one": "{{count}} atleet toegevoegd.",
+      "done_other": "{{count}} atleten toegevoegd."
+    },
+    "importTarget": "Importeren voor"
   },
   "profile": {
     "title": "Profiel",
@@ -908,7 +936,12 @@
     "formulas": "Herkomst van de berekende waarden",
     "formulaSource": "Bron: {{source}}.",
     "formulaProvisional": "Voorlopig: gedefinieerd door deze app, geen gepubliceerde formule.",
-    "themeHint": "Op het scherm volgt het rapport de gekozen weergave. Afgedrukt en als PDF staat het altijd op een lichte achtergrond — dat spaart inkt en leest het best op papier."
+    "themeHint": "Op het scherm volgt het rapport de gekozen weergave. Afgedrukt en als PDF staat het altijd op een lichte achtergrond — dat spaart inkt en leest het best op papier.",
+    "testCount": "Gemeten tests",
+    "comparison": "Vergelijking",
+    "selfOnly": "geen vergelijkingsgroep, alleen eigen waarden",
+    "anchorOnly": "referentiewaarde zonder niveau",
+    "notMeasured": "Niet gemeten: {{names}}. Een ontbrekende test wordt niet beoordeeld."
   },
   "analysis": {
     "title": "Analyse",
@@ -1031,7 +1064,21 @@
     "metricTitle": "Wat deze maat is",
     "share": "Regel kopiëren",
     "shared": "Gekopieerd.",
-    "shareHint": "Eén regel om door te geven — datum, test, waarde en, waar beschikbaar, de classificatie."
+    "shareHint": "Eén regel om door te geven — datum, test, waarde en, waar beschikbaar, de classificatie.",
+    "pace": "Dat is {{pace}} {{unit}}.",
+    "sources": "Bron en cijfers",
+    "previous": "Vorige waarde {{value}} van {{date}}",
+    "diffMore": "{{amount}} meer dan toen",
+    "diffLess": "{{amount}} minder dan toen",
+    "diffSame": "dezelfde waarde als toen",
+    "noiseWithin": "Binnen de meetfout",
+    "realChange": "Echte verandering",
+    "errorUnknown": "Meetfout nog onbekend",
+    "planRetest": "Herhaaltest plannen",
+    "report": "Rapport",
+    "rawData": "Ruwe gegevens",
+    "recalculated": "Beoordeling opnieuw berekend: sinds het opslaan (referentiestand {{version}}) is de vergelijkingsbasis veranderd (nu {{current}}). Je gemeten waarde is ongewijzigd.",
+    "withdrawn": "Beoordeling opnieuw berekend: de vergelijkingsgroep van toen (referentiestand {{version}}) geldt niet meer voor deze waarde. Je gemeten waarde is ongewijzigd."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -3039,7 +3086,9 @@
       "history": "Verloop",
       "analysis": "Analyse",
       "report": "Rapport",
-      "overview": "Uitgebreid overzicht"
+      "overview": "Uitgebreid overzicht",
+      "values": "Alle waarden",
+      "reminders": "Geplande herhaaltests"
     }
   },
   "week": {
@@ -3888,7 +3937,30 @@
     "closed": "Voor een berekend plan ontbreekt nog:",
     "reliabilityMissing": "De algemene betrouwbaarheid van de gegevens is nog te laag.",
     "planTests": "Tests plannen",
-    "preview": "Ontwikkelaarsvoorbeeld: toch berekenen"
+    "preview": "Ontwikkelaarsvoorbeeld: toch berekenen",
+    "alt": {
+      "title": "Andere wegen",
+      "noPlan": "Voor {{sport}} is er nog geen passend berekend plan. KYDON vervangt het niet door een plan uit een andere sport.",
+      "noCompute": "Voor {{sport}} is er nog geen berekend plan. Je metingen en rapport blijven gewoon gelden.",
+      "closed": "Voor een betrouwbare inschatting ontbreekt nog:",
+      "free": {
+        "name": "Vrij trainen",
+        "why": "Je kiest en noteert de oefeningen zelf. Handig als je al weet wat je wilt trainen."
+      },
+      "own": {
+        "name": "Eigen plan",
+        "why": "Je stelt zelf sessies en weken samen. KYDON schrijft geen dosis voor."
+      },
+      "block": {
+        "name": "Ontwikkelblok",
+        "why": "Een tijdelijk blok uit de bibliotheek, daarna opnieuw meten. Er is nog geen tekort aangetoond; controleer of het plan bij je sport past.",
+        "whyGap": "Een tijdelijk blok, omdat je grootste aangetoonde tekort bij {{dimension}} ligt. Controleer of het plan bij je sport past en meet daarna opnieuw."
+      },
+      "external": {
+        "name": "Externe begeleiding",
+        "why": "Geef je rapport aan een trainer of praktijk en train daar."
+      }
+    }
   },
   "why": {
     "title": "Waarom deze training?",
@@ -6259,5 +6331,46 @@
         "percent": "{{v}}%"
       }
     }
+  },
+  "prep": {
+    "title": "Voor de test",
+    "purpose": "Doel",
+    "material": "Materiaal",
+    "duration": "Duur",
+    "instructions": "Instructie",
+    "suitability": "Geschiktheid",
+    "abort": "Wanneer stoppen",
+    "context": "Vergelijking",
+    "notStored": "niet vastgelegd",
+    "suitabilityNote": "KYDON controleert niet of deze test geschikt voor je is. Algemene opmerking, geen medisch advies.",
+    "compare": "Te vergelijken met: {{groups}}",
+    "selfNoReference": "Alleen vergelijking met jezelf: voor deze test is geen vergelijkingsgroep vastgelegd.",
+    "selfNoMatch": "Alleen vergelijking met jezelf: geen vastgelegde groep past bij je profiel.",
+    "profileMissing": "Zonder geslacht en geboortedatum in je profiel zijn er minder vergelijkingsgroepen.",
+    "measuredQuestion": "Al gemeten?",
+    "measuredHint": "Voer het resultaat in met meetdatum en protocol.",
+    "enterExisting": "Bestaand resultaat invoeren",
+    "lastMeasured": "Laatst gemeten op {{date}} · {{protocol}}",
+    "noProtocol": "geen protocol vermeld",
+    "confirm": "Deze test gaat tot de grens van je prestatie. Ik heb gelezen wanneer ik moet stoppen, voel me vandaag fit genoeg en stop bij klachten.",
+    "confirmNeeded": "Start niet zonder bevestiging. Een resultaat dat je al hebt, kun je toch invoeren.",
+    "confirmed": "Bevestigd – je kunt starten.",
+    "cameraEstimate": "De cameratelling is een schatting en niet getoetst aan een videotelling. Controleer het aantal na elke set.",
+    "cameraManual": "Zonder camera: stel zelf een training samen en leg die met de hand vast"
+  },
+  "retest": {
+    "title": "Herhaaltest plannen",
+    "since": "Interval gerekend vanaf de laatste meting op {{date}}.",
+    "tooOld": "De laatste meting is van {{date}}. Meet nu opnieuw en plan daarna de volgende herhaaltest.",
+    "weeks": "{{n}} weken",
+    "planned": "Gepland op {{date}}.",
+    "due": "Aan de beurt sinds {{date}}.",
+    "off": "Herinneringen staan uit; de datum blijft bewaard.",
+    "now": "Nu meten",
+    "manage": "Alle herinneringen",
+    "listTitle": "Geplande herhaaltests",
+    "listEmpty": "Nog niets gepland. Open een test in je verloop en kies het interval.",
+    "remove": "Verwijderen",
+    "removeNamed": "Planning voor {{test}} verwijderen"
   }
 }

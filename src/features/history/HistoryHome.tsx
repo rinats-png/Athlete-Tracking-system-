@@ -11,6 +11,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { testThumbImage } from '@/data/testImages'
 import { useLocale } from '@/features/shared/useLocale'
+import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
@@ -202,6 +203,8 @@ export function HistoryHome() {
           </>
         )}
       </Panel>
+
+      {activeSlug && <PlanRetest slug={activeSlug} className="mt-4" />}
 
       {/* Die Journey ergänzt die Kurve: sie beantwortet «was ist passiert». */}
       {nodes.length >= 2 && (

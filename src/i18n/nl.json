@@ -30,11 +30,11 @@
       "coachTest": "Test",
       "coachTeam": "Team",
       "coachMore": "Meer",
-      "athleteToday": "Vandaag",
-      "athletePerformance": "Prestatie",
-      "athleteTest": "Test",
+      "athleteToday": "Over­zicht",
+      "athletePerformance": "Presta­tie­profiel",
+      "athleteTest": "Meten",
       "athleteMore": "Meer",
-      "athletePlan": "Training",
+      "athletePlan": "Ont­wikke­len",
       "coachPlan": "Training",
       "dockDiary": "Dagboek",
       "dockLoad": "Belasting",
@@ -57,11 +57,11 @@
     "coachTest": "Test",
     "coachTeam": "Team",
     "coachMore": "Meer",
-    "athleteToday": "Vandaag",
-    "athletePerformance": "Prestatie",
-    "athleteTest": "Test",
+    "athleteToday": "Overzicht",
+    "athletePerformance": "Prestatieprofiel",
+    "athleteTest": "Meten",
     "athleteMore": "Meer",
-    "athletePlan": "Training",
+    "athletePlan": "Ontwikkelen",
     "coachPlan": "Training"
   },
   "actions": {
@@ -997,12 +997,17 @@
       "no_age": "Zonder geboortedatum past geen leeftijdsklasse.",
       "no_reference": "Voor deze test bestaat geen robuuste referentie. De waarde blijft vergelijkbaar met jezelf.",
       "anchor_only": "De bron noemt slechts één ankerwaarde, geen verdeling — dat toont een afstand, geen niveau.",
-      "median_only": "De bron noemt alleen de groepsmediaan, geen spreiding — dat toont een afstand, geen niveau."
+      "median_only": "De bron noemt alleen de groepsmediaan, geen spreiding — dat toont een afstand, geen niveau.",
+      "orientation_only": "De bron meet volgens een ander protocol dan de app. Het percentiel staat er daarom alleen ter oriëntatie, met een opmerking over het protocol — een niveau volgt daar niet uit.",
+      "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
+      "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
     "caveat": "De niveaus liggen op −1, 0, +1 en +2 standaardafwijkingen van een normale verdeling. Ze zijn vastgesteld, niet uit de data afgeleid, en een referentiewaarde is een vergelijkingsbasis, geen fysiologische grens.",
-    "scaleLabel": "Classificatieschaal"
+    "scaleLabel": "Classificatieschaal",
+    "orientationPercentile": "Percentiel {{percentile}} · alleen ter oriëntatie",
+    "ruleWithdrawn": "Regel ingetrokken"
   },
   "overview": {
     "eyebrow": "Je prestatie",
@@ -2146,6 +2151,30 @@
       "weekCountNoPlan": "{{done}} trainingen",
       "activeMinutes": "min actief deze week",
       "start": "Training starten"
+    },
+    "measure": {
+      "resume": {
+        "chip": "Open meting",
+        "title": "Meting voortzetten",
+        "progress": "{{done}} van {{total}} tests vastgelegd"
+      },
+      "retest": {
+        "chip": "Hertest nodig",
+        "sub": "Laatst gemeten op {{date}} · interval {{days}} dagen",
+        "go": "Opnieuw meten"
+      },
+      "state": {
+        "chip": "Je huidige stand",
+        "go": "Laatste resultaat bekijken"
+      },
+      "first": {
+        "chip": "Diagnostiek",
+        "title": "Kies je eerste test",
+        "sub": "Na de eerste meting zie je hier je stand."
+      }
+    },
+    "training": {
+      "title": "Training"
     }
   },
   "performance": {

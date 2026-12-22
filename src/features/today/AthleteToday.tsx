@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowUp, Clock, Flag, Gauge, Target, TrendingUp } from 'lucide-react'
+import { ArrowDown, ArrowUp, ClipboardList, Clock, Flag, Gauge, Target, TrendingUp } from 'lucide-react'
 import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
@@ -16,7 +16,12 @@ import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { testThumbImage } from '@/data/testImages'
-import { formatSigned } from '@/lib/format'
+import { formatDate, formatSigned } from '@/lib/format'
+import { formatResultValue } from '@/lib/resultView'
+import { diagnosticFocus } from '@/domain/nextTest'
+import { dueTests } from '@/domain/reminders'
+import { assessmentProgress, resultsForAssessment } from '@/domain/assessment'
+import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { weekMinutes, weekStrip } from '@/domain/weekStrip'
@@ -31,34 +36,81 @@ const QuickStarts = lazy(() => import('./QuickStarts'))
 const quickFallback = (className: string) => <div className={`${className} h-[106px]`} aria-hidden />
 
 /**
- * Heute — die Startseite des Athleten (Produktdoktrin §7).
+ * Übersicht — die Startseite des Athleten (Produktdoktrin §7).
  *
- * Wenige, belegte Aussagen: was sich über der Messschwankung verändert hat,
- * die größte messbare Lücke im vorhandenen Profil, die heutige Einheit, der
- * nächste Test, der Wettkampf. Jede Karte nennt ihre Grundlage; keine sagt,
- * was zu trainieren ist. Oben steht die Einheit des Tages aus dem aktiven
- * Block als Fotokarte («Los geht’s» → Player), darunter eine kurze Zeitleiste
- * (verpasst, als Nächstes, Wettkampf); Erklärungen liegen hinter einem ⓘ.
- * Ohne Messung zeigt die Seite den Einstieg der
- * bisherigen Übersicht, der Schritt für Schritt zur ersten Messung führt.
- *
- * TRAINING STARTEN ist immer die erste Fläche (Entscheidung 13.10.2026,
- * Mockup Variante A): mit offener Planeinheit deren Fotokarte mit
- * «Training starten», sonst «Freies Training starten»; darunter die vier
- * Schnellstarts. Ein Tipp vom Öffnen der App bis zur laufenden Uhr.
+ * Diagnostik zuerst (Umbau W3, 22.12.2026; löst «Training starten zuerst» vom
+ * 13.10.2026 ab): die Hauptkarte zeigt in dieser Rangfolge die offene Messung,
+ * die fällige Wiederholung oder den aktuellen Stand (`diagnosticFocus`), ohne
+ * Ergebnisse «Ersten Test wählen». Darunter Abdeckung, Veränderungen über der
+ * Messschwankung, nächster Test und größte messbare Lücke. Das Training folgt
+ * danach: Einheit des Tages, Woche, Schnellstarts — weiter ein Tipp bis zur
+ * laufenden Uhr. Jede Karte nennt ihre Grundlage; keine sagt, was zu
+ * trainieren ist.
  */
 export function AthleteToday() {
   const { data } = useAppData()
   if (!data.results.some((r) => r.score != null))
     return (
       <>
-        <Suspense fallback={quickFallback('mb-5')}>
-          <QuickStarts className="mb-5" />
-        </Suspense>
+        {/* Vor der H1 der Übersicht: der Kartentitel ist hier keine Überschrift. */}
+        <div className="mb-5">
+          <MeasureCard titleAs="p" />
+        </div>
         <OverviewScreen />
+        <Suspense fallback={quickFallback('mt-5')}>
+          <QuickStarts className="mt-5" />
+        </Suspense>
       </>
     )
   return <TodayWithData />
+}
+
+/** Die Hauptkarte: offene Messung, fällige Wiederholung, aktueller Stand oder erster Test. */
+function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { data } = useAppData()
+  const focus = diagnosticFocus(data.assessments, data.results, dueTests(data.results, reminderSettingsOf(data.profile)))
+  const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
+
+  let to = '/diagnostik'
+  let title = t('athleteToday.measure.first.title')
+  let sub = t('athleteToday.measure.first.sub')
+  let label = title
+  if (focus.kind === 'resume') {
+    const progress = assessmentProgress(focus.assessment, resultsForAssessment(data, focus.assessment.id))
+    to = `/diagnostik/${focus.assessment.id}`
+    title = label = t('athleteToday.measure.resume.title')
+    sub = [
+      focus.assessment.title ?? formatDate(focus.assessment.performedOn, locale),
+      progress.planned.length > 0 ? t('athleteToday.measure.resume.progress', { done: progress.completed.length, total: progress.planned.length }) : null,
+    ].filter(Boolean).join(' · ')
+  } else if (focus.kind === 'retest') {
+    to = `/tests/${focus.due.slug}`
+    title = testName(focus.due.slug)
+    sub = t('athleteToday.measure.retest.sub', { date: formatDate(focus.due.lastPerformedAt, locale), days: focus.due.intervalDays })
+    label = t('athleteToday.measure.retest.go')
+  } else if (focus.kind === 'state') {
+    to = `/ergebnis/${focus.result.id}`
+    title = testName(focus.result.testSlug)
+    sub = `${formatResultValue(focus.result, locale)} · ${formatDate(focus.result.performedAt, locale)}`
+    label = t('athleteToday.measure.state.go')
+  }
+
+  return (
+    <div data-testid="today-measure" data-state={focus.kind}>
+      <TodayFocus
+        titleAs={titleAs}
+        testId="today-measure-card"
+        goTestId="today-measure-go"
+        to={to}
+        label={label}
+        chip={<><ClipboardList size={14} aria-hidden />{t(`athleteToday.measure.${focus.kind}.chip`)}</>}
+        title={title}
+        sub={sub}
+      />
+    </div>
+  )
 }
 
 export function confidenceTone(level: ConfidenceLevel): string {
@@ -109,38 +161,9 @@ function TodayWithData() {
       </header>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
-        {/* Die eine große Aktion: die Einheit des Tages als Fokuskarte. */}
-        <div data-testid="today-session" className="md:col-span-2">
-          {plan?.open ? (
-            <TodayFocus
-              testId="today-start"
-              goTestId="today-go"
-              to="/plan/heute?auto=1"
-              label={t('quickStart.start')}
-              chip={<><Target size={14} aria-hidden />{t('athleteToday.hero.focus')}{plan.open.time && <span data-testid="today-time">{` · ${t('cal.time.at', { time: plan.open.time })}`}</span>}</>}
-              title={sessionName(plan.open.session, t)}
-              sub={[t(`plan.intent.${plan.open.session.primaryIntent}`), plan.open.session.plannedDurationMin != null ? t('athleteToday.session.minutes', { minutes: plan.open.session.plannedDurationMin }) : null].filter(Boolean).join(' · ')}
-              extra={<span className="mt-2 block"><Suspense fallback={null}><ReviewChip block={block} session={plan.open.session} testId="today-unreviewed" /></Suspense></span>}
-            />
-          ) : today.workoutToday ? (
-            <TodayFocus
-              to="/training"
-              label={t('athleteToday.session.open')}
-              chip={<><Target size={14} aria-hidden />{t('athleteToday.session.title')}</>}
-              title={today.workoutToday.title || t('athleteToday.session.untitled')}
-              sub={today.workoutToday.durationMin != null ? t('athleteToday.session.minutes', { minutes: today.workoutToday.durationMin }) : undefined}
-            />
-          ) : (
-            <TodayFocus
-              testId="today-free"
-              goTestId="today-start-training"
-              to="/plan/frei/neu"
-              label={t('quickStart.start')}
-              chip={<><Target size={14} aria-hidden />{t('athleteToday.session.title')}</>}
-              title={t('quickStart.freeTitle')}
-              sub={t('quickStart.freeSub')}
-            />
-          )}
+        {/* Die eine große Aktion: messen. */}
+        <div className="md:col-span-2">
+          <MeasureCard />
         </div>
 
         {/* Ring neben drei Messzeilen (≈ 53 : 47) — nur vorhandene Werte. */}
@@ -159,16 +182,6 @@ function TodayWithData() {
               { testId: 'today-minutes', to: '/training', icon: <Clock />, value: minutes != null ? `${minutes}` : '–', label: t('athleteToday.hero.activeMinutes') },
             ]}
           />
-        </div>
-
-        <div className="md:col-span-2">
-          <TodayWeek strip={strip} />
-        </div>
-
-        <div className="md:col-span-2">
-          <Suspense fallback={quickFallback('')}>
-            <QuickStarts />
-          </Suspense>
         </div>
 
         {/* Veränderungen: eine Zeile je Test, der Messfehler als Etikett; antippen erklärt.
@@ -211,26 +224,8 @@ function TodayWithData() {
 
         <CheckInPanel />
 
-        {/* Als Nächstes: verpasst, nächste Einheit, nächster Test, größte Lücke, Woche — als Zeilen. */}
+        {/* Als Nächstes: nächster Test und größte messbare Lücke. */}
         <RowGroup testId="today-timeline" className="md:col-span-2" title={t('athleteToday.nextTitle')}>
-          {plan?.missed && (
-            <Row
-              to="/plan/kalender"
-              testId="tl-missed"
-              lead={<RowThumb image={sessionThumbImage(plan.missed.session)} />}
-              title={<span className="text-warning">{sessionName(plan.missed.session, t)}</span>}
-              sub={`${shortDay(plan.missed.date)} · ${t('look.today.missed')}`}
-            />
-          )}
-          {plan?.upcoming && (
-            <Row
-              to="/plan/kalender"
-              testId="tl-next"
-              lead={<RowThumb image={sessionThumbImage(plan.upcoming.session)} />}
-              title={sessionName(plan.upcoming.session, t)}
-              sub={[shortDay(plan.upcoming.date), plan.upcoming.time ? t('cal.time.at', { time: plan.upcoming.time }) : null, t(`plan.intent.${plan.upcoming.session.primaryIntent}`), plan.upcoming.session.plannedDurationMin != null ? t('athleteToday.session.minutes', { minutes: plan.upcoming.session.plannedDurationMin }) : null].filter(Boolean).join(' · ')}
-            />
-          )}
           <Row
             to={today.nextTest ? `/tests/${today.nextTest.slug}` : '/diagnostik'}
             testId="today-next"
@@ -248,6 +243,74 @@ function TodayWithData() {
             <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>
           </Disclosure>
         </RowGroup>
+
+        {/* Ab hier Training: die Einheit des Tages als Fokuskarte. */}
+        <div data-testid="today-session" className="md:col-span-2">
+          {plan?.open ? (
+            <TodayFocus
+              testId="today-start"
+              goTestId="today-go"
+              to="/plan/heute?auto=1"
+              label={t('quickStart.start')}
+              chip={<><Target size={14} aria-hidden />{t('athleteToday.hero.focus')}{plan.open.time && <span data-testid="today-time">{` · ${t('cal.time.at', { time: plan.open.time })}`}</span>}</>}
+              title={sessionName(plan.open.session, t)}
+              sub={[t(`plan.intent.${plan.open.session.primaryIntent}`), plan.open.session.plannedDurationMin != null ? t('athleteToday.session.minutes', { minutes: plan.open.session.plannedDurationMin }) : null].filter(Boolean).join(' · ')}
+              extra={<span className="mt-2 block"><Suspense fallback={null}><ReviewChip block={block} session={plan.open.session} testId="today-unreviewed" /></Suspense></span>}
+            />
+          ) : today.workoutToday ? (
+            <TodayFocus
+              to="/training"
+              label={t('athleteToday.session.open')}
+              chip={<><Target size={14} aria-hidden />{t('athleteToday.session.title')}</>}
+              title={today.workoutToday.title || t('athleteToday.session.untitled')}
+              sub={today.workoutToday.durationMin != null ? t('athleteToday.session.minutes', { minutes: today.workoutToday.durationMin }) : undefined}
+            />
+          ) : (
+            <TodayFocus
+              testId="today-free"
+              goTestId="today-start-training"
+              to="/plan/frei/neu"
+              label={t('quickStart.start')}
+              chip={<><Target size={14} aria-hidden />{t('athleteToday.session.title')}</>}
+              title={t('quickStart.freeTitle')}
+              sub={t('quickStart.freeSub')}
+            />
+          )}
+        </div>
+
+        {(plan?.missed || plan?.upcoming) && (
+          <RowGroup testId="today-plan" className="md:col-span-2" title={t('athleteToday.training.title')}>
+            {plan?.missed && (
+              <Row
+                to="/plan/kalender"
+                testId="tl-missed"
+                lead={<RowThumb image={sessionThumbImage(plan.missed.session)} />}
+                title={<span className="text-warning">{sessionName(plan.missed.session, t)}</span>}
+                sub={`${shortDay(plan.missed.date)} · ${t('look.today.missed')}`}
+              />
+            )}
+            {plan?.upcoming && (
+              <Row
+                to="/plan/kalender"
+                testId="tl-next"
+                lead={<RowThumb image={sessionThumbImage(plan.upcoming.session)} />}
+                title={sessionName(plan.upcoming.session, t)}
+                sub={[shortDay(plan.upcoming.date), plan.upcoming.time ? t('cal.time.at', { time: plan.upcoming.time }) : null, t(`plan.intent.${plan.upcoming.session.primaryIntent}`), plan.upcoming.session.plannedDurationMin != null ? t('athleteToday.session.minutes', { minutes: plan.upcoming.session.plannedDurationMin }) : null].filter(Boolean).join(' · ')}
+              />
+            )}
+          </RowGroup>
+        )}
+
+        <div className="md:col-span-2">
+          <TodayWeek strip={strip} />
+        </div>
+
+        <div className="md:col-span-2">
+          <Suspense fallback={quickFallback('')}>
+            <QuickStarts />
+          </Suspense>
+        </div>
+
       </div>
     </div>
   )

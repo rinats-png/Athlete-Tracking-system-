@@ -33,6 +33,11 @@ export function CameraStartScreen() {
         <SlidersHorizontal size={16} aria-hidden />
         <span>{calibrated.length ? t('calib.linkDone', { views: calibrated.map((c) => t(`calib.viewName.${c.view}`)).join(', ') }) : t('calib.link')}</span>
       </Link>
+      {/* Die Zählung kann danebenliegen; der Weg ohne Kamera steht daneben. */}
+      <p className="mt-2 text-[13px] text-ink-secondary" data-testid="camera-estimate">{t('prep.cameraEstimate')}</p>
+      <Link to="/plan/frei/neu" data-testid="camera-manual" className="flex min-h-11 items-center text-[14px] text-accent-text underline underline-offset-2">
+        {t('prep.cameraManual')}
+      </Link>
       <CameraExerciseList onPick={(e) => start(e.id, e.name)} />
       <p className="mt-3 text-[12px] text-ink-muted">{t('workout.camera.privacy')}</p>
     </div>

@@ -1,0 +1,71 @@
+import { useId } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/Button'
+import { useLocale } from '@/features/shared/useLocale'
+import { useAppData } from '@/lib/store/AppDataProvider'
+import type { StoredAthlete, StoredTestDay } from '@/lib/store/localStore'
+import { stationState, withSkipped } from '@/domain/testDay'
+import { formatResultValue } from '@/lib/resultView'
+import { useAthleteNames } from './useAthleteNames'
+
+/**
+ * Was an einer Station gemessen wurde, Person für Person — mit dem Weg zur
+ * Korrektur. Korrigiert wird im Ergebnisbildschirm der Person; dafür wird sie
+ * zur aktiven. Am Testtag lässt sich die Station hier auch auslassen.
+ */
+export function StationResults({
+  athletes,
+  testSlug,
+  day,
+  testDay,
+}: {
+  athletes: StoredAthlete[]
+  testSlug: string
+  /** YYYY-MM-DD */
+  day: string
+  testDay?: StoredTestDay
+}) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const navigate = useNavigate()
+  const { switchAthlete, saveTestDay } = useAppData()
+  const nameOf = useAthleteNames()
+  const id = useId()
+
+  const open = (athleteId: string, resultId: string) => {
+    switchAthlete(athleteId)
+    navigate(`/ergebnis/${resultId}`)
+  }
+
+  return (
+    <ul className="divide-y divide-line border-t border-line" data-testid={`station-results-${testSlug}`}>
+      {athletes.map((athlete) => {
+        const results = athlete.results.filter((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === day)
+        const state = testDay ? stationState(testDay, athlete, testSlug) : results.length ? 'measured' : 'open'
+        const nameId = `${id}-${athlete.id}`
+        return (
+          <li key={athlete.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+            <span id={nameId} className="min-w-0 flex-1 basis-32 truncate text-[14px]">{nameOf(athlete.id)}</span>
+            {results.map((result) => (
+              <span key={result.id} className="flex items-center gap-2">
+                <span className="readout text-[14px]">{formatResultValue(result, locale)}</span>
+                <Button variant="outline" size="sm" aria-describedby={nameId} onClick={() => open(athlete.id, result.id)}>
+                  {t('testDay.correct')}
+                </Button>
+              </span>
+            ))}
+            {state !== 'measured' && (
+              <span className="text-[13px] text-ink-muted">{t(state === 'skipped' ? 'testDay.skippedState' : 'testDay.openState')}</span>
+            )}
+            {testDay && state !== 'measured' && (
+              <Button variant="ghost" size="sm" aria-describedby={nameId} onClick={() => saveTestDay(withSkipped(testDay, athlete.id, testSlug, state !== 'skipped'))}>
+                {t(state === 'skipped' ? 'testDay.unskip' : 'testDay.skip')}
+              </Button>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}

@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Deltagelse",
-    "attendanceHint": "Fjern fluebenet ved fraværende: de tæller så hverken i tidsplanen eller i fremdriften.",
+    "attendanceHint": "Markér fraværende som fraværende: de tæller hverken i tidsplanen eller i fremdriften og vises for sig i rapporten. Fjern fluebenet ved dem, der ikke var planlagt.",
     "presentOf": "{{present}} af {{total}} deltager",
     "tooMany": "Højst {{max}} deltagere pr. testdag.",
     "title": "Testdag",
@@ -222,7 +222,21 @@
     "startTime": "Start (klokkeslæt, valgfrit)",
     "breakMinutes": "Pause mellem runderne (minutter)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Kiosk"
+    "kiosk": "Kiosk",
+    "absent": "Fraværende",
+    "absentFor": "{{name}} fraværende",
+    "absentCount": "Fraværende: {{count}}",
+    "presentCount": "Deltager: {{count}}",
+    "values": "Se værdier",
+    "correct": "Se og ret",
+    "skip": "Spring station over",
+    "unskip": "Mål alligevel",
+    "skippedState": "Sprunget over",
+    "openState": "Åben",
+    "skippedCount": "Sprunget over: {{count}}",
+    "report": "Rapport for testdagen",
+    "reportIntro": "Deltagelse og resultater pr. station.",
+    "reportHint": "Registreret tælles i forhold til de fremmødte uden dem, der sprang over. Median, bedste og svageste værdi gælder kun de målte."
   },
   "consent": {
     "title": "Samtykke",
@@ -303,7 +317,9 @@
       "rank": "Placering {{rank}} af {{count}}",
       "median": "Gruppemedian: {{median}}",
       "alone": "Ingen anden på listen har målt denne test endnu. Fra to målinger vises en sammenligning her."
-    }
+    },
+    "percentileModel": "Skøn ud fra gennemsnit og spredning: ud af 100 personer i gruppen »{{group}}« ville cirka ≈{{below}} ligge under din værdi og ≈{{above}} over.",
+    "limitSwim": "For at næste måling kan sammenlignes: samme bassin, svømmeart, starttype, tidtagning og tidspunkt på dagen."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gennemsnitshastighed over distancen. I korte sprints indeholder den også accelerationsfasen.",
@@ -623,7 +639,19 @@
       "unknown_format": "Dette er ikke en KYDON-overdragelsesfil.",
       "newer_version": "Filen kommer fra en nyere version af appen. Opdatér først.",
       "no_athlete": "Filen indeholder ingen atlet."
-    }
+    },
+    "bulk": {
+      "open": "Tilføj flere",
+      "label": "Ét navn pr. linje",
+      "duplicates_one": "{{count}} navn går igen eller findes allerede. Det får en kode.",
+      "duplicates_other": "{{count}} navne går igen eller findes allerede. De får en kode.",
+      "limit": "Højst {{max}} ad gangen. Ikke taget med: {{count}}.",
+      "add_one": "Tilføj {{count}} atlet",
+      "add_other": "Tilføj {{count}} atleter",
+      "done_one": "{{count}} atlet tilføjet.",
+      "done_other": "{{count}} atleter tilføjet."
+    },
+    "importTarget": "Importér for"
   },
   "profile": {
     "title": "Profil",
@@ -908,7 +936,12 @@
     "formulas": "Oprindelse af de beregnede værdier",
     "formulaSource": "Kilde: {{source}}.",
     "formulaProvisional": "Foreløbig: defineret af denne app, ikke en publiceret formel.",
-    "themeHint": "På skærmen følger rapporten det valgte udseende. Udskrevet og som PDF har den altid lys baggrund — det sparer blæk og læses bedst på papir."
+    "themeHint": "På skærmen følger rapporten det valgte udseende. Udskrevet og som PDF har den altid lys baggrund — det sparer blæk og læses bedst på papir.",
+    "testCount": "Målte tests",
+    "comparison": "Sammenligning",
+    "selfOnly": "ingen sammenligningsgruppe, kun egne værdier",
+    "anchorOnly": "referenceværdi uden niveau",
+    "notMeasured": "Ikke målt: {{names}}. En manglende test vurderes ikke."
   },
   "analysis": {
     "title": "Analyse",
@@ -1031,7 +1064,21 @@
     "metricTitle": "Hvad denne metrik er",
     "share": "Kopiér linje",
     "shared": "Kopieret.",
-    "shareHint": "Én linje til videregivelse — dato, test, værdi og, hvor det findes, indplaceringen."
+    "shareHint": "Én linje til videregivelse — dato, test, værdi og, hvor det findes, indplaceringen.",
+    "pace": "Det svarer til {{pace}} {{unit}}.",
+    "sources": "Kilde og tal",
+    "previous": "Tidligere værdi {{value}} fra {{date}}",
+    "diffMore": "{{amount}} mere end dengang",
+    "diffLess": "{{amount}} mindre end dengang",
+    "diffSame": "samme værdi som dengang",
+    "noiseWithin": "Inden for målefejlen",
+    "realChange": "Reel ændring",
+    "errorUnknown": "Målefejl endnu ukendt",
+    "planRetest": "Planlæg gentest",
+    "report": "Rapport",
+    "rawData": "Rådata",
+    "recalculated": "Vurderingen er genberegnet: siden værdien blev gemt (referencestand {{version}}), er sammenligningsgrundlaget ændret (nu {{current}}). Din målte værdi er uændret.",
+    "withdrawn": "Vurderingen er genberegnet: dengangs sammenligningsgruppe (referencestand {{version}}) gælder ikke længere for denne værdi. Din målte værdi er uændret."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -3039,7 +3086,9 @@
       "history": "Historik",
       "analysis": "Analyse",
       "report": "Rapport",
-      "overview": "Detaljeret oversigt"
+      "overview": "Detaljeret oversigt",
+      "values": "Alle værdier",
+      "reminders": "Planlagte gentests"
     }
   },
   "week": {
@@ -3888,7 +3937,30 @@
     "closed": "For en beregnet plan mangler stadig:",
     "reliabilityMissing": "Den samlede datapålidelighed er stadig for lav.",
     "planTests": "Planlæg tests",
-    "preview": "Udviklerforhåndsvisning: beregn alligevel"
+    "preview": "Udviklerforhåndsvisning: beregn alligevel",
+    "alt": {
+      "title": "Andre veje",
+      "noPlan": "Der findes endnu ingen passende beregnet plan for {{sport}}. KYDON erstatter den ikke med en plan fra en anden sportsgren.",
+      "noCompute": "Der er endnu ingen beregnet plan for {{sport}}. Dine målinger og din rapport gælder stadig.",
+      "closed": "For en pålidelig vurdering mangler:",
+      "free": {
+        "name": "Fri træning",
+        "why": "Du vælger og logger selv øvelserne. Godt, hvis du allerede ved, hvad du vil træne."
+      },
+      "own": {
+        "name": "Egen plan",
+        "why": "Du sammensætter selv pas og uger. KYDON foreskriver ingen dosis."
+      },
+      "block": {
+        "name": "Udviklingsblok",
+        "why": "En tidsbegrænset blok fra biblioteket, mål derefter igen. Der er endnu ikke påvist et hul; tjek, at planen passer til din sport.",
+        "whyGap": "En tidsbegrænset blok, fordi dit største påviste hul er {{dimension}}. Tjek, at planen passer til din sport, og mål derefter igen."
+      },
+      "external": {
+        "name": "Ekstern vejledning",
+        "why": "Giv din rapport til en træner eller klinik, og træn dér."
+      }
+    }
   },
   "why": {
     "title": "Hvorfor denne session?",
@@ -6259,5 +6331,46 @@
         "percent": "{{v}} %"
       }
     }
+  },
+  "prep": {
+    "title": "Før testen",
+    "purpose": "Formål",
+    "material": "Udstyr",
+    "duration": "Varighed",
+    "instructions": "Vejledning",
+    "suitability": "Egnethed",
+    "abort": "Hvornår du skal stoppe",
+    "context": "Sammenligning",
+    "notStored": "ikke angivet",
+    "suitabilityNote": "KYDON vurderer ikke, om testen er egnet for dig. Generel bemærkning, ikke lægelig rådgivning.",
+    "compare": "Kan sammenlignes med: {{groups}}",
+    "selfNoReference": "Kun sammenligning med dig selv: der er ingen sammenligningsgruppe for denne test.",
+    "selfNoMatch": "Kun sammenligning med dig selv: ingen af grupperne passer til din profil.",
+    "profileMissing": "Uden køn og fødselsdato i profilen er der færre sammenligningsgrupper.",
+    "measuredQuestion": "Allerede målt?",
+    "measuredHint": "Indtast resultatet med måledato og protokol.",
+    "enterExisting": "Indtast et eksisterende resultat",
+    "lastMeasured": "Sidst målt {{date}} · {{protocol}}",
+    "noProtocol": "ingen protokol angivet",
+    "confirm": "Testen går til grænsen af din ydeevne. Jeg har læst, hvornår jeg skal stoppe, føler mig frisk nok i dag og stopper ved gener.",
+    "confirmNeeded": "Start ikke uden bekræftelse. Et resultat, du allerede har, kan du indtaste alligevel.",
+    "confirmed": "Bekræftet – du kan starte.",
+    "cameraEstimate": "Kameraoptællingen er et skøn og er ikke kontrolleret mod videotælling. Tjek tallet efter hvert sæt.",
+    "cameraManual": "Uden kamera: sammensæt selv træningen og registrer i hånden"
+  },
+  "retest": {
+    "title": "Planlæg gentest",
+    "since": "Intervallet regnes fra seneste måling {{date}}.",
+    "tooOld": "Seneste måling er fra {{date}}. Mål igen nu, og planlæg derefter næste gentest.",
+    "weeks": "{{n}} uger",
+    "planned": "Planlagt til {{date}}.",
+    "due": "Forfalden siden {{date}}.",
+    "off": "Påmindelser er slået fra; datoen er stadig gemt.",
+    "now": "Mål nu",
+    "manage": "Alle påmindelser",
+    "listTitle": "Planlagte gentests",
+    "listEmpty": "Intet planlagt endnu. Åbn en test i historikken, og vælg intervallet.",
+    "remove": "Fjern",
+    "removeNamed": "Fjern planen for {{test}}"
   }
 }

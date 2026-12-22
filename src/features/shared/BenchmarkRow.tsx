@@ -18,7 +18,16 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
   const { t } = useTranslation()
   const locale = useLocale()
   const { entry } = comparison
-  const level = comparison.percentile != null ? ratingFromPercentile(comparison.percentile) : comparison.band ? ratingFromBand(comparison) : null
+  // Nur zur Orientierung: Perzentil ja, Stufe nein — und der Protokollhinweis
+  // steht dabei, weil die Quelle anders misst als die App.
+  const orientation = entry.orientationOnly ? (comparison.orientationPercentile ?? null) : null
+  const level = entry.orientationOnly
+    ? null
+    : comparison.percentile != null
+      ? ratingFromPercentile(comparison.percentile)
+      : comparison.band
+        ? ratingFromBand(comparison)
+        : null
   const figure =
     comparison.percentile != null
       ? comparison.percentile >= 99.5
@@ -32,7 +41,9 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
             })
           : comparison.percentOfAnchor != null
             ? t('result.percentOfAnchor', { percent: formatNumber(comparison.percentOfAnchor, locale, 0) })
-            : '—'
+            : orientation != null
+              ? t('rating.orientationPercentile', { percentile: percentileLabel(orientation, locale) })
+              : '—'
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
       <span className="min-w-0">
@@ -42,6 +53,11 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
           {t('result.quality', { quality: entry.quality })} · {entry.source.study}
           {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}
         </span>
+        {entry.orientationOnly && entry.protocolNote && (
+          <span className="block text-[11px] text-ink-secondary" data-testid="orientation-note">
+            {t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}
+          </span>
+        )}
       </span>
       <span className="flex items-center gap-3">
         {comparison.sdFromMean != null && (

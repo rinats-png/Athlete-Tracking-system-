@@ -1,0 +1,105 @@
+import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { procedureFor } from '@/data/testProcedure'
+import type { TestDefinition } from '@/data/testCatalog'
+import { describeTest } from '@/domain/testModel'
+import { ratingContextOf } from '@/features/shared/profileContext'
+import { useLocale } from '@/features/shared/useLocale'
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { formatDate, formatDuration } from '@/lib/format'
+import { pick } from '@/i18n/pick'
+import { matchingReferences } from './preparation'
+
+/**
+ * Was man vor dem Test wissen muss — sieben Angaben, immer alle sieben.
+ *
+ * Alles stammt aus Katalog, Vorschrift und Referenztabelle. Wo nichts steht,
+ * steht «nicht hinterlegt»: eine Lücke ist eine Auskunft, ein ausgefüllter
+ * Platzhalter wäre eine Erfindung. Die Eignung ist heute bei keinem Test
+ * hinterlegt.
+ */
+export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; measuredOn?: string }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { data } = useAppData()
+  const { procedure, source } = procedureFor(test)
+  const references = describeTest(test.slug)?.references ?? []
+  const person = ratingContextOf(data.profile)
+  const matching = matchingReferences(references, person, measuredOn ? new Date(`${measuredOn}T12:00:00`) : new Date())
+  const groups = [...new Set(matching.map((entry) => pick(entry.cohortLabel, locale)))]
+  const profileMissing =
+    matching.length < references.length && (person.sex == null || person.sex === 'other' || person.birthDate == null)
+  const last = data.results
+    .filter((r) => r.testSlug === test.slug)
+    .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+
+  const purpose = pick(procedure.goal ?? test.summary, locale)
+  const duration =
+    test.protocol.durationSeconds != null
+      ? formatDuration(test.protocol.durationSeconds)
+      : pick(procedure.timeSpec, locale)
+  const material = [pick(test.equipment, locale), pick(procedure.setup, locale)].filter(Boolean)
+
+  return (
+    <div data-testid="preparation">
+      <dl className="divide-y divide-line">
+        <Field name="purpose">{purpose}</Field>
+        <Field name="material">
+          {material.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </Field>
+        <Field name="duration">{duration}</Field>
+        <Field name="instructions">{pick(test.instructions, locale)}</Field>
+        <Field name="suitability">
+          <span className="block">{t('prep.notStored')}</span>
+          <span className="block text-[12px] text-ink-muted">{t('prep.suitabilityNote')}</span>
+        </Field>
+        <Field name="abort" tag={source === 'generic' ? t('procedure.genericTag') : undefined}>
+          {procedure.abort.map((item) => (
+            <span key={item.de} className="block">
+              {pick(item, locale)}
+            </span>
+          ))}
+        </Field>
+        <Field name="context">
+          <span className="block">
+            {groups.length > 0
+              ? t('prep.compare', {
+                  groups: groups.length > 3 ? `${groups.slice(0, 3).join(' · ')} (+${groups.length - 3})` : groups.join(' · '),
+                })
+              : references.length === 0
+                ? t('prep.selfNoReference')
+                : t('prep.selfNoMatch')}
+          </span>
+          {profileMissing && <span className="block text-[12px] text-ink-muted">{t('prep.profileMissing')}</span>}
+        </Field>
+      </dl>
+      {last && (
+        <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary" data-testid="preparation-last">
+          {t('prep.lastMeasured', {
+            date: formatDate(last.performedAt, locale),
+            protocol: last.protocol?.method ? t(`protocol.methods.${last.protocol.method}`) : t('prep.noProtocol'),
+          })}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function Field({ name, tag, children }: { name: string; tag?: string; children: ReactNode }) {
+  const { t } = useTranslation()
+  return (
+    <div className="px-4 py-2.5" data-field={name}>
+      <dt className="label-tag">
+        {t(`prep.${name}`)}
+        {tag && <span className="ml-2">({tag})</span>}
+      </dt>
+      <dd className="mt-1 text-[13px] leading-relaxed break-words text-ink-secondary">
+        {children || t('prep.notStored')}
+      </dd>
+    </div>
+  )
+}

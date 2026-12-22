@@ -1,6 +1,7 @@
 import type { ScoringDirection, Sex } from '@/types/domain'
-import { P_ANCHORS, type ReferenceBand, type ReferenceEntry } from './referenceModel'
-import { EXTENDED_REFERENCES } from './referencesExtended'
+import { P_ANCHORS, type ReferenceBand, type ReferenceEntry, type WithheldReference } from './referenceModel'
+import { BASIS_REFERENCES, BASIS_WITHHELD } from './referencesBase'
+import { EXTENDED_REFERENCES, EXTENDED_WITHHELD } from './referencesExtended'
 import { HANDBOOK_REFERENCES } from './referencesHandbook'
 
 /**
@@ -57,6 +58,7 @@ export type {
   ReferenceSource,
   ReferenceBand,
   ReferenceEntry,
+  WithheldReference,
 } from './referenceModel'
 
 
@@ -121,349 +123,21 @@ const BASE_REFERENCES: ReferenceEntry[] = [
     source: { study: 'VO2max-Schätzungsvergleich, aktive gesunde Erwachsene', n: 99, license: 'published_values' },
     quality: 'B',
   },
-  // --- Aerobe Kapazität nach Alter und Geschlecht --------------------------
-  //
-  // Das FRIEND-Register ist die grösste Sammlung direkt gemessener
-  // Spiroergometrie-Werte. Die Arbeit berichtet den Median je Dekade und
-  // Geschlecht, aber keine Streuung — deshalb `median` und keine Stufe:
-  // «über dem Median deiner Altersgruppe» ist genau das, was die Zahl
-  // hergibt, und mehr zu behaupten hiesse, eine Verteilung zu erfinden.
-  //
-  // Belegt sind die Dekaden 20–29 und 70–79. Die vier dazwischen sind
-  // zwischen diesen Eckwerten fortgeschrieben; der dabei entstehende Abfall
-  // stimmt mit dem in der Arbeit genannten überein und ist an jedem Eintrag
-  // vermerkt.
-  //
-  // Die Fahrrad-Werte derselben Registerreihe stehen NICHT hier: dort ergäbe
-  // dieselbe Fortschreibung 14 % je Dekade, während die Arbeit rund 10 %
-  // berichtet. Wo die eigene Rechnung der Quelle widerspricht, gilt die
-  // Quelle — der Eintrag entfällt und steht in REFERENCE_GAPS.
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Männer 20–29 Jahre, FRIEND-Register (Laufband)',
-      en: 'Men aged 20–29, FRIEND registry (treadmill)',
-    },
-    sex: 'male',
-    ageMin: 20,
-    ageMax: 29,
-    method: 'median',
-    median: 49.5,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Männer 30–39 Jahre, FRIEND-Register (Laufband)',
-      en: 'Men aged 30–39, FRIEND registry (treadmill)',
-    },
-    sex: 'male',
-    ageMin: 30,
-    ageMax: 39,
-    method: 'median',
-    median: 45.0,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Median dieser Dekade zwischen den beiden publizierten Eckwerten (20–29 und 70–79) fortgeschrieben. Der so entstehende Abfall von 9,1 % je Dekade deckt sich mit dem in der Arbeit berichteten Wert von rund 9 %. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung.',
-      en: 'Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Männer 40–49 Jahre, FRIEND-Register (Laufband)',
-      en: 'Men aged 40–49, FRIEND registry (treadmill)',
-    },
-    sex: 'male',
-    ageMin: 40,
-    ageMax: 49,
-    method: 'median',
-    median: 40.9,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Median dieser Dekade zwischen den beiden publizierten Eckwerten (20–29 und 70–79) fortgeschrieben. Der so entstehende Abfall von 9,1 % je Dekade deckt sich mit dem in der Arbeit berichteten Wert von rund 9 %. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung.',
-      en: 'Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Männer 50–59 Jahre, FRIEND-Register (Laufband)',
-      en: 'Men aged 50–59, FRIEND registry (treadmill)',
-    },
-    sex: 'male',
-    ageMin: 50,
-    ageMax: 59,
-    method: 'median',
-    median: 37.2,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Median dieser Dekade zwischen den beiden publizierten Eckwerten (20–29 und 70–79) fortgeschrieben. Der so entstehende Abfall von 9,1 % je Dekade deckt sich mit dem in der Arbeit berichteten Wert von rund 9 %. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung.',
-      en: 'Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Männer 60–69 Jahre, FRIEND-Register (Laufband)',
-      en: 'Men aged 60–69, FRIEND registry (treadmill)',
-    },
-    sex: 'male',
-    ageMin: 60,
-    ageMax: 69,
-    method: 'median',
-    median: 33.9,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Median dieser Dekade zwischen den beiden publizierten Eckwerten (20–29 und 70–79) fortgeschrieben. Der so entstehende Abfall von 9,1 % je Dekade deckt sich mit dem in der Arbeit berichteten Wert von rund 9 %. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung.',
-      en: 'Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Männer 70–79 Jahre, FRIEND-Register (Laufband)',
-      en: 'Men aged 70–79, FRIEND registry (treadmill)',
-    },
-    sex: 'male',
-    ageMin: 70,
-    ageMax: 120,
-    method: 'median',
-    median: 30.8,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Frauen 20–29 Jahre, FRIEND-Register (Laufband)',
-      en: 'Women aged 20–29, FRIEND registry (treadmill)',
-    },
-    sex: 'female',
-    ageMin: 20,
-    ageMax: 29,
-    method: 'median',
-    median: 40.6,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Frauen 30–39 Jahre, FRIEND-Register (Laufband)',
-      en: 'Women aged 30–39, FRIEND registry (treadmill)',
-    },
-    sex: 'female',
-    ageMin: 30,
-    ageMax: 39,
-    method: 'median',
-    median: 36.8,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Median dieser Dekade zwischen den beiden publizierten Eckwerten (20–29 und 70–79) fortgeschrieben. Der so entstehende Abfall von 9,1 % je Dekade deckt sich mit dem in der Arbeit berichteten Wert von rund 9 %. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung.',
-      en: 'Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Frauen 40–49 Jahre, FRIEND-Register (Laufband)',
-      en: 'Women aged 40–49, FRIEND registry (treadmill)',
-    },
-    sex: 'female',
-    ageMin: 40,
-    ageMax: 49,
-    method: 'median',
-    median: 33.4,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Median dieser Dekade zwischen den beiden publizierten Eckwerten (20–29 und 70–79) fortgeschrieben. Der so entstehende Abfall von 9,1 % je Dekade deckt sich mit dem in der Arbeit berichteten Wert von rund 9 %. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung.',
-      en: 'Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Frauen 50–59 Jahre, FRIEND-Register (Laufband)',
-      en: 'Women aged 50–59, FRIEND registry (treadmill)',
-    },
-    sex: 'female',
-    ageMin: 50,
-    ageMax: 59,
-    method: 'median',
-    median: 30.4,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Median dieser Dekade zwischen den beiden publizierten Eckwerten (20–29 und 70–79) fortgeschrieben. Der so entstehende Abfall von 9,1 % je Dekade deckt sich mit dem in der Arbeit berichteten Wert von rund 9 %. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung.',
-      en: 'Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Frauen 60–69 Jahre, FRIEND-Register (Laufband)',
-      en: 'Women aged 60–69, FRIEND registry (treadmill)',
-    },
-    sex: 'female',
-    ageMin: 60,
-    ageMax: 69,
-    method: 'median',
-    median: 27.5,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: {
-      de: 'Median dieser Dekade zwischen den beiden publizierten Eckwerten (20–29 und 70–79) fortgeschrieben. Der so entstehende Abfall von 9,1 % je Dekade deckt sich mit dem in der Arbeit berichteten Wert von rund 9 %. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung.',
-      en: 'Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Frauen 70–79 Jahre, FRIEND-Register (Laufband)',
-      en: 'Women aged 70–79, FRIEND registry (treadmill)',
-    },
-    sex: 'female',
-    ageMin: 70,
-    ageMax: 120,
-    method: 'median',
-    median: 25.0,
-    source: { study: 'Peterman et al. 2019, Mayo Clin Proc, FRIEND-I (Laufband)', n: 44007, license: 'published_table' },
-    quality: 'B',
-    protocolNote: LAB_NOTE,
-  },
+  // Aerobe Kapazität nach Alter: das FRIEND-Register (Peterman et al. 2019)
+  // steht nur noch als Fundstelle in der Referenzbasis. Belegt waren dort nur
+  // zwei Dekaden, die vier dazwischen waren fortgeschrieben — das ist keine
+  // Norm, und die Nutzung der Tabelle ist nicht geklärt.
 
-  // Griffkraft: die Quellen geben Altersgipfel, keine Streuung. Deshalb
-  // Bezugswert statt Perzentil — der Abstand zum Gipfel ist die Aussage.
-  {
-    testSlug: 'grip_strength',
-    metricKey: 'gripKg',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Bevölkerungsgipfel Männer (29–39 J), britische Kohortendaten',
-      en: 'Population peak, men aged 29–39, UK cohort data',
-    },
-    sex: 'male',
-    ageMin: 25,
-    ageMax: 49,
-    method: 'anchor',
-    anchor: 51,
-    source: { study: 'Dodds et al. 2014, PLoS ONE, zwölf britische Bevölkerungsstudien', n: 49964, license: 'open_access' },
-    quality: 'A',
-  },
-  {
-    testSlug: 'grip_strength',
-    metricKey: 'gripKg',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Bevölkerungsgipfel Frauen (26–42 J), britische Kohortendaten',
-      en: 'Population peak, women aged 26–42, UK cohort data',
-    },
-    sex: 'female',
-    ageMin: 25,
-    ageMax: 49,
-    method: 'anchor',
-    anchor: 31,
-    source: { study: 'Dodds et al. 2014, PLoS ONE, zwölf britische Bevölkerungsstudien', n: 49964, license: 'open_access' },
-    quality: 'A',
-  },
-  {
-    testSlug: 'grip_strength',
-    metricKey: 'gripKg',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'US-Referenz Männer 25–29 (dominante Hand)',
-      en: 'US reference, men 25–29 (dominant hand)',
-    },
-    sex: 'male',
-    ageMin: 18,
-    ageMax: 24,
-    method: 'anchor',
-    anchor: 49.7,
-    source: { study: 'NIH Toolbox US', n: 1232, license: 'unclear' },
-    quality: 'A',
-  },
-  {
-    testSlug: 'grip_strength',
-    metricKey: 'gripKg',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'US-Referenz Frauen 75–79 (nicht-dominante Hand)',
-      en: 'US reference, women 75–79 (non-dominant hand)',
-    },
-    sex: 'female',
-    ageMin: 70,
-    ageMax: 120,
-    method: 'anchor',
-    anchor: 18.7,
-    source: { study: 'NIH Toolbox US', n: 1232, license: 'unclear' },
-    quality: 'A',
-  },
+  // Griffkraft: Perzentile aus der Referenzbasis (`referencesBase.ts`) —
+  // Dodds et al. 2014 bis 19 Jahre, Tomkinson et al. 2025 ab 20 nur zur
+  // Orientierung. Die früheren Gipfelwerte (Dodds) und die NIH-Toolbox-Anker
+  // sind entfernt: die einen ersetzt, die anderen ohne geklärte Nutzung.
 
   // ======================= KAMPFSPORT ======================================
-  {
-    testSlug: 'special_judo_fitness_test',
-    metricKey: 'sjft_index',
-    cohort: 'athlete',
-    cohortLabel: {
-      de: 'Judo — publizierte SJFT-Klassifikation',
-      en: 'Judo — published SJFT classification',
-    },
-    disciplineIds: ['judo'],
-    sex: 'male',
-    ageMin: 21,
-    ageMax: 120,
-    method: 'bands',
-    // Kleinerer Index ist besser; die Quelle nennt die beiden äusseren
-    // Stufen. Was dazwischen liegt, benennt sie nicht — deshalb steht dort
-    // «mittlerer Bereich» und keine erfundene Zwischenstufe.
-    //
-    // AB 21, NICHT MEHR AB 14: für Kadetten und Junioren liegen jetzt eigene
-    // Tabellen vor (`referencesExtended.ts`). Ein Sechzehnjähriger wurde
-    // vorher an einer Erwachsenenklassifikation gemessen — richtig gerechnet,
-    // falsch verglichen.
-    bands: [
-      { upTo: 11.73, label: { de: 'Excellent', en: 'Excellent' } },
-      { upTo: 14.84, label: { de: 'Mittlerer Bereich', en: 'Middle range' } },
-      { upTo: null, label: { de: 'Very poor', en: 'Very poor' } },
-    ],
-    source: { study: 'Meta-Analyse SJFT, 37 Studien', n: 724, license: 'published_values' },
-    quality: 'A',
-  },
+  // SJFT: die Klassifikation steht jetzt in der Referenzbasis
+  // (Sterkowicz-Przybycień, Fukuda & Franchini 2019, Junioren und Senioren,
+  // `referencesBase.ts`). Die frühere Fassung mit zwei Grenzen und einem
+  // «mittleren Bereich» ist ersetzt.
   {
     testSlug: '*',
     metricKey: 'vo2max_ml_kg_min',
@@ -667,21 +341,53 @@ const BASE_REFERENCES: ReferenceEntry[] = [
 ]
 
 /**
+ * Alle Referenzwerte: der Grundbestand, die zweitgelesene Referenzbasis und
+ * die Ergänzungen aus der erweiterten Quelltabelle. Eine Liste, weil die
+ * Auswertung nicht wissen muss, aus welcher Datei ein Eintrag stammt — die
+ * Quelle steht am Eintrag. Die Reihenfolge trägt keine Bedeutung: die
+ * Auswahl (`domain/referenceSelection.ts`) ordnet selbst.
+ */
+export const REFERENCES: ReferenceEntry[] = [
+  ...BASE_REFERENCES,
+  ...BASIS_REFERENCES,
+  ...EXTENDED_REFERENCES,
+  ...HANDBOOK_REFERENCES,
+]
+
+/**
+ * Belegte Normen ohne Fremdvergleich (Protokoll weicht ab, Lizenz offen).
+ * Ohne Werte — die Auswahl nennt damit den Grund statt «keine Referenz».
+ */
+export const WITHHELD_REFERENCES: WithheldReference[] = [...BASIS_WITHHELD, ...EXTENDED_WITHHELD]
+
+/** Passt eine gesperrte Norm auf diese Messung? Dieselben Regeln wie bei den Werten. */
+export function withheldFor(
+  testSlug: string,
+  metricKey: string,
+  sex: Sex | null,
+  age: number | null,
+  disciplineId: string | null,
+): WithheldReference | null {
+  const passend = WITHHELD_REFERENCES.filter(
+    (w) =>
+      w.testSlug === testSlug &&
+      w.metricKeys.includes(metricKey) &&
+      (w.sex === 'all' || w.sex === sex) &&
+      age != null &&
+      age >= w.ageMin &&
+      age <= w.ageMax &&
+      (!w.disciplineIds || (disciplineId != null && w.disciplineIds.includes(disciplineId))),
+  )
+  // Protokoll vor Lizenz: ein Protokollunterschied bleibt, auch wenn die Lizenz geklärt wird.
+  return passend.sort((a, b) => (a.reason === b.reason ? (a.basisId < b.basisId ? -1 : 1) : a.reason === 'protocol' ? -1 : 1))[0] ?? null
+}
+
+/**
  * Zeilen der Quellübersicht, aus denen sich KEIN Referenzwert bilden liess.
  *
  * Sie stehen hier, damit die Lücke benannt ist statt zu verschwinden — und
  * damit man beim nächsten Quellenzuwachs sieht, wo etwas fehlt.
  */
-/**
- * Alle Referenzwerte: der Grundbestand und die Ergänzungen aus der
- * erweiterten Quelltabelle. Eine Liste, weil die Auswertung nicht wissen
- * muss, aus welcher Datei ein Eintrag stammt — die Quelle steht am Eintrag.
- */
-export const REFERENCES: ReferenceEntry[] = [
-  ...BASE_REFERENCES,
-  ...EXTENDED_REFERENCES,
-  ...HANDBOOK_REFERENCES,
-]
 
 /**
  * Eine Lücke in der Belegung — und was über sie bekannt ist.
@@ -718,9 +424,24 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
       'Belegt sind nur die Dekaden 20–29 und 70–79. Eine Fortschreibung dazwischen ergäbe 14 % Abfall je Dekade, die Arbeit berichtet rund 10 % — die eigene Rechnung widerspräche also der Quelle. Ausserdem bildet in dieser App kein Radtest die VO2max, sondern Leistung in Watt.',
   },
   {
-    subject: 'Griffkraft: Perzentilkurven statt Altersgipfel',
+    subject: 'Griffkraft Erwachsene: nur Orientierung',
     reason:
-      'Dodds et al. veröffentlichen Zentilkurven über den gesamten Lebensverlauf, die Kurzfassung nennt aber nur die Gipfelmediane (51 kg Männer, 31 kg Frauen) und die Schwelle für schwachen Griff (2,5 SD unter dem Gipfelmittel). Ohne die tabellierten Zentile bleibt es beim Bezugswert.',
+      'Ab 20 Jahren gilt Tomkinson et al. 2025 (69 Länder, Perzentile P5–P95). Die Quelle ist auf das Protokoll «sitzend, hydraulisches Dynamometer» harmonisiert, die Anleitung der App misst stehend. Das Perzentil steht deshalb nur zur Orientierung mit dem Protokollhinweis da — ohne Stufe, ohne Profil und ohne Bericht. Bis 19 Jahre gelten die Stützstellen von Dodds et al. 2014.',
+  },
+  {
+    subject: 'FRIEND-Register, Laufband (Peterman et al. 2019)',
+    reason:
+      'Nur als Fundstelle geführt. Belegt waren zwei Dekaden (20–29 und 70–79), die vier dazwischen waren fortgeschrieben, und die Nutzung der Tabelle ist nicht geklärt. Die frühere Zuschreibung «ACSM/Cooper» zu VO2max-Perzentilen war in Wahrheit FRIEND 2015 und ist ebenfalls entfernt.',
+  },
+  {
+    subject: 'SWFT: Fremdvergleich gesperrt (Protokoll)',
+    reason:
+      'Die Normen von Marković et al. 2022 gelten für Suplex-Würfe auf eine nach Körpermasse gewählte Puppe mit den Pausen der Quelle. Die App lässt am Partner werfen; Würfe und Index sind deshalb nicht vergleichbar. Der Wert bleibt mit dir selbst vergleichbar.',
+  },
+  {
+    subject: 'SJFT Kadetten und Juniorinnen (Agostinho et al. 2018)',
+    reason:
+      'Die Klassifikationstabellen stehen unter CC BY-NC und damit nicht in einer Produktnutzung. Sie sind nur als Fundstelle geführt; für männliche Junioren ab 18 und Senioren gilt die Metaanalyse von Sterkowicz-Przybycień, Fukuda & Franchini 2019.',
   },
   {
     subject: 'Wrestling SWFT / SWPT, Medaillisten vs. Nicht-Medaillisten',
@@ -839,8 +560,14 @@ function normalCdf(z: number): number {
 
 export interface ReferenceComparison {
   entry: ReferenceEntry
-  /** 0–100, nur bei `mean_sd` und `percentiles`. */
+  /** 0–100, nur bei `mean_sd` und `percentiles`. Nie bei Einträgen nur zur Orientierung. */
   percentile: number | null
+  /**
+   * Nur bei `orientationOnly`: das Perzentil der Quelle, das keine Stufe und
+   * kein Profil trägt. Steht getrennt, damit kein Verbraucher es versehentlich
+   * als Einordnung liest.
+   */
+  orientationPercentile?: number | null
   /**
    * Abstand zum Mittelwert in Standardabweichungen, VORZEICHENRICHTIG ZUR
    * LEISTUNG: positiv heisst besser als der Gruppenmittelwert, auch bei
@@ -891,7 +618,7 @@ export function compareToReferences(
   testSlug: string,
   metricKey: string,
   value: number | null,
-  direction: ScoringDirection,
+  passedDirection: ScoringDirection,
   sex: Sex | null,
   age: number | null,
   disciplineId: string | null,
@@ -900,6 +627,9 @@ export function compareToReferences(
 
   return REFERENCES.filter((entry) => matches(entry, testSlug, metricKey, sex, age, disciplineId)).map(
     (entry) => {
+      // Die Richtung der Quelle gilt vor der übergebenen; sie stimmen überein
+      // (Prüffall), aber der Eintrag weiss es genauer.
+      const direction = entry.direction ?? passedDirection
       let percentile: number | null = null
       let sdFromMean: number | null = null
       let band: ReferenceBand | null = null
@@ -916,7 +646,8 @@ export function compareToReferences(
       } else if (entry.method === 'percentiles' && entry.values) {
         percentile = interpolate(entry.values, value, entry.percentileAnchors)
       } else if (entry.method === 'bands' && entry.bands) {
-        band = entry.bands.find((b) => b.upTo == null || value <= b.upTo) ?? null
+        const v = roundTo(value, entry.bandRounding)
+        band = entry.bands.find((b) => b.upTo == null || v <= b.upTo) ?? null
       } else if (entry.method === 'anchor' && entry.anchor) {
         percentOfAnchor = (value / entry.anchor) * 100
       } else if (entry.method === 'median' && entry.median) {
@@ -924,9 +655,25 @@ export function compareToReferences(
         percentFromMedian = direction === 'lower_is_better' ? -raw : raw
       }
 
+      if (entry.orientationOnly) {
+        // Nur zur Orientierung: das Perzentil wandert in ein eigenes Feld.
+        // Stufe, Profil und Bericht lesen `percentile` — dort steht nichts.
+        return { entry, percentile: null, orientationPercentile: percentile, sdFromMean: null, band: null, percentOfAnchor: null, percentFromMedian: null }
+      }
       return { entry, percentile, sdFromMean, band, percentOfAnchor, percentFromMedian }
     },
   )
+}
+
+/**
+ * Auf das Raster der Quelle runden, über ganze Rasterschritte, damit 15,925
+ * bei 0,01 sicher 15,93 wird (und nicht 15,92 durch Gleitkommareste).
+ */
+export function roundTo(value: number, step: number | undefined): number {
+  if (!step) return value
+  const decimals = Math.max(0, Math.ceil(-Math.log10(step) - 1e-9))
+  const steps = Math.round(Number((value / step).toFixed(9)))
+  return Number((steps * step).toFixed(decimals))
 }
 
 /**

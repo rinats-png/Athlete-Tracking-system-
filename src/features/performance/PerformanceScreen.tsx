@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
@@ -149,6 +150,7 @@ export function PerformanceScreen() {
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{pick(getTest(change.slug)?.name, locale) ?? change.slug}</p>
                 <p className="text-[12px] text-ink-secondary">{t(`athleteToday.changes.verdict.${change.report.verdict}`)}</p>
+                <Link to={`/verlauf/test/${change.slug}`} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('performance.links.history')}</Link>
               </>
             ) : (
               <p className="text-[13px] text-ink-secondary">{t('performance.cards.changeNone')}</p>
@@ -170,6 +172,8 @@ export function PerformanceScreen() {
           {(
             [
               ['/verlauf', 'history'],
+              ['/verlauf/werte', 'values'],
+              ['/verlauf/erinnerungen', 'reminders'],
               ['/analyse', 'analysis'],
               ['/bericht', 'report'],
               ['/uebersicht', 'overview'],

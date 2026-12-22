@@ -366,6 +366,9 @@ export const GOAL_OF_FAMILY: Record<string, string> = { hybrid: 'HYROX', combat_
 export function planFit(goal: string, discipline: { id: string; dimensionWeights: Partial<Record<string, number>> } | null | undefined): PlanFit | null {
   if (!discipline) return null
   if ((GOALS_OF_DISCIPLINE[discipline.id] ?? []).includes(goal)) return 'match'
+  // Kampfsportpläne passen nur zu ihrer Sportart: dass Kraft gefragt ist, macht
+  // aus einer Judo-Vorlage keinen Kraftdreikampfplan.
+  if (goal.startsWith('COMBAT_SPORT')) return 'other'
   const strong = (DIMS_OF_GOAL[goal] ?? []).some((d) => (discipline.dimensionWeights[d] ?? 0) >= 0.7)
   return strong ? 'supports' : 'other'
 }

@@ -1,0 +1,321 @@
+import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { directionOf } from '../src/data/metricDirection'
+import { REFERENZBASIS } from '../src/data/referenceBase/index'
+import { REFERENCE_VERSION } from '../src/data/referenceModel'
+import { compareToReferences, REFERENCES, roundTo, WITHHELD_REFERENCES } from '../src/data/references'
+import { BASIS_REFERENCES, BINDUNG, DODDS_BIS_ALTER, PROTOKOLLHINWEIS, referencesFromBase } from '../src/data/referencesBase'
+import { lookupCandidate } from '../src/domain/benchmark'
+import { rateResult } from '../src/domain/rating'
+import {
+  referenceStampOf, referenceStampStatus, ruleById, ruleIdOf, selectReferences, type RatingContext, type SubjectContext,
+} from '../src/domain/referenceSelection'
+import { resultsToCsv } from '../src/lib/export/csv'
+import { radarProfile } from '../src/lib/scoring'
+import { emptyData } from '../src/lib/store/schema'
+import type { StoredResult } from '../src/lib/store/localStore'
+
+/**
+ * Anbindung der zweitgelesenen Referenzbasis (Sprint «refint»).
+ *
+ * Reine Fachlogik (KYDON_NO_SERVER=1 reicht). Festgehalten wird, was aus den
+ * Entscheidungen der Leitung folgt: Dodds mit Stufe bis 19, Tomkinson ab 20
+ * nur zur Orientierung, SJFT-Metaanalyse mit Rundung und Richtung, SWFT
+ * gesperrt, Agostinho nur Fundstelle — und dass jede Oberfläche dieselbe
+ * Regel nennt, unabhängig von der Reihenfolge der Dateien.
+ */
+
+const result = (testSlug: string, metrics: Record<string, number>, over: Partial<StoredResult> = {}): StoredResult =>
+  ({
+    id: 'r1', testSlug, performedAt: '2026-05-01T09:00:00.000Z', values: {}, metrics, score: Object.values(metrics)[0],
+    bodyWeightKg: 60, ageYears: 25, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
+    createdAt: '2026-05-01T09:00:00.000Z', ...over,
+  }) as StoredResult
+const ctx = (disciplineIds: string[] = [], over: Partial<RatingContext> = {}): RatingContext => ({ sex: 'male', birthDate: null, disciplineIds, ...over })
+const SJFT = 'special_judo_fitness_test'
+const SWFT = 'special_wrestling_fitness_test'
+
+function csvOf(results: StoredResult[], disciplineId: string | null = null): string {
+  const data = emptyData().athletes[0]
+  data.profile = { ...data.profile, sex: 'male', disciplineId }
+  data.results = results.map((r) => ({ ...r, protocol: {} as StoredResult['protocol'], context: {} as StoredResult['context'] }))
+  return resultsToCsv({ ...data, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')
+}
+
+const radarScores = (r: StoredResult, context: RatingContext) =>
+  radarProfile([r], 'population', new Date('2026-06-01T00:00:00Z'), context.disciplineIds[0] ?? null, context)
+    .map((a) => a.score)
+    .filter((s): s is number => s != null)
+
+// --- Bindung der Basis -------------------------------------------------------
+
+test.describe('Bindung der Referenzbasis', () => {
+  test('jede Gruppe der Basis hat eine Entscheidung — sonst geht sie nicht ein', () => {
+    const gruppen = new Set(REFERENZBASIS.eintraege.map((e) => e.gruppe.id))
+    expect([...gruppen].sort()).toEqual(Object.keys(BINDUNG).sort())
+    // Eine unbekannte Gruppe bleibt draussen, statt still mitzurechnen.
+    const fremd = { ...REFERENZBASIS.eintraege[0], id: 'x-1', gruppe: { ...REFERENZBASIS.eintraege[0].gruppe, id: 'neu' } }
+    expect(referencesFromBase([fremd])).toEqual([])
+  })
+
+  test('Bestand: 8 Dodds-Stützstellen, 34 Tomkinson-Bänder, 4 SJFT-Tabellen, SWFT nur gesperrt', () => {
+    const by = (prefix: string) => BASIS_REFERENCES.filter((e) => e.id!.startsWith(prefix))
+    expect(by('grip-dodds-')).toHaveLength(8)
+    expect(by('grip-intl-')).toHaveLength(34)
+    expect(by('sjft-meta-')).toHaveLength(4)
+    expect(by('swft-')).toHaveLength(0)
+    expect(WITHHELD_REFERENCES.filter((w) => w.testSlug === SWFT && w.reason === 'protocol')).toHaveLength(2)
+  })
+
+  test('Richtung der Quelle stimmt mit der Richtung der Kennzahl überein', () => {
+    for (const e of BASIS_REFERENCES) expect(e.direction, e.id).toBe(directionOf(e.testSlug, e.metricKey))
+  })
+
+  test('der Protokollhinweis gleicht dem der Basis und steht an jedem Orientierungseintrag', () => {
+    const quelle = new Map(REFERENZBASIS.eintraege.map((e) => [e.gruppe.id, e.verfahren.protokollhinweis]))
+    for (const [gruppe, note] of Object.entries(PROTOKOLLHINWEIS)) expect(note.de).toBe(quelle.get(gruppe))
+    const orientierung = BASIS_REFERENCES.filter((e) => e.orientationOnly)
+    expect(orientierung).toHaveLength(34)
+    for (const e of orientierung) {
+      expect(e.protocolNote?.de, e.id).toMatch(/stehend/)
+      expect(e.protocolNote?.en, e.id).toMatch(/standing/)
+    }
+  })
+
+  test('Griffkraft: jedes Alter hat genau eine Bevölkerungsgruppe, ohne Lücke und Überschneidung', () => {
+    for (const sex of ['male', 'female'] as const) {
+      for (let age = 3; age <= 110; age++) {
+        const hits = BASIS_REFERENCES.filter((e) => e.testSlug === 'grip_strength' && e.sex === sex && age >= e.ageMin && age <= e.ageMax)
+        expect(hits.map((e) => e.id), `${sex} ${age}`).toHaveLength(1)
+        // Bis 19 Dodds mit Stufe, ab 20 Tomkinson zur Orientierung.
+        expect(hits[0].orientationOnly ?? false, `${sex} ${age}`).toBe(age > DODDS_BIS_ALTER)
+      }
+    }
+  })
+
+  test('Stützstelle: ±2,5 Jahre in vollendeten Jahren', () => {
+    const dodds10 = BASIS_REFERENCES.find((e) => e.id === 'grip-dodds-male-10')!
+    expect([dodds10.ageMin, dodds10.ageAnchor, dodds10.ageMax]).toEqual([8, 10, 12])
+    expect(dodds10.percentileAnchors).toEqual([10, 25, 50, 75, 90])
+  })
+
+  test('die Namensnennung (CC BY) steht an jedem Basiseintrag', () => {
+    for (const e of BASIS_REFERENCES) {
+      expect(e.source.license, e.id).toBe('cc_by')
+      expect(e.source.study, e.id).toMatch(/CC BY 4\.0$/)
+    }
+  })
+
+  test('die Bindung hängt nicht an der Reihenfolge der Basis', () => {
+    const before = JSON.stringify(referencesFromBase(REFERENZBASIS.eintraege))
+    const shuffled = [...REFERENZBASIS.eintraege]
+    let x = 7
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      x = (x * 48271) % 2147483647
+      const j = x % (i + 1)
+      ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+    }
+    expect(JSON.stringify(referencesFromBase(shuffled))).toBe(before)
+  })
+})
+
+// --- Abgelehnte Einträge -----------------------------------------------------
+
+test('die abgelehnten Einträge sind weg', () => {
+  const studies = REFERENCES.map((e) => e.source.study).join('\n')
+  for (const gone of ['FRIEND', 'Peterman', 'Cooper Institute', 'ACSM', 'NIH Toolbox', 'brianmac', 'Coggan', 'Meta-Analyse SJFT, 37 Studien', 'Sterkowicz-Przybycień & Franchini 2018', 'SWFT/SWPT-Normtabelle', 'PMC9465761']) {
+    expect(studies, gone).not.toContain(gone)
+  }
+  expect(REFERENCES.filter((e) => e.testSlug === 'grip_strength' && e.method === 'anchor')).toHaveLength(0)
+  expect(REFERENCES.some((e) => e.bands?.some((b) => b.label.de === 'Mittlerer Bereich'))).toBe(false)
+})
+
+// --- Rundung und Grenzen -----------------------------------------------------
+
+test('Rundung auf das Raster der Quelle, ohne Gleitkommareste', () => {
+  expect(roundTo(15.925, 0.01)).toBe(15.93)
+  expect(roundTo(15.924, 0.01)).toBe(15.92)
+  expect(roundTo(1.005, 0.01)).toBe(1.01)
+  expect(roundTo(26.5, 1)).toBe(27)
+  expect(roundTo(12.345, undefined)).toBe(12.345)
+})
+
+test('SJFT: Grenzwert und Nachbarwert je Stufe (Junioren und Senioren)', () => {
+  const label = (metric: string, value: number, age: number) =>
+    compareToReferences(SJFT, metric, value, directionOf(SJFT, metric), 'male', age, 'judo')[0]?.band?.label.en
+  expect([11.04, 11.05, 12.23, 12.24, 14.73, 14.74, 15.92, 15.93].map((v) => label('sjft_index', v, 19))).toEqual([
+    'Excellent', 'Good', 'Good', 'Regular', 'Regular', 'Poor', 'Poor', 'Very poor',
+  ])
+  expect([10.47, 10.48, 15.43, 15.44].map((v) => label('sjft_index', v, 30))).toEqual(['Excellent', 'Good', 'Poor', 'Very poor'])
+  // Würfe: grösser ist besser, ganze Würfe.
+  expect([20, 21, 28, 29].map((v) => label('totalThrows', v, 19))).toEqual(['Very poor', 'Poor', 'Good', 'Excellent'])
+  expect([21, 22, 29, 30].map((v) => label('totalThrows', v, 30))).toEqual(['Very poor', 'Poor', 'Good', 'Excellent'])
+})
+
+// --- Einordnung, Orientierung, Sperre ------------------------------------------
+
+test('Kind: Dodds trägt Stufe und Perzentil — in Ergebnis, Radar, Bericht, CSV und Stempel dieselbe Regel', () => {
+  const context = ctx([], { birthDate: '2014-01-10' })
+  const r = result('grip_strength', { gripKg: 18.5 }, { ageYears: 12 })
+  const rating = rateResult(r, context)
+  const candidate = lookupCandidate(r, context)!
+  expect(rating.level).toBe('good')
+  expect(ruleIdOf(rating.comparison!.entry)).toBe('grip-dodds-male-10')
+  expect(candidate.ruleId).toBe('grip-dodds-male-10')
+  expect(candidate.comparison.percentile).toBeCloseTo(62.5, 5)
+  expect(referenceStampOf(r, context)).toEqual({ ruleId: 'grip-dodds-male-10', referenceVersion: REFERENCE_VERSION })
+  expect(radarScores(r, context)).toContain(62.5)
+  const csv = csvOf([r])
+  expect(csv).toContain('grip-dodds-male-10')
+  expect(csv).toContain(REFERENCE_VERSION)
+})
+
+test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, kein Bericht, kein Stempel', () => {
+  const context = ctx([], { birthDate: '1998-01-01' })
+  const r = result('grip_strength', { gripKg: 50 }, { ageYears: 28 })
+  const rating = rateResult(r, context)
+  expect(rating.level).toBeNull()
+  expect(rating.gap).toBe('orientation_only')
+  expect(rating.comparison?.entry.id).toBe('grip-intl-male-25-29')
+  expect(rating.comparison?.percentile).toBeNull()
+  expect(rating.comparison?.orientationPercentile).toBeGreaterThan(0)
+  expect(lookupCandidate(r, context)).toBeNull()
+  expect(referenceStampOf(r, context)).toBeNull()
+  expect(radarScores(r, context)).toEqual([])
+  expect(csvOf([r])).not.toContain('grip-intl')
+})
+
+test('Erwachsener mit eigener Athletenkohorte: die Kohorte trägt die Stufe, Tomkinson bleibt Orientierung', () => {
+  const context = ctx(['fencing'], { birthDate: '1998-01-01' })
+  const r = result('grip_strength', { gripKg: 43 }, { ageYears: 28 })
+  const rating = rateResult(r, context)
+  expect(rating.comparison?.entry.cohort).toBe('athlete')
+  expect(rating.level).not.toBeNull()
+  expect(rating.alternatives.some((c) => c.entry.orientationOnly && c.percentile == null)).toBe(true)
+})
+
+test('SJFT Junior: die Bandregel steht am Ergebnis und im Stempel; Radar und Bericht erfinden kein Perzentil', () => {
+  const context = ctx(['judo'], { birthDate: '2007-01-10' })
+  const r = result(SJFT, { sjft_index: 15.925, totalThrows: 24 }, { ageYears: 19 })
+  const rating = rateResult(r, context)
+  expect(ruleIdOf(rating.comparison!.entry)).toBe('sjft-meta-sjft_index-male-junior')
+  expect(rating.comparison?.band?.label.en).toBe('Very poor')
+  expect(rating.level).toBe('weak')
+  expect(referenceStampOf(r, context)?.ruleId).toBe('sjft-meta-sjft_index-male-junior')
+  expect(lookupCandidate(r, context)).toBeNull()
+  expect(csvOf([r], 'judo')).not.toContain('sjft-meta')
+})
+
+test('gesperrt und offen: der Grund steht da statt «keine Referenz»', () => {
+  const wrestler = selectReferences(SWFT, { swft_index: 11, totalThrows: 30 }, { sex: 'male', ageYears: 22, disciplineIds: ['wrestling'] })
+  expect(wrestler.all).toEqual([])
+  expect(wrestler.gap).toBe('comparison_locked')
+  const cadet = selectReferences(SJFT, { sjft_index: 12 }, { sex: 'male', ageYears: 16, disciplineIds: ['judo'] })
+  expect(cadet.gap).toBe('license_pending')
+  // Ohne Judo als Sportart greift weder Tabelle noch Sperre.
+  const other = selectReferences(SJFT, { sjft_index: 12 }, { sex: 'male', ageYears: 16, disciplineIds: ['karate'] })
+  expect(other.gap).toBe('no_reference')
+})
+
+// --- Reihenfolge -------------------------------------------------------------
+
+test('Auswahl ist von der Reihenfolge der Referenzen unabhängig (Basis, Orientierung, Sperre)', () => {
+  const cases: [string, Record<string, number>, SubjectContext][] = [
+    ['grip_strength', { gripKg: 18.5 }, { sex: 'male', ageYears: 12, disciplineIds: [] }],
+    ['grip_strength', { gripKg: 30 }, { sex: 'female', ageYears: 19, disciplineIds: [] }],
+    ['grip_strength', { gripKg: 50 }, { sex: 'male', ageYears: 28, disciplineIds: [] }],
+    ['grip_strength', { gripKg: 43 }, { sex: 'male', ageYears: 28, disciplineIds: ['fencing', 'bjj'] }],
+    [SJFT, { sjft_index: 15.43, totalThrows: 22 }, { sex: 'male', ageYears: 25, disciplineIds: ['judo'] }],
+    [SJFT, { sjft_index: 15.93, totalThrows: 28 }, { sex: 'male', ageYears: 19, disciplineIds: ['judo'] }],
+    [SJFT, { sjft_index: 12 }, { sex: 'female', ageYears: 16, disciplineIds: ['judo'] }],
+    [SWFT, { swft_index: 11, totalThrows: 30 }, { sex: 'male', ageYears: 22, disciplineIds: ['wrestling'] }],
+  ]
+  const snapshot = () =>
+    JSON.stringify(cases.map(([slug, values, subject]) => {
+      const sel = selectReferences(slug, values, subject)
+      return [sel.primary?.ruleId, sel.primary?.level, sel.percentile?.ruleId, sel.gap, sel.all.map((c) => [c.ruleId, c.level])]
+    }))
+  const before = snapshot()
+  const original = [...REFERENCES]
+  try {
+    for (let seed = 1; seed <= 20; seed++) {
+      let x = seed
+      for (let i = REFERENCES.length - 1; i > 0; i--) {
+        x = (x * 48271) % 2147483647
+        const j = x % (i + 1)
+        ;[REFERENCES[i], REFERENCES[j]] = [REFERENCES[j], REFERENCES[i]]
+      }
+      expect(snapshot(), `Mischung ${seed}`).toBe(before)
+    }
+  } finally {
+    REFERENCES.splice(0, REFERENCES.length, ...original)
+  }
+})
+
+// --- Gespeicherte Regelkennungen -----------------------------------------------
+
+test('eine gespeicherte Regel, die es nicht mehr gibt, heisst «zurückgezogen» — kein Fehler', () => {
+  const context = ctx(['judo'], { birthDate: '2009-03-01' })
+  // Kennung der früheren Kadettentabelle (Agostinho, entfernt) und eine verstümmelte.
+  const old = 'special_judo_fitness_test|sjft_index|athlete|judo|male|14-17|bands|Sterkowicz-Przybycień & Franchini 2018, J Exerc Rehabil (Kadetten/Junioren)|Judo — cadets (U18), published classification'
+  for (const ruleId of [old, 'unbekannt', '']) {
+    const r = result(SJFT, { sjft_index: 12 }, { ageYears: 17, reference: { ruleId, referenceVersion: '2026-12-22' } })
+    expect(ruleById(ruleId)).toBeNull()
+    expect(referenceStampStatus(r, context)).toBe('withdrawn')
+    expect(() => rateResult(r, context)).not.toThrow()
+    expect(() => lookupCandidate(r, context)).not.toThrow()
+    expect(() => radarScores(r, context)).not.toThrow()
+    expect(() => csvOf([r], 'judo')).not.toThrow()
+  }
+})
+
+test('Stempel: gleich, neu berechnet oder ohne Nachweis', () => {
+  const context = ctx([], { birthDate: '2014-01-10' })
+  const r = result('grip_strength', { gripKg: 18.5 }, { ageYears: 12 })
+  const stamp = referenceStampOf(r, context)!
+  expect(referenceStampStatus({ ...r, reference: stamp }, context)).toBe('current')
+  expect(referenceStampStatus({ ...r, reference: { ...stamp, referenceVersion: '2026-12-22' } }, context)).toBe('recalculated')
+  expect(referenceStampStatus({ ...r, reference: { ruleId: 'grip-dodds-male-15', referenceVersion: REFERENCE_VERSION } }, context)).toBe('recalculated')
+  expect(referenceStampStatus({ ...r, reference: null }, context)).toBeNull()
+  expect(ruleById(stamp.ruleId)?.id).toBe('grip-dodds-male-10')
+  // Der Referenzstand bleibt als Datum lesbar und passt ins Schemafeld (max. 20 Zeichen).
+  expect(Number.isNaN(new Date(REFERENCE_VERSION).getTime())).toBe(false)
+  expect(REFERENCE_VERSION.length).toBeLessThanOrEqual(20)
+})
+
+// --- Sprachen ----------------------------------------------------------------
+
+test('die neuen Texte stehen in allen 8 Sprachen', () => {
+  for (const lang of ['de', 'en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']) {
+    const dict = JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.json`, import.meta.url), 'utf-8'))
+    for (const gap of ['orientation_only', 'comparison_locked', 'license_pending']) {
+      expect(dict.rating.gap[gap]?.length ?? 0, `${lang} ${gap}`).toBeGreaterThan(40)
+    }
+    expect(dict.rating.orientationPercentile, lang).toContain('{{percentile}}')
+    expect(dict.rating.ruleWithdrawn?.length ?? 0, lang).toBeGreaterThan(5)
+  }
+})
+
+// --- In der Oberfläche ---------------------------------------------------------
+
+test('Ergebnis Griffkraft Erwachsener: Orientierung mit Protokollhinweis, keine Stufe', async ({ page }) => {
+  const { openGuest } = await import('./helpers')
+  await openGuest(page)
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    store.athletes[0].profile.sex = 'male'
+    store.athletes[0].profile.birthDate = '1998-01-01'
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  })
+  await page.goto('/tests/grip_strength', { waitUntil: 'domcontentloaded' })
+  await page.getByLabel(/^Griffkraft rechts/).fill('50')
+  // Die Griffkraft verlangt das Messgerät.
+  await page.getByRole('button', { name: /Bedingungen/ }).click()
+  await page.getByLabel('Ausrüstung / Schuhe').fill('Handdynamometer')
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await page.waitForURL('**/ergebnis/**')
+
+  await expect(page.getByText(/· nur Orientierung$/).first()).toBeVisible()
+  await expect(page.getByTestId('orientation-note').first()).toContainText('misst stehend')
+  await expect(page.getByText(/Perzentil steht deshalb nur zur Orientierung/).first()).toBeVisible()
+})

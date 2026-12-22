@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Asistencia",
-    "attendanceHint": "Desmarca a quien falte: no contará en el plan ni en el progreso.",
+    "attendanceHint": "Marca como ausente a quien falte: no cuenta en el plan ni en el progreso y aparece aparte en el informe. Desmarca a quien no estuviera previsto.",
     "presentOf": "Participan {{present}} de {{total}}",
     "tooMany": "Máximo {{max}} participantes por jornada de pruebas.",
     "title": "Jornada de test",
@@ -222,7 +222,21 @@
     "startTime": "Inicio (hora, opcional)",
     "breakMinutes": "Pausa entre rondas (minutos)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Quiosco"
+    "kiosk": "Quiosco",
+    "absent": "Ausente",
+    "absentFor": "{{name}}: ausente",
+    "absentCount": "Ausentes: {{count}}",
+    "presentCount": "Participantes: {{count}}",
+    "values": "Ver valores",
+    "correct": "Ver y corregir",
+    "skip": "Omitir estación",
+    "unskip": "Medir al final",
+    "skippedState": "Omitido",
+    "openState": "Pendiente",
+    "skippedCount": "Omitidos: {{count}}",
+    "report": "Informe de la jornada de test",
+    "reportIntro": "Asistencia y resultados por estación.",
+    "reportHint": "Lo registrado se cuenta sobre los presentes sin los omitidos. La mediana, el mejor y el peor valor se refieren solo a las personas medidas."
   },
   "consent": {
     "title": "Consentimiento",
@@ -303,7 +317,9 @@
       "rank": "Puesto {{rank}} de {{count}}",
       "median": "Mediana del grupo: {{median}}",
       "alone": "Nadie más de la lista ha medido aún este test. A partir de dos mediciones aparece aquí una comparación."
-    }
+    },
+    "percentileModel": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{below}} quedarían por debajo de tu valor y ≈{{above}} por encima.",
+    "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos incluye también la fase de aceleración.",
@@ -623,7 +639,19 @@
       "unknown_format": "Esto no es un archivo de traspaso de KYDON.",
       "newer_version": "El archivo procede de una versión más reciente de la app. Actualiza primero.",
       "no_athlete": "El archivo no contiene ningún atleta."
-    }
+    },
+    "bulk": {
+      "open": "Añadir varios",
+      "label": "Un nombre por línea",
+      "duplicates_one": "{{count}} nombre está repetido o ya existe. Se distinguirá con un identificador.",
+      "duplicates_other": "{{count}} nombres están repetidos o ya existen. Se distinguirán con un identificador.",
+      "limit": "Máximo {{max}} a la vez. No incluidos: {{count}}.",
+      "add_one": "Añadir {{count}} atleta",
+      "add_other": "Añadir {{count}} atletas",
+      "done_one": "{{count}} atleta añadido.",
+      "done_other": "{{count}} atletas añadidos."
+    },
+    "importTarget": "Importar para"
   },
   "profile": {
     "title": "Perfil",
@@ -908,7 +936,12 @@
     "formulas": "Origen de los valores calculados",
     "formulaSource": "Fuente: {{source}}.",
     "formulaProvisional": "Provisional: definido por esta app, no una fórmula publicada.",
-    "themeHint": "En pantalla, el informe sigue la apariencia elegida. Impreso y en PDF siempre va sobre fondo claro — ahorra tinta y se lee mejor en papel."
+    "themeHint": "En pantalla, el informe sigue la apariencia elegida. Impreso y en PDF siempre va sobre fondo claro — ahorra tinta y se lee mejor en papel.",
+    "testCount": "Tests medidos",
+    "comparison": "Comparación",
+    "selfOnly": "sin grupo de comparación, solo tus propios valores",
+    "anchorOnly": "valor de referencia sin nivel",
+    "notMeasured": "Sin medir: {{names}}. Un test que falta no se valora."
   },
   "analysis": {
     "title": "Análisis",
@@ -1031,7 +1064,21 @@
     "metricTitle": "Qué es esta métrica",
     "share": "Copiar línea",
     "shared": "Copiado.",
-    "shareHint": "Una línea para compartir — fecha, test, valor y, si existe, la clasificación."
+    "shareHint": "Una línea para compartir — fecha, test, valor y, si existe, la clasificación.",
+    "pace": "Son {{pace}} {{unit}}.",
+    "sources": "Fuente y cifras",
+    "previous": "Valor anterior {{value}} del {{date}}",
+    "diffMore": "{{amount}} más que entonces",
+    "diffLess": "{{amount}} menos que entonces",
+    "diffSame": "el mismo valor que entonces",
+    "noiseWithin": "Dentro del error de medición",
+    "realChange": "Cambio real",
+    "errorUnknown": "Error de medición aún desconocido",
+    "planRetest": "Planificar repetición",
+    "report": "Informe",
+    "rawData": "Datos brutos",
+    "recalculated": "Clasificación recalculada: desde que se guardó (estado de referencias {{version}}) ha cambiado la base de comparación (hoy {{current}}). Tu valor medido no cambia.",
+    "withdrawn": "Clasificación recalculada: el grupo de comparación de entonces (estado de referencias {{version}}) ya no se aplica a este valor. Tu valor medido no cambia."
   },
   "reminders": {
     "eyebrow": "Historial",
@@ -3039,7 +3086,9 @@
       "history": "Historial",
       "analysis": "Análisis",
       "report": "Informe",
-      "overview": "Resumen detallado"
+      "overview": "Resumen detallado",
+      "values": "Todos los valores",
+      "reminders": "Repeticiones previstas"
     }
   },
   "week": {
@@ -3888,7 +3937,30 @@
     "closed": "Para un plan calculado aún falta:",
     "reliabilityMissing": "La fiabilidad global de los datos sigue siendo baja.",
     "planTests": "Planificar tests",
-    "preview": "Vista previa de desarrollo: calcular igualmente"
+    "preview": "Vista previa de desarrollo: calcular igualmente",
+    "alt": {
+      "title": "Otras opciones",
+      "noPlan": "Aún no hay un plan calculado adecuado para {{sport}}. KYDON no lo sustituye por el plan de otro deporte.",
+      "noCompute": "Aún no hay plan calculado para {{sport}}. Tus mediciones y tu informe siguen siendo válidos.",
+      "closed": "Para una valoración fiable aún falta:",
+      "free": {
+        "name": "Entrenamiento libre",
+        "why": "Eliges y anotas los ejercicios tú mismo. Útil si ya sabes qué quieres entrenar."
+      },
+      "own": {
+        "name": "Plan personal",
+        "why": "Montas tú las sesiones y semanas. KYDON no impone ninguna dosis."
+      },
+      "block": {
+        "name": "Bloque de desarrollo",
+        "why": "Un bloque limitado en el tiempo de la biblioteca y después medir de nuevo. Aún no hay ninguna carencia demostrada; comprueba que el plan encaje con tu deporte.",
+        "whyGap": "Un bloque limitado en el tiempo, porque tu mayor carencia demostrada es: {{dimension}}. Comprueba que el plan encaje con tu deporte y mide de nuevo."
+      },
+      "external": {
+        "name": "Asesoramiento externo",
+        "why": "Entrega tu informe a un entrenador o una consulta y entrena con ellos."
+      }
+    }
   },
   "why": {
     "title": "¿Por qué esta sesión?",
@@ -6259,5 +6331,46 @@
         "percent": "{{v}} %"
       }
     }
+  },
+  "prep": {
+    "title": "Antes del test",
+    "purpose": "Objetivo",
+    "material": "Material",
+    "duration": "Duración",
+    "instructions": "Instrucciones",
+    "suitability": "Aptitud",
+    "abort": "Cuándo parar",
+    "context": "Comparación",
+    "notStored": "no registrado",
+    "suitabilityNote": "KYDON no comprueba si este test es adecuado para ti. Aviso general, no es consejo médico.",
+    "compare": "Se puede comparar con: {{groups}}",
+    "selfNoReference": "Solo comparación contigo: no hay ningún grupo de referencia registrado para este test.",
+    "selfNoMatch": "Solo comparación contigo: ningún grupo registrado encaja con tu perfil.",
+    "profileMissing": "Sin sexo y fecha de nacimiento en el perfil hay menos grupos de referencia disponibles.",
+    "measuredQuestion": "¿Ya lo has medido?",
+    "measuredHint": "Introduce el resultado con la fecha de medición y el protocolo.",
+    "enterExisting": "Introducir un resultado existente",
+    "lastMeasured": "Última medición el {{date}} · {{protocol}}",
+    "noProtocol": "sin protocolo indicado",
+    "confirm": "Este test llega al límite del rendimiento. He leído cuándo parar, hoy me siento en condiciones y pararé si noto molestias.",
+    "confirmNeeded": "No empieces sin confirmar. Puedes introducir un resultado que ya tengas.",
+    "confirmed": "Confirmado: puedes empezar.",
+    "cameraEstimate": "El recuento con cámara es una estimación y no se ha verificado con un recuento en vídeo. Revisa el número después de cada serie.",
+    "cameraManual": "Sin cámara: crea tu entrenamiento y anótalo a mano"
+  },
+  "retest": {
+    "title": "Planificar la repetición",
+    "since": "Intervalo contado desde la última medición del {{date}}.",
+    "tooOld": "La última medición es del {{date}}. Mide de nuevo ahora y después planifica la siguiente.",
+    "weeks": "{{n}} semanas",
+    "planned": "Prevista para el {{date}}.",
+    "due": "Pendiente desde el {{date}}.",
+    "off": "Los recordatorios están desactivados; la fecha sigue guardada.",
+    "now": "Medir ahora",
+    "manage": "Todos los recordatorios",
+    "listTitle": "Repeticiones previstas",
+    "listEmpty": "Aún no hay nada previsto. Abre un test en el historial y elige el intervalo.",
+    "remove": "Quitar",
+    "removeNamed": "Quitar la planificación de {{test}}"
   }
 }

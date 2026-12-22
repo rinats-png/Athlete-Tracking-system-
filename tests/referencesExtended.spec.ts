@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test'
 import { REFERENCES, REFERENCE_GAPS, compareToReferences } from '../src/data/references'
-import { EXTENDED_REFERENCES } from '../src/data/referencesExtended'
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
 import { rateResult } from '../src/domain/rating'
@@ -49,43 +48,50 @@ const context = (disciplineIds: string[]) => ({
 })
 
 test.describe('SJFT nach Altersklasse', () => {
-  test('ein Kadett wird an der Kadettentabelle gemessen, nicht an der Erwachsenentabelle', () => {
+  // Kadetten und Juniorinnen (Agostinho et al. 2018) stehen unter CC BY-NC und
+  // sind nur gesperrte Norm; männliche Junioren 18–20 und Senioren 21+ messen
+  // an der Metaanalyse (Sterkowicz-Przybycień et al. 2019).
+  test('ein Kadett wird weder an der Erwachsenentabelle noch an einer nicht nutzbaren gemessen', () => {
     const cadet = rateResult(
       result('special_judo_fitness_test', {}, { sjft_index: 12.5, totalThrows: 27 }, { ageYears: 16 }),
       context(['judo']),
     )
-    expect(cadet.comparison?.entry.cohortLabel.de).toContain('Kadetten')
+    expect(cadet.comparison).toBeNull()
+    expect(cadet.level).toBeNull()
+    expect(cadet.gap).toBe('license_pending')
+
+    const junior = rateResult(
+      result('special_judo_fitness_test', {}, { sjft_index: 12.5, totalThrows: 27 }, { ageYears: 19 }),
+      context(['judo']),
+    )
+    expect(junior.comparison?.entry.cohortLabel.de).toContain('Junioren')
 
     const senior = rateResult(
       result('special_judo_fitness_test', {}, { sjft_index: 12.5, totalThrows: 27 }, { ageYears: 25 }),
       context(['judo']),
     )
-    expect(senior.comparison?.entry.cohortLabel.de).not.toContain('Kadetten')
+    expect(senior.comparison?.entry.cohortLabel.de).toContain('Senioren')
   })
 
-  test('die Juniorentabelle nennt alle fünf Stufen, die anderen nur die äusseren', () => {
-    const juniors = EXTENDED_REFERENCES.find(
-      (e) => e.metricKey === 'sjft_index' && e.cohortLabel.de.includes('Junioren'),
-    )
-    expect(juniors?.bands).toHaveLength(5)
-
-    const cadets = EXTENDED_REFERENCES.find(
-      (e) => e.metricKey === 'sjft_index' && e.cohortLabel.de.includes('Kadetten'),
-    )
-    expect(cadets?.bands).toHaveLength(3)
-    // Was die Quelle nicht benennt, heisst «Mittlerer Bereich» und nicht «Good».
-    expect(cadets?.bands?.[1].label.de).toBe('Mittlerer Bereich')
+  test('die Metaanalyse nennt alle fünf Stufen, kein «Mittlerer Bereich» mehr', () => {
+    const sjft = REFERENCES.filter((e) => e.testSlug === 'special_judo_fitness_test')
+    expect(sjft).toHaveLength(4)
+    for (const e of sjft) {
+      expect(e.bands, e.id).toHaveLength(5)
+      expect(e.bands!.some((b) => b.label.de === 'Mittlerer Bereich'), e.id).toBe(false)
+    }
   })
 
-  test('ein Sechzehnjähriger bekommt keine zwei widersprechenden Judo-Tabellen', () => {
+  test('eine Sechzehnjährige bekommt keine Judo-Tabelle, aber den Grund', () => {
     const rating = rateResult(
-      result('special_judo_fitness_test', {}, { sjft_index: 12.5 }, { ageYears: 16 }),
-      context(['judo']),
+      result('special_judo_fitness_test', {}, { sjft_index: 12.5 }, { ageYears: 16, sex: 'female' }),
+      { sex: 'female', birthDate: null, disciplineIds: ['judo'] },
     )
     const judoIndexTables = [rating.comparison, ...rating.alternatives].filter(
       (c) => c?.entry.metricKey === 'sjft_index',
     )
-    expect(judoIndexTables).toHaveLength(1)
+    expect(judoIndexTables).toHaveLength(0)
+    expect(rating.gap).toBe('license_pending')
   })
 })
 
@@ -99,40 +105,29 @@ test.describe('Klassifikationen für vorhandene Tests', () => {
     expect(older.band?.label.de).toBe('Überdurchschnittlich')
   })
 
-  test('die Ringer-Wurfzahl bekommt sieben Stufen', () => {
-    const entry = EXTENDED_REFERENCES.find((e) => e.testSlug === 'special_wrestling_fitness_test')
-    expect(entry?.bands).toHaveLength(7)
-    const [top] = compareToReferences(
-      'special_wrestling_fitness_test',
-      'totalThrows',
-      36,
-      'higher_is_better',
-      'male',
-      25,
-      'wrestling',
+  test('der SWFT hat keinen Fremdvergleich — die Quelle wirft auf eine Puppe', () => {
+    expect(REFERENCES.filter((e) => e.testSlug === 'special_wrestling_fitness_test')).toHaveLength(0)
+    const rating = rateResult(
+      result('special_wrestling_fitness_test', {}, { totalThrows: 36, swft_index: 11 }, { ageYears: 25 }),
+      context(['wrestling']),
     )
-    expect(top.band?.label.de).toBe('Superior')
+    expect(rating.level).toBeNull()
+    expect(rating.gap).toBe('comparison_locked')
   })
 })
 
 test.describe('Perzentiltabellen mit eigenen Stützstellen', () => {
   test('unterhalb der belegten Reihe gibt es kein Perzentil statt eines geklemmten', () => {
-    const acsm = REFERENCES.filter(
-      (e) => e.method === 'percentiles' && e.percentileAnchors && e.sex === 'male',
-    )
-    expect(acsm.length).toBeGreaterThan(0)
-
-    // 45 liegt unter dem kleinsten belegten Wert (P50 = 48,0).
-    const below = compareToReferences('*', 'vo2max_ml_kg_min', 45, 'higher_is_better', 'male', 25, null).find(
-      (c) => c.entry.percentileAnchors != null,
-    )
-    expect(below?.percentile, 'unter P50 darf die Tabelle nichts sagen').toBeNull()
-
-    // Innerhalb der Reihe rechnet sie normal.
-    const inside = compareToReferences('*', 'vo2max_ml_kg_min', 55.2, 'higher_is_better', 'male', 25, null).find(
-      (c) => c.entry.percentileAnchors != null,
-    )
-    expect(inside?.percentile).toBeCloseTo(75, 1)
+    // Dodds et al. 2014, Jungen 10 Jahre: P10 12 · P25 15 · P50 17 · P75 20 · P90 22 kg.
+    const at = (kg: number) =>
+      compareToReferences('grip_strength', 'gripKg', kg, 'higher_is_better', 'male', 10, null).find(
+        (c) => c.entry.id === 'grip-dodds-male-10',
+      )
+    expect(at(11)?.percentile, 'unter P10 darf die Tabelle nichts sagen').toBeNull()
+    expect(at(23)?.percentile, 'über P90 ebenso wenig').toBeNull()
+    expect(at(15)?.percentile).toBeCloseTo(25, 5)
+    // Innerhalb der Reihe linear: 18,5 kg liegt in der Mitte zwischen P50 und P75.
+    expect(at(18.5)?.percentile).toBeCloseTo(62.5, 5)
   })
 
   test('die Standardreihe klemmt weiterhin an den Rändern', () => {

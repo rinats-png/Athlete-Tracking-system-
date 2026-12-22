@@ -1,6 +1,6 @@
 import { openGuest, readDict } from './helpers'
 import { expect, test } from '@playwright/test'
-import { dueTests, overdueTests, suggestedIntervalDays, SUGGESTED_INTERVAL_BOUNDS } from '../src/domain/reminders'
+import { dueTests, overdueTests, planRetest, plannedRetests, suggestedIntervalDays, SUGGESTED_INTERVAL_BOUNDS } from '../src/domain/reminders'
 import { monthCalendar } from '../src/domain/calendar'
 import { DEFAULT_RETEST_DAYS } from '../src/domain/nextTest'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -65,6 +65,28 @@ test.describe('Erinnerungen', () => {
     const wide = [result('cooper_12min', daysAgo(800)), result('cooper_12min', daysAgo(400)), result('cooper_12min', daysAgo(0))]
     expect(suggestedIntervalDays(tight, 'cooper_12min')).toBe(SUGGESTED_INTERVAL_BOUNDS[0])
     expect(suggestedIntervalDays(wide, 'cooper_12min')).toBe(SUGGESTED_INTERVAL_BOUNDS[1])
+  })
+})
+
+test.describe('Wiederholung planen', () => {
+  const off = { remindersEnabled: false, reminderIntervalDays: { grip_strength: 90 } }
+  const results = [result('cooper_12min', daysAgo(10)), result('grip_strength', daysAgo(10))]
+
+  test('setzt den Abstand, schaltet Erinnerungen ein und lässt andere Tests stehen', () => {
+    const next = planRetest('cooper_12min', 42, off)
+    expect(next).toEqual({ remindersEnabled: true, reminderIntervalDays: { grip_strength: 90, cooper_12min: 42 } })
+    expect(off.reminderIntervalDays, 'die Eingabe bleibt unverändert').toEqual({ grip_strength: 90 })
+    expect(dueTests(results, next, asOf).find((d) => d.slug === 'cooper_12min')?.overdueDays).toBe(10 - 42)
+  })
+
+  test('der Abstand bleibt in den Grenzen des Schemas', () => {
+    expect(planRetest('cooper_12min', 0, off).reminderIntervalDays.cooper_12min).toBe(1)
+    expect(planRetest('cooper_12min', 9999, off).reminderIntervalDays.cooper_12min).toBe(730)
+  })
+
+  test('geplant ist nur, was einen eigenen Abstand hat; der früheste Termin zuerst', () => {
+    expect(plannedRetests(results, off, asOf).map((d) => d.slug)).toEqual(['grip_strength'])
+    expect(plannedRetests(results, planRetest('cooper_12min', 42, off), asOf).map((d) => d.slug)).toEqual(['cooper_12min', 'grip_strength'])
   })
 })
 

@@ -146,15 +146,12 @@ test.describe("Einordnung eines Ergebnisses", () => {
     expect(["A", "B", "C", "D"]).toContain(entry.quality);
   });
 
-  test("ein Median ergibt einen Abstand, aber keine Stufe", () => {
-    // Das FRIEND-Register nennt den Median je Dekade, keine Streuung.
+  test("ohne geprüfte Bevölkerungsnorm gibt es keinen VO2max-Median mehr", () => {
+    // Die FRIEND-Mediane (Peterman 2019) sind entfernt: zwei Dekaden belegt,
+    // vier fortgeschrieben. Was bleibt, sind benannte Kohorten mit Streuung.
     const rating = rateResult(result(), { sex: "male", birthDate: null, disciplineIds: [] });
-    const median = [rating.comparison, ...rating.alternatives].find(
-      (c) => c?.entry.method === "median",
-    );
-    expect(median, "eine Median-Referenz für VO2max muss es geben").toBeTruthy();
-    expect(median!.percentFromMedian).not.toBeNull();
-    expect(median!.percentile).toBeNull();
+    const all = [rating.comparison, ...rating.alternatives];
+    expect(all.some((c) => c?.entry.method === "median")).toBe(false);
   });
 
   test("ohne Referenz gibt es kein Perzentil im Export", () => {

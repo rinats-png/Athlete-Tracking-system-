@@ -1,6 +1,8 @@
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ScrollRegion } from './ScrollRegion'
+import { TestDayReport } from './TestDayReport'
 import { useTranslation } from 'react-i18next'
 import { axisLabel } from '@/data/profileAxes'
 import { ArrowLeft, Printer } from 'lucide-react'
@@ -30,7 +32,9 @@ import { formatDate, formatNumber } from '@/lib/format'
 export function GroupReportScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, data } = useAppData()
+  const { role, athletes, data, testDays } = useAppData()
+  const [params] = useSearchParams()
+  const testDay = testDays.find((d) => d.id === params.get('testtag'))
 
   const roster = useMemo(() => teamRoster(athletes), [athletes])
   const stats = useMemo(
@@ -41,6 +45,8 @@ export function GroupReportScreen() {
   const withResults = rows.filter((r) => r.resultCount > 0).length
   // Im Zahlenformat der Sprache (sonst stand «95.1» auch im deutschen Bericht).
   const num = (v: number | null) => formatNumber(v, locale, v != null && Number.isInteger(v) ? 0 : 1)
+
+  if (role === 'coach' && testDay) return <TestDayReport day={testDay} />
 
   if (role !== 'coach' || roster.length === 0) {
     return (
@@ -75,7 +81,7 @@ export function GroupReportScreen() {
 
       <Panel>
         <PanelHeader title={t('compare.axes')} note={t('compare.group.medianHint')} />
-        <div className="overflow-x-auto">
+        <ScrollRegion label={t('compare.axes')}>
           <table className="report-table w-full min-w-[520px] border-collapse text-[13px]">
             <thead>
               <tr className="border-b border-line text-left">
@@ -117,7 +123,7 @@ export function GroupReportScreen() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       </Panel>
     </>
   )

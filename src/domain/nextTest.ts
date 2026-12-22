@@ -6,7 +6,8 @@ import { UNIVERSAL_TEST_SLUGS } from '@/domain/diagnosticProfile'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
 import { ageFromBirthDate } from '@/lib/format'
-import type { StoredResult } from '@/lib/store/localStore'
+import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
+import type { DueTest } from '@/domain/reminders'
 import type { GoalKey } from '@/lib/store/schema'
 import type { Sex } from '@/types/domain'
 import { ratingContextOf } from '@/domain/referenceSelection'
@@ -92,6 +93,36 @@ function goalPrefers(goal: GoalKey | null, role: 'sport' | 'universal', slug: st
     return role === 'universal'
   if (goal === 'hyrox') return disciplineById('hyrox')?.tests.some((t) => t.slug === slug) ?? false
   return false
+}
+
+/** Was auf «Übersicht» zuerst steht. */
+export type DiagnosticFocus =
+  | { kind: 'resume'; assessment: StoredAssessment }
+  | { kind: 'retest'; due: DueTest }
+  | { kind: 'state'; result: StoredResult }
+  | { kind: 'first' }
+
+/**
+ * Die eine Hauptaufgabe der Diagnostik, in fester Rangfolge: offene Messung,
+ * fällige Wiederholung, aktueller Stand, sonst der erste Test. Training ist nie
+ * darunter.
+ *
+ * `due` kommt aus `dueTests` (überfälligste zuerst).
+ */
+export function diagnosticFocus(assessments: StoredAssessment[], results: StoredResult[], due: DueTest[]): DiagnosticFocus {
+  // Mehrere offene Messungen: die zuletzt angesetzte.
+  const open = assessments
+    .filter((a) => a.status === 'in_progress')
+    .sort((a, b) => b.performedOn.localeCompare(a.performedOn))[0]
+  if (open) return { kind: 'resume', assessment: open }
+  const overdue = due.find((d) => d.overdueDays >= 0)
+  if (overdue) return { kind: 'retest', due: overdue }
+  let latest: StoredResult | null = null
+  for (const result of results) {
+    if (result.score == null || !getTest(result.testSlug)) continue
+    if (!latest || result.performedAt > latest.performedAt) latest = result
+  }
+  return latest ? { kind: 'state', result: latest } : { kind: 'first' }
 }
 
 export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTestSuggestion[] {

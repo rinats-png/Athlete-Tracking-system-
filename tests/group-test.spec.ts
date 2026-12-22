@@ -17,6 +17,7 @@ function athlete(id: string, name: string, values: number[]): StoredAthlete {
   return {
     id,
     name,
+    isSelf: false,
     profile: {} as StoredAthlete['profile'],
     biometrics: [],
     assessments: [],

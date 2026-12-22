@@ -19,7 +19,7 @@ test.describe('Einseiter', () => {
     await page.goto('/einseiter', { waitUntil: 'domcontentloaded' })
 
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.getByText('Leistungsprofil')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Leistungsprofil' })).toBeVisible()
     await expect(page.getByText('Kurz gefasst')).toBeVisible()
     // Höchstens acht Messwertzeilen — mehr passt nicht auf eine Seite.
     const zeilen = page.locator('table').last().locator('tbody tr')
@@ -46,7 +46,7 @@ test.describe('Einseiter', () => {
     await page.goto('/einseiter', { waitUntil: 'domcontentloaded' })
     await page.emulateMedia({ media: 'print' })
     await expect(page.getByRole('button', { name: 'Einseiter drucken' })).toBeHidden()
-    await expect(page.getByText('Leistungsprofil')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Leistungsprofil' })).toBeVisible()
   })
 
   test('ohne Messwerte bleibt er leer statt halb ausgefüllt', async ({ page }) => {

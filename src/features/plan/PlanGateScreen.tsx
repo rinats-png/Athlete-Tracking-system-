@@ -18,6 +18,8 @@ import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { GOALS_OF_DISCIPLINE } from '@/domain/library'
 import { CoachRecommendation } from '@/features/plan/CoachRecommendation'
+import { PlanAlternatives } from '@/features/plan/PlanAlternatives'
+import { largestGap } from '@/domain/coachRecommend'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
@@ -46,12 +48,23 @@ export function PlanGateScreen() {
     return { gap, gate: assessmentGate(gap, axes, dataConfidence(data.results, asOf).level, asOf) }
   }, [data.results, profile])
 
-  if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (!discipline || (!supported && !hasLibrary)) return <EmptyState title={t('gate.title')} body={discipline ? t('plan.unsupported') : t('plan.noDiscipline')} />
+  const sport = discipline ? (pick(discipline.name, locale) ?? '') : ''
+  if (mode === 'off') return (
+    <>
+      <EmptyState title={t('plan.title')} body={t('plan.off')} />
+      <PlanAlternatives mode={mode} gap={null} />
+    </>
+  )
+  if (!discipline || (!supported && !hasLibrary)) return (
+    <>
+      <EmptyState title={t('gate.title')} body={discipline ? t('gate.alt.noPlan', { sport }) : t('plan.noDiscipline')} />
+      <PlanAlternatives mode={mode} gap={largestGap(gap)} />
+    </>
+  )
 
   return (
     <div data-testid="plan-gate">
-      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('gate.title')} intro={t('gate.intro', { discipline: pick(discipline.name, locale) ?? '' })} />
+      <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('gate.title')} intro={t('gate.intro', { discipline: sport })} />
 
       <Panel className="mb-4" data-testid="gate-levels">
         <ul>
@@ -92,14 +105,17 @@ export function PlanGateScreen() {
 
       <Panel data-testid="gate-action">
         <div className="space-y-3 px-4 py-4">
+          {!supported && <p className="text-[14px]" data-testid="gate-no-compute">{t('gate.alt.noCompute', { sport })}</p>}
           {gate.open ? (
-            <>
-              <p className="text-[14px]">{t('gate.open')}</p>
-              {supported && <Link to="/plan/neu" data-testid="gate-compute" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">{t('gate.compute')}</Link>}
-            </>
+            supported && (
+              <>
+                <p className="text-[14px]">{t('gate.open')}</p>
+                <Link to="/plan/neu" data-testid="gate-compute" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">{t('gate.compute')}</Link>
+              </>
+            )
           ) : (
             <>
-              <p className="text-[14px]" data-testid="gate-closed">{t('gate.closed')}</p>
+              <p className="text-[14px]" data-testid="gate-closed">{t(supported ? 'gate.closed' : 'gate.alt.closed')}</p>
               <ul className="list-disc pl-5 text-[14px]">
                 {gate.missing.map((m) => <li key={m.axisId} data-testid={`gate-missing-${m.dimension}`}>{t(`dimensions.${m.dimension}`)}</li>)}
                 {gate.missing.length === 0 && <li>{t('gate.reliabilityMissing')}</li>}
@@ -112,6 +128,8 @@ export function PlanGateScreen() {
       </Panel>
 
       <CoachRecommendation discipline={discipline} gate={gate} gap={gap} mode={mode} />
+
+      <PlanAlternatives mode={mode} gap={largestGap(gap)} />
     </div>
   )
 }

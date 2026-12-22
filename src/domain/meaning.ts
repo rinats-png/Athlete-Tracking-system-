@@ -1,9 +1,13 @@
 import { getTest } from '@/data/testCatalog'
 import { procedureFor } from '@/data/testProcedure'
+import { REFERENCE_VERSION } from '@/data/referenceModel'
+import { disciplineById } from '@/data/sportProfiles'
 import { changeReport } from '@/domain/change'
 import { nextTests } from '@/domain/nextTest'
-import type { NextTestInput } from '@/domain/nextTest'
+import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
+import { isModelPercentile, referenceStampOf, type RatingContext } from '@/domain/referenceSelection'
+import { formatDuration } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
@@ -60,6 +64,59 @@ function ofHundred(percentile: number): number {
   return Math.round(Math.min(99, Math.max(1, percentile)))
 }
 
+const isSwimTest = (slug: string) => slug.startsWith('swim_') || slug === 'tethered_swim_30s'
+
+/** Tests, die gelaufen werden — für Schwimmer kein «nächster Schritt». */
+const isRunningTest = (slug: string) =>
+  /(^|_)(run|sprint|cooper|beep|shuttle|yo_yo|agility)(_|$)/.test(slug) && !/bike|swim/.test(slug)
+
+export interface PaceFigure {
+  /** «4:45» */
+  pace: string
+  /** Einheit ohne Übersetzungsbedarf. */
+  unit: 'min/km' | 'min/500 m' | 'min/100 m'
+}
+
+/**
+ * Das Tempo, das in einer Zeit oder Strecke steckt (5 km in 23:45 sind
+ * 4:45 min/km). Nur Rechnung aus dem Gemessenen, keine Bewertung.
+ */
+export function paceFigure(result: StoredResult): PaceFigure | null {
+  const test = getTest(result.testSlug)
+  if (!test) return null
+  const figure = (seconds: number | undefined, unit: PaceFigure['unit']) =>
+    seconds != null && Number.isFinite(seconds) && seconds > 0 ? { pace: formatDuration(Math.round(seconds)), unit } : null
+  const distance = test.protocol.targetDistanceM
+  if (isSwimTest(test.slug)) {
+    const { durationSeconds } = result.values
+    return distance && durationSeconds != null ? figure((durationSeconds / distance) * 100, 'min/100 m') : null
+  }
+  return figure(result.metrics.avg_pace_s_per_km, 'min/km') ?? figure(result.metrics.avg_pace_s_per_500m, 'min/500 m')
+}
+
+/**
+ * Der nächste sinnvolle Test nach diesem Ergebnis — nie derselbe, und für
+ * Schwimmer (Sportart oder Schwimmtest) kein Lauftest.
+ */
+export function nextStep(input: NextTestInput, currentSlug: string): NextTestSuggestion | null {
+  const swimmer = isSwimTest(currentSlug) || disciplineById(input.disciplineId)?.categoryId === 'swimming'
+  return nextTests(input).find((s) => s.slug !== currentSlug && !(swimmer && isRunningTest(s.slug))) ?? null
+}
+
+export type Reclassification = 'recalculated' | 'withdrawn' | null
+
+/**
+ * Gilt noch die Regel, nach der beim Speichern eingeordnet wurde? Ohne
+ * Stempel (Altbestand) lässt sich das nicht sagen — dann kein Hinweis.
+ */
+export function reclassification(result: StoredResult, context: RatingContext): Reclassification {
+  const stamp = result.reference
+  if (!stamp) return null
+  const now = referenceStampOf(result, context)
+  if (!now) return 'withdrawn'
+  return now.ruleId !== stamp.ruleId || stamp.referenceVersion !== REFERENCE_VERSION ? 'recalculated' : null
+}
+
 export function meaningLines(input: MeaningInput): MeaningLine[] {
   const { result, rating, results, locale, nextInput } = input
   const test = getTest(result.testSlug)
@@ -71,7 +128,8 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   const primary = rating.comparison
   if (primary?.percentile != null) {
     lines.push({
-      key: 'percentile',
+      // Aus Mittelwert und Streuung gerechnet: als Schätzung kenntlich (≈).
+      key: isModelPercentile(primary) ? 'percentileModel' : 'percentile',
       params: {
         below: ofHundred(primary.percentile),
         above: 100 - ofHundred(primary.percentile),
@@ -118,11 +176,13 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   const { procedure, source } = procedureFor(test)
   const limit = procedure.standardise[0]
   if (limit) {
-    lines.push({ key: source === 'specific' ? 'limit' : 'limitGeneric', text: pick(limit, locale) })
+    // Die allgemeine Vorschrift spricht von Schuhen und Untergrund — im Becken falsch.
+    if (source === 'generic' && isSwimTest(test.slug)) lines.push({ key: 'limitSwim' })
+    else lines.push({ key: source === 'specific' ? 'limit' : 'limitGeneric', text: pick(limit, locale) })
   }
 
   // --- 4. Was als Nächstes zu messen ist -----------------------------------
-  const next = nextTests(nextInput).filter((s) => s.slug !== result.testSlug)[0]
+  const next = nextStep(nextInput, result.testSlug)
   const nextTest = next ? getTest(next.slug) : undefined
   if (next && nextTest) {
     lines.push({

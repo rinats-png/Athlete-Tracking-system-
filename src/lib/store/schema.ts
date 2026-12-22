@@ -521,6 +521,10 @@ const testDaySchema = z.object({
   testSlugs: z.array(z.string().min(1)).max(20).default([]),
   /** Wer teilnimmt. Kennungen betreuter Athleten. */
   athleteIds: z.array(z.string().min(1)).max(250).default([]),
+  /** Eingeplant, aber nicht erschienen. */
+  absentIds: z.array(z.string().min(1)).max(250).default([]),
+  /** Stationen, die eine Person ausgelassen hat. */
+  skipped: z.array(z.object({ athleteId: z.string().min(1), testSlug: z.string().min(1) })).max(5000).default([]),
   /** Veranschlagte Minuten je Station und Gruppe. */
   stationMinutes: z.number().int().min(5).max(120).default(20),
   /** Beginn des Testtags, `HH:MM`. Ohne Angabe gibt es Minuten nach Start statt Uhrzeiten. */
@@ -1746,6 +1750,8 @@ const coachMaxAgeSchema = z.object({
 const athleteSchema = z.object({
   id: z.string().min(1),
   name: z.string().max(120).default(''),
+  /** Das Eigenprofil des Geräts — zählt in keiner Teamzahl, solange es namenlos ist. */
+  isSelf: z.boolean().default(false),
   profile: profileSchema,
   biometrics: z.array(biometricSchema).default([]),
   assessments: z.array(assessmentSchema).default([]),
@@ -2622,13 +2628,16 @@ export const MIGRATIONS: Migration[] = [
     from: 49,
     to: 50,
     describe:
-      'Referenzstempel am Ergebnis, Satzgewicht darf leer sein, bis 300 Wiederholungen, bis 250 Teilnehmende je Testtag; eindeutig als Plan-Ausdauer erkennbare «Kraft»-Einträge im Tagebuch berichtigt',
+      'Referenzstempel am Ergebnis, Satzgewicht darf leer sein, bis 300 Wiederholungen, bis 250 Teilnehmende je Testtag, Abwesende und Ausgelassene, Markierung des Eigenprofils; eindeutig als Plan-Ausdauer erkennbare «Kraft»-Einträge im Tagebuch berichtigt',
     // Werte bleiben, wie sie sind: eine alte 0 kg ist von «leer» nicht zu
     // unterscheiden. Berichtigt wird nur die Art, und nur bei eindeutiger Herkunft.
     run: (data: any) => ({
       ...data,
       version: 50,
-      athletes: (data.athletes ?? []).map(correctEnduranceKind),
+      athletes: (data.athletes ?? []).map((athlete: any) => ({
+        ...correctEnduranceKind(athlete),
+        isSelf: athlete?.id === 'athlete-1' && !String(athlete?.name ?? '').trim(),
+      })),
     }),
   },
 ]
@@ -2677,6 +2686,8 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
   return {
     id,
     name: '',
+    // Nur der erste Athlet eines Bestands ist das Eigenprofil; Angelegte tragen neue IDs.
+    isSelf: id === 'athlete-1',
     profile: profileSchema.parse({}),
     biometrics: [],
     assessments: [],

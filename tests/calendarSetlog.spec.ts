@@ -142,7 +142,7 @@ test.describe('Satz-Log und Ersatz: Fachlogik', () => {
     expect(w!.exercises[1]).toMatchObject({ exerciseKey: 'custom', customName: 'Plank' })
     expect(w!.exercises[1].sets[0]).toMatchObject({ reps: null, durationS: 45 })
     expect(w!.exercises[2]).toMatchObject({ exerciseKey: 'custom', customName: 'Neu' })
-    expect(w!.exercises[2].sets[0].weightKg).toBe(0)
+    expect(w!.exercises[2].sets[0].weightKg).toBe(null)
   })
 
   test('Ersatz übernehmen: künftige Einheiten tauschen, Dosis und Regel bleiben, neue Version, rücknehmbar', async () => {

@@ -1,4 +1,4 @@
-import type { ReferenceBand, ReferenceEntry, ReferenceSource } from './referenceModel'
+import type { ReferenceEntry, WithheldReference } from './referenceModel'
 
 /**
  * Referenzwerte aus der erweiterten Quelltabelle.
@@ -19,244 +19,57 @@ import type { ReferenceBand, ReferenceEntry, ReferenceSource } from './reference
  *   — Wo die Zuordnung zwischen Quelltest und App-Test nicht gesichert ist,
  *     entfällt der Eintrag und steht mit Grund in `REFERENCE_GAPS`.
  *
- * EINE STELLE VERDIENT BESONDERE AUFMERKSAMKEIT: die SJFT-Tabellen sind
- * jetzt nach Altersklasse getrennt. Der bisherige Eintrag galt ab 14 Jahren
- * für alle; mit den Kadetten- und Juniorentabellen bekommt jede Altersklasse
- * ihre eigene, und der Meta-Analyse-Eintrag beginnt entsprechend erst bei
- * 21. Ein Sechzehnjähriger wurde vorher an einer Erwachsenentabelle
- * gemessen — das war nicht falsch berechnet, aber falsch verglichen.
+ * NACH DER ZWEITLESUNG (22.12.2026) entfernt: die SJFT-Tabellen für
+ * Kadetten und Juniorinnen (CC BY-NC, nur noch als gesperrte Norm), die
+ * SWFT-Wurfzahl (jetzt in der Referenzbasis, Fremdvergleich gesperrt), die
+ * angeblichen ACSM-/Cooper-Perzentile (in Wahrheit FRIEND 2015), die
+ * 30-m-Sprintnormen einer Trainerseite und die Radkategorien einer
+ * Trainingsplattform. Ein Sechzehnjähriger wird damit weder an einer
+ * Erwachsenentabelle noch an einer nicht nutzbaren Tabelle gemessen.
  */
 
 // --- Wiederkehrende Bausteine ------------------------------------------------
-
-const SJFT_SOURCE: ReferenceSource = {
-  study: 'Sterkowicz-Przybycień & Franchini 2018, J Exerc Rehabil (Kadetten/Junioren)',
-  n: 252,
-  // J Exerc Rehabil erscheint offen (CC BY-NC) und liegt in PMC.
-  license: 'open_access',
-}
 
 const LAB_NOTE = {
   de: 'Quelle misst im Labor (Spiroergometrie). Ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung und liegt systematisch daneben.',
   en: 'The source measures in a laboratory (spiroergometry). A field estimate such as Cooper or beep test is an approximation and deviates systematically.',
 }
 
-/** Fünf Stufen, wie sie die SJFT- und SWFT-Arbeiten benennen. */
 const L = {
   excellent: { de: 'Excellent', en: 'Excellent' },
-  good: { de: 'Good', en: 'Good' },
-  regular: { de: 'Regular', en: 'Regular' },
-  poor: { de: 'Poor', en: 'Poor' },
-  veryPoor: { de: 'Very poor', en: 'Very poor' },
-  middle: { de: 'Mittlerer Bereich', en: 'Middle range' },
 }
 
 /**
- * Eine Klassifikation, von der die Quelle nur die beiden äusseren Stufen
- * nennt. Was dazwischen liegt, benennt sie nicht — also steht dort auch
- * nichts anderes als «Mittlerer Bereich».
+ * SJFT nach Agostinho et al. 2018 (PMC5931161): die Tabellen stehen unter
+ * CC BY-NC und damit nicht im Produkt. Geführt wird nur, FÜR WEN es eine
+ * Norm gäbe — damit die Auswahl «Lizenz offen» sagt statt «keine Referenz».
+ * Männliche Junioren 18–20 fehlen hier, weil für sie die Metaanalyse gilt.
  */
-function outerBands(best: number, worst: number, lowerIsBetter: boolean): ReferenceBand[] {
-  return lowerIsBetter
-    ? [
-        { upTo: best, label: L.excellent },
-        { upTo: worst, label: L.middle },
-        { upTo: null, label: L.veryPoor },
-      ]
-    : [
-        { upTo: worst, label: L.veryPoor },
-        { upTo: best, label: L.middle },
-        { upTo: null, label: L.excellent },
-      ]
-}
+const agostinho = (sex: WithheldReference['sex'], ageMin: number, ageMax: number): WithheldReference => ({
+  testSlug: 'special_judo_fitness_test',
+  metricKeys: ['sjft_index', 'totalThrows'],
+  disciplineIds: ['judo'],
+  sex,
+  ageMin,
+  ageMax,
+  reason: 'license',
+  basisId: 'pmc5931161',
+})
+
+export const EXTENDED_WITHHELD: WithheldReference[] = [
+  agostinho('male', 14, 17),
+  agostinho('female', 14, 17),
+  agostinho('female', 18, 20),
+]
 
 export const EXTENDED_REFERENCES: ReferenceEntry[] = [
-  // ======================= JUDO — SJFT NACH ALTERSKLASSE ===================
-  //
-  // Dieselbe Kohorte wie die Meta-Analyse im Grundbestand (Brasilien,
-  // Serbien, Spanien), aber mit vollständigen Fünf-Stufen-Tabellen je
-  // Altersklasse und Geschlecht. Für die männlichen Junioren nennt die
-  // Quelle alle fünf Stufen, für die drei anderen Gruppen nur die äusseren —
-  // deshalb dort drei Bänder statt fünf.
-  //
-  // Altersgrenzen nach den Wettkampfklassen des Verbands: Kadetten U18,
-  // Junioren U21.
-  {
-    testSlug: 'special_judo_fitness_test',
-    metricKey: 'sjft_index',
-    cohort: 'athlete',
-    cohortLabel: {
-      de: 'Judo — Kadetten (U18), publizierte Klassifikation',
-      en: 'Judo — cadets (U18), published classification',
-    },
-    disciplineIds: ['judo'],
-    sex: 'male',
-    ageMin: 14,
-    ageMax: 17,
-    method: 'bands',
-    bands: outerBands(11.15, 15.93, true),
-    source: SJFT_SOURCE,
-    quality: 'A',
-  },
-  {
-    testSlug: 'special_judo_fitness_test',
-    metricKey: 'totalThrows',
-    cohort: 'athlete',
-    cohortLabel: {
-      de: 'Judo — Kadetten (U18), Würfe',
-      en: 'Judo — cadets (U18), throws',
-    },
-    disciplineIds: ['judo'],
-    sex: 'male',
-    ageMin: 14,
-    ageMax: 17,
-    method: 'bands',
-    bands: outerBands(29, 22, false),
-    source: SJFT_SOURCE,
-    quality: 'A',
-  },
-  {
-    testSlug: 'special_judo_fitness_test',
-    metricKey: 'sjft_index',
-    cohort: 'athlete',
-    cohortLabel: {
-      de: 'Judo — Junioren (U21), publizierte Klassifikation',
-      en: 'Judo — juniors (U21), published classification',
-    },
-    disciplineIds: ['judo'],
-    sex: 'male',
-    ageMin: 18,
-    ageMax: 20,
-    method: 'bands',
-    // Die einzige Gruppe, für die die Quelle alle fünf Stufen beziffert.
-    bands: [
-      { upTo: 10.4, label: L.excellent },
-      { upTo: 11.29, label: L.good },
-      { upTo: 13.52, label: L.regular },
-      { upTo: 14.18, label: L.poor },
-      { upTo: null, label: L.veryPoor },
-    ],
-    source: SJFT_SOURCE,
-    quality: 'A',
-  },
-  {
-    testSlug: 'special_judo_fitness_test',
-    metricKey: 'totalThrows',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Judo — Junioren (U21), Würfe', en: 'Judo — juniors (U21), throws' },
-    disciplineIds: ['judo'],
-    sex: 'male',
-    ageMin: 18,
-    ageMax: 20,
-    method: 'bands',
-    bands: [
-      { upTo: 22, label: L.veryPoor },
-      { upTo: 25, label: L.poor },
-      { upTo: 29, label: L.regular },
-      { upTo: 30, label: L.good },
-      { upTo: null, label: L.excellent },
-    ],
-    source: SJFT_SOURCE,
-    quality: 'A',
-  },
-  {
-    testSlug: 'special_judo_fitness_test',
-    metricKey: 'sjft_index',
-    cohort: 'athlete',
-    cohortLabel: {
-      de: 'Judo — Kadettinnen (U18), publizierte Klassifikation',
-      en: 'Judo — female cadets (U18), published classification',
-    },
-    disciplineIds: ['judo'],
-    sex: 'female',
-    ageMin: 14,
-    ageMax: 17,
-    method: 'bands',
-    bands: outerBands(11.53, 18.01, true),
-    source: SJFT_SOURCE,
-    quality: 'A',
-  },
-  {
-    testSlug: 'special_judo_fitness_test',
-    metricKey: 'totalThrows',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Judo — Kadettinnen (U18), Würfe', en: 'Judo — female cadets (U18), throws' },
-    disciplineIds: ['judo'],
-    sex: 'female',
-    ageMin: 14,
-    ageMax: 17,
-    method: 'bands',
-    bands: outerBands(27, 20, false),
-    source: SJFT_SOURCE,
-    quality: 'A',
-  },
-  {
-    testSlug: 'special_judo_fitness_test',
-    metricKey: 'sjft_index',
-    cohort: 'athlete',
-    cohortLabel: {
-      de: 'Judo — Juniorinnen (U21), publizierte Klassifikation',
-      en: 'Judo — female juniors (U21), published classification',
-    },
-    disciplineIds: ['judo'],
-    sex: 'female',
-    ageMin: 18,
-    ageMax: 20,
-    method: 'bands',
-    bands: outerBands(11.48, 17.46, true),
-    source: SJFT_SOURCE,
-    quality: 'A',
-  },
-  {
-    testSlug: 'special_judo_fitness_test',
-    metricKey: 'totalThrows',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Judo — Juniorinnen (U21), Würfe', en: 'Judo — female juniors (U21), throws' },
-    disciplineIds: ['judo'],
-    sex: 'female',
-    ageMin: 18,
-    ageMax: 20,
-    method: 'bands',
-    bands: outerBands(29, 21, false),
-    source: SJFT_SOURCE,
-    quality: 'A',
-  },
+  // Judo, SJFT: die Kadetten- und Juniorinnentabellen (Agostinho et al. 2018)
+  // stehen unter CC BY-NC und sind deshalb nur Fundstelle (`EXTENDED_WITHHELD`).
+  // Männliche Junioren ab 18 und Senioren: Metaanalyse in der Referenzbasis.
 
-  // ======================= RINGEN — SWFT-WURFZAHL ==========================
-  //
-  // Die Sieben-Stufen-Tabelle, die der Grundbestand vermisste. Übernommen
-  // ist NUR die Wurfspalte: die Indexspalte derselben Tabelle ist mit
-  // «SWPT-Index» überschrieben, und ob dieser Index nach derselben Formel
-  // gebildet wird wie der Index dieser App (Summe beider Herzfrequenzen
-  // geteilt durch die Wurfzahl), geht aus der Quelle nicht hervor. Ein
-  // stiller Vergleich zweier Indizes wäre genau der Fehler, den die
-  // Protokollhinweise sonst verhindern sollen — die Zeile steht deshalb in
-  // REFERENCE_GAPS.
-  {
-    testSlug: 'special_wrestling_fitness_test',
-    metricKey: 'totalThrows',
-    cohort: 'athlete',
-    cohortLabel: {
-      de: 'Ringen — publizierte SWFT-Klassifikation (7 Stufen)',
-      en: 'Wrestling — published SWFT classification (7 levels)',
-    },
-    disciplineIds: ['wrestling'],
-    sex: 'all',
-    ageMin: 15,
-    ageMax: 120,
-    method: 'bands',
-    bands: [
-      { upTo: 19, label: { de: 'Bad', en: 'Bad' } },
-      { upTo: 22, label: L.veryPoor },
-      { upTo: 24, label: L.poor },
-      { upTo: 29, label: { de: 'Good', en: 'Good' } },
-      { upTo: 32, label: { de: 'Very good', en: 'Very good' } },
-      { upTo: 34, label: L.excellent },
-      { upTo: null, label: { de: 'Superior', en: 'Superior' } },
-    ],
-    source: { study: 'Sensitivity of Field Tests for Wrestlers Specific Fitness (PMC9465761)', n: null, license: 'open_access' },
-    quality: 'B',
-  },
+  // Ringen: die SWFT-Klassifikation (Marković et al. 2022) steht in der
+  // Referenzbasis, ihr Fremdvergleich ist gesperrt — die Quelle wirft auf eine
+  // Puppe, die App am Partner (`referencesBase.ts`, `WITHHELD_REFERENCES`).
 
   // ======================= LAUFEN — COOPER-ORIGINALNORMEN ==================
   //
@@ -294,100 +107,10 @@ export const EXTENDED_REFERENCES: ReferenceEntry[] = [
     }),
   ) as ReferenceEntry[]),
 
-  // ======================= AEROBE KAPAZITÄT — PERZENTILE ===================
-  //
-  // Die ACSM-/Cooper-Institute-Tabellen, gebildet aus über 80 000
-  // Laufbandtests. Sie sind die dritte belegte Bevölkerungsachse neben den
-  // Kontrollgruppen und dem FRIEND-Register.
-  //
-  // Belegt sind bei den Männern P50, P75, P90 und P95, bei den Frauen P50
-  // und P95. Genau diese Stützstellen stehen hier, mit ihrer eigenen Skala —
-  // die fehlenden Ränder werden nicht erfunden, sondern geklemmt. Die
-  // Auswertung interpoliert dazwischen linear.
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Männer 20–29 Jahre, ACSM-/Cooper-Institute-Perzentile',
-      en: 'Men aged 20–29, ACSM / Cooper Institute percentiles',
-    },
-    sex: 'male',
-    ageMin: 20,
-    ageMax: 29,
-    method: 'percentiles',
-    values: [48.0, 55.2, 61.8, 66.3],
-    percentileAnchors: [50, 75, 90, 95],
-    source: { study: 'Cooper Institute / ACSM, Laufband-Referenztabellen', n: 80000, license: 'published_table' },
-    quality: 'A',
-    protocolNote: {
-      de: 'Belegt sind P50 bis P95. Unterhalb und oberhalb dieser Spanne gibt dieser Eintrag kein Perzentil — dort antworten die anderen Referenzen. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung.',
-      en: 'Documented from P50 to P95. Below and above that span this entry yields no percentile — the other references answer there. Note also: the source measures on a laboratory treadmill, a field estimate such as Cooper or beep test is an approximation.',
-    },
-  },
-  {
-    testSlug: '*',
-    metricKey: 'vo2max_ml_kg_min',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Frauen 20–29 Jahre, ACSM-/Cooper-Institute-Perzentile',
-      en: 'Women aged 20–29, ACSM / Cooper Institute percentiles',
-    },
-    sex: 'female',
-    ageMin: 20,
-    ageMax: 29,
-    method: 'percentiles',
-    values: [37.6, 56.0],
-    percentileAnchors: [50, 95],
-    source: { study: 'Cooper Institute / ACSM, Laufband-Referenztabellen', n: 80000, license: 'published_table' },
-    quality: 'A',
-    protocolNote: {
-      de: 'Belegt sind bei den Frauen nur P50 und P95. Zwischen beiden wird linear interpoliert; ausserhalb gibt dieser Eintrag kein Perzentil, dort antworten die anderen Referenzen. Die Einordnung ist damit gröber als bei den Männern.',
-      en: 'For women only P50 and P95 are documented. Values in between are interpolated linearly; outside that span this entry yields no percentile and the other references answer instead. The rating is therefore coarser than for men.',
-    },
-  },
+  // Aerobe Kapazität: die als «ACSM-/Cooper-Institute» geführten Perzentile
+  // stammen in Wahrheit aus dem FRIEND-Register 2015 und sind entfernt; die
+  // 30-m-Sprintnormen einer Trainerseite ohne Grundgesamtheit ebenfalls.
 
-  // ======================= SPRINT 30 M =====================================
-  {
-    testSlug: 'sprint_30m',
-    metricKey: 'durationSeconds',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Jugendliche 16–19 Jahre, allgemeine Sprintnormen',
-      en: 'Adolescents aged 16–19, general sprint norms',
-    },
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 19,
-    method: 'bands',
-    bands: [
-      { upTo: 4.0, label: L.excellent },
-      { upTo: 4.6, label: L.middle },
-      { upTo: null, label: { de: 'Poor', en: 'Poor' } },
-    ],
-    source: { study: 'Allgemeine 30-m-Sprintnormen (brianmac)', n: null, license: 'unclear' },
-    quality: 'C',
-  },
-  {
-    testSlug: 'sprint_30m',
-    metricKey: 'durationSeconds',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Jugendliche 16–19 Jahre, allgemeine Sprintnormen',
-      en: 'Adolescents aged 16–19, general sprint norms',
-    },
-    sex: 'female',
-    ageMin: 16,
-    ageMax: 19,
-    method: 'bands',
-    bands: [
-      { upTo: 4.5, label: L.excellent },
-      { upTo: 5.0, label: L.middle },
-      { upTo: null, label: { de: 'Poor', en: 'Poor' } },
-    ],
-    source: { study: 'Allgemeine 30-m-Sprintnormen (brianmac)', n: null, license: 'unclear' },
-    quality: 'C',
-  },
   // ======================= AEROBE KAPAZITÄT JE KAMPFSPORT ==================
   //
   // Eine Querschnittsachse aus derselben Arbeit: dieselbe Methode, dieselbe
@@ -560,39 +283,8 @@ export const EXTENDED_REFERENCES: ReferenceEntry[] = [
     quality: 'B',
   },
 
-  // ======================= RAD — LEISTUNG JE KILOGRAMM =====================
-  //
-  // Kein Studienwert, sondern der Praxisstandard, an dem sich der Radsport
-  // seit Jahren einteilt: die Kategoriegrenzen der verbreiteten
-  // Trainingsplattform, abgeleitet aus dem Coggan/Allen-Leistungsprofil.
-  // Qualität D, und das steht auch so am Eintrag: die Tabelle selbst ist
-  // nicht begutachtet. Sie ist trotzdem die Einordnung, die im Radsport
-  // tatsächlich benutzt wird — deshalb steht sie hier statt gar nichts.
-  {
-    testSlug: 'ftp_20min',
-    metricKey: 'ftp_watt_per_kg',
-    cohort: 'population',
-    cohortLabel: {
-      de: 'Radsport — verbreitete Kategoriegrenzen (Praxisstandard)',
-      en: 'Cycling — common category boundaries (practice standard)',
-    },
-    sex: 'all',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'bands',
-    bands: [
-      { upTo: 2.625, label: { de: 'Kategorie D', en: 'Category D' } },
-      { upTo: 3.36, label: { de: 'Kategorie C', en: 'Category C' } },
-      { upTo: 4.2, label: { de: 'Kategorie B', en: 'Category B' } },
-      { upTo: null, label: { de: 'Kategorie A', en: 'Category A' } },
-    ],
-    source: { study: 'Coggan/Allen-Leistungsprofil, Kategoriegrenzen der Praxis', n: null, license: 'unclear' },
-    quality: 'D',
-    protocolNote: {
-      de: 'Praxisstandard ohne peer-review-geprüfte Normbasis, und geschlechtsunabhängig notiert — die zugrunde liegende Profiltabelle führt für Frauen eigene Bänder rund 0,4 bis 0,5 W/kg darunter. Für Frauen ist die Einordnung deshalb zu streng. Oberhalb der Kategorie A nennt das Referenzhandbuch weitere Stufen (Pro Continental 5,8–6,4 W/kg, World Tour ab 6,4); der Bereich zwischen 4,6 und 5,8 W/kg ist dort nicht belegt und bleibt ohne eigene Stufe. Die FTP hängt zudem am Messgerät und am Herleitungsmodell.',
-      en: 'A practice standard without a peer-reviewed normative basis, noted without sex separation — the underlying profile table lists separate bands for women roughly 0.4 to 0.5 W/kg lower, so the rating is too strict for women. Above category A the reference handbook names further tiers (Pro Continental 5.8–6.4 W/kg, World Tour from 6.4); the range between 4.6 and 5.8 W/kg is not covered there and gets no tier of its own. FTP also depends on the power meter and the derivation model.',
-    },
-  },
+  // Radsport: die Kategoriegrenzen der Trainingsplattform (Praxisstandard ohne
+  // Normbasis, Lizenz ungeklärt) sind entfernt und stehen nur als Fundstelle.
   // ======================= SCHWIMMEN — CSS-LEISTUNGSSTUFEN =================
   //
   // Die Stufentabelle zum Schwellentempo im Wasser. Kein Studienwert,
