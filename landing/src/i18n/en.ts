@@ -278,9 +278,9 @@ export const en = {
   'straps.title2': 'Connect your chest strap. HRV in two minutes.',
   'straps.lead':
     'Two minutes in the morning with a chest strap give your heart rate variability (RMSSD) and resting pulse — compared only with yourself. Any Bluetooth strap delivers heart rate; HRV needs a chest strap with ECG electrodes.',
-  'straps.recommended': 'Recommended',
   'straps.hrv': 'HRV + heart rate',
   'straps.hrOnly': 'Heart rate only',
+  'straps.unchecked': 'Not checked by KYDON: device details may be out of date. The manufacturer’s information applies.',
   'straps.browsers':
     'Connects via Web Bluetooth in Chrome or Edge on Android, Windows, macOS and Linux. Safari on iPhone and iPad does not support it — the upcoming app will.',
 

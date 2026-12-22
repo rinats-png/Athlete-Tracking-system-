@@ -564,7 +564,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .pair__lead { margin: 10px 0 6px; font-size: 15px; color: var(--ink-secondary); }
 .straps li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .straps__name { font-weight: 600; }
-.straps__rec { margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--accent); }
 .stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .stores li { padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--band-edge); }
 .stores__kicker { display: block; font-size: 11px; color: var(--ink-muted); }

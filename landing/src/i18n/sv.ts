@@ -266,9 +266,9 @@ export const sv: Dict = {
   'straps.title2': 'Anslut ditt pulsband. HRV på två minuter.',
   'straps.lead':
     'Två minuter på morgonen med ett pulsband ger dig din hjärtfrekvensvariabilitet (RMSSD) och vilopuls — jämfört bara med dig själv. Varje Bluetooth-band levererar puls; för HRV behöver du ett pulsband med EKG-elektroder.',
-  'straps.recommended': 'Rekommenderas',
   'straps.hrv': 'HRV + puls',
   'straps.hrOnly': 'Bara puls',
+  'straps.unchecked': 'Inte kontrollerat av KYDON: uppgifter om enheter kan vara inaktuella. Tillverkarens uppgift gäller.',
   'straps.browsers':
     'Anslutning via Web Bluetooth i Chrome eller Edge på Android, Windows, macOS och Linux. Safari på iPhone och iPad stöder det inte — den kommande appen gör det.',
 

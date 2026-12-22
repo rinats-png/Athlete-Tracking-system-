@@ -266,9 +266,9 @@ export const fr: Dict = {
   'straps.title2': 'Connecte ta ceinture thoracique. La VFC en deux minutes.',
   'straps.lead':
     'Deux minutes le matin avec une ceinture thoracique te donnent ta variabilité de la fréquence cardiaque (RMSSD) et ton pouls au repos — comparés uniquement à toi-même. Toute ceinture Bluetooth fournit la fréquence cardiaque ; pour la VFC, il faut une ceinture thoracique à électrodes ECG.',
-  'straps.recommended': 'Recommandé',
   'straps.hrv': 'VFC + fréquence cardiaque',
   'straps.hrOnly': 'Fréquence cardiaque seule',
+  'straps.unchecked': 'Non vérifié par KYDON : les informations sur les appareils peuvent être périmées. Les indications du fabricant font foi.',
   'straps.browsers':
     'Connexion via Web Bluetooth dans Chrome ou Edge sur Android, Windows, macOS et Linux. Safari sur iPhone et iPad ne le prend pas en charge — l’app à venir, si.',
 

@@ -266,9 +266,9 @@ export const nl: Dict = {
   'straps.title2': 'Verbind je borstband. HRV in twee minuten.',
   'straps.lead':
     'Twee minuten ’s ochtends met een borstband geven je hartslagvariabiliteit (RMSSD) en rusthartslag — alleen vergeleken met jezelf. Elke Bluetooth-band levert de hartslag; voor HRV heb je een borstband met ecg-elektroden nodig.',
-  'straps.recommended': 'Aanbevolen',
   'straps.hrv': 'HRV + hartslag',
   'straps.hrOnly': 'Alleen hartslag',
+  'straps.unchecked': 'Door KYDON niet gecontroleerd: gegevens over apparaten kunnen verouderd zijn. De opgave van de fabrikant geldt.',
   'straps.browsers':
     'Verbinding via Web Bluetooth in Chrome of Edge op Android, Windows, macOS en Linux. Safari op iPhone en iPad ondersteunt dit niet — de komende app wel.',
 

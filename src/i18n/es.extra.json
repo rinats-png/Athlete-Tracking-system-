@@ -2316,13 +2316,13 @@
     "noContact": "Sin contacto con la piel — recoloca la banda y humedece los electrodos.",
     "method": "RMSSD según la Task Force (1996), habitual en el control del entrenamiento (Plews et al. 2013), fiable a partir de un minuto (Esco & Flatt 2014). Artefactos: intervalos fuera de 300–2000 ms o un salto de más del 20 % respecto al latido anterior — un criterio habitual, no una norma.",
     "straps": {
-      "title": "Qué bandas funcionan",
+      "title": "Qué bandas suelen funcionar",
       "why": "Cualquier banda Bluetooth proporciona el pulso. Para la VFC hacen falta los intervalos entre latidos — y solo los envían las bandas pectorales con electrodos de ECG.",
       "hrOnly": "solo pulso",
+      "unchecked": "No comprobado por KYDON: los datos de los dispositivos pueden estar desactualizados. Vale la indicación del fabricante.",
       "browsers": "Conexión a través de Web Bluetooth: Chrome o Edge en Android, Windows, macOS, Linux. No en Safari en iPhone y iPad.",
       "hrv": "VFC + pulso",
-      "watch": "Relojes deportivos en modo «transmitir pulso»",
-      "recommended": "Recomendada"
+      "watch": "Relojes deportivos en modo «transmitir pulso»"
     },
     "cancel": "Cancelar",
     "unsupported": {
@@ -2349,7 +2349,7 @@
     "linkTitle": "Medir la VFC con banda pectoral",
     "connecting": "Elige tu banda en el diálogo del navegador …",
     "strapNote": {
-      "budget": "Económica, por lo general proporciona intervalos entre latidos; la calidad varía más.",
+      "budget": "Económica. Antes de comprar, comprueba que la banda envía intervalos entre latidos.",
       "dualBluetooth": "Dos conexiones Bluetooth a la vez — reloj y KYDON juntos.",
       "singleBluetooth": "Solo una conexión Bluetooth: desconéctala antes del reloj.",
       "antPlus": "Envía al reloj por ANT+, el Bluetooth queda libre para KYDON.",

@@ -2316,13 +2316,13 @@
     "noContact": "Pas de contact avec la peau — réajuste la ceinture, humidifie les électrodes.",
     "method": "RMSSD selon la Task Force (1996), courante dans le pilotage de l'entraînement (Plews et al. 2013), fiable dès une minute (Esco & Flatt 2014). Artefacts : intervalles en dehors de 300–2000 ms ou écart de plus de 20 % par rapport au battement précédent — une convention usuelle, pas une norme.",
     "straps": {
-      "title": "Quelles ceintures fonctionnent",
+      "title": "Quelles ceintures fonctionnent en général",
       "why": "Toute ceinture Bluetooth fournit la fréquence cardiaque. Pour la VFC, il faut les intervalles entre les battements — seules les ceintures thoraciques à électrodes ECG les envoient.",
       "hrOnly": "FC seule",
+      "unchecked": "Non vérifié par KYDON : les informations sur les appareils peuvent être périmées. Les indications du fabricant font foi.",
       "browsers": "Connexion via Web Bluetooth : Chrome ou Edge sur Android, Windows, macOS, Linux. Pas dans Safari sur iPhone et iPad.",
       "hrv": "VFC + FC",
-      "watch": "Montres de sport en mode « diffusion FC »",
-      "recommended": "Recommandé"
+      "watch": "Montres de sport en mode « diffusion FC »"
     },
     "cancel": "Annuler",
     "unsupported": {
@@ -2349,7 +2349,7 @@
     "linkTitle": "Mesurer la VFC avec une ceinture thoracique",
     "connecting": "Choisis ta ceinture dans la fenêtre du navigateur …",
     "strapNote": {
-      "budget": "Bon marché, fournit en général les intervalles entre battements ; qualité plus variable.",
+      "budget": "Bon marché. Avant d’acheter, vérifie que la ceinture envoie les intervalles entre battements.",
       "dualBluetooth": "Deux connexions Bluetooth simultanées — montre et KYDON ensemble.",
       "singleBluetooth": "Une seule connexion Bluetooth : la déconnecter d'abord de la montre.",
       "antPlus": "Transmet à la montre via ANT+, le Bluetooth reste libre pour KYDON.",

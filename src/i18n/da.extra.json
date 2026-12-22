@@ -2316,13 +2316,13 @@
     "noContact": "Ingen hudkontakt — ret bæltet til, fugt elektroderne.",
     "method": "RMSSD efter Task Force (1996), udbredt i træningsstyring (Plews et al. 2013), pålidelig fra ét minut (Esco & Flatt 2014). Artefakter: intervaller uden for 300–2000 ms eller et spring på mere end 20 % i forhold til det forrige slag — en almindelig fastsættelse, ikke en norm.",
     "straps": {
-      "title": "Hvilke bælter virker",
+      "title": "Hvilke bælter der som regel virker",
       "why": "Alle Bluetooth-bælter leverer puls. Til HRV kræves intervallerne mellem hjerteslagene — dem sender kun brystbælter med EKG-elektroder.",
       "hrOnly": "kun puls",
+      "unchecked": "Ikke kontrolleret af KYDON: oplysninger om enheder kan være forældede. Producentens oplysning gælder.",
       "browsers": "Forbindelse via Web Bluetooth: Chrome eller Edge på Android, Windows, macOS, Linux. Ikke i Safari på iPhone og iPad.",
       "hrv": "HRV + puls",
-      "watch": "Sportsure i tilstanden «send puls»",
-      "recommended": "Anbefalet"
+      "watch": "Sportsure i tilstanden «send puls»"
     },
     "cancel": "Annuller",
     "unsupported": {
@@ -2349,7 +2349,7 @@
     "linkTitle": "Mål HRV med brystbælte",
     "connecting": "Vælg dit bælte i browserdialogen …",
     "strapNote": {
-      "budget": "Billigt, leverer som regel slagintervaller; kvaliteten svinger mere.",
+      "budget": "Billigt. Tjek før køb, at bæltet sender slagintervaller.",
       "dualBluetooth": "To Bluetooth-forbindelser samtidig — ur og KYDON sammen.",
       "singleBluetooth": "Kun én Bluetooth-forbindelse: afbryd først forbindelsen til uret.",
       "antPlus": "Sender via ANT+ til uret, Bluetooth forbliver fri til KYDON.",

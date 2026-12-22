@@ -266,9 +266,9 @@ export const nb: Dict = {
   'straps.title2': 'Koble til pulsbeltet ditt. HRV på to minutter.',
   'straps.lead':
     'To minutter om morgenen med et pulsbelte gir deg hjertefrekvensvariabiliteten (RMSSD) og hvilepulsen din — sammenlignet bare med deg selv. Alle Bluetooth-belter leverer puls; for HRV trenger du et pulsbelte med EKG-elektroder.',
-  'straps.recommended': 'Anbefalt',
   'straps.hrv': 'HRV + puls',
   'straps.hrOnly': 'Bare puls',
+  'straps.unchecked': 'Ikke kontrollert av KYDON: opplysninger om enheter kan være utdaterte. Produsentens opplysning gjelder.',
   'straps.browsers':
     'Tilkobling via Web Bluetooth i Chrome eller Edge på Android, Windows, macOS og Linux. Safari på iPhone og iPad støtter det ikke — det gjør den kommende appen.',
 

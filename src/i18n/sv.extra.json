@@ -2316,13 +2316,13 @@
     "noContact": "Ingen hudkontakt — justera bandet, fukta elektroderna.",
     "method": "RMSSD enligt Task Force (1996), vanligt inom träningsstyrning (Plews et al. 2013), tillförlitligt från en minut (Esco & Flatt 2014). Artefakter: intervall utanför 300–2000 ms eller mer än 20 % språng mot föregående slag — en vanlig fastställning, ingen norm.",
     "straps": {
-      "title": "Vilka pulsband fungerar",
+      "title": "Vilka pulsband som brukar fungera",
       "why": "Puls levererar varje Bluetooth-band. För HRV krävs intervallen mellan hjärtslagen — dem skickar bara pulsband med EKG-elektroder.",
       "hrOnly": "bara puls",
+      "unchecked": "Inte kontrollerat av KYDON: uppgifter om enheter kan vara inaktuella. Tillverkarens uppgift gäller.",
       "browsers": "Anslutning via Web Bluetooth: Chrome eller Edge på Android, Windows, macOS, Linux. Inte i Safari på iPhone och iPad.",
       "hrv": "HRV + puls",
-      "watch": "Sportklockor i läget ”Sänd puls”",
-      "recommended": "Rekommenderas"
+      "watch": "Sportklockor i läget ”Sänd puls”"
     },
     "cancel": "Avbryt",
     "unsupported": {
@@ -2349,7 +2349,7 @@
     "linkTitle": "Mät HRV med pulsband",
     "connecting": "Välj ditt pulsband i webbläsarens dialog …",
     "strapNote": {
-      "budget": "Billigt, levererar i regel slagintervall; kvaliteten varierar mer.",
+      "budget": "Billigt. Kontrollera före köpet att bandet skickar slagintervall.",
       "dualBluetooth": "Två Bluetooth-anslutningar samtidigt — klocka och KYDON tillsammans.",
       "singleBluetooth": "Bara en Bluetooth-anslutning: koppla först från klockan.",
       "antPlus": "Sänder via ANT+ till klockan, Bluetooth förblir ledigt för KYDON.",

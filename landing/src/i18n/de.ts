@@ -266,9 +266,9 @@ export const de: Dict = {
   'straps.title2': 'Brustgurt verbinden. HRV in zwei Minuten.',
   'straps.lead':
     'Zwei Minuten am Morgen mit einem Brustgurt ergeben deine Herzratenvariabilität (RMSSD) und deinen Ruhepuls — verglichen nur mit dir selbst. Puls liefert jeder Bluetooth-Gurt; für die HRV braucht es einen Brustgurt mit EKG-Elektroden.',
-  'straps.recommended': 'Empfohlen',
   'straps.hrv': 'HRV + Puls',
   'straps.hrOnly': 'Nur Puls',
+  'straps.unchecked': 'Von KYDON nicht geprüft: Angaben zu Geräten können veraltet sein. Es gilt die Angabe des Herstellers.',
   'straps.browsers':
     'Verbindung über Web Bluetooth in Chrome oder Edge auf Android, Windows, macOS und Linux. Safari auf iPhone und iPad unterstützt das nicht — die kommende App schon.',
 

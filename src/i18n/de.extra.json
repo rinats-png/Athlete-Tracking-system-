@@ -2353,19 +2353,19 @@
     "again": "Neue Messung",
     "method": "RMSSD nach Task Force (1996), in der Trainingssteuerung üblich (Plews et al. 2013), ab einer Minute verlässlich (Esco & Flatt 2014). Artefakte: Abstände ausserhalb 300–2000 ms oder mehr als 20 % Sprung zum vorigen Schlag — eine übliche Festlegung, keine Norm.",
     "straps": {
-      "title": "Welche Gurte funktionieren",
+      "title": "Welche Gurte in der Regel funktionieren",
       "why": "Puls liefert jeder Bluetooth-Gurt. Für die HRV braucht es die Abstände zwischen den Herzschlägen — die senden nur Brustgurte mit EKG-Elektroden.",
-      "recommended": "Empfohlen",
       "hrv": "HRV + Puls",
       "hrOnly": "nur Puls",
       "watch": "Sportuhren im Modus «Puls senden»",
+      "unchecked": "Von KYDON nicht geprüft: Angaben zu Geräten können veraltet sein. Es gilt die Angabe des Herstellers.",
       "browsers": "Verbindung über Web Bluetooth: Chrome oder Edge auf Android, Windows, macOS, Linux. Nicht in Safari auf iPhone und iPad."
     },
     "strapNote": {
       "dualBluetooth": "Zwei Bluetooth-Verbindungen gleichzeitig — Uhr und KYDON zusammen.",
       "singleBluetooth": "Nur eine Bluetooth-Verbindung: vorher von der Uhr trennen.",
       "antPlus": "Sendet per ANT+ an die Uhr, Bluetooth bleibt frei für KYDON.",
-      "budget": "Günstig, liefert in der Regel Schlagabstände; Qualität schwankt stärker.",
+      "budget": "Günstig. Vor dem Kauf prüfen, ob der Gurt Schlagabstände sendet.",
       "opticalNoRr": "Optische Messung am Arm: Puls ja, verlässliche Schlagabstände nein.",
       "broadcastNoRr": "Die Uhr sendet nur den Puls, keine Schlagabstände."
     },

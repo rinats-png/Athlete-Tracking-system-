@@ -2316,13 +2316,13 @@
     "noContact": "Geen huidcontact — band goed leggen, elektroden bevochtigen.",
     "method": "RMSSD volgens Task Force (1996), gangbaar in de trainingssturing (Plews et al. 2013), vanaf één minuut betrouwbaar (Esco & Flatt 2014). Artefacten: intervallen buiten 300–2000 ms of meer dan 20 % sprong ten opzichte van de vorige slag — een gangbare afspraak, geen norm.",
     "straps": {
-      "title": "Welke banden werken",
+      "title": "Welke banden meestal werken",
       "why": "Elke Bluetooth-band levert de hartslag. Voor HRV zijn de intervallen tussen de hartslagen nodig — die sturen alleen borstbanden met ecg-elektroden.",
       "hrOnly": "alleen hartslag",
+      "unchecked": "Door KYDON niet gecontroleerd: gegevens over apparaten kunnen verouderd zijn. De opgave van de fabrikant geldt.",
       "browsers": "Verbinding via Web Bluetooth: Chrome of Edge op Android, Windows, macOS, Linux. Niet in Safari op iPhone en iPad.",
       "hrv": "HRV + hartslag",
-      "watch": "Sporthorloges in de modus „hartslag uitzenden”",
-      "recommended": "Aanbevolen"
+      "watch": "Sporthorloges in de modus „hartslag uitzenden”"
     },
     "cancel": "Annuleren",
     "unsupported": {
@@ -2349,7 +2349,7 @@
     "linkTitle": "HRV meten met borstband",
     "connecting": "Kies je band in het browservenster …",
     "strapNote": {
-      "budget": "Goedkoop, levert meestal slagintervallen; de kwaliteit wisselt sterker.",
+      "budget": "Goedkoop. Controleer vóór de aankoop of de band slagintervallen verstuurt.",
       "dualBluetooth": "Twee Bluetooth-verbindingen tegelijk — horloge en KYDON samen.",
       "singleBluetooth": "Slechts één Bluetooth-verbinding: eerst loskoppelen van het horloge.",
       "antPlus": "Stuurt via ANT+ naar het horloge, Bluetooth blijft vrij voor KYDON.",

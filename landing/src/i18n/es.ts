@@ -266,9 +266,9 @@ export const es: Dict = {
   'straps.title2': 'Conecta tu banda pectoral. VFC en dos minutos.',
   'straps.lead':
     'Dos minutos por la mañana con una banda pectoral te dan tu variabilidad de la frecuencia cardíaca (RMSSD) y tu pulso en reposo — comparados solo contigo mismo. Cualquier banda Bluetooth proporciona el pulso; para la VFC hace falta una banda pectoral con electrodos de ECG.',
-  'straps.recommended': 'Recomendada',
   'straps.hrv': 'VFC + pulso',
   'straps.hrOnly': 'Solo pulso',
+  'straps.unchecked': 'No comprobado por KYDON: los datos de los dispositivos pueden estar desactualizados. Vale la indicación del fabricante.',
   'straps.browsers':
     'Conexión a través de Web Bluetooth en Chrome o Edge en Android, Windows, macOS y Linux. Safari en iPhone y iPad no lo admite — la próxima app sí.',
 

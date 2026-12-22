@@ -2316,13 +2316,13 @@
     "noContact": "No skin contact — adjust the strap, moisten the electrodes.",
     "method": "RMSSD according to Task Force (1996), common in training monitoring (Plews et al. 2013), reliable from one minute (Esco & Flatt 2014). Artefacts: intervals outside 300–2000 ms or a jump of more than 20 % from the previous beat — a common convention, not a norm.",
     "straps": {
-      "title": "Which straps work",
+      "title": "Which straps usually work",
       "why": "Every Bluetooth strap provides heart rate. HRV needs the intervals between heartbeats — only chest straps with ECG electrodes send those.",
       "hrOnly": "heart rate only",
+      "unchecked": "Not checked by KYDON: device details may be out of date. The manufacturer’s information applies.",
       "browsers": "Connection via Web Bluetooth: Chrome or Edge on Android, Windows, macOS, Linux. Not in Safari on iPhone and iPad.",
       "hrv": "HRV + heart rate",
-      "watch": "Sports watches in “broadcast heart rate” mode",
-      "recommended": "Recommended"
+      "watch": "Sports watches in “broadcast heart rate” mode"
     },
     "cancel": "Cancel",
     "unsupported": {
@@ -2349,7 +2349,7 @@
     "linkTitle": "Measure HRV with a chest strap",
     "connecting": "Select your strap in the browser dialogue …",
     "strapNote": {
-      "budget": "Inexpensive, usually provides beat intervals; quality varies more.",
+      "budget": "Inexpensive. Before buying, check that the strap sends beat intervals.",
       "dualBluetooth": "Two Bluetooth connections at once — watch and KYDON together.",
       "singleBluetooth": "Only one Bluetooth connection: disconnect from the watch first.",
       "antPlus": "Sends to the watch via ANT+, leaving Bluetooth free for KYDON.",
