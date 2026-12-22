@@ -96,10 +96,14 @@ Datensätze aus `docs/forschung/referenzdb/verzeichnis*.json` werden ohne weiter
 
 ## 3b. Referenzdatenbank neu laden und vergleichen
 
-Nur wenn `scripts/referenzdb/` vorhanden ist: den dort beschriebenen Befehl zum Neuladen und Vergleichen ausführen
-(Anleitung im Ordner bzw. in `docs/forschung/referenzdb/`). Rohdaten bleiben ausserhalb des Repositorys; Abweichungen
-(Prüfsumme, Version, Lizenz) kommen in den KI-Nachtrag, Werte werden nicht übernommen. Fehlt der Ordner oder ein solcher
-Befehl: Schritt überspringen und im Nachtrag «nicht vorhanden» vermerken.
+    python3 -I scripts/referenzdb/laden.py
+
+Lädt fehlende Dateien, prüft die Prüfsummen, rechnet neu und vergleicht mit `docs/forschung/referenzdb/werte/`. Schreibt nichts ins
+Repository und schaltet nichts frei; Rohdaten liegen neben dem Repository (`--ordner` ändert das). Rund 175 MB, wenige Minuten, nur
+Python-Standardbibliothek. Zurückgehaltene Datensätze (Rechte offen) überspringt der Befehl; nie mit `--nur` erzwingen.
+
+Rückkehrcode 0 = unverändert. Rückkehrcode 1 = Unterschied oder Fehler: Ausgabe in den KI-Nachtrag, **nichts übernehmen**. Beim
+Kraftdreikampf ist «neuer Stand» jeden Monat zu erwarten; neue Werte brauchen wieder zwei Rechnungen und eine unabhängige Prüfung.
 
 ## 4. KI-Warteschlange mit unabhängiger Zweitlesung
 

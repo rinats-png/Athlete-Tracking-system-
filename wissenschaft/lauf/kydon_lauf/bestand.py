@@ -1,21 +1,55 @@
 """Vorhandener Referenzbestand (nur lesend): Recherchedateien, Referenzbasis, Quelleninventar."""
 from __future__ import annotations
 
+import copy
 import json
 import re
+import subprocess
 
 from . import konfig
 from .quellen import doi_norm
 
 
+_GELESEN: dict[tuple, list[dict]] = {}
+
+_LESER = """const aus = [];
+for (const u of process.argv.slice(1)) aus.push(...Object.values(await import(u)).filter(Array.isArray).flat());
+console.log(JSON.stringify(aus));"""
+
+
 def basis() -> list[dict]:
-    """Zweitgelesene Referenzbasis aus dem Produktcode (je Zeile ein JSON-Objekt)."""
+    """Referenzbasis aus dem Produktcode: zweitgelesene und Forschungseinträge.
+
+    Gelesen über die Module selbst, nicht über ihren Text: Deren Schreibweise ändert sich (Startpaket).
+    Lässt sich eine vorhandene Datei nicht lesen, bricht der Lauf ab. Eine leere Basis hiesse:
+    keine Quelle überwacht, keine Rücknahme bemerkt.
+    """
     for wurzel in (konfig.repo(), konfig.PRIVAT.parent / "wt" / "refbase"):
-        f = wurzel / "src" / "data" / "referenceBase" / "entries.generated.ts"
-        if f.exists():
-            return [json.loads(z.strip().rstrip(",")) for z in f.read_text(encoding="utf-8").splitlines()
-                    if z.startswith("  {")]
+        ordner = wurzel / "src" / "data" / "referenceBase"
+        dateien = [f for n in ("entries", "forschung") if (f := ordner / f"{n}.generated.ts").exists()]
+        if not dateien:
+            continue
+        schluessel = tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in dateien)
+        if schluessel not in _GELESEN:
+            _GELESEN[schluessel] = _lies_module(dateien)
+        return copy.deepcopy(_GELESEN[schluessel])
     return []
+
+
+def _lies_module(dateien: list) -> list[dict]:
+    from .ablauf import node_pfad  # hier, weil ablauf dieses Modul lädt
+
+    node = node_pfad()
+    if not node:
+        raise RuntimeError("Referenzbasis nicht lesbar: node fehlt")
+    r = subprocess.run([node, "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", _LESER, "--",
+                        *(f.resolve().as_uri() for f in dateien)], capture_output=True, text=True, timeout=120)
+    if r.returncode:
+        raise RuntimeError(f"Referenzbasis nicht lesbar: {r.stderr.strip()[-300:]}")
+    liste = json.loads(r.stdout)
+    if not liste or len({e["id"] for e in liste}) != len(liste):
+        raise RuntimeError("Referenzbasis leer oder mit doppelten Kennungen")
+    return liste
 
 
 def recherche() -> list[dict]:

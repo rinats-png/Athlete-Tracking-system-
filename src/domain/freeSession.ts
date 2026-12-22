@@ -73,7 +73,8 @@ export function customSession(id: string, title: string, picks: FreePick[]): Sto
 
 /** Eingabefeld einer eigenen Übung: nur eine Zahl 1–100 bleibt stehen, nichts geht beim Start still verloren. */
 export function wholeRepsInput(text: string): string {
-  const digits = text.replace(/\D/g, '').replace(/^0+/, '').slice(0, 3)
+  // Nur die erste Zahl: «8-10» wäre sonst 810 und damit 100.
+  const digits = (text.match(/\d+/)?.[0] ?? '').replace(/^0+/, '').slice(0, 3)
   return Number(digits) > 100 ? '100' : digits
 }
 

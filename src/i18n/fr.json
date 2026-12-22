@@ -1259,8 +1259,9 @@
       "misses": "Objectif {{goal}} hors de portée",
       "unclear": "Objectif {{goal}} ouvert — la bande le chevauche"
     },
-    "noProjection": "Une projection demande trois mesures dans le temps par test — et le jour J ne doit pas être plus loin que ce que les mesures permettent.",
-    "assumption": "La projection suppose que rien ne change. C'est exactement son affirmation : voilà où cela mène si rien ne change. La bande vient de ta propre variation : plus le jour est loin et moins il y a de mesures, plus elle s'élargit."
+    "noProjection": "Une projection demande quatre mesures dans le temps par test — et le jour ne doit pas être plus éloigné que ce que les mesures permettent.",
+    "assumption": "La projection suppose que rien ne change. C'est exactement son affirmation : voilà où cela mène si rien ne change. La bande vient de ta propre variation : plus le jour est loin et moins il y a de mesures, plus elle s'élargit. La barre montre où ta mesure du jour devrait se situer ; le trait à l’intérieur n’est que le milieu de cette plage, la ligne en pointillés est ton objectif. Rien de cela n’est une promesse.",
+    "bandLabel": "Plage de {{low}} à {{high}} {{unit}}, milieu {{value}} {{unit}}"
   },
   "between": {
     "title": "Entre les tests",

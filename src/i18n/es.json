@@ -1259,8 +1259,9 @@
       "misses": "Objetivo {{goal}} fuera de alcance",
       "unclear": "Objetivo {{goal}} abierto — la banda lo cruza"
     },
-    "noProjection": "Una proyección necesita tres mediciones en el tiempo por test — y el día no puede estar más lejos de lo que alcanzan las mediciones.",
-    "assumption": "La proyección asume que nada cambia. Esa es exactamente su afirmación: aquí termina si nada cambia. La banda sale de tu propia variación: cuanto más lejos está el día y menos mediciones hay, más ancha es."
+    "noProjection": "Una proyección necesita cuatro mediciones a lo largo del tiempo por test, y el día no puede estar más lejos de lo que permiten las mediciones.",
+    "assumption": "La proyección asume que nada cambia. Esa es exactamente su afirmación: aquí termina si nada cambia. La banda sale de tu propia variación: cuanto más lejos está el día y menos mediciones hay, más ancha es. La barra muestra dónde es probable que quede tu medición ese día; la raya interior es solo el centro de ese margen y la línea de puntos es tu objetivo. Nada de esto es una promesa.",
+    "bandLabel": "Margen de {{low}} a {{high}} {{unit}}, centro {{value}} {{unit}}"
   },
   "between": {
     "title": "Entre tests",

@@ -84,7 +84,6 @@ test.describe('A09 Rechnung', () => {
   })
 
   test('auch was die App auswählt und zeigt (drei beste Geraden), hält 95 %', () => {
-    test.fail(true, 'Mangel A09-1: die Auswahl nach Bestimmtheitsmass verengt die gezeigten Bänder')
     const slugs = ['countermovement_jump', 'squat_jump', 'grip_strength', 'cooper_12min', 'sprint_10m', 'standing_long_jump', 'back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm', 'pull_up_max_reps']
     const z = zufall(3)
     let drin = 0, gesamt = 0
@@ -102,14 +101,12 @@ test.describe('A09 Rechnung', () => {
   })
 
   test('keine Zahl ohne Unsicherheit: drei Messungen', () => {
-    test.fail(true, 'Mangel A09-2: Wert ohne Band bei drei Messungen')
     const reihe = [40, 43, 41].map((v, i) => result('countermovement_jump', i * 28, v))
     const p = projectForm(reihe, 'countermovement_jump', iso(84).slice(0, 10), null, am(56))
     expect(p.projected == null || p.band != null).toBe(true)
   })
 
   test('keine Scheingenauigkeit: gleiche ganze Zahlen ergeben kein Band der Breite null und kein sicheres Ziel', () => {
-    test.fail(true, 'Mangel A09-3: Band der Breite null')
     for (const werte of [[10, 10, 10, 10], [10, 11, 12, 13]]) {
       const reihe = werte.map((v, i) => result('pull_up_max_reps', i * 28, v))
       const p = projectForm(reihe, 'pull_up_max_reps', iso(112).slice(0, 10), werte[3], am(84))
@@ -156,7 +153,6 @@ test.describe('A09 Oberfläche', () => {
     })
 
   test('die Unsicherheit ist gezeichnet, nicht nur als Zahlenpaar in Klammern', async ({ page }) => {
-    test.fail(true, 'Mangel A09-4: Band steht nur als Zahlenpaar da')
     await bestand(page, { werte: { countermovement_jump: [40, 43, 41, 44, 42] } })
     await page.goto('/uebersicht')
     const zeile = page.getByTestId('competition-panel').getByTestId('projection-row')
