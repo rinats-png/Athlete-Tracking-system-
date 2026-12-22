@@ -1019,6 +1019,8 @@
     },
     "trendInsufficientHint": "A regression line is computed from three measurements onwards. Two points always make a perfect line — that is not a trend.",
     "trendUnclearHint": "A verdict takes at least five measurements on different days. Until then this only shows a provisional direction.",
+    "sinceBaseline": "Since the start",
+    "sinceBaselineHint": "The first against the latest comparable measurement of each test.",
     "trendBasis": "{{points}} measurements, {{days}} days, R² {{r2}}",
     "compareAssessments": "Compare two sessions",
     "compareHint": "Completed sessions only. Tests present in just one of the two are marked rather than dropped.",

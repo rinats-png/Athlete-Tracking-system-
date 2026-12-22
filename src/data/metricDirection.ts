@@ -24,8 +24,8 @@ const HIGHER = new Set([
   'swim_technique_score',
 ])
 
-/** Abfall, Drift, Asymmetrie und Tempo (Zeit je Strecke): kleiner ist besser. */
-const LOWER = /(_percent$|Percent$|Percent\b|^avg_pace_|^css_pace_)/
+/** Abfall, Drift, Asymmetrie, Tempo (Zeit je Strecke) und Schätzfehler (`_see_`): kleiner ist besser. */
+const LOWER = /(_percent$|Percent$|Percent\b|^avg_pace_|^css_pace_|_see_)/
 
 export function directionOf(testSlug: string, metricKey: string): ScoringDirection {
   if (HIGHER.has(metricKey)) return 'higher_is_better'

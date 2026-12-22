@@ -1,4 +1,5 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
+import { isEstimatedMax } from '@/domain/protocolMatch'
 import { ageAt } from '@/domain/age'
 import { compareToEntry, REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
@@ -140,7 +141,7 @@ export function subjectOf(result: StoredResult, context: RatingContext): Subject
     ageYears: context.birthDate ? ageAt(context.birthDate, result.performedAt) : (result.ageYears ?? null),
     disciplineIds: context.disciplineIds,
     mainSport: context.mainSport,
-    method: result.protocol?.method ?? null,
+    method: isEstimatedMax(result) ? 'estimated_e1rm' : (result.protocol?.method ?? null),
     protocolVersion: result.protocol?.version ?? null,
     protocolDeviated: !!((result.protocol?.deviation ?? '').trim() || (result.protocol?.abortReason ?? '').trim()),
   }

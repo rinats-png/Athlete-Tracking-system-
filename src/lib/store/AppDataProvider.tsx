@@ -1,4 +1,5 @@
 import { DERIVE_VERSION } from '@/domain/metricContract'
+import { isEstimatedMax } from '@/domain/protocolMatch'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
@@ -799,6 +800,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         protocol: {
           ...EMPTY_PROTOCOL,
           ...protocol,
+          // Aus mehreren Wiederholungen gerechnet: nie als «direkt getestet» speichern (A03-3).
+          ...(isEstimatedMax({ testSlug, values }) ? { method: 'estimated_e1rm' } : {}),
           version: protocol?.version === null ? null : (revisedVersionOf(testSlug) ?? protocol?.version ?? null),
         },
         notes,
