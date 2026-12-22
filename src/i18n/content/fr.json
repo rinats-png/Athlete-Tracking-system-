@@ -553,7 +553,7 @@
   "The same measured course as uphill, stopwatch": "Le même parcours mesuré qu'en montée, chronomètre",
   "Heart rate drift": "Dérive cardiaque",
   "HR drift": "Dérive FC",
-  "The rise in heart rate at constant pace. Over long distances it says more about durability than any maximal value.": "La montée de la fréquence cardiaque à allure constante. Sur longue distance, elle en dit plus sur l'endurance longue que toute valeur maximale.",
+  "The rise in heart rate at constant pace.": "La montée de la fréquence cardiaque à allure constante.",
   "At least 60 minutes at a constant, easy pace. Enter mean heart rate for the first and second half separately. Pace must stay equal across both halves — otherwise the value measures the pace change, not the drift. Do not run it in heat if the previous result was recorded in cool conditions.": "Au moins 60 minutes à allure constante et facile. Saisis la fréquence cardiaque moyenne de la première et de la seconde moitié séparément. L'allure doit rester égale sur les deux moitiés — sinon la valeur mesure le changement d'allure, pas la dérive. Ne le fais pas par forte chaleur si le résultat précédent a été pris au frais.",
   "Heart rate strap, flat course or treadmill": "Ceinture cardio, parcours plat ou tapis de course",
   "Submaximal efficiency test": "Test d'efficacité sous-maximal",

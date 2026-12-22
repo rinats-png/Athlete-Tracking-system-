@@ -465,8 +465,8 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     name: { de: 'Herzfrequenzdrift', en: 'Heart rate drift' },
     shortName: { de: 'HF-Drift', en: 'HR drift' },
     summary: {
-      de: 'Der Anstieg der Herzfrequenz bei gleichbleibendem Tempo. Auf Langdistanzen sagt er mehr über die Dauerbelastbarkeit als jeder Maximalwert.',
-      en: 'The rise in heart rate at constant pace. Over long distances it says more about durability than any maximal value.',
+      de: 'Der Anstieg der Herzfrequenz bei gleichbleibendem Tempo.',
+      en: 'The rise in heart rate at constant pace.',
     },
     instructions: {
       de: 'Mindestens 60 Minuten in gleichbleibendem, ruhigem Tempo. Mittlere Herzfrequenz der ersten und der zweiten Hälfte getrennt eintragen. Das Tempo muss über beide Hälften gleich bleiben — sonst misst der Wert die Tempoänderung, nicht die Drift. Nicht bei Hitze durchführen, wenn der Vorwert bei Kühle entstand.',

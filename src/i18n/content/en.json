@@ -2323,9 +2323,9 @@
     "en": "HR drift",
     "de": "HF-Drift"
   },
-  "The rise in heart rate at constant pace. Over long distances it says more about durability than any maximal value.": {
-    "en": "The rise in heart rate at constant pace. Over long distances it says more about durability than any maximal value.",
-    "de": "Der Anstieg der Herzfrequenz bei gleichbleibendem Tempo. Auf Langdistanzen sagt er mehr über die Dauerbelastbarkeit als jeder Maximalwert."
+  "The rise in heart rate at constant pace.": {
+    "en": "The rise in heart rate at constant pace.",
+    "de": "Der Anstieg der Herzfrequenz bei gleichbleibendem Tempo."
   },
   "At least 60 minutes at a constant, easy pace. Enter mean heart rate for the first and second half separately. Pace must stay equal across both halves — otherwise the value measures the pace change, not the drift. Do not run it in heat if the previous result was recorded in cool conditions.": {
     "en": "At least 60 minutes at a constant, easy pace. Enter mean heart rate for the first and second half separately. Pace must stay equal across both halves — otherwise the value measures the pace change, not the drift. Do not run it in heat if the previous result was recorded in cool conditions.",

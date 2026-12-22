@@ -553,7 +553,7 @@
   "The same measured course as uphill, stopwatch": "Samma uppmätta bana som uppför, stoppur",
   "Heart rate drift": "Pulsdrift",
   "HR drift": "Pulsdrift",
-  "The rise in heart rate at constant pace. Over long distances it says more about durability than any maximal value.": "Pulsstegringen vid konstant tempo. Över långa distanser säger den mer om hållbarhet än något maxvärde.",
+  "The rise in heart rate at constant pace.": "Pulsstegringen vid konstant tempo.",
   "At least 60 minutes at a constant, easy pace. Enter mean heart rate for the first and second half separately. Pace must stay equal across both halves — otherwise the value measures the pace change, not the drift. Do not run it in heat if the previous result was recorded in cool conditions.": "Minst 60 minuter i konstant, lätt tempo. Ange medelpuls för första och andra halvan separat. Tempot måste vara lika över båda halvorna — annars mäter värdet tempoförändringen, inte driften. Spring inte i värme om det förra resultatet registrerades i svalt väder.",
   "Heart rate strap, flat course or treadmill": "Pulsband, plan bana eller löpband",
   "Submaximal efficiency test": "Submaximalt effektivitetstest",

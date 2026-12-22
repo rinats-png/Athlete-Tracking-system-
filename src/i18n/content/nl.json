@@ -553,7 +553,7 @@
   "The same measured course as uphill, stopwatch": "Hetzelfde opgemeten parcours als bij het klimmen, stopwatch",
   "Heart rate drift": "Hartslagdrift",
   "HR drift": "Hartslagdrift",
-  "The rise in heart rate at constant pace. Over long distances it says more about durability than any maximal value.": "De stijging van de hartslag bij constant tempo. Over lange afstanden zegt die meer over duurzaamheid dan welke maximaalwaarde ook.",
+  "The rise in heart rate at constant pace.": "De stijging van de hartslag bij constant tempo.",
   "At least 60 minutes at a constant, easy pace. Enter mean heart rate for the first and second half separately. Pace must stay equal across both halves — otherwise the value measures the pace change, not the drift. Do not run it in heat if the previous result was recorded in cool conditions.": "Minstens 60 minuten op een constant, rustig tempo. Voer de gemiddelde hartslag voor de eerste en de tweede helft apart in. Het tempo moet over beide helften gelijk blijven — anders meet de waarde de tempowisseling, niet de drift. Niet lopen in de hitte als het vorige resultaat in koele omstandigheden is vastgelegd.",
   "Heart rate strap, flat course or treadmill": "Hartslagband, vlak parcours of loopband",
   "Submaximal efficiency test": "Submaximale efficiëntietest",
