@@ -7,6 +7,8 @@ import { parseActiveWorkout } from '../src/domain/activeWorkout'
 import { invalidResultFields, EMPTY_RESULT } from '../src/domain/workoutResult'
 import { mergeHr, parseHrSummary, parseIntervalTimer } from '../src/domain/workoutResume'
 import { parseWorkoutExport } from '../src/domain/workoutImport'
+import { planFit } from '../src/domain/library'
+import { DISCIPLINES } from '../src/data/sportProfiles'
 import { openDemo } from './helpers'
 
 /** F7-Reste: leeres Gewicht, Abschlussblatt, gemischte Einheit, Intervalluhr und Puls nach Neuladen. */
@@ -44,6 +46,12 @@ test.describe('Fachlogik', () => {
     expect(parseHrSummary({ avg: 100, max: 120, samples: 0 })).toBeNull()
     expect(mergeHr({ avg: 100, max: 150, samples: 10 }, { avg: 160, max: 170, samples: 30 })).toEqual({ avg: 145, max: 170, samples: 40 })
     expect(mergeHr(null, null)).toBeNull()
+  })
+
+  test('Kampfsportpläne: keiner Fremdsportart empfohlen', () => {
+    for (const d of DISCIPLINES.filter((d) => d.categoryId !== 'combat')) {
+      for (const goal of ['COMBAT_SPORT_GRAPPLING', 'COMBAT_SPORT_STRIKING']) expect(planFit(goal, d), `${d.id} ${goal}`).toBe('other')
+    }
   })
 })
 
