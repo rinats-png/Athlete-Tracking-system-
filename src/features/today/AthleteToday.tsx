@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, ChevronRight, Clock, Flag, Gauge, Target, TrendingU
 import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
-import { missedOccurrences, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
+import { catchUpOccurrences, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
 import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { DirectionNote } from '@/features/shared/DirectionNote'
@@ -147,7 +147,7 @@ function TodayWithData() {
   const plan = useMemo(() => {
     if (!block) return null
     const open = openOccurrencesOn(block, day)[0] ?? null
-    const missed = missedOccurrences(block, day).at(-1) ?? null
+    const missed = catchUpOccurrences(block, day).at(-1) ?? null
     const upcoming = occurrences(block, day).find((o) => !o.done && o.date > day) ?? null
     return { open, missed, upcoming }
   }, [block, day])

@@ -58,8 +58,8 @@
   "zeilen": null,
   "personen": null,
   "messungen_verwertbar": 0,
-  "entscheidung": "geladen_nicht_verwendet",
-  "grund": "Keine Einzelwerte veröffentlicht, nur gedruckte Perzentile je Gewichtsklasse (398 Jungen, 414 Mädchen, 13–17 Jahre, WM 2019, 2021–2023). Die Klassen haben meist unter 50 Personen, also unter unserer Mindestzahl. Tabellen 1 und 3 liegen bereits in docs/forschung/welle2/werte.",
+  "entscheidung": "betreiber",
+  "grund": "Nur gedruckte Perzentile je Gewichtsklasse (398 Jungen, 414 Mädchen, 13–17 Jahre, WM 2019, 2021–2023; je Klasse 30 bis 57). Nach den neuen Mindestgrössen reicht die Zahl für Orientierungswerte oder Mediane. Offen sind zwei andere Fragen: Die Lasten stammen laut Artikel von der Ergebnisseite des Weltverbands, deren Rechte ungeklärt sind (wie beim Schwimmen), und ob jede Person nur einmal zählt, ist nicht geprüft. Tabellen: docs/forschung/welle2/werte (iwf_jugend, ebenso iwf_senior).",
   "tests": [
    "snatch_1rm",
    "clean_and_jerk_1rm"

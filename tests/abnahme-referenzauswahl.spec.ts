@@ -14,14 +14,12 @@ const person = (over: Partial<SubjectContext> = {}): SubjectContext => ({
 const griff = (kg: number, s: SubjectContext) => selectReferences('grip_strength', { gripKg: kg }, s)
 
 test('A05-1: ein Geburtstag allein macht aus einem guten keinen schwachen Wert', () => {
-  test.fail(true, 'Mangel A05-1: Dodds gilt laut Fussnote für exakte Alter, die App legt die Werte über ±2 Jahre')
   const vor = griff(22, person({ ageYears: 12 })), nach = griff(22, person({ ageYears: 13 }))
   const p = (s: typeof vor) => s.all[0]?.comparison.percentile ?? s.all[0]?.comparison.percentileRange?.to ?? null
   expect(Math.abs((p(vor) ?? 0) - (p(nach) ?? 0))).toBeLessThan(25)
 })
 
 test('A05-2: jede Regel mit Stufe stammt aus der zweitgelesenen Basis und trägt eine prüfbare Fundstelle', () => {
-  test.fail(true, 'Mangel A05-2: Fecht-Griffkraft ohne Zweitlesung, n und Fundstelle trägt eine Stufe')
   const kennungen = new Set(REFERENZBASIS.eintraege.map((e) => e.id))
   const fremd = REFERENCES.filter((e) => !e.id || !kennungen.has(e.id) || !/doi\.org/.test(e.source.study))
   const sel = griff(45, person({ ageYears: 55, disciplineIds: ['fencing'], mainSport: { disciplineId: 'fencing', performanceLevel: 'recreational', position: '', weightClass: '' } }))

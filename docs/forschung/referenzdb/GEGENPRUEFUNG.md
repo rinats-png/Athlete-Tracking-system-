@@ -44,7 +44,7 @@ Unter den eigenen Auswertungen ist kein Wert `direkt` vergleichbar, unter den pu
 ## Befunde, nach Dringlichkeit
 
 1. **Sprintwerte stehen weiter öffentlich in der Historie.** Der Plan sagt, sie stünden nicht mehr im Repository. Gelöscht sind sie nur in der neuesten Fassung;
-   im früheren Commit `49ebd65` desselben Zweigs ist die Datei samt den Gruppen Sport × Geschlecht weiter abrufbar. Ein Merge brächte diese Historie in den
+   in früheren Ständen desselben Zweigs ist die Datei samt den Gruppen Sport × Geschlecht weiter abrufbar. Ein Merge brächte diese Historie in den
    gemeinsamen Zweig. Entfernen ginge nur durch Umschreiben der Historie, was in dieser Phase verboten ist. Das muss der Betreiber entscheiden.
 2. **Einzelperson in `PROTOKOLLE.md`** (in `53ba0d1` behoben, in der Historie noch enthalten)**.** Abschnitt 1, Zeile «Datenfehler», nennt eine Kennung mit Sportart, Geschlecht und Messwert. Der Artikel warnt gerade davor, dass
    einzelne Personen erkennbar sein könnten. Vorschlag: nur «eine Zeile mit unmöglicher Zeit ausgeschlossen».
@@ -113,6 +113,11 @@ Elastizitätsindex passen zu den Einzelwerten. Lizenz CC BY 4.0 in Archiv und Da
 
 Alle 14 Gruppen am Volltext geprüft: Mittel, SD, Personenzahl und Lizenz (CC BY 4.0) stimmen. Die vier `direkt` halten: Judo Griffkraft (sitzend, Ellbogen 90°, 3 s, bester aus 3),
 Judo CMJ und Ringen CMJ (Hände an der Hüfte, optisches System, bester aus 3).
+
+**Nachtrag nach der Betreiberentscheidung vom 22.12.2026 (`docs/masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md`):**
+Der folgende Vorschlag gilt nur noch für BJJ. Dort trennt die Quelle nach Versuchs- und Kontrollgruppe vor dem Training; Sportart, Geschlecht und Test sind gleich. Mit 44 Personen wäre das ein Orientierungswert mit Kennzeichnung.
+Beim Ringen trennt sie nach Medaille und keiner Medaille bei der nationalen Meisterschaft, und die Medaillengewinner sprangen deutlich höher (37,22 gegen 33,08 cm). Das sind verschiedene Leistungsniveaus.
+Die Zusammenlegung auf 49 ist damit nicht zulässig; die Gruppen haben 26 und 23 Personen und bleiben ohne Fremdvergleich. Dasselbe gilt für Judo (23 und 20), Fechten (21) und Karate (20).
 
 **Vorschlag: aufgeteilte Stichproben zusammenlegen.** BJJ (Versuchs- und Kontrollgruppe vor dem Training) und Ringen (mit und ohne Medaille) sind je eine Stichprobe, nur getrennt berichtet.
 Aus n, Mittel und SD folgt der Gesamtwert exakt. Gegenprobe an gedruckten Gesamtwerten: Alter der Ringer 17,75 ± 1,51 und Körpergewicht BJJ 78,33 ± 10,89, beides genau getroffen.

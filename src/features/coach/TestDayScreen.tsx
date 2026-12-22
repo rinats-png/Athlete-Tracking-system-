@@ -154,8 +154,8 @@ export function TestDayScreen() {
                 type="number"
                 min={5}
                 max={120}
-                value={stationMinutes}
-                onChange={(e) => setStationMinutes(Number(e.target.value))}
+                value={Number.isNaN(stationMinutes) ? '' : stationMinutes}
+                onChange={(e) => setStationMinutes(e.target.value === '' ? NaN : Number(e.target.value))}
                 data-testid="testday-station-minutes"
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
@@ -177,8 +177,8 @@ export function TestDayScreen() {
                 type="number"
                 min={0}
                 max={60}
-                value={breakMinutes}
-                onChange={(e) => setBreakMinutes(Number(e.target.value))}
+                value={Number.isNaN(breakMinutes) ? '' : breakMinutes}
+                onChange={(e) => setBreakMinutes(e.target.value === '' ? NaN : Number(e.target.value))}
                 data-testid="testday-break"
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />

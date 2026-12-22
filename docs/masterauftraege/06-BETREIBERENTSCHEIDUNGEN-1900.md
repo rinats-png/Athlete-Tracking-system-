@@ -63,7 +63,7 @@ verbleibende P0-Fehler · aktualisierte Fertigstellungsprognose. Alle bisherigen
    Kraftdreikampf-Gruppen, in denen jede Person einmal zählt.
 3. **Unbekannte Gruppengrösse:** gilt nur als erfüllt, soweit die Quelle eine Untergrenze belegt; sonst kein Fremdvergleich.
 4. **Teilgruppen einer Studie:** zusammenrechnen nur, wenn sie sich nicht in Sportart, Geschlecht, Niveau oder Protokoll unterscheiden.
-   Beim Ringen (24 und 25, zusammen 49) ist das zu prüfen: Die Studie teilt vermutlich nach Wettkampferfolg.
+   Beim Ringen (26 und 23, zusammen 49) teilt die Studie nach Medaille und keiner Medaille: nicht zusammenlegen, kein Fremdvergleich.
 5. Mittelwert und Standardabweichung werden nicht in Perzentile umgerechnet.
 
 ### Erste Rechnung zu den zurückgestellten Gruppen (Stand 22.12.2026, eigene Kraftdreikampfdaten)
