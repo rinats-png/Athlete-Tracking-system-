@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { openDemo, openGuest } from './helpers'
 import { durabilityPoints, durabilitySeries } from '../src/domain/durability'
+import { localDay } from '../src/domain/diary'
 import { runInsights, type InsightContext } from '../src/domain/insightEngine'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -165,4 +166,25 @@ test('Wiederholungen am selben Tag sind weder Streuung noch Trend', () => {
   const series = durabilitySeries(pts, pts[0].source)
   expect(series.points.map((p) => p.day)).toEqual([day(-30), day(-2), day(-1)])
   expect(series.verdict).toBe('unknown')
+})
+
+test.describe('Koppeltraining gegen die frische 5-km-Pace', () => {
+  const five = (offset: number, seconds = 1200) => result('run_5k', { durationSeconds: seconds }, offset, { avg_pace_s_per_km: seconds / 5 })
+  const brick = (offset: number, metres: number) => result('brick_bike_run', { durationSeconds: 3600 + 1500, bikeMinutes: 60, runDistanceM: metres }, offset, { avg_pace_s_per_km: 300 })
+
+  test('eine Notiz am jüngsten 5-km-Lauf nimmt die früheren nicht weg', () => {
+    const noted = { ...five(-5), notes: 'Gegenwind', protocol: { method: 'hand_stopwatch', deviation: 'Gegenwind' } } as unknown as StoredResult
+    expect(durabilityPoints([five(-40), brick(-30, 5000), noted])).toHaveLength(1)
+  })
+
+  test('nur 5 km werden gegen 5 km gestellt', () => {
+    expect(durabilityPoints([five(-10), brick(-1, 10000)])).toHaveLength(0)
+    expect(durabilityPoints([five(-10), brick(-1, 5000)])).toHaveLength(1)
+  })
+
+  test('der Messtag ist der Ortstag', () => {
+    const late = { ...five(-10), performedAt: '2026-03-01T23:30:00.000Z' } as StoredResult
+    const circuitLate = { ...circuit(20, 15, -1), performedAt: late.performedAt }
+    expect(durabilityPoints([circuitLate])[0].day).toBe(localDay(new Date(late.performedAt)))
+  })
 })
