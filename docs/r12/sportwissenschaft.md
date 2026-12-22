@@ -79,7 +79,7 @@ Einzelheiten: [abnahmemappe/messgenauigkeit-belastung.md](abnahmemappe/messgenau
 | V4 Erhaltungsdosis als Regel | Quelle (Spiering 2021) jetzt an MR_TS26; Regel ungeprüft |
 | V5 Gültigkeitsgruppe bei Cooper/Shuttle-Run | offen (nicht Teil dieses Pakets) |
 | V6 Laktatschwelle in Stufenfolge | **behoben** |
-| V7 `TRAINING_ZONES` entfernen | offen, Bogen E12 (fremde Datei, ohne Wirkung) |
+| V7 `TRAINING_ZONES` entfernen | erledigt (Schwellenvorschlag 244) |
 | V8 Seitenunterschied 0/0, 1RM null statt 0 | offen, Bogen D4 |
 | V9 Volltextabgleich der 68 Referenzwerte | offen, Bogen D6; braucht Volltexte |
 | V10 Hinweis bei 4 Messungen oder Leave-one-out | offen, Bogen U1 |
