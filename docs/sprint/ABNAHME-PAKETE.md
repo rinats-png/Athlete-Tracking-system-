@@ -124,7 +124,7 @@ A10-1 bis A10-8, A11-1, A11-3 und A11-4 bleiben behoben. Alle übrigen Mängel b
 
 ### Abnahmefälle K-001 bis K-050 (Auftrag 05, Paket H)
 
-Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`, Uhrfälle `eebf016d`; `abnahme-k-faelle`, sonst genannt. Das Forschungspaket liegt ausserhalb des Repositorys.
+Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`, Uhrfälle `eebf016d` (alle acht bei eingebautem Fehler rot); `abnahme-k-faelle`, sonst genannt. Das Forschungspaket liegt ausserhalb des Repositorys.
 «Gegenbeispiel hält» heisst: Es gibt noch keine geprüfte Vergleichsgruppe, und die App ordnet darum nichts zu. Der eigentliche Vergleich ist damit nicht geprüft.
 
 | Fall | Stand |

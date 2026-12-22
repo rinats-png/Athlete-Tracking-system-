@@ -98,6 +98,8 @@ test('K-039: AMRAP 4 + 6 + 9, zwei Runden und zwei Stationen sind 48; die Folge 
   await page.getByTestId('clock-skip').click()
   for (let i = 0; i < 8; i++) await page.getByTestId('clock-tap').click()
   await finish(page)
+  await expect(page.getByTestId('finish-repsPerRound')).toHaveValue('19')
+  await expect(page.getByTestId('finish-extraReps')).toHaveValue('10')
   const s = await save(page)
   expect(s).toMatchObject({ rounds: 2, reps: 48 })
   expect(s.note).toContain('4-6-9')
