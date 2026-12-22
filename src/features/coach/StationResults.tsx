@@ -53,7 +53,7 @@ export function StationResults({
         const nameId = `${id}-${athlete.id}`
         return (
           <li key={athlete.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
-            <span id={nameId} className="min-w-0 flex-1 basis-32 truncate text-[14px]">{nameOf(athlete.id)}</span>
+            <span id={nameId} className="min-w-0 flex-1 basis-32 [overflow-wrap:anywhere] text-[14px]">{nameOf(athlete.id)}</span>
             {results.map((result) => (
               <span key={result.id} className="flex items-center gap-2">
                 <span className="readout text-[14px]">{formatResultValue(result, locale)}<OutdatedMark result={result} /></span>
