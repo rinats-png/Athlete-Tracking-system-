@@ -21,6 +21,8 @@ class FakeServer {
   documents: Row[] = []
   series: Row[] = []
   private clock = 0
+  /** Wessen Bestand `my_pool_owner` nennt — für Teams ein anderer als das Konto. */
+  poolOwner = USER
   /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
   maxRows = 1000
   private gate: { match: (method: string, url: string) => boolean; reached: () => void; open: Promise<void> } | null = null
@@ -61,7 +63,7 @@ class FakeServer {
     }
     const path = url.pathname
     if (path.endsWith('/auth/v1/user')) return json(200, { id: USER, email: 'pruef@baseline.test' })
-    if (path.endsWith('/rest/v1/rpc/my_pool_owner')) return json(200, USER)
+    if (path.endsWith('/rest/v1/rpc/my_pool_owner')) return json(200, this.poolOwner)
     const table = path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : null
     if (!table) return path.includes('/rest/v1/') ? json(200, []) : route.abort()
 
@@ -154,11 +156,11 @@ function filledStore(): StoredData {
 
 // --- Geräte -------------------------------------------------------------------
 
-async function device(browser: Browser, server: FakeServer, store: StoredData): Promise<{ context: BrowserContext; page: Page }> {
+async function device(browser: Browser, server: FakeServer, store: StoredData, extra: Record<string, string> = {}): Promise<{ context: BrowserContext; page: Page }> {
   const context = await browser.newContext()
   await context.route('**/fonts.g**', (route) => route.abort())
   await server.attach(context)
-  await context.addInitScript(({ store, session }) => {
+  await context.addInitScript(({ store, session, extra }) => {
     if (sessionStorage.getItem('geraet')) return
     sessionStorage.setItem('geraet', '1')
     localStorage.setItem('kydon.theme', 'dark')
@@ -170,7 +172,8 @@ async function device(browser: Browser, server: FakeServer, store: StoredData): 
     localStorage.setItem('kydon.account.v1', JSON.stringify({ name: 'Prueflauf', email: 'pruef@baseline.test', role: 'athlete', planId: null, createdAt: '2026-01-01T00:00:00.000Z', dpaAcceptedAt: null, dpaVersion: null }))
     localStorage.setItem('kydon.auth', JSON.stringify(session))
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
-  }, { store, session: stubSession() })
+    for (const [key, value] of Object.entries(extra)) localStorage.setItem(key, value)
+  }, { store, session: stubSession(), extra })
   const page = await context.newPage()
   return { context, page }
 }
@@ -301,6 +304,21 @@ test.describe('Der Platzhalter «athlete-1»', () => {
     await a.context.close()
   })
 
+  test('im Team weicht der eigene Einstiegsstand nicht in den Athleten des Inhabers', async ({ browser }) => {
+    const server = new FakeServer()
+    server.poolOwner = '00000000-0000-4000-8000-000000000002'
+    server.documents = [{ owner_id: server.poolOwner, athlete_id: 'athlete-1', schema_version: filledStore().version, document: { ...filledStore().athletes[0], workouts: [] }, device_id: 'fremd', updated_at: server.now(), deleted_at: null }]
+    const store = blankStore()
+    store.athletes[0].biometrics = [{ id: 'm1', measuredOn: '2026-12-20', bodyWeightKg: 81, bodyFatPercent: null, restingHr: null, createdAt: AT }]
+    const b = await device(browser, server, store, { 'kydon.team.carry': 'carry' })
+    await syncRun(b.page)
+    await syncRun(b.page)
+    expect((server.documents[0].document as StoredAthlete).biometrics).toEqual([])
+    expect((await athlete(b.page)).biometrics.map((m) => m.bodyWeightKg)).toEqual([81])
+    expect((await syncState(b.page)).conflicts).toEqual(['athlete-1'])
+    await b.context.close()
+  })
+
   test('ein Athlet mit Plan, Notiz oder Vorlage gilt nicht als leer', () => {
     const blank = emptyData().athletes[0]
     expect(isBlankPlaceholder(blank)).toBe(true)
@@ -310,6 +328,7 @@ test.describe('Der Platzhalter «athlete-1»', () => {
       { planTemplates: [{ id: 't' }] },
       { customExercises: [{ id: 'c' }] },
       { health: { ...blank.health, labs: [{ id: 'l' }] } },
+      { audit: [{ action: 'deleted' }] },
     ]) {
       expect(isBlankPlaceholder({ ...blank, ...(patch as unknown as Partial<StoredAthlete>) }), Object.keys(patch)[0]).toBe(false)
     }

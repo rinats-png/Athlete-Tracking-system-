@@ -3,7 +3,7 @@ import { CURRENT_SCHEMA_VERSION, parseAthlete } from '@/lib/store/schema'
 import { isWriteLocked, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
 import { documentAction, mergeSeries, planSeriesPush, seriesRows, stripSeries, type SeriesRow } from './series'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
-import { isBlankPlaceholder } from '@/lib/store/placeholder'
+import { isBlankPlaceholder, isFreshSetup } from '@/lib/store/placeholder'
 import { planDeletions, type RemoteDocHead } from './deletions'
 import { resolveSensitiveConsent } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
@@ -132,7 +132,8 @@ const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed:
  */
 export async function syncOnce(
   store: StoredData | (() => StoredData),
-  onPull: (athletes: StoredAthlete[]) => void,
+  /** Holt Athleten in den Bestand. Zurück: Kennungen, die nicht übernommen wurden. */
+  onPull: (athletes: StoredAthlete[]) => string[] | void,
   onSeries: (rows: SeriesRow[]) => number = () => 0,
   onPoolSwitch?: () => StoredData,
   /** Athleten, die ein anderes Gerät gelöscht hat: lokal entfernen. */
@@ -168,7 +169,7 @@ function stillOpen<T>(now: Record<string, T>, atStart: Record<string, T>, left: 
 async function syncUnlocked(
   initialStore: StoredData,
   { marks: marksAtStart, readAt }: { marks: SyncState['deletedEntries']; readAt: string },
-  onPull: (athletes: StoredAthlete[]) => void,
+  onPull: (athletes: StoredAthlete[]) => string[] | void,
   onSeries: (rows: SeriesRow[]) => number,
   onPoolSwitch: () => StoredData,
   onRemoteDelete: (athleteIds: string[]) => void,
@@ -277,9 +278,15 @@ async function syncUnlocked(
   const remote = new Map<string, RemoteRow>(
     (rows ?? []).filter((r) => !deletions.skipPull.has(r.athlete_id)).map((r) => [r.athlete_id, r as RemoteRow]),
   )
-  const local = new Map(store.athletes.map((a) => [a.id, a]))
+  // Was nur ein frischer Bestand ist, verdeckt den Stand vom Konto nicht:
+  // jeder frische Bestand heisst `athlete-1`. Ein leerer Platzhalter weicht
+  // immer, ein nur eingerichteter nur, wenn dieses Gerät den Athleten noch
+  // nicht vom Konto kennt — und nur im eigenen Bestand: im Team ist
+  // `athlete-1` eine andere Person, ihre Körpermasse gehören nicht dorthin.
+  const yields = (a: StoredAthlete) => isBlankPlaceholder(a) || (uid === me && !(a.id in seen) && isFreshSetup(a))
+  const local = new Map(store.athletes.filter((a) => !yields(a)).map((a) => [a.id, a]))
 
-  const incoming: StoredAthlete[] = []
+  let incoming: StoredAthlete[] = []
   for (const [id, row] of remote) {
     if (local.has(id)) continue
     /*
@@ -293,12 +300,33 @@ async function syncUnlocked(
     const athlete = parseAthlete(row.document)
     if (!athlete) continue
     incoming.push(athlete)
-    seen[id] = row.updated_at
-    pulled += 1
   }
-  if (incoming.length > 0) onPull(incoming)
+
+  // Die Vorgeschichte eben geholter Athleten liegt womöglich vor dem letzten
+  // Stand. Geholt wird sie VOR der Übernahme: scheitert das, kommt beim
+  // nächsten Mal beides.
+  let history: SeriesRow[] = []
+  if (incoming.length > 0 && state.seriesSyncedAt) {
+    const { data, error } = await supabase
+      .from('athlete_series')
+      .select('athlete_id, kind, entry_id, day, payload, device_id, updated_at, deleted_at')
+      .eq('owner_id', uid)
+      .in('athlete_id', incoming.map((a) => a.id))
+    if (error) return failAfter({ pushed, pulled, seriesPushed, seriesPulled, conflicts })
+    history = (data ?? []) as SeriesRow[]
+  }
+  const arriving = new Set(incoming.map((a) => a.id))
+  if (incoming.length > 0) {
+    const refused = new Set(onPull(incoming) ?? [])
+    incoming = incoming.filter((a) => !refused.has(a.id))
+    for (const athlete of incoming) {
+      seen[athlete.id] = remote.get(athlete.id)!.updated_at
+      pulled += 1
+    }
+  }
   // Der Bestand, den die Zeitreihen gleich treffen: lokal plus eben Geholtes.
-  const athletesNow: StoredAthlete[] = [...store.athletes, ...incoming].filter((a) => !isBlankPlaceholder(a))
+  // Ein abgelehnter Athlet (lokal inzwischen gefüllt) wartet auf den nächsten Lauf.
+  const athletesNow: StoredAthlete[] = [...store.athletes.filter((a) => !arriving.has(a.id)), ...incoming].filter((a) => !isBlankPlaceholder(a))
 
   // --- 2. Zeitreihen holen ----------------------------------------------------
   //
@@ -324,7 +352,11 @@ async function syncUnlocked(
   // Eigene Zeilen kämen unverändert zurück — nur Arbeit, keine Information.
   // Vorgemerkt Gelöschtes kommt nicht zurück — der Grabstein folgt unten.
   const marked = poolSwitched ? {} : readSyncState().deletedEntries
-  const foreign = remoteSeries.filter((r) => r.device_id !== device && !(entryKey(r) in marked))
+  // Bei eben geholten Athleten zählen auch eigene Zeilen (nach «alles
+  // löschen» fehlen sie hier).
+  const foreign = [...history, ...remoteSeries].filter(
+    (r) => (r.device_id !== device || (arriving.has(r.athlete_id) && !r.deleted_at)) && !(entryKey(r) in marked),
+  )
   if (foreign.length > 0) seriesPulled = onSeries(foreign)
 
   // --- 3. Dokumente schreiben -------------------------------------------------
