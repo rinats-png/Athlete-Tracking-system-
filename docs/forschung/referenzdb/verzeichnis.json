@@ -425,8 +425,8 @@
    "zeilen": 206,
    "personen": 206,
    "messungen_verwertbar": 206,
-   "entscheidung": "verwendet",
-   "grund": "Median nur für Basketball (97 Männer, 54 Frauen). Nur eigene Variante: Mittel aus drei Sprüngen statt des höchsten.",
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Alle Gruppen unter 120 Personen (Basketball: 97 Männer, 54 Frauen). Nur eigene Variante: Mittel aus drei Sprüngen statt des höchsten.",
    "tests": [
     "countermovement_jump"
    ],
@@ -693,19 +693,12 @@
    "lizenz": "CC0-1.0",
    "lizenz_fundstelle": "OSF-Projekt 6hfpz, Feld License: CC0 1.0 Universal; Wiki: «The data is shared for anyone to use»",
    "lizenz_urteil": "frei",
-   "dateien": [
-    {
-     "name": "033874ce-e20d-44ba-9cc9-125030b6662f.zip",
-     "url": "https://osf.io/6hfpz/files/osfstorage",
-     "bytes": 31292045,
-     "sha256": "0363f51ed1692af262c78e18aee967efb167b17cae6bf5c6901b7d1a87c12a15"
-    }
-   ],
-   "zeilen": 731,
-   "personen": 1,
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "Freiwillig hochgeladene Trainingsaufzeichnungen, je Person ein Archiv (6614 Archive, zusammen 115,6 GB). Bestwerte aus beliebigen Einheiten sind kein Test unter Vorgabe, deshalb kein Vergleich mit ftp_20min. Geladen wurde nur ein Beispielarchiv zur Ansicht: Geschlecht, Geburtsjahr, Kennung und 731 Einheiten mit Datum; «zeilen» und «personen» zählen nur dieses Archiv.",
+   "grund": "Freiwillig hochgeladene Trainingsaufzeichnungen, je Person ein Archiv (6614 Archive, zusammen 115,6 GB). Bestwerte aus beliebigen Einheiten sind kein Test unter Vorgabe, deshalb kein Vergleich mit ftp_20min. Zur Ansicht geladen wurde ein einzelnes Beispielarchiv; Dateiname und Prüfsumme stehen hier nicht, weil der Name eine Personenkennung ist.",
    "tests": [
     "ftp_20min"
    ],
@@ -1505,7 +1498,7 @@
    "version": null,
    "lizenz": "CC-BY-4.0",
    "lizenz_fundstelle": "Abschnitt «Rights and permissions» des Artikels",
-   "lizenz_urteil": "frei",
+   "lizenz_urteil": "ungeklaert",
    "dateien": [
     {
      "name": "esm1.xlsx",
@@ -1517,8 +1510,8 @@
    "zeilen": null,
    "personen": null,
    "messungen_verwertbar": 0,
-   "entscheidung": "verwendet",
-   "grund": "Modellierte Perzentiltabellen der Autoren, keine Einzelwerte. Nur Einordnung im Wettkampffeld auf der 25-m-Bahn.",
+   "entscheidung": "betreiber",
+   "grund": "Rechte offen: Der Artikel steht unter CC BY 4.0, die Rechte an der Ausgangsdatenbank der Schwimmzeiten sind nicht geklärt. Modellierte Perzentiltabellen der Autoren, keine Einzelwerte. Nur Einordnung im Wettkampffeld auf der 25-m-Bahn.",
    "tests": [
     "swim_50m",
     "swim_100m",

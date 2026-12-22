@@ -143,3 +143,7 @@ Geburts- und Testdatum; die geladene Kopie wurde gelöscht.
   Altersangabe weicht vom Median aller Starts höchstens 0,01 kg/kg ab. Das stützt die Übergabe auch dieser Erwachsenengruppen; es ist eine einfache, nicht doppelte Rechnung.
 - Schwimmen: nur der Querschnitt. CMJ: nur Basketball, 14–20 Jahre, Absprunggeschwindigkeit, nur gegen das Mittel aus drei Sprüngen; Flugzeit jetzt `nicht`.
 - Sprint: Lizenz `ungeklaert`, weiter zurückgehalten. Bedingungen, Auswahlsätze und Lizenzlinks nach den Auflagen ergänzt.
+
+**6, 22.12.2026, Festlegung der Koordination, Ergebnisse bekannt.** Bis der Betreiber entscheidet, gilt strenger: übergeben wird erst ab 120 Personen, P10/P90 erst ab 400
+(`hausvorschlag`). Berechnete Werte kleinerer Gruppen bleiben in den Dateien, tragen aber `zurueck_grund`. Damit entfällt die CMJ-Übergabe.
+Schwimmen ist zurückgestellt, bis die Rechte an der Ausgangsdatenbank geklärt sind. Jede Kraftdreikampf-Gruppe nennt den Anteil der Starts ohne Altersangabe ihrer Wertung.

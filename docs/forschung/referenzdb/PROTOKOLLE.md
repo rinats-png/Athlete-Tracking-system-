@@ -40,7 +40,7 @@ diese Ablage als Datenquelle. Die README nennt stattdessen die Arbeit zu Handbal
 | Schuhe | unklar, in den gelesenen Methoden nicht gefunden | PLOS | V |
 | Versuche | alle 3–5 min bis kein Fortschritt mehr; verwendet wird der beste Lauf, je Person einer | PLOS, Methods | V |
 | Messfehler | Variationskoeffizient der Sprintzeiten 0,6–2,4 % | PLOS, Methods | V |
-| Datenfehler | ID 486 (Fussball, Frau): 40 m = 0,5 s; nach Plan ausgeschlossen, bleiben 665 | Datei | D |
+| Datenfehler | Eine Zeile mit unmöglicher Zeit, nach Plan ausgeschlossen; bleiben 665 | Datei | D |
 
 **Unterschied zum KYDON-Start.** Die Bibliothek (`testProcedureLibrary.ts`) verlangt bei Lichtschranken: Start **0,5 m hinter der ersten Schranke**. 0,3 m kommt im KYDON-Protokoll nicht vor.
 

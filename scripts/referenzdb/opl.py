@@ -115,7 +115,7 @@ def kennwerte(werte, schritt, schluessel):
     return k
 
 
-def bedingungen(ausruestung, art, doping, test):
+def bedingungen(ausruestung, art, doping, test, ohne_alter):
     ausr = {'raw': 'Ohne Kniebandagen und ohne Stützanzug (Raw; Kniehülsen (Sleeves) erlaubt).',
             'wraps': 'In einer Klasse, in der Kniebandagen erlaubt sind (Wraps).',
             'single-ply': 'In einlagiger Stützausrüstung (Single-ply).',
@@ -129,7 +129,9 @@ def bedingungen(ausruestung, art, doping, test):
         else 'In einem Wettkampf nur in dieser Übung.',
         'Start in einer als dopinggeprüft geführten Kategorie.' if doping == 'geprueft'
         else 'Start in einer Kategorie, die nicht als dopinggeprüft vermerkt ist.',
-    ] + (['Konventionell und Sumo sind in der Quelle nicht getrennt.'] if test == 'deadlift_1rm' else [])
+    ] + (['Konventionell und Sumo sind in der Quelle nicht getrennt.'] if test == 'deadlift_1rm' else []) + [
+        f'Bei {ohne_alter:.0f} von 100 Starts dieser Wertung und dieses Geschlechts fehlt das Alter; sie zählen hier nicht mit. '
+        + ('Im Mittel hoben sie weniger.' if doping == 'geprueft' else 'Eine klare Richtung war hier nicht zu sehen.')]
 
 
 def zurueck(ausruestung, geschlecht, klasse_, alter, n):
@@ -140,12 +142,12 @@ def zurueck(ausruestung, geschlecht, klasse_, alter, n):
         return 'Unter 20 Jahren fehlt das Alter vor allem bei schwächeren Startenden; das Feld ist nach oben verzerrt.'
     if klasse_ == {'F': '-43', 'M': '-53'}[geschlecht]:
         return 'Diese Klasse gibt es nach IPF-Regeln nur für Sub-Junioren und Junioren.'
-    if n < g.MINDESTZAHL[50]:
+    if n < g.MINDEST_ANZEIGE:
         return 'Zu wenige Personen.'
     return None
 
 
-def gruppen_bauen(sammlung):
+def gruppen_bauen(sammlung, alter_fehlt):
     """sammlung: {(merkmale, test, geschlecht, klasse, alter): {person: (tag, kg, je_kg)}}"""
     def ordnung(s):
         (ausr, art, dop), test, sex, kl, alter = s
@@ -155,6 +157,8 @@ def gruppen_bauen(sammlung):
     gruppen, auftraege = [], []
     for schluessel in sorted(sammlung, key=ordnung):
         (ausr, art, dop), test, sex, kl, alter = schluessel
+        fehlt, da = (alter_fehlt[((ausr, art, dop), test if art == 'einzel' else None, sex, x)] for x in (True, False))
+        anteil = 100 * fehlt / (fehlt + da)
         for i, (kennzahl, einheit, schritt) in enumerate(KENNZAHLEN):
             merkmale = {'ausruestung': ausr, 'wettkampfart': art, 'doping': dop}
             if kl:
@@ -163,7 +167,7 @@ def gruppen_bauen(sammlung):
             werte = [w[1 + i] for w in sammlung[schluessel].values()]
             auftraege.append((werte, schritt, seed))
             gruppen.append({'test': test, 'passung': 'wettkampffeld',
-                            'bedingungen': bedingungen(ausr, art, dop, test), 'kennzahl': kennzahl,
+                            'bedingungen': bedingungen(ausr, art, dop, test, anteil), 'kennzahl': kennzahl,
                             'einheit': einheit, 'besser': 'hoch', 'geschlecht': GESCHLECHT[sex],
                             'alter_von': alter[0], 'alter_bis': alter[1], 'merkmale': merkmale,
                             'zurueck_grund': zurueck(ausr, sex, kl, alter, len(werte))})
@@ -203,6 +207,7 @@ def rechnen(ordner):
     varianten = {k: {} for k in ('erster', 'bester_kg', 'bester_je_kg', 'ipf', 'andere')}
     treffen = {}       # person → erster Wettkampf, True bei einem zweiten
     haupt_zeilen = Counter()
+    alter_fehlt = Counter()
     ohne_wert = Counter()
     dq_versucht = Counter()
     dq_ohne = Counter()
@@ -257,6 +262,10 @@ def rechnen(ordner):
                 if sex not in KLASSEN:
                     aus['sex'] += 1
                     continue
+                if equip in AUSRUESTUNG and (event == 'SBD' or event in EINZEL and equip == 'Raw'):
+                    m = (AUSRUESTUNG[equip], 'dreikampf' if event == 'SBD' else 'einzel',
+                         'geprueft' if r[i_tested] == 'Yes' else 'nicht_vermerkt')
+                    alter_fehlt[(m, EINZEL.get(event), sex, not r[i_alter])] += 1
                 if not r[i_alter]:
                     aus['ohne_alter'] += 1
                     continue
@@ -385,7 +394,7 @@ def rechnen(ordner):
                 'teilgenommen und dort gültig gehoben haben, nicht mit der Allgemeinheit oder mit '
                 'Trainierenden ohne Wettkampf. Viele sind nur einmal angetreten, fast die Hälfte in den USA. '
                 'Starts ohne bekanntes Alter fehlen.',
-        ausschluesse=ausschluesse, gruppen=gruppen_bauen(sammlung))
+        ausschluesse=ausschluesse, gruppen=gruppen_bauen(sammlung, alter_fehlt))
 
 
 def main():

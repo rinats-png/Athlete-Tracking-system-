@@ -48,7 +48,7 @@
   "version": null,
   "lizenz": "CC-BY-4.0",
   "lizenz_fundstelle": "Abschnitt «Rights and permissions» des Artikels",
-  "lizenz_urteil": "frei",
+  "lizenz_urteil": "ungeklaert",
   "dateien": [
    {
     "name": "esm1.xlsx",
@@ -60,8 +60,8 @@
   "zeilen": null,
   "personen": null,
   "messungen_verwertbar": 0,
-  "entscheidung": "verwendet",
-  "grund": "Modellierte Perzentiltabellen der Autoren, keine Einzelwerte. Nur Einordnung im Wettkampffeld auf der 25-m-Bahn.",
+  "entscheidung": "betreiber",
+  "grund": "Rechte offen: Der Artikel steht unter CC BY 4.0, die Rechte an der Ausgangsdatenbank der Schwimmzeiten sind nicht geklärt. Modellierte Perzentiltabellen der Autoren, keine Einzelwerte. Nur Einordnung im Wettkampffeld auf der 25-m-Bahn.",
   "tests": [
    "swim_50m",
    "swim_100m",
@@ -172,8 +172,8 @@
   "zeilen": 206,
   "personen": 206,
   "messungen_verwertbar": 206,
-  "entscheidung": "verwendet",
-  "grund": "Median nur für Basketball (97 Männer, 54 Frauen). Nur eigene Variante: Mittel aus drei Sprüngen statt des höchsten.",
+  "entscheidung": "geladen_nicht_verwendet",
+  "grund": "Alle Gruppen unter 120 Personen (Basketball: 97 Männer, 54 Frauen). Nur eigene Variante: Mittel aus drei Sprüngen statt des höchsten.",
   "tests": [
    "countermovement_jump"
   ],

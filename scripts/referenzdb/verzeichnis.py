@@ -71,7 +71,7 @@ def zaehler(eintraege):
     aus = [f'{len(eintraege)} Einträge, davon {paket} aus der übergebenen Projektliste und {len(eintraege) - paket} eigene Funde. '
            f'{sum(bool(e["dateien"]) for e in eintraege)} Quellen wurden geladen.', '', '| Entscheidung | Einträge |', '|---|---|']
     aus += [f'| {text} | {z[k]} |' for k, text in ENTSCHEIDUNGEN.items() if z[k]]
-    aus += ['', '| Wertedatei | Art | Gruppen | mit Median | mit Quartilen | mit P10 und P90 | Tests | geprüft |', '|---|---|---|---|---|---|---|---|']
+    aus += ['', '| Wertedatei | Art | Gruppen | mit Median | mit Quartilen | mit P10 und P90 | übergeben | Tests | geprüft |', '|---|---|---|---|---|---|---|---|---|']
     for e in eintraege:
         for w in e['werte']:
             d = json.loads((ORT / 'werte' / w).read_text('utf-8'))
@@ -80,7 +80,8 @@ def zaehler(eintraege):
             def mit(p):
                 return sum((x.get('perzentile') or {}).get(str(p), x.get(f'p{p}')) is not None for x in g)
             tests = ', '.join(f'`{t}`' for t in sorted({x['test'] for x in g if x['test']})) or 'keine'
-            aus.append(f'| [{w}](werte/{w}) | {d["art"]} | {len(g)} | {mit(50)} | {mit(25)} | {mit(10)} | {tests} | {e["geprueft_von"]} |')
+            aus.append(f'| [{w}](werte/{w}) | {d["art"]} | {len(g)} | {mit(50)} | {mit(25)} | {mit(10)} | {sum("zurueck_grund" in x and x["zurueck_grund"] is None for x in g)} | {tests} | {e["geprueft_von"]} |')
+    aus += ['', '«Übergeben» heisst: nach Prüfung ohne Zurückstellungsgrund und mit mindestens 120 Personen. Nur diese Gruppen gelten als verwertbar.']
     aus += ['', 'Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werden nicht addiert.', '',
             '### Alle Einträge', '', '| Nr. | Quelle | Lizenz | Entscheidung | Grund |', '|---|---|---|---|---|']
     for e in eintraege:

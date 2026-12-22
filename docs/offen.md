@@ -20,16 +20,17 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 
 ## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-leistung`)
 
-Verzeichnis, Regeln und Prüfung: `docs/forschung/referenzdb/README.md`. Paket 1 (OpenPowerlifting, Schwimmen Born 2022, CMJ) ist doppelt gerechnet, durch KI unabhängig geprüft und an die Sitzung Referenzen übergeben. In der App ist noch nichts eingebaut.
+Verzeichnis, Regeln und Prüfung: `docs/forschung/referenzdb/README.md`. OpenPowerlifting, Schwimmen Born 2022 und CMJ sind doppelt gerechnet und durch KI unabhängig geprüft. Übergeben sind nur 704 Kraftdreikampf-Gruppen; CMJ liegt unter 120 Personen, Schwimmen wartet auf die Rechteklärung. In der App ist noch nichts eingebaut.
 
 | Was | Wartet auf |
 |---|---|
-| Einbau der Gruppen ohne `zurueck_grund`, mit Prüffall für die Richtung der Perzentile beim Schwimmen | Sitzung Referenzen |
-| Sprint Olympiatoppen: Ablage CC0, Artikel sagt «Daten des Verbands, nicht teilbar». Werte zurückgehalten; die zusammengefassten Werte stehen noch in der Historie des Zweigs (Commit 49ebd65) | Entscheidung des Nutzers |
+| Gegenprüfung durch die Sitzung Wissenschaft 1, danach Einbau der Gruppen ohne `zurueck_grund` | Sitzungen Wissenschaft 1 und Referenzen |
+| Schwimmen Born 2022: Artikel CC BY 4.0, Rechte an der Ausgangsdatenbank offen | Entscheidung des Nutzers |
+| Sprint Olympiatoppen: Ablage CC0, Artikel sagt «Daten des Verbands, nicht teilbar». Werte zurückgehalten; die zusammengefassten Werte stehen noch in der Historie des Zweigs (Commit 49ebd65), dort auch zwei Personenkennungen aus den Quellen (Sprint, GoldenCheetah), im aktuellen Stand entfernt. Der Zweig wird deshalb nicht mit Historie zusammengeführt | Entscheidung des Nutzers |
 | OpenPowerlifting: vom Projekt gemeinfrei gegeben, aber von Verbänden gesammelt; deren Rechte sind nicht geprüft. Betrifft auch van den Hoek 2024. OpenWeightlifting nach demselben Massstab entscheiden | Entscheidung des Nutzers |
 | Dublin-Stufentests und Marathon 2000–2019: Rechte nur durch Rückfrage bei den Urhebern zu klären | Entscheidung des Nutzers |
 | Concept2, World Aquatics, World Athletics, HYROX: gesperrt ohne schriftliche Zustimmung | Entscheidung des Nutzers |
-| Mindestzahlen für die Anzeige (Vorschlag: Quartile ab 120, P10/P90 ab 400 Personen) | Entscheidung des Nutzers |
+| Mindestzahlen für die Anzeige (bis dahin: Median und Quartile ab 120, P10/P90 ab 400 Personen) | Entscheidung des Nutzers |
 | Pflichtfeld Bahnlänge bei `swim_50m`, `swim_100m`, `swim_400m`; Mittelwert aus drei Sprüngen beim CMJ | Sitzung Referenzen |
 | Suche nach weiteren offenen Datensätzen, Beispieldaten der Projekte | Sitzung Referenzdatenbank (läuft) |
 

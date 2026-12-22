@@ -101,8 +101,8 @@ def rechnen(ordner):
                         'perzentile': {str(k): g.runden(t['C'][k], 0.01) for k in PERZENTILE},
                         'perzentil_richtung': 'hoch_ist_besser',
                         'hausvorschlag': 'keine',
-                        'zurueck_grund': None if analyse == 'querschnitt' else
-                        'Der Längsschnitt zählt nur, wer mit 21 bis 26 Jahren noch antrat; laut Prüfung nicht anzeigen.'})
+                        'zurueck_grund': 'Rechte an der Ausgangsdatenbank offen.' if analyse == 'querschnitt' else
+                        'Rechte an der Ausgangsdatenbank offen; Längsschnitt laut Prüfung ohnehin nicht anzeigen.'})
     return g.ergebnis(
         DATENSATZ['id'], art='modelliert',
         zuschreibung='Born, D.-P., Rüeger, E., Beaven, C. M., Romann, M. (2022): Sci Rep 12, 10292, '
