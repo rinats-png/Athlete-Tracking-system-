@@ -4522,7 +4522,7 @@
     },
     "useSuggestion": "Ver propuesta ({{pct}} %)",
     "manual": "Tu deseo",
-    "manualNote": "El porcentaje es un deseo, no un multiplicador: ±10 cambia el esfuerzo (RPE ±1), ±20 una serie, ±30 dos series, siempre dentro de los límites de la regla y solo para sesiones futuras.",
+    "manualNote": "Regla de KYDON, sin revisión científica: ±10 cambia el esfuerzo (RPE ±1), ±20 una serie, ±30 dos series; en las partes de resistencia la duración cambia en ese porcentaje. Siempre dentro de los límites de la regla y solo para sesiones futuras.",
     "preview": "{{n}} cambios; {{limit}} elementos se mantienen porque están en el límite.",
     "none": "Ningún cambio posible: los {{n}} elementos ya están en el límite de su regla.",
     "blocked": "Aumentar está bloqueado porque se indicó dolor en los últimos 14 días.",
@@ -5542,7 +5542,7 @@
   },
   "ownAdapt": {
     "mark": "Límites propios, no una regla revisada. Los pasos ±10/20/30 son un deseo de cambio del concepto del producto, no una regla de estudio. Las sesiones de una regla se quedan en su rango; las tuyas, en los límites que fijes – si no, como máximo ±30 % del valor planificado originalmente (tope sin regla).",
-    "manualNote": "El porcentaje es un deseo, no un multiplicador: ±10 cambia las repeticiones en una, ±20 una serie, ±30 dos series; los intervalos cambian las repeticiones, las sesiones solo de duración los minutos. Solo para fechas próximas.",
+    "manualNote": "Regla de KYDON, sin revisión científica: ±10 cambia las repeticiones en una, ±20 una serie, ±30 dos series; los intervalos cambian las repeticiones, las sesiones solo de duración los minutos en ese porcentaje. Solo para fechas próximas.",
     "boundsTitle": "Límites propios por posición",
     "boundsNote": "Si se deja vacío, rige el tope sin regla (±{{pct}} % del valor original). Los límites se guardan con el plan.",
     "min": "mín.",

@@ -4522,7 +4522,7 @@
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
-    "manualNote": "Procenten er et ønske, ikke en multiplikator: ±10 ændrer anstrengelsen (RPE ±1), ±20 ét sæt, ±30 to sæt – altid inden for reglernes grænser og kun for kommende pas.",
+    "manualNote": "KYDON-regel, ikke videnskabeligt gennemgået: ±10 ændrer anstrengelsen (RPE ±1), ±20 ét sæt, ±30 to sæt; i udholdenhedsdele ændres varigheden med denne procent. Altid inden for reglernes grænser og kun for kommende pas.",
     "preview": "{{n}} ændringer; {{limit}} poster bliver, fordi de står ved regelgrænsen.",
     "none": "Ingen ændring mulig: alle {{n}} poster står allerede ved deres regelgrænse.",
     "blocked": "Øgning er spærret, fordi der er meldt smerter de seneste 14 dage.",
@@ -5542,7 +5542,7 @@
   },
   "ownAdapt": {
     "mark": "Egne grænser, ingen kontrolleret regel. Trinnene ±10/20/30 er et ændringsønske fra produktkonceptet, ikke en studieregel. Pas fra en regel bliver inden for dens interval; egne pas inden for de grænser, du sætter – ellers højst ±30 % omkring den oprindeligt planlagte værdi (loft uden regel).",
-    "manualNote": "Procenten er et ønske, ikke en multiplikator: ±10 ændrer gentagelser med én, ±20 ét sæt, ±30 to sæt; intervaller ændrer gentagelserne, rene varighedspas minutterne. Kun for kommende datoer.",
+    "manualNote": "KYDON-regel, ikke videnskabeligt gennemgået: ±10 ændrer gentagelser med én, ±20 ét sæt, ±30 to sæt; intervaller ændrer gentagelserne, rene varighedspas minutterne med denne procent. Kun for kommende datoer.",
     "boundsTitle": "Egne grænser pr. position",
     "boundsNote": "Står feltet tomt, gælder loftet uden regel (±{{pct}} % omkring den oprindelige værdi). Grænserne gemmes sammen med planen.",
     "min": "min.",

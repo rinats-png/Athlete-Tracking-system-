@@ -4522,7 +4522,7 @@
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
-    "manualNote": "Prosenten er et ønske, ikke en multiplikator: ±10 endrer anstrengelsen (RPE ±1), ±20 ett sett, ±30 to sett – alltid innenfor regelgrensene og bare for kommende økter.",
+    "manualNote": "KYDON-regel, ikke vitenskapelig vurdert: ±10 endrer anstrengelsen (RPE ±1), ±20 ett sett, ±30 to sett; i utholdenhetsdeler endres varigheten med denne prosenten. Alltid innenfor regelgrensene og bare for kommende økter.",
     "preview": "{{n}} endringer; {{limit}} poster står fordi de er ved regelgrensen.",
     "none": "Ingen endring mulig: alle {{n}} poster er allerede ved regelgrensen.",
     "blocked": "Økning er sperret fordi det er meldt smerter de siste 14 dagene.",
@@ -5542,7 +5542,7 @@
   },
   "ownAdapt": {
     "mark": "Egne grenser, ingen kontrollert regel. Trinnene ±10/20/30 er et endringsønske fra produktkonseptet, ikke en studieregel. Økter fra en regel holder seg innenfor dens intervall; egne økter innenfor grensene du setter – ellers høyst ±30 % rundt den opprinnelig planlagte verdien (tak uten regel).",
-    "manualNote": "Prosenten er et ønske, ikke en multiplikator: ±10 endrer repetisjoner med én, ±20 ett sett, ±30 to sett; intervaller endrer repetisjonene, rene varighetsøkter minuttene. Bare for kommende datoer.",
+    "manualNote": "KYDON-regel, ikke vitenskapelig vurdert: ±10 endrer repetisjoner med én, ±20 ett sett, ±30 to sett; intervaller endrer repetisjonene, rene varighetsøkter minuttene med denne prosenten. Bare for kommende datoer.",
     "boundsTitle": "Egne grenser per posisjon",
     "boundsNote": "Står feltet tomt, gjelder taket uten regel (±{{pct}} % rundt den opprinnelige verdien). Grensene lagres sammen med planen.",
     "min": "min.",

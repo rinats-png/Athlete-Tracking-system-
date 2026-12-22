@@ -4522,7 +4522,7 @@
     },
     "useSuggestion": "Visa förslag ({{pct}} %)",
     "manual": "Egen önskan",
-    "manualNote": "Procenten är en önskan, ingen multiplikator: ±10 ändrar ansträngningen (RPE ±1), ±20 ett set, ±30 två set – alltid inom regelgränserna och bara för kommande pass.",
+    "manualNote": "KYDON-regel, inte vetenskapligt granskad: ±10 ändrar ansträngningen (RPE ±1), ±20 ett set, ±30 två set; i uthållighetsdelar ändras tiden med den procentsatsen. Alltid inom regelgränserna och bara för kommande pass.",
     "preview": "{{n}} ändringar; {{limit}} poster står kvar eftersom de är vid regelgränsen.",
     "none": "Ingen ändring möjlig: alla {{n}} poster är redan vid sin regelgräns.",
     "blocked": "Att öka är spärrat eftersom smärta rapporterats de senaste 14 dagarna.",
@@ -5542,7 +5542,7 @@
   },
   "ownAdapt": {
     "mark": "Egna gränser, ingen granskad regel. Stegen ±10/20/30 är en ändringsönskan från produktkonceptet, inte en studieregel. Pass från en regel stannar inom dess intervall; egna pass inom de gränser du sätter – annars högst ±30 % kring det ursprungligen planerade värdet (tak utan regel).",
-    "manualNote": "Procenten är en önskan, ingen multiplikator: ±10 ändrar repetitionerna med en, ±20 ett set, ±30 två set; intervaller ändrar repetitionerna, rena tidspass minuterna. Endast för kommande datum.",
+    "manualNote": "KYDON-regel, inte vetenskapligt granskad: ±10 ändrar repetitionerna med en, ±20 ett set, ±30 två set; intervaller ändrar repetitionerna, rena tidspass minuterna med den procentsatsen. Endast för kommande datum.",
     "boundsTitle": "Egna gränser per position",
     "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna sparas med planen.",
     "min": "min",

@@ -4522,7 +4522,7 @@
     },
     "useSuggestion": "View suggestion ({{pct}} %)",
     "manual": "Your own wish",
-    "manualNote": "The percentage is a wish, not a multiplier: ±10 changes effort (RPE ±1), ±20 one set, ±30 two sets – always within the rule limits and only for upcoming sessions.",
+    "manualNote": "KYDON rule, not scientifically reviewed: ±10 changes effort (RPE ±1), ±20 one set, ±30 two sets; in endurance parts the duration changes by this percentage. Always within the rule limits and only for upcoming sessions.",
     "preview": "{{n}} changes; {{limit}} items stay because they are at the rule limit.",
     "none": "No change possible: all {{n}} affected items are already at their rule limit.",
     "blocked": "Increasing is locked because pain was reported in the last 14 days.",
@@ -5542,7 +5542,7 @@
   },
   "ownAdapt": {
     "mark": "Your own limits, not a reviewed rule. The ±10/20/30 steps are a change request from the product concept, not a study rule. Sessions from a rule stay within its range; your own sessions within the limits you set – otherwise at most ±30% around the originally planned value (cap without a rule).",
-    "manualNote": "The percentage is a request, not a multiplier: ±10 changes reps by one, ±20 one set, ±30 two sets; intervals change the repetitions, duration-only sessions the minutes. Upcoming dates only.",
+    "manualNote": "KYDON rule, not scientifically reviewed: ±10 changes reps by one, ±20 one set, ±30 two sets; intervals change the repetitions, duration-only sessions the minutes by this percentage. Upcoming dates only.",
     "boundsTitle": "Your own limits per item",
     "boundsNote": "If left empty, the cap without a rule applies (±{{pct}}% around the original value). The limits are saved with the plan.",
     "min": "min",

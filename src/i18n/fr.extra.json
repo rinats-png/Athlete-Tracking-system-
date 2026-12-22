@@ -4522,7 +4522,7 @@
     },
     "useSuggestion": "Voir la proposition ({{pct}} %)",
     "manual": "Ton souhait",
-    "manualNote": "Le pourcentage est un souhait, pas un multiplicateur : ±10 change l'effort (RPE ±1), ±20 une série, ±30 deux séries – toujours dans les limites des règles et seulement pour les séances à venir.",
+    "manualNote": "Règle KYDON, non vérifiée scientifiquement : ±10 change l’effort (RPE ±1), ±20 une série, ±30 deux séries ; dans les parties d’endurance, la durée change de ce pourcentage. Toujours dans les limites des règles et seulement pour les séances à venir.",
     "preview": "{{n}} modifications ; {{limit}} éléments restent, car ils sont à la limite.",
     "none": "Aucune modification possible : les {{n}} éléments sont déjà à la limite de leur règle.",
     "blocked": "L'augmentation est bloquée, car une douleur a été signalée ces 14 derniers jours.",
@@ -5542,7 +5542,7 @@
   },
   "ownAdapt": {
     "mark": "Tes propres limites, pas une règle vérifiée. Les paliers ±10/20/30 sont une demande de modification issue du concept produit, pas une règle d’étude. Les séances issues d’une règle restent dans sa plage ; tes propres séances dans les limites que tu fixes – sinon au plus ±30 % autour de la valeur prévue au départ (plafond sans règle).",
-    "manualNote": "Le pourcentage est un souhait, pas un multiplicateur : ±10 change les répétitions d’une unité, ±20 une série, ±30 deux séries ; les intervalles changent les répétitions, les séances en durée seule les minutes. Uniquement pour les dates à venir.",
+    "manualNote": "Règle KYDON, non vérifiée scientifiquement : ±10 change les répétitions d’une unité, ±20 une série, ±30 deux séries ; les intervalles changent les répétitions, les séances en durée seule les minutes de ce pourcentage. Uniquement pour les dates à venir.",
     "boundsTitle": "Tes limites par position",
     "boundsNote": "Laissé vide, le plafond sans règle s’applique (±{{pct}} % autour de la valeur d’origine). Les limites sont enregistrées avec le plan.",
     "min": "min",

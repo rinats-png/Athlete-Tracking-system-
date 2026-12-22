@@ -8,8 +8,9 @@ import { blockWeek } from '@/domain/trainingBlock'
  * bibliothek §7).
  *
  * Grundsätze, die hier technisch durchgesetzt werden:
- *  - ±10/20/30 % ist ein WUNSCH, kein Multiplikator: er wählt, welche eine
- *    Stellgröße sich bewegt (Anstrengung, Sätze, Dauer), nie alle zugleich;
+ *  - ±10/20/30 % ist ein Wunsch: er wählt, welche eine Stellgröße sich bewegt
+ *    (Anstrengung, Sätze, Dauer), nie alle zugleich. Nur die Dauer wird mit
+ *    der Prozentzahl gerechnet;
  *  - jede neue Dosis bleibt in den Grenzen der Methodenregel der Position —
  *    was die Grenze sprengen würde, bleibt unverändert;
  *  - nur künftige, nicht erledigte Einheiten; Entlastungswochen bleiben;
@@ -21,6 +22,7 @@ import { blockWeek } from '@/domain/trainingBlock'
  * Literaturregel; sie steht in docs/training-engine.md und gehört zum Review.
  */
 
+// Stufen, 3 Tage, 2 Rückmeldungen, 14 Tage, Mittel 2 und 4: Festlegungen von KYDON ohne Studienbeleg.
 export type IntentPct = -30 | -20 | -10 | 10 | 20 | 30
 export const INTENT_STEPS: IntentPct[] = [-30, -20, -10, 10, 20, 30]
 

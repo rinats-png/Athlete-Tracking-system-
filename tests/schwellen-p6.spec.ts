@@ -14,6 +14,9 @@ import { recentLastSets } from '../src/domain/progression'
 
 const LANGS = ['de', 'en', 'es', 'fr', 'nl', 'sv', 'da', 'nb']
 
+/** Kennzeichnung eigener Regeln. */
+const RULE: Record<string, string> = { de: 'KYDON-Regel, nicht wissenschaftlich geprüft:', en: 'KYDON rule, not scientifically reviewed:', es: 'Regla de KYDON, sin revisión científica:', fr: 'Règle KYDON, non vérifiée scientifiquement :', nl: 'KYDON-regel, niet wetenschappelijk getoetst:', sv: 'KYDON-regel, inte vetenskapligt granskad:', da: 'KYDON-regel, ikke videnskabeligt gennemgået:', nb: 'KYDON-regel, ikke vitenskapelig vurdert:' }
+
 /** Text eines Schlüssels aus Grund- oder Zusatzdatei der Sprache; `undefined`, wenn er fehlt. */
 function text(lang: string, key: string): string | undefined {
   for (const file of [`src/i18n/${lang}.json`, `src/i18n/${lang}.extra.json`]) {
@@ -71,10 +74,9 @@ test.describe('Vorschlag 8: Schwerpunkt ohne Einheiten je Woche', () => {
   })
 
   test('alle Sprachen: kein Umfang, eigene Regel benannt, Messzahl statt Beleg', () => {
-    const rule: Record<string, string> = { de: 'KYDON-Regel, nicht wissenschaftlich geprüft:', en: 'KYDON rule, not scientifically reviewed:', es: 'Regla de KYDON, sin revisión científica:', fr: 'Règle KYDON, non vérifiée scientifiquement :', nl: 'KYDON-regel, niet wetenschappelijk getoetst:', sv: 'KYDON-regel, inte vetenskapligt granskad:', da: 'KYDON-regel, ikke videnskabeligt gennemgået:', nb: 'KYDON-regel, ikke vitenskapelig vurdert:' }
     for (const lang of LANGS) {
       const volume = text(lang, 'emphasis.volume')!
-      expect(volume.startsWith(rule[lang]), lang).toBe(true)
+      expect(volume.startsWith(RULE[lang]), lang).toBe(true)
       expect(volume, lang).not.toMatch(/Sessions/)
       expect(volume, lang).toContain('{{minWeeks}}')
       expect(volume, lang).toContain('{{maxWeeks}}')
@@ -116,4 +118,13 @@ test('Vorschlag 78, Nebenfund: ein Drop-Satz ist nicht der letzte Arbeitssatz', 
   ] }] as never
   // Ohne Arbeitssatz zählt die Einheit nicht.
   expect(recentLastSets('X', blocks, 2)).toEqual([{ day: '2026-10-23', reps: 8 }])
+})
+
+test('Vorschlag 115: alle Sprachen nennen die Dauer-Rechnung als eigene Regel, ohne «kein Multiplikator»', () => {
+  for (const lang of LANGS)
+    for (const key of ['adapt.manualNote', 'ownAdapt.manualNote']) {
+      const note = text(lang, key)!
+      expect(note.startsWith(RULE[lang]), `${lang} ${key}`).toBe(true)
+      expect(note, `${lang} ${key}`).not.toMatch(/multipli[ckq]|vermenigvuldiger/i)
+    }
 })

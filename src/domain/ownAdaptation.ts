@@ -14,8 +14,9 @@ import { SESSION_PART, type Change, type IntentPct, type Proposal } from '@/doma
  * WAS DIE MECHANIK IST — UND WAS NICHT: Die Stufen ±10/20/30 und die Skala
  * 1–5 stammen aus dem Produktkonzept (KYDON Trainingsplan-Gesamtmaster v3,
  * Abschnitt E «±10/20/30 %», §10.4 und §11 «Adaptive Review»), nicht aus einer
- * Studie. Sie sind ein Änderungs-WUNSCH, kein Multiplikator. Welche
- * Stellgröße sich bewegt, ist eine Produktfestlegung von KYDON. Nichts davon
+ * Studie. Sie sind ein Änderungs-WUNSCH; nur reine Dauer-Einheiten rechnen
+ * die Minuten mit der Prozentzahl. Welche Stellgröße sich bewegt, ist eine
+ * Produktfestlegung von KYDON. Nichts davon
  * ist eine Trainingsregel mit Quelle im Sinne von Regel 11; die Anpassung
  * dosiert deshalb nie selbst, sondern bleibt in GRENZEN, die von anderswo
  * kommen:

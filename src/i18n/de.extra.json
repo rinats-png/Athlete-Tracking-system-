@@ -4522,7 +4522,7 @@
     },
     "useSuggestion": "Vorschlag ansehen ({{pct}} %)",
     "manual": "Eigener Wunsch",
-    "manualNote": "Die Prozentzahl ist ein Wunsch, kein Multiplikator: ±10 ändert die Anstrengung (RPE ±1), ±20 einen Satz, ±30 zwei Sätze – immer nur innerhalb der Regelgrenzen und nur für kommende Einheiten.",
+    "manualNote": "KYDON-Regel, nicht wissenschaftlich geprüft: ±10 ändert die Anstrengung (RPE ±1), ±20 einen Satz, ±30 zwei Sätze; bei Ausdauerteilen ändert sich die Dauer um diese Prozentzahl. Immer nur innerhalb der Regelgrenzen und nur für kommende Einheiten.",
     "preview": "{{n}} Änderungen; {{limit}} Positionen bleiben, weil sie an der Regelgrenze stehen.",
     "none": "Keine Änderung möglich: alle {{n}} betroffenen Positionen stehen schon an der Grenze ihrer Regel.",
     "blocked": "Steigern ist gesperrt, weil in den letzten 14 Tagen Schmerzen gemeldet wurden.",
@@ -5542,7 +5542,7 @@
   },
   "ownAdapt": {
     "mark": "Eigene Grenzen, keine geprüfte Regel. Die Stufen ±10/20/30 sind ein Änderungswunsch aus dem Produktkonzept, keine Studienregel. Einheiten aus einer Regel bleiben in deren Spanne; eigene Einheiten in den Grenzen, die du festlegst – sonst höchstens ±30 % um den ursprünglich geplanten Wert (Kappung ohne Regel).",
-    "manualNote": "Die Prozentzahl ist ein Wunsch, kein Multiplikator: ±10 ändert Wiederholungen um eins, ±20 einen Satz, ±30 zwei Sätze; Intervalle ändern die Wiederholungen, reine Dauer-Einheiten die Minuten. Nur für kommende Termine.",
+    "manualNote": "KYDON-Regel, nicht wissenschaftlich geprüft: ±10 ändert Wiederholungen um eins, ±20 einen Satz, ±30 zwei Sätze; Intervalle ändern die Wiederholungen, reine Dauer-Einheiten die Minuten um diese Prozentzahl. Nur für kommende Termine.",
     "boundsTitle": "Eigene Grenzen je Position",
     "boundsNote": "Leer gelassen gilt die Kappung ohne Regel (±{{pct}} % um den ursprünglichen Wert). Die Grenzen werden mit dem Plan gespeichert.",
     "min": "min.",

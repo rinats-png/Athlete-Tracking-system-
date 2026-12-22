@@ -4522,7 +4522,7 @@
     },
     "useSuggestion": "Voorstel bekijken ({{pct}} %)",
     "manual": "Eigen wens",
-    "manualNote": "Het percentage is een wens, geen vermenigvuldiger: ±10 verandert de inspanning (RPE ±1), ±20 één set, ±30 twee sets – altijd binnen de regelgrenzen en alleen voor komende sessies.",
+    "manualNote": "KYDON-regel, niet wetenschappelijk getoetst: ±10 verandert de inspanning (RPE ±1), ±20 één set, ±30 twee sets; bij duuronderdelen verandert de duur met dit percentage. Altijd binnen de regelgrenzen en alleen voor komende sessies.",
     "preview": "{{n}} wijzigingen; {{limit}} posities blijven, omdat ze op de regelgrens staan.",
     "none": "Geen wijziging mogelijk: alle {{n}} posities staan al op de grens van hun regel.",
     "blocked": "Verhogen is geblokkeerd, omdat er in de laatste 14 dagen pijn is gemeld.",
@@ -5542,7 +5542,7 @@
   },
   "ownAdapt": {
     "mark": "Eigen grenzen, geen gecontroleerde regel. De stappen ±10/20/30 zijn een wijzigingswens uit het productconcept, geen studieregel. Sessies uit een regel blijven binnen het bereik ervan; eigen sessies binnen de grenzen die jij vastlegt – anders hooguit ±30% rond de oorspronkelijk geplande waarde (begrenzing zonder regel).",
-    "manualNote": "Het percentage is een wens, geen vermenigvuldiger: ±10 verandert de herhalingen met één, ±20 één set, ±30 twee sets; intervallen veranderen de herhalingen, sessies met alleen duur de minuten. Alleen voor komende data.",
+    "manualNote": "KYDON-regel, niet wetenschappelijk getoetst: ±10 verandert de herhalingen met één, ±20 één set, ±30 twee sets; intervallen veranderen de herhalingen, sessies met alleen duur de minuten met dit percentage. Alleen voor komende data.",
     "boundsTitle": "Eigen grenzen per positie",
     "boundsNote": "Leeg gelaten geldt de begrenzing zonder regel (±{{pct}}% rond de oorspronkelijke waarde). De grenzen worden met het plan opgeslagen.",
     "min": "min.",
