@@ -49,7 +49,42 @@ Nachbarwerten nennt die App nur den Bereich.
 Nicht übernommen: alle Konfidenzgrenzen, Ergänzung S1–S3 (gesperrt), Gewichtsklassen (Table 5 und 6 nennen kein
 Alter), eigene Auswertung von OpenPowerlifting (Regel bei gleichem Total offen, verschiebt 49 Werte).
 
+### VO2max gemessen, Laufband: Norwegen (mit Auflage eingebaut, Mittelwert)
+
+Loe et al. 2013 (HUNT3), 10.1371/journal.pone.0064319 mit Korrektur 2013, CC BY 4.0, Table 2. Erstlesung C01 §4.1, Zweitlesung
+`ausdauer.json`, blinde Lesung `hunt3_vo2max.csv`: 12 Zeilen, Mittel, SD und n in allen drei Lesungen gleich (die Zuordnung, die im
+Vergleich der blinden Lesung offen blieb, macht das Übernahmeskript für jede verwendete Zelle).
+
+| Punkt | Quelle | App | Urteil |
+|---|---|---|---|
+| Verfahren | Laufband, Stufen bis zur Ausbelastung, Atemgase | Laufband oder Fahrrad, wird gefragt | nur bei Angabe «Laufband» |
+| Ausbelastung | Kriterien angegeben | nicht erfasst | Hinweis am Vergleich |
+| Versuche, Einheit | einer; ml/kg/min | einer; ml/kg/min | passt |
+| Statistik | Mittelwert ± SD | – | nur Abstand zum Mittel, kein gerechnetes Perzentil |
+| Alter | 20–29 bis 60–69, 70+ | – | wie Quelle; 70+ endet bei 90 (Altersspanne der Stichprobe) |
+| Gruppe, n | gesunde Erwachsene; n je Zelle | Bevölkerung | n je Zelle, nie «3816» |
+
+### VO2max gemessen, Fahrrad: Niederlande, 55–75 Jahre (mit Auflage eingebaut, Orientierung)
+
+Houtkamp et al. 2026 (AMCOHF), 10.1007/s00421-025-05978-w, CC BY 4.0, Table 2. Erstlesung C01 §4.3, Zweitlesung `ausdauer.json`,
+blinde Lesung `amcohf_cpet.csv`: 8 Zeilen, 54 Werte gleich. Gesperrt und ausgelassen: Frauen 60–64 P75, Männer 70–75 P97.
+Nur bei Angabe «Fahrrad». Orientierung statt Stufe, weil die Perzentile Modellwerte bei mittlerer Grösse und Masse sind.
+
+**Abweichung von der Einbauliste:** Sie nennt für das Fahrrad auch LowLands (10.1007/s00421-021-04596-6, 10–59 Jahre) und Fussballprofis
+(10.5114/biolsport.2025.144406). Beide fehlen: LowLands gibt nur Gleichungen her, zwei Grenzkurven sind gesperrt, eine aus der
+Gleichung gerechnete Zahl wäre keine gelesene Zelle; bei den Profis ist die Übertragung auf andere Fussballer nicht belegt.
+Wer unter 55 auf dem Fahrrad misst, bekommt deshalb keinen Vergleich.
+
 ## Bestehende Vergleiche berichtigt
+
+### Auswahl: Abweichung und fehlende Angabe
+
+Zwei Fehler in `referenceSelection.ts`, beim Einbau der VO2max gefunden und behoben:
+
+- Ein vermerkter Abbruch oder eine Protokollabweichung schloss den Vergleich nur aus, wenn die Norm eine Protokollfassung verlangt.
+  Jetzt gilt das auch, wenn sie ein Messverfahren verlangt.
+- Fehlte nur Geschlecht oder Alter, nannte die App als Grund ein anderes Verfahren oder eine zurückgezogene Norm. Jetzt nennt sie die
+  fehlende Angabe.
 
 ### Special Judo Fitness Test: Altersgrenze 21
 

@@ -119,7 +119,8 @@ test('Alter: Geburtstag, Schaltjahr, Zukunft, unvollständig, Bereichsende', () 
     selectReferences(SJFT, values, { sex: 'male', ageYears: age, disciplineIds: ['judo'] })
   expect(sjft(20).primary?.comparison.entry.ageMax).toBe(20)
   expect(sjft(22).primary?.comparison.entry.ageMin).toBe(22)
-  for (const values of [{ sjft_index: 12 }, { totalThrows: 27 }]) expect([sjft(21, values).all, sjft(21, values).gap]).toEqual([[], 'age_open'])
+  const beide: Record<string, number>[] = [{ sjft_index: 12 }, { totalThrows: 27 }]
+  for (const values of beide) expect([sjft(21, values).all, sjft(21, values).gap]).toEqual([[], 'age_open'])
 })
 
 test('Auswahl ist von der Dateireihenfolge unabhängig', () => {

@@ -2133,5 +2133,9 @@
   "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted. The source does not separate conventional and sumo stance.": "Registros de competición de powerlifting, no la población general; una misma persona puede aparecer varias veces. Vale solo para un máximo de una repetición realmente levantado. La fuente no separa la posición convencional y la sumo.",
   "Powerlifting without supportive equipment, competition entries: squat": "Powerlifting sin equipamiento de apoyo, registros de competición: sentadilla",
   "Powerlifting without supportive equipment, competition entries: bench press": "Powerlifting sin equipamiento de apoyo, registros de competición: press de banca",
-  "Powerlifting without supportive equipment, competition entries: deadlift": "Powerlifting sin equipamiento de apoyo, registros de competición: peso muerto"
+  "Powerlifting without supportive equipment, competition entries: deadlift": "Powerlifting sin equipamiento de apoyo, registros de competición: peso muerto",
+  "Healthy adults in Norway, treadmill (HUNT3)": "Adultos sanos en Noruega, cinta de correr (HUNT3)",
+  "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": "Medido en cinta de correr hasta el agotamiento. La aplicación no comprueba si llegaste al agotamiento; parar demasiado pronto da un valor demasiado bajo.",
+  "Adults aged 55 to 75 in the Netherlands, cycle ergometer": "Adultos de 55 a 75 años en los Países Bajos, cicloergómetro",
+  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Valores de un modelo para una persona de estatura y masa corporal medianas, medidos en cicloergómetro hasta el agotamiento. Si tu estatura o tu peso difieren claramente, el percentil encaja peor."
 }

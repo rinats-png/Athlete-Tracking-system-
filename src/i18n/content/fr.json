@@ -2133,5 +2133,9 @@
   "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted. The source does not separate conventional and sumo stance.": "Entrées de compétition en force athlétique, pas la population générale ; une même personne peut apparaître plusieurs fois. Vaut uniquement pour un maximum d'une répétition réellement soulevé. La source ne distingue pas les positions conventionnelle et sumo.",
   "Powerlifting without supportive equipment, competition entries: squat": "Force athlétique sans équipement de soutien, entrées de compétition : squat",
   "Powerlifting without supportive equipment, competition entries: bench press": "Force athlétique sans équipement de soutien, entrées de compétition : développé couché",
-  "Powerlifting without supportive equipment, competition entries: deadlift": "Force athlétique sans équipement de soutien, entrées de compétition : soulevé de terre"
+  "Powerlifting without supportive equipment, competition entries: deadlift": "Force athlétique sans équipement de soutien, entrées de compétition : soulevé de terre",
+  "Healthy adults in Norway, treadmill (HUNT3)": "Adultes en bonne santé en Norvège, tapis roulant (HUNT3)",
+  "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": "Mesuré sur tapis roulant jusqu'à l'épuisement. L'application ne vérifie pas si tu as atteint l'épuisement ; un arrêt trop précoce donne une valeur trop basse.",
+  "Adults aged 55 to 75 in the Netherlands, cycle ergometer": "Adultes de 55 à 75 ans aux Pays-Bas, ergocycle",
+  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Valeurs de modèle pour une personne de taille et de masse médianes, mesurées sur ergocycle jusqu'à l'épuisement. Si ta taille ou ton poids s'en écarte nettement, le percentile convient moins bien."
 }

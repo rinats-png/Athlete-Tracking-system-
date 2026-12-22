@@ -2133,5 +2133,9 @@
   "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted. The source does not separate conventional and sumo stance.": "Konkurrenceresultater fra styrkeløft, ikke den generelle befolkning; samme person kan optræde flere gange. Gælder kun et reelt løftet énrepetitionsmaksimum. Kilden skelner ikke mellem konventionel og sumo.",
   "Powerlifting without supportive equipment, competition entries: squat": "Styrkeløft uden støtteudstyr, konkurrenceresultater: squat",
   "Powerlifting without supportive equipment, competition entries: bench press": "Styrkeløft uden støtteudstyr, konkurrenceresultater: bænkpres",
-  "Powerlifting without supportive equipment, competition entries: deadlift": "Styrkeløft uden støtteudstyr, konkurrenceresultater: dødløft"
+  "Powerlifting without supportive equipment, competition entries: deadlift": "Styrkeløft uden støtteudstyr, konkurrenceresultater: dødløft",
+  "Healthy adults in Norway, treadmill (HUNT3)": "Raske voksne i Norge, løbebånd (HUNT3)",
+  "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": "Målt på løbebånd til udmattelse. Appen kontrollerer ikke, om du var udmattet; stopper du for tidligt, bliver værdien for lav.",
+  "Adults aged 55 to 75 in the Netherlands, cycle ergometer": "Voksne fra 55 til 75 år i Nederlandene, cykelergometer",
+  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": "Modelværdier for en person med median højde og kropsmasse, målt på cykelergometer til udmattelse. Afviger din højde eller vægt tydeligt, passer percentilen dårligere."
 }

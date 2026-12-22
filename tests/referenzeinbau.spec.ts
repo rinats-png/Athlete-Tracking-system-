@@ -146,6 +146,53 @@ test.describe('Kraftdreikampf (van den Hoek et al. 2024)', () => {
   })
 })
 
+test.describe('VO2max gemessen (HUNT3 Laufband, AMCOHF Fahrrad)', () => {
+  const VO2 = 'vo2max_ergospirometry'
+  const wert = (vo2max_ml_kg_min: number) => ({ vo2max_ml_kg_min })
+  const laeufer = (alter: number | null, over: Partial<SubjectContext> = {}) => person(null, null, alter, { method: 'treadmill', ...over })
+  const radler = (alter: number | null, over: Partial<SubjectContext> = {}) => person(null, null, alter, { method: 'cycle_ergometer', ...over })
+
+  test('Laufband: nur der Abstand zum Mittel, kein Rang und keine Stufe', () => {
+    const sel = selectReferences(VO2, wert(54.4 * 1.1), laeufer(25))
+    expect([sel.all.map((c) => c.ruleId), sel.primary, sel.percentile, sel.gap]).toEqual([['vo2max-hunt3-male-20-29'], null, null, 'mean_only'])
+    const { comparison, level } = sel.all[0]
+    expect([Math.round(comparison.percentFromMean!), comparison.percentile, comparison.sdFromMean, level]).toEqual([10, null, null, null])
+    // n je Zelle, nie die Gesamtzahl aus dem Titel der Arbeit.
+    expect(eintraege('vo2max-hunt3-').map((e) => e.source.n)).not.toContain(3816)
+    expect(comparison.entry.source.n).toBe(199)
+    expect(comparison.entry.source.study).toContain('Korrektur 2013')
+  })
+
+  test('Fahrrad: Perzentil zur Orientierung, gesperrte Zellen fehlen', () => {
+    const sel = selectReferences(VO2, wert(36.2), radler(57))
+    expect([sel.all[0].ruleId, sel.all[0].comparison.orientationPercentile, sel.primary, sel.gap]).toEqual(['vo2max-amcohf-male-55-59', 50, null, 'orientation_only'])
+    const frau = regel('vo2max-amcohf-female-60-64')
+    expect([frau.percentileAnchors, frau.withheldAnchors]).toEqual([[3, 10, 25, 50, 90, 97], [75]])
+    // Der gesperrte Wert 32,6 läge zwischen P50 und P90: dort steht nur der Bereich.
+    expect(selectReferences(VO2, wert(32.6), radler(62, { sex: 'female' })).all[0].comparison.percentileRange).toEqual({ from: 50, to: 90 })
+    const mann = regel('vo2max-amcohf-male-70-75')
+    expect([mann.percentileAnchors, mann.withheldAnchors]).toEqual([[3, 10, 25, 50, 75, 90], undefined])
+  })
+
+  test('Altersgrenzen, Verfahren und fehlende Angaben', () => {
+    const wen = (s: SubjectContext) => selectReferences(VO2, wert(40), s).all.map((c) => c.ruleId)[0] ?? null
+    expect([19, 20, 69, 70, 90, 91].map((a) => wen(laeufer(a)))).toEqual([
+      null, 'vo2max-hunt3-male-20-29', 'vo2max-hunt3-male-60-69', 'vo2max-hunt3-male-70plus', 'vo2max-hunt3-male-70plus', null,
+    ])
+    expect([54, 55, 75, 76].map((a) => wen(radler(a)))).toEqual([null, 'vo2max-amcohf-male-55-59', 'vo2max-amcohf-male-70-75', null])
+    keinVergleich(VO2, wert(40), [
+      ['auf dem Fahrrad, 30 Jahre: das Laufband passt nicht', radler(30), 'other_method'],
+      ['Verfahren nicht angegeben', laeufer(30, { method: null }), 'no_method'],
+      ['Abweichung vermerkt', laeufer(30, { protocolDeviated: true }), 'protocol_deviation'],
+      ['ohne Geschlecht', laeufer(30, { sex: null }), 'no_sex'],
+      ['ohne Alter', laeufer(null), 'no_age'],
+    ])
+    // Laufband und Fahrrad stehen nie nebeneinander.
+    expect(selectReferences(VO2, wert(30), radler(65)).all.every((c) => c.ruleId.startsWith('vo2max-amcohf-'))).toBe(true)
+    expect(selectReferences(VO2, wert(30), laeufer(65)).all.every((c) => c.ruleId.startsWith('vo2max-hunt3-'))).toBe(true)
+  })
+})
+
 // --- In der Oberfläche ---------------------------------------------------------
 
 test('Ergebnis Kniebeuge: Perzentil, Quelle, Lizenz, Hinweis und Prüfstand stehen beim Vergleich', async ({ page }) => {

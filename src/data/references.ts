@@ -169,7 +169,7 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
   {
     subject: 'FRIEND-Register, Fahrradergometer (Kaminsky et al. 2016)',
     reason:
-      'Belegt sind nur die Dekaden 20–29 und 70–79. Eine Fortschreibung dazwischen ergäbe 14 % Abfall je Dekade, die Arbeit berichtet rund 10 % — die eigene Rechnung widerspräche also der Quelle. Ausserdem bildet in dieser App kein Radtest die VO2max, sondern Leistung in Watt.',
+      'Belegt sind nur die Dekaden 20–29 und 70–79. Eine Fortschreibung dazwischen ergäbe 14 % Abfall je Dekade, die Arbeit berichtet rund 10 % — die eigene Rechnung widerspräche also der Quelle. Für die gemessene VO2max auf dem Fahrrad gilt nur Houtkamp et al. 2026 (55–75 Jahre).',
   },
   {
     subject: 'Griffkraft Erwachsene: nur Orientierung',

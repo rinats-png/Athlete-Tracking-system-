@@ -8538,5 +8538,21 @@
   "Powerlifting without supportive equipment, competition entries: squat": {
     "en": "Powerlifting without supportive equipment, competition entries: squat",
     "de": "Kraftdreikampf ohne unterstützende Ausrüstung, Wettkampfeinträge: Kniebeuge"
+  },
+  "Adults aged 55 to 75 in the Netherlands, cycle ergometer": {
+    "en": "Adults aged 55 to 75 in the Netherlands, cycle ergometer",
+    "de": "Erwachsene von 55 bis 75 Jahren in den Niederlanden, Fahrradergometer"
+  },
+  "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.": {
+    "en": "Model values for a person of median height and body mass, measured on a cycle ergometer to exhaustion. If your height or weight differs clearly, the percentile fits less well.",
+    "de": "Modellwerte für eine Person mittlerer Grösse und Masse, auf dem Fahrrad bis zur Ausbelastung gemessen. Weichen Grösse oder Gewicht bei dir deutlich ab, passt das Perzentil weniger gut."
+  },
+  "Healthy adults in Norway, treadmill (HUNT3)": {
+    "en": "Healthy adults in Norway, treadmill (HUNT3)",
+    "de": "Gesunde Erwachsene in Norwegen, Laufband (HUNT3)"
+  },
+  "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.": {
+    "en": "Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.",
+    "de": "Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert."
   }
 }

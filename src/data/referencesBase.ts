@@ -41,6 +41,10 @@ export const BINDUNG: Record<string, Bindung> = {
   kdk_kniebeuge: 'stufe',
   kdk_bankdruecken: 'stufe',
   kdk_kreuzheben: 'stufe',
+  // HUNT3 (Loe et al. 2013), Laufband: nur Mittelwert und Streuung freigegeben.
+  vo2_laufband: 'mittelwert',
+  // AMCOHF (Houtkamp et al. 2026), Fahrrad: Modellwerte bei mittlerer Grösse und Masse.
+  vo2_fahrrad: 'orientierung',
 }
 
 /**
