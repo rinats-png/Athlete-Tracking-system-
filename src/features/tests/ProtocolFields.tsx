@@ -102,6 +102,9 @@ export function ProtocolFields({
           onChange={(e) => onChange({ abortReason: e.target.value })}
           className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
         />
+        <span className="mt-1 block text-[11px] text-ink-muted" data-testid="abort-no-health">
+          {t('prep.abortNoHealth')}
+        </span>
       </label>
     </div>
   )

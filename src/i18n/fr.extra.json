@@ -1307,7 +1307,7 @@
       "empty": "Rien d'enregistré pour l'instant.",
       "scale": "0 = rien, 3 = fort. Ce que tu ne touches pas compte comme non enregistré.",
       "legend": "{{from}} à {{to}} · les tirets sont des jours sans entrée",
-      "safety": "En cas d'évanouissement, de confusion, de vomissements persistants, de palpitations ou de douleurs fortes : une aide médicale — pas cette application. Cet avis figure toujours ici ; l'application ne lit pas tes entrées pour décider de l'afficher."
+      "safety": "En cas de douleur dans la poitrine, d'essoufflement, d'évanouissement, de confusion, de vomissements persistants, de palpitations ou de douleurs fortes : les secours ou une aide médicale — pas cette application. Cet avis figure toujours ici ; l'application ne lit pas tes entrées pour décider de l'afficher."
     },
     "cycle": {
       "title": "Cycle",
@@ -1564,7 +1564,8 @@
       "peak": "Semaine de pic",
       "show": "Jour J",
       "post": "Après compétition"
-    }
+    },
+    "age": "Règle KYDON, non vérifiée scientifiquement : La peak week n’est disponible qu’à partir de 18 ans. Sans date de naissance, la section reste fermée. Les entrées existantes restent lisibles et supprimables."
   },
   "coachPlan": {
     "title": "Ton palier : {{tier}}",
@@ -2105,7 +2106,10 @@
       "lossAbove2": "plus de 2 % de la masse corporelle",
       "gi": "Troubles digestifs {{score}} sur 3",
       "source": "Fourchettes selon Thomas et al. (2016) et Jeukendrup (2014) ; 90 g/h supposent des mélanges glucose-fructose et une accoutumance. Taux de sudation et seuil de 2 % selon Sawka et al. (2007, ACSM). L'urine et l'eau respiratoire ne sont pas déduites.",
-      "feel": "Énergie pendant la séance : {{score}} sur 5"
+      "feel": "Énergie pendant la séance : {{score}} sur 5",
+      "gainOnly": "Prise de masse {{gain}} %",
+      "gain": "Taux de sudation {{rate}} l/h, prise de masse {{gain}} %",
+      "gainWarning": "Règle KYDON, non vérifiée scientifiquement : Le {{day}}, tu as pris du poids pendant la séance ; ne bois pas plus que nécessaire. En cas de vomissements, de fort mal de tête ou de confusion, appelle les secours."
     },
     "weight": {
       "title": "Plage de poids",
@@ -2122,7 +2126,9 @@
       "max": "Plage jusqu'à (% par semaine)",
       "unit": "%",
       "clear": "Supprimer la plage",
-      "note": "Tu fixes la plage toi-même, par exemple avec ton entraîneuse ou ton conseil en nutrition. KYDON n'en propose aucune. Une remarque n'apparaît que lorsque deux semaines de suite se situent du même côté."
+      "note": "Tu fixes la plage toi-même, par exemple avec ton entraîneuse ou ton conseil en nutrition. KYDON n'en propose aucune. Une remarque n'apparaît que lorsque deux semaines de suite se situent du même côté.",
+      "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, il n’y a pas de plage de poids. Parle des questions de poids avec tes parents et un médecin.",
+      "fastLoss": "Règle KYDON, non vérifiée scientifiquement : Perdre plus de 1 % par semaine, c’est beaucoup. Parle d’abord à un médecin du sport ou à un professionnel de la nutrition."
     },
     "rule": {
       "title": "Règle de ta discipline",
@@ -2275,7 +2281,8 @@
           "what": "Peut améliorer la performance lors d'efforts intenses d'environ une demi-minute à dix minutes.",
           "limits": "Des fourmillements de la peau sont fréquents. L'effet se construit sur des semaines, pas sur un jour."
         }
-      }
+      },
+      "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche aucune information sur les substances visant à améliorer la performance. Parles-en avec tes parents et un médecin."
     },
     "tournament": {
       "title": "Journée de tournoi : entre les combats",
@@ -2736,7 +2743,7 @@
         "evidenced": "Appuyé par tes données",
         "hint": "Un indice, pas un diagnostic"
       },
-      "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical.",
+      "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON ne signale un bond de volume qu’à partir de 30 km par semaine et plus de 30 % d’augmentation. En dessous, aucune alerte.",
       "period": "Période",
       "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
       "form": {
@@ -2871,22 +2878,22 @@
       "easy_too_hard": {
         "lead": "Tes sorties faciles ne sont",
         "accent": "pas faciles",
-        "text": "{{above}} sorties faciles sur {{total}} dépassaient la zone 2, soit à partir de {{zone3}} battements par minute. Ce qui semble facile est souvent déjà la zone moyenne."
+        "text": "{{above}} sorties faciles sur {{total}} dépassaient la zone 2, soit à partir de {{zone3}} battements par minute. Règle KYDON, non vérifiée scientifiquement : KYDON estime ce qui est facile d’après l’allure, la longueur et le nom."
       },
       "volume_jump": {
         "lead": "Ton volume a",
         "accent": "bondi",
-        "text": "La dernière semaine dépassait de {{pct}} pour cent la moyenne précédente : {{km}} km. Beaucoup de coureurs remarquent les grands écarts avant que le corps ne suive."
+        "text": "La dernière semaine dépassait de {{pct}} pour cent la moyenne précédente : {{km}} km. Règle KYDON, non vérifiée scientifiquement : Après un tel bond, surveille de plus près tes douleurs."
       },
       "hard_too_hard": {
         "lead": "Les séances dures sont",
         "accent": "au seuil",
-        "text": "{{above}} séances dures sur {{total}} ont atteint la fréquence cardiaque au seuil de {{thr}} battements — beaucoup de stimulus pour peu de récupération entre elles."
+        "text": "{{above}} séances dures sur {{total}} ont atteint en moyenne la fréquence cardiaque au seuil de {{thr}} battements. Règle KYDON, non vérifiée scientifiquement : Signalé à partir de 3 séances dures en 12 semaines si au moins la moitié est montée aussi haut."
       },
       "overload": {
         "lead": "Tu es",
         "accent": "très chargé",
-        "text": "La forme est à {{form}} : la fatigue des derniers jours dépasse nettement ta fitness. Une valeur descriptive, pas un verdict."
+        "text": "La forme est à {{form}} : la fatigue des derniers jours dépasse nettement ta fitness. Une valeur descriptive, pas un verdict. Règle KYDON, non vérifiée scientifiquement : Signalé quand la forme est sous −25."
       },
       "progress": {
         "lead": "Ton allure à fréquence cardiaque égale",
@@ -3527,7 +3534,8 @@
       "toBlock": "Vers le bloc actif",
       "pauses": "Ton plan en cours sera mis en pause. Tu le retrouveras sous « Plans en pause » et pourras le reprendre."
     },
-    "openSession": "Séance ouverte : une intention sans dose documentée"
+    "openSession": "Séance ouverte : une intention sans dose documentée",
+    "supervision": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, entraîne-toi seulement avec un encadrement compétent et une technique propre. Pas d’essai maximal sans personne avec toi."
   },
   "block": {
     "eyebrow": "Bloc",
@@ -4521,7 +4529,8 @@
       "fits": "Tes retours ({{n}}) disent : adapté. Pas de proposition nécessaire.",
       "too_easy": "Tes retours ({{n}}) disent : plutôt facile. Proposition : un peu plus dur.",
       "too_hard": "Tes retours ({{n}}) disent : plutôt dur. Proposition : un peu plus facile.",
-      "pain": "Tu as signalé une douleur. Les augmentations sont bloquées ; proposition : un peu plus facile. Si la gêne persiste, consulte un médecin."
+      "pain": "Tu as signalé une douleur. Les augmentations sont bloquées ; proposition : un peu plus facile. Si la gêne persiste, consulte un médecin.",
+      "too_easy_held": "Tes retours ({{n}}) disent : plutôt facile. KYDON ne propose pas d’augmentation ici."
     },
     "useSuggestion": "Voir la proposition ({{pct}} %)",
     "manual": "Ton souhait",
@@ -4543,7 +4552,8 @@
       "durationMin": "Durée (min)"
     },
     "weekShort": "S{{n}}",
-    "sessionsOfWeek": "Séances de la semaine {{n}}"
+    "sessionsOfWeek": "Séances de la semaine {{n}}",
+    "painUnknown": "Règle KYDON, non vérifiée scientifiquement : Les douleurs signalées sur d’autres appareils ne sont pas visibles ici. N’augmente pas si tu as eu des douleurs ces 14 derniers jours."
   },
   "setlog": {
     "invalid": "{{field}} : uniquement de {{min}} à {{max}}. Rien n’a été modifié, la série reste ouverte.",
@@ -6619,7 +6629,12 @@
     "cameraEstimate": "Le comptage par caméra est une estimation qui n’a pas été vérifiée par comptage vidéo. Vérifie le nombre après chaque série.",
     "cameraManual": "Sans caméra : compose ta séance et saisis-la à la main",
     "noMethod": "méthode de mesure non indiquée",
-    "compareIf": "Comparaison possible avec : {{groups}} — à condition que la méthode de mesure et l'exécution correspondent à la source."
+    "compareIf": "Comparaison possible avec : {{groups}} — à condition que la méthode de mesure et l'exécution correspondent à la source.",
+    "heat": "Règle KYDON, non vérifiée scientifiquement : Reporte ce test en cas de forte chaleur. En cas de confusion due à la chaleur, arrêter immédiatement, refroidir et appeler les secours.",
+    "warningSigns": "Règle KYDON, non vérifiée scientifiquement : Arrête immédiatement en cas de douleur dans la poitrine, d’essoufflement inhabituel, de palpitations ou de sensation de malaise. En cas d’évanouissement ou si cela ne passe pas vite, appelle les secours.",
+    "groupWarning": "Règle KYDON, non vérifiée scientifiquement : Toute personne ayant de la fièvre, une infection ou des symptômes ne passe pas de test maximal aujourd’hui. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demander d’abord un avis médical. Arrêter immédiatement en cas de douleur dans la poitrine, d’essoufflement, de palpitations, de vertiges ou de douleur ; appeler les secours en cas d’évanouissement ou si cela ne passe pas vite.",
+    "abortNoHealth": "N’indique pas de données de santé, par exemple des symptômes ou des diagnostics.",
+    "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical."
   },
   "retest": {
     "title": "Planifier un nouveau test",
@@ -7338,6 +7353,13 @@
       "save": "Enregistrer le mot de passe",
       "expired": "Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau via « Mot de passe oublié ? » sur l’écran de connexion.",
       "samePassword": "Le nouveau mot de passe doit être différent de l’ancien."
+    }
+  },
+  "nutrition": {
+    "reference": {
+      "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche pas de dépense calorique. Les enfants et les adolescents grandissent encore ; parle des questions d’alimentation avec tes parents et un médecin.",
+      "observedRule": "Règle KYDON, non vérifiée scientifiquement : Estimation grossière avec 7 700 kcal par kg de variation de poids. L’eau, une faible masse grasse ou des repas manquants peuvent la décaler fortement.",
+      "palRule": "Règle KYDON, non vérifiée scientifiquement : Les cinq niveaux sont un classement grossier. Avec beaucoup d’entraînement, tes besoins peuvent être nettement plus élevés."
     }
   }
 }

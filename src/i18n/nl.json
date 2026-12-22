@@ -1462,9 +1462,9 @@
     },
     "reference": {
       "title": "Referentie, geen doel",
-      "why": "Gemeten wint van geschat: het waargenomen verbruik staat vóór het berekende.",
+      "why": "Beide verbruikswaarden zijn schattingen. Die uit je invoer staat voorop, die uit de formule ernaast.",
       "observed": "Waargenomen verbruik",
-      "observedMeta": "uit {{days}} dagen inname en {{delta}} kg gewichtsverandering over 28 dagen",
+      "observedMeta": "uit {{days}} dagen met maaltijden en {{delta}} kg verschil tussen de eerste en de laatste week (21 dagen uit elkaar)",
       "observedNeeds": "vereist {{days}} dagen met maaltijden en gewicht aan begin en eind",
       "tdee": "Berekend verbruik",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1479,7 +1479,7 @@
         "1_725": "Zeer actief",
         "1_9": "Extreem actief"
       },
-      "formula": "Basaal metabolisme volgens Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·jaar ± constante. Schattingsfout ongeveer ±{{error}} %. De PAL is zelf opgegeven, niet gemeten.",
+      "formula": "Basaalmetabolisme volgens Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·jaren ± constante. In studies met volwassen sporters lag de formule maar bij ongeveer de helft binnen ±10% van de gemeten waarde (O’Neill et al. 2023, CC BY 4.0). Zie haar als een grove schatting. De PAL is een eigen opgave, geen meting.",
       "noTarget": "Dit is een maatstaf, geen doel. De app zegt niet wat je moet eten."
     },
     "links": {

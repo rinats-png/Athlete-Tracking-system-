@@ -7443,9 +7443,9 @@
     "en": "Record measuring height/location, sun/shade and device.",
     "de": "Messhöhe/Ort, Sonne/Schatten und Gerät dokumentieren."
   },
-  "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.": {
-    "en": "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.",
-    "de": "°C WBGT. Quelldatei nennt >28 °C als in Registerbeschreibung erwähnte ACSM-bezogene Wettkampfverschiebungsgrenze; lokale Regeln haben Vorrang."
+  "°C WBGT. Local rules take precedence.": {
+    "en": "°C WBGT. Local rules take precedence.",
+    "de": "°C WBGT. Lokale Regeln haben Vorrang."
   },
   "Local muscle oxygenation at rest and during exercise.": {
     "en": "Local muscle oxygenation at rest and during exercise.",

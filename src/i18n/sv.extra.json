@@ -1307,7 +1307,7 @@
       "empty": "Inget registrerat ännu.",
       "scale": "0 = inget, 3 = starkt. Det du inte trycker på räknas som inte registrerat.",
       "legend": "{{from}} till {{to}} · streck är dagar utan post",
-      "safety": "Vid svimning, förvirring, ihållande kräkningar, hjärtklappning eller starka smärtor: sök läkarhjälp — inte den här appen. Den här upplysningen står alltid här; appen läser inte dina poster för att avgöra om den ska visas."
+      "safety": "Vid bröstsmärta, andnöd, svimning, förvirring, ihållande kräkningar, hjärtklappning eller starka smärtor: ring nödnumret eller sök läkarhjälp — inte den här appen. Den här upplysningen står alltid här; appen läser inte dina poster för att avgöra om den ska visas."
     },
     "cycle": {
       "title": "Cykel",
@@ -1564,7 +1564,8 @@
       "peak": "Toppvecka",
       "show": "Tävlingsdag",
       "post": "Efter tävling"
-    }
+    },
+    "age": "KYDON-regel, inte vetenskapligt granskad: Peak week finns först från 18 år. Utan födelsedatum förblir området stängt. Befintliga poster kan fortfarande läsas och raderas."
   },
   "coachPlan": {
     "title": "Din nivå: {{tier}}",
@@ -2105,7 +2106,10 @@
       "lossAbove2": "över 2 % av kroppsvikten",
       "gi": "Mag-tarm {{score}} av 3",
       "source": "Intervall enligt Thomas et al. (2016) och Jeukendrup (2014); 90 g/h förutsätter glukos-fruktosblandningar och tillvänjning. Svetthastighet och 2 %-gränsen enligt Sawka et al. (2007, ACSM). Urin och vatten i utandningsluften är inte fråndragna.",
-      "feel": "Energi under passet: {{score}} av 5"
+      "feel": "Energi under passet: {{score}} av 5",
+      "gainOnly": "Viktökning {{gain}} %",
+      "gain": "Svetthastighet {{rate}} l/h, viktökning {{gain}} %",
+      "gainWarning": "KYDON-regel, inte vetenskapligt granskad: Den {{day}} blev du tyngre under passet; drick inte mer än nödvändigt. Ring nödnumret vid kräkningar, svår huvudvärk eller förvirring."
     },
     "weight": {
       "title": "Viktband",
@@ -2122,7 +2126,9 @@
       "max": "Band till (% per vecka)",
       "unit": "%",
       "clear": "Ta bort band",
-      "note": "Bandet sätter du själv, till exempel med din tränare eller kostrådgivare. KYDON föreslår inget. En flagga visas först när två veckor i rad ligger på samma sida."
+      "note": "Bandet sätter du själv, till exempel med din tränare eller kostrådgivare. KYDON föreslår inget. En flagga visas först när två veckor i rad ligger på samma sida.",
+      "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år eller utan födelsedatum i profilen finns inget viktband. Prata om frågor kring vikt med dina föräldrar och en läkare.",
+      "fastLoss": "KYDON-regel, inte vetenskapligt granskad: Att gå ner mer än 1 % i veckan är mycket. Prata först med idrottsmedicin eller en dietist."
     },
     "rule": {
       "title": "Regel för din gren",
@@ -2275,7 +2281,8 @@
           "what": "Kan förbättra prestationen vid högintensiva ansträngningar på ungefär en halv till tio minuter.",
           "limits": "Stickningar i huden är vanliga. Effekten byggs upp över veckor, inte över en dag."
         }
-      }
+      },
+      "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år eller utan födelsedatum i profilen visar KYDON inga uppgifter om prestationshöjande medel. Prata om det med dina föräldrar och en läkare."
     },
     "tournament": {
       "title": "Tävlingsdag: mellan matcherna",
@@ -2736,7 +2743,7 @@
         "evidenced": "Styrkt av dina data",
         "hint": "En fingervisning, ingen diagnos"
       },
-      "findingNote": "En iakttagelse beskriver vad som syns tydligast i dina data. Den ersätter varken träning eller medicinsk rådgivning.",
+      "findingNote": "En iakttagelse beskriver vad som syns tydligast i dina data. Den ersätter varken träning eller medicinsk rådgivning. KYDON-regel, inte vetenskapligt granskad: KYDON rapporterar ett volymsprång först från 30 km per vecka och mer än 30 % ökning. Därunder ges ingen varning.",
       "period": "Period",
       "sourceNote": "Alla värden räknas ut från dina importerade pass på den här enheten.",
       "form": {
@@ -2871,22 +2878,22 @@
       "easy_too_hard": {
         "lead": "Dina lugna turer är",
         "accent": "inte lugna",
-        "text": "{{above}} av {{total}} lugna turer låg över zon 2, alltså från {{zone3}} slag per minut. Det som känns lugnt är ofta redan mellanområdet."
+        "text": "{{above}} av {{total}} lugna turer låg över zon 2, alltså från {{zone3}} slag per minut. KYDON-regel, inte vetenskapligt granskad: KYDON uppskattar vad som är lugnt utifrån tempo, längd och namn."
       },
       "volume_jump": {
         "lead": "Din volym har",
         "accent": "hoppat",
-        "text": "Förra veckan låg {{pct}} procent över snittet före: {{km}} km. Många löpare märker stora hopp innan kroppen hunnit med."
+        "text": "Förra veckan låg {{pct}} procent över snittet före: {{km}} km. KYDON-regel, inte vetenskapligt granskad: Var extra uppmärksam på besvär efter ett sådant språng."
       },
       "hard_too_hard": {
         "lead": "Hårda pass ligger",
         "accent": "vid tröskeln",
-        "text": "{{above}} av {{total}} hårda pass nådde tröskelpulsen på {{thr}} slag — mycket stimulans med lite vila emellan."
+        "text": "{{above}} av {{total}} hårda pass nådde i snitt tröskelpulsen på {{thr}} slag. KYDON-regel, inte vetenskapligt granskad: Visas från 3 hårda pass på 12 veckor när minst hälften låg så högt."
       },
       "overload": {
         "lead": "Du är",
         "accent": "hårt belastad",
-        "text": "Formen ligger på {{form}}: tröttheten från de senaste dagarna överstiger tydligt din kondition. Ett beskrivande värde, ingen dom."
+        "text": "Formen ligger på {{form}}: tröttheten från de senaste dagarna överstiger tydligt din kondition. Ett beskrivande värde, ingen dom. KYDON-regel, inte vetenskapligt granskad: Visas när formen är under −25."
       },
       "progress": {
         "lead": "Ditt tempo vid samma puls",
@@ -3527,7 +3534,8 @@
       "toBlock": "Till aktivt block",
       "pauses": "Din pågående plan pausas. Du hittar den under ”Pausade planer” och kan återuppta den där."
     },
-    "openSession": "Öppet pass: avsikt utan belagd dos"
+    "openSession": "Öppet pass: avsikt utan belagd dos",
+    "supervision": "KYDON-regel, inte vetenskapligt granskad: Under 18 år ska du bara träna med kunnig tillsyn och ren teknik. Inga maxförsök på egen hand."
   },
   "block": {
     "eyebrow": "Block",
@@ -4521,7 +4529,8 @@
       "fits": "Din återkoppling ({{n}}) säger: lagom. Inget förslag behövs.",
       "too_easy": "Din återkoppling ({{n}}) säger: ganska lätt. Förslag: lite tyngre.",
       "too_hard": "Din återkoppling ({{n}}) säger: ganska tungt. Förslag: lite lättare.",
-      "pain": "Du har rapporterat smärta. Ökningar är spärrade; förslag: lite lättare. Kontakta läkare vid ihållande besvär."
+      "pain": "Du har rapporterat smärta. Ökningar är spärrade; förslag: lite lättare. Kontakta läkare vid ihållande besvär.",
+      "too_easy_held": "Din återkoppling ({{n}}) säger: ganska lätt. KYDON föreslår ingen ökning här."
     },
     "useSuggestion": "Visa förslag ({{pct}} %)",
     "manual": "Egen önskan",
@@ -4543,7 +4552,8 @@
       "durationMin": "Tid (min)"
     },
     "weekShort": "V{{n}}",
-    "sessionsOfWeek": "Pass vecka {{n}}"
+    "sessionsOfWeek": "Pass vecka {{n}}",
+    "painUnknown": "KYDON-regel, inte vetenskapligt granskad: Smärtrapporter från andra enheter syns inte här. Öka inte om du har haft ont de senaste 14 dagarna."
   },
   "setlog": {
     "invalid": "{{field}}: endast {{min}} till {{max}}. Inget har ändrats, setet är fortfarande öppet.",
@@ -6619,7 +6629,12 @@
     "cameraEstimate": "Kameraräkningen är en uppskattning och har inte kontrollerats mot videoräkning. Kontrollera antalet efter varje set.",
     "cameraManual": "Utan kamera: sätt ihop passet själv och registrera för hand",
     "noMethod": "mätmetod inte angiven",
-    "compareIf": "Kan jämföras med: {{groups}} — förutsatt att mätmetod och genomförande stämmer med källan."
+    "compareIf": "Kan jämföras med: {{groups}} — förutsatt att mätmetod och genomförande stämmer med källan.",
+    "heat": "KYDON-regel, inte vetenskapligt granskad: Skjut upp det här testet vid stark värme. Vid förvirring i värmen: avbryt direkt, kyl ner och ring nödnumret.",
+    "warningSigns": "KYDON-regel, inte vetenskapligt granskad: Avbryt direkt vid bröstsmärta, ovanlig andnöd, hjärtklappning eller svimningskänsla. Ring nödnumret vid svimning eller om det inte går över snabbt.",
+    "groupWarning": "KYDON-regel, inte vetenskapligt granskad: Den som har feber, infektion eller besvär gör inget maxtest i dag. Vid hjärtsjukdom, graviditet eller läkares träningsförbud: rådgör med läkare först. Avbryt direkt vid bröstsmärta, andnöd, hjärtklappning, yrsel eller smärta; ring nödnumret vid svimning eller om det inte går över snabbt.",
+    "abortNoHealth": "Ange inga hälsouppgifter, till exempel besvär eller diagnoser.",
+    "notToday": "KYDON-regel, inte vetenskapligt granskad: Testa inte med feber eller infektion. Vid hjärtsjukdom, under graviditet eller om en läkare har förbjudit dig att träna: rådgör med läkare först."
   },
   "retest": {
     "title": "Planera omtest",
@@ -7338,6 +7353,13 @@
       "save": "Spara lösenord",
       "expired": "Länken har gått ut eller har redan använts. Begär en ny via ”Glömt lösenordet?” på inloggningsskärmen.",
       "samePassword": "Det nya lösenordet måste skilja sig från det tidigare."
+    }
+  },
+  "nutrition": {
+    "reference": {
+      "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år eller utan födelsedatum i profilen visar KYDON ingen kaloriförbrukning. Barn och unga växer fortfarande; prata om frågor kring mat med dina föräldrar och en läkare.",
+      "observedRule": "KYDON-regel, inte vetenskapligt granskad: Grov uppskattning med 7700 kcal per kg viktförändring. Vatten, lite kroppsfett eller saknade måltider kan förskjuta den kraftigt.",
+      "palRule": "KYDON-regel, inte vetenskapligt granskad: De fem nivåerna är en grov indelning. Vid mycket träning kan ditt behov vara klart högre."
     }
   }
 }

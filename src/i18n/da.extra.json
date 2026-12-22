@@ -1307,7 +1307,7 @@
       "empty": "Intet registreret endnu.",
       "scale": "0 = intet, 3 = stærkt. Det, du ikke trykker på, gælder som ikke registreret.",
       "legend": "{{from}} til {{to}} · streger er dage uden post",
-      "safety": "Ved besvimelse, forvirring, vedvarende opkastning, hjertebanken eller stærke smerter: lægehjælp — ikke denne app. Denne oplysning står altid her; appen læser ikke dine poster for at afgøre, om den skal vises."
+      "safety": "Ved brystsmerter, åndenød, besvimelse, forvirring, vedvarende opkastning, hjertebanken eller stærke smerter: ring 112 eller søg lægehjælp — ikke denne app. Denne oplysning står altid her; appen læser ikke dine poster for at afgøre, om den skal vises."
     },
     "cycle": {
       "title": "Cyklus",
@@ -1564,7 +1564,8 @@
       "peak": "Topuge",
       "show": "Konkurrencedag",
       "post": "Efter konkurrence"
-    }
+    },
+    "age": "KYDON-regel, ikke videnskabeligt efterprøvet: Peak week findes først fra 18 år. Uden fødselsdato forbliver området lukket. Eksisterende poster kan stadig læses og slettes."
   },
   "coachPlan": {
     "title": "Dit niveau: {{tier}}",
@@ -2105,7 +2106,10 @@
       "lossAbove2": "over 2 % af kropsmassen",
       "gi": "Mave-tarm {{score}} af 3",
       "source": "Spænd efter Thomas et al. (2016) og Jeukendrup (2014); 90 g/t forudsætter glukose-fruktose-blandinger og tilvænning. Svedrate og 2-%-grænsen efter Sawka et al. (2007, ACSM). Urin og vand fra åndedrættet er ikke fratrukket.",
-      "feel": "Energi under træningen: {{score}} af 5"
+      "feel": "Energi under træningen: {{score}} af 5",
+      "gainOnly": "Vægtøgning {{gain}} %",
+      "gain": "Svedrate {{rate}} l/t, masseøgning {{gain}} %",
+      "gainWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den {{day}} blev du tungere under træningen; drik ikke mere end nødvendigt. Ring 112 ved opkastning, stærk hovedpine eller forvirring."
     },
     "weight": {
       "title": "Vægtbånd",
@@ -2122,7 +2126,9 @@
       "max": "Bånd til (% pr. uge)",
       "unit": "%",
       "clear": "Fjern bånd",
-      "note": "Båndet sætter du selv, fx sammen med din træner eller ernæringsrådgiver. KYDON foreslår ikke noget. En bemærkning vises først, når to uger i træk ligger på samme side."
+      "note": "Båndet sætter du selv, fx sammen med din træner eller ernæringsrådgiver. KYDON foreslår ikke noget. En bemærkning vises først, når to uger i træk ligger på samme side.",
+      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år eller uden fødselsdato i profilen findes der intet vægtbånd. Tal med dine forældre og en læge om spørgsmål om vægt.",
+      "fastLoss": "KYDON-regel, ikke videnskabeligt efterprøvet: At tabe mere end 1 % om ugen er meget. Tal først med en idrætslæge eller en ernæringsfaglig person."
     },
     "rule": {
       "title": "Regel for din disciplin",
@@ -2275,7 +2281,8 @@
           "what": "Kan forbedre præstationen ved højintense anstrengelser på cirka et halvt til ti minutter.",
           "limits": "Prikken i huden er almindeligt. Effekten opbygges over uger, ikke over en dag."
         }
-      }
+      },
+      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år eller uden fødselsdato i profilen viser KYDON ingen oplysninger om præstationsfremmende midler. Tal med dine forældre og en læge om det."
     },
     "tournament": {
       "title": "Konkurrencedag: mellem kampene",
@@ -2736,7 +2743,7 @@
         "evidenced": "Understøttet af dine data",
         "hint": "Et fingerpeg, ingen diagnose"
       },
-      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning.",
+      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON melder først et spring i mængden fra 30 km om ugen og mere end 30 % stigning. Derunder er der ingen advarsel.",
       "period": "Periode",
       "sourceNote": "Alle værdier beregnes ud fra dine importerede pas på denne enhed.",
       "form": {
@@ -2871,22 +2878,22 @@
       "easy_too_hard": {
         "lead": "Dine rolige ture er",
         "accent": "ikke rolige",
-        "text": "{{above}} af {{total}} rolige ture lå over zone 2, altså fra {{zone3}} slag i minuttet. Det, der føles roligt, er ofte allerede mellemområdet."
+        "text": "{{above}} af {{total}} rolige ture lå over zone 2, altså fra {{zone3}} slag i minuttet. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON skønner ud fra tempo, længde og navn, hvad der er roligt."
       },
       "volume_jump": {
         "lead": "Din volumen er",
         "accent": "sprunget",
-        "text": "Sidste uge lå {{pct}} procent over gennemsnittet før: {{km}} km. Mange løbere mærker store spring, før kroppen når at følge med."
+        "text": "Sidste uge lå {{pct}} procent over gennemsnittet før: {{km}} km. KYDON-regel, ikke videnskabeligt efterprøvet: Vær ekstra opmærksom på gener efter sådan et spring."
       },
       "hard_too_hard": {
         "lead": "Hårde pas ligger",
         "accent": "ved tærsklen",
-        "text": "{{above}} af {{total}} hårde pas nåede tærskelpulsen på {{thr}} slag — meget stimulus med lidt hvile imellem."
+        "text": "{{above}} af {{total}} hårde pas nåede i gennemsnit tærskelpulsen på {{thr}} slag. KYDON-regel, ikke videnskabeligt efterprøvet: Vises fra 3 hårde træninger på 12 uger, når mindst halvdelen lå så højt."
       },
       "overload": {
         "lead": "Du er",
         "accent": "hårdt belastet",
-        "text": "Formen ligger på {{form}}: trætheden fra de seneste dage overstiger tydeligt din kondition. En beskrivende værdi, ingen dom."
+        "text": "Formen ligger på {{form}}: trætheden fra de seneste dage overstiger tydeligt din kondition. En beskrivende værdi, ingen dom. KYDON-regel, ikke videnskabeligt efterprøvet: Vises ved en form under −25."
       },
       "progress": {
         "lead": "Dit tempo ved samme puls",
@@ -3527,7 +3534,8 @@
       "toBlock": "Til aktiv blok",
       "pauses": "Din igangværende plan sættes på pause. Du finder den under »Planer på pause« og kan fortsætte den der."
     },
-    "openSession": "Åben session: hensigt uden belagt dosis"
+    "openSession": "Åben session: hensigt uden belagt dosis",
+    "supervision": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år må du kun træne med kyndigt opsyn og ren teknik. Ingen maksimale forsøg alene."
   },
   "block": {
     "eyebrow": "Blok",
@@ -4521,7 +4529,8 @@
       "fits": "Dine tilbagemeldinger ({{n}}) siger: passende. Intet forslag nødvendigt.",
       "too_easy": "Dine tilbagemeldinger ({{n}}) siger: lidt let. Forslag: lidt hårdere.",
       "too_hard": "Dine tilbagemeldinger ({{n}}) siger: lidt hårdt. Forslag: lidt lettere.",
-      "pain": "Du har meldt smerter. Øgninger er spærret; forslag: lidt lettere. Ved vedvarende gener, kontakt læge."
+      "pain": "Du har meldt smerter. Øgninger er spærret; forslag: lidt lettere. Ved vedvarende gener, kontakt læge.",
+      "too_easy_held": "Dine tilbagemeldinger ({{n}}) siger: ret let. KYDON foreslår ingen øgning her."
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
@@ -4543,7 +4552,8 @@
       "durationMin": "Varighed (min)"
     },
     "weekShort": "U{{n}}",
-    "sessionsOfWeek": "Pas i uge {{n}}"
+    "sessionsOfWeek": "Pas i uge {{n}}",
+    "painUnknown": "KYDON-regel, ikke videnskabeligt efterprøvet: Smertemeldinger fra andre enheder kan ikke ses her. Øg ikke, hvis du har haft smerter de seneste 14 dage."
   },
   "setlog": {
     "invalid": "{{field}}: kun {{min}} til {{max}}. Intet er ændret, sættet er stadig åbent.",
@@ -6619,7 +6629,12 @@
     "cameraEstimate": "Kameraoptællingen er et skøn og er ikke kontrolleret mod videotælling. Tjek tallet efter hvert sæt.",
     "cameraManual": "Uden kamera: sammensæt selv træningen og registrer i hånden",
     "noMethod": "målemetode ikke angivet",
-    "compareIf": "Kan sammenlignes med: {{groups}} — forudsat at målemetode og udførelse passer til kilden."
+    "compareIf": "Kan sammenlignes med: {{groups}} — forudsat at målemetode og udførelse passer til kilden.",
+    "heat": "KYDON-regel, ikke videnskabeligt efterprøvet: Udskyd denne test i stærk varme. Ved forvirring i varmen: stop straks, afkøl og ring 112.",
+    "warningSigns": "KYDON-regel, ikke videnskabeligt efterprøvet: Stop straks ved brystsmerter, usædvanlig åndenød, hjertebanken eller følelse af at besvime. Ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
+    "groupWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den, der har feber, infektion eller gener, laver ikke maksimaltest i dag. Ved hjertesygdom, graviditet eller lægeligt sportsforbud skal man først tale med en læge. Stop straks ved brystsmerter, åndenød, hjertebanken, svimmelhed eller smerter; ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
+    "abortNoHealth": "Skriv ikke helbredsoplysninger, for eksempel symptomer eller diagnoser.",
+    "notToday": "KYDON-regel, ikke videnskabeligt efterprøvet: Test ikke med feber eller infektion. Ved hjertesygdom, under graviditet eller hvis en læge har forbudt dig at dyrke sport, skal du først tale med en læge."
   },
   "retest": {
     "title": "Planlæg gentest",
@@ -7338,6 +7353,13 @@
       "save": "Gem adgangskode",
       "expired": "Linket er udløbet eller allerede brugt. Bed om et nyt via »Glemt adgangskode?« på login-skærmen.",
       "samePassword": "Den nye adgangskode skal være forskellig fra den tidligere."
+    }
+  },
+  "nutrition": {
+    "reference": {
+      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år eller uden fødselsdato i profilen viser KYDON intet kalorieforbrug. Børn og unge vokser stadig; tal med dine forældre og en læge om spørgsmål om mad.",
+      "observedRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Groft skøn med 7700 kcal pr. kg vægtændring. Vand, lav fedtprocent eller manglende måltider kan forskyde det meget.",
+      "palRule": "KYDON-regel, ikke videnskabeligt efterprøvet: De fem niveauer er en grov inddeling. Med meget træning kan dit behov være klart højere."
     }
   }
 }

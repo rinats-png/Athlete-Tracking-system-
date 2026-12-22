@@ -1462,9 +1462,9 @@
     },
     "reference": {
       "title": "Referanse, ikke mål",
-      "why": "Målt slår anslått: det observerte forbruket står før det beregnede.",
+      "why": "Begge forbrukstallene er anslag. Tallet fra oppføringene dine står først, tallet fra formelen ved siden av.",
       "observed": "Observert forbruk",
-      "observedMeta": "fra {{days}} dagers inntak og {{delta}} kg vektendring over 28 dager",
+      "observedMeta": "fra {{days}} dager med måltider og {{delta}} kg forskjell mellom første og siste uke (21 dagers avstand)",
       "observedNeeds": "krever {{days}} dager med måltider og vekt i start og slutt",
       "tdee": "Beregnet forbruk",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1479,7 +1479,7 @@
         "1_725": "Svært aktiv",
         "1_9": "Ekstremt aktiv"
       },
-      "formula": "Basalmetabolisme etter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. Anslagsfeil rundt ±{{error}} %. PAL er selvrapportert, ikke målt.",
+      "formula": "Hvilestoffskifte etter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier med voksne idrettsutøvere lå formelen bare for omtrent halvparten innenfor ±10 % av målt verdi (O’Neill mfl. 2023, CC BY 4.0). Bruk den som et grovt anslag. PAL er din egen oppgave, ikke en måling.",
       "noTarget": "Dette er en målestokk, ikke et mål. Appen sier ikke hva du skal spise."
     },
     "links": {

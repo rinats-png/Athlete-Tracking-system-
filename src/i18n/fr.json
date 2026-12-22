@@ -1462,9 +1462,9 @@
     },
     "reference": {
       "title": "Référence, pas objectif",
-      "why": "Mesuré bat estimé : la dépense observée passe avant la dépense calculée.",
+      "why": "Les deux dépenses sont des estimations. Celle tirée de tes saisies vient en premier, celle de la formule à côté.",
       "observed": "Dépense observée",
-      "observedMeta": "à partir de {{days}} jours d'apport et {{delta}} kg de variation de poids sur 28 jours",
+      "observedMeta": "à partir de {{days}} jours avec repas et d’un écart de {{delta}} kg entre la première et la dernière semaine (21 jours d’intervalle)",
       "observedNeeds": "nécessite {{days}} jours avec repas et poids au début et à la fin",
       "tdee": "Dépense calculée",
       "tdeeMeta": "MB {{bmr}} kcal × PAL {{pal}}",
@@ -1479,7 +1479,7 @@
         "1_725": "Très actif",
         "1_9": "Extrêmement actif"
       },
-      "formula": "Métabolisme de base selon Mifflin-St Jeor 1990 : 10·kg + 6,25·cm − 5·années ± constante. Erreur d'estimation d'environ ±{{error}} %. Le PAL est auto-déclaré, pas mesuré.",
+      "formula": "Métabolisme de base selon Mifflin-St Jeor 1990 : 10·kg + 6,25·cm − 5·années ± constante. Dans des études sur des sportifs adultes, la formule n’était à ±10 % de la valeur mesurée que pour environ la moitié d’entre eux (O’Neill et al. 2023, CC BY 4.0). Considère-la comme une estimation grossière. Le PAL est déclaré par toi, pas mesuré.",
       "noTarget": "C'est une échelle, pas un objectif. L'app ne dit pas ce que vous devez manger."
     },
     "links": {

@@ -1462,9 +1462,9 @@
     },
     "reference": {
       "title": "Reference, intet mål",
-      "why": "Målt slår skønnet: det observerede forbrug står før det beregnede.",
+      "why": "Begge forbrugstal er skøn. Tallet fra dine poster står forrest, tallet fra formlen ved siden af.",
       "observed": "Observeret forbrug",
-      "observedMeta": "fra {{days}} dages indtag og {{delta}} kg vægtændring over 28 dage",
+      "observedMeta": "ud fra {{days}} dage med måltider og {{delta}} kg forskel mellem første og sidste uge (21 dages afstand)",
       "observedNeeds": "kræver {{days}} dage med måltider og vægt i start og slutning",
       "tdee": "Beregnet forbrug",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1479,7 +1479,7 @@
         "1_725": "Meget aktiv",
         "1_9": "Ekstremt aktiv"
       },
-      "formula": "Basalstofskifte efter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. Skønsfejl omkring ±{{error}} %. PAL er selvangivet, ikke målt.",
+      "formula": "Hvilestofskifte efter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier med voksne idrætsudøvere lå formlen kun for omkring halvdelen inden for ±10 % af den målte værdi (O’Neill m.fl. 2023, CC BY 4.0). Brug den som et groft skøn. PAL er din egen oplysning, ikke en måling.",
       "noTarget": "Det er en målestok, ikke et mål. Appen siger ikke, hvad du skal spise."
     },
     "links": {

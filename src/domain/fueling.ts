@@ -1,4 +1,5 @@
 import { rollingMean, toDay } from '@/domain/diary'
+import { isKnownAdult } from './minor'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredDiaryEntry, StoredDiarySession } from '@/lib/store/localStore'
 
@@ -36,7 +37,7 @@ import type { StoredDiaryEntry, StoredDiarySession } from '@/lib/store/localStor
  * die Grenzen in Minuten sind die Übersetzung dieser App.
  */
 
-export const FUELING_VERSION = '1.0.0'
+export const FUELING_VERSION = '1.1.0'
 
 export type LoadLevel = 'light' | 'moderate' | 'high' | 'very_high'
 
@@ -166,7 +167,23 @@ export function recentFueling(diary: StoredDiaryEntry[], today: string, days = 2
     )
 }
 
+/**
+ * Wog die Person nach einer Einheit am jüngsten gewogenen Tag mehr als davor?
+ * `rows` steht jüngste zuerst. KYDON-Regel, nicht wissenschaftlich geprüft;
+ * Kleidung oder Essen können die Zunahme auch erklären.
+ */
+export function latestSessionGain(rows: SessionFueling[]): string | null {
+  const day = rows.find((r) => r.massLossPct != null)?.day
+  return day != null && rows.some((r) => r.day === day && r.massLossPct != null && r.massLossPct < 0) ? day : null
+}
+
 // --- Gewichtsband ------------------------------------------------------------
+
+/**
+ * KYDON-Hausregel, eigene Setzung: 1 % je Woche wie der Vorgabewert
+ * `weightChangePctWeek` im Cockpit. Nur Warnung, keine Freigabe darunter.
+ */
+export const FAST_LOSS_PCT_WEEK = 1
 
 /**
  * Wöchentliche Gewichtsänderung in Prozent der Körpermasse: 7-Tage-Mittel
@@ -240,6 +257,8 @@ const weightRateOutsideTarget: InsightRule = {
   cooldownDays: 14,
   requires: 'nutrition',
   evaluate: (ctx) => {
+    // Schutzregel (KYDON, nicht wissenschaftlich geprüft): kein Hinweis zum Gewicht unter 18 oder bei unbekanntem Alter.
+    if (!isKnownAdult(ctx.profile.birthDate, ctx.today)) return []
     const band = ctx.nutrition.weightRateBand
     if (!band) return []
     const thisWeek = weeklyWeightRate(ctx.diary, ctx.today)

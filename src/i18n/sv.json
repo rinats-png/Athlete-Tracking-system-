@@ -1462,9 +1462,9 @@
     },
     "reference": {
       "title": "Referens, inget mål",
-      "why": "Uppmätt slår uppskattat: den observerade förbrukningen står före den beräknade.",
+      "why": "Båda förbrukningsvärdena är uppskattningar. Det från dina poster står först, det från formeln bredvid.",
       "observed": "Observerad förbrukning",
-      "observedMeta": "från {{days}} dagars intag och {{delta}} kg viktförändring över 28 dagar",
+      "observedMeta": "från {{days}} dagar med måltider och {{delta}} kg skillnad mellan första och sista veckan (21 dagar emellan)",
       "observedNeeds": "kräver {{days}} dagar med måltider och vikt i början och slutet",
       "tdee": "Beräknad förbrukning",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1479,7 +1479,7 @@
         "1_725": "Mycket aktiv",
         "1_9": "Extremt aktiv"
       },
-      "formula": "Basalmetabolism enligt Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. Skattningsfel omkring ±{{error}} %. PAL är självskattad, inte uppmätt.",
+      "formula": "Basalomsättning enligt Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier av vuxna idrottare låg formeln bara för ungefär hälften inom ±10 % av det uppmätta värdet (O’Neill m.fl. 2023, CC BY 4.0). Se den som en grov uppskattning. PAL är en egen uppgift, ingen mätning.",
       "noTarget": "Det är en måttstock, inget mål. Appen säger inte vad du ska äta."
     },
     "links": {

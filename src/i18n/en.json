@@ -1462,9 +1462,9 @@
     },
     "reference": {
       "title": "Reference, not a target",
-      "why": "Measured beats estimated: the observed expenditure comes before the computed one.",
+      "why": "Both expenditure figures are estimates. The one from your entries comes first, the one from the formula next to it.",
       "observed": "Observed expenditure",
-      "observedMeta": "from {{days}} days of intake and {{delta}} kg weight change over 28 days",
+      "observedMeta": "from {{days}} days with meals and a difference of {{delta}} kg between the first and last week (21 days apart)",
       "observedNeeds": "needs {{days}} days with meals and weight at start and end",
       "tdee": "Computed expenditure",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1479,7 +1479,7 @@
         "1_725": "Very active",
         "1_9": "Extremely active"
       },
-      "formula": "BMR by Mifflin-St Jeor 1990: 10·kg + 6.25·cm − 5·years ± constant. Estimation error about ±{{error}} %. The PAL is self-reported, not measured.",
+      "formula": "Basal metabolic rate after Mifflin-St Jeor 1990: 10·kg + 6.25·cm − 5·years ± constant. In studies of adult athletes the formula was within ±10% of the measured value for only about half of them (O’Neill et al. 2023, CC BY 4.0). Treat it as a rough estimate. PAL is self-reported, not measured.",
       "noTarget": "This is a yardstick, not a target. The app does not say what you should eat."
     },
     "links": {
