@@ -44,7 +44,7 @@ Mindestzahl je Gruppe. Massstab ist, wie weit der wahre Rang eines geschätzten 
 - 120 entspricht zugleich dem Minimum je Untergruppe, das in der Labormedizin für Referenzgrenzen ohne Verteilungsannahme gilt
   ([Übersicht zu CLSI EP28](https://pmc.ncbi.nlm.nih.gov/articles/PMC10932992/)). Die übrigen Grenzen sind **unsere Setzung** nach der Formel, keine Norm.
 - Das Konzept in [EIGENE-REFERENZDATENBANK.md](../EIGENE-REFERENZDATENBANK.md) §6 schlägt strenger 120 für alle Angaben und 400 für P10/P90 vor. Jede Gruppe
-  trägt deshalb das Feld `hausvorschlag` (`keine`, `quartile`, `p10p90`). Welche Grenze für die Anzeige gilt, entscheidet der Betreiber.
+  trägt deshalb das Feld `hausvorschlag` (`keine`, `quartile`, `p10p90`). Welche Grenze für die Anzeige gilt, hat der Betreiber am 22.12.2026 entschieden (Nachtrag 11).
 - Unter 50 wird nichts berechnet, nur die Zahl genannt. Gruppen werden nicht nachträglich zusammengelegt.
 
 ## 5. Unsicherheit
@@ -273,3 +273,18 @@ Griffkraft Irland (`Handgrip_Avg`) ist das Mittel beider Hände. KYDON wertet je
 - Der Vergleich der Zeithälften gilt für den Median und beide Quartile.
 - Auf Häufungen an runden Grenzwerten prüfen, je Schule oder Verein, soweit die Datei sie nennt.
 - Verbands-Altersklassen sind nur verwendbar, wenn KYDON sie zuordnen kann.
+
+**11, 22.12.2026, Entscheid des Betreibers, Ergebnisse bekannt** ([Wortlaut](../../masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md)). Ersetzt die Übergabegrenzen aus Nachtrag 6 und 9:
+
+| Personen | `hausvorschlag` | Darstellung |
+|---|---|---|
+| unter 30 | `keine` | nur persönlicher Vergleich |
+| 30–49 | `orientierung` | Orientierungswert mit Hinweis auf die kleine Stichprobe, keine Note, keine Ampel, kein Rang |
+| 50–119 | `median` | Median und relative Abweichung |
+| 120–199 | `quartile` | zusätzlich Quartile |
+| 200–399 | `p10p90` | zusätzlich P10 und P90 |
+| ab 400 | `p5p95` | zusätzlich P5 und P95 |
+
+- Die Mindestzahlen aus §4 passen dazu und bleiben. Neu ist nur der Orientierungswert für 30 bis 49 Personen: Median (Typ 7) mit Intervall, im eigenen Feld `orientierung`, nicht als `p50`.
+- Jede Person zählt je Gruppe einmal. Wo die Datei keine Kennung hat, steht das im Zurückstellungsgrund oder in den Bedingungen. Gruppen werden nicht zusammengelegt.
+- Alle zurückgestellten Gruppen werden neu bewertet. «Zu wenige Personen» entfällt nur, wo kein anderer Grund besteht. War dieser Grund bisher vorangestellt, werden die fachlichen Gründe aus PRUEFUNG.md eingetragen.
