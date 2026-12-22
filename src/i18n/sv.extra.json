@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Deltagande",
-    "attendanceHint": "Avmarkera den som saknas: personen räknas då varken i schemat eller i framstegen.",
+    "attendanceHint": "Markera den som saknas som frånvarande: personen räknas varken i schemat eller i framstegen och visas separat i rapporten. Avmarkera dem som inte var planerade.",
     "presentOf": "{{present}} av {{total}} deltar",
     "tooMany": "Högst {{max}} deltagare per testdag.",
     "title": "Testdag",
@@ -222,7 +222,21 @@
     "startTime": "Start (klockslag, valfritt)",
     "breakMinutes": "Paus mellan varven (minuter)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Kiosk"
+    "kiosk": "Kiosk",
+    "absent": "Frånvarande",
+    "absentFor": "{{name}} frånvarande",
+    "absentCount": "Frånvarande: {{count}}",
+    "presentCount": "Deltar: {{count}}",
+    "values": "Visa värden",
+    "correct": "Visa och rätta",
+    "skip": "Hoppa över stationen",
+    "unskip": "Mät ändå",
+    "skippedState": "Överhoppad",
+    "openState": "Öppen",
+    "skippedCount": "Överhoppade: {{count}}",
+    "report": "Rapport för testdagen",
+    "reportIntro": "Deltagande och resultat per station.",
+    "reportHint": "Registrerat räknas mot de närvarande utom de överhoppade. Median, bästa och svagaste värde gäller bara de uppmätta."
   },
   "consent": {
     "title": "Samtycke",
@@ -625,7 +639,19 @@
       "unknown_format": "Det här är ingen KYDON-överlämningsfil.",
       "newer_version": "Filen kommer från en nyare version av appen. Uppdatera först.",
       "no_athlete": "Filen innehåller ingen atlet."
-    }
+    },
+    "bulk": {
+      "open": "Lägg till flera",
+      "label": "Ett namn per rad",
+      "duplicates_one": "{{count}} namn förekommer flera gånger eller finns redan. Det får en kod.",
+      "duplicates_other": "{{count}} namn förekommer flera gånger eller finns redan. De får en kod.",
+      "limit": "Högst {{max}} åt gången. Inte med: {{count}}.",
+      "add_one": "Lägg till {{count}} atlet",
+      "add_other": "Lägg till {{count}} atleter",
+      "done_one": "{{count}} atlet tillagd.",
+      "done_other": "{{count}} atleter tillagda."
+    },
+    "importTarget": "Importera för"
   },
   "profile": {
     "title": "Profil",

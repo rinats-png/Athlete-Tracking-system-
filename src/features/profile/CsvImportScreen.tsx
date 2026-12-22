@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { ImportTarget, useImportBlocked } from '@/features/coach/ImportTarget'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import {
   parseCsv,
@@ -30,12 +31,15 @@ export function CsvImportScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { recordResult } = useAppData()
+  const { recordResult, activeAthleteId } = useAppData()
+  const blocked = useImportBlocked()
 
   const [table, setTable] = useState<CsvTable | null>(null)
   const [roles, setRoles] = useState<ColumnRole[]>([])
   const [error, setError] = useState<string | null>(null)
-  const [written, setWritten] = useState<number | null>(null)
+  // Je Zielperson: nach einem Wechsel darf dieselbe Datei für die nächste übernommen werden.
+  const [writtenFor, setWrittenFor] = useState<Record<string, number>>({})
+  const written = writtenFor[activeAthleteId] ?? null
 
   const read = (file: File) => {
     if (importFileTooBig(file.size)) {
@@ -53,14 +57,14 @@ export function CsvImportScreen() {
       setError(null)
       setTable(parsed)
       setRoles(suggestRoles(parsed.headers))
-      setWritten(null)
+      setWrittenFor({})
     })
   }
 
   const preview = table ? previewImport(table, roles) : null
 
   const apply = () => {
-    if (!preview) return
+    if (!preview || blocked) return
     let count = 0
     for (const row of preview.rows) {
       const test = getTest(row.testSlug)
@@ -73,7 +77,7 @@ export function CsvImportScreen() {
       })
       if (result) count++
     }
-    setWritten(count)
+    setWrittenFor((current) => ({ ...current, [activeAthleteId]: count }))
   }
 
   const setRole = (index: number, role: ColumnRole) =>
@@ -92,6 +96,8 @@ export function CsvImportScreen() {
         title={t('csvImport.title')}
         intro={t('csvImport.intro')}
       />
+
+      <ImportTarget />
 
       <Panel>
         <PanelHeader title={t('csvImport.step1')} note={t('csvImport.step1Hint')} />
@@ -217,7 +223,7 @@ export function CsvImportScreen() {
             )}
 
             {written == null ? (
-              <Button className="mt-4" onClick={apply} disabled={preview.rows.length === 0}>
+              <Button className="mt-4" onClick={apply} disabled={preview.rows.length === 0 || blocked}>
                 {t('csvImport.apply')}
               </Button>
             ) : (

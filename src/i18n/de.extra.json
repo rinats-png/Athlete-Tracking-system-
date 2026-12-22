@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Teilnahme",
-    "attendanceHint": "Wer fehlt, abwählen: zählt dann weder im Laufplan noch im Fortschritt.",
+    "attendanceHint": "Wer fehlt, als «abwesend» markieren: zählt weder im Laufplan noch im Fortschritt und steht getrennt im Bericht. Nicht Eingeplante abwählen.",
     "presentOf": "{{present}} von {{total}} nehmen teil",
     "tooMany": "Höchstens {{max}} Teilnehmende je Testtag.",
     "title": "Testtag",
@@ -222,7 +222,21 @@
     "startTime": "Beginn (Uhrzeit, optional)",
     "breakMinutes": "Pause zwischen den Runden (Minuten)",
     "window": "{{start}}–{{end}} Uhr",
-    "kiosk": "Kiosk"
+    "kiosk": "Kiosk",
+    "absent": "Abwesend",
+    "absentFor": "{{name}} abwesend",
+    "absentCount": "Abwesend: {{count}}",
+    "presentCount": "Teilnehmend: {{count}}",
+    "values": "Werte ansehen",
+    "correct": "Ansehen und korrigieren",
+    "skip": "Station auslassen",
+    "unskip": "Doch messen",
+    "skippedState": "Ausgelassen",
+    "openState": "Offen",
+    "skippedCount": "Ausgelassen: {{count}}",
+    "report": "Bericht zum Testtag",
+    "reportIntro": "Teilnahme und Ergebnisse je Station.",
+    "reportHint": "Erfasst zählt gegen die Anwesenden ohne die Ausgelassenen. Median, bester und schwächster Wert gelten nur für die Gemessenen."
   },
   "consent": {
     "title": "Einwilligung",
@@ -625,7 +639,19 @@
       "unknown_format": "Das ist keine Übergabedatei von KYDON.",
       "newer_version": "Die Datei stammt aus einer neueren Fassung der App. Aktualisiere zuerst.",
       "no_athlete": "In der Datei steht kein Athlet."
-    }
+    },
+    "bulk": {
+      "open": "Mehrere aufnehmen",
+      "label": "Ein Name je Zeile",
+      "duplicates_one": "{{count}} Name kommt mehrfach vor oder ist schon vergeben. Er wird mit einer Kennung unterschieden.",
+      "duplicates_other": "{{count}} Namen kommen mehrfach vor oder sind schon vergeben. Sie werden mit einer Kennung unterschieden.",
+      "limit": "Höchstens {{max}} auf einmal. Nicht übernommen: {{count}}.",
+      "add_one": "{{count}} Athlet anlegen",
+      "add_other": "{{count}} Athleten anlegen",
+      "done_one": "{{count}} Athlet angelegt.",
+      "done_other": "{{count}} Athleten angelegt."
+    },
+    "importTarget": "Importieren für"
   },
   "profile": {
     "title": "Profil",

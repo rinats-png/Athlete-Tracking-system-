@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Asistencia",
-    "attendanceHint": "Desmarca a quien falte: no contará en el plan ni en el progreso.",
+    "attendanceHint": "Marca como ausente a quien falte: no cuenta en el plan ni en el progreso y aparece aparte en el informe. Desmarca a quien no estuviera previsto.",
     "presentOf": "Participan {{present}} de {{total}}",
     "tooMany": "Máximo {{max}} participantes por jornada de pruebas.",
     "title": "Jornada de test",
@@ -222,7 +222,21 @@
     "startTime": "Inicio (hora, opcional)",
     "breakMinutes": "Pausa entre rondas (minutos)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Quiosco"
+    "kiosk": "Quiosco",
+    "absent": "Ausente",
+    "absentFor": "{{name}}: ausente",
+    "absentCount": "Ausentes: {{count}}",
+    "presentCount": "Participantes: {{count}}",
+    "values": "Ver valores",
+    "correct": "Ver y corregir",
+    "skip": "Omitir estación",
+    "unskip": "Medir al final",
+    "skippedState": "Omitido",
+    "openState": "Pendiente",
+    "skippedCount": "Omitidos: {{count}}",
+    "report": "Informe de la jornada de test",
+    "reportIntro": "Asistencia y resultados por estación.",
+    "reportHint": "Lo registrado se cuenta sobre los presentes sin los omitidos. La mediana, el mejor y el peor valor se refieren solo a las personas medidas."
   },
   "consent": {
     "title": "Consentimiento",
@@ -625,7 +639,19 @@
       "unknown_format": "Esto no es un archivo de traspaso de KYDON.",
       "newer_version": "El archivo procede de una versión más reciente de la app. Actualiza primero.",
       "no_athlete": "El archivo no contiene ningún atleta."
-    }
+    },
+    "bulk": {
+      "open": "Añadir varios",
+      "label": "Un nombre por línea",
+      "duplicates_one": "{{count}} nombre está repetido o ya existe. Se distinguirá con un identificador.",
+      "duplicates_other": "{{count}} nombres están repetidos o ya existen. Se distinguirán con un identificador.",
+      "limit": "Máximo {{max}} a la vez. No incluidos: {{count}}.",
+      "add_one": "Añadir {{count}} atleta",
+      "add_other": "Añadir {{count}} atletas",
+      "done_one": "{{count}} atleta añadido.",
+      "done_other": "{{count}} atletas añadidos."
+    },
+    "importTarget": "Importar para"
   },
   "profile": {
     "title": "Perfil",

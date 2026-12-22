@@ -19,6 +19,7 @@ import { checkinShareEnabled } from '@/lib/checkinShare'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { fetchLinkedCheckins, type LinkedCheckins } from '@/lib/supabase/checkinShare'
 import { localDay, shiftDay } from '@/domain/diary'
+import { ScrollRegion } from './ScrollRegion'
 
 /**
  * Heute — die Startseite des Trainers (Produktdoktrin §36).
@@ -155,7 +156,7 @@ export function CoachToday() {
                 </Link>
               }
             />
-            <div className="overflow-x-auto px-4 pb-3">
+            <ScrollRegion label={t('coachToday.matrix.title')} className="px-4 pb-3">
               <table className="w-full min-w-[280px] border-separate border-spacing-y-1 text-[12px]">
                 <thead>
                   <tr className="text-ink-muted">
@@ -196,7 +197,7 @@ export function CoachToday() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </Panel>
         )}
 

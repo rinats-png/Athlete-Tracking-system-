@@ -7,8 +7,9 @@ import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
 import { getTest } from '@/data/testCatalog'
-import { ageFromBirthDate } from '@/lib/format'
-import { ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
+import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
+import { clearSkipped } from '@/domain/testDay'
+import { diaryKindOf, type ActiveWorkout } from '@/domain/activeWorkout'
 import {
   bodyWeightAt,
   clearData,
@@ -144,6 +145,7 @@ export interface AppDataValue {
    * unter dem laufenden Ablauf weg.
    */
   addAthlete: (name: string, options?: { activate?: boolean }) => string
+  addAthletes: (names: string[]) => number
   renameAthlete: (id: string, name: string) => void
   /**
    * Beobachtungswerte des aktiven Athleten. Sie tragen KEINEN Score und
@@ -180,7 +182,7 @@ export interface AppDataValue {
    * dieselbe Tagebuch-Einheit.
    */
   workouts: StoredWorkout[]
-  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean }) => void
+  saveWorkout: (workout: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: WorkoutOrigin }) => void
   /** Trainingsblöcke des aktiven Athleten (Training Engine). */
   trainingBlocks: StoredTrainingBlock[]
   /** Eigene Planvorlagen mit Versionen (Trainingsbereich Etappe 12). */
@@ -400,6 +402,30 @@ export interface AppDataValue {
    * geräumt worden war. Trägt den Zeitpunkt der Zweitschrift.
    */
   recoveredAt: string | null
+}
+
+/** Woher eine neue Einheit im Trainingslog stammt, wenn sie nicht dort eingetippt wurde. */
+type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'>
+
+/**
+ * Die Tagebuch-Art einer neuen Einheit: Lauf und Uhr sind Ausdauer, eine
+ * geplante Einheit folgt ihrer Absicht (`/plan/heute?s=<Einheit>`), alles
+ * andere ist Kraft.
+ */
+function originKindOf(blocks: StoredTrainingBlock[], origin: WorkoutOrigin | undefined): 'strength' | 'endurance' {
+  if (origin?.kind === 'run' || origin?.kind === 'clock') return 'endurance'
+  const id = origin?.kind === 'plan' ? new URLSearchParams(origin.path.split('?')[1]).get('s') : null
+  const planned = id ? blocks.flatMap((b) => b.sessions).find((s) => s.id === id) : undefined
+  return planned ? diaryKindOf(planned.primaryIntent) : 'strength'
+}
+
+/**
+ * Ein vom Trainer angelegter Kunde gilt als eingerichtet: seine Angaben kommen
+ * aus dem Profil, nicht aus dem Einstieg.
+ */
+function coachedAthlete(name: string) {
+  const base = emptyAthlete(newId())
+  return { ...base, name: name.trim().slice(0, 120), profile: { ...base.profile, onboardingCompletedAt: new Date().toISOString() } }
 }
 
 const AppDataContext = createContext<AppDataValue | null>(null)
@@ -697,7 +723,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       const view = viewOf(latest())
       const context = {
         bodyWeightKg: bodyWeightAt(view, performedAt),
-        ageYears: ageFromBirthDate(view.profile.birthDate, new Date(performedAt)),
+        ageYears: ageAt(view.profile.birthDate, performedAt),
         sex: view.profile.sex,
       }
       const metrics = deriveMetrics(test, values, context)
@@ -796,14 +822,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // gerenderte: zwei Athleten kurz hintereinander angelegt, und der
         // erste wäre sonst wieder weg.
         const source = latest()
-        const base = emptyAthlete(newId())
-        // Ein vom Trainer angelegter Kunde gilt als eingerichtet: seine
-        // Angaben kommen aus dem Profil, nicht aus dem Einstieg.
-        const athlete = {
-          ...base,
-          name: name.trim().slice(0, 120),
-          profile: { ...base.profile, onboardingCompletedAt: new Date().toISOString() },
-        }
+        const athlete = coachedAthlete(name)
         // Ein neu angelegter Athlet wird sofort der aktive: alles andere wäre
         // ein zusätzlicher Klick für den einzigen sinnvollen nächsten Schritt.
         commitStore({
@@ -812,6 +831,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           activeAthleteId: activate ? athlete.id : source.activeAthleteId,
         })
         return athlete.id
+      },
+      // Mehrfachaufnahme: EIN Schreibvorgang, der aktive Athlet bleibt.
+      addAthletes: (names) => {
+        if (names.length === 0) return 0
+        const source = latest()
+        commitStore({ ...source, athletes: [...source.athletes, ...names.map(coachedAthlete)] })
+        return names.length
       },
       renameAthlete: (id, name) =>
         commitStore({
@@ -932,14 +958,17 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             const previousUnrated = !!previous?.diarySessionId && a.diary.some((e) => e.sessions.some((s) => s.id === previous.diarySessionId && s.rpeNotRecorded))
             const unrated = workout.rpe == null && (opts?.rpeNotRecorded === true || previousUnrated)
             const wantsSession = workout.durationMin != null && (workout.rpe != null || unrated)
+            // Eine bestehende Einheit behält ihre Art; eine neue folgt ihrer
+            // Herkunft (`originKindOf`).
+            const kind = a.diary.flatMap((e) => e.sessions).find((s) => s.id === sessionId)?.kind ?? originKindOf(a.trainingBlocks, opts?.origin)
             // Die alte Tagebuch-Einheit weicht — auch wenn der Tag gewechselt hat.
             let diary = a.diary.map((e) => ({ ...e, sessions: e.sessions.filter((s) => s.id !== sessionId) }))
             if (wantsSession) {
               const existing = diary.find((e) => e.day === workout.day)
               const session: StoredDiarySession =
                 workout.rpe != null
-                  ? { id: sessionId, kind: 'strength', durationMin: workout.durationMin!, rpe: workout.rpe, note: workout.title.slice(0, 200) }
-                  : { id: sessionId, kind: 'strength', durationMin: workout.durationMin!, rpe: null, rpeNotRecorded: true, note: workout.title.slice(0, 200) }
+                  ? { id: sessionId, kind, durationMin: workout.durationMin!, rpe: workout.rpe, note: workout.title.slice(0, 200) }
+                  : { id: sessionId, kind, durationMin: workout.durationMin!, rpe: null, rpeNotRecorded: true, note: workout.title.slice(0, 200) }
               diary = existing
                 ? diary.map((e) => (e.day === workout.day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
                 : [...diary, { id: newId(), day: workout.day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
@@ -1250,6 +1279,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         if (!test) return 0
         const source = latest()
         let written = 0
+        const saved = new Set<string>()
         const athletes = source.athletes.map((athlete) => {
           const input = values[athlete.id]
           if (!input || Object.keys(input).length === 0) return athlete
@@ -1267,7 +1297,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           }
           const context = {
             bodyWeightKg: bodyWeightAt(view, performedAt),
-            ageYears: ageFromBirthDate(athlete.profile.birthDate, new Date(performedAt)),
+            ageYears: ageAt(athlete.profile.birthDate, performedAt),
             sex: athlete.profile.sex,
           }
           const metrics = deriveMetrics(test, input, context)
@@ -1288,8 +1318,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             protocol: EMPTY_PROTOCOL,
             notes: undefined,
             photo: null,
+            deriveVersion: DERIVE_VERSION,
             createdAt: new Date().toISOString(),
           }
+          saved.add(athlete.id)
           result.reference = referenceStampOf(result, ratingContextOf(athlete.profile)) ?? undefined
           written++
           const entry: ValidatedAudit = {
@@ -1308,7 +1340,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             audit: [entry, ...athlete.audit].slice(0, AUDIT_LIMIT),
           }
         })
-        if (athletes.some((a, i) => a !== source.athletes[i])) commitStore({ ...source, athletes })
+        if (athletes.some((a, i) => a !== source.athletes[i])) {
+          commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, performedAt.slice(0, 10)) })
+        }
         return written
       },
       recordKioskResult: (athleteId, testSlug, performedAt, res, conditions) => {
@@ -1326,7 +1360,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }
         const context = {
           bodyWeightKg: bodyWeightAt(view, performedAt),
-          ageYears: ageFromBirthDate(athlete.profile.birthDate, new Date(performedAt)),
+          ageYears: ageAt(athlete.profile.birthDate, performedAt),
           sex: athlete.profile.sex,
         }
         const metrics = deriveMetrics(test, res.values, context)
@@ -1347,6 +1381,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           protocol: { ...EMPTY_PROTOCOL, invalidAttempts: res.invalidIndexes.map((index) => ({ index, reason: '' })) },
           notes: undefined,
           photo: null,
+          deriveVersion: DERIVE_VERSION,
           createdAt: new Date().toISOString(),
         }
         result.reference = referenceStampOf(result, ratingContextOf(athlete.profile)) ?? undefined
@@ -1360,6 +1395,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }
         commitStore({
           ...source,
+          testDays: clearSkipped(source.testDays, new Set([athleteId]), testSlug, performedAt.slice(0, 10)),
           athletes: source.athletes.map((a) =>
             a.id === athleteId
               ? { ...a, results: [result, ...a.results].sort((x, y) => y.performedAt.localeCompare(x.performedAt)), audit: [entry, ...a.audit].slice(0, AUDIT_LIMIT) }
@@ -1406,7 +1442,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           ageYears:
             performedAt === previous.performedAt
               ? previous.ageYears
-              : (ageFromBirthDate(data.profile.birthDate, new Date(performedAt)) ?? previous.ageYears),
+              : (ageAt(data.profile.birthDate, performedAt) ?? previous.ageYears),
           sex: previous.sex,
         }
         const metrics = deriveMetrics(test, values, context)
@@ -1422,6 +1458,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           context: { ...previous.context, ...patch.measurementContext },
           protocol: { ...previous.protocol, ...patch.protocol },
           notes: patch.notes ?? previous.notes,
+          deriveVersion: DERIVE_VERSION,
         }
         next.reference = referenceStampOf(next, ratingContextOf(data.profile)) ?? undefined
 

@@ -9,6 +9,7 @@ import { athleteRows, coachSummary, type AthleteRow } from '@/domain/coach'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/types/domain'
+import { ScrollRegion } from './ScrollRegion'
 
 /**
  * Übersicht für Trainer (§37, §38).
@@ -70,7 +71,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
             </Button>
           }
         />
-        <div className="overflow-x-auto">
+        <ScrollRegion label={t('coachDash.title')}>
           <table className="w-full min-w-[720px] text-[13px]">
             <thead>
               <tr className="border-b border-line text-left text-ink-muted">
@@ -95,7 +96,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
         {visible.length === 0 && (
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('coachDash.noneFlagged')}</p>
         )}

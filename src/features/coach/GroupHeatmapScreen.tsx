@@ -15,6 +15,7 @@ import { OPEN_AXIS_MAX_SCORE, OPEN_AXIS_MIN_REQUIREMENT } from '@/domain/require
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
+import { ScrollRegion } from './ScrollRegion'
 
 /**
  * Gruppen-Heatmap.
@@ -90,7 +91,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
           title={pick(discipline?.name, locale) ?? t('coachDash.heatmap.general')}
           subtitle={t('coachDash.heatmap.athletes', { count: group.athletes.length })}
         />
-        <div className="overflow-x-auto">
+        <ScrollRegion label={pick(discipline?.name, locale) ?? t('coachDash.heatmap.general')}>
           <table className="w-full min-w-[640px] text-[13px]">
             <thead>
               <tr className="border-b border-line text-left text-ink-muted">
@@ -152,7 +153,7 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
               </tr>
             </tfoot>
           </table>
-        </div>
+        </ScrollRegion>
       </Panel>
     </div>
   )

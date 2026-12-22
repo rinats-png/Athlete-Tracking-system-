@@ -127,8 +127,23 @@ export interface StationProgress {
   slug: string
   /** Wie viele Teilnehmer an dieser Station schon einen Wert haben. */
   measured: number
-  /** Wie viele es sein sollten. */
+  /** Wie viele es sein sollten: Anwesende ohne die Ausgelassenen. */
   planned: number
+  /** Ausgelassen und ohne Wert. */
+  skipped: number
+}
+
+type Skips = Pick<StoredTestDay, 'skipped'>
+
+const measuredOn = (results: StoredResult[], slug: string, day: string) =>
+  results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
+
+export type StationState = 'measured' | 'skipped' | 'open'
+
+/** Ein Messwert des Tages geht vor: wer doch gemessen wurde, ist nicht ausgelassen. */
+export function stationState(day: Skips & Pick<StoredTestDay, 'plannedOn'>, athlete: Pick<StoredAthlete, 'id' | 'results'>, slug: string): StationState {
+  if (measuredOn(athlete.results, slug, day.plannedOn)) return 'measured'
+  return (day.skipped ?? []).some((s) => s.athleteId === athlete.id && s.testSlug === slug) ? 'skipped' : 'open'
 }
 
 /**
@@ -140,18 +155,55 @@ export interface StationProgress {
  */
 export function progressOf(day: StoredTestDay, athletes: StoredAthlete[]): StationProgress[] {
   const teilnehmer = athletes.filter((a) => day.athleteIds.includes(a.id))
-  const onDay = (results: StoredResult[], slug: string) =>
-    results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day.plannedOn)
 
-  return day.testSlugs.map((slug) => ({
-    slug,
-    measured: teilnehmer.filter((a) => onDay(a.results, slug)).length,
-    planned: teilnehmer.length,
-  }))
+  return day.testSlugs.map((slug) => {
+    const states = teilnehmer.map((a) => stationState(day, a, slug))
+    const skipped = states.filter((s) => s === 'skipped').length
+    return {
+      slug,
+      measured: states.filter((s) => s === 'measured').length,
+      planned: teilnehmer.length - skipped,
+      skipped,
+    }
+  })
 }
 
-/** Alles gemessen? Grundlage dafür, den Tag abschliessen zu dürfen. */
+/** Alles gemessen oder ausgelassen? Grundlage dafür, den Tag abschliessen zu dürfen. */
 export function isComplete(day: StoredTestDay, athletes: StoredAthlete[]): boolean {
   const progress = progressOf(day, athletes)
-  return progress.length > 0 && progress.every((p) => p.planned > 0 && p.measured === p.planned)
+  return progress.length > 0 && progress.every((p) => p.planned + p.skipped > 0 && p.measured === p.planned)
+}
+
+export type Attendance = 'present' | 'absent' | 'out'
+
+export const attendanceOf = (day: Pick<StoredTestDay, 'athleteIds' | 'absentIds'>, athleteId: string): Attendance =>
+  day.athleteIds.includes(athleteId) ? 'present' : (day.absentIds ?? []).includes(athleteId) ? 'absent' : 'out'
+
+/** Teilnahme setzen. Anwesend und abwesend schliessen sich aus. */
+export function withAttendance(day: StoredTestDay, athleteId: string, next: Attendance): StoredTestDay {
+  const without = (ids: string[] | undefined) => (ids ?? []).filter((id) => id !== athleteId)
+  return {
+    ...day,
+    athleteIds: next === 'present' ? [...without(day.athleteIds), athleteId] : without(day.athleteIds),
+    absentIds: next === 'absent' ? [...without(day.absentIds), athleteId] : without(day.absentIds),
+  }
+}
+
+/** Eine Station für eine Person auslassen oder wieder aufnehmen. */
+export function withSkipped(day: StoredTestDay, athleteId: string, testSlug: string, skip: boolean): StoredTestDay {
+  const rest = (day.skipped ?? []).filter((s) => !(s.athleteId === athleteId && s.testSlug === testSlug))
+  return { ...day, skipped: skip ? [...rest, { athleteId, testSlug }] : rest }
+}
+
+/**
+ * Gemessene sind nicht mehr ausgelassen: die Marke der Testtage dieses Datums
+ * fällt weg, damit eine spätere Korrektur sie nicht wiederbelebt. Unveränderte
+ * Testtage bleiben dieselben Objekte.
+ */
+export function clearSkipped(testDays: StoredTestDay[], athleteIds: ReadonlySet<string>, testSlug: string, plannedOn: string): StoredTestDay[] {
+  return testDays.map((day) => {
+    if (day.plannedOn !== plannedOn) return day
+    const skipped = (day.skipped ?? []).filter((s) => !(s.testSlug === testSlug && athleteIds.has(s.athleteId)))
+    return skipped.length === (day.skipped ?? []).length ? day : { ...day, skipped }
+  })
 }

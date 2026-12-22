@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Attendance",
-    "attendanceHint": "Untick anyone who is absent: they then count neither in the schedule nor in the progress.",
+    "attendanceHint": "Mark anyone missing as absent: they count neither in the schedule nor in the progress and are listed separately in the report. Untick those not planned.",
     "presentOf": "{{present}} of {{total}} taking part",
     "tooMany": "At most {{max}} participants per test day.",
     "title": "Test day",
@@ -222,7 +222,21 @@
     "startTime": "Start (time of day, optional)",
     "breakMinutes": "Break between rounds (minutes)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Kiosk"
+    "kiosk": "Kiosk",
+    "absent": "Absent",
+    "absentFor": "{{name}} absent",
+    "absentCount": "Absent: {{count}}",
+    "presentCount": "Taking part: {{count}}",
+    "values": "View values",
+    "correct": "View and correct",
+    "skip": "Skip station",
+    "unskip": "Measure after all",
+    "skippedState": "Skipped",
+    "openState": "Open",
+    "skippedCount": "Skipped: {{count}}",
+    "report": "Test day report",
+    "reportIntro": "Attendance and results per station.",
+    "reportHint": "Recorded is counted against those present minus those who skipped. Median, best and weakest value cover only the people measured."
   },
   "consent": {
     "title": "Consent",
@@ -625,7 +639,19 @@
       "unknown_format": "This is not a KYDON handover file.",
       "newer_version": "The file comes from a newer version of the app. Update first.",
       "no_athlete": "The file contains no athlete."
-    }
+    },
+    "bulk": {
+      "open": "Add several",
+      "label": "One name per line",
+      "duplicates_one": "{{count}} name is repeated or already in use. It gets an identifier.",
+      "duplicates_other": "{{count}} names are repeated or already in use. They get an identifier.",
+      "limit": "At most {{max}} at a time. Not included: {{count}}.",
+      "add_one": "Add {{count}} athlete",
+      "add_other": "Add {{count}} athletes",
+      "done_one": "{{count}} athlete added.",
+      "done_other": "{{count}} athletes added."
+    },
+    "importTarget": "Import for"
   },
   "profile": {
     "title": "Profile",

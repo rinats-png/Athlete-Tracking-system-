@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Deelname",
-    "attendanceHint": "Vink wie ontbreekt uit: die telt dan niet mee in het schema of de voortgang.",
+    "attendanceHint": "Markeer wie ontbreekt als afwezig: die telt niet mee in het schema of de voortgang en staat apart in het rapport. Vink uit wie niet was ingepland.",
     "presentOf": "{{present}} van {{total}} doen mee",
     "tooMany": "Maximaal {{max}} deelnemers per testdag.",
     "title": "Testdag",
@@ -222,7 +222,21 @@
     "startTime": "Begin (tijdstip, optioneel)",
     "breakMinutes": "Pauze tussen de rondes (minuten)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Kiosk"
+    "kiosk": "Kiosk",
+    "absent": "Afwezig",
+    "absentFor": "{{name}} afwezig",
+    "absentCount": "Afwezig: {{count}}",
+    "presentCount": "Deelnemers: {{count}}",
+    "values": "Waarden bekijken",
+    "correct": "Bekijken en corrigeren",
+    "skip": "Station overslaan",
+    "unskip": "Toch meten",
+    "skippedState": "Overgeslagen",
+    "openState": "Open",
+    "skippedCount": "Overgeslagen: {{count}}",
+    "report": "Rapport van de testdag",
+    "reportIntro": "Deelname en resultaten per station.",
+    "reportHint": "Vastgelegd wordt geteld tegen de aanwezigen zonder wie overslaat. Mediaan, beste en zwakste waarde gelden alleen voor wie gemeten is."
   },
   "consent": {
     "title": "Toestemming",
@@ -625,7 +639,19 @@
       "unknown_format": "Dit is geen KYDON-overdrachtsbestand.",
       "newer_version": "Het bestand komt uit een nieuwere versie van de app. Werk eerst bij.",
       "no_athlete": "Het bestand bevat geen atleet."
-    }
+    },
+    "bulk": {
+      "open": "Meerdere toevoegen",
+      "label": "Eén naam per regel",
+      "duplicates_one": "{{count}} naam komt dubbel voor of bestaat al. Die krijgt een kenmerk.",
+      "duplicates_other": "{{count}} namen komen dubbel voor of bestaan al. Die krijgen een kenmerk.",
+      "limit": "Maximaal {{max}} tegelijk. Niet overgenomen: {{count}}.",
+      "add_one": "{{count}} atleet toevoegen",
+      "add_other": "{{count}} atleten toevoegen",
+      "done_one": "{{count}} atleet toegevoegd.",
+      "done_other": "{{count}} atleten toegevoegd."
+    },
+    "importTarget": "Importeren voor"
   },
   "profile": {
     "title": "Profiel",
