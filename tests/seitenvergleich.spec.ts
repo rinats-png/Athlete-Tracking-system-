@@ -86,6 +86,10 @@ test.describe('505 je Bein: Rechnung', () => {
     expect(judge(runs([...right, [2.46, 2.4]]))).toMatchObject({ verdict: 'left_slower', reversed: true })
     expect(judge(runs([...right, [2.4, 2.5]]))).toMatchObject({ verdict: 'right_slower', reversed: false })
     expect(judge(runs([...right, [2.42, 2.4]]))).toMatchObject({ verdict: 'within_noise', reversed: false })
+    // Mittel null (Kommarest) und ein Mittel unter dem Ableseschritt nennen keine andere Seite.
+    const zero: [number, number][] = [[2.51, 2.49], [2.39, 2.41], [2.36, 2.34], [2.28, 2.3]]
+    expect(judge(runs([...zero, [2.6, 2.4]]))).toMatchObject({ verdict: 'left_slower', reversed: false })
+    expect(judge(runs([...zero.slice(0, 3), [2.28, 2.31], [2.6, 2.4]]))).toMatchObject({ verdict: 'left_slower', reversed: false })
   })
 
   test('eine alte offene Messung verspricht kein späteres Urteil; ein Ausreisser macht vorsichtiger', () => {

@@ -56,6 +56,8 @@ export function sideDifference(results: StoredResult[], result: StoredResult): S
   const earlier = onePerDay(earlierComparable(results, result).filter(sameEquipment), result).flatMap((r) => signed(r) ?? [])
   const limit = detectionLimit(ownScatter(earlier), Infinity, step)
   const verdict = limit == null ? 'open' : !beyond(own, limit) ? 'within_noise' : own > 0 ? 'left_slower' : 'right_slower'
+  // Unter einem Ableseschritt ist das Mittel null (oder nur ein Kommarest).
+  const usual = earlier.length ? earlier.reduce((a, b) => a + b, 0) / earlier.length : 0
   return {
     left: result.values[keys[0]],
     right: result.values[keys[1]],
@@ -63,7 +65,7 @@ export function sideDifference(results: StoredResult[], result: StoredResult): S
     verdict,
     limit,
     missing: Math.max(0, MIN_POINTS_FOR_ERROR - earlier.length),
-    reversed: verdict.endsWith('_slower') && earlier.reduce((a, b) => a + b, 0) * own < 0,
+    reversed: verdict.endsWith('_slower') && beyond(usual, (step ?? 0) * 0.999) && usual * own < 0,
     past: results.some((r) => r.testSlug === result.testSlug && r.performedAt > result.performedAt),
   }
 }
