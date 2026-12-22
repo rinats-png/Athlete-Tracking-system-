@@ -219,7 +219,7 @@ test.describe('Rechnung und Text stimmen überein (alle acht Sprachen)', () => {
     const de = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf-8')).workout.camera.pace as Record<string, string>
     expect(de.concentricLonger).toBe('Hebephase gegenüber Satzbeginn verlängert.')
     expect(de.faster).toBe('Bewegung gegenüber Satzbeginn schneller.')
-    expect(de.romReduced).toBe('Bewegungsumfang reduziert.')
+    expect(de.romReduced).toBe('Bewegungsumfang kleiner.')
     expect(de.within).toBe('Keine eindeutige Veränderung innerhalb der Messunsicherheit.')
     for (const v of Object.values(de)) expect(v).not.toMatch(/Tempoverlust|Ermüd|müde/)
   })
