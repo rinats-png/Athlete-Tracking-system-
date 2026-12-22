@@ -783,15 +783,15 @@
   },
   "flags": {
     "personal_best": "Neue Bestleistung",
-    "personal_best_change": "Neue Bestleistung — vorher {{previous}}, {{changePercent}} %",
-    "significant_improvement": "Deutliche Verbesserung: {{changePercent}} %",
-    "significant_regression": "Deutliche Verschlechterung: {{changePercent}} %",
+    "personal_best_change": "Neue Bestleistung — vorher {{previous}}, {{change}}",
+    "significant_improvement": "Verbesserung über deiner üblichen Schwankung: {{change}}",
+    "significant_regression": "Verschlechterung über deiner üblichen Schwankung: {{change}}",
     "insufficient_data": "Erste Messung dieses Tests",
     "submaximal_effort": "Nicht ausbelastet (RPE {{rpe}})",
     "missing_context": "Angaben unvollständig",
     "outlier": "Ungewöhnlicher Wert — bitte die Messung prüfen",
-    "efficiency_gain": "{{changePercent}} % mehr Leistung bei {{rpeDelta}} Punkten weniger empfundener Anstrengung",
-    "threshold": "Als deutlich gilt eine Veränderung erst, wenn sie grösser ist als deine eigene Messstreuung in diesem Test (1,96 · √2 × typische Abweichung). Dafür braucht es mindestens vier Messungen; vorher wird nichts als Verbesserung oder Verschlechterung gemeldet.",
+    "efficiency_gain": "{{change}} mehr Leistung bei {{rpeDelta}} Punkten weniger empfundener Anstrengung",
+    "threshold": "Genannt wird eine Veränderung erst, wenn sie grösser ist als deine eigene übliche Schwankung in diesem Test. Dafür braucht es mindestens fünf vergleichbare Messungen.",
     "regressionTitle": "Grösste Verschlechterung",
     "regressionNeutral": "Eine Verschlechterung wird hier genauso benannt wie eine Verbesserung. Sie kann viele Gründe haben — Tagesform, Krankheit, ein Trainingsblock mit anderem Schwerpunkt."
   },
@@ -1231,12 +1231,13 @@
     "emptyBody": "Sobald Ergebnisse da sind, erscheint hier die Entwicklung je Test.",
     "observations": "Beobachtungswerte",
     "observationsHint": "Erholung, Umgebung, Sensorik, Körper — erfasst, nicht bewertet.",
-    "withinNoise": "Keine belegte Veränderung",
+    "withinNoise": "Innerhalb deiner Schwankung",
     "noVerdict": "Keine Aussage",
-    "errorBasis": "Dein Messfehler: {{error}} %, belegt ab {{detect}} %",
-    "errorUnknown": "Messfehler noch unbekannt (ab 4 Messungen) – darum weder besser noch schlechter.",
+    "errorBasis": "Erst mehr als {{limit}} Unterschied ist mehr als deine übliche Schwankung.",
+    "errorUnknown": "Deine übliche Schwankung ist ab fünf Messungen bekannt. Bis dahin steht hier weder besser noch schlechter.",
     "deviceOnly": "Nur Messungen auf diesem Gerät: {{device}}. Andere Geräte messen anders und werden nicht verglichen.",
-    "otherProtocol": "Nicht in der Kurve, weil anders gemessen (Methode, Protokoll oder Last): {{count}}. Verglichen wird nur, was unter denselben Bedingungen gemessen wurde."
+    "otherProtocol": "Nicht in der Kurve, weil anders gemessen (Methode, Protokoll oder Last): {{count}}. Verglichen wird nur, was unter denselben Bedingungen gemessen wurde.",
+    "noBasis": "Ob das mehr ist als Schwankung, lässt sich hier nicht sagen."
   },
   "calendar": {
     "eyebrow": "Verlauf",
@@ -1266,22 +1267,9 @@
     "hint": "Der Zähler zählt die erreichten Stufen mit und läuft ab der ersten mit. Die Signaltöne kommen aus der Aufnahme deines Protokolls — einen eigenen Takt gibt die App bewusst nicht vor, sonst wäre es eine andere Belastung unter demselben Namen."
   },
   "change": {
-    "title": "Veränderung",
-    "first": "Das ist deine erste Messung in diesem Test. Ab der zweiten steht hier die Veränderung.",
-    "sincePrevious": "gegenüber der Messung vor {{days}} Tagen",
-    "unknownError": "Wie stark deine Werte in diesem Test von Tag zu Tag schwanken, ist noch nicht bekannt. Ab {{count}} weiteren Messungen kann die App sagen, ob eine Veränderung grösser ist als diese Schwankung.",
-    "verdict": {
-      "better": "Das ist mehr als nötig, um eine echte Veränderung nachzuweisen: bei deiner üblichen Schwankung von {{error}} % in diesem Test (aus {{points}} Messungen) zählt ab {{detectable}} %. Die Verbesserung ist belegt.",
-      "worse": "Das ist mehr als nötig, um eine echte Veränderung nachzuweisen: bei deiner üblichen Schwankung von {{error}} % (aus {{points}} Messungen) zählt ab {{detectable}} %. Der Rückgang liegt also nicht am Messrauschen.",
-      "within_noise": "Zu wenig, um es von deiner üblichen Schwankung zu unterscheiden. Bei {{error}} % Schwankung in diesem Test (aus {{points}} Messungen) wäre eine Veränderung ab {{detectable}} % nachweisbar.",
-      "unknown_error": "Wie stark deine Werte in diesem Test schwanken, ist noch nicht bekannt."
-    },
-    "provenTitle": "Belegte Veränderung",
-    "provenBody": "Das ist mehr als Tagesform. Genau dafür ist der Bericht: die Veränderung mit Streuung, Referenz und Herkunft festgehalten — für dich, deinen Trainer oder den Verein.",
+    "provenBody": "Im Bericht steht die Veränderung mit Grenze, Vergleichsgruppe und Herkunft — für dich, deinen Trainer oder den Verein.",
     "toReport": "Im Bericht festhalten",
-    "toPricing": "Kontingent",
     "noiseAdvantage": "Der Vorteil daran, das zu wissen: wer es nicht weiss, ändert jetzt sein Programm — wegen einer Zahl, die morgen anders aussieht.",
-    "firstProtocol": "Das ist deine erste Messung unter diesen Bedingungen. Frühere Messungen mit anderer Methode, anderem Protokoll oder anderer Last werden nicht verglichen: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = Wert gestiegen",
       "lower_is_better": "Plus = Wert gesunken"
@@ -1348,8 +1336,8 @@
     "ofTwelve": "{{count}} von 12",
     "development": "Entwicklung",
     "developmentHint": "Gezählt wird nur, was über deiner eigenen Schwankung liegt.",
-    "gain": "Grösster belegter Fortschritt: {{test}}, +{{percent}} %.",
-    "drop": "Grösster belegter Rückgang: {{test}}, −{{percent}} %.",
+    "gain": "Grösster Fortschritt über deiner üblichen Schwankung: {{test}}, {{change}}.",
+    "drop": "Grösster Rückgang über deiner üblichen Schwankung: {{test}}, {{change}}.",
     "noGain": "In diesem Jahr liegt keine Veränderung über deiner üblichen Schwankung. Das heisst nicht, dass nichts passiert ist — nur, dass es sich aus diesen Messungen nicht belegen lässt.",
     "withinNoise": "{{count}} weitere Tests haben sich verändert, aber innerhalb deiner üblichen Schwankung.",
     "generalProfile": "Allgemeines Profil",
@@ -1360,12 +1348,12 @@
     "cardFooter": "{{results}} Messungen im Jahr {{year}}",
     "cardCaveat": "Mittel der Perzentile der belegten Achsen. Keine medizinische Aussage und zwischen Sportarten nicht vergleichbar.",
     "cardPrivacy": "Das Bild entsteht auf deinem Gerät und wird nirgends hochgeladen. Was du damit machst, entscheidest du.",
-    "cardSentenceGain": "{{test}}: +{{percent}} % — über die eigene Schwankung hinaus.",
+    "cardSentenceGain": "{{test}}: {{change}} — über die eigene Schwankung hinaus.",
     "cardSentenceNone": "Keine Veränderung über der eigenen Schwankung. Und keine erfunden.",
-    "cardProven": "belegt",
+    "cardProven": "über der Schwankung",
     "cardWithinNoise": "innerhalb der Schwankung",
     "cardProfile": "Profil",
-    "noVerdict": "Bei {{count}} weiteren Tests keine Aussage: dein Messfehler ist dort noch unbekannt (ab 4 Messungen; bei der Reaktionszeit auf demselben Gerät)."
+    "noVerdict": "Bei {{count}} weiteren Tests keine Aussage: Dafür braucht es mindestens fünf vergleichbare Messungen an verschiedenen Tagen."
   },
   "orb": {
     "alt": "Leistungsprofil als Form: Wert {{score}}, aus {{rated}} von {{total}} Achsen mit belegter Referenz.",
@@ -1447,10 +1435,10 @@
     "firstMeasure": "Am {{date}} gemessen — noch keine Vormessung für einen Vergleich.",
     "noTests": "Für diesen Bereich gibt es keine zugeordneten Tests. Die Nachmessung entscheidest du selbst.",
     "verdict": {
-      "better": "Seither um {{amount}} % besser gemessen ({{date}}) — mehr als die eigene Streuung.",
-      "worse": "Seither um {{amount}} % niedriger gemessen ({{date}}) — mehr als die eigene Streuung.",
-      "within_noise": "Seither {{amount}} % Unterschied ({{date}}) — innerhalb der eigenen Streuung, kein belegter Fortschritt.",
-      "unknown_error": "Am {{date}} nachgemessen. Für eine Aussage über die Streuung fehlen noch Messungen.",
+      "better": "Seither {{change}} besser gemessen ({{date}}) — mehr als die eigene Schwankung.",
+      "worse": "Seither {{change}} schlechter gemessen ({{date}}) — mehr als die eigene Schwankung.",
+      "within_noise": "Seither {{change}} Unterschied ({{date}}) — innerhalb der eigenen Schwankung.",
+      "unknown_error": "Am {{date}} nachgemessen: {{change}} Unterschied. Ob das mehr ist als Schwankung, ist noch offen.",
       "first": "Am {{date}} gemessen — noch keine Vormessung für einen Vergleich."
     },
     "notATrainingPlan": "KYDON misst und ordnet ein. Übungen, Sätze und Trainingspläne stehen hier bewusst nicht — der Satz oben ist deiner, die App fügt nichts hinzu und wertet ihn nicht aus.",
@@ -2145,17 +2133,18 @@
     "coverage": "{{measured}} von {{total}} Kerntests",
     "changes": {
       "title": "Veränderungen",
-      "sub": "Gegenüber der Vormessung, geprüft gegen den Messfehler.",
       "all": "Verlauf",
       "none": "Ab der zweiten Messung eines Tests steht hier die Veränderung.",
       "verdict": {
         "better": "über der Messschwankung, besser",
         "worse": "über der Messschwankung, schlechter",
-        "within_noise": "im Rauschen, kein belegter Unterschied",
-        "unknown_error": "Messfehler noch unbekannt",
+        "within_noise": "innerhalb der Messschwankung",
+        "unknown_error": "Messschwankung noch unbekannt",
         "first": "erste Messung"
       },
-      "unsure": "unbelegt"
+      "unsure": "unbelegt",
+      "sub_average": "verglichen mit dem Mittel der vier Messungen davor",
+      "sub_previous": "verglichen mit der Messung davor"
     },
     "gap": {
       "title": "Größte messbare Lücke",

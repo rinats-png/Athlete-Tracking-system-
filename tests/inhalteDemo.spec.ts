@@ -11,14 +11,17 @@ import { openDemo } from './helpers'
  *   70 min × RPE 7 = 490, 45 × 6 = 270, Ruhetag, 80 × 8 = 640,
  *   100 × 8 = 800, Ruhetag, 75 × 7 = 525  →  2725 AU, 5 Einheiten,
  *   7 Check-ins (die Lücke im Tagebuch liegt vor diesem Fenster).
- * Letzter Countermovement Jump der Demo: 42,0 cm.
+ * Countermovement Jump der Demo: 39,4, 41,2 und 42,0 cm. Ein Urteil gibt es ab der
+ * fünften Messung: Die Fälle tragen eine vierte (41,5 cm, vor 30 Tagen) nach.
+ * Mittel der vier: 41,025 cm.
  */
 
 const DAY = 86_400_000
 const dateDe = (d: Date) => new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d)
 
-async function messeCmj(page: Page, cm: string) {
+async function messeCmj(page: Page, cm: string, vorTagen?: number) {
   await page.goto('/tests/countermovement_jump', { waitUntil: 'domcontentloaded' })
+  if (vorTagen) await page.getByLabel('Datum', { exact: true }).fill(new Date(Date.now() - vorTagen * DAY).toISOString().slice(0, 10))
   await page.getByLabel(/Sprunghöhe/).first().fill(cm)
   await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
   await page.waitForURL('**/ergebnis/**')
@@ -52,19 +55,21 @@ test.describe('Wochenrückblick mit Demodaten (H03)', () => {
 
   test('eine neue Messung über der Schwankung erscheint als Fortschritt und zählt mit', async ({ page }) => {
     await openDemo(page)
-    // 48 / 42 − 1 = 14,3 % — mehr als die Schwankung der Demomessungen.
+    // 48 / 41,025 − 1 = 17,0 % — mehr als die Schwankung der Messungen davor.
+    await messeCmj(page, '41.5', 30)
     await messeCmj(page, '48')
     await page.goto('/woche')
     const win = page.getByTestId('week-win')
     await expect(win).toContainText('Countermovement Jump')
-    await expect(win).toContainText('+14,3 %')
-    await expect(win).toContainText(/über der Messschwankung \(ab \d+,\d % belegt\)/)
+    await expect(win).toContainText('+17,0 %')
+    await expect(win).toContainText(/über der Messschwankung \(Grenze \d+,\d\s%\)/)
     await expect(page.getByTestId('week-activity')).toContainText('1 neue Messungen')
   })
 
   test('eine Messung innerhalb der Schwankung gilt nicht als Fortschritt', async ({ page }) => {
     await openDemo(page)
-    // 42,5 / 42 − 1 = 1,2 % — deutlich unter der Schwankung.
+    // 42,5 / 41,025 − 1 = 3,6 % — unter der Schwankung.
+    await messeCmj(page, '41.5', 30)
     await messeCmj(page, '42.5')
     await page.goto('/woche')
     await expect(page.getByTestId('week-win')).toContainText('Diese Woche keine Veränderung über der Messschwankung.')
@@ -90,6 +95,7 @@ test.describe('Montagsbrief mit Demodaten (H04)', () => {
 
   test('Befund nach neuer Messung und Wochenziel aus dem Profil', async ({ page }) => {
     await openDemo(page)
+    await messeCmj(page, '41.5', 30)
     await messeCmj(page, '48')
 
     await page.goto('/profil')
@@ -99,7 +105,7 @@ test.describe('Montagsbrief mit Demodaten (H04)', () => {
     await target.getByLabel('Ziel Last').blur()
 
     await page.goto('/brief')
-    await expect(page.getByTestId('brief-finding')).toContainText(/Countermovement Jump: 14,3 % besser, über der Messschwankung \(belegt ab \d+,\d %\)\./)
+    await expect(page.getByTestId('brief-finding')).toContainText(/Countermovement Jump: 17,0 % besser, über der Messschwankung \(belegt ab \d+,\d %\)\./)
     const plan = page.getByTestId('brief-plan')
     // Fünf Einheiten in den letzten sieben Tagen, 2725 AU.
     await expect(plan).toContainText('Einheiten: 5 von 4 geplanten.')
@@ -130,6 +136,7 @@ test.describe('Leistungsprofil mit Demodaten (V10)', () => {
 
   test('Messungen verändern das Profil: belegte Veränderung und vollständige Abdeckung', async ({ page }) => {
     await openDemo(page)
+    await messeCmj(page, '41.5', 30)
     await messeCmj(page, '48')
     await page.goto('/tests/uchi_komi_fitness_test', { waitUntil: 'domcontentloaded' })
     await page.getByLabel(/Wiederholungen/).first().fill('110')

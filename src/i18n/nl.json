@@ -783,15 +783,15 @@
   },
   "flags": {
     "personal_best": "Nieuw persoonlijk record",
-    "personal_best_change": "Nieuw persoonlijk record — eerder {{previous}}, {{changePercent}} %",
-    "significant_improvement": "Duidelijke verbetering: {{changePercent}} %",
-    "significant_regression": "Duidelijke achteruitgang: {{changePercent}} %",
+    "personal_best_change": "Nieuw persoonlijk record — eerder {{previous}}, {{change}}",
+    "significant_improvement": "Verbetering boven je gebruikelijke variatie: {{change}}",
+    "significant_regression": "Achteruitgang boven je gebruikelijke variatie: {{change}}",
     "insufficient_data": "Eerste meting van deze test",
     "submaximal_effort": "Niet tot het maximum uitgevoerd (RPE {{rpe}})",
     "missing_context": "Details onvolledig",
     "outlier": "Ongewone waarde — controleer de meting",
-    "efficiency_gain": "{{changePercent}} % meer output bij {{rpeDelta}} punten lagere ervaren inspanning",
-    "threshold": "Een verandering geldt pas als duidelijk wanneer ze groter is dan je eigen meetspreiding in deze test (1,96 · √2 × typische afwijking). Daarvoor zijn minstens vier metingen nodig; daarvóór wordt niets als verbetering of achteruitgang gemeld.",
+    "efficiency_gain": "{{change}} meer output bij {{rpeDelta}} punten lagere ervaren inspanning",
+    "threshold": "Een verandering wordt pas genoemd als ze groter is dan je eigen gebruikelijke variatie in deze test. Daarvoor zijn minstens vijf vergelijkbare metingen nodig.",
     "regressionTitle": "Grootste achteruitgang",
     "regressionNeutral": "Een achteruitgang wordt hier net zo benoemd als een verbetering. Ze kan veel oorzaken hebben — dagvorm, ziekte, een trainingsblok met een ander accent."
   },
@@ -1231,12 +1231,13 @@
     "emptyBody": "Zodra resultaten bestaan, verschijnt hier de ontwikkeling per test.",
     "observations": "Observaties",
     "observationsHint": "Herstel, omgeving, sensoren, lichaam — vastgelegd, niet beoordeeld.",
-    "withinNoise": "Geen aangetoonde verandering",
+    "withinNoise": "Binnen je variatie",
     "noVerdict": "Geen uitspraak",
-    "errorBasis": "Jouw meetfout: {{error}} %, aangetoond vanaf {{detect}} %",
-    "errorUnknown": "Meetfout nog onbekend (vanaf 4 metingen) – dus niet beter en niet slechter.",
+    "errorBasis": "Pas een verschil van meer dan {{limit}} is meer dan je gebruikelijke variatie.",
+    "errorUnknown": "Je gebruikelijke variatie is vanaf vijf metingen bekend. Tot dan staat hier geen beter of slechter.",
     "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken.",
-    "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken."
+    "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken.",
+    "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen."
   },
   "calendar": {
     "eyebrow": "Historie",
@@ -1266,22 +1267,9 @@
     "hint": "De teller volgt de bereikte trappen en loopt vanaf de eerste. De signaaltonen komen uit de audio van je protocol — de app zet bewust geen eigen ritme, dat zou een andere belasting onder dezelfde naam zijn."
   },
   "change": {
-    "title": "Verandering",
-    "first": "Dit is je eerste meting in deze test. Vanaf de tweede verschijnt hier de verandering.",
-    "sincePrevious": "ten opzichte van de meting {{days}} dagen geleden",
-    "unknownError": "Hoeveel je waarden in deze test van dag tot dag variëren is nog niet bekend. Na {{count}} metingen meer kan de app zeggen of een verandering die variatie overstijgt.",
-    "verdict": {
-      "better": "Dat is meer dan nodig om een werkelijke verandering vast te stellen: bij je gebruikelijke variatie van {{error}} % in deze test (uit {{points}} metingen) telt het vanaf {{detectable}} %. De verbetering houdt stand.",
-      "worse": "Dat is meer dan nodig om een werkelijke verandering vast te stellen: bij je gebruikelijke variatie van {{error}} % (uit {{points}} metingen) telt het vanaf {{detectable}} %. De daling is dus geen meetruis.",
-      "within_noise": "Te weinig om te onderscheiden van je gebruikelijke variatie. Bij {{error}} % variatie in deze test (uit {{points}} metingen) zou een verandering aantoonbaar zijn vanaf {{detectable}} %.",
-      "unknown_error": "Hoeveel je waarden in deze test variëren is nog niet bekend."
-    },
-    "provenTitle": "Aangetoonde verandering",
-    "provenBody": "Dit is meer dan een goede dag. Daarvoor is het rapport: de verandering vastgelegd met variatie, referentie en herkomst — voor jou, je trainer of de club.",
+    "provenBody": "In het rapport staat de verandering met grens, referentiegroep en herkomst — voor jou, je trainer of de club.",
     "toReport": "In rapport vastleggen",
-    "toPricing": "Bundels",
     "noiseAdvantage": "Het voordeel van dit te weten: wie dit weet, gooit zijn programma niet om — voor een getal dat er morgen anders uitziet.",
-    "firstProtocol": "Dit is je eerste meting onder deze omstandigheden. Eerdere metingen met een andere methode, een ander protocol of een andere last worden niet vergeleken: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = waarde gestegen",
       "lower_is_better": "Plus = waarde gedaald"
@@ -1348,8 +1336,8 @@
     "ofTwelve": "{{count}} van 12",
     "development": "Ontwikkeling",
     "developmentHint": "Alleen wat je eigen variatie overstijgt, wordt geteld.",
-    "gain": "Grootste vastgestelde winst: {{test}}, +{{percent}} %.",
-    "drop": "Grootste vastgestelde daling: {{test}}, −{{percent}} %.",
+    "gain": "Grootste winst boven je gebruikelijke variatie: {{test}}, {{change}}.",
+    "drop": "Grootste daling boven je gebruikelijke variatie: {{test}}, {{change}}.",
     "noGain": "Geen verandering dit jaar overstijgt je gebruikelijke variatie. Dat betekent niet dat er niets is gebeurd — alleen dat deze metingen het niet kunnen vaststellen.",
     "withinNoise": "{{count}} verdere tests veranderden, maar binnen je gebruikelijke variatie.",
     "generalProfile": "Algemeen profiel",
@@ -1360,12 +1348,12 @@
     "cardFooter": "{{results}} metingen in {{year}}",
     "cardCaveat": "Gemiddelde van de percentielen van de gedocumenteerde assen. Geen medische uitspraak en niet vergelijkbaar tussen sporten.",
     "cardPrivacy": "De afbeelding wordt op je apparaat gemaakt en nergens geüpload. Wat je ermee doet, is aan jou.",
-    "cardSentenceGain": "{{test}}: +{{percent}} % — boven je eigen variatie.",
+    "cardSentenceGain": "{{test}}: {{change}} — boven je eigen variatie.",
     "cardSentenceNone": "Geen verandering boven je eigen variatie. En geen verzonnen.",
-    "cardProven": "aangetoond",
+    "cardProven": "boven de variatie",
     "cardWithinNoise": "binnen variatie",
     "cardProfile": "Profiel",
-    "noVerdict": "Bij {{count}} andere tests geen uitspraak: je meetfout is daar nog onbekend (vanaf 4 metingen; bij reactietijd op hetzelfde apparaat)."
+    "noVerdict": "Geen uitspraak bij {{count}} andere tests: daarvoor zijn minstens vijf vergelijkbare metingen op verschillende dagen nodig."
   },
   "orb": {
     "alt": "Prestatieprofiel als vorm: waarde {{score}}, uit {{rated}} van {{total}} assen met een gedocumenteerde referentie.",
@@ -1447,10 +1435,10 @@
     "firstMeasure": "Gemeten op {{date}} — geen eerdere meting om mee te vergelijken.",
     "noTests": "Aan dit gebied zijn geen tests gekoppeld. Je bepaalt de vervolgmeting zelf.",
     "verdict": {
-      "better": "Sindsdien {{amount}} % beter gemeten ({{date}}) — boven je eigen spreiding.",
-      "worse": "Sindsdien {{amount}} % lager gemeten ({{date}}) — boven je eigen spreiding.",
-      "within_noise": "{{amount}} % verschil sindsdien ({{date}}) — binnen je eigen spreiding, geen aangetoonde vooruitgang.",
-      "unknown_error": "Opnieuw gemeten op {{date}}. Te weinig metingen om de spreiding te bepalen.",
+      "better": "Sindsdien {{change}} beter gemeten ({{date}}) — meer dan je eigen variatie.",
+      "worse": "Sindsdien {{change}} slechter gemeten ({{date}}) — meer dan je eigen variatie.",
+      "within_noise": "{{change}} verschil sindsdien ({{date}}) — binnen je eigen variatie.",
+      "unknown_error": "Opnieuw gemeten op {{date}}: {{change}} verschil. Of dat meer is dan variatie, is nog open.",
       "first": "Gemeten op {{date}} — geen eerdere meting om mee te vergelijken."
     },
     "notATrainingPlan": "KYDON meet en classificeert. Oefeningen, sets en trainingsschema's ontbreken bewust — de zin hierboven is van jou, de app voegt niets toe en analyseert hem niet.",
@@ -2145,17 +2133,18 @@
     "coverage": "{{measured}} van {{total}} kerntests",
     "changes": {
       "title": "Veranderingen",
-      "sub": "Ten opzichte van de vorige meting, getoetst aan de meetfout.",
       "all": "Verloop",
       "none": "Vanaf de tweede meting van een test verschijnt hier de verandering.",
       "verdict": {
         "better": "boven de meetruis, beter",
         "worse": "boven de meetruis, slechter",
-        "within_noise": "binnen de ruis, geen bewezen verschil",
-        "unknown_error": "meetfout nog onbekend",
+        "within_noise": "binnen de meetruis",
+        "unknown_error": "meetruis nog onbekend",
         "first": "eerste meting"
       },
-      "unsure": "onbewezen"
+      "unsure": "onbewezen",
+      "sub_average": "vergeleken met het gemiddelde van de vier metingen ervoor",
+      "sub_previous": "vergeleken met de meting ervoor"
     },
     "gap": {
       "title": "Grootste meetbare kloof",

@@ -1,4 +1,4 @@
-import { comparableResults, DETECTION_FACTOR } from '@/domain/change'
+import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
 import { acuteChronic, completeness, dayLoad, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
 import { bestE1rmInWorkout, blockCompare, exerciseSummary } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
@@ -198,9 +198,9 @@ export const EFFECT_WINDOW_DAYS = 28
 /**
  * Mittel danach gegen Mittel davor, gegen die Streuung davor.
  *
- * Die Streuung kommt aus den Differenzen aufeinanderfolgender Werte vor der
- * Entscheidung, geteilt durch √2 — derselbe Weg wie in change.ts. Sie wird
- * an EINEM Wert gemessen und gegen ein MITTEL gehalten: das ist bewusst
+ * Streuung und Schwelle kommen aus change.ts, geschätzt aus den Werten vor der
+ * Entscheidung. Sie gelten hier für zwei EINZELNE Werte (`baseCount` 1) und
+ * werden gegen MITTEL gehalten: das ist bewusst
  * konservativ. Ein Mittel schwankt weniger als ein Einzelwert; wer es
  * gegen die Einzelwertstreuung hält, übersieht eher eine echte Veränderung,
  * als dass er eine erfindet. Das ist die richtige Richtung.
@@ -212,15 +212,11 @@ export function effectReport(before: number[], after: number[]): EffectReport {
   const b = summarize(before)!
   const a = summarize(after)!
   if (b.mean === 0) return { verdict: 'insufficient', before: b, after: a, changePercent: null, typicalErrorPercent: null }
-  const diffs: number[] = []
-  for (let i = 1; i < before.length; i++) diffs.push(((before[i] - before[i - 1]) / Math.abs(b.mean)) * 100)
-  const mean = diffs.reduce((s, d) => s + d, 0) / diffs.length
-  const variance = diffs.reduce((s, d) => s + (d - mean) ** 2, 0) / Math.max(1, diffs.length - 1)
-  const typical = Math.sqrt(variance) / Math.SQRT2
+  const scatter = ownScatter(before)!
+  const threshold = detectionLimit(scatter, 1) ?? 0
+  const typical = (scatter.sd / Math.abs(b.mean)) * 100
   const change = ((a.mean - b.mean) / Math.abs(b.mean)) * 100
-  const threshold = typical * DETECTION_FACTOR
-  const verdict: EffectVerdict =
-    !Number.isFinite(typical) || Math.abs(change) <= threshold ? 'within_noise' : change > 0 ? 'above_noise_up' : 'above_noise_down'
+  const verdict: EffectVerdict = Math.abs(a.mean - b.mean) <= threshold ? 'within_noise' : change > 0 ? 'above_noise_up' : 'above_noise_down'
   return { verdict, before: b, after: a, changePercent: change, typicalErrorPercent: Math.round(typical * 100) / 100 }
 }
 

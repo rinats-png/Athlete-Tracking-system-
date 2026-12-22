@@ -10,7 +10,7 @@ import { TrendChart } from '@/components/charts/TrendChart'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
-import { PersonalComparisonBlock } from '@/features/shared/PersonalComparison'
+import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -230,7 +230,7 @@ export function TestDetailScreen() {
                 {rating && !rating.level && (
                   <p className="mt-2 text-[12px] text-ink-secondary">{t(`rating.gap.${rating.gap ?? 'no_reference'}`)}</p>
                 )}
-                <PersonalComparisonBlock results={data.results} result={latest} noNorm={!rating?.comparison} className="mt-4 border-t border-line pt-3" />
+                <DevelopmentBlock results={data.results} result={latest} chart={false} className="mt-4 border-t border-line pt-3" />
                 <Button asChild variant="outline" size="sm" className="mt-3">
                   <Link to={`/ergebnis/${latest.id}`}>{t('testInfo.seeResult')}</Link>
                 </Button>

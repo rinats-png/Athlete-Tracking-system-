@@ -303,11 +303,11 @@
     "percentile": "Av 100 personer ur gruppen ”{{group}}” skulle ungefär {{below}} ligga under ditt värde och {{above}} över.",
     "band": "Källan placerar värdet i bandet ”{{band}}”, i förhållande till {{group}}. Det ger ingen percentil.",
     "noReference": "Det finns ingen publicerad jämförelsegrupp för det här testet. Värdet säger något om dig jämfört med dig själv — och appen påstår inget mer här.",
-    "changeFirst": "Ingen tidigare mätning ännu: en förändring visas från den andra. Från den fjärde känner appen också din mätspridning och kan skilja verklig förändring från den.",
-    "changeUnknown": "{{points}} mätningar hittills. För en hållbar utsaga om förändring behöver appen minst fyra — under det kan verkligt framsteg inte skiljas från mätspridning.",
-    "changeNoise": "{{percent}} % skillnad mot senaste mätningen för {{days}} dagar sedan. Din mätspridning är {{error}} %; en förändring är påvisbar först från {{detectable}} %. Skillnaden räknas därför inte som förändring.",
-    "changeBetter": "{{percent}} % bättre än för {{days}} dagar sedan. Med din mätspridning på {{error}} % är en förändring påvisbar från {{detectable}} % — det här är alltså en verklig förändring.",
-    "changeWorse": "{{percent}} % svagare än för {{days}} dagar sedan. Med din mätspridning på {{error}} % är en förändring påvisbar från {{detectable}} % — det här är alltså en verklig förändring, inget mätfel.",
+    "changeFirst": "Ingen tidigare mätning ännu: från den andra ser du skillnaden, från den femte också om den är mer än din vanliga variation.",
+    "changeUnknown": "Hittills {{points}} mätningar under samma förhållanden. Från den femte går det att säga om en skillnad är mer än din vanliga variation.",
+    "changeNoise": "{{change}} skillnad mot dina mätningar innan. Först mer än {{limit}} vore mer än din vanliga variation. Skillnaden räknas därför inte som en förändring.",
+    "changeBetter": "{{change}} bättre än dina mätningar innan. Det är mer än din vanliga variation: gränsen ligger vid {{limit}}.",
+    "changeWorse": "{{change}} svagare än dina mätningar innan. Det är mer än din vanliga variation: gränsen ligger vid {{limit}}.",
     "limit": "Så att nästa mätning förblir jämförbar: {{text}}",
     "limitGeneric": "Inget särskilt genomförande är lagrat för det här testet ännu. Allmänt: {{text}}",
     "next": "Rimligt att mäta härnäst: {{test}}. Vad som tränas till följd av det är tränarens beslut — inte appens.",
@@ -323,7 +323,8 @@
     "limitSwim": "För att nästa mätning ska gå att jämföra: samma bassäng, simsätt, starttyp, tidtagning och tid på dagen.",
     "changeFirstProtocol": "Ännu ingen tidigare mätning under samma förhållanden. Mätningar med annan metod, annat protokoll eller annan belastning visar ingen förändring hos dig, utan en annan mätning.",
     "percentileLower": "Av 100 personer ur gruppen ”{{group}}” skulle ungefär {{above}} ligga över ditt värde och {{below}} under. Här är det lägre värdet det bättre.",
-    "percentileModelLower": "Uppskattning från medelvärde och spridning: av 100 personer i gruppen ”{{group}}” skulle cirka ≈{{above}} ligga över ditt värde och ≈{{below}} under. Här är det lägre värdet det bättre."
+    "percentileModelLower": "Uppskattning från medelvärde och spridning: av 100 personer i gruppen ”{{group}}” skulle cirka ≈{{above}} ligga över ditt värde och ≈{{below}} under. Här är det lägre värdet det bättre.",
+    "changeNoBasis": "Den här gången går det inte att säga om skillnaden är mer än din vanliga variation. Orsaken står under ”Din utveckling”."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Medelhastighet över distansen. I korta sprinter innehåller den också accelerationsfasen.",
@@ -586,7 +587,7 @@
       "compared": "jämförda",
       "bestGain": "Största belagda förbättring",
       "print": "Skriv ut bevis",
-      "caveat": "Belagd betyder: större än atletens egen variation i testet gånger {{factor}}. Att något förändrades medan någon tränades är en observation — ingen orsak. Nedgångarna listas av samma skäl som förbättringarna.",
+      "caveat": "Belagd betyder här: större än atletens vanliga variation i testet, uppskattad från minst fyra mätningar innan. Att något förändrades medan någon tränades är en observation — ingen orsak. Nedgångarna listas av samma skäl som förbättringarna.",
       "empty": "Utan två mätningar av samma test inom tolv månader finns inget att belägga."
     },
     "signals": {
@@ -995,7 +996,7 @@
       "insufficient_other": "{{count}} mätningar"
     },
     "trendInsufficientHint": "En regressionslinje beräknas från tre mätningar. Två punkter ger alltid en perfekt linje — det är ingen trend.",
-    "trendUnclearHint": "Mätfelet för det här testet är ännu inte känt — det kan uppskattas från fyra mätningar. Till dess säger KYDON varken ”förbättras” eller ”försämras”.",
+    "trendUnclearHint": "En bedömning kräver minst fem mätningar på olika dagar. Till dess visas bara en preliminär riktning.",
     "trendBasis": "{{points}} mätningar, {{days}} dagar, R² {{r2}}",
     "compareAssessments": "Jämför två tillfällen",
     "compareHint": "Endast slutförda tillfällen. Tester som finns i bara ett av de två markeras i stället för att utelämnas.",
@@ -1007,12 +1008,17 @@
       "before": "mätt bara före",
       "after": "mätt bara efter"
     },
-    "beyondNoise": "bortom din variation på {{error}} %",
-    "withinNoise": "inom din variation på {{error}} %",
-    "noVerdict": "inget utlåtande – mätfelet ännu okänt",
+    "beyondNoise": "mer än din vanliga variation (gräns {{limit}})",
+    "withinNoise": "inom din vanliga variation (gräns {{limit}})",
+    "noVerdict": "inget utlåtande – din vanliga variation är ännu okänd",
     "deviceOnly": "endast mätningar på {{device}}",
     "otherDevice": "annan enhet – inte jämförbar",
-    "otherProtocol": "annat protokoll – inte jämförbart"
+    "otherProtocol": "annat protokoll – inte jämförbart",
+    "tendency": {
+      "better": "hittills snarare bättre",
+      "worse": "hittills snarare sämre",
+      "mixed": "ingen tydlig bild ännu"
+    }
   },
   "result": {
     "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
@@ -1073,13 +1079,6 @@
     "shareHint": "En rad att lämna vidare — datum, test, värde och, där det finns, klassningen.",
     "pace": "Det är {{pace}} {{unit}}.",
     "sources": "Källa och värden",
-    "previous": "Tidigare värde {{value}} från {{date}}",
-    "diffMore": "{{amount}} mer än då",
-    "diffLess": "{{amount}} mindre än då",
-    "diffSame": "samma värde som då",
-    "noiseWithin": "Inom mätfelet",
-    "realChange": "Verklig förändring",
-    "errorUnknown": "Mätfelet ännu okänt",
     "planRetest": "Planera omtest",
     "report": "Rapport",
     "rawData": "Rådata",
@@ -1791,7 +1790,7 @@
       },
       "performance_regression": {
         "title": "{{subject}} går tillbaka",
-        "body": "De två senaste mätningarna ligger upp till {{change}} % under din tidigare nivå; en förändring är påvisbar från {{detectable}} %. En anledning att se över förhållanden och belastning."
+        "body": "De två senaste mätningarna ligger upp till {{change}} {{unit}} under din tidigare nivå; en förändring är påvisbar från {{detectable}} {{unit}}. En anledning att se över förhållanden och belastning."
       },
       "load_spike_review": {
         "title": "Belastning tydligt över din nivå",
@@ -1994,7 +1993,7 @@
       "largestShare": "Största tidsandel: {{station}} — en beskrivning, ännu inget fynd.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen kommer från dina tidigare simuleringar. En bedömning ges från fyra tidigare simuleringar: då är det känt hur mycket en station varierar för dig från gång till gång (× 1,96·√2, minst 3 %)."
+      "method": "Medianen kommer från dina tidigare simuleringar. En bedömning ges från fyra tidigare simuleringar: då är det känt hur mycket en station varierar för dig från gång till gång (minst 3 %)."
     },
     "combat": {
       "title": "Kampsportsronder",
@@ -3126,8 +3125,8 @@
     },
     "win": {
       "title": "Största belagda framsteg",
-      "beyond": "över mätbruset (belagt från {{detectable}} %)",
-      "note": "Jämfört med föregående mätning av samma test.",
+      "beyond": "över mätbruset (gräns {{limit}})",
+      "note": "Jämfört med dina mätningar innan i samma test.",
       "none": "Ingen förändring över mätbruset den här veckan."
     },
     "due": {
@@ -3193,21 +3192,21 @@
       "count": "{{n}} mätningar finns.",
       "single": "Enda mätningen: {{value}} {{unit}} den {{day}}. För en utveckling behövs en andra.",
       "firstLast": "Första mätningen {{first}} {{unit}} ({{firstDay}}), senaste {{last}} {{unit}} ({{lastDay}}).",
-      "verdict_better": "Förbättring med {{percent}} %, belagd från {{detectable}} %.",
-      "verdict_worse": "Försämring med {{percent}} %, belagd från {{detectable}} %.",
-      "verdictNoise": "Förändring på {{percent}} %, inom mätfelet (belagd från {{detectable}} %).",
-      "verdictUnknown": "Förändring på {{percent}} %; mätfelet är ännu inte känt.",
+      "verdict_better": "Förbättring med {{amount}} {{unit}}, belagd från {{limit}} {{unit}}.",
+      "verdict_worse": "Försämring med {{amount}} {{unit}}, belagd från {{limit}} {{unit}}.",
+      "verdictNoise": "Förändring på {{amount}} {{unit}}, inom mätfelet (belagd från {{limit}} {{unit}}).",
+      "verdictUnknown": "Förändring på {{amount}} {{unit}}; mätfelet är ännu inte känt.",
       "noneProven": "Just nu är ingen förändring utöver mätfelet belagd.",
-      "changed_better": "{{name}}: {{percent}} % bättre, belagt från {{detectable}} %.",
-      "changed_worse": "{{name}}: {{percent}} % sämre, belagt från {{detectable}} %.",
+      "changed_better": "{{name}}: {{amount}} {{unit}} bättre, belagt från {{limit}} {{unit}}.",
+      "changed_worse": "{{name}}: {{amount}} {{unit}} sämre, belagt från {{limit}} {{unit}}.",
       "remindersOff": "Påminnelser är avstängda, därför finns inga förfallodatum.",
       "noneOverdue": "Inget är försenat.",
       "overdue": "{{name}}: försenat {{days}} dagar, senast den {{last}}.",
       "first": "Det finns bara en mätning, en jämförelse är ännu inte möjlig.",
       "errorUnknown": "Mätfelet är okänt ({{points}} mätpunkter), en förändring kan ännu inte bedömas.",
-      "change": "Beräknad förändring: {{percent}} %.",
-      "withinNoise": "Förändringen på {{percent}} % ligger under tröskeln på {{detectable}} %. Det typiska mätfelet är {{error}} % ({{points}} mätpunkter).",
-      "notUnchanged": "Det här testet räknas inte som oförändrat: {{percent}} % förändring.",
+      "change": "Beräknad förändring: {{amount}} {{unit}}.",
+      "withinNoise": "Förändringen på {{amount}} {{unit}} ligger under gränsen på {{limit}} {{unit}}. Gränsen är uppskattad från dina egna mätningar innan ({{points}} mätpunkter med den här).",
+      "notUnchanged": "Det här testet räknas inte som oförändrat: {{amount}} {{unit}} förändring.",
       "noDiscipline": "Ingen gren är vald, därför finns ingen lista över saknade test.",
       "coverage": "{{measured}} av {{total}} test i grenen är mätta.",
       "missingTest": "Saknas: {{name}}",
@@ -3239,7 +3238,7 @@
     },
     "finding": {
       "title": "Det enda fyndet",
-      "text": "{{name}}: {{percent}} % bättre, över mätfelet (belagt från {{detectable}} %).",
+      "text": "{{name}}: {{amount}} {{unit}} bättre, över mätfelet (belagt från {{limit}} {{unit}}).",
       "none": "Den här veckan finns ingen förändring över mätfelet."
     },
     "load": {
@@ -3509,9 +3508,9 @@
       "noMetrics": "Det här blocket har ingen mätning i slutet.",
       "missing": "Ingen mätning registrerad vid blockets slut.",
       "open": "Mätningen vid blockets slut återstår.",
-      "better": "Förbättring med {{percent}} %, över mätfelet (belagd från {{detectable}} %).",
-      "worse": "Försämring med {{percent}} %, över mätfelet (belagd från {{detectable}} %).",
-      "noise": "Förändring på {{percent}} %, inom mätfelet (belagd från {{detectable}} %). En förändring är inte belagd.",
+      "better": "Förbättring med {{change}}, över mätfelet (belagd från {{limit}}).",
+      "worse": "Försämring med {{change}}, över mätfelet (belagd från {{limit}}).",
+      "noise": "Förändring på {{change}}, inom mätfelet (belagd från {{limit}}). En förändring är inte belagd.",
       "unknown": "Mätfelet är ännu inte känt, förändringen kan inte bedömas.",
       "note": "Rapporten ställer plan och mätning bredvid varandra. Den säger inte om planen orsakade en förändring."
     },
@@ -5055,13 +5054,14 @@
         "within_noise": "Inom bruset, ingen belagd skillnad (tröskel {{detectable}} %)."
       },
       "estimate": "e1RM är en uppskattning.",
-      "note": "Jämförelsen görs med senaste passet med samma övning. ”Bättre” först när förändringen överstiger din egen variation — det kräver minst fyra pass.",
+      "note": "Jämförelsen görs med senaste passet med samma övning. ”Bättre” först när förändringen överstiger din egen variation — det kräver minst fem pass.",
       "splits": "Delsträckor",
       "retest": "Nästa retest:",
       "retestIn_one": "om {{count}} dag",
       "retestIn_other": "om {{count}} dagar",
       "view": "Visa",
-      "done": "Klar"
+      "done": "Klar",
+      "same": "Förra gången {{previous}}. Hittills har värdet alltid varit detsamma, därför är din vanliga variation inte känd."
     },
     "fromPlan": "Från din plan: {{text}}",
     "forgotten": {
@@ -6294,7 +6294,7 @@
       "higher": "högre än föregående jämförbara set: +{{pct}} % (påvisbar från {{min}} %)",
       "lower": "lägre än föregående jämförbara set: −{{pct}} % (påvisbar från {{min}} %)",
       "within_noise": "som föregående jämförbara set – inom mätfelet (påvisbar från {{min}} %)",
-      "unknown_error": "En förändring kan bedömas först från fyra jämförbara set"
+      "unknown_error": "En förändring kan bedömas först från fem jämförbara set"
     }
   },
   "calib": {
@@ -6421,16 +6421,6 @@
     "remove": "Ta bort",
     "removeNamed": "Ta bort planeringen för {{test}}"
   },
-  "ownCompare": {
-    "title": "Din egen jämförelse",
-    "best": "Bästa värde",
-    "first": "Första mätningen",
-    "count": "Jämförbara mätningar",
-    "ofBest": "Andel av bästa värdet",
-    "sinceFirst": "Sedan första mätningen",
-    "isBest": "det här värdet",
-    "noNorm": "Den här jämförelsen behöver ingen norm: den ställer dig bara mot dina egna värden som mätts på samma sätt."
-  },
   "record": {
     "status": {
       "active": "pågår",
@@ -6525,5 +6515,90 @@
     "continue": "Fortsätt",
     "pause": "Pausa",
     "isPaused": "Den här planen är pausad. Alla pass finns kvar."
+  },
+  "development": {
+    "title": "Din utveckling",
+    "count_one": "{{count}} jämförbar mätning.",
+    "count_other": "{{count}} jämförbara mätningar.",
+    "otherProtocol": "Inte medräknade eftersom de mättes på annat sätt: {{count}}.",
+    "first": "Det här är ditt startvärde: {{value}} den {{date}}. Med det jämför du allt du mäter senare under samma förhållanden.",
+    "retest": "Förslag: mät igen efter ungefär {{days}} dagar. Samma metod, samma utrustning, ungefär samma tid på dagen.",
+    "compareWith": "Jämför med",
+    "option": {
+      "previous": "Senaste mätningen",
+      "baseline": "Startvärde",
+      "average": "Genomsnitt",
+      "best": "Personbästa",
+      "longterm": "Långsiktigt",
+      "reference": "Referensgrupp",
+      "sport": "Min idrott",
+      "organisation": "Organisation"
+    },
+    "observed": "Uppmätt skillnad",
+    "meaning": "Vad det betyder",
+    "base": {
+      "previous": "mot din senaste mätning: {{value}} den {{date}}, {{days}} dagar tidigare",
+      "baseline": "mot ditt startvärde: {{value}} den {{date}}",
+      "average": "mot genomsnittet av de {{count}} mätningarna innan: {{value}} ({{date}} till {{to}})",
+      "best": "mot din hittills bästa mätning: {{value}} den {{date}}",
+      "longterm": "över {{count}} mätningar på {{days}} dagar"
+    },
+    "best": "Personbästa",
+    "isBest": "den här mätningen",
+    "tendencyLabel": "Seriens riktning",
+    "tendency": {
+      "better": "hittills snarare bättre",
+      "worse": "hittills snarare sämre",
+      "mixed": "ingen tydlig bild ännu",
+      "improving": "bättre",
+      "declining": "sämre",
+      "stable": "ingen tydlig förändring"
+    },
+    "verdict": {
+      "better": "Bättre, mer än den vanliga variationen",
+      "worse": "Sämre, mer än den vanliga variationen",
+      "within_noise": "Inom den vanliga variationen",
+      "unknown_error": "Fortfarande öppet"
+    },
+    "limit": {
+      "own": "Först en skillnad på mer än {{limit}} är mer än din vanliga variation, uppskattad från dina {{count}} mätningar innan.",
+      "published": "Först en skillnad på mer än {{limit}} är mer än mätfelet. Din egen variation är inte känd ännu, därför kommer gränsen från en studie."
+    },
+    "literature": {
+      "burpee_tai_2022": "Värde från litteraturen: 20 kvinnor och män på nationell nivå, i genomsnitt 23 år, efter tillvänjning.",
+      "ift_cheng_2025": "Värde från litteraturen: 20 manliga universitetsfotbollsspelare, i genomsnitt 19,5 år (pilotstudie).",
+      "caution": "En liten grupp: för dig kan gränsen vara en annan."
+    },
+    "noCause": "Mätningen säger inte varför värdet har ändrats.",
+    "unknown": {
+      "too_few_one": "Om det är mer än dagsform är öppet. Efter {{count}} mätning till går det att uppskatta.",
+      "too_few_other": "Om det är mer än dagsform är öppet. Efter {{count}} mätningar till går det att uppskatta.",
+      "same_day": "Flera mätningar är från samma dag. De visar inte hur mycket dina värden varierar från dag till dag.",
+      "equipment": "Utrustningen är en annan än tidigare. Skillnaden kan bero på utrustningen.",
+      "no_scatter": "Hittills har värdet alltid varit detsamma. Det visar inte hur mycket dina värden varierar."
+    },
+    "bestNote": "Bara avståndet, ingen bedömning: bredvid ett personbästa ser även en vanlig mätning svagare ut.",
+    "longterm": {
+      "better": "Bättre över alla mätningar, mer än den vanliga variationen.",
+      "worse": "Sämre över alla mätningar, mer än den vanliga variationen.",
+      "within_noise": "Ingen tydlig förändring över alla mätningar.",
+      "unknown": "Preliminärt: redan en mätning till kan ändra bilden."
+    },
+    "few": "Bara {{count}} jämförbara mätningar, det är lite. Från den femte går det att uppskatta din egen vanliga variation.",
+    "longGap": "Det är {{days}} dagar mellan den här och den senaste mätningen. Efter så lång tid säger skillnaden lite om enskilda träningsveckor.",
+    "conditions": "Annorlunda än förra gången: {{list}}. Det kan också ha påverkat värdet.",
+    "condition": "{{name}} {{now}} (tidigare {{before}})",
+    "outlier": "Bland de fyra mätningarna innan sticker {{value}} den {{date}} ut. Genomsnittet är {{mean}}, medianen {{median}}: ett enda värde flyttar knappt medianen.",
+    "chart": "Historik: {{test}}",
+    "missing_one": "{{count}} jämförelse är inte möjlig. Varför?",
+    "missing_other": "{{count}} jämförelser är inte möjliga. Varför?",
+    "reason": {
+      "first": "Det kräver en andra jämförbar mätning.",
+      "same_as_previous": "Med två mätningar är det samma sak som den senaste mätningen.",
+      "too_few": "Det kräver tre mätningar på olika dagar.",
+      "no_sport": "Din idrott saknas i profilen.",
+      "no_organisation": "För det här testet finns inga krav från någon organisation inlagda."
+    },
+    "otherNote": "Det här visar var du står jämfört med gruppen. Det säger inget om din egen utveckling."
   }
 }

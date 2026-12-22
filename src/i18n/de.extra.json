@@ -303,11 +303,11 @@
     "percentile": "Von 100 Personen aus der Gruppe «{{group}}» lägen rund {{below}} unter deinem Wert und {{above}} darüber.",
     "band": "Die Quelle ordnet diesen Wert dem Band «{{band}}» zu, bezogen auf {{group}}. Ein Perzentil gibt sie nicht her.",
     "noReference": "Für diesen Test gibt es keine publizierte Vergleichsgruppe. Der Wert sagt etwas über dich im Vergleich zu dir selbst — und mehr behauptet die App hier nicht.",
-    "changeFirst": "Noch keine Vormessung: eine Veränderung entsteht ab der zweiten. Ab der vierten kennt die App zusätzlich deine Messstreuung und kann echte Veränderung von ihr trennen.",
-    "changeUnknown": "Bisher {{points}} Messungen. Für eine belastbare Aussage über Veränderung braucht die App mindestens vier — vorher lässt sich echter Fortschritt nicht von Messstreuung trennen.",
-    "changeNoise": "{{percent}} % Unterschied zur letzten Messung vor {{days}} Tagen. Deine Messstreuung liegt bei {{error}} %; nachweisbar ist eine Veränderung erst ab {{detectable}} %. Der Unterschied zählt deshalb nicht als Veränderung.",
-    "changeBetter": "{{percent}} % besser als vor {{days}} Tagen. Bei deiner Messstreuung von {{error}} % ist eine Veränderung ab {{detectable}} % nachweisbar — das hier ist also eine echte Veränderung.",
-    "changeWorse": "{{percent}} % schwächer als vor {{days}} Tagen. Bei deiner Messstreuung von {{error}} % ist eine Veränderung ab {{detectable}} % nachweisbar — das hier ist also eine echte Veränderung, kein Messfehler.",
+    "changeFirst": "Noch keine Vormessung: Ab der zweiten Messung siehst du den Unterschied, ab der fünften auch, ob er mehr ist als deine übliche Schwankung.",
+    "changeUnknown": "Bisher {{points}} Messungen unter gleichen Bedingungen. Ab der fünften lässt sich sagen, ob ein Unterschied mehr ist als deine übliche Schwankung.",
+    "changeNoise": "{{change}} Unterschied zu deinen Messungen davor. Erst mehr als {{limit}} wäre mehr als deine übliche Schwankung. Der Unterschied zählt deshalb nicht als Veränderung.",
+    "changeBetter": "{{change}} besser als deine Messungen davor. Das ist mehr als deine übliche Schwankung: Die Grenze liegt bei {{limit}}.",
+    "changeWorse": "{{change}} schwächer als deine Messungen davor. Das ist mehr als deine übliche Schwankung: Die Grenze liegt bei {{limit}}.",
     "limit": "Damit die nächste Messung vergleichbar ist: {{text}}",
     "limitGeneric": "Für diesen Test ist noch keine eigene Vorschrift hinterlegt. Allgemein gilt: {{text}}",
     "next": "Als Nächstes sinnvoll zu messen: {{test}}. Was daraufhin trainiert wird, entscheidet ein Trainer — nicht diese App.",
@@ -323,7 +323,8 @@
     "limitSwim": "Damit die nächste Messung vergleichbar ist: Becken, Schwimmstil, Startart, Zeitnahme und Tageszeit gleich halten.",
     "changeFirstProtocol": "Noch keine Vormessung unter denselben Bedingungen. Messungen mit anderer Methode, anderem Protokoll oder anderer Last zeigen keine Veränderung von dir, sondern eine andere Messung.",
     "percentileLower": "Von 100 Personen aus der Gruppe «{{group}}» lägen rund {{above}} über deinem Wert und {{below}} darunter. Hier ist der niedrigere Wert der bessere.",
-    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere."
+    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere.",
+    "changeNoBasis": "Ob der Unterschied mehr ist als deine übliche Schwankung, lässt sich diesmal nicht sagen. Den Grund findest du unter «Deine Entwicklung»."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints steckt darin auch die Beschleunigungsphase.",
@@ -586,7 +587,7 @@
       "compared": "verglichen",
       "bestGain": "Grösste belegte Verbesserung",
       "print": "Nachweis drucken",
-      "caveat": "Belegt heisst: grösser als die eigene Streuung des Athleten in diesem Test mal {{factor}}. Dass sich etwas verändert hat, während jemand betreut wurde, ist eine Beobachtung — keine Ursache. Die Rückgänge stehen aus demselben Grund dabei wie die Verbesserungen.",
+      "caveat": "Belegt heisst hier: grösser als die übliche Schwankung des Athleten in diesem Test, geschätzt aus mindestens vier Messungen davor. Dass sich etwas verändert hat, während jemand betreut wurde, ist eine Beobachtung — keine Ursache. Die Rückgänge stehen aus demselben Grund dabei wie die Verbesserungen.",
       "empty": "Ohne zwei Messungen desselben Tests in zwölf Monaten gibt es nichts zu belegen."
     },
     "signals": {
@@ -987,15 +988,15 @@
     "overDays_one": "über {{count}} Tag",
     "overDays_other": "über {{count}} Tage",
     "trendLabel": {
-      "improving": "Steigend",
+      "improving": "Wird besser",
       "stable": "Keine klare Veränderung",
-      "declining": "Fallend",
+      "declining": "Wird schlechter",
       "unclear": "Unklar",
       "insufficient_one": "{{count}} Messung",
       "insufficient_other": "{{count}} Messungen"
     },
     "trendInsufficientHint": "Ab drei Messungen wird eine Ausgleichsgerade gerechnet. Zwei Punkte ergeben immer eine perfekte Gerade — ein Trend ist das nicht.",
-    "trendUnclearHint": "Der Messfehler für diesen Test ist noch nicht bekannt — ab vier Messungen lässt er sich schätzen. Bis dahin sagt KYDON weder «steigend» noch «fallend».",
+    "trendUnclearHint": "Für ein Urteil braucht es mindestens fünf Messungen an verschiedenen Tagen. Bis dahin steht hier nur eine vorläufige Richtung.",
     "trendBasis": "{{points}} Messungen, {{days}} Tage, R² {{r2}}",
     "compareAssessments": "Zwei Termine vergleichen",
     "compareHint": "Nur abgeschlossene Termine. Tests, die nur in einem der beiden vorkommen, werden gekennzeichnet statt weggelassen.",
@@ -1007,12 +1008,17 @@
       "before": "nur vorher gemessen",
       "after": "nur nachher gemessen"
     },
-    "beyondNoise": "über deiner Schwankung von {{error}} %",
-    "withinNoise": "im Bereich deiner Schwankung von {{error}} %",
-    "noVerdict": "keine Aussage – Messfehler noch unbekannt",
+    "beyondNoise": "mehr als deine übliche Schwankung (Grenze {{limit}})",
+    "withinNoise": "innerhalb deiner üblichen Schwankung (Grenze {{limit}})",
+    "noVerdict": "keine Aussage – deine übliche Schwankung ist noch unbekannt",
     "deviceOnly": "nur Messungen auf {{device}}",
     "otherDevice": "anderes Gerät – nicht vergleichbar",
-    "otherProtocol": "anderes Protokoll – nicht vergleichbar"
+    "otherProtocol": "anderes Protokoll – nicht vergleichbar",
+    "tendency": {
+      "better": "vorläufig eher besser",
+      "worse": "vorläufig eher schlechter",
+      "mixed": "noch kein klares Bild"
+    }
   },
   "result": {
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
@@ -1073,13 +1079,6 @@
     "shareHint": "Eine Zeile zum Weitergeben — Datum, Test, Wert und, falls vorhanden, die Einordnung.",
     "pace": "Das sind {{pace}} {{unit}}.",
     "sources": "Quelle und Einzelwerte",
-    "previous": "Vorwert {{value}} vom {{date}}",
-    "diffMore": "{{amount}} mehr als damals",
-    "diffLess": "{{amount}} weniger als damals",
-    "diffSame": "derselbe Wert wie damals",
-    "noiseWithin": "Innerhalb des Messfehlers",
-    "realChange": "Echte Änderung",
-    "errorUnknown": "Messfehler noch unbekannt",
     "planRetest": "Wiederholung planen",
     "report": "Bericht",
     "rawData": "Rohdaten",
@@ -1791,7 +1790,7 @@
       },
       "performance_regression": {
         "title": "{{subject}} geht zurück",
-        "body": "Die beiden jüngsten Messungen liegen bis zu {{change}} % unter deinem früheren Niveau; nachweisbar ist eine Veränderung ab {{detectable}} %. Ein Anlass, Bedingungen und Belastung anzusehen."
+        "body": "Die beiden jüngsten Messungen liegen bis zu {{change}} {{unit}} unter deinem früheren Niveau; nachweisbar ist eine Veränderung ab {{detectable}} {{unit}}. Ein Anlass, Bedingungen und Belastung anzusehen."
       },
       "load_spike_review": {
         "title": "Belastung deutlich über deinem Niveau",
@@ -1994,7 +1993,7 @@
       "largestShare": "Grösster Zeitanteil: {{station}} — eine Beschreibung, noch kein Befund.",
       "share": "{{pct}} % der Gesamtzeit",
       "vsMedian": "dein Median {{median}}, {{delta}} %",
-      "method": "Der Median stammt aus deinen früheren Simulationen. Ein Urteil gibt es ab vier früheren Simulationen: dann ist bekannt, wie stark eine Station bei dir von Mal zu Mal schwankt (× 1,96·√2, mindestens 3 %)."
+      "method": "Der Median stammt aus deinen früheren Simulationen. Ein Urteil gibt es ab vier früheren Simulationen: dann ist bekannt, wie stark eine Station bei dir von Mal zu Mal schwankt (mindestens 3 %)."
     },
     "combat": {
       "title": "Kampfsport-Runden",
@@ -3126,8 +3125,8 @@
     },
     "win": {
       "title": "Größter belegter Fortschritt",
-      "beyond": "über der Messschwankung (ab {{detectable}} % belegt)",
-      "note": "Verglichen mit der Vormessung desselben Tests.",
+      "beyond": "über der Messschwankung (Grenze {{limit}})",
+      "note": "Verglichen mit deinen Messungen davor im selben Test.",
       "none": "Diese Woche keine Veränderung über der Messschwankung."
     },
     "due": {
@@ -3193,21 +3192,21 @@
       "count": "{{n}} Messungen vorhanden.",
       "single": "Einzige Messung: {{value}} {{unit}} am {{day}}. Für einen Verlauf braucht es eine zweite.",
       "firstLast": "Erste Messung {{first}} {{unit}} ({{firstDay}}), letzte {{last}} {{unit}} ({{lastDay}}).",
-      "verdict_better": "Verbesserung um {{percent}} %, ab {{detectable}} % belegt.",
-      "verdict_worse": "Verschlechterung um {{percent}} %, ab {{detectable}} % belegt.",
-      "verdictNoise": "Änderung von {{percent}} %, das liegt innerhalb der Messschwankung (ab {{detectable}} % belegt).",
-      "verdictUnknown": "Änderung von {{percent}} %; die Messschwankung ist noch nicht bekannt.",
+      "verdict_better": "Verbesserung um {{amount}} {{unit}}, ab {{limit}} {{unit}} belegt.",
+      "verdict_worse": "Verschlechterung um {{amount}} {{unit}}, ab {{limit}} {{unit}} belegt.",
+      "verdictNoise": "Änderung von {{amount}} {{unit}}, das liegt innerhalb der Messschwankung (ab {{limit}} {{unit}} belegt).",
+      "verdictUnknown": "Änderung von {{amount}} {{unit}}; die Messschwankung ist noch nicht bekannt.",
       "noneProven": "Zurzeit ist keine Veränderung über der Messschwankung belegt.",
-      "changed_better": "{{name}}: {{percent}} % besser, belegt ab {{detectable}} %.",
-      "changed_worse": "{{name}}: {{percent}} % schlechter, belegt ab {{detectable}} %.",
+      "changed_better": "{{name}}: {{amount}} {{unit}} besser, belegt ab {{limit}} {{unit}}.",
+      "changed_worse": "{{name}}: {{amount}} {{unit}} schlechter, belegt ab {{limit}} {{unit}}.",
       "remindersOff": "Erinnerungen sind ausgeschaltet, deshalb gibt es keine Fälligkeiten.",
       "noneOverdue": "Nichts ist überfällig.",
       "overdue": "{{name}}: seit {{days}} Tagen fällig, zuletzt am {{last}}.",
       "first": "Es gibt erst eine Messung, ein Vergleich ist noch nicht möglich.",
       "errorUnknown": "Die Messschwankung ist unbekannt ({{points}} Messpunkte), eine Änderung lässt sich noch nicht einordnen.",
-      "change": "Rechnerische Änderung: {{percent}} %.",
-      "withinNoise": "Die Änderung von {{percent}} % liegt unter der Schwelle von {{detectable}} %. Die typische Messschwankung beträgt {{error}} % ({{points}} Messpunkte).",
-      "notUnchanged": "Dieser Test gilt nicht als unverändert: {{percent}} % Änderung.",
+      "change": "Rechnerische Änderung: {{amount}} {{unit}}.",
+      "withinNoise": "Die Änderung von {{amount}} {{unit}} liegt unter der Grenze von {{limit}} {{unit}}. Die Grenze ist aus deinen eigenen Messungen davor geschätzt ({{points}} Messpunkte mit dieser).",
+      "notUnchanged": "Dieser Test gilt nicht als unverändert: {{amount}} {{unit}} Änderung.",
       "noDiscipline": "Es ist keine Disziplin gewählt, daher gibt es keine Liste fehlender Tests.",
       "coverage": "{{measured}} von {{total}} Tests der Disziplin sind gemessen.",
       "missingTest": "Fehlt: {{name}}",
@@ -3239,7 +3238,7 @@
     },
     "finding": {
       "title": "Der eine Befund",
-      "text": "{{name}}: {{percent}} % besser, über der Messschwankung (belegt ab {{detectable}} %).",
+      "text": "{{name}}: {{amount}} {{unit}} besser, über der Messschwankung (belegt ab {{limit}} {{unit}}).",
       "none": "In dieser Woche gibt es keine Veränderung über der Messschwankung."
     },
     "load": {
@@ -3509,9 +3508,9 @@
       "noMetrics": "Dieser Block hat keine Messung am Ende.",
       "missing": "Keine Messung am Blockende erfasst.",
       "open": "Die Messung am Blockende steht noch aus.",
-      "better": "Verbesserung um {{percent}} %, über der Messschwankung (belegt ab {{detectable}} %).",
-      "worse": "Verschlechterung um {{percent}} %, über der Messschwankung (belegt ab {{detectable}} %).",
-      "noise": "Änderung um {{percent}} %, innerhalb der Messschwankung (belegt ab {{detectable}} %). Eine Veränderung ist nicht belegt.",
+      "better": "Verbesserung um {{change}}, über der Messschwankung (belegt ab {{limit}}).",
+      "worse": "Verschlechterung um {{change}}, über der Messschwankung (belegt ab {{limit}}).",
+      "noise": "Änderung um {{change}}, innerhalb der Messschwankung (belegt ab {{limit}}). Eine Veränderung ist nicht belegt.",
       "unknown": "Die Messschwankung ist noch nicht bekannt, die Änderung lässt sich nicht einordnen.",
       "note": "Der Bericht stellt Plan und Messung gegenüber. Er sagt nicht, ob der Plan die Ursache einer Veränderung war."
     },
@@ -5055,13 +5054,14 @@
         "within_noise": "Im Rauschen, kein belegter Unterschied (Schwelle {{detectable}} %)."
       },
       "estimate": "e1RM ist eine Schätzung.",
-      "note": "Verglichen wird mit der letzten Einheit derselben Übung. «Besser» erst, wenn die Änderung über deiner eigenen Schwankung liegt — dafür braucht es mindestens vier Einheiten.",
+      "note": "Verglichen wird mit der letzten Einheit derselben Übung. «Besser» erst, wenn die Änderung über deiner eigenen Schwankung liegt — dafür braucht es mindestens fünf Einheiten.",
       "splits": "Abschnitte",
       "retest": "Nächster Retest:",
       "retestIn_one": "in {{count}} Tag",
       "retestIn_other": "in {{count}} Tagen",
       "view": "Ansehen",
-      "done": "Fertig"
+      "done": "Fertig",
+      "same": "Letztes Mal {{previous}}. Bisher war der Wert immer gleich, deine übliche Schwankung ist deshalb nicht bekannt."
     },
     "fromPlan": "Aus deinem Plan: {{text}}",
     "forgotten": {
@@ -6294,7 +6294,7 @@
       "higher": "höher als im vergleichbaren Satz davor: +{{pct}} % (erkennbar ab {{min}} %)",
       "lower": "niedriger als im vergleichbaren Satz davor: −{{pct}} % (erkennbar ab {{min}} %)",
       "within_noise": "wie im vergleichbaren Satz davor – im Messfehler (erkennbar ab {{min}} %)",
-      "unknown_error": "Veränderung erst ab vier vergleichbaren Sätzen einzuordnen"
+      "unknown_error": "Veränderung erst ab fünf vergleichbaren Sätzen einzuordnen"
     }
   },
   "calib": {
@@ -6421,16 +6421,6 @@
     "remove": "Entfernen",
     "removeNamed": "Planung für {{test}} entfernen"
   },
-  "ownCompare": {
-    "title": "Dein eigener Vergleich",
-    "best": "Bestwert",
-    "first": "Erste Messung",
-    "count": "Vergleichbare Messungen",
-    "ofBest": "Anteil am Bestwert",
-    "sinceFirst": "Seit der ersten Messung",
-    "isBest": "dieser Wert",
-    "noNorm": "Dieser Vergleich braucht keine Norm: Er stellt dich nur deinen eigenen, gleich gemessenen Werten gegenüber."
-  },
   "record": {
     "status": {
       "active": "läuft",
@@ -6525,5 +6515,90 @@
     "continue": "Fortsetzen",
     "pause": "Pausieren",
     "isPaused": "Dieser Plan pausiert. Er ist mit allen Einheiten erhalten."
+  },
+  "development": {
+    "title": "Deine Entwicklung",
+    "count_one": "{{count}} vergleichbare Messung.",
+    "count_other": "{{count}} vergleichbare Messungen.",
+    "otherProtocol": "Nicht mitgezählt, weil anders gemessen: {{count}}.",
+    "first": "Das ist dein Ausgangswert: {{value}} am {{date}}. Damit vergleichst du alles, was du später unter denselben Bedingungen misst.",
+    "retest": "Vorschlag: Miss nach etwa {{days}} Tagen noch einmal. Gleiches Verfahren, gleiches Gerät, ähnliche Tageszeit.",
+    "compareWith": "Vergleichen mit",
+    "option": {
+      "previous": "Letzte Messung",
+      "baseline": "Ausgangswert",
+      "average": "Durchschnitt",
+      "best": "Bestleistung",
+      "longterm": "Langfristig",
+      "reference": "Vergleichsgruppe",
+      "sport": "Meine Sportart",
+      "organisation": "Organisation"
+    },
+    "observed": "Gemessener Unterschied",
+    "meaning": "Was das heisst",
+    "base": {
+      "previous": "zur letzten Messung: {{value}} am {{date}}, {{days}} Tage davor",
+      "baseline": "zum Ausgangswert: {{value}} am {{date}}",
+      "average": "zum Mittel der {{count}} Messungen davor: {{value}} ({{date}} bis {{to}})",
+      "best": "zur bisher besten Messung: {{value}} am {{date}}",
+      "longterm": "über {{count}} Messungen in {{days}} Tagen"
+    },
+    "best": "Bestleistung",
+    "isBest": "diese Messung",
+    "tendencyLabel": "Richtung der Messreihe",
+    "tendency": {
+      "better": "vorläufig eher besser",
+      "worse": "vorläufig eher schlechter",
+      "mixed": "noch kein klares Bild",
+      "improving": "besser",
+      "declining": "schlechter",
+      "stable": "keine klare Veränderung"
+    },
+    "verdict": {
+      "better": "Besser, mehr als die übliche Schwankung",
+      "worse": "Schlechter, mehr als die übliche Schwankung",
+      "within_noise": "Innerhalb der üblichen Schwankung",
+      "unknown_error": "Noch offen"
+    },
+    "limit": {
+      "own": "Erst mehr als {{limit}} Unterschied ist mehr als deine übliche Schwankung, geschätzt aus deinen {{count}} Messungen davor.",
+      "published": "Erst mehr als {{limit}} Unterschied ist mehr als der Messfehler. Deine eigene Schwankung ist noch nicht bekannt, deshalb stammt diese Grenze aus einer Studie."
+    },
+    "literature": {
+      "burpee_tai_2022": "Literaturwert: 20 Athletinnen und Athleten auf nationalem Niveau, im Mittel 23 Jahre alt, nach Eingewöhnung.",
+      "ift_cheng_2025": "Literaturwert: 20 männliche Hochschul-Fussballer, im Mittel 19,5 Jahre alt (Pilotstudie).",
+      "caution": "Eine kleine Gruppe: Bei dir kann die Grenze anders liegen."
+    },
+    "noCause": "Warum sich der Wert verändert hat, sagt die Messung nicht.",
+    "unknown": {
+      "too_few_one": "Ob das mehr ist als Tagesform, ist offen. Nach {{count}} weiteren Messung lässt es sich schätzen.",
+      "too_few_other": "Ob das mehr ist als Tagesform, ist offen. Nach {{count}} weiteren Messungen lässt es sich schätzen.",
+      "same_day": "Mehrere Messungen sind vom selben Tag. Wie stark deine Werte von Tag zu Tag schwanken, lässt sich daraus nicht sagen.",
+      "equipment": "Das Gerät ist ein anderes als davor. Der Unterschied kann am Gerät liegen.",
+      "no_scatter": "Bisher kam immer derselbe Wert heraus. Wie stark deine Werte schwanken, lässt sich daraus nicht sagen."
+    },
+    "bestNote": "Nur der Abstand, kein Urteil: Neben einem Bestwert sieht auch eine normale Messung schwächer aus.",
+    "longterm": {
+      "better": "Über alle Messungen hinweg besser, mehr als die übliche Schwankung.",
+      "worse": "Über alle Messungen hinweg schlechter, mehr als die übliche Schwankung.",
+      "within_noise": "Über alle Messungen hinweg keine klare Veränderung.",
+      "unknown": "Vorläufig: Schon eine weitere Messung kann das Bild ändern."
+    },
+    "few": "Erst {{count}} vergleichbare Messungen, das ist wenig. Ab der fünften lässt sich deine eigene übliche Schwankung schätzen.",
+    "longGap": "Zwischen dieser und der letzten Messung liegen {{days}} Tage. Nach so langer Zeit sagt der Unterschied wenig über einzelne Trainingswochen.",
+    "conditions": "Anders als beim letzten Mal: {{list}}. Das kann den Wert mitverändert haben.",
+    "condition": "{{name}} {{now}} (davor {{before}})",
+    "outlier": "Unter den vier Messungen davor fällt {{value}} vom {{date}} auf. Ihr Mittel ist {{mean}}, ihr Median {{median}}: Den Median verschiebt ein einzelner Wert kaum.",
+    "chart": "Verlauf: {{test}}",
+    "missing_one": "{{count}} Vergleich ist nicht möglich. Warum?",
+    "missing_other": "{{count}} Vergleiche sind nicht möglich. Warum?",
+    "reason": {
+      "first": "Dafür braucht es eine zweite vergleichbare Messung.",
+      "same_as_previous": "Bei zwei Messungen ist das dasselbe wie die letzte Messung.",
+      "too_few": "Dafür braucht es drei Messungen an verschiedenen Tagen.",
+      "no_sport": "Dafür fehlt deine Sportart im Profil.",
+      "no_organisation": "Für diesen Test sind keine Anforderungen einer Organisation hinterlegt."
+    },
+    "otherNote": "Das zeigt, wo du gegenüber dieser Gruppe stehst. Über deine eigene Entwicklung sagt es nichts."
   }
 }

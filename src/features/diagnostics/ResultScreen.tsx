@@ -13,7 +13,8 @@ import { isModelPercentile } from '@/domain/referenceSelection'
 import { percentileLabel } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
-import { PersonalComparisonBlock } from '@/features/shared/PersonalComparison'
+import { BenchmarkLine, Standing } from '@/features/shared/BenchmarkLine'
+import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -23,16 +24,14 @@ import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
 import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
-import { changeReport, missingForError, type ChangeReport } from '@/domain/change'
-import { DirectionNote } from '@/features/shared/DirectionNote'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { formatDate, formatDuration, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
+import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
-import { formerRatingOf, percentileShort, ratingFromBand, ratingFromPercentile, ruleIdOf } from '@/domain/referenceSelection'
+import { formerRatingOf, percentileShort, ruleIdOf } from '@/domain/referenceSelection'
 import { pick } from '@/i18n/pick'
 import { methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
 import { MethodLine } from '@/features/shared/MethodMark'
@@ -87,7 +86,6 @@ export function ResultScreen() {
     )
   }
 
-  const change = changeReport(data.results, result)
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
   const nextTest = next ? getTest(next.slug) : null
@@ -223,12 +221,7 @@ export function ResultScreen() {
           )}
           </div>
           {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
-          <ChangeBlock
-            result={result}
-            change={change}
-            missing={missingForError(data.results, result.testSlug, undefined, result)}
-          />
-          <PersonalComparisonBlock results={data.results} result={result} noNorm={!primary} previousId={change.previous?.id} className="border-t border-line px-4 py-3" />
+          <DevelopmentBlock results={data.results} result={result} className="border-t border-line px-4 py-4" />
         </Panel>
 
         <MeaningPanel result={result} rating={rating} />
@@ -376,60 +369,6 @@ function RawData({ result }: { result: StoredResult }) {
       </dl>
     </details>
   )
-}
-
-/** Eine Referenzgruppe mit dem eigenen Ergebnis darin; Modellschätzungen mit ≈. */
-function BenchmarkLine({ comparison }: { comparison: ReferenceComparison }) {
-  const { t } = useTranslation()
-  const locale = useLocale()
-  const { entry } = comparison
-  // Nur zur Orientierung: Perzentil ja, Stufe nein — samt Protokollhinweis.
-  const level = entry.orientationOnly ? null : comparison.percentile != null ? ratingFromPercentile(comparison.percentile) : comparison.band ? ratingFromBand(comparison) : null
-  return (
-    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
-      <span className="min-w-0">
-        <span className="label-tag">{t(`result.groups.${entry.cohort}`)}</span>
-        <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
-        <span className="block text-[11px] text-ink-muted">
-          {t('result.quality', { quality: entry.quality })} · {entry.source.study}
-          {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}
-        </span>
-        {entry.orientationOnly && entry.protocolNote && (
-          <span className="block text-[11px] text-ink-secondary" data-testid="orientation-note">
-            {t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}
-          </span>
-        )}
-      </span>
-      <span className="flex items-center gap-3">
-        {comparison.sdFromMean != null && (
-          <span className="text-[12px] text-ink-secondary">{t('result.sdFromMean', { sd: formatNumber(comparison.sdFromMean, locale, 1) })}</span>
-        )}
-        <span className="readout text-[14px]">
-          <Standing comparison={comparison} />
-        </span>
-        <RatingWord level={level} />
-      </span>
-    </li>
-  )
-}
-
-/** Wo der Wert in der Gruppe liegt, in einer Angabe: Perzentil (≈ bei Modell), Band oder Abstand. */
-function Standing({ comparison }: { comparison: ReferenceComparison }) {
-  const { t } = useTranslation()
-  const locale = useLocale()
-  const { percentile, band, percentFromMedian, percentOfAnchor } = comparison
-  if (comparison.entry.orientationOnly) {
-    const orientation = comparison.orientationPercentile
-    return <>{orientation == null ? '—' : t('rating.orientationPercentile', { percentile: percentileLabel(orientation, locale) })}</>
-  }
-  if (percentile != null) {
-    const text = percentile >= 99.5 ? t('result.percentileTop') : t('result.percentile', { percentile: percentileLabel(percentile, locale) })
-    return <>{isModelPercentile(comparison) ? `≈ ${text}` : text}</>
-  }
-  if (band) return <>{pick(band.label, locale)}</>
-  if (percentFromMedian != null) return <>{t('result.percentFromMedian', { percent: formatSigned(percentFromMedian, locale, 0) })}</>
-  if (percentOfAnchor != null) return <>{t('result.percentOfAnchor', { percent: formatNumber(percentOfAnchor, locale, 0) })}</>
-  return <>—</>
 }
 
 /** Dein Wert gegen Mittel, Untergrenze und Elitebereich der Gruppe. */
@@ -590,111 +529,6 @@ function PhotoBlock({
         <p role="alert" className="mt-1 text-[12px] text-critical">
           {t(`result.photoError.${error}`)}
         </p>
-      )}
-    </div>
-  )
-}
-
-
-/**
- * Die Veränderung gegenüber der letzten Messung — und ob sie etwas bedeutet.
- *
- * Der Satz «+8 % gegenüber deinem letzten Test» ist ohne die eigene Streuung
- * wertlos: liegt die typische Abweichung dieses Athleten in diesem Test bei
- * 6 %, sind 8 % kaum mehr als ein guter Tag. Deshalb steht die Streuung immer
- * daneben, und solange sie unbekannt ist, sagt der Block das, statt die
- * Prozentzahl allein zu feiern.
- */
-function ChangeBlock({ result, change, missing }: { result: StoredResult; change: ChangeReport; missing: number }) {
-  const { t } = useTranslation()
-  const locale = useLocale()
-  if (change.verdict === 'first') {
-    return (
-      <div className="border-t border-line px-4 py-3">
-        <span className="label-tag">{t('change.title')}</span>
-        <p className="mt-1 text-[13px] text-ink-secondary">{change.otherProtocol > 0 ? t('change.firstProtocol', { count: change.otherProtocol }) : t('change.first')}</p>
-      </div>
-    )
-  }
-
-  const percent = change.changePercent ?? 0
-  const previous = change.previous
-  const unit = getTest(result.testSlug)?.primaryUnit ?? ''
-  const difference = previous?.score != null && result.score != null ? result.score - previous.score : null
-  const amount = () => {
-    const size = Math.abs(difference!)
-    const shown = formatMeasurement(size, unit, locale)
-    return `${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
-  }
-  const certainty =
-    change.verdict === 'within_noise'
-      ? 'result.noiseWithin'
-      : change.verdict === 'unknown_error'
-        ? 'result.errorUnknown'
-        : 'result.realChange'
-  // Nach einer Vormessung von null gibt es keine Prozentangabe; die Differenz steht darunter.
-  const signed = change.changePercent == null ? '—' : `${formatSigned(percent, locale, 1)} %`
-  const tone =
-    change.verdict === 'better'
-      ? 'text-good'
-      : change.verdict === 'worse'
-        ? 'text-critical'
-        : 'text-ink-secondary'
-
-  return (
-    <div className="border-t border-line px-4 py-3">
-      <span className="label-tag">{t('change.title')}</span>
-      <p className="mt-1 flex items-baseline gap-2">
-        <span className={`readout text-[22px] whitespace-nowrap tabular-nums ${tone}`}>{signed}</span>
-        <span className="text-[12px] text-ink-muted">
-          {t('change.sincePrevious', { days: change.daysSincePrevious ?? 0 })}
-        </span>
-      </p>
-      {change.changePercent != null && <DirectionNote slug={result.testSlug} />}
-      {previous && difference != null && (
-        <p className="mt-1 text-[13px]" data-testid="self-comparison">
-          {t('result.previous', {
-            value: formatResultValue(previous, locale),
-            date: formatDate(previous.performedAt, locale),
-          })}
-          {' · '}
-          {difference === 0 ? t('result.diffSame') : t(difference > 0 ? 'result.diffMore' : 'result.diffLess', { amount: amount() })}
-        </p>
-      )}
-      <p className={`mt-1 text-[13px] font-medium ${tone}`} data-testid="change-certainty">
-        {t(certainty)}
-      </p>
-      <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
-        {change.typicalErrorPercent == null
-          ? t('change.unknownError', { count: missing })
-          : t(`change.verdict.${change.verdict}`, {
-              error: formatNumber(change.typicalErrorPercent, locale, 1),
-              detectable: formatNumber(change.detectablePercent ?? 0, locale, 1),
-              points: change.points,
-            })}
-      </p>
-
-      {/*
-       * Der Vorteil wird benannt, nicht nur gerechnet. Innerhalb der
-       * Schwankung: wer das nicht weiss, ändert jetzt sein Programm. Darüber:
-       * das ist der Moment, in dem ein Bericht etwas festhält, das es wert
-       * ist — nicht die Preisliste im Profil.
-       */}
-      {change.verdict === 'within_noise' && (
-        <p className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="noise-advantage">
-          {t('change.noiseAdvantage')}
-        </p>
-      )}
-      {(change.verdict === 'better' || change.verdict === 'worse') && (
-        <div className="mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2.5" data-testid="proven-offer">
-          <span className="label-tag text-accent-text">{t('change.provenTitle')}</span>
-          <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{t('change.provenBody')}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <Button asChild variant="primary" size="sm">
-              <Link to="/bericht">{t('change.toReport')}</Link>
-            </Button>
-          </div>
-        </div>
       )}
     </div>
   )

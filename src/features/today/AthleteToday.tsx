@@ -17,8 +17,8 @@ import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
 import { testImageUrl, testThumbImage } from '@/data/testImages'
-import { formatDate, formatSigned } from '@/lib/format'
-import { formatResultValue } from '@/lib/resultView'
+import { formatDate } from '@/lib/format'
+import { formatChange, formatResultValue } from '@/lib/resultView'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 import { diagnosticFocus } from '@/domain/nextTest'
 import { dueTests } from '@/domain/reminders'
@@ -249,12 +249,12 @@ function TodayWithData() {
                       {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[11px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>{t('athleteToday.changes.unsure')}</span>}
                       <span className={cn('inline-flex items-center gap-1 font-display text-[22px] leading-none font-semibold', tone)}>
                         {Icon && <Icon size={16} aria-hidden />}
-                        {c.report.changePercent != null ? `${formatSigned(c.report.changePercent, locale, 1)} %` : '–'}
+                        {formatChange(c.slug, c.report, locale)}
                       </span>
                     </span>
                   }
                 >
-                  <p className="text-[14px] text-ink-secondary">{t(`athleteToday.changes.verdict.${v}`)} · {t('athleteToday.changes.sub')}</p>
+                  <p className="text-[14px] text-ink-secondary">{t(`athleteToday.changes.verdict.${v}`)} · {t(`athleteToday.changes.sub_${c.report.comparedTo}`)}</p>
                   <DirectionNote slug={c.slug} />
                   <Link to="/verlauf" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.changes.all')}</Link>
                 </Disclosure>

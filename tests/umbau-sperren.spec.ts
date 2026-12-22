@@ -6,11 +6,11 @@ import { REFERENCES } from '../src/data/references'
 import { WITHDRAWN_REFERENCES } from '../src/data/referencesWithdrawn'
 import { getTest } from '../src/data/testCatalog'
 import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
-import { changeReport } from '../src/domain/change'
+import { changeReport, hasRatioScale } from '../src/domain/change'
 import { personalBests } from '../src/domain/historyQuery'
 import { rateResult } from '../src/domain/rating'
 import { metricKeysFor, referenceStampStatus, ruleById, ruleIdOf, selectReferences, type RatingContext } from '../src/domain/referenceSelection'
-import { deltaPercent, isPersonalBest } from '../src/lib/scoring'
+import { isPersonalBest } from '../src/lib/scoring'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -105,11 +105,13 @@ test.describe('Vergleich mit sich selbst', () => {
       const last = series[series.length - 1]
       const report = changeReport(series, last)
       expect(report.previous?.id).toBe('r4')
-      expect(report.changePercent).toBe(20)
+      // Gegen die letzte Messung 20 %, gegen das Mittel der vier davor (100,5) etwas weniger oder mehr.
+      expect(report.sincePrevious?.difference).toBe(higher ? 20 : -20)
+      expect(report.sincePrevious?.changePercent).toBe(hasRatioScale(slug) ? 20 : null)
+      expect(report.base).toMatchObject({ value: 100.5, count: 4 })
       expect(report.points).toBe(6)
-      expect(['better', 'within_noise']).toContain(report.verdict)
-      expect(report.typicalErrorPercent).not.toBeNull()
-      expect(deltaPercent(series, last)).toBe(20)
+      expect(report.verdict).toBe('better')
+      expect(report.typicalErrorPercent != null).toBe(hasRatioScale(slug))
       expect(isPersonalBest(series, last)).toBe(true)
       expect(isPersonalBest(series, series[1])).toBe(false)
       expect(personalBests(series).map((b) => b.result.id)).toEqual(['r5'])

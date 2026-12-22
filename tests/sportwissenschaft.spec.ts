@@ -225,11 +225,11 @@ test.describe('Übergreifende Steuerung', () => {
   const result = (score: number, day: string): StoredResult =>
     ({ id: `r-${day}`, testSlug: 'cooper_12min', performedAt: `${day}T10:00:00.000Z`, score, values: {}, metrics: {} }) as unknown as StoredResult
 
-  test('typischer Fehler nach Hopkins 2000: SD der Differenzen / √2, erst ab vier Messungen', () => {
-    // Werte 100, 102, 98, 101, 99 → Differenzen in %: 2; −3,9216; 3,0612; −1,9802
-    // Stichproben-SD 3,2911 / √2 = 2,3272
+  test('Schwankung einer Messung aus den Folgedifferenzen, erst ab vier Messungen', () => {
+    // Werte 100, 102, 98, 101, 99 → Differenzen 2, −4, 3, −2; Σd² = 33
+    // √(33 / (2 · 4)) = 2,031, Mittel 100 → 2,03 %
     const rs = [100, 102, 98, 101, 99].map((v, i) => result(v, `2026-01-0${i + 1}`))
-    expect(typicalErrorPercent(rs, 'cooper_12min')).toBeCloseTo(2.33, 2)
+    expect(typicalErrorPercent(rs, 'cooper_12min')).toBeCloseTo(2.03, 2)
     expect(typicalErrorPercent(rs.slice(0, 3), 'cooper_12min')).toBeNull()
     expect(DETECTION_FACTOR).toBeCloseTo(2.7719, 4)
   })

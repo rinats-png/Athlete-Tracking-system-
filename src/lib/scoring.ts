@@ -261,29 +261,6 @@ function leadingFirst(a: AxisScore, b: AxisScore): number {
 }
 
 /**
- * Veränderung der Leistung gegenüber dem vorherigen Ergebnis desselben Tests
- * unter demselben Protokoll, in Prozent. Bei Zeit-Tests wird das Vorzeichen gedreht, damit "schneller"
- * positiv erscheint.
- */
-export function deltaPercent(
-  results: StoredResult[],
-  result: StoredResult,
-): number | null {
-  const test = getTest(result.testSlug)
-  if (!test) return null
-
-  const history = results
-    .filter((r) => sameProtocol(r, result) && new Date(r.performedAt) < new Date(result.performedAt))
-    .sort((a, b) => new Date(b.performedAt).getTime() - new Date(a.performedAt).getTime())
-
-  const previous = history[0]
-  if (!previous || previous.score == null || result.score == null || previous.score === 0) return null
-
-  const raw = ((result.score - previous.score) / Math.abs(previous.score)) * 100
-  return Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
-}
-
-/**
  * Bestwert unter demselben Protokoll. Die erste Messung überhaupt gilt als
  * solcher; die erste unter neuen Bedingungen nicht — ihr fehlt der Bezug.
  */

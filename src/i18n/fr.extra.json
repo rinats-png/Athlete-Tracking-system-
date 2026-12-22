@@ -303,11 +303,11 @@
     "percentile": "Sur 100 personnes du groupe « {{group}} », environ {{below}} seraient sous ta valeur et {{above}} au-dessus.",
     "band": "La source attribue cette valeur à la bande « {{band}} », par rapport à {{group}}. Elle ne donne pas de percentile.",
     "noReference": "Il n'existe pas de groupe de comparaison publié pour ce test. La valeur dit quelque chose de toi par rapport à toi-même — et l'app n'affirme rien de plus ici.",
-    "changeFirst": "Pas encore de mesure antérieure : une variation apparaît à partir de la deuxième. À partir de la quatrième, l'app connaît aussi ta dispersion de mesure et peut en distinguer un changement réel.",
-    "changeUnknown": "{{points}} mesures à ce jour. Pour une affirmation solide sur le changement, l'app en a besoin d'au moins quatre — en dessous, un progrès réel ne peut pas être distingué de la dispersion de mesure.",
-    "changeNoise": "{{percent}} % d'écart par rapport à la dernière mesure il y a {{days}} jours. Ta dispersion de mesure est de {{error}} % ; un changement n'est détectable qu'à partir de {{detectable}} %. L'écart ne compte donc pas comme changement.",
-    "changeBetter": "{{percent}} % de mieux qu'il y a {{days}} jours. Avec ta dispersion de mesure de {{error}} %, un changement est détectable à partir de {{detectable}} % — il s'agit donc d'un changement réel.",
-    "changeWorse": "{{percent}} % de moins qu'il y a {{days}} jours. Avec ta dispersion de mesure de {{error}} %, un changement est détectable à partir de {{detectable}} % — il s'agit donc d'un changement réel, pas d'une erreur de mesure.",
+    "changeFirst": "Pas encore de mesure précédente : dès la deuxième tu vois l'écart, dès la cinquième aussi s'il dépasse ta variation habituelle.",
+    "changeUnknown": "Jusqu'ici {{points}} mesures dans les mêmes conditions. À partir de la cinquième, on peut dire si un écart dépasse ta variation habituelle.",
+    "changeNoise": "{{change}} d'écart avec tes mesures précédentes. Seul plus de {{limit}} dépasserait ta variation habituelle. L'écart ne compte donc pas comme un changement.",
+    "changeBetter": "{{change}} de mieux que tes mesures précédentes. C'est plus que ta variation habituelle : la limite est de {{limit}}.",
+    "changeWorse": "{{change}} de moins bien que tes mesures précédentes. C'est plus que ta variation habituelle : la limite est de {{limit}}.",
     "limit": "Pour que la mesure suivante reste comparable : {{text}}",
     "limitGeneric": "Aucune procédure dédiée n'est encore enregistrée pour ce test. En général : {{text}}",
     "next": "Utile à mesurer ensuite : {{test}}. Ce qui est entraîné en conséquence est une décision d'entraîneur — pas de cette app.",
@@ -323,7 +323,8 @@
     "limitSwim": "Pour que la prochaine mesure soit comparable : même bassin, même nage, même type de départ, même chronométrage et même heure.",
     "changeFirstProtocol": "Pas encore de mesure antérieure dans les mêmes conditions. Des mesures avec une autre méthode, un autre protocole ou une autre charge ne montrent pas un changement chez toi, mais une autre mesure.",
     "percentileLower": "Sur 100 personnes du groupe « {{group}} », environ {{above}} seraient au-dessus de ta valeur et {{below}} en dessous. Ici, la valeur la plus basse est la meilleure.",
-    "percentileModelLower": "Estimation à partir de la moyenne et de la dispersion : sur 100 personnes du groupe « {{group}} », environ ≈{{above}} seraient au-dessus de ta valeur et ≈{{below}} en dessous. Ici, la valeur la plus basse est la meilleure."
+    "percentileModelLower": "Estimation à partir de la moyenne et de la dispersion : sur 100 personnes du groupe « {{group}} », environ ≈{{above}} seraient au-dessus de ta valeur et ≈{{below}} en dessous. Ici, la valeur la plus basse est la meilleure.",
+    "changeNoBasis": "Cette fois, on ne peut pas dire si l'écart dépasse ta variation habituelle. Tu trouveras la raison sous « Ton évolution »."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts, elle contient aussi la phase d'accélération.",
@@ -586,7 +587,7 @@
       "compared": "comparés",
       "bestGain": "Plus grand gain établi",
       "print": "Imprimer la preuve",
-      "caveat": "Établi signifie : supérieur à la propre variation de l'athlète dans ce test, multipliée par {{factor}}. Que quelque chose ait changé pendant qu'une personne était entraînée est une observation — pas une cause. Les reculs sont listés pour la même raison que les gains.",
+      "caveat": "Établi signifie ici : supérieur à la variation habituelle de l'athlète dans ce test, estimée à partir d'au moins quatre mesures précédentes. Que quelque chose ait changé pendant qu'une personne était entraînée est une observation — pas une cause. Les reculs sont listés pour la même raison que les gains.",
       "empty": "Sans deux mesures du même test en douze mois, il n'y a rien à établir."
     },
     "signals": {
@@ -995,7 +996,7 @@
       "insufficient_other": "{{count}} mesures"
     },
     "trendInsufficientHint": "Une droite de régression est calculée à partir de trois mesures. Deux points font toujours une droite parfaite — ce n'est pas une tendance.",
-    "trendUnclearHint": "L'erreur de mesure de ce test n'est pas encore connue — elle peut être estimée à partir de quatre mesures. D'ici là, KYDON ne dit ni « en progression » ni « en recul ».",
+    "trendUnclearHint": "Il faut au moins cinq mesures à des jours différents pour conclure. D'ici là, il n'y a ici qu'une direction provisoire.",
     "trendBasis": "{{points}} mesures, {{days}} jours, R² {{r2}}",
     "compareAssessments": "Comparer deux sessions",
     "compareHint": "Sessions closes seulement. Les tests présents dans une seule des deux sont signalés, pas écartés.",
@@ -1007,12 +1008,17 @@
       "before": "mesuré avant seulement",
       "after": "mesuré après seulement"
     },
-    "beyondNoise": "au-delà de ta variation de {{error}} %",
-    "withinNoise": "dans ta variation de {{error}} %",
-    "noVerdict": "pas de conclusion – erreur de mesure encore inconnue",
+    "beyondNoise": "plus que ta variation habituelle (limite {{limit}})",
+    "withinNoise": "dans ta variation habituelle (limite {{limit}})",
+    "noVerdict": "pas de conclusion – ta variation habituelle est encore inconnue",
     "deviceOnly": "uniquement les mesures sur {{device}}",
     "otherDevice": "autre appareil – non comparable",
-    "otherProtocol": "autre protocole – non comparable"
+    "otherProtocol": "autre protocole – non comparable",
+    "tendency": {
+      "better": "pour l'instant plutôt mieux",
+      "worse": "pour l'instant plutôt moins bien",
+      "mixed": "pas encore d'image claire"
+    }
   },
   "result": {
     "modelPercentile": "Estimation par modèle à partir de la moyenne et de l’écart type",
@@ -1073,13 +1079,6 @@
     "shareHint": "Une ligne à transmettre — date, test, valeur et, si disponible, le classement.",
     "pace": "Soit {{pace}} {{unit}}.",
     "sources": "Source et valeurs détaillées",
-    "previous": "Valeur précédente {{value}} du {{date}}",
-    "diffMore": "{{amount}} de plus qu’alors",
-    "diffLess": "{{amount}} de moins qu’alors",
-    "diffSame": "même valeur qu’alors",
-    "noiseWithin": "Dans l’erreur de mesure",
-    "realChange": "Changement réel",
-    "errorUnknown": "Erreur de mesure encore inconnue",
     "planRetest": "Planifier un nouveau test",
     "report": "Rapport",
     "rawData": "Données brutes",
@@ -1791,7 +1790,7 @@
       },
       "performance_regression": {
         "title": "{{subject}} recule",
-        "body": "Les deux mesures les plus récentes se situent jusqu'à {{change}} % sous ton niveau antérieur ; un changement est démontrable à partir de {{detectable}} %. Une occasion de regarder les conditions et la charge."
+        "body": "Les deux mesures les plus récentes se situent jusqu'à {{change}} {{unit}} sous ton niveau antérieur ; un changement est démontrable à partir de {{detectable}} {{unit}}. Une occasion de regarder les conditions et la charge."
       },
       "load_spike_review": {
         "title": "Charge nettement au-dessus de ton niveau",
@@ -1994,7 +1993,7 @@
       "largestShare": "Plus grande part du temps : {{station}} — une description, pas encore un constat.",
       "share": "{{pct}} % du temps total",
       "vsMedian": "ta médiane {{median}}, {{delta}} %",
-      "method": "La médiane provient de tes simulations antérieures. Un verdict n'est donné qu'à partir de quatre simulations antérieures : on sait alors à quel point une station varie chez toi d'une fois à l'autre (× 1,96·√2, au moins 3 %)."
+      "method": "La médiane provient de tes simulations antérieures. Un verdict n'est donné qu'à partir de quatre simulations antérieures : on sait alors à quel point une station varie chez toi d'une fois à l'autre (au moins 3 %)."
     },
     "combat": {
       "title": "Reprises de sports de combat",
@@ -3126,8 +3125,8 @@
     },
     "win": {
       "title": "Plus grand progrès prouvé",
-      "beyond": "au-dessus du bruit de mesure (prouvé à partir de {{detectable}} %)",
-      "note": "Par rapport à la mesure précédente du même test.",
+      "beyond": "au-dessus du bruit de mesure (limite {{limit}})",
+      "note": "Par rapport à tes mesures précédentes du même test.",
       "none": "Cette semaine, aucun changement au-dessus du bruit de mesure."
     },
     "due": {
@@ -3193,21 +3192,21 @@
       "count": "{{n}} mesures enregistrées.",
       "single": "Seule mesure : {{value}} {{unit}} le {{day}}. Une évolution demande une deuxième mesure.",
       "firstLast": "Première mesure {{first}} {{unit}} ({{firstDay}}), dernière {{last}} {{unit}} ({{lastDay}}).",
-      "verdict_better": "Amélioration de {{percent}} %, prouvée à partir de {{detectable}} %.",
-      "verdict_worse": "Baisse de {{percent}} %, prouvée à partir de {{detectable}} %.",
-      "verdictNoise": "Variation de {{percent}} %, dans la marge d'erreur de mesure (prouvée à partir de {{detectable}} %).",
-      "verdictUnknown": "Variation de {{percent}} % ; l'erreur de mesure n'est pas encore connue.",
+      "verdict_better": "Amélioration de {{amount}} {{unit}}, prouvée à partir de {{limit}} {{unit}}.",
+      "verdict_worse": "Baisse de {{amount}} {{unit}}, prouvée à partir de {{limit}} {{unit}}.",
+      "verdictNoise": "Variation de {{amount}} {{unit}}, dans la marge d'erreur de mesure (prouvée à partir de {{limit}} {{unit}}).",
+      "verdictUnknown": "Variation de {{amount}} {{unit}} ; l'erreur de mesure n'est pas encore connue.",
       "noneProven": "Aucune variation au-delà de l'erreur de mesure n'est prouvée actuellement.",
-      "changed_better": "{{name}} : {{percent}} % mieux, prouvé à partir de {{detectable}} %.",
-      "changed_worse": "{{name}} : {{percent}} % moins bien, prouvé à partir de {{detectable}} %.",
+      "changed_better": "{{name}} : {{amount}} {{unit}} mieux, prouvé à partir de {{limit}} {{unit}}.",
+      "changed_worse": "{{name}} : {{amount}} {{unit}} moins bien, prouvé à partir de {{limit}} {{unit}}.",
       "remindersOff": "Les rappels sont désactivés, il n'y a donc pas d'échéances.",
       "noneOverdue": "Rien n'est en retard.",
       "overdue": "{{name}} : en retard de {{days}} jours, dernière mesure le {{last}}.",
       "first": "Il n'y a qu'une mesure, une comparaison n'est pas encore possible.",
       "errorUnknown": "L'erreur de mesure est inconnue ({{points}} points de mesure), une variation ne peut pas encore être interprétée.",
-      "change": "Variation calculée : {{percent}} %.",
-      "withinNoise": "La variation de {{percent}} % est inférieure au seuil de {{detectable}} %. L'erreur de mesure typique est de {{error}} % ({{points}} points de mesure).",
-      "notUnchanged": "Ce test n'est pas considéré comme inchangé : variation de {{percent}} %.",
+      "change": "Variation calculée : {{amount}} {{unit}}.",
+      "withinNoise": "La variation de {{amount}} {{unit}} est inférieure à la limite de {{limit}} {{unit}}. La limite est estimée à partir de tes propres mesures précédentes ({{points}} points de mesure avec celle-ci).",
+      "notUnchanged": "Ce test n'est pas considéré comme inchangé : variation de {{amount}} {{unit}}.",
       "noDiscipline": "Aucune discipline n'est choisie, il n'y a donc pas de liste de tests manquants.",
       "coverage": "{{measured}} tests sur {{total}} de la discipline sont mesurés.",
       "missingTest": "Manque : {{name}}",
@@ -3239,7 +3238,7 @@
     },
     "finding": {
       "title": "L'unique constat",
-      "text": "{{name}} : {{percent}} % mieux, au-delà de l'erreur de mesure (prouvé à partir de {{detectable}} %).",
+      "text": "{{name}} : {{amount}} {{unit}} mieux, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}}).",
       "none": "Cette semaine, aucune variation au-delà de l'erreur de mesure."
     },
     "load": {
@@ -3509,9 +3508,9 @@
       "noMetrics": "Ce bloc n'a pas de mesure à la fin.",
       "missing": "Aucune mesure enregistrée à la fin du bloc.",
       "open": "La mesure de fin de bloc est encore à faire.",
-      "better": "Amélioration de {{percent}} %, au-delà de l'erreur de mesure (prouvée à partir de {{detectable}} %).",
-      "worse": "Baisse de {{percent}} %, au-delà de l'erreur de mesure (prouvée à partir de {{detectable}} %).",
-      "noise": "Variation de {{percent}} %, dans l'erreur de mesure (prouvée à partir de {{detectable}} %). Un changement n'est pas prouvé.",
+      "better": "Amélioration de {{change}}, au-delà de l'erreur de mesure (prouvée à partir de {{limit}}).",
+      "worse": "Baisse de {{change}}, au-delà de l'erreur de mesure (prouvée à partir de {{limit}}).",
+      "noise": "Variation de {{change}}, dans l'erreur de mesure (prouvée à partir de {{limit}}). Un changement n'est pas prouvé.",
       "unknown": "L'erreur de mesure n'est pas encore connue, la variation ne peut pas être interprétée.",
       "note": "Le rapport met plan et mesure côte à côte. Il ne dit pas si le plan a causé un changement."
     },
@@ -5055,13 +5054,14 @@
         "within_noise": "Dans le bruit, pas de différence établie (seuil {{detectable}} %)."
       },
       "estimate": "Le e1RM est une estimation.",
-      "note": "La comparaison se fait avec la dernière séance du même exercice. « Mieux » seulement quand le changement dépasse ta propre variation — il faut pour cela au moins quatre séances.",
+      "note": "La comparaison se fait avec la dernière séance du même exercice. « Mieux » seulement quand le changement dépasse ta propre variation — il faut pour cela au moins cinq séances.",
       "splits": "Segments",
       "retest": "Prochain retest :",
       "retestIn_one": "dans {{count}} jour",
       "retestIn_other": "dans {{count}} jours",
       "view": "Voir",
-      "done": "Terminé"
+      "done": "Terminé",
+      "same": "La dernière fois {{previous}}. Jusqu'ici la valeur était toujours la même, ta variation habituelle n'est donc pas connue."
     },
     "fromPlan": "De ton plan : {{text}}",
     "forgotten": {
@@ -6294,7 +6294,7 @@
       "higher": "plus élevé que la série comparable précédente : +{{pct}} % (détectable à partir de {{min}} %)",
       "lower": "plus bas que la série comparable précédente : −{{pct}} % (détectable à partir de {{min}} %)",
       "within_noise": "comme la série comparable précédente – dans l’erreur de mesure (détectable à partir de {{min}} %)",
-      "unknown_error": "Un changement ne peut être évalué qu’à partir de quatre séries comparables"
+      "unknown_error": "Un changement ne peut être évalué qu’à partir de cinq séries comparables"
     }
   },
   "calib": {
@@ -6421,16 +6421,6 @@
     "remove": "Retirer",
     "removeNamed": "Retirer la planification de {{test}}"
   },
-  "ownCompare": {
-    "title": "Ta comparaison personnelle",
-    "best": "Meilleure valeur",
-    "first": "Première mesure",
-    "count": "Mesures comparables",
-    "ofBest": "Part de la meilleure valeur",
-    "sinceFirst": "Depuis la première mesure",
-    "isBest": "cette valeur",
-    "noNorm": "Cette comparaison n'a pas besoin de norme : elle te situe uniquement par rapport à tes propres valeurs mesurées de la même façon."
-  },
   "record": {
     "status": {
       "active": "en cours",
@@ -6525,5 +6515,90 @@
     "continue": "Reprendre",
     "pause": "Mettre en pause",
     "isPaused": "Ce plan est en pause. Toutes ses séances sont conservées."
+  },
+  "development": {
+    "title": "Ton évolution",
+    "count_one": "{{count}} mesure comparable.",
+    "count_other": "{{count}} mesures comparables.",
+    "otherProtocol": "Non comptées, car mesurées autrement : {{count}}.",
+    "first": "C'est ta valeur de départ : {{value}} le {{date}}. Tu y compares tout ce que tu mesures plus tard dans les mêmes conditions.",
+    "retest": "Suggestion : mesure de nouveau après environ {{days}} jours. Même méthode, même appareil, même moment de la journée.",
+    "compareWith": "Comparer avec",
+    "option": {
+      "previous": "Dernière mesure",
+      "baseline": "Valeur de départ",
+      "average": "Moyenne",
+      "best": "Record personnel",
+      "longterm": "Long terme",
+      "reference": "Groupe de référence",
+      "sport": "Mon sport",
+      "organisation": "Organisation"
+    },
+    "observed": "Écart mesuré",
+    "meaning": "Ce que cela veut dire",
+    "base": {
+      "previous": "avec ta dernière mesure : {{value}} le {{date}}, {{days}} jours avant",
+      "baseline": "avec ta valeur de départ : {{value}} le {{date}}",
+      "average": "avec la moyenne des {{count}} mesures précédentes : {{value}} (du {{date}} au {{to}})",
+      "best": "avec ta meilleure mesure jusqu'ici : {{value}} le {{date}}",
+      "longterm": "sur {{count}} mesures en {{days}} jours"
+    },
+    "best": "Record personnel",
+    "isBest": "cette mesure",
+    "tendencyLabel": "Direction de la série",
+    "tendency": {
+      "better": "pour l'instant plutôt mieux",
+      "worse": "pour l'instant plutôt moins bien",
+      "mixed": "pas encore d'image claire",
+      "improving": "mieux",
+      "declining": "moins bien",
+      "stable": "pas de changement clair"
+    },
+    "verdict": {
+      "better": "Mieux, plus que la variation habituelle",
+      "worse": "Moins bien, plus que la variation habituelle",
+      "within_noise": "Dans la variation habituelle",
+      "unknown_error": "Encore ouvert"
+    },
+    "limit": {
+      "own": "Seul un écart de plus de {{limit}} dépasse ta variation habituelle, estimée à partir de tes {{count}} mesures précédentes.",
+      "published": "Seul un écart de plus de {{limit}} dépasse l'erreur de mesure. Ta propre variation n'est pas encore connue, cette limite vient donc d'une étude."
+    },
+    "literature": {
+      "burpee_tai_2022": "Valeur issue de la littérature : 20 athlètes, femmes et hommes, de niveau national, 23 ans en moyenne, après familiarisation.",
+      "ift_cheng_2025": "Valeur issue de la littérature : 20 footballeurs universitaires masculins, 19,5 ans en moyenne (étude pilote).",
+      "caution": "Un petit groupe : chez toi, la limite peut être différente."
+    },
+    "noCause": "La mesure ne dit pas pourquoi la valeur a changé.",
+    "unknown": {
+      "too_few_one": "On ne sait pas encore si c'est plus que la forme du jour. On pourra l'estimer après {{count}} mesure de plus.",
+      "too_few_other": "On ne sait pas encore si c'est plus que la forme du jour. On pourra l'estimer après {{count}} mesures de plus.",
+      "same_day": "Plusieurs mesures datent du même jour. Elles ne montrent pas à quel point tes valeurs varient d'un jour à l'autre.",
+      "equipment": "L'appareil n'est pas le même qu'avant. L'écart peut venir de l'appareil.",
+      "no_scatter": "Jusqu'ici, la valeur était toujours la même. Cela ne montre pas à quel point tes valeurs varient."
+    },
+    "bestNote": "Seulement l'écart, sans jugement : à côté d'un record, même une mesure normale paraît plus faible.",
+    "longterm": {
+      "better": "Mieux sur l'ensemble des mesures, plus que la variation habituelle.",
+      "worse": "Moins bien sur l'ensemble des mesures, plus que la variation habituelle.",
+      "within_noise": "Pas de changement clair sur l'ensemble des mesures.",
+      "unknown": "Provisoire : une seule mesure de plus peut changer l'image."
+    },
+    "few": "Seulement {{count}} mesures comparables, c'est peu. À partir de la cinquième, on peut estimer ta propre variation habituelle.",
+    "longGap": "{{days}} jours séparent cette mesure de la dernière. Après un temps aussi long, l'écart dit peu de choses sur quelques semaines d'entraînement.",
+    "conditions": "Différent de la dernière fois : {{list}}. Cela a pu modifier la valeur aussi.",
+    "condition": "{{name}} {{now}} (avant : {{before}})",
+    "outlier": "Parmi les quatre mesures précédentes, {{value}} le {{date}} se démarque. Leur moyenne est {{mean}}, leur médiane {{median}} : une seule valeur ne déplace guère la médiane.",
+    "chart": "Historique : {{test}}",
+    "missing_one": "{{count}} comparaison n'est pas possible. Pourquoi ?",
+    "missing_other": "{{count}} comparaisons ne sont pas possibles. Pourquoi ?",
+    "reason": {
+      "first": "Il faut pour cela une deuxième mesure comparable.",
+      "same_as_previous": "Avec deux mesures, c'est la même chose que la dernière mesure.",
+      "too_few": "Il faut pour cela trois mesures à des jours différents.",
+      "no_sport": "Ton sport manque dans ton profil.",
+      "no_organisation": "Aucune exigence d'une organisation n'est enregistrée pour ce test."
+    },
+    "otherNote": "Cela montre où tu te situes par rapport à ce groupe. Cela ne dit rien de ta propre évolution."
   }
 }
