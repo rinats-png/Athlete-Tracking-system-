@@ -20,7 +20,7 @@ import { comparableByProtocol } from '@/domain/protocolRevision'
  *   - Brick Rad → Lauf: Laufpace nach dem Rad gegen die frische 5-km-Pace
  *     aus höchstens 56 Tagen davor
  *   - HYROX-Simulation: Mittel der Läufe 1–2 gegen Mittel der Läufe 7–8 (Zeit)
- *   - Kampfsport-Runden: letzte gegen erste Runde (Aktionen)
+ *   - Kampfsport-Runden: letzte gegen erste Runde (Aktionen), nur unter gleicher Rundenzahl
  *
  * RICHTUNG: Erhalt ist immer «höher ist besser» — beim Brick ist die Pace
  * deshalb umgedreht (frisch / ermüdet).
@@ -65,6 +65,8 @@ export const DURABILITY_SOURCES: DurabilitySource[] = [
 export const SPORT_SIM_SOURCES: DurabilitySource[] = ['hyrox_simulation', 'combat_rounds']
 
 export interface DurabilityPoint {
+  /** Nur Kampfsport-Runden: wie viele Runden die Messung umfasst. */
+  rounds?: number
   source: DurabilitySource
   resultId: string
   day: string
@@ -152,6 +154,7 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
       case 'combat_rounds': {
         const rounds = [v.round1Actions, v.round2Actions, v.round3Actions, v.round4Actions, v.round5Actions].map(num).filter((x): x is number => x != null)
         if (rounds.length >= 3) p = point(r, rounds[0], rounds[rounds.length - 1], 'actions', r.testSlug)
+        if (p) p.rounds = rounds.length
         break
       }
       case 'brick_bike_run': {
@@ -186,7 +189,10 @@ function median(xs: number[]): number | null {
  * ein einzelner Ausreisser ist kein Trend.
  */
 export function durabilitySeries(points: DurabilityPoint[], source: DurabilitySource): DurabilitySeries {
-  const pts = points.filter((p) => p.source === source)
+  // Der Abfall über fünf Runden ist von Natur aus grösser als über drei:
+  // die Reihe führt nur Messungen mit der Rundenzahl der jüngsten.
+  const own = points.filter((p) => p.source === source)
+  const pts = own.filter((p) => p.rounds === own.at(-1)?.rounds)
   const latestValue = pts.at(-1)?.retentionPct ?? null
   const latest = buildMetric(
     { key: `durability_${source}`, algorithm: DURABILITY_ALGORITHM, algorithmVersion: DURABILITY_VERSION, unit: '%', minSample: 1, targetSample: 6 },

@@ -57,6 +57,14 @@ function ctx(results: StoredResult[]): InsightContext {
 }
 
 test.describe('Erhalt je Quelle', () => {
+  test('Kampfrunden: verglichen wird nur bei gleicher Rundenzahl', () => {
+    const rounds = (n: number, offset: number) =>
+      result('combat_rounds', Object.fromEntries(Array.from({ length: n }, (_, i) => [`round${i + 1}Actions`, 40 - i * 3])), offset, {}, 100)
+    const pts = durabilityPoints([rounds(3, -50), rounds(5, -40), rounds(3, -30), rounds(5, -20), rounds(3, -1)])
+    const series = durabilitySeries(pts, 'combat_rounds')
+    expect(series.points.map((p) => p.day)).toEqual([day(-50), day(-30), day(-1)])
+  })
+
   test('Zirkel: Satz 4 in Prozent von Satz 1', () => {
     const [p] = durabilityPoints([circuit(20, 15, -1)])
     expect(p.retentionPct).toBe(75)
