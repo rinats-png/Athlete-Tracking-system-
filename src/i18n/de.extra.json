@@ -303,7 +303,9 @@
       "rank": "Rang {{rank}} von {{count}}",
       "median": "Median der Gruppe: {{median}}",
       "alone": "Bisher hat niemand sonst im Kader diesen Test gemessen. Ab zwei Messungen steht hier ein Vergleich."
-    }
+    },
+    "percentileModel": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{below}} unter deinem Wert und ≈{{above}} darüber.",
+    "limitSwim": "Damit die nächste Messung vergleichbar ist: Becken, Schwimmstil, Startart, Zeitnahme und Tageszeit gleich halten."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints steckt darin auch die Beschleunigungsphase.",
@@ -1031,7 +1033,21 @@
     "metricTitle": "Was diese Kennzahl ist",
     "share": "Zeile kopieren",
     "shared": "Kopiert.",
-    "shareHint": "Eine Zeile zum Weitergeben — Datum, Test, Wert und, falls vorhanden, die Einordnung."
+    "shareHint": "Eine Zeile zum Weitergeben — Datum, Test, Wert und, falls vorhanden, die Einordnung.",
+    "pace": "Das sind {{pace}} {{unit}}.",
+    "sources": "Quelle und Einzelwerte",
+    "previous": "Vorwert {{value}} vom {{date}}",
+    "diffMore": "{{amount}} mehr als damals",
+    "diffLess": "{{amount}} weniger als damals",
+    "diffSame": "derselbe Wert wie damals",
+    "noiseWithin": "Innerhalb des Messfehlers",
+    "realChange": "Echte Änderung",
+    "errorUnknown": "Messfehler noch unbekannt",
+    "planRetest": "Wiederholung planen",
+    "report": "Bericht",
+    "rawData": "Rohdaten",
+    "recalculated": "Einordnung neu berechnet: Seit dem Speichern (Referenzstand {{version}}) hat sich die Vergleichsgrundlage geändert (heute {{current}}). Dein Messwert ist unverändert.",
+    "withdrawn": "Einordnung neu berechnet: Die Vergleichsgruppe von damals (Referenzstand {{version}}) gilt für diesen Wert nicht mehr. Dein Messwert ist unverändert."
   },
   "reminders": {
     "eyebrow": "Verlauf",
@@ -4818,7 +4834,7 @@
         "eingeschraenkteZusatzwerte": "Zusatzwerte eingeschränkt",
         "eingeschraenktBeobachtbar": "Eingeschränkt beobachtbar",
         "nichtBewertbar": "Nicht bewertbar"
-    },
+      },
       "ref": {
         "within": "Umfang im Bereich deiner Referenz (± {{u}}).",
         "change": "Umfang gegenüber deiner Referenz: {{delta}} (± {{u}})."
@@ -5745,7 +5761,7 @@
       "2d": "2D (Standard)",
       "raeumlich": "Räumlich (experimentell)",
       "adaptiv": "Adaptiv (experimentell)"
-  },
+    },
     "guided": {
       "title": "Geführter Testablauf",
       "intro": "Vierzehn Schritte für die Abnahme auf dem {{device}}. Je Schritt: Anleitung lesen, ausführen, Ergebnis festhalten. Messwerte erfasst die App selbst, soweit der Browser sie liefert.",

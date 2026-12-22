@@ -303,7 +303,9 @@
       "rank": "Rank {{rank}} of {{count}}",
       "median": "Group median: {{median}}",
       "alone": "Nobody else in the roster has measured this test yet. From two measurements, a comparison appears here."
-    }
+    },
+    "percentileModel": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
+    "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints it also contains the acceleration phase.",
@@ -1031,7 +1033,21 @@
     "metricTitle": "What this metric is",
     "share": "Copy line",
     "shared": "Copied.",
-    "shareHint": "One line to pass on — date, test, value and, where available, the classification."
+    "shareHint": "One line to pass on — date, test, value and, where available, the classification.",
+    "pace": "That is {{pace}} {{unit}}.",
+    "sources": "Source and figures",
+    "previous": "Previous value {{value}} from {{date}}",
+    "diffMore": "{{amount}} more than then",
+    "diffLess": "{{amount}} less than then",
+    "diffSame": "same value as then",
+    "noiseWithin": "Within measurement error",
+    "realChange": "Real change",
+    "errorUnknown": "Measurement error not yet known",
+    "planRetest": "Plan a retest",
+    "report": "Report",
+    "rawData": "Raw data",
+    "recalculated": "Classification recalculated: since you saved this (reference state {{version}}) the basis of comparison has changed (now {{current}}). Your measured value is unchanged.",
+    "withdrawn": "Classification recalculated: the comparison group used then (reference state {{version}}) no longer applies to this value. Your measured value is unchanged."
   },
   "reminders": {
     "eyebrow": "History",
@@ -4818,7 +4834,7 @@
         "eingeschraenkteZusatzwerte": "Extra values limited",
         "eingeschraenktBeobachtbar": "Partly observable",
         "nichtBewertbar": "Cannot be assessed"
-    },
+      },
       "ref": {
         "within": "Range within your reference (± {{u}}).",
         "change": "Range compared with your reference: {{delta}} (± {{u}})."
@@ -5745,7 +5761,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Spatial (experimental)",
       "adaptiv": "Adaptive (experimental)"
-  },
+    },
     "guided": {
       "title": "Guided test procedure",
       "intro": "Fourteen steps for acceptance testing on the {{device}}. For each step: read the instructions, carry them out, record the result. The app captures measurements itself wherever the browser provides them.",

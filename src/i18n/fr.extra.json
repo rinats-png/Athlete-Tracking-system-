@@ -303,7 +303,9 @@
       "rank": "Rang {{rank}} sur {{count}}",
       "median": "Médiane du groupe : {{median}}",
       "alone": "Personne d'autre dans l'effectif n'a encore mesuré ce test. À partir de deux mesures, une comparaison apparaît ici."
-    }
+    },
+    "percentileModel": "Estimation à partir de la moyenne et de la dispersion : sur 100 personnes du groupe « {{group}} », environ ≈{{below}} seraient sous ta valeur et ≈{{above}} au-dessus.",
+    "limitSwim": "Pour que la prochaine mesure soit comparable : même bassin, même nage, même type de départ, même chronométrage et même heure."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts, elle contient aussi la phase d'accélération.",
@@ -1031,7 +1033,21 @@
     "metricTitle": "Ce qu'est cette métrique",
     "share": "Copier la ligne",
     "shared": "Copié.",
-    "shareHint": "Une ligne à transmettre — date, test, valeur et, si disponible, le classement."
+    "shareHint": "Une ligne à transmettre — date, test, valeur et, si disponible, le classement.",
+    "pace": "Soit {{pace}} {{unit}}.",
+    "sources": "Source et valeurs détaillées",
+    "previous": "Valeur précédente {{value}} du {{date}}",
+    "diffMore": "{{amount}} de plus qu’alors",
+    "diffLess": "{{amount}} de moins qu’alors",
+    "diffSame": "même valeur qu’alors",
+    "noiseWithin": "Dans l’erreur de mesure",
+    "realChange": "Changement réel",
+    "errorUnknown": "Erreur de mesure encore inconnue",
+    "planRetest": "Planifier un nouveau test",
+    "report": "Rapport",
+    "rawData": "Données brutes",
+    "recalculated": "Classement recalculé : depuis l’enregistrement (état des références {{version}}), la base de comparaison a changé (aujourd’hui {{current}}). Ta valeur mesurée est inchangée.",
+    "withdrawn": "Classement recalculé : le groupe de comparaison d’alors (état des références {{version}}) ne s’applique plus à cette valeur. Ta valeur mesurée est inchangée."
   },
   "reminders": {
     "eyebrow": "Historique",
@@ -4818,7 +4834,7 @@
         "eingeschraenkteZusatzwerte": "Valeurs supplémentaires limitées",
         "eingeschraenktBeobachtbar": "Partiellement observable",
         "nichtBewertbar": "Non évaluable"
-    },
+      },
       "ref": {
         "within": "Amplitude dans ta référence (± {{u}}).",
         "change": "Amplitude par rapport à ta référence : {{delta}} (± {{u}})."
@@ -5745,7 +5761,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Spatiale (expérimentale)",
       "adaptiv": "Adaptative (expérimentale)"
-  },
+    },
     "guided": {
       "title": "Procédure de test guidée",
       "intro": "Quatorze étapes pour la recette sur le {{device}}. Pour chaque étape : lire les instructions, les exécuter, noter le résultat. L'app saisit elle-même les mesures, dans la mesure où le navigateur les fournit.",

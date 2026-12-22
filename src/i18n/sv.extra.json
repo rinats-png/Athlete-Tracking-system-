@@ -303,7 +303,9 @@
       "rank": "Rang {{rank}} av {{count}}",
       "median": "Gruppmedian: {{median}}",
       "alone": "Ingen annan i truppen har mätt det här testet ännu. Från två mätningar visas en jämförelse här."
-    }
+    },
+    "percentileModel": "Uppskattning från medelvärde och spridning: av 100 personer i gruppen ”{{group}}” skulle cirka ≈{{below}} ligga under ditt värde och ≈{{above}} över.",
+    "limitSwim": "För att nästa mätning ska gå att jämföra: samma bassäng, simsätt, starttyp, tidtagning och tid på dagen."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Medelhastighet över distansen. I korta sprinter innehåller den också accelerationsfasen.",
@@ -1031,7 +1033,21 @@
     "metricTitle": "Vad det här måttet är",
     "share": "Kopiera rad",
     "shared": "Kopierat.",
-    "shareHint": "En rad att lämna vidare — datum, test, värde och, där det finns, klassningen."
+    "shareHint": "En rad att lämna vidare — datum, test, värde och, där det finns, klassningen.",
+    "pace": "Det är {{pace}} {{unit}}.",
+    "sources": "Källa och värden",
+    "previous": "Tidigare värde {{value}} från {{date}}",
+    "diffMore": "{{amount}} mer än då",
+    "diffLess": "{{amount}} mindre än då",
+    "diffSame": "samma värde som då",
+    "noiseWithin": "Inom mätfelet",
+    "realChange": "Verklig förändring",
+    "errorUnknown": "Mätfelet ännu okänt",
+    "planRetest": "Planera omtest",
+    "report": "Rapport",
+    "rawData": "Rådata",
+    "recalculated": "Bedömningen har räknats om: sedan värdet sparades (referensläge {{version}}) har jämförelseunderlaget ändrats (nu {{current}}). Ditt uppmätta värde är oförändrat.",
+    "withdrawn": "Bedömningen har räknats om: dåtidens jämförelsegrupp (referensläge {{version}}) gäller inte längre för detta värde. Ditt uppmätta värde är oförändrat."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -4818,7 +4834,7 @@
         "eingeschraenkteZusatzwerte": "Extra värden begränsade",
         "eingeschraenktBeobachtbar": "Delvis observerbar",
         "nichtBewertbar": "Kan inte bedömas"
-    },
+      },
       "ref": {
         "within": "Omfång inom din referens (± {{u}}).",
         "change": "Omfång jämfört med din referens: {{delta}} (± {{u}})."
@@ -5745,7 +5761,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Rumslig (experimentell)",
       "adaptiv": "Adaptiv (experimentell)"
-  },
+    },
     "guided": {
       "title": "Guidat testförlopp",
       "intro": "Fjorton steg för godkännande på {{device}}. För varje steg: läs instruktionen, utför den, notera resultatet. Appen registrerar själv mätvärden i den mån webbläsaren levererar dem.",
