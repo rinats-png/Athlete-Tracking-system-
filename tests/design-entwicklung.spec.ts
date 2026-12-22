@@ -48,3 +48,12 @@ test('ohne belegbares Urteil trägt auch die Langfrist-Zahl keine Besser-Farbe',
   await expect(block.getByTestId('development-change')).toBeVisible()
   await expect(block.locator('.text-good, .text-critical')).toHaveCount(0)
 })
+
+test('Verlauf ohne belegbares Urteil: das Veränderungsetikett der Wertkarte ist nicht grün', async ({ page }) => {
+  await open(page, [40, 42])
+  await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+  const pill = page.locator('.deep-card span.rounded-pill').first()
+  await expect(pill).toBeVisible()
+  const [r, g] = await pill.evaluate((e) => getComputedStyle(e).backgroundColor.match(/\d+/g)!.map(Number))
+  expect(Math.abs(g - r)).toBeLessThanOrEqual(6)
+})

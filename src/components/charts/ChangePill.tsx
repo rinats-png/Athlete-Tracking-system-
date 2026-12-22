@@ -13,7 +13,7 @@ export function ChangePill({ diff, value, unit, locale, testId }: { diff: number
   const measured = unit === 'm' && value >= 10 ? { value: formatNumber(amount, locale, 0), unit: 'm' } : formatMeasurement(amount, unit, locale)
   const Icon = diff > 0 ? ArrowUpRight : diff < 0 ? ArrowDownRight : ArrowRight
   return (
-    <span className="inline-flex items-center gap-1 rounded-pill bg-[#E3F5DF] px-3 py-1 text-[13px] font-semibold text-[#155A36] tabular-nums" data-testid={testId}>
+    <span className="inline-flex items-center gap-1 rounded-pill bg-[#EDEFEE] px-3 py-1 text-[13px] font-semibold text-[#1F2A24] tabular-nums" data-testid={testId}>
       <Icon size={14} aria-hidden />
       {diff > 0 ? '+' : diff < 0 ? '−' : '±'}{measured.value}{measured.unit ? ` ${measured.unit}` : ''}
     </span>
