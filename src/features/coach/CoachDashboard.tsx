@@ -80,7 +80,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
 
       <Panel>
         <PanelHeader
-          className="flex-wrap [&>div:first-child]:min-w-[10rem]"
+          className="flex-wrap [&>div:first-child]:min-w-[min(10rem,100%)]"
           title={t('coachDash.roster')}
           note={t('coachDash.sortedBy')}
           action={

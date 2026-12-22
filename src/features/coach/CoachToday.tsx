@@ -62,7 +62,7 @@ export function CoachToday() {
         <p className="mt-1 text-[14px] text-ink-secondary">{t('coachToday.week', { from: d(today.week.from), to: d(today.week.to) })}</p>
       </header>
 
-      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+      <div className="grid grid-cols-1 gap-3 [overflow-wrap:anywhere] lg:grid-cols-2 lg:gap-4">
         {/* Blickfang: die nächste Gruppenaufgabe (Testtag) als Bildkarte mit einer Taste. */}
         <div className="min-w-0 lg:col-span-2">
           <MeasureHero

@@ -64,8 +64,9 @@ export function PanelHeader({
   // Ruhiges Design: der Titel ist ein Satz, keine Versal-Kennung; keine
   // Trennlinie unter dem Kopf — Abstand trennt. Die Erklärung liegt im Blatt.
   return (
-    <div className={cn('flex items-start justify-between gap-4 px-4 pt-4 pb-2', className)}>
-      <div className="min-w-0">
+    <div className={cn('flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pt-4 pb-2', className)}>
+      {/* Bei stark vergrösserter Schrift rückt die Aktion unter den Titel. */}
+      <div className="min-w-0 flex-1 basis-[7rem]">
         <div className="flex items-center gap-1">
           <h2 className="min-w-0 text-[17px] leading-snug font-bold tracking-[-0.015em] text-ink hyphens-auto [overflow-wrap:anywhere]">{title}</h2>
           {note && (

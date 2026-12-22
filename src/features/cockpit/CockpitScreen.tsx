@@ -157,7 +157,7 @@ export function CockpitScreen() {
       {/* --- Entscheidungen ---------------------------------------------- */}
       <Panel className="mb-4">
         <PanelHeader
-          className="flex-wrap [&>div:first-child]:min-w-[13rem]"
+          className="flex-wrap [&>div:first-child]:min-w-[min(13rem,100%)]"
           title={t('cockpit.log.title')}
           note={t('cockpit.log.why')}
           action={

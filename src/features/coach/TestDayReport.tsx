@@ -29,7 +29,7 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
   const { athletes } = useAppData()
   const nameOf = useAthleteNames()
 
-  const invited = athletes.filter((a) => day.athleteIds.includes(a.id) || day.absentIds.includes(a.id))
+  const invited = [...day.athleteIds, ...day.absentIds].flatMap((id) => athletes.find((a) => a.id === id) ?? [])
   const filter = useRosterFilter(invited, nameOf)
   const sportName = useSportName()
   const inFilter = new Set(filter.filtered.map((a) => a.id))
@@ -99,14 +99,14 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
                 const open = by('open')
                 const stats = groupStats(present.filter((a) => !skipped.includes(a)), station.slug, day.plannedOn)
                 return (
-                  <tr key={station.slug} role="row" className="border-b border-line/60 align-top max-sm:grid max-sm:grid-cols-3 max-sm:px-2.5 max-sm:py-2" data-testid={`report-station-${station.slug}`}>
-                    <th role="rowheader" scope="row" className="px-3 py-2 text-left font-medium max-sm:col-span-3 max-sm:border-0! max-sm:px-0! max-sm:text-[15px]! max-sm:font-bold! max-sm:text-ink!">
+                  <tr key={station.slug} role="row" className="border-b border-line/60 align-top max-sm:grid max-sm:grid-cols-[repeat(auto-fit,minmax(min(100%,5rem),1fr))] max-sm:px-2.5 max-sm:py-2" data-testid={`report-station-${station.slug}`}>
+                    <th role="rowheader" scope="row" className="px-3 py-2 text-left font-medium max-sm:col-span-full max-sm:border-0! max-sm:px-0! max-sm:text-[15px]! max-sm:font-bold! max-sm:text-ink!">
                       {pick(test?.name, locale) ?? station.slug}
                       {test && <span className="text-ink-muted"> · {test.primaryUnit}</span>}
                     </th>
-                    <td role="cell" className="readout px-3 py-2 max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.progress')}</Label>{t('testDay.progressOf', { measured: station.measured, planned: station.planned })}</td>
-                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.skippedState')}</Label>{skipped.length === 0 ? '—' : <>{skipped.length}: {names(skipped)}</>}</td>
-                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.openState')}</Label>{open.length === 0 ? '—' : <>{open.length}: {names(open)}</>}</td>
+                    <td role="cell" className="readout px-3 py-2 max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-full!"><Label>{t('testDay.progress')}</Label>{t('testDay.progressOf', { measured: station.measured, planned: station.planned })}</td>
+                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-full!"><Label>{t('testDay.skippedState')}</Label>{skipped.length === 0 ? '—' : <>{skipped.length}: {names(skipped)}</>}</td>
+                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-full!"><Label>{t('testDay.openState')}</Label>{open.length === 0 ? '—' : <>{open.length}: {names(open)}</>}</td>
                     <td role="cell" className="readout px-3 py-2 max-sm:border-0! max-sm:p-0! max-sm:py-1!">
                       <Label>{t('group.median')}</Label>
                       {num(stats.median)}

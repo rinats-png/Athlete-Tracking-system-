@@ -58,7 +58,7 @@ export function CoachProofScreen() {
         <EmptyState title={t('coachDash.proof.title')} body={t('coachDash.proof.empty')} />
       ) : (
         <>
-          <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-testid="proof-stats">
+          <div className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 sm:grid-cols-3 lg:grid-cols-6" data-testid="proof-stats">
             <Stat label={t('coachDash.proof.measured')} value={String(proof.athletesMeasured)} />
             <Stat label={t('coachDash.proof.withGain')} value={String(proof.athletesWithGain)} tone="good" />
             <Stat label={t('coachDash.proof.gains')} value={String(proof.totalGains)} tone="good" />
@@ -70,7 +70,7 @@ export function CoachProofScreen() {
             />
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Panel>
               <PanelHeader title={t('coachDash.proof.perAthlete')} />
               <ScrollRegion label={t('coachDash.proof.perAthlete')}>
