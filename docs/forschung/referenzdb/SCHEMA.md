@@ -31,6 +31,7 @@ Rohdaten, Namen, Geburtsdaten, Kennungen und Links zum Forschungspaket stehen in
 | `werte` | Dateinamen unter `werte/` |
 | `geprueft_von` | `ki_einfach`, `ki_doppelt`, `ki_doppelt_und_unabhaengig` – nie «menschlich» |
 
+`lizenz_urteil: frei` bezieht sich auf die nutzbaren Daten und heisst: Sie dürfen mit Quellenangabe in die App. Copyleft (GPL, AGPL, LGPL, EPL) heisst nie `frei`, sondern `ausgeschlossen`; eine Softwarelizenz sagt nichts über beiliegende Messdaten. Bei Code ohne Messdaten heisst `frei` nur, dass die Softwarelizenz (MIT, BSD, Apache) die Übernahme erlaubt.
 `betreiber` heisst: braucht eine Unterschrift, ein Konto oder eine Vereinbarung, die nur der Betreiber abschliessen kann.
 Zähler werden aus den Verzeichnissen berechnet. Zeilen, Personen, Messungen, Gruppen und Tests sind verschiedene Dinge und werden nie addiert.
 
