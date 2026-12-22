@@ -208,7 +208,7 @@ function BandBar({ scale, label }: { scale: ReturnType<typeof bandScale>; label:
       </div>
       {/* Ragt über den Balken hinaus, sonst bleibt von den Strichen kaum etwas. */}
       {scale.goal != null && (
-        <span className="absolute inset-y-0 -translate-x-1/2 border-l-2 border-dotted border-ink" style={{ left: percent(scale.goal) }} />
+        <span className="absolute inset-y-0 -translate-x-1/2 border-l-2 border-dotted" style={{ left: percent(scale.goal), borderColor: 'var(--ink)' }} />
       )}
     </div>
   )
