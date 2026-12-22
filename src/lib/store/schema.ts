@@ -521,9 +521,10 @@ const testDaySchema = z.object({
   /** Die Stationen in ihrer Reihenfolge. */
   testSlugs: z.array(z.string().min(1)).max(20).default([]),
   /** Wer teilnimmt. Kennungen betreuter Athleten. */
-  athleteIds: z.array(z.string().min(1)).max(250).default([]),
+  // Ein zu voll gespeicherter Testtag wird gekürzt, nicht verworfen (die Messwerte liegen beim Athleten).
+  athleteIds: z.array(z.string().min(1)).default([]).transform((ids) => ids.slice(0, 250)),
   /** Eingeplant, aber nicht erschienen. */
-  absentIds: z.array(z.string().min(1)).max(250).default([]),
+  absentIds: z.array(z.string().min(1)).default([]).transform((ids) => ids.slice(0, 250)),
   /** Stationen, die eine Person ausgelassen hat. */
   skipped: z.array(z.object({ athleteId: z.string().min(1), testSlug: z.string().min(1) })).max(5000).default([]),
   /** Veranschlagte Minuten je Station und Gruppe. */

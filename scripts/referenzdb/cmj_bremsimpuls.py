@@ -48,6 +48,7 @@ def rechnen(ordner):
                                     'Kraftmessplatte, Hände an der Hüfte.',
                                     'Mittel aus drei Sprüngen, nicht der höchste.']
                                    + (['Hauptsportart Basketball.'] if basketball else [])
+                                   + ['Alter in der Quelle nur als Mittel über alle 206 Personen: 17,5 ± 1,8 Jahre.']
                                    if kennzahl == 'sprunghoehe' else
                                    ['Kraftmessplatte mit gleicher Phasendefinition.'])
                     x = g.gruppe(
@@ -55,7 +56,7 @@ def rechnen(ordner):
                         schluessel=f'cmj|{pop}|{code}|{prefix}|{kennzahl}|{verfahren}',
                         test=test, passung='variante' if test and verfahren != 'flugzeit' else 'nicht', bedingungen=bedingungen,
                         kennzahl=kennzahl, einheit=einheit, besser='hoch', geschlecht=geschlecht,
-                        alter_von=14 if basketball else None, alter_bis=20 if basketball else None,
+                        alter_von=None, alter_bis=None,
                         merkmale={'population': population, 'sprung': sprung, 'verfahren': verfahren})
                     gruende = ['Kein passender KYDON-Test oder anderes Verfahren.' if x['passung'] == 'nicht' else
                                'Die Quelle nennt das Mittel aus drei Sprüngen, KYDON wertet den besten.']

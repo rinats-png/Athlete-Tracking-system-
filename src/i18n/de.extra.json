@@ -2107,9 +2107,9 @@
       "gi": "Magen-Darm {{score}} von 3",
       "source": "Spannen nach Thomas et al. (2016) und Jeukendrup (2014); 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Schweissrate und die 2-%-Marke nach Sawka et al. (2007, ACSM). Urin und Atemwasser sind nicht abgezogen.",
       "feel": "Energie in der Einheit: {{score}} von 5",
+      "gainOnly": "Massezunahme {{gain}} %",
       "gain": "Schweissrate {{rate}} l/h, Massezunahme {{gain}} %",
-      "gainWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Am {{day}} bist du in der Einheit schwerer geworden; trink nicht mehr als nötig. Bei Erbrechen, starkem Kopfschmerz oder Verwirrtheit wähle den Notruf.",
-      "gainOnly": "Massezunahme {{gain}} %"
+      "gainWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Am {{day}} bist du in der Einheit schwerer geworden; trink nicht mehr als nötig. Bei Erbrechen, starkem Kopfschmerz oder Verwirrtheit wähle den Notruf."
     },
     "weight": {
       "title": "Gewichtsband",
@@ -6630,11 +6630,11 @@
     "cameraManual": "Ohne Kamera: Training selbst zusammenstellen und von Hand erfassen",
     "noMethod": "ohne Angabe der Messmethode",
     "compareIf": "Vergleich möglich mit: {{groups}} — sofern Messverfahren und Durchführung zur Quelle passen.",
-    "warningSigns": "KYDON-Regel, nicht wissenschaftlich geprüft: Brich sofort ab bei Brustschmerz, ungewöhnlicher Atemnot, Herzstolpern oder Ohnmachtsgefühl. Bei Ohnmacht oder wenn es nicht rasch nachlässt, wähle den Notruf.",
-    "notToday": "KYDON-Regel, nicht wissenschaftlich geprüft: Teste nicht mit Fieber oder Infekt. Bei Herzleiden, in der Schwangerschaft oder nach ärztlichem Sportverbot kläre den Test vorher ärztlich ab.",
-    "groupWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Wer Fieber, einen Infekt oder Beschwerden hat, macht heute keinen Maximaltest. Bei Herzleiden, Schwangerschaft oder ärztlichem Sportverbot vorher ärztlich abklären. Bei Brustschmerz, Atemnot, Herzstolpern, Schwindel oder Schmerz sofort abbrechen; bei Ohnmacht oder wenn es nicht rasch nachlässt, den Notruf wählen.",
     "heat": "KYDON-Regel, nicht wissenschaftlich geprüft: Verschiebe diesen Test bei grosser Hitze. Bei Verwirrtheit in der Hitze sofort abbrechen, kühlen und den Notruf wählen.",
-    "abortNoHealth": "Bitte keine Gesundheitsangaben eintragen, zum Beispiel Beschwerden oder Diagnosen."
+    "warningSigns": "KYDON-Regel, nicht wissenschaftlich geprüft: Brich sofort ab bei Brustschmerz, ungewöhnlicher Atemnot, Herzstolpern oder Ohnmachtsgefühl. Bei Ohnmacht oder wenn es nicht rasch nachlässt, wähle den Notruf.",
+    "groupWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Wer Fieber, einen Infekt oder Beschwerden hat, macht heute keinen Maximaltest. Bei Herzleiden, Schwangerschaft oder ärztlichem Sportverbot vorher ärztlich abklären. Bei Brustschmerz, Atemnot, Herzstolpern, Schwindel oder Schmerz sofort abbrechen; bei Ohnmacht oder wenn es nicht rasch nachlässt, den Notruf wählen.",
+    "abortNoHealth": "Bitte keine Gesundheitsangaben eintragen, zum Beispiel Beschwerden oder Diagnosen.",
+    "notToday": "KYDON-Regel, nicht wissenschaftlich geprüft: Teste nicht mit Fieber oder Infekt. Bei Herzleiden, in der Schwangerschaft oder nach ärztlichem Sportverbot kläre den Test vorher ärztlich ab."
   },
   "retest": {
     "title": "Wiederholung planen",
@@ -7203,28 +7203,160 @@
       "So"
     ]
   },
+  "intro": {
+    "label": "Einführungssequenz",
+    "tagline": "Messen · Einordnen · Verstehen · Weiterentwickeln",
+    "skip": "Überspringen",
+    "notMeasured": "noch nicht gemessen",
+    "setting": "Sequenz beim Öffnen",
+    "settingHint": "Die kurze Einführungssequenz beim Start der App. Sie läuft höchstens einmal je Sitzung und lässt sich immer abbrechen.",
+    "system": "System bereit",
+    "stages": [
+      "Leistungsdiagnose",
+      "Testprotokolle",
+      "Sechs Achsen",
+      "Referenzvergleich",
+      "Kydon"
+    ]
+  },
+  "welcome": {
+    "eyebrow": "KYDON – Performance Diagnostics",
+    "headline": "Finde heraus, wo du wirklich stehst.",
+    "body": "Sportartspezifische Tests, Referenzwerte mit Quelle, ein Leistungsprofil und der nächste sinnvolle Test. Daraus kann ein Trainingsplan entstehen — nur aus belegten Regeln.",
+    "continueEmail": "Mit E-Mail starten",
+    "haveAccount": "Ich habe ein Konto",
+    "viewDemo": "Demo ansehen",
+    "legal": "Mit dem Fortfahren stimmst du den Nutzungsbedingungen zu und bestätigst, die Datenschutzerklärung gelesen zu haben.",
+    "startOwn": "Eigenen Bestand anlegen",
+    "privacy": "Gemessen wird zuerst auf deinem Gerät, auch ohne Netz. Mit deinem Konto werden deine Daten automatisch auf Servern in der EU gesichert; ein Trainer sieht nur, was du ihm freigibst. Der Export ist immer vollständig und kostenlos.",
+    "points": [
+      "Sportartspezifische Diagnostik",
+      "Referenzwerte mit Quelle",
+      "Leistungsbenchmarking",
+      "Persönliche Entwicklung"
+    ],
+    "halo": {
+      "version": "Performance Diagnostics · v1",
+      "navLabel": "Seitennavigation",
+      "nav": {
+        "what": "Was gemessen wird",
+        "how": "Haltung",
+        "privacy": "Datenschutz"
+      },
+      "lines": [
+        "Finde heraus,",
+        "wo du wirklich",
+        "stehst."
+      ],
+      "since": "gesichert in der EU",
+      "aboutLabel": "über kydon",
+      "aboutHeadline": "Kydon misst, ordnet ein und zeigt, was sich verändert hat — und was nur Tagesform war.",
+      "aboutBody": "Sportartspezifische Testprotokolle, Referenzwerte mit Quelle, ein Leistungsprofil über sechs Achsen und der nächste sinnvolle Test. Keine erfundenen Normen, keine medizinische Aussage.",
+      "cards": {
+        "protocol": {
+          "title": "Testprotokolle",
+          "body": "Jeder Test mit Ablauf, Einheit und Bedingungen — damit die nächste Messung mit der letzten vergleichbar ist."
+        },
+        "dimensions": {
+          "title": "Sechs Achsen",
+          "body": "Maxkraft, Relativkraft, Kraftausdauer, Ausdauer, Schnellkraft, Agilität — einzeln bewertet, gemeinsam gelesen."
+        },
+        "reference": {
+          "title": "Referenz & Veränderung",
+          "body": "Dein Perzentil, wo eine belegte Referenz vorliegt — und eine Veränderung erst dann, wenn sie über deiner eigenen Schwankung liegt."
+        }
+      },
+      "claim": "Measure. Benchmark. Develop.",
+      "missionLabel": "haltung:",
+      "missionA": "Diagnostik für jede",
+      "missionB": "Ambition",
+      "systemNote": "Messsysteme für moderne Athleten.",
+      "missionBody": "Wir verwandeln rohe Messwerte in klare Profile — vom Testprotokoll über das Leistungsprofil bis zur Langzeitentwicklung. Was sich nicht belegen lässt, behaupten wir nicht: ohne belegte Referenz gibt es kein Perzentil, und unter dem eigenen Messfehler gibt es keine Veränderung."
+    },
+    "legalTerms": "Nutzungsbedingungen",
+    "legalPrivacy": "Datenschutzerklärung",
+    "legalImprint": "Impressum"
+  },
+  "auth": {
+    "eyebrow": "Anmeldung",
+    "claim": "Measure. Benchmark. Develop.",
+    "noBackend": "Für diese Ausgabe ist kein Dienst hinterlegt. KYDON braucht ein Konto — hier ist deshalb keine Anmeldung möglich.",
+    "signIn": "Anmelden",
+    "register": "Konto anlegen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordNotStored": "Wird verschlüsselt an den Anmeldedienst übergeben und nicht auf diesem Gerät gespeichert.",
+    "name": "Name",
+    "defaultName": "Athlet",
+    "createAccount": "Konto anlegen",
+    "next": "Weiter",
+    "back": "Zurück",
+    "roleQuestion": "Wofür benutzt du KYDON?",
+    "role": {
+      "athlete": "Ich möchte mich testen",
+      "coach": "Ich betreue ein Team",
+      "both": "Beides"
+    },
+    "roleHint": {
+      "athlete": "Deine eigenen Werte, dein Verlauf, deine Reports.",
+      "coach": "Mehrere Athleten, Gruppentests, Trainingsschwerpunkte je Person.",
+      "both": "Ich möchte KYDON für meine eigenen Leistungstests und zur Betreuung meiner Athleten nutzen. Beide Bereiche bleiben getrennt. Ich entscheide selbst, welche Daten ich mit anderen teile."
+    },
+    "planQuestion": "Welche Stufe passt? Du kannst das später jederzeit ändern.",
+    "planNotYet": "Noch kann nichts gekauft werden: es gibt keine Zahlungsabwicklung. Die Wahl wird gemerkt und prägt, was die App anbietet — sie ist keine Bestellung.",
+    "planSkip": "Später entscheiden",
+    "signOut": "Abmelden",
+    "signOutAndWipe": "Abmelden und Gerät leeren",
+    "wipeConfirmTitle": "Alle Daten auf diesem Gerät löschen?",
+    "wipeConfirmBody": "Messwerte, Profile und Einstellungen dieser App werden von diesem Gerät entfernt — endgültig. Was mit deinem Konto abgeglichen ist, bleibt auf dem Server und kommt mit der nächsten Anmeldung zurück. Was seit dem letzten Abgleich dazukam, gibt es dann nur noch im Export.",
+    "wipeConfirm": "Endgültig löschen",
+    "wipeCancel": "Abbrechen",
+    "deleteAccount": "Konto endgültig löschen",
+    "deleteAccountHint": "Löscht das Konto und alle damit gespeicherten Daten auf dem Server. Exportiere vorher, was du behalten willst.",
+    "deleteConfirmTitle": "Konto und alle Daten löschen?",
+    "deleteConfirmBody": "Das Konto, der Serverstand und alle Messwerte werden entfernt. Von Ihnen betreute Klienten ohne eigenes Konto werden mitgelöscht; Klienten mit eigenem Konto behalten ihre Daten. Dieser Schritt lässt sich nicht rückgängig machen.",
+    "deleteConfirm": "Konto endgültig löschen",
+    "deleteFailed": {
+      "not_configured": "Für diese Ausgabe ist kein Dienst hinterlegt; auf einem Server gibt es nichts zu löschen.",
+      "offline": "Keine Verbindung. Bitte später erneut versuchen.",
+      "unauthorized": "Die Sitzung ist abgelaufen. Bitte neu anmelden und erneut versuchen.",
+      "failed": "Das Löschen ist fehlgeschlagen. Es wurde nichts entfernt."
+    },
+    "signedInAs": "Angemeldet als {{name}}",
+    "planChosen": "Gewählte Stufe: {{plan}}",
+    "planNone": "Noch keine Stufe gewählt.",
+    "signOutKeepsData": "Abmelden beendet die Anmeldung auf diesem Gerät. Deine Messwerte bleiben hier liegen und in deinem Konto gesichert — nach der nächsten Anmeldung geht es weiter, wo du warst.",
+    "backendNote": "KYDON braucht ein Konto. Gemessen wird zuerst auf deinem Gerät, auch ohne Netz; mit der Anmeldung werden deine Daten automatisch auf Servern in der EU gesichert. Was schon auf diesem Gerät liegt, bleibt erhalten.",
+    "passwordRule": "Mindestens {{count}} Zeichen.",
+    "confirmTitle": "Bestätige deine E-Mail",
+    "confirmBody": "Wir haben eine Nachricht an {{email}} geschickt. Öffne den Link darin, dann kannst du dich anmelden.",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "forgotPassword": "Passwort vergessen?",
+    "resetSent": "Wenn es ein Konto zu dieser Adresse gibt, ist eine Nachricht unterwegs.",
+    "resetNeedsEmail": "Gib zuerst oben deine E-Mail-Adresse ein — dorthin geht der Link zum neuen Passwort.",
+    "resetTooMany": "Gerade wurden zu viele Links angefordert. Bitte einen Moment warten und es dann erneut versuchen.",
+    "working": "Einen Moment …",
+    "error": {
+      "invalid_credentials": "E-Mail oder Passwort stimmt nicht.",
+      "email_taken": "Zu dieser E-Mail gibt es schon ein Konto. Melde dich an oder setze das Passwort zurück.",
+      "weak_password": "Das Passwort ist zu kurz.",
+      "needs_confirmation": "Diese E-Mail ist noch nicht bestätigt. Der Link steht in deinem Postfach.",
+      "too_many_attempts": "Zu viele Fehlversuche. Bitte einen Moment warten und es dann erneut versuchen.",
+      "offline": "Keine Verbindung. Für die Anmeldung braucht KYDON einmal Netz — danach misst du auch offline.",
+      "not_configured": "Für dieses Gerät ist kein Projekt hinterlegt.",
+      "unknown": "Das hat nicht geklappt. Versuch es später noch einmal."
+    },
+    "recovery": {
+      "title": "Neues Passwort",
+      "intro": "Für {{email}}. Danach bist du angemeldet.",
+      "newPassword": "Neues Passwort",
+      "save": "Passwort speichern",
+      "expired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere bei der Anmeldung über «Passwort vergessen?» einen neuen an.",
+      "samePassword": "Das neue Passwort muss sich vom bisherigen unterscheiden."
+    }
+  },
   "nutrition": {
     "reference": {
-      "title": "Referenz, kein Ziel",
-      "why": "Beide Umsätze sind Schätzungen. Der aus deinen Einträgen steht vorne, der aus der Formel daneben.",
-      "observed": "Beobachteter Umsatz",
-      "observedMeta": "aus {{days}} Tagen mit Mahlzeiten und {{delta}} kg Unterschied zwischen erster und letzter Woche (Abstand 21 Tage)",
-      "observedNeeds": "braucht {{days}} Tage mit Mahlzeiten und Gewicht am Anfang und Ende",
-      "tdee": "Berechneter Umsatz",
-      "tdeeMeta": "Grundumsatz {{bmr}} kcal × PAL {{pal}}",
-      "missing": "braucht Gewicht (Tagebuch), Grösse, Geburtsdatum und Geschlecht (Profil)",
-      "intake": "Ø Zufuhr 28 Tage",
-      "intakeMeta": "an {{n}} Tagen mit Mahlzeiten",
-      "pal": "Aktivitätsniveau (PAL), Selbstauskunft",
-      "palLevels": {
-        "1_2": "Sitzend",
-        "1_375": "Leicht aktiv",
-        "1_55": "Mässig aktiv",
-        "1_725": "Sehr aktiv",
-        "1_9": "Extrem aktiv"
-      },
-      "formula": "Grundumsatz nach Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·Jahre ± Konstante. In Studien mit erwachsenen Sportlerinnen und Sportlern lag die Formel nur bei rund der Hälfte innerhalb von ±10 % des gemessenen Werts (O’Neill u. a. 2023, CC BY 4.0). Nimm sie als grobe Schätzung. Der PAL ist eine Selbstauskunft, keine Messung.",
-      "noTarget": "Das ist ein Massstab, kein Ziel. Die App sagt nicht, was du essen sollst.",
       "minor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren oder ohne Geburtsdatum im Profil zeigt KYDON keinen Kalorienumsatz. Kinder und Jugendliche wachsen noch; Fragen zum Essen klärst du mit deinen Eltern und einer Ärztin oder einem Arzt.",
       "observedRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Grobe Schätzung mit 7700 kcal je kg Gewichtsänderung. Wasser, wenig Körperfett oder fehlende Mahlzeiten können sie stark verschieben.",
       "palRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die fünf Stufen sind eine grobe Einteilung. Bei viel Training kann dein Bedarf deutlich höher sein."

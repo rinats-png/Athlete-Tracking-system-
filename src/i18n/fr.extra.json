@@ -2107,9 +2107,9 @@
       "gi": "Troubles digestifs {{score}} sur 3",
       "source": "Fourchettes selon Thomas et al. (2016) et Jeukendrup (2014) ; 90 g/h supposent des mélanges glucose-fructose et une accoutumance. Taux de sudation et seuil de 2 % selon Sawka et al. (2007, ACSM). L'urine et l'eau respiratoire ne sont pas déduites.",
       "feel": "Énergie pendant la séance : {{score}} sur 5",
+      "gainOnly": "Prise de masse {{gain}} %",
       "gain": "Taux de sudation {{rate}} l/h, prise de masse {{gain}} %",
-      "gainWarning": "Règle KYDON, non vérifiée scientifiquement : Le {{day}}, tu as pris du poids pendant la séance ; ne bois pas plus que nécessaire. En cas de vomissements, de fort mal de tête ou de confusion, appelle les secours.",
-      "gainOnly": "Prise de masse {{gain}} %"
+      "gainWarning": "Règle KYDON, non vérifiée scientifiquement : Le {{day}}, tu as pris du poids pendant la séance ; ne bois pas plus que nécessaire. En cas de vomissements, de fort mal de tête ou de confusion, appelle les secours."
     },
     "weight": {
       "title": "Plage de poids",
@@ -6630,11 +6630,11 @@
     "cameraManual": "Sans caméra : compose ta séance et saisis-la à la main",
     "noMethod": "méthode de mesure non indiquée",
     "compareIf": "Comparaison possible avec : {{groups}} — à condition que la méthode de mesure et l'exécution correspondent à la source.",
-    "warningSigns": "Règle KYDON, non vérifiée scientifiquement : Arrête immédiatement en cas de douleur dans la poitrine, d’essoufflement inhabituel, de palpitations ou de sensation de malaise. En cas d’évanouissement ou si cela ne passe pas vite, appelle les secours.",
-    "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical.",
-    "groupWarning": "Règle KYDON, non vérifiée scientifiquement : Toute personne ayant de la fièvre, une infection ou des symptômes ne passe pas de test maximal aujourd’hui. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demander d’abord un avis médical. Arrêter immédiatement en cas de douleur dans la poitrine, d’essoufflement, de palpitations, de vertiges ou de douleur ; appeler les secours en cas d’évanouissement ou si cela ne passe pas vite.",
     "heat": "Règle KYDON, non vérifiée scientifiquement : Reporte ce test en cas de forte chaleur. En cas de confusion due à la chaleur, arrêter immédiatement, refroidir et appeler les secours.",
-    "abortNoHealth": "N’indique pas de données de santé, par exemple des symptômes ou des diagnostics."
+    "warningSigns": "Règle KYDON, non vérifiée scientifiquement : Arrête immédiatement en cas de douleur dans la poitrine, d’essoufflement inhabituel, de palpitations ou de sensation de malaise. En cas d’évanouissement ou si cela ne passe pas vite, appelle les secours.",
+    "groupWarning": "Règle KYDON, non vérifiée scientifiquement : Toute personne ayant de la fièvre, une infection ou des symptômes ne passe pas de test maximal aujourd’hui. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demander d’abord un avis médical. Arrêter immédiatement en cas de douleur dans la poitrine, d’essoufflement, de palpitations, de vertiges ou de douleur ; appeler les secours en cas d’évanouissement ou si cela ne passe pas vite.",
+    "abortNoHealth": "N’indique pas de données de santé, par exemple des symptômes ou des diagnostics.",
+    "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical."
   },
   "retest": {
     "title": "Planifier un nouveau test",
@@ -7203,28 +7203,160 @@
       "Di"
     ]
   },
+  "intro": {
+    "label": "Séquence d'introduction",
+    "tagline": "Mesurer · Situer · Comprendre · Progresser",
+    "skip": "Passer",
+    "notMeasured": "pas encore mesuré",
+    "setting": "Séquence à l'ouverture",
+    "settingHint": "La courte séquence d'introduction au démarrage de l'app. Elle se joue au plus une fois par session et peut toujours être passée.",
+    "system": "Système prêt",
+    "stages": [
+      "Diagnostic de performance",
+      "Protocoles de test",
+      "Six axes",
+      "Comparaison à la référence",
+      "Kydon"
+    ]
+  },
+  "welcome": {
+    "eyebrow": "KYDON – Performance Diagnostics",
+    "headline": "Sache où tu en es vraiment.",
+    "body": "Des tests propres à ton sport, des valeurs de référence sourcées, un profil de performance et le prochain test utile. Un plan d’entraînement peut en découler — uniquement à partir de règles fondées.",
+    "continueEmail": "Continuer avec l'e-mail",
+    "haveAccount": "J'ai un compte",
+    "viewDemo": "Voir la démo",
+    "legal": "En continuant, tu acceptes les conditions d'utilisation et confirmes avoir lu la politique de confidentialité.",
+    "startOwn": "Créer tes propres données",
+    "privacy": "La mesure se fait d’abord sur ton appareil, même hors ligne. Avec ton compte, tes données sont sauvegardées automatiquement sur des serveurs dans l’UE ; un entraîneur ne voit que ce que tu partages. L’export est toujours complet et gratuit.",
+    "points": [
+      "Diagnostic spécifique au sport",
+      "Valeurs de référence sourcées",
+      "Comparaison de performance",
+      "Progression personnelle"
+    ],
+    "halo": {
+      "version": "Performance Diagnostics · v1",
+      "navLabel": "Navigation de la page",
+      "nav": {
+        "what": "Ce qui est mesuré",
+        "how": "Approche",
+        "privacy": "Confidentialité"
+      },
+      "lines": [
+        "Sache",
+        "où tu en es",
+        "vraiment."
+      ],
+      "since": "sauvegardé dans l’UE",
+      "aboutLabel": "à propos de kydon",
+      "aboutHeadline": "Kydon mesure, situe et montre ce qui a réellement changé — et ce qui n'était qu'un bon jour.",
+      "aboutBody": "Des protocoles de test propres à chaque sport, des valeurs de référence sourcées, un profil de performance sur six axes et le prochain test utile. Pas de normes inventées, pas d’affirmation médicale.",
+      "cards": {
+        "protocol": {
+          "title": "Protocoles de test",
+          "body": "Chaque test avec sa procédure, son unité et ses conditions — pour que la mesure suivante soit comparable à la précédente."
+        },
+        "dimensions": {
+          "title": "Six axes",
+          "body": "Force maximale, force relative, endurance de force, endurance, puissance, agilité — évalués séparément, lus ensemble."
+        },
+        "reference": {
+          "title": "Référence et variation",
+          "body": "Ton percentile là où une référence documentée existe — et un changement seulement lorsqu'il dépasse ta propre variation."
+        }
+      },
+      "claim": "Measure. Benchmark. Develop.",
+      "missionLabel": "approche :",
+      "missionA": "Un diagnostic pour chaque",
+      "missionB": "ambition",
+      "systemNote": "Des systèmes de mesure pour les athlètes d'aujourd'hui.",
+      "missionBody": "Nous transformons des mesures brutes en profils clairs — du protocole de test au profil de performance jusqu'à l'évolution à long terme. Nous n'affirmons pas ce qui ne peut être montré : sans référence documentée, pas de percentile, et en dessous de ta propre erreur typique, pas de changement."
+    },
+    "legalTerms": "Conditions d'utilisation",
+    "legalPrivacy": "Politique de confidentialité",
+    "legalImprint": "Éditeur"
+  },
+  "auth": {
+    "eyebrow": "Connexion",
+    "claim": "Measure. Benchmark. Develop.",
+    "noBackend": "Aucun service n’est configuré pour cette version. KYDON a besoin d’un compte : la connexion n’est donc pas possible ici.",
+    "signIn": "Se connecter",
+    "register": "Créer un compte",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "passwordNotStored": "Transmis chiffré au service de connexion et non stocké sur cet appareil.",
+    "name": "Nom",
+    "defaultName": "Athlète",
+    "createAccount": "Créer un compte",
+    "next": "Suivant",
+    "back": "Retour",
+    "roleQuestion": "À quoi utilises-tu KYDON ?",
+    "role": {
+      "athlete": "Je veux me tester",
+      "coach": "J’encadre une équipe",
+      "both": "Les deux"
+    },
+    "roleHint": {
+      "athlete": "Tes propres valeurs, ton historique, tes rapports.",
+      "coach": "Plusieurs athlètes, tests de groupe, priorités d'entraînement par personne.",
+      "both": "Je veux utiliser KYDON pour mes propres tests de performance et pour encadrer mes athlètes. Les deux espaces restent séparés. Je décide moi-même quelles données je partage."
+    },
+    "planQuestion": "Quelle offre convient ? Modifiable à tout moment.",
+    "planNotYet": "Rien ne peut encore être acheté : il n'y a pas de traitement des paiements. Le choix est mémorisé et oriente ce que l'app propose — ce n'est pas une commande.",
+    "planSkip": "Décider plus tard",
+    "signOut": "Se déconnecter",
+    "signOutAndWipe": "Se déconnecter et effacer l'appareil",
+    "wipeConfirmTitle": "Supprimer toutes les données de cet appareil ?",
+    "wipeConfirmBody": "Les mesures, profils et réglages de cette app sont supprimés de cet appareil — définitivement. Ce qui a été synchronisé avec ton compte reste sur le serveur et revient à ta prochaine connexion. Ce qui a été ajouté depuis la dernière synchronisation n’existe alors plus que dans l’export.",
+    "wipeConfirm": "Supprimer définitivement",
+    "wipeCancel": "Annuler",
+    "deleteAccount": "Supprimer définitivement le compte",
+    "deleteAccountHint": "Supprime le compte et toutes les données conservées avec lui sur le serveur. Exportez d'abord ce que vous voulez garder.",
+    "deleteConfirmTitle": "Supprimer le compte et toutes les données ?",
+    "deleteConfirmBody": "Le compte, la copie sur le serveur et toutes les mesures seront supprimés. Les clients que vous suivez sans compte propre sont supprimés également ; ceux qui ont leur propre compte conservent leurs données. Cette étape est irréversible.",
+    "deleteConfirm": "Supprimer définitivement",
+    "deleteFailed": {
+      "not_configured": "Aucun service n’est configuré pour cette version ; il n’y a rien à supprimer sur un serveur.",
+      "offline": "Pas de connexion. Veuillez réessayer plus tard.",
+      "unauthorized": "La session a expiré. Reconnectez-vous puis réessayez.",
+      "failed": "La suppression a échoué. Rien n'a été supprimé."
+    },
+    "signedInAs": "Connecté en tant que {{name}}",
+    "planChosen": "Offre choisie : {{plan}}",
+    "planNone": "Aucune offre choisie pour l'instant.",
+    "signOutKeepsData": "Te déconnecter met fin à la connexion sur cet appareil. Tes mesures restent ici et sauvegardées dans ton compte — à ta prochaine connexion, tu reprends là où tu en étais.",
+    "backendNote": "KYDON a besoin d’un compte. La mesure se fait d’abord sur ton appareil, même hors ligne ; une fois connecté, tes données sont sauvegardées automatiquement sur des serveurs dans l’UE. Ce qui est déjà sur cet appareil est conservé.",
+    "passwordRule": "Au moins {{count}} caractères.",
+    "confirmTitle": "Confirme ton e-mail",
+    "confirmBody": "Nous avons envoyé un message à {{email}}. Ouvre le lien qu'il contient, puis tu pourras te connecter.",
+    "backToSignIn": "Retour à la connexion",
+    "forgotPassword": "Mot de passe oublié ?",
+    "resetSent": "Si un compte existe pour cette adresse, un message est en route.",
+    "resetNeedsEmail": "Saisis d'abord ton adresse e-mail ci-dessus — c'est là que part le lien pour un nouveau mot de passe.",
+    "resetTooMany": "Trop de liens ont été demandés à l'instant. Patiente un moment, puis réessaie.",
+    "working": "Un instant …",
+    "error": {
+      "invalid_credentials": "E-mail ou mot de passe incorrect.",
+      "email_taken": "Un compte existe déjà pour cet e-mail. Connecte-toi ou réinitialise le mot de passe.",
+      "weak_password": "Le mot de passe est trop court.",
+      "needs_confirmation": "Cet e-mail n'est pas encore confirmé. Le lien est dans ta boîte de réception.",
+      "too_many_attempts": "Trop de tentatives échouées. Patientez un instant, puis réessayez.",
+      "offline": "Pas de connexion. KYDON a besoin du réseau une fois pour la connexion — ensuite tu mesures aussi hors ligne.",
+      "not_configured": "Aucun projet n'est configuré pour cet appareil.",
+      "unknown": "Cela n'a pas fonctionné. Réessaie plus tard."
+    },
+    "recovery": {
+      "title": "Nouveau mot de passe",
+      "intro": "Pour {{email}}. Tu seras ensuite connecté·e.",
+      "newPassword": "Nouveau mot de passe",
+      "save": "Enregistrer le mot de passe",
+      "expired": "Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau via « Mot de passe oublié ? » sur l’écran de connexion.",
+      "samePassword": "Le nouveau mot de passe doit être différent de l’ancien."
+    }
+  },
   "nutrition": {
     "reference": {
-      "title": "Référence, pas objectif",
-      "why": "Les deux dépenses sont des estimations. Celle tirée de tes saisies vient en premier, celle de la formule à côté.",
-      "observed": "Dépense observée",
-      "observedMeta": "à partir de {{days}} jours avec repas et d’un écart de {{delta}} kg entre la première et la dernière semaine (21 jours d’intervalle)",
-      "observedNeeds": "nécessite {{days}} jours avec repas et poids au début et à la fin",
-      "tdee": "Dépense calculée",
-      "tdeeMeta": "MB {{bmr}} kcal × PAL {{pal}}",
-      "missing": "nécessite poids (journal), taille, date de naissance et sexe (profil)",
-      "intake": "Apport moyen 28 j",
-      "intakeMeta": "sur {{n}} jours avec repas",
-      "pal": "Niveau d'activité (PAL), auto-déclaré",
-      "palLevels": {
-        "1_2": "Sédentaire",
-        "1_375": "Légèrement actif",
-        "1_55": "Modérément actif",
-        "1_725": "Très actif",
-        "1_9": "Extrêmement actif"
-      },
-      "formula": "Métabolisme de base selon Mifflin-St Jeor 1990 : 10·kg + 6,25·cm − 5·années ± constante. Dans des études sur des sportifs adultes, la formule n’était à ±10 % de la valeur mesurée que pour environ la moitié d’entre eux (O’Neill et al. 2023, CC BY 4.0). Considère-la comme une estimation grossière. Le PAL est déclaré par toi, pas mesuré.",
-      "noTarget": "C'est une échelle, pas un objectif. L'app ne dit pas ce que vous devez manger.",
       "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche pas de dépense calorique. Les enfants et les adolescents grandissent encore ; parle des questions d’alimentation avec tes parents et un médecin.",
       "observedRule": "Règle KYDON, non vérifiée scientifiquement : Estimation grossière avec 7 700 kcal par kg de variation de poids. L’eau, une faible masse grasse ou des repas manquants peuvent la décaler fortement.",
       "palRule": "Règle KYDON, non vérifiée scientifiquement : Les cinq niveaux sont un classement grossier. Avec beaucoup d’entraînement, tes besoins peuvent être nettement plus élevés."
