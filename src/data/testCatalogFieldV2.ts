@@ -328,8 +328,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: 'Fliegender 20-m-Sprint', en: 'Flying 20 m sprint' },
     shortName: { de: '20 m fliegend', en: '20 m flying' },
     summary: {
-      de: '20 m Messstrecke nach Anlauf. Die Geschwindigkeit darauf ist die maximale Sprintgeschwindigkeit (MSS).',
-      en: '20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).',
+      de: '20 m Messstrecke nach Anlauf. Die Zeit ergibt die mittlere Geschwindigkeit auf diesen 20 m, nicht den höchsten Augenblickswert.',
+      en: '20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.',
     },
     instructions: {
       de: 'Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen.',

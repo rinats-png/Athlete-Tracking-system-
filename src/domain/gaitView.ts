@@ -19,9 +19,12 @@
  * FESTLEGUNGEN (technisch, an echten Videos noch zu prüfen, Stufe 3):
  *   - {@link FRONTAL_SHOULDER_RATIO} 0,65: in der künstlichen Figur liegt der
  *     Schulterabstand von vorn bei 0,78 Rumpflängen; 0,65 entspricht dort
- *     etwa 33° Drehung aus der Frontalebene (Bildwinkel bis 1/cos 33° ≈ 1,19-
- *     fach zu groß). Schmalere Schultern führen eher zu «schräg» — dann
- *     werden weniger Kennzahlen gezeigt, nicht falsche.
+ *     etwa 33° Drehung aus der Frontalebene. Die 33° gelten nur für dieses
+ *     Verhältnis von 0,78; breitere Schultern erlauben mehr Drehung. Für den
+ *     Fehler des Bildwinkels rechnet `gaitProfile.ts` deshalb mit Schultern
+ *     bis 0,9 (`FRONTAL_PERSPECTIVE_SHARE`, eigene Setzung). Schmalere
+ *     Schultern führen eher zu «schräg» — dann werden weniger Kennzahlen
+ *     gezeigt, nicht falsche.
  *   - quert ab 1 Beinlänge Weg des Beckens; nähert sich ab 15 % Größenänderung.
  *
  * Der Nutzer kann die Ansicht in der Oberfläche korrigieren; die harten

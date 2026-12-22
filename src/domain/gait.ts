@@ -1000,9 +1000,13 @@ export function gaitReport(
   const fps = Number.isFinite(a.effectiveFrameRate) ? Math.min(a.effectiveFrameRate, a.frameRate) : a.frameRate
   const fpsReason = (min: number) => (opts.seekTiming ? 'seek_timing' : a.frameRate >= min ? 'missing_frames' : 'frame_rate')
 
-  const cadence: GaitReport['cadence'] = Number.isFinite(a.cadence.value)
-    ? { shown: true, value: a.cadence.value, band: band.cadence95, contacts: a.cadence.contacts }
-    : { shown: false, reason: 'too_few_contacts' }
+  // Ohne endliches Fehlerband kein Wert: das Band fehlt, wenn das Video
+  // außerhalb des nachgebildeten Bereichs liegt (`gaitSynthetic.ts`).
+  const cadence: GaitReport['cadence'] = !Number.isFinite(a.cadence.value)
+    ? { shown: false, reason: 'too_few_contacts' }
+    : !Number.isFinite(band.cadence95)
+      ? { shown: false, reason: 'no_band' }
+      : { shown: true, value: a.cadence.value, band: band.cadence95, contacts: a.cadence.contacts }
 
   const scored = a.steps.filter((s) => s.scored)
   let contactTime: GaitReport['contactTime']
@@ -1011,6 +1015,7 @@ export function gaitReport(
   else {
     const ct = scored.map((s) => s.contactTime).filter(Number.isFinite)
     if (ct.length < 3) contactTime = { shown: false, reason: 'too_few_contacts' }
+    else if (!Number.isFinite(band.contactMean95Ms)) contactTime = { shown: false, reason: 'no_band' }
     else {
       const sd = std(ct, 1)
       const stat = (1.96 * sd) / Math.sqrt(ct.length)
@@ -1029,10 +1034,11 @@ export function gaitReport(
   else {
     const ang = scored.map((s) => s.strikeAngle).filter(Number.isFinite)
     if (ang.length < 3) footStrike = { shown: false, reason: 'too_few_contacts' }
+    else if (!Number.isFinite(band.strikeMean95) || !Number.isFinite(band.strikeStep95)) footStrike = { shown: false, reason: 'no_band' }
     else {
       const m = mean(ang)
       const sd = std(ang, 1)
-      const b = Math.hypot(Number.isFinite(band.strikeMean95) ? band.strikeMean95 : 0, Number.isFinite(sd) ? (1.96 * sd) / Math.sqrt(ang.length) : 0)
+      const b = Math.hypot(band.strikeMean95, Number.isFinite(sd) ? (1.96 * sd) / Math.sqrt(ang.length) : 0)
       const lo = strikeClass(m - b) as StrikeClass
       const hi = strikeClass(m + b) as StrikeClass
       footStrike = { shown: true, angle: m, band: b, stepBand: band.strikeStep95, n: ang.length, cls: lo === hi ? lo : null, between: lo === hi ? null : [lo, hi] }
@@ -1042,7 +1048,7 @@ export function gaitReport(
   let stepLength: GaitReport['stepLength']
   const v = opts.speedMs
   if (v == null || !(v > 0)) stepLength = { shown: false, reason: 'no_speed' }
-  else if (!cadence.shown) stepLength = { shown: false, reason: 'too_few_contacts' }
+  else if (!cadence.shown) stepLength = { shown: false, reason: cadence.reason }
   else {
     // Schrittlänge = Geschwindigkeit / Schritte je Sekunde; Fehler nur aus der
     // Frequenz – der Fehler der Geschwindigkeitsangabe kommt hinzu.
@@ -1062,11 +1068,15 @@ export function gaitReport(
  * Wert später seiner Rechnung zugeordnet werden kann. Erhöhen, wenn sich an
  * der Messkette oder am Fehlerband etwas ändert, das Werte verschiebt.
  */
-export const GAIT_ANALYSIS_VERSION = '1.1.0'
+export const GAIT_ANALYSIS_VERSION = '1.2.0'
 // 1.1.0 (R12.10): Schwellen an der wirksamen Bildrate, Kontaktzeit-Band nie
 // unter einem Bildintervall, Fehlerband mit nachgebildeten Bildausfällen,
 // Band je Durchlauf als Rangschranke aus 24 Durchläufen statt Perzentil aus 8
 // (`bound95` in gaitSynthetic.ts) — Bänder werden dadurch breiter.
+// 1.2.0: Außerhalb des nachgebildeten Bereichs (Rauschen über 25 px, ohne
+// Rauschwert, zu viele Störungen) kein Band und damit kein Wert; Band der
+// Beckenbewegung von vorn breiter (Anteil 0,9/0,65 − 1 statt 1/cos 33° − 1),
+// bei schmalem Schulterbild kein Beckenwert.
 
 export type GaitEntry = Extract<StoredMotionEntry, { kind: 'gait' }>
 

@@ -61,10 +61,18 @@ export function relativeStrength(oneRmKg: number, bodyWeightKg: number): number 
  * hinterlegten Werte gehören zum Zyklus 2021–2024 und müssen zu Beginn eines
  * neuen Zyklus aktualisiert werden — deshalb liegen sie als benannte
  * Konstante vor und nicht als Zahl im Rechenweg.
+ *
+ * Zurzeit wird der Wert weder berechnet noch gezeigt
+ * (`domain/retiredMetrics.ts`).
  */
+// Zyklus 2021–2024, nur aus Zweitquellen belegt. Gedacht für den Zweikampf; hier
+// auf ein geschätztes 1RM angewendet. Ersatz oder Entfernen: Betreiberentscheid
+// (docs/offen.md).
 export const SINCLAIR_COEFFICIENTS = {
   cycle: '2021-2024',
   male: { a: 0.722762521, b: 193.609 },
+  // b = 153.655 stammt aus 2017–2020; Tabellen 2021–2024 ergeben 153.757
+  // (Zweitquellen, IWF nicht eingesehen). Wirkung unter 0,1 %.
   female: { a: 0.787004341, b: 153.655 },
 } as const
 

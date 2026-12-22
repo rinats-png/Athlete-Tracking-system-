@@ -250,9 +250,21 @@ export function isImplausible(a: Pick<ParsedActivity, 'sport' | 'distanceM' | 'm
  */
 const rereadKey = (a: ParsedActivity) => [a.source, a.startedAt, a.sport, a.name, a.movingS, a.elapsedS].join('|')
 
+/** `a` ist gespeichert, `b` neu gelesen. */
+const reread = (a: ParsedActivity, b: ParsedActivity) => {
+  // Gerätedateien tragen den Startzeitpunkt auf die Sekunde: gleicher Schlüssel heisst gleiche Datei.
+  if (a.source === 'gpx' || a.source === 'tcx' || a.source === 'fit') return true
+  if (b.distanceM == null) return false
+  // Leer gespeichert wurde, was falsch gelesen über 1000 km lag.
+  if (a.distanceM == null) return b.distanceM >= 1000
+  const [small, big] = [a.distanceM, b.distanceM].sort((x, y) => x - y)
+  return small > 0 && Math.abs(big / 1000 - small) <= 1
+}
+
 /**
- * Gespeicherte Einheiten, die eine neu gelesene ersetzt. Nur eindeutig eins
- * zu eins, und nie eine, die selbst wieder in der Datei steht — sonst bleibt
+ * Gespeicherte Einheiten, die eine neu gelesene ersetzt. Bei Tabellen nur, wenn
+ * sich die Strecke wie ein anders gelesenes Trennzeichen unterscheidet (Faktor 1000),
+ * nur eindeutig eins zu eins, und nie eine, die selbst wieder in der Datei steht — sonst bleibt
  * alles stehen.
  */
 export function replacedActivities<T extends ParsedActivity>(stored: T[], incoming: ParsedActivity[]): T[] {
@@ -264,7 +276,7 @@ export function replacedActivities<T extends ParsedActivity>(stored: T[], incomi
     return out
   }
   const fresh = group(incoming.filter((a) => !storedIds.has(a.id)))
-  return [...group(stored.filter((a) => !incomingIds.has(a.id)))].flatMap(([key, old]) => (old.length === 1 && fresh.get(key)?.length === 1 ? old : []))
+  return [...group(stored.filter((a) => !incomingIds.has(a.id)))].flatMap(([key, old]) => (old.length === 1 && fresh.get(key)?.length === 1 && reread(old[0], fresh.get(key)![0]) ? old : []))
 }
 
 /**

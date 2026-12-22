@@ -411,7 +411,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrka",
-    "sinclair_points": "Sinclair-poäng",
+    "sinclair_points": "Sinclair-uppskattning (enskilt lyft, faktorer 2021–2024)",
     "avg_pace_s_per_500m": "Tempo per 500 m",
     "avg_power_w": "Medeleffekt",
     "watts_per_kg": "Watt per kg",
@@ -517,7 +517,8 @@
     "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare.",
     "notANumber": "Inget entydigt tal – t.ex. {{example}}",
     "date": "Ange ett giltigt datum",
-    "choice": "Välj ett av alternativen"
+    "choice": "Välj ett av alternativen",
+    "flightPerJump": "Mer än 1 s flygtid per hopp är inte möjligt. Kontrollera antal hopp och flygtid."
   },
   "attempts": {
     "title": "Försök",
@@ -542,7 +543,8 @@
       "line_missed": "Ogiltigt: missad linje",
       "equipment": "Ogiltigt: utrustning",
       "other": "Ogiltigt: annan orsak"
-    }
+    },
+    "hintSides": "Varje rad är ett försök per sida (försök 1, 2, 3). För varje sida räknas det bästa eller medelvärdet, och alla försök sparas. Är bara ena sidan ogiltig, lämna dess fält tomt."
   },
   "quality": {
     "status": {

@@ -76,17 +76,20 @@ Grenze dafür gibt es nicht, weil keine Quelle sie nennt.
 
 ### Technikurteile nur mit Quelle (Regel 6 und 11)
 
-Einziges Urteil heute: **Wettkampftiefe der Kniebeuge** nach den IPF
+Einziges Urteil heute: **Tiefe der Kniebeuge**, eine Näherung an die IPF
 Technical Rules («top surface of the legs at the hip joint is lower than the
 top of the knees»; gleichlautend in den Fassungen 2021, 2024 und 2026 laut
 Online-Prüfung vom 28.10.2026, `docs/quellenpruefung.md`), angenähert als
 «Hüftpunkt tiefer als Kniepunkt» in der Seitenansicht. Quelle in
-`CAMERA_SOURCES`, PDF selbst **nicht** gelesen, Prüfstatus `unreviewed`
+`CAMERA_SOURCES`, Wortlaut am PDF 2026 (Version 3) gelesen, fachlich nicht
+abgezeichnet, Prüfstatus `unreviewed`
 → sichtbar nur im Vorschaubau (`criterionVisible`, gleiches Tor wie die
 Progressionsregeln), mit dem Zusatz «Regel ungeprüft · Vorschau».
 Grenzen stehen im Datensatz: Gelenkmitten statt Oberseite der Beine am Hüftgelenk/Knieoberkante,
-Kamera muss aufrecht und seitlich stehen, Wettkampfregel und keine Aussage
-über Gesundheit oder Trainingswirkung. Für alle anderen Merkmale gilt: kein
+Kamera muss aufrecht und seitlich stehen, keine Aussage über Gesundheit oder
+Trainingswirkung. Die App nennt das Kriterium «Hüftpunkt unter Kniepunkt»,
+ohne Wettkampf-Etikett, und sagt darunter, dass es kein Kampfrichterurteil ist
+und zu großzügig sein kann. Für alle anderen Merkmale gilt: kein
 Urteil, nur der Messwert.
 
 ### Glättung (`src/domain/smoothing.ts`)
