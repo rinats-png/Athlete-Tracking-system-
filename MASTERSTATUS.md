@@ -18,7 +18,7 @@ geschätzt, um besser auszusehen. Wo ein Wert veraltet sein kann, steht der Zeit
 | Wert | Stand | Zeitpunkt | Definition |
 |---|---|---|---|
 | Technischer Entwicklungsfortschritt | **24,5 %** gemeldet; Neuberechnung aus der Paketliste 25,0 % | 07:00 bzw. 08:03 | 42 gewichtete Arbeitspakete; Stufen: implementiert 40 %, integriert 60 %, getestet 85 %, abgenommen 100 %, offen/in Arbeit 0 %. Späterer Zuwachs (Sync-Umbau, Design, Referenzsperrung, Abnahmen) ist in der Paketliste **noch nicht nachgeführt**. |
-| Wissenschaftlicher Abdeckungsgrad | **1,3 %** (2 von 160 Tests) | Stand `3fe1a9c1`, 07:00 | Tests mit mindestens einer in der App ausgewählten und zahlengleich zweitgelesenen Referenz, geteilt durch alle Leistungstests |
+| Wissenschaftlicher Abdeckungsgrad | **1,3 %** (9 von 160 Tests) | Stand `3fe1a9c1`, 07:00 | Tests mit mindestens einer in der App ausgewählten und zahlengleich zweitgelesenen Referenz, geteilt durch alle Leistungstests |
 | Geprüft und abgenommen | **0 %** | aktuell | «abgenommen» erst nach den Prüfungen aus Abschnitt G des Masterauftrags |
 
 Ausgangswerte des Masterauftrags (vor dem Umbau): 160 Tests, 17 Fremdvergleiche, 143 nur persönlich, 2 teilweise gegengeprüft,
