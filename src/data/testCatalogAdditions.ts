@@ -137,6 +137,7 @@ const jump = (
   summaryEn: string,
   instructionsDe: string,
   instructionsEn: string,
+  material: Partial<Pick<TestBlueprint, 'equipmentIds' | 'equipment'>> = {},
 ): TestBlueprint => ({
   slug,
   // Matte, Reichhöhe und Video ergeben verschiedene Werte für denselben Sprung.
@@ -161,6 +162,7 @@ const jump = (
     de: 'Sprungmatte, Messsystem oder Videoanalyse',
     en: 'Jump mat, measurement system or video analysis',
   },
+  ...material,
 })
 
 export const JUMP_TESTS: TestBlueprint[] = [
@@ -196,6 +198,11 @@ export const JUMP_TESTS: TestBlueprint[] = [
     'Jump height as the difference between standing reach and the highest point touched. Needs no measurement system, but is less precise than CMJ and SJ.',
     'Standreichhöhe mit ausgestrecktem Arm an der Wand markieren. Dann mit Anlaufschritt oder aus dem Stand maximal springen und den höchsten Punkt markieren. Die Differenz ist das Ergebnis.',
     'Mark standing reach against the wall with an outstretched arm. Then jump maximally and mark the highest point touched. The difference is the result.',
+    // Reichhöhe braucht kein Messsystem — Wand und Massband genügen.
+    {
+      equipmentIds: [['tape_measure', 'jump_mat']],
+      equipment: { de: 'Wand und Massband oder Messsystem', en: 'Wall and measuring tape or measurement system' },
+    },
   ),
 ]
 

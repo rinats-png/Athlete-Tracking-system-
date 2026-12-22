@@ -90,7 +90,8 @@ const E1RM_NOTE = bi(
   'Geschätztes 1RM (Epley) — nicht direkt mit einem getesteten 1RM vergleichbar.',
   'Estimated 1RM (Epley) — not directly comparable with a tested 1RM.',
 )
-const HAND_NOTE = bi(
+/** Exportiert, damit die Übersetzung den Text findet. */
+export const HAND_NOTE = bi(
   'Handzeit — Handstoppungen liegen typischerweise unter der Lichtschrankenzeit und sind nicht direkt vergleichbar.',
   'Hand-timed — hand times typically read faster than light-gate times and are not directly comparable.',
 )

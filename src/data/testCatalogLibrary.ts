@@ -354,7 +354,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     name: { de: "5×5-m-Shuttle", en: "5×5 m shuttle" },
     shortName: { de: "5×5-m-Shuttle", en: "5×5 m shuttle" },
     summary: { de: "Kurze multidirektionale Beschleunigungs- und Wendefähigkeit.", en: "Short multidirectional acceleration and turning ability." },
-    instructions: { de: "Start hinter Linie A. 5 m zu Linie B sprinten und Linie berühren/überqueren. Zurück zu A.", en: "Start behind line A. Sprint 5 m to line B and touch/cross the line. Back to A." },
+    instructions: { de: "Start hinter Linie A. 5 m zu Linie B sprinten und die Linie berühren oder überqueren, dann zurück zu A. Insgesamt fünf Abschnitte zu je 5 m.", en: "Start behind line A. Sprint 5 m to line B and touch or cross it, then return to A. Five 5 m legs in total." },
     equipmentIds: [['measured_course', 'cones'], ['stopwatch', 'timing_gates']],
     equipment: { de: "Markierte Strecke mit zwei Linien im Abstand von 5 m, Stoppuhr oder Zeitmessung", en: "Marked course with two lines 5 m apart, stopwatch or timing system" },
   },

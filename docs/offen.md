@@ -50,6 +50,15 @@ Gebaut: Sprung, Sprint/Agilität und gemessene VO₂max fragen nach dem Messverf
 |---|---|
 | Illinois mit Protokoll v1.0 und «Lichtschranke»: Vorgabe oder Wahl ist nicht unterscheidbar, gilt als unbekannt, bis jemand es bestätigt | Nutzer |
 | CSV-Import kennt keine Spalte für das Messverfahren, importierte Werte sind «ohne Angabe» | eigener Auftrag |
+## Stand 22.12. — Widersprüche der Anleitungen
+
+Die eindeutigen Fälle sind berichtigt, die übrigen gelistet in [sprint/PROTOKOLL-WIDERSPRUECHE.md](sprint/PROTOKOLL-WIDERSPRUECHE.md). Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Versuchstabelle überschreibt bei zusammengesetzten Tests (RSA, 3/5/10RM, Kraftausdauer 4×30 s u. a.) das erste Pflichtfeld | Entscheidung, dann eigener Auftrag |
+| Squat Jump (2 oder 3 s), Griffkraft (Pause, Dauer, Stellung), Ausfallschritt-Zeit, Schlagkraft ohne Schlagart | Fachentscheidung, neue Protokollfassung |
+
 ## Stand 22.12. — Speicher der Videoanalyse
 
 Behoben: die WebGL-Nummern der Erkennung werden wiederverwendet (`docs/r12/performance.md` §13). Offen:
