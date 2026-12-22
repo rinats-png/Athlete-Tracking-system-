@@ -1,0 +1,3731 @@
+{
+ "stand": "Endurteil",
+ "gruppen": [
+  "training",
+  "kataloge"
+ ],
+ "fehlende_gruppen": [
+  "ausdauer-gesundheit",
+  "bewegung",
+  "kataloge2"
+ ],
+ "summe": {
+  "urteil": {
+   "abweichend": 10,
+   "ohne_quelle": 69,
+   "plausibilitaetsgrenze": 9,
+   "statistische_konvention": 13,
+   "belegt": 7
+  },
+  "dringlichkeit": {
+   "hoch": 9,
+   "mittel": 25,
+   "niedrig": 74
+  }
+ },
+ "eintraege": [
+  {
+   "gruppe": "kataloge",
+   "id": "trainingRules-power",
+   "datei": "src/data/trainingRules.ts",
+   "zeile": 149,
+   "konstante": "power_30_70",
+   "wert": "30–70 % 1RM, repsPerSet 1–24",
+   "einheit": "Einheiten, Wochen, %",
+   "verwendung": "Obergrenze der Wiederholungen je Satz in jedem Power-Block, auch in drei Planvorlagen (planTemplates.ts:98, :136, :161).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "ACSM Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults",
+     "autoren": "Currier u. a.",
+     "jahr": 2026,
+     "doi": "10.1249/MSS.0000000000003897",
+     "url": "https://doi.org/10.1249/MSS.0000000000003897",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Kraft: >=80 % 1RM, 2–3 Sätze, >=2 Einheiten/Woche; Power: 30–70 % 1RM, <=24 Wdh.×Sätze.",
+     "wert_in_quelle": "80; 2–3; 2; 30–70; 24",
+     "geltung": "gesunde Erwachsene >=18",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Nein. 24 ist das Produkt aus Wiederholungen und Sätzen. Schon drei Sätze zu 24 ergäben 72, das Dreifache.",
+   "vorschlag": "repsPerSet entfernen und die 24 als Obergrenze für Wiederholungen mal Sätze führen; Texte plan.block.strengthMax und limit0 in allen acht Sprachen berichtigen («höchstens 24 Wiederholungen über alle Sätze»). Regelversion erhöhen, gespeicherte Blöcke mit maxRepsPerSet beachten. Bis dahin genügt es, die Regel zu sperren.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Belegte Menge wird um ein Mehrfaches überschritten und der Quelle zugeschrieben. In der Auslieferung ist die Vorschau eingeschaltet (netlify.toml:22), die Regel erreicht also Nutzer, gekennzeichnet als «Fachlich noch nicht geprüft».",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Reichweite geklärt, Dringlichkeitsgrund berichtigt",
+    "begruendung": "Abstract und Empfehlungstabelle: «repetitions ⋅ sets ≤24». Der Fehler läuft durch: trainingRules.ts:158 → trainingPlan.ts:123 (maxRepsPerSet = 24) → planText.ts:16. Der Nutzer liest «30–70 % 1RM, höchstens 24 Wiederholungen je Satz … Übung und Sätze wählt der Trainer» in Planvorschau, Block und Player. Der Vorschauschalter schützt nicht: netlify.toml:22 setzt VITE_TRAINING_PLAN = \"preview\" (Entscheidung des Inhabers, 5. Oktober 2026)."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "cockpit-plateau",
+   "datei": "src/domain/cockpit.ts",
+   "zeile": 144,
+   "konstante": "blockCompare 'unchanged'",
+   "wert": "folgt BLOCK_THRESHOLD 1",
+   "einheit": "%",
+   "verwendung": "Meldet dem Trainer/Athleten ein Kraftplateau.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Test-Retest Reliability of the One-Repetition Maximum (1RM) Strength Assessment: a Systematic Review",
+     "autoren": "Grgic, Lazinica, Schoenfeld, Pedisic",
+     "jahr": 2020,
+     "doi": "10.1186/s40798-020-00260-z",
+     "url": "https://doi.org/10.1186/s40798-020-00260-z",
+     "fundstelle": "Abstract/Results (CC BY)",
+     "was_die_quelle_sagt": "Test-Retest-CV des gemessenen 1RM über 32 Studien",
+     "wert_in_quelle": "CV 0,5-12,1 %, Median 4,2 %",
+     "geltung": "n=1595, Abstände 1-10 Tage; gemessenes 1RM, nicht aus Sätzen geschätzt",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Kein Unterschied nachgewiesen ist nicht dasselbe wie gleich geblieben. Der Wert 4,2 % (Grgic 2020) ist NICHT übertragbar und darf nicht als Schwelle oder als `sem` eingesetzt werden: er gilt für das gemessene, nicht für das aus Wdh. + RIR geschätzte 1RM; für einen Einzeltest, nicht für ein Blockmittel; er ist ein Median über Studien und Übungen mit der Spanne 0,5–12,1 %; mit Krafterfahrung ist der Median 3,3 %, ohne 5,5 %. Er taugt nur als Hinweis, dass 1 % zu eng ist. Zur Wiederholbarkeit des e1RM aus Wdh. + RIR im Trainingslog wurde auch in der Nachsuche keine passende Quelle gefunden.",
+   "vorschlag": "Produktentscheid. Kleinste Lösung: Signal `plateau` (cockpit.ts:141-147) und Regel `strength_plateau` (insightEngine.ts:452-476) abschalten; der Blockvergleich im Trainingslog bleibt. WICHTIG: beide nicht einfach an «within_noise» der neuen Regel hängen, sonst meldeten sie bei fast jeder Übung ein Plateau, weil das der Normalfall ist. Eine echte Plateau-Aussage bräuchte eine begründete kleinste bedeutsame Änderung; dafür gibt es hier keine Quelle.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Unbelegte Gleichheitsaussage als Hinweis im Cockpit und in den Hinweisen.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "e1rm_block_compare",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Vorschlag ausgearbeitet, Produktentscheid gekennzeichnet",
+    "begruendung": "Am Code bestätigt: cockpit.ts:144 und insightEngine.ts:464. Der Nutzer liest «{{subject}}: e1RM unverändert» und «Der e1RM ist über zwei Vierwochenblöcke gleich geblieben»; das behauptet Gleichheit und ist nicht belegt, schon zwei Einheiten je Block genügen dafür. Das Wort «Plateau» selbst erscheint nicht in der Oberfläche."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "dataQuality-rpe",
+   "datei": "src/domain/dataQuality.ts",
+   "zeile": 26,
+   "konstante": "SUBMAXIMAL_RPE",
+   "wert": "8",
+   "einheit": "RPE 1–10",
+   "verwendung": "Markiert Maximaltests als fraglich.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Grenze 8 ohne Quelle. Schwerer wiegt: Bei bewusst submaximalen Tests ist der Vorbehalt sachlich falsch, denn eine niedrige RPE ist dort richtig.",
+   "vorschlag": "Submaximale Tests aus isMaximalTest ausnehmen (Kennzeichen am Test statt Kategorie). Grenze 8 als Festlegung der App kennzeichnen.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Korrekt ausgeführte submaximale Messungen werden als fraglich gezeigt und der Test wird erneut empfohlen (nextTest.ts:177).",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit mittel → hoch; Befund erweitert",
+    "begruendung": "Nachgerechnet mit RPE 5: 80 Tests werden markiert, darunter mindestens vier, die nach eigener Vorschrift nicht maximal sind: submax_efficiency_bike (testCatalogDocument.ts), hr_drift_test («ruhiges Tempo»), vt1_talk_test (testCatalogFieldV2.ts), opener_simulation («Kein Maximalversuch», testCatalogProgram.ts). Text: «RPE unter 8: nicht ausbelastet», Status «Mit Vorbehalt». Ursache ist isMaximalTest (Z. 82), das jede Ausdauerkategorie als maximal behandelt."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "dataQuality-wdh",
+   "datei": "src/domain/dataQuality.ts",
+   "zeile": 73,
+   "konstante": "reps > 10",
+   "wert": "10",
+   "einheit": "Wiederholungen",
+   "verwendung": "Setzt Status «Mit Vorbehalt» und den Text «1RM aus vielen Wiederholungen geschätzt — grössere Streuung» (ResultScreen.tsx:132, TestCard.tsx:63, Bericht, CSV).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Falsch angewandt: Bei den betroffenen Tests ist die Wiederholungszahl selbst der Messwert, ein 1RM wird nicht geschätzt. Folgen: Ergebnisse fallen in insightEngine.ts:266 und :308 heraus, der Test wird wieder empfohlen (nextTest.ts:177).",
+   "vorschlag": "Regel an Tests mit Kennzahl one_rm_kg binden. Da deren Eingabe bei 10 endet, bleibt sie dann wirkungslos; einfacher ist, sie zu entfernen.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Mehr als zehn Klimmzüge oder Liegestütze lösen einen falschen Hinweis aus.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Vorbehalt der Erstlesung aufgelöst: im Ablauf bestätigt",
+    "begruendung": "assessQuality mit den Katalogtests nachgerechnet: Alle acht Lasttests mit Feld «reps» lassen höchstens 10 Wiederholungen zu, die Regel greift dort nie. Sie greift bei 18 Wiederholungstests, z. B. pull_up_max_reps, dips_max_reps, hand_release_push_up, punch_test_60s, rope_skipping_3min."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "durability-protokoll",
+   "datei": "src/domain/durability.ts",
+   "zeile": 119,
+   "konstante": "Auswahl der verglichenen Messungen (comparableByProtocol); ebenso raceSim.ts:86-93",
+   "wert": "keine Trennung nach Vorgaben",
+   "einheit": "-",
+   "verwendung": "Bestimmt, welche früheren Messungen in Median und Streuung des Erhalts eingehen.",
+   "art": "vergleichsregel",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [],
+   "abgleich": "Widerspricht der eigenen Regel in protocolMatch.ts: CONDITION_FIELDS trennt combat_rounds nach Rundendauer, brick_bike_run nach Radminuten und Laufstrecke, repeated_sprint_bike nach Sprintzahl. Der Erhalt trennt nur berichtigte Anleitungen. Auch die Rundenzahl (3 bis 5) geht ungetrennt ein und fehlt in CONDITION_FIELDS. Die HYROX-Auswertung filtert gar nicht, auch nicht nach vermerkter Abweichung oder Abbruch.",
+   "vorschlag": "Vor dem Rechnen je Quelle `comparableResults(results, source)` aus change.ts verwenden (jüngste Messung gibt das Protokoll vor), in `durabilitySeries`/`durabilityPoints` und in `hyroxBreakdown`. Bei combat_rounds zusätzlich nur Messungen mit gleicher Rundenzahl wie die jüngste vergleichen. Keine neue Zahl.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Der Nutzer kann «Rundenabfall nimmt zu» oder «Ermüdungsresistenz geht zurück» lesen, obwohl nur die Vorgabe wechselte (harte Regel 7).",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "durability_retention_pct",
+   "rechenprobe": "sim_prot.py: vier Tests über 3 Runden (Erhalt 88,5–91,7 %), danach zwei über 5 Runden mit gleicher Leistung in den Runden 1–3 (80,0 %): Schwelle 6,9, Urteil «worsened».",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu im Endurteil",
+    "begruendung": "Beim Prüfen von durability.ts:39 am Code gefunden und mit einem Nachbau der Codezeilen nachgerechnet; der echte Code wurde nicht ausgeführt."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "emphasis-zeitfenster",
+   "datei": "src/domain/emphasis.ts",
+   "zeile": 41,
+   "konstante": "EMPHASIS sessionsPerWeek / weeksToRetest",
+   "wert": "2–5 Einheiten/Woche; 4–6, 6–8, 8–12 Wochen",
+   "einheit": "Einheiten, Wochen",
+   "verwendung": "Sagt dem Nutzer, wie oft je Achse trainieren und wann nachmessen.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Einheiten pro Woche je Achse ohne Quelle. Der Code nennt die Zeitfenster eine Faustregel. Berührt CLAUDE.md Regel 11 (keine Trainingsregel ohne Quelle, ungeprüfte nur hinter dem Vorschauschalter).",
+   "vorschlag": "Einheiten pro Woche aus dem Text nehmen; Zeitfenster mit dem vorhandenen Hinweis behalten. «Gut belegt» ausdrücklich auf die Messungen beziehen. Ob ein Umfang genannt wird, ist Produktentscheid und braucht dann eine Quelle.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Unbelegter Trainingsumfang, daneben «Gut belegt».",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Begründung und Vorschlag geschärft",
+    "begruendung": "emphasis.volume steht in InsightsPanel.tsx:173 und ReportScreen.tsx:563, ohne Vorschauschalter. Der Hinweis nennt nur die Zeitfenster eine Voreinstellung, nicht die Einheiten pro Woche. In InsightsPanel steht direkt davor «Gut belegt», was die Zahl der Messungen meint, aber wie ein Beleg für die Empfehlung klingt."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "racesim-floor",
+   "datei": "src/domain/raceSim.ts",
+   "zeile": 109,
+   "konstante": "Math.max(3, own)",
+   "wert": "3",
+   "einheit": "% der eigenen Medianzeit",
+   "verwendung": "Station gilt als 'slower'/'faster', wenn ihre Zeit mehr als max(3 %, eigene Nachweisgrenze) vom Median früherer Simulationen abweicht; die größte 'slower' wird als eigene Bremse genannt.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Acute physiological responses and performance determinants in Hyrox – a new running-focused high intensity functional fitness trend",
+     "autoren": "Brandt, Ebel, Lebahn, Schmidt",
+     "jahr": 2025,
+     "doi": "10.3389/fphys.2025.1519240",
+     "url": "https://doi.org/10.3389/fphys.2025.1519240",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Eine simulierte HYROX je Person, keine Wiederholung",
+     "wert_in_quelle": "keine Angabe zur Wiederholbarkeit",
+     "geltung": "11 Freizeitathleten",
+     "gelesen": "voll (Zweitlesung), abstract (Erstlesung)"
+    }
+   ],
+   "abgleich": "Keine Quelle für 3 %; Brandt 2025 maß jede Person einmal und sagt nichts zur Wiederholbarkeit. Die Grenze aus change.ts gilt für einen Einzelvergleich gegen ein Mittel; hier sind es acht Vergleiche gegen den Median.",
+   "vorschlag": "Dieselbe Regel wie bei der Ermüdungsresistenz, ohne neue Zahl: Eine Station heißt erst «langsamer/schneller», wenn sie in den BEIDEN jüngsten Simulationen jenseits der Grenze auf derselben Seite liegt, gemessen am Mittel der Simulationen davor. Je Wert `judgeDifference({ value, base: mittel, baseCount: n, scatter: ownScatter(frühere), lower: true, step: 1 })` in Sekunden (1 s = Ableseschritt der Zeitfelder); `Math.max(3, own)` und `?? 0` entfallen. `ownLimiter` und der Hinweis folgen daraus. Fehlalarm in der Simulation dann 1,6–3,3 % je Auswertung. Die 3 NICHT ersatzlos ohne die Bestätigung streichen: dann stiege er auch bei ruhigen Stationen auf 14–18 %. Eine strengere Einzelgrenze wäre möglich, change.ts bietet aber nur das 0,975-Quantil. Folge (Produktentscheid): Urteil ab sechs statt fünf Simulationen, vorher «ohne Urteil». Zwischenlösung: nur den Hinweis `hyrox_station_slower` und `ownLimiter` abschalten. Texte (Median → Mittel, «mindestens 3 %») in 8 Sprachen und tests/raceSim.spec.ts:96-104 anpassen.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Eine benannte «langsame» Station ist zu oft Zufall, gemessen am eigenen 5-%-Versprechen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Web-Suche",
+     "Crossref (DOI)"
+    ],
+    "suchbegriffe": [
+     "HYROX simulation test-retest reliability stations",
+     "Hyrox reliability",
+     "sled push reliability between-day coefficient of variation",
+     "CrossFit benchmark workout test-retest reliability"
+    ]
+   },
+   "formelregister": null,
+   "rechenprobe": "sim_st.py, Teil C; Obergrenze bei Unabhängigkeit 1 − 0,975⁸ = 18,3 %",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Vorschlag ausgearbeitet; Begründung berichtigt; Bezug auf Offenlegung ergänzt",
+    "begruendung": "Am Code bestätigt: raceSim.ts:109, sichtbar in SportAnalysisScreen.tsx:118-119 und als Hinweis «{{station}} langsamer als sonst». Berichtigt: Die 3 % sind dem Nutzer als Festlegung der App offengelegt (sportAnalysis.hyrox.method), nur im Code fehlt der Vermerk. «Hoch» trägt nicht die 3, sondern: acht Stationen werden zugleich geprüft und die auffälligste wird benannt. Ohne echte Veränderung nennt die App in der Simulation bei 4–10 früheren Simulationen und Streuungen von 2–8 % in rund 11–18 % der Fälle eine Station; change.ts verspricht höchstens 5 %. Bei sehr ruhigen Stationen (1 %) dämpft die 3 auf 1–2 %. Dazu nennt der Hinweis die 3 % als das, «was deine Streuung erklärt», auch wenn die eigene Grenze kleiner ist."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "referenceSelection-bandstufen",
+   "datei": "src/domain/referenceSelection.ts",
+   "zeile": 43,
+   "konstante": "ratingFromBand",
+   "wert": "5 Bänder eins zu eins auf Schwach/Durchschnitt/Gut/Sehr gut/Elite",
+   "einheit": "Stufe",
+   "verwendung": "Übersetzt Bänder einer Quelle in App-Stufen.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Meta-Analysis to Determine Normative Values for the Special Judo Fitness Test in Male Athletes",
+     "autoren": "Sterkowicz-Przybycień, Fukuda, Franchini",
+     "jahr": 2019,
+     "doi": "10.3390/sports7080194",
+     "url": "https://doi.org/10.3390/sports7080194",
+     "fundstelle": "Methoden (Statistik); Tabelle 3",
+     "was_die_quelle_sagt": "Excellent = beste 5 %, Good = nächste 15 %, Regular = mittlere 60 %, Poor = nächste 15 %, Very poor = schwächste 5 %.",
+     "wert_in_quelle": "Perzentilgrenzen 95 / 80 / 20 / 5",
+     "geltung": "männliche Judoka, Senioren n=515, Junioren n=209",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Nein. «Poor» (5. bis 20. Perzentil) erscheint als «Durchschnitt», «Regular» (20. bis 80.) als «Gut». Das ist günstiger als die Quelle und widerspricht der eigenen Perzentilregel (unter 15,9 «Schwach», unter 50 «Durchschnitt»). Das Bandwort der Quelle steht zwar daneben, die Stufe widerspricht ihm aber. Außerdem steht darunter immer der Satz «Die Stufen liegen bei −1, 0, +1 und +2 Standardabweichungen» (ResultScreen.tsx:258); für Bänder stimmt er nicht.",
+   "vorschlag": "Kleinste Lösung: bei Bändern keine App-Stufe vergeben, nur das Band der Quelle zeigen. Alternativ das Bandwort übersetzen. Keine neue Zahl nötig.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Judoka sehen beim SJFT ein besseres Urteil, als die Quelle fällt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Befund ersetzt: nicht drei Bänder, sondern Wortverschiebung bei fünf Bändern",
+    "begruendung": "Mit den Repo-Daten nachgerechnet: Bänder kommen bei 4 Referenzeinträgen vor, alle SJFT (Index und Würfe), alle mit fünf Bändern; Drei-Band-Quellen gibt es derzeit nicht. Zuordnung: Excellent→Elite, Good→Sehr gut, Regular→Gut, Poor→Durchschnitt, Very poor→Schwach."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "training-block-threshold",
+   "datei": "src/domain/training.ts",
+   "zeile": 178,
+   "konstante": "BLOCK_THRESHOLD",
+   "wert": "1",
+   "einheit": "% (Betrag der e1RM-Änderung)",
+   "verwendung": "Unterhalb heißt der 28-Tage-Vergleich 'unchanged', sonst 'up'/'down'; speist Plateau-Signal im Cockpit und strength_plateau.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Test-Retest Reliability of the One-Repetition Maximum (1RM) Strength Assessment: a Systematic Review",
+     "autoren": "Grgic, Lazinica, Schoenfeld, Pedisic",
+     "jahr": 2020,
+     "doi": "10.1186/s40798-020-00260-z",
+     "url": "https://doi.org/10.1186/s40798-020-00260-z",
+     "fundstelle": "Abstract/Results (CC BY)",
+     "was_die_quelle_sagt": "Test-Retest-CV des gemessenen 1RM über 32 Studien",
+     "wert_in_quelle": "CV 0,5-12,1 %, Median 4,2 %",
+     "geltung": "n=1595, Abstände 1-10 Tage; gemessenes 1RM, nicht aus Sätzen geschätzt",
+     "gelesen": "teilweise"
+    },
+    {
+     "titel": "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis",
+     "autoren": "Halperin, Malleron, Har-Nir, Androulakis-Korakakis et al.",
+     "jahr": 2021,
+     "doi": "10.1007/s40279-021-01559-x",
+     "url": "https://doi.org/10.1007/s40279-021-01559-x",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Restwiederholungen werden im Mittel um 0,95 unterschätzt (95 %-KI 0,17-1,73), stark heterogen",
+     "wert_in_quelle": "0,95 Wdh.; Streuung zwischen Personen 1,45 Wdh.",
+     "geltung": "12 Studien, 414 Teilnehmende",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Nein. Die 1 % haben keine Quelle. Der Wert 4,2 % (Grgic 2020) ist NICHT übertragbar und darf nicht als Schwelle oder als `sem` eingesetzt werden: er gilt für das gemessene, nicht für das aus Wdh. + RIR geschätzte 1RM; für einen Einzeltest, nicht für ein Blockmittel; er ist ein Median über Studien und Übungen mit der Spanne 0,5–12,1 %; mit Krafterfahrung ist der Median 3,3 %, ohne 5,5 %. Er taugt nur als Hinweis, dass 1 % zu eng ist. Zur Wiederholbarkeit des e1RM aus Wdh. + RIR im Trainingslog wurde auch in der Nachsuche keine passende Quelle gefunden. Eine Wiederholung RIR mehr oder weniger verschiebt den e1RM bereits um 2,5–3,0 % (1/(30 + Wdh + RIR), eigene Rechnung), Restwiederholungen werden im Mittel um 0,95 unterschätzt (Halperin 2021).",
+   "vorschlag": "In `blockCompare` die feste Grenze streichen und die vorhandenen Funktionen aus change.ts nutzen, ohne neue Zahl: (1) je Trainingstag ein Bestwert, zeitlich sortiert, je Block; (2) `limit = detectionLimit(ownScatter(prev), prev.length, schritt, cur.length)`: der vierte Parameter `valueCount` ist genau für ein Mittel gegen ein Mittel da; `judgeDifference` passt hier nicht, weil es ihn nicht weiterreicht; (3) `schritt` = e1RM-Änderung durch eine Wiederholung bei der zuletzt benutzten Last (Last/30, folgt aus der schon verwendeten Formel); ohne ihn gäbe es bei lauter gleichen Sätzen kein Urteil; (4) |Differenz| > limit: «up»/«down», sonst «within_noise»; weniger als MIN_POINTS_FOR_ERROR (4) Trainingstage im früheren Block: kein Urteil, nur die beiden Mittel und die Differenz zeigen; BLOCK_MIN_SESSIONS gilt weiter für den jüngsten Block. Text statt «unverändert»: «kein Unterschied über deine übliche Schwankung hinaus» (alle 8 Sprachen). BLOCK_THRESHOLD entfällt. Anzupassen: tests/training.spec.ts:64-77 und der Vergleichsnachbau in tests/r11Performance.spec.ts:27.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Nutzer sieht Auf/Ab- und Plateau-Urteile, die innerhalb der Tagesschwankung liegen; im Code nicht als vorläufig markiert (nur im Register).",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Web-Suche",
+     "Crossref (DOI)"
+    ],
+    "suchbegriffe": [
+     "one-repetition maximum test-retest reliability",
+     "estimated 1RM repetitions in reserve reliability",
+     "predicting repetitions to failure accuracy meta-analysis"
+    ]
+   },
+   "formelregister": "e1rm_block_compare",
+   "registertext_vorschlag": {
+    "metricKey": "e1rm_block_compare",
+    "source": "provisional (bleibt, weil 28 Tage und die Mindestzahlen Festlegungen sind)",
+    "reference": null,
+    "formula": "Mittel der besten e1RM je Trainingstag der letzten 28 Tage gegen die 28 davor; belastbar erst über t(0,975; df) · s · √(1/n₁ + 1/n₂), mindestens über einer Wiederholung (Last/30); s aus den Differenzen aufeinanderfolgender Einheiten des früheren Blocks",
+    "note": "Eigene Streuung wie in change.ts, ab vier Trainingstagen im früheren Block; darunter kein Urteil. Fensterlänge und Mindestzahlen sind Festlegungen dieser App. Innerhalb der Schwankung heißt nicht «gleich geblieben». Veröffentlichte Werte zum gemessenen 1RM gelten nicht für den geschätzten.",
+    "berichtigung": "Der heutige Hinweis nennt als Ersatz «1,96 · √2 · typischer Fehler wie in change.ts»; für die eigene Streuung rechnet change.ts inzwischen mit t und √(1 + 1/k)."
+   },
+   "grenzen_des_vorschlags": "Wechsel zwischen schweren und leichten Tagen vergrößert s: die Regel wird dann vorsichtiger, nicht falscher. Bei wenigen Einheiten erkennt sie wenig: angenommene Streuung 3 %, echte Zunahme 5 %: bei 4 + 4 Einheiten in 29 %, bei 8 + 8 in 76 % der Fälle.",
+   "rechenprobe": "sim_st.py, Teil A, B, E; angenommene Streuungen sind Szenarien, keine Literaturwerte",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich; die Zweitlesung ergänzt: nur 15 der 32 Studien nennen einen CV, und er ist nicht 1:1 übertragbar",
+    "geaendert": "Vorschlag ausgearbeitet, Abgleich berichtigt",
+    "begruendung": "Am Code bestätigt: training.ts:178 und 219; sichtbar in TrainingScreen.tsx:200-203. Abgeschwächt: «x % über/unter den 4 davor» ist eine richtige Zahl ohne Wertung; unbelegt ist das Wort «unverändert» und die Trennlinie. Simulation ohne jede echte Veränderung (angenommene Streuung je Einheit 1–4,2 %, 4 + 4 Einheiten): die 1-%-Regel meldet in 16–74 % der Fälle auf/ab, die neue Regel in rund 4 %. Der Registereintrag räumt den Mangel selbst ein."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "vorlagen-wochen",
+   "datei": "src/data/planTemplates.ts",
+   "zeile": 48,
+   "konstante": "Blocklängen und Einstiegswochen",
+   "wert": "6/6/8/6/6/6/6; Taper 2; Comeback 4; Einstieg Woche 3-7",
+   "einheit": "Wochen",
+   "verwendung": "Aufbau der Planvorlagen.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Vorlagen sind als 'ungeprüft' gekennzeichnet.",
+   "vorschlag": "als Festlegung kennzeichnen; vor Freigabe je Vorlage belegen",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Sichtbare Pläne nur laut Prüfstatus.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Zeile 48 beginnt mit der zweiwöchigen Taper-Vorlage. Dosis offener Plätze ist ohne Regel ausgewiesen (`ruleId: null`)."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "profileAxes-sammelwerte",
+   "datei": "src/data/profileAxes.ts",
+   "zeile": 114,
+   "konstante": "Achsen fight_endurance (Z. 114) und run_economy (Z. 132)",
+   "wert": "—",
+   "einheit": "Achse",
+   "verwendung": "Neun Disziplinen (u. a. Judo, BJJ, 10 km, Marathon, Triathlon) führen eine dieser Achsen im Profil.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Beide Achsen lesen Kennzahlen, die kein Test speichert; nur sportScores.ts bildet sie, und das ruft niemand auf. Die Achsen bleiben deshalb immer leer.",
+   "vorschlag": "Kleinste Lösung: beide Achsen aus den Disziplinen nehmen, bis es einen belegten Wert gibt. Die Sammelwerte anzuschließen wäre falsch, ihre Skalen sind unbelegt. Achsenwahl ist Produktentscheid.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Der Nutzer liest «Noch nicht gemessen» (LeverPanel.tsx:64), obwohl keine Messung daran etwas ändern kann.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "fight_endurance_score / run_economy_score",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "neu im Endurteil",
+    "begruendung": "Mit radarProfile und requirementGap nachgerechnet: Auch mit SJFT-Index, Schlagtest, 30-min-Lauf und 10-km-Zeit bleiben beide Achsen «ungemessen»."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "protocolV1-aufwaermen",
+   "datei": "src/data/protocolV1.ts",
+   "zeile": 78,
+   "konstante": "Aufwärmen etwa 10 Minuten",
+   "wert": "10",
+   "einheit": "min",
+   "verwendung": "Vorschrift für v1.0-Tests.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine allgemeine Dauer gefunden; widerspricht nicht, aber beim Sprint steht zusätzlich «mindestens 15 Minuten».",
+   "vorschlag": "Als Festlegung kennzeichnen und mit der Sprintvorschrift abgleichen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Zwei Vorgaben für denselben Test möglich.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "standardised warm-up 10 minutes strength testing position statement duration"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Beide Texte bestätigt (protocolV1.ts:77 «etwa 10 Minuten», testProcedure.ts:328 «Mindestens 15 Minuten»). Ob beide am selben Sprint gleichzeitig erscheinen, ist nicht im Ablauf geprüft."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "protocolV1-48h",
+   "datei": "src/data/protocolV1.ts",
+   "zeile": 82,
+   "konstante": "Wiederholungsmessung frühestens nach 48 Stunden",
+   "wert": "48",
+   "einheit": "Stunden",
+   "verwendung": "Vorschrift für alle v1.0-Tests.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Test–Retest Reliability of the One-Repetition Maximum (1RM) Strength Assessment: a Systematic Review",
+     "autoren": "Grgic, Lazinica, Schoenfeld, Pedisic",
+     "jahr": 2020,
+     "doi": "10.1186/s40798-020-00260-z",
+     "url": "https://doi.org/10.1186/s40798-020-00260-z",
+     "fundstelle": "Methoden/Ergebnisse, Tabelle 1",
+     "was_die_quelle_sagt": "Test und Wiederholung lagen 1 bis 10 Tage auseinander; Pausen zwischen Versuchen in den gelesenen Zeilen 1 bis 5 min; ICC Median 0.97, CV Median 4.2 %.",
+     "wert_in_quelle": "1–10 Tage; 1–5 min",
+     "geltung": "32 Studien, n=1595; nur 1RM",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Keine Mindestfrist belegt; 1RM-Studien nutzten auch 1 Tag. Für Sprung, Sprint, Ausdauer nicht geprüft.",
+   "vorschlag": "Als Festlegung der App kennzeichnen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Liest sich als Fachregel.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "time interval between test sessions 1RM recovery 48 hours test-retest reliability"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Tabelle 1: Abstände 1 bis 10 Tage, keine Mindestfrist. Für andere Tests als das 1RM gilt die Quelle nicht."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "sportProfiles-gewichte",
+   "datei": "src/data/sportProfiles.ts",
+   "zeile": 12,
+   "konstante": "dimensionWeights (alle Disziplinen, auch sportProfilesAdditions)",
+   "wert": "0.4–1.0",
+   "einheit": "relative Höhe",
+   "verwendung": "Bestimmt Anforderungskontur, offene Achsen und Heatmap.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Gewichte ohne Publikation, teilweise offengelegt.",
+   "vorschlag": "Den vorhandenen Hinweis auch in Übersicht und Heatmap zeigen; «Wo acht Wochen am meisten bringen» durch eine beschreibende Formulierung ersetzen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Offengelegt, aber nicht an jeder Stelle; der Einleitungssatz verspricht eine Wirkung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit hoch → mittel; Vorschlag angepasst",
+    "begruendung": "Die Herkunft ist auf der Analyseseite offengelegt (lever.method: «eine Voreinstellung dieser App, kein Literaturwert»). In der Kurzfassung der Übersicht (LeverPanel compact) und in der Trainer-Heatmap fehlt der Hinweis. Zusätzlich behauptet lever.intro «Wo acht Wochen am meisten bringen»; requirementGap.ts nennt den Wert selbst «keine Prognose eines Trainingseffekts»."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "sportRationale-aussagen",
+   "datei": "src/data/sportRationale.ts",
+   "zeile": 125,
+   "konstante": "Leistungsaussagen je Disziplin (z. B. «erklärt am wenigsten von allen Laufdistanzen», Z. 105 «belastbarste Referenzwerte über alle Bevölkerungsgruppen», «über zehn Minuten leistungsbegrenzend»)",
+   "wert": "—",
+   "einheit": "Aussage",
+   "verwendung": "Begründet Profile gegenüber dem Nutzer.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Kategorische Vergleiche ohne Quelle; nicht einzeln recherchiert.",
+   "vorschlag": "Als Einschätzung formulieren («aus der Wettkampfstruktur abgeleitet»), Superlative streichen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Klingen wie Forschungsergebnisse.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Drei Texte nachgelesen (Marathon, Fitness, 10 km), alle ohne Quelle. Bei 10 km steht zusätzlich eine Ursachenaussage: «hat meist ein Schwellenproblem»."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalog-gewichtheben-min",
+   "datei": "src/data/testCatalog.ts",
+   "zeile": 290,
+   "konstante": "loadKg min 20 (auch Kraft-1RM Z. 259)",
+   "wert": "20",
+   "einheit": "kg",
+   "verwendung": "Lehnt kleinere Lasten ab.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Kann gültige Werte ausschließen (Anfänger, Kinder, leichtere Stangen unter 20 kg).",
+   "vorschlag": "Untergrenze senken; der Wert ist Produktentscheid.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Eingabe wird blockiert.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Vorschlag als Produktentscheid gekennzeichnet",
+    "begruendung": "Untergrenze 20 kg in testCatalog.ts bestätigt (Kraft-1RM und Gewichtheben)."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogDocument-power70",
+   "datei": "src/data/testCatalogDocument.ts",
+   "zeile": 514,
+   "konstante": "10 min bei ca. 70 % der Schwelle, 15 min Einfahren; wöchentlich ohne Erholungskosten (Z. 510)",
+   "wert": "10; 70; 15",
+   "einheit": "min, %",
+   "verwendung": "Vorschrift und Aussage zum Wirkungsgradtest.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle; «ohne Erholung zu kosten» ist eine Leistungsbehauptung.",
+   "vorschlag": "Abschwächen («belastet wenig») und als Festlegung kennzeichnen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Absolute Aussage.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Text Z. 510 bestätigt: «der sich wöchentlich wiederholen lässt, ohne Erholung zu kosten». Ohne Quelle."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogFieldV2-cs",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "zeile": 104,
+   "konstante": "Läufe 2–15 min, >=30 min Pause (auch Z. 108 und Feldgrenzen 30–1800 s)",
+   "wert": "2–15; 30",
+   "einheit": "min",
+   "verwendung": "Gültigkeit der Läufe für die kritische Geschwindigkeit.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Comparison of Critical Speed and D′ Derived From 2 or 3 Maximal Tests",
+     "autoren": "Kordi, Menzies, Galbraith",
+     "jahr": 2019,
+     "doi": "10.1123/ijspp.2017-0809",
+     "url": "https://doi.org/10.1123/ijspp.2017-0809",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "3600, 2400, 1200 m mit 30 min Erholung.",
+     "wert_in_quelle": "30 min",
+     "geltung": "14 männliche Langstreckenläufer",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "30 min Pause und 1200/2400/3600 m entsprechen Kordi et al.; das Fenster 2–15 min selbst wurde nicht am Originaltext bestätigt.",
+   "vorschlag": "30 min als «wie bei Kordi u. a. 2019» behalten; Fenster als Festlegung kennzeichnen, bis die im Formelregister genannten Quellen geprüft sind.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Läufe werden verworfen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "Critical speed determination time trials 2 to 15 minutes recovery between trials 30 minutes",
+     "critical speed time trials duration 2-15 minutes recommendation running"
+    ]
+   },
+   "formelregister": "critical_speed_m_s",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "30 min ist die im Versuch verwendete Pause, keine geprüfte Mindestpause. Für 2–15 min gibt es in dieser Quelle keinen Beleg (nur Abstract gelesen)."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogFieldV2-ift",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "zeile": 212,
+   "konstante": "Schätzfehler VO2max ±5 ml/kg/min",
+   "wert": "5",
+   "einheit": "ml/kg/min",
+   "verwendung": "Sagt, wie weit die IFT-Schätzung vom Labor abweichen kann.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Re-examining the reliability and validity of 30-15IFT for VO2max prediction in male collegiate soccer players: a pilot study",
+     "autoren": "Cheng, Lin, Song, Pan",
+     "jahr": 2025,
+     "doi": "10.3389/fphys.2025.1668250",
+     "url": "https://doi.org/10.3389/fphys.2025.1668250",
+     "fundstelle": "Abstract, Ergebnisse",
+     "was_die_quelle_sagt": "Allgemeine Gleichung: SEE 4,91; Überschätzung 4,08 (95-%-Grenzen −1,41 bis 9,56) ml/kg/min; nicht austauschbar mit Laborwert.",
+     "wert_in_quelle": "4.91; +4.08; −1.41 bis 9.56",
+     "geltung": "20 männliche Collegefußballer",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "±5 entspricht gerundet dem Standardschätzfehler, nicht der möglichen Abweichung. In der Quelle liegt die Schätzung im Mittel 4,08 zu hoch, Einzelne bis rund 9,6.",
+   "vorschlag": "Text an das Formelregister angleichen: «In einer Studie mit 20 Fußballern lag die Schätzung im Mittel 4,1 ml/kg/min zu hoch, Standardfehler 4,9» (Cheng u. a. 2025).",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Ungenauigkeit wird zu klein dargestellt.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "30-15 intermittent fitness test VO2max estimation error Buchheit"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": false,
+    "zweitlesung": "abweichend: Zweitlesung sieht keine Deckung für «±5» als Abweichung",
+    "geaendert": "Urteil belegt → abweichend; Dringlichkeit niedrig → mittel",
+    "begruendung": "Volltext geprüft: Standardschätzfehler 4,91; mittlere Überschätzung 4,08; 95-%-Übereinstimmungsgrenzen −1,41 bis 9,56 ml/kg/min. «kann um etwa ±5 danebenliegen» verschweigt den einseitigen Versatz und ist zu eng. Das Formelregister (formulaRegistry.ts:327) nennt den Versatz bereits."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogSport-schwelle",
+   "datei": "src/data/testCatalogSportSpecific.ts",
+   "zeile": 467,
+   "konstante": "«Über Stunden ist die Schwelle der bessere Prädiktor als die VO2max»",
+   "wert": "—",
+   "einheit": "Aussage",
+   "verwendung": "Begründet den 30-min-Test.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine passende Übersicht gefunden.",
+   "vorschlag": "Streichen oder neutral formulieren.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Klingt wie Forschungsergebnis.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "lactate threshold versus VO2max predictor ultramarathon performance systematic review"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Text Z. 467 bestätigt, ohne Quelle."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogSport-hr20",
+   "datei": "src/data/testCatalogSportSpecific.ts",
+   "zeile": 471,
+   "konstante": "mittlere HF der letzten 20 von 30 min = Schwellen-HF",
+   "wert": "20; 30",
+   "einheit": "min",
+   "verwendung": "Anweisung zur Schwellen-HF.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Originalarbeit (vermutlich McGehee) nicht gefunden/gelesen.",
+   "vorschlag": "«gebräuchliche Schätzung» ohne Beleg als Faustregel kennzeichnen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Wert kann Zonen beeinflussen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "threshold heart rate 30 minute time trial last 20 minutes McGehee",
+     "heart rate last 20 minutes of 30-min time trial lactate threshold McGehee validation"
+    ]
+   },
+   "formelregister": "run_threshold_hr",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Text Z. 471 nennt es bereits «gebräuchliche Schätzung»; ein Beleg fehlt weiter."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testProcedure-sprint",
+   "datei": "src/data/testProcedure.ts",
+   "zeile": 328,
+   "konstante": "15 min Aufwärmen, 3–4 Steigerungen; 3 Versuche, 3–5 min Pause",
+   "wert": "15; 3–5",
+   "einheit": "min",
+   "verwendung": "Sprintvorschrift.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Primärquelle gelesen. Der Satz «Ohne diese Pause misst man Ermüdung» ist stärker als belegt.",
+   "vorschlag": "Als Festlegung kennzeichnen, Behauptungssatz abschwächen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Kategorische Aussage.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "sprint recovery interval between 20 m sprint trials reliability rest 3 minutes"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Text Z. 338 bestätigt: «Ohne diese Pause misst man Ermüdung statt Schnelligkeit.» Keine Quelle vorhanden."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testProcedureLibrary-zeiten",
+   "datei": "src/data/testProcedureLibrary.ts",
+   "zeile": 31,
+   "konstante": "Versuchs- und Pausenzeiten ohne origin (Griff 3–5 s/30–60 s, 20 s Sprintpause, 6×20 s/10 s, 5-min-Ruhe-HRV u. a.)",
+   "wert": "diverse",
+   "einheit": "s, min",
+   "verwendung": "Messvorschriften.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Nur der Reaktionstest trägt origin; die übrigen Zahlen sind teils «App-Standard» benannt, teils nicht. Einzelprotokolle wurden hier nicht am Original geprüft (Dauer-Gruppe prüft je Test).",
+   "vorschlag": "Je Test origin ergänzen oder «App-Standard» schreiben.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Herkunft bleibt unsichtbar.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Sammelbefund, hier nicht je Test nachgelesen; maßgeblich sind die Dauer-Aufträge."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "trainingRules-4x4",
+   "datei": "src/data/trainingRules.ts",
+   "zeile": 46,
+   "konstante": "vo2_4x4",
+   "wert": "4×4 min, 90–95 % HFmax, 3 min; 1–3/Woche; 6–8 Wochen; 1 Trainingsjahr",
+   "einheit": "Einheiten, Wochen, %",
+   "verwendung": "Vorschau-Trainingsregel (review: unreviewed).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Aerobic High-Intensity Intervals Improve VO2max More Than Moderate Training",
+     "autoren": "Helgerud u. a.",
+     "jahr": 2007,
+     "doi": "10.1249/mss.0b013e3180304570",
+     "url": "https://doi.org/10.1249/mss.0b013e3180304570",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "4×4 min 90–95 % HFmax, 3 min aktiv 70 %, 3 d/Woche, 8 Wochen.",
+     "wert_in_quelle": "3; 8",
+     "geltung": "40 mäßig trainierte Männer",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Intervall und Intensität stimmen. Studie: 3 Einheiten/Woche über 8 Wochen; Untergrenzen 1/Woche und 6 Wochen sowie 1 Trainingsjahr stehen nicht darin.",
+   "vorschlag": "Spannen auf die Quelle setzen oder Untergrenzen als Festlegung kennzeichnen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "In der Auslieferung ist die Vorschau eingeschaltet (netlify.toml:22), die Regel erreicht also Nutzer, gekennzeichnet als «Fachlich noch nicht geprüft».",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeitsgrund berichtigt",
+    "begruendung": "Abstract: 3 Tage/Woche, 8 Wochen, aktive Pause bei 70 % HFmax. Untergrenzen 1/Woche und 6 Wochen stehen dort nicht; der Code-Kommentar Z. 55 begründet die Häufigkeit mit dem Budget."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "availability-signal",
+   "datei": "src/domain/availability.ts",
+   "zeile": 60,
+   "konstante": "AVAILABILITY_MIN_POINTS / DROP_POINTS / NEWCOMER_DAYS",
+   "wert": "3; 15; 45",
+   "einheit": "Messungen, Punkte, Tage",
+   "verwendung": "Trainer sieht «sinkende» Verfügbarkeit und Neuzugänge.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle; die Skala ist eine Selbsteinschätzung.",
+   "vorschlag": "Als Festlegung der App kennzeichnen; Abfall später gegen eigene Streuung.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Signal über eine Person.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Zahlen im Code bestätigt (availability.ts:60–64); verglichen wird mit dem eigenen Median und erst nach zwei Terminen darunter. Der Text sagt «Ein Anlass für ein Gespräch — keine Freigabe, keine Sperre». Die 15 Punkte sind nicht gegen die eigene Streuung geprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "durability-min-change",
+   "datei": "src/domain/durability.ts",
+   "zeile": 39,
+   "konstante": "DURABILITY_MIN_CHANGE_PP",
+   "wert": "3",
+   "einheit": "Prozentpunkte Retention",
+   "verwendung": "Untergrenze: erst wenn die letzten zwei Punkte um mehr als max(3 PP, eigene Nachweisgrenze) vom Median der früheren abweichen, gilt die Retention als verbessert/verschlechtert.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Reliability of Sprint Test Indices in Well-Trained Cyclists",
+     "autoren": "Coleman, Wiles, Nunn, Smith",
+     "jahr": 2005,
+     "doi": "10.1055/s-2004-821226",
+     "url": "https://doi.org/10.1055/s-2004-821226",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Ermüdungsindex am Rad deutlich unzuverlässiger als Leistung",
+     "wert_in_quelle": "CV Spitzenleistung 4,5 %, mittlere Leistung 2,4 %, Ermüdungsindex 17,2 %",
+     "geltung": "11 trainierte Radfahrer; EIN 30-s-Sprint, nicht wiederholte Sprints",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Familiarization and Reliability of Multiple Sprint Running Performance Indices",
+     "autoren": "Glaister, Howatson, Lockey, Abraham et al.",
+     "jahr": 2007,
+     "doi": "10.1519/r-20336.1",
+     "url": "https://doi.org/10.1519/r-20336.1",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Ermüdungswert streut viel stärker als Sprintzeiten",
+     "wert_in_quelle": "CV 26,43 % (ICC 0,66); Sprintzeiten CV 1,34-2,24 %",
+     "geltung": "11 aktive Männer, 12x30 m, 4 Versuche",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "The Reliability and Validity of Fatigue Measures During Multiple-Sprint Work: An Issue Revisited",
+     "autoren": "Glaister, Howatson, Pattison, McInnes",
+     "jahr": 2008,
+     "doi": "10.1519/jsc.0b013e318181ab80",
+     "url": "https://research.stmarys.ac.uk/id/eprint/107/1/Glaister-Reliability-and-Validity-of-Fatigue-Measures.pdf",
+     "fundstelle": "Tab. 1 und 2 (Autorenfassung), prozentualer Sprintabfall (F4)",
+     "was_die_quelle_sagt": "Test-Retest-CV des Ermüdungswerts selbst (relativ zu seinem Mittel)",
+     "wert_in_quelle": "F4: 31,7 % (35 s Pause), 37,4 % (65 s); Anstieg erster-letzter Sprint: 107,2 / 145,7 %; schnellster-langsamster: 25,3 %",
+     "geltung": "10 aktive Männer, 12x30 m Lauf; nicht Rad",
+     "gelesen": "teilweise"
+    },
+    {
+     "titel": "Reliability of a 5 x 6-s maximal cycling repeated-sprint test in trained female team-sport athletes",
+     "autoren": "McGawley, Bishop",
+     "jahr": 2006,
+     "doi": "10.1007/s00421-006-0284-8",
+     "url": "https://doi.org/10.1007/s00421-006-0284-8",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Abfallwerte wegen großer Streuung mit Vorsicht deuten; zwei Gewöhnungsversuche",
+     "wert_in_quelle": "Gesamtarbeit CV 5,5 % -> 2,8 %; für den Abfall keine Zahl im Abstract",
+     "geltung": "9 Fußballerinnen, Rad",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Test and Re-Test Reliability of the Special Judo Fitness Test",
+     "autoren": "Štefanovský, Poliak, Augustovičová, Kraček",
+     "jahr": 2021,
+     "doi": "10.2478/afepuc-2021-0009",
+     "url": "https://doi.org/10.2478/afepuc-2021-0009",
+     "fundstelle": "Abstract; Ergebnisse, Tab. 1",
+     "was_die_quelle_sagt": "Messfehler je Kennwert bei Wiederholung nach 7 Tagen",
+     "wert_in_quelle": "Fehler: Index 4,5 %, Würfe gesamt 5,1 %, Serie A 5,9 %, B 6,0 %, C 5,9 %; Cronbachs α je Serie 0,641 / 0,512 / 0,644",
+     "geltung": "15 Judoka, 17 Jahre (n<30); nur Fundstelle, CC BY-NC-ND",
+     "gelesen": "voll (Zweitlesung), abstract (Erstlesung)"
+    },
+    {
+     "titel": "Comparison of special judo fitness test and dynamic and isometric judo chin-up tests' performance ...",
+     "autoren": "Agostinho et al. (zitiert Iredale 2003)",
+     "jahr": 2018,
+     "doi": "10.12965/jer.1836020.010",
+     "url": "https://doi.org/10.12965/jer.1836020.010",
+     "fundstelle": "Methods",
+     "was_die_quelle_sagt": "Zitiert typischen Fehler aus Iredale (2003)",
+     "wert_in_quelle": "Würfe gesamt 2,58 %, Index 4,85 %",
+     "geltung": "sekundär; Original nicht gelesen",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Keine Quelle nennt 3 Prozentpunkte. Die gefundenen Werte sind relative Streuungen anderer Kennzahlen und nicht in Prozentpunkte Erhalt umrechenbar. Ein Zählschritt macht mehr aus als 3 Punkte (eigene Rechnung): Zirkel 20/15 Wdh. 5,0; SJFT A = 6, C = 9 bis 15,0; Kampfrunden 60/48 1,7; Rad 900/700 W 0,1.",
+   "vorschlag": "DURABILITY_MIN_CHANGE_PP ersatzlos streichen. Zeile 206: `const detectable = detectionLimit(ownScatter(baseline), baseline.length, schrittPp)`; bei null Urteil «unknown». Kleinster Zählschritt: Änderung des Erhalts, wenn einer der beiden Eingabewerte um einen Ableseschritt anders wäre, der größere der beiden Fälle. Er folgt aus den Feldschritten im Katalog (Ganzzahl = 1, sonst `step`) und ist keine neue Festlegung. Beide jüngsten Werte müssen weiterhin jenseits der Grenze liegen. Als Bezug das Mittel statt des Medians (Zeile 207), weil `detectionLimit` dafür gebaut ist (performanceAssessment.ts:126-134 begründet dasselbe). Fehlalarme ohne echte Veränderung bleiben in der Simulation unter 1 %. Texte durability.method und Registereintrag durability_retention_pct anpassen («mindestens ein Zählschritt» statt 3 Prozentpunkte), 8 Sprachen; tests/durability.spec.ts:110 anpassen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Falsche Zuschreibung im Hinweistext und mögliches Urteil aus einem Zählschritt; als Festlegung aber offengelegt.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Web-Suche",
+     "Crossref (DOI)"
+    ],
+    "suchbegriffe": [
+     "durability fatigue resistance test-retest reliability",
+     "repeated sprint percentage decrement reliability coefficient of variation",
+     "Special Judo Fitness Test typical error",
+     "fatigue index reliability cycling"
+    ]
+   },
+   "formelregister": "durability_retention_pct",
+   "rechenprobe": "sim_st.py, Teil D und E",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich; ergänzt: SJFT-Werte im Volltext bestätigt, angegeben ist dort Cronbachs α, nicht ICC",
+    "geaendert": "Vorschlag ausgearbeitet; Abgleich und Begründung berichtigt",
+    "begruendung": "Am Code bestätigt: durability.ts:39 und 206. Als Festlegung ist die Zahl dem Nutzer offengelegt (Text durability.method, Register). Zwei Mängel bleiben: Bei vier gleichen Vorwerten (Streuung 0) trägt allein die 3 das Urteil, obwohl ein Zählschritt größer ist. Und liegt die eigene Grenze unter 3, nennt hints.rule.durability_improved.body die 3 Punkte fälschlich als das, «was deine Streuung erklärt». Sonst macht die Untergrenze das Urteil nur strenger, deshalb nicht «hoch»."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "durability-brick-56",
+   "datei": "src/domain/durability.ts",
+   "zeile": 43,
+   "konstante": "BRICK_FRESH_MAX_DAYS",
+   "wert": "56",
+   "einheit": "Tage",
+   "verwendung": "Höchstalter des frischen 5-km-Laufs als Bezug für den Koppellauf.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Reliability of time-to-exhaustion versus time-trial running tests in runners",
+     "autoren": "Laursen, Francis, Abbiss, Newton et al.",
+     "jahr": 2007,
+     "doi": "10.1249/mss.0b013e31806010f5",
+     "url": "https://doi.org/10.1249/mss.0b013e31806010f5",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Typischer Fehler 5-km-Zeitfahren",
+     "wert_in_quelle": "2,0 %",
+     "geltung": "8 Läufer, Laufband",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Keine Quelle zur Haltbarkeit eines 5-km-Bezugs. Bezug ist immer 5 km, der Koppellauf kann eine andere Strecke haben: der Quotient enthält dann auch den Streckenunterschied. Laursen 2007 (5-km-Zeitlauf, 2,0 %) sagt zum Höchstalter nichts.",
+   "vorschlag": "56 Tage als Festlegung kennzeichnen (behalten). Erhalt nur rechnen, wenn `runDistanceM` 5000 ist; sonst nur die Laufpace zeigen. Das ist eine Folge der eigenen Definition, keine neue Zahl.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Retention kann allein durch Distanzunterschied falsch hoch oder tief wirken; der Trend vergleicht nur innerhalb gleicher Vorgabe, die Zahl selbst wird aber angezeigt.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Web-Suche",
+     "Crossref (DOI)"
+    ],
+    "suchbegriffe": [
+     "5 km time trial reliability coefficient of variation",
+     "brick run cycle-run transition reliability"
+    ]
+   },
+   "formelregister": "durability_retention_pct",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Abgleich berichtigt",
+    "begruendung": "Falsch in der Erstlesung: Der Verlauf vergleicht NICHT nur innerhalb gleicher Vorgabe. `durabilityPoints` trennt nur berichtigte Anleitungen (`comparableByProtocol`), nicht Radminuten oder Laufstrecke; siehe Eintrag durability-protokoll. Die 56 Tage sind im Text durability.method offengelegt."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "durability-sprint-abfall",
+   "datei": "src/domain/durability.ts",
+   "zeile": 130,
+   "konstante": "Quellen repeated_sprint_bike / fatigue_circuit_4x30s",
+   "wert": "lastSprint/peak bzw. Satz4/Satz1",
+   "einheit": "% Retention",
+   "verwendung": "Quotient aus zwei Einzelwerten dient als Ermüdungsresistenz.",
+   "art": "festlegung_kennzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "The Reliability and Validity of Fatigue Measures During Multiple-Sprint Work: An Issue Revisited",
+     "autoren": "Glaister, Howatson, Pattison, McInnes",
+     "jahr": 2008,
+     "doi": "10.1519/jsc.0b013e318181ab80",
+     "url": "https://research.stmarys.ac.uk/id/eprint/107/1/Glaister-Reliability-and-Validity-of-Fatigue-Measures.pdf",
+     "fundstelle": "Tab. 1 und 2 (Autorenfassung), prozentualer Sprintabfall (F4)",
+     "was_die_quelle_sagt": "Test-Retest-CV des Ermüdungswerts selbst (relativ zu seinem Mittel)",
+     "wert_in_quelle": "F4: 31,7 % (35 s Pause), 37,4 % (65 s); Anstieg erster-letzter Sprint: 107,2 / 145,7 %; schnellster-langsamster: 25,3 %",
+     "geltung": "10 aktive Männer, 12x30 m Lauf; nicht Rad",
+     "gelesen": "teilweise"
+    },
+    {
+     "titel": "Reliability of Sprint Test Indices in Well-Trained Cyclists",
+     "autoren": "Coleman, Wiles, Nunn, Smith",
+     "jahr": 2005,
+     "doi": "10.1055/s-2004-821226",
+     "url": "https://doi.org/10.1055/s-2004-821226",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Ermüdungsindex am Rad deutlich unzuverlässiger als Leistung",
+     "wert_in_quelle": "CV Spitzenleistung 4,5 %, mittlere Leistung 2,4 %, Ermüdungsindex 17,2 %",
+     "geltung": "11 trainierte Radfahrer; EIN 30-s-Sprint, nicht wiederholte Sprints",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Reliability of a 5 x 6-s maximal cycling repeated-sprint test in trained female team-sport athletes",
+     "autoren": "McGawley, Bishop",
+     "jahr": 2006,
+     "doi": "10.1007/s00421-006-0284-8",
+     "url": "https://doi.org/10.1007/s00421-006-0284-8",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Abfallwerte wegen großer Streuung mit Vorsicht deuten; zwei Gewöhnungsversuche",
+     "wert_in_quelle": "Gesamtarbeit CV 5,5 % -> 2,8 %; für den Abfall keine Zahl im Abstract",
+     "geltung": "9 Fußballerinnen, Rad",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Quotienten aus Erst/Spitze und Letztem gehören zu den unzuverlässigsten Ermüdungsmaßen; am Lauf hatte der prozentuale Sprintabfall (alle Sprints) die beste Stützung, der Vergleich erster-letzter die schlechteste. Kein Befund für den 4x30-s-Zirkel.",
+   "vorschlag": "Kennzahl als Festlegung der App benennen und im Register ergänzen, dass Erst-Letzt-Quotienten stark schwanken (Glaister 2008, Lauf). Urteil nur gegen die eigene Streuung, siehe durability-min-change. Keine Umstellung der Formel ohne eigene Prüfung.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Einzelwert-Quotient mit hoher Streuung trägt ein Urteil.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Web-Suche",
+     "Crossref (DOI)"
+    ],
+    "suchbegriffe": [
+     "repeated sprint ability reliability fatigue formulae"
+    ]
+   },
+   "formelregister": "durability_retention_pct",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Fundstelle und Vorschlag geschärft",
+    "begruendung": "Von beiden Lesungen an Tab. 1 und 2 bestätigt. Satz 4 gegen Satz 1 entspricht der Bauart «erster gegen letzter», der unzuverlässigsten der dort geprüften prozentualen Formeln. Die Quelle betrifft Läufe, nicht Zirkel oder Rad. Die App urteilt aber nur gegen die eigene Streuung, die diese Unruhe mitmisst; deshalb mittel. Der Einwand der Zweitlesung, der Ermüdungsindex des Katalogs rechne anders (bester gegen schlechtester Satz, testCatalogDocument.ts:194), stimmt."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "durability-sjft",
+   "datei": "src/domain/durability.ts",
+   "zeile": 138,
+   "konstante": "SJFT-Retention C/(2A)",
+   "wert": "(C/30 s)/(A/15 s)",
+   "einheit": "% Retention",
+   "verwendung": "Würfe pro Sekunde letzte gegen erste Serie.",
+   "art": "festlegung_kennzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Test and Re-Test Reliability of the Special Judo Fitness Test",
+     "autoren": "Štefanovský, Poliak, Augustovičová, Kraček",
+     "jahr": 2021,
+     "doi": "10.2478/afepuc-2021-0009",
+     "url": "https://doi.org/10.2478/afepuc-2021-0009",
+     "fundstelle": "Abstract; Ergebnisse, Tab. 1",
+     "was_die_quelle_sagt": "Messfehler je Kennwert bei Wiederholung nach 7 Tagen",
+     "wert_in_quelle": "Fehler: Index 4,5 %, Würfe gesamt 5,1 %, Serie A 5,9 %, B 6,0 %, C 5,9 %; Cronbachs α je Serie 0,641 / 0,512 / 0,644",
+     "geltung": "15 Judoka, 17 Jahre (n<30); nur Fundstelle, CC BY-NC-ND",
+     "gelesen": "voll (Zweitlesung), abstract (Erstlesung)"
+    }
+   ],
+   "abgleich": "Keine Studie zur Zuverlässigkeit dieses Quotienten gefunden; die Serienwürfe einzeln streuen mit 5,9-6 % Messfehler (kleine Stichprobe), ein Quotient aus zweien mehr. Ganzzahlige Würfe machen grobe Stufen (A wenige Würfe).",
+   "vorschlag": "Als Festlegung der App kennzeichnen; Untergrenze ein Zählschritt nach durability-min-change, damit ein einzelner Wurf nie ein Urteil trägt.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Ein Wurf kann mehr als 3 PP ausmachen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Web-Suche",
+     "Crossref (DOI)"
+    ],
+    "suchbegriffe": [
+     "Special Judo Fitness Test reliability test-retest"
+    ]
+   },
+   "formelregister": "durability_retention_pct",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich in den Fehlerwerten; abweichend: die Kennwerte je Serie sind Cronbachs α, nicht ICC",
+    "geaendert": "Quelle berichtigt (α statt ICC), Zeile berichtigt",
+    "begruendung": "Quotient C/(2A) kommt in der Quelle nicht vor. Bei im Mittel 5,6 Würfen in Serie A (Tab. 1) ist ein Wurf rund ein Sechstel des Bezugswerts."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "flags-submax",
+   "datei": "src/domain/flags.ts",
+   "zeile": 50,
+   "konstante": "SUBMAXIMAL_RPE",
+   "wert": "8",
+   "einheit": "RPE 1-10",
+   "verwendung": "Test mit RPE unter 8 gilt als nicht ausbelastet (auch dataQuality.ts).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle im Code; keine gezielte Suche.",
+   "vorschlag": "Eine gemeinsame Konstante; Text neutral fassen («RPE unter 8 angegeben, vielleicht nicht ausbelastet») und als Festlegung kennzeichnen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Messung wird als eingeschränkt markiert.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Fundstellen ergänzt",
+    "begruendung": "Bestätigt. Dem Nutzer wird «RPE unter 8: nicht ausbelastet» als Tatsache gezeigt. Die Zahl steht doppelt (flags.ts:50, dataQuality.ts:26) und entscheidet mit, welche Messung in den Erhalt eingeht (durability.ts:121)."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "insights-luecke",
+   "datei": "src/domain/insights.ts",
+   "zeile": 49,
+   "konstante": "AXIS_GAP_THRESHOLD; >=3 Achsen; Evidenz >=3 'strong', 2 'moderate' (60-61); 2 Testvorschläge",
+   "wert": "10; 3; 3/2",
+   "einheit": "Punkte/Werte",
+   "verwendung": "Nennt Stärken-Schwächen-Lücke und Belegstärke.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle; 'strong' ab 3 Messungen überzeichnet die Belegstärke (change.ts verlangt 5 für ein Urteil).",
+   "vorschlag": "Statt «gut/eingeschränkt belegt» die Zahl der Messungen nennen; der Text `insights.basedOn` ist dafür schon vorhanden. 10 Punkte als Festlegung behalten.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Wort 'stark' ohne Grundlage.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Text am Bildschirm geprüft",
+    "begruendung": "Bestätigt: «gut belegt» erscheint ab drei Messungen (InsightsPanel.tsx:127, ReportScreen.tsx:464). Die 10 Punkte sind im Text offengelegt, die Belegstufen nicht."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "insights-retest",
+   "datei": "src/domain/insights.ts",
+   "zeile": 351,
+   "konstante": "DEFAULT_RETEST_INTERVAL_DAYS; RETEST_AFTER_DAYS (164)",
+   "wert": "90; 120",
+   "einheit": "Tage",
+   "verwendung": "Wann neu testen vorgeschlagen wird.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Kommentar behauptet, 90 Tage reichten, damit Änderung größer als Rauschen ist - unbelegt. Drei Abstände (42/90/120) nebeneinander.",
+   "vorschlag": "Halbsatz zur Messstreuung in Kommentar und Text streichen (8 Sprachen), «Voreinstellung dieser App» behalten. Vereinheitlichung der Abstände ist ein Produktentscheid.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Unbelegte Begründung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Umfang berichtigt",
+    "begruendung": "Bestätigt und nicht nur im Kommentar: insights.nextBasis.last_assessment sagt dem Nutzer, der Abstand sei so gewählt, dass eine Veränderung «grösser … als die Messstreuung» entstehen könne. Dafür gibt es keinen Beleg; die Kennzeichnung als Voreinstellung steht daneben."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "referenceSelection-stufen",
+   "datei": "src/domain/referenceSelection.ts",
+   "zeile": 23,
+   "konstante": "RATING_THRESHOLDS",
+   "wert": "97.7 / 84.1 / 50 / 15.9",
+   "einheit": "Perzentil",
+   "verwendung": "Vergibt «Elite», «sehr gut», «gut», «durchschnittlich», «schwach».",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Zahlen entsprechen z = +2, +1, 0, -1 der Normalverteilung; die Wörter sind App-Setzung. «Elite» relativ zu einer Bevölkerungsreferenz ist keine Aussage über Leistungssport.",
+   "vorschlag": "Schwellen behalten. Produktentscheid: «Elite» bei Bevölkerungsreferenzen anders benennen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Wortwahl prägt das Urteil; der Hinweis steht nicht an jeder Stelle.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Grund ergänzt",
+    "begruendung": "Die Setzung ist auf dem Ergebnisbildschirm offengelegt (rating.caveat, ResultScreen.tsx:258), auf Übersicht und Vergleichszeile steht nur das Wort. Umbenennung ist Produktentscheid."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "plan-budget",
+   "datei": "src/domain/trainingPlan.ts",
+   "zeile": 28,
+   "konstante": "HIGH_INTENSITY_BUDGET / DEFAULT_FREQUENCY / DEFAULT_BLOCK_WEEKS / MIN_MEASUREMENTS; Nachbartag-Sperre (140,192)",
+   "wert": "3 / 1 / 6 / 2",
+   "einheit": "Einheiten/Wochen",
+   "verwendung": "Begrenzt harte Einheiten je Woche und deren Nachbarschaft zu harten Runden.",
+   "art": "grenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Laut Code Produktentscheidung; Abstandsregel zum Kombinationstraining dort ohne Quelle. Keine gezielte Suche.",
+   "vorschlag": "Zahlen behalten als Festlegung hinter dem Vorschauschalter; den Literaturverweis im Kommentar mit Quelle belegen oder streichen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Planregel ohne Quelle (harte Regel 11).",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Kennzeichnung berichtigt",
+    "begruendung": "trainingPlan.ts:15-25 erklärt die Regeln ausdrücklich zu Produktentscheidungen und zum Teil der fachlichen Prüfung. Offen bleibt der Verweis auf eine nicht genannte «Concurrent-Training-Literatur» (Regel 6)."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "coach-testalter",
+   "datei": "src/data/coachSettings.ts",
+   "zeile": 29,
+   "konstante": "DEFAULT_TEST_MAX_AGE_DAYS / MAX_REQUIRED_TESTS (42); testMaxAge 14-730",
+   "wert": "120; 6",
+   "einheit": "Tage; Tests",
+   "verwendung": "Ab wann ein Test als veraltet gilt; Zahl der Pflichttests.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Begründung im Code (Planlängen 8-12 Wochen) ist keine Quelle für die Haltbarkeit eines Testwerts; Vorlagen sind meist 6 Wochen lang.",
+   "vorschlag": "als Festlegung kennzeichnen (ist einstellbar)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Einstellbar und als Festlegung bezeichnet.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit herabgestuft",
+    "begruendung": "Im Code als Produktfestlegung begründet und in der Oberfläche einstellbar (14–730 Tage)."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "messfehler-festlegungen",
+   "datei": "src/data/measurementError.ts",
+   "zeile": 39,
+   "konstante": "Alter = Mittel der Quelle ± 2 SD; nur zweitgelesene Werte; minEarlier 2 bzw. 1; Stufenzuordnung",
+   "wert": "±2 SD; 2; 1",
+   "einheit": "SD / Messungen",
+   "verwendung": "Wann ein veröffentlichter Messfehler ein Urteil trägt.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Nur die Festlegungen geprüft, nicht die Literaturwerte.",
+   "vorschlag": "behalten, als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Regel ist eng.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "observations-feldgrenzen",
+   "datei": "src/data/observations.ts",
+   "zeile": 85,
+   "konstante": "Grenzen der Messgrößen (CK 10–50000, HRV 1–300, Ruhepuls 25–120, Fett 2–60 %, fettfreie Masse 20–120 kg, u. a.)",
+   "wert": "diverse",
+   "einheit": "diverse",
+   "verwendung": "Eingabeprüfung Labor-/Körperwerte.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Keine Deutung; fettfreie Masse <20 kg (kleine Kinder) wäre gesperrt.",
+   "vorschlag": "Behalten.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Plausibilität.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "progression-2for2",
+   "datei": "src/data/progressionRules.ts",
+   "zeile": 40,
+   "konstante": "repsOverTarget / consecutiveSessions",
+   "wert": "2 / 2",
+   "einheit": "Wdh. / Einheiten",
+   "verwendung": "Schlägt Lasterhöhung vor.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Verweis auf NSCA-Lehrbuch (4. Aufl.), Volltext laut Code nicht geprüft, 'unreviewed'; hier auch nicht gelesen.",
+   "vorschlag": "Fundstelle im Lehrbuch nachprüfen (dann sekundär/Lehrbuch)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Quelle und Prüfstatus sichtbar.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit herabgestuft",
+    "begruendung": "Der Nutzer liest Quelle und «Fachlich noch nicht geprüft» (setlog.progression.source). Das entspricht Regel 11."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "references-perzentilklemme",
+   "datei": "src/data/references.ts",
+   "zeile": 412,
+   "konstante": "Perzentil-Klemme",
+   "wert": "1–99",
+   "einheit": "Perzentil",
+   "verwendung": "Begrenzt Modellperzentile aus Mittelwert/SD.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Übliche Darstellung; Normalverteilung ist angenommen, im Code so benannt.",
+   "vorschlag": "Behalten.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Als Modell gekennzeichnet (≈P).",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testBatteries-dauer",
+   "datei": "src/data/testBatteries.ts",
+   "zeile": 222,
+   "konstante": "MINUTES_PER_TEST und durationMinutes 90–150 (ab Z. 46)",
+   "wert": "15; 90–150",
+   "einheit": "min",
+   "verwendung": "Zeigt geschätzte Dauer.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Im Code als Grobwert benannt.",
+   "vorschlag": "Durch Bausteinrechnung (Dauer-Auftrag) ersetzen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Planungswert.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalog-feldgrenzen",
+   "datei": "src/data/testCatalog*.ts",
+   "zeile": 0,
+   "konstante": "übrige Feldgrenzen (HF 30–240 bzw. 80–240, RPE 1–10, Zeiten, Distanzen, Wiederholungen)",
+   "wert": "diverse",
+   "einheit": "diverse",
+   "verwendung": "Eingabeprüfung.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Stichprobenhaft gesichtet (Cooper, 5 km, 2000 m Rudern, 1,5/2 Meilen): keine offensichtlich gesperrten üblichen Werte; HF-Untergrenze 80 bei Belastungsfeldern kann Betablocker-/Ausdauerfälle treffen.",
+   "vorschlag": "Behalten.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Plausibilität.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogDocument-swft",
+   "datei": "src/data/testCatalogDocument.ts",
+   "zeile": 69,
+   "konstante": "SWFT 3×30 s, 20 s Pause",
+   "wert": "30; 20",
+   "einheit": "s",
+   "verwendung": "Messvorschrift des SWFT.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Sensitivity of Field Tests for Assessment of Wrestlers Specific Fitness",
+     "autoren": "Marković u. a.",
+     "jahr": 2022,
+     "doi": "10.2478/hukin-2022-0069",
+     "url": "https://doi.org/10.2478/hukin-2022-0069",
+     "fundstelle": "Methods, Specific Wrestling Fitness Test",
+     "was_die_quelle_sagt": "Drei 30-s-Phasen, 20 s passive Pause, Suplex an Wurfpuppe.",
+     "wert_in_quelle": "30/20",
+     "geltung": "61 erwachsene Ringer",
+     "gelesen": "voll"
+    },
+    {
+     "titel": "Relation between VT1, VT2, and VO2max with the Special Wrestling Fitness Test in Youth Wrestlers",
+     "autoren": "Herrera-Valenzuela, Franchini, Valdés-Badilla, Ojeda-Aravena",
+     "jahr": 2023,
+     "doi": "10.3390/ijerph20032570",
+     "url": "https://doi.org/10.3390/ijerph20032570",
+     "fundstelle": "2.2 Procedures",
+     "was_die_quelle_sagt": "15/30/30 s, 10 s Pause, zwei Partner.",
+     "wert_in_quelle": "15/30/30; 10",
+     "geltung": "13 jugendliche Ringer",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Entspricht der Fassung Marković (dort Wurfpuppe mit Gewicht nach Körpermasse, nicht Partner). Andere Arbeiten nennen den SWFT mit 15/30/30 s und 10 s Pause; der Name ist also nicht eindeutig.",
+   "vorschlag": "Behalten mit Quelle; Variante und Puppe/Partner benennen; keine Werte der 15/30/30-Fassung übertragen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Vergleichswerte sind gesperrt; nur der Name ist mehrdeutig.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "specific wrestling fitness test SWFT protocol",
+     "Special Wrestling Fitness Test three periods throws rest intervals heart rate index wrestlers"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich für die Zeitstruktur; Protokollabweichung Puppe/Partner in beiden Lesungen",
+    "geaendert": "Dringlichkeit mittel → niedrig",
+    "begruendung": "Die Werte dieser Quelle sind im Code bereits gesperrt, eben wegen Puppe statt Partner (referencesBase.ts:36–38). Ein falscher Vergleich entsteht nicht; es bleibt die fehlende Benennung der Variante."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogDocument-bergab",
+   "datei": "src/data/testCatalogDocument.ts",
+   "zeile": 434,
+   "konstante": "exzentrische Belastung braucht mehrere Tage Erholung; nicht in der Wettkampfwoche",
+   "wert": "mehrere Tage",
+   "einheit": "Tage",
+   "verwendung": "Warnhinweis Bergablauf.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Vorsichtshinweis, nicht recherchiert.",
+   "vorschlag": "Behalten als Hinweis.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Schützend.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogLibrary-punch",
+   "datei": "src/data/testCatalogLibrary.ts",
+   "zeile": 204,
+   "konstante": "punchPowerWkg 5–2000",
+   "wert": "5–2000",
+   "einheit": "W/kg",
+   "verwendung": "Plausibilitätsprüfung Schlagleistung.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Obergrenze prüft praktisch nichts; Untergrenze kann Anfängerwerte je nach Messsystem ausschließen.",
+   "vorschlag": "Einheit/Spanne mit Gerätebezug prüfen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Ohne Norm.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogLibrary-vo2",
+   "datei": "src/data/testCatalogLibrary.ts",
+   "zeile": 227,
+   "konstante": "vo2max 15–95",
+   "wert": "15–95",
+   "einheit": "ml/kg/min",
+   "verwendung": "Plausibilitätsprüfung.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Sehr niedrige (klinische) und extreme Spitzenwerte könnten außerhalb liegen; nicht recherchiert.",
+   "vorschlag": "Behalten oder leicht weiten.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Randfälle.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testCatalogSport-ftp",
+   "datei": "src/data/testCatalogSportSpecific.ts",
+   "zeile": 500,
+   "konstante": "FTP = 95 % der 20-min-Leistung, «etablierte Feldschätzung der Schwellenleistung» (auch testProcedureLibrary Z. 518)",
+   "wert": "95",
+   "einheit": "%",
+   "verwendung": "Berechnet FTP.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Maximal Lactate Steady State Versus the 20-Minute Functional Threshold Power Test in Well-Trained Individuals",
+     "autoren": "Inglis, Iannetta, Passfield, Murias",
+     "jahr": 2020,
+     "doi": "10.1123/ijspp.2019-0214",
+     "url": "https://doi.org/10.1123/ijspp.2019-0214",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "FTP95 unterscheidet sich von MLSS; Änderungen durch Training wurden nicht abgebildet.",
+     "wert_in_quelle": "93.1 (5.1) %",
+     "geltung": "18 gut trainierte Erwachsene",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Als Definition etabliert, aber FTP95 lag im Mittel über der Leistung am maximalen Laktat-Steady-State (MLSS = 93.1 % von FTP95, große Streuung).",
+   "vorschlag": "Behalten; «Schwellenleistung» im Kurztext durch «FTP» ersetzen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Einschränkung steht bereits dabei.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "Functional threshold power 95% 20 min validity systematic review",
+     "functional threshold power individual limits of agreement maximal lactate steady state 20-min"
+    ]
+   },
+   "formelregister": "ftp_watt",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Zweitlesung «teilweise»; Zahlen gleich (93,1 ± 5,1 %)",
+    "geaendert": "Dringlichkeit mittel → niedrig; Urteil präzisiert",
+    "begruendung": "Der Text sagt «Kein Laborwert», und das Formelregister nennt die Einschränkung samt Übereinstimmungsgrenzen. Die 95 % sind die Definition der FTP, falsch ist sie nicht."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testProcedure-pause1rm",
+   "datei": "src/data/testProcedure.ts",
+   "zeile": 257,
+   "konstante": "3 bis 5 Minuten Pause; 3–5 bzw. 6 Einzelversuche (auch protocolV1 Z. 86)",
+   "wert": "3–5 min; 5/6 Versuche",
+   "einheit": "min, Versuche",
+   "verwendung": "Ablauf des 1RM-Tests.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Test–Retest Reliability of the One-Repetition Maximum (1RM) Strength Assessment: a Systematic Review",
+     "autoren": "Grgic, Lazinica, Schoenfeld, Pedisic",
+     "jahr": 2020,
+     "doi": "10.1186/s40798-020-00260-z",
+     "url": "https://doi.org/10.1186/s40798-020-00260-z",
+     "fundstelle": "Ergebnisse (Aufwärm- und Testprotokolle); Tabelle 1",
+     "was_die_quelle_sagt": "3 bis 8 Versuche je Sitzung, 1 bis 5 min Pause zwischen den Versuchen.",
+     "wert_in_quelle": "3–8 Versuche; 1–5 min",
+     "geltung": "32 Studien, n=1595; nur 1RM",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "3–5 min und 3–6 Versuche liegen innerhalb der in Studien verwendeten 1–5 min und 3–8 Versuche. Die engere Vorgabe ist Wahl der App.",
+   "vorschlag": "Behalten mit Quelle (als Praxis, nicht Norm).",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Verbreitete Praxis.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "1RM test reliability systematic review warm-up rest interval"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Zweitlesung «teilweise», weil die Quelle nur berichtet, nicht empfiehlt",
+    "geaendert": "Fundstelle und Versuchszahl nachgetragen",
+    "begruendung": "Wortlaut geprüft: 3 bis 8 Versuche, 1 bis 5 min Pause. App-Werte liegen innerhalb der berichteten Spanne; das ist Praxis der Studien, keine Vorgabe."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testProcedure-aufwaermsaetze",
+   "datei": "src/data/testProcedure.ts",
+   "zeile": 278,
+   "konstante": "8 leicht, 5 mittel, 3 schwer, 1 nahe Maximum",
+   "wert": "8/5/3/1",
+   "einheit": "Wdh.",
+   "verwendung": "Aufwärmschema 1RM.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Kommentar nennt «übliches Vorgehen», ohne Quelle; kein Lehrbuch gelesen.",
+   "vorschlag": "Als Beispiel der App formulieren.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "«etwa» steht dabei.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testProcedure-sprung-agility-lauf",
+   "datei": "src/data/testProcedure.ts",
+   "zeile": 378,
+   "konstante": "30 s (Sprung), 3 min (Agilität), 10–15 min Einlaufen (Z. 416/448), 3–5 Probesprünge",
+   "wert": "30 s; 3 min",
+   "einheit": "s, min",
+   "verwendung": "Ablaufvorschriften.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Kein origin; nicht recherchiert über die Sprintsuche hinaus.",
+   "vorschlag": "Als Festlegung kennzeichnen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Praxisvorgaben.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "testProcedure-20cm",
+   "datei": "src/data/testProcedure.ts",
+   "zeile": 433,
+   "konstante": "20 cm Aufbaufehler verschiebt die Zeit deutlich",
+   "wert": "20",
+   "einheit": "cm",
+   "verwendung": "Begründet Massband-Aufbau.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Effektgröße nicht belegt; hängt von Parcours und Tempo ab.",
+   "vorschlag": "«deutlich» streichen oder ohne Zahl formulieren.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Aufbauhinweis.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "trainingRules-rst",
+   "datei": "src/data/trainingRules.ts",
+   "zeile": 81,
+   "konstante": "rst_30m",
+   "wert": "3×6×30 m, 2/Woche, 6 Wochen, Pause 0–60 s",
+   "einheit": "Einheiten, Wochen, %",
+   "verwendung": "Vorschau-Trainingsregel (review: unreviewed).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "The Effects of Repeated-Sprint Training on Physical Fitness and Physiological Adaptation in Athletes",
+     "autoren": "Thurlow u. a.",
+     "jahr": 2023,
+     "doi": "10.1007/s40279-023-01959-1",
+     "url": "https://doi.org/10.1007/s40279-023-01959-1",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "3×6×30 m zweimal pro Woche 6 Wochen; Sprints <=10 s, Pause <=60 s; 14–35 Jahre.",
+     "wert_in_quelle": "3×6×30; 2; 6",
+     "geltung": "trainierte Athleten",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Stimmt mit Abstract; Untergrenze 0 s ist rein technisch.",
+   "vorschlag": "Behalten; 60 s als Grenze der eingeschlossenen Studien benennen, Jahreszahl angleichen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Werte stimmen. In der Auslieferung ist die Vorschau eingeschaltet (netlify.toml:22), die Regel erreicht also Nutzer, gekennzeichnet als «Fachlich noch nicht geprüft».",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich; Zweitlesung ergänzt: Referenzprogramm der Analyse, Jahr prüfen",
+    "geaendert": "Dringlichkeitsgrund und Vorschlag ergänzt",
+    "begruendung": "DOI-Auskunft: online 2023, die App nennt 2024. 60 s ist Einschlussgrenze der Studien, keine Vorgabe."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "trainingRules-kraft",
+   "datei": "src/data/trainingRules.ts",
+   "zeile": 115,
+   "konstante": "max_strength_80",
+   "wert": ">=80 %, 2–3 Sätze, 2/Woche",
+   "einheit": "Einheiten, Wochen, %",
+   "verwendung": "Vorschau-Trainingsregel (review: unreviewed).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "ACSM Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults",
+     "autoren": "Currier u. a.",
+     "jahr": 2026,
+     "doi": "10.1249/MSS.0000000000003897",
+     "url": "https://doi.org/10.1249/MSS.0000000000003897",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Kraft: >=80 % 1RM, 2–3 Sätze, >=2 Einheiten/Woche; Power: 30–70 % 1RM, <=24 Wdh.×Sätze.",
+     "wert_in_quelle": "80; 2–3; 2; 30–70; 24",
+     "geltung": "gesunde Erwachsene >=18",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Stimmt. Obergrenze 100 % ist technisch.",
+   "vorschlag": "Werte behalten. Einschränkung «Reihenfolge legt die Quelle nicht fest» berichtigen: Die Quelle nennt Krafttraining zu Beginn der Einheit.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Dosis stimmt, nur ein Nebensatz weicht ab. In der Auslieferung ist die Vorschau eingeschaltet (netlify.toml:22), die Regel erreicht also Nutzer, gekennzeichnet als «Fachlich noch nicht geprüft».",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeitsgrund berichtigt",
+    "begruendung": "Werte im Volltext bestätigt. «Zu Beginn der Einheit» und voller Bewegungsumfang nennt die Quelle zusätzlich; die Regel sagt dagegen, die Reihenfolge lege die Quelle nicht fest."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "trainingRules-plyo",
+   "datei": "src/data/trainingRules.ts",
+   "zeile": 178,
+   "konstante": "plyo_combat",
+   "wert": "2–3/Woche, 4–12 Wochen, 1 Trainingsjahr",
+   "einheit": "Einheiten, Wochen, %",
+   "verwendung": "Vorschau-Trainingsregel (review: unreviewed).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "A Systematic Review with Meta-Analysis on the Effects of Plyometric-Jump Training on the Physical Fitness of Combat Sport Athletes",
+     "autoren": "Ojeda-Aravena u. a.",
+     "jahr": 2023,
+     "doi": "10.3390/sports11020033",
+     "url": "https://doi.org/10.3390/sports11020033",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "4–12 Wochen, 2–3 Einheiten/Woche.",
+     "wert_in_quelle": "4–12; 2–3",
+     "geltung": "Kampfsportler, überwiegend jung/männlich",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Häufigkeit und Dauer stimmen; 1 Trainingsjahr ist Festlegung.",
+   "vorschlag": "Dosis behalten; Trainingsjahr als Festlegung kennzeichnen; Einstufung «direkt» für Judo und Ringen fachlich prüfen lassen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Dosis stimmt. In der Auslieferung ist die Vorschau eingeschaltet (netlify.toml:22), die Regel erreicht also Nutzer, gekennzeichnet als «Fachlich noch nicht geprüft».",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich; Zweitlesung ergänzt: sportartspezifischer Effekt in der Hauptanalyse nicht signifikant (0,35; p = 0,206)",
+    "geaendert": "Dringlichkeitsgrund und Vorschlag ergänzt",
+    "begruendung": "Dosis im Volltext bestätigt. «Direkt» für Judo und Ringen ist schwach gestützt."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "workout-vergessen",
+   "datei": "src/domain/activeWorkout.ts",
+   "zeile": 63,
+   "konstante": "FORGOTTEN_HOURS; LONG_SESSION_BUFFER_MIN (80); Höchstplan 24 h",
+   "wert": "3; 60",
+   "einheit": "h; min",
+   "verwendung": "Rückfrage bei offen gebliebenem Training.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Laut Code Produktentscheidung; Kommentar 'typisch bis zu einer halben Stunde länger' ist unbelegt.",
+   "vorschlag": "Behauptung streichen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "adaptation-stufen",
+   "datei": "src/domain/adaptation.ts",
+   "zeile": 25,
+   "konstante": "±10/20/30; >=3 Tage, >=2 Rückmeldungen in 14 Tagen; Mittel <=2 -> +10, >=4 -> -10; Schmerz -10 (41-49,86-104)",
+   "wert": "10/20/30",
+   "einheit": "% (Wunschstufe)",
+   "verwendung": "Schlägt Anpassung vor: ±10 RPE±1, ±20 Sätze±1, ±30 Sätze±2.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Produktentscheidung laut Code, in der Oberfläche erklärt. Keine Quelle für die Stufen und die Mittelwertgrenzen 2 und 4.",
+   "vorschlag": "Behalten; als Festlegung kennzeichnen. Umbenennung in «leicht/mittel/deutlich» wäre ein Produktentscheid.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "In der Oberfläche erklärt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Abgleich berichtigt, Dringlichkeit herabgestuft",
+    "begruendung": "Der Vorwurf, die Prozentzahl täusche eine Dosierung vor, ist verworfen: adapt.manualNote erklärt sie als «Wunsch, kein Multiplikator» samt Zuordnung. Ergänzt: Bei reinen Dauereinheiten wirkt sie tatsächlich als Prozent (adaptation.ts:110)."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "analytics-trend",
+   "datei": "src/domain/analytics.ts",
+   "zeile": 75,
+   "konstante": "MIN_TREND_POINTS; Urteil ab 5 Tagen",
+   "wert": "3; 5",
+   "einheit": "Messungen",
+   "verwendung": "Trendsteigung bzw. Urteil.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Urteil folgt change.ts.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "analytics-qualitaet",
+   "datei": "src/domain/analytics.ts",
+   "zeile": 331,
+   "konstante": "RECENCY_FULL_DAYS / ZERO; vier Teile gleich gewichtet; balance = 100 - Spannweite",
+   "wert": "90 / 540; 1:1:1:1",
+   "einheit": "Tage",
+   "verwendung": "Datenqualitäts- und Balancewert.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung; der Kommentar spricht von Monaten, Werte sind Tage.",
+   "vorschlag": "Kommentar berichtigen; Grenzen als Festlegung kennzeichnen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Datenlage-Kennzahl, keine Leistungsaussage.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit herabgestuft",
+    "begruendung": "Bestätigt: Der Kommentar in analytics.ts:330 sagt «Monate», die Werte sind Tage. Die Funktion liefert ihre vier Bestandteile offen mit; Gleichgewichtung ist im Code begründet."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "change-regel",
+   "datei": "src/domain/change.ts",
+   "zeile": 48,
+   "konstante": "MIN_POINTS_FOR_ERROR / MIN_POINTS_FOR_VERDICT / COMPARISON_WINDOW",
+   "wert": "4 / 5 / 4",
+   "einheit": "Werte",
+   "verwendung": "Ab wann 'besser/schlechter' geurteilt wird.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Konsistent mit t-Grenze auf wenigen Freiheitsgraden; 4 und 5 sind Festlegung.",
+   "vorschlag": "behalten, als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Regel ist konservativ.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "change-faktor",
+   "datei": "src/domain/change.ts",
+   "zeile": 60,
+   "konstante": "DETECTION_FACTOR; 1,96·SEM·√(1+1/n) (196); t0,975",
+   "wert": "2,77; 1,96",
+   "einheit": "Faktor",
+   "verwendung": "Nachweisgrenze für Änderungen.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Zweiseitig 5 % je Einzelvergleich; gilt nicht für viele parallele Prüfungen (siehe raceSim).",
+   "vorschlag": "behalten; Mehrfachprüfung dort lösen, wo mehrere Kennzahlen zugleich beurteilt werden (siehe racesim-floor)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Übliche Konvention.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "typical_error_percent",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "coach-duenn",
+   "datei": "src/domain/coach.ts",
+   "zeile": 62,
+   "konstante": "THIN_DATA_CONFIDENCE; MAX_BULK_NAMES (154)",
+   "wert": "60; 250",
+   "einheit": "Punkte",
+   "verwendung": "Markiert Athleten mit dünner Datenlage.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung (Einzelmessung ergibt 58).",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "coach-proof",
+   "datei": "src/domain/coachProof.ts",
+   "zeile": 91,
+   "konstante": "PROOF_WINDOW_DAYS",
+   "wert": "365",
+   "einheit": "Tage",
+   "verwendung": "Fenster des Nachweises.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "coach-empfehlung",
+   "datei": "src/domain/coachRecommend.ts",
+   "zeile": 56,
+   "konstante": "EVENT_PHASE_WEEKS; Trainingsalter <1 J. (218); Phasenstrafe 2; 2 Alternativen",
+   "wert": "12; 1; 2; 2",
+   "einheit": "Wochen/Jahre",
+   "verwendung": "Wählt Planempfehlung.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegungen.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Gründe werden angezeigt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "coach-today",
+   "datei": "src/domain/coachToday.ts",
+   "zeile": 92,
+   "konstante": "PRIORITY_LIMIT; Matrix 5/4; Gruppe ab 2 (116)",
+   "wert": "3; 5/4; 2",
+   "einheit": "Anzahl",
+   "verwendung": "Umfang der Übersicht.",
+   "art": "grenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Layout.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "cockpit-wellbeing",
+   "datei": "src/domain/cockpit.ts",
+   "zeile": 59,
+   "konstante": "sleepDropPct / energyDropPct / stressRisePct",
+   "wert": "15 / 15 / 25",
+   "einheit": "% gegen 28-Tage-Basis",
+   "verwendung": "Signale Schlaf, Energie, Stress.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Laut Code 'aus v4, Startwerte'; Prozent auf Ordinalskalen ist nicht belegt. Keine gezielte Literatursuche.",
+   "vorschlag": "Behalten als Festlegung. Später möglich: Vergleich gegen die eigene Streuung statt Prozent, weil Energie und Stress Stufenskalen sind (Produktentscheid).",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Offengelegt und einstellbar.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit herabgestuft",
+    "begruendung": "Die Oberfläche sagt offen, dass die Startwerte aus v4 stammen, «Parameter, keine Wahrheiten» sind und selbst eingestellt werden; ein Signal heiße «hinschauen, nicht handeln»."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "cockpit-gewicht",
+   "datei": "src/domain/cockpit.ts",
+   "zeile": 62,
+   "konstante": "weightChangePctWeek",
+   "wert": "1",
+   "einheit": "% Körpergewicht/Woche",
+   "verwendung": "Signal schnelle Gewichtsänderung; per Schalter deaktiviert (GEWICHTSTREND_SIGNAL_AKTIV=false, Zeile 55).",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Derzeit ohne Wirkung.",
+   "vorschlag": "vor Aktivierung Quelle beschaffen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Inaktiv.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "cockpit-adhaerenz",
+   "datei": "src/domain/cockpit.ts",
+   "zeile": 63,
+   "konstante": "adherenceBelow / minCompletenessPct",
+   "wert": "4 von 5; 70",
+   "einheit": "Skala; % von 14 Tagen",
+   "verwendung": "Signale geringe Umsetzung und dünne Daten.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung. Widerspruch: insightEngine meldet 'data_incomplete' erst unter 50 % (Zeile 436), Cockpit schon unter 70 %.",
+   "vorschlag": "auf eine Grenze vereinheitlichen und als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Beide Grenzen offengelegt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit herabgestuft, «Widerspruch» abgeschwächt",
+    "begruendung": "70 % ist eine einstellbare Vorgabe und steht als «gesetzte» Grenze im Satz; die 50 % des Hinweises sind dort ebenfalls genannt. Zwei Meldestufen, kein falsches Urteil."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "cockpit-fenster",
+   "datei": "src/domain/cockpit.ts",
+   "zeile": 84,
+   "konstante": "BASELINE_DAYS / RECENT_DAYS / MIN_RECENT / MIN_BASELINE; EFFECT_MIN_BEFORE/AFTER/WINDOW (194-196)",
+   "wert": "28/7/3/10; 4/2/28",
+   "einheit": "Tage / Werte",
+   "verwendung": "Bezugsfenster der Signale und Wirkungsbericht.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegungen. EFFECT_MIN_BEFORE 4 folgt change.ts.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Keine eigene Sachaussage.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "combined-tag",
+   "datei": "src/domain/combinedMetrics.ts",
+   "zeile": 21,
+   "konstante": "MAX_DAYS_APART",
+   "wert": "30",
+   "einheit": "Tage",
+   "verwendung": "Höchstabstand zweier Tests für verbundene Kennzahlen (z. B. Sprintreserve); CMJ/SJ verlangt laut Code denselben Tag.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung; keine gezielte Suche.",
+   "vorschlag": "als Festlegung kennzeichnen, Abstand anzeigen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Kennzahl aus zwei Zeitpunkten.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "communityCohort-mindestzahl",
+   "datei": "src/domain/communityCohort.ts",
+   "zeile": 166,
+   "konstante": "minSample (kein Vorgabewert)",
+   "wert": "—",
+   "einheit": "n",
+   "verwendung": "Unterdrückt Kohortenvergleich bei zu wenigen Beiträgen.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Bewusst ohne Zahl; nur Regel, keine Anzeige.",
+   "vorschlag": "Vor Einbau Mindestzahl begründen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Noch ohne Wirkung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "dataQuality-ausreisser",
+   "datei": "src/domain/dataQuality.ts",
+   "zeile": 115,
+   "konstante": "3·SD und RELATIVE_OUTLIER_FLOOR, mind. 3 Vorwerte",
+   "wert": "3 SD; 25 %; 3",
+   "einheit": "SD, Anteil",
+   "verwendung": "Markiert Werte zum Prüfen.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "3 SD ist Konvention, 25 % und 3 Vorwerte sind App-Setzung; nichts wird gelöscht.",
+   "vorschlag": "Als Festlegung behalten.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Nur Prüfhinweis.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "development-wochen",
+   "datei": "src/domain/development.ts",
+   "zeile": 36,
+   "konstante": "DEVELOPMENT_WEEKS",
+   "wert": "12",
+   "einheit": "Wochen",
+   "verwendung": "Anzeigefenster der Wochenzählung.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Anzeigewahl.",
+   "vorschlag": "Behalten.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Darstellung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "diagnosticProfile-rang",
+   "datei": "src/domain/diagnosticProfile.ts",
+   "zeile": 94,
+   "konstante": "Punkte +3/+1/+2/+1/-2; START 3",
+   "wert": "3",
+   "einheit": "Punkte, Tests",
+   "verwendung": "Wählt empfohlene Starttests.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Sortierheuristik.",
+   "vorschlag": "Als Festlegung behalten.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Keine Behauptung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "durability-min-baseline",
+   "datei": "src/domain/durability.ts",
+   "zeile": 41,
+   "konstante": "DURABILITY_MIN_BASELINE",
+   "wert": "4 (plus 2 jüngste)",
+   "einheit": "Messungen",
+   "verwendung": "Ab 4 früheren und 2 neuen Punkten wird geurteilt; raceSim nutzt dieselbe 4 für Stationen.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Entspricht MIN_POINTS_FOR_ERROR in change.ts (Streuung aus Differenzen); bei n=4 nur ca. 2,25 Freiheitsgrade, Grenze weit. Keine fachliche Quelle für 4.",
+   "vorschlag": "als Festlegung kennzeichnen (behalten)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Nur Freigabeschwelle; die weite Grenze schützt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "durability_retention_pct",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "durability-runden-hyrox",
+   "datei": "src/domain/durability.ts",
+   "zeile": 154,
+   "konstante": "Mindestrunden / Lauf 1-2 gegen 7-8",
+   "wert": "3 Runden; je 2 Läufe",
+   "einheit": "Runden/Läufe",
+   "verwendung": "Welche Werte Anfang und Ende bilden.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle; einleuchtende Festlegung.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Kein eigenes Urteil.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "durability_retention_pct",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "durability-confidence",
+   "datei": "src/domain/durability.ts",
+   "zeile": 246,
+   "konstante": "confidence / cooldownDays",
+   "wert": "0,8 ab 8 Punkten, sonst 0,6; 28 Tage",
+   "einheit": "Anteil / Tage",
+   "verwendung": "Rang und Wiederholsperre der Hinweise (gleich in raceSim.ts 178-218; dort 0,8 ab 6 früheren Simulationen).",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle möglich; reine Rangordnung.",
+   "vorschlag": "als Festlegung der App kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Keine Wahrscheinlichkeitsaussage im Text belegt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "projection",
+   "datei": "src/domain/formProjection.ts",
+   "zeile": 69,
+   "konstante": "MAX_HORIZON_FACTOR / DAYS; 95-%-Vorhersageintervall",
+   "wert": "2 / 365",
+   "einheit": "Faktor/Tage",
+   "verwendung": "Begrenzt die Fortschreibung.",
+   "art": "grenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Deckel ist Festlegung; 95 % Konvention.",
+   "vorschlag": "behalten, als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "run_form_banister",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "groupCompare-fenster",
+   "datei": "src/domain/groupCompare.ts",
+   "zeile": 27,
+   "konstante": "COMPARABLE_WINDOW_DAYS",
+   "wert": "180",
+   "einheit": "Tage",
+   "verwendung": "Warnt beim Gruppenvergleich vor zeitlich weit auseinanderliegenden Messungen.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle.",
+   "vorschlag": "Als Festlegung behalten.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Nur Vorbehaltshinweis.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "groupHeatmap-muster",
+   "datei": "src/domain/groupHeatmap.ts",
+   "zeile": 68,
+   "konstante": "PATTERN_MIN_ATHLETES / SHARE",
+   "wert": "4; 0.5",
+   "einheit": "Athleten, Anteil",
+   "verwendung": "Nennt eine Achse ein Gruppenmuster.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Im Code als Produktentscheidung benannt; Methode wird angezeigt.",
+   "vorschlag": "Behalten als Festlegung.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Offengelegt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "groupStats-quartile",
+   "datei": "src/domain/groupStats.ts",
+   "zeile": 20,
+   "konstante": "MIN_FOR_SPREAD; lineare Quantile",
+   "wert": "4",
+   "einheit": "Werte",
+   "verwendung": "Zeigt Quartile erst ab 4 Werten.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Lineare Interpolation ist eine gängige Quantilmethode; 4 ist Setzung.",
+   "vorschlag": "Behalten.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Rein beschreibend.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "engine-konfidenz",
+   "datei": "src/domain/insightEngine.ts",
+   "zeile": 154,
+   "konstante": "confidence 0,9/0,6/0,3 u. a.; cooldown 3-30 Tage",
+   "wert": "0,9/0,6/0,3",
+   "einheit": "Anteil/Tage",
+   "verwendung": "Rangfolge und Wiederholsperre.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Reine Rangordnung.",
+   "vorschlag": "als Festlegung kennzeichnen; nicht als Wahrscheinlichkeit zeigen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "engine-fenster",
+   "datei": "src/domain/insightEngine.ts",
+   "zeile": 224,
+   "konstante": "Qualität 60 Tage; Bestleistung 14 (260); Regression ab 6 Werten, letzte 2 (309-313); Marker >=2 (379); 3 von 4 Tagen (404)",
+   "wert": "60/14/6/2/3",
+   "einheit": "Tage/Werte",
+   "verwendung": "Auslöser der Hinweise.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegungen; die Rückgang-Regel prüft richtig gegen die eigene Nachweisgrenze (change.ts).",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Urteil ist abgesichert.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "engine-unvollstaendig",
+   "datei": "src/domain/insightEngine.ts",
+   "zeile": 436,
+   "konstante": "pct >= 50; ab 14 Tagen",
+   "wert": "50",
+   "einheit": "% von 14 Tagen",
+   "verwendung": "Hinweis lückenhafte Daten.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Abweichend vom Cockpit (70 %).",
+   "vorschlag": "Als Festlegung kennzeichnen; Vereinheitlichung mit dem Cockpit ist ein Produktentscheid.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Offengelegt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit herabgestuft",
+    "begruendung": "Text nennt die Grenze («Unter der Hälfte …»). Siehe cockpit-adhaerenz."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "load-wochen",
+   "datei": "src/domain/load.ts",
+   "zeile": 90,
+   "konstante": "Wochenänderung >=3 Tage; übliche Woche = Mittel 4 Vorwochen, >=2 (101-102); Monotonie >=5 Tage (113)",
+   "wert": "3; 4/2; 5",
+   "einheit": "Tage/Wochen",
+   "verwendung": "Voraussetzungen für Änderung, Spitze, Monotonie.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung; die Kennzahlen selbst prüft das Formelregister.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "load_monotony",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "load-fenster",
+   "datei": "src/domain/load.ts",
+   "zeile": 136,
+   "konstante": "Fenster 7/28/90; minSample 3/10/30; Ziel 80 %; 12 Wochen",
+   "wert": "3/10/30",
+   "einheit": "Tage",
+   "verwendung": "Ab wann Lastsummen gezeigt werden.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Reine Summen.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "load-spike",
+   "datei": "src/domain/load.ts",
+   "zeile": 151,
+   "konstante": "LOAD_SPIKE_PCT",
+   "wert": "30",
+   "einheit": "% über üblicher Woche",
+   "verwendung": "Meldet Lastspitze.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Im Code 'Festlegung, vorläufig'.",
+   "vorschlag": "siehe Register",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Offengelegt, ohne Risikobehauptung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "load_spike",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit herabgestuft",
+    "begruendung": "Die Belastungsseite nennt die Grenze als die von KYDON und schließt eine Risikoaussage aus; Register führt sie als vorläufig."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "metric-confidence",
+   "datei": "src/domain/metricContract.ts",
+   "zeile": 66,
+   "konstante": "0,7 / 0,4; Vollständigkeit < 0,7 (138)",
+   "wert": "0,7 / 0,4",
+   "einheit": "Anteil",
+   "verwendung": "Stufe HIGH/MEDIUM und Warnung.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Darstellungsstufe.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "nexttest",
+   "datei": "src/domain/nextTest.ts",
+   "zeile": 69,
+   "konstante": "DEFAULT_RETEST_DAYS; Gewichte 3/2,5/2,5/2/1; Bonus <=1,5 (175); frisch < Intervall/2; Labor -2",
+   "wert": "42",
+   "einheit": "Tage",
+   "verwendung": "Reiht den nächsten Test.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Reine Reihungsgewichte.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "own-adaptation",
+   "datei": "src/domain/ownAdaptation.ts",
+   "zeile": 57,
+   "konstante": "OWN_CAP_PCT; Sätze 1-20, Wdh. 1-100, Dauer 1-600",
+   "wert": "30",
+   "einheit": "%",
+   "verwendung": "Deckel für eigene Anpassungen.",
+   "art": "grenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Sicherheitsdeckel.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "assessment-dixon",
+   "datei": "src/domain/performanceAssessment.ts",
+   "zeile": 138,
+   "konstante": "DIXON_Q95_N4",
+   "wert": "0,829",
+   "einheit": "Q-Wert",
+   "verwendung": "Markiert einen auffälligen Wert unter vier Vergleichsmessungen.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Appendix: Critical Values for Dixon's Q-Test (Lehrbuch, LibreTexts, nach Rorabacher 1991, doi 10.1021/ac00002a010)",
+     "autoren": "Harvey (Lehrbuch)",
+     "jahr": 2021,
+     "doi": null,
+     "url": "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_(Harvey)/16%3A_Appendix/16.06%3A_Critical_Values_for_Dixon's_Q-Test",
+     "fundstelle": "Tabelle n=4, 95 %",
+     "was_die_quelle_sagt": "Kritischer Wert",
+     "wert_in_quelle": "0,829",
+     "geltung": "Ausreißertest für einen verdächtigen Wert, Normalverteilung",
+     "gelesen": "sekundaer (Lehrbuchtabelle, in der Zweitlesung geöffnet)"
+    }
+   ],
+   "abgleich": "Stimmt mit der Q-Tabelle (n=4, 95 %). Original (Rorabacher) nicht gelesen.",
+   "vorschlag": "behalten mit Quelle",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Web-Suche",
+     "Crossref (DOI)"
+    ],
+    "suchbegriffe": [
+     "Dixon Q test critical value n=4 95% Rorabacher"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Wert und Vergleichsrichtung bestätigt; Lehrbuchtabelle, Original (Rorabacher 1991, DOI und Titel aufgelöst) nicht frei lesbar."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "assessment-stufen",
+   "datei": "src/domain/performanceAssessment.ts",
+   "zeile": 161,
+   "konstante": "Stufen 1/2/<5/>=5; Trend ab 3 (176)",
+   "wert": "1/2/3/5",
+   "einheit": "Messungen",
+   "verwendung": "Wortwahl der Bewertung je Datenlage.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Folgt change.ts.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "score-min-achsen",
+   "datei": "src/domain/performanceScore.ts",
+   "zeile": 37,
+   "konstante": "MIN_AXES_FOR_SCORE",
+   "wert": "3",
+   "einheit": "Achsen",
+   "verwendung": "Ab wann ein Gesamtwert erscheint.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "view-konfidenz",
+   "datei": "src/domain/performanceView.ts",
+   "zeile": 40,
+   "konstante": "70 / 40; COVERAGE_WINDOW_DAYS 548 (55); 3 letzte Änderungen",
+   "wert": "70/40; 548",
+   "einheit": "Punkte; Tage",
+   "verwendung": "Stufe HIGH/MODERATE/LOW und Abdeckungsfenster.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Darstellung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "progression-luecke",
+   "datei": "src/domain/progression.ts",
+   "zeile": 66,
+   "konstante": "PROGRESSION_MAX_GAP_DAYS; Schmerzfenster (80)",
+   "wert": "14; 14",
+   "einheit": "Tage",
+   "verwendung": "Sperrt Steigerung bei Pause oder Schmerz.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Vorsichtsfestlegung.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Wirkt nur bremsend.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "racesim-runden",
+   "datei": "src/domain/raceSim.ts",
+   "zeile": 154,
+   "konstante": "rounds.length < 3 / Lauf 1-2 vs 7-8",
+   "wert": "3; 2+2",
+   "einheit": "Runden/Läufe",
+   "verwendung": "Mindestzahl für Rundenabfall und Laufabfall.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle; Festlegung.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Reine Beschreibung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "referenceSelection-rang",
+   "datei": "src/domain/referenceSelection.ts",
+   "zeile": 256,
+   "konstante": "rank()",
+   "wert": "100/80/60; A30 B20 C10; +5/+2",
+   "einheit": "Punkte",
+   "verwendung": "Wählt die führende Referenz.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Reine Auswahlordnung, keine fachliche Aussage.",
+   "vorschlag": "Als Festlegung der App belassen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Keine Nutzerbehauptung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "season-checkpoints",
+   "datei": "src/domain/seasonPlan.ts",
+   "zeile": 42,
+   "konstante": "CHECKPOINT_WEEKS; Fenster ±7 Tage; max. 4 Tests (Formcheck 2)",
+   "wert": "12/6/2",
+   "einheit": "Wochen vor Wettkampf",
+   "verwendung": "Testtermine vor dem Wettkampf.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Kommentar stützt sich auf 42 Tage als Mindestabstand, ab dem ein zweiter Test etwas anderes misst - unbelegt.",
+   "vorschlag": "Begründung streichen, als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Nur Kommentar betroffen.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit herabgestuft",
+    "begruendung": "seasonPlan.ts:16-20 nennt die Abstände Produktentscheidungen. Unbelegt ist nur die Begründung im Kommentar; sie erreicht den Nutzer nicht. Zudem liegen zwischen 6 und 2 Wochen nur 28 Tage, weniger als die dort genannten 42."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "setlog-grenzen",
+   "datei": "src/domain/setLog.ts",
+   "zeile": 31,
+   "konstante": "Wdh. 300; Last 0-1000 kg; RIR 0-10; RPE 1-10; Dauer <=36000 s; Distanz <=100000 m",
+   "wert": "300 u. a.",
+   "einheit": "-",
+   "verwendung": "Eingabeprüfung.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Weite Grenzen gegen Tippfehler.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "setlog-rir5",
+   "datei": "src/domain/setLog.ts",
+   "zeile": 77,
+   "konstante": "RIR <= 5, sonst null",
+   "wert": "5",
+   "einheit": "Wdh. in Reserve",
+   "verwendung": "Höhere Plan-RIR werden beim Übernehmen verworfen.",
+   "art": "grenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Abweichend von der Eingabegrenze 0-10; keine Begründung.",
+   "vorschlag": "Grund dokumentieren oder angleichen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Nur Vorbelegung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "sportScores-uebrige",
+   "datei": "src/domain/sportScores.ts",
+   "zeile": 64,
+   "konstante": "SCORE_SCALES gripRelative/gripHang/fatigueDrop/paceRatio",
+   "wert": "0.4–1.0; 20–120 s; 40–5 %; 1.15–0.92",
+   "einheit": "kg/kg, s, %, Verhältnis",
+   "verwendung": "Skaliert Griff-, Ermüdungs- und Laufwerte auf 0–100; nur im Prüffall berechnet.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle; dieselbe Spanne für alle Geschlechter, Alter, Sportarten. fatigueDrop mischt Abfallmaße verschiedener Tests (Schlag, Tritt, Sätze).",
+   "vorschlag": "Vor einer Anzeige belegen oder die ungenutzte Rechnung entfernen (Produktentscheid).",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Keine Anzeige.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "grip_score / fight_endurance_score / run_economy_score",
+   "endurteil": {
+    "bestaetigt": false,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit hoch → niedrig",
+    "begruendung": "Dieselbe Datei, dieselbe Lage: gripScore, fightEnduranceScore und runEconomyScore haben keinen Aufrufer in der Oberfläche. Die Skalen bleiben unbelegt."
+   }
+  },
+  {
+   "gruppe": "kataloge",
+   "id": "sportScores-fightIndex",
+   "datei": "src/domain/sportScores.ts",
+   "zeile": 70,
+   "konstante": "SCORE_SCALES.fightIndex",
+   "wert": "16 -> 0 Punkte, 8 -> 100 (Kommentar: «sehr gut» bis «Weltklasse»)",
+   "einheit": "Index",
+   "verwendung": "Skaliert SJFT- oder SWFT-Index auf 0–100. Wird nur im Prüffall berechnet, kein Nutzer sieht das Ergebnis.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Meta-Analysis to Determine Normative Values for the Special Judo Fitness Test in Male Athletes",
+     "autoren": "Sterkowicz-Przybycień, Fukuda, Franchini",
+     "jahr": 2019,
+     "doi": "10.3390/sports7080194",
+     "url": "https://doi.org/10.3390/sports7080194",
+     "fundstelle": "Tabelle 3; Methoden",
+     "was_die_quelle_sagt": "Klassen aus Perzentilen: Excellent = oberste 5 % (Senioren Index <=10.47), Very poor = unterste 5 % (>=15.44).",
+     "wert_in_quelle": "10.47 / 15.44 (Senioren); 11.04 / 15.93 (Junioren)",
+     "geltung": "männliche Judoka, Senioren n=515, Junioren n=209",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Nein. In der Metaanalyse sind 16 schlechter als «very poor» und schon <=10.47 die besten 5 % der Senioren; 8 ist als «Weltklasse» nicht belegt. Ein Spitzenwert 10.47 ergibt nur etwa 69 Punkte, 15.44 etwa 7. Keine Trennung nach Geschlecht/Alter. Der SWFT wird mit derselben Spanne verrechnet, und das Minimum beider Indizes wird genommen, obwohl die App-SWFT-Zeitstruktur (3×30 s/20 s) eine andere ist.",
+   "vorschlag": "Kommentar Z. 69 berichtigen (16 ist laut Quelle «Very poor», nicht «sehr gut»). Vor einer Anzeige die Skala neu begründen und den SWFT nicht auf der SJFT-Skala rechnen; alternativ die ungenutzte Rechnung entfernen (Produktentscheid).",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Kein Aufruf außerhalb der Prüffälle; keine Anzeige.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "special judo fitness test classificatory table index normative judo athletes Franchini"
+    ]
+   },
+   "formelregister": "fight_endurance_score",
+   "endurteil": {
+    "bestaetigt": false,
+    "zweitlesung": "gleich (Zahlen und falsche Kommentarrichtung); Reichweite dort nicht geprüft",
+    "geaendert": "Dringlichkeit hoch → niedrig; Verwendung und Vorschlag berichtigt",
+    "begruendung": "Tabelle 3 nachgelesen, Rechenprobe: Index 10,47 → 69,1 und 15,44 → 7,0 Punkte. Aber sportScoresFor/fightEnduranceScore werden nur in tests/sport-scores.spec.ts aufgerufen, von keinem Bildschirm und keinem Speicherweg. Die Aussage «Zahl 0–100 erscheint als Urteil» ist widerlegt."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "target-ncdf",
+   "datei": "src/domain/targetValue.ts",
+   "zeile": 37,
+   "konstante": "Kommentar 'Beasley-Springer-Moro, Genauigkeit 4·10⁻⁴'; p_low",
+   "wert": "0,02425",
+   "einheit": "-",
+   "verwendung": "Umkehrung der Normalverteilung für Zielwerte.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "ltqnorm.h (Implementierung nach Acklam), Debian-Quellpaket imms",
+     "autoren": "Debian-Paket imms",
+     "jahr": 2017,
+     "doi": null,
+     "url": "https://sources.debian.org/src/imms/3.1.0~svn301-2/immscore/ltqnorm.h",
+     "fundstelle": "Kopfkommentar, laut Suchergebnis",
+     "was_die_quelle_sagt": "Koeffizienten und Fehlerschranke",
+     "wert_in_quelle": "< 1,15e-9",
+     "geltung": "Software-Wiedergabe des Verfahrens von Acklam; Koeffizienten stimmen überein",
+     "gelesen": "voll (Zweitlesung), nur Suchergebnis (Erstlesung)"
+    }
+   ],
+   "abgleich": "Die Koeffizienten im Code (a1=-39,6968...) sind die des Verfahrens von Acklam (Angabe in Implementierungen: relativer Fehler < 1,15e-9), nicht Beasley-Springer-Moro. Nur der Kommentar ist falsch, das Ergebnis nicht.",
+   "vorschlag": "Kommentar berichtigen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Kein Nutzerurteil betroffen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Web-Suche"
+    ],
+    "suchbegriffe": [
+     "Acklam inverse normal CDF coefficients"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich; Quelltext dort vollständig gelesen, Verfahren und Grenzen 0,02425 bestätigt",
+    "geaendert": "nein",
+    "begruendung": "Nachgerechnet: Die Funktion weicht auf dem zugelassenen Bereich höchstens 4·10⁻⁹ von der exakten Umkehrung ab. Falsch ist nur der Kommentar."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "target-anker",
+   "datei": "src/domain/targetValue.ts",
+   "zeile": 95,
+   "konstante": "Standard-Perzentilanker; Klemmung 0,0001-0,9999 (43)",
+   "wert": "10,25,50,75,90,99",
+   "einheit": "Perzentile",
+   "verwendung": "Interpolation zwischen Referenzankern.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Annahme, falls ein Eintrag keine Anker nennt.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "testday",
+   "datei": "src/domain/testDay.ts",
+   "zeile": 24,
+   "konstante": "MAX_PARTICIPANTS / MAX_GROUP_SIZE",
+   "wert": "250 / 6",
+   "einheit": "Personen",
+   "verwendung": "Grenzen Testtag.",
+   "art": "grenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Technisch-organisatorisch.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "training-e1rm-maxreps",
+   "datei": "src/domain/training.ts",
+   "zeile": 46,
+   "konstante": "E1RM_RELIABLE_MAX_REPS",
+   "wert": "10",
+   "einheit": "Wdh. + RIR",
+   "verwendung": "Darüber kein e1RM.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Prediction of One Repetition Maximum Strength From Multiple Repetition Maximum Testing and Anthropometry",
+     "autoren": "Reynolds, Gordon, Robergs",
+     "jahr": 2006,
+     "doi": "10.1519/r-15304.1",
+     "url": "https://doi.org/10.1519/r-15304.1",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Höchstens 10 Wiederholungen in linearen 1RM-Gleichungen",
+     "wert_in_quelle": "10",
+     "geltung": "70 Personen 18-69 J., Brust- und Beinpresse, Sätze bis zum Versagen",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Grenze 10 stimmt; Quelle prüfte Sätze bis zum Versagen an zwei Pressübungen, nicht Wdh.+geschätzte RIR.",
+   "vorschlag": "behalten mit Quelle (Geltung nennen)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Konservative Grenze.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Beide Lesungen finden die 10 im Schlusssatz des Abstracts. Die Übertragung auf Wdh. + geschätzte RIR und auf alle Übungen bleibt eine Erweiterung der App; der Kommentar im Code sagt das bereits."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "training-epley-rir",
+   "datei": "src/domain/training.ts",
+   "zeile": 62,
+   "konstante": "1 + (Wdh+RIR)/30; effort<=1",
+   "wert": "30",
+   "einheit": "Divisor",
+   "verwendung": "Schätzt e1RM je Satz; Grundlage für Blockvergleich.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve",
+     "autoren": "Zourdos et al.",
+     "jahr": 2016,
+     "doi": "10.1519/jsc.0000000000001049",
+     "url": "https://doi.org/10.1519/jsc.0000000000001049",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "RPE-Skala über Restwiederholungen (RPE 10 = 0 RIR, 9 = 1 RIR)",
+     "wert_in_quelle": "Zuordnung RPE-RIR",
+     "geltung": "29 Personen, Kniebeuge",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis",
+     "autoren": "Halperin, Malleron, Har-Nir, Androulakis-Korakakis et al.",
+     "jahr": 2021,
+     "doi": "10.1007/s40279-021-01559-x",
+     "url": "https://doi.org/10.1007/s40279-021-01559-x",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Restwiederholungen werden im Mittel um 0,95 unterschätzt (95 %-KI 0,17-1,73), stark heterogen",
+     "wert_in_quelle": "0,95 Wdh.; Streuung zwischen Personen 1,45 Wdh.",
+     "geltung": "12 Studien, 414 Teilnehmende",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Epley-Faustformel; Originalveröffentlichung nicht geprüft. Die RIR-Addition stützt sich auf die RPE-RIR-Skala (Zourdos), nicht auf eine Validierung dieser Formel.",
+   "vorschlag": "Behalten; im Kommentar ergänzen, dass die Originalarbeit zur Formel nicht am Original geprüft ist.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Schätzcharakter ist gekennzeichnet, kein Urteil hängt allein daran.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Web-Suche",
+     "Crossref (DOI)"
+    ],
+    "suchbegriffe": [
+     "Epley formula repetitions in reserve estimated 1RM validity"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeit herabgestuft",
+    "begruendung": "Beide Lesungen: Keine der beiden Quellen enthält oder prüft die Formel. training.ts:11-19 und 33-37 nennen den e1RM ausdrücklich Schätzung und Heuristik; die Oberfläche schreibt «e1RM» und stellt ihn nicht neben gemessene Werte."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "training-block-fenster",
+   "datei": "src/domain/training.ts",
+   "zeile": 179,
+   "konstante": "BLOCK_DAYS / BLOCK_MIN_SESSIONS / setsPerMuscle days",
+   "wert": "28; 2; 7",
+   "einheit": "Tage; Einheiten; Tage",
+   "verwendung": "Fenster des Blockvergleichs und der Satzzählung.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegung; 2 Einheiten je Block sind für ein Mittel sehr wenig.",
+   "vorschlag": "28 und 7 Tage als Festlegung kennzeichnen; Mindestzahl des früheren Blocks über MIN_POINTS_FOR_ERROR.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Offengelegt; Folge der 1-%-Regel, dort behandelt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit und Vorschlag angepasst",
+    "begruendung": "Fenster sind im Text genannt («letzte 4 Wochen … den 4 davor»). Das Problem der zwei Einheiten löst der Vorschlag zu training-block-threshold."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "block-warnungen",
+   "datei": "src/domain/trainingBlock.ts",
+   "zeile": 265,
+   "konstante": "MOVE_GRACE_DAYS; Nachbartag 1; event_close 2; crowded >=2 (268-284); openToDo 14 (245); Bericht +14 Tage (449)",
+   "wert": "14; 1; 2; 2",
+   "einheit": "Tage",
+   "verwendung": "Warnungen beim Verschieben und Berichtsfenster.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegungen.",
+   "vorschlag": "als Festlegung kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Nur Hinweise.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "training",
+   "id": "block-eingaben",
+   "datei": "src/domain/trainingBlock.ts",
+   "zeile": 556,
+   "konstante": "Wochen 1-26; Dauer<=600 min; Sätze 1-20; Wdh. 1-100; <=10 Teile; Erinnerung <=720 min (355)",
+   "wert": "26/600/20/100/10/720",
+   "einheit": "-",
+   "verwendung": "Eingabegrenzen eigener Blöcke.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Reine Eingabegrenzen.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  }
+ ]
+}
