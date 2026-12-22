@@ -63,7 +63,7 @@ test.describe('Pflichtfelder', () => {
   test('jeder Eintrag trägt Kategorien, die zu seinen Merkmalen passen', () => {
     const je = (kohorte: string) => new Set(REFERENZBASIS.eintraege.filter((e) => e.gruppe.kohorte === kohorte).map((e) => e.kategorien.join()))
     expect([...je('population')]).toEqual(['R3'])
-    expect([...je('athlete')]).toEqual(['R4'])
+    expect([...je('athlete')].sort()).toEqual(['R4', 'R4,R5'])
     const m = { kohorte: 'population', alter: false, geschlecht: false, niveau: false, position: false } as const
     expect(kategorienAus(m)).toEqual(['R1'])
     expect(kategorienAus({ ...m, alter: true })).toEqual(['R2'])
@@ -137,7 +137,8 @@ test.describe('Anbindung', () => {
     expect(referencesFromBase([e])[0].requires).toEqual({
       performanceLevels: ['elite'], event: '100 m', position: 'Torwart', weightClass: '-73 kg', methods: ['light_gate'], protocolVersions: ['1.1'],
     })
-    expect(referencesFromBase(REFERENZBASIS.eintraege).filter((x) => x.requires)).toEqual([])
+    // Die Vorgabe einer Quelle (etwa das Ballgewicht) kommt ebenso an.
+    expect(referencesFromBase([vorlage((x) => void (x.verfahren.appVorgaben = { ballKg: 2 }))])[0].requires).toEqual({ values: { ballKg: 2 } })
   })
 
   test('gesperrte und zurückgezogene Zeilen vergleichen nicht, der Grund bleibt', () => {
@@ -336,6 +337,8 @@ test.describe('Bauprüfung der Referenzstände', () => {
   const alt = REFERENCES.find((e) => e.id === REGEL)!
   const geaendert = REFERENCES.map((e) => (e === alt ? { ...e, ageMax: 11 } : e))
   const entfernt = REFERENCES.filter((e) => e !== alt)
+  /** Der erste Stand mit dieser Regel: so weit zurück muss das Archiv reichen. */
+  const SEIT = REFERENZSTAENDE.find((s) => s.regeln[REGEL])!.version
 
   test('der ausgelieferte Bestand ist ohne Befund', () => {
     expect(pruefe()).toBe('')
@@ -352,8 +355,8 @@ test.describe('Bauprüfung der Referenzstände', () => {
     for (const aktiv of [geaendert, entfernt]) {
       const neu = { version: NEU, aktiv, staende: [...REFERENZSTAENDE, standVon(NEU, aktiv)] }
       expect(pruefe(neu)).toContain(`${REGEL}: Fassung vom Stand ${REFERENCE_VERSION} fehlt im Archiv`)
-      const archiv = [{ from: REFERENCE_VERSION, until: NEU, entry: alt }]
-      expect(pruefe({ ...neu, archiv })).toBe('')
+      const archiv = [{ from: SEIT, until: NEU, entry: alt }]
+      expect(pruefe({ ...neu, archiv: [...ARCHIVED_REFERENCES, ...archiv] })).toBe('')
       expect(referenceAt(REGEL, REFERENCE_VERSION, aktiv, archiv)).toBe(alt)
       expect(pruefe({ ...neu, archiv: [...archiv, ...archiv] })).toContain('überschneiden sich')
       // Eine verfälschte Fassung im Archiv fällt auf.

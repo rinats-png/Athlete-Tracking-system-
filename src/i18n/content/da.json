@@ -2128,5 +2128,10 @@
   "Total time.": "Samlet tid.",
   "Hold time/score.": "Holdetid/score.",
   "Time/score.": "Tid/score.",
-  "Load/score.": "Belastning/score."
+  "Load/score.": "Belastning/score.",
+  "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted.": "Konkurrenceresultater fra styrkeløft, ikke den generelle befolkning; samme person kan optræde flere gange. Gælder kun et reelt løftet énrepetitionsmaksimum.",
+  "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted. The source does not separate conventional and sumo stance.": "Konkurrenceresultater fra styrkeløft, ikke den generelle befolkning; samme person kan optræde flere gange. Gælder kun et reelt løftet énrepetitionsmaksimum. Kilden skelner ikke mellem konventionel og sumo.",
+  "Powerlifting without supportive equipment, competition entries: squat": "Styrkeløft uden støtteudstyr, konkurrenceresultater: squat",
+  "Powerlifting without supportive equipment, competition entries: bench press": "Styrkeløft uden støtteudstyr, konkurrenceresultater: bænkpres",
+  "Powerlifting without supportive equipment, competition entries: deadlift": "Styrkeløft uden støtteudstyr, konkurrenceresultater: dødløft"
 }

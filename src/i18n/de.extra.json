@@ -1090,7 +1090,12 @@
     "targetLineClose": "Für «{{level}}» verlangt diese Referenz {{value}}. Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit.",
     "ageRecalculated": "{{metric}}: mit dem Alter am Messdatum ({{age}} Jahre) neu berechnet. Gespeichert ist {{value}}.",
     "ageAdded": "{{metric}}: mit dem Alter am Messdatum ({{age}} Jahre) berechnet. Beim Speichern gab es keinen Wert.",
-    "ageNoEstimate": "{{metric}}: für das Alter am Messdatum ({{age}} Jahre) gibt es keine Schätzung. Gespeichert ist {{value}}."
+    "ageNoEstimate": "{{metric}}: für das Alter am Messdatum ({{age}} Jahre) gibt es keine Schätzung. Gespeichert ist {{value}}.",
+    "percentFromMean": "{{percent}} % gegenüber dem Gruppenmittel",
+    "rangeAbove": "über Perzentil {{percentile}}",
+    "rangeBelow": "unter Perzentil {{percentile}}",
+    "rangeBetween": "zwischen Perzentil {{from}} und {{to}}",
+    "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen, noch nicht von einer Fachperson geprüft."
   },
   "reminders": {
     "eyebrow": "Verlauf",
@@ -1153,7 +1158,7 @@
     "meanSd": "Ø {{mean}} ± {{sd}}",
     "bands": "Bänder: {{bands}}",
     "anchor": "Bezugswert {{anchor}}",
-    "percentiles": "P10–P99: {{values}}",
+    "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
     "nUnknown": "n unbekannt",
     "qualityHint": {
@@ -6404,7 +6409,8 @@
     "confirmed": "Bestätigt – du kannst starten.",
     "cameraEstimate": "Die Kamerazählung ist eine Schätzung und nicht gegen eine Videozählung geprüft. Prüf die Zahl nach jedem Satz.",
     "cameraManual": "Ohne Kamera: Training selbst zusammenstellen und von Hand erfassen",
-    "noMethod": "ohne Angabe der Messmethode"
+    "noMethod": "ohne Angabe der Messmethode",
+    "compareIf": "Vergleich möglich mit: {{groups}} — sofern Messverfahren und Durchführung zur Quelle passen."
   },
   "retest": {
     "title": "Wiederholung planen",

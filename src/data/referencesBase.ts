@@ -1,5 +1,6 @@
 import { REFERENZBASIS } from './referenceBase/index.ts'
 import type { ReferenzEintrag } from './referenceBase/schema'
+import { GRUPPENTEXT } from './referenceBase/texte.ts'
 import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldReference } from './referenceModel'
 
 /**
@@ -13,6 +14,9 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
  *   stufe         Vergleich mit Stufe und Perzentil.
  *   orientierung  Perzentil nur zur Orientierung, mit sichtbarem
  *                 Protokollhinweis; keine Stufe, kein Profil, kein Bericht.
+ *   mittelwert    Nur der Abstand zum Gruppenmittel in Prozent: die Quelle
+ *                 nennt Mittelwert und Streuung, ein daraus gerechnetes
+ *                 Perzentil ist nicht freigegeben. Keine Stufe.
  *   gesperrt      Kein Fremdvergleich. Die Gruppe wird als gesperrte Norm
  *                 geführt, damit die Oberfläche den Grund nennen kann.
  *
@@ -20,7 +24,7 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
  * bleiben draussen, bis jemand hier festlegt, wofür sie taugen.
  */
 
-type Bindung = 'stufe' | 'orientierung' | 'gesperrt'
+type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt'
 
 export const BINDUNG: Record<string, Bindung> = {
   // Dodds et al. 2014: Kinder und Jugendliche (Stützstellen, ±2,5 Jahre).
@@ -32,6 +36,11 @@ export const BINDUNG: Record<string, Bindung> = {
   // Marković et al. 2022: Suplex auf eine Puppe, 20 s Pause; die App lässt
   // am Partner werfen. Die Werte passen nicht zur Messung.
   ringen_rs_maenner: 'gesperrt',
+  // Ab hier: Protokollabgleich und Begründung je Gruppe in docs/forschung/EINBAU.md.
+  // van den Hoek et al. 2024: Wettkampfversuch ÷ Körpergewicht, ohne Ausrüstung.
+  kdk_kniebeuge: 'stufe',
+  kdk_bankdruecken: 'stufe',
+  kdk_kreuzheben: 'stufe',
 }
 
 /**
@@ -73,7 +82,7 @@ function bezeichnung(e: ReferenzEintrag): ReferenceEntry['cohortLabel'] | null {
       }
     }
     default:
-      return null
+      return GRUPPENTEXT[e.gruppe.id]?.name ?? null
   }
 }
 
@@ -87,6 +96,7 @@ export const PROTOKOLLHINWEIS: Record<string, NonNullable<ReferenceEntry['protoc
     de: 'Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar.',
     en: 'Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.',
   },
+  ...Object.fromEntries(Object.entries(GRUPPENTEXT).map(([id, text]) => [id, text.hinweis])),
 }
 
 /** Altersgrenzen, mit denen die Auswahl rechnet. `null` = nicht anbinden. */
@@ -104,7 +114,7 @@ function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?
 
 /** Was die Quelle über Sportart, Alter und Geschlecht hinaus verlangt; `undefined`, wenn nichts. */
 function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
-  const { appMethoden, appProtokolle } = e.verfahren
+  const { appMethoden, appProtokolle, appVorgaben } = e.verfahren
   const requires: ReferenceRequirements = {
     ...(e.niveau ? { performanceLevels: e.niveau.stufen } : {}),
     ...(e.disziplin ? { event: e.disziplin } : {}),
@@ -112,15 +122,26 @@ function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
     ...(e.gewichtsklasse ? { weightClass: e.gewichtsklasse } : {}),
     ...(appMethoden ? { methods: appMethoden } : {}),
     ...(appProtokolle ? { protocolVersions: appProtokolle } : {}),
+    ...(appVorgaben ? { values: appVorgaben } : {}),
   }
   return Object.keys(requires).length ? requires : undefined
 }
 
 /** Die Werte in der Form der Auswahl; `null`, wenn die Quelle keine vergleichbare Angabe macht. */
-function werteAus(s: ReferenzEintrag['statistik']) {
+function werteAus(s: ReferenzEintrag['statistik'], bindung: Bindung) {
+  if (bindung === 'mittelwert') {
+    return s.art === 'kennwerte' && s.mittelwert !== null
+      ? { method: 'mean' as const, mean: s.mittelwert, ...(s.sd !== null ? { sd: s.sd } : {}) }
+      : null
+  }
   switch (s.art) {
     case 'perzentile':
-      return { method: 'percentiles' as const, values: s.werte.map((w) => w.wert), percentileAnchors: s.werte.map((w) => w.p) }
+      return {
+        method: 'percentiles' as const,
+        values: s.werte.map((w) => w.wert),
+        percentileAnchors: s.werte.map((w) => w.p),
+        ...(s.gesperrt ? { withheldAnchors: s.gesperrt } : {}),
+      }
     case 'stufen':
       return {
         method: 'bands' as const,
@@ -129,7 +150,7 @@ function werteAus(s: ReferenzEintrag['statistik']) {
       }
     case 'kennwerte':
       // Mittelwert und Streuung allein ergäben ein gerechnetes Perzentil, kein
-      // veröffentlichtes — so ein Eintrag bleibt in der Basis und vergleicht nicht.
+      // veröffentlichtes — ohne Bindung `mittelwert` bleibt so ein Eintrag in der Basis und vergleicht nicht.
       return s.median !== null ? { method: 'median' as const, median: s.median } : null
   }
 }
@@ -138,7 +159,7 @@ function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
   const bindung = BINDUNG[e.gruppe.id]
   const label = bezeichnung(e)
   const ages = alter(e)
-  const werte = werteAus(e.statistik)
+  const werte = bindung ? werteAus(e.statistik, bindung) : null
   if (!bindung || bindung === 'gesperrt' || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
 
   const note = e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
@@ -159,6 +180,7 @@ function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
     sex: e.geschlecht,
     ...ages,
     ...werte,
+    ...(e.verfahren.abrunden ? { valueFloor: e.verfahren.abrunden } : {}),
     direction: e.richtung,
     // CC BY verlangt die Namensnennung dort, wo die Zahl erscheint — sie
     // steht deshalb als Quellenangabe am Vergleich.
@@ -203,6 +225,15 @@ export function withheldFromBase(eintraege: readonly ReferenzEintrag[]): Withhel
     }))
     .sort(nachId)
 }
+
+const KI_GELESEN = new Set(REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki').map((e) => e.id))
+
+/**
+ * Die Werte haben zwei KI-Lesungen hinter sich, aber keine menschliche
+ * Fachprüfung. Das steht am Vergleich dabei; die Güte der Studie
+ * (`quality`) sagt darüber nichts.
+ */
+export const readByAi = (entry: Pick<ReferenceEntry, 'id'>): boolean => entry.id != null && KI_GELESEN.has(entry.id)
 
 export const BASIS_REFERENCES: ReferenceEntry[] = referencesFromBase(REFERENZBASIS.eintraege)
 export const BASIS_WITHHELD: WithheldReference[] = withheldFromBase(REFERENZBASIS.eintraege)

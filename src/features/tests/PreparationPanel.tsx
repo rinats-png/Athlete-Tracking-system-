@@ -11,7 +11,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate, formatDuration } from '@/lib/format'
 import { localDay } from '@/domain/diary'
 import { pick } from '@/i18n/pick'
-import { matchingReferences, withheldGap } from './preparation'
+import { matchingReferences, possibleReferences, profileWouldHelp, withheldGap } from './preparation'
 
 /**
  * Was man vor dem Test wissen muss — sieben Angaben, immer alle sieben.
@@ -28,11 +28,15 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
   const { procedure, source } = procedureFor(test)
   const references = describeTest(test.slug)?.references ?? []
   const person = ratingContextOf(data.profile)
-  const matching = matchingReferences(references, person, measuredOn ?? localDay())
-  const groups = [...new Set(matching.map((entry) => pick(entry.cohortLabel, locale)))]
-  const withheld = groups.length === 0 ? withheldGap(test, person, measuredOn ?? localDay()) : null
-  const profileMissing =
-    matching.length < references.length && (person.sex == null || person.sex === 'other' || person.birthDate == null)
+  const day = measuredOn ?? localDay()
+  const names = (entries: typeof references) => {
+    const groups = [...new Set(entries.map((entry) => pick(entry.cohortLabel, locale)))]
+    return groups.length > 3 ? `${groups.slice(0, 3).join(' · ')} (+${groups.length - 3})` : groups.join(' · ')
+  }
+  const groups = names(matchingReferences(references, person, day))
+  const possible = names(possibleReferences(references, person, day))
+  const withheld = !groups && !possible ? withheldGap(test, person, day) : null
+  const profileMissing = profileWouldHelp(references, person, day)
   const last = data.results
     .filter((r) => r.testSlug === test.slug)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
@@ -73,10 +77,10 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
         </Field>
         <Field name="context">
           <span className="block">
-            {groups.length > 0
-              ? t('prep.compare', {
-                  groups: groups.length > 3 ? `${groups.slice(0, 3).join(' · ')} (+${groups.length - 3})` : groups.join(' · '),
-                })
+            {groups
+              ? t('prep.compare', { groups })
+              : possible
+                ? t('prep.compareIf', { groups: possible })
               : withheld
                 ? t(`rating.gap.${withheld}`)
               : references.length === 0

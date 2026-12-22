@@ -1090,7 +1090,12 @@
     "targetLineClose": "For “{{level}}” kræver denne reference {{value}}. Afstanden til din værdi er mindre end den viste nøjagtighed.",
     "ageRecalculated": "{{metric}}: genberegnet med alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}.",
     "ageAdded": "{{metric}}: beregnet med alderen på måledatoen ({{age}} år). Der fandtes ingen værdi, da det blev gemt.",
-    "ageNoEstimate": "{{metric}}: der er intet estimat for alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}."
+    "ageNoEstimate": "{{metric}}: der er intet estimat for alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}.",
+    "percentFromMean": "{{percent}} % mod gruppens gennemsnit",
+    "rangeAbove": "over percentil {{percentile}}",
+    "rangeBelow": "under percentil {{percentile}}",
+    "rangeBetween": "mellem percentil {{from}} og {{to}}",
+    "readByAi": "Værdierne er læst to gange fra kilden af en AI, endnu ikke kontrolleret af en fagperson."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -1153,7 +1158,7 @@
     "meanSd": "gennemsnit {{mean}} ± {{sd}}",
     "bands": "Bånd: {{bands}}",
     "anchor": "Ankerpunkt {{anchor}}",
-    "percentiles": "P10–P99: {{values}}",
+    "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
     "nUnknown": "n ukendt",
     "qualityHint": {
@@ -6404,7 +6409,8 @@
     "confirmed": "Bekræftet – du kan starte.",
     "cameraEstimate": "Kameraoptællingen er et skøn og er ikke kontrolleret mod videotælling. Tjek tallet efter hvert sæt.",
     "cameraManual": "Uden kamera: sammensæt selv træningen og registrer i hånden",
-    "noMethod": "målemetode ikke angivet"
+    "noMethod": "målemetode ikke angivet",
+    "compareIf": "Kan sammenlignes med: {{groups}} — forudsat at målemetode og udførelse passer til kilden."
   },
   "retest": {
     "title": "Planlæg gentest",

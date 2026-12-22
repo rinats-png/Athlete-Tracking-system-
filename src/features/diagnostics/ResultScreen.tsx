@@ -10,7 +10,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { percentileLabel } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, percentileLabel, standingText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { PersonalComparisonBlock } from '@/features/shared/PersonalComparison'
@@ -31,8 +31,9 @@ import { formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
+import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
-import { formerRatingOf, percentileShort, ratingFromBand, ratingFromPercentile, ruleIdOf } from '@/domain/referenceSelection'
+import { formerRatingOf, percentileShort, ruleIdOf } from '@/domain/referenceSelection'
 import { pick } from '@/i18n/pick'
 import { methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
 import { MethodLine } from '@/features/shared/MethodMark'
@@ -214,7 +215,7 @@ export function ResultScreen() {
               // «34,2 ± 2,8» und niemand wüsste, was womit verglichen wird.
               valueLabel={
                 rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null
-                  ? `${formatNumber(value(rating.metricKey)!, locale, 1)} (${t(`metrics.${rating.metricKey}`)})`
+                  ? `${formatNumber(value(rating.metricKey)!, locale, Math.abs(value(rating.metricKey)!) < 10 ? 2 : 1)} (${t(`metrics.${rating.metricKey}`)})`
                   : formatResultValue(result, locale)
               }
             />
@@ -277,7 +278,7 @@ export function ResultScreen() {
             ) : (
               <ul className="divide-y divide-line">
                 {all.map((comparison) => (
-                  <BenchmarkLine key={ruleIdOf(comparison.entry)} comparison={comparison} />
+                  <BenchmarkRow key={ruleIdOf(comparison.entry)} comparison={comparison} />
                 ))}
               </ul>
             )}
@@ -378,60 +379,6 @@ function RawData({ result }: { result: StoredResult }) {
   )
 }
 
-/** Eine Referenzgruppe mit dem eigenen Ergebnis darin; Modellschätzungen mit ≈. */
-function BenchmarkLine({ comparison }: { comparison: ReferenceComparison }) {
-  const { t } = useTranslation()
-  const locale = useLocale()
-  const { entry } = comparison
-  // Nur zur Orientierung: Perzentil ja, Stufe nein — samt Protokollhinweis.
-  const level = entry.orientationOnly ? null : comparison.percentile != null ? ratingFromPercentile(comparison.percentile) : comparison.band ? ratingFromBand(comparison) : null
-  return (
-    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
-      <span className="min-w-0">
-        <span className="label-tag">{t(`result.groups.${entry.cohort}`)}</span>
-        <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
-        <span className="block text-[11px] text-ink-muted">
-          {t('result.quality', { quality: entry.quality })} · {entry.source.study}
-          {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}
-        </span>
-        {entry.orientationOnly && entry.protocolNote && (
-          <span className="block text-[11px] text-ink-secondary" data-testid="orientation-note">
-            {t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}
-          </span>
-        )}
-      </span>
-      <span className="flex items-center gap-3">
-        {comparison.sdFromMean != null && (
-          <span className="text-[12px] text-ink-secondary">{t('result.sdFromMean', { sd: formatNumber(comparison.sdFromMean, locale, 1) })}</span>
-        )}
-        <span className="readout text-[14px]">
-          <Standing comparison={comparison} />
-        </span>
-        <RatingWord level={level} />
-      </span>
-    </li>
-  )
-}
-
-/** Wo der Wert in der Gruppe liegt, in einer Angabe: Perzentil (≈ bei Modell), Band oder Abstand. */
-function Standing({ comparison }: { comparison: ReferenceComparison }) {
-  const { t } = useTranslation()
-  const locale = useLocale()
-  const { percentile, band, percentFromMedian, percentOfAnchor } = comparison
-  if (comparison.entry.orientationOnly) {
-    const orientation = comparison.orientationPercentile
-    return <>{orientation == null ? '—' : t('rating.orientationPercentile', { percentile: percentileLabel(orientation, locale) })}</>
-  }
-  if (percentile != null) {
-    const text = percentile >= 99.5 ? t('result.percentileTop') : t('result.percentile', { percentile: percentileLabel(percentile, locale) })
-    return <>{isModelPercentile(comparison) ? `≈ ${text}` : text}</>
-  }
-  if (band) return <>{pick(band.label, locale)}</>
-  if (percentFromMedian != null) return <>{t('result.percentFromMedian', { percent: formatSigned(percentFromMedian, locale, 0) })}</>
-  if (percentOfAnchor != null) return <>{t('result.percentOfAnchor', { percent: formatNumber(percentOfAnchor, locale, 0) })}</>
-  return <>—</>
-}
-
 /** Dein Wert gegen Mittel, Untergrenze und Elitebereich der Gruppe. */
 function ComparisonBlock({
   comparison,
@@ -463,6 +410,8 @@ function ComparisonBlock({
     marks.push({ key: 'elite', label: t('result.elite'), value: entry.mean + sign * 2 * entry.sd })
   } else if (entry.method === 'median' && entry.median != null) {
     marks.push({ key: 'median', label: t('result.groupMedian'), value: entry.median })
+  } else if (entry.method === 'mean' && entry.mean != null) {
+    marks.push({ key: 'mean', label: t('result.groupMean', { group: '' }).trim(), value: entry.mean })
   }
   if (ownValue != null && marks.length > 0) {
     marks.push({ key: 'you', label: t('result.you'), value: ownValue, own: true })
@@ -474,6 +423,13 @@ function ComparisonBlock({
     rows.push({ label: t('result.groupMean', { group: '' }).trim(), value: `${formatNumber(entry.mean, locale, digits)} ${t('result.groupSd', { sd: formatNumber(entry.sd, locale, digits) })}` })
     rows.push({ label: t('result.elite'), value: formatNumber(entry.mean + sign * 2 * entry.sd, locale, digits) })
     rows.push({ label: t('result.cutoff'), value: formatNumber(entry.mean - sign * entry.sd, locale, digits) })
+  }
+  if (entry.method === 'mean' && entry.mean != null) {
+    // Mittel und Streuung stehen da, wie die Quelle sie nennt; ein Rang oder eine Schwelle folgt daraus nicht.
+    rows.push({
+      label: t('result.groupMean', { group: '' }).trim(),
+      value: `${formatNumber(entry.mean, locale, digits)}${entry.sd == null ? '' : ` ${t('result.groupSd', { sd: formatNumber(entry.sd, locale, digits) })}`}`,
+    })
   }
   if (entry.method === 'bands' && entry.bands) {
     rows.push({ label: t('result.band'), value: entry.bands.map((b) => `${pick(b.label, locale)}${b.upTo != null ? ` ≤ ${formatNumber(b.upTo, locale, 2)}` : ''}`).join(' · ') })
@@ -491,7 +447,7 @@ function ComparisonBlock({
   return (
     <div className="px-4 py-3">
       <p className="readout text-[22px]" data-testid="result-standing">
-        <Standing comparison={comparison} />
+        {standingText(comparison, t, locale)}
       </p>
       {isModelPercentile(comparison) && (
         <p className="text-[12px] text-ink-muted">{t('result.modelPercentile')}</p>
@@ -515,6 +471,7 @@ function ComparisonBlock({
         {t('result.quality', { quality: entry.quality })} · {t('result.source', { study: entry.source.study })}
         {entry.source.n != null && ` · ${t('testInfo.n', { n: entry.source.n })}`}
         {entry.protocolNote && <span className="block">{t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}</span>}
+        {readByAi(entry) && <span className="block" data-testid="read-by-ai">{t('result.readByAi')}</span>}
       </p>
       </details>
     </div>

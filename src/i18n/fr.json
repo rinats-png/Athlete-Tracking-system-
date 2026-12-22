@@ -1007,7 +1007,7 @@
       "no_reference": "Il n'existe pas de référence robuste pour ce test. La valeur reste comparable avec toi-même.",
       "anchor_only": "La source ne donne qu'un point d'ancrage, pas de distribution — cela montre une distance, pas un niveau.",
       "median_only": "La source ne donne que la médiane du groupe, pas de dispersion — cela montre une distance, pas un niveau.",
-      "orientation_only": "La source mesure selon un autre protocole que l'app. Son percentile n'est donc indiqué qu'à titre d'orientation, avec une remarque sur le protocole — il ne donne pas de niveau.",
+      "orientation_only": "Le protocole ou le groupe de la source ne correspond pas exactement à ta mesure. La comparaison n'est donc indiquée qu'à titre d'orientation, avec une remarque sur la différence — elle ne donne pas de niveau.",
       "comparison_locked": "Il existe une norme publiée pour ce test, mais son protocole diffère de celui de l'app — une comparaison ne serait pas valable. La valeur reste comparable avec toi-même.",
       "license_pending": "Il existe une norme publiée pour ce groupe, mais son utilisation n'est pas clarifiée — elle n'est pas affichée. La valeur reste comparable avec toi-même.",
       "reference_withdrawn": "L'ancienne valeur de comparaison de ce test a été retirée : la vérification de la source ne l'a pas confirmée pour ce groupe. La valeur reste comparable avec toi-même.",
@@ -1017,7 +1017,15 @@
       "no_weight_class": "Les valeurs de comparaison valent pour une catégorie de poids précise. Ton profil n'en indique aucune pour ce sport.",
       "no_method": "Les valeurs de comparaison valent pour une méthode de mesure précise. Cette mesure n'indique pas comment elle a été faite.",
       "other_method": "Les valeurs de comparaison valent pour une autre méthode de mesure que la tienne. La valeur reste comparable avec toi-même.",
-      "other_group": "Les valeurs de comparaison valent pour un autre niveau, un autre poste ou une autre catégorie de poids. La valeur reste comparable avec toi-même."
+      "other_group": "Les valeurs de comparaison valent pour un autre niveau, un autre poste ou une autre catégorie de poids. La valeur reste comparable avec toi-même.",
+      "mean_only": "La source ne permet que l'écart à la moyenne du groupe, pas un rang — cela ne donne pas de niveau.",
+      "above_range": "Ta performance dépasse la valeur la plus haute documentée du groupe. La source ne donne pas de rang plus précis, il n'y a donc pas de niveau.",
+      "below_range": "Ta performance est en dessous de la valeur la plus basse documentée du groupe. La source ne donne pas de rang plus précis, il n'y a donc pas de niveau.",
+      "range_only": "Pour cette valeur, seule une plage est documentée, pas un rang exact. Il n'y a donc pas de niveau.",
+      "implausible_value": "Une valeur enregistrée sort de ce que ce test peut mesurer. Elle n'est pas classée — vérifie la saisie.",
+      "age_open": "Pour ton âge, la classe d'âge de la source n'est pas clarifiée. D'ici là, il n'y a pas de comparaison. La valeur reste comparable avec toi-même.",
+      "protocol_deviation": "Un écart au protocole ou un arrêt est noté pour cette mesure. Les valeurs de comparaison ne valent que pour l'exécution complète.",
+      "other_setting": "Les valeurs de comparaison ne valent que pour une consigne précise, par exemple une seule répétition ou un poids de ballon fixe. Ta mesure s'en écarte et reste comparable avec toi-même."
     },
     "basisPercentile": "d'après le percentile {{percentile}} par rapport à {{group}}",
     "basisBand": "d'après la bande « {{band}} » de la source, par rapport à {{group}}",
@@ -1025,7 +1033,8 @@
     "scaleLabel": "Échelle de classement",
     "orientationPercentile": "Percentile {{percentile}} · orientation seulement",
     "ruleWithdrawn": "Règle retirée",
-    "ruleRecalculated": "Évaluation recalculée"
+    "ruleRecalculated": "Évaluation recalculée",
+    "orientationRange": "{{range}} · orientation seulement"
   },
   "overview": {
     "eyebrow": "Ta performance",

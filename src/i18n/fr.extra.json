@@ -1090,7 +1090,12 @@
     "targetLineClose": "Pour « {{level}} », cette référence demande {{value}}. L'écart avec ta valeur est plus petit que la précision affichée.",
     "ageRecalculated": "{{metric}} : recalculé avec l’âge à la date de la mesure ({{age}} ans). La valeur enregistrée est {{value}}.",
     "ageAdded": "{{metric}} : calculé avec l’âge à la date de la mesure ({{age}} ans). Aucune valeur n’existait à l’enregistrement.",
-    "ageNoEstimate": "{{metric}} : aucune estimation pour l’âge à la date de la mesure ({{age}} ans). La valeur enregistrée est {{value}}."
+    "ageNoEstimate": "{{metric}} : aucune estimation pour l’âge à la date de la mesure ({{age}} ans). La valeur enregistrée est {{value}}.",
+    "percentFromMean": "{{percent}} % par rapport à la moyenne du groupe",
+    "rangeAbove": "au-dessus du percentile {{percentile}}",
+    "rangeBelow": "en dessous du percentile {{percentile}}",
+    "rangeBetween": "entre les percentiles {{from}} et {{to}}",
+    "readByAi": "Valeurs lues deux fois dans la source par une IA, pas encore vérifiées par un spécialiste."
   },
   "reminders": {
     "eyebrow": "Historique",
@@ -1153,7 +1158,7 @@
     "meanSd": "moyenne {{mean}} ± {{sd}}",
     "bands": "Bandes : {{bands}}",
     "anchor": "Point d'ancrage {{anchor}}",
-    "percentiles": "P10–P99 : {{values}}",
+    "percentiles": "P{{from}}–P{{to}} : {{values}}",
     "n": "n = {{n}}",
     "nUnknown": "n inconnu",
     "qualityHint": {
@@ -6404,7 +6409,8 @@
     "confirmed": "Confirmé – tu peux commencer.",
     "cameraEstimate": "Le comptage par caméra est une estimation qui n’a pas été vérifiée par comptage vidéo. Vérifie le nombre après chaque série.",
     "cameraManual": "Sans caméra : compose ta séance et saisis-la à la main",
-    "noMethod": "méthode de mesure non indiquée"
+    "noMethod": "méthode de mesure non indiquée",
+    "compareIf": "Comparaison possible avec : {{groups}} — à condition que la méthode de mesure et l'exécution correspondent à la source."
   },
   "retest": {
     "title": "Planifier un nouveau test",
