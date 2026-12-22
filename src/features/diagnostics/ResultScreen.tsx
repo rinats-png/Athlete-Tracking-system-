@@ -242,7 +242,7 @@ export function ResultScreen() {
         </Panel>
 
         <Panel className="lg:col-span-2">
-          <Disclosure title={t('result.benchmark')} open={all.length === 0}>
+          <Disclosure title={t('result.benchmark')} open={all.length === 0 || all.some((c) => c.entry.orientationOnly)}>
             <p className="px-4 pb-2 text-[12px] text-ink-muted">{t('result.benchmarkHint')}</p>
             {all.length === 0 ? (
               <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('result.noSociety')}</p>
@@ -355,7 +355,8 @@ function BenchmarkLine({ comparison }: { comparison: ReferenceComparison }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { entry } = comparison
-  const level = comparison.percentile != null ? ratingFromPercentile(comparison.percentile) : comparison.band ? ratingFromBand(comparison) : null
+  // Nur zur Orientierung: Perzentil ja, Stufe nein — samt Protokollhinweis.
+  const level = entry.orientationOnly ? null : comparison.percentile != null ? ratingFromPercentile(comparison.percentile) : comparison.band ? ratingFromBand(comparison) : null
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
       <span className="min-w-0">
@@ -365,6 +366,11 @@ function BenchmarkLine({ comparison }: { comparison: ReferenceComparison }) {
           {t('result.quality', { quality: entry.quality })} · {entry.source.study}
           {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}
         </span>
+        {entry.orientationOnly && entry.protocolNote && (
+          <span className="block text-[11px] text-ink-secondary" data-testid="orientation-note">
+            {t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}
+          </span>
+        )}
       </span>
       <span className="flex items-center gap-3">
         {comparison.sdFromMean != null && (
@@ -384,6 +390,10 @@ function Standing({ comparison }: { comparison: ReferenceComparison }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { percentile, band, percentFromMedian, percentOfAnchor } = comparison
+  if (comparison.entry.orientationOnly) {
+    const orientation = comparison.orientationPercentile
+    return <>{orientation == null ? '—' : t('rating.orientationPercentile', { percentile: percentileLabel(orientation, locale) })}</>
+  }
   if (percentile != null) {
     const text = percentile >= 99.5 ? t('result.percentileTop') : t('result.percentile', { percentile: percentileLabel(percentile, locale) })
     return <>{isModelPercentile(comparison) ? `≈ ${text}` : text}</>

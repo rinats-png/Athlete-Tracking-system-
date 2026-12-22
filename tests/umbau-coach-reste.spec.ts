@@ -85,10 +85,12 @@ test.describe('Bildschirme', () => {
 
   test('Kiosk: auslassen, messen, Alter zum Messdatum und Stempel; Korrektur vom Testtag aus', async ({ page }) => {
     await seed(page, ['Ida', 'Ben'])
-    // 30-m-Sprint: für diese Person gibt es eine Referenz, also auch einen Stempel.
+    // 10-m-Sprint: für diese Person gibt es eine Referenz, also auch einen Stempel.
     await page.evaluate(() => {
       const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
-      store.testDays[0].testSlugs = ['sprint_30m']
+      store.testDays[0].testSlugs = ['sprint_10m']
+      // Die 10-m-Referenz gilt nur für Karate (die 30-m-Angabe ohne Primärquelle ist entfernt).
+      for (const a of store.athletes) a.profile.disciplineId = 'karate'
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
     await go(page, `/trainer/kiosk?test=standing_broad_jump&tag=${DAY}`)
@@ -96,12 +98,12 @@ test.describe('Bildschirme', () => {
     await page.getByTestId('kiosk-athlete-p-0').click()
     await expect(page.getByTestId('kiosk-skip')).toHaveCount(0)
 
-    await go(page, `/trainer/kiosk?test=sprint_30m&tag=${DAY}`)
+    await go(page, `/trainer/kiosk?test=sprint_10m&tag=${DAY}`)
     await page.getByTestId('kiosk-athlete-p-1').click()
     await page.getByTestId('kiosk-skip').click()
     await expect(page.getByTestId('kiosk-progress')).toContainText('0 von 1')
-    expect((await stored(page)).testDays[0].skipped).toEqual([{ athleteId: 'p-1', testSlug: 'sprint_30m' }])
-    await page.getByTestId('kiosk-input-1').fill('4,6')
+    expect((await stored(page)).testDays[0].skipped).toEqual([{ athleteId: 'p-1', testSlug: 'sprint_10m' }])
+    await page.getByTestId('kiosk-input-1').fill('1,8')
     await page.getByTestId('kiosk-save').click()
     await expect(page.getByTestId('kiosk-all-done')).toBeVisible()
 
@@ -114,7 +116,7 @@ test.describe('Bildschirme', () => {
     expect(result.reference).toEqual(expected)
 
     await go(page, '/trainer/testtag/d1')
-    await page.getByTestId('station-toggle-sprint_30m').click()
+    await page.getByTestId('station-toggle-sprint_10m').click()
     await page.getByRole('button', { name: 'Ansehen und korrigieren' }).click()
     await page.waitForURL(`**/ergebnis/${result.id}`)
     await page.getByRole('button', { name: 'Wert korrigieren' }).click()
