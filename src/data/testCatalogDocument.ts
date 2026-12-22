@@ -191,7 +191,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
       )
       if (sets.length > 0) {
         put('reps', sets.reduce((a, b) => a + b, 0))
-        put('fatigue_index_percent', fatigueIndexPercent(Math.max(...sets), Math.min(...sets)))
+        // Vom ersten zum letzten Satz, wie die Testbeschreibung sagt; bei Steigerung gibt es keinen Abfall.
+        put('fatigue_index_percent', fatigueIndexPercent(values.repsSet1, values.repsSet4))
       }
     },
     sortOrder: 606,
