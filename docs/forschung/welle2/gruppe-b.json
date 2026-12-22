@@ -2,15 +2,15 @@
  "stand": "2026-12-22",
  "gruppe": "B",
  "hinweis": "KI-Recherche und KI-Prüfung, keine menschliche Fachprüfung, keine Freigabe.",
- "geprueft": 72,
+ "geprueft": 80,
  "von": 96,
  "zaehlung": {
   "fremdvergleich_nutzbar": 2,
-  "zusaetzliche_testvariante_moeglich": 10,
-  "nutzungsstatus_ungeklaert": 5,
-  "quelle_vorhanden_protokoll_abweichend": 35,
+  "zusaetzliche_testvariante_moeglich": 11,
+  "nutzungsstatus_ungeklaert": 6,
+  "quelle_vorhanden_protokoll_abweichend": 40,
   "quelle_gefunden_nicht_ausreichend_geprueft": 6,
-  "keine_quelle_gefunden": 14
+  "keine_quelle_gefunden": 15
  },
  "tests": [
   {
@@ -1849,6 +1849,928 @@
     "gesperrte_werte": [],
     "zweitlesung": "entfällt",
     "geaendert_gegenueber_erstlesung": "Status gleich; Alternativtest auf null (andere Leistungsdimension)"
+   }
+  },
+  {
+   "familie": "03-koerpergewicht",
+   "test": "wall_sit_hold",
+   "status": "quelle_vorhanden_protokoll_abweichend",
+   "weitere_status": [],
+   "kurzbefund": "Kein brauchbarer Vergleich. Die saudische Schülerinnenstudie druckt keine Einheit zum Wandsitz und nennt weder Armhaltung noch Abbruch noch Versuche. Eine südafrikanische Kinderstudie deckelt die Haltezeit bei 60 s.",
+   "quellen": [
+    {
+     "titel": "Athletic participation and its impact on self-concept, body image, and physical fitness in Saudi female adolescents: a cross-sectional comparison between athletes and non-athletes",
+     "autoren": "Alonazi A u. a.",
+     "jahr": 2025,
+     "zeitschrift": "PeerJ",
+     "doi": "10.7717/peerj.20353",
+     "url": "https://doi.org/10.7717/peerj.20353",
+     "doi_geprueft": true,
+     "population": "Schülerinnen 12–18 Jahre (Mittel 16,88), Al Majma'ah, Provinz Riad; Schulsport-Athletinnen und Nicht-Athletinnen",
+     "n": "252 Athletinnen, 241 Nicht-Athletinnen",
+     "kennzahl": "Mittel/SD Haltezeit",
+     "protokollvergleich": "Rücken an der Wand, Knie 90°, «time is recorded». Einheit, Armhaltung, Abbruchkriterium und Versuchszahl fehlen; Altersband 12–18 zusammengefasst. Abstract nennt 439 Teilnehmerinnen, Methode, Ergebnisse und Tabellen 493 (252 + 241).",
+     "passung": "passt nicht",
+     "fundstelle": "Table 3",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenztext PMC12681229 (Creative Commons Attribution License)",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Global Comparisons of Age, Gender and Socioeconomic Status Differences of Physical Fitness Health Risk in South African Primary School Children: Longitudinal Data from the NW-CHILD Study",
+     "autoren": "Muller u. a.",
+     "jahr": 2024,
+     "zeitschrift": "International Journal of Environmental Research and Public Health",
+     "doi": "10.3390/ijerph21121554",
+     "url": "https://doi.org/10.3390/ijerph21121554",
+     "doi_geprueft": true,
+     "population": "Grundschulkinder 6, 9 und 12 Jahre, Südafrika, nach Geschlecht und sozialer Lage",
+     "n": 349,
+     "kennzahl": "Mittel/SD Haltezeit",
+     "protokollvergleich": "Wandsitz aus der Batterie BOT-2, höchstens 60 s. Mit 9 und 12 Jahren erreichen viele die Obergrenze (Deckeneffekt); die App misst ohne Grenze.",
+     "passung": "passt nicht",
+     "fundstelle": "Tabelle 2, Zeile Wall-sit, mit Fußnote zur 60-s-Grenze",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzabsatz PMC11675322",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Für die isometrische Beinkraftausdauer keine Alternative mit Sportler-Normen gefunden; 30-s-Stuhlaufstehen und 1-Minuten-Sit-to-Stand sind dynamisch und meist an Allgemeinbevölkerung normiert.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC (lit.py epmc)",
+     "OpenAlex",
+     "Crossref",
+     "DOAJ",
+     "Zenodo",
+     "Figshare",
+     "WebSearch"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "pl",
+     "ja",
+     "ko",
+     "tr",
+     "ru"
+    ],
+    "suchbegriffe": [
+     "\"wall sit\" (normative OR reference values OR percentiles) endurance",
+     "\"wall squat\" test normative data endurance",
+     "wall sit endurance test alpine ski racers",
+     "Wandsitz Test Normwerte Kraftausdauer",
+     "sentadilla isométrica en pared valores normativos",
+     "teste de agachamento isométrico na parede valores de referência",
+     "test de la chaise isométrique valeurs de référence",
+     "krzesełko test izometryczny normy wytrzymałość siłowa",
+     "空気椅子 保持時間 基準値",
+     "벽 스쿼트 지속시간 기준치",
+     "duvar oturuşu testi norm değerleri",
+     "тест «стульчик у стены» удержание статическая выносливость ног нормативы спортсменов исследование",
+     "static leg endurance test alpine skiing norms wall sit 90 degrees juniors",
+     "\"wall sit\" AND (seconds) AND (percentile OR normative OR \"physical fitness test\" OR \"reference values\")",
+     "\"wall squat\" AND (\"holding time\" OR \"time to exhaustion\" OR \"endurance time\") AND athletes",
+     "wall sit test normative values adults percentiles isometric leg endurance",
+     "wall sit endurance time military recruits firefighters physical fitness seconds mean",
+     "Wandsitz isometrische Kraftausdauer Beinstrecker Haltezeit Normwerte Schüler",
+     "sentadilla isométrica pared tiempo valores percentiles escolares deportistas",
+     "chaise test isométrique quadriceps temps de maintien normes sportifs",
+     "agachamento isométrico parede tempo resistência atletas percentis",
+     "duvar squat testi süre sporcu isometrik dayanıklılık",
+     "\"wall sit\" AND (\"ski\" OR \"skiers\" OR \"volleyball\" OR \"judo\" OR \"soldiers\" OR \"students\") AND \"endurance\"",
+     "wall sit test endurance (Zenodo)"
+    ],
+    "nicht_erreichbar": [
+     "PeerJ-Rohdatenbeilage (peerj.com 403, Europe PMC 500)",
+     "MDPI, OSF, Dryad, CyberLeninka per curl gesperrt"
+    ],
+    "zitationen_verfolgt": []
+   },
+   "naechster_schritt": "Beim Eigenvergleich bleiben. Die Beilage mit Rohdaten der saudischen Studie könnte die Einheit klären, war aber nicht abrufbar.",
+   "endurteil": {
+    "status_begruendung": "Am Original geprüft: Weder Methode noch Tabelle nennt eine Einheit. Sekunden sind naheliegend, wären aber eine Annahme; Quellenwerte werden nicht repariert. Dazu fehlen Armhaltung, Abbruch und Versuche, und das n im Abstract widerspricht dem Rest. Die Gegensuche fand nur eine bei 60 s gedeckelte Kinderstudie und einbeinige Varianten.",
+    "einbaufaehig": false,
+    "auflagen": [],
+    "gesperrte_werte": [
+     "Alle Wandsitzwerte aus 10.7717/peerj.20353 (Einheit nicht gedruckt)",
+     "Wandsitzwerte aus 10.3390/ijerph21121554 (Obergrenze 60 s)"
+    ],
+    "zweitlesung": "4 von 4 Werten gleich",
+    "geaendert_gegenueber_erstlesung": "Status von fremdvergleich_nutzbar auf quelle_vorhanden_protokoll_abweichend; Werte gesperrt"
+   }
+  },
+  {
+   "familie": "03-koerpergewicht",
+   "test": "pistol_squat_test",
+   "status": "quelle_vorhanden_protokoll_abweichend",
+   "weitere_status": [
+    "nutzungsstatus_ungeklaert"
+   ],
+   "kurzbefund": "Keine Norm für maximale saubere Wiederholungen einbeinig zur kniehohen Box gefunden. Nur eine kleine NC-Reliabilitätsstudie mit 30-s-Zeitvorgabe (n=20).",
+   "quellen": [
+    {
+     "titel": "Inter-rater and test-retest reliability of two new single leg sit-to-stand tests",
+     "autoren": "Waldhelm A u. a.",
+     "jahr": 2020,
+     "zeitschrift": "International Journal of Sports Physical Therapy",
+     "doi": "10.26603/ijspt20200388",
+     "url": "https://doi.org/10.26603/ijspt20200388",
+     "doi_geprueft": true,
+     "population": "College-Alter, Allgemein",
+     "n": 20,
+     "kennzahl": "Reliabilität",
+     "protokollvergleich": "30-s-Maximalwiederholungen bzw. 5er-Zeit statt Maximum ohne Zeitlimit; n<30.",
+     "passung": "passt nicht",
+     "fundstelle": "Abstract",
+     "lizenz": "vermutlich CC BY-NC (nur OpenAlex), Crossref/EPMC ohne Angabe",
+     "lizenz_beleg": "OpenAlex cc-by-nc; Crossref und EPMC leer",
+     "lizenzklasse": "ungeklaert",
+     "gelesen": "abstract",
+     "wertart": "Reliabilität",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Keine einbeinige Kraftausdauer-Alternative mit belastbaren, freien Normen gefunden.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC (lit.py epmc)",
+     "OpenAlex",
+     "Crossref",
+     "Zenodo",
+     "WebSearch"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "pl",
+     "ja",
+     "ru"
+    ],
+    "suchbegriffe": [
+     "\"single leg squat\" repetitions maximum normative",
+     "\"single-leg sit-to-stand\" reference values healthy adults",
+     "\"pistol squat\" test reliability norms",
+     "Einbeinige Kniebeuge Wiederholungen Normwerte Sportler",
+     "sentadilla a una pierna máximo de repeticiones valores de referencia",
+     "agachamento unipodal número máximo de repetições atletas normas",
+     "squat sur une jambe nombre maximal de répétitions valeurs de référence sportifs",
+     "przysiad na jednej nodze liczba powtórzeń normy sportowcy",
+     "片脚立ち上がりテスト 基準値 アスリート",
+     "приседания на одной ноге пистолетик норматив спортсменов исследование",
+     "(\"pistol squat\" OR \"single-leg squat to failure\" OR \"single leg squat endurance\" OR \"one-leg squat\") AND (repetitions) AND (maximum OR maximal)",
+     "single-leg squat maximum repetitions endurance test normative values athletes box"
+    ],
+    "nicht_erreichbar": [
+     "Volltext PMC7296996 lieferte keinen Text"
+    ],
+    "zitationen_verfolgt": [
+     "10.26603/ijspt20200388 (vorwärts)"
+    ]
+   },
+   "naechster_schritt": "Beim Eigenvergleich bleiben.",
+   "endurteil": {
+    "status_begruendung": "Eigene Gegensuche (Titel gesichtet) ohne Norm für maximale einbeinige Kniebeugen zur Box. Die vorhandene Arbeit misst 30 s oder fünf Wiederholungen an 20 Personen.",
+    "einbaufaehig": false,
+    "auflagen": [],
+    "gesperrte_werte": [],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "nein"
+   }
+  },
+  {
+   "familie": "03-koerpergewicht",
+   "test": "dips_max_reps",
+   "status": "nutzungsstatus_ungeklaert",
+   "weitere_status": [],
+   "kurzbefund": "Eine Studie mit passendem Protokoll (n = 38 trainierte junge Männer, Italien) ist eine Verlagspublikation ohne freie Lizenz, daher keine Zahlen. Eine freie schwedische Turnerstudie passt im Ablauf, hat aber je Gruppe weniger als 30 Personen und zeigt die Werte nur im Diagramm.",
+   "quellen": [
+    {
+     "titel": "Upper body strength endurance evaluation: A comparison between the handgrip strength and three body weight tests",
+     "autoren": "Thomas E u. a.",
+     "jahr": 2021,
+     "zeitschrift": "Isokinetics and Exercise Science",
+     "doi": "10.3233/IES-202206",
+     "url": "https://doi.org/10.3233/IES-202206",
+     "doi_geprueft": true,
+     "population": "Gesunde junge Männer mit mindestens 3 Monaten Krafttraining, Fitnessstudio, Italien",
+     "n": 38,
+     "kennzahl": "Mittel/SD Wiederholungen",
+     "protokollvergleich": "Barren, Start mit gestreckten Armen, Tiefe Ellbogen mindestens 90°, ohne Beinhilfe, bis Erschöpfung, ein Versuch: passt. Nur Männer.",
+     "passung": "passt",
+     "fundstelle": "Ergebnistabelle; Volltext https://iris.unipa.it/retrieve/e3ad8926-f560-da0e-e053-3705fe0a2b96/ies--1-ies202206.pdf",
+     "lizenz": "© IOS Press, keine CC-Lizenz",
+     "lizenz_beleg": "Crossref nur SAGE-TDM-Lizenz; Repositoriumsfassung ohne Lizenzangabe",
+     "lizenzklasse": "verlag",
+     "gelesen": "voll",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Sex and Age-Group Differences in Strength, Jump, Speed, Flexibility, and Endurance Performances of Swedish Elite Gymnasts Competing in TeamGym",
+     "autoren": "Höög u. a.",
+     "jahr": 2021,
+     "zeitschrift": "Frontiers in Sports and Active Living",
+     "doi": "10.3389/fspor.2021.653503",
+     "url": "https://doi.org/10.3389/fspor.2021.653503",
+     "doi_geprueft": true,
+     "population": "Schwedische TeamGym-Auswahl 2020: Juniorinnen 26, Seniorinnen 23, Junioren 19, Senioren 23",
+     "n": 91,
+     "kennzahl": "Median und Quartile der Wiederholungen",
+     "protokollvergleich": "Zwei Griffe, gestreckte Arme, Oberarm parallel zum Boden, ohne Pause bis zum Maximum: passt. Jede Gruppe unter 30; Werte nur grafisch.",
+     "passung": "passt nicht",
+     "fundstelle": "Methoden «The dips test», Figure 2",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzabsatz PMC8158296 (CC BY, dort ohne Versionsnummer); OpenAlex cc-by",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Median/Quartile (Diagramm)",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Für Stützkraftausdauer keine Alternative mit freien Sportler-Normen in dieser Suche gefunden.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC (lit.py epmc)",
+     "OpenAlex",
+     "Crossref",
+     "Zenodo",
+     "Figshare",
+     "WebSearch"
+    ],
+    "sprachen": [
+     "en",
+     "es",
+     "de",
+     "fr",
+     "pt",
+     "ru",
+     "pl",
+     "tr",
+     "ja",
+     "zh"
+    ],
+    "suchbegriffe": [
+     "\"parallel bar dip\" repetitions test athletes",
+     "streetlifting calisthenics athletes maximal dips repetitions",
+     "fondos en paralelas test máximo repeticiones baremos",
+     "Dips am Barren maximale Wiederholungen Normwerte Kraftausdauer Studie",
+     "répulsions aux barres parallèles nombre maximal de répétitions sportifs valeurs",
+     "paralelas apoio flexão de braços máximo repetições barras paralelas normas militares atletas",
+     "отжимания на брусьях норматив спортсменов максимальное количество повторений исследование",
+     "pompki na poręczach test normy sprawność siłowa",
+     "paralel bar dips testi norm değerleri sporcu",
+     "パラレルディップス 最大反復回数 体力テスト",
+     "双杠臂屈伸 大学生 体能测试 常模",
+     "(\"bar dips\" OR \"parallel dips\" OR \"dips to failure\" OR \"maximum dips\" OR \"parallel bar dips\") AND (repetitions) AND (military OR gymnast* OR climb* OR students OR athletes)",
+     "dips test maximal repetitions special forces selection physical fitness pull-ups dips reference",
+     "parallel bars dips endurance students percentile normative arm strength",
+     "dips test normative values strength endurance men",
+     "\"dips\" AND \"chin-ups\" AND (gymnasts OR swimmers OR sprinters OR \"alpine\")",
+     "\"dips\" AND \"pull-ups\" AND \"maximum number of repetitions\" AND (soldiers OR police OR firefighters OR cadets)"
+    ],
+    "nicht_erreichbar": [
+     "MDPI-Streetlifting-Arbeiten nur als Titel gesichtet"
+    ],
+    "zitationen_verfolgt": [
+     "10.3233/IES-202206 (vorwärts)"
+    ]
+   },
+   "naechster_schritt": "Nur mit Erlaubnis des Rechteinhabers nutzbar (Anfrage braucht Freigabe des Nutzers).",
+   "endurteil": {
+    "status_begruendung": "Protokoll passt, Rechte liegen beim Verlag. Die Gegensuche fand als freie Quelle nur die Turnerstudie mit Gruppen unter 30.",
+    "einbaufaehig": false,
+    "auflagen": [
+     "Nutzung nur mit Erlaubnis des Rechteinhabers; Anfrage braucht die Freigabe des Nutzers"
+    ],
+    "gesperrte_werte": [],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "eine freie, aber zu kleine Quelle ergänzt; Status gleich"
+   }
+  },
+  {
+   "familie": "03-koerpergewicht",
+   "test": "inverted_row_max_reps",
+   "status": "zusaetzliche_testvariante_moeglich",
+   "weitere_status": [],
+   "kurzbefund": "Als eigene Variante für Kinder und Jugendliche 6–15 ist der modifizierte Klimmzug aus einer US-Bevölkerungsstudie nutzbar (gemeinfrei). Die norwegischen Werte sind keine Norm für Körperrudern: Waagerecht zog nur, wer keinen normalen Klimmzug schaffte.",
+   "quellen": [
+    {
+     "titel": "Reference data on anthropometrics, aerobic fitness and muscle strength in young Norwegian men and women",
+     "autoren": "Aandstad A",
+     "jahr": 2021,
+     "zeitschrift": "European Journal of Applied Physiology",
+     "doi": "10.1007/s00421-021-04784-4",
+     "url": "https://doi.org/10.1007/s00421-021-04784-4",
+     "doi_geprueft": true,
+     "population": "Norwegische Frauen und Männer 17–21 Jahre bei der Wehrdienst-Auswahl (Stufe zwei), 2011–2019; vorselektiert",
+     "n": 11927,
+     "kennzahl": "Perzentile (5.–80.) und Median horizontaler Klimmzüge, Frauen",
+     "protokollvergleich": "Fersen auf einer Bank, Körper waagerecht (App: Fersen am Boden, hüfthohe Stange). Der waagerechte Zug war nur Ersatz bei null normalen Klimmzügen. n = 11927 zählt alle geprüften Frauen; die Perzentile sind Ränge in dieser Gesamtgruppe, in der jeder normale Klimmzug über jedem waagerechten steht.",
+     "passung": "passt nicht",
+     "fundstelle": "Table 1 (Fußnote b) und Online Resource 6 (https://static-content.springer.com/esm/art%3A10.1007%2Fs00421-021-04784-4/MediaObjects/421_2021_4784_MOESM2_ESM.pdf)",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzabsatz im PMC-Volltext PMC8505311; Crossref vor/tdm CC BY 4.0",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Perzentile",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Measures of Muscular Strength in U.S. Children and Adolescents, 2012 (NCHS Data Brief 139)",
+     "autoren": "Ervin RB u. a. (NCHS)",
+     "jahr": 2013,
+     "zeitschrift": "NCHS Data Brief",
+     "doi": null,
+     "url": "https://www.cdc.gov/nchs/data/databriefs/db139.pdf",
+     "doi_geprueft": false,
+     "population": "US-Kinder und Jugendliche 6–15 Jahre, NHANES National Youth Fitness Survey 2012",
+     "n": "Jungen 352 (6–11), 242 (12–15); Mädchen 370 (6–11), 231 (12–15)",
+     "kennzahl": "Mittel/SE modifizierte Klimmzüge; Rohdaten je Kind",
+     "protokollvergleich": "Eigene Variante: Stange 1–2 Zoll über den gestreckten Armen in Rückenlage, Obergriff, nur Fersen auf der Matte, Körper gestreckt, Brust bis zum Band 8 Zoll unter der Stange; Ende bei Pause ab 2 s oder Haltungsverlust. App: hüfthohe Stange, Brust bis zur Stange.",
+     "passung": "passt mit Auflage",
+     "fundstelle": "https://www.cdc.gov/nchs/data/databriefs/db139_table.pdf, Datentabelle zu Figure 3; Rohdaten https://wwwn.cdc.gov/Nchs/Data/Nnyfs/Public/2012/DataFiles/Y_MPX.xpt und Y_DEMO.xpt",
+     "lizenz": "gemeinfrei (US-Regierung)",
+     "lizenz_beleg": "Bericht selbst: \"All material appearing in this report is in the public domain\"",
+     "lizenzklasse": "gemeinfrei",
+     "gelesen": "voll",
+     "wertart": "Mittel/SE; Rohdaten",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": {
+    "name": "Klimmzüge maximal (normaler Klimmzug)",
+    "slug_im_katalog": "pull_up_max_reps",
+    "begruendung": "Gleiche Dimension Zug-Kraftausdauer; die norwegische CC-BY-Quelle gibt für Männer 17–21 Median und Quartile sowie Perzentile (Protokoll: Obergriff, Kinn über den Balken, volle Streckung). Der bestehende Test wird nicht ersetzt.",
+    "quellen_doi": [
+     "10.1007/s00421-021-04784-4"
+    ]
+   },
+   "alternativtest_grund_wenn_null": "",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC (lit.py epmc)",
+     "OpenAlex",
+     "Crossref",
+     "WebSearch",
+     "CDC/NCHS"
+    ],
+    "sprachen": [
+     "en",
+     "ja",
+     "es",
+     "pl",
+     "ru",
+     "pt",
+     "fr",
+     "de"
+    ],
+    "suchbegriffe": [
+     "\"inverted row\" repetitions normative",
+     "\"modified pull-up\" percentiles reference",
+     "\"Australian pull-up\" OR \"horizontal pull-up\" test norms",
+     "斜め懸垂 回数 児童 生徒 体力テスト 平均",
+     "remo invertido test máximo repeticiones baremos escolares",
+     "podciąganie w zwisie leżąc test normy liczba powtórzeń",
+     "подтягивание из виса лежа на низкой перекладине норматив исследование результаты студентов",
+     "flexão na barra modificada valores de referência escolares Brasil",
+     "traction horizontale test valeurs de référence élèves",
+     "Schrägliegehang Rudern Wiederholungen Normwerte Schüler Sportler",
+     "(\"inverted row\" OR \"horizontal row\" OR \"supine row\") AND (\"maximum repetitions\" OR \"to failure\") AND athletes",
+     "Klimmzugrudern Schräghang"
+    ],
+    "nicht_erreichbar": [
+     "CyberLeninka"
+    ],
+    "zitationen_verfolgt": []
+   },
+   "naechster_schritt": "Entscheiden, ob die Variante «modifizierter Klimmzug» für 6–15 Jahre angelegt wird.",
+   "endurteil": {
+    "status_begruendung": "US-Tabelle am Rohdatensatz nachgerechnet: n und alle vier Mittelwerte stimmen genau. Die Übung ist klar beschrieben, weicht aber von der App ab, also nur als eigene Variante. Norwegen: Eine Frau mit fünf waagerechten Zügen liegt beim Median aller Frauen, nicht beim Median im Körperrudern. Wer normale Klimmzüge schafft, kommt in den waagerechten Werten gar nicht vor. Die Perzentile aus den Rohdaten hat eine zweite Rechnung ohne Abweichung bestätigt.",
+    "einbaufaehig": true,
+    "auflagen": [
+     "Nur als eigene Variante «modifizierter Klimmzug», Alter 6–15, mit Stangen- und Bandhöhe wie in der Quelle",
+     "Der Standardfehler (se) ist keine Standardabweichung: keine z-Werte oder Perzentile daraus ableiten",
+     "Als Allgemeinbevölkerung USA 2012 kennzeichnen, nicht als Sportler",
+     "Perzentile als «eigene Berechnung aus amtlichen Rohdaten» kennzeichnen (NNYFS 2012, gewichtet); sie sind keine veröffentlichte Tabelle der Behörde",
+     "Je Zelle nur 106–132 Kinder: als grobe Bänder zeigen, keine Zwischenwerte berechnen",
+     "P10 ist in neun von zehn Zellen 0, bei Mädchen 12–15 auch P25: Der Test trennt unten nicht. Null Wiederholungen nicht als bestimmtes Perzentil anzeigen",
+     "Jungen 14–15: P75 und P90 liegen fast gleich (viele Ergebnisse genau bei 20), oben nicht fein abstufen"
+    ],
+    "gesperrte_werte": [
+     "Alle norwegischen Perzentile des waagerechten Zugs für diesen Test; zulässig wären sie nur in einem zweistufigen Klimmzugtest (erst normal, bei null waagerecht) für Frauen 17–21",
+     "USA P90 Jungen 12–13 und Mädchen 14–15: im Wiederholungstest (Ziehen ganzer Erhebungsorte) schwankt der Wert um 10 bzw. 8 Wiederholungen"
+    ],
+    "zweitlesung": "67 von 67 Werten gleich (USA Tabelle 8, USA Perzentile 50, Norwegen 9)",
+    "geaendert_gegenueber_erstlesung": "Norwegen gesperrt; USA von «passt nicht» auf eigene Variante angehoben"
+   }
+  },
+  {
+   "familie": "03-koerpergewicht",
+   "test": "copenhagen_adductor_hold",
+   "status": "quelle_vorhanden_protokoll_abweichend",
+   "weitere_status": [],
+   "kurzbefund": "Nur eine Haltezeit-Studie an Profi-Balletttänzern gefunden (CC BY), aber andere Ausführung (beide Füße klemmen den Stepper) und Deckel bei 46 s.",
+   "quellen": [
+    {
+     "titel": "Functional performance tests in male and female professional dancers from four classical ballet companies – a cohort study",
+     "autoren": "Arens u. a.",
+     "jahr": 2026,
+     "zeitschrift": "BMC Sports Science, Medicine and Rehabilitation",
+     "doi": "10.1186/s13102-026-01836-0",
+     "url": "https://doi.org/10.1186/s13102-026-01836-0",
+     "doi_geprueft": true,
+     "population": "Profi-Balletttänzerinnen und -tänzer",
+     "n": "60 Frauen, 55 Männer",
+     "kennzahl": "Mittel/SD Haltezeit (Bunkie-Test)",
+     "protokollvergleich": "Beide Füße klemmen einen etwa 30 cm hohen Stepper (App: nur oberes Bein auf der Bank, unteres frei); Abbruch spätestens bei 46 s (Deckeneffekt).",
+     "passung": "passt nicht",
+     "fundstelle": "Methoden \"Bunkie test\", Table 2",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzabsatz im Springer-PDF; EPMC cc by; Crossref CC BY",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Sex Differences in Maximal and Endurance Adductor Strength: Implications for Athlete Screening and Return to Play",
+     "autoren": "Quintana-Cepedal u. a.",
+     "jahr": 2026,
+     "zeitschrift": "Journal of Strength and Conditioning Research",
+     "doi": "10.1519/jsc.0000000000005577",
+     "url": "https://doi.org/10.1519/jsc.0000000000005577",
+     "doi_geprueft": true,
+     "population": "Gesunde Sportlerinnen und Sportler verschiedener Sportarten",
+     "n": 131,
+     "kennzahl": "Wiederholungen im Brazilian Adductor Performance Test",
+     "protokollvergleich": "Zählt Wiederholungen statt Haltezeit.",
+     "passung": "passt nicht",
+     "fundstelle": "Abstract",
+     "lizenz": "Verlag, keine freie Lizenz angegeben",
+     "lizenz_beleg": "Crossref ohne Lizenz; OpenAlex closed",
+     "lizenzklasse": "verlag",
+     "gelesen": "abstract",
+     "wertart": "Gruppenvergleich",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Der Brazilian Adductor Performance Test misst ebenfalls Adduktoren-Ausdauer, seine Werte sind aber nicht frei und nur im Abstract gelesen. isometric_adduction_single_leg und eccentric_adductor_strength messen Maximalkraft; laut derselben Arbeit hängen Maximalkraft und Ausdauer der Adduktoren nur schwach zusammen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC (lit.py epmc)",
+     "OpenAlex",
+     "Crossref"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "ja",
+     "tr"
+    ],
+    "suchbegriffe": [
+     "\"Copenhagen\" adduction hold endurance time seconds",
+     "\"Copenhagen\" adductor endurance test reliability normative",
+     "Copenhagen plank test reliability hold time",
+     "Copenhagen Adduktorentest Haltezeit Normwerte Fußball",
+     "test de Copenhague aductores tiempo de resistencia futbolistas valores de referencia",
+     "teste de Copenhagen adutores tempo de sustentação atletas",
+     "planche de Copenhague temps de maintien footballeurs valeurs",
+     "コペンハーゲン アダクション 保持時間 サッカー選手",
+     "Copenhagen testi addüktör dayanıklılık futbolcu",
+     "\"Copenhagen\" AND (adduct*) AND (\"time to failure\" OR \"hold time\" OR \"endurance test\" OR \"plank\")",
+     "Copenhagen plank side plank adductor endurance test hold time reference values athletes"
+    ],
+    "nicht_erreichbar": [],
+    "zitationen_verfolgt": []
+   },
+   "naechster_schritt": "Beim Eigenvergleich bleiben.",
+   "endurteil": {
+    "status_begruendung": "Einzige Haltezeit-Quelle klemmt beide Füße an den Stepper und bricht bei 46 s ab. Eigene Gegensuche ohne passende Norm.",
+    "einbaufaehig": false,
+    "auflagen": [],
+    "gesperrte_werte": [
+     "Haltezeiten aus 10.1186/s13102-026-01836-0 (andere Ausführung, Obergrenze 46 s)"
+    ],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "eine Quelle ergänzt; Status gleich"
+   }
+  },
+  {
+   "familie": "03-koerpergewicht",
+   "test": "single_leg_hamstring_bridge",
+   "status": "quelle_vorhanden_protokoll_abweichend",
+   "weitere_status": [],
+   "kurzbefund": "Freie Mittelwerte griechischer Fußballer liegen vor, wurden aber am Ende einer langen Testreihe erhoben, teils nach anderen Ausdauertests bis zur Erschöpfung. Das ist kein ehrlicher Vergleich für einen frischen Einzeltest.",
+   "quellen": [
+    {
+     "titel": "A Field-Based Screening Protocol for Hamstring Injury Risk in Football Players: Evaluating Its Functionality Using Exploratory Factor Analysis",
+     "autoren": "Liveris NI u. a.",
+     "jahr": 2025,
+     "zeitschrift": "Sports",
+     "doi": "10.3390/sports13090295",
+     "url": "https://doi.org/10.3390/sports13090295",
+     "doi_geprueft": true,
+     "population": "Männliche Profi- und Halbprofi-Fußballer, 22,2 Jahre, Griechenland",
+     "n": 99,
+     "kennzahl": "Mittel/SD maximale Wiederholungen (dominantes Bein)",
+     "protokollvergleich": "Ferse auf 60-cm-Plattform, Knie etwa 20° gebeugt, Arme verschränkt, Boden kurz berühren, ohne Pause bis Erschöpfung; Gegenbein in Hüfte und Knie gebeugt (App: senkrecht); eine Warnung, dann Abbruch. Durchgeführt am Ende der Testreihe nach Kraft- und Sprungtests, Pause 3–5 min. Die Tabellenzeile nennt kein Bein; laut Methode gingen nur Daten des dominanten Beins ein.",
+     "passung": "passt nicht",
+     "fundstelle": "Table 2 \"SLHB (maximum repetitions)\"",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzabsatz PMC12473869; Crossref CC BY",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Interdependent Effect of Intrinsic Risk Factors on Non-Contact Lower Limb Injuries in Male Football Players: A Structural Equation Modeling Approach",
+     "autoren": "Liveris NI u. a.",
+     "jahr": 2025,
+     "zeitschrift": "Medicina",
+     "doi": "10.3390/medicina62010052",
+     "url": "https://doi.org/10.3390/medicina62010052",
+     "doi_geprueft": true,
+     "population": "Dieselbe Kohorte wie Sports 2025 (nicht unabhängig)",
+     "n": 99,
+     "kennzahl": "Min/Max/Mittel/SD dominant und nicht dominant",
+     "protokollvergleich": "Wie oben; Reihenfolge der vier Ausdauertests ausgelost, darunter Rückenstrecker-Halten. Analyse mit n = 97, Kennwerte aber gleich wie bei n = 99.",
+     "passung": "passt nicht",
+     "fundstelle": "Tabelle deskriptive Statistik, SLHB D und SLHB ND",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzabsatz PMC12842751; Crossref CC BY",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Predictive Validity of the Single Leg Hamstring Bridge Test in Military Settings",
+     "autoren": "Pori P u. a.",
+     "jahr": 2021,
+     "zeitschrift": "Applied Sciences",
+     "doi": "10.3390/app11041822",
+     "url": "https://doi.org/10.3390/app11041822",
+     "doi_geprueft": true,
+     "population": "Männliche slowenische Soldaten",
+     "n": 181,
+     "kennzahl": "Cut-off und Reliabilität",
+     "protokollvergleich": "60-cm-Box, Arme verschränkt, bis Erschöpfung: passt. Keine Verteilung der Wiederholungen für die Gesamtgruppe berichtet, nur Cut-off.",
+     "passung": "passt",
+     "fundstelle": "Table 1, ROC-Abschnitt",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref CC BY 4.0; Lizenzabsatz im PDF",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Reliabilität",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Establishing Normative Values and Clinician Assessment Accuracy for the Single Leg Bridge Endurance Test",
+     "autoren": "Worst, Henderson",
+     "jahr": 2026,
+     "zeitschrift": "International Journal of Sports Physical Therapy",
+     "doi": "10.26603/001c.154592",
+     "url": "https://doi.org/10.26603/001c.154592",
+     "doi_geprueft": true,
+     "population": "Gesunde Erwachsene, überwiegend Frauen",
+     "n": "siehe Quelle",
+     "kennzahl": "Haltezeit",
+     "protokollvergleich": "Statisches Halten in Sekunden auf der Liege, keine Box, keine Wiederholungen.",
+     "passung": "passt nicht",
+     "fundstelle": "PMC12758938",
+     "lizenz": "CC BY-NC 4.0",
+     "lizenz_beleg": "PMC-Lizenztext und Crossref",
+     "lizenzklasse": "nc",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Exzentrische Tests wie der Nordic messen Maximalkraft statt Kraftausdauer; für die Hamstring-Ausdauer fand sich kein Test mit freien, besser belegten Normen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC (lit.py epmc)",
+     "OpenAlex",
+     "Crossref"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "ja",
+     "tr"
+    ],
+    "suchbegriffe": [
+     "\"single leg hamstring bridge\" test normative",
+     "\"single leg hamstring bridge\" repetitions athletes",
+     "single leg hamstring bridge test repetitions Australian football soccer normative",
+     "einbeinige Brücke Hamstring-Test Wiederholungen Normwerte Fußball",
+     "test de puente a una pierna isquiotibiales repeticiones futbolistas",
+     "teste de ponte unilateral isquiotibiais repetições atletas",
+     "test du pont ischio-jambiers unipodal répétitions footballeurs",
+     "片脚ハムストリングブリッジテスト 回数 選手",
+     "tek bacak hamstring köprü testi futbolcu",
+     "\"single leg hamstring bridge\" OR \"single-leg hamstring bridge\" OR \"hamstring bridge test\""
+    ],
+    "nicht_erreichbar": [
+     "BJPT-Beitrag 10.1016/j.bjpt.2024.101016 (geschlossen, kein Abstract)"
+    ],
+    "zitationen_verfolgt": [
+     "10.1136/bjsports-2013-092356 (vorwärts)"
+    ]
+   },
+   "naechster_schritt": "Beim Eigenvergleich bleiben. Der brasilianische Kongressbeitrag mit Normwerten (10.1016/j.bjpt.2024.101016) ist nicht frei zugänglich.",
+   "endurteil": {
+    "status_begruendung": "Die Beinfrage wäre lösbar: Beide Beine unterscheiden sich im Mittel kaum, man könnte links und rechts einzeln vergleichen, aber nicht das App-Ergebnis «schwächere Seite». Auch das gebeugte Gegenbein wäre vertretbar. Ausschlaggebend ist die Vorermüdung: Der Test lag am Ende der Reihe, in ausgeloster Folge mit weiteren Ausdauertests. Vorermüdete Werte sind kein Fremdvergleich.",
+    "einbaufaehig": false,
+    "auflagen": [],
+    "gesperrte_werte": [
+     "Mittel und SD beider Beine aus 10.3390/sports13090295 und 10.3390/medicina62010052 (vorermüdet; n 97 oder 99 ungeklärt)"
+    ],
+    "zweitlesung": "4 von 4 Werten gleich; n beim nicht dominanten Bein abweichend (99 gegen 97), Ursache in der Quelle",
+    "geaendert_gegenueber_erstlesung": "Status von fremdvergleich_nutzbar auf quelle_vorhanden_protokoll_abweichend"
+   }
+  },
+  {
+   "familie": "03-koerpergewicht",
+   "test": "eccentric_adductor_strength",
+   "status": "quelle_vorhanden_protokoll_abweichend",
+   "weitere_status": [
+    "quelle_gefunden_nicht_ausreichend_geprueft"
+   ],
+   "kurzbefund": "Zwei freie niederländische Quellen beschreiben die Messung gut (Seitlage, Dynamometer 8 cm über dem Außenknöchel), ihre Zahlen tragen aber keine Norm: Bei den Fußballerinnen zählt n Untersuchungen statt Personen, bei den Hockeyspielern widersprechen sich die Streuungen.",
+   "quellen": [
+    {
+     "titel": "Normal hip strength and range of motion values in youth and adult female national football teams: Data from 504 assessments",
+     "autoren": "Heijboer u. a.",
+     "jahr": 2024,
+     "zeitschrift": "Physical Therapy in Sport",
+     "doi": "10.1016/j.ptsp.2024.06.005",
+     "url": "https://pure.amsterdamumc.nl/ws/files/157376947/Normal-hip-strength-and-range-of-motion-values-in-youth-and-adult-female-national-football-teams.pdf",
+     "doi_geprueft": true,
+     "population": "Fußballerinnen der niederländischen Nationalteams, U14 bis A-Team, ohne aktuelle Leistenschmerzen",
+     "n": "504 Untersuchungen an 344 Spielerinnen; je Altersgruppe 32–99 Untersuchungen, Personen je Gruppe nicht angegeben",
+     "kennzahl": "Mittel/SD Adduktionskraft in N je Altersgruppe",
+     "protokollvergleich": "Seitlage, Testbein gestreckt, anderes Bein Hüfte und Knie 90°; Dynamometer (MicroFET) 8 cm über dem Außenknöchel, innen; 3 s halten, dann 2 s Break. Ein Probeversuch, ohne Aufwärmen, Wiederholung bis zwei Versuche unter 5 % abweichen, deren Mittel zählt. App: drei Versuche, Position frei wählbar.",
+     "passung": "offen",
+     "fundstelle": "Table 1, Zeile Hip adduction strength (N); Methode Abschnitt 4.1",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzzeile im Verlags-PDF; Crossref vor CC BY 4.0; EPMC cc by",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Normal values for hip muscle strength and range of motion in elite, sub-elite and amateur male field hockey players",
+     "autoren": "Beddows u. a.",
+     "jahr": 2020,
+     "zeitschrift": "Physical Therapy in Sport",
+     "doi": "10.1016/j.ptsp.2020.08.014",
+     "url": "https://repub.eur.nl/pub/130736/Repub_130736_O-A.pdf",
+     "doi_geprueft": true,
+     "population": "Feldhockeyspieler 18–40 Jahre, drei höchste niederländische Ligen; leichte Leistenschmerzen ohne Ausfall zugelassen",
+     "n": "97 (Adduktion), 100 Spieler ausgewertet",
+     "kennzahl": "Mittel/SD Nm/kg",
+     "protokollvergleich": "Seitlage, Break-Test (3 s halten, 2 s Break), MicroFET, drei Versuche, Bestwert, 30 s Pause, ohne Aufwärmen. Marke 8 cm über dem Außenknöchel; Beinlänge vom vorderen Darmbeinstachel bis zur Marke. App: N ohne Hebelarm. Dass das Dynamometer an der Marke ansetzt, folgt aus Marke und Hebellänge, steht aber nicht wörtlich da.",
+     "passung": "offen",
+     "fundstelle": "Table 3, Zeile ADD; Protokoll in Zusatzdatei mmc1",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzzeile im PDF; Crossref vor CC BY 4.0; EPMC cc by",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Examination of Physical Characteristics and Positional Differences in Professional Soccer Players in Qatar",
+     "autoren": "Wik EH u. a.",
+     "jahr": 2018,
+     "zeitschrift": "Sports",
+     "doi": "10.3390/sports7010009",
+     "url": "https://doi.org/10.3390/sports7010009",
+     "doi_geprueft": true,
+     "population": "Männliche Profifußballer, Qatar Stars League, 24,4 Jahre",
+     "n": 195,
+     "kennzahl": "Mittel/SD Nm/kg, dominant und nicht dominant",
+     "protokollvergleich": "Seitlage, Break-Test, Handdynamometer, drei Versuche je Seite. Messpunkt und Hebelarm fehlen; laut Methode wurden Rohkräfte in N berichtet, die Tabellen zeigen Nm und Nm/kg ohne Umrechnung.",
+     "passung": "offen",
+     "fundstelle": "Table 5 \"Ecc. Hip ADD (Nm/kg)\", Table 4",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzabsatz PMC6358794; Crossref CC BY",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Poor knee strength is associated with higher incidence of knee injury in adolescent female football players: The Karolinska football injury cohort",
+     "autoren": "Fältström A u. a.",
+     "jahr": 2024,
+     "zeitschrift": "Knee Surgery, Sports Traumatology, Arthroscopy",
+     "doi": "10.1002/ksa.12567",
+     "url": "https://doi.org/10.1002/ksa.12567",
+     "doi_geprueft": true,
+     "population": "Fußballerinnen Jugend, 13,9 Jahre, Schweden",
+     "n": 373,
+     "kennzahl": "Mittel/SD exzentrische Adduktion in N/kg",
+     "protokollvergleich": "Methode und Krafttabelle im Volltext gelesen: Handdynamometer MicroFet2, drei exzentrische Versuche zu 3 s, Bestwert, 10 s Pause, Mittel beider Beine in N/kg. Körperposition und Messpunkt nennt der Artikel nicht, nur einen Verweis.",
+     "passung": "offen",
+     "fundstelle": "Tabelle Strength tests, Zeile \"Adduction, eccentric\"",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenzabsatz PMC12392389; Crossref CC BY",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Normative values for hip strength and range of motion in Dutch professional female football players – PROFE hip study",
+     "autoren": "Coenjaerts D u. a.",
+     "jahr": 2026,
+     "zeitschrift": "Journal of Science and Medicine in Sport",
+     "doi": "10.1016/j.jsams.2026.03.005",
+     "url": "https://doi.org/10.1016/j.jsams.2026.03.005",
+     "doi_geprueft": true,
+     "population": "Profi-Fußballerinnen, Niederlande",
+     "n": 100,
+     "kennzahl": "Mittel/SD Nm/kg",
+     "protokollvergleich": "Exzentrische Adduktion in Nm/kg. Haupttext nicht erreichbar (Verlag und Hochschulablage 403); die Wortbeilage nennt n und Werte je Position und Bein, aber kein Messprotokoll. Keine Werte übernommen.",
+     "passung": "offen",
+     "fundstelle": "Abstract; Zusatzdatei mmc1 (Anhang A und C)",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref vor-Lizenz CC BY; EPMC cc by",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Eccentric and Isometric Hip Adduction Strength in Male Soccer Players With and Without Adductor-Related Groin Pain: An Assessor-Blinded Comparison",
+     "autoren": "Thorborg K u. a.",
+     "jahr": 2014,
+     "zeitschrift": "Orthopaedic Journal of Sports Medicine",
+     "doi": "10.1177/2325967114521778",
+     "url": "https://doi.org/10.1177/2325967114521778",
+     "doi_geprueft": true,
+     "population": "Fußballer mit und ohne Leistenschmerz",
+     "n": 44,
+     "kennzahl": "Gruppenmittel",
+     "protokollvergleich": "Kontrollgruppe n=16, zu klein.",
+     "passung": "passt nicht",
+     "fundstelle": "Abstract",
+     "lizenz": "CC BY-NC-ND",
+     "lizenz_beleg": "EPMC PMC4555615",
+     "lizenzklasse": "nc",
+     "gelesen": "abstract",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Für die exzentrische Adduktorenkraft fand sich kein anderer Test mit besser belegten, freien Normen; isometrische Tests messen eine andere Kontraktionsform.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC (lit.py epmc)",
+     "OpenAlex",
+     "Crossref",
+     "WebSearch"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "pl",
+     "ja"
+    ],
+    "suchbegriffe": [
+     "\"eccentric adduction strength\" reference values hand-held dynamometer",
+     "eccentric hip adduction strength normative soccer break test",
+     "eccentric hip adductor strength hand-held dynamometer normative values athletes break test",
+     "exzentrische Adduktorenkraft Handdynamometer Normwerte Sportler",
+     "fuerza excéntrica de aductores dinamómetro manual valores de referencia futbolistas",
+     "força excêntrica dos adutores do quadril dinamômetro manual atletas valores de referência",
+     "force excentrique des adducteurs dynamomètre manuel valeurs normatives footballeurs",
+     "ekscentryczna siła mięśni przywodzicieli dynamometr piłkarze",
+     "股関節内転筋 遠心性筋力 ハンドヘルドダイナモメーター サッカー選手",
+     "(TITLE:\"hip strength\" OR TITLE:\"hip muscle strength\" OR TITLE:\"hip adduction\") AND (normal OR normative OR reference) AND (eccentric) AND (football OR soccer OR hockey OR athletes)",
+     "normal values hip muscle strength range of motion elite sub-elite amateur male field hockey players",
+     "normative eccentric hip adduction strength profile male professional football players side-lying break test",
+     "Heijboer hip strength youth male national team football players normal values",
+     "\"eccentric hip adduction\" AND (\"Nm/kg\" OR \"N/kg\") AND (\"side-lying\" OR \"side lying\")",
+     "Referenzwerte exzentrische Hüftadduktion Handdynamometer Fußballspieler",
+     "fuerza excéntrica aducción cadera futbolistas valores normativos break test",
+     "PROFE hip study normative values hip strength range of motion Dutch professional female football players eccentric adduction side-lying break test lever arm Coenjaerts"
+    ],
+    "nicht_erreichbar": [
+     "jsams.org Volltext 403",
+     "pure.eur.nl und sciencedirect.com 403 (Haupttext 10.1016/j.jsams.2026.03.005)",
+     "Zusatzmaterial zu 10.1016/j.ptsp.2024.06.005 nicht geladen"
+    ],
+    "zitationen_verfolgt": [
+     "10.1016/j.ptsp.2024.06.005 (vorwärts)",
+     "10.1016/j.ptsp.2020.08.014 (vorwärts)"
+    ]
+   },
+   "naechster_schritt": "Beim Eigenvergleich bleiben. Aussichtsreichste Quelle ist die Studie an niederländischen Profi-Fußballerinnen (10.1016/j.jsams.2026.03.005, CC BY): Haupttext im Browser lesen und Messpunkt sowie Hebelarm prüfen.",
+   "endurteil": {
+    "status_begruendung": "Beide Tabellen stimmen in der Zweitlesung überein, bleiben aber gesperrt. Fußballerinnen: 504 Untersuchungen an 344 Personen, 107 davon mehrfach gemessen, beide Beine zusammengefasst. Personen je Altersgruppe stehen nirgends, n ≥ 30 Personen ist also nicht belegt; gleicher Maßstab wie bei Portugal in der Familie Klimmzug. Hockey: Der Mittelwert passt zu den Untergruppen (nachgerechnet 2,81). Die Standardabweichung in Table 3 (0,4) ist aber mit den Untergruppen in Table 6 und 7 unvereinbar, deren gemeinsame Streuung schon 0,7 bis 0,8 beträgt. Wahrscheinlich sind die Untergruppenwerte falsch umgerechnet, belegen lässt sich das nicht. Messpunkt und Hebelarm wären für eine Variante ausreichend beschrieben. Katar: Messpunkt, Hebelarm und Umrechnung fehlen.",
+    "einbaufaehig": false,
+    "auflagen": [
+     "Nur Eigenvergleich mit gleichem Gerät, gleicher Position und gleichem Messpunkt"
+    ],
+    "gesperrte_werte": [
+     "Fußballerinnen (10.1016/j.ptsp.2024.06.005): alle Altersgruppen in N (Untersuchungen statt Personen) und in Nm/kg (Hebel von rund 0,93–0,96 m unplausibel lang)",
+     "Hockey (10.1016/j.ptsp.2020.08.014): Table 3 Adduktion, SD widerspricht Table 6 und 7; der Mittelwert allein ergibt keinen Vergleich",
+     "Katar: alle vier Werte in Nm/kg",
+     "Schweden (10.1002/ksa.12567): Position nicht genannt"
+    ],
+    "zweitlesung": "22 von 22 Werten gleich (Fußballerinnen 16, Hockey 2, Katar 4)",
+    "geaendert_gegenueber_erstlesung": "Status von zusaetzliche_testvariante_moeglich auf quelle_vorhanden_protokoll_abweichend; Katar gesperrt; zwei neue Quellen ergänzt und nach der Zweitlesung ebenfalls gesperrt"
+   }
+  },
+  {
+   "familie": "03-koerpergewicht",
+   "test": "plyo_push_up_10s",
+   "status": "keine_quelle_gefunden",
+   "weitere_status": [],
+   "kurzbefund": "Keine Vergleichswerte für die Anzahl plyometrischer Liegestütze in 10 s gefunden.",
+   "quellen": [],
+   "alternativtest": {
+    "name": "Medizinballstoß im Sitzen",
+    "slug_im_katalog": "seated_med_ball_throw",
+    "begruendung": "Misst Oberkörper-Schnellkraft; CC-BY-Perzentile für 17–21-Jährige (10-kg-Ball, Wurfbank mit Rückenlehne, Frauen n=13352, Männer n=21503). Abweichung zum App-Protokoll (an der Wand mit gestreckten Beinen, Ballgewicht frei): Norm gilt nur für die Bank-Variante mit 10 kg. Die Quelle berichtet für den Wurf eine Wiederholungsverlässlichkeit (ICC) von 0,95–0,96 (n = 33) und verweist auf Zusammenhänge der Kraftbatterie mit dem Bankdrück-Maximum.",
+    "quellen_doi": [
+     "10.1007/s00421-021-04784-4"
+    ]
+   },
+   "alternativtest_grund_wenn_null": "",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC (lit.py epmc)",
+     "OpenAlex",
+     "Crossref"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "ru",
+     "zh",
+     "pl"
+    ],
+    "suchbegriffe": [
+     "\"clap push-up\" OR \"plyometric push-up\" repetitions 10 seconds",
+     "clap push-up test maximum repetitions athletes normative values",
+     "plyometric push-up test 10 seconds repetitions reliability",
+     "plyometrische Liegestütze Klatschliegestütz Test Wiederholungen Normwerte",
+     "flexiones pliométricas con palmada test repeticiones valores de referencia",
+     "teste de flexão de braços pliométrica com palma repetições atletas",
+     "pompes claquées test nombre de répétitions sportifs valeurs",
+     "отжимания с хлопком тест за 10 секунд спортсмены норматив",
+     "拍手俯卧撑 测试 次数 运动员",
+     "pompki z klaśnięciem test siły eksplozywnej normy zawodników",
+     "(\"explosive push-up\" OR \"plyometric push-up\" OR \"clap push-up\") AND (\"10 s\" OR \"10 seconds\" OR \"maximum number\")"
+    ],
+    "nicht_erreichbar": [],
+    "zitationen_verfolgt": []
+   },
+   "naechster_schritt": "Eigenvergleich; ggf. Bank-Variante des Medizinballstoßes (10 kg) anbieten.",
+   "endurteil": {
+    "status_begruendung": "Eigene Gegensuche ohne Vergleichswerte für plyometrische Liegestütze in 10 s. Der Medizinballstoß misst dieselbe Schnellkraft des Oberkörpers und ist besser belegt, seine Norm gilt aber nur auf der Bank mit 10 kg.",
+    "einbaufaehig": false,
+    "auflagen": [],
+    "gesperrte_werte": [],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "nein; Alternativtest bestätigt"
    }
   },
   {
@@ -10191,6 +11113,22 @@
    "datei": "strength_10rm__piper_m_frontdruecken_sitzend.csv",
    "pmcid_oder_url": "https://journal.iusca.org/index.php/Journal/article/download/40/101/",
    "was_auslesen": "Männer, Pre-Training, Seated Front Press: alle 8 Gewichtsklassen, n, Mittel, SD, P5–P95; Einheit lb"
+  },
+  {
+   "test": "inverted_row_max_reps",
+   "doi": null,
+   "tabelle": "Datentabelle zu Figure 3",
+   "datei": "inverted_row_max_reps__nnyfs-mittel.csv",
+   "pmcid_oder_url": "https://www.cdc.gov/nchs/data/databriefs/db139_table.pdf",
+   "was_auslesen": "Modifizierter Klimmzug: n, Mittelwert und Standardfehler je Geschlecht und Altersgruppe."
+  },
+  {
+   "test": "inverted_row_max_reps",
+   "doi": null,
+   "tabelle": "Eigene Berechnung aus amtlichen Rohdaten NNYFS 2012",
+   "datei": "inverted_row_max_reps__nnyfs-perzentile.csv",
+   "pmcid_oder_url": "https://wwwn.cdc.gov/Nchs/Data/Nnyfs/Public/2012/DataFiles/Y_MPX.xpt",
+   "was_auslesen": "Y_MPX und Y_DEMO über SEQN verbinden, MPXPULL vorhanden; gewichtet mit WTMEC; Alter RIDEXAGY in Bändern 6–7, 8–9, 10–11, 12–13, 14–15, getrennt nach RIAGENDR (1 = m, 2 = w). Je Zelle n sowie P10, P25, P50, P75, P90 als kleinster Wert mit kumuliertem Gewichtsanteil ab p. Kontrolle: 6–11 und 12–15 müssen n und Mittel der Datentabelle zu Figure 3 ergeben."
   },
   {
    "test": "farmers_carry",
