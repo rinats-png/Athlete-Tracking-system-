@@ -51,6 +51,7 @@ const HOT_LOADS = new Set([
   'sandbag_lunges_100m',
   'burpee_broad_jump_80m',
   'row_1000m',
+  'farmers_carry',
 ])
 
 /** Zeigt die Vorbereitung den Hinweis zur Hitze? Keine Gradzahl. */

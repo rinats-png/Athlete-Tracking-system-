@@ -31,7 +31,7 @@ test.describe('Regel', () => {
     for (const slug of ['cooper_12min', 'run_5k', 'loaded_march', 'murph']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
     // L10: alle Tests der Dimension Ausdauer, auch die submaximalen.
     for (const slug of ['hr_drift_test', 'vt1_talk_test', 'submax_efficiency_bike']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
-    for (const slug of ['cindy_20min_amrap', 'assault_bike_10min_cal', 'combat_rounds', 'grappling_circuit_5min', 'sandbag_lunges_100m', 'burpee_broad_jump_80m', 'row_1000m']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
+    for (const slug of ['cindy_20min_amrap', 'assault_bike_10min_cal', 'combat_rounds', 'grappling_circuit_5min', 'sandbag_lunges_100m', 'burpee_broad_jump_80m', 'row_1000m', 'farmers_carry']) expect(heatSensitive(getTest(slug)!), slug).toBe(true)
     expect(heatSensitive(getTest('standing_broad_jump')!)).toBe(false)
   })
 

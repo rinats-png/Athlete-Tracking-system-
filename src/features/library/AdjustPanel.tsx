@@ -17,13 +17,13 @@ import { localDay } from '@/domain/diary'
  */
 export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
-  const { saveTrainingBlock } = useAppData()
+  const { trainingBlocks, saveTrainingBlock } = useAppData()
   const { index } = useLibrary()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today, painKnownHere()), [block, today])
+  const review = useMemo(() => reviewFeedback(block, today, painKnownHere(), trainingBlocks), [block, today, trainingBlocks])
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
-  const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today) : null), [pct, index, block, today])
+  const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today, trainingBlocks) : null), [pct, index, block, today, trainingBlocks])
   const name = (sessionId: string, part: number) => {
     const s = block.sessions.find((x) => x.id === sessionId)
     const p = s?.blocks[part]
