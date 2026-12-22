@@ -329,3 +329,19 @@ test.describe('A01 Oberfläche', () => {
     await expect(page.getByTestId('search-sport-freestyle')).toHaveCount(0)
   })
 })
+
+test('A01-Nachtrag: allgemeine Ausdauertests erscheinen bei jeder Sportart desselben Bereichs', async ({ page }) => {
+  await openDemo(page)
+  for (const [q, ids] of [
+    ['Trail running', ['lactate_step_test', 'hr_drift_test']],
+    ['Marathon', ['hr_drift_test']],
+    ['Half marathon', ['lactate_step_test']],
+  ] as const) {
+    await page.goto(`/suche?q=${encodeURIComponent(q)}`, { waitUntil: 'domcontentloaded' })
+    const group = page.getByTestId('search-group-test')
+    await expect(group.locator('[data-testid^="search-test-"]').first()).toBeVisible()
+    const more = group.getByRole('button')
+    if (await more.count()) await more.first().click()
+    for (const id of ids) await expect(group.getByTestId(`search-test-${id}`), `${q}: ${id}`).toBeVisible()
+  }
+})

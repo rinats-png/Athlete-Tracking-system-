@@ -366,13 +366,14 @@ export function searchAll(docs: SearchDoc[], query: string, chips: TrainingFocus
   // Erst wenn nichts genau passt: Tippfehler verzeihen.
   if (hits.length === 0 && q) hits = rank((doc) => typoScore(doc, words(q)))
   // Nennt die Eingabe genau eine Sportart («Freistil»), bringt der Sportname
-  // allein keine Tests anderer Sportarten mit («Freistil-Ringen»).
+  // allein keine Tests anderer Sportbereiche mit («Freistil-Ringen»). Tests
+  // des eigenen Bereichs und ohne Sportbindung bleiben (Laktatstufen, HF-Drift).
   const named = new Set(docs.filter((d) => d.kind === 'sport' && q && d.own?.includes(q)).map((d) => d.id))
   if (named.size > 0) {
-    hits = hits.filter((h) => h.doc.kind !== 'test' || words(q).every((w) => h.doc.primary.includes(w)) || h.doc.sportIds?.some((id) => named.has(id)))
     // Bei gleichem Rang zuerst, was eigens zu diesem Sportbereich gehört: Schwimmtests vor Klimmzug und Unterarmstütz.
     const categoryOf = new Map(docs.filter((d) => d.kind === 'sport').map((d) => [d.id, d.categoryId]))
     const categories = new Set([...named].map((id) => categoryOf.get(id)))
+    hits = hits.filter((h) => h.doc.kind !== 'test' || !h.doc.sportIds?.length || words(q).every((w) => h.doc.primary.includes(w)) || h.doc.sportIds.some((id) => categories.has(categoryOf.get(id))))
     hits = hits.map((h) => (h.doc.kind !== 'test' || !h.doc.sportIds?.length ? h : { ...h, score: h.score + h.doc.sportIds.filter((id) => categories.has(categoryOf.get(id))).length / h.doc.sportIds.length }))
   }
   return hits.sort((a, b) => b.score - a.score || nameLength(a.doc) - nameLength(b.doc) || a.doc.primary.localeCompare(b.doc.primary))
