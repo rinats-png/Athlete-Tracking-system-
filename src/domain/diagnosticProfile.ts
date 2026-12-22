@@ -1,3 +1,4 @@
+import { canPerform, type EquipmentId } from '@/data/equipment'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { referencesForTest } from '@/domain/testModel'
@@ -56,6 +57,10 @@ export interface DiagnosticProfileInput {
   sex: Sex | null
   birthDate: string | null
   results: StoredResult[]
+  /** Vorhandenes Material; leer oder fehlend heisst: nicht gefiltert. */
+  owned?: ReadonlySet<EquipmentId>
+  /** Wie viele Tests zum Start vorgeschlagen werden (Zeitbudget). */
+  count?: number
 }
 
 function hasReferenceFor(slug: string, sex: Sex | null, age: number | null, disciplineId: string | null) {
@@ -82,6 +87,7 @@ export function buildDiagnosticProfile(input: DiagnosticProfileInput): Diagnosti
   for (const [slug, role] of candidates) {
     const test = getTest(slug)
     if (!test) continue
+    if (input.owned?.size && !canPerform(test.equipmentIds, input.owned)) continue
     const reasons: RankedTest['reasons'] = []
     let score = 0
     if (role === 'core') {
@@ -112,7 +118,7 @@ export function buildDiagnosticProfile(input: DiagnosticProfileInput): Diagnosti
   const unmeasured = ranked.filter((t) => !t.measured)
   const recommendedStart = (unmeasured.length > 0 ? unmeasured : ranked).slice(
     0,
-    START_RECOMMENDATION_COUNT,
+    input.count ?? START_RECOMMENDATION_COUNT,
   )
   const startSlugs = new Set(recommendedStart.map((t) => t.slug))
   return {

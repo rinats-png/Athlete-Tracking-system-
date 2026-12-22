@@ -845,7 +845,7 @@
     },
     "sport": {
       "title": "Tu deporte principal",
-      "body": "Decide qué tests se sugieren primero y con qué grupos de atletas te comparas. Otros deportes vienen en el siguiente paso.",
+      "body": "Determina qué tests se proponen primero y con qué grupos de deportistas te comparas. Puedes añadir más deportes después en el perfil.",
       "search": "Buscar deporte",
       "searchPlaceholder": "Buscar — p. ej. judo, maratón, bombero",
       "noMatch": "No se encontró ningún deporte para «{{query}}». «Fitness general» sirve para todo lo que no está en la lista.",
@@ -910,20 +910,6 @@
         "data": "Tus datos son tuyos. Están primero en tu dispositivo y medir funciona sin conexión. Con tu cuenta, además se guardan automáticamente en servidores de la UE. Un entrenador solo ve lo que tú compartes, y puedes retirar cualquier permiso. La exportación es siempre completa y gratuita."
       }
     },
-    "role": {
-      "title": "¿Para ti o para otros?",
-      "body": "Esto decide todo el recorrido. Puedes cambiarlo en cualquier momento en el perfil.",
-      "options": {
-        "solo": {
-          "label": "Para mí",
-          "hint": "Te mides a ti mismo y sigues tu propia evolución."
-        },
-        "coach": {
-          "label": "Entreno a otros",
-          "hint": "Testas atletas, gestionas sus perfiles y analizas grupos."
-        }
-      }
-    },
     "person": {
       "title": "Tus datos",
       "body": "Cada uno decide con qué grupo te comparas. Sin ellos un valor puede guardarse pero no situarse — y situar valores es para lo que está hecha esta app."
@@ -958,6 +944,33 @@
       "startFirst": "Crear la primera sesión",
       "firstTitle": "Primera evaluación",
       "toCoach": "Al área de entrenador"
+    },
+    "way": {
+      "title": "¿Cómo quieres empezar?",
+      "body": "Solo preguntamos por tiempo y material si vamos a recomendarte algo.",
+      "options": {
+        "check": {
+          "label": "Chequeo de forma",
+          "hint": "Una visión general, sin deporte."
+        },
+        "sport": {
+          "label": "Diagnóstico deportivo",
+          "hint": "Tests adaptados a tu deporte."
+        },
+        "single": {
+          "label": "Un solo test",
+          "hint": "Tú eliges un test del catálogo."
+        }
+      }
+    },
+    "time": {
+      "label": "¿De cuánto tiempo dispones?",
+      "options": {
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min o más"
+      },
+      "hint": "Define cuántos tests proponemos para empezar."
     }
   },
   "ageClass": {
@@ -1428,12 +1441,14 @@
     "back": "Atrás",
     "roleQuestion": "¿Para qué usas KYDON?",
     "role": {
-      "athlete": "Para mí",
-      "coach": "Entreno a otros"
+      "athlete": "Quiero evaluarme",
+      "coach": "Entreno a un equipo",
+      "both": "Ambas cosas"
     },
     "roleHint": {
       "athlete": "Tus propios valores, tu historial, tus informes.",
-      "coach": "Varios atletas, tests de grupo, focos de entrenamiento por persona."
+      "coach": "Varios atletas, tests de grupo, focos de entrenamiento por persona.",
+      "both": "Te evalúas y también entrenas a deportistas."
     },
     "planQuestion": "¿Qué nivel encaja? Puedes cambiarlo en cualquier momento.",
     "planNotYet": "Aún no se puede comprar nada: no hay procesamiento de pagos. La elección se recuerda y da forma a lo que ofrece la app — no es un pedido.",

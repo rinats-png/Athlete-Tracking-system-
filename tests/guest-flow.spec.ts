@@ -57,7 +57,7 @@ test.describe('Gastmodus', () => {
     await page.getByRole('button', { name: 'Alle Daten löschen' }).click()
     await page.getByRole('button', { name: 'Ja, löschen' }).click()
     // Ein leerer Bestand führt ehrlich wieder durch den Einstieg.
-    await expect(page.getByText('Schritt 1 von 9')).toBeVisible()
+    await expect(page.getByText('Schritt 1 von 6')).toBeVisible()
   })
 
   test('es werden keine Netzwerkanfragen an Fremdziele gestellt', async ({ page }) => {

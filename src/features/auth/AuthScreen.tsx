@@ -63,6 +63,8 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
   const cardRef = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<GatePhase>('gather')
   const [pane, setPane] = useState<Pane>('signin')
+  // Von der Bestätigungsseite zurück: die E-Mail steht schon da.
+  const [signInEmail, setSignInEmail] = useState('')
   /*
    * Der Inhalt erscheint ERST, wenn die Punkte den Umriss erreicht haben.
    *
@@ -160,7 +162,17 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
             ))}
           </div>
 
-          {pane === 'signin' ? <SignInPane onDone={leave} /> : <RegisterPane onDone={leave} />}
+          {pane === 'signin' ? (
+            <SignInPane onDone={leave} initialEmail={signInEmail} />
+          ) : (
+            <RegisterPane
+              onDone={leave}
+              onSignIn={(email) => {
+                setSignInEmail(email)
+                setPane('signin')
+              }}
+            />
+          )}
         </div>
       </div>
     </main>
@@ -181,10 +193,10 @@ function useAuthError() {
   return (reason: AuthOutcome['reason']) => (reason ? t(`auth.error.${reason}`) : null)
 }
 
-function SignInPane({ onDone }: { onDone: (account: Account) => void }) {
+function SignInPane({ onDone, initialEmail }: { onDone: (account: Account) => void; initialEmail: string }) {
   const { t } = useTranslation()
   const message = useAuthError()
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(initialEmail)
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -299,24 +311,26 @@ function SignInPane({ onDone }: { onDone: (account: Account) => void }) {
  * wählen will, überspringt sie: eine erzwungene Kaufentscheidung vor dem
  * ersten Messwert wäre eine Zumutung.
  */
-function RegisterPane({ onDone }: { onDone: (account: Account) => void }) {
+function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void; onSignIn: (email: string) => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const [step, setStep] = useState<Step>('role')
   const [role, setRole] = useState<AccountRole>('athlete')
+  const [both, setBoth] = useState(false)
   const [planId, setPlanId] = useState<string | null>(null)
 
   if (step === 'role') {
     return (
       <div className="mt-5 space-y-3">
         <p className="text-[13px] leading-relaxed text-ink-secondary">{t('auth.roleQuestion')}</p>
-        {(['athlete', 'coach'] as const).map((option) => (
+        {(['athlete', 'coach', 'both'] as const).map((option) => (
           <button
             key={option}
             type="button"
             className="block min-h-12 w-full rounded-[var(--radius-md)] border border-glass-border bg-surface-raised px-4 py-3 text-left shadow-[inset_0_1px_0_var(--glass-edge)] hover:border-accent hover:bg-accent-quiet"
             onClick={() => {
-              setRole(option)
+              setRole(option === 'athlete' ? 'athlete' : 'coach')
+              setBoth(option === 'both')
               // Eine Stufe der anderen Rolle darf nicht stehen bleiben.
               setPlanId(null)
               setStep('plan')
@@ -382,7 +396,7 @@ function RegisterPane({ onDone }: { onDone: (account: Account) => void }) {
     )
   }
 
-  return <RegisterDetails role={role} planId={planId} onBack={() => setStep('plan')} onDone={onDone} />
+  return <RegisterDetails role={role} both={both} planId={planId} onBack={() => setStep('plan')} onDone={onDone} onSignIn={onSignIn} />
 }
 
 /**
@@ -395,10 +409,14 @@ function RegisterPane({ onDone }: { onDone: (account: Account) => void }) {
  */
 function RegisterDetails({
   role,
+  both,
   planId,
   onBack,
   onDone,
+  onSignIn,
 }: {
+  both: boolean
+  onSignIn: (email: string) => void
   role: AccountRole
   planId: string | null
   onBack: () => void
@@ -421,7 +439,7 @@ function RegisterDetails({
         <p className="text-[13px] leading-relaxed text-ink-secondary">
           {t('auth.confirmBody', { email: confirmFor })}
         </p>
-        <Button type="button" size="sm" variant="outline" onClick={() => setConfirmFor(null)}>
+        <Button type="button" size="sm" variant="outline" onClick={() => onSignIn(confirmFor)}>
           {t('auth.backToSignIn')}
         </Button>
       </div>
@@ -435,6 +453,7 @@ function RegisterDetails({
       name: name.trim() || t('auth.defaultName'),
       email,
       role,
+      ...(both ? { tests: true } : {}),
       planId,
       createdAt: new Date().toISOString(),
       dpaAcceptedAt: null,

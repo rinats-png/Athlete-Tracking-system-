@@ -5,10 +5,13 @@ import { SPORT_CATEGORIES, DISCIPLINES, coreSlugs, type Discipline } from '@/dat
 import { cn } from '@/lib/utils'
 import { SportArt } from '@/components/signature/SportArt'
 import { pick } from '@/i18n/pick'
+import { useLocale } from '@/features/shared/useLocale'
+import { searchSports } from '@/domain/search'
 
 /**
  * Die Sportartenliste — alle Disziplinen, nach Bereichen gruppiert, mit
- * Suche über Name und Zweitnamen.
+ * Suche über Namen, Zweitnamen und Bereich. Beim Suchen steht
+ * eine Trefferliste nach Rang, der Bereich an jeder Zeile.
  *
  * Einmal gebaut, an drei Stellen benutzt: Hauptsportart im Einstieg, weitere
  * Sportarten im Einstieg, Sportartwechsel im Profil. Eine Liste, die an
@@ -19,26 +22,21 @@ export function SportList({
   onToggle,
   multiple = false,
   exclude = [],
-  autoFocus = false,
 }: {
   selected: string[]
   onToggle: (id: string) => void
   multiple?: boolean
   exclude?: string[]
-  autoFocus?: boolean
 }) {
-  const { t, i18n } = useTranslation()
-  const lang = i18n.language.startsWith('en') ? 'en' : 'de'
+  const { t } = useTranslation()
+  const lang = useLocale()
   const [query, setQuery] = useState('')
 
-  const matches = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    const pool = DISCIPLINES.filter((d) => !exclude.includes(d.id))
-    if (!needle) return pool
-    return pool.filter((d) =>
-      [d.name.de, d.name.en, ...(d.aliases ?? [])].join(' ').toLowerCase().includes(needle),
-    )
-  }, [query, exclude])
+  const searching = query.trim() !== ''
+  const matches = useMemo(
+    () => searchSports(DISCIPLINES.filter((d) => !exclude.includes(d.id)), query),
+    [query, exclude],
+  )
 
   const row = (discipline: Discipline) => {
     const active = selected.includes(discipline.id)
@@ -71,7 +69,14 @@ export function SportList({
               className="size-10 shrink-0 rounded-[10px]"
               position="50% 40%"
             />
-            <span className="truncate text-[15px] font-medium">{pick(discipline.name, lang)}</span>
+            <span className="min-w-0">
+              <span className="block truncate text-[15px] font-medium">{pick(discipline.name, lang)}</span>
+              {searching && (
+                <span className="block truncate text-[12px] text-ink-muted">
+                  {pick(SPORT_CATEGORIES.find((c) => c.id === discipline.categoryId)?.name, lang)}
+                </span>
+              )}
+            </span>
           </span>
           <span className="shrink-0 text-[12px] text-ink-muted">
             {t('tests.coreCount', { count: coreSlugs(discipline).length })}
@@ -92,12 +97,12 @@ export function SportList({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('onboarding.sport.searchPlaceholder')}
           className="h-full w-full min-w-0 bg-transparent text-[16px] outline-none"
-          autoFocus={autoFocus}
         />
       </label>
 
       <div className="mt-3 min-h-0 flex-1 overflow-y-auto rounded-[var(--radius-md)] border border-glass-border bg-surface-raised">
-        {SPORT_CATEGORIES.map((category) => {
+        {searching && <ul>{matches.map(row)}</ul>}
+        {!searching && SPORT_CATEGORIES.map((category) => {
           const inCategory = matches.filter((d) => d.categoryId === category.id)
           if (inCategory.length === 0) return null
           return (
