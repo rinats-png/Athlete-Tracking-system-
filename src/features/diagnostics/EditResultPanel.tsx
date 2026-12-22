@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
-import { PRESET_METHODS, PROTOCOL_VERSION, methodChoicesFor } from '@/data/protocolV1'
-import { statedMethod } from '@/domain/protocolMatch'
+import { PRESET_METHODS, PROTOCOL_VERSION, methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
+import { isEstimatedMax, statedMethod } from '@/domain/protocolMatch'
 import { MethodField } from '@/features/shared/MethodField'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -92,8 +92,11 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     const time = result.performedAt.slice(10)
     // Mit der ausdrücklichen Angabe endet die stille Vorgabe von Protokoll v1.0.
     const stated = PRESET_METHODS[result.testSlug]?.since
-    const protocol =
-      method === statedMethod(result)
+    // Die Wiederholungen wurden auf eine berichtigt: die Schätzung von vorher gilt nicht mehr.
+    const lifted = isEstimatedMax(result) && !isEstimatedMax({ testSlug: result.testSlug, values: parsed }) && method === 'estimated_e1rm'
+    const protocol = lifted
+      ? { method: protocolSpecFor(result.testSlug) ? 'direct_1rm' : null }
+      : method === statedMethod(result)
         ? undefined
         : { method, ...(stated && result.protocol.version === PROTOCOL_VERSION ? { version: stated } : {}) }
     editResult(result.id, { values: parsed, performedAt: `${day}${time}`, protocol })

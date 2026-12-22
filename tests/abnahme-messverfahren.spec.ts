@@ -268,7 +268,6 @@ test.describe('A03 Oberfläche', () => {
   })
 
   test('1RM aus 8 Wiederholungen ist geschätzt und wird nicht als «direkt getestet» gespeichert', async ({ page }) => {
-    test.fail(true, 'Mangel A03-3: die Vorgabe «direktes 1RM» bleibt bei mehreren Wiederholungen stehen; die Schätzung wird mit echten 1RM verglichen')
     await seedSingle(page, [
       result('echt', 'back_squat_1rm', '2026-11-01', 130, 'direct_1rm', {
         values: { loadKg: 130, reps: 1 },
@@ -363,4 +362,13 @@ test('Athletenvergleich: anders Gemessene stehen in eigener Rangfolge, Vorgaben 
   const last = compareOnTest('farmers_carry', [at('a', 'farmers_carry', 30, null, { loadKg: 32, distanceM: 40 }), at('b', 'farmers_carry', 20, null, { loadKg: 16, distanceM: 40 })])!
   expect(last.entries).toHaveLength(1)
   expect(last.others).toHaveLength(1)
+})
+
+test('1RM: gespeicherte Wiederholungen ordnen Altbestand als Schätzung ein, ohne ihn zu ändern', () => {
+  for (const slug of ['back_squat_1rm', 'bench_press_1rm', 'overhead_press_1rm', 'clean_1rm', 'weighted_pull_up_1rm']) {
+    const alt = result('a', slug, '2026-01-01', 125, 'direct_1rm', { values: { loadKg: 100, addedLoadKg: 100, reps: 8 } })
+    const echt = result('b', slug, '2026-02-01', 130, 'direct_1rm', { values: { loadKg: 130, addedLoadKg: 130, reps: 1 } })
+    expect(changeReport([alt, echt], echt), slug).toMatchObject({ verdict: 'first', otherProtocol: 1 })
+    expect(alt.protocol.method).toBe('direct_1rm')
+  }
 })
