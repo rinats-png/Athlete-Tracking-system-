@@ -1,29 +1,29 @@
 {
  "stand": "2026-12-22",
  "hinweis": "Abgleich unserer 96 Tests ohne passende Quelle mit einer unabhängigen Zweitrecherche. Zwei getrennte KI-Lesungen am Original, abschließendes Urteil. Freigegeben oder eingebaut ist damit nichts. Aus der Zweitrecherche (in der Tabelle «Paket») selbst ist nichts übernommen.",
- "beurteilt": 60,
+ "beurteilt": 72,
  "von": 96,
  "zaehlung": {
   "verhaeltnis": {
-   "neue_quelle": 40,
-   "gleiche_quelle": 16,
+   "neue_quelle": 49,
+   "gleiche_quelle": 19,
    "widersprechendes_urteil": 4
   },
   "einstufung_paketquelle": {
-   "nur_einordnung": 21,
-   "blockiert": 19,
-   "nur_methode": 19,
-   "eigene_variante": 1
+   "nur_methode": 25,
+   "nur_einordnung": 24,
+   "blockiert": 21,
+   "eigene_variante": 2
   },
   "einstufung_gesamt": {
-   "nur_einordnung": 33,
-   "nur_methode": 10,
-   "eigene_variante": 9,
-   "blockiert": 5,
+   "nur_einordnung": 38,
+   "nur_methode": 14,
+   "eigene_variante": 11,
+   "blockiert": 6,
    "direkt": 3
   },
   "geaenderte_urteile": 1,
-  "fehler_in_der_zweitrecherche": 6
+  "fehler_in_der_zweitrecherche": 7
  },
  "tests": [
   {
@@ -475,6 +475,154 @@
    "lesungen_einig": false
   },
   {
+   "test": "strength_5rm",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Reliability of a 5-Repetition Maximum Strength Test in Recreational Athletes",
+     "autoren": "Gail, Künzell",
+     "jahr": 2014,
+     "doi": "10.5960/dzsm.2014.138",
+     "url": "https://www.germanjournalsportsmedicine.com/archive/archive-2014/heft-11/reliability-of-a-5-repetition-maximum-strength-test-in-recreational-athletes/",
+     "gelesen": "voll",
+     "population": "Freizeitsportler, Deutschland",
+     "n": "25 (16 Männer, 9 Frauen)",
+     "kennzahl": "Zuverlässigkeit (ICC, VK); Mittelwerte nur dieser Kleingruppe",
+     "protokollvergleich": "nein: andere Übungen (Geräte statt Kniebeuge, Bankdrücken, Kreuzheben), keine Summe",
+     "lizenz": "CC BY-NC-SA 4.0 (nicht kommerziell)",
+     "lizenz_fundstelle": "Zeitschriftenseite /resources/audience-and-open-access-policy, Satz zur Licensing policy; im Artikel selbst keine Lizenzzeile"
+    },
+    {
+     "titel": "Prediction of one repetition maximum strength from multiple repetition maximum testing and anthropometry",
+     "autoren": "Reynolds, Gordon, Robergs",
+     "jahr": 2006,
+     "doi": "10.1519/R-15304.1",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16937972/",
+     "gelesen": "abstract",
+     "population": "Erwachsene 18–69 Jahre",
+     "n": "70 (34 Männer, 36 Frauen)",
+     "kennzahl": "Schätzgleichungen",
+     "protokollvergleich": "nein: Bankdrücken und Beinpresse zur 1RM-Schätzung, keine Kniebeuge und kein Kreuzheben",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenz; OpenAlex OA closed"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Gail/Künzell prüften die Wiederholbarkeit an Beinpresse und Beinbeuger mit 25 Personen; für die drei Langhantelübungen der App trägt das nichts. Die Lizenz ist zusätzlich nicht kommerziell. Reynolds liefert nur Schätzgleichungen.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Beide ohne Norm. Das Paket sagt nicht, dass nur Beinpresse und Beinbeuger geprüft wurden.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "strength_3rm",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "The Reliability of 1- and 3RM Tests of Unilateral Strength in Trained and Untrained Men and Women",
+     "autoren": "McCurdy u. a.",
+     "jahr": 2004,
+     "doi": null,
+     "url": "https://www.jssm.org/volume03/iss3/cap/jssm-03-190.pdf",
+     "gelesen": "voll",
+     "population": "Trainierte und Untrainierte, Männer und Frauen, USA",
+     "n": "52: untrainiert 8 Männer und 22 Frauen, trainiert 10 Männer und 12 Frauen",
+     "kennzahl": "Zuverlässigkeit (ICC); Mittelwerte kleiner Gruppen",
+     "protokollvergleich": "nein: einbeinig, nur eine Übung, keine Summe",
+     "lizenz": "widersprüchlich: Text nennt CC BY-NC-ND 4.0, der Verweis daran führt zu CC BY 4.0, daneben «All rights reserved»; strengere Angabe gilt, also nicht frei",
+     "lizenz_fundstelle": "Fußzeile von jssm.org (Quelltext); im Artikel-PDF keine Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Einbeinige Kniebeuge mit aufgelegtem hinterem Fuß statt Summe aus drei Lifts, alle Gruppen unter 30 Personen. Zur Reliabilität brauchbar, nicht als Vergleich. Die Lizenzangabe der Zeitschrift widerspricht sich.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zusätzlich 3RM-Kreuzheben (Hex-Bar, CC0) geprüft und dem Test deadlift_3rm_aft zugeordnet.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "strength_10rm",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Effects of Different Between Test Rest Intervals in Reproducibility of the 10-Repetition Maximum Load Test: A Pilot Study with Recreationally Resistance Trained Men",
+     "autoren": "Monteiro u. a.",
+     "jahr": 2019,
+     "doi": "10.70252/RYPO6126",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6719818/",
+     "gelesen": "abstract",
+     "population": "Krafttrainierte Männer",
+     "n": "12",
+     "kennzahl": "Zuverlässigkeit (ICC, Änderung zum Retest)",
+     "protokollvergleich": "nein: Geräte und Kombination anders, keine Summe aus zwei Lifts",
+     "lizenz": "ungeklärt (OpenAlex nennt CC BY-ND, am Original keine Lizenzaussage)",
+     "lizenz_fundstelle": "OpenAlex; PMC liefert nur Kopfdaten und Abstract"
+    },
+    {
+     "titel": "Prediction of one repetition maximum strength from multiple repetition maximum testing and anthropometry",
+     "autoren": "Reynolds, Gordon, Robergs",
+     "jahr": 2006,
+     "doi": "10.1519/R-15304.1",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16937972/",
+     "gelesen": "abstract",
+     "population": "Erwachsene 18–69 Jahre",
+     "n": "70 (34 Männer, 36 Frauen)",
+     "kennzahl": "Schätzgleichungen",
+     "protokollvergleich": "nein: Bankdrücken und Beinpresse zur 1RM-Schätzung, keine Kniebeuge und kein Kreuzheben",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenz; OpenAlex OA closed"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Pilotstudie mit 12 Männern untersucht nur den Abstand zwischen zwei Tests. Die Gesamteinstufung stützt sich allein auf unsere freie Quelle mit 10RM-Perzentilen männlicher Studenten. Die vom Paket genannte Tabelle 1 war nicht lesbar und bleibt ungeprüft.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Piper u. a. 2021 (10.47206/ijsc.v1i1.40, CC BY) als eigene Variante für Männer; fehlt im Paket.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "opener_simulation",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Weight Selection Attempts of Elite Classic Powerlifters",
+     "autoren": "Travis, Zourdos, Bazyler",
+     "jahr": 2020,
+     "doi": "10.1177/0031512520967608",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33095691/",
+     "gelesen": "abstract",
+     "population": "Internationale Kraftdreikämpfer",
+     "n": "66 Männer, 43 Frauen",
+     "kennzahl": "Anteil des ersten am dritten Versuch, Steigerungen",
+     "protokollvergleich": "nein: Wettkampf, keine Simulation mit festem Opener",
+     "lizenz": "Verlag, keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref; PubMed-Abstract"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Versuchswahl im Wettkampf ist kein Testwert. Ausgewertet wurden nur Heber mit lauter gültigen Versuchen, daher ist auch keine Erfolgsquote ableitbar.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Eigene Auswertung gemeinfreier Wettkampfdaten und Darragh u. a. 2025, beide begründet nicht als Vergleich.",
+   "lesungen_einig": true
+  },
+  {
    "test": "whole_body_isometric_force",
    "verhaeltnis": "neue_quelle",
    "quellen": [
@@ -540,6 +688,351 @@
    ],
    "wir_weiter": "Gegensuche nach Normen und Wiederholbarkeit dokumentiert, ohne Fund.",
    "lesungen_einig": true
+  },
+  {
+   "test": "wall_sit_hold",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Special Olympics British Columbia – Functional Testing Manual (April 2022)",
+     "autoren": "Special Olympics BC",
+     "jahr": 2022,
+     "doi": null,
+     "url": "https://specialolympics.ca/media/qkmnidc0/sobc-functionaltestingmanual-apr2022.pdf",
+     "gelesen": "voll",
+     "population": "keine Stichprobe; nur Männer/Frauen",
+     "n": "keine Angabe",
+     "kennzahl": "fünf Bewertungsstufen in Sekunden, laut Handbuch «Data from Top End Sports»",
+     "protokollvergleich": "Ablauf im Kern gleich (beidbeinig, 90°), Arme wahlweise auf den Oberschenkeln. Die Stufen gehören aber nicht zu diesem Ablauf, siehe zweite Quelle.",
+     "lizenz": "ungeklärt, keine Lizenzangabe; Tabelle stammt von einer Webseite Dritter",
+     "lizenz_fundstelle": "PDF durchsucht, keine Rechteangabe; Quellenvermerk S. 14"
+    },
+    {
+     "titel": "Single-Leg Wall Sit Test (Herkunftsseite der Tabelle)",
+     "autoren": "Top End Sports",
+     "jahr": null,
+     "doi": null,
+     "url": "https://www.topendsports.com/testing/tests/wall-sit.htm",
+     "gelesen": "voll",
+     "population": "keine Stichprobe; laut Seite grobe Richtwerte für Erwachsene aus persönlicher Erfahrung des Verfassers",
+     "n": "keine",
+     "kennzahl": "Bewertungsstufen je Bein in Sekunden",
+     "protokollvergleich": "nein: EINBEINIGER Wandsitz. Die Schwesterseite zum beidbeinigen Test (wall-squat.htm) enthält keine Wertetabelle.",
+     "lizenz": "ungeklärt (keine freie Lizenz gesehen)",
+     "lizenz_fundstelle": "Artikelseite"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "Nutzungsrecht ungeklärt; dazu keine Stichprobe und Tabelle eines anderen Tests (einbeinig).",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Stufen des Handbuchs stimmen mit den Stufen der Herkunftsseite überein; dort gelten sie für den einbeinigen Wandsitz und beruhen ausdrücklich auf persönlicher Erfahrung statt auf Messdaten. Das Handbuch setzt sie über einen beidbeinigen Test, sie wären für die App also auch bei freier Lizenz falsch. Verglichen wurde mit der heutigen Fassung der Herkunftsseite.",
+   "fehler_im_paket": [
+    {
+     "stelle": "Testpruefung-123.csv, wall_sit_hold, url",
+     "paket_sagt": "https://www.specialolympics.ca/sites/default/files/SOBC_FunctionalTestingManual_2022.pdf#page=14",
+     "original_sagt": "Adresse liefert 404; abrufbar ist https://specialolympics.ca/media/qkmnidc0/sobc-functionaltestingmanual-apr2022.pdf",
+     "fundstelle": "eigener Abruf"
+    }
+   ],
+   "wir_weiter": "Zwei freie begutachtete Studien geprüft und begründet gesperrt (fehlende Einheit; Deckel bei 60 s). Die Tabellenherkunft, die das Paket offen lässt, ist jetzt geklärt: nicht verwenden.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "pistol_squat_test",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Visual assessment of movement quality in the single leg squat test: a review and meta-analysis of inter-rater and intrarater reliability",
+     "autoren": "Ressman, Grooten, Rasmussen Barr",
+     "jahr": 2019,
+     "doi": "10.1136/bmjsem-2019-000541",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6579566/",
+     "gelesen": "teilweise",
+     "population": "gemischt, 31 Studien",
+     "n": "31 Studien",
+     "kennzahl": "Übereinstimmung der Beurteiler",
+     "protokollvergleich": "nein: keine maximale Wiederholungszahl",
+     "lizenz": "CC BY-NC 4.0",
+     "lizenz_fundstelle": "Lizenztext im PMC-XML"
+    },
+    {
+     "titel": "HumanTrak Test Protocol: Single Leg Pistol Squat",
+     "autoren": "VALD (Hersteller)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://support.vald.com/hc/en-au/articles/35644411765785-HumanTrak-Test-Protocol-Single-Leg-Pistol-Squat",
+     "gelesen": "nicht erreichbar",
+     "population": "nicht gelesen",
+     "n": "nicht gelesen",
+     "kennzahl": "nicht gelesen",
+     "protokollvergleich": "nicht prüfbar",
+     "lizenz": "ungeklärt (nicht gelesen)",
+     "lizenz_fundstelle": "HTTP 403"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Übersichtsarbeit behandelt die Beurteilung der Bewegungsqualität, nicht die maximale Wiederholungszahl. Das Herstellerprotokoll war nicht lesbar (403).",
+   "fehler_im_paket": [],
+   "wir_weiter": "Reliabilitätsarbeit mit 30-s-Vorgabe (10.26603/ijspt20200388) als nächstliegende Quelle, ebenfalls ohne Norm.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "dips_max_reps",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Predictors of Repeated High-Intensity-Effort Ability in Rugby League Players",
+     "autoren": "Gabbett, Wheeler",
+     "jahr": 2015,
+     "doi": "10.1123/ijspp.2014-0127",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25365525/",
+     "gelesen": "abstract",
+     "population": "Rugby-League-Spieler",
+     "n": "16",
+     "kennzahl": "Zusammenhänge mit Sprintleistung",
+     "protokollvergleich": "nicht prüfbar: Ausführung steht nicht im Abstract",
+     "lizenz": "Verlag, keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref ohne Lizenz; PubMed-Abstract"
+    },
+    {
+     "titel": "Fatigue Increases Muscle Activations but Does Not Change Maximal Joint Angles during the Bar Dip",
+     "autoren": "McKenzie u. a.",
+     "jahr": 2022,
+     "doi": "10.3390/ijerph192114390",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9659300/",
+     "gelesen": "voll",
+     "population": "Gesunde Männer mit Krafttraining, Australien",
+     "n": "15",
+     "kennzahl": "Wiederholungen Mittel ± SD (Abschnitt 2.1), Gelenkwinkel, Muskelaktivität",
+     "protokollvergleich": "nein: Tiefe und Technik frei gewählt; App: Oberarme waagerecht",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenztext im PMC-XML"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "blockiert",
+   "blockiert_grund_gesamt": "Einzige passende Quelle (Thomas u. a. 2021) steht unter Verlagsrecht ohne freie Lizenz.",
+   "urteil_gruppe_b_bisher": "nutzungsstatus_ungeklaert",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beste Paketquelle ist McKenzie u. a.: frei, aber nur 15 Männer und freie Absenktiefe. Gabbett/Wheeler hat 16 Spieler und nennt im Abstract keine Dips-Werte. Unsere passende Quelle ist nicht frei.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Thomas u. a. 2021 (10.3233/IES-202206) mit passendem Protokoll und 38 Männern, dazu Höög u. a. 2021.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "inverted_row_max_reps",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "NHANES National Youth Fitness Survey 2012: Modified Pull-Up (Y_MPX) Data Documentation, Codebook, and Frequencies",
+     "autoren": "CDC/NCHS",
+     "jahr": 2013,
+     "doi": null,
+     "url": "https://wwwn.cdc.gov/Nchs/Data/Nnyfs/Public/2012/DataFiles/Y_MPX.htm",
+     "gelesen": "voll, Rohdaten selbst nachgerechnet",
+     "population": "US-Bevölkerung 5 bis 15 Jahre",
+     "n": "1310 mit Wert (5–15 Jahre); in unseren Tabellen 6–15 Jahre",
+     "kennzahl": "Wiederholungen, Rohdaten mit Erhebungsgewichten",
+     "protokollvergleich": "nein: Stange 1–2 Zoll über den gestreckten Armen, Brust bis zum Band 8 Zoll darunter; App: hüfthohe Stange, Brust zur Stange",
+     "lizenz": "gemeinfrei (US-Bundesbehörde)",
+     "lizenz_fundstelle": "CDC-Regel für Behördenwerke (Zweitlesung); NCHS Data Brief 139 nennt sich selbst gemeinfrei (unsere frühere Prüfung)"
+    },
+    {
+     "titel": "NNYFS Modified Pull-up Procedures Manual",
+     "autoren": "CDC/NCHS",
+     "jahr": null,
+     "doi": null,
+     "url": "https://archive.cdc.gov/www_cdc_gov/nchs/data/nnyfs/Modified_Pullup.pdf",
+     "gelesen": "teilweise",
+     "population": "5 bis 15 Jahre",
+     "n": "keine Ergebnisse",
+     "kennzahl": "Ablauf",
+     "protokollvergleich": "nein",
+     "lizenz": "gemeinfrei (US-Bundesbehörde)",
+     "lizenz_fundstelle": "Seite archive.cdc.gov; nur Abruf bestätigt, Ablauf über die Codebuchseite geprüft"
+    }
+   ],
+   "einstufung_paketquelle": "eigene_variante",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Deckungsgleich: Das Paket verweist auf dieselbe Erhebung, die wir schon als Mittelwerte und gewichtete Perzentile führen. Unsere Tabellen aus Y_MPX und Y_DEMO neu gerechnet: 52 von 52 Werten (48 Perzentile, 4 Mittelwerte) samt n stimmen; die 4 Standardfehler nicht nachgerechnet. Das Paket liefert keine Werte und nichts Neues; nur als Kinder- und Jugendvariante nutzbar.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Perzentile und Mittelwerte liegen in docs/forschung/welle2/inverted_row_max_reps__nnyfs-*.csv, samt Auflagen und zwei gesperrten P90-Werten.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "copenhagen_adductor_hold",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Measuring eccentric hip adductor strength during the Copenhagen adduction exercise: A proof-of-concept and test re-test reliability study",
+     "autoren": "Hickey u. a.",
+     "jahr": 2025,
+     "doi": "10.1016/j.ptsp.2025.03.001",
+     "url": "https://www.sciencedirect.com/science/article/pii/S1466853X25000501",
+     "gelesen": "abstract",
+     "population": "Männliche Athleten",
+     "n": "20",
+     "kennzahl": "Zuverlässigkeit der Kraft in N",
+     "protokollvergleich": "nein: Kraft statt Haltezeit",
+     "lizenz": "CC BY 4.0 laut Crossref; am Original nicht gelesen (403)",
+     "lizenz_fundstelle": "Crossref (vor) und Europe PMC"
+    },
+    {
+     "titel": "Dynamic Field Assessment of Hip Adductor Function Using a Smartphone-Based Copenhagen Test: Reliability and Concurrent Associations with Isometric Strength in Amateur Football Players",
+     "autoren": "Miralles-Iborra u. a.",
+     "jahr": 2026,
+     "doi": "10.3390/sports14040125",
+     "url": "https://www.mdpi.com/2075-4663/14/4/125",
+     "gelesen": "voll",
+     "population": "Amateurfußballer, Spanien",
+     "n": "20 eingeschlossen, 18 ausgewertet",
+     "kennzahl": "Zuverlässigkeit, Zusammenhang mit isometrischer Kraft",
+     "protokollvergleich": "nein: dynamisch, kein Halten",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenzzeile der Artikelseite"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Arbeiten messen etwas anderes (Kraft in N bzw. schnelle Wiederholungen in 20 s) an je höchstens 20 Personen. Keine Haltezeit, kein Vergleich.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Arens u. a. 2026 (CC BY, Haltezeit, aber andere Ausführung und Zeitdeckel) und Quintana-Cepedal u. a. 2026 liegen näher am Test.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "single_leg_hamstring_bridge",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Normative data for the single leg hamstring bridge test in male football players",
+     "autoren": "Lage u. a.",
+     "jahr": 2024,
+     "doi": "10.1016/j.bjpt.2024.101016",
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S1413355524004271",
+     "gelesen": "nicht erreichbar",
+     "population": "männliche Fußballer laut Titel",
+     "n": "nicht gelesen",
+     "kennzahl": "laut Titel Normwerte",
+     "protokollvergleich": "offen",
+     "lizenz": "keine freie Lizenz (nur Verlags-/TDM-Lizenz)",
+     "lizenz_fundstelle": "Crossref; OpenAlex closed; Seite 403"
+    },
+    {
+     "titel": "Single Leg Bridge Test is Not a Valid Clinical Tool to Assess Maximum Hamstring Strength",
+     "autoren": "Gasparin u. a.",
+     "jahr": 2022,
+     "doi": "10.26603/001c.34417",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35693869/",
+     "gelesen": "voll",
+     "population": "Männliche Fußballer mit Profivertrag (Senioren und U20), Brasilien",
+     "n": "100 Männer (200 Beine)",
+     "kennzahl": "Wiederholungen Mittel ± SD über Einzelbeine, Zusammenhang mit Maximalkraft",
+     "protokollvergleich": "weitgehend: 60-cm-Box, Knie etwa 20°, freies Bein senkrecht; Gesäß berührt den Boden kurz (App: ohne abzulegen), Arme gekreuzt, vorher isokinetische Maximalkraftmessung mit mindestens 10 min Pause",
+     "lizenz": "CC BY-NC 4.0",
+     "lizenz_fundstelle": "Lizenztext im PMC-XML (PMC9159716)"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "CC BY-NC 4.0 (Gasparin); Kongressbeitrag nicht lesbar und ohne freie Lizenz.",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Gasparin u. a. passt im Ablauf weitgehend, ist aber nur nicht kommerziell nutzbar und wurde nach einer Kraftmessung erhoben. Der Kongressbeitrag mit Normwerten im Titel war nicht zugänglich. Entgegen der Erstlesung ist die Haltung des freien Beins beschrieben.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Liveris 2025, Pori 2021 und Worst/Henderson 2026 zusätzlich geprüft; der Kongressbeitrag war uns als nicht zugänglich bekannt.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "eccentric_adductor_strength",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Normal hip strength and range of motion values in youth and adult female national football teams: Data from 504 assessments",
+     "autoren": "Heijboer u. a.",
+     "jahr": 2024,
+     "doi": "10.1016/j.ptsp.2024.06.005",
+     "url": "https://pure.eur.nl/ws/portalfiles/portal/158751294/Normal_hip_strength_and_range_of_motion_values_in_youth_and_adult_female_national_football_teams.pdf",
+     "gelesen": "voll, dazu die Anhänge A und C (mmc1, mmc3), die frühere Lesungen nicht hatten",
+     "population": "Niederländische Nationalteams Fußball, Frauen, 13 bis 20+ Jahre",
+     "n": "504 Untersuchungen an 344 Spielerinnen (107 mehrfach). Tabelle 1 zählt Untersuchungen je Altersgruppe (32 bis 99). Anhang A zählt für dieselben Mittel und SD je Gruppe 64 bis 196, also rund das Doppelte: einzelne Beine. Personen je Gruppe stehen nirgends.",
+     "kennzahl": "Mittel ± SD in N (und Nm/kg) über alle Einzelbeine je Altersgruppe; Tabellenfuß nennt «peak/maximal», die Methode dagegen das Mittel der stabilen Versuche",
+     "protokollvergleich": "Messart passt: exzentrischer Break-Test (3 s halten, 2 s nachgeben), N, Handdynamometer. Position: feste Seitenlage, unteres Bein getestet, oberes 90°/90°; App erlaubt Seiten- oder Rückenlage und lässt den Ansatzpunkt offen. Versuche: bis zwei aufeinanderfolgende unter 5 % abweichen, deren Mittel; App: drei Versuche, bester zählt. Seiten: Quelle fasst alle Beine zusammen; App wertet die schwächere Seite, die bei einer mittleren Seitendifferenz von 8 % (Median, Anhang C) systematisch tiefer liegt.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PDF S. 51 und Deckblatt des Repositoriums (CC BY); Crossref"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Messart stimmt, der Kennwert nicht: Mittel zweier stabiler Versuche über alle Einzelbeine gegen Bestwert der schwächeren Seite, und die Streuung gilt für Beine statt Personen. Mehrfachzählung dürfte innerhalb der Ein-Jahres-Gruppen 14 bis 19 kaum vorkommen (Abstand laut Methode 1,5 bis 2 Jahre), ist aber eine Schlussfolgerung und gilt nicht für 13 und 20+; belegt sind Personen je Gruppe nirgends. Für «eigene_variante» fehlt damit die Verteilung je Person, die Werte bleiben gesperrt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Hockey, Katar, Schweden, Thorborg und Coenjaerts 2026 zusätzlich geprüft. Neu für unsere Akte: Tabelle 1 beruht auf Einzelbeinen (Anhang A). Der behauptete Paketfehler zur Geräteposition ist NICHT bestätigt: Das Paket schreibt «Hebelpunkt 8 cm proximal am Außenknöchel», und genau dort endet laut S. 53 die Hebellänge; nur die Gerätelage bei der Adduktion (gleiche Höhe, innen, S. 52) fehlt im Paket. Unser eigener Kurzbefund ist an dieser Stelle ebenso ungenau («über dem Außenknöchel») und sollte «innen, auf gleicher Höhe» ergänzen. Eine Variante wäre erst möglich mit Verteilung je Person und Seite; Anfrage bei den Autoren nur mit Freigabe.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "plyo_push_up_10s",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Are plyometric push-ups a reliable power assessment tool? (Poster 11)",
+     "autoren": "Hogarth, Deakin, Sinclair",
+     "jahr": null,
+     "doi": null,
+     "url": "https://www.strengthandconditioning.org/jasc-21-s1/1109-are-plyometric-push-ups-a-reliable-power-assessment-tool",
+     "gelesen": "teilweise",
+     "population": "Rugby-League-Spieler unter Spitzenniveau",
+     "n": "nicht sichtbar",
+     "kennzahl": "Zuverlässigkeit von Kraftplattenwerten",
+     "protokollvergleich": "nein: Kraftplatte, keine Wiederholungszahl in 10 s laut sichtbarem Teil",
+     "lizenz": "ungeklärt, keine Lizenzangabe",
+     "lizenz_fundstelle": "sichtbarer Teil der Verbandsseite"
+    },
+    {
+     "titel": "ForceDecks Test Protocol: Plyometric Push-Up",
+     "autoren": "VALD (Hersteller)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://support.vald.com/hc/en-au/articles/40661192006041-ForceDecks-Test-Protocol-Plyometric-Push-Up",
+     "gelesen": "nicht erreichbar",
+     "population": "nicht gelesen",
+     "n": "nicht gelesen",
+     "kennzahl": "nicht gelesen",
+     "protokollvergleich": "nicht prüfbar",
+     "lizenz": "ungeklärt (nicht gelesen)",
+     "lizenz_fundstelle": "HTTP 403"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Der sichtbare Teil des Posters beschreibt eine Zuverlässigkeitsprüfung mit Kraftplatte, keine Wiederholungen in 10 s; Ergebnisse stehen hinter einer Mitgliederanmeldung. Das Herstellerprotokoll war nicht lesbar (403).",
+   "fehler_im_paket": [],
+   "wir_weiter": "Medizinballstoß als belegter Alternativtest geprüft.",
+   "lesungen_einig": false
   },
   {
    "test": "hand_release_push_up",
