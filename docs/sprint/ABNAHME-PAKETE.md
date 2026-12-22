@@ -81,6 +81,52 @@ und nimmt nur Aussagen weg. Lizenz CC BY 4.0 bei allen sieben Arbeiten im Origin
 (Koivunen), Hände an den Hüften (Lesinski), Armschwung erlaubt (Krichen), Fahrrad (AMCOHF). **Zahlen richtig heisst nicht Vergleich
 abnahmefähig:** A05-4 (Abweichung oder Abbruch sperrt nicht) gilt auch für die neuen Vergleiche.
 
+### Nachprüfung auf `a89c6753` (22.12., 17 Uhr) und neue Pakete A13, A14
+
+Alle Mangelfälle ohne die Kennzeichnung «erwartet rot» wiederholt und jede Fehlermeldung gelesen.
+
+| Gegenstand | Ergebnis |
+|---|---|
+| A03-1, A04-1, A04-3, A05-1, A05-2, A08-6 | **behoben**. Die Handzeit steht ausserhalb der Rangfolge, mit Hinweis; «Alle Ergebnisse» dreht die Richtung nicht mehr |
+| A10-1, A10-2, A10-3 | **behoben** (Startblatt, Sekundenfeld, Doppeltipp 0, 120 und 400 ms) |
+| A10-4 | **behoben durch Sperre**: das Angebot nennt den Grund und lässt sich nicht annehmen; mit Sportart und Trainingsjahren kommt der Plan vollständig an |
+| übrige Mängel aus A01 bis A05 und A07 bis A11 | **bestehen weiter**, jeder aus dem beschriebenen Grund. A07-2 nicht erneut geprüft |
+| eigene Erwartungen angepasst | neue Leistungsbewertung: anderer Bezugswert (Mittel der letzten vier, −9,9 % statt −9,8 oder −10,2 %) und anderes Urteil («Verbessert» statt «Keine belegte Veränderung» bei 5,0 / 5,02 / 4,98 / 5,01 / 4,5 s, weil die Streuung nur noch aus den früheren Messungen stammt). Ergebnis und Verlauf sagen dasselbe |
+
+Die Urteile für A03, A04, A05, A08 und A10 bleiben «nicht abnahmefähig»: je Paket ist mindestens ein Mangel offen.
+
+| Nr. | Ergebnis | Belege und Mängel |
+|---|---|---|
+| A13 Gruppen bis 250 | **nicht abnahmefähig** (Mängel A13-1 bis A13-5; Nachweis fehlt: Firefox, WebKit, Trainerteam über den Server) | Zahlen bei 1, 2, 30, 249, 250, 251 stimmen in Gruppentest, Kiosk, Testtag und Bericht; 250 Werte je bei der richtigen Person, kein Doppel bei Wiederholung; Korrektur bei Gleichnamigen; 8 Sprachen bei 320 px; ohne Netz; `abnahme-gruppen` |
+| A14 Barrierefreiheit aller Seiten | **nicht abnahmefähig** (Mängel A14-1 bis A14-10, A14-12 bis A14-15; Nachweis fehlt: Firefox, WebKit, echter Bildschirmleser) | axe 2.0 bis 2.2 A/AA hell und dunkel, eigene Kontrastmessung mit Gegenprobe, Tastaturlauf über 109 Routen ohne Falle, Zoom 200 und 400 % ohne waagrechtes Rollen; `abnahme-a11y` |
+
+### Abnahmefälle K-001 bis K-050 (Auftrag 05, Paket H)
+
+Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, sonst genannt. Das Forschungspaket liegt ausserhalb des Repositorys.
+«Gegenbeispiel hält» heisst: Es gibt noch keine geprüfte Vergleichsgruppe, und die App ordnet darum nichts zu. Der eigentliche Vergleich ist damit nicht geprüft.
+
+| Fall | Stand |
+|---|---|
+| K-010 | Speicherung richtig (Hundertstel, beide Eingaben). **Mangel K-010-1** (Anzeige) |
+| K-015 | Rechnung richtig. **Mangel K-015-1** (Text). Aus zwei kumulierten Zeiten rechnet die App nicht: noch nicht umgesetzt |
+| K-025 | Fünfersprung: Mittel und Bestwert richtig, alle Versuche bleiben gespeichert. **Mangel K-025-1** beim Einbeinsprung |
+| K-026, K-031, K-037, K-047, K-049 | grün |
+| K-027 | **Mangel K-027-1**. Eine 30-s-Fassung gibt es nicht |
+| K-030 | grün: Der Ringertest vergibt keine Stufe; die Tabelle gilt für die Puppe, die App misst am Partner |
+| K-032 | **Mangel K-032-1** |
+| K-034 | 600 s + 540 s = 1140 s grün; zusätzliche aktive Erholung noch nicht umgesetzt |
+| K-036 | grün, Sperren im Browser nachgebildet, nicht am Telefon |
+| K-038 | Abbruch behält die geschafften Runden. **Mangel K-038-1**. Verpasste Minute kenntlich machen: noch nicht umgesetzt |
+| K-039 | Summe und Runden grün; aktuelle Übung getrennt aufbewahren: noch nicht umgesetzt |
+| K-041 | **Mangel K-041-1** |
+| K-042 | bis 250 über A13 geprüft, ohne Netz grün, keine Nullen; Wiederanmeldung nicht geprüft |
+| K-043 | übertragen wird nichts. **Mangel K-043-1**, wartet auf eine Entscheidung des Betreibers (`docs/offen.md`) |
+| K-046 | grün gegen den nachgebildeten Server (zweites eigenes Gerät, Trainerkopie); kein Nachweis gegen den echten Dienst |
+| K-048 | grün über A02 und A05-1 |
+| K-050 | **Mangel K-050-1** |
+| K-004, 006, 009, 013, 014, 018, 022, 033 | Gegenbeispiel hält. Bahnlänge, Lage, Wettkampfstatus und Versuchszahl erfasst die App nicht, sie kann sie also nicht einzeln nachfordern |
+| K-001 bis 003, 005, 007, 008, 011, 012, 016, 017, 019 bis 021, 023, 024, 028, 029, 035, 040, 044, 045 | noch nicht umgesetzt: Vergleichsgruppe, Test oder Funktion fehlt |
+
 ### Mängel und Nachstellen
 
 | Nr. | Schwere | Mangel | Nachstellen |
@@ -131,6 +177,30 @@ abnahmefähig:** A05-4 (Abweichung oder Abbruch sperrt nicht) gilt auch für die
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
 | A11-3 | mittel | Die eigene Export-CSV wird beim Einlesen nicht erkannt | Bericht-CSV einlesen |
 | A11-4 | mittel | Notizen gehen beim Wiedereinlesen verloren | wie A11-3 |
+| A13-1 | schwer | Voller Testtag lässt sich über «Abwesend» auf 251 bringen; beim nächsten Laden fehlt er (Quarantäne mit Hinweis und Sicherung, Messwerte bleiben). `TestDayDetailScreen.tsx:238` prüft die Grenze nicht | 251 Personen, 250 anwesend; bei der 251. zweimal «Abwesend», neu laden |
+| A13-3 | schwer | Lange gleiche Namen bei 320 px: die unterscheidende Kennung ist abgeschnitten, Verwechslungsgefahr | 12 Personen gleichen langen Namens; Kiosk und Testtag |
+| A13-5 | mittel | Langer Name lässt den Kiosk 149 px waagrecht rollen | Kiosk, 320 px |
+| A13-4 | mittel | Heatmap, Nachweis, Wochenbericht, CSV-Zielperson ohne Suche und Sportartfilter | 30 Personen |
+| A13-2 | gering | Doppeltes Leerzeichen oder zerlegtes «ü» erscheint ohne Kennung wie ein anderer Name | «Max  Muster» |
+| A14-13 | schwer | Suchfeld verliert getippte Zeichen (`SearchScreen.tsx`, Wert hängt an der Adresszeile) | `/suche`, CPU 4-fach, 100 ms je Taste: aus «Griffkraft» wird etwa «Gt» |
+| A14-14 | mittel | Speichern gesperrt mit «markierte Felder korrigieren», nichts ist markiert; die Pflichtangabe steckt zugeklappt unter freiwilligen Bedingungen | `/tests/grip_strength` |
+| A14-3 | mittel | Athletenwahl: Escape schliesst nicht; falsche Listenrollen (axe critical) | Trainermodus |
+| A14-1 | mittel | «Grundlage»-Blatt: Tab läuft hinaus, Fokus kehrt nicht zurück | Grundlage öffnen, Tab, Escape |
+| A14-4, A14-5, A14-2 | mittel | Alle Seiten gleicher Titel; Rollposition bleibt beim Seitenwechsel stehen; Fokus fällt auf `body` | `/mehr` nach `/profil` |
+| A14-6, A14-7 | mittel, gering | Schrift 200 %: Name der Einheit 0 px breit; `/training`, `/sportmodul`, `/impressum` rollen waagrecht | Schriftgrösse 200 % |
+| A14-8, A14-9 | mittel, gering | Kontrast: Nachbarmonat 2,7:1 hell, 3,7:1 dunkel; gesperrte Stufen 4,0:1; Zeitangabe 4,45:1 hell, 4,15:1 dunkel | Kalender, Tarifseite, neue Diagnostik |
+| A14-10, A14-12 | gering | Verweise 19,5 px hoch; Liste im Neuigkeiten-Fenster ohne Tastaturzugang | Testdetails, Neuigkeiten |
+| A14-11 | gering | Tabelle im Diagnostik-Abschluss ohne Tastaturzugang. Auf `a89c6753` **nicht mehr nachstellbar** | `/diagnostik/…/abschluss` |
+| A14-15 | gering | Begründung auf der grünen Karte 4,49:1 statt 4,5:1 (hell), neu auf `a89c6753` | `/uebersicht` |
+| K-050-1 | schwer | Der Monatslauf kann die Referenzbasis nicht lesen: `entries.generated.ts` ist seit `c83bc685` kompakt, `bestand.py:16` erwartet je Zeile JSON. Auch die Sperre nach einer Retraktion fällt aus | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 28 von 60 mit Fehler; auf `38366a70` 48 von 48 grün |
+| K-041-1 | schwer | Eigenes Profil steht in Startseite, Neuzugängen, Heatmap, Vergleich und Wochenbericht; Startseite und Heatmap zählen «4 Athleten» statt 3 (Entscheidung N3: nie als Athlet) | Rolle «Beides», drei Betreute |
+| K-043-1 | schwer | Nach einfachem «Abmelden» sieht das nächste Konto Werte und ungesendete Messung der ersten Person; ein Hinweis nennt den fremden Bestand. `docs/architecture.md` §10 sagt «Abmelden leert das Gerät» | messen ohne Netz, abmelden, anderes Konto |
+| K-027-1 | mittel | Bosco 60 s wertet unmögliche Eingaben: 12 Sprünge mit 48 s Flugzeit ergeben 481 W/kg | `/tests/bosco_jump_60s` |
+| K-038-1 | mittel | Mit «Weiter» übersprungene Arbeit zählt als geschaffte Runde | Intervalluhr, Runde 1 überspringen, beenden |
+| K-010-1 | mittel | Schwimmzeit 67,43 s erscheint als «1:07» | `/tests/swim_100m` |
+| K-032-1 | mittel | Sprint-Drag-Carry: deutsch «seitliches Überkreuzlaufen», englisch «lateral shuffle» | Anleitung in beiden Sprachen |
+| K-025-1 | mittel | Einbeinsprung nimmt je Seite einen Wert; Mittel und Bestwert aus drei Versuchen sind nicht zu trennen | `/tests/single_leg_hop` |
+| K-015-1 | gering | Kurztext setzt den Mittelwert über 20 m mit der Höchstgeschwindigkeit gleich | `/tests/flying_sprint_20m` |
 
 ## 4. Firefox und WebKit: extern blockiert
 

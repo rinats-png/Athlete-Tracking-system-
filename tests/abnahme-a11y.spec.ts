@@ -264,7 +264,7 @@ test.use({ actionTimeout: 15_000 })
  * den Sammelfall rot werden; die einzelnen Mängel haben eigene test.fail-Fälle.
  */
 const BEKANNT: Record<string, string[]> = {
-  athlet: ['target-size', 'scrollable-region-focusable', 'kontrast-gemessen'],
+  athlet: ['target-size', 'scrollable-region-focusable', 'kontrast-gemessen', 'color-contrast'],
 }
 
 test('Gegenprobe: die Kontrastmessung erkennt absichtlich blasse Schrift', async ({ page }) => {
@@ -1027,8 +1027,17 @@ test('Zielgrösse der Sportarten-Verweise in den Testdetails (WCAG 2.5.8)', asyn
   expect(f.map((x) => x.regel)).toEqual([])
 })
 
+test('Übersicht: Begründung auf der grünen Karte erreicht 4.5:1', async ({ page }) => {
+  test.fail(true, 'Mangel A14-15: text-accent-ink/75 auf Akzentgrün ergibt 4,49:1 (hell)')
+  await openStore(page, athlet().store)
+  await setzeThema(page, 'light')
+  await lade(page, '/uebersicht')
+  const f: Fund[] = []
+  await axeLauf(page, '/uebersicht', 'light', f, {})
+  expect(f.filter((x) => x.regel === 'color-contrast').map((x) => x.info)).toEqual([])
+})
+
 test('Tabelle im Abschluss lässt sich mit der Tastatur rollen', async ({ page }) => {
-  test.fail(true, 'Mangel A14-11: overflow-x-auto ohne tabindex')
   const a = athlet()
   await openStore(page, a.store)
   await lade(page, `/diagnostik/${a.assessmentId}/abschluss`)

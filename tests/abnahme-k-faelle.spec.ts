@@ -296,13 +296,15 @@ test.describe('Gegenbeispiele ohne passende Referenz', () => {
     ['swim_100m', 'durationSeconds', 71.3], ['snatch_1rm', 'one_rm_kg', 96], ['flying_sprint_20m', 'durationSeconds', 2.31],
     ['illinois_agility', 'durationSeconds', 15.9], ['eccentric_adductor_strength', 'peakForceN', 260], ['casualty_drag_20m', 'durationSeconds', 14],
     ['single_leg_hop', 'hopDistanceCm', 172], ['sprint_drag_carry', 'durationSeconds', 118], ['punch_test_60s', 'reps', 210],
+    // K-030: die Tabelle der Quelle gilt für Würfe auf eine Puppe, die App misst am Partner.
+    ['special_wrestling_fitness_test', 'totalThrows', 27],
   ]
   for (const [slug, key, wert] of OHNE) {
     test(`${slug}: weder Perzentil noch Stufe, für kein Alter und Geschlecht`, () => {
       expect(getTest(slug), 'Test gibt es').toBeTruthy()
       const treffer: string[] = []
-      for (const sex of ['male', 'female'] as const) for (const ageYears of [10, 15, 18, 21, 26, 27, 44]) for (const performanceLevel of ['recreational', 'elite'] as const) {
-        const s = selectReferences(slug, { [key]: wert }, { sex, ageYears, disciplineIds: ['judo'], mainSport: { disciplineId: 'judo', performanceLevel, position: '', weightClass: '55' }, method: null, protocolVersion: null } as never)
+      for (const sex of ['male', 'female'] as const) for (const ageYears of [10, 15, 18, 21, 26, 27, 44]) for (const performanceLevel of ['recreational', 'elite'] as const) for (const sport of ['judo', 'wrestling', 'freestyle_wrestling']) {
+        const s = selectReferences(slug, { [key]: wert }, { sex, ageYears, disciplineIds: [sport], mainSport: { disciplineId: sport, performanceLevel, position: '', weightClass: '55' }, method: null, protocolVersion: null } as never)
         if (s.primary || s.all.length) treffer.push(`${sex} ${ageYears} ${performanceLevel}`)
       }
       expect(treffer).toEqual([])
