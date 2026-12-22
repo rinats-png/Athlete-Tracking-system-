@@ -1613,9 +1613,9 @@
    ],
    "zeilen": null,
    "personen": 44,
-   "messungen_verwertbar": 220,
-   "entscheidung": "verwendet",
-   "grund": "10 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung.",
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "10 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung. Wartet auf den Entscheid des Betreibers (bisher ab 30 Personen); Werte unter wartend/.",
    "tests": [
     "bench_press_1rm",
     "grip_strength",
@@ -1623,9 +1623,7 @@
     "judogi_chin_up_reps",
     "standing_broad_jump"
    ],
-   "werte": [
-    "bw-bjj-polen-2026.json"
-   ],
+   "werte": [],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
@@ -1946,16 +1944,14 @@
    ],
    "zeilen": null,
    "personen": 44,
-   "messungen_verwertbar": 43,
-   "entscheidung": "verwendet",
-   "grund": "2 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung.",
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "2 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung. Wartet auf den Entscheid des Betreibers (bisher ab 30 Personen); Werte unter wartend/.",
    "tests": [
     "countermovement_jump",
     "grip_strength"
    ],
-   "werte": [
-    "bw-judo-schule-deutschland-2020.json"
-   ],
+   "werte": [],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
@@ -2203,15 +2199,13 @@
    ],
    "zeilen": null,
    "personen": 49,
-   "messungen_verwertbar": 49,
-   "entscheidung": "verwendet",
-   "grund": "2 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung.",
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "2 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung. Wartet auf den Entscheid des Betreibers (bisher ab 30 Personen); Werte unter wartend/.",
    "tests": [
     "countermovement_jump"
    ],
-   "werte": [
-    "bw-ringer-kroatien-2023.json"
-   ],
+   "werte": [],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
