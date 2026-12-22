@@ -418,6 +418,20 @@ wöchentlich auch ohne Commit (Lücken entstehen ohne Zutun). Stand heute:
 nicht eingerichtet; die Typprüfung und die Regelprüfung decken die
 Fehlerklassen ab, die hier tatsächlich vorkommen.
 
+**Nachtrag 22.12.2026:** Die Sperrdatei hebt vite (6.4.6), react-router
+(7.18.8) und cross-spawn (7.1.2) an; damit keine kritische oder hohe Meldung
+mehr. Offen sind 4 mittlere: `i18next` (< 26.3.4, Behebung nur über einen
+Hauptversionssprung) sowie `minimatch` → `glob` → `workbox-build` (Bauwerkzeug,
+verarbeitet nur eigene Dateinamen). `npm audit fix` wurde verworfen: es stuft
+`workbox-build` zurück und holt eine hohe Meldung (`serialize-javascript`) herein.
+
+**Ältere App-Fassung im Abgleich (Schema 49):** Sie verwirft ein Training mit
+leerem Satzgewicht oder über 100 Wiederholungen beim nächsten Laden in die
+Quarantäne; die Serverzeile bleibt. Ab Schema 50 holt ein Gerät nach dem
+Versionssprung die Zeitreihen einmal vollständig nach. Nicht behebbar für
+Geräte, die auf der alten Fassung bleiben. Offen: die Abfrage blättert nicht
+(Zeilengrenze des Servers, auch beim Erstabgleich).
+
 ### 17 CI/CD Security Gate — ✓
 `.github/workflows/security-gate.yml`, von billig nach teuer geordnet:
 Typprüfung → Sprachdateien → Zugriffsregeln → `npm audit` → Bau →
