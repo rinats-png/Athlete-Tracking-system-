@@ -141,7 +141,6 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
   })
 
   test('CSV: die nie bestätigte Vorgabe steht nicht als Lichtschranke in der Datei', () => {
-    test.fail(true, 'Mangel A03-5: der Export schreibt protocol.method roh, die App nennt dieselbe Angabe «nicht bestätigt»')
     const alt = result('a', 'illinois_agility', '2026-01-01', 16, 'light_gate')
     alt.protocol.version = '1.0'
     const csv = resultsToCsv(person('p', [alt]) as never, 'de')
