@@ -2520,7 +2520,8 @@
       "band": "Konstgjort test",
       "bandText": "{{runs}} konstgjorda lopp med {{fps}} bilder/s och {{noise}} px brus; {{found}} av {{expected}} isättningar hittade.",
       "bandConditions": "Efterliknat som i den här videon: {{missing}} % saknade bilder, {{uncertain}} % osäkert igenkända ben.",
-      "bandFrontal": "{{runs}} syntetiska lopp framifrån/bakifrån med {{fps}} bilder/s och {{noise}} px brus; {{found}} analyserade."
+      "bandFrontal": "{{runs}} syntetiska lopp framifrån/bakifrån med {{fps}} bilder/s och {{noise}} px brus; {{found}} analyserade.",
+      "noBand": "KYDON-regel, inte vetenskapligt prövad: Om bildpunkterna är för oroliga visar vi inget värde. Annars skulle felmarginalen bli för smal."
     },
     "demo": {
       "button": "Exempel med en syntetisk löpare",

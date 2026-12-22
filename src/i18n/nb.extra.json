@@ -2520,7 +2520,8 @@
       "band": "Kunstig prøve",
       "bandText": "{{runs}} kunstige løp med {{fps}} bilder/s og {{noise}} px støy; {{found}} av {{expected}} fotisett funnet.",
       "bandConditions": "Etterlignet som i denne videoen: {{missing}} % manglende bilder, {{uncertain}} % usikkert gjenkjente bein.",
-      "bandFrontal": "{{runs}} kunstige løp forfra/bakfra med {{fps}} bilder/s og {{noise}} px støy; {{found}} analysert."
+      "bandFrontal": "{{runs}} kunstige løp forfra/bakfra med {{fps}} bilder/s og {{noise}} px støy; {{found}} analysert.",
+      "noBand": "KYDON-regel, ikke vitenskapelig prøvd: Er bildepunktene for urolige, viser vi ingen verdi. Ellers ville feilmarginen bli for smal."
     },
     "demo": {
       "button": "Eksempel med en kunstig løper",
