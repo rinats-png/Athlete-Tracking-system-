@@ -7,6 +7,10 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
+
+- Grenze: Eine ältere App-Fassung behält den Satz, schreibt das Feld `rirOver5` beim Speichern aber nicht zurück. Der Satz zählt dann wieder wie ohne Angabe.
+
 ## Stand 22.12., 18:00 — Zweitrecherche, Referenzdatenbank, weitere Funde
 
 Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
