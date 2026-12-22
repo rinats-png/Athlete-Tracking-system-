@@ -1,4 +1,5 @@
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
+import { MEASUREMENT_METHODS } from '@/data/protocolV1'
 
 /**
  * Werte aus einer Tabelle übernehmen.
@@ -124,7 +125,14 @@ export function parseDay(raw: string): string | null {
   return null
 }
 
-export type ColumnRole = { kind: 'ignore' } | { kind: 'date' } | { kind: 'test'; slug: string }
+export type ColumnRole =
+  | { kind: 'ignore' }
+  | { kind: 'date' }
+  | { kind: 'test'; slug: string }
+  /** Langformat (eigener Export): je Zeile der Test in dieser, der Wert in jener Spalte. */
+  | { kind: 'testColumn' }
+  | { kind: 'value' }
+  | { kind: 'note' }
 
 /**
  * Vorschlag, welche Spalte was ist.
@@ -142,12 +150,21 @@ export function suggestRoles(headers: string[]): ColumnRole[] {
     }
   }
 
+  // Der eigene Export führt einen Messwert je Zeile statt einer Spalte je Test.
+  const long = ['testslug', 'primaryvalue'].every((k) => headers.some((h) => norm(h) === k))
   let dateTaken = false
+  let noteTaken = false
   return headers.map((header) => {
     const key = norm(header)
-    if (!dateTaken && /^(datum|date|tag|day|messdatum|performedon)$/.test(key)) {
+    if (!dateTaken && /^(datum|date|tag|day|messdatum|performedon|performedat)$/.test(key)) {
       dateTaken = true
       return { kind: 'date' as const }
+    }
+    if (long && key === 'testslug') return { kind: 'testColumn' as const }
+    if (long && key === 'primaryvalue') return { kind: 'value' as const }
+    if (!noteTaken && /^(notes?|notiz(en)?|bemerkung(en)?)$/.test(key)) {
+      noteTaken = true
+      return { kind: 'note' as const }
     }
     const slug = byName.get(key)
     return slug ? { kind: 'test' as const, slug } : { kind: 'ignore' as const }
@@ -160,6 +177,10 @@ export interface ImportRow {
   day: string
   testSlug: string
   value: number
+  /** Die Notiz aus der Datei; fehlt, wenn keine dasteht. */
+  note?: string
+  /** Nur Langformat: das Messverfahren, wie die Datei es nennt. */
+  method?: string
 }
 
 export interface CsvPreview {
@@ -167,6 +188,9 @@ export interface CsvPreview {
   /** Zeilen, die nicht übernommen werden, mit Grund. */
   skipped: { line: number; reason: 'no_date' | 'no_value' | 'unknown_test' }[]
 }
+
+/** Den Apostroph wieder abnehmen, den der Export gegen Formeln voranstellt (`escapeField`). */
+const unescapeText = (text: string): string => (/^'(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(text) ? text.slice(1) : text)
 
 /**
  * Was aus der Tabelle würde, wenn man sie übernimmt.
@@ -177,6 +201,12 @@ export interface CsvPreview {
  */
 export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview {
   const dateIndex = roles.findIndex((r) => r.kind === 'date')
+  const column = (kind: ColumnRole['kind']) => roles.findIndex((r) => r.kind === kind)
+  const slugIndex = column('testColumn')
+  const valueIndex = column('value')
+  const noteIndex = column('note')
+  const long = slugIndex >= 0 && valueIndex >= 0
+  const header = (name: string) => table.headers.indexOf(name)
   const rows: ImportRow[] = []
   const skipped: CsvPreview['skipped'] = []
 
@@ -188,6 +218,19 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
       return
     }
     let taken = 0
+    const note = noteIndex >= 0 ? unescapeText(cells[noteIndex] ?? '') : ''
+    const extra = note ? { note } : {}
+    if (long) {
+      const testSlug = (cells[slugIndex] ?? '').trim()
+      const value = parseNumber(cells[valueIndex] ?? '')
+      if (!getTest(testSlug)) skipped.push({ line, reason: 'unknown_test' })
+      else if (value != null) {
+        const method = cells[header('measurement_method')] ?? ''
+        const known = (MEASUREMENT_METHODS as readonly string[]).includes(method)
+        rows.push({ line, day, testSlug, value, ...extra, ...(known ? { method } : {}) })
+        taken++
+      }
+    }
     roles.forEach((role, column) => {
       if (role.kind !== 'test') return
       if (!getTest(role.slug)) {
@@ -196,7 +239,7 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
       }
       const value = parseNumber(cells[column] ?? '')
       if (value == null) return
-      rows.push({ line, day, testSlug: role.slug, value })
+      rows.push({ line, day, testSlug: role.slug, value, ...extra })
       taken++
     })
     if (taken === 0 && !skipped.some((s) => s.line === line)) {

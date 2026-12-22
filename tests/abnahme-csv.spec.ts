@@ -194,7 +194,6 @@ test.describe('A11 Oberfläche', () => {
   })
 
   test('die eigene Bericht-CSV wird beim Einlesen ohne Handzuordnung erkannt', async ({ page }) => {
-    test.fail(true, 'Mangel A11-3: suggestRoles erkennt performed_at und das Langformat (test_slug/primary_value) nicht')
     await openGuest(page)
     await importCsv(page, SOURCE, { Datum: 'date', Weitsprung: BJ })
     await applyImport(page)
@@ -204,7 +203,6 @@ test.describe('A11 Oberfläche', () => {
   })
 
   test('Notizen eines Ergebnisses überstehen Export und Wiedereinlesen', async ({ page }) => {
-    test.fail(true, 'Mangel A11-4: der CSV-Import übernimmt keine Notizen, nur den Importvermerk (CsvImportScreen.tsx apply)')
     await openGuest(page)
     await importCsv(page, SOURCE, { Datum: 'date', Weitsprung: BJ })
     await applyImport(page)
