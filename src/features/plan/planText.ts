@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next'
-import { formatNumber } from '@/lib/format'
+import { formatChange, formatLimit } from '@/lib/resultView'
 import type { MetricReport } from '@/domain/trainingBlock'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 
@@ -46,10 +46,10 @@ export const sessionSource = (s: NamedSession, t: Tr): string => (s.kind === 'li
 export function verdictLine(m: MetricReport, finished: boolean, t: TFunction, locale: string): string {
   if (m.status === 'open' || !m.report) return finished ? t('block.report.missing') : t('block.report.open')
   const r = m.report
-  const pct = formatNumber(Math.abs(r.changePercent ?? 0), locale as never, 1)
-  const detectable = formatNumber(r.detectablePercent ?? 0, locale as never, 1)
-  if (r.verdict === 'better') return t('block.report.better', { percent: pct, detectable })
-  if (r.verdict === 'worse') return t('block.report.worse', { percent: pct, detectable })
-  if (r.verdict === 'within_noise') return t('block.report.noise', { percent: pct, detectable })
+  const slug = m.metric
+  const params = { change: formatChange(slug, r, locale as never, { signed: false }), limit: formatLimit(slug, r, locale as never) }
+  if (r.verdict === 'better') return t('block.report.better', params)
+  if (r.verdict === 'worse') return t('block.report.worse', params)
+  if (r.verdict === 'within_noise') return t('block.report.noise', params)
   return t('block.report.unknown')
 }

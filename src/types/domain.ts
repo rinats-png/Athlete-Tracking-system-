@@ -80,8 +80,8 @@ export interface TestSummary {
   value: number
   unit: string
   direction: ScoringDirection
-  /** Veränderung gegenüber dem vorherigen Ergebnis desselben Tests, in Prozent. */
-  deltaPercent: number | null
+  /** Beobachtete Veränderung gegenüber der letzten vergleichbaren Messung, ohne Urteil. */
+  delta: { difference: number; changePercent: number | null } | null
   isPersonalBest: boolean
   /** Nach einer früheren Anleitung gemessen. */
   outdatedProtocol?: boolean

@@ -3,44 +3,59 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
 import { comparableByProtocol } from '@/domain/protocolRevision'
+import { localDay } from '@/domain/diary'
+import { studentT975At } from '@/domain/studentT'
 
 /**
  * Ist eine Veränderung echt — oder Rauschen?
  *
  * DAS PROBLEM, DAS DIESE DATEI LÖST: «+8 % gegenüber deinem letzten Test»
  * klingt nach Fortschritt. Wenn derselbe Athlet denselben Test an zwei Tagen
- * ohne jedes Training wiederholt, unterscheiden sich die Werte trotzdem — je
- * nach Test um 2 bis 8 %. Eine App, die jede Abweichung als Entwicklung
- * ausgibt, behauptet Fortschritt, wo Messrauschen ist, und lässt einen echten
- * Rückschritt in derselben Sprache erscheinen wie einen guten Tag.
+ * ohne jedes Training wiederholt, unterscheiden sich die Werte trotzdem. Eine
+ * App, die jede Abweichung als Entwicklung ausgibt, behauptet Fortschritt, wo
+ * Messrauschen ist, und lässt einen echten Rückschritt in derselben Sprache
+ * erscheinen wie einen guten Tag.
  *
- * WIE HIER GERECHNET WIRD: nicht mit Literaturwerten, sondern mit der
- * Streuung, die dieser Athlet in diesem Test tatsächlich zeigt. Aus den
- * aufeinanderfolgenden Messungen wird die typische Abweichung von Messung zu
- * Messung bestimmt (die Streuung der Differenzen aufeinanderfolgender Werte,
- * geteilt durch √2 — der übliche Weg zum «typical error» aus
- * Wiederholungsmessungen).
+ * DIE EINE REGEL (docs/entscheidungen/LEISTUNGSBEWERTUNG.md): ein Wert X gegen
+ * einen Vergleichswert B, das Mittel aus k früheren Messungen. Belastbar ist
+ * die Differenz erst über
  *
- * Bedeutsam ist eine Veränderung erst über {@link DETECTION_FACTOR} mal
- * dieser Abweichung. Der Faktor ist nicht gegriffen: die Differenz ZWEIER
- * Messungen streut um √2 mal so stark wie eine einzelne, und 1,96 Streuungen
- * decken das übliche 95-Prozent-Band ab — 1,96 · √2 ≈ 2,77. Mit einer
- * einfachen Streuung als Schwelle würde etwa jede dritte reine
- * Tagesschwankung als «Fortschritt» durchgehen.
+ *     t(0,975; df) · s · √(1 + 1/k),  mindestens über einem Ableseschritt.
  *
- * WAS HIER NICHT PASSIERT: keine Signifikanzaussage, kein Vertrauensbereich,
- * keine Behauptung über die Ursache. Die Datei sagt nur: «grösser als deine
- * eigene Streuung» oder «im Bereich deiner Streuung». Unter
- * {@link MIN_POINTS_FOR_ERROR} Messungen sagt sie gar nichts — mit zwei
- * Werten gibt es keine Streuung, nur eine Differenz.
+ *   s   Streuung EINER Messung, aus den Differenzen aufeinanderfolgender
+ *       früherer Messungen: √(Σd² / 2(n−1)). Ein langsamer Anstieg über
+ *       Monate vergrössert sie kaum, anders als die Streuung um das Mittel.
+ *   df  Freiheitsgrade dieser Schätzung, 2(n−1)²/(3n−4): benachbarte
+ *       Differenzen teilen sich eine Messung und zählen deshalb nicht voll.
+ *   t   statt 1,96, weil s selbst nur aus wenigen Werten geschätzt ist.
+ *
+ * Der beurteilte Wert steckt weder in B noch in s, spätere Messungen auch
+ * nicht: ein Sprung hebt seine eigene Schwelle nicht an, und ein Urteil von
+ * gestern ändert sich morgen nicht. Ohne wirkliche Veränderung meldet die
+ * Regel in höchstens 5 % der Fälle eine (`scripts/aenderungsregelSim.ts`,
+ * docs/sprint/OFFEN-AENDERUNGSREGEL.md).
+ *
+ * Unter {@link MIN_POINTS_FOR_ERROR} früheren Messungen gibt es kein Urteil,
+ * ausser am einzelnen Ergebnis passt ein geprüfter veröffentlichter
+ * Messfehler (`data/measurementError.ts`, `performanceAssessment.ts`). Eine
+ * feste Prozentgrenze gibt es nirgends.
+ *
+ * WAS HIER NICHT PASSIERT: keine Behauptung über die Ursache. Und die Anzahl
+ * der Messungen allein belegt nichts.
  */
 
-/** Ab so vielen Messungen desselben Tests lässt sich eine Streuung schätzen. */
+/** Ab so vielen FRÜHEREN Messungen desselben Tests lässt sich eine Streuung schätzen. */
 export const MIN_POINTS_FOR_ERROR = 4
+/** Ab so vielen vergleichbaren Messungen, die aktuelle eingeschlossen, ist ein Urteil möglich. */
+export const MIN_POINTS_FOR_VERDICT = MIN_POINTS_FOR_ERROR + 1
+/** Vergleichswert ab der fünften Messung: das Mittel so vieler vorheriger. */
+export const COMPARISON_WINDOW = 4
 
 /**
- * Vielfaches der typischen Abweichung, ab dem eine Veränderung als
- * nachweisbar gilt: 1,96 · √2. Siehe die Erklärung oben.
+ * 1,96 · √2: Schwelle für die Differenz zweier Messungen als Vielfaches eines
+ * BEKANNTEN Messfehlers, eine Festlegung der App. Gilt nur für
+ * veröffentlichte Werte; für die eigene, aus wenigen Werten geschätzte
+ * Streuung steht oben die Regel.
  */
 export const DETECTION_FACTOR = 1.96 * Math.SQRT2
 
@@ -51,97 +66,217 @@ export type ChangeVerdict =
   | 'worse'
   /** Innerhalb der eigenen Streuung — kein belegter Unterschied. */
   | 'within_noise'
-  /** Zu wenige Messungen, um die Streuung zu kennen. */
+  /** Keine Grundlage für ein Urteil; warum, sagt `reason`. */
   | 'unknown_error'
   /** Es gibt keine Vormessung. */
   | 'first'
 
+/** Das Urteil über eine Veränderung, ohne «erste Messung». */
+export type ChangeJudgement = Exclude<ChangeVerdict, 'first'>
+
+/** Worauf ein Urteil beruht: eigene Streuung oder veröffentlichter Messfehler. */
+export type ErrorBasis = 'own' | 'published'
+
+/** Warum es (noch) kein Urteil gibt. */
+export type NoVerdictReason =
+  | 'too_few'
+  /** Zu viele der früheren Messungen vom selben Tag: die Schwankung von Tag zu Tag ist unbekannt. */
+  | 'same_day'
+  /** Stark geräteabhängiger Test, angegeben ist ein anderes Gerät. */
+  | 'equipment'
+  /** Bisher immer derselbe Wert, und der Ableseschritt ist nicht bekannt. */
+  | 'no_scatter'
+
+/** Der Wert, mit dem verglichen wird: eine Messung oder ein Mittel. */
+export interface ComparisonBase {
+  value: number
+  count: number
+  from: string
+  to: string
+}
+
+/** Ein Vergleich gegen einen früheren Wert, mit Urteil und dessen Grundlage. */
+export interface JudgedComparison {
+  verdict: ChangeJudgement
+  basis: ErrorBasis | null
+  reason: NoVerdictReason | null
+  base: ComparisonBase
+  /** In der Einheit des Tests, Vorzeichen wie gemessen. */
+  difference: number
+  /** Richtungsbereinigt, positiv heisst besser; null, wo Prozent nichts bedeuten ({@link directedPercent}). */
+  changePercent: number | null
+  /** Erst eine grössere Differenz ist belastbar, in der Einheit des Tests. */
+  detectable: number | null
+  detectablePercent: number | null
+  /** Typische Abweichung einer Messung in Prozent des Vergleichswerts. */
+  typicalErrorPercent: number | null
+}
+
 export interface ChangeReport {
   verdict: ChangeVerdict
-  /** Änderung in Prozent, richtungsbereinigt: positiv heisst besser. */
+  basis: ErrorBasis | null
+  reason: NoVerdictReason | null
+  /**
+   * Womit verglichen wird: ab der fünften Messung das Mittel der vier davor,
+   * vorher die Messung davor. ALLE Zahlen dieses Berichts (`changePercent`,
+   * `difference`, `detectable`) gehören zu diesem Vergleich, damit nie ein
+   * «besser» neben einem Minus steht. Die Differenz zur letzten Messung steht
+   * getrennt in `sincePrevious`.
+   */
+  comparedTo: 'average' | 'previous' | null
+  base: ComparisonBase | null
+  difference: number | null
   changePercent: number | null
-  /** Die typische Abweichung dieses Athleten in diesem Test, in Prozent. */
-  typicalErrorPercent: number | null
-  /** Ab dieser Änderung in Prozent gilt sie als nachweisbar. */
+  detectable: number | null
   detectablePercent: number | null
-  /** Auf wie vielen Messungen die Schätzung beruht. */
+  typicalErrorPercent: number | null
+  /** Vergleichbare Messungen bis zu dieser, sie eingeschlossen. */
   points: number
-  daysSincePrevious: number | null
   previous: StoredResult | null
+  daysSincePrevious: number | null
+  /** Die beobachtete Veränderung gegenüber der Messung davor, ohne Deutung. */
+  sincePrevious: { difference: number; changePercent: number | null } | null
   /** Frühere Messungen dieses Tests, die unter anderen Bedingungen entstanden und nicht verglichen werden. */
   otherProtocol: number
 }
 
-/** Das Urteil über eine Veränderung, ohne «erste Messung». */
-export type ChangeJudgement = Exclude<ChangeVerdict, 'first'>
+// --- Streuung und Schwelle ----------------------------------------------------
+
+/** Streuung einer einzelnen Messung (`sd`) mit den Freiheitsgraden ihrer Schätzung. */
+export interface Scatter {
+  sd: number
+  df: number
+}
+
+/** Aus einer Reihe in zeitlicher Folge; unter {@link MIN_POINTS_FOR_ERROR} Werten null. */
+export function ownScatter(values: number[]): Scatter | null {
+  const v = values.filter((x) => Number.isFinite(x))
+  const n = v.length
+  if (n < MIN_POINTS_FOR_ERROR) return null
+  let sum = 0
+  for (let i = 1; i < n; i++) sum += (v[i] - v[i - 1]) ** 2
+  return { sd: Math.sqrt(sum / (2 * (n - 1))), df: (2 * (n - 1) ** 2) / (3 * n - 4) }
+}
 
 /**
- * DAS EINE URTEIL über eine Veränderung — besser, schlechter, im Rauschen
- * oder unklar. Jede Stelle der App, die «besser» oder «schlechter» sagt,
- * kommt hierher: der einzelne Vergleich (`changeReport`), der Verlauf über
- * mehrere Messungen (`testTrend` in analytics.ts) und der Trainernachweis
- * (`coachProof.ts`). Eine zweite Schwelle irgendwo anders hiesse, dass
- * derselbe Wert an zwei Stellen verschieden beurteilt wird.
- *
- * Ohne bekannte Streuung gibt es kein Urteil (`unknown_error`) — auch keine
- * feste Ersatzschwelle: ein erfundenes Band wäre genau die Behauptung, die
- * diese Datei verhindern soll.
+ * Ab welcher Differenz zu einem Mittel aus `baseCount` Messungen ein Wert mehr
+ * ist als Schwankung; mit `valueCount` ist auch er ein Mittel. `step` ist der
+ * Ableseschritt des Tests: zwei auf ihn gerundete Werte können ohne jede
+ * Veränderung um einen Schritt auseinanderliegen. Ohne Streuung und ohne
+ * bekannten Schritt: null.
  */
-export function judgeChange(
-  changePercent: number,
-  typicalError: number | null,
-): { verdict: ChangeJudgement; detectablePercent: number | null } {
-  if (typicalError == null) return { verdict: 'unknown_error', detectablePercent: null }
-  const threshold = typicalError * DETECTION_FACTOR
-  const verdict: ChangeJudgement =
-    Math.abs(changePercent) <= threshold ? 'within_noise' : changePercent > 0 ? 'better' : 'worse'
-  return { verdict, detectablePercent: Math.round(threshold * 10) / 10 }
+export function detectionLimit(scatter: Scatter | null, baseCount: number, step: number | null = null, valueCount = 1): number | null {
+  if (!scatter || !(baseCount > 0) || !(valueCount > 0)) return null
+  const limit = Math.max(studentT975At(scatter.df) * scatter.sd * Math.sqrt(1 / valueCount + 1 / baseCount), step ?? 0)
+  return limit > 0 ? limit : null
 }
+
+/** Ein Rest aus der Kommarechnung (2,11 − 2,10) ist keine Überschreitung. */
+const beyond = (difference: number, limit: number) => Math.abs(difference) > limit * (1 + 1e-9)
+
+export interface JudgeInput {
+  value: number
+  base: number
+  baseCount: number
+  scatter: Scatter | null
+  /** Weniger ist besser. */
+  lower: boolean
+  step?: number | null
+  /** Veröffentlichter Messfehler in der Einheit des Tests; zählt nur ohne eigene Streuung. */
+  sem?: number | null
+}
+
+/**
+ * DAS EINE URTEIL über eine Veränderung. Jede Stelle der App, die «besser»
+ * oder «schlechter» sagt, kommt hierher: Einzelergebnis, erste gegen letzte
+ * Messung, Trainernachweis, Jahresrückblick, Berichte, Trainingssätze.
+ */
+export function judgeDifference({ value, base, baseCount, scatter, lower, step = null, sem = null }: JudgeInput): { verdict: ChangeJudgement; basis: ErrorBasis | null; detectable: number | null } {
+  const own = detectionLimit(scatter, baseCount, step)
+  const published = scatter == null && sem != null && sem > 0 ? Math.max(1.96 * sem * Math.sqrt(1 + 1 / baseCount), step ?? 0) : null
+  const detectable = own ?? published
+  if (detectable == null) return { verdict: 'unknown_error', basis: null, detectable: null }
+  const difference = value - base
+  const verdict: ChangeJudgement = !beyond(difference, detectable) ? 'within_noise' : difference > 0 !== lower ? 'better' : 'worse'
+  return { verdict, basis: own != null ? 'own' : 'published', detectable }
+}
+
+const round1 = (v: number) => Math.round(v * 10) / 10
+const round2 = (v: number) => Math.round(v * 100) / 100
+const meanOf = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length
+
+/**
+ * Dasselbe Urteil für eine beliebige Reihe in zeitlicher Folge (Trainingslast,
+ * Kamerasätze): der letzte Wert gegen den davor. Die Streuung stammt nur aus
+ * den Werten vor dem letzten.
+ */
+export function judgeSeries(values: number[], { lower = false, step = null }: { lower?: boolean; step?: number | null } = {}): {
+  verdict: ChangeJudgement
+  changePercent: number | null
+  detectablePercent: number | null
+  typicalErrorPercent: number | null
+  /** Fehlende Werte bis zu einem Urteil. */
+  missing: number
+} {
+  const earlier = values.slice(0, -1)
+  const missing = Math.max(0, MIN_POINTS_FOR_VERDICT - values.length)
+  const base = earlier.at(-1)
+  if (base == null) return { verdict: 'unknown_error', changePercent: null, detectablePercent: null, typicalErrorPercent: null, missing }
+  const value = values[values.length - 1]
+  const scatter = ownScatter(earlier)
+  const { verdict, detectable } = judgeDifference({ value, base, baseCount: 1, scatter, lower, step })
+  const ratio = base > 0 && value >= 0
+  const percent = ((value - base) / Math.abs(base)) * 100
+  return {
+    verdict,
+    changePercent: ratio ? round1(lower ? -percent : percent) : null,
+    detectablePercent: ratio && detectable != null ? round1((detectable / base) * 100) : null,
+    typicalErrorPercent: ratio && scatter ? round2((scatter.sd / base) * 100) : null,
+    missing,
+  }
+}
+
+// --- Test, Richtung, Prozent --------------------------------------------------
 
 /** Richtung eines Tests: die eine Quelle für «mehr» oder «weniger ist besser». */
 export const directionOf = (testSlug: string) => getTest(testSlug)?.direction ?? null
 
 /**
+ * Einheiten ohne Verhältnis: Stufen, Punkte und zusammengesetzte Indizes haben
+ * keinen Nullpunkt, der «nichts» bedeutet, Prozentwerte und Pulsdifferenzen
+ * können null oder negativ sein. «+20 %» wäre dort eine Zahl ohne Bedeutung;
+ * gezeigt wird nur die Differenz.
+ */
+const NO_RATIO_UNITS = new Set(['Level', 'Index', 'Punkte', '%', 'bpm'])
+export const hasRatioScale = (testSlug: string): boolean => !NO_RATIO_UNITS.has(getTest(testSlug)?.primaryUnit ?? '')
+
+/**
  * Prozentänderung in Testrichtung: positiv heisst in Richtung «besser», bei
- * «weniger ist besser» also ein gesunkener Wert. Ob das belegt ist, sagt erst
- * {@link judgeChange}. Von null aus gibt es keine Prozentangabe.
+ * «weniger ist besser» also ein gesunkener Wert. null, wo sie mathematisch
+ * nichts bedeutet: von null aus, bei negativen Werten (Vorzeichenwechsel) und
+ * ohne Verhältnisskala. Ob die Änderung belegt ist, sagt {@link judgeDifference}.
  */
 export function directedPercent(testSlug: string, from: number, to: number): number | null {
-  if (from === 0) return null
-  const raw = ((to - from) / Math.abs(from)) * 100
+  if (!(from > 0) || !(to >= 0) || !hasRatioScale(testSlug)) return null
+  const raw = ((to - from) / from) * 100
   return directionOf(testSlug) === 'lower_is_better' ? -raw : raw
 }
 
-const empty = (verdict: ChangeVerdict, points: number, otherProtocol = 0): ChangeReport => ({
-  verdict,
-  changePercent: null,
-  typicalErrorPercent: null,
-  detectablePercent: null,
-  points,
-  daysSincePrevious: null,
-  previous: null,
-  otherProtocol,
-})
+/** Kleinster Schritt, in dem der Test erfasst wird; null bei gerechneten Kennzahlen. */
+export function readingStep(testSlug: string): number | null {
+  const test = getTest(testSlug)
+  const field = test?.fields.find((f) => f.key === test.primaryMetric)
+  if (!field) return null
+  return field.step ?? (field.type === 'integer' || field.type === 'duration' ? 1 : null)
+}
 
 /**
- * Typische Abweichung von Messung zu Messung, in Prozent.
- *
- * Gerechnet über die prozentualen Differenzen aufeinanderfolgender Messungen.
- * Der Faktor √2 fällt heraus, weil jede Differenz die Streuung zweier
- * Messungen enthält, gesucht ist aber die einer einzelnen.
- *
- * WIE ECHTE VERÄNDERUNG EINGEHT: Ein einzelner Sprung vergrössert die
- * Schätzung — bei vier Messungen so stark, dass er seine eigene Schwelle nie
- * übertrifft. Ein gleichmässiger Anstieg vergrössert sie nicht, denn der
- * Mittelwert der Differenzen wird abgezogen. «Eher zu gross, also vorsichtig»
- * gilt deshalb nur für den Vergleich mit der Messung davor. Aus wenigen
- * Messungen fällt die Schätzung im Einzelfall auch zu klein aus; erste gegen
- * letzte Messung meldet dann zu oft eine Veränderung (bei vier Messungen in
- * rund 14 statt 5 %). Zahlen und Varianten zur Entscheidung:
- * docs/sprint/OFFEN-AENDERUNGSREGEL.md.
+ * Typische Abweichung einer Messung in Prozent des Mittels der Reihe. null
+ * unter {@link MIN_POINTS_FOR_ERROR} Messungen und ohne Verhältnisskala.
  */
 export function typicalErrorPercent(results: StoredResult[], testSlug: string, device?: string | null, like?: StoredResult): number | null {
-  return typicalErrorOfSeries(comparableResults(results, testSlug, device, like).filter((r) => r.score !== 0).map((r) => r.score as number))
+  if (!hasRatioScale(testSlug)) return null
+  return typicalErrorOfSeries(comparableResults(results, testSlug, device, like).map((r) => r.score as number))
 }
 
 /** Geräteangabe einer Messung (`context.equipment`), leer = null. */
@@ -202,79 +337,126 @@ export function otherProtocolCount(results: StoredResult[], testSlug: string, co
   return results.filter((r) => r.testSlug === testSlug && r.score != null).length - comparable.length
 }
 
-/**
- * Dieselbe Rechnung für eine beliebige Messreihe in zeitlicher Folge (z. B.
- * der beste geschätzte 1RM je Einheit im Training). Unter
- * {@link MIN_POINTS_FOR_ERROR} Werten: null.
- */
+/** Dasselbe für eine beliebige Reihe in zeitlicher Folge. */
 export function typicalErrorOfSeries(values: number[]): number | null {
-  const series = values.filter((v) => Number.isFinite(v) && v !== 0)
-  if (series.length < MIN_POINTS_FOR_ERROR) return null
+  const scatter = ownScatter(values)
+  const mean = values.length ? meanOf(values) : 0
+  return scatter && mean > 0 ? round2((scatter.sd / mean) * 100) : null
+}
 
-  const diffs: number[] = []
-  for (let i = 1; i < series.length; i++) {
-    const from = series[i - 1]
-    const to = series[i]
-    diffs.push(((to - from) / Math.abs(from)) * 100)
-  }
-  const mean = diffs.reduce((sum, d) => sum + d, 0) / diffs.length
-  const variance = diffs.reduce((sum, d) => sum + (d - mean) ** 2, 0) / (diffs.length - 1)
-  const sd = Math.sqrt(variance)
-  const typical = sd / Math.SQRT2
-  return Number.isFinite(typical) ? Math.round(typical * 100) / 100 : null
+// --- Vergleiche zwischen Messungen --------------------------------------------
+
+const DAY = 86_400_000
+/** Ganze Tage zwischen zwei Messungen. */
+export const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY)
+const dayOf = (r: StoredResult) => localDay(new Date(r.performedAt))
+/** Früher gemessen; ohne die Messung selbst. */
+const isBefore = (result: StoredResult) => (r: StoredResult) => r.id !== result.id && r.performedAt < result.performedAt
+
+/** Die mit `result` vergleichbaren Messungen davor, in zeitlicher Folge. */
+export function earlierComparable(results: StoredResult[], result: StoredResult): StoredResult[] {
+  return comparableResults(results, result.testSlug, undefined, result).filter(isBefore(result))
 }
 
 /**
- * Die Einordnung einer einzelnen Messung gegenüber der Messung davor.
- *
- * `result` muss aus `results` stammen; verglichen wird mit der letzten
- * Messung desselben Tests unter demselben Protokoll, die davor liegt.
+ * Je Tag eine Messung, die letzte, ohne den Tag von `result`. Mehrere
+ * Versuche an einem Tag schwanken weniger als Messungen an verschiedenen
+ * Tagen; die Streuung fiele sonst zu klein aus.
  */
-export function changeReport(results: StoredResult[], result: StoredResult): ChangeReport {
-  const test = getTest(result.testSlug)
-  // Verglichen wird nur, was unter demselben Protokoll entstand — bei
-  // gerätegebundenen Tests auf demselben Gerät. Auch der Messfehler stammt nur
-  // von dort. Eine andere Methode, Last oder Strecke ist eine andere Messung,
-  // kein Fortschritt und kein Rückschritt.
-  const series = comparableResults(results, result.testSlug, undefined, result)
-  if (!test || result.score == null) return empty('unknown_error', series.length)
+function onePerDay(earlier: StoredResult[], result: StoredResult): StoredResult[] {
+  const byDay = new Map<string, StoredResult>()
+  for (const r of earlier) byDay.set(dayOf(r), r)
+  byDay.delete(dayOf(result))
+  return [...byDay.values()]
+}
 
-  const earlier = (r: StoredResult) => r.id !== result.id && r.performedAt < result.performedAt
-  const previous = [...series].reverse().find(earlier)
-  const otherProtocol =
-    results.filter((r) => r.testSlug === result.testSlug && r.score != null && earlier(r)).length - series.filter(earlier).length
-  if (!previous || previous.score == null) return empty('first', series.length, otherProtocol)
+/** Vergleichswert ab der fünften Messung: die vier davor, je Tag eine; sonst, was da ist. */
+export function comparisonWindow(earlier: StoredResult[], result: StoredResult): StoredResult[] {
+  const daily = onePerDay(earlier, result)
+  return (daily.length >= COMPARISON_WINDOW ? daily : earlier).slice(-COMPARISON_WINDOW)
+}
 
-  const daysSincePrevious = Math.round(
-    (new Date(result.performedAt).getTime() - new Date(previous.performedAt).getTime()) /
-      86_400_000,
-  )
-  // Von null aus gibt es keine Prozentangabe — eine Vormessung aber schon.
-  if (previous.score === 0) {
-    return { ...empty('unknown_error', series.length, otherProtocol), previous, daysSincePrevious }
-  }
+export interface JudgeOptions {
+  /**
+   * Veröffentlichter Messfehler einer Messung, der zu Person und Verfahren
+   * passt. Wer ihn übergibt, muss ihn als Literaturwert kennzeichnen.
+   */
+  sem?: number | null
+}
 
-  const changePercent = Math.round(directedPercent(result.testSlug, previous.score, result.score)! * 10) / 10
+/**
+ * `result` gegen das Mittel der Messungen `base`. Verglichen werden dürfen nur
+ * Messungen aus {@link earlierComparable}; wer andere übergibt, vergleicht
+ * verschiedene Protokolle. Die Streuung stammt aus ALLEN vergleichbaren
+ * Messungen vor `result`, nicht nur aus `base`.
+ */
+export function judgeAgainst(results: StoredResult[], result: StoredResult, base: StoredResult[], options: JudgeOptions = {}): JudgedComparison {
+  const slug = result.testSlug
+  const value = result.score as number
+  const mean = meanOf(base.map((r) => r.score as number))
+  const ordered = [...base].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  const earlier = earlierComparable(results, result)
+  const daily = onePerDay(earlier, result)
+  const scatter = ownScatter(daily.map((r) => r.score as number))
+  const sem = options.sem ?? null
 
-  const typical = typicalErrorOfSeries(series.map((r) => r.score as number))
-  const { verdict, detectablePercent } = judgeChange(changePercent, typical)
+  const equipment = (r: StoredResult) => (r.context?.equipment ?? '').trim()
+  const otherEquipment =
+    getTest(slug)?.deviceBound === 'high' && equipment(result) !== '' && base.some((r) => equipment(r) !== '' && !sameDevice(equipment(r), equipment(result)))
+  const sameDay = base.some((r) => dayOf(r) === dayOf(result)) || (scatter == null && sem == null && earlier.length >= MIN_POINTS_FOR_ERROR)
+
+  const judged = judgeDifference({ value, base: mean, baseCount: base.length, scatter, lower: directionOf(slug) === 'lower_is_better', step: readingStep(slug), sem })
+  const reason: NoVerdictReason | null = otherEquipment ? 'equipment' : sameDay ? 'same_day' : judged.verdict !== 'unknown_error' ? null : scatter ? 'no_scatter' : 'too_few'
+  const percent = directedPercent(slug, mean, value)
+  const relative = percent != null
 
   return {
-    verdict,
-    changePercent,
-    typicalErrorPercent: typical,
-    detectablePercent,
-    points: series.length,
-    daysSincePrevious,
+    verdict: reason ? 'unknown_error' : judged.verdict,
+    basis: reason ? null : judged.basis,
+    reason,
+    base: { value: mean, count: base.length, from: ordered[0].performedAt, to: ordered[ordered.length - 1].performedAt },
+    difference: value - mean,
+    changePercent: percent == null ? null : round1(percent),
+    detectable: reason ? null : judged.detectable,
+    detectablePercent: relative && !reason && judged.detectable != null ? round1((judged.detectable / mean) * 100) : null,
+    typicalErrorPercent: relative && !reason && scatter ? round2((scatter.sd / mean) * 100) : null,
+  }
+}
+
+/**
+ * Die Einordnung einer einzelnen Messung. `result` muss aus `results` stammen;
+ * verglichen wird nur mit früheren Messungen desselben Tests unter demselben
+ * Protokoll. Eine andere Methode, Last oder Strecke ist eine andere Messung,
+ * kein Fortschritt und kein Rückschritt.
+ */
+export function changeReport(results: StoredResult[], result: StoredResult, options: JudgeOptions = {}): ChangeReport {
+  const earlier = result.score == null || !getTest(result.testSlug) ? [] : earlierComparable(results, result)
+  const previous = earlier[earlier.length - 1] ?? null
+  const otherProtocol = results.filter((r) => r.testSlug === result.testSlug && r.score != null && isBefore(result)(r)).length - earlier.length
+  if (!previous) {
+    return {
+      verdict: result.score == null || !getTest(result.testSlug) ? 'unknown_error' : 'first',
+      basis: null, reason: null, comparedTo: null, base: null, difference: null, changePercent: null,
+      detectable: null, detectablePercent: null, typicalErrorPercent: null,
+      points: 1, previous: null, daysSincePrevious: null, sincePrevious: null, otherProtocol,
+    }
+  }
+  const single = judgeAgainst(results, result, [previous], options)
+  const average = earlier.length >= COMPARISON_WINDOW ? judgeAgainst(results, result, comparisonWindow(earlier, result), options) : null
+  // Trägt das Mittel kein Urteil (etwa nach einem Gerätewechsel), gilt der Vergleich mit der letzten Messung.
+  const useAverage = average != null && average.reason == null
+  return {
+    ...(useAverage ? average : single),
+    comparedTo: useAverage ? 'average' : 'previous',
+    points: earlier.length + 1,
     previous,
+    daysSincePrevious: daysBetween(previous.performedAt, result.performedAt),
+    sincePrevious: { difference: single.difference, changePercent: single.changePercent },
     otherProtocol,
   }
 }
 
-/**
- * Wie viele Messungen noch fehlen, bis die Streuung geschätzt werden kann.
- * Damit kann die App sagen, was sie braucht, statt nur zu schweigen.
- */
+/** Wie viele Messungen noch fehlen, bis ein Urteil möglich ist — damit die App sagt, was sie braucht. */
 export function missingForError(results: StoredResult[], testSlug: string, device?: string | null, like?: StoredResult): number {
-  return Math.max(0, MIN_POINTS_FOR_ERROR - comparableResults(results, testSlug, device, like).length)
+  return Math.max(0, MIN_POINTS_FOR_VERDICT - comparableResults(results, testSlug, device, like).length)
 }

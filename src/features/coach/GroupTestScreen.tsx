@@ -1,7 +1,7 @@
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { memo, useCallback, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -11,7 +11,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { consentStatus } from '@/domain/consent'
+import { consentStatus, type ConsentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
@@ -22,10 +22,13 @@ import { kioskSupported } from '@/domain/kiosk'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
+import { dropDraft, readDraft, writeDraft } from './groupDraft'
 import { localDay } from '@/domain/diary'
 import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
+import { VariantFields } from '@/features/shared/VariantFields'
+import { variantFieldsOf, variantValues } from '@/domain/testVariants'
 import { MethodField } from '@/features/shared/MethodField'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
@@ -61,9 +64,18 @@ export function GroupTestScreen() {
   const [day, setDay] = useState(
     () => params.get('tag') ?? localDay(),
   )
-  const [entries, setEntries] = useState<Record<string, number | null>>({})
+  // Angefangene Werte überstehen Weg-und-zurück und Neuladen (./groupDraft.ts).
+  const [draft, setDraft] = useState(() => ({ key: `${slug}|${day}`, values: readDraft(`${slug}|${day}`) }))
+  const draftKey = `${slug}|${day}`
+  const entries = draft.key === draftKey ? draft.values : readDraft(draftKey)
+  const clearEntries = () => {
+    dropDraft(draftKey)
+    setDraft({ key: draftKey, values: {} })
+  }
   /** Ein Messverfahren für die ganze Station; ohne Wahl bleibt es unbekannt. */
   const [method, setMethod] = useState<string | null>(null)
+  /** Eine Messvariante für die ganze Station; ohne Wahl bleibt sie unbekannt. */
+  const [variant, setVariant] = useState<Record<string, number | null>>({})
   const [written, setWritten] = useState<number | null>(null)
   const [showValues, setShowValues] = useState(false)
 
@@ -78,11 +90,25 @@ export function GroupTestScreen() {
   }, [athletes, dayPlan])
   const nameOf = useAthleteNames()
   const filter = useRosterFilter(active, nameOf)
-  const setEntry = useCallback((id: string, value: number | null) => setEntries((current) => ({ ...current, [id]: value })), [])
+  const setEntry = useCallback(
+    (id: string, value: number | null) =>
+      setDraft((current) => {
+        const values = { ...(current.key === draftKey ? current.values : readDraft(draftKey)), [id]: value }
+        writeDraft(draftKey, values)
+        return { key: draftKey, values }
+      }),
+    [draftKey],
+  )
   // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
   const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
   const stats = written != null && slug ? groupStats(active.filter((a) => !skipped.has(a.id)), slug, day) : null
   const recorded = slug && active.some((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day))
+
+  // Ohne Einwilligung oder über der Stufe wird nicht geschrieben. Dann darf es
+  // auch kein Feld geben, dessen Wert beim Speichern still verfällt.
+  // Gemerkt: bei 250 Personen nicht bei jedem Tastendruck neu.
+  const { mayMeasure } = billing
+  const locked = useMemo(() => new Set(active.filter((a) => !consentStatus(a).mayRecord || !mayMeasure(a)).map((a) => a.id)), [active, mayMeasure])
 
   if (role !== 'coach') {
     return (
@@ -98,13 +124,13 @@ export function GroupTestScreen() {
     )
   }
 
-  const filled = Object.values(entries).filter((v) => v != null).length
+  const filled = active.filter((a) => !locked.has(a.id) && entries[a.id] != null).length
 
   const issuesOf = (athleteId: string) => (test ? valueIssues(test, test.primaryMetric, entries[athleteId]) : [])
-  const implausible = active.some((a) => hasErrors(issuesOf(a.id)))
+  const implausible = active.some((a) => !locked.has(a.id) && hasErrors(issuesOf(a.id)))
   // Ein Feld mit Fehler sperrt das Speichern — dann darf der Filter es nicht verstecken.
   const inFilter = new Set(filter.filtered.map((a) => a.id))
-  const rows = active.filter((a) => inFilter.has(a.id) || hasErrors(issuesOf(a.id)))
+  const rows = active.filter((a) => inFilter.has(a.id) || (!locked.has(a.id) && hasErrors(issuesOf(a.id))))
 
   const save = () => {
     if (!test || implausible || !isDay(day)) return
@@ -113,15 +139,8 @@ export function GroupTestScreen() {
     const values: Record<string, Record<string, number>> = {}
     for (const athlete of active) {
       const value = entries[athlete.id]
-      if (value == null) continue
-      // Bei einem nachweislich minderjaehrigen Athleten ohne Einwilligung
-      // wird nicht geschrieben — auch nicht "aus Versehen" im Zug einer
-      // Gruppe, wo es niemandem auffiele.
-      if (!consentStatus(athlete).mayRecord) continue
-      // Nach abgelaufener Frist: neue Athleten erst nach dem Stufenwechsel.
-      // Wer im Abojahr schon gezählt ist, wird weiter gemessen.
-      if (!billing.mayMeasure(athlete)) continue
-      values[athlete.id] = { [test.primaryMetric]: value }
+      if (value == null || locked.has(athlete.id)) continue
+      values[athlete.id] = { [test.primaryMetric]: value, ...variantValues(test.slug, variant) }
     }
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl
@@ -129,7 +148,7 @@ export function GroupTestScreen() {
     setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions, method))
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
     // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
-    setEntries({})
+    clearEntries()
   }
 
   return (
@@ -157,8 +176,8 @@ export function GroupTestScreen() {
               value={slug}
               onChange={(e) => {
                 setSlug(e.target.value)
-                setEntries({})
                 setMethod(null)
+                setVariant({})
                 setWritten(null)
               }}
             >
@@ -177,6 +196,13 @@ export function GroupTestScreen() {
               className="mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
               value={day}
               onChange={(e) => {
+                // Wer nach dem Eintippen das Datum berichtigt, behält die Werte.
+                const next = `${slug}|${e.target.value}`
+                if (filled > 0 && Object.keys(readDraft(next)).length === 0) {
+                  writeDraft(next, entries)
+                  setDraft({ key: next, values: entries })
+                  dropDraft(draftKey)
+                }
                 setDay(e.target.value)
                 setWritten(null)
               }}
@@ -189,7 +215,7 @@ export function GroupTestScreen() {
               value={dayPlan!.id}
               onChange={(id) => {
                 setTestDayId(id)
-                setEntries({})
+                clearEntries()
                 setWritten(null)
               }}
             />
@@ -220,6 +246,11 @@ export function GroupTestScreen() {
               <MethodField slug={slug} value={method} onChange={setMethod} />
             </div>
           )}
+          {variantFieldsOf(slug).length > 0 && (
+            <div className="border-b border-line px-4 py-3">
+              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant((s) => ({ ...s, [key]: v }))} />
+            </div>
+          )}
           <RosterFilter filter={filter} className="border-b border-line px-4 py-3" />
           <ul className="divide-y divide-line">
             {rows.map((athlete) => (
@@ -230,6 +261,7 @@ export function GroupTestScreen() {
                 test={test}
                 value={entries[athlete.id] ?? null}
                 skipped={skipped.has(athlete.id)}
+                locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                 onChange={setEntry}
               />
             ))}
@@ -241,7 +273,7 @@ export function GroupTestScreen() {
             </Button>
             <span className="text-[13px] text-ink-muted">
               {implausible && <span role="status">{t('tests.fixErrors')} </span>}
-              {t('group.progress', { filled, total: active.filter((a) => !skipped.has(a.id) || entries[a.id] != null).length })}
+              {t('group.progress', { filled, total: active.filter((a) => !locked.has(a.id) && (!skipped.has(a.id) || entries[a.id] != null)).length })}
             </span>
           </div>
         </Panel>
@@ -307,6 +339,7 @@ const EntryRow = memo(function EntryRow({
   test,
   value,
   skipped,
+  locked,
   onChange,
 }: {
   id: string
@@ -314,9 +347,38 @@ const EntryRow = memo(function EntryRow({
   test: TestDefinition
   value: number | null
   skipped: boolean
+  /** Gesperrt (Einwilligung oder Stufe): statt des Felds der Grund und der Weg. */
+  locked: ConsentStatus | null
   onChange: (id: string, value: number | null) => void
 }) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
+  const { switchAthlete } = useAppData()
+  if (locked) {
+    return (
+      <li className="flex items-center gap-3 px-4 py-2" data-testid={`group-locked-${id}`}>
+        <span className="w-2/5 min-w-0 truncate text-[14px]">{name}</span>
+        <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12px] text-ink-secondary">
+          <span>
+            {t('kiosk.blocked')}
+            {!locked.mayRecord && ` · ${t(`consent.state.${locked.state}`)}`}
+          </span>
+          {!locked.mayRecord && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                switchAthlete(id)
+                navigate('/profil')
+              }}
+            >
+              {t('consent.grant')}
+            </Button>
+          )}
+        </span>
+      </li>
+    )
+  }
   return (
     // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
     <li className="flex items-center gap-3 px-4 py-2 [contain-intrinsic-size:auto_92px] [content-visibility:auto]">

@@ -72,25 +72,7 @@ export type {
  * in `referencesWithdrawn.ts` geführt. Griffkraft und SJFT kommen aus der
  * Referenzbasis (`referencesBase.ts`).
  */
-const BASE_REFERENCES: ReferenceEntry[] = [
-  // Noch nicht gegen die Primärquelle geprüft (docs/referenzlizenzen.md).
-  {
-    testSlug: 'grip_strength',
-    metricKey: 'gripKg',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Fechten, nationalteamnah (rechte Hand)', en: 'Fencing, near national team (right hand)' },
-    categories: ['R4'],
-    disciplineIds: ['fencing'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 33.3,
-    sd: 9.6,
-    source: { study: 'Fitness Assessment of Fencers', n: null, license: 'published_values' },
-    quality: 'C',
-  },
-]
+const BASE_REFERENCES: ReferenceEntry[] = []
 
 /**
  * Alle Referenzwerte: der Grundbestand und die zweitgelesene Referenzbasis.
@@ -174,7 +156,7 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
   {
     subject: 'Griffkraft Erwachsene: nur Orientierung',
     reason:
-      'Ab 20 Jahren gilt Tomkinson et al. 2025 (69 Länder, Perzentile P5–P95). Die Quelle ist auf das Protokoll «sitzend, hydraulisches Dynamometer» harmonisiert, die Anleitung der App misst stehend. Das Perzentil steht deshalb nur zur Orientierung mit dem Protokollhinweis da — ohne Stufe, ohne Profil und ohne Bericht. Bis 19 Jahre gelten die Stützstellen von Dodds et al. 2014.',
+      'Ab 20 Jahren gilt Tomkinson et al. 2025 (69 Länder, Perzentile P5–P95). Die Quelle ist auf das Protokoll «sitzend, hydraulisches Dynamometer» harmonisiert, gemessen wird in der App auch stehend oder mit anderen Geräten. Das Perzentil steht deshalb nur zur Orientierung mit dem Protokollhinweis da — ohne Stufe, ohne Profil und ohne Bericht. Bis 19 Jahre gelten die Stützstellen von Dodds et al. 2014: bis 17 mit Stufe und nur für sitzend Gemessenes, mit 18 und 19 zur Orientierung.',
   },
   {
     subject: 'FRIEND-Register, Laufband (Peterman et al. 2019)',

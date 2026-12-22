@@ -15,7 +15,7 @@ import { radarProfile } from '@/lib/scoring'
 import { performanceScore } from '@/domain/performanceScore'
 import { yearOf, yearReview } from '@/domain/yearReview'
 import { CARD_HEIGHT, CARD_WIDTH, drawPerformanceCard } from '@/lib/performanceCard'
-import { formatNumber } from '@/lib/format'
+import { formatChange } from '@/lib/resultView'
 import { pick } from '@/i18n/pick'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
@@ -67,7 +67,7 @@ export function YearReviewScreen() {
     const sentence = gain
       ? t('year.cardSentenceGain', {
           test: pick(getTest(gain.testSlug)?.shortName, locale) ?? gain.testSlug,
-          percent: formatNumber(gain.changePercent, locale, 1),
+          change: formatChange(gain.testSlug, gain, locale),
         })
       : t('year.cardSentenceNone')
     drawPerformanceCard(canvas, {
@@ -80,6 +80,8 @@ export function YearReviewScreen() {
       changes: review.changes.slice(0, 6).map((change) => ({
         label: pick(getTest(change.testSlug)?.shortName, locale) ?? change.testSlug,
         percent: change.changePercent,
+        change: formatChange(change.testSlug, change, locale),
+        up: change.up,
         proven: change.proven === true,
       })),
       sentence,
@@ -163,7 +165,7 @@ export function YearReviewScreen() {
               <p className="text-good">
                 {t('year.gain', {
                   test: pick(getTest(review.biggestGain.testSlug)?.name, locale),
-                  percent: formatNumber(review.biggestGain.changePercent, locale, 1),
+                  change: formatChange(review.biggestGain.testSlug, review.biggestGain, locale),
                 })}
               </p>
             ) : (
@@ -173,7 +175,7 @@ export function YearReviewScreen() {
               <p className="mt-2 text-critical">
                 {t('year.drop', {
                   test: pick(getTest(review.biggestDrop.testSlug)?.name, locale),
-                  percent: formatNumber(Math.abs(review.biggestDrop.changePercent), locale, 1),
+                  change: formatChange(review.biggestDrop.testSlug, review.biggestDrop, locale),
                 })}
               </p>
             )}

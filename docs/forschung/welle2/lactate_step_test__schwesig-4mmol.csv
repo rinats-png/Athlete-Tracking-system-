@@ -1,0 +1,16 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, alle Positionen",152,p10_v4mmol,13.7,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, alle Positionen",152,p25_v4mmol,14.4,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, alle Positionen",152,p50_v4mmol,15.0,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, alle Positionen",152,p75_v4mmol,15.7,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, alle Positionen",152,p90_v4mmol,16.4,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, zentrale Mittelfeldspieler",37,p10_v4mmol,13.6,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, zentrale Mittelfeldspieler",37,p25_v4mmol,14.4,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, zentrale Mittelfeldspieler",37,p50_v4mmol,15.2,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, zentrale Mittelfeldspieler",37,p75_v4mmol,16.0,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, zentrale Mittelfeldspieler",37,p90_v4mmol,16.6,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, Flügelspieler",55,p10_v4mmol,13.9,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, Flügelspieler",55,p25_v4mmol,14.6,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, Flügelspieler",55,p50_v4mmol,14.9,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, Flügelspieler",55,p75_v4mmol,15.7,km/h,10.3389/fphys.2019.00886,Tabelle 2
+lactate_step_test,m,"Erwachsene (24,7 ± 4,37 J gesamt)","Fußballer 3./4. Liga, Flügelspieler",55,p90_v4mmol,16.1,km/h,10.3389/fphys.2019.00886,Tabelle 2

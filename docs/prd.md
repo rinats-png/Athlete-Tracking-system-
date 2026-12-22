@@ -133,7 +133,7 @@ Status: ✅ gebaut · 🟡 teilweise / hinter Schalter · ⬜ offen.
 | E-2 | Lücken ohne belastbare Referenz werden benannt, nicht gefüllt | ✅ |
 | E-3 | Radar-Profil: persönliche Bestleistung oder Population (Perzentil), Fenster 18 Monate | ✅ |
 | E-4 | Performance Score nur ab 3 Achsen mit Referenz | ✅ |
-| E-5 | Veränderung gegen typischen Fehler (ab 4 Messungen, Faktor 1,96·√2) | ✅ |
+| E-5 | Entwicklung ab der 2. Messung; Urteil gegen die eigene Streuung ab der 5. (Mittel der vier davor) | ✅ |
 | E-6 | Anforderungslücke zur Sportart, Formprognose, Saisonplan | ✅ (Plus) |
 | E-7 | Community-Kohortenvergleich | ⬜ Bildschirm vorhanden, Daten fehlen |
 

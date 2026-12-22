@@ -11,6 +11,7 @@ import { AttemptTable } from './AttemptTable'
 import { StageCounter } from './StageCounter'
 import { ContextFields } from './ContextFields'
 import { ProtocolFields } from './ProtocolFields'
+import { VariantFields } from '@/features/shared/VariantFields'
 import { MethodField } from '@/features/shared/MethodField'
 import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolV1'
 import { ProcedureDetails } from './ProcedurePanel'
@@ -26,6 +27,7 @@ import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { deriveMetrics } from '@/lib/metrics/derive'
 import { formatNumber } from '@/lib/format'
 import { ageAt } from '@/domain/age'
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -370,7 +372,15 @@ export function TestRunScreen() {
               )}
             </label>
 
-            {test.fields.map((field) =>
+            <VariantFields
+              slug={slug}
+              values={values}
+              onChange={(key, v) => setValues((s) => ({ ...s, [key]: v }))}
+              last={lastResult}
+              person={{ ...ratingContextOf(data.profile), ageYears: ageAt(data.profile.birthDate, performedOn) }}
+            />
+
+            {test.fields.filter((f) => f.type !== 'choice').map((field) =>
               field.type === 'duration' ? (
                 <DurationField
                   key={field.key}

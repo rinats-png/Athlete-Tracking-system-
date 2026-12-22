@@ -13,7 +13,9 @@ allen acht Sprachen:
 - Dosis verfälscht: die Zahl entsteht nur durch Abschneiden der
   Bibliotheksangabe; keine Fassung dieser Übung nennt die Zahl selbst.
 
-Nicht erkannt werden umbenannte Einheiten oder Übungen. Gelöscht, gesperrt
+Geprüft werden nur Dateien der Fassung 1; Fassung 2 verliert nichts.
+Nicht erkannt werden umbenannte Einheiten oder Übungen, «AMRAP» (wurde leer)
+und bereits laufende Blöcke, die aus einer verfälschten Datei entstanden sind. Gelöscht, gesperrt
 oder umgeschrieben wird nichts.
 
 ## Wo der Hinweis steht

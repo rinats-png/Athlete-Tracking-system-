@@ -152,7 +152,7 @@
     "shareOfBest": "% av beste verdi",
     "gapsTitle": "Med forbehold",
     "gaps": {
-      "method": "Det er målt med ulike eller delvis ikke oppgitte målemetoder; verdiene kan ikke sammenlignes direkte.",
+      "method": "Ikke med i rangeringen fordi målemetoden eller utførelsen var en annen eller ikke oppgitt: {{count}}.",
       "surface": "Målingene ble tatt på ulike underlag.",
       "equipment": "Ulikt utstyr er registrert.",
       "time_of_day": "Målingene ble tatt til ulike tider på dagen.",
@@ -210,6 +210,8 @@
     "incomplete": "Ikke alt er registrert ennå. Du kan likevel fullføre dagen — rapporten sier da hva som mangler.",
     "needCoach": "Testdager finnes i trenermodus. I solomodus er det bare én deltaker.",
     "needStations": "Velg minst én stasjon.",
+    "addStation": "Legg til stasjon",
+    "removeStation": "Fjern {{name}}",
     "needParticipants": "Velg minst én deltaker.",
     "notFound": "Denne testdagen finnes ikke.",
     "conditions": "Dagens forhold",
@@ -303,11 +305,11 @@
     "percentile": "Av 100 personer fra gruppen «{{group}}» ville omtrent {{below}} ligget under verdien din og {{above}} over.",
     "band": "Kilden plasserer denne verdien i båndet «{{band}}», relativt til {{group}}. Det gir ingen persentil.",
     "noReference": "Det finnes ingen publisert sammenligningsgruppe for denne testen. Verdien sier noe om deg sammenlignet med deg selv — og appen påstår ikke mer her.",
-    "changeFirst": "Ingen tidligere måling ennå: en endring vises fra den andre. Fra den fjerde kjenner appen også målespredningen din og kan skille reell endring fra den.",
-    "changeUnknown": "{{points}} målinger så langt. For et holdbart utsagn om endring trenger appen minst fire — under det kan reell framgang ikke skilles fra målespredning.",
-    "changeNoise": "{{percent}} % forskjell fra siste måling for {{days}} dager siden. Målespredningen din er {{error}} %; en endring er først påvisbar fra {{detectable}} %. Forskjellen regnes derfor ikke som endring.",
-    "changeBetter": "{{percent}} % bedre enn for {{days}} dager siden. Med målespredningen din på {{error}} % er en endring påvisbar fra {{detectable}} % — dette er altså en reell endring.",
-    "changeWorse": "{{percent}} % svakere enn for {{days}} dager siden. Med målespredningen din på {{error}} % er en endring påvisbar fra {{detectable}} % — dette er altså en reell endring, ikke en målefeil.",
+    "changeFirst": "Ingen tidligere måling ennå: fra den andre ser du forskjellen, fra den femte også om den er mer enn din vanlige variasjon.",
+    "changeUnknown": "Hittil {{points}} målinger under samme forhold. Fra den femte kan det sies om en forskjell er mer enn din vanlige variasjon.",
+    "changeNoise": "{{change}} forskjell fra målingene dine før. Først mer enn {{limit}} ville være mer enn din vanlige variasjon. Forskjellen regnes derfor ikke som en endring.",
+    "changeBetter": "{{change}} bedre enn målingene dine før. Det er mer enn din vanlige variasjon: grensen ligger på {{limit}}.",
+    "changeWorse": "{{change}} svakere enn målingene dine før. Det er mer enn din vanlige variasjon: grensen ligger på {{limit}}.",
     "limit": "For at neste måling skal forbli sammenlignbar: {{text}}",
     "limitGeneric": "Ingen egen gjennomføring er lagret for denne testen ennå. Generelt: {{text}}",
     "next": "Fornuftig å måle neste gang: {{test}}. Hva som trenes som følge av det, er trenerens avgjørelse — ikke denne appens.",
@@ -323,7 +325,8 @@
     "limitSwim": "For at neste måling skal kunne sammenlignes: samme basseng, svømmeart, starttype, tidtaking og tid på døgnet.",
     "changeFirstProtocol": "Ingen tidligere måling under samme betingelser ennå. Målinger med annen metode, protokoll eller belastning viser ikke en endring hos deg, men en annen måling.",
     "percentileLower": "Av 100 personer fra gruppen «{{group}}» ville omtrent {{above}} ligget over verdien din og {{below}} under. Her er den lavere verdien den beste.",
-    "percentileModelLower": "Anslag fra gjennomsnitt og spredning: av 100 personer i gruppen «{{group}}» ville omtrent ≈{{above}} ligge over verdien din og ≈{{below}} under. Her er den lavere verdien den beste."
+    "percentileModelLower": "Anslag fra gjennomsnitt og spredning: av 100 personer i gruppen «{{group}}» ville omtrent ≈{{above}} ligge over verdien din og ≈{{below}} under. Her er den lavere verdien den beste.",
+    "changeNoBasis": "Denne gangen kan det ikke sies om forskjellen er mer enn din vanlige variasjon. Grunnen står under «Din utvikling»."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gjennomsnittshastighet over distansen. I korte sprinter inneholder den også akselerasjonsfasen.",
@@ -511,7 +514,8 @@
     "progress": "{{filled}} av {{total}} lagt inn",
     "result": "Gruppen på denne stasjonen",
     "resultHint": "Median og spredning, ikke gjennomsnitt.",
-    "written": "{{count}} resultater lagret.",
+    "written_one": "{{count}} resultat lagret.",
+    "written_other": "{{count}} resultater lagret.",
     "median": "Median",
     "best": "Beste verdi",
     "worst": "Svakeste verdi",
@@ -586,7 +590,7 @@
       "compared": "sammenlignet",
       "bestGain": "Største påviste framgang",
       "print": "Skriv ut dokumentasjon",
-      "caveat": "Påvist betyr: større enn utøverens egen variasjon i denne testen ganger {{factor}}. At noe endret seg mens noen ble trent, er en observasjon — ikke en årsak. Nedgangene listes av samme grunn som framgangene.",
+      "caveat": "Påvist betyr her: større enn utøverens vanlige variasjon i denne testen, anslått ut fra minst fire målinger før. At noe endret seg mens noen ble trent, er en observasjon — ikke en årsak. Nedgangene listes av samme grunn som framgangene.",
       "empty": "Uten to målinger av samme test innen tolv måneder er det ingenting å påvise."
     },
     "signals": {
@@ -817,7 +821,10 @@
       "voiceF": "Kvinnestemme",
       "voiceM": "Mannsstemme",
       "voiceSystem": "Enhetens stemme",
-      "voiceHint": "Kvinne- og mannsstemmen er bygget inn i appen og høres likt ut på alle enheter. Det de ikke dekker, leses opp av enhetens stemme."
+      "voiceHint": "Kvinne- og mannsstemmen er bygget inn i appen og høres likt ut på alle enheter. Det de ikke dekker, leses opp av enhetens stemme.",
+      "rest": "Pause mellom sett",
+      "restOff": "Ingen pauseklokke",
+      "restHint": "Gjelder der økten ikke selv angir en pause. Bare på denne enheten."
     }
   },
   "assessments": {
@@ -1005,13 +1012,13 @@
     "trendLabel": {
       "improving": "I framgang",
       "stable": "Ingen klar endring",
-      "declining": "Fallende",
+      "declining": "I nedgang",
       "unclear": "Uklart",
       "insufficient_one": "{{count}} måling",
       "insufficient_other": "{{count}} målinger"
     },
     "trendInsufficientHint": "En regresjonslinje beregnes fra tre målinger. To punkter gir alltid en perfekt linje — det er ingen trend.",
-    "trendUnclearHint": "Målefeilen for denne testen er ikke kjent ennå — den kan anslås fra fire målinger. Inntil da sier KYDON verken «i framgang» eller «fallende».",
+    "trendUnclearHint": "En vurdering krever minst fem målinger på ulike dager. Fram til da vises bare en foreløpig retning.",
     "trendBasis": "{{points}} målinger, {{days}} dager, R² {{r2}}",
     "compareAssessments": "Sammenlign to økter",
     "compareHint": "Bare fullførte økter. Tester som finnes i bare én av de to, markeres i stedet for å utelates.",
@@ -1023,12 +1030,17 @@
       "before": "bare målt før",
       "after": "bare målt etter"
     },
-    "beyondNoise": "utover din variasjon på {{error}} %",
-    "withinNoise": "innenfor din variasjon på {{error}} %",
-    "noVerdict": "ingen vurdering – målefeil ennå ukjent",
+    "beyondNoise": "mer enn din vanlige variasjon (grense {{limit}})",
+    "withinNoise": "innenfor din vanlige variasjon (grense {{limit}})",
+    "noVerdict": "ingen vurdering – din vanlige variasjon er ennå ukjent",
     "deviceOnly": "bare målinger på {{device}}",
     "otherDevice": "annen enhet – ikke sammenlignbar",
-    "otherProtocol": "annen protokoll – ikke sammenlignbart"
+    "otherProtocol": "annen protokoll – ikke sammenlignbart",
+    "tendency": {
+      "better": "foreløpig heller bedre",
+      "worse": "foreløpig heller dårligere",
+      "mixed": "ikke noe klart bilde ennå"
+    }
   },
   "result": {
     "modelPercentile": "Modellanslag ut fra gjennomsnitt og spredning",
@@ -1089,13 +1101,6 @@
     "shareHint": "Én linje til å gi videre — dato, test, verdi og, der det finnes, klassifiseringen.",
     "pace": "Det tilsvarer {{pace}} {{unit}}.",
     "sources": "Kilde og tall",
-    "previous": "Forrige verdi {{value}} fra {{date}}",
-    "diffMore": "{{amount}} mer enn da",
-    "diffLess": "{{amount}} mindre enn da",
-    "diffSame": "samme verdi som da",
-    "noiseWithin": "Innenfor målefeilen",
-    "realChange": "Reell endring",
-    "errorUnknown": "Målefeil ennå ukjent",
     "planRetest": "Planlegg ny test",
     "report": "Rapport",
     "rawData": "Rådata",
@@ -1812,7 +1817,7 @@
       },
       "performance_regression": {
         "title": "{{subject}} går tilbake",
-        "body": "De to siste målingene ligger opptil {{change}} % under ditt tidligere nivå; en endring kan påvises fra {{detectable}} %. En anledning til å se på betingelser og belastning."
+        "body": "De to siste målingene ligger opptil {{change}} {{unit}} under ditt tidligere nivå; en endring kan påvises fra {{detectable}} {{unit}}. En anledning til å se på betingelser og belastning."
       },
       "load_spike_review": {
         "title": "Belastning tydelig over ditt nivå",
@@ -2015,7 +2020,7 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, ennå ikke et funn.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen kommer fra dine tidligere simuleringer. En vurdering gis fra fire tidligere simuleringer: da er det kjent hvor mye en stasjon varierer fra gang til gang hos deg (× 1,96·√2, minst 3 %). Denne terskelen er appens eget valg."
+      "method": "Medianen kommer fra dine tidligere simuleringer. En vurdering gis fra fire tidligere simuleringer: da er det kjent hvor mye en stasjon varierer fra gang til gang hos deg (minst 3 %). Denne terskelen er appens eget valg."
     },
     "combat": {
       "title": "Kampsportrunder",
@@ -3147,8 +3152,8 @@
     },
     "win": {
       "title": "Største påviste fremgang",
-      "beyond": "over målestøyen (påvist fra {{detectable}} %)",
-      "note": "Sammenlignet med forrige måling av samme test.",
+      "beyond": "over målestøyen (grense {{limit}})",
+      "note": "Sammenlignet med målingene dine før i samme test.",
       "none": "Ingen endring over målestøyen denne uken."
     },
     "due": {
@@ -3180,6 +3185,8 @@
     "saved": "{{name}}: {{value}} {{unit}} lagret",
     "allDone": "Alle målt",
     "allDoneBody": "Alle utøvere på denne stasjonen har en verdi for dagen.",
+    "allDoneLocked_one": "{{count}} utøver er sperret og har ingen verdi. Alle andre er registrert.",
+    "allDoneLocked_other": "{{count}} utøvere er sperret og har ingen verdi. Alle andre er registrert.",
     "report": "Åpne grupperapport",
     "nextOpen": "Neste åpne utøver",
     "blocked": "sperret",
@@ -3214,21 +3221,21 @@
       "count": "{{n}} målinger finnes.",
       "single": "Eneste måling: {{value}} {{unit}} den {{day}}. En utvikling krever en andre.",
       "firstLast": "Første måling {{first}} {{unit}} ({{firstDay}}), siste {{last}} {{unit}} ({{lastDay}}).",
-      "verdict_better": "Forbedring på {{percent}} %, påvist fra {{detectable}} %.",
-      "verdict_worse": "Forverring på {{percent}} %, påvist fra {{detectable}} %.",
-      "verdictNoise": "Endring på {{percent}} %, innenfor målefeilen (påvist fra {{detectable}} %).",
-      "verdictUnknown": "Endring på {{percent}} %; målefeilen er ikke kjent ennå.",
+      "verdict_better": "Forbedring på {{amount}} {{unit}}, påvist fra {{limit}} {{unit}}.",
+      "verdict_worse": "Forverring på {{amount}} {{unit}}, påvist fra {{limit}} {{unit}}.",
+      "verdictNoise": "Endring på {{amount}} {{unit}}, innenfor målefeilen (påvist fra {{limit}} {{unit}}).",
+      "verdictUnknown": "Endring på {{amount}} {{unit}}; målefeilen er ikke kjent ennå.",
       "noneProven": "Akkurat nå er ingen endring utover målefeilen påvist.",
-      "changed_better": "{{name}}: {{percent}} % bedre, påvist fra {{detectable}} %.",
-      "changed_worse": "{{name}}: {{percent}} % dårligere, påvist fra {{detectable}} %.",
+      "changed_better": "{{name}}: {{amount}} {{unit}} bedre, påvist fra {{limit}} {{unit}}.",
+      "changed_worse": "{{name}}: {{amount}} {{unit}} dårligere, påvist fra {{limit}} {{unit}}.",
       "remindersOff": "Påminnelser er slått av, derfor finnes ingen frister.",
       "noneOverdue": "Ingenting er forfalt.",
       "overdue": "{{name}}: forfalt for {{days}} dager siden, sist den {{last}}.",
       "first": "Det finnes bare én måling, en sammenligning er ikke mulig ennå.",
       "errorUnknown": "Målefeilen er ukjent ({{points}} målepunkter), en endring kan ikke vurderes ennå.",
-      "change": "Beregnet endring: {{percent}} %.",
-      "withinNoise": "Endringen på {{percent}} % ligger under terskelen på {{detectable}} %. Den typiske målefeilen er {{error}} % ({{points}} målepunkter).",
-      "notUnchanged": "Denne testen regnes ikke som uendret: {{percent}} % endring.",
+      "change": "Beregnet endring: {{amount}} {{unit}}.",
+      "withinNoise": "Endringen på {{amount}} {{unit}} ligger under grensen på {{limit}} {{unit}}. Grensen er anslått ut fra dine egne målinger før ({{points}} målepunkter med denne).",
+      "notUnchanged": "Denne testen regnes ikke som uendret: {{amount}} {{unit}} endring.",
       "noDiscipline": "Ingen gren er valgt, derfor finnes ingen liste over manglende tester.",
       "coverage": "{{measured}} av {{total}} tester i grenen er målt.",
       "missingTest": "Mangler: {{name}}",
@@ -3260,7 +3267,7 @@
     },
     "finding": {
       "title": "Det ene funnet",
-      "text": "{{name}}: {{percent}} % bedre, over målefeilen (påvist fra {{detectable}} %).",
+      "text": "{{name}}: {{amount}} {{unit}} bedre, over målefeilen (påvist fra {{limit}} {{unit}}).",
       "none": "Denne uken er det ingen endring over målefeilen."
     },
     "load": {
@@ -3530,9 +3537,9 @@
       "noMetrics": "Denne blokken har ingen måling til slutt.",
       "missing": "Ingen måling registrert ved blokkens slutt.",
       "open": "Målingen ved blokkens slutt står igjen.",
-      "better": "Forbedring på {{percent}} %, over målefeilen (påvist fra {{detectable}} %).",
-      "worse": "Forverring på {{percent}} %, over målefeilen (påvist fra {{detectable}} %).",
-      "noise": "Endring på {{percent}} %, innenfor målefeilen (påvist fra {{detectable}} %). En endring er ikke påvist.",
+      "better": "Forbedring på {{change}}, over målefeilen (påvist fra {{limit}}).",
+      "worse": "Forverring på {{change}}, over målefeilen (påvist fra {{limit}}).",
+      "noise": "Endring på {{change}}, innenfor målefeilen (påvist fra {{limit}}). En endring er ikke påvist.",
       "unknown": "Målefeilen er ikke kjent ennå, endringen kan ikke vurderes.",
       "note": "Rapporten setter plan og måling side om side. Den sier ikke om planen forårsaket en endring."
     },
@@ -4086,6 +4093,7 @@
     "sendButton": "Send plan",
     "sent": "Planen ble sendt. Utøveren bestemmer.",
     "failed": "Sendingen fungerte ikke.",
+    "actionFailed": "Det gikk ikke. Sjekk forbindelsen og prøv igjen.",
     "list": "Tildelinger",
     "none": "Ingen tildeling ennå.",
     "shares": "Utøverens deling: fullført {{done}}, varighet og RPE {{results}}, puls {{hr}}.",
@@ -4625,7 +4633,11 @@
     "lost": "Ingen økt er valgt her. Velg en under «Start trening».",
     "noSlot": "Fri trening: teller som trening, men krysser ikke av noen dato i planen.",
     "save": "Lagre i treningsloggen",
-    "defaultTitle": "Fri styrketrening"
+    "defaultTitle": "Fri styrketrening",
+    "addOwn": "Legg til «{{name}}» som egen øvelse",
+    "rest": "Pause etter settet",
+    "restDefault": "Pause: standard",
+    "restN": "{{s}} s pause"
   },
   "aiConsent": {
     "title": "Samtykke: la en språkmodell formulere tekster",
@@ -5085,13 +5097,14 @@
         "within_noise": "Innenfor støyen, ingen påvist forskjell (terskel {{detectable}} %)."
       },
       "estimate": "e1RM er et anslag.",
-      "note": "Det sammenlignes med siste økt med samme øvelse. «Bedre» først når endringen ligger over din egen variasjon — det krever minst fire økter.",
+      "note": "Det sammenlignes med siste økt med samme øvelse. «Bedre» først når endringen ligger over din egen variasjon — det krever minst fem økter.",
       "splits": "Deletapper",
       "retest": "Neste retest:",
       "retestIn_one": "om {{count}} dag",
       "retestIn_other": "om {{count}} dager",
       "view": "Vis",
-      "done": "Ferdig"
+      "done": "Ferdig",
+      "same": "Forrige gang {{previous}}. Hittil har verdien alltid vært den samme, derfor er din vanlige variasjon ikke kjent."
     },
     "fromPlan": "Fra planen din: {{text}}",
     "forgotten": {
@@ -6324,7 +6337,7 @@
       "higher": "høyere enn forrige sammenlignbare sett: +{{pct}} % (påvisbar fra {{min}} %)",
       "lower": "lavere enn forrige sammenlignbare sett: −{{pct}} % (påvisbar fra {{min}} %)",
       "within_noise": "som forrige sammenlignbare sett – innenfor målefeilen (påvisbar fra {{min}} %)",
-      "unknown_error": "En endring kan først vurderes fra fire sammenlignbare sett"
+      "unknown_error": "En endring kan først vurderes fra fem sammenlignbare sett"
     }
   },
   "calib": {
@@ -6452,16 +6465,6 @@
     "remove": "Fjern",
     "removeNamed": "Fjern planen for {{test}}"
   },
-  "ownCompare": {
-    "title": "Din egen sammenligning",
-    "best": "Beste verdi",
-    "first": "Første måling",
-    "count": "Sammenlignbare målinger",
-    "ofBest": "Andel av beste verdi",
-    "sinceFirst": "Siden første måling",
-    "isBest": "denne verdien",
-    "noNorm": "Denne sammenligningen trenger ingen norm: Den stiller deg bare opp mot dine egne verdier målt på samme måte."
-  },
   "record": {
     "status": {
       "active": "pågår",
@@ -6558,9 +6561,94 @@
     "isPaused": "Denne planen er på pause. Alle økter er beholdt."
   },
   "planSuspect": {
-    "title": "Denne planen er ufullstendig",
+    "title": "Denne planen er trolig ufullstendig",
     "conditioning": "Utholdenhetsdelen mangler i: {{sessions}}",
     "dose": "En verdi med enhet eller intervall ble til et antall repetisjoner – {{items}}",
-    "action": "Årsaken var en tidligere feil ved lagring. Ingenting er slettet. Opprett planen på nytt fra biblioteket."
+    "action": "Pauser og anstrengelsesmål kan også mangle. Årsaken var en tidligere feil ved lagring. Ingenting er slettet. Opprett planen på nytt fra biblioteket."
+  },
+  "development": {
+    "title": "Din utvikling",
+    "count_one": "{{count}} sammenlignbar måling.",
+    "count_other": "{{count}} sammenlignbare målinger.",
+    "otherProtocol": "Ikke talt med, fordi de er målt på en annen måte: {{count}}.",
+    "first": "Dette er startverdien din: {{value}} den {{date}}. Med den sammenligner du alt du måler senere under de samme forholdene.",
+    "retest": "Forslag: mål igjen etter omtrent {{days}} dager. Samme metode, samme utstyr, omtrent samme tid på dagen.",
+    "compareWith": "Sammenlign med",
+    "option": {
+      "previous": "Siste måling",
+      "baseline": "Startverdi",
+      "average": "Gjennomsnitt",
+      "best": "Personlig rekord",
+      "longterm": "Lang sikt",
+      "reference": "Referansegruppe",
+      "sport": "Min idrett",
+      "organisation": "Organisasjon"
+    },
+    "observed": "Målt forskjell",
+    "meaning": "Hva det betyr",
+    "base": {
+      "previous": "til siste måling: {{value}} den {{date}}, {{days}} dager før",
+      "baseline": "til startverdien: {{value}} den {{date}}",
+      "average": "til gjennomsnittet av de {{count}} målingene før: {{value}} ({{date}} til {{to}})",
+      "best": "til din hittil beste måling: {{value}} den {{date}}",
+      "longterm": "over {{count}} målinger på {{days}} dager"
+    },
+    "best": "Personlig rekord",
+    "isBest": "denne målingen",
+    "tendencyLabel": "Retningen på måleserien",
+    "tendency": {
+      "better": "foreløpig heller bedre",
+      "worse": "foreløpig heller dårligere",
+      "mixed": "ikke noe klart bilde ennå",
+      "improving": "bedre",
+      "declining": "dårligere",
+      "stable": "ingen klar endring"
+    },
+    "verdict": {
+      "better": "Bedre, mer enn den vanlige variasjonen",
+      "worse": "Dårligere, mer enn den vanlige variasjonen",
+      "within_noise": "Innenfor den vanlige variasjonen",
+      "unknown_error": "Fortsatt åpent"
+    },
+    "limit": {
+      "own": "Først en forskjell på mer enn {{limit}} er mer enn din vanlige variasjon, anslått ut fra dine {{count}} målinger før.",
+      "published": "Først en forskjell på mer enn {{limit}} er mer enn målefeilen. Din egen variasjon er ikke kjent ennå, derfor kommer grensen fra en studie."
+    },
+    "literature": {
+      "burpee_tai_2022": "Verdi fra litteraturen: 20 kvinner og menn på nasjonalt nivå, i snitt 23 år, etter tilvenning.",
+      "ift_cheng_2025": "Verdi fra litteraturen: 20 mannlige universitetsfotballspillere, i snitt 19,5 år (pilotstudie).",
+      "caution": "En liten gruppe: hos deg kan grensen være en annen."
+    },
+    "noCause": "Målingen sier ikke hvorfor verdien har endret seg.",
+    "unknown": {
+      "too_few_one": "Om dette er mer enn dagsform, er åpent. Etter {{count}} måling til kan det anslås.",
+      "too_few_other": "Om dette er mer enn dagsform, er åpent. Etter {{count}} målinger til kan det anslås.",
+      "same_day": "Flere målinger er fra samme dag. De viser ikke hvor mye verdiene dine varierer fra dag til dag.",
+      "equipment": "Utstyret er et annet enn før. Forskjellen kan skyldes utstyret.",
+      "no_scatter": "Hittil har verdien alltid vært den samme. Det viser ikke hvor mye verdiene dine varierer."
+    },
+    "bestNote": "Bare avstanden, ingen vurdering: ved siden av en rekord ser selv en vanlig måling svakere ut.",
+    "longterm": {
+      "better": "Bedre over alle målinger, mer enn den vanlige variasjonen.",
+      "worse": "Dårligere over alle målinger, mer enn den vanlige variasjonen.",
+      "within_noise": "Ingen klar endring over alle målinger.",
+      "unknown": "Foreløpig: bare én måling til kan endre bildet."
+    },
+    "few": "Bare {{count}} sammenlignbare målinger, det er få. Fra den femte kan din egen vanlige variasjon anslås.",
+    "longGap": "Det er {{days}} dager mellom denne og den siste målingen. Etter så lang tid sier forskjellen lite om enkelte treningsuker.",
+    "conditions": "Annerledes enn sist: {{list}}. Det kan også ha endret verdien.",
+    "condition": "{{name}} {{now}} (før {{before}})",
+    "outlier": "Blant de fire målingene før skiller {{value}} den {{date}} seg ut. Gjennomsnittet er {{mean}}, medianen {{median}}: én enkelt verdi flytter knapt medianen.",
+    "chart": "Forløp: {{test}}",
+    "missing_one": "{{count}} sammenligning er ikke mulig. Hvorfor?",
+    "missing_other": "{{count}} sammenligninger er ikke mulige. Hvorfor?",
+    "reason": {
+      "first": "Det krever en sammenlignbar måling til.",
+      "same_as_previous": "Med to målinger er det det samme som siste måling.",
+      "too_few": "Det krever tre målinger på ulike dager.",
+      "no_sport": "Idretten din mangler i profilen.",
+      "no_organisation": "Det er ikke lagt inn krav fra en organisasjon for denne testen."
+    },
+    "otherNote": "Dette viser hvor du står sammenlignet med gruppen. Det sier ingenting om din egen utvikling."
   }
 }
