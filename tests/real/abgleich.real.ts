@@ -1114,9 +1114,11 @@ test('22 Athlet gelöscht, vor dem Abgleich ab- und wieder angemeldet: er kehrt 
   await abgleichen(a)
   // «Abmelden» beendet die Sitzungen aller Geräte dieses Kontos (Vorgabe des Anmeldedienstes): B meldet sich neu an.
   b.netz = true
-  await b.page.goto('/profil', { waitUntil: 'domcontentloaded' })
   // Der Knopf ist bedienbar, bis die Antwort des Anmeldedienstes da ist: erst danach nachsehen.
-  await ruhe(b)
+  const antwort = b.page.waitForResponse((r) => r.url().includes('/auth/v1/user') && r.request().method() === 'GET', { timeout: 30_000 })
+  await b.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await antwort
+  await b.page.waitForTimeout(1_000)
   const sitzungB = await expect(b.page.getByTestId('sync-panel').getByRole('button', { name: 'Jetzt abgleichen' })).toBeEnabled({ timeout: 8_000 }).then(() => 'gilt weiter', () => 'beendet')
   if (sitzungB === 'beendet') {
     await b.page.goto('/', { waitUntil: 'domcontentloaded' })
