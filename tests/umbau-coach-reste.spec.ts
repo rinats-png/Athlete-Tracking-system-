@@ -134,7 +134,7 @@ test.describe('Bildschirme', () => {
     await go(page, `/trainer/gruppentest?test=grip_strength&tag=${DAY}`)
     await expect(page.getByTestId('group-values')).toHaveCount(0)
     await page.getByLabel('Ida').fill('40')
-    await page.getByRole('button', { name: /Werte speichern/ }).click()
+    await page.getByRole('button', { name: /Werte? speichern/ }).click()
     await page.getByTestId('group-values').click()
     await expect(page.getByRole('button', { name: 'Ansehen und korrigieren' })).toHaveCount(1)
   })

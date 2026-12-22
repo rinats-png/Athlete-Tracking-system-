@@ -208,11 +208,15 @@ test('Gruppentest 250: jeder Wert bei der richtigen Person, doppeltes Speichern 
   // Dieselben Werte gleich noch einmal: kein zweiter Eintrag. Anderer Wert: Neuversuch bleibt erhalten.
   await page.getByRole('button', { name: /Nächste Station/ }).click()
   await zeilen.nth(0).fill('20,0')
+  // Ein weiterer Wert am selben Tag entsteht nur bewusst.
+  await page.getByTestId('group-again').check()
   await page.getByRole('button', { name: /1.*speichern|speichern.*1/i }).click()
   const nach = (await lies(page)).athletes.find((a) => a.id === personen[0].id)!.results.filter((r) => r.testSlug === 'grip_strength')
   expect(nach.length).toBe(1)
   await page.getByRole('button', { name: /Nächste Station/ }).click()
   await zeilen.nth(0).fill('33')
+  // Ein weiterer Wert am selben Tag entsteht nur bewusst.
+  await page.getByTestId('group-again').check()
   await page.getByRole('button', { name: /1.*speichern|speichern.*1/i }).click()
   const neuversuch = (await lies(page)).athletes.find((a) => a.id === personen[0].id)!.results.filter((r) => r.testSlug === 'grip_strength')
   expect(neuversuch.map((r) => r.values.gripKg).sort()).toEqual([20, 33])

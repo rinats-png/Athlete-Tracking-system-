@@ -89,7 +89,7 @@ export function AppHeader({
             </ul>
           </nav>
         </div>
-        <div className="ml-auto flex min-w-0 grow basis-[calc(184px+4ch)] items-center justify-end lg:grow-0 lg:basis-auto gap-1 sm:gap-2 max-[359px]:gap-0">
+        <div className="ml-auto flex min-w-0 grow basis-[calc(140px+4ch)] items-center justify-end lg:grow-0 lg:basis-auto gap-1 sm:gap-2 max-[359px]:gap-0">
           {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
           <Link
             to="/suche"

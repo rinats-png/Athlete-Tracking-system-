@@ -134,7 +134,7 @@ export function GroupTestScreen() {
   const [unsaved, setUnsaved] = useState<string[]>([])
   const measuredValue = new Map(
     active.flatMap((a) => {
-      if (unsaved.includes(a.id)) return []
+      if (unsaved.includes(`${slug}|${day}|${a.id}`)) return []
       const results = a.results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
       return results.length ? [[a.id, results.map((r) => formatResultValue(r, locale)).join(' · ')] as const] : []
     }),
@@ -171,7 +171,7 @@ export function GroupTestScreen() {
     const chosen = active.filter((a) => again || !measuredValue.has(a.id))
     const count = stationSave.save(chosen, test, day, entries, dayPlan, method, variant)
     // Nichts geschrieben (Speicher voll): Felder und Entwurf bleiben.
-    setUnsaved(count === 0 ? chosen.filter((a) => entries[a.id] != null && !locked.has(a.id)).map((a) => a.id) : [])
+    setUnsaved(count === 0 ? chosen.filter((a) => entries[a.id] != null && !locked.has(a.id)).map((a) => `${slug}|${day}|${a.id}`) : [])
     if (count === 0) return
     setWritten(count)
     setAgain(false)
