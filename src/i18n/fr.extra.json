@@ -2042,14 +2042,15 @@
       "largestShare": "Plus grande part du temps : {{station}} — une description, pas encore un constat.",
       "share": "{{pct}} % du temps total",
       "vsMedian": "ta médiane {{median}}, {{delta}} %",
-      "method": "La médiane provient de tes simulations antérieures. Un verdict n'est donné qu'à partir de quatre simulations antérieures : on sait alors à quel point une station varie chez toi d'une fois à l'autre (au moins 3 %). Ce seuil est un choix de l’app."
+      "method": "Le ralentissement en course compare les courses 7–8 aux courses 1–2. Seules les simulations réalisées dans les mêmes conditions sont comparées. Règle KYDON, non vérifiée scientifiquement : un verdict est donné à partir de six simulations et seulement si les deux plus récentes s’écartent du même côté. L’écart doit dépasser ta variation habituelle et atteindre au moins 3 % (3 points de pourcentage pour le ralentissement en course)."
     },
     "combat": {
       "title": "Reprises de sports de combat",
       "empty": "Pas encore de reprises saisies. Trois à cinq reprises à la durée de compétition, chacune comptée séparément — il en résulte la baisse sur les reprises.",
       "decay": "Dernière reprise par rapport à la première : −{{pct}} % · {{date}}",
       "decayUp": "Dernière reprise par rapport à la première : +{{pct}} % · {{date}}",
-      "aria": "Actions par reprise en barres"
+      "aria": "Actions par reprise en barres",
+      "method": "Règle KYDON, non vérifiée scientifiquement : la baisse sur les reprises compare la dernière reprise à la première, à partir de trois reprises. Un verdict est donné à partir de six mesures réalisées dans les mêmes conditions."
     }
   },
   "fueling": {

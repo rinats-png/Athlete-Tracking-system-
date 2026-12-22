@@ -187,6 +187,7 @@ function CombatPanel({ b }: { b: CombatBreakdown }) {
           </>
         )}
       </div>
+      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('sportAnalysis.combat.method')}</p>
     </Panel>
   )
 }

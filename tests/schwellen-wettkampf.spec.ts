@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import { durabilityPoints } from '../src/domain/durability'
 import { sameProtocol } from '../src/domain/protocolMatch'
 import { hyroxBreakdown } from '../src/domain/raceSim'
@@ -146,4 +147,26 @@ test.describe('Stationsurteil erst ab sechs Simulationen und nur bei zweien', ()
     }
     expect(flagged).toBeLessThanOrEqual(SERIES / 4)
   })
+})
+
+test.describe('Methodentext in allen Sprachen', () => {
+  const PREFIX: Record<string, string> = {
+    de: 'KYDON-Regel, nicht wissenschaftlich geprüft:',
+    en: 'KYDON rule, not scientifically reviewed:',
+    es: 'Regla de KYDON, sin revisión científica:',
+    fr: 'Règle KYDON, non vérifiée scientifiquement :',
+    nl: 'KYDON-regel, niet wetenschappelijk getoetst:',
+    sv: 'KYDON-regel, inte vetenskapligt granskad:',
+    da: 'KYDON-regel, ikke videnskabeligt gennemgået:',
+    nb: 'KYDON-regel, ikke vitenskapelig vurdert:',
+  }
+  for (const [lang, prefix] of Object.entries(PREFIX)) {
+    test(`${lang}: HYROX und Runden nennen die Regel einmal als eigene Regel`, () => {
+      const { sportAnalysis, hints } = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8'))
+      for (const text of [sportAnalysis.hyrox.method, sportAnalysis.combat.method ?? '']) expect(text.split(prefix)).toHaveLength(2)
+      // Keine Urteile «ab vier» mehr; der Hinweis nennt die Grenze.
+      expect(sportAnalysis.hyrox.method).toContain('3 %')
+      expect(hints.rule.hyrox_station_slower.body).toContain('{{detectable}}')
+    })
+  }
 })
