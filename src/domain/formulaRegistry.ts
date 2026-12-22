@@ -62,7 +62,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: '95 % der mittleren Leistung über 20 Minuten',
     reference: 'Allen & Coggan — Trainingsmethodik mit Leistungsmessung; Prüfung: Borszcz et al. (2018), Int J Sports Med 39(10):737–742',
-    note: 'Etablierte Schätzung der Schwellenleistung, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar. Das beschreibt die Gültigkeit, nicht den Messfehler zwischen Testtagen.',
+    note: 'Gebräuchliche Schätzung der FTP, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar. Das beschreibt die Gültigkeit, nicht den Messfehler zwischen Testtagen.',
   },
 
   // --- Vorläufig: von dieser App festgelegt, noch zu ersetzen -------------

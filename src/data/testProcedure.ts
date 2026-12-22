@@ -333,9 +333,10 @@ const sprintProcedure = (meters: string): TestProcedure => ({
       en: `Measure and mark start and finish at ${meters}; keep enough run-out beyond the finish.`,
     },
   ],
+  // Aufwärmen, Versuche, Pausen: eigene Setzung, keine Quelle.
   attempts: {
-    de: 'Drei Versuche mit voller Pause (3 bis 5 Minuten). Gewertet wird der schnellste. Ohne diese Pause misst man Ermüdung statt Schnelligkeit.',
-    en: 'Three attempts with full recovery (3 to 5 minutes). The fastest counts. Without that rest you measure fatigue, not speed.',
+    de: 'Drei Versuche mit voller Pause (3 bis 5 Minuten). Gewertet wird der schnellste.',
+    en: 'Three attempts with full recovery (3 to 5 minutes). The fastest counts.',
   },
   valid: [
     {
@@ -430,8 +431,8 @@ const agilityCourse = (layout: Bilingual, own: Partial<TestProcedure> = {}): Tes
   ],
   standardise: [
     {
-      de: 'Massband statt Schrittmass: schon 20 cm Abweichung im Aufbau verschieben die Zeit deutlich.',
-      en: 'Measure the layout with a tape, not by paces: even 20 cm changes the time noticeably.',
+      de: 'Massband statt Schrittmass: Abweichungen im Aufbau verändern die Zeit.',
+      en: 'Measure the layout with a tape, not by paces: differences in the layout change the time.',
     },
     {
       de: 'Untergrund, Schuhe, Startseite und Zeitnahme gleich halten.',
