@@ -150,9 +150,9 @@ test.describe('Testtag: Erfassen', () => {
 })
 
 test('Testtag und Gruppentest teilen auch das Messverfahren', async ({ page }) => {
-  await open(page)
-  await page.getByRole('button', { name: 'An dieser Station erfassen' }).nth(1).click()
-  await card(page).getByText('Messmethode').first().click()
+  const s = store()
+  s.testDays[0].testSlugs = ['countermovement_jump']
+  await open(page, s)
   const method = card(page).getByRole('combobox', { name: 'Messmethode' })
   const value = await method.locator('option').nth(1).getAttribute('value')
   await method.selectOption(value!)
