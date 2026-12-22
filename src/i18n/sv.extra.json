@@ -2137,7 +2137,7 @@
         "none_in_race": "Behövs oftast inte under själva loppet; det som kommer före väger tyngre.",
         "g30_60": "Under tävling 30–60 g kolhydrater per timme, beroende på längd och tolerans.",
         "g30_90": "Under tävling 30–60 g per timme, från cirka 2,5 timmar upp till cirka 90 g per timme med flera kolhydrattyper.",
-        "g60_90": "Under tävling vanligen 60–90 g kolhydrater per timme, med flera kolhydrattyper och övat i förväg.",
+        "g60_90": "Under tävling upp till cirka 90 g kolhydrater per timme, med flera kolhydrattyper och övat i förväg.",
         "advanced": "90–120 g per timme först efter magträning och aldrig som standard; underlaget för det är tydligt svagare.",
         "between_bouts": "Oftast inget under matchen; mellan matcherna små mängder lättsmält kolhydrat och vätska, om det tolereras.",
         "breaks": "I pauser, timeouts och halvtid små mängder kolhydrat och vätska, om det tolereras."
@@ -2792,7 +2792,7 @@
         "outlook": {
           "ambitious": "Ambitiöst",
           "realistic": "Realistiskt",
-          "safe": "Säkert"
+          "safe": "Försiktigt"
         },
         "outlookText": "Ditt mål {{target}} jämfört med spannet {{low}} till {{high}}.",
         "note": "Tiderna är ett spann, inget löfte. De förutsätter platt bana, en bra dag och lämplig träning; värme, terräng och dagsform förskjuter dem."

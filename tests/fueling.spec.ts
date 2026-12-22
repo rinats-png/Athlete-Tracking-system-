@@ -90,7 +90,7 @@ test.describe('Verpflegung je Einheit', () => {
     expect(intraSessionBand(40)).toEqual({ kind: 'none' })
     expect(intraSessionBand(60)).toEqual({ kind: 'small' })
     expect(intraSessionBand(120)).toEqual({ kind: 'range', lo: 30, hi: 60 })
-    expect(intraSessionBand(180)).toEqual({ kind: 'range', lo: 60, hi: 90 })
+    expect(intraSessionBand(180)).toEqual({ kind: 'range', lo: 30, hi: 90 })
   })
 
   test('g/h, Schweissrate und Masseverlust', () => {

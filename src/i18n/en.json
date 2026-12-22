@@ -1676,7 +1676,7 @@
     "noCategory": "No sport in the profile",
     "noCategoryBody": "A sport module needs a sport. Enter it in the profile and your figures will appear here.",
     "criticalSpeed": "Critical speed",
-    "criticalSpeedSub": "From two maximal runs of different duration.",
+    "criticalSpeedSub": "From two maximal runs of different duration (2 to 15 minutes).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Distance reserve {{meters}} m",
     "fromTwoRuns": "From {{first}} and {{second}}.",

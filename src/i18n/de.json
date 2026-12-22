@@ -1676,7 +1676,7 @@
     "noCategory": "Keine Sportart im Profil",
     "noCategoryBody": "Ein Sportmodul braucht eine Sportart. Trag sie im Profil ein, dann stehen hier deine Kennzahlen.",
     "criticalSpeed": "Kritische Geschwindigkeit",
-    "criticalSpeedSub": "Aus zwei maximalen Läufen verschiedener Dauer.",
+    "criticalSpeedSub": "Aus zwei maximalen Läufen verschiedener Dauer (2 bis 15 Minuten).",
     "criticalSpeedPace": "{{pace}} je km",
     "reserve": "Distanzreserve {{meters}} m",
     "fromTwoRuns": "Aus {{first}} und {{second}}.",

@@ -2137,7 +2137,7 @@
         "none_in_race": "Usually not needed during the race itself; what comes before matters more.",
         "g30_60": "During competition 30–60 g carbohydrate per hour, depending on duration and tolerance.",
         "g30_90": "During competition 30–60 g per hour, from about 2.5 hours up to about 90 g per hour with several carbohydrate types.",
-        "g60_90": "During competition typically 60–90 g carbohydrate per hour, with several carbohydrate types and rehearsed beforehand.",
+        "g60_90": "During competition up to about 90 g carbohydrate per hour, with several carbohydrate types and rehearsed beforehand.",
         "advanced": "90–120 g per hour only after gut training and never as a default; the evidence for it is clearly weaker.",
         "between_bouts": "Usually nothing during the bout; between bouts small, easily digestible carbohydrate and fluid, as tolerated.",
         "breaks": "In breaks, timeouts and at half-time small amounts of carbohydrate and fluid, as tolerated."
@@ -2792,7 +2792,7 @@
         "outlook": {
           "ambitious": "Ambitious",
           "realistic": "Realistic",
-          "safe": "Safe"
+          "safe": "Conservative"
         },
         "outlookText": "Your goal {{target}} compared with the range {{low}} to {{high}}.",
         "note": "The times are a range, not a promise. They assume flat courses, good days and fitting training; heat, terrain and daily form shift them."

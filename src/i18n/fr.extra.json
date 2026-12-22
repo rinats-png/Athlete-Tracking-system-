@@ -2137,7 +2137,7 @@
         "none_in_race": "En général inutile pendant la course elle-même ; ce qui précède compte davantage.",
         "g30_60": "En compétition, 30–60 g de glucides par heure, selon la durée et la tolérance.",
         "g30_90": "En compétition, 30–60 g par heure, à partir d'environ 2,5 heures jusqu'à environ 90 g par heure avec plusieurs types de glucides.",
-        "g60_90": "En compétition, en général 60–90 g de glucides par heure, avec plusieurs types de glucides et testés à l'avance.",
+        "g60_90": "En compétition, jusqu'à environ 90 g de glucides par heure, avec plusieurs types de glucides et testés à l'avance.",
         "advanced": "90–120 g par heure seulement après un entraînement digestif et jamais par défaut ; les preuves sont nettement plus faibles.",
         "between_bouts": "En général rien pendant le combat ; entre les combats de petites quantités de glucides faciles à digérer et du liquide, selon la tolérance.",
         "breaks": "Pendant les pauses, temps morts et à la mi-temps, de petites quantités de glucides et de liquide, selon la tolérance."
@@ -2792,7 +2792,7 @@
         "outlook": {
           "ambitious": "Ambitieux",
           "realistic": "Réaliste",
-          "safe": "Sûr"
+          "safe": "Prudent"
         },
         "outlookText": "Ton objectif {{target}} comparé à la fourchette {{low}} à {{high}}.",
         "note": "Les temps sont une fourchette, pas une promesse. Ils supposent un parcours plat, un bon jour et un entraînement adapté ; chaleur, terrain et forme du jour les déplacent."

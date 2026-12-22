@@ -1676,7 +1676,7 @@
     "noCategory": "Sin deporte en el perfil",
     "noCategoryBody": "Un módulo de deporte necesita un deporte. Anótalo en el perfil y aquí aparecerán tus cifras.",
     "criticalSpeed": "Velocidad crítica",
-    "criticalSpeedSub": "A partir de dos carreras máximas de distinta duración.",
+    "criticalSpeedSub": "A partir de dos carreras máximas de distinta duración (de 2 a 15 minutos).",
     "criticalSpeedPace": "{{pace}} por km",
     "reserve": "Reserva de distancia {{meters}} m",
     "fromTwoRuns": "A partir de {{first}} y {{second}}.",

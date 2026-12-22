@@ -1676,7 +1676,7 @@
     "noCategory": "Ingen sport i profilen",
     "noCategoryBody": "En sportmodul behöver en sport. Ange den i profilen, så står dina siffror här.",
     "criticalSpeed": "Kritisk hastighet",
-    "criticalSpeedSub": "Från två maximala löpningar med olika längd.",
+    "criticalSpeedSub": "Från två maximala löpningar med olika längd (2 till 15 minuter).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Distansreserv {{meters}} m",
     "fromTwoRuns": "Från {{first}} och {{second}}.",

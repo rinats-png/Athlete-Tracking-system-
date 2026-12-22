@@ -42,7 +42,8 @@ export function findFinding(m: RunMetrics): Finding {
         { key: 'ramp', value: Math.round((m.ramp ?? 0) * 10) / 10 },
       ],
       params: { pct: m.jump.pct, km: Math.round(m.jump.km) },
-      basis: 'evidenced',
+      // Die Grenze hat die App selbst gesetzt: ein Hinweis, kein Beleg.
+      basis: 'hint',
     }
   }
   if (i.hardSessions12w >= 3 && i.hardAtOrAboveThreshold / i.hardSessions12w >= 0.5) {
@@ -66,7 +67,8 @@ export function findFinding(m: RunMetrics): Finding {
         { key: 'fatigue', value: Math.round(m.form.fatigue) },
       ],
       params: { form: Math.round(m.form.value) },
-      basis: 'evidenced',
+      // Die Grenze hat die App selbst gesetzt: ein Hinweis, kein Beleg.
+      basis: 'hint',
     }
   }
   const d = m.paceAtHr?.deltaSPerKm

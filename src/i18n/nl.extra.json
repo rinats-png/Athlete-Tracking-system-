@@ -2137,7 +2137,7 @@
         "none_in_race": "Tijdens de race zelf meestal niet nodig; wat ervoor komt telt zwaarder.",
         "g30_60": "Tijdens de wedstrijd 30–60 g koolhydraten per uur, afhankelijk van duur en verdraagzaamheid.",
         "g30_90": "Tijdens de wedstrijd 30–60 g per uur, vanaf ongeveer 2,5 uur tot ongeveer 90 g per uur met meerdere soorten koolhydraten.",
-        "g60_90": "Tijdens de wedstrijd meestal 60–90 g koolhydraten per uur, met meerdere soorten koolhydraten en vooraf geoefend.",
+        "g60_90": "Tijdens de wedstrijd tot ongeveer 90 g koolhydraten per uur, met meerdere soorten koolhydraten en vooraf geoefend.",
         "advanced": "90–120 g per uur alleen na darmtraining en nooit als standaard; het bewijs daarvoor is duidelijk zwakker.",
         "between_bouts": "Meestal niets tijdens het gevecht; tussen de gevechten kleine hoeveelheden makkelijk verteerbare koolhydraten en vocht, voor zover verdragen.",
         "breaks": "In pauzes, time-outs en bij de rust kleine hoeveelheden koolhydraten en vocht, voor zover verdragen."
@@ -2792,7 +2792,7 @@
         "outlook": {
           "ambitious": "Ambitieus",
           "realistic": "Realistisch",
-          "safe": "Veilig"
+          "safe": "Behoudend"
         },
         "outlookText": "Je doel {{target}} ten opzichte van de marge {{low}} tot {{high}}.",
         "note": "De tijden zijn een marge, geen belofte. Ze gaan uit van een vlak parcours, een goede dag en passende training; hitte, terrein en dagvorm verschuiven ze."
