@@ -571,7 +571,8 @@
     "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare.",
     "notANumber": "Inget entydigt tal – t.ex. {{example}}",
     "date": "Ange ett giltigt datum",
-    "choice": "Välj ett av alternativen"
+    "choice": "Välj ett av alternativen",
+    "flightPerJump": "Mer än 1 s flygtid per hopp är inte möjligt. Kontrollera antal hopp och flygtid."
   },
   "attempts": {
     "title": "Försök",

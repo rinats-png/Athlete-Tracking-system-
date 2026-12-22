@@ -571,7 +571,8 @@
     "deviceRequired": "Bij deze test hangt het resultaat af van het apparaat. Leg vast wat is gebruikt — anders is de waarde later niet vergelijkbaar.",
     "notANumber": "Geen eenduidig getal – bijv. {{example}}",
     "date": "Vul een geldige datum in",
-    "choice": "Kies een van de mogelijkheden"
+    "choice": "Kies een van de mogelijkheden",
+    "flightPerJump": "Meer dan 1 s vluchttijd per sprong kan niet. Controleer het aantal sprongen en de vluchttijd."
   },
   "attempts": {
     "title": "Pogingen",

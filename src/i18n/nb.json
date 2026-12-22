@@ -571,7 +571,8 @@
     "deviceRequired": "For denne testen avhenger resultatet av apparatet. Noter hva som ble brukt — ellers er verdien ikke sammenlignbar senere.",
     "notANumber": "Ikke et entydig tall – f.eks. {{example}}",
     "date": "Oppgi en gyldig dato",
-    "choice": "Velg ett av alternativene"
+    "choice": "Velg ett av alternativene",
+    "flightPerJump": "Mer enn 1 s svevetid per hopp er ikke mulig. Sjekk antall hopp og svevetid."
   },
   "attempts": {
     "title": "Forsøk",

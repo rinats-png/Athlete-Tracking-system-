@@ -64,7 +64,6 @@ test('K-026 Reaktivkraft: Höhe durch Kontaktzeit, Fallhöhe geht nicht ein', ()
 })
 
 test('K-027 Seriensprung: unmögliche Flugzeit je Sprung wird nicht gewertet', () => {
-  test.fail(true, 'Mangel K-027-1: Sprungzahl und Flugzeit werden nicht gegeneinander geprüft')
   // Zwölf Sprünge mit zusammen 48 s Flug wären vier Sekunden je Sprung.
   const values = { jumpCount: 12, totalFlightTimeS: 48 }
   const issues = validateTestInput(getTest('bosco_jump_60s')!, values, { bodyWeightKg: 75, performedOn: '2026-12-01', equipment: 'Matte' })

@@ -571,7 +571,8 @@
     "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later.",
     "notANumber": "Not a clear number – e.g. {{example}}",
     "date": "Please enter a valid date",
-    "choice": "Please choose one of the options"
+    "choice": "Please choose one of the options",
+    "flightPerJump": "More than 1 s of flight per jump is not possible. Please check jump count and flight time."
   },
   "attempts": {
     "title": "Attempts",

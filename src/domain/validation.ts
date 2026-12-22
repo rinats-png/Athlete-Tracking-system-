@@ -64,6 +64,11 @@ export function validateTestInput(
   }
 
   // Testübergreifende Regeln.
+  // Eine Sekunde Flug je Sprung hiesse gut 1,2 m Sprunghöhe im Mittel einer ganzen Serie: Ablesefehler.
+  const { jumpCount, totalFlightTimeS } = values
+  if (jumpCount != null && totalFlightTimeS != null && jumpCount > 0 && totalFlightTimeS / jumpCount > 1) {
+    issues.push({ field: 'totalFlightTimeS', severity: 'error', messageKey: 'validation.flightPerJump' })
+  }
   if (test.requiresBodyWeight && context.bodyWeightKg == null) {
     issues.push({ field: '*', severity: 'warning', messageKey: 'validation.noBodyWeight' })
   }

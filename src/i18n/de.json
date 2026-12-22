@@ -571,7 +571,8 @@
     "deviceRequired": "Bei diesem Test hängt das Ergebnis am Messgerät. Trage ein, womit gemessen wurde — sonst ist der Wert später nicht vergleichbar.",
     "notANumber": "Keine eindeutige Zahl – z. B. {{example}}",
     "date": "Bitte ein gültiges Datum eintragen",
-    "choice": "Bitte eine der Möglichkeiten wählen"
+    "choice": "Bitte eine der Möglichkeiten wählen",
+    "flightPerJump": "Mehr als 1 s Flugzeit je Sprung ist nicht möglich. Bitte Sprungzahl und Flugzeit prüfen."
   },
   "attempts": {
     "title": "Versuche",

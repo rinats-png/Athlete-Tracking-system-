@@ -571,7 +571,8 @@
     "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard.",
     "notANumber": "Nombre non valide ou ambigu – p. ex. {{example}}",
     "date": "Saisis une date valide",
-    "choice": "Veuillez choisir une des options"
+    "choice": "Veuillez choisir une des options",
+    "flightPerJump": "Plus d’1 s de vol par saut est impossible. Vérifie le nombre de sauts et le temps de vol."
   },
   "attempts": {
     "title": "Tentatives",
