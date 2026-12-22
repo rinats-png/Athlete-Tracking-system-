@@ -7,6 +7,12 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Formelbefunde (zehn Nummern)
+
+- Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Gegenprüfung steht aus.
+- Produktfrage: Zählt ein Tag ohne Eintrag als Ruhetag? Die drei Auswertungen lesen ihn verschieden.
+- Registertexte nur auf Deutsch.
+
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
 
 - Grenze: Eine ältere App-Fassung behält den Satz, schreibt das Feld `rirOver5` beim Speichern aber nicht zurück. Der Satz zählt dann wieder wie ohne Angabe.
