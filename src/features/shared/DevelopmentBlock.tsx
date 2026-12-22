@@ -181,7 +181,7 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
           {literature && (
             <p className="mt-1 text-[12px] leading-relaxed text-ink-muted" data-testid="development-literature">
               {t(`development.literature.${literature.id}`)}{' '}
-              <a href={`https://doi.org/${literature.source.doi}`} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+              <a href={`https://doi.org/${literature.source.doi}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
                 {literature.source.title}
               </a>
               . {t('development.literature.caution')}

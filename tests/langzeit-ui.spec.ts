@@ -435,7 +435,7 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     await expect.poll(async () => { const d = await zwei(page); return d.eins.workouts.length + d.zwei.workouts.length }).toBe(1)
   })
 
-  test('neuer Block während der Einheit: «Zurück» führt wieder zu den abgehakten Sätzen', async ({ page }) => {
+  for (const status of ['paused', 'closed']) test(`neuer Block während der Einheit (alter ${status}): «Zurück» führt wieder zu den abgehakten Sätzen`, async ({ page }) => {
     await zweiMitDemselbenPlan(page)
     await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('setlog-tick-0-0').click()
@@ -443,16 +443,45 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     const path = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).path as string, KEY)
     await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
     // Wie nach der Übernahme eines neuen Plans (putBlock): der alte ist pausiert, der neue hat andere Einheiten.
+    await page.evaluate((status) => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const a = data.athletes.find((x: { id: string }) => x.id === data.activeAthleteId)
+      const alt = a.trainingBlocks.find((b: { status: string }) => b.status === 'active')
+      alt.status = status
+      a.trainingBlocks.push({ ...alt, id: 'neu', status: 'active', sessions: alt.sessions.map((s: { id: string }) => ({ ...s, id: `neu-${s.id}` })) })
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    }, status)
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('abschliessen bucht im zuletzt abgelösten Plan, nicht in einem uralten mit denselben Einheiten', async ({ page }) => {
+    await zweiMitDemselbenPlan(page)
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('setlog-tick-0-0').click()
+    await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).data.sets.length, KEY)).toBe(1)
+    const path = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).path as string, KEY)
+    await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       const a = data.athletes.find((x: { id: string }) => x.id === data.activeAthleteId)
       const alt = a.trainingBlocks.find((b: { status: string }) => b.status === 'active')
-      alt.status = 'paused'
-      a.trainingBlocks.push({ ...alt, id: 'neu', status: 'active', sessions: alt.sessions.map((s: { id: string }) => ({ ...s, id: `neu-${s.id}` })) })
+      const uralt = { ...structuredClone(alt), id: 'uralt', status: 'closed', rotation: true }
+      alt.status = 'closed'
+      alt.rotation = true
+      a.trainingBlocks = [uralt, alt, { ...alt, id: 'neu', status: 'active', sessions: alt.sessions.map((s: { id: string }) => ({ ...s, id: `neu-${s.id}` })) }]
       localStorage.setItem('kydon.data.v1', JSON.stringify(data))
     })
     await page.goto(path, { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
+    await page.getByTestId('player-rpe-7').click()
+    await page.getByTestId('player-done').click()
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    const gebucht = () => page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const a = data.athletes.find((x: { id: string }) => x.id === data.activeAthleteId)
+      return Object.fromEntries(a.trainingBlocks.map((b: { id: string; completions: unknown[] }) => [b.id === 'uralt' || b.id === 'neu' ? b.id : 'abgeloest', b.completions.length]))
+    })
+    await expect.poll(gebucht).toEqual({ uralt: 0, abgeloest: 1, neu: 0 })
   })
 })
 

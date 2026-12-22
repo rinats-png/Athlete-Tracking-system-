@@ -117,7 +117,11 @@ export async function loadContent(lng: string): Promise<void> {
 /** Lädt ein Wörterbuch nach. Scheitert es, bleibt es bei der Ausweichsprache. */
 export async function loadLocale(lng: string): Promise<void> {
   const lang = toAppLocale(lng)
-  if (lang === 'de') return
+  if (lang === 'de') {
+    // Zurück auf Deutsch: auch hier gehört der Zusatzteil dazu, sobald er gebraucht wurde.
+    if (extraLoaded.size > 0) await loadExtra('de')
+    return
+  }
   // Die Ausweichsprache der übrigen zuerst, damit keine Zeile leer bleibt.
   if (lang !== 'en' && !loaded.has('en')) await loadLocale('en')
   if (!loaded.has(lang)) {

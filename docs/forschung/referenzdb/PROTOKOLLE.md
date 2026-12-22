@@ -22,12 +22,11 @@ Spalte «gelesen»: **V** = selbst gelesen, Volltext; **A** = nur Abstract; **D*
 ## 1. Sprint Olympiatoppen (10.18710/PJONBM)
 
 Massgebend ist Haugen, Breitschädel, Seiler 2019, PLOS ONE, [10.1371/journal.pone.0215551](https://doi.org/10.1371/journal.pone.0215551) («PLOS»): gleiche 666 Personen, und die Arbeit nennt
-diese Ablage als Datenquelle. Die README nennt stattdessen die Arbeit zu Handball und Basketball (10.1123/ijspp.2019-0180, 298 Männer); die Datei enthält nur 18 Handballer und 10 Basketballer.
+diese Ablage als Datenquelle. Die README nennt stattdessen die Arbeit zu Handball und Basketball (10.1123/ijspp.2019-0180, 298 Männer). Zählungen aus der Datei stehen wegen der offenen Rechte nicht hier.
 
 | Merkmal | Befund | Fundstelle | gelesen |
 |---|---|---|---|
-| Personen | 666 (Text: 235 Frauen, 431 Männer; Tabelle 1 und Datei: 246 und 420, Widerspruch in der Quelle), 23 Sportarten, norwegische Nationalmannschaften, 128 mit WM- oder Olympiamedaille | PLOS, Methods | V |
-| Alter | Jugendliche und Erwachsene bis 39 Jahre | Datei, eigene Rechnung | D |
+| Personen | 666 (Text: 235 Frauen, 431 Männer; Tabelle 1: 246 und 420, Widerspruch im Artikel), 23 Sportarten, norwegische Nationalmannschaften, 128 mit WM- oder Olympiamedaille | PLOS, Methods | V |
 | Zeitraum | 1995–2018; Messjahr je Zeile fehlt | PLOS, Methods; Datei | V, D |
 | Startart | Stand, Start aus eigenem Antrieb nach Freigabe | PLOS, Methods | V |
 | Auslöser 1995–2011 | Matte 60 × 60 cm unter der Bahn an der Startlinie; Zeit läuft, wenn der **vordere Fuss abhebt** | PLOS, Methods | V |
@@ -40,7 +39,6 @@ diese Ablage als Datenquelle. Die README nennt stattdessen die Arbeit zu Handbal
 | Schuhe | unklar, in den gelesenen Methoden nicht gefunden | PLOS | V |
 | Versuche | alle 3–5 min bis kein Fortschritt mehr; verwendet wird der beste Lauf, je Person einer | PLOS, Methods | V |
 | Messfehler | Variationskoeffizient der Sprintzeiten 0,6–2,4 % | PLOS, Methods | V |
-| Datenfehler | Eine Zeile mit unmöglicher Zeit, nach Plan ausgeschlossen; bleiben 665 | Datei | D |
 
 **Unterschied zum KYDON-Start.** Die Bibliothek (`testProcedureLibrary.ts`) verlangt bei Lichtschranken: Start **0,5 m hinter der ersten Schranke**. 0,3 m kommt im KYDON-Protokoll nicht vor.
 
@@ -62,7 +60,7 @@ diese Ablage als Datenquelle. Die README nennt stattdessen die Arbeit zu Handbal
 Widerspruch in der App (schon in Dossier C06 §189 vermerkt): Zeitbeginn «erste Bewegung» gilt nur für Handzeit, bei Schranken zählt der Durchlauf.
 
 **Urteil `flying_sprint_20m`: `variante`** («Abschnitt 20–40 m aus einem 40-m-Sprint»). Der Zuschlag steckt in beiden Zeiten und fällt weg. Bedingungen: Lichtschranken an beiden Enden, Anlauf aus dem Stand **20 m**, die Untergrenze der App.
-Bei 30 m Anlauf `nicht`. Ob die Schranken ab 2011 von der Startlinie oder von der ersten Schranke aus gemessen sind (Anlauf 20,0 oder 20,6 m), ist unklar. Grund, eigene Rechnung (n = 665): 388 Personen laufen 30–40 m schneller als 20–30 m.
+Bei 30 m Anlauf `nicht`. Ob die Schranken ab 2011 von der Startlinie oder von der ersten Schranke aus gemessen sind (Anlauf 20,0 oder 20,6 m), ist unklar. Grund für die feste Länge: Mit mehr Anlauf steigt das Tempo oft noch.
 Der Lauf wurde zudem nach der besten Gesamtleistung gewählt, nicht nach dem besten Abschnitt. Nicht als «maximale Sprintgeschwindigkeit» beschriften.
 
 **Rechte, vor Übernahme klären:** Die Ablage steht unter CC0 1.0 (Dataverse, D). Die Datenerklärung in PLOS sagt aber, die Daten gehörten dem norwegischen Verband, einzelne Personen könnten erkennbar sein,
@@ -103,7 +101,7 @@ Veröffentlichung: Kozinc, Smajla, Nishiumi, Hirose, Šarabon 2026, Isokinetics 
 | Merkmal | Befund | Fundstelle | gelesen |
 |---|---|---|---|
 | Personen | 206: 151 Basketball, 55 Sportstudierende. 127 Männer, 79 Frauen; ein Satz sagt «male participants», Zahl und Datei widerlegen ihn | K §2.1; Datei | V, D |
-| Alter | 17,5 ± 1,8 Jahre; Basketball 13,9–20,7, Studierende 18,9–21,6 | K §2.1; Datei | V, D |
+| Alter | 17,5 ± 1,8 Jahre über alle 206 Personen; eine Spanne druckt der Artikel nicht | K §2.1 | V |
 | Niveau | Basketball: National- oder Regionalauswahl; Studierende: aktiv, ohne Wettkampfsport | K §2.1 | V |
 | Gerät | Kraftplatte Kistler 9260AA6, 1000 Hz | K §2.2 | V |
 | Sprunghöhe | aus Impuls und Abhebegeschwindigkeit, h = v²/2g. Die Datei führt daneben eine Spalte aus der Flugzeit | K §2.3; Datei | V, D |

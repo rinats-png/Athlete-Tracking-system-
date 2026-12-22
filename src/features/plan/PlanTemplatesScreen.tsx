@@ -1,3 +1,5 @@
+import { ageAt } from '@/domain/age'
+import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { BLOCK_V41_DEFAULTS } from '@/domain/trainingBlock'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -108,6 +110,7 @@ function SlotRow({ tpl, slot }: { tpl: PlanTemplate; slot: PlanTemplate['slots']
       ) : (
         <p className="text-[12px] text-ink-secondary" data-testid={`tpl-open-${slot.key}`}>{t('tpl.openDose')}</p>
       )}
+      <SupervisionNote ruleId={slot.ruleId} />
     </li>
   )
 }
@@ -160,6 +163,7 @@ export function PlanTemplateFitScreen() {
             template: tpl,
             disciplineId: profile.disciplineId,
             trainingAgeYears: profile.trainingAgeYears,
+            ageYears: ageAt(profile.birthDate, today()),
             availableDays: available,
             fixedSessions: hard.map((day) => ({ day, kind: 'hard_rounds' as const })),
             equipment,
@@ -170,7 +174,7 @@ export function PlanTemplateFitScreen() {
             today: today(),
           })
         : null,
-    [tpl, profile.disciplineId, profile.trainingAgeYears, profile.maxHr, available, hard, equipment, startDay, eventDay, mode],
+    [tpl, profile.disciplineId, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, equipment, startDay, eventDay, mode],
   )
 
   if (mode === 'off') return <Off />
@@ -249,6 +253,7 @@ export function PlanTemplateFitScreen() {
                   <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={s.weekFrom} to={s.weekTo} weeks={tpl.weeks} /></span>
                 </p>
                 <p className="text-[12px] text-ink-secondary">{s.ruleId ? t(`plan.rules.${s.ruleId}.title`) : t('tpl.openDose')}</p>
+                <SupervisionNote ruleId={s.ruleId} />
                 {s.blocks.map((b, i) => <p key={i} className="mt-1 text-[14px]">{blockText(b, t)}</p>)}
               </li>
             ))}

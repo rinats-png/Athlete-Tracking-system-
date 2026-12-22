@@ -11,12 +11,21 @@ import { selectReferences, type SubjectContext } from '../src/domain/referenceSe
 const person = (over: Partial<SubjectContext> = {}): SubjectContext => ({
   sex: 'male', ageYears: 12, disciplineIds: [], method: null, protocolVersion: null, ...over,
 })
-const griff = (kg: number, s: SubjectContext) => selectReferences('grip_strength', { gripKg: kg }, s)
+const griff = (kg: number, s: SubjectContext) => selectReferences('grip_strength', { gripKg: kg, posture: 1 }, s)
 
 test('A05-1: ein Geburtstag allein macht aus einem guten keinen schwachen Wert', () => {
-  const vor = griff(22, person({ ageYears: 12 })), nach = griff(22, person({ ageYears: 13 }))
-  const p = (s: typeof vor) => s.all[0]?.comparison.percentile ?? s.all[0]?.comparison.percentileRange?.to ?? null
-  expect(Math.abs((p(vor) ?? 0) - (p(nach) ?? 0))).toBeLessThan(25)
+  test.fail(true, 'Mangel A05-1: Dodds gilt laut Fussnote für exakte Alter, die App legt die Werte über ±2 Jahre')
+  // Mit Haltung «sitzend»; ohne sie gibt es bei Kindern keinen Vergleich, und der Fall wäre leer.
+  const p = (ageYears: number) => {
+    const c = selectReferences('grip_strength', { gripKg: 22, posture: 1 }, person({ ageYears })).all[0]?.comparison
+    return c?.percentile ?? c?.percentileRange?.from ?? c?.percentileRange?.to ?? null
+  }
+  const spruenge: string[] = []
+  for (let a = 3; a < 19; a++) {
+    const vor = p(a), nach = p(a + 1)
+    if (vor != null && nach != null && Math.abs(vor - nach) >= 25) spruenge.push(`${a}→${a + 1}: P${vor}→P${nach}`)
+  }
+  expect(spruenge).toEqual([])
 })
 
 test('A05-2: jede Regel mit Stufe stammt aus der zweitgelesenen Basis und trägt eine prüfbare Fundstelle', () => {
