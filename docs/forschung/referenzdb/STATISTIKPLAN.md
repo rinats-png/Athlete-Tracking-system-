@@ -100,3 +100,9 @@ festgehalten. Danach prüft ein Agent, der nicht beteiligt war. Nichts davon ist
 | `nicht` | kein Vergleich |
 
 Unklares Protokoll wird nie als `direkt` geführt.
+
+## Nachträge
+
+**1, 22.12.2026, vor jeder Rechnung.** Dublin-Stufentests (6325735) werden **nicht** gerechnet. Zenodo führt CC BY 4.0, die Beschreibung des Datensatzes
+beschränkt die Nutzung unter «4.1 Terms of Use» aber auf Forschung und Lehre. Bis das geklärt ist, gilt der Vorbehalt. Die Dateien enthalten ausserdem
+Geburts- und Testdatum; die geladene Kopie wurde gelöscht.
