@@ -115,7 +115,7 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     // Der Block steht so im Bestand, wie er übernommen wurde.
     const blocks = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks)
     expect(blocks).toHaveLength(1)
-    expect(blocks[0]).toMatchObject({ family: 'combat_grappling', disciplineId: 'bjj', phase: 'BUILD', startDay: start, weeks: 6, status: 'active', retestMetrics: ['deadlift_1rm'] })
+    expect(blocks[0]).toMatchObject({ family: 'combat_grappling', disciplineId: 'wrestling', phase: 'BUILD', startDay: start, weeks: 6, status: 'active', retestMetrics: ['deadlift_1rm'] })
     expect(blocks[0].sessions.map((s: { day: number; ruleId: string }) => [s.day, s.ruleId])).toEqual([[1, 'max_strength_80'], [2, 'max_strength_80']])
 
     // Ein zweiter Besuch der Planseite bietet den Weg zum laufenden Block an.
