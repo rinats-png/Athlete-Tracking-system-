@@ -98,6 +98,17 @@ test('ab der fünften: zuerst gegen das Mittel der vier davor, der Umschalter f�
   await expect(block.getByTestId('development-missing-organisation')).toContainText('keine Anforderungen')
 })
 
+test('Kurve bei 320 px: Die Daten unter der Achse überlappen sich nicht, erstes und letztes stehen da', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  const block = await open(page, series(JUMP, [40, 41, 40, 41, 42, 41, 43, 44]))
+  const dates = await block.getByTestId('development-chart').locator('svg text').evaluateAll((els) =>
+    els.filter((e) => /20\d\d/.test(e.textContent ?? '')).map((e) => ({ text: e.textContent, left: e.getBoundingClientRect().left, right: e.getBoundingClientRect().right })))
+  expect(dates.length).toBeGreaterThanOrEqual(2)
+  expect(dates[0].text).toBe('01. Juni 2026')
+  expect(dates.at(-1)!.text).toBe('28. Dez. 2026')
+  for (let i = 1; i < dates.length; i++) expect(dates[i].left, dates[i].text!).toBeGreaterThan(dates[i - 1].right)
+})
+
 test('Umschalter mit Tastatur: ein Tab-Halt, Pfeile wechseln, der Vorleser hört das Ergebnis', async ({ page }) => {
   const block = await open(page, series(JUMP, [40, 41, 40, 41, 52]))
   const group = block.getByRole('radiogroup', { name: 'Vergleichen mit' })

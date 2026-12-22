@@ -105,7 +105,7 @@ test.describe('Montagsbrief mit Demodaten (H04)', () => {
     await target.getByLabel('Ziel Last').blur()
 
     await page.goto('/brief')
-    await expect(page.getByTestId('brief-finding')).toContainText(/Countermovement Jump: 17,0 % besser, über der Messschwankung \(belegt ab \d+,\d %\)\./)
+    await expect(page.getByTestId('brief-finding')).toContainText(/Countermovement Jump: 17,0\s% besser, über der Messschwankung \(belegt ab \d+,\d\s%\)\./)
     const plan = page.getByTestId('brief-plan')
     // Fünf Einheiten in den letzten sieben Tagen, 2725 AU.
     await expect(plan).toContainText('Einheiten: 5 von 4 geplanten.')
