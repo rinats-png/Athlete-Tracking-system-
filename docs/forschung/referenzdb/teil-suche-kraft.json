@@ -1158,7 +1158,7 @@
     "personen": 158,
     "messungen_verwertbar": 0,
     "entscheidung": "geladen_nicht_verwendet",
-    "grund": "158 Spielerinnen und Spieler: 20 m n = 138, mit 0,5 s Zuschlag auf die Rohzeit wie bei der Olympiatoppen-Datei; Reichsprung am Vertec n = 142. Aufgeteilt nach Geschlecht und Altersklasse unter 50.",
+    "grund": "158 Spielerinnen und Spieler. 20 m (n = 138) mit 0,5 s Zuschlag auf die Rohzeit; Reichsprung am Vertec n = 142. Der Zuschlag und die Aufteilung nach Geschlecht und Altersklasse stehen im Weg; nach der Aufteilung bleiben unter 50 Personen, höchstens Orientierungswerte. Nicht gerechnet.",
     "tests": [
       "sprint_20m",
       "vertical_jump_reach"
@@ -1411,7 +1411,7 @@
     "personen": 76,
     "messungen_verwertbar": 0,
     "entscheidung": "geladen_nicht_verwendet",
-    "grund": "76 Spieler aus drei Ligastufen: CMJ, Rebound Jump, isometrischer Zug (Nettokraft). Alter und Körpergrösse fehlen; insgesamt nur Median, je Liga unter 50.",
+    "grund": "76 Spieler aus drei Ligastufen: CMJ, Rebound Jump, isometrischer Zug (Nettokraft). Alter und Körpergrösse fehlen, deshalb keiner Altersgruppe zuzuordnen; die Ligastufen dürfen nicht zusammengelegt werden.",
     "tests": [
       "countermovement_jump",
       "isometric_mid_thigh_pull"

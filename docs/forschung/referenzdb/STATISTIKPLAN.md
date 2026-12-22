@@ -288,3 +288,7 @@ Griffkraft Irland (`Handgrip_Avg`) ist das Mittel beider Hände. KYDON wertet je
 - Die Mindestzahlen aus §4 passen dazu und bleiben. Neu ist nur der Orientierungswert für 30 bis 49 Personen: Median (Typ 7) mit Intervall, im eigenen Feld `orientierung`, nicht als `p50`.
 - Jede Person zählt je Gruppe einmal. Wo die Datei keine Kennung hat, steht das im Zurückstellungsgrund oder in den Bedingungen. Gruppen werden nicht zusammengelegt.
 - Alle zurückgestellten Gruppen werden neu bewertet. «Zu wenige Personen» entfällt nur, wo kein anderer Grund besteht. War dieser Grund bisher vorangestellt, werden die fachlichen Gründe aus PRUEFUNG.md eingetragen.
+
+**12, 22.12.2026, Ergebnisse bekannt, aus der unabhängigen Prüfung der kleinen Gruppen.** Kein Wert, wenn die halbe Breite des 95-%-Intervalls über 15 % des Medians liegt
+(gerechnet mit den gerundeten Ausgabewerten). Massstab: Von den 60ern zu den 70ern sinkt der Median um rund 16 %; ein ungenauerer Wert könnte die Altersgruppe nicht mehr unterscheiden.
+Die Zahl 15 ist eine Setzung nach Kenntnis der Werte: Bei 12 % fielen 8 Gruppen weg, bei 20 % 2, so sind es 3. Angewandt auf alle Kraftdreikampf-Gruppen, die sonst übergeben würden.

@@ -14,7 +14,7 @@ NICHT = {
     R + 'werte/sprint-pjonbm.json': '**absichtlich nicht**: lag nur in früheren Commits; Rechte widersprüchlich, sehr kleine Gruppen',
 }
 GRUND = {
-    R + 'PROTOKOLLE.md': 'neuere Fassung; Zahlen der gesperrten Sprintdaten entfernt',
+    R + 'PROTOKOLLE.md': 'neuere Fassung; Zahlen der gesperrten Sprintdaten entfernt, Einstufung der Sprunghöhe Schottland berichtigt',
     R + 'PRUEFUNG.md': 'neuere Fassung mit §6; Zahlen der gesperrten Schwimm- und Sprintdaten entfernt',
     R + 'STATISTIKPLAN.md': 'neuere Fassung mit Nachtrag 10 und 11',
     R + 'SCHEMA.md': 'neuere Fassung: Darstellungsstufen des Betreibers, Erklärung zu «frei»',
@@ -24,6 +24,10 @@ GRUND = {
     R + 'teil-suche-kraft.json': 'neuere Fassung: Ergebnis der unabhängigen Prüfung',
     R + 'verzeichnis.json': 'aus den Teildateien neu erzeugt',
     R + 'README.md': 'Zähler neu erzeugt',
+    R + 'werte/laas-fussball-laengsschnitt-15542515.json': 'gleiche Werte; sechs Sprunggruppen von `direkt` auf `nicht` gesetzt, Bedingungen und Gründe geändert',
+    R + 'werte/kroatien-u15-327878.json': 'gleiche Werte; nur Quellen- und Begleittext geändert',
+    R + 'werte/fussball-elite-pmc9080430.json': 'gleiche Werte; nur Quellen- und Begleittext geändert',
+    R + 'werte/openpowerlifting.json': 'gleiche Perzentile; Orientierungswerte ergänzt, Hinweise, Stufen und Gründe nach Nachtrag 11 und 12',
     'docs/offen.md': 'nicht als Datei: gilt die Fassung des gemeinsamen Zweigs; die noch offenen Punkte des alten Abschnitts stehen dort',
     S + 'schwimmen.py': 'neuere Fassung: Satz gesperrt, schreibt keine Werte',
     S + 'sprung_sprint.py': 'neuere Fassung: Gründe nach der unabhängigen Prüfung',
@@ -56,7 +60,7 @@ def main():
             art, text = 'gleich', 'übernommen, Byte für Byte gleich'
         else:
             art = 'neuer'
-            text = GRUND.get(p) or ('neu berechnet nach Nachtrag 10 und 11' if '/werte/' in p else 'neuere Fassung (Nachtrag 11)')
+            text = GRUND.get(p) or ('gleiche Perzentile; Stufen und Gründe nach Nachtrag 10 und 11' if '/werte/' in p else 'neuere Fassung (Nachtrag 11)')
         z[art] += 1
         zeilen.append(f'| `{p}` | {text} | `{a or "–"}` | `{n or "–"}` |')
     kopf = f'''# Sicherung des alten Arbeitszweigs `cloud/r-daten-leistung`
@@ -65,6 +69,8 @@ Erzeugt mit `scripts/referenzdb/sicherung.py`. Alter Stand `{alt[:12]}`, verglic
 Erfasst sind alle Dateien, die der alte Zweig seit der Basis in irgendeinem Commit angelegt oder geändert hat. Alles andere stammt aus der Basis und liegt ohnehin im gemeinsamen Zweig.
 
 {len(pfade)} Dateien: {z['gleich']} gleich übernommen, {z['neuer']} in neuerer Fassung, {z['nicht']} absichtlich nicht.
+
+Unabhängig gegengeprüft (KI, eigenes Skript): Vollständigkeit, Prüfsummen und Inhalt bestätigt, kein zulässiger Inhalt verloren. Danach kamen nur die Auflagen aus PRUEFUNG.md §7 hinzu.
 
 Prüfsummen: SHA-256 des Dateiinhalts. «–»: im Stand nicht vorhanden.
 

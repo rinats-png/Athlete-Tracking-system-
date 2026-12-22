@@ -29,9 +29,9 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 | Entscheidung | Einträge |
 |---|---|
 | verwendet | 1 |
-| wartet auf den Betreiber | 13 |
+| wartet auf den Betreiber | 14 |
 | offen | 6 |
-| geladen, nicht verwendet | 55 |
+| geladen, nicht verwendet | 54 |
 | lizenzbedingt ausgeschlossen | 18 |
 | fachlich ausgeschlossen | 31 |
 | enthält keine Leistungsdaten | 17 |
@@ -39,7 +39,7 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 
 | Wertedatei | Art | Gruppen | mit Median | mit Quartilen | mit P10 und P90 | übergeben | Tests | geprüft |
 |---|---|---|---|---|---|---|---|---|
-| [openpowerlifting.json](werte/openpowerlifting.json) | empirisch | 1760 | 1496 | 1342 | 1208 | 804 | `back_squat_1rm`, `bench_press_1rm`, `deadlift_1rm` | ki_doppelt_und_unabhaengig |
+| [openpowerlifting.json](werte/openpowerlifting.json) | empirisch | 1760 | 1496 | 1342 | 1208 | 801 | `back_squat_1rm`, `bench_press_1rm`, `deadlift_1rm` | ki_doppelt_und_unabhaengig |
 | [cmj-15525532.json](werte/cmj-15525532.json) | empirisch | 24 | 12 | 0 | 0 | 0 | `countermovement_jump` | ki_doppelt_und_unabhaengig |
 | [jugend-14518979.json](werte/jugend-14518979.json) | empirisch | 16 | 0 | 0 | 0 | 0 | `countermovement_jump` | ki_doppelt |
 | [china-studierende-20293.json](werte/china-studierende-20293.json) | empirisch | 10 | 10 | 10 | 10 | 0 | `standing_broad_jump` | ki_doppelt_und_unabhaengig |
@@ -57,8 +57,8 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 
 | Personen | Stufe | übergebene Gruppen |
 |---|---|---|
-| 30–49 | `orientierung` | 18 |
-| 50–119 | `median` | 82 |
+| 30–49 | `orientierung` | 16 |
+| 50–119 | `median` | 81 |
 | 120–199 | `quartile` | 56 |
 | 200–399 | `p10p90` | 110 |
 | ab 400 | `p5p95` | 538 |
@@ -83,7 +83,7 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | 27 | [js-lenex](https://github.com/Tiim/js-lenex) | ungeklaert | lizenzbedingt ausgeschlossen | examples/ enthält 32 LENEX-Dateien aus Wettkämpfen, davon 15 mit Ergebnissen (11720 Ergebnisse, 3043 nach Name und Geburtsdatum unterschiedene Personen). Personenbezogene Daten ohne erkennbare Freigabe; die MIT-Codelizenz deckt sie nicht. Nur gezählt, nichts übernommen. |
 | 28 | [Polar BLE SDK](https://github.com/polarofficial/polar-ble-sdk) | vorbehalt | enthält keine Leistungsdaten | Repository geprüft: SDK und Beispiel-Apps, keine Messdaten (keine .csv, .fit oder .gpx). Nutzung nur nach den Bedingungen der Polar-Lizenz. |
 | 29 | [40m sprint mechanics dataset, UiA/Olympiatoppen](https://doi.org/10.18710/PJONBM) | ungeklaert | wartet auf den Betreiber | Rechte widersprüchlich. Werte gerechnet, aber zurückgehalten. Die Autoren haben zu jeder Zeit 0,5 s addiert; das ist in unserer Rechnung abgezogen. |
-| 30 | [CMJ: Bremsimpuls und Kraftentwicklung](https://zenodo.org/records/15525532) | CC-BY-4.0 | geladen, nicht verwendet | Alle Gruppen unter 120 Personen (Basketball: 97 Männer, 54 Frauen). Nur eigene Variante: Mittel aus drei Sprüngen statt des höchsten. |
+| 30 | [CMJ: Bremsimpuls und Kraftentwicklung](https://zenodo.org/records/15525532) | CC-BY-4.0 | geladen, nicht verwendet | Die Quelle nennt das Mittel aus drei Sprüngen, KYDON wertet den besten. Basketball: 97 Männer, 54 Frauen; nach der Zahl wäre ein Median zulässig, sobald die App das Mittel aus drei Sprüngen führt. |
 | 31 | [Chronojump](https://gitlab.gnome.org/GNOME/chronojump) | GPL-2.0-or-later | fachlich ausgeschlossen | Dateibaum über die GitLab-Schnittstelle nur teilweise gelesen (22550 Dateien, dann abgebrochen). Gefunden: Encoder- und Kraftsensor-Testsignale, fast leere Testdatenbanken und Zwischenzeiten einzelner Weltklasse-Sprinter (17 Zeilen, 14 Namen) ohne Datenlizenz; zu klein und nicht vergleichbar. |
 | 32 | [JumpMetrics (Force Plate Jump Analyses)](https://github.com/stevenhirsch/force-plate-jump-analyses) | MIT | geladen, nicht verwendet | Beispieldateien weniger Sprünge zur Prüfung von Rechenwegen (2000 und 1000 Hz), keine Vergleichsgruppe; Herkunft der Aufnahmen nicht beschrieben. Geeignet nur als Prüffall für die Sprunghöhe aus dem Impuls. |
 | 33 | [NeuromecHAHNics Counter-Movement-Jump](https://github.com/NeuromecHAHNics/Counter-Movement-Jump) | ungeklaert | fachlich ausgeschlossen | Laut README ein einzelner Beispielsprung (Kraft, Schwerpunkt, EMG), also keine Vergleichsgruppe. Ohne Lizenz nicht heruntergeladen. |
@@ -126,7 +126,7 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | – | [Relationship of the Years After the Peak Height Velocity with the performance of Juniors rowers](https://figshare.com/articles/dataset/_/21528798) | CC-BY-4.0 | geladen, nicht verwendet | Dieselben 235 Personen wie im Eintrag almeida-ruderer-junioren, ergänzt um das Messjahr. Dublette, nie zusätzlich zählen. |
 | – | [ΔSprint10, Nachwuchsfussball 15–18 Jahre](https://zenodo.org/records/15551081) | CC-BY-4.0 | geladen, nicht verwendet | 112 Spieler: Squat Jump und CMJ n = 100–112, 10 und 20 m nur etwa die Hälfte. Armhaltung und Startabstand fehlen in der Ablage; die beigelegte Beschreibung lässt die Lizenz offen, die Zenodo-Angabe gilt. |
 | – | [Griffkraft und Sprunghöhe, Nachwuchsbadminton Malaysia](https://zenodo.org/records/25478112) | CC-BY-4.0 | geladen, nicht verwendet | 314 Spieler, 9–17 Jahre: Griffkraft Schlaghand bester von 3, CMJ aus Flugzeit bester Sprung. Gruppen: Jungen U12 82, U15 100, Mädchen U12 55, U15 57, U18 zu klein. Haltung und Armeinsatz stehen nicht in der Ablage; Datensatz erst einen Tag alt, Artikel nicht gefunden. |
-| – | [Auswahl U16/U18-Basketball Australien](https://doi.org/10.1371/journal.pone.0256032) | CC-BY-4.0 | geladen, nicht verwendet | 158 Spielerinnen und Spieler: 20 m n = 138, mit 0,5 s Zuschlag auf die Rohzeit wie bei der Olympiatoppen-Datei; Reichsprung am Vertec n = 142. Aufgeteilt nach Geschlecht und Altersklasse unter 50. |
+| – | [Auswahl U16/U18-Basketball Australien](https://doi.org/10.1371/journal.pone.0256032) | CC-BY-4.0 | geladen, nicht verwendet | 158 Spielerinnen und Spieler. 20 m (n = 138) mit 0,5 s Zuschlag auf die Rohzeit; Reichsprung am Vertec n = 142. Der Zuschlag und die Aufteilung nach Geschlecht und Altersklasse stehen im Weg; nach der Aufteilung bleiben unter 50 Personen, höchstens Orientierungswerte. Nicht gerechnet. |
 | – | [Griffkraft und CMJ bei Studentinnen](https://doi.org/10.7717/peerj.18430) | CC-BY-4.0 | geladen, nicht verwendet | 142 Datenzeilen (Artikel: 136 Studentinnen), drei Griffversuche je Hand, CMJ auf Kraftplatte. Sprunghöhe mit gemischten Einheiten (0,076 bis 201). Auswahl nach Körperfettgruppen. |
 | – | [Fitness chinesischer Boxer](https://figshare.com/articles/dataset/_/22306735) | CC-BY-4.0 | fachlich ausgeschlossen | Aus Datenschutzgründen nicht verwendet; keine lokale Kopie. |
 | – | [Reference standards to assess physical fitness of children and adolescents of Brazil](https://figshare.com/articles/dataset/_/5388298) | CC-BY-4.0 | enthält keine Leistungsdaten | 5962 Kinder untersucht, veröffentlicht sind nur Tabellen als PDF. |
@@ -145,7 +145,7 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | – | [ACTN3 und Leistung, U13–U15 China](https://figshare.com/articles/dataset/_/22248397) | CC-BY-4.0 | geladen, nicht verwendet | 142 Spieler: Standweitsprung, 20 und 30 m, 47 je Altersjahr im Mittel. Offenbar dieselben Personen wie 10.7717/peerj.19696; nur eine der beiden Dateien verwenden. Protokoll noch zu lesen. |
 | – | [Vitamin-D-Rezeptor und Leistung, U13–U15 China](https://doi.org/10.7717/peerj.19696) | CC-BY-4.0 | fachlich ausgeschlossen | 142 Spieler (Standweitsprung, 30 m) mit denselben Wertebereichen wie 10.3389/fgene.2023.1038075: offenbar dieselbe Erhebung. Doppelt veröffentlicht, höchstens einmal zählen; Messsystem nicht gefunden. |
 | – | [Reife und Leistung, U13–U15-Fussballschulen China](https://doi.org/10.7717/peerj.13282) | CC-BY-4.0 | geladen, nicht verwendet | 10 m, 30 m und Standweitsprung doppelt gerechnet, zurückgestellt: zwei statt drei Versuche; Schule fehlt in der Datei. |
-| – | [Kraftplattentests im englischen Profi- und Halbprofifussball](https://doi.org/10.1371/journal.pone.0324436) | CC-BY-4.0 | geladen, nicht verwendet | 76 Spieler aus drei Ligastufen: CMJ, Rebound Jump, isometrischer Zug (Nettokraft). Alter und Körpergrösse fehlen; insgesamt nur Median, je Liga unter 50. |
+| – | [Kraftplattentests im englischen Profi- und Halbprofifussball](https://doi.org/10.1371/journal.pone.0324436) | CC-BY-4.0 | geladen, nicht verwendet | 76 Spieler aus drei Ligastufen: CMJ, Rebound Jump, isometrischer Zug (Nettokraft). Alter und Körpergrösse fehlen, deshalb keiner Altersgruppe zuzuordnen; die Ligastufen dürfen nicht zusammengelegt werden. |
 | – | [Genetik, Kraft und Tempo bei Nachwuchsfussballern](https://doi.org/10.1371/journal.pone.0234458) | CC-BY-4.0 | geladen, nicht verwendet | Akademiespieler n = 535, davon 10 m und 20 m n = 458, beidbeiniger Weitsprung n = 471, CMJ n = 234 (Artikel nennt 211). Die Datei enthält kein Alter, nur die Reifestufe; damit keine Altersgruppen möglich. |
 | – | [Vitamin D und Leistung, Profifussball](https://doi.org/10.1371/journal.pone.0101659) | CC-BY-4.0 | geladen, nicht verwendet | 67 Profis, erste Messung vor der Pause: Squat Jump, CMJ, 10 und 20 m. Reicht nur für einen Median; Armhaltung und Messsystem noch zu lesen. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig. |
 | – | [Auswahl und relatives Alter, spanische Profiakademie](https://doi.org/10.1371/journal.pone.0219945) | CC-BY-4.0 | geladen, nicht verwendet | 111 Spieler, 13–18 Jahre, 10 und 30 m n = 103. Über drei Altersklassen verteilt, je Klasse voraussichtlich unter 50; Abalakow-Sprung passt nicht zum CMJ. |
@@ -156,7 +156,7 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | – | [Vertikale und horizontale Kraft-Geschwindigkeits-Profile, 14 Sportarten](https://doi.org/10.7717/peerj.5937) | CC-BY-4.0 | geladen, nicht verwendet | 553 Datenzeilen mit 543 verschiedenen Codes (Sport, Geschlecht, Niveau): Squat Jump Hände an der Hüfte, dazu F0, V0, Pmax und Zeiten über 5 und 20 m. Zeiten sind aus dem Geschwindigkeitsmodell gerechnet, nicht mit Lichtschranke gemessen; Alter fehlt. Der Artikel ist in welle2 schon als Variante geführt, die Einzelwerte noch nicht. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig. |
 | – | [CMJ und 10–5-Sprünge, Gaelic Football U14–U16](https://osf.io/gr4zp/) | CC-BY-4.0 | fachlich ausgeschlossen | Aus Datenschutzgründen nicht verwendet; keine lokale Kopie. |
 | – | [Motor skills and exercise capacity are associated with objective measures of cognitive functions and academic performance in preadolescent children](https://zenodo.org/records/60743) | CC-BY-4.0 | geladen, nicht verwendet | 423 dänische Kinder von 8 bis 10 Jahren, 410 mit Yo-Yo IR1 Kinderfassung (IR1C, 16 m; 208 Jungen, 202 Mädchen). Variante, nicht mit IR1 über 20 m vergleichbar. Noch nicht gerechnet: braucht vorher einen Nachtrag im Statistikplan. |
-| – | [Percentile rankings, IWF-Jugend-WM (Gewichtheben)](https://journal.iusca.org/index.php/Journal/article/view/404) | CC-BY-4.0 | geladen, nicht verwendet | Keine Einzelwerte veröffentlicht, nur gedruckte Perzentile je Gewichtsklasse (398 Jungen, 414 Mädchen, 13–17 Jahre, WM 2019, 2021–2023). Die Klassen haben meist unter 50 Personen, also unter unserer Mindestzahl. Tabellen 1 und 3 liegen bereits in docs/forschung/welle2/werte. |
+| – | [Percentile rankings, IWF-Jugend-WM (Gewichtheben)](https://journal.iusca.org/index.php/Journal/article/view/404) | CC-BY-4.0 | wartet auf den Betreiber | Nur gedruckte Perzentile je Gewichtsklasse (398 Jungen, 414 Mädchen, 13–17 Jahre, WM 2019, 2021–2023; je Klasse 30 bis 57). Nach den neuen Mindestgrössen reicht die Zahl für Orientierungswerte oder Mediane. Offen sind zwei andere Fragen: Die Lasten stammen laut Artikel von der Ergebnisseite des Weltverbands, deren Rechte ungeklärt sind (wie beim Schwimmen), und ob jede Person nur einmal zählt, ist nicht geprüft. Tabellen: docs/forschung/welle2/werte (iwf_jugend, ebenso iwf_senior). |
 | – | [Percentile rankings, IWF-Senioren-WM (Gewichtheben)](https://journal.iusca.org/index.php/Journal/article/view/252) | CC-BY-4.0 | geladen, nicht verwendet | Keine Einzelwerte veröffentlicht, nur gedruckte Perzentile je Gewichtsklasse (972 Männer, 890 Frauen, WM 2018, 2019, 2021, 2022; abgeschrieben von der IWF-Website). Die Tabellen 1 und 3 liegen bereits in docs/forschung/welle2/werte; nur als Art «publiziert», nicht nachrechenbar. |
 | – | [Griffkraft und Knochendichte, Studierende China](https://doi.org/10.7717/peerj.21735) | CC-BY-4.0 | geladen, nicht verwendet | 104 Studierende, stehend mit leicht gebeugtem Ellbogen, dominante Hand, 2 Versuche. Nach Geschlecht getrennt um 50, höchstens Median. |
 | – | [Griffkraft und Studienleistung, College-Studierende USA](https://figshare.com/articles/dataset/_/25138943) | CC0-1.0 | geladen, nicht verwendet | 405 Studierende, 3 Versuche je Hand, Werte in Pfund (umrechnen). Alter und Messhaltung fehlen; Geschlecht nur als 0/1 ohne Legende. Höchstens Variante, solange die Codierung nicht belegt ist. |

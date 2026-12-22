@@ -192,6 +192,30 @@ Freigabe frühestens für U11 und U12, ohne 2005/06, mit neuem Nachtrag vor neue
 
 **Übrige.** Alle Zurückstellungen sind begründet. In Ecuador übertrifft P75 der 15- und 16-Jährigen (46 und 48 cm) die trainierten U15-Fussballer aus Kroatien (44 cm); die Aussage, Sporttreibende lägen über der Mitte, ist deshalb gestrichen.
 
+## 7. Kraftdreikampf, kleine Gruppen nach den neuen Mindestgrössen
+
+Anlass: Betreiberentscheid vom 22.12.2026 (Statistikplan Nachtrag 11). 100 Gruppen mit 30 bis 119 Personen hingen bisher nur an der Personenzahl.
+
+**Zweite Rechnung (blind, eigenes Skript):** alle 100 Gruppengrössen und Mediane gleich, 92 von 100 Intervallen innerhalb der Toleranz, die übrigen knapp daneben (Ziehungsrauschen, zum Teil Rundung).
+Je Kennzahl 41 Gruppen mit 50–119 und 9 mit 30–49 Personen, 472 fachlich zurückgestellt, 6 unter 30. Beide Kennzahlen zusammen: 82, 18, 944 und 12, wie von der Koordination gerechnet.
+
+**Unabhängige Prüfung: 97 übergeben, 3 zurückgestellt** (Unsicherheit über 15 %, Nachtrag 12): Kniebeuge Frauen 70–79 in der Klasse 84+ (beide Kennzahlen) und Kniebeuge je Körpergewicht Frauen 70–79, Kategorie nicht als geprüft vermerkt.
+
+- **Doppelzählung:** keine gefunden. 75 von 342 Frauen (70–79, geprüft) stehen in mehreren Gewichtsklassen; Personenzahlen der Klassen deshalb nie addieren.
+- **Fehlendes Alter:** in den Altersklassen 50–79 höchstens 7 %, bei 70–79 (geprüft) 1–2 %.
+- **Alter 70–79:** Ab 75 liegt die Last je Körpergewicht meist tiefer, in der Hauptgruppe um 0 bis 11 %.
+- **Herkunft:** Ein Land oder Verband kann den Median kleiner Gruppen verschieben. Ohne die USA steigt das Bankdrücken der Frauen bis 76 kg von 42,5 auf 50 kg; ohne den japanischen Verband sinkt die Kniebeuge der Männer 70–79 bis 59 kg von 100 auf 90 kg.
+- **Umkehrungen, nicht geglättet, Intervalle überlappen:** Männer 70–79 bis 59 kg über bis 66 kg (alle drei Übungen); Frauen 70–79 Kniebeuge bis 57 über bis 63 kg, Kreuzheben bis 69 über bis 76 kg, Kniebeuge und Kreuzheben bis 84 über 84+; Bankdrücken Frauen 50–59 bis 47 über bis 52 kg.
+- **Datenschutz:** Mediane ab 30 Personen aus öffentlicher, gemeinfreier Quelle sind unbedenklich. Kein Minimum, kein Maximum, keine Einzelwerte.
+
+**Auflagen für die Anzeige**
+1. Personenzahl und Intervall zeigen. Innerhalb des Intervalls heisst es «im Bereich der Mitte», nicht besser oder schlechter.
+2. 30–49 Personen: «kleine Stichprobe», ohne Note, Ampel, Rang und Prozentabweichung.
+3. Die Hinweise zu Alter 70–79, Herkunft, Untergrenze der leichtesten Klasse und offener Klasse stehen in `bedingungen` und gehören in die Anzeige.
+4. «Geprüft» heisst: Kategorie mit Dopingprüfung, nicht: diese Person wurde getestet.
+
+**Übrige Datensätze:** Keine zurückgestellte Gruppe hing einzig an der Personenzahl. CMJ (Slowenien): bleibt zurück, weil die Quelle das Mittel aus drei Sprüngen nennt und KYDON den besten wertet. Tschechien 15–16 Jahre: andere Testfassung.
+
 ## Nicht geprüft
 
 - Bootstrap-Intervalle, in keinem Datensatz nachgerechnet.

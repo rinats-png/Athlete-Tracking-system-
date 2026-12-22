@@ -422,7 +422,7 @@
    "personen": 206,
    "messungen_verwertbar": 206,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "Alle Gruppen unter 120 Personen (Basketball: 97 Männer, 54 Frauen). Nur eigene Variante: Mittel aus drei Sprüngen statt des höchsten.",
+   "grund": "Die Quelle nennt das Mittel aus drei Sprüngen, KYDON wertet den besten. Basketball: 97 Männer, 54 Frauen; nach der Zahl wäre ein Median zulässig, sobald die App das Mittel aus drei Sprüngen führt.",
    "tests": [
     "countermovement_jump"
    ],
@@ -1637,7 +1637,7 @@
    "personen": 158,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "158 Spielerinnen und Spieler: 20 m n = 138, mit 0,5 s Zuschlag auf die Rohzeit wie bei der Olympiatoppen-Datei; Reichsprung am Vertec n = 142. Aufgeteilt nach Geschlecht und Altersklasse unter 50.",
+   "grund": "158 Spielerinnen und Spieler. 20 m (n = 138) mit 0,5 s Zuschlag auf die Rohzeit; Reichsprung am Vertec n = 142. Der Zuschlag und die Aufteilung nach Geschlecht und Altersklasse stehen im Weg; nach der Aufteilung bleiben unter 50 Personen, höchstens Orientierungswerte. Nicht gerechnet.",
    "tests": [
     "sprint_20m",
     "vertical_jump_reach"
@@ -2249,7 +2249,7 @@
    "personen": 76,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "76 Spieler aus drei Ligastufen: CMJ, Rebound Jump, isometrischer Zug (Nettokraft). Alter und Körpergrösse fehlen; insgesamt nur Median, je Liga unter 50.",
+   "grund": "76 Spieler aus drei Ligastufen: CMJ, Rebound Jump, isometrischer Zug (Nettokraft). Alter und Körpergrösse fehlen, deshalb keiner Altersgruppe zuzuordnen; die Ligastufen dürfen nicht zusammengelegt werden.",
    "tests": [
     "countermovement_jump",
     "isometric_mid_thigh_pull"
@@ -2665,8 +2665,8 @@
    "zeilen": null,
    "personen": null,
    "messungen_verwertbar": 0,
-   "entscheidung": "geladen_nicht_verwendet",
-   "grund": "Keine Einzelwerte veröffentlicht, nur gedruckte Perzentile je Gewichtsklasse (398 Jungen, 414 Mädchen, 13–17 Jahre, WM 2019, 2021–2023). Die Klassen haben meist unter 50 Personen, also unter unserer Mindestzahl. Tabellen 1 und 3 liegen bereits in docs/forschung/welle2/werte.",
+   "entscheidung": "betreiber",
+   "grund": "Nur gedruckte Perzentile je Gewichtsklasse (398 Jungen, 414 Mädchen, 13–17 Jahre, WM 2019, 2021–2023; je Klasse 30 bis 57). Nach den neuen Mindestgrössen reicht die Zahl für Orientierungswerte oder Mediane. Offen sind zwei andere Fragen: Die Lasten stammen laut Artikel von der Ergebnisseite des Weltverbands, deren Rechte ungeklärt sind (wie beim Schwimmen), und ob jede Person nur einmal zählt, ist nicht geprüft. Tabellen: docs/forschung/welle2/werte (iwf_jugend, ebenso iwf_senior).",
    "tests": [
     "snatch_1rm",
     "clean_and_jerk_1rm"

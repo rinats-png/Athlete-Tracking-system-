@@ -136,6 +136,29 @@ def bedingungen(ausruestung, art, doping, test, ohne_alter):
         + ('Im Mittel hoben sie weniger.' if doping == 'geprueft' else 'Eine klare Richtung war hier nicht zu sehen.')]
 
 
+def hinweise(ausruestung, geschlecht, klasse_, alter, n):
+    """Auflagen aus PRUEFUNG.md §7."""
+    aus = []
+    if alter[0] >= 70:
+        aus.append('Die Gruppe reicht von 70 bis 79 Jahren; ab 75 liegen die Werte meist tiefer.')
+    if klasse_ == {'F': '-47', 'M': '-59'}[geschlecht]:
+        aus.append(f'Diese Klasse beginnt hier über {43 if geschlecht == "F" else 53} kg Körpergewicht; Leichtere sind nicht enthalten.')
+    if klasse_ in ('84+', '120+'):
+        aus.append('Offene Klasse ohne Obergrenze des Körpergewichts.')
+    if ausruestung == 'raw' and 30 <= n < 120:
+        if geschlecht == 'F' and alter[0] == 70:
+            aus.append('Je nach Klasse starteten 44 bis 81 von 100 Personen dieser Gruppen in den USA.')
+        if geschlecht == 'M' and klasse_ == '-59' and alter[0] >= 50:
+            aus.append('36 bis 46 von 100 Personen dieser Gruppen kommen aus Japan und Indien.')
+    return aus
+
+
+def zu_unsicher(k):
+    """Nachtrag 12: Halbbreite des Intervalls über 15 % des Medians."""
+    o = k.get('orientierung') or {'median': k['p50'], 'ki95': k['ki95'].get('p50')}
+    return o['median'] is not None and (o['ki95'][1] - o['ki95'][0]) / 2 > 0.15 * o['median']
+
+
 def zurueck(ausruestung, geschlecht, klasse_, alter, n):
     """Auflagen aus PRUEFUNG.md; None heisst: übergeben."""
     if ausruestung != 'raw':
@@ -169,13 +192,15 @@ def gruppen_bauen(sammlung, alter_fehlt):
             werte = [w[1 + i] for w in sammlung[schluessel].values()]
             auftraege.append((werte, schritt, seed))
             gruppen.append({'test': test, 'passung': 'wettkampffeld',
-                            'bedingungen': bedingungen(ausr, art, dop, test, anteil), 'kennzahl': kennzahl,
+                            'bedingungen': bedingungen(ausr, art, dop, test, anteil)
+                            + hinweise(ausr, sex, kl, alter, len(werte)), 'kennzahl': kennzahl,
                             'einheit': einheit, 'besser': 'hoch', 'geschlecht': GESCHLECHT[sex],
                             'alter_von': alter[0], 'alter_bis': alter[1], 'merkmale': merkmale,
                             'zurueck_grund': zurueck(ausr, sex, kl, alter, len(werte))})
     with Pool(min(4, os.cpu_count() or 1)) as pool:  # Startwert je Gruppe, Ergebnis unabhängig von der Aufteilung
         for x, k in zip(gruppen, pool.starmap(kennwerte, auftraege, chunksize=8)):
-            x.update(k, zurueck_grund=x.pop('zurueck_grund'))
+            grund = x.pop('zurueck_grund')
+            x.update(k, zurueck_grund=grund or ('Unsicherheit zu gross: Das 95-%-Intervall reicht um mehr als 15 % um den Median.' if zu_unsicher(k) else None))
     return gruppen
 
 
