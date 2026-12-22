@@ -6,10 +6,10 @@ import type { AppLocale } from '@/types/domain'
 /**
  * Veränderung gegenüber der Vormessung.
  *
- * Angezeigt wird die Veränderung der *Leistung*, nicht die der Rohzahl:
- * `invert` gilt für Tests, bei denen weniger besser ist (Zeitmessungen), und
- * dreht das Vorzeichen um. Eine um 6 % schnellere 2000-m-Zeit steht damit als
- * "+6,0 %" da — so, wie ein Athlet es auch sagen würde.
+ * Angezeigt wird die Veränderung der *Leistung*, nicht die der Rohzahl. Der
+ * Wert kommt schon gerichtet an (`deltaPercent`, `directedPercent`: positiv
+ * heisst besser) — hier wird nichts mehr umgedreht, sonst stünde eine
+ * langsamere Zeit grün mit Plus da.
  *
  * Die Richtung trägt zusätzlich ein Icon; Farbe allein darf die Aussage nicht
  * transportieren.
@@ -17,21 +17,18 @@ import type { AppLocale } from '@/types/domain'
 export function DeltaBadge({
   value,
   locale,
-  invert = false,
   className,
 }: {
   value: number | null
   locale: AppLocale
-  invert?: boolean
   className?: string
 }) {
   if (value == null || !Number.isFinite(value)) {
     return <span className={cn('text-[12px] text-ink-muted', className)}>—</span>
   }
 
-  const performanceDelta = invert ? -value : value
-  const unchanged = Math.abs(performanceDelta) < 0.05
-  const improved = performanceDelta > 0
+  const unchanged = Math.abs(value) < 0.05
+  const improved = value > 0
   const Icon = unchanged ? Minus : improved ? ArrowUpRight : ArrowDownRight
 
   return (
@@ -43,7 +40,7 @@ export function DeltaBadge({
       )}
     >
       <Icon size={13} strokeWidth={2.4} aria-hidden />
-      {formatDelta(performanceDelta, locale)}
+      {formatDelta(value, locale)}
     </span>
   )
 }

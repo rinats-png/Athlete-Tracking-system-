@@ -148,7 +148,6 @@ test.describe('A04 Oberfläche', () => {
     })
 
     test(`Sprint ${name}: Tabelle «Alle Ergebnisse» widerspricht dem Ergebnis nicht`, async ({ page }) => {
-      test.fail(true, 'Mangel A04-1: RecentTests/DeltaBadge dreht das bereits gerichtete deltaPercent ein zweites Mal um')
       await seed(page, series)
       const cell = await tableChange(page)
       mkdirSync(SHOTS, { recursive: true })
