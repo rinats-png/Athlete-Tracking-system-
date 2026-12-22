@@ -47,8 +47,7 @@ T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 | Vor der Sperre aus Bibliotheksplänen gespeicherte Vorlagen und offene Zuweisungen bleiben verfälscht (neu anlegen bzw. zurückziehen) | Betreiber |
 | Früher verfälschte Vorlagen werden jetzt erkannt und angezeigt (Vorlagenliste, vor dem Zuweisen, im Angebot beim Athleten; `docs/sprint/ERKENNUNG-VERFAELSCHT.md`). Offene Zuweisungen in der Trainerliste: dafür muss `fetchCoachAssignments` die Nutzlast mitlesen (`src/lib/supabase`) | Sitzung Abgleich, danach Entwicklung |
 | Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
-| Startpaket schon auf `cloud/integration` über der Grenze (1502 von 1500 KB); `tests/loading.spec.ts` trifft das Hauptpaket nur zufällig; die zwei Diagrammfälle dort sind auf der Basis rot | Entwicklung |
-| Lücken F1–F5 aus dem Audit | Entwicklung |
+| Aus dem Audit offen: F2 (Vorgabe in Zeit oder Strecke im eigenen Plan; braucht Schemaänderung), F4 (Übung für Kraftteile der Ableitung wählen), F5 (Uhr für Sprintwiederholungen und Sprünge). Pause je Übung im eigenen Plan ebenfalls nur mit Schemaänderung (heute Geräte-Vorgabe im Profil) | Entwicklung |
 
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 

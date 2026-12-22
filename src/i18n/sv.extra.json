@@ -822,7 +822,10 @@
       "voiceF": "Kvinnoröst",
       "voiceM": "Mansröst",
       "voiceSystem": "Enhetens röst",
-      "voiceHint": "Kvinno- och mansrösten är inbyggda i appen och låter likadant på alla enheter. Det de inte täcker läses upp av enhetens röst."
+      "voiceHint": "Kvinno- och mansrösten är inbyggda i appen och låter likadant på alla enheter. Det de inte täcker läses upp av enhetens röst.",
+      "rest": "Vila mellan set",
+      "restOff": "Ingen vilotimer",
+      "restHint": "Gäller när passet inte anger en egen vila. Bara på den här enheten."
     }
   },
   "assessments": {
@@ -4631,7 +4634,11 @@
     "lost": "Inget pass är valt här. Välj ett under ”Starta träning”.",
     "noSlot": "Fri träning: räknas som träning men bockar inte av något datum i planen.",
     "save": "Spara i träningsloggen",
-    "defaultTitle": "Fri styrketräning"
+    "defaultTitle": "Fri styrketräning",
+    "addOwn": "Lägg till ”{{name}}” som egen övning",
+    "rest": "Vila efter setet",
+    "restDefault": "Vila: standard",
+    "restN": "{{s}} s vila"
   },
   "aiConsent": {
     "title": "Samtycke: låt en språkmodell formulera texter",
@@ -6555,10 +6562,10 @@
     "isPaused": "Den här planen är pausad. Alla pass finns kvar."
   },
   "planSuspect": {
-    "title": "Den här planen är ofullständig",
+    "title": "Den här planen är troligen ofullständig",
     "conditioning": "Konditionsdelen saknas i: {{sessions}}",
     "dose": "Ett värde med enhet eller intervall blev ett antal repetitioner – {{items}}",
-    "action": "Orsaken var ett tidigare fel vid sparandet. Inget har raderats. Skapa planen på nytt från biblioteket."
+    "action": "Även vilotider och ansträngningsmål kan saknas. Orsaken var ett tidigare fel vid sparandet. Inget har raderats. Skapa planen på nytt från biblioteket."
   },
   "development": {
     "title": "Din utveckling",
