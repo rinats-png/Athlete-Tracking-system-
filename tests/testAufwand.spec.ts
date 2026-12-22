@@ -45,3 +45,9 @@ test('eine tiefe RPE hebt die Startbestätigung nicht auf', () => {
     expect(needsEffortConfirmation({ slug }), slug).toBe(true)
   }
 })
+
+/** Vorschlag 6: «aus vielen Wiederholungen geschätzt» nur, wo ein 1RM gerechnet wird. */
+test('Klimmzüge mit 25 Wiederholungen sind keine Schätzung, ein 1RM aus 12 schon', () => {
+  expect(assessQuality(result('pull_up_max_reps', { reps: 25 }))).toEqual({ status: 'valid', reasons: [] })
+  expect(assessQuality(result('back_squat_1rm', { loadKg: 100, reps: 12 })).reasons).toContain('quality.estimatedFromManyReps')
+})
