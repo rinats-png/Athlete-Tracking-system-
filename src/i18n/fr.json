@@ -2086,7 +2086,7 @@
     "notifyCoachHint": "Si tu es connecté à un entraîneur, il apprend par push QUE tu as saisi quelque chose — pas quoi. Tu peux le désactiver ici."
   },
   "athleteToday": {
-    "eyebrow": "Aujourd'hui",
+    "eyebrow": "Ton diagnostic",
     "greeting": {
       "morning": "Bonjour{{name}}",
       "day": "Bonne journée{{name}}",
@@ -2156,7 +2156,8 @@
       "resume": {
         "chip": "Mesure en cours",
         "title": "Poursuivre la mesure",
-        "progress": "{{done}} sur {{total}} tests saisis"
+        "progress": "{{done}} sur {{total}} tests saisis",
+        "go": "Continuer la mesure"
       },
       "retest": {
         "chip": "Nouveau test à faire",
@@ -2170,11 +2171,18 @@
       "first": {
         "chip": "Diagnostic",
         "title": "Choisir le premier test",
-        "sub": "Après la première mesure, ton niveau s’affiche ici."
+        "sub": "Après la première mesure, ton niveau s’affiche ici.",
+        "go": "Choisir un test"
       }
     },
     "training": {
       "title": "Entraînement"
+    },
+    "coverageMissing": "Encore à faire : {{names}}.",
+    "coverageComplete": "Tous les tests de base sont saisis.",
+    "singles": {
+      "title": "Tests individuels",
+      "all": "Tous les tests"
     }
   },
   "performance": {

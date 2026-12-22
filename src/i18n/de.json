@@ -2086,7 +2086,7 @@
     "notifyCoachHint": "Wenn du mit einem Trainer verbunden bist, erfährt er per Push, DASS du etwas eingetragen hast – nicht was. Du kannst das hier ausschalten."
   },
   "athleteToday": {
-    "eyebrow": "Heute",
+    "eyebrow": "Deine Diagnostik",
     "greeting": {
       "morning": "Guten Morgen{{name}}",
       "day": "Guten Tag{{name}}",
@@ -2156,7 +2156,8 @@
       "resume": {
         "chip": "Offene Messung",
         "title": "Messung fortsetzen",
-        "progress": "{{done}} von {{total}} Tests erfasst"
+        "progress": "{{done}} von {{total}} Tests erfasst",
+        "go": "Weiter messen"
       },
       "retest": {
         "chip": "Wiederholung fällig",
@@ -2170,11 +2171,18 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Ersten Test wählen",
-        "sub": "Nach der ersten Messung steht hier dein Stand."
+        "sub": "Nach der ersten Messung steht hier dein Stand.",
+        "go": "Test wählen"
       }
     },
     "training": {
       "title": "Training"
+    },
+    "coverageMissing": "Noch offen: {{names}}.",
+    "coverageComplete": "Alle Kerntests sind erfasst.",
+    "singles": {
+      "title": "Einzeltests",
+      "all": "Alle Tests"
     }
   },
   "performance": {

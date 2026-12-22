@@ -7,6 +7,7 @@ import { InfoNote } from '@/components/ui/InfoNote'
 import { Row as UiRow, RowGroup } from '@/components/ui/Row'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { LatestTrend } from './LatestTrend'
 import { useLocale } from '@/features/shared/useLocale'
 import { confidenceTone } from '@/features/today/AthleteToday'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -47,6 +48,10 @@ export function PerformanceScreen() {
       <ScreenHeader eyebrow={pick(discipline?.name, locale) ?? t('performance.eyebrow')} title={t('performance.title')} intro={t('performance.intro')} />
 
       <div className="grid gap-4 lg:grid-cols-2">
+        <div className="empty:hidden lg:col-span-2">
+          <LatestTrend results={results} />
+        </div>
+
         <Panel float data-testid="perf-basis">
           <PanelHeader
             title={t('performance.basis.title')}
@@ -101,13 +106,18 @@ export function PerformanceScreen() {
                     </span>
                   )}
                 </div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-surface-sunken" aria-hidden>
-                  {d.status === 'referenced' ? (
-                    <i className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${Math.max(2, Math.min(100, d.score ?? 0))}%` }} />
-                  ) : (
-                    <i className="block h-full w-full" style={{ background: 'repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px)' }} />
-                  )}
-                </div>
+                {d.status === 'referenced' ? (
+                  <div className="percentile-track mt-3" aria-hidden>
+                    <i className="percentile-track__mark" style={{ left: `${Math.max(0, Math.min(100, d.score ?? 0))}%` }} />
+                  </div>
+                ) : (
+                  <div className="mt-3 h-[9px] rounded-pill" aria-hidden style={{ background: 'repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px)' }} />
+                )}
+                {d.status === 'referenced' && (
+                  <div aria-hidden className="mt-2 flex justify-between text-[11px] text-ink-muted tabular-nums">
+                    {[0, 25, 50, 75, 100].map((n) => <span key={n}>{n}</span>)}
+                  </div>
+                )}
                 <p className="mt-1 text-[12px] text-ink-muted">
                   {d.status === 'unmeasured'
                     ? t('performance.dimensions.unmeasured')
