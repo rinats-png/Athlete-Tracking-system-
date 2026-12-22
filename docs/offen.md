@@ -68,10 +68,11 @@ Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Fre
 |---|---|
 | Sprintwerte mit ungeklärten Rechten stehen noch in der Historie von `cloud/r-daten-leistung` (Commit `49ebd65`). Vor einem Merge klären, wie sie draussen bleiben | Entscheidung des Nutzers |
 | Schwimmen und HYROX: Artikel frei, Ausgangsdaten aus Ranglisten mit ungeklärten Bedingungen. Beide Fälle gleich entscheiden | Entscheidung des Nutzers |
-| Gruppen mit 20 bis 29 Personen (Judo, Illinois, Ruffier-Dickson): zeigen oder nicht? | Entscheidung des Nutzers |
-| BJJ (44) und Ringen (49) aus je zwei berichteten Gruppen zusammenrechnen und als solche kennzeichnen? | Entscheidung des Nutzers |
-| `bw-senioren-taiwan` neu bewerten (Griffkraft ab 55 Jahren übersehen); `hausvorschlag` bei publizierten Werten klären | Datensitzung Bewegung |
-| Copyleft-Angabe bei sechs Einträgen im Verzeichnis Leistung angleichen | Datensitzung Leistung |
+| Gruppen mit 20 bis 29 Personen (Judo, Fechten, Karate, Illinois, Ruffier-Dickson): zeigen oder nicht? | Entscheidung des Nutzers |
+| BJJ (44) und Ringen (49): zusammengerechnet und geprüft, liegen unter `wartend/`. Zeigen, mit Kennzeichnung? | Entscheidung des Nutzers |
+| Boxen Mexiko (183): Alter ergänzen (Median 15 Jahre) und Auswahlsatz berichtigen, vor einer Anzeige; kleine Angaben bei Fechten und Karate | Datensitzung Bewegung |
+| Griffkraft Taiwan ab 55 Jahren: Kilogramm ist nicht belegbar. Autorenanfrage erlauben? | Entscheidung des Nutzers |
+| Softwarelizenz und Datenlizenz in beiden Verzeichnissen trennen (Vorschlag in `GEGENPRUEFUNG.md`); betrifft sechs Copyleft-Einträge der Leistung | Koordination, dann beide Datensitzungen |
 | Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
 
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
