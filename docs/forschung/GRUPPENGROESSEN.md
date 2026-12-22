@@ -23,13 +23,13 @@ Jede Person zählt einmal. Ausserhalb der äussersten erlaubten Marke steht nur 
 - **Kniebeuge, Bankdrücken, Kreuzheben (352 Gruppen):** Das Viertel in Worten, «Unterstes Viertel», «Zweites Viertel von unten», «Zweites Viertel von oben» oder «Oberstes
   Viertel innerhalb des Wettkampffelds». Ab 200 Personen steht der Rang dabei. **Das ist die grobe Einstufung des Entscheids.**
 - **Andere Tests mit Quartilen:** ein Bereich oder Rang, als Orientierung gekennzeichnet, zum Beispiel «zwischen Perzentil 25 und 50». Dieselbe Auskunft, aber ohne das Wort «Viertel».
-- **Quellen ohne Quartile (etwa VO₂max, 1000 m, CMJ mit Mittelwert):** nur der Abstand zur Mitte. Ein Viertel lässt sich daraus nicht ablesen und wird nicht errechnet.
+- **Quellen ohne Quartile (etwa VO₂max, CMJ mit Mittelwert):** nur der Abstand zur Mitte. Ein Viertel lässt sich daraus nicht ablesen und wird nicht errechnet.
 - **Nirgends:** eine Note von «Schwach» bis «Elite». Sie verlangt zusätzlich eine Gruppe, die zur Person und zum Protokoll passt, nicht nur zum Wettkampffeld. Deshalb erscheint auch
   «Bis zur nächsten Stufe» bei keinem Test.
 
 ## Ergebnis
 
-**Tests mit Fremdvergleich: vorher 21, nachher 16. Tests mit Note («Schwach» bis «Elite»): vorher 4, nachher keiner. Grobe Einstufung nach Vierteln: Kniebeuge, Bankdrücken und Kreuzheben.** «Vorher» ist Stand 4e67124c, «nachher» dieser Umbau.
+**Tests mit Fremdvergleich: vorher 21, nachher 15. Tests mit Note («Schwach» bis «Elite»): vorher 4, nachher keiner. Grobe Einstufung nach Vierteln: Kniebeuge, Bankdrücken und Kreuzheben.** «Vorher» ist Stand 4e67124c, «nachher» dieser Umbau.
 Eine Stufe braucht mindestens 120 belegte Personen **und** ein passendes Protokoll. Bei den beiden Quellen, die bisher Stufen trugen, zählen Personen mehrfach oder vielleicht mehrfach;
 alle übrigen dienen aus fachlichen Gründen nur zur Orientierung oder nennen nur Mittelwerte.
 
@@ -55,9 +55,9 @@ alle übrigen dienen aus fachlichen Gründen nur zur Orientierung oder nennen nu
 | Squat Jump | 2 Mittel | 2 | – | – | – | – | – | beide unter 50 |
 | Unterarmstütz | 10 Orientierung | – | – | – | – | 10 | – | unverändert, 531–1580 Personen |
 | Klimmzüge | 2 Orientierung | – | – | – | – | 2 | – | unverändert, über 11 000 Personen |
-| Lauf 1000 m | 3 Mittel | – | 3 | – | – | – | – | nur Mittelwerte, trotz sehr grosser Gruppen kein Rang |
+| Lauf 1000 m | 3 Mittel | – | – | – | – | – | 3 | nicht die Grösse: mögliche Schreibfehler in den Zeiten, siehe unten |
 
-Zusammen 590 Gruppen vorher, 544 nachher. Der Ringertest bleibt gesperrt (anderer Ablauf); nach der Grösse (50–119) wäre ohnehin keine Stufe erlaubt.
+Zusammen 590 Gruppen vorher, 541 nachher. Der Ringertest bleibt gesperrt (anderer Ablauf); nach der Grösse (50–119) wäre ohnehin keine Stufe erlaubt.
 Schwimmen und HYROX: keine Nutzung. Die Schwimmwerte stehen auch nicht mehr im Auslieferungspaket.
 
 Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung aus einer Gruppe, die heute keine belegte Grösse hat, wird nicht mehr wiederholt.
@@ -87,6 +87,13 @@ Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung a
 | Mangine 2018, Fran und Grace (PMC6102159) | Personen je Workout nicht genannt | kein Vergleich |
 | AMCOHF 2026, VO₂max Fahrrad ([10.1007/s00421-025-05978-w](https://doi.org/10.1007/s00421-025-05978-w)) | Gruppengrösse abzüglich aller Personen desselben Geschlechts ohne gemessenen Wert: Männer 34, 61, 87, 79; Frauen 60, 85, 94, 45 | mit dieser Untergrenze |
 | OpenPowerlifting | jede Person einmal, mit ihrem jüngsten Wettkampf. Vertauschte Vor- und Nachnamen sind seit [Nachtrag 13](referenzdb/PRUEFUNG.md) zusammengeführt; dadurch sind Männer 70–79 bis 59 kg nur noch 48 Personen | Personenzahl der Auswertung |
+
+### Lauf 1000 m: gesperrt wegen möglicher Schreibfehler
+
+Die drei Gruppen stammen aus dem Schul- und Hochschultest in China: Schüler auf dem Land 2019 ([Li 2023](https://doi.org/10.1038/s41598-023-31190-x)) und Studenten in Jiangsu 2021
+([Yin 2025](https://doi.org/10.1371/journal.pone.0335194)). In zwei anderen Dateien desselben Tests sind die Sekunden beschädigt: aus 4:10 wurde vermutlich 4:01 (VORSCHLAG-98.md,
+Zweig `cloud/r-daten-verzeichnis`). Li gibt die Daten nur auf Anfrage heraus, Yin nur über das chinesische Bildungsministerium; beide Arbeiten drucken nur Mittelwert und Streuung.
+Der Fehler ist hier also weder belegt noch ausgeschlossen. Bis jemand die Rohzeiten prüft, gibt es keinen Vergleich.
 
 ### Gesucht: Personen je Lebensjahr bei Beep-Test und Standweitsprung
 

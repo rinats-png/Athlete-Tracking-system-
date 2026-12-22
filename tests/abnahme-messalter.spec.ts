@@ -156,7 +156,7 @@ async function seed(page: Page, birthDate: string | null, ageYears: number | nul
       s.athletes[0].profile.sex = 'male'
       s.athletes[0].profile.birthDate = birthDate
       s.athletes[0].results = ['2026-12-01', '2026-12-02'].map((d, i) => ({
-        id: `r${i}`, testSlug: 'grip_strength', performedAt: `${d}T11:00:00.000Z`, values: { gripKg: 45 }, metrics: { gripKg: 45 },
+        id: `r${i}`, testSlug: 'grip_strength', performedAt: `${d}T11:00:00.000Z`, values: { gripKg: 45, posture: 1 }, metrics: { gripKg: 45 },
         score: 45, ageYears, sex: 'male', createdAt: `${d}T11:00:00.000Z`,
       }))
       localStorage.setItem('kydon.data.v1', JSON.stringify(s))

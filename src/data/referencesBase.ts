@@ -25,6 +25,8 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
  *   feldrang      Wie `orientierung`, dazu ab 120 Personen das Viertel innerhalb
  *                 des Wettkampffelds. Keine Stufe.
  *   mehrfach      Kein Vergleich: die Quelle zählt dieselbe Person mehrfach.
+ *   datenzweifel  Kein Vergleich: an den Ausgangsdaten besteht ein begründeter
+ *                 Zweifel, der sich ohne Rohdaten nicht ausräumen lässt.
  *   rechte_offen  Fachlich geprüft, aber die Nutzung der Ausgangsdaten ist nicht
  *                 geklärt. Kein Vergleich; die Oberfläche nennt diesen Grund.
  *
@@ -32,7 +34,7 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
  * bleiben draussen, bis jemand hier festlegt, wofür sie taugen.
  */
 
-type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt' | 'feldrang' | 'mehrfach' | 'rechte_offen'
+type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt' | 'feldrang' | 'mehrfach' | 'datenzweifel' | 'rechte_offen'
 
 /**
  * Sportarten einer Quelle, die in der App mehrere Disziplinen sind. Die Quelle
@@ -87,9 +89,10 @@ export const BINDUNG: Record<string, Bindung> = {
   reichhoehe_norwegen: 'mittelwert',
   liege40_gestreckt: 'mittelwert',
   liege40_knie: 'mittelwert',
-  // Li et al. 2023 und Yin et al. 2025: Mittelwert und Streuung aus Testreihen in China, nur männlich.
-  lauf1000_schueler: 'mittelwert',
-  lauf1000_studenten: 'mittelwert',
+  // Li et al. 2023 und Yin et al. 2025: Schul- und Hochschultest in China. In zwei Dateien desselben Tests sind die
+  // Sekunden beschädigt (4:10 als 4:01); die Rohzeiten dieser beiden Arbeiten sind nicht einsehbar.
+  lauf1000_schueler: 'datenzweifel',
+  lauf1000_studenten: 'datenzweifel',
   // Podstawski et al. 2022 (Zeit) und Suszter et al. 2026 (Leistung): zwei Gruppen, nie gemischt.
   rudern_ungarn: 'mittelwert',
   rudern_regatta: 'mittelwert',
@@ -136,7 +139,7 @@ const STUFE: Record<string, ReferenceBand['label']> = {
   bad: { de: 'Bad', en: 'Bad' },
 }
 
-const NICHT_ANGEBUNDEN = new Set<Bindung>(['gesperrt', 'mehrfach', 'rechte_offen'])
+const NICHT_ANGEBUNDEN = new Set<Bindung>(['gesperrt', 'mehrfach', 'datenzweifel', 'rechte_offen'])
 
 /**
  * Belegte Untergrenze der Personen je Gruppe, wo die Quelle keine nennt oder
@@ -355,6 +358,7 @@ function sperrgrund(e: ReferenzEintrag): WithheldReference['reason'] | null {
   if (BINDUNG[e.gruppe.id] === 'rechte_offen' || e.nutzung.status === 'gesperrt') return 'license'
   if (e.nutzung.status === 'zurueckgezogen') return 'review'
   if (BINDUNG[e.gruppe.id] === 'mehrfach') return 'sample'
+  if (BINDUNG[e.gruppe.id] === 'datenzweifel') return 'review'
   const eintrag = alsReferenz(e)
   return eintrag && !shownOf(eintrag) ? 'sample' : null
 }

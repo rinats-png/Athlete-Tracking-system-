@@ -348,15 +348,11 @@ test.describe('Gruppe C: Sprung und Wurf', () => {
 })
 
 test.describe('Gruppe C: Ausdauer und Zeiten', () => {
-  test('1000 m: kürzer ist besser; Schüler und Studierende bleiben getrennt', () => {
-    const lauf = (s: SubjectContext) => befund('run_1000m', { durationSeconds: 240 }, s)
-    expect([14, 17, 20].map((a) => lauf(person(null, null, a)))).toEqual([
-      ['lauf1000-china2019-male-13-15'], ['lauf1000-china2019-male-16-18'], ['lauf1000-jiangsu-male-18-24'],
-    ])
-    expect(lauf(person(null, null, 18))).toEqual(['lauf1000-jiangsu-male-18-24'])
-    expect(selectReferences('run_1000m', { durationSeconds: 240 }, person(null, null, 20, frau)).all).toEqual([])
-    const schnell = selectReferences('run_1000m', { durationSeconds: 200 }, person(null, null, 20)).all[0]
-    expect([schnell.comparison.percentFromMean! > 0, schnell.comparison.percentile, schnell.level]).toEqual([true, null, null])
+  test('1000 m: ohne Vergleich, weil die Rohzeiten der Quellen nicht prüfbar sind', () => {
+    for (const alter of [14, 17, 18, 20]) {
+      const sel = selectReferences('run_1000m', { durationSeconds: 240 }, person(null, null, alter))
+      expect([sel.all, sel.gap], `${alter} Jahre`).toEqual([[], 'reference_withdrawn'])
+    }
   })
 
   test('Rudern: Zeit für Vereinsniveau, Leistung für Elite, nie gemischt', () => {

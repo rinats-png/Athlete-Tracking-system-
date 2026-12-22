@@ -4,15 +4,15 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 16 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 15 |
 | zusätzliche Testvariante möglich | 34 |
-| Quelle gefunden, aber nicht ausreichend geprüft | 19 |
+| Quelle gefunden, aber nicht ausreichend geprüft | 20 |
 | Quelle vorhanden, Protokoll abweichend | 58 |
 | Nutzungsstatus ungeklärt | 14 |
 | keine Quelle gefunden | 19 |
 | **Summe** | **160** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 7 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 9 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 7 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 8 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -29,7 +29,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s12889-018-5891-x | Nur Orientierung für m+w 8–12 J. | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–39 J. (football) | – |
 | `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Gruppenmittel für m+w 55–75 J.; m+w 20–90 J. | – |
-| `run_1000m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-023-31190-x, 10.1371/journal.pone.0335194 | Nur Gruppenmittel für m 13–17 J.; m 18–24 J. | – |
 | `modified_push_up_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 20–64 J. | – |
 | `seated_med_ball_throw` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fspor.2021.629453 | Nur Gruppenmittel für m 13–15 J. (basketball) | – |
 | `cooper_12min` | zusätzliche Testvariante möglich | 10.1371/journal.pone.0142393 | Für den 12-min-Lauf selbst liegt keine frei lizenzierte Norm vor | – |
@@ -79,6 +78,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `mcgill_flexor_endurance` | Quelle gefunden, aber nicht ausreichend geprüft | 10.7717/peerj.14469 | Geschlechter in der Quelle zusammen | – |
 | `trunk_extension_endurance` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fspor.2026.1804617 | Armhaltung und Abbruchregel nicht beschrieben | – |
 | `trunk_peak_torque` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1016/j.jbiomech.2026.113575 | Die passendste freie Quelle (J Biomech 2026, 150 Frauen, isokinetisch bei 60/90/120 °/s, laut Metadaten CC BY) ist hier weiterhin nur als Abstract zugänglich (Verlagsseite gesperrt, kein Repositorium) | – |
+| `run_1000m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1038/s41598-023-31190-x | Rohzeiten nicht einsehbar; in zwei verwandten Dateien desselben Tests sind die Sekunden beschädigt. Gesperrt, bis die Rohzeiten geprüft sind | – |
 | `yo_yo_ir1` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fphys.2018.00870 | Übersicht geprüft; Studien stehen mehrfach in einer Gruppe, Personen je Studie fehlen, deshalb kein Vergleich | – |
 | `critical_speed_run` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1249/mss.0000000000002412 | Zwei Arbeiten mit genau den Strecken der App (1200/2400/3600 m, Bahn) und n > 30 gefunden: Follador 2020 (42 Läufer) und Barbosa 2025 (43 Marathon-Freizeitläufer) | – |
 | `run_3min_all_out` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1007/s00421-020-04325-5 | Zwei Normarbeiten zum 3MT-Lauf (Kramer 2018 Rugby; Kramer 2020 Sportler/Nichtsportler), beide geschlossen und nur als Abstract gelesen. Gelesene freie 3MT-Arbeiten haben zu kleine Gruppen | – |
