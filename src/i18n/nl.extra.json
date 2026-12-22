@@ -2766,11 +2766,11 @@
       },
       "week": {
         "title": "Weekomvang",
-        "sub": "Kilometers per week en hoe vaak je je weekdoel haalt",
+        "sub": "Kilometers per week en weken met minstens drie loopjes",
         "noGoal": "Nog geen weekdoel af te leiden",
-        "ringsAlt": "Deze week {{week}} procent van het doel, {{hits}} van 6 weken gehaald",
+        "ringsAlt": "Deze week {{week}} procent van het kilometerdoel, {{hits}} van 6 weken met minstens drie loopjes",
         "ringWeek": "Deze week",
-        "ringConsistency": "Laatste 6 weken",
+        "ringConsistency": "Laatste 6 weken met 3+ loopjes",
         "derived": "Het doel is afgeleid van je laatste weken, niet vooraf ingesteld.",
         "w12": "12 weken",
         "w26": "26 weken",
@@ -2891,9 +2891,9 @@
         "text": "Bij {{lo}} tot {{hi}} slagen per minuut is het verschil tussen begin en recent {{delta}} seconden per km. Of dit meer is dan je normale schommeling, is niet getoetst."
       },
       "steady": {
-        "lead": "Je blijft",
-        "accent": "erbij",
-        "text": "In {{hits}} van de laatste 6 weken haalde je je weekdoel. Niets valt op — hier is dat een goed teken."
+        "lead": "Nu",
+        "accent": "geen melding",
+        "text": "In {{hits}} van de laatste 6 afgesloten weken heb je minstens drie keer gelopen. Geen melding is geen geruststelling."
       },
       "num": {
         "easyAboveZ3": "boven zone 2",
@@ -2911,7 +2911,7 @@
         "deltaPace": "verschil",
         "runsInBand": "loopjes in de band",
         "vdot": "VDOT",
-        "weeksHit": "weken gehaald",
+        "weeksHit": "weken met 3+ loopjes",
         "activeDays": "actieve dagen",
         "runs": "loopjes"
       }
@@ -2931,7 +2931,7 @@
       },
       "consistency": {
         "title": "Regelmaat",
-        "text": "{{hits}} van 6 weken gehaald."
+        "text": "{{hits}} van 6 weken met minstens drie loopjes."
       },
       "habit": {
         "title": "Aandeel vroege loopjes",

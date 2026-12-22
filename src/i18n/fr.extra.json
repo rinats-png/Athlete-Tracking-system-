@@ -2766,11 +2766,11 @@
       },
       "week": {
         "title": "Volume hebdomadaire",
-        "sub": "Kilomètres par semaine et fréquence à laquelle tu atteins ton objectif",
+        "sub": "Kilomètres par semaine et semaines avec au moins trois courses",
         "noGoal": "Aucun objectif hebdomadaire déductible pour l'instant",
-        "ringsAlt": "Cette semaine {{week}} pour cent de l'objectif, {{hits}} semaines sur 6 atteintes",
+        "ringsAlt": "Cette semaine {{week}} pour cent de l'objectif de kilomètres, {{hits}} semaines sur 6 avec au moins trois courses",
         "ringWeek": "Cette semaine",
-        "ringConsistency": "6 dernières semaines",
+        "ringConsistency": "6 dernières semaines à 3+ courses",
         "derived": "L'objectif est déduit de tes dernières semaines, pas imposé.",
         "w12": "12 semaines",
         "w26": "26 semaines",
@@ -2891,9 +2891,9 @@
         "text": "À {{lo}} à {{hi}} battements par minute, l'écart entre le début et récemment est de {{delta}} secondes par km. Il n’a pas été vérifié si cela dépasse ta variation normale."
       },
       "steady": {
-        "lead": "Tu restes",
-        "accent": "régulier",
-        "text": "Tu as atteint ton objectif hebdomadaire sur {{hits}} des 6 dernières semaines. Rien ne ressort — ici, c'est bon signe."
+        "lead": "Pour l’instant",
+        "accent": "aucun signalement",
+        "text": "Sur {{hits}} des 6 dernières semaines complètes, tu as couru au moins trois fois. L’absence de signalement n’est pas un feu vert."
       },
       "num": {
         "easyAboveZ3": "au-dessus zone 2",
@@ -2911,7 +2911,7 @@
         "deltaPace": "écart",
         "runsInBand": "sorties dans la plage",
         "vdot": "VDOT",
-        "weeksHit": "semaines atteintes",
+        "weeksHit": "semaines à 3+ courses",
         "activeDays": "jours actifs",
         "runs": "sorties"
       }
@@ -2931,7 +2931,7 @@
       },
       "consistency": {
         "title": "Régularité",
-        "text": "{{hits}} semaines sur 6 atteintes."
+        "text": "{{hits}} semaines sur 6 avec au moins trois courses."
       },
       "habit": {
         "title": "Part des sorties matinales",

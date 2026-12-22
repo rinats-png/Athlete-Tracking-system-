@@ -2766,11 +2766,11 @@
       },
       "week": {
         "title": "Wochenumfang",
-        "sub": "Kilometer je Woche und wie oft du dein Wochenziel erreichst",
+        "sub": "Kilometer je Woche und Wochen mit mindestens drei Läufen",
         "noGoal": "Noch kein Wochenziel ableitbar",
-        "ringsAlt": "Diese Woche {{week}} Prozent des Ziels, {{hits}} von 6 Wochen erreicht",
+        "ringsAlt": "Diese Woche {{week}} Prozent des Kilometerziels, {{hits}} von 6 Wochen mit mindestens drei Läufen",
         "ringWeek": "Diese Woche",
-        "ringConsistency": "Letzte 6 Wochen",
+        "ringConsistency": "Letzte 6 Wochen mit 3+ Läufen",
         "derived": "Das Ziel ist aus deinen letzten Wochen abgeleitet, nicht vorgegeben.",
         "w12": "12 Wochen",
         "w26": "26 Wochen",
@@ -2891,9 +2891,9 @@
         "text": "Bei {{lo}} bis {{hi}} Schlägen pro Minute liegt der Unterschied zwischen Anfang und zuletzt bei {{delta}} Sekunden pro km. Ob das mehr ist als deine normale Schwankung, ist nicht geprüft."
       },
       "steady": {
-        "lead": "Du bleibst",
-        "accent": "dran",
-        "text": "In {{hits}} der letzten 6 Wochen hast du dein Wochenziel erreicht. Nichts sticht heraus — das ist hier ein gutes Zeichen."
+        "lead": "Gerade",
+        "accent": "kein Hinweis",
+        "text": "In {{hits}} der letzten 6 abgeschlossenen Wochen bist du mindestens dreimal gelaufen. Kein Hinweis ist keine Entwarnung."
       },
       "num": {
         "easyAboveZ3": "über Zone 2",
@@ -2911,7 +2911,7 @@
         "deltaPace": "Unterschied",
         "runsInBand": "Läufe im Band",
         "vdot": "VDOT",
-        "weeksHit": "Wochen erreicht",
+        "weeksHit": "Wochen mit 3+ Läufen",
         "activeDays": "aktive Tage",
         "runs": "Läufe"
       }
@@ -2931,7 +2931,7 @@
       },
       "consistency": {
         "title": "Beständigkeit",
-        "text": "{{hits}} von 6 Wochen erreicht."
+        "text": "{{hits}} von 6 Wochen mit mindestens drei Läufen."
       },
       "habit": {
         "title": "Frühlauf-Anteil",

@@ -2766,11 +2766,11 @@
       },
       "week": {
         "title": "Ukevolum",
-        "sub": "Kilometer per uke og hvor ofte du når ukemålet",
+        "sub": "Kilometer per uke og uker med minst tre løpeturer",
         "noGoal": "Ukemål kan ikke utledes ennå",
-        "ringsAlt": "Denne uken {{week}} prosent av målet, {{hits}} av 6 uker nådd",
+        "ringsAlt": "Denne uken {{week}} prosent av kilometermålet, {{hits}} av 6 uker med minst tre løpeturer",
         "ringWeek": "Denne uken",
-        "ringConsistency": "Siste 6 uker",
+        "ringConsistency": "Siste 6 uker med 3+ løpeturer",
         "derived": "Målet er utledet fra de siste ukene dine, ikke forhåndsinnstilt.",
         "w12": "12 uker",
         "w26": "26 uker",
@@ -2891,9 +2891,9 @@
         "text": "Ved {{lo}} til {{hi}} slag per minutt er forskjellen mellom starten og i det siste {{delta}} sekunder per km. Om dette er mer enn den vanlige variasjonen din, er ikke undersøkt."
       },
       "steady": {
-        "lead": "Du holder",
-        "accent": "koken",
-        "text": "Du nådde ukemålet i {{hits}} av de siste 6 ukene. Ingenting skiller seg ut — her er det et godt tegn."
+        "lead": "Akkurat nå",
+        "accent": "ingen melding",
+        "text": "I {{hits}} av de siste 6 avsluttede ukene løp du minst tre ganger. Ingen melding er ingen friskmelding."
       },
       "num": {
         "easyAboveZ3": "over sone 2",
@@ -2911,7 +2911,7 @@
         "deltaPace": "forskjell",
         "runsInBand": "turer i båndet",
         "vdot": "VDOT",
-        "weeksHit": "uker nådd",
+        "weeksHit": "uker med 3+ løpeturer",
         "activeDays": "aktive dager",
         "runs": "turer"
       }
@@ -2931,7 +2931,7 @@
       },
       "consistency": {
         "title": "Jevnhet",
-        "text": "{{hits}} av 6 uker nådd."
+        "text": "{{hits}} av 6 uker med minst tre løpeturer."
       },
       "habit": {
         "title": "Andel tidlige turer",

@@ -2766,11 +2766,11 @@
       },
       "week": {
         "title": "Ugevolumen",
-        "sub": "Kilometer pr. uge og hvor ofte du når dit ugemål",
+        "sub": "Kilometer pr. uge og uger med mindst tre løb",
         "noGoal": "Intet ugemål kan udledes endnu",
-        "ringsAlt": "Denne uge {{week}} procent af målet, {{hits}} af 6 uger nået",
+        "ringsAlt": "Denne uge {{week}} procent af kilometermålet, {{hits}} af 6 uger med mindst tre løb",
         "ringWeek": "Denne uge",
-        "ringConsistency": "Seneste 6 uger",
+        "ringConsistency": "Seneste 6 uger med 3+ løb",
         "derived": "Målet er udledt af dine seneste uger, ikke forudindstillet.",
         "w12": "12 uger",
         "w26": "26 uger",
@@ -2891,9 +2891,9 @@
         "text": "Ved {{lo}} til {{hi}} slag i minuttet er forskellen mellem begyndelsen og det seneste {{delta}} sekunder pr. km. Om det er mere end dit normale udsving, er ikke undersøgt."
       },
       "steady": {
-        "lead": "Du bliver",
-        "accent": "ved",
-        "text": "Du nåede dit ugemål i {{hits}} af de seneste 6 uger. Intet stikker ud — her er det et godt tegn."
+        "lead": "Lige nu",
+        "accent": "ingen besked",
+        "text": "I {{hits}} af de seneste 6 afsluttede uger løb du mindst tre gange. Ingen besked er ikke en afblæsning."
       },
       "num": {
         "easyAboveZ3": "over zone 2",
@@ -2911,7 +2911,7 @@
         "deltaPace": "forskel",
         "runsInBand": "ture i båndet",
         "vdot": "VDOT",
-        "weeksHit": "uger nået",
+        "weeksHit": "uger med 3+ løb",
         "activeDays": "aktive dage",
         "runs": "ture"
       }
@@ -2931,7 +2931,7 @@
       },
       "consistency": {
         "title": "Jævnhed",
-        "text": "{{hits}} af 6 uger nået."
+        "text": "{{hits}} af 6 uger med mindst tre løb."
       },
       "habit": {
         "title": "Andel tidlige ture",

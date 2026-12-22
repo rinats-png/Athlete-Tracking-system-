@@ -2766,11 +2766,11 @@
       },
       "week": {
         "title": "Weekly volume",
-        "sub": "Kilometres per week and how often you hit your weekly goal",
+        "sub": "Kilometres per week and weeks with at least three runs",
         "noGoal": "No weekly goal can be derived yet",
-        "ringsAlt": "This week {{week}} percent of the goal, {{hits}} of 6 weeks reached",
+        "ringsAlt": "This week {{week}} percent of the distance goal, {{hits}} of 6 weeks with at least three runs",
         "ringWeek": "This week",
-        "ringConsistency": "Last 6 weeks",
+        "ringConsistency": "Last 6 weeks with 3+ runs",
         "derived": "The goal is derived from your recent weeks, not preset.",
         "w12": "12 weeks",
         "w26": "26 weeks",
@@ -2891,9 +2891,9 @@
         "text": "At {{lo}} to {{hi}} beats per minute the difference between the start and lately is {{delta}} seconds per km. Whether this is more than your normal variation has not been checked."
       },
       "steady": {
-        "lead": "You are",
-        "accent": "staying on it",
-        "text": "You hit your weekly goal in {{hits}} of the last 6 weeks. Nothing stands out — which is a good sign here."
+        "lead": "Right now",
+        "accent": "no note",
+        "text": "You ran at least three times in {{hits}} of the last 6 completed weeks. No note is not an all-clear."
       },
       "num": {
         "easyAboveZ3": "above zone 2",
@@ -2911,7 +2911,7 @@
         "deltaPace": "difference",
         "runsInBand": "runs in band",
         "vdot": "VDOT",
-        "weeksHit": "weeks reached",
+        "weeksHit": "weeks with 3+ runs",
         "activeDays": "active days",
         "runs": "runs"
       }
@@ -2931,7 +2931,7 @@
       },
       "consistency": {
         "title": "Consistency",
-        "text": "{{hits}} of 6 weeks reached."
+        "text": "{{hits}} of 6 weeks with at least three runs."
       },
       "habit": {
         "title": "Early-run share",

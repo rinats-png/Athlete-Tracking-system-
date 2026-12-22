@@ -178,3 +178,15 @@ test.describe('Vorschläge 11, 12, 62: Befund zu den Läufen', () => {
     expect(text('de', 'runs.finding.volume_jump.text')).not.toContain('Läufern')
   })
 })
+
+test('Vorschlag 13: die Lauftexte zählen Wochen mit drei Läufen, kein «Wochenziel erreicht», kein Lob', () => {
+  const praise: Record<string, RegExp> = { de: /Wochenziel|bleibst|gutes Zeichen/, en: /weekly goal|staying on it|good sign/, es: /objetivo semanal|Sigues|buena señal/, fr: /objectif|restes|bon signe/, nl: /weekdoel|blijft|goed teken/, sv: /veckomål|håller|gott tecken/, da: /ugemål|bliver|godt tegn/, nb: /ukemål|holder|godt tegn/ }
+  for (const lang of LANGS) {
+    for (const key of ['finding.steady.lead', 'finding.steady.accent', 'finding.steady.text'])
+      expect(text(lang, `runs.${key}`), `${lang} ${key}`).not.toMatch(praise[lang])
+    // Jede Zählung sagt, was gezählt wird: Wochen mit mindestens drei Läufen.
+    for (const key of ['finding.steady.text', 'finding.num.weeksHit', 'dash.week.sub', 'dash.week.ringsAlt', 'dash.week.ringConsistency', 'insight.consistency.text'])
+      expect(text(lang, `runs.${key}`), `${lang} ${key}`).toMatch(/3\+|drei|dreimal|three|tres|trois|drie|tre |tre gånger|tre gange|tre ganger/)
+  }
+  expect(text('de', 'runs.finding.steady.text')).toBe('In {{hits}} der letzten 6 abgeschlossenen Wochen bist du mindestens dreimal gelaufen. Kein Hinweis ist keine Entwarnung.')
+})

@@ -2766,11 +2766,11 @@
       },
       "week": {
         "title": "Veckovolym",
-        "sub": "Kilometer per vecka och hur ofta du når ditt veckomål",
+        "sub": "Kilometer per vecka och veckor med minst tre pass",
         "noGoal": "Inget veckomål kan härledas ännu",
-        "ringsAlt": "Den här veckan {{week}} procent av målet, {{hits}} av 6 veckor nådda",
+        "ringsAlt": "Den här veckan {{week}} procent av kilometermålet, {{hits}} av 6 veckor med minst tre pass",
         "ringWeek": "Den här veckan",
-        "ringConsistency": "Senaste 6 veckorna",
+        "ringConsistency": "Senaste 6 veckorna med 3+ pass",
         "derived": "Målet är härlett från dina senaste veckor, inte förinställt.",
         "w12": "12 veckor",
         "w26": "26 veckor",
@@ -2891,9 +2891,9 @@
         "text": "Vid {{lo}} till {{hi}} slag per minut är skillnaden mellan början och på sistone {{delta}} sekunder per km. Om det är mer än din normala variation har inte prövats."
       },
       "steady": {
-        "lead": "Du håller",
-        "accent": "i gång",
-        "text": "Du nådde ditt veckomål {{hits}} av de senaste 6 veckorna. Inget sticker ut — här är det ett gott tecken."
+        "lead": "Just nu",
+        "accent": "ingen notis",
+        "text": "Under {{hits}} av de senaste 6 avslutade veckorna sprang du minst tre gånger. Ingen notis betyder inte att faran är över."
       },
       "num": {
         "easyAboveZ3": "över zon 2",
@@ -2911,7 +2911,7 @@
         "deltaPace": "skillnad",
         "runsInBand": "turer i bandet",
         "vdot": "VDOT",
-        "weeksHit": "veckor nådda",
+        "weeksHit": "veckor med 3+ pass",
         "activeDays": "aktiva dagar",
         "runs": "löpturer"
       }
@@ -2931,7 +2931,7 @@
       },
       "consistency": {
         "title": "Jämnhet",
-        "text": "{{hits}} av 6 veckor nådda."
+        "text": "{{hits}} av 6 veckor med minst tre pass."
       },
       "habit": {
         "title": "Andel tidiga turer",

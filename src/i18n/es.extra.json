@@ -2766,11 +2766,11 @@
       },
       "week": {
         "title": "Volumen semanal",
-        "sub": "Kilómetros por semana y con qué frecuencia alcanzas tu objetivo",
+        "sub": "Kilómetros por semana y semanas con al menos tres carreras",
         "noGoal": "Aún no se puede deducir un objetivo semanal",
-        "ringsAlt": "Esta semana {{week}} por ciento del objetivo, {{hits}} de 6 semanas alcanzadas",
+        "ringsAlt": "Esta semana {{week}} por ciento del objetivo de kilómetros, {{hits}} de 6 semanas con al menos tres carreras",
         "ringWeek": "Esta semana",
-        "ringConsistency": "Últimas 6 semanas",
+        "ringConsistency": "Últimas 6 semanas con 3+ carreras",
         "derived": "El objetivo se deduce de tus últimas semanas, no está predefinido.",
         "w12": "12 semanas",
         "w26": "26 semanas",
@@ -2891,9 +2891,9 @@
         "text": "A {{lo}} a {{hi}} pulsaciones por minuto la diferencia entre el inicio y lo reciente es de {{delta}} segundos por km. No se ha comprobado si esto supera tu variación normal."
       },
       "steady": {
-        "lead": "Sigues",
-        "accent": "constante",
-        "text": "Alcanzaste tu objetivo semanal en {{hits}} de las últimas 6 semanas. Nada destaca — aquí es buena señal."
+        "lead": "Ahora",
+        "accent": "sin avisos",
+        "text": "En {{hits}} de las últimas 6 semanas completas corriste al menos tres veces. Que no haya avisos no significa que todo esté bien."
       },
       "num": {
         "easyAboveZ3": "sobre zona 2",
@@ -2911,7 +2911,7 @@
         "deltaPace": "diferencia",
         "runsInBand": "salidas en la banda",
         "vdot": "VDOT",
-        "weeksHit": "semanas logradas",
+        "weeksHit": "semanas con 3+ carreras",
         "activeDays": "días activos",
         "runs": "salidas"
       }
@@ -2931,7 +2931,7 @@
       },
       "consistency": {
         "title": "Constancia",
-        "text": "{{hits}} de 6 semanas alcanzadas."
+        "text": "{{hits}} de 6 semanas con al menos tres carreras."
       },
       "habit": {
         "title": "Proporción de salidas tempranas",
