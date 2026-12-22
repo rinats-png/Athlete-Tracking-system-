@@ -279,9 +279,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'e1rm_block_compare',
     source: 'provisional',
-    formula: 'Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (change.ts), mindestens eine Wiederholung',
+    formula: 'Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens eine Wiederholung',
     reference: null,
-    note: 'KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App.',
+    note: 'KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen.',
   },
   {
     metricKey: 'hrv_artifact_rule',

@@ -109,6 +109,34 @@ test.describe('Blockvergleich gegen die eigene Schwankung', () => {
   })
 })
 
+/** Anteil «über/unter» ohne Veränderung, wenn benachbarte Trainingstage zusammenhängen (Tagesform): 4 % Streuung, Zusammenhang `rho`. */
+function shareCorrelated(days: number, rho: number): number {
+  const z = normal(20261223)
+  let hits = 0
+  for (let run = 0; run < RUNS; run++) {
+    let form = z()
+    const series = () =>
+      Array.from({ length: days }, () => {
+        form = rho * form + Math.sqrt(1 - rho * rho) * z()
+        return 100 * (1 + 0.04 * form)
+      })
+    const { verdict } = blockCompare(blocks(series(), series()), 'back_squat', END)
+    if (verdict === 'up' || verdict === 'down') hits++
+  }
+  return hits / RUNS
+}
+
+test.describe('Blockvergleich bei zusammenhängenden Tagen', () => {
+  for (const days of [8, 12]) {
+    test(`Zusammenhang 0,3 und ${days} Tage je Block: unter 5 % Fehlmeldungen`, () => {
+      expect(shareCorrelated(days, 0.3)).toBeLessThan(0.05)
+    })
+    test(`Zusammenhang 0,6 und ${days} Tage je Block: unter 15 % Fehlmeldungen`, () => {
+      expect(shareCorrelated(days, 0.6)).toBeLessThan(0.15)
+    })
+  }
+})
+
 test.describe('Plateau-Meldung entfällt', () => {
   const flat = blocks([100, 100, 100, 100], [100, 100, 100, 100])
 

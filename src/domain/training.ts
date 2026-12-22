@@ -188,6 +188,9 @@ export const BLOCK_MIN_SESSIONS = 2
  * KYDON-Regel, nicht wissenschaftlich geprüft. Je Trainingstag zählt der
  * beste e1RM. «up» und «down» gibt es erst, wenn die Mittel weiter
  * auseinanderliegen als die eigene Nachweisgrenze — sonst «within_noise».
+ * Benachbarte Tage hängen zusammen (Tagesform). Deshalb zählen in der Grenze
+ * je Block höchstens {@link MIN_POINTS_FOR_ERROR} Tage, und es gilt die grössere
+ * von zwei Streuungen: aus Folgedifferenzen oder um das Mittel.
  * Das ist eine Beschreibung, keine Diagnose.
  */
 export function blockCompare(
@@ -222,8 +225,12 @@ export function blockCompare(
   const current = mean([...cur.values()])
   const previous = mean(before)
   const delta = (current - previous) / previous
-  // Gleiche Regel wie change.ts: eigene Streuung, mindestens eine Wiederholung (Epley: 1/30). Tage statt Einheiten, damit zwei Einheiten am selben Tag nicht doppelt zählen.
-  const limit = detectionLimit(ownScatter(before), before.length, previous / 30, cur.size)!
+  // Nachweisgrenze wie change.ts, mindestens eine Wiederholung (Epley: 1/30). Tage statt Einheiten, damit zwei Einheiten am selben Tag nicht doppelt zählen.
+  // Folgedifferenzen unterschätzen die Streuung, wenn Tage zusammenhängen, darum auch die Standardabweichung (df = n − 1).
+  const plain = { sd: Math.sqrt(before.reduce((a, v) => a + (v - previous) ** 2, 0) / (before.length - 1)), df: before.length - 1 }
+  const limit = Math.max(
+    ...[ownScatter(before), plain].map((s) => detectionLimit(s, Math.min(before.length, MIN_POINTS_FOR_ERROR), previous / 30, Math.min(cur.size, MIN_POINTS_FOR_ERROR))!),
+  )
   const verdict: BlockVerdict = Math.abs(current - previous) <= limit * (1 + 1e-9) ? 'within_noise' : delta > 0 ? 'up' : 'down'
   return { verdict, deltaPercent: delta * 100, current, previous }
 }
