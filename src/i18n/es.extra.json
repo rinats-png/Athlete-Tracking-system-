@@ -685,7 +685,6 @@
     "export": "Exportar",
     "import": "Importar",
     "importFailed": "El archivo no pudo leerse.",
-    "loadDemo": "Cargar datos de demo",
     "reset": "Borrar todos los datos",
     "resetConfirm": "¿Borrar todo de verdad?",
     "resetYes": "Sí, borrar",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "Las versiones difieren en otros detalles.",
     "status": {
       "synced": "Todo sincronizado",
+      "removal": "Tu revocación aún no se ha aplicado del todo",
       "working": "Sincronizando …",
       "never": "Aún sin sincronizar",
       "pending_one": "Un cambio espera la sincronización",
@@ -4725,8 +4725,12 @@
       "conflicts_one": "Una entrada necesita tu decisión",
       "conflicts_other": "{{count}} entradas necesitan tu decisión"
     },
+    "removalOpen": "En tu cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en la próxima sincronización y sigue intentándolo hasta que el servidor lo confirme.",
+    "removalTeam": "En tu propia cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en cuanto este dispositivo vuelva a trabajar con tus propios datos y no con los de tu equipo.",
     "unsent_one": "El {{date}} este dispositivo cambió a otros datos. Una entrada aún no se había sincronizado. Solo está aquí: guárdala como archivo para poder importarla en los datos anteriores.",
     "unsent_other": "El {{date}} este dispositivo cambió a otros datos. {{count}} entradas aún no se habían sincronizado. Solo están aquí: guárdalas como archivo para poder importarlas en los datos anteriores.",
+    "unsentDeleted_one": "{{name}} se eliminó en otro dispositivo y se quitó de aquí el {{date}}. Una entrada solo estaba en este dispositivo. Guárdala como archivo si quieres conservarla.",
+    "unsentDeleted_other": "{{name}} se eliminó en otro dispositivo y se quitó de aquí el {{date}}. {{count}} entradas solo estaban en este dispositivo. Guárdalas como archivo si quieres conservarlas.",
     "unsentSave": "Guardar como archivo",
     "unsentDrop": "Descartar",
     "unsentAsk": "¿Descartar de verdad? No se puede deshacer.",

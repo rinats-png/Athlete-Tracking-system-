@@ -685,7 +685,6 @@
     "export": "Exportera",
     "import": "Importera",
     "importFailed": "Filen kunde inte läsas.",
-    "loadDemo": "Ladda demodata",
     "reset": "Radera alla data",
     "resetConfirm": "Verkligen radera allt?",
     "resetYes": "Ja, radera",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "Versionerna skiljer sig åt i fler detaljer.",
     "status": {
       "synced": "Allt är synkroniserat",
+      "removal": "Ditt återkallande är inte helt genomfört än",
       "working": "Synkroniserar …",
       "never": "Aldrig synkroniserat",
       "pending_one": "En ändring väntar på synkronisering",
@@ -4725,8 +4725,12 @@
       "conflicts_one": "En post behöver ditt beslut",
       "conflicts_other": "{{count}} poster behöver ditt beslut"
     },
+    "removalOpen": "I ditt konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem vid nästa synkronisering och försöker igen tills servern bekräftar det.",
+    "removalTeam": "I ditt eget konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem så snart den här enheten arbetar med dina egna data igen i stället för teamets.",
     "unsent_one": "Den {{date}} bytte den här enheten till andra data. En post var ännu inte synkroniserad. Den finns bara här: spara den som fil, så kan den importeras i de tidigare uppgifterna.",
     "unsent_other": "Den {{date}} bytte den här enheten till andra data. {{count}} poster var ännu inte synkroniserade. De finns bara här: spara dem som fil, så kan de importeras i de tidigare uppgifterna.",
+    "unsentDeleted_one": "{{name}} togs bort på en annan enhet och även här den {{date}}. En post fanns bara på den här enheten. Spara den som fil om du vill behålla den.",
+    "unsentDeleted_other": "{{name}} togs bort på en annan enhet och även här den {{date}}. {{count}} poster fanns bara på den här enheten. Spara dem som fil om du vill behålla dem.",
     "unsentSave": "Spara som fil",
     "unsentDrop": "Kasta",
     "unsentAsk": "Vill du verkligen kasta? Det går inte att ångra.",

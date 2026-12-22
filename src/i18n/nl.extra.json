@@ -685,7 +685,6 @@
     "export": "Exporteren",
     "import": "Importeren",
     "importFailed": "Het bestand kon niet worden gelezen.",
-    "loadDemo": "Demodata laden",
     "reset": "Alle gegevens verwijderen",
     "resetConfirm": "Werkelijk alles verwijderen?",
     "resetYes": "Ja, verwijderen",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "De versies verschillen in verdere details.",
     "status": {
       "synced": "Alles gesynchroniseerd",
+      "removal": "Je intrekking is nog niet helemaal verwerkt",
       "working": "Synchroniseert …",
       "never": "Nog nooit gesynchroniseerd",
       "pending_one": "Eén wijziging wacht op synchronisatie",
@@ -4725,8 +4725,12 @@
       "conflicts_one": "Eén item vraagt om je beslissing",
       "conflicts_other": "{{count}} items vragen om je beslissing"
     },
+    "removalOpen": "In je account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze bij de volgende synchronisatie en blijft het proberen tot de server het bevestigt.",
+    "removalTeam": "In je eigen account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze zodra dit apparaat weer met je eigen gegevens werkt in plaats van die van je team.",
     "unsent_one": "Op {{date}} is dit apparaat overgegaan op andere gegevens. Eén item was nog niet gesynchroniseerd. Het staat alleen hier: sla het op als bestand, dan kan het in de vorige gegevens worden geïmporteerd.",
     "unsent_other": "Op {{date}} is dit apparaat overgegaan op andere gegevens. {{count}} items waren nog niet gesynchroniseerd. Ze staan alleen hier: sla ze op als bestand, dan kunnen ze in de vorige gegevens worden geïmporteerd.",
+    "unsentDeleted_one": "{{name}} is op een ander apparaat verwijderd en op {{date}} ook hier. Eén item stond alleen op dit apparaat. Sla het op als bestand als je het wilt bewaren.",
+    "unsentDeleted_other": "{{name}} is op een ander apparaat verwijderd en op {{date}} ook hier. {{count}} items stonden alleen op dit apparaat. Sla ze op als bestand als je ze wilt bewaren.",
     "unsentSave": "Opslaan als bestand",
     "unsentDrop": "Verwijderen",
     "unsentAsk": "Echt verwijderen? Dit kan niet ongedaan worden gemaakt.",

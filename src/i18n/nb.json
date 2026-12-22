@@ -2289,9 +2289,11 @@
     "open": "Til synkronisering",
     "unreadable": "En del av dataene i kontoen din kunne ikke leses og mangler på denne enheten. Den ligger uendret der; alt annet er synkronisert.",
     "newerVersion": "I kontoen ligger data fra en nyere KYDON-versjon. De forblir urørt. Oppdater appen for å se dem her.",
+    "storageFull": "Det er for lite minne på denne enheten til å synkronisere. Ingenting går tapt her, men nye oppføringer når ikke kontoen. Sikkerhetskopier dataene dine i profilen, og frigjør plass.",
     "plans": "To treningsplaner pågår samtidig. Begge er beholdt — velg hvilken som fortsetter.",
     "openPlans": "Til planene",
-    "unsent": "Da dataene byttet, var noen oppføringer ikke synkronisert. De er lagret på denne enheten."
+    "unsent": "Da dataene byttet, var noen oppføringer ikke synkronisert. De er lagret på denne enheten.",
+    "unsentDeleted": "En utøver ble slettet på en annen enhet. Data som bare fantes her, er lagret på denne enheten."
   },
   "quickStart": {
     "title": "Kom i gang nå — uten plan",

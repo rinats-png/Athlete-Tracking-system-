@@ -206,7 +206,8 @@ function joinInsights(a: Insight[], b: Insight[]): Insight[] {
     const own = out.get(s.key)
     if (!own) out.set(s.key, s)
     else if (hashOf(own) !== hashOf(s)) {
-      const lead = own.lastSeenAt >= s.lastSeenAt ? own : s
+      // Bei gleicher Zeit darf nicht zählen, welche Seite die eigene ist.
+      const lead = own.lastSeenAt !== s.lastSeenAt ? (own.lastSeenAt > s.lastSeenAt ? own : s) : own.ruleVersion >= s.ruleVersion ? own : s
       out.set(s.key, {
         ...lead,
         firstSeenAt: own.firstSeenAt < s.firstSeenAt ? own.firstSeenAt : s.firstSeenAt,

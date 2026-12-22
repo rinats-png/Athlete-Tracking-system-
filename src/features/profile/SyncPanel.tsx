@@ -12,6 +12,7 @@ import type { Choice, Conflict } from '@/domain/syncMerge'
 import { UnsentCopies } from './UnsentCopies'
 import { ConflictList } from './ConflictList'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
+import { onSensitiveConsentChange, removalOpen } from '@/lib/sensitiveConsent'
 
 /**
  * Der Abgleich mit dem Konto.
@@ -44,6 +45,7 @@ export function SyncPanel() {
   const [conflicts, setConflicts] = useState(readConflicts)
   const [online, setOnline] = useState(() => navigator.onLine)
   const pending = useMemo(() => countPending(store), [store, state])
+  const [removal, setRemoval] = useState(removalOpen)
   const [confirming, setConfirming] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -63,9 +65,11 @@ export function SyncPanel() {
       onSyncStateChange(() => {
         setState(readSyncState())
         setConflicts(readConflicts())
+        setRemoval(removalOpen())
       }),
     [],
   )
+  useEffect(() => onSensitiveConsentChange(() => setRemoval(removalOpen())), [])
   useEffect(() => {
     const update = () => setOnline(navigator.onLine)
     window.addEventListener('online', update)
@@ -119,7 +123,7 @@ export function SyncPanel() {
   }
 
   // Eine Zeile, die sagt, woran man ist — das Dringendste zuerst.
-  const status = busy ? 'working' : conflicts.length > 0 ? 'conflicts' : !online ? 'offline' : state.lastSyncedAt == null ? 'never' : pending > 0 ? 'pending' : 'synced'
+  const status = busy ? 'working' : conflicts.length > 0 ? 'conflicts' : !online ? 'offline' : state.lastSyncedAt == null ? 'never' : removal ? 'removal' : pending > 0 ? 'pending' : 'synced'
   const frozenAt = state.lastSyncedAt ? formatDate(state.lastSyncedAt, locale) : null
 
   return (
@@ -152,6 +156,7 @@ export function SyncPanel() {
             <p className="font-medium" role="status" data-testid="sync-status" data-state={status} data-pending={pending}>
               {t(`sync.status.${status}`, { count: status === 'conflicts' ? conflicts.length : pending })}
             </p>
+            {removal && <p className="text-ink-secondary" data-testid="sync-removal">{t(removal === 'team' ? 'sync.removalTeam' : 'sync.removalOpen')}</p>}
             {state.lastSyncedAt && <p className="readout text-ink-secondary">{t('sync.last', { date: formatDate(state.lastSyncedAt, locale) })}</p>}
             <p className="text-[12px] text-ink-muted">{t('sync.auto')}</p>
 
@@ -159,6 +164,7 @@ export function SyncPanel() {
             {report?.reason === 'unreadable' && <p className="text-ink-secondary" data-testid="sync-unreadable">{t('syncAttention.unreadable')}</p>}
             {report?.reason === 'not_signed_in' && <p className="text-ink-secondary" data-testid="sync-signed-out">{t('sync.signedOut')}</p>}
             {report?.reason === 'unknown' && <p className="text-ink-secondary" data-testid="sync-failed" role="status">{t('sync.failed')}</p>}
+            {report?.reason === 'storage_full' && <p className="text-ink-secondary" data-testid="sync-storage-full" role="status">{t('syncAttention.storageFull')}</p>}
             {report?.reason === 'newer_version' && <p className="text-ink-secondary">{t('storage.newerTitle')}</p>}
             {report?.reason === 'other_account' && <p className="text-ink-secondary">{t('syncAttention.otherAccount')}</p>}
             {report && report.reason == null && (

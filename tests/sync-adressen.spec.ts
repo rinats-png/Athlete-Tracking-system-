@@ -50,6 +50,8 @@ for (const n of [250, 1050]) {
     server.consentOf(USER, false)
     expect(await a.sync()).toMatchObject({ ok: true, reason: null })
     expect(pulse(server)).toBe(0)
+    expect(a.k.removalOpen()).toBeNull()
+    expect(server.consent[0].cleared_withdrawal).toBe(server.consent[0].withdrawn_at)
     // Das Gerät behält sie.
     expect(a.data.athletes.filter((x) => x.profile.restingHr === 50)).toHaveLength(n)
     expect(server.longestUrl).toBeLessThan(LIMIT)
@@ -93,4 +95,69 @@ test('scheitert eine Gruppe, gilt der ganze Lauf als gescheitert und nichts als 
   }
   expect((await a.sync()).ok).toBe(true)
   expect(a.data.athletes).toHaveLength(251)
+})
+
+test('ein Widerruf gilt erst als umgesetzt, wenn der Server jede Löschung bestätigt hat', async () => {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const a = await Geraet.neu(server, storeOf(...crowd(30)))
+  await a.sync()
+  server.consentOf(USER, false)
+  // Mitten im Räumen scheitert ein Schreibvorgang; beim nächsten Mal das Festhalten.
+  let n = 0
+  a.plan = (_n, method) => (method === 'PATCH' && ++n === 12 ? 500 : undefined)
+  expect(await a.sync()).toMatchObject({ ok: false, reason: 'unknown' })
+  expect(pulse(server)).toBeGreaterThan(0)
+  expect(a.k.removalOpen()).toBe('own')
+  a.plan = (_n, method, url) => (method === 'PATCH' && url.includes('sensitive_consents') ? 500 : undefined)
+  expect(await a.sync()).toMatchObject({ ok: false, reason: 'unknown' })
+  expect(a.k.removalOpen()).toBe('own')
+  a.plan = null
+  expect((await a.sync()).ok).toBe(true)
+  expect(pulse(server)).toBe(0)
+  expect(a.k.removalOpen()).toBeNull()
+})
+
+test('auch der zweite Widerruf bleibt auf einem Gerät offen, das den ersten schon umgesetzt hat', async () => {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const a = await Geraet.neu(server, storeOf(...crowd(2)))
+  await a.sync()
+  server.consentOf(USER, false)
+  await a.sync()
+  expect(a.k.removalOpen()).toBeNull()
+  // Auf einem anderen Gerät wieder eingewilligt, eingetragen und erneut widerrufen.
+  server.consentOf(USER, true)
+  const b = await Geraet.neu(server)
+  await b.sync()
+  b.edit(uuid(0), (x) => ({ profile: { ...x.profile, restingHr: 61 } }))
+  expect((await b.sync()).ok).toBe(true)
+  expect(pulse(server)).toBe(1)
+  await new Promise((done) => setTimeout(done, 5))
+  server.consentOf(USER, false)
+  a.plan = (_n, method, url) => (method === 'PATCH' && url.includes('athlete_documents') ? 500 : undefined)
+  expect(await a.sync()).toMatchObject({ ok: false, reason: 'unknown' })
+  expect(a.k.removalOpen()).toBe('own')
+  a.plan = null
+  expect((await a.sync()).ok).toBe(true)
+  expect(pulse(server)).toBe(0)
+  expect(a.k.removalOpen()).toBeNull()
+})
+
+test('auch was der Lauf nicht anfassen darf, weil jemand entscheiden muss, verliert nach dem Widerruf seine Gesundheitsangaben', async () => {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich'), ...crowd(2)))
+  await a.sync()
+  const b = await Geraet.neu(server)
+  await b.sync()
+  // Hier gelöscht, dort danach geändert: eine Rückfrage, und das Dokument bleibt im Konto stehen.
+  a.removeAthlete(uuid(0))
+  b.edit(uuid(0), () => ({ notes: 'später geändert' }))
+  await b.sync()
+  server.consentOf(USER, false)
+  expect((await a.sync()).conflicts).toEqual([uuid(0)])
+  expect(pulse(server)).toBe(0)
+  expect(a.k.removalOpen()).toBeNull()
+  expect((server.documents.find((d) => d.athlete_id === uuid(0))!.document as StoredAthlete).notes).toBe('später geändert')
 })

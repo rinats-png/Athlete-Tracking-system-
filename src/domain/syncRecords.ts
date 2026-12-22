@@ -209,11 +209,20 @@ export const DELETIONS_KEEP = 2000
 
 export const markKey = (m: { area: string; id: string }): string => `${m.area}/${m.id}`
 
-/** Der Zähler entscheidet, nicht die Uhr; bei Gleichstand gilt die Löschung. */
+/**
+ * Der Zähler entscheidet, nicht die Uhr; bei Gleichstand gilt die Löschung.
+ *
+ * Haben zwei Geräte denselben Eintrag gelöscht, unterscheiden sich die Marken
+ * nur noch im Zeitpunkt. Welcher bleibt, ist einerlei — aber beide Seiten
+ * müssen denselben wählen, sonst schreibt jeder Lauf seine Marke zurück und
+ * kein Gerät kommt zur Ruhe. Deshalb darf nie zählen, welche Marke «die
+ * eigene» ist.
+ */
 export function newerMark(a: DeletionMark | undefined, b: DeletionMark | undefined): DeletionMark | undefined {
   if (!a || !b) return a ?? b
   if (a.n !== b.n) return a.n > b.n ? a : b
-  return a.gone ? a : b
+  if (a.gone !== b.gone) return a.gone ? a : b
+  return a.at >= b.at ? a : b
 }
 
 export function packMarks(marks: Iterable<DeletionMark>): DeletionMark[] {

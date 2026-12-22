@@ -685,7 +685,6 @@
     "export": "Eksportér",
     "import": "Importér",
     "importFailed": "Filen kunne ikke læses.",
-    "loadDemo": "Indlæs demodata",
     "reset": "Slet alle data",
     "resetConfirm": "Vil du virkelig slette alt?",
     "resetYes": "Ja, slet",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "Versionerne adskiller sig i flere detaljer.",
     "status": {
       "synced": "Alt er synkroniseret",
+      "removal": "Din tilbagetrækning er endnu ikke helt gennemført",
       "working": "Synkroniserer …",
       "never": "Endnu aldrig synkroniseret",
       "pending_one": "Én ændring venter på synkronisering",
@@ -4725,8 +4725,12 @@
       "conflicts_one": "Én post kræver din beslutning",
       "conflicts_other": "{{count}} poster kræver din beslutning"
     },
+    "removalOpen": "Der kan stadig ligge helbredsrelaterede oplysninger i din konto. KYDON fjerner dem ved næste synkronisering og prøver igen, indtil serveren bekræfter det.",
+    "removalTeam": "Der kan stadig ligge helbredsrelaterede oplysninger i din egen konto. KYDON fjerner dem, så snart denne enhed igen arbejder med dine egne data i stedet for holdets.",
     "unsent_one": "Den {{date}} skiftede denne enhed til andre data. Én post var endnu ikke synkroniseret. Den findes kun her: Gem den som fil, så kan den importeres i de tidligere data.",
     "unsent_other": "Den {{date}} skiftede denne enhed til andre data. {{count}} poster var endnu ikke synkroniseret. De findes kun her: Gem dem som fil, så kan de importeres i de tidligere data.",
+    "unsentDeleted_one": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. Én post fandtes kun på denne enhed. Gem den som fil, hvis du vil beholde den.",
+    "unsentDeleted_other": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. {{count}} poster fandtes kun på denne enhed. Gem dem som fil, hvis du vil beholde dem.",
     "unsentSave": "Gem som fil",
     "unsentDrop": "Kassér",
     "unsentAsk": "Vil du virkelig kassere? Det kan ikke fortrydes.",

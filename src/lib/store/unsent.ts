@@ -3,8 +3,9 @@ import { STORAGE_PREFIX } from './migrateStorage'
 import { dropSnapshot, readSnapshot, writeSnapshot } from './backup'
 
 /**
- * Ungesendetes, das beim Wechsel des Bestands auf diesem Gerät gesichert
- * wurde (`domain/unsent.ts`). Der Inhalt liegt in IndexedDB, hier steht nur,
+ * Ungesendetes, das auf diesem Gerät gesichert wurde, bevor es dort nicht mehr
+ * stünde (`domain/unsent.ts`): beim Wechsel des Bestands, oder weil ein anderes
+ * Gerät den Athleten gelöscht hat. Der Inhalt liegt in IndexedDB, hier steht nur,
  * dass es ihn gibt. Er wird nie abgeglichen: als Datei speichern oder
  * verwerfen entscheidet der Mensch, für den er gesichert wurde.
  */
@@ -15,6 +16,8 @@ export interface UnsentCopy {
   user: string
   /** Fingerabdruck des Kontos, zu dem der Bestand gehört (für die Datei). */
   owner: string
+  /** Anderswo gelöscht: wer, und der Fingerabdruck des gesicherten Stands — ein zweiter Anlauf legt nichts doppelt ab. */
+  deleted?: { id: string; name: string; print: string }
 }
 
 const KEY = `${STORAGE_PREFIX}unsent.v1`

@@ -2289,9 +2289,11 @@
     "open": "Ir a la sincronización",
     "unreadable": "Una parte de los datos de tu cuenta no se pudo leer y falta en este dispositivo. Allí sigue intacta; todo lo demás está sincronizado.",
     "newerVersion": "Tu cuenta contiene datos de una versión más nueva de KYDON. Quedan intactos. Actualiza la app para verlos aquí.",
+    "storageFull": "No hay suficiente memoria en este dispositivo para sincronizar. Aquí no se pierde nada, pero lo nuevo no llega a tu cuenta. Guarda una copia de tus datos en el perfil y libera espacio.",
     "plans": "Hay dos planes de entrenamiento en curso a la vez. Se conservan ambos: elige cuál continúa.",
     "openPlans": "Ir a los planes",
-    "unsent": "Al cambiar los datos había entradas sin sincronizar. Están guardadas en este dispositivo."
+    "unsent": "Al cambiar los datos había entradas sin sincronizar. Están guardadas en este dispositivo.",
+    "unsentDeleted": "Se eliminó un atleta en otro dispositivo. Los datos que solo estaban aquí están guardados en este dispositivo."
   },
   "quickStart": {
     "title": "Empieza ya — sin plan",

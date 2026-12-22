@@ -2,6 +2,7 @@ import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { ageAt } from '@/domain/age'
 import { getTest } from '@/data/testCatalog'
 import { CURRENT_SCHEMA_VERSION, newId } from '@/lib/store/localStore'
+import { DEMO_ATHLETE } from '@/lib/store/placeholder'
 import type {
   AthleteData,
   StoredAssessment,
@@ -511,10 +512,10 @@ export function buildDemoData(): StoredData {
     branding: { organisation: '', logoDataUrl: null, footer: '' },
     lastExportAt: null,
     role: 'solo',
-    activeAthleteId: 'demo-athlete',
+    activeAthleteId: DEMO_ATHLETE,
     athletes: [
       {
-        id: 'demo-athlete',
+        id: DEMO_ATHLETE,
         name: '',
         isSelf: false,
         profile,

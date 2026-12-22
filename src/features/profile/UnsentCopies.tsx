@@ -8,7 +8,10 @@ import { exportData } from '@/lib/store/localStore'
 import { dropUnsent, onUnsentChange, readUnsent, unsentData, type UnsentCopy } from '@/lib/store/unsent'
 import { readSyncOwner } from '@/lib/supabase/syncState'
 
-/** Einträge, die beim Wechsel des Bestands noch nicht im Konto waren: als Datei speichern oder verwerfen. */
+/**
+ * Einträge, die nur auf diesem Gerät standen, als der Bestand wechselte oder
+ * ein anderes Gerät den Athleten löschte: als Datei speichern oder verwerfen.
+ */
 export function UnsentCopies() {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -25,7 +28,11 @@ export function UnsentCopies() {
 
   return copies.map((c) => (
     <div key={c.at} className="space-y-2 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2" data-testid="sync-unsent" data-count={c.count}>
-      <p className="text-ink-secondary">{t('sync.unsent', { count: c.count, date: formatDate(c.at, locale) })}</p>
+      <p className="text-ink-secondary">
+        {c.deleted
+          ? t('sync.unsentDeleted', { count: c.count, date: formatDate(c.at, locale), name: c.deleted.name || t('coach.unnamed') })
+          : t('sync.unsent', { count: c.count, date: formatDate(c.at, locale) })}
+      </p>
       {asking === c.at && <p className="font-medium">{t('sync.unsentAsk')}</p>}
       {failed && <p role="alert" className="text-critical">{t('sync.unsentFailed')}</p>}
       <div className="flex flex-wrap gap-2">

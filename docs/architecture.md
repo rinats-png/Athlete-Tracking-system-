@@ -310,6 +310,7 @@ ein zweiter gebaut.
 | Form und Version der gespeicherten Daten | `src/lib/store/schema.ts` (zod, `MIGRATIONS`) |
 | Abgleich mit dem Server | `src/lib/supabase/sync.ts` (`syncOnce`, `resolveConflict`) |
 | Zwei Stände vergleichen und zusammenführen | `src/domain/syncMerge.ts` (Dokument), `src/domain/syncSeries.ts` (Einträge) |
+| Was gesundheitsnah ist und nur mit Einwilligung abgeglichen wird | `src/domain/sensitiveData.ts`; ob ein Widerruf umgesetzt ist: `removalOpen()` in `src/lib/sensitiveConsent.ts` |
 | Sicherung zurückspielen (Vorschau, Auswahl, rückgängig) | `src/domain/restore.ts` |
 | Welcher Pool (eigener Bestand oder Team) | SQL `my_pool_owner()` / `can_use_pool()` |
 | Zugriff auf Serverdaten | RLS-Richtlinien in `supabase/migrations` |
@@ -411,11 +412,15 @@ SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung; sonst
      bleiben sie auf beiden Seiten, wie sie sind — weder gesendet noch gelöscht
      (sensitiveRule, docs/datenschutz-art9-abgleich.md)
+     Widerruf: einmal räumen, nachlesen, auf dem Server festhalten
+     (cleared_withdrawal); bis dahin gilt der Lauf als gescheitert
   →  rpc('my_pool_owner')  (Pool wechseln? Ungesendetes sichern, dann lokalen
      Bestand ersetzen; aus dem eigenen Konto heraus vorher alles hochschicken)
   →  sync_revisions, Köpfe, geänderte Dokumente, Zeilen über dem Lesestand holen
+     (Kennungen in Gruppen: jede Adresse unter 4000 Zeichen)
   →  Drei-Wege-Vergleich und saveData() in einem Zug (SyncTarget.write)
-  →  gemeinsamen Stand speichern (kydon.sync.base.v1)
+  →  gemeinsamen Stand speichern (kydon.sync.base.v1); passt er nicht in den
+     Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis
   →  schreiben: Grabsteine, Dokumente (.eq('revision', erwartet)), push_series
        ↳ jemand war schneller → von vorn, nichts überschrieben
   →  kydon.sync.v1 aktualisiert

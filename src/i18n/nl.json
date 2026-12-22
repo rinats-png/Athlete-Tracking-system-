@@ -2289,9 +2289,11 @@
     "open": "Naar synchronisatie",
     "unreadable": "Een deel van je gegevens in je account kon niet worden gelezen en ontbreekt op dit apparaat. Het staat daar ongewijzigd; al het andere is gesynchroniseerd.",
     "newerVersion": "In je account staan gegevens uit een nieuwere KYDON-versie. Die blijven onaangeroerd. Werk de app bij om ze hier te zien.",
+    "storageFull": "Er is te weinig opslagruimte op dit apparaat om te synchroniseren. Hier gaat niets verloren, maar nieuwe items komen niet in je account. Maak in je profiel een back-up van je gegevens en maak ruimte vrij.",
     "plans": "Er lopen twee trainingsplannen tegelijk. Beide zijn bewaard — kies welk plan doorloopt.",
     "openPlans": "Naar de plannen",
-    "unsent": "Bij het wisselen van gegevens waren er items nog niet gesynchroniseerd. Ze zijn op dit apparaat bewaard."
+    "unsent": "Bij het wisselen van gegevens waren er items nog niet gesynchroniseerd. Ze zijn op dit apparaat bewaard.",
+    "unsentDeleted": "Een atleet is op een ander apparaat verwijderd. Gegevens die alleen hier stonden, zijn op dit apparaat bewaard."
   },
   "quickStart": {
     "title": "Meteen beginnen — zonder plan",

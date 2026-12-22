@@ -685,7 +685,6 @@
     "export": "Export",
     "import": "Import",
     "importFailed": "The file could not be read.",
-    "loadDemo": "Load demo data",
     "reset": "Delete all data",
     "resetConfirm": "Really delete everything?",
     "resetYes": "Yes, delete",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "The versions differ in further details.",
     "status": {
       "synced": "Everything synced",
+      "removal": "Your withdrawal is not fully carried out yet",
       "working": "Syncing …",
       "never": "Never synced yet",
       "pending_one": "One change is waiting to sync",
@@ -4725,8 +4725,12 @@
       "conflicts_one": "One entry needs your decision",
       "conflicts_other": "{{count}} entries need your decision"
     },
+    "removalOpen": "Your account may still hold health-related data. KYDON removes it with the next sync and keeps trying until the server confirms it.",
+    "removalTeam": "Your own account may still hold health-related data. KYDON removes it as soon as this device works with your own data again instead of your team’s.",
     "unsent_one": "On {{date}} this device switched to different data. One entry had not been synced yet. It exists only here: save it as a file, then it can be imported into the previous data.",
     "unsent_other": "On {{date}} this device switched to different data. {{count}} entries had not been synced yet. They exist only here: save them as a file, then they can be imported into the previous data.",
+    "unsentDeleted_one": "{{name}} was deleted on another device and removed here on {{date}}. One entry existed only on this device. Save it as a file if you want to keep it.",
+    "unsentDeleted_other": "{{name}} was deleted on another device and removed here on {{date}}. {{count}} entries existed only on this device. Save them as a file if you want to keep them.",
     "unsentSave": "Save as file",
     "unsentDrop": "Discard",
     "unsentAsk": "Really discard? This cannot be undone.",
