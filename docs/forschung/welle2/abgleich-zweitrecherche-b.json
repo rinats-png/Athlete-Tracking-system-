@@ -1,29 +1,29 @@
 {
  "stand": "2026-12-22",
  "hinweis": "Abgleich unserer 96 Tests ohne passende Quelle mit einer unabhängigen Zweitrecherche. Zwei getrennte KI-Lesungen am Original, abschließendes Urteil. Freigegeben oder eingebaut ist damit nichts. Aus der Zweitrecherche (in der Tabelle «Paket») selbst ist nichts übernommen.",
- "beurteilt": 84,
+ "beurteilt": 96,
  "von": 96,
  "zaehlung": {
   "verhaeltnis": {
-   "neue_quelle": 58,
-   "gleiche_quelle": 22,
+   "neue_quelle": 68,
+   "gleiche_quelle": 24,
    "widersprechendes_urteil": 4
   },
   "einstufung_paketquelle": {
-   "nur_methode": 29,
-   "nur_einordnung": 27,
-   "blockiert": 26,
+   "blockiert": 32,
+   "nur_methode": 32,
+   "nur_einordnung": 30,
    "eigene_variante": 2
   },
   "einstufung_gesamt": {
-   "nur_einordnung": 45,
+   "nur_einordnung": 56,
    "nur_methode": 18,
-   "eigene_variante": 11,
+   "eigene_variante": 12,
    "blockiert": 7,
    "direkt": 3
   },
   "geaenderte_urteile": 1,
-  "fehler_in_der_zweitrecherche": 13
+  "fehler_in_der_zweitrecherche": 23
  },
  "tests": [
   {
@@ -3160,6 +3160,428 @@
    "lesungen_einig": true
   },
   {
+   "test": "margaria_kalamen_stair",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Development of a Modified Margaria-Kalamen Anaerobic Power Test for American Football Athletes",
+     "autoren": "Hetzler u. a.",
+     "jahr": 2010,
+     "doi": "10.1519/jsc.0b013e3181b2ba42",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19996779/",
+     "gelesen": "abstract",
+     "population": "Division-I-A-Football, 20,2 ± 1,8 J.",
+     "n": "58 (34 im Retest), auf drei Positionsgruppen verteilt; Gruppengrößen nicht im Abstract",
+     "kennzahl": "Spitzenleistung W Mittel±SD; ICC, SEM",
+     "protokollvergleich": "Abgewandelter Football-Treppentest: 20 Stufen, 3,12 m Höhendifferenz, 25 Versuche mit 30–40 s Pause | Gegen App: nein (andere Stufenzahl, Höhe, Versuchszahl)",
+     "lizenz": "keine freie Lizenz (Verlag)",
+     "lizenz_fundstelle": "Crossref ohne Lizenz; OpenAlex closed"
+    },
+    {
+     "titel": "What performance characteristics determine elite versus nonelite athletes in the same sport?",
+     "autoren": "Lorenz u. a.",
+     "jahr": 2013,
+     "doi": "10.1177/1941738113479763",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3806174/",
+     "gelesen": "teilweise",
+     "population": "–",
+     "n": "–",
+     "kennzahl": "keine",
+     "protokollvergleich": "Übersichtsarbeit; erwähnt nur den klassischen Test (12 Stufen, 3 je Schritt) in einem Satz | Gegen App: nein",
+     "lizenz": "frei zugänglich, Lizenz nicht festgestellt",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenzfeld"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquelle: Verlagsartikel ohne freie Lizenz, nur Abstract lesbar.",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Der Football-Test nutzt 20 Stufen und viele Wiederholungen, die App misst Stufe 3 bis 9; die drei Positionsgruppen teilen sich 58 Personen. Unsere freien Quellen beschreiben Anlauf und Stufen nicht. Es bleibt beim Eigenvergleich.",
+   "fehler_im_paket": [
+    {
+     "stelle": "url2 (PMC3806174)",
+     "paket_sagt": "Zweiter Link zum Test, ohne Erläuterung",
+     "original_sagt": "Übersichtsarbeit zu Leistungsmerkmalen; der Test kommt in einem Satz vor, ohne Werte und ohne das abgewandelte Protokoll",
+     "fundstelle": "PMC3806174, Volltext",
+     "art": "unpassender Zweitlink"
+    }
+   ],
+   "wir_weiter": "Zwei CC-BY-Arbeiten mit Leistungswerten (Protokoll unbeschrieben) und eine Feuerwehrstudie; Hetzler 2010 steht bereits im Register.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Tatsachen gleich, Einstufung verschieden (Erst nur_einordnung, Zweit blockiert); wegen fehlender freier Lizenz blockiert."
+  },
+  {
+   "test": "swim_100m",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers",
+     "autoren": "Born u. a.",
+     "jahr": 2022,
+     "doi": "10.1038/s41598-022-13837-3",
+     "url": "https://doi.org/10.1038/s41598-022-13837-3",
+     "gelesen": "voll in der Zweitlesung (Artikeltext, Aufbau der Ergänzungsdatei); keine Zeiten ausgelesen",
+     "population": "Wettkampfschwimmer, nach Geschlecht und Alter",
+     "n": "je Altersklasse nicht berichtet (laut unserem Dossier)",
+     "kennzahl": "Perzentile",
+     "protokollvergleich": "Wettkampf-Jahresbestzeiten auf der 25-m-Bahn. App: eigener Testlauf, Bahnlänge nur als Notiz.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref-Lizenz"
+    },
+    {
+     "titel": "Multigenerational performance development of male and female top-elite swimmers – A global study of the 100 m freestyle event",
+     "autoren": "Post u. a.",
+     "jahr": 2020,
+     "doi": "10.1111/sms.13599",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7028091/",
+     "gelesen": "voll in der Zweitlesung",
+     "population": "internationale Wettkampfschwimmer 12–26 J. bzw. 12–24 J.",
+     "n": "1305 m, 1841 w",
+     "kennzahl": "relative Saisonbestzeit je Leistungsgruppe",
+     "protokollvergleich": "Saisonbestzeiten 100 m Freistil Langbahn, relativ zum Weltrekord | Gegen App: nein",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "lizenz_fundstelle": "Lizenztext im PMC-Volltext und Crossref"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Wettkampfzeiten sind keine Testwerte; n je Altersklasse steht nicht im Artikel. Post 2020 ist Langbahn, relativ zum Weltrekord und CC BY-NC-ND. Eine eigene Variante «Wettkampfergebnis, 25-m-Bahn» bleibt ein offener Betreiberentscheid.",
+   "fehler_im_paket": [
+    {
+     "stelle": "url2 (PMC7028091)",
+     "paket_sagt": "Zweiter Link ohne Titel und ohne Lizenzhinweis; der Text erwähnt nur allgemein eine Analyse von Spitzenkarrieren auf der Langbahn",
+     "original_sagt": "Andere Studie (Post 2020): 100 m Freistil Langbahn, CC BY-NC-ND 4.0, also nicht frei übernehmbar",
+     "fundstelle": "PMC7028091, Methode und Lizenzvermerk",
+     "art": "unpassender Zweitlink, Lizenz nicht genannt"
+    }
+   ],
+   "wir_weiter": "Dieselbe Hauptquelle war schon erfasst, samt fehlendem n je Altersklasse und offener Trennung von Test und Wettkampf.",
+   "lesungen_einig": true,
+   "pruefnotiz": "Keine Schwimmzeiten gerechnet oder übernommen (andere Sitzung)."
+  },
+  {
+   "test": "swim_50m",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers",
+     "autoren": "Born u. a.",
+     "jahr": 2022,
+     "doi": "10.1038/s41598-022-13837-3",
+     "url": "https://doi.org/10.1038/s41598-022-13837-3",
+     "gelesen": "voll in der Zweitlesung (Artikeltext, Aufbau der Ergänzungsdatei); keine Zeiten ausgelesen",
+     "population": "Wettkampfschwimmer, nach Geschlecht und Alter",
+     "n": "je Altersklasse nicht berichtet (laut unserem Dossier)",
+     "kennzahl": "Perzentile",
+     "protokollvergleich": "Wettkampf-Jahresbestzeiten auf der 25-m-Bahn. App: Testlauf oder Wettkampfergebnis, nicht unterscheidbar gespeichert.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref-Lizenz"
+    },
+    {
+     "titel": "Normative data and percentile curves for long-term athlete development in swimming",
+     "autoren": "Born u. a.",
+     "jahr": 2022,
+     "doi": "10.1016/j.jsams.2021.10.002",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34764012/",
+     "gelesen": "abstract",
+     "population": "Wettkampfschwimmer",
+     "n": "169194 Jahresbestzeiten über alle Wettbewerbe",
+     "kennzahl": "Perzentile",
+     "protokollvergleich": "Wettkampfzeiten 50-m-Bahn, nur Schwimmer, die mit 21–26 J. noch aktiv waren | Gegen App: nein",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "lizenz_fundstelle": "Europe PMC Lizenzfeld"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Wettkampfzeiten sind keine Testwerte, n je Altersklasse fehlt. Die Langbahnarbeit ist CC BY-NC-ND und nur im Abstract gelesen. Die mögliche Wettkampfvariante bleibt ein Betreiberentscheid.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Beide Arbeiten samt Einschränkungen waren schon erfasst.",
+   "lesungen_einig": true,
+   "pruefnotiz": "Keine Schwimmzeiten gerechnet oder übernommen (andere Sitzung)."
+  },
+  {
+   "test": "swim_incremental",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Monitoring the lactate threshold in world-ranked swimmers",
+     "autoren": "Pyne u. a.",
+     "jahr": 2001,
+     "doi": "10.1097/00005768-200102000-00019",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/11224820/",
+     "gelesen": "abstract",
+     "population": "australische Nationalmannschaft, 20–27 J.",
+     "n": "12 (8 m, 4 w)",
+     "kennzahl": "Geschwindigkeit an der Schwelle, 200-m-Zeit im Verlauf",
+     "protokollvergleich": "7 × 200 m ansteigend, Laktatschwelle rechnerisch. App: Stufen über 100 oder 200 m, Schwellenpace, kein Laktat vorgeschrieben.",
+     "lizenz": "keine freie Lizenz (Verlag)",
+     "lizenz_fundstelle": "Crossref ohne Lizenz; OpenAlex closed"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquelle: Verlagsartikel ohne freie Lizenz, nur Abstract lesbar.",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Zwölf Nationalschwimmer und ein laktatgestütztes Verfahren ergeben keinen Vergleichswert. Unsere freien Quellen berichten andere Kennzahlen.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Freie Studie mit n = 247 (andere Kennzahl) und eine grosse, nicht freie Kaderstudie als Fundstelle.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Tatsachen gleich, Einstufung verschieden (Erst nur_methode, Zweit blockiert)."
+  },
+  {
+   "test": "tethered_swim_30s",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "In-Water and On-Land Swimmers' Symmetry and Force Production",
+     "autoren": "Carvalho u. a.",
+     "jahr": 2019,
+     "doi": "10.3390/ijerph16245018",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950309/",
+     "gelesen": "voll",
+     "population": "Eliteschwimmer, 7 m (20,9 J.), 5 w (19,0 J.)",
+     "n": "12",
+     "kennzahl": "Mittel±SD der Spitzenkraft je Körperseite",
+     "protokollvergleich": "30 s maximal am 5-m-Stahlseil (5,7°), Kraul (n=6) bzw. Rücken (n=6), Lastzelle 100 Hz, Spitzenkräfte je Armzug und Seite | Gegen App: teilweise (30 s Zugleine; Kennzahl ist Mittel der Zugspitzen je Seite, zwei Schwimmarten zusammengefasst)",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenztext im PMC-Volltext"
+    },
+    {
+     "titel": "Biomechanical and bioenergetical evaluation of swimmers using fully-tethered swimming: A qualitative review",
+     "autoren": "Amaro u. a.",
+     "jahr": 2017,
+     "doi": "10.14198/jhse.2017.124.20",
+     "url": "https://cifi2d.fade.up.pt/files/jhsevol12n41346-1360.pdf",
+     "gelesen": "teilweise",
+     "population": "–",
+     "n": "–",
+     "kennzahl": "keine eigenen Werte",
+     "protokollvergleich": "Übersichtsarbeit zum Zugleinenschwimmen | Gegen App: –",
+     "lizenz": "CC BY-NC-ND 3.0",
+     "lizenz_fundstelle": "PDF, letzte Seite (S. 1360)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Zwölf Personen, je Schwimmart sechs, und Kraftspitzen je Körperseite statt der App-Kennzahlen. Keine unserer Quellen hat eine passende Gruppe ab 30.",
+   "fehler_im_paket": [
+    {
+     "stelle": "rechte",
+     "paket_sagt": "«Offen – vor Übernahme klären»",
+     "original_sagt": "Hauptquelle ist CC BY 4.0; die Übersicht unter url2 ist CC BY-NC-ND 3.0 und damit gesperrt",
+     "fundstelle": "PMC6950309, Lizenzabsatz; PDF S. 1360",
+     "art": "Lizenz war feststellbar"
+    },
+    {
+     "stelle": "fund / grenze",
+     "paket_sagt": "Seitengetrennte Mittelwerte, Gruppengrösse nicht genannt",
+     "original_sagt": "12 Personen, sechs Kraul und sechs Rücken",
+     "fundstelle": "PMC6950309, Methode",
+     "art": "Auslassung"
+    }
+   ],
+   "wir_weiter": "Weitere freie Arbeiten und eine Verlässlichkeitsstudie (n = 21, Abstract).",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Tatsachen gleich; Erstlesung stufte nur_methode ein. Weil Gruppenwerte vorliegen, aber zu klein sind: nur_einordnung."
+  },
+  {
+   "test": "reaction_simple_tap",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "To BYOD or not: Are device latencies important for bring-your-own-device (BYOD) smartphone cognitive testing?",
+     "autoren": "Nicosia u. a.",
+     "jahr": 2023,
+     "doi": "10.3758/s13428-022-01925-1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9918597/",
+     "gelesen": "voll in der Zweitlesung",
+     "population": "Geräte",
+     "n": "26 Geräte",
+     "kennzahl": "Latenzen",
+     "protokollvergleich": "Robotermessung der Anzeige- und Touch-Latenz an 26 Smartphones (35–140 ms gesamt) | Gegen App: keine Personenmessung",
+     "lizenz": "keine freie Lizenz (Autorenmanuskript, Springer-TDM)",
+     "lizenz_fundstelle": "Crossref; unser QUELLEN-REGISTER"
+    },
+    {
+     "titel": "Validating the Accuracy of Reaction Time Assessment on Computer-Based Tablet Devices",
+     "autoren": "Schatz u. a.",
+     "jahr": 2015,
+     "doi": "10.1177/1073191114566622",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25612627/",
+     "gelesen": "abstract",
+     "population": "Geräte",
+     "n": "–",
+     "kennzahl": "Zeitfehler in ms je Gerät",
+     "protokollvergleich": "Simulierter Touch, Zeitfehler auf iOS- und Android-Tablets | Gegen App: keine Personenmessung",
+     "lizenz": "keine freie Lizenz (Verlag)",
+     "lizenz_fundstelle": "Crossref; OpenAlex closed"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Arbeiten messen Geräte, nicht Menschen, und stützen die Bindung an dasselbe Gerät. Unsere grossen freien Stichproben nutzen andere Eingabe und anderen Ablauf.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Grosse Personenstichproben sind mit Ausschlussgrund erfasst.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "reaction_choice_tap",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Age and sex differences in reaction time in adulthood: Results from the United Kingdom Health and Lifestyle Survey",
+     "autoren": "Der, Deary",
+     "jahr": 2006,
+     "doi": "10.1037/0882-7974.21.1.62",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16594792/",
+     "gelesen": "abstract",
+     "population": "Erwachsene, britische Bevölkerungserhebung",
+     "n": "7130",
+     "kennzahl": "Altersmodelle für Mittel und Streuung",
+     "protokollvergleich": "Einfach- und Vierfachwahl; Gerät im Abstract nicht beschrieben, Gleichheit mit der App nicht prüfbar.",
+     "lizenz": "keine freie Lizenz (Verlag)",
+     "lizenz_fundstelle": "Crossref ohne Lizenz; OpenAlex closed"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquelle: Verlagsartikel ohne freie Lizenz, nur Abstract; dazu eine veröffentlichte Korrektur mit ungelesenem Inhalt.",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Kein Wert dieser Quelle wird genutzt, solange der Inhalt der Korrektur 10.1037/a0015515 nicht gelesen ist. Auch danach fehlen freie Lizenz und ein Nachweis der gleichen Eingabe. Eigenvergleich am selben Gerät bleibt.",
+   "fehler_im_paket": [
+    {
+     "stelle": "doi / quelle",
+     "paket_sagt": "Quelle ohne Hinweis auf eine Korrektur",
+     "original_sagt": "Zu der Arbeit gibt es eine Korrektur: Psychology and Aging 2009, 24(1), S. 229, 10.1037/a0015515",
+     "fundstelle": "PubMed-Eintrag 16594792 («Erratum in»); Crossref",
+     "art": "Auslassung"
+    }
+   ],
+   "wir_weiter": "Freie Wahlreaktionsdaten (andere Aufgabe) und eine Vier-Feld-Studie mit n = 20 sind erfasst.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Tatsachen gleich, Einstufung verschieden (Erst nur_einordnung, Zweit blockiert).",
+   "korrektur": {
+    "doi": "10.1037/a0015515",
+    "inhalt_gelesen": false,
+    "versuche": [
+     "Verlagsseite über die DOI: HTTP 403",
+     "PsycNet-Eintrag: HTTP 403",
+     "PubMed: kein eigener Eintrag gefunden",
+     "Europe PMC: kein Treffer",
+     "Crossref und OpenAlex: nur Titel, kein Abstract, keine freie Fassung",
+     "Repositorium Glasgow: kein Volltext, kein Hinweis auf den Inhalt",
+     "eine Websuche: ohne Treffer"
+    ],
+    "folge": "Keine Werte aus 10.1037/0882-7974.21.1.62 nutzen. Welche Zahlen die Korrektur betrifft, ist unbekannt."
+   }
+  },
+  {
+   "test": "sprint_40yd",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "The National Football League Scouting Combine From 1999 to 2014: Normative Reference Values and an Examination of Body Mass Normalization Techniques",
+     "autoren": "Nuzzo",
+     "jahr": 2015,
+     "doi": "10.1519/jsc.0000000000000755",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25436631/",
+     "gelesen": "abstract",
+     "population": "NFL-Combine-Teilnehmer 1999–2014, stark vorausgewählt",
+     "n": "4603 insgesamt; n je Test und Position nicht im Abstract",
+     "kennzahl": "Perzentile (im Volltext, nicht gelesen)",
+     "protokollvergleich": "Combine-Testtag; Startstellung, Zeitnahme und Versuchswahl stehen nicht im Abstract | Gegen App: nicht prüfbar",
+     "lizenz": "keine freie Lizenz (Verlag)",
+     "lizenz_fundstelle": "Crossref ohne Lizenzangabe; OpenAlex: closed"
+    },
+    {
+     "titel": "nflverse data dictionary (Felder forty, shuttle)",
+     "autoren": "nflverse",
+     "jahr": 0,
+     "doi": null,
+     "url": "https://nflverse.github.io/dictionary/#combine",
+     "gelesen": "Datenwörterbuch, Funktionsbeschreibung, Lizenzhinweise",
+     "population": "Combine-Teilnehmer",
+     "n": "–",
+     "kennzahl": "Rohdatenfelder, keine Normen",
+     "protokollvergleich": "Feldbeschreibung, kein Messprotokoll | Gegen App: nein",
+     "lizenz": "Daten ungeklärt: Datenrepositorium CC BY 4.0, R-Paket MIT; Daten stammen laut Projekt von Pro Football Reference und gehören den jeweiligen Inhabern",
+     "lizenz_fundstelle": "LICENSE.md in nflverse-data; nflreadr.nflverse.com (Startseite und load_combine)"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquelle: Verlagsartikel ohne freie Lizenz, nur Abstract; Rechte an den Combine-Rohdaten ungeklärt.",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Vorausgewählte Combine-Teilnehmer, Start und Zeitnahme im Abstract nicht beschrieben, Volltext nicht frei. Unsere freie Football-Quelle nutzt den Drei-Punkt-Start, die App den Stand. Eigenvergleich bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Freie Football-Studie mit belegtem Drei-Punkt-Start; Hinweis, dass Hand- und Elektronikzeit nicht austauschbar sind.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Tatsachen gleich; Einstufung und Lizenzangabe zu nflverse verschieden. Am Original haben beide Teilangaben recht (Paket MIT, Datenrepositorium CC BY), die Herkunftsrechte bleiben offen.",
+   "pruefnotiz": "Erstlesung führte die Adresse articles/dictionary_combine.html als Fehler. Verworfen: Sie leitet auf das heutige Datenwörterbuch weiter und führt zum Ziel. Keine Zeiten ausgelesen."
+  },
+  {
+   "test": "shuttle_5_10_5",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "The National Football League Scouting Combine From 1999 to 2014: Normative Reference Values and an Examination of Body Mass Normalization Techniques",
+     "autoren": "Nuzzo",
+     "jahr": 2015,
+     "doi": "10.1519/jsc.0000000000000755",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25436631/",
+     "gelesen": "abstract",
+     "population": "NFL-Combine-Teilnehmer 1999–2014, stark vorausgewählt",
+     "n": "4603 insgesamt; n je Test und Position nicht im Abstract",
+     "kennzahl": "Perzentile (im Volltext, nicht gelesen)",
+     "protokollvergleich": "Combine-Testtag; Startstellung, Zeitnahme und Versuchswahl stehen nicht im Abstract | Gegen App: nicht prüfbar",
+     "lizenz": "keine freie Lizenz (Verlag)",
+     "lizenz_fundstelle": "Crossref ohne Lizenzangabe; OpenAlex: closed"
+    },
+    {
+     "titel": "nflverse data dictionary (Felder forty, shuttle)",
+     "autoren": "nflverse",
+     "jahr": 0,
+     "doi": null,
+     "url": "https://nflverse.github.io/dictionary/#combine",
+     "gelesen": "Datenwörterbuch, Funktionsbeschreibung, Lizenzhinweise",
+     "population": "Combine-Teilnehmer",
+     "n": "–",
+     "kennzahl": "Rohdatenfelder, keine Normen",
+     "protokollvergleich": "Feldbeschreibung, kein Messprotokoll | Gegen App: nein",
+     "lizenz": "Daten ungeklärt: Datenrepositorium CC BY 4.0, R-Paket MIT; Daten stammen laut Projekt von Pro Football Reference und gehören den jeweiligen Inhabern",
+     "lizenz_fundstelle": "LICENSE.md in nflverse-data; nflreadr.nflverse.com (Startseite und load_combine)"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquelle: Verlagsartikel ohne freie Lizenz, nur Abstract; Rechte an den Combine-Rohdaten ungeklärt.",
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Paketquelle ist nicht frei und beschreibt im Abstract kein Protokoll. Bei unserer freien Eishockeyquelle (Québec) fehlt weiter der Linienabstand; das Paket löst das nicht. Bis dahin höchstens Einordnung, keine Freigabe der Variante.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zwei CC-BY-Arbeiten mit Lichtschranke und grösseren Gruppen; nur der Linienabstand fehlt.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Tatsachen gleich; Einstufung und Lizenzangabe zu nflverse verschieden. Am Original haben beide Teilangaben recht (Paket MIT, Datenrepositorium CC BY), die Herkunftsrechte bleiben offen.",
+   "pruefnotiz": "Erstlesung führte die Adresse articles/dictionary_combine.html als Fehler. Verworfen: Sie leitet auf das heutige Datenwörterbuch weiter und führt zum Ziel. Keine Zeiten ausgelesen."
+  },
+  {
    "test": "flying_sprint_20m",
    "verhaeltnis": "neue_quelle",
    "quellen": [
@@ -3244,6 +3666,66 @@
    "pruefnotiz": "Paketangabe 665 auswertbare Läufe bestätigt (ID 486 ausgeschlossen). Die 324 schnelleren Schlussabschnitte sind mit der auf 0,01 s gerundeten Textdatei nicht nachvollziehbar (dort 350); das Paket nutzt die ungerundete Tabelle, daher kein Fehler festgestellt."
   },
   {
+   "test": "shuttle_5x5m",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Motor Skills Assessment of Canadian School Boys and Girls Aged 6 to 12 Years Old (Testmanual)",
+     "autoren": "Leone",
+     "jahr": 2010,
+     "doi": null,
+     "url": "https://constellation.uqac.ca/id/eprint/2475/1/Motor_skill_test_battery.pdf",
+     "gelesen": "voll in der Zweitlesung; Testabschnitt am Original nachgelesen",
+     "population": "Kinder 6–12 J. (Kanada)",
+     "n": "keine Werte",
+     "kennzahl": "Protokoll",
+     "protokollvergleich": "Zwei Linien im Abstand von 5 m, Füsse auseinander und nach vorn, Linie jedes Mal mit beiden Füssen ganz überqueren, 25 m, auf 0,1 s, bester von 2; Zeitmessgerät nicht genannt. App: berühren oder überqueren, drei Versuche laut Katalog.",
+     "lizenz": "ungeklärt, keine Lizenzangabe im PDF",
+     "lizenz_fundstelle": "PDF"
+    },
+    {
+     "titel": "Validity and Reliability of a New Test of Change of Direction in Fencing Athletes",
+     "autoren": "Chtara u. a.",
+     "jahr": 2020,
+     "doi": "10.3390/ijerph17124545",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7345253/",
+     "gelesen": "voll",
+     "population": "tunesische Nationalfechter",
+     "n": "39 (21 m, 18 w)",
+     "kennzahl": "Mittel±SD, ICC, SEM, MDC",
+     "protokollvergleich": "SFCODT: Fechtschritte vor und zurück über 4/2/4/2/4 m, Lichtschranken | Gegen App: nein (anderer Test)",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC-Lizenztext"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund": "Nur das Manual: ohne Lizenzangabe, daher Fundstelle ohne Übernahme.",
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Das Manual liefert den Ablauf, aber keine Werte, und gilt für Kinder von 6 bis 12 Jahren. Die Gesamteinstufung stützt sich allein auf unsere CC-BY-Quelle Allisse 2025 (Kinder, Linie mit beiden Füssen).",
+   "fehler_im_paket": [
+    {
+     "stelle": "rechte",
+     "paket_sagt": "«Offen – vor Übernahme klären» für beide Links",
+     "original_sagt": "PMC7345253 ist CC BY 4.0; für das Manual stimmt «offen»",
+     "fundstelle": "PMC7345253, Lizenzabsatz",
+     "art": "Lizenz war feststellbar"
+    },
+    {
+     "stelle": "fund",
+     "paket_sagt": "Hochschul-Testbatterie, Zielgruppe nicht genannt",
+     "original_sagt": "Testbatterie für Schulkinder von 6 bis 12 Jahren",
+     "fundstelle": "PDF, Titel und Einleitung",
+     "art": "Auslassung"
+    }
+   ],
+   "wir_weiter": "Werte je Alter und Geschlecht unter CC BY liegen bei uns vor.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Tatsachen gleich; Erstlesung meinte die Gesamteinstufung, Zweitlesung die Einzelquelle.",
+   "pruefnotiz": "url2 (PMC7345253) ist bestätigt ein anderer Test: Fechtschritte über 4/2/4/2/4 m. Als Paketfehler verworfen, denn das Paket sagt selbst, eine Fechtvariante mit Vor- und Rückschritten sei ein anderer Test. Als Zweitbeleg für 5 × 5 m taugt der Link nicht. Berichtigung der Erstlesung: Das Manual sagt «auseinander», nicht «versetzt»."
+  },
+  {
    "test": "five_bound_test",
    "verhaeltnis": "neue_quelle",
    "quellen": [
@@ -3285,6 +3767,149 @@
    "fehler_im_paket": [],
    "wir_weiter": "Sieben freie Quellen mit Tabellenprüfung, darunter Zweitlesung Ben Mansour (SD unvereinbar mit Prüfgröße).",
    "lesungen_einig": false
+  },
+  {
+   "test": "lunge_time",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Response timing in the lunge and target change in elite versus medium-level fencers",
+     "autoren": "Gutiérrez-Dávila u. a.",
+     "jahr": 2013,
+     "doi": "10.1080/17461391.2011.635704",
+     "url": "https://doi.org/10.1080/17461391.2011.635704",
+     "gelesen": "abstract",
+     "population": "männliche Fechter",
+     "n": "30 (13 Elite, 17 mittel)",
+     "kennzahl": "Reaktions- und Bewegungsanteile",
+     "protokollvergleich": "Ausfall mit Zielwechsel auf bewegtes projiziertes Ziel, zwei Kraftplatten, 3D-Erfassung | Gegen App: nein (Zielwechsel; App ohne)",
+     "lizenz": "keine freie Lizenz (Verlag)",
+     "lizenz_fundstelle": "Crossref: Verlagsbedingungen; OpenAlex verknüpft fälschlich die Dissertation"
+    },
+    {
+     "titel": "El tocado con fondo en la esgrima de alto nivel: estudio biomecánico del fondo en competición (Dissertation; das ist der Eintrag oa.upm.es/1623)",
+     "autoren": "López Adán",
+     "jahr": 2008,
+     "doi": null,
+     "url": "https://oa.upm.es/1623/",
+     "gelesen": "Titelseiten und Repositoriumseintrag; Zweitlesung zusätzlich Zusammenfassung und Textsuche",
+     "population": "spanische Spitzen-Degenfechter",
+     "n": "44 Ausfälle",
+     "kennzahl": "Geschwindigkeiten, Positionen",
+     "protokollvergleich": "Videoanalyse von 44 Ausfällen im Wettkampf | Gegen App: nein",
+     "lizenz": "CC BY-NC-ND 3.0 ES",
+     "lizenz_fundstelle": "oa.upm.es/1623, DC.rights"
+    },
+    {
+     "titel": "Effect of target change during the simple attack in fencing",
+     "autoren": "Gutiérrez-Dávila u. a.",
+     "jahr": 2013,
+     "doi": "10.1080/02640414.2013.770908",
+     "url": "https://oa.upm.es/26438/",
+     "gelesen": "Abstract; im Repositoriums-PDF Teilnehmerabschnitt und Tabellenköpfe (nur n)",
+     "population": "Fechter mit über 10 Jahren Erfahrung, Spanien: 13 aus dem Nationalteam, 17 weitere Teilnehmer",
+     "n": "30",
+     "kennzahl": "Reaktions- und Bewegungszeit mit und ohne Zielwechsel",
+     "protokollvergleich": "Ausfall auf projiziertes Ziel, Kraftplatten und 3D-Erfassung. App: Zeitbeginn und Zielabstand nicht festgelegt.",
+     "lizenz": "CC BY-NC-ND 3.0 ES (Repositoriumsfassung), keine Werte übernommen",
+     "lizenz_fundstelle": "oa.upm.es/26438, DC.rights"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquelle: Verlagsartikel ohne freie Lizenz, nur Abstract. Die verlinkte Dissertation ist CC BY-NC-ND.",
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Labormessung mit Zielwechsel, Gruppen von 13 und 17, keine freie Lizenz. Eigenvergleich bleibt; Zeitbeginn und Zielabstand sollten in der App feststehen.",
+   "fehler_im_paket": [
+    {
+     "stelle": "url",
+     "paket_sagt": "PDF oa.upm.es/1623 als Quelle für Gutiérrez-Dávila u. a., «Response timing in the lunge and target change»",
+     "original_sagt": "Das PDF ist die Dissertation von López Adán, 2008, über Ausfälle im Wettkampf. Der genannte Artikel hat die DOI 10.1080/17461391.2011.635704",
+     "fundstelle": "oa.upm.es/1623, Titelseite des PDF und Repositoriumseintrag",
+     "art": "falsche Adresse"
+    }
+   ],
+   "wir_weiter": "Vier weitere Arbeiten erfasst. Bei uns ist die Angabe n = 33 falsch, siehe eigene_korrektur.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "Tatsachen gleich; Einstufung und Lizenz der Dissertation verschieden, am Original geklärt (CC BY-NC-ND 3.0 ES).",
+   "eigene_korrektur": {
+    "doi": "10.1080/02640414.2013.770908",
+    "fundstelle_bei_uns": "docs/forschung/welle2/gruppe-b.json, Eintrag lunge_time, Zeile 11997 (Feld n)",
+    "steht_dort": "laut Übersichtsarbeit 33",
+    "original": "30 Teilnehmende, im Abstract, im Teilnehmerabschnitt und in den Tabellenköpfen",
+    "ursache": "In der Übersichtsarbeit PMC5302478 ist 33 die Literaturnummer (Spalte «Reference number»); als Stichprobe steht dort ebenfalls 30.",
+    "ersatztext": {
+     "n": "30 (13 Nationalteam, 17 weitere)",
+     "protokollvergleich": "Ausfall auf ein projiziertes Ziel mit und ohne Zielwechsel, Kraftplatten und 3D-Erfassung; Gruppen unter 30, nicht mit der App vergleichbar.",
+     "passung": "passt nicht",
+     "fundstelle": "Abstract und Teilnehmerabschnitt, Repositoriumsfassung oa.upm.es/26438",
+     "lizenz": "CC BY-NC-ND 3.0 ES (Repositoriumsfassung)",
+     "lizenz_beleg": "oa.upm.es/26438, DC.rights",
+     "gelesen": "teilweise"
+    },
+    "zusatz": "Auch der Vermerk «oa.upm.es (Gutiérrez-Dávila 2013)» unter nicht_erreichbar ist überholt. Nichts geändert, nur Vorschlag. gruppe-b.md nennt die 33 nicht.",
+    "hinweis": "Der Artikel 10.1080/17461391.2011.635704 hat ebenfalls 13 und 17 Fechter; eine gemeinsame Stichprobe ist möglich, aber nicht belegt."
+   }
+  },
+  {
+   "test": "pencak_silat_agility",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Validity and reliability of the Illinois Agility Test (IAT) for assessing agility in Pencak Silat athletes",
+     "autoren": "Ilham u. a.",
+     "jahr": 2025,
+     "doi": "10.47197/retos.v66.111323",
+     "url": "https://recyt.fecyt.es/index.php/retos/article/download/111323/82463/472718",
+     "gelesen": "voll in der Zweitlesung; Methode und Ergebnisse am Original nachgelesen",
+     "population": "Pencak-Silat-Athleten, 20–25 J., Indonesien",
+     "n": "30 im Feldversuch, 20 in einer weiteren Prüfphase",
+     "kennzahl": "Reliabilität/Beurteilerurteile",
+     "protokollvergleich": "Illinois-Parcours mit acht Hütchen, Stoppuhr; keine Laufzeiten als Gruppenwerte gefunden. App: kein bestimmter Parcours vorgeschrieben.",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "lizenz_fundstelle": "Crossref"
+    },
+    {
+     "titel": "Implementation Analysis of Digitally Pencak Silat Agility Instrument",
+     "autoren": "Sahri u. a.",
+     "jahr": 2020,
+     "doi": "10.24036/eksakta/vol21-iss2/226",
+     "url": "https://eksakta.ppj.unp.ac.id/index.php/eksakta/article/view/226",
+     "gelesen": "voll in der Zweitlesung",
+     "population": "Athleten der Universität Padang, 19–23 J.",
+     "n": "100 (kleiner Versuch), 120 (großer Versuch)",
+     "kennzahl": "Reliabilität, Expertenurteil",
+     "protokollvergleich": "Sensorfeld 1×1 m, Schritte und Zeit über 16 Bewegungen | Gegen App: nein",
+     "lizenz": "ungeklärt: Metadaten und PDF CC BY 4.0, Lizenztext der Webseite nennt zugleich NonCommercial-ShareAlike",
+     "lizenz_fundstelle": "Artikelseite (DC.Rights und Lizenzabsatz), PDF S. 139"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Der Retos-Artikel ist CC BY-NC-ND 4.0; bei Eksakta widersprechen sich die Lizenzangaben.",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Arbeiten prüfen Messverfahren und nennen keine Vergleichszeiten. Unsere Normarbeiten messen andere Parcours oder haben unklare Rechte. Solange die App keinen Parcours festlegt, bleibt nur der Eigenvergleich.",
+   "fehler_im_paket": [
+    {
+     "stelle": "fund / quelle",
+     "paket_sagt": "«einen als IAT bezeichneten Agilitätstest im Pencak Silat»",
+     "original_sagt": "IAT ist der Illinois Agility Test, kein silatspezifischer Test",
+     "fundstelle": "10.47197/retos.v66.111323, Titel und Einleitung",
+     "art": "Auslassung"
+    },
+    {
+     "stelle": "rechte",
+     "paket_sagt": "«Offen – vor Übernahme klären»",
+     "original_sagt": "Der Retos-Artikel ist CC BY-NC-ND 4.0, also gesperrt",
+     "fundstelle": "Crossref-Lizenzfeld",
+     "art": "Lizenz war feststellbar"
+    }
+   ],
+   "wir_weiter": "Indonesische Normarbeiten und der Silat-T-Test sind bei uns erfasst, im Paket nicht. Unsere Notiz «20 in der Zusatzphase» ist um den Feldversuch mit 30 zu ergänzen.",
+   "lesungen_einig": false,
+   "lesungen_hinweis": "n und Eksakta-Lizenz verschieden gelesen, am Original geklärt: 30 im Feldversuch; Lizenzangaben widersprüchlich, daher strenger ungeklärt."
   },
   {
    "test": "punch_test_60s",
@@ -3697,6 +4322,340 @@
   }
  ],
  "zusatz": [
+  {
+   "test": "zusatz_illinois_andrasic",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Speed, Change of Direction Speed and Reactive Agility in Adolescent Soccer Players: Age Related Differences",
+     "autoren": "Andrašić u. a.",
+     "jahr": 2021,
+     "doi": "10.3390/ijerph18115883",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8198575/",
+     "gelesen": "voll",
+     "population": "serbische Nachwuchs-Feldspieler, männlich, 14–19 J., höchste Spielklasse ihres Alters, Kunstrasen",
+     "n": "75; U15 und U17 widersprüchlich: 25/27 (Tabellen) oder 27/25 (Text), U19 23",
+     "kennzahl": "Mittel±SD je Altersklasse",
+     "protokollvergleich": "10 m × 5 m, vier Mittelhütchen im Abstand 3,3 m, Bauchlage, Hände auf Schulterhöhe, umgeworfenes Hütchen ungültig, bester von 3; Zeitmessgerät für Illinois nicht genannt | Gegen App: weitgehend: App gleiche Maße und Startlage, aber bester von 2; App-Vorgabe Lichtschranke bzw. Stoppuhr, in der Quelle unbekannt",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC-Lizenztext und Crossref"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "nicht in Gruppe B; Gruppe A: variante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Aufbau und Bauchlage passen, aber alle Gruppen liegen unter 30, das Zeitmessgerät fehlt und es zählt der beste von drei statt zwei Läufen. Die Gesamteinstufung stützt sich allein auf unsere Feuerwehrvariante (10.3390/su14116548, CC BY).",
+   "fehler_im_paket": [],
+   "wir_weiter": "Eine freie Variante mit Zeitbändern (Feuerwehranwärter, Handzeit ab erster Bewegung) liegt vor. Mit Andrašić nicht mischen.",
+   "lesungen_einig": true,
+   "n_befund": {
+    "methodenteil_und_abstract": "U15 27, U17 25, U19 23",
+    "ueberschriften_tabelle_1_und_2": "U15 25, U17 27, U19 23",
+    "widerspruch_bestaetigt": true,
+    "nachrechnung": [
+     {
+      "messung": "Illinois",
+      "F_gedruckt": 12.47,
+      "F_mit_tabellen_n": 12.47,
+      "F_mit_text_n": 12.74
+     },
+     {
+      "messung": "CODs left",
+      "F_gedruckt": 3.61,
+      "F_mit_tabellen_n": 3.61,
+      "F_mit_text_n": 3.79
+     },
+     {
+      "messung": "CODs right",
+      "F_gedruckt": 4.87,
+      "F_mit_tabellen_n": 4.87,
+      "F_mit_text_n": 5.16
+     },
+     {
+      "messung": "RAT light",
+      "F_gedruckt": 2.69,
+      "F_mit_tabellen_n": 2.33,
+      "F_mit_text_n": 2.44
+     },
+     {
+      "messung": "RAT live",
+      "F_gedruckt": 8.99,
+      "F_mit_tabellen_n": 9.06,
+      "F_mit_text_n": 9.12
+     },
+     {
+      "messung": "RAT RT light",
+      "F_gedruckt": 1.02,
+      "F_mit_tabellen_n": 1.0,
+      "F_mit_text_n": 1.04
+     },
+     {
+      "messung": "RAT RT live",
+      "F_gedruckt": 16.27,
+      "F_mit_tabellen_n": 16.95,
+      "F_mit_text_n": 17.83
+     }
+    ],
+    "rundungsspanne_illinois": "Mittel und SD sind auf 0,01 gerundet. Möglich sind damit 11,98–12,98 (Tabellen-n) und 12,24–13,26 (Text-n); der gedruckte Wert liegt in beiden Spannen.",
+    "stuetzt": "Tabellenüberschriften (U15 25, U17 27)",
+    "sicherheit": "mässig, kein Beweis: Aus der Simulation der Rundung sprechen die sieben Zeilen etwa 8 zu 1 für die Tabellen-n (grob 12 zu 1, wenn wie im Methodenteil angegeben logarithmiert gerechnet wurde). RAT light passt besser zu den Text-n. Die genauen Treffer auf zwei Stellen sind bei dieser Rundung teils Zufall.",
+    "weitere_unstimmigkeiten": [
+     "Der Spaltenkopf nennt F(1, 144); drei Gruppen mit 75 Personen ergeben F(2, 72). Die im Text genannten p-Werte 0,08 und 0,37 passen zu F(2, 72).",
+     "Fussnote zu Tabelle 2: «RAT RT light» steht zweimal, einmal ist live gemeint.",
+     "Zwei verschiedene Ethiknummern in Abschnitt 2.1 und in der Erklärung am Ende."
+    ],
+    "folge": "Selbst bei geklärtem n bleiben alle Gruppen unter 30."
+   },
+   "werte": {
+    "freigabe": "nur Dokumentation, nicht freigegeben",
+    "grund": "Jede Gruppe unter 30 Personen; n für U15 und U17 in der Quelle widersprüchlich",
+    "abgleich": "Original, Zweitlesung und der in der Erstlesung geprüfte Paketauszug stimmen in jeder Zeile überein",
+    "fundstelle": "Tabelle 2, PMC8198575",
+    "lizenz": "CC BY 4.0",
+    "zeilen": [
+     {
+      "messung": "Illinois",
+      "altersgruppe": "U15",
+      "mittel": "15.82",
+      "sd": "0.76",
+      "einheit": "s",
+      "n_tabelle": 25,
+      "n_text": 27
+     },
+     {
+      "messung": "Illinois",
+      "altersgruppe": "U17",
+      "mittel": "15.24",
+      "sd": "0.53",
+      "einheit": "s",
+      "n_tabelle": 27,
+      "n_text": 25
+     },
+     {
+      "messung": "Illinois",
+      "altersgruppe": "U19",
+      "mittel": "14.93",
+      "sd": "0.58",
+      "einheit": "s",
+      "n_tabelle": 23,
+      "n_text": 23
+     }
+    ]
+   },
+   "widerspruch_im_projekt": {
+    "fundstelle": "docs/forschung/welle2/abgleich-zweitrecherche-a.json und .md, illinois_agility",
+    "steht_dort": "Andrašić als Variante, «neu auswertbar»",
+    "hier": "nur Dokumentation, nicht freigegeben, weil jede Gruppe unter 30 liegt",
+    "naechster_schritt": "Beide Stellen vor einem Einbau angleichen; Vorschlag: «neu auswertbar» zurücknehmen."
+   },
+   "pruefnotiz": "Erstlesung führte «Stand 0,5 m vor Lichtschranke» (Sprintzeilen) als Fehler. Verworfen: Vor dem Durchlaufen der Schranke ist dieselbe Stelle; es fehlt nur der Zusatz «geduckt»."
+  },
+  {
+   "test": "zusatz_reaktivlauf_andrasic",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Speed, Change of Direction Speed and Reactive Agility in Adolescent Soccer Players: Age Related Differences",
+     "autoren": "Andrašić u. a.",
+     "jahr": 2021,
+     "doi": "10.3390/ijerph18115883",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8198575/",
+     "gelesen": "voll",
+     "population": "serbische Nachwuchs-Feldspieler, männlich, 14–19 J., höchste Spielklasse ihres Alters, Kunstrasen",
+     "n": "75; U15 und U17 widersprüchlich: 25/27 (Tabellen) oder 27/25 (Text), U19 23",
+     "kennzahl": "Mittel±SD je Altersklasse, Licht und Tester getrennt",
+     "protokollvergleich": "Nach Chaouachi: erste Lichtschranke, Richtungswechsel rechts oder links auf Licht (Witty SEM) oder lebenden Tester, Ziellichtschranke; Gesamt- und Reaktionszeit, bester Versuch; Wege in dieser Arbeit nicht in Metern angegeben | Gegen App: nein: App startet mittig, drei Ziele je 3 m, 6 Versuche, Ziel berühren; Quelle zwei Richtungen mit Anlauf durch Schranken",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC-Lizenztext und Crossref"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "nicht in Gruppe B; Gruppe A: protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Lauf durch Schranken mit Wechsel nach links oder rechts; die App startet mittig zu drei Zielen. Alle Gruppen liegen unter 30, und die Wegmasse des Reaktivtests stehen nicht im Artikel. Kein Fremdvergleich.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zwei weitere freie Arbeiten mit anderem Aufbau sind im Dossier C21 erfasst.",
+   "lesungen_einig": true,
+   "n_befund": {
+    "methodenteil_und_abstract": "U15 27, U17 25, U19 23",
+    "ueberschriften_tabelle_1_und_2": "U15 25, U17 27, U19 23",
+    "widerspruch_bestaetigt": true,
+    "nachrechnung": [
+     {
+      "messung": "Illinois",
+      "F_gedruckt": 12.47,
+      "F_mit_tabellen_n": 12.47,
+      "F_mit_text_n": 12.74
+     },
+     {
+      "messung": "CODs left",
+      "F_gedruckt": 3.61,
+      "F_mit_tabellen_n": 3.61,
+      "F_mit_text_n": 3.79
+     },
+     {
+      "messung": "CODs right",
+      "F_gedruckt": 4.87,
+      "F_mit_tabellen_n": 4.87,
+      "F_mit_text_n": 5.16
+     },
+     {
+      "messung": "RAT light",
+      "F_gedruckt": 2.69,
+      "F_mit_tabellen_n": 2.33,
+      "F_mit_text_n": 2.44
+     },
+     {
+      "messung": "RAT live",
+      "F_gedruckt": 8.99,
+      "F_mit_tabellen_n": 9.06,
+      "F_mit_text_n": 9.12
+     },
+     {
+      "messung": "RAT RT light",
+      "F_gedruckt": 1.02,
+      "F_mit_tabellen_n": 1.0,
+      "F_mit_text_n": 1.04
+     },
+     {
+      "messung": "RAT RT live",
+      "F_gedruckt": 16.27,
+      "F_mit_tabellen_n": 16.95,
+      "F_mit_text_n": 17.83
+     }
+    ],
+    "rundungsspanne_illinois": "Mittel und SD sind auf 0,01 gerundet. Möglich sind damit 11,98–12,98 (Tabellen-n) und 12,24–13,26 (Text-n); der gedruckte Wert liegt in beiden Spannen.",
+    "stuetzt": "Tabellenüberschriften (U15 25, U17 27)",
+    "sicherheit": "mässig, kein Beweis: Aus der Simulation der Rundung sprechen die sieben Zeilen etwa 8 zu 1 für die Tabellen-n (grob 12 zu 1, wenn wie im Methodenteil angegeben logarithmiert gerechnet wurde). RAT light passt besser zu den Text-n. Die genauen Treffer auf zwei Stellen sind bei dieser Rundung teils Zufall.",
+    "weitere_unstimmigkeiten": [
+     "Der Spaltenkopf nennt F(1, 144); drei Gruppen mit 75 Personen ergeben F(2, 72). Die im Text genannten p-Werte 0,08 und 0,37 passen zu F(2, 72).",
+     "Fussnote zu Tabelle 2: «RAT RT light» steht zweimal, einmal ist live gemeint.",
+     "Zwei verschiedene Ethiknummern in Abschnitt 2.1 und in der Erklärung am Ende."
+    ],
+    "folge": "Selbst bei geklärtem n bleiben alle Gruppen unter 30."
+   },
+   "werte": {
+    "freigabe": "nur Dokumentation, nicht freigegeben",
+    "grund": "Jede Gruppe unter 30 Personen; n für U15 und U17 in der Quelle widersprüchlich",
+    "abgleich": "Original, Zweitlesung und der in der Erstlesung geprüfte Paketauszug stimmen in jeder Zeile überein",
+    "fundstelle": "Tabelle 2, PMC8198575",
+    "lizenz": "CC BY 4.0",
+    "zeilen": [
+     {
+      "messung": "RAT light",
+      "altersgruppe": "U15",
+      "mittel": "2.69",
+      "sd": "0.13",
+      "einheit": "s",
+      "n_tabelle": 25,
+      "n_text": 27
+     },
+     {
+      "messung": "RAT light",
+      "altersgruppe": "U17",
+      "mittel": "2.61",
+      "sd": "0.16",
+      "einheit": "s",
+      "n_tabelle": 27,
+      "n_text": 25
+     },
+     {
+      "messung": "RAT light",
+      "altersgruppe": "U19",
+      "mittel": "2.60",
+      "sd": "0.19",
+      "einheit": "s",
+      "n_tabelle": 23,
+      "n_text": 23
+     },
+     {
+      "messung": "RAT live",
+      "altersgruppe": "U15",
+      "mittel": "2.58",
+      "sd": "0.10",
+      "einheit": "s",
+      "n_tabelle": 25,
+      "n_text": 27
+     },
+     {
+      "messung": "RAT live",
+      "altersgruppe": "U17",
+      "mittel": "2.58",
+      "sd": "0.11",
+      "einheit": "s",
+      "n_tabelle": 27,
+      "n_text": 25
+     },
+     {
+      "messung": "RAT live",
+      "altersgruppe": "U19",
+      "mittel": "2.48",
+      "sd": "0.06",
+      "einheit": "s",
+      "n_tabelle": 23,
+      "n_text": 23
+     },
+     {
+      "messung": "RAT RT light",
+      "altersgruppe": "U15",
+      "mittel": "1.44",
+      "sd": "0.16",
+      "einheit": "s",
+      "n_tabelle": 25,
+      "n_text": 27
+     },
+     {
+      "messung": "RAT RT light",
+      "altersgruppe": "U17",
+      "mittel": "1.41",
+      "sd": "0.16",
+      "einheit": "s",
+      "n_tabelle": 27,
+      "n_text": 25
+     },
+     {
+      "messung": "RAT RT light",
+      "altersgruppe": "U19",
+      "mittel": "1.38",
+      "sd": "0.11",
+      "einheit": "s",
+      "n_tabelle": 23,
+      "n_text": 23
+     },
+     {
+      "messung": "RAT RT live",
+      "altersgruppe": "U15",
+      "mittel": "1.49",
+      "sd": "0.08",
+      "einheit": "s",
+      "n_tabelle": 25,
+      "n_text": 27
+     },
+     {
+      "messung": "RAT RT live",
+      "altersgruppe": "U17",
+      "mittel": "1.38",
+      "sd": "0.10",
+      "einheit": "s",
+      "n_tabelle": 27,
+      "n_text": 25
+     },
+     {
+      "messung": "RAT RT live",
+      "altersgruppe": "U19",
+      "mittel": "1.31",
+      "sd": "0.14",
+      "einheit": "s",
+      "n_tabelle": 23,
+      "n_text": 23
+     }
+    ]
+   }
+  },
   {
    "test": "zusatz_special_wrestling_fitness_test",
    "verhaeltnis": "neue_quelle",
