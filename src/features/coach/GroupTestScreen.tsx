@@ -1,6 +1,6 @@
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
-import { useMemo, useState } from 'react'
+import { memo, useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
@@ -23,9 +23,13 @@ import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
 import { localDay } from '@/domain/diary'
-import { stationState } from '@/domain/testDay'
+import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
+import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
 import { MethodField } from '@/features/shared/MethodField'
+import { RosterFilter } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
+import type { TestDefinition } from '@/data/testCatalog'
 
 /**
  * Ein Test, alle Athleten nacheinander (Konzept §37).
@@ -66,11 +70,15 @@ export function GroupTestScreen() {
   const test = slug ? getTest(slug) : undefined
   // Gehört die Station zu einem Testtag, stehen nur dessen Teilnehmende in
   // der Liste (abwesende nicht); sonst das Team ohne Archivierte und Eigenprofil.
-  const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(slug))
+  const [testDayId, setTestDayId] = useState(() => params.get('testtag'))
+  const dayPlans = testDaysFor(testDays, day, slug)
+  const dayPlan = testDayFor(testDays, day, slug, testDayId)
   const active = useMemo(() => {
     return dayPlan ? athletes.filter((a) => !a.archived && dayPlan.athleteIds.includes(a.id)) : teamRoster(athletes)
   }, [athletes, dayPlan])
   const nameOf = useAthleteNames()
+  const filter = useRosterFilter(active, nameOf)
+  const setEntry = useCallback((id: string, value: number | null) => setEntries((current) => ({ ...current, [id]: value })), [])
   // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
   const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
   const stats = written != null && slug ? groupStats(active.filter((a) => !skipped.has(a.id)), slug, day) : null
@@ -94,6 +102,9 @@ export function GroupTestScreen() {
 
   const issuesOf = (athleteId: string) => (test ? valueIssues(test, test.primaryMetric, entries[athleteId]) : [])
   const implausible = active.some((a) => hasErrors(issuesOf(a.id)))
+  // Ein Feld mit Fehler sperrt das Speichern — dann darf der Filter es nicht verstecken.
+  const inFilter = new Set(filter.filtered.map((a) => a.id))
+  const rows = active.filter((a) => inFilter.has(a.id) || hasErrors(issuesOf(a.id)))
 
   const save = () => {
     if (!test || implausible || !isDay(day)) return
@@ -172,6 +183,17 @@ export function GroupTestScreen() {
             />
             {!isDay(day) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
           </label>
+          {dayPlans.length > 1 && (
+            <TestDaySelect
+              days={dayPlans}
+              value={dayPlan!.id}
+              onChange={(id) => {
+                setTestDayId(id)
+                setEntries({})
+                setWritten(null)
+              }}
+            />
+          )}
         </div>
       </Panel>
 
@@ -183,7 +205,7 @@ export function GroupTestScreen() {
 
       {test && isDay(day) && kioskSupported(slug) && active.length > 0 && written == null && (
         <Button asChild variant="outline" size="md" className="mt-4">
-          <Link to={`/trainer/kiosk?test=${slug}&tag=${day}`} data-testid="group-to-kiosk">{t('group.toKiosk')}</Link>
+          <Link to={`/trainer/kiosk?test=${slug}&tag=${day}${dayPlan ? `&testtag=${dayPlan.id}` : ''}`} data-testid="group-to-kiosk">{t('group.toKiosk')}</Link>
         </Button>
       )}
 
@@ -198,26 +220,18 @@ export function GroupTestScreen() {
               <MethodField slug={slug} value={method} onChange={setMethod} />
             </div>
           )}
+          <RosterFilter filter={filter} className="border-b border-line px-4 py-3" />
           <ul className="divide-y divide-line">
-            {active.map((athlete) => (
-              <li key={athlete.id} className="flex items-center gap-3 px-4 py-2">
-                <span className="w-2/5 min-w-0 truncate text-[14px]">
-                  {nameOf(athlete.id)}
-                  {skipped.has(athlete.id) && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
-                </span>
-                <div className="flex-1">
-                  <NumberField
-                    label={nameOf(athlete.id)}
-                    unit={test.primaryUnit}
-                    value={entries[athlete.id] ?? null}
-                    onChange={(value) =>
-                      setEntries((current) => ({ ...current, [athlete.id]: value }))
-                    }
-                    step={0.1}
-                    issues={issuesOf(athlete.id)}
-                  />
-                </div>
-              </li>
+            {rows.map((athlete) => (
+              <EntryRow
+                key={athlete.id}
+                id={athlete.id}
+                name={nameOf(athlete.id)}
+                test={test}
+                value={entries[athlete.id] ?? null}
+                skipped={skipped.has(athlete.id)}
+                onChange={setEntry}
+              />
             ))}
           </ul>
           <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3">
@@ -282,6 +296,47 @@ export function GroupTestScreen() {
     </>
   )
 }
+
+/**
+ * Eine Person, ein Feld. Gemerkt, damit ein Tastendruck nur diese Zeile neu
+ * zeichnet und nicht alle 250.
+ */
+const EntryRow = memo(function EntryRow({
+  id,
+  name,
+  test,
+  value,
+  skipped,
+  onChange,
+}: {
+  id: string
+  name: string
+  test: TestDefinition
+  value: number | null
+  skipped: boolean
+  onChange: (id: string, value: number | null) => void
+}) {
+  const { t } = useTranslation()
+  return (
+    // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
+    <li className="flex items-center gap-3 px-4 py-2 [contain-intrinsic-size:auto_92px] [content-visibility:auto]">
+      <span className="w-2/5 min-w-0 truncate text-[14px]">
+        {name}
+        {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
+      </span>
+      <div className="flex-1">
+        <NumberField
+          label={name}
+          unit={test.primaryUnit}
+          value={value}
+          onChange={(next) => onChange(id, next)}
+          step={0.1}
+          issues={valueIssues(test, test.primaryMetric, value)}
+        />
+      </div>
+    </li>
+  )
+})
 
 const fmt = (value: number | null, locale: AppLocale) =>
   value == null ? '—' : formatNumber(value, locale, 2)

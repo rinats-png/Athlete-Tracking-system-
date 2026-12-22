@@ -656,7 +656,23 @@
       "done_one": "{{count}} atlet tillagd.",
       "done_other": "{{count}} atleter tillagda."
     },
-    "importTarget": "Importera för"
+    "importTarget": "Importera för",
+    "filter": {
+      "search": "Sök idrottare",
+      "sport": "Idrott",
+      "allSports": "Alla idrotter",
+      "noSport": "Utan idrott",
+      "shown": "Visar {{shown}} av {{total}}",
+      "none": "Ingen matchar sökningen.",
+      "more": "Visa {{count}} till",
+      "onlyShown": "Välj bara de visade",
+      "removeShown": "Avmarkera de visade",
+      "showNames": "Visa namn",
+      "hideNames": "Dölj namn",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} personer",
+      "mixedAxes": "Urvalet innehåller olika idrotter, så jämförelsen görs på de allmänna axlarna."
+    }
   },
   "profile": {
     "title": "Profil",

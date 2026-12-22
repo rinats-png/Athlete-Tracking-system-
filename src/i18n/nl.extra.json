@@ -656,7 +656,23 @@
       "done_one": "{{count}} atleet toegevoegd.",
       "done_other": "{{count}} atleten toegevoegd."
     },
-    "importTarget": "Importeren voor"
+    "importTarget": "Importeren voor",
+    "filter": {
+      "search": "Atleten zoeken",
+      "sport": "Sport",
+      "allSports": "Alle sporten",
+      "noSport": "Zonder sport",
+      "shown": "{{shown}} van {{total}} getoond",
+      "none": "Niemand past bij de zoekopdracht.",
+      "more": "Nog {{count}} tonen",
+      "onlyShown": "Alleen getoonde kiezen",
+      "removeShown": "Getoonde afvinken",
+      "showNames": "Namen tonen",
+      "hideNames": "Namen verbergen",
+      "people_one": "{{count}} persoon",
+      "people_other": "{{count}} personen",
+      "mixedAxes": "De selectie bevat verschillende sporten: vergeleken wordt op de algemene assen."
+    }
   },
   "profile": {
     "title": "Profiel",

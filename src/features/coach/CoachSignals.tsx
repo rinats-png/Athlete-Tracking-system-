@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TriangleAlert, UserPlus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -7,6 +7,7 @@ import { axisLabel } from '@/data/profileAxes'
 import { useLocale } from '@/features/shared/useLocale'
 import { availabilitySignals, newcomerSignals, NEWCOMER_DAYS } from '@/domain/availability'
 import { formatDate } from '@/lib/format'
+import { ShowMore } from './RosterFilter'
 
 /**
  * Zwei Signale neben der Athletenliste: wer fällt, wer neu ist.
@@ -21,6 +22,8 @@ export function CoachSignals() {
   const { athletes, switchAthlete } = useAppData()
   const availability = useMemo(() => availabilitySignals(athletes), [athletes])
   const newcomers = useMemo(() => newcomerSignals(athletes), [athletes])
+  // Nach einer Mehrfachaufnahme ist das ganze Team neu — nicht alle über die Liste stellen.
+  const [limit, setLimit] = useState(5)
   const declining = availability.filter((s) => s.status === 'declining')
   const readable = availability.filter((s) => s.status !== 'insufficient')
 
@@ -62,7 +65,7 @@ export function CoachSignals() {
           </p>
         ) : (
           <ul className="divide-y divide-line">
-            {newcomers.map((n) => (
+            {newcomers.slice(0, limit).map((n) => (
               <li key={n.athleteId} className="px-4 py-2.5" data-testid="newcomer-row">
                 <button type="button" onClick={() => switchAthlete(n.athleteId)} className="flex items-start gap-2 text-left">
                   <UserPlus size={14} className="mt-1 shrink-0 text-accent-text" aria-hidden />
@@ -87,6 +90,9 @@ export function CoachSignals() {
             ))}
           </ul>
         )}
+        <div className="px-4 pb-2">
+          <ShowMore rest={newcomers.length - limit} onMore={() => setLimit((n) => n + 25)} />
+        </div>
       </Panel>
     </div>
   )

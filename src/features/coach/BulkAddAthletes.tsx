@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { MAX_BULK_NAMES, parseNameList } from '@/domain/coach'
+import { SPORT_CATEGORIES, disciplinesFor } from '@/data/sportProfiles'
+import { useLocale } from '@/features/shared/useLocale'
+import { pick } from '@/i18n/pick'
 import { useAppData } from '@/lib/store/AppDataProvider'
 
 /** Mehrere Personen in einem Zug: ein Name je Zeile, mit Vorschau vor dem Anlegen. */
@@ -11,6 +14,9 @@ export function BulkAddAthletes() {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState('')
   const [added, setAdded] = useState<number | null>(null)
+  // Eine Gruppe bekommt ihre Sportart gleich mit; sonst wäre sie je Person nachzutragen.
+  const [discipline, setDiscipline] = useState('')
+  const locale = useLocale()
 
   const { names, dropped } = parseNameList(text)
   // Gleiche Namen sind erlaubt — sie bekommen überall eine Kennung.
@@ -21,7 +27,7 @@ export function BulkAddAthletes() {
   }).length
 
   const add = () => {
-    setAdded(addAthletes(names))
+    setAdded(addAthletes(names, discipline || null))
     setText('')
   }
 
@@ -43,6 +49,24 @@ export function BulkAddAthletes() {
               }}
               className="mt-1 w-full border border-line bg-surface-sunken px-2.5 py-2 text-[16px]"
             />
+          </label>
+          <label className="mt-2 block">
+            <span className="label-tag">{t('coach.filter.sport')}</span>
+            <select
+              value={discipline}
+              onChange={(e) => setDiscipline(e.target.value)}
+              className="mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[14px]"
+              data-testid="bulk-sport"
+            >
+              <option value="">{t('coach.filter.noSport')}</option>
+              {SPORT_CATEGORIES.map((c) => (
+                <optgroup key={c.id} label={pick(c.name, locale)}>
+                  {disciplinesFor(c.id).map((d) => (
+                    <option key={d.id} value={d.id}>{pick(d.name, locale)}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
           </label>
           {names.length > 0 && (
             <div className="text-[12px] text-ink-secondary" data-testid="bulk-preview">

@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
@@ -9,6 +9,8 @@ import { stationState, withSkipped } from '@/domain/testDay'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { useAthleteNames } from './useAthleteNames'
+import { RosterFilter, ShowMore } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 
 /**
  * Was an einer Station gemessen wurde, Person für Person — mit dem Weg zur
@@ -33,6 +35,8 @@ export function StationResults({
   const { switchAthlete, saveTestDay } = useAppData()
   const nameOf = useAthleteNames()
   const id = useId()
+  const filter = useRosterFilter(athletes, nameOf)
+  const [limit, setLimit] = useState(30)
 
   const open = (athleteId: string, resultId: string) => {
     switchAthlete(athleteId)
@@ -40,8 +44,10 @@ export function StationResults({
   }
 
   return (
+    <>
+    <RosterFilter filter={filter} className="mt-2" />
     <ul className="divide-y divide-line border-t border-line" data-testid={`station-results-${testSlug}`}>
-      {athletes.map((athlete) => {
+      {filter.filtered.slice(0, limit).map((athlete) => {
         const results = athlete.results.filter((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === day)
         const state = testDay ? stationState(testDay, athlete, testSlug) : results.length ? 'measured' : 'open'
         const nameId = `${id}-${athlete.id}`
@@ -68,5 +74,7 @@ export function StationResults({
         )
       })}
     </ul>
+    <ShowMore rest={filter.filtered.length - limit} onMore={() => setLimit((n) => n + 30)} />
+    </>
   )
 }
