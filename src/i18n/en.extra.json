@@ -2042,14 +2042,15 @@
       "largestShare": "Largest share of time: {{station}} — a description, not yet a finding.",
       "share": "{{pct}} % of total time",
       "vsMedian": "your median {{median}}, {{delta}} %",
-      "method": "The median comes from your earlier simulations. A verdict is given from four earlier simulations: by then it is known how much a station varies for you from one time to the next (at least 3 %). This threshold is a choice made by the app."
+      "method": "Run decay compares runs 7–8 with runs 1–2. Only simulations with the same settings are compared. KYDON rule, not scientifically reviewed: A verdict is given from six simulations on, and only if the two latest deviate in the same direction. The deviation must be larger than your usual variation and at least 3 % (3 percentage points for run decay)."
     },
     "combat": {
       "title": "Combat sports rounds",
       "empty": "No rounds recorded yet. Three to five rounds at competition length, each counted individually — round decay is derived from them.",
       "decay": "Last against first round: −{{pct}} % · {{date}}",
       "decayUp": "Last against first round: +{{pct}} % · {{date}}",
-      "aria": "Actions per round as bars"
+      "aria": "Actions per round as bars",
+      "method": "KYDON rule, not scientifically reviewed: Round decay compares the last round with the first, from three rounds on. A verdict is given from six measurements with the same settings."
     }
   },
   "fueling": {

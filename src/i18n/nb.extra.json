@@ -2042,14 +2042,15 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, ennå ikke et funn.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen kommer fra dine tidligere simuleringer. En vurdering gis fra fire tidligere simuleringer: da er det kjent hvor mye en stasjon varierer fra gang til gang hos deg (minst 3 %). Denne terskelen er appens eget valg."
+      "method": "Tempofallet sammenligner løp 7–8 med løp 1–2. Bare simuleringer med samme forutsetninger sammenlignes. KYDON-regel, ikke vitenskapelig vurdert: En vurdering gis fra seks simuleringer og bare hvis de to siste avviker til samme side. Avviket må være større enn din vanlige variasjon og minst 3 % (3 prosentpoeng for tempofallet)."
     },
     "combat": {
       "title": "Kampsportrunder",
       "empty": "Ingen runder registrert ennå. Tre til fem runder i konkurranselengde, hver telt for seg — av dem beregnes rundefallet.",
       "decay": "Siste mot første runde: −{{pct}} % · {{date}}",
       "decayUp": "Siste mot første runde: +{{pct}} % · {{date}}",
-      "aria": "Aksjoner per runde som søyler"
+      "aria": "Aksjoner per runde som søyler",
+      "method": "KYDON-regel, ikke vitenskapelig vurdert: Rundefallet sammenligner siste runde med den første, fra tre runder. En vurdering gis fra seks målinger med samme forutsetninger."
     }
   },
   "fueling": {

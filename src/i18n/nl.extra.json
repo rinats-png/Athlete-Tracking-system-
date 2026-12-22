@@ -2042,14 +2042,15 @@
       "largestShare": "Grootste tijdsaandeel: {{station}} — een beschrijving, nog geen bevinding.",
       "share": "{{pct}} % van de totale tijd",
       "vsMedian": "je mediaan {{median}}, {{delta}} %",
-      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (minstens 3 %). Deze drempel is een keuze van de app."
+      "method": "Het loopverval vergelijkt loop 7–8 met loop 1–2. Alleen simulaties met dezelfde instellingen worden vergeleken. KYDON-regel, niet wetenschappelijk getoetst: Een oordeel is er vanaf zes simulaties en alleen als de twee meest recente naar dezelfde kant afwijken. De afwijking moet groter zijn dan je gebruikelijke schommeling en minstens 3 % bedragen (bij het loopverval 3 procentpunten)."
     },
     "combat": {
       "title": "Vechtsportrondes",
       "empty": "Nog geen rondes vastgelegd. Drie tot vijf rondes van wedstrijdlengte, elk apart geteld — daaruit ontstaat het rondeverval.",
       "decay": "Laatste t.o.v. eerste ronde: −{{pct}} % · {{date}}",
       "decayUp": "Laatste t.o.v. eerste ronde: +{{pct}} % · {{date}}",
-      "aria": "Acties per ronde als balken"
+      "aria": "Acties per ronde als balken",
+      "method": "KYDON-regel, niet wetenschappelijk getoetst: Het rondeverval vergelijkt de laatste ronde met de eerste, vanaf drie rondes. Een oordeel is er vanaf zes metingen met dezelfde instellingen."
     }
   },
   "fueling": {

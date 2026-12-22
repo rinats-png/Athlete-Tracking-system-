@@ -168,6 +168,7 @@ export function combatBreakdown(results: StoredResult[]): CombatBreakdown | null
   if (!last) return null
   const v = last.values
   const rounds = [v.round1Actions, v.round2Actions, v.round3Actions, v.round4Actions, v.round5Actions].map(num).filter((x): x is number => x != null)
+  // Mindestens 3 Runden und je 2 Läufe: Festlegung von KYDON, gleich wie in durability.ts.
   if (rounds.length < 3) return null
   return {
     resultId: last.id,

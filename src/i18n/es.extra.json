@@ -2042,14 +2042,15 @@
       "largestShare": "Mayor proporción del tiempo: {{station}} — una descripción, aún no un hallazgo.",
       "share": "{{pct}} % del tiempo total",
       "vsMedian": "tu mediana {{median}}, {{delta}} %",
-      "method": "La mediana procede de tus simulaciones anteriores. Hay veredicto a partir de cuatro simulaciones anteriores: entonces se sabe cuánto varía en tu caso una estación de una vez a otra (al menos 3 %). Este umbral es una decisión de la app."
+      "method": "La caída en carrera compara las carreras 7–8 con las carreras 1–2. Solo se comparan simulaciones con las mismas condiciones. Regla de KYDON, sin revisión científica: Hay veredicto a partir de seis simulaciones y solo si las dos más recientes se desvían hacia el mismo lado. La desviación debe ser mayor que tu variación habitual y de al menos un 3 % (3 puntos porcentuales en la caída en carrera)."
     },
     "combat": {
       "title": "Asaltos de deportes de combate",
       "empty": "Aún no hay asaltos registrados. De tres a cinco asaltos con la duración de competición, cada uno contado por separado — de ahí sale la caída por asaltos.",
       "decay": "Último frente al primer asalto: −{{pct}} % · {{date}}",
       "decayUp": "Último frente al primer asalto: +{{pct}} % · {{date}}",
-      "aria": "Acciones por asalto en barras"
+      "aria": "Acciones por asalto en barras",
+      "method": "Regla de KYDON, sin revisión científica: La caída por asaltos compara el último asalto con el primero, a partir de tres asaltos. Hay veredicto a partir de seis mediciones con las mismas condiciones."
     }
   },
   "fueling": {

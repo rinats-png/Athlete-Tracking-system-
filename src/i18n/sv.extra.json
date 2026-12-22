@@ -2042,14 +2042,15 @@
       "largestShare": "Största tidsandel: {{station}} — en beskrivning, ännu inget fynd.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen kommer från dina tidigare simuleringar. En bedömning ges från fyra tidigare simuleringar: då är det känt hur mycket en station varierar för dig från gång till gång (minst 3 %). Den här tröskeln är appens eget val."
+      "method": "Tempotappet jämför löpning 7–8 med löpning 1–2. Bara simuleringar med samma förutsättningar jämförs. KYDON-regel, inte vetenskapligt granskad: En bedömning ges från sex simuleringar och bara om de två senaste avviker åt samma håll. Avvikelsen måste vara större än din vanliga variation och minst 3 % (3 procentenheter för tempotappet)."
     },
     "combat": {
       "title": "Kampsportsronder",
       "empty": "Inga ronder registrerade ännu. Tre till fem ronder i tävlingslängd, var och en räknad för sig — av dem räknas tappet över ronderna fram.",
       "decay": "Sista mot första ronden: −{{pct}} % · {{date}}",
       "decayUp": "Sista mot första ronden: +{{pct}} % · {{date}}",
-      "aria": "Aktioner per rond som staplar"
+      "aria": "Aktioner per rond som staplar",
+      "method": "KYDON-regel, inte vetenskapligt granskad: Tappet över ronderna jämför sista ronden med den första, från tre ronder. En bedömning ges från sex mätningar med samma förutsättningar."
     }
   },
   "fueling": {

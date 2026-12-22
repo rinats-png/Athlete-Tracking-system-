@@ -147,6 +147,8 @@ test.describe('Kampfsport-Runden', () => {
     const panel = page.getByTestId('combat-rounds')
     await expect(panel).toBeVisible()
     await expect(panel.getByText(/Letzte gegen erste Runde: −20/)).toBeVisible()
+    // Die Regel steht als eigene Regel im Kasten.
+    await expect(panel.getByText(/^KYDON-Regel, nicht wissenschaftlich geprüft: Der Rundenabfall/)).toBeVisible()
 
     // Letzte Runde besser als die erste: Zuwachs mit Plus, kein «−-25 %» (R12.18).
     await page.goto('/tests/combat_rounds', { waitUntil: 'domcontentloaded' })
