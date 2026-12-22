@@ -537,6 +537,18 @@ export function plannedDose(text: string | null | undefined): { reps: number | n
   return { ...none, reps: n }
 }
 
+/**
+ * Gibt der Plan Zeit oder Strecke vor, braucht der Satz dieses Feld, auch wenn
+ * die Übung «Wiederholungen oder Zeit» zulässt – sonst ginge die Vorgabe
+ * verloren und ein abgehakter Satz bliebe leer.
+ */
+export function fieldsForDose(fields: SetField[], planned: string | null | undefined): SetField[] {
+  const dose = plannedDose(planned)
+  const need: SetField | null = dose.durationS != null ? 'durationS' : dose.distanceM != null ? 'distanceM' : null
+  if (!need || fields.includes(need)) return fields
+  return fields.includes('reps') ? fields.map((f) => (f === 'reps' ? need : f)) : [need, ...fields].slice(0, 3)
+}
+
 /** Varianten-Graph: Regression/Progression stehen als Namen; aufgelöst, wo der Name eindeutig zu einer Übung passt. */
 export function resolveByName(name: string, list: LibraryExercise[]): LibraryExercise | null {
   const n = fold(name)

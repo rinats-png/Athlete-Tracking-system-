@@ -23,6 +23,11 @@ CREATE TABLE IF NOT EXISTS aenderung(id INTEGER PRIMARY KEY, lauf INTEGER, doi T
   art TEXT, alt TEXT, neu TEXT, zeit TEXT);
 CREATE TABLE IF NOT EXISTS warteschlange(id INTEGER PRIMARY KEY, art TEXT, bezug TEXT, bereich TEXT,
   prioritaet INTEGER, status TEXT DEFAULT 'offen', lauf INTEGER, erstellt TEXT, UNIQUE(art, bezug, bereich));
+CREATE TABLE IF NOT EXISTS datensatz(schluessel TEXT PRIMARY KEY, stand TEXT, geprueft TEXT);
+CREATE TABLE IF NOT EXISTS datenaenderung(id INTEGER PRIMARY KEY, lauf INTEGER, schluessel TEXT, art TEXT,
+  alt TEXT, neu TEXT, zeit TEXT, UNIQUE(lauf, schluessel, art));
+CREATE TABLE IF NOT EXISTS datenfund(doi TEXT PRIMARY KEY, titel TEXT, lizenz TEXT, klasse TEXT, bereich TEXT,
+  lauf INTEGER);
 """
 
 
@@ -93,10 +98,11 @@ class DB:
 
     def vergleiche_stand(self, lauf: int, s: dict) -> list[dict]:
         """Erkennt geänderte Publikationen je Prüfquelle (Titel, Journal, Jahr, Lizenz, Hinweise)."""
-        if not s["doi"]:
+        doi = s["doi"] or (f"pmid:{s['pmid']}" if s.get("pmid") else None)
+        if not doi:
             return []
         stand = {n: s[n] for n in ("titel", "journal", "jahr", "lizenz", "flags", "meldungen")}
-        r = self.c.execute("SELECT stand FROM pruefstand WHERE doi=? AND quelle=?", (s["doi"], s["quelle"])).fetchone()
+        r = self.c.execute("SELECT stand FROM pruefstand WHERE doi=? AND quelle=?", (doi, s["quelle"])).fetchone()
         gefunden = []
         if r is None:
             if s["flags"]:
@@ -106,13 +112,27 @@ class DB:
             gefunden += [(n, alt.get(n), v) for n, v in stand.items() if alt.get(n) != v]
         for art, a, n in gefunden:
             self.c.execute("INSERT INTO aenderung(lauf,doi,quelle,art,alt,neu,zeit) VALUES(?,?,?,?,?,?,?)",
-                           (lauf, s["doi"], s["quelle"], art, json.dumps(a), json.dumps(n), jetzt()))
-        self.c.execute("INSERT OR REPLACE INTO pruefstand VALUES(?,?,?)", (s["doi"], s["quelle"], json.dumps(stand)))
+                           (lauf, doi, s["quelle"], art, json.dumps(a), json.dumps(n), jetzt()))
+        self.c.execute("INSERT OR REPLACE INTO pruefstand VALUES(?,?,?)", (doi, s["quelle"], json.dumps(stand)))
         self.c.commit()
-        return [{"doi": s["doi"], "quelle": s["quelle"], "art": a, "alt": x, "neu": y} for a, x, y in gefunden]
+        return [{"doi": doi, "quelle": s["quelle"], "art": a, "alt": x, "neu": y} for a, x, y in gefunden]
 
     def flags(self, doi: str) -> set[str]:
         return {f for r in self.q("SELECT stand FROM pruefstand WHERE doi=?", doi) for f in json.loads(r[0])["flags"]}
+
+    def datenstand(self, lauf: int, schluessel: str, kennung: str, neu: dict) -> list[str]:
+        """Vergleicht mit dem letzten Stand und protokolliert Änderungen. Rückgabe: Änderungsarten."""
+        from .archive import unterschiede
+        r = self.c.execute("SELECT stand FROM datensatz WHERE schluessel=?", (schluessel,)).fetchone()
+        alt = json.loads(r[0]) if r else None
+        if neu["status"] == "entfernt" and alt:
+            neu = {**alt, "status": "entfernt"}
+        aus = unterschiede(alt, neu, kennung)
+        for art, a, n in aus:
+            self.c.execute("INSERT OR IGNORE INTO datenaenderung(lauf,schluessel,art,alt,neu,zeit) VALUES(?,?,?,?,?,?)",
+                           (lauf, schluessel, art, a, n, jetzt()))
+        self.c.execute("INSERT OR REPLACE INTO datensatz VALUES(?,?,?)", (schluessel, json.dumps(neu), jetzt()))
+        return [a for a, _, _ in aus]
 
     def einreihen(self, art, bezug, bereich, prio, lauf) -> bool:
         cur = self.x("INSERT OR IGNORE INTO warteschlange(art,bezug,bereich,prioritaet,lauf,erstellt) VALUES(?,?,?,?,?,?)",
