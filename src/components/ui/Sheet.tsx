@@ -10,8 +10,11 @@ import { cn } from '@/lib/utils'
  * Hinweis erhalten, steht aber nicht im Weg.
  *
  * Schließt mit ✕, Tippen auf den Grund oder Escape; der Fokus springt beim
- * Öffnen ins Blatt und beim Schließen zurück.
+ * Öffnen ins Blatt, bleibt dort (Tab läuft im Kreis) und springt beim
+ * Schließen zurück.
  */
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])'
+
 export function Sheet({ open, onClose, title, label, children, testId = 'sheet', className }: {
   open: boolean
   onClose: () => void
@@ -25,19 +28,42 @@ export function Sheet({ open, onClose, title, label, children, testId = 'sheet',
   const { t } = useTranslation()
   const id = useId()
   const box = useRef<HTMLDivElement>(null)
+  // Die Aufrufer reichen bei jedem Neurendern eine neue Funktion herein; hinge
+  // der Effekt an ihr, spränge der Fokus beim Tippen zurück an den Anfang.
+  const close = useRef(onClose)
+  close.current = onClose
   useEffect(() => {
     if (!open) return
     const before = document.activeElement as HTMLElement | null
     box.current?.focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      const own = box.current
+      // Liegen mehrere Dialoge übereinander, gilt nur der oberste.
+      if (!own || Array.from(document.querySelectorAll('[aria-modal="true"]')).at(-1) !== own) return
+      if (e.key === 'Escape') close.current()
+      if (e.key !== 'Tab') return
+      const items = Array.from(own.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0)
+      const first = items[0]
+      const last = items.at(-1)
+      const at = document.activeElement
+      const outside = !own.contains(at)
+      if (!first || !last) {
+        e.preventDefault()
+        own.focus()
+      } else if (e.shiftKey && (outside || at === first || at === own)) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (outside || at === last)) {
+        e.preventDefault()
+        first.focus()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
       before?.focus?.()
     }
-  }, [open, onClose])
+  }, [open])
   if (!open) return null
   return createPortal(
     <div className="fixed inset-0 z-[95] flex items-end justify-center bg-black/50 sm:items-center" onClick={onClose}>
