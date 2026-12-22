@@ -144,7 +144,6 @@
     "rejected_one": "Un registro no pudo leerse y falta en el análisis:",
     "rejected_other": "{{count}} registros no pudieron leerse y faltan en el análisis:",
     "kind": {
-      "activities": "Carrera",
       "result": "Resultado",
       "assessment": "Evaluación",
       "biometric": "Entrada biométrica",

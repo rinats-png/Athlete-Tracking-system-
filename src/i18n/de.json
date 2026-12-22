@@ -144,7 +144,6 @@
     "rejected_one": "Ein Datensatz konnte nicht gelesen werden und fehlt in der Auswertung:",
     "rejected_other": "{{count}} Datensätze konnten nicht gelesen werden und fehlen in der Auswertung:",
     "kind": {
-      "activities": "Lauf",
       "result": "Ergebnis",
       "assessment": "Testtermin",
       "biometric": "Körperwert",

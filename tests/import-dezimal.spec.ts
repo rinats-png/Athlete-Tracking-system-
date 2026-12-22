@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { parseActivityExport, readNumber } from '../src/domain/activityImport'
+import { parseActivityExport, readNumber, replacedActivities } from '../src/domain/activityImport'
 import { openDemo } from './helpers'
 
 const csv = (distances: string[], sep = ';') =>
@@ -34,6 +34,19 @@ test('unplausible Strecken und Tempi werden gezählt', () => {
   expect(parseActivityExport(csv(['10,02', '8,41']), 'Europe/Berlin')!.implausible).toBe(0)
 })
 
+test('ersetzt wird nur dieselbe Einheit, eins zu eins', () => {
+  const day = (rows: string[]) => parseActivityExport(['Datum;Aktivitätstyp;Titel;Distanz;Zeit', ...rows.map((r) => `2026-12-01;Laufen;${r}`)].join('\n'), 'Europe/Berlin')!.activities
+  // Ohne Uhrzeit beginnen alle um Mitternacht: eine dritte Einheit verdrängt keine.
+  const zwei = day(['morgens;5,0;00:30:00', 'abends;8,0;00:45:00'])
+  expect(replacedActivities(zwei, day(['mittags;3,0;00:20:00']))).toEqual([])
+  // Gleiche Einheit mit anderer Zahl: genau sie.
+  expect(replacedActivities(zwei, day(['abends;8,5;00:45:00'])).map((a) => a.name)).toEqual(['abends'])
+  // Zwei gleiche alte: nicht eindeutig, nichts.
+  expect(replacedActivities([...day(['x;5,0;00:30:00']), ...day(['x;6,0;00:30:00'])], day(['x;7,0;00:30:00']))).toEqual([])
+  // Was wieder in der Datei steht, bleibt.
+  expect(replacedActivities(day(['x;5,0;00:30:00']), day(['x;5,0;00:30:00', 'x;6,0;00:30:00']))).toEqual([])
+})
+
 const stored = (page: import('@playwright/test').Page) =>
   page.evaluate(() =>
     (JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{}').athletes as { activities: { distanceM: number }[] }[]).flatMap((a) => a.activities.map((x) => x.distanceM)),
@@ -50,10 +63,12 @@ test('Vorschau fragt bei Mehrdeutigkeit, warnt und ersetzt falsch gelesene Einhe
   await expect(page.getByTestId('runs-apply')).toBeEnabled()
   await page.getByTestId('runs-apply').click()
   await expect.poll(() => stored(page)).toEqual([1500, 400000])
+  await expect(page.getByTestId('runs-suspicious')).toBeVisible()
 
   await upload(page, csv(['1,500', '400']))
   await page.getByTestId('runs-decimal-dot').click()
   await expect(page.getByTestId('runs-replaced')).toBeVisible()
   await page.getByTestId('runs-apply').click()
   await expect.poll(() => stored(page)).toEqual([1500, 400])
+  await expect(page.getByTestId('runs-suspicious')).toHaveCount(0)
 })

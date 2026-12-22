@@ -144,7 +144,6 @@
     "rejected_one": "Un enregistrement n'a pas pu être lu et manque dans l'analyse :",
     "rejected_other": "{{count}} enregistrements n'ont pas pu être lus et manquent dans l'analyse :",
     "kind": {
-      "activities": "Course",
       "result": "Résultat",
       "assessment": "Bilan",
       "biometric": "Entrée biométrique",

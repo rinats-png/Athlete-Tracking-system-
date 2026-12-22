@@ -244,8 +244,28 @@ export function isImplausible(a: Pick<ParsedActivity, 'sport' | 'distanceM' | 'm
   return seconds != null && (a.distanceM / seconds > 10 || (a.distanceM < 100 && seconds > 600))
 }
 
-/** Dieselbe Einheit, anders gelesen: gleiche Herkunft, gleicher Start, gleiche Sportart. */
-export const activityStartKey = (a: Pick<ParsedActivity, 'source' | 'startedAt' | 'sport'>) => `${a.source}:${a.startedAt}:${a.sport}`
+/**
+ * Was beim erneuten Einlesen derselben Datei gleich bleibt, auch wenn das
+ * Trennzeichen anders gelesen wird: alles ausser den Zahlen mit Trennzeichen.
+ */
+const rereadKey = (a: ParsedActivity) => [a.source, a.startedAt, a.sport, a.name, a.movingS, a.elapsedS].join('|')
+
+/**
+ * Gespeicherte Einheiten, die eine neu gelesene ersetzt. Nur eindeutig eins
+ * zu eins, und nie eine, die selbst wieder in der Datei steht — sonst bleibt
+ * alles stehen.
+ */
+export function replacedActivities<T extends ParsedActivity>(stored: T[], incoming: ParsedActivity[]): T[] {
+  const incomingIds = new Set(incoming.map((a) => a.id))
+  const storedIds = new Set(stored.map((a) => a.id))
+  const group = <A extends ParsedActivity>(list: A[]) => {
+    const out = new Map<string, A[]>()
+    for (const a of list) out.set(rereadKey(a), [...(out.get(rereadKey(a)) ?? []), a])
+    return out
+  }
+  const fresh = group(incoming.filter((a) => !storedIds.has(a.id)))
+  return [...group(stored.filter((a) => !incomingIds.has(a.id)))].flatMap(([key, old]) => (old.length === 1 && fresh.get(key)?.length === 1 ? old : []))
+}
 
 /**
  * Eine Aktivitätenliste einlesen.

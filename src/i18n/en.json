@@ -144,7 +144,6 @@
     "rejected_one": "One record could not be read and is missing from the analysis:",
     "rejected_other": "{{count}} records could not be read and are missing from the analysis:",
     "kind": {
-      "activities": "Run",
       "result": "Result",
       "assessment": "Assessment",
       "biometric": "Biometric entry",

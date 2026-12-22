@@ -144,7 +144,6 @@
     "rejected_one": "Én post kunne ikke læses og mangler i analysen:",
     "rejected_other": "{{count}} poster kunne ikke læses og mangler i analysen:",
     "kind": {
-      "activities": "Løb",
       "result": "Resultat",
       "assessment": "Testrunde",
       "biometric": "Biometrisk post",

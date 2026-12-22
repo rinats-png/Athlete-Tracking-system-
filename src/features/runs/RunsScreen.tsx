@@ -8,7 +8,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { activityStartKey, deviceTimeZone, parseActivityExport, type ActivitySport, type DecimalMark, type ImportReport } from '@/domain/activityImport'
+import { deviceTimeZone, isImplausible, parseActivityExport, replacedActivities, type ActivitySport, type DecimalMark, type ImportReport } from '@/domain/activityImport'
 import { ACTIVITY_FILE_MAX_BYTES, parseActivityFile, reportFromFiles, type ActivityFileError } from '@/domain/activityFiles'
 import { formatDate, formatNumber } from '@/lib/format'
 import { AnalysisTabs } from './AnalysisTabs'
@@ -84,12 +84,8 @@ export function RunsScreen() {
       .map((s) => `${formatNumber(counts[s], locale, 0)} ${t(`runs.sport.${s}`)}`)
       .join(' · ')
   const choose = (mark: DecimalMark) => csvText != null && show(parseActivityExport(csvText, deviceTimeZone(), mark))
-  const replaced = useMemo(() => {
-    if (!report) return 0
-    const ids = new Set(activities.map((a) => a.id))
-    const starts = new Set(activities.map(activityStartKey))
-    return report.activities.filter((a) => !ids.has(a.id) && starts.has(activityStartKey(a))).length
-  }, [report, activities])
+  const replaced = useMemo(() => (report ? replacedActivities(activities, report.activities).length : 0), [report, activities])
+  const suspicious = useMemo(() => activities.filter(isImplausible).length, [activities])
   const day = (d: string) => formatDate(`${d}T12:00:00Z`, locale)
 
   return (
@@ -163,10 +159,10 @@ export function RunsScreen() {
               </div>
             )}
             {!report.ambiguousNumber && report.implausible > 0 && (
-              <p className="mt-2 text-[13px] text-warning" role="alert" data-testid="runs-implausible">{t('runs.preview.implausible', { n: formatNumber(report.implausible, locale, 0) })}</p>
+              <p className="mt-2 text-[13px] text-warning" role="alert" data-testid="runs-implausible">{t('runs.preview.implausible', { count: report.implausible })}</p>
             )}
             {!report.ambiguousNumber && replaced > 0 && (
-              <p className="mt-2 text-[13px]" data-testid="runs-replaced">{t('runs.preview.replaced', { n: formatNumber(replaced, locale, 0) })}</p>
+              <p className="mt-2 text-[13px]" data-testid="runs-replaced">{t('runs.preview.replaced', { count: replaced })}</p>
             )}
             <div className="mt-3 flex gap-2">
               <Button
@@ -196,6 +192,9 @@ export function RunsScreen() {
 
       <Panel className="mb-4" data-testid="runs-stored">
         <PanelHeader title={t('runs.stored.title')} subtitle={stored ? t('runs.stored.period', { from: day(stored.first), to: day(stored.last), n: formatNumber(activities.length, locale, 0) }) : t('runs.stored.empty')} />
+        {suspicious > 0 && (
+          <p className="border-t border-line px-4 py-3 text-[13px] text-warning" data-testid="runs-suspicious">{t('runs.stored.implausible', { count: suspicious })}</p>
+        )}
         {stored && (
           <div className="px-4 py-3 text-[13px]">
             <p data-testid="runs-stored-sports">{sportLine(stored.counts)}</p>
