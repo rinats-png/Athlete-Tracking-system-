@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Deltakelse",
-    "attendanceHint": "Fjern haken for dem som mangler: da teller de verken i tidsplanen eller i fremdriften.",
+    "attendanceHint": "Merk dem som mangler som fraværende: de teller verken i tidsplanen eller i fremdriften og vises for seg i rapporten. Fjern haken for dem som ikke var planlagt.",
     "presentOf": "{{present}} av {{total}} deltar",
     "tooMany": "Høyst {{max}} deltakere per testdag.",
     "title": "Testdag",
@@ -222,7 +222,21 @@
     "startTime": "Start (klokkeslett, valgfritt)",
     "breakMinutes": "Pause mellom rundene (minutter)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Kiosk"
+    "kiosk": "Kiosk",
+    "absent": "Fraværende",
+    "absentFor": "{{name}} fraværende",
+    "absentCount": "Fraværende: {{count}}",
+    "presentCount": "Deltar: {{count}}",
+    "values": "Se verdier",
+    "correct": "Se og rett",
+    "skip": "Hopp over stasjonen",
+    "unskip": "Mål likevel",
+    "skippedState": "Hoppet over",
+    "openState": "Åpen",
+    "skippedCount": "Hoppet over: {{count}}",
+    "report": "Rapport for testdagen",
+    "reportIntro": "Deltakelse og resultater per stasjon.",
+    "reportHint": "Registrert telles mot de oppmøtte uten dem som hoppet over. Median, beste og svakeste verdi gjelder bare de målte."
   },
   "consent": {
     "title": "Samtykke",
@@ -623,7 +637,19 @@
       "unknown_format": "Dette er ikke en KYDON-overleveringsfil.",
       "newer_version": "Filen kommer fra en nyere versjon av appen. Oppdater først.",
       "no_athlete": "Filen inneholder ingen utøver."
-    }
+    },
+    "bulk": {
+      "open": "Legg til flere",
+      "label": "Ett navn per linje",
+      "duplicates_one": "{{count}} navn går igjen eller finnes allerede. Det får en kode.",
+      "duplicates_other": "{{count}} navn går igjen eller finnes allerede. De får en kode.",
+      "limit": "Høyst {{max}} om gangen. Ikke tatt med: {{count}}.",
+      "add_one": "Legg til {{count}} utøver",
+      "add_other": "Legg til {{count}} utøvere",
+      "done_one": "{{count}} utøver lagt til.",
+      "done_other": "{{count}} utøvere lagt til."
+    },
+    "importTarget": "Importer for"
   },
   "profile": {
     "title": "Profil",
@@ -4818,7 +4844,7 @@
         "eingeschraenkteZusatzwerte": "Ekstra verdier begrenset",
         "eingeschraenktBeobachtbar": "Delvis observerbar",
         "nichtBewertbar": "Kan ikke vurderes"
-    },
+      },
       "ref": {
         "within": "Utslag innenfor referansen din (± {{u}}).",
         "change": "Utslag sammenlignet med referansen din: {{delta}} (± {{u}})."
@@ -5745,7 +5771,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Romlig (eksperimentell)",
       "adaptiv": "Adaptiv (eksperimentell)"
-  },
+    },
     "guided": {
       "title": "Veiledet testforløp",
       "intro": "Fjorten trinn for godkjenning på {{device}}. For hvert trinn: les veiledningen, utfør den, noter resultatet. Appen registrerer selv målinger så langt nettleseren leverer dem.",

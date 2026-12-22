@@ -171,7 +171,7 @@
   },
   "testDay": {
     "attendance": "Participation",
-    "attendanceHint": "Décochez les personnes absentes : elles ne comptent alors ni dans le planning ni dans la progression.",
+    "attendanceHint": "Marquez les personnes manquantes comme absentes : elles ne comptent ni dans le planning ni dans la progression et figurent à part dans le rapport. Décochez les personnes non prévues.",
     "presentOf": "{{present}} sur {{total}} participent",
     "tooMany": "{{max}} participants au maximum par journée de tests.",
     "title": "Journée de tests",
@@ -222,7 +222,21 @@
     "startTime": "Début (heure, facultatif)",
     "breakMinutes": "Pause entre les tours (minutes)",
     "window": "{{start}}–{{end}}",
-    "kiosk": "Kiosque"
+    "kiosk": "Kiosque",
+    "absent": "Absent",
+    "absentFor": "{{name}} : absent",
+    "absentCount": "Absents : {{count}}",
+    "presentCount": "Participants : {{count}}",
+    "values": "Voir les valeurs",
+    "correct": "Voir et corriger",
+    "skip": "Passer la station",
+    "unskip": "Mesurer quand même",
+    "skippedState": "Passé",
+    "openState": "En attente",
+    "skippedCount": "Passés : {{count}}",
+    "report": "Rapport de la journée de tests",
+    "reportIntro": "Participation et résultats par station.",
+    "reportHint": "Le nombre saisi est rapporté aux personnes présentes, hors stations passées. La médiane, la meilleure et la moins bonne valeur ne portent que sur les personnes mesurées."
   },
   "consent": {
     "title": "Consentement",
@@ -623,7 +637,19 @@
       "unknown_format": "Ce n'est pas un fichier de transfert KYDON.",
       "newer_version": "Le fichier provient d'une version plus récente de l'app. Mets d'abord à jour.",
       "no_athlete": "Le fichier ne contient aucun athlète."
-    }
+    },
+    "bulk": {
+      "open": "Ajouter plusieurs personnes",
+      "label": "Un nom par ligne",
+      "duplicates_one": "{{count}} nom est répété ou déjà utilisé. Un identifiant le distinguera.",
+      "duplicates_other": "{{count}} noms sont répétés ou déjà utilisés. Un identifiant les distinguera.",
+      "limit": "{{max}} au maximum à la fois. Non repris : {{count}}.",
+      "add_one": "Ajouter {{count}} athlète",
+      "add_other": "Ajouter {{count}} athlètes",
+      "done_one": "{{count}} athlète ajouté.",
+      "done_other": "{{count}} athlètes ajoutés."
+    },
+    "importTarget": "Importer pour"
   },
   "profile": {
     "title": "Profil",
@@ -4818,7 +4844,7 @@
         "eingeschraenkteZusatzwerte": "Valeurs supplémentaires limitées",
         "eingeschraenktBeobachtbar": "Partiellement observable",
         "nichtBewertbar": "Non évaluable"
-    },
+      },
       "ref": {
         "within": "Amplitude dans ta référence (± {{u}}).",
         "change": "Amplitude par rapport à ta référence : {{delta}} (± {{u}})."
@@ -5745,7 +5771,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Spatiale (expérimentale)",
       "adaptiv": "Adaptative (expérimentale)"
-  },
+    },
     "guided": {
       "title": "Procédure de test guidée",
       "intro": "Quatorze étapes pour la recette sur le {{device}}. Pour chaque étape : lire les instructions, les exécuter, noter le résultat. L'app saisit elle-même les mesures, dans la mesure où le navigateur les fournit.",

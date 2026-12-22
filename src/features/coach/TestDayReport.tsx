@@ -1,0 +1,104 @@
+import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { ArrowLeft, Printer } from 'lucide-react'
+import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { Button } from '@/components/ui/Button'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { useLocale } from '@/features/shared/useLocale'
+import { useAppData } from '@/lib/store/AppDataProvider'
+import type { StoredTestDay } from '@/lib/store/localStore'
+import { getTest } from '@/data/testCatalog'
+import { groupStats } from '@/domain/groupStats'
+import { progressOf, stationState } from '@/domain/testDay'
+import { formatDate, formatNumber } from '@/lib/format'
+import { pick } from '@/i18n/pick'
+import { ScrollRegion } from './ScrollRegion'
+import { useAthleteNames } from './useAthleteNames'
+
+/**
+ * Das Blatt zu einem Testtag. Nenner je Station sind die Anwesenden ohne die
+ * Ausgelassenen; Abwesende und Ausgelassene stehen getrennt und namentlich da,
+ * damit eine kleine Zahl nicht wie eine vollständige Gruppe aussieht.
+ */
+export function TestDayReport({ day }: { day: StoredTestDay }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { athletes } = useAppData()
+  const nameOf = useAthleteNames()
+
+  const present = athletes.filter((a) => day.athleteIds.includes(a.id))
+  const absent = athletes.filter((a) => day.absentIds.includes(a.id))
+  const names = (list: { id: string }[]) => list.map((a) => nameOf(a.id)).join(', ')
+  const num = (v: number | null) => (v == null ? '—' : formatNumber(v, locale, 2))
+
+  return (
+    <>
+      <Button asChild variant="ghost" size="sm" className="no-print mb-3 -ml-2">
+        <Link to={`/trainer/testtag/${day.id}`}>
+          <ArrowLeft size={14} aria-hidden />
+          {t('testDay.title')}
+        </Link>
+      </Button>
+      <ScreenHeader
+        eyebrow={formatDate(day.plannedOn, locale)}
+        title={day.title || t('testDay.title')}
+        intro={t('testDay.reportIntro')}
+        action={
+          <Button variant="primary" onClick={() => window.print()} className="no-print">
+            <Printer size={14} aria-hidden />
+            {t('compare.group.print')}
+          </Button>
+        }
+      />
+
+      <Panel className="mb-4">
+        <PanelHeader title={t('testDay.attendance')} />
+        <div className="space-y-1 px-4 py-3 text-[13px]" data-testid="report-attendance">
+          <p>{t('testDay.presentCount', { count: present.length })}</p>
+          <p className="text-ink-secondary">
+            {t('testDay.absentCount', { count: absent.length })}
+            {absent.length > 0 && `: ${names(absent)}`}
+          </p>
+        </div>
+      </Panel>
+
+      <Panel>
+        <PanelHeader title={t('testDay.stations')} note={t('testDay.reportHint')} />
+        <ScrollRegion label={t('testDay.stations')}>
+          <table className="report-table w-full min-w-[620px] border-collapse text-[13px]">
+            <thead>
+              <tr className="border-b border-line text-left">
+                {['testDay.stations', 'testDay.progress', 'testDay.skippedState', 'testDay.openState', 'group.median', 'group.best', 'group.worst'].map((key) => (
+                  <th key={key} scope="col" className="label-tag px-3 py-2 font-semibold">{t(key)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {progressOf(day, athletes).map((station) => {
+                const test = getTest(station.slug)
+                const by = (state: string) => present.filter((a) => stationState(day, a, station.slug) === state)
+                const skipped = by('skipped')
+                const open = by('open')
+                const stats = groupStats(present.filter((a) => !skipped.includes(a)), station.slug, day.plannedOn)
+                return (
+                  <tr key={station.slug} className="border-b border-line/60 align-top" data-testid={`report-station-${station.slug}`}>
+                    <th scope="row" className="px-3 py-2 text-left font-medium">
+                      {pick(test?.name, locale) ?? station.slug}
+                      {test && <span className="text-ink-muted"> · {test.primaryUnit}</span>}
+                    </th>
+                    <td className="readout px-3 py-2">{t('testDay.progressOf', { measured: station.measured, planned: station.planned })}</td>
+                    <td className="px-3 py-2">{skipped.length === 0 ? '—' : `${skipped.length}: ${names(skipped)}`}</td>
+                    <td className="px-3 py-2">{open.length === 0 ? '—' : `${open.length}: ${names(open)}`}</td>
+                    <td className="readout px-3 py-2">{num(stats.median)}</td>
+                    <td className="readout px-3 py-2">{num(stats.best)}</td>
+                    <td className="readout px-3 py-2">{num(stats.worst)}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </ScrollRegion>
+      </Panel>
+    </>
+  )
+}

@@ -13,6 +13,7 @@ import { consentStatus } from '@/domain/consent'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { bestInputIndex, doneOnDay, kioskResult, kioskSupported, MAX_ATTEMPTS, nextOpen, type AttemptInput } from '@/domain/kiosk'
 import { formatNumber } from '@/lib/format'
+import { stationState, withSkipped } from '@/domain/testDay'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { testImageUrl } from '@/data/testImages'
@@ -38,7 +39,7 @@ export function KioskScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay } = useAppData()
   const billing = useBilling()
   const [params] = useSearchParams()
   const [slug, setSlug] = useState(() => {
@@ -60,6 +61,10 @@ export function KioskScreen() {
   const order = useMemo(() => roster.map((a) => a.id), [roster])
   const selectedAthlete = roster.find((a) => a.id === selected) ?? null
   const dayPlan = testDays.find((d) => d.plannedOn === day && d.testSlugs.includes(slug))
+  // Ausgelassene zählen nicht zum Nenner und werden nicht als nächste aufgerufen.
+  const skipped = new Set(dayPlan ? roster.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
+  const settled = done.size + skipped.size
+  const planned = roster.length - skipped.size
 
   if (role !== 'coach') {
     return <EmptyState title={t('group.soloTitle')} body={t('group.soloBody')} action={<Button asChild variant="primary" size="md"><Link to="/profil">{t('coachDash.switchMode')}</Link></Button>} />
@@ -69,6 +74,7 @@ export function KioskScreen() {
   const preview = slug ? kioskResult(slug, inputs) : null
   const bestIdx = slug ? bestInputIndex(slug, inputs) : -1
   const blocked = (a: (typeof roster)[number]) => !consentStatus(a).mayRecord || !billing.mayMeasure(a)
+  const callable = () => order.filter((id) => !blocked(roster.find((a) => a.id === id)!))
 
   const pick1 = (id: string) => {
     setSelected(id)
@@ -83,10 +89,20 @@ export function KioskScreen() {
     if (!ok) return
     const value = Object.values(preview.values)[0]
     setFlash(t('kiosk.saved', { name: nameOf(selectedAthlete.id), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
-    const nowDone = new Set(done).add(selectedAthlete.id)
-    const next = nextOpen(order.filter((id) => !blocked(roster.find((a) => a.id === id)!)), nowDone, selectedAthlete.id)
+    const nowDone = new Set([...done, ...skipped]).add(selectedAthlete.id)
+    const next = nextOpen(callable(), nowDone, selectedAthlete.id)
     setFields(blank())
     setSelected(next)
+  }
+
+  const toggleSkip = () => {
+    if (!dayPlan || !selectedAthlete) return
+    const skip = !skipped.has(selectedAthlete.id)
+    saveTestDay(withSkipped(dayPlan, selectedAthlete.id, slug, skip))
+    if (!skip) return
+    setSelected(nextOpen(callable(), new Set([...done, ...skipped]).add(selectedAthlete.id), selectedAthlete.id))
+    setFields(blank())
+    setFlash(null)
   }
 
   const exit = () => navigate(dayPlan ? `/trainer/testtag/${dayPlan.id}` : '/trainer/testtag')
@@ -136,34 +152,34 @@ export function KioskScreen() {
           </div>
           <div className="mb-3" aria-live="polite">
             <div className="flex items-center justify-between text-[13px] text-ink-secondary">
-              <span data-testid="kiosk-progress">{t('kiosk.progress', { done: done.size, total: roster.length })}</span>
+              <span data-testid="kiosk-progress">{t('kiosk.progress', { done: done.size, total: planned })}</span>
               {flash && <span role="status" className="text-accent-text" data-testid="kiosk-flash">{flash}</span>}
             </div>
             <div className="mt-1.5 h-2 rounded-pill bg-surface-sunken" aria-hidden>
-              <i className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${roster.length === 0 ? 0 : (done.size / roster.length) * 100}%` }} />
+              <i className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${planned === 0 ? 0 : Math.min(100, (done.size / planned) * 100)}%` }} />
             </div>
           </div>
 
           {roster.length === 0 && <p className="py-6 text-[15px] text-ink-secondary">{t('group.noAthletes')}</p>}
 
-          {!selectedAthlete && roster.length > 0 && done.size === roster.length && (
+          {!selectedAthlete && roster.length > 0 && settled === roster.length && (
             <div className="rounded-lg border border-line p-6 text-center" data-testid="kiosk-all-done">
               <p className="font-display text-[26px] font-semibold">{t('kiosk.allDone')}</p>
               <p className="mt-1 text-[14px] text-ink-secondary">{t('kiosk.allDoneBody')}</p>
-              <Button asChild variant="primary" size="lg" className="mt-4"><Link to="/trainer/gruppenbericht">{t('kiosk.report')}</Link></Button>
+              <Button asChild variant="primary" size="lg" className="mt-4"><Link to={dayPlan ? `/trainer/gruppenbericht?testtag=${dayPlan.id}` : '/trainer/gruppenbericht'}>{t('kiosk.report')}</Link></Button>
             </div>
           )}
 
           {/* Die Liste bleibt auch nach dem letzten Wert: so ist ein bewusster Neuversuch möglich. */}
           {!selectedAthlete && roster.length > 0 && (
             <>
-              {done.size < roster.length && (
-              <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={() => { const n = nextOpen(order.filter((id) => !blocked(roster.find((a) => a.id === id)!)), done, null); if (n) pick1(n) }} data-testid="kiosk-next-open">
+              {settled < roster.length && (
+              <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={() => { const n = nextOpen(callable(), new Set([...done, ...skipped]), null); if (n) pick1(n) }} data-testid="kiosk-next-open">
                 {t('kiosk.nextOpen')}
                 <ChevronRight size={20} aria-hidden />
               </Button>
               )}
-              <ul className={cn('grid gap-2 sm:grid-cols-2', done.size === roster.length && 'mt-3')} data-testid="kiosk-list">
+              <ul className={cn('grid gap-2 sm:grid-cols-2', settled === roster.length && 'mt-3')} data-testid="kiosk-list">
                 {roster.map((a) => {
                   const isDone = done.has(a.id)
                   const isBlocked = blocked(a)
@@ -179,6 +195,7 @@ export function KioskScreen() {
                         <span className="min-w-0 flex-1 truncate">{nameOf(a.id)}</span>
                         {isDone && <Check size={20} aria-hidden className="text-accent-text" />}
                         {isBlocked && <span className="text-[11px] text-ink-muted">{t('kiosk.blocked')}</span>}
+                        {skipped.has(a.id) && <span className="text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
                       </button>
                     </li>
                   )
@@ -233,6 +250,11 @@ export function KioskScreen() {
                   {t('kiosk.backToList')}
                 </Button>
               </div>
+              {dayPlan && !done.has(selectedAthlete.id) && (
+                <Button variant="ghost" size="lg" className="mt-2 min-h-16 w-full" onClick={toggleSkip} data-testid="kiosk-skip">
+                  {t(skipped.has(selectedAthlete.id) ? 'testDay.unskip' : 'testDay.skip')}
+                </Button>
+              )}
               <p className="mt-3 text-[12px] text-ink-muted">{t('kiosk.rule')}</p>
             </section>
           )}
