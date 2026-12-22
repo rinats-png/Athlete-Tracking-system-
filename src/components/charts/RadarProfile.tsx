@@ -332,7 +332,7 @@ export function RadarProfile({
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto px-4 py-3">
+        <div tabIndex={0} className="overflow-x-auto px-4 py-3">
           <table className="w-full min-w-[420px] border-collapse text-[13px]">
             <thead>
               <tr className="border-b border-line text-left">

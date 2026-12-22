@@ -12,10 +12,12 @@ import { cn } from '@/lib/utils'
  * Schließt mit ✕, Tippen auf den Grund oder Escape; der Fokus springt beim
  * Öffnen ins Blatt und beim Schließen zurück.
  */
-export function Sheet({ open, onClose, title, children, testId = 'sheet', className }: {
+export function Sheet({ open, onClose, title, label, children, testId = 'sheet', className }: {
   open: boolean
   onClose: () => void
   title?: string
+  /** Name des Dialogs, wenn er keine sichtbare Überschrift hat. */
+  label?: string
   children: ReactNode
   testId?: string
   className?: string
@@ -44,6 +46,7 @@ export function Sheet({ open, onClose, title, children, testId = 'sheet', classN
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? id : undefined}
+        aria-label={title ? undefined : label}
         tabIndex={-1}
         data-testid={testId}
         onClick={(e) => e.stopPropagation()}

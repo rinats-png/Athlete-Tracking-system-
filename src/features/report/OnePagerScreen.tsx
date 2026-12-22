@@ -114,7 +114,7 @@ export function OnePagerScreen() {
         {/* --- Profil ----------------------------------------------------- */}
         <section className="mt-4">
           <h2 className="label-tag">{t('onePager.profile')}</h2>
-          <div className="overflow-x-auto print:overflow-visible">
+          <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
           <table className="report-table mt-1 w-full border-collapse text-[12px]">
             <thead>
               <tr className="border-b border-line text-left">
@@ -150,7 +150,7 @@ export function OnePagerScreen() {
         {/* --- Messwerte -------------------------------------------------- */}
         <section className="mt-4">
           <h2 className="label-tag">{t('onePager.measured')}</h2>
-          <div className="overflow-x-auto print:overflow-visible">
+          <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
           <table className="report-table mt-1 w-full border-collapse text-[12px]">
             <thead>
               <tr className="border-b border-line text-left">

@@ -16,7 +16,7 @@ export function RecentTests({
   const { t } = useTranslation()
 
   return (
-    <div className="overflow-x-auto">
+    <div tabIndex={0} className="overflow-x-auto">
       <table className="w-full min-w-[560px] border-collapse text-[13px]">
         <thead>
           <tr className="border-b border-line text-left">

@@ -1364,3 +1364,9 @@ input[data-number-state='range'] {
   color: var(--critical);
   box-shadow: inset 0 0 0 2px var(--critical);
 }
+
+/* Ziele mindestens 24 px (WCAG 2.5.8): kein Kontrollkästchen kleiner, auch wo es `size-4`/`h-5` trägt. */
+input[type='checkbox'] {
+  min-width: 24px;
+  min-height: 24px;
+}
