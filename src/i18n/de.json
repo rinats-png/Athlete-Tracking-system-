@@ -395,7 +395,6 @@
     "squat10RmKg": "Kniebeuge 10RM",
     "press10RmKg": "Drücken 10RM",
     "hrEndBpm": "Puls am Ende",
-    "hrAfter1min": "Puls nach 1 min",
     "hrAfter60Bpm": "Puls nach 60 s",
     "successfulAttempts": "Gelungene Versuche",
     "posture": "Körperhaltung",
@@ -1861,5 +1860,198 @@
       "2": "Neutralgriff",
       "3": "Untergriff"
     }
+  },
+  "assessments": {
+    "all": "Alle Termine"
+  },
+  "block": {
+    "report": {
+      "better": "Verbesserung um {{change}}, über der Messschwankung (belegt ab {{limit}}).",
+      "missing": "Keine Messung am Blockende erfasst.",
+      "noise": "Änderung um {{change}}, innerhalb der Messschwankung (belegt ab {{limit}}). Eine Veränderung ist nicht belegt.",
+      "open": "Die Messung am Blockende steht noch aus.",
+      "unknown": "Die Messschwankung ist noch nicht bekannt, die Änderung lässt sich nicht einordnen.",
+      "worse": "Verschlechterung um {{change}}, über der Messschwankung (belegt ab {{limit}})."
+    }
+  },
+  "cal": {
+    "remind": {
+      "notifyBody": "Heute steht eine Trainingseinheit an.",
+      "notifyBodyAt": "Training um {{time}} Uhr.",
+      "notifyTitle": "Training heute"
+    },
+    "time": {
+      "at": "{{time}} Uhr"
+    }
+  },
+  "coach": {
+    "addAthlete": "Athlet hinzufügen",
+    "athletes": "Athleten",
+    "filter": {
+      "allSports": "Alle Sportarten",
+      "more": "Weitere {{count}} zeigen",
+      "noSport": "Ohne Sportart",
+      "none": "Niemand passt zur Suche.",
+      "search": "Athleten suchen",
+      "shown": "{{shown}} von {{total}} angezeigt",
+      "sport": "Sportart"
+    },
+    "unnamed": "Ohne Namen"
+  },
+  "coachDash": {
+    "title": "Trainerbereich"
+  },
+  "lib": {
+    "minutes": "{{n}} min",
+    "restS": "Pause {{s}} s",
+    "sessionTag": "Bibliotheksplan"
+  },
+  "look": {
+    "info": "Mehr dazu",
+    "today": {
+      "missed": "verpasst · nachholen?",
+      "percentile": "Perzentil {{score}}"
+    }
+  },
+  "own": {
+    "tag": "Eigene Einheit"
+  },
+  "plan": {
+    "block": {
+      "interval": "{{reps}} × {{work}} Min. Arbeit, {{rec}} Min. aktive Pause, {{min}}–{{max}} % der maximalen Herzfrequenz",
+      "jumps": "Sprungformen und Umfang wählt der Trainer.",
+      "sprint": "{{sets}} Sätze × {{reps}} × {{dist}} m, maximal, Pause höchstens {{rec}} s",
+      "strength": "{{sets}} Sätze bei {{min}}–{{max}} % 1RM. Die Übung wählt der Trainer.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximale Bewegungsabsicht. Übung, Sätze und Wiederholungen wählt der Trainer."
+    },
+    "intent": {
+      "ACCELERATION": "Beschleunigung",
+      "AEROBIC_BASE": "Grundlagenausdauer",
+      "AGILITY_COD": "Agilität und Richtungswechsel",
+      "COMBAT_ROUNDS": "Kampfrunden",
+      "COMPROMISED_RUNNING": "Laufen unter Ermüdung",
+      "FIGHT_SIMULATION": "Kampfsimulation",
+      "GPP": "Allgemeine Grundlage",
+      "GRIP_ENDURANCE": "Griffausdauer",
+      "HYPERTROPHY_SUPPORT": "Muskelaufbau",
+      "HYROX_STATIONS": "Hyrox-Stationen",
+      "ISOMETRIC_STRENGTH": "Isometrische Kraft",
+      "LONG_ENDURANCE": "Lange Ausdauer",
+      "MAX_SPEED": "Maximale Geschwindigkeit",
+      "MAX_STRENGTH": "Maximalkraft",
+      "METCON": "Metcon",
+      "MOBILITY": "Beweglichkeit",
+      "PLYOMETRIC": "Plyometrie",
+      "POWER": "Power",
+      "PRIMING": "Priming",
+      "RACE_REHEARSAL": "Wettkampfprobe",
+      "RECOVERY_AEROBIC": "Aktive Erholung",
+      "RELATIVE_STRENGTH": "Relative Kraft",
+      "REPEATED_HIGH_INTENSITY": "Wiederholte hohe Intensität",
+      "REPEATED_SPRINT": "Wiederholte Sprints",
+      "STRENGTH_ENDURANCE": "Kraftausdauer",
+      "STRENGTH_VOLUME": "Kraftvolumen",
+      "TAPER_MAINTENANCE": "Taper und Erhalt",
+      "THRESHOLD": "Schwelle",
+      "VO2MAX": "VO₂max"
+    },
+    "openSession": "Offene Einheit: Absicht ohne belegte Dosis",
+    "rules": {
+      "max_strength_80": {
+        "limit0": "Allgemein ist die Evidenz hoch, im Kampfsport mittel (Frauen unterrepräsentiert). Hier gilt die vorsichtigere Stufe.",
+        "limit1": "Wiederholungen, Übung und Reihenfolge legt die Quelle nicht fest: die Wahl der Übung bleibt beim Trainer.",
+        "limit2": "Periodisierung selbst ist für den Krafteffekt nicht belegt.",
+        "limit3": "Bei Ausdauersportlern (Radsport, Evidenz niedrig) verbesserte schweres Krafttraining Effizienz und Leistung ohne Änderung der VO₂max; in Hybridplänen bleibt Kraft deshalb erhalten.",
+        "title": "Maximalkraft ab 80 % 1RM"
+      },
+      "plyo_combat": {
+        "limit0": "Die Stichproben waren überwiegend männlich und mehrheitlich unter 18 Jahre alt; keine automatische Übertragung auf Frauen, Masters oder Elite.",
+        "limit1": "Kein Effekt auf Körper-, Fett- oder Muskelmasse.",
+        "limit2": "Sprungformen, Kontakte und Aufbau legt die Quelle nicht fest: sie wählt der Trainer.",
+        "title": "Plyometrie im Kampfsport"
+      },
+      "power_30_70": {
+        "limit0": "Maximale konzentrische Bewegungsabsicht. Sätze und Wiederholungen legt KYDON nicht fest; eine Frequenz nennt die Quelle nicht.",
+        "limit1": "Im Kampfsport verbesserte Krafttraining auch spezifische Aktionen; Frauen unterrepräsentiert.",
+        "title": "Power bei 30 bis 70 % 1RM"
+      },
+      "rst_30m": {
+        "limit0": "Läufe bis 10 Sekunden, Pause bis 60 Sekunden; Alter 14 bis 35 Jahre, 2 bis 12 Wochen.",
+        "limit1": "Mehr Frequenz, Dauer, Volumen oder Distanz brachte keinen belegten Zusatznutzen.",
+        "limit2": "Für Hybrid nur übertragen; für Grappling verwandt (Team- und Kampfsport), nicht direkt untersucht.",
+        "title": "Wiederholte Sprints, 3 Sätze × 6 × 30 m"
+      },
+      "vo2_4x4": {
+        "limit0": "Die Stärke gilt für die Entwicklung der VO₂max, nicht für die Leistung in der Sportart.",
+        "limit1": "Direkte Evidenz für Hybrid und Kampfsport zu genau dieser Form ist niedrig.",
+        "limit2": "Andere Intervallformen können gleichwertig sein; 4 × 4 ist nicht allgemein überlegen.",
+        "title": "Intervalle 4 × 4 Minuten"
+      }
+    }
+  },
+  "pricing": {
+    "feature": {
+      "card": "Performance Card zum Teilen",
+      "coachProof": "Wirksamkeitsnachweis — belegen, dass die Betreuung wirkt",
+      "cockpit": "Cockpit mit Signalen und einstellbaren Schwellen",
+      "csvImport": "Bestehende Tabellen einlesen",
+      "decisionLog": "Decision-Log mit Wirkungsprüfung",
+      "diaryFull": "Volles Tagebuch: Schlafqualität, Stress, Muskelkater, Schritte, Adhärenz, Notiz",
+      "diaryLight": "Tagebuch light: Gewicht, Schlaf, Energie, Einheiten",
+      "durability": "Ermüdungsresistenz: frisch gegen ermüdet, aus deinen Tests, im Verlauf",
+      "errorBand": "Messfehler und das Urteil, ob eine Veränderung echt ist",
+      "export": "Vollständiger Export, jederzeit und kostenlos",
+      "forecast": "Formprognose auf ein Datum, mit Unsicherheitsband",
+      "groupTest": "Gruppentestmodus für einen ganzen Testtag",
+      "health": "Gesundheitsschicht: Laborverlauf, Symptome, Zyklus, Medikation (Art. 9)",
+      "heatmap": "Gruppen-Heatmap",
+      "history": "Eigener Verlauf, unbegrenzt viele Messungen",
+      "loadMonitoring": "Belastung: Wochenlast, Verhältnis 7:28, Blockvergleich",
+      "measure": "Alle Tests mit Protokoll und Bedingungen",
+      "multiAthlete": "Bis zu drei Athleten in einem Konto",
+      "multiCoach": "Weitere Trainer im Team — gleicher Bestand, eine Zählung",
+      "nutrition": "Ernährung: Mahlzeiten, Makros, Referenzumsatz, Open Food Facts",
+      "ownProfile": "Sechs Achsen gegen die eigene Bestleistung",
+      "peakWeek": "Peak Week als Protokoll",
+      "percentile": "Perzentil, wo eine belegte Referenz vorliegt",
+      "plusForAthletes": "Deine Athleten bekommen Plus, ohne selbst zu zahlen",
+      "reminders": "Wiederholungstermine und Kalenderdatei",
+      "reportPdf": "Druckfertiger Report",
+      "requirementGap": "Welche Achse für deine Disziplin am meisten bringt",
+      "runAnalysis": "Läufe: Import von Strava oder Garmin, Form, Prognosen",
+      "seasonPlan": "Kontrollpunkte bis zum Wettkampf",
+      "sportAnalysis": "HYROX- und Kampfsport-Auswertung: Laufabfall, Stationen, Runden",
+      "sportModule": "Die Kennzahlen der eigenen Sportart an einer Stelle",
+      "sync": "Automatischer Abgleich: Sicherung und alle deine Geräte",
+      "targetStandards": "Zielwerte des konkreten Einstellungstests",
+      "trainingLog": "Trainingslog mit Sätzen, e1RM und Muskelvolumen",
+      "unlimitedReports": "Reports ohne Deckel",
+      "whiteLabel": "Eigenes Logo im Report",
+      "yearReview": "Jahresrückblick"
+    }
+  },
+  "reminders": {
+    "notifyBody_one": "{{test}} ist zur Nachmessung fällig.",
+    "notifyBody_other": "{{count}} Tests sind zur Nachmessung fällig.",
+    "notifyTitle": "Nachmessung fällig"
+  },
+  "whatsNew": {
+    "close": "Verstanden",
+    "eyebrow": "Was ist neu",
+    "items": {
+      "account": "Konto und Abgleich: KYDON gleicht jetzt mit deinem Konto von selbst ab. Deine Daten sind auf Servern in der EU gesichert und auf jedem deiner Geräte aktuell. Ausschalten kannst du das im Profil — vorher siehst du, was dann nicht mehr geht.",
+      "design": "Neues Design: Milchglas-Karten mit Ebenen, Mono-Ziffern für Messwerte und ruhigere Übergänge — hell und dunkel.",
+      "energy": "Tagebuch: neues Feld „Energie in der Einheit“ (1–5) neben Verpflegung und Magen-Darm.",
+      "fuel": "Neuer Bereich Fuel in der unteren Leiste: die Regel deiner Disziplin (Ausdauer, Kampfsport, Teamsport) mit Quellen und Evidenzabzeichen, Plan für Einheit und Wettkampf, deine Schweißrate und Magen-Darm-Grenze.",
+      "images": "Fotos der Testaufbauten in den Beschreibungen statt Skizzen.",
+      "pro": "Ernährung und Fuel gehören zu Pro.",
+      "protein": "Proteinspanne jetzt 1,6–2,2 g/kg und Tag (bisher 1,2–2,0).",
+      "search": "Suche: Die Lupe oben findet Sportarten, Tests, Trainings, Pläne und Übungen, zum Beispiel «Norwegian 4×4», «Cooper» oder «Judo». Oder du wählst, was du trainieren willst: Ausdauer, VO2max, Kraft, Kraftausdauer, Griffkraft und mehr. Ein gefundenes Training startest du direkt.",
+      "sensitive": "Gesundheitsnahe Angaben — Schlaf, Stress, Puls, Körperfett, Beschwerden — gleicht KYDON nur noch mit deiner ausdrücklichen Einwilligung ab. Ohne sie bleiben sie auf dem Gerät. Entscheiden kannst du im Profil unter «Daten».",
+      "supplements": "Informationsseite zu Nahrungsergänzung mit Evidenz, Quellenlinks und Anti-Doping-Hinweis — ohne Dosierung und ohne Marken.",
+      "tests": "Testbibliothek nach Protokoll 1.0: 126 Tests in 29 Bereichen, jeder mit Ziel, Aufbau, Schritten und Bewertung.",
+      "tournament": "Turniertag-Planer für Kampfsport: Verpflegung und Flüssigkeit zwischen den Kämpfen."
+    },
+    "title": "Neu bei KYDON:"
   }
 }

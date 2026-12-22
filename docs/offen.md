@@ -677,3 +677,13 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 - Gegengelesen, nicht abgenommen; die letzte Drop-Jump-Korrektur im Gruppentest ist noch nicht gegengelesen.
 - Gruppentest mit sehr vielen Feldern (Hyrox, 16 je Person): bei 250 Personen 39–209 ms je Eingabe, auf dem Telefon nicht gemessen; «Pflichtfeld» erscheint sofort an allen übrigen Feldern.
 - Eigene Pläne: bei 3 Sätzen gibt es keinen ganzen Satz mehr dazu (wäre +33 %).
+
+## Ladezeit nach der Teilung des Startpakets (22.12.)
+
+Startseite und Diagnostik liegen wieder im Startpaket, ihre Texte im Hauptwörterbuch;
+Leistenziele werden im Leerlauf geholt. Gemessen (CPU 4x, 150 ms, 1,6 Mbit, ohne
+Service Worker, Median aus 5): Kaltstart 5,18 → 3,16 s, /plan 932 → 38 ms,
+/diagnostik 117 → 108 ms (vor der Teilung mit derselben Messung 90 ms).
+
+**Offen:** Das Startpaket hat nur noch rund 12 KiB Luft bis 1500 KiB. Nicht auf
+einem echten Telefon gemessen.

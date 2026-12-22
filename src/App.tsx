@@ -2,6 +2,8 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState, type Componen
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
+import { AthleteToday } from '@/features/today/AthleteToday'
+import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
 import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
 /*
@@ -119,12 +121,33 @@ function screen<T extends Record<string, ComponentType>>(
 }
 
 const COACH_TODAY = screen(() => import('@/features/coach/CoachToday'), 'CoachToday')
-const ATHLETE_TODAY = screen(() => import('@/features/today/AthleteToday').then(({ AthleteToday }) => ({ AthleteToday })), 'AthleteToday')
+
+/**
+ * Nach dem ersten Bild, wenn der Browser Luft hat: Zusatzwörterbuch und die
+ * Ziele der unteren Leiste holen, damit der erste Wechsel nicht darauf wartet.
+ * Scheitert es, lädt der Wechsel selbst noch einmal.
+ */
+function ladeLeistenziele() {
+  const still = () => {}
+  void loadExtra().catch(still)
+  void import('@/features/tests/TestCatalogScreen').catch(still)
+  void import('@/features/analysis/AnalysisHome').catch(still)
+  void import('@/features/plan/PlanHubScreen').catch(still)
+}
 
 /** Startseite: Trainer sehen «Heute» mit der Teamlage, alle anderen die Übersicht. */
 function HomeRoute() {
   const { role } = useAppData()
-  return role === 'coach' ? COACH_TODAY : ATHLETE_TODAY
+  useEffect(() => {
+    // Safari kennt requestIdleCallback nicht.
+    if (window.requestIdleCallback) {
+      const id = window.requestIdleCallback(ladeLeistenziele, { timeout: 4000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = setTimeout(ladeLeistenziele, 1500)
+    return () => clearTimeout(id)
+  }, [])
+  return role === 'coach' ? COACH_TODAY : <AthleteToday />
 }
 
 const router = createBrowserRouter([
@@ -139,7 +162,7 @@ const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomeRoute /> },
-          { path: 'diagnostik', element: screen(() => import('@/features/diagnostics/DiagnosticsHub').then(({ DiagnosticsHub }) => ({ DiagnosticsHub })), 'DiagnosticsHub') },
+          { path: 'diagnostik', element: <DiagnosticsHub /> },
           { path: 'diagnostik/bereich/:area', element: screen(() => import('@/features/diagnostics/AreaScreen'), 'AreaScreen') },
           { path: 'diagnostik/termine', element: screen(() => import('@/features/assessments/AssessmentListScreen'), 'AssessmentListScreen') },
           { path: 'sport/:id', element: screen(() => import('@/features/diagnostics/SportScreen'), 'SportScreen') },
