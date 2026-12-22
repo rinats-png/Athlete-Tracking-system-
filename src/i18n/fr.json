@@ -544,7 +544,9 @@
     "splitBoth": "Veuillez saisir les deux temps intermédiaires",
     "splitOrder": "Le temps à 40 m doit être supérieur au temps à 20 m",
     "splitConflict": "Le temps ne correspond pas aux temps intermédiaires. Veuillez ne saisir que l’un des deux",
-    "splitRunUp": "Avec des temps intermédiaires, l’élan est de 20 m départ arrêté. Veuillez corriger l’élan indiqué"
+    "splitRunUp": "Avec des temps intermédiaires, l’élan est de 20 m départ arrêté. Veuillez corriger l’élan indiqué",
+    "carryMismatch": "La charge ou la distance ne correspond pas à 2 × 18 kg et 4 × 22,86 m (91 m). Tel quel, aucune comparaison.",
+    "rsiMismatch": "L’indice ne correspond pas à la hauteur de saut et au temps de contact. Il s’agit de la hauteur en mètres divisée par le temps de contact en secondes. Tel quel, aucune comparaison."
   },
   "attempts": {
     "title": "Tentatives",
@@ -1931,7 +1933,7 @@
       "4": "Sans limite de temps, sur les genoux"
     },
     "broncoForm": {
-      "1": "Herbe, chaussures à crampons, pied sur la ligne ou au-delà",
+      "1": "Herbe, chaussures à crampons, pied sur la ligne à chaque demi-tour",
       "2": "Autre"
     },
     "rugbyPosition": {
@@ -1971,6 +1973,10 @@
       "2": "Tapis 1 %, dès 8,6 km/h, +1,4 km/h toutes les 5 min, seuil par Dmax modifié",
       "3": "Autre"
     },
-    "flyingRunUp": {"1": "20 m départ arrêté", "2": "30 m départ arrêté", "3": "Autre élan"}
+    "flyingRunUp": {
+      "1": "20 m départ arrêté",
+      "2": "30 m départ arrêté",
+      "3": "Autre élan"
+    }
   }
 }

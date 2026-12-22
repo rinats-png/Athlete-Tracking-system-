@@ -544,7 +544,9 @@
     "splitBoth": "Please enter both split times",
     "splitOrder": "The time at 40 m must be greater than the time at 20 m",
     "splitConflict": "The time does not match the split times. Please enter only one of the two",
-    "splitRunUp": "With split times the run-up is 20 m from standing. Please adjust the run-up setting"
+    "splitRunUp": "With split times the run-up is 20 m from standing. Please adjust the run-up setting",
+    "carryMismatch": "Load or distance does not match 2 × 18 kg and 4 × 22.86 m (91 m). As entered, there is no comparison.",
+    "rsiMismatch": "The index does not match jump height and contact time. It means height in metres divided by contact time in seconds. As entered, there is no comparison."
   },
   "attempts": {
     "title": "Attempts",
@@ -1931,7 +1933,7 @@
       "4": "No time limit, on the knees"
     },
     "broncoForm": {
-      "1": "Grass, studded boots, foot on or over the line",
+      "1": "Grass, studded boots, foot on the line at every turn",
       "2": "Other"
     },
     "rugbyPosition": {
@@ -1971,6 +1973,10 @@
       "2": "Treadmill 1%, from 8.6 km/h, +1.4 km/h every 5 min, threshold by modified Dmax",
       "3": "Other"
     },
-    "flyingRunUp": {"1": "20 m from standing", "2": "30 m from standing", "3": "Other run-up"}
+    "flyingRunUp": {
+      "1": "20 m from standing",
+      "2": "30 m from standing",
+      "3": "Other run-up"
+    }
   }
 }

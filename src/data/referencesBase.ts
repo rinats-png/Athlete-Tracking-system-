@@ -34,7 +34,7 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
  * bleiben draussen, bis jemand hier festlegt, wofür sie taugen.
  */
 
-type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt' | 'feldrang' | 'mehrfach' | 'datenzweifel' | 'rechte_offen'
+type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'mittel_orientierung' | 'gesperrt' | 'feldrang' | 'mehrfach' | 'datenzweifel' | 'rechte_offen'
 
 /**
  * Sportarten einer Quelle, die in der App mehrere Disziplinen sind. Die Quelle
@@ -140,7 +140,8 @@ export const BINDUNG: Record<string, Bindung> = {
   klimmzug1rm_polizei: 'mittelwert',
   // Schwesig et al. 2019: Laufband, 4 mmol/l, dritte und vierte Liga.
   laktat4_fussball: 'orientierung',
-  laktat_dmax_kader: 'mittelwert',
+  // Ji et al. 2022: Kader vieler Sportarten in einer Gruppe, so von der Quelle gebildet; deshalb nie mehr als Orientierung.
+  laktat_dmax_kader: 'mittel_orientierung',
   // Nikolaidis et al. 2018 und 2021: nur die Leistung; die Kraft misst die Quelle als Bremslast.
   fv_ergometer_fussball: 'mittelwert',
   fv_ergometer_marathon: 'mittelwert',
@@ -293,7 +294,7 @@ function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
 
 /** Die Werte in der Form der Auswahl; `null`, wenn die Quelle keine vergleichbare Angabe macht. */
 function werteAus(s: ReferenzEintrag['statistik'], bindung: Bindung) {
-  if (bindung === 'mittelwert') {
+  if (bindung === 'mittelwert' || bindung === 'mittel_orientierung') {
     return s.art === 'kennwerte' && s.mittelwert !== null
       ? { method: 'mean' as const, mean: s.mittelwert, ...(s.sd !== null ? { sd: s.sd } : {}) }
       : null
@@ -353,7 +354,7 @@ function alsReferenz(e: ReferenzEintrag, bindung = BINDUNG[e.gruppe.id]): Refere
     source: { study: e.nutzung.namensnennung, n: e.n, license: e.nutzung.art === 'cc_by' ? 'cc_by' : 'public_domain' },
     quality: e.qualitaet,
     ...(note ? { protocolNote: note } : {}),
-    ...(bindung === 'orientierung' || bindung === 'feldrang' ? { orientationOnly: true } : {}),
+    ...(bindung === 'orientierung' || bindung === 'mittel_orientierung' || bindung === 'feldrang' ? { orientationOnly: true } : {}),
     ...(bindung === 'feldrang' ? { fieldRanking: true } : {}),
     ...(persons != null ? { persons } : {}),
   }

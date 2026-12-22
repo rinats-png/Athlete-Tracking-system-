@@ -299,7 +299,7 @@ Yours sincerely,
 | | |
 |---|---|
 | Veröffentlichung | Iglesias-Soler u. a. 2021, [10.3389/fpsyg.2021.627834](https://doi.org/10.3389/fpsyg.2021.627834), CC BY 4.0 |
-| Belegt | Perzentile je Lebensjahr, Personen beim Shuttle-Run nur als Summe über 10 bis 18 Jahre: 4868 Jungen, 4916 Mädchen |
+| Belegt | Perzentile je Lebensjahr, Personen beim Shuttle-Run nur als Summe über 10 bis 18 Jahre: 4837 Jungen und 4886 Mädchen laut Zusatztabellen der Schwesterarbeit [10.3390/ijerph19073963](https://doi.org/10.3390/ijerph19073963). Unsere frühere Angabe 4868 und 4916 war im Artikeltext nicht wiederzufinden; vor dem Versand an den Tabellen prüfen |
 | Wirkung | Ohne Personenzahl je Lebensjahr zeigt KYDON keinen Fremdvergleich |
 | Empfänger | korrespondierende Person laut Artikelseite |
 

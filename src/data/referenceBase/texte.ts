@@ -283,7 +283,7 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
   bronco_super_rugby: {
     name: { de: 'Super Rugby, gleiche Position', en: 'Super Rugby, same position' },
     hinweis: {
-      de: 'Profis im Rugby Union, 2015 bis 2025. Auf Rasen, in Rugbyschuhen, Fuss an die Linie, nach rund 20 Minuten Aufwärmen. Die Perzentile hat die Quelle aus einem Modell gerechnet. Das Alter nennt sie nur als Mittel (22 bis 25 Jahre); 18 bis 35 ist eine Annahme von KYDON.',
+      de: 'Profis im Rugby Union, 2015 bis 2025. Auf Rasen, in Rugbyschuhen, Fuss auf der Linie, nach rund 20 Minuten Aufwärmen. Die Perzentile hat die Quelle aus einem Modell gerechnet. Das Alter nennt sie nur als Mittel (22 bis 25 Jahre); 18 bis 35 ist eine Annahme von KYDON.',
       en: 'Rugby union professionals, 2015 to 2025. On grass, in rugby boots, foot on the line, after about 20 minutes of warm-up. The source calculated the percentiles from a model. It gives age only as an average (22 to 25 years); 18 to 35 is an assumption by KYDON.',
     },
   },
@@ -302,17 +302,17 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     },
   },
   bank10rm_studenten: {
-    name: { de: 'Studenten in den USA im Kraftkurs, gleiches Körpergewicht', en: 'Students in the USA on a strength course, same body weight' },
+    name: { de: 'Studenten in den USA im Kraftkurs, gleiche Gewichtsklasse', en: 'Students in the USA on a strength course, same weight class' },
     hinweis: {
       de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses, im Mittel knapp vier Jahre Erfahrung. Gilt nur für das Bankdrücken mit der Langhantel, nicht für die Summe des Tests. Die Personenzahlen weichen in zwei Tabellen der Quelle um bis zu zwei voneinander ab; hier steht die kleinere.',
       en: 'Men at one university at the start of a strength course, with almost four years of experience on average. Applies only to the barbell bench press, not to the test total. Two tables in the source differ by up to two people per group; the smaller number is shown.',
     },
   },
   carry_feuerwehr: {
-    name: { de: 'Bewerbende bei der Feuerwehr in Kalifornien', en: 'Firefighter applicants in California' },
+    name: { de: 'Feuerwehr-Anwärter in Ausbildung, Kalifornien', en: 'Firefighter trainees in California' },
     hinweis: {
-      de: 'Letzter Test einer Reihe, im Freien, Zeit von Hand. Aufnehmen vom Boden, gehen oder laufen, Absetzen erlaubt. Alter nur als «über 18» genannt; die Grenze 40 ist eine Annahme von KYDON.',
-      en: 'Last test of a series, outdoors, hand-timed. Picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.',
+      de: 'Letzter Test einer Reihe, im Freien, Zeit von Hand. Zwei Kettlebells vom Boden aufnehmen, gehen oder laufen, Absetzen erlaubt. Alter nur als «über 18» genannt; die Grenze 40 ist eine Annahme von KYDON.',
+      en: 'Last test of a series, outdoors, hand-timed. Two kettlebells picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.',
     },
   },
   sprung105_freizeit: {
@@ -332,15 +332,15 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
   laktat4_fussball: {
     name: { de: 'Berufsfussballer, 3. und 4. Liga in Deutschland', en: 'Professional footballers, German third and fourth division' },
     hinweis: {
-      de: 'Laufband ohne Steigung, Schwelle fest bei 4 mmol/l, alle Positionen zusammen. Das Alter nennt die Quelle nur als Mittel (25 Jahre); 18 bis 35 ist eine Annahme von KYDON.',
-      en: 'Treadmill without incline, threshold fixed at 4 mmol/l, all positions together. The source gives age only as an average (25 years); 18 to 35 is an assumption by KYDON.',
+      de: 'Laufband ohne Steigung, Schwelle fest bei 4 mmol/l, alle Positionen mit Torhütern zusammen, zu Beginn der Vorbereitung. Alle über 18, im Mittel 25 Jahre; die obere Grenze 35 ist eine Annahme von KYDON.',
+      en: 'Treadmill without incline, threshold fixed at 4 mmol/l, all positions together including goalkeepers, at the start of pre-season. All over 18, 25 years on average; the upper limit of 35 is an assumption by KYDON.',
     },
   },
   laktat_dmax_kader: {
     name: { de: 'Nachwuchskader in Deutschland, verschiedene Sportarten', en: 'Youth squad athletes in Germany, various sports' },
     hinweis: {
-      de: 'Laufband mit 1 % Steigung, Schwelle nach dem modifizierten Dmax-Verfahren. Die Sportarten stehen in der Quelle nicht getrennt. Das Alter nennt sie nur als Mittel (15 bis 16 Jahre); die Grenze 13 ist eine Annahme von KYDON.',
-      en: 'Treadmill at 1% incline, threshold by the modified Dmax method. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.',
+      de: 'Laufband mit 1 % Steigung, Schwelle nach dem modifizierten Dmax-Verfahren, der erste Punkt liegt dort, wo die Kurve die Steigung 1 erreicht. Nur ausbelastete Tests, 100 von 248 Personen. Die Sportarten stehen in der Quelle nicht getrennt. Das Alter nennt sie nur als Mittel (15 bis 16 Jahre); die Grenze 13 ist eine Annahme von KYDON.',
+      en: 'Treadmill at 1% incline, threshold by the modified Dmax method, with the first point where the curve reaches a slope of 1. Only tests to exhaustion, 100 of 248 people. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.',
     },
   },
   fv_ergometer_fussball: {

@@ -544,7 +544,9 @@
     "splitBoth": "Introduce los dos tiempos parciales",
     "splitOrder": "El tiempo a los 40 m debe ser mayor que el tiempo a los 20 m",
     "splitConflict": "El tiempo no coincide con los parciales. Introduce solo una de las dos cosas",
-    "splitRunUp": "Con tiempos parciales la carrera previa es de 20 m desde parado. Ajusta ese dato"
+    "splitRunUp": "Con tiempos parciales la carrera previa es de 20 m desde parado. Ajusta ese dato",
+    "carryMismatch": "La carga o la distancia no coincide con 2 × 18 kg y 4 × 22,86 m (91 m). Así no hay comparación.",
+    "rsiMismatch": "El índice no coincide con la altura del salto y el tiempo de contacto. Es la altura en metros dividida por el tiempo de contacto en segundos. Así no hay comparación."
   },
   "attempts": {
     "title": "Intentos",
@@ -1931,7 +1933,7 @@
       "4": "Sin límite de tiempo, sobre las rodillas"
     },
     "broncoForm": {
-      "1": "Césped, botas con tacos, pie sobre la línea o más allá",
+      "1": "Césped, botas con tacos, pie en la línea en cada giro",
       "2": "Otra"
     },
     "rugbyPosition": {
@@ -1971,6 +1973,10 @@
       "2": "Cinta 1 %, desde 8,6 km/h, +1,4 km/h cada 5 min, umbral por Dmax modificado",
       "3": "Otro"
     },
-    "flyingRunUp": {"1": "20 m desde parado", "2": "30 m desde parado", "3": "Otra carrera previa"}
+    "flyingRunUp": {
+      "1": "20 m desde parado",
+      "2": "30 m desde parado",
+      "3": "Otra carrera previa"
+    }
   }
 }

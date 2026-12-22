@@ -83,7 +83,7 @@ Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung a
 | Tomkinson 2025, Griffkraft | Personen je Altersklasse nicht genannt. Untergrenze aus einer der vereinten Studien, Landi 2020 ([10.1002/jcsm.12610](https://doi.org/10.1002/jcsm.12610)), Tab. 2 und 3: 25 bis 79 Jahre | 25–79 mit dieser Untergrenze, darunter und darüber kein Vergleich |
 | Dodds 2014, Griffkraft | mit 5 Jahren bis zu zwei Messungen je Kind: gezählt wird die Hälfte. 10 und 15 Jahre: Angabe der Quelle, gezählt über ±2,5 Jahre. Mit genau 15 hat keine der Studien gemessen; der Wert ist geschätzt, das steht am Vergleich | nur mit genau 5, 10 und 15 Jahren |
 | MoMo, Standweitsprung (PMC7516256) | nur Altersbänder, siehe unten | kein Vergleich |
-| DAFIS, Beep-Test (PMC7932997) | 4868 Jungen und 4916 Mädchen über 10–18 Jahre zusammen, siehe unten | kein Vergleich |
+| DAFIS, Beep-Test (PMC7932997) | nur als Summe über 10–18 Jahre, siehe unten | kein Vergleich |
 | Mangine 2018, Fran und Grace (PMC6102159) | Personen je Workout nicht genannt | kein Vergleich |
 | AMCOHF 2026, VO₂max Fahrrad ([10.1007/s00421-025-05978-w](https://doi.org/10.1007/s00421-025-05978-w)) | Gruppengrösse abzüglich aller Personen desselben Geschlechts ohne gemessenen Wert: Männer 34, 61, 87, 79; Frauen 60, 85, 94, 45 | mit dieser Untergrenze |
 | OpenPowerlifting | jede Person einmal, mit ihrem jüngsten Wettkampf. Vertauschte Vor- und Nachnamen sind seit [Nachtrag 13](referenzdb/PRUEFUNG.md) zusammengeführt; dadurch sind Männer 70–79 bis 59 kg nur noch 48 Personen | Personenzahl der Auswertung |

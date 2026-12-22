@@ -571,8 +571,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
       en: 'Maximum repetitions at a hip-height bar. Horizontal pulling strength endurance.',
     },
     instructions: {
-      de: 'Unter einer hüfthohen Stange hängen, Körper gestreckt, Fersen am Boden. Brust zur Stange ziehen und vollständig ablassen. Stangenhöhe notieren und bei Wiederholung gleich lassen.',
-      en: 'Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting.',
+      de: 'Unter einer hüfthohen Stange hängen, Körper gestreckt, Fersen am Boden. Brust zur Stange ziehen und vollständig ablassen. Stangenhöhe notieren und bei Wiederholung gleich lassen. Für den modifizierten Klimmzug ein Band 20 cm unter der Stange spannen, im Obergriff ziehen und nur zählen, wenn die Brust das Band berührt.',
+      en: 'Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting. For the modified pull-up, fix a band 20 cm below the bar, use an overhand grip and count only when the chest touches the band.',
     },
     equipmentIds: [['pull_up_bar', 'barbell']],
     equipment: { de: 'Stange im Rack oder Ringe', en: 'Bar in a rack or rings' },

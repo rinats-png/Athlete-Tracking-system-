@@ -854,7 +854,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     fields: [
       { key: 'meanJumpHeightCm', type: 'number', unit: "cm", required: true, min: 5, max: 100, step: 0.1 },
       { key: 'meanContactTimeMs', type: 'number', unit: "ms", required: true, min: 80, max: 600, step: 1 },
-      { key: 'rsi', type: 'number', unit: "", required: false, min: 0.1, max: 5, step: 0.01 },
+      { key: 'rsi', type: 'number', unit: 'm/s', required: false, min: 0.1, max: 5, step: 0.01 },
       variantField('jumpForm'),
     ],
     protocol: { mode: 'attempts', attempts: 1 },
@@ -866,9 +866,9 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     name: { de: "Multiple-Jump-Test (10 Sprünge)", en: "Multiple jump test (10 jumps)" },
     shortName: { de: "Multiple Jump", en: "Multiple jump" },
     summary: { de: "Reaktive Sprungfähigkeit und wiederholte Explosivleistung.", en: "Reactive jumping ability and repeated explosive performance." },
-    instructions: { de: "App-Standard: 10 kontinuierliche maximale beidbeinige Sprünge. Bodenkontakt möglichst kurz, Sprunghöhe maximal. Hände an Hüften.", en: "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips." },
+    instructions: { de: "App-Standard: 10 kontinuierliche maximale beidbeinige Sprünge. Bodenkontakt möglichst kurz, Sprunghöhe maximal. Hände an Hüften. Reaktivkraftindex: Sprunghöhe in Metern geteilt durch Kontaktzeit in Sekunden, nicht Flugzeit durch Kontaktzeit.", en: "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips. Reactive strength index: jump height in metres divided by contact time in seconds, not flight time divided by contact time." },
     equipmentIds: [['jump_mat', 'force_plate']],
-    equipment: { de: "Sprungmatte oder Kraftmessplatte", en: "Jump mat or force plate" },
+    equipment: { de: "Sprungmatte, Kraftmessplatte oder optisches Messsystem", en: "Jump mat, force plate or optical system" },
   },
   {
     slug: 'deadlift_3rm_aft',

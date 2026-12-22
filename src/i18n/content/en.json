@@ -1707,10 +1707,6 @@
     "en": "Carrying under load over a set distance. A composite task of grip, trunk and leg work — regularly the limiting quantity in hybrid and duty contexts.",
     "de": "Tragen unter Last über eine feste Strecke. Zusammengesetzte Aufgabe aus Griff-, Rumpf- und Beinarbeit — in Hybrid und Einsatzdienst regelmässig die begrenzende Grösse."
   },
-  "Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.": {
-    "en": "Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.",
-    "de": "Zwei gleiche Gewichte, aufrechter Gang, keine Ablage. Last und Strecke müssen zwischen zwei Messungen gleich sein, sonst ist die Zeit nicht vergleichbar."
-  },
   "Two dumbbells or farmers handles, measured distance": {
     "en": "Two dumbbells or farmers handles, measured distance",
     "de": "Zwei Kurzhanteln oder Farmers-Griffe, vermessene Strecke"
@@ -6759,14 +6755,6 @@
     "en": "Reactive jumping ability and repeated explosive performance.",
     "de": "Reaktive Sprungfähigkeit und wiederholte Explosivleistung."
   },
-  "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips.": {
-    "en": "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips.",
-    "de": "App-Standard: 10 kontinuierliche maximale beidbeinige Sprünge. Bodenkontakt möglichst kurz, Sprunghöhe maximal. Hände an Hüften."
-  },
-  "Jump mat or force plate": {
-    "en": "Jump mat or force plate",
-    "de": "Sprungmatte oder Kraftmessplatte"
-  },
   "3-repetition maximum deadlift (AFT MDL)": {
     "en": "3-repetition maximum deadlift (AFT MDL)",
     "de": "Kreuzheben 3RM (AFT-MDL)"
@@ -8011,10 +7999,6 @@
     "en": "Maximum repetitions at a hip-height bar. Horizontal pulling strength endurance.",
     "de": "Maximale Wiederholungen an einer hüfthohen Stange. Horizontale Zugkraftausdauer."
   },
-  "Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting.": {
-    "en": "Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting.",
-    "de": "Unter einer hüfthohen Stange hängen, Körper gestreckt, Fersen am Boden. Brust zur Stange ziehen und vollständig ablassen. Stangenhöhe notieren und bei Wiederholung gleich lassen."
-  },
   "Bar in a rack or rings": {
     "en": "Bar in a rack or rings",
     "de": "Stange im Rack oder Ringe"
@@ -9237,7 +9221,7 @@
   },
   "Rugby union professionals, 2015 to 2025. On grass, in rugby boots, foot on the line, after about 20 minutes of warm-up. The source calculated the percentiles from a model. It gives age only as an average (22 to 25 years); 18 to 35 is an assumption by KYDON.": {
     "en": "Rugby union professionals, 2015 to 2025. On grass, in rugby boots, foot on the line, after about 20 minutes of warm-up. The source calculated the percentiles from a model. It gives age only as an average (22 to 25 years); 18 to 35 is an assumption by KYDON.",
-    "de": "Profis im Rugby Union, 2015 bis 2025. Auf Rasen, in Rugbyschuhen, Fuss an die Linie, nach rund 20 Minuten Aufwärmen. Die Perzentile hat die Quelle aus einem Modell gerechnet. Das Alter nennt sie nur als Mittel (22 bis 25 Jahre); 18 bis 35 ist eine Annahme von KYDON."
+    "de": "Profis im Rugby Union, 2015 bis 2025. Auf Rasen, in Rugbyschuhen, Fuss auf der Linie, nach rund 20 Minuten Aufwärmen. Die Perzentile hat die Quelle aus einem Modell gerechnet. Das Alter nennt sie nur als Mittel (22 bis 25 Jahre); 18 bis 35 ist eine Annahme von KYDON."
   },
   "Schoolchildren in Quebec, same year of age": {
     "en": "Schoolchildren in Quebec, same year of age",
@@ -9255,21 +9239,9 @@
     "en": "Nationwide survey from 2012. Overhand grip, heels on the floor; a repetition counts when the chest touches the band 20 cm below the bar. The source does not state pace or stopping rule.",
     "de": "Landesweite Erhebung von 2012. Obergriff, Fersen am Boden, gezählt wird, wenn die Brust das Band 20 cm unter der Stange berührt. Tempo und Abbruchregel nennt die Quelle nicht."
   },
-  "Students in the USA on a strength course, same body weight": {
-    "en": "Students in the USA on a strength course, same body weight",
-    "de": "Studenten in den USA im Kraftkurs, gleiches Körpergewicht"
-  },
   "Men at one university at the start of a strength course, with almost four years of experience on average. Applies only to the barbell bench press, not to the test total. Two tables in the source differ by up to two people per group; the smaller number is shown.": {
     "en": "Men at one university at the start of a strength course, with almost four years of experience on average. Applies only to the barbell bench press, not to the test total. Two tables in the source differ by up to two people per group; the smaller number is shown.",
     "de": "Männer einer Hochschule, zu Beginn eines Kraftkurses, im Mittel knapp vier Jahre Erfahrung. Gilt nur für das Bankdrücken mit der Langhantel, nicht für die Summe des Tests. Die Personenzahlen weichen in zwei Tabellen der Quelle um bis zu zwei voneinander ab; hier steht die kleinere."
-  },
-  "Firefighter applicants in California": {
-    "en": "Firefighter applicants in California",
-    "de": "Bewerbende bei der Feuerwehr in Kalifornien"
-  },
-  "Last test of a series, outdoors, hand-timed. Picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.": {
-    "en": "Last test of a series, outdoors, hand-timed. Picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.",
-    "de": "Letzter Test einer Reihe, im Freien, Zeit von Hand. Aufnehmen vom Boden, gehen oder laufen, Absetzen erlaubt. Alter nur als «über 18» genannt; die Grenze 40 ist eine Annahme von KYDON."
   },
   "Recreationally active adults, same sex": {
     "en": "Recreationally active adults, same sex",
@@ -9291,17 +9263,9 @@
     "en": "Professional footballers, German third and fourth division",
     "de": "Berufsfussballer, 3. und 4. Liga in Deutschland"
   },
-  "Treadmill without incline, threshold fixed at 4 mmol/l, all positions together. The source gives age only as an average (25 years); 18 to 35 is an assumption by KYDON.": {
-    "en": "Treadmill without incline, threshold fixed at 4 mmol/l, all positions together. The source gives age only as an average (25 years); 18 to 35 is an assumption by KYDON.",
-    "de": "Laufband ohne Steigung, Schwelle fest bei 4 mmol/l, alle Positionen zusammen. Das Alter nennt die Quelle nur als Mittel (25 Jahre); 18 bis 35 ist eine Annahme von KYDON."
-  },
   "Youth squad athletes in Germany, various sports": {
     "en": "Youth squad athletes in Germany, various sports",
     "de": "Nachwuchskader in Deutschland, verschiedene Sportarten"
-  },
-  "Treadmill at 1% incline, threshold by the modified Dmax method. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.": {
-    "en": "Treadmill at 1% incline, threshold by the modified Dmax method. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.",
-    "de": "Laufband mit 1 % Steigung, Schwelle nach dem modifizierten Dmax-Verfahren. Die Sportarten stehen in der Quelle nicht getrennt. Das Alter nennt sie nur als Mittel (15 bis 16 Jahre); die Grenze 13 ist eine Annahme von KYDON."
   },
   "Regional-level footballers, men": {
     "en": "Regional-level footballers, men",
@@ -9318,5 +9282,41 @@
   "Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 22 to 58 are an assumption by KYDON.": {
     "en": "Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 22 to 58 are an assumption by KYDON.",
     "de": "Verglichen wird nur die Leistung in Watt. Die Kraft misst die Quelle als Bremslast, nicht als Kraft am Pedal. Das Alter nennt sie nur als Mittel; die Grenzen 22 bis 58 sind eine Annahme von KYDON."
+  },
+  "Firefighter trainees in California": {
+    "en": "Firefighter trainees in California",
+    "de": "Feuerwehr-Anwärter in Ausbildung, Kalifornien"
+  },
+  "Students in the USA on a strength course, same weight class": {
+    "en": "Students in the USA on a strength course, same weight class",
+    "de": "Studenten in den USA im Kraftkurs, gleiche Gewichtsklasse"
+  },
+  "Last test of a series, outdoors, hand-timed. Two kettlebells picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.": {
+    "en": "Last test of a series, outdoors, hand-timed. Two kettlebells picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.",
+    "de": "Letzter Test einer Reihe, im Freien, Zeit von Hand. Zwei Kettlebells vom Boden aufnehmen, gehen oder laufen, Absetzen erlaubt. Alter nur als «über 18» genannt; die Grenze 40 ist eine Annahme von KYDON."
+  },
+  "Treadmill without incline, threshold fixed at 4 mmol/l, all positions together including goalkeepers, at the start of pre-season. All over 18, 25 years on average; the upper limit of 35 is an assumption by KYDON.": {
+    "en": "Treadmill without incline, threshold fixed at 4 mmol/l, all positions together including goalkeepers, at the start of pre-season. All over 18, 25 years on average; the upper limit of 35 is an assumption by KYDON.",
+    "de": "Laufband ohne Steigung, Schwelle fest bei 4 mmol/l, alle Positionen mit Torhütern zusammen, zu Beginn der Vorbereitung. Alle über 18, im Mittel 25 Jahre; die obere Grenze 35 ist eine Annahme von KYDON."
+  },
+  "Treadmill at 1% incline, threshold by the modified Dmax method, with the first point where the curve reaches a slope of 1. Only tests to exhaustion, 100 of 248 people. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.": {
+    "en": "Treadmill at 1% incline, threshold by the modified Dmax method, with the first point where the curve reaches a slope of 1. Only tests to exhaustion, 100 of 248 people. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.",
+    "de": "Laufband mit 1 % Steigung, Schwelle nach dem modifizierten Dmax-Verfahren, der erste Punkt liegt dort, wo die Kurve die Steigung 1 erreicht. Nur ausbelastete Tests, 100 von 248 Personen. Die Sportarten stehen in der Quelle nicht getrennt. Das Alter nennt sie nur als Mittel (15 bis 16 Jahre); die Grenze 13 ist eine Annahme von KYDON."
+  },
+  "Two equal weights, upright gait, no setting down unless the chosen load and course allow it. Load and distance must match between measurements, otherwise the time is not comparable.": {
+    "en": "Two equal weights, upright gait, no setting down unless the chosen load and course allow it. Load and distance must match between measurements, otherwise the time is not comparable.",
+    "de": "Zwei gleiche Gewichte, aufrechter Gang, nicht absetzen, ausser die gewählte Angabe zu Last und Strecke erlaubt es. Last und Strecke müssen zwischen zwei Messungen gleich sein, sonst ist die Zeit nicht vergleichbar."
+  },
+  "Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting. For the modified pull-up, fix a band 20 cm below the bar, use an overhand grip and count only when the chest touches the band.": {
+    "en": "Hang under a hip-height bar, body straight, heels on the floor. Pull the chest to the bar and lower fully. Note the bar height and keep it the same when retesting. For the modified pull-up, fix a band 20 cm below the bar, use an overhand grip and count only when the chest touches the band.",
+    "de": "Unter einer hüfthohen Stange hängen, Körper gestreckt, Fersen am Boden. Brust zur Stange ziehen und vollständig ablassen. Stangenhöhe notieren und bei Wiederholung gleich lassen. Für den modifizierten Klimmzug ein Band 20 cm unter der Stange spannen, im Obergriff ziehen und nur zählen, wenn die Brust das Band berührt."
+  },
+  "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips. Reactive strength index: jump height in metres divided by contact time in seconds, not flight time divided by contact time.": {
+    "en": "App standard: 10 continuous maximal two-legged jumps. Keep ground contact as short as possible, jump height maximal. Hands on hips. Reactive strength index: jump height in metres divided by contact time in seconds, not flight time divided by contact time.",
+    "de": "App-Standard: 10 kontinuierliche maximale beidbeinige Sprünge. Bodenkontakt möglichst kurz, Sprunghöhe maximal. Hände an Hüften. Reaktivkraftindex: Sprunghöhe in Metern geteilt durch Kontaktzeit in Sekunden, nicht Flugzeit durch Kontaktzeit."
+  },
+  "Jump mat, force plate or optical system": {
+    "en": "Jump mat, force plate or optical system",
+    "de": "Sprungmatte, Kraftmessplatte oder optisches Messsystem"
   }
 }

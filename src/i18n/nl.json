@@ -544,7 +544,9 @@
     "splitBoth": "Vul beide tussentijden in",
     "splitOrder": "De tijd op 40 m moet groter zijn dan de tijd op 20 m",
     "splitConflict": "De tijd past niet bij de tussentijden. Vul maar een van beide in",
-    "splitRunUp": "Bij tussentijden is de aanloop 20 m uit stand. Pas de aanloop aan"
+    "splitRunUp": "Bij tussentijden is de aanloop 20 m uit stand. Pas de aanloop aan",
+    "carryMismatch": "Het gewicht of de afstand past niet bij 2 × 18 kg en 4 × 22,86 m (91 m). Zo is er geen vergelijking.",
+    "rsiMismatch": "De index past niet bij spronghoogte en contacttijd. Bedoeld is hoogte in meters gedeeld door contacttijd in seconden. Zo is er geen vergelijking."
   },
   "attempts": {
     "title": "Pogingen",
@@ -1931,7 +1933,7 @@
       "4": "Zonder tijdslimiet, op de knieën"
     },
     "broncoForm": {
-      "1": "Gras, schoenen met noppen, voet op of over de lijn",
+      "1": "Gras, schoenen met noppen, bij elke keer een voet op de lijn",
       "2": "Anders"
     },
     "rugbyPosition": {
@@ -1971,6 +1973,10 @@
       "2": "Loopband 1%, vanaf 8,6 km/u, +1,4 km/u per 5 min, drempel volgens aangepaste Dmax",
       "3": "Anders"
     },
-    "flyingRunUp": {"1": "20 m uit stand", "2": "30 m uit stand", "3": "Andere aanloop"}
+    "flyingRunUp": {
+      "1": "20 m uit stand",
+      "2": "30 m uit stand",
+      "3": "Andere aanloop"
+    }
   }
 }

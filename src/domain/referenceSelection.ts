@@ -9,6 +9,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import type { PerformanceLevel, ScoringDirection, Sex } from '@/types/domain'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 import { isVariantKey } from '@/domain/testVariants'
+import { entryConflict } from '@/domain/variantCheck'
 
 /**
  * Die EINE Auswahl der Referenz — für Ergebnis, Testdetail, Profil, Bericht,
@@ -338,6 +339,7 @@ function requirementsNotMet(entry: ReferenceEntry, subject: SubjectContext): Exc
   }
   // Alle Vergleichswerte zur Maximalkraft sind ohne Stützausrüstung gehoben; ohne Angabe bleibt es beim Hinweis der Gruppe.
   if (subject.values?.liftGear === LIFT_GEAR_SUPPORTED && requires.values?.liftGear == null) reasons.push('variant_mismatch')
+  if (entryConflict(entry.testSlug, subject.values)) reasons.push('setting_mismatch')
   if (requires.bodyWeightKg) {
     const { above, upTo } = requires.bodyWeightKg
     const weight = subject.bodyWeightKg

@@ -544,7 +544,9 @@
     "splitBoth": "Indtast begge mellemtider",
     "splitOrder": "Tiden ved 40 m skal være større end tiden ved 20 m",
     "splitConflict": "Tiden passer ikke til mellemtiderne. Indtast kun den ene del",
-    "splitRunUp": "Med mellemtider er tilløbet 20 m fra stående. Ret angivelsen af tilløbet"
+    "splitRunUp": "Med mellemtider er tilløbet 20 m fra stående. Ret angivelsen af tilløbet",
+    "carryMismatch": "Vægten eller distancen passer ikke til 2 × 18 kg og 4 × 22,86 m (91 m). Sådan er der ingen sammenligning.",
+    "rsiMismatch": "Indekset passer ikke til springhøjde og kontakttid. Det er højde i meter divideret med kontakttid i sekunder. Sådan er der ingen sammenligning."
   },
   "attempts": {
     "title": "Forsøg",
@@ -1931,7 +1933,7 @@
       "4": "Uden tidsgrænse, på knæene"
     },
     "broncoForm": {
-      "1": "Græs, støvler med knopper, fod på eller over linjen",
+      "1": "Græs, støvler med knopper, fod på linjen ved hver vending",
       "2": "Andet"
     },
     "rugbyPosition": {
@@ -1971,6 +1973,10 @@
       "2": "Løbebånd 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, tærskel efter modificeret Dmax",
       "3": "Andet"
     },
-    "flyingRunUp": {"1": "20 m fra stående", "2": "30 m fra stående", "3": "Andet tilløb"}
+    "flyingRunUp": {
+      "1": "20 m fra stående",
+      "2": "30 m fra stående",
+      "3": "Andet tilløb"
+    }
   }
 }

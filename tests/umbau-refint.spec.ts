@@ -110,8 +110,10 @@ test.describe('Bindung der Referenzbasis', () => {
   test('die Namensnennung (CC BY) steht an jedem Basiseintrag', () => {
     // Eigene Auswertungen (opl-) sind gemeinfrei; siehe wettkampffeld.spec.ts.
     for (const e of BASIS_REFERENCES.filter((x) => !x.id!.startsWith('opl-'))) {
-      expect(e.source.license, e.id).toBe('cc_by')
-      expect(e.source.study, e.id).toMatch(/CC BY 4\.0$/)
+      // Eine Behördenveröffentlichung der USA ist gemeinfrei; die Quelle steht trotzdem am Vergleich.
+      const gemeinfrei = e.id!.startsWith('klimmzugband-nnyfs-')
+      expect(e.source.license, e.id).toBe(gemeinfrei ? 'public_domain' : 'cc_by')
+      expect(e.source.study, e.id).toMatch(gemeinfrei ? /NCHS/ : /CC BY 4\.0$/)
     }
   })
 

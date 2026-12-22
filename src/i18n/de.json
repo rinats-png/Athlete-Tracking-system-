@@ -544,7 +544,9 @@
     "splitBoth": "Bitte beide Zwischenzeiten eintragen",
     "splitOrder": "Die Zeit bei 40 m muss grösser sein als die Zeit bei 20 m",
     "splitConflict": "Die Zeit passt nicht zu den Zwischenzeiten. Bitte nur eines davon eintragen",
-    "splitRunUp": "Mit Zwischenzeiten ist der Anlauf 20 m aus dem Stand. Bitte die Angabe beim Anlauf anpassen"
+    "splitRunUp": "Mit Zwischenzeiten ist der Anlauf 20 m aus dem Stand. Bitte die Angabe beim Anlauf anpassen",
+    "carryMismatch": "Gewicht oder Distanz passt nicht zu 2 × 18 kg und 4 × 22,86 m (91 m). So gibt es keinen Vergleich.",
+    "rsiMismatch": "Der Index passt nicht zu Sprunghöhe und Kontaktzeit. Gemeint ist Höhe in Metern durch Kontaktzeit in Sekunden. So gibt es keinen Vergleich."
   },
   "attempts": {
     "title": "Versuche",
@@ -1931,7 +1933,7 @@
       "4": "Ohne Zeitgrenze, auf den Knien"
     },
     "broncoForm": {
-      "1": "Rasen, Stollenschuhe, Fuss auf oder über die Linie",
+      "1": "Rasen, Stollenschuhe, Fuss bei jeder Wende auf der Linie",
       "2": "Anders"
     },
     "rugbyPosition": {
@@ -1971,6 +1973,10 @@
       "2": "Laufband 1 %, ab 8,6 km/h, +1,4 km/h je 5 min, Schwelle nach modifiziertem Dmax",
       "3": "Anders"
     },
-    "flyingRunUp": {"1": "20 m aus dem Stand", "2": "30 m aus dem Stand", "3": "Anderer Anlauf"}
+    "flyingRunUp": {
+      "1": "20 m aus dem Stand",
+      "2": "30 m aus dem Stand",
+      "3": "Anderer Anlauf"
+    }
   }
 }
