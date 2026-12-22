@@ -1,4 +1,4 @@
-import type { Fact } from '@/domain/askKydon'
+import { changeNumbers, type Fact } from '@/domain/askKydon'
 import { dataConfidence, athleteToday } from '@/domain/performanceView'
 import { weekReview } from '@/domain/weekReview'
 import { daysTo, hasTarget, weeksAgainstTarget } from '@/domain/weeklyPlan'
@@ -35,7 +35,7 @@ export function mondayBrief(input: BriefInput, asOf: Date = new Date()): MondayB
   const facts: Fact[] = [fact('form', { level: conf.level, score: Math.round(conf.score) })]
 
   if (review.win) {
-    facts.push(fact('finding', { slug: review.win.slug, percent: review.win.report.changePercent ?? 0, detectable: review.win.report.detectablePercent ?? 0 }))
+    facts.push(fact('finding', { slug: review.win.slug, ...changeNumbers(review.win.slug, review.win.report) }))
   } else {
     facts.push(fact('noFinding', { results: review.results }))
   }

@@ -30,7 +30,7 @@ test.describe('Signale — die Cockpit-Regeln aus v4', () => {
   test('Schlaf unter Baseline: sieben Tage mehr als 15 % unter achtundzwanzig', () => {
     const diary: StoredDiaryEntry[] = []
     for (let i = -27; i <= 0; i++) diary.push(entry(day(i), { sleepHours: i > -7 ? 6 : 8 }))
-    const signals = cockpitSignals(diary, [], DEFAULT_THRESHOLDS, '2026-03-31')
+    const signals = cockpitSignals(diary, DEFAULT_THRESHOLDS, '2026-03-31')
     const sleep = signals.find((s) => s.key === 'sleep_below_baseline')
     expect(sleep).toBeTruthy()
     // Ø7 = 6, Ø28 = (7·6 + 21·8)/28 = 7,5 → −20 %.
@@ -40,24 +40,24 @@ test.describe('Signale — die Cockpit-Regeln aus v4', () => {
   test('ohne Substanz in beiden Fenstern gibt es kein Signal — auch kein «Datenlage dünn»', () => {
     // Ein Tagebuch von zwei Tagen ist nicht dünn, sondern jung.
     const diary = [entry(day(0), { sleepHours: 4 }), entry(day(-1), { sleepHours: 4 })]
-    expect(cockpitSignals(diary, [], DEFAULT_THRESHOLDS, '2026-03-31')).toEqual([])
+    expect(cockpitSignals(diary, DEFAULT_THRESHOLDS, '2026-03-31')).toEqual([])
   })
 
   test('«Datenlage dünn» erst bei einem Tagebuch, das vierzehn Tage alt ist', () => {
     const diary = [entry(day(-20), { sleepHours: 7 }), entry(day(0), { sleepHours: 7 })]
-    expect(cockpitSignals(diary, [], DEFAULT_THRESHOLDS, '2026-03-31').map((s) => s.key)).toEqual(['data_thin'])
+    expect(cockpitSignals(diary, DEFAULT_THRESHOLDS, '2026-03-31').map((s) => s.key)).toEqual(['data_thin'])
   })
 
   test('Adhärenz unter 4 von 5 im Sieben-Tage-Mittel (v4: Compliance unter 80 %)', () => {
     const diary = [-2, -1, 0].map((i) => entry(day(i), { adherence: 3 }))
-    const s = cockpitSignals(diary, [], DEFAULT_THRESHOLDS, '2026-03-31')
+    const s = cockpitSignals(diary, DEFAULT_THRESHOLDS, '2026-03-31')
     expect(s.map((x) => x.key)).toContain('adherence_low')
   })
 
   test('die Schwelle ist ein Parameter: mit 30 % Schlafabfall schweigt dasselbe Tagebuch', () => {
     const diary: StoredDiaryEntry[] = []
     for (let i = -27; i <= 0; i++) diary.push(entry(day(i), { sleepHours: i > -7 ? 6 : 8 }))
-    const s = cockpitSignals(diary, [], { ...DEFAULT_THRESHOLDS, sleepDropPct: 30 }, '2026-03-31')
+    const s = cockpitSignals(diary, { ...DEFAULT_THRESHOLDS, sleepDropPct: 30 }, '2026-03-31')
     expect(s.map((x) => x.key)).not.toContain('sleep_below_baseline')
   })
 })

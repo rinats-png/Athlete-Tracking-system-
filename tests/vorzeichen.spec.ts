@@ -71,9 +71,6 @@ test.describe('Vorlagen mit festem Vorzeichen', () => {
     'sportAnalysis.combat.decayUp': 'Math.abs',
     'workout.camera.gain': 'lossLine: −percent bei negativem Verlust (R12.18); in der Oberfläche seit R12.19c durch workout.camera.pace ersetzt',
     'workout.camera.loss': 'lossLine: nur percent ≥ 0; in der Oberfläche seit R12.19c ersetzt',
-    'year.cardSentenceGain': 'biggestGain nur mit changePercent > 0 (yearReview.ts)',
-    'year.drop': 'Math.abs',
-    'year.gain': 'biggestGain nur mit changePercent > 0',
   }
 
   test('Bestand der Vorlagen mit Vorzeichen vor einem Platzhalter ist geprüft', () => {

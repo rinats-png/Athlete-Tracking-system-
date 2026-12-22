@@ -483,10 +483,6 @@
     "en": "Very poor",
     "de": "Very poor"
   },
-  "Fencing, near national team (right hand)": {
-    "en": "Fencing, near national team (right hand)",
-    "de": "Fechten, nationalteamnah (rechte Hand)"
-  },
   "Good": {
     "en": "Good",
     "de": "Good"
@@ -1115,9 +1111,9 @@
     "en": "Maximal strength. With more than one repetition the 1RM is estimated using Epley.",
     "de": "Maximalkraft. Bei mehr als einer Wiederholung wird das 1RM nach Epley geschätzt."
   },
-  "After warm-up sets, work up to a maximum in 2–5 attempts. Only clean repetitions count.": {
-    "en": "After warm-up sets, work up to a maximum in 2–5 attempts. Only clean repetitions count.",
-    "de": "Nach Aufwärmsätzen in 2–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen."
+  "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.": {
+    "en": "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.",
+    "de": "Nach Aufwärmsätzen in 3–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen."
   },
   "Barbell, rack, plates": {
     "en": "Barbell, rack, plates",
@@ -1179,9 +1175,9 @@
     "en": "5 rounds of 7 unbroken repetitions. The heaviest completed round counts.",
     "de": "5 Runden à 7 unterbrechungsfreie Wiederholungen. Gewertet wird die schwerste vollständige Runde."
   },
-  "Power clean, front squat, push press, back squat, push press — without setting the bar down.": {
-    "en": "Power clean, front squat, push press, back squat, push press — without setting the bar down.",
-    "de": "Power Clean, Front Squat, Push Press, Back Squat, Push Press — ohne Absetzen."
+  "5 rounds of 7 repetitions. One repetition is power clean, front squat, push press, back squat, push press. Do not set the bar down within a round. Rest 3–5 minutes between rounds, then increase the load.": {
+    "en": "5 rounds of 7 repetitions. One repetition is power clean, front squat, push press, back squat, push press. Do not set the bar down within a round. Rest 3–5 minutes between rounds, then increase the load.",
+    "de": "5 Runden zu 7 Wiederholungen. Eine Wiederholung ist Power Clean, Front Squat, Push Press, Back Squat, Push Press. Innerhalb einer Runde die Hantel nicht absetzen. Zwischen den Runden 3–5 Minuten Pause, dann die Last steigern."
   },
   "Barbell, plates": {
     "en": "Barbell, plates",
@@ -1375,9 +1371,9 @@
     "en": "Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.",
     "de": "Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung. Die Differenz zum CMJ zeigt, wie gut der Dehnungs-Verkürzungs-Zyklus genutzt wird."
   },
-  "Hold a squat position still for three seconds, then jump maximally with no dip. Any countermovement invalidates the attempt.": {
-    "en": "Hold a squat position still for three seconds, then jump maximally with no dip. Any countermovement invalidates the attempt.",
-    "de": "Hocke einnehmen, drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Jeder Ausholimpuls macht den Versuch ungültig."
+  "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.": {
+    "en": "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.",
+    "de": "Hocke einnehmen, zwei oder drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Die Haltezeit immer gleich wählen und angeben. Jeder Ausholimpuls macht den Versuch ungültig."
   },
   "Vertical jump (reach)": {
     "en": "Vertical jump (reach)",
@@ -1391,9 +1387,9 @@
     "en": "Jump height as the difference between standing reach and the highest point touched. Needs no measurement system, but is less precise than CMJ and SJ.",
     "de": "Sprunghöhe als Differenz zwischen Standreichhöhe und höchstem erreichtem Punkt. Braucht kein Messsystem, ist dafür ungenauer als CMJ und SJ."
   },
-  "Mark standing reach against the wall with an outstretched arm. Then jump maximally and mark the highest point touched. The difference is the result.": {
-    "en": "Mark standing reach against the wall with an outstretched arm. Then jump maximally and mark the highest point touched. The difference is the result.",
-    "de": "Standreichhöhe mit ausgestrecktem Arm an der Wand markieren. Dann mit Anlaufschritt oder aus dem Stand maximal springen und den höchsten Punkt markieren. Die Differenz ist das Ergebnis."
+  "Mark standing reach against the wall with an outstretched arm. Then jump maximally from a standstill or with an approach step, always the same way, and mark the highest point touched. The difference is the result.": {
+    "en": "Mark standing reach against the wall with an outstretched arm. Then jump maximally from a standstill or with an approach step, always the same way, and mark the highest point touched. The difference is the result.",
+    "de": "Standreichhöhe mit ausgestrecktem Arm an der Wand markieren. Dann aus dem Stand oder mit Anlaufschritt maximal springen, immer gleich, und den höchsten Punkt markieren. Die Differenz ist das Ergebnis."
   },
   "Repeated jumps 15 s": {
     "en": "Repeated jumps 15 s",
@@ -1599,9 +1595,9 @@
     "en": "Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.",
     "de": "Maximale isometrische Griffkraft. In allen Griffkampfsportarten regelmässig leistungsbegrenzend und in keiner Wettkampfleistung enthalten."
   },
-  "Stand upright, arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.": {
-    "en": "Stand upright, arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.",
-    "de": "Aufrecht stehen, Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
+  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.": {
+    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.",
+    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
   },
   "Dead hang": {
     "en": "Dead hang",
@@ -2695,9 +2691,9 @@
     "en": "Relative punch power with the PowerKube system.",
     "de": "Relative Schlagleistung mit PowerKube-System."
   },
-  "Record body weight. Calibrate the PowerKube. Test jab, cross and hook separately.": {
-    "en": "Record body weight. Calibrate the PowerKube. Test jab, cross and hook separately.",
-    "de": "Körpergewicht erfassen. PowerKube kalibrieren. Jab, Cross und Hook getrennt testen."
+  "Record body weight. Calibrate the PowerKube. Test each punch type and body side separately.": {
+    "en": "Record body weight. Calibrate the PowerKube. Test each punch type and body side separately.",
+    "de": "Körpergewicht erfassen. PowerKube kalibrieren. Jede Schlagart und Körperseite getrennt testen."
   },
   "PowerKube punch power system, gloves, scale": {
     "en": "PowerKube punch power system, gloves, scale",
@@ -3047,9 +3043,9 @@
     "en": "Keep arm swing, footwear and surface the same.",
     "de": "Armeinsatz, Schuhe und Untergrund gleich halten."
   },
-  "From a held squat, about 90 degrees at the knee, still for two seconds.": {
-    "en": "From a held squat, about 90 degrees at the knee, still for two seconds.",
-    "de": "Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei Sekunden ruhig stehen."
+  "From a held squat, about 90 degrees at the knee, still for two or three seconds.": {
+    "en": "From a held squat, about 90 degrees at the knee, still for two or three seconds.",
+    "de": "Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei oder drei Sekunden ruhig stehen."
   },
   "No dip before take-off — any countermovement voids the attempt.": {
     "en": "No dip before take-off — any countermovement voids the attempt.",
@@ -3323,9 +3319,9 @@
     "en": "Elbows under the shoulders, feet hip width; fix the position before the start.",
     "de": "Ellenbogen unter den Schultern, Füsse hüftbreit; die Position vor dem Start festlegen."
   },
-  "One attempt. The clock runs until the position is given up.": {
-    "en": "One attempt. The clock runs until the position is given up.",
-    "de": "Ein Versuch. Die Zeit läuft, bis die Position aufgegeben wird."
+  "One attempt. The clock runs until the first visible drop of the hips.": {
+    "en": "One attempt. The clock runs until the first visible drop of the hips.",
+    "de": "Ein Versuch. Die Zeit läuft bis zum ersten sichtbaren Absinken der Hüfte."
   },
   "Shoulder, hip and knee stay in line; a dropping hip ends the attempt.": {
     "en": "Shoulder, hip and knee stay in line; a dropping hip ends the attempt.",
@@ -3351,25 +3347,25 @@
     "en": "Set the dynamometer grip span to the hand and note the setting.",
     "de": "Griffweite des Dynamometers auf die Hand einstellen und die Einstellung notieren."
   },
-  "Three attempts per hand, alternating, with at least 30 seconds rest. The highest value per hand counts.": {
-    "en": "Three attempts per hand, alternating, with at least 30 seconds rest. The highest value per hand counts.",
-    "de": "Drei Versuche je Hand im Wechsel, mit mindestens 30 Sekunden Pause. Gewertet wird der höchste Wert je Hand."
+  "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.": {
+    "en": "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.",
+    "de": "Drei Versuche je Hand im Wechsel, mit 30–60 s Pause. Gewertet wird der höchste Wert je Hand."
   },
   "The arm stays in the fixed position; no swinging, no bracing against the body.": {
     "en": "The arm stays in the fixed position; no swinging, no bracing against the body.",
     "de": "Der Arm bleibt in der festgelegten Haltung; kein Schwung, kein Anlehnen an den Körper."
   },
-  "The squeeze is held for two to three seconds, not applied as a jerk.": {
-    "en": "The squeeze is held for two to three seconds, not applied as a jerk.",
-    "de": "Der Druck wird zwei bis drei Sekunden gehalten, nicht ruckartig gegeben."
+  "The squeeze is held for 3–5 s, not applied as a jerk.": {
+    "en": "The squeeze is held for 3–5 s, not applied as a jerk.",
+    "de": "Der Druck wird 3–5 s gehalten, nicht ruckartig gegeben."
   },
   "Stop on pain in hand, wrist or elbow.": {
     "en": "Stop on pain in hand, wrist or elbow.",
     "de": "Bei Schmerz in Hand, Handgelenk oder Ellenbogen abbrechen."
   },
-  "Keep the arm position: at the side or extended gives different values.": {
-    "en": "Keep the arm position: at the side or extended gives different values.",
-    "de": "Armhaltung gleich halten: am Körper anliegend oder ausgestreckt ergibt verschiedene Werte."
+  "Keep body posture and arm position: seated or standing, at the side or extended gives different values.": {
+    "en": "Keep body posture and arm position: seated or standing, at the side or extended gives different values.",
+    "de": "Körper- und Armhaltung gleich halten: sitzend oder stehend, am Körper anliegend oder ausgestreckt ergibt verschiedene Werte."
   },
   "Use the same device and the same grip span.": {
     "en": "Use the same device and the same grip span.",
@@ -3487,9 +3483,9 @@
     "en": "Take a squat position of approx. 90°.",
     "de": "Kniebeugeposition ca. 90° einnehmen."
   },
-  "Hold statically for 2 s.": {
-    "en": "Hold statically for 2 s.",
-    "de": "2 s statisch halten."
+  "Hold statically for 2 or 3 s; state the hold time.": {
+    "en": "Hold statically for 2 or 3 s; state the hold time.",
+    "de": "2 oder 3 s statisch halten; Haltezeit angeben."
   },
   "Jump maximally without countermovement.": {
     "en": "Jump maximally without countermovement.",
@@ -3499,9 +3495,9 @@
     "en": "Three attempts.",
     "de": "Drei Versuche."
   },
-  "2 s hold phase.": {
-    "en": "2 s hold phase.",
-    "de": "2 s Haltephase."
+  "2 or 3 s hold phase, always the same.": {
+    "en": "2 or 3 s hold phase, always the same.",
+    "de": "2 oder 3 s Haltephase, immer gleich."
   },
   "Linear acceleration performance.": {
     "en": "Linear acceleration performance.",
@@ -4031,9 +4027,9 @@
     "en": "Save device, glove, punch type, distance, stance and target height; do not compare values from different systems directly.",
     "de": "Gerät, Handschuh, Schlagart, Distanz, Stand und Zielhöhe speichern; Werte verschiedener Systeme nicht direkt vergleichen."
   },
-  "Peak force in N per jab/cross/hook; device-dependent.": {
-    "en": "Peak force in N per jab/cross/hook; device-dependent.",
-    "de": "Peak Force N je Jab/Cross/Hook; geräteabhängig."
+  "Peak force in N, separately for each punch type and body side; device-dependent.": {
+    "en": "Peak force in N, separately for each punch type and body side; device-dependent.",
+    "de": "Peak Force in N, getrennt nach Schlagart und Körperseite; geräteabhängig."
   },
   "PowerKube, standardised gloves, scale.": {
     "en": "PowerKube, standardised gloves, scale.",
@@ -4047,9 +4043,9 @@
     "en": "Calibrate the PowerKube.",
     "de": "PowerKube kalibrieren."
   },
-  "Test jab, cross and hook separately.": {
-    "en": "Test jab, cross and hook separately.",
-    "de": "Jab, Cross und Hook getrennt testen."
+  "Test each punch type and body side separately.": {
+    "en": "Test each punch type and body side separately.",
+    "de": "Jede Schlagart und Körperseite getrennt testen."
   },
   "3 maximal valid attempts per punch type.": {
     "en": "3 maximal valid attempts per punch type.",
@@ -7447,9 +7443,9 @@
     "en": "Record measuring height/location, sun/shade and device.",
     "de": "Messhöhe/Ort, Sonne/Schatten und Gerät dokumentieren."
   },
-  "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.": {
-    "en": "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.",
-    "de": "°C WBGT. Quelldatei nennt >28 °C als in Registerbeschreibung erwähnte ACSM-bezogene Wettkampfverschiebungsgrenze; lokale Regeln haben Vorrang."
+  "°C WBGT. Local rules take precedence.": {
+    "en": "°C WBGT. Local rules take precedence.",
+    "de": "°C WBGT. Lokale Regeln haben Vorrang."
   },
   "Local muscle oxygenation at rest and during exercise.": {
     "en": "Local muscle oxygenation at rest and during exercise.",
@@ -7635,9 +7631,9 @@
     "en": "HR recovery",
     "de": "HF-Rückgang"
   },
-  "After 3 min of defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.": {
-    "en": "After 3 min of defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.",
-    "de": "Nach 3 min definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe."
+  "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.": {
+    "en": "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.",
+    "de": "Nach definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe."
   },
   "Same load, same recovery position (seated or standing). Caffeine, sleep and room temperature affect heart rate – note them.": {
     "en": "Same load, same recovery position (seated or standing). Caffeine, sleep and room temperature affect heart rate – note them.",
@@ -8327,9 +8323,17 @@
     "en": "International population (69 countries and regions), orientation only",
     "de": "Bevölkerung international (69 Länder und Regionen), nur zur Orientierung"
   },
-  "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.": {
-    "en": "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.",
-    "de": "Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar."
+  "Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.": {
+    "en": "Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.",
+    "de": "Gilt für das Bezugsprotokoll der Quelle: sitzend, hydraulisches Dynamometer, bester Wert beider Hände. Im Stehen, mit einem anderen Gerät oder nur mit der rechten Hand gemessen, ist der Vergleich eingeschränkt."
+  },
+  "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.": {
+    "en": "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.",
+    "de": "Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand."
+  },
+  "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.": {
+    "en": "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.",
+    "de": "Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung."
   },
   "Best value per hand in kg.": {
     "en": "Best value per hand in kg.",
@@ -8535,9 +8539,9 @@
     "en": "Léger (1988) version. A different version gives different levels and is a protocol deviation.",
     "de": "Fassung nach Léger (1988). Eine andere Fassung ergibt andere Stufen und ist eine Protokollabweichung."
   },
-  "Ends after two consecutive missed lines; the last fully completed shuttle counts.": {
-    "en": "Ends after two consecutive missed lines; the last fully completed shuttle counts.",
-    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Strecke."
+  "Ends after two consecutive missed lines; the last fully completed stage counts.": {
+    "en": "Ends after two consecutive missed lines; the last fully completed stage counts.",
+    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Stufe."
   },
   "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.": {
     "en": "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.",

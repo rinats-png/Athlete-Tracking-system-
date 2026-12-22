@@ -22,8 +22,11 @@ import { matchesRoster } from '@/domain/rosterFilter'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { methodChoicesFor } from '@/data/protocolV1'
+import { VariantFields, VariantMark } from '@/features/shared/VariantFields'
+import { variantFieldsOf, variantValues } from '@/domain/testVariants'
 import { MethodField } from '@/features/shared/MethodField'
 import { testImageUrl } from '@/data/testImages'
+import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { AREA_IMAGES } from '@/data/visuals'
 import { localDay } from '@/domain/diary'
 
@@ -61,6 +64,8 @@ export function KioskScreen() {
   const [fields, setFields] = useState(blank)
   /** Einmal je Station gewählt, gilt für alle; ohne Wahl bleibt es unbekannt. */
   const [method, setMethod] = useState<string | null>(null)
+  /** Ebenso die Messvariante. */
+  const [variant, setVariant] = useState<Record<string, number | null>>({})
   const [flash, setFlash] = useState<string | null>(null)
   const nameOf = useAthleteNames()
 
@@ -77,8 +82,6 @@ export function KioskScreen() {
   const selectedAthlete = roster.find((a) => a.id === selected) ?? null
   // Ausgelassene zählen nicht zum Nenner und werden nicht als nächste aufgerufen.
   const skipped = new Set(dayPlan ? roster.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
-  const settled = done.size + skipped.size
-  const planned = roster.length - skipped.size
 
   if (role !== 'coach') {
     return <EmptyState title={t('group.soloTitle')} body={t('group.soloBody')} action={<Button asChild variant="primary" size="md"><Link to="/profil">{t('coachDash.switchMode')}</Link></Button>} />
@@ -88,9 +91,15 @@ export function KioskScreen() {
   const preview = slug ? kioskResult(slug, inputs) : null
   const bestIdx = slug ? bestInputIndex(slug, inputs) : -1
   const blocked = (a: (typeof roster)[number]) => !consentStatus(a).mayRecord || !billing.mayMeasure(a)
+  // Gesperrte können keinen Wert bekommen: sie zählen nicht zum Nenner, sonst
+  // käme «alle gemessen» nie und «nächste offene» liefe ins Leere.
+  const locked = roster.filter((a) => blocked(a) && !done.has(a.id) && !skipped.has(a.id)).length
+  const settled = done.size + skipped.size + locked
+  const planned = roster.length - skipped.size - locked
   // Wer nach Sportart filtert, arbeitet diese Gruppe ab: «nächste offene» bleibt darin.
   const inSport = new Set(filter.sport ? roster.filter((a) => matchesRoster(a, '', '', filter.sport)).map((a) => a.id) : order)
   const callable = () => order.filter((id) => inSport.has(id) && !blocked(roster.find((a) => a.id === id)!))
+  const hasNext = callable().some((id) => !done.has(id) && !skipped.has(id))
 
   const pick1 = (id: string) => {
     setSelected(id)
@@ -101,7 +110,8 @@ export function KioskScreen() {
   const save = () => {
     if (!test || !selectedAthlete || !preview) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
-    const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, preview, dayPlan?.conditions, method)
+    const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }
+    const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, measured, dayPlan?.conditions, method)
     if (!ok) return
     const value = Object.values(preview.values)[0]
     setFlash(t('kiosk.saved', { name: nameOf(selectedAthlete.id), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
@@ -179,6 +189,8 @@ export function KioskScreen() {
             </div>
           </div>
 
+          <MaxTestWarning test={test} />
+
           {!selectedAthlete && dayPlans.length > 1 && (
             <div className="mb-3">
               <TestDaySelect days={dayPlans} value={dayPlan!.id} onChange={setTestDayId} />
@@ -187,10 +199,10 @@ export function KioskScreen() {
 
           {roster.length === 0 && <p className="py-6 text-[15px] text-ink-secondary">{t('group.noAthletes')}</p>}
 
-          {!selectedAthlete && roster.length > 0 && settled === roster.length && (
+          {!selectedAthlete && roster.length > 0 && settled === roster.length && locked < roster.length && (
             <div className="rounded-lg border border-line p-6 text-center" data-testid="kiosk-all-done">
               <p className="font-display text-[26px] font-semibold">{t('kiosk.allDone')}</p>
-              <p className="mt-1 text-[14px] text-ink-secondary">{t('kiosk.allDoneBody')}</p>
+              <p className="mt-1 text-[14px] text-ink-secondary">{locked > 0 ? t('kiosk.allDoneLocked', { count: locked }) : t('kiosk.allDoneBody')}</p>
               <Button asChild variant="primary" size="lg" className="mt-4"><Link to={dayPlan ? `/trainer/gruppenbericht?testtag=${dayPlan.id}` : '/trainer/gruppenbericht'}>{t('kiosk.report')}</Link></Button>
             </div>
           )}
@@ -201,11 +213,17 @@ export function KioskScreen() {
             </div>
           )}
 
+          {!selectedAthlete && roster.length > 0 && variantFieldsOf(slug).length > 0 && (
+            <div className="my-3">
+              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant((s) => ({ ...s, [key]: v }))} />
+            </div>
+          )}
+
           {/* Die Liste bleibt auch nach dem letzten Wert: so ist ein bewusster Neuversuch möglich. */}
           {!selectedAthlete && roster.length > 0 && (
             <>
               <RosterFilter filter={filter} className="mb-3" />
-              {settled < roster.length && (
+              {hasNext && (
               <Button variant="primary" size="lg" className="mb-3 min-h-16 w-full text-[18px]" onClick={() => { const n = nextOpen(callable(), new Set([...done, ...skipped]), null); if (n) pick1(n) }} data-testid="kiosk-next-open">
                 {t('kiosk.nextOpen')}
                 <ChevronRight size={20} aria-hidden />
@@ -242,6 +260,11 @@ export function KioskScreen() {
               {methodChoicesFor(slug).length > 0 && (
                 <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">
                   {t('protocol.method')}: {t(method ? `protocol.methods.${method}` : 'protocol.methodUnstated')}
+                </p>
+              )}
+              {variantFieldsOf(slug).length > 0 && (
+                <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-variant">
+                  {t('variants.title')}<VariantMark result={{ testSlug: slug, values: variantValues(slug, variant) }} />
                 </p>
               )}
               <ul className="mt-3 space-y-3">

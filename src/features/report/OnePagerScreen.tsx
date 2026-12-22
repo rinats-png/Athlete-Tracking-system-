@@ -16,8 +16,8 @@ import { rateResult } from '@/domain/rating'
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
-import { formatDate, formatSigned } from '@/lib/format'
-import { formatResultValue } from '@/lib/resultView'
+import { formatDate } from '@/lib/format'
+import { formatChange, formatResultValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
@@ -183,9 +183,7 @@ export function OnePagerScreen() {
                     <td className="py-1 text-ink-secondary">
                       {change.verdict === 'first'
                         ? t('onePager.noChange')
-                        : change.changePercent != null
-                          ? `${formatSigned(change.changePercent, locale, 1)} %`
-                          : '—'}
+                        : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
                     </td>
                   </tr>
                 )

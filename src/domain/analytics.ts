@@ -5,7 +5,9 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { assessQuality, type QualityPerson } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
-import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent, type ChangeJudgement } from '@/domain/change'
+import { comparableDevice, comparableResults, daysBetween, hasRatioScale, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep, type JudgedComparison } from '@/domain/change'
+import { localDay } from '@/domain/diary'
+import { studentT975 } from '@/domain/studentT'
 import { sameDevice } from '@/domain/reactionTime'
 import { axesByBasis } from '@/domain/comparisonBasis'
 import type { AxisBasis, PerformanceDimension } from '@/types/domain'
@@ -24,26 +26,39 @@ import type { StoredAssessment, AthleteData, StoredResult } from '@/lib/store/lo
 // --- Trend -------------------------------------------------------------------
 
 /**
- * - `improving` / `declining`: die Veränderung über den Zeitraum liegt über
- *   dem eigenen Messfehler (change.ts).
+ * - `improving` / `declining`: die Steigung der Geraden liegt über ihrer
+ *   eigenen Unsicherheit (ab fünf Messungen).
  * - `stable`: sie liegt innerhalb — «keine klare Veränderung», nicht «gleich
  *   geblieben».
- * - `unclear`: der Messfehler ist noch unbekannt; ohne ihn gibt es kein Urteil.
+ * - `unclear`: noch keine Grundlage für ein Urteil; eine vorläufige Richtung
+ *   steht in `tendency`.
  * - `insufficient`: zu wenige Messungen für eine Gerade.
  */
 export type TrendLabel = 'improving' | 'stable' | 'declining' | 'unclear' | 'insufficient'
 
+/** Vorläufige Richtung einer kurzen Reihe; `mixed`: kein klares Bild. */
+export type Tendency = 'better' | 'worse' | 'mixed'
+
 export interface Trend {
   label: TrendLabel
-  /** Änderung in Prozent je 30 Tage, richtungsbereinigt (positiv = besser). */
+  /**
+   * Beschreibung, kein Urteil: `better`/`worse` nur, wenn die Richtung
+   * dieselbe bleibt, egal welche einzelne Messung man weglässt. Ohne jede
+   * Veränderung zeigen drei Messungen trotzdem in jedem dritten Fall eine
+   * Richtung (Simulation), deshalb «vorläufig».
+   */
+  tendency: Tendency | null
+  /** Änderung in Prozent je 30 Tage, richtungsbereinigt (positiv = besser); null ohne Verhältnisskala. */
   percentPer30Days: number | null
+  /** Veränderung über den Zeitraum entlang der Geraden, in der Einheit des Tests, wie gemessen. */
+  changeOverSpan: number | null
   /** Bestimmtheitsmass der Regression, 0–1. Niedrig = stark streuend. */
   rSquared: number | null
   /** Veränderung entlang der Geraden über den ganzen Zeitraum, richtungsbereinigt. */
   changeOverSpanPercent: number | null
-  /** Typische Abweichung dieses Athleten in diesem Test (change.ts). */
+  /** Typischer Abstand einer Messung von der Geraden, in Prozent des Mittels. */
   typicalErrorPercent: number | null
-  /** Ab dieser Veränderung gilt sie als nachweisbar. */
+  /** Ab dieser Veränderung über den Zeitraum gilt sie als nachweisbar. */
   detectablePercent: number | null
   points: number
   spanDays: number
@@ -61,7 +76,9 @@ export const MIN_TREND_POINTS = 3
 
 const emptyTrend = (points: number): Trend => ({
   label: 'insufficient',
+  tendency: null,
   percentPer30Days: null,
+  changeOverSpan: null,
   rSquared: null,
   changeOverSpanPercent: null,
   typicalErrorPercent: null,
@@ -81,13 +98,13 @@ const emptyTrend = (points: number): Trend => ({
  * Abwärtstrend verwandeln. Das Bestimmtheitsmass wird mitgeliefert, damit
  * sichtbar bleibt, wie gut die Gerade die Punkte überhaupt beschreibt.
  *
- * DAS URTEIL kommt aus change.ts, nicht aus einer eigenen Schwelle: die
- * Veränderung entlang der Geraden über den ganzen Zeitraum wird gegen den
- * eigenen Messfehler geprüft — dieselbe Schwelle wie beim einzelnen
- * Vergleich. Das ist eher streng (eine Gerade durch viele Punkte ist genauer
- * als die Differenz zweier Messungen), und so herum ist es richtig. Bis
- * dahin galt ein festes Band von 0,5 % je 30 Tage — für einen Sprint eine
- * Welt, für einen Ausdauertest nichts.
+ * DAS URTEIL vergleicht die Steigung mit ihrer eigenen Unsicherheit:
+ * t(0,975; n − 2) · s/√Sxx, mit s aus den Abständen der Messungen von der
+ * Geraden, und über den Zeitraum mindestens ein Ableseschritt — dieselbe
+ * Sicherheit wie beim einzelnen Vergleich (change.ts), Fehlalarm rund 5 %.
+ * Bis dahin galt die Schwelle für die Differenz zweier Messungen; sie meldete
+ * bei vier Messungen in jedem achten Fall einen Trend, wo keiner war
+ * (docs/sprint/OFFEN-AENDERUNGSREGEL.md).
  */
 export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const test = getTest(testSlug)
@@ -110,43 +127,58 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const meanY = values.reduce((a, b) => a + b, 0) / n
   const sxx = days.reduce((sum, x) => sum + (x - meanX) ** 2, 0)
   const sxy = days.reduce((sum, x, i) => sum + (x - meanX) * (values[i] - meanY), 0)
-  if (sxx === 0 || meanY === 0) return { ...emptyTrend(series.length), device }
+  if (sxx === 0) return { ...emptyTrend(series.length), device }
 
   const slopePerDay = sxy / sxx
   const syy = values.reduce((sum, y) => sum + (y - meanY) ** 2, 0)
   const rSquared = syy === 0 ? 1 : Math.max(0, Math.min(1, (sxy * sxy) / (sxx * syy)))
 
-  // Steigung als Prozent des Mittelwerts, damit Sekunden und Kilogramm
-  // vergleichbar werden. Bei „niedriger ist besser“ dreht das Vorzeichen.
-  const rawPercent = ((slopePerDay * 30) / Math.abs(meanY)) * 100
-  const directed = test.direction === 'lower_is_better' ? -rawPercent : rawPercent
-  const percentPer30Days = Math.round(directed * 100) / 100
-  const changeOverSpanPercent = Math.round(((directed * spanDays) / 30) * 10) / 10
+  const lower = test.direction === 'lower_is_better'
+  const change = slopePerDay * spanDays
+  // Prozent des Mittelwerts, damit Sekunden und Kilogramm vergleichbar werden — nur, wo Prozent etwas bedeuten.
+  const relative = meanY > 0 && hasRatioScale(testSlug)
+  const percent = (v: number) => (v / meanY) * 100
+  const directed = percent(lower ? -change : change)
+  const percentPer30Days = relative ? Math.round(((directed * 30) / spanDays) * 100) / 100 : null
+  const changeOverSpanPercent = relative ? Math.round(directed * 10) / 10 : null
 
-  const typical = typicalErrorPercent(results, testSlug, device)
-  const { verdict, detectablePercent } = judgeChange(changeOverSpanPercent, typical)
+  // Fünf Messungen an verschiedenen Tagen, bei stark geräteabhängigen Tests ohne Gerätewechsel.
+  const equipment = new Set(series.map((r) => (r.context?.equipment ?? '').trim().toLowerCase()).filter(Boolean))
+  const judgeable = new Set(series.map((r) => localDay(new Date(r.performedAt)))).size >= MIN_POINTS_FOR_VERDICT && !(test.deviceBound === 'high' && equipment.size > 1)
+  const residual = judgeable ? Math.sqrt(values.reduce((sum, y, i) => sum + (y - meanY - slopePerDay * (days[i] - meanX)) ** 2, 0) / (n - 2)) : null
+  const detectable = residual == null ? null : Math.max((studentT975(n - 2) * residual * spanDays) / Math.sqrt(sxx), readingStep(testSlug) ?? 0)
   const label: TrendLabel =
-    verdict === 'better'
-      ? 'improving'
-      : verdict === 'worse'
-        ? 'declining'
-        : verdict === 'within_noise'
-          ? 'stable'
-          : 'unclear'
+    detectable == null ? 'unclear' : Math.abs(change) <= detectable * (1 + 1e-9) ? 'stable' : change > 0 !== lower ? 'improving' : 'declining'
 
   return {
     label,
+    tendency: tendencyOf(days, values, lower),
     percentPer30Days,
+    changeOverSpan: change,
     rSquared: Math.round(rSquared * 1000) / 1000,
     changeOverSpanPercent,
-    typicalErrorPercent: typical,
-    detectablePercent,
+    typicalErrorPercent: residual == null || !relative ? null : Math.round(percent(residual) * 100) / 100,
+    detectablePercent: detectable == null || !relative ? null : Math.round(percent(detectable) * 10) / 10,
     points: n,
     spanDays: Math.round(spanDays),
     firstPerformedAt: series[0].performedAt,
     lastPerformedAt: series[series.length - 1].performedAt,
     device,
   }
+}
+
+/** Richtung der Geraden, wenn sie ohne jede einzelne Messung dieselbe bleibt. */
+function tendencyOf(days: number[], values: number[], lower: boolean): Tendency {
+  const sign = (skip: number) => {
+    const keep = days.map((_, i) => i).filter((i) => i !== skip)
+    const mean = (xs: number[]) => keep.reduce((sum, i) => sum + xs[i], 0) / keep.length
+    const [mx, my] = [mean(days), mean(values)]
+    const sxy = keep.reduce((sum, i) => sum + (days[i] - mx) * (values[i] - my), 0)
+    return Math.abs(sxy) < 1e-9 ? 0 : Math.sign(sxy)
+  }
+  const all = sign(-1)
+  if (all === 0 || days.some((_, i) => sign(i) !== all)) return 'mixed'
+  return all > 0 !== lower ? 'better' : 'worse'
 }
 
 // --- Baseline gegen aktuell --------------------------------------------------
@@ -157,6 +189,8 @@ export interface BaselineComparison {
   current: StoredResult
   /** Richtungsbereinigt: positiv heisst besser geworden. */
   changePercent: number | null
+  /** Urteil und Schwelle (change.ts). */
+  judged: JudgedComparison
   daysBetween: number
   /** Gerätegebundener Test: nur Messungen auf diesem Gerät (change.ts); sonst null. */
   device: string | null
@@ -189,22 +223,14 @@ export function baselineComparisons(results: StoredResult[]): BaselineComparison
     if (sorted.length < 2) continue
     const baseline = sorted[0]
     const current = sorted[sorted.length - 1]
-    const from = baseline.score as number
-    const to = current.score as number
-
-    const raw = from === 0 ? null : ((to - from) / Math.abs(from)) * 100
+    const judged = judgeAgainst(results, current, [baseline])
     out.push({
       testSlug,
       baseline,
       current,
-      changePercent:
-        raw == null
-          ? null
-          : Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10,
-      daysBetween: Math.round(
-        (new Date(current.performedAt).getTime() - new Date(baseline.performedAt).getTime()) /
-          86_400_000,
-      ),
+      changePercent: judged.changePercent,
+      judged,
+      daysBetween: daysBetween(baseline.performedAt, current.performedAt),
       device,
     })
   }
@@ -224,10 +250,8 @@ export interface AssessmentComparisonRow {
   otherDevice: boolean
   /** Unter verschiedenen Protokollen gemessen (Methode, Last, Strecke …) — nicht vergleichbar. */
   otherProtocol: boolean
-  /** Eigener Messfehler (change.ts), am Gerät der späteren Messung; null = unbekannt. */
-  typicalErrorPercent: number | null
-  /** Urteil gegen den Messfehler; null ohne Veränderung. */
-  verdict: ChangeJudgement | null
+  /** Urteil und Schwelle (change.ts); null, wenn nicht verglichen wird. */
+  judged: JudgedComparison | null
 }
 
 /**
@@ -260,23 +284,17 @@ export function compareAssessments(
 
       const otherProtocol = !otherDevice && b != null && a != null && protocolKey(a) !== protocolKey(b)
 
-      let changePercent: number | null = null
-      if (test && !otherDevice && !otherProtocol && b?.score != null && a?.score != null && b.score !== 0) {
-        const raw = ((a.score - b.score) / Math.abs(b.score)) * 100
-        changePercent = Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
-      }
-      const typical = changePercent == null ? null : typicalErrorPercent(data.results, testSlug, critical ? devA || null : null, a ?? undefined)
+      const judged = test && !otherDevice && !otherProtocol && b?.score != null && a?.score != null ? judgeAgainst(data.results, a, [b]) : null
 
       return {
         testSlug,
         before: b,
         after: a,
-        changePercent,
+        changePercent: judged?.changePercent ?? null,
         onlyIn: b && !a ? 'before' : a && !b ? 'after' : null,
         otherDevice,
         otherProtocol,
-        typicalErrorPercent: typical,
-        verdict: changePercent == null ? null : judgeChange(changePercent, typical).verdict,
+        judged,
       }
     })
     .sort((x, y) => (y.changePercent ?? -Infinity) - (x.changePercent ?? -Infinity))

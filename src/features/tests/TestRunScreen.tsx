@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { isEstimatedMax } from '@/domain/protocolMatch'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Info } from 'lucide-react'
@@ -11,6 +12,7 @@ import { AttemptTable } from './AttemptTable'
 import { StageCounter } from './StageCounter'
 import { ContextFields } from './ContextFields'
 import { ProtocolFields } from './ProtocolFields'
+import { VariantFields } from '@/features/shared/VariantFields'
 import { MethodField } from '@/features/shared/MethodField'
 import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolV1'
 import { ProcedureDetails } from './ProcedurePanel'
@@ -26,6 +28,7 @@ import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { deriveMetrics } from '@/lib/metrics/derive'
 import { formatNumber } from '@/lib/format'
 import { ageAt } from '@/domain/age'
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -209,7 +212,7 @@ export function TestRunScreen() {
         ? {
             version: protocolVersionFor(slug),
             // Wo das Verfahren zählt, gibt es keine Vorgabe: ohne Wahl bleibt es offen.
-            method: protocol.method ?? (asksMethod ? null : protocolSpec.methods[0]),
+            method: isEstimatedMax({ testSlug: slug, values: numericValues }) ? 'estimated_e1rm' : (protocol.method ?? (asksMethod ? null : protocolSpec.methods[0])),
             tester: protocol.tester?.trim() ?? '',
             deviation: protocol.deviation?.trim() ?? '',
             abortReason: protocol.abortReason?.trim() ?? '',
@@ -297,6 +300,7 @@ export function TestRunScreen() {
 
           {gated && (
             <div className="border-t border-line px-4 py-3" data-testid="effort-gate">
+              <p className="mb-2 text-[13px] leading-relaxed text-warning">{t('prep.notToday')}</p>
               <label className="flex min-h-11 items-start gap-3 text-[13px] leading-snug">
                 <input
                   type="checkbox"
@@ -370,7 +374,15 @@ export function TestRunScreen() {
               )}
             </label>
 
-            {test.fields.map((field) =>
+            <VariantFields
+              slug={slug}
+              values={values}
+              onChange={(key, v) => setValues((s) => ({ ...s, [key]: v }))}
+              last={lastResult}
+              person={{ ...ratingContextOf(data.profile), ageYears: ageAt(data.profile.birthDate, performedOn) }}
+            />
+
+            {test.fields.filter((f) => f.type !== 'choice').map((field) =>
               field.type === 'duration' ? (
                 <DurationField
                   key={field.key}
@@ -476,7 +488,8 @@ export function TestRunScreen() {
                 slug={slug}
                 last={lastResult}
                 spec={protocolSpec}
-                value={protocol}
+                // Mehrere Wiederholungen: die Auswahl zeigt, was gespeichert wird.
+                value={isEstimatedMax({ testSlug: slug, values: numericValues }) ? { ...protocol, method: 'estimated_e1rm' } : protocol}
                 onChange={(patch) => setProtocol((p) => ({ ...p, ...patch }))}
               />
             )}

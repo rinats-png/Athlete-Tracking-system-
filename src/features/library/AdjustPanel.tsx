@@ -5,6 +5,7 @@ import { applyAdjustment, INTENT_STEPS, proposeAdjustment, reviewFeedback, canRe
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
+import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { useLibrary } from './useLibrary'
 import { localDay } from '@/domain/diary'
 
@@ -16,13 +17,13 @@ import { localDay } from '@/domain/diary'
  */
 export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
-  const { saveTrainingBlock } = useAppData()
+  const { trainingBlocks, saveTrainingBlock } = useAppData()
   const { index } = useLibrary()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today), [block, today])
+  const review = useMemo(() => reviewFeedback(block, today, painKnownHere(), trainingBlocks), [block, today, trainingBlocks])
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
-  const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today) : null), [pct, index, block, today])
+  const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today, trainingBlocks) : null), [pct, index, block, today, trainingBlocks])
   const name = (sessionId: string, part: number) => {
     const s = block.sessions.find((x) => x.id === sessionId)
     const p = s?.blocks[part]
@@ -44,6 +45,7 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
     <Panel className="mb-4" data-testid="adjust-panel">
       <PanelHeader title={t('adapt.title')} subtitle={t('adapt.version', { n: block.planVersion })} />
       <div className="space-y-3 px-4 pb-4">
+        <PainUnknownNote />
         <p className="text-[13px] text-ink-secondary" data-testid="adjust-review">
           {t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}
         </p>

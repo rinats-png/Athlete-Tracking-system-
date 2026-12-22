@@ -121,13 +121,18 @@ test.describe('Bildschirme', () => {
     await expect(page.getByTestId('finish-invalid-rounds')).toBeVisible()
     await expect(page.getByTestId('finish-save')).toBeDisabled()
     await page.getByTestId('finish-rounds').fill('2')
+    await page.getByTestId('finish-note').fill('Linke Seite schwerer')
     await page.getByTestId('finish-save').click()
+    await expect(page.getByTestId('player-workout-note')).toHaveText('Linke Seite schwerer')
 
     await expect(page.getByTestId('player-from-workout')).toBeVisible()
     await expect(page.getByTestId('setlog-count')).toContainText('1')
     expect((await active(page)).kind).toBe('plan')
     await page.getByTestId('player-done').click()
     await expect(page).toHaveURL(/\/plan\/fertig/)
+    // Die Notiz steht auch im Tagebuch, ohne die Kennung davor.
+    await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('session-note').filter({ hasText: 'Linke Seite schwerer' })).toHaveText('Linke Seite schwerer')
     const done = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks[0].completions)
     expect(done).toHaveLength(1)
     expect(done[0].sets).toHaveLength(1)

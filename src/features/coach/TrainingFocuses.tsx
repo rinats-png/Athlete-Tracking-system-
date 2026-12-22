@@ -8,6 +8,7 @@ import { newId } from '@/lib/store/localStore'
 import { axisLabel } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
 import { formatDate, formatNumber } from '@/lib/format'
+import { formatChange } from '@/lib/resultView'
 import {
   FOCUS_NOTE_MAX,
   FOCUS_PRIORITIES,
@@ -248,11 +249,10 @@ function FocusChange({
   if (!focus.dimension) return <>{t('focus.noTests')}</>
   if (!outcome.result || !outcome.change) return <>{t('focus.notYetMeasured')}</>
 
-  const { verdict, changePercent } = outcome.change
+  const { verdict } = outcome.change
   const date = formatDate(outcome.result.performedAt, locale)
-  if (changePercent == null || verdict === 'first') return <>{t('focus.firstMeasure', { date })}</>
-  const amount = formatNumber(Math.abs(changePercent), locale, 1)
-  return <>{t(`focus.verdict.${verdict}`, { amount, date })}</>
+  if (verdict === 'first') return <>{t('focus.firstMeasure', { date })}</>
+  return <>{t(`focus.verdict.${verdict}`, { change: formatChange(outcome.result.testSlug, outcome.change, locale, { signed: false }), date })}</>
 }
 
 function FocusForm({

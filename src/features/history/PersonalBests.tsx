@@ -8,6 +8,7 @@ import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
+import { VariantMark } from '@/features/shared/VariantFields'
 import { MethodMark } from '@/features/shared/MethodMark'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
@@ -66,6 +67,7 @@ export function PersonalBests({
                   {stale && ` · ${t('history.staleBest')}`}
                   {` · ${t('history.attempts', { count: best.attempts })}`}
                   <MethodMark result={best.result} />
+                  <VariantMark result={best.result} />
                 </span>
                 <OutdatedMark result={best.result} />
               </Link>

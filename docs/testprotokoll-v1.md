@@ -13,7 +13,7 @@ Stand: 23.09.2026. Die Grundlage ist die «Standardisierte Testdokumentation» m
 | `protocol.abortReason` | Grund für einen Abbruch |
 | `protocol.invalidAttempts` | Ungültige Versuche mit Index und Grund. Sie bleiben gespeichert, werden aber nicht gewertet. |
 
-Der CSV-Export hat die Spalten `protocol_version` (bei älteren Ergebnissen `unknown`), `measurement_method`, `tester`, `protocol_deviation`, `abort_reason` und `invalid_attempts`.
+Der CSV-Export hat die Spalten `protocol_version` (bei älteren Ergebnissen `unknown`), `measurement_method`, `measurement_variant` (z. B. `punchType=jab;bodySide=left`, leer ohne Angabe), `tester`, `protocol_deviation`, `abort_reason` und `invalid_attempts`.
 
 ## Entscheidungen
 
@@ -44,3 +44,13 @@ Die App trennt die Auswertung schon jetzt in diese Ebenen:
 Dabei gelten zwei Regeln:
 - Die App gibt keine Empfehlungen (§81) und keine medizinischen Aussagen (§82).
 - «Nicht gemessen» wird nie als schwach gewertet (§89).
+
+## Messvarianten
+
+Manche Tests werden auf mehrere untersuchte Arten durchgeführt: Griffkraft sitzend oder stehend, Squat Jump mit 2 oder 3 s Haltezeit, Vertikalsprung aus dem Stand oder mit Anlaufschritt, Schlagkraft nach Schlagart und Körperseite, Klimmzug nach Griff. Diese Angabe ist ein Auswahlfeld (`type: 'choice'`) am Test, die Werte stehen in `src/data/testVariants.ts`.
+
+- **Gespeichert** wird ein fester Zahlencode in `values`. Eine Schemaänderung braucht es nicht. Der Abgleich überträgt die Angabe unverändert; nur wer einen Wert in einer App-Fassung korrigiert, die das Feld noch nicht kennt, verliert sie. Ab dieser Fassung bleiben unbekannte Angaben beim Korrigieren erhalten. Eine vergebene Zahl wird nie umgedeutet.
+- **Verglichen** wird nur innerhalb derselben Variante; der gemeinsame Schlüssel ist `protocolKey` (Verlauf, Bestwert, Veränderung), im Gruppenvergleich `methodKey`: Der Rang steht nur unter gleich Gemessenen, die übrigen werden gezählt genannt.
+- **Ohne Angabe** ist die Variante unbekannt. Ältere Messungen bleiben unverändert, sind untereinander vergleichbar und lassen sich unter «Wert korrigieren» ergänzen.
+- **Referenzen** nennen ihre Variante in `requires.values`. Fehlt sie an der Messung oder weicht sie ab, gibt es keinen Rang, sondern den Grund (`no_variant`, `other_variant`). Die Auswahl schlägt die Variante mit belegten Vergleichswerten vor, belegt aber nichts vor.
+- Messverfahren (Matte, Lichtschranke) und Gerät bleiben, wo sie waren: `protocol.method` und Kontext.

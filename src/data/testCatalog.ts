@@ -41,7 +41,7 @@ import { REACTION_TESTS } from './testCatalogReaction'
 import { vo2maxFromBeepTest, vo2maxFromCooper } from '@/lib/metrics'
 import { deriveRowing } from './testDeriveShared'
 
-export type FieldType = 'number' | 'integer' | 'duration' | 'rpe' | 'stages'
+export type FieldType = 'number' | 'integer' | 'duration' | 'rpe' | 'stages' | 'choice'
 
 export interface TestField {
   key: string
@@ -51,6 +51,13 @@ export interface TestField {
   min?: number
   max?: number
   step?: number
+  /**
+   * Nur bei `choice`: die zulässigen Kennzahlen der Messvariante. Gespeichert
+   * wird die Zahl in `values` — sie ist eine Bedingung der Messung, nie eine
+   * Leistung (`domain/testVariants.ts`). Beschriftung: `variants.<key>.<Zahl>`.
+   * Eine vergebene Zahl wird nie umgedeutet.
+   */
+  choices?: readonly number[]
 }
 
 export type ProtocolMode = 'countdown' | 'stopwatch' | 'amrap' | 'attempts' | 'stages'
@@ -271,8 +278,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
       en: 'Maximal strength. With more than one repetition the 1RM is estimated using Epley.',
     },
     instructions: {
-      de: 'Nach Aufwärmsätzen in 2–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen.',
-      en: 'After warm-up sets, work up to a maximum in 2–5 attempts. Only clean repetitions count.',
+      de: 'Nach Aufwärmsätzen in 3–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen.',
+      en: 'After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.',
     },
     equipmentIds: [['barbell']],
     equipment: { de: 'Langhantel, Rack, Scheiben', en: 'Barbell, rack, plates' },
@@ -324,8 +331,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
       en: '5 rounds of 7 unbroken repetitions. The heaviest completed round counts.',
     },
     instructions: {
-      de: 'Power Clean, Front Squat, Push Press, Back Squat, Push Press — ohne Absetzen.',
-      en: 'Power clean, front squat, push press, back squat, push press — without setting the bar down.',
+      de: '5 Runden zu 7 Wiederholungen. Eine Wiederholung ist Power Clean, Front Squat, Push Press, Back Squat, Push Press. Innerhalb einer Runde die Hantel nicht absetzen. Zwischen den Runden 3–5 Minuten Pause, dann die Last steigern.',
+      en: '5 rounds of 7 repetitions. One repetition is power clean, front squat, push press, back squat, push press. Do not set the bar down within a round. Rest 3–5 minutes between rounds, then increase the load.',
     },
     equipmentIds: [['barbell']],
     equipment: { de: 'Langhantel, Scheiben', en: 'Barbell, plates' },

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Component, useEffect, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useRouteError } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
@@ -62,7 +62,25 @@ function darfNeuLaden(now: number): boolean {
 }
 
 export function RouteError() {
-  const error = useRouteError()
+  return <Fehleransicht error={useRouteError()} />
+}
+
+/**
+ * Dieselbe Ansicht für die Schirme VOR dem Router (Anmeldung, Zurücksetzen,
+ * Vorspann, Einstieg): ohne sie bliebe die Seite weiss, wenn ihr Teilpaket
+ * nicht ankommt.
+ */
+export class ChunkBoundary extends Component<{ children: ReactNode }, { error: unknown }> {
+  state = { error: null as unknown }
+  static getDerivedStateFromError(error: unknown) {
+    return { error }
+  }
+  render() {
+    return this.state.error ? <Fehleransicht error={this.state.error} ohneRouter /> : this.props.children
+  }
+}
+
+function Fehleransicht({ error, ohneRouter }: { error: unknown; ohneRouter?: boolean }) {
   const { t } = useTranslation()
   const chunk = isChunkLoadError(error)
   const offline = typeof navigator !== 'undefined' && navigator.onLine === false
@@ -84,9 +102,11 @@ export function RouteError() {
           </Button>
         }
         secondary={
-          <Link to="/" className="inline-flex min-h-11 items-center text-[14px] text-ink-secondary underline underline-offset-2 hover:text-ink">
-            {t('app.routeError.home')}
-          </Link>
+          ohneRouter ? undefined : (
+            <Link to="/" className="inline-flex min-h-11 items-center text-[14px] text-ink-secondary underline underline-offset-2 hover:text-ink">
+              {t('app.routeError.home')}
+            </Link>
+          )
         }
       />
     </div>

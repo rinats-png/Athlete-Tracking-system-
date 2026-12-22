@@ -199,7 +199,7 @@ export const WITHDRAWN_REFERENCES: WithdrawnReference[] = [
     ageMax: 45,
     reason: 'review',
     source: { study: 'Franchini, Miarka, Matheus et al. 2011, Arch Budo 7(1):1–4', doi: null, url: null },
-    note: 'Original nicht gelesen. Der Wert der Nationalmannschaft steht nur in einer Übersicht, dort mit einer anderen Quellenangabe; der Wert der Regionalliga ist unbelegt.',
+    note: 'Original gelesen; 16 und 12 Männer, Alter nicht angegeben, keine freie Lizenz.',
     ruleIds: [
       'gi_grip_hang|durationSeconds|athlete|judo|male|16-45|mean_sd|Franchini et al. 2011, Arch Budo — Judogi-Griffausdauer|Judo — national team',
       'gi_grip_hang|durationSeconds|athlete|judo|male|18-40|mean_sd|Franchini et al., Arch Budo 2011 · Sportdiagnostik-Referenzhandbuch (Ausgangstabelle + ClinicalTrials.gov)|Judo national team — isometric gi grip',
@@ -491,6 +491,21 @@ export const WITHDRAWN_REFERENCES: WithdrawnReference[] = [
     note: 'Der geführte Wert samt Gruppengrösse steht nicht in Tabelle 4 der genannten Quelle.',
     ruleIds: [
       'grip_strength|gripKg|athlete|bjj+ju_jutsu|male|18-45|mean_sd|Griffkraft erfahrener BJJ-Athleten (Systematic Review, PMC5306420)|BJJ — experienced men, dominant hand',
+    ],
+  },
+  {
+    id: 'grip-fechten',
+    testSlugs: ['grip_strength'],
+    metricKeys: ['gripKg'],
+    disciplineIds: ['fencing'],
+    sex: 'male',
+    ageMin: 16,
+    ageMax: 120,
+    reason: 'review',
+    source: { study: 'Fitness Assessment of Fencers (Primärquelle nicht gefunden)', doi: null, url: null },
+    note: 'Keine Primärquelle auffindbar; Haltung, Gerät, Alter und Gruppengrösse sind nicht belegt.',
+    ruleIds: [
+      'grip_strength|gripKg|athlete|fencing|male|16-120|mean_sd|Fitness Assessment of Fencers|Fencing, near national team (right hand)',
     ],
   },
 ]

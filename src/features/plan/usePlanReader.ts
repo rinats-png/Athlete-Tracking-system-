@@ -1,3 +1,4 @@
+import { ageAt } from '@/domain/age'
 import { useTranslation } from 'react-i18next'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
@@ -26,6 +27,7 @@ export function usePlanReader() {
       disciplineId: profile.disciplineId,
       family: familyOfDiscipline(profile.disciplineId),
       trainingAgeYears: profile.trainingAgeYears,
+      ageYears: ageAt(profile.birthDate, localDay()),
       mode: planMode(import.meta.env?.VITE_TRAINING_PLAN),
       assignmentId,
       library,

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import {
-  MIN_POINTS_FOR_ERROR,
+  MIN_POINTS_FOR_VERDICT,
   changeReport,
   missingForError,
   typicalErrorPercent,
@@ -47,13 +47,13 @@ test.describe('Bedeutsame Veränderung', () => {
     expect(changeReport(results, results[0]).verdict).toBe('first')
   })
 
-  test('unter vier Messungen kennt die App die Streuung nicht — und sagt es', () => {
+  test('unter fünf Messungen kennt die App die Streuung nicht — und sagt es', () => {
     const results = series('countermovement_jump', [40, 42])
     const report = changeReport(results, results[1])
     expect(report.verdict, 'lieber keine Aussage als eine erfundene').toBe('unknown_error')
     expect(report.changePercent, 'die Zahl selbst steht trotzdem da').toBeCloseTo(5, 1)
     expect(report.typicalErrorPercent).toBeNull()
-    expect(missingForError(results, 'countermovement_jump')).toBe(MIN_POINTS_FOR_ERROR - 2)
+    expect(missingForError(results, 'countermovement_jump')).toBe(MIN_POINTS_FOR_VERDICT - 2)
   })
 
   test('eine Veränderung innerhalb der eigenen Streuung gilt nicht als Fortschritt', () => {
@@ -121,7 +121,8 @@ test.describe('Veränderung im Bildschirm', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
     await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByText(/erste Messung in diesem Test/)).toBeVisible()
+    await expect(page.getByTestId('development-baseline')).toContainText('Das ist dein Ausgangswert: 1:30 am')
+    await expect(page.getByTestId('development-change')).toHaveCount(0)
   })
 
   test('mit zwei Messungen steht die Zahl da, aber ohne Deutung', async ({ page }) => {
@@ -149,10 +150,7 @@ test.describe('Veränderung im Bildschirm', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
     await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByText('+12,5 %')).toBeVisible()
-    await expect(
-      page.getByText(/noch nicht bekannt/),
-      'die Prozentzahl allein wäre eine Behauptung',
-    ).toBeVisible()
+    await expect(page.getByTestId('development-change')).toHaveText('+12,5 %')
+    await expect(page.getByTestId('change-certainty'), 'die Prozentzahl allein wäre eine Behauptung').toHaveText('Noch offen')
   })
 })

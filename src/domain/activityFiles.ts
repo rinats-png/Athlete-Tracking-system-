@@ -1,4 +1,4 @@
-import { classifySport, localParts, type ActivitySport, type ImportReport, type ParsedActivity } from '@/domain/activityImport'
+import { isImplausible, classifySport, localParts, type ActivitySport, type ImportReport, type ParsedActivity } from '@/domain/activityImport'
 
 /**
  * Aktivitätsdateien von Uhr und Radcomputer lesen: FIT, GPX, TCX
@@ -629,6 +629,8 @@ export function reportFromFiles(results: { name: string; result: ActivityFileRes
       lastDay: activities[activities.length - 1]?.day ?? null,
       countsBySport,
       withoutHr: activities.filter((a) => a.avgHr == null).length,
+      ambiguousNumber: null,
+      implausible: activities.filter(isImplausible).length,
     },
     failed,
   }

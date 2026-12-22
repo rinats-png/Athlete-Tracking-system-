@@ -54,11 +54,11 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Hände an Hüften.", "Hands on hips."),
       bi("Kniebeugeposition ca. 90° einnehmen.", "Take a squat position of approx. 90°."),
-      bi("2 s statisch halten.", "Hold statically for 2 s."),
+      bi("2 oder 3 s statisch halten; Haltezeit angeben.", "Hold statically for 2 or 3 s; state the hold time."),
       bi("Ohne Gegenbewegung maximal springen.", "Jump maximally without countermovement."),
       bi("Drei Versuche.", "Three attempts."),
     ],
-    timeSpec: bi("2 s Haltephase.", "2 s hold phase."),
+    timeSpec: bi("2 oder 3 s Haltephase, immer gleich.", "2 or 3 s hold phase, always the same."),
     scoring: bi("Sprunghöhe in cm.", "Jump height in cm."),
   },
   sprint_10m: {
@@ -304,7 +304,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Fehlkontakt, Schritt außerhalb Vorgabe, Gerätfehler, Schmerz.", "Missed contact, step outside the specification, device error, pain.")],
     standardise: [bi("Gerät, Handschuh, Schlagart, Distanz, Stand und Zielhöhe speichern; Werte verschiedener Systeme nicht direkt vergleichen.", "Save device, glove, punch type, distance, stance and target height; do not compare values from different systems directly.")],
-    scoring: bi("Peak Force N je Jab/Cross/Hook; geräteabhängig.", "Peak force in N per jab/cross/hook; device-dependent."),
+    scoring: bi("Peak Force in N, getrennt nach Schlagart und Körperseite; geräteabhängig.", "Peak force in N, separately for each punch type and body side; device-dependent."),
   },
   powerkube_punch_power: {
     prepare: [],
@@ -314,7 +314,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Körpergewicht erfassen.", "Record body weight."),
       bi("PowerKube kalibrieren.", "Calibrate the PowerKube."),
-      bi("Jab, Cross und Hook getrennt testen.", "Test jab, cross and hook separately."),
+      bi("Jede Schlagart und Körperseite getrennt testen.", "Test each punch type and body side separately."),
       bi("Je Schlagart 3 maximale gültige Versuche.", "3 maximal valid attempts per punch type."),
       bi("Bestwert speichern.", "Save the best value."),
     ],
@@ -1666,7 +1666,7 @@ export const OBSERVATION_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Gerät nicht stabilisiert/falsch positioniert.", "Device not stabilized/wrongly positioned.")],
     standardise: [bi("Messhöhe/Ort, Sonne/Schatten und Gerät dokumentieren.", "Record measuring height/location, sun/shade and device.")],
-    scoring: bi("°C WBGT. Quelldatei nennt >28 °C als in Registerbeschreibung erwähnte ACSM-bezogene Wettkampfverschiebungsgrenze; lokale Regeln haben Vorrang.", "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence."),
+    scoring: bi("°C WBGT. Lokale Regeln haben Vorrang.", "°C WBGT. Local rules take precedence."),
   },
   smo2_percent: {
     prepare: [],

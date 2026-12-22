@@ -110,6 +110,8 @@ export const TRAINING_RULES: EvidenceRule[] = [
     requiredContextChecks: ['high_intensity_sessions_per_week', 'fixed_sparring_sessions'],
     retestMetric: 'sprint_30m',
     review: { state: 'unreviewed' },
+    // Grenze der Studien, wie in limit0 genannt (rst_meta_2023).
+    ageRange: [14, 35],
   },
   {
     id: 'max_strength_80',

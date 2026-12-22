@@ -1,0 +1,589 @@
+{
+ "schema": 1,
+ "datensatz": "bw-senioren-taiwan",
+ "art": "publiziert",
+ "zuschreibung": "Wang u. a. (2024): Functional Fitness Norms of Community-Dwelling Older Adults in Southern Rural Taiwan: A Cross-Sectional Study. Healthcare, doi 10.3390/healthcare12020213. Gruppenwerte aus den Tabellen übernommen. Lizenz: https://creativecommons.org/licenses/by/4.0/",
+ "lizenz": "CC-BY-4.0",
+ "auswahl": "Verglichen würde mit freiwilligen, selbständig lebenden älteren Menschen aus einer Region in Taiwan, nicht mit Sporttreibenden.",
+ "plan": "PLAN-BEWEGUNG.md, Abschnitt publizierte Tabellen",
+ "ausschluesse": [],
+ "gruppen": [
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 55,
+   "alter_bis": 59,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 79,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": 37.4,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "weitere_perzentile": {},
+   "mittel": 36.03,
+   "sd": 8.28,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 60,
+   "alter_bis": 64,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 152,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": 34.9,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 30.72,
+    "70": 38.74
+   },
+   "mittel": 33.8,
+   "sd": 8.53,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 65,
+   "alter_bis": 69,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 195,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": 35.0,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 29.94,
+    "70": 38.4
+   },
+   "mittel": 34.36,
+   "sd": 7.28,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 70,
+   "alter_bis": 74,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 227,
+   "n_art": "personen",
+   "p5": null,
+   "p10": 23.16,
+   "p25": null,
+   "p50": 31.4,
+   "p75": null,
+   "p90": 39.4,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 27.9,
+    "70": 34.9
+   },
+   "mittel": 31.3,
+   "sd": 6.43,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 75,
+   "alter_bis": 79,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 170,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": 29.0,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 25.57,
+    "70": 33.55
+   },
+   "mittel": 29.11,
+   "sd": 6.99,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 80,
+   "alter_bis": 84,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 137,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": 26.3,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 23.78,
+    "70": 29.34
+   },
+   "mittel": 26.24,
+   "sd": 6.25,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 85,
+   "alter_bis": 89,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 72,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": 24.7,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "weitere_perzentile": {},
+   "mittel": 24.48,
+   "sd": 6.05,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 90,
+   "alter_bis": null,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 25,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "weitere_perzentile": {},
+   "mittel": 19.61,
+   "sd": 6.56,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "w",
+   "alter_von": 55,
+   "alter_bis": 59,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 349,
+   "n_art": "personen",
+   "p5": null,
+   "p10": 19.7,
+   "p25": null,
+   "p50": 24.8,
+   "p75": null,
+   "p90": 30.9,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 22.9,
+    "70": 27.55
+   },
+   "mittel": 25.18,
+   "sd": 4.83,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "w",
+   "alter_von": 60,
+   "alter_bis": 64,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 407,
+   "n_art": "personen",
+   "p5": null,
+   "p10": 17.66,
+   "p25": null,
+   "p50": 23.9,
+   "p75": null,
+   "p90": 29.2,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 21.4,
+    "70": 26.1
+   },
+   "mittel": 23.76,
+   "sd": 4.73,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "w",
+   "alter_von": 65,
+   "alter_bis": 69,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 415,
+   "n_art": "personen",
+   "p5": null,
+   "p10": 17.36,
+   "p25": null,
+   "p50": 22.7,
+   "p75": null,
+   "p90": 28.57,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 20.49,
+    "70": 24.9
+   },
+   "mittel": 22.72,
+   "sd": 4.63,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "w",
+   "alter_von": 70,
+   "alter_bis": 74,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 440,
+   "n_art": "personen",
+   "p5": null,
+   "p10": 16.1,
+   "p25": null,
+   "p50": 21.65,
+   "p75": null,
+   "p90": 27.1,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 19.31,
+    "70": 23.8
+   },
+   "mittel": 21.63,
+   "sd": 4.51,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "w",
+   "alter_von": 75,
+   "alter_bis": 79,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 342,
+   "n_art": "personen",
+   "p5": null,
+   "p10": 13.78,
+   "p25": null,
+   "p50": 19.8,
+   "p75": null,
+   "p90": 24.91,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 17.47,
+    "70": 22.1
+   },
+   "mittel": 19.76,
+   "sd": 4.55,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "w",
+   "alter_von": 80,
+   "alter_bis": 84,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 213,
+   "n_art": "personen",
+   "p5": null,
+   "p10": 11.89,
+   "p25": null,
+   "p50": 17.9,
+   "p75": null,
+   "p90": 22.41,
+   "p95": null,
+   "weitere_perzentile": {
+    "30": 15.8,
+    "70": 19.73
+   },
+   "mittel": 17.73,
+   "sd": 4.75,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "w",
+   "alter_von": 85,
+   "alter_bis": 89,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 81,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": 16.5,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "weitere_perzentile": {},
+   "mittel": 15.96,
+   "sd": 4.68,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Stehend mit gestrecktem Arm; die App verlangt Ellbogen 90 Grad.",
+    "Dominante Hand, der höhere von 2 Versuchen; die App drei Versuche je Hand.",
+    "Gerät, Griffweite und Pause nennt die Quelle nicht.",
+    "Die Quelle druckt keine Einheit; Kilogramm ist nur erschlossen."
+   ],
+   "kennzahl": "Griffkraft",
+   "einheit": null,
+   "besser": "hoch",
+   "geschlecht": "w",
+   "alter_von": 90,
+   "alter_bis": null,
+   "merkmale": {
+    "population": "selbständig lebende Freiwillige, Taiwan (Chiayi), 2013/14"
+   },
+   "n": 28,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "weitere_perzentile": {},
+   "mittel": 14.69,
+   "sd": 5.73,
+   "fundstelle": "Tab. 1, 2 und 4",
+   "lesestand": "zwei",
+   "publiziert_zeigen": "keine"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-import { comparableResults, DETECTION_FACTOR } from '@/domain/change'
+import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
 import { acuteChronic, completeness, dayLoad, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
-import { bestE1rmInWorkout, blockCompare, exerciseSummary } from '@/domain/training'
+import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
 /**
@@ -9,7 +9,7 @@ import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } fr
  * ZWEI DINGE, UND SIE SIND STRENG GETRENNT:
  *
  *   1. SIGNALE. Die Regeln des Coach-Cockpits v4 («Schlaf unter Baseline»,
- *      «Adhärenz niedrig», «Plateau im Training»). Jede vergleicht sieben
+ *      «Adhärenz niedrig»). Jede vergleicht sieben
  *      Tage mit achtundzwanzig, jede Schwelle ist ein Parameter, den ein
  *      Mensch setzt. Ein Signal ist ein HINWEIS ZUM HINSCHAUEN — v4 nennt es
  *      «Coach Review». Es ist keine Vorgabe, keine Farbe, keine Diagnose.
@@ -17,8 +17,8 @@ import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } fr
  *   2. WIRKUNG. Eine Entscheidung nennt die Grösse, an der sie sich messen
  *      lassen will. Nach der Überprüfungsfrist vergleicht die App das Mittel
  *      DANACH mit dem Mittel DAVOR — gegen die eigene Streuung dieser Grösse
- *      bei diesem Menschen, mit demselben Faktor wie am Testergebnis
- *      (change.ts, 1,96 · √2). Das Ergebnis ist «ausserhalb der Schwankung»
+ *      bei diesem Menschen, mit derselben Schwelle wie am Testergebnis
+ *      (change.ts). Das Ergebnis ist «ausserhalb der Schwankung»
  *      oder «innerhalb» — nie «hat gewirkt». Dass sich etwas verändert hat,
  *      während man etwas entschieden hat, ist eine Beobachtung, keine
  *      Ursache. Das Warum bleibt beim Menschen (§81).
@@ -70,15 +70,12 @@ export type SignalKey =
   | 'stress_above_baseline'
   | 'weight_change_fast'
   | 'adherence_low'
-  | 'plateau'
   | 'data_thin'
 
 export interface Signal {
   key: SignalKey
   /** Zahlen für den Satz — was, gegen was, um wie viel. */
   values: Record<string, number | string>
-  /** Für ein Plateau: welche Übung. */
-  exerciseKey?: string
 }
 
 const BASELINE_DAYS = 28
@@ -99,7 +96,6 @@ function drop(recent: { mean: number | null; n: number }, base: { mean: number |
  */
 export function cockpitSignals(
   diary: StoredDiaryEntry[],
-  workouts: StoredWorkout[],
   thresholds: CockpitThresholds,
   today = localDay(),
 ): Signal[] {
@@ -136,14 +132,6 @@ export function cockpitSignals(
   const adherence = rollingMean(diary, 'adherence', today, RECENT_DAYS)
   if (adherence.n >= MIN_RECENT && adherence.mean != null && adherence.mean < thresholds.adherenceBelow) {
     out.push({ key: 'adherence_low', values: { recent: adherence.mean, limit: thresholds.adherenceBelow } })
-  }
-
-  for (const ex of exerciseSummary(workouts)) {
-    if (ex.exerciseKey === 'custom') continue
-    const block = blockCompare(workouts, ex.exerciseKey, today)
-    if (block.verdict === 'unchanged') {
-      out.push({ key: 'plateau', exerciseKey: ex.exerciseKey, values: { current: block.current ?? 0, previous: block.previous ?? 0 } })
-    }
   }
 
   // Erst, wenn das Tagebuch mindestens vierzehn Tage alt ist: wer gestern
@@ -198,9 +186,9 @@ export const EFFECT_WINDOW_DAYS = 28
 /**
  * Mittel danach gegen Mittel davor, gegen die Streuung davor.
  *
- * Die Streuung kommt aus den Differenzen aufeinanderfolgender Werte vor der
- * Entscheidung, geteilt durch √2 — derselbe Weg wie in change.ts. Sie wird
- * an EINEM Wert gemessen und gegen ein MITTEL gehalten: das ist bewusst
+ * Streuung und Schwelle kommen aus change.ts, geschätzt aus den Werten vor der
+ * Entscheidung. Sie gelten hier für zwei EINZELNE Werte (`baseCount` 1) und
+ * werden gegen MITTEL gehalten: das ist bewusst
  * konservativ. Ein Mittel schwankt weniger als ein Einzelwert; wer es
  * gegen die Einzelwertstreuung hält, übersieht eher eine echte Veränderung,
  * als dass er eine erfindet. Das ist die richtige Richtung.
@@ -212,15 +200,11 @@ export function effectReport(before: number[], after: number[]): EffectReport {
   const b = summarize(before)!
   const a = summarize(after)!
   if (b.mean === 0) return { verdict: 'insufficient', before: b, after: a, changePercent: null, typicalErrorPercent: null }
-  const diffs: number[] = []
-  for (let i = 1; i < before.length; i++) diffs.push(((before[i] - before[i - 1]) / Math.abs(b.mean)) * 100)
-  const mean = diffs.reduce((s, d) => s + d, 0) / diffs.length
-  const variance = diffs.reduce((s, d) => s + (d - mean) ** 2, 0) / Math.max(1, diffs.length - 1)
-  const typical = Math.sqrt(variance) / Math.SQRT2
+  const scatter = ownScatter(before)!
+  const threshold = detectionLimit(scatter, 1) ?? 0
+  const typical = (scatter.sd / Math.abs(b.mean)) * 100
   const change = ((a.mean - b.mean) / Math.abs(b.mean)) * 100
-  const threshold = typical * DETECTION_FACTOR
-  const verdict: EffectVerdict =
-    !Number.isFinite(typical) || Math.abs(change) <= threshold ? 'within_noise' : change > 0 ? 'above_noise_up' : 'above_noise_down'
+  const verdict: EffectVerdict = Math.abs(a.mean - b.mean) <= threshold ? 'within_noise' : change > 0 ? 'above_noise_up' : 'above_noise_down'
   return { verdict, before: b, after: a, changePercent: change, typicalErrorPercent: Math.round(typical * 100) / 100 }
 }
 

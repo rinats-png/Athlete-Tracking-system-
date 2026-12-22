@@ -1,0 +1,58 @@
+/**
+ * Angefangene Werte des Gruppentests, je Station und Tag.
+ *
+ * Dreissig Werte sind schnell eingetippt und ebenso schnell weg: ein Tipp auf
+ * die untere Leiste, ein Wechsel zur Kamera, und der Bildschirm baut sich neu
+ * auf. Der Entwurf liegt im Sitzungsspeicher dieses Tabs — er endet mit dem
+ * Schliessen und geht beim «Gerät leeren» mit (lib/store/wipeDevice.ts). In
+ * den Bestand kommt ein Wert erst mit «Speichern».
+ */
+type Entries = Record<string, number | null>
+
+const PREFIX = 'kydon.draft.group.'
+
+export function readDraft(key: string): Entries {
+  try {
+    const raw: unknown = JSON.parse(sessionStorage.getItem(PREFIX + key) ?? '{}')
+    if (!raw || typeof raw !== 'object') return {}
+    return Object.fromEntries(Object.entries(raw).filter((e): e is [string, number] => typeof e[1] === 'number' && Number.isFinite(e[1])))
+  } catch {
+    return {}
+  }
+}
+
+export function writeDraft(key: string, entries: Entries): void {
+  try {
+    if (Object.values(entries).every((v) => v == null)) sessionStorage.removeItem(PREFIX + key)
+    else sessionStorage.setItem(PREFIX + key, JSON.stringify(entries))
+  } catch {
+    // Ohne Sitzungsspeicher gilt das bisherige Verhalten: nur im Bildschirm.
+  }
+}
+
+export function dropDraft(key: string): void {
+  writeDraft(key, {})
+}
+
+/** Messverfahren und Variante gehören zu den Werten: ohne sie stünden sie nach dem Neuladen ohne Angabe im Bestand. */
+export interface DraftMeta {
+  method: string | null
+  variant: Record<string, number | null>
+}
+
+export function readMeta(key: string): DraftMeta {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(PREFIX + key + '#meta') ?? '{}') as Partial<DraftMeta> | null
+    return { method: typeof raw?.method === 'string' ? raw.method : null, variant: raw?.variant && typeof raw.variant === 'object' ? raw.variant : {} }
+  } catch {
+    return { method: null, variant: {} }
+  }
+}
+
+export function writeMeta(key: string, meta: DraftMeta): void {
+  try {
+    sessionStorage.setItem(PREFIX + key + '#meta', JSON.stringify(meta))
+  } catch {
+    // wie oben
+  }
+}

@@ -20,6 +20,8 @@ export interface FitInput {
   template: PlanTemplate
   disciplineId: string | null
   trainingAgeYears: number | null
+  /** Lebensalter für Regeln mit Altersgrenze; fehlt = unbekannt. */
+  ageYears?: number | null
   /** Tage, an denen eine Einheit möglich ist (1 bis 7). */
   availableDays: number[]
   fixedSessions: FixedSession[]
@@ -91,7 +93,7 @@ export function fitTemplate(input: FitInput): FitResult {
     }
     const rule = slot.ruleId ? TRAINING_RULES.find((r) => r.id === slot.ruleId) : null
     if (slot.ruleId) {
-      const usable = rule && eligibleRules({ family: template.family, phase: template.phase, intent: slot.intent, mode: input.mode, trainingAgeYears: input.trainingAgeYears }, TRAINING_RULES).some((r) => r.id === rule.id)
+      const usable = rule && eligibleRules({ family: template.family, phase: template.phase, intent: slot.intent, mode: input.mode, trainingAgeYears: input.trainingAgeYears, ageYears: input.ageYears }, TRAINING_RULES).some((r) => r.id === rule.id)
       if (!rule || !usable) {
         skip('rule_unavailable')
         continue

@@ -6,7 +6,7 @@ import { REGISTRY_TO_LEGACY } from '../src/data/library/legacyExerciseMap'
 import { PROGRESSION_RULES } from '../src/data/progressionRules'
 import type { LibraryExercise, MethodRule, PlanHead, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { applyAdjustment, proposeAdjustment, reviewFeedback } from '../src/domain/adaptation'
-import { changeReport, DETECTION_FACTOR, typicalErrorPercent } from '../src/domain/change'
+import { changeReport } from '../src/domain/change'
 import { developmentOf } from '../src/domain/development'
 import { acuteChronic, dayLoad, loadSum, localDay, toDay, weightTrend } from '../src/domain/diary'
 import { personalBests } from '../src/domain/historyQuery'
@@ -16,6 +16,7 @@ import { progressionBlockers, recentLastSets, suggestsIncrease, targetRepsOf } f
 import { consistency, weekStart as runWeekStart, weeklyVolume } from '../src/domain/runMetrics'
 import { setVolumeKg, workoutFromSets, type SetLogEntry } from '../src/domain/setLog'
 import { blockCompare, e1rm, e1rmHistory, exerciseSummary, setsPerMuscle, workoutSetCount, workoutVolume } from '../src/domain/training'
+import { studentT975At } from '../src/domain/studentT'
 import { blockReport, blockWeek, missedOccurrences, mondayOf as blockMondayOf, occurrences, openSessionsOn, plannedTotal, weekChecks } from '../src/domain/trainingBlock'
 import { mondayOf as stripMondayOf, weekStrip } from '../src/domain/weekStrip'
 import { summarizeSession } from '../src/domain/workoutSummary'
@@ -696,22 +697,34 @@ test.describe('R11.5 Langzeitsimulation: Trainingslog', () => {
         }
         expect(setsPerMuscle(upTo(s.workouts, day), day, 7), `${s.profile.id} ${day}`).toEqual(expected)
         for (const key of ['back_squat', 'bench_press']) {
-          const cur: number[] = []
-          const prev: number[] = []
+          // Trainingstag → bester e1RM des Tages.
+          const curDays = new Map<string, number>()
+          const prevDays = new Map<string, number>()
           for (const w of ledgerOf(s, day)) {
             const sets = w.ex.filter((e) => e.key === key).flatMap((e) => e.sets).filter((x) => !x.warmup && x.weightKg > 0 && x.reps != null && bestwertTauglich(x))
             if (sets.length === 0) continue
             const b = Math.max(...sets.map((x) => epley(x.weightKg, x.reps, x.rir)))
             const age = dayNo(day) - dayNo(w.day)
-            if (age < 28) cur.push(b)
-            else if (age < 56) prev.push(b)
+            const block = age < 28 ? curDays : age < 56 ? prevDays : null
+            block?.set(w.day, Math.max(b, block.get(w.day) ?? 0))
           }
+          const cur = [...curDays.values()]
+          const prev = [...prevDays].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v)
           const got = blockCompare(upTo(s.workouts, day), key, day)
-          if (cur.length < 2 || prev.length < 2) expect(got.verdict).toBe('insufficient')
+          if (cur.length < 2 || prev.length < 4) expect(got.verdict).toBe('insufficient')
           else {
             const delta = sum(cur) / cur.length / (sum(prev) / prev.length) - 1
             expect(got.deltaPercent!, `${s.profile.id} ${key} ${day}`).toBeCloseTo(delta * 100, 9)
-            expect(got.verdict).toBe(Math.abs(delta) < 0.01 ? 'unchanged' : delta > 0 ? 'up' : 'down')
+            // Eigene Rechnung der Nachweisgrenze: grössere Streuung (Folgedifferenzen oder um das Mittel),
+            // je Block höchstens vier Tage, mindestens eine Wiederholung.
+            const n = prev.length
+            const sd = Math.sqrt(sum(prev.slice(1).map((v, i) => (v - prev[i]) ** 2)) / (2 * (n - 1)))
+            const t = studentT975At((2 * (n - 1) ** 2) / (3 * n - 4))
+            const before = sum(prev) / n
+            const plain = Math.sqrt(sum(prev.map((v) => (v - before) ** 2)) / (n - 1))
+            const spread = Math.max(t * sd, studentT975At(n - 1) * plain)
+            const limit = Math.max(spread * Math.sqrt(1 / Math.min(cur.length, 4) + 1 / 4), before / 30)
+            expect(got.verdict).toBe(Math.abs(delta * before) <= limit * (1 + 1e-9) ? 'within_noise' : delta > 0 ? 'up' : 'down')
           }
         }
       }
@@ -987,27 +1000,54 @@ test.describe('R11.5 Langzeitsimulation: Zeit', () => {
   })
 })
 
+/** 97,5-%-Quantil der t-Verteilung, hier unabhängig von `studentT.ts` durch Integration der Dichte. */
+function tQuantile975(df: number): number {
+  // x = √df · tan θ macht aus der Dichte cos^(df−1) θ auf einem endlichen Bereich.
+  const area = (to: number) => {
+    const n = 2000
+    let total = 0
+    for (let k = 0; k <= n; k++) total += Math.cos((to * k) / n) ** (df - 1) * (k === 0 || k === n ? 1 : k % 2 ? 4 : 2)
+    return (total * to) / n / 3
+  }
+  const half = area(Math.PI / 2 - 1e-9)
+  let [low, high] = [0, Math.PI / 2 - 1e-9]
+  for (let k = 0; k < 50; k++) {
+    const mid = (low + high) / 2
+    if (area(mid) / half < 0.95) low = mid
+    else high = mid
+  }
+  return Math.sqrt(df) * Math.tan(low)
+}
+
 test.describe('R11.5 Langzeitsimulation: Diagnostik', () => {
   test('Testverläufe: Urteil gegen den eigenen Messfehler, unabhängig nachgerechnet', () => {
     for (const s of SIMS) {
       for (const slug of new Set(s.results.map((r) => r.testSlug))) {
         const series = s.results.filter((r) => r.testSlug === slug).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
         const test = getTest(slug)!
-        const diffs = series.slice(1).map((r, i) => ((r.score! - series[i].score!) / Math.abs(series[i].score!)) * 100)
-        let te: number | null = null
-        if (series.length >= 4) {
-          const mean = sum(diffs) / diffs.length
-          te = Math.round((Math.sqrt(sum(diffs.map((d) => (d - mean) ** 2)) / (diffs.length - 1)) / Math.SQRT2) * 100) / 100
-        }
-        expect(typicalErrorPercent(s.results, slug)).toBe(te)
+        const lower = test.direction === 'lower_is_better'
+        const field = test.fields.find((f) => f.key === test.primaryMetric)
+        const step = field ? (field.step ?? (field.type === 'integer' || field.type === 'duration' ? 1 : 0)) : 0
         series.forEach((r, i) => {
           const rep = changeReport(s.results, r)
+          const label = `${s.profile.id} ${slug} ${r.performedAt}`
           if (i === 0) return expect(rep.verdict).toBe('first')
-          const raw = ((r.score! - series[i - 1].score!) / Math.abs(series[i - 1].score!)) * 100
-          const pct = Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
-          expect(rep.changePercent).toBe(pct)
-          if (te == null) expect(rep.verdict).toBe('unknown_error')
-          else expect(rep.verdict, `${s.profile.id} ${slug} ${r.performedAt}`).toBe(Math.abs(pct) <= te * DETECTION_FACTOR ? 'within_noise' : pct > 0 ? 'better' : 'worse')
+          const before = series.slice(0, i).map((x) => x.score!)
+          const ratio = before.every((v) => v > 0) && !['Level', 'Index', 'Punkte', '%', 'bpm'].includes(test.primaryUnit)
+          const percent = (from: number) => (ratio ? Math.round(((lower ? from - r.score! : r.score! - from) / from) * 1000) / 10 : null)
+          expect(rep.sincePrevious!.changePercent, label).toBe(percent(before[i - 1]))
+          // Unter vier früheren Messungen kein Urteil; danach gegen das Mittel der vier davor.
+          if (i < 4) return expect(rep.verdict, label).toBe('unknown_error')
+          const base = sum(before.slice(-4)) / 4
+          const sd = Math.sqrt(sum(before.slice(1).map((v, k) => (v - before[k]) ** 2)) / (2 * (i - 1)))
+          const limit = Math.max(tQuantile975((2 * (i - 1) ** 2) / (3 * i - 4)) * sd * Math.sqrt(1.25), step)
+          const diff = r.score! - base
+          expect(rep.changePercent, label).toBe(percent(base))
+          // Die App legt das t-Quantil zwischen den Tabellenwerten linear in 1/df: höchstens 1,5 % zu hoch.
+          expect(rep.detectable! / limit, label).toBeGreaterThan(0.999)
+          expect(rep.detectable! / limit, label).toBeLessThan(1.015)
+          if (Math.abs(diff) / limit > 1 && Math.abs(diff) / limit < 1.015) return
+          expect(rep.verdict, label).toBe(Math.abs(diff) <= limit ? 'within_noise' : diff > 0 !== lower ? 'better' : 'worse')
         })
         // Bestleistung = Maximum bzw. Minimum der Reihe.
         const pb = personalBests(s.results).find((x) => x.testSlug === slug)!

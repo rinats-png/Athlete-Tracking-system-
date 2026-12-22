@@ -615,8 +615,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
   ),
   squat_jump: verticalJump(
     bi(
-      'Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei Sekunden ruhig stehen.',
-      'From a held squat, about 90 degrees at the knee, still for two seconds.',
+      'Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei oder drei Sekunden ruhig stehen.',
+      'From a held squat, about 90 degrees at the knee, still for two or three seconds.',
     ),
     [
       bi(
@@ -899,8 +899,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
       ),
     ],
     attempts: bi(
-      'Ein Versuch. Die Zeit läuft, bis die Position aufgegeben wird.',
-      'One attempt. The clock runs until the position is given up.',
+      'Ein Versuch. Die Zeit läuft bis zum ersten sichtbaren Absinken der Hüfte.',
+      'One attempt. The clock runs until the first visible drop of the hips.',
     ),
     valid: [
       bi(
@@ -938,8 +938,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
       ),
     ],
     attempts: bi(
-      'Drei Versuche je Hand im Wechsel, mit mindestens 30 Sekunden Pause. Gewertet wird der höchste Wert je Hand.',
-      'Three attempts per hand, alternating, with at least 30 seconds rest. The highest value per hand counts.',
+      'Drei Versuche je Hand im Wechsel, mit 30–60 s Pause. Gewertet wird der höchste Wert je Hand.',
+      'Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.',
     ),
     valid: [
       bi(
@@ -947,8 +947,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
         'The arm stays in the fixed position; no swinging, no bracing against the body.',
       ),
       bi(
-        'Der Druck wird zwei bis drei Sekunden gehalten, nicht ruckartig gegeben.',
-        'The squeeze is held for two to three seconds, not applied as a jerk.',
+        'Der Druck wird 3–5 s gehalten, nicht ruckartig gegeben.',
+        'The squeeze is held for 3–5 s, not applied as a jerk.',
       ),
     ],
     abort: [
@@ -959,8 +959,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
     ],
     standardise: [
       bi(
-        'Armhaltung gleich halten: am Körper anliegend oder ausgestreckt ergibt verschiedene Werte.',
-        'Keep the arm position: at the side or extended gives different values.',
+        'Körper- und Armhaltung gleich halten: sitzend oder stehend, am Körper anliegend oder ausgestreckt ergibt verschiedene Werte.',
+        'Keep body posture and arm position: seated or standing, at the side or extended gives different values.',
       ),
       bi(
         'Dasselbe Gerät und dieselbe Griffweite verwenden.',

@@ -38,7 +38,8 @@ export function isDay(day: string): boolean {
 export function validateTestInput(
   test: TestDefinition,
   values: Record<string, number | null | undefined>,
-  context: { bodyWeightKg?: number | null; performedOn?: string; equipment?: string } = {},
+  /** `stored`: beim Korrigieren die bisherigen Werte; was unverändert bleibt, wurde schon angenommen. */
+  context: { bodyWeightKg?: number | null; performedOn?: string; equipment?: string; stored?: Record<string, number | null | undefined> } = {},
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = []
 
@@ -60,7 +61,7 @@ export function validateTestInput(
     if (!present) continue
 
     const value = raw as number
-    issues.push(...checkRange(field, value))
+    if (context.stored?.[field.key] !== value) issues.push(...checkRange(field, value))
   }
 
   // Testübergreifende Regeln.
@@ -104,6 +105,11 @@ export function valueIssues(test: TestDefinition, fieldKey: string, value: numbe
 
 function checkRange(field: TestField, value: number): ValidationIssue[] {
   const issues: ValidationIssue[] = []
+
+  // Eine Variante ausserhalb der Auswahl hat keine Bedeutung.
+  if (field.type === 'choice') {
+    return field.choices?.includes(value) ? [] : [{ field: field.key, severity: 'error', messageKey: 'validation.choice' }]
+  }
 
   if (field.type === 'integer' && !Number.isInteger(value)) {
     issues.push({ field: field.key, severity: 'error', messageKey: 'validation.integer' })

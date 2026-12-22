@@ -1,3 +1,4 @@
+import { selectReferences } from '../src/domain/referenceSelection'
 import { expect, test } from '@playwright/test'
 import { REFERENCES, REFERENCE_GAPS, compareToReferences } from '../src/data/references'
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
@@ -122,9 +123,9 @@ test.describe('Perzentiltabellen mit eigenen Stützstellen', () => {
   test('unterhalb der belegten Reihe gibt es kein Perzentil statt eines geklemmten', () => {
     // Dodds et al. 2014, Jungen 10 Jahre: P10 12 · P25 15 · P50 17 · P75 20 · P90 22 kg.
     const at = (kg: number) =>
-      compareToReferences('grip_strength', 'gripKg', kg, 'higher_is_better', 'male', 10, null).find(
-        (c) => c.entry.id === 'grip-dodds-male-10',
-      )
+      selectReferences('grip_strength', { gripKg: kg, posture: 1 }, { sex: 'male', ageYears: 10, disciplineIds: [] }).all.find(
+        (c) => c.ruleId === 'grip-dodds-male-10',
+      )?.comparison
     expect(at(11)?.percentile, 'unter P10 darf die Tabelle nichts sagen').toBeNull()
     expect(at(23)?.percentile, 'über P90 ebenso wenig').toBeNull()
     expect(at(15)?.percentile).toBeCloseTo(25, 5)

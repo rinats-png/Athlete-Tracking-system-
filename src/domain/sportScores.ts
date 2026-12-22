@@ -1,6 +1,7 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
+import { protocolKey } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -41,15 +42,18 @@ function scale(value: number, low: number, high: number): number {
   return Math.min(100, Math.max(0, ratio * 100))
 }
 
-/** Bester Wert einer Kennzahl über alle Ergebnisse eines Tests. */
+/** Bester Wert einer Kennzahl unter den Messungen, die wie die jüngste durchgeführt wurden. */
 function bestMetric(
   results: StoredResult[],
   slug: string,
   metric: string,
   direction: 'higher' | 'lower',
 ): number | null {
-  const values = comparableByProtocol(results)
-    .filter((r) => r.testSlug === slug)
+  const own = comparableByProtocol(results)
+    .filter((r) => r.testSlug === slug && r.metrics?.[metric] != null)
+    .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
+  const values = own
+    .filter((r) => protocolKey(r) === protocolKey(own[0]))
     .map((r) => r.metrics?.[metric])
     .filter((v): v is number => v != null && Number.isFinite(v))
   if (values.length === 0) return null

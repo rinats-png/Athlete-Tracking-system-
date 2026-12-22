@@ -6,7 +6,7 @@ import { openDemo } from './helpers'
  * Reaktionszeit am Bildschirm (`deviceBound: 'critical'`): Messfehler und
  * «besser/schlechter» in Verlauf, Analyse und Jahresrückblick nur aus den
  * Messungen auf EINEM Gerät (Regel 7). Einen Literatur-Messfehler gibt es für
- * diese Tests nicht (docs/reaktionszeit.md) — ohne eigene Streuung (ab 4
+ * diese Tests nicht (docs/reaktionszeit.md) — ohne eigene Streuung (ab 5
  * Messungen auf dem Gerät) steht «keine Aussage» da, kein erfundenes Band.
  */
 
@@ -25,7 +25,7 @@ test.describe('Reaktionszeit: Messfehler je Gerät (Fachlogik)', () => {
     expect(comparableResults(SERIES, 'reaction_simple_tap').map((r) => r.id)).toEqual(['b1', 'b2'])
     // Auf B gibt es (noch) keine Streuung — und nicht die von A ersatzweise.
     expect(typicalErrorPercent(SERIES, 'reaction_simple_tap')).toBeNull()
-    expect(missingForError(SERIES, 'reaction_simple_tap')).toBe(2)
+    expect(missingForError(SERIES, 'reaction_simple_tap')).toBe(3)
     expect(typicalErrorPercent(SERIES, 'reaction_simple_tap', A)).not.toBeNull()
     // Ohne Gerätetrennung (alle Messungen) wäre die Streuung vom Gerätewechsel aufgebläht.
     expect(typicalErrorPercent(SERIES, 'reaction_simple_tap', null)!).toBeGreaterThan(typicalErrorPercent(SERIES, 'reaction_simple_tap', A)!)
@@ -43,23 +43,23 @@ test.describe('Reaktionszeit: Messfehler je Gerät (Fachlogik)', () => {
     expect(trend.label).toBe('insufficient') // zwei Messungen auf B
     const row = baselineComparisons(SERIES).find((r) => r.testSlug === 'reaction_simple_tap')!
     expect([row.baseline.id, row.current.id, row.device]).toEqual(['b1', 'b2', B])
-    expect(row.changePercent).toBeCloseTo(9.1, 1) // 330 → 300 ms, schneller = besser
+    expect(row.judged.changePercent).toBeCloseTo(9.1, 1) // 330 → 300 ms, schneller = besser
     // Jahresrückblick: B 330 → 300, Messfehler auf B unbekannt → kein Urteil.
     const year = yearReview(SERIES, [], 2026)
     expect(year.changes.find((c) => c.testSlug === 'reaction_simple_tap')).toMatchObject({ first: 330, last: 300, proven: null })
     expect(year.biggestGain).toBeNull()
-    // Vier Messungen auf B: Messfehler bekannt, Urteil gegen ihn.
-    const more = [...SERIES, res('b3', '2026-09-15', 302, B), res('b4', '2026-10-01', 298, B)]
+    // Fünf Messungen auf B: die vier davor tragen die Streuung, Urteil gegen sie.
+    const more = [...SERIES, res('b3', '2026-09-15', 302, B), res('b4', '2026-10-01', 298, B), res('b5', '2026-10-15', 301, B)]
     const t2 = testTrend(more, 'reaction_simple_tap')
     expect(t2.typicalErrorPercent).not.toBeNull()
-    expect(t2.points).toBe(4)
+    expect(t2.points).toBe(5)
     expect(yearReview(more, [], 2026).changes.find((c) => c.testSlug === 'reaction_simple_tap')?.proven).not.toBeNull()
     // Terminvergleich über zwei Geräte: nicht vergleichbar, keine Prozentzahl.
     const data = { results: [res('x1', '2026-08-01', 330, A, 'as1'), res('x2', '2026-09-01', 300, B, 'as2')] } as never
     const pair = compareAssessments(data, 'as1', 'as2').find((r) => r.testSlug === 'reaction_simple_tap')!
-    expect(pair).toMatchObject({ otherDevice: true, changePercent: null, verdict: null })
+    expect(pair).toMatchObject({ otherDevice: true, judged: null })
     const same = compareAssessments({ results: [res('y1', '2026-08-01', 330, B, 'as1'), res('y2', '2026-09-01', 300, B, 'as2')] } as never, 'as1', 'as2')[0]
-    expect(same).toMatchObject({ otherDevice: false, typicalErrorPercent: null, verdict: 'unknown_error' })
+    expect(same).toMatchObject({ otherDevice: false, judged: { typicalErrorPercent: null, verdict: 'unknown_error' } })
   })
 })
 
@@ -72,19 +72,19 @@ async function seedResults(page: Page, results: StoredResult[]) {
 }
 
 test.describe('Reaktionszeit: Messfehler je Gerät (Bildschirme)', () => {
-  test('Verlauf: nur Messungen dieses Geräts, ohne bekannten Messfehler «Keine Aussage»; mit vier Messungen ein Urteil mit Messfehler', async ({ page }) => {
+  test('Verlauf: nur Messungen dieses Geräts, ohne bekannten Messfehler «Keine Aussage»; mit fünf Messungen ein Urteil mit Grenze', async ({ page }) => {
     await openDemo(page)
     await seedResults(page, SERIES)
     await page.goto('/verlauf/test/reaction_simple_tap', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('history-device')).toContainText(B)
     await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', 'noVerdict')
     await expect(page.getByTestId('history-verdict')).toHaveText('Keine Aussage')
-    await expect(page.getByTestId('history-error')).toContainText('Messfehler noch unbekannt')
+    await expect(page.getByTestId('history-error')).toContainText('ab fünf Messungen bekannt')
 
-    await seedResults(page, [...SERIES, res('b3', '2026-09-15', 302, B), res('b4', '2026-10-01', 298, B)])
+    await seedResults(page, [...SERIES, res('b3', '2026-09-15', 302, B), res('b4', '2026-10-01', 298, B), res('b5', '2026-10-15', 301, B)])
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', /improved|withinNoise/)
-    await expect(page.getByTestId('history-error')).toContainText('Dein Messfehler')
+    await expect(page.getByTestId('history-error')).toContainText('deine übliche Schwankung')
   })
 
   test('Analyse: erste gegen letzte Messung am selben Gerät, «keine Aussage» ohne Messfehler, Hinweis aufs Gerät', async ({ page }) => {

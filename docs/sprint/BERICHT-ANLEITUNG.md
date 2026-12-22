@@ -20,3 +20,15 @@ produktive Agentenzahl und Last je Umgebung (von den Sitzungen gemeldet, sonst �
 Synchronisationsfehler (Ausgang: 15), Zahl unabhängig abgenommener Pakete, Fortschritt der zweiten Recherchewelle je Gruppe und
 Status, zusätzliche Testvarianten, tatsächlich nutzbare Fremdvergleiche, Fortschritt der Designumsetzung (Ansichten x von y),
 neue Fertigstellungstermine. Getroffene Entscheidungen nicht erneut vorlegen.
+
+Ab dem Auftrag vom 22.12. abends (docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md) zusätzlich zwei eigene Abschnitte:
+**Zweitrecherche** (von 123 Fällen: bestätigte Passung, neue Variante nötig, abgelehnt, blockiert mit Gründen; tatsächlich neu
+auswertbare Tests; umgesetzte Funktionen; Fehler im Paket; je abgenommener Änderung Commit, Prüffall, Anzeige) und **Referenzdatenbank**
+(untersuchte Projekte von 107, geladene Datensätze, verwertbare Messungen, neue Referenzgruppen, zusätzlich auswertbare Tests, neue
+Trainingsmethoden und Übungen, ausgeschlossene Daten mit Grund, Stand der automatischen Aktualisierung). Quellen, Tabellenzeilen
+und Tests nie addieren.
+
+Ab den Betreiberentscheidungen vom 22.12. (docs/masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md) zusätzlich: Auswirkungen der neuen
+Mindestgruppengrössen; Anzahl zusätzlich nutzbarer Vergleichsgruppen; Anzahl zusätzlich auswertbarer Tests; Anzahl der tatsächlich
+eingebauten Trainingsmethoden; Stand der mathematischen Gesamtprüfung; Stand der unabhängigen Abnahmen; verbleibende P0-Fehler;
+aktualisierte Fertigstellungsprognose. Neu heisst auch strenger: verlorene Einstufungen ebenso nennen wie gewonnene.

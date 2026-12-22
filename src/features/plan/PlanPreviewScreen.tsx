@@ -1,3 +1,5 @@
+import { ageAt } from '@/domain/age'
+import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -59,6 +61,7 @@ export function PlanPreviewScreen() {
             disciplineId: profile.disciplineId,
             phase,
             trainingAgeYears: profile.trainingAgeYears,
+            ageYears: ageAt(profile.birthDate, localDay()),
             availableDays: available,
             fixedSessions: hard.map((day) => ({ day, kind: 'hard_rounds' as const })),
             maxSessionMinutes: null,
@@ -67,7 +70,7 @@ export function PlanPreviewScreen() {
             mode,
           })
         : null,
-    [family, phase, profile.trainingAgeYears, profile.maxHr, available, hard, gap, mode],
+    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gap, mode],
   )
 
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
@@ -108,6 +111,12 @@ export function PlanPreviewScreen() {
         {plan.sessions.length === 0 ? (
           <p className="px-4 pb-4 text-[14px] text-ink-secondary" data-testid="plan-none">
             {t('plan.sessions.none')}
+            {!gap.ranked.some((r) => r.open) && (
+              // Ohne belegte Lücke gäbe es sonst keinen Hinweis, woran es liegt.
+              <span className="mt-2 block" data-testid="plan-no-gap">
+                {t('plan.sessions.noGap')}
+              </span>
+            )}
           </p>
         ) : (
           <ul>
@@ -119,6 +128,7 @@ export function PlanPreviewScreen() {
                     {t('plan.session.line', { day: t(`plan.day.${s.day}`), intent: t(`plan.intent.${s.primaryIntent}`) })}
                   </p>
                   <p className="text-[12px] text-ink-secondary">{t(`plan.rules.${rule.id}.title`)}</p>
+                  <SupervisionNote ruleId={rule.id} />
                   {s.blocks.map((b, i) => (
                     <p key={i} className="mt-1 text-[14px]">
                       {blockText(b as StoredPlannedSession['blocks'][number], t)}
@@ -206,6 +216,7 @@ export function PlanPreviewScreen() {
             {t('plan.adopt.button')}
           </button>
           <p className="text-[12px] text-ink-secondary">{t('plan.adopt.hint')}</p>
+          {trainingBlocks.some((b) => b.status === 'active') && <p className="text-[12px] text-ink-secondary" data-testid="plan-adopt-pauses">{t('plan.adopt.pauses')}</p>}
           {trainingBlocks.some((b) => b.status === 'active') && (
             <button type="button" onClick={() => navigate('/plan/block')} className="min-h-11 text-[13px] text-accent-text underline underline-offset-2" data-testid="plan-to-block">
               {t('plan.adopt.toBlock')}

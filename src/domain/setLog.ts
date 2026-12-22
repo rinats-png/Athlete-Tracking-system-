@@ -49,32 +49,58 @@ export function invalidSetFields(values: Partial<Record<SetField, number | null>
   })
 }
 
+const repsOk = (s: SetLogEntry) => s.reps != null && s.reps >= 1 && s.reps <= MAX_SET_REPS
+const timeOk = (s: SetLogEntry) => s.durationS != null && s.durationS >= 1 && s.durationS <= 36000
+const distOk = (s: SetLogEntry) => s.distanceM != null && s.distanceM >= 1 && s.distanceM <= 100000
+
+/** Die Sätze, wie sie im Trainingslog stehen: je Übung eine Gruppe. Ein Satz zählt mit Wiederholungen, Zeit oder Strecke (ab Schema 45). */
+function setGroups(sets: SetLogEntry[]): SetLogEntry[][] {
+  const groups = new Map<string, SetLogEntry[]>()
+  for (const s of sets.filter((x) => repsOk(x) || timeOk(x) || distOk(x))) {
+    const key = `${s.part}:${s.exerciseId ?? s.name}`
+    groups.set(key, [...(groups.get(key) ?? []), s])
+  }
+  return [...groups.values()].slice(0, 20).map((list) => [...list].sort((a, b) => a.set - b.set).slice(0, 20))
+}
+
+/**
+ * Korrektur im Trainingslog → Sätze der Planerledigung, damit «zuletzt» und
+ * Sicherung dasselbe zeigen. Übernommen wird nur, was im Log geändert wurde;
+ * ein dort gelöschter Satz fällt auch hier weg.
+ */
+export function correctedSets(sets: SetLogEntry[], before: StoredWorkout, after: StoredWorkout): SetLogEntry[] {
+  type Logged = StoredWorkout['exercises'][number]['sets'][number]
+  const afterById = new Map(after.exercises.flatMap((e) => e.sets).map((x) => [x.id, x]))
+  const origin = new Map<SetLogEntry, Logged>()
+  setGroups(sets).forEach((list, i) => list.forEach((s, k) => {
+    const logged = before.exercises[i]?.sets[k]
+    if (logged) origin.set(s, logged)
+  }))
+  return sets.flatMap((s) => {
+    const old = origin.get(s)
+    if (!old) return [s]
+    const now = afterById.get(old.id)
+    if (!now) return []
+    const next = { ...s }
+    for (const f of ['weightKg', 'reps', 'durationS', 'distanceM', 'rir'] as const) if ((now[f] ?? null) !== (old[f] ?? null)) next[f] = now[f] ?? null
+    return [next]
+  })
+}
+
 export function workoutFromSets(
   sets: SetLogEntry[],
   ctx: { id: string; day: string; title: string; diarySessionId: string; now: string; newId: () => string; legacyOf: (exerciseId: string) => string | undefined },
 ): StoredWorkout | null {
-  const repsOk = (s: SetLogEntry) => s.reps != null && s.reps >= 1 && s.reps <= MAX_SET_REPS
-  const timeOk = (s: SetLogEntry) => s.durationS != null && s.durationS >= 1 && s.durationS <= 36000
-  const distOk = (s: SetLogEntry) => s.distanceM != null && s.distanceM >= 1 && s.distanceM <= 100000
-  // Ein Satz zählt mit Wiederholungen, mit Zeit oder mit Strecke (ab Schema 45).
-  const usable = sets.filter((s) => repsOk(s) || timeOk(s) || distOk(s))
-  if (usable.length === 0) return null
-  const groups = new Map<string, SetLogEntry[]>()
-  for (const s of usable) {
-    const key = `${s.part}:${s.exerciseId ?? s.name}`
-    groups.set(key, [...(groups.get(key) ?? []), s])
-  }
-  const exercises = [...groups.values()].slice(0, 20).map((list) => {
+  const groups = setGroups(sets)
+  if (groups.length === 0) return null
+  const exercises = groups.map((list) => {
     const first = list[0]
     const legacy = first.exerciseId ? ctx.legacyOf(first.exerciseId) : undefined
     return {
       id: ctx.newId(),
       exerciseKey: legacy ?? 'custom',
       customName: legacy ? '' : first.name.slice(0, 80),
-      sets: list
-        .sort((a, b) => a.set - b.set)
-        .slice(0, 20)
-        .map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? null, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}), ...(s.motion ? { motion: s.motion } : {}) })),
+      sets: list.map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? null, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}), ...(s.motion ? { motion: s.motion } : {}) })),
     }
   })
   return { id: ctx.id, day: ctx.day, title: ctx.title.slice(0, 60), exercises, durationMin: null, rpe: null, diarySessionId: ctx.diarySessionId, note: '', createdAt: ctx.now, updatedAt: ctx.now }
@@ -168,11 +194,12 @@ export function rowsAfterSwap<R extends { done: boolean; was?: LoggedExercise }>
  * Sätze bekommen die Felder der Übung samt Planvorgabe. Erledigtes und
  * Eingetragenes bleibt.
  */
-export function rowsWithFields<R extends { done: boolean; edited?: boolean; values: Partial<Record<SetField, number | null>> }>(old: R[], fresh: R[]): R[] {
+export function rowsWithFields<R extends { done: boolean; edited?: boolean; fmt?: string; values: Partial<Record<SetField, number | null>> }>(old: R[], fresh: R[]): R[] {
   return old.map((r, i) => {
     if (r.done) return r
     const planned: R['values'] = (fresh[i] ?? fresh[fresh.length - 1])?.values ?? {}
-    const kept = r.edited ? r.values : (Object.fromEntries(Object.entries(r.values).filter(([k, v]) => k in planned && v != null)) as R['values'])
+    // Eine Satzform hat eigene Ziele, auch «offen»: der Plan füllt sie nicht.
+    const kept = r.edited || r.fmt ? r.values : (Object.fromEntries(Object.entries(r.values).filter(([k, v]) => k in planned && v != null)) as R['values'])
     return { ...r, values: { ...planned, ...kept } }
   })
 }
