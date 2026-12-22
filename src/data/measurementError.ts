@@ -36,14 +36,14 @@ export interface PublishedError {
 
 export const PUBLISHED_ERRORS: PublishedError[] = [
   {
-    // TEM 2,80 Wdh. (Tab. 3), 22,7 ± 4,0 Jahre, Abstand 3–7 Tage. «Nationales Niveau» entspricht nur der obersten Stufe der App.
+    // TEM 2,80 Wdh. (Tab. 3), 22,7 ± 4,0 Jahre (Einschluss ab 17), Abstand 3–7 Tage. «Nationales Niveau» entspricht nur der obersten Stufe der App.
     id: 'burpee_tai_2022',
     testSlug: 'burpee_test_3min',
     sem: 2.8,
     review: 'zweitgelesen_mit_auflage',
     sample: 20,
     minEarlier: 2,
-    group: { sex: null, ageMin: 15, ageMax: 30, levels: ['elite'], disciplineIds: null },
+    group: { sex: null, ageMin: 17, ageMax: 30, levels: ['elite'], disciplineIds: null },
     source: { title: 'Tai et al. 2022, Int J Environ Res Public Health', doi: '10.3390/ijerph19105928', license: 'CC BY 4.0' },
   },
   {
@@ -53,7 +53,7 @@ export const PUBLISHED_ERRORS: PublishedError[] = [
     sem: 0.35,
     review: 'zweitgelesen_mit_auflage',
     sample: 20,
-    minEarlier: 1,
+    minEarlier: 2,
     group: { sex: 'male', ageMin: 17, ageMax: 22, levels: null, disciplineIds: ['football'] },
     source: { title: 'Cheng et al. 2025, Front Physiol', doi: '10.3389/fphys.2025.1668250', license: 'CC BY 4.0' },
   },
