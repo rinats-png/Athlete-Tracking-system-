@@ -51,20 +51,102 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 
 | Nr. | Ergebnis | Belege und Mängel |
 |---|---|---|
-| A02 | **nicht abnahmefähig** (Mangel A02-1) | Altersregel selbst hält: eigene Rechnung gleich `ageAt` über drei Zeitzonen, 29. Februar, Zukunftsdatum, Bereichsenden, Nachtrag und Korrektur; Rohbestand unverändert; `abnahme-messalter`. Zeitzonen im Browser nicht geprüft |
-| A03 | **nicht abnahmefähig** | Mängel A03-1 bis A03-5; Bestwert, Verlauf und Jahresrückblick trennen in 7 Verfahrenspaaren richtig; `abnahme-messverfahren`. Mit gemischten Verfahren nicht in der Oberfläche geprüft: Kiosk, Testtag-, Gruppen- und Wochenbericht |
-| A04 | **nicht abnahmefähig** | Mängel A04-1 bis A04-3, A04-5; ohne Messung keine Schwäche, kein Gesamtwert über gemischte Gruppen; `abnahme-richtung` |
-| A05 | **nicht abnahmefähig** | Mängel A05-1, A05-2, A05-4 (auch auf `6d0e397b`; A05-4 trifft dort auch neue Vergleiche wie den Yo-Yo-Test); `abnahme-referenzauswahl` |
+| A01 | **nicht abnahmefähig** (mittlere Mängel; Nachweis fehlt: Firefox, WebKit) | Reihenfolge bei «Freistil», ß/ss, Verwechslungen, Tastatur, ohne Netz und Kaltstart in 8 Sprachen halten; Mängel A01-1 bis A01-4; `abnahme-sportsuche` |
+| A02 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A02-1 behoben) | Altersregel selbst hält: eigene Rechnung gleich `ageAt` über drei Zeitzonen, 29. Februar, Zukunftsdatum, Bereichsenden, Nachtrag und Korrektur; Rohbestand unverändert; `abnahme-messalter`. Zeitzonen im Browser nicht geprüft |
+| A03 | **nicht abnahmefähig** (A03-1 bis A03-5 behoben; Nachweis fehlt: Firefox, WebKit und die Oberflächen am Zeilenende) | Bestwert, Verlauf und Jahresrückblick trennen in 7 Verfahrenspaaren richtig; `abnahme-messverfahren`. Mit gemischten Verfahren nicht in der Oberfläche geprüft: Kiosk, Testtag-, Gruppen- und Wochenbericht |
+| A04 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A04-1 bis A04-3 und A04-5 behoben) | Ohne Messung keine Schwäche, kein Gesamtwert über gemischte Gruppen; `abnahme-richtung` |
+| A05 | **nicht abnahmefähig** (Mangel A05-4) | A05-1, A05-2 behoben, A05-4 offen (auch auf `6d0e397b`; A05-4 trifft dort auch neue Vergleiche wie den Yo-Yo-Test); `abnahme-referenzauswahl` |
 | A06 | **abnahmefähig** (Einschränkung) | 18 absichtliche Fehler in getrenntem Arbeitsbaum: `check:engine` allein findet 12, zusammen mit `check:refbase` und den übrigen Referenzfällen 17. Unerkannt: Vergleich «nur zur Orientierung» trägt eine Stufe (`candidateOf`), auch in 45 Oberflächenfällen. Für die Abnahme müssen die drei Läufe zusammen laufen, `check:engine` allein genügt nicht |
 | A07 | **nicht abnahmefähig** (geringer Mangel A07-1) | 159 von 159 Zahlen stimmen mit Table 3 und 4 im Verlags-PDF (UniSC Research Bank) überein; die drei fehlenden sind dort verdruckt. 8 Sprachen, 320 px, hell/dunkel, ohne Netz, fünf Wiederholungen und fehlendes Gewicht geprüft; `abnahme-kraftdreikampf` |
-| A09 | **nicht abnahmefähig** | Mängel A09-1 bis A09-4; Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
-| A10 | **nicht abnahmefähig** | T1 bis T7, T9, T11 nach den Audit-Schritten behoben; T8 und T10 nur teilweise (A10-1, A10-2); T12 und T13 auf dem Prüfstand noch offen; `abnahme-training` |
-| A11 | **nicht abnahmefähig** | Formelschutz selbst hält für `=`, `+`, `-`, `@`, Tabulator, Zeilenumbruch; negative Zahlen bleiben Zahlen. Wiedereinlesen ist nicht verlustfrei (A11-1, A11-3, A11-4); `abnahme-csv` |
+| A08 | **nicht abnahmefähig** (Nachweis fehlt: Firefox, WebKit) | Mängel A08-2 bis A08-13; der Datenverlust A08-1 ist behoben (Nachprüfung unten). Kein Abgleich der Anleitungen mit den Originalquellen; `abnahme-anleitungen` |
+| A09 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A09-1 bis A09-4 behoben) | Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
+| A10 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A10-1 bis A10-8 behoben) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
+| A11 | **nicht abnahmefähig** (geringer Mangel A11-2) | Formelschutz selbst hält für `=`, `+`, `-`, `@`, Tabulator, Zeilenumbruch; negative Zahlen bleiben Zahlen. Wiedereinlesen: A11-1, A11-3, A11-4 behoben; `abnahme-csv` |
+| A12 | **nicht prüfbar** (Messung am Telefon fehlt), in Chromium kein Mangel | 20 Laufanalysen je Bau, JS-Objekte: vorher +13,8 ± 0,9 KB je Analyse, nachher +0,5 ± 0,1 KB. Punkte bei 22 von 22 Bildern bitgleich, CPU und GPU. Der gesamte JS-Speicher wächst in beiden Bauten weiter (0,063 und 0,052 MB je Analyse), Ursache nicht geklärt. Im Prüfvideo der Messung wurde keine Person erkannt |
+
+### Nachprüfung auf `61e7ad20` (mit `cloud/integration` `609b11a`)
+
+| Gegenstand | Ergebnis | Beleg |
+|---|---|---|
+| Versuchstabelle, 14 Tests | **behoben**, kein Mangel gefunden | Jeder der 14 Tests im Browser: alle Zahlenfelder mit verschiedenen Werten gefüllt, der gespeicherte Bestand ist gleich, keine Tabelle mehr angeboten; `abnahme-versuche`, 14 Fälle. Nicht geprüft: Altbestand, der mit der alten Tabelle entstand; ein Hinweis dazu fehlt in der App |
+| Trainingsfehler T12, T13 | **behoben** | «Rückgängig» stellt den alten Stand her und verschwindet danach; freie Rudereinheit wird als Ausdauer gebucht; `abnahme-training` |
+| Bibliothekspläne als Datei (T6, Plandatei Fassung 2) | **behoben**, verlustfrei | Alle 16 Pläne über die Oberfläche ausgegeben und wieder eingelesen: Tag, Wochen, Titel, Ziel und alle Vorgaben gleich; Vorlage und Zuweisung sind frei |
+| Zugewiesener Regelplan (A10-4) | **besteht weiter** | Einheiten kommen leer an, ohne Sportart im Profil und ebenso ohne erfasste Trainingsjahre |
+| Neue Referenzen: VO2max (HUNT 3, AMCOHF), CMJ (Koivunen, Lesinski), Standweitsprung (MoMo, Krichen) | **Zahlen richtig** | 73 Einträge, 446 Zahlen samt n maschinell gegen die Verlagstabellen, MoMo gegen die Zusatzdatei (Prüfsumme gleich): 0 Abweichungen |
+| Yo-Yo IR1 (Schmitz) | **Zahlen richtig** | 8 Einträge: Mittel, SD und n in Abbildung 2 des Originals selbst gelesen |
+| Übrige Mängel A01 bis A05, A07 bis A11 | **bestehen weiter** | Alle 58 Mangelfälle ohne die Kennzeichnung «erwartet rot» wiederholt und jede Fehlermeldung gelesen: jeder scheitert aus dem unten beschriebenen Grund. Behoben sind nur A05-3 und A08-1 |
+
+Die neun ausgelassenen Marken (sieben bei Lesinski, zwei bei AMCOHF) stehen im Original; das Auslassen ist in `EINBAU.md` begründet
+und nimmt nur Aussagen weg. Lizenz CC BY 4.0 bei allen sieben Arbeiten im Original vermerkt. Messverfahren gelesen: Kontaktmatte, Hände an den Hüften
+(Koivunen), Hände an den Hüften (Lesinski), Armschwung erlaubt (Krichen), Fahrrad (AMCOHF). **Zahlen richtig heisst nicht Vergleich
+abnahmefähig:** A05-4 (Abweichung oder Abbruch sperrt nicht) gilt auch für die neuen Vergleiche.
+
+### Nachprüfung auf `a89c6753` (22.12., 17 Uhr) und neue Pakete A13, A14
+
+Alle Mangelfälle ohne die Kennzeichnung «erwartet rot» wiederholt und jede Fehlermeldung gelesen.
+
+| Gegenstand | Ergebnis |
+|---|---|
+| A03-1, A04-1, A04-3, A05-1, A05-2, A08-6 | **behoben**. Die Handzeit steht ausserhalb der Rangfolge, mit Hinweis; «Alle Ergebnisse» dreht die Richtung nicht mehr |
+| A10-1, A10-2, A10-3 | **behoben** (Startblatt, Sekundenfeld, Doppeltipp 0, 120 und 400 ms) |
+| A10-4 | **behoben durch Sperre**: das Angebot nennt den Grund und lässt sich nicht annehmen; mit Sportart und Trainingsjahren kommt der Plan vollständig an |
+| übrige Mängel aus A01 bis A05 und A07 bis A11 | **bestehen weiter**, jeder aus dem beschriebenen Grund. A07-2 nicht erneut geprüft |
+| eigene Erwartungen angepasst | neue Leistungsbewertung: anderer Bezugswert (Mittel der letzten vier, −9,9 % statt −9,8 oder −10,2 %) und anderes Urteil («Verbessert» statt «Keine belegte Veränderung» bei 5,0 / 5,02 / 4,98 / 5,01 / 4,5 s, weil die Streuung nur noch aus den früheren Messungen stammt). Ergebnis und Verlauf sagen dasselbe |
+
+| Nr. | Ergebnis | Belege und Mängel |
+|---|---|---|
+| A13 Gruppen bis 250 | **nicht abnahmefähig** (Mängel A13-1 bis A13-5; Nachweis fehlt: Firefox, WebKit, Trainerteam über den Server) | Zahlen bei 1, 2, 30, 249, 250, 251 stimmen in Gruppentest, Kiosk, Testtag und Bericht; 250 Werte je bei der richtigen Person, kein Doppel bei Wiederholung; Korrektur bei Gleichnamigen; 8 Sprachen bei 320 px; ohne Netz; `abnahme-gruppen` |
+| A14 Barrierefreiheit aller Seiten | **nicht abnahmefähig** (Mängel A14-1 bis A14-10, A14-12 bis A14-15; Nachweis fehlt: Firefox, WebKit, echter Bildschirmleser) | axe 2.0 bis 2.2 A/AA hell und dunkel, eigene Kontrastmessung mit Gegenprobe, Tastaturlauf über 109 Routen ohne Falle, Zoom 200 und 400 % ohne waagrechtes Rollen; `abnahme-a11y` |
+
+### Nachprüfung auf `b1946b00` (cloud/integration, 22.12., abends)
+
+Eigene Prüffälle auf einem frischen Bau. Die Kennzeichnung «erwartet rot» ist nur dort weg, wo derselbe Prüffall jetzt grün ist; die von der Bauseite geänderten Prüffälle habe ich gelesen, keine Erwartung wurde aufgeweicht.
+
+| Gegenstand | Ergebnis |
+|---|---|
+| A02-1, A03-2 bis A03-5, A04-2, A04-5 | **behoben** |
+| A09-1 bis A09-4 | **behoben** |
+| A10-5 bis A10-8 | **behoben** |
+| A11-1, A11-3, A11-4 | **behoben** |
+| K-050-1 | **im Kern behoben**: der Monatslauf liest die Referenzbasis wieder. Rest K-050-2 |
+| A01-1 bis A01-4, A05-4, A07-1, A08-2 bis A08-4, A08-12, A08-13, A11-2, A13-1 bis A13-5, A14-1 bis A14-10, A14-12 bis A14-15, übrige K-Mängel | **bestehen weiter** |
+| nicht erneut geprüft | A07-2, A08-5, A08-7 bis A08-11; axe, Tastatur und Zoom über alle Seiten zuletzt auf `a89c6753` |
+
+### Abnahmefälle K-001 bis K-050 (Auftrag 05, Paket H)
+
+Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, sonst genannt. Das Forschungspaket liegt ausserhalb des Repositorys.
+«Gegenbeispiel hält» heisst: Es gibt noch keine geprüfte Vergleichsgruppe, und die App ordnet darum nichts zu. Der eigentliche Vergleich ist damit nicht geprüft.
+
+| Fall | Stand |
+|---|---|
+| K-010 | Speicherung richtig (Hundertstel, beide Eingaben). **Mangel K-010-1** (Anzeige) |
+| K-015 | Rechnung richtig. **Mangel K-015-1** (Text). Aus zwei kumulierten Zeiten rechnet die App nicht: noch nicht umgesetzt |
+| K-025 | Fünfersprung: Mittel und Bestwert richtig, alle Versuche bleiben gespeichert. **Mangel K-025-1** beim Einbeinsprung |
+| K-026, K-031, K-037, K-047, K-049 | grün |
+| K-027 | **Mangel K-027-1**. Eine 30-s-Fassung gibt es nicht |
+| K-030 | grün: Der Ringertest vergibt keine Stufe; die Tabelle gilt für die Puppe, die App misst am Partner |
+| K-032 | **Mangel K-032-1** |
+| K-034 | 600 s + 540 s = 1140 s grün; zusätzliche aktive Erholung noch nicht umgesetzt |
+| K-036 | grün, Sperren im Browser nachgebildet, nicht am Telefon |
+| K-038 | Abbruch behält die geschafften Runden. **Mangel K-038-1**. Verpasste Minute kenntlich machen: noch nicht umgesetzt |
+| K-039 | Summe und Runden grün; aktuelle Übung getrennt aufbewahren: noch nicht umgesetzt |
+| K-041 | **Mangel K-041-1** |
+| K-042 | bis 250 über A13 geprüft, ohne Netz grün, keine Nullen; Wiederanmeldung nicht geprüft |
+| K-043 | übertragen wird nichts. **Mangel K-043-1**, wartet auf eine Entscheidung des Betreibers (`docs/offen.md`) |
+| K-046 | grün gegen den nachgebildeten Server (zweites eigenes Gerät, Trainerkopie); kein Nachweis gegen den echten Dienst |
+| K-048 | grün über A02 und A05-1 |
+| K-050 | K-050-1 im Kern behoben, **Mangel K-050-2** |
+| K-004, 006, 009, 013, 014, 018, 022, 033 | Gegenbeispiel hält. Bahnlänge, Lage, Wettkampfstatus und Versuchszahl erfasst die App nicht, sie kann sie also nicht einzeln nachfordern |
+| K-001 bis 003, 005, 007, 008, 011, 012, 016, 017, 019 bis 021, 023, 024, 028, 029, 035, 040, 044, 045 | noch nicht umgesetzt: Vergleichsgruppe, Test oder Funktion fehlt |
 
 ### Mängel und Nachstellen
 
 | Nr. | Schwere | Mangel | Nachstellen |
 |---|---|---|---|
+| A01-1 | mittel | Alltagswörter finden keine Sportart, in 7 Sprachen je mindestens ein Beispiel | «Säbelfechten», «Berglauf», en «wrestler», fr «judoka», es «natación libre», da «landevejscykling», sv «landsvägscykling», nb «temporitt» |
+| A01-2 | mittel | Sportarttreffer in `/suche` ohne Kategorie; «Freistil» nicht als Schwimmen beschriftet, Ringertests stehen ohne Sportangabe unter den Schwimmtests | `/suche?q=Freistil` |
+| A01-3 | gering | «Laufen» findet keinen Test, «Lauf» 43 | `/suche` |
+| A01-4 | mittel | Sportliste schneidet Namen ab, drei Zeilen heissen gleich «Triathlon …» | Einrichtung oder Profil, 320 px |
 | A02-1 | mittel | Übersetzungsschlüssel `analysis.sinceBaseline` fehlt in allen Sprachen, die Überschrift zeigt den Schlüssel | `/bericht` und `/analyse` |
 | A03-1 | schwer | Athletenvergleich und Gruppenrang ordnen verschiedene Messverfahren in eine Rangfolge (`compareOnTest`), nur mit Vorbehalt | 30 m: Lichtschranke 4,5, Handzeit 4,1, Lichtschranke 4,7; `/trainer/vergleich` |
 | A03-2 | mittel | Sprungverhältnis teilt eine Kraftplatten- durch eine Reichhöhenmessung (`eurReadout`); nur Fachlogik belegt | CMJ und Squat Jump am selben Tag, verschiedene Verfahren |
@@ -81,6 +163,16 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | A05-4 | schwer | Vermerkte Abweichung und Abbruch sperren nur den Kraftdreikampf (`requirementsNotMet`), nicht Griffkraft und SJFT | Griffkraft mit Eintrag bei «Abweichung» |
 | A07-1 | gering | Bei 320 px reicht «180,0 kg» bis über den Kartenrand (300,8 gegen 300 px) und wird angeschnitten | Kniebeuge 180 kg speichern |
 | A07-2 | gering | Text «Von 100 Personen …», die Quelle zählt Wettkampfeinträge; dieselbe Person kommt mehrfach vor (der Hinweis steht erst unter «Quelle») | Ergebnis Kniebeuge |
+| A08-1 | schwer | Versuchstabelle überschrieb eine Einzeleingabe. **Behoben**, nachgeprüft auf `61e7ad20` | 5RM 100/70/130, Versuch 180 |
+| A08-2 | schwer | Marsch unter Last nimmt höchstens 2000 m an, der Test heisst «über lange Distanz» (`testCatalogSportSpecific.ts`) | `/tests/loaded_march`, 95 min, 20 kg, 10 000 m: «Speichern» gesperrt |
+| A08-3 | mittel | Marathon in da und es als «42.195 km», dort Tausenderpunkt | Testtext auf Dänisch oder Spanisch |
+| A08-4 | mittel | «Dauer: nicht hinterlegt» bei 108 von 160 Tests | `/tests/run_5k` |
+| A08-5 | mittel | Unterarmstütz: «nicht bis zum Abbruch» gegen «bis die Position aufgegeben wird» | `/tests/plank_hold` |
+| A08-6, A08-7 | mittel | Squat Jump 2 s gegen 3 s Halten; Griffkraft mit verschiedenen Pausen und Drückzeiten | Anleitung und Vorschrift desselben Tests |
+| A08-8 | gering | 1RM: «2–5» gegen «drei bis fünf» Versuche | Kniebeuge, Kreuzheben, Bankdrücken |
+| A08-9 bis A08-11 | mittel | `hr_recovery_60s` 3 min gegen 6 min; `hr_drift_test` 60 min gegen Feld ab 30 min; `punch_test_180s` verlangt einen Puls ohne Feld | jeweilige Testseite |
+| A08-12 | mittel | «Eignung» ist bei jedem Test «nicht hinterlegt» | jede Testseite |
+| A08-13 | mittel | Stufenzähler läuft 63 px über | Beep-Test, 320 px |
 | A09-1 | mittel | Gezeigt werden die drei Tests mit bestem Bestimmtheitsmass. In der Simulation (zehn Tests ohne Trend, je vier Messungen) decken ihre Bänder 86 % statt 95 % | Prüffall «auch was die App auswählt» |
 | A09-2 | mittel | Bei drei Messungen steht ein Vorhersagewert ohne Band | drei Messungen über 56 Tage |
 | A09-3 | mittel | Gleiche ganze Zahlen ergeben ein Band der Breite null | Klimmzüge 10, 10, 10, 10 |
@@ -97,6 +189,31 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
 | A11-3 | mittel | Die eigene Export-CSV wird beim Einlesen nicht erkannt | Bericht-CSV einlesen |
 | A11-4 | mittel | Notizen gehen beim Wiedereinlesen verloren | wie A11-3 |
+| A13-1 | schwer | Voller Testtag lässt sich über «Abwesend» auf 251 bringen; beim nächsten Laden fehlt er (Quarantäne mit Hinweis und Sicherung, Messwerte bleiben). `TestDayDetailScreen.tsx:238` prüft die Grenze nicht | 251 Personen, 250 anwesend; bei der 251. zweimal «Abwesend», neu laden |
+| A13-3 | schwer | Lange gleiche Namen bei 320 px: die unterscheidende Kennung ist abgeschnitten, Verwechslungsgefahr | 12 Personen gleichen langen Namens; Kiosk und Testtag |
+| A13-5 | mittel | Langer Name lässt den Kiosk 149 px waagrecht rollen | Kiosk, 320 px |
+| A13-4 | mittel | Heatmap, Nachweis, Wochenbericht, CSV-Zielperson ohne Suche und Sportartfilter | 30 Personen |
+| A13-2 | gering | Doppeltes Leerzeichen oder zerlegtes «ü» erscheint ohne Kennung wie ein anderer Name | «Max  Muster» |
+| A14-13 | schwer | Suchfeld verliert getippte Zeichen (`SearchScreen.tsx`, Wert hängt an der Adresszeile) | `/suche`, CPU 4-fach, 100 ms je Taste: aus «Griffkraft» wird etwa «Gt» |
+| A14-14 | mittel | Speichern gesperrt mit «markierte Felder korrigieren», nichts ist markiert; die Pflichtangabe steckt zugeklappt unter freiwilligen Bedingungen | `/tests/grip_strength` |
+| A14-3 | mittel | Athletenwahl: Escape schliesst nicht; falsche Listenrollen (axe critical) | Trainermodus |
+| A14-1 | mittel | «Grundlage»-Blatt: Tab läuft hinaus, Fokus kehrt nicht zurück | Grundlage öffnen, Tab, Escape |
+| A14-4, A14-5, A14-2 | mittel | Alle Seiten gleicher Titel; Rollposition bleibt beim Seitenwechsel stehen; Fokus fällt auf `body` | `/mehr` nach `/profil` |
+| A14-6, A14-7 | mittel, gering | Schrift 200 %: Name der Einheit 0 px breit; `/training`, `/sportmodul`, `/impressum` rollen waagrecht | Schriftgrösse 200 % |
+| A14-8, A14-9 | mittel, gering | Kontrast: Nachbarmonat 2,7:1 hell, 3,7:1 dunkel; gesperrte Stufen 4,0:1; Zeitangabe 4,45:1 hell, 4,15:1 dunkel | Kalender, Tarifseite, neue Diagnostik |
+| A14-10, A14-12 | gering | Verweise 19,5 px hoch; Liste im Neuigkeiten-Fenster ohne Tastaturzugang | Testdetails, Neuigkeiten |
+| A14-11 | gering | Tabelle im Diagnostik-Abschluss ohne Tastaturzugang. Auf `a89c6753` **nicht mehr nachstellbar** | `/diagnostik/…/abschluss` |
+| A14-15 | gering | Begründung auf der grünen Karte 4,49:1 statt 4,5:1 (hell), neu auf `a89c6753` | `/uebersicht` |
+| K-050-1 | schwer | Der Monatslauf kann die Referenzbasis nicht lesen: `entries.generated.ts` ist seit `c83bc685` kompakt, `bestand.py:16` erwartet je Zeile JSON. Auch die Sperre nach einer Retraktion fällt aus | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 28 von 60 mit Fehler; auf `38366a70` 48 von 48 grün |
+| K-050-2 | mittel | Acht Prüffälle des Monatslaufs sind rot: `tests/test_archive.py` setzt ein Repo ohne Verzeichnis voraus, `konfig.repo` zeigt im Lauf aber auf das echte, das seit `51bbe2a2` ein `verzeichnis.json` enthält. Fehler der Prüffälle, nicht des Laufs: ohne die Datei sind alle grün. Keine npm-Prüfung ruft diese Prüffälle auf | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 8 von 63 rot |
+| K-041-1 | schwer | Eigenes Profil steht in Startseite, Neuzugängen, Heatmap, Vergleich und Wochenbericht; Startseite und Heatmap zählen «4 Athleten» statt 3 (Entscheidung N3: nie als Athlet) | Rolle «Beides», drei Betreute |
+| K-043-1 | schwer | Nach einfachem «Abmelden» sieht das nächste Konto Werte und ungesendete Messung der ersten Person; ein Hinweis nennt den fremden Bestand. `docs/architecture.md` §10 sagt «Abmelden leert das Gerät» | messen ohne Netz, abmelden, anderes Konto |
+| K-027-1 | mittel | Bosco 60 s wertet unmögliche Eingaben: 12 Sprünge mit 48 s Flugzeit ergeben 481 W/kg | `/tests/bosco_jump_60s` |
+| K-038-1 | mittel | Mit «Weiter» übersprungene Arbeit zählt als geschaffte Runde | Intervalluhr, Runde 1 überspringen, beenden |
+| K-010-1 | mittel | Schwimmzeit 67,43 s erscheint als «1:07» | `/tests/swim_100m` |
+| K-032-1 | mittel | Sprint-Drag-Carry: deutsch «seitliches Überkreuzlaufen», englisch «lateral shuffle» | Anleitung in beiden Sprachen |
+| K-025-1 | mittel | Einbeinsprung nimmt je Seite einen Wert; Mittel und Bestwert aus drei Versuchen sind nicht zu trennen | `/tests/single_leg_hop` |
+| K-015-1 | gering | Kurztext setzt den Mittelwert über 20 m mit der Höchstgeschwindigkeit gleich | `/tests/flying_sprint_20m` |
 
 ## 4. Firefox und WebKit: extern blockiert
 
