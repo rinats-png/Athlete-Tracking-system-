@@ -10,6 +10,7 @@ import { planAssignEnabled } from '@/lib/planAssign'
 import { planMode } from '@/domain/planMode'
 import { exportPlan, planFileLosses } from '@/domain/planFile'
 import { PlanLossNote } from '@/features/plan/PlanLossNote'
+import { PlanSuspectNote } from '@/features/plan/PlanSuspectNote'
 import { fetchCoachAssignments, fetchLinkedAthletes, fetchMoves, fetchProgress, offerAssignment, withdrawAssignment, type Assignment, type LinkedAthlete, type ProgressRow } from '@/lib/supabase/planAssign'
 import { setsByExercise, type ReportedMove, type ReportedSet } from '@/domain/assignmentReport'
 import { cn } from '@/lib/utils'
@@ -77,7 +78,7 @@ export function AssignScreen() {
               ) : (
                 <>
                   <ReviewMark state={review} testId="assign-unreviewed" />
-                  {losses.length > 0 && <PlanLossNote losses={losses} testId="assign-loss" />}
+                  {losses.length > 0 ? <PlanLossNote losses={losses} testId="assign-loss" /> : <PlanSuspectNote plan={exportPlan(block)} testId="assign-suspect" />}
                   <label className="block text-[13px]"><span className="label-tag">{t('own.name')}</span><input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} data-testid="assign-name" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" /></label>
                   <div role="radiogroup" aria-label={t('assign.athlete')} data-testid="assign-athletes">
                     <span className="label-tag">{t('assign.athlete')}</span>

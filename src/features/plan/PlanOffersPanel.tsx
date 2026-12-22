@@ -10,6 +10,7 @@ import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { isMinor } from '@/domain/minor'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
+import { PlanSuspectNote } from '@/features/plan/PlanSuspectNote'
 
 /**
  * Angebote des Trainers (Trainingsbereich Etappe 10). Der Athlet entscheidet:
@@ -111,6 +112,7 @@ export function PlanOffersPanel() {
                 {minor && <p className="text-[12px] text-accent-text" data-testid="offer-minor">{t('offers.minor')}</p>}
                 <p className="text-[12px] text-ink-muted">{t('offers.revocable')}</p>
                 <ReviewChip block={preview?.id === a.id ? preview.block : null} testId="offer-unreviewed" />
+                <PlanSuspectNote plan={a.payload} testId="offer-suspect" />
                 {hasActive && <p className="text-[12px] text-accent-text" data-testid="offer-blocked">{t('offers.activeBlock')}</p>}
                 <div className="flex flex-wrap gap-2">
                   <button type="button" data-testid={`offer-accept-${a.id}`} disabled={hasActive} onClick={() => void decide(a, true)} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('offers.accept')}</button>

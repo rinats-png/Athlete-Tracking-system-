@@ -6556,5 +6556,11 @@
     "continue": "Fortsätt",
     "pause": "Pausa",
     "isPaused": "Den här planen är pausad. Alla pass finns kvar."
+  },
+  "planSuspect": {
+    "title": "Den här planen är ofullständig",
+    "conditioning": "Konditionsdelen saknas i: {{sessions}}",
+    "dose": "Ett värde med enhet eller intervall blev ett antal repetitioner – {{items}}",
+    "action": "Orsaken var ett tidigare fel vid sparandet. Inget har raderats. Skapa planen på nytt från biblioteket."
   }
 }

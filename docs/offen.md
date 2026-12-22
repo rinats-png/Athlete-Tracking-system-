@@ -29,6 +29,7 @@ T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 | Ausgelieferte ältere Apps lehnen Dateien der Fassung 2 erkennbar ab: Trainer und Athlet brauchen für Bibliothekspläne die neue Fassung | Auslieferung |
 | Weicht der Bibliotheksstand ab oder ist er nicht nachprüfbar, gilt ein Bibliotheksplan als «ungeprüft» (scharfe Fassung: abgelehnt) | Betreiber (zur Kenntnis) |
 | Vor der Sperre aus Bibliotheksplänen gespeicherte Vorlagen und offene Zuweisungen bleiben verfälscht (neu anlegen bzw. zurückziehen) | Betreiber |
+| Früher verfälschte Vorlagen werden jetzt erkannt und angezeigt (Vorlagenliste, vor dem Zuweisen, im Angebot beim Athleten; `docs/sprint/ERKENNUNG-VERFAELSCHT.md`). Offene Zuweisungen in der Trainerliste: dafür muss `fetchCoachAssignments` die Nutzlast mitlesen (`src/lib/supabase`) | Sitzung Abgleich, danach Entwicklung |
 | Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
 | Startpaket schon auf `cloud/integration` über der Grenze (1502 von 1500 KB); `tests/loading.spec.ts` trifft das Hauptpaket nur zufällig; die zwei Diagrammfälle dort sind auf der Basis rot | Entwicklung |
 | Lücken F1–F5 aus dem Audit | Entwicklung |
