@@ -7,22 +7,26 @@ Gruppenwert mitbringen muss, und hält fest, was die App dafür noch lernen muss
 
 | Angabe | Regel |
 |---|---|
-| Art | genau eine: `empirisch` (aus Einzelwerten ausgezählt), `modelliert` (aus einer Kurve oder aus Mittel und Streuung), `publiziert` (so in der Quelle gedruckt) |
+| Entstehung | genau eine: `empirisch` (aus Einzelwerten ausgezählt) oder `modelliert` (aus einer Kurve oder aus Mittel und Streuung) |
+| Fundweise | genau eine: `publiziert` (so in der Quelle gedruckt) oder `eigene_auswertung` (von uns aus freien Rohdaten gerechnet) |
 | Test und Kennzahl | Kennung aus dem Testkatalog; passt der Ablauf nicht genau, die Abweichung nennen statt zuordnen |
 | Personen und Werte | beide Zahlen getrennt; ein Wert je Person, sonst die Zählregel nennen (Jahresbestzeit, letzter Start) |
 | Alter | Grenzen in vollendeten Jahren und die Altersregel der Quelle, siehe unten |
 | Geschlecht, Sportart, Niveau, Gewichtsklasse | nur, was die Quelle wirklich trennt; Klassen mit Jahr und Verband |
 | Merkmale der Messung | Bahnlänge, Stil, Zeitnahme, Anlauf, Wettkampf oder Training; `unbekannt` ist eine gültige Angabe |
+| Versuche und Wertung | Zahl der Versuche und was zählt: Bestwert, Mittel oder Median |
+| Gerät | Bauart und Einstellung, soweit sie den Wert beeinflussen |
+| Stellung in der Testreihe | einzeln und ausgeruht oder nach anderen Tests; bei Reihen die Reihenfolge |
 | Stützstellen | nur besetzte; nichts über den Rand hinaus fortsetzen, nichts zwischen Altersgruppen einschieben |
 | Herkunft | Quelle, Fassung, Abrufdatum, Prüfsumme, Lizenz mit Fundstelle, Skript |
 
 Keine Namen, keine Kennungen, keine Einzelwerte. Ohne erlaubende Lizenz bleibt es bei der Fundstelle.
 
-## (a) Art des Werts
+## (a) Entstehung und Fundweise
 
-`ReferenceEntry` bekommt ein Feld für die Art, die Bewertungsbasis nennt sie in einem Wort. Es ersetzt `method` nicht: `method` sagt, wie die App
-rechnet, die Art sagt, wie der Wert entstand. Bestehende Einträge erhalten sie aus der Lesung, nicht aus einer Vermutung; Dodds 2014 ist zum Beispiel
-modelliert, obwohl Perzentile gedruckt sind. Die Angabe steht am Eintrag und nicht an der Messung, eine Migration ist dafür nicht nötig.
+`ReferenceEntry` bekommt zwei Felder, die Bewertungsbasis nennt die Entstehung in einem Wort. Sie ersetzen `method` nicht: `method` sagt, wie die App
+rechnet, die Entstehung sagt, woher der Wert kommt. Bestehende Einträge erhalten beide aus der Lesung, nicht aus einer Vermutung; Dodds 2014 ist zum Beispiel
+modelliert und zugleich publiziert. Die Angabe steht am Eintrag und nicht an der Messung, eine Migration ist dafür nicht nötig.
 
 ## (b) Merkmale
 
@@ -34,6 +38,9 @@ modelliert, obwohl Perzentile gedruckt sind. Die Angabe steht am Eintrag und nic
 | Zeitnahme | Messverfahren (Lichtschranke, Stoppuhr, App) | nichts für den Bestand; vollautomatische Zeitnahme erst, wenn eine Quelle sie verlangt |
 | Anlauf, fliegender Sprint | nur als Hinweis in der Anleitung | Zahlenfeld in Metern, das Reihen trennt |
 | Wettkampfversuch | nichts | Angabe «Wettkampf» oder «Training» bei Maximalkraft und Gewichtheben |
+| Versuchszahl und Wertung | Versuche und Auswahl (Bestwert, Median) werden gespeichert | Abgleich mit der Quelle vor dem Vergleich; beim 3RM-Kreuzheben zum Beispiel höchstens zwei Versuche |
+| Gerät | teils als Messverfahren | je Test entscheiden, sobald eine Quelle es verlangt |
+| Vorermüdung | nichts | Angabe «ausgeruht» oder «nach anderen Tests»; ohne sie kein Vergleich mit Werten aus einer Testreihe |
 | Historische Gewichtsklasse | Freitext im Profil, kein Jahr | Vergleich über das Körpergewicht am Messtag, nicht über den Namen der Klasse. Klassen verschiedener Jahre werden nie gleichgesetzt |
 
 Neue Angaben sind Kennzahlen in `values` wie die bisherigen Varianten und brauchen voraussichtlich keine Migration. Zeigt sich beim Bau das
@@ -63,7 +70,7 @@ Datensitzung, von der Referenzsitzung noch nicht am Original gegengelesen.
 
 ## Reihenfolge und Abnahme
 
-1. Art und Altersregel mit roten Prüffällen, noch ohne neue Werte.
+1. Entstehung, Fundweise und Altersregel mit roten Prüffällen, noch ohne neue Werte.
 2. Anlauf und Wettkampfversuch, dann die Rückfrage.
 3. Werte je Zulieferung: zweite Lesung, Einbau, fachliche Freigabe durch eine andere Stelle.
 
