@@ -2049,11 +2049,24 @@
       "ergometer_display": "Affichage de l’ergomètre",
       "tape_measure": "Mètre ruban",
       "audio_protocol": "Protocole audio",
-      "rep_count": "Répétitions comptées"
+      "rep_count": "Répétitions comptées",
+      "contact_mat": "Tapis de contact (tapis de saut)",
+      "force_plate": "Plateforme de force",
+      "optical_system": "Système optique",
+      "video_app": "Appli / analyse vidéo",
+      "reach_height": "Hauteur atteinte (marque au mur, Vertec)",
+      "timing_app": "Chronométrage par appli",
+      "treadmill": "Tapis roulant",
+      "cycle_ergometer": "Vélo ergométrique"
     },
     "outdated": "Mesuré selon une consigne antérieure ; la réalisation de ce test a depuis été corrigée. La valeur est conservée, mais elle n’est comparée ni aux mesures plus récentes ni aux valeurs de référence.",
     "outdatedShort": "Ancienne consigne",
-    "excluded": "Les mesures plus anciennes, faites selon une consigne antérieure, sont absentes de cette comparaison : elles ne sont pas comparables aux nouvelles."
+    "excluded": "Les mesures plus anciennes, faites selon une consigne antérieure, sont absentes de cette comparaison : elles ne sont pas comparables aux nouvelles.",
+    "methodUnstated": "Non indiquée",
+    "methodHint": "La méthode de mesure modifie la valeur. Seules les mesures faites de la même manière sont comparées ; sans indication, uniquement avec d’autres mesures sans indication.",
+    "methodChanged": "Dernière mesure faite autrement ({{method}}). Cette valeur ne sera pas comparée aux précédentes.",
+    "methodUnknown": "Méthode de mesure non indiquée. Comparaison uniquement avec des mesures où elle manque aussi ; une différence peut également venir de la méthode.",
+    "methodPreset": "Méthode de mesure non confirmée : « {{method}} » était alors préremplie. Le résultat est donc considéré comme sans indication ; tu peux la compléter en corrigeant la valeur."
   },
   "push": {
     "title": "Notifications push",

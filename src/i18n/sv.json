@@ -2049,11 +2049,24 @@
       "ergometer_display": "Ergometerdisplay",
       "tape_measure": "Måttband",
       "audio_protocol": "Ljudprotokoll",
-      "rep_count": "Räknade repetitioner"
+      "rep_count": "Räknade repetitioner",
+      "contact_mat": "Kontaktmatta (hoppmatta)",
+      "force_plate": "Kraftplatta",
+      "optical_system": "Optiskt system",
+      "video_app": "App / videoanalys",
+      "reach_height": "Räckhöjd (väggmarkering, Vertec)",
+      "timing_app": "Tidtagning med app",
+      "treadmill": "Löpband",
+      "cycle_ergometer": "Cykelergometer"
     },
     "outdated": "Uppmätt enligt en tidigare instruktion; utförandet av testet har sedan dess rättats. Värdet sparas men jämförs inte med nyare mätningar eller referensvärden.",
     "outdatedShort": "Tidigare instruktion",
-    "excluded": "Äldre mätningar enligt en tidigare instruktion saknas i den här jämförelsen: de går inte att jämföra med de nya."
+    "excluded": "Äldre mätningar enligt en tidigare instruktion saknas i den här jämförelsen: de går inte att jämföra med de nya.",
+    "methodUnstated": "Inte angiven",
+    "methodHint": "Mätmetoden påverkar värdet. Endast det som mätts på samma sätt jämförs; utan uppgift endast med mätningar utan uppgift.",
+    "methodChanged": "Senast mätt på ett annat sätt ({{method}}). Det här värdet jämförs inte med de tidigare.",
+    "methodUnknown": "Mätmetod inte angiven. Jämförs bara med mätningar där den också saknas; en skillnad kan även bero på metoden.",
+    "methodPreset": "Mätmetoden är inte bekräftad: ”{{method}}” var då förifylld. Resultatet räknas därför som utan uppgift; du kan lägga till metoden när du korrigerar värdet."
   },
   "push": {
     "title": "Pushnotiser",

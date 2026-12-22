@@ -53,8 +53,8 @@ const sprint = (
     en: `Acceleration over ${meters} m from a standing start. Short distances measure the first step, longer ones top speed.`,
   },
   instructions: {
-    de: 'Gründlich aufwärmen, inklusive Steigerungsläufe. Start aus dem Stand ohne Anlauf, Zeitnahme bei der ersten Bewegung. Drei Versuche mit voller Pause dazwischen — ohne Pause misst man Ermüdung statt Schnelligkeit.',
-    en: 'Warm up thoroughly, including build-ups. Standing start with no run-up, timing begins on first movement. Three attempts with full recovery between them — without it you measure fatigue, not speed.',
+    de: 'Gründlich aufwärmen, inklusive Steigerungsläufe. Start aus dem Stand ohne Anlauf. Bei Handzeit beginnt die Zeit mit der ersten Bewegung, bei Lichtschranken mit dem Durchlaufen der ersten Schranke. Drei Versuche mit voller Pause dazwischen — ohne Pause misst man Ermüdung statt Schnelligkeit.',
+    en: 'Warm up thoroughly, including build-ups. Standing start with no run-up. With hand timing the clock starts on first movement, with light gates when the first gate is crossed. Three attempts with full recovery between them — without it you measure fatigue, not speed.',
   },
   equipmentIds: [['measured_course'], ['cones'], ['stopwatch']],
   equipment: {

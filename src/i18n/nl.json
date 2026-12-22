@@ -2049,11 +2049,24 @@
       "ergometer_display": "Ergometerdisplay",
       "tape_measure": "Meetlint",
       "audio_protocol": "Audioprotocol",
-      "rep_count": "Herhalingen geteld"
+      "rep_count": "Herhalingen geteld",
+      "contact_mat": "Contactmat (springmat)",
+      "force_plate": "Krachtplaat",
+      "optical_system": "Optisch systeem",
+      "video_app": "App / videoanalyse",
+      "reach_height": "Reikhoogte (muurmarkering, Vertec)",
+      "timing_app": "Tijdmeting met app",
+      "treadmill": "Loopband",
+      "cycle_ergometer": "Fietsergometer"
     },
     "outdated": "Gemeten volgens een eerdere instructie; de uitvoering van deze test is sindsdien gecorrigeerd. De waarde blijft bewaard, maar wordt niet vergeleken met nieuwere metingen of referentiewaarden.",
     "outdatedShort": "Eerdere instructie",
-    "excluded": "Oudere metingen volgens een eerdere instructie ontbreken in deze vergelijking: ze zijn niet vergelijkbaar met de nieuwe."
+    "excluded": "Oudere metingen volgens een eerdere instructie ontbreken in deze vergelijking: ze zijn niet vergelijkbaar met de nieuwe.",
+    "methodUnstated": "Niet opgegeven",
+    "methodHint": "De meetmethode verandert de waarde. Alleen wat op dezelfde manier is gemeten, wordt vergeleken; zonder opgave alleen met metingen zonder opgave.",
+    "methodChanged": "Vorige keer anders gemeten ({{method}}). Deze waarde wordt niet met de eerdere vergeleken.",
+    "methodUnknown": "Meetmethode niet opgegeven. Er wordt alleen vergeleken met metingen waarbij die ook ontbreekt; een verschil kan ook door de methode komen.",
+    "methodPreset": "Meetmethode niet bevestigd: ‘{{method}}’ was destijds vooraf ingevuld. Het resultaat geldt daarom als zonder opgave; je kunt de methode aanvullen bij het corrigeren van de waarde."
   },
   "push": {
     "title": "Pushmeldingen",

@@ -7,6 +7,16 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Messverfahren je Ergebnis (Umbau, P1)
+
+Gebaut: Sprung, Sprint/Agilität und gemessene VO₂max fragen nach dem Messverfahren (`METHOD_CHOICES` in `src/data/protocolV1.ts`), ohne Vorgabe; Bestwert, Veränderung, Verlauf, Gruppenmedian und Vergleich trennen danach. Ohne Angabe = unbekannt, nachtragbar unter «Wert korrigieren». Kein Schemawechsel: das Feld `protocol.method` gab es schon. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Illinois mit Protokoll v1.0 und «Lichtschranke»: Vorgabe oder Wahl ist nicht unterscheidbar, gilt als unbekannt, bis jemand es bestätigt | Nutzer |
+| CSV-Import kennt keine Spalte für das Messverfahren, importierte Werte sind «ohne Angabe» | eigener Auftrag |
+| `sprint_20m`: «Quellenband … 2,5–3,5 s» steht ohne Quelle in der Durchführung (Dossier C06) | Quelle oder Streichung |
+
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 
 Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2, dazu aus der Abnahme P0: Uhr mit Pausen (SWFT, SJFT), Partnerzahl SWFT, Bild Anzuggriff, Datenqualität mit nachgetragenem Alter, Kennzeichnung alter Protokollwerte (M1 und M13 liegen bei der Vergleichsgruppen-Auswahl und dem Gruppenrang).

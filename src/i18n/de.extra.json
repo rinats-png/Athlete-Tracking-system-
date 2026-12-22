@@ -152,6 +152,7 @@
     "shareOfBest": "% des besten Werts",
     "gapsTitle": "Mit Vorbehalt",
     "gaps": {
+      "method": "Es wurde mit verschiedenen oder teils nicht angegebenen Messmethoden gemessen; die Werte sind nicht direkt vergleichbar.",
       "surface": "Die Messungen fanden auf verschiedenem Untergrund statt.",
       "equipment": "Es wurde verschiedene Ausrüstung festgehalten.",
       "time_of_day": "Die Messungen fanden zu verschiedenen Tageszeiten statt.",
@@ -522,7 +523,8 @@
     "nextStation": "Nächste Station",
     "soloTitle": "Der Gruppentest gehört zum Trainermodus",
     "soloBody": "Im Trainermodus verwaltest du mehrere Athleten und kannst sie an einer Station nacheinander testen.",
-    "toKiosk": "Im Kiosk-Modus erfassen"
+    "toKiosk": "Im Kiosk-Modus erfassen",
+    "otherMethod": "Andere oder fehlende Messmethode, nicht eingerechnet"
   },
   "coachDash": {
     "title": "Trainerbereich",
@@ -6394,7 +6396,8 @@
     "confirmNeeded": "Ohne Bestätigung nicht starten. Ein schon vorhandenes Ergebnis kannst du auch so eintragen.",
     "confirmed": "Bestätigt – du kannst starten.",
     "cameraEstimate": "Die Kamerazählung ist eine Schätzung und nicht gegen eine Videozählung geprüft. Prüf die Zahl nach jedem Satz.",
-    "cameraManual": "Ohne Kamera: Training selbst zusammenstellen und von Hand erfassen"
+    "cameraManual": "Ohne Kamera: Training selbst zusammenstellen und von Hand erfassen",
+    "noMethod": "ohne Angabe der Messmethode"
   },
   "retest": {
     "title": "Wiederholung planen",

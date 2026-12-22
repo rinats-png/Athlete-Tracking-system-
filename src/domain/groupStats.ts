@@ -1,5 +1,6 @@
 import { getTest } from '@/data/testCatalog'
-import type { StoredAthlete } from '@/lib/store/localStore'
+import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { statedMethod } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -20,8 +21,10 @@ export const MIN_FOR_SPREAD = 4
 
 export interface GroupStats {
   testSlug: string
-  /** Zahl der Athleten mit Wert an dieser Station. */
+  /** Zahl der Athleten, deren Wert an dieser Station eingerechnet ist. */
   measured: number
+  /** Werte mit anderem oder ohne angegebenes Messverfahren — nicht eingerechnet. */
+  otherMethod: number
   /** Zahl der Athleten in der Gruppe insgesamt. */
   total: number
   median: number | null
@@ -40,13 +43,26 @@ function quantile(sorted: number[], p: number): number {
   return sorted[low] + (sorted[high] - sorted[low]) * (pos - low)
 }
 
+/**
+ * Handzeiten und Lichtschranke an einer Station ergeben keinen gemeinsamen
+ * Median. Es zählt das häufigste Verfahren; bei Gleichstand ein angegebenes.
+ */
+function leadingMethod(hits: StoredResult[]): StoredResult[] {
+  const groups = new Map<string, StoredResult[]>()
+  for (const hit of hits) {
+    const key = statedMethod(hit) ?? ''
+    groups.set(key, [...(groups.get(key) ?? []), hit])
+  }
+  const [first] = [...groups].sort(([a, x], [b, y]) => y.length - x.length || Number(a === '') - Number(b === '') || a.localeCompare(b))
+  return first?.[1] ?? []
+}
+
 export function groupStats(
   athletes: StoredAthlete[],
   testSlug: string,
   performedOn: string,
 ): GroupStats {
   const test = getTest(testSlug)
-  const values: number[] = []
   const hits = athletes.flatMap((athlete) => {
     const hit = athlete.results.find(
       (r) => r.testSlug === testSlug && r.score != null && r.performedAt.slice(0, 10) === performedOn,
@@ -54,11 +70,13 @@ export function groupStats(
     return hit ? [hit] : []
   })
   // Am selben Tag nach zwei Anleitungen gemessen (älterer App-Stand): nicht mischen.
-  for (const hit of comparableByProtocol(hits)) values.push(hit.score as number)
+  const sameInstruction = comparableByProtocol(hits)
+  const values = leadingMethod(sameInstruction).map((hit) => hit.score as number)
 
   const empty: GroupStats = {
     testSlug,
     measured: values.length,
+    otherMethod: sameInstruction.length - values.length,
     total: athletes.length,
     median: null,
     best: null,

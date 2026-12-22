@@ -32,7 +32,8 @@ import type { ReferenceComparison } from '@/data/references'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { ratingFromBand, ratingFromPercentile, ruleById, ruleIdOf } from '@/domain/referenceSelection'
 import { pick } from '@/i18n/pick'
-import { protocolSpecFor } from '@/data/protocolV1'
+import { methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
+import { MethodLine } from '@/features/shared/MethodMark'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -158,7 +159,7 @@ export function ResultScreen() {
                 {t('protocol.outdated')}
               </p>
             ) : (
-              <ProtocolLine protocol={result.protocol} documented={protocolSpecFor(result.testSlug) != null} />
+              <ProtocolLine result={result} documented={protocolSpecFor(result.testSlug) != null} />
             )}
             <ContextLine context={result.context} />
           </div>
@@ -714,11 +715,14 @@ function ContextLine({ context }: { context: StoredResult['context'] | undefined
  * Test gar kein dokumentiertes Protokoll, sagt die Zeile genau das — sonst
  * behauptete sie bei einer heutigen Messung «gemessen vor Einführung» (R11.0, M15).
  */
-function ProtocolLine({ protocol, documented }: { protocol: StoredResult['protocol'] | undefined; documented: boolean }) {
+function ProtocolLine({ result, documented }: { result: StoredResult; documented: boolean }) {
   const { t } = useTranslation()
+  const protocol: StoredResult['protocol'] | undefined = result.protocol
+  const asksMethod = methodChoicesFor(result.testSlug).length > 0
   if (!protocol?.version) {
     return (
       <div className="mt-3 space-y-1 text-[12px] text-ink-muted" data-testid="result-protocol">
+        <MethodLine result={result} />
         <p>{t(documented ? 'protocol.unknown' : 'protocol.undocumented')}</p>
         {(protocol?.invalidAttempts.length ?? 0) > 0 && <p>{t('protocol.invalidCount', { count: protocol!.invalidAttempts.length })}</p>}
       </div>
@@ -726,11 +730,13 @@ function ProtocolLine({ protocol, documented }: { protocol: StoredResult['protoc
   }
   const parts = [
     t('protocol.version', { version: protocol.version }),
-    protocol.method ? t(`protocol.methods.${protocol.method}`) : null,
+    // Wo das Verfahren zählt, steht es als eigene Zeile da — auch wenn es fehlt.
+    protocol.method && !asksMethod ? t(`protocol.methods.${protocol.method}`) : null,
     protocol.tester ? `${t('protocol.tester')}: ${protocol.tester}` : null,
   ].filter(Boolean)
   return (
     <div className="mt-3 space-y-1 text-[12px] text-ink-secondary" data-testid="result-protocol">
+      <MethodLine result={result} />
       <p>{parts.join(' · ')}</p>
       {protocol.deviation && (
         <p>

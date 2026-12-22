@@ -152,6 +152,7 @@
     "shareOfBest": "% af bedste værdi",
     "gapsTitle": "Med forbehold",
     "gaps": {
+      "method": "Der er målt med forskellige eller delvist ikke angivne målemetoder; værdierne kan ikke sammenlignes direkte.",
       "surface": "Målingerne blev taget på forskelligt underlag.",
       "equipment": "Der er registreret forskelligt udstyr.",
       "time_of_day": "Målingerne blev taget på forskellige tidspunkter af dagen.",
@@ -522,7 +523,8 @@
     "nextStation": "Næste station",
     "soloTitle": "Gruppetesten hører til trænertilstand",
     "soloBody": "I trænertilstand administrerer du flere atleter og kan teste dem ved én station efter tur.",
-    "toKiosk": "Registrér i kioskfunktion"
+    "toKiosk": "Registrér i kioskfunktion",
+    "otherMethod": "Anden eller manglende målemetode, ikke medregnet"
   },
   "coachDash": {
     "title": "Trænerområde",
@@ -6394,7 +6396,8 @@
     "confirmNeeded": "Start ikke uden bekræftelse. Et resultat, du allerede har, kan du indtaste alligevel.",
     "confirmed": "Bekræftet – du kan starte.",
     "cameraEstimate": "Kameraoptællingen er et skøn og er ikke kontrolleret mod videotælling. Tjek tallet efter hvert sæt.",
-    "cameraManual": "Uden kamera: sammensæt selv træningen og registrer i hånden"
+    "cameraManual": "Uden kamera: sammensæt selv træningen og registrer i hånden",
+    "noMethod": "målemetode ikke angivet"
   },
   "retest": {
     "title": "Planlæg gentest",

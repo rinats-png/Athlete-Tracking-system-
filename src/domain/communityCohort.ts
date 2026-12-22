@@ -2,6 +2,7 @@ import { MEASUREMENT_METHODS, protocolSpecFor, type MeasurementMethod } from '@/
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ScoringDirection } from '@/types/domain'
 import { ageClass, type AgeClass } from './ageClass'
+import { statedMethod } from './protocolMatch'
 import { ADULT_AGE } from './consent'
 
 /**
@@ -90,7 +91,7 @@ export function cohortContribution(
   if (!spec) return { ok: false, reason: 'not_standardized' }
   const version = result.protocol?.version ?? null
   if (!version) return { ok: false, reason: 'protocol_unknown' }
-  const method = result.protocol?.method ?? null
+  const method = statedMethod(result)
   if (!isMethod(method) || !spec.methods.includes(method)) return { ok: false, reason: 'method_unknown' }
   if ((result.protocol?.deviation ?? '').trim() || (result.protocol?.abortReason ?? '').trim()) {
     return { ok: false, reason: 'protocol_deviation' }

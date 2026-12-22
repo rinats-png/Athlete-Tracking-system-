@@ -17,6 +17,8 @@ import { formatNumber } from '@/lib/format'
 import { stationState, withSkipped } from '@/domain/testDay'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
+import { methodChoicesFor } from '@/data/protocolV1'
+import { MethodField } from '@/features/shared/MethodField'
 import { testImageUrl } from '@/data/testImages'
 import { AREA_IMAGES } from '@/data/visuals'
 import { localDay } from '@/domain/diary'
@@ -53,6 +55,8 @@ export function KioskScreen() {
   })
   const [selected, setSelected] = useState<string | null>(null)
   const [fields, setFields] = useState(blank)
+  /** Einmal je Station gewählt, gilt für alle; ohne Wahl bleibt es unbekannt. */
+  const [method, setMethod] = useState<string | null>(null)
   const [flash, setFlash] = useState<string | null>(null)
 
   const nameOf = useAthleteNames()
@@ -89,7 +93,7 @@ export function KioskScreen() {
   const save = () => {
     if (!test || !selectedAthlete || !preview) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
-    const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, preview, dayPlan?.conditions)
+    const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, preview, dayPlan?.conditions, method)
     if (!ok) return
     const value = Object.values(preview.values)[0]
     setFlash(t('kiosk.saved', { name: nameOf(selectedAthlete.id), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
@@ -175,6 +179,12 @@ export function KioskScreen() {
             </div>
           )}
 
+          {!selectedAthlete && roster.length > 0 && methodChoicesFor(slug).length > 0 && (
+            <div className="my-3">
+              <MethodField slug={slug} value={method} onChange={setMethod} />
+            </div>
+          )}
+
           {/* Die Liste bleibt auch nach dem letzten Wert: so ist ein bewusster Neuversuch möglich. */}
           {!selectedAthlete && roster.length > 0 && (
             <>
@@ -212,6 +222,11 @@ export function KioskScreen() {
           {selectedAthlete && (
             <section data-testid="kiosk-entry" aria-label={nameOf(selectedAthlete.id)}>
               <p className="font-display text-[34px] leading-tight font-semibold" data-testid="kiosk-athlete-name">{nameOf(selectedAthlete.id)}</p>
+              {methodChoicesFor(slug).length > 0 && (
+                <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">
+                  {t('protocol.method')}: {t(method ? `protocol.methods.${method}` : 'protocol.methodUnstated')}
+                </p>
+              )}
               <ul className="mt-3 space-y-3">
                 {fields.map((f, i) => {
                   const isBest = bestIdx === i

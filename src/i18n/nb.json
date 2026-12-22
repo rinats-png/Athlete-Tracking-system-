@@ -2049,11 +2049,24 @@
       "ergometer_display": "Ergometervisning",
       "tape_measure": "Målebånd",
       "audio_protocol": "Lydprotokoll",
-      "rep_count": "Repetisjoner telt"
+      "rep_count": "Repetisjoner telt",
+      "contact_mat": "Kontaktmatte (hoppmatte)",
+      "force_plate": "Kraftplate",
+      "optical_system": "Optisk system",
+      "video_app": "App / videoanalyse",
+      "reach_height": "Rekkehøyde (veggmarkering, Vertec)",
+      "timing_app": "Tidtaking med app",
+      "treadmill": "Tredemølle",
+      "cycle_ergometer": "Sykkelergometer"
     },
     "outdated": "Målt etter en tidligere instruksjon; utførelsen av denne testen er siden rettet. Verdien beholdes, men sammenlignes ikke med nyere målinger eller referanseverdier.",
     "outdatedShort": "Tidligere instruksjon",
-    "excluded": "Eldre målinger etter en tidligere instruksjon mangler i denne sammenligningen: de kan ikke sammenlignes med de nye."
+    "excluded": "Eldre målinger etter en tidligere instruksjon mangler i denne sammenligningen: de kan ikke sammenlignes med de nye.",
+    "methodUnstated": "Ikke oppgitt",
+    "methodHint": "Målemetoden endrer verdien. Bare det som er målt på samme måte, sammenlignes; uten angivelse bare med målinger uten angivelse.",
+    "methodChanged": "Sist målt på en annen måte ({{method}}). Denne verdien sammenlignes ikke med de tidligere.",
+    "methodUnknown": "Målemetode ikke oppgitt. Sammenlignes bare med målinger der den også mangler; en forskjell kan også skyldes metoden.",
+    "methodPreset": "Målemetoden er ikke bekreftet: «{{method}}» var forhåndsutfylt den gangen. Resultatet regnes derfor som uten angivelse; du kan legge til metoden når du retter verdien."
   },
   "push": {
     "title": "Push-varsler",

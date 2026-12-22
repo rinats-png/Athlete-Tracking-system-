@@ -1,6 +1,7 @@
 import { RUN_DISTANCES, moduleFor, type ModuleMetric, type SportModule } from '@/data/sportModules'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import type { StoredResult } from '@/lib/store/localStore'
+import { sameProtocol } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -27,7 +28,10 @@ export interface MetricReadout {
   latestAt: string | null
   /** Aus welchem Test die jüngste Zahl kam. */
   fromTest: string | null
-  /** Die Messung davor — für die Veränderung. Null, wenn es nur eine gibt. */
+  /**
+   * Die Messung davor aus DEMSELBEN Test unter demselben Protokoll. VO₂max aus
+   * Cooper gegen VO₂max aus dem Beep-Test ist keine Veränderung. Null ohne.
+   */
   previous: number | null
   previousAt: string | null
   /** latest − previous. Ohne Vorzeichenumkehr: die Zahl ist die Zahl. */
@@ -42,7 +46,7 @@ function pick(results: StoredResult[], metric: ModuleMetric): MetricReadout {
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
 
   const latest = matching[0] ?? null
-  const previous = matching[1] ?? null
+  const previous = latest ? (matching.slice(1).find((r) => sameProtocol(r, latest)) ?? null) : null
   const latestValue = latest ? latest.metrics[metric.key] : null
   const previousValue = previous ? previous.metrics[metric.key] : null
 

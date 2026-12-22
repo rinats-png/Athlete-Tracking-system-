@@ -65,7 +65,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     goal: bi("Lineare Beschleunigungsleistung.", "Linear acceleration performance."),
     setup: bi("10-m-Strecke, Timing Gates.", "10 m track, timing gates."),
     steps: [
-      bi("Start 0,5 m hinter erster Lichtschranke.", "Start 0.5 m behind the first light gate."),
+      bi("Mit Lichtschranke: Start 0,5 m hinter der ersten Schranke.", "With light gates: start 0.5 m behind the first gate."),
       bi("Selbstgewählter statischer Start.", "Self-selected static start."),
       bi("Maximal durch 10-m-Ziel sprinten.", "Sprint maximally through the 10 m finish."),
       bi("3 Versuche mit vollständiger Erholung.", "3 attempts with full recovery."),
@@ -77,7 +77,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     goal: bi("Lineare Sprintgeschwindigkeit.", "Linear sprint speed."),
     setup: bi("30-m-Strecke, Timing Gates.", "30 m track, timing gates."),
     steps: [
-      bi("Start 0,5 m hinter Gate.", "Start 0.5 m behind the gate."),
+      bi("Mit Lichtschranke: Start 0,5 m hinter der ersten Schranke.", "With light gates: start 0.5 m behind the first gate."),
       bi("Maximal bis hinter Ziel sprinten.", "Sprint maximally until past the finish."),
       bi("3 Versuche, vollständige Erholung.", "3 attempts, full recovery."),
     ],

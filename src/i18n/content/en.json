@@ -1275,9 +1275,9 @@
     "en": "Acceleration over 10 m from a standing start. Short distances measure the first step, longer ones top speed.",
     "de": "Beschleunigung über 10 m aus dem Stand. Kurze Distanzen messen Antritt, längere die Höchstgeschwindigkeit."
   },
-  "Warm up thoroughly, including build-ups. Standing start with no run-up, timing begins on first movement. Three attempts with full recovery between them — without it you measure fatigue, not speed.": {
-    "en": "Warm up thoroughly, including build-ups. Standing start with no run-up, timing begins on first movement. Three attempts with full recovery between them — without it you measure fatigue, not speed.",
-    "de": "Gründlich aufwärmen, inklusive Steigerungsläufe. Start aus dem Stand ohne Anlauf, Zeitnahme bei der ersten Bewegung. Drei Versuche mit voller Pause dazwischen — ohne Pause misst man Ermüdung statt Schnelligkeit."
+  "Warm up thoroughly, including build-ups. Standing start with no run-up. With hand timing the clock starts on first movement, with light gates when the first gate is crossed. Three attempts with full recovery between them — without it you measure fatigue, not speed.": {
+    "en": "Warm up thoroughly, including build-ups. Standing start with no run-up. With hand timing the clock starts on first movement, with light gates when the first gate is crossed. Three attempts with full recovery between them — without it you measure fatigue, not speed.",
+    "de": "Gründlich aufwärmen, inklusive Steigerungsläufe. Start aus dem Stand ohne Anlauf. Bei Handzeit beginnt die Zeit mit der ersten Bewegung, bei Lichtschranken mit dem Durchlaufen der ersten Schranke. Drei Versuche mit voller Pause dazwischen — ohne Pause misst man Ermüdung statt Schnelligkeit."
   },
   "Straight track, markers, stopwatch or timing gates": {
     "en": "Straight track, markers, stopwatch or timing gates",
@@ -2991,9 +2991,9 @@
     "en": "Three attempts with full recovery (3 to 5 minutes). The fastest counts. Without that rest you measure fatigue, not speed.",
     "de": "Drei Versuche mit voller Pause (3 bis 5 Minuten). Gewertet wird der schnellste. Ohne diese Pause misst man Ermüdung statt Schnelligkeit."
   },
-  "Standing start with no run-up and no rocking; timing starts on first movement.": {
-    "en": "Standing start with no run-up and no rocking; timing starts on first movement.",
-    "de": "Start aus dem Stand ohne Anlauf und ohne Wippen; die Zeit beginnt mit der ersten Bewegung."
+  "Standing start with no run-up and no rocking. With hand timing the clock starts on first movement, with light gates when the first gate is crossed.": {
+    "en": "Standing start with no run-up and no rocking. With hand timing the clock starts on first movement, with light gates when the first gate is crossed.",
+    "de": "Start aus dem Stand ohne Anlauf und ohne Wippen. Bei Handzeit beginnt die Zeit mit der ersten Bewegung, bei Lichtschranken mit dem Durchlaufen der ersten Schranke."
   },
   "The finish line is run through, not decelerated into.": {
     "en": "The finish line is run through, not decelerated into.",
@@ -3523,9 +3523,9 @@
     "en": "10 m track, timing gates.",
     "de": "10-m-Strecke, Timing Gates."
   },
-  "Start 0.5 m behind the first light gate.": {
-    "en": "Start 0.5 m behind the first light gate.",
-    "de": "Start 0,5 m hinter erster Lichtschranke."
+  "With light gates: start 0.5 m behind the first gate.": {
+    "en": "With light gates: start 0.5 m behind the first gate.",
+    "de": "Mit Lichtschranke: Start 0,5 m hinter der ersten Schranke."
   },
   "Self-selected static start.": {
     "en": "Self-selected static start.",
@@ -3550,10 +3550,6 @@
   "30 m track, timing gates.": {
     "en": "30 m track, timing gates.",
     "de": "30-m-Strecke, Timing Gates."
-  },
-  "Start 0.5 m behind the gate.": {
-    "en": "Start 0.5 m behind the gate.",
-    "de": "Start 0,5 m hinter Gate."
   },
   "Sprint maximally until past the finish.": {
     "en": "Sprint maximally until past the finish.",

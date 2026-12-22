@@ -11,7 +11,8 @@ import { AttemptTable } from './AttemptTable'
 import { StageCounter } from './StageCounter'
 import { ContextFields } from './ContextFields'
 import { ProtocolFields } from './ProtocolFields'
-import { PROTOCOL_VERSION, protocolSpecFor } from '@/data/protocolV1'
+import { MethodField } from '@/features/shared/MethodField'
+import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolV1'
 import { ProcedureDetails } from './ProcedurePanel'
 import { PreparationPanel } from './PreparationPanel'
 import { needsEffortConfirmation } from './preparation'
@@ -27,6 +28,7 @@ import { formatNumber } from '@/lib/format'
 import { ageAt } from '@/domain/age'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
+import type { StoredResult } from '@/lib/store/localStore'
 import type { AttemptSelection, ProtocolInfo, ValidatedContext } from '@/lib/store/schema'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
@@ -91,6 +93,10 @@ export function TestRunScreen() {
   /** Bestätigung vor einem Maximaltest: je Test und Person, nie gespeichert. */
   const [confirmedFor, setConfirmedFor] = useState<string | null>(null)
   const protocolSpec = protocolSpecFor(slug)
+  const asksMethod = methodChoicesFor(slug).length > 0
+  const lastResult = data.results
+    .filter((r) => r.testSlug === slug)
+    .reduce<StoredResult | null>((a, r) => (a == null || r.performedAt > a.performedAt ? r : a), null)
   const [protocol, setProtocol] = useState<Partial<ProtocolInfo>>({})
   /** Index des Versuchs -> Grund, warum er nicht zählt. */
   const [invalid, setInvalid] = useState<Record<number, string>>({})
@@ -201,8 +207,9 @@ export function TestRunScreen() {
       measurementContext,
       protocol: protocolSpec
         ? {
-            version: PROTOCOL_VERSION,
-            method: protocol.method ?? protocolSpec.methods[0],
+            version: protocolVersionFor(slug),
+            // Wo das Verfahren zählt, gibt es keine Vorgabe: ohne Wahl bleibt es offen.
+            method: protocol.method ?? (asksMethod ? null : protocolSpec.methods[0]),
             tester: protocol.tester?.trim() ?? '',
             deviation: protocol.deviation?.trim() ?? '',
             abortReason: protocol.abortReason?.trim() ?? '',
@@ -211,7 +218,7 @@ export function TestRunScreen() {
         : // Auch ohne dokumentiertes Protokoll bleibt die Markierung
           // erhalten (wie im Kiosk) — sonst stünde ein ungültiger Versuch
           // später ununterscheidbar zwischen den gültigen.
-          { invalidAttempts },
+          { invalidAttempts, method: protocol.method ?? null },
       notes: notes.trim() || undefined,
     })
     if (!result) savingRef.current = false
@@ -453,8 +460,21 @@ export function TestRunScreen() {
               </div>
             )}
 
+            {!protocolSpec && asksMethod && (
+              <div className="border-t border-line pt-3">
+                <MethodField
+                  slug={slug}
+                  value={protocol.method ?? null}
+                  onChange={(method) => setProtocol({ method })}
+                  last={lastResult}
+                />
+              </div>
+            )}
+
             {protocolSpec && (
               <ProtocolFields
+                slug={slug}
+                last={lastResult}
                 spec={protocolSpec}
                 value={protocol}
                 onChange={(patch) => setProtocol((p) => ({ ...p, ...patch }))}

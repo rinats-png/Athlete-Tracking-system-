@@ -2049,11 +2049,24 @@
       "ergometer_display": "Ergometer-Anzeige",
       "tape_measure": "Massband",
       "audio_protocol": "Audio-Protokoll",
-      "rep_count": "Wiederholungen gezählt"
+      "rep_count": "Wiederholungen gezählt",
+      "contact_mat": "Kontaktmatte (Sprungmatte)",
+      "force_plate": "Kraftmessplatte",
+      "optical_system": "Optisches System",
+      "video_app": "App / Videoanalyse",
+      "reach_height": "Reichhöhe (Wandmarkierung, Vertec)",
+      "timing_app": "App-Zeitnahme",
+      "treadmill": "Laufband",
+      "cycle_ergometer": "Fahrradergometer"
     },
     "outdated": "Gemessen nach einer früheren Anleitung; die Durchführung dieses Tests wurde seither berichtigt. Der Wert bleibt erhalten, wird aber nicht mit neueren Messungen oder Referenzwerten verglichen.",
     "outdatedShort": "Frühere Anleitung",
-    "excluded": "Ältere Messungen nach früherer Anleitung fehlen in diesem Vergleich: Sie sind nicht mit den neuen vergleichbar."
+    "excluded": "Ältere Messungen nach früherer Anleitung fehlen in diesem Vergleich: Sie sind nicht mit den neuen vergleichbar.",
+    "methodUnstated": "Nicht angegeben",
+    "methodHint": "Die Messmethode ändert den Wert. Verglichen wird nur, was gleich gemessen wurde; ohne Angabe nur mit Messungen ohne Angabe.",
+    "methodChanged": "Zuletzt anders gemessen ({{method}}). Dieser Wert wird nicht mit den früheren verglichen.",
+    "methodUnknown": "Messmethode nicht angegeben. Verglichen wird nur mit Messungen, bei denen sie ebenfalls fehlt; ein Unterschied kann auch an der Methode liegen.",
+    "methodPreset": "Messmethode nicht bestätigt: «{{method}}» war damals vorausgefüllt. Das Ergebnis gilt deshalb als ohne Angabe; unter «Wert korrigieren» lässt sie sich nachtragen."
   },
   "push": {
     "title": "Push-Benachrichtigungen",

@@ -354,6 +354,8 @@ export interface AppDataValue {
     performedAt: string,
     values: Record<string, Record<string, number>>,
     conditions?: { surface: string; temperatureC: number | null; equipment: string },
+    /** Messverfahren der Station; fehlt es, bleibt es am Ergebnis unbekannt. */
+    method?: string | null,
   ) => number
   /**
    * Kiosk-Modus: das Ergebnis EINES Athleten (nicht des aktiven) mit allen
@@ -367,6 +369,7 @@ export interface AppDataValue {
     performedAt: string,
     result: KioskResult,
     conditions?: { surface: string; temperatureC: number | null; equipment: string },
+    method?: string | null,
   ) => boolean
   saveAssessment: (assessment: StoredAssessment) => void
   /** Testtage des Geräts. Gehören keinem einzelnen Athleten. */
@@ -1306,7 +1309,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
        * zieht der Zustand nicht nach — die Werte überschrieben einander.
        * Deshalb baut diese Aktion den gesamten Bestand in einem Zug.
        */
-      recordForGroup: (testSlug, performedAt, values, conditions) => {
+      recordForGroup: (testSlug, performedAt, values, conditions, method = null) => {
         const test = getTest(testSlug)
         if (!test) return 0
         const source = latest()
@@ -1349,7 +1352,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             attempts: [],
             attemptSelection: null,
             context: { ...EMPTY_CONTEXT, ...(conditions ?? {}) },
-            protocol: { ...EMPTY_PROTOCOL, version: revisedVersionOf(testSlug) },
+            protocol: { ...EMPTY_PROTOCOL, version: revisedVersionOf(testSlug), method },
             notes: undefined,
             photo: null,
             deriveVersion: DERIVE_VERSION,
@@ -1379,7 +1382,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }
         return written
       },
-      recordKioskResult: (athleteId, testSlug, performedAt, res, conditions) => {
+      recordKioskResult: (athleteId, testSlug, performedAt, res, conditions, method = null) => {
         const test = getTest(testSlug)
         const source = latest()
         const athlete = source.athletes.find((a) => a.id === athleteId)
@@ -1413,7 +1416,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           attempts: res.attempts,
           attemptSelection: 'best',
           context: { ...EMPTY_CONTEXT, ...(conditions ?? {}) },
-          protocol: { ...EMPTY_PROTOCOL, version: revisedVersionOf(testSlug), invalidAttempts: res.invalidIndexes.map((index) => ({ index, reason: '' })) },
+          protocol: { ...EMPTY_PROTOCOL, version: revisedVersionOf(testSlug), method, invalidAttempts: res.invalidIndexes.map((index) => ({ index, reason: '' })) },
           notes: undefined,
           photo: null,
           deriveVersion: DERIVE_VERSION,

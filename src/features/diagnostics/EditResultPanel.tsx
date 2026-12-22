@@ -6,6 +6,9 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
+import { PRESET_METHODS, PROTOCOL_VERSION, methodChoicesFor } from '@/data/protocolV1'
+import { statedMethod } from '@/domain/protocolMatch'
+import { MethodField } from '@/features/shared/MethodField'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -37,6 +40,9 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     Object.fromEntries(Object.entries(result.values).map(([k, v]) => [k, String(v)])),
   )
   const [day, setDay] = useState(() => result.performedAt.slice(0, 10))
+
+  // Wer noch weiss, wie gemessen wurde, kann es nachtragen; die App rät nicht.
+  const [method, setMethod] = useState(() => statedMethod(result))
 
   if (!test) return null
 
@@ -84,7 +90,13 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
      * behalten.
      */
     const time = result.performedAt.slice(10)
-    editResult(result.id, { values: parsed, performedAt: `${day}${time}` })
+    // Mit der ausdrücklichen Angabe endet die stille Vorgabe von Protokoll v1.0.
+    const stated = PRESET_METHODS[result.testSlug]?.since
+    const protocol =
+      method === statedMethod(result)
+        ? undefined
+        : { method, ...(stated && result.protocol.version === PROTOCOL_VERSION ? { version: stated } : {}) }
+    editResult(result.id, { values: parsed, performedAt: `${day}${time}`, protocol })
     setSaved(true)
     setOpen(false)
   }
@@ -129,6 +141,8 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
             </span>
           ))}
         </label>
+
+        {methodChoicesFor(result.testSlug).length > 0 && <MethodField slug={result.testSlug} value={method} onChange={setMethod} />}
 
         <p className="text-[12px] leading-relaxed text-ink-muted">{t('editResult.recalculates')}</p>
 

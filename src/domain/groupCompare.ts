@@ -5,6 +5,7 @@ import { axisIdsFor } from '@/lib/scoring'
 import { axisById } from '@/data/profileAxes'
 import type { RadarAxis } from '@/types/domain'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { statedMethod } from '@/domain/protocolMatch'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -25,7 +26,7 @@ import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevis
 /** Wie weit zwei Messungen zeitlich auseinanderliegen dürfen, in Tagen. */
 export const COMPARABLE_WINDOW_DAYS = 180
 
-export type ContextGap = 'surface' | 'equipment' | 'time_of_day' | 'age_spread'
+export type ContextGap = 'method' | 'surface' | 'equipment' | 'time_of_day' | 'age_spread'
 
 export interface CompareEntry {
   athleteId: string
@@ -154,6 +155,8 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[]): TestComp
   const gaps: ContextGap[] = []
   const distinct = (pick: (r: StoredResult) => string | null) =>
     new Set(raw.map((r) => pick(r.result)).filter((v) => v != null && v !== '')).size > 1
+  // Auch «angegeben» gegen «unbekannt» ist ein Vorbehalt.
+  if (new Set(raw.map((r) => statedMethod(r.result))).size > 1) gaps.push('method')
   if (distinct((r) => r.context.surface)) gaps.push('surface')
   if (distinct((r) => r.context.equipment)) gaps.push('equipment')
   if (distinct((r) => r.context.timeOfDay)) gaps.push('time_of_day')

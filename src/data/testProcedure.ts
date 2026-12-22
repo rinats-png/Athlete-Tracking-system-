@@ -330,8 +330,8 @@ const sprintProcedure = (meters: string): TestProcedure => ({
   },
   valid: [
     {
-      de: 'Start aus dem Stand ohne Anlauf und ohne Wippen; die Zeit beginnt mit der ersten Bewegung.',
-      en: 'Standing start with no run-up and no rocking; timing starts on first movement.',
+      de: 'Start aus dem Stand ohne Anlauf und ohne Wippen. Bei Handzeit beginnt die Zeit mit der ersten Bewegung, bei Lichtschranken mit dem Durchlaufen der ersten Schranke.',
+      en: 'Standing start with no run-up and no rocking. With hand timing the clock starts on first movement, with light gates when the first gate is crossed.',
     },
     {
       de: 'Die Ziellinie wird durchlaufen, nicht angebremst.',
