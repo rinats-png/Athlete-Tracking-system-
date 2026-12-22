@@ -64,6 +64,7 @@ import { applySubstitution } from '@/domain/adaptation'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isBlankPlaceholder, isFreshSetup } from './placeholder'
+import { hasErrors, valueIssues } from '@/domain/validation'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
@@ -1300,6 +1301,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const athletes = source.athletes.map((athlete) => {
           const input = values[athlete.id]
           if (!input || Object.keys(input).length === 0) return athlete
+          // Unmögliche Werte erreichen den Bestand auf keinem Weg.
+          if (Object.entries(input).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return athlete
           // Doppeltes Speichern derselben Aktion: zählt als gespeichert, entsteht aber nicht neu.
           if (isRepeatSave(athlete.results, { testSlug, performedAt, values: input, attempts: [] })) {
             written++
@@ -1367,6 +1370,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const source = latest()
         const athlete = source.athletes.find((a) => a.id === athleteId)
         if (!test || !athlete || res.attempts.length === 0) return false
+        if (Object.entries(res.values).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return false
         if (isRepeatSave(athlete.results, { testSlug, performedAt, values: res.values, attempts: res.attempts })) return true
         const view = {
           branding: source.branding,

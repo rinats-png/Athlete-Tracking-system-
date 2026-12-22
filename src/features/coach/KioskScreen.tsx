@@ -11,7 +11,8 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { consentStatus } from '@/domain/consent'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
-import { bestInputIndex, doneOnDay, kioskResult, kioskSupported, MAX_ATTEMPTS, nextOpen, type AttemptInput } from '@/domain/kiosk'
+import { isDay } from '@/domain/validation'
+import { attemptIssues, bestInputIndex, doneOnDay, kioskResult, kioskSupported, MAX_ATTEMPTS, nextOpen, type AttemptInput } from '@/domain/kiosk'
 import { formatNumber } from '@/lib/format'
 import { stationState, withSkipped } from '@/domain/testDay'
 import { pick } from '@/i18n/pick'
@@ -46,7 +47,10 @@ export function KioskScreen() {
     const wanted = params.get('test')
     return wanted && getTest(wanted) ? wanted : ''
   })
-  const [day, setDay] = useState(() => params.get('tag') ?? localDay())
+  const [day, setDay] = useState(() => {
+    const wanted = params.get('tag') ?? ''
+    return isDay(wanted) ? wanted : localDay()
+  })
   const [selected, setSelected] = useState<string | null>(null)
   const [fields, setFields] = useState(blank)
   const [flash, setFlash] = useState<string | null>(null)
@@ -124,7 +128,7 @@ export function KioskScreen() {
         <div className="space-y-3" data-testid="kiosk-setup">
           <label className="block">
             <span className="label-tag">{t('table.test')}</span>
-            <select className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={slug} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
+            <select className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={slug} disabled={!isDay(day)} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
               <option value="">{t('group.chooseTest')}</option>
               {TEST_CATALOG.filter((e) => kioskSupported(e.slug)).map((e) => (
                 <option key={e.slug} value={e.slug}>{pick(e.name, locale)}</option>
@@ -134,6 +138,7 @@ export function KioskScreen() {
           <label className="block">
             <span className="label-tag">{t('group.day')}</span>
             <input type="date" className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={day} onChange={(e) => setDay(e.target.value)} />
+            {!isDay(day) && <span role="alert" className="mt-1 block text-[13px] text-critical">{t('validation.date')}</span>}
           </label>
           <p className="text-[12px] text-ink-muted">{t('kiosk.supportedNote')}</p>
         </div>
@@ -211,6 +216,7 @@ export function KioskScreen() {
                 {fields.map((f, i) => {
                   const isBest = bestIdx === i
                   const invalid = !f.valid
+                  const issues = attemptIssues(slug, inputs[i])
                   return (
                     <li key={i} className={cn('rounded-lg border p-3', isBest ? 'border-accent bg-accent-quiet' : 'border-line')} data-testid={`kiosk-attempt-${i + 1}`}>
                       <div className="flex items-center justify-between">
@@ -224,6 +230,8 @@ export function KioskScreen() {
                           inputMode="decimal"
                           aria-label={`${t('kiosk.attempt', { n: i + 1 })} (${test.primaryUnit})`}
                           value={f.text}
+                          aria-invalid={issues.length > 0 || undefined}
+                          aria-describedby={issues.length > 0 ? `kiosk-fehler-${i + 1}` : undefined}
                           onChange={(e) => setFields((cur) => cur.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))}
                           className={cn('min-h-16 w-full min-w-0 flex-1 border border-line bg-surface px-4 text-[30px] readout', invalid && 'line-through opacity-60')}
                           data-testid={`kiosk-input-${i + 1}`}
@@ -238,6 +246,11 @@ export function KioskScreen() {
                           {t('kiosk.markInvalid')}
                         </button>
                       </div>
+                      {issues.length > 0 && (
+                        <p id={`kiosk-fehler-${i + 1}`} role="alert" className="mt-2 text-[13px] text-critical">
+                          {issues.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
+                        </p>
+                      )}
                     </li>
                   )
                 })}

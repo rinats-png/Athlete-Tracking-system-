@@ -15,6 +15,7 @@ import { consentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
+import { hasErrors, isDay, valueIssues } from '@/domain/validation'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
 import { kioskSupported } from '@/domain/kiosk'
 import { formatNumber } from '@/lib/format'
@@ -87,8 +88,11 @@ export function GroupTestScreen() {
 
   const filled = Object.values(entries).filter((v) => v != null).length
 
+  const issuesOf = (athleteId: string) => (test ? valueIssues(test, test.primaryMetric, entries[athleteId]) : [])
+  const implausible = active.some((a) => hasErrors(issuesOf(a.id)))
+
   const save = () => {
-    if (!test) return
+    if (!test || implausible || !isDay(day)) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     // Die Werte stehen je Personen-ID — die Aktion schreibt sie in EINEM Vorgang.
     const values: Record<string, Record<string, number>> = {}
@@ -161,6 +165,7 @@ export function GroupTestScreen() {
                 setWritten(null)
               }}
             />
+            {!isDay(day) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
           </label>
         </div>
       </Panel>
@@ -171,7 +176,7 @@ export function GroupTestScreen() {
         </Panel>
       )}
 
-      {test && kioskSupported(slug) && active.length > 0 && written == null && (
+      {test && isDay(day) && kioskSupported(slug) && active.length > 0 && written == null && (
         <Button asChild variant="outline" size="md" className="mt-4">
           <Link to={`/trainer/kiosk?test=${slug}&tag=${day}`} data-testid="group-to-kiosk">{t('group.toKiosk')}</Link>
         </Button>
@@ -199,17 +204,19 @@ export function GroupTestScreen() {
                       setEntries((current) => ({ ...current, [athlete.id]: value }))
                     }
                     step={0.1}
+                    issues={issuesOf(athlete.id)}
                   />
                 </div>
               </li>
             ))}
           </ul>
           <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3">
-            <Button onClick={save} disabled={filled === 0}>
+            <Button onClick={save} disabled={filled === 0 || implausible || !isDay(day)}>
               <Check size={15} aria-hidden />
               {t('group.save', { count: filled })}
             </Button>
             <span className="text-[13px] text-ink-muted">
+              {implausible && <span role="status">{t('tests.fixErrors')} </span>}
               {t('group.progress', { filled, total: active.filter((a) => !skipped.has(a.id) || entries[a.id] != null).length })}
             </span>
           </div>

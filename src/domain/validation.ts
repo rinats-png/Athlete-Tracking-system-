@@ -92,6 +92,16 @@ export function validateTestInput(
   return issues
 }
 
+/**
+ * Ein einzeln erfasster Leistungswert (Kiosk, Gruppentest) gegen die Grenzen
+ * seines Katalogfelds — dieselbe Regel wie im Formular. Eine abgeleitete
+ * Kennzahl ohne eigenes Feld hat keine hinterlegten Grenzen.
+ */
+export function valueIssues(test: TestDefinition, fieldKey: string, value: number | null | undefined): ValidationIssue[] {
+  const field = test.fields.find((f) => f.key === fieldKey)
+  return !field || value == null || !Number.isFinite(value) ? [] : checkRange(field, value)
+}
+
 function checkRange(field: TestField, value: number): ValidationIssue[] {
   const issues: ValidationIssue[] = []
 
