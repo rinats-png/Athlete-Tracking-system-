@@ -1,7 +1,7 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { emptyAthlete } from '@/lib/store/schema'
-import { withdrawnLists } from './health'
+import { withdrawnLists } from './healthLists'
 import { ATHLETE_FIELDS, LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, twinKey, valueOf, withList, type Entry, type FieldArea, type ListArea } from './syncRecords'
 
 /**

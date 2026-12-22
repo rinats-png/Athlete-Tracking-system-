@@ -2,6 +2,7 @@ import { HEALTH_CATEGORIES, HEALTH_CONSENT_VERSION, HEALTH_MIN_AGE, PHOTO_POSES,
 import { ageFromBirthDate } from '@/lib/format'
 import type { StoredHealth, StoredLabEntry, StoredPeakWeek, StoredPhotoEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { LIST_OF } from '@/domain/healthLists'
 
 /**
  * Die Gesundheitsschicht (S5) — die Rechnung dahinter.
@@ -52,16 +53,6 @@ export function grantConsent(health: StoredHealth, category: HealthCategory, at:
   return { ...health, consents: [...rest, { category, grantedAt: at, withdrawnAt: null, version: HEALTH_CONSENT_VERSION }] }
 }
 
-/** Welche Liste zu welcher Kategorie gehört. Eine Stelle, damit der Widerruf nichts übersieht. */
-const LIST_OF: Record<HealthCategory, keyof StoredHealth> = {
-  lab: 'labs',
-  symptoms: 'symptoms',
-  cycle: 'cycle',
-  selfImage: 'selfImage',
-  meds: 'meds',
-  photos: 'photos',
-}
-
 /**
  * Widerruf: die Einwilligung wird als zurückgezogen vermerkt UND die Einträge
  * der Kategorie werden gelöscht — sofort, nicht später.
@@ -77,11 +68,6 @@ export function withdrawConsent(health: StoredHealth, category: HealthCategory, 
     consents: [...rest, { category, grantedAt: previous?.grantedAt ?? null, withdrawnAt: at, version: previous?.version ?? '' }],
     [LIST_OF[category]]: [],
   }
-}
-
-/** Listen, deren Einwilligung widerrufen ist: aus einer Sicherung kommt dorthin nichts zurück. */
-export function withdrawnLists(health: StoredHealth): ReadonlySet<string> {
-  return new Set(health.consents.filter((c) => c.withdrawnAt != null).map((c) => LIST_OF[c.category]))
 }
 
 /** Wie viele Einträge eine Kategorie trägt — für den Satz vor dem Widerruf. */

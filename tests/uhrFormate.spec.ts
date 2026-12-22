@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { clockAt, clockCues, clockPhases, CLOCK_PRESETS, normalizeClock, plannedRestS, plannedWorkS, tapProgress, type ClockSpec } from '../src/domain/workoutClock'
-import { clockPrefill, clockRoundsDone, totalReps } from '../src/domain/workoutResult'
+import { clockPrefill, clockRoundsDone } from '../src/domain/clockResult'
+import { totalReps } from '../src/domain/workoutResult'
 import { CLOCK_FORMATS } from '../src/data/clockFormats'
 import { countAction, EMPTY_FIGHT, fightNote, parseFight, sideInRound } from '../src/domain/fightLog'
 import { openDemo } from './helpers'
