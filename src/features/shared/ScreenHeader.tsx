@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 import { useTranslation } from 'react-i18next'
 import { Info } from 'lucide-react'
@@ -43,7 +43,7 @@ export function ScreenHeader({
       <div className="min-w-0 flex-1">
         <span className="eyebrow block">{eyebrow}</span>
         <div className="flex items-center gap-1">
-          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.12] font-bold sm:text-[40px]">{title}</h1>
+          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.12] font-bold sm:text-[40px]">{title.split('/').map((part, i) => <Fragment key={i}>{i > 0 && <>/<wbr /></>}{part}</Fragment>)}</h1>
           {intro && (
             <button
               type="button"

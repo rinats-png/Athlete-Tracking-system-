@@ -1,4 +1,3 @@
-import { pictureProps } from '@/data/exerciseImages'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -16,7 +15,7 @@ import { JUMP_VALIDATION } from '@/data/jumpValidation'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { PlanOffersPanel } from '@/features/plan/PlanOffersPanel'
 import { addDays, blockEndDay, blockWeek, mondayOf, occurrences, openSessionsOn, sessionInWeek, weekChecks } from '@/domain/trainingBlock'
-import { PhotoCard, Segments } from '@/components/ui/PhotoCard'
+import { Thumb, PhotoCard, Segments } from '@/components/ui/PhotoCard'
 import { HUB_IMAGES, intentImage, sessionImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { daysTo } from '@/domain/weeklyPlan'
@@ -169,9 +168,9 @@ export function PlanHubScreen() {
                 const missed = !o.done && o.date < today
                 return (
                   <li key={`${o.session.id}|${o.planned}`} className="flex min-h-16 items-center gap-3 py-2">
-                    <img {...pictureProps(sessionImage(o.session), 48)} alt="" loading="lazy" decoding="async" className="thumb" />
+                    <Thumb src={sessionImage(o.session)} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px]">{weekday(o.date)} · {sessionName(o.session, t)}</span>
+                      <span className="block text-[14px] leading-snug [overflow-wrap:anywhere]">{weekday(o.date)} · {sessionName(o.session, t)}</span>
                       <span className="block text-[12px] text-ink-secondary">
                         {missed ? t('cal.missed') : t(`plan.intent.${o.session.primaryIntent}`)}
                         {o.session.plannedDurationMin != null && !missed && ` · ${t('cal.minutes', { n: o.session.plannedDurationMin })}`}

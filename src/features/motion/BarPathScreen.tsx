@@ -448,7 +448,7 @@ function Result({
 
       {hints.length > 0 && (
         <ul className="space-y-2" data-testid="bar-path-hints">
-          {hints.map((h) => <li key={h} data-hint={h} className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]">{t(`barPath.hint.${h}`, { gap: num(MAX_REP_GAP_S, 1) })}</li>)}
+          {hints.map((h) => <li key={h} data-hint={h} className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]">{t(`barPath.hint.${h}`, { gap: num(MAX_REP_GAP_S, 1) })}</li>)}
           {run.dropped > 0 && <li className="border-l-2 border-line px-3 py-2 text-[13px] text-ink-secondary">{t('barPath.hint.dropped', { count: run.dropped })}</li>}
         </ul>
       )}

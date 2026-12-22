@@ -43,7 +43,7 @@ export function TrainingStartScreen() {
     <li key={`${o.session.id}|${o.planned}`} className="flex min-h-16 items-center gap-3 py-2">
       <Thumb src={sessionThumbImage(o.session)} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14px]">{sessionName(o.session, t)}</span>
+        <span className="block text-[14px] leading-snug [overflow-wrap:anywhere]">{sessionName(o.session, t)}</span>
         <span className="block text-[12px] text-ink-secondary">{o.date === today ? t('start.today') : dateText(o.date)}</span>
       </span>
       <Link

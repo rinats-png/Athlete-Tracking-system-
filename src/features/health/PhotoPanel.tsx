@@ -90,7 +90,7 @@ export function PhotoPanel() {
           </div>
         ))}
 
-        <p role="note" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary" data-testid="photo-safety">
+        <p role="note" className="mt-3 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-snug" data-testid="photo-safety">
           {t('health.photos.safety')}
         </p>
         <p className="mt-2 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.photos.method')}</p>

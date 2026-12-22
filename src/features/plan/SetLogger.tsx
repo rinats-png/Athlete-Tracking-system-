@@ -523,7 +523,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 {t('workout.focus.exercise', { n: focus.order, of: parts.length })}
                 {focus.superset && <span className="ml-2 rounded-pill bg-accent-quiet px-2 text-accent-text" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
               </p>
-              <p className="font-display text-[30px] leading-none font-semibold" data-testid="setlog-focus-name">{focus.name}</p>
+              <p className="font-display text-[22px] leading-[1.15] font-bold hyphens-auto [overflow-wrap:anywhere]" data-testid="setlog-focus-name">{focus.name}</p>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">

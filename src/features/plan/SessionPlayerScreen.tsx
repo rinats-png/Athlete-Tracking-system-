@@ -437,21 +437,20 @@ export function SessionPlayerScreen() {
 
   return (
     <div data-testid="session-player" className="pb-8">
-      {/* Fotokopf: die erste bebilderte Übung der Einheit, läuft in den dunklen Grund aus. */}
-      <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
-        <CoverImage src={sessionImage(session)} lazy={false} className="size-full object-cover" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, color-mix(in oklab, var(--plane) 38%, transparent) 58%, color-mix(in oklab, var(--plane) 12%, transparent))' }} />
-        <Link to="/plan" aria-label={t('look.player.close')} className="absolute top-3 left-4 inline-flex size-11 items-center justify-center rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] sm:left-6">
+      {/* Bildkarte der Einheit: erste bebilderte Übung, Titel hell auf dunklem Grund. */}
+      <header className="photo-card mt-1 mb-2 min-h-[196px] p-5 pt-16">
+        <CoverImage src={sessionImage(session)} lazy={false} className="photo-card__img" />
+        <Link to="/plan" aria-label={t('look.player.close')} className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-pill bg-white/90 text-[#0F172A]">
           <X size={20} aria-hidden />
         </Link>
-      </div>
-      <header className="relative -mt-16 mb-4">
-        {run.workout && <p className="label-tag mb-1 !text-accent-text" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
-        <span className="label-tag">{t('player.eyebrow')} · {sessionSource(session, t)}</span>
-        <h1 className="mt-1 font-display text-[36px] leading-none font-semibold">{sessionName(session, t)}</h1>
-        <span className="mt-2 block"><ReviewMark state={review} testId="player-unreviewed" /></span>
-        <InfoNote text={t('player.intro')} />
+        {run.workout && <p className="mb-1 text-[14px] font-semibold text-[var(--k-deep-accent)] tabular-nums" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
+        <span className="text-[13px] text-white/85">{t('player.eyebrow')} · {sessionSource(session, t)}</span>
+        <h1 className="mt-1 max-w-[80%] font-display text-[28px] leading-[1.12] font-bold text-white hyphens-auto [overflow-wrap:anywhere]">{sessionName(session, t)}</h1>
       </header>
+      <div className="mb-3 flex min-h-11 items-center gap-4">
+        <ReviewMark state={review} testId="player-unreviewed" />
+        <InfoNote text={t('player.intro')} />
+      </div>
       {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} />}
       {open.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('player.pick')}>

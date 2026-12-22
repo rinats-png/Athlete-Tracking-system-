@@ -72,7 +72,7 @@ export function SymptomPanel() {
           )
         })}
         {used.length > 0 && <p className="mt-2 text-[12px] text-ink-muted">{t('health.symptoms.legend', { from: formatDate(days[0], locale), to: formatDate(days[days.length - 1], locale) })}</p>}
-        <p role="note" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary" data-testid="symptom-safety">
+        <p role="note" className="mt-3 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-snug" data-testid="symptom-safety">
           {t('health.symptoms.safety')}
         </p>
       </div>

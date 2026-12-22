@@ -117,7 +117,7 @@ export function FreeCatalogScreen() {
               {sessions.map((s, i) => (
                 <li key={`${week}-${i}`} className="flex min-h-16 items-center gap-3 py-2">
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[14px]">{s.name}</span>
+                    <span className="block text-[14px] leading-snug [overflow-wrap:anywhere]">{s.name}</span>
                     <span className="block text-[12px] text-ink-secondary">{t('free.items', { n: s.items.length })}</span>
                   </span>
                   <button type="button" onClick={() => start(i)} data-testid={`free-session-${i}`} className="k-action min-h-11 px-4 text-[13px] font-semibold">{t('player.start')}</button>
@@ -173,7 +173,7 @@ export function FreeBuildScreen() {
                 <li key={e.id}>
                   <button type="button" onClick={() => { setPicks([...picks, { exerciseId: e.id, name: e.name, sets: 3, reps: null }]); setQuery('') }} data-testid={`free-add-${e.id}`} className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left text-[14px]">
                     <Thumb src={exerciseThumbImage(e.id)} className="size-9" />
-                    <span className="min-w-0 flex-1 truncate">{e.name}</span>
+                    <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{e.name}</span>
                     <Plus size={16} aria-hidden className="text-accent-text" />
                   </button>
                 </li>

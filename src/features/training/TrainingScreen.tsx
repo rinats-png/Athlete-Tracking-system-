@@ -151,7 +151,7 @@ export function TrainingScreen() {
                     <li key={w.id} className="flex items-center justify-between gap-3 px-4 py-3">
                       <Thumb src={workoutImage(w)} />
                       <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setEditing(w)} aria-label={`${t('training.list.edit')}: ${nameOf(w)}`}>
-                        <p className="truncate font-display text-[15px] font-semibold">{nameOf(w)}</p>
+                        <p className="font-display text-[15px] leading-snug [overflow-wrap:anywhere] font-semibold">{nameOf(w)}</p>
                         <p className="text-[12px] text-ink-muted">
                           {formatDate(`${w.day}T12:00:00Z`, locale)} · {t('training.list.sets', { count: workoutSetCount(w) })} ·{' '}
                           <span className="readout">{formatNumber(workoutVolume(w), locale, 0)}</span> kg·Wdh
@@ -193,7 +193,7 @@ export function TrainingScreen() {
                       <div className="flex min-w-0 items-center gap-3">
                         <Thumb src={exerciseThumbUrl(s.exerciseKey) ?? AREA_IMAGES.training} />
                         <div className="min-w-0">
-                        <p className="truncate text-[14px]">{name}</p>
+                        <p className="text-[14px] leading-snug [overflow-wrap:anywhere]">{name}</p>
                         <p className="text-[12px] text-ink-secondary">
                           <span className="readout">{formatNumber(s.best, locale, 1)}</span> kg e1RM · {t('training.best.sessions', { count: s.sessions })}
                         </p>

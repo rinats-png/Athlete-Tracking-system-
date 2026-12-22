@@ -103,7 +103,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
         <div className="flex items-center gap-2 px-4 pt-3">
           <div className="min-w-0 flex-1">
             <p className="label-tag">{t('startSheet.eyebrow')}</p>
-            <h2 id="start-sheet-title" className="truncate font-display text-[24px] leading-tight font-semibold">{title}</h2>
+            <h2 id="start-sheet-title" className="font-display text-[24px] leading-tight [overflow-wrap:anywhere] font-semibold">{title}</h2>
           </div>
           <button type="button" onClick={onClose} aria-label={t('startSheet.close')} data-testid="start-sheet-close" className="grid size-11 place-items-center rounded-full"><X size={20} aria-hidden /></button>
         </div>

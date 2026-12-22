@@ -83,16 +83,16 @@ export function BlockScreen() {
       />
 
       <p className="mb-3">
-        <Link to="/plan/kalender" data-testid="block-to-calendar" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
+        <Link to="/plan/kalender" data-testid="block-to-calendar" className="inline-flex min-h-11 items-center rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold text-ink">
           {t('cal.link')}
         </Link>
       </p>
 
       {!readOnly && (
-        <div className="mb-3 flex flex-wrap items-center gap-4">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
           <PlanExportButton block={block} />
           <SaveTemplateButton block={block} />
-          {planAssignEnabled() && <Link to="/plan/zuweisen" data-testid="block-to-assign" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('assign.link')}</Link>}
+          {planAssignEnabled() && <Link to="/plan/zuweisen" data-testid="block-to-assign" className="inline-flex min-h-11 items-center rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold text-ink">{t('assign.link')}</Link>}
         </div>
       )}
 

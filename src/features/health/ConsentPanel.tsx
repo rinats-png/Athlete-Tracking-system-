@@ -77,7 +77,7 @@ export function ConsentPanel() {
                   )}
                 </div>
                 {confirming === row.category && (
-                  <div className={cn('mt-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug')} role="alert">
+                  <div className={cn('mt-2 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-snug')} role="alert">
                     <p>{t('health.consent.confirm', { count })}</p>
                     <div className="mt-2 flex gap-2">
                       <Button

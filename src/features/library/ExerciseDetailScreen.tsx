@@ -48,7 +48,7 @@ export function ExerciseDetailScreen() {
       </div>
 
       {e.caution.length > 0 && (
-        <div data-testid="ex-caution" className="mb-4 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]">
+        <div data-testid="ex-caution" className="mb-4 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]">
           <p className="mb-1 flex items-center gap-2 font-semibold"><AlertTriangle size={16} aria-hidden className="text-warning" />{t('lib.cautionTitle')}</p>
           <ul className="space-y-1 text-ink-secondary">{e.caution.map((c) => <li key={c}>{t(`lib.caution.${c}`)}</li>)}</ul>
           <p className="mt-1 text-[12px] text-ink-muted">{t('lib.cautionNote')}</p>

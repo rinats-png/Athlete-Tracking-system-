@@ -117,7 +117,7 @@ export function WorkoutEditor({
           <section key={ex.id} className="border border-line bg-surface-sunken" aria-label={name}>
             <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
               <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-[15px] font-semibold">
+                <p className="font-display text-[15px] leading-snug [overflow-wrap:anywhere] font-semibold">
                   {index + 1}. {name}
                 </p>
                 {def && <p className="text-[12px] text-ink-muted">{t(`training.muscles.names.${def.muscle}`)}</p>}
