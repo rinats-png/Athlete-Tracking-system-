@@ -8,15 +8,18 @@ import {
   type RatingContext,
 } from '../src/domain/referenceSelection'
 import { radarProfile } from '../src/lib/scoring'
+import { VO2_POPULATION, withReference } from './referenceFixture'
 import { resultsToCsv } from '../src/lib/export/csv'
 import { CURRENT_SCHEMA_VERSION, emptyData, MIGRATIONS, parseStoredData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { revisedVersionOf } from '../src/domain/protocolRevision'
 
 /** Umbau Welle 1: Beispiele 1–8 des Datenvertrags, Auswahl, Alter, Migration. Reine Fachlogik, fiktive Daten. */
 
 const result = (testSlug: string, metrics: Record<string, number>, over: Partial<StoredResult> = {}): StoredResult =>
   ({
     id: 'r1', testSlug, performedAt: '2026-05-01T09:00:00.000Z', values: {}, metrics, score: Object.values(metrics)[0],
+    protocol: { version: revisedVersionOf(testSlug), invalidAttempts: [] },
     bodyWeightKg: 75, ageYears: 25, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
     createdAt: '2026-05-01T09:00:00.000Z', ...over,
   }) as StoredResult
@@ -67,26 +70,30 @@ test('5: ohne Alter keine Altersgruppe und kein Ersatzwert', () => {
 
 test('6: ohne Geschlecht keine geschlechtsgetrennte Gruppe', () => {
   for (const sex of [null, 'other'] as const) {
-    const selection = selectReferences('cooper_12min', { distanceM: 2600, vo2max_ml_kg_min: 45 }, { sex, ageYears: 25, disciplineIds: ['karate'] })
-    expect(selection.all.every((c) => c.comparison.entry.sex === 'all')).toBe(true)
+    const selection = selectReferences(SJFT, { sjft_index: 12, totalThrows: 27 }, { sex, ageYears: 25, disciplineIds: ['judo'] })
+    expect(selection.all).toEqual([])
     expect(selection.excluded.sex_unknown).toBeGreaterThan(0)
+    // Eine Gruppe über beide Geschlechter bleibt.
+    const neutral = withReference(VO2_POPULATION, () =>
+      selectReferences('cooper_12min', { vo2max_ml_kg_min: 45 }, { sex, ageYears: 25, disciplineIds: ['karate'] }))
+    expect(neutral.all.map((c) => c.comparison.entry.sex)).toEqual(['all'])
   }
 })
 
 test('7: Ergebnis, Radar, Bericht und CSV nennen dieselbe Regel und dasselbe Perzentil', () => {
-  const context = ctx(['mma'])
-  const r = result('countermovement_jump', { jumpHeightCm: 35 })
+  const context = ctx(['fencing'])
+  const r = result('grip_strength', { gripKg: 35 })
   const rating = rateResult(r, context)
   const candidate = lookupCandidate(r, context)!
   expect(ruleIdOf(rating.comparison!.entry)).toBe(candidate.ruleId)
-  expect(axis([r], 'population', 'power', 'mma', context)?.score).toBe(Math.round(candidate.comparison.percentile! * 10) / 10)
+  expect(axis([r], 'population', 'max_strength', null, context)?.score).toBe(Math.round(candidate.comparison.percentile! * 10) / 10)
   const data = emptyData().athletes[0]
-  data.profile = { ...data.profile, sex: 'male', disciplineId: 'mma' }
+  data.profile = { ...data.profile, sex: 'male', disciplineId: 'fencing' }
   data.results = [{ ...r, protocol: {} as StoredResult['protocol'], context: {} as StoredResult['context'] }]
   const csv = resultsToCsv({ ...data, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')
   expect(csv).toContain(candidate.ruleId)
   expect(csv).toContain(String(candidate.comparison.percentile))
-  expect(csv).toContain('MMA — Elitekohorte')
+  expect(csv).toContain('Fechten, nationalteamnah')
   expect(csv).toContain(',model,')
   expect(percentileShort(candidate.comparison)).toMatch(/^≈P\d+$/)
 })
@@ -107,13 +114,13 @@ test('Alter: Geburtstag, Schaltjahr, Zukunft, unvollständig, Bereichsende', () 
   expect(ageAt('2008-02-29', '2026-03-01T12:00:00Z')).toBe(18)
   expect(ageAt('2030-01-01', '2026-05-01T12:00:00Z')).toBeNull()
   for (const bad of [null, '', '2008', '2008-13-01', '2007-02-29']) expect(ageAt(bad, '2026-05-01T12:00:00Z')).toBeNull()
-  const cooper = (age: number) => selectReferences('cooper_12min', { distanceM: 2000 }, { sex: 'male', ageYears: age, disciplineIds: [] }).primary?.comparison.entry
-  expect(cooper(29)?.ageMax).toBe(29)
-  expect(cooper(30)?.ageMin).toBe(30)
+  const sjft = (age: number) => selectReferences(SJFT, { sjft_index: 12 }, { sex: 'male', ageYears: age, disciplineIds: ['judo'] }).primary?.comparison.entry
+  expect(sjft(20)?.ageMax).toBe(20)
+  expect(sjft(21)?.ageMin).toBe(21)
 })
 
 test('Auswahl ist von der Dateireihenfolge unabhängig', () => {
-  const subjects = ['mma', 'judo', 'wrestling', 'karate', 'bjj', 'taekwondo'].map((d) => ({ sex: 'male' as const, ageYears: 25, disciplineIds: [d] }))
+  const subjects = ['mma', 'judo', 'wrestling', 'karate', 'bjj', 'fencing'].map((d) => ({ sex: 'male' as const, ageYears: 25, disciplineIds: [d] }))
   const cases: [string, Record<string, number>][] = [
     ['cooper_12min', { distanceM: 2600, vo2max_ml_kg_min: 50 }],
     [SJFT, { sjft_index: 12, totalThrows: 27 }],

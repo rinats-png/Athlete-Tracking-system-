@@ -2,6 +2,7 @@ import { DETECTION_FACTOR } from '@/domain/change'
 import { acuteChronic, completeness, dayLoad, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
 import { bestE1rmInWorkout, blockCompare, exerciseSummary } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Cockpit und Decision-Log — Schicht S3 aus docs/ausbau.md.
@@ -250,7 +251,7 @@ export function metricSeries(
       .map((w) => ({ day: w.day, value: bestE1rmInWorkout(w, metric.key) }))
       .filter((p): p is { day: string; value: number } => p.value != null)
   }
-  return results
+  return comparableByProtocol(results)
     .filter((r) => r.testSlug === metric.key && r.score != null)
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
     .map((r) => ({ day: r.performedAt.slice(0, 10), value: r.score as number }))

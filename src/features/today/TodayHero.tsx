@@ -1,35 +1,53 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Check, ChevronRight, Play } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Play } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { KydonArc, KydonFocus } from '@/components/kydon/KydonFormen'
+import { KydonFocus } from '@/components/kydon/KydonFormen'
 import { useTheme } from '@/lib/theme'
 import { useLocale } from '@/features/shared/useLocale'
 import type { WeekStrip } from '@/domain/weekStrip'
 import { cn } from '@/lib/utils'
-import landscapeLight from '@/assets/foto/landschaft-hell-a.webp'
-import landscapeDark from '@/assets/foto/landschaft-dunkel-a.webp'
 
 /**
- * Bausteine von «Heute» nach den Referenzen 63461 (Hell) und 63462 (Dunkel):
- * Landschaftsfoto hinter der Begrüßung, die große Fokuskarte mit
- * geschwungener Kante, der Ring neben drei Messzeilen und die Wochenfläche.
- * Alle Werte kommen vom Aufrufer aus vorhandenen Daten.
+ * Bausteine der Übersicht (Marke 17B): die Bildkarte der nächsten Messung,
+ * die Fokuskarte der Trainingseinheit und die Wochenfläche. Alle Werte kommen
+ * vom Aufrufer aus vorhandenen Daten.
  */
 
 /**
- * Landschaft hinter der Begrüßung (R6): Foto statt Zeichnung — Hell alpine
- * Landschaft im Morgenlicht, Dunkel im warmen Gegenlicht, Gipfel jeweils
- * rechts. Das Foto läuft nach unten in den Grund aus (Maske) und liegt unter
- * der Fokuskarte, deren Glas es weichgezeichnet durchscheinen lässt — so geht
- * die Landschaft in die geschwungene Kante über. Ein Schleier links hält die
- * Begrüßung lesbar. Rein dekorativ; je Modus wird nur ein Bild geladen.
+ * Hauptkarte «Nächste Messung» (Vorschau 17B): dunkles Testbild, Kennung,
+ * Titel, Angaben und eine Limetten-Taste mit sichtbarer Beschriftung. Fehlt
+ * das Bild (offline, noch nie geladen), trägt die dunkle Fläche allein.
  */
-export function TodayLandscape() {
-  const { resolved } = useTheme()
+export function MeasureHero({ chip, title, sub, to, go, image, testId, goTestId, titleAs: Title = 'h2' }: {
+  chip: ReactNode
+  title: string
+  sub?: ReactNode
+  to: string
+  /** Sichtbare Beschriftung der Taste. */
+  go: string
+  image?: string | null
+  testId?: string
+  goTestId?: string
+  /** `p`, wenn die Karte vor der H1 der Seite steht. */
+  titleAs?: 'h2' | 'p'
+}) {
   return (
-    <div aria-hidden className="today-landscape pointer-events-none absolute inset-x-[-20px] top-[-96px] -z-10 overflow-hidden">
-      <img src={resolved === 'dark' ? landscapeDark : landscapeLight} alt="" decoding="async" fetchPriority="high" className="size-full object-cover" />
+    <div data-testid={testId} className="measure-hero flex min-h-[220px] flex-col items-start justify-between gap-4 p-5 sm:p-6">
+      {image && <img src={image} alt="" decoding="async" className="measure-hero__img" />}
+      <div className="max-w-[32ch]">
+        <p className="eyebrow">{chip}</p>
+        <Title className="mt-2 text-[clamp(24px,7.4vw,32px)] leading-[1.12] font-bold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto">{title}</Title>
+        {sub && <p className="mt-1.5 text-[15px] text-[#DCE9DF]">{sub}</p>}
+      </div>
+      <Link
+        to={to}
+        data-testid={goTestId}
+        className="inline-flex min-h-12 max-w-full items-center gap-2.5 rounded-pill bg-[#B8F694] px-5 py-2 text-[15px] leading-tight font-semibold text-[#13261A] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#B8F694]"
+      >
+        {go}
+        <ArrowRight size={18} aria-hidden className="shrink-0" />
+      </Link>
     </div>
   )
 }
@@ -65,40 +83,6 @@ export function TodayFocus({ chip, title, sub, extra, to, label, testId, goTestI
         </Link>
       </div>
     </KydonFocus>
-  )
-}
-
-/** Ring links, drei schmale Messzeilen rechts. Keine Beschriftung wird
- * abgeschnitten (R6): die Zeilen brechen kontrolliert um und wachsen in der
- * Höhe; lange Wörter trennen bzw. brechen, statt mit «…» zu enden. */
-export function TodayRingStack({ ring, rows }: {
-  ring: { fraction: number | null; value: string; label: string; to: string; testId: string }
-  rows: { icon: ReactNode; value: ReactNode; label: string; to: string; testId: string }[]
-}) {
-  return (
-    <div className="grid grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] gap-3">
-      <Link to={ring.to} data-testid={ring.testId} data-light="green" data-depth="raised" className="k-glass k-shape-leaf grid place-items-center p-3">
-        <span className="relative grid aspect-square w-[90%] max-w-[220px] place-items-center">
-          <KydonArc fraction={ring.fraction} variant="activity" />
-          {ring.fraction == null && <span aria-hidden className="absolute inset-[3%] rounded-full border-[6px] border-[var(--k-track)]" />}
-          <span className="text-center">
-            <span className="block text-[clamp(28px,8.6vw,36px)] leading-none font-semibold tracking-[-0.03em] tabular-nums text-ink">{ring.value}</span>
-            <span className="mt-1 block text-[14px] text-ink-secondary">{ring.label}</span>
-          </span>
-        </span>
-      </Link>
-      <div className="grid auto-rows-fr gap-2">
-        {rows.map((r, i) => (
-          <Link key={r.testId} to={r.to} data-testid={r.testId} className={cn('k-glass k-tile flex min-h-[58px] items-center gap-2.5 px-3 py-2', i === 0 ? 'k-shape-drop' : '')}>
-            <span aria-hidden className="shrink-0 text-ink-secondary [&_svg]:size-[20px]">{r.icon}</span>
-            <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">
-              <span className="block text-[17px] leading-tight font-semibold tabular-nums text-ink">{r.value}</span>
-              <span className="block text-[12.5px] leading-[1.25] text-ink-secondary">{r.label}</span>
-            </span>
-          </Link>
-        ))}
-      </div>
-    </div>
   )
 }
 

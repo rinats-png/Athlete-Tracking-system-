@@ -621,7 +621,7 @@ function fakeServer(userId: string) {
         const gt = url.searchParams.get('updated_at')?.replace(/^gt\./, '')
         let rows = [...series.values()]
         if (gt) rows = rows.filter((r) => (r.updated_at as string) > gt)
-        if (url.searchParams.get('order')) rows = rows.sort((a, b) => ((a.updated_at as string) < (b.updated_at as string) ? 1 : -1)).slice(0, 1)
+        rows = rows.slice(Number(url.searchParams.get('offset') ?? 0)).slice(0, Number(url.searchParams.get('limit') ?? 1000))
         response = rows
       } else if (method === 'POST') {
         for (const r of req.postDataJSON() as Record<string, unknown>[]) series.set(`${r.athlete_id}|${r.kind}|${r.entry_id}`, { ...r, updated_at: tick() })

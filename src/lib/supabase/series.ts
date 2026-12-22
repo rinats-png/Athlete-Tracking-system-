@@ -235,6 +235,19 @@ export function canonicalJson(value: unknown): string {
   return JSON.stringify(value) ?? 'null'
 }
 
+/** Kurzer Fingerabdruck eines Dokuments (FNV-1a, zweimal 32 Bit, dazu die Länge). */
+export function fingerprint(value: unknown): string {
+  const text = canonicalJson(value)
+  let a = 0x811c9dc5
+  let b = 0x01000193
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i)
+    a = Math.imul(a ^ c, 0x01000193)
+    b = Math.imul(b ^ c, 0x5bd1e995)
+  }
+  return `${text.length.toString(36)}-${(a >>> 0).toString(36)}-${(b >>> 0).toString(36)}`
+}
+
 export function sameDocument(a: unknown, b: unknown): boolean {
   return canonicalJson(a) === canonicalJson(b)
 }
@@ -250,7 +263,9 @@ export function sameDocument(a: unknown, b: unknown): boolean {
  *                 verloren ging (Funkloch, Zeitüberschreitung). Kein
  *                 Konflikt: beide Stände sind gleich, der Zeitstempel wird
  *                 übernommen.
- *  - `conflict` — fremder Stand mit anderem Inhalt: nicht schreiben, melden.
+ *  - `conflict` — fremder Stand mit anderem Inhalt: nicht schreiben. Hat dieses
+ *                 Gerät seit dem letzten Abgleich nichts geändert, übernimmt
+ *                 der Abgleich ihn (sync.ts); sonst wird er gemeldet.
  *  - `update`   — bekannter Stand, lokal geändert: Vergleich-und-Setze.
  */
 export function documentAction(

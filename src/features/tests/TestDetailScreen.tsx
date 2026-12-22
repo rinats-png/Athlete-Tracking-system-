@@ -10,6 +10,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { PersonalComparisonBlock } from '@/features/shared/PersonalComparison'
+import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -242,11 +243,7 @@ export function TestDetailScreen() {
                 <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
                   <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
                 </div>
-                {history.length > points.length && (
-                  <p className="px-2 pt-2 text-[11px] text-ink-muted" data-testid="history-protocol">
-                    {t('historyHome.otherProtocol', { count: history.length - points.length })}
-                  </p>
-                )}
+                <ExcludedNote results={history} comparable={comparable} className="px-2 pt-2 text-[11px] text-ink-muted" />
               </div>
               <Button asChild variant="ghost" size="sm" className="m-2">
                 <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>

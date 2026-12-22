@@ -222,3 +222,18 @@ export const PROTOCOL_V1: Record<string, ProtocolSpec> = {
 export function protocolSpecFor(slug: string): ProtocolSpec | null {
   return PROTOCOL_V1[slug] ?? null
 }
+
+/**
+ * Am Original berichtigte Durchführungen: SJFT (Partner 6 m auseinander),
+ * SWFT (20 s Pause), Anzuggriff (Ellenbogen gebeugt). Ein Ergebnis dieser
+ * Tests gehört nur dann zur berichtigten Anleitung, wenn es diese
+ * Protokollversion trägt. Ohne sie wurde nach der alten gemessen: es bleibt
+ * erhalten, wird aber weder mit neuen Messungen noch mit Referenzen
+ * verglichen (`domain/protocolRevision.ts`). Wird eine Anleitung erneut
+ * berichtigt, steigt hier die Version.
+ */
+export const REVISED_PROTOCOLS: Record<string, string> = {
+  special_judo_fitness_test: '1.1',
+  special_wrestling_fitness_test: '1.1',
+  gi_grip_hang: '1.1',
+}

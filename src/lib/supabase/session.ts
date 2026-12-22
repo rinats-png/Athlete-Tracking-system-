@@ -21,6 +21,16 @@ export function hasStoredSession(): boolean {
   }
 }
 
+/** Der Nutzer aus der gespeicherten Sitzung — ohne Netz, ungeprüft. */
+export function storedUser(): { id: string; email: string } | null {
+  try {
+    const user = (JSON.parse(localStorage.getItem(AUTH_KEY) ?? 'null') as { user?: { id?: unknown; email?: unknown } } | null)?.user
+    return typeof user?.id === 'string' ? { id: user.id, email: typeof user.email === 'string' ? user.email : '' } : null
+  } catch {
+    return null
+  }
+}
+
 /**
  * PASSWORT ZURÜCKSETZEN, ZWEITER TEIL: der Rücksprung aus der Mail.
  *

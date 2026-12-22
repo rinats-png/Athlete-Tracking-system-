@@ -1,6 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Die Performance Journey: der Verlauf als Folge von EREIGNISSEN.
@@ -51,7 +52,7 @@ export function journey(
 
   // Bestwerte: die erste Messung eines Tests ist ein Anfang, kein Rekord.
   const best = new Map<string, number>()
-  for (const result of scored) {
+  for (const result of comparableByProtocol(scored)) {
     const test = getTest(result.testSlug)
     const score = result.score as number
     const previous = best.get(result.testSlug)

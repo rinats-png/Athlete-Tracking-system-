@@ -2,6 +2,7 @@ import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Ist eine Veränderung echt — oder Rauschen?
@@ -164,6 +165,8 @@ export function comparableResults(results: StoredResult[], testSlug: string, dev
       .filter((r) => r.testSlug === testSlug && r.score != null && (r.id === like.id || sameProtocol(r, like)))
       .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   }
+  // Berichtigte Anleitung: neue Messungen verdrängen ältere, auch wenn eine ältere später datiert ist.
+  if (!like) results = comparableByProtocol(results)
   const on = device === undefined ? comparableDevice(results, testSlug) : (device ?? '').trim() || null
   const split = on != null && getTest(testSlug)?.deviceBound === 'critical'
   const series = results

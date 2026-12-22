@@ -11,9 +11,10 @@ import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analyt
 import { buildInsights } from '@/domain/insights'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
+import { ageAt } from '@/domain/age'
 import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
 import { getTest } from '@/data/testCatalog'
-import { ageFromBirthDate, formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
 import { activeFocuses, focusOutcome } from '@/domain/trainingFocus'
 import { formatResultValue } from '@/lib/resultView'
@@ -34,6 +35,7 @@ import { plannedRetests } from '@/domain/reminders'
 import { athleteNames } from '@/domain/athleteName'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { ratingContextOf } from '@/domain/referenceSelection'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
  * Diagnostikbericht.
@@ -120,7 +122,8 @@ export function ReportScreen() {
   const notMeasured = (discipline ? coreSlugs(discipline) : []).filter((slug) => !everMeasured.has(slug))
   const planned = plannedRetests(data.results, reminderSettingsOf(data.profile))
   const nextDate = insights.next.basis === 'planned' ? insights.next.date : (planned[0]?.dueOn ?? insights.next.date)
-  const age = ageFromBirthDate(data.profile.birthDate)
+  // Alter zum Datum auf dem Deckblatt: das Messdatum des Termins, sonst heute.
+  const age = ageAt(data.profile.birthDate, assessment?.performedOn ?? localDay())
 
   /*
    * Laufende Nummer der Abschnitte. Sie wird bei jedem Rendern neu bei null
@@ -375,6 +378,7 @@ export function ReportScreen() {
                   </td>
                   <td className="num">
                     {formatResultValue(result, locale, data.profile.unitSystem)}
+                    {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
                   </td>
                   <td className="num" data-rule={reference?.ruleId}>
                     {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
@@ -513,7 +517,9 @@ export function ReportScreen() {
                   <td className="num">
                     {row.onlyIn
                       ? t(`analysis.onlyIn.${row.onlyIn}`)
-                      : row.changePercent == null
+                      : row.otherProtocol
+                        ? t('analysis.otherProtocol')
+                        : row.changePercent == null
                         ? '—'
                         : `${formatSigned(row.changePercent, locale, 1)} %`}
                   </td>

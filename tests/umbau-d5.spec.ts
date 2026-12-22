@@ -21,12 +21,15 @@ import type { StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
 import type { AxisBasis, RadarAxis } from '../src/types/domain'
 import { resetState } from './helpers'
+import { revisedVersionOf } from '../src/domain/protocolRevision'
+import { VO2_POPULATION, withReference } from './referenceFixture'
 
 /** Umbau D5/D6: gemeinsame Vergleichsgrundlage, gleiches Protokoll, Referenzstand, persönlicher Vergleich. Fiktive Daten. */
 
 const result = (id: string, testSlug: string, date: string, score: number, over: Partial<StoredResult> = {}): StoredResult =>
   ({
     id, testSlug, performedAt: `${date}T09:00:00.000Z`, values: {}, metrics: {}, score,
+    protocol: { version: revisedVersionOf(testSlug), invalidAttempts: [] },
     bodyWeightKg: 75, ageYears: 25, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
     createdAt: `${date}T09:00:00.000Z`, ...over,
   }) as StoredResult
@@ -39,7 +42,12 @@ test.describe('Gemeinsame Grundlage', () => {
   const karate = result('k', 'sprint_10m', '2026-05-01', 1.8, { metrics: { durationSeconds: 1.8 } })
   const mma = result('m', 'countermovement_jump', '2026-04-01', 45, { metrics: { jumpHeightCm: 45 } })
 
-  test('eine Achse mittelt nicht über zwei Gruppen; der andere Test bleibt gezählt', () => {
+  // Zwei erfundene Gruppen auf derselben Achse.
+  const twoGroups = (run: () => void) =>
+    withReference({ testSlug: 'sprint_10m', metricKey: 'durationSeconds', method: 'mean_sd', mean: 1.8, sd: 0.1, disciplineIds: ['karate'], cohortLabel: { de: 'Gruppe A (erfunden)', en: 'A' } }, () =>
+      withReference({ testSlug: 'countermovement_jump', metricKey: 'jumpHeightCm', method: 'mean_sd', mean: 40, sd: 5, disciplineIds: ['mma'], cohortLabel: { de: 'Gruppe B (erfunden)', en: 'B' } }, run))
+
+  test('eine Achse mittelt nicht über zwei Gruppen; der andere Test bleibt gezählt', () => twoGroups(() => {
     const both = ctx(['karate', 'mma'])
     const alone = axis([karate], both, 'power')
     const other = axis([mma], both, 'power')
@@ -51,7 +59,7 @@ test.describe('Gemeinsame Grundlage', () => {
     expect(mixed.otherBasisTests).toBe(1)
     // Die Reihenfolge im Bestand entscheidet nicht.
     expect(axis([mma, karate], both, 'power')).toEqual(mixed)
-  })
+  }))
 
   const basis = (key: string, evidence: AxisBasis['evidence'] = 'published'): AxisBasis => ({ key, cohort: 'athlete', label: { de: key, en: key }, evidence }) as AxisBasis
   const rated = (axisId: string, score: number, b: AxisBasis): RadarAxis =>
@@ -220,7 +228,12 @@ test.describe('Abnahme M1 und M13', () => {
   const cooper = (over: Partial<StoredResult> = {}) =>
     result('c', 'cooper_12min', '2026-11-01', 2800, { values: { distanceM: 2800 }, metrics: { distanceM: 2800, vo2max_ml_kg_min: 51.3 }, ageYears: 28, ...empty, ...over } as unknown as Partial<StoredResult>)
 
-  test('M1: Einordnung, CSV und Radar nennen für jeden Test dieselbe Gruppe wie das Ergebnis', () => {
+  // Die Lage aus der Abnahme: ein Band der eigenen Sportart neben einer Bevölkerung mit Streuung.
+  // Die Quellen selbst sind inzwischen zurückgezogen, die Einträge hier sind erfunden.
+  const abnahme = <T,>(run: () => T): T =>
+    withReference({ testSlug: '*', metricKey: 'vo2max_ml_kg_min', method: 'bands', disciplineIds: ['judo'], ageMax: 120, cohortLabel: { de: 'Judo-Band (erfunden)', en: 'Judo band' }, bands: [{ upTo: 45, label: { de: 'unten', en: 'low' } }, { upTo: 55, label: { de: 'mitte', en: 'mid' } }, { upTo: null, label: { de: 'oben', en: 'high' } }] }, () => withReference(VO2_POPULATION, run))
+
+  test('M1: Einordnung, CSV und Radar nennen für jeden Test dieselbe Gruppe wie das Ergebnis', () => abnahme(() => {
     const sports = [null, ...new Set(REFERENCES.flatMap((e) => e.disciplineIds ?? []))]
     let bands = 0
     for (const definition of TEST_CATALOG) for (const sex of ['male', 'female'] as const) for (const ageYears of [15, 19, 28, 55]) for (const sport of sports) {
@@ -240,25 +253,35 @@ test.describe('Abnahme M1 und M13', () => {
       }
     }
     expect(bands).toBeGreaterThan(0)
-  })
+  }))
 
-  test('M1: Judo, Cooper 2.800 m — Ergebnis, Bericht, Radar und CSV sagen dasselbe', async ({ page }) => {
+  test('M1: Judo, Cooper — kein Ersatzperzentil gegen die Bevölkerung in Radar und CSV', () => abnahme(() => {
     const store = emptyData()
     Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1998-01-01', disciplineId: 'judo' })
     store.athletes[0].results = [cooper()]
     const csv = resultsToCsv(store.athletes[0] as unknown as Parameters<typeof resultsToCsv>[0], 'de')
-    expect(csv).toContain('Judo — Reviewbandbreite')
+    expect(csv).toContain('Judo-Band (erfunden)')
     expect(csv).toContain(',band,')
-    expect(csv).not.toContain('Nicht-athletische')
+    expect(csv).not.toContain('Bevölkerung')
     expect(radarProfile([cooper()], 'population', new Date('2026-12-01'), 'judo', ctx(['judo'])).every((a) => a.score == null)).toBe(true)
+    // Ohne Judo führt die Bevölkerung — auf allen Wegen.
+    expect(radarProfile([cooper()], 'population', new Date('2026-12-01'), null, ctx([])).find((a) => a.axisId === 'endurance')!.basis!.label.de).toBe(VO2_POPULATION.cohortLabel.de)
+  }))
 
-    await seed(page, [cooper()], (data) => { data.athletes[0].profile.disciplineId = 'judo' })
-    await page.goto('/ergebnis/c', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('result-comparison')).toContainText('Judo — Reviewbandbreite')
+  test('M1: SJFT — Ergebnis und Bericht nennen dieselbe Bandregel und Stufe', async ({ page }) => {
+    const sjft = result('s', 'special_judo_fitness_test', '2026-11-01', 13, {
+      values: { totalThrows: 27 }, metrics: { totalThrows: 27, sjft_index: 13 }, ageYears: 28, ...empty,
+      protocol: { ...empty.protocol, version: revisedVersionOf('special_judo_fitness_test') },
+    } as unknown as Partial<StoredResult>)
+    const rating = rateResult(sjft, ctx(['judo']))
+    expect(rating.basis).toBe('band')
+    const group = rating.comparison!.entry.cohortLabel.de
+    await seed(page, [sjft], (data) => { data.athletes[0].profile.disciplineId = 'judo' })
+    await page.goto('/ergebnis/s', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('result-comparison')).toContainText(group)
     await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('report-group-cooper_12min')).toHaveText('Judo — Reviewbandbreite')
-    await expect(page.getByRole('row').filter({ has: page.getByTestId('report-group-cooper_12min') })).toContainText('Gut')
-    await expect(page.locator('main')).not.toContainText('Nicht-athletische Erwachsene')
+    await expect(page.getByTestId('report-group-special_judo_fitness_test')).toHaveText(group)
+    await expect(page.getByRole('row').filter({ has: page.getByTestId('report-group-special_judo_fitness_test') })).toContainText({ weak: 'Schwach', average: 'Durchschnitt', good: 'Gut', very_good: 'Sehr gut', elite: 'Elite' }[rating.level!]!)
   })
 
   test('M13: das Eigenprofil des Trainers zählt im Gruppenrang nicht mit', async ({ page }) => {

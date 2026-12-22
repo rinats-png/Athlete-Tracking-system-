@@ -1,9 +1,11 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
+import { ageAt } from '@/domain/age'
 import { compareToReferences, REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
-import { REFERENCE_VERSION, type ReferenceEntry } from '@/data/referenceModel'
+import { REFERENCE_VERSION, type ReferenceEntry, type WithheldReference } from '@/data/referenceModel'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ScoringDirection, Sex } from '@/types/domain'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
  * Die EINE Auswahl der Referenz — für Ergebnis, Testdetail, Profil, Bericht,
@@ -94,24 +96,6 @@ export function ratingContextOf(profile: {
 }
 
 /**
- * Vollendete Jahre an einem Stichtag. Null bei fehlendem, unvollständigem oder
- * unmöglichem Geburtsdatum (auch: Stichtag vor der Geburt). Wer am 29. Februar
- * geboren ist, wird ausserhalb eines Schaltjahrs am 1. März ein Jahr älter.
- */
-export function ageAt(birthDate: string | null, at: string | Date): number | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(birthDate ?? '')
-  if (!match) return null
-  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])]
-  const born = new Date(Date.UTC(year, month - 1, day))
-  if (born.getUTCMonth() !== month - 1 || born.getUTCDate() !== day) return null
-  const now = new Date(at)
-  if (Number.isNaN(now.getTime())) return null
-  let age = now.getFullYear() - year
-  if (now.getMonth() + 1 < month || (now.getMonth() + 1 === month && now.getDate() < day)) age -= 1
-  return age >= 0 && age <= 120 ? age : null
-}
-
-/**
  * Die Person zum Zeitpunkt der Messung. Mit Geburtsdatum zählt das Alter am
  * Messdatum; ohne gilt das am Ergebnis festgehaltene. Gespeichertes wird nie
  * umgeschrieben.
@@ -124,6 +108,8 @@ export function subjectOf(result: StoredResult, context: RatingContext): Subject
   }
 }
 
+export { ageAt }
+
 // --- Auswahl -----------------------------------------------------------------
 
 export type SelectionReason =
@@ -135,11 +121,19 @@ export type ExclusionReason = 'sex_unknown' | 'age_unknown' | 'sex_mismatch' | '
  *
  *   orientation_only    nur ein Perzentil zur Orientierung (Protokoll weicht ab)
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
+ *   old_protocol        nach einer früheren Anleitung gemessen (protocolRevision.ts)
  *   license_pending     belegte Norm, Nutzung nicht geklärt (etwa CC BY-NC)
+ *   reference_withdrawn der frühere Vergleichswert ist zurückgezogen (Quellenprüfung)
  */
 export type RatingGap =
   | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only'
-  | 'orientation_only' | 'comparison_locked' | 'license_pending'
+  | 'orientation_only' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn'
+
+const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
+  protocol: 'comparison_locked',
+  license: 'license_pending',
+  review: 'reference_withdrawn',
+}
 
 export interface Candidate {
   ruleId: string
@@ -224,7 +218,8 @@ function compareCandidates(keys: string[], disciplineIds: string[]) {
   }
 }
 
-function exclusionOf(entry: ReferenceEntry, subject: SubjectContext): ExclusionReason | null {
+/** Warum eine Referenz nicht zur Person passt; null: sie passt. */
+export function exclusionOf(entry: ReferenceEntry, subject: SubjectContext): ExclusionReason | null {
   if (entry.disciplineIds && !subject.disciplineIds.some((id) => entry.disciplineIds!.includes(id))) {
     return 'discipline_mismatch'
   }
@@ -294,7 +289,7 @@ export function selectReferences(
     if (all.some((c) => c.comparison.entry.orientationOnly)) gap = 'orientation_only'
     else if (all.length) gap = all[0].comparison.entry.method === 'median' ? 'median_only' : 'anchor_only'
     else if (!keys.length) gap = 'no_value'
-    else if (withheld) gap = withheld.reason === 'protocol' ? 'comparison_locked' : 'license_pending'
+    else if (withheld) gap = WITHHELD_GAP[withheld.reason]
     else if (excluded.sex_unknown) gap = 'no_sex'
     else if (excluded.age_unknown) gap = 'no_age'
     else gap = 'no_reference'
@@ -315,6 +310,8 @@ function withheldOf(testSlug: string, keys: string[], subject: SubjectContext) {
 
 /** Auswahl für ein gespeichertes Ergebnis — der gemeinsame Einstieg aller Oberflächen. */
 export function selectForResult(result: StoredResult, context: RatingContext, metricKeys?: string[]): Selection {
+  // Anders durchgeführt als die Referenzen: keine Einordnung, kein Perzentil.
+  if (isOutdatedProtocol(result)) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'old_protocol' }
   return selectReferences(
     result.testSlug,
     { ...result.values, ...result.metrics },

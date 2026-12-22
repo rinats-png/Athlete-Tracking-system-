@@ -74,6 +74,8 @@ export function CsvImportScreen() {
         performedAt: new Date(`${row.day}T12:00:00`).toISOString(),
         values: { [test.primaryMetric]: row.value },
         notes: t('csvImport.noteMarker'),
+        // Nach welcher Anleitung die Datei gemessen wurde, ist unbekannt.
+        protocol: { version: null },
       })
       if (result) count++
     }

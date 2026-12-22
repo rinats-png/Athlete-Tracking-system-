@@ -16,7 +16,9 @@ import { EMPTY_QUERY, queryHistory, type HistoryQuery } from '@/domain/historyQu
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
+import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 export function HistoryScreen() {
   const { t } = useTranslation()
@@ -49,7 +51,6 @@ export function HistoryScreen() {
     // Eine Kurve verbindet nur Messungen unter demselben Protokoll.
     return comparableResults(data.results, activeSlug).map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
   }, [data.results, activeSlug])
-  const left = activeSlug ? data.results.filter((r) => r.testSlug === activeSlug && r.score != null).length - points.length : 0
 
   if (data.results.length === 0) {
     return <EmptyState title={t('history.emptyTitle')} body={t('history.emptyBody')} />
@@ -121,11 +122,7 @@ export function HistoryScreen() {
                   height={220}
                 />
               </div>
-              {left > 0 && (
-                <p className="px-2 pt-2 text-[11px] text-ink-muted" data-testid="history-protocol">
-                  {t('historyHome.otherProtocol', { count: left })}
-                </p>
-              )}
+              <ExcludedNote results={data.results} comparable={comparableResults(data.results, activeSlug ?? '')} className="px-2 pt-2 text-[11px] text-ink-muted" />
             </div>
           </Panel>
         )}
@@ -146,6 +143,7 @@ export function HistoryScreen() {
                     <p className="truncate text-[13px]">{pick(test?.name, locale) ?? result.testSlug}</p>
                     <p className="text-[11px] text-ink-muted">
                       {formatDate(result.performedAt, locale)}
+                      {isOutdatedProtocol(result) && ` · ${t('protocol.outdatedShort')}`}
                     </p>
                   </div>
                   <Button

@@ -1,28 +1,14 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   KYDON — Designsystem (Redesign nach 63461 Hell und 63462 Dunkel)
+   KYDON — Designsystem (Marke 17B, 22.12.2026; löst die Tafeln 63461/63462 ab)
    --------------------------------------------------------------------------
-   Verbindliche Vorlage sind die beiden Referenzbilder in
-   design/redesign/referenzen/ (docs/redesign.md). Die gedruckten Hexwerte
-   der Farbtafeln sind die Grundfarben; Schrift- und Flächenrollen sind
-   daraus abgeleitet und gegen die zusammengesetzten Flächen auf WCAG 2.1 AA
-   gerechnet (contrast.spec.ts misst die gerenderten Rollen):
-
-     Hell  · Sand #F6F4F0, Stone #E7E5E1, Ink #0F172A, Green #16A34A,
-             Amber #F59E0B, Red #EF4444 — perliges Milchglas, warme Schatten.
-     Dunkel· Graphit #1F2126, Mushroom #A89A8E, Gelb #FFC43D, Grün #22C55E,
-             Bordeaux #7A3E4E (nur als lokaler Lichtreflex) — Rauchglas.
-
-   Signalfarben (Green, Gelb) sind auf hellem Glas als Fläche oder Ring
-   erlaubt, nie als einziger Träger einer Aussage: Zahl, Text oder Symbol
-   steht immer dabei. Für Schrift gibt es eigene, dunklere bzw. hellere
-   Rollen (--accent-text, --good, --warning, --critical).
-
-   Formen: Radien 8, 12, 16, 24, 32 px; große Flächen mit eigener Kontur aus
-   skalierten SVG-Pfaden (src/components/kydon/). Tiefe aus ruhigem
-   Farbfeld, mattiertem Glas, schmaler oberer Lichtkante und breitem,
-   schwachem Schatten — kein Neon, keine Dauerglüheffekte.
+   Skandinavisch ruhig: heller Grund mit grünem Lichtschimmer, weiße Karten
+   mit großen Radien und weichem Schatten, Markengrün #16A34A, Limette als
+   Aktionsfläche, eine dunkelgrüne Wertkarte. Dunkel: dieselben Rollen auf
+   tiefem Grüngraphit. Schriftrollen halten WCAG 2.1 AA (contrast.spec.ts
+   misst die gerenderten Werte). Signalfarben sind nie alleiniger Träger
+   einer Aussage: Zahl, Text oder Symbol steht immer dabei.
 
    Rollen stehen vollständig unter :root (Hell als Basis) und in zwei
    Dunkel-Scopes: Systemeinstellung (Media Query) und [data-theme]/
@@ -36,34 +22,43 @@
   --k-green: #16A34A;
   --k-amber: #F59E0B;
   --k-red:   #EF4444;
-  --k-sand:  #F6F4F0;
-  --k-stone: #E7E5E1;
-  --k-ink:   #0F172A;
+  --k-sand: #F4F4EF;
+  --k-stone: #E9EBE5;
+  --k-ink: #212A25;
+
+  /* Dunkelgrüne Wertkarte: in beiden Themes dunkel, eigene Schriftrollen. */
+  --k-deep: #153D30;
+  --k-deep-ink: #FFFFFF;
+  --k-deep-soft: #CFE4D5;
+  --k-deep-accent: #B8F694;
+  /* Gewähltes Segment: in beiden Modi hell mit dunkler Schrift (Vorschau). */
+  --segment-on: #FFFFFF;
+  --segment-on-ink: #212A25;
 
   /* Flächen: Sand als Grund, perliges Weiß als Fläche. */
   --plane:          var(--k-sand);
-  --plane-glow-1:   #FFF9F2;
-  --plane-glow-2:   #E1E9DD;
-  --surface:        #FBFAF7;
+  --plane-glow-1: #F9FAF6;
+  --plane-glow-2: #DCEADA;
+  --surface: #FCFCF9;
   --surface-raised: #FFFFFF;
   --surface-sunken: var(--k-stone);
 
   /* Schrift. */
   --ink:            var(--k-ink);
-  --ink-secondary:  #3E4648;
-  --ink-muted:      #52595E;
+  --ink-secondary: #3F4A43;
+  --ink-muted: #535E57;
 
   /* Linien. */
-  --line:           #DDDAD4;
-  --line-strong:    #787772;
-  --grid:           #DFDCD5;
+  --line: #E1E5DD;
+  --line-strong: #737B74;
+  --grid: #E1E5DD;
 
   /* Aktion: das tiefe Grün trägt Schrift und kontraststarke Flächen, der
      Verlauf zum Blattgrün die Aktionsfläche (--k-action). */
-  --accent-glow:    #9ACF61;
-  --accent:         #1D613A;
+  --accent-glow: #B8F694;
+  --accent: #15603A;
   --accent-ink:     #FFFFFF;
-  --accent-text:    #13542C;
+  --accent-text: #11633A;
   --accent-quiet:   rgb(22 163 74 / 0.10);
   --card-image-opacity: 0.42;
   --focus:          #15532F;
@@ -113,20 +108,20 @@
   --halo-plume-2: rgb(245 158 11 / 0.08);
 
   /* Formrollen der Vorlage. */
-  --k-action: linear-gradient(142deg, #5DAF62, #A1D157);
-  --k-action-ink: #0F2619;
+  --k-action: linear-gradient(142deg, #BEF79C, #B2F08C);
+  --k-action-ink: #13261A;
   --k-signal-ok: var(--k-green);
   --k-signal-note: var(--k-amber);
   --k-signal-error: var(--k-red);
-  --k-ring-1: #4BA757;
-  --k-ring-2: #B0D768;
-  --k-ring-3: #69B389;
-  --k-track: rgb(74 74 64 / 0.095);
-  --k-wave: #82BE59;
-  --k-halo: #E6EBA6;
+  --k-ring-1: #1F9A58;
+  --k-ring-2: #74C58A;
+  --k-ring-3: #15603A;
+  --k-track: rgb(40 62 46 / 0.09);
+  --k-wave: #5FB57A;
+  --k-halo: #B8F694;
   --k-opacity: 0.48;
-  --k-field: linear-gradient(155deg, #F9F6F2 7%, #F2EDE8 44%, #E9E8E2 73%, #F6F4F0);
-  --k-glaze: linear-gradient(145deg, rgb(255 255 255 / 0.83), rgb(255 255 255 / 0.48) 69%, rgb(236 236 225 / 0.60));
+  --k-field: linear-gradient(180deg, #F4F4EF, #F4F4EF);
+  --k-glaze: linear-gradient(145deg, rgb(255 255 255 / 0.92), rgb(252 253 250 / 0.84));
   /* Material (R6): mehrere Schichten statt einer Glasur.
        fill   — Verlauf innerhalb der Karte (oben heller, unten wärmer)
        sheen  — lokale Lichtquelle oben links, läuft früh aus
@@ -135,29 +130,29 @@
                 Flanken fast null, unten rechts ein schwacher Gegenreflex
        inner  — innerer Reflex oben, Tiefe unten (eingelassene Schattenkante)
      Kein gleichmäßig weißer Rahmen, kein Leuchten nach außen. */
-  --k-fill: linear-gradient(162deg, rgb(255 255 255 / 0.84) 0%, rgb(255 255 255 / 0.60) 48%, rgb(246 243 236 / 0.70) 100%);
-  --k-fill-raised: linear-gradient(162deg, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.80) 50%, rgb(249 247 242 / 0.86) 100%);
-  --k-fill-focus: linear-gradient(178deg, rgb(255 255 255 / 0.40) 0%, rgb(255 255 255 / 0.66) 42%, rgb(250 248 243 / 0.84) 100%);
-  --k-sheen: radial-gradient(120% 85% at 4% -8%, rgb(255 255 255 / 0.80), rgb(255 255 255 / 0) 55%);
-  --k-tint: radial-gradient(95% 80% at 96% 112%, rgb(154 207 97 / 0.20), rgb(154 207 97 / 0) 68%);
-  --k-tint-warm: radial-gradient(90% 75% at 100% -10%, rgb(255 227 188 / 0.45), rgb(255 227 188 / 0) 62%);
+  --k-fill: linear-gradient(180deg, rgb(255 255 255 / 0.94), rgb(254 254 251 / 0.90));
+  --k-fill-raised: linear-gradient(180deg, rgb(255 255 255 / 0.99), rgb(255 255 253 / 0.96));
+  --k-fill-focus: linear-gradient(180deg, rgb(255 255 255 / 0.90), rgb(253 254 251 / 0.94));
+  --k-sheen: linear-gradient(transparent, transparent);
+  --k-tint: radial-gradient(95% 80% at 96% 112%, rgb(22 163 74 / 0.09), rgb(22 163 74 / 0) 68%);
+  --k-tint-warm: radial-gradient(90% 75% at 100% -10%, rgb(220 234 218 / 0.55), rgb(220 234 218 / 0) 62%);
   /* R7: EINE Kontur. Die Lichtkante trägt allein die Oberkante (keine zweite
      1-px-Innenlinie mehr in --k-inner); unten rechts nur ein Hauch. */
-  --k-rim: linear-gradient(158deg, rgb(255 255 255 / 0.86) 0%, rgb(255 255 255 / 0.40) 16%, rgb(255 255 255 / 0) 42%, rgb(255 255 255 / 0) 72%, rgb(255 255 255 / 0.22) 100%);
+  --k-rim: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.3));
   --k-rim-stop-1: rgb(255 255 255 / 1);
   --k-rim-stop-2: rgb(255 255 255 / 0.10);
-  --k-inner: inset 0 -18px 30px -24px rgb(var(--shadow-hue) / 0.34);
-  --k-shade: rgb(92 80 60 / 0.20);
-  --k-veil: rgb(246 244 240 / 0.66);
-  --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(255 214 160 / 0.30), transparent 62%), radial-gradient(60% 80% at 70% 100%, rgb(154 207 97 / 0.22), transparent 70%), linear-gradient(135deg, #24312A, #17221D 55%, #1C2521);
-  --k-veil-top: rgb(246 244 240 / 0.38);
-  --k-solid: #F9F8F5;
-  --k-cover: rgb(252 250 245 / 0.93);
+  --k-inner: inset 0 0 0 0 transparent;
+  --k-shade: rgb(30 55 40 / 0.16);
+  --k-veil: rgb(244 244 239 / 0.66);
+  --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.16), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+  --k-veil-top: rgb(244 244 239 / 0.38);
+  --k-solid: #FDFDFB;
+  --k-cover: rgb(253 254 251 / 0.94);
   --k-image-ink: #FFFFFF;
   --k-glass-blur: 16px;
   --k-gap: 12px;
   --k-gutter: clamp(18px, 5vw, 24px);
-  --k-scale: 0.085;
+  --k-scale: 0.055;
   --k-reflex: transparent;
   /* Vier-Kachel-Marke (R8): Graphit mit grüner Akzentkachel. */
   --k-logo: #2A2E35;
@@ -171,14 +166,12 @@
   --k-ridge-lit: #F4CF9F;
 
   /* Hintergrund: ruhiger, durchgehender Lichtverlauf. */
-  --atmo:
-    radial-gradient(120% 60% at 85% -10%, rgb(255 249 242 / 0.95), transparent 65%),
-    radial-gradient(90% 50% at 0% 100%, rgb(225 233 221 / 0.85), transparent 70%),
+  --atmo: radial-gradient(110% 46% at 100% 0%, rgb(214 232 211 / 0.85), transparent 70%),
     var(--k-field);
 
   /* Die schwebende Navigation hält sich aus dem Fluss; die Hülle reserviert
      ihren Platz über genau diesen Wert. */
-  --bottom-nav-h: 104px;
+  --bottom-nav-h: 76px;
 
   /* Radien: 8, 12, 16, 24, 32. */
   --radius-xs:    8px;
@@ -192,7 +185,7 @@
   /* Schatten: warm getönt, drei Stufen. Jede Stufe ist räumlich gebaut:
      eine enge Kontaktschattenkante, ein mittlerer Körperschatten und ein
      breiter, nach unten versetzter Umgebungsschatten (R6). */
-  --shadow-hue: 42 37 29;
+  --shadow-hue: 35 52 40;
   --elev-1:
     0 1px 2px rgb(var(--shadow-hue) / calc(var(--k-scale) * 0.35)),
     0 6px 16px -6px rgb(var(--shadow-hue) / var(--k-scale)),
@@ -218,97 +211,93 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --k-bordeaux: #7A3E4E;
-    --k-graphite: #1F2126;
-    --k-mushroom: #A89A8E;
-    --k-yellow: #FFC43D;
+    --k-deep: #17382B;
+    --k-graphite: #101813;
     --k-green: #22C55E;
     --plane: var(--k-graphite);
-    --plane-glow-1: #2B3033;
-    --plane-glow-2: #1A2825;
-    --surface: #272C30;
-    --surface-raised: #303539;
-    --surface-sunken: #1B1F22;
-    --ink: #F6F4F0;
-    --ink-secondary: #E7E5E1;
-    --ink-muted: #C7C7C4;
-    --line: #474D4E;
-    --line-strong: #8E9893;
-    --grid: #353E40;
-    --accent: var(--k-yellow);
-    --accent-ink: #1F2126;
-    --accent-glow: #FFDA76;
-    --accent-text: #FFCF62;
-    --accent-quiet: rgb(255 196 61 / 0.11);
+    --plane-glow-1: #1C2B22;
+    --plane-glow-2: #12251A;
+    --surface: #17211B;
+    --surface-raised: #202D25;
+    --surface-sunken: #0B110D;
+    --ink: #F1F4EF;
+    --ink-secondary: #D8E0DA;
+    --ink-muted: #ADBAB1;
+    --line: #2E3D33;
+    --line-strong: #7F9085;
+    --grid: #26342B;
+    --accent: #B8F694;
+    --accent-ink: #10251A;
+    --accent-glow: #D3FBBC;
+    --accent-text: #ABEB8A;
+    --accent-quiet: rgb(184 246 148 / 0.12);
     --card-image-opacity: 0.62;
-    --focus: #FFD564;
+    --focus: #C6F8A8;
     --brand-bridge: #9ACA65;
-    --series-1: #5FD281;
-    --series-2: #FFC43D;
-    --series-3: #F49BAD;
-    --reference: #C7C7C4;
-    --good: var(--k-green);
-    --warning: #E7AA32;
-    --critical: #FF9896;
+    --series-1: #6FD391;
+    --series-2: #E9B45C;
+    --series-3: #EFA3AE;
+    --reference: #ADBAB1;
+    --good: #6FD391;
+    --warning: #E9B45C;
+    --critical: #FF9E96;
     --delta-up: var(--good);
     --delta-down: var(--critical);
-    --glass: rgb(39 44 48 / 0.68);
-    --glass-strong: rgb(43 48 52 / 0.90);
-    --glass-border: rgb(238 244 239 / 0.12);
-    --glass-edge: rgb(255 252 241 / 0.27);
+    --glass: rgb(27 38 31 / 0.82);
+    --glass-strong: rgb(32 45 37 / 0.94);
+    --glass-border: rgb(225 244 230 / 0.10);
+    --glass-edge: rgb(235 255 238 / 0.14);
     --card: var(--glass);
     --card-raised: var(--glass-strong);
     --card-border: var(--glass-border);
-    --glow: rgb(255 196 61 / 0.16);
+    --glow: rgb(184 246 148 / 0.16);
     --headline-glow: transparent;
     --headline-glow-strong: transparent;
     --halo-plume-1: rgb(34 197 94 / 0.14);
-    --halo-plume-2: rgb(122 62 78 / 0.18);
-    --k-action: linear-gradient(142deg, #FFDC65, #FFC43D 60%, #EFA91F);
-    --k-action-ink: #1F2126;
+    --halo-plume-2: rgb(184 246 148 / 0.08);
+    --k-action: linear-gradient(142deg, #C3F8A3, #B2F08C);
+    --k-action-ink: #10251A;
     --k-signal-ok: var(--k-green);
-    --k-signal-note: var(--k-yellow);
+    --k-signal-note: #E9B45C;
     --k-signal-error: #EF4444;
-    --k-ring-1: #FFDA5E;
-    --k-ring-2: #F5BB32;
+    --k-ring-1: #B8F694;
+    --k-ring-2: #6FD391;
     --k-ring-3: #22C55E;
-    --k-track: rgb(247 251 248 / 0.10);
+    --k-track: rgb(240 250 242 / 0.10);
     --k-wave: #23BB58;
-    --k-halo: #A6D17B;
+    --k-halo: #B8F694;
     --k-opacity: 0.56;
-    --k-field: radial-gradient(93% 59% at 87% 48%, rgb(26 92 64 / 0.18), transparent 80%), linear-gradient(150deg, #2A2F35, #1F2126 45%, #18201F 72%, #202328);
-    --k-glaze: linear-gradient(149deg, rgb(240 239 231 / 0.15), rgb(159 170 169 / 0.07) 58%, rgb(255 255 255 / 0.08)), rgb(30 34 37 / 0.57);
-    --k-fill: linear-gradient(162deg, rgb(255 255 255 / 0.085) 0%, rgb(255 255 255 / 0.03) 46%, rgb(255 255 255 / 0.05) 100%), rgb(31 35 39 / 0.62);
-    --k-fill-raised: linear-gradient(162deg, rgb(255 255 255 / 0.11) 0%, rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.06) 100%), rgb(38 43 47 / 0.84);
-    --k-fill-focus: linear-gradient(176deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0.035) 40%, rgb(255 255 255 / 0.03) 100%), linear-gradient(180deg, rgb(30 33 37 / 0.30), rgb(27 30 34 / 0.62) 55%, rgb(25 28 31 / 0.80));
-    --k-sheen: radial-gradient(115% 85% at 6% -12%, rgb(255 244 226 / 0.11), rgb(255 244 226 / 0) 56%);
-    --k-tint: radial-gradient(100% 90% at 0% 115%, rgb(34 197 94 / 0.30), rgb(34 197 94 / 0.08) 45%, rgb(34 197 94 / 0) 72%);
-    --k-tint-warm: radial-gradient(90% 80% at 100% -10%, rgb(122 62 78 / 0.30), rgb(122 62 78 / 0) 64%);
-    --k-rim: linear-gradient(158deg, rgb(255 250 238 / 0.32) 0%, rgb(255 250 238 / 0.10) 20%, rgb(255 250 238 / 0) 48%, rgb(255 250 238 / 0) 72%, rgb(255 250 238 / 0.07) 100%);
-    --k-rim-stop-1: rgb(255 250 238 / 0.55);
-    --k-rim-stop-2: rgb(255 250 238 / 0.04);
-    --k-inner: inset 0 -20px 32px -26px rgb(0 0 0 / 0.60);
+    --k-field: linear-gradient(180deg, #101813, #101813);
+    --k-glaze: linear-gradient(149deg, rgb(240 250 242 / 0.08), rgb(240 250 242 / 0.03)), rgb(24 34 28 / 0.70);
+    --k-fill: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.025)), rgb(24 34 28 / 0.86);
+    --k-fill-raised: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.035)), rgb(30 43 35 / 0.94);
+    --k-fill-focus: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03)), rgb(23 34 27 / 0.86);
+    --k-sheen: linear-gradient(transparent, transparent);
+    --k-tint: radial-gradient(100% 90% at 0% 115%, rgb(34 197 94 / 0.22), rgb(34 197 94 / 0) 72%);
+    --k-tint-warm: radial-gradient(90% 80% at 100% -10%, rgb(184 246 148 / 0.09), rgb(184 246 148 / 0) 64%);
+    --k-rim: linear-gradient(180deg, rgb(235 255 238 / 0.14), rgb(235 255 238 / 0.04));
+    --k-rim-stop-1: rgb(235 255 238 / 0.35);
+    --k-rim-stop-2: rgb(235 255 238 / 0.04);
+    --k-inner: inset 0 0 0 0 transparent;
     --k-shade: rgb(0 0 0 / 0.55);
-    --k-veil: rgb(22 24 28 / 0.58);
-    --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(255 196 61 / 0.14), transparent 60%), radial-gradient(60% 80% at 70% 100%, rgb(34 197 94 / 0.16), transparent 70%), linear-gradient(135deg, #2A2E33, #1B1E22 55%, #202326);
-    --k-veil-top: rgb(22 24 28 / 0.42);
-    --k-solid: #292F32;
-    --k-cover: rgb(29 34 38 / 0.92);
+    --k-veil: rgb(12 19 15 / 0.58);
+    --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.12), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+    --k-veil-top: rgb(12 19 15 / 0.42);
+    --k-solid: #1A251E;
+    --k-cover: rgb(20 29 23 / 0.93);
     --k-image-ink: #FFFFFF;
-    --k-scale: 0.23;
-    --k-reflex: rgb(122 62 78 / 0.55);
-  --k-logo: #C9CDD2;
-  --k-logo-accent: #E6D8BE;
-  --k-sky-1: #2E2D30;
-  --k-sky-2: #25262B;
-  --k-sun: #B9784D;
-  --k-ridge-1: #3D3634;
-  --k-ridge-2: #1F2126;
-  --k-ridge-lit: #D08A57;
-    --shadow-hue: 7 10 12;
-    --atmo:
-      radial-gradient(110% 55% at 80% -8%, rgb(168 154 142 / 0.16), transparent 65%),
-      radial-gradient(80% 45% at 10% 100%, rgb(26 92 64 / 0.20), transparent 70%),
+    --k-scale: 0.22;
+    --k-reflex: transparent;
+  --k-logo: #F1F4EF;
+  --k-logo-accent: #16A34A;
+  --k-sky-1: #16231B;
+  --k-sky-2: #101813;
+  --k-sun: #2C5238;
+  --k-ridge-1: #22332A;
+  --k-ridge-2: #101813;
+  --k-ridge-lit: #3F7A52;
+    --shadow-hue: 3 9 6;
+    --atmo: radial-gradient(110% 46% at 100% 0%, rgb(40 92 62 / 0.30), transparent 70%),
       var(--k-field);
   }
 }
@@ -316,98 +305,94 @@
 :root[data-theme="dark"],
 .scope-dark {
   color-scheme: dark;
-  --k-bordeaux: #7A3E4E;
-  --k-graphite: #1F2126;
-  --k-mushroom: #A89A8E;
-  --k-yellow: #FFC43D;
+  --k-deep: #17382B;
+  --k-graphite: #101813;
   --k-green: #22C55E;
   --plane: var(--k-graphite);
-  --plane-glow-1: #2B3033;
-  --plane-glow-2: #1A2825;
-  --surface: #272C30;
-  --surface-raised: #303539;
-  --surface-sunken: #1B1F22;
-  --ink: #F6F4F0;
-  --ink-secondary: #E7E5E1;
-  --ink-muted: #C7C7C4;
-  --line: #474D4E;
-  --line-strong: #8E9893;
-  --grid: #353E40;
-  --accent: var(--k-yellow);
-  --accent-ink: #1F2126;
-  --accent-glow: #FFDA76;
-  --accent-text: #FFCF62;
-  --accent-quiet: rgb(255 196 61 / 0.11);
+  --plane-glow-1: #1C2B22;
+  --plane-glow-2: #12251A;
+  --surface: #17211B;
+  --surface-raised: #202D25;
+  --surface-sunken: #0B110D;
+  --ink: #F1F4EF;
+  --ink-secondary: #D8E0DA;
+  --ink-muted: #ADBAB1;
+  --line: #2E3D33;
+  --line-strong: #7F9085;
+  --grid: #26342B;
+  --accent: #B8F694;
+  --accent-ink: #10251A;
+  --accent-glow: #D3FBBC;
+  --accent-text: #ABEB8A;
+  --accent-quiet: rgb(184 246 148 / 0.12);
   --card-image-opacity: 0.62;
-  --focus: #FFD564;
+  --focus: #C6F8A8;
   --brand-bridge: #9ACA65;
-  --series-1: #5FD281;
-  --series-2: #FFC43D;
-  --series-3: #F49BAD;
-  --reference: #C7C7C4;
-  --good: var(--k-green);
-  --warning: #E7AA32;
-  --critical: #FF9896;
+  --series-1: #6FD391;
+  --series-2: #E9B45C;
+  --series-3: #EFA3AE;
+  --reference: #ADBAB1;
+  --good: #6FD391;
+  --warning: #E9B45C;
+  --critical: #FF9E96;
   --delta-up: var(--good);
   --delta-down: var(--critical);
-  --glass: rgb(39 44 48 / 0.68);
-  --glass-strong: rgb(43 48 52 / 0.90);
-  --glass-border: rgb(238 244 239 / 0.12);
-  --glass-edge: rgb(255 252 241 / 0.27);
+  --glass: rgb(27 38 31 / 0.82);
+  --glass-strong: rgb(32 45 37 / 0.94);
+  --glass-border: rgb(225 244 230 / 0.10);
+  --glass-edge: rgb(235 255 238 / 0.14);
   --card: var(--glass);
   --card-raised: var(--glass-strong);
   --card-border: var(--glass-border);
-  --glow: rgb(255 196 61 / 0.16);
+  --glow: rgb(184 246 148 / 0.16);
   --headline-glow: transparent;
   --headline-glow-strong: transparent;
   --halo-plume-1: rgb(34 197 94 / 0.14);
-  --halo-plume-2: rgb(122 62 78 / 0.18);
-  --k-action: linear-gradient(142deg, #FFDC65, #FFC43D 60%, #EFA91F);
-  --k-action-ink: #1F2126;
+  --halo-plume-2: rgb(184 246 148 / 0.08);
+  --k-action: linear-gradient(142deg, #C3F8A3, #B2F08C);
+  --k-action-ink: #10251A;
   --k-signal-ok: var(--k-green);
-  --k-signal-note: var(--k-yellow);
+  --k-signal-note: #E9B45C;
   --k-signal-error: #EF4444;
-  --k-ring-1: #FFDA5E;
-  --k-ring-2: #F5BB32;
+  --k-ring-1: #B8F694;
+  --k-ring-2: #6FD391;
   --k-ring-3: #22C55E;
-  --k-track: rgb(247 251 248 / 0.10);
+  --k-track: rgb(240 250 242 / 0.10);
   --k-wave: #23BB58;
-  --k-halo: #A6D17B;
+  --k-halo: #B8F694;
   --k-opacity: 0.56;
-  --k-field: radial-gradient(93% 59% at 87% 48%, rgb(26 92 64 / 0.18), transparent 80%), linear-gradient(150deg, #2A2F35, #1F2126 45%, #18201F 72%, #202328);
-  --k-glaze: linear-gradient(149deg, rgb(240 239 231 / 0.15), rgb(159 170 169 / 0.07) 58%, rgb(255 255 255 / 0.08)), rgb(30 34 37 / 0.57);
-  --k-fill: linear-gradient(162deg, rgb(255 255 255 / 0.085) 0%, rgb(255 255 255 / 0.03) 46%, rgb(255 255 255 / 0.05) 100%), rgb(31 35 39 / 0.62);
-  --k-fill-raised: linear-gradient(162deg, rgb(255 255 255 / 0.11) 0%, rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.06) 100%), rgb(38 43 47 / 0.84);
-  --k-fill-focus: linear-gradient(176deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0.035) 40%, rgb(255 255 255 / 0.03) 100%), linear-gradient(180deg, rgb(30 33 37 / 0.30), rgb(27 30 34 / 0.62) 55%, rgb(25 28 31 / 0.80));
-  --k-sheen: radial-gradient(115% 85% at 6% -12%, rgb(255 244 226 / 0.11), rgb(255 244 226 / 0) 56%);
-  --k-tint: radial-gradient(100% 90% at 0% 115%, rgb(34 197 94 / 0.30), rgb(34 197 94 / 0.08) 45%, rgb(34 197 94 / 0) 72%);
-  --k-tint-warm: radial-gradient(90% 80% at 100% -10%, rgb(122 62 78 / 0.30), rgb(122 62 78 / 0) 64%);
-  --k-rim: linear-gradient(158deg, rgb(255 250 238 / 0.32) 0%, rgb(255 250 238 / 0.10) 20%, rgb(255 250 238 / 0) 48%, rgb(255 250 238 / 0) 72%, rgb(255 250 238 / 0.07) 100%);
-  --k-rim-stop-1: rgb(255 250 238 / 0.55);
-  --k-rim-stop-2: rgb(255 250 238 / 0.04);
-  --k-inner: inset 0 -20px 32px -26px rgb(0 0 0 / 0.60);
+  --k-field: linear-gradient(180deg, #101813, #101813);
+  --k-glaze: linear-gradient(149deg, rgb(240 250 242 / 0.08), rgb(240 250 242 / 0.03)), rgb(24 34 28 / 0.70);
+  --k-fill: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.025)), rgb(24 34 28 / 0.86);
+  --k-fill-raised: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.035)), rgb(30 43 35 / 0.94);
+  --k-fill-focus: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03)), rgb(23 34 27 / 0.86);
+  --k-sheen: linear-gradient(transparent, transparent);
+  --k-tint: radial-gradient(100% 90% at 0% 115%, rgb(34 197 94 / 0.22), rgb(34 197 94 / 0) 72%);
+  --k-tint-warm: radial-gradient(90% 80% at 100% -10%, rgb(184 246 148 / 0.09), rgb(184 246 148 / 0) 64%);
+  --k-rim: linear-gradient(180deg, rgb(235 255 238 / 0.14), rgb(235 255 238 / 0.04));
+  --k-rim-stop-1: rgb(235 255 238 / 0.35);
+  --k-rim-stop-2: rgb(235 255 238 / 0.04);
+  --k-inner: inset 0 0 0 0 transparent;
   --k-shade: rgb(0 0 0 / 0.55);
-    --k-veil: rgb(22 24 28 / 0.58);
-    --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(255 196 61 / 0.14), transparent 60%), radial-gradient(60% 80% at 70% 100%, rgb(34 197 94 / 0.16), transparent 70%), linear-gradient(135deg, #2A2E33, #1B1E22 55%, #202326);
-    --k-veil-top: rgb(22 24 28 / 0.42);
-  --k-solid: #292F32;
-  --k-cover: rgb(29 34 38 / 0.92);
+    --k-veil: rgb(12 19 15 / 0.58);
+    --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.12), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+    --k-veil-top: rgb(12 19 15 / 0.42);
+  --k-solid: #1A251E;
+  --k-cover: rgb(20 29 23 / 0.93);
   --k-image-ink: #FFFFFF;
-  --k-scale: 0.23;
-  --k-reflex: rgb(122 62 78 / 0.55);
-  --k-logo: #C9CDD2;
-  --k-logo-accent: #E6D8BE;
-  --k-sky-1: #2E2D30;
-  --k-sky-2: #25262B;
-  --k-sun: #B9784D;
-  --k-ridge-1: #3D3634;
-  --k-ridge-2: #1F2126;
-  --k-ridge-lit: #D08A57;
-  --shadow-hue: 7 10 12;
-  --atmo:
-    radial-gradient(110% 55% at 80% -8%, rgb(168 154 142 / 0.16), transparent 65%),
-    radial-gradient(80% 45% at 10% 100%, rgb(26 92 64 / 0.20), transparent 70%),
-    var(--k-field);
+  --k-scale: 0.22;
+  --k-reflex: transparent;
+  --k-logo: #F1F4EF;
+  --k-logo-accent: #16A34A;
+  --k-sky-1: #16231B;
+  --k-sky-2: #101813;
+  --k-sun: #2C5238;
+  --k-ridge-1: #22332A;
+  --k-ridge-2: #101813;
+  --k-ridge-lit: #3F7A52;
+  --shadow-hue: 3 9 6;
+  --atmo: radial-gradient(110% 46% at 100% 0%, rgb(40 92 62 / 0.30), transparent 70%),
+      var(--k-field);
 }
 
 /* Tailwind-Utilities aus denselben Rollen ableiten, damit es genau eine
@@ -512,6 +497,82 @@ body {
   letter-spacing: 0.01em;
   color: var(--ink-secondary);
 }
+
+/* Kennung über dem Seitentitel und über Wertkarten (Vorschau 17B):
+   gesperrte Versalien, leise grün. */
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--eyebrow-ink, color-mix(in oklab, var(--accent-text) 62%, var(--ink-muted)));
+  overflow-wrap: anywhere;
+}
+
+/* Dunkelgrüne Wertkarte (Vorschau 17B «Dein Ergebnis»): in beiden Themes dunkel. */
+.deep-card {
+  --eyebrow-ink: var(--k-deep-accent);
+  background: var(--k-deep);
+  color: var(--k-deep-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elev-2);
+}
+@media (forced-colors: active) { .deep-card { border: 1px solid CanvasText; } }
+
+/* Hauptkarte der Übersicht (Vorschau 17B): Testbild rechts, Schleier von
+   links, Schrift immer hell — auch ohne Bild (offline) lesbar. */
+.measure-hero {
+  --eyebrow-ink: var(--k-deep-accent);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background: var(--k-photo-base);
+  border-radius: var(--radius-hero);
+  box-shadow: var(--elev-2);
+}
+.measure-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 40%;
+  z-index: -2;
+  pointer-events: none;
+}
+.measure-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, rgb(7 18 13 / 0.88) 18%, rgb(7 18 13 / 0.62) 55%, rgb(7 18 13 / 0.18));
+  pointer-events: none;
+}
+@media (forced-colors: active) { .measure-hero { border: 1px solid CanvasText; } .measure-hero__img, .measure-hero::before { display: none; } }
+
+/* Perzentil-Band (Vorschau 17B «Dein Vergleich»): Verlauf hell → Markengrün,
+   der Wert als Ring darauf; die Zahl steht immer als Text daneben. */
+.percentile-track {
+  position: relative;
+  height: 9px;
+  margin-inline: 9px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--k-green) 14%, var(--surface-sunken)), color-mix(in oklab, var(--k-green) 55%, var(--surface-sunken)) 55%, color-mix(in oklab, var(--k-green) 70%, #0c3b25));
+}
+.percentile-track__mark {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  translate: -50% -50%;
+  border-radius: var(--radius-pill);
+  border: 4px solid var(--surface-raised);
+  background: var(--accent-text);
+  box-shadow: 0 0 0 2px var(--accent-text);
+}
+@media (forced-colors: active) { .percentile-track { border: 1px solid CanvasText; } .percentile-track__mark { background: CanvasText; } }
 
 /* Messwerte. Tabellenziffern, damit Spalten und Verläufe nicht springen. */
 .readout {
@@ -1167,41 +1228,13 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 .exdb-rail::-webkit-scrollbar { display:none; }
 .exdb-rail > * { scroll-snap-align:start; }
 
-/* Lupen-Dock (BottomNav): seitlich scrollbar, ohne sichtbaren Balken. */
+/* Fußleiste (Vorschau 17B): flache, deckende Fläche über die ganze Breite,
+   eine Haarlinie nach oben. */
 .nav-glass {
-  /* Schwebendes Dock (63461/63462): helles bzw. rauchiges Glas, Lichtkante
-     oben, räumlicher Schatten. Deckend genug, dass Inhalt darunter die
-     Symbole nicht stört. Der Weichzeichner liegt auf ::before (Regel in der
-     Ebene components), nicht auf dem Element: so bleibt das Dock kein
-     Bezugsrahmen für fest positionierte Kinder. */
-  position: relative;
-  isolation: isolate;
-  background: transparent;
-  border: 0;
-  box-shadow: var(--k-inner), var(--elev-2);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
 }
-.nav-glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--k-sheen), var(--glass-strong);
-  pointer-events: none;
-}
-.nav-glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: var(--k-rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-@media (prefers-reduced-transparency: reduce) { .nav-glass::before { background: var(--k-solid); } }
+@media (prefers-reduced-transparency: reduce) { .nav-glass { background: var(--k-solid); } }
 
 /* ==========================================================================
    Formen des Redesigns (63461/63462): Glas, geschwungene Fokusfläche, Ring,
@@ -1239,7 +1272,7 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 /* Reihenfolge: Präfix zuerst. Der Minifier fasst beide Angaben mit var()
    zu EINER zusammen und behält die letzte — stünde -webkit- hinten, bliebe
    Chromium ohne Weichzeichner. */
-.k-glass[data-frost]::before,.k-sculpt::before,.nav-glass::before { -webkit-backdrop-filter:blur(var(--k-glass-blur)) saturate(118%); backdrop-filter:blur(var(--k-glass-blur)) saturate(118%); }
+.k-glass[data-frost]::before,.k-sculpt::before { -webkit-backdrop-filter:blur(var(--k-glass-blur)) saturate(118%); backdrop-filter:blur(var(--k-glass-blur)) saturate(118%); }
 /* Geschwungene Fläche (KydonSculpt/KydonFocus): Kontur als clip-path auf
    ::before, nie auf dem Element (clip-path beschnitte sonst auch Fokusring
    und fest positionierte Kinder). Schatten und Lichtkante zeichnet das
@@ -1282,7 +1315,7 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 }
 @media (prefers-reduced-transparency:reduce) {
   .k-glass,.k-chip { background:var(--k-solid); }
-  .k-glass[data-frost]::before,.k-sculpt::before,.nav-glass::before { -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--k-solid); }
+  .k-glass[data-frost]::before,.k-sculpt::before { -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--k-solid); }
 }
 @media (prefers-reduced-motion:reduce) {
   .k-glass,.k-action,.k-ring,.k-curve { transition:none; animation:none; }
@@ -1299,17 +1332,12 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
    allgemeinen .k-sculpt. */
 .today-focus { padding: 22px 22px 20px 22px; }
 
-/* Landschaftsfoto hinter der Begrüßung (R6). Läuft nach unten über eine
-   Maske in den Grund aus — ohne Kante zur Atmosphäre darunter; der Schleier
-   links hält die Begrüßung in beiden Modi lesbar. Ab sm reicht das Foto
-   seitlich weich aus, damit es auf breiten Flächen nicht als Kasten steht. */
-.today-landscape { block-size: clamp(470px, 128vw, 540px); }
-.today-landscape, .k-photo-band {
+/* Fotoband: läuft nach unten über eine Maske in den Grund aus. */
+.k-photo-band {
   -webkit-mask-image: linear-gradient(180deg, #000 50%, rgb(0 0 0 / 0.55) 74%, transparent 97%);
   mask-image: linear-gradient(180deg, #000 50%, rgb(0 0 0 / 0.55) 74%, transparent 97%);
 }
-.today-landscape img { object-position: 74% 30%; }
-.today-landscape::after, .k-photo-band::after {
+.k-photo-band::after {
   content: ""; position: absolute; inset: 0;
   background:
     linear-gradient(180deg, var(--k-veil-top), transparent 24%),

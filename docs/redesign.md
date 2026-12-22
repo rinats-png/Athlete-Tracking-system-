@@ -1,5 +1,10 @@
 # Redesign nach 63461 (Hell) und 63462 (Dunkel) — Wiederanlaufstand
 
+> **22.12.2026 — Marke 17B:** Farben, Marke, Kopf, Fußleiste, Übersicht und
+> Leistungsprofil folgen den Produktvorschauen der Marke 17B (`src/styles/theme.css`,
+> Originale in `src/assets/brand/`). Wo die Tafeln 63461/63462 unten abweichen
+> (Farbwerte, Vier-Kachel-Logo, schwebendes Dock, Landschaftsfoto, Ring), gilt 17B.
+
 Auftrag: `KYDON-Redesign.zip` aus dem Drive-Ordner des Auftraggebers
 (`KYDON-Claude-Auftrag.md`, `Bereiche.md`, `GitHub-Auswahl.md`). Die beiden
 Referenzbilder sind die verbindliche Sollvorgabe und liegen unverändert unter

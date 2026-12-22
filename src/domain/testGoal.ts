@@ -1,6 +1,7 @@
 import { comparableResults } from '@/domain/change'
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Der selbst gesetzte Zielwert eines Tests.
@@ -81,7 +82,7 @@ export function goalLooksReversed(
   goal: number,
 ): boolean {
   const test = getTest(testSlug)
-  const latest = results
+  const latest = comparableByProtocol(results)
     .filter((r) => r.testSlug === testSlug && r.score != null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
   if (!test || !latest || latest.score == null) return false

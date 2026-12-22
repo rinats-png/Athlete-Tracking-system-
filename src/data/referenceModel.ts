@@ -4,11 +4,11 @@ import type { ScoringDirection, Sex } from '@/types/domain'
  * Die Form eines Referenzwerts — ohne die Werte selbst.
  *
  * Warum eine eigene Datei: die Referenzen sind auf mehrere Dateien verteilt
- * (`references.ts` für den Grundbestand, `referencesExtended.ts` und
- * `referencesHandbook.ts` für Ergänzungen, `referencesBase.ts` für die
- * zweitgelesene Referenzbasis). Alle brauchen dieselben Typen, und
- * `references.ts` fügt am Ende die Listen zusammen. Stünden die Typen dort,
- * entstünde ein Ringschluss zwischen den Modulen.
+ * (`references.ts` für den Grundbestand, `referencesBase.ts` für die
+ * zweitgelesene Referenzbasis, `referencesExtended.ts` und
+ * `referencesWithdrawn.ts` für gesperrte und zurückgezogene Normen). Alle
+ * brauchen dieselben Typen, und `references.ts` fügt am Ende die Listen
+ * zusammen. Stünden die Typen dort, entstünde ein Ringschluss.
  */
 
 export type ReferenceCohort = 'population' | 'athlete'
@@ -136,8 +136,9 @@ export interface ReferenceEntry {
  * Eine belegte Norm, deren Fremdvergleich gesperrt ist — ohne Werte.
  *
  * Für die beschriebene Gruppe gibt es eine Quelle, sie darf aber nicht
- * vergleichen: das Protokoll weicht von dem der App ab (`protocol`) oder die
- * Nutzung ist nicht geklärt (`license`, etwa CC BY-NC). Die Werte stehen
+ * vergleichen: das Protokoll weicht von dem der App ab (`protocol`), die
+ * Nutzung ist nicht geklärt (`license`, etwa CC BY-NC) oder der frühere Wert
+ * ist nach der Quellenprüfung zurückgezogen (`review`). Die Werte stehen
  * nirgends im Produkt; die Auswahl nennt statt «keine Referenz» den Grund,
  * und der Wert bleibt mit der Person selbst vergleichbar.
  */
@@ -148,9 +149,27 @@ export interface WithheldReference {
   ageMin: number
   ageMax: number
   disciplineIds?: string[]
-  reason: 'protocol' | 'license'
+  reason: 'protocol' | 'license' | 'review'
   /** Kennung der Fundstelle oder des gesperrten Eintrags in der Referenzbasis. */
   basisId: string
+}
+
+/** Ein zurückgezogener Eintrag (`referencesWithdrawn.ts`) — bewusst ohne Feld für Werte. */
+export interface WithdrawnReference {
+  id: string
+  testSlugs: string[]
+  metricKeys: string[]
+  disciplineIds?: string[]
+  sex: WithheldReference['sex']
+  ageMin: number
+  ageMax: number
+  reason: WithheldReference['reason']
+  /** Die tatsächliche Fundstelle; null, wenn sich keine finden liess. */
+  source: { study: string; doi: string | null; url: string | null } | null
+  /** Befund der Prüfung. Nur für die Pflege, erscheint nicht in der Oberfläche. */
+  note: string
+  /** Regelkennungen, unter denen der Eintrag an Ergebnissen gespeichert sein kann. */
+  ruleIds: string[]
 }
 
 /**
@@ -160,8 +179,9 @@ export interface WithheldReference {
  *
  *   2026-12-22        Auswahl des Kerns (Schema 50)
  *   2026-12-22T07:00  Referenzbasis angebunden, abgelehnte Einträge entfernt
+ *   2026-12-22T12:00  Altvergleiche nach der Quellenprüfung zurückgezogen
  */
-export const REFERENCE_VERSION = '2026-12-22T07:00'
+export const REFERENCE_VERSION = '2026-12-22T12:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

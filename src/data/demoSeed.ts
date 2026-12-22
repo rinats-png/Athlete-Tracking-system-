@@ -1,4 +1,5 @@
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
+import { ageAt } from '@/domain/age'
 import { getTest } from '@/data/testCatalog'
 import { CURRENT_SCHEMA_VERSION, newId } from '@/lib/store/localStore'
 import type {
@@ -15,6 +16,7 @@ import type {
   StoredWorkout,
 } from '@/lib/store/localStore'
 import { localDay, shiftDay } from '@/domain/diary'
+import { revisedVersionOf } from '@/domain/protocolRevision'
 
 /**
  * Demodatensatz.
@@ -444,14 +446,7 @@ export function buildDemoData(): StoredData {
     createdAt: new Date(`${s.date}T08:00:00Z`).toISOString(),
   }))
 
-  const age = (iso: string) => {
-    const born = new Date(profile.birthDate as string)
-    const at = new Date(iso)
-    let years = at.getFullYear() - born.getFullYear()
-    const m = at.getMonth() - born.getMonth()
-    if (m < 0 || (m === 0 && at.getDate() < born.getDate())) years -= 1
-    return years
-  }
+  const age = (iso: string) => ageAt(profile.birthDate, iso)
 
   const assessments: StoredAssessment[] = []
   const results: StoredResult[] = []
@@ -497,7 +492,7 @@ export function buildDemoData(): StoredData {
         sex: ctx.sex,
         attempts: [],
       attemptSelection: null,
-      protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+      protocol: { version: revisedVersionOf(slug), method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
       photo: null,
       context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
       assessmentId: assessment.id,

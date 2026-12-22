@@ -7,29 +7,33 @@ import { openDemo } from './helpers'
  * und Bildschirmfälle mit von Hand gesetzten Blöcken; der Plan-Bildschirmfall
  * liess null Einheiten als Ergebnis zu.
  *
- * Ausgangslage: der Demobestand als Brazilian Jiu-Jitsu (Pflichtbereiche
- * Relativkraft 0,9 und Kraftausdauer 1,0, Familie combat_grappling). Alle
- * Messungen werden so verschoben, dass die jüngste zehn Tage alt ist — das
- * Tor verlangt höchstens 120 Tage. Griffkraft, Hang, Klimmzüge und
- * Kreuzheben stehen auf 40 % des Demowerts: dadurch liegt Relativkraft unter
- * der Referenzmitte und ist eine offene Lücke, für die es eine Regel gibt
- * (Maximalkraft ab 80 % 1RM). Für Kraftausdauer gibt es keine Regel; das
- * muss der Plan offen sagen.
+ * Ausgangslage: der Demobestand als 19-jähriger Ringer (Pflichtbereiche
+ * Kraftausdauer, Maximal-, Relativ- und Schnellkraft, Familie
+ * combat_grappling). Alle Messungen werden so verschoben, dass die jüngste
+ * zehn Tage alt ist — das Tor verlangt höchstens 120 Tage. Die Griffkraft
+ * liegt unter der Mitte ihrer Altersreferenz (Dodds et al.): Maximalkraft ist
+ * damit eine offene Lücke, für die es eine Regel gibt (Maximalkraft ab
+ * 80 % 1RM). Die übrigen Bereiche sind gemessen, haben aber keine geprüfte
+ * Referenz und damit keine belegte Lücke.
  */
 
 const WEAK: Record<string, string[]> = {
-  grip_strength: ['gripKg', 'grip_relative'],
   grip_hang_time: ['durationSeconds'],
   pull_up_max_reps: ['reps'],
   deadlift_1rm: ['loadKg', 'one_rm_kg', 'relative_strength_bw'],
 }
 
-async function bjjMitLuecke(page: Page, opts: { aktuell: boolean }) {
+async function ringerMitLuecke(page: Page, opts: { aktuell: boolean }) {
   await openDemo(page)
-  await page.evaluate(({ weak, aktuell }) => {
+  const geburt = new Date()
+  geburt.setUTCFullYear(geburt.getUTCFullYear() - 19)
+  geburt.setUTCDate(geburt.getUTCDate() - 60)
+  await page.evaluate(({ weak, aktuell, geburt }) => {
     const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
     const a = data.athletes[0]
-    a.profile.disciplineId = 'bjj'
+    a.profile.disciplineId = 'wrestling'
+    // Griffkraft bis 19 Jahre (Dodds et al.) ist die Referenz, an der eine offene Lücke hängen kann.
+    a.profile.birthDate = geburt
     const latest = Math.max(...a.results.map((r: { performedAt: string }) => new Date(r.performedAt).getTime()))
     const shift = aktuell ? Date.now() - 10 * 86_400_000 - latest : 0
     for (const r of a.results) {
@@ -41,10 +45,16 @@ async function bjjMitLuecke(page: Page, opts: { aktuell: boolean }) {
         }
         r.score = Math.round(r.score * 40) / 100
       }
+      // 33 kg liegen mit 18/19 Jahren zwischen P10 und P25; darunter nennt die Quelle kein Perzentil.
+      if (r.testSlug === 'grip_strength') {
+        r.values.gripKg = 33
+        r.metrics.gripKg = 33
+        r.score = 33
+      }
       r.performedAt = new Date(new Date(r.performedAt).getTime() + shift).toISOString()
     }
     localStorage.setItem('kydon.data.v1', JSON.stringify(data))
-  }, { weak: WEAK, aktuell: opts.aktuell })
+  }, { weak: WEAK, aktuell: opts.aktuell, geburt: geburt.toISOString().slice(0, 10) })
 }
 
 /** Heute als Ortsdatum (wie `localDay` in der App), als UTC-Mitternacht zum Rechnen (F19). */
@@ -60,7 +70,7 @@ const dateDe = (iso: string) => new Intl.DateTimeFormat('de-DE', { day: '2-digit
 
 test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
   test('alte Messungen: das Tor bleibt zu, es gibt keinen Weg zum Berechnen', async ({ page }) => {
-    await bjjMitLuecke(page, { aktuell: false })
+    await ringerMitLuecke(page, { aktuell: false })
     await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('gate-closed')).toBeVisible()
     await expect(page.getByTestId('gate-compute')).toHaveCount(0)
@@ -69,10 +79,10 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
   })
 
   test('aktuelle Messungen öffnen das Tor; der Plan zielt auf die offene Lücke und wird als Block übernommen', async ({ page }) => {
-    await bjjMitLuecke(page, { aktuell: true })
+    await ringerMitLuecke(page, { aktuell: true })
     await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('gate-level-PRESCRIBE')).toHaveAttribute('data-reached', 'true')
-    await expect(page.getByTestId('gate-profile')).toContainText('2 von 2 Pflichtbereichen ausreichend gemessen')
+    await expect(page.getByTestId('gate-profile')).toContainText('4 von 4 Pflichtbereichen ausreichend gemessen')
     await expect(page.getByTestId('gate-row-relative_strength')).toHaveAttribute('data-status', 'ok')
     await expect(page.getByTestId('gate-row-strength_endurance')).toHaveAttribute('data-status', 'ok')
     await expect(page.getByTestId('gate-closed')).toHaveCount(0)
@@ -89,7 +99,8 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
       await expect(s).toContainText('2 Sätze bei 80–100 % 1RM')
       await expect(s).toContainText('Fachlich noch nicht geprüft')
     }
-    await expect(page.getByTestId('plan-skipped')).toContainText('Kraftausdauer: keine passende Regel')
+    // Kraftausdauer ist ohne geprüfte Referenz keine belegte Lücke — also auch keine übergangene.
+    await expect(page.getByTestId('plan-skipped')).toHaveCount(0)
     await expect(page.getByTestId('plan-retest')).toContainText('Am Ende von Woche 6 wird erneut gemessen: Kreuzheben (Deadlift) 1RM.')
     expect(await page.getByTestId('plan-preview').innerText()).not.toMatch(/plan\.[a-z]+\.|\{\{/)
 
@@ -104,7 +115,7 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     // Der Block steht so im Bestand, wie er übernommen wurde.
     const blocks = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks)
     expect(blocks).toHaveLength(1)
-    expect(blocks[0]).toMatchObject({ family: 'combat_grappling', disciplineId: 'bjj', phase: 'BUILD', startDay: start, weeks: 6, status: 'active', retestMetrics: ['deadlift_1rm'] })
+    expect(blocks[0]).toMatchObject({ family: 'combat_grappling', disciplineId: 'wrestling', phase: 'BUILD', startDay: start, weeks: 6, status: 'active', retestMetrics: ['deadlift_1rm'] })
     expect(blocks[0].sessions.map((s: { day: number; ruleId: string }) => [s.day, s.ruleId])).toEqual([[1, 'max_strength_80'], [2, 'max_strength_80']])
 
     // Ein zweiter Besuch der Planseite bietet den Weg zum laufenden Block an.
@@ -116,7 +127,7 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
 
 test.describe('Langzeitentwicklung mit Block (T15)', () => {
   test('der übernommene Block erscheint als laufend mit offener Messung; zwölf Wochen ohne Prognose', async ({ page }) => {
-    await bjjMitLuecke(page, { aktuell: true })
+    await ringerMitLuecke(page, { aktuell: true })
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('plan-adopt-button').click()
     await expect(page).toHaveURL(/\/plan\/block$/)

@@ -4,6 +4,7 @@ import { formatMeasurement, type UnitSystem } from '@/lib/format'
 import type { AppLocale, TestSummary } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /** Kurzformen der abgeleiteten Metriken für die Ergebnisliste. */
 const METRIC_UNITS: Record<string, string> = {
@@ -45,6 +46,7 @@ export function toSummaries(results: StoredResult[], locale: AppLocale): TestSum
         direction: test.direction,
         deltaPercent: deltaPercent(results, result),
         isPersonalBest: isPersonalBest(results, result),
+        outdatedProtocol: isOutdatedProtocol(result),
         // Der Index-Signaturtyp liefert `number`, obwohl der Schlüssel fehlen
         // kann — deshalb hier ausdrücklich auf `number | null` festlegen.
         rpe: (result.values.rpe as number | undefined) ?? null,

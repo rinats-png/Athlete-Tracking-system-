@@ -1002,7 +1002,9 @@
       "median_only": "Die Quelle nennt nur den Median der Gruppe, keine Streuung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
       "orientation_only": "Die Quelle misst nach einem anderen Protokoll als die App. Ihr Perzentil steht deshalb nur zur Orientierung da, mit Hinweis zum Protokoll — eine Stufe ergibt sich daraus nicht.",
       "comparison_locked": "Für diesen Test gibt es eine publizierte Norm, aber ihr Protokoll weicht von dem der App ab — ein Vergleich wäre nicht zulässig. Der Wert bleibt vergleichbar mit dir selbst.",
-      "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst."
+      "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst.",
+      "reference_withdrawn": "Der frühere Vergleichswert für diesen Test ist zurückgezogen: Die Prüfung der Quelle hat ihn für diese Gruppe nicht bestätigt. Der Wert bleibt vergleichbar mit dir selbst.",
+      "old_protocol": "Nach einer früheren Anleitung gemessen — keine Einordnung gegenüber Referenzwerten."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
@@ -2045,7 +2047,10 @@
       "tape_measure": "Massband",
       "audio_protocol": "Audio-Protokoll",
       "rep_count": "Wiederholungen gezählt"
-    }
+    },
+    "outdated": "Gemessen nach einer früheren Anleitung; die Durchführung dieses Tests wurde seither berichtigt. Der Wert bleibt erhalten, wird aber nicht mit neueren Messungen oder Referenzwerten verglichen.",
+    "outdatedShort": "Frühere Anleitung",
+    "excluded": "Ältere Messungen nach früherer Anleitung fehlen in diesem Vergleich: Sie sind nicht mit den neuen vergleichbar."
   },
   "push": {
     "title": "Push-Benachrichtigungen",
@@ -2093,7 +2098,7 @@
     "notifyCoachHint": "Wenn du mit einem Trainer verbunden bist, erfährt er per Push, DASS du etwas eingetragen hast – nicht was. Du kannst das hier ausschalten."
   },
   "athleteToday": {
-    "eyebrow": "Heute",
+    "eyebrow": "Deine Diagnostik",
     "greeting": {
       "morning": "Guten Morgen{{name}}",
       "day": "Guten Tag{{name}}",
@@ -2163,7 +2168,8 @@
       "resume": {
         "chip": "Offene Messung",
         "title": "Messung fortsetzen",
-        "progress": "{{done}} von {{total}} Tests erfasst"
+        "progress": "{{done}} von {{total}} Tests erfasst",
+        "go": "Weiter messen"
       },
       "retest": {
         "chip": "Wiederholung fällig",
@@ -2177,11 +2183,18 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Ersten Test wählen",
-        "sub": "Nach der ersten Messung steht hier dein Stand."
+        "sub": "Nach der ersten Messung steht hier dein Stand.",
+        "go": "Test wählen"
       }
     },
     "training": {
       "title": "Training"
+    },
+    "coverageMissing": "Noch offen: {{names}}.",
+    "coverageComplete": "Alle Kerntests sind erfasst.",
+    "singles": {
+      "title": "Einzeltests",
+      "all": "Alle Tests"
     }
   },
   "performance": {

@@ -19,6 +19,8 @@
  * keine Personendaten (§50). Wer sie verschickt, weiss selbst, um wen es
  * geht.
  */
+import signetSvg from '@/assets/brand/signet.svg?raw'
+import wortmarkeSvg from '@/assets/brand/wortmarke.svg?raw'
 import type { AppLocale } from '@/i18n/locales'
 import { formatSigned } from '@/lib/format'
 
@@ -57,17 +59,17 @@ export const CARD_WIDTH = 1080
 export const CARD_HEIGHT = 1350
 
 /* Die Karte wird gezeichnet, nicht gestylt — deshalb stehen die Farben hier
-   als Werte. Es sind die Töne der hellen KYDON-Palette (63461, theme.css):
-   Sand als Papier, Ink als Schrift, das tiefe Grün der Diagrammreihe. Die
+   als Werte. Es sind die Töne der hellen Fassung (Marke 17B, theme.css):
+   heller Grund, dunkle Schrift, das tiefe Grün der Diagrammreihe. Die
    Karte ist immer hell, auch wenn die App dunkel steht: sie wird
    weitergegeben und oft gedruckt (docs/redesign.md R6 Punkt 8). */
-const INK = '#0F172A'
-const INK_SECONDARY = '#3E4648'
-const MUTED = '#52595E'
-const PAPER = '#F6F4F0'
+const INK = '#212A25'
+const INK_SECONDARY = '#3F4A43'
+const MUTED = '#535E57'
+const PAPER = '#F4F4EF'
 const SURFACE = '#FFFFFF'
-const LINE = '#DDDAD4'
-const GRID = '#E7E5E1'
+const LINE = '#E1E5DD'
+const GRID = '#E9EBE5'
 const ACCENT = '#16733E'
 const ACCENT_GLOW = '#82BE59'
 const GOOD = '#13542C'
@@ -96,15 +98,12 @@ export function drawPerformanceCard(canvas: HTMLCanvasElement, content: CardCont
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, w, h)
 
-  // Kopfzeile: Mono-Marke links, Wortmarke rechts.
+  // Kopfzeile: Untertitel links, Marke 17B rechts.
   ctx.fillStyle = MUTED
   ctx.font = `500 22px ${MONO}`
   ctx.textBaseline = 'alphabetic'
   ctx.fillText('[ ' + content.subtitle + ' ]', m, m + 18)
-  ctx.font = `600 22px ${DISPLAY}`
-  ctx.textAlign = 'right'
-  drawTracked(ctx, 'KYDON', w - m, m + 18, 0.14)
-  ctx.textAlign = 'left'
+  drawBrand(ctx, w - m, m - 8, 34)
 
   // Titel.
   ctx.fillStyle = INK
@@ -285,6 +284,35 @@ function drawRadar(
 }
 
 /** Gesperrte Versalien: Zeichen für Zeichen mit festem Abstand gesetzt. */
+/** Marke 17B rechtsbündig: Signet und Schriftzug aus den unveränderten Originalen. */
+function drawBrand(ctx: CanvasRenderingContext2D, rechts: number, oben: number, hoehe: number): void {
+  const k = hoehe / 156
+  const wortBreite = hoehe * 3
+  const links = rechts - wortBreite - 10 - 194 * k
+
+  ctx.save()
+  ctx.translate(links, oben)
+  ctx.scale(k, k)
+  ctx.translate(240 - 143, 143 - 65)
+  ctx.scale(1.26, 1.26)
+  ctx.fillStyle = '#16A34A'
+  for (const [, cx, cy, r] of signetSvg.matchAll(/cx="([^"]+)" cy="([^"]+)" r="([^"]+)"/g)) {
+    ctx.beginPath()
+    ctx.arc(Number(cx), Number(cy), Number(r), 0, Math.PI * 2)
+    ctx.fill()
+  }
+  ctx.restore()
+
+  ctx.save()
+  ctx.translate(rechts - wortBreite, oben)
+  ctx.scale(hoehe / 64, hoehe / 64)
+  ctx.translate(145 - 144, 272 - 271)
+  ctx.scale(0.51, 0.51)
+  ctx.fillStyle = '#2A2E35'
+  ctx.fill(new Path2D(/ d="([^"]+)"/.exec(wortmarkeSvg)![1]), 'evenodd')
+  ctx.restore()
+}
+
 function drawTracked(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, tracking: number): void {
   const size = Number(/(\d+)px/.exec(ctx.font)?.[1] ?? 16)
   const gap = size * tracking

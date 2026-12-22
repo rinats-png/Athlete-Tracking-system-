@@ -1002,7 +1002,9 @@
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
       "orientation_only": "The source measures with a different protocol than the app. Its percentile is therefore shown for orientation only, with a note on the protocol — it does not yield a level.",
       "comparison_locked": "A published norm exists for this test, but its protocol differs from the app’s — a comparison would not be valid. The value stays comparable with yourself.",
-      "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself."
+      "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself.",
+      "reference_withdrawn": "The earlier comparison value for this test has been withdrawn: checking the source did not confirm it for this group. The value stays comparable with yourself.",
+      "old_protocol": "Measured under earlier instructions — no rating against reference values."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
@@ -2045,7 +2047,10 @@
       "tape_measure": "Tape measure",
       "audio_protocol": "Audio protocol",
       "rep_count": "Repetitions counted"
-    }
+    },
+    "outdated": "Measured under earlier instructions; how this test is performed has since been corrected. The value is kept but is not compared with newer measurements or reference values.",
+    "outdatedShort": "Earlier instructions",
+    "excluded": "Older measurements taken under earlier instructions are left out of this comparison: they are not comparable with the new ones."
   },
   "push": {
     "title": "Push notifications",
@@ -2093,7 +2098,7 @@
     "notifyCoachHint": "If you are connected to a coach, they learn by push THAT you logged something — not what. You can turn this off here."
   },
   "athleteToday": {
-    "eyebrow": "Today",
+    "eyebrow": "Your diagnostics",
     "greeting": {
       "morning": "Good morning{{name}}",
       "day": "Good afternoon{{name}}",
@@ -2163,7 +2168,8 @@
       "resume": {
         "chip": "Open assessment",
         "title": "Continue measuring",
-        "progress": "{{done}} of {{total}} tests recorded"
+        "progress": "{{done}} of {{total}} tests recorded",
+        "go": "Continue measuring"
       },
       "retest": {
         "chip": "Retest due",
@@ -2177,11 +2183,18 @@
       "first": {
         "chip": "Diagnostics",
         "title": "Choose your first test",
-        "sub": "After your first measurement, your status appears here."
+        "sub": "After your first measurement, your status appears here.",
+        "go": "Choose a test"
       }
     },
     "training": {
       "title": "Training"
+    },
+    "coverageMissing": "Still open: {{names}}.",
+    "coverageComplete": "All core tests are recorded.",
+    "singles": {
+      "title": "Individual tests",
+      "all": "All tests"
     }
   },
   "performance": {

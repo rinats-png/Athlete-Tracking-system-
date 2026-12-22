@@ -5,6 +5,7 @@ import { axisIdsFor } from '@/lib/scoring'
 import { axisById } from '@/data/profileAxes'
 import type { RadarAxis } from '@/types/domain'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
  * Athleten nebeneinander (§37, §38).
@@ -104,9 +105,12 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[]): TestComp
   const test = getTest(slug)
   if (!test) return null
 
+  // Hat jemand schon nach der berichtigten Anleitung gemessen, zählen die
+  // Werte nach der früheren auch zwischen Personen nicht mehr.
+  const renewed = athletes.some((a) => a.results.some((r) => r.testSlug === slug && r.score != null && !isOutdatedProtocol(r)))
   const raw = athletes
     .map((athlete) => {
-      const result = latestFor(athlete.results, slug)
+      const result = latestFor(renewed ? athlete.results.filter((r) => !isOutdatedProtocol(r)) : athlete.results, slug)
       return result ? { athlete, result } : null
     })
     .filter((x): x is { athlete: StoredAthlete; result: StoredResult } => x != null)
@@ -170,7 +174,7 @@ export function compareOnAxes(
   asOf: Date = new Date(),
 ): AxisComparison[] {
   const profiles = new Map<string, RadarAxis[]>(
-    athletes.map((a) => [a.id, radarProfile(a.results, 'personal_best', asOf, disciplineId)]),
+    athletes.map((a) => [a.id, radarProfile(comparableByProtocol(a.results), 'personal_best', asOf, disciplineId)]),
   )
 
   const names = athleteNames(athletes)

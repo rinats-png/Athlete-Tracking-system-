@@ -3,6 +3,7 @@ import { getTest } from '@/data/testCatalog'
 import { judgeChange, comparableResults, typicalErrorPercent } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Der Wirksamkeitsnachweis — was sich über ein Jahr Betreuung belegen lässt.
@@ -94,7 +95,7 @@ function median(values: number[]): number | null {
 }
 
 function changesFor(results: StoredResult[], from: number, to: number): ProofChange[] {
-  const inWindow = results.filter((r) => {
+  const inWindow = comparableByProtocol(results).filter((r) => {
     if (r.score == null) return false
     const t = new Date(r.performedAt).getTime()
     return t >= from && t <= to
