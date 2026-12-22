@@ -13,7 +13,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 
 | Was | Wartet auf |
 |---|---|
-| Abgleich mit der Zweitrecherche fertig: Gruppe A/C/D 35 Tests, Gruppe B 96 von 96 (`docs/forschung/welle2/abgleich-zweitrecherche-*.md`). Zusätzlich möglich nur 2 Tests als eigene Variante zur Orientierung (Illinois, Ruffier-Dickson; Illinois wegen kleiner Gruppen nochmals strittig). Nichts davon eingebaut. Drei Protokollfehler bestätigt | Einbau: Sitzung Referenzen |
+| Abgleich mit der Zweitrecherche fertig: Gruppe A/C/D 35 Tests, Gruppe B 96 von 96 (`docs/forschung/welle2/abgleich-zweitrecherche-*.md`). Illinois und Ruffier-Dickson bleiben mit den neuen Quellen nur persönlich vergleichbar (unter 30 Personen je Gruppe, entschieden). Nichts davon eingebaut. Drei Protokollfehler bestätigt | Einbau: Sitzung Referenzen |
 | Referenzdatenbank ([Übersicht](forschung/referenzdb/README.md)): 801 Kraftdreikampf-Gruppen (704 ab 120 Personen, 97 kleinere als Median oder Orientierungswert) doppelt gerechnet und unabhängig nachgerechnet (KI, keine Fachprüfung), noch nicht in der App. Rohdaten nur in flüchtigen Cloud-Containern, per `scripts/referenzdb/laden.py` neu ladbar, läuft monatlich mit. Dauerhafter privater Ablageort? | Einbau: Sitzung Referenzen; Ablageort: Betreiber |
 | Sprintdaten Olympiatoppen: Das Archiv nennt CC0, der Artikel sagt, die Daten gehörten dem Verband und seien nicht weiterzugeben. Werte zurückgehalten, im aktuellen Stand gelöscht. In der öffentlichen Historie eines Arbeitszweigs stehen noch zusammengefasste Sprintwerte und zwei Personenkennungen aus Forschungsdaten (ohne Namen). Entfernen ginge nur durch Umschreiben der Historie oder Löschen des Zweigs | Betreiber |
 | Kraftdreikampf (OpenPowerlifting): Das Projekt gibt die Daten gemeinfrei, sammelt sie aber von Verbänden, deren Rechte nicht geprüft sind. Betrifft auch die schon eingebauten Werte aus van den Hoek 2024 | rechtliche Prüfung |
@@ -109,10 +109,20 @@ Ergebnis in `docs/forschung/referenzdb/UEBUNGEN-PRUEFUNG.md` (KI-Prüfung, keine
 | Warnhinweise für Nacken, Partnerkontakt, Sturz und Höhe fehlen in der App; Aufsicht und Alter haben kein Feld; Hinweis Schwangerschaft | Sitzung mit App-Code, danach Übersetzung |
 | Würfe, Fallschule, Granby-Rolle, Kopfgeschirr: erst nach Prüfung durch eine Fachperson | Entscheidung des Nutzers, Fachperson |
 
+## Stand 22.12. — Fehlerliste zum Forschungspaket (Zweig `cloud/s-wissenschaft-ad`)
+
+Ergebnis in `docs/forschung/welle2/PAKETFEHLER.md` (KI-Prüfung am Original): 56 Beanstandungen, davon 53 verschiedene. 6 falsche Angaben,
+39 Auslassungen, 2 tote Adressen, 6 eigene Beanstandungen zurückgenommen. 4 sind schwer und doppelt bestätigt.
+
+| Offen | Wartet auf |
+|---|---|
+| `bear_complex`: Runden und Wiederholungen in die Anleitung aufnehmen, heute nennt sie nur die Abfolge | Sitzung mit App-Code, danach Übersetzung |
+| Dateinamen des Pakets standen in den Abgleichen A und B. Im aktuellen Stand entfernt, in der öffentlichen Historie bleiben sie | Betreiber: hinnehmen (keine Historie umschreiben) |
+
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
 
 Ergebnis in `docs/forschung/welle2/abgleich-zweitrecherche-a.md` (35 Tests, KI-Lesung, kein Einbau). Kein Test wird sicher
-zusätzlich auswertbar: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzend) sind zurückgestellt, weil alle Gruppen unter 30 Personen haben.
+zusätzlich auswertbar: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzend) bleiben nur persönlich vergleichbar, weil alle Gruppen unter 30 Personen haben (entschieden).
 
 | Offen | Wartet auf |
 |---|---|
