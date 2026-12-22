@@ -202,12 +202,12 @@ export function BottomNav({
             aria-current={isActive ? 'page' : undefined}
             onClick={() => choose(key)}
             data-testid={`dock-${key}`}
-            className="flex min-h-14 w-full min-w-11 flex-col items-center justify-center gap-0.5 rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
+            className="flex min-h-[56px] w-full min-w-[44px] flex-col items-center justify-center gap-[2px] rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
           >
             <span
               aria-hidden
               className={cn(
-                'grid h-7 w-11 shrink-0 place-items-center transition-colors duration-[var(--motion-fast)]',
+                'grid h-[28px] w-[44px] shrink-0 place-items-center transition-colors duration-[var(--motion-fast)]',
                 isActive ? 'text-accent-text' : 'text-ink-muted',
               )}
             >

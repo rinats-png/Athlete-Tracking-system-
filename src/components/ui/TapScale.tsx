@@ -45,7 +45,7 @@ export function TapScale({
         role="radiogroup"
         aria-label={label}
         // Mehr als sieben Stufen stehen in zwei Reihen: einreihig blieben auf dem Telefon 26 px je Taste.
-        className="mt-1.5 grid gap-1"
+        className="mt-1.5 grid gap-[4px]"
         style={{ gridTemplateColumns: `repeat(${steps.length > 7 ? Math.ceil(steps.length / 2) : steps.length}, minmax(0, 1fr))` }}
       >
         {steps.map((step) => {

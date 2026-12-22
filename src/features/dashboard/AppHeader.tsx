@@ -89,6 +89,8 @@ export function AppHeader({
             </ul>
           </nav>
         </div>
+        {/* Tasten und Kürzel in px: die Schrift hier ist es auch, und bei doppelter
+            Grundschrift (rem) schöbe die Reihe sonst jede Seite über den Rand. */}
         <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2 max-[359px]:gap-0">
           {/* Suche: Sportart, Test, Training oder Ziel — von jedem Bildschirm aus. */}
           <Link
@@ -96,7 +98,7 @@ export function AppHeader({
             aria-label={t('search.open')}
             title={t('search.open')}
             data-testid="header-search"
-            className="inline-flex size-11 items-center justify-center rounded-pill text-ink-muted transition-colors hover:text-ink"
+            className="inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill text-ink-muted transition-colors hover:text-ink"
           >
             <Search size={20} aria-hidden />
           </Link>
@@ -110,9 +112,9 @@ export function AppHeader({
               title={t('nav.short.dockProfile')}
               aria-current={profile.active ? 'page' : undefined}
               data-testid="header-profile"
-              className={cn('inline-flex size-11 shrink-0 items-center justify-center rounded-pill', profile.inDock && 'max-lg:hidden')}
+              className={cn('inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill', profile.inDock && 'max-lg:hidden')}
             >
-              <span aria-hidden className={cn('grid size-9 place-items-center rounded-pill bg-[var(--k-deep)] text-[12.5px] font-bold text-[var(--k-deep-ink)]', profile.active && 'ring-2 ring-[var(--focus)] ring-offset-2 ring-offset-[var(--plane)]')}>
+              <span aria-hidden className={cn('grid size-[36px] place-items-center rounded-pill bg-[var(--k-deep)] text-[12.5px] font-bold text-[var(--k-deep-ink)]', profile.active && 'ring-2 ring-[var(--focus)] ring-offset-2 ring-offset-[var(--plane)]')}>
                 {kuerzel || <User size={18} />}
               </span>
             </Link>
