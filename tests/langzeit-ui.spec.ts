@@ -147,7 +147,7 @@ test.describe('Zwölf Wochen über die Oberfläche', () => {
     await page.getByTestId('block-close').click()
     await expect(page.getByTestId('block-closed')).toBeVisible()
     a = await athlete(page)
-    expect(a.results.filter((r: { testSlug: string }) => r.testSlug === 'countermovement_jump')).toHaveLength(2)
+    expect(a.results.filter((r) => r.testSlug === 'countermovement_jump')).toHaveLength(2)
 
     // Neun Wochen später (nach der Zeitumstellung): die Nachmessung ist überfällig.
     await clockTo(page, day(22, 3))
