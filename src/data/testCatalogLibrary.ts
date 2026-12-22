@@ -349,6 +349,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     primaryUnit: "s",
     fields: [
       { key: 'durationSeconds', type: 'number', unit: "s", required: true, min: 5, max: 60, step: 0.01 },
+      variantField('lineRule'),
       RPE,
     ],
     protocol: { mode: 'attempts', attempts: 3, targetDistanceM: 25 },
@@ -449,6 +450,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
       { key: 'pmaxW', type: 'number', unit: "W", required: true, min: 100, max: 3000, step: 1 },
       { key: 'f0N', type: 'number', unit: "N", required: false, min: 50, max: 3000, step: 1 },
       { key: 'v0Rpm', type: 'number', unit: "U/min", required: false, min: 60, max: 300, step: 1 },
+      variantField('fvForm'),
     ],
     protocol: { mode: 'attempts', attempts: 3 },
     requiresBodyWeight: false,
@@ -853,6 +855,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
       { key: 'meanJumpHeightCm', type: 'number', unit: "cm", required: true, min: 5, max: 100, step: 0.1 },
       { key: 'meanContactTimeMs', type: 'number', unit: "ms", required: true, min: 80, max: 600, step: 1 },
       { key: 'rsi', type: 'number', unit: "", required: false, min: 0.1, max: 5, step: 0.01 },
+      variantField('jumpForm'),
     ],
     protocol: { mode: 'attempts', attempts: 1 },
     requiresBodyWeight: false,

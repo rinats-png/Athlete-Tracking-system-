@@ -409,7 +409,17 @@
     "workoutLoad": "Workout load",
     "liftEvent": "Where lifted",
     "liftGear": "Equipment",
-    "dopingTested": "Drug testing"
+    "dopingTested": "Drug testing",
+    "broncoForm": "How it was run",
+    "rugbyPosition": "Position (rugby union)",
+    "lineRule": "Turn at the line",
+    "rowForm": "Execution",
+    "pressExercise": "Press exercise",
+    "carryForm": "Load and course",
+    "jumpForm": "Scoring",
+    "fvForm": "Procedure",
+    "lactateForm": "Steps and threshold",
+    "dragFactor": "Drag factor (shown on the machine)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -1908,6 +1918,47 @@
       "2": "40 s, on the knees",
       "3": "No time limit, straight body",
       "4": "No time limit, on the knees"
+    },
+    "broncoForm": {
+      "1": "Grass, studded boots, foot on or over the line",
+      "2": "Other"
+    },
+    "rugbyPosition": {
+      "front_row": "Front row (props, hooker)",
+      "second_row": "Second row",
+      "back_row": "Back row",
+      "half_backs": "Half-backs",
+      "centres": "Centres",
+      "back_three": "Wings and full-back"
+    },
+    "lineRule": {
+      "1": "Both feet over the line",
+      "2": "Line only touched"
+    },
+    "rowForm": {
+      "1": "Hip-height bar, heels on the floor",
+      "2": "Modified pull-up: chest to a band 20 cm below the bar"
+    },
+    "pressExercise": {
+      "1": "Barbell bench press",
+      "2": "Another press"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22.86 m, setting down allowed",
+      "2": "Another load or course"
+    },
+    "jumpForm": {
+      "1": "Mean of all 10 jumps",
+      "2": "Mean of the best 5 of 10 jumps"
+    },
+    "fvForm": {
+      "1": "Friction ergometer, 4 × 7 s against 2, 3, 4 and 5 kg",
+      "2": "Other"
+    },
+    "lactateForm": {
+      "1": "Treadmill 0%, from 7.2 km/h, +1.8 km/h every 3 min, threshold 4 mmol/l",
+      "2": "Treadmill 1%, from 8.6 km/h, +1.4 km/h every 5 min, threshold by modified Dmax",
+      "3": "Other"
     }
   }
 }

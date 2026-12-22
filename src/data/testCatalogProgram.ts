@@ -1,4 +1,5 @@
 import type { TestBlueprint, TestField } from './testCatalog'
+import { variantField } from './testVariants'
 
 /**
  * Tests aus dem Programm-Seed v4 (Testkatalog §6): die Retests der
@@ -73,7 +74,7 @@ export const PROGRAM_TESTS: TestBlueprint[] = [
     slug: 'strength_10rm',
     primaryMetric: 'total10RmKg',
     primaryUnit: 'kg',
-    fields: [kg('squat10RmKg'), kg('press10RmKg')],
+    fields: [kg('squat10RmKg'), kg('press10RmKg'), variantField('pressExercise')],
     protocol: { mode: 'attempts', attempts: 3 },
     requiresBodyWeight: false,
     derivedMetrics: ['total10RmKg'],

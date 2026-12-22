@@ -44,6 +44,24 @@ export const VARIANT_CODES = {
   dopingTested: { 1: 'tested_category', 2: 'not_listed_as_tested' },
   /** 40-Sekunden-Form (UKK) oder ohne Zeitgrenze, gestreckt oder auf den Knien */
   pushUpForm: { 1: '40_s_straight', 2: '40_s_knees', 3: 'untimed_straight', 4: 'untimed_knees' },
+  /** Bronco-Test: Rasen, Stollenschuhe und Fuss auf oder über die Linie, oder anders gelaufen */
+  broncoForm: { 1: 'grass_studs_foot_on_line', 2: 'other' },
+  /** Positionsgruppe im Rugby Union: nur für den Vergleich, der Ablauf ist derselbe */
+  rugbyPosition: { 1: 'front_row', 2: 'second_row', 3: 'back_row', 4: 'half_backs', 5: 'centres', 6: 'back_three' },
+  /** Wende im Pendellauf: beide Füsse über die Linie oder nur berühren */
+  lineRule: { 1: 'both_feet_over', 2: 'touch_only' },
+  /** Körperrudern an hüfthoher Stange oder modifizierter Klimmzug mit Band 20 cm unter der Stange */
+  rowForm: { 1: 'hip_height_bar', 2: 'modified_pull_up' },
+  /** Die Drückvariante im 10RM-Test; sie gilt für «Drücken 10RM», nicht für die Summe */
+  pressExercise: { 1: 'barbell_bench_press', 2: 'other_press' },
+  /** Tragetest der Feuerwehr (Last, Strecke und Absetzen festgelegt) oder eigene Last und Strecke */
+  carryForm: { 1: '2x18_kg_4x22_86_m', 2: 'other_load_or_course' },
+  /** Zehn Sprünge: Mittel aller Sprünge oder der fünf besten */
+  jumpForm: { 1: 'all_ten', 2: 'best_five' },
+  /** Kraft-Geschwindigkeits-Test: Reibungsergometer, 4 × 7 s gegen 2 bis 5 kg, oder anders */
+  fvForm: { 1: 'friction_4x7_s_2_to_5_kg', 2: 'other' },
+  /** Stufung und Schwellenmodell gehören zusammen: jede andere Verbindung ist ein anderer Test */
+  lactateForm: { 1: 'treadmill_4_mmol', 2: 'treadmill_mod_dmax', 3: 'other' },
 } as const satisfies Record<string, Record<number, string>>
 
 export type VariantKey = keyof typeof VARIANT_CODES
@@ -55,7 +73,7 @@ export const VARIANT_ONLY_WITH: Partial<Record<string, { key: VariantKey; values
 }
 
 /** Beschreibt nur die Vergleichsgruppe, nicht die Durchführung: trennt weder Verlauf noch Bestwert. */
-export const VARIANT_NOT_SEPARATING: ReadonlySet<string> = new Set<VariantKey>(['dopingTested'])
+export const VARIANT_NOT_SEPARATING: ReadonlySet<string> = new Set<VariantKey>(['dopingTested', 'rugbyPosition'])
 
 /** Das Auswahlfeld einer Variante; `choices` schränkt ein, wo ein Test nicht alle zulässt. */
 export const variantField = (key: VariantKey, choices: readonly number[] = Object.keys(VARIANT_CODES[key]).map(Number)): TestField => ({

@@ -409,7 +409,17 @@
     "workoutLoad": "Last van de workout",
     "liftEvent": "Waar getild",
     "liftGear": "Uitrusting",
-    "dopingTested": "Dopingcontrole"
+    "dopingTested": "Dopingcontrole",
+    "broncoForm": "Uitvoering",
+    "rugbyPosition": "Positie (rugby union)",
+    "lineRule": "Keren bij de lijn",
+    "rowForm": "Uitvoering",
+    "pressExercise": "Drukoefening",
+    "carryForm": "Gewicht en afstand",
+    "jumpForm": "Berekening",
+    "fvForm": "Verloop",
+    "lactateForm": "Stappen en drempel",
+    "dragFactor": "Drag factor (te zien op het toestel)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -1908,6 +1918,47 @@
       "2": "40 s, op de knieën",
       "3": "Zonder tijdslimiet, gestrekt lichaam",
       "4": "Zonder tijdslimiet, op de knieën"
+    },
+    "broncoForm": {
+      "1": "Gras, schoenen met noppen, voet op of over de lijn",
+      "2": "Anders"
+    },
+    "rugbyPosition": {
+      "front_row": "Eerste rij (props, hooker)",
+      "second_row": "Tweede rij",
+      "back_row": "Derde rij",
+      "half_backs": "Halfbacks (scrumhalf, flyhalf)",
+      "centres": "Centers",
+      "back_three": "Wings en fullback"
+    },
+    "lineRule": {
+      "1": "Beide voeten over de lijn",
+      "2": "Lijn alleen aangeraakt"
+    },
+    "rowForm": {
+      "1": "Stang op heuphoogte, hielen op de vloer",
+      "2": "Aangepaste pull-up: borst tot een band 20 cm onder de stang"
+    },
+    "pressExercise": {
+      "1": "Bankdrukken met de halterstang",
+      "2": "Andere drukoefening"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, neerzetten toegestaan",
+      "2": "Ander gewicht of andere afstand"
+    },
+    "jumpForm": {
+      "1": "Gemiddelde van alle 10 sprongen",
+      "2": "Gemiddelde van de 5 beste van 10 sprongen"
+    },
+    "fvForm": {
+      "1": "Wrijvingsergometer, 4 × 7 s tegen 2, 3, 4 en 5 kg",
+      "2": "Anders"
+    },
+    "lactateForm": {
+      "1": "Loopband 0%, vanaf 7,2 km/u, +1,8 km/u per 3 min, drempel 4 mmol/l",
+      "2": "Loopband 1%, vanaf 8,6 km/u, +1,4 km/u per 5 min, drempel volgens aangepaste Dmax",
+      "3": "Anders"
     }
   }
 }

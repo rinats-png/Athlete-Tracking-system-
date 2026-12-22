@@ -11,6 +11,7 @@ import {
   threeMinuteAllOut,
   vo2maxFromIft,
 } from '@/domain/fieldPhysiology'
+import { variantField } from './testVariants'
 
 /**
  * Feldtests aus der Mastertabelle v2 (Nr. 133–160).
@@ -172,7 +173,7 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     slug: 'bronco_shuttle_1200m',
     primaryMetric: 'durationSeconds',
     primaryUnit: 's',
-    fields: [seconds(180, 900), ...HR_RPE],
+    fields: [seconds(180, 900), variantField('broncoForm'), variantField('rugbyPosition'), ...HR_RPE],
     protocol: { mode: 'stopwatch', targetDistanceM: 1200 },
     requiresBodyWeight: false,
     derivedMetrics: [],
@@ -551,7 +552,7 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     slug: 'inverted_row_max_reps',
     primaryMetric: 'reps',
     primaryUnit: 'Wdh.',
-    fields: [reps(100), RPE],
+    fields: [reps(100), variantField('rowForm'), RPE],
     protocol: { mode: 'attempts', attempts: 1 },
     requiresBodyWeight: false,
     derivedMetrics: [],

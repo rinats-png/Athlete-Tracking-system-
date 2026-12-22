@@ -409,7 +409,17 @@
     "workoutLoad": "Belastning i passet",
     "liftEvent": "Var lyftet gjordes",
     "liftGear": "Utrustning",
-    "dopingTested": "Dopningskontroll"
+    "dopingTested": "Dopningskontroll",
+    "broncoForm": "Genomförande",
+    "rugbyPosition": "Position (rugby union)",
+    "lineRule": "Vändning vid linjen",
+    "rowForm": "Utförande",
+    "pressExercise": "Pressövning",
+    "carryForm": "Vikt och sträcka",
+    "jumpForm": "Beräkning",
+    "fvForm": "Upplägg",
+    "lactateForm": "Steg och tröskel",
+    "dragFactor": "Drag factor (visas på maskinen)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -1908,6 +1918,47 @@
       "2": "40 s, på knä",
       "3": "Utan tidsgräns, rak kropp",
       "4": "Utan tidsgräns, på knä"
+    },
+    "broncoForm": {
+      "1": "Gräs, dobbskor, fot på eller över linjen",
+      "2": "Annat"
+    },
+    "rugbyPosition": {
+      "front_row": "Första raden (props, hooker)",
+      "second_row": "Andra raden",
+      "back_row": "Tredje raden",
+      "half_backs": "Halvbackar",
+      "centres": "Centrar",
+      "back_three": "Wingar och fullback"
+    },
+    "lineRule": {
+      "1": "Båda fötterna över linjen",
+      "2": "Linjen bara vidrörd"
+    },
+    "rowForm": {
+      "1": "Stång i höfthöjd, hälarna i golvet",
+      "2": "Modifierat räckhäv: bröstet till ett band 20 cm under stången"
+    },
+    "pressExercise": {
+      "1": "Bänkpress med skivstång",
+      "2": "Annan pressövning"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, tillåtet att ställa ned",
+      "2": "Annan vikt eller sträcka"
+    },
+    "jumpForm": {
+      "1": "Medelvärde av alla 10 hopp",
+      "2": "Medelvärde av de 5 bästa av 10 hopp"
+    },
+    "fvForm": {
+      "1": "Friktionsergometer, 4 × 7 s mot 2, 3, 4 och 5 kg",
+      "2": "Annat"
+    },
+    "lactateForm": {
+      "1": "Löpband 0 %, från 7,2 km/h, +1,8 km/h var 3:e min, tröskel 4 mmol/l",
+      "2": "Löpband 1 %, från 8,6 km/h, +1,4 km/h var 5:e min, tröskel enligt modifierad Dmax",
+      "3": "Annat"
     }
   }
 }

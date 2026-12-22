@@ -409,7 +409,17 @@
     "workoutLoad": "Belastning i økten",
     "liftEvent": "Hvor løftet",
     "liftGear": "Utstyr",
-    "dopingTested": "Dopingkontroll"
+    "dopingTested": "Dopingkontroll",
+    "broncoForm": "Gjennomføring",
+    "rugbyPosition": "Posisjon (rugby union)",
+    "lineRule": "Vending ved linjen",
+    "rowForm": "Utførelse",
+    "pressExercise": "Pressøvelse",
+    "carryForm": "Vekt og strekning",
+    "jumpForm": "Beregning",
+    "fvForm": "Opplegg",
+    "lactateForm": "Trinn og terskel",
+    "dragFactor": "Drag factor (vises på apparatet)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -1908,6 +1918,47 @@
       "2": "40 s, på knærne",
       "3": "Uten tidsgrense, strak kropp",
       "4": "Uten tidsgrense, på knærne"
+    },
+    "broncoForm": {
+      "1": "Gress, sko med knotter, fot på eller over linjen",
+      "2": "Annet"
+    },
+    "rugbyPosition": {
+      "front_row": "Første rekke (props, hooker)",
+      "second_row": "Andre rekke",
+      "back_row": "Tredje rekke",
+      "half_backs": "Halvbacker",
+      "centres": "Sentere",
+      "back_three": "Vinger og fullback"
+    },
+    "lineRule": {
+      "1": "Begge føtter over linjen",
+      "2": "Linjen bare berørt"
+    },
+    "rowForm": {
+      "1": "Stang i hoftehøyde, hælene i gulvet",
+      "2": "Modifisert pull-up: brystet til et bånd 20 cm under stangen"
+    },
+    "pressExercise": {
+      "1": "Benkpress med vektstang",
+      "2": "Annen pressøvelse"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, lov å sette ned",
+      "2": "Annen vekt eller strekning"
+    },
+    "jumpForm": {
+      "1": "Gjennomsnitt av alle 10 hopp",
+      "2": "Gjennomsnitt av de 5 beste av 10 hopp"
+    },
+    "fvForm": {
+      "1": "Friksjonsergometer, 4 × 7 s mot 2, 3, 4 og 5 kg",
+      "2": "Annet"
+    },
+    "lactateForm": {
+      "1": "Tredemølle 0 %, fra 7,2 km/t, +1,8 km/t hvert 3. min, terskel 4 mmol/l",
+      "2": "Tredemølle 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, terskel etter modifisert Dmax",
+      "3": "Annet"
     }
   }
 }

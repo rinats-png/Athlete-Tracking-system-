@@ -409,7 +409,17 @@
     "workoutLoad": "Belastning i workouten",
     "liftEvent": "Hvor løftet",
     "liftGear": "Udstyr",
-    "dopingTested": "Dopingkontrol"
+    "dopingTested": "Dopingkontrol",
+    "broncoForm": "Gennemførelse",
+    "rugbyPosition": "Position (rugby union)",
+    "lineRule": "Vending ved linjen",
+    "rowForm": "Udførelse",
+    "pressExercise": "Presøvelse",
+    "carryForm": "Vægt og strækning",
+    "jumpForm": "Beregning",
+    "fvForm": "Forløb",
+    "lactateForm": "Trin og tærskel",
+    "dragFactor": "Drag factor (vises på maskinen)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -1908,6 +1918,47 @@
       "2": "40 s, på knæene",
       "3": "Uden tidsgrænse, strakt krop",
       "4": "Uden tidsgrænse, på knæene"
+    },
+    "broncoForm": {
+      "1": "Græs, støvler med knopper, fod på eller over linjen",
+      "2": "Andet"
+    },
+    "rugbyPosition": {
+      "front_row": "Første række (props, hooker)",
+      "second_row": "Anden række",
+      "back_row": "Tredje række",
+      "half_backs": "Halvbacks",
+      "centres": "Centre",
+      "back_three": "Wings og fullback"
+    },
+    "lineRule": {
+      "1": "Begge fødder over linjen",
+      "2": "Linjen kun berørt"
+    },
+    "rowForm": {
+      "1": "Stang i hoftehøjde, hæle på gulvet",
+      "2": "Modificeret pull-up: brystet til et bånd 20 cm under stangen"
+    },
+    "pressExercise": {
+      "1": "Bænkpres med vægtstang",
+      "2": "Anden presøvelse"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, tilladt at stille ned",
+      "2": "Anden vægt eller strækning"
+    },
+    "jumpForm": {
+      "1": "Gennemsnit af alle 10 hop",
+      "2": "Gennemsnit af de 5 bedste af 10 hop"
+    },
+    "fvForm": {
+      "1": "Friktionsergometer, 4 × 7 s mod 2, 3, 4 og 5 kg",
+      "2": "Andet"
+    },
+    "lactateForm": {
+      "1": "Løbebånd 0 %, fra 7,2 km/t, +1,8 km/t hvert 3. min, tærskel 4 mmol/l",
+      "2": "Løbebånd 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, tærskel efter modificeret Dmax",
+      "3": "Andet"
     }
   }
 }

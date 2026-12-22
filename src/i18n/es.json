@@ -409,7 +409,17 @@
     "workoutLoad": "Carga del workout",
     "liftEvent": "Dónde se levantó",
     "liftGear": "Equipamiento",
-    "dopingTested": "Control antidopaje"
+    "dopingTested": "Control antidopaje",
+    "broncoForm": "Ejecución",
+    "rugbyPosition": "Posición (rugby union)",
+    "lineRule": "Giro en la línea",
+    "rowForm": "Ejecución",
+    "pressExercise": "Ejercicio de empuje",
+    "carryForm": "Carga y recorrido",
+    "jumpForm": "Cálculo del resultado",
+    "fvForm": "Procedimiento",
+    "lactateForm": "Escalones y umbral",
+    "dragFactor": "Drag factor (indicado en el aparato)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -1908,6 +1918,47 @@
       "2": "40 s, sobre las rodillas",
       "3": "Sin límite de tiempo, cuerpo recto",
       "4": "Sin límite de tiempo, sobre las rodillas"
+    },
+    "broncoForm": {
+      "1": "Césped, botas con tacos, pie sobre la línea o más allá",
+      "2": "Otra"
+    },
+    "rugbyPosition": {
+      "front_row": "Primera línea",
+      "second_row": "Segunda línea",
+      "back_row": "Tercera línea",
+      "half_backs": "Medios",
+      "centres": "Centros",
+      "back_three": "Alas y zaguero"
+    },
+    "lineRule": {
+      "1": "Los dos pies más allá de la línea",
+      "2": "Solo tocar la línea"
+    },
+    "rowForm": {
+      "1": "Barra a la altura de la cadera, talones en el suelo",
+      "2": "Dominada modificada: pecho hasta una banda 20 cm bajo la barra"
+    },
+    "pressExercise": {
+      "1": "Press de banca con barra",
+      "2": "Otro ejercicio de empuje"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, se permite apoyar",
+      "2": "Otra carga o recorrido"
+    },
+    "jumpForm": {
+      "1": "Media de los 10 saltos",
+      "2": "Media de los 5 mejores de 10 saltos"
+    },
+    "fvForm": {
+      "1": "Ergómetro de fricción, 4 × 7 s contra 2, 3, 4 y 5 kg",
+      "2": "Otro"
+    },
+    "lactateForm": {
+      "1": "Cinta 0 %, desde 7,2 km/h, +1,8 km/h cada 3 min, umbral 4 mmol/l",
+      "2": "Cinta 1 %, desde 8,6 km/h, +1,4 km/h cada 5 min, umbral por Dmax modificado",
+      "3": "Otro"
     }
   }
 }

@@ -278,6 +278,7 @@ const loadedTask = (
   equipmentDe: string,
   equipmentEn: string,
   equipmentIds: EquipmentId[][],
+  variants: TestField[] = [],
 ): TestBlueprint => ({
   slug,
   primaryMetric: 'durationSeconds',
@@ -286,6 +287,7 @@ const loadedTask = (
     { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: minS, max: maxS },
     { key: 'loadKg', type: 'number', unit: 'kg', required: true, min: 5, max: 300, step: 2.5 },
     { key: 'distanceM', type: 'number', unit: 'm', required: false, min: 5, max: 2000, step: 1 },
+    ...variants,
     ...HR_RPE,
   ],
   // Ohne Körpergewicht lässt sich die getragene Last nicht einordnen.
@@ -310,7 +312,7 @@ export const LOADED_TESTS: TestBlueprint[] = [
     'Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.',
     'Zwei Kurzhanteln oder Farmers-Griffe, vermessene Strecke',
     'Two dumbbells or farmers handles, measured distance',
-      [['dumbbells'], ['measured_course']],
+      [['dumbbells'], ['measured_course']], [variantField('carryForm')],
   ),
   loadedTask(
     'sled_push', 521, 'Sled Push', 'Sled push', 'Sled Push', 5, 600,
@@ -608,6 +610,7 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
       { key: 'thresholdHeartRate', type: 'integer', unit: 'bpm', required: false, min: 80, max: 220 },
       { key: 'maxLactate', type: 'number', unit: 'mmol/l', required: false, min: 0.5, max: 25, step: 0.1 },
       { key: 'rpe', type: 'rpe', required: false, min: 1, max: 10 },
+      variantField('lactateForm'),
     ],
     protocol: { mode: 'stages' },
     requiresBodyWeight: false,

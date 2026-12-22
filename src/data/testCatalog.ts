@@ -233,6 +233,7 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
     primaryUnit: 's',
     fields: [
       { key: 'durationSeconds', type: 'duration', required: true, min: 300, max: 900 },
+      { key: 'dragFactor', type: 'integer', required: false, min: 60, max: 250 },
       ...HR_RPE,
     ],
     protocol: { mode: 'stopwatch', targetDistanceM: 2000 },

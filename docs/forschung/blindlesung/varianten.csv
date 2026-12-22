@@ -1,0 +1,391 @@
+test,geschlecht,schluessel,n,statistik,wert,einheit,quelle,fundstelle
+bronco_shuttle_1200m,m,Front Row,80,mittel_modell,5:35,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,m,Front Row,80,p10,5:05,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Front Row,80,p20,5:15,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Front Row,80,p30,5:22,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Front Row,80,p40,5:29,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Front Row,80,p50,5:35,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Front Row,80,p60,5:41,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Front Row,80,p70,5:47,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Front Row,80,p80,5:54,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Front Row,80,p90,6:05,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,2nd Row,36,mittel_modell,5:14,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,m,2nd Row,36,p10,4:55,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,2nd Row,36,p20,5:01,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,2nd Row,36,p30,5:06,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,2nd Row,36,p40,5:10,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,2nd Row,36,p50,5:13,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,2nd Row,36,p60,5:17,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,2nd Row,36,p70,5:21,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,2nd Row,36,p80,5:25,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,2nd Row,36,p90,5:32,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back Row,56,mittel_modell,5:06,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,m,Back Row,56,p10,4:43,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back Row,56,p20,4:51,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back Row,56,p30,4:56,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back Row,56,p40,5:01,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back Row,56,p50,5:06,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back Row,56,p60,5:10,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back Row,56,p70,5:15,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back Row,56,p80,5:21,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back Row,56,p90,5:29,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Halves,43,mittel_modell,4:46,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,m,Halves,43,p10,4:31,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Halves,43,p20,4:36,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Halves,43,p30,4:39,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Halves,43,p40,4:43,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Halves,43,p50,4:45,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Halves,43,p60,4:48,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Halves,43,p70,4:52,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Halves,43,p80,4:55,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Halves,43,p90,5:00,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Centre,31,mittel_modell,5:04,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,m,Centre,31,p10,4:44,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Centre,31,p20,4:51,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Centre,31,p30,4:56,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Centre,31,p40,5:00,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Centre,31,p50,5:04,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Centre,31,p60,5:08,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Centre,31,p70,5:12,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Centre,31,p80,5:17,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Centre,31,p90,5:24,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back 3,57,mittel_modell,5:01,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,m,Back 3,57,p10,4:38,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back 3,57,p20,4:46,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back 3,57,p30,4:51,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back 3,57,p40,4:56,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back 3,57,p50,5:01,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back 3,57,p60,5:05,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back 3,57,p70,5:10,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back 3,57,p80,5:15,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,m,Back 3,57,p90,5:23,min:s,10.1519/jsc.0000000000005381,AAM Table 4
+bronco_shuttle_1200m,w,Front Row,35,mittel_modell,7:20,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,w,Front Row,35,p10,6:25,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Front Row,35,p20,6:43,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Front Row,35,p30,6:57,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Front Row,35,p40,7:08,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Front Row,35,p50,7:20,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Front Row,35,p60,7:30,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Front Row,35,p70,7:41,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Front Row,35,p80,7:55,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Front Row,35,p90,8:13,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,2nd Row,22,mittel_modell,6:20,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,w,2nd Row,22,p10,5:21,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,2nd Row,22,p20,5:41,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,2nd Row,22,p30,5:56,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,2nd Row,22,p40,6:08,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,2nd Row,22,p50,6:20,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,2nd Row,22,p60,6:32,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,2nd Row,22,p70,6:44,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,2nd Row,22,p80,6:59,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,2nd Row,22,p90,7:19,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back Row,34,mittel_modell,6:12,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,w,Back Row,34,p10,5:26,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back Row,34,p20,5:42,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back Row,34,p30,5:53,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back Row,34,p40,6:02,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back Row,34,p50,6:11,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back Row,34,p60,6:20,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back Row,34,p70,6:29,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back Row,34,p80,6:40,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back Row,34,p90,6:56,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Halves,21,mittel_modell,6:03,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,w,Halves,21,p10,5:34,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Halves,21,p20,5:44,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Halves,21,p30,5:51,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Halves,21,p40,5:57,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Halves,21,p50,6:02,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Halves,21,p60,6:08,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Halves,21,p70,6:14,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Halves,21,p80,6:21,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Halves,21,p90,6:31,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Centre,16,mittel_modell,6:01,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,w,Centre,16,p10,5:23,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Centre,16,p20,5:36,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Centre,16,p30,5:45,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Centre,16,p40,5:53,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Centre,16,p50,6:00,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Centre,16,p60,6:08,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Centre,16,p70,6:16,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Centre,16,p80,6:25,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Centre,16,p90,6:38,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back 3,31,mittel_modell,5:39,min:s,10.1519/jsc.0000000000005381,AAM Table 1
+bronco_shuttle_1200m,w,Back 3,31,p10,5:02,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back 3,31,p20,5:14,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back 3,31,p30,5:24,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back 3,31,p40,5:32,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back 3,31,p50,5:39,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back 3,31,p60,5:47,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back 3,31,p70,5:55,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back 3,31,p80,6:04,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,w,Back 3,31,p90,6:17,min:s,10.1519/jsc.0000000000005381,AAM Table 5
+bronco_shuttle_1200m,m,alle Männer,303,mittel_modell,5:11,min:s,10.1519/jsc.0000000000005381,AAM Results Z.147
+bronco_shuttle_1200m,w,alle Frauen,159,mittel_modell,6:19,min:s,10.1519/jsc.0000000000005381,AAM Results Z.147
+shuttle_5x5m,m,6,101,mittel,12.5,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,6,101,sd,1.3,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,6,114,mittel,12.8,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,6,114,sd,1.4,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,7,201,mittel,11.9,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,7,201,sd,1.4,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,7,233,mittel,12.2,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,7,233,sd,1.2,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,8,263,mittel,11.3,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,8,263,sd,1.1,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,8,262,mittel,11.6,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,8,262,sd,1.1,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,9,256,mittel,11.0,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,9,256,sd,1.3,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,9,277,mittel,11.3,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,9,277,sd,1.1,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,10,264,mittel,10.8,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,10,264,sd,1.1,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,10,253,mittel,11.0,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,10,253,sd,1.0,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,11,209,mittel,10.5,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,11,209,sd,1.1,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,11,262,mittel,10.7,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,11,262,sd,1.0,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,12,127,mittel,10.3,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,m,12,127,sd,0.88,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,12,123,mittel,10.8,s,10.3390/ijerph22030417,Supplement Table S1
+shuttle_5x5m,w,12,123,sd,0.98,s,10.3390/ijerph22030417,Supplement Table S1
+inverted_row_max_reps,m,6-11,352,mittel,5.0,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,m,6-11,352,se,0.4,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,m,6-11,352,ci95_unten,4.2,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,m,6-11,352,ci95_oben,5.7,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,m,12-15,242,mittel,9.8,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,m,12-15,242,se,0.6,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,m,12-15,242,ci95_unten,8.5,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,m,12-15,242,ci95_oben,11.2,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,w,6-11,370,mittel,4.3,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,w,6-11,370,se,0.3,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,w,6-11,370,ci95_unten,3.6,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,w,6-11,370,ci95_oben,4.9,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,w,12-15,231,mittel,3.7,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,w,12-15,231,se,0.4,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,w,12-15,231,ci95_unten,2.9,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+inverted_row_max_reps,w,12-15,231,ci95_oben,4.6,Wiederholungen,NCHS Data Brief 139,"db139_table.pdf, Data table for Figure 3"
+strength_10rm,m,<=135 lb,50,p95,137.25,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p90,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p80,125.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p70,115.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p60,105.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p50,95.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p40,95.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p30,95.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p20,81.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p10,65.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,p5,50.50,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,mittel,101.40,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,<=135 lb,50,sd,27.16,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p95,164.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p90,145.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p80,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p70,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p60,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p50,115.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p40,105.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p30,98.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p20,95.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p10,85.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,p5,75.50,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,mittel,116.98,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,135<-150 lb,101,sd,25.86,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p95,181.50,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p90,165.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p80,155.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p70,144.50,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p60,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p50,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p40,115.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p30,115.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p20,105.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p10,95.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,p5,86.75,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,mittel,129.14,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,150<-165 lb,186,sd,29.35,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p95,205.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p90,185.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p80,165.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p70,155.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p60,145.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p50,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p40,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p30,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p20,115.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p10,95.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,p5,85.50,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,mittel,141.11,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,165<-190 lb,301,sd,33.31,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p95,225.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p90,218.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p80,195.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p70,185.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p60,165.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p50,155.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p40,144.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p30,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p20,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p10,115.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,p5,103.50,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,mittel,159.66,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,190<-210 lb,176,sd,37.83,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p95,233.75,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p90,225.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p80,185.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p70,185.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p60,165.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p50,155.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p40,145.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p30,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p20,120.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p10,115.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,p5,95.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,mittel,158.96,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,210<-240 lb,144,sd,41.60,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p95,223.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p90,205.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p80,185.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p70,175.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p60,155.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p50,155.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p40,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p30,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p20,123.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p10,97.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,p5,87.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,mittel,153.25,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,240<-270 lb,63,sd,37.88,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p95,270.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p90,235.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p80,205.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p70,190.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p60,185.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p50,160.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p40,155.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p30,135.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p20,130.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p10,95.00,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,p5,87.50,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,mittel,168.07,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+strength_10rm,m,>270 lb,44,sd,52.19,lb,10.47206/ijsc.v1i1.40,"Table 7 (Vortest), S.7"
+farmers_carry,m,anwaerter,274,mittel,28.46,s,10.3390/ijerph192113918,Table 1
+farmers_carry,m,anwaerter,274,sd,4.03,s,10.3390/ijerph192113918,Table 1
+farmers_carry,w,anwaerter,31,mittel,32.67,s,10.3390/ijerph192113918,Table 1
+farmers_carry,w,anwaerter,31,sd,3.13,s,10.3390/ijerph192113918,Table 1
+multiple_jump_test,m,rsi,45,mittel,1.20,,10.3390/sports14110482,Abstract; 3.3
+multiple_jump_test,m,rsi,45,sd,0.35,,10.3390/sports14110482,Abstract; 3.3
+multiple_jump_test,w,rsi,46,mittel,0.91,,10.3390/sports14110482,Abstract; 3.3
+multiple_jump_test,w,rsi,46,sd,0.32,,10.3390/sports14110482,Abstract; 3.3
+weighted_pull_up_1rm,m,gesamt,47,mittel,121.43,kg,10.1186/s13102-022-00502-5,Table 2
+weighted_pull_up_1rm,m,gesamt,47,sd,14.91,kg,10.1186/s13102-022-00502-5,Table 2
+weighted_pull_up_1rm,m,relativ,47,mittel,1.37,Verhältnis,10.1186/s13102-022-00502-5,Table 2
+weighted_pull_up_1rm,m,relativ,47,sd,0.15,Verhältnis,10.1186/s13102-022-00502-5,Table 2
+lactate_step_test,m,Torhüter,11,p10,12.4,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Innenverteidiger,25,p10,13.2,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,zentrales Mittelfeld,37,p10,13.6,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Flügel,55,p10,13.9,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Stürmer,24,p10,13.7,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,gesamt,152,p10,13.7,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Torhüter,11,p25,12.5,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Innenverteidiger,25,p25,14.4,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,zentrales Mittelfeld,37,p25,14.4,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Flügel,55,p25,14.6,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Stürmer,24,p25,14.3,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,gesamt,152,p25,14.4,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Torhüter,11,p50,14.3,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Innenverteidiger,25,p50,15.1,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,zentrales Mittelfeld,37,p50,15.2,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Flügel,55,p50,14.9,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Stürmer,24,p50,15.0,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,gesamt,152,p50,15.0,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Torhüter,11,p75,14.8,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Innenverteidiger,25,p75,16.0,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,zentrales Mittelfeld,37,p75,16.0,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Flügel,55,p75,15.7,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Stürmer,24,p75,15.9,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,gesamt,152,p75,15.7,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Torhüter,11,p90,15.2,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Innenverteidiger,25,p90,16.6,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,zentrales Mittelfeld,37,p90,16.6,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Flügel,55,p90,16.1,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Stürmer,24,p90,16.5,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,gesamt,152,p90,16.4,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 2
+lactate_step_test,m,Torhüter,11,mittel,14.0,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,Torhüter,11,sd,1.06,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,Innenverteidiger,25,mittel,15.0,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,Innenverteidiger,25,sd,1.26,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,zentrales Mittelfeld,37,mittel,15.2,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,zentrales Mittelfeld,37,sd,1.14,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,Flügel,55,mittel,15.0,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,Flügel,55,sd,0.85,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,Stürmer,24,mittel,15.1,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,Stürmer,24,sd,1.01,km/h (v bei 4 mmol/l),10.3389/fphys.2019.00886,Table 3
+lactate_step_test,m,Nachwuchskader vLT2 (mod. Dmax),45,mittel,3.61,m/s,10.1007/s00421-022-05084-1,Table 1
+lactate_step_test,m,Nachwuchskader vLT2 (mod. Dmax),45,sd,0.41,m/s,10.1007/s00421-022-05084-1,Table 1
+lactate_step_test,w,Nachwuchskader vLT2 (mod. Dmax),55,mittel,3.19,m/s,10.1007/s00421-022-05084-1,Table 1
+lactate_step_test,w,Nachwuchskader vLT2 (mod. Dmax),55,sd,0.24,m/s,10.1007/s00421-022-05084-1,Table 1
+fv_profile_ergometer,m,Fussball regional gesamt Pmax,158,mittel,1129,W,10.3389/fpsyg.2021.729247,Table 1
+fv_profile_ergometer,m,Fussball regional gesamt Pmax,158,sd,222,W,10.3389/fpsyg.2021.729247,Table 1
+fv_profile_ergometer,m,Fussball regional gesamt rPmax,158,mittel,15.12,W/kg,10.3389/fpsyg.2021.729247,Table 1
+fv_profile_ergometer,m,Fussball regional gesamt rPmax,158,sd,2.66,W/kg,10.3389/fpsyg.2021.729247,Table 1
+fv_profile_ergometer,m,Fussball regional gesamt F0,158,mittel,20.74,kg,10.3389/fpsyg.2021.729247,Table 1
+fv_profile_ergometer,m,Fussball regional gesamt F0,158,sd,4.94,kg,10.3389/fpsyg.2021.729247,Table 1
+fv_profile_ergometer,m,Fussball regional gesamt v0,158,mittel,220.3,rpm,10.3389/fpsyg.2021.729247,Table 1
+fv_profile_ergometer,m,Fussball regional gesamt v0,158,sd,18.9,rpm,10.3389/fpsyg.2021.729247,Table 1
+fv_profile_ergometer,m,EXP Pmax,79,mittel,1127,W,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,EXP Pmax,79,sd,206,W,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,EXP rPmax,79,mittel,15.03,W/kg,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,EXP rPmax,79,sd,2.53,W/kg,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,EXP F0,79,mittel,20.74,kg,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,EXP F0,79,sd,4.41,kg,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,EXP v0,79,mittel,219.5,rpm,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,EXP v0,79,sd,17.5,rpm,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,CON Pmax,79,mittel,1130,W,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,CON Pmax,79,sd,238,W,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,CON rPmax,79,mittel,15.20,W/kg,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,CON rPmax,79,sd,2.80,W/kg,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,CON F0,79,mittel,20.73,kg,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,CON F0,79,sd,5.45,kg,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,CON v0,79,mittel,221.2,rpm,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,m,CON v0,79,sd,20.2,rpm,10.3389/fpsyg.2021.729247,Table 2
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen Pmax,33,mittel,507,W,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen Pmax,33,sd,85,W,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen Pmax,33,min,340,W,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen Pmax,33,max,704,W,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen rPmax,33,mittel,8.83,W/kg,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen rPmax,33,sd,1.17,W/kg,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen rPmax,33,min,6.0,W/kg,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen rPmax,33,max,11.1,W/kg,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen F0,33,mittel,120,N,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen F0,33,sd,20,N,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen F0,33,min,93,N,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen F0,33,max,179,N,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen v0,33,mittel,167,rpm,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen v0,33,sd,15,rpm,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen v0,33,min,132,rpm,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Freizeit-Marathonläuferinnen v0,33,max,195,rpm,10.3389/fphys.2018.01563,"Results, Profile"
+fv_profile_ergometer,w,Leistungsgruppe schnell Pmax,11,mittel,503,W,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe schnell Pmax,11,sd,114,W,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe schnell rPmax,11,mittel,8.59,W/kg,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe schnell rPmax,11,sd,1.17,W/kg,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe schnell F0,11,mittel,118,N,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe schnell F0,11,sd,22,N,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe schnell v0,11,mittel,167,rpm,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe schnell v0,11,sd,20,rpm,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe mittel Pmax,11,mittel,517,W,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe mittel Pmax,11,sd,81,W,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe mittel rPmax,11,mittel,9.04,W/kg,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe mittel rPmax,11,sd,1.34,W/kg,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe mittel F0,11,mittel,121,N,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe mittel F0,11,sd,24,N,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe mittel v0,11,mittel,170,rpm,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe mittel v0,11,sd,13,rpm,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe langsam Pmax,11,mittel,502,W,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe langsam Pmax,11,sd,63,W,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe langsam rPmax,11,mittel,8.84,W/kg,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe langsam rPmax,11,sd,1.04,W/kg,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe langsam F0,11,mittel,120,N,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe langsam F0,11,sd,14,N,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe langsam v0,11,mittel,165,rpm,10.3389/fphys.2018.01563,Table 2
+fv_profile_ergometer,w,Leistungsgruppe langsam v0,11,sd,12,rpm,10.3389/fphys.2018.01563,Table 2

@@ -409,7 +409,17 @@
     "workoutLoad": "Last des Workouts",
     "liftEvent": "Wo gehoben",
     "liftGear": "Ausrüstung",
-    "dopingTested": "Dopingkontrolle"
+    "dopingTested": "Dopingkontrolle",
+    "broncoForm": "Durchführung",
+    "rugbyPosition": "Position (Rugby Union)",
+    "lineRule": "Wende an der Linie",
+    "rowForm": "Ausführung",
+    "pressExercise": "Drückübung",
+    "carryForm": "Last und Strecke",
+    "jumpForm": "Auswertung",
+    "fvForm": "Ablauf",
+    "lactateForm": "Stufung und Schwelle",
+    "dragFactor": "Drag Factor (Anzeige am Gerät)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -1908,6 +1918,47 @@
       "2": "40 s, auf den Knien",
       "3": "Ohne Zeitgrenze, gestreckter Körper",
       "4": "Ohne Zeitgrenze, auf den Knien"
+    },
+    "broncoForm": {
+      "1": "Rasen, Stollenschuhe, Fuss auf oder über die Linie",
+      "2": "Anders"
+    },
+    "rugbyPosition": {
+      "front_row": "Erste Reihe (Pfeiler, Hakler)",
+      "second_row": "Zweite Reihe",
+      "back_row": "Dritte Reihe",
+      "half_backs": "Halbspieler",
+      "centres": "Innendreiviertel",
+      "back_three": "Aussendreiviertel und Schlussspieler"
+    },
+    "lineRule": {
+      "1": "Beide Füsse über die Linie",
+      "2": "Linie nur berühren"
+    },
+    "rowForm": {
+      "1": "Hüfthohe Stange, Fersen am Boden",
+      "2": "Modifizierter Klimmzug: Brust zum Band 20 cm unter der Stange"
+    },
+    "pressExercise": {
+      "1": "Bankdrücken mit der Langhantel",
+      "2": "Andere Drückübung"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, Absetzen erlaubt",
+      "2": "Andere Last oder Strecke"
+    },
+    "jumpForm": {
+      "1": "Mittel aller 10 Sprünge",
+      "2": "Mittel der 5 besten von 10 Sprüngen"
+    },
+    "fvForm": {
+      "1": "Reibungsergometer, 4 × 7 s gegen 2, 3, 4 und 5 kg",
+      "2": "Anders"
+    },
+    "lactateForm": {
+      "1": "Laufband 0 %, ab 7,2 km/h, +1,8 km/h je 3 min, Schwelle 4 mmol/l",
+      "2": "Laufband 1 %, ab 8,6 km/h, +1,4 km/h je 5 min, Schwelle nach modifiziertem Dmax",
+      "3": "Anders"
     }
   }
 }

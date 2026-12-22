@@ -409,7 +409,17 @@
     "workoutLoad": "Charge du workout",
     "liftEvent": "Cadre de l’essai",
     "liftGear": "Équipement",
-    "dopingTested": "Contrôle antidopage"
+    "dopingTested": "Contrôle antidopage",
+    "broncoForm": "Déroulement",
+    "rugbyPosition": "Poste (rugby à XV)",
+    "lineRule": "Demi-tour à la ligne",
+    "rowForm": "Exécution",
+    "pressExercise": "Exercice de poussée",
+    "carryForm": "Charge et parcours",
+    "jumpForm": "Calcul du résultat",
+    "fvForm": "Déroulement",
+    "lactateForm": "Paliers et seuil",
+    "dragFactor": "Drag factor (affiché sur l’appareil)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -1908,6 +1918,47 @@
       "2": "40 s, sur les genoux",
       "3": "Sans limite de temps, corps tendu",
       "4": "Sans limite de temps, sur les genoux"
+    },
+    "broncoForm": {
+      "1": "Herbe, chaussures à crampons, pied sur la ligne ou au-delà",
+      "2": "Autre"
+    },
+    "rugbyPosition": {
+      "front_row": "Première ligne",
+      "second_row": "Deuxième ligne",
+      "back_row": "Troisième ligne",
+      "half_backs": "Demis",
+      "centres": "Centres",
+      "back_three": "Ailiers et arrière"
+    },
+    "lineRule": {
+      "1": "Les deux pieds au-delà de la ligne",
+      "2": "Ligne seulement touchée"
+    },
+    "rowForm": {
+      "1": "Barre à hauteur de hanche, talons au sol",
+      "2": "Traction modifiée : poitrine jusqu’à une bande 20 cm sous la barre"
+    },
+    "pressExercise": {
+      "1": "Développé couché à la barre",
+      "2": "Autre exercice de poussée"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, poser autorisé",
+      "2": "Autre charge ou parcours"
+    },
+    "jumpForm": {
+      "1": "Moyenne des 10 sauts",
+      "2": "Moyenne des 5 meilleurs sauts sur 10"
+    },
+    "fvForm": {
+      "1": "Ergomètre à friction, 4 × 7 s contre 2, 3, 4 et 5 kg",
+      "2": "Autre"
+    },
+    "lactateForm": {
+      "1": "Tapis 0 %, dès 7,2 km/h, +1,8 km/h toutes les 3 min, seuil 4 mmol/l",
+      "2": "Tapis 1 %, dès 8,6 km/h, +1,4 km/h toutes les 5 min, seuil par Dmax modifié",
+      "3": "Autre"
     }
   }
 }

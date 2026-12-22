@@ -125,6 +125,24 @@ export const BINDUNG: Record<string, Bindung> = {
   bjj_sprung: 'mittelwert',
   bjj_bank: 'mittelwert',
   bjj_judogi: 'mittelwert',
+  // Weakley et al. 2026, Autorenmanuskript: Modellwerte je Position, nie eine Stufe.
+  bronco_super_rugby: 'orientierung',
+  // Allisse et al. 2025: Mittelwert und Streuung je Lebensjahr; Startstellung und Zeitmessung nicht genannt.
+  shuttle55_quebec: 'mittelwert',
+  // NCHS Data Brief 139, gemeinfrei: nur Mittelwert, die Quelle nennt den Standardfehler statt der Streuung.
+  klimmzugband_usa: 'mittelwert',
+  // Piper et al. 2021: Studenten einer Hochschule in einem Kraftkurs, je Klasse des Körpergewichts.
+  bank10rm_studenten: 'orientierung',
+  carry_feuerwehr: 'mittelwert',
+  sprung105_freizeit: 'mittelwert',
+  // Talaber et al. 2022: eine einzige Einheit, Alter nicht genannt.
+  klimmzug1rm_polizei: 'mittelwert',
+  // Schwesig et al. 2019: Laufband, 4 mmol/l, dritte und vierte Liga.
+  laktat4_fussball: 'orientierung',
+  laktat_dmax_kader: 'mittelwert',
+  // Nikolaidis et al. 2018 und 2021: nur die Leistung; die Kraft misst die Quelle als Bremslast.
+  fv_ergometer_fussball: 'mittelwert',
+  fv_ergometer_marathon: 'mittelwert',
 }
 
 /**

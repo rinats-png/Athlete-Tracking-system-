@@ -280,4 +280,81 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
       en: 'Men with a blue to black belt from two clubs. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.',
     },
   },
+  bronco_super_rugby: {
+    name: { de: 'Super Rugby, gleiche Position', en: 'Super Rugby, same position' },
+    hinweis: {
+      de: 'Profis im Rugby Union, 2015 bis 2025. Auf Rasen, in Rugbyschuhen, Fuss an die Linie, nach rund 20 Minuten Aufwärmen. Die Perzentile hat die Quelle aus einem Modell gerechnet. Das Alter nennt sie nur als Mittel (22 bis 25 Jahre); 18 bis 35 ist eine Annahme von KYDON.',
+      en: 'Rugby union professionals, 2015 to 2025. On grass, in rugby boots, foot on the line, after about 20 minutes of warm-up. The source calculated the percentiles from a model. It gives age only as an average (22 to 25 years); 18 to 35 is an assumption by KYDON.',
+    },
+  },
+  shuttle55_quebec: {
+    name: { de: 'Schulkinder in Québec, gleiches Lebensjahr', en: 'Schoolchildren in Quebec, same year of age' },
+    hinweis: {
+      de: 'In der Halle, jede Linie mit beiden Füssen überquert, der schnellere von zwei Läufen. Wie die Zeit genommen wurde und wie der Start war, nennt die Quelle nicht.',
+      en: 'Indoors, each line crossed with both feet, the faster of two runs. The source does not state how the time was taken or how the run started.',
+    },
+  },
+  klimmzugband_usa: {
+    name: { de: 'Kinder und Jugendliche in den USA, gleiche Altersgruppe', en: 'Children and adolescents in the USA, same age group' },
+    hinweis: {
+      de: 'Landesweite Erhebung von 2012. Obergriff, Fersen am Boden, gezählt wird, wenn die Brust das Band 20 cm unter der Stange berührt. Tempo und Abbruchregel nennt die Quelle nicht.',
+      en: 'Nationwide survey from 2012. Overhand grip, heels on the floor; a repetition counts when the chest touches the band 20 cm below the bar. The source does not state pace or stopping rule.',
+    },
+  },
+  bank10rm_studenten: {
+    name: { de: 'Studenten in den USA im Kraftkurs, gleiches Körpergewicht', en: 'Students in the USA on a strength course, same body weight' },
+    hinweis: {
+      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses, im Mittel knapp vier Jahre Erfahrung. Gilt nur für das Bankdrücken mit der Langhantel, nicht für die Summe des Tests. Die Personenzahlen weichen in zwei Tabellen der Quelle um bis zu zwei voneinander ab; hier steht die kleinere.',
+      en: 'Men at one university at the start of a strength course, with almost four years of experience on average. Applies only to the barbell bench press, not to the test total. Two tables in the source differ by up to two people per group; the smaller number is shown.',
+    },
+  },
+  carry_feuerwehr: {
+    name: { de: 'Bewerbende bei der Feuerwehr in Kalifornien', en: 'Firefighter applicants in California' },
+    hinweis: {
+      de: 'Letzter Test einer Reihe, im Freien, Zeit von Hand. Aufnehmen vom Boden, gehen oder laufen, Absetzen erlaubt. Alter nur als «über 18» genannt; die Grenze 40 ist eine Annahme von KYDON.',
+      en: 'Last test of a series, outdoors, hand-timed. Picked up from the floor, walking or running, setting down allowed. Age is given only as “over 18”; the limit of 40 is an assumption by KYDON.',
+    },
+  },
+  sprung105_freizeit: {
+    name: { de: 'Freizeitaktive Erwachsene, gleiches Geschlecht', en: 'Recreationally active adults, same sex' },
+    hinweis: {
+      de: 'Mehr als vier Stunden Training je Woche, im Mittel 37 Jahre. Mit einem optischen Gitter gemessen, Hände an der Hüfte, bester von drei Durchgängen. Ohne obere Altersgrenze in der Quelle; 60 ist eine Annahme von KYDON.',
+      en: 'More than four hours of training a week, 37 years on average. Measured with an optical grid, hands on hips, best of three rounds. The source gives no upper age limit; 60 is an assumption by KYDON.',
+    },
+  },
+  klimmzug1rm_polizei: {
+    name: { de: 'Spezialeinheit der Polizei in Australien, Männer', en: 'Special police unit in Australia, men' },
+    hinweis: {
+      de: 'Eine einzige Einheit mit betreutem Krafttraining. Griff weiter als schulterbreit, Gewicht am Gürtel, Kinn über die Stange. Ob aus gestreckten Armen begonnen wurde, sagt die Quelle nicht. Auch das Alter nennt sie nicht; 21 bis 50 ist eine Annahme von KYDON.',
+      en: 'A single unit with supervised strength training. Grip wider than shoulder width, weight on a belt, chin over the bar. The source does not say whether the pull started from straight arms. It does not state age either; 21 to 50 is an assumption by KYDON.',
+    },
+  },
+  laktat4_fussball: {
+    name: { de: 'Berufsfussballer, 3. und 4. Liga in Deutschland', en: 'Professional footballers, German third and fourth division' },
+    hinweis: {
+      de: 'Laufband ohne Steigung, Schwelle fest bei 4 mmol/l, alle Positionen zusammen. Das Alter nennt die Quelle nur als Mittel (25 Jahre); 18 bis 35 ist eine Annahme von KYDON.',
+      en: 'Treadmill without incline, threshold fixed at 4 mmol/l, all positions together. The source gives age only as an average (25 years); 18 to 35 is an assumption by KYDON.',
+    },
+  },
+  laktat_dmax_kader: {
+    name: { de: 'Nachwuchskader in Deutschland, verschiedene Sportarten', en: 'Youth squad athletes in Germany, various sports' },
+    hinweis: {
+      de: 'Laufband mit 1 % Steigung, Schwelle nach dem modifizierten Dmax-Verfahren. Die Sportarten stehen in der Quelle nicht getrennt. Das Alter nennt sie nur als Mittel (15 bis 16 Jahre); die Grenze 13 ist eine Annahme von KYDON.',
+      en: 'Treadmill at 1% incline, threshold by the modified Dmax method. The source does not separate the sports. It gives age only as an average (15 to 16 years); the lower limit of 13 is an assumption by KYDON.',
+    },
+  },
+  fv_ergometer_fussball: {
+    name: { de: 'Fussballer regionaler Vereine, Männer', en: 'Regional-level footballers, men' },
+    hinweis: {
+      de: 'Verglichen wird nur die Leistung in Watt. Die Kraft misst die Quelle als Bremslast, nicht als Kraft am Pedal. Das Alter nennt sie nur als Mittel; die Grenzen 18 bis 35 sind eine Annahme von KYDON.',
+      en: 'Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 18 to 35 are an assumption by KYDON.',
+    },
+  },
+  fv_ergometer_marathon: {
+    name: { de: 'Freizeitläuferinnen, Marathon', en: 'Recreational runners, marathon, women' },
+    hinweis: {
+      de: 'Verglichen wird nur die Leistung in Watt. Die Kraft misst die Quelle als Bremslast, nicht als Kraft am Pedal. Das Alter nennt sie nur als Mittel; die Grenzen 22 bis 58 sind eine Annahme von KYDON.',
+      en: 'Only the power in watts is compared. The source measures force as brake load, not as force on the pedal. It gives age only as an average; the limits 22 to 58 are an assumption by KYDON.',
+    },
+  },
 }

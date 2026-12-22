@@ -55,6 +55,14 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['deadlift_1rm', 'loadKg', { liftEvent: 1, liftGear: 1 }, { liftEvent: 1, liftGear: 2 }],
   ['fran', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
   ['grace', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
+  ['bronco_shuttle_1200m', 'durationSeconds', { broncoForm: 1 }, { broncoForm: 2 }],
+  ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 2 }],
+  ['inverted_row_max_reps', 'reps', { rowForm: 1 }, { rowForm: 2 }],
+  ['strength_10rm', 'total10RmKg', { pressExercise: 1 }, { pressExercise: 2 }],
+  ['farmers_carry', 'durationSeconds', { carryForm: 1 }, { carryForm: 2 }],
+  ['multiple_jump_test', 'meanJumpHeightCm', { jumpForm: 1 }, { jumpForm: 2 }],
+  ['fv_profile_ergometer', 'pmaxW', { fvForm: 1 }, { fvForm: 2 }],
+  ['lactate_step_test', 'thresholdSpeed', { lactateForm: 1 }, { lactateForm: 2 }],
 ]
 
 test.describe('Fachlogik', () => {
@@ -102,6 +110,16 @@ test.describe('Fachlogik', () => {
     expect(variantExport(neu)).toBe('posture=standing')
     expect(variantExport(alt('a', '2026-01-01'))).toBe('')
     expect(variantValues('grip_strength', { posture: null, gripKg: 5 })).toEqual({})
+  })
+
+  test('Drag Factor: freiwillige Angabe, trennt keine Messungen', () => {
+    const feld = getTest('row_2000m')!.fields.find((f) => f.key === 'dragFactor')!
+    expect(feld.required).toBe(false)
+    const ohne = result('a', 'row_2000m', '2026-01-01', 450, { durationSeconds: 450 })
+    const mit = result('b', 'row_2000m', '2026-02-01', 445, { durationSeconds: 445, dragFactor: 120 })
+    expect(sameProtocol(ohne, mit)).toBe(true)
+    expect(hasErrors(valueIssues(getTest('row_2000m')!, 'dragFactor', 20))).toBe(true)
+    expect(hasErrors(valueIssues(getTest('row_2000m')!, 'dragFactor', 120))).toBe(false)
   })
 
   test('Bestand: Variante übersteht Laden ohne Schemaänderung, ältere Messung bleibt unverändert', () => {

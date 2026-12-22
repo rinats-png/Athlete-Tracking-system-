@@ -121,7 +121,7 @@ export const eintragSchema = z.strictObject({
   kategorien: z.array(z.enum(REFERENZKATEGORIEN)).min(1),
   testSlug: text,
   metricKey: text,
-  einheit: z.enum(['kg', 'Würfe', 'bpm/Wurf', 'kg/kg', 'ml/kg/min', 'm', 'cm', 'Stufe', 's', 'W', 'Wdh.']),
+  einheit: z.enum(['kg', 'Würfe', 'bpm/Wurf', 'kg/kg', 'ml/kg/min', 'm', 'cm', 'Stufe', 's', 'W', 'Wdh.', 'km/h', 'm/s']),
   richtung: z.enum(['higher_is_better', 'lower_is_better']),
   verfahren: z.strictObject({
     /** Fassung des Protokolls, wie die Quelle sie nennt. */
