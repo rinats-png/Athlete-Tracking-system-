@@ -70,7 +70,9 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   }
 
   const reps = result.values.reps
-  if (reps != null && reps > 10) {
+  // Nur wo aus den Wiederholungen ein 1RM geschätzt wurde; achtzehn Klimmzüge sind keine Schätzung.
+  const estimated = result.metrics.one_rm_kg != null || result.metrics.total_load_kg != null
+  if (estimated && reps != null && reps > 10) {
     reasons.push('quality.estimatedFromManyReps')
     status = 'questionable'
   }
