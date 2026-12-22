@@ -3,9 +3,6 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
 import { RouteError } from '@/routes/RouteError'
-import { OverviewScreen } from '@/features/overview/OverviewScreen'
-import { AthleteToday } from '@/features/today/AthleteToday'
-import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
 
 /*
  * Der Einstieg läuft genau einmal je Bestand. Er liegt deshalb in einem
@@ -34,7 +31,7 @@ const LEGAL_ROUTES: Record<string, 'ImprintScreen' | 'PrivacyScreen' | 'TermsScr
 }
 
 const WelcomeScreen = lazy(() =>
-  import('@/features/auth/WelcomeScreen').then((m) => ({ default: m.WelcomeScreen })),
+  Promise.all([import('@/features/auth/WelcomeScreen'), loadExtra()]).then(([m]) => ({ default: m.WelcomeScreen })),
 )
 
 // Der Zusatzteil des Wörterbuchs gehört dazu: der Einstieg zeigt
@@ -44,12 +41,20 @@ const OnboardingFlow = lazy(() =>
     default: m.OnboardingFlow,
   })),
 )
+// Anmeldung, Zurücksetzen und Vorspann sieht man nicht bei jedem Start; sie liegen
+// nicht im Startpaket (der Service Worker hält sie trotzdem für offline vor).
+const AuthScreen = lazy(() =>
+  Promise.all([import('@/features/auth/AuthScreen'), loadExtra()]).then(([m]) => ({ default: m.AuthScreen })),
+)
+const RecoveryScreen = lazy(() =>
+  Promise.all([import('@/features/auth/RecoveryScreen'), loadExtra()]).then(([m]) => ({ default: m.RecoveryScreen })),
+)
+const IntroSequence = lazy(() =>
+  Promise.all([import('@/features/intro/IntroSequence'), loadExtra()]).then(([m]) => ({ default: m.IntroSequence })),
+)
 import { AppDataProvider, readMode, writeMode, useAppData, type AppMode } from '@/lib/store/AppDataProvider'
 import { loadExtra } from '@/i18n'
-import { IntroSequence } from '@/features/intro/IntroSequence'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
-import { AuthScreen } from '@/features/auth/AuthScreen'
-import { RecoveryScreen } from '@/features/auth/RecoveryScreen'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { isBoth, readAccount, type Account } from '@/features/auth/account'
 import { hasStoredSession, sessionLost } from '@/lib/supabase/session'
@@ -113,11 +118,12 @@ function screen<T extends Record<string, ComponentType>>(
 }
 
 const COACH_TODAY = screen(() => import('@/features/coach/CoachToday'), 'CoachToday')
+const ATHLETE_TODAY = screen(() => import('@/features/today/AthleteToday').then(({ AthleteToday }) => ({ AthleteToday })), 'AthleteToday')
 
 /** Startseite: Trainer sehen «Heute» mit der Teamlage, alle anderen die Übersicht. */
 function HomeRoute() {
   const { role } = useAppData()
-  return role === 'coach' ? COACH_TODAY : <AthleteToday />
+  return role === 'coach' ? COACH_TODAY : ATHLETE_TODAY
 }
 
 const router = createBrowserRouter([
@@ -132,7 +138,7 @@ const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomeRoute /> },
-          { path: 'diagnostik', element: <DiagnosticsHub /> },
+          { path: 'diagnostik', element: screen(() => import('@/features/diagnostics/DiagnosticsHub').then(({ DiagnosticsHub }) => ({ DiagnosticsHub })), 'DiagnosticsHub') },
           { path: 'diagnostik/bereich/:area', element: screen(() => import('@/features/diagnostics/AreaScreen'), 'AreaScreen') },
           { path: 'diagnostik/termine', element: screen(() => import('@/features/assessments/AssessmentListScreen'), 'AssessmentListScreen') },
           { path: 'sport/:id', element: screen(() => import('@/features/diagnostics/SportScreen'), 'SportScreen') },
@@ -192,7 +198,7 @@ const router = createBrowserRouter([
           { path: 'woche', element: screen(() => import('@/features/week/WeekReviewScreen'), 'WeekReviewScreen') },
           { path: 'checkin', element: screen(() => import('@/features/today/CheckInScreen'), 'CheckInScreen') },
           { path: 'performance', element: screen(() => import('@/features/performance/PerformanceScreen'), 'PerformanceScreen') },
-          { path: 'uebersicht', element: <OverviewScreen /> },
+          { path: 'uebersicht', element: screen(() => import('@/features/overview/OverviewScreen'), 'OverviewScreen') },
           { path: 'mehr', element: screen(() => import('@/features/more/MoreScreen'), 'MoreScreen') },
           { path: 'trainer/gruppentest', element: screen(() => import('@/features/coach/GroupTestScreen'), 'GroupTestScreen') },
           { path: 'trainer/kiosk', element: screen(() => import('@/features/coach/KioskScreen'), 'KioskScreen') },
@@ -302,13 +308,15 @@ export default function App() {
   // sich gerade nicht anmelden.
   if (recovery) {
     return (
-      <RecoveryScreen
-        link={recovery}
-        onDone={(next) => {
-          setRecovery(null)
-          if (next) signedIn(next)
-        }}
-      />
+      <Suspense fallback={null}>
+        <RecoveryScreen
+          link={recovery}
+          onDone={(next) => {
+            setRecovery(null)
+            if (next) signedIn(next)
+          }}
+        />
+      </Suspense>
     )
   }
 
@@ -316,7 +324,11 @@ export default function App() {
   // ohne Anmeldung beim Dienst. Hat der Dienst eine Sitzung beendet, bleibt
   // die App offen und bittet um eine neue Anmeldung (SyncAttentionNotice).
   if (!account || !(hasStoredSession() || sessionLost())) {
-    return <AuthScreen onSignedIn={signedIn} />
+    return (
+      <Suspense fallback={null}>
+        <AuthScreen onSignedIn={signedIn} />
+      </Suspense>
+    )
   }
 
   /*
@@ -326,12 +338,14 @@ export default function App() {
    */
   if (intro) {
     return (
-      <IntroSequence
-        onDone={() => {
-          markIntroSeen()
-          setIntro(false)
-        }}
-      />
+      <Suspense fallback={null}>
+        <IntroSequence
+          onDone={() => {
+            markIntroSeen()
+            setIntro(false)
+          }}
+        />
+      </Suspense>
     )
   }
 
