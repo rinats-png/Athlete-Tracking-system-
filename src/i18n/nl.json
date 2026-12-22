@@ -328,7 +328,9 @@
     "equipmentMissing": "ontbreekt: {{items}}",
     "equipmentDoable": "{{count}} daarvan met jouw materiaal",
     "equipmentNoneDoable": "Niets hiervan is met dit materiaal te meten. Eén item erbij en de catalogus vult zich weer.",
-    "attachToOpen": "Meetellen bij de open sessie \"{{title}}\". Zonder vinkje blijft het resultaat een losse test en blijft de sessie open."
+    "attachToOpen": "Meetellen bij de open sessie \"{{title}}\". Zonder vinkje blijft het resultaat een losse test en blijft de sessie open.",
+    "phaseSet": "Serie {{n}} van {{of}}",
+    "phaseRest": "Rust"
   },
   "history": {
     "title": "Historie",

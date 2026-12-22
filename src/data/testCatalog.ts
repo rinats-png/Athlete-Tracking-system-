@@ -2,6 +2,12 @@ import type { DeriveContext, PutMetric } from './testDerive'
 import type { EquipmentId } from './equipment'
 import { TEST_CLASSIFICATION, type TestClassification } from './testClassification'
 
+/** Abschnitt einer Testuhr: eine Serie oder die Pause danach. */
+export interface TestPhase {
+  seconds: number
+  rest?: boolean
+}
+
 /**
  * Testkatalog als Client-Daten.
  *
@@ -70,7 +76,7 @@ export interface TestDefinition extends TestClassification {
   primaryMetric: string
   primaryUnit: string
   fields: TestField[]
-  protocol: { mode: ProtocolMode; durationSeconds?: number; targetDistanceM?: number; attempts?: number }
+  protocol: { mode: ProtocolMode; durationSeconds?: number; targetDistanceM?: number; attempts?: number; phases?: TestPhase[] }
   requiresBodyWeight: boolean
   /**
    * `lab`: braucht Geräte oder Personal, die ausserhalb eines Instituts

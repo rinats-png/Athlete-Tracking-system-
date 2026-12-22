@@ -4,7 +4,9 @@ import { Pause, Play, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { formatDuration } from '@/lib/format'
 import { useWakeLock } from '@/lib/useWakeLock'
-import { playEndSignal, prepareEndSignal } from '@/lib/endSignal'
+import { playEndSignal, playTone, prepareEndSignal, vibrate } from '@/lib/endSignal'
+import { phaseAt } from '@/domain/testPhases'
+import type { TestPhase } from '@/data/testCatalog'
 
 /**
  * Countdown für Tests mit fester Dauer.
@@ -18,8 +20,11 @@ import { playEndSignal, prepareEndSignal } from '@/lib/endSignal'
  * während der Messung wach, und das Ende wird hörbar und spürbar gemeldet.
  * Ohne beides läuft man an einem abgeschalteten Telefon vorbei zu weit — und
  * merkt es nicht.
+ *
+ * `phases`: Serien und Pausen (SJFT, SWFT). Die Uhr läuft durch, nennt den
+ * Abschnitt und meldet jeden Wechsel mit Ton und Vibration.
  */
-export function Timer({ seconds, locked = false }: { seconds: number; locked?: boolean }) {
+export function Timer({ seconds, phases, locked = false }: { seconds: number; phases?: TestPhase[]; locked?: boolean }) {
   const { t } = useTranslation()
   const [remaining, setRemaining] = useState(seconds)
   const [running, setRunning] = useState(false)
@@ -30,6 +35,8 @@ export function Timer({ seconds, locked = false }: { seconds: number; locked?: b
   // Das Signal darf genau einmal kommen: zwischen dem Erreichen der Null und
   // dem Abräumen des Intervalls kann noch ein weiterer Tick laufen.
   const signalled = useRef(false)
+  // Der zuletzt gemeldete Abschnitt; null: seit dem Start noch keiner.
+  const phaseIndex = useRef<number | null>(null)
 
   useEffect(() => {
     if (!running) return
@@ -37,6 +44,14 @@ export function Timer({ seconds, locked = false }: { seconds: number; locked?: b
       if (endsAt.current == null) return
       const left = Math.max(0, (endsAt.current - Date.now()) / 1000)
       setRemaining(left)
+      const phase = phases ? phaseAt(phases, seconds - left) : null
+      if (phase && phase.index !== phaseIndex.current) {
+        if (phaseIndex.current != null) {
+          vibrate(phase.rest ? 200 : [80, 60, 80])
+          playTone(phase.rest ? 660 : 880)
+        }
+        phaseIndex.current = phase.index
+      }
       if (left <= 0) {
         setRunning(false)
         if (!signalled.current) {
@@ -54,7 +69,7 @@ export function Timer({ seconds, locked = false }: { seconds: number; locked?: b
       window.clearInterval(id)
       document.removeEventListener('visibilitychange', tick)
     }
-  }, [running])
+  }, [running, phases, seconds])
 
   const start = useCallback(() => {
     // Muss aus der Berührung heraus geschehen: iOS gibt den Ton sonst nicht
@@ -71,10 +86,12 @@ export function Timer({ seconds, locked = false }: { seconds: number; locked?: b
     setRunning(false)
     signalled.current = false
     endsAt.current = null
+    phaseIndex.current = null
     setRemaining(seconds)
   }, [seconds])
 
   const done = remaining <= 0
+  const phase = phases ? phaseAt(phases, seconds - remaining) : null
 
   // Wird die Bestätigung zurückgenommen, hält die Uhr an.
   useEffect(() => {
@@ -134,6 +151,12 @@ export function Timer({ seconds, locked = false }: { seconds: number; locked?: b
           {formatDuration(Math.ceil(remaining))}
         </output>
       </div>
+      {phase && (
+        <p className="text-[15px] font-semibold" data-testid="timer-phase" data-rest={phase.rest}>
+          <span role="status">{phase.rest ? t('tests.phaseRest') : t('tests.phaseSet', { n: phase.set, of: phase.sets })}</span>
+          <span className="ml-2 tabular-nums text-ink-secondary">{formatDuration(Math.ceil(phase.left))}</span>
+        </p>
+      )}
       <div className="flex gap-2">
         {running ? (
           <Button variant="outline" size="sm" onClick={pause}>

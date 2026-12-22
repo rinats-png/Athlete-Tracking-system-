@@ -43,7 +43,12 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
       ...HR_AFTER,
       RPE,
     ],
-    protocol: { mode: 'countdown', durationSeconds: 90 },
+    // Die Uhr läuft durch: 3 × 30 s Würfe mit je 20 s Pause (Marković et al. 2022, PMC9465761).
+    protocol: {
+      mode: 'countdown',
+      durationSeconds: 130,
+      phases: [{ seconds: 30 }, { seconds: 20, rest: true }, { seconds: 30 }, { seconds: 20, rest: true }, { seconds: 30 }],
+    },
     requiresBodyWeight: false,
     derivedMetrics: ['swft_index', 'totalThrows'],
     derive: (values, _ctx, put) => {

@@ -328,7 +328,9 @@
     "equipmentMissing": "fehlt: {{items}}",
     "equipmentDoable": "{{count}} davon mit deiner Ausrüstung",
     "equipmentNoneDoable": "Mit dieser Ausrüstung lässt sich hier nichts messen. Ein Stück mehr, und der Katalog füllt sich wieder.",
-    "attachToOpen": "Zum laufenden Termin «{{title}}» zählen. Ohne Haken bleibt das Ergebnis ein Einzeltest und der Termin offen."
+    "attachToOpen": "Zum laufenden Termin «{{title}}» zählen. Ohne Haken bleibt das Ergebnis ein Einzeltest und der Termin offen.",
+    "phaseSet": "Serie {{n}} von {{of}}",
+    "phaseRest": "Pause"
   },
   "history": {
     "title": "Verlauf",

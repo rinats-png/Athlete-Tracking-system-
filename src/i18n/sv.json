@@ -328,7 +328,9 @@
     "equipmentMissing": "saknas: {{items}}",
     "equipmentDoable": "{{count}} av dem med din utrustning",
     "equipmentNoneDoable": "Inget här kan mätas med den utrustningen. Ett föremål till och katalogen fylls igen.",
-    "attachToOpen": "Räkna in i det öppna testtillfället ”{{title}}”. Utan bock förblir resultatet ett enskilt test och tillfället förblir öppet."
+    "attachToOpen": "Räkna in i det öppna testtillfället ”{{title}}”. Utan bock förblir resultatet ett enskilt test och tillfället förblir öppet.",
+    "phaseSet": "Serie {{n}} av {{of}}",
+    "phaseRest": "Vila"
   },
   "history": {
     "title": "Historik",

@@ -328,7 +328,9 @@
     "equipmentMissing": "mangler: {{items}}",
     "equipmentDoable": "{{count}} af dem med dit udstyr",
     "equipmentNoneDoable": "Intet her kan måles med dette udstyr. Én ting mere, og kataloget fyldes igen.",
-    "attachToOpen": "Tæl med i den åbne session \"{{title}}\". Uden markering forbliver resultatet en enkelt test, og sessionen forbliver åben."
+    "attachToOpen": "Tæl med i den åbne session \"{{title}}\". Uden markering forbliver resultatet en enkelt test, og sessionen forbliver åben.",
+    "phaseSet": "Serie {{n}} af {{of}}",
+    "phaseRest": "Pause"
   },
   "history": {
     "title": "Historik",

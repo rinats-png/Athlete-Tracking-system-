@@ -321,7 +321,7 @@ export function TestRunScreen() {
           {(test.protocol.mode === 'countdown' || test.protocol.mode === 'amrap') &&
             test.protocol.durationSeconds != null && (
               <div className="border-t border-line px-4 py-4">
-                <Timer seconds={test.protocol.durationSeconds} locked={locked} />
+                <Timer seconds={test.protocol.durationSeconds} phases={test.protocol.phases} locked={locked} />
               </div>
             )}
 
