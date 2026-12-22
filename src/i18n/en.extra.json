@@ -1780,7 +1780,7 @@
       "review_date_passed": "The review date has been reached.",
       "two_lower_beyond_noise": "The two most recent values are further below your earlier median than your variation explains.",
       "two_higher_beyond_noise": "The two most recent values are further above your earlier median than your variation explains.",
-      "station_beyond_own_noise": "The deviation is larger than your own variation at this station.",
+      "station_beyond_own_noise": "Both of your latest simulations are above the limit for this station.",
       "sessions_below_band": "At least two sessions with an entry were below the lower limit.",
       "gi_repeated": "At least two sessions with symptoms of 2 or 3 out of 3.",
       "two_weeks_below_band": "Two weeks in a row below the band.",
@@ -1866,7 +1866,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} slower than usual",
-        "body": "In the most recent simulation {{delta}} % above your own median — more than the {{detectable}} % your variation at this station explains."
+        "body": "In the most recent simulation {{delta}} % above your own median, and the one before was above it too. A change is detectable from {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Intake in long sessions below the range",
@@ -2022,8 +2022,8 @@
     "verdict": {
       "no_history": "first simulation",
       "within_noise": "no verdict",
-      "slower": "slower than your variation explains (from {{detectable}} %)",
-      "faster": "faster than your variation explains (from {{detectable}} %)"
+      "slower": "slower in both of your latest simulations than your variation explains (from {{detectable}} %)",
+      "faster": "faster in both of your latest simulations than your variation explains (from {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX simulation",

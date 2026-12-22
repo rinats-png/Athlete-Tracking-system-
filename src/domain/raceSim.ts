@@ -16,9 +16,11 @@ import type { StoredResult } from '@/lib/store/localStore'
  *
  * KEINE NORMEN. Es gibt keine belastbaren Testnormen für eine Simulation
  * (references.ts, Lückenliste). Verglichen wird nur mit sich selbst, und
- * «langsamer/schneller» wird nur ausgesprochen, wenn die Abweichung grösser
- * ist als die eigene Streuung dieser Station (ab vier früheren Simulationen,
- * Schwelle aus change.ts) — sonst steht die Zahl ohne Urteil da (§19 Regel 7).
+ * «langsamer/schneller» wird nur ausgesprochen, wenn es sechs vergleichbare
+ * Simulationen gibt und BEIDE jüngsten auf derselben Seite weiter vom Median
+ * der früheren liegen, als die eigene Streuung dieser Station erklärt
+ * (Schwelle aus change.ts, mindestens 3 %) — sonst steht die Zahl ohne Urteil
+ * da (§19 Regel 7).
  *
  * «GRÖSSTER ANTEIL» ist eine Beschreibung, kein Befund: die Station, die am
  * meisten Zeit kostet, ist nicht automatisch der Limiter — die Rudern-Station
@@ -26,7 +28,9 @@ import type { StoredResult } from '@/lib/store/localStore'
  * Station, die gegen die EIGENEN früheren Simulationen am weitesten zurückliegt.
  */
 
-export const RACE_SIM_VERSION = '1.0.0'
+export const RACE_SIM_VERSION = '1.1.0'
+/** So viele vergleichbare Simulationen braucht ein Stationsurteil: vier im Bezug und die zwei jüngsten. */
+const STATION_MIN_SIMS = DURABILITY_MIN_BASELINE + 2
 
 export type StationVerdict = 'slower' | 'faster' | 'within_noise' | 'no_history'
 
@@ -35,7 +39,7 @@ export interface StationRow {
   seconds: number
   /** Anteil an der Gesamtzeit in Prozent. */
   sharePct: number
-  /** Median dieser Station in früheren Simulationen. */
+  /** Median dieser Station im Bezug: ab sechs Simulationen ohne die zwei jüngsten. */
   ownMedian: number | null
   /** Abweichung vom eigenen Median in Prozent. Positiv = langsamer. */
   deltaPct: number | null
@@ -59,7 +63,10 @@ export interface HyroxBreakdown {
   largestShare: HyroxStation
   /** Station am weitesten über dem eigenen Median, jenseits der Streuung — oder null. */
   ownLimiter: HyroxStation | null
+  /** Zahl der Simulationen im Bezug. */
   priorSims: number
+  /** Die zweitjüngste Simulation, wenn sie das Urteil mitträgt — sonst null. */
+  confirmation: { resultId: string; day: string; stations: number[] } | null
 }
 
 function num(v: unknown): number | null {
@@ -92,7 +99,8 @@ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
   // Eine fragliche frühere Simulation ist kein Bezug; die jüngste bleibt immer sichtbar, dann ohne Urteil.
   const fraglich = (r: StoredResult) => assessQuality(r).status === 'questionable'
   const prior = sims.slice(0, -1).filter((x) => !fraglich(x.r))
-  const judged = !fraglich(last.r)
+  const second = !fraglich(last.r) && prior.length + 1 >= STATION_MIN_SIMS ? prior.at(-1)! : null
+  const reference = second ? prior.slice(0, -1) : prior
   const { runs, stations, roxzone } = last.v
   const runTotal = runs.reduce((a, b) => a + b, 0)
   const stationTotal = stations.reduce((a, b) => a + b, 0)
@@ -100,18 +108,24 @@ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
 
   const rows: StationRow[] = HYROX_STATIONS.map((station, i) => {
     const seconds = stations[i]
-    const history = prior.map((p) => p.v.stations[i])
+    const history = reference.map((p) => p.v.stations[i])
     const ownMedian = median(history)
-    const deltaPct = ownMedian == null || ownMedian <= 0 ? null : round1(((seconds - ownMedian) / ownMedian) * 100)
+    const delta = (s: number) => (ownMedian == null || ownMedian <= 0 ? null : ((s - ownMedian) / ownMedian) * 100)
+    const now = delta(seconds)
     let detectablePct: number | null = null
     let verdict: StationVerdict = ownMedian == null ? 'no_history' : 'within_noise'
-    if (judged && history.length >= DURABILITY_MIN_BASELINE && ownMedian != null) {
+    if (second && now != null) {
       // Streuung der Station in Prozent ihres Medians.
-      const own = detectionLimit(ownScatter(history.map((h) => (h / ownMedian) * 100)), history.length) ?? 0
-      detectablePct = round1(Math.max(3, own))
-      if (deltaPct != null && deltaPct > detectablePct) verdict = 'slower'
-      else if (deltaPct != null && deltaPct < -detectablePct) verdict = 'faster'
+      const own = detectionLimit(ownScatter(history.map((h) => (h / ownMedian!) * 100)), history.length) ?? 0
+      // 3 %: Festlegung von KYDON, keine Quelle. Zwei Simulationen, weil bei acht Stationen sonst fast jede fünfte Auswertung falsch «langsamer» meldet.
+      const limit = Math.max(3, own)
+      detectablePct = round1(limit)
+      // Ungerundet vergleichen; ein Rest aus der Kommarechnung ist keine Überschreitung.
+      const both = [now, delta(second.v.stations[i])!]
+      if (both.every((d) => d > limit * (1 + 1e-9))) verdict = 'slower'
+      else if (both.every((d) => d < -limit * (1 + 1e-9))) verdict = 'faster'
     }
+    const deltaPct = now == null ? null : round1(now)
     return { station, seconds, sharePct: round1((seconds / total) * 100), ownMedian, deltaPct, detectablePct, verdict }
   })
 
@@ -132,7 +146,8 @@ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
     runDecayPct: round1(((late - early) / early) * 100),
     largestShare,
     ownLimiter: slower[0]?.station ?? null,
-    priorSims: prior.length,
+    priorSims: reference.length,
+    confirmation: second ? { resultId: second.r.id, day: second.r.performedAt.slice(0, 10), stations: second.v.stations } : null,
   }
 }
 
@@ -199,7 +214,7 @@ function decayRule(id: 'hyrox_run_decay' | 'combat_round_decay', source: Durabil
   }
 }
 
-/** Eine Station liegt in der jüngsten Simulation jenseits der eigenen Streuung über ihrem Median. */
+/** Eine Station liegt in BEIDEN jüngsten Simulationen jenseits der Schwelle über ihrem Median. */
 const hyroxStationSlower: InsightRule = {
   id: 'hyrox_station_slower',
   version: RACE_SIM_VERSION,
@@ -211,11 +226,16 @@ const hyroxStationSlower: InsightRule = {
     const b = hyroxBreakdown(ctx.results)
     if (!b?.ownLimiter) return []
     const row = b.stations.find((s) => s.station === b.ownLimiter)!
+    // Ein Urteil gibt es nur mit zweiter Simulation.
+    const second = b.confirmation!
     return [
       {
         subject: `${b.resultId}:${row.station}`,
         values: { station: row.station, delta: row.deltaPct ?? 0, detectable: row.detectablePct ?? 0 },
-        evidence: [{ kind: 'result', id: b.resultId, key: 'hyrox_simulation', value: row.seconds, day: b.day }],
+        evidence: [
+          { kind: 'result', id: second.resultId, key: 'hyrox_simulation', value: second.stations[HYROX_STATIONS.indexOf(row.station)], day: second.day },
+          { kind: 'result', id: b.resultId, key: 'hyrox_simulation', value: row.seconds, day: b.day },
+        ],
         whyNow: 'station_beyond_own_noise',
         confidence: b.priorSims >= 6 ? 0.8 : 0.6,
         link: { kind: 'route', target: '/sportanalyse' },

@@ -93,13 +93,15 @@ test.describe('HYROX-Simulation', () => {
     expect(b.ownLimiter).toBeNull()
   })
 
-  test('ab vier früheren Simulationen: langsamer nur jenseits der eigenen Streuung', () => {
+  test('ab sechs Simulationen: langsamer nur, wenn die beiden jüngsten jenseits der eigenen Streuung liegen', () => {
     const prior = [178, 182, 180, 181].map((s, i) => sim(-120 + i * 20, { sled: s }))
-    const b = hyroxBreakdown([...prior, sim(-1, { sled: 215 })])!
-    expect(b.ownLimiter).toBe('sledPush')
-    const run = runInsights(ctx([...prior, sim(-1, { sled: 215 })]), []).active
+    const single = hyroxBreakdown([...prior, sim(-1, { sled: 215 })])!
+    expect(single.ownLimiter).toBeNull()
+    const results = [...prior, sim(-20, { sled: 214 }), sim(-1, { sled: 215 })]
+    expect(hyroxBreakdown(results)!.ownLimiter).toBe('sledPush')
+    const run = runInsights(ctx(results), []).active
     expect(run.filter((i) => i.ruleId === 'hyrox_station_slower')).toHaveLength(1)
-    const calm = hyroxBreakdown([...prior, sim(-1, { sled: 183 })])!
+    const calm = hyroxBreakdown([...prior, sim(-20, { sled: 182 }), sim(-1, { sled: 183 })])!
     expect(calm.ownLimiter).toBeNull()
   })
 

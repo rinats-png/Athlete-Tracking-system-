@@ -1780,7 +1780,7 @@
       "review_date_passed": "Se ha alcanzado la fecha de revisión.",
       "two_lower_beyond_noise": "Los dos valores más recientes están más por debajo de tu mediana anterior de lo que explica tu dispersión.",
       "two_higher_beyond_noise": "Los dos valores más recientes están más por encima de tu mediana anterior de lo que explica tu dispersión.",
-      "station_beyond_own_noise": "La desviación es mayor que tu propia dispersión en esta estación.",
+      "station_beyond_own_noise": "Las dos simulaciones más recientes superan el límite de esta estación.",
       "sessions_below_band": "Al menos dos sesiones con dato quedaron por debajo del límite inferior.",
       "gi_repeated": "Al menos dos sesiones con molestias de 2 o 3 sobre 3.",
       "two_weeks_below_band": "Dos semanas seguidas por debajo de la banda.",
@@ -1866,7 +1866,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} más lenta que de costumbre",
-        "body": "En la simulación más reciente, un {{delta}} % por encima de tu propia mediana — más que el {{detectable}} % que explica tu dispersión en esta estación."
+        "body": "En la simulación más reciente, un {{delta}} % por encima de tu propia mediana, y la anterior también estaba por encima. Un cambio es reconocible a partir del {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Ingesta en sesiones largas por debajo del rango",
@@ -2022,8 +2022,8 @@
     "verdict": {
       "no_history": "primera simulación",
       "within_noise": "sin veredicto",
-      "slower": "más lenta de lo que explica tu dispersión (a partir del {{detectable}} %)",
-      "faster": "más rápida de lo que explica tu dispersión (a partir del {{detectable}} %)"
+      "slower": "en las dos últimas simulaciones, más lenta de lo que explica tu dispersión (a partir del {{detectable}} %)",
+      "faster": "en las dos últimas simulaciones, más rápida de lo que explica tu dispersión (a partir del {{detectable}} %)"
     },
     "hyrox": {
       "title": "Simulación HYROX",

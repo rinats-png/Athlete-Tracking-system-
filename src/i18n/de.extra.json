@@ -1780,7 +1780,7 @@
       "review_date_passed": "Das Überprüfungsdatum ist erreicht.",
       "two_lower_beyond_noise": "Die beiden jüngsten Werte liegen weiter unter deinem früheren Median, als deine Streuung erklärt.",
       "two_higher_beyond_noise": "Die beiden jüngsten Werte liegen weiter über deinem früheren Median, als deine Streuung erklärt.",
-      "station_beyond_own_noise": "Die Abweichung ist grösser als deine eigene Streuung an dieser Station.",
+      "station_beyond_own_noise": "Beide jüngsten Simulationen liegen über der Grenze für diese Station.",
       "sessions_below_band": "Mindestens zwei Einheiten mit Angabe lagen unter der unteren Grenze.",
       "gi_repeated": "Mindestens zwei Einheiten mit Beschwerden 2 oder 3 von 3.",
       "two_weeks_below_band": "Zwei Wochen in Folge unter dem Band.",
@@ -1866,7 +1866,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} langsamer als sonst",
-        "body": "In der jüngsten Simulation {{delta}} % über deinem eigenen Median — mehr als die {{detectable}} %, die deine Streuung an dieser Station erklärt."
+        "body": "In der jüngsten Simulation {{delta}} % über deinem eigenen Median, auch die davor lag darüber. Erkennbar ist eine Veränderung ab {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Zufuhr in langen Einheiten unter der Spanne",
@@ -2022,8 +2022,8 @@
     "verdict": {
       "no_history": "erste Simulation",
       "within_noise": "ohne Urteil",
-      "slower": "langsamer als deine Streuung erklärt (ab {{detectable}} %)",
-      "faster": "schneller als deine Streuung erklärt (ab {{detectable}} %)"
+      "slower": "in beiden jüngsten Simulationen langsamer, als deine Streuung erklärt (ab {{detectable}} %)",
+      "faster": "in beiden jüngsten Simulationen schneller, als deine Streuung erklärt (ab {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX-Simulation",

@@ -1780,7 +1780,7 @@
       "review_date_passed": "Uppföljningsdatumet är nått.",
       "two_lower_beyond_noise": "De två senaste värdena ligger längre under din tidigare median än din spridning förklarar.",
       "two_higher_beyond_noise": "De två senaste värdena ligger längre över din tidigare median än din spridning förklarar.",
-      "station_beyond_own_noise": "Avvikelsen är större än din egen spridning på den här stationen.",
+      "station_beyond_own_noise": "Båda de senaste simuleringarna ligger över gränsen för den här stationen.",
       "sessions_below_band": "Minst två pass med uppgift låg under den nedre gränsen.",
       "gi_repeated": "Minst två pass med besvär 2 eller 3 av 3.",
       "two_weeks_below_band": "Två veckor i rad under bandet.",
@@ -1866,7 +1866,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} långsammare än vanligt",
-        "body": "I den senaste simuleringen {{delta}} % över din egen median — mer än de {{detectable}} % som din spridning på den här stationen förklarar."
+        "body": "I den senaste simuleringen {{delta}} % över din egen median, och även den förra låg över. En förändring är urskiljbar från {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Intag under långa pass under intervallet",
@@ -2022,8 +2022,8 @@
     "verdict": {
       "no_history": "första simuleringen",
       "within_noise": "ingen bedömning",
-      "slower": "långsammare än din spridning förklarar (från {{detectable}} %)",
-      "faster": "snabbare än din spridning förklarar (från {{detectable}} %)"
+      "slower": "långsammare i båda de senaste simuleringarna än din spridning förklarar (från {{detectable}} %)",
+      "faster": "snabbare i båda de senaste simuleringarna än din spridning förklarar (från {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX-simulering",
