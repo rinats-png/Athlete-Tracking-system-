@@ -1,3 +1,4 @@
+import { teamRoster } from '@/domain/athleteName'
 import { ageFromBirthDate } from '@/lib/format'
 import type { StoredAthlete } from '@/lib/store/localStore'
 
@@ -88,8 +89,7 @@ export function consentStatus(athlete: StoredAthlete, asOf: Date = new Date()): 
 
 /** Athleten, bei denen etwas zu tun ist. Für die Trainerübersicht. */
 export function consentTodo(athletes: StoredAthlete[], asOf: Date = new Date()): StoredAthlete[] {
-  return athletes
-    .filter((a) => !a.archived)
+  return teamRoster(athletes)
     .filter((a) => {
       const status = consentStatus(a, asOf)
       return status.state !== 'granted'

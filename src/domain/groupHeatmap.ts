@@ -1,3 +1,4 @@
+import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { radarProfile, axisIdsFor } from '@/lib/scoring'
 import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
@@ -67,7 +68,8 @@ export const PATTERN_MIN_ATHLETES = 4
 export const PATTERN_MIN_SHARE = 0.5
 
 export function groupHeatmap(athletes: StoredAthlete[], asOf: Date = new Date()): HeatmapGroup[] {
-  const active = athletes.filter((a) => !a.archived)
+  const names = athleteNames(athletes)
+  const active = teamRoster(athletes)
   const byDiscipline = new Map<string | null, StoredAthlete[]>()
   for (const athlete of active) {
     const key = athlete.profile.disciplineId ?? null
@@ -115,7 +117,7 @@ export function groupHeatmap(athletes: StoredAthlete[], asOf: Date = new Date())
 
     groups.push({
       disciplineId,
-      athletes: members.map((a) => ({ id: a.id, name: a.name || a.profile.firstName || '' })),
+      athletes: members.map((a) => ({ id: a.id, name: names.get(a.id) ?? '' })),
       columns,
       cells,
       patterns: columns.filter((c) => c.pattern).sort((a, b) => (b.openShare ?? 0) - (a.openShare ?? 0)),

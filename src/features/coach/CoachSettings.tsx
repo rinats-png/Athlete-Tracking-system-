@@ -1,3 +1,4 @@
+import { useAthleteNames } from './useAthleteNames'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Archive, ArchiveRestore, Download, Plus, Trash2, Upload } from 'lucide-react'
@@ -35,6 +36,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
     archiveAthlete,
     deleteAthlete,
   } = useAppData()
+  const nameOf = useAthleteNames()
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
   const [handover, setHandover] = useState<HandoverOutcome | null>(null)
   const [handoverTooBig, setHandoverTooBig] = useState(false)
@@ -78,7 +80,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                       maxLength={120}
                       placeholder={athlete.profile.firstName || t('coach.unnamed')}
                       aria-label={t('coach.nameOf', {
-                        name: athlete.name || t('coach.unnamed'),
+                        name: nameOf(athlete.id),
                       })}
                       onChange={(e) => renameAthlete(athlete.id, e.target.value)}
                       className="h-11 min-w-0 flex-1 border border-line bg-surface-sunken px-2.5 text-[16px]"
@@ -146,6 +148,8 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                       since: formatDate(athlete.createdAt, locale),
                     })}
                     {athlete.archived && ` · ${t('coach.archived')}`}
+                    {/* Gleiche Namen: die Kennung, unter der die Person überall erscheint. */}
+                    {nameOf(athlete.id) !== (athlete.name.trim() || athlete.profile.firstName) && ` · ${nameOf(athlete.id)}`}
                   </p>
 
                   {confirmDelete === athlete.id && (
@@ -153,7 +157,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                       <p className="text-[12px] leading-snug text-ink-secondary">
                         {t('coach.deleteHint', {
                           count: athlete.results.length,
-                          name: athlete.name || t('coach.unnamed'),
+                          name: nameOf(athlete.id),
                         })}
                       </p>
                       <div className="mt-2 flex gap-2">
