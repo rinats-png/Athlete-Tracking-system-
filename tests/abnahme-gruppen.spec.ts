@@ -150,7 +150,6 @@ test('251: neuer Testtag meldet die Grenze klar und legt nichts an', async ({ pa
 })
 
 test('251: über «Abwesend» lässt sich ein voller Testtag nicht überfüllen (sonst geht er verloren)', async ({ page }) => {
-  test.fail(true, 'Mangel A13-1: «abwesend» → zurück auf anwesend übergeht die Grenze 250; der Testtag wird beim nächsten Laden verworfen')
   const ids = team(bestand(251)).map((a) => a.id)
   await openStore(page, bestand(251, { testDays: [testTag(ids.slice(0, 250))] }))
   await geh(page, '/trainer/testtag/tag-1')
@@ -167,6 +166,12 @@ test('251: über «Abwesend» lässt sich ein voller Testtag nicht überfüllen 
   merke('251-abwesend', { vorher: vorher.athleteIds.length, nachNeuladenSichtbar: sichtbar, imSpeicher: nachher?.athleteIds.length ?? null })
   expect(vorher.athleteIds.length).toBeLessThanOrEqual(250)
   expect(sichtbar).toBeGreaterThan(0)
+})
+
+test('251: ein schon zu voll gespeicherter Testtag wird beim Laden gekürzt, nicht verworfen', async () => {
+  const ids = team(bestand(251)).map((a) => a.id)
+  const { data } = parseStoredData(bestand(251, { testDays: [testTag(ids)] }))
+  expect(data?.testDays.find((d) => d.id === 'tag-1')?.athleteIds).toEqual(ids.slice(0, 250))
 })
 
 // --- Gruppentest mit 250 ---------------------------------------------------------------
