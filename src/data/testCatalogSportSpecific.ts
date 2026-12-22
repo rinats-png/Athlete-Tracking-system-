@@ -274,6 +274,8 @@ const loadedTask = (
   equipmentDe: string,
   equipmentEn: string,
   equipmentIds: EquipmentId[][],
+  /** Längste übliche Strecke in Metern; Tragen und Ziehen sind kurz, Märsche nicht. */
+  maxM = 2000,
 ): TestBlueprint => ({
   slug,
   primaryMetric: 'durationSeconds',
@@ -281,7 +283,7 @@ const loadedTask = (
   fields: [
     { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: minS, max: maxS },
     { key: 'loadKg', type: 'number', unit: 'kg', required: true, min: 5, max: 300, step: 2.5 },
-    { key: 'distanceM', type: 'number', unit: 'm', required: false, min: 5, max: 2000, step: 1 },
+    { key: 'distanceM', type: 'number', unit: 'm', required: false, min: 5, max: maxM, step: 1 },
     ...HR_RPE,
   ],
   // Ohne Körpergewicht lässt sich die getragene Last nicht einordnen.
@@ -347,6 +349,7 @@ export const LOADED_TESTS: TestBlueprint[] = [
     'Rucksack mit definierter Last, vermessene Strecke',
     'Pack with defined load, measured route',
       [['added_load'], ['measured_course']],
+    100_000,
   ),
 ]
 

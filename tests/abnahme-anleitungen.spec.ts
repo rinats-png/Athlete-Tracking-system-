@@ -262,7 +262,6 @@ test('Maximaltest: Uhr erst nach Bestätigung; vorhandenes Ergebnis mit Datum un
 // A08-1 (Versuchstabelle überschreibt die Eingabe) ist behoben: alle 14 Tests stehen in `abnahme-versuche.spec.ts`.
 
 test('Mangel A08-2: Marsch unter Last über 10 km lässt sich eintragen', async ({ page }) => {
-  test.fail(true, 'Mangel A08-2: Feld Distanz erlaubt höchstens 2000 m; 10 000 m sperrt das Speichern')
   await start(page)
   await open(page, '/tests/loaded_march')
   const form = page.locator('#ergebnis-erfassen')
