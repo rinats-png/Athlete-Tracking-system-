@@ -1,3 +1,4 @@
+import { CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
 import { RUN_DISTANCES, moduleFor, type ModuleMetric, type SportModule } from '@/data/sportModules'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -123,6 +124,8 @@ export function criticalSpeed(results: StoredResult[]): CriticalSpeed | null {
     const meters = spec.meters ?? result.values.distanceM
     const seconds = spec.secondsFixed ?? result.values.durationSeconds
     if (typeof meters !== 'number' || typeof seconds !== 'number' || meters <= 0 || seconds <= 0) continue
+    // Dasselbe Zeitfenster wie der Test: kürzere oder längere Läufe beschreibt das lineare Modell nicht.
+    if (seconds < CS_MIN_SECONDS || seconds > CS_MAX_SECONDS) continue
     runs.push({ testSlug: result.testSlug, meters, seconds, performedAt: result.performedAt })
   }
   if (runs.length < 2) return null
