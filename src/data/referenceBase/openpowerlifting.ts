@@ -8,8 +8,8 @@ import type { ReferenzEintrag } from './schema.ts'
  * NUR WETTKAMPFFELD: verglichen wird ein gültiger Wettkampfversuch ohne
  * Stützausrüstung mit Menschen, die im selben Rahmen angetreten sind. Dafür
  * muss die Messung Wettkampfart, Ausrüstung und Dopingwertung nennen. Nie eine
- * Stufe. Dieselben Rohdaten stecken in van den Hoek et al. 2024; je Messung
- * erscheint nur einer der beiden Vergleiche (`referenceSelection.ts`).
+ * Stufe, nur das Viertel innerhalb des Wettkampffelds. Ersetzt van den Hoek et
+ * al. 2024: dort zählt dieselbe Person mit jedem Wettkampf.
  */
 
 type Text = { de: string; en: string }
@@ -56,14 +56,16 @@ function hinweis(test: string, klasse: string, [prozent, weniger]: [number, bool
       ...(klasse ? [] : ['Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen.']),
       ...(test === 'deadlift_1rm' ? ['Konventionell und Sumo sind nicht getrennt.'] : []),
       `Bei ${prozent} von 100 Starts fehlt das Alter, sie zählen nicht mit; ${weniger ? 'im Mittel hoben sie weniger' : 'eine klare Richtung war nicht zu sehen'}.`,
-      'Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Das Perzentil dient nur zur Orientierung.',
+      'In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer.',
+      'Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung.',
     ].join(' '),
     en: [
       'Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA.',
       ...(klasse ? [] : ['All weight classes together, load divided by body weight; this favours light people.']),
       ...(test === 'deadlift_1rm' ? ['Conventional and sumo stance are not separated.'] : []),
       `Age is missing for ${prozent} of 100 starts, which are not counted; ${weniger ? 'on average they lifted less' : 'no clear direction was visible'}.`,
-      'Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The percentile is for orientation only.',
+      'In the groups from age 70, values from 75 are usually lower.',
+      'Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.',
     ].join(' '),
   }
 }
@@ -83,7 +85,7 @@ export const OPL_TEXTE: Record<string, { name: Text; hinweis: Text }> = Object.f
   reihen.map((r) => [r.gruppe, { name: r.name, hinweis: r.hinweis }]),
 )
 
-const STELLEN: Record<number, number[]> = { 5: [10, 25, 50, 75, 90], 3: [25, 50, 75] }
+const STELLEN: Record<number, number[]> = { 7: [5, 10, 25, 50, 75, 90, 95], 5: [10, 25, 50, 75, 90], 3: [25, 50, 75], 1: [50] }
 
 export const OPL_EINTRAEGE: ReferenzEintrag[] = reihen.flatMap((r) =>
   r.alter.map(([von, n, ...werte]): ReferenzEintrag => ({
@@ -121,7 +123,7 @@ export const OPL_EINTRAEGE: ReferenzEintrag[] = reihen.flatMap((r) =>
     nUntergruppe: null,
     statistik: {
       art: 'perzentile',
-      beschreibung: 'Ausgezählte Perzentile; P10 und P90 erst ab 400 Personen',
+      beschreibung: 'Ausgezählte Perzentile; wie viele, folgt aus der Personenzahl (domain/groupSize.ts)',
       werte: werte.map((wert, i) => ({ p: STELLEN[werte.length][i], wert })),
       mittelwert: null,
       sd: null,
@@ -135,7 +137,7 @@ export const OPL_EINTRAEGE: ReferenzEintrag[] = reihen.flatMap((r) =>
       titel: `OpenPowerlifting, Datenstand ${OPL_STAND}`,
       tabelle: 'docs/forschung/referenzdb/werte/openpowerlifting.json',
       zeile: `${r.schluessel}|${von}`,
-      spalte: 'p10–p90 nach hausvorschlag',
+      spalte: 'nach hausvorschlag',
       seite: null, doi: null, pmid: null, pmcid: null,
       url: 'https://www.openpowerlifting.org',
       jahr: Number(OPL_STAND.slice(0, 4)),

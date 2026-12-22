@@ -5,6 +5,7 @@ import { pruefeReferenzbasis } from '../src/data/referenceBase/check'
 import { REFERENZBASIS } from '../src/data/referenceBase/index'
 import { REFERENCES } from '../src/data/references'
 import { readByAi } from '../src/data/referencesBase'
+import { shownOf } from '../src/domain/groupSize'
 import { sameProtocol } from '../src/domain/protocolMatch'
 import { selectForResult, selectReferences, type SubjectContext } from '../src/domain/referenceSelection'
 import { askedVariantFields, variantChange } from '../src/domain/testVariants'
@@ -14,7 +15,8 @@ import type { PerformanceLevel } from '../src/types/domain'
 import { openGuest, resetState } from './helpers'
 
 /**
- * Kraftdreikampf aus OpenPowerlifting: nur Wettkampffeld, nie eine Stufe.
+ * Kraftdreikampf aus OpenPowerlifting: nur Wettkampffeld, nie eine Stufe, ab
+ * 120 Personen das Viertel innerhalb dieses Felds.
  * Gegen die gegengeprüfte Datei der Auswertung, unabhängig vom Übernahmeskript.
  */
 
@@ -24,6 +26,7 @@ interface Gruppe {
   bedingungen: string[]; [p: string]: unknown
 }
 const datei = JSON.parse(readFileSync(new URL('../docs/forschung/referenzdb/werte/openpowerlifting.json', import.meta.url), 'utf-8')) as { gruppen: Gruppe[] }
+/** Fachlich freigegeben, mindestens 30 Personen. */
 const frei = datei.gruppen.filter((g) => g.zurueck_grund === null)
 const opl = REFERENCES.filter((e) => e.id?.startsWith('opl-'))
 
@@ -36,9 +39,9 @@ const heber = (bodyWeightKg: number | null, over: Partial<SubjectContext> = {}, 
 const last = (kg: number, gewicht: number, over: Record<string, number> = {}) => ({ one_rm_kg: kg, relative_strength_bw: kg / gewicht, ...RAHMEN, ...over })
 
 test.describe('Bestand', () => {
-  test('jede Zahl steht so in der Auswertung, und nur, was der Hausvorschlag erlaubt', () => {
-    expect(frei).toHaveLength(704)
-    expect(opl).toHaveLength(352)
+  test('jede Zahl steht so in der Auswertung, und nur, was die Personenzahl erlaubt', () => {
+    expect(frei).toHaveLength(801)
+    expect(opl).toHaveLength(400)
     for (const e of opl) {
       const [von, r] = [e.ageMin, e.requires!]
       const klasse = !r.bodyWeightKg ? undefined : r.bodyWeightKg.upTo == null ? `${r.bodyWeightKg.above}+` : `-${r.bodyWeightKg.upTo}`
@@ -48,15 +51,21 @@ test.describe('Bestand', () => {
         g.merkmale.doping === (r.values!.dopingTested === 1 ? 'geprueft' : 'nicht_vermerkt'))
       expect(treffer, e.id).toHaveLength(1)
       const [g] = treffer
-      const erlaubt = g.hausvorschlag === 'p10p90' ? [10, 25, 50, 75, 90] : [25, 50, 75]
-      expect(e.percentileAnchors, e.id).toEqual(erlaubt)
-      expect(e.values, e.id).toEqual(erlaubt.map((p) => g[`p${p}`]))
+      // Die Grenzen des Betreibers, hier ausgeschrieben statt aus dem Produktcode.
+      const erlaubt = g.n >= 400 ? [5, 10, 25, 50, 75, 90, 95] : g.n >= 200 ? [10, 25, 50, 75, 90] : g.n >= 120 ? [25, 50, 75] : null
+      const mitte = g.p50 ?? (g.orientierung as { median: number }).median
+      if (erlaubt) {
+        expect(e.percentileAnchors, e.id).toEqual(erlaubt)
+        expect(e.values, e.id).toEqual(erlaubt.map((p) => g[`p${p}`]))
+      }
+      expect(shownOf(e)!.center, e.id).toEqual({ kind: 'median', value: mitte })
+      expect(shownOf(e)!.percentiles.map((x) => x.p), e.id).toEqual(erlaubt ?? [])
       expect([e.source.n, e.ageMax], e.id).toEqual([g.n, von + 9])
-      // P10 und P90 verlangen 400 Personen, Quartile 120.
-      expect(g.n, e.id).toBeGreaterThanOrEqual(erlaubt.length === 5 ? 400 : 120)
-      const prozent = g.bedingungen.at(-1)!.match(/Bei (\d+) von 100/)![1]
+      expect(g.n, e.id).toBeGreaterThanOrEqual(30)
+      const satz = g.bedingungen.find((b) => /Bei \d+ von 100 Starts/.test(b))!
+      const prozent = satz.match(/Bei (\d+) von 100/)![1]
       expect(e.protocolNote!.de, e.id).toContain(`Bei ${prozent} von 100 Starts fehlt das Alter`)
-      expect(e.protocolNote!.de.includes('hoben sie weniger'), e.id).toBe(g.bedingungen.at(-1)!.includes('hoben sie weniger'))
+      expect(e.protocolNote!.de.includes('hoben sie weniger'), e.id).toBe(satz.includes('hoben sie weniger'))
     }
   })
 
@@ -99,8 +108,9 @@ test.describe('Auswahl', () => {
   test('vollständige Wettkampfangaben: genau ein Vergleich, in der Gewichtsklasse, ohne Stufe', () => {
     const sel = squat(heber(83), last(200, 83))
     expect(sel.all.map((c) => c.ruleId)).toEqual(['opl-back_squat_1rm_male_dreikampf_geprueft_-83-20'])
-    expect([sel.primary, sel.percentile, sel.gap]).toEqual([null, null, 'orientation_only'])
+    expect([sel.primary, sel.percentile, sel.gap]).toEqual([null, null, 'field_only'])
     expect(sel.all[0].comparison.orientationPercentile).toEqual(expect.any(Number))
+    expect(sel.all[0].comparison.quarter).toBeGreaterThanOrEqual(1)
     expect(sel.all[0].level).toBeNull()
   })
 
@@ -126,10 +136,10 @@ test.describe('Auswahl', () => {
     expect(squat(heber(83, { disciplineIds: ['handball'] }), last(200, 83)).all).toEqual([])
   })
 
-  test('van den Hoek und OpenPowerlifting stehen nie zusammen da; die Stufe geht vor', () => {
+  test('van den Hoek steht nicht mehr daneben: auch auf Wettkampfniveau nur die Gruppe mit einzeln gezählten Personen', () => {
     const sel = squat(heber(83, {}, 'competitive'), last(200, 83))
-    expect(sel.all.map((c) => c.ruleId)).toEqual(['kdk-squat-male-18-35'])
-    expect(sel.primary).not.toBeNull()
+    expect(sel.all.map((c) => c.ruleId)).toEqual(['opl-back_squat_1rm_male_dreikampf_geprueft_-83-20'])
+    expect(sel.primary).toBeNull()
   })
 
   test('mit Kniebandagen oder Stützanzug gibt es auch keine Stufe: alle Vergleichswerte sind ohne gehoben', () => {
@@ -189,7 +199,7 @@ test('Oberfläche: Wettkampf angeben, speichern, Vergleich mit Hinweis und ohne 
   expect(hinweise.length).toBeGreaterThan(0)
   expect(new Set(hinweise).size).toBe(1)
   expect(hinweise[0]).toContain('nicht die Allgemeinheit')
-  await expect(page.locator('main')).toContainText('nur Orientierung')
+  await expect(page.locator('main')).toContainText('innerhalb des Wettkampffelds')
   await expect(page.getByTestId('result-variant')).toContainText('Dopinggeprüfte Kategorie')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })

@@ -6,10 +6,11 @@
  *   node scripts/buildOpenpowerlifting.mjs --pruefen  nur vergleichen, nichts schreiben
  *
  * Welche Gruppen warum in die App kommen, steht in `docs/forschung/EINBAU.md`.
- * Das Feld `hausvorschlag` entscheidet, welche Stützstellen übernommen werden:
- * P10 und P90 nur bei «p10p90», sonst höchstens die Quartile. P5 und P95 nie.
+ * Wie viele Stützstellen eine Gruppe trägt, folgt aus ihrer Personenzahl
+ * (`src/domain/groupSize.ts`); `hausvorschlag` muss dasselbe sagen.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
+import { groupTier } from '../src/domain/groupSize.ts'
 
 const wurzel = new URL('../', import.meta.url)
 const ziel = new URL('src/data/referenceBase/openpowerlifting.generated.ts', wurzel)
@@ -18,11 +19,16 @@ const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
 }
 
-const ANZEIGE = { p10p90: ['p10', 'p25', 'p50', 'p75', 'p90'], quartile: ['p25', 'p50', 'p75'] }
-const MINDEST = { p10p90: 400, quartile: 120 }
+const ANZEIGE = {
+  p5p95: ['p5p95', ['p5', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95']],
+  p10p90: ['p10p90', ['p10', 'p25', 'p50', 'p75', 'p90']],
+  quartiles: ['quartile', ['p25', 'p50', 'p75']],
+  median: ['median', ['p50']],
+  orientation: ['orientierung', ['p50']],
+}
 
 const freigegeben = daten.gruppen.filter((g) => g.zurueck_grund === null)
-sicher(freigegeben.length === 704, `${freigegeben.length} freigegebene Gruppen, erwartet 704`)
+sicher(freigegeben.length === 801, `${freigegeben.length} freigegebene Gruppen, erwartet 801`)
 for (const g of freigegeben) {
   sicher(g.passung === 'wettkampffeld' && g.merkmale.ausruestung === 'raw' && g.n_art === 'personen' && g.besser === 'hoch', JSON.stringify(g.merkmale))
 }
@@ -34,15 +40,16 @@ const gruppen = {}
 const ohneAlter = {}
 for (const g of gezeigt) {
   const { wettkampfart, doping, gewichtsklasse } = g.merkmale
-  const stellen = ANZEIGE[g.hausvorschlag]
-  sicher(stellen && g.n >= MINDEST[g.hausvorschlag], `${g.test} n=${g.n}: ${g.hausvorschlag}`)
+  const [vorschlag, stellen] = ANZEIGE[groupTier(g.n)] ?? []
+  sicher(vorschlag === g.hausvorschlag, `${g.test} n=${g.n}: ${g.hausvorschlag}`)
   sicher(g.alter_bis === g.alter_von + 9, `${g.test}: Alter ${g.alter_von}–${g.alter_bis}`)
-  const werte = stellen.map((p) => g[p])
+  // Unter 50 Personen lässt die Auswertung p50 leer und nennt den Median nur zur Orientierung.
+  const werte = stellen.map((p) => g[p] ?? (vorschlag === 'orientierung' ? g.orientierung.median : null))
   sicher(werte.every(Number.isFinite), `${g.test}: Stützstelle fehlt`)
   const schluessel = [g.test, g.geschlecht, wettkampfart, doping, gewichtsklasse ?? ''].join('|')
   ;(gruppen[schluessel] ??= []).push([g.alter_von, g.n, ...werte])
 
-  const satz = g.bedingungen.at(-1).match(/^Bei (\d+) von 100 Starts .* (Im Mittel hoben sie weniger|Eine klare Richtung war hier nicht zu sehen)\.$/)
+  const satz = g.bedingungen.map((b) => b.match(/^Bei (\d+) von 100 Starts .* (Im Mittel hoben sie weniger|Eine klare Richtung war hier nicht zu sehen)\.$/)).find(Boolean)
   sicher(satz, `${schluessel}: Satz zum fehlenden Alter nicht erkannt`)
   const feld = [g.test, g.geschlecht, wettkampfart, doping].join('|')
   const angabe = [Number(satz[1]), satz[2].startsWith('Im Mittel')]
@@ -59,7 +66,8 @@ export const OPL_STAND = '${daten.zuschreibung.match(/Datenstand (\d{4}-\d{2}-\d
 
 /**
  * Test | Geschlecht | Wettkampfart | Dopingwertung | Gewichtsklasse → je Altersjahrzehnt
- * [Alter von, Personen, Stützstellen]. Fünf Stützstellen: P10, P25, P50, P75, P90; drei: P25, P50, P75.
+ * [Alter von, Personen, Stützstellen]. Sieben Stützstellen: P5, P10, P25, P50, P75, P90, P95; fünf: P10 bis P90;
+ * drei: P25, P50, P75; eine: der Median.
  * Mit Gewichtsklasse in kg, ohne in kg je kg Körpergewicht.
  */
 export const OPL_GRUPPEN: Record<string, number[][]> = {

@@ -1119,6 +1119,13 @@
     "rangeAbove": "boven percentiel {{percentile}}",
     "rangeBelow": "onder percentiel {{percentile}}",
     "rangeBetween": "tussen percentiel {{from}} en {{to}}",
+    "smallSample": "{{center}} {{value}} · kleine steekproef, {{n}} personen",
+    "fieldQuarter": {
+      "1": "Onderste kwart binnen het wedstrijdveld",
+      "2": "Tweede kwart van onderen binnen het wedstrijdveld",
+      "3": "Tweede kwart van boven binnen het wedstrijdveld",
+      "4": "Bovenste kwart binnen het wedstrijdveld"
+    },
     "readByAi": "Waarden twee keer door een AI uit de bron gelezen, nog niet door een vakpersoon gecontroleerd."
   },
   "reminders": {
@@ -1184,6 +1191,7 @@
     "anchor": "Ankerwaarde {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "minstens {{n}} personen",
     "nUnknown": "n onbekend",
     "qualityHint": {
       "A": "A – normtabel of meta-analyse",

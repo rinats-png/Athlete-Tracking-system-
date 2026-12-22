@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.6'
+const VERSION = 'forschung.7'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -574,14 +574,14 @@ function klimmzug() {
   })
 }
 
-/** Quartile aus Kjær et al. 2016, Table 2. Altersklassen unter 30 Personen fehlen in `klassen`. */
+/** Mittelwert und Streuung aus Kjær et al. 2016, Table 2; Quartile tragen erst Gruppen ab 120 Personen. Altersklassen unter 30 Personen fehlen in `klassen`. */
 function kjaer({ datei, test, klassen, id, rest, zeile }) {
   const erst = csv(`welle2/werte/${datei}`)
   const blind = blindlesung('kjaer_msmf')
   return Object.entries(klassen).flatMap(([g, liste]) => liste.map(([von, bis]) => {
     const b = (s) => blind({ test, geschlecht: g, alter_von: `${von}.0`, alter_bis: `${bis}.9`, statistik: s })
     const e = (s) => erst({ geschlecht: g, alter_von: von, alter_bis: bis, statistik: s })
-    const n = beide(`Kjær ${test} ${g} ${von} n`, e('p25').n, b('Q1').n)
+    const n = beide(`Kjær ${test} ${g} ${von} n`, e('mean').n, b('mean').n)
     sicher(n >= 30, `Kjær ${test} ${g} ${von}: nur ${n} Personen`)
     return eintrag({
       ...rest,
@@ -589,15 +589,11 @@ function kjaer({ datei, test, klassen, id, rest, zeile }) {
       bereich: 'Augenscheinlich gesunde Erwachsene, landesweite Zufallsstichprobe mit geringer Teilnahme',
       alter: { min: von, max: bis, angabeQuelle: `${von}.0–${bis}.9` },
       geschlecht: SEX[g],
-      statistik: perzentile('Nur unteres und oberes Quartil veröffentlicht (Q1, Q3)', [
-        [25, beide(`Kjær ${test} ${g} ${von} Q1`, e('p25').wert, b('Q1').wert)],
-        [75, beide(`Kjær ${test} ${g} ${von} Q3`, e('p75').wert, b('Q3').wert)],
-      // Der Median fehlt in der Quelle: dazwischen gibt es keinen Rang, nur den Bereich.
-      ], [50]),
+      statistik: mittelSd('Mittelwert und Standardabweichung', ...['mean', 'sd'].map((x) => beide(`Kjær ${test} ${g} ${von} ${x}`, e(x).wert, b(x).wert))),
       n, nBedeutung: 'Personen je Altersklasse und Geschlecht', qualitaet: 'C',
       punkt: `welle2/werte/${datei}.csv; blindlesung/kjaer_msmf.csv`,
       ...KJAER,
-      fund: { tabelle: 'Table 2', zeile, spalte: `${g === 'm' ? 'Men' : 'Women'} ${von}–${bis}, Q1 und Q3` },
+      fund: { tabelle: 'Table 2', zeile, spalte: `${g === 'm' ? 'Men' : 'Women'} ${von}–${bis}, Mean (SD)` },
     })
   }))
 }
@@ -897,32 +893,40 @@ function plank() {
   }))
 }
 
-/** Schwimmen, offizielle Wettkampfzeiten auf der 25-m-Bahn (Born et al. 2022, Supplementary 1, Querschnitt). */
+/**
+ * Schwimmen, offizielle Wettkampfzeiten auf der 25-m-Bahn (Born et al. 2022, Supplementary 1, Querschnitt).
+ *
+ * Gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Solange das
+ * so ist, stehen die Werte weder im Paket noch als Lesedatei im Stand; dass es sie gäbe, führt
+ * `EXTENDED_WITHHELD`. Nach einem Ja: scripts/referenzdb/schwimmen_lesedatei.py, dann hier auf true und
+ * die Zeile in `EXTENDED_WITHHELD` streichen.
+ */
+const SCHWIMMEN_FREIGEGEBEN = false
 function schwimmen() {
-  const blind = blindlesung('born_schwimmen_kurzbahn')
   const P = [5, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 95]
   const TESTS = {
     swim_50m: ['FR_50', 10], swim_100m: ['FR_100', 11], swim_400m: ['FR_400', 12],
     swim_100m_backstroke: ['BA_100', 11], swim_100m_breaststroke: ['BR_100', 11], swim_100m_butterfly: ['BU_100', 11],
   }
+  // Maschinell aus der Datei der Autoren gelesen und gegen deren L, M und S nachgerechnet, deshalb eine Lesung.
+  const lesung = csv('welle2/werte/schwimmen_kurzbahn')
   return Object.entries(TESTS).flatMap(([test, [blatt, ab]]) => {
-    const erst = csv(`welle2/werte/${test}__wettkampf_kurzbahn`)
     const alter = [...Array.from({ length: 21 - ab }, (_, i) => [ab + i, ab + i]), [21, 26]]
     return ['m', 'w'].flatMap((g) => alter.map(([von, bis]) => {
       const name = `${g === 'm' ? 'M' : 'F'}_${blatt}_cross`
+      const stufe = bis > von ? `${von}-${bis}` : `${von}`
       return eintrag({
-        id: `schwimmen-born-${test.replace('swim_', '')}-${SEX[g]}-${von}${bis > von ? `-${bis}` : ''}`,
+        id: `schwimmen-born-${test.replace('swim_', '')}-${SEX[g]}-${stufe}`,
         gruppe: 'schwimmen_kurzbahn', test, kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better', kohorte: 'athlete', sport: 'swimming',
         vorgaben: { raceTime: 1, poolLengthM: 25 },
         messverfahren: 'Offizielle Wettkampfzeit auf der 25-m-Bahn, beste Zeit eines Jahres',
         bereich: 'Wettkampfschwimmende in Europa, Jahresbestzeiten 2003–2019 (Querschnitt)',
         alter: { min: von, max: bis, angabeQuelle: bis > von ? `${von}–${bis} Jahre` : `${von} Jahre` }, geschlecht: SEX[g],
-        statistik: perzentile('Perzentile P5–P95 (LMS); hohes Perzentil = schnelle Zeit', P.map((p) => [p, beide(`Born ${name} ${von} P${p}`,
-          erst({ tabelle: `Suppl. 1, Blatt ${name}`, alter_von: von, statistik: `p${p}` }).wert,
-          blind({ tabelle: `Supplementary 1, Blatt ${name}`, alter_von: von, statistik: `P${p}` }).wert)])),
+        statistik: perzentile('Perzentile P5–P95 (LMS); hohes Perzentil = schnelle Zeit',
+          P.map((p) => [p, zahl(lesung({ blatt: name, alter: stufe, statistik: `p${p}` }).wert)])),
         nBedeutung: 'n je Altersstufe nicht angegeben', qualitaet: 'B',
-        punkt: `welle2/werte/${test}__wettkampf_kurzbahn.csv; blindlesung/born_schwimmen_kurzbahn.csv`,
-        ...BORN, fund: { tabelle: `Supplementary 1, Blatt ${name}`, zeile: bis > von ? `${von}-${bis}` : `${von}`, spalte: 'C5–C95' },
+        punkt: 'welle2/werte/schwimmen_kurzbahn.csv',
+        ...BORN, fund: { tabelle: `Supplementary 1, Blatt ${name}`, zeile: stufe, spalte: 'C5–C95' },
       })
     }))
   })
@@ -988,7 +992,8 @@ function griffStehend() {
 
 const QUELLEN = [
   kraftdreikampf, vo2maxLaufband, vo2maxFahrrad, yoyo, cmjMatte, cmjOptisch, sprungMomo, sprungHandball,
-  klimmzug, sprungReichhoehe, liegestuetzGestreckt, liegestuetzKnie, lauf1000, rudern, squatJump, beepTest, medizinball, sprungFussball, crossfit, plank, schwimmen, wingate, griffStehend,
+  klimmzug, sprungReichhoehe, liegestuetzGestreckt, liegestuetzKnie, lauf1000, rudern, squatJump, beepTest, medizinball, sprungFussball, crossfit, plank, wingate, griffStehend,
+  ...(SCHWIMMEN_FREIGEGEBEN ? [schwimmen] : []),
 ]
 
 // --- Schreiben -------------------------------------------------------------------

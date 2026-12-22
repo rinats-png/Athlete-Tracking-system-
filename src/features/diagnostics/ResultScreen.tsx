@@ -11,7 +11,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, percentileLabel, standingText } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, centerLabel, percentileLabel, personsText, standingText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
@@ -26,7 +26,7 @@ import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
-import { formatResultValue } from '@/lib/resultView'
+import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
@@ -388,7 +388,7 @@ function ComparisonBlock({
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { entry } = comparison
+  const { entry, shown } = comparison
   const direction = getTest(entry.testSlug)?.direction ?? 'higher_is_better'
 
   /**
@@ -405,10 +405,8 @@ function ComparisonBlock({
     marks.push({ key: 'cutoff', label: t('result.cutoff'), value: entry.mean - sign * entry.sd })
     marks.push({ key: 'mean', label: t('result.groupMean', { group: '' }).trim(), value: entry.mean })
     marks.push({ key: 'elite', label: t('result.elite'), value: entry.mean + sign * 2 * entry.sd })
-  } else if (entry.method === 'median' && entry.median != null) {
-    marks.push({ key: 'median', label: t('result.groupMedian'), value: entry.median })
-  } else if (entry.method === 'mean' && entry.mean != null) {
-    marks.push({ key: 'mean', label: t('result.groupMean', { group: '' }).trim(), value: entry.mean })
+  } else if (shown?.center && !shown.percentiles.length && !shown.bands.length) {
+    marks.push({ key: shown.center.kind, label: centerLabel(shown.center.kind, t), value: shown.center.value })
   }
   if (ownValue != null && marks.length > 0) {
     marks.push({ key: 'you', label: t('result.you'), value: ownValue, own: true })
@@ -425,20 +423,20 @@ function ComparisonBlock({
     // Mittel und Streuung stehen da, wie die Quelle sie nennt; ein Rang oder eine Schwelle folgt daraus nicht.
     rows.push({
       label: t('result.groupMean', { group: '' }).trim(),
-      value: `${formatNumber(entry.mean, locale, digits)}${entry.sd == null ? '' : ` ${t('result.groupSd', { sd: formatNumber(entry.sd, locale, digits) })}`}`,
+      value: `${formatNumber(entry.mean, locale, digits)}${entry.sd == null || comparison.smallSample ? '' : ` ${t('result.groupSd', { sd: formatNumber(entry.sd, locale, digits) })}`}`,
     })
   }
-  if (entry.method === 'bands' && entry.bands) {
-    rows.push({ label: t('result.band'), value: entry.bands.map((b) => `${pick(b.label, locale)}${b.upTo != null ? ` ≤ ${formatNumber(b.upTo, locale, 2)}` : ''}`).join(' · ') })
+  if (shown?.bands.length) {
+    rows.push({ label: t('result.band'), value: shown.bands.map((b) => `${pick(b.label, locale)}${b.upTo != null ? ` ≤ ${formatNumber(b.upTo, locale, 2)}` : ''}`).join(' · ') })
   }
   if (entry.method === 'anchor' && entry.anchor != null) {
     rows.push({ label: t('testInfo.anchor', { anchor: formatNumber(entry.anchor, locale, 1) }), value: t('result.percentOfAnchor', { percent: formatNumber(comparison.percentOfAnchor ?? 0, locale, 0) }) })
   }
-  if (entry.method === 'median' && entry.median != null) {
+  if (shown?.center?.kind === 'median') {
     const percent = comparison.percentFromMedian
     rows.push({
       label: t('result.groupMedian'),
-      value: `${formatNumber(entry.median, locale, 1)}${percent == null ? '' : ` · ${t('result.percentFromMedian', { percent: `${formatSigned(percent, locale, 0)}` })}`}`,
+      value: `${formatReferenceValue(entry, shown.center.value, locale)}${percent == null ? '' : ` · ${t('result.percentFromMedian', { percent: `${formatSigned(percent, locale, 0)}` })}`}`,
     })
   }
   return (
@@ -466,7 +464,7 @@ function ComparisonBlock({
       </dl>
       <p className="mt-3 text-[11px] leading-relaxed text-ink-muted">
         {t('result.quality', { quality: entry.quality })} · {t('result.source', { study: entry.source.study })}
-        {entry.source.n != null && ` · ${t('testInfo.n', { n: entry.source.n })}`}
+        {` · ${personsText(entry, t)}`}
         {entry.protocolNote && <span className="block">{t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}</span>}
         {readByAi(entry) && <span className="block" data-testid="read-by-ai">{t('result.readByAi')}</span>}
       </p>

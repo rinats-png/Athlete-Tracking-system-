@@ -1119,6 +1119,13 @@
     "rangeAbove": "über Perzentil {{percentile}}",
     "rangeBelow": "unter Perzentil {{percentile}}",
     "rangeBetween": "zwischen Perzentil {{from}} und {{to}}",
+    "smallSample": "{{center}} {{value}} · kleine Stichprobe, {{n}} Personen",
+    "fieldQuarter": {
+      "1": "Unterstes Viertel innerhalb des Wettkampffelds",
+      "2": "Zweites Viertel von unten innerhalb des Wettkampffelds",
+      "3": "Zweites Viertel von oben innerhalb des Wettkampffelds",
+      "4": "Oberstes Viertel innerhalb des Wettkampffelds"
+    },
     "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen, noch nicht von einer Fachperson geprüft."
   },
   "reminders": {
@@ -1184,6 +1191,7 @@
     "anchor": "Bezugswert {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "mindestens {{n}} Personen",
     "nUnknown": "n unbekannt",
     "qualityHint": {
       "A": "A – Normtabelle oder Metaanalyse",

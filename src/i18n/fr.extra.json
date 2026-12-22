@@ -1119,6 +1119,13 @@
     "rangeAbove": "au-dessus du percentile {{percentile}}",
     "rangeBelow": "en dessous du percentile {{percentile}}",
     "rangeBetween": "entre les percentiles {{from}} et {{to}}",
+    "smallSample": "{{center}} {{value}} · petit échantillon, {{n}} personnes",
+    "fieldQuarter": {
+      "1": "Quart inférieur au sein des concurrents en compétition",
+      "2": "Deuxième quart en partant du bas au sein des concurrents en compétition",
+      "3": "Deuxième quart en partant du haut au sein des concurrents en compétition",
+      "4": "Quart supérieur au sein des concurrents en compétition"
+    },
     "readByAi": "Valeurs lues deux fois dans la source par une IA, pas encore vérifiées par un spécialiste."
   },
   "reminders": {
@@ -1184,6 +1191,7 @@
     "anchor": "Point d'ancrage {{anchor}}",
     "percentiles": "P{{from}}–P{{to}} : {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "au moins {{n}} personnes",
     "nUnknown": "n inconnu",
     "qualityHint": {
       "A": "A – table normative ou méta-analyse",

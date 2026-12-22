@@ -1,6 +1,7 @@
 import { RATING_LEVELS, RATING_THRESHOLDS } from '@/domain/rating'
 import type { RatingLevel } from '@/domain/rating'
 import type { ReferenceComparison } from '@/data/references'
+import { shownOf } from '@/domain/groupSize'
 import type { ScoringDirection } from '@/types/domain'
 
 /**
@@ -91,19 +92,21 @@ function valueForPercentile(
     return entry.mean + signed * entry.sd
   }
 
-  if (entry.method === 'percentiles' && entry.values && entry.values.length > 1) {
-    const anchors = entry.percentileAnchors ?? [10, 25, 50, 75, 90, 99]
-    if (anchors.length !== entry.values.length) return null
+  // Nur die Stützstellen, die die Grösse der Gruppe trägt (`groupSize.ts`).
+  const shown = shownOf(entry)
+  if (entry.method === 'percentiles' && shown && ['p10p90', 'p5p95'].includes(shown.tier) && shown.percentiles.length > 1) {
+    const anchors = shown.percentiles.map(({ p }) => p)
+    const values = shown.percentiles.map(({ value }) => value)
     // Ausserhalb der belegten Stützstellen wird nicht extrapoliert: die
     // Quelle sagt dort nichts, und eine Fortschreibung wäre erfunden.
     if (percentile < anchors[0] || percentile > anchors[anchors.length - 1]) return null
     for (let i = 1; i < anchors.length; i++) {
-      if (percentile === anchors[i]) return entry.values[i]
+      if (percentile === anchors[i]) return values[i]
       if (percentile < anchors[i]) {
         // Fehlt dazwischen eine gesperrte Stützstelle, ist der Verlauf nicht belegt: kein Zielwert.
         if (entry.withheldAnchors?.some((p) => p > anchors[i - 1] && p < anchors[i])) return null
         const share = (percentile - anchors[i - 1]) / (anchors[i] - anchors[i - 1])
-        return entry.values[i - 1] + share * (entry.values[i] - entry.values[i - 1])
+        return values[i - 1] + share * (values[i] - values[i - 1])
       }
     }
   }

@@ -30,6 +30,7 @@ import { mitStufe, withReference } from './referenceFixture'
 
 const PERZENTIL = 'grip-intl-male-25-29'
 const STUFEN = 'sjft-meta-sjft_index-male-junior'
+const GROSS = 'plank-capl-male-10'
 
 const finde = (basis: Referenzbasis, id: string): ReferenzEintrag => basis.eintraege.find((e) => e.id === id)!
 function befunde(beschaedige: (e: ReferenzEintrag, basis: Referenzbasis) => void, id = PERZENTIL): string {
@@ -63,7 +64,7 @@ test.describe('Pflichtfelder', () => {
   test('jeder Eintrag trägt Kategorien, die zu seinen Merkmalen passen', () => {
     const je = (kohorte: string) => new Set(REFERENZBASIS.eintraege.filter((e) => e.gruppe.kohorte === kohorte).map((e) => e.kategorien.join()))
     expect([...je('population')]).toEqual(['R3'])
-    expect([...je('athlete')].sort()).toEqual(['R4', 'R4,R5'])
+    expect([...je('athlete')].sort()).toEqual(['R4', 'R4,R5', 'R4,R6'])
     const m = { kohorte: 'population', alter: false, geschlecht: false, niveau: false, position: false } as const
     expect(kategorienAus(m)).toEqual(['R1'])
     expect(kategorienAus({ ...m, alter: true })).toEqual(['R2'])
@@ -120,7 +121,9 @@ test.describe('Pflichtfelder', () => {
 
 test.describe('Anbindung', () => {
   const vorlage = (aendern: (e: ReferenzEintrag) => void) => {
-    const e = structuredClone(finde(REFERENZBASIS, STUFEN))
+    // Eine Gruppe mit genug Personen (1202), ohne eigene Vorgabe zum Ablauf.
+    const e = structuredClone(finde(REFERENZBASIS, GROSS))
+    delete e.verfahren.appVorgaben
     aendern(e)
     return e
   }
@@ -145,7 +148,7 @@ test.describe('Anbindung', () => {
     for (const [status, reason] of [['gesperrt', 'license'], ['zurueckgezogen', 'review']] as const) {
       const e = vorlage((x) => void (x.nutzung.status = status))
       expect(referencesFromBase([e])).toEqual([])
-      expect(withheldFromBase([e])[0]).toMatchObject({ basisId: STUFEN, reason })
+      expect(withheldFromBase([e])[0]).toMatchObject({ basisId: GROSS, reason })
     }
   })
 
@@ -291,7 +294,7 @@ function nachAenderung<T>(neu: ((e: ReferenceEntry) => ReferenceEntry) | null, r
 }
 
 test.describe('Nachrechnen mit der damaligen Fassung', () => {
-  // Dodds dient seit T22:00 nur der Orientierung; geprüft wird der Mechanismus an einer Regel mit Stufe.
+  // Dodds dient seit T23:30 nur der Orientierung; geprüft wird der Mechanismus an einer Regel mit Stufe.
   let zurueck = () => {}
   test.beforeEach(() => { zurueck = mitStufe(REGEL) })
   test.afterEach(() => zurueck())
@@ -340,7 +343,7 @@ test.describe('Bauprüfung der Referenzstände', () => {
     pruefeStaende({ version: REFERENCE_VERSION, aktiv: REFERENCES, staende: REFERENZSTAENDE, archiv: ARCHIVED_REFERENCES, zurueckgezogen: WITHDRAWN_REFERENCES, ...over }).join('\n')
   const NEU = '2099-01-01'
   /** Eine Regel ohne frühere Fassung im Archiv. */
-  const STANDREGEL = 'kdk-squat-male-18-35'
+  const STANDREGEL = GROSS
   const alt = REFERENCES.find((e) => e.id === STANDREGEL)!
   const geaendert = REFERENCES.map((e) => (e === alt ? { ...e, ageMax: 11 } : e))
   const entfernt = REFERENCES.filter((e) => e !== alt)

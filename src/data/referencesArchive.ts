@@ -1,11 +1,11 @@
-import { BASIS_REFERENCES } from './referencesBase.ts'
+import { frueherAngebunden } from './referencesBase.ts'
 import { ruleIdOf, type ArchivedReference, type ReferenceEntry } from './referenceModel.ts'
 
 const GRIFFKRAFT_VON = '2026-12-22T07:00'
 /** Ab hier an die Körperhaltung gebunden. */
 const GRIFFKRAFT_HALTUNG = '2026-12-22T20:00'
 /** Ab hier nur noch im genannten Lebensjahr (Dodds) und nur sitzend (Tomkinson). */
-const GRIFFKRAFT_BIS = '2026-12-22T22:00'
+const GRIFFKRAFT_BIS = '2026-12-22T23:30'
 
 /**
  * Griffkraft, frühere Fassungen. Die Zahlen sind dieselben wie heute; geändert
@@ -68,7 +68,19 @@ function tomkinson({ requires: _r, ...entry }: ReferenceEntry): ArchivedReferenc
     { from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry },
   ]
 }
-const DODDS_FRUEHER = [...BASIS_REFERENCES.filter((e) => e.id!.startsWith('grip-dodds-')).map(mitSpanne), ...DODDS_20]
+const DODDS_FRUEHER = [...frueherAngebunden(['gb_bevoelkerung']).map(mitSpanne), ...DODDS_20]
+
+/** Regel der Gruppengrössen (`domain/groupSize.ts`): seither ohne Vergleich oder mit eigener Personenzahl. */
+const GRUPPENGROESSE = '2026-12-22T23:30'
+const NACH_GROESSE: ArchivedReference[] = (
+  [
+    ['2026-12-22T13:00', frueherAngebunden(['kdk_kniebeuge', 'kdk_bankdruecken', 'kdk_kreuzheben'], 'stufe')],
+    ['2026-12-22T15:00', frueherAngebunden(['vo2_fahrrad'])],
+    ['2026-12-22T17:00', frueherAngebunden(['cmj_optisch']).filter((e) => ['male-13', 'female-12'].some((x) => e.id!.endsWith(x)))],
+    ['2026-12-22T18:00', frueherAngebunden(['sprung_momo'])],
+    ['2026-12-22T19:00', frueherAngebunden(['judo_meta_maenner'])],
+  ] as const
+).flatMap(([from, entries]) => entries.map((entry) => ({ from, until: GRUPPENGROESSE, entry })))
 
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
@@ -86,9 +98,10 @@ const DODDS_FRUEHER = [...BASIS_REFERENCES.filter((e) => e.id!.startsWith('grip-
  * bewusst ohne Zahlen da und sind nicht nachrechenbar.
  */
 export const ARCHIVED_REFERENCES: ArchivedReference[] = [
+  ...NACH_GROESSE,
   ...DODDS_FRUEHER.map(ohneHaltung),
   ...DODDS_FRUEHER.map((entry): ArchivedReference => ({ from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry })),
-  ...BASIS_REFERENCES.filter((e) => e.id!.startsWith('grip-intl-')).flatMap(tomkinson),
+  ...frueherAngebunden(['international_bevoelkerung']).flatMap(tomkinson),
   // SJFT, Senioren: galt bis dahin schon ab 21; die Quelle zählt 21-Jährige zu den Junioren (EINBAU.md).
   { from: '2026-12-22T07:00', until: '2026-12-22T14:00', entry: {"id":"sjft-meta-sjft_index-male-senior","testSlug":"special_judo_fitness_test","metricKey":"sjft_index","cohort":"athlete","cohortLabel":{"de":"Judo, männliche Senioren — Metaanalyse, Index","en":"Judo, male seniors — meta-analysis, index"},"categories":["R4"],"disciplineIds":["judo"],"sex":"male","ageMin":21,"ageMax":120,"method":"bands","bands":[{"upTo":10.47,"label":{"de":"Excellent","en":"Excellent"}},{"upTo":11.68,"label":{"de":"Good","en":"Good"}},{"upTo":14.22,"label":{"de":"Regular","en":"Regular"}},{"upTo":15.43,"label":{"de":"Poor","en":"Poor"}},{"upTo":null,"label":{"de":"Very poor","en":"Very poor"}}],"bandRounding":0.01,"direction":"lower_is_better","source":{"study":"Sterkowicz-Przybycień, Fukuda, Franchini: Meta-Analysis Normative Values SJFT, Sports 7(8):194 (2019), https://doi.org/10.3390/sports7080194, CC BY 4.0","n":515,"license":"cc_by"},"quality":"A"} },
   { from: '2026-12-22T07:00', until: '2026-12-22T14:00', entry: {"id":"sjft-meta-totalThrows-male-senior","testSlug":"special_judo_fitness_test","metricKey":"totalThrows","cohort":"athlete","cohortLabel":{"de":"Judo, männliche Senioren — Metaanalyse, Würfe","en":"Judo, male seniors — meta-analysis, throws"},"categories":["R4"],"disciplineIds":["judo"],"sex":"male","ageMin":21,"ageMax":120,"method":"bands","bands":[{"upTo":21,"label":{"de":"Very poor","en":"Very poor"}},{"upTo":23,"label":{"de":"Poor","en":"Poor"}},{"upTo":27,"label":{"de":"Regular","en":"Regular"}},{"upTo":29,"label":{"de":"Good","en":"Good"}},{"upTo":null,"label":{"de":"Excellent","en":"Excellent"}}],"bandRounding":1,"direction":"higher_is_better","source":{"study":"Sterkowicz-Przybycień, Fukuda, Franchini: Meta-Analysis Normative Values SJFT, Sports 7(8):194 (2019), https://doi.org/10.3390/sports7080194, CC BY 4.0","n":515,"license":"cc_by"},"quality":"A"} },

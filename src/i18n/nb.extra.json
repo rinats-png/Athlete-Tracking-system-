@@ -1119,6 +1119,13 @@
     "rangeAbove": "over persentil {{percentile}}",
     "rangeBelow": "under persentil {{percentile}}",
     "rangeBetween": "mellom persentil {{from}} og {{to}}",
+    "smallSample": "{{center}} {{value}} · lite utvalg, {{n}} personer",
+    "fieldQuarter": {
+      "1": "Nederste fjerdedel innenfor konkurransefeltet",
+      "2": "Andre fjerdedel nedenfra innenfor konkurransefeltet",
+      "3": "Andre fjerdedel ovenfra innenfor konkurransefeltet",
+      "4": "Øverste fjerdedel innenfor konkurransefeltet"
+    },
     "readByAi": "Verdiene er lest to ganger fra kilden av en KI, ennå ikke kontrollert av en fagperson."
   },
   "reminders": {
@@ -1184,6 +1191,7 @@
     "anchor": "Anker {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "minst {{n}} personer",
     "nUnknown": "n ukjent",
     "qualityHint": {
       "A": "A – normtabell eller metaanalyse",

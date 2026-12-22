@@ -1,7 +1,7 @@
 import type { ReferenceEntry } from '@/data/references'
 import type { TestDefinition } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
-import { exclusionOf, metricKeysFor, selectReferences, withoutShadowed, type RatingContext, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
+import { exclusionOf, metricKeysFor, selectReferences, type RatingContext, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
 
 /**
  * Vor dem Test: zwei reine Fragen an den Katalog, ohne React und Speicher.
@@ -62,12 +62,12 @@ export function matchingReferences(
  */
 export function possibleReferences(references: ReferenceEntry[], person: ReferencePerson, measuredOn: string): ReferenceEntry[] {
   const subject = subjectBefore(person, measuredOn)
-  return withoutShadowed(references.filter(({ requires, ...entry }) =>
+  return references.filter(({ requires, ...entry }) =>
     requires != null &&
     exclusionOf({ ...entry, requires }, subject) != null &&
     exclusionOf({ ...entry, requires }, {
       ...subject, method: requires.methods?.[0], protocolVersion: requires.protocolVersions?.[0], values: requires.values,
-    }) == null))
+    }) == null)
 }
 
 /** Käme mit Geschlecht oder Geburtsdatum im Profil eine Gruppe dazu? Nur dann lohnt die Aufforderung. */
@@ -85,5 +85,5 @@ export function profileWouldHelp(references: ReferenceEntry[], person: Reference
 export function withheldGap(test: TestDefinition, person: ReferencePerson, measuredOn: string): RatingGap | null {
   const values = Object.fromEntries(metricKeysFor(test).map((key) => [key, 1]))
   const { gap } = selectReferences(test.slug, values, subjectBefore(person, measuredOn))
-  return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn', 'age_open'].includes(gap) ? gap : null
+  return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn', 'age_open', 'sample_unproven'].includes(gap) ? gap : null
 }

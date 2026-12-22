@@ -5,6 +5,7 @@ import { useLocale } from './useLocale'
 import { ratingFromBand, ratingFromPercentile } from '@/domain/rating'
 import { isModelPercentile } from '@/domain/referenceSelection'
 import { formatNumber, formatSigned } from '@/lib/format'
+import { formatReferenceValue } from '@/lib/resultView'
 import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import type { AppLocale } from '@/i18n/locales'
@@ -15,9 +16,26 @@ export function percentileLabel(percentile: number, locale: AppLocale): string {
   return percentile >= 99.5 ? '>99' : formatNumber(percentile, locale, 0)
 }
 
+/** «Median der Gruppe» oder «Mittel», je nachdem, was die Quelle nennt. */
+export const centerLabel = (kind: 'median' | 'mean', t: TFunction): string =>
+  kind === 'median' ? t('result.groupMedian') : t('result.groupMean', { group: '' }).trim()
+
 /** Wo der Wert in der Gruppe liegt, in einer Angabe: Perzentil (≈ bei Modell), Bereich, Band oder Abstand. */
 export function standingText(comparison: ReferenceComparison, t: TFunction, locale: AppLocale): string {
-  const { percentile, percentileRange: range, band, percentFromMedian, percentFromMean, percentOfAnchor } = comparison
+  const { percentile, percentileRange: range, band, percentFromMedian, percentFromMean, percentOfAnchor, smallSample, quarter } = comparison
+  if (smallSample) {
+    return t('result.smallSample', {
+      center: centerLabel(smallSample.kind, t),
+      value: formatReferenceValue(comparison.entry, smallSample.value, locale),
+      n: comparison.shown?.persons,
+    })
+  }
+  const distance =
+    percentFromMedian != null
+      ? t('result.percentFromMedian', { percent: formatSigned(percentFromMedian, locale, 0) })
+      : percentFromMean != null
+        ? t('result.percentFromMean', { percent: formatSigned(percentFromMean, locale, 0) })
+        : null
   const rangeText = !range
     ? null
     : range.to == null
@@ -26,9 +44,14 @@ export function standingText(comparison: ReferenceComparison, t: TFunction, loca
         ? t('result.rangeBelow', { percentile: range.to })
         : t('result.rangeBetween', { from: range.from, to: range.to })
   if (comparison.entry.orientationOnly) {
-    if (rangeText) return t('rating.orientationRange', { range: rangeText })
     const orientation = comparison.orientationPercentile
-    return orientation == null ? '—' : t('rating.orientationPercentile', { percentile: percentileLabel(orientation, locale) })
+    if (quarter != null) {
+      const place = t(`result.fieldQuarter.${quarter}`)
+      return orientation == null ? place : `${place} · ${t('result.percentile', { percentile: percentileLabel(orientation, locale) })}`
+    }
+    if (rangeText) return t('rating.orientationRange', { range: rangeText })
+    if (orientation == null) return distance == null ? '—' : t('rating.orientationRange', { range: distance })
+    return t('rating.orientationPercentile', { percentile: percentileLabel(orientation, locale) })
   }
   if (percentile != null) {
     const text = percentile >= 99.5 ? t('result.percentileTop') : t('result.percentile', { percentile: percentileLabel(percentile, locale) })
@@ -36,11 +59,18 @@ export function standingText(comparison: ReferenceComparison, t: TFunction, loca
   }
   if (rangeText) return rangeText
   if (band) return pick(band.label, locale)
-  if (percentFromMedian != null) return t('result.percentFromMedian', { percent: formatSigned(percentFromMedian, locale, 0) })
-  if (percentFromMean != null) return t('result.percentFromMean', { percent: formatSigned(percentFromMean, locale, 0) })
+  if (distance) return distance
   if (percentOfAnchor != null) return t('result.percentOfAnchor', { percent: formatNumber(percentOfAnchor, locale, 0) })
   return '—'
 }
+
+/** «n = 120», bei einer belegten Untergrenze «mindestens 120 Personen». */
+export const personsText = (entry: ReferenceComparison['entry'], t: TFunction): string =>
+  entry.persons != null
+    ? t('testInfo.nAtLeast', { n: entry.persons })
+    : entry.source.n != null
+      ? t('testInfo.n', { n: entry.source.n })
+      : t('testInfo.nUnknown')
 
 /** Eine Referenzgruppe mit dem eigenen Ergebnis darin (Konzept §17, §18). */
 export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }) {
@@ -61,7 +91,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
         <span className="label-tag">{t(`result.groups.${entry.cohort}`)}</span>
         <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
         <span className="block text-[11px] text-ink-muted">
-          {t('result.quality', { quality: entry.quality })} · {entry.source.study}
+          {t('result.quality', { quality: entry.quality })} · {entry.source.study} · {personsText(entry, t)}
           {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}
         </span>
         {/* Was die Quelle anders macht, steht immer beim Vergleich, nicht erst im Aufklappteil. */}

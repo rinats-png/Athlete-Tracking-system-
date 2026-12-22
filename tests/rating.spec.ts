@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { RATING_THRESHOLDS, rateResult, ratingFromPercentile } from '../src/domain/rating'
-import { withReference } from './referenceFixture'
+import { mitSjftKlassen, withReference } from './referenceFixture'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { revisedVersionOf } from '../src/domain/protocolRevision'
 
@@ -83,9 +83,11 @@ test.describe('Einordnung', () => {
   test('publizierte Bänder ergeben eine Stufe, ohne ein Perzentil zu erfinden', () => {
     // SJFT-Metaanalyse, Senioren (Sterkowicz-Przybycień et al. 2019):
     // ≤ 10,47 excellent · ≤ 11,68 good · ≤ 14,22 regular · ≤ 15,43 poor · darüber very poor.
+    const zurueck = mitSjftKlassen()
     const best = rateResult(result('special_judo_fitness_test', { throwsA: 7 }, { sjft_index: 10.4 }), male(['judo']))
     const mid = rateResult(result('special_judo_fitness_test', { throwsA: 6 }, { sjft_index: 13 }), male(['judo']))
     const worst = rateResult(result('special_judo_fitness_test', { throwsA: 5 }, { sjft_index: 16 }), male(['judo']))
+    zurueck()
     expect(best.basis).toBe('band')
     expect(best.comparison?.percentile).toBeNull()
     expect(best.level).toBe('elite')
@@ -105,7 +107,7 @@ test.describe('Einordnung', () => {
   test('Griffkraft Erwachsener: Perzentil nur zur Orientierung, keine Stufe', () => {
     // Tomkinson et al. 2025 ist auf «sitzend», hydraulisches Gerät und die beste
     // Hand harmonisiert (Entscheidung der Leitung): Perzentil ja, Stufe nein.
-    const rating = rateResult(result('grip_strength', { gripKg: 52, posture: 1 }), male())
+    const rating = rateResult(result('grip_strength', { gripKg: 52, posture: 1 }), { ...male(), birthDate: '1979-01-01' })
     expect(rating.level).toBeNull()
     expect(rating.basis).toBe('none')
     expect(rating.gap).toBe('orientation_only')

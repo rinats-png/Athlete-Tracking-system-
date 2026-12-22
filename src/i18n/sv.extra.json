@@ -1119,6 +1119,13 @@
     "rangeAbove": "över percentil {{percentile}}",
     "rangeBelow": "under percentil {{percentile}}",
     "rangeBetween": "mellan percentil {{from}} och {{to}}",
+    "smallSample": "{{center}} {{value}} · litet urval, {{n}} personer",
+    "fieldQuarter": {
+      "1": "Nedersta fjärdedelen inom tävlingsfältet",
+      "2": "Andra fjärdedelen nedifrån inom tävlingsfältet",
+      "3": "Andra fjärdedelen uppifrån inom tävlingsfältet",
+      "4": "Översta fjärdedelen inom tävlingsfältet"
+    },
     "readByAi": "Värdena har lästs två gånger ur källan av en AI, ännu inte granskade av en fackperson."
   },
   "reminders": {
@@ -1184,6 +1191,7 @@
     "anchor": "Ankarvärde {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "minst {{n}} personer",
     "nUnknown": "n okänt",
     "qualityHint": {
       "A": "A – normtabell eller metaanalys",

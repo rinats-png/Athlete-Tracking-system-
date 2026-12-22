@@ -1,3 +1,4 @@
+import { shownOf } from '../domain/groupSize.ts'
 import { REFERENZBASIS } from './referenceBase/index.ts'
 import { OPL_TEXTE } from './referenceBase/openpowerlifting.ts'
 import type { ReferenzEintrag } from './referenceBase/schema'
@@ -21,6 +22,9 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
  *   gesperrt      Kein Fremdvergleich. Die Gruppe wird als gesperrte Norm
  *                 geführt, damit die Oberfläche den Grund nennen kann.
  *
+ *   feldrang      Wie `orientierung`, dazu ab 120 Personen das Viertel innerhalb
+ *                 des Wettkampffelds. Keine Stufe.
+ *   mehrfach      Kein Vergleich: die Quelle zählt dieselbe Person mehrfach.
  *   rechte_offen  Fachlich geprüft, aber die Nutzung der Ausgangsdaten ist nicht
  *                 geklärt. Kein Vergleich; die Oberfläche nennt diesen Grund.
  *
@@ -28,7 +32,7 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
  * bleiben draussen, bis jemand hier festlegt, wofür sie taugen.
  */
 
-type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt' | 'rechte_offen'
+type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt' | 'feldrang' | 'mehrfach' | 'rechte_offen'
 
 /**
  * Sportarten einer Quelle, die in der App mehrere Disziplinen sind. Die Quelle
@@ -44,18 +48,18 @@ export const BINDUNG: Record<string, Bindung> = {
   gb_bevoelkerung: 'orientierung',
   // Tomkinson et al. 2025: auf «sitzend», hydraulisches Gerät und beste Hand harmonisiert.
   international_bevoelkerung: 'orientierung',
-  // Sterkowicz-Przybycień, Fukuda & Franchini 2019: Metaanalyse, nur Männer.
+  // Sterkowicz-Przybycień, Fukuda & Franchini 2019: Metaanalyse, nur Männer. Zurzeit ohne Vergleich (PERSONEN).
   judo_meta_maenner: 'stufe',
   // Marković et al. 2022: Suplex auf eine Puppe, 20 s Pause; die App lässt
   // am Partner werfen. Die Werte passen nicht zur Messung.
   ringen_rs: 'gesperrt',
   // Ab hier: Protokollabgleich und Begründung je Gruppe in docs/forschung/EINBAU.md.
-  // van den Hoek et al. 2024: Wettkampfversuch ÷ Körpergewicht, ohne Ausrüstung.
-  kdk_kniebeuge: 'stufe',
-  kdk_bankdruecken: 'stufe',
-  kdk_kreuzheben: 'stufe',
-  // OpenPowerlifting, eigene Auswertung: nur Wettkampffeld, nie eine Stufe.
-  ...Object.fromEntries(Object.keys(OPL_TEXTE).map((id) => [id, 'orientierung' as const])),
+  // van den Hoek et al. 2024: zählt Wettkampfeinträge, Personen mehrfach. Ersetzt durch OpenPowerlifting.
+  kdk_kniebeuge: 'mehrfach',
+  kdk_bankdruecken: 'mehrfach',
+  kdk_kreuzheben: 'mehrfach',
+  // OpenPowerlifting, eigene Auswertung, jede Person einmal: nur Wettkampffeld, nie eine Stufe.
+  ...Object.fromEntries(Object.keys(OPL_TEXTE).map((id) => [id, 'feldrang' as const])),
   // HUNT3 (Loe et al. 2013), Laufband: nur Mittelwert und Streuung freigegeben.
   vo2_laufband: 'mittelwert',
   // AMCOHF (Houtkamp et al. 2026), Fahrrad: Modellwerte bei mittlerer Grösse und Masse.
@@ -79,10 +83,10 @@ export const BINDUNG: Record<string, Bindung> = {
   sprung_handball: 'orientierung',
   // Aandstad 2021: Balken statt Stange, Musterung mit Übergewicht Fitterer; nur Obergriff.
   klimmzug_norwegen: 'orientierung',
-  // Kjær et al. 2016: nur Quartile veröffentlicht; Versuche, Wertung und Armschwung (Sprung) offen.
-  reichhoehe_norwegen: 'orientierung',
-  liege40_gestreckt: 'orientierung',
-  liege40_knie: 'orientierung',
+  // Kjær et al. 2016: Gruppen unter 120 Personen, deshalb der Mittelwert statt der Quartile.
+  reichhoehe_norwegen: 'mittelwert',
+  liege40_gestreckt: 'mittelwert',
+  liege40_knie: 'mittelwert',
   // Li et al. 2023 und Yin et al. 2025: Mittelwert und Streuung aus Testreihen in China, nur männlich.
   lauf1000_schueler: 'mittelwert',
   lauf1000_studenten: 'mittelwert',
@@ -130,6 +134,36 @@ const STUFE: Record<string, ReferenceBand['label']> = {
   poor: { de: 'Poor', en: 'Poor' },
   very_poor: { de: 'Very poor', en: 'Very poor' },
   bad: { de: 'Bad', en: 'Bad' },
+}
+
+const NICHT_ANGEBUNDEN = new Set<Bindung>(['gesperrt', 'mehrfach', 'rechte_offen'])
+
+/**
+ * Belegte Untergrenze der Personen je Gruppe, wo die Quelle keine nennt oder
+ * etwas anderes zählt. Ohne Eintrag gilt ihre Angabe; fehlt auch die, gibt es
+ * keinen Fremdvergleich. Fundstellen in docs/forschung/GRUPPENGROESSEN.md.
+ */
+const PERSONEN: Record<string, (e: ReferenzEintrag) => number | undefined> = {
+  // Dodds: Mit 5 Jahren zählt die Quelle bis zu zwei Messungen je Kind, sicher ist nur die Hälfte.
+  gb_bevoelkerung: (e) => (e.alter.min === 5 && e.n != null ? Math.floor(e.n / 2) : undefined),
+  // Tomkinson: Untergrenze aus einer einzigen der vereinten Studien (Landi et al. 2020). Unter 25 und ab 80 nichts belegt.
+  international_bevoelkerung: (e) => (e.geschlecht === 'all' ? undefined : LANDI[e.geschlecht][e.alter.min!]),
+  // SJFT: Arbeitsgruppen stehen mit mehreren Studien in der Metaanalyse, vielleicht mit denselben Personen.
+  // Sicher ist nur die grösste Einzelstudie; sie trägt keine Klassen.
+  judo_meta_maenner: (e) => (e.alter.max == null ? 53 : 45),
+  // AMCOHF: Gruppengrösse abzüglich aller Personen desselben Geschlechts ohne VO2peak (13 Frauen, 16 Männer).
+  vo2_fahrrad: (e) => (e.geschlecht === 'all' ? undefined : AMCOHF[e.geschlecht][e.alter.min!]),
+}
+
+/** Landi et al. 2020 (10.1002/jcsm.12610), Tab. 2 und 3: Personen je Geschlecht und Altersklasse, Schlüssel = Alter von. */
+const LANDI: Record<'male' | 'female', Record<number, number>> = {
+  male: { 25: 139, 30: 186, 35: 270, 40: 369, 45: 455, 50: 598, 55: 639, 60: 547, 65: 552, 70: 503, 75: 329 },
+  female: { 25: 248, 30: 234, 35: 280, 40: 345, 45: 633, 50: 919, 55: 839, 60: 786, 65: 758, 70: 563, 75: 395 },
+}
+/** Houtkamp et al. 2026 (10.1007/s00421-025-05978-w), Tab. 1: 73, 98, 107, 58 Frauen und 50, 77, 103, 95 Männer. */
+const AMCOHF: Record<'male' | 'female', Record<number, number>> = {
+  male: { 55: 34, 60: 61, 65: 87, 70: 79 },
+  female: { 55: 60, 60: 85, 65: 94, 70: 45 },
 }
 
 /** Wie die Gruppe in der Oberfläche heisst. Die Basis führt nur deutsche Herkunftsangaben. */
@@ -254,19 +288,19 @@ function werteAus(s: ReferenzEintrag['statistik'], bindung: Bindung) {
   }
 }
 
-function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
+function alsReferenz(e: ReferenzEintrag, bindung = BINDUNG[e.gruppe.id]): ReferenceEntry | null {
   const dodds = e.gruppe.id === 'gb_bevoelkerung'
-  const bindung = BINDUNG[e.gruppe.id]
   const label = bezeichnung(e)
   const ages = alter(e)
   const werte = bindung ? werteAus(e.statistik, bindung) : null
-  if (!bindung || bindung === 'gesperrt' || bindung === 'rechte_offen' || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
+  if (!bindung || NICHT_ANGEBUNDEN.has(bindung) || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
 
   const note = dodds ? (ages.ageMin === 15 ? HINWEIS_15 : HINWEIS_SITZEND) : e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
   // Ein Protokollhinweis ohne Übersetzung bliebe unsichtbar oder deutsch — dann lieber nicht anbinden.
   if (e.verfahren.protokollhinweis && !note) return null
 
   const requires = verlangt(e)
+  const persons = PERSONEN[e.gruppe.id]?.(e)
 
   return {
     id: e.id,
@@ -287,7 +321,9 @@ function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
     source: { study: e.nutzung.namensnennung, n: e.n, license: e.nutzung.art === 'cc_by' ? 'cc_by' : 'public_domain' },
     quality: e.qualitaet,
     ...(note ? { protocolNote: note } : {}),
-    ...(bindung === 'orientierung' ? { orientationOnly: true } : {}),
+    ...(bindung === 'orientierung' || bindung === 'feldrang' ? { orientationOnly: true } : {}),
+    ...(bindung === 'feldrang' ? { fieldRanking: true } : {}),
+    ...(persons != null ? { persons } : {}),
   }
 }
 
@@ -299,17 +335,30 @@ const nachId = <T extends { id?: string; basisId?: string }>(a: T, b: T) => {
 
 /** Die angebundenen Einträge, unabhängig von der Reihenfolge in der Basis. */
 export function referencesFromBase(eintraege: readonly ReferenzEintrag[]): ReferenceEntry[] {
-  return eintraege.map(alsReferenz).filter((e): e is ReferenceEntry => e != null).sort(nachId)
+  return eintraege.map((e) => alsReferenz(e)).filter((e): e is ReferenceEntry => e != null && shownOf(e) != null).sort(nachId)
+}
+
+/** Dieselben Einträge mit einer früheren Bindung und ohne Prüfung der Gruppengrösse; nur für das Archiv. */
+export function frueherAngebunden(gruppen: readonly string[], bindung?: Bindung): ReferenceEntry[] {
+  return REFERENZBASIS.eintraege
+    .filter((e) => gruppen.includes(e.gruppe.id))
+    .map((e) => alsReferenz(e, bindung))
+    .filter((e): e is ReferenceEntry => e != null)
+    .map(({ persons: _p, ...e }) => e)
+    .sort(nachId)
 }
 
 /** Warum eine Zeile nicht vergleichen darf; `null`, wenn sie darf oder noch niemand entschieden hat. */
 function sperrgrund(e: ReferenzEintrag): WithheldReference['reason'] | null {
   if (BINDUNG[e.gruppe.id] === 'gesperrt') return 'protocol'
   if (BINDUNG[e.gruppe.id] === 'rechte_offen' || e.nutzung.status === 'gesperrt') return 'license'
-  return e.nutzung.status === 'zurueckgezogen' ? 'review' : null
+  if (e.nutzung.status === 'zurueckgezogen') return 'review'
+  if (BINDUNG[e.gruppe.id] === 'mehrfach') return 'sample'
+  const eintrag = alsReferenz(e)
+  return eintrag && !shownOf(eintrag) ? 'sample' : null
 }
 
-/** Gesperrte Gruppen und Zeilen der Basis als Norm ohne Werte. */
+/** Gesperrte und zu kleine Gruppen der Basis als Norm ohne Werte. */
 export function withheldFromBase(eintraege: readonly ReferenzEintrag[]): WithheldReference[] {
   return eintraege
     .filter((e) => e.alter.min != null && sperrgrund(e) != null)

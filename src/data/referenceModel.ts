@@ -175,6 +175,18 @@ export interface ReferenceEntry {
    * nur in diesem Lebensjahr; dazwischen wird nicht geschätzt.
    */
   ageAnchor?: number
+  /**
+   * Vergleich nur innerhalb des Wettkampffelds: ab 120 Personen nennt er, in
+   * welchem Viertel der Angetretenen der Wert liegt. Eine Stufe (Schwach bis
+   * Elite) folgt daraus nicht, denn das Feld ist keine Bevölkerung.
+   */
+  fieldRanking?: boolean
+  /**
+   * Belegte Untergrenze der Personenzahl, wo `source.n` fehlt oder etwas
+   * anderes zählt als Personen. Sie entscheidet, was gezeigt werden darf
+   * (`domain/groupSize.ts`); die Begründung steht in `referencesBase.ts`.
+   */
+  persons?: number
   /** `anchor`: der Bezugswert selbst. */
   anchor?: number
   /** `median`: der publizierte Median der Gruppe. */
@@ -195,7 +207,8 @@ export interface ReferenceEntry {
  * Für die beschriebene Gruppe gibt es eine Quelle, sie darf aber nicht
  * vergleichen: das Protokoll weicht von dem der App ab (`protocol`), die
  * Nutzung ist nicht geklärt (`license`, etwa CC BY-NC) oder der frühere Wert
- * ist nach der Quellenprüfung zurückgezogen (`review`). Bei `age` vergleicht
+ * ist nach der Quellenprüfung zurückgezogen (`review`). Bei `sample` ist die
+ * Gruppe zu klein oder ihre Personenzahl nicht belegt (`domain/groupSize.ts`). Bei `age` vergleicht
  * die Norm selbst weiterhin, nur für dieses Alter ist ihre Grenze ungeklärt.
  * Gesperrte Werte stehen nirgends im Produkt; die Auswahl nennt statt «keine Referenz» den Grund,
  * und der Wert bleibt mit der Person selbst vergleichbar.
@@ -207,7 +220,7 @@ export interface WithheldReference {
   ageMin: number
   ageMax: number
   disciplineIds?: string[]
-  reason: 'protocol' | 'license' | 'review' | 'age'
+  reason: 'protocol' | 'license' | 'review' | 'age' | 'sample'
   /** Kennung der Fundstelle oder des gesperrten Eintrags in der Referenzbasis. */
   basisId: string
 }
@@ -247,7 +260,7 @@ export interface WithdrawnReference {
   sex: WithheldReference['sex']
   ageMin: number
   ageMax: number
-  reason: Exclude<WithheldReference['reason'], 'age'>
+  reason: Exclude<WithheldReference['reason'], 'age' | 'sample'>
   /** Die tatsächliche Fundstelle; null, wenn sich keine finden liess. */
   source: { study: string; doi: string | null; url: string | null } | null
   /** Befund der Prüfung. Nur für die Pflege, erscheint nicht in der Oberfläche. */
@@ -274,12 +287,13 @@ export interface WithdrawnReference {
  *   2026-12-22T18:00  Standweitsprung 4–16 Jahre (MoMo) und Handball-Nachwuchs (Krichen)
  *   2026-12-22T19:00  SJFT: Junioren bis einschliesslich 21, Senioren ab 22, wie die Quelle
  *   2026-12-22T20:00  Griffkraft an die Körperhaltung gebunden, Fechten zurückgezogen
- *   2026-12-22T22:00  Gruppe C und Welle 2: 18 weitere Tests; Griffkraft nur im genannten Alter
- *                     und nur sitzend, ohne Stufe (Dodds, Tomkinson) — docs/forschung/EINBAU.md.
- *                     T21:00 war ein Zwischenstand auf einem Arbeitszweig und wurde nie ausgeliefert.
- *   2026-12-22T23:00  Kraftdreikampf: Wettkampffeld aus OpenPowerlifting (eigene Auswertung), nur Orientierung
+ *   2026-12-22T23:30  Gruppe C und Welle 2: weitere Tests; Griffkraft nur im genannten Alter und nur
+ *                     sitzend, ohne Stufe (Dodds, Tomkinson); was eine Gruppe zeigen darf, folgt ihrer
+ *                     Personenzahl; Kraftdreikampf aus OpenPowerlifting statt van den Hoek et al.
+ *                     (docs/forschung/EINBAU.md, docs/forschung/GRUPPENGROESSEN.md).
+ *                     T21:00 bis T23:00 waren Zwischenstände auf Arbeitszweigen und wurden nie ausgeliefert.
  */
-export const REFERENCE_VERSION = '2026-12-22T23:00'
+export const REFERENCE_VERSION = '2026-12-22T23:30'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

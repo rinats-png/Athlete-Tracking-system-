@@ -1119,6 +1119,13 @@
     "rangeAbove": "above percentile {{percentile}}",
     "rangeBelow": "below percentile {{percentile}}",
     "rangeBetween": "between percentile {{from}} and {{to}}",
+    "smallSample": "{{center}} {{value}} · small sample, {{n}} people",
+    "fieldQuarter": {
+      "1": "Bottom quarter within the competition field",
+      "2": "Second quarter from the bottom within the competition field",
+      "3": "Second quarter from the top within the competition field",
+      "4": "Top quarter within the competition field"
+    },
     "readByAi": "Values read twice from the source by an AI, not yet checked by a specialist."
   },
   "reminders": {
@@ -1184,6 +1191,7 @@
     "anchor": "Anchor {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "at least {{n}} people",
     "nUnknown": "n unknown",
     "qualityHint": {
       "A": "A – normative table or meta-analysis",

@@ -32,8 +32,8 @@ const H_KLIMMZUG = {
   en: 'Overhand grip, from straight arms, no swing. The source used a beam instead of a bar. Fitter people are over-represented at conscription testing. There, 10 to 20% of the men and 80 to 90% of the women managed no pull-up.',
 }
 const H_REICH = {
-  de: 'Sprunghöhe aus Reichhöhe, aus dem Stand. Zahl der Versuche, Wertung und Armschwung nennt die Quelle nicht. Sie veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil.',
-  en: 'Jump height from reach height, from standing. The source does not state number of attempts, scoring or arm swing. It publishes only the marks P25 and P75, so there is no exact percentile in between.',
+  de: 'Sprunghöhe aus Reichhöhe, aus dem Stand. Zahl der Versuche, Wertung und Armschwung nennt die Quelle nicht. Die Gruppen sind klein; deshalb nur der Abstand zum Mittel.',
+  en: 'Jump height from reach height, from standing. The source does not state number of attempts, scoring or arm swing. The groups are small; therefore only the distance to the average.',
 }
 const H_LAUF = {
   de: 'Teil einer Testreihe in Schule oder Hochschule; Bahn, Zahl der Versuche und Pausen davor nennt die Quelle nicht. Die Werte gelten für die benannte Gruppe in China und nur für Männer und Jungen; deshalb nur der Abstand zum Mittel.',
@@ -72,12 +72,12 @@ const H_CROSSFIT = {
   en: 'Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average. For Fran the source does not state the type of pull-up.',
 }
 const H_LIEGE = {
-  de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch. Gewertet ist die Form mit gestrecktem Körper. Frauen, die ihn nicht schafften, sind hier nicht enthalten.',
-  en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high. This is the straight-body form. Women who could not do it are not included here.',
+  de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Gruppen sind klein; deshalb nur der Abstand zum Mittel. Die Werte liegen laut Quelle eher zu hoch. Gewertet ist die Form mit gestrecktem Körper. Frauen, die ihn nicht schafften, sind hier nicht enthalten.',
+  en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The groups are small; therefore only the distance to the average. According to the source the values are rather too high. This is the straight-body form. Women who could not do it are not included here.',
 }
 const H_LIEGE_KNIE = {
-  de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch. Auf den Knien gewertet wurden nur Frauen, die den gestreckten Liegestütz nicht schafften.',
-  en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high. Only women who could not do the straight-body push-up were scored on the knees.',
+  de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Gruppen sind klein; deshalb nur der Abstand zum Mittel. Die Werte liegen laut Quelle eher zu hoch. Auf den Knien gewertet wurden nur Frauen, die den gestreckten Liegestütz nicht schafften.',
+  en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The groups are small; therefore only the distance to the average. According to the source the values are rather too high. Only women who could not do the straight-body push-up were scored on the knees.',
 }
 const H_SCHWIMM = {
   de: 'Offizielle Wettkampfzeiten auf der 25-m-Bahn, bei 50, 100 und 400 m ohne Lagenangabe Freistil. Verglichen wird mit den Jahresbestzeiten 2003 bis 2019; ein einzelnes Rennen fällt dagegen meist etwas tiefer aus. Das Perzentil dient deshalb nur zur Orientierung. Ob das Alter am Renntag oder nach Jahrgang gezählt ist, nennt die Quelle nicht.',

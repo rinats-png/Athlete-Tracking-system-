@@ -76,6 +76,17 @@ export function formatResultValue(
   return `${value}${unit ? `\u00a0${unit}` : ''}`
 }
 
+/** Ein Gruppenwert (Median oder Mittel) in der Einheit seiner Kennzahl, wie ein Messwert geschrieben. */
+export function formatReferenceValue(entry: { testSlug: string; metricKey: string }, value: number, locale: AppLocale): string {
+  const test = getTest(entry.testSlug)
+  if (entry.metricKey === 'relative_strength_bw') return `${formatNumber(value, locale, 2)}\u00a0kg/kg`
+  const unit = test?.fields.find((f) => f.key === entry.metricKey)?.unit ?? (test?.primaryMetric === entry.metricKey ? test.primaryUnit : METRIC_UNITS[entry.metricKey]) ?? ''
+  const shown = ['s', 'kg', 'm', 'cm', 'km', 'W'].includes(unit)
+    ? formatMeasurement(value, unit, locale)
+    : { value: formatNumber(value, locale, Math.abs(value) < 10 ? 2 : 1), unit }
+  return `${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
+}
+
 /**
  * Differenz zweier Werte eines Tests mit Einheit, Vorzeichen wie gemessen.
  * `near`: einer der beiden Werte — fünf Meter Unterschied im Lauf sind keine

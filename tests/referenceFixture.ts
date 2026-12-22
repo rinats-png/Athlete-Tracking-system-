@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test'
 import type { ReferenceEntry } from '../src/data/referenceModel'
+import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
 import { REFERENCES } from '../src/data/references'
 
 /**
@@ -18,7 +19,7 @@ export function withReference<T>(entry: Partial<ReferenceEntry> & Pick<Reference
     sex: 'male',
     ageMin: 18,
     ageMax: 45,
-    source: { study: 'Erfundener Eintrag für die Prüfung', n: 20, license: 'published_values' },
+    source: { study: 'Erfundener Eintrag für die Prüfung', n: 500, license: 'published_values' },
     quality: 'B',
     ...entry,
   }
@@ -45,6 +46,20 @@ export const VO2_POPULATION = {
   ageMax: 65,
 } as const
 
+/**
+ * Die SJFT-Klassen der Metaanalyse mit genug Personen; gibt die Rücknahme zurück.
+ *
+ * Seit der Regel der Gruppengrössen vergleicht der Bestand keine Klassen mehr:
+ * die Quelle belegt zu wenige verschiedene Personen. Die Bandrechnung bleibt im
+ * Produkt und bleibt mit den archivierten Tabellen geprüft.
+ */
+export function mitSjftKlassen(): () => void {
+  const sjft = ARCHIVED_REFERENCES.filter((a) => a.until === '2026-12-22T23:30' && a.entry.id!.startsWith('sjft-meta-')).map((a) => ({ ...a.entry, persons: 500 }))
+  if (sjft.length !== 4) throw new Error('SJFT-Klassen nicht im Archiv gefunden')
+  REFERENCES.push(...sjft)
+  return () => { for (const e of sjft) REFERENCES.splice(REFERENCES.indexOf(e), 1) }
+}
+
 /** Eine Orientierungsregel des Bestands trägt für die Dauer der Fälle eine Stufe; gibt die Rücknahme zurück. */
 export function mitStufe(id: string): () => void {
   const entry = REFERENCES.find((e) => e.id === id)!
@@ -56,7 +71,7 @@ export function mitStufe(id: string): () => void {
 /**
  * Dasselbe im gebauten Bestand: die Griffkraft nach Dodds trägt im Browser eine Stufe.
  *
- * Seit T22:00 dient sie nur der Orientierung, und keine andere Regel mit Stufe
+ * Seit T23:30 dient sie nur der Orientierung, und keine andere Regel mit Stufe
  * passt ohne Niveau, Verfahren und Sportart. Abläufe, die eine Stufe BRAUCHEN
  * (Plan, Stempel, nächstes Ziel), bleiben so durchgehend geprüft. Bricht ab,
  * wenn der Bau die Stelle nicht mehr enthält.
