@@ -278,8 +278,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
       en: 'Maximal strength. With more than one repetition the 1RM is estimated using Epley.',
     },
     instructions: {
-      de: 'Nach Aufwärmsätzen in 2–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen.',
-      en: 'After warm-up sets, work up to a maximum in 2–5 attempts. Only clean repetitions count.',
+      de: 'Nach Aufwärmsätzen in 3–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen.',
+      en: 'After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.',
     },
     equipmentIds: [['barbell']],
     equipment: { de: 'Langhantel, Rack, Scheiben', en: 'Barbell, rack, plates' },
