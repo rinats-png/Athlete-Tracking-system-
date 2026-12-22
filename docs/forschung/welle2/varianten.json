@@ -1,0 +1,2284 @@
+{
+ "stand": "2026-12-22",
+ "hinweis": "KI-Recherche mit unabhängiger Zweitlesung und Endurteil. Keine menschliche Fachprüfung, keine Freigabe.",
+ "status_bedeutung": {
+  "fremdvergleich_nutzbar": "wissenschaftlicher Fremdvergleich tatsächlich nutzbar",
+  "variante_moeglich": "zusätzliche Testvariante möglich",
+  "nutzungsstatus_ungeklaert": "Nutzungsstatus ungeklärt",
+  "protokoll_abweichend": "Quelle vorhanden, Protokoll abweichend",
+  "quelle_ungeprueft": "Quelle gefunden, aber nicht ausreichend geprüft",
+  "keine_quelle": "keine Quelle gefunden"
+ },
+ "einbau_bedeutung": {
+  "referenz": "Norm- oder Vergleichswerte, freie Lizenz, übereinstimmend gelesen; Auflagen beachten",
+  "orientierung": "nur Orientierung: kleine oder besondere Gruppe, nur Mittel und SD oder offene Protokollangabe",
+  "nur_verweis": "nur Fundstelle, Lizenz oder Zugang erlaubt keine Übernahme",
+  "keine": "keine verwertbaren Referenzwerte"
+ },
+ "zaehlung": {
+  "tests": 17,
+  "status": {
+   "quelle_ungeprueft": 1,
+   "variante_moeglich": 12,
+   "protokoll_abweichend": 4
+  },
+  "varianten": 28,
+  "einbau": {
+   "keine": 8,
+   "referenz": 9,
+   "orientierung": 8,
+   "nur_verweis": 3
+  }
+ },
+ "tests": [
+  {
+   "slug": "bosco_jump_60s",
+   "gruppe": "A",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Für 60 s mit Händen an den Hüften und etwa 90° Kniebeugung liegt keine freie Normtabelle vor. Die passenden Arbeiten sind nur als Abstract gelesen, die Originalarbeit von 1983 gar nicht. Ein Fremdvergleich ist nicht möglich.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "bosco_jump_60s__bosco60",
+     "name": "Bosco-Test 60 s (Original)",
+     "status": "quelle_ungeprueft",
+     "protokoll": {
+      "geraet": "Kontaktmatte",
+      "ausgangsstellung": "Hände an den Hüften",
+      "ablauf": "So viele maximale Sprünge wie möglich, Knie beim Bodenkontakt ca. 90°",
+      "last_strecke_zeit": "60 s",
+      "versuche_pause": "nicht angegeben",
+      "wertung": "Leistung aus Sprungzahl, Flug- und Kontaktzeit",
+      "abbruch": "nicht angegeben",
+      "einheit": "W/kg"
+     },
+     "protokoll_fundstelle": "Abstract Cohen et al. 2002",
+     "abweichung_app": [
+      "Aus dem Abstract keine Abweichung erkennbar; Einzelheiten nicht prüfbar, Original (Bosco 1983) nicht gelesen"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Vorhanden.",
+     "quelle": {
+      "zitat": "Cohen M et al. (2002). Reliability and validity of the Bosco mechanical power jump test. Med Sci Sports Exerc (Kongressbeitrag)",
+      "doi": "",
+      "pmid": "",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "kein Volltext",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "population": {
+      "beschreibung": "College-Alter, 18 m / 11 w",
+      "n": 29,
+      "alter": "nicht angegeben",
+      "geschlecht": "m/w",
+      "land": "nicht angegeben"
+     },
+     "referenzart": "nur_reliabilitaet",
+     "werte_fundstelle": "nur Abstract, keine Werte übernommen",
+     "werte_csv": null,
+     "quellenfehler": [],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Nur nach Abstract gleich, nicht am Volltext belegt. Alte App-Messungen gelten untereinander weiter (60 s, gleiche Handhaltung, gleiches Gerät)."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Erst nach Lesen der Originalarbeit neu beurteilen"
+     ],
+     "lesestand": "eine",
+     "pruefnotiz": "Kein Volltext vorhanden, daher keine eigene Prüfung am Original möglich. Geändert: «vergleichbar: ja» auf «bedingt» gesetzt und Aussage zur Übereinstimmung der App-Formel gestrichen, weil die Originalarbeit nicht gelesen ist."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Bosco C, Luhtanen P, Komi PV (1983). A simple method for measurement of mechanical power in jumping. Eur J Appl Physiol 50:273",
+     "doi": "10.1007/BF00422166",
+     "lizenz": "Verlagsrecht",
+     "gelesen": "nein",
+     "bemerkung": "Originalquelle, nicht gelesen."
+    },
+    {
+     "zitat": "Čular D et al. (2018). Validity and Reliability of the 30-s Continuous Jump …",
+     "doi": "10.3389/fphys.2018.00543",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "30 s, n=13 Karate-Mädchen: andere Dauer."
+    },
+    {
+     "zitat": "de Carvalho AR et al. (2024). Estimated lower limb mechanical muscular power … Bosco equation. Contrib Cienc Soc",
+     "doi": "",
+     "lizenz": "ungeklärt",
+     "gelesen": "abstract",
+     "bemerkung": "60 s, 52 Athleten; keine Norm."
+    },
+    {
+     "zitat": "Jandová S et al. (2018). Take-off efficiency … Bosco test. Human Movement",
+     "doi": "",
+     "lizenz": "ungeklärt",
+     "gelesen": "abstract",
+     "bemerkung": "60 s, 15 Studierende, Druckmesssohlen."
+    }
+   ],
+   "empfehlung": "Eigenvergleich. Kein Referenzwert."
+  },
+  {
+   "slug": "clean_and_jerk_1rm",
+   "gruppe": "A",
+   "status": "variante_moeglich",
+   "kurzbefund": "Freie Perzentile (P5–P95, CC BY) für den besten gültigen Wettkampfversuch im Umsetzen und Stossen je Geschlecht und Gewichtsklasse: Senioren-WM (972 m, 890 w) und Jugend-WM 13–17 Jahre (398 m, 414 w). Es sind Wettkampfwerte von WM-Teilnehmenden, also Spitzensport, keine Norm für Freizeitsportler. Das heutige App-Protokoll (bis zu sechs Einzelversuche, ohne Kampfrichter, ohne Gewichtsklasse) ist nicht dasselbe; nutzbar erst mit einer Variante «Wettkampfergebnis».",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "clean_and_jerk_1rm__iwf_senior",
+     "name": "Wettkampf-Bestversuch nach IWF-Regeln, Senioren-WM",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "nicht angegeben (offizielle IWF-Weltmeisterschaft)",
+      "ausgangsstellung": "nicht angegeben (offizielle IWF-Weltmeisterschaft)",
+      "ablauf": "Auswertung veröffentlichter Wettkampfergebnisse; je Teilnahme der beste gültige Versuch im Umsetzen und Stossen. Nur wer in beiden Disziplinen mindestens einen gültigen Versuch hatte (Total), ist enthalten",
+      "last_strecke_zeit": "höchste gültig gehobene Last; Einteilung nach Wettkampf-Gewichtsklasse",
+      "versuche_pause": "nicht angegeben (Versuchszahl nach Wettkampfregelwerk; im Artikel nicht genannt)",
+      "wertung": "höchste gültige Last im Umsetzen und Stossen",
+      "abbruch": "nicht angegeben",
+      "einheit": "kg"
+     },
+     "protokoll_fundstelle": "Methods: Participants, Research Design, Procedures (S. 2–3)",
+     "abweichung_app": [
+      "App: höchstens sechs schwere Einzelversuche mit 3–5 min Pause; Quelle: Wettkampfversuche, Zahl und Pause nicht angegeben",
+      "Quelle: offizieller Wettkampf mit gültig gewerteten Versuchen; App: Selbst- oder Trainerwertung (IWF-Regeln als Vorschrift)",
+      "App erfasst das Körpergewicht, aber keine Gewichtsklasse und kein Merkmal «Wettkampf»",
+      "App erlaubt Schätzung aus bis zu drei Wiederholungen (Epley); Quelle nur gehobene Einzellasten",
+      "Quelle enthält nur Teilnehmende mit gültigem Total: Auswahl nach oben",
+      "Im Wettkampf folgt das Stossen auf das Reissen; die App misst isoliert (Reihenfolge nicht aus dem Artikel)"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Merkmal «Wettkampfergebnis (IWF-Regeln)», Geschlecht, Alter, Körpergewicht → Gewichtsklasse der Quelle; Beschriftung «Vergleich mit WM-Teilnehmenden»",
+     "quelle": {
+      "zitat": "Gillen ZM (2024). Percentile Rankings And Normalization Of Performance For International Weightlifting Federation World Championships Competitors. Int J Strength Cond 4(1)",
+      "doi": "10.47206/ijsc.v4i1.252",
+      "pmid": "nicht angegeben",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Seitenfuss jeder PDF-Seite (CC BY 4.0); Crossref und OpenAlex übereinstimmend",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Teilnehmende der IWF-Senioren-WM 2018, 2019, 2021, 2022 mit gültigem Total; je Geschlecht 10 Gewichtsklassen; Spitzensport. Ob Mehrfachteilnahmen derselben Person bereinigt sind, ist nicht angegeben",
+      "n": 1862,
+      "alter": "nicht angegeben (Seniorenklasse; laut 10.47206/ijsc.v5i1.404 ab 15 Jahren)",
+      "geschlecht": "972 Männer, 890 Frauen (Ergebnisse)",
+      "land": "international"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Table 3, S. 8 (oben Männer, unten Frauen)",
+     "werte_csv": "clean_and_jerk_1rm__iwf_senior.csv",
+     "quellenfehler": [
+      "Ergebnistext zum Klassenvergleich widersprüchlich (96 kg kleiner als 102 kg und zugleich nicht verschieden); betrifft die Tabellenwerte nicht"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Weiter gültig für den Eigenvergleich: alle bisherigen Messungen je Methode. Für den Fremdvergleich nur Messungen, die nachträglich als offizielles Wettkampfergebnis bestätigt werden (eine Wiederholung, Methode «direkt getestet», Körpergewicht vom selben Tag). Nicht: Trainings-1RM ohne diese Angabe, Epley-Schätzungen (2–3 Wiederholungen), Power-Varianten laut Notiz."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur für als Wettkampfergebnis gekennzeichnete, direkt gehobene Lasten; nie für Schätzwerte",
+      "Ausdrücklich als Wettkampf- und Spitzensportwerte (WM-Teilnehmende) beschriften, keine Wertung «gut/schlecht» für Freizeitsportler",
+      "Nur innerhalb von Geschlecht und Gewichtsklasse der Quelle; Zeile «alle Gewichtsklassen» nicht zur Einordnung verwenden",
+      "Jugend- und Seniorentabelle nicht vermischen",
+      "Klassen der Quelle ausweisen; aktuelle IWF-Klasseneinteilung vor Einbau prüfen (nicht Teil der Quelle)",
+      "P5 und P95 bei Klassen mit n < 50 nicht anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tabellenseite als Bild geprüft: Spaltenköpfe, Mittel, SD, n und Stichproben der Perzentile in allen Klassen stimmen mit beiden Lesungen überein (462 von 462 gleich). Perzentile in allen Spalten monoton; Klassen-n ergeben die Gesamtzahl; das mit n gewichtete Mittel der Klassen trifft das Gesamtmittel beider Geschlechter auf zwei Nachkommastellen. Geändert: Fundstelle, Protokollfelder ohne Beleg auf «nicht angegeben», Auswahl- und Mehrfachteilnahme-Hinweis.",
+     "werte_anzahl": 462
+    },
+    {
+     "id": "clean_and_jerk_1rm__iwf_jugend",
+     "name": "Wettkampf-Bestversuch nach IWF-Regeln, Jugend-WM",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "nicht angegeben (offizielle IWF-Weltmeisterschaft)",
+      "ausgangsstellung": "nicht angegeben (offizielle IWF-Weltmeisterschaft)",
+      "ablauf": "Auswertung veröffentlichter Wettkampfergebnisse; je Teilnahme der beste gültige Versuch im Umsetzen und Stossen. Nur wer in beiden Disziplinen mindestens einen gültigen Versuch hatte (Total), ist enthalten",
+      "last_strecke_zeit": "höchste gültig gehobene Last; Einteilung nach Wettkampf-Gewichtsklasse",
+      "versuche_pause": "nicht angegeben (Versuchszahl nach Wettkampfregelwerk; im Artikel nicht genannt)",
+      "wertung": "höchste gültige Last im Umsetzen und Stossen",
+      "abbruch": "nicht angegeben",
+      "einheit": "kg"
+     },
+     "protokoll_fundstelle": "Methods: Participants, Research Design, Procedures (S. 2–3)",
+     "abweichung_app": [
+      "App: höchstens sechs schwere Einzelversuche mit 3–5 min Pause; Quelle: Wettkampfversuche, Zahl und Pause nicht angegeben",
+      "Quelle: offizieller Wettkampf mit gültig gewerteten Versuchen; App: Selbst- oder Trainerwertung (IWF-Regeln als Vorschrift)",
+      "App erfasst das Körpergewicht, aber keine Gewichtsklasse und kein Merkmal «Wettkampf»",
+      "App erlaubt Schätzung aus bis zu drei Wiederholungen (Epley); Quelle nur gehobene Einzellasten",
+      "Quelle enthält nur Teilnehmende mit gültigem Total: Auswahl nach oben",
+      "Im Wettkampf folgt das Stossen auf das Reissen; die App misst isoliert (Reihenfolge nicht aus dem Artikel)"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Merkmal «Wettkampfergebnis (IWF-Regeln)», Geschlecht, Alter, Körpergewicht → Gewichtsklasse der Quelle; Beschriftung «Vergleich mit WM-Teilnehmenden»",
+     "quelle": {
+      "zitat": "Gillen ZM (2025). Percentile Rankings and Normalization of Performance for Youth International Weightlifting Federation World Championships Competitors. Int J Strength Cond 5(1)",
+      "doi": "10.47206/ijsc.v5i1.404",
+      "pmid": "nicht angegeben",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Seitenfuss jeder PDF-Seite (CC BY 4.0); Crossref und OpenAlex übereinstimmend",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Teilnehmende der IWF-Jugend-WM 2019, 2021, 2022, 2023 mit gültigem Total; je Geschlecht 10 Gewichtsklassen; Spitzensport. Ob Mehrfachteilnahmen derselben Person bereinigt sind, ist nicht angegeben",
+      "n": 812,
+      "alter": "13–17 Jahre",
+      "geschlecht": "398 Jungen, 414 Mädchen",
+      "land": "international"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Table 3, S. 7 (oben Jungen, unten Mädchen)",
+     "werte_csv": "clean_and_jerk_1rm__iwf_jugend.csv",
+     "quellenfehler": [
+      "Vier Klassen mit n < 30 (Jungen 96 und 102 kg, Mädchen 76 und 81 kg) nicht in die Wertetabelle übernommen: keine tragfähigen Perzentile"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Weiter gültig für den Eigenvergleich: alle bisherigen Messungen je Methode. Für den Fremdvergleich nur Messungen, die nachträglich als offizielles Wettkampfergebnis bestätigt werden (eine Wiederholung, Methode «direkt getestet», Körpergewicht vom selben Tag). Nicht: Trainings-1RM ohne diese Angabe, Epley-Schätzungen (2–3 Wiederholungen), Power-Varianten laut Notiz."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur für als Wettkampfergebnis gekennzeichnete, direkt gehobene Lasten; nie für Schätzwerte",
+      "Ausdrücklich als Wettkampf- und Spitzensportwerte (WM-Teilnehmende) beschriften, keine Wertung «gut/schlecht» für Freizeitsportler",
+      "Nur innerhalb von Geschlecht und Gewichtsklasse der Quelle; Zeile «alle Gewichtsklassen» nicht zur Einordnung verwenden",
+      "Jugend- und Seniorentabelle nicht vermischen",
+      "Klassen der Quelle ausweisen; aktuelle IWF-Klasseneinteilung vor Einbau prüfen (nicht Teil der Quelle)",
+      "P5 und P95 bei Klassen mit n < 50 nicht anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tabellenseite als Bild geprüft: Spaltenköpfe, Mittel, SD, n und Stichproben der Perzentile in allen Klassen stimmen mit beiden Lesungen überein (462 von 462 gleich). Perzentile in allen Spalten monoton; Klassen-n ergeben die Gesamtzahl; das mit n gewichtete Mittel der Klassen trifft das Gesamtmittel beider Geschlechter auf zwei Nachkommastellen. Geändert: Fundstelle, Protokollfelder ohne Beleg auf «nicht angegeben», Auswahl- und Mehrfachteilnahme-Hinweis; vier Klassen mit n < 30 entfernt.",
+     "werte_anzahl": 378
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Huebner & Perperoglou (2020), PLoS One",
+     "doi": "10.1371/journal.pone.0238369",
+     "lizenz": "CC BY",
+     "gelesen": "Vorarbeit (nicht erneut gelesen)",
+     "bemerkung": "laut Einbauliste nur Zweikampf-Total"
+    },
+    {
+     "zitat": "A Unified Ranking Model for Evaluating Snatch and Clean and Jerk Performances Across Body Mass and Sex (2026), Sports",
+     "doi": "10.3390/sports14070294",
+     "lizenz": "CC BY",
+     "gelesen": "voll (Tabellen)",
+     "bemerkung": "Modellpunkte GAMX-S/J; Tabellen nur Median und Spannweite je Geschlecht, keine Zellen nach Klasse"
+    },
+    {
+     "zitat": "Performance Comparisons of Youth Weightlifters as a Function of Age Group and Sex (2021), JFMK",
+     "doi": "10.3390/jfmk6030057",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "USAW Youth Nationals 2018: nur Total und Sinclair, kein Einzellift"
+    }
+   ],
+   "empfehlung": "Variante «Wettkampfergebnis (IWF-Regeln)» anbieten und nur dort den Vergleich «WM-Teilnehmende Gewichtheben» zeigen, nach Geschlecht, Altersgruppe und Gewichtsklasse der Quelle. Trainings-1RM und Epley-Schätzungen bleiben beim Eigenvergleich."
+  },
+  {
+   "slug": "drop_jump_rsi",
+   "gruppe": "A",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Für den beidbeinigen Drop Jump aus 30 cm wurde keine freie Vergleichstabelle gefunden; die Lesinski-Werte bleiben gesperrt. Frei verfügbar ist nur die Reliabilität eines Trägheitssensors bei 23 Hurling-Spielern. Auch für andere Fallhöhen wurde keine Quelle mit Referenzgewinn gefunden.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "drop_jump_rsi__dj30_imu",
+     "name": "Drop Jump 30 cm (IMU)",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "Trägheitssensor (Output Sports, 512 Hz) am rechten Fuss",
+      "ausgangsstellung": "auf 30-cm-Box, Hände an den Hüften",
+      "ablauf": "Tiefsprung von 30 cm; Vorgabe kurze Bodenzeit und maximale Höhe",
+      "last_strecke_zeit": "nicht angegeben",
+      "versuche_pause": "3 Versuche, 1 min Pause",
+      "wertung": "Mittel ± SD je Versuch über die Gruppe; Wahl eines Versuchs nicht angegeben",
+      "abbruch": "nicht angegeben",
+      "einheit": "m/s"
+     },
+     "protokoll_fundstelle": "Abschn. 2.1, 2.3",
+     "abweichung_app": [
+      "Trägheitssensor statt Matte oder Kraftmessplatte; Gültigkeit laut Autoren nicht abschliessend belegt",
+      "nur Reliabilität, 23 Hurling-Spieler auf höchstem Niveau"
+     ],
+     "umsetzbar": false,
+     "app_bedarf": "Keiner; Fallhöhe wird schon erfasst.",
+     "quelle": {
+      "zitat": "Reliability of the Output Sports IMU … Drop Jump and 10-5 Rebound Jump Test. Sports (Basel) 2026;14:15",
+      "doi": "10.3390/sports14010015",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext PMC12846252 und Crossref",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine (Crossref/OpenAlex, q.py lizenz)"
+     },
+     "population": {
+      "beschreibung": "Elite-Hurling (County)",
+      "n": 23,
+      "alter": "24,3 ± 3,7",
+      "geschlecht": "m",
+      "land": "Irland"
+     },
+     "referenzart": "nur_reliabilitaet",
+     "werte_fundstelle": "Tab. 1, 2",
+     "werte_csv": null,
+     "quellenfehler": [
+      "RSI ohne Einheit angegeben"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Fallhöhe und Handhaltung gleich, Gerät anders und ohne Beleg der Gültigkeit. Alte App-Messungen gelten untereinander weiter bei gleicher Fallhöhe und gleichem Gerät."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Nur als Beleg für die Streuung innerhalb einer Sitzung zitieren, nicht auf Matte oder Platte übertragen",
+      "Lesinski-Drop-Jump bleibt gesperrt"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 1 und 2 nachgelesen, beide Lesungen gleich. Geändert: Vergleichbarkeit von «bedingt» auf «nein», Wertetabelle nicht freigegeben (Reliabilität allein ist kein Referenzgewinn)."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Gonaus/Müller-Kohorte: Austrian elite youth soccer, one decade of fitness (2023)",
+     "doi": "10.3389/fspor.2023.1186199",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "Grosse n (U13–U18, 30/40 cm), aber «DJ-Koeffizient» nach eigener Formel, nicht RSI in m/s; Armhaltung dort nicht gelesen. Nicht vergleichbar."
+    },
+    {
+     "zitat": "Southey BM et al. (2024)",
+     "doi": "10.26582/k.56.2.2",
+     "lizenz": "CC BY-NC",
+     "gelesen": "voll",
+     "bemerkung": "45 cm; nur Verweis."
+    },
+    {
+     "zitat": "Return to Play Assessment After Lateral Ankle Sprains – German Male Elite Youth Football (2024)",
+     "doi": "10.26603/001c.120201",
+     "lizenz": "CC BY-NC",
+     "gelesen": "voll",
+     "bemerkung": "einbeinig, 20 cm: anderer Test."
+    }
+   ],
+   "empfehlung": "Eigenvergleich bei gleicher Fallhöhe und gleichem Gerät."
+  },
+  {
+   "slug": "hr_recovery_60s",
+   "gruppe": "A",
+   "status": "variante_moeglich",
+   "kurzbefund": "Für die Intervallbelastung der App gibt es keine Referenzwerte. Als zusätzliche Variante ist «Rückgang nach 60 s im Stehen nach Bruce-Laufbandtest» mit freien Mittelwerten und SD möglich (Miao u. a. 2024, 30–60 Jahre, ohne Sportgewohnheit). Der Nutzen ist klein: keine Perzentile, unklare Teilstichprobe, unklare Ausbelastung. Nur als Orientierung.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "hr_recovery_60s__bruce_stehend",
+     "name": "HRR 60 s nach maximalem Bruce-Laufbandtest, passive Erholung stehend",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "Laufband, Herzfrequenzgurt (Polar H10); in der Studie zusätzlich Spiroergometrie",
+      "ausgangsstellung": "Stehen auf dem Band",
+      "ablauf": "Bruce-Stufentest bis zum Testende, danach ruhig auf dem Laufband stehen; Herzfrequenz nach der ersten Minute",
+      "last_strecke_zeit": "Bruce-Protokoll; Erholung 60 s",
+      "versuche_pause": "ein Versuch",
+      "wertung": "HRR1 = Rückgang der Herzfrequenz in der ersten Minute nach Belastung (genaue Bestimmung des Ausgangswerts nicht angegeben)",
+      "abbruch": "Genannt: HF 180/min oder kein Anstieg innert 2 min; RQ ≥ 1,10; VO2-Plateau oder -Abfall; Intensität nicht mehr haltbar. Ob eines oder mehrere erfüllt sein müssen, ist nicht angegeben; Modellgruppe laut Text bis zur Ausbelastung, Prüfgruppe nur bis HF 180 bzw. ausbleibendem Anstieg",
+      "einheit": "Schläge/min"
+     },
+     "protokoll_fundstelle": "Abschnitt 2.2.2",
+     "abweichung_app": [
+      "Belastung: maximaler Stufentest statt 6×10 s/50 s",
+      "nur Laufband (App auch Rad/Ruder)",
+      "Haltung fest: stehend (App frei)",
+      "Population nicht trainierend, 30–60 J."
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Belastungsart, Haltung in der Erholung, Spitzen-HF; maximaler Test braucht Eignungshinweis und Aufsicht (ca. 15–20 min)",
+     "quelle": {
+      "zitat": "Miao et al. (2024). Study on heart rate recovery index to predict maximum oxygen uptake in healthy adults aged 30 to 60 years old. Front Physiol",
+      "doi": "10.3389/fphys.2024.1437962",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC11703821, CC BY); Crossref: CC BY 4.0; OpenAlex und Europe PMC: CC BY",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme oder Korrektur in Crossref, OpenAlex und Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Gesunde Erwachsene ohne Sportgewohnheit; 260 Personen (164 m, 96 w), davon Modellgruppe 200 (120 m, 80 w). Auf welche Gruppe sich Tab. 3 bezieht, ist nicht angegeben",
+      "n": null,
+      "alter": "30–60",
+      "geschlecht": "m/w getrennt",
+      "land": "China (aus Ethikvotum und Autorenadressen)"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 3, Zeile HRR1, Spalten Male und Female",
+     "werte_csv": "hr_recovery_60s__bruce_stehend.csv",
+     "quellenfehler": [
+      "Tab. 3 mischt offenbar Stichproben: Gesamtmittel der HRR passt rechnerisch zur Modellgruppe (120/80), das der VO2max zur Gesamtgruppe (164/96); deshalb n nicht angegeben und Gesamtspalte weggelassen",
+      "Testende bei HF 180/min: Ausbelastung nicht für alle gesichert",
+      "Mittleres Alter der Modellgruppe in Tab. 1 und Tab. 2 nicht deckungsgleich; Alter nicht weiter aufgeschlüsselt"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen (nach Intervallbelastung am Rad, Ruder oder Laufband) gelten im Eigenvergleich weiter, wenn Belastung, Gerät und Haltung gleich waren. Mit der Bruce-Variante ist keine alte Messung vergleichbar, auch keine im Stehen gemessene."
+     },
+     "einbau": "orientierung",
+     "lesestand": "zwei",
+     "einbau_auflagen": [
+      "Als eigene Variante führen, nie auf die Intervallbelastung der App anwenden",
+      "Nur Mittelwert und SD als Orientierung «Erwachsene 30–60 Jahre ohne Sportgewohnheit», keine Perzentile, keine Einstufung, keine Gesundheitsaussage",
+      "Nur anbieten, wenn ein Bruce-Laufbandtest ohnehin stattfindet; Eignungshinweis und Aufsicht",
+      "Erholung ruhig stehend, ohne Auslaufen; Testende und Spitzen-HF festhalten",
+      "Fachliche Freigabe vor Einbau, da Teilstichprobe und Abbruchkriterium offen sind"
+     ],
+     "pruefnotiz": "Methods und Tab. 1–4 selbst gelesen; Werte beider Leser gleich. Gesamtmittel nachgerechnet und Mischung der Stichproben bestätigt. Geändert: Teilstichprobe und n nicht mehr der Modellgruppe zugeschrieben, Gesamtzeile entfernt, Korrekturstatus geprüft, Abbruchregel als offen benannt; Einbau nur Orientierung.",
+     "werte_anzahl": 4
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Póvoas u. a. (2023). Validity and sensitivity of field tests’ heart-rate recovery assessment in recreational football players. PLoS One",
+     "doi": "10.1371/journal.pone.0282058",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "n = 32 Männer ~40 J., Yo-Yo-Tests; keine Norm, keine Werte übernommen."
+    },
+    {
+     "zitat": "Jou u. a. (2025). Heart rate response and recovery in cycle exercise testing: normal values and association with mortality. Eur J Prev Cardiol",
+     "doi": "10.1093/eurjpc/zwae308",
+     "lizenz": "Verlagslizenz (nicht frei)",
+     "gelesen": "nein",
+     "bemerkung": "nur Verweis"
+    },
+    {
+     "zitat": "Heart rate recovery normality data recorded in response to a maximal exercise test in physically active men. Eur J Appl Physiol",
+     "doi": "10.1007/s00421-014-2847-4",
+     "lizenz": "CC BY-NC-ND (Repositorium)",
+     "gelesen": "nein",
+     "bemerkung": "Perzentile für aktive Männer; nur Verweis"
+    }
+   ],
+   "empfehlung": "App-Protokoll im Eigenvergleich mit absoluter Schwelle belassen; Belastung, Gerät und Haltung als Pflichtangaben. Bruce-Variante nur dort, wo dieser Test ohnehin durchgeführt wird."
+  },
+  {
+   "slug": "hyrox_simulation",
+   "gruppe": "A",
+   "status": "variante_moeglich",
+   "kurzbefund": "Zwei freie Arbeiten (CC BY) liefern Mittel und SD aus offiziellen Rennen: 11 592 PRO-Männer mit allen 16 Teilzeiten und Roxzone sowie die 100 schnellsten PRO-Ergebnisse je Geschlecht der Saison 2024/25. Beides sind Wettkampfwerte, keine Werte einer Studio-Simulation; Perzentile gibt es nur als Abbildung. Für Open und für die Breite der Frauen wurde keine freie Tabelle gefunden.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "hyrox_simulation__rennen_pro_m",
+     "name": "Offizielles HYROX-Rennen, PRO Männer (Segmentzeiten)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "offizieller HYROX-Kurs: SkiErg, Schlitten, Ruderergometer, Kettlebells, Sandsack, Wall Ball",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "8 × (1 km Lauf + Station): SkiErg 1000 m, Sled Push 50 m, Sled Pull 50 m, Burpee Broad Jumps 80 m, Rudern 1000 m, Farmers Carry 200 m, Sandbag Lunges 100 m, Wall Balls 100; Roxzone separat gemessen",
+      "last_strecke_zeit": "Strecken siehe Ablauf; Lasten im Artikel nicht in kg angegeben (nur: im Zeitraum unverändert)",
+      "versuche_pause": "ein Rennen",
+      "wertung": "16 Teilzeiten plus Roxzone = Gesamtzeit (Median der Abweichung durch Rundung laut Autoren 3 s)",
+      "abbruch": "ausgeschlossen: fehlende Teilzeiten, Summenabweichung über 60 s, Roxzone ≤ 0, unplausible Teilzeiten, Ort unbekannt, Events mit weniger als 10 Athleten",
+      "einheit": "s"
+     },
+     "protokoll_fundstelle": "2.2 Data Source and Sample, 2.3 Procedures (S. 3–4)",
+     "abweichung_app": [
+      "App ist eine Simulation im Studio/Feld; Quelle sind offizielle Rennen (Untergrund, Schlittenreibung, Laufstrecke je Event verschieden)",
+      "App erfasst weder Division (Open/Pro) noch Lasten als Feld; die Anleitung nennt keine Lasten",
+      "Roxzone in der App freiwillig; Gesamtzeit ohne Roxzone ist nicht mit der Renn-Gesamtzeit vergleichbar",
+      "Läufe der Quelle ohne Roxzone; nominell 1 km, real je Event abweichend"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Felder: Art (offizielles Rennen / Simulation), Division, Geschlecht; Roxzone beim Rennen Pflicht; Vergleich nur für «offizielles Rennen, PRO»",
+     "quelle": {
+      "zitat": "Yustres Amores I, Gutiérrez-Hellín J, et al. (2026). Performance Architecture and Competitive Phenotypes in HYROX: A Large-Scale Analysis of Official Race Performances. Appl Sci 16:10832",
+      "doi": "10.3390/app162110832",
+      "pmid": "nicht angegeben",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext auf S. 1 des PDF (CC BY); Crossref nennt CC BY 4.0, OpenAlex CC BY",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Männer der Division PRO, je Athlet ein Rennen (erste Saison im Datensatz), 143 Events an 69 Orten 2018–2025",
+      "n": 11592,
+      "alter": "nicht angegeben",
+      "geschlecht": "m",
+      "land": "international"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Table 1, S. 7",
+     "werte_csv": "hyrox_simulation__rennen_pro_m.csv",
+     "quellenfehler": [
+      "Datengrundlage unklar vollständig: 20 250 PRO-Ergebnisse der Männer 2018–2025, während 10.3389/fphys.2026.1847569 nach Ausschlüssen 27 618 und 10.3390/sports14120552 67 370 (bis 2026) aus demselben Portal nennen; Ursache nicht erklärt",
+      "Kleine Abweichungen Text/Tabelle bei Korrelationen (nicht übernommen); Summe der Mittel weicht um wenige Sekunden von der Gesamtzeit ab (Rundung)",
+      "Sehr grosse Streuung bei Lauf 1 im Verhältnis zum Mittel; Laufstrecken je Event nicht gleich lang"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Die App hat bisher weder Rennart noch Division noch Lasten gespeichert. Alte Einträge gelten weiter nur im Eigenvergleich. Ausnahme: ein Eintrag, der nachträglich als offizielles PRO-Rennen bestätigt wird und eine Roxzone enthält. Alte Einträge ohne Roxzone sind in der Gesamtzeit nie vergleichbar, auch nicht mit eigenen Einträgen mit Roxzone."
+     },
+     "einbau": "orientierung",
+     "lesestand": "zwei",
+     "einbau_auflagen": [
+      "Nur für offizielle Rennen in der Division PRO, nicht für Simulationen",
+      "Als Wettkampfwerte beschriften; keine Perzentile aus Mittel und SD ableiten (Verteilungen nicht als normal belegt)",
+      "Gesamtzeit nur mit erfasster Roxzone vergleichen",
+      "Rohdaten stammen vom Ergebnisportal des Veranstalters: Datenbankrecht vor Einbau klären",
+      "Nur Männer PRO; nicht auf Frauen, Open, Doubles oder Staffel übertragen (so auch die Autoren)",
+      "Erstes erfasstes Rennen je Athlet: eher Einstiegs- als Bestleistung, so ausweisen"
+     ],
+     "pruefnotiz": "Table 1 im PDF-Text vollständig gegen beide Lesungen geprüft: alle 21 Zeilen (42 Werte) gleich; Läufe, Stationen und Roxzone ergeben rechnerisch die Gesamtzeit bis auf Rundung. Geändert: Kennung an Dateinamen angeglichen, Lasten gestrichen (stehen nicht in dieser Quelle), Datenlücke gegenüber den Schwesterstudien ergänzt, Altmessungen auf «nein» gesetzt.",
+     "werte_anzahl": 42
+    },
+    {
+     "id": "hyrox_simulation__rennen_pro_top100",
+     "name": "Offizielles Rennen PRO, 100 schnellste Ergebnisse je Geschlecht (Saison 2024/25)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "offizieller HYROX-Kurs: SkiErg, Schlitten, Ruderergometer, Kettlebells, Sandsack, Wall Ball",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "8 × (1 km Lauf + Station): SkiErg 1000 m, Sled Push 50 m, Sled Pull 50 m, Burpee Broad Jumps 80 m, Rudern 1000 m, Farmers Carry 200 m, Sandbag Lunges 100 m, Wall Balls 100; Roxzone separat gemessen",
+      "last_strecke_zeit": "m/w: Sled Push 202/152 kg, Sled Pull 153/103 kg (in der Quelle als Zusatzlast bezeichnet), Kettlebells 2×32/2×24 kg, Sandsack 30/20 kg, Wall Ball 9/6 kg; Laufstrecke gesamt 8 km, je Abschnitt eventabhängig",
+      "versuche_pause": "ein Rennen",
+      "wertung": "Gesamtzeit, Laufzeit gesamt (ohne Roxzone), acht Stationszeiten, Roxzone",
+      "abbruch": "ausgeschlossen: Duplikate, Strafen, Zeitgutschriften, fehlende Teilzeiten",
+      "einheit": "s"
+     },
+     "protokoll_fundstelle": "Materials and methods (Data collection process, Rennformat und Lasten); Table 2 und 3",
+     "abweichung_app": [
+      "App ist eine Simulation im Studio/Feld; Quelle sind offizielle Rennen (Untergrund, Schlittenreibung, Laufstrecke je Event verschieden)",
+      "App erfasst weder Division (Open/Pro) noch Lasten als Feld; die Anleitung nennt keine Lasten",
+      "Roxzone in der App freiwillig; Gesamtzeit ohne Roxzone ist nicht mit der Renn-Gesamtzeit vergleichbar",
+      "Läufe der Quelle ohne Roxzone; nominell 1 km, real je Event abweichend",
+      "Nur die 100 schnellsten Ergebnisse der Saison: Spitzenbereich, keine Norm"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Felder: Art (offizielles Rennen / Simulation), Division, Geschlecht; Roxzone beim Rennen Pflicht; Vergleich nur für «offizielles Rennen, PRO»",
+     "quelle": {
+      "zitat": "Rappelt L et al. (2026). Longitudinal performance development in PRO and ELITE HYROX competitions across the first seven competitive seasons. Front Physiol 17",
+      "doi": "10.3389/fphys.2026.1847569",
+      "pmid": "42524284",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (CC BY, ohne Versionsnummer; PMC13409289); Crossref CC BY 4.0",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Division PRO, die 100 schnellsten Ergebnisse je Geschlecht der Saison 7 (2024/25), alle Altersklassen; in der Haupttabelle Ergebnisse, nicht zwingend verschiedene Personen",
+      "n": 200,
+      "alter": "nicht angegeben",
+      "geschlecht": "100 Ergebnisse m, 100 Ergebnisse w",
+      "land": "international"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Table 2 (m), Table 3 (w), Spalte Season 7",
+     "werte_csv": "hyrox_simulation__rennen_pro_top100.csv",
+     "quellenfehler": [
+      "Schlittenlasten: hier als Zusatzlast (202/152 kg) beschrieben, laut Vorarbeit in entscheide.md zu 10.3389/fphys.2025.1519240 werden Lasten auch samt Schlitten angegeben; vor Anzeige von Lasten Regelwerk prüfen",
+      "Saison 7: Summe der Teilmittel liegt unter dem Gesamtmittel (Männer 20 s, Frauen 6 s), nicht erklärt",
+      "Table 2, Saison 6 (m): relative Anteile ergeben mehr als 100 % (nicht übernommen)"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Die App hat bisher weder Rennart noch Division noch Lasten gespeichert. Alte Einträge gelten weiter nur im Eigenvergleich. Ausnahme: ein Eintrag, der nachträglich als offizielles PRO-Rennen bestätigt wird und eine Roxzone enthält. Alte Einträge ohne Roxzone sind in der Gesamtzeit nie vergleichbar, auch nicht mit eigenen Einträgen mit Roxzone."
+     },
+     "einbau": "orientierung",
+     "lesestand": "zwei",
+     "einbau_auflagen": [
+      "Nur für offizielle Rennen in der Division PRO, nicht für Simulationen",
+      "Als Wettkampfwerte beschriften; keine Perzentile aus Mittel und SD ableiten (Verteilungen nicht als normal belegt)",
+      "Gesamtzeit nur mit erfasster Roxzone vergleichen",
+      "Rohdaten stammen vom Ergebnisportal des Veranstalters: Datenbankrecht vor Einbau klären",
+      "Als «100 schnellste Ergebnisse der Saison 2024/25» (Elite) beschriften, getrennt von der PRO-Gesamtgruppe",
+      "Lasten erst nach Abgleich mit dem Regelwerk anzeigen"
+     ],
+     "pruefnotiz": "Spalte Season 7 in Table 2 (m) und Table 3 (w) vollständig gegen beide Lesungen geprüft, Umrechnung min:s in s korrekt (44 Werte gleich). Geändert: «Ergebnisse» statt «Athleten», Lastangabe mit Vorbehalt, Summenabweichung ergänzt, Altmessungen auf «nein» gesetzt.",
+     "werte_anzahl": 44
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Beat the Clock: Race-Component Profiles … Sub-60 min … Male PRO HYROX (2026), Sports 14:552",
+     "doi": "10.3390/sports14120552",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "nicht übernommen: 67 370 PRO-Ergebnisse der Männer (2018–2026) mit Mehrfachstarts; weicht in der Datenmenge stark von Appl Sci 16:10832 ab, Ursache ungeklärt"
+    },
+    {
+     "zitat": "Performance Trends and Pacing Evolution in Elite HYROX: Top 50 PRO Men (2026), Appl Sci",
+     "doi": "10.3390/app16136674",
+     "lizenz": "CC BY",
+     "gelesen": "nur Methoden überflogen",
+     "bemerkung": "Untermenge der Spitze, kein Zusatznutzen"
+    },
+    {
+     "zitat": "Fernández-Navarrete et al. (2026), J Sports Med Phys Fitness: Benchmarks je Station und Kategorie",
+     "doi": "10.23736/S0022-4707.26.17926-2",
+     "lizenz": "ungeklärt",
+     "gelesen": "nein (geschlossen)",
+     "bemerkung": "wäre die passendste Perzentilquelle (laut Dossier 186 411 Ergebnisse); keine Werte"
+    },
+    {
+     "zitat": "Acute physiological responses … Hyrox (2025), Front Physiol",
+     "doi": "10.3389/fphys.2025.1519240",
+     "lizenz": "CC BY",
+     "gelesen": "laut entscheide.md gesperrt",
+     "bemerkung": "n = 11, Laufband; bleibt gesperrt"
+    },
+    {
+     "zitat": "Characterization of the Profile of Hyrox Athletes (2025), Appl Sci",
+     "doi": "10.3390/app152111693",
+     "lizenz": "CC BY",
+     "gelesen": "überflogen",
+     "bemerkung": "Fragebogenstudie, keine Zeittabellen für Stationen"
+    }
+   ],
+   "empfehlung": "Merkmal «offizielles Rennen» mit Division und Pflicht-Roxzone ergänzen und nur dort Mittel und SD zur Orientierung zeigen. Simulationen weiter nur im Eigenvergleich bei gleicher Division, Last und Strecke. Vor Einbau die Nutzung der vom Veranstalterportal stammenden Daten rechtlich klären."
+  },
+  {
+   "slug": "repeated_jump_15s",
+   "gruppe": "A",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Freie Perzentile der Sprunghöhe im 15-s-Test gibt es nur für spanische Skirennkinder von 11 bis 14 Jahren (8 Mädchen, 20 Jungen). Handhaltung und Bildung der Sprunghöhe sind nicht angegeben. Das ist weder Norm noch brauchbare Orientierung. Arbeiten mit Armschwung (Leistung in W/kg) weichen vom App-Protokoll ab.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "repeated_jump_15s__ski15",
+     "name": "15 s kontinuierliche Sprünge (CMJ15), Höhe in cm",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "für diesen Test nicht ausdrücklich angegeben; «Ergojump-Bosco System» wird beim Squat Jump genannt",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "Kontinuierliche Vertikalsprünge 15 s, laut Quelle nach Originalprotokoll (Bosco 1990, nicht gelesen)",
+      "last_strecke_zeit": "15 s",
+      "versuche_pause": "nicht angegeben",
+      "wertung": "nicht angegeben (nur «Sprunghöhe in cm», ohne Aussage, ob Mittel aller Sprünge)",
+      "abbruch": "nicht angegeben",
+      "einheit": "cm"
+     },
+     "protokoll_fundstelle": "Abschn. Medidas, Tab. 2/3",
+     "abweichung_app": [
+      "Handhaltung nicht angegeben (App: Hände in den Hüften)",
+      "Bildung der Sprunghöhe nicht angegeben (App: Summe der Höhen geteilt durch Sprungzahl)",
+      "Kinder im Leistungssport Ski, 11–14 Jahre zusammengefasst",
+      "Daten aus der Saison 2000/2001"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Keine neue Erfassung nötig; ohne Alters-/Sportfilter und wegen n < 30 nicht als Vergleich anzeigen.",
+     "quelle": {
+      "zitat": "Ruiz de Almiron-Megías P, Gómez-López PJ, Mayorga-Vega D (2019). Valores de referencia de test motores en esquiadores alpinos españoles de 11 a 14 años. J Phys Educ Hum Mov 1(2):16-36",
+      "doi": "10.24310/JPEHMjpehm.v1i2.6394",
+      "pmid": "",
+      "lizenz": "CC BY 3.0",
+      "lizenz_beleg": "Lizenzabschnitt der Artikelseite (Creative Commons «reconocimiento», Link auf by/3.0), selbst abgerufen; OpenAlex: cc-by; im PDF und bei Crossref kein Lizenzhinweis",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine (Crossref/OpenAlex, q.py lizenz)"
+     },
+     "population": {
+      "beschreibung": "Alpine Skifahrer, Teilnehmende der spanischen Schülermeisterschaft",
+      "n": 28,
+      "alter": "11–14",
+      "geschlecht": "w (CMJ15 n=8), m (n=20)",
+      "land": "Spanien"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Tab. 2 und 3, Spalte CMJ15",
+     "werte_csv": null,
+     "quellenfehler": [
+      "45-s-Sprungtest in den Methoden genannt, in Tab. 2/3 keine Spalte dazu",
+      "Perzentile in 5er-Schritten aus n = 8 (Mädchen) und n = 20 (Jungen) statistisch nicht tragfähig; P5 = P10 und P90 = P95 bei den Mädchen"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Ob gleich gemessen und gemittelt wurde, ist nicht belegbar. Alte App-Messungen bleiben untereinander vergleichbar, wenn 15 s, Hände in den Hüften und dasselbe Gerät eingehalten wurden."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Nicht als Vergleichswert anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Beide Tabellenseiten (S. 20/21) als Bild geprüft: Spalte CMJ15 richtig zugeordnet, alle 38 Werte in beiden Lesungen gleich, Perzentile monoton. Trotzdem keine Freigabe der Wertetabelle (n = 8/20, Handhaltung und Wertung offen). Geändert: Geräteangabe auf das Belegte zurückgenommen, Vergleichbarkeit von «bedingt» auf «nein»."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Centeno Prada RA (2013). Valores de referencia para saltos en plataforma dinamométrica en una población de deportistas andaluces. Dissertation UPO",
+     "doi": "",
+     "lizenz": "CC BY-NC-ND (OpenAlex)",
+     "gelesen": "voll",
+     "bemerkung": "Kraftplatte, Hände an den Hüften, Knie ca. 90°, vorgegebener Rhythmus 1 Sprung/s, 15 ODER 30 s je nach Sportart. Rhythmus und gemischte Dauer weichen ab; nur Verweis."
+    },
+    {
+     "zitat": "Geantă VA et al. (2026). Average Power Estimation in the 15 s Repeated Jump Test",
+     "doi": "10.3390/jfmk11040379",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "15 s MIT Armschwung, OptoJump, n=51 m; nur Leistungsmodelle in W/kg. Weicht ab."
+    },
+    {
+     "zitat": "Geantă VA et al. (2025). Differences in Average Power Output Values from Computational Models of Repeated Vertical Jump Tests",
+     "doi": "10.3390/jfmk10040397",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "15 s mit Armschwung, n=25. Weicht ab."
+    },
+    {
+     "zitat": "Physical performance profiling in Moroccan women's football (2025)",
+     "doi": "10.1186/s13102-025-01453-3",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "109 Fussballerinnen, 15-s-Test mit OptoJump, aber Werte nur in Abbildung 3, Handhaltung nicht angegeben. Keine Werte übernommen."
+    }
+   ],
+   "empfehlung": "Eigenvergleich beibehalten. Keine Referenz einblenden."
+  },
+  {
+   "slug": "single_leg_hop",
+   "gruppe": "A",
+   "status": "variante_moeglich",
+   "kurzbefund": "Das Zusatzmaterial von Leister 2018 beschreibt das Protokoll vollständig: mindestens 3 Probeversuche, 3 gültige Maximalversuche je Bein, Armschwung frei, Messung Zehe bis Ferse, Mittel der gültigen Versuche. Die App wertet den besten Versuch und das schwächere Bein und legt Arme und Messpunkt nicht fest; das heutige Protokoll passt daher nicht. Als Variante werden Mittel und SD von 42 gesunden Erwachsenen (22 w, 20 m) als Orientierung nutzbar, nicht als Norm.",
+   "offene_angabe": {
+    "frage": "Versuchszahl, Wertung und Armhaltung bei Leister 2018?",
+    "antwort": "Mindestens 3 Probeversuche, dann 3 gültige Maximalversuche je Bein; ausgewertet wird das Mittel der gültigen Versuche je Bein. Armschwung und Schwung des freien Beins sind erlaubt. Gemessen wird in cm von der Zehe beim Absprung bis zur Ferse bei der Landung.",
+    "fundstelle": "Elektronisches Zusatzmaterial 1 (DOCX) zu 10.1007/s11332-017-0410-5, Punkt (1) und Absätze nach Punkt (5)",
+    "geklaert": true
+   },
+   "varianten": [
+    {
+     "id": "single_leg_hop__leister",
+     "name": "Einbeinsprung auf Weite, Arme frei, Mittel aus 3",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "Weitenmessung in cm (Messmittel nicht angegeben); Sportschuhe",
+      "ausgangsstellung": "Einbeinstand auf dem Testbein",
+      "ablauf": "Aufwärmen (10 min Rad, 2 × 10 Kniebeugen, 2 × 10 Wadenheben, 10 beidbeinige und 5 einbeinige Sprünge je Bein), Krafttest der hinteren Oberschenkel, dann möglichst weit springen und auf demselben Bein kontrolliert landen, Fuss stehen lassen; Armschwung und freies Bein erlaubt",
+      "last_strecke_zeit": "ein Sprung je Versuch, ohne Zusatzlast; Zehe beim Absprung bis Ferse bei der Landung",
+      "versuche_pause": "mindestens 3 Probeversuche, dann 3 gültige Maximalversuche je Bein; Pause nicht angegeben",
+      "wertung": "Mittel der gültigen Versuche je Bein; Gruppenwert zusätzlich als Mittel beider Beine; Seitenindex = nicht dominantes durch dominantes Bein",
+      "abbruch": "Ungültig: anderes Bein oder Hand berührt den Boden, Gleichgewichtsverlust, Nachhüpfen",
+      "einheit": "cm"
+     },
+     "protokoll_fundstelle": "Zusatzmaterial 1 (DOCX); Abschn. «Single-leg hop test battery with fatigue protocol», «Statistical methods»",
+     "abweichung_app": [
+      "App wertet den besten von 3 Versuchen, Studie das Mittel aus 3 gültigen",
+      "App-Hauptwert ist das schwächere Bein, Studie dominantes, nicht dominantes Bein und Mittel beider",
+      "App legt die Armhaltung nicht fest, Studie erlaubt Armschwung",
+      "App nennt keinen Messpunkt, Studie misst Zehe bis Ferse",
+      "App nennt keine Probeversuche, Studie mindestens 3",
+      "Seitenindex: App schwächer/stärker (nie über 100 %), Studie nicht dominant/dominant (kann über 100 % liegen)"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Alle 3 gültigen Versuche je Bein speichern und mitteln; Armregel «frei» und Messpunkt Zehe–Ferse vorgeben; Probeversuche anleiten; dominantes Bein und Geschlecht erfassen.",
+     "quelle": {
+      "zitat": "Leister I, Mattiassich G, Kindermann H, et al. (2018). Reference values for fatigued versus non-fatigued limb symmetry index measured by a newly designed single-leg hop test battery in healthy subjects: a pilot study. Sport Sci Health 14:105-113",
+      "doi": "10.1007/s11332-017-0410-5",
+      "pmid": "29599846",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext PMC5866266 (CC BY 4.0), Europe PMC und OpenAlex cc-by",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine (OpenAlex, Europe PMC)"
+     },
+     "population": {
+      "beschreibung": "Gesunde Erwachsene ohne Verletzung von Hüfte, Knie oder Sprunggelenk; freiwillige Gelegenheitsstichprobe, Pilotstudie",
+      "n": 42,
+      "alter": "30,4 ± 6,6 (18–47)",
+      "geschlecht": "22 w, 20 m",
+      "land": "Österreich (Unfallkrankenhaus Linz)"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 3, Zeile SLHD (deckungsgleich mit Tab. 1)",
+     "werte_csv": "single_leg_hop__leister.csv",
+     "quellenfehler": [
+      "Untergruppen nach Aktivität (Tab. 5–8) ohne Zellgrösse: Perzentile P5 und Mittel nicht übernommen",
+      "Von den Autoren vorgeschlagene «Grenzwerte für Gesunde» stützen sich auf diese kleinen Untergruppen: gesperrt",
+      "Seitenindex (Tab. 4) nicht freigegeben: andere Definition als in der App"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen enthalten die Bestweite ohne Angabe von Armhaltung und Messpunkt; die Bestweite liegt nie unter dem Mittel. Auch mit Notiz «Arme frei, Zehe–Ferse» sind sie nur vergleichbar, wenn alle 3 Einzelversuche je Bein vorliegen und nachträglich gemittelt werden. Untereinander bleiben alte Messungen bei gleicher Ausführung vergleichbar."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur für die neue Variante (Mittel aus 3, Arme frei, Zehe–Ferse)",
+      "Als «42 gesunde Erwachsene, 18–47 Jahre, Pilotstudie» beschriften, keine Norm; nach Geschlecht getrennt (22 w, 20 m)",
+      "Nur Mittel ± SD, keine Perzentile ableiten",
+      "Keine Schwelle für Seitenindex, Gesundheit oder Rückkehr zum Sport anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Zusatzmaterial selbst beim Verlag geladen und gelesen: Die Angaben des Zweitlesers stimmen, «nicht angegeben» des Erstlesers ist widerlegt. Werte in Tab. 1, 3, 4 und 7 nachgelesen; 32 gemeinsame Werte gleich, Mittel beider Beine rechnerisch schlüssig. Geändert: Status von «protokoll_abweichend» auf «variante_moeglich», Protokoll ergänzt, Land ergänzt. Freigegeben sind nur die 12 Weitenwerte aus Tab. 3.",
+     "werte_anzahl": 12
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Kaur J et al. (2026). Establishing Normative Values for Single Leg Hop Test in School-going Children Aged 8-15 years. JCDR",
+     "doi": "",
+     "lizenz": "Artikel: ungeklärt; Datensatz 10.17632/y9zd9w4g5x.1: CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "Widerspruch: Artikel n=330, Datensatz/Abstract n=1198. Arme frei, beste von 3, Messung Grosszehe(Start)–Ferse, barfuss. Keine Werte."
+    },
+    {
+     "zitat": "Greenberg EM et al. (2020). Height normalized hop distances in healthy youth athletes",
+     "doi": "",
+     "lizenz": "CC BY-NC-ND",
+     "gelesen": "voll",
+     "bemerkung": "Dreifachsprung, nicht Einzelsprung."
+    },
+    {
+     "zitat": "Lisee CM et al. (2018). Effect of Sex and Level of Activity on … Limb Symmetry. J Sport Rehabil",
+     "doi": "",
+     "lizenz": "ungeklärt",
+     "gelesen": "abstract",
+     "bemerkung": "117 Erwachsene, 4 Hop-Tests; nur Abstract."
+    },
+    {
+     "zitat": "Pediatric Return-to-Sports Physical Performance Testing Norms (2021)",
+     "doi": "10.1177/23259671211023101",
+     "lizenz": "CC BY-NC-ND",
+     "gelesen": "nein",
+     "bemerkung": "nur Verweis."
+    }
+   ],
+   "empfehlung": "Als Variante mit festgelegter Ausführung anbieten. Im heutigen Test Armregel und Messpunkt festschreiben. Seitenvergleich ohne Schwelle; Werte nur als Orientierung."
+  },
+  {
+   "slug": "snatch_1rm",
+   "gruppe": "A",
+   "status": "variante_moeglich",
+   "kurzbefund": "Freie Perzentile (P5–P95, CC BY) für den besten gültigen Wettkampfversuch im Reissen je Geschlecht und Gewichtsklasse: Senioren-WM (972 m, 890 w) und Jugend-WM 13–17 Jahre (398 m, 414 w). Es sind Wettkampfwerte von WM-Teilnehmenden, also Spitzensport, keine Norm für Freizeitsportler. Das heutige App-Protokoll (bis zu sechs Einzelversuche, ohne Kampfrichter, ohne Gewichtsklasse) ist nicht dasselbe; nutzbar erst mit einer Variante «Wettkampfergebnis».",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "snatch_1rm__iwf_senior",
+     "name": "Wettkampf-Bestversuch nach IWF-Regeln, Senioren-WM",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "nicht angegeben (offizielle IWF-Weltmeisterschaft)",
+      "ausgangsstellung": "nicht angegeben (offizielle IWF-Weltmeisterschaft)",
+      "ablauf": "Auswertung veröffentlichter Wettkampfergebnisse; je Teilnahme der beste gültige Versuch im Reissen. Nur wer in beiden Disziplinen mindestens einen gültigen Versuch hatte (Total), ist enthalten",
+      "last_strecke_zeit": "höchste gültig gehobene Last; Einteilung nach Wettkampf-Gewichtsklasse",
+      "versuche_pause": "nicht angegeben (Versuchszahl nach Wettkampfregelwerk; im Artikel nicht genannt)",
+      "wertung": "höchste gültige Last im Reissen",
+      "abbruch": "nicht angegeben",
+      "einheit": "kg"
+     },
+     "protokoll_fundstelle": "Methods: Participants, Research Design, Procedures (S. 2–3)",
+     "abweichung_app": [
+      "App: höchstens sechs schwere Einzelversuche mit 3–5 min Pause; Quelle: Wettkampfversuche, Zahl und Pause nicht angegeben",
+      "Quelle: offizieller Wettkampf mit gültig gewerteten Versuchen; App: Selbst- oder Trainerwertung (IWF-Regeln als Vorschrift)",
+      "App erfasst das Körpergewicht, aber keine Gewichtsklasse und kein Merkmal «Wettkampf»",
+      "App erlaubt Schätzung aus bis zu drei Wiederholungen (Epley); Quelle nur gehobene Einzellasten",
+      "Quelle enthält nur Teilnehmende mit gültigem Total: Auswahl nach oben"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Merkmal «Wettkampfergebnis (IWF-Regeln)», Geschlecht, Alter, Körpergewicht → Gewichtsklasse der Quelle; Beschriftung «Vergleich mit WM-Teilnehmenden»",
+     "quelle": {
+      "zitat": "Gillen ZM (2024). Percentile Rankings And Normalization Of Performance For International Weightlifting Federation World Championships Competitors. Int J Strength Cond 4(1)",
+      "doi": "10.47206/ijsc.v4i1.252",
+      "pmid": "nicht angegeben",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Seitenfuss jeder PDF-Seite (CC BY 4.0); Crossref und OpenAlex übereinstimmend",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Teilnehmende der IWF-Senioren-WM 2018, 2019, 2021, 2022 mit gültigem Total; je Geschlecht 10 Gewichtsklassen; Spitzensport. Ob Mehrfachteilnahmen derselben Person bereinigt sind, ist nicht angegeben",
+      "n": 1862,
+      "alter": "nicht angegeben (Seniorenklasse; laut 10.47206/ijsc.v5i1.404 ab 15 Jahren)",
+      "geschlecht": "972 Männer, 890 Frauen (Ergebnisse)",
+      "land": "international"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Table 1, S. 5 (oben Männer, unten Frauen)",
+     "werte_csv": "snatch_1rm__iwf_senior.csv",
+     "quellenfehler": [
+      "Ergebnistext zum Klassenvergleich widersprüchlich (96 kg kleiner als 102 kg und zugleich nicht verschieden); betrifft die Tabellenwerte nicht"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Weiter gültig für den Eigenvergleich: alle bisherigen Messungen je Methode. Für den Fremdvergleich nur Messungen, die nachträglich als offizielles Wettkampfergebnis bestätigt werden (eine Wiederholung, Methode «direkt getestet», Körpergewicht vom selben Tag). Nicht: Trainings-1RM ohne diese Angabe, Epley-Schätzungen (2–3 Wiederholungen), Power-Varianten laut Notiz."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur für als Wettkampfergebnis gekennzeichnete, direkt gehobene Lasten; nie für Schätzwerte",
+      "Ausdrücklich als Wettkampf- und Spitzensportwerte (WM-Teilnehmende) beschriften, keine Wertung «gut/schlecht» für Freizeitsportler",
+      "Nur innerhalb von Geschlecht und Gewichtsklasse der Quelle; Zeile «alle Gewichtsklassen» nicht zur Einordnung verwenden",
+      "Jugend- und Seniorentabelle nicht vermischen",
+      "Klassen der Quelle ausweisen; aktuelle IWF-Klasseneinteilung vor Einbau prüfen (nicht Teil der Quelle)",
+      "P5 und P95 bei Klassen mit n < 50 nicht anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tabellenseite als Bild geprüft: Spaltenköpfe, Mittel, SD, n und Stichproben der Perzentile in allen Klassen stimmen mit beiden Lesungen überein (462 von 462 gleich). Perzentile in allen Spalten monoton; Klassen-n ergeben die Gesamtzahl; das mit n gewichtete Mittel der Klassen trifft das Gesamtmittel beider Geschlechter auf zwei Nachkommastellen. Geändert: Fundstelle, Protokollfelder ohne Beleg auf «nicht angegeben», Auswahl- und Mehrfachteilnahme-Hinweis.",
+     "werte_anzahl": 462
+    },
+    {
+     "id": "snatch_1rm__iwf_jugend",
+     "name": "Wettkampf-Bestversuch nach IWF-Regeln, Jugend-WM",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "nicht angegeben (offizielle IWF-Weltmeisterschaft)",
+      "ausgangsstellung": "nicht angegeben (offizielle IWF-Weltmeisterschaft)",
+      "ablauf": "Auswertung veröffentlichter Wettkampfergebnisse; je Teilnahme der beste gültige Versuch im Reissen. Nur wer in beiden Disziplinen mindestens einen gültigen Versuch hatte (Total), ist enthalten",
+      "last_strecke_zeit": "höchste gültig gehobene Last; Einteilung nach Wettkampf-Gewichtsklasse",
+      "versuche_pause": "nicht angegeben (Versuchszahl nach Wettkampfregelwerk; im Artikel nicht genannt)",
+      "wertung": "höchste gültige Last im Reissen",
+      "abbruch": "nicht angegeben",
+      "einheit": "kg"
+     },
+     "protokoll_fundstelle": "Methods: Participants, Research Design, Procedures (S. 2–3)",
+     "abweichung_app": [
+      "App: höchstens sechs schwere Einzelversuche mit 3–5 min Pause; Quelle: Wettkampfversuche, Zahl und Pause nicht angegeben",
+      "Quelle: offizieller Wettkampf mit gültig gewerteten Versuchen; App: Selbst- oder Trainerwertung (IWF-Regeln als Vorschrift)",
+      "App erfasst das Körpergewicht, aber keine Gewichtsklasse und kein Merkmal «Wettkampf»",
+      "App erlaubt Schätzung aus bis zu drei Wiederholungen (Epley); Quelle nur gehobene Einzellasten",
+      "Quelle enthält nur Teilnehmende mit gültigem Total: Auswahl nach oben"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Merkmal «Wettkampfergebnis (IWF-Regeln)», Geschlecht, Alter, Körpergewicht → Gewichtsklasse der Quelle; Beschriftung «Vergleich mit WM-Teilnehmenden»",
+     "quelle": {
+      "zitat": "Gillen ZM (2025). Percentile Rankings and Normalization of Performance for Youth International Weightlifting Federation World Championships Competitors. Int J Strength Cond 5(1)",
+      "doi": "10.47206/ijsc.v5i1.404",
+      "pmid": "nicht angegeben",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Seitenfuss jeder PDF-Seite (CC BY 4.0); Crossref und OpenAlex übereinstimmend",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Teilnehmende der IWF-Jugend-WM 2019, 2021, 2022, 2023 mit gültigem Total; je Geschlecht 10 Gewichtsklassen; Spitzensport. Ob Mehrfachteilnahmen derselben Person bereinigt sind, ist nicht angegeben",
+      "n": 812,
+      "alter": "13–17 Jahre",
+      "geschlecht": "398 Jungen, 414 Mädchen",
+      "land": "international"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Table 1, S. 5 (oben Jungen, unten Mädchen)",
+     "werte_csv": "snatch_1rm__iwf_jugend.csv",
+     "quellenfehler": [
+      "Vier Klassen mit n < 30 (Jungen 96 und 102 kg, Mädchen 76 und 81 kg) nicht in die Wertetabelle übernommen: keine tragfähigen Perzentile"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Weiter gültig für den Eigenvergleich: alle bisherigen Messungen je Methode. Für den Fremdvergleich nur Messungen, die nachträglich als offizielles Wettkampfergebnis bestätigt werden (eine Wiederholung, Methode «direkt getestet», Körpergewicht vom selben Tag). Nicht: Trainings-1RM ohne diese Angabe, Epley-Schätzungen (2–3 Wiederholungen), Power-Varianten laut Notiz."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur für als Wettkampfergebnis gekennzeichnete, direkt gehobene Lasten; nie für Schätzwerte",
+      "Ausdrücklich als Wettkampf- und Spitzensportwerte (WM-Teilnehmende) beschriften, keine Wertung «gut/schlecht» für Freizeitsportler",
+      "Nur innerhalb von Geschlecht und Gewichtsklasse der Quelle; Zeile «alle Gewichtsklassen» nicht zur Einordnung verwenden",
+      "Jugend- und Seniorentabelle nicht vermischen",
+      "Klassen der Quelle ausweisen; aktuelle IWF-Klasseneinteilung vor Einbau prüfen (nicht Teil der Quelle)",
+      "P5 und P95 bei Klassen mit n < 50 nicht anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tabellenseite als Bild geprüft: Spaltenköpfe, Mittel, SD, n und Stichproben der Perzentile in allen Klassen stimmen mit beiden Lesungen überein (462 von 462 gleich). Perzentile in allen Spalten monoton; Klassen-n ergeben die Gesamtzahl; das mit n gewichtete Mittel der Klassen trifft das Gesamtmittel beider Geschlechter auf zwei Nachkommastellen. Geändert: Fundstelle, Protokollfelder ohne Beleg auf «nicht angegeben», Auswahl- und Mehrfachteilnahme-Hinweis; vier Klassen mit n < 30 entfernt.",
+     "werte_anzahl": 378
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Huebner & Perperoglou (2020), PLoS One",
+     "doi": "10.1371/journal.pone.0238369",
+     "lizenz": "CC BY",
+     "gelesen": "Vorarbeit (nicht erneut gelesen)",
+     "bemerkung": "laut Einbauliste nur Zweikampf-Total"
+    },
+    {
+     "zitat": "A Unified Ranking Model for Evaluating Snatch and Clean and Jerk Performances Across Body Mass and Sex (2026), Sports",
+     "doi": "10.3390/sports14070294",
+     "lizenz": "CC BY",
+     "gelesen": "voll (Tabellen)",
+     "bemerkung": "Modellpunkte GAMX-S/J; Tabellen nur Median und Spannweite je Geschlecht, keine Zellen nach Klasse"
+    },
+    {
+     "zitat": "Performance Comparisons of Youth Weightlifters as a Function of Age Group and Sex (2021), JFMK",
+     "doi": "10.3390/jfmk6030057",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "USAW Youth Nationals 2018: nur Total und Sinclair, kein Einzellift"
+    }
+   ],
+   "empfehlung": "Variante «Wettkampfergebnis (IWF-Regeln)» anbieten und nur dort den Vergleich «WM-Teilnehmende Gewichtheben» zeigen, nach Geschlecht, Altersgruppe und Gewichtsklasse der Quelle. Trainings-1RM und Epley-Schätzungen bleiben beim Eigenvergleich."
+  },
+  {
+   "slug": "swim_100m_backstroke",
+   "gruppe": "A",
+   "status": "variante_moeglich",
+   "kurzbefund": "Born u. a. 2022 (CC BY 4.0) liefert für 100 m Rücken Perzentile je Geschlecht und Alter (11–20, 21–26 Jahre), getrennt nach Quer- und Längsschnitt. Es sind Jahresbestzeiten aus offiziellen Wettkämpfen auf der 25-m-Bahn, keine Testzeiten und keine Bevölkerungsnorm. Das heutige App-Protokoll passt nicht; nutzbar erst mit der zusätzlichen Variante «offizielle Wettkampfzeit, 25 m».",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "swim_100m_backstroke__wettkampf_kurzbahn",
+     "name": "Offizielle Wettkampfzeit 100 m Rücken, Kurzbahn 25 m (Jahresbestzeit, Altersperzentile)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "25-m-Becken; Rennzeiten aus der öffentlichen LEN-Datenbank (Zeitmessverfahren im Artikel nicht angegeben)",
+      "ausgangsstellung": "Start im Wasser (nach Wettkampfregel; im Artikel nicht beschrieben)",
+      "ablauf": "Offizieller Wettkampf; ausgewertet wird die Jahresbestzeit je Person und Disziplin",
+      "last_strecke_zeit": "100 m Rücken",
+      "versuche_pause": "Jahresbestzeit; Zahl der Starts nicht angegeben",
+      "wertung": "Perzentil nach dem LMS-Verfahren je Geschlecht und Altersstufe; P99 = schnellste, P1 = langsamste Zeit. Zwei getrennte Kollektive: Querschnitt (alle) und Längsschnitt (nur mit 21–26 J. noch Aktive)",
+      "abbruch": "nicht angegeben; Zeiten langsamer als 3 SD ausgeschlossen",
+      "einheit": "s"
+     },
+     "protokoll_fundstelle": "Methods (Sample; Data collection/analysis); Werte: Supplementary Information 1 (XLSX)",
+     "abweichung_app": [
+      "App: ein maximaler Testversuch, Quelle: Jahresbestzeit aus offiziellen Wettkämpfen",
+      "Startart in der App nicht festgelegt; Wettkampfstart nach Regel (im Artikel nicht beschrieben)",
+      "App: Stoppuhr; Quelle: Wettkampfergebnisse",
+      "App erlaubt Bahnlängen von 20 bis 50 m (Pflichtfeld), Quelle nur 25 m",
+      "App hat kein Merkmal für offizielle Wettkampfzeiten"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Merkmal «offizielle Wettkampfzeit», Bahnlänge 25 m als festes Feld, Wettkampfdatum, Geburtsdatum, Geschlecht",
+     "quelle": {
+      "zitat": "Born DP, Rüeger E, Beaven CM, Romann M (2022). Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers. Sci Rep 12:10292",
+      "doi": "10.1038/s41598-022-13837-3",
+      "pmid": "35717501",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC9206680): CC BY 4.0; Material im Artikel eingeschlossen, soweit keine abweichende Kreditzeile. Der Ergebnisteil nennt die Tabellen ausdrücklich als «Supplementary Material» des Artikels; XLSX (Blätter, Zellkommentare, Dateieigenschaften) ohne eigenen Lizenz- oder Copyright-Vermerk. Der Lizenztext nennt das Zusatzmaterial nicht wörtlich. Crossref, OpenAlex und Europe PMC: CC BY",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme oder Korrektur in Crossref, OpenAlex und Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Wettkampfschwimmende der LEN-Datenbank, Kurzbahn 2003–2019. Querschnitt: 15 928 723 Jahresbestzeiten über alle 34 Disziplinen. Längsschnitt: 262 071 Jahresbestzeiten; nur Schwimmende, die 2019 im Alter 21–26 starteten (n = 8205) und mindestens zwei Jahresbestzeiten hatten. n je Disziplin und Alter nicht angegeben. Keine Zufallsstichprobe",
+      "n": null,
+      "alter": "11–20 in Einzeljahren, 21–26 zusammengefasst",
+      "geschlecht": "m/w getrennt",
+      "land": "Europa (LEN)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Supplementary Information 1 (MOESM1, XLSX), Blätter M_BA_100_cross, M_BA_100_long, F_BA_100_cross, F_BA_100_long; Spalten C1…C99 (Sekunden)",
+     "werte_csv": "swim_100m_backstroke__wettkampf_kurzbahn.csv",
+     "quellenfehler": [
+      "n je Disziplin, Geschlecht und Altersstufe nicht angegeben; nur Gesamtzahlen. Randperzentile (P1, P99), besonders im Längsschnitt der Frauen, daher unsicher",
+      "Zeiten langsamer als 3 SD wurden vor der Berechnung ausgeschlossen (968 770, 3,06 %)",
+      "Das Rechenbeispiel im Artikel (200 m Freistil, 2:22,00: P90 mit 12 J., P68 mit 13 J.) trifft nur auf die Längsschnitt-Tabelle zu; der Artikel sagt das nicht dazu. Im Querschnitt ergibt dieselbe Zeit rund P96 und P83",
+      "Median im Alter 21–26 teils langsamer als mit 20 Jahren (im Artikel für mittlere und niedrige Perzentile beschrieben); kein Lesefehler"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Eigenvergleich: alle bisherigen Messungen gelten weiter, je Bahnlänge getrennt. Fremdvergleich: nur alte Einträge mit poolLengthM = 25, die nachträglich als offizielles Wettkampfergebnis bestätigt werden. Nicht: Test- und Trainingszeiten (auch auf 25 m) sowie jede andere Bahnlänge."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur für ausdrücklich als offizielle Wettkampfzeit auf der 25-m-Bahn gekennzeichnete Einträge; nie für Trainings- oder Testzeiten, nie für die 50-m-Bahn",
+      "Als Wettkampfwerte europäischer Vereins- und Leistungsschwimmender (LEN-Datenbank 2003–2019) beschriften, nicht als Bevölkerungsnorm",
+      "Querschnitt und Längsschnitt sind verschiedene Kollektive: nie mischen, mitteln oder nahtlos wechseln. Standard = Querschnitt; Längsschnitt nur gesondert als «Schwimmende, die mit 21–26 Jahren noch aktiv waren»",
+      "Richtung: P99 = schnellste Zeit, P1 = langsamste. «P80» heisst schneller als etwa 80 % der Vergleichsgruppe",
+      "Vergleichsbasis sind Jahresbestzeiten; ein einzelnes Rennen fällt eher zu tief aus – Hinweis anzeigen",
+      "Alter nur im Bereich der Tabelle, 21–26 als eine Gruppe; ausserhalb keine Einordnung und keine Fortschreibung. Altersbildung vermutlich nach Jahrgang (aus der Diskussion erschlossen, Stichtag nicht angegeben)",
+      "Anzeige auf P5–P95 begrenzen («unter P5» / «über P95»), da n je Zelle fehlt",
+      "Quellenangabe mit CC BY 4.0 und Hinweis auf Auswahl und Rundung"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Selbst an der XLSX geprüft: alle Werte der CSV neu gegen das jeweilige Blatt gelesen (keine Abweichung; Lage, Strecke, Geschlecht, Alter und Kollektiv stimmen). Zuordnung unabhängig belegt: aus den 200-m-Blättern derselben Datei alle 48 Mittelwerte der Artikel-Tabellen 1 und 2 (Geschlecht × Altersgruppe × Quer/Längs × Perzentilband) auf 0,01 s nachgerechnet; Blattnamen je Lage gegen die Abbildungen in Supplementary Information 2 (Achsentitel, Wertebereich) abgeglichen. Alle 99 Perzentile streng monoton, C99 = kürzeste Zeit; Perzentile aus λ, μ, σ der Datei reproduziert (max. 0,02 % Abweichung). Geändert: Autorschaft berichtigt (die Erstlesung nannte die Autorschaft der Langbahn-Arbeit); Zeitmessverfahren und Startart nicht mehr als Quellenangabe dargestellt, Lizenzbeleg präzisiert, Kollektive getrennt beschrieben, Randperzentile begrenzt.",
+     "werte_anzahl": 660
+    },
+    {
+     "id": "swim_100m_backstroke__wa_punkte",
+     "name": "World-Aquatics-Punkte (rechnerische Einordnung)",
+     "status": "nutzungsstatus_ungeklaert",
+     "protokoll": {
+      "geraet": "25- oder 50-m-Becken, Wettkampfzeit",
+      "ausgangsstellung": "Wettkampfregel",
+      "ablauf": "Punktzahl aus Basiszeit und geschwommener Zeit, getrennt nach Bahnlänge und Geschlecht; Formel und Basiszeiten hier nicht wiedergegeben",
+      "last_strecke_zeit": "100 m Rücken",
+      "versuche_pause": "entfällt",
+      "wertung": "Punkte",
+      "abbruch": "entfällt",
+      "einheit": "Punkte"
+     },
+     "protokoll_fundstelle": "Webseite worldaquatics.com/swimming/points (nur als Zusammenfassung gelesen); Nutzungsbedingungen worldaquatics.com/legal",
+     "abweichung_app": [
+      "gilt für Wettkampfzeiten",
+      "nicht altersbezogen",
+      "keine Perzentile, keine Bevölkerung"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Basiszeiten je Jahr, Bahnlänge und Geschlecht; vorher schriftliche Erlaubnis nötig (Rechteanfrage nur nach Freigabe des Nutzers)",
+     "quelle": {
+      "zitat": "World Aquatics, Swimming Points (Webseite)",
+      "doi": "",
+      "pmid": "",
+      "lizenz": "alle Rechte vorbehalten",
+      "lizenz_beleg": "Rechtliche Hinweise selbst gelesen: Inhalte samt Daten Eigentum von World Aquatics; Herunterladen/Kopieren ohne schriftliche Erlaubnis und kommerzielle Nutzung untersagt; «All rights reserved»",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "entfällt"
+     },
+     "population": {
+      "beschreibung": "Bezug: Weltrekord, keine Stichprobe",
+      "n": null,
+      "alter": "alle",
+      "geschlecht": "m/w",
+      "land": "international"
+     },
+     "referenzart": "keine",
+     "werte_fundstelle": "Basiszeiten-PDF (nicht übernommen)",
+     "werte_csv": null,
+     "quellenfehler": [],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Gälte nur für alte Einträge, die offizielle Wettkampfzeiten mit bekannter Bahnlänge (25 oder 50 m) sind; Testzeiten nicht."
+     },
+     "einbau": "nur_verweis",
+     "einbau_auflagen": [
+      "Keine Basiszeiten, Punktwerte oder Tabellen übernehmen, solange keine Erlaubnis vorliegt"
+     ],
+     "lesestand": "eine",
+     "pruefnotiz": "Nutzungsbedingungen selbst abgerufen und bestätigt. Formel und Zahl aus dem Eintrag entfernt (Quelle nicht frei). Kein Alters- oder Bevölkerungsbezug."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Iglesias García et al. (2025). Impact of course length on swimming performance across age groups and swimming strokes. Front Sports Act Living",
+     "doi": "10.3389/fspor.2025.1631870",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "Top 200 Spanien 2017/18–2018/19; Tab. 1 nur Min/Max und Punktespanne je Altersgruppe (Kurz/Lang nicht getrennt), Tab. 2 ANOVA; Differenzen nur in Abbildungen. Keine Verteilungswerte. Quellenfehler in Tab. 1: 200 IM Frauen AG2 Max < Min; 200 Brust Männer AG2 Max passt nicht zur Punktzahl; 100 Brust AG3/AG4 Männer Max identisch mit 100 Rücken."
+    },
+    {
+     "zitat": "Born DP u. a. (2022). Normative data and percentile curves for long-term athlete development in swimming. J Sci Med Sport (Langbahn)",
+     "doi": "10.1016/j.jsams.2021.10.002",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "gelesen": "nein",
+     "bemerkung": "Langbahn-Gegenstück; Lizenz verhindert Übernahme, nur Verweis."
+    }
+   ],
+   "empfehlung": "Variante «offizielle Wettkampfzeit, 25 m» mit den Querschnitt-Perzentilen anbieten, Längsschnitt höchstens gesondert. Testzeiten und 50-m-Bahn bleiben im Eigenvergleich. World-Aquatics-Punkte nur nach Erlaubnis."
+  },
+  {
+   "slug": "swim_100m_breaststroke",
+   "gruppe": "A",
+   "status": "variante_moeglich",
+   "kurzbefund": "Born u. a. 2022 (CC BY 4.0) liefert für 100 m Brust Perzentile je Geschlecht und Alter (11–20, 21–26 Jahre), getrennt nach Quer- und Längsschnitt. Es sind Jahresbestzeiten aus offiziellen Wettkämpfen auf der 25-m-Bahn, keine Testzeiten und keine Bevölkerungsnorm. Das heutige App-Protokoll passt nicht; nutzbar erst mit der zusätzlichen Variante «offizielle Wettkampfzeit, 25 m».",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "swim_100m_breaststroke__wettkampf_kurzbahn",
+     "name": "Offizielle Wettkampfzeit 100 m Brust, Kurzbahn 25 m (Jahresbestzeit, Altersperzentile)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "25-m-Becken; Rennzeiten aus der öffentlichen LEN-Datenbank (Zeitmessverfahren im Artikel nicht angegeben)",
+      "ausgangsstellung": "Startsprung vom Block (nach Wettkampfregel; im Artikel nicht beschrieben)",
+      "ablauf": "Offizieller Wettkampf; ausgewertet wird die Jahresbestzeit je Person und Disziplin",
+      "last_strecke_zeit": "100 m Brust",
+      "versuche_pause": "Jahresbestzeit; Zahl der Starts nicht angegeben",
+      "wertung": "Perzentil nach dem LMS-Verfahren je Geschlecht und Altersstufe; P99 = schnellste, P1 = langsamste Zeit. Zwei getrennte Kollektive: Querschnitt (alle) und Längsschnitt (nur mit 21–26 J. noch Aktive)",
+      "abbruch": "nicht angegeben; Zeiten langsamer als 3 SD ausgeschlossen",
+      "einheit": "s"
+     },
+     "protokoll_fundstelle": "Methods (Sample; Data collection/analysis); Werte: Supplementary Information 1 (XLSX)",
+     "abweichung_app": [
+      "App: ein maximaler Testversuch, Quelle: Jahresbestzeit aus offiziellen Wettkämpfen",
+      "Startart in der App nicht festgelegt; Wettkampfstart nach Regel (im Artikel nicht beschrieben)",
+      "App: Stoppuhr; Quelle: Wettkampfergebnisse",
+      "App erlaubt Bahnlängen von 20 bis 50 m (Pflichtfeld), Quelle nur 25 m",
+      "App hat kein Merkmal für offizielle Wettkampfzeiten"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Merkmal «offizielle Wettkampfzeit», Bahnlänge 25 m als festes Feld, Wettkampfdatum, Geburtsdatum, Geschlecht",
+     "quelle": {
+      "zitat": "Born DP, Rüeger E, Beaven CM, Romann M (2022). Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers. Sci Rep 12:10292",
+      "doi": "10.1038/s41598-022-13837-3",
+      "pmid": "35717501",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC9206680): CC BY 4.0; Material im Artikel eingeschlossen, soweit keine abweichende Kreditzeile. Der Ergebnisteil nennt die Tabellen ausdrücklich als «Supplementary Material» des Artikels; XLSX (Blätter, Zellkommentare, Dateieigenschaften) ohne eigenen Lizenz- oder Copyright-Vermerk. Der Lizenztext nennt das Zusatzmaterial nicht wörtlich. Crossref, OpenAlex und Europe PMC: CC BY",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme oder Korrektur in Crossref, OpenAlex und Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Wettkampfschwimmende der LEN-Datenbank, Kurzbahn 2003–2019. Querschnitt: 15 928 723 Jahresbestzeiten über alle 34 Disziplinen. Längsschnitt: 262 071 Jahresbestzeiten; nur Schwimmende, die 2019 im Alter 21–26 starteten (n = 8205) und mindestens zwei Jahresbestzeiten hatten. n je Disziplin und Alter nicht angegeben. Keine Zufallsstichprobe",
+      "n": null,
+      "alter": "11–20 in Einzeljahren, 21–26 zusammengefasst",
+      "geschlecht": "m/w getrennt",
+      "land": "Europa (LEN)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Supplementary Information 1 (MOESM1, XLSX), Blätter M_BR_100_cross, M_BR_100_long, F_BR_100_cross, F_BR_100_long; Spalten C1…C99 (Sekunden)",
+     "werte_csv": "swim_100m_breaststroke__wettkampf_kurzbahn.csv",
+     "quellenfehler": [
+      "n je Disziplin, Geschlecht und Altersstufe nicht angegeben; nur Gesamtzahlen. Randperzentile (P1, P99), besonders im Längsschnitt der Frauen, daher unsicher",
+      "Zeiten langsamer als 3 SD wurden vor der Berechnung ausgeschlossen (968 770, 3,06 %)",
+      "Das Rechenbeispiel im Artikel (200 m Freistil, 2:22,00: P90 mit 12 J., P68 mit 13 J.) trifft nur auf die Längsschnitt-Tabelle zu; der Artikel sagt das nicht dazu. Im Querschnitt ergibt dieselbe Zeit rund P96 und P83",
+      "Median im Alter 21–26 teils langsamer als mit 20 Jahren (im Artikel für mittlere und niedrige Perzentile beschrieben); kein Lesefehler"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Eigenvergleich: alle bisherigen Messungen gelten weiter, je Bahnlänge getrennt. Fremdvergleich: nur alte Einträge mit poolLengthM = 25, die nachträglich als offizielles Wettkampfergebnis bestätigt werden. Nicht: Test- und Trainingszeiten (auch auf 25 m) sowie jede andere Bahnlänge."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur für ausdrücklich als offizielle Wettkampfzeit auf der 25-m-Bahn gekennzeichnete Einträge; nie für Trainings- oder Testzeiten, nie für die 50-m-Bahn",
+      "Als Wettkampfwerte europäischer Vereins- und Leistungsschwimmender (LEN-Datenbank 2003–2019) beschriften, nicht als Bevölkerungsnorm",
+      "Querschnitt und Längsschnitt sind verschiedene Kollektive: nie mischen, mitteln oder nahtlos wechseln. Standard = Querschnitt; Längsschnitt nur gesondert als «Schwimmende, die mit 21–26 Jahren noch aktiv waren»",
+      "Richtung: P99 = schnellste Zeit, P1 = langsamste. «P80» heisst schneller als etwa 80 % der Vergleichsgruppe",
+      "Vergleichsbasis sind Jahresbestzeiten; ein einzelnes Rennen fällt eher zu tief aus – Hinweis anzeigen",
+      "Alter nur im Bereich der Tabelle, 21–26 als eine Gruppe; ausserhalb keine Einordnung und keine Fortschreibung. Altersbildung vermutlich nach Jahrgang (aus der Diskussion erschlossen, Stichtag nicht angegeben)",
+      "Anzeige auf P5–P95 begrenzen («unter P5» / «über P95»), da n je Zelle fehlt",
+      "Quellenangabe mit CC BY 4.0 und Hinweis auf Auswahl und Rundung"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Selbst an der XLSX geprüft: alle Werte der CSV neu gegen das jeweilige Blatt gelesen (keine Abweichung; Lage, Strecke, Geschlecht, Alter und Kollektiv stimmen). Zuordnung unabhängig belegt: aus den 200-m-Blättern derselben Datei alle 48 Mittelwerte der Artikel-Tabellen 1 und 2 (Geschlecht × Altersgruppe × Quer/Längs × Perzentilband) auf 0,01 s nachgerechnet; Blattnamen je Lage gegen die Abbildungen in Supplementary Information 2 (Achsentitel, Wertebereich) abgeglichen. Alle 99 Perzentile streng monoton, C99 = kürzeste Zeit; Perzentile aus λ, μ, σ der Datei reproduziert (max. 0,02 % Abweichung). Geändert: Autorschaft berichtigt (die Erstlesung nannte die Autorschaft der Langbahn-Arbeit); Zeitmessverfahren und Startart nicht mehr als Quellenangabe dargestellt, Lizenzbeleg präzisiert, Kollektive getrennt beschrieben, Randperzentile begrenzt.",
+     "werte_anzahl": 660
+    },
+    {
+     "id": "swim_100m_breaststroke__wa_punkte",
+     "name": "World-Aquatics-Punkte (rechnerische Einordnung)",
+     "status": "nutzungsstatus_ungeklaert",
+     "protokoll": {
+      "geraet": "25- oder 50-m-Becken, Wettkampfzeit",
+      "ausgangsstellung": "Wettkampfregel",
+      "ablauf": "Punktzahl aus Basiszeit und geschwommener Zeit, getrennt nach Bahnlänge und Geschlecht; Formel und Basiszeiten hier nicht wiedergegeben",
+      "last_strecke_zeit": "100 m Brust",
+      "versuche_pause": "entfällt",
+      "wertung": "Punkte",
+      "abbruch": "entfällt",
+      "einheit": "Punkte"
+     },
+     "protokoll_fundstelle": "Webseite worldaquatics.com/swimming/points (nur als Zusammenfassung gelesen); Nutzungsbedingungen worldaquatics.com/legal",
+     "abweichung_app": [
+      "gilt für Wettkampfzeiten",
+      "nicht altersbezogen",
+      "keine Perzentile, keine Bevölkerung"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Basiszeiten je Jahr, Bahnlänge und Geschlecht; vorher schriftliche Erlaubnis nötig (Rechteanfrage nur nach Freigabe des Nutzers)",
+     "quelle": {
+      "zitat": "World Aquatics, Swimming Points (Webseite)",
+      "doi": "",
+      "pmid": "",
+      "lizenz": "alle Rechte vorbehalten",
+      "lizenz_beleg": "Rechtliche Hinweise selbst gelesen: Inhalte samt Daten Eigentum von World Aquatics; Herunterladen/Kopieren ohne schriftliche Erlaubnis und kommerzielle Nutzung untersagt; «All rights reserved»",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "entfällt"
+     },
+     "population": {
+      "beschreibung": "Bezug: Weltrekord, keine Stichprobe",
+      "n": null,
+      "alter": "alle",
+      "geschlecht": "m/w",
+      "land": "international"
+     },
+     "referenzart": "keine",
+     "werte_fundstelle": "Basiszeiten-PDF (nicht übernommen)",
+     "werte_csv": null,
+     "quellenfehler": [],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Gälte nur für alte Einträge, die offizielle Wettkampfzeiten mit bekannter Bahnlänge (25 oder 50 m) sind; Testzeiten nicht."
+     },
+     "einbau": "nur_verweis",
+     "einbau_auflagen": [
+      "Keine Basiszeiten, Punktwerte oder Tabellen übernehmen, solange keine Erlaubnis vorliegt"
+     ],
+     "lesestand": "eine",
+     "pruefnotiz": "Nutzungsbedingungen selbst abgerufen und bestätigt. Formel und Zahl aus dem Eintrag entfernt (Quelle nicht frei). Kein Alters- oder Bevölkerungsbezug."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Iglesias García et al. (2025). Impact of course length on swimming performance across age groups and swimming strokes. Front Sports Act Living",
+     "doi": "10.3389/fspor.2025.1631870",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "Top 200 Spanien 2017/18–2018/19; Tab. 1 nur Min/Max und Punktespanne je Altersgruppe (Kurz/Lang nicht getrennt), Tab. 2 ANOVA; Differenzen nur in Abbildungen. Keine Verteilungswerte. Quellenfehler in Tab. 1: 200 IM Frauen AG2 Max < Min; 200 Brust Männer AG2 Max passt nicht zur Punktzahl; 100 Brust AG3/AG4 Männer Max identisch mit 100 Rücken."
+    },
+    {
+     "zitat": "Born DP u. a. (2022). Normative data and percentile curves for long-term athlete development in swimming. J Sci Med Sport (Langbahn)",
+     "doi": "10.1016/j.jsams.2021.10.002",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "gelesen": "nein",
+     "bemerkung": "Langbahn-Gegenstück; Lizenz verhindert Übernahme, nur Verweis."
+    }
+   ],
+   "empfehlung": "Variante «offizielle Wettkampfzeit, 25 m» mit den Querschnitt-Perzentilen anbieten, Längsschnitt höchstens gesondert. Testzeiten und 50-m-Bahn bleiben im Eigenvergleich. World-Aquatics-Punkte nur nach Erlaubnis."
+  },
+  {
+   "slug": "swim_100m_butterfly",
+   "gruppe": "A",
+   "status": "variante_moeglich",
+   "kurzbefund": "Born u. a. 2022 (CC BY 4.0) liefert für 100 m Schmetterling Perzentile je Geschlecht und Alter (11–20, 21–26 Jahre), getrennt nach Quer- und Längsschnitt. Es sind Jahresbestzeiten aus offiziellen Wettkämpfen auf der 25-m-Bahn, keine Testzeiten und keine Bevölkerungsnorm. Das heutige App-Protokoll passt nicht; nutzbar erst mit der zusätzlichen Variante «offizielle Wettkampfzeit, 25 m».",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "swim_100m_butterfly__wettkampf_kurzbahn",
+     "name": "Offizielle Wettkampfzeit 100 m Schmetterling, Kurzbahn 25 m (Jahresbestzeit, Altersperzentile)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "25-m-Becken; Rennzeiten aus der öffentlichen LEN-Datenbank (Zeitmessverfahren im Artikel nicht angegeben)",
+      "ausgangsstellung": "Startsprung vom Block (nach Wettkampfregel; im Artikel nicht beschrieben)",
+      "ablauf": "Offizieller Wettkampf; ausgewertet wird die Jahresbestzeit je Person und Disziplin",
+      "last_strecke_zeit": "100 m Schmetterling",
+      "versuche_pause": "Jahresbestzeit; Zahl der Starts nicht angegeben",
+      "wertung": "Perzentil nach dem LMS-Verfahren je Geschlecht und Altersstufe; P99 = schnellste, P1 = langsamste Zeit. Zwei getrennte Kollektive: Querschnitt (alle) und Längsschnitt (nur mit 21–26 J. noch Aktive)",
+      "abbruch": "nicht angegeben; Zeiten langsamer als 3 SD ausgeschlossen",
+      "einheit": "s"
+     },
+     "protokoll_fundstelle": "Methods (Sample; Data collection/analysis); Werte: Supplementary Information 1 (XLSX)",
+     "abweichung_app": [
+      "App: ein maximaler Testversuch, Quelle: Jahresbestzeit aus offiziellen Wettkämpfen",
+      "Startart in der App nicht festgelegt; Wettkampfstart nach Regel (im Artikel nicht beschrieben)",
+      "App: Stoppuhr; Quelle: Wettkampfergebnisse",
+      "App erlaubt Bahnlängen von 20 bis 50 m (Pflichtfeld), Quelle nur 25 m",
+      "App hat kein Merkmal für offizielle Wettkampfzeiten"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Merkmal «offizielle Wettkampfzeit», Bahnlänge 25 m als festes Feld, Wettkampfdatum, Geburtsdatum, Geschlecht",
+     "quelle": {
+      "zitat": "Born DP, Rüeger E, Beaven CM, Romann M (2022). Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers. Sci Rep 12:10292",
+      "doi": "10.1038/s41598-022-13837-3",
+      "pmid": "35717501",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC9206680): CC BY 4.0; Material im Artikel eingeschlossen, soweit keine abweichende Kreditzeile. Der Ergebnisteil nennt die Tabellen ausdrücklich als «Supplementary Material» des Artikels; XLSX (Blätter, Zellkommentare, Dateieigenschaften) ohne eigenen Lizenz- oder Copyright-Vermerk. Der Lizenztext nennt das Zusatzmaterial nicht wörtlich. Crossref, OpenAlex und Europe PMC: CC BY",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme oder Korrektur in Crossref, OpenAlex und Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Wettkampfschwimmende der LEN-Datenbank, Kurzbahn 2003–2019. Querschnitt: 15 928 723 Jahresbestzeiten über alle 34 Disziplinen. Längsschnitt: 262 071 Jahresbestzeiten; nur Schwimmende, die 2019 im Alter 21–26 starteten (n = 8205) und mindestens zwei Jahresbestzeiten hatten. n je Disziplin und Alter nicht angegeben. Keine Zufallsstichprobe",
+      "n": null,
+      "alter": "11–20 in Einzeljahren, 21–26 zusammengefasst",
+      "geschlecht": "m/w getrennt",
+      "land": "Europa (LEN)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Supplementary Information 1 (MOESM1, XLSX), Blätter M_BU_100_cross, M_BU_100_long, F_BU_100_cross, F_BU_100_long; Spalten C1…C99 (Sekunden)",
+     "werte_csv": "swim_100m_butterfly__wettkampf_kurzbahn.csv",
+     "quellenfehler": [
+      "n je Disziplin, Geschlecht und Altersstufe nicht angegeben; nur Gesamtzahlen. Randperzentile (P1, P99), besonders im Längsschnitt der Frauen, daher unsicher",
+      "Zeiten langsamer als 3 SD wurden vor der Berechnung ausgeschlossen (968 770, 3,06 %)",
+      "Das Rechenbeispiel im Artikel (200 m Freistil, 2:22,00: P90 mit 12 J., P68 mit 13 J.) trifft nur auf die Längsschnitt-Tabelle zu; der Artikel sagt das nicht dazu. Im Querschnitt ergibt dieselbe Zeit rund P96 und P83",
+      "Median im Alter 21–26 teils langsamer als mit 20 Jahren (im Artikel für mittlere und niedrige Perzentile beschrieben); kein Lesefehler"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Eigenvergleich: alle bisherigen Messungen gelten weiter, je Bahnlänge getrennt. Fremdvergleich: nur alte Einträge mit poolLengthM = 25, die nachträglich als offizielles Wettkampfergebnis bestätigt werden. Nicht: Test- und Trainingszeiten (auch auf 25 m) sowie jede andere Bahnlänge."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur für ausdrücklich als offizielle Wettkampfzeit auf der 25-m-Bahn gekennzeichnete Einträge; nie für Trainings- oder Testzeiten, nie für die 50-m-Bahn",
+      "Als Wettkampfwerte europäischer Vereins- und Leistungsschwimmender (LEN-Datenbank 2003–2019) beschriften, nicht als Bevölkerungsnorm",
+      "Querschnitt und Längsschnitt sind verschiedene Kollektive: nie mischen, mitteln oder nahtlos wechseln. Standard = Querschnitt; Längsschnitt nur gesondert als «Schwimmende, die mit 21–26 Jahren noch aktiv waren»",
+      "Richtung: P99 = schnellste Zeit, P1 = langsamste. «P80» heisst schneller als etwa 80 % der Vergleichsgruppe",
+      "Vergleichsbasis sind Jahresbestzeiten; ein einzelnes Rennen fällt eher zu tief aus – Hinweis anzeigen",
+      "Alter nur im Bereich der Tabelle, 21–26 als eine Gruppe; ausserhalb keine Einordnung und keine Fortschreibung. Altersbildung vermutlich nach Jahrgang (aus der Diskussion erschlossen, Stichtag nicht angegeben)",
+      "Anzeige auf P5–P95 begrenzen («unter P5» / «über P95»), da n je Zelle fehlt",
+      "Quellenangabe mit CC BY 4.0 und Hinweis auf Auswahl und Rundung"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Selbst an der XLSX geprüft: alle Werte der CSV neu gegen das jeweilige Blatt gelesen (keine Abweichung; Lage, Strecke, Geschlecht, Alter und Kollektiv stimmen). Zuordnung unabhängig belegt: aus den 200-m-Blättern derselben Datei alle 48 Mittelwerte der Artikel-Tabellen 1 und 2 (Geschlecht × Altersgruppe × Quer/Längs × Perzentilband) auf 0,01 s nachgerechnet; Blattnamen je Lage gegen die Abbildungen in Supplementary Information 2 (Achsentitel, Wertebereich) abgeglichen. Alle 99 Perzentile streng monoton, C99 = kürzeste Zeit; Perzentile aus λ, μ, σ der Datei reproduziert (max. 0,02 % Abweichung). Geändert: Autorschaft berichtigt (die Erstlesung nannte die Autorschaft der Langbahn-Arbeit); Zeitmessverfahren und Startart nicht mehr als Quellenangabe dargestellt, Lizenzbeleg präzisiert, Kollektive getrennt beschrieben, Randperzentile begrenzt.",
+     "werte_anzahl": 660
+    },
+    {
+     "id": "swim_100m_butterfly__wa_punkte",
+     "name": "World-Aquatics-Punkte (rechnerische Einordnung)",
+     "status": "nutzungsstatus_ungeklaert",
+     "protokoll": {
+      "geraet": "25- oder 50-m-Becken, Wettkampfzeit",
+      "ausgangsstellung": "Wettkampfregel",
+      "ablauf": "Punktzahl aus Basiszeit und geschwommener Zeit, getrennt nach Bahnlänge und Geschlecht; Formel und Basiszeiten hier nicht wiedergegeben",
+      "last_strecke_zeit": "100 m Schmetterling",
+      "versuche_pause": "entfällt",
+      "wertung": "Punkte",
+      "abbruch": "entfällt",
+      "einheit": "Punkte"
+     },
+     "protokoll_fundstelle": "Webseite worldaquatics.com/swimming/points (nur als Zusammenfassung gelesen); Nutzungsbedingungen worldaquatics.com/legal",
+     "abweichung_app": [
+      "gilt für Wettkampfzeiten",
+      "nicht altersbezogen",
+      "keine Perzentile, keine Bevölkerung"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Basiszeiten je Jahr, Bahnlänge und Geschlecht; vorher schriftliche Erlaubnis nötig (Rechteanfrage nur nach Freigabe des Nutzers)",
+     "quelle": {
+      "zitat": "World Aquatics, Swimming Points (Webseite)",
+      "doi": "",
+      "pmid": "",
+      "lizenz": "alle Rechte vorbehalten",
+      "lizenz_beleg": "Rechtliche Hinweise selbst gelesen: Inhalte samt Daten Eigentum von World Aquatics; Herunterladen/Kopieren ohne schriftliche Erlaubnis und kommerzielle Nutzung untersagt; «All rights reserved»",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "entfällt"
+     },
+     "population": {
+      "beschreibung": "Bezug: Weltrekord, keine Stichprobe",
+      "n": null,
+      "alter": "alle",
+      "geschlecht": "m/w",
+      "land": "international"
+     },
+     "referenzart": "keine",
+     "werte_fundstelle": "Basiszeiten-PDF (nicht übernommen)",
+     "werte_csv": null,
+     "quellenfehler": [],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Gälte nur für alte Einträge, die offizielle Wettkampfzeiten mit bekannter Bahnlänge (25 oder 50 m) sind; Testzeiten nicht."
+     },
+     "einbau": "nur_verweis",
+     "einbau_auflagen": [
+      "Keine Basiszeiten, Punktwerte oder Tabellen übernehmen, solange keine Erlaubnis vorliegt"
+     ],
+     "lesestand": "eine",
+     "pruefnotiz": "Nutzungsbedingungen selbst abgerufen und bestätigt. Formel und Zahl aus dem Eintrag entfernt (Quelle nicht frei). Kein Alters- oder Bevölkerungsbezug."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Iglesias García et al. (2025). Impact of course length on swimming performance across age groups and swimming strokes. Front Sports Act Living",
+     "doi": "10.3389/fspor.2025.1631870",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "Top 200 Spanien 2017/18–2018/19; Tab. 1 nur Min/Max und Punktespanne je Altersgruppe (Kurz/Lang nicht getrennt), Tab. 2 ANOVA; Differenzen nur in Abbildungen. Keine Verteilungswerte. Quellenfehler in Tab. 1: 200 IM Frauen AG2 Max < Min; 200 Brust Männer AG2 Max passt nicht zur Punktzahl; 100 Brust AG3/AG4 Männer Max identisch mit 100 Rücken."
+    },
+    {
+     "zitat": "Born DP u. a. (2022). Normative data and percentile curves for long-term athlete development in swimming. J Sci Med Sport (Langbahn)",
+     "doi": "10.1016/j.jsams.2021.10.002",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "gelesen": "nein",
+     "bemerkung": "Langbahn-Gegenstück; Lizenz verhindert Übernahme, nur Verweis."
+    }
+   ],
+   "empfehlung": "Variante «offizielle Wettkampfzeit, 25 m» mit den Querschnitt-Perzentilen anbieten, Längsschnitt höchstens gesondert. Testzeiten und 50-m-Bahn bleiben im Eigenvergleich. World-Aquatics-Punkte nur nach Erlaubnis."
+  },
+  {
+   "slug": "swim_css_test",
+   "gruppe": "A",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Keine Norm- oder Perzentilwerte für die kritische Schwimmgeschwindigkeit mit freier Lizenz gefunden. Die drei freien Arbeiten umfassen 10 bis 32 Schwimmende mit anderer Pause, anderer Reihenfolge, getrennten Tagen oder anderem Streckenpaar; eine Variante brächte keinen Referenzgewinn. Der Test bleibt im Eigenvergleich.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "swim_css_test__200_400_30min",
+     "name": "200/400 m in einer Einheit, 30 min Pause, Abstoss im Wasser",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "25-m-Hallenbecken, 25 °C; zwei Zeitnehmer mit Stoppuhr",
+      "ausgangsstellung": "Abstoss im Wasser",
+      "ablauf": "Standardisiertes Einschwimmen, 8 min passive Pause, dann 200 m und 400 m Kraul maximal am selben Besuch (Reihenfolge «200-m and 400-m» so genannt, nicht ausdrücklich festgelegt); nach jeder Strecke Atemmaske am Becken",
+      "last_strecke_zeit": "200 m, 400 m",
+      "versuche_pause": "30 min (5 min aktiv, 25 min passiv)",
+      "wertung": "Steigung der Regressionsgeraden Strecke gegen Zeit",
+      "abbruch": "nicht angegeben",
+      "einheit": "m/s"
+     },
+     "protokoll_fundstelle": "Methods 2.1, 2.2",
+     "abweichung_app": [
+      "Pause 30 min (5 aktiv, 25 passiv) statt «mindestens zehn Minuten locker» bzw. «vollständig erholen»",
+      "Reihenfolge vermutlich 200 vor 400 m; App 400 vor 200 m",
+      "Quelle nur Kraul; App legt die Lage nicht fest",
+      "App gibt das Tempo in s/100 m aus, Quelle m/s (umrechenbar)"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Pausendauer und Startart erfassen",
+     "quelle": {
+      "zitat": "Nikitakis IS, Paradisis GP, Bogdanis GC, Toubekis AG (2019). Physiological Responses of Continuous and Intermittent Swimming at Critical Speed and Maximum Lactate Steady State in Children and Adolescent Swimmers. Sports 7:25",
+      "doi": "10.3390/sports7010025",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext PMC6359490; Crossref/OpenAlex/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme oder Korrektur in Crossref, OpenAlex und Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Zehn Jungen (Kinder) und zehn Jugendliche aus dem Leistungstraining (5–6 Einheiten je Woche)",
+      "n": 20,
+      "alter": "11,5±0,4 und 15,8±0,7",
+      "geschlecht": "Kinder männlich; Jugendliche nicht angegeben",
+      "land": "nicht ausdrücklich angegeben"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 1",
+     "werte_csv": null,
+     "quellenfehler": [
+      "95-%-Grenzen der CS der Jugendlichen passen nicht zu Mittel und SD (stark asymmetrisch); Mittel und SD selbst mit den 200/400-m-Zeiten vereinbar",
+      "n = 10 je Gruppe, keine Norm"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen gelten im Eigenvergleich weiter, wenn Becken, Lage, Startart, Reihenfolge und Pause gleich waren. Mit den Werten der Quelle sind sie nicht zu vergleichen: Pausendauer und Reihenfolge sind anders, die Pause ist in alten Einträgen nicht erfasst."
+     },
+     "pruefnotiz": "Volltext und Tab. 1 selbst gelesen; Werte beider Leser gleich. Berichtigt: Autorschaft (die Erstlesung nannte einen falschen Erstautor), Beckenlänge 25 m, Geschlecht der Jugendlichen (nicht angegeben statt männlich). Keine Tabelle freigegeben: n = 10 je Gruppe, kein Referenzgewinn.",
+     "einbau": "keine",
+     "einbau_auflagen": [],
+     "lesestand": "zwei"
+    },
+    {
+     "id": "swim_css_test__getrennte_tage_200_400",
+     "name": "200 und 400 m an getrennten Tagen (Hauptlage, auch Rücken/Brust/Schmetterling)",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "25-m-Becken, Zeiten aus Videoauswertung",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "je drei 200-m- und 400-m-Versuche in Zufallsfolge, standardisiertes Einschwimmen 1 km",
+      "last_strecke_zeit": "200 m, 400 m in der Hauptlage",
+      "versuche_pause": "mindestens 48 h zwischen Versuchen",
+      "wertung": "CS = Steigung; D′",
+      "abbruch": "nicht angegeben",
+      "einheit": "m/s"
+     },
+     "protokoll_fundstelle": "Methods, Design and Procedures",
+     "abweichung_app": [
+      "Strecken an getrennten Tagen (mindestens 48 h) in Zufallsfolge statt in einer Einheit, 400 vor 200 m",
+      "Startart nicht angegeben; App: Abstoss im Wasser",
+      "Hauptlage der Person; App legt die Lage nicht fest"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Testtag je Strecke, Lage",
+     "quelle": {
+      "zitat": "Scott BE, Burden R, Dekerle J (2024). Stroke-specific swimming critical speed testing: balancing feasibility and scientific rigour. J Hum Kinet 90:239–251",
+      "doi": "10.5114/jhk/170882",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzhinweis im PDF und in Crossref/Europe PMC",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme oder Korrektur in Crossref, OpenAlex und Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Schwimmende auf nationalem Niveau («national standard»): Schmetterling 7, Rücken 8, Brust 7, Kraul 10",
+      "n": 32,
+      "alter": "17±2 bis 19±2",
+      "geschlecht": "m/w",
+      "land": "nicht ausdrücklich angegeben (Ethikvotum Universität Brighton)"
+     },
+     "referenzart": "nur_reliabilitaet",
+     "werte_fundstelle": "Tab. 2, 3",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Tab. 3: Prozentwerte der Zeilen SDCind, SDCgroup und SWC sind mit den 200-m-Zeilen der Tab. 2 identisch und passen nicht zu den Absolutwerten – gesperrt",
+      "Tab. 2, 400 m Brust: Prozentwert der SWC passt nicht zum Absolutwert (gleich dem mittleren CV derselben Spalte) – gesperrt",
+      "7–10 Personen je Lage, keine Norm"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen (400 und 200 m in einer Einheit) gelten im Eigenvergleich weiter, wurden aber unter Vorermüdung gewonnen und sind nicht mit Werten von getrennten Tagen gleichzusetzen. Der Messfehler der Quelle ist für sie höchstens eine Einordnung."
+     },
+     "pruefnotiz": "Methods und Tab. 1–4 selbst gelesen; beide Lesungen gleich (108 von 108). Zusätzlicher Quellenfehler ergänzt (SWC 400 m Brust), Land berichtigt. Reine Wiederholbarkeitsstudie, darum keine Freigabe als Referenz.",
+     "einbau": "keine",
+     "einbau_auflagen": [],
+     "lesestand": "zwei"
+    },
+    {
+     "id": "swim_css_test__50_400_gleiche_einheit",
+     "name": "50/400 m in einer Einheit, 30 min Sitzpause",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "25-m-Hallenbecken, 26,5 °C; elektronische Anschlagmatten",
+      "ausgangsstellung": "«wall start» (Start von der Wand; nicht näher beschrieben)",
+      "ablauf": "Etwa 10 min Mobilisation an Land, 25 min Einschwimmen, 5 min Pause, 50 m Kraul maximal, 30 min Sitzpause, 400 m Kraul maximal; je einmal um 09:00 und 17:00 Uhr mit 48 h Abstand",
+      "last_strecke_zeit": "50 m, 400 m Kraul",
+      "versuche_pause": "je ein Versuch; 30 min passiv sitzend",
+      "wertung": "CSS = (400−50)/(T400−T50)",
+      "abbruch": "nicht angegeben",
+      "einheit": "m/s"
+     },
+     "protokoll_fundstelle": "Methods 2.1, 2.6",
+     "abweichung_app": [
+      "anderes Streckenpaar (50 statt 200): CSS nicht austauschbar",
+      "andere Reihenfolge und Pause"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Streckenpaar als Pflichtfeld",
+     "quelle": {
+      "zitat": "Tuna, Kurt, Günay u. a. (2026). The Influence of Time of Day on Critical Swimming Speed in Chronotype-Screened (Neither-Type) Well-Trained Male Swimmers. Life 16:1432",
+      "doi": "10.3390/life16091432",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext PMC13608687",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme oder Korrektur in Crossref, OpenAlex und Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Gut trainierte Kraulschwimmer eines Vereins (regional bis national), nur mittlerer Chronotyp",
+      "n": 16,
+      "alter": "17±1",
+      "geschlecht": "m",
+      "land": "nicht ausdrücklich angegeben (Ethikvotum Universität Trakya)"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 3",
+     "werte_csv": null,
+     "quellenfehler": [
+      "n < 30, keine Norm"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Anderes Streckenpaar (50/400 m): alle alten App-Messungen (200/400 m) sind nicht vergleichbar, auch nicht nach Umrechnung. Untereinander gelten sie weiter."
+     },
+     "pruefnotiz": "Methods und Ergebnisse selbst gelesen; Werte beider Leser gleich und rechnerisch stimmig. Ergänzt: Becken, Start, Zeitmessung, Autorschaft. Keine Freigabe: n = 16, eine Vereinsgruppe, anderes Streckenpaar.",
+     "einbau": "keine",
+     "einbau_auflagen": [],
+     "lesestand": "zwei"
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Lanigan u. a. (2026). Anaerobic Speed Reserve and Critical Speed as Predictors of 200 m Front Crawl Performance. Eur J Sport Sci 26:e70256",
+     "doi": "10.1002/ejsc.70256",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "n = 17; 50/200/400 m im 50-m-Becken an getrennten Tagen (≥48 h); keine Norm, keine Werte übernommen."
+    },
+    {
+     "zitat": "Dekerle u. a. (2002), Int J Sports Med",
+     "doi": "10.1055/s-2002-20125",
+     "lizenz": "nicht frei",
+     "gelesen": "nein",
+     "bemerkung": "Ursprung 200/400; laut Vorarbeit nur Abstract."
+    }
+   ],
+   "empfehlung": "Kein neues Protokoll für Referenzen. Eigenvergleich; in der App Pause, Startart, Bahnlänge, Lage und Streckenpaar festhalten und die Pausenangabe zwischen Kurztext (≥10 min) und Vorschrift («vollständig») vereinheitlichen."
+  },
+  {
+   "slug": "isometric_mid_thigh_pull",
+   "gruppe": "D",
+   "status": "variante_moeglich",
+   "kurzbefund": "Zwei freie Quellen (CC BY) mit Werten: Perzentile einer kleinen Gruppe trainierter CrossFit-Athleten auf der Kraftmessplatte (41 m, 31 w) und Mittel/SD einer gesunden Schweizer Bevölkerungsstichprobe ab 20 Jahren mit Zugdynamometer bei 110° Kniewinkel, bezogen auf fettfreie Masse. Die App legt Winkel, Zughilfen, Brutto/Netto und Gerät nicht fest; deshalb heute kein Fremdvergleich.",
+   "offene_angabe": {
+    "frage": "Volltext Godhe et al. (bisher nur Abstract): Gerät, Winkel, Werte?",
+    "antwort": "Tragbarer IMTP auf Doppel-Kraftmessplatte (ForceDecks FD4000, 1000 Hz), Stange an verstellbaren Ketten, Hüft- und Kniewinkel je ca. 145°, ca. 100 N Vorspannung, Handgelenkschlaufen, 3 Versuche zu 3 s mit 3 min Pause, höchster Kraftwert; Platte vor jedem Versuch genullt. 22 Elite-Eishockeyspieler, reine Reliabilitätsstudie, keine Norm. Abstract und Table 2 nennen für die Spitzenkraft verschiedene ICC und CV (Table 2 und Ergebnistext ungünstiger als das Abstract); das Dossier C19 verwendet die Abstract-Zahl und sollte auf Table 2 berichtigt werden.",
+    "fundstelle": "10.3390/sports13120456: Methods (IMTP), Table 2, Results, Abstract",
+    "geklaert": true
+   },
+   "varianten": [
+    {
+     "id": "isometric_mid_thigh_pull__kraftplatte_powerposition",
+     "name": "IMTP auf Kraftmessplatte, Stange in Power-Position (Knie 125–145°, Hüfte 140–150°), Zughilfen",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "Doppel-Kraftmessplatte (Hawkin Dynamics, 1000 Hz), fixierte Stange im isometrischen Rack",
+      "ausgangsstellung": "Füsse hüftbreit, Clean-Griff mit Zughilfen, Oberkörper aufrecht, Knie 125–145°, Hüfte 140–150°",
+      "ablauf": "Aufwärmen mit je einem Versuch bei 50, 75 und 90 % der empfundenen Maximalanstrengung; dann so fest und schnell wie möglich ziehen, mit beiden Beinen in die Platte drücken; keine Vorspannung vor dem Zug",
+      "last_strecke_zeit": "5 s je Versuch",
+      "versuche_pause": "2 Versuche, 1 min Pause",
+      "wertung": "Versuch mit der höchsten Spitzenkraft; ob das Körpergewicht enthalten ist (brutto/netto): nicht angegeben; dazu N je kg Körpergewicht",
+      "abbruch": "nicht angegeben",
+      "einheit": "N; N/kg"
+     },
+     "protokoll_fundstelle": "2.3 und 2.3.1",
+     "abweichung_app": [
+      "App: 3 Versuche, Quelle 2 (bei 3 Versuchen Bestwert leicht höher möglich)",
+      "App nennt keine Winkel; Gurte nur «wenn Protokoll vorsieht» – hier vorgesehen",
+      "App: 3–5 s, Quelle 5 s",
+      "App erlaubt auch Zugdynamometer/Rig ohne Platte",
+      "Brutto- oder Nettokraft in der Quelle nicht angegeben"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Felder: Gerät (Platte/Zuggestell), Kniewinkel, Hüftwinkel, Zughilfen, Brutto/Netto; Körpergewicht für N/kg (requiresBodyWeight)",
+     "quelle": {
+      "zitat": "Alonso-Aubin DA, Jiménez-Ormeño E, Gallo-Salazar C, et al. (2026). Neuromuscular Profile of CrossFit Athletes: Part 1—Isometric and Ballistic Performance. J Funct Morphol Kinesiol 11:118",
+      "doi": "10.3390/jfmk11010118",
+      "pmid": "41900525",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC13028203) und Crossref: CC BY 4.0; ein Repositoriumseintrag in OpenAlex nennt abweichend CC BY-ND, massgebend ist die Verlagsfassung",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "wettkampforientierte CrossFit-Athleten (trainiert, Tier 2), ohne Verletzung in den letzten 12 Monaten",
+      "n": 72,
+      "alter": "um 36 Jahre (Mittel beider Gruppen; SD gut 8 Jahre)",
+      "geschlecht": "41 m, 31 w",
+      "land": "nicht angegeben (Ethikvotum Universidad Camilo José Cela)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Table 1 (Perzentile), Table 3 (Mittel, SD)",
+     "werte_csv": "isometric_mid_thigh_pull__kraftplatte_powerposition.csv",
+     "quellenfehler": [
+      "Perzentile nach den z-Stufen einer Normalverteilung benannt, aber aus der Stichprobe abgeleitet; 0,15., 3., 97. und 99,85. Perzentil bei n = 31–41 nicht tragfähig und weggelassen",
+      "Abstract und Fazit sprechen von vergleichbarer relativer Funktion, obwohl sich die relative Spitzenkraft zwischen den Geschlechtern unterscheidet"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Die App hat Gerät, Winkel, Zughilfen und Brutto/Netto bisher nicht gespeichert. Alte Messungen gelten weiter im Eigenvergleich, sofern Aufbau und Gerät gleich blieben. Für diese Orientierung nur, wenn Platte, Winkel und Zughilfen nachträglich belegt sind (z. B. Messprotokoll); Werte vom Zuggestell ohne Platte nie."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur Messungen auf der Kraftmessplatte mit Zughilfen, Knie 125–145°, Hüfte 140–150°, 5 s",
+      "Brutto/Netto vor Einbau bei der Quelle oder über die Gerätedokumentation klären; bis dahin Vorbehalt anzeigen",
+      "Als «trainierte CrossFit-Athleten, 41 Männer und 31 Frauen» beschriften, nicht als Norm",
+      "Höchstens P25, Median und P75 anzeigen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Table 1 und 3 am Volltext vollständig geprüft: 32 von 32 Werten gleich, Spaltenzuordnung m/w und N gegen N/kg richtig (die Zweitlesung führte beide Kennzahlen unter einem Namen, getrennt durch die Einheit), Perzentile monoton, Mittel zwischen P25 und P75. Geändert: Autoren und PMID ergänzt, Einbau auf Orientierung begrenzt.",
+     "werte_anzahl": 32
+    },
+    {
+     "id": "isometric_mid_thigh_pull__zugdynamometer_110",
+     "name": "Zugdynamometer (Kette), Kniewinkel 110°, je fettfreie Masse",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "analoger Zugdynamometer (TTM Muscular Meter), Stange an Kette an der Standplattform",
+      "ausgangsstellung": "Kniewinkel 110°, Rücken gerade; Hüftwinkel nicht angegeben",
+      "ablauf": "mit maximaler Kraft ziehen",
+      "last_strecke_zeit": "Dauer nicht angegeben",
+      "versuche_pause": "3 Versuche, 1 min Pause, Bestwert",
+      "wertung": "maximale Kraft in kg geteilt durch fettfreie Masse",
+      "abbruch": "nicht angegeben",
+      "einheit": "kg je kg fettfreie Masse"
+     },
+     "protokoll_fundstelle": "Methods, Strength Tests",
+     "abweichung_app": [
+      "Anderes Gerät: analoger Zugdynamometer an Kette statt Kraftmessplatte oder fixiertem Gestell",
+      "Kniewinkel 110°; App nennt keinen Winkel",
+      "Kennzahl kg je kg fettfreie Masse; App speichert N ohne Körpermasse",
+      "Zughilfen und Zugdauer in der Quelle nicht angegeben; App 3–5 s"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Gerätewahl «Zugdynamometer», Anzeige in kg, fettfreie Masse (Methode der Bestimmung in der Quelle nicht genannt), Alter, Geschlecht; eigene Kennzahl",
+     "quelle": {
+      "zitat": "Lichtenstein E, Wagner J, Knaier R, et al. (2023). Norm Values of Muscular Strength Across the Life Span in a Healthy Swiss Population: The COmPLETE Study. Sports Health",
+      "doi": "10.1177/19417381221116345",
+      "pmid": "35983605",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC10293570); Crossref CC BY",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "gesunde Nichtraucher mit BMI unter 30, ohne belastungslimitierende Krankheit, nach Dekaden rekrutiert (Text: 613, Summe Table 1: 612)",
+      "n": 612,
+      "alter": "20 bis 91 Jahre",
+      "geschlecht": "312 m, 300 w",
+      "land": "Schweiz"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Table 1, Spalte MTP (kg/kg)",
+     "werte_csv": "isometric_mid_thigh_pull__zugdynamometer_110.csv",
+     "quellenfehler": [
+      "Table 1: Altersklasse als «60-59» gedruckt; Table 2 und Methoden belegen 60–69",
+      "Text 613 Personen, Summe Table 1 612",
+      "Ergebnistext ordnet die Prozentwerte der ältesten Gruppe anderen Tests zu als Table 2; Table 1 und 2 passen zueinander",
+      "Bestimmung der fettfreien Masse nicht beschrieben"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Keine alte App-Messung passt: Gerät, Kniewinkel und Bezug auf fettfreie Masse wurden nicht erfasst. Alte Werte in N bleiben im Eigenvergleich mit gleichem Gerät gültig."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur als eigene Variante «Zugdynamometer, Knie 110°», nie mit Plattenwerten vermischen",
+      "Nur Mittel und SD; Perzentile liegen nur als Abbildung vor und werden nicht abgelesen",
+      "Methode der fettfreien Masse angeben und als Unsicherheit nennen",
+      "Zellen mit 31–50 Personen: als Orientierung beschriften"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Spalte MTP in Table 1 vollständig geprüft (28 von 28 Werten gleich, Nachbarspalten Pmax und GFmax nicht verwechselt); Mittel je Dekade gegen die Prozentwerte in Table 2 nachgerechnet (stichprobenweise 60–69 Jahre und älteste Gruppe), stimmig. Druckfehler 60–69 durch Table 2 bestätigt. Geändert: Einstufung Orientierung, Personenzahl und fehlende Angabe zur fettfreien Masse ergänzt.",
+     "werte_anzahl": 28
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Godhe et al. (2025), Sports 13:456",
+     "doi": "10.3390/sports13120456",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "nur Reliabilität, n = 22 (Fussnote Table 2: n = 21); Abstract und Table 2 widersprechen sich bei ICC und CV; Übereinstimmungsgrenzen der Spitzenkraft nicht symmetrisch um den Bias; keine Werte übernommen"
+    }
+   ],
+   "empfehlung": "Plattenprotokoll festschreiben (Kniewinkel, Hüftwinkel, Zughilfen, Vorspannung, Brutto/Netto, Dauer, Versuche) und Gerät als Pflichtfeld führen. CrossFit-Werte höchstens als eng beschriftete Orientierung. Zugdynamometer nur als eigene Kennzahl, nie zusammen mit Plattenwerten."
+  },
+  {
+   "slug": "multiple_jump_test",
+   "gruppe": "D",
+   "status": "variante_moeglich",
+   "kurzbefund": "Die Wertungsregel ist für die nutzbaren Quellen geklärt: ein ungewerteter Countermovement Jump, danach zehn Rebound-Sprünge, gewertet wird das Mittel der fünf Sprünge mit dem höchsten RSI. Die App legt die Wertung nicht eindeutig fest und führt die Höhe als Hauptwert; ihr heutiges Protokoll passt deshalb nicht. Als eigene Variante «10/5» werden Mittel und SD von 91 freizeitaktiven Erwachsenen (45 m, 46 w) als Orientierung nutzbar.",
+   "offene_angabe": {
+    "frage": "Welche der 10 Sprünge zählen: Mittel aller 10, beste 5 nach RSI oder beste 5 nach Höhe bei Kontaktzeit unter 250 ms?",
+    "antwort": "Beste 5 nach RSI. Alle vier im Volltext gelesenen Arbeiten, die ihre Auswertung beschreiben, bilden je Versuch das Mittel der fünf Sprünge mit dem höchsten RSI (Sprunghöhe durch Kontaktzeit, je Sprung berechnet); der einleitende Countermovement Jump zählt nicht. «Beste 5 nach Höhe bei Kontaktzeit unter 250 ms» ist nur die Wiedergabe der Erstbeschreibung (Harper, Hobbs, Moore 2011) in der Einleitung von Stratford 2021; keine der gelesenen Arbeiten wertet so. Die Trägheitssensor-Studie gibt dieselbe Erstbeschreibung anders wieder (fünf höchste RSI). Die Erstbeschreibung ist ein Kongressbeitrag und nicht gelesen: Was dort genau steht, bleibt offen, für die nutzbaren Werte ist es unerheblich. «Mittel aller 10» ist keine 10/5-Wertung; Stratford rechnet damit nur Wiederholungsvergleich und Reliabilität (Tab. 1/2), die Fünferwertung steht in Tab. 3. Die 250 ms sind Zielvorgabe, kein Ausschlussgrund: In der Freizeitsport-Studie blieben vier Personen über 0,250 s ausdrücklich in der Auswertung.",
+    "fundstelle": "Beste 5 nach RSI: Sports 2026;14:482, Abschn. 2.4 · Stratford 2021, Abstract, Abschn. 2.4 und Tab. 3 (S. 8) · Southey 2024, S. 200, «10/5 repeated jump assessment» · EXPERT Teil 2 (10.3390/jfmk11010061), Abschn. 2.2.2. Nach Höhe unter 250 ms: Stratford 2021, Abschn. 1 (Wiedergabe von Harper). Abweichende Wiedergabe: Sports 2026;14:15, Abschn. 1. Verbleib der vier Personen: Sports 2026;14:482, Abschn. 4 (Einschränkungen)",
+    "geklaert": true
+   },
+   "varianten": [
+    {
+     "id": "multiple_jump_test__rjt105_freizeit",
+     "name": "10/5 Repeated Jump Test (RSI beste 5)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "optisches Kontaktgitter (Infrarot)",
+      "ausgangsstellung": "Stand, Hände an den Hüften",
+      "ablauf": "1 einleitender CMJ, dann 10 beidbeinige Rebound-Sprünge; möglichst hoch bei kurzer Kontaktzeit, Knie/Hüfte steif",
+      "last_strecke_zeit": "10 Sprünge ohne Zusatzlast",
+      "versuche_pause": "3 Maximalversuche, 90 s Pause; vorher ein submaximaler Gewöhnungsversuch mit 10 Sprüngen",
+      "wertung": "Je Versuch Mittel der 5 Sprünge mit höchstem RSI (Sprunghöhe/Kontaktzeit; Höhe = 9,81·Flugzeit²/8), dazu deren mittlere Höhe und Kontaktzeit; in die Gruppenwerte geht der Versuch mit dem höchsten RSI ein",
+      "abbruch": "nicht angegeben; Kontaktzeit unter 0,250 s nur als Zielwert erwähnt, kein Ausschluss",
+      "einheit": "m/s (RSI)"
+     },
+     "protokoll_fundstelle": "Abschn. 2.3 (letzter Satz), 2.3.2, 2.4, Einschränkungen in Abschn. 4",
+     "abweichung_app": [
+      "App legt die Wertung nicht fest: Feld «mittlere Sprunghöhe», Vorschrift «alle 10 Sprünge erfassen» und «mittlere/Peak-Sprunghöhe»; 10/5 wertet die besten 5 nach RSI",
+      "App nennt keinen einleitenden, ungewerteten Countermovement Jump",
+      "Hauptwert der App ist die Höhe, RSI ist freiwillig; 10/5 wertet den RSI",
+      "App: 1 Versuch; Studie: bester von 3"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Ein ungewerteter Vorsprung und 10 Sprünge; Kontakt- und Flugzeit je Sprung oder der vom Gerät ausgegebene 10/5-RSI (beste 5 nach RSI); 3 Versuche mit 90 s Pause, bester RSI; Hauptwert RSI in m/s; Geschlecht, Gerät.",
+     "quelle": {
+      "zitat": "Sex Differences in Lower-Limb Strength Qualities Among Recreationally Active Adults: Implications for Neuromuscular Profiling. Sports (Basel) 2026;14:482",
+      "doi": "10.3390/sports14110482",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext PMC13807945 und Crossref",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine (Crossref/OpenAlex, q.py lizenz)"
+     },
+     "population": {
+      "beschreibung": "Freizeitaktive Erwachsene, mehr als 4 h Training je Woche",
+      "n": 91,
+      "alter": "≥ 18; m 37,2 ± 10,5, w 36,8 ± 8,3",
+      "geschlecht": "45 m, 46 w",
+      "land": "nicht angegeben"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Abschn. 3.3 (Fliesstext)",
+     "werte_csv": "multiple_jump_test__rjt105_freizeit.csv",
+     "quellenfehler": [
+      "4 Personen (3 w, 1 m) blieben über 0,250 s Kontaktzeit und sind in den Werten enthalten",
+      "RSI im Text ohne Einheit; m/s folgt aus Höhe in m durch Zeit in s"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Alte App-Messungen ohne Angabe der Wertung sind nicht vergleichbar und ohne Einzelsprünge nicht umrechenbar; das Verhältnis aus mittlerer Höhe und mittlerer Kontaktzeit ersetzt den 10/5-RSI nicht. Nur wenn nachweislich der vom Gerät berechnete 10/5-RSI (beste 5 nach RSI) eingetragen wurde, ist dieser bedingt vergleichbar (ein Versuch statt bester von drei). Alte Messungen bleiben untereinander vergleichbar, wenn Gerät und Wertung gleich waren."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur für die neue Variante «10/5, beste 5 nach RSI», nie für das heutige Protokoll",
+      "Als «freizeitaktive Erwachsene, im Mittel 37 Jahre, optisches Kontaktgitter» beschriften, nicht als Norm",
+      "RSI und Höhe nur als Mittel ± SD, Kontaktzeit als Median und Quartile; keine Perzentile ableiten",
+      "Gerät erfassen; Werte anderer Geräte nur mit Hinweis danebenstellen",
+      "Nicht mit den Werten der Kraftmessplatte zusammenlegen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Alle 14 Werte in Abschn. 3.3 selbst nachgelesen, beide Lesungen gleich. Geändert: Wahl des Versuchs ist angegeben (höchster RSI, Abschn. 2.3) – Angabe des Erstlesers berichtigt; die vier Personen über 0,250 s sind laut Abschn. 4 eingeschlossen – Angabe des Zweitlesers berichtigt; Fundstelle der Wertung ist 2.4, nicht 2.5.",
+     "werte_anzahl": 14
+    },
+    {
+     "id": "multiple_jump_test__rjt105_platte",
+     "name": "10/5 RJT auf Kraftmessplatte",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "Kraftmessplatte AMTI 1000 Hz",
+      "ausgangsstellung": "Hände an den Hüften",
+      "ablauf": "1 einleitender Countermovement Jump (nicht gewertet), dann 10 Rebound-Sprünge; so hoch wie möglich bei möglichst kurzer Bodenzeit",
+      "last_strecke_zeit": "10 Sprünge ohne Zusatzlast",
+      "versuche_pause": "3 Versuche, 90 s Pause",
+      "wertung": "Je Versuch Mittel der 5 besten RSI (Sprunghöhe/Kontaktzeit; Höhe = 9,81·Flugzeit²/8; Schwelle 20 N)",
+      "abbruch": "nicht angegeben",
+      "einheit": "m/s (RSI)"
+     },
+     "protokoll_fundstelle": "Abschn. 2.3, 2.4, Tab. 3",
+     "abweichung_app": [
+      "App legt die Wertung nicht fest: Feld «mittlere Sprunghöhe», Vorschrift «alle 10 Sprünge erfassen» und «mittlere/Peak-Sprunghöhe»; 10/5 wertet die besten 5 nach RSI",
+      "App nennt keinen einleitenden, ungewerteten Countermovement Jump",
+      "Hauptwert der App ist die Höhe, RSI ist freiwillig; 10/5 wertet den RSI",
+      "App: 1 Versuch; Studie: 3 Versuche einzeln ausgewiesen, laut Autoren genügt einer"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Wie Variante mit optischem System; zusätzlich Gerät «Kraftmessplatte».",
+     "quelle": {
+      "zitat": "Stratford C, Dos'Santos T, McMahon JJ (2021). The 10/5 Repeated Jumps Test: Are 10 Repetitions and Three Trials Necessary? Biomechanics 1:1-14",
+      "doi": "10.3390/biomechanics1010001",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzhinweis im PDF und Crossref",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine (Crossref/OpenAlex, q.py lizenz)"
+     },
+     "population": {
+      "beschreibung": "Männer aus Mannschafts- und Einzelsport, ≥1 J. Krafttraining",
+      "n": 25,
+      "alter": "24,13 ± 5,44",
+      "geschlecht": "m",
+      "land": "Vereinigtes Königreich (Labor Salford)"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Tab. 3",
+     "werte_csv": "multiple_jump_test__rjt105_platte.csv",
+     "quellenfehler": [
+      "Tab. 2 beschriftet die Sprunghöhe mit «cm», die Werte sind Meter (nicht übernommen)",
+      "Tab. 1/2 (Einzelwiederholungen) und Tab. 3 (beste 5) nicht verwechseln: verschiedene Grössen"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Andere oder nicht festgehaltene Wertung. Ausnahme wie oben: eingetragener 10/5-RSI (beste 5 nach RSI) von einer Kraftmessplatte ist mit Versuch 1 vergleichbar, sofern der Vorsprung nicht mitgezählt wurde."
+     },
+     "einbau": "orientierung",
+     "einbau_auflagen": [
+      "Nur mit Kraftmessplatte und neuer Wertung",
+      "Als «25 krafttrainierte Männer, im Mittel 24 Jahre» beschriften, keine Norm",
+      "Bei einem einzigen Versuch Zeile Versuch 1 verwenden, Versuche nicht mitteln",
+      "CV ist Streuung innerhalb der Person in der Sitzung, kein Messfehler zwischen Tagen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 3 als Seitenbild (S. 8) geprüft, weil im PDF-Text Reste der Begutachtungsfassung liegen: alle 9 Werte stimmen, beide Lesungen gleich. Geändert: angeblicher Widerspruch «RSI über alle 10» gestrichen – der RSI wird je Sprung berechnet, die Fünferauswahl folgt in 2.4/Tab. 3; Einheit des CV auf % gesetzt; Zielvorgabe «Knie/Hüfte steif» gestrichen, steht hier nicht.",
+     "werte_anzahl": 9
+    },
+    {
+     "id": "multiple_jump_test__rjt105_imu",
+     "name": "10-5 RJT mit Trägheitssensor",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "Trägheitssensor (Output Sports, 512 Hz) am rechten Fuss",
+      "ausgangsstellung": "Hände an den Hüften",
+      "ablauf": "Countermovement Jump, dann 10 Rebound-Sprünge (Pogo)",
+      "last_strecke_zeit": "10 Sprünge ohne Zusatzlast",
+      "versuche_pause": "3 Versuche, 1 min Pause",
+      "wertung": "RSI laut Gerät; eigene Auswahl der Sprünge im Methodenteil nicht beschrieben (Einleitung: fünf höchste RSI als Protokoll nach Harper)",
+      "abbruch": "nicht angegeben",
+      "einheit": "m/s"
+     },
+     "protokoll_fundstelle": "Abschn. 1, 2.1, 2.3",
+     "abweichung_app": [
+      "Trägheitssensor statt Matte, Platte oder optischem System; Gültigkeit laut Autoren nicht belegt",
+      "App legt die Wertung nicht fest: Feld «mittlere Sprunghöhe», Vorschrift «alle 10 Sprünge erfassen» und «mittlere/Peak-Sprunghöhe»; 10/5 wertet die besten 5 nach RSI",
+      "App nennt keinen einleitenden, ungewerteten Countermovement Jump",
+      "Hauptwert der App ist die Höhe, RSI ist freiwillig; 10/5 wertet den RSI"
+     ],
+     "umsetzbar": false,
+     "app_bedarf": "Keiner; Sensor ist in der App kein vorgesehenes Verfahren.",
+     "quelle": {
+      "zitat": "Reliability of the Output Sports Inertial Measurement Unit in Measuring a Reactive Strength Index from the Drop Jump and 10-5 Rebound Jump Test. Sports (Basel) 2026;14:15",
+      "doi": "10.3390/sports14010015",
+      "pmid": "",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext PMC12846252 und Crossref",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine (Crossref/OpenAlex, q.py lizenz)"
+     },
+     "population": {
+      "beschreibung": "Elite-Hurling (County)",
+      "n": 20,
+      "alter": "24,3 ± 3,7 (Gesamtgruppe n=23)",
+      "geschlecht": "m",
+      "land": "Irland"
+     },
+     "referenzart": "nur_reliabilitaet",
+     "werte_fundstelle": "Tab. 1, 2",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Auswertung der gewerteten Sprünge im Methodenteil nicht beschrieben",
+      "Alter nur für die Gesamtgruppe (n = 23) angegeben"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Anderes Gerät und andere Wertung."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Nur als Beleg für die Streuung innerhalb einer Sitzung zitieren, nicht auf Matte oder Platte übertragen"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Tab. 1 und 2 vollständig nachgelesen, beide Lesungen gleich (Unterschied nur in der Bezeichnung des CV). Geändert: Status von «variante_moeglich» auf «protokoll_abweichend», da nur Reliabilität eines Sensors ohne belegte Gültigkeit; Wertetabelle nicht freigegeben."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Harper D, Hobbs S, Moore J (2011). The 10 to 5 repeated jump test. BASES Student Conference",
+     "doi": "",
+     "lizenz": "ungeklärt",
+     "gelesen": "nein",
+     "bemerkung": "Erstbeschreibung, nur in zwei einander widersprechenden Wiedergaben bekannt (nach Höhe unter 250 ms / nach höchstem RSI)."
+    },
+    {
+     "zitat": "Southey BM et al. (2024). A reliability and kinetic analysis of the 10/5 repeated jump and drop jump tests …. Kinesiology 56:198",
+     "doi": "10.26582/k.56.2.2",
+     "lizenz": "CC BY-NC",
+     "gelesen": "voll",
+     "bemerkung": "24 AFL-Profis, Kraftmessplatte; ein Versuch, Vorsprung, Mittel der besten 5 nach RSI (S. 200, selbst nachgelesen). Stützt die Wertungsregel. Nur Verweis."
+    },
+    {
+     "zitat": "Age-Specific Reference Benchmarks for CMJ and 10–5 RJT Force–Time Metrics in Male Youth Gaelic Football Academy Players (Preprint 2026)",
+     "doi": "10.20944/preprints202612.0465.v1",
+     "lizenz": "CC BY 4.0 (Crossref)",
+     "gelesen": "nein",
+     "bemerkung": "Nicht begutachtet; Seite per Zugriffsschutz nicht lesbar. Später prüfen."
+    },
+    {
+     "zitat": "EXcellence and PERformance in Track and Field (EXPERT): Baseline Results (Part 2). J Funct Morphol Kinesiol 2026;11(1):61",
+     "doi": "10.3390/jfmk11010061",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "Vom Drittentscheid ergänzt. 425 Leichtathletik-Kinder (224 Mädchen, 201 Jungen), 10–14 Jahre, Kontaktmatte, ein Versuch, Mittel der besten 5 nach RSI. Tab. 3 gibt RSI je Alter und Geschlecht nur als Erwartungswert ± Standardfehler, n je Test nicht angegeben, Handhaltung in den geprüften Stellen nicht gefunden. Keine Werte übernommen; Kandidat für eine Orientierung bei Kindern nach zweiter Lesung."
+    }
+   ],
+   "empfehlung": "Eigene Variante «10/5» anbieten: 1 ungewerteter Vorsprung, 10 Sprünge, Mittel der besten 5 nach RSI, Hauptwert RSI. 250 ms als Hinweis zeigen, nicht als Ausschluss. Bestehende Messungen nicht umdeuten. Beim heutigen Test festschreiben, ob alle 10 gemittelt werden."
+  },
+  {
+   "slug": "murph",
+   "gruppe": "D",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Die Westenfrage ist geklärt: In Carreker und Grosicki (2020, CC BY, Volltext) lief der Murph ohne Weste. Mit 11 Männern, Laufband und vorgegebener Aufteilung 10×(10/20/30) ist die Arbeit weder Norm noch brauchbarer Vergleichswert. Eine weitere belastbare Verteilung wurde nicht gefunden.",
+   "offene_angabe": {
+    "frage": "Mit oder ohne Gewichtsweste?",
+    "antwort": "Ohne Weste, aus dem Text erschlossen: Der Ablauf in 2.7 nennt keine Weste; die Einleitung nennt die 20-Pfund-Weste optional; die Diskussion lässt offen, ob der Zusammenhang gälte, «if the participants had worn a weight vest». Ein ausdrücklicher Satz «ohne Weste» steht in den Methoden nicht.",
+    "fundstelle": "10.3390/sports8070092: Introduction; 2.7 Visit 2; Discussion (Absatz zum Körperfettanteil)",
+    "geklaert": true
+   },
+   "varianten": [
+    {
+     "id": "murph__ohne_weste_laufband",
+     "name": "Murph ohne Weste, 10 Sätze 10/20/30, Lauf auf dem Laufband",
+     "status": "protokoll_abweichend",
+     "protokoll": {
+      "geraet": "Laufband, Klimmzugstange (3 m entfernt)",
+      "ausgangsstellung": "nicht angegeben",
+      "ablauf": "1 Meile Laufband, 10 Sätze aus 10 Klimmzügen, 20 Liegestützen, 30 Kniebeugen, 1 Meile Laufband; wer die Aufteilung nicht halten konnte, wechselte auf 5/10/15 (3 von 11)",
+      "last_strecke_zeit": "Lauftempo selbst gewählt und veränderbar; Steigung nicht angegeben; ohne Weste",
+      "versuche_pause": "ein Durchgang so schnell wie möglich",
+      "wertung": "Gesamtzeit; Klimmzug strikt oder Kipping, Ellbogen gestreckt, Kinn über Stange",
+      "abbruch": "nicht angegeben",
+      "einheit": "min"
+     },
+     "protokoll_fundstelle": "2.7 Visit 2; 3 Results",
+     "abweichung_app": [
+      "App erlaubt freie Aufteilung; Quelle 10/20/30 mit Rückfall 5/10/15",
+      "Quelle: Laufband; App: beliebige vermessene Strecke",
+      "App: Weste nur als Notiz"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Pflichtangabe «Gewichtsweste ja/nein» (mit Gewicht) statt Notiz; optional Aufteilung und Laufart – für den Eigenvergleich, nicht für diese Quelle",
+     "quelle": {
+      "zitat": "Carreker JD, Grosicki GJ (2020). Physiological Predictors of Performance on the CrossFit \"Murph\" Challenge. Sports 8:92",
+      "doi": "10.3390/sports8070092",
+      "pmid": "32605265",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC7404702); Crossref CC BY",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rückzugs- oder Korrekturmeldung in Crossref, OpenAlex und (soweit gelistet) Europe PMC"
+     },
+     "population": {
+      "beschreibung": "gesunde Männer mit mindestens 6 Monaten CrossFit-Erfahrung und mindestens einem früheren Murph",
+      "n": 11,
+      "alter": "21–31 Jahre",
+      "geschlecht": "m",
+      "land": "nicht angegeben (Ethikvotum Georgia Southern University)"
+     },
+     "referenzart": "mittel_sd",
+     "werte_fundstelle": "Abschnitt 3 (Gesamtzeit) und Table 2 (Lauf, Kraftteil)",
+     "werte_csv": null,
+     "quellenfehler": [
+      "Lauf- plus Kraftteil ergeben nicht ganz die Gesamtzeit; Lauf 1 plus Lauf 2 nicht ganz die Laufzeit",
+      "Table 2: unmöglicher p-Wert (negativ) bei VO2max; Freiheitsgrade der Regression passen nicht zu n = 11",
+      "Werte wegen n = 11 und Laufband nicht freigegeben (gleiche Linie wie entscheide.md zu HYROX, n = 11, Laufband)"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "nein",
+      "begruendung": "Kein Fremdvergleich. Alte Messungen mit Westenangabe in der Notiz gelten weiter im Eigenvergleich innerhalb derselben Variante; Messungen ohne diese Angabe dürfen nicht mit einer der beiden Varianten verglichen werden, bis die Person sie nachträgt."
+     },
+     "einbau": "keine",
+     "einbau_auflagen": [
+      "Keine Anzeige als Vergleichswert"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Ablauf, Weste, Population und alle sechs Werte am Volltext geprüft; beide Lesungen gleich und richtig. Wertetabelle trotzdem nicht freigegeben (n = 11). Geändert: Behauptung zur Weste als Schluss aus dem Text gekennzeichnet, Land berichtigt, Quellenfehler ergänzt."
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Effectiveness of cold-water immersion vs. massage … CrossFit Murph Workout (2025), PLoS One",
+     "doi": "10.1371/journal.pone.0329892",
+     "lizenz": "CC BY",
+     "gelesen": "voll",
+     "bemerkung": "Weste im eigenen Ablauf nicht angegeben (nur «typically»); Quellenfehler: Gesamtmittel 54,19 min liegt unter beiden Gruppenmitteln (57,75 und 55,63); n = 18 gemischt – nicht verwendbar"
+    }
+   ],
+   "empfehlung": "Beim Eigenvergleich bleiben, Westen-Angabe verpflichtend machen. Keine Referenzwerte anzeigen."
+  },
+  {
+   "slug": "swim_400m",
+   "gruppe": "Zusatz",
+   "status": "variante_moeglich",
+   "kurzbefund": "Born u. a. 2022 (CC BY 4.0) liefert für 400 m Freistil Perzentile je Geschlecht und Alter (12–20, 21–26 Jahre), getrennt nach Quer- und Längsschnitt. Es sind Jahresbestzeiten aus offiziellen Wettkämpfen auf der 25-m-Bahn. Die App misst eine Testzeit ohne festes Feld für Bahnlänge, Lage und Startart. Der Test gehört zur Sitzung der Gruppe B; dieser Eintrag ergänzt nur die Schwimmquelle.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "swim_400m__wettkampf_kurzbahn",
+     "name": "Offizielle Wettkampfzeit 400 m Freistil, Kurzbahn 25 m (Jahresbestzeit, Altersperzentile)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "25-m-Becken; Rennzeiten aus der öffentlichen LEN-Datenbank (Zeitmessverfahren im Artikel nicht angegeben)",
+      "ausgangsstellung": "Startsprung vom Block (nach Wettkampfregel; im Artikel nicht beschrieben)",
+      "ablauf": "Offizieller Wettkampf; ausgewertet wird die Jahresbestzeit je Person und Disziplin",
+      "last_strecke_zeit": "400 m Freistil",
+      "versuche_pause": "Jahresbestzeit; Zahl der Starts nicht angegeben",
+      "wertung": "Perzentil nach dem LMS-Verfahren je Geschlecht und Altersstufe; P99 = schnellste, P1 = langsamste Zeit. Zwei getrennte Kollektive: Querschnitt (alle) und Längsschnitt (nur mit 21–26 J. noch Aktive)",
+      "abbruch": "nicht angegeben; Zeiten langsamer als 3 SD ausgeschlossen",
+      "einheit": "s"
+     },
+     "protokoll_fundstelle": "Methods (Sample; Data collection/analysis); Werte: Supplementary Information 1 (XLSX)",
+     "abweichung_app": [
+      "App: gleichmässig eingeteilte Testzeit, ein Versuch; Quelle: Jahresbestzeit aus offiziellen Wettkämpfen",
+      "App: Bahnlänge nur in der Notiz; Quelle nur 25 m",
+      "App: Schwimmlage nicht festgelegt, Neoprenanzug möglich (Notiz); Quelle: Freistil-Wettkampf",
+      "Startart in der App nicht festgelegt; Wettkampfstart nach Regel (im Artikel nicht beschrieben)",
+      "App: Stoppuhr; Quelle: Wettkampfergebnisse"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Merkmal «offizielle Wettkampfzeit», Bahnlänge 25 m als festes Feld, Wettkampfdatum, Geburtsdatum, Geschlecht",
+     "quelle": {
+      "zitat": "Born DP, Rüeger E, Beaven CM, Romann M (2022). Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers. Sci Rep 12:10292",
+      "doi": "10.1038/s41598-022-13837-3",
+      "pmid": "35717501",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC9206680): CC BY 4.0; Material im Artikel eingeschlossen, soweit keine abweichende Kreditzeile. Der Ergebnisteil nennt die Tabellen ausdrücklich als «Supplementary Material» des Artikels; XLSX (Blätter, Zellkommentare, Dateieigenschaften) ohne eigenen Lizenz- oder Copyright-Vermerk. Der Lizenztext nennt das Zusatzmaterial nicht wörtlich. Crossref, OpenAlex und Europe PMC: CC BY",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme oder Korrektur in Crossref, OpenAlex und Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Wettkampfschwimmende der LEN-Datenbank, Kurzbahn 2003–2019. Querschnitt: 15 928 723 Jahresbestzeiten über alle 34 Disziplinen. Längsschnitt: 262 071 Jahresbestzeiten; nur Schwimmende, die 2019 im Alter 21–26 starteten (n = 8205) und mindestens zwei Jahresbestzeiten hatten. n je Disziplin und Alter nicht angegeben. Keine Zufallsstichprobe",
+      "n": null,
+      "alter": "12–20 in Einzeljahren, 21–26 zusammengefasst",
+      "geschlecht": "m/w getrennt",
+      "land": "Europa (LEN)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Supplementary Information 1 (MOESM1, XLSX), Blätter M_FR_400_cross, M_FR_400_long, F_FR_400_cross, F_FR_400_long; Spalten C1…C99 (Sekunden)",
+     "werte_csv": "swim_400m__wettkampf_kurzbahn.csv",
+     "quellenfehler": [
+      "n je Disziplin, Geschlecht und Altersstufe nicht angegeben; nur Gesamtzahlen. Randperzentile (P1, P99), besonders im Längsschnitt der Frauen, daher unsicher",
+      "Zeiten langsamer als 3 SD wurden vor der Berechnung ausgeschlossen (968 770, 3,06 %)",
+      "Das Rechenbeispiel im Artikel (200 m Freistil, 2:22,00: P90 mit 12 J., P68 mit 13 J.) trifft nur auf die Längsschnitt-Tabelle zu; der Artikel sagt das nicht dazu. Im Querschnitt ergibt dieselbe Zeit rund P96 und P83",
+      "Median im Alter 21–26 teils langsamer als mit 20 Jahren (im Artikel für mittlere und niedrige Perzentile beschrieben); kein Lesefehler"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Eigenvergleich: bisherige Messungen gelten weiter bei gleicher Bahnlänge, Startart und Ausrüstung laut Notiz. Fremdvergleich: nur Einträge, deren Notiz 25 m, Freistil ohne Neoprenanzug und offizielles Wettkampfergebnis belegt. Alle übrigen (auch ohne Notiz, Freiwasser, Neoprenanzug): nein."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur für ausdrücklich als offizielle Wettkampfzeit auf der 25-m-Bahn gekennzeichnete Einträge; nie für Trainings- oder Testzeiten, nie für die 50-m-Bahn",
+      "Als Wettkampfwerte europäischer Vereins- und Leistungsschwimmender (LEN-Datenbank 2003–2019) beschriften, nicht als Bevölkerungsnorm",
+      "Querschnitt und Längsschnitt sind verschiedene Kollektive: nie mischen, mitteln oder nahtlos wechseln. Standard = Querschnitt; Längsschnitt nur gesondert als «Schwimmende, die mit 21–26 Jahren noch aktiv waren»",
+      "Richtung: P99 = schnellste Zeit, P1 = langsamste. «P80» heisst schneller als etwa 80 % der Vergleichsgruppe",
+      "Vergleichsbasis sind Jahresbestzeiten; ein einzelnes Rennen fällt eher zu tief aus – Hinweis anzeigen",
+      "Alter nur im Bereich der Tabelle, 21–26 als eine Gruppe; ausserhalb keine Einordnung und keine Fortschreibung. Altersbildung vermutlich nach Jahrgang (aus der Diskussion erschlossen, Stichtag nicht angegeben)",
+      "Anzeige auf P5–P95 begrenzen («unter P5» / «über P95»), da n je Zelle fehlt",
+      "Quellenangabe mit CC BY 4.0 und Hinweis auf Auswahl und Rundung"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Selbst an der XLSX geprüft: alle Werte der CSV neu gegen das jeweilige Blatt gelesen (keine Abweichung; Lage, Strecke, Geschlecht, Alter und Kollektiv stimmen). Zuordnung unabhängig belegt: aus den 200-m-Blättern derselben Datei alle 48 Mittelwerte der Artikel-Tabellen 1 und 2 (Geschlecht × Altersgruppe × Quer/Längs × Perzentilband) auf 0,01 s nachgerechnet; Blattnamen je Lage gegen die Abbildungen in Supplementary Information 2 (Achsentitel, Wertebereich) abgeglichen. Alle 99 Perzentile streng monoton, C99 = kürzeste Zeit; Perzentile aus λ, μ, σ der Datei reproduziert (max. 0,02 % Abweichung). Geändert: Autorschaft berichtigt (die Erstlesung nannte die Autorschaft der Langbahn-Arbeit); Zeitmessverfahren und Startart nicht mehr als Quellenangabe dargestellt, Lizenzbeleg präzisiert, Kollektive getrennt beschrieben, Randperzentile begrenzt. Aus der gemeinsamen Datei swim_freistil__wettkampf_kurzbahn.csv herausgelöst (600 Zeilen nach Strecke getrennt).",
+     "werte_anzahl": 600
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Born DP, Lomax I, Rüeger E, Romann M (2022). Normative data and percentile curves for long-term athlete development in swimming. J Sci Med Sport 25:266–271 (Langbahn)",
+     "doi": "10.1016/j.jsams.2021.10.002",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "gelesen": "nein",
+     "bemerkung": "Langbahn-Gegenstück; Lizenz verhindert Übernahme, nur Verweis."
+    },
+    {
+     "zitat": "Scott BE, Burden R, Dekerle J (2024). J Hum Kinet 90:239–251",
+     "doi": "10.5114/jhk/170882",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "400 m Kraul, n = 10, 25-m-Bahn, Startart nicht angegeben: nur Wiederholbarkeit, kein Fremdvergleich."
+    }
+   ],
+   "empfehlung": "Variante «offizielle Wettkampfzeit, 25 m» mit den Querschnitt-Perzentilen; Bahnlänge und Wettkampfmerkmal als feste Felder ergänzen. Abstimmung mit der Sitzung der Gruppe B nötig."
+  },
+  {
+   "slug": "swim_50m",
+   "gruppe": "Zusatz",
+   "status": "variante_moeglich",
+   "kurzbefund": "Born u. a. 2022 (CC BY 4.0) liefert für 50 m Freistil Perzentile je Geschlecht und Alter (10–20, 21–26 Jahre), getrennt nach Quer- und Längsschnitt. Es sind Jahresbestzeiten aus offiziellen Wettkämpfen auf der 25-m-Bahn. Die App nennt das offizielle Wettkampfergebnis zwar in der Vorschrift, erfasst es und die Bahnlänge aber nicht; deshalb nicht schon heute nutzbar. Der Test gehört zur Sitzung der Gruppe B; dieser Eintrag ergänzt nur die Schwimmquelle.",
+   "offene_angabe": null,
+   "varianten": [
+    {
+     "id": "swim_50m__wettkampf_kurzbahn",
+     "name": "Offizielle Wettkampfzeit 50 m Freistil, Kurzbahn 25 m (Jahresbestzeit, Altersperzentile)",
+     "status": "variante_moeglich",
+     "protokoll": {
+      "geraet": "25-m-Becken; Rennzeiten aus der öffentlichen LEN-Datenbank (Zeitmessverfahren im Artikel nicht angegeben)",
+      "ausgangsstellung": "Startsprung vom Block (nach Wettkampfregel; im Artikel nicht beschrieben)",
+      "ablauf": "Offizieller Wettkampf; ausgewertet wird die Jahresbestzeit je Person und Disziplin",
+      "last_strecke_zeit": "50 m Freistil",
+      "versuche_pause": "Jahresbestzeit; Zahl der Starts nicht angegeben",
+      "wertung": "Perzentil nach dem LMS-Verfahren je Geschlecht und Altersstufe; P99 = schnellste, P1 = langsamste Zeit. Zwei getrennte Kollektive: Querschnitt (alle) und Längsschnitt (nur mit 21–26 J. noch Aktive)",
+      "abbruch": "nicht angegeben; Zeiten langsamer als 3 SD ausgeschlossen",
+      "einheit": "s"
+     },
+     "protokoll_fundstelle": "Methods (Sample; Data collection/analysis); Werte: Supplementary Information 1 (XLSX)",
+     "abweichung_app": [
+      "App lässt Testzeit und Wettkampfergebnis zu («im Wettkampf offizielles Ergebnis»), speichert den Unterschied aber nicht",
+      "App: 25- oder 50-m-Becken laut Vorschrift, kein Feld für die Bahnlänge; Quelle nur 25 m",
+      "App: «standardisiert starten» ohne feste Startart; Wettkampfstart nach Regel (im Artikel nicht beschrieben)",
+      "App: Stoppuhr oder Zeitmessanlage; Quelle: Wettkampfergebnisse",
+      "App: bis zwei Versuche im Testsetting; Quelle: Jahresbestzeit"
+     ],
+     "umsetzbar": true,
+     "app_bedarf": "Merkmal «offizielle Wettkampfzeit», Bahnlänge 25 m als festes Feld, Wettkampfdatum, Geburtsdatum, Geschlecht",
+     "quelle": {
+      "zitat": "Born DP, Rüeger E, Beaven CM, Romann M (2022). Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers. Sci Rep 12:10292",
+      "doi": "10.1038/s41598-022-13837-3",
+      "pmid": "35717501",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext im Volltext (PMC9206680): CC BY 4.0; Material im Artikel eingeschlossen, soweit keine abweichende Kreditzeile. Der Ergebnisteil nennt die Tabellen ausdrücklich als «Supplementary Material» des Artikels; XLSX (Blätter, Zellkommentare, Dateieigenschaften) ohne eigenen Lizenz- oder Copyright-Vermerk. Der Lizenztext nennt das Zusatzmaterial nicht wörtlich. Crossref, OpenAlex und Europe PMC: CC BY",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Rücknahme oder Korrektur in Crossref, OpenAlex und Europe PMC"
+     },
+     "population": {
+      "beschreibung": "Wettkampfschwimmende der LEN-Datenbank, Kurzbahn 2003–2019. Querschnitt: 15 928 723 Jahresbestzeiten über alle 34 Disziplinen. Längsschnitt: 262 071 Jahresbestzeiten; nur Schwimmende, die 2019 im Alter 21–26 starteten (n = 8205) und mindestens zwei Jahresbestzeiten hatten. n je Disziplin und Alter nicht angegeben. Keine Zufallsstichprobe",
+      "n": null,
+      "alter": "10–20 in Einzeljahren, 21–26 zusammengefasst",
+      "geschlecht": "m/w getrennt",
+      "land": "Europa (LEN)"
+     },
+     "referenzart": "perzentile",
+     "werte_fundstelle": "Supplementary Information 1 (MOESM1, XLSX), Blätter M_FR_50_cross, M_FR_50_long, F_FR_50_cross, F_FR_50_long; Spalten C1…C99 (Sekunden)",
+     "werte_csv": "swim_50m__wettkampf_kurzbahn.csv",
+     "quellenfehler": [
+      "n je Disziplin, Geschlecht und Altersstufe nicht angegeben; nur Gesamtzahlen. Randperzentile (P1, P99), besonders im Längsschnitt der Frauen, daher unsicher",
+      "Zeiten langsamer als 3 SD wurden vor der Berechnung ausgeschlossen (968 770, 3,06 %)",
+      "Das Rechenbeispiel im Artikel (200 m Freistil, 2:22,00: P90 mit 12 J., P68 mit 13 J.) trifft nur auf die Längsschnitt-Tabelle zu; der Artikel sagt das nicht dazu. Im Querschnitt ergibt dieselbe Zeit rund P96 und P83",
+      "Median im Alter 21–26 teils langsamer als mit 20 Jahren (im Artikel für mittlere und niedrige Perzentile beschrieben); kein Lesefehler"
+     ],
+     "vergleichbarkeit_alt": {
+      "vergleichbar": "bedingt",
+      "begruendung": "Eigenvergleich: bisherige Messungen gelten weiter, sofern Bahnlänge und Startart gleich waren. Fremdvergleich: nur Einträge, bei denen offizielles Wettkampfergebnis UND 25-m-Bahn nachträglich bestätigt werden; beides ist heute kein Feld. Alle übrigen alten Einträge: nein."
+     },
+     "einbau": "referenz",
+     "einbau_auflagen": [
+      "Nur für ausdrücklich als offizielle Wettkampfzeit auf der 25-m-Bahn gekennzeichnete Einträge; nie für Trainings- oder Testzeiten, nie für die 50-m-Bahn",
+      "Als Wettkampfwerte europäischer Vereins- und Leistungsschwimmender (LEN-Datenbank 2003–2019) beschriften, nicht als Bevölkerungsnorm",
+      "Querschnitt und Längsschnitt sind verschiedene Kollektive: nie mischen, mitteln oder nahtlos wechseln. Standard = Querschnitt; Längsschnitt nur gesondert als «Schwimmende, die mit 21–26 Jahren noch aktiv waren»",
+      "Richtung: P99 = schnellste Zeit, P1 = langsamste. «P80» heisst schneller als etwa 80 % der Vergleichsgruppe",
+      "Vergleichsbasis sind Jahresbestzeiten; ein einzelnes Rennen fällt eher zu tief aus – Hinweis anzeigen",
+      "Alter nur im Bereich der Tabelle, 21–26 als eine Gruppe; ausserhalb keine Einordnung und keine Fortschreibung. Altersbildung vermutlich nach Jahrgang (aus der Diskussion erschlossen, Stichtag nicht angegeben)",
+      "Anzeige auf P5–P95 begrenzen («unter P5» / «über P95»), da n je Zelle fehlt",
+      "Quellenangabe mit CC BY 4.0 und Hinweis auf Auswahl und Rundung"
+     ],
+     "lesestand": "zwei",
+     "pruefnotiz": "Selbst an der XLSX geprüft: alle Werte der CSV neu gegen das jeweilige Blatt gelesen (keine Abweichung; Lage, Strecke, Geschlecht, Alter und Kollektiv stimmen). Zuordnung unabhängig belegt: aus den 200-m-Blättern derselben Datei alle 48 Mittelwerte der Artikel-Tabellen 1 und 2 (Geschlecht × Altersgruppe × Quer/Längs × Perzentilband) auf 0,01 s nachgerechnet; Blattnamen je Lage gegen die Abbildungen in Supplementary Information 2 (Achsentitel, Wertebereich) abgeglichen. Alle 99 Perzentile streng monoton, C99 = kürzeste Zeit; Perzentile aus λ, μ, σ der Datei reproduziert (max. 0,02 % Abweichung). Geändert: Autorschaft berichtigt (die Erstlesung nannte die Autorschaft der Langbahn-Arbeit); Zeitmessverfahren und Startart nicht mehr als Quellenangabe dargestellt, Lizenzbeleg präzisiert, Kollektive getrennt beschrieben, Randperzentile begrenzt. Aus der gemeinsamen Datei swim_freistil__wettkampf_kurzbahn.csv herausgelöst (720 Zeilen nach Strecke getrennt).",
+     "werte_anzahl": 720
+    }
+   ],
+   "weitere_quellen": [
+    {
+     "zitat": "Born DP, Lomax I, Rüeger E, Romann M (2022). Normative data and percentile curves for long-term athlete development in swimming. J Sci Med Sport 25:266–271 (Langbahn)",
+     "doi": "10.1016/j.jsams.2021.10.002",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "gelesen": "nein",
+     "bemerkung": "Langbahn-Gegenstück; Lizenz verhindert Übernahme, nur Verweis."
+    },
+    {
+     "zitat": "Born u. a. (2022), dieselbe Datei: Blätter M_/F_FR_100_cross und _long",
+     "doi": "10.1038/s41598-022-13837-3",
+     "lizenz": "CC BY 4.0",
+     "gelesen": "voll",
+     "bemerkung": "100 m Freistil (swim_100m) ist in der XLSX vorhanden, war aber in keiner der beiden Lesungen enthalten; darum keine CSV. Für swim_100m wären zwei Lesungen nachzuholen."
+    }
+   ],
+   "empfehlung": "Variante «offizielle Wettkampfzeit, 25 m» mit den Querschnitt-Perzentilen; Bahnlänge und Wettkampfmerkmal als feste Felder ergänzen. Abstimmung mit der Sitzung der Gruppe B nötig."
+  }
+ ]
+}
