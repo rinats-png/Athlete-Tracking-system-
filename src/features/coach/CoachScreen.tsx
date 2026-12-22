@@ -45,9 +45,9 @@ export function CoachScreen() {
           <CoachLimitLine />
           <AddAthleteButton className="mb-3 w-full sm:w-auto" />
           {/* Werkzeuge: alle sichtbar, keine seitlich versteckten (Audit 16). */}
-          <nav aria-label={t('coachDash.title')} className="mb-3 grid gap-2 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap">
+          <nav aria-label={t('coachDash.title')} className="mb-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {TOOLS.map(([to, key]) => (
-              <Button key={to} asChild variant="outline" size="sm" className="min-w-0 hyphens-auto">
+              <Button key={to} asChild variant="outline" size="sm" className="min-w-0 hyphens-auto [overflow-wrap:anywhere] max-[359px]:rounded-[14px] max-[359px]:px-2 max-[359px]:text-[13px]">
                 <Link to={to}>{t(key)}</Link>
               </Button>
             ))}

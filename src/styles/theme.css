@@ -1442,14 +1442,18 @@ input[type='checkbox'] {
 }
 
 /* Breite Tabellen (Audit 16): ein weicher Schatten am Rand zeigt, dass es
-   seitlich weitergeht. Die Deckflächen laufen mit dem Inhalt (local) und
-   verdecken den Schatten, sobald das Ende erreicht ist. */
+   seitlich weitergeht (gesetzt von ScrollRegion). Ohne Deckfläche in einer
+   Flächenfarbe; die unteren Ecken erben die Kartenrundung. */
 .scroll-hint {
   --scroll-shade: rgb(var(--shadow-hue) / 0.22);
+  --shade-left: transparent;
+  --shade-right: transparent;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
   background:
-    linear-gradient(to right, var(--surface) 40%, transparent) left / 48px 100% no-repeat local,
-    linear-gradient(to left, var(--surface) 40%, transparent) right / 48px 100% no-repeat local,
-    radial-gradient(farthest-side at left, var(--scroll-shade), transparent) left / 16px 100% no-repeat scroll,
-    radial-gradient(farthest-side at right, var(--scroll-shade), transparent) right / 16px 100% no-repeat scroll;
+    radial-gradient(farthest-side at left, var(--shade-left), transparent) left / 16px 100% no-repeat,
+    radial-gradient(farthest-side at right, var(--shade-right), transparent) right / 16px 100% no-repeat;
 }
+.scroll-hint[data-more-left] { --shade-left: var(--scroll-shade); }
+.scroll-hint[data-more-right] { --shade-right: var(--scroll-shade); }
 @media print { .scroll-hint { background: none; padding-inline: 0; } }

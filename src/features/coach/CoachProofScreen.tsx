@@ -65,7 +65,7 @@ export function CoachProofScreen() {
             <Stat label={t('coachDash.proof.withinNoise')} value={String(proof.totalWithinNoise)} />
             <Stat
               label={t('coachDash.proof.medianGain')}
-              value={proof.medianGainPercent == null ? '—' : `+${formatNumber(proof.medianGainPercent, locale, 1)} %`}
+              value={proof.medianGainPercent == null ? '—' : `+${formatNumber(proof.medianGainPercent, locale, 1)}\u00a0%`}
             />
           </div>
 

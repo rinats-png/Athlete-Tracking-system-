@@ -219,7 +219,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                   </p>
 
                   {confirmDelete === athlete.id && (
-                    <div className="mt-2 border-l-2 border-critical bg-critical/10 px-3 py-2">
+                    <div className="mt-2 rounded-[14px] bg-critical/10 px-3 py-2">
                       <p className="text-[12px] leading-snug text-ink-secondary">
                         {t('coach.deleteHint', {
                           count: athlete.results.length,

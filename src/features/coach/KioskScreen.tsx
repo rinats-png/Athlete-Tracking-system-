@@ -152,7 +152,7 @@ export function KioskScreen() {
         <div className="space-y-3" data-testid="kiosk-setup">
           <label className="block">
             <span className="label-tag">{t('table.test')}</span>
-            <select className="mt-1 min-h-14 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]" value={slug} disabled={!isDay(day)} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
+            <select className="mt-1 h-14 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px] w-full" value={slug} disabled={!isDay(day)} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
               <option value="">{t('group.chooseTest')}</option>
               {TEST_CATALOG.filter((e) => kioskSupported(e.slug)).map((e) => (
                 <option key={e.slug} value={e.slug}>{pick(e.name, locale)}</option>
@@ -161,7 +161,7 @@ export function KioskScreen() {
           </label>
           <label className="block">
             <span className="label-tag">{t('group.day')}</span>
-            <input type="date" className="mt-1 min-h-14 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]" value={day} onChange={(e) => setDay(e.target.value)} />
+            <input type="date" className="mt-1 h-14 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px] w-full" value={day} onChange={(e) => setDay(e.target.value)} />
             {!isDay(day) && <span role="alert" className="mt-1 block text-[13px] text-critical">{t('validation.date')}</span>}
           </label>
           <p className="text-[12px] text-ink-muted">{t('kiosk.supportedNote')}</p>
@@ -286,7 +286,7 @@ export function KioskScreen() {
                           aria-invalid={issues.length > 0 || undefined}
                           aria-describedby={issues.length > 0 ? `kiosk-fehler-${i + 1}` : undefined}
                           onChange={(e) => setFields((cur) => cur.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))}
-                          className={cn('min-h-16 w-full min-w-0 flex-1 rounded-[14px] border border-line bg-surface px-4 text-[30px] readout', invalid && 'line-through opacity-60')}
+                          className={cn('min-h-16 w-full min-w-0 flex-1 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[30px] readout', invalid && 'line-through opacity-60')}
                           data-testid={`kiosk-input-${i + 1}`}
                         />
                         <button

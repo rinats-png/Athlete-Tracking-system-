@@ -81,15 +81,16 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
       <Panel>
         <PanelHeader title={t('testDay.stations')} note={t('testDay.reportHint')} />
         <ScrollRegion label={t('testDay.stations')}>
-          <table className="report-table w-full min-w-[620px] border-collapse text-[13px]">
-            <thead>
-              <tr className="border-b border-line text-left">
+          {/* Schmal stehen Station, Namen und Werte untereinander statt in sieben Spalten. */}
+          <table role="table" className="report-table w-full border-collapse text-[13px] max-sm:block sm:min-w-[620px]">
+            <thead role="rowgroup" className="max-sm:sr-only">
+              <tr role="row" className="border-b border-line text-left">
                 {['testDay.stations', 'testDay.progress', 'testDay.skippedState', 'testDay.openState', 'group.median', 'group.best', 'group.worst'].map((key) => (
-                  <th key={key} scope="col" className="label-tag px-3 py-2 font-semibold">{t(key)}</th>
+                  <th key={key} role="columnheader" scope="col" className="label-tag px-3 py-2 font-semibold">{t(key)}</th>
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup" className="max-sm:block">
               {progressOf(shownDay, athletes).map((station) => {
                 const test = getTest(station.slug)
                 const by = (state: string) => present.filter((a) => stationState(day, a, station.slug) === state)
@@ -97,22 +98,23 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
                 const open = by('open')
                 const stats = groupStats(present.filter((a) => !skipped.includes(a)), station.slug, day.plannedOn)
                 return (
-                  <tr key={station.slug} className="border-b border-line/60 align-top" data-testid={`report-station-${station.slug}`}>
-                    <th scope="row" className="px-3 py-2 text-left font-medium">
+                  <tr key={station.slug} role="row" className="border-b border-line/60 align-top max-sm:grid max-sm:grid-cols-3 max-sm:px-2.5 max-sm:py-2" data-testid={`report-station-${station.slug}`}>
+                    <th role="rowheader" scope="row" className="px-3 py-2 text-left font-medium max-sm:col-span-3 max-sm:border-0! max-sm:px-0! max-sm:text-[15px]! max-sm:font-bold! max-sm:text-ink!">
                       {pick(test?.name, locale) ?? station.slug}
                       {test && <span className="text-ink-muted"> · {test.primaryUnit}</span>}
                     </th>
-                    <td className="readout px-3 py-2">{t('testDay.progressOf', { measured: station.measured, planned: station.planned })}</td>
-                    <td className="px-3 py-2">{skipped.length === 0 ? '—' : `${skipped.length}: ${names(skipped)}`}</td>
-                    <td className="px-3 py-2">{open.length === 0 ? '—' : `${open.length}: ${names(open)}`}</td>
-                    <td className="readout px-3 py-2">
+                    <td role="cell" className="readout px-3 py-2 max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.progress')}</Label>{t('testDay.progressOf', { measured: station.measured, planned: station.planned })}</td>
+                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.skippedState')}</Label>{skipped.length === 0 ? '—' : `${skipped.length}: ${names(skipped)}`}</td>
+                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.openState')}</Label>{open.length === 0 ? '—' : `${open.length}: ${names(open)}`}</td>
+                    <td role="cell" className="readout px-3 py-2 max-sm:border-0! max-sm:p-0! max-sm:py-1!">
+                      <Label>{t('group.median')}</Label>
                       {num(stats.median)}
                       {stats.otherMethod > 0 && (
                         <span className="block font-sans text-[11px] font-normal text-ink-muted">{t('group.otherMethod')}: {stats.otherMethod}</span>
                       )}
                     </td>
-                    <td className="readout px-3 py-2">{num(stats.best)}</td>
-                    <td className="readout px-3 py-2">{num(stats.worst)}</td>
+                    <td role="cell" className="readout px-3 py-2 max-sm:border-0! max-sm:p-0! max-sm:py-1!"><Label>{t('group.best')}</Label>{num(stats.best)}</td>
+                    <td role="cell" className="readout px-3 py-2 max-sm:border-0! max-sm:p-0! max-sm:py-1!"><Label>{t('group.worst')}</Label>{num(stats.worst)}</td>
                   </tr>
                 )
               })}
@@ -122,4 +124,9 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
       </Panel>
     </>
   )
+}
+
+/** Spaltenname an der Zelle, wo die Kopfzeile schmal nicht sichtbar ist. */
+function Label({ children }: { children: string }) {
+  return <span aria-hidden className="label-tag block font-sans sm:hidden">{children}</span>
 }

@@ -149,9 +149,9 @@ export function GroupTestScreen() {
     clearEntries()
   }
 
-  // Kennung als Brotkrumen: Organisation, gemeinsame Sportart, Termin.
+  // Kennung als Brotkrumen: Organisation (falls gesetzt), gemeinsame Sportart, Termin.
   const sports = new Set(active.map((a) => a.profile.disciplineId).filter(Boolean))
-  const crumbs = [data.branding.organisation || t('coachDash.title'), sports.size === 1 ? sportName([...sports][0]!) : '', isDay(day) ? formatDate(`${day}T12:00:00Z`, locale) : ''].filter(Boolean).join(' / ')
+  const crumbs = [data.branding.organisation, sports.size === 1 ? sportName([...sports][0]!) : '', isDay(day) ? formatDate(`${day}T12:00:00Z`, locale) : ''].filter(Boolean).join(' / ')
   const measured = test ? active.filter((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length : 0
   const openCount = active.filter((a) => !skipped.has(a.id) && !a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)).length
   const entering = test && active.length > 0 && written == null
