@@ -3,19 +3,25 @@ import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Check, Printer } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Printer } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { RowThumb } from '@/components/ui/Row'
+import { testThumbImage } from '@/data/testImages'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
-import { attendanceOf, isComplete, MAX_PARTICIPANTS, progressOf, roundWindow, runPlan, stationForGroup, withAttendance } from '@/domain/testDay'
+import { attendanceOf, isComplete, MAX_PARTICIPANTS, progressOf, roundWindow, runPlan, stationForGroup, stationState, withAttendance } from '@/domain/testDay'
 import { ScrollRegion } from './ScrollRegion'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { StationResults } from './StationResults'
+import { StationProgress } from './StationProgress'
+import { StationEntryCard } from './StationEntryCard'
+import { useStationSave } from './useStationSave'
+import { useSportName } from './RosterFilter'
 import { kioskSupported } from '@/domain/kiosk'
 import { procedureFor } from '@/data/testProcedure'
 import { formatDate } from '@/lib/format'
@@ -27,6 +33,7 @@ import { pick } from '@/i18n/pick'
 const NAMES_OPEN = 8
 /** Anwesenheit je Seite. */
 const PAGE = 60
+const STATION_LINK = 'inline-flex min-h-11 min-w-11 items-center text-[13px] font-semibold text-accent-text underline-offset-4 hover:underline'
 
 /**
  * Ein Testtag in der Durchführung.
@@ -44,7 +51,9 @@ export function TestDayDetailScreen() {
   const { id = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, testDays, saveTestDay, deleteTestDay } = useAppData()
+  const { role, athletes, testDays, saveTestDay, deleteTestDay, data } = useAppData()
+  const sportName = useSportName()
+  const stationSave = useStationSave()
 
   const day = testDays.find((d) => d.id === id) ?? null
   // Wer inzwischen gelöscht wurde, steht sonst als «ohne Namen» im Laufplan.
@@ -56,7 +65,11 @@ export function TestDayDetailScreen() {
   const progress = useMemo(() => (day ? progressOf(day, athletes) : []), [day, athletes])
 
   const nameOf = useAthleteNames()
-  const [openStation, setOpenStation] = useState<string | null>(null)
+  const [chosenStation, setStation] = useState<string | null>(null)
+  const [chosenPerson, setPerson] = useState<string | null>(null)
+  /** Messverfahren gilt je Station; ohne Wahl bleibt es unbekannt. */
+  const [methods, setMethods] = useState<Record<string, string | null>>({})
+  const [saved, setSaved] = useState('')
 
   // Team plus alle, die schon eingetragen sind (auch inzwischen Archivierte).
   const invitable = athletes.filter((a) => day?.athleteIds.includes(a.id) || day?.absentIds.includes(a.id) || teamRoster([a]).length > 0)
@@ -75,22 +88,175 @@ export function TestDayDetailScreen() {
     )
   }
 
+  const isDone = (slug: string) => {
+    const p = progress.find((x) => x.slug === slug)
+    return p != null && p.planned + p.skipped > 0 && p.measured === p.planned
+  }
+  const current = plan.stations.find((x) => x.slug === chosenStation) ?? plan.stations.find((x) => !isDone(x.slug)) ?? plan.stations[0]
+  const test = current ? getTest(current.slug) : undefined
+  const counts = progress.find((p) => p.slug === current?.slug)
+  const openPeople = current ? present.filter((a) => stationState(day, a, current.slug) === 'open') : []
+  const person = openPeople.find((a) => a.id === chosenPerson) ?? openPeople[0] ?? null
+  const numberOf = (id: string) => `#${String(day.athleteIds.indexOf(id) + 1).padStart(2, '0')}`
+  // Kennung als Brotkrumen: Organisation, gemeinsame Sportart, Termin.
+  const sports = new Set(present.map((a) => a.profile.disciplineId).filter(Boolean))
+  const crumbs = [data.branding.organisation, sports.size === 1 ? sportName([...sports][0]!) : '', formatDate(day.plannedOn, locale)].filter(Boolean).join(' / ')
+  const label = (slug: string) => pick(getTest(slug)?.shortName, locale) ?? slug
+  const choose = (slug: string) => {
+    setStation(slug)
+    setPerson(null)
+    setSaved('')
+  }
+
+  const saveValue = (value: number) => {
+    if (!test || !person) return
+    const written = stationSave.save([person], test, day.plannedOn, { [person.id]: value }, day, methods[test.slug] ?? null)
+    if (written === 0) return
+    setSaved(t('testDay.savedFor', { name: nameOf(person.id) }))
+    // Weiter in der Reihenfolge der Meldeliste.
+    const at = openPeople.indexOf(person)
+    setPerson((openPeople[at + 1] ?? openPeople.find((a) => a !== person))?.id ?? null)
+  }
+
   return (
     <>
       <div className="no-print">
         <BackLink />
       </div>
       <ScreenHeader
-        eyebrow={formatDate(day.plannedOn, locale)}
+        eyebrow={crumbs}
         title={day.title || t('testDay.title')}
         intro={t('testDay.duration', { minutes: plan.totalMinutes })}
         action={
-          <Button variant="primary" className="no-print" onClick={() => window.print()}>
-            <Printer size={14} aria-hidden />
-            {t('testDay.sheets')}
-          </Button>
+          <>
+            <Button asChild variant="primary" size="lg" className="no-print w-full sm:w-auto">
+              <Link to={`/trainer/gruppenbericht?testtag=${day.id}`} data-testid="testday-report">
+                {t('testDay.report')}
+                <ArrowRight size={18} aria-hidden />
+              </Link>
+            </Button>
+            <Button variant="ghost" className="no-print w-full sm:w-auto" onClick={() => window.print()}>
+              <Printer size={14} aria-hidden />
+              {t('testDay.sheets')}
+            </Button>
+          </>
         }
       />
+
+      {/* --- Durchführung: Eingabe zuerst (Telefon), breit zweispaltig ---- */}
+      {current && test && (
+        <div className="no-print mb-6 grid gap-3 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-5">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+            {person ? (
+              <StationEntryCard
+                key={`${current.slug}-${person.id}`}
+                number={numberOf(person.id)}
+                name={nameOf(person.id)}
+                stationLabel={`${t('testDay.stationN', { n: current.number })} · ${label(current.slug)}`}
+                test={test}
+                blocked={stationSave.blocked(person)}
+                method={methods[current.slug] ?? null}
+                onMethod={(m) => setMethods((all) => ({ ...all, [current.slug]: m }))}
+                onSave={saveValue}
+                onAbsent={person.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => saveTestDay(withAttendance(day, person.id, 'absent'))}
+              />
+            ) : (
+              <div className="deep-card p-5 sm:p-6" data-testid="station-entry-done">
+                <p className="eyebrow">{t('testDay.stationN', { n: current.number })}</p>
+                <p className="mt-2 text-[22px] leading-tight font-bold">{t(present.length === 0 ? 'group.noAthletes' : 'testDay.noneOpen')}</p>
+              </div>
+            )}
+            <p role="status" className="mt-2 min-h-5 text-[13px] text-accent-text">{saved}</p>
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <Panel className="p-[18px]" data-testid="station-card">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <h2 className="section-title min-w-0">{t('testDay.stationN', { n: current.number })} · {label(current.slug)}</h2>
+                {plan.stations.length > 1 && (
+                  <label className="relative inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-accent-text focus-within:outline-3 focus-within:outline-[var(--focus)]">
+                    <span aria-hidden>{t('testDay.switchStation')}</span>
+                    <ChevronDown size={16} aria-hidden />
+                    <select aria-label={t('testDay.switchStation')} value={current.slug} onChange={(e) => choose(e.target.value)} className="absolute inset-0 w-full cursor-pointer text-[16px] opacity-0" data-testid="station-switch">
+                      {plan.stations.map((x) => (
+                        <option key={x.slug} value={x.slug}>{x.number} · {label(x.slug)}</option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+              </div>
+              <p className="mt-1 mb-4 text-[13px] leading-snug text-ink-secondary">
+                {[pick(test.name, locale), pick(test.equipment, locale), t('coach.filter.people', { count: present.length })].join(' · ')}
+              </p>
+              <StationProgress
+                measured={counts?.measured ?? 0}
+                open={(counts?.planned ?? 0) - (counts?.measured ?? 0)}
+                skipped={counts?.skipped ?? 0}
+                absent={absentCount}
+              />
+            </Panel>
+
+            <Panel className="p-[18px]">
+              <h2 className="section-title">{t('testDay.results')}</h2>
+              <StationResults
+                key={current.slug}
+                athletes={invitable}
+                testSlug={current.slug}
+                day={day.plannedOn}
+                testDay={day}
+                selectedId={person?.id}
+                onEnter={(id) => {
+                  setPerson(id)
+                  setSaved('')
+                  requestAnimationFrame(() => document.querySelector('[data-testid="station-entry"]')?.scrollIntoView({ block: 'nearest' }))
+                }}
+              />
+            </Panel>
+          </div>
+
+          <Panel className="min-w-0 p-[18px] lg:col-start-2 lg:row-start-2">
+            <h2 className="section-title">{t('testDay.stations')}</h2>
+            <ul className="mt-2 divide-y divide-line">
+              {plan.stations.map((station) => {
+                const state = progress.find((p) => p.slug === station.slug)
+                const done = isDone(station.slug)
+                const active = station.slug === current.slug
+                return (
+                  <li key={station.slug} className="py-2">
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => choose(station.slug)}
+                      data-testid={`station-toggle-${station.slug}`}
+                      className={`flex min-h-14 w-full items-center gap-3 rounded-[18px] p-1.5 text-left ${active ? 'bg-accent-quiet' : 'hover:bg-surface-sunken'}`}
+                    >
+                      <RowThumb image={testThumbImage(station.slug)} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[15px] leading-snug font-semibold [overflow-wrap:anywhere] hyphens-auto">{pick(getTest(station.slug)?.name, locale) ?? station.slug}</span>
+                        <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">
+                          {t('testDay.progress')}: {t('testDay.progressOf', { measured: state?.measured ?? 0, planned: state?.planned ?? 0 })}
+                          {!!state?.skipped && ` · ${t('testDay.skippedCount', { count: state.skipped })}`}
+                        </span>
+                      </span>
+                      {done && <Check size={18} aria-hidden className="shrink-0 text-accent-text" />}
+                    </button>
+                    <div className="flex flex-wrap gap-x-4 px-1.5">
+                      {kioskSupported(station.slug) && (
+                        <Link to={`/trainer/kiosk?test=${station.slug}&tag=${day.plannedOn}&testtag=${day.id}`} data-testid={`kiosk-link-${station.slug}`} className={STATION_LINK}>
+                          {t('testDay.kiosk')}
+                        </Link>
+                      )}
+                      <Link to={`/trainer/gruppentest?test=${station.slug}&tag=${day.plannedOn}&testtag=${day.id}`} className={STATION_LINK}>
+                        {t('testDay.capture')}
+                      </Link>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          </Panel>
+        </div>
+      )}
 
       {/* --- Laufplan ------------------------------------------------- */}
       <Panel className="mb-4">
@@ -163,7 +329,7 @@ export function TestDayDetailScreen() {
               onChange={(e) =>
                 saveTestDay({ ...day, conditions: { ...day.conditions, surface: e.target.value } })
               }
-              className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+              className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
             />
           </label>
           <label className="text-[13px]">
@@ -182,7 +348,7 @@ export function TestDayDetailScreen() {
                   },
                 })
               }
-              className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+              className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
             />
           </label>
           <label className="text-[13px]">
@@ -193,7 +359,7 @@ export function TestDayDetailScreen() {
               onChange={(e) =>
                 saveTestDay({ ...day, conditions: { ...day.conditions, equipment: e.target.value } })
               }
-              className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+              className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
             />
           </label>
         </div>
@@ -220,7 +386,7 @@ export function TestDayDetailScreen() {
               // Wer an diesem Tag schon einen Wert hat, war da.
               const measured = athlete.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn)
               return (
-                <div key={athlete.id} className={`flex max-w-full items-stretch border ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}>
+                <div key={athlete.id} className={`flex max-w-full items-stretch overflow-hidden rounded-pill border ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}>
                   <label className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 px-3 text-[13px]">
                     <input
                       type="checkbox"
@@ -236,7 +402,7 @@ export function TestDayDetailScreen() {
                     aria-label={t('testDay.absentFor', { name: nameOf(athlete.id) })}
                     disabled={measured}
                     onClick={() => saveTestDay(withAttendance(day, athlete.id, attendance === 'absent' ? 'present' : 'absent'))}
-                    className={`min-h-11 border-l border-line px-2 text-[12px] disabled:opacity-40 ${attendance === 'absent' ? 'bg-warning/15 text-ink' : ''}`}
+                    className={`min-h-11 border-l border-line pr-3 pl-2 text-[12px] disabled:opacity-40 ${attendance === 'absent' ? 'bg-warning/15 text-ink' : ''}`}
                   >
                     {t('testDay.absent')}
                   </button>
@@ -248,90 +414,21 @@ export function TestDayDetailScreen() {
         </div>
       </Panel>
 
-      {/* --- Stationen mit Fortschritt --------------------------------- */}
-      <Panel className="mb-4 no-print">
-        <PanelHeader title={t('testDay.stations')} note={t('testDay.sheetsHint')} />
-        <ul className="divide-y divide-line">
-          {plan.stations.map((station) => {
-            const state = progress.find((p) => p.slug === station.slug)
-            const done = state != null && state.planned + state.skipped > 0 && state.measured === state.planned
-            const expanded = openStation === station.slug
-            return (
-              <li key={station.slug} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-                {/* Auf dem Telefon rutschen die Knöpfe unter den Namen, statt die Zeile zu sprengen. */}
-                <div className="min-w-0 flex-1 basis-48">
-                  <p className="text-[14px] font-medium">
-                    <span className="readout mr-2">{station.number}</span>
-                    {pick(getTest(station.slug)?.name, locale) ?? station.slug}
-                  </p>
-                  <p className="text-[12px] text-ink-muted">
-                    {t('testDay.progress')}:{' '}
-                    {t('testDay.progressOf', {
-                      measured: state?.measured ?? 0,
-                      planned: state?.planned ?? 0,
-                    })}
-                    {!!state?.skipped && ` · ${t('testDay.skippedCount', { count: state.skipped })}`}
-                  </p>
-                </div>
-                <div className="flex flex-wrap justify-end gap-2">
-                  <Button variant="ghost" size="sm" aria-expanded={expanded} onClick={() => setOpenStation(expanded ? null : station.slug)} data-testid={`station-toggle-${station.slug}`}>
-                    {t('testDay.values')}
-                  </Button>
-                  {kioskSupported(station.slug) && (
-                    <Button asChild variant="primary" size="sm">
-                      <Link to={`/trainer/kiosk?test=${station.slug}&tag=${day.plannedOn}&testtag=${day.id}`} data-testid={`kiosk-link-${station.slug}`}>
-                        {t('testDay.kiosk')}
-                      </Link>
-                    </Button>
-                  )}
-                  <Button asChild variant={done ? 'ghost' : 'outline'} size="sm">
-                    <Link to={`/trainer/gruppentest?test=${station.slug}&tag=${day.plannedOn}&testtag=${day.id}`}>
-                      {done && <Check size={14} aria-hidden />}
-                      {t('testDay.capture')}
-                    </Link>
-                  </Button>
-                </div>
-                {expanded && (
-                  <div className="basis-full">
-                    <StationResults athletes={present} testSlug={station.slug} day={day.plannedOn} testDay={day} />
-                  </div>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-        <div className="border-t border-line px-4 py-3">
-          <Button asChild variant="outline" size="sm">
-            <Link to={`/trainer/gruppenbericht?testtag=${day.id}`} data-testid="testday-report">{t('testDay.report')}</Link>
-          </Button>
-        </div>
-        <div className="border-t border-line px-4 py-3">
-          {day.completedAt ? (
-            <p className="text-[13px] text-ink-secondary">
-              {t('testDay.completed', { date: formatDate(day.completedAt, locale) })}
-            </p>
-          ) : (
-            <>
-              {!isComplete(day, athletes) && <p className="text-[12px] text-ink-muted">{t('testDay.incomplete')}</p>}
-              <Button
-                variant="primary"
-                size="sm"
-                className="mt-2"
-                onClick={() => saveTestDay({ ...day, completedAt: new Date().toISOString() })}
-              >
-                {t('testDay.complete')}
-              </Button>
-            </>
-          )}
-        </div>
-        <div className="border-t border-line px-4 py-3">
+      {/* --- Abschluss -------------------------------------------------- */}
+      <Panel className="mb-4 no-print p-[18px]">
+        {day.completedAt ? (
+          <p className="text-[14px] text-ink-secondary">{t('testDay.completed', { date: formatDate(day.completedAt, locale) })}</p>
+        ) : (
+          <>
+            {!isComplete(day, athletes) && <p className="text-[13px] text-ink-muted">{t('testDay.incomplete')}</p>}
+            <Button variant="outline" className="mt-2" onClick={() => saveTestDay({ ...day, completedAt: new Date().toISOString() })}>
+              {t('testDay.complete')}
+            </Button>
+          </>
+        )}
+        <div className="mt-4 border-t border-line pt-3">
           <p className="text-[12px] text-ink-muted">{t('testDay.deleteHint')}</p>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="mt-1 min-w-11 justify-center"
-            onClick={() => deleteTestDay(day.id)}
-          >
+          <Button variant="ghost" size="sm" className="mt-1 -ml-4 min-w-11" onClick={() => deleteTestDay(day.id)}>
             {t('testDay.delete')}
           </Button>
         </div>
