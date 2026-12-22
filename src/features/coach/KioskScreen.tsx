@@ -147,7 +147,7 @@ export function KioskScreen() {
         <div className="space-y-3" data-testid="kiosk-setup">
           <label className="block">
             <span className="label-tag">{t('table.test')}</span>
-            <select className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={slug} disabled={!isDay(day)} onChange={(e) => { setSlug(e.target.value); setMethod(null); setVariant({}) }} data-testid="kiosk-test">
+            <select className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={slug} disabled={!isDay(day)} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
               <option value="">{t('group.chooseTest')}</option>
               {TEST_CATALOG.filter((e) => kioskSupported(e.slug)).map((e) => (
                 <option key={e.slug} value={e.slug}>{pick(e.name, locale)}</option>
