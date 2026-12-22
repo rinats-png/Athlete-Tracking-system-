@@ -15,7 +15,7 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 |---|---|
 | 15 neue Fehler im Abgleich (F1–F4 in der Browserprüfung, Nr. 1–11 in `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`), davon 1 kritisch: Löschen während eines laufenden Abgleichs; Szenario 21 (Kontowechsel) rot | Entwicklung (läuft), danach neue unabhängige Prüfung und voller Echtlauf |
 | Rolle «Beides»: Trennung vom Teambestand und Pro-Funktionen im Trainertarif entschieden, noch nicht gebaut; rechtliche Prüfung bleibt nötig | Sitzung Supabase |
-| Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
+| Einbau der Messvarianten (Zweig `cloud/s-referenzen-abnahme`): neue unabhängige Abnahme | Sitzung Abnahme |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
 ## Stand 22.12. — Forschung Welle 2: Messvarianten (Zweig `cloud/s-wissenschaft-ad`)
@@ -24,12 +24,13 @@ Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtest
 
 | Was | Wartet auf |
 |---|---|
-| 19 Varianten als Referenz und 37 als Orientierung einbauen, jeweils mit den Auflagen im Eintrag | Sitzung Referenzen |
+| Messvarianten: 18 weitere Tests auf `cloud/s-referenzen-abnahme` eingebaut; Rest (Klimmzug mit Zusatzlast, Farmers Carry, Bronco, Laktatstufen u. a.) mit eigener Variante offen | Sitzung Referenzen |
+| Festlegungen der App ohne Quelle (SJFT ab 18 Jahren und Index ab 6,9; 3 Prozentpunkte, 3 % und 1 % als kleinste Veränderung): beibehalten oder streichen? Die 1 % beim e1RM liegen unter dem veröffentlichten Messfehler (Median 4,2 %). Liste in `docs/forschung/EINBAU.md` | Entscheidung des Nutzers |
+| Eigene Referenzdatenbank: ob überhaupt, Mindestzahlen, erster Test, Prüfperson und Budget (`docs/forschung/EIGENE-REFERENZDATENBANK.md` §14) | Entscheidung des Nutzers |
 | `taaa_test`: Die Quelle kennt keinen Punktwert. Umstellung auf Tritte je Intervall braucht eine Migration | Entscheidung des Nutzers |
 | NBA-Combine-Sprungwerte: Artikel CC BY, Nutzungsbedingungen der Datenquelle enger. Werte gesperrt | Entscheidung des Nutzers |
 | T-Test: Pauole 2000 und Negra 2017 sind nicht frei lesbar. Lesinski liegt bis dahin in `zurueckgestellt/` | Entscheidung des Nutzers über die Beschaffung |
 | CMJ mit Armschwung (Spanien): Artikel noch «in Press», vor der Freigabe mit der Endfassung abgleichen | Sitzung Referenzen |
-| Gewichtheben: aktuelle Gewichtsklassen der IWF vor dem Einbau prüfen | Sitzung Referenzen |
 | Dossier C06, T-Test Jungen 13 J.: P20 ist in der Quelle falsch gedruckt (11,96 statt 11,69 s); Dossier und Zweitlesung nachtragen | Sitzung Wissenschaft |
 | Dossier C19: Reliabilität des Mid-Thigh Pull stammt aus dem Abstract, Table 2 ist ungünstiger | Sitzung Wissenschaft |
 
@@ -112,7 +113,6 @@ Die eindeutigen Fälle sind berichtigt, die übrigen gelistet in [sprint/PROTOKO
 
 | Was | Wartet auf |
 |---|---|
-| Squat Jump (2 und 3 s), Griffkraft (sitzend/stehend), Schlagkraft nach Schlagart, Ausfallschritt-Zeit: als getrennte Varianten entschieden (22.12., 16:00) | Entwicklung (Sitzung Referenzen, läuft) |
 | Versuchstabelle behoben; früher mit Tabelle gespeicherte Ergebnisse der 14 Tests können ein falsches Feld tragen. Hinweis am Ergebnis in der App? | Nutzer |
 
 ## Stand 22.12. — Speicher der Videoanalyse

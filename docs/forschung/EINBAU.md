@@ -163,7 +163,7 @@ Orientierung statt Stufe: 40 bis 91 Personen je Gruppe, ein Land, Reife nicht er
 **Nicht eingebaut:** Standweitsprung Galicien (Iglesias-Soler et al. 2021). Für dieselbe Altersgruppe stünden sonst zwei
 Bevölkerungen mit verschiedenen Rängen nebeneinander; die deutsche Stichprobe ist gewichtet, die spanische nicht zufällig.
 
-### Gruppe C und Welle 2: weitere Tests (Stand 2026-12-22T21:00)
+### Gruppe C und Welle 2: weitere Tests (Stand 2026-12-22T22:00)
 
 Alle Quellen CC BY 4.0. Erstlesung ist die Dossiertabelle oder `welle2/`, dazu eine zweite, unabhängige Lesung (`blindlesung/`), bei vier
 Quellen eine dritte (`zweitlesung/`). Jede übernommene Zelle ist in allen vorhandenen Lesungen gleich, sonst bricht das Skript ab.
@@ -173,25 +173,37 @@ Quellen eine dritte (`zweitlesung/`). Jede übernommene Zelle ist in allen vorha
 | Beep-Test | Iglesias-Soler 2021 (DAFIS), Galicien, 10–18 J. | Quelle zählt volle Stufen, Perzentile sind geglättet | Messwert auf die volle Stufe abgerundet; Mädchen 18 J. ohne P5 | Orientierung |
 | Medizinballwurf sitzend | Ramos 2021, Basketball, Jungen 13–15 J. | Ballgewicht; 2 statt 3 Versuche | Vorgabe `ballKg = 2`; 16 J. (27 Personen) fehlt | Orientierung |
 | Standweitsprung | Nowak 2024, Fussballakademie, Jungen 12–16 J. | Messpunkt offen, 2 statt 3 Versuche, cm | Hinweis; cm in m | Orientierung |
-| Fran, Grace | Mangine 2018, CrossFit-Profile | selbst gemeldet; Frauenlast bei Fran 24,5 statt 30 kg | nur Gruppenmittel; Fran nur Männer; Alter ab 35 bis 59 angenommen | Mittelwert |
+| Fran, Grace | Mangine 2018, CrossFit-Profile | selbst gemeldet; Frauenlast bei Fran 24,5 statt 30 kg | Vorgabe «Last wie vorgeschrieben»; nur Gruppenmittel; Fran nur Männer; Alter ab 35 bis 59 angenommen; Klimmzugart offen, steht im Hinweis | Mittelwert |
 | Klimmzüge | Aandstad 2021, Musterung Norwegen, 17–21 J. | Griff offen | Vorgabe Obergriff; Balken statt Stange im Hinweis; Frauen erst ab P90 | Orientierung |
-| Sprungreichhöhe | Kjær 2016, Norwegen, ab 30 J. | Stand oder Anlauf offen | Vorgabe «aus dem Stand»; nur Quartile | Orientierung |
-| Modifizierter Liegestütz | Kjær 2016, Norwegen | Form und Zeit offen | Vorgabe 40 s gestreckt oder 40 s auf den Knien, getrennte Gruppen; Klassen unter 30 Personen fehlen | Orientierung |
+| Sprungreichhöhe | Kjær 2016, Norwegen, ab 30 J. | Stand oder Anlauf offen | Vorgabe «aus dem Stand»; nur Quartile, dazwischen der Bereich 25–75 statt eines Perzentils | Orientierung |
+| Modifizierter Liegestütz | Kjær 2016, Norwegen | Form und Zeit offen | Vorgabe 40 s gestreckt oder 40 s auf den Knien, getrennte Gruppen; Klassen unter 30 Personen fehlen; zwischen den Quartilen nur der Bereich 25–75 | Orientierung |
 | Squat Jump | Jiménez-Reyes 2018, Handball Elite, Fussball halbprofessionell, Männer | Haltezeit offen | Vorgabe 2 s, optisches Verfahren; Meter in cm (Spalte der Quelle falsch beschriftet) | Mittelwert |
-| 1000 m Lauf | Li 2023 (Schüler 13–18 J.), Yin 2025 (Studenten 18–24 J.), China, männlich | – | 18-Jährige sehen beide Gruppen, getrennt benannt | Mittelwert |
+| 1000 m Lauf | Li 2023 (Schüler 13–18 J.), Yin 2025 (Studenten 18–24 J.), China, männlich | Einordnung mit 18 Jahren | mit 18 gilt nur die Gruppe der Studenten; Schüler bis 17 (Annahme der App). Mittelalter der Studenten 19,4 Jahre im Hinweis | Mittelwert |
 | Rudern 2000 m | Podstawski 2022 (Zeit, Verein, 15–18 J.), Suszter 2026 (Watt, Elite, Männer) | Einheit Dezimalminuten, Dämpfer offen | in Sekunden umgerechnet; Verfahren Ergometer-Anzeige; Niveau verlangt; ab 19 bis 39 angenommen | Mittelwert |
 | Schwimmen 50, 100, 400 m Freistil, 100 m Rücken, Brust, Schmetterling | Born 2022, Europa, 10–26 J. | Bahnlänge; Wettkampf oder Test | Vorgaben 25-m-Bahn und Wettkampfzeit; nur Querschnitt; Quelle nutzt Jahresbestzeiten | Orientierung |
 | Unterarmstütz | Tremblay 2018 (CAPL), Kanada, 8–12 J. | Abbruchregel | Vorgabe «eine Korrektur erlaubt» | Orientierung |
-| Wingate 30 s | Nikolaidis 2018, Fussball, Griechenland, Männer | Bremslast | Vorgabe 7,5 %; 21 J. (28 Personen) fehlt; ab 22 bis 39 angenommen | Orientierung |
-| Griffkraft stehend | GenoFit 2021, Irland, 18–79 J. | Haltung; Kennzahl | Vorgabe stehend; neue Kennzahl «Mittel beider Hände» | Orientierung |
+| Wingate 30 s | Nikolaidis 2018, Fussball, Griechenland, Männer | Bremslast | Vorgabe 7,5 %; Bremsart im Hinweis, die App fragt sie nicht ab; 21 J. (28 Personen) fehlt; ab 22 bis 39 angenommen | Orientierung |
+| Griffkraft stehend, Arm gestreckt | Pratt 2021 (GenoFit), Irland, 18–79 J. | Haltung; Kennzahl | eigene Haltung «Stehend, Arm gestreckt»; neue Kennzahl «Mittel beider Hände» | Orientierung |
 
-Schwimmen gilt für die vier Beckendisziplinen, nicht für Freiwasser oder Triathlon. Alle Vorgaben sind Pflicht: ohne Angabe erscheint kein Vergleich, sondern der Grund.
+Schwimmen gilt für die vier Beckendisziplinen, nicht für Freiwasser oder Triathlon. Ob die Quelle das Alter nach Jahrgang zählt, nennt sie nicht (Hinweis am Vergleich).
+Die Angaben sind freiwillig; ohne sie erscheint kein Vergleich, sondern der Grund. Was die App nicht abfragt (Bremsart, Dämpfer, Klimmzugart bei Fran),
+steht nur als Hinweis am Vergleich.
 «Orientierung» heisst: Perzentil mit Hinweis, keine Stufe, kein Profil.
 
-### Griffkraft: an die Körperhaltung gebunden (Stand 2026-12-22T20:00)
+### Griffkraft: jede Quelle nur für die eigene Haltung und das eigene Alter (Stand 2026-12-22T22:00)
 
-Die sitzend gemessenen Gruppen gelten nur noch für sitzende Messungen, die internationale Gruppe aus gemischter Haltung nur zur
-Orientierung. Der Vergleich zum Fechten ist zurückgezogen. Frühere Fassungen liegen im Archiv.
+| Haltung | Quelle | Alter | Bindung |
+|---|---|---|---|
+| sitzend | Dodds 2014 | genau 5, 10, 15 Jahre | Stufe |
+| sitzend | Tomkinson 2025 | ab 20 Jahren | Orientierung |
+| stehend, Arm gestreckt | Pratt 2021 (GenoFit) | 18–79 Jahre | Orientierung |
+| stehend, Ellbogen gebeugt (Haltung der Anleitung) | keine | – | nur Eigenvergleich |
+| ohne Angabe | keine | – | nur Eigenvergleich |
+
+Dodds nennt die Perzentile «for the exact ages shown»; ±2,5 Jahre steht dort nur bei der Fallzahl. Bis Stand 21:00 legte die App die Werte über ±2 Jahre,
+ein Geburtstag konnte die Einordnung dadurch stark verschieben. Zwischenwerte werden nicht gerechnet. Es zählt das vollendete Lebensjahr:
+kurz vor dem nächsten Geburtstag fällt der Vergleich etwas zu günstig aus, das steht im Hinweis. Der Vergleich zum Fechten ist seit 20:00 zurückgezogen.
+Frühere Fassungen liegen im Archiv.
 
 ## Bestehende Vergleiche berichtigt
 
@@ -199,8 +211,8 @@ Orientierung. Der Vergleich zum Fechten ist zurückgezogen. Frühere Fassungen l
 
 Zwei Fehler in `referenceSelection.ts`, beim Einbau der VO2max gefunden und behoben:
 
-- Ein vermerkter Abbruch oder eine Protokollabweichung schloss den Vergleich nur aus, wenn die Norm eine Protokollfassung verlangt.
-  Jetzt gilt das auch, wenn sie ein Messverfahren verlangt.
+- Ein vermerkter Abbruch oder eine Protokollabweichung schloss den Vergleich nur aus, wenn die Norm Protokollfassung oder Messverfahren
+  verlangt. Seit Stand 22:00 sperrt beides **jeden** Vergleich.
 - Fehlte nur Geschlecht oder Alter, nannte die App als Grund ein anderes Verfahren oder eine zurückgezogene Norm. Jetzt nennt sie die
   fehlende Angabe.
 
@@ -221,6 +233,24 @@ Das sind Altersgruppen einer Studie, **keine Wettkampfklassen**. Der Name «U21�
 das vollendete Lebensjahr am Messtag, nicht die Klasse, in der jemand startet.
 
 Die untere Grenze 18 der Junioren steht nicht in der Quelle; sie ist eine **Annahme der App** und unverändert.
+
+Ein Index unter 6,9 gilt als Eingabefehler und bekommt keine Stufe. Auch das ist eine **Festlegung der App**: vier Standardabweichungen unter dem
+Mittel der Senioren, beides aus den Klassengrenzen der Quelle zurückgerechnet. Die oberste Klasse ist nach unten offen, ein Tippfehler ergäbe sonst «Excellent».
+
+### Festlegungen der App ohne Quelle
+
+| Stelle | Wert | Kennzeichnung |
+|---|---|---|
+| SJFT, jüngste Junioren | 18 Jahre | hier und im Code |
+| SJFT, kleinster möglicher Index | 6,9 | hier und im Code |
+| Ermüdungsresistenz (`durability.ts`) | mindestens 3 Prozentpunkte | Formelregister «vorläufig» |
+| Wettkampfsimulation je Station (`raceSim.ts`) | mindestens 3 % | Formelregister «vorläufig» |
+| e1RM im Blockvergleich | 1 % | Formelregister «vorläufig» |
+
+Kurze Quellensuche am 22.12.2026 (Suchtreffer und Kurzfassungen, keine Volltexte): Für Stationszeiten einer Wettkampfsimulation und für den Leistungsabfall
+in Prozentpunkten fand sich kein veröffentlichter Messfehler. Für das 1RM nennt eine Übersicht (Grgic et al. 2020, 10.1186/s40798-020-00260-z, 32 Studien) eine
+mittlere Streuung zwischen zwei Tests von 4,2 % (Median, Spanne 0,5–12,1 %). Die 1-%-Grenze im Blockvergleich liegt also deutlich **unter** dem Messfehler
+eines einzelnen 1RM. Die Werte sind unverändert; über einen Ersatz entscheidet der Betreiber.
 
 ## Nicht eingebaut
 

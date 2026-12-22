@@ -1,6 +1,6 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-22T21:00.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-22T22:00.
 
 | Status | Tests |
 |---|---|
@@ -29,7 +29,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `fran` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s40798-018-0156-x | Nur Orientierung oder Gruppenmittel für m 18–59 J. (functional_fitness) | – |
 | `grace` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s40798-018-0156-x | Nur Orientierung oder Gruppenmittel für m+w 18–59 J. (functional_fitness) | – |
 | `special_judo_fitness_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/sports7080194 | Stufe für m 18+ J. (judo) | – |
-| `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0113637 | Stufe für m+w 3–17 J. | m+w 18–79 J.; m+w 18–19 J.; m+w 20+ J. |
+| `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0113637 | Stufe für m+w 5–15 J. | m+w 18–79 J.; m+w 20+ J. |
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s12889-018-5891-x | Nur Orientierung oder Gruppenmittel für m+w 8–12 J. | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung oder Gruppenmittel für m 12–39 J. (football) | – |
 | `swim_100m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung oder Gruppenmittel für m+w 11–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |
@@ -39,7 +39,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `swim_100m_butterfly` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung oder Gruppenmittel für m+w 11–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |
 | `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Orientierung oder Gruppenmittel für m+w 55–75 J.; m+w 20–90 J. | – |
 | `swim_50m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung oder Gruppenmittel für m+w 10–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |
-| `run_1000m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-023-31190-x, 10.1371/journal.pone.0335194 | Nur Orientierung oder Gruppenmittel für m 13–18 J.; m 18–24 J. | – |
+| `run_1000m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-023-31190-x, 10.1371/journal.pone.0335194 | Nur Orientierung oder Gruppenmittel für m 13–17 J.; m 18–24 J. | – |
 | `yo_yo_ir1` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.00870 | Nur Orientierung oder Gruppenmittel für m+w 16–39 J. (basketball); m 16–39 J. (handball); m+w 16–39 J. (football) | – |
 | `modified_push_up_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Orientierung oder Gruppenmittel für m+w 20–64 J. | – |
 | `seated_med_ball_throw` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fspor.2021.629453 | Nur Orientierung oder Gruppenmittel für m 13–15 J. (basketball) | – |
