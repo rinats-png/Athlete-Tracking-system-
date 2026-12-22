@@ -37,15 +37,15 @@ def rechnen(ordner):
     gruppen, unmoeglich = [], 0
     for spalte, test, kennzahl, einheit, schritt, hoechst, bedingungen in TESTS:
         for code, geschlecht in GESCHLECHT.items():
-            paare = [(g.zahl(z[spalte]), int(z['Age'])) for z in zeilen if z['Sex'] == code]
-            paare = [(w, a) for w, a in paare if w is not None]
-            gut = [(w, a) for w, a in paare if w > 0 and (hoechst is None or w <= hoechst)]
+            paare = [g.zahl(z[spalte]) for z in zeilen if z['Sex'] == code]
+            paare = [w for w in paare if w is not None]
+            gut = [w for w in paare if w > 0 and (hoechst is None or w <= hoechst)]
             unmoeglich += len(paare) - len(gut)
-            alter = [a for _, a in gut]
-            x = g.gruppe([w for w, _ in gut], schritt=schritt, schluessel=f'sportstudierende|{spalte}|{geschlecht}',
+            x = g.gruppe(gut, schritt=schritt, schluessel=f'sportstudierende|{spalte}|{geschlecht}',
                          test=test, passung='variante', bedingungen=bedingungen, kennzahl=kennzahl, einheit=einheit,
-                         besser='hoch', geschlecht=geschlecht, alter_von=min(alter), alter_bis=max(alter),
-                         merkmale={'population': 'sportstudierende', 'land': 'Spanien'})
+                         besser='hoch', geschlecht=geschlecht,
+                         merkmale={'population': 'sportstudierende', 'land': 'Spanien',
+                                   'alter_gedruckt': 'keine Altersangabe in der Quelle'})
             x['zurueck_grund'] = 'Zu wenige Personen.' if x['p50'] is None else None
             gruppen.append(x)
     return g.ergebnis(

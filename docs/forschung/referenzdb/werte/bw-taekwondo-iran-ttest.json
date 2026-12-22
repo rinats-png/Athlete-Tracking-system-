@@ -4,10 +4,10 @@
  "art": "empirisch",
  "zuschreibung": "Taati u. a. (2022), PLoS ONE, doi 10.1371/journal.pone.0264910, Datei S3. Eigene Auswertung durch KYDON. Lizenz: https://creativecommons.org/licenses/by/4.0/",
  "lizenz": "CC-BY-4.0",
- "auswahl": "Verglichen wird mit 41 regionalen Taekwondo-Sportlern aus dem Iran: eine kleine Stichprobe, nicht mit anderen Sportarten. Dieselben Personen stehen hinter dem Wert des TAAA-Tests.",
+ "auswahl": "Verglichen wird mit 33 regionalen Taekwondo-Sportlern ab 18 Jahren aus dem Iran: eine kleine Stichprobe, nicht mit anderen Sportarten. Dieselben Personen stehen hinter dem Wert des TAAA-Tests.",
  "plan": "STATISTIKPLAN.md Fassung 1",
- "ausschluesse": [{"grund": "nationales Niveau, nur 9 Personen", "anzahl": 9}],
+ "ausschluesse": [{"grund": "nationales Niveau, nur 9 Personen", "anzahl": 9}, {"grund": "regional, aber unter 18 und damit ausserhalb des Einschlusses im Artikel", "anzahl": 8}],
  "gruppen": [
-  {"test": "t_test_agility", "passung": "variante", "bedingungen": ["Strecken 9,14 m und je 4,57 m, zuerst nach links.", "Start mit beiden Füssen hinter der Linie, jede Markierung am Fuss mit der Hand berühren.", "Mit der Stoppuhr von Hand gemessen, nicht mit einer Lichtschranke vergleichen.", "Zwei Versuche mit 3 Minuten Pause, der schnellere zählt."], "kennzahl": "T-Test", "einheit": "s", "besser": "niedrig", "geschlecht": "m", "alter_von": 17, "alter_bis": 35, "merkmale": {"sport": "Taekwondo", "land": "Iran", "niveau": "regional, Rot- und Schwarzgurt", "zeitnahme": "Handstoppuhr"}, "n": 41, "n_art": "personen", "p5": null, "p10": null, "p25": null, "p50": null, "p75": null, "p90": null, "p95": null, "ki95": {}, "hausvorschlag": "orientierung", "orientierung": {"median": 11.19, "ki95": [11.07, 11.46]}, "zurueck_grund": null}
+  {"test": "t_test_agility", "passung": "variante", "bedingungen": ["Strecken 9,14 m und je 4,57 m, zuerst nach links.", "Start mit beiden Füssen hinter der Linie, jede Markierung am Fuss mit der Hand berühren.", "Mit der Stoppuhr von Hand gemessen, nicht mit einer Lichtschranke vergleichen.", "Zwei Versuche mit 3 Minuten Pause, der schnellere zählt."], "kennzahl": "T-Test", "einheit": "s", "besser": "niedrig", "geschlecht": "m", "alter_von": 18, "alter_bis": 35, "merkmale": {"sport": "Taekwondo", "land": "Iran", "niveau": "regional, Rot- und Schwarzgurt", "zeitnahme": "Handstoppuhr"}, "n": 33, "n_art": "personen", "p5": null, "p10": null, "p25": null, "p50": null, "p75": null, "p90": null, "p95": null, "ki95": {}, "hausvorschlag": "orientierung", "orientierung": {"median": 11.32, "ki95": [11.09, 11.64]}, "zurueck_grund": null}
  ]
 }

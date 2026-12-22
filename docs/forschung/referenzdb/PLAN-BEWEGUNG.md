@@ -47,6 +47,7 @@ Festgelegt nach der ersten und zweiten Lesung der Griffsport-Tabellen, also in K
 
 ## Mindestgrössen nach dem Betreiberentscheid (22.12.2026, umgesetzt 18 Uhr UTC, alle Werte bekannt)
 
+Altersgrenzen stehen nur so da, wie die Quelle sie nennt, nie als kleinstes und grösstes Alter der Rohdaten.
 Unter 30 Personen kein Fremdvergleich. Ab 30 Orientierung, ab 50 Median, ab 120 Quartile, ab 200 P10/P90, ab 400 P5/P95. Diese Zahlen ersetzen die früheren Anzeigegrenzen in diesem Dokument.
 Die Grösse erlaubt nur, sie verpflichtet nicht: Fachliche Gründe senken die Anzeige weiter. Mischt die Quelle Niveaus, muss ein Niveau allein die Grösse sicher erreichen, sonst
-wird nichts gezeigt (Taekwondo: nur die 41 Regionalen; Tennis: Mädchen ab 15 nicht). Ergebnis je Gruppe: [NEUBEWERTUNG-BEWEGUNG.md](NEUBEWERTUNG-BEWEGUNG.md).
+wird nichts gezeigt (Taekwondo: nur die 33 Regionalen ab 18; Tennis: Mädchen ab 15 nicht). Ergebnis je Gruppe: [NEUBEWERTUNG-BEWEGUNG.md](NEUBEWERTUNG-BEWEGUNG.md).

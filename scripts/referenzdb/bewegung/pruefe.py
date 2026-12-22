@@ -49,7 +49,7 @@ def pruefe_eintrag(e):
 
 def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
     n = g.get('n')
-    if not isinstance(n, int) or n < 1:
+    if type(n) is not int or n < 1:
         yield f'{ort}: n fehlt'
         return
     if g.get('test') is not None and tests and g['test'] not in tests:
@@ -60,6 +60,28 @@ def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
         yield f'{ort}: Geschlecht oder Richtung ungültig'
     if g.get('n_art') not in {'personen', 'messungen'}:
         yield f'{ort}: n_art ungültig'
+    for feld in ('kennzahl', 'einheit', 'merkmale'):
+        if not g.get(feld) and not (gesperrt and feld == 'einheit'):  # wartet gerade auf die Einheit
+            yield f'{ort}: {feld} fehlt'
+    von, bis = g.get('alter_von'), g.get('alter_bis')
+    if von is not None and bis is not None and von > bis:
+        yield f'{ort}: Altersgrenzen verdreht'
+    if 'zeigen_alter' in g:
+        z = g['zeigen_alter']
+        if art != 'publiziert':
+            yield f'{ort}: zeigen_alter nur bei publizierten Werten'
+        elif not (isinstance(z, list) and len(z) == 2 and all(x is None or type(x) is int for x in z) and z != [None, None]):
+            yield f'{ort}: zeigen_alter ist keine Liste [von, bis] in ganzen Jahren'
+        elif None not in z and z[0] > z[1]:
+            yield f'{ort}: zeigen_alter verdreht'
+        elif (von is not None and (z[0] is None or z[0] < von)) or (bis is not None and (z[1] is None or z[1] > bis)):
+            yield f'{ort}: zeigen_alter ausserhalb der Gruppe'
+    for mitte, (unten, oben) in [(g.get(p), i) for p, i in (g.get('ki95') or {}).items() if i] + [
+            (o.get('median'), o['ki95']) for o in [g.get('orientierung') or {}] if o.get('ki95')]:
+        if mitte is not None and not unten <= mitte <= oben:
+            yield f'{ort}: Wert {mitte} liegt ausserhalb seines Intervalls'
+    if g.get('orientierung') and not (art == 'empirisch' and 30 <= n < 50):
+        yield f'{ort}: Block orientierung nur bei 30 bis 49 Personen'
     kurve = [(p, g[p]) for p in PERZENTILE if g.get(p) is not None]
     if [w for _, w in kurve] != sorted(w for _, w in kurve):
         yield f'{ort}: Perzentile nicht steigend'
@@ -80,6 +102,15 @@ def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
         return
     if n < ANZEIGE[zeigen] or (zeigen != 'keine' and g.get('n_art') != 'personen'):
         yield f'{ort}: Anzeige {zeigen} bei n = {n} nicht erlaubt'
+    if zeigen != 'keine':
+        if not g.get('bedingungen'):
+            yield f'{ort}: gezeigte Gruppe ohne Bedingungen'
+        if g.get('zurueck_grund'):
+            yield f'{ort}: zurückgehaltene Gruppe darf nichts zeigen'
+        if g.get('passung') == 'nicht':
+            yield f'{ort}: unpassender Test darf nichts zeigen'
+        if art == 'publiziert' and von is None and bis is None and 'zeigen_alter' not in g and not (g.get('merkmale') or {}).get('alter_mittel_sd'):
+            yield f'{ort}: gezeigte Gruppe ohne Altersgrenze, zeigen_alter oder gedrucktes mittleres Alter'
     noetig = {'median': ['p50'], 'quartile': PERZENTILE[2:5], 'p10p90': PERZENTILE[1:6], 'p5p95': PERZENTILE}.get(zeigen, [])
     if any(g.get(p) is None for p in noetig):
         yield f'{ort}: Anzeige {zeigen} ohne die nötigen Perzentile'

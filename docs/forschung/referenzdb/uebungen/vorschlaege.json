@@ -49,7 +49,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "nicht verglichen"
+   "uebernahmepruefung": "nicht verglichen",
+   "stand": "quelle_fehlt",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": null,
+    "url": null,
+    "bemerkung": "Keine einsehbare Quelle beschreibt die Ausführung. Gesucht am 22.12.2026 in Europe PMC (CC BY), free-exercise-db und Open Exercise."
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung erst nach ärztlicher Freigabe.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 2,
@@ -63,7 +83,7 @@
    "gruppe": "Wurfeingänge",
    "category": "COND",
    "patterns": [
-    "CONDITIONING_CYCLIC_MIXED"
+    "ACCESSORY_ISOLATION"
    ],
    "equipment": [
     "eq_resistance_band"
@@ -83,8 +103,8 @@
    ],
    "transferDefault": "RELATED",
    "hauptmuskel": "Rumpf, Rücken, Beine",
-   "beschreibung": "Das Band wird auf Brusthöhe an einem festen Pfosten befestigt, die beiden Enden vertreten Ärmel und Revers. Vor Beginn Band und Befestigung prüfen. Aus dem Stand den Wurfeingang gegen den Bandzug ausführen und kontrolliert zurückgehen.",
-   "errors": "Befestigung nicht geprüft; vom Band zurückreißen lassen; Eingang nur aus den Armen.",
+   "beschreibung": "Ein Widerstandsband läuft um einen festen Halt vor dem Körper, in jeder Hand liegt ein Ende. Zum Wurfeingang eindrehen, bis der Rücken zum Halt zeigt und das Band sich spannt, dann Schritt für Schritt zurückdrehen. Das Band unterhalb des Gesichts befestigen und führen; vorher auf Risse und den Halt auf Festigkeit prüfen.",
+   "errors": "Band zieht den Körper beim Zurückdrehen mit; Füße bleiben stehen und nur der Oberkörper dreht; Risse im Band übersehen.",
    "aufsicht": {
     "noetig": false,
     "grund": "Befestigungspunkt und Band vor Beginn prüfen."
@@ -101,7 +121,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "nicht verglichen"
+   "uebernahmepruefung": "neu geschrieben am 22.12.2026; mit den örtlich vorhandenen Sammlungen verglichen, Wikipedia-Seite nicht erneut",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Ein reißendes Band kann die Augen verletzen.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 3,
@@ -151,7 +191,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "nicht verglichen"
+   "uebernahmepruefung": "nicht verglichen",
+   "stand": "erst_nach_fachperson",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung erst nach ärztlicher Freigabe.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 4,
@@ -202,7 +262,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "Quelle beschreibt zwei Handtücher, hier ein Tuch mit zwei Enden"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 5,
@@ -253,7 +328,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 6,
@@ -304,7 +394,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "Open Exercise (CC BY-SA, nur Verweis; aus wger abgeleitet; Anleitung maschinell erzeugt, nicht von Menschen geprüft)",
+    "url": "https://github.com/openexercise/open-exercise",
+    "bemerkung": "dead-hang"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 7,
@@ -361,7 +466,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Kletterhöhe vorher begrenzen. Unter 18 Jahren nur unter Aufsicht; die App kann das nicht durchsetzen.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 8,
@@ -374,7 +499,7 @@
    "gruppe": "Boden und Aufstehen",
    "category": "BW",
    "patterns": [
-    "CONDITIONING_CYCLIC_MIXED"
+    "ACCESSORY_ISOLATION"
    ],
    "equipment": [
     "eq_bodyweight"
@@ -409,7 +534,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "quelle_fehlt",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": null,
+    "url": null,
+    "bemerkung": "Keine einsehbare Quelle beschreibt die Ausführung. Gesucht am 22.12.2026 in Europe PMC (CC BY), free-exercise-db und Open Exercise."
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 9,
@@ -455,7 +595,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "quelle_fehlt",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": null,
+    "url": null,
+    "bemerkung": "Keine einsehbare Quelle beschreibt die Ausführung. Gesucht am 22.12.2026 in Europe PMC (CC BY), free-exercise-db und Open Exercise."
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der späteren Schwangerschaft möglichst vermeiden, länger als wenige Minuten flach auf dem Rücken zu liegen.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 10,
@@ -489,7 +644,7 @@
    ],
    "transferDefault": "RELATED",
    "hauptmuskel": "Gesäß, Rumpf",
-   "beschreibung": "In Rückenlage mit aufgestellten Füßen die Hüfte kräftig heben und über eine Schulter zur Seite drehen. Die Last liegt auf Schulter und Füßen. Der Kopf wird zur Gegenseite genommen und trägt keine Last.",
+   "beschreibung": "In Rückenlage mit aufgestellten Füßen die Hüfte kräftig heben und über eine Schulter zur Seite drehen. Die Last liegt auf Schulter und Füßen. Der Kopf wird zur Gegenseite genommen und trägt keine Last. Bei Nackenschmerz, Schwindel oder Kribbeln aufhören.",
    "errors": "Last auf Kopf oder Nacken; Füße zu weit weg; Drehung ohne Hüftstreckung.",
    "aufsicht": {
     "noetig": false,
@@ -507,7 +662,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der späteren Schwangerschaft möglichst vermeiden, länger als wenige Minuten flach auf dem Rücken zu liegen.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung und bei Beschwerden, die in den Arm ausstrahlen, erst nach ärztlicher Klärung.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 11,
@@ -537,7 +712,9 @@
     "side",
     "rest_s"
    ],
-   "caution": [],
+   "caution": [
+    "shoulder_load"
+   ],
    "transferDefault": "RELATED",
    "hauptmuskel": "Ganzkörper",
    "beschreibung": "Aus dem Sitz auf eine Hand und den Gegenfuß stützen, die Hüfte anheben und das freie Bein nach hinten durchziehen. Im Stand bleibt eine Hand schützend vorn.",
@@ -554,7 +731,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "quelle_fehlt",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": null,
+    "url": null,
+    "bemerkung": "Keine einsehbare Quelle beschreibt die Ausführung. Gesucht am 22.12.2026 in Europe PMC (CC BY), free-exercise-db und Open Exercise."
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Bei Beschwerden an Handgelenk oder Schulter auslassen.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 12,
@@ -603,10 +795,34 @@
     {
      "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
      "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    },
+    {
+     "quelle": "Ersatzquelle zum Ablauf, gesunde ältere Erwachsene (CC BY-NC-ND, nur Verweis)",
+     "url": "https://doi.org/10.1589/jpts.35.146"
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "erst_nach_fachperson",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung erst nach ärztlicher Freigabe.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 13,
@@ -657,10 +873,34 @@
     {
      "quelle": "Grapplearts, Solo-Drills (Seite abgefragt, Praxisquelle)",
      "url": "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
+    },
+    {
+     "quelle": "Ersatzquelle zum Ablauf, gesunde ältere Erwachsene (CC BY-NC-ND, nur Verweis)",
+     "url": "https://doi.org/10.1589/jpts.35.146"
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "erst_nach_fachperson",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung erst nach ärztlicher Freigabe.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 14,
@@ -715,7 +955,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "erst_nach_fachperson",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung erst nach ärztlicher Freigabe.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 15,
@@ -761,10 +1021,29 @@
      "kennung": "Isometric_Neck_Exercise_-_Front_And_Back",
      "url": "https://github.com/yuhonas/free-exercise-db",
      "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "zweite Quelle zum haltenden Nackendruck (CC BY)",
+     "url": "https://doi.org/10.7759/cureus.119279"
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "CC BY; Erwachsene mit Nackenbeschwerden",
+    "url": "https://doi.org/10.1186/s13102-022-00500-7",
+    "bemerkung": "Hand an der Stirn, Druck ohne Bewegung"
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung und bei Beschwerden, die in den Arm ausstrahlen, erst nach ärztlicher Klärung.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 16,
@@ -810,10 +1089,29 @@
      "kennung": "Isometric_Neck_Exercise_-_Front_And_Back",
      "url": "https://github.com/yuhonas/free-exercise-db",
      "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+    },
+    {
+     "quelle": "zweite Quelle zum haltenden Nackendruck (CC BY)",
+     "url": "https://doi.org/10.7759/cureus.119279"
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "CC BY; Erwachsene mit Nackenbeschwerden",
+    "url": "https://doi.org/10.1186/s13102-022-00500-7",
+    "bemerkung": "Hand am Hinterkopf"
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung und bei Beschwerden, die in den Arm ausstrahlen, erst nach ärztlicher Klärung.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 17,
@@ -866,10 +1164,29 @@
      "kennung": "oec:isometric-neck-lateral-flexion",
      "url": "https://github.com/openexercise/open-exercise",
      "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+    },
+    {
+     "quelle": "zweite Quelle zum haltenden Nackendruck (CC BY)",
+     "url": "https://doi.org/10.7759/cureus.119279"
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "CC BY; Erwachsene mit Nackenbeschwerden",
+    "url": "https://doi.org/10.1186/s13102-022-00500-7",
+    "bemerkung": "Hand an der Kopfseite"
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung und bei Beschwerden, die in den Arm ausstrahlen, erst nach ärztlicher Klärung.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 18,
@@ -903,7 +1220,7 @@
    ],
    "transferDefault": "RELATED",
    "hauptmuskel": "tiefe Halsbeuger",
-   "beschreibung": "Aufrecht sitzen und den ganzen Kopf ohne Neigung ein kleines Stück nach hinten schieben. Kurz bleiben, dann locker nach vorn zurückkommen. Die Bewegung ist klein und geht ohne Druck.",
+   "beschreibung": "Aufrecht sitzen und den ganzen Kopf ohne Neigung ein kleines Stück nach hinten schieben. Kurz bleiben, dann locker nach vorn zurückkommen. Die Bewegung ist klein und geht ohne Druck. Bei Schmerz, Schwindel oder Kribbeln aufhören.",
    "errors": "Kinn senkt sich zur Brust; Bewegung wird mit Kraft ans Ende gedrückt; Oberkörper lehnt sich zurück.",
    "aufsicht": {
     "noetig": false,
@@ -931,7 +1248,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung und bei Beschwerden, die in den Arm ausstrahlen, erst nach ärztlicher Klärung.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 19,
@@ -982,7 +1314,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "erst_nach_fachperson",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung und bei Beschwerden, die in den Arm ausstrahlen, erst nach ärztlicher Klärung.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 21,
@@ -1031,7 +1378,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "quelle_fehlt",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": null,
+    "url": null,
+    "bemerkung": "Keine einsehbare Quelle beschreibt die Ausführung. Gesucht am 22.12.2026 in Europe PMC (CC BY), free-exercise-db und Open Exercise."
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 22,
@@ -1080,7 +1442,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "quelle_fehlt",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": null,
+    "url": null,
+    "bemerkung": "Keine einsehbare Quelle beschreibt die Ausführung. Gesucht am 22.12.2026 in Europe PMC (CC BY), free-exercise-db und Open Exercise."
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung erst nach ärztlicher Freigabe.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 23,
@@ -1129,7 +1511,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "nicht verglichen"
+   "uebernahmepruefung": "nicht verglichen",
+   "stand": "quelle_fehlt",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": null,
+    "url": null,
+    "bemerkung": "Keine einsehbare Quelle beschreibt die Ausführung. Gesucht am 22.12.2026 in Europe PMC (CC BY), free-exercise-db und Open Exercise."
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung erst nach ärztlicher Freigabe.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 24,
@@ -1143,7 +1545,7 @@
    "gruppe": "Schlag und Ausweichen",
    "category": "COND",
    "patterns": [
-    "CONDITIONING_CYCLIC_MIXED"
+    "ACCESSORY_ISOLATION"
    ],
    "equipment": [
     "eq_bodyweight"
@@ -1183,7 +1585,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "free-exercise-db (Rechte ungeklärt, nur Verweis)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "bemerkung": "Shadow Boxing"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 25,
@@ -1192,13 +1603,12 @@
    "name_en": "Heavy bag work",
    "aliases": [
     "Boxsack",
-    "Sacktraining",
-    "Sandsackarbeit"
+    "Sacktraining"
    ],
    "gruppe": "Schlag und Ausweichen",
    "category": "COND",
    "patterns": [
-    "CONDITIONING_CYCLIC_MIXED"
+    "ACCESSORY_ISOLATION"
    ],
    "equipment": [
     "eq_heavy_bag"
@@ -1231,17 +1641,31 @@
      "kennung": "oec:boxing",
      "url": "https://github.com/openexercise/open-exercise",
      "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
-    },
-    {
-     "quelle": "free-exercise-db",
-     "kennung": "Heavy_Bag_Thrust",
-     "url": "https://github.com/yuhonas/free-exercise-db",
-     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
    "anlass_schwach": true,
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "Open Exercise (CC BY-SA, nur Verweis; aus wger abgeleitet; Anleitung maschinell erzeugt, nicht von Menschen geprüft)",
+    "url": "https://github.com/openexercise/open-exercise",
+    "bemerkung": "boxing; Tritte sind dort nicht beschrieben"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Bei Beschwerden an Hand oder Handgelenk auslassen.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 26,
@@ -1285,13 +1709,33 @@
    "luecke": "Bestandstests punch_test_60s/_180s und Ausstattung «Sandsack oder Pratzen» ohne passende Übung.",
    "anlass": [
     {
-     "quelle": "Wikipedia «Bob and weave» (nur Suchtreffer)",
+     "quelle": "Wikipedia «Bob and weave»: erwähnt Pratzen nicht, trägt die Übung nicht",
      "url": "https://en.wikipedia.org/wiki/Bob_and_weave"
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
    "anlass_schwach": true,
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "quelle_fehlt",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": null,
+    "url": null,
+    "bemerkung": "Keine einsehbare Quelle beschreibt die Ausführung. Gesucht am 22.12.2026 in Europe PMC (CC BY), free-exercise-db und Open Exercise."
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung erst nach ärztlicher Freigabe.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 27,
@@ -1337,7 +1781,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "Schulterdrehung und Gewichtsverlagerung sind eigene Ergänzung"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 28,
@@ -1372,7 +1825,7 @@
    "transferDefault": "RELATED",
    "hauptmuskel": "Beine, Rumpf",
    "beschreibung": "Die Knie beugen und unter einer gedachten Schlagbahn hindurch von einer Seite zur anderen wechseln. Der Oberkörper bleibt aufrecht, die Hände bleiben oben. Eine gespannte Leine auf Schulterhöhe hilft bei der Orientierung.",
-   "errors": "Aus der Hüfte vorbeugen; Blick zum Boden; Füße parallel.",
+   "errors": "Knie bleiben steif und nur der Rücken beugt sich; Hände fallen in der Tiefe; nach dem Auftauchen fehlt das Gleichgewicht.",
    "aufsicht": {
     "noetig": false,
     "grund": "Ohne Kontakt."
@@ -1385,21 +1838,29 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "neu geschrieben am 22.12.2026; mit den örtlich vorhandenen Sammlungen verglichen, Wikipedia-Seite nicht erneut",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 29,
-   "id_vorschlag": "VORSCHLAG_SIT_OUT",
+   "id_vorschlag": "VORSCHLAG_SIT_THROUGH",
    "name": "Sit-through (Durchschieben aus dem Vierfüßerstand)",
    "name_en": "Sit-through",
    "aliases": [
-    "Sit-out (ähnlich)",
-    "Kick-through"
+    "Sitz-Durchschub"
    ],
    "gruppe": "Boden und Aufstehen",
    "category": "BW",
    "patterns": [
-    "CONDITIONING_CYCLIC_MIXED"
+    "ACCESSORY_ISOLATION"
    ],
    "equipment": [
     "eq_bodyweight"
@@ -1436,7 +1897,23 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "Open Exercise (CC BY-SA, nur Verweis; aus wger abgeleitet; Anleitung maschinell erzeugt, nicht von Menschen geprüft)",
+    "url": "https://github.com/openexercise/open-exercise",
+    "bemerkung": "sit-through"
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Bei Beschwerden am Handgelenk auslassen.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22",
+   "id_vorher": "VORSCHLAG_SIT_OUT"
   },
   {
    "rang": 30,
@@ -1485,7 +1962,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen"
+   "uebernahmepruefung": "kein Verdacht, nur gegen knappe Auszüge verglichen",
+   "stand": "erst_nach_fachperson",
+   "ausfuehrung": {
+    "belegt": "nein",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung erst nach ärztlicher Freigabe.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 31,
@@ -1547,7 +2044,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 32,
@@ -1581,7 +2087,7 @@
    ],
    "transferDefault": "RELATED",
    "hauptmuskel": "Unterarme",
-   "beschreibung": "An einem Stab hängt ein Gewicht an einer Schnur. Die Hände drehen den Stab abwechselnd und wickeln die Schnur auf, danach wird sie ebenso Zug um Zug wieder abgewickelt.",
+   "beschreibung": "Die Arme sind nach vorn gestreckt. An einem Stab hängt ein Gewicht an einer Schnur. Die Hände drehen den Stab abwechselnd und wickeln die Schnur auf, danach wird sie ebenso Zug um Zug wieder abgewickelt.",
    "errors": "Gewicht fällt beim Abwickeln durch; Oberkörper lehnt sich zurück; ganze Arme statt Handgelenke drehen.",
    "aufsicht": {
     "noetig": false,
@@ -1609,7 +2115,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 33,
@@ -1666,7 +2181,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 34,
@@ -1723,7 +2247,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 35,
@@ -1767,12 +2300,6 @@
    "luecke": "Bestandstest grip_strength vorhanden, Übungsdatenbank ohne Griffübung außer Farmers Walk.",
    "anlass": [
     {
-     "quelle": "free-exercise-db",
-     "kennung": "Dumbbell_Lying_Pronation",
-     "url": "https://github.com/yuhonas/free-exercise-db",
-     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
-    },
-    {
      "quelle": "wger",
      "kennung": "2736",
      "url": "https://wger.de/api/v2/exerciseinfo/2736/",
@@ -1787,7 +2314,16 @@
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
    "anlass_schwach": true,
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "open-rehab-exercises (CC BY 4.0)",
+    "url": "https://github.com/cutemo0953/open-rehab-exercises",
+    "bemerkung": "ex-forearm-pronation-supination: Ellenbogen 90 Grad, Handfläche langsam nach oben und unten drehen; dort ohne Hantel und Ablage"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 36,
@@ -1830,7 +2366,7 @@
    "luecke": "Bodennahe Rumpfrotation fehlt.",
    "anlass": [
     {
-     "quelle": "wger",
+     "quelle": "wger (dort hängend an der Stange, nicht liegend)",
      "kennung": "1743",
      "url": "https://wger.de/api/v2/exerciseinfo/1743/",
      "lizenz_eintrag": "CC-BY-SA 4"
@@ -1844,7 +2380,27 @@
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
    "anlass_schwach": true,
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "Open Exercise (CC BY-SA, nur Verweis; aus wger abgeleitet; Anleitung maschinell erzeugt, nicht von Menschen geprüft)",
+    "url": "https://github.com/openexercise/open-exercise",
+    "bemerkung": "bent-knee-iron-cross und supine-trunk-rotation; dort nur mit gebeugten Knien"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der späteren Schwangerschaft möglichst vermeiden, länger als wenige Minuten flach auf dem Rücken zu liegen.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Bei Rückenschmerz aufhören.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 37,
@@ -1862,7 +2418,7 @@
    "equipment": [
     "eq_bodyweight"
    ],
-   "complexity": "LOW",
+   "complexity": "MODERATE",
    "coachGate": "SELF_GUIDED_WITH_CUES",
    "loadTypes": [
     "BODYWEIGHT"
@@ -1905,7 +2461,32 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "neu formuliert nach möglichem Verdacht"
+   "uebernahmepruefung": "neu formuliert nach möglichem Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der späteren Schwangerschaft möglichst vermeiden, länger als wenige Minuten flach auf dem Rücken zu liegen.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Bei Rückenschmerz aufhören.",
+     "beleg": null
+    },
+    {
+     "art": "gesundheit",
+     "text": "In der Schwangerschaft und in der ersten Zeit nach der Geburt vorher fachlich klären.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 38,
@@ -1936,7 +2517,7 @@
    "caution": [],
    "transferDefault": "GENERAL",
    "hauptmuskel": "hintere Schulter, Schulterblattmuskeln",
-   "beschreibung": "Im Stand ein Band mit beiden Händen vor der Brust halten, die Arme sind lang. Die Hände gleichmäßig nach außen führen, bis das Band nahe an der Brust ist. Unter Spannung wieder nach vorn kommen.",
+   "beschreibung": "Ein Band locker vor der Brust halten, die Arme sind lang. Beide Arme öffnen sich wie Flügel zur Seite, höchstens bis auf eine Linie mit den Schultern. Der Rückweg dauert länger als das Öffnen.",
    "errors": "Band schnellt zurück; eine Seite zieht stärker; Kopf schiebt nach vorn.",
    "aufsicht": {
     "noetig": false,
@@ -1964,7 +2545,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "neu geschrieben am 22.12.2026; verglichen mit wger, Open Exercise und free-exercise-db, soweit dort vorhanden",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 39,
@@ -2014,7 +2604,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "neu formuliert nach möglichem Verdacht"
+   "uebernahmepruefung": "neu formuliert nach möglichem Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "CC BY",
+    "url": "https://doi.org/10.3390/jfmk10040475",
+    "bemerkung": "Artikel: Stand, Oberarm am Rumpf, Ellenbogen 90 Grad, Band, untersucht an Menschen mit Schulterschmerz (Rotatorenmanschette). Seitlicher Stand und Weg nach außen: free-exercise-db «External Rotation with Band»"
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Schulterverletzung erst nach fachlicher Klärung.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 40,
@@ -2047,8 +2652,8 @@
    ],
    "transferDefault": "GENERAL",
    "hauptmuskel": "vorderer Sägemuskel",
-   "beschreibung": "Im Liegestütz mit gestreckten Armen den Brustkorb zwischen den Schultern leicht sinken lassen und danach wieder nach oben schieben. Nur die Schulterblätter bewegen sich, Rumpf und Arme bleiben fest.",
-   "errors": "Bewegung ist hastig und kaum sichtbar; Kopf nickt mit; Hände stehen zu weit vor den Schultern.",
+   "beschreibung": "Im hohen Stütz bleiben die Arme lang und der Rumpf still. Nur die Schulterblätter arbeiten: erst zueinander gleiten lassen, dann weit auseinander schieben. Wenige Zentimeter genügen. Mit den Händen an der Wand ist es leichter.",
+   "errors": "Kopf nickt mit; Hände stehen zu weit vor den Schultern; Bewegung ist hastig und kaum sichtbar.",
    "aufsicht": {
     "noetig": false,
     "grund": ""
@@ -2069,7 +2674,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "neu geschrieben am 22.12.2026; verglichen mit wger, Open Exercise und free-exercise-db, soweit dort vorhanden",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 41,
@@ -2124,7 +2738,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "Open Exercise (CC BY-SA, nur Verweis; aus wger abgeleitet; Anleitung maschinell erzeugt, nicht von Menschen geprüft)",
+    "url": "https://github.com/openexercise/open-exercise",
+    "bemerkung": "prone-y-t-w-raise: gleiche Reihenfolge, nur die Arme heben ab"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft vorher fachlich klären.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 42,
@@ -2158,7 +2787,7 @@
    ],
    "transferDefault": "GENERAL",
    "hauptmuskel": "Schultergürtel",
-   "beschreibung": "Mit dem Gesicht zur Wand stehen und beide Unterarme anlegen. Die Unterarme langsam nach oben gleiten lassen, so weit der Rumpf ruhig bleibt, und wieder zurückführen.",
+   "beschreibung": "Mit dem Gesicht zur Wand stehen und beide Unterarme mit leichtem Druck anlegen. Die Unterarme langsam nach oben gleiten lassen, so weit der Rumpf ruhig bleibt, und wieder zurückführen.",
    "errors": "Bauch schiebt zur Wand; Arme gleiten ungleich hoch; Bewegung wird mit Druck erzwungen.",
    "aufsicht": {
     "noetig": false,
@@ -2174,7 +2803,7 @@
     },
     {
      "quelle": "open-exercise",
-     "kennung": "oec:wall-slide",
+     "kennung": "oec:serratus-wall-slide",
      "url": "https://github.com/openexercise/open-exercise",
      "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
     },
@@ -2187,7 +2816,16 @@
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
    "anlass_schwach": true,
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "Open Exercise (CC BY-SA, nur Verweis; aus wger abgeleitet; Anleitung maschinell erzeugt, nicht von Menschen geprüft)",
+    "url": "https://github.com/openexercise/open-exercise",
+    "bemerkung": "serratus-wall-slide; dort nur, bis die Ellenbogen etwa auf Kinnhöhe sind. Höher ist eigene Ergänzung"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 43,
@@ -2248,7 +2886,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 44,
@@ -2292,18 +2939,29 @@
      "quelle": "free-exercise-db",
      "kennung": "Monster_Walk",
      "url": "https://github.com/yuhonas/free-exercise-db",
-     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt"
+     "lizenz_eintrag": "Unlicense laut Zusammensteller; Texturheber ungeklärt",
+     "bemerkung": "geht vor und zurück, nicht seitwärts"
     },
     {
      "quelle": "open-exercise",
      "kennung": "oec:banded-monster-walk",
      "url": "https://github.com/openexercise/open-exercise",
-     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)"
+     "lizenz_eintrag": "CC BY-SA 4.0 (maschinell erzeugt, ungeprüft, aus wger abgeleitet)",
+     "bemerkung": "geht vor und zurück, nicht seitwärts"
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
    "anlass_schwach": true,
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "CC BY",
+    "url": "https://doi.org/10.3390/jfmk10030294",
+    "bemerkung": "Band über den Knien oder an den Knöcheln, halb gebeugt, Band bleibt gespannt"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 45,
@@ -2363,7 +3021,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "Eine Quelle stammt aus der Nachbehandlung am Knie; keine Reha-Aussage daraus ableiten"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nur mit festem Halt, sonst auslassen: Sturzgefahr.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 46,
@@ -2398,8 +3071,8 @@
    ],
    "transferDefault": "GENERAL",
    "hauptmuskel": "Gesäß",
-   "beschreibung": "Auf einem Bein stehen, den Oberkörper nach vorn neigen und das freie Bein nach hinten strecken. Das Becken über dem Standbein langsam zur Seite öffnen und wieder zum Boden schließen. Zu Beginn eine Hand an der Wand lassen.",
-   "errors": "Freies Bein sinkt ab; Standfuß kippt nach innen; Schultern drehen, das Becken bleibt stehen.",
+   "beschreibung": "Mit einer Hand an der Wand in die Standwaage gehen, das Standknie bleibt weich. Den Bauchnabel langsam von der Standbeinseite wegdrehen und wieder zum Boden richten. Klein beginnen.",
+   "errors": "Freies Bein sinkt ab; nur die Schultern drehen; Halt wird zu früh losgelassen.",
    "aufsicht": {
     "noetig": false,
     "grund": "Halt bereitstellen."
@@ -2420,7 +3093,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "neu geschrieben am 22.12.2026; verglichen mit wger, Open Exercise und free-exercise-db, soweit dort vorhanden",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft nicht ausführen: Gefahr von Sturz oder Stoß gegen den Bauch.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 47,
@@ -2456,7 +3144,7 @@
    ],
    "transferDefault": "GENERAL",
    "hauptmuskel": "Adduktoren, Gesäß",
-   "beschreibung": "In sehr breitem Stand das Gewicht auf ein Bein verlagern und in die tiefe Hocke gehen. Das andere Bein bleibt lang, die Fußspitze zeigt nach oben. Über die Mitte zur anderen Seite wechseln.",
+   "beschreibung": "In sehr breitem Stand das Gewicht auf ein Bein verlagern und in die tiefe Hocke gehen, die Ferse dieses Beins bleibt am Boden. Das andere Bein bleibt lang, die Fußspitze zeigt nach oben. Über die Mitte zur anderen Seite wechseln.",
    "errors": "Stand ist zu schmal; Knie zeigt in eine andere Richtung als der Fuß; Tiefe wird mit Schwung geholt.",
    "aufsicht": {
     "noetig": false,
@@ -2478,7 +3166,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "Open Exercise (CC BY-SA, nur Verweis; aus wger abgeleitet; Anleitung maschinell erzeugt, nicht von Menschen geprüft)",
+    "url": "https://github.com/openexercise/open-exercise",
+    "bemerkung": "cossack-squat"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 48,
@@ -2512,8 +3209,8 @@
    ],
    "transferDefault": "GENERAL",
    "hauptmuskel": "Adduktoren",
-   "beschreibung": "Auf Händen und einem Knie stützen, das andere Bein seitlich ausstrecken. Das Gesäß Richtung Ferse schieben, bis innen am gestreckten Bein ein leichter Zug entsteht, dann wieder nach vorn kommen.",
-   "errors": "Rücken wird rund; Bewegung federt am Ende; Zug wird bis in den Schmerz gesteigert.",
+   "beschreibung": "Ein Knie und beide Hände tragen, das andere Bein ist seitlich ausgestreckt, die ganze Sohle steht auf. Das Gesäß wandert in ruhigem Takt nach hinten und wieder vor. Der Weg endet dort, wo der Oberschenkel innen leicht zieht oder der Rücken rund würde. Danach die Seite wechseln.",
+   "errors": "Rücken wird rund; Umkehrpunkt wird federnd angesteuert; Zug geht bis in den Schmerz.",
    "aufsicht": {
     "noetig": false,
     "grund": ""
@@ -2534,7 +3231,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "neu geschrieben am 22.12.2026; verglichen mit wger, Open Exercise und free-exercise-db, soweit dort vorhanden",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 49,
@@ -2589,7 +3295,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "Vorneigen ist eigene Ergänzung"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 50,
@@ -2652,7 +3367,27 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "bemerkung": "free-exercise-db «Seated Floor Hamstring Stretch» (Sitzen, ein Bein gestreckt) und «Hamstring Stretch» (Liegen mit Gurt); Rechte ungeklärt, nur Verweis"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "Form im Liegen: In der späteren Schwangerschaft möglichst vermeiden, länger als wenige Minuten flach auf dem Rücken zu liegen.",
+     "beleg": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+    },
+    {
+     "art": "gesundheit",
+     "text": "Bei Kribbeln oder Ausstrahlung ins Bein aufhören.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 51,
@@ -2703,7 +3438,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "Öffnen des Arms zur Decke ist eigene Ergänzung"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 52,
@@ -2755,7 +3499,16 @@
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
    "anlass_schwach": true,
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "CC BY",
+    "url": "https://doi.org/10.3390/healthcare14132008",
+    "bemerkung": "vor einer Bank kniend, Ellenbogen aufgelegt"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 53,
@@ -2811,7 +3564,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "free-exercise-db (Rechte ungeklärt, nur Verweis)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "bemerkung": "Inchworm"
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Bei Beschwerden am Handgelenk auslassen.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 54,
@@ -2872,7 +3640,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "Wiegen im Vierfüßerstand ist eigene Ergänzung"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 55,
@@ -2928,7 +3705,22 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "Open Exercise (CC BY-SA, nur Verweis; aus wger abgeleitet; Anleitung maschinell erzeugt, nicht von Menschen geprüft)",
+    "url": "https://github.com/openexercise/open-exercise",
+    "bemerkung": "neck-rotation-stretch, neck-lateral-flexion, neck-flexion-stretch und anterior-neck-stretch: je eine Richtung"
+   },
+   "hinweise": [
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Kopf- oder Halsverletzung und bei Beschwerden, die in den Arm ausstrahlen, erst nach ärztlicher Klärung.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 56,
@@ -2986,7 +3778,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "laut Prüfung in UEBUNGEN-PRUEFUNG.md"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 57,
@@ -3039,7 +3840,16 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "teilweise",
+    "quelle": "siehe anlass",
+    "url": null,
+    "bemerkung": "Quelle: frei stehend; die Wand ist eigene Ergänzung"
+   },
+   "hinweise": [],
+   "einarbeitung": "2026-12-22"
   },
   {
    "rang": 58,
@@ -3094,7 +3904,34 @@
     }
    ],
    "pruefstatus": "DRAFT_UNREVIEWED",
-   "uebernahmepruefung": "kein Verdacht"
+   "uebernahmepruefung": "kein Verdacht",
+   "stand": "entwurf",
+   "ausfuehrung": {
+    "belegt": "ja",
+    "quelle": "CC BY; Karate-Jugend",
+    "url": "https://doi.org/10.3390/jfmk9040265",
+    "bemerkung": "kniend, Hüfte gestreckt, langsam zurückneigen"
+   },
+   "hinweise": [
+    {
+     "art": "schwangerschaft",
+     "text": "In der Schwangerschaft vorher fachlich klären.",
+     "beleg": null
+    },
+    {
+     "art": "gesundheit",
+     "text": "Nach einer Knieverletzung erst nach fachlicher Klärung.",
+     "beleg": null
+    }
+   ],
+   "einarbeitung": "2026-12-22"
+  }
+ ],
+ "entfallen": [
+  {
+   "rang": 20,
+   "name": "Ringerbrücke (Nackenbrücke)",
+   "grund": "In der ersten Prüfung gestrichen: Das Körpergewicht lastet über den Kopf auf der gestreckten Halswirbelsäule und lässt sich kaum dosieren; die Trainerstufe ist in der App nur ein Hinweis."
   }
  ]
 }

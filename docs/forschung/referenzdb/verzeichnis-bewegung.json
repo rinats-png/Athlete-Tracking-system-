@@ -3748,9 +3748,9 @@
    ],
    "zeilen": null,
    "personen": 50,
-   "messungen_verwertbar": 41,
+   "messungen_verwertbar": 33,
    "entscheidung": "verwendet",
-   "grund": "50 Männer, davon 41 regional und 9 national; die Niveaus werden nicht zusammengelegt. Gezeigt wird nur die regionale Gruppe als Orientierung, die nationale ist zu klein. Handstoppuhr, besserer von 2 Läufen. Dieselben Personen wie im schon erfassten TAAA-Wert, nicht zusätzlich zählen.",
+   "grund": "50 Männer, davon 41 regional und 9 national; die Niveaus werden nicht zusammengelegt. Gezeigt werden nur die 33 Regionalen ab 18 Jahren als Orientierung; die nationale Gruppe ist zu klein, 8 Regionale sind jünger als der Einschluss im Artikel. Handstoppuhr, besserer von 2 Läufen. Dieselben Personen wie im schon erfassten TAAA-Wert, nicht zusätzlich zählen.",
    "tests": [
     "t_test_agility"
    ],

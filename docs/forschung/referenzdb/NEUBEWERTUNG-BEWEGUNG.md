@@ -65,13 +65,13 @@ Unter `werte/`: 5 Gruppen mit Quartilen, 1 mit Median, 55 als Orientierung, 7 oh
 | `schulter-tennis-jugend` | Innenrotation bei 90° Abduktion, Tennis, nicht dominant, passiv, 15 Jahre und älter | w | 51 | nicht geführt | Median | **keine** | Kader gemischt, nur 23 Regionale gesichert |
 | `schulter-tennis-jugend` | Aussenrotation bei 90° Abduktion, Tennis, dominant, passiv, 15 Jahre und älter | w | 51 | nicht geführt | Median | **keine** | Kader gemischt, nur 23 Regionale gesichert |
 | `schulter-tennis-jugend` | Aussenrotation bei 90° Abduktion, Tennis, nicht dominant, passiv, 15 Jahre und älter | w | 51 | nicht geführt | Median | **keine** | Kader gemischt, nur 23 Regionale gesichert |
-| `sportstudierende-valencia` | CMJ Sprunghöhe, 19–28 J. | m | 128 | Quartile | Quartile | **Quartile** | nach Grösse |
-| `sportstudierende-valencia` | CMJ Sprunghöhe, 20–23 J. | w | 28 | keine | keine | **keine** | unter 30 |
-| `sportstudierende-valencia` | Squat Jump Sprunghöhe, 19–28 J. | m | 128 | Quartile | Quartile | **Quartile** | nach Grösse |
-| `sportstudierende-valencia` | Squat Jump Sprunghöhe, 20–23 J. | w | 28 | keine | keine | **keine** | unter 30 |
-| `sportstudierende-valencia` | Rumpfstrecker-Haltezeit, 19–28 J. | m | 128 | Quartile | Quartile | **Quartile** | nach Grösse |
-| `sportstudierende-valencia` | Rumpfstrecker-Haltezeit, 20–23 J. | w | 28 | keine | keine | **keine** | unter 30 |
-| `taekwondo-iran-ttest` | T-Test, 17–35 J., Taekwondo, regional | m | 41 | nicht geführt | Orientierung | **Orientierung** | neu; 9 Nationale ausgeschlossen, weil anderes Niveau |
+| `sportstudierende-valencia` | CMJ Sprunghöhe (Alter nicht genannt) | m | 128 | Quartile | Quartile | **Quartile** | nach Grösse |
+| `sportstudierende-valencia` | CMJ Sprunghöhe (Alter nicht genannt) | w | 28 | keine | keine | **keine** | unter 30 |
+| `sportstudierende-valencia` | Squat Jump Sprunghöhe (Alter nicht genannt) | m | 128 | Quartile | Quartile | **Quartile** | nach Grösse |
+| `sportstudierende-valencia` | Squat Jump Sprunghöhe (Alter nicht genannt) | w | 28 | keine | keine | **keine** | unter 30 |
+| `sportstudierende-valencia` | Rumpfstrecker-Haltezeit (Alter nicht genannt) | m | 128 | Quartile | Quartile | **Quartile** | nach Grösse |
+| `sportstudierende-valencia` | Rumpfstrecker-Haltezeit (Alter nicht genannt) | w | 28 | keine | keine | **keine** | unter 30 |
+| `taekwondo-iran-ttest` | T-Test, 18–35 J., Taekwondo, regional | m | 33 | nicht geführt | Orientierung | **Orientierung** | neu; 9 Nationale (anderes Niveau) und 8 unter 18 (ausserhalb des Einschlusses im Artikel) ausgeschlossen |
 | `y-balance-kader` | Summenwert (Mittel aus links und rechts), Basketball 3x3, junior | m | 47 | nicht geführt | Orientierung | **Orientierung** | nach Grösse; keine Stufe, weil Altersgrenzen fehlen |
 | `y-balance-kader` | Summenwert (Mittel aus links und rechts), Basketball 3x3, junior | w | 39 | nicht geführt | Orientierung | **Orientierung** | nach Grösse; keine Stufe, weil Altersgrenzen fehlen |
 | `y-balance-kader` | Summenwert (Mittel aus links und rechts), Turnen, junior | w | 41 | nicht geführt | Orientierung | **Orientierung** | nach Grösse; keine Stufe, weil Altersgrenzen fehlen |

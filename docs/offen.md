@@ -15,10 +15,11 @@ nichts eingebaut. Nach den Mindestgrössen des Betreibers zeigbar ([Tabelle](for
 
 | Offen | Wartet auf |
 |---|---|
-| Y-Balance Oberkörper, Handball (8 Gruppen mit 32 bis 49 Personen): Die Quelle druckt Mädchen und Jungen nur gemeinsam. Zurückgezogen, weil jede Gruppe getrennt unter 30 läge. Einverstanden? | Koordination |
 | Griffkraft ab 55 Jahren (Taiwan, 3332 Personen): Die Quelle druckt weder Einheit noch Gerät. Klären könnten das nur die Autoren | Betreiber (Kontaktaufnahme) |
 | CMJ von 183 boxenden Jugendlichen: Orientierung nur für 15- und 16-Jährige, weil die Quelle keine Altersgrenzen druckt | Einbau, Sitzung Referenzen |
 | «Knie zur Wand» in cm als neue Messgrösse? Geprüfte Werte von 693 Basketball-Jugendlichen liegen bereit | Koordination, danach Betreiber |
+| 57 [Übungsvorschläge](forschung/referenzdb/uebungen/README.md), Texte überarbeitet: 43 Entwürfe, 8 ohne lesbare Quelle zur Ausführung, 6 erst nach Prüfung durch einen Judo- oder Ringertrainer | Fachprüfung |
+| Vor dem Einbau dieser Übungen: Warntexte in 8 Sprachen, Namen der neuen Geräte, Platz für Hinweise (auch Schwangerschaft), Aufsicht und Alter | Sitzung App |
 | Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) und 10.5061/dryad.8qb118r (Kinder, Sit-and-Reach) | Betreiber |
 | Geprüfte Gruppen einbauen; das Feld `publiziert_zeigen` ist mit dem Einbauplan abgestimmt. Y-Balance-Kader: Die Quelle nennt keine Altersgrenzen, nach dem Einbauplan also Quartile ohne Stufe | Sitzung Referenzen, nach Gegenprüfung |
 | Handkraft der Achtjährigen (10.3390/jfmk10010076) wirkt auffällig hoch; bis zur Klärung nicht verwenden | fachliche Prüfung |
