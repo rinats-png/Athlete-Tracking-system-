@@ -18,6 +18,8 @@ Eine Fachperson legt fest, was die verletzte Person in welchem Umfang tun darf. 
 
 Diese Regeln sind eigene Vorsichtsregeln, keine Aussage einer Quelle. Was Leitlinien zu einzelnen Verletzungen tragen, steht in [Teil 2 der Quellenprüfung](QUELLENPRUEFUNG-METHODEN-2.md).
 
+Noch nicht gelöst: Eine Freigabe lässt sich bisher nicht zurücknehmen, nur anhalten. Das muss vor einer Oberfläche entschieden sein.
+
 Die App kann nicht prüfen, ob eine eingetragene Freigabe wirklich von einer Fachperson stammt. Das muss am Eingabefeld stehen.
 
 ## Warnzeichen

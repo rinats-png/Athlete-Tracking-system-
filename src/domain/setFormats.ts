@@ -66,6 +66,8 @@ export function copyRow<R extends FormatRow>(row: R): R {
  * nur erledigte Sätze derselben Form; ist sie durch, beginnt sie von vorn.
  */
 export function applyFormat<R extends FormatRow>(rows: R[], id: string, steps: FormatStep[]): R[] {
+  // Dieselbe Form noch einmal angetippt, während sie läuft: nichts Geändertes überschreiben.
+  if (currentFormat(rows) === id && rows.some((r) => !r.done && r.fmt === id)) return rows
   const kept = rows.filter((r) => r.done || r.kind === 'warmup')
   const base = rows.find((r) => !r.done && plain(r)) ?? rows.filter(plain).pop() ?? rows.find((r) => !r.done) ?? rows[rows.length - 1]
   if (!base) return rows
@@ -91,7 +93,7 @@ export function clearFormat<R extends FormatRow>(rows: R[]): R[] {
     if (plain(r)) full = r.values.weightKg ?? full
     if (r.done || !r.fmt) return r
     const { fmt: _f, goal: _g, restS: _r, share, kind, ...rest } = r
-    const values = share != null && !r.edited && full != null && 'weightKg' in r.values ? { ...r.values, weightKg: full } : r.values
+    const values = share != null && full != null && r.values.weightKg === shareOf(full, share) ? { ...r.values, weightKg: full } : r.values
     return { ...rest, values, ...(kind && share == null ? { kind } : {}) } as unknown as R
   })
 }

@@ -116,6 +116,15 @@ test.describe('Gegenprüfung', () => {
     expect(kg(clearFormat(rows))).toEqual([100, 100, 100])
     rows[2] = { ...rows[2], edited: true, values: { ...rows[2].values, weightKg: 55 } }
     expect(kg(clearFormat(rows))).toEqual([100, 100, 55])
+    // Nur Wiederholungen eingetragen: die Last war trotzdem ein Vorschlag.
+    rows[1] = { ...rows[1], edited: true, values: { ...rows[1].values, reps: 6 } }
+    expect(clearFormat(rows)[1].values).toEqual({ weightKg: 100, reps: 6 })
+  })
+
+  test('Laufende Form noch einmal angetippt: Geändertes bleibt', () => {
+    const rows = applyFormat(open(3, 100), 'gvt_10x10', steps('gvt_10x10'))
+    rows[4] = { ...rows[4], edited: true, values: { weightKg: 110, reps: 8 } }
+    expect(applyFormat(rows, 'gvt_10x10', steps('gvt_10x10'))).toEqual(rows)
   })
 
   test('Gewählte Form: gelöst oder nach einem Tausch steht der Knopf auf «Normale Sätze»', () => {

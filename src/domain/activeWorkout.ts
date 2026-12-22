@@ -217,6 +217,8 @@ export function diaryKindOfSession(s: { kind: string; primaryIntent: string; blo
 
 /** Notiz einer Plan-Einheit im Tagebuch: die Kennung «plan:…», dahinter die eigene Notiz (etwa aus der Rundenuhr). */
 export const planNote = (sessionId: string, note?: string | null): string => `plan:${sessionId}${note?.trim() ? ` · ${note.trim()}` : ''}`.slice(0, 200)
+/** Lesbarer Teil einer Tagebuch-Notiz ohne die Kennung davor; leer, wenn nichts dahinter steht. */
+export const shownNote = (note: string): string => (note.startsWith('plan:') ? note.split(' · ').slice(1).join(' · ') : note.replace(/^frei:/, '')).trim()
 const isPlanNote = (note: string, sessionId: string): boolean => note === planNote(sessionId) || note.startsWith(`${planNote(sessionId)} · `)
 
 /**

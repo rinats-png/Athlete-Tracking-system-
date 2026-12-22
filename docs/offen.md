@@ -46,7 +46,8 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Firefox und WebKit für die Abnahme in die Cloud-Umgebung aufnehmen | Betreiber |
 ## Stand Sitzung Methoden (Zweig `cloud/s-methoden`)
 
-Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten und der Widerruf im Abgleich sind umgesetzt, nicht abgenommen. Unterlagen in `docs/training/`.
+Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten und der Widerruf im Abgleich sind umgesetzt, nicht abgenommen. Unterlagen in `docs/training/`. Stand je Methode (84): `docs/training/METHODENSTAND.md`.
+Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben.
 
 | Was | Wartet auf |
 |---|---|
