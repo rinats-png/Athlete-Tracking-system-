@@ -136,6 +136,20 @@ A10-1 bis A10-8, A11-1, A11-3 und A11-4 bleiben behoben. Alle übrigen Mängel b
 | A11-5, A17-1 | **neu**, beide gering |
 | A05-1, A05-4, A07-1, A08-4, A08-12, A13-2 bis A13-5, A14-1 bis A14-10, A14-12 bis A14-14, K-010-1, K-015-1, K-025-1, K-027-1, K-032-1, K-041-1, K-043-1 | **bestehen weiter** |
 
+### Nachprüfung auf `9e3ceb23` (cloud/integration, 22.12., spätabends)
+
+| Gegenstand | Ergebnis |
+|---|---|
+| Barrierefreiheit | 96 von 96 Fällen wie erwartet, in zwei Läufen (der erste endete am Zeitlimit, die 26 fehlenden und der unterbrochene Fall sind nachgeholt). 14 Fälle davon belegen weiter die Mängel A14-1 bis A14-10 und A14-12 bis A14-14. **Neu:** A14-16 |
+| Geöffnete Tagesformulare | Eigene Fälle `abnahme-a11yFormulare`: axe, 320 px, hell und dunkel ohne Fund ausser A14-16. Nur auf Deutsch |
+| GPX (M-D01) | **behoben**. 200 Zufallsdateien mit mehreren Spuren und Abschnitten auf 0,5 m richtig, am alten Code rot. Eine neu gelesene Datei ersetzt die alte Fassung |
+| Läufe (`fcb974e1`) | kein Mangel gefunden |
+| CSV (A11-5) | **behoben**, Fälle am alten Code rot |
+| Tageseinträge (`ef1ed154`) | **nicht abnahmefähig**. Symptome, Peak-Week-Tag und Körperfett im Profil halten (Symptome und Peak Week am alten Bau rot). Der Rückschritt TE-3 kam mit der Korrektur, TE-1 und TE-2 sind älter und nicht erfasst |
+| Übrige Prüffälle zu Import, CSV, Gesundheit, Läufen, Schutzregeln | 194 von 194 wie erwartet |
+
+Nachweis fehlt: Firefox, WebKit (Lauf 51169434950 wartet). KI-Prüfung, keine menschliche Fachabnahme.
+
 ### A17 Schutzregeln
 
 **Nicht abnahmefähig** (geringer Mangel A17-1; Nachweis fehlt: Firefox, WebKit). KI-Prüfung; die in `vorschlaege.md` verlangte Fachprüfung fehlt weiter.
@@ -249,7 +263,11 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | A10-7 | gering | Nicht abgehakte Eingaben der anderen Einheit gehen beim Neuladen verloren | tippen, Einheit wechseln, neu laden |
 | A10-8 | mittel | Korrektur im Log erreicht die Planerledigung nicht | 100 kg abschliessen, im Log auf 110 |
 | A11-1 | schwer | Import trennt Zeilen vor den Anführungszeichen; der Wert nach einer mehrzeiligen Notiz fehlt (`parseCsv`) | `Datum;Weitsprung;Notiz;Weitsprung 2` |
-| A11-5 | gering | Beginnt ein Text schon selbst mit Apostroph und Formelzeichen, geht der Apostroph beim Wiedereinlesen verloren (`escapeField` zählt vorhandene Apostrophe nur hinter Trennern, nicht am Anfang) | Notiz «'=schon» exportieren und einlesen: «=schon» |
+| A11-5 | gering | **Behoben** (`0c0b7f8b`). Beginnt ein Text schon selbst mit Apostroph und Formelzeichen, geht der Apostroph beim Wiedereinlesen verloren (`escapeField` zählt vorhandene Apostrophe nur hinter Trennern, nicht am Anfang) | Notiz «'=schon» exportieren und einlesen: «=schon» |
+| TE-1 | mittel bis schwer | «Einstieg erneut durchlaufen» löscht Körperfett und Ruhepuls von heute und speichert ein altes Gewicht als Messung von heute; der Hinweis verspricht, dass Messwerte bleiben (`OnboardingFlow.tsx:149`) | Profil, Schritt zur Person ohne Änderung weiter |
+| TE-2 | mittel | Labor- und Medikamentenformular verlieren Getipptes, sobald sich im Gesundheitsbereich etwas ändert (`LabForm`, `MedForm` in der Elternkomponente) | Wert tippen, dann Zyklusphase antippen |
+| TE-3 | mittel | Rückschritt aus `ef1ed154`: ein angefangener Peak-Week-Wettkampf geht beim Personenwechsel mit und wird bei der anderen Person gespeichert | «Neuer Wettkampf», Name, Person wechseln, «Speichern» |
+| A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
 | A11-3 | mittel | Die eigene Export-CSV wird beim Einlesen nicht erkannt | Bericht-CSV einlesen |
