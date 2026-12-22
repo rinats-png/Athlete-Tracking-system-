@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
-import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { statedMethod } from '@/domain/protocolMatch'
+import type { StoredAthlete } from '@/lib/store/localStore'
+import { comparisonGroups } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -43,20 +43,6 @@ function quantile(sorted: number[], p: number): number {
   return sorted[low] + (sorted[high] - sorted[low]) * (pos - low)
 }
 
-/**
- * Handzeiten und Lichtschranke an einer Station ergeben keinen gemeinsamen
- * Median. Es zählt das häufigste Verfahren; bei Gleichstand ein angegebenes.
- */
-function leadingMethod(hits: StoredResult[]): StoredResult[] {
-  const groups = new Map<string, StoredResult[]>()
-  for (const hit of hits) {
-    const key = statedMethod(hit) ?? ''
-    groups.set(key, [...(groups.get(key) ?? []), hit])
-  }
-  const [first] = [...groups].sort(([a, x], [b, y]) => y.length - x.length || Number(a === '') - Number(b === '') || a.localeCompare(b))
-  return first?.[1] ?? []
-}
-
 export function groupStats(
   athletes: StoredAthlete[],
   testSlug: string,
@@ -71,7 +57,8 @@ export function groupStats(
   })
   // Am selben Tag nach zwei Anleitungen gemessen (älterer App-Stand): nicht mischen.
   const sameInstruction = comparableByProtocol(hits)
-  const values = leadingMethod(sameInstruction).map((hit) => hit.score as number)
+  // Handzeiten und Lichtschranke ergeben keinen gemeinsamen Median: es zählt die grösste vergleichbare Gruppe.
+  const values = (comparisonGroups(sameInstruction, (hit) => hit)[0] ?? []).map((hit) => hit.score as number)
 
   const empty: GroupStats = {
     testSlug,

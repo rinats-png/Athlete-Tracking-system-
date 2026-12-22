@@ -97,8 +97,10 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
   const test = getTest(result.testSlug)
   if (!test) return null
 
-  const mine = comparison?.entries.find((e) => e.athleteId === activeAthleteId) ?? null
-  const values = comparison?.entries.map((e) => e.value) ?? []
+  // Rang und Median nur unter denen, die gleich gemessen haben.
+  const group = comparison && [comparison, ...comparison.others].find((g) => g.entries.some((e) => e.athleteId === activeAthleteId))
+  const mine = group?.entries.find((e) => e.athleteId === activeAthleteId) ?? null
+  const values = group?.entries.map((e) => e.value) ?? []
   const sorted = [...values].sort((a, b) => a - b)
   const median =
     sorted.length === 0
@@ -111,12 +113,12 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
     <Panel className="lg:col-span-2">
       <PanelHeader title={t('meaning.group.title')} subtitle={t('meaning.group.hint')} />
       <div className="px-4 py-3">
-        {mine == null || comparison == null || comparison.covered < 2 ? (
+        {mine == null || comparison == null || values.length < 2 ? (
           <p className="text-[13px] text-ink-secondary">{t('meaning.group.alone')}</p>
         ) : (
           <>
             <p className="readout text-[20px]">
-              {t('meaning.group.rank', { rank: mine.rank, count: comparison.covered })}
+              {t('meaning.group.rank', { rank: mine.rank, count: values.length })}
             </p>
             {median != null && (
               <p className="mt-1 text-[13px] text-ink-secondary">

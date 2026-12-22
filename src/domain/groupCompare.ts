@@ -5,7 +5,7 @@ import { axisIdsFor } from '@/lib/scoring'
 import { axisById } from '@/data/profileAxes'
 import type { RadarAxis } from '@/types/domain'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { statedMethod } from '@/domain/protocolMatch'
+import { comparisonGroups, statedMethod } from '@/domain/protocolMatch'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -46,7 +46,12 @@ export interface TestComparison {
   covered: number
   /** Wie viele ausgewählt waren. Der Nenner gehört neben jede Zahl. */
   selected: number
+  /** Die Rangfolge der grössten vergleichbaren Gruppe. */
   entries: CompareEntry[]
+  /** Das Messverfahren dieser Gruppe; null = nicht angegeben. */
+  method: string | null
+  /** Anders Gemessene: je eigene Rangfolge, nie gemeinsam mit `entries`. */
+  others: { method: string | null; entries: CompareEntry[] }[]
   /**
    * Womit der Vergleich zu nehmen ist: auseinandergehende Bedingungen oder
    * ein zu weiter Zeitraum. Leer heisst nicht «geprüft», sondern nur: in dem,
@@ -119,37 +124,43 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[]): TestComp
   if (raw.length === 0) return null
 
   const higher = test.direction === 'higher_is_better'
-  const values = raw.map((r) => r.result.score as number)
-  const best = higher ? Math.max(...values) : Math.min(...values)
-
-  const sorted = [...raw].sort((a, b) => {
-    const av = a.result.score as number
-    const bv = b.result.score as number
-    return higher ? bv - av : av - bv
-  })
-
   const names = athleteNames(athletes)
-  const entries: CompareEntry[] = sorted.map((r, i) => {
-    const value = r.result.score as number
-    // Gleiche Werte teilen den Rang — sonst behauptete die Liste einen
-    // Unterschied, den die Messung nicht hergibt.
-    const previous = i > 0 ? (sorted[i - 1].result.score as number) : null
-    const rank = previous != null && previous === value ? -1 : i + 1
-    return {
-      athleteId: r.athlete.id,
-      name: names.get(r.athlete.id) ?? '',
-      value,
-      performedAt: r.result.performedAt,
-      rank,
-      shareOfBest: best === 0 ? 0 : Math.round((higher ? value / best : best / value) * 100),
+
+  // Rang und Anteil gelten nur innerhalb dessen, was gleich gemessen wurde.
+  const ranked = (group: typeof raw): CompareEntry[] => {
+    const values = group.map((r) => r.result.score as number)
+    const best = higher ? Math.max(...values) : Math.min(...values)
+    const sorted = [...group].sort((a, b) => {
+      const av = a.result.score as number
+      const bv = b.result.score as number
+      return higher ? bv - av : av - bv
+    })
+    const entries: CompareEntry[] = sorted.map((r, i) => {
+      const value = r.result.score as number
+      // Gleiche Werte teilen den Rang — sonst behauptete die Liste einen
+      // Unterschied, den die Messung nicht hergibt.
+      const previous = i > 0 ? (sorted[i - 1].result.score as number) : null
+      const rank = previous != null && previous === value ? -1 : i + 1
+      return {
+        athleteId: r.athlete.id,
+        name: names.get(r.athlete.id) ?? '',
+        value,
+        performedAt: r.result.performedAt,
+        rank,
+        shareOfBest: best === 0 ? 0 : Math.round((higher ? value / best : best / value) * 100),
+      }
+    })
+    // Geteilte Ränge nachtragen: -1 übernimmt den Rang des Vorgängers.
+    for (let i = 1; i < entries.length; i++) {
+      if (entries[i].rank === -1) entries[i].rank = entries[i - 1].rank
     }
-  })
-  // Geteilte Ränge nachtragen: -1 übernimmt den Rang des Vorgängers.
-  for (let i = 1; i < entries.length; i++) {
-    if (entries[i].rank === -1) entries[i].rank = entries[i - 1].rank
+    return entries
   }
 
-  const dates = entries.map((e) => e.performedAt).sort()
+  const [leading, ...rest] = comparisonGroups(raw, (r) => r.result).map((group) => ({ method: statedMethod(group[0].result), entries: ranked(group) }))
+  const entries = leading.entries
+
+  const dates = raw.map((r) => r.result.performedAt).sort()
   const spreadDays = Math.round(daysBetween(dates[0], dates[dates.length - 1]))
 
   const gaps: ContextGap[] = []
@@ -162,7 +173,7 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[]): TestComp
   if (distinct((r) => r.context.timeOfDay)) gaps.push('time_of_day')
   if (spreadDays > COMPARABLE_WINDOW_DAYS) gaps.push('age_spread')
 
-  return { slug, covered: raw.length, selected: athletes.length, entries, gaps, spreadDays }
+  return { slug, covered: raw.length, selected: athletes.length, entries, method: leading.method, others: rest, gaps, spreadDays }
 }
 
 /**

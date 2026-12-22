@@ -84,6 +84,33 @@ export function protocolKey(result: StoredResult): string {
   ])
 }
 
+/**
+ * Was ZWISCHEN Personen gleich sein muss, damit Werte in einer Rangfolge oder
+ * einem Median stehen dürfen: Messverfahren, die Vorgaben des Tests und bei
+ * gerätegebundenen Tests das Gerät. «Unbekannt» ist nur sich selbst gleich.
+ */
+export function comparisonKey(result: StoredResult): string {
+  return JSON.stringify([
+    statedMethod(result),
+    ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
+    getTest(result.testSlug)?.deviceBound === 'critical' ? text(result.context?.equipment) : null,
+  ])
+}
+
+/**
+ * Teilt Messungen in Gruppen, die je für sich vergleichbar sind. Zuerst die
+ * grösste; bei Gleichstand die mit angegebenem Verfahren.
+ */
+export function comparisonGroups<T>(items: T[], resultOf: (item: T) => StoredResult): T[][] {
+  const groups = new Map<string, T[]>()
+  for (const item of items) {
+    const key = comparisonKey(resultOf(item))
+    groups.set(key, [...(groups.get(key) ?? []), item])
+  }
+  const unstated = (g: T[]) => Number(statedMethod(resultOf(g[0])) == null)
+  return [...groups].sort(([a, x], [b, y]) => y.length - x.length || unstated(x) - unstated(y) || a.localeCompare(b)).map(([, g]) => g)
+}
+
 /** Dürfen zwei Ergebnisse gegeneinander gestellt werden? Nur derselbe Test unter demselben Protokoll. */
 export function sameProtocol(a: StoredResult, b: StoredResult): boolean {
   if (a.testSlug !== b.testSlug || protocolKey(a) !== protocolKey(b)) return false

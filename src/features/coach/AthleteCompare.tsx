@@ -196,34 +196,51 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
               ))}
             </tr>
           </thead>
-          <tbody>
-            {comparison.entries.map((entry) => {
-              const shown = formatMeasurement(entry.value, test.primaryUnit, locale)
-              return (
-                <tr key={entry.athleteId} className="border-b border-line/60">
-                  <td className="px-3 py-2">
-                    <span className="readout mr-2">{entry.rank}</span>
-                    {nameOf(entry.athleteId)}
-                  </td>
-                  <td className="readout px-3 py-2">
-                    {shown.value}
-                    {shown.unit ? ` ${shown.unit}` : ''}
-                  </td>
-                  <td className="px-3 py-2">
-                    <span
-                      className="coverage-bar mr-2 align-middle"
-                      style={{ '--coverage': `${entry.shareOfBest}%` } as React.CSSProperties}
-                      aria-hidden
-                    />
-                    <span className="readout text-[12px]">{entry.shareOfBest}</span>
-                  </td>
-                  <td className="px-3 py-2 text-ink-secondary">
-                    {formatDate(entry.performedAt, locale)}
-                  </td>
+          {[comparison, ...comparison.others].map((group) => (
+            <tbody key={group.entries[0].athleteId}>
+              {comparison.others.length > 0 && (
+                <tr className="border-b border-line">
+                  <th colSpan={4} scope="rowgroup" className="label-tag px-3 py-2 text-left font-semibold">
+                    {group.method == null ? t('protocol.methodUnstated') : t(`protocol.methods.${group.method}`)}
+                  </th>
                 </tr>
-              )
-            })}
-          </tbody>
+              )}
+              {group.entries.map((entry) => {
+                const shown = formatMeasurement(entry.value, test.primaryUnit, locale)
+                // Wer allein so gemessen hat, hat keinen Rang und keinen Anteil am Besten.
+                const alone = comparison.others.length > 0 && group.entries.length < 2
+                return (
+                  <tr key={entry.athleteId} className="border-b border-line/60">
+                    <td className="px-3 py-2">
+                      <span className="readout mr-2">{alone ? '—' : entry.rank}</span>
+                      {nameOf(entry.athleteId)}
+                    </td>
+                    <td className="readout px-3 py-2">
+                      {shown.value}
+                      {shown.unit ? ` ${shown.unit}` : ''}
+                    </td>
+                    <td className="px-3 py-2">
+                      {alone ? (
+                        <span className="text-[12px] text-ink-muted">—</span>
+                      ) : (
+                        <>
+                          <span
+                            className="coverage-bar mr-2 align-middle"
+                            style={{ '--coverage': `${entry.shareOfBest}%` } as React.CSSProperties}
+                            aria-hidden
+                          />
+                          <span className="readout text-[12px]">{entry.shareOfBest}</span>
+                        </>
+                      )}
+                    </td>
+                    <td className="px-3 py-2 text-ink-secondary">
+                      {formatDate(entry.performedAt, locale)}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          ))}
         </table>
       </ScrollRegion>
       {comparison.gaps.length > 0 && (

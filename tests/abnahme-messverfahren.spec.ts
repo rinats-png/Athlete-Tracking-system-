@@ -126,7 +126,6 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
   })
 
   test('Athletenvergleich: keine Rangfolge über Verfahren hinweg', () => {
-    test.fail(true, 'Mangel A03-1: compareOnTest ordnet Handzeit, Lichtschranke und «ohne Angabe» in EINE Rangfolge')
     const at = (id: string, score: number, m: string | null) => person(id, [result(id, 'sprint_30m', '2026-03-01', score, m)])
     const gruppe = [at('gate', 4.5, 'light_gate'), at('hand', 4.1, 'hand_stopwatch'), at('alt', 4.0, null)]
     const c = compareOnTest('sprint_30m', gruppe)!
@@ -249,7 +248,6 @@ test.describe('A03 Oberfläche', () => {
   })
 
   test('Athletenvergleich: die Handzeit steht nicht als Rang 1 über den Lichtschrankenzeiten', async ({ page }) => {
-    test.fail(true, 'Mangel A03-1: /trainer/vergleich rankt über Verfahren hinweg (Handzeit = Rang 1, «Anteil am Besten»)')
     await seedCoach(page, GRUPPE)
     await page.goto('/trainer/vergleich', { waitUntil: 'domcontentloaded' })
     for (const n of ['Mara', 'Jonas', 'Timo']) await page.getByRole('checkbox', { name: n }).check()
@@ -261,7 +259,6 @@ test.describe('A03 Oberfläche', () => {
   })
 
   test('Ergebnis im Trainermodus: Rang und Median nur innerhalb des Verfahrens', async ({ page }) => {
-    test.fail(true, 'Mangel A03-1: GroupStandingPanel nennt «Rang 2 von 3» und einen Median über Handzeit und Lichtschranke')
     await seedCoach(page, GRUPPE)
     await page.goto('/ergebnis/m', { waitUntil: 'domcontentloaded' })
     const rang = page.getByRole('main').getByText(/Rang \d+ von \d+/)
@@ -354,4 +351,16 @@ test.describe('A03 Oberfläche', () => {
     const i = kopf.split(',').indexOf('measurement_method')
     expect(zeilen.map((z) => z.split(',')[i])).toEqual(['light_gate', '', 'hand_stopwatch'])
   })
+})
+
+test('Athletenvergleich: anders Gemessene stehen in eigener Rangfolge, Vorgaben trennen ebenso', () => {
+  const at = (id: string, slug: string, score: number, m: string | null, values = {}) => person(id, [result(id, slug, '2026-03-01', score, m, { values })])
+  const c = compareOnTest('sprint_30m', [at('g1', 'sprint_30m', 4.7, 'light_gate'), at('h1', 'sprint_30m', 4.1, 'hand_stopwatch'), at('g2', 'sprint_30m', 4.5, 'light_gate'), at('u', 'sprint_30m', 4.0, null)])!
+  expect(c.method).toBe('light_gate')
+  expect(c.entries.map((e) => [e.athleteId, e.rank])).toEqual([['g2', 1], ['g1', 2]])
+  expect(c.others.map((g) => [g.method, g.entries.map((e) => e.athleteId)])).toEqual([['hand_stopwatch', ['h1']], [null, ['u']]])
+  // Andere Last ist eine andere Aufgabe.
+  const last = compareOnTest('farmers_carry', [at('a', 'farmers_carry', 30, null, { loadKg: 32, distanceM: 40 }), at('b', 'farmers_carry', 20, null, { loadKg: 16, distanceM: 40 })])!
+  expect(last.entries).toHaveLength(1)
+  expect(last.others).toHaveLength(1)
 })
