@@ -815,7 +815,6 @@ test.describe('Trend und Analyse', () => {
   })
 
   test('A-24b Viele Wiederholungen eines Wiederholungstests sind kein geschätztes 1RM (M-A04)', () => {
-    test.fail(true, 'Mangel M-A04: jeder Test mit über 10 Wdh. gilt als «1RM geschätzt» und als zweifelhaft')
     // 25 Klimmzüge, 60 Burpees: die Wiederholungen SIND das Messergebnis
     for (const [slug, reps] of [['pull_up_max_reps', 25], ['burpee_test_3min', 60]] as const) {
       const got = An.confidenceScore([res(slug, reps, 1)], new Date(iso(2))).components.find((c) => c.key === 'quality')!
@@ -1959,7 +1958,6 @@ test.describe('Nachkommastellen, führende Grundlage, Belegstufe, Kohorte', () =
   })
 
   test('A-54c «aus N Messungen» zählt Messungen, nicht Tests (M-A05)', () => {
-    test.fail(true, 'Mangel M-A05: angezeigt wird die Zahl der verschiedenen Tests auf der Achse')
     // fünf Ausdauermessungen desselben Tests; die Oberfläche schreibt «aus {count} Messungen»
     const list = [1, 2, 3, 4, 5].map((d) => res('cooper_12min', 2500 + d * 10, d * 20, { metrics: { vo2max_ml_kg_min: 40 + d } }))
     const axes = radarProfile(list, 'personal_best', new Date(iso(120)), discipline.id)
