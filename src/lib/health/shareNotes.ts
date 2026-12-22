@@ -1,6 +1,6 @@
 import type { HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth } from '@/lib/store/localStore'
-import { LIST_OF, consentFor, grantsStanding, wasEverWithdrawn } from '@/domain/health'
+import { LIST_OF, consentFor, grantsStanding, wasEverWithdrawn } from '@/domain/healthConsent'
 import { fingerprint } from '@/domain/fingerprint'
 import { hashOf } from '@/domain/syncRecords'
 

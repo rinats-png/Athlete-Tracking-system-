@@ -1,7 +1,7 @@
 import type { EvidenceRule, Range } from '@/domain/trainingTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import { blockWeek } from '@/domain/trainingBlock'
-import { SESSION_PART, type Change, type IntentPct, type Proposal } from '@/domain/adaptation'
+import { SESSION_PART, type Change, type IntentPct, type Proposal, painRecently } from '@/domain/adaptation'
 
 /**
  * Adaptive Anpassung für EIGENE und BERECHNETE Pläne (Trainingsbibliothek,
@@ -14,8 +14,9 @@ import { SESSION_PART, type Change, type IntentPct, type Proposal } from '@/doma
  * WAS DIE MECHANIK IST — UND WAS NICHT: Die Stufen ±10/20/30 und die Skala
  * 1–5 stammen aus dem Produktkonzept (KYDON Trainingsplan-Gesamtmaster v3,
  * Abschnitt E «±10/20/30 %», §10.4 und §11 «Adaptive Review»), nicht aus einer
- * Studie. Sie sind ein Änderungs-WUNSCH, kein Multiplikator. Welche
- * Stellgröße sich bewegt, ist eine Produktfestlegung von KYDON. Nichts davon
+ * Studie. Sie sind ein Änderungs-WUNSCH; nur reine Dauer-Einheiten rechnen
+ * die Minuten mit der Prozentzahl. Welche Stellgröße sich bewegt, ist eine
+ * Produktfestlegung von KYDON. Nichts davon
  * ist eine Trainingsregel mit Quelle im Sinne von Regel 11; die Anpassung
  * dosiert deshalb nie selbst, sondern bleibt in GRENZEN, die von anderswo
  * kommen:
@@ -106,8 +107,10 @@ export function originalValue(block: StoredTrainingBlock, sessionId: string, par
 
 /** Kappung ohne Regel um den ursprünglichen Wert. */
 export function capRange(original: number, field: OwnField): Range {
-  const lo = Math.max(HARD[field][0], Math.floor(original * (1 - OWN_CAP_PCT / 100)))
-  const hi = Math.min(HARD[field][1], Math.ceil(original * (1 + OWN_CAP_PCT / 100)))
+  // Oben nach innen gerundet: bei wenigen Sätzen lieber nicht erhöhen als die Zusage brechen (2 → 3 wären +50 %).
+  // Unten bleibt immer ein Schritt möglich (nach Schmerz muss leichter gehen).
+  const lo = Math.max(HARD[field][0], Math.min(Math.ceil((original * (100 - OWN_CAP_PCT)) / 100), original - 1))
+  const hi = Math.min(HARD[field][1], Math.floor((original * (100 + OWN_CAP_PCT)) / 100))
   return [lo, Math.max(lo, hi)]
 }
 
@@ -149,10 +152,10 @@ function target(part: StoredPlannedSession['blocks'][number], step: number): { f
 export function proposeOwnAdjustment(
   block: StoredTrainingBlock,
   pct: IntentPct,
-  opts: { today: string; bounds: OwnBounds; rules: EvidenceRule[] },
+  /** `blocks`: alle Blöcke des Athleten, damit Schmerz auch aus einem früheren sperrt. */
+  opts: { today: string; bounds: OwnBounds; rules: EvidenceRule[]; blocks?: StoredTrainingBlock[] },
 ): OwnProposal {
-  const dayNum = (d: string) => Date.parse(`${d}T00:00:00Z`) / 86_400_000
-  const painRecent = block.completions.some((c) => c.pain && dayNum(opts.today) - dayNum(c.day) <= 14 && dayNum(c.day) <= dayNum(opts.today))
+  const painRecent = painRecently([block, ...(opts.blocks ?? [])], opts.today)
   if (pct > 0 && painRecent) return { pct, changes: [], atLimit: 0, blocked: true, bounds: [], noRuleRange: 0 }
   const byId = new Map(opts.rules.map((r) => [r.id, r]))
   const step = Math.abs(pct) / 10
@@ -163,6 +166,15 @@ export function proposeOwnAdjustment(
   let noRuleRange = 0
 
   const push = (s: StoredPlannedSession, part: number, field: OwnField, from: number, to: number, bound: OwnBound) => {
+    // Kappung ohne Regel: ein zu grosser Schritt geht bis zur nächsten erlaubten Zahl, nie gegen die Richtung.
+    if (bound.source === 'cap') {
+      const capped = Math.min(bound.range[1], Math.max(bound.range[0], to))
+      if (to !== from && (capped === from || capped > from !== to > from)) {
+        atLimit++
+        return
+      }
+      to = capped
+    }
     if (to === from) return
     if (to < bound.range[0] || to > bound.range[1]) {
       atLimit++
@@ -199,7 +211,8 @@ export function proposeOwnAdjustment(
       }
     } else if (s.plannedDurationMin != null) {
       const from = s.plannedDurationMin
-      const to = Math.round(from * (1 + pct / 100))
+      // Zur heutigen Dauer hin gerundet, sonst fiele +30 % knapp aus der Kappung.
+      const to = (pct > 0 ? Math.floor : Math.ceil)((from * (100 + pct)) / 100)
       const own = validOwn(opts.bounds[boundKey(s.id, SESSION_PART)]?.durationMin, 'durationMin')
       const bound: OwnBound = own ? { source: 'own', range: own, ruleId: null } : { source: 'cap', range: capRange(originalValue(block, s.id, SESSION_PART, 'durationMin', from), 'durationMin'), ruleId: null }
       push(s, SESSION_PART, 'durationMin', from, to, bound)

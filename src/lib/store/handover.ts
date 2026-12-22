@@ -2,7 +2,7 @@ import { CURRENT_SCHEMA_VERSION, newId } from '@/lib/store/localStore'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { readAthlete } from '@/lib/store/readAthlete'
 import type { QuarantineEntry } from '@/lib/store/schema'
-import { fromFile, withoutHeld } from '@/domain/health'
+import { fromFile, withoutHeld } from '@/domain/healthConsent'
 
 /**
  * Übergabe eines einzelnen Athleten.

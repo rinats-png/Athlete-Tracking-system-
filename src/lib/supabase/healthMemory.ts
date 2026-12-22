@@ -1,5 +1,5 @@
 import type { StoredData, StoredHealth } from '@/lib/store/localStore'
-import { confirmGrants, mergeConsents, recognised, sameConsents } from '@/domain/health'
+import { confirmGrants, mergeConsents, recognised, sameConsents } from '@/domain/healthConsent'
 import { mergeNotes, sameNotes, type ShareNote } from '@/lib/health/shareNotes'
 import { mayLeave } from './outgoing'
 import { storedUser } from './session'

@@ -166,10 +166,10 @@ test('was eine ältere App liest: der Widerruf einer neuen Zusage steht als solc
   expect(consentFor({ ...first, consents: mergeConsents(first.consents, dort) }, 'lab').state).toBe('withdrawn')
 })
 
-test('Bestand von Version 53: gültig bleibt gültig, widerrufen bleibt widerrufen, und nichts bekommt eine gewürfelte Kennung', () => {
+test('Bestand von Version 52: gültig bleibt gültig, widerrufen bleibt widerrufen, und nichts bekommt eine gewürfelte Kennung', () => {
   const consent = (grantedAt: string | null, withdrawnAt: string | null) => [{ category: 'lab', grantedAt, withdrawnAt, version: consentFor(grantConsent(ada().health, 'lab', AT), 'lab').version }]
   const laden = (grantedAt: string | null, withdrawnAt: string | null, labs: StoredLabEntry[]) => {
-    const alt = { ...storeOf({ ...ada(), health: { ...ada().health, labs } }), version: 53 } as unknown as { athletes: { health: { consents: unknown } }[] }
+    const alt = { ...storeOf({ ...ada(), health: { ...ada().health, labs } }), version: 52 } as unknown as { athletes: { health: { consents: unknown } }[] }
     alt.athletes[0].health.consents = consent(grantedAt, withdrawnAt)
     return parseStoredData(alt).data!.athletes[0].health
   }

@@ -1,6 +1,6 @@
 # Cloud-Sitzungen: Aufteilung und gemeinsame Regeln
 
-Stand: 22.12.2026, 16:35. Jede Sitzung hat eine eigene Maschine und führt eigene Agenten. Nur die Koordination führt nach `cloud/integration` zusammen.
+Stand: 22.12.2026, 17:55. Jede Sitzung hat eine eigene Maschine und führt eigene Agenten. Nur die Koordination führt nach `cloud/integration` zusammen.
 
 | Sitzung | Zweig(e) | Aufgabe |
 |---|---|---|
@@ -12,6 +12,13 @@ Stand: 22.12.2026, 16:35. Jede Sitzung hat eine eigene Maschine und führt eigen
 | Design | `cloud/s-design*` | Designumsetzung nach Marke 17B und Produktvorschauen |
 | Training | `cloud/s-training*` | Training und Coaches |
 | Abnahme | `cloud/s-abnahme*` | Unabhängige Abnahme stabiler Pakete, Firefox, WebKit, Barrierefreiheit |
+| Korrekturen | `cloud/s-korrektur*` | Mängel aus der Abnahme beheben |
+| Referenzdatenbank 1 | `cloud/r-daten-leistung` | Leistungsdatensätze laden, Lizenz prüfen, normalisieren, Perzentile rechnen |
+| Referenzdatenbank 2 | `cloud/r-daten-bewegung` | Kampfsport, Bewegung, Reha, Übungskataloge, Projekte |
+| Trainingsmethoden | `cloud/s-methoden` | Methoden, Timer, Kampfsport, Beweglichkeit, begleiteter Wiedereinstieg |
+| Zweitrecherche | bei Wissenschaft 1 (27 Fälle, Protokolle) und Wissenschaft 2 (96 Fälle) | Abgleich mit der unabhängigen Zweitrecherche, Auftrag 5 |
+| Schutzregeln | `cloud/s-schutz` | Schwellen und fehlende Schutzregeln umsetzen (Minderjährige, Warnzeichen, Hitze, Trinken, Schmerz) nach `docs/forschung/schwellen/vorschlaege.md` |
+| Fremdprüfung Abgleich | `cloud/p0-fremdpruefung` | Unabhängige Prüfung von `cloud/p0-gesamt`, behebt nichts |
 | Regression | `cloud/regression-2212` | Vollständige Chromium-Läufe |
 
 ## Regeln für alle

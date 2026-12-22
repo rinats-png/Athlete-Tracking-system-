@@ -1,6 +1,6 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { decryptJson, encryptJson, opaqueId, type HealthKeys } from './crypto'
-import { wasEverWithdrawn } from '@/domain/health'
+import { wasEverWithdrawn } from '@/domain/healthConsent'
 import { deletedEntries, healthRecords, recordStanding } from './sync'
 
 /** Was der Widerruf von der Tabelle braucht; `null`/`false` heisst: der Server hat nicht mitgemacht. */

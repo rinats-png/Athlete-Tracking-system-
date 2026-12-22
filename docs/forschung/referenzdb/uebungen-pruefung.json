@@ -1,0 +1,406 @@
+{
+ "stand": "2026-12-22",
+ "geprueft": "cloud/r-daten-bewegung 5ba2fb9",
+ "geprueft_von": "ki_einfach",
+ "eintraege": [
+  {
+   "rang": 1,
+   "id_vorschlag": "VORSCHLAG_UCHI_KOMI_PARTNER",
+   "ausfuehrung_in_quelle": "teilweise",
+   "urteil": "aenderung",
+   "hinweis": "Quelle belegt nur, dass es die Übungsform gibt, nicht die Ausführung; Hinweis Körperkontakt und Sturz: nicht in der Schwangerschaft, nicht vor Freigabe nach Kopf- oder Halsverletzung"
+  },
+  {
+   "rang": 2,
+   "id_vorschlag": "VORSCHLAG_UCHI_KOMI_BAND",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "Text neu schreiben: der Satz, dass die Bandenden Ärmel und Revers vertreten, steht fast gleich in der Quelle; Augenverletzung durch reissendes Band nennen"
+  },
+  {
+   "rang": 3,
+   "id_vorschlag": "VORSCHLAG_NAGE_KOMI",
+   "ausfuehrung_in_quelle": "teilweise",
+   "urteil": "nicht",
+   "hinweis": "Sturz am Partner; Ausführung nicht belegt; Kopfverletzungsrisiko bei Jugendlichen; Aufsicht und Alter kann die App nicht durchsetzen"
+  },
+  {
+   "rang": 4,
+   "id_vorschlag": "VORSCHLAG_GI_KLIMMZUG",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "Quelle beschreibt zwei Handtücher, der Vorschlag ein Tuch mit zwei Enden"
+  },
+  {
+   "rang": 5,
+   "id_vorschlag": "VORSCHLAG_GI_HANG",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "–"
+  },
+  {
+   "rang": 6,
+   "id_vorschlag": "VORSCHLAG_DEAD_HANG",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle für die Ausführung nachtragen"
+  },
+  {
+   "rang": 7,
+   "id_vorschlag": "VORSCHLAG_SEILKLETTERN",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "Sturz aus der Höhe: nicht in der Schwangerschaft; Höhe begrenzen; Aufsicht unter 18 Jahren kann die App nicht durchsetzen"
+  },
+  {
+   "rang": 8,
+   "id_vorschlag": "VORSCHLAG_SPRAWL",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen; Bauchaufprall: nicht in der Schwangerschaft"
+  },
+  {
+   "rang": 9,
+   "id_vorschlag": "VORSCHLAG_HUEFTFLUCHT",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen; Rückenlage in der späten Schwangerschaft vermeiden"
+  },
+  {
+   "rang": 10,
+   "id_vorschlag": "VORSCHLAG_BRUECKE_ROLLE",
+   "ausfuehrung_in_quelle": "teilweise",
+   "urteil": "aenderung",
+   "hinweis": "Hüfthub und Drehung belegt; Abbruch bei Nackenschmerz, Schwindel oder Kribbeln ergänzen wie bei den Nackenübungen; Rückenlage"
+  },
+  {
+   "rang": 11,
+   "id_vorschlag": "VORSCHLAG_TECHNISCHES_AUFSTEHEN",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen; Hinweis für Handgelenk und Schulter fehlt"
+  },
+  {
+   "rang": 12,
+   "id_vorschlag": "VORSCHLAG_FALL_RUECKWAERTS",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "nicht",
+   "hinweis": "die zitierte Arbeit beschreibt keine Ausführung und nur Erwachsene; Ersatzquelle siehe unten; erst nach Prüfung durch einen Judotrainer"
+  },
+  {
+   "rang": 13,
+   "id_vorschlag": "VORSCHLAG_FALL_SEITWAERTS",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "nicht",
+   "hinweis": "wie 12"
+  },
+  {
+   "rang": 14,
+   "id_vorschlag": "VORSCHLAG_VORWAERTSROLLE",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "nicht",
+   "hinweis": "wie 12; auch die Ersatzquelle beschreibt die Schulterrolle in der gelesenen Stelle nicht"
+  },
+  {
+   "rang": 15,
+   "id_vorschlag": "VORSCHLAG_NACKEN_FLEXION_ISO",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "Quelle ersetzen (siehe unten); ergänzen: nach Kopf- oder Halsverletzung und bei ausstrahlenden Beschwerden erst nach ärztlicher Klärung"
+  },
+  {
+   "rang": 16,
+   "id_vorschlag": "VORSCHLAG_NACKEN_EXTENSION_ISO",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "wie 15"
+  },
+  {
+   "rang": 17,
+   "id_vorschlag": "VORSCHLAG_NACKEN_SEITLICH_ISO",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "wie 15"
+  },
+  {
+   "rang": 18,
+   "id_vorschlag": "VORSCHLAG_CHIN_TUCK",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "Abbruchsatz fehlt, obwohl 15 bis 17 ihn haben; sonst wie 15 (Quellen genügen)"
+  },
+  {
+   "rang": 19,
+   "id_vorschlag": "VORSCHLAG_NACKEN_KOPFGESCHIRR",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "nicht",
+   "hinweis": "Zusatzlast auf der Halswirbelsäule ohne einsehbare Quelle für Ausführung und Steigerung; erst nach Fachprüfung, dann nur mit Trainer"
+  },
+  {
+   "rang": 21,
+   "id_vorschlag": "VORSCHLAG_PENETRATION_STEP",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "aenderung",
+   "hinweis": "die Quelle ist eine Videoseite ohne Beschreibung der Ausführung; Quelle ersetzen"
+  },
+  {
+   "rang": 22,
+   "id_vorschlag": "VORSCHLAG_PUMMELING",
+   "ausfuehrung_in_quelle": "teilweise",
+   "urteil": "aenderung",
+   "hinweis": "Unterhaken belegt, Übungsablauf nicht; Hinweis Körperkontakt und Sturz: nicht in der Schwangerschaft, nicht vor Freigabe nach Kopf- oder Halsverletzung"
+  },
+  {
+   "rang": 23,
+   "id_vorschlag": "VORSCHLAG_GRIFFKAMPF",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen; Hinweis Körperkontakt und Sturz: nicht in der Schwangerschaft, nicht vor Freigabe nach Kopf- oder Halsverletzung"
+  },
+  {
+   "rang": 24,
+   "id_vorschlag": "VORSCHLAG_SCHATTENBOXEN",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen"
+  },
+  {
+   "rang": 25,
+   "id_vorschlag": "VORSCHLAG_SANDSACK",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen; Hinweis für Hand und Handgelenk fehlt; Alias «Sandsack» kollidiert mit dem Gewichtssack der App (`eq_sandbag`)"
+  },
+  {
+   "rang": 26,
+   "id_vorschlag": "VORSCHLAG_PRATZEN",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "aenderung",
+   "hinweis": "die Quelle (Bob and weave) erwähnt Pratzen nicht; Quelle ersetzen; Hinweis Körperkontakt und Sturz: nicht in der Schwangerschaft, nicht vor Freigabe nach Kopf- oder Halsverletzung"
+  },
+  {
+   "rang": 27,
+   "id_vorschlag": "VORSCHLAG_SLIP",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "Kopf zur Seite, Drehung und Gewichtsverlagerung belegt (berichtigt nach erneuter Lesung)"
+  },
+  {
+   "rang": 28,
+   "id_vorschlag": "VORSCHLAG_ABTAUCHEN_ROLLEN",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "Fehlerliste umschreiben: zwei von drei Punkten stehen so in der Quelle"
+  },
+  {
+   "rang": 29,
+   "id_vorschlag": "VORSCHLAG_SIT_OUT",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen; Kennung und Alias heissen Sit-out, beschrieben ist der Sit-through; Hinweis Handgelenk"
+  },
+  {
+   "rang": 30,
+   "id_vorschlag": "VORSCHLAG_GRANBY",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "nicht",
+   "hinweis": "Rolle nahe der Halswirbelsäule, einzige Quelle nicht einsehbar; erst nach Prüfung durch einen Trainer"
+  },
+  {
+   "rang": 31,
+   "id_vorschlag": "VORSCHLAG_PLATE_PINCH",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "–"
+  },
+  {
+   "rang": 32,
+   "id_vorschlag": "VORSCHLAG_WRIST_ROLLER",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "Quelle: Arme gestreckt nach vorn; im Vorschlag fehlt die Armhaltung"
+  },
+  {
+   "rang": 33,
+   "id_vorschlag": "VORSCHLAG_HANDGELENK_BEUGEN",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "–"
+  },
+  {
+   "rang": 34,
+   "id_vorschlag": "VORSCHLAG_HANDGELENK_STRECKEN",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "–"
+  },
+  {
+   "rang": 35,
+   "id_vorschlag": "VORSCHLAG_PRO_SUPINATION",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quellen zeigen Kabelzug oder Drehen ohne Last, nicht die einseitig beladene Hantel; Quelle ersetzen"
+  },
+  {
+   "rang": 36,
+   "id_vorschlag": "VORSCHLAG_WIPERS",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "aenderung",
+   "hinweis": "die Quelle beschreibt die Übung hängend an der Stange, der Vorschlag liegend; Quelle ersetzen; Abbruch bei Rückenschmerz; Rückenlage"
+  },
+  {
+   "rang": 37,
+   "id_vorschlag": "VORSCHLAG_V_UP",
+   "ausfuehrung_in_quelle": "teilweise",
+   "urteil": "aenderung",
+   "hinweis": "Rückenschmerz, Schwangerschaft und Zeit nach der Geburt nennen; Stufe LOW passt nicht zur gestreckten Form"
+  },
+  {
+   "rang": 38,
+   "id_vorschlag": "VORSCHLAG_BAND_PULL_APART",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "nah an der wger-Fassung: Bewegungsziel und Rückweg neu formulieren"
+  },
+  {
+   "rang": 39,
+   "id_vorschlag": "VORSCHLAG_AUSSENROTATION_BAND",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen; nach Schulterverletzung erst nach Klärung"
+  },
+  {
+   "rang": 40,
+   "id_vorschlag": "VORSCHLAG_SCAPULA_PUSHUP",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "nah an der wger-Fassung: neu formulieren"
+  },
+  {
+   "rang": 41,
+   "id_vorschlag": "VORSCHLAG_PRONE_YTW",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "aenderung",
+   "hinweis": "die Quelle nennt nur den Zweck, keine Armstellungen; Quelle ersetzen"
+  },
+  {
+   "rang": 42,
+   "id_vorschlag": "VORSCHLAG_WALL_SLIDE",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "aenderung",
+   "hinweis": "beide einsehbaren Quellen zeigen anderes: Rücken zur Wand, bzw. eine Knieübung gleichen Namens; Quelle ersetzen"
+  },
+  {
+   "rang": 43,
+   "id_vorschlag": "VORSCHLAG_CLAMSHELL",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "–"
+  },
+  {
+   "rang": 44,
+   "id_vorschlag": "VORSCHLAG_BAND_SEITSCHRITTE",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen (siehe unten)"
+  },
+  {
+   "rang": 45,
+   "id_vorschlag": "VORSCHLAG_EINBEINSTAND",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "eine Quelle stammt aus der Nachbehandlung am Knie; keine Reha-Aussage daraus ableiten"
+  },
+  {
+   "rang": 46,
+   "id_vorschlag": "VORSCHLAG_HIP_AIRPLANE",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "Text neu schreiben: folgt der wger-Fassung Satz für Satz"
+  },
+  {
+   "rang": 47,
+   "id_vorschlag": "VORSCHLAG_COSSACK",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "aenderung",
+   "hinweis": "die Quelle nennt nur Zweck und Muskeln; Quelle ersetzen"
+  },
+  {
+   "rang": 48,
+   "id_vorschlag": "VORSCHLAG_ADDUKTOR_ROCKBACK",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "aenderung",
+   "hinweis": "nah an der wger-Fassung: neu formulieren"
+  },
+  {
+   "rang": 49,
+   "id_vorschlag": "VORSCHLAG_SCHMETTERLING",
+   "ausfuehrung_in_quelle": "teilweise",
+   "urteil": "entwurf",
+   "hinweis": "Vorneigen ist eigene Ergänzung"
+  },
+  {
+   "rang": 50,
+   "id_vorschlag": "VORSCHLAG_HAMSTRING_DEHNUNG",
+   "ausfuehrung_in_quelle": "teilweise",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle zeigt nur die Form auf dem Stuhl; bei Kribbeln oder Ausstrahlung ins Bein aufhören"
+  },
+  {
+   "rang": 51,
+   "id_vorschlag": "VORSCHLAG_THREAD_NEEDLE",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "Öffnen des Arms zur Decke ist eigene Ergänzung"
+  },
+  {
+   "rang": 52,
+   "id_vorschlag": "VORSCHLAG_LAT_DEHNUNG",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "Quelle ersetzen (siehe unten)"
+  },
+  {
+   "rang": 53,
+   "id_vorschlag": "VORSCHLAG_INCHWORM",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen; Hinweis Handgelenk"
+  },
+  {
+   "rang": 54,
+   "id_vorschlag": "VORSCHLAG_HANDGELENK_MOBI",
+   "ausfuehrung_in_quelle": "teilweise",
+   "urteil": "entwurf",
+   "hinweis": "Kreisen belegt, Wiegen im Vierfüsserstand ist eigene Ergänzung"
+  },
+  {
+   "rang": 55,
+   "id_vorschlag": "VORSCHLAG_NACKEN_MOBI",
+   "ausfuehrung_in_quelle": "nicht einsehbar",
+   "urteil": "aenderung",
+   "hinweis": "einsehbare Quelle nachtragen; nach Kopf- oder Halsverletzung erst nach Klärung"
+  },
+  {
+   "rang": 56,
+   "id_vorschlag": "VORSCHLAG_LANDMINE_PRESS",
+   "ausfuehrung_in_quelle": "ja",
+   "urteil": "entwurf",
+   "hinweis": "–"
+  },
+  {
+   "rang": 57,
+   "id_vorschlag": "VORSCHLAG_TIBIALIS",
+   "ausfuehrung_in_quelle": "teilweise",
+   "urteil": "entwurf",
+   "hinweis": "Quelle: frei stehend; die Wand ist eigene Ergänzung"
+  },
+  {
+   "rang": 58,
+   "id_vorschlag": "VORSCHLAG_REVERSE_NORDIC",
+   "ausfuehrung_in_quelle": "nein",
+   "urteil": "aenderung",
+   "hinweis": "die Quelle nennt nur den Namen; Quelle ersetzen; nach Knieverletzung erst nach Klärung"
+  }
+ ]
+}

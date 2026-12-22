@@ -1,4 +1,4 @@
-import { newWithdrawals, removedEntries } from '@/domain/health'
+import { newWithdrawals, removedEntries } from '@/domain/healthConsent'
 import type { StoredHealth } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
 import { isWithdrawal, type Retraction } from '@/lib/health/shareNotes'

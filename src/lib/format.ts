@@ -152,11 +152,21 @@ export function formatMeasurement(
     case 's':
       // Kurze Zeiten sind Sekunden im Format der Sprache, mit Hundertsteln,
       // wo welche gemessen sind: beim Sprint entscheiden sie («1,95 s»).
-      if (value >= 0 && value < 60) {
+      // Auch eine Differenz (schnellere Zeit: negativ) steht mit Vorzeichen da.
+      if (Math.abs(value) < 60) {
         const rounded = Math.round(value * 100) / 100
         return { value: formatNumber(rounded, locale, Number.isInteger(Math.round(rounded * 100) / 10) ? 1 : 2), unit: 's' }
       }
-      return { value: formatDuration(value), unit: '' }
+      {
+        // Gemessene Hundertstel bleiben auch über einer Minute («1:07,43»).
+        // Nur was auf Hundertstel gemessen ist: Gerechnetes (Achsenmarken, Mittel) bekommt keine.
+        const exact = Math.abs(value) * 100
+        const hundredths = Math.abs(exact - Math.round(exact)) < 1e-6 ? Math.round(exact) : 0
+        const fraction = hundredths % 100
+        const whole = formatDuration(fraction ? (hundredths - fraction) / 100 : Math.abs(value))
+        const separator = formatNumber(0.5, locale, 1).charAt(1)
+        return { value: `${value < 0 ? '-' : ''}${whole}${fraction ? `${separator}${String(fraction).padStart(2, '0')}` : ''}`, unit: '' }
+      }
     case 'kg':
       return units === 'imperial'
         ? { value: formatNumber(value / KG_PER_LB, locale, 1), unit: 'lb' }

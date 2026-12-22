@@ -6,7 +6,7 @@ import json
 import re
 from datetime import date
 
-from . import bestand, fassung, konfig
+from . import archive, bestand, fassung, konfig
 
 MONATE = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()
 
@@ -36,7 +36,43 @@ def _z(s):
     return str(s or "").replace("|", "/").replace("\n", " ")
 
 
-def erzeugen(db, nr: int, befunde: dict):
+ARTEN = {"neue_version": "neue Version", "lizenz_geaendert": "Lizenz geändert", "dateien_geaendert": "Prüfsummen geändert",
+         "datum_geaendert": "Änderungsdatum neu", "entfernt": "**entfernt**", "wieder_vorhanden": "wieder vorhanden"}
+
+
+def datenabschnitt(db, nr: int, ueberwacht: dict, probleme: list) -> list[str]:
+    """Abschnitt 16. Beobachtet heißt nicht geprüft; nichts wird übernommen oder freigeschaltet."""
+    liste, _ = archive.beobachtete()
+    pubs = [v for v in ueberwacht.values() if bestand.nur_beobachtet(v)]
+    z = [f"Beobachtet, **nicht geprüft**: {len(pubs)} Veröffentlichungen der Zweitrecherche (zusätzlich zum Bestand), "
+         f"{len(liste)} Datensätze ({sum('referenzdb' in e['herkunft'] for e in liste.values())} davon im Verzeichnis der Referenzdatenbank).", ""]
+    for k, v in sorted(ueberwacht.items()):
+        f = db.flags(v["doi"] or k) if bestand.nur_beobachtet(v) else None
+        if f:
+            z.append(f"- Hinweis zu beobachteter Veröffentlichung: {k} ({', '.join(sorted(f))})")
+    for r in db.q("SELECT schluessel,art,alt,neu FROM datenaenderung WHERE lauf=? ORDER BY schluessel,art", nr):
+        was = ARTEN.get(r["art"], r["art"])
+        if r["art"] in ("neue_version", "lizenz_geaendert"):
+            was += f" ({_z(r['alt']) or 'ohne Angabe'} → {_z(r['neu']) or 'ohne Angabe'})"
+        z.append(f"- {r['schluessel']}: {was}")
+    if not db.q("SELECT 1 FROM datenaenderung WHERE lauf=? LIMIT 1", nr):
+        z.append("- Keine Änderungen an beobachteten Datensätzen festgestellt.")
+    offen = db.q("SELECT schluessel,fehler FROM aufgabe WHERE lauf=? AND status!='ok' AND "
+                 "(schluessel LIKE 'daten|%' OR schluessel LIKE 'datensuche|%')", nr)
+    if offen:
+        archive_ = sorted({r["schluessel"].rsplit("|", 1)[1] for r in offen})
+        z.append(f"- Nicht geprüft: {len(offen)} Abfragen, Archive: {', '.join(archive_)} "
+                 "(nicht erreichbar oder gesperrt; kein Befund über die Datensätze).")
+    z += [f"- Verzeichnis der Referenzdatenbank: {p}" for p in probleme]
+    klassen = {r["klasse"]: r["n"] for r in db.q("SELECT klasse, COUNT(*) n FROM datenfund WHERE lauf=? GROUP BY klasse", nr)}
+    z += ["", f"Neue Datensätze je Testbereich: {klassen.get('frei', 0)} mit CC BY, CC0 oder gemeinfrei (Kandidaten, ungeprüft); "
+          f"nur gezählt: {klassen.get('nicht frei', 0)} mit anderer Lizenz, {klassen.get('unbekannt', 0)} ohne Lizenzangabe.", ""]
+    z += [f"- [{r['bereich']}] {_z(r['titel'])} https://doi.org/{r['doi']} ({_z(r['lizenz'])})" for r in
+          db.q("SELECT * FROM datenfund WHERE lauf=? AND klasse='frei' ORDER BY bereich,doi LIMIT 30", nr)]
+    return z
+
+
+def erzeugen(db, nr: int, befunde: dict, datenprobleme: list = ()):
     lauf = db.q("SELECT * FROM lauf WHERE id=?", nr)[0]
     f = fassung.aktuell()
     jetzt_ = kennzahlen(f)
@@ -58,7 +94,8 @@ def erzeugen(db, nr: int, befunde: dict):
     aend = db.q("SELECT doi,quelle,art,neu FROM aenderung WHERE lauf=? ORDER BY doi", nr)
     ueberwacht = bestand.ueberwachte_quellen()
     # Hinweise auf Quellen des Bestands, dauerhaft (nicht nur im Erstbefund-Lauf).
-    markiert = sorted({(d, ", ".join(sorted(db.flags(d)))) for d in (v["doi"] for v in ueberwacht.values()) if d and db.flags(d)})
+    markiert = sorted({(d, ", ".join(sorted(db.flags(d)))) for d in
+                       (v["doi"] for v in ueberwacht.values() if not bestand.nur_beobachtet(v)) if d and db.flags(d)})
     schlange = db.q("SELECT art, COUNT(*) n FROM warteschlange WHERE status='offen' GROUP BY art ORDER BY n DESC")
     freigabe = db.q("SELECT art,bezug,bereich FROM warteschlange WHERE status='offen' AND (art LIKE '%\\_B' ESCAPE '\\' OR art LIKE '%\\_C' ESCAPE '\\')")
     offen = [a for a in aufg if a["status"] != "ok"]
@@ -89,7 +126,9 @@ def erzeugen(db, nr: int, befunde: dict):
     abschnitt("8. Neue oder geänderte Testprotokolle", ["Nicht automatisch erkennbar; Prüfung über die Warteschlange."])
     abschnitt("9. Fehlerhafte, zurückgezogene oder geänderte Quellen",
               [f"- Bestandsquelle mit Hinweis: {d} ({fl})" for d, fl in markiert] +
-              [f"- Änderung seit letzter Prüfung: {a['doi']} [{a['quelle']}] {a['art']}" for a in aend if a["art"] != "erstbefund_hinweis"] +
+              [f"- Änderung seit letzter Prüfung: {a['doi']} [{a['quelle']}] {a['art']}"
+               + (" (beobachtet, Zweitrecherche)" if bestand.nur_beobachtet(ueberwacht.get(a["doi"], {"verwendet_in": set()})) else "")
+               for a in aend if a["art"] != "erstbefund_hinweis"] +
               [f"- Gesperrt: {len(f['sperrliste'])} Referenzeinträge"] + [f"- Validierungsbefunde in referenzen/*/geprueft.json: {len(befunde)} Einträge (daten/validierung.json)",
                f"- Nicht schemavalidiert (eigene Formate): {len(bestand.extrakte())} Dateien in forschung/extrakte; ihre DOI werden überwacht."])
     abschnitt("10. Automatisch integrierte Änderungen", [f"Aktuelle Fassung: **{mani['version']}** (Vorgänger: {mani['vorherige_version'] or '–'}).",
@@ -111,6 +150,7 @@ def erzeugen(db, nr: int, befunde: dict):
         empf.append("- Kritische Quellen sofort fachlich prüfen (Kategorie C).")
     empf.append("- KI-Warteschlange nach Priorität abarbeiten: " + (", ".join(f"{r['art']} {r['n']}" for r in schlange) or "leer"))
     abschnitt("15. Handlungsempfehlungen", empf)
+    abschnitt("16. Datenarchive und Zweitrecherche", datenabschnitt(db, nr, ueberwacht, list(datenprobleme)))
 
     zeilen = ["| Kennzahl | Vormonat | aktuell | absolut | prozentual |", "|---|---|---|---|---|"]
     for k, v in jetzt_.items():

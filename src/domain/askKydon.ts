@@ -7,6 +7,7 @@ import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
+import { isPendingAxis } from '@/data/profileAxes'
 
 /**
  * Fragen an KYDON (Produktdoktrin §30, §31): feste Fragen, deterministische
@@ -137,7 +138,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
         for (const m of today.coverage.missing) facts.push(fact('missingTest', { slug: m }))
         if (today.coverage.stale.length > 0) facts.push(fact('stale', { count: today.coverage.stale.length }))
       } else facts.push(fact('noDiscipline'))
-      const unmeasured = today.dimensions.filter((d) => d.status === 'unmeasured').length
+      const unmeasured = today.dimensions.filter((d) => d.status === 'unmeasured' && !isPendingAxis(d.axisId)).length
       const noRef = today.dimensions.filter((d) => d.status === 'noReference').length
       if (unmeasured > 0) facts.push(fact('dimsUnmeasured', { count: unmeasured }))
       if (noRef > 0) facts.push(fact('dimsNoReference', { count: noRef }))

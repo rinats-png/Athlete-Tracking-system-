@@ -1,0 +1,164 @@
+{
+ "stand": "2026-12-22",
+ "zweck": "Bestätigte Protokollfehler aus der Zweitrecherche. Einbau nur durch die Sitzung «Referenzen».",
+ "hinweis_schluessel": "Schlüssel in allen sieben Dateien src/i18n/content/*.json ist der englische Text. en.json führt darunter das Paar en/de, die übrigen sechs die Übersetzung. Mit dem englischen Text ändert sich deshalb der Schlüssel in allen sieben Dateien; en.json wird über scripts/exportContent.ts erzeugt, danach checkLocale je Sprache.",
+ "uebersetzungen": "Neu verfasst, nicht von Muttersprachlern gegengelesen.",
+ "belege": {
+  "sprint_drag_carry": [
+   "https://www.army.mil/article/215757/sprint_drag_carry (Füsse dürfen sich beim Seitwärtslauf weder berühren noch kreuzen; an der 25-m-Linie Fuss über die Linie und Hand am Boden)",
+   "https://www.goarmy.com/how-to-join/requirements/fitness/aft-carry (Ablauf der fünf 50-m-Abschnitte, Umkehr mit Fuss und Hand)",
+   "https://www.army.mil/aft/ war aus dieser Umgebung nicht abrufbar (403); der genannte army.mil-Artikel beschreibt noch den Vorgängertest mit derselben Aufgabe."
+  ],
+  "schwimmen": [
+   "Rechnung: 100 m = 4 × 25 m, also 3 Wenden; 100 m = 2 × 50 m, also 1 Wende."
+  ],
+  "fliegend": [
+   "Rechnung: App bildet 20 m ÷ Zeit (src/lib/metrics/derive.ts). Ein Streckenmittel kann das höchste Momentantempo auf der Strecke nicht übersteigen."
+  ]
+ },
+ "aenderungen": [
+  {
+   "id": "sdc_anleitung",
+   "test": "sprint_drag_carry",
+   "datei": "src/data/testCatalogExtended.ts",
+   "feld": "instructions",
+   "alt": {
+    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliches Überkreuzlaufen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden unterscheidet sich erheblich.",
+    "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction differs considerably between artificial turf and a gym floor.",
+    "da": "På en 25 m-bane, hver opgave frem og tilbage: sprint · træk en 41 kg-slæde baglæns · sidelæns sidesteps · bær to 18 kg-kettlebells · sprint. Ingen pause mellem afsnittene, tid fra start til sidste linje. Notér vægte og underlag: slædefriktion adskiller sig betydeligt mellem kunstgræs og et halgulv.",
+    "es": "En un carril de 25 m, cada tarea ida y vuelta: sprint · arrastrar un trineo de 41 kg hacia atrás · desplazamiento lateral · transportar dos kettlebells de 18 kg · sprint. Sin descanso entre segmentos, cronometrado desde la salida hasta la línea final. Anota pesos y superficie: la fricción del trineo difiere considerablemente entre césped artificial y suelo de gimnasio.",
+    "fr": "Sur un couloir de 25 m, chaque tâche en aller-retour : sprint · traction d'un traîneau de 41 kg en arrière · pas chassés latéraux · portage de deux kettlebells de 18 kg · sprint. Pas de repos entre segments, chronométré du départ à la ligne finale. Note les charges et la surface : la friction du traîneau diffère considérablement entre gazon synthétique et sol de salle.",
+    "nb": "På en 25 m-bane, hver oppgave fram og tilbake: sprint · trekk en 41 kg slede baklengs · sidelengs shuffle · bær to 18 kg kettlebells · sprint. Ingen pause mellom segmentene, tid fra start til sluttlinje. Noter vekter og underlag: sledefriksjon skiller seg betydelig mellom kunstgress og hallgulv.",
+    "nl": "Op een baan van 25 m elke taak heen en terug: sprint · slee van 41 kg achterwaarts slepen · zijwaarts schuiven · twee kettlebells van 18 kg dragen · sprint. Geen rust tussen de onderdelen, tijd van de start tot de laatste lijn. Leg gewichten en ondergrond vast: de sleewrijving verschilt aanzienlijk tussen kunstgras en een sportvloer.",
+    "sv": "På en 25 m-bana, varje uppgift fram och tillbaka: sprint · dra en 41 kg-släde baklänges · sidledsförflyttning · bär två 18 kg-kettlebells · sprint. Ingen vila mellan segmenten, tid från start till mållinjen. Registrera vikter och underlag: slädfriktionen skiljer sig avsevärt mellan konstgräs och gymgolv."
+   },
+   "neu": {
+    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte, ohne die Füsse zu kreuzen oder zusammenzuführen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden unterscheidet sich erheblich.",
+    "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet or bringing them together · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction differs considerably between artificial turf and a gym floor.",
+    "da": "På en 25 m-bane, hver opgave frem og tilbage: sprint · træk en 41 kg-slæde baglæns · sidelæns sidesteps uden at krydse eller samle fødderne · bær to 18 kg-kettlebells · sprint. Ingen pause mellem afsnittene, tid fra start til sidste linje. Notér vægte og underlag: slædefriktion adskiller sig betydeligt mellem kunstgræs og et halgulv.",
+    "es": "En un carril de 25 m, cada tarea ida y vuelta: sprint · arrastrar un trineo de 41 kg hacia atrás · desplazamiento lateral sin cruzar ni juntar los pies · transportar dos kettlebells de 18 kg · sprint. Sin descanso entre segmentos, cronometrado desde la salida hasta la línea final. Anota pesos y superficie: la fricción del trineo difiere considerablemente entre césped artificial y suelo de gimnasio.",
+    "fr": "Sur un couloir de 25 m, chaque tâche en aller-retour : sprint · traction d'un traîneau de 41 kg en arrière · pas chassés latéraux sans croiser ni joindre les pieds · portage de deux kettlebells de 18 kg · sprint. Pas de repos entre segments, chronométré du départ à la ligne finale. Note les charges et la surface : la friction du traîneau diffère considérablement entre gazon synthétique et sol de salle.",
+    "nb": "På en 25 m-bane, hver oppgave fram og tilbake: sprint · trekk en 41 kg slede baklengs · sidelengs shuffle uten å krysse eller samle føttene · bær to 18 kg kettlebells · sprint. Ingen pause mellom segmentene, tid fra start til sluttlinje. Noter vekter og underlag: sledefriksjon skiller seg betydelig mellom kunstgress og hallgulv.",
+    "nl": "Op een baan van 25 m elke taak heen en terug: sprint · slee van 41 kg achterwaarts slepen · zijwaarts schuiven zonder de voeten te kruisen of aan te sluiten · twee kettlebells van 18 kg dragen · sprint. Geen rust tussen de onderdelen, tijd van de start tot de laatste lijn. Leg gewichten en ondergrond vast: de sleewrijving verschilt aanzienlijk tussen kunstgras en een sportvloer.",
+    "sv": "På en 25 m-bana, varje uppgift fram och tillbaka: sprint · dra en 41 kg-släde baklänges · sidledsförflyttning utan att korsa eller föra ihop fötterna · bär två 18 kg-kettlebells · sprint. Ingen vila mellan segmenten, tid från start till mållinjen. Registrera vikter och underlag: slädfriktionen skiljer sig avsevärt mellan konstgräs och gymgolv."
+   }
+  },
+  {
+   "id": "schwimmen_wenden",
+   "test": "swim_100m_backstroke, swim_100m_breaststroke, swim_100m_butterfly",
+   "datei": "src/data/testCatalogDocument.ts",
+   "feld": "instructions",
+   "alt": {
+    "de": "100 m in der angegebenen Lage, maximal. Bahnlänge eintragen — eine 25-m-Bahn hat doppelt so viele Wenden wie eine 50-m-Bahn und ergibt dadurch eine schnellere Zeit. Zugzahl mitzählen lassen, wenn jemand am Beckenrand steht.",
+    "en": "100 m in the given stroke, maximal. Enter the pool length — a 25 m pool has twice the turns of a 50 m pool and therefore yields a faster time. Have someone count strokes from the poolside if possible.",
+    "da": "100 m i den angivne stilart, maksimalt. Angiv bassinlængden — et 25 m-bassin har dobbelt så mange vendinger som et 50 m-bassin og giver derfor en hurtigere tid. Få om muligt nogen til at tælle tag fra bassinkanten.",
+    "es": "100 m en el estilo indicado, al máximo. Introduce la longitud de la piscina — una de 25 m tiene el doble de virajes que una de 50 m y por eso da un tiempo más rápido. Si es posible, que alguien cuente las brazadas desde el borde.",
+    "fr": "100 m dans la nage indiquée, au maximum. Saisis la longueur du bassin — un bassin de 25 m a deux fois plus de virages qu'un 50 m et donne donc un temps plus rapide. Fais compter les cycles depuis le bord si possible.",
+    "nb": "100 m i angitt svømmeart, maksimalt. Legg inn bassenglengden — et 25 m-basseng har dobbelt så mange vendinger som et 50 m-basseng og gir derfor en raskere tid. Få om mulig noen til å telle tak fra bassengkanten.",
+    "nl": "100 m in de opgegeven slag, maximaal. Voer de badlengte in — een 25 m-bad heeft twee keer zoveel keerpunten als een 50 m-bad en levert daardoor een snellere tijd. Laat zo mogelijk iemand vanaf de kant de slagen tellen.",
+    "sv": "100 m i angivet simsätt, maximalt. Ange bassänglängden — en 25 m-bassäng har dubbelt så många vändningar som en 50 m-bassäng och ger därför en snabbare tid. Låt om möjligt någon räkna simtag från bassängkanten."
+   },
+   "neu": {
+    "de": "100 m in der angegebenen Lage, maximal. Bahnlänge eintragen — 100 m haben auf der 25-m-Bahn drei Wenden, auf der 50-m-Bahn nur eine. Zeiten von verschiedenen Bahnlängen deshalb nicht direkt vergleichen. Zugzahl mitzählen lassen, wenn jemand am Beckenrand steht.",
+    "en": "100 m in the given stroke, maximal. Enter the pool length — 100 m takes three turns in a 25 m pool but only one in a 50 m pool. Do not directly compare times from different pool lengths. Have someone count strokes from the poolside if possible.",
+    "da": "100 m i den angivne stilart, maksimalt. Angiv bassinlængden — 100 m har tre vendinger i et 25 m-bassin, men kun én i et 50 m-bassin. Sammenlign derfor ikke tider fra forskellige bassinlængder direkte. Få om muligt nogen til at tælle tag fra bassinkanten.",
+    "es": "100 m en el estilo indicado, al máximo. Introduce la longitud de la piscina — 100 m tienen tres virajes en una de 25 m y solo uno en una de 50 m. Por eso no compares directamente tiempos de piscinas de distinta longitud. Si es posible, que alguien cuente las brazadas desde el borde.",
+    "fr": "100 m dans la nage indiquée, au maximum. Saisis la longueur du bassin — 100 m comptent trois virages en bassin de 25 m, mais un seul en bassin de 50 m. Ne compare donc pas directement des temps obtenus dans des bassins de longueur différente. Fais compter les cycles depuis le bord si possible.",
+    "nb": "100 m i angitt svømmeart, maksimalt. Legg inn bassenglengden — 100 m har tre vendinger i et 25 m-basseng, men bare én i et 50 m-basseng. Ikke sammenlign tider fra ulike bassenglengder direkte. Få om mulig noen til å telle tak fra bassengkanten.",
+    "nl": "100 m in de opgegeven slag, maximaal. Voer de badlengte in — 100 m heeft drie keerpunten in een 25 m-bad, maar slechts één in een 50 m-bad. Vergelijk tijden uit baden van verschillende lengte daarom niet rechtstreeks. Laat zo mogelijk iemand vanaf de kant de slagen tellen.",
+    "sv": "100 m i angivet simsätt, maximalt. Ange bassänglängden — 100 m har tre vändningar i en 25 m-bassäng men bara en i en 50 m-bassäng. Jämför därför inte tider från olika bassänglängder direkt. Låt om möjligt någon räkna simtag från bassängkanten."
+   }
+  },
+  {
+   "id": "fliegend_kurztext",
+   "test": "flying_sprint_20m",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "feld": "summary",
+   "alt": {
+    "de": "20 m Messstrecke nach Anlauf. Die Geschwindigkeit darauf ist die maximale Sprintgeschwindigkeit (MSS).",
+    "en": "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).",
+    "da": "20 m tidtagningszone efter tilløb. Hastigheden gennem den er den maksimale sprinthastighed (MSS).",
+    "es": "Tramo cronometrado de 20 m tras una carrera previa. La velocidad en él es la velocidad máxima de sprint (MSS).",
+    "fr": "Zone chronométrée de 20 m après un élan. La vitesse sur cette zone est la vitesse de sprint maximale (MSS).",
+    "nb": "20 m tidtakingssone etter tilløp. Hastigheten gjennom den er maksimal sprinthastighet (MSS).",
+    "nl": "20 m meetzone na een aanloop. De snelheid daarin is de maximale sprintsnelheid (MSS).",
+    "sv": "20 m tidtagningszon efter ansats. Hastigheten genom den är den maximala sprinthastigheten (MSS)."
+   },
+   "neu": {
+    "de": "20 m Messstrecke nach Anlauf. Das Ergebnis ist das Durchschnittstempo auf diesen 20 m, eine Näherung an die maximale Sprintgeschwindigkeit (MSS). Das momentane Spitzentempo kann höher liegen.",
+    "en": "20 m timed zone after a run-up. The result is the average speed over these 20 m, an approximation of maximal sprint speed (MSS). Momentary peak speed can be higher.",
+    "da": "20 m tidtagningszone efter tilløb. Resultatet er gennemsnitshastigheden over disse 20 m, en tilnærmelse til den maksimale sprinthastighed (MSS). Den øjeblikkelige tophastighed kan være højere.",
+    "es": "Tramo cronometrado de 20 m tras una carrera previa. El resultado es la velocidad media en esos 20 m, una aproximación a la velocidad máxima de sprint (MSS). La velocidad punta instantánea puede ser mayor.",
+    "fr": "Zone chronométrée de 20 m après un élan. Le résultat est la vitesse moyenne sur ces 20 m, une approximation de la vitesse de sprint maximale (MSS). La vitesse de pointe instantanée peut être plus élevée.",
+    "nb": "20 m tidtakingssone etter tilløp. Resultatet er gjennomsnittshastigheten over disse 20 m, en tilnærming til maksimal sprinthastighet (MSS). Den øyeblikkelige toppfarten kan være høyere.",
+    "nl": "20 m meetzone na een aanloop. Het resultaat is de gemiddelde snelheid over deze 20 m, een benadering van de maximale sprintsnelheid (MSS). De momentane topsnelheid kan hoger liggen.",
+    "sv": "20 m tidtagningszon efter ansats. Resultatet är medelhastigheten över dessa 20 m, en approximation av den maximala sprinthastigheten (MSS). Den momentana toppfarten kan vara högre."
+   }
+  },
+  {
+   "id": "fliegend_anleitung",
+   "test": "flying_sprint_20m",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "feld": "instructions",
+   "alt": {
+    "de": "Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen.",
+    "en": "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.",
+    "da": "Ca. 20–30 m tilløb, derefter gennem tidtagningszonen på 20 m i fuld fart. Tid med tidtagningsporte ved begyndelsen og slutningen af zonen. Tre forsøg, fuld pause.",
+    "es": "Unos 20–30 m de carrera previa, luego atraviesa a máxima velocidad el tramo cronometrado de 20 m. Tiempo con células fotoeléctricas al inicio y al final del tramo. Tres intentos, recuperación completa.",
+    "fr": "Environ 20–30 m d'élan, puis traverse la zone chronométrée de 20 m à pleine vitesse. Temps pris avec des cellules de chronométrage au début et à la fin de la zone. Trois tentatives, récupération complète.",
+    "nb": "Ca. 20–30 m tilløp, deretter gjennom tidtakingssonen på 20 m i full fart. Tid med tidtakingsporter ved starten og slutten av sonen. Tre forsøk, full pause.",
+    "nl": "Ongeveer 20–30 m aanloop, dan op volle snelheid door de meetzone van 20 m. Tijd met tijdmeetpoortjes aan het begin en einde van de zone. Drie pogingen, volledige rust.",
+    "sv": "Cirka 20–30 m ansats, sedan genom tidtagningszonen på 20 m i full fart. Tid med tidtagningsportar i början och slutet av zonen. Tre försök, full vila."
+   },
+   "neu": {
+    "de": "Etwa 20–30 m Anlauf, dann mit voller Geschwindigkeit durch die 20-m-Messstrecke. Zeit mit Lichtschranken am Anfang und Ende der Messstrecke. Drei Versuche, volle Pausen. Anlauflänge festhalten und bei jeder Messung gleich lassen.",
+    "en": "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest. Record the run-up length and keep it the same every time.",
+    "da": "Ca. 20–30 m tilløb, derefter gennem tidtagningszonen på 20 m i fuld fart. Tid med tidtagningsporte ved begyndelsen og slutningen af zonen. Tre forsøg, fuld pause. Notér tilløbets længde, og hold den ens ved hver måling.",
+    "es": "Unos 20–30 m de carrera previa, luego atraviesa a máxima velocidad el tramo cronometrado de 20 m. Tiempo con células fotoeléctricas al inicio y al final del tramo. Tres intentos, recuperación completa. Anota la longitud de la carrera previa y mantenla igual en cada medición.",
+    "fr": "Environ 20–30 m d'élan, puis traverse la zone chronométrée de 20 m à pleine vitesse. Temps pris avec des cellules de chronométrage au début et à la fin de la zone. Trois tentatives, récupération complète. Note la longueur de l'élan et garde-la identique à chaque mesure.",
+    "nb": "Ca. 20–30 m tilløp, deretter gjennom tidtakingssonen på 20 m i full fart. Tid med tidtakingsporter ved starten og slutten av sonen. Tre forsøk, full pause. Noter lengden på tilløpet og hold den lik ved hver måling.",
+    "nl": "Ongeveer 20–30 m aanloop, dan op volle snelheid door de meetzone van 20 m. Tijd met tijdmeetpoortjes aan het begin en einde van de zone. Drie pogingen, volledige rust. Noteer de lengte van de aanloop en houd die bij elke meting gelijk.",
+    "sv": "Cirka 20–30 m ansats, sedan genom tidtagningszonen på 20 m i full fart. Tid med tidtagningsportar i början och slutet av zonen. Tre försök, full vila. Notera ansatsens längd och håll den lika vid varje mätning."
+   }
+  }
+ ],
+ "weitere_stellen": [
+  {
+   "datei": "src/data/testProcedureLibrary.ts",
+   "test": "sprint_drag_carry",
+   "befund": "Schritt «Seitwärtsbewegung.» nennt das Kreuzverbot nicht; Umkehr mit Fuss und Hand an der 25-m-Linie fehlt (beim Tragen genügt der Fuss).",
+   "vorschlag": "Beides ergänzen, in allen acht Sprachen."
+  },
+  {
+   "datei": "src/domain/formulaRegistry.ts",
+   "test": "speed_reserve_ratio",
+   "befund": "«MSS aus dem fliegenden 20-m-Sprint» setzt Streckenmittel und MSS gleich.",
+   "vorschlag": "Als Näherung kennzeichnen: «MSS genähert als Durchschnittstempo über 20 m fliegend». Die Rechnung bleibt."
+  },
+  {
+   "datei": "src/i18n/*.json, sportModule.speedReserve",
+   "test": "flying_sprint_20m",
+   "befund": "«Sprint … km/h (fliegend 20 m)» nennt das Mittel nicht.",
+   "vorschlag": "«Sprint Ø … km/h (fliegend 20 m)» in allen acht Sprachen."
+  },
+  {
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "test": "flying_sprint_20m",
+   "befund": "Anlauflänge wird nicht gespeichert.",
+   "vorschlag": "Neues Feld für den Anlauf in Metern. Zuerst freiwillig, damit alte Ergebnisse gültig bleiben; ohne Angabe kein Fremdvergleich. Ob das eine Migration braucht, entscheidet die Sitzung Referenzen."
+  },
+  {
+   "datei": "src/i18n/*.extra.json, avg_velocity_m_s",
+   "test": "flying_sprint_20m",
+   "befund": "Hinweis «bei kurzen Sprints steckt darin auch die Beschleunigungsphase» passt nur zum Start aus dem Stand.",
+   "vorschlag": "Auf Sprints aus dem Stand einschränken."
+  },
+  {
+   "datei": "src/data/testCatalogSportSpecific.ts und testCatalogExtended.ts (100 m Freistil, CSS)",
+   "test": "swim_100m",
+   "befund": "«Kurz- und Langbahn unterscheiden sich um mehrere Sekunden» steht ohne Quelle; swim_100m hält die Bahnlänge nur in der Notiz fest.",
+   "vorschlag": "Zahl weglassen («nicht direkt vergleichbar») und Bahnlänge als Feld wie bei den anderen Lagen."
+  }
+ ],
+ "exporte": "Kein eigener Exporttext mit diesen Aussagen gefunden (Textsuche in src/lib/export); Exporte übernehmen Name und Messwert."
+}

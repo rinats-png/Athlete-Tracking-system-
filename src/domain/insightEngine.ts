@@ -8,9 +8,7 @@ import { loadSpike, loadSummary } from '@/domain/load'
 import { DURABILITY_RULES } from '@/domain/durability'
 import { RACE_SIM_RULES } from '@/domain/raceSim'
 import { FUELING_RULES } from '@/domain/fueling'
-import { confidenceLabel, type ConfidenceLabel } from '@/domain/metricContract'
 import { daysOutside, median, readinessContext } from '@/domain/readinessContext'
-import { blockCompare, exerciseSummary } from '@/domain/training'
 import type {
   StoredAssessment,
   StoredDecision,
@@ -83,7 +81,7 @@ export interface RuleHit {
   evidence: EvidenceRef[]
   /** i18n-Schlüssel unter `hints.why.*`: warum dieser Hinweis gerade jetzt erscheint. */
   whyNow: string
-  /** 0–1: wie gut die Datenlage den Hinweis trägt. */
+  /** 0–1, nur für die Rangfolge: gesetzte Werte, keine Wahrscheinlichkeit. Nicht anzeigen. */
   confidence: number
   link?: InsightLink
   suggestedTestSlugs?: string[]
@@ -124,7 +122,6 @@ export interface Insight extends RuleHit {
   category: InsightCategory
   severity: InsightSeverity
   subject: string
-  confidenceLabel: ConfidenceLabel | null
   generatedAt: string
   /** Bis wann der Hinweis ohne neue Daten gilt — danach wird er neu bewertet. */
   expiresAt: string
@@ -449,32 +446,6 @@ const dataIncomplete: InsightRule = {
 
 // --- Training und Entscheidungen -----------------------------------------------------
 
-const strengthPlateau: InsightRule = {
-  id: 'strength_plateau',
-  version: '1.0.0',
-  category: 'adaptation',
-  severity: 'info',
-  cooldownDays: 21,
-  requires: 'trainingLog',
-  evaluate: (ctx) =>
-    exerciseSummary(ctx.workouts)
-      .filter((ex) => ex.exerciseKey !== 'custom')
-      .flatMap((ex) => {
-        const block = blockCompare(ctx.workouts, ex.exerciseKey, ctx.today)
-        if (block.verdict !== 'unchanged') return []
-        return [
-          {
-            subject: ex.exerciseKey,
-            values: { exercise: ex.exerciseKey, current: Math.round(block.current ?? 0), previous: Math.round(block.previous ?? 0) },
-            evidence: [{ kind: 'metric' as const, key: `e1rm:${ex.exerciseKey}`, value: block.current ?? undefined }],
-            whyNow: 'e1rm_flat_two_blocks',
-            confidence: 0.6,
-            link: { kind: 'route' as const, target: '/training' },
-          },
-        ]
-      }),
-}
-
 const decisionReviewDue: InsightRule = {
   id: 'decision_review_due',
   version: '1.0.0',
@@ -513,7 +484,6 @@ export const INSIGHT_RULES: InsightRule[] = [
   hrvDeviation,
   rhrDeviation,
   dataIncomplete,
-  strengthPlateau,
   decisionReviewDue,
   ...DURABILITY_RULES,
   ...RACE_SIM_RULES,
@@ -577,7 +547,6 @@ export function runInsights(ctx: InsightContext, state: StoredInsightState[], ru
         category: rule.category,
         severity: rule.severity,
         subject,
-        confidenceLabel: confidenceLabel(hit.confidence),
         generatedAt: now,
         expiresAt: shift(ctx.today, rule.cooldownDays),
         state: saved?.acknowledgedAt && inCooldown ? 'acknowledged' : saved ? 'seen' : 'new',

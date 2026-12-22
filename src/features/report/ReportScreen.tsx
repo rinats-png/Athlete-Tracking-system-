@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Download, Printer } from 'lucide-react'
@@ -6,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { coreSlugs, disciplineById } from '@/data/sportProfiles'
 import { FORMULA_REGISTRY } from '@/domain/formulaRegistry'
+import { isMetricShown } from '@/domain/retiredMetrics'
 import { resultsForAssessment, coveredDimensions, missingDimensions } from '@/domain/assessment'
 import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analytics'
 import { buildInsights } from '@/domain/insights'
@@ -15,7 +17,7 @@ import { ageAt } from '@/domain/age'
 import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
 import { getTest } from '@/data/testCatalog'
 import type { JudgedComparison } from '@/domain/change'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatNumber } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
 import { activeFocuses, focusOutcome } from '@/domain/trainingFocus'
 import { formatChange, formatResultValue } from '@/lib/resultView'
@@ -85,7 +87,7 @@ export function ReportScreen() {
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const usedFormulas = useMemo(() => {
     const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {})))
-    return FORMULA_REGISTRY.filter((f) => keys.has(f.metricKey))
+    return FORMULA_REGISTRY.filter((f) => keys.has(f.metricKey) && isMetricShown(f.metricKey))
   }, [results])
 
   /**
@@ -374,6 +376,8 @@ export function ReportScreen() {
                 <tr key={result.id}>
                   <th scope="row" className="text-left font-normal">
                     {pick(test?.name, locale) ?? result.testSlug}
+                    {/* Handzeit und Lichtschranke stehen nie ohne Angabe untereinander. */}
+                    <span className="block text-[11px] text-ink-muted"><MethodLine result={result} /></span>
                   </th>
                   <td className="num">
                     {formatDate(result.performedAt, locale)}
@@ -441,7 +445,7 @@ export function ReportScreen() {
                         ? t('analysis.trendLabel.insufficient', { count: trend.points })
                         : trend.label === 'unclear' && trend.tendency
                           ? t(`analysis.tendency.${trend.tendency}`)
-                          : `${t(`analysis.trendLabel.${trend.label}`)} · R² ${(trend.rSquared ?? 0).toFixed(2)}`}
+                          : `${t(`analysis.trendLabel.${trend.label}`)} · R² ${formatNumber(trend.rSquared ?? 0, locale, 2)}`}
                     </td>
                   </tr>
                 )
@@ -460,8 +464,8 @@ export function ReportScreen() {
                 <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
                 {t('insights.limiterGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
                 <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })},{' '}
-                  {t(`insights.evidence.${finding.evidence}`)}
+                  {t('insights.basedOn', { count: finding.measurements })}
+                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
                 </span>
               </li>
             ))}
@@ -470,8 +474,8 @@ export function ReportScreen() {
                 <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
                 {t('insights.strengthGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
                 <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })},{' '}
-                  {t(`insights.evidence.${finding.evidence}`)}
+                  {t('insights.basedOn', { count: finding.measurements })}
+                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
                 </span>
               </li>
             ))}
@@ -560,16 +564,12 @@ export function ReportScreen() {
                   <span className="block text-ink-secondary">
                     {recommendation.emphasis.focusKeys.map((key) => t(key)).join(' · ')} ·{' '}
                     {t('emphasis.volume', {
-                      minSessions: recommendation.emphasis.sessionsPerWeek[0],
-                      maxSessions: recommendation.emphasis.sessionsPerWeek[1],
                       minWeeks: recommendation.emphasis.weeksToRetest[0],
                       maxWeeks: recommendation.emphasis.weeksToRetest[1],
                     })}
                   </span>
                 )}
-                <span className="block text-ink-muted">
-                  {t(`insights.evidence.${recommendation.evidence}`)}
-                </span>
+                {recommendation.evidence === 'weak' && <span className="block text-ink-muted">{t('insights.evidence.weak')}</span>}
               </li>
             ))}
           </ol>

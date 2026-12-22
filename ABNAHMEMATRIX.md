@@ -1,4 +1,4 @@
-# ABNAHMEMATRIX (Stand 22.12.2026, gegen 12:30)
+# ABNAHMEMATRIX (Stand 22.12.2026, 18:00; Einzelbefunde je Paket: `docs/sprint/ABNAHME-PAKETE.md` auf `cloud/s-abnahme`)
 
 Statuswerte, getrennt gehalten: **erledigt** (integriert und nachgewiesen), **teilweise**, **blockiert** (externe Voraussetzung fehlt), **ungeprüft**, **offen**.
 **Abgenommen ist bisher nichts.** Die Spalte «Abnahme» wird erst «ja», wenn die unabhängige Prüfung nach Abschnitt G des Masterauftrags vorliegt
@@ -30,7 +30,7 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 | E8 | Vorher/Nachher nach Geschlecht, Alter, Sport, Belegqualität | offen | – | nein |
 | E9 | Quellenmatrix mit Prüfergebnis | offen | Altinventar nicht mit Zweitlesung abgeglichen | nein |
 | W-T | Tactical nach Organisation, nur öffentlich | offen | Entscheidung N2; keine Erhebung begonnen; `bundeswehr.de` gesperrt | nein |
-| W-M | Monatlicher Wissenschaftslauf | teilweise | lokal eingerichtet und getestet (Probelauf, [WISSENSCHAFT.md](WISSENSCHAFT.md) §5); in der Cloud neu einzurichten; Push-Zustellung nicht belegt | nein |
+| W-M | Monatlicher Wissenschaftslauf | teilweise | Zeitplan in der Cloud angelegt, erster fälliger Lauf 03.01.2027; Datenarchive und Zweitrecherche werden ergänzt | nein |
 | W-R | Nutzungsanfragen Agostinho/Kaminsky | blockiert | Versand nur mit Freigabe des Nutzers | nein |
 
 ## 3. Bedienung (Auftrag F)
@@ -50,10 +50,10 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 
 | ID | Anforderung | Status | Nachweis / Lücke | Abnahme |
 |---|---|---|---|---|
-| S1 | Datenverlustfälle beim Abgleich beheben | teilweise | 3 Fälle behoben (`3fdb4036`); unabhängige Prüfung: **11 rote Gegenfälle** ([docs/audit/abnahme_p0.md](docs/audit/abnahme_p0.md)) | nein |
-| S2 | Konflikte beide Versionen erhalten, Gegenüberstellung, drei Optionen | offen | Sync-Umbau lokal begonnen, nicht integriert | nein |
-| S3 | Wiederherstellung mit Vorschau und Auto-Sicherung | offen | – | nein |
-| S4 | Realprüfung mit echtem lokalem Supabase-Stack | blockiert (Cloud: Container-Daemon?) | lokal: RLS 59/60, Abgleich 6 von 16 Szenarien grün ([docs/audit/supabase-lokal.md](docs/audit/supabase-lokal.md)) | nein |
+| S1 | Datenverlustfälle beim Abgleich beheben | teilweise | 15 Fehler behoben auf `cloud/p0-gesamt` (nachgestellter Server); zwei Gegenprüfungen fanden weitere, Behebung läuft; Prüfung am echten Stack ausstehend; nicht integriert | nein |
+| S2 | Konflikte beide Versionen erhalten, Gegenüberstellung, drei Optionen | teilweise | Dreiwegevergleich mit Revisionen, Konfliktansicht mit beiden Fassungen integriert; Korrekturen dazu auf `cloud/p0-gesamt` | nein |
+| S3 | Wiederherstellung mit Vorschau und Auto-Sicherung | teilweise | Wiederherstellung mit Vorschau und Sicherungspunkt gebaut; Korrekturen dazu auf `cloud/p0-gesamt` | nein |
+| S4 | Realprüfung mit echtem lokalem Supabase-Stack | teilweise | Echter lokaler Stack läuft in der Cloud: Szenarien 01–19, 20, 20b grün, 20c, 20d, 21, 21b, 22 rot (Stand vor den Korrekturen); RLS 110 von 110 | nein |
 | S5 | Neue Konten ohne `profiles`-Zeile; Anmelde-Schleife bei Uhr 3 Tage vor | offen | neu gefunden, Ursache in Migrationen/Auth-Pfad zu prüfen | nein |
 | S6 | Rollen- und Teamtrennung, RLS | teilweise | RLS 59 von 60 grün lokal; Rechteprüfung der Rollen nicht abgeschlossen | nein |
 
@@ -62,7 +62,7 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 | ID | Anforderung | Status | Nachweis / Lücke | Abnahme |
 |---|---|---|---|---|
 | G1 | Typ, Lint, Build, Sprachprüfung | erledigt (zuletzt grün) | `npm run lint`, `check:refbase`, `checkLocale`; in der Cloud erneut ausführen | nein |
-| G2 | Volle Suite Chromium; Plan off/on/preview | teilweise | 3438 grün / 4 rot / 15 aus (auf `1526434f`); Lauf auf `bf4d863f` ohne Ergebnis | nein |
+| G2 | Volle Suite Chromium; Plan off/on/preview | teilweise | Volllauf auf `87e91cd`: Telefon 3650 grün/7 rot/19 aus, Desktop 3630/6/40; neuer Lauf auf `5b2f604` unterwegs | nein |
 | G3 | Firefox, WebKit | ungeprüft | – | nein |
 | G4 | Breiten 320 bis 1920, Tastatur, 200 % Zoom, axe, Lighthouse | ungeprüft | a11y-Teil in nicht integriertem Zweig | nein |
 | G5 | Offline-Kaltstart, Wiederanmeldung, Netzabbruch, zwölf Wochen Verlauf | teilweise | Offline-Fixes integriert; zwölf Wochen und Zwei-Client-Szenarien offen | nein |

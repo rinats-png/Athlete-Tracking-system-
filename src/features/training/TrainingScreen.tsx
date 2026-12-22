@@ -54,7 +54,8 @@ function blank(day: string): StoredWorkout {
  *   Diese Woche Sätze je Muskelgruppe als Balken.
  *
  * Nichts hier empfiehlt. Der e1RM ist eine Schätzung und heisst so; der
- * Blockvergleich sagt «unverändert», nicht «Plateau brechen» (§81).
+ * Blockvergleich nennt «über» oder «unter» erst jenseits der eigenen
+ * Schwankung und rät nie, ein Plateau zu brechen (§81).
  */
 /** Bild einer Einheit: die erste Übung mit Bild, sonst das Bereichsbild. */
 const workoutImage = (w: StoredWorkout) => w.exercises.map((x) => exerciseThumbUrl(x.exerciseKey)).find(Boolean) ?? AREA_IMAGES.training
@@ -196,6 +197,7 @@ export function TrainingScreen() {
                         <p className="truncate text-[14px]">{name}</p>
                         <p className="text-[12px] text-ink-secondary">
                           <span className="readout">{formatNumber(s.best, locale, 1)}</span> kg e1RM · {t('training.best.sessions', { count: s.sessions })}
+                          {s.noReserve && ` · ${t('training.editor.noReserve')}`}
                         </p>
                         {block && block.verdict !== 'insufficient' && (
                           <p className="mt-0.5 text-[12px] text-ink-muted">

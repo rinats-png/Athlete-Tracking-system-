@@ -16,13 +16,15 @@ import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { methodChoicesFor } from '@/data/protocolV1'
-import { hasErrors, isDay, valueIssues } from '@/domain/validation'
+import { crossIssues, hasErrors, isDay, valueIssues, type ValidationIssue } from '@/domain/validation'
+import { DurationField } from '@/components/ui/DurationField'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
 import { kioskSupported } from '@/domain/kiosk'
+import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
-import { dropDraft, readDraft, writeDraft } from './groupDraft'
+import { dropDraft, readDraft, readMeta, writeDraft, writeMeta } from './groupDraft'
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
@@ -36,6 +38,8 @@ import { useRosterFilter } from './useRosterFilter'
 import type { TestDefinition } from '@/data/testCatalog'
 
 const NO_STRAYS: StoredAthlete[] = []
+/** Zu wem ein Feld gehört: `id` oder `id|Rohwert`. */
+const personOf = (key: string): string => key.split('|')[0]
 
 /**
  * Ein Test, alle Athleten nacheinander (Konzept §37).
@@ -71,27 +75,35 @@ export function GroupTestScreen() {
   const [draft, setDraft] = useState(() => ({ key: `${slug}|${day}`, values: readDraft(`${slug}|${day}`) }))
   const draftKey = `${slug}|${day}`
   const entries = draft.key === draftKey ? draft.values : readDraft(draftKey)
-  const keepOnly = useCallback(
+  /** Werte wegnehmen, die ihren Platz gefunden haben; der Rest bleibt stehen. */
+  const drop = useCallback(
     (ids: string[]) =>
       setDraft((current) => {
-        const values = Object.fromEntries(Object.entries(current.key === draftKey ? current.values : readDraft(draftKey)).filter(([id]) => ids.includes(id)))
+        const values = Object.fromEntries(Object.entries(current.key === draftKey ? current.values : readDraft(draftKey)).filter(([key]) => !ids.includes(personOf(key))))
         writeDraft(draftKey, values)
         return { key: draftKey, values }
       }),
     [draftKey],
   )
-  const clearEntries = () => keepOnly([])
   // Abgewiesen und als Sicherung abgelegt: dann hat der Wert hier ausgedient.
-  const [waiting, setWaiting] = useState(false)
+  const [waiting, setWaiting] = useState<string[]>([])
   useEffect(() => {
-    if (!waiting || (foreign ? refused : refusedGone) == null) return
-    if ((foreign ? refused : refusedGone) === 'kept') keepOnly([])
-    setWaiting(false)
-  }, [waiting, foreign, refused, refusedGone, keepOnly])
+    if (waiting.length === 0 || (foreign ? refused : refusedGone) == null) return
+    if ((foreign ? refused : refusedGone) === 'kept') drop(waiting)
+    setWaiting([])
+  }, [waiting, foreign, refused, refusedGone, drop])
   /** Ein Messverfahren für die ganze Station; ohne Wahl bleibt es unbekannt. */
-  const [method, setMethod] = useState<string | null>(null)
+  const [method, setMethodState] = useState<string | null>(() => readMeta(`${slug}|${day}`).method)
   /** Eine Messvariante für die ganze Station; ohne Wahl bleibt sie unbekannt. */
-  const [variant, setVariant] = useState<Record<string, number | null>>({})
+  const [variant, setVariantState] = useState<Record<string, number | null>>(() => readMeta(`${slug}|${day}`).variant)
+  const setMethod = (next: string | null) => {
+    setMethodState(next)
+    writeMeta(draftKey, { method: next, variant })
+  }
+  const setVariant = (next: Record<string, number | null>) => {
+    setVariantState(next)
+    writeMeta(draftKey, { method, variant: next })
+  }
   const [written, setWritten] = useState<number | null>(null)
   const [showValues, setShowValues] = useState(false)
 
@@ -107,7 +119,7 @@ export function GroupTestScreen() {
   // Auf einem anderen Gerät gelöscht, während hier ihr Wert steht: die Zeile
   // bleibt, der Wert fällt nicht still weg (`domain/goneAthletes.ts`).
   const strays = useMemo(() => {
-    const list = gone.people.filter((p) => entries[p.id] != null && !team.some((a) => a.id === p.id))
+    const list = gone.people.filter((p) => Object.entries(entries).some(([key, v]) => v != null && personOf(key) === p.id) && !team.some((a) => a.id === p.id))
     return list.length > 0 ? list : NO_STRAYS
   }, [gone.people, entries, team])
   const active = useMemo(() => (strays.length > 0 ? [...team, ...strays] : team), [team, strays])
@@ -147,9 +159,20 @@ export function GroupTestScreen() {
     )
   }
 
-  const filled = active.filter((a) => !locked.has(a.id) && entries[a.id] != null).length
+  // Errechneter Leitwert (1RM, W/kg, Index …): erfasst werden die Rohwerte wie im Einzeltest.
+  const rawFields = test ? rawFieldsOf(test) : null
+  const entryOf = (id: string): Record<string, number> | null => {
+    if (!test) return null
+    if (!rawFields) return entries[id] == null ? null : { [test.primaryMetric]: entries[id] as number }
+    if (hasErrors(rawIssues(test, rawFields, rawFields.map((f) => entries[`${id}|${f.key}`] ?? null)))) return null
+    const got = rawFields.flatMap((f) => (entries[`${id}|${f.key}`] == null ? [] : [[f.key, entries[`${id}|${f.key}`] as number]]))
+    return got.length > 0 ? Object.fromEntries(got) : null
+  }
+  const started = (id: string) => (rawFields ? rawFields.some((f) => entries[`${id}|${f.key}`] != null) : entries[id] != null)
+  const filled = active.filter((a) => !locked.has(a.id) && entryOf(a.id) != null).length
 
-  const issuesOf = (athleteId: string) => (test ? valueIssues(test, test.primaryMetric, entries[athleteId]) : [])
+  const issuesOf = (athleteId: string) =>
+    !test ? [] : rawFields ? rawIssues(test, rawFields, rawFields.map((f) => entries[`${athleteId}|${f.key}`] ?? null)) : valueIssues(test, test.primaryMetric, entries[athleteId])
   const implausible = active.some((a) => !locked.has(a.id) && hasErrors(issuesOf(a.id)))
   // Ein Feld mit Fehler sperrt das Speichern — dann darf der Filter es nicht verstecken.
   const inFilter = new Set(filter.filtered.map((a) => a.id))
@@ -161,9 +184,9 @@ export function GroupTestScreen() {
     // Die Werte stehen je Personen-ID — die Aktion schreibt sie in EINEM Vorgang.
     const values: Record<string, Record<string, number>> = {}
     for (const athlete of active) {
-      const value = entries[athlete.id]
-      if (value == null || locked.has(athlete.id)) continue
-      values[athlete.id] = { [test.primaryMetric]: value, ...variantValues(test.slug, variant) }
+      const entry = entryOf(athlete.id)
+      if (entry == null || locked.has(athlete.id)) continue
+      values[athlete.id] = { ...entry, ...variantValues(test.slug, variant) }
     }
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl
@@ -171,10 +194,11 @@ export function GroupTestScreen() {
     setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions, method))
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
     // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt. Was der
-    // Bestand nicht annimmt, bleibt stehen, bis es als Sicherung daliegt.
+    // Bestand nicht annimmt, bleibt stehen, bis es als Sicherung daliegt; was
+    // nicht geschrieben wurde (anderer Testtag am selben Tag), bleibt ohnehin.
     const open = foreign ? Object.keys(values) : Object.keys(values).filter((id) => gone.people.some((p) => p.id === id))
-    keepOnly(open)
-    setWaiting(open.length > 0)
+    drop(Object.keys(values).filter((id) => !open.includes(id)))
+    setWaiting(open)
   }
 
   return (
@@ -192,6 +216,8 @@ export function GroupTestScreen() {
         </div>
       )}
 
+      <MaxTestWarning test={test} />
+
       <Panel>
         <PanelHeader title={t('group.station')} note={t('group.stationHint')} />
         <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
@@ -202,8 +228,9 @@ export function GroupTestScreen() {
               value={slug}
               onChange={(e) => {
                 setSlug(e.target.value)
-                setMethod(null)
-                setVariant({})
+                const meta = readMeta(`${e.target.value}|${day}`)
+                setMethodState(meta.method)
+                setVariantState(meta.variant)
                 setWritten(null)
               }}
             >
@@ -224,10 +251,18 @@ export function GroupTestScreen() {
               onChange={(e) => {
                 // Wer nach dem Eintippen das Datum berichtigt, behält die Werte.
                 const next = `${slug}|${e.target.value}`
-                if (filled > 0 && Object.keys(readDraft(next)).length === 0) {
-                  writeDraft(next, entries)
-                  setDraft({ key: next, values: entries })
-                  dropDraft(draftKey)
+                if (Object.keys(readDraft(next)).length > 0) {
+                  // Der andere Tag hat eigene Werte: dann gelten auch dessen Verfahren und Variante.
+                  const meta = readMeta(next)
+                  setMethodState(meta.method)
+                  setVariantState(meta.variant)
+                } else {
+                  writeMeta(next, { method, variant })
+                  if (filled > 0) {
+                    writeDraft(next, entries)
+                    setDraft({ key: next, values: entries })
+                    dropDraft(draftKey)
+                  }
                 }
                 setDay(e.target.value)
                 setWritten(null)
@@ -241,7 +276,6 @@ export function GroupTestScreen() {
               value={dayPlan!.id}
               onChange={(id) => {
                 setTestDayId(id)
-                clearEntries()
                 setWritten(null)
               }}
             />
@@ -274,7 +308,7 @@ export function GroupTestScreen() {
           )}
           {variantFieldsOf(slug).length > 0 && (
             <div className="border-b border-line px-4 py-3">
-              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant((s) => ({ ...s, [key]: v }))} />
+              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant({ ...variant, [key]: v })} />
             </div>
           )}
           <RosterFilter filter={filter} className="border-b border-line px-4 py-3" />
@@ -286,6 +320,7 @@ export function GroupTestScreen() {
                 name={nameOf(athlete.id)}
                 test={test}
                 value={entries[athlete.id] ?? null}
+                raw={rawFields ? JSON.stringify(rawFields.map((f) => entries[`${athlete.id}|${f.key}`] ?? null)) : undefined}
                 skipped={skipped.has(athlete.id)}
                 locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                 onChange={setEntry}
@@ -299,7 +334,7 @@ export function GroupTestScreen() {
             </Button>
             <span className="text-[13px] text-ink-muted">
               {implausible && <span role="status">{t('tests.fixErrors')} </span>}
-              {t('group.progress', { filled, total: active.filter((a) => !locked.has(a.id) && (!skipped.has(a.id) || entries[a.id] != null)).length })}
+              {t('group.progress', { filled, total: active.filter((a) => !locked.has(a.id) && (!skipped.has(a.id) || started(a.id))).length })}
             </span>
           </div>
         </Panel>
@@ -313,7 +348,7 @@ export function GroupTestScreen() {
               {t('group.written', { count: written })}
             </p>
             <dl className="mt-3 space-y-1 text-[14px]">
-              <Row label={t('group.median')} value={fmt(stats.median, locale)} />
+              <Row label={stats.rounds == null ? t('group.median') : `${t('group.median')} ${t('group.forRounds', { count: stats.rounds })}`} value={fmt(stats.median, locale)} />
               <Row label={t('group.best')} value={fmt(stats.best, locale)} />
               <Row label={t('group.worst')} value={fmt(stats.worst, locale)} />
               <Row
@@ -328,7 +363,7 @@ export function GroupTestScreen() {
                 label={t('group.measured')}
                 value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
               />
-              {stats.otherMethod > 0 && <Row label={t('group.otherMethod')} value={String(stats.otherMethod)} />}
+              {stats.otherMethod > 0 && <Row label={t(slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')} value={String(stats.otherMethod)} />}
               {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
@@ -364,6 +399,7 @@ const EntryRow = memo(function EntryRow({
   name,
   test,
   value,
+  raw,
   skipped,
   locked,
   onChange,
@@ -372,6 +408,8 @@ const EntryRow = memo(function EntryRow({
   name: string
   test: TestDefinition
   value: number | null
+  /** Rohwerte dieser Person als JSON-Liste (Text, damit `memo` greift). */
+  raw?: string
   skipped: boolean
   /** Gesperrt (Einwilligung oder Stufe): statt des Felds der Grund und der Weg. */
   locked: ConsentStatus | null
@@ -383,7 +421,7 @@ const EntryRow = memo(function EntryRow({
   if (locked) {
     return (
       <li className="flex items-center gap-3 px-4 py-2" data-testid={`group-locked-${id}`}>
-        <span className="w-2/5 min-w-0 truncate text-[14px]">{name}</span>
+        <span className="w-2/5 min-w-0 [overflow-wrap:anywhere] text-[14px]">{name}</span>
         <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12px] text-ink-secondary">
           <span>
             {t('kiosk.blocked')}
@@ -405,10 +443,44 @@ const EntryRow = memo(function EntryRow({
       </li>
     )
   }
+  const fields = raw != null ? rawFieldsOf(test) : null
+  if (fields) {
+    const values = JSON.parse(raw as string) as (number | null)[]
+    const all = rawIssues(test, fields, values)
+    // Fehlende Felder stehen in EINER, immer vorhandenen Zeile: fünfzehn Meldungen auf einmal verschöben die ganze Liste.
+    const missing = all.filter((x) => x.messageKey === 'validation.required').length
+    const issues = all.filter((x) => x.messageKey !== 'validation.required')
+    return (
+      <li className="px-4 py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
+        <span className="block [overflow-wrap:anywhere] text-[14px]">
+          {name}
+          {skipped && <span className="ml-2 text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
+        </span>
+        <span data-testid={`group-open-${id}`} className="block min-h-4 text-[12px] leading-4 text-critical">
+          {missing > 0 ? t('group.openFields', { count: missing }) : ''}
+        </span>
+        <div className="mt-1 grid grid-cols-2 gap-2">
+          {fields.map((field, i) => {
+            const shared = {
+              label: t(`fields.${field.key}`),
+              value: values[i],
+              onChange: (next: number | null) => onChange(`${id}|${field.key}`, next),
+              issues: issues.filter((x) => x.field === field.key),
+            }
+            return field.type === 'duration' ? (
+              <DurationField key={field.key} {...shared} />
+            ) : (
+              <NumberField key={field.key} {...shared} unit={field.unit} step={field.step ?? (field.type === 'integer' ? 1 : 0.1)} />
+            )
+          })}
+        </div>
+      </li>
+    )
+  }
   return (
     // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
     <li className="flex items-center gap-3 px-4 py-2 [contain-intrinsic-size:auto_92px] [content-visibility:auto]">
-      <span className="w-2/5 min-w-0 truncate text-[14px]">
+      <span className="w-2/5 min-w-0 [overflow-wrap:anywhere] text-[14px]">
         {name}
         {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
       </span>
@@ -425,6 +497,30 @@ const EntryRow = memo(function EntryRow({
     </li>
   )
 })
+
+/** Pflichtfelder, wenn der Leitwert errechnet wird; sonst `null` (Leitwert direkt). */
+function rawFieldsOf(test: TestDefinition) {
+  if (test.fields.some((f) => f.key === test.primaryMetric)) return null
+  return test.fields.filter((f) => f.required || EITHER[test.slug]?.includes(f.key))
+}
+
+/** Wahlfelder, von denen eines gebraucht wird, weil sonst kein Leitwert entsteht. */
+const EITHER: Record<string, string[]> = { drop_jump_rsi: ['flightTimeMs', 'reboundHeightCm'] }
+
+/** Fehler einer Zeile mit Rohwerten. Angefangen und nicht fertig sperrt: sonst ginge die Person still leer aus. */
+function rawIssues(test: TestDefinition, fields: TestDefinition['fields'], values: (number | null)[]): ValidationIssue[] {
+  if (values.every((v) => v == null)) return []
+  const got = Object.fromEntries(fields.map((f, i) => [f.key, values[i]]))
+  const either = EITHER[test.slug] ?? []
+  const none = !either.some((key) => got[key] != null)
+  return [
+    ...fields.flatMap((f, i) =>
+      values[i] != null ? valueIssues(test, f.key, values[i])
+        : f.required || (none && f.key === either[0]) ? [{ field: f.key, severity: 'error' as const, messageKey: 'validation.required' }] : [],
+    ),
+    ...crossIssues(got),
+  ]
+}
 
 const fmt = (value: number | null, locale: AppLocale) =>
   value == null ? '—' : formatNumber(value, locale, 2)

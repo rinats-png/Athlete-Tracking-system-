@@ -182,6 +182,8 @@ export const attendanceOf = (day: Pick<StoredTestDay, 'athleteIds' | 'absentIds'
 /** Teilnahme setzen. Anwesend und abwesend schliessen sich aus. */
 export function withAttendance(day: StoredTestDay, athleteId: string, next: Attendance): StoredTestDay {
   const without = (ids: string[] | undefined) => (ids ?? []).filter((id) => id !== athleteId)
+  // Ein voller Testtag nimmt niemanden mehr auf: darüber würde er beim Laden verworfen.
+  if (next === 'present' && without(day.athleteIds).length >= MAX_PARTICIPANTS) return day
   return {
     ...day,
     athleteIds: next === 'present' ? [...without(day.athleteIds), athleteId] : without(day.athleteIds),

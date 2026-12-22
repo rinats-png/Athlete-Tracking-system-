@@ -38,7 +38,8 @@ export function isDay(day: string): boolean {
 export function validateTestInput(
   test: TestDefinition,
   values: Record<string, number | null | undefined>,
-  context: { bodyWeightKg?: number | null; performedOn?: string; equipment?: string } = {},
+  /** `stored`: beim Korrigieren die bisherigen Werte; was unverändert bleibt, wurde schon angenommen. */
+  context: { bodyWeightKg?: number | null; performedOn?: string; equipment?: string; stored?: Record<string, number | null | undefined> } = {},
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = []
 
@@ -60,10 +61,11 @@ export function validateTestInput(
     if (!present) continue
 
     const value = raw as number
-    issues.push(...checkRange(field, value))
+    if (context.stored?.[field.key] !== value) issues.push(...checkRange(field, value))
   }
 
   // Testübergreifende Regeln.
+  issues.push(...crossIssues(values))
   if (test.requiresBodyWeight && context.bodyWeightKg == null) {
     issues.push({ field: '*', severity: 'warning', messageKey: 'validation.noBodyWeight' })
   }
@@ -100,6 +102,15 @@ export function validateTestInput(
 export function valueIssues(test: TestDefinition, fieldKey: string, value: number | null | undefined): ValidationIssue[] {
   const field = test.fields.find((f) => f.key === fieldKey)
   return !field || value == null || !Number.isFinite(value) ? [] : checkRange(field, value)
+}
+
+/** Regeln über mehrere Felder; gelten im Einzeltest wie im Gruppentest. */
+export function crossIssues(values: Record<string, number | null | undefined>): ValidationIssue[] {
+  // Eine Sekunde Flug je Sprung hiesse gut 1,2 m Sprunghöhe im Mittel einer ganzen Serie: Ablesefehler.
+  const { jumpCount, totalFlightTimeS } = values
+  return jumpCount != null && totalFlightTimeS != null && jumpCount > 0 && totalFlightTimeS / jumpCount > 1
+    ? [{ field: 'totalFlightTimeS', severity: 'error', messageKey: 'validation.flightPerJump' }]
+    : []
 }
 
 function checkRange(field: TestField, value: number): ValidationIssue[] {

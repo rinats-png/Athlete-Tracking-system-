@@ -1,6 +1,6 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
-import { LIST_OF, grantsStanding, mergeConsents, wasEverWithdrawn } from '@/domain/health'
+import { LIST_OF, grantsStanding, mergeConsents, wasEverWithdrawn } from '@/domain/healthConsent'
 import { entryMark, isWithdrawal, mayRun, mergeNotes, type ShareNote } from '@/lib/health/shareNotes'
 import { hashOf } from '@/domain/syncRecords'
 import { sha256Hex } from './calendarFeed'

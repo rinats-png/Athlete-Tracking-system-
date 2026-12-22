@@ -29,6 +29,9 @@ export function DataLoadNotice() {
   const [backupAt, setBackupAt] = useState<string | null | undefined>(undefined)
 
   const hasRejects = loadReport.rejected.length > 0
+  // Gekürzte Testtage sind noch da: sie zählen nicht als «fehlt».
+  const trimmed = loadReport.rejected.filter((e) => e.reason === 'participants_trimmed').length
+  const missing = loadReport.rejected.filter((e) => e.reason !== 'participants_trimmed')
 
   useEffect(() => {
     if (!hasRejects) return
@@ -73,19 +76,23 @@ export function DataLoadNotice() {
       )}
       {hasRejects && (
         <div data-testid="rejected-notice">
-          <p>{t('storage.rejected', { count: loadReport.rejected.length })}</p>
+          {trimmed > 0 && <p>{t('storage.trimmed', { count: trimmed })}</p>}
+          {missing.length > 0 && <p>{t('storage.rejected', { count: missing.length })}</p>}
           <ul className="mt-1 list-disc pl-4">
-            {loadReport.rejected.slice(0, LISTED).map((entry, i) => (
+            {missing.slice(0, LISTED).map((entry, i) => (
               <li key={`${entry.kind}-${entry.id}-${i}`}>
                 {area(entry.kind)} · {entry.id} · {entry.reason}
               </li>
             ))}
           </ul>
-          {loadReport.rejected.length > LISTED && (
-            <p className="mt-1">{t('storage.more', { count: loadReport.rejected.length - LISTED })}</p>
+          {missing.length > LISTED && (
+            <p className="mt-1">{t('storage.more', { count: missing.length - LISTED })}</p>
           )}
-          <p className="mt-2">{t('storage.kept')}</p>
+          {missing.length > 0 && <p className="mt-2">{t('storage.kept')}</p>}
           <p className="mt-1">{t('storage.quarantined')}</p>
+          {loadReport.rejected.some((e) => e.kind.includes('activities')) && (
+            <p className="mt-1" data-testid="reimport-runs">{t('storage.reimportRuns')}</p>
+          )}
           {backupAt !== undefined && (
             <p className="mt-1" data-testid="backup-state">
               {backupAt ? t('storage.backup', { date: formatDate(backupAt, locale) }) : t('storage.noBackup')}

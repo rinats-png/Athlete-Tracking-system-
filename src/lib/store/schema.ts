@@ -22,7 +22,7 @@ import { MERGE_ROOM } from '@/domain/listLimit'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 54
+export const CURRENT_SCHEMA_VERSION = 53
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -521,9 +521,10 @@ const testDaySchema = z.object({
   /** Die Stationen in ihrer Reihenfolge. */
   testSlugs: z.array(z.string().min(1)).max(20).default([]),
   /** Wer teilnimmt. Kennungen betreuter Athleten. */
-  athleteIds: z.array(z.string().min(1)).max(250).default([]),
+  // Ein zu voll gespeicherter Testtag wird gekürzt, nicht verworfen (die Messwerte liegen beim Athleten).
+  athleteIds: z.array(z.string().min(1)).default([]).transform((ids) => ids.slice(0, 250)),
   /** Eingeplant, aber nicht erschienen. */
-  absentIds: z.array(z.string().min(1)).max(250).default([]),
+  absentIds: z.array(z.string().min(1)).default([]).transform((ids) => ids.slice(0, 250)),
   /** Stationen, die eine Person ausgelassen hat. */
   skipped: z.array(z.object({ athleteId: z.string().min(1), testSlug: z.string().min(1) })).max(5000).default([]),
   /** Veranschlagte Minuten je Station und Gruppe. */
@@ -820,7 +821,7 @@ const motionSetSchema = z.object({
   cmp: z.literal(true).optional(),
 })
 
-const workoutSetSchema = z.object({
+export const workoutSetSchema = z.object({
   id: z.string().min(1),
   /** Ab Version 50 null: kein Gewicht erfasst. Eine 0 ist eine eingetragene 0. */
   weightKg: finite.min(0).max(1000).nullable(),
@@ -837,6 +838,12 @@ const workoutSetSchema = z.object({
   distanceM: finite.min(1).max(100000).nullable().optional(),
   /** Reps in Reserve, 0–5. Null: nicht eingeschätzt — dann rechnet der e1RM mit 0. */
   rir: z.number().int().min(0).max(5).nullable().default(null),
+  /**
+   * Mehr als 5 Wiederholungen in Reserve (ab Version 52); `rir` bleibt dann
+   * null. Ein eigenes Feld, damit eine ältere App den Satz nicht als ungültig
+   * aussortiert. Solche Sätze bekommen keine e1RM-Schätzung.
+   */
+  rirOver5: z.boolean().optional().catch(undefined),
   /**
    * Satzart (ab Version 43). Aufwärmsätze zählen weder ins Volumen noch in den
    * e1RM; ein Drop-Satz ist ein Arbeitssatz mit reduzierter Last direkt danach.
@@ -2699,16 +2706,20 @@ export const MIGRATIONS: Migration[] = [
       athletes: (data.athletes ?? []).map((athlete: any) => ({ ...athlete, deletions: athlete?.deletions ?? deletionsFromAudit(athlete) })),
     }),
   },
-  // 52 und 53 sind für zwei andere Umbauten vergeben; bis sie dazukommen, ändert sich dort nichts.
-  { from: 51, to: 52, describe: 'Vergeben, noch ohne Änderung', run: (data: any) => ({ ...data, version: 52 }) },
-  { from: 52, to: 53, describe: 'Vergeben, noch ohne Änderung', run: (data: any) => ({ ...data, version: 53 }) },
   {
-    from: 53,
-    to: 54,
+    from: 51,
+    to: 52,
+    describe: 'Sätze im Trainingslog können «mehr als 5 in Reserve» tragen',
+    // Das Feld ist optional; bestehende Sätze bleiben, wie sie sind.
+    run: (data: any) => ({ ...data, version: 52 }),
+  },
+  {
+    from: 52,
+    to: 53,
     describe: 'Einwilligungen der Gesundheitsschicht mit Kennung je Zusage: die Listen entstehen aus den bisherigen zwei Zeitpunkten (domain/healthConsent.ts)',
     run: (data: any) => ({
       ...data,
-      version: 54,
+      version: 53,
       athletes: (data.athletes ?? []).map((athlete: any) => (Array.isArray(athlete?.health?.consents) ? { ...athlete, health: { ...athlete.health, consents: athlete.health.consents.map((c: any) => regranted(athlete.health, c)) } } : athlete)),
     }),
   },
@@ -2717,7 +2728,7 @@ export const MIGRATIONS: Migration[] = [
 /**
  * Stand der Widerruf VOR der Einwilligung und gibt es Einträge, dann galt sie:
  * das Löschen beim Widerruf hatte die Liste geleert, erfasst wurde danach. Ab
- * 54 sagt das die Schreibweise von `withdrawnAt`. Ohne Einträge bleibt offen, ob
+ * 53 sagt das die Schreibweise von `withdrawnAt`. Ohne Einträge bleibt offen, ob
  * nur die Uhr nachging: das ist dann unklar, und es wird gefragt.
  */
 function regranted(health: any, c: any): unknown {
@@ -2869,6 +2880,7 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // beschädigte Zusammenfassung kommt mit Rohwert in den Bericht und fällt
   // allein weg, statt das ganze Training mitzunehmen.
   working = quarantineSetMotion(working, report)
+  quarantineOverfullDays(working, report)
 
   // Erst das Ganze versuchen; scheitert es, Datensatz für Datensatz retten.
   const whole = storedDataSchema.safeParse(working)
@@ -2941,6 +2953,19 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // dann nur mit den Athleten — die Felder oben sind im Bericht benannt.
   reject(report, 'store', '-', firstIssue(salvaged.error), top)
   return { data: { ...emptyData(), athletes, activeAthleteId: activeId }, report }
+}
+
+/**
+ * Ein übervoller Testtag wird vom Schema auf 250 gekürzt: der Rohwert kommt
+ * vorher in den Bericht, damit die Zuordnung nicht stillschweigend fehlt.
+ */
+function quarantineOverfullDays(working: any, report: LoadReport): void {
+  if (!Array.isArray(working?.testDays)) return
+  for (const [index, day] of working.testDays.entries()) {
+    if ([day?.athleteIds, day?.absentIds].some((ids) => Array.isArray(ids) && ids.length > 250)) {
+      reject(report, 'testDays', entryId(day, index), 'participants_trimmed', day)
+    }
+  }
 }
 
 /**

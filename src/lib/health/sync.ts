@@ -1,6 +1,6 @@
 import type { StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 import { healthConsentSchema, type HealthCategory } from '@/lib/store/schema'
-import { entryStanding, labelled, mergeConsents, sameConsents, spelledOut, wasEverWithdrawn, withoutWithdrawn, type Standing } from '@/domain/health'
+import { entryStanding, labelled, mergeConsents, sameConsents, spelledOut, wasEverWithdrawn, withoutWithdrawn, type Standing } from '@/domain/healthConsent'
 import { isShareNote, mergeNotes, sameNotes, type ShareNote } from './shareNotes'
 
 /**

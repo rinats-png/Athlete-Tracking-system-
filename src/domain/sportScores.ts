@@ -70,7 +70,7 @@ export const SCORE_SCALES = {
   gripRelative: { low: 0.4, high: 1.0 },
   /** Haltezeit am Griff in Sekunden: 20 bis 120. */
   gripHang: { low: 20, high: 120 },
-  /** SJFT-/SWFT-Index: 16 (sehr gut) bis 8 (Weltklasse) — kleiner ist besser. */
+  /** SJFT-/SWFT-Index auf 0–100, kleiner ist besser. Unbelegte Spanne, keine Leistungsstufen. Nicht anzeigen. */
   fightIndex: { low: 16, high: 8 },
   /** Abfall über wiederholte Aktionen in Prozent: 40 (schlecht) bis 5. */
   fatigueDrop: { low: 40, high: 5 },

@@ -1,0 +1,414 @@
+diff -ru orig/src/domain/cockpit.ts proto/src/domain/cockpit.ts
+--- orig/src/domain/cockpit.ts	2026-12-22 18:03:13.831186240 +0000
++++ proto/src/domain/cockpit.ts	2026-12-22 18:02:11.968814518 +0000
+@@ -70,7 +70,6 @@
+   | 'stress_above_baseline'
+   | 'weight_change_fast'
+   | 'adherence_low'
+-  | 'plateau'
+   | 'data_thin'
+ 
+ export interface Signal {
+@@ -138,14 +137,6 @@
+     out.push({ key: 'adherence_low', values: { recent: adherence.mean, limit: thresholds.adherenceBelow } })
+   }
+ 
+-  for (const ex of exerciseSummary(workouts)) {
+-    if (ex.exerciseKey === 'custom') continue
+-    const block = blockCompare(workouts, ex.exerciseKey, today)
+-    if (block.verdict === 'unchanged') {
+-      out.push({ key: 'plateau', exerciseKey: ex.exerciseKey, values: { current: block.current ?? 0, previous: block.previous ?? 0 } })
+-    }
+-  }
+-
+   // Erst, wenn das Tagebuch mindestens vierzehn Tage alt ist: wer gestern
+   // angefangen hat, hat keine dünne Datenlage, sondern eine junge.
+   const full = completeness(diary, today, 14) * 100
+diff -ru orig/src/domain/dataQuality.ts proto/src/domain/dataQuality.ts
+--- orig/src/domain/dataQuality.ts	2026-12-22 18:03:13.831270576 +0000
++++ proto/src/domain/dataQuality.ts	2026-12-22 18:02:11.969120779 +0000
+@@ -1,4 +1,4 @@
+-import { sameProtocol } from '@/domain/protocolMatch'
++import { isEstimatedMax, sameProtocol } from '@/domain/protocolMatch'
+ import type { StoredResult } from '@/lib/store/localStore'
+ import { getTest } from '@/data/testCatalog'
+ import { ageAt } from '@/domain/age'
+@@ -70,7 +70,7 @@
+   }
+ 
+   const reps = result.values.reps
+-  if (reps != null && reps > 10) {
++  if (reps != null && reps > 10 && isEstimatedMax(result)) {
+     reasons.push('quality.estimatedFromManyReps')
+     status = 'questionable'
+   }
+diff -ru orig/src/domain/durability.ts proto/src/domain/durability.ts
+--- orig/src/domain/durability.ts	2026-12-22 18:03:13.831366301 +0000
++++ proto/src/domain/durability.ts	2026-12-22 18:04:16.080713547 +0000
+@@ -1,5 +1,5 @@
+ import { assessQuality } from '@/domain/dataQuality'
+-import { detectionLimit, ownScatter } from '@/domain/change'
++import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
+ import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
+ import type { InsightRule, RuleHit } from '@/domain/insightEngine'
+ import type { StoredResult } from '@/lib/store/localStore'
+@@ -116,9 +116,11 @@
+ 
+ /** Ein Punkt je gültigem Ergebnis der vier Quellen, älteste zuerst. */
+ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
+-  const valid = comparableByProtocol(results)
++  const good = comparableByProtocol(results)
+     // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
+     .filter((r) => assessQuality(r).status !== 'questionable')
++  const valid = [...DURABILITY_SOURCES, 'run_5k']
++    .flatMap((slug) => comparableResults(good, slug))
+     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+   const fives = valid.filter((r) => r.testSlug === 'run_5k')
+   const out: DurabilityPoint[] = []
+@@ -162,7 +164,7 @@
+           .at(-1)
+         const fp = fresh ? freshPace(fresh) : null
+         // Pace: kleiner ist schneller — Erhalt ist frisch / ermüdet.
+-        if (fp != null && brickPace != null && brickPace > 0) {
++        if (v.runDistanceM === 5000 && fp != null && brickPace != null && brickPace > 0) {
+           p = { source: r.testSlug, resultId: r.id, day: r.performedAt.slice(0, 10), retentionPct: round1((fp / brickPace) * 100), fresh: fp, fatigued: brickPace, unit: 's_per_km', freshResultId: fresh!.id }
+         }
+         break
+@@ -180,6 +182,16 @@
+   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
+ }
+ 
++/** Was EINE Wiederholung, ein Wurf oder eine Aktion mehr oder weniger am Erhalt ändert, in Punkten. Zeiten und Watt: 0, dort reicht die Untergrenze. */
++function countStepPp(p: DurabilityPoint): number {
++  const per = p.unit === 'throws_per_s' ? [15, 30] : p.unit === 'reps' || p.unit === 'actions' ? [1, 1] : null
++  if (!per) return 0
++  const a = Math.round(p.fresh * per[0])
++  const c = Math.round(p.fatigued * per[1])
++  const pct = (x: number, y: number) => round1((y / per[1] / (x / per[0])) * 100)
++  return Math.max(...[[a + 1, c], [a - 1, c], [a, c + 1], [a, c - 1]].filter(([x, y]) => x > 0 && y >= 0).map(([x, y]) => Math.abs(pct(x, y) - pct(a, c))))
++}
++
+ /**
+  * Eine Quelle im Verlauf. Das Urteil verlangt, dass BEIDE jüngsten Werte
+  * jenseits der Schwelle auf derselben Seite des früheren Medians liegen —
+@@ -203,12 +215,12 @@
+   if (baseline.length < DURABILITY_MIN_BASELINE || recent.length < 2) {
+     return { ...base, baselineMedian: median(baseline), detectablePp: null, verdict: 'unknown' }
+   }
+-  const detectable = Math.max(DURABILITY_MIN_CHANGE_PP, detectionLimit(ownScatter(baseline), baseline.length) ?? 0)
++  const detectable = Math.max(DURABILITY_MIN_CHANGE_PP, countStepPp(pts.at(-1)!), detectionLimit(ownScatter(baseline), baseline.length) ?? 0)
+   const ref = median(baseline)!
+   const deltas = recent.map((v) => v - ref)
+-  const verdict: DurabilityVerdict = deltas.every((d) => d > detectable)
++  const verdict: DurabilityVerdict = deltas.every((d) => d > detectable * (1 + 1e-9))
+     ? 'improved'
+-    : deltas.every((d) => d < -detectable)
++    : deltas.every((d) => d < -detectable * (1 + 1e-9))
+       ? 'worsened'
+       : 'within_noise'
+   return { ...base, baselineMedian: ref, detectablePp: round1(detectable), verdict }
+diff -ru orig/src/domain/insightEngine.ts proto/src/domain/insightEngine.ts
+--- orig/src/domain/insightEngine.ts	2026-12-22 18:03:13.831994992 +0000
++++ proto/src/domain/insightEngine.ts	2026-12-22 18:04:16.077317179 +0000
+@@ -8,9 +8,8 @@
+ import { DURABILITY_RULES } from '@/domain/durability'
+ import { RACE_SIM_RULES } from '@/domain/raceSim'
+ import { FUELING_RULES } from '@/domain/fueling'
+-import { confidenceLabel, type ConfidenceLabel } from '@/domain/metricContract'
++
+ import { daysOutside, median, readinessContext } from '@/domain/readinessContext'
+-import { blockCompare, exerciseSummary } from '@/domain/training'
+ import type {
+   StoredAssessment,
+   StoredDecision,
+@@ -124,7 +123,6 @@
+   category: InsightCategory
+   severity: InsightSeverity
+   subject: string
+-  confidenceLabel: ConfidenceLabel | null
+   generatedAt: string
+   /** Bis wann der Hinweis ohne neue Daten gilt — danach wird er neu bewertet. */
+   expiresAt: string
+@@ -449,32 +447,6 @@
+ 
+ // --- Training und Entscheidungen -----------------------------------------------------
+ 
+-const strengthPlateau: InsightRule = {
+-  id: 'strength_plateau',
+-  version: '1.0.0',
+-  category: 'adaptation',
+-  severity: 'info',
+-  cooldownDays: 21,
+-  requires: 'trainingLog',
+-  evaluate: (ctx) =>
+-    exerciseSummary(ctx.workouts)
+-      .filter((ex) => ex.exerciseKey !== 'custom')
+-      .flatMap((ex) => {
+-        const block = blockCompare(ctx.workouts, ex.exerciseKey, ctx.today)
+-        if (block.verdict !== 'unchanged') return []
+-        return [
+-          {
+-            subject: ex.exerciseKey,
+-            values: { exercise: ex.exerciseKey, current: Math.round(block.current ?? 0), previous: Math.round(block.previous ?? 0) },
+-            evidence: [{ kind: 'metric' as const, key: `e1rm:${ex.exerciseKey}`, value: block.current ?? undefined }],
+-            whyNow: 'e1rm_flat_two_blocks',
+-            confidence: 0.6,
+-            link: { kind: 'route' as const, target: '/training' },
+-          },
+-        ]
+-      }),
+-}
+-
+ const decisionReviewDue: InsightRule = {
+   id: 'decision_review_due',
+   version: '1.0.0',
+@@ -513,7 +485,6 @@
+   hrvDeviation,
+   rhrDeviation,
+   dataIncomplete,
+-  strengthPlateau,
+   decisionReviewDue,
+   ...DURABILITY_RULES,
+   ...RACE_SIM_RULES,
+@@ -577,7 +548,6 @@
+         category: rule.category,
+         severity: rule.severity,
+         subject,
+-        confidenceLabel: confidenceLabel(hit.confidence),
+         generatedAt: now,
+         expiresAt: shift(ctx.today, rule.cooldownDays),
+         state: saved?.acknowledgedAt && inCooldown ? 'acknowledged' : saved ? 'seen' : 'new',
+diff -ru orig/src/domain/protocolMatch.ts proto/src/domain/protocolMatch.ts
+--- orig/src/domain/protocolMatch.ts	2026-12-22 18:03:13.832611947 +0000
++++ proto/src/domain/protocolMatch.ts	2026-12-22 18:01:50.824820003 +0000
+@@ -41,7 +41,7 @@
+   uphill_run_test: ['distanceM', 'elevationGainM'],
+   downhill_run_test: ['distanceM', 'elevationLossM'],
+   brick_bike_run: ['bikeMinutes', 'runDistanceM'],
+-  combat_rounds: ['roundSeconds'],
++  combat_rounds: ['roundSeconds', 'restSeconds'],
+   obstacle_course_sim: ['stations'],
+   swim_100m_backstroke: ['poolLengthM'],
+   swim_100m_breaststroke: ['poolLengthM'],
+@@ -94,6 +94,8 @@
+     text(protocol?.abortReason),
+     selection == null || selection === 'best' ? null : selection,
+     ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
++    // Rundenzahl: drei und fünf Runden sind nicht dieselbe Messung.
++    ...(result.testSlug === 'combat_rounds' ? [[1, 2, 3, 4, 5].filter((n) => result.values[`round${n}Actions`] != null).length] : []),
+     ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice').map((f) => result.values[f.key] ?? null),
+   ])
+ }
+diff -ru orig/src/domain/raceSim.ts proto/src/domain/raceSim.ts
+--- orig/src/domain/raceSim.ts	2026-12-22 18:03:13.832656625 +0000
++++ proto/src/domain/raceSim.ts	2026-12-22 18:04:16.081223852 +0000
+@@ -1,5 +1,6 @@
+ import { HYROX_STATIONS, type HyroxStation } from '@/data/testCatalogRaceSim'
+-import { detectionLimit, ownScatter } from '@/domain/change'
++import { assessQuality } from '@/domain/dataQuality'
++import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
+ import { durabilityPoints, durabilitySeries, DURABILITY_MIN_BASELINE, type DurabilitySource } from '@/domain/durability'
+ import type { InsightRule, RuleHit } from '@/domain/insightEngine'
+ import type { StoredResult } from '@/lib/store/localStore'
+@@ -83,14 +84,16 @@
+ 
+ /** Die jüngste vollständige Simulation, gegen alle davor. */
+ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
+-  const sims = results
+-    .filter((r) => r.testSlug === 'hyrox_simulation')
+-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
++  const newest = comparableResults(results, 'hyrox_simulation').at(-1)
++  const sims = comparableResults(results, 'hyrox_simulation')
++    .filter((r) => r === newest || assessQuality(r).status !== 'questionable')
+     .map((r) => ({ r, v: hyroxValues(r) }))
+     .filter((x): x is { r: StoredResult; v: NonNullable<ReturnType<typeof hyroxValues>> } => x.v != null)
+   const last = sims.at(-1)
+   if (!last) return null
+-  const prior = sims.slice(0, -1)
++  const judged = sims.length >= DURABILITY_MIN_BASELINE + 2 && assessQuality(last.r).status !== 'questionable'
++  const before = judged ? sims.at(-2)! : null
++  const prior = sims.slice(0, judged ? -2 : -1)
+   const { runs, stations, roxzone } = last.v
+   const runTotal = runs.reduce((a, b) => a + b, 0)
+   const stationTotal = stations.reduce((a, b) => a + b, 0)
+@@ -103,12 +106,14 @@
+     const deltaPct = ownMedian == null || ownMedian <= 0 ? null : round1(((seconds - ownMedian) / ownMedian) * 100)
+     let detectablePct: number | null = null
+     let verdict: StationVerdict = ownMedian == null ? 'no_history' : 'within_noise'
+-    if (history.length >= DURABILITY_MIN_BASELINE && ownMedian != null) {
++    if (before && ownMedian != null && ownMedian > 0) {
+       // Streuung der Station in Prozent ihres Medians.
+       const own = detectionLimit(ownScatter(history.map((h) => (h / ownMedian) * 100)), history.length) ?? 0
+       detectablePct = round1(Math.max(3, own))
+-      if (deltaPct != null && deltaPct > detectablePct) verdict = 'slower'
+-      else if (deltaPct != null && deltaPct < -detectablePct) verdict = 'faster'
++      const both = [before.v.stations[i], seconds].map((s) => ((s - ownMedian) / ownMedian) * 100)
++      const limit = Math.max(3, own) * (1 + 1e-9)
++      if (both.every((d) => d > limit)) verdict = 'slower'
++      else if (both.every((d) => d < -limit)) verdict = 'faster'
+     }
+     return { station, seconds, sharePct: round1((seconds / total) * 100), ownMedian, deltaPct, detectablePct, verdict }
+   })
+diff -ru orig/src/domain/rating.ts proto/src/domain/rating.ts
+--- orig/src/domain/rating.ts	2026-12-22 18:03:13.832677028 +0000
++++ proto/src/domain/rating.ts	2026-12-22 18:07:16.262000427 +0000
+@@ -44,7 +44,6 @@
+   RATING_LEVELS,
+   RATING_THRESHOLDS,
+   ratingContextOf,
+-  ratingFromBand,
+   ratingFromPercentile,
+ } from '@/domain/referenceSelection'
+ export type { RatingContext, RatingGap, RatingLevel } from '@/domain/referenceSelection'
+@@ -95,3 +94,4 @@
+     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+   return latest ? rateResult(latest, context) : null
+ }
++export { ratingFromBand } from '@/domain/referenceSelection'
+diff -ru orig/src/domain/referenceSelection.ts proto/src/domain/referenceSelection.ts
+--- orig/src/domain/referenceSelection.ts	2026-12-22 18:03:13.832776009 +0000
++++ proto/src/domain/referenceSelection.ts	2026-12-22 18:07:16.253034138 +0000
+@@ -42,19 +42,6 @@
+  * Band aus wird gleichmässig auf die fünf Stufen verteilt — bei drei Bändern
+  * also Elite / Gut / Schwach, bei fünf eins zu eins.
+  */
+-export function ratingFromBand(comparison: ReferenceComparison): RatingLevel | null {
+-  const bands = comparison.entry.bands
+-  if (!bands || !comparison.band) return null
+-  const index = bands.indexOf(comparison.band)
+-  if (index < 0) return null
+-  const { entry } = comparison
+-  const lower = (entry.direction ?? directionOf(entry.testSlug, entry.metricKey)) === 'lower_is_better'
+-  const rankFromBest = lower ? index : bands.length - 1 - index
+-  const steps = bands.length - 1
+-  if (steps <= 0) return 'good'
+-  return RATING_LEVELS[Math.round(((steps - rankFromBest) / steps) * (RATING_LEVELS.length - 1))]
+-}
+-
+ /** Aus Mittelwert und Streuung gerechnet (Normalverteilung angenommen), nicht publiziert. */
+ export function isModelPercentile(comparison: ReferenceComparison): boolean {
+   return comparison.percentile != null && comparison.entry.method === 'mean_sd'
+@@ -184,6 +171,7 @@
+  *   other_group         die Norm gilt für ein anderes Niveau, eine andere Position oder Gewichtsklasse
+  */
+ export type RatingGap =
++  | 'source_band'
+   | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only' | 'mean_only'
+   | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
+   | 'orientation_only' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn'
+@@ -390,7 +378,7 @@
+       ? null
+       : comparison.percentile != null
+         ? ratingFromPercentile(comparison.percentile)
+-        : ratingFromBand(comparison),
++        : null,
+     reasons,
+   }
+ }
+@@ -436,7 +424,7 @@
+ 
+   const all = found.sort(compareCandidates(keys, subject.disciplineIds))
+   const primary = all.find((c) => ratable(c.comparison)) ?? null
+-  let gap: RatingGap | null = null
++  let gap: RatingGap | null = primary && primary.level == null ? 'source_band' : null
+   const missing = REQUIREMENT_GAPS.find(([reason]) => excluded[reason])
+   const withheld = !primary && !all.length && keys.length ? withheldOf(testSlug, keys, subject) : null
+   if (!primary) {
+@@ -559,3 +547,4 @@
+   const now = referenceStampOf(result, context)
+   return now && now.ruleId === stamp.ruleId && now.referenceVersion === stamp.referenceVersion ? 'current' : 'recalculated'
+ }
++export const ratingFromBand = (_c: unknown): RatingLevel | null => null // nur Prototyp
+diff -ru orig/src/domain/training.ts proto/src/domain/training.ts
+--- orig/src/domain/training.ts	2026-12-22 18:03:13.833478839 +0000
++++ proto/src/domain/training.ts	2026-12-22 18:02:11.976828025 +0000
+@@ -1,3 +1,4 @@
++import { detectionLimit, MIN_POINTS_FOR_ERROR, ownScatter } from '@/domain/change'
+ import { exerciseByKey, MUSCLES, type Muscle } from '@/data/exercises'
+ import type { StoredWorkout, StoredWorkoutSet } from '@/lib/store/localStore'
+ import type { TrendPoint } from '@/types/domain'
+@@ -172,13 +173,12 @@
+   return out
+ }
+ 
+-export type BlockVerdict = 'up' | 'down' | 'unchanged' | 'insufficient'
++export type BlockVerdict = 'up' | 'down' | 'within_noise' | 'insufficient'
+ 
+-/** Unter dieser relativen Änderung gilt ein Block als unverändert (v4: 1 %). */
+-export const BLOCK_THRESHOLD = 0.01
+ export const BLOCK_DAYS = 28
+ /** Je Block mindestens so viele Einheiten, sonst ist der Vergleich zwei Tage gegen zwei Tage. */
+ export const BLOCK_MIN_SESSIONS = 2
++export const EPLEY = 30
+ 
+ /**
+  * Der e1RM des aktuellen 4-Wochen-Blocks gegen den Block davor.
+@@ -192,8 +192,8 @@
+   exerciseKey: string,
+   endDay: string,
+ ): { verdict: BlockVerdict; deltaPercent: number | null; current: number | null; previous: number | null } {
+-  const cur: number[] = []
+-  const prev: number[] = []
++  const cur = new Map<string, number>()
++  const prev = new Map<string, number>()
+   // Nur die beiden Blöcke zählen. Der Tagesvergleich als Text (ISO-Tage
+   // sortieren wie Daten) schliesst alles Ältere aus, BEVOR je Einheit der
+   // e1RM gerechnet wird — sonst lief jede Übung über den ganzen Bestand,
+@@ -206,16 +206,19 @@
+     if (best == null) continue
+     const age = daysBetween(w.day, endDay)
+     if (age < 0) continue
+-    if (age < BLOCK_DAYS) cur.push(best)
+-    else if (age < BLOCK_DAYS * 2) prev.push(best)
++    const block = age < BLOCK_DAYS ? cur : age < BLOCK_DAYS * 2 ? prev : null
++    block?.set(w.day, Math.max(best, block.get(w.day) ?? 0))
+   }
+-  if (cur.length < BLOCK_MIN_SESSIONS || prev.length < BLOCK_MIN_SESSIONS) {
++  if (cur.size < BLOCK_MIN_SESSIONS || prev.size < MIN_POINTS_FOR_ERROR) {
+     return { verdict: 'insufficient', deltaPercent: null, current: null, previous: null }
+   }
+   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
+-  const current = mean(cur)
+-  const previous = mean(prev)
++  const byDay = (m: Map<string, number>) => [...m].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v)
++  const before = byDay(prev)
++  const current = mean([...cur.values()])
++  const previous = mean(before)
++  const limit = detectionLimit(ownScatter(before), before.length, previous / EPLEY, cur.size)!
+   const delta = (current - previous) / previous
+-  const verdict: BlockVerdict = Math.abs(delta) < BLOCK_THRESHOLD ? 'unchanged' : delta > 0 ? 'up' : 'down'
++  const verdict: BlockVerdict = Math.abs(current - previous) <= limit * (1 + 1e-9) ? 'within_noise' : delta > 0 ? 'up' : 'down'
+   return { verdict, deltaPercent: delta * 100, current, previous }
+ }
+diff -ru orig/src/features/insights/InsightCard.tsx proto/src/features/insights/InsightCard.tsx
+--- orig/src/features/insights/InsightCard.tsx	2026-12-22 18:03:13.835652876 +0000
++++ proto/src/features/insights/InsightCard.tsx	2026-12-22 18:04:16.086361097 +0000
+@@ -59,7 +59,6 @@
+         <>
+           <p className="mt-1 text-[12px] text-ink-muted">
+             <span className="font-medium">{t('hints.whyNow')}</span> {t(`hints.why.${insight.whyNow}`, values)}
+-            {insight.confidenceLabel && ` · ${t(`metric.confidence.${insight.confidenceLabel}`)}`}
+           </p>
+           {insight.evidence.length > 0 && (
+             <div className="mt-1">
+diff -ru orig/src/features/shared/BenchmarkRow.tsx proto/src/features/shared/BenchmarkRow.tsx
+--- orig/src/features/shared/BenchmarkRow.tsx	2026-12-22 18:03:13.838234749 +0000
++++ proto/src/features/shared/BenchmarkRow.tsx	2026-12-22 18:03:13.402484258 +0000
+@@ -2,7 +2,7 @@
+ import { useTranslation } from 'react-i18next'
+ import { RatingWord } from './RatingScale'
+ import { useLocale } from './useLocale'
+-import { ratingFromBand, ratingFromPercentile } from '@/domain/rating'
++import { ratingFromPercentile } from '@/domain/rating'
+ import { isModelPercentile } from '@/domain/referenceSelection'
+ import { formatNumber, formatSigned } from '@/lib/format'
+ import type { ReferenceComparison } from '@/data/references'
+@@ -53,7 +53,7 @@
+     : comparison.percentile != null
+       ? ratingFromPercentile(comparison.percentile)
+       : comparison.band
+-        ? ratingFromBand(comparison)
++        ? null
+         : null
+   return (
+     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">

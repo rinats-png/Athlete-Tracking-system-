@@ -102,8 +102,8 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
       en: 'A bent-arm hold on two gi lapels draped over a bar. The grip that actually occurs in gripping exchanges — cloth yields, a bar does not.',
     },
     instructions: {
-      de: 'Zwei Anzugaufschläge über eine Klimmzugstange legen und je einen mit einer Hand fassen. Hochziehen, bis das Kinn über den greifenden Händen ist: Ellenbogen gebeugt, Füsse frei. Zeit, bis die Position nicht mehr gehalten wird; strecken sich die Arme, endet der Versuch. Dieselbe Anzugstärke über die Termine hinweg verwenden: ein dickerer Aufschlag verändert das Ergebnis mehr als ein Trainingsblock.',
-      en: 'Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result more than a training block does.',
+      de: 'Zwei Anzugaufschläge über eine Klimmzugstange legen und je einen mit einer Hand fassen. Hochziehen, bis das Kinn über den greifenden Händen ist: Ellenbogen gebeugt, Füsse frei. Zeit, bis die Position nicht mehr gehalten wird; strecken sich die Arme, endet der Versuch. Dieselbe Anzugstärke über die Termine hinweg verwenden: ein dickerer Aufschlag verändert das Ergebnis.',
+      en: 'Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result.',
     },
     equipmentIds: [['pull_up_bar'], ['gi'], ['stopwatch']],
     equipment: { de: 'Klimmzugstange, Judogi oder Gi, Stoppuhr', en: 'Pull-up bar, judogi or gi, stopwatch' },
@@ -157,8 +157,8 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
       en: 'Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.',
     },
     instructions: {
-      de: 'Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliches Überkreuzlaufen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden unterscheidet sich erheblich.',
-      en: 'On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction differs considerably between artificial turf and a gym floor.',
+      de: 'Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden.',
+      en: 'On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.',
     },
     equipmentIds: [['measured_course'], ['sled'], ['kettlebell'], ['stopwatch']],
     equipment: {
@@ -191,8 +191,8 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
       en: 'The running event of the US Army Fitness Test over 3.22 km. It is not shorter than the 1.5 mile run — it is the distance the official scoring tables apply to.',
     },
     instructions: {
-      de: 'Nach lockerem Einlaufen 3,22 km (zwei Meilen) so schnell wie möglich, auf ebener Strecke oder Bahn. Strecke und Untergrund festhalten — ein Höhenunterschied von zwanzig Metern verschiebt die Zeit deutlicher als ein Trainingsblock.',
-      en: 'After an easy warm-up, run 3.22 km (two miles) as fast as possible on a level course or track. Record the course and surface — twenty metres of elevation shift the time more than a training block does.',
+      de: 'Nach lockerem Einlaufen 3,22 km (zwei Meilen) so schnell wie möglich, auf ebener Strecke oder Bahn. Strecke und Untergrund festhalten und immer dieselbe Strecke nutzen — ein anderes Höhenprofil verändert die Zeit.',
+      en: 'After an easy warm-up, run 3.22 km (two miles) as fast as possible on a level course or track. Record the course and surface and always use the same course — a different elevation profile changes the time.',
     },
     equipmentIds: [['track', 'measured_course'], ['stopwatch']],
     equipment: { de: 'Bahn oder vermessene Strecke, Stoppuhr', en: 'Track or measured course, stopwatch' },

@@ -1,0 +1,1370 @@
+{
+ "stand": "2026-12-22",
+ "hinweis": "KI-Lesung, keine menschliche Fachprüfung, nichts freigegeben, kein Einbau. Aus dem Paket wurde nichts übernommen; Quellen am Original geprüft, Lesestand je Zeile. Werte aus nicht freien Quellen fehlen bewusst.",
+ "zaehlung": {
+  "zeilen": 35,
+  "davon_aus_27": 27,
+  "vergleich": {
+   "gleiche_quelle": 17,
+   "neue_quelle": 17,
+   "widersprechendes_urteil": 1
+  },
+  "urteil": {
+   "variante": 11,
+   "quelle_ungeprueft": 4,
+   "nur_verweis": 12,
+   "protokoll_abweichend": 6,
+   "kein_nutzen": 2
+  },
+  "neu": {
+   "nein": 31,
+   "nein (unter 30 je Gruppe, nur persönlicher Vergleich)": 2,
+   "gesperrt": 1,
+   "nur zusätzliche Zahlen": 1
+  }
+ },
+ "tests": [
+  {
+   "id": "clean_and_jerk_1rm",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Gillen ZM. Percentile rankings and normalization of performance for International Weightlifting Federation World Championships competitors. Int J Strength Cond 2024;4(1)",
+    "doi": "10.47206/ijsc.v4i1.252",
+    "lizenz": "CC BY 4.0",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Paket und wir nutzen dieselbe freie Quelle und dieselbe Einordnung: Umsetzen und Stossen als Wettkampf-Bestversuch, nicht als Trainingsmaximum. Alle 60 Quartilwerte und die 20 Gruppengrössen des Paketauszugs stimmen mit unserer Wertetabelle überein. Kein Widerspruch zu unserem Urteil.",
+   "paketfehler": [],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Wir führen zusätzlich P5–P95, Mittel und SD sowie die Jugend-WM-Tabelle.",
+    "Wir vermerken, dass nur Teilnehmende mit gültigem Total enthalten sind."
+   ],
+   "auflagen": [
+    "Nur für gekennzeichnete Wettkampfergebnisse; Klassen der Quelle ausweisen."
+   ],
+   "offen": [
+    "Neuberechnung liegt bei der anderen Sitzung; hier nur Abgleich."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "snatch_1rm",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Gillen ZM. Percentile rankings and normalization of performance for International Weightlifting Federation World Championships competitors. Int J Strength Cond 2024;4(1)",
+    "doi": "10.47206/ijsc.v4i1.252",
+    "lizenz": "CC BY 4.0",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Paket und wir nutzen dieselbe freie Quelle und dieselbe Einordnung: Reissen als Wettkampf-Bestversuch, nicht als Trainingsmaximum. Alle 60 Quartilwerte und die 20 Gruppengrössen des Paketauszugs stimmen mit unserer Wertetabelle überein. Kein Widerspruch zu unserem Urteil.",
+   "paketfehler": [],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Wir führen zusätzlich P5–P95, Mittel und SD sowie die Jugend-WM-Tabelle.",
+    "Wir vermerken, dass nur Teilnehmende mit gültigem Total enthalten sind."
+   ],
+   "auflagen": [
+    "Nur für gekennzeichnete Wettkampfergebnisse; Klassen der Quelle ausweisen."
+   ],
+   "offen": [
+    "Neuberechnung liegt bei der anderen Sitzung; hier nur Abgleich."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "illinois_agility",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Andrašić S, Gušić M, Stanković M, et al. Speed, change of direction speed and reactive agility in adolescent soccer players: age related differences. Int J Environ Res Public Health 2021;18:5883",
+    "doi": "10.3390/ijerph18115883",
+    "lizenz": "CC BY 4.0 (Lizenztext im Artikel)",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Evaluation of the Illinois change of direction test in youth elite soccer players of different age. J Hum Kinet 2017;58:215-224",
+     "doi": "10.1515/hukin-2017-0079",
+     "lizenz": "CC BY-NC-ND 3.0 laut Crossref und Europe PMC (OpenAlex: CC BY-NC); in keinem Fall frei",
+     "zugang": "volltext"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Freie, zweimal gleich gelesene Arbeit mit Mittel und SD für U15, U17 und U19; Feld, Hütchenabstand, Bauchlage und Hände auf Schulterhöhe stimmen mit der App überein. Abweichend sind drei statt zwei Läufe und ein festgelegter Zeitstart beim Kommando, daher nur als eigene Variante; wegen der Gruppengrösse nur persönlicher Vergleich. Die Zahlen des Paketauszugs stimmen: alle 30 Zeilen des Fussball-Auszugs entsprechen Tabelle 2.",
+   "paketfehler": [
+    "Das Paket nennt Ergebniswerte der Arbeit von 2017 und vermerkt nur «separat prüfen»; dass sie unter NC-ND steht, fehlt."
+   ],
+   "eigene_fehler": [
+    "Beide Fussballarbeiten fehlen bei uns; die freie von 2021 gehört als zweite Variante ergänzt.",
+    "App-Vorschrift lässt «berührt oder umlaufen» zu und legt den Zeitstart nicht fest (bei uns schon als Mangel geführt, noch nicht behoben)."
+   ],
+   "wir_weiter": [
+    "Feuerwehr-Perzentile (CC BY, Handzeit ab erster Bewegung) sind ausgewertet; sie sind wegen des anderen Zeitstarts nicht mit dieser Variante zu mischen."
+   ],
+   "auflagen": [
+    "Nur Variante: Bauchlage, Hände auf Schulterhöhe, Zeit ab Kommando «Go» bis Ziellinie, umgestossenes Hütchen ungültig, bester aus 3.",
+    "Beschriften: «männliche Nachwuchs-Feldspieler, höchste serbische Altersklassen-Liga, Kunstrasen, 14–19 Jahre»; nur Beschreibung der Quelle, kein Fremdvergleich, nicht für Mädchen oder Erwachsene.",
+    "Nur Mittel ± SD je Altersgruppe, nicht als Fremdvergleich anzeigen; jede Gruppe hat weniger als 30 Personen.",
+    "n mit Vorbehalt anzeigen: Tabellen U15 = 25, U17 = 27, U19 = 23, Abstract und Methodenteil umgekehrt für U15 und U17.",
+    "Bisherige Messungen (bester aus 2, Zeitstart offen) nicht zuordnen."
+   ],
+   "offen": [
+    "Gruppengrössen widersprechen sich: Tabellen U15 = 25 und U17 = 27, Abstract und Methodenteil umgekehrt. Zweimal nachgerechnet: Mit den Tabellen-n treffen drei gedruckte F-Werte genau, wegen der Rundung von Mittel und SD sind aber beide Angaben möglich. Nicht auflösbar ohne die Autoren.",
+    "Zeitmessgerät und Pause beim Illinois-Lauf sind nicht angegeben; Handzeit und Lichtschranke daher nicht unterscheidbar.",
+    "Freiheitsgrade in Tabelle 2 (1, 144) passen nicht zu drei Gruppen mit 75 Personen.",
+    "Dieselbe Tabelle enthält 5-, 10- und 20-m-Zeiten (Start 0,5 m hinter der Schranke, bester aus 2): für die Sprinttests gesondert prüfen."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein (unter 30 je Gruppe, nur persönlicher Vergleich)",
+   "fremdvergleich": "nur persönlicher Vergleich (Betreiberentscheidung 06, Ziffer 1: unter 30 Personen je Gruppe)"
+  },
+  {
+   "id": "repeated_jump_15s",
+   "unser_status": "protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "Comparison between player specialization, anthropometric and jumping ability in top-level volleyball players. Med Sport 2008;61(1):24-43",
+    "doi": "",
+    "lizenz": "ungeklärt: Datei im Hochschularchiv nicht öffentlich",
+    "zugang": "kurzfassung"
+   },
+   "weitere_paketquellen": [],
+   "vergleich": "neue_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "quelle_ungeprueft",
+   "neu_auswertbar": false,
+   "begruendung": "Die Kurzfassung bestätigt 36 Spieler der ersten und zweiten italienischen Liga und den 15-s-Test. Arme, Kniewinkel, Gerät, Zielgrösse und Zahlen fehlen, der Volltext ist gesperrt. An unserem Urteil ändert sich nichts.",
+   "paketfehler": [
+    "Titel unvollständig: «anthropometric» fehlt."
+   ],
+   "eigene_fehler": [
+    "Die Arbeit fehlt in unserer Liste der weiteren Quellen."
+   ],
+   "wir_weiter": [
+    "Freie 15-s-Perzentile (Skinachwuchs, CC BY) sind geprüft und wegen kleiner Zellen und offener Handhaltung zurückgestellt."
+   ],
+   "auflagen": [
+    "Nur Fundstelle."
+   ],
+   "offen": [
+    "Volltext beschaffen, falls frei zugänglich."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "peak_power_5s",
+   "unser_status": "protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "The Record Power Profile of Male Professional Cyclists, Int J Sports Physiol Perform 2022",
+    "doi": "10.1123/ijspp.2021-0263",
+    "lizenz": "ungeklärt (Verlag)",
+    "zugang": "Kurzfassung"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Record Power Profile, Profi-Radsportlerinnen, Int J Sports Physiol Perform 2022",
+     "doi": "10.1123/ijspp.2021-0372",
+     "lizenz": "ungeklärt (Verlag)",
+     "zugang": "Kurzfassung"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Die Quellen werten das beste 5-s-Mittel aus vielen Trainings- und Rennfahrten aus, die App einzelne Versuche. Beide Arbeiten sind nur als Kurzfassung zugänglich und bei uns schon registriert. Daraus entsteht kein Vergleichswert.",
+   "paketfehler": [],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Beide Arbeiten stehen im Quellenregister, im Dossier C16 und in gruppe-b."
+   ],
+   "auflagen": [
+    "Rekordprofil und Einzeltest getrennt halten"
+   ],
+   "offen": [],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "hyrox_simulation",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Shi u. a. 2026, Structural screening and event-aware analysis of official HYROX split data, BMC Sports Sci Med Rehabil",
+    "doi": "10.1186/s13102-026-02187-6",
+    "lizenz": "CC BY 4.0",
+    "zugang": "Volltext, unredigierte Vorabfassung des Verlags, mit Zusatzdateien"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "HYROX-Regelwerk des Betreibers",
+     "doi": "",
+     "lizenz": "keine Freigabe, wartet auf den Betreiber",
+     "zugang": "gesperrt; vor der Sperre von zwei Lesern geladen, Kopien und Auszüge gelöscht, kein Inhalt verwendet"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "Drittentscheid",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Tabelle 1 und Zusatztabelle S2 geben Mittel, Streuung und Quartile der Gesamtzeit für Open und Pro, Frauen und Männer (474 bis 483 Ergebnisse je Gruppe). Neu sind die Open-Gruppen, für die unser Stand keine freie Tabelle hatte. Es sind jedoch nur die ersten 500 Plätze der ewigen Bestenliste je Gruppe, also ein Bezug zur Spitze und keine Norm.",
+   "paketfehler": [
+    "Es fehlt der Hinweis, dass nur eine unredigierte Vorabfassung vorliegt.",
+    "Übersehen: Zusatztabelle S2 enthält Quartile als Zahlen, nicht nur als Grafik."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Offizielle Rennen der Pro-Männer mit allen Teilzeiten (10.3390/app162110832) sind schon als Variante erfasst."
+   ],
+   "auflagen": [
+    "Nur für offizielle Rennen mit angegebener Division und Geschlecht; nie für eine freie Simulation",
+    "Als «Spitze der Bestenliste» beschriften, keine Perzentile der Allgemeinheit",
+    "n als Ergebnisse, nicht als Personen angeben: Einzelne Athleten sind mehrfach enthalten",
+    "Vor dem Einbau gegen die endgültige Verlagsfassung prüfen"
+   ],
+   "offen": [
+    "Die Daten der Studie stammen aus offiziellen Ranglisten; ob deren Nutzungsbedingungen die Weiterverwendung berühren, ist trotz CC BY des Artikels ungeklärt und vor dem Einbau zu klären",
+    "Regelwerk: blockiert, wartet auf den Betreiber",
+    "App erfasst weder Division noch Lasten"
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "gesperrt"
+  },
+  {
+   "id": "special_wrestling_fitness_test",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Skugor u. a. 2024, Repetition of the Exhaustive Wrestling-Specific Test, Appl Sci 14:3677",
+    "doi": "10.3390/app14093677",
+    "lizenz": "CC BY 4.0",
+    "zugang": "Volltext"
+   },
+   "weitere_paketquellen": [],
+   "vergleich": "neue_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "3 × 30 s mit 20 s Pause und derselbe Index wie in der App, aber Suplex an der Wurfpuppe statt Partnerwurf. Tabelle 1 stimmt in beiden Lesungen und am Original (13 Kadetten, 16 Junioren). Die Quelle ergänzt die schon vorgesehene Puppenvariante, ist aber keine Norm.",
+   "paketfehler": [
+    "Der Zahlenauszug führt das Geschlecht als «k. A. im Methodenabschnitt»; Abschnitt 4.3 der Quelle sagt, dass nur Männer teilnahmen. Die Angabe ist unvollständig, die Zahlen stimmen.",
+    "[Zurückgenommen, PAKETFEHLER Nr. 6] Die offene Dreiminutenfrage begründet keinen Timerbefund: Die 3 min stehen nur in der Diskussion, das beschriebene Protokoll ergibt 130 s."
+   ],
+   "eigene_fehler": [
+    "Marković 2022 (10.2478/hukin-2022-0069): Der Volltext nennt kein Geschlecht der Stichprobe. src/data/referenceBase/entries.generated.ts (Z. 82–83) und docs/forschung/EINBAULISTE.md (Z. 118) führen die Gruppe dennoch als Männer."
+   ],
+   "wir_weiter": [
+    "Puppenvariante nach Marković mit drei Leistungsstufen liegt schon vor.",
+    "Partnerwürfe sind in der App von diesen Werten ausgeschlossen und getestet; das ist richtig so."
+   ],
+   "auflagen": [
+    "Nur für die Puppenvariante mit Suplex und gleicher Puppenmasse (23, 25 oder 30 kg)",
+    "Als kleine Leistungssportgruppe mit n, Alter und Geschlecht beschriften; keine Perzentile, keine Klassen",
+    "Vergleich mit Durchgang 1; Durchgang 2 folgt nach 7 min Erholung",
+    "Ohne gültige Würfe keinen Index bilden"
+   ],
+   "offen": [
+    "Mögliche Überschneidung der Stichprobe mit der schon geführten kroatischen Arbeit 10.3390/jfmk8030090 klären"
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nur zusätzliche Zahlen"
+  },
+  {
+   "id": "uchi_komi_fitness_test",
+   "unser_status": "protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "Reliability and responsiveness of the Uchi-Komi fitness test among judo athletes, SAJR SPER 46(1), 2024",
+    "doi": "10.36386/sajrsper.v46i1.114",
+    "lizenz": "CC BY-NC-ND 4.0",
+    "zugang": "Volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Detanico und dos Santos 2012, Übersicht judospezifischer Tests",
+     "doi": "10.5007/1980-0037.2012v14n6p738",
+     "lizenz": "CC BY",
+     "zugang": "Volltext"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "protokoll_abweichend",
+   "neu_auswertbar": false,
+   "begruendung": "Die Quelle misst sechs Sätze zu 20 s mit zunehmendem Halten am Judogi und zwei Uke im Abstand von 4 m. Die App misst 120 s durchgehend, die Ergebnisse sind nicht vergleichbar. Die Lizenz lässt nur einen Verweis zu.",
+   "paketfehler": [
+    "[Zurückgenommen, PAKETFEHLER Nr. 7] Zweiter Link führt nicht zur genannten Studie, sondern zu einer Übersicht von 2012 mit teils anderen Protokollangaben (2 m Abstand, andere Haltezeiten).",
+    "Unvollständig: DOI fehlt und Rechte gelten als offen, obwohl CC BY-NC-ND 4.0 angegeben ist."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Die Studie ist bei uns bereits unter docs/forschung/messfehler geführt."
+   ],
+   "auflagen": [
+    "Sechs-Satz-Form nur als eigener Test anlegen; keine Werte der Quelle übernehmen"
+   ],
+   "offen": [],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "jjapt",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Jiu-Jitsu-Specific Performance Test, J Strength Cond Res",
+    "doi": "10.1519/jsc.0000000000003429",
+    "lizenz": "ungeklärt (Verlag)",
+    "zugang": "Kurzfassung"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Vorabdruck 2026 (medRxiv), nicht begutachtet",
+     "doi": "10.64898/2026.06.24.26356347",
+     "lizenz": "CC BY 4.0",
+     "zugang": "Volltext"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Die begutachtete Arbeit ist nur als Kurzfassung zugänglich und belegt damit weder Pausen noch Werte. Der ergänzende Vorabdruck ist bei uns schon mit eigenen Varianten ausgewertet. Aus der Paketzeile entsteht nichts Neues.",
+   "paketfehler": [],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Vorabdruck ist mit vier Varianten bereits im Stand."
+   ],
+   "auflagen": [
+    "Vorabdruck als solchen kennzeichnen; keine Gürtelgrenzen ableiten"
+   ],
+   "offen": [
+    "Volltext der begutachteten Arbeit nur mit regulärem Zugang prüfbar"
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "swim_100m_backstroke",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Born DP, Rüeger E, Beaven CM, Romann M. Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers. Sci Rep 2022;12:10292",
+    "doi": "10.1038/s41598-022-13837-3",
+    "lizenz": "CC BY 4.0; Zusatzdatei ohne abweichenden Vermerk",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Born DP, Lomax I, Rüeger E, Romann M. Normative data and percentile curves for long-term athlete development in swimming (Langbahn). J Sci Med Sport 2022",
+     "doi": "10.1016/j.jsams.2021.10.002",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "zugang": "nicht erneut gelesen"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Gleiche freie Quelle, gleiche Einordnung: 100 m Rücken nur für offizielle Jahresbestzeiten auf der 25-m-Bahn, Quer- und Längsschnitt getrennt. Alle 660 bei uns gespeicherten Perzentilwerte decken sich mit dem Paketauszug. Kein Widerspruch zu unserem Urteil.",
+   "paketfehler": [],
+   "eigene_fehler": [
+    "App-Anleitung falsch: Sie nennt auf der 25-m-Bahn doppelt so viele Wenden wie auf der 50-m-Bahn; über 100 m sind es drei gegen eine (src/data/testCatalogDocument.ts und Sprachdateien). Der Hinweis des Pakets stimmt; Korrekturvorschlag liegt in protokollfehler-vorschlag.json."
+   ],
+   "wir_weiter": [
+    "Unsere Auflagen (Anzeige P5–P95, n je Zelle fehlt, Jahresbestzeit) gehen weiter.",
+    "Die Langbahn-Arbeit ist bei uns mit NC-ND-Lizenz nur als Verweis geführt."
+   ],
+   "auflagen": [
+    "Keine Trainings- oder 50-m-Bahn-Zeiten einordnen."
+   ],
+   "offen": [
+    "Der Paketauszug enthält alle 99 Perzentile; die bei uns nicht gespeicherten wurden hier nicht geprüft.",
+    "Neuberechnung liegt bei der anderen Sitzung."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "swim_100m_breaststroke",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Born DP, Rüeger E, Beaven CM, Romann M. Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers. Sci Rep 2022;12:10292",
+    "doi": "10.1038/s41598-022-13837-3",
+    "lizenz": "CC BY 4.0; Zusatzdatei ohne abweichenden Vermerk",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Born DP, Lomax I, Rüeger E, Romann M. Normative data and percentile curves for long-term athlete development in swimming (Langbahn). J Sci Med Sport 2022",
+     "doi": "10.1016/j.jsams.2021.10.002",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "zugang": "nicht erneut gelesen"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Gleiche freie Quelle, gleiche Einordnung: 100 m Brust nur für offizielle Jahresbestzeiten auf der 25-m-Bahn, Quer- und Längsschnitt getrennt. Alle 660 bei uns gespeicherten Perzentilwerte decken sich mit dem Paketauszug. Kein Widerspruch zu unserem Urteil.",
+   "paketfehler": [],
+   "eigene_fehler": [
+    "App-Anleitung falsch: Sie nennt auf der 25-m-Bahn doppelt so viele Wenden wie auf der 50-m-Bahn; über 100 m sind es drei gegen eine (src/data/testCatalogDocument.ts und Sprachdateien). Der Hinweis des Pakets stimmt; Korrekturvorschlag liegt in protokollfehler-vorschlag.json."
+   ],
+   "wir_weiter": [
+    "Unsere Auflagen (Anzeige P5–P95, n je Zelle fehlt, Jahresbestzeit) gehen weiter.",
+    "Die Langbahn-Arbeit ist bei uns mit NC-ND-Lizenz nur als Verweis geführt."
+   ],
+   "auflagen": [
+    "Keine Trainings- oder 50-m-Bahn-Zeiten einordnen."
+   ],
+   "offen": [
+    "Der Paketauszug enthält alle 99 Perzentile; die bei uns nicht gespeicherten wurden hier nicht geprüft.",
+    "Neuberechnung liegt bei der anderen Sitzung."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "swim_100m_butterfly",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Born DP, Rüeger E, Beaven CM, Romann M. Comparing cross-sectional and longitudinal tracking to establish percentile data and assess performance progression in swimmers. Sci Rep 2022;12:10292",
+    "doi": "10.1038/s41598-022-13837-3",
+    "lizenz": "CC BY 4.0; Zusatzdatei ohne abweichenden Vermerk",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Born DP, Lomax I, Rüeger E, Romann M. Normative data and percentile curves for long-term athlete development in swimming (Langbahn). J Sci Med Sport 2022",
+     "doi": "10.1016/j.jsams.2021.10.002",
+     "lizenz": "CC BY-NC-ND 4.0",
+     "zugang": "nicht erneut gelesen"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Gleiche freie Quelle, gleiche Einordnung: 100 m Schmetterling nur für offizielle Jahresbestzeiten auf der 25-m-Bahn, Quer- und Längsschnitt getrennt. Alle 660 bei uns gespeicherten Perzentilwerte decken sich mit dem Paketauszug. Kein Widerspruch zu unserem Urteil.",
+   "paketfehler": [],
+   "eigene_fehler": [
+    "App-Anleitung falsch: Sie nennt auf der 25-m-Bahn doppelt so viele Wenden wie auf der 50-m-Bahn; über 100 m sind es drei gegen eine (src/data/testCatalogDocument.ts und Sprachdateien). Der Hinweis des Pakets stimmt; Korrekturvorschlag liegt in protokollfehler-vorschlag.json."
+   ],
+   "wir_weiter": [
+    "Unsere Auflagen (Anzeige P5–P95, n je Zelle fehlt, Jahresbestzeit) gehen weiter.",
+    "Die Langbahn-Arbeit ist bei uns mit NC-ND-Lizenz nur als Verweis geführt."
+   ],
+   "auflagen": [
+    "Keine Trainings- oder 50-m-Bahn-Zeiten einordnen."
+   ],
+   "offen": [
+    "Der Paketauszug enthält alle 99 Perzentile; die bei uns nicht gespeicherten wurden hier nicht geprüft.",
+    "Neuberechnung liegt bei der anderen Sitzung."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "swim_css_test",
+   "unser_status": "protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "Swimming intensity and sprint triathlon, Eur J Appl Physiol",
+    "doi": "10.1007/s00421-025-06062-z",
+    "lizenz": "CC BY 4.0",
+    "zugang": "Volltext"
+   },
+   "weitere_paketquellen": [],
+   "vergleich": "neue_quelle",
+   "lesestand": "Drittentscheid",
+   "urteil": "protokoll_abweichend",
+   "neu_auswertbar": false,
+   "begruendung": "Beschrieben sind 200 m, 10 min Pause und dann 400 m, zugleich nennt der Text die Reihenfolge zufällig; die App beginnt mit 400 m. Der Widerspruch der beiden Lesungen stammt aus der Quelle, deren Fliesstext und Tabelle 1 leicht verschiedene Werte nennen. Ohne geklärte Reihenfolge und mit abweichenden Zahlen eignet sie sich nicht als Vergleich.",
+   "paketfehler": [
+    "Unvollständig: Lizenz gilt als offen, der Artikel steht unter CC BY. Die Angaben zu Bahn, Pause und Reihenfolge stimmen."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [],
+   "auflagen": [
+    "Reihenfolge, Pause, Bahnlänge und Rohzeiten speichern"
+   ],
+   "offen": [
+    "Welche Zahl gilt, Tabelle 1 oder Fliesstext, ist aus dem Artikel nicht entscheidbar"
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "side_plank_endurance",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Sport-specific training targeting the proximal segments and throwing velocity in collegiate throwing athletes. J Athl Train 2015;50(6):567",
+    "doi": "10.4085/1062-6040-50.1.05",
+    "lizenz": "ungeklärt: Verlagsvermerk, keine freie Lizenz gefunden",
+    "zugang": "kurzfassung"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Interday reliability of peak muscular power outputs on an isotonic dynamometer and assessment of active trunk control using the chop and lift tests. J Athl Train 2011;46(2):150",
+     "doi": "10.4085/1062-6050-46.2.150",
+     "lizenz": "ungeklärt",
+     "zugang": "kurzfassung"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "quelle_ungeprueft",
+   "neu_auswertbar": false,
+   "begruendung": "Beide Volltexte waren auch im dritten Anlauf nicht abrufbar (Browserprüfung, Verlag 403). Die Kurzfassung der Hauptquelle erwähnt keinen Seitstütz, die vom Paket genannte Fussstellung und Winkel sind deshalb weder bestätigt noch widerlegt. Es handelt sich um eine Trainingsstudie, eine Norm ist nicht zu erwarten.",
+   "paketfehler": [],
+   "eigene_fehler": [
+    "Beide Arbeiten fehlen bei uns; die erste wäre, falls bestätigt, ein Protokollbeleg für «Füsse übereinander»."
+   ],
+   "wir_weiter": [
+    "Freie McGill-Werte (Petrič 2022, CC BY) sind als eigene Variante mit versetzten Füssen ausgewertet; das entspricht der vom Paket vorgeschlagenen zweiten Testversion."
+   ],
+   "auflagen": [
+    "Die Paketangaben zu Fussstellung, Winkel und Seite bis zur Volltextlesung nicht zitieren."
+   ],
+   "offen": [
+    "Methodenteil beider Arbeiten im Browser nachlesen."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "reactive_agility_test",
+   "unser_status": "protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "Andrašić S, Gušić M, Stanković M, et al. Speed, change of direction speed and reactive agility in adolescent soccer players: age related differences. Int J Environ Res Public Health 2021;18:5883",
+    "doi": "10.3390/ijerph18115883",
+    "lizenz": "CC BY 4.0 (Lizenztext im Artikel)",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Effects of stroboscopic vision training on visuomotor reaction and soccer-specific reactive agility in male collegiate soccer players. Front Physiol 2026",
+     "doi": "10.3389/fphys.2026.1897512",
+     "lizenz": "CC BY 4.0",
+     "zugang": "volltext"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "zwei",
+   "urteil": "protokoll_abweichend",
+   "neu_auswertbar": false,
+   "begruendung": "Beide Arbeiten sind frei und haben Zahlen, messen aber anderes: Andrašić einen Lauf durch Schranken mit Richtungswechsel nach links oder rechts, die Arbeit von 2026 die Summe über 20 Lichtreize. Die App misst Einzelreaktionen zu drei Zielen im Abstand von 3 m. Eine Variante ist nicht klar umsetzbar, weil Andrašić die Wegmasse des reaktiven Tests nur über eine Fremdquelle angibt.",
+   "paketfehler": [
+    "Die zweite Arbeit ist eine Trainingsstudie mit 36 Spielern in zwei Gruppen; das sagt das Paket nicht. Es erwähnt auch nicht, dass zusätzlich ohne Ball gemessen wurde."
+   ],
+   "eigene_fehler": [
+    "Beide Arbeiten fehlen bei uns als Fundstellen.",
+    "App-Widerspruch: Die Vorschrift verlangt Median und Bestwert, die Versuchstabelle ist auf den Bestwert vorbelegt und speichert nur eine Auswahl als Ergebnis (src/domain/assessment.ts, defaultSelectionFor)."
+   ],
+   "wir_weiter": [
+    "Unser Urteil «keine zusätzliche Variante» bleibt bestehen."
+   ],
+   "auflagen": [
+    "Nicht mit App-Werten vergleichen.",
+    "Ausgangswerte der Arbeit von 2026 nicht als Orientierung verwenden: Mittel und SD beider Gruppen sind auffällig nahezu gleich."
+   ],
+   "offen": [
+    "Wegmasse über die Protokollquelle (Chaouachi) prüfen, falls später ein Y-Test gewünscht ist.",
+    "Tabellenfussnote beschriftet die Reaktionszeiten beider Bedingungen vertauscht; dazu Gruppengrössen wie bei illinois_agility."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "fencing_endurance_test",
+   "unser_status": "nutzungsstatus_ungeklaert",
+   "paketquelle": {
+    "zitat": "A test for determining endurance capacity in fencers, Int J Sports Med 2012",
+    "doi": "10.1055/s-0031-1284349",
+    "lizenz": "ungeklärt (Verlag)",
+    "zugang": "Kurzfassung"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Abgewandelter FET mit Zeitobergrenze, Life 2025",
+     "doi": "10.3390/life15101622",
+     "lizenz": "CC BY 4.0",
+     "zugang": "Volltext"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Von der Originalarbeit war nur die Kurzfassung lesbar; Stufenplan und Tonspur lassen sich daran nicht prüfen. Beide Paketquellen sind bei uns schon beurteilt. Eine bei 15 min abgebrochene Messung bleibt eine Mindestzeit.",
+   "paketfehler": [
+    "Unvollständig: Die zweite Teilstudie der Originalarbeit (18 und 20 Personen) fehlt."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Beide Quellen stehen bereits im Quellenregister und in varianten.json."
+   ],
+   "auflagen": [
+    "Gedeckelte Zeiten als «mindestens» kennzeichnen"
+   ],
+   "offen": [
+    "Originalprotokoll nur mit regulärem Zugang prüfbar"
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "single_leg_hop",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Normative data for hop tests in high school and collegiate basketball and soccer players. Int J Sports Phys Ther 2014",
+    "doi": "",
+    "lizenz": "ungeklärt: am Artikel nur «© 2014 by the Sports Physical Therapy Section», keine freie Lizenz",
+    "zugang": "volltext (umgeformte Seitenfassung)"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Test-retest and interrater reliability of the Functional Lower Extremity Evaluation. J Orthop Sports Phys Ther 2014;44(12):947",
+     "doi": "10.2519/jospt.2014.4809",
+     "lizenz": "ungeklärt/geschützt: «All rights reserved»",
+     "zugang": "volltext"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "zwei",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Beide Arbeiten sind gelesen, werten aber das Mittel aus drei Sprüngen je Bein und tragen keine freie Lizenz. Die App verlangt die Bestweite und zeigt das schwächere Bein. Für die Mittelwert-Variante haben wir mit Leister 2018 bereits eine freie Quelle.",
+   "paketfehler": [
+    "Die zweite Arbeit steht ohne Hinweis auf ihr anderes Protokoll da: Hände bleiben an den Hüften, 2 s Landung halten, Messung an der Ferse. In der Hauptquelle sind die Arme frei; beide dürfen nicht zusammengelegt werden."
+   ],
+   "eigene_fehler": [
+    "Beide Arbeiten fehlen in unserer Liste der weiteren Quellen."
+   ],
+   "wir_weiter": [
+    "Freie Quelle (CC BY 4.0) mit vollständigem Protokoll und Mittel aus 3 gültigen Versuchen liegt vor (42 Erwachsene, Orientierung)."
+   ],
+   "auflagen": [
+    "Keine Werte aus beiden Arbeiten übernehmen, nur Fundstelle.",
+    "Hat ein Test zwei Pflichtfelder (links/rechts), zeigt die App keine Versuchstabelle (attemptContextFor): Für ein Mittel aus drei muss sie erst Einzelversuche je Bein speichern. Die Forderung des Pakets ist hier berechtigt."
+   ],
+   "offen": [
+    "Rechte an der Normtabelle der Arbeit mit 372 Personen liegen beim Verlag; Anfrage nur nach Freigabe des Nutzers.",
+    "Landeregel und Messpunkt sind in der Hauptquelle nicht angegeben; Alter dort einmal 14–24, einmal 14–25."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "repeated_sprint_ability",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Thurlow F et al. The acute demands of repeated-sprint training on physiological, neuromuscular, perceptual and performance outcomes in team sport athletes: a systematic review and meta-analysis. Sports Med 2023;53:1609",
+    "doi": "10.1007/s40279-023-01853-w",
+    "lizenz": "CC BY 4.0 (Lizenztext im Volltext)",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Repositoriumseintrag der UTS zur selben Arbeit",
+     "doi": "10.1007/s40279-023-01853-w",
+     "lizenz": "siehe Verlagsfassung",
+     "zugang": "kurzfassung"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "kein_nutzen",
+   "neu_auswertbar": false,
+   "begruendung": "Die Übersicht nennt 6 × 30 m geradeaus mit 20 s passiver Pause selbst die häufigste Vorgabe und stützt damit das App-Format. Zahlen für genau dieses Protokoll gibt sie nicht; die gepoolten Zeiten mischen Strecken und Pausen. Für einen Fremdvergleich entsteht kein Nutzen, unsere 6 × 40-m-Variante bleibt unberührt.",
+   "paketfehler": [
+    "Rechte als offen geführt, obwohl der Artikel CC BY 4.0 trägt."
+   ],
+   "eigene_fehler": [
+    "Lesestand bei uns noch «abstract»; der Volltext ist jetzt zweimal gelesen.",
+    "Unsere Bemerkung, das Format sei nur Referenzprotokoll der Meta-Regression, ist unvollständig: Die Arbeit nennt es auch die häufigste Trainingsvorgabe."
+   ],
+   "wir_weiter": [
+    "Studienwerte für 6 × 40 m mit Wende (Asimakidis 2025, CC BY) sind ausgewertet."
+   ],
+   "auflagen": [
+    "Als Beleg für die Wahl von Strecke und passiver Pause zitierbar, nicht für Vergleichswerte.",
+    "Pausenart festlegen oder als Angabe speichern (App lässt aktiv und passiv zu)."
+   ],
+   "offen": [
+    "Die «häufigste» Kombination ergibt sich im Ergebnisteil aus den je häufigsten Einzelmerkmalen; wie viele Protokolle alle zugleich erfüllen, wurde nicht gefunden."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "approach_vertical_jump",
+   "unser_status": "nutzungsstatus_ungeklaert",
+   "paketquelle": {
+    "zitat": "Relationship between general jump types and spike jump performance in elite female and male volleyball players. Appl Sci 2021;11(3):1105",
+    "doi": "10.3390/app11031105",
+    "lizenz": "CC BY 4.0 (Wortlaut auf der Titelseite)",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "The effect of approach on spike jump height for female volleyball players. Int J Sports Sci Coach 2010;5(3):373",
+     "doi": "10.1260/1747-9541.5.3.373",
+     "lizenz": "ungeklärt (geschlossen)",
+     "zugang": "kurzfassung"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "zwei",
+   "urteil": "protokoll_abweichend",
+   "neu_auswertbar": false,
+   "begruendung": "Die Arbeit ist frei und die Mittelwerte stimmen in beiden Lesungen überein. Die Höhe stammt aber aus der Abhebegeschwindigkeit des Körperschwerpunkts (Körpermodell aus 3D-Kameras), der Anlauf war frei gewählt, und es bleibt offen, wie aus zehn Sprüngen ein Wert je Person entsteht. Mit je 15 Personen, teils minderjährig, ist das kein Vergleich für einen Test mit zwei bis drei Schritten und Reichhöhe oder Matte.",
+   "paketfehler": [
+    "Rechte als offen geführt, obwohl der Artikel CC BY 4.0 trägt."
+   ],
+   "eigene_fehler": [
+    "Diese freie Arbeit fehlt bei uns; als abweichende Fundstelle nachtragen."
+   ],
+   "wir_weiter": [
+    "NBA-Combine-Perzentile (Reichhöhe) liegen vor, bleiben aber wegen der Datenrechte gesperrt."
+   ],
+   "auflagen": [
+    "Höhen aus dem Schwerpunkt nie mit Reichhöhen vergleichen.",
+    "Der Leser-Widerspruch «Kraftplatten gegen Kameras» ist entschieden: Methodenteil 2.4 nennt die Schwerpunktgeschwindigkeit beim Absprung; das Körpermodell stammt aus den Kameradaten."
+   ],
+   "offen": [
+    "Zusatzmaterial mit Einzeldaten könnte die Bildung des Personenwerts klären; nicht gelesen."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "ckcuest",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Upper-extremity physical-performance tests in college athletes. J Sport Rehabil 2016;25(2):146-154",
+    "doi": "10.1123/jsr.2014-0296",
+    "lizenz": "ungeklärt: keine freie Lizenz, Zugang geschlossen",
+    "zugang": "kurzfassung"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "CKCUEST in DIII collegiate baseball and softball players (Kongressbeitrag 2018, Zweitverwertungsseite)",
+     "doi": "10.1249/01.mss.0000537088.23233.f4",
+     "lizenz": "nicht gelesen",
+     "zugang": "nicht_abrufbar"
+    },
+    {
+     "zitat": "Shoulder strength and CKCUEST performance in Division III collegiate baseball and softball players. Int J Sports Phys Ther 2021 (nicht im Paket verlinkt)",
+     "doi": "10.26603/001c.24244",
+     "lizenz": "CC BY-NC-SA 4.0",
+     "zugang": "volltext"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "quelle_ungeprueft",
+   "neu_auswertbar": false,
+   "begruendung": "Die Hauptquelle ist nur als Kurzfassung lesbar und nennt weder Ausführung noch Zahlen. Der zweite Link ist gesperrt; die zugehörige Volltextarbeit steht unter CC BY-NC-SA und bleibt Verweis. Unsere freie Variante (Teixeira 2022) ist weiter.",
+   "paketfehler": [
+    "Der zweite Link führt auf eine nicht abrufbare Zweitverwertungsseite; der frei lesbare Volltext zur selben Fragestellung (IJSPT 2021) und seine NC-SA-Lizenz werden nicht genannt."
+   ],
+   "eigene_fehler": [
+    "Beide Arbeiten fehlen bei uns als Fundstellen.",
+    "Unsere Angabe, die App lege Bestwert oder Mittel nicht fest, ist ungenau: Die Anleitung schweigt, die Versuchstabelle wertet aber vorbelegt den Bestwert (defaultSelectionFor). Für die Variante muss «Mittel» vorgegeben werden."
+   ],
+   "wir_weiter": [
+    "Teixeira 2022 (CC BY 4.0, Mittel aus 3) ist als Orientierung ausgewertet."
+   ],
+   "auflagen": [
+    "Keine Werte aus der NC-SA-Arbeit.",
+    "Standard- und Knieposition getrennt führen (deckt sich mit unserem Urteil)."
+   ],
+   "offen": [
+    "Volltext der Arbeit mit 257 Hochschulsportlern nicht zugänglich."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "modified_push_up_test",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "UKK-Institut: Testi: Muunneltu punnerrus (Testanleitung, Stand 7.1.2025)",
+    "doi": "",
+    "lizenz": "geschützt: alle Rechte vorbehalten",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Kjær IGH et al. Normative values for musculoskeletal- and neuromotor fitness in apparently healthy Norwegian adults. BMC Sports Sci Med Rehabil 2016;8:37",
+     "doi": "10.1186/s13102-016-0059-4",
+     "lizenz": "CC BY 4.0",
+     "zugang": "volltext"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Die Zahlen stammen aus derselben freien Arbeit, die wir bereits mit zwei getrennten 40-s-Varianten (gestreckt und Knie) ausgewertet haben. Neu ist nur die heutige UKK-Anleitung. Sie weicht im Startgriff ab: Hände hinter dem Rücken zusammen, bei Kjær Berühren der Hüftseiten.",
+   "paketfehler": [
+    "Heutige UKK-Anleitung und die Werte aus PMC5116214 werden als ein Test verbunden, ohne den abweichenden Startgriff zu nennen.",
+    "Rechte insgesamt als offen geführt, obwohl die Wertequelle CC BY 4.0 trägt."
+   ],
+   "eigene_fehler": [
+    "Die heutige UKK-Anleitung mit abweichendem Startgriff ist bei uns nicht vermerkt."
+   ],
+   "wir_weiter": [
+    "Mittel, SD, Quartile, Mindestzellgrösse und Rohdatenprüfung liegen vor."
+   ],
+   "auflagen": [
+    "Variante nach Kjær anleiten (Hände an die Hüftseiten), nicht nach der heutigen UKK-Seite; sonst passen die Werte nicht.",
+    "UKK-Referenztabellen (kostenpflichtig) nicht beschaffen oder übernehmen."
+   ],
+   "offen": [
+    "Kjær nennt das Berühren der Hüften ausdrücklich nur für den Testbeginn."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "isometric_adduction_single_leg",
+   "unser_status": "protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "Normative values of hip strength in adult male association football players, J Sci Med Sport",
+    "doi": "10.1016/j.jsams.2009.05.001",
+    "lizenz": "ungeklärt (Verlag)",
+    "zugang": "Kurzfassung"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Reliabilität der Hüftkraftmessung bei männlichen Halbprofis, J Sci Med Sport",
+     "doi": "10.1016/j.jsams.2008.11.007",
+     "lizenz": "ungeklärt (Verlag)",
+     "zugang": "Kurzfassung"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Beide Arbeiten waren nur als Kurzfassung zugänglich. Messpunkt, Hebel und Wertung lassen sich so nicht mit der App abgleichen. Nm/kg und N sind ohne Hebelarm nicht vergleichbar.",
+   "paketfehler": [],
+   "eigene_fehler": [],
+   "wir_weiter": [],
+   "auflagen": [
+    "Keine Werte aus Kurzfassungen übernehmen"
+   ],
+   "offen": [
+    "Volltexte nur mit regulärem Zugang prüfbar"
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "hr_recovery_60s",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Heart rate response and recovery in cycle exercise testing, Eur J Prev Cardiol",
+    "doi": "10.1093/eurjpc/zwae308",
+    "lizenz": "ungeklärt (nicht frei)",
+    "zugang": "Kurzfassung"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Übersicht zur Herzfrequenzerholung, IJERPH 2023",
+     "doi": "10.3390/ijerph20064678",
+     "lizenz": "CC BY 4.0",
+     "zugang": "Volltext"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Die Fahrradstudie ist nur als Kurzfassung lesbar und in unserem Stand schon geführt. Die Übersicht behandelt nur Herzpatienten und taugt nicht als Massstab für Sportler. Beides passt nicht zur Intervallbelastung der App.",
+   "paketfehler": [
+    "Es fehlt der Hinweis, dass die Übersicht nur Herzpatienten betrifft."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Freie Variante nach Laufbandtest (10.3389/fphys.2024.1437962) liegt schon vor."
+   ],
+   "auflagen": [
+    "Keine klinischen Schwellen anzeigen"
+   ],
+   "offen": [],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "ruffier_dickson_test",
+   "unser_status": "protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "A 3-minute test of cardiorespiratory fitness for use in primary care clinics, PLoS One 2018",
+    "doi": "10.1371/journal.pone.0201598",
+    "lizenz": "CC BY 4.0",
+    "zugang": "Volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Sartor u. a. 2016, 45-Second Self-Test, PLoS One",
+     "doi": "10.1371/journal.pone.0168154",
+     "lizenz": "CC BY 4.0",
+     "zugang": "Volltext, schon im Stand"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Ruhe und Erholung werden im Sitzen gemessen, dazu 30 Kniebeugen bis 90 Grad in 45 s nach Metronom; die App misst liegend, stehend, liegend. Formeln stimmen überein, und Tabelle 1 nennt Mittel und Streuung beider Indizes für 22 Frauen und 18 Männer. Als sitzende Variante für Erwachsene ist das umsetzbar, der Nutzen bleibt klein.",
+   "paketfehler": [
+    "Unvollständig: Rechte gelten als offen, der Artikel steht unter CC BY.",
+    "Nicht erwähnt: Weder Ruffier- noch Dickson-Index sagten in der Studie die VO2max signifikant voraus."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Liegende Variante (Sartor) und sitzende Variante aus einer Kinderstudie (10.1371/journal.pone.0238863) sind schon erfasst."
+   ],
+   "auflagen": [
+    "Eigene Fassung «sitzend, 90 Grad, Metronom»; nie mit Messungen der heutigen App-Fassung vergleichen",
+    "Kein Fremdvergleich (22 Frauen, 18 Männer): Gelegenheitsstichprobe aus Florida, 18 bis 64 Jahre, nach Geschlecht getrennt",
+    "Keine Fitnessklassen; Tabellen 3 und 4 sind VO2max-Normen, keine Indexnormen"
+   ],
+   "offen": [
+    "Körperlage bei der Pulsmessung direkt nach den Kniebeugen nennt die Quelle nicht; vor dem Einbau festlegen und als Abweichung ausweisen"
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein (unter 30 je Gruppe, nur persönlicher Vergleich)",
+   "fremdvergleich": "nur persönlicher Vergleich (Betreiberentscheidung 06, Ziffer 1: unter 30 Personen je Gruppe)"
+  },
+  {
+   "id": "drop_jump_rsi",
+   "unser_status": "protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "Reliability of the reactive strength index and time to stabilization during depth jumps. J Strength Cond Res 2008;22(5):1677-1682",
+    "doi": "10.1519/JSC.0b013e318182034b",
+    "lizenz": "ungeklärt: keine freie Lizenz, Zugang geschlossen",
+    "zugang": "kurzfassung"
+   },
+   "weitere_paketquellen": [],
+   "vergleich": "neue_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "quelle_ungeprueft",
+   "neu_auswertbar": false,
+   "begruendung": "Nur die Kurzfassung ist zugänglich. Sie belegt 22 Personen, drei Sprünge aus 30 cm und eine Zuverlässigkeitsprüfung, aber weder Armhaltung noch Gerät, Rechenweg des RSI oder Gruppenwerte. Ein Referenzgewinn ist auch mit Volltext nicht zu erwarten.",
+   "paketfehler": [],
+   "eigene_fehler": [
+    "Die Arbeit fehlt in unserer Liste der weiteren Quellen."
+   ],
+   "wir_weiter": [
+    "Freie Zuverlässigkeitsarbeit aus 30 cm (CC BY) ist im Volltext gelesen.",
+    "Der Vorschlag «Höhe in m durch Kontaktzeit in s» ist in der App bereits so umgesetzt; die Fallhöhe wird erfasst."
+   ],
+   "auflagen": [
+    "Nicht als Norm und nicht als Protokollbeleg verwenden."
+   ],
+   "offen": [
+    "Volltext nicht zugänglich."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "bosco_jump_60s",
+   "unser_status": "quelle_ungeprueft",
+   "paketquelle": {
+    "zitat": "Kirkendall DT, Street GM. Mechanical jumping power in athletes. Br J Sports Med 1986;20(4):163-164",
+    "doi": "10.1136/bjsm.20.4.163",
+    "lizenz": "ungeklärt: kein Lizenztext auf den Artikelseiten, PMC nennt nur «courtesy of BMJ Publishing Group»",
+    "zugang": "volltext (gescannte Seiten bei PMC)"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Bosco C, Luhtanen P, Komi PV. A simple method for measurement of mechanical power in jumping. Eur J Appl Physiol 1983;50:273-282",
+     "doi": "10.1007/BF00422166",
+     "lizenz": "ungeklärt (Verlagsrecht)",
+     "zugang": "kurzfassung"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "Drittentscheid",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Der Erstleser hatte nur die Kurzfassung; die beiden gescannten Seiten sind frei einsehbar und wurden von Zweitleser und Endurteil gelesen. Dauer, 90° Kniebeugung, Hände an den Hüften und Flugzeitmatte passen zur App, Mittel und SD je Sportart sind vorhanden. Ohne freie Lizenz bleibt es beim Verweis.",
+   "paketfehler": [
+    "[Zurückgenommen, PAKETFEHLER Nr. 21] Das Paket gibt einen Ergebniswert weiter, obwohl es die Rechte selbst als offen führt."
+   ],
+   "eigene_fehler": [
+    "Kirkendall 1986 fehlt bei uns, obwohl es die am besten passende Vergleichsarbeit ist. Unser Satz, die passenden Arbeiten seien nur als Abstract gelesen, ist damit überholt; der Status sollte «nutzungsstatus_ungeklaert» lauten."
+   ],
+   "wir_weiter": [
+    "Unser Urteil «keine freie Normtabelle für 60 s» bleibt richtig."
+   ],
+   "auflagen": [
+    "Keine Werte übernehmen, auch nicht den Gesamtmittelwert.",
+    "App-Formel weiter als am Original ungeprüft führen: Kirkendall druckt sie nicht ab, Bosco 1983 ist nur als Kurzfassung gelesen."
+   ],
+   "offen": [
+    "Originalgleichung und Rechenbeispiel im Volltext Bosco 1983 prüfen.",
+    "Rechteanfrage an den Verlag nur nach Freigabe des Nutzers."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "shuttle_4x10m",
+   "unser_status": "variante_moeglich",
+   "paketquelle": {
+    "zitat": "Percentiles and principal component analysis of physical fitness from a big sample of children and adolescents aged 6-18 years: the DAFIS project. Front Psychol 2021;12:627834",
+    "doi": "10.3389/fpsyg.2021.627834",
+    "lizenz": "CC BY 4.0",
+    "zugang": "volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "TestMi Test Library, Eintrag 4 × 10 m (Anbieterseite)",
+     "doi": "",
+     "lizenz": "geschützt: «All rights reserved»",
+     "zugang": "volltext"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "variante",
+   "neu_auswertbar": false,
+   "begruendung": "Dieselbe Quelle ist bei uns mit allen Perzentilen P5–P95 als eigene Variante mit Schwammwechsel ausgewertet. Paket und wir kommen zum gleichen Schluss: nur mit Schwämmen, nicht für den heutigen Test. Die Anbieterseite bringt nichts Zusätzliches.",
+   "paketfehler": [
+    "Rechte als offen geführt, obwohl der Artikel CC BY 4.0 trägt.",
+    "Die Anbieterseite verlangt beide Füsse über die Linie, DAFIS stoppt beim Überqueren mit einem Fuss; das Paket nennt den Unterschied nicht."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "286 Werte, Richtungsumkehr und Auflagen sind festgelegt."
+   ],
+   "auflagen": [
+    "Ablauf nur nach DAFIS anleiten."
+   ],
+   "offen": [
+    "n je Alter und für diesen Test steht nicht in der Quelle."
+   ],
+   "im_paket_als": "Protokoll weicht ab",
+   "neu": "nein"
+  },
+  {
+   "id": "kick_test_60s",
+   "unser_status": "nicht in varianten.json; gruppe-b.json: keine_quelle_gefunden",
+   "paketquelle": {
+    "zitat": "Santos u. a. 2019, Klassentabellen Frequency Speed of Kick Test, Kinesiology",
+    "doi": "10.26582/k.51.2.12",
+    "lizenz": "CC BY-NC 4.0",
+    "zugang": "Volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Anaerobic Sport-Specific Tests for Taekwondo, Übersicht, Sports 2024",
+     "doi": "10.3390/sports12100278",
+     "lizenz": "CC BY 4.0",
+     "zugang": "Volltext"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Die Quelle prüft 10 s beziehungsweise 5 × 10 s mit 10 s Pause, nicht 60 s durchgehend. Die Tabellen stehen unter nichtkommerzieller Lizenz und bleiben gesperrt. Auch in der freien Übersicht fanden wir keinen 60-s-Tritttest.",
+   "paketfehler": [
+    "Unvollständig: DOI der Hauptquelle fehlt; die freie Lizenz der Übersicht wird nicht genannt."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Beide Quellen und die Mehrfachform als möglicher Alternativtest stehen schon in gruppe-b."
+   ],
+   "auflagen": [
+    "5 × 10 s nur als eigener Test ohne fremde Klassenwerte; keine Umrechnung auf 60 s"
+   ],
+   "offen": [
+    "Nutzung der Tabellen bräuchte eine Rechteklärung, die nur der Nutzer freigeben kann"
+   ],
+   "im_paket_als": "ohne passende Quelle (Schwerpunkt des Auftrags)",
+   "neu": "nein"
+  },
+  {
+   "id": "punch_test_60s",
+   "unser_status": "nicht in varianten.json; gruppe-b.json: keine_quelle_gefunden",
+   "paketquelle": {
+    "zitat": "Anaerobic Performance Profiling in Elite Amateur Boxers, Sports 2024",
+    "doi": "10.3390/sports12090231",
+    "lizenz": "CC BY 4.0",
+    "zugang": "Volltext"
+   },
+   "weitere_paketquellen": [],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "zwei",
+   "urteil": "protokoll_abweichend",
+   "neu_auswertbar": false,
+   "begruendung": "Die Quelle misst einen einzigen 30-s-Durchgang gerader Schläge an einem gehaltenen 35-kg-Sack bei zwölf Männern. Das Paket führt ihn korrekt als getrennte 30-s-Variante und rechnet nicht auf 60 s hoch. Unser Stand kennt die Quelle und hat sie wegen Dauer, Schlagart und Gruppengrösse schon ausgeschlossen.",
+   "paketfehler": [
+    "Unvollständig: Sackmasse und Gegenhalten fehlen im Protokollauszug. Alle Zahlen stimmen mit dem Original überein."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Quelle ist in gruppe-b bereits beurteilt («passt nicht»)."
+   ],
+   "auflagen": [
+    "Kein Vergleich mit dem 60-s-Test und keine Verdopplung",
+    "Ein 30-s-Test wäre ein eigener Test; Bezug nur auf zwölf männliche Medaillengewinner"
+   ],
+   "offen": [
+    "Soll ein 30-s-Schlagtest als eigener Test kommen? Dann wären die freien, zweimal gelesenen Werte als Orientierung vorhanden (Produktentscheidung)."
+   ],
+   "im_paket_als": "ohne passende Quelle (Schwerpunkt des Auftrags)",
+   "neu": "nein"
+  },
+  {
+   "id": "gi_grip_hang",
+   "unser_status": "nicht in varianten.json; gruppe-b.json: nutzungsstatus_ungeklaert",
+   "paketquelle": {
+    "zitat": "Franchini u. a. 2011, Judogi-Griffausdauer zweier Leistungsgruppen, Arch Budo 7(1)",
+    "doi": "",
+    "lizenz": "ungeklärt",
+    "zugang": "Volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Branco u. a., Klassentabellen Judogi-Klimmzug, Sport Sci Health",
+     "doi": "10.1007/s11332-016-0331-8",
+     "lizenz": "ungeklärt (Verlag)",
+     "zugang": "Kurzfassung, Volltext hinter Bezahlschranke"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "zwei",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Die Quelle hält isometrisch mit maximal gebeugten Ellbogen, und die App verlangt ebenfalls gebeugte Arme mit dem Kinn über den Händen. Damit entfällt der Grund, den das Paket gegen eine Zusammenlegung mit judogi_chin_up_hold anführt. Die Lizenz ist ungeklärt, die Gruppen sind klein (16 und 12 Männer).",
+   "paketfehler": [
+    "Falsch: KYDON beschreibe den Hang mit gestreckten Armen. Die Testbeschreibung im Code verlangt gebeugte Ellbogen.",
+    "[Zurückgenommen, PAKETFEHLER Nr. 27] Der zweite Link gehört zu einer anderen Arbeit (Branco), nicht zur genannten Studie mit zwei Teams."
+   ],
+   "eigene_fehler": [
+    "docs/bildauftrag.md Z. 149 beschreibt noch gestreckte Arme («arms extended») und widerspricht dem Code.",
+    "Das Testbild S_gi_grip_hang.webp zeigt fast gestreckte Arme (schon in docs/audit/abnahme_p0.md vermerkt)."
+   ],
+   "wir_weiter": [
+    "Gleichheit mit judogi_chin_up_hold ist bei uns schon festgestellt."
+   ],
+   "auflagen": [
+    "Keine Werte übernehmen"
+   ],
+   "offen": [
+    "Zusammenlegung mit judogi_chin_up_hold ist eine Produktentscheidung",
+    "Mindesteingabe ist verschieden (1 s gegen 5 s) und müsste dabei angeglichen werden"
+   ],
+   "im_paket_als": "ohne passende Quelle (Schwerpunkt des Auftrags)",
+   "neu": "nein"
+  },
+  {
+   "id": "judogi_chin_up_reps",
+   "unser_status": "nicht in varianten.json; gruppe-b.json: nutzungsstatus_ungeklaert",
+   "paketquelle": {
+    "zitat": "Branco u. a., Klassentabellen Judogi-Klimmzug, Sport Sci Health",
+    "doi": "10.1007/s11332-016-0331-8",
+    "lizenz": "ungeklärt (Verlag)",
+    "zugang": "Kurzfassung, Volltext hinter Bezahlschranke"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Agostinho u. a. 2018, J Exerc Rehabil (Kadetten und Junioren)",
+     "doi": "10.12965/jer.1836020.010",
+     "lizenz": "CC BY-NC",
+     "zugang": "Volltext"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Die Tabelle der 138 Männer liegt hinter einer Bezahlschranke, die Nachwuchstabelle steht unter nichtkommerzieller Lizenz. Beide Arbeiten sind bei uns schon geführt. Übernehmbare Werte gibt es daraus nicht.",
+   "paketfehler": [],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Protokoll der Nachwuchsstudie ist bereits am Original geprüft."
+   ],
+   "auflagen": [
+    "Keine Werte übernehmen; Nachwuchs und Erwachsene nie mischen"
+   ],
+   "offen": [
+    "Die Nachwuchsstudie verlangt gestreckte Knie und einen ruhigen Rumpf; die App regelt das nicht",
+    "Rechteklärung nur nach Freigabe durch den Nutzer"
+   ],
+   "im_paket_als": "ohne passende Quelle (Schwerpunkt des Auftrags)",
+   "neu": "nein"
+  },
+  {
+   "id": "judogi_chin_up_hold",
+   "unser_status": "nicht in varianten.json; gruppe-b.json: nutzungsstatus_ungeklaert",
+   "paketquelle": {
+    "zitat": "Branco u. a., Klassentabellen Judogi-Klimmzug, Sport Sci Health",
+    "doi": "10.1007/s11332-016-0331-8",
+    "lizenz": "ungeklärt (Verlag)",
+    "zugang": "Kurzfassung, Volltext hinter Bezahlschranke"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Agostinho u. a. 2018, J Exerc Rehabil (Kadetten und Junioren)",
+     "doi": "10.12965/jer.1836020.010",
+     "lizenz": "CC BY-NC",
+     "zugang": "Volltext"
+    }
+   ],
+   "vergleich": "gleiche_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Haltung und Abbruch passen zur Nachwuchsstudie, deren Lizenz aber keine kommerzielle Nutzung erlaubt. Die Erwachsenentabelle ist nur als Kurzfassung einsehbar. Hinter der Paketzeile stehen zwei Quellen, nicht drei.",
+   "paketfehler": [
+    "Die «weitere Studie» und die «ergänzende Arbeit» sind dieselbe Veröffentlichung (10.12965/jer.1836020.010)."
+   ],
+   "eigene_fehler": [],
+   "wir_weiter": [
+    "Beide Quellen, Protokollvergleich und Zusammenlegungsfrage stehen schon in gruppe-b."
+   ],
+   "auflagen": [
+    "Keine Werte übernehmen"
+   ],
+   "offen": [
+    "Rechteklärung nur nach Freigabe durch den Nutzer"
+   ],
+   "im_paket_als": "ohne passende Quelle (Schwerpunkt des Auftrags)",
+   "neu": "nein"
+  },
+  {
+   "id": "casualty_drag_20m",
+   "unser_status": "nicht in varianten.json; gruppe-b.json: quelle_vorhanden_protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "Physiological characteristics predictive of passing military physical employment standard tasks, Eur J Sport Sci 2024",
+    "doi": "10.1002/ejsc.12159",
+    "lizenz": "CC BY-NC-ND 4.0",
+    "zugang": "Volltext"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Zweitquelle mit 123 kg über 15 m (PMID 32922638)",
+     "doi": "10.70252/rpjf6453",
+     "lizenz": "ungeklärt",
+     "zugang": "Volltext, nur eine Lesung"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "zwei",
+   "urteil": "nur_verweis",
+   "neu_auswertbar": false,
+   "begruendung": "Die Studie prüft 107 trainierte Freiwillige mit 11-kg-Schutzweste und Helm, einer 111-kg-Puppe und 20 m rückwärts auf Kunstrasen. Die App erfasst weder Ausrüstung noch Untergrund. Die Lizenz erlaubt nur den Verweis; die Zeitgrenze ist ein Bestehenskriterium und keine Norm.",
+   "paketfehler": [
+    "Weste (11 kg) und Helm fehlen, obwohl sie die Leistung mitbestimmen.",
+    "Untergrund und Lizenz gelten als offen, beides steht im Artikel."
+   ],
+   "eigene_fehler": [
+    "docs/forschung/TESTSTATUS.md Z. 176 meldet «keine Quelle gefunden», gruppe-b führt eine Quelle mit abweichendem Protokoll."
+   ],
+   "wir_weiter": [
+    "Freie Heeresdaten (10.1002/ejsc.12227) und ein tschechischer Rohdatensatz sind schon geprüft und begründet gesperrt."
+   ],
+   "auflagen": [
+    "Last, Puppe, Ausrüstung und Untergrund für den Eigenvergleich gleich halten"
+   ],
+   "offen": [
+    "123 kg der Zweitquelle liegen über der App-Obergrenze von 120 kg"
+   ],
+   "im_paket_als": "ohne passende Quelle (Schwerpunkt des Auftrags)",
+   "neu": "nein"
+  },
+  {
+   "id": "eccentric_adductor_strength",
+   "unser_status": "nicht in varianten.json; gruppe-b.json: quelle_vorhanden_protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "Heijboer u. a. 2024, Phys Ther Sport, 504 Untersuchungen an niederländischen Nationalspielerinnen",
+    "doi": "10.1016/j.ptsp.2024.06.005",
+    "lizenz": "CC BY 4.0",
+    "zugang": "Volltext mit Anhängen A–C"
+   },
+   "weitere_paketquellen": [],
+   "vergleich": "widersprechendes_urteil",
+   "lesestand": "zwei",
+   "urteil": "protokoll_abweichend",
+   "neu_auswertbar": false,
+   "begruendung": "Die Tabelle fasst beide Hüften und wiederholte Untersuchungen zusammen (107 von 344 Spielerinnen mehrfach), die App wertet dagegen das Minimum beider Seiten. Wie viele Personen hinter einer Altersgruppe stehen, ist nicht angegeben. Unser Stand hatte die Quelle schon zweimal gelesen und gesperrt; das bleibt richtig.",
+   "paketfehler": [
+    "[Zurückgenommen, PAKETFEHLER Nr. 31] Messpunkt für die Adduktion falsch: Der Kraftmesser liegt 8 cm oberhalb auf der Innenseite; aussen gilt nur für die Abduktion.",
+    "Unvollständig: Die Spalte «Screenings» zählt Untersuchungen; die Zahl der Hüften steht in Anhang A und ist etwa doppelt so gross. Die Mittelwerte und Streuungen im Zahlenauszug stimmen."
+   ],
+   "eigene_fehler": [
+    "docs/forschung/TESTSTATUS.md Z. 148 meldet «keine Quelle gefunden, nicht systematisch gesucht», gruppe-b führt sechs Quellen."
+   ],
+   "wir_weiter": [
+    "Quelle samt fünf weiteren Arbeiten ist in gruppe-b schon beurteilt."
+   ],
+   "auflagen": [
+    "Nur Eigenvergleich bei gleichem Gerät, gleicher Lage und gleichem Messpunkt",
+    "Nm/kg nicht verwenden: Aus N, Körpermasse und Nm/kg ergibt sich ein Hebel von rund 0,93 bis 0,97 m, für die Körpergrössen und den beschriebenen Messpunkt unplausibel lang"
+   ],
+   "offen": [
+    "Personenzahl je Altersgruppe und Berechnung von Nm/kg wären nur bei den Autoren zu klären (keine Kontaktaufnahme ohne Freigabe)"
+   ],
+   "im_paket_als": "ohne passende Quelle (Schwerpunkt des Auftrags)",
+   "neu": "nein"
+  },
+  {
+   "id": "copenhagen_adductor_hold",
+   "unser_status": "nicht in varianten.json; gruppe-b.json: quelle_vorhanden_protokoll_abweichend",
+   "paketquelle": {
+    "zitat": "Measuring eccentric hip adductor strength during the Copenhagen adduction exercise, Phys Ther Sport 2025",
+    "doi": "10.1016/j.ptsp.2025.03.001",
+    "lizenz": "CC BY laut Crossref, am Artikel nicht bestätigt",
+    "zugang": "Kurzfassung"
+   },
+   "weitere_paketquellen": [
+    {
+     "zitat": "Smartphone-gestützter Copenhagen-Test, Sports 2026",
+     "doi": "10.3390/sports14040125",
+     "lizenz": "CC BY 4.0",
+     "zugang": "Volltext"
+    }
+   ],
+   "vergleich": "neue_quelle",
+   "lesestand": "kurzfassung",
+   "urteil": "kein_nutzen",
+   "neu_auswertbar": false,
+   "begruendung": "Die erste Arbeit misst exzentrische Kraft, die zweite dynamische Wiederholungen über 20 s mit dem Smartphone. Keine misst eine maximale Haltezeit. Für den App-Test folgt daraus kein Vergleichswert.",
+   "paketfehler": [
+    "Unvollständig: Rechte gelten als offen, die zweite Quelle steht unter CC BY."
+   ],
+   "eigene_fehler": [
+    "docs/forschung/TESTSTATUS.md Z. 170 meldet «keine Quelle gefunden», gruppe-b führt eine Haltezeitstudie mit abweichendem Protokoll."
+   ],
+   "wir_weiter": [
+    "Die einzige gefundene Haltezeitstudie (10.1186/s13102-026-01836-0) kennt das Paket nicht.",
+    "Die Smartphone-Studie ist bei uns unter messfehler geführt."
+   ],
+   "auflagen": [
+    "Beim Eigenvergleich bleiben"
+   ],
+   "offen": [],
+   "im_paket_als": "ohne passende Quelle (Schwerpunkt des Auftrags)",
+   "neu": "nein"
+  }
+ ]
+}

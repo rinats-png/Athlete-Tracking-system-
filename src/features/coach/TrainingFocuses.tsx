@@ -5,7 +5,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
-import { axisLabel } from '@/data/profileAxes'
+import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatChange } from '@/lib/resultView'
@@ -308,7 +308,7 @@ function FocusForm({
             <option key={axis.axisId} value={axis.axisId}>
               {axisLabel(axis.axisId, t, locale)}
               {axis.score == null
-                ? ` — ${t('focus.unmeasured')}`
+                ? ` — ${t(isPendingAxis(axis.axisId) ? 'performance.dimensions.pending' : 'focus.unmeasured')}`
                 : ` — ${formatNumber(axis.score, locale, 0)}`}
             </option>
           ))}

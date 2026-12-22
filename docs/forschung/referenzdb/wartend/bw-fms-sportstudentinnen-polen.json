@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "datensatz": "bw-fms-sportstudentinnen-polen",
+ "art": "publiziert",
+ "zuschreibung": "Koźlenia u. a. (2021), International Journal of Environmental Research and Public Health, doi 10.3390/ijerph18168872. Gruppenwerte aus den Tabellen übernommen. Lizenz: https://creativecommons.org/licenses/by/4.0/",
+ "lizenz": "CC-BY-4.0",
+ "auswahl": "Verglichen wird mit Sportstudentinnen in Polen.",
+ "plan": "PLAN-BEWEGUNG.md, Abschnitt Gleichgewicht",
+ "ausschluesse": [],
+ "gruppen": [
+  {"test": "fms_total", "beobachtungswert": true, "passung": "variante", "bedingungen": ["Sieben Aufgaben, je 0 bis 3 Punkte, zusammen höchstens 21.", "Ohne Aufwärmen; Zahl der Versuche und Prüfperson nennt die Quelle nicht."], "kennzahl": "Gesamtwert", "einheit": "Punkte", "besser": "hoch", "geschlecht": "w", "alter_von": null, "alter_bis": null, "merkmale": {"niveau": "Sportstudium", "land": "Polen", "alter_mittel_sd": "21.72 ± 1.57"}, "n": 101, "n_art": "personen", "p5": null, "p10": null, "p25": null, "p50": 15, "p75": null, "p90": null, "p95": null, "mittel": 14.96, "sd": 2.21, "fundstelle": "Median Tab. 2; Mittel und Streuung im Text", "lesestand": "zwei", "publiziert_zeigen": "keine", "zurueck_grund": "Beobachtungswert: Vergleich mit anderen nicht freigegeben"}
+ ]
+}

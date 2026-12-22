@@ -1,4 +1,4 @@
-import { grantsStanding, hasConsent, labelled, mergeConsents, withoutHeld } from '@/domain/health'
+import { grantsStanding, hasConsent, labelled, mergeConsents, withoutHeld } from '@/domain/healthConsent'
 import { importPublicKey, newShareKey, sealKey, sealPayload } from '@/lib/health/envelope'
 import { sharePayload } from '@/lib/health/share'
 import { contentsOf, grantsBehind, mergeNotes, type ShareNote } from '@/lib/health/shareNotes'

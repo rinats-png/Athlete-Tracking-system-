@@ -1,5 +1,3 @@
-import type { ClockSpec, ClockState } from './workoutClock'
-
 /**
  * Ergebnis einer Einheit, das nach dem Beenden eingetragen wird
  * (docs/vollbild-workout.md, «Abschluss»): Runden, Wiederholungen, Strecke.
@@ -74,18 +72,6 @@ export function resultFields(r: WorkoutResult): { rounds?: number; reps?: number
     ...(reps != null ? { reps } : {}),
     ...(r.distanceM != null && r.distanceM > 0 ? { distanceM: r.distanceM } : {}),
   }
-}
-
-/**
- * Geschaffte Runden einer Rundenuhr: AMRAP zählt die angetippten Runden;
- * sonst alle fertigen Arbeitsphasen. Eine angebrochene Arbeitsphase zählt
- * nicht — wer sie mitzählen will, trägt sie im Abschluss ein.
- */
-export function clockRoundsDone(spec: ClockSpec, state: ClockState | null, amrapRounds: number): number {
-  if (spec.kind === 'amrap') return Math.max(0, amrapRounds)
-  if (!state) return 0
-  if (state.done) return spec.rounds
-  return Math.max(0, state.round - (state.phase?.kind === 'work' || state.phase?.kind === 'prep' ? 1 : 0))
 }
 
 /**

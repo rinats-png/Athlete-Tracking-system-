@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { statedMethod } from '@/domain/protocolMatch'
+import { CONDITION_FIELDS, roundCount, statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
@@ -26,6 +26,8 @@ export interface GroupStats {
   measured: number
   /** Werte mit anderem oder ohne angegebenes Messverfahren — nicht eingerechnet. */
   otherMethod: number
+  /** Rundenzahl, für die Median und Werte gelten (Kampfsport-Runden); sonst null. */
+  rounds: number | null
   /** Zahl der Athleten in der Gruppe insgesamt. */
   total: number
   median: number | null
@@ -44,9 +46,11 @@ function quantile(sorted: number[], p: number): number {
   return sorted[low] + (sorted[high] - sorted[low]) * (pos - low)
 }
 
-/** Messverfahren und Messvariante; gleicher Text = gemeinsam auswertbar, leer = nichts angegeben. */
+/** Messverfahren, Messvariante und Vorgaben (Last, Strecke, Rundenzahl); gleicher Text = gemeinsam auswertbar, leer = nichts angegeben. */
 export const methodKey = (hit: StoredResult): string =>
-  [statedMethod(hit) ?? '', variantKeyOf(hit)].filter((part) => part.replaceAll('/', '') !== '').join('|')
+  [statedMethod(hit) ?? '', variantKeyOf(hit), (CONDITION_FIELDS[hit.testSlug] ?? []).map((key) => hit.values?.[key] ?? '').join('/'), String(roundCount(hit) ?? '')]
+    .filter((part) => part.replaceAll('/', '') !== '')
+    .join('|')
 
 /**
  * Handzeiten und Lichtschranke oder sitzend und stehend an einer Station
@@ -76,12 +80,14 @@ export function groupStats(
   })
   // Am selben Tag nach zwei Anleitungen gemessen (älterer App-Stand): nicht mischen.
   const sameInstruction = comparableByProtocol(hits)
-  const values = leadingMethod(sameInstruction).map((hit) => hit.score as number)
+  const leading = leadingMethod(sameInstruction)
+  const values = leading.map((hit) => hit.score as number)
 
   const empty: GroupStats = {
     testSlug,
     measured: values.length,
     otherMethod: sameInstruction.length - values.length,
+    rounds: leading.length > 0 ? roundCount(leading[0]) : null,
     total: athletes.length,
     median: null,
     best: null,

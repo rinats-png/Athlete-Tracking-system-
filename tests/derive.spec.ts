@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG, type TestDefinition, type TestField } from '../src/data/testCatalog'
+import { isMetricShown } from '../src/domain/retiredMetrics'
 import { deriveMetrics, primaryValue } from '../src/lib/metrics/derive'
 
 /**
@@ -64,7 +65,8 @@ test.describe('Kennzahlen je Test', () => {
   for (const testDef of TEST_CATALOG) {
     test(`${testDef.slug} bildet jede angekündigte Kennzahl`, () => {
       const metrics = deriveMetrics(testDef, fullInput(testDef), ctx)
-      const missing = testDef.derivedMetrics.filter((key) => metrics[key] == null)
+      // Abgeschaltete Kennzahlen bleiben angekündigt, werden aber nicht gerechnet.
+      const missing = testDef.derivedMetrics.filter((key) => isMetricShown(key) && metrics[key] == null)
       expect(missing, `${testDef.slug}: ${missing.join(', ')}`).toEqual([])
     })
   }

@@ -151,7 +151,7 @@ test('von null aus steht nur die Differenz, keine Prozentangabe', async ({ page 
 })
 
 test('Literaturwert: nur für die Gruppe der Quelle, mit Quelle, Gruppe und Vorbehalt', async ({ page }) => {
-  const rs = series('ift_30_15', [18, 19.5])
+  const rs = series('ift_30_15', [18, 18, 19.5])
   const block = await open(page, rs, { birthDate: '2006-06-01', disciplineId: 'football' })
   await expect(block.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'better')
   const source = block.getByTestId('development-literature')

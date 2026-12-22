@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { isEstimatedMax } from '@/domain/protocolMatch'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Info } from 'lucide-react'
@@ -211,7 +212,7 @@ export function TestRunScreen() {
         ? {
             version: protocolVersionFor(slug),
             // Wo das Verfahren zählt, gibt es keine Vorgabe: ohne Wahl bleibt es offen.
-            method: protocol.method ?? (asksMethod ? null : protocolSpec.methods[0]),
+            method: isEstimatedMax({ testSlug: slug, values: numericValues }) ? 'estimated_e1rm' : (protocol.method ?? (asksMethod ? null : protocolSpec.methods[0])),
             tester: protocol.tester?.trim() ?? '',
             deviation: protocol.deviation?.trim() ?? '',
             abortReason: protocol.abortReason?.trim() ?? '',
@@ -299,6 +300,7 @@ export function TestRunScreen() {
 
           {gated && (
             <div className="border-t border-line px-4 py-3" data-testid="effort-gate">
+              <p className="mb-2 text-[13px] leading-relaxed text-warning">{t('prep.notToday')}</p>
               <label className="flex min-h-11 items-start gap-3 text-[13px] leading-snug">
                 <input
                   type="checkbox"
@@ -417,6 +419,7 @@ export function TestRunScreen() {
                 selection={selection}
                 onSelectionChange={setSelection}
                 valueKey={attemptContext.key}
+                otherKey={attemptContext.other}
                 unit={test.fields.find((f) => f.key === attemptContext.key)?.unit ?? null}
               />
             )}
@@ -486,7 +489,8 @@ export function TestRunScreen() {
                 slug={slug}
                 last={lastResult}
                 spec={protocolSpec}
-                value={protocol}
+                // Mehrere Wiederholungen: die Auswahl zeigt, was gespeichert wird.
+                value={isEstimatedMax({ testSlug: slug, values: numericValues }) ? { ...protocol, method: 'estimated_e1rm' } : protocol}
                 onChange={(patch) => setProtocol((p) => ({ ...p, ...patch }))}
               />
             )}

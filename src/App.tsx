@@ -3,10 +3,7 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
 import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
-import { RouteError } from '@/routes/RouteError'
-import { OverviewScreen } from '@/features/overview/OverviewScreen'
-import { AthleteToday } from '@/features/today/AthleteToday'
-import { DiagnosticsHub } from '@/features/diagnostics/DiagnosticsHub'
+import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
 /*
  * Der Einstieg läuft genau einmal je Bestand. Er liegt deshalb in einem
@@ -35,7 +32,7 @@ const LEGAL_ROUTES: Record<string, 'ImprintScreen' | 'PrivacyScreen' | 'TermsScr
 }
 
 const WelcomeScreen = lazy(() =>
-  import('@/features/auth/WelcomeScreen').then((m) => ({ default: m.WelcomeScreen })),
+  Promise.all([import('@/features/auth/WelcomeScreen'), loadExtra()]).then(([m]) => ({ default: m.WelcomeScreen })),
 )
 
 // Der Zusatzteil des Wörterbuchs gehört dazu: der Einstieg zeigt
@@ -45,12 +42,21 @@ const OnboardingFlow = lazy(() =>
     default: m.OnboardingFlow,
   })),
 )
+// Anmeldung, Zurücksetzen und Vorspann sieht man nicht bei jedem Start; sie liegen
+// nicht im Startpaket (der Service Worker hält sie trotzdem für offline vor).
+// Fehlt der Zusatzteil, stünden hier Schlüsselnamen: dann lieber die Fehleransicht mit «Neu laden».
+function mitTexten<T>(load: () => Promise<T>): Promise<T> {
+  return Promise.all([load(), loadExtra()]).then(([m]) => {
+    if (!i18n.exists('auth.signIn')) throw new TypeError('Failed to fetch dynamically imported module (Wörterbuch)')
+    return m
+  })
+}
+const AuthScreen = lazy(() => mitTexten(() => import('@/features/auth/AuthScreen')).then((m) => ({ default: m.AuthScreen })))
+const RecoveryScreen = lazy(() => mitTexten(() => import('@/features/auth/RecoveryScreen')).then((m) => ({ default: m.RecoveryScreen })))
+const IntroSequence = lazy(() => mitTexten(() => import('@/features/intro/IntroSequence')).then((m) => ({ default: m.IntroSequence })))
 import { AppDataProvider, readMode, writeMode, useAppData, type AppMode } from '@/lib/store/AppDataProvider'
-import { loadExtra } from '@/i18n'
-import { IntroSequence } from '@/features/intro/IntroSequence'
+import i18n, { loadExtra } from '@/i18n'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
-import { AuthScreen } from '@/features/auth/AuthScreen'
-import { RecoveryScreen } from '@/features/auth/RecoveryScreen'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { isBoth, readAccount, type Account } from '@/features/auth/account'
 import { hasStoredSession, sessionLost } from '@/lib/supabase/session'
@@ -88,8 +94,8 @@ import { Gate } from '@/features/billing/Gate'
  * Aufruf.
  *
  * DER GEMESSENE GRUND: das Startpaket war 1,0 MB. Bezahlt hat das jeder
- * Start — auch der, bei dem jemand nur einen Wert einträgt. Übersicht,
- * Diagnostik, Testdurchführung und Verlauf bleiben deshalb fest eingebunden;
+ * Start — auch der, bei dem jemand nur einen Wert einträgt. Testdurchführung
+ * und Verlauf bleiben deshalb fest eingebunden;
  * alles Übrige wird nachgeladen. Offline bleibt es trotzdem verfügbar: der
  * Service Worker legt die Teilpakete beim ersten Besuch mit ab.
  */
@@ -114,11 +120,12 @@ function screen<T extends Record<string, ComponentType>>(
 }
 
 const COACH_TODAY = screen(() => import('@/features/coach/CoachToday'), 'CoachToday')
+const ATHLETE_TODAY = screen(() => import('@/features/today/AthleteToday').then(({ AthleteToday }) => ({ AthleteToday })), 'AthleteToday')
 
 /** Startseite: Trainer sehen «Heute» mit der Teamlage, alle anderen die Übersicht. */
 function HomeRoute() {
   const { role } = useAppData()
-  return role === 'coach' ? COACH_TODAY : <AthleteToday />
+  return role === 'coach' ? COACH_TODAY : ATHLETE_TODAY
 }
 
 const router = createBrowserRouter([
@@ -133,7 +140,7 @@ const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomeRoute /> },
-          { path: 'diagnostik', element: <DiagnosticsHub /> },
+          { path: 'diagnostik', element: screen(() => import('@/features/diagnostics/DiagnosticsHub').then(({ DiagnosticsHub }) => ({ DiagnosticsHub })), 'DiagnosticsHub') },
           { path: 'diagnostik/bereich/:area', element: screen(() => import('@/features/diagnostics/AreaScreen'), 'AreaScreen') },
           { path: 'diagnostik/termine', element: screen(() => import('@/features/assessments/AssessmentListScreen'), 'AssessmentListScreen') },
           { path: 'sport/:id', element: screen(() => import('@/features/diagnostics/SportScreen'), 'SportScreen') },
@@ -193,7 +200,7 @@ const router = createBrowserRouter([
           { path: 'woche', element: screen(() => import('@/features/week/WeekReviewScreen'), 'WeekReviewScreen') },
           { path: 'checkin', element: screen(() => import('@/features/today/CheckInScreen'), 'CheckInScreen') },
           { path: 'performance', element: screen(() => import('@/features/performance/PerformanceScreen'), 'PerformanceScreen') },
-          { path: 'uebersicht', element: <OverviewScreen /> },
+          { path: 'uebersicht', element: screen(() => import('@/features/overview/OverviewScreen'), 'OverviewScreen') },
           { path: 'mehr', element: screen(() => import('@/features/more/MoreScreen'), 'MoreScreen') },
           { path: 'trainer/gruppentest', element: screen(() => import('@/features/coach/GroupTestScreen'), 'GroupTestScreen') },
           { path: 'trainer/kiosk', element: screen(() => import('@/features/coach/KioskScreen'), 'KioskScreen') },
@@ -303,13 +310,15 @@ export default function App() {
   // sich gerade nicht anmelden.
   if (recovery) {
     return (
-      <RecoveryScreen
-        link={recovery}
-        onDone={(next) => {
-          setRecovery(null)
-          if (next) signedIn(next)
-        }}
-      />
+      <ChunkBoundary><Suspense fallback={null}>
+        <RecoveryScreen
+          link={recovery}
+          onDone={(next) => {
+            setRecovery(null)
+            if (next) signedIn(next)
+          }}
+        />
+      </Suspense></ChunkBoundary>
     )
   }
 
@@ -317,7 +326,11 @@ export default function App() {
   // ohne Anmeldung beim Dienst. Hat der Dienst eine Sitzung beendet, bleibt
   // die App offen und bittet um eine neue Anmeldung (SyncAttentionNotice).
   if (!account || !(hasStoredSession() || sessionLost())) {
-    return <AuthScreen onSignedIn={signedIn} />
+    return (
+      <ChunkBoundary><Suspense fallback={null}>
+        <AuthScreen onSignedIn={signedIn} />
+      </Suspense></ChunkBoundary>
+    )
   }
 
   /*
@@ -327,21 +340,23 @@ export default function App() {
    */
   if (intro) {
     return (
-      <IntroSequence
-        onDone={() => {
-          markIntroSeen()
-          setIntro(false)
-        }}
-      />
+      <ChunkBoundary><Suspense fallback={null}>
+        <IntroSequence
+          onDone={() => {
+            markIntroSeen()
+            setIntro(false)
+          }}
+        />
+      </Suspense></ChunkBoundary>
     )
   }
 
   // 3. Welcher Bestand: der eigene oder der Beispielsatz.
   if (!mode) {
     return (
-      <Suspense fallback={null}>
+      <ChunkBoundary><Suspense fallback={null}>
         <WelcomeScreen onEnter={enter} />
-      </Suspense>
+      </Suspense></ChunkBoundary>
     )
   }
 
@@ -403,9 +418,9 @@ function OnboardingGate() {
       )
     }
     return (
-      <Suspense fallback={null}>
+      <ChunkBoundary><Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />
-      </Suspense>
+      </Suspense></ChunkBoundary>
     )
   }
   if (target && window.location.pathname !== target) {
