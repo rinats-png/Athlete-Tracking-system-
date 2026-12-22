@@ -129,8 +129,8 @@ export function KioskScreen() {
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 pb-8 pt-[max(1rem,env(safe-area-inset-top))]" data-testid="kiosk">
       <header className="flex items-center justify-between gap-3 py-3">
         <div className="min-w-0">
-          <p className="label-tag">{t('kiosk.title')}</p>
-          <h1 className="truncate font-display text-[22px] leading-tight font-semibold">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</h1>
+          <p className="eyebrow">{t('kiosk.title')}</p>
+          <h1 className="font-display text-[22px] leading-tight font-bold [overflow-wrap:anywhere] hyphens-auto">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</h1>
         </div>
         <Button variant="outline" size="md" onClick={exit} data-testid="kiosk-exit">
           <X size={16} aria-hidden />
@@ -142,7 +142,7 @@ export function KioskScreen() {
         <div className="space-y-3" data-testid="kiosk-setup">
           <label className="block">
             <span className="label-tag">{t('table.test')}</span>
-            <select className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={slug} disabled={!isDay(day)} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
+            <select className="mt-1 min-h-14 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]" value={slug} disabled={!isDay(day)} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
               <option value="">{t('group.chooseTest')}</option>
               {TEST_CATALOG.filter((e) => kioskSupported(e.slug)).map((e) => (
                 <option key={e.slug} value={e.slug}>{pick(e.name, locale)}</option>
@@ -151,7 +151,7 @@ export function KioskScreen() {
           </label>
           <label className="block">
             <span className="label-tag">{t('group.day')}</span>
-            <input type="date" className="mt-1 min-h-14 w-full border border-line bg-surface px-3 text-[16px]" value={day} onChange={(e) => setDay(e.target.value)} />
+            <input type="date" className="mt-1 min-h-14 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]" value={day} onChange={(e) => setDay(e.target.value)} />
             {!isDay(day) && <span role="alert" className="mt-1 block text-[13px] text-critical">{t('validation.date')}</span>}
           </label>
           <p className="text-[12px] text-ink-muted">{t('kiosk.supportedNote')}</p>
@@ -165,7 +165,7 @@ export function KioskScreen() {
       {test && kioskSupported(slug) && (
         <>
           {/* Das Testbild als Band: erkennbar aus der Distanz, ohne Text. */}
-          <div className="relative mb-3 h-28 overflow-hidden rounded-xl" aria-hidden data-testid="kiosk-photo">
+          <div className="relative mb-3 h-28 overflow-hidden rounded-[24px]" aria-hidden data-testid="kiosk-photo">
             <img src={testImageUrl(slug) ?? AREA_IMAGES.testDay} alt="" decoding="async" className="size-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_oklab,var(--k-ink)_55%,transparent)] to-transparent" />
           </div>
@@ -188,9 +188,9 @@ export function KioskScreen() {
           {roster.length === 0 && <p className="py-6 text-[15px] text-ink-secondary">{t('group.noAthletes')}</p>}
 
           {!selectedAthlete && roster.length > 0 && settled === roster.length && (
-            <div className="rounded-lg border border-line p-6 text-center" data-testid="kiosk-all-done">
+            <div className="deep-card p-6 text-center" data-testid="kiosk-all-done">
               <p className="font-display text-[26px] font-semibold">{t('kiosk.allDone')}</p>
-              <p className="mt-1 text-[14px] text-ink-secondary">{t('kiosk.allDoneBody')}</p>
+              <p className="mt-1 text-[14px] text-[color:var(--k-deep-soft)]">{t('kiosk.allDoneBody')}</p>
               <Button asChild variant="primary" size="lg" className="mt-4"><Link to={dayPlan ? `/trainer/gruppenbericht?testtag=${dayPlan.id}` : '/trainer/gruppenbericht'}>{t('kiosk.report')}</Link></Button>
             </div>
           )}
@@ -222,9 +222,9 @@ export function KioskScreen() {
                         disabled={isBlocked}
                         onClick={() => pick1(a.id)}
                         data-testid={`kiosk-athlete-${a.id}`}
-                        className={cn('flex min-h-16 w-full items-center gap-3 rounded-lg border px-4 text-left text-[17px]', isDone ? 'border-accent bg-accent-quiet' : 'border-line bg-surface', isBlocked && 'opacity-50')}
+                        className={cn('flex min-h-16 w-full items-center gap-3 rounded-[18px] border px-4 text-left text-[17px]', isDone ? 'border-accent bg-accent-quiet' : 'border-line bg-surface', isBlocked && 'opacity-50')}
                       >
-                        <span className="min-w-0 flex-1 truncate">{nameOf(a.id)}</span>
+                        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{nameOf(a.id)}</span>
                         {isDone && <Check size={20} aria-hidden className="text-accent-text" />}
                         {isBlocked && <span className="text-[11px] text-ink-muted">{t('kiosk.blocked')}</span>}
                         {skipped.has(a.id) && <span className="text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -250,7 +250,7 @@ export function KioskScreen() {
                   const invalid = !f.valid
                   const issues = attemptIssues(slug, inputs[i])
                   return (
-                    <li key={i} className={cn('rounded-lg border p-3', isBest ? 'border-accent bg-accent-quiet' : 'border-line')} data-testid={`kiosk-attempt-${i + 1}`}>
+                    <li key={i} className={cn('rounded-[20px] border p-3', isBest ? 'border-accent bg-accent-quiet' : 'border-line')} data-testid={`kiosk-attempt-${i + 1}`}>
                       <div className="flex items-center justify-between">
                         <span className="label-tag">{t('kiosk.attempt', { n: i + 1 })}</span>
                         {isBest && <span className="inline-flex items-center gap-1 text-[12px] font-medium text-accent-text" data-testid="kiosk-best"><Check size={14} aria-hidden />{t('kiosk.best')}</span>}
@@ -265,14 +265,14 @@ export function KioskScreen() {
                           aria-invalid={issues.length > 0 || undefined}
                           aria-describedby={issues.length > 0 ? `kiosk-fehler-${i + 1}` : undefined}
                           onChange={(e) => setFields((cur) => cur.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))}
-                          className={cn('min-h-16 w-full min-w-0 flex-1 border border-line bg-surface px-4 text-[30px] readout', invalid && 'line-through opacity-60')}
+                          className={cn('min-h-16 w-full min-w-0 flex-1 rounded-[14px] border border-line bg-surface px-4 text-[30px] readout', invalid && 'line-through opacity-60')}
                           data-testid={`kiosk-input-${i + 1}`}
                         />
                         <button
                           type="button"
                           aria-pressed={invalid}
                           onClick={() => setFields((cur) => cur.map((x, j) => (j === i ? { ...x, valid: !x.valid } : x)))}
-                          className={cn('min-h-16 min-w-24 rounded-md border px-3 text-[14px]', invalid ? 'border-ink-secondary bg-surface-sunken' : 'border-line')}
+                          className={cn('min-h-16 min-w-24 rounded-[14px] border px-3 text-[14px]', invalid ? 'border-ink-secondary bg-surface-sunken' : 'border-line')}
                           data-testid={`kiosk-invalid-${i + 1}`}
                         >
                           {t('kiosk.markInvalid')}
