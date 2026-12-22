@@ -115,7 +115,7 @@ export function KeyPanel() {
                 onChange={(e) => setInput(e.target.value)}
                 autoComplete="off"
                 spellCheck={false}
-                className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
               />
             </label>
             <Button

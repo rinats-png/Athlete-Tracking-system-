@@ -68,7 +68,7 @@ export function DevelopmentScreen() {
                   ))}
                 </ul>
               )}
-              {open > 0 && measured > 0 && <p className="mt-1 text-[11px] text-ink-muted">{t('dev.partial', { measured, open })}</p>}
+              {open > 0 && measured > 0 && <p className="mt-1 text-[12px] text-ink-muted">{t('dev.partial', { measured, open })}</p>}
               </div>
             </li>
           ))}

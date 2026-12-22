@@ -11,7 +11,6 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { localDay } from '@/domain/diary'
 
 /**
@@ -63,16 +62,15 @@ export function WorkoutSummaryScreen() {
 
   return (
     <div data-testid="workout-summary" className="pb-24">
-      {/* Blickfang: gespeicherte Einheit als Glasfläche mit ruhiger Welle; die Werte stehen auf einer Achse. */}
-      <div className="k-glass mt-2 overflow-hidden px-5 pt-5 pb-7" data-depth="hero">
-        <KydonCurve type="exercise" />
-        <p className="text-[14px] font-medium text-accent-text">{t('workout.summary.saved', { date: new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' }) })}</p>
-        <h1 className="mt-1 text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink">{s.title}</h1>
+      {/* Blickfang: gespeicherte Einheit als dunkle Wertkarte; die Werte stehen auf einer Achse. */}
+      <div className="deep-card mt-2 p-[22px]">
+        <p className="eyebrow">{t('workout.summary.saved', { date: new Date().toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' }) })}</p>
+        <h1 className="mt-1 text-[32px] leading-[1.12] font-bold">{s.title}</h1>
         <div className="mt-4 grid grid-cols-3 gap-x-3 gap-y-4">
           {tiles.slice(0, 6).map((x) => (
             <div key={x.testId} data-testid={x.testId}>
-              <p className="text-[13px] text-ink-secondary">{x.label}</p>
-              <p className="readout mt-1 text-[26px] leading-none font-semibold tabular-nums text-ink">{x.value}</p>
+              <p className="text-[13px] opacity-80">{x.label}</p>
+              <p className="readout mt-1 text-[26px] leading-none font-bold tracking-[-0.02em] tabular-nums">{x.value}</p>
             </div>
           ))}
         </div>

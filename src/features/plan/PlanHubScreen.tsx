@@ -39,7 +39,7 @@ import { localDay } from '@/domain/diary'
  */
 /** Etikett auf dem Foto: helle Bildschrift auf leiser Glasur (wie .photo-card). */
 const chipOnImage = 'inline-flex min-h-6 items-center gap-1 rounded-pill bg-[color-mix(in_oklab,var(--k-image-ink)_16%,transparent)] px-2.5 py-0.5 text-[12px] text-[var(--k-image-ink)]'
-const chip = 'inline-flex min-h-6 items-center gap-1 rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary'
+const chip = 'inline-flex min-h-6 items-center gap-1 rounded-pill border border-line px-2.5 py-0.5 text-[12px] text-ink-secondary'
 
 export function PlanHubScreen() {
   const { t } = useTranslation()

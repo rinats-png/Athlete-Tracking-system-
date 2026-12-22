@@ -43,7 +43,7 @@ export function SessionWhy({ session, block }: { session: StoredPlannedSession; 
         {rule ? (
           <>
             <p>{t('why.rule', { rule: t(`plan.rules.${rule.id}.title`), version: session.ruleVersion ?? rule.version })}</p>
-            <p className="flex flex-wrap gap-1.5 text-[11px]">
+            <p className="flex flex-wrap gap-1.5 text-[12px]">
               {session.evidenceStrength && <span className="rounded-pill border border-line px-2.5 py-0.5">{t('plan.evidence.strength', { level: t(`plan.strength.${session.evidenceStrength}`) })}</span>}
               {session.evidenceSpecificity && <span className="rounded-pill border border-line px-2.5 py-0.5">{t('plan.evidence.specificity', { level: t(`plan.specificity.${session.evidenceSpecificity}`) })}</span>}
               <span className="rounded-pill border border-line px-2.5 py-0.5">{rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')}</span>

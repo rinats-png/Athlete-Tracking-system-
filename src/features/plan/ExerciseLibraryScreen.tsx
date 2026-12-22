@@ -104,7 +104,7 @@ export function ExerciseLibraryScreen() {
                   {img ? <img {...pictureProps(img, 40)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="h-10 w-10 shrink-0 rounded bg-surface-sunken" aria-hidden />}
                   <span className="min-w-0 flex-1">
                     <span className="block text-[14px]">{e.name}</span>
-                    <span className="block text-[11px] text-ink-secondary">{e.muscle ? t(`training.muscles.names.${e.muscle}`) : t('exlib.noMuscle')}{e.customId ? ` · ${t('exlib.own')}` : ''}</span>
+                    <span className="block text-[12px] text-ink-secondary">{e.muscle ? t(`training.muscles.names.${e.muscle}`) : t('exlib.noMuscle')}{e.customId ? ` · ${t('exlib.own')}` : ''}</span>
                   </span>
                   {e.customId && <button type="button" data-testid={`exlib-remove-${e.customId}`} onClick={() => saveCustomExercises(removeCustomExercise(customExercises, e.customId!))} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('own.delete')}</button>}
                 </li>

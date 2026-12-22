@@ -483,7 +483,7 @@ export function SessionPlayerScreen() {
             <Link to={`/plan/lauf?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-run" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Play size={15} aria-hidden />{t('player.startRun')}</Link>
           </div>
           {fromWorkout && <p className="text-[13px] text-accent-text" data-testid="player-from-workout">{fromWorkout.distanceM ? t('player.fromWorkoutDist', { min: fromWorkout.durationMin, km: (fromWorkout.distanceM / 1000).toFixed(2).replace('.', ',') }) : t('player.fromWorkout', { min: fromWorkout.durationMin })}{fromWorkout.rounds != null ? ` · ${t('stage.result.rounds')} ${fromWorkout.rounds}` : ''}{fromWorkout.reps != null ? ` · ${t('workout.summary.reps')} ${fromWorkout.reps}` : ''}</p>}
-          <p className="text-[11px] text-ink-muted">{t('player.startNote')}</p>
+          <p className="text-[12px] text-ink-muted">{t('player.startNote')}</p>
         </div>
       </Panel>
 
@@ -626,7 +626,7 @@ export function SessionPlayerScreen() {
             <span className="label-tag">{t('adapt.feedbackQ')}</span>
             <div className="mt-1.5 grid grid-cols-5 gap-2">
               {[1, 2, 3, 4, 5].map((n) => (
-                <button key={n} type="button" role="radio" aria-checked={feedback === n} data-testid={`player-feedback-${n}`} onClick={() => setFeedback(feedback === n ? null : n)} className={cn('flex min-h-11 flex-col items-center justify-center rounded-md border px-1 text-[11px] leading-tight', feedback === n ? 'border-accent bg-accent text-accent-ink' : 'border-line')}>
+                <button key={n} type="button" role="radio" aria-checked={feedback === n} data-testid={`player-feedback-${n}`} onClick={() => setFeedback(feedback === n ? null : n)} className={cn('flex min-h-11 flex-col items-center justify-center rounded-md border px-1 text-[12px] leading-tight', feedback === n ? 'border-accent bg-accent text-accent-ink' : 'border-line')}>
                   <span className="text-[15px]">{n}</span>
                   <span>{t(`adapt.fb.${n}`)}</span>
                 </button>

@@ -87,7 +87,7 @@ export function NutritionScreen() {
       {role !== 'coach' && <CoachSegments active="/ernaehrung" />}
 
       {/* --- Der Tag: Datum als Orientierung, dann Energiering links und Makros rechts (Muster «Ernährung» aus 63461). --- */}
-      <section data-frost="" data-depth="raised" className="k-glass k-shape-leaf mb-3 overflow-hidden" data-testid="nutrition-day">
+      <section className="panel mb-3 overflow-hidden" data-testid="nutrition-day">
         <div className="flex items-center justify-between gap-2 px-2 pt-2">
           <Button variant="ghost" size="icon" aria-label={t('diary.prevDay')} onClick={() => setDay(shift(day, -1))}>
             <ChevronLeft size={18} aria-hidden />
@@ -111,7 +111,7 @@ export function NutritionScreen() {
           <div className="relative isolate grid aspect-square w-full max-w-[220px] place-items-center justify-self-center">
             <MacroRing macros={totals} />
             <p className="text-center">
-              <span className="readout block text-[32px] leading-none font-semibold text-ink">{formatNumber(totals.kcal, locale, 0)}</span>
+              <span className="readout block text-[36px] leading-none font-bold tracking-[-0.03em] text-ink">{formatNumber(totals.kcal, locale, 0)}</span>
               <span className="block text-[13px] text-ink-secondary">kcal</span>
             </p>
           </div>
@@ -164,7 +164,7 @@ export function NutritionScreen() {
                         <div className="min-w-0">
                           <p className="truncate text-[14px]">
                             {item.name}
-                            <span className="ml-2 text-[11px] text-ink-muted">{t(`nutrition.source.${item.source}`)}</span>
+                            <span className="ml-2 text-[12px] text-ink-muted">{t(`nutrition.source.${item.source}`)}</span>
                           </p>
                           <p className="readout text-[12px] text-ink-muted">
                             {item.grams} g · {formatNumber(im.kcal, locale, 0)} kcal · P {formatNumber(im.protein, locale, 0)} · KH {formatNumber(im.carbs, locale, 0)} · F {formatNumber(im.fat, locale, 0)}
@@ -239,14 +239,14 @@ export function NutritionScreen() {
             className="flex-wrap"
           />
           <MetricMeta metric={observedMetric} className="mb-2" />
-          <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.reference.formula', { error: MIFFLIN_ERROR_PCT })}</p>
-          <p className="mt-1 text-[11px] text-ink-muted">{t('nutrition.reference.noTarget')}</p>
+          <p className="mt-2 text-[13px] leading-snug text-ink-secondary">{t('nutrition.reference.formula', { error: MIFFLIN_ERROR_PCT })}</p>
+          <p className="mt-1 text-[12px] text-ink-muted">{t('nutrition.reference.noTarget')}</p>
         </div>
       </Panel>
 
       <Panel>
         <div className="px-4 py-3">
-          <p className="text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.links.why')}</p>
+          <p className="text-[13px] leading-snug text-ink-secondary">{t('nutrition.links.why')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <Button asChild variant="outline" size="sm">
               <Link to="/tagebuch">

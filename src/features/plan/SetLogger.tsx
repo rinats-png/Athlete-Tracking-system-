@@ -578,7 +578,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               <p className="mt-0.5 text-ink-secondary">
                 {t('setlog.progression.why', { n: focus.progression.rule.consecutiveSessions, over: focus.progression.rule.repsOverTarget, target: focus.progression.target, reps: focus.progression.recent.map((r) => r.reps).join(' · ') })}
               </p>
-              <p className="mt-1 text-[11px] text-ink-muted">{t('setlog.progression.source')}</p>
+              <p className="mt-1 text-[12px] text-ink-muted">{t('setlog.progression.source')}</p>
             </div>
           )}
           <div className="mt-3 flex flex-wrap gap-2">
@@ -670,7 +670,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-display text-[15px] font-semibold" data-testid={`setlog-name-${i}`}>
-                    {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[11px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
+                    {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[12px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
                     {c.name}
                   </p>
                   <p className="text-[12px] text-ink-secondary">{p.type === 'library_exercise' ? blockText({ ...p, name: c.name }, t).split(': ').slice(1).join(': ') : p.type === 'exercise' ? blockText(p, t) : ''}</p>
@@ -697,7 +697,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                           </button>
                         ))}
                       </div>
-                      <p className="mt-1 text-[11px] text-ink-muted" data-testid={`setlog-gear-note-${i}`}>
+                      <p className="mt-1 text-[12px] text-ink-muted" data-testid={`setlog-gear-note-${i}`}>
                         {gear.length === 0 ? t('setlog.gearNone') : hidden > 0 ? t('setlog.gearHidden', { count: hidden }) : t('setlog.gearAll')}
                         {gear.length > 0 && <button type="button" onClick={() => setGear([])} className="ml-2 underline underline-offset-2" data-testid={`setlog-gear-clear-${i}`}>{t('setlog.gearClear')}</button>}
                       </p>
@@ -710,7 +710,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                           <button type="button" onClick={() => pick(i, p, e)} data-testid={`setlog-option-${e.id}`} className="flex min-h-11 w-full items-center gap-2 rounded px-1 text-left text-[14px] hover:bg-accent-quiet">
                             <ComplexityDot level={e.complexity} />
                             <span className="flex-1">{e.name}</span>
-                            {fromPlan && <span className="rounded-pill border border-line px-2 text-[11px] text-ink-secondary">{t('setlog.fromPlan')}</span>}
+                            {fromPlan && <span className="rounded-pill border border-line px-2 text-[12px] text-ink-secondary">{t('setlog.fromPlan')}</span>}
                           </button>
                         </li>
                       ))}
@@ -728,7 +728,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 
               <table className="mt-2 w-full text-[13px]">
                 <thead>
-                  <tr className="text-left text-[11px] text-ink-secondary">
+                  <tr className="text-left text-[12px] text-ink-secondary">
                     <th className="w-10 font-normal">{t('setlog.set')}</th>
                     {fields.map((f) => <th key={f} className="font-normal">{t(`setlog.f.${f}`)}</th>)}
                     <th className="w-12" />

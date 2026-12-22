@@ -96,11 +96,11 @@ export function PlanGateScreen() {
                   {t(r.required ? 'gate.required' : 'gate.recommended')} · {t(`gate.status.${r.status}`, { n: r.measurements, days: r.ageDays ?? 0, max: GATE_MAX_AGE_DAYS })}
                 </p>
               </div>
-              <span className="inline-flex min-h-6 shrink-0 items-center rounded-pill border border-line px-2.5 text-[11px]">{t(`performance.level.${r.confidence}`)}</span>
+              <span className="inline-flex min-h-6 shrink-0 items-center rounded-pill border border-line px-2.5 text-[12px]">{t(`performance.level.${r.confidence}`)}</span>
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('gate.note', { max: GATE_MAX_AGE_DAYS })}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('gate.note', { max: GATE_MAX_AGE_DAYS })}</p>
       </Panel>
 
       <Panel data-testid="gate-action">

@@ -72,7 +72,7 @@ export function SymptomPanel() {
           )
         })}
         {used.length > 0 && <p className="mt-2 text-[12px] text-ink-muted">{t('health.symptoms.legend', { from: formatDate(days[0], locale), to: formatDate(days[days.length - 1], locale) })}</p>}
-        <p role="note" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="symptom-safety">
+        <p role="note" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary" data-testid="symptom-safety">
           {t('health.symptoms.safety')}
         </p>
       </div>
@@ -104,7 +104,7 @@ export function SymptomPanel() {
       <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="symptom-form">
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <p className="mt-3 text-[12px] text-ink-muted">{t('health.symptoms.scale')}</p>
         <div className="mt-2 space-y-2">
@@ -127,7 +127,7 @@ export function SymptomPanel() {
         </div>
         <label className="mt-3 block text-[13px]">
           <span className="label-tag">{t('health.note')}</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <div className="mt-3 flex gap-2">
           <Button type="button" variant="primary" size="sm" onClick={save}>
@@ -180,7 +180,7 @@ export function CyclePanel() {
       <div className="px-4 py-3">
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t('health.cycle.phase')}>
           {CYCLE_PHASES.map((p) => (
@@ -196,7 +196,7 @@ export function CyclePanel() {
           ))}
         </div>
         <TapScale className="mt-3" label={t('health.cycle.bleeding')} value={entry?.bleeding ?? null} onChange={(v) => set({ bleeding: v })} min={0} max={3} lowLabel={t('health.cycle.bleedingNone')} highLabel={t('health.cycle.bleedingStrong')} />
-        <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('health.cycle.noForecast')}</p>
+        <p className="mt-3 text-[13px] leading-snug text-ink-muted">{t('health.cycle.noForecast')}</p>
         {recent.length > 0 && (
           <ul className="mt-2 space-y-1 text-[12px] text-ink-secondary">
             {recent.map((c) => (
@@ -243,11 +243,11 @@ export function SelfImagePanel() {
       <div className="px-4 py-3">
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <TapScale className="mt-3" label={t('health.selfImage.bodyImage')} value={entry?.bodyImage ?? null} onChange={(v) => set({ bodyImage: v })} min={1} max={10} />
         <TapScale className="mt-3" label={t('health.selfImage.libido')} value={entry?.libido ?? null} onChange={(v) => set({ libido: v })} min={1} max={10} />
-        <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('health.selfImage.noJudgement')}</p>
+        <p className="mt-3 text-[13px] leading-snug text-ink-muted">{t('health.selfImage.noJudgement')}</p>
         {recent.length > 0 && (
           <ul className="mt-2 space-y-1 text-[12px] text-ink-secondary">
             {recent.map((s) => (

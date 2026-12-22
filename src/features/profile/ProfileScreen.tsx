@@ -32,7 +32,6 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { Row, RowGroup } from '@/components/ui/Row'
 import { SportArt } from '@/components/signature/SportArt'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { introEnabled, setIntroEnabled } from '@/features/intro/introPreference'
@@ -45,6 +44,26 @@ import type { ImportOutcome } from '@/lib/store/localStore'
 import { RestoreUndo } from './RestoreUndo'
 
 const RestoreSheet = lazy(() => import('./RestoreSheet').then((m) => ({ default: m.RestoreSheet })))
+
+/** Abschnitte der Seite, in der Reihenfolge des Aufbaus. */
+const SECTIONS = [
+  { id: 'profil-person', label: 'profile.person' },
+  { id: 'profil-sport', label: 'profile.sports' },
+  { id: 'profil-team', label: 'nav.short.coachTeam' },
+  { id: 'profil-konto', label: 'auth.eyebrow' },
+  { id: 'profil-darstellung', label: 'profile.appearance' },
+  { id: 'profil-daten', label: 'profile.data' },
+  { id: 'profil-recht', label: 'profile.legalTitle' },
+] as const
+
+/** Ein Sprungziel samt Karten; der Kopf der App bleibt frei (scroll-mt). */
+function Section({ id, children }: { id: (typeof SECTIONS)[number]['id']; children: React.ReactNode }) {
+  return (
+    <div id={id} tabIndex={-1} className="scroll-mt-20 space-y-4 outline-none">
+      {children}
+    </div>
+  )
+}
 
 export function ProfileScreen() {
   const { t } = useTranslation()
@@ -92,19 +111,33 @@ export function ProfileScreen() {
 
   return (
     <>
-      {/* Profilkopf mit gezielter Rundung (Redesign 63461/63462): breite
-          Glasfläche, ruhige Welle am Fuß wie die Wochenbilanz. */}
-      <section className="k-glass relative mb-3 overflow-hidden px-[18px] pt-5 pb-6 sm:px-6" data-depth="hero">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%]">
-          <KydonCurve type="focus" />
-        </div>
-        <ScreenHeader
-          className="relative mb-0"
-          eyebrow={profileDiscipline ? `${t('nav.profile')} · ${pick(profileDiscipline.name, locale)}` : t('nav.profile')}
-          title={data.profile.firstName || athleteName || t('profile.title')}
-          art={profileDiscipline && <SportArt disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} className="size-[72px] shrink-0 overflow-hidden rounded-pill border-2 border-[var(--glass-edge)] shadow-[var(--elev-2)]" />}
-        />
-      </section>
+      <ScreenHeader
+        eyebrow={profileDiscipline ? `${t('nav.profile')} · ${pick(profileDiscipline.name, locale)}` : t('nav.profile')}
+        title={data.profile.firstName || athleteName || t('profile.title')}
+        art={profileDiscipline && <SportArt disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} className="size-16 shrink-0 overflow-hidden rounded-[20px]" />}
+      />
+
+      {/* Sprungmarken: die Seite ist lang, jeder Abschnitt ist einen Tipp entfernt. */}
+      <nav aria-label={t('profile.title')} data-testid="profile-jump" className="mb-5">
+        <ul className="flex flex-wrap gap-2">
+          {SECTIONS.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  const target = document.getElementById(id)
+                  target?.scrollIntoView({ block: 'start' })
+                  target?.focus({ preventScroll: true })
+                }}
+                className="inline-flex min-h-11 items-center rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold text-ink hover:bg-accent-quiet"
+              >
+                {t(label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {/* Seit dem Dock mit fünf Positionen führt das Profil direkt zu allen
           weiteren Bereichen (Mehr). */}
@@ -116,7 +149,9 @@ export function ProfileScreen() {
 
       {/* grid-cols-1 = minmax(0,1fr): bei großer Systemschrift darf die Karte
           nicht auf die Mindestbreite des Datumsfelds wachsen (R7, 200 % Text). */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        <div className="space-y-4">
+          <Section id="profil-person">
         <Panel>
           <PanelHeader title={t('profile.person')} subtitle={t('profile.personHint')} />
           <div className="space-y-4 px-4 py-4">
@@ -126,7 +161,7 @@ export function ProfileScreen() {
                 value={data.profile.firstName}
                 onChange={(e) => saveProfile({ firstName: e.target.value })}
                 autoComplete="off"
-                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
+                className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px] outline-none focus:border-accent"
               />
             </label>
 
@@ -144,7 +179,7 @@ export function ProfileScreen() {
                   ]}
                 />
               </div>
-              <p className="mt-1.5 text-[11px] leading-snug text-ink-muted">
+              <p className="mt-1.5 text-[12px] leading-snug text-ink-muted">
                 {t('profile.sexHint')}
               </p>
             </div>
@@ -156,10 +191,10 @@ export function ProfileScreen() {
                 value={data.profile.birthDate ?? ''}
                 max={localDay()}
                 onChange={(e) => saveProfile({ birthDate: e.target.value || null })}
-                className="mt-1.5 h-11 w-full min-w-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-12 w-full min-w-0 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
               />
               {age != null && (
-                <span className="mt-1 block text-[11px] text-ink-muted">
+                <span className="mt-1 block text-[12px] text-ink-muted">
                   {age} {t('dashboard.years')}
                 </span>
               )}
@@ -195,7 +230,6 @@ export function ProfileScreen() {
           </div>
         </Panel>
 
-        <div className="space-y-4">
           <Panel>
             <PanelHeader title={t('profile.bodyWeight')} note={t('profile.bodyWeightHint')} />
             <div className="space-y-3 px-4 py-4">
@@ -256,6 +290,13 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
+          <BodyCompositionPanel locale={locale} />
+          </Section>
+          <Section id="profil-sport">
+          <SportsPanel />
+
+          <GoalPanel />
+
           <Panel data-testid="competition-settings">
             <PanelHeader title={t('profile.competition.title')} note={t('profile.competition.hint')} />
             <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
@@ -271,7 +312,7 @@ export function ProfileScreen() {
                     data.profile.competition &&
                     saveProfile({ competition: { ...data.profile.competition, name: e.target.value } })
                   }
-                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px] disabled:opacity-50"
+                  className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px] disabled:opacity-50"
                 />
               </label>
               <label className="block">
@@ -286,7 +327,7 @@ export function ProfileScreen() {
                         : null,
                     })
                   }
-                  className="mt-1.5 h-11 w-full min-w-0 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-12 w-full min-w-0 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
                 />
               </label>
             </div>
@@ -322,31 +363,45 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
-          {/* Offenlegung, welche Zahlen dieser App noch auf einer eigenen
-              Festlegung beruhen. Sie steht sichtbar in der App und nicht nur
-              im Code: eine gesetzte Zahl sieht sonst aus wie eine belegte
-              (§81). */}
           <Panel>
-            <PanelHeader
-              title={t('profile.provisionalTitle')}
-              subtitle={t('profile.provisionalHint')}
-            />
-            <ul className="space-y-2.5 px-4 py-4">
-              {provisionalFormulas().map((f) => (
-                <li key={f.metricKey} className="text-[13px] leading-relaxed">
-                  <span className="font-semibold">{t(`metrics.${f.metricKey}`)}</span>
-                  <span className="block text-ink-secondary">{f.formula}.</span>
-                  <span className="block text-[12px] text-ink-muted">{f.note}</span>
-                </li>
-              ))}
-              <li className="border-t border-line pt-2.5 text-[12px] leading-relaxed text-ink-muted">
-                {t('profile.provisionalWeights')}
-              </li>
-            </ul>
+            <PanelHeader title={t('historyHome.reminders')} />
+            <div className="flex flex-wrap gap-2 px-4 py-3">
+              <Button asChild variant="outline" size="sm">
+                <Link to="/verlauf/erinnerungen">{t('profile.remindersLink')}</Link>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link to="/trainer">{t('profile.coachLink')}</Link>
+              </Button>
+            </div>
           </Panel>
 
-          <AdminLink />
+          <AthleteContext />
 
+          <TrainingFocuses locale={locale} />
+
+          <AthleteNotes locale={locale} />
+          </Section>
+        </div>
+        <div className="space-y-4">
+          <Section id="profil-team">
+          <CoachSettings locale={locale} />
+
+          <CoachPlanPanel />
+
+          <TeamPanel />
+
+          <CoachPushPanel />
+
+          <BrandingSettings />
+          </Section>
+          <Section id="profil-konto">
+          <AccountPanel />
+
+          <SyncPanel />
+
+          <AdminLink />
+          </Section>
+          <Section id="profil-darstellung">
           <Panel>
             <PanelHeader title={t('profile.appearance')} />
             <div className="flex flex-wrap items-center gap-3 px-4 py-4">
@@ -356,7 +411,8 @@ export function ProfileScreen() {
           </Panel>
 
           <TrainingSettings />
-
+          </Section>
+          <Section id="profil-daten">
           <Panel>
             <PanelHeader title={t('profile.data')} />
             <div className="space-y-3 px-4 py-4">
@@ -380,7 +436,7 @@ export function ProfileScreen() {
                 />
                 <span>
                   {t('intro.setting')}
-                  <span className="mt-1 block text-[12px] leading-relaxed text-ink-muted">
+                  <span className="mt-1 block text-[13px] leading-snug text-ink-muted">
                     {t('intro.settingHint')}
                   </span>
                 </span>
@@ -395,7 +451,7 @@ export function ProfileScreen() {
                 >
                   {t('profile.redoOnboarding')}
                 </Button>
-                <span className="block text-[12px] leading-relaxed text-ink-muted">
+                <span className="block text-[13px] leading-snug text-ink-muted">
                   {t('profile.redoOnboardingHint')}
                 </span>
               </p>
@@ -429,7 +485,7 @@ export function ProfileScreen() {
 
               {backupDue.due && (
                 <p
-                  className="rounded-[var(--radius-sm)] border border-warning/40 bg-warning/10 px-3 py-2 text-[13px] leading-relaxed"
+                  className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-relaxed"
                   role="status"
                 >
                   {t(`profile.backupDue.${backupDue.reason}`, {
@@ -462,7 +518,7 @@ export function ProfileScreen() {
                   {/* min-h-11 = 44 px: dieselbe Trefferfläche wie jeder
                       Knopf. Als <span> im <label> entgeht das Element sonst
                       der Messung. */}
-                  <span className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-glass-border bg-glass-strong px-4 text-[14px] font-medium text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] hover:bg-surface-raised">
+                  <span className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold text-ink hover:bg-accent-quiet">
                     <Upload size={14} aria-hidden />
                     {t('profile.import')}
                   </span>
@@ -523,44 +579,30 @@ export function ProfileScreen() {
               </div>
             </div>
           </Panel>
-
-          <SportsPanel />
-
-          <GoalPanel />
-
+          </Section>
+          <Section id="profil-recht">
+          {/* Offenlegung, welche Zahlen dieser App noch auf einer eigenen
+              Festlegung beruhen. Sie steht sichtbar in der App und nicht nur
+              im Code: eine gesetzte Zahl sieht sonst aus wie eine belegte
+              (§81). */}
           <Panel>
-            <PanelHeader title={t('historyHome.reminders')} />
-            <div className="flex flex-wrap gap-2 px-4 py-3">
-              <Button asChild variant="outline" size="sm">
-                <Link to="/verlauf/erinnerungen">{t('profile.remindersLink')}</Link>
-              </Button>
-              <Button asChild variant="outline" size="sm">
-                <Link to="/trainer">{t('profile.coachLink')}</Link>
-              </Button>
-            </div>
+            <PanelHeader
+              title={t('profile.provisionalTitle')}
+              subtitle={t('profile.provisionalHint')}
+            />
+            <ul className="space-y-2.5 px-4 py-4">
+              {provisionalFormulas().map((f) => (
+                <li key={f.metricKey} className="text-[13px] leading-relaxed">
+                  <span className="font-semibold">{t(`metrics.${f.metricKey}`)}</span>
+                  <span className="block text-ink-secondary">{f.formula}.</span>
+                  <span className="block text-[12px] text-ink-muted">{f.note}</span>
+                </li>
+              ))}
+              <li className="border-t border-line pt-2.5 text-[13px] leading-snug text-ink-muted">
+                {t('profile.provisionalWeights')}
+              </li>
+            </ul>
           </Panel>
-
-          <AthleteContext />
-
-          <BodyCompositionPanel locale={locale} />
-
-          <TrainingFocuses locale={locale} />
-
-          <AthleteNotes locale={locale} />
-
-          <AccountPanel />
-
-          <SyncPanel />
-
-          <CoachSettings locale={locale} />
-
-          <CoachPlanPanel />
-
-          <TeamPanel />
-
-          <CoachPushPanel />
-
-          <BrandingSettings />
 
           {/* Rechtliches gehört an eine Stelle, die man findet, ohne zu
               suchen — und in die Fusszeile der Landeseite. */}
@@ -578,7 +620,7 @@ export function ProfileScreen() {
               </Button>
             </div>
           </Panel>
-
+          </Section>
           {/* Echtgeräte-Prüfmodus (R12.17): bewusst unauffällig, nur für Entwicklung und Abnahme. */}
           <Link to="/profil/pruefmodus" data-testid="profile-devicecheck" className="inline-flex min-h-11 items-center px-1 text-[12px] text-ink-muted">{t('deviceCheck.entry')}</Link>
         </div>

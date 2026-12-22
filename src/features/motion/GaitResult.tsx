@@ -109,9 +109,9 @@ export function GaitResult({ ev, report, profile, previous, speedKmh, onSpeed, s
 
       {/* Wie in der gespeicherten Liste: das Verfahren ist nicht gegen eine Referenz geprüft. */}
       <p className="-mb-2 flex flex-wrap gap-1.5">
-        <span className="rounded-pill bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-warning" data-testid="gait-unvalidated">{t('motionLog.unvalidated')}</span>
+        <span className="rounded-pill bg-warning/10 px-2 py-0.5 text-[12px] font-semibold text-warning" data-testid="gait-unvalidated">{t('motionLog.unvalidated')}</span>
         {ev.source === 'synthetic' && (
-          <span className="rounded-pill bg-surface-sunken px-2 py-0.5 text-[11px] font-semibold text-ink-secondary" data-testid="gait-synthetic">{t('gait.demo.badge')}</span>
+          <span className="rounded-pill bg-surface-sunken px-2 py-0.5 text-[12px] font-semibold text-ink-secondary" data-testid="gait-synthetic">{t('gait.demo.badge')}</span>
         )}
       </p>
 

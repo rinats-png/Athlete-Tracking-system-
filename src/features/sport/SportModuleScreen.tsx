@@ -112,7 +112,7 @@ export function SportModuleScreen() {
                 })}
               </p>
             )}
-            <p className="mt-2 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">
+            <p className="mt-2 max-w-[62ch] text-[13px] leading-snug text-ink-muted">
               {CRITICAL_SPEED_FORMULA} — {CRITICAL_SPEED_SOURCE}
               {domains && <> · {formulaFor('cs_intensity_domains')?.reference}</>}
             </p>
@@ -161,7 +161,7 @@ export function SportModuleScreen() {
               </li>
             )}
           </ul>
-          <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-muted">{t('sportModule.combinedNote')}</p>
+          <p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-muted">{t('sportModule.combinedNote')}</p>
         </Panel>
       )}
 

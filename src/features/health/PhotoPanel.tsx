@@ -90,10 +90,10 @@ export function PhotoPanel() {
           </div>
         ))}
 
-        <p role="note" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="photo-safety">
+        <p role="note" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary" data-testid="photo-safety">
           {t('health.photos.safety')}
         </p>
-        <p className="mt-2 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('health.photos.method')}</p>
+        <p className="mt-2 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.photos.method')}</p>
       </div>
     </Panel>
   )
@@ -141,7 +141,7 @@ export function PhotoPanel() {
             <div key={side}>
               <label className="block text-[13px]">
                 <span className="label-tag">{t(`health.photos.${side}`)}</span>
-                <select value={value} onChange={(e) => set(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-2 text-[16px]">
+                <select value={value} onChange={(e) => set(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-2 text-[16px]">
                   {forPose.map((p) => (
                     <option key={p.id} value={p.id}>
                       {formatDate(p.day, locale)}
@@ -198,7 +198,7 @@ export function PhotoPanel() {
       <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="photo-form">
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
 
         <p className="label-tag mt-3">{t('health.photos.pose')}</p>
@@ -249,7 +249,7 @@ export function PhotoPanel() {
 
         <label className="mt-3 block text-[13px]">
           <span className="label-tag">{t('health.note')}</span>
-          <input type="text" value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="text" value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
 
         <div className="mt-3 flex gap-2">

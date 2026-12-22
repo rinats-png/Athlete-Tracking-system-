@@ -552,6 +552,13 @@ body {
 /* Dunkelgrüne Wertkarte (Vorschau 17B «Dein Ergebnis»): in beiden Themes dunkel. */
 .deep-card {
   --eyebrow-ink: var(--k-deep-accent);
+  /* Schriftrollen auf dunklem Grund: gemeinsame Bausteine (InfoNote, MetricMeta) bleiben lesbar. */
+  --ink: var(--k-deep-ink);
+  --ink-secondary: var(--k-deep-soft);
+  --ink-muted: var(--k-deep-soft);
+  --accent-text: var(--k-deep-accent);
+  --warning: #FFD9A0;
+  --line: rgb(255 255 255 / 0.16);
   background: var(--k-deep);
   color: var(--k-deep-ink);
   border-radius: var(--radius-card);

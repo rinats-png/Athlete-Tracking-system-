@@ -78,7 +78,7 @@ export function MedsPanel() {
             <ul className="divide-y divide-line">{past.map(row)}</ul>
           </>
         )}
-        <p className="mt-3 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('health.meds.noAdvice')}</p>
+        <p className="mt-3 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.meds.noAdvice')}</p>
       </div>
     </Panel>
   )
@@ -127,24 +127,24 @@ export function MedsPanel() {
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="block text-[13px]">
             <span className="label-tag">{t('health.meds.name')}</span>
-            <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
           <label className="block text-[13px]">
             <span className="label-tag">{t('health.meds.dose')}</span>
-            <input value={dose} onChange={(e) => setDose(e.target.value)} placeholder={t('health.meds.dosePlaceholder')} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input value={dose} onChange={(e) => setDose(e.target.value)} placeholder={t('health.meds.dosePlaceholder')} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
           <label className="block text-[13px]">
             <span className="label-tag">{t('health.meds.from')}</span>
-            <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
           <label className="block text-[13px]">
             <span className="label-tag">{t('health.meds.to')}</span>
-            <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
         </div>
         <label className="mt-3 block text-[13px]">
           <span className="label-tag">{t('health.note')}</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <div className="mt-3 flex gap-2">
           <Button type="button" variant="primary" size="sm" disabled={!name.trim()} onClick={save}>

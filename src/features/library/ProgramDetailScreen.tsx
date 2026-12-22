@@ -186,7 +186,7 @@ export function ProgramDetailScreen() {
                 <p className="text-ink-secondary">{bounds(r)}</p>
                 <p className="text-ink-secondary">{t('prog.cutoff')}: {r.quality_cutoff}</p>
                 {r.evidence_note && <p className="mt-1 text-[12px] text-ink-muted" data-testid={`prog-rule-note-${r.rule_id}`}>{r.evidence_note.trim()}</p>}
-                <p className="mt-1 flex flex-wrap gap-1.5 text-[11px]">
+                <p className="mt-1 flex flex-wrap gap-1.5 text-[12px]">
                   <span className="rounded-pill border border-line px-2 py-0.5">{t('plan.evidence.specificity', { level: t(`plan.specificity.${r.evidence_default}`) })}</span>
                   <span className="rounded-pill border border-warning px-2 py-0.5 text-warning">{t('plan.review.unreviewed')}</span>
                   {!r.evidence_refs?.length && <span className="rounded-pill border border-line px-2 py-0.5" data-testid={`prog-rule-nosource-${r.rule_id}`}>{t('prog.noSource')}</span>}

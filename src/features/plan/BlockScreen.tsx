@@ -118,7 +118,7 @@ export function BlockScreen() {
             </Link>
           </p>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.checkNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('block.checkNote')}</p>
       </Panel>
 
       {block.libraryPlanId && !readOnly && <AdjustPanel block={block} />}
@@ -192,7 +192,7 @@ export function BlockScreen() {
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.overrideNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('block.overrideNote')}</p>
       </Panel>
 
       {next && (
@@ -244,7 +244,7 @@ export function BlockScreen() {
           </button>
         </div>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.report.note')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('block.report.note')}</p>
       </Panel>
     </div>
   )

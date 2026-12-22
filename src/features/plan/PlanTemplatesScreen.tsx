@@ -35,7 +35,7 @@ function Off() {
 }
 
 const Chip = ({ children, tone = 'quiet' }: { children: React.ReactNode; tone?: 'quiet' | 'accent' }) => (
-  <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[11px]', tone === 'accent' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>{children}</span>
+  <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[12px]', tone === 'accent' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>{children}</span>
 )
 
 /** Wochenspanne einer Einheit als Text: «Woche 3–6» oder leer, wenn sie den ganzen Block gilt. */
@@ -130,7 +130,7 @@ export function PlanTemplateDetailScreen() {
       <Panel className="mb-4">
         <PanelHeader title={t('tpl.structure')} />
         <ul>{tpl.slots.map((s) => <SlotRow key={s.key} tpl={tpl} slot={s} />)}</ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('tpl.structureNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('tpl.structureNote')}</p>
       </Panel>
       <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
         {t('tpl.fit.cta')}

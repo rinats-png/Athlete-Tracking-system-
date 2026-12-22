@@ -58,7 +58,7 @@ export function WorkoutImportPanel() {
             }}
           />
         </label>
-        <p className="mt-2 text-[11px] text-ink-muted">{t('training.import.formats')}</p>
+        <p className="mt-2 text-[12px] text-ink-muted">{t('training.import.formats')}</p>
         {error && (
           <p className="mt-3 text-[13px] text-warning" role="alert" data-testid="workout-import-error">
             {t('training.import.unreadable')}

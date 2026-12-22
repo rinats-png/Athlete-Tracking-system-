@@ -31,7 +31,7 @@ export function SportAnalysisScreen() {
       <ScreenHeader eyebrow={t('sportAnalysis.eyebrow')} title={t('sportAnalysis.title')} intro={t('sportAnalysis.intro')} />
       {hyrox ? <HyroxPanels b={hyrox} /> : <StartPanel slug="hyrox_simulation" title={t('sportAnalysis.hyrox.title')} body={t('sportAnalysis.hyrox.empty')} />}
       {combat ? <CombatPanel b={combat} /> : <StartPanel slug="combat_rounds" title={t('sportAnalysis.combat.title')} body={t('sportAnalysis.combat.empty')} />}
-      <p className="mb-6 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('sportAnalysis.noNorms')}</p>
+      <p className="mb-6 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('sportAnalysis.noNorms')}</p>
     </>
   )
 }
@@ -61,12 +61,12 @@ function Bars({ values, label, format, highlight }: { values: number[]; label: s
     <div className="flex h-28 items-end gap-1.5" role="img" aria-label={label}>
       {values.map((v, i) => (
         <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-          <span className="readout text-[10px] tabular-nums text-ink-muted">{format(v)}</span>
+          <span className="readout text-[12px] tabular-nums text-ink-muted">{format(v)}</span>
           <div
             className={cn('w-full rounded-t-[3px]', highlight?.(i) ? 'bg-accent' : 'bg-ink-muted/50')}
             style={{ height: `${Math.max(4, ((v - floor) / Math.max(1, max - floor)) * 100)}%` }}
           />
-          <span className="text-[10px] text-ink-muted">{i + 1}</span>
+          <span className="text-[12px] text-ink-muted">{i + 1}</span>
         </div>
       ))}
     </div>
@@ -130,7 +130,7 @@ function HyroxPanels({ b }: { b: HyroxBreakdown }) {
               <div className="mt-1 h-1.5 w-full rounded-pill bg-surface-sunken">
                 <div className={cn('h-full rounded-pill', row.verdict === 'slower' ? 'bg-warning' : 'bg-[var(--series-1)]')} style={{ width: `${Math.min(100, row.sharePct * 3)}%` }} />
               </div>
-              <p className="mt-1 text-[11px] text-ink-muted">
+              <p className="mt-1 text-[12px] text-ink-muted">
                 {t('sportAnalysis.hyrox.share', { pct: formatNumber(row.sharePct, locale, 1) })}
                 {row.ownMedian != null &&
                   ` · ${t('sportAnalysis.hyrox.vsMedian', {
@@ -143,7 +143,7 @@ function HyroxPanels({ b }: { b: HyroxBreakdown }) {
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('sportAnalysis.hyrox.method')}</p>
+        <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">{t('sportAnalysis.hyrox.method')}</p>
       </Panel>
     </>
   )

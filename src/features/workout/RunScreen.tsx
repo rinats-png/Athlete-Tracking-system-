@@ -304,9 +304,9 @@ export function RunScreen() {
             className={cn('mt-2', r.phase !== 'done' && 'kt-ring-lift')}
             controls={<>
               {byHand ? (
-                <button type="button" onClick={() => spec2 && run.setData({ ...data, run: finishSegmentByHand(r, elapsed, spec2) })} aria-label={t('workout.run.segDone')} data-testid="run-seg-done" className={cn(STAGE_BTN, 'kt-at-start size-14', LAND_HIDE)}><span className="flex flex-col items-center text-[11px] leading-none font-semibold"><Flag size={17} aria-hidden /><span className="mt-1">{t('workout.run.segDoneShort')}</span></span></button>
+                <button type="button" onClick={() => spec2 && run.setData({ ...data, run: finishSegmentByHand(r, elapsed, spec2) })} aria-label={t('workout.run.segDone')} data-testid="run-seg-done" className={cn(STAGE_BTN, 'kt-at-start size-14', LAND_HIDE)}><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={17} aria-hidden /><span className="mt-1">{t('workout.run.segDoneShort')}</span></span></button>
               ) : r.phase === 'free' && !paused ? (
-                <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} aria-label={t('workout.run.lap')} data-testid="run-lap" className={cn(STAGE_BTN, 'kt-at-start size-14', LAND_HIDE)}><span className="flex flex-col items-center text-[11px] leading-none font-semibold"><Flag size={17} aria-hidden /><span className="mt-1">{t('workout.run.lap')}</span></span></button>
+                <button type="button" onClick={() => run.setData({ ...data, run: lapRun(r, elapsed) })} aria-label={t('workout.run.lap')} data-testid="run-lap" className={cn(STAGE_BTN, 'kt-at-start size-14', LAND_HIDE)}><span className="flex flex-col items-center text-[12px] leading-none font-semibold"><Flag size={17} aria-hidden /><span className="mt-1">{t('workout.run.lap')}</span></span></button>
               ) : null}
               {r.phase !== 'done' && (
                 <button type="button" onClick={() => (paused ? resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="run-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[4.5rem]', LAND_HIDE)}>

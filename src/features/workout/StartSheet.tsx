@@ -178,7 +178,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                     {paceOffers.test && <button type="button" onClick={() => setText(formatTarget('pace_km', paceOffers.test?.paceSPerKm ?? null))} data-testid="start-sheet-pace-test" className={chip(false)}>{t('startSheet.fromTest', { pace: formatTarget('pace_km', paceOffers.test.paceSPerKm) })}</button>}
                   </div>
                   {paceOffers.test && (
-                    <p className="text-[11px] text-ink-muted" data-testid="start-sheet-pace-why">
+                    <p className="text-[12px] text-ink-muted" data-testid="start-sheet-pace-why">
                       {t('startSheet.testWhy', { test: paceOffers.test.testName, day: `${paceOffers.test.day.slice(8, 10)}.${paceOffers.test.day.slice(5, 7)}.${paceOffers.test.day.slice(0, 4)}` })} {paceOffers.test.group && paceOffers.test.exponent != null && <span data-testid="start-sheet-pace-group">{t('startSheet.riegelGroup', { exp: paceOffers.test.exponent.toFixed(3).replace('.', t('startSheet.decimal')), group: t(`startSheet.riegel.${paceOffers.test.group}`) })} </span>}{source.citation} · {t('plan.evidence.strength', { level: t(`plan.strength.${rule.evidence.strength}`) })} · <span className="font-semibold text-warning" data-testid="start-sheet-pace-review">{rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')}</span>
                     </p>
                   )}

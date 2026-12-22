@@ -182,7 +182,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
       {lead && <div className="mb-7">{lead}</div>}
 
       {overdue.length > 0 && (
-        <Link to="/verlauf/erinnerungen" className="mb-4 flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-md)] border border-warning/40 bg-warning/10 px-4 py-2 text-[13px]">
+        <Link to="/verlauf/erinnerungen" className="mb-4 flex min-h-12 items-center justify-between gap-3 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-4 py-2 text-[13px]">
           <span>{t('overview.overdue', { count: overdue.length })}</span>
           <ArrowRight size={16} aria-hidden />
         </Link>
@@ -309,7 +309,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
                   <Link to={`/ergebnis/${result.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
                     <span className="min-w-0">
                       <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
-                      <span className="block text-[11px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
+                      <span className="block text-[12px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
                       <OutdatedMark result={result} />
                     </span>
                     <span className={cn('readout shrink-0 text-[16px]')}>{formatResultValue(result, locale)}</span>

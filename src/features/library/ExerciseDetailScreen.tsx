@@ -119,7 +119,7 @@ export function ExerciseDetailScreen() {
             <div data-testid="ex-sport-transfer">
               <span className="label-tag">{t('lib.sportTransfer')}</span>
               <ul className="mt-1 flex flex-wrap gap-1.5">{x.sportTransfer.sports.map((s) => <li key={s} className="rounded-pill border border-line px-2.5 py-0.5 text-[12px]">{t(`lib.sportCode.${s}`)}</li>)}</ul>
-              <p className="mt-1 text-[11px] text-ink-muted">{t('plan.evidence.specificity', { level: t(`plan.specificity.${x.sportTransfer.evidence}`) })} · {t('plan.review.unreviewed')} · {t('lib.sportTransferNote')}</p>
+              <p className="mt-1 text-[12px] text-ink-muted">{t('plan.evidence.specificity', { level: t(`plan.specificity.${x.sportTransfer.evidence}`) })} · {t('plan.review.unreviewed')} · {t('lib.sportTransferNote')}</p>
             </div>
           )}
           <p className="text-[13px] text-ink-secondary"><span className="label-tag">{t('lib.sportsNote')}</span><br />{x.sportsNote}</p>

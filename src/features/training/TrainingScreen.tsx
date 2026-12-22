@@ -240,7 +240,7 @@ export function TrainingScreen() {
 
           <Panel>
             <div className="px-4 py-3">
-              <p className="text-[12px] leading-relaxed text-ink-secondary">{t('training.diaryLink.why')}</p>
+              <p className="text-[13px] leading-snug text-ink-secondary">{t('training.diaryLink.why')}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button asChild variant="outline" size="sm">
                   <Link to="/tagebuch">
