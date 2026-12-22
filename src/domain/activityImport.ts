@@ -255,9 +255,8 @@ const reread = (a: ParsedActivity, b: ParsedActivity) => {
   // Gerätedateien tragen den Startzeitpunkt auf die Sekunde: gleicher Schlüssel heisst gleiche Datei.
   if (a.source === 'gpx' || a.source === 'tcx' || a.source === 'fit') return true
   if (b.distanceM == null) return false
-  // Leer gespeichert wurde, was falsch gelesen über 1000 km lag. Ohne Uhrzeit (Start um 0 Uhr) kann
-  // es aber eine andere Einheit desselben Tags sein: dann lieber doppelt als verloren.
-  if (a.distanceM == null) return b.hour !== 0 && b.distanceM >= 1000
+  // Ohne gespeicherte Strecke lässt sich nicht belegen, dass es dieselbe Einheit ist: lieber doppelt als verloren.
+  if (a.distanceM == null) return false
   const [small, big] = [a.distanceM, b.distanceM].sort((x, y) => x - y)
   return small > 0 && Math.abs(big / 1000 - small) <= 1
 }
