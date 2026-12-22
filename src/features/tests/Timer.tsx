@@ -19,7 +19,7 @@ import { playEndSignal, prepareEndSignal } from '@/lib/endSignal'
  * Ohne beides läuft man an einem abgeschalteten Telefon vorbei zu weit — und
  * merkt es nicht.
  */
-export function Timer({ seconds }: { seconds: number }) {
+export function Timer({ seconds, locked = false }: { seconds: number; locked?: boolean }) {
   const { t } = useTranslation()
   const [remaining, setRemaining] = useState(seconds)
   const [running, setRunning] = useState(false)
@@ -75,6 +75,11 @@ export function Timer({ seconds }: { seconds: number }) {
   }, [seconds])
 
   const done = remaining <= 0
+
+  // Wird die Bestätigung zurückgenommen, hält die Uhr an.
+  useEffect(() => {
+    if (locked) setRunning(false)
+  }, [locked])
 
   /**
    * Der Ring: der Umfang als Strichmuster, der Rest als Versatz. Damit
@@ -136,7 +141,7 @@ export function Timer({ seconds }: { seconds: number }) {
             {t('tests.pause')}
           </Button>
         ) : (
-          <Button variant="primary" size="sm" onClick={start} disabled={done}>
+          <Button variant="primary" size="sm" onClick={start} disabled={done || locked}>
             <Play size={14} aria-hidden />
             {t('tests.start')}
           </Button>

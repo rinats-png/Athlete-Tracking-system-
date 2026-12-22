@@ -6252,5 +6252,31 @@
         "percent": "{{v}} %"
       }
     }
+  },
+  "prep": {
+    "title": "Antes del test",
+    "purpose": "Objetivo",
+    "material": "Material",
+    "duration": "Duración",
+    "instructions": "Instrucciones",
+    "suitability": "Aptitud",
+    "abort": "Cuándo parar",
+    "context": "Comparación",
+    "notStored": "no registrado",
+    "suitabilityNote": "KYDON no comprueba si este test es adecuado para ti. Aviso general, no es consejo médico.",
+    "compare": "Se puede comparar con: {{groups}}",
+    "selfNoReference": "Solo comparación contigo: no hay ningún grupo de referencia registrado para este test.",
+    "selfNoMatch": "Solo comparación contigo: ningún grupo registrado encaja con tu perfil.",
+    "profileMissing": "Sin sexo y fecha de nacimiento en el perfil hay menos grupos de referencia disponibles.",
+    "measuredQuestion": "¿Ya lo has medido?",
+    "measuredHint": "Introduce el resultado con la fecha de medición y el protocolo.",
+    "enterExisting": "Introducir un resultado existente",
+    "lastMeasured": "Última medición el {{date}} · {{protocol}}",
+    "noProtocol": "sin protocolo indicado",
+    "confirm": "Este test llega al límite del rendimiento. He leído cuándo parar, hoy me siento en condiciones y pararé si noto molestias.",
+    "confirmNeeded": "No empieces sin confirmar. Puedes introducir un resultado que ya tengas.",
+    "confirmed": "Confirmado: puedes empezar.",
+    "cameraEstimate": "El recuento con cámara es una estimación y no se ha verificado con un recuento en vídeo. Revisa el número después de cada serie.",
+    "cameraManual": "Sin cámara: crea tu entrenamiento y anótalo a mano"
   }
 }

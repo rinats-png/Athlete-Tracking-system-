@@ -6252,5 +6252,31 @@
         "percent": "{{v}}%"
       }
     }
+  },
+  "prep": {
+    "title": "Voor de test",
+    "purpose": "Doel",
+    "material": "Materiaal",
+    "duration": "Duur",
+    "instructions": "Instructie",
+    "suitability": "Geschiktheid",
+    "abort": "Wanneer stoppen",
+    "context": "Vergelijking",
+    "notStored": "niet vastgelegd",
+    "suitabilityNote": "KYDON controleert niet of deze test geschikt voor je is. Algemene opmerking, geen medisch advies.",
+    "compare": "Te vergelijken met: {{groups}}",
+    "selfNoReference": "Alleen vergelijking met jezelf: voor deze test is geen vergelijkingsgroep vastgelegd.",
+    "selfNoMatch": "Alleen vergelijking met jezelf: geen vastgelegde groep past bij je profiel.",
+    "profileMissing": "Zonder geslacht en geboortedatum in je profiel zijn er minder vergelijkingsgroepen.",
+    "measuredQuestion": "Al gemeten?",
+    "measuredHint": "Voer het resultaat in met meetdatum en protocol.",
+    "enterExisting": "Bestaand resultaat invoeren",
+    "lastMeasured": "Laatst gemeten op {{date}} · {{protocol}}",
+    "noProtocol": "geen protocol vermeld",
+    "confirm": "Deze test gaat tot de grens van je prestatie. Ik heb gelezen wanneer ik moet stoppen, voel me vandaag fit genoeg en stop bij klachten.",
+    "confirmNeeded": "Start niet zonder bevestiging. Een resultaat dat je al hebt, kun je toch invoeren.",
+    "confirmed": "Bevestigd – je kunt starten.",
+    "cameraEstimate": "De cameratelling is een schatting en niet getoetst aan een videotelling. Controleer het aantal na elke set.",
+    "cameraManual": "Zonder camera: stel zelf een training samen en leg die met de hand vast"
   }
 }
