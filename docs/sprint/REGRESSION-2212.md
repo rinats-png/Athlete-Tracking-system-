@@ -1,6 +1,6 @@
 # Regression 22.12.: Zweig `cloud/regression-2212`
 
-**Zwischenstand 17:35 UTC.** Läufe 1 und 2 sind ausgewertet, Lauf 3 läuft. Nichts ist damit abgenommen.
+**Zwischenstand 18:50 UTC.** Läufe 1 und 2 sind ausgewertet; von Lauf 3 ist phone fertig, getrennte Viewports, desktop, tablet und Querformat folgen. Nichts ist damit abgenommen.
 
 | Lauf | geprüfter Stand | Zustand |
 |---|---|---|
@@ -11,11 +11,26 @@
 Statische Prüfungen auf `54f13c3`: lint, security, sieben Sprachdateien, Referenzbasis (175 Einträge) und Prüfbau grün;
 `npm audit` 4 moderate.
 
-## Lauf 3, Stand 17:31 UTC: phone 1117 von 3948 Fällen
+## Lauf 3 (`54f13c3`), phone: 3912 bestanden, 17 rot, 19 ausgelassen (91 min)
 
-| Fall | Ursache | Einordnung |
-|---|---|---|
-| `a11y-axe.spec.ts`, 8 Fälle (Athlet und Trainer, hell) | Karte «Nächster Test»: Begründungstext mit 75 % Deckkraft auf dem neuen Akzentgrün (`fdecc9a`, zusammengeführt mit `609b11a`) | **echter Fehler** (Kontrast); Korrektur folgt mit Nachprüfung |
+Vergleich gegen Lauf 1 (`87e91cd`: 3650 / 7 / 19, 3676 Fälle). Zuordnung durch Einzelläufe auf `5b2f604`, `f4b3875`, `b76c2b1`.
+
+| Fall | neu durch | Einordnung | Stand |
+|---|---|---|---|
+| `a11y-axe` (8 Fälle, hell) | `609b11a` (Design 17B, `fdecc9a`) | **echter Fehler**: Kontrast, Karte «Nächster Test» | behoben; 2 der 8 Fälle am neuen Bau grün |
+| `security.spec.ts:147` | `581bd2b` (gestufte Bewertung) | Projektregel verletzt: Literaturlink ohne `noopener` (`noreferrer` allein schützt im Browser bereits) | behoben; grün |
+| `fuelNav.spec.ts:28` | `609b11a` (Leiste mit vier Bereichen) | Prüffall veraltet | behoben; grün |
+| `planTorAblauf.spec.ts:82`, `:141` | `b76c2b1` (Messvarianten) | Prüffall veraltet: Griffkraft mit 18/19 Jahren ist nur noch Orientierung, die Lücke des Testbestands entsteht nicht mehr | **offen**: Testbestand braucht eine andere belegte Referenz |
+| `umbau-coach-reste.spec.ts:86` | `b76c2b1` | wie oben: kein Referenzstempel | **offen** |
+| `umbau-maengel.spec.ts:240` (M7) | `b76c2b1` | wie oben: keine Zielstufe | **offen** |
+| `loading.spec.ts:48`, `:61` | `5f128ea` (Netz wird ohne eingeordnete Achse nicht gezeichnet), zusammen mit dem Demobestand ohne belegte Achse | Prüffall bzw. Demobestand veraltet | **offen** |
+| `r12BandWorker.spec.ts:96` | schon in Lauf 1 | Umgebung (Platzhalter-Backend) | unverändert |
+
+Die Einordnung «veraltet» bei `b76c2b1` stützt sich auf die Zusammenführungsnachricht («Griffkraft-Referenzen an die
+Körperhaltung gebunden, 18–19 Orientierung») und den Zuschnitt der Testbestände; fachlich gegengeprüft ist sie nicht.
+
+Aus Lauf 1 auf `54f13c3` grün: `advantage:65`, `handover`, `r12Performance`, `r12Belastung`, Pixel-Ablauf. Die vorab
+gemeldeten Fälle `umbau-maengel:307`, `:354` und `calendarFeed:216` waren in diesem Lauf nicht rot.
 
 ## Speichertrend `r12Belastung.spec.ts:543`: geklärt, kein Leck
 
@@ -104,6 +119,8 @@ Demobestand angepasst wird oder die Demo diese Fläche ohne Rangfolge zeigt. Der
 
 - `tests/handover.spec.ts`, `tests/r12Performance.spec.ts`, `tests/r12-ablauf-rest.spec.ts`
 - `scripts/pixel/lib/ablauf.mjs`
+- `tests/fuelNav.spec.ts`
+- `src/components/signature/NextTestCard.tsx` (volle Deckkraft des Begründungstextes), `src/features/shared/DevelopmentBlock.tsx` (`noopener`)
 
 `src/lib/supabase` und `src/domain/sync*` wurden nicht geändert.
 
