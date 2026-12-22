@@ -197,7 +197,9 @@ export function durabilitySeries(points: DurabilityPoint[], source: DurabilitySo
   // Der Abfall über fünf Runden ist von Natur aus grösser als über drei:
   // die Reihe führt nur Messungen mit der Rundenzahl der jüngsten.
   const own = points.filter((p) => p.source === source)
-  const pts = own.filter((p) => p.rounds === own.at(-1)?.rounds)
+  // Je Tag eine Messung, wie in `change.ts`: Wiederholungen am selben Tag sind
+  // weder eigene Schwankung noch ein zweiter Trendpunkt.
+  const pts = [...new Map(own.filter((p) => p.rounds === own.at(-1)?.rounds).map((p) => [p.day, p])).values()]
   const latestValue = pts.at(-1)?.retentionPct ?? null
   const latest = buildMetric(
     { key: `durability_${source}`, algorithm: DURABILITY_ALGORITHM, algorithmVersion: DURABILITY_VERSION, unit: '%', minSample: 1, targetSample: 6 },

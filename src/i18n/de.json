@@ -1359,7 +1359,7 @@
       "trendMeta": "7-Tage-Mittel gegen die 7 davor",
       "trendNeeds": "braucht je 3 Wägungen in zwei Wochen",
       "ratio": "Belastungsverhältnis {{ratio}} (7 zu 28 Tage)",
-      "ratioNeeds": "Verhältnis ab 28 Tagen Aufzeichnung mit 14 erfassten Tagen",
+      "ratioNeeds": "Verhältnis ab 14 erfassten Tagen in 28 Tagen, mit Einträgen in jeder der vier Wochen",
       "completeness": "{{pct}} % der letzten 14 Tage erfasst",
       "noJudgement": "Nichts hier ist eine Empfehlung."
     },

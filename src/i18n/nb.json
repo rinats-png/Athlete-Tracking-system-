@@ -1359,7 +1359,7 @@
       "trendMeta": "7-dagers snitt mot de 7 før",
       "trendNeeds": "krever 3 veiinger i hver av to uker",
       "ratio": "Belastningsforhold {{ratio}} (7 mot 28 dager)",
-      "ratioNeeds": "forhold etter 28 dagers registrering med 14 registrerte dager",
+      "ratioNeeds": "forhold fra 14 registrerte dager på 28 dager, med registreringer i hver av de fire ukene",
       "completeness": "{{pct}} % av de siste 14 dagene registrert",
       "noJudgement": "Ingenting her er en anbefaling."
     },

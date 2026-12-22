@@ -108,7 +108,7 @@ test.describe("Kampfausdauer", () => {
   test("der SWFT zählt genauso und wird als Grundlage benannt", () => {
     const score = fightEnduranceScore([
       res("special_wrestling_fitness_test", { swft_index: 10 }),
-      res("fatigue_circuit_4x30s", { fatigue_index_percent: 12 }),
+      { ...res("fatigue_circuit_4x30s", { fatigue_index_percent: 12 }), deriveVersion: "2026.12.2" },
     ]);
     expect(score!.basis[0]).toBe("special_wrestling_fitness_test");
   });

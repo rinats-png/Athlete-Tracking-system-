@@ -110,10 +110,11 @@ test.describe('Rechnung, geprüft gegen den Testbericht v4.0.0', () => {
       entry(new Date(Date.UTC(2026, 0, from + i)).toISOString().slice(0, 10), { sessions: [session(60, 5)] }))
     // Zwei Wochen lückenlos: die zwei Wochen davor sind nicht beobachtet, nicht trainingsfrei.
     expect(acuteChronic(days(14, 15), '2026-01-28')).toBeNull()
-    // Erster Eintrag am ersten Tag des Fensters, dazwischen Ruhetage ohne Eintrag.
-    expect(acuteChronic([...days(1, 1), ...days(14, 15)], '2026-01-28')).not.toBeNull()
-    // Ältere Einträge belegen die Aufzeichnung ebenso.
-    expect(acuteChronic([...days(1, -20), ...days(14, 15)], '2026-01-28')).not.toBeNull()
+    // Jede Woche beobachtet: einzelne Tage ohne Eintrag sind Ruhetage.
+    expect(acuteChronic([...days(1, 1), ...days(1, 8), ...days(14, 15)], '2026-01-28')).not.toBeNull()
+    // Ein alter Eintrag und eine lange Pause sind keine Aufzeichnung.
+    expect(acuteChronic([...days(1, -90), ...days(14, 15)], '2026-01-28')).toBeNull()
+    expect(acuteChronic([...days(1, 1), ...days(14, 15)], '2026-01-28')).toBeNull()
   })
 
   test('Vollständigkeit: Check-in-Grafiken!M13 = 0,9643 bei einer Lücke in 28 Tagen', () => {

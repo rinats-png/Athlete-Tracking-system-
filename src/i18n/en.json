@@ -1359,7 +1359,7 @@
       "trendMeta": "7-day mean vs the 7 before",
       "trendNeeds": "needs 3 weigh-ins in each of two weeks",
       "ratio": "Load ratio {{ratio}} (7 vs 28 days)",
-      "ratioNeeds": "ratio after 28 days of records with 14 recorded days",
+      "ratioNeeds": "ratio from 14 recorded days in 28 days, with entries in each of the four weeks",
       "completeness": "{{pct}} % of the last 14 days recorded",
       "noJudgement": "Nothing here is a recommendation."
     },

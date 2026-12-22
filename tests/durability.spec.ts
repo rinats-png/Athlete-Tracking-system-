@@ -158,3 +158,11 @@ test.describe('Im Bildschirm', () => {
     await expect(panel.getByRole('link', { name: /Ermüdungszirkel/ })).toBeVisible()
   })
 })
+
+test('Wiederholungen am selben Tag sind weder Streuung noch Trend', () => {
+  const at = (third: number, offset: number, i: number) => ({ ...result('combat_rounds', { round1Actions: 40, round2Actions: 36, round3Actions: third / 5 }, offset, {}, 100), id: `same-${i}` })
+  const pts = durabilityPoints([at(180, -30, 1), at(150, -30, 2), at(180, -30, 3), at(150, -30, 4), at(170, -2, 5), at(169, -1, 6)])
+  const series = durabilitySeries(pts, pts[0].source)
+  expect(series.points.map((p) => p.day)).toEqual([day(-30), day(-2), day(-1)])
+  expect(series.verdict).toBe('unknown')
+})
