@@ -112,6 +112,17 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
       const next = begin(data ?? undefined)
       if (next) writeActiveWorkout(next)
     },
+    /**
+     * Die eigene laufende Einheit auf eine andere umhängen (Wechsel im Player,
+     * solange nichts abgehakt ist): die Startzeit bleibt, der Zwischenstand
+     * gehört danach der neuen.
+     */
+    retarget: (next: { path: string; title: string; plannedMin: number | null; data: unknown }) => {
+      const cur = readActiveWorkout()
+      if (!cur || !owns(cur)) return
+      const { plannedMin: _old, ...rest } = cur
+      writeActiveWorkout(touchWorkout({ ...rest, path: next.path, title: next.title.slice(0, 80), restEnd: null, data: next.data, ...(validPlannedMin(next.plannedMin) ? { plannedMin: next.plannedMin } : {}) }, Date.now()))
+    },
     /** Zwischenstand ersetzen; `activity: false` für Automatik (Standortpunkt ohne Strecke, Phasenwechsel nach Zeit). */
     setData: (data: unknown, opts?: { activity?: boolean }) => patch((w) => ({ ...w, data }), opts?.activity ?? true),
     /** Den Start vorziehen (Phase überspringen): die Uhr rechnet nur aus Start und Pausen. */

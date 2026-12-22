@@ -19,4 +19,4 @@
 | `umbau/sp-maengel` 9eba34f4 | inhaltlich enthalten (Probe-Zusammenführung: nur Reihenfolge-Unterschiede in geprüften Dateien) |
 | `umbau/sp-a11y` 6d301e8e | noch offen, wird eingefügt; hebt nebenbei die Paketsperrdatei an |
 | `cloud/wip-abnahme-p0` und `-2` | gleicher Dateiinhalt; es gilt `-2`, nichts überschrieben |
-| lokaler Stand df35fa17 | **nicht im Repository.** Neuer als b0d45705; bitte als `cloud/wip-p0sync-2` pushen |
+| lokaler Stand df35fa17 | nicht im Repository; nach dem Protokoll dieselben Themen und Dateien wie b0d45705, Einzelheiten in `DF35FA17.md` |

@@ -17,3 +17,14 @@
 4. Zusätzlich: Löschmarkierungen samt Synchronisation; Dublettenschutz; idempotente Wiederholungen; unterbrechungssichere Synchronisation; Offline-Warteschlange; verständliche Sync-Anzeige; eindeutige Benutzer-/Besitzerzuordnung; korrekter Umgang mit Trainer- und Athletendaten; Schutz historischer Leistungsbewertungen.
 5. Verbindliche Realprüfung: Mock-Tests reichen für die Abnahme nicht. Vorbereiteten isolierten Rootless-Docker-Daemon nutzen, lokalen echten Supabase-Teststack einrichten (sofern technisch verfügbar), keine Verbindung zur Produktionsdatenbank. Mehrere unabhängige Browserkontexte, synthetische Konten: gleichzeitige Änderungen auf zwei Geräten; mehrtägiger Offlinebetrieb (simuliert); Verbindungsabbrüche beim Schreiben; konkurrierende Änderungen desselben Messwerts; Löschung auf einem Gerät während das andere offline ist; Restore alter Sicherungen; zwei aktive Trainingspläne; mehrfache Wiederholungen; unterschiedliche Gerätezeiten; Benutzerwechsel; fehlende Berechtigungen; Trennung der Konten; RLS. Nach jedem Szenario die tatsächlich gespeicherten Daten aller Geräte und der Datenbank prüfen. Keine Abnahme der Synchronisation, solange nur Mock-Tests vorliegen.
 Übrige Entwicklung und Recherche parallel uneingeschränkt weiter.
+
+## Nachsteuerung 22.12.2026, 16:00
+
+Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Kurzfassung:
+
+- **Judo (SJFT):** Junioren bis einschliesslich 21, Senioren über 21 Jahren, nach DOI 10.3390/sports7080194; Wettkampfklassen davon unabhängig.
+- **Messvarianten:** untersuchte Varianten anbieten (Griffkraft sitzend/stehend, Squat Jump 2/3 s, Schlagkraft nach Schlagart/Seite/Gerät, Sprungverfahren, Klimmzug-Griffe); bevorzugt die mit belastbarer Referenz; nichts vermischen; alte Messwerte behalten ihr Protokoll.
+- **MediaPipe-Hinweis** freigegeben. **Formvorhersage:** breites Band bleibt, Unsicherheit verständlich zeigen.
+- **Rolle «Beides»:** eigenes Profil vollständig vom Teambestand getrennt. Der bezahlte Trainertarif enthält die persönlichen Athleten-Pro-Funktionen; kein zweites Abonnement, kein Athletenplatz.
+- **Wissenschaft:** zweite Recherchewelle (Gruppen A–D); rund 37 Tests sind keine Obergrenze. Eigene Referenzdatenbank nur als Konzept, keine Erhebung ohne gesonderte Freigabe.
+- **Betrieb:** Rechenlast auf getrennte Cloud-Sitzungen verteilen; stabile Pakete unabhängig abnehmen; Design jetzt vollständig umsetzen (17B und Produktvorschauen verbindlich).

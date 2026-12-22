@@ -1,4 +1,4 @@
-import { exportPlan } from '@/domain/planFile'
+import { exportPlan, planFileLosses } from '@/domain/planFile'
 import type { StoredPlanTemplate, StoredTrainingBlock } from '@/lib/store/localStore'
 
 /**
@@ -19,12 +19,13 @@ const totalChars = (list: StoredPlanTemplate[]) => list.reduce((n, t) => n + t.v
 
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
 
-export type SaveResult = { ok: true; list: StoredPlanTemplate[]; version: number } | { ok: false; error: 'no_name' | 'no_sessions' | 'too_many' | 'too_big' }
+export type SaveResult = { ok: true; list: StoredPlanTemplate[]; version: number } | { ok: false; error: 'no_name' | 'no_sessions' | 'not_representable' | 'too_many' | 'too_big' }
 
 export function saveAsTemplate(list: StoredPlanTemplate[], block: StoredTrainingBlock, name: string, newId: () => string, now: string): SaveResult {
   const clean = name.trim().slice(0, 60)
   if (!clean) return { ok: false, error: 'no_name' }
   if (!block.sessions.some((s) => !s.removed)) return { ok: false, error: 'no_sessions' }
+  if (planFileLosses(block).length > 0) return { ok: false, error: 'not_representable' }
   const content = exportPlan({ ...block, name: clean })
   if (content.length > MAX_CONTENT_CHARS) return { ok: false, error: 'too_big' }
   const existing = list.find((t) => same(t.name, clean))

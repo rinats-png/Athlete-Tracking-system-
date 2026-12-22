@@ -8,7 +8,7 @@ import { getTest } from '@/data/testCatalog'
 import { gapKey } from '@/domain/meaning'
 import { assessPerformance, type ComparisonKey, type ComparisonOption, type PerformanceAssessment } from '@/domain/performanceAssessment'
 import { intervalFor } from '@/domain/reminders'
-import { BenchmarkLine } from '@/features/shared/BenchmarkLine'
+import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { useLocale } from '@/features/shared/useLocale'
@@ -212,7 +212,7 @@ function OtherComparison({ option }: { option: ComparisonOption }) {
   return (
     <>
       <ul className="-mx-4">
-        <BenchmarkLine comparison={option.reference!} />
+        <BenchmarkRow comparison={option.reference!} />
       </ul>
       <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">{t('development.otherNote')}</p>
     </>

@@ -7,6 +7,29 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12., 16:35 — Nachsteuerung und neue Fehler im Abgleich
+
+Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/sprint/SITZUNGEN.md`.
+
+| Was | Wartet auf |
+|---|---|
+| 15 neue Fehler im Abgleich (F1–F4 in der Browserprüfung, Nr. 1–11 in `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`), davon 1 kritisch: Löschen während eines laufenden Abgleichs; Szenario 21 (Kontowechsel) rot | Entwicklung (läuft), danach neue unabhängige Prüfung und voller Echtlauf |
+| Versuchstabelle überschreibt bei zusammengesetzten Tests ein Pflichtfeld (P0) | Entwicklung (läuft) |
+| Rolle «Beides»: Trennung vom Teambestand und Pro-Funktionen im Trainertarif entschieden, noch nicht gebaut; rechtliche Prüfung bleibt nötig | Sitzung Supabase |
+| Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
+| Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
+
+## Stand 22.12. — Audit Training (Zweig `cloud/p1-training`)
+
+T1–T11 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `tests/trainingAudit.spec.ts`.
+
+| Was | Wartet auf |
+|---|---|
+| Bibliothekspläne lassen sich nicht exportieren, als Vorlage speichern oder zuweisen (abgelehnt mit Begründung): die Plandatei kennt weder Konditionsteile noch Zeit/Strecke, Pause und RPE. Dateiformat erweitern? | Entwicklung (läuft) |
+| Früher aus Bibliotheksplänen gespeicherte Vorlagen und offene Zuweisungen bleiben verfälscht (neu anlegen bzw. zurückziehen) | Entwurf (Sitzung Training, läuft) |
+| Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
+| T12 (zweites «Rückgängig»), T13 (freie Ausdauer als «Kraft») und die Lücken F1–F5 aus dem Audit | Entwicklung |
+
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 
 | Was | Wartet auf |
@@ -15,7 +38,16 @@ Stand: 22. Dezember 2026
 | Abgleich gegen echtes Supabase (lokaler Stack) | Entwicklung (läuft) |
 | `npm audit`: Zweig `sp-a11y` senkt auf 4 mittlere Befunde (wird eingefügt) | Entwicklung (läuft) |
 | 12 Entscheidungen in `docs/sprint/ENTSCHEIDUNGEN-OFFEN.md` | Betreiber |
-| Zeitpläne (Berichte, Monatslauf) sind angelegt, aber noch nie ausgelöst worden | erster Lauf |
+| Zeitpläne: Bericht 16:00 ausgelöst; täglicher Plan und Monatslauf (erstmals 03.01.) noch nicht | erster Lauf |
+## Stand 22.12. — Gruppen und grosse Teams (AP-12, AP-18)
+
+Gebaut, nicht unabhängig abgenommen: Suche und Sportartfilter in den Trainerlisten, Blättern, Gruppenbericht je Sportart, richtiger Testtag bei zwei Terminen am selben Datum. Prüffälle `tests/gruppen-ui.spec.ts`. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Benannte Gruppen und Vereinsverwaltung: nur Entwurf (`docs/sprint/OFFEN-VEREINE.md`) | Betreiber |
+| 250 Athleten auf gedrosseltem Gerät: Tippen im Testtag und Gruppentest noch rund 0,2 s je Zeichen (Speichern des ganzen Bestands, Seitenaufbau) | eigener Auftrag |
+| Zwölf Wochen Nutzung, Offline-Kaltstart und Wiederanmeldung über die Oberfläche (Rest von AP-18) | eigener Auftrag |
 ## Stand 22.12. — Quellentexte bereinigt
 
 Unbelegte Zahlenanker und überholte Aussagen entfernt. Was eine Entscheidung braucht: [sprint/OFFEN-PROTOKOLLE.md](sprint/OFFEN-PROTOKOLLE.md).
@@ -52,6 +84,17 @@ Gebaut: Sprung, Sprint/Agilität und gemessene VO₂max fragen nach dem Messverf
 |---|---|
 | Illinois mit Protokoll v1.0 und «Lichtschranke»: Vorgabe oder Wahl ist nicht unterscheidbar, gilt als unbekannt, bis jemand es bestätigt | Nutzer |
 | CSV-Import kennt keine Spalte für das Messverfahren, importierte Werte sind «ohne Angabe» | eigener Auftrag |
+## Stand 22.12. — Widersprüche der Anleitungen
+
+Die eindeutigen Fälle sind berichtigt, die übrigen gelistet in [sprint/PROTOKOLL-WIDERSPRUECHE.md](sprint/PROTOKOLL-WIDERSPRUECHE.md). Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Versuchstabelle überschreibt bei zusammengesetzten Tests (RSA, 3/5/10RM, Kraftausdauer 4×30 s u. a.) das erste Pflichtfeld | Entscheidung, dann eigener Auftrag |
+| Squat Jump (2 und 3 s), Griffkraft (sitzend/stehend), Schlagkraft nach Schlagart, Ausfallschritt-Zeit: als getrennte Varianten entschieden (22.12., 16:00) | Entwicklung (Sitzung Referenzen, läuft) |
+| Versuchstabelle behoben; früher mit Tabelle gespeicherte Ergebnisse der 14 Tests können ein falsches Feld tragen. Hinweis am Ergebnis in der App? | Nutzer |
+| Squat Jump (2 oder 3 s), Griffkraft (Pause, Dauer, Stellung), Ausfallschritt-Zeit, Schlagkraft ohne Schlagart | Fachentscheidung, neue Protokollfassung |
+
 ## Stand 22.12. — Speicher der Videoanalyse
 
 Behoben: die WebGL-Nummern der Erkennung werden wiederverwendet (`docs/r12/performance.md` §13). Offen:
@@ -59,7 +102,6 @@ Behoben: die WebGL-Nummern der Erkennung werden wiederverwendet (`docs/r12/perfo
 | Was | Wartet auf |
 |---|---|
 | Schon geladene Geräte behalten das alte Ladeskript im Zwischenspeicher «pose» (B2) | Entscheidung Koordinator |
-| Vermerk «geändert» zu MediaPipe auch in `public/third-party-notices.txt` (steht bisher nur in der geänderten Datei) | Freigabe (Rechtstext) |
 
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 

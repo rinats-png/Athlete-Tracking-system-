@@ -27,8 +27,8 @@ import { comparableByProtocol } from '@/domain/protocolRevision'
  *
  * VERÄNDERUNG nur gegen die eigene Streuung, wie überall (§19 Regel 7): Es
  * gibt keinen veröffentlichten Messfehler für diese Quotienten. Die
- * Schwelle kommt aus den eigenen früheren Werten (typischer Fehler aus
- * aufeinanderfolgenden Differenzen, × 1,96·√2), mit einer Untergrenze von
+ * Schwelle kommt aus den eigenen früheren Werten (`detectionLimit` in
+ * change.ts), mit einer Untergrenze von
  * DURABILITY_MIN_CHANGE_PP Prozentpunkten. Diese Untergrenze ist gesetzt,
  * nicht belegt — sie steht deshalb als vorläufig im Formelregister.
  */

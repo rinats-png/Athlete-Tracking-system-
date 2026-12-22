@@ -657,7 +657,23 @@
       "done_one": "{{count}} atleet toegevoegd.",
       "done_other": "{{count}} atleten toegevoegd."
     },
-    "importTarget": "Importeren voor"
+    "importTarget": "Importeren voor",
+    "filter": {
+      "search": "Atleten zoeken",
+      "sport": "Sport",
+      "allSports": "Alle sporten",
+      "noSport": "Zonder sport",
+      "shown": "{{shown}} van {{total}} getoond",
+      "none": "Niemand past bij de zoekopdracht.",
+      "more": "Nog {{count}} tonen",
+      "onlyShown": "Alleen getoonde kiezen",
+      "removeShown": "Getoonde afvinken",
+      "showNames": "Namen tonen",
+      "hideNames": "Namen verbergen",
+      "people_one": "{{count}} persoon",
+      "people_other": "{{count}} personen",
+      "mixedAxes": "De selectie bevat verschillende sporten: vergeleken wordt op de algemene assen."
+    }
   },
   "profile": {
     "title": "Profiel",
@@ -1089,7 +1105,12 @@
     "targetLineClose": "Voor “{{level}}” vereist deze referentie {{value}}. Het verschil met jouw waarde is kleiner dan de weergegeven nauwkeurigheid.",
     "ageRecalculated": "{{metric}}: opnieuw berekend met de leeftijd op de meetdatum ({{age}} jaar). Opgeslagen is {{value}}.",
     "ageAdded": "{{metric}}: berekend met de leeftijd op de meetdatum ({{age}} jaar). Bij het opslaan was er geen waarde.",
-    "ageNoEstimate": "{{metric}}: voor de leeftijd op de meetdatum ({{age}} jaar) is er geen schatting. Opgeslagen is {{value}}."
+    "ageNoEstimate": "{{metric}}: voor de leeftijd op de meetdatum ({{age}} jaar) is er geen schatting. Opgeslagen is {{value}}.",
+    "percentFromMean": "{{percent}} % ten opzichte van het groepsgemiddelde",
+    "rangeAbove": "boven percentiel {{percentile}}",
+    "rangeBelow": "onder percentiel {{percentile}}",
+    "rangeBetween": "tussen percentiel {{from}} en {{to}}",
+    "readByAi": "Waarden twee keer door een AI uit de bron gelezen, nog niet door een vakpersoon gecontroleerd."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -1152,7 +1173,7 @@
     "meanSd": "gemiddelde {{mean}} ± {{sd}}",
     "bands": "Banden: {{bands}}",
     "anchor": "Ankerwaarde {{anchor}}",
-    "percentiles": "P10–P99: {{values}}",
+    "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
     "nUnknown": "n onbekend",
     "qualityHint": {
@@ -1993,7 +2014,7 @@
       "largestShare": "Grootste tijdsaandeel: {{station}} — een beschrijving, nog geen bevinding.",
       "share": "{{pct}} % van de totale tijd",
       "vsMedian": "je mediaan {{median}}, {{delta}} %",
-      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (minstens 3 %)."
+      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (minstens 3 %). Deze drempel is een keuze van de app."
     },
     "combat": {
       "title": "Vechtsportrondes",
@@ -3554,7 +3575,8 @@
     "fromWorkoutDist": "Overgenomen: {{min}} min, {{km}} km en je inspanning. Controleer en registreer hieronder.",
     "startNote": "Daarna kom je hier terug; de training wordt hier geregistreerd, één keer.",
     "goNext": "Verder: volgend blok",
-    "goOn": "Verder op volledig scherm"
+    "goOn": "Verder op volledig scherm",
+    "switchLocked": "Sets afgevinkt of duur gemeten: rond deze training eerst af of haal de vinkjes weg om te wisselen."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -3999,6 +4021,14 @@
       "too_big": "Het bestand is te groot.",
       "not_json": "Het bestand is geen geldige JSON.",
       "not_a_plan": "Het bestand is geen KYDON-plan."
+    },
+    "loss": {
+      "intro": "Dit kan niet zonder verlies, dus er wordt niets geëxporteerd, opgeslagen of toegewezen. Het plan bevat:",
+      "conditioning": "duur- en conditieonderdelen",
+      "dose": "tijd-, afstand- of tekstdoelen in plaats van herhalingen",
+      "restRpe": "rusttijden, RPE-doelen of oefennotities",
+      "parts": "blokken die het bestand niet kan bevatten",
+      "limits": "te veel oefeningen, te lange namen of open aantallen sets"
     }
   },
   "hr": {
@@ -4377,7 +4407,8 @@
       "So": "Zo"
     },
     "retest": "Hertest aan het eind",
-    "errorNote": "Meetfout (nog zonder bron; tot dan geen oordeel \"beter/slechter\"):",
+    "errorNote": "Dit kan het resultaat vertekenen:",
+    "noTypicalError": "Voor deze test is er geen onderbouwde meetfout.",
     "rules": "Regels achter het plan",
     "rulesNote": "Elke dosis moet binnen deze methoderegels blijven – ook na elke aanpassing. Alle regels wachten nog op vakinhoudelijke controle.",
     "cutoff": "Stoppen bij",
@@ -6404,7 +6435,8 @@
     "confirmed": "Bevestigd – je kunt starten.",
     "cameraEstimate": "De cameratelling is een schatting en niet getoetst aan een videotelling. Controleer het aantal na elke set.",
     "cameraManual": "Zonder camera: stel zelf een training samen en leg die met de hand vast",
-    "noMethod": "meetmethode niet opgegeven"
+    "noMethod": "meetmethode niet opgegeven",
+    "compareIf": "Te vergelijken met: {{groups}} — mits meetmethode en uitvoering bij de bron passen."
   },
   "retest": {
     "title": "Herhaaltest plannen",

@@ -2,15 +2,15 @@ import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { materializePlan } from '../src/domain/library'
-import { exportPlan, importPlan, PLAN_FILE_MAX_BYTES } from '../src/domain/planFile'
+import { exportPlan, importPlan, planFileLosses } from '../src/domain/planFile'
 import { addExercise, addOwnSession, createOwnBlock, setRotation } from '../src/domain/trainingBlock'
 import { toggleSupersetWithPrevious } from '../src/domain/superset'
 
 /**
  * Bibliothekspläne in der Trainer-Zuweisung und im Planaustausch (offener
- * Bereich 14): der Weg geht über `exportPlan` → Angebot → `importPlan`. Vorher
- * kamen Bibliothekseinheiten als leere Einheiten an, weil nur Übungen vom Typ
- * `exercise` mitgingen.
+ * Bereich 14): der Weg geht über `exportPlan` → Angebot → `importPlan`. Die
+ * Datei trägt weder Konditionsteile noch Zeit- und Streckenvorgaben, Pausen
+ * oder RPE (Audit T6): solche Pläne werden abgelehnt, nicht verfälscht.
  */
 const dir = new URL('../src/data/library/', import.meta.url)
 const exercises = JSON.parse(readFileSync(new URL('exerciseRegistry.json', dir), 'utf8')) as LibraryExercise[]
@@ -21,25 +21,13 @@ let n = 0
 const ctx = () => ({ newId: () => `i${n++}`, now: NOW, startDay: '2026-11-02', disciplineId: null, family: null, trainingAgeYears: null, mode: 'preview' as const })
 
 test.describe('Bibliothekspläne im Planaustausch', () => {
-  for (const p of index.plans) {
-    test(`${p.plan_id}: Datei bleibt unter der Grenze und kommt mit Übungen an`, () => {
+  test('kein Bibliotheksplan geht verlustfrei in die Datei: Export lehnt ab', () => {
+    for (const p of index.plans) {
       const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b', startDay: '2026-10-26', now: NOW, disciplineId: null })
-      const text = exportPlan(block)
-      expect(text.length, 'Dateigröße').toBeLessThan(PLAN_FILE_MAX_BYTES)
-      const r = importPlan(text, ctx())
-      if (!r.ok) throw new Error(`Import schlägt fehl: ${r.error}`)
-      const source = block.sessions.filter((s) => !s.removed)
-      expect(r.report.skipped, 'übersprungene Einheiten').toBe(0)
-      expect(r.block.sessions).toHaveLength(source.length)
-      source.forEach((s, i) => {
-        const got = r.block.sessions[i]
-        const wanted = s.blocks.filter((b) => b.type === 'library_exercise' || b.type === 'exercise').length
-        expect(got.blocks.length, `${s.title}: Übungen`).toBe(Math.min(wanted, 10))
-        // Beim Empfänger ist es eine eigene Einheit: keine Evidenz, keine Regel aus der Datei.
-        expect(got).toMatchObject({ kind: 'own', evidenceStrength: null, ruleId: null })
-      })
-    })
-  }
+      expect(planFileLosses(block), p.plan_id).not.toEqual([])
+      expect(() => exportPlan(block), p.plan_id).toThrow('plan_not_representable')
+    }
+  })
 
   test('Supersatz und Reihenfolge-Schalter gehen mit', () => {
     let b = createOwnBlock({ id: 'b', name: 'Mein Plan', family: null, disciplineId: null, phase: 'BUILD', weeks: 4, startDay: '2026-10-26', now: NOW })

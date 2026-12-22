@@ -9,7 +9,7 @@ import { Maximize2, Pause as PauseIcon, Play, SkipForward, Timer, X } from 'luci
 import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_HOLD, STAGE_SCENE, StageBackdrop, StageHeader, StagePortal } from '@/features/workout/Stage'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { findOpenOccurrence, openOccurrencesOn } from '@/domain/trainingBlock'
+import { findOpenOccurrence, openOccurrencesOn, planDayFor, type Occurrence } from '@/domain/trainingBlock'
 import { syncAssignedCompletions } from '@/lib/assignSync'
 import { LiveHr } from '@/features/plan/LiveHr'
 import type { HrSummary } from '@/domain/liveHr'
@@ -26,7 +26,7 @@ import { measuredMinutes, validMinutes } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { mergeHr, parseHrSummary, parseIntervalTimer } from '@/domain/workoutResume'
 import { summarizeSession } from '@/domain/workoutSummary'
-import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
+import { catalogKeyOf } from '@/domain/catalogKey'
 import { announce, cueDone, cueRest, cueWork, unlockCues } from '@/lib/workoutCues'
 import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
 import { useLibrary } from '@/features/library/useLibrary'
@@ -50,6 +50,8 @@ import { localDay } from '@/domain/diary'
  *
  * Übungen haben ein Satz-Log (was je Satz war) und lassen sich ersetzen
  * (`SetLogger`). Der Player zeigt die Termine des Tages — auch verschobene.
+ * Jede Einheit hat ihr eigenes Satz-Log; mit abgehakten Sätzen ist der Wechsel
+ * gesperrt, damit keiner verloren geht oder unter der falschen Einheit landet.
  *
  * Öffnen startet die Einheit (`useWorkoutSession`): die Laufzeit steht oben,
  * der Bildschirm bleibt wach, und der Stand übersteht Neuladen. Die Dauer
@@ -100,11 +102,16 @@ export function SessionPlayerScreen() {
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = localDay()
   // Gewählt über die Startauswahl oder den Kalender: auch eine Einheit eines anderen Tages.
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const wanted = block && params.get('s') && params.get('d') ? findOpenOccurrence(block, params.get('s') as string, params.get('d') as string) : null
   const keyOf = (o: { session: StoredPlannedSession; planned: string }) => `${o.session.id}|${o.planned}`
+  // Kennung des Satz-Logs: in der Rotation wandert das Datum, die Einheit bleibt dieselbe.
+  const unitKey = (o: Occurrence) => (block?.rotation ? o.session.id : keyOf(o))
   const todays = block ? openOccurrencesOn(block, today) : []
-  const open = wanted && !todays.some((o) => keyOf(o) === keyOf(wanted)) ? [wanted, ...todays] : todays
+  // Die Einheit, mit der geöffnet wurde, bleibt wählbar, auch wenn die Adresse beim Wechsel mitgeht.
+  const [opened] = useState(() => (wanted ? { id: wanted.session.id, planned: wanted.planned } : null))
+  const open = [opened && block ? findOpenOccurrence(block, opened.id, opened.planned) : null, wanted]
+    .reduceRight((list, o) => (o && !list.some((x) => keyOf(x) === keyOf(o)) ? [o, ...list] : list), todays)
   const [pickedKey, setPickedKey] = useState<string | null>(wanted ? keyOf(wanted) : null)
   const occurrence = open.find((o) => keyOf(o) === pickedKey) ?? open[0] ?? null
   const session = occurrence?.session ?? null
@@ -113,6 +120,9 @@ export function SessionPlayerScreen() {
   const { exercises, index } = useLibrary(hasLibrary)
   const planSubs = index?.plans.find((p) => p.plan_id === block?.libraryPlanId)?.substitutions ?? {}
   const [log, setLog] = useState<{ sets: SetLogEntry[]; swaps: Swap[] }>({ sets: [], swaps: [] })
+  // Stand je Einheit für den Wechsel hin und zurück.
+  const units = useRef(new Map<string, { logger: SetLoggerState | null; finish: FinishDraft }>())
+  const loggerNow = useRef<SetLoggerState | null>(null)
   const path = session && occurrence ? `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}` : null
   // «Training starten» (Heute, Training) mit `auto=1`: Art der Einheit, Blatt, Vollbild (domain/trainingStart).
   const auto = params.get('auto') === '1'
@@ -125,7 +135,8 @@ export function SessionPlayerScreen() {
   // Geplante Dauer: über drei Stunden verschiebt sie das automatische Sichern (domain/activeWorkout.ts).
   const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: !elsewhere, plannedMin: session?.plannedDurationMin ?? null })
   const saved = (run.workout ?? run.parked)?.data as { logger?: SetLoggerState; sets?: SetLogEntry[]; finish?: unknown; timer?: unknown; hr?: unknown } | null
-  const [initial] = useState<SetLoggerState | null>(() => saved?.logger ?? null)
+  const kept = occurrence ? units.current.get(unitKey(occurrence)) : undefined
+  const initial = kept ? kept.logger : (saved?.logger ?? null)
   /**
    * Abschlussangaben im Zwischenstand (R11.6): Anstrengung, Dauer, Rückmeldung
    * und Beschwerden gingen beim Neuladen verloren, die Sätze nicht. Wer nach
@@ -284,6 +295,38 @@ export function SessionPlayerScreen() {
     setRemaining(steps[next].seconds)
     endAt.current = Date.now() + steps[next].seconds * 1000
   }
+  // Abgehakte Sätze und eine gemessene Dauer gehören zu dieser Einheit: dann bleibt es bei ihr.
+  const switchLocked = log.sets.length > 0 || fromWorkout != null
+  const switchTo = (o: Occurrence) => {
+    if (switchLocked || keyOf(o) === keyOf(occurrence)) return
+    units.current.set(unitKey(occurrence), { logger: loggerNow.current, finish: { rpe, minutes, feedback, pain } })
+    const next = units.current.get(unitKey(o))
+    const finish = next?.finish ?? EMPTY_FINISH
+    loggerNow.current = next?.logger ?? null
+    run.retarget({ path: `/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}`, title: sessionName(o.session, t), plannedMin: o.session.plannedDurationMin, data: next ? { logger: next.logger, finish } : null })
+    setPickedKey(keyOf(o))
+    setParams({ s: o.session.id, d: o.planned }, { replace: true })
+    // Alles, was nur für die bisherige Einheit galt.
+    restoreFinish.current = finish
+    lastFinish.current = finish
+    setRpe(finish.rpe)
+    setMinutes(finish.minutes)
+    setFeedback(finish.feedback)
+    setPain(finish.pain)
+    setLog({ sets: [], swaps: [] })
+    setOpenSets(null)
+    setOverrides(null)
+    setStageRequest(0)
+    setSheet(false)
+    setStage(false)
+    setTimeStage(false)
+    setRunning(false)
+    // Zwei Termine derselben Einheit: die Uhr beginnt trotzdem neu.
+    timerUsed.current = false
+    setStep(0)
+    setRemaining(steps[0]?.seconds ?? 0)
+    setHr(null)
+  }
   const back = `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`
   const starts = startSuggestions(session)
   // Die Einheit im Player gibt den Platz frei, solange noch kein Satz erfasst ist — sonst fragt der Lauf, was gelten soll.
@@ -364,8 +407,8 @@ export function SessionPlayerScreen() {
 
   const done = () => {
     if (rpe == null || durationMin == null || minutesProblem) return
-    const summary = summarizeSession(log.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
-    const planDay = occurrence.planned === today ? null : occurrence.planned
+    const summary = summarizeSession(log.sets, workouts, catalogKeyOf)
+    const planDay = planDayFor(block, occurrence.planned, today)
     const swaps = log.swaps.map(({ part, from, to, toName }) => ({ part, from, to, toName }))
     completePlannedSession({
       blockId: block.id,
@@ -413,10 +456,11 @@ export function SessionPlayerScreen() {
       {open.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('player.pick')}>
           {open.map((o) => (
-            <button key={keyOf(o)} type="button" aria-pressed={keyOf(o) === keyOf(occurrence)} onClick={() => setPickedKey(keyOf(o))} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', keyOf(o) === keyOf(occurrence) ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
+            <button key={keyOf(o)} type="button" aria-pressed={keyOf(o) === keyOf(occurrence)} disabled={switchLocked && keyOf(o) !== keyOf(occurrence)} onClick={() => switchTo(o)} className={cn('min-h-11 rounded-pill border px-4 text-[13px] disabled:opacity-45', keyOf(o) === keyOf(occurrence) ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
               {sessionName(o.session, t)}
             </button>
           ))}
+          {switchLocked && <p className="w-full text-[12px] text-ink-secondary" data-testid="player-switch-locked">{t('player.switchLocked')}</p>}
         </div>
       )}
       <Panel className="mb-4" data-testid="player-start">
@@ -449,6 +493,7 @@ export function SessionPlayerScreen() {
           {occurrence.moved && <p className="mb-2 text-[12px] text-ink-secondary" data-testid="player-moved">{t('cal.movedFrom', { date: `${occurrence.planned.slice(8, 10)}.${occurrence.planned.slice(5, 7)}.` })}</p>}
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}
           <SetLogger
+            key={unitKey(occurrence)}
             elapsedS={run.workout ? run.elapsedS : null}
             session={session}
             exercises={exercises}
@@ -460,6 +505,7 @@ export function SessionPlayerScreen() {
             stageRequest={stageRequest}
             onChange={(next) => {
               setLog(next)
+              loggerNow.current = next.logger
               setOpenSets(Object.values(next.logger.rows).flat().filter((r) => !r.done).length)
               // Die erfassten Sätze stehen mit im Zwischenstand: gesichert, falls die Einheit vergessen wird (A8).
               run.mergeData({ logger: next.logger, sets: next.sets })

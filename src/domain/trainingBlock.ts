@@ -116,9 +116,16 @@ export function blockWeek(block: Pick<StoredTrainingBlock, 'startDay' | 'weeks'>
 
 const sessionDate = (block: Pick<StoredTrainingBlock, 'startDay'>, week: number, weekday: number): string => dayStr(dayNum(block.startDay) + (week - 1) * 7 + (weekday - 1))
 
-/** Erledigt? Ein Termin heißt nach seinem geplanten Tag; wer verschoben trainiert hat, trägt ihn in `planDay`. */
-const isDone = (block: StoredTrainingBlock, sessionId: string, planned: string): StoredPlanCompletion | undefined =>
-  block.completions.find((c) => c.sessionId === sessionId && (c.planDay ?? c.day) === planned)
+/**
+ * Erledigt? Jede Einheit hat höchstens einen Termin je Blockwoche, und der
+ * Abschluss nennt seinen Plantermin (`planDay`, sonst der Trainingstag). Die
+ * WOCHE entscheidet: wer den Wochentag einer Serie ändert, macht damit keine
+ * erledigte Woche zu einer verpassten.
+ */
+const isDone = (block: StoredTrainingBlock, sessionId: string, planned: string): StoredPlanCompletion | undefined => {
+  const week = (day: string) => Math.floor((dayNum(day) - dayNum(block.startDay)) / 7)
+  return block.completions.find((c) => c.sessionId === sessionId && week(c.planDay ?? c.day) === week(planned))
+}
 
 /* ---------- Termine: Einheiten mit echtem Datum (Kalender) ---------- */
 
@@ -163,11 +170,14 @@ export function occurrences(block: StoredTrainingBlock, today?: string): Occurre
   for (let week = 1; week <= block.weeks; week++) {
     for (const session of block.sessions) {
       if (session.removed || !sessionInWeek(session, week, block.weeks)) continue
-      const planned = sessionDate(block, week, session.day)
+      const nominal = sessionDate(block, week, session.day)
+      const done = isDone(block, session.id, nominal)
+      // Erledigtes behält seinen damaligen Plantermin, auch wenn die Serie inzwischen an einem anderen Wochentag liegt.
+      const planned = done ? (done.planDay ?? done.day) : nominal
       const move = moves.find((m) => m.sessionId === session.id && m.from === planned)
       const date = move?.to ?? planned
       const time = move && move.time !== undefined ? move.time : inheritedTime(block, session)
-      out.push({ session, week, planned, date, moved: date !== planned, done: isDone(block, session.id, planned) != null, time })
+      out.push({ session, week, planned, date, moved: date !== planned, done: done != null, time })
     }
   }
   return out.sort(byDateTime)
@@ -373,15 +383,40 @@ export function weekChecks(block: StoredTrainingBlock, today: string): WeekCheck
 }
 
 /**
+ * Für welchen Plantermin ein Abschluss gilt (`null` = für den Trainingstag).
+ * In der Rotation gibt es keine festen Termine: die errechneten Daten wandern
+ * mit jedem Training, als Kennzeichen taugen sie nicht.
+ */
+export const planDayFor = (block: Pick<StoredTrainingBlock, 'rotation'>, planned: string, day: string): string | null => (block.rotation || planned === day ? null : planned)
+
+/**
+ * Schlüssel eines Abschlusses gegen Doppel: je Einheit und Plantermin einer.
+ * In der Rotation darf dieselbe Einheit zweimal am Tag laufen — ein Doppel ist
+ * dort nur, was auch in Dauer, Anstrengung und Sätzen gleich ist.
+ */
+const completionKey = (block: Pick<StoredTrainingBlock, 'rotation'>, c: StoredPlanCompletion): string => {
+  const key = `${c.sessionId}|${c.planDay ?? c.day}`
+  if (!block.rotation) return key
+  const sets = (c.sets ?? []).map((s) => [s.exerciseId, s.name, s.set, s.reps, s.weightKg, s.durationS, s.distanceM])
+  return `${key}|${c.day}|${c.durationMin}|${c.rpe}|${JSON.stringify(sets)}`
+}
+
+/** Ist dieser Abschluss schon erfasst? (doppeltes Speichern) */
+export const isRecordedCompletion = (block: Pick<StoredTrainingBlock, 'completions' | 'rotation'>, c: StoredPlanCompletion): boolean => {
+  const key = completionKey(block, c)
+  return block.completions.some((x) => completionKey(block, x) === key)
+}
+
+/**
  * Erledigungen ohne Doppel: je Einheit und Plantermin eine (dieselbe Regel wie
  * beim Erledigen im Provider). Ein Doppel kann nur von außen kommen — Abgleich
  * zweier Geräte, Import —, und dann zählte der Bericht eine Einheit zweimal,
  * die Wochenprüfung aber einmal (R11.5, Langzeitsimulation).
  */
-export function uniqueCompletions(block: Pick<StoredTrainingBlock, 'completions'>): StoredPlanCompletion[] {
+export function uniqueCompletions(block: Pick<StoredTrainingBlock, 'completions' | 'rotation'>): StoredPlanCompletion[] {
   const seen = new Set<string>()
   return block.completions.filter((c) => {
-    const key = `${c.sessionId}|${c.planDay ?? c.day}`
+    const key = completionKey(block, c)
     if (seen.has(key)) return false
     seen.add(key)
     return true

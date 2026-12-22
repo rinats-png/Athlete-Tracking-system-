@@ -1,0 +1,1555 @@
+{
+ "stand": "2026-12-22",
+ "art": "KI-Lesung; nichts freigegeben",
+ "quellen": [
+  {
+   "id": "A1-Kjaer",
+   "zitat": "Kjær IG, Torstveit MK, Kolle E, Hansen BH, Anderssen SA. BMC Sports Sci Med Rehabil 2016;8:37",
+   "doi": "10.1186/s13102-016-0059-4",
+   "pmcid": "PMC5116214",
+   "lizenz": "CC BY 4.0 (Daten CC0)",
+   "lizenz_beleg": "Lizenzfeld im PMC-Volltext-XML",
+   "lesung": "Erstlesung (im Dossier stehen keine Werte) – zählt nicht als zweite Lesung",
+   "kontrolle": "Table 2: 216/216 Felder wie zweitlesung/sprung-mobilitaet.json (erst nach der eigenen Auslese verglichen); Mittel, SD, n aus den Rohdaten (Additional file 2) nachgerechnet, Quartile bis auf Rundung gleich",
+   "population": "Zufallsstichprobe Norwegen, 20,0–64,9 J., 350 w / 376 m, keine Sportler; niedrige Teilnahmequote; VJ und Plattform nur an ausgewählten Testzentren",
+   "tabellen": [
+    {
+     "tabelle": "Table 2, Vertical jump",
+     "test": "vertical_jump_reach",
+     "einheit": "cm",
+     "verfahren": "Kreidemarke an der Wand, Reichhöhe zuerst; Sprung aus dem Stand («stood one foot away from the wall»); Differenz auf 1 cm",
+     "versuche": "nicht genannt",
+     "startart": "Stand",
+     "armeinsatz": "nicht beschrieben",
+     "passung": "passt mit Auflage: nur aus dem Stand und Verfahren Reichhöhe; Versuchszahl offen (App: 3, bester)",
+     "zeilen": [
+      {
+       "alter": "All ages",
+       "w": {
+        "n": "237",
+        "mw_sd": "24.7 ± 7.1",
+        "q1_q3": "20.0–29.2"
+       },
+       "m": {
+        "n": "247",
+        "mw_sd": "38.0 ± 8.5**",
+        "q1_q3": "32.0–45.0"
+       }
+      },
+      {
+       "alter": "20.0–29.9",
+       "w": {
+        "n": "16",
+        "mw_sd": "29.8 ± 5.8",
+        "q1_q3": "25.5–32.8"
+       },
+       "m": {
+        "n": "25",
+        "mw_sd": "44.7 ± 9.1**",
+        "q1_q3": "40.8–49.5"
+       }
+      },
+      {
+       "alter": "30.0–39.9",
+       "w": {
+        "n": "50",
+        "mw_sd": "29.8 ± 6.4",
+        "q1_q3": "26.0–34.0"
+       },
+       "m": {
+        "n": "51",
+        "mw_sd": "43.1 ± 7.4**",
+        "q1_q3": "38.5–48.0"
+       }
+      },
+      {
+       "alter": "40.0–49.9",
+       "w": {
+        "n": "84",
+        "mw_sd": "25.8 ± 6.1",
+        "q1_q3": "22.0–29.5"
+       },
+       "m": {
+        "n": "69",
+        "mw_sd": "38.6 ± 7.5**",
+        "q1_q3": "34.8–43.5"
+       }
+      },
+      {
+       "alter": "50.0–59.9",
+       "w": {
+        "n": "57",
+        "mw_sd": "20.7 ± 5.6",
+        "q1_q3": "16.5–24.3"
+       },
+       "m": {
+        "n": "69",
+        "mw_sd": "35.9 ± 6.1**",
+        "q1_q3": "31.5–39.0"
+       }
+      },
+      {
+       "alter": "60.0–64.9",
+       "w": {
+        "n": "30",
+        "mw_sd": "18.6 ± 5.3",
+        "q1_q3": "15.6–23.3"
+       },
+       "m": {
+        "n": "33",
+        "mw_sd": "28.4 ± 5.4**",
+        "q1_q3": "24.3–31.5"
+       }
+      }
+     ]
+    },
+    {
+     "tabelle": "Table 2, Explosive power on power platform",
+     "test": "countermovement_jump",
+     "einheit": "cm",
+     "verfahren": "Kraftplatte (HurLabs), Hände an der Hüfte",
+     "versuche": "bester von 3",
+     "startart": "Ausholbewegung nicht genannt",
+     "passung": "offen: Absprungart (CMJ oder SJ) nicht genannt",
+     "zeilen": [
+      {
+       "alter": "All ages",
+       "w": {
+        "n": "191",
+        "mw_sd": "19.5 ± 5.1",
+        "q1_q3": "15.9–23.0"
+       },
+       "m": {
+        "n": "191",
+        "mw_sd": "29.3 ± 7.2**",
+        "q1_q3": "24.1–34.4"
+       }
+      },
+      {
+       "alter": "20.0–29.9",
+       "w": {
+        "n": "23",
+        "mw_sd": "24.2 ± 3.7",
+        "q1_q3": "21.8–26.4"
+       },
+       "m": {
+        "n": "24",
+        "mw_sd": "36.2 ± 4.8**",
+        "q1_q3": "33.6–39.3"
+       }
+      },
+      {
+       "alter": "30.0–39.9",
+       "w": {
+        "n": "39",
+        "mw_sd": "22.1 ± 4.7",
+        "q1_q3": "19.9–24.8"
+       },
+       "m": {
+        "n": "37",
+        "mw_sd": "34.3 ± 5.8**",
+        "q1_q3": "30.6–38.3"
+       }
+      },
+      {
+       "alter": "40.0–49.9",
+       "w": {
+        "n": "55",
+        "mw_sd": "19.7 ± 4.1",
+        "q1_q3": "17.4–22.7"
+       },
+       "m": {
+        "n": "51",
+        "mw_sd": "29.5 ± 6.2**",
+        "q1_q3": "23.8–32.6"
+       }
+      },
+      {
+       "alter": "50.0–59.9",
+       "w": {
+        "n": "50",
+        "mw_sd": "17.1 ± 3.8",
+        "q1_q3": "14.1–20.1"
+       },
+       "m": {
+        "n": "52",
+        "mw_sd": "26.3 ± 5.7**",
+        "q1_q3": "22.6–30.1"
+       }
+      },
+      {
+       "alter": "60.0–64.9",
+       "w": {
+        "n": "24",
+        "mw_sd": "15.4 ± 5.4",
+        "q1_q3": "11.0–17.4"
+       },
+       "m": {
+        "n": "27",
+        "mw_sd": "21.8 ± 4.3**",
+        "q1_q3": "18.1–24.7"
+       }
+      }
+     ]
+    },
+    {
+     "tabelle": "Table 2, Modified push-ups",
+     "test": "modified_push_up_test",
+     "einheit": "Wiederholungen in 40 s",
+     "verfahren": "UKK (Suni 2000): Bauchlage, Arme am Körper, Hände berühren die Hüfte, Liegestütz mit gestrecktem Körper, oben eine Hand auf die andere",
+     "versuche": "nicht genannt",
+     "passung": "passt nicht: App ohne Zeitfenster und ohne festgelegte Ausgangsposition",
+     "hinweis": "Frauen: nur die 150, die den gestreckten Liegestütz konnten (196 auf den Knien) – keine Norm für alle Frauen",
+     "zeilen": [
+      {
+       "alter": "All ages",
+       "w": {
+        "n": "150",
+        "mw_sd": "8.5 ± 4.3",
+        "q1_q3": "6.0–11.3"
+       },
+       "m": {
+        "n": "342",
+        "mw_sd": "12.1 ± 4.7**",
+        "q1_q3": "9.0–15.0"
+       }
+      },
+      {
+       "alter": "20.0–29.9",
+       "w": {
+        "n": "23",
+        "mw_sd": "10.3 ± 4.2",
+        "q1_q3": "7.0–13.0"
+       },
+       "m": {
+        "n": "39",
+        "mw_sd": "14.2 ± 3.2**",
+        "q1_q3": "12.0–16.0"
+       }
+      },
+      {
+       "alter": "30.0–39.9",
+       "w": {
+        "n": "44",
+        "mw_sd": "9.5 ± 4.4",
+        "q1_q3": "7.0–13.0"
+       },
+       "m": {
+        "n": "75",
+        "mw_sd": "14.3 ± 5.0**",
+        "q1_q3": "11.0–17.0"
+       }
+      },
+      {
+       "alter": "40.0–49.9",
+       "w": {
+        "n": "47",
+        "mw_sd": "7.7 ± 3.9",
+        "q1_q3": "6.0–10.0"
+       },
+       "m": {
+        "n": "96",
+        "mw_sd": "12.6 ± 4.7**",
+        "q1_q3": "9.0–16.0"
+       }
+      },
+      {
+       "alter": "50.0–59.9",
+       "w": {
+        "n": "25",
+        "mw_sd": "7.8 ± 4.5",
+        "q1_q3": "5.0–10.5"
+       },
+       "m": {
+        "n": "90",
+        "mw_sd": "10.5 ± 4.0*",
+        "q1_q3": "8.0–13.0"
+       }
+      },
+      {
+       "alter": "60.0–64.9",
+       "w": {
+        "n": "11",
+        "mw_sd": "5.1 ± 3.0",
+        "q1_q3": "2.0–7.0"
+       },
+       "m": {
+        "n": "42",
+        "mw_sd": "8.4 ± 3.4*",
+        "q1_q3": "6.0–10.0"
+       }
+      }
+     ]
+    },
+    {
+     "tabelle": "Table 2, Modified push-ups on knees",
+     "test": "modified_push_up_test (Knievariante)",
+     "einheit": "Wiederholungen in 40 s",
+     "verfahren": "wie oben, auf den Knien",
+     "versuche": "nicht genannt",
+     "passung": "passt nicht (wie oben); Männer in der Tabelle nicht ausgewiesen",
+     "zeilen": [
+      {
+       "alter": "All ages",
+       "w": {
+        "n": "196",
+        "mw_sd": "7.9 ± 4.4",
+        "q1_q3": "5.0–11.0"
+       },
+       "m": {
+        "n": "-",
+        "mw_sd": "-",
+        "q1_q3": "-"
+       }
+      },
+      {
+       "alter": "20.0–29.9",
+       "w": {
+        "n": "14",
+        "mw_sd": "6.6 ± 5.2",
+        "q1_q3": "0.0–11.5"
+       },
+       "m": {
+        "n": "-",
+        "mw_sd": "-",
+        "q1_q3": "-"
+       }
+      },
+      {
+       "alter": "30.0–39.9",
+       "w": {
+        "n": "32",
+        "mw_sd": "8.9 ± 4.2",
+        "q1_q3": "6.3–11.8"
+       },
+       "m": {
+        "n": "-",
+        "mw_sd": "-",
+        "q1_q3": "-"
+       }
+      },
+      {
+       "alter": "40.0–49.9",
+       "w": {
+        "n": "56",
+        "mw_sd": "9.0 ± 4.9",
+        "q1_q3": "6.0–12.0"
+       },
+       "m": {
+        "n": "-",
+        "mw_sd": "-",
+        "q1_q3": "-"
+       }
+      },
+      {
+       "alter": "50.0–59.9",
+       "w": {
+        "n": "61",
+        "mw_sd": "7.3 ± 4.0",
+        "q1_q3": "5.0–10.0"
+       },
+       "m": {
+        "n": "-",
+        "mw_sd": "-",
+        "q1_q3": "-"
+       }
+      },
+      {
+       "alter": "60.0–64.9",
+       "w": {
+        "n": "33",
+        "mw_sd": "6.8 ± 3.6",
+        "q1_q3": "4.0–9.0"
+       },
+       "m": {
+        "n": "-",
+        "mw_sd": "-",
+        "q1_q3": "-"
+       }
+      }
+     ]
+    },
+    {
+     "tabelle": "Table 2, Handgrip strength",
+     "test": "grip_strength",
+     "einheit": "kg",
+     "verfahren": "hydraulisch (Chattanooga), Stand, Arm hängend ca. 10 cm vom Körper, dominante Hand, auf 1 kg",
+     "versuche": "bester von 3",
+     "passung": "passt nicht: Ellenbogen gestreckt (App: 90°), dominante Hand (App: ohne Händigkeit)",
+     "zeilen": [
+      {
+       "alter": "All ages",
+       "w": {
+        "n": "347",
+        "mw_sd": "32.1 ± 6.0",
+        "q1_q3": "28.0–36.0"
+       },
+       "m": {
+        "n": "375",
+        "mw_sd": "54.8 ± 9.5**",
+        "q1_q3": "48.0–60.0"
+       }
+      },
+      {
+       "alter": "20.0–29.9",
+       "w": {
+        "n": "36",
+        "mw_sd": "33.4 ± 6.0",
+        "q1_q3": "29.3–39.0"
+       },
+       "m": {
+        "n": "40",
+        "mw_sd": "58.0 ± 10.3**",
+        "q1_q3": "51.0–64.0"
+       }
+      },
+      {
+       "alter": "30.0–39.9",
+       "w": {
+        "n": "73",
+        "mw_sd": "33.8 ± 6.0",
+        "q1_q3": "30.0–38.0"
+       },
+       "m": {
+        "n": "78",
+        "mw_sd": "58.8 ± 9.6**",
+        "q1_q3": "52.0–64.0"
+       }
+      },
+      {
+       "alter": "40.0–49.9",
+       "w": {
+        "n": "104",
+        "mw_sd": "33.1 ± 5.6",
+        "q1_q3": "30.0–36.0"
+       },
+       "m": {
+        "n": "100",
+        "mw_sd": "55.8 ± 8.1**",
+        "q1_q3": "50.0–61.0"
+       }
+      },
+      {
+       "alter": "50.0–59.9",
+       "w": {
+        "n": "89",
+        "mw_sd": "30.7 ± 6.1",
+        "q1_q3": "27.0–34.0"
+       },
+       "m": {
+        "n": "102",
+        "mw_sd": "53.4 ± 7.8**",
+        "q1_q3": "48.0–59.0"
+       }
+      },
+      {
+       "alter": "60.0–64.9",
+       "w": {
+        "n": "45",
+        "mw_sd": "28.8 ± 5.2",
+        "q1_q3": "25.0–32.0"
+       },
+       "m": {
+        "n": "55",
+        "mw_sd": "47.9 ± 9.8**",
+        "q1_q3": "42.0–55.0"
+       }
+      }
+     ]
+    },
+    {
+     "tabelle": "Table 2, Static back extension",
+     "test": "trunk_extension_endurance",
+     "einheit": "s",
+     "verfahren": "Bauchlage auf 15 cm hoher Bank, Spina iliaca an der Kante, höchstens 240 s",
+     "versuche": "nicht genannt",
+     "passung": "offen: Armhaltung und Fixierung nicht beschrieben (App: Arme gekreuzt, Gurte); Aufbau weicht mindestens in der Bank ab",
+     "zeilen": [
+      {
+       "alter": "All ages",
+       "w": {
+        "n": "338",
+        "mw_sd": "90.9 ± 49.5",
+        "q1_q3": "58.0–120.0"
+       },
+       "m": {
+        "n": "360",
+        "mw_sd": "74.3 ± 38.3**",
+        "q1_q3": "52.0–96.8"
+       }
+      },
+      {
+       "alter": "20.0–29.9",
+       "w": {
+        "n": "36",
+        "mw_sd": "101.1 ± 41.9",
+        "q1_q3": "63.8–124.8"
+       },
+       "m": {
+        "n": "39",
+        "mw_sd": "86.0 ± 37.0",
+        "q1_q3": "58.0–120.0"
+       }
+      },
+      {
+       "alter": "30.0–39.9",
+       "w": {
+        "n": "73",
+        "mw_sd": "110.6 ± 49.3",
+        "q1_q3": "68.5–142.5"
+       },
+       "m": {
+        "n": "78",
+        "mw_sd": "84.5 ± 30.9**",
+        "q1_q3": "60.8–107.0"
+       }
+      },
+      {
+       "alter": "40.0–49.9",
+       "w": {
+        "n": "101",
+        "mw_sd": "83.4 ± 42.7",
+        "q1_q3": "57.5–110.0"
+       },
+       "m": {
+        "n": "96",
+        "mw_sd": "76.0 ± 41.4",
+        "q1_q3": "50.3–90.0"
+       }
+      },
+      {
+       "alter": "50.0–59.9",
+       "w": {
+        "n": "85",
+        "mw_sd": "82.8 ± 54.7",
+        "q1_q3": "43.9–111.5"
+       },
+       "m": {
+        "n": "94",
+        "mw_sd": "66.6 ± 33.6*",
+        "q1_q3": "48.0–80.5"
+       }
+      },
+      {
+       "alter": "60.0–64.9",
+       "w": {
+        "n": "43",
+        "mw_sd": "82.3 ± 51.3",
+        "q1_q3": "45.0–110.0"
+       },
+       "m": {
+        "n": "53.0",
+        "mw_sd": "61.1 ± 45.0*",
+        "q1_q3": "32.5–77.5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2-DAFIS",
+   "zitat": "Iglesias-Soler E et al. Front Psychol 2021;12:627834",
+   "doi": "10.3389/fpsyg.2021.627834",
+   "pmcid": "PMC7932997",
+   "lizenz": "CC BY (ohne Versionsangabe im XML)",
+   "lizenz_beleg": "Lizenzfeld im PMC-Volltext-XML",
+   "lesung": "Erstlesung (im Dossier stehen keine Werte) – zählt nicht als zweite Lesung",
+   "kontrolle": "26/26 Zeilen im Verlags-PDF wiedergefunden; alle Zeilen monoton",
+   "population": "Galicien, Schulsport (nicht zufällig), 6–18 J., 2012–2020, nur erste Messung; gesamt 15287 (7543 m / 7744 w). n je Alter, Geschlecht und Test: nicht angegeben",
+   "tabellen": [
+    {
+     "tabelle": "Table 3, 4x10mSRT",
+     "test": "shuttle_4x10m",
+     "einheit": "s",
+     "verfahren": "zwei Linien 10 m; drei Schwämme hinter den Linien, beim ersten Mal aufnehmen, beim zweiten und dritten tauschen; Stoppuhr ab «Go» bis ein Fuss die Ziellinie quert; auf 0,1 s; Perzentile geglättet (GAMLSS)",
+     "versuche": "bester von 2",
+     "startart": "Kommando «Go»; Ausgangsstellung nicht beschrieben",
+     "richtung": "Perzentile der ZEIT: P5 = schnellste, P95 = langsamste. Für eine Leistungsperzentile umkehren.",
+     "passung": "passt nicht (App ohne Schwämme); nach Protokolländerung passt mit Auflage: nur Handzeit",
+     "hinweis": "Mädchen: P50 steigt nach 16 J. wieder (12,77 → 12,81 → 12,88), so in der Quelle. Altersspalte: ob ganzes Lebensjahr oder exaktes Dezimalalter, nicht gesagt.",
+     "perzentile": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      95
+     ],
+     "zeilen": [
+      {
+       "alter": 6,
+       "m": [
+        "13.86",
+        "14.29",
+        "14.87",
+        "15.33",
+        "15.77",
+        "16.20",
+        "16.68",
+        "17.25",
+        "18.00",
+        "19.24",
+        "20.51"
+       ],
+       "w": [
+        "14.31",
+        "14.74",
+        "15.32",
+        "15.77",
+        "16.19",
+        "16.62",
+        "17.07",
+        "17.60",
+        "18.28",
+        "19.35",
+        "20.39"
+       ]
+      },
+      {
+       "alter": 7,
+       "m": [
+        "13.06",
+        "13.47",
+        "14.01",
+        "14.44",
+        "14.85",
+        "15.25",
+        "15.69",
+        "16.21",
+        "16.90",
+        "18.05",
+        "19.21"
+       ],
+       "w": [
+        "13.73",
+        "14.15",
+        "14.70",
+        "15.13",
+        "15.53",
+        "15.93",
+        "16.35",
+        "16.84",
+        "17.47",
+        "18.46",
+        "19.41"
+       ]
+      },
+      {
+       "alter": 8,
+       "m": [
+        "12.49",
+        "12.88",
+        "13.40",
+        "13.81",
+        "14.19",
+        "14.57",
+        "14.98",
+        "15.47",
+        "16.11",
+        "17.18",
+        "18.25"
+       ],
+       "w": [
+        "13.22",
+        "13.62",
+        "14.15",
+        "14.55",
+        "14.92",
+        "15.29",
+        "15.68",
+        "16.14",
+        "16.71",
+        "17.61",
+        "18.47"
+       ]
+      },
+      {
+       "alter": 9,
+       "m": [
+        "12.16",
+        "12.54",
+        "13.05",
+        "13.44",
+        "13.81",
+        "14.17",
+        "14.56",
+        "15.03",
+        "15.64",
+        "16.64",
+        "17.66"
+       ],
+       "w": [
+        "12.72",
+        "13.13",
+        "13.64",
+        "14.03",
+        "14.38",
+        "14.73",
+        "15.09",
+        "15.51",
+        "16.05",
+        "16.90",
+        "17.74"
+       ]
+      },
+      {
+       "alter": 10,
+       "m": [
+        "11.83",
+        "12.21",
+        "12.70",
+        "13.08",
+        "13.43",
+        "13.78",
+        "14.15",
+        "14.59",
+        "15.17",
+        "16.12",
+        "17.06"
+       ],
+       "w": [
+        "12.22",
+        "12.64",
+        "13.16",
+        "13.53",
+        "13.87",
+        "14.19",
+        "14.53",
+        "14.93",
+        "15.44",
+        "16.27",
+        "17.11"
+       ]
+      },
+      {
+       "alter": 11,
+       "m": [
+        "11.47",
+        "11.83",
+        "12.31",
+        "12.68",
+        "13.02",
+        "13.35",
+        "13.70",
+        "14.12",
+        "14.66",
+        "15.55",
+        "16.43"
+       ],
+       "w": [
+        "11.85",
+        "12.24",
+        "12.72",
+        "13.07",
+        "13.38",
+        "13.68",
+        "14.00",
+        "14.36",
+        "14.82",
+        "15.56",
+        "16.30"
+       ]
+      },
+      {
+       "alter": 12,
+       "m": [
+        "11.02",
+        "11.37",
+        "11.83",
+        "12.19",
+        "12.51",
+        "12.82",
+        "13.15",
+        "13.54",
+        "14.05",
+        "14.88",
+        "15.69"
+       ],
+       "w": [
+        "11.49",
+        "11.87",
+        "12.32",
+        "12.66",
+        "12.96",
+        "13.26",
+        "13.57",
+        "13.91",
+        "14.36",
+        "15.05",
+        "15.71"
+       ]
+      },
+      {
+       "alter": 13,
+       "m": [
+        "10.54",
+        "10.88",
+        "11.32",
+        "11.65",
+        "11.95",
+        "12.24",
+        "12.55",
+        "12.92",
+        "13.40",
+        "14.17",
+        "14.94"
+       ],
+       "w": [
+        "11.16",
+        "11.54",
+        "12.01",
+        "12.37",
+        "12.68",
+        "12.98",
+        "13.30",
+        "13.66",
+        "14.11",
+        "14.82",
+        "15.50"
+       ]
+      },
+      {
+       "alter": 14,
+       "m": [
+        "10.20",
+        "10.53",
+        "10.95",
+        "11.27",
+        "11.55",
+        "11.83",
+        "12.12",
+        "12.47",
+        "12.92",
+        "13.67",
+        "14.40"
+       ],
+       "w": [
+        "10.97",
+        "11.36",
+        "11.85",
+        "12.21",
+        "12.54",
+        "12.85",
+        "13.18",
+        "13.56",
+        "14.03",
+        "14.76",
+        "15.46"
+       ]
+      },
+      {
+       "alter": 15,
+       "m": [
+        "9.90",
+        "10.22",
+        "10.62",
+        "10.92",
+        "11.19",
+        "11.45",
+        "11.73",
+        "12.06",
+        "12.50",
+        "13.21",
+        "13.93"
+       ],
+       "w": [
+        "10.89",
+        "11.28",
+        "11.77",
+        "12.14",
+        "12.47",
+        "12.79",
+        "13.12",
+        "13.50",
+        "13.98",
+        "14.70",
+        "15.37"
+       ]
+      },
+      {
+       "alter": 16,
+       "m": [
+        "9.74",
+        "10.04",
+        "10.42",
+        "10.71",
+        "10.97",
+        "11.22",
+        "11.49",
+        "11.81",
+        "12.23",
+        "12.94",
+        "13.66"
+       ],
+       "w": [
+        "10.84",
+        "11.24",
+        "11.73",
+        "12.11",
+        "12.44",
+        "12.77",
+        "13.11",
+        "13.49",
+        "13.96",
+        "14.68",
+        "15.33"
+       ]
+      },
+      {
+       "alter": 17,
+       "m": [
+        "9.62",
+        "9.91",
+        "10.28",
+        "10.56",
+        "10.81",
+        "11.05",
+        "11.31",
+        "11.62",
+        "12.04",
+        "12.74",
+        "13.45"
+       ],
+       "w": [
+        "10.79",
+        "11.20",
+        "11.72",
+        "12.12",
+        "12.47",
+        "12.81",
+        "13.16",
+        "13.56",
+        "14.05",
+        "14.79",
+        "15.47"
+       ]
+      },
+      {
+       "alter": 18,
+       "m": [
+        "9.50",
+        "9.78",
+        "10.14",
+        "10.41",
+        "10.65",
+        "10.89",
+        "11.14",
+        "11.44",
+        "11.84",
+        "12.53",
+        "13.25"
+       ],
+       "w": [
+        "10.73",
+        "11.17",
+        "11.72",
+        "12.14",
+        "12.52",
+        "12.88",
+        "13.26",
+        "13.68",
+        "14.21",
+        "14.99",
+        "15.70"
+       ]
+      }
+     ]
+    }
+   ],
+   "nebenbefund": "Table 2 (Körperhöhe Jungen) ist auch im Verlags-PDF defekt (z. B. Alter 17 und 18 wiederholen die Zeilen von 7 und 8). Betrifft Table 3, 4x10 nicht sichtbar; vor Übernahme aus dieser Arbeit einmal bedenken."
+  },
+  {
+   "id": "A3-Portella",
+   "zitat": "Portella DL et al. Front Physiol 2023;14:1285952",
+   "doi": "10.3389/fphys.2023.1285952",
+   "pmcid": "PMC10652792",
+   "lizenz": "CC BY 4.0",
+   "lizenz_beleg": "Lizenztext im Verlags-XML; Crossref-Lizenz by/4.0",
+   "lesung": "Erstlesung (im Dossier stehen keine Werte) – zählt nicht als zweite Lesung",
+   "kontrolle": "32/32 Zeilen im Verlags-PDF wiedergefunden; monoton; aus L, M, S nachgerechnet höchstens 3,1 % Abweichung (Rundung von L und S)",
+   "population": "Männer 11–16 J., Akademie eines Profivereins, São Paulo (Brasilien), April 2016, n=206, nicht zufällig",
+   "gruppen": {
+    "einteilung": "Reifeabstand −1 / 0 / 1 / 2 Jahre zum APHV",
+    "n": {
+     "-1": 50,
+     "0": 78,
+     "1": 43,
+     "2": 35
+    },
+    "formel": "Moore 2015, Jungen: −7,999994 + 0,0036124 × (Alter × Körperhöhe)",
+    "grenzen": "NICHT angegeben (weder Rundung noch Intervalle) – nicht ergänzt"
+   },
+   "tabellen": [
+    {
+     "tabelle": "Table 4, Speed 10 m",
+     "test": "sprint_10m",
+     "einheit": "s",
+     "verfahren": "Lichtschranke (Cefise, 0,75 m hoch), 40-m-Lauf mit Zwischenzeiten bei 10/20/30 m; Belag nicht genannt",
+     "versuche": "bester von 2, 3 min Pause",
+     "startart": "Stand, ein Fuss vorn, 0,5 m hinter der Zeitlinie",
+     "passung": "passt mit Auflage: nur Lichtschranke; Zwischenzeit eines 40-m-Laufs; 2 statt 3 Versuche. Perzentile der Zeit: P3 = schnellste",
+     "perzentile": [
+      3,
+      5,
+      10,
+      15,
+      25,
+      50,
+      75,
+      85,
+      90,
+      95,
+      97
+     ],
+     "zeilen": [
+      {
+       "aphv": "-1",
+       "L": "0.02",
+       "M": "2.08",
+       "S": "0.05",
+       "p": [
+        "1.87",
+        "1.9",
+        "1.94",
+        "1.97",
+        "2.01",
+        "2.08",
+        "2.15",
+        "2.18",
+        "2.2",
+        "2.24",
+        "2.26"
+       ]
+      },
+      {
+       "aphv": "0",
+       "L": "0.02",
+       "M": "1.97",
+       "S": "0.04",
+       "p": [
+        "1.8",
+        "1.83",
+        "1.86",
+        "1.88",
+        "1.91",
+        "1.97",
+        "2.02",
+        "2.05",
+        "2.07",
+        "2.1",
+        "2.12"
+       ]
+      },
+      {
+       "aphv": "1",
+       "L": "0.03",
+       "M": "1.91",
+       "S": "0.03",
+       "p": [
+        "1.79",
+        "1.8",
+        "1.83",
+        "1.84",
+        "1.87",
+        "1.91",
+        "1.95",
+        "1.97",
+        "1.99",
+        "2.01",
+        "2.02"
+       ]
+      },
+      {
+       "aphv": "2",
+       "L": "0.03",
+       "M": "1.84",
+       "S": "0.03",
+       "p": [
+        "1.74",
+        "1.75",
+        "1.77",
+        "1.78",
+        "1.8",
+        "1.84",
+        "1.87",
+        "1.89",
+        "1.9",
+        "1.92",
+        "1.93"
+       ]
+      }
+     ]
+    },
+    {
+     "tabelle": "Table 4, Speed 20 m",
+     "test": "sprint_20m",
+     "einheit": "s",
+     "verfahren": "Lichtschranke (Cefise, 0,75 m hoch), 40-m-Lauf mit Zwischenzeiten bei 10/20/30 m; Belag nicht genannt",
+     "versuche": "bester von 2, 3 min Pause",
+     "startart": "Stand, ein Fuss vorn, 0,5 m hinter der Zeitlinie",
+     "passung": "passt mit Auflage: nur Lichtschranke; Zwischenzeit eines 40-m-Laufs; 2 statt 3 Versuche. Perzentile der Zeit: P3 = schnellste",
+     "perzentile": [
+      3,
+      5,
+      10,
+      15,
+      25,
+      50,
+      75,
+      85,
+      90,
+      95,
+      97
+     ],
+     "zeilen": [
+      {
+       "aphv": "-1",
+       "L": "−0.01",
+       "M": "3.62",
+       "S": "0.09",
+       "p": [
+        "3.09",
+        "3.15",
+        "3.24",
+        "3.31",
+        "3.41",
+        "3.62",
+        "3.86",
+        "4",
+        "4.1",
+        "4.26",
+        "4.37"
+       ]
+      },
+      {
+       "aphv": "0",
+       "L": "−0.03",
+       "M": "3.44",
+       "S": "0.07",
+       "p": [
+        "3.09",
+        "3.12",
+        "3.18",
+        "3.23",
+        "3.29",
+        "3.44",
+        "3.61",
+        "3.72",
+        "3.8",
+        "3.94",
+        "4.05"
+       ]
+      },
+      {
+       "aphv": "1",
+       "L": "−0.01",
+       "M": "3.25",
+       "S": "0.04",
+       "p": [
+        "3.02",
+        "3.04",
+        "3.09",
+        "3.12",
+        "3.16",
+        "3.25",
+        "3.35",
+        "3.4",
+        "3.43",
+        "3.49",
+        "3.52"
+       ]
+      },
+      {
+       "aphv": "2",
+       "L": "0.05",
+       "M": "3.14",
+       "S": "0.03",
+       "p": [
+        "2.97",
+        "2.99",
+        "3.03",
+        "3.05",
+        "3.09",
+        "3.14",
+        "3.2",
+        "3.22",
+        "3.24",
+        "3.27",
+        "3.28"
+       ]
+      }
+     ]
+    },
+    {
+     "tabelle": "Table 4, Speed 30 m",
+     "test": "sprint_30m",
+     "einheit": "s",
+     "verfahren": "Lichtschranke (Cefise, 0,75 m hoch), 40-m-Lauf mit Zwischenzeiten bei 10/20/30 m; Belag nicht genannt",
+     "versuche": "bester von 2, 3 min Pause",
+     "startart": "Stand, ein Fuss vorn, 0,5 m hinter der Zeitlinie",
+     "passung": "passt mit Auflage: nur Lichtschranke; Zwischenzeit eines 40-m-Laufs; 2 statt 3 Versuche. Perzentile der Zeit: P3 = schnellste",
+     "perzentile": [
+      3,
+      5,
+      10,
+      15,
+      25,
+      50,
+      75,
+      85,
+      90,
+      95,
+      97
+     ],
+     "zeilen": [
+      {
+       "aphv": "-1",
+       "L": "0.02",
+       "M": "4.93",
+       "S": "0.06",
+       "p": [
+        "4.3",
+        "4.38",
+        "4.51",
+        "4.59",
+        "4.71",
+        "4.93",
+        "5.14",
+        "5.24",
+        "5.32",
+        "5.43",
+        "5.49"
+       ]
+      },
+      {
+       "aphv": "0",
+       "L": "0.00",
+       "M": "4.7",
+       "S": "0.05",
+       "p": [
+        "4.25",
+        "4.31",
+        "4.39",
+        "4.45",
+        "4.54",
+        "4.7",
+        "4.87",
+        "4.97",
+        "5.03",
+        "5.13",
+        "5.2"
+       ]
+      },
+      {
+       "aphv": "1",
+       "L": "0.04",
+       "M": "4.55",
+       "S": "0.04",
+       "p": [
+        "4.17",
+        "4.22",
+        "4.3",
+        "4.35",
+        "4.42",
+        "4.55",
+        "4.66",
+        "4.72",
+        "4.75",
+        "4.81",
+        "4.84"
+       ]
+      },
+      {
+       "aphv": "2",
+       "L": "0.12",
+       "M": "4.4",
+       "S": "0.03",
+       "p": [
+        "4.1",
+        "4.15",
+        "4.22",
+        "4.26",
+        "4.32",
+        "4.4",
+        "4.47",
+        "4.5",
+        "4.52",
+        "4.55",
+        "4.57"
+       ]
+      }
+     ]
+    },
+    {
+     "tabelle": "Table 4, CMJ",
+     "test": "countermovement_jump",
+     "einheit": "cm",
+     "verfahren": "Kontaktplattform (Cefise), Hände an der Hüfte, Beine in der Luft gestreckt",
+     "versuche": "2 («measured twice»); Wertungsregel für den CMJ nicht genannt",
+     "startart": "Stand",
+     "passung": "passt mit Auflage: Verfahren Kontaktmatte; 2 statt 3 Versuche",
+     "perzentile": [
+      3,
+      5,
+      10,
+      15,
+      25,
+      50,
+      75,
+      85,
+      90,
+      95,
+      97
+     ],
+     "zeilen": [
+      {
+       "aphv": "-1",
+       "L": "−0.23",
+       "M": "31.74",
+       "S": "0.13",
+       "p": [
+        "25",
+        "25.7",
+        "26.9",
+        "27.8",
+        "29.1",
+        "31.7",
+        "34.7",
+        "36.4",
+        "37.7",
+        "39.6",
+        "40.9"
+       ]
+      },
+      {
+       "aphv": "0",
+       "L": "−0.37",
+       "M": "36.86",
+       "S": "0.11",
+       "p": [
+        "30",
+        "30.7",
+        "31.9",
+        "32.8",
+        "34.2",
+        "36.9",
+        "39.9",
+        "41.6",
+        "42.9",
+        "44.8",
+        "46.1"
+       ]
+      },
+      {
+       "aphv": "1",
+       "L": "−1.1",
+       "M": "41.37",
+       "S": "0.09",
+       "p": [
+        "35.3",
+        "35.9",
+        "37",
+        "37.8",
+        "39",
+        "41.4",
+        "44.1",
+        "45.8",
+        "47",
+        "48.9",
+        "50.2"
+       ]
+      },
+      {
+       "aphv": "2",
+       "L": "−2.82",
+       "M": "45.12",
+       "S": "0.07",
+       "p": [
+        "40.2",
+        "40.7",
+        "41.5",
+        "42.1",
+        "43.1",
+        "45.1",
+        "47.6",
+        "49.2",
+        "50.3",
+        "52.3",
+        "53.7"
+       ]
+      }
+     ]
+    },
+    {
+     "tabelle": "Table 4, HJ",
+     "test": "standing_broad_jump",
+     "einheit": "cm",
+     "verfahren": "Füsse schulterbreit, Massband; Messpunkt nicht genannt; Armschwung nicht ausdrücklich genannt",
+     "versuche": "bester von 3",
+     "startart": "Stand",
+     "passung": "passt mit Auflage: Messpunkt und Armschwung offen; cm → m",
+     "perzentile": [
+      3,
+      5,
+      10,
+      15,
+      25,
+      50,
+      75,
+      85,
+      90,
+      95,
+      97
+     ],
+     "zeilen": [
+      {
+       "aphv": "-1",
+       "L": "1.19",
+       "M": "181.29",
+       "S": "0.1",
+       "p": [
+        "144.9",
+        "149.6",
+        "156.7",
+        "161.4",
+        "168.4",
+        "181.3",
+        "194",
+        "200.8",
+        "205.3",
+        "212",
+        "216.3"
+       ]
+      },
+      {
+       "aphv": "0",
+       "L": "1.98",
+       "M": "207.02",
+       "S": "0.09",
+       "p": [
+        "168.9",
+        "174.1",
+        "181.9",
+        "187",
+        "194.2",
+        "207",
+        "219.1",
+        "225.3",
+        "229.5",
+        "235.4",
+        "239.2"
+       ]
+      },
+      {
+       "aphv": "1",
+       "L": "1.1",
+       "M": "224.19",
+       "S": "0.07",
+       "p": [
+        "193.5",
+        "197.4",
+        "203.4",
+        "207.4",
+        "213.3",
+        "224.2",
+        "235.1",
+        "240.9",
+        "244.8",
+        "250.7",
+        "254.4"
+       ]
+      },
+      {
+       "aphv": "2",
+       "L": "−0.65",
+       "M": "231.54",
+       "S": "0.05",
+       "p": [
+        "209.7",
+        "212.2",
+        "216.3",
+        "219.1",
+        "223.3",
+        "231.5",
+        "240.3",
+        "245.2",
+        "248.7",
+        "253.9",
+        "257.4"
+       ]
+      }
+     ]
+    }
+   ],
+   "nicht_uebernommen": "40 m, Sit-and-Reach, Yo-Yo Endurance L1: kein passender App-Test"
+  },
+  {
+   "id": "A4-Marusic",
+   "zitat": "Marušič J, Šarabon N. PLoS One 2022;17:e0275650",
+   "doi": "10.1371/journal.pone.0275650",
+   "pmcid": "PMC9534424",
+   "lizenz": "CC BY (ohne Versionsangabe im XML)",
+   "lizenz_beleg": "Lizenzfeld im PMC-Volltext-XML",
+   "lesung": "Erstlesung (im Dossier stehen keine Werte) – zählt nicht als zweite Lesung",
+   "population": "männlicher Nachwuchs, höchste slowenische Ligen; Vergleichsgruppe ohne Leistenschmerz: Fussball 98 (16,8 ± 1,2 J.), Basketball 102 (16,9 ± 1,5 J.); Zufallsauswahl: nein",
+   "tabellen": [
+    {
+     "tabelle": "Table 4, HADD",
+     "test": "isometric_adduction_single_leg",
+     "einheit": "Nm/kg",
+     "verfahren": "MuscleBoard, Rückenlage, Hüfte/Knie/Sprunggelenk neutral, Beckengurt; Hebelarm Trochanter major bis Sensor über dem Sprunggelenk; Spitzenmoment je Bein, Mittel beider Beine; «bilaterally» erfasst",
+     "versuche": "3 × 5 s; welche Wiederholung zählt, nicht genannt",
+     "passung": "passt nicht: App Newton der schwächeren Seite, ohne Hebelarm und ohne Körpermasse",
+     "zeilen": [
+      {
+       "gruppe": "Fussball",
+       "n": 98,
+       "mw_sd": "1.1 ± 0.2"
+      },
+      {
+       "gruppe": "Basketball",
+       "n": 102,
+       "mw_sd": "1.0 ± 0.2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "uebersprungen": [
+  {
+   "doi": "10.3389/fphys.2018.01619",
+   "quelle": "Nikolaidis (Wingate), C02/C13/C16",
+   "grund": "bereits in zweitlesung/kraft-tactical und sportarten",
+   "kontrolle": "eigene Auslese vor dem Vergleich: Table 3, 385/385 Felder in beiden Dateien gleich; im Verlags-PDF bestätigt"
+  },
+  {
+   "doi": "10.3389/fspor.2021.629453",
+   "quelle": "Ramos (Medizinball), C13/C15b",
+   "grund": "bereits in zweitlesung/sportarten",
+   "kontrolle": "Table 4 MBT, 69/69 Felder gleich",
+   "zusatz": "Beinstellung und Messpunkt nennt die Quelle nicht (App: gestreckte Beine, erster Aufprall); 1 Übungs-, 2 Wertungsversuche (App: 3)"
+  },
+  {
+   "doi": "10.7717/peerj.14469",
+   "quelle": "Petrič (Seitstütz), C02",
+   "grund": "bereits in zweitlesung/kraft-tactical",
+   "kontrolle": "Table 4 gleich (A: links 61,0 [48,3–80,8], rechts 63,5 [45,8–77,3] s, n=68 gemischt)",
+   "zusatz": "oberer Fuss vor dem unteren (App: übereinander); Quelle je Seite, App-Hauptwert = schwächere Seite"
+  }
+ ],
+ "offen": [
+  {
+   "gegenstand": "Kursmasse T-Test (Lesinski, 10.1371/journal.pone.0237423)",
+   "zitierte_quelle": "Pauole K et al. J Strength Cond Res 2000;14:443–450, 10.1519/00124278-200011000-00012",
+   "stand": "NICHT GELESEN: kostenpflichtig (Verlagsseite HTTP 402; OpenAlex «closed», kein freies Exemplar). Keine Masse übernommen.",
+   "aus_lesinski": "vier Kegel in T-Form, vorwärts, Sidesteps, rückwärts; Start ohne Signal; Doppellichtschranke (WITTY); 1 submaximaler Probelauf, bester von 2. Keine Masse im Artikel."
+  }
+ ]
+}

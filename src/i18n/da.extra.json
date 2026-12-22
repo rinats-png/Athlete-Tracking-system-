@@ -657,7 +657,23 @@
       "done_one": "{{count}} atlet tilføjet.",
       "done_other": "{{count}} atleter tilføjet."
     },
-    "importTarget": "Importér for"
+    "importTarget": "Importér for",
+    "filter": {
+      "search": "Søg atleter",
+      "sport": "Sportsgren",
+      "allSports": "Alle sportsgrene",
+      "noSport": "Uden sportsgren",
+      "shown": "Viser {{shown}} af {{total}}",
+      "none": "Ingen passer til søgningen.",
+      "more": "Vis {{count}} mere",
+      "onlyShown": "Vælg kun de viste",
+      "removeShown": "Fravælg de viste",
+      "showNames": "Vis navne",
+      "hideNames": "Skjul navne",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} personer",
+      "mixedAxes": "Udvalget omfatter forskellige sportsgrene, så der sammenlignes på de generelle akser."
+    }
   },
   "profile": {
     "title": "Profil",
@@ -1089,7 +1105,12 @@
     "targetLineClose": "For “{{level}}” kræver denne reference {{value}}. Afstanden til din værdi er mindre end den viste nøjagtighed.",
     "ageRecalculated": "{{metric}}: genberegnet med alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}.",
     "ageAdded": "{{metric}}: beregnet med alderen på måledatoen ({{age}} år). Der fandtes ingen værdi, da det blev gemt.",
-    "ageNoEstimate": "{{metric}}: der er intet estimat for alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}."
+    "ageNoEstimate": "{{metric}}: der er intet estimat for alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}.",
+    "percentFromMean": "{{percent}} % mod gruppens gennemsnit",
+    "rangeAbove": "over percentil {{percentile}}",
+    "rangeBelow": "under percentil {{percentile}}",
+    "rangeBetween": "mellem percentil {{from}} og {{to}}",
+    "readByAi": "Værdierne er læst to gange fra kilden af en AI, endnu ikke kontrolleret af en fagperson."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -1152,7 +1173,7 @@
     "meanSd": "gennemsnit {{mean}} ± {{sd}}",
     "bands": "Bånd: {{bands}}",
     "anchor": "Ankerpunkt {{anchor}}",
-    "percentiles": "P10–P99: {{values}}",
+    "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
     "nUnknown": "n ukendt",
     "qualityHint": {
@@ -1993,7 +2014,7 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, endnu ikke et fund.",
       "share": "{{pct}} % af den samlede tid",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen stammer fra dine tidligere simuleringer. En vurdering gives fra fire tidligere simuleringer: så er det kendt, hvor meget en station svinger hos dig fra gang til gang (mindst 3 %)."
+      "method": "Medianen stammer fra dine tidligere simuleringer. En vurdering gives fra fire tidligere simuleringer: så er det kendt, hvor meget en station svinger hos dig fra gang til gang (mindst 3 %). Denne tærskel er appens eget valg."
     },
     "combat": {
       "title": "Kampsportsrunder",
@@ -3554,7 +3575,8 @@
     "fromWorkoutDist": "Overført: {{min}} min, {{km}} km og din anstrengelse. Tjek og registrér nedenfor.",
     "startNote": "Bagefter kommer du tilbage hertil; passet registreres her, én gang.",
     "goNext": "Videre: næste blok",
-    "goOn": "Fortsæt i fuld skærm"
+    "goOn": "Fortsæt i fuld skærm",
+    "switchLocked": "Sæt er markeret eller varigheden målt: afslut først passet, eller fjern markeringerne, for at skifte."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -3999,6 +4021,14 @@
       "too_big": "Filen er for stor.",
       "not_json": "Filen er ikke gyldig JSON.",
       "not_a_plan": "Filen er ikke en KYDON-plan."
+    },
+    "loss": {
+      "intro": "Det kan ikke gøres uden tab, så intet eksporteres, gemmes eller tildeles. Planen indeholder:",
+      "conditioning": "udholdenheds- og konditionsdele",
+      "dose": "tids-, distance- eller tekstmål i stedet for gentagelser",
+      "restRpe": "pauser, RPE-mål eller øvelsesnoter",
+      "parts": "blokke, som filen ikke kan rumme",
+      "limits": "for mange øvelser, for lange navne eller åbne antal sæt"
     }
   },
   "hr": {
@@ -4377,7 +4407,8 @@
       "So": "Søn"
     },
     "retest": "Retest til sidst",
-    "errorNote": "Målefejl (endnu uden kilde; indtil da ingen vurdering \"bedre/dårligere\"):",
+    "errorNote": "Det kan forvrænge resultatet:",
+    "noTypicalError": "Der findes ingen dokumenteret målefejl for denne test.",
     "rules": "Regler bag planen",
     "rulesNote": "Hver dosis skal ligge inden for disse metoderegler – også efter hver justering. Alle regler afventer stadig faglig gennemgang.",
     "cutoff": "Stop når",
@@ -6404,7 +6435,8 @@
     "confirmed": "Bekræftet – du kan starte.",
     "cameraEstimate": "Kameraoptællingen er et skøn og er ikke kontrolleret mod videotælling. Tjek tallet efter hvert sæt.",
     "cameraManual": "Uden kamera: sammensæt selv træningen og registrer i hånden",
-    "noMethod": "målemetode ikke angivet"
+    "noMethod": "målemetode ikke angivet",
+    "compareIf": "Kan sammenlignes med: {{groups}} — forudsat at målemetode og udførelse passer til kilden."
   },
   "retest": {
     "title": "Planlæg gentest",

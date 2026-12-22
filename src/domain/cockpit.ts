@@ -17,8 +17,8 @@ import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } fr
  *   2. WIRKUNG. Eine Entscheidung nennt die Grösse, an der sie sich messen
  *      lassen will. Nach der Überprüfungsfrist vergleicht die App das Mittel
  *      DANACH mit dem Mittel DAVOR — gegen die eigene Streuung dieser Grösse
- *      bei diesem Menschen, mit demselben Faktor wie am Testergebnis
- *      (change.ts, 1,96 · √2). Das Ergebnis ist «ausserhalb der Schwankung»
+ *      bei diesem Menschen, mit derselben Schwelle wie am Testergebnis
+ *      (change.ts). Das Ergebnis ist «ausserhalb der Schwankung»
  *      oder «innerhalb» — nie «hat gewirkt». Dass sich etwas verändert hat,
  *      während man etwas entschieden hat, ist eine Beobachtung, keine
  *      Ursache. Das Warum bleibt beim Menschen (§81).

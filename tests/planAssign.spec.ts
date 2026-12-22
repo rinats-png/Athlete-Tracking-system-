@@ -209,6 +209,24 @@ test.describe('Zuweisung: Trainer', () => {
     expect(JSON.stringify(body.p_payload)).not.toContain('evidenceStrength')
   })
 
+  test('Verlustbehaftet wird nicht gesendet: Zeit- und Pausenvorgaben sperren das Zuweisen mit Begründung', async ({ page }) => {
+    const calls = await signedIn(page, { links: [{ athlete_id: 'ath-1', athletes: { first_name: 'Liam', last_name: 'K', user_id: 'u1' } }] })
+    await openDemo(page)
+    await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      const now = new Date().toISOString()
+      d.athletes[0].trainingBlocks = [{ id: 'x', name: 'Mein Plan', family: null, disciplineId: null, phase: 'BUILD', startDay: '2026-10-05', weeks: 4, retestMetrics: [], templateId: null, assignmentId: null, eventDay: null, completions: [], status: 'active', createdAt: now, updatedAt: now,
+        sessions: [{ id: 's', day: 1, weekFrom: 1, weekTo: null, kind: 'own', title: 'Beine', note: '', ruleId: null, ruleVersion: null, primaryIntent: 'MAX_STRENGTH', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: 60, highIntensity: false, blocks: [{ type: 'library_exercise', exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', sets: 3, reps: '20 m', intensity: '', restS: 120, rpe: null, ruleId: null, note: '', intent: 'MAX_STRENGTH', role: 'primary' }], retestMetric: '', coachModified: false, coachModificationReason: null, removed: false }] }]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    })
+    await page.goto('/plan/zuweisen', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('assign-athlete-ath-1').click()
+    await page.getByTestId('assign-consent').check()
+    await expect(page.getByTestId('assign-loss')).toContainText('Pausen')
+    await expect(page.getByTestId('assign-send')).toBeDisabled()
+    expect(calls.filter((c) => c.url.includes('/rpc/offer_plan_assignment'))).toHaveLength(0)
+  })
+
   test('Zuweisungen mit Status und offenen Freigaben; Fortschritt nur, wenn «erledigt» freigegeben ist', async ({ page }) => {
     await signedIn(page, {
       links: [{ athlete_id: 'ath-1', athletes: { first_name: 'Liam', last_name: 'K', user_id: 'u1' } }],

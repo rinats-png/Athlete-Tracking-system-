@@ -17,7 +17,7 @@ import type { StoredResult } from '@/lib/store/localStore'
  * (references.ts, Lückenliste). Verglichen wird nur mit sich selbst, und
  * «langsamer/schneller» wird nur ausgesprochen, wenn die Abweichung grösser
  * ist als die eigene Streuung dieser Station (ab vier früheren Simulationen,
- * × 1,96·√2) — sonst steht die Zahl ohne Urteil da (§19 Regel 7).
+ * Schwelle aus change.ts) — sonst steht die Zahl ohne Urteil da (§19 Regel 7).
  *
  * «GRÖSSTER ANTEIL» ist eine Beschreibung, kein Befund: die Station, die am
  * meisten Zeit kostet, ist nicht automatisch der Limiter — die Rudern-Station
