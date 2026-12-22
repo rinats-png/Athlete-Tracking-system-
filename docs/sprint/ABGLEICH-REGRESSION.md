@@ -51,6 +51,18 @@ G12 (Widerruf ohne Netz, ab- und angemeldet), G13 (1103 Zeilen), G14 und G14b (a
   sich ihren Eintrag über die Stelle in einer zweiten, anders sortierten Liste).
 - Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab (`auth.ts`, `signOut()` ohne `scope`); nichts geht verloren.
 
+**Stand `15001be0`, Eintreffzeit je Kategorie und Entzug der Freigabe** (`tests/real/freigabe-entzug.real.ts`, `gesundheit-widerruf.real.ts`):
+
+- Grün, je 2 Läufe: W1, W7, W2 an Anfrage 5 (Anfragen 4, 6, 7 und 8 je 1 Lauf). E1 nach dem Widerruf liest der Trainer weder in der App noch mit
+  seinem Schlüssel direkt an der Schnittstelle etwas. E2 Widerruf ohne Netz mit Kontowechsel: B behält die eigene Freigabe, die von A geht,
+  sobald A wieder angemeldet ist; bis dahin steht sie. E4 zwei Geräte. E5 die Zyklusphase geht nicht mit. E6 Widerruf auf der alten App:
+  das neue Gerät zieht die Freigabe zurück, sobald es abgleicht.
+- **Rot, 2 von 2: E3 mit einer Geräteuhr, die 1 h vorgeht.** Widerrufen, neu eingewilligt, neu freigegeben: beim nächsten Start ist die neue
+  Freigabe weg. `mustRetract` vergleicht `updated_at` (Serveruhr) mit `withdrawnAt` (Geräteuhr). Mit richtiger und mit nachgehender Uhr grün.
+- **Rot, 2 von 2: E7 mit einer alten App daneben.** Sie ändert den Trainingsumsatz und lässt die Eintreffzeit weg; eine neue Zusage, die ein
+  neues Gerät ohne Netz erteilt hat, gilt danach als widerrufen. Das ist W1 in der Übergangszeit.
+- W4 rot (1 Lauf), dort nicht behoben. G14 und G14b mit `92a348e4` als alter App grün (1 Lauf).
+
 **Stand `92a348e4`, Tor für ausgehende Schreibaufrufe** (mit den Migrationen `consent_cleared` und `20261222140000`), je 2 Läufe grün:
 
 - FP1 mit und ohne eigenes Abo, FP2 (der Widerruf erreicht A nach der Rückkehr, B bleibt unberührt), Z1 bis Z4 (1 Lauf).
