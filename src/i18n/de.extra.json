@@ -1489,7 +1489,7 @@
     "share": {
       "title": "Freigabe an einen Trainer",
       "subtitle": "Je Kategorie, einzeln, jederzeit widerrufbar.",
-      "intro": "Eine Freigabe ist eine Abschrift vom heutigen Stand, verschlüsselt für genau diesen Trainer. Neue Einträge sieht er erst, wenn du auffrischst.",
+      "intro": "Eine Freigabe ist eine Abschrift vom heutigen Stand, verschlüsselt für genau diesen Trainer. Neue Einträge sieht er erst, wenn du auffrischst. Löschst du einen Eintrag, verschwindet er auch aus der Abschrift.",
       "checking": "Wird geprüft …",
       "locked": "Gib zuerst deine Phrase ein. Ohne sie kann die App nichts verschlüsseln, was ein anderer öffnen könnte.",
       "noCoach": "Kein Trainerkonto verknüpft. Eine Freigabe geht nur an einen Menschen, mit dem du verknüpft bist.",
@@ -1513,6 +1513,7 @@
         "changed": "Die Einwilligung für diese Kategorie hat sich geändert, vielleicht auf einem anderen Gerät. Es wurde nichts freigegeben."
       },
       "ended": "{{category}} an {{coach}}: Die App hat diese Freigabe zurückgezogen, weil unklar ist, ob die Einwilligung dahinter noch gilt. Du kannst neu freigeben.",
+      "endedEntry": "{{category}} an {{coach}}: Du hast einen Eintrag gelöscht. Die App konnte ihn nicht einzeln aus der Abschrift nehmen und hat darum die ganze Freigabe zurückgezogen. Du kannst neu freigeben.",
       "endedSeen": "Verstanden",
       "elsewhere": "Weitere Freigaben dieses Kontos",
       "unknownPerson": "Person nicht auf diesem Gerät"

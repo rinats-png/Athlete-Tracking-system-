@@ -703,7 +703,8 @@ DSGVO. Für dieses Dokument die drei Punkte, die zählen:
   mit Datum**, kein Dauerfenster (der Athlet frischt von Hand auf, und der
   Bildschirm zeigt, wo sich seitdem etwas geändert hat). Der **Entzug
   löscht** die Zeile — was der Trainer vorher gelesen hat, holt niemand
-  zurück, und der Bildschirm verspricht es auch nicht. Und **je Kategorie
+  zurück, und der Bildschirm verspricht es auch nicht. Ein einzeln gelöschter
+  Eintrag geht auch aus der Abschrift. Und **je Kategorie
   getrennt**: ein Umschlag für Laborwerte öffnet keine Zyklusdaten.
   `delete_account_data` nimmt Freigaben in beide Richtungen mit;
   `purge_expired` entfernt Freigaben ohne aktive Verknüpfung.

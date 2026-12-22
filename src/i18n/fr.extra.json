@@ -1489,7 +1489,7 @@
     "share": {
       "title": "Partage avec un entraîneur",
       "subtitle": "Par catégorie, une à une, révocable à tout moment.",
-      "intro": "Un partage est une copie de l’état du jour, chiffrée pour cet entraîneur précis. Les nouvelles entrées ne lui parviennent qu’après actualisation.",
+      "intro": "Un partage est une copie de l’état du jour, chiffrée pour cet entraîneur précis. Les nouvelles entrées ne lui parviennent qu’après actualisation. Si tu supprimes une entrée, elle disparaît aussi de la copie.",
       "checking": "Vérification …",
       "locked": "Saisis d’abord ta phrase. Sans elle, l’app ne peut rien chiffrer qu’un autre pourrait ouvrir.",
       "noCoach": "Aucun compte entraîneur lié. Un partage ne va qu’à quelqu’un avec qui tu es lié.",
@@ -1513,6 +1513,7 @@
         "changed": "Le consentement pour cette catégorie a changé, peut-être sur un autre appareil. Rien n’a été partagé."
       },
       "ended": "{{category}} à {{coach}} : l’application a retiré ce partage, car on ne sait pas si le consentement correspondant est encore valable. Tu peux partager à nouveau.",
+      "endedEntry": "{{category}} à {{coach}} : tu as supprimé une entrée. L’application n’a pas pu la retirer seule de la copie et a donc retiré tout le partage. Tu peux partager à nouveau.",
       "endedSeen": "Compris",
       "elsewhere": "Autres partages de ce compte",
       "unknownPerson": "Personne absente de cet appareil"

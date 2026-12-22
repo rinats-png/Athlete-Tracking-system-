@@ -1,24 +1,19 @@
 import { getSupabase, isSupabaseConfigured } from './client'
-import { outgoing, type Outgoing } from './outgoing'
+import { outgoing } from './outgoing'
 import { sha256Hex } from './calendarFeed'
-import { readMemory, remember } from './healthMemory'
-import { readServerMeta, writeServerMeta } from './healthMetaRow'
-import { dismissEnded, noteRetraction, retractionCount, retractionPending } from './shareRetraction'
+import { readMemory } from './healthMemory'
+import { dismissEnded, retractionPending } from './retractionQueue'
+import { placeCopy } from './shareCopy'
 import type { HealthKeys } from '@/lib/health/crypto'
 import {
   generateEnvelopeKeys,
-  importPublicKey,
-  newShareKey,
   openPayload,
   openSealedKey,
-  sealKey,
-  sealPayload,
   unwrapPrivateKey,
   wrapPrivateKey,
 } from '@/lib/health/envelope'
-import { readSharePayload, sharePayload, type SharePayload } from '@/lib/health/share'
-import { grantsBehind, mergeNotes, type ShareNote } from '@/lib/health/shareNotes'
-import { grantsStanding, hasConsent, labelled, mergeConsents, withoutHeld } from '@/domain/health'
+import { readSharePayload, type SharePayload } from '@/lib/health/share'
+import type { ShareNote } from '@/lib/health/shareNotes'
 import type { HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth } from '@/lib/store/localStore'
 
@@ -118,12 +113,6 @@ export async function myCoaches(): Promise<CoachRow[]> {
  * Bei jedem Aufruf ein NEUER Freigabeschlüssel. Zwei Gründe: Ein Schlüssel,
  * der über mehrere Abschriften hinweg gilt, macht den Entzug von einer
  * früheren Abschrift abhängig; und ein frischer Schlüssel kostet nichts.
- *
- * ZUERST DER VERMERK, DANN DIE FREIGABE: unter welcher Zusage sie entsteht, steht
- * am Server, bevor es sie gibt (`lib/health/shareNotes.ts`). Dabei zeigt sich
- * auch, ob ein anderes Gerät die Zusage widerrufen hat, und dann entsteht keine.
- * Danach noch einmal nachsehen: kam der Widerruf, während sie unterwegs war,
- * nimmt dieses Gerät sie selbst zurück.
  */
 export async function shareCategory(
   athleteId: string,
@@ -134,69 +123,14 @@ export async function shareCategory(
   // Die Angaben eines anderen Kontos gibt niemand unter seinem Namen frei.
   const out = await outgoing('store')
   if (!out.ok) return { ok: false, reason: out.reason === 'foreign' ? 'failed' : out.reason }
-  const { supabase, userId: uid } = out
   // Ein Entzug, der noch aussteht, träfe auch die neue Freigabe.
   if (retractionPending(athleteId, category)) return { ok: false, reason: 'failed' }
-  if (!hasConsent(health, category)) return { ok: false, reason: 'changed' }
-  const count = retractionCount(uid)
-
-  const { data: coachKey } = await supabase.rpc('envelope_public_of', { p_coach_id: coachId })
-  if (typeof coachKey !== 'string' || !coachKey) return { ok: false, reason: 'no_coach_key' }
-  const recipient = await importPublicKey(coachKey)
-  if (!recipient) return { ok: false, reason: 'no_coach_key' }
-
-  const shareKey = await newShareKey()
-  if (!shareKey) return { ok: false, reason: 'failed' }
-  const envelope = await sealKey(recipient, shareKey)
-  // Nur, was gilt: Zurückgehaltenes wartet auf eine Antwort.
-  const given = withoutHeld(labelled(health))
-  const copy = sharePayload(given, category, new Date().toISOString())
-  const payload = await sealPayload(shareKey, copy)
-  if (!envelope || !payload) return { ok: false, reason: 'failed' }
-
-  const note: ShareNote = { e: await sha256Hex(envelope), category, coachId, grants: grantsBehind(given, category, copy.entries as { grant?: string }[]), n: 1 }
-  const noted = await noteShare(out, athleteId, health, note)
-  if (noted !== 'ok') return { ok: false, reason: noted }
-
-  const { data, error } = await out.send((db) =>
-    db.from('health_shares').upsert({ owner_id: uid, coach_id: coachId, athlete_id: athleteId, category, envelope, payload }, { onConflict: 'owner_id,coach_id,athlete_id,category' }).select('updated_at'),
+  const outcome = await placeCopy(out, health, { athleteId, category, coachId, takenAt: new Date().toISOString() }, (row) =>
+    out.send((db) => db.from('health_shares').upsert({ owner_id: out.userId, coach_id: coachId, athlete_id: athleteId, category, ...row }, { onConflict: 'owner_id,coach_id,athlete_id,category' }).select('updated_at')),
   )
-  if (error || !data) return { ok: false, reason: 'failed' }
-  if (retractionCount(uid) === count && (await stillStands(supabase, uid, athleteId, note))) {
-    dismissEnded(athleteId, category, coachId)
-    return { ok: true }
-  }
-  const at = data[0]?.updated_at
-  const { error: left } = await out.send((db) => db.from('health_shares').delete().eq('owner_id', uid).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category).eq('updated_at', at))
-  if (left) noteRetraction(athleteId, category, [note.e])
-  return { ok: false, reason: 'changed' }
-}
-
-/** Den Vermerk auf dem Gerät und, wo die Phrase da ist, am Server ablegen. `changed`: dort gilt die Zusage nicht mehr. */
-async function noteShare(out: Outgoing, athleteId: string, health: StoredHealth, note: ShareNote): Promise<'ok' | 'changed' | 'failed'> {
-  const valid = (consents: StoredHealth['consents']) => grantsStanding(consents.find((c) => c.category === note.category), note.grants).every((s) => s === 'valid')
-  for (let i = 0; i < 6; i++) {
-    const memory = readMemory(out.userId)[athleteId]
-    const there = await readServerMeta(out.supabase, out.userId, athleteId)
-    if (there === 'failed') return 'failed'
-    const consents = mergeConsents(mergeConsents(health.consents, memory?.consents ?? []), there?.meta.consents ?? [])
-    if (!valid(consents)) return 'changed'
-    const known = mergeNotes(memory?.shares, there?.meta.shares)
-    const n = 1 + Math.max(0, ...known.map((x) => x.n))
-    const shares = mergeNotes(known, [{ ...note, n }])
-    remember(athleteId, { consents, shares }, out.userId)
-    if (!there) return 'ok'
-    const wrote = await writeServerMeta(out, athleteId, there, { ...there.meta, consents, shares })
-    if (wrote === 'failed') return 'failed'
-    if (wrote) return 'ok'
-  }
-  return 'failed'
-}
-/** Ob die Zusage hinter der Freigabe noch gilt. Ohne Antwort entscheidet der nächste Vergleich. */
-async function stillStands(supabase: Outgoing['supabase'], uid: string, athleteId: string, note: ShareNote): Promise<boolean> {
-  const there = await readServerMeta(supabase, uid, athleteId)
-  const consents = mergeConsents(readMemory(uid)[athleteId]?.consents ?? [], there && there !== 'failed' ? there.meta.consents : [])
-  return grantsStanding(consents.find((c) => c.category === note.category), note.grants).every((s) => s === 'valid')
+  if (outcome !== 'ok') return { ok: false, reason: outcome === 'overtaken' ? 'failed' : outcome }
+  dismissEnded(athleteId, category, coachId)
+  return { ok: true }
 }
 
 /**
@@ -219,6 +153,8 @@ export interface OwnShare {
   athleteId: string
   category: HealthCategory
   updatedAt: string
+  /** Was dieses Gerät darüber vermerkt hat (`lib/health/shareNotes.ts`). */
+  note?: ShareNote
 }
 
 /** Was dieses Konto gerade freigegeben hat — ohne es zu entschlüsseln. */
@@ -227,14 +163,15 @@ export async function ownShares(): Promise<OwnShare[]> {
   if (!uid) return []
   const supabase = await getSupabase()
   if (!supabase) return []
-  const { data, error } = await supabase.from('health_shares').select('coach_id, athlete_id, category, updated_at').eq('owner_id', uid)
+  const { data, error } = await supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', uid)
   if (error || !Array.isArray(data)) return []
-  return data.map((r: { coach_id: string; athlete_id: string; category: string; updated_at: string }) => ({
-    coachId: r.coach_id,
-    athleteId: r.athlete_id,
-    category: r.category as HealthCategory,
-    updatedAt: r.updated_at,
-  }))
+  const memory = readMemory(uid)
+  return Promise.all(
+    data.map(async (r: { coach_id: string; athlete_id: string; category: string; envelope: string; updated_at: string }) => {
+      const e = await sha256Hex(r.envelope)
+      return { coachId: r.coach_id, athleteId: r.athlete_id, category: r.category as HealthCategory, updatedAt: r.updated_at, note: memory[r.athlete_id]?.shares.find((n) => n.e === e) }
+    }),
+  )
 }
 
 export interface ReceivedShare {

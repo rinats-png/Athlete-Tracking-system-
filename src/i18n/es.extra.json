@@ -1489,7 +1489,7 @@
     "share": {
       "title": "Compartir con un entrenador",
       "subtitle": "Por categoría, una a una, revocable en cualquier momento.",
-      "intro": "Compartir es una copia del estado de hoy, cifrada para ese entrenador concreto. Las entradas nuevas le llegan solo cuando la actualizas.",
+      "intro": "Compartir es una copia del estado de hoy, cifrada para ese entrenador concreto. Las entradas nuevas le llegan solo cuando la actualizas. Si borras una entrada, también desaparece de la copia.",
       "checking": "Comprobando …",
       "locked": "Introduce primero tu frase. Sin ella la app no puede cifrar nada que otra persona pueda abrir.",
       "noCoach": "No hay ninguna cuenta de entrenador vinculada. Solo se comparte con alguien con quien estás vinculado.",
@@ -1513,6 +1513,7 @@
         "changed": "El consentimiento para esta categoría ha cambiado, quizá en otro dispositivo. No se ha compartido nada."
       },
       "ended": "{{category}} a {{coach}}: la aplicación ha retirado esta copia compartida porque no está claro si el consentimiento correspondiente sigue vigente. Puedes volver a compartirla.",
+      "endedEntry": "{{category}} a {{coach}}: has borrado una entrada. La aplicación no pudo quitarla por separado de la copia y por eso ha retirado toda la copia compartida. Puedes volver a compartirla.",
       "endedSeen": "Entendido",
       "elsewhere": "Otras copias compartidas desde esta cuenta",
       "unknownPerson": "La persona no está en este dispositivo"

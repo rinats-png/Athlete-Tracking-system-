@@ -71,9 +71,9 @@ import { hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
-import { changeHealth, newWithdrawals, withoutHeld } from '@/domain/health'
+import { changeHealth, withoutHeld } from '@/domain/health'
 import { keepMemory } from '@/lib/supabase/healthMemory'
-import { noteRetraction } from '@/lib/supabase/shareRetraction'
+import { noteHealthChange } from '@/lib/supabase/retractionQueue'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
@@ -1407,9 +1407,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         if (!before) return
         const health = changeHealth(before.health, fn, at)
         commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? { ...a, health } : a)) })
-        // Was der Trainer von einer widerrufenen Kategorie hat, muss auch weg.
+        // Was der Trainer von einer widerrufenen Kategorie oder einem gelöschten Eintrag hat, muss auch weg.
         if (mode === 'demo' || !accepts(before.id)) return
-        for (const category of newWithdrawals(before.health, health)) noteRetraction(before.id, category)
+        noteHealthChange(before.id, before.health, health)
       },
       peakWeeks: store.athletes.find((a) => a.id === store.activeAthleteId)?.peakWeeks ?? [],
       savePeakWeek: (week) => {

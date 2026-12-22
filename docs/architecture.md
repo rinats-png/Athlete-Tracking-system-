@@ -227,7 +227,12 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   verschlüsselt auf dem Server, bevor es sie gibt (`lib/health/shareNotes.ts`).
   Einen unbekannten Umschlag, etwa von einer älteren App, zieht die App zurück,
   sobald es in der Kategorie je einen Widerruf gab, und sagt es
-  (`share-ended-<kategorie>`). Jede laufende Freigabe des Kontos steht zum
+  (`share-ended-<kategorie>`). Ein einzeln gelöschter Eintrag geht auch aus der
+  Abschrift: der Vermerk nennt als Fingerabdrücke, was darin steht, und die App
+  verschliesst sie neu mit dem, was in derselben Fassung noch da ist, unter dem
+  alten Datum (`supabase/shareCopy.ts`). Neues und Geändertes geht nur mit
+  «Auffrischen» hinaus. Lässt sie sich nicht kürzen, endet sie ebenfalls mit
+  Hinweis. Jede laufende Freigabe des Kontos steht zum
   Zurückziehen da, auch die einer Person, die es hier nicht mehr gibt.
 
 ## 6. Backend (Supabase)

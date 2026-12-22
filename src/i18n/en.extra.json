@@ -1489,7 +1489,7 @@
     "share": {
       "title": "Sharing with a coach",
       "subtitle": "Per category, one at a time, revocable whenever.",
-      "intro": "Sharing means a copy of today’s state, encrypted for this one coach. New entries only reach them once you refresh it.",
+      "intro": "Sharing means a copy of today’s state, encrypted for this one coach. New entries only reach them once you refresh it. If you delete an entry, it also disappears from the copy.",
       "checking": "Checking …",
       "locked": "Enter your phrase first. Without it the app cannot encrypt anything another person could open.",
       "noCoach": "No coach account linked. Sharing only goes to someone you are linked with.",
@@ -1513,6 +1513,7 @@
         "changed": "The consent for this category has changed, perhaps on another device. Nothing was shared."
       },
       "ended": "{{category}} to {{coach}}: the app withdrew this share because it is unclear whether the consent behind it still applies. You can share it again.",
+      "endedEntry": "{{category}} to {{coach}}: you deleted an entry. The app could not remove it from the copy on its own, so it withdrew the whole share. You can share again.",
       "endedSeen": "Understood",
       "elsewhere": "Other shares from this account",
       "unknownPerson": "Person not on this device"

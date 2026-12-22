@@ -1489,7 +1489,7 @@
     "share": {
       "title": "Delen met een trainer",
       "subtitle": "Per categorie, één voor één, altijd in te trekken.",
-      "intro": "Delen is een afschrift van de stand van vandaag, versleuteld voor precies die trainer. Nieuwe items bereiken hem pas als je het ververst.",
+      "intro": "Delen is een afschrift van de stand van vandaag, versleuteld voor precies die trainer. Nieuwe items bereiken hem pas als je het ververst. Verwijder je een item, dan verdwijnt het ook uit het afschrift.",
       "checking": "Wordt gecontroleerd …",
       "locked": "Voer eerst je zin in. Zonder die zin kan de app niets versleutelen dat een ander kan openen.",
       "noCoach": "Geen trainersaccount gekoppeld. Delen gaat alleen naar iemand met wie je gekoppeld bent.",
@@ -1513,6 +1513,7 @@
         "changed": "De toestemming voor deze categorie is gewijzigd, misschien op een ander apparaat. Er is niets gedeeld."
       },
       "ended": "{{category}} aan {{coach}}: de app heeft dit delen ingetrokken, omdat onduidelijk is of de toestemming erachter nog geldt. Je kunt opnieuw delen.",
+      "endedEntry": "{{category}} aan {{coach}}: je hebt een item verwijderd. De app kon het niet afzonderlijk uit het afschrift halen en heeft daarom het hele delen ingetrokken. Je kunt opnieuw delen.",
       "endedSeen": "Begrepen",
       "elsewhere": "Ander gedeeld materiaal van dit account",
       "unknownPerson": "Persoon niet op dit apparaat"

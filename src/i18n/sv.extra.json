@@ -1489,7 +1489,7 @@
     "share": {
       "title": "Dela med en tränare",
       "subtitle": "Per kategori, en i taget, går att dra tillbaka när som helst.",
-      "intro": "En delning är en avskrift av dagens läge, krypterad för just den tränaren. Nya poster når hen först när du uppdaterar den.",
+      "intro": "En delning är en avskrift av dagens läge, krypterad för just den tränaren. Nya poster når hen först när du uppdaterar den. Raderar du en post försvinner den även ur avskriften.",
       "checking": "Kontrollerar …",
       "locked": "Skriv in din fras först. Utan den kan appen inte kryptera något som någon annan kan öppna.",
       "noCoach": "Inget tränarkonto kopplat. En delning går bara till någon du är kopplad till.",
@@ -1513,6 +1513,7 @@
         "changed": "Samtycket för den här kategorin har ändrats, kanske på en annan enhet. Inget har delats."
       },
       "ended": "{{category}} till {{coach}}: appen har dragit tillbaka delningen eftersom det är oklart om samtycket bakom den fortfarande gäller. Du kan dela på nytt.",
+      "endedEntry": "{{category}} till {{coach}}: du har raderat en post. Appen kunde inte ta bort den enskilt ur avskriften och har därför dragit tillbaka hela delningen. Du kan dela på nytt.",
       "endedSeen": "Uppfattat",
       "elsewhere": "Andra delningar från det här kontot",
       "unknownPerson": "Personen finns inte på den här enheten"
