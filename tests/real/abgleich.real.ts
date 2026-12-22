@@ -1,11 +1,14 @@
+import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { abgleichen, abmelden, aktiver, anmelden, bestand, entscheiden, geraet, geraetKurz, konflikte, korrigieren, loeschen, messen, ruhe, tagebuch, tagebuchKennung, uhrStellen, werte, type Geraet, type Wahl } from './geraet'
-import { ausfuehren, dbKurz, dokumente, festhalten, konto, reihen, rpc, sql, zaehler, type Konto } from './stack'
+import { SENSITIVE_CONSENT_VERSION } from '../../src/lib/sensitiveConsent'
+import { abgleichen, abmelden, aktiver, anmelden, befinden, bestand, einwilligen, entscheiden, geraet, geraetKurz, gesundheitImSpeicher, koerper, konflikte, korrigieren, loeschen, messen, ruhe, syncStand, tagebuch, tagebuchKennung, uhrStellen, ungesendet, werte, widerrufen, type Geraet, type Wahl } from './geraet'
+import { anfrage, ausfuehren, dbKurz, dokumente, festhalten, konto, reihen, rpc, sql, zaehler, type Konto } from './stack'
 
 /**
- * Die 16 Abgleichsszenarien aus docs/audit/supabase-lokal.md gegen einen echten
- * lokalen Supabase-Stack. Erwartet wird, was der Nutzer entschieden hat
+ * Die 16 Abgleichsszenarien aus docs/audit/supabase-lokal.md und sechs weitere
+ * (17–22: Einwilligung, Beitritt mit offenen Löschungen, grosse Bestände,
+ * Ab- und Anmelden) gegen einen echten lokalen Supabase-Stack. Erwartet wird, was der Nutzer entschieden hat
  * (ENTSCHEIDUNGEN.md, N8): nur anderswo Geändertes kommt von selbst, Unabhängiges
  * bleibt beidseitig, Konkurrierendes wird gegenübergestellt, nichts geht still
  * verloren. Geprüft werden je Fall die Gerätestände UND die Datenbankzeilen.
@@ -502,25 +505,32 @@ test('14 widerrufene Sitzung: Hinweis, nichts verloren, Messen geht weiter', asy
   expect(await konflikte(b)).toEqual([])
 })
 
-/** Teaminhaber mit Teamstufe und ein Trainer, der über den Einladungscode beitritt. */
-async function team(browser: Parameters<typeof geraet>[0], nr: string) {
+/** Teaminhaber mit Teamstufe, einer Messung und einem Einladungscode. */
+async function teamGruenden(browser: Parameters<typeof geraet>[0], nr: string, vorher: (a: Geraet) => Promise<void> = async () => {}) {
   const inhaber = await konto(`${nr}t`, 'coach')
-  const trainer = await konto(`${nr}c`, 'coach')
   // Freischaltungen schreibt nur der Server (Regel 5): hier per SQL gesät.
   ausfuehren(`insert into public.entitlements (user_id, product, status, source, started_at) values ('${inhaber.id}', 'coach_team', 'active', 'pruefung', now())`)
   const a = await neu(browser, 'Inhaber')
   await anmelden(a, inhaber)
   a.netz = false
   await messen(a, 3000)
+  await vorher(a)
   await abgleichen(a)
   expect((await rpc(inhaber.token, 'create_team', { p_name: 'Pruefteam' })).status).toBeLessThan(300)
-  const code = (await rpc(inhaber.token, 'create_team_invite')).body as string
+  return { inhaber, a, code: (await rpc(inhaber.token, 'create_team_invite')).body as string }
+}
+const imTeam = (trainer: Konto) => sql(`select 1 from public.team_members where user_id = '${trainer.id}'`).length
+
+/** Dazu ein Trainer mit leerem Gerät, der über den Code beitritt. */
+async function team(browser: Parameters<typeof geraet>[0], nr: string, vorher?: (a: Geraet) => Promise<void>) {
+  const { inhaber, a, code } = await teamGruenden(browser, nr, vorher)
+  const trainer = await konto(`${nr}c`, 'coach')
   const c = await neu(browser, 'Trainer')
   await anmelden(c, trainer)
   await c.page.goto(`/team/beitreten#${code}`, { waitUntil: 'domcontentloaded' })
   // Das Gerät ist leer: nach dem Mitnehmen eigener Athleten wird deshalb nicht gefragt.
   await c.page.getByRole('button', { name: 'Beitreten', exact: true }).click()
-  await expect.poll(() => sql(`select 1 from public.team_members where user_id = '${trainer.id}'`).length, { timeout: 30_000, message: 'Mitglied im Team' }).toBe(1)
+  await expect.poll(() => imTeam(trainer), { timeout: 30_000, message: 'Mitglied im Team' }).toBe(1)
   const bestaetigt = await expect(c.page.getByTestId('team-joined')).toBeVisible().then(() => true, () => false)
   const danach = (await c.page.locator('main').innerText()).slice(-600)
   await ruhe(c)
@@ -594,3 +604,525 @@ test('16 zwei Konten parallel: getrennt', async ({ browser }) => {
   expect(await werte(b)).toEqual([3002])
 })
 
+
+// --- 17, 18: gesundheitsnahe Angaben und Einwilligung ------------------------------------------
+
+const heute = (g: Geraet, zurueck = 0) => g.page.evaluate((n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }, zurueck)
+
+/** Gestern Schlaf, Stress und Gewicht; dazu Ruhepuls und Körperfett. */
+const GESUND = { schlaf: 7.5, stress: 2, ruhepuls: 52, fett: 14 }
+async function gesundheitEintragen(g: Geraet) {
+  await tagebuch(g, { gewicht: 75 }, 1)
+  await befinden(g, { schlaf: GESUND.schlaf, stress: GESUND.stress }, 1)
+  await koerper(g, { ruhepuls: GESUND.ruhepuls, gewicht: 75, fett: GESUND.fett })
+}
+type Quelle = { restingHr: unknown; biometrics: { measuredOn?: unknown; bodyFatPercent?: unknown }[]; diary: { day?: unknown; sleepHours?: unknown; stress?: unknown }[] }
+const gesundheit = (q: Quelle) => ({
+  ruhepuls: q.restingHr,
+  fett: q.biometrics.map((b) => b.bodyFatPercent ?? null),
+  tage: q.diary.filter((d) => d.sleepHours != null || d.stress != null).map((d) => [d.day, d.sleepHours ?? null, d.stress ?? null]).sort((x, y) => String(x[0]).localeCompare(String(y[0]))),
+})
+const gesundheitDb = (owner: string) => {
+  const d = dokumente(owner)[0].document
+  return gesundheit({ restingHr: d.profile?.restingHr, biometrics: d.biometrics ?? [], diary: lebend(owner).map((r) => r.payload) })
+}
+const gesundheitGeraet = async (g: Geraet) => {
+  const a = await aktiver(g)
+  return gesundheit({ restingHr: a.profile.restingHr, biometrics: a.biometrics, diary: a.diary })
+}
+
+test('17 Teamtrainer ohne Einwilligung gleicht ab und ändert: die Gesundheitsangaben des Inhabers bleiben', async ({ browser }) => {
+  const { inhaber, trainer, a, c } = await team(browser, 's17', async (g) => {
+    await einwilligen(g)
+    await gesundheitEintragen(g)
+  })
+  const [tag, gestern] = [await heute(a), await heute(a, 1)]
+  const soll = { ruhepuls: 52, fett: [14], tage: [[gestern, 7.5, 2]] }
+  expect(gesundheitDb(inhaber.id), 'Ausgangslage in der Datenbank').toEqual(soll)
+  expect(sql(`select 1 from public.sensitive_consents where user_id = '${trainer.id}'`), 'der Trainer wurde nie gefragt').toEqual([])
+  // Abgleichen, ohne etwas zu tun: keine Zeile wird geschrieben.
+  const vorher = zaehler(inhaber.id)
+  await abgleichen(c)
+  await abgleichen(c)
+  expect(zaehler(inhaber.id), 'ohne Eingabe kein Schreibvorgang').toBe(vorher)
+  expect(await gesundheitImSpeicher(c), 'nichts davon auf dem Gerät des Trainers').toEqual([])
+  // Der Inhaber trägt heute nur Schlaf ein; beim Trainer ist das kein leerer Tag.
+  await befinden(a, { schlaf: 8 })
+  await abgleichen(a)
+  await abgleichen(c)
+  expect((await aktiver(c)).diary.map((d) => [d.day, d.weightKg])).toEqual([[gestern, 75]])
+  // Der Trainer ändert genau diese Tage, den Körperwert von heute und misst.
+  await tagebuch(c, { gewicht: 77 }, 1)
+  await tagebuch(c, { gewicht: 78 })
+  await koerper(c, { gewicht: 76.5 })
+  await messen(c, 3222)
+  await abgleichen(c)
+  const nachTrainer = { gesundheit: gesundheitDb(inhaber.id), gewicht: dokumente(inhaber.id)[0].document.biometrics?.map((b) => b.bodyWeightKg) }
+  await abgleichen(a)
+  await abgleichen(c)
+  await abgleichen(a)
+  await stand('17', [inhaber, trainer], [a, c], { nachTrainer, beimTrainer: await gesundheitImSpeicher(c) })
+  const danach = { ...soll, tage: [[gestern, 7.5, 2], [tag, 8, null]] }
+  expect(nachTrainer, 'Datenbank gleich nach dem Trainer').toEqual({ gesundheit: danach, gewicht: [76.5] })
+  expect(gesundheitDb(inhaber.id), 'Datenbank am Ende').toEqual(danach)
+  expect(await gesundheitGeraet(a), 'Gerät des Inhabers').toEqual(danach)
+  // Und die Arbeit des Trainers ist beim Inhaber angekommen, ohne Rückfrage.
+  expect(await werte(a)).toEqual([3000, 3222])
+  expect((await aktiver(a)).diary.map((d) => [d.day, d.weightKg]).sort()).toEqual([[gestern, 77], [tag, 78]])
+  expect((await aktiver(a)).biometrics[0].bodyWeightKg).toBe(76.5)
+  expect(await gesundheitImSpeicher(c)).toEqual([])
+  expect([await konflikte(a), await konflikte(c)]).toEqual([[], []])
+  expect(dokumente(trainer.id), 'ins eigene Konto des Trainers wandert nichts').toEqual([])
+})
+
+test('17b Teamtrainer widerruft seine Einwilligung: aus dem Bestand des Inhabers verschwindet nichts', async ({ browser }) => {
+  const { inhaber, trainer, a, c } = await team(browser, 's17b', async (g) => {
+    await einwilligen(g)
+    await gesundheitEintragen(g)
+  })
+  const gestern = await heute(a, 1)
+  const soll = { ruhepuls: 52, fett: [14], tage: [[gestern, 7.5, 2]] }
+  await einwilligen(c)
+  await abgleichen(c)
+  expect(await gesundheitGeraet(c), 'mit Einwilligung kommen sie an').toEqual(soll)
+  await widerrufen(c)
+  expect(sql<{ w: boolean }>(`select withdrawn_at is not null w from public.sensitive_consents where user_id = '${trainer.id}'`)).toEqual([{ w: true }])
+  await tagebuch(c, { gewicht: 77 }, 1)
+  await abgleichen(c)
+  await abgleichen(a)
+  await stand('17b', [inhaber, trainer], [a, c])
+  expect(gesundheitDb(inhaber.id)).toEqual(soll)
+  expect(await gesundheitGeraet(a)).toEqual(soll)
+  expect((await aktiver(a)).diary.map((d) => d.weightKg)).toEqual([77])
+})
+
+for (const art of ['fehler', 'vor'] as const)
+  test(`18 neues Gerät, die Abfrage der Einwilligung scheitert (${art === 'fehler' ? 'der Dienst antwortet einmal mit 500' : 'keine Verbindung während des ersten Abgleichs'}): nichts wird genullt`, async ({ browser }) => {
+    const k = await konto('s18')
+    const a = await neu(browser, 'A')
+    await anmelden(a, k)
+    await einwilligen(a)
+    await gesundheitEintragen(a)
+    await messen(a, 3000)
+    await abgleichen(a)
+    const gestern = await heute(a, 1)
+    const soll = { ruhepuls: 52, fett: [14], tage: [[gestern, 7.5, 2]] }
+    expect(gesundheitDb(k.id), 'Ausgangslage').toEqual(soll)
+    const vorher = zaehler(k.id)
+    const b = await neu(browser, 'B')
+    const frage = { trifft: (method: string, path: string) => method === 'GET' && path.endsWith('/sensitive_consents'), art }
+    // Den Netzabbruch fängt die Bibliothek mit eigenen Wiederholungen ab: er dauert deshalb, bis der erste Abgleich vorbei ist.
+    b.stoerungen.push({ ...frage, dauernd: art === 'vor' })
+    await anmelden(b, k)
+    await expect.poll(async () => (await syncStand(b)).lastSyncedAt, { timeout: 40_000, message: 'erster Abgleich auf B' }).not.toBeNull()
+    await ruhe(b)
+    b.netz = false
+    const erster = { gescheitert: b.anfragen.filter((x) => /sensitive_consents \[/.test(x.was)).length, b: await gesundheitGeraet(b), datenbank: gesundheitDb(k.id), geschrieben: zaehler(k.id) - vorher }
+    // Auf B dasselbe Gewicht ändern, wieder ohne Auskunft.
+    b.stoerungen.splice(0)
+    b.stoerungen.push({ ...frage, dauernd: art === 'vor' })
+    await tagebuch(b, { gewicht: 76 }, 1)
+    await abgleichen(b, { warten: false })
+    const zweiter = { b: await gesundheitGeraet(b), datenbank: gesundheitDb(k.id) }
+    b.stoerungen.splice(0)
+    await abgleichen(b)
+    await abgleichen(b)
+    await abgleichen(a)
+    await stand(`18-${art}`, k, [a, b], { erster, zweiter })
+    expect(erster.gescheitert, 'die Abfrage ist wirklich gescheitert').toBeGreaterThan(0)
+    expect(erster.datenbank, 'Datenbank nach dem ersten Abgleich').toEqual(soll)
+    expect(erster.geschrieben, 'das neue Gerät schreibt nichts').toBe(0)
+    expect(zweiter.datenbank, 'Datenbank nach der Änderung ohne Auskunft').toEqual(soll)
+    expect(gesundheitDb(k.id), 'Datenbank am Ende').toEqual(soll)
+    for (const g of [a, b]) {
+      expect(await gesundheitGeraet(g), g.name).toEqual(soll)
+      expect((await aktiver(g)).diary.map((d) => d.weightKg), g.name).toEqual([76])
+      expect(await werte(g)).toEqual([3000])
+      expect(await konflikte(g)).toEqual([])
+    }
+  })
+
+test('18b Gegenprobe: der eigene ausdrückliche Widerruf räumt die Datenbank, beide Geräte behalten die Angaben', async ({ browser }) => {
+  const k = await konto('s18b')
+  const a = await neu(browser, 'A')
+  await anmelden(a, k)
+  await einwilligen(a)
+  await gesundheitEintragen(a)
+  await abgleichen(a)
+  const b = await neu(browser, 'B')
+  await anmelden(b, k)
+  await abgleichen(b)
+  const gestern = await heute(a, 1)
+  const soll = { ruhepuls: 52, fett: [14], tage: [[gestern, 7.5, 2]] }
+  expect(await gesundheitGeraet(b), 'B hat sie mit Einwilligung erhalten').toEqual(soll)
+  await widerrufen(a)
+  const nachWiderruf = gesundheitDb(k.id)
+  await abgleichen(b)
+  await abgleichen(a)
+  await stand('18b', k, [a, b], { nachWiderruf })
+  const leer = { ruhepuls: null, fett: [null], tage: [] }
+  expect(nachWiderruf).toEqual(leer)
+  expect(gesundheitDb(k.id), 'auch das zweite Gerät schreibt sie nicht zurück').toEqual(leer)
+  expect(lebend(k.id).map((r) => r.payload.weightKg), 'das Übrige bleibt').toEqual([75])
+  expect(await gesundheitGeraet(a)).toEqual(soll)
+  expect(await gesundheitGeraet(b)).toEqual(soll)
+})
+
+/** Der Dienst ist da, nur der Bestand kommt nicht durch: so bleibt Vorgemerktes vorgemerkt. */
+const BESTAND_ZU = { trifft: (_method: string, path: string) => /athlete_documents|athlete_series|sync_revisions|push_series/.test(path), art: 'fehler', dauernd: true } as const
+
+// --- 19: Beitritt mit eigenem Bestand -----------------------------------------------------------
+
+const person = (g: Geraet, name: string) => g.page.getByRole('listitem').filter({ has: g.page.getByRole('textbox', { name: `Name von ${name}`, exact: true }) })
+/** Anna (danach aktiv, noch ohne Messung) und Bea mit 3500. Gibt beide Kennungen zurück. */
+async function zweiAthleten(g: Geraet): Promise<[string, string]> {
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await g.page.getByRole('textbox', { name: /^Name von/ }).first().fill('Anna')
+  await g.page.getByRole('button', { name: 'Athlet hinzufügen' }).first().click()
+  await g.page.getByRole('textbox', { name: /^Name von/ }).last().fill('Bea')
+  await expect.poll(async () => (await bestand(g)).athletes.map((x) => x.name)).toEqual(['Anna', 'Bea'])
+  const [anna, bea] = (await bestand(g)).athletes.map((x) => x.id)
+  const waehlen = async (name: string, id: string) => {
+    await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    const knopf = person(g, name).getByRole('button', { name: 'Wechseln' })
+    if ((await bestand(g)).activeAthleteId !== id) await knopf.click()
+    await expect.poll(async () => (await bestand(g)).activeAthleteId).toBe(id)
+  }
+  await waehlen('Bea', bea)
+  await messen(g, 3500)
+  await waehlen('Anna', anna)
+  return [anna, bea]
+}
+async function athletLoeschen(g: Geraet, name: string): Promise<void> {
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await person(g, name).getByRole('button', { name: 'Athlet löschen' }).click()
+  await person(g, name).getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
+  await expect.poll(async () => (await bestand(g)).athletes.some((x) => x.name === name), { timeout: 30_000 }).toBe(false)
+}
+
+test('19 Teambeitritt «im eigenen Konto lassen», Löschungen und Testtag noch nicht übertragen: nichts verloren, nichts im Team', async ({ browser }, info) => {
+  const { inhaber, a, code } = await teamGruenden(browser, 's19')
+  const trainer = await konto('s19c', 'coach')
+  const c = await neu(browser, 'Trainer')
+  await anmelden(c, trainer)
+  c.netz = false
+  // Zwei eigene Athleten mit Messungen, im eigenen Konto abgeglichen.
+  const [anna, bea] = await zweiAthleten(c)
+  const weg = await messen(c, 3001)
+  await messen(c, 3002)
+  await abgleichen(c)
+  expect([dbWerte(trainer.id, anna), dbWerte(trainer.id, bea)]).toEqual([[3001, 3002], [3500]])
+
+  // Ohne Netz: eine Messung und eine Person löschen, eine Messung, ein Gewicht und einen Testtag anlegen.
+  await loeschen(c, weg)
+  await messen(c, 3003)
+  await tagebuch(c, { gewicht: 66 })
+  await athletLoeschen(c, 'Bea')
+  await c.page.goto('/trainer/testtag', { waitUntil: 'domcontentloaded' })
+  await c.page.getByRole('button', { name: 'Testtag anlegen' }).click()
+  await c.page.getByLabel('Bezeichnung').fill('Vereinstest')
+  await c.page.getByLabel('Batterie').selectOption({ label: 'Allgemeine Fitness' })
+  await c.page.getByRole('button', { name: 'Anlegen', exact: true }).click()
+  await expect.poll(async () => (await bestand(c)).testDays.length).toBe(1)
+  const vorgemerkt = await c.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{}').deleted ?? {}))
+  expect(vorgemerkt, 'die Löschung wartet auf dem Gerät').toEqual([bea])
+  const teamVorher = JSON.stringify([dokumente(inhaber.id), reihen(inhaber.id)])
+
+  // Beitreten, während der Bestand selbst nicht durchkommt: solange das Eigene nicht oben ist, wird nicht gewechselt.
+  c.stoerungen.push({ ...BESTAND_ZU })
+  c.netz = true
+  await c.page.goto(`/team/beitreten#${code}`, { waitUntil: 'domcontentloaded' })
+  await c.page.getByRole('radio', { name: /^In meinem eigenen Konto lassen/ }).check()
+  await c.page.getByRole('button', { name: 'Beitreten', exact: true }).click()
+  await expect.poll(() => imTeam(trainer), { timeout: 30_000, message: 'Mitglied im Team' }).toBe(1)
+  await ruhe(c)
+  const gesperrt = { geraet: (await bestand(c)).athletes.map((x) => [x.name, x.results.map((r) => r.score)]), testtage: (await bestand(c)).testDays.length, eigenesKonto: dbWerte(trainer.id, anna) }
+
+  // Jetzt kommt alles durch.
+  c.stoerungen.splice(0)
+  await abgleichen(c)
+  const eigen = () => ({ anna: dbWerte(trainer.id, anna), beaGeloescht: dokumente(trainer.id).find((d) => d.athlete_id === bea)?.deleted_at != null, gewicht: lebend(trainer.id).map((r) => r.payload.weightKg) })
+  const nachBeitritt = { eigen: eigen(), geraet: (await bestand(c)).athletes.map((x) => [x.name, x.results.map((r) => r.score)]), sicherung: (await ungesendet(c)).map((u) => ({ anzahl: u.count, testtage: u.data.testDays.map((t) => t.title), messungen: u.data.athletes.flatMap((x) => x.results).length })) }
+  await stand('19-im-team', [inhaber, trainer], [a, c], { gesperrt, nachBeitritt })
+  expect(gesperrt, 'nichts gewechselt, solange das Eigene nicht oben ist').toEqual({ geraet: [['Anna', expect.arrayContaining([3002, 3003])]], testtage: 1, eigenesKonto: [3001, 3002] })
+  expect(nachBeitritt.eigen, 'im eigenen Konto ist der letzte Stand samt Löschungen').toEqual({ anna: [3002, 3003], beaGeloescht: true, gewicht: [66] })
+  expect(await werte(c), 'das Gerät zeigt den Teambestand').toEqual([3000])
+  expect(JSON.stringify(await bestand(c))).not.toContain('Anna')
+  expect(nachBeitritt.sicherung).toEqual([{ anzahl: 1, testtage: ['Vereinstest'], messungen: 0 }])
+  await abgleichen(a)
+  expect(JSON.stringify([dokumente(inhaber.id), reihen(inhaber.id)]), 'im Team ist nichts davon angekommen').toBe(teamVorher)
+  expect(await werte(a)).toEqual([3000])
+
+  // Die Sicherung als Datei holen, das Team verlassen: der eigene Bestand kommt zurück.
+  // Verlassen über die Schnittstelle: ohne eingeschaltete Abrechnung zeigt dieser Bau das Teamfeld im Profil nicht.
+  await c.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const [datei] = await Promise.all([c.page.waitForEvent('download'), c.page.getByTestId('sync-unsent-save').click()])
+  const pfad = info.outputPath('ungesendet.json')
+  await datei.saveAs(pfad)
+  c.netz = true
+  expect((await rpc(trainer.token, 'leave_team')).status).toBeLessThan(300)
+  expect(imTeam(trainer)).toBe(0)
+  await c.page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect.poll(async () => (await bestand(c)).athletes.map((x) => x.name), { timeout: 40_000, message: 'der eigene Bestand kommt zurück' }).toEqual(['Anna'])
+  await ruhe(c)
+  await abgleichen(c)
+  const zurueck = { werte: await werte(c), gewicht: (await aktiver(c)).diary.map((d) => d.weightKg), testtage: (await bestand(c)).testDays.length }
+  // Und der Testtag lässt sich aus der Datei zurückspielen.
+  await c.page.goto('/profil')
+  await c.page.getByLabel('Importieren').setInputFiles({ name: 'ungesendet.json', mimeType: 'application/json', buffer: readFileSync(pfad) })
+  await expect(c.page.getByTestId('restore')).toBeVisible({ timeout: 15_000 })
+  await c.page.getByTestId('restore-apply').click()
+  await expect.poll(async () => (await bestand(c)).testDays.map((t) => [t.title, t.athleteIds])).toEqual([['Vereinstest', [anna]]])
+  await abgleichen(c)
+  await stand('19', [inhaber, trainer], [a, c], { zurueck, testtageAmEnde: (await bestand(c)).testDays.length })
+  expect(zurueck).toEqual({ werte: [3002, 3003], gewicht: [66], testtage: 0 })
+  expect(eigen()).toEqual({ anna: [3002, 3003], beaGeloescht: true, gewicht: [66] })
+  expect((await bestand(c)).athletes.map((x) => x.name), 'Bea bleibt gelöscht').toEqual(['Anna'])
+  expect(JSON.stringify([dokumente(inhaber.id), reihen(inhaber.id)])).toBe(teamVorher)
+})
+
+// --- 20: über der Antwortgrenze des Dienstes (1000 Zeilen) ----------------------------------------
+
+test('20 mehr als 1000 Tagebuchzeilen: hoch, auf ein neues Gerät, zurück, vollständig und einfach', async ({ browser }) => {
+  test.setTimeout(900_000)
+  const ANZAHL = 1250
+  const k = await konto('s20')
+  const a = await neu(browser, 'A')
+  await anmelden(a, k)
+  a.netz = false
+  await messen(a, 3000)
+  await tagebuch(a, { gewicht: 80 })
+  // Die Vorgeschichte: derselbe Eintrag, wie ihn die Oberfläche anlegt, für jeden Tag davor.
+  await a.page.goto('/icon-192.png')
+  await a.page.evaluate((n) => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const athlet = d.athletes.find((x: { id: string }) => x.id === d.activeAthleteId)
+    const muster = athlet.diary[0]
+    const ab = Date.parse(`${muster.day}T12:00:00Z`)
+    for (let i = 1; i < n; i++) athlet.diary.push({ ...muster, id: `alt-${String(i).padStart(5, '0')}`, day: new Date(ab - i * 86_400_000).toISOString().slice(0, 10), weightKg: 60 + (i % 300) / 10 })
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  }, ANZAHL)
+  const tage = async (g: Geraet) => (await aktiver(g)).diary.map((d) => `${d.day}=${d.weightKg}`).sort()
+  const soll = await tage(a)
+  expect(soll).toHaveLength(ANZAHL)
+  await abgleichen(a, { geduldMs: 180_000 })
+  const db = () => lebend(k.id).map((r) => `${r.day}=${r.payload.weightKg}`).sort()
+  expect(db(), 'Datenbank nach dem Hochladen').toEqual(soll)
+  expect(new Set(lebend(k.id).map((r) => r.day)).size, 'jeder Tag einmal').toBe(ANZAHL)
+  const nachHoch = zaehler(k.id)
+
+  const b = await neu(browser, 'B')
+  await anmelden(b, k)
+  await abgleichen(b, { geduldMs: 180_000 })
+  const seiten = b.anfragen.filter((x) => x.was.startsWith('GET /rest/v1/athlete_series')).length
+  const aufB = await tage(b)
+  const geschrieben = zaehler(k.id) - nachHoch
+  // Eine Änderung am ältesten Ende und eine Messung: nur diese gehen hinaus.
+  await b.page.goto('/icon-192.png')
+  const aeltester = soll[0].split('=')[0]
+  await b.page.evaluate((tag) => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const e = d.athletes.find((x: { id: string }) => x.id === d.activeAthleteId).diary.find((x: { day: string }) => x.day === tag)
+    Object.assign(e, { weightKg: 99, updatedAt: new Date().toISOString() })
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  }, aeltester)
+  await messen(b, 3200)
+  const vor = zaehler(k.id)
+  await abgleichen(b, { geduldMs: 180_000 })
+  const nurDiese = zaehler(k.id) - vor
+  await abgleichen(a, { geduldMs: 180_000 })
+  const ende = soll.map((x) => (x.startsWith(aeltester) ? `${aeltester}=99` : x))
+  festhalten('20', { zeilen: { datenbank: db().length, a: (await tage(a)).length, b: (await tage(b)).length, geloescht: reihen(k.id).filter((r) => r.deleted_at).length }, seitenBeimErstenHolen: seiten, schreibvorgaengeDesNeuenGeraets: geschrieben, schreibvorgaengeNachZweiAenderungen: nurDiese, konflikte: [await konflikte(a), await konflikte(b)] })
+  expect(aufB, 'das neue Gerät hat alles').toEqual(soll)
+  expect(geschrieben, 'und schreibt beim Holen nichts').toBe(0)
+  expect(nurDiese, 'eine Tagebuchzeile und das Dokument').toBe(2)
+  expect(db()).toEqual(ende)
+  expect(await tage(a)).toEqual(ende)
+  expect(await tage(b)).toEqual(ende)
+  expect(reihen(k.id).filter((r) => r.deleted_at)).toEqual([])
+  expect(await werte(a)).toEqual([3000, 3200])
+  expect([await konflikte(a), await konflikte(b)]).toEqual([[], []])
+})
+
+/** Weitere Athleten nach dem Vorbild des ersten, über die öffentliche Schnittstelle: wie von einem anderen Gerät desselben Kontos. */
+async function athletenDazu(k: Konto, anzahl: number, dazu: object = {}): Promise<string[]> {
+  const [erstes] = sql<{ schema_version: number; document: Record<string, unknown> }>(`select schema_version, document from public.athlete_documents where owner_id = '${k.id}' limit 1`)
+  const kennungen = Array.from({ length: anzahl }, () => randomUUID())
+  for (let von = 0; von < anzahl; von += 250) {
+    const zeilen = kennungen.slice(von, von + 250).map((id, i) => ({ owner_id: k.id, athlete_id: id, schema_version: erstes.schema_version, device_id: 'pruef', document: { ...erstes.document, id, name: `Athlet ${von + i + 1}`, isSelf: false, results: [], deletions: [], ...dazu } }))
+    expect((await anfrage(k.token, 'POST', '/rest/v1/athlete_documents', zeilen, { prefer: 'return=minimal' })).status).toBe(201)
+  }
+  return kennungen
+}
+const athletenAuf = async (g: Geraet) => (await bestand(g)).athletes.map((x) => x.id).sort()
+/** Was der Dienst abgelehnt hat oder unbeantwortet blieb, je Anfrage und Antwort einmal. */
+const abgelehnt = (g: Geraet, seit = 0) => [...new Set(g.anfragen.slice(seit).filter((x) => x.status != null && (x.status === 0 || x.status >= 400) && !x.was.endsWith(']')).map((x) => `${x.was}: ${x.status}, Adresse ${x.zeichen} Zeichen`))]
+
+test('20b mehr als 1000 Athleten: neue Geräte holen alle, eine Löschung trifft genau einen', async ({ browser }) => {
+  test.setTimeout(900_000)
+  const k = await konto('s20b', 'coach')
+  const a = await neu(browser, 'A')
+  await anmelden(a, k)
+  a.netz = false
+  await messen(a, 3000)
+  await abgleichen(a)
+  const alle = [(await aktiver(a)).id, ...(await athletenDazu(k, 1049))].sort()
+  expect(dokumente(k.id)).toHaveLength(1050)
+  const vorher = zaehler(k.id)
+  const b = await neu(browser, 'B')
+  await anmelden(b, k)
+  await abgleichen(b, { geduldMs: 240_000 })
+  const geholt = { b: (await athletenAuf(b)).length, geschrieben: zaehler(k.id) - vorher }
+  expect(await athletenAuf(b), 'das neue Gerät hat alle').toEqual(alle)
+  // B löscht einen aus dem hinteren Teil.
+  const opfer = dokumente(k.id).find((d) => d.document.name === 'Athlet 1040')!.athlete_id
+  await athletLoeschen(b, 'Athlet 1040')
+  await abgleichen(b, { geduldMs: 240_000 })
+  const c = await neu(browser, 'C')
+  await anmelden(c, k)
+  await abgleichen(c, { geduldMs: 240_000 })
+  const rest = alle.filter((x) => x !== opfer)
+  const geloescht = dokumente(k.id).filter((d) => d.deleted_at).map((d) => d.athlete_id)
+  festhalten('20b', { geholt, nachLoeschung: { b: (await athletenAuf(b)).length, c: (await athletenAuf(c)).length, datenbankLebend: dokumente(k.id).filter((d) => !d.deleted_at).length, geloescht: geloescht.length }, abgelehnt: [abgelehnt(b), abgelehnt(c)] })
+  expect(geholt.geschrieben, 'beim Holen wird nichts geschrieben').toBe(0)
+  expect(geloescht).toEqual([opfer])
+  expect(dokumente(k.id).filter((d) => !d.deleted_at).map((d) => d.athlete_id).sort()).toEqual(rest)
+  expect(await athletenAuf(b)).toEqual(rest)
+  expect(await athletenAuf(c)).toEqual(rest)
+})
+
+test('20c ein bereits abgeglichenes Gerät, inzwischen kamen 250 Athleten von einem anderen dazu: sie kommen an', async ({ browser }) => {
+  const k = await konto('s20c', 'coach')
+  const a = await neu(browser, 'A')
+  await anmelden(a, k)
+  a.netz = false
+  await messen(a, 3000)
+  await abgleichen(a)
+  const alle = [(await aktiver(a)).id, ...(await athletenDazu(k, 250))].sort()
+  await messen(a, 3100)
+  const vorher = await syncStand(a)
+  const seit = a.anfragen.length
+  for (let i = 0; i < 2; i++) await abgleichen(a, { warten: false })
+  const nachher = { athleten: (await athletenAuf(a)).length, abgeschlossen: (await syncStand(a)).lastSyncedAt !== vorher.lastSyncedAt, messungInDerDatenbank: dbWerte(k.id).includes(3100), abgelehnt: abgelehnt(a, seit) }
+  festhalten('20c', nachher)
+  expect.soft(nachher.abgelehnt, 'der Dienst nimmt jede Anfrage an').toEqual([])
+  expect.soft(nachher.abgeschlossen, 'der Abgleich wird fertig').toBe(true)
+  expect.soft(nachher.messungInDerDatenbank, 'die eigene neue Messung geht hinaus').toBe(true)
+  expect.soft(await athletenAuf(a), 'alle Athleten sind da').toEqual(alle)
+})
+
+test('20d 250 Athleten mit gesundheitsnahen Angaben, dann der Widerruf: die Datenbank wird geräumt', async ({ browser }) => {
+  const k = await konto('s20d', 'coach')
+  const a = await neu(browser, 'A')
+  await anmelden(a, k)
+  a.netz = false
+  await messen(a, 3000)
+  await abgleichen(a)
+  const [{ p }] = sql<{ p: object }>(`select document -> 'profile' p from public.athlete_documents where owner_id = '${k.id}'`)
+  await athletenDazu(k, 250, { profile: { ...p, restingHr: 52 } })
+  expect((await anfrage(k.token, 'POST', '/rest/v1/sensitive_consents', { user_id: k.id, version: SENSITIVE_CONSENT_VERSION, kind: 'coach', age_confirmed: true })).status).toBe(201)
+  // Ein neues Gerät mit gültiger Einwilligung: bekommt alles.
+  const b = await neu(browser, 'B')
+  await anmelden(b, k)
+  await abgleichen(b, { geduldMs: 120_000 })
+  const mitPuls = () => dokumente(k.id).filter((d) => d.document.profile?.restingHr != null).length
+  expect([(await athletenAuf(b)).length, mitPuls()], 'Ausgangslage').toEqual([251, 250])
+  const seit = b.anfragen.length
+  await widerrufen(b)
+  for (let i = 0; i < 2; i++) await abgleichen(b, { warten: false })
+  const nachher = { datenbankMitRuhepuls: mitPuls(), aufDemGeraet: (await bestand(b)).athletes.filter((x) => x.profile.restingHr != null).length, abgelehnt: abgelehnt(b, seit) }
+  festhalten('20d', nachher)
+  expect.soft(nachher.abgelehnt, 'der Dienst nimmt jede Anfrage an').toEqual([])
+  expect.soft(nachher.datenbankMitRuhepuls, 'nach dem Widerruf steht nichts mehr in der Datenbank').toBe(0)
+  expect.soft(nachher.aufDemGeraet, 'das Gerät behält die Angaben').toBe(250)
+})
+
+// --- 21, 22: Abmelden und mit demselben Konto wieder anmelden; der Bestand bleibt auf dem Gerät ------------
+
+for (const entfernt of [false, true])
+  test(`21 Teamtrainer meldet sich ab und wieder an, ${entfernt ? 'inzwischen aus dem Team entfernt' : 'weiter im Team'}: kein Teamdatensatz im eigenen Konto`, async ({ browser }) => {
+    const { inhaber, trainer, a, c } = await team(browser, 's21', (g) => tagebuch(g, { gewicht: 75 }))
+    const teamVorher = JSON.stringify([dokumente(inhaber.id), reihen(inhaber.id)])
+    expect(dokumente(trainer.id), 'Ausgangslage: das eigene Konto ist leer').toEqual([])
+    await abmelden(c)
+    expect(await werte(c), 'der Bestand bleibt beim Abmelden auf dem Gerät').toEqual([3000])
+    c.netz = false
+    if (entfernt) expect((await rpc(inhaber.token, 'remove_team_member', { p_user_id: trainer.id })).status).toBeLessThan(300)
+    await anmelden(c, trainer)
+    await ruhe(c)
+    await abgleichen(c)
+    await abgleichen(c)
+    await abgleichen(a)
+    const eigen = { dokumente: dokumente(trainer.id).map((d) => (d.document.results ?? []).map((r) => r.score)), reihen: reihen(trainer.id).map((r) => `${r.day} ${r.payload.weightKg}kg`) }
+    await stand(entfernt ? '21-entfernt' : '21-im-team', [inhaber, trainer], [a, c], { eigen, ungesendet: (await ungesendet(c)).map((u) => u.count) })
+    expect.soft(eigen, 'im eigenen Konto des Trainers liegt nichts vom Team').toEqual({ dokumente: [], reihen: [] })
+    expect.soft(JSON.stringify([dokumente(inhaber.id), reihen(inhaber.id)]), 'der Teambestand ist unverändert').toBe(teamVorher)
+    // Weiter im Team: der Teambestand ist da. Entfernt: er hat das Gerät verlassen.
+    expect.soft(await werte(c), 'auf dem Gerät des Trainers').toEqual(entfernt ? [] : [3000])
+    expect.soft(await werte(a), 'auf dem Gerät des Inhabers').toEqual([3000])
+  })
+
+test('21b dasselbe mit einer noch nicht gesendeten Messung: sie geht ins Team, nicht ins eigene Konto', async ({ browser }) => {
+  const { inhaber, trainer, a, c } = await team(browser, 's21b')
+  c.netz = false
+  await messen(c, 3333)
+  c.stoerungen.push({ ...BESTAND_ZU })
+  await abmelden(c)
+  c.netz = false
+  c.stoerungen.splice(0)
+  await anmelden(c, trainer)
+  await ruhe(c)
+  await abgleichen(c)
+  await abgleichen(a)
+  const sicherung = (await ungesendet(c)).flatMap((u) => u.data.athletes.flatMap((x) => x.results.map((r) => r.score)))
+  await stand('21b', [inhaber, trainer], [a, c], { sicherung })
+  expect.soft(dbWerte(trainer.id), 'im eigenen Konto des Trainers liegt nichts vom Team').toEqual([])
+  expect.soft(dbWerte(inhaber.id), 'die Messung ist im Team').toEqual([3000, 3333])
+  expect.soft([...dbWerte(inhaber.id), ...sicherung], 'im Team oder wenigstens in der Sicherung').toContain(3333)
+  expect.soft(await werte(a), 'der Inhaber sieht sie').toEqual([3000, 3333])
+})
+
+test('22 Athlet gelöscht, vor dem Abgleich ab- und wieder angemeldet: er kehrt nicht zurück', async ({ browser }) => {
+  const k = await konto('s22', 'coach')
+  const a = await neu(browser, 'A')
+  await anmelden(a, k)
+  a.netz = false
+  const [anna, bea] = await zweiAthleten(a)
+  const messung = await messen(a, 3001)
+  await messen(a, 3002)
+  await abgleichen(a)
+  const b = await neu(browser, 'B')
+  await anmelden(b, k)
+  await abgleichen(b)
+  expect((await bestand(b)).athletes.map((x) => x.name).sort(), 'Ausgangslage auf B').toEqual(['Anna', 'Bea'])
+  // Auf A eine Person und bei der anderen eine Messung löschen; beides erreicht den Server vor dem Abmelden nicht.
+  await athletLoeschen(a, 'Bea')
+  await loeschen(a, messung)
+  a.stoerungen.push({ ...BESTAND_ZU })
+  await abmelden(a)
+  a.netz = false
+  a.stoerungen.splice(0)
+  expect([dbWerte(k.id, anna), dbWerte(k.id, bea)], 'die Löschungen sind noch nicht oben').toEqual([[3001, 3002], [3500]])
+  await anmelden(a, k)
+  await ruhe(a)
+  await abgleichen(a)
+  // «Abmelden» beendet die Sitzungen aller Geräte dieses Kontos (Vorgabe des Anmeldedienstes): B meldet sich neu an.
+  b.netz = true
+  await b.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const sitzungB = await expect(b.page.getByTestId('sync-panel').getByRole('button', { name: 'Jetzt abgleichen' })).toBeEnabled({ timeout: 8_000 }).then(() => 'gilt weiter', () => 'beendet')
+  if (sitzungB === 'beendet') {
+    await b.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await b.page.getByTestId('sync-attention').getByRole('button', { name: 'Neu anmelden' }).click()
+    await expect(b.page.locator('input[type=password]')).toBeVisible({ timeout: 20_000 })
+    await anmelden(b, k)
+  }
+  await abgleichen(b)
+  await abgleichen(a)
+  const personen = async (g: Geraet) => (await bestand(g)).athletes.map((x) => x.name).sort()
+  const lebt = dokumente(k.id).filter((d) => !d.deleted_at).map((d) => d.document.name)
+  await stand('22', k, [a, b], { sitzungB, lebt, a: await personen(a), b: await personen(b) })
+  expect.soft(await personen(a), 'auf dem Gerät, das gelöscht hat').toEqual(['Anna'])
+  expect.soft(lebt, 'in der Datenbank').toEqual(['Anna'])
+  expect.soft(await personen(b), 'auf dem zweiten Gerät').toEqual(['Anna'])
+  expect.soft(dbWerte(k.id, anna), 'auch die gelöschte Messung bleibt gelöscht').toEqual([3002])
+})

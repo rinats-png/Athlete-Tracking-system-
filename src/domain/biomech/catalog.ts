@@ -141,6 +141,16 @@ const SQUATS = ['back_squat', 'front_squat']
 const SQUAT_LIKE = [...SQUATS, 'thruster']
 const LUNGES = ['lunge']
 
+/**
+ * Aufgaben, für die Munro 2012 den Messfehler des Projektionswinkels bestimmt
+ * hat. Für beidbeinige Kniebeugen, Thruster und Ausfallschritte gilt er nicht.
+ */
+const MUNRO_TASKS = ['single_leg_squat', 'drop_jump', 'single_leg_landing']
+
+/** Messfehler-Satz zum FPPA je Übung — ohne passende Aufgabe ehrlich «keiner». */
+export const fppaErrorText = (rule: string): string =>
+  MUNRO_TASKS.includes(rule) ? 'Munro 2012: Messfehler SEM 2,7–3,0°, kleinste erkennbare Veränderung 7,5–8,9°.' : 'Kein belegter Messfehler für diese Übung.'
+
 const neutral = (key: string) => (rec: CalibrationRecordV1) => (Number.isFinite(rec.neutral[key]) ? rec.neutral[key] : null)
 
 const RANGE = (key: string, note: string): CalibrationUse => ({ kind: 'range', base: neutral(key), note })
@@ -307,7 +317,7 @@ export const BIOMECH_FEATURES: BiomechFeature[] = [
     requires: [REQ_FRONT, REQ_BODY, 'Kamera auf Kniehöhe bis Hüfthöhe'],
     errors: [ERR_POSE, ERR_FAR, 'Fußstellung und Standbreite verändern den Winkel (Lorenzetti 2018)', ERR_OCCL],
     sources: ['munro2012', 'lorenzetti2018', 'macrum2012', 'wade2023'],
-    limits: LIM + LIM_SET + ' Projektionswinkel, kein 3D-Kniewinkel; Munro 2012: kleinste erkennbare Veränderung 7,5–8,9°. Zeigt der Oberschenkel zur Kamera (Bildlänge unter 50 % der vollen Länge, tiefe Beuge), kein Wert — dann `knee_sep`. Ohne Frontkalibrierung ist die Drehung der Kamera nicht von der eigenen Schulterbreite zu trennen; schon wenige Grad Drehung verschieben den Winkel bei gebeugtem Bein stark.',
+    limits: LIM + LIM_SET + ' Projektionswinkel, kein 3D-Kniewinkel. ' + [...new Set([...SQUAT_LIKE, ...LUNGES].map(fppaErrorText))].join(' ') + ' Zeigt der Oberschenkel zur Kamera (Bildlänge unter 50 % der vollen Länge, tiefe Beuge), kein Wert — dann `knee_sep`. Ohne Frontkalibrierung ist die Drehung der Kamera nicht von der eigenen Schulterbreite zu trennen; schon wenige Grad Drehung verschieben den Winkel bei gebeugtem Bein stark.',
     needsCalibration: 'required',
     calibration: { kind: 'offset', offset: (rec, _rule, side) => (side ? (Number.isFinite(rec.neutral[`kneeFppa${side}`]) ? rec.neutral[`kneeFppa${side}`] : null) : null), note: 'Abzug des eigenen Winkels im Stand (Bein- und Punktlage) und eigene Schulterbreite für die Ansichtsschätzung' },
     compute: kneeFppaAtTurn,
