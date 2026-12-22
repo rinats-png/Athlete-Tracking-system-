@@ -54,6 +54,8 @@ export const CARB_BANDS: Record<LoadLevel, [number, number]> = {
  * Plateau ab etwa 1,6 g/kg, oberer Rand des Konfidenzintervalls bei 2,2).
  * Die Obergrenze ist am Volltext noch gegenzulesen (docs/fuel.md §8).
  */
+// Entscheid des Auftraggebers (docs/fuel.md §1 Nr. 5), auf alle Sportarten übertragen. ISSN 2017 (CC BY 4.0)
+// nennt 1,4–2,0 für die meisten Trainierenden. Nur Erwachsene.
 export const PROTEIN_BAND: [number, number] = [1.6, 2.2]
 
 /** Mittlere Trainingsminuten je Tag → Stufe. Festlegung dieser App. */
@@ -73,7 +75,8 @@ export interface DailyFuelNeed {
   level: LoadLevel
   weightKg: number
   carbsG: [number, number]
-  proteinG: [number, number]
+  /** Null unter 18 (KYDON-Regel, nicht wissenschaftlich geprüft). */
+  proteinG: [number, number] | null
   /** Tage mit Tagebucheintrag in den letzten sieben. */
   daysWithEntry: number
 }
@@ -83,7 +86,7 @@ export interface DailyFuelNeed {
  * Gewicht oder ohne einen einzigen Tagebucheintrag in sieben Tagen — ohne
  * Eintrag ist die Belastung unbekannt, nicht null.
  */
-export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg: number | null): DailyFuelNeed | null {
+export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg: number | null, minor = false): DailyFuelNeed | null {
   if (weightKg == null || weightKg <= 0) return null
   const byDay = new Map(diary.map((e) => [e.day, e]))
   let minutes = 0
@@ -104,7 +107,7 @@ export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg
     level,
     weightKg,
     carbsG: [Math.round(cLo * weightKg), Math.round(cHi * weightKg)],
-    proteinG: [Math.round(PROTEIN_BAND[0] * weightKg), Math.round(PROTEIN_BAND[1] * weightKg)],
+    proteinG: minor ? null : [Math.round(PROTEIN_BAND[0] * weightKg), Math.round(PROTEIN_BAND[1] * weightKg)],
     daysWithEntry: days,
   }
 }
@@ -206,6 +209,8 @@ export function bandPosition(rate: number, band: { minPctWeek: number; maxPctWee
 
 // --- Regeln ----------------------------------------------------------------------
 
+// Mindestzahlen und Fristen (2 Fälle in 14 Tagen, Pause 14 Tage, giScore >= 2, 2 Wägungen je Woche;
+// Turnier 10/30 min): Festlegungen von KYDON. Nicht so ändern, dass Hinweise seltener erscheinen.
 const fuelingBelowPlan: InsightRule = {
   id: 'fueling_below_plan',
   version: FUELING_VERSION,

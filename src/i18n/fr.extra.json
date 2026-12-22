@@ -1236,7 +1236,7 @@
     "age": {
       "title": "À partir de dix-huit ans",
       "subtitle": "La couche santé s'ouvre à partir de {{age}} ans",
-      "tooYoung": "Ces données relèvent des catégories particulières de l'art. 9 RGPD. Pour les mineurs, les titulaires de l'autorité parentale devraient consentir — une question que cette application préfère éviter plutôt que d'y répondre à moitié. À partir de {{age}} ans, la section est ouverte.",
+      "tooYoung": "Ces données relèvent des catégories particulières de l'art. 9 RGPD. Pour les mineurs, les titulaires de l'autorité parentale devraient consentir — une question que cette application préfère éviter plutôt que d'y répondre à moitié. À partir de {{age}} ans, la section est ouverte. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé la limite de {{age}} ans.",
       "noBirthDate": "Sans date de naissance dans ton profil, la section reste fermée : un âge inconnu n'est pas un âge atteint."
     },
     "consent": {
@@ -1871,15 +1871,15 @@
       },
       "fueling_below_plan": {
         "title": "Apport sous la fourchette lors des longues séances",
-        "body": "{{count}} séances des deux dernières semaines se situaient sous la fourchette publiée pour leur durée (dernièrement {{perHour}} g/h). Une occasion de regarder l'alimentation à l'effort — pas un constat."
+        "body": "{{count}} séances des deux dernières semaines se situaient sous la fourchette publiée pour leur durée (dernièrement {{perHour}} g/h). Une occasion de regarder l'alimentation à l'effort — pas un constat. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé à partir de quand cet avis apparaît."
       },
       "gi_issue_pattern": {
         "title": "Troubles digestifs répétés",
-        "body": "{{count}} séances des deux dernières semaines avec des troubles marqués. Une occasion de regarder l'alimentation à l'effort et son moment — en cas de troubles persistants, un avis médical."
+        "body": "{{count}} séances des deux dernières semaines avec des troubles marqués. Une occasion de regarder l'alimentation à l'effort et son moment — en cas de troubles persistants, un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé à partir de quand cet avis apparaît."
       },
       "weight_rate_outside_target": {
         "title": "Poids hors de ta plage depuis deux semaines",
-        "body": "Cette semaine {{rate}} %, la précédente {{previous}} % ; ta plage va de {{min}} à {{max}} % par semaine."
+        "body": "Cette semaine {{rate}} %, la précédente {{previous}} % ; ta plage va de {{min}} à {{max}} % par semaine. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé à partir de quand cet avis apparaît."
       }
     }
   },
@@ -2085,7 +2085,10 @@
       "noWeight": "Sans masse corporelle, pas de fourchette — le poids se saisit dans le journal.",
       "noDiary": "Sans entrée de journal au cours des sept derniers jours, la charge est inconnue.",
       "eaten": "Mangé aujourd'hui : {{value}} g",
-      "source": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) ; protéines : Morton et al. (2018) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau, protéines 1,6–2,2 g/kg. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides."
+      "source": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides.",
+      "proteinRule": "Règle KYDON, non vérifiée scientifiquement : La fourchette de protéines 1,6–2,2 g/kg vaut ici pour tous les sports. La recherche qui la fonde porte sur la musculation chez l’adulte.",
+      "proteinMinor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche pas de fourchette de protéines. Demande à un professionnel de la nutrition.",
+      "proteinSource": "Protéines : fourchette fixée par KYDON, d’après Morton et al. (2018, musculation). La Société internationale de nutrition sportive indique 1,4–2,0 g/kg pour la plupart des personnes qui s’entraînent (Jäger et al. 2017, CC BY 4.0)."
     },
     "band": {
       "none": "moins de 45 min : aucun apport nécessaire",
@@ -2130,8 +2133,8 @@
       "title": "Règle de ta discipline",
       "noDiscipline": "Aucune discipline choisie",
       "noDisciplineBody": "Choisis ta discipline dans le profil et KYDON affiche la règle correspondante.",
-      "none": "Il n'existe pas encore de règle sourcée pour cette discipline. KYDON n'en déduit aucune — d'ici là, la fourchette selon la charge s'applique.",
-      "scope": "Un repère fondé sur des documents de consensus, pas un objectif individuel ni un conseil nutritionnel. Pour les catégories de poids, la perte de poids ou les signes de déficit énergétique, la décision revient à la médecine du sport et à des professionnels de la nutrition ; KYDON ne calcule rien à ce sujet (consensus IOC REDs 2023).",
+      "none": "Il n'existe pas encore de règle pour cette discipline. KYDON n'en déduit aucune — d'ici là, la fourchette selon la charge s'applique.",
+      "scope": "Un repère grossier, pas un objectif individuel ni un conseil nutritionnel. Pour les catégories de poids, la perte de poids ou les signes de déficit énergétique, la décision revient à la médecine du sport et à des professionnels de la nutrition ; KYDON ne calcule rien à ce sujet (consensus IOC REDs 2023).",
       "carbsHow": "Dans la fourchette, la journée suit la charge : jours faciles en bas, jours durs et veille de compétition en haut.",
       "hyponatremia": "Ne bois pas plus que nécessaire : une prise de masse corporelle pendant une longue séance est un signal d'alerte, pas un objectif.",
       "version": "Règle version {{version}}, révisée le {{date}}",
@@ -2175,7 +2178,8 @@
           "secondary_verified": "Vérifié via une source secondaire",
           "not_reverified": "Pas encore vérifié sur le texte source"
         }
-      }
+      },
+      "houseBand": "Règle KYDON, non vérifiée scientifiquement : KYDON a fixé cette fourchette pour ton sport. Les jours difficiles peuvent demander davantage."
     },
     "plan": {
       "title": "Plan pour une séance",
@@ -2215,9 +2219,9 @@
       "gut": "Limite digestive",
       "tolerated": "Toléré jusqu'à {{value}} g/h",
       "trouble": "Troubles à partir de {{value}} g/h",
-      "gutN": "À partir de {{n}} séances de 45 minutes ou plus avec apport et évaluation des troubles.",
+      "gutN": "À partir de {{n}} séances de 45 minutes ou plus avec apport et évaluation des troubles. Règle KYDON, non vérifiée scientifiquement : Seuls des troubles légers au plus (0 ou 1 sur 3) comptent comme tolérés.",
       "feel": "Énergie selon l'apport",
-      "feelWithin": "dans la fourchette : {{mean}} sur 5 ({{n}} séances)",
+      "feelWithin": "dans la fourchette ou au-dessus : {{mean}} sur 5 ({{n}} séances)",
       "feelBelow": "en dessous : {{mean}} sur 5 ({{n}} séances)",
       "feelNote": "Descriptif : deux groupes avec une moyenne, pas une preuve de cause.",
       "source": "Déclarations et mesures de ton journal. Taux de sudation selon Sawka et al. (2007), évolution digestive selon Costa et al. (2017)."
@@ -2292,7 +2296,7 @@
         "small": "Pause courte (10–29 minutes) : petits apports de glucides faciles à digérer et du liquide.",
         "snack": "Pause plus longue (30 minutes ou plus) : petite collation avec glucides, peu de graisses et de fibres, et du liquide."
       },
-      "evidence": "Les quantités sont transposées d'études d'endurance (30–60 g par heure, ramenées à la pause) — preuves faibles. Les sources sur les sports de combat disent seulement « petit et facile à digérer ».",
+      "evidence": "Les quantités sont transposées d'études d'endurance (30–60 g par heure, ramenées à la pause) — preuves faibles. Les sources sur les sports de combat disent seulement « petit et facile à digérer ». Règle KYDON, non vérifiée scientifiquement : KYDON a fixé les limites de 10 et 30 minutes.",
       "scope": "Uniquement l'alimentation et le liquide entre les combats. Rien sur la pesée, le poids ou la période qui suit."
     },
     "weightClass": {

@@ -11,13 +11,13 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { FUEL_SOURCES } from '@/data/fuelRules'
 import { ANTI_DOPING_LINKS, SUPPLEMENTS } from '@/data/supplements'
 import { disciplineById } from '@/data/sportProfiles'
-import { fuelRuleFor, sportDailyNeed } from '@/domain/fuel'
+import { fuelRuleFor, shownSpecificity, sportDailyNeed } from '@/domain/fuel'
 import { contextNotes, feelByBand, gutProfile, planFuel, sweatProfile, tournamentPlan, type Conditions, type SessionKind, type Travel } from '@/domain/fuelPlan'
 import { pick } from '@/i18n/pick'
 import { isKnownAdult } from '@/domain/minor'
 import { ageAt } from '@/domain/age'
 import { localDay } from '@/domain/diary'
-import { bandPosition, dailyFuelNeed, FAST_LOSS_PCT_WEEK, latestSessionGain, recentFueling, weeklyWeightRate, type IntraBand } from '@/domain/fueling'
+import { bandPosition, dailyFuelNeed, FAST_LOSS_PCT_WEEK, latestSessionGain, PROTEIN_BAND, recentFueling, weeklyWeightRate, type IntraBand } from '@/domain/fueling'
 import type { Macros } from '@/domain/nutrition'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -72,8 +72,9 @@ function Range({ lo, hi, value, unit }: { lo: number; hi: number; value: number;
 function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: number | null; totals: Macros }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { diary } = useAppData()
-  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg), [diary, day, weightKg])
+  const { data, diary } = useAppData()
+  const adult = isKnownAdult(data.profile.birthDate, localDay())
+  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, !adult), [diary, day, weightKg, adult])
 
   return (
     <Panel className="mb-4" data-testid="fuel-need">
@@ -101,11 +102,22 @@ function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: numbe
             <p className="text-[13px]">
               {t('fueling.need.eaten', { value: formatNumber(totals.protein, locale, 0) })}
             </p>
-            <Range lo={need.proteinG[0]} hi={need.proteinG[1]} value={totals.protein} unit="g" />
+            {need.proteinG ? (
+              <>
+                <Range lo={need.proteinG[0]} hi={need.proteinG[1]} value={totals.protein} unit="g" />
+                <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">{t('fueling.need.proteinRule')}</p>
+              </>
+            ) : (
+              <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">{t('fueling.need.proteinMinor')}</p>
+            )}
           </div>
         </div>
       )}
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.need.source')}</p>
+      {!adult && <AgeProfileLink birthDate={data.profile.birthDate} />}
+      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">
+        {t('fueling.need.source')}
+        {adult && ` ${t('fueling.need.proteinSource')}`}
+      </p>
     </Panel>
   )
 }
@@ -251,7 +263,8 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
   const { data } = useAppData()
   const discipline = disciplineById(data.profile.disciplineId)
   const match = fuelRuleFor(data.profile.disciplineId)
-  const need = match ? sportDailyNeed(match.rule, weightKg) : null
+  const adult = isKnownAdult(data.profile.birthDate, localDay())
+  const need = match ? sportDailyNeed(match.rule, weightKg, !adult) : null
 
   if (!discipline || !match) {
     return (
@@ -264,7 +277,9 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
       </Panel>
     )
   }
-  const { rule, specificity } = match
+  const { rule } = match
+  const specificity = shownSpecificity(match)
+  const houseBand = rule.group === 'g6_combat' || rule.group === 'intermittent' || rule.group === 'team'
   const ev = rule.evidence
   const badges = [t(`fueling.rule.evidence.strength.${ev.strength}`), t(`fueling.rule.evidence.type.${ev.type}`), t(`fueling.rule.evidence.specificity.${specificity}`), t(`fueling.rule.evidence.verification.${ev.verification}`)]
 
@@ -285,12 +300,20 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
           </div>
           <div>
             <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-green)]" />{t('nutrition.macros.protein')}</p>
-            <p className="readout mt-1 text-[24px] leading-tight font-semibold text-ink">
-              1,6–2,2 <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
-            </p>
-            {need && <p className="readout text-[14px] text-ink-secondary">{formatNumber(need.proteinG[0], locale, 0)}–{formatNumber(need.proteinG[1], locale, 0)} g</p>}
+            {adult ? (
+              <>
+                <p className="readout mt-1 text-[24px] leading-tight font-semibold text-ink">
+                  {rangeText(PROTEIN_BAND, locale, 1)} <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
+                </p>
+                {need?.proteinG && <p className="readout text-[14px] text-ink-secondary">{rangeText(need.proteinG, locale)} g</p>}
+                <p className="mt-1 text-[11px] leading-snug text-ink-muted">{t('fueling.need.proteinRule')}</p>
+              </>
+            ) : (
+              <p className="mt-1 text-[11px] leading-snug text-ink-muted">{t('fueling.need.proteinMinor')}</p>
+            )}
           </div>
         </div>
+        {houseBand && <p className="mt-2 max-w-[42ch] text-[12px] leading-snug text-ink-secondary">{t('fueling.rule.houseBand')}</p>}
         <p className="mt-2 max-w-[42ch] text-[12.5px] leading-snug text-ink-secondary">{t('fueling.rule.carbsHow')}</p>
       </div>
       <ul className="space-y-1.5 border-t border-line px-4 py-3 text-[13px] text-ink-secondary">
@@ -393,7 +416,7 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
   const gut = useMemo(() => gutProfile(recentFueling(diary, day, 90)), [diary, day])
   const adult = isKnownAdult(data.profile.birthDate, localDay())
   if (!match) return null
-  const plan = planFuel({ rule: match.rule, weightKg, durationMin: durationMin ?? 0, kind, hoursToNext, gutTroubleGPerH: gut?.troubleGPerH ?? null, lossKg })
+  const plan = planFuel({ rule: match.rule, weightKg, durationMin: durationMin ?? 0, kind, hoursToNext, gutTroubleGPerH: gut?.troubleGPerH ?? null, lossKg, minor: !adult })
   const { before, during, after } = plan
   const notes = contextNotes(conditions, travel, adult)
   const tournament = match.rule.tournament && kind === 'race' ? tournamentPlan({ bouts: bouts ?? 0, boutMin: boutMin ?? 0, gapMin: gapMin ?? 0 }) : null

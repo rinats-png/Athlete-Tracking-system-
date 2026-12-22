@@ -1236,7 +1236,7 @@
     "age": {
       "title": "From eighteen",
       "subtitle": "The health layer unlocks at {{age}}",
-      "tooYoung": "This data falls under the special categories of Art. 9 GDPR. For minors, guardians would have to consent — a question this app would rather avoid than half-answer. From {{age}} the section is open.",
+      "tooYoung": "This data falls under the special categories of Art. 9 GDPR. For minors, guardians would have to consent — a question this app would rather avoid than half-answer. From {{age}} the section is open. KYDON rule, not scientifically reviewed: KYDON set the limit of {{age}} years.",
       "noBirthDate": "Without a date of birth in your profile the section stays closed: an unknown age is not a reached age."
     },
     "consent": {
@@ -1871,15 +1871,15 @@
       },
       "fueling_below_plan": {
         "title": "Intake in long sessions below the range",
-        "body": "{{count}} sessions in the last two weeks were below the published range for their duration (most recently {{perHour}} g/h). A reason to look at fuelling — not a finding."
+        "body": "{{count}} sessions in the last two weeks were below the published range for their duration (most recently {{perHour}} g/h). A reason to look at fuelling — not a finding. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       },
       "gi_issue_pattern": {
         "title": "Repeated gastrointestinal symptoms",
-        "body": "{{count}} sessions in the last two weeks with marked symptoms. A reason to look at fuelling and timing — if symptoms persist, have them checked by a doctor."
+        "body": "{{count}} sessions in the last two weeks with marked symptoms. A reason to look at fuelling and timing — if symptoms persist, have them checked by a doctor. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       },
       "weight_rate_outside_target": {
         "title": "Weight outside your band for two weeks",
-        "body": "This week {{rate}} %, the week before {{previous}} %; your band is {{min}} to {{max}} % per week."
+        "body": "This week {{rate}} %, the week before {{previous}} %; your band is {{min}} to {{max}} % per week. KYDON rule, not scientifically reviewed: KYDON decided when this note appears."
       }
     }
   },
@@ -2085,7 +2085,10 @@
       "noWeight": "No range without body mass — enter your weight in the diary.",
       "noDiary": "Without a diary entry in the last seven days, the load is unknown.",
       "eaten": "Eaten today: {{value}} g",
-      "source": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011); protein: Morton et al. (2018): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level, protein 1.6–2.2 g/kg. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision."
+      "source": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision.",
+      "proteinRule": "KYDON rule, not scientifically reviewed: Protein 1.6–2.2 g/kg applies here to all sports alike. The research behind it concerns strength training in adults.",
+      "proteinMinor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, KYDON shows no protein range. Ask a nutrition professional about this.",
+      "proteinSource": "Protein: range set by KYDON, based on Morton et al. (2018, strength training). The International Society of Sports Nutrition gives 1.4–2.0 g/kg for most people who exercise (Jäger et al. 2017, CC BY 4.0)."
     },
     "band": {
       "none": "under 45 min: no intake needed",
@@ -2130,8 +2133,8 @@
       "title": "Rule for your discipline",
       "noDiscipline": "No discipline selected",
       "noDisciplineBody": "Pick your discipline in the profile and KYDON shows the matching rule.",
-      "none": "There is no sourced rule for this discipline yet. KYDON does not derive one — until then the range by training load applies.",
-      "scope": "A yardstick based on consensus papers, not an individual target and not nutrition advice. For weight classes, weight loss or signs of low energy availability the decision belongs with sports medicine and qualified nutrition professionals; KYDON calculates nothing on this (IOC REDs consensus 2023).",
+      "none": "There is no rule for this discipline yet. KYDON does not derive one — until then the range by training load applies.",
+      "scope": "A rough yardstick, not an individual target and not nutrition advice. For weight classes, weight loss or signs of low energy availability the decision belongs with sports medicine and qualified nutrition professionals; KYDON calculates nothing on this (IOC REDs consensus 2023).",
       "carbsHow": "Within the range the day follows the load: easy days low, hard days and the days before competition high.",
       "hyponatremia": "Do not drink more than needed: gaining body mass during a long session is a warning sign, not a goal.",
       "version": "Rule version {{version}}, reviewed {{date}}",
@@ -2175,7 +2178,8 @@
           "secondary_verified": "Checked via secondary source",
           "not_reverified": "Not yet checked against primary text"
         }
-      }
+      },
+      "houseBand": "KYDON rule, not scientifically reviewed: KYDON set this range for your sport. Hard days can call for more."
     },
     "plan": {
       "title": "Plan for a session",
@@ -2215,9 +2219,9 @@
       "gut": "Gut limit",
       "tolerated": "Tolerated up to {{value}} g/h",
       "trouble": "Symptoms from {{value}} g/h",
-      "gutN": "From {{n}} sessions of 45 minutes or more with intake and symptom rating.",
+      "gutN": "From {{n}} sessions of 45 minutes or more with intake and symptom rating. KYDON rule, not scientifically reviewed: Only mild symptoms at most (0 or 1 of 3) count as tolerated.",
       "feel": "Energy by intake",
-      "feelWithin": "within range: {{mean}} of 5 ({{n}} sessions)",
+      "feelWithin": "within or above range: {{mean}} of 5 ({{n}} sessions)",
       "feelBelow": "below: {{mean}} of 5 ({{n}} sessions)",
       "feelNote": "Descriptive: two groups with a mean, not proof of a cause.",
       "source": "Self-report and measurements from your diary. Sweat rate after Sawka et al. (2007), gut course after Costa et al. (2017)."
@@ -2292,7 +2296,7 @@
         "small": "Short break (10–29 minutes): small, easily digestible carbohydrate and fluid.",
         "snack": "Longer break (30 minutes or more): a small snack with carbohydrate, little fat and fibre, plus fluid."
       },
-      "evidence": "The amounts are transferred from endurance studies (30–60 g per hour, scaled to the break) — evidence low. The combat-sport sources only say “small and easily digestible”.",
+      "evidence": "The amounts are transferred from endurance studies (30–60 g per hour, scaled to the break) — evidence low. The combat-sport sources only say “small and easily digestible”. KYDON rule, not scientifically reviewed: KYDON set the limits of 10 and 30 minutes.",
       "scope": "Only food and fluid between bouts. Nothing on weigh-in, weight or the time after."
     },
     "weightClass": {

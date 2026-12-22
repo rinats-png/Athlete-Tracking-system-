@@ -1236,7 +1236,7 @@
     "age": {
       "title": "Først fra atten år",
       "subtitle": "Helbredslaget låses op fra {{age}} år",
-      "tooYoung": "Disse oplysninger er særlige kategorier efter art. 9 GDPR. For mindreårige skulle forældremyndighedsindehavere samtykke — et spørgsmål, som denne app hellere undgår end besvarer halvt. Fra {{age}} år er området åbent.",
+      "tooYoung": "Disse oplysninger er særlige kategorier efter art. 9 GDPR. For mindreårige skulle forældremyndighedsindehavere samtykke — et spørgsmål, som denne app hellere undgår end besvarer halvt. Fra {{age}} år er området åbent. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har fastsat grænsen på {{age}} år.",
       "noBirthDate": "Uden fødselsdato i profilen forbliver området lukket: en ukendt alder er ikke en opnået alder."
     },
     "consent": {
@@ -1871,15 +1871,15 @@
       },
       "fueling_below_plan": {
         "title": "Indtag i lange pas under spændet",
-        "body": "{{count}} pas fra de sidste to uger lå under det publicerede spænd for deres varighed (senest {{perHour}} g/t). En anledning til at se på forplejningen — ikke et fund."
+        "body": "{{count}} pas fra de sidste to uger lå under det publicerede spænd for deres varighed (senest {{perHour}} g/t). En anledning til at se på forplejningen — ikke et fund. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har fastlagt, hvornår denne besked vises."
       },
       "gi_issue_pattern": {
         "title": "Gentagne mave-tarm-gener",
-        "body": "{{count}} pas fra de sidste to uger med tydelige gener. En anledning til at se på forplejning og tidspunkt — ved vedvarende gener: lægelig afklaring."
+        "body": "{{count}} pas fra de sidste to uger med tydelige gener. En anledning til at se på forplejning og tidspunkt — ved vedvarende gener: lægelig afklaring. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har fastlagt, hvornår denne besked vises."
       },
       "weight_rate_outside_target": {
         "title": "Vægt to uger uden for dit bånd",
-        "body": "Denne uge {{rate}} %, ugen før {{previous}} %; dit bånd ligger på {{min}} til {{max}} % pr. uge."
+        "body": "Denne uge {{rate}} %, ugen før {{previous}} %; dit bånd ligger på {{min}} til {{max}} % pr. uge. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har fastlagt, hvornår denne besked vises."
       }
     }
   },
@@ -2085,7 +2085,10 @@
       "noWeight": "Uden kropsmasse intet spænd — registrer din vægt i dagbogen.",
       "noDiary": "Uden dagbogsindtastning i de sidste syv dage er belastningen ukendt.",
       "eaten": "Spist i dag: {{value}} g",
-      "source": "Spænd pr. kg kropsmasse efter Thomas, Erdman & Burke (2016, ACSM-positionspapir) og Burke et al. (2011); protein: Morton et al. (2018): kulhydrater 3–5 / 5–7 / 6–10 / 8–12 g/kg efter trin, protein 1,6–2,2 g/kg. Trinnet ud fra træningsminutterne er fastsat af KYDON. En målestok, ikke et mål — hvad du spiser, afgør du."
+      "source": "Spænd pr. kg kropsmasse efter Thomas, Erdman & Burke (2016, ACSM-positionspapir) og Burke et al. (2011): kulhydrater 3–5 / 5–7 / 6–10 / 8–12 g/kg efter trin. Trinnet ud fra træningsminutterne er fastsat af KYDON. En målestok, ikke et mål — hvad du spiser, afgør du.",
+      "proteinRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Protein 1,6–2,2 g/kg gælder her ens for alle idrætsgrene. Forskningen bag handler om styrketræning hos voksne.",
+      "proteinMinor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år eller uden fødselsdato i profilen viser KYDON intet proteinspænd. Spørg en ernæringsfaglig person.",
+      "proteinSource": "Protein: spænd fastsat af KYDON, med udgangspunkt i Morton et al. (2018, styrketræning). International Society of Sports Nutrition angiver 1,4–2,0 g/kg for de fleste, der træner (Jäger et al. 2017, CC BY 4.0)."
     },
     "band": {
       "none": "under 45 min: intet indtag nødvendigt",
@@ -2130,8 +2133,8 @@
       "title": "Regel for din disciplin",
       "noDiscipline": "Ingen disciplin valgt",
       "noDisciplineBody": "Vælg din disciplin i profilen, så viser KYDON den passende regel.",
-      "none": "Der findes endnu ingen dokumenteret regel for denne disciplin. KYDON udleder ingen — indtil videre gælder spændet efter belastning.",
-      "scope": "En målestok baseret på konsensusdokumenter, ikke et individuelt mål og ikke kostrådgivning. Ved vægtklasser, vægttab eller tegn på energimangel hører beslutningen hjemme hos idrætsmedicin og ernæringsfagligt personale; KYDON regner ikke noget på dette (IOC-konsensus REDs 2023).",
+      "none": "Der findes endnu ingen regel for denne disciplin. KYDON udleder ingen — indtil videre gælder spændet efter belastning.",
+      "scope": "En grov målestok, ikke et individuelt mål og ikke kostrådgivning. Ved vægtklasser, vægttab eller tegn på energimangel hører beslutningen hjemme hos idrætsmedicin og ernæringsfagligt personale; KYDON regner ikke noget på dette (IOC-konsensus REDs 2023).",
       "carbsHow": "Inden for spændet følger dagen belastningen: lette dage nederst, hårde dage og dagene før konkurrence øverst.",
       "hyponatremia": "Drik ikke mere end nødvendigt: vægtøgning under en lang træning er et advarselstegn, ikke et mål.",
       "version": "Regelversion {{version}}, gennemgået {{date}}",
@@ -2175,7 +2178,8 @@
           "secondary_verified": "Kontrolleret via sekundær kilde",
           "not_reverified": "Endnu ikke kontrolleret mod originalteksten"
         }
-      }
+      },
+      "houseBand": "KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har fastsat dette spænd for din idræt. På hårde dage kan der være brug for mere."
     },
     "plan": {
       "title": "Plan for en træning",
@@ -2215,9 +2219,9 @@
       "gut": "Mavegrænse",
       "tolerated": "Tålt op til {{value}} g/t",
       "trouble": "Gener fra {{value}} g/t",
-      "gutN": "Fra {{n}} træninger på 45 minutter eller mere med indtag og generangivelse.",
+      "gutN": "Fra {{n}} træninger på 45 minutter eller mere med indtag og generangivelse. KYDON-regel, ikke videnskabeligt efterprøvet: Som tålt regnes højst lette gener (0 eller 1 af 3).",
       "feel": "Energi efter indtag",
-      "feelWithin": "inden for spændet: {{mean}} af 5 ({{n}} træninger)",
+      "feelWithin": "inden for spændet eller over: {{mean}} af 5 ({{n}} træninger)",
       "feelBelow": "under: {{mean}} af 5 ({{n}} træninger)",
       "feelNote": "Beskrivende: to grupper med gennemsnit, ikke bevis for en årsag.",
       "source": "Selvrapportering og målinger fra din dagbog. Svedrate efter Sawka et al. (2007), mageforløb efter Costa et al. (2017)."
@@ -2292,7 +2296,7 @@
         "small": "Kort pause (10–29 minutter): små mængder let fordøjeligt kulhydrat og væske.",
         "snack": "Længere pause (30 minutter eller mere): en lille bid med kulhydrat, lidt fedt og fibre, plus væske."
       },
-      "evidence": "Mængderne er overført fra udholdenhedsstudier (30–60 g i timen, regnet om til pausen) — evidens lav. Kilderne om kampsport siger kun »lidt og let fordøjeligt«.",
+      "evidence": "Mængderne er overført fra udholdenhedsstudier (30–60 g i timen, regnet om til pausen) — evidens lav. Kilderne om kampsport siger kun »lidt og let fordøjeligt«. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har fastsat grænserne på 10 og 30 minutter.",
       "scope": "Kun mad og væske mellem kampene. Intet om vejning, vægt eller tiden efter."
     },
     "weightClass": {

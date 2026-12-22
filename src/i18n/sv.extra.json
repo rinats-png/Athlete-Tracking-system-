@@ -1236,7 +1236,7 @@
     "age": {
       "title": "Först från arton år",
       "subtitle": "Hälsodelen låses upp från {{age}} år",
-      "tooYoung": "Dessa uppgifter är särskilda kategorier enligt art. 9 GDPR. För minderåriga skulle vårdnadshavare behöva samtycka — en fråga som den här appen hellre undviker än besvarar till hälften. Från {{age}} år är avsnittet öppet.",
+      "tooYoung": "Dessa uppgifter är särskilda kategorier enligt art. 9 GDPR. För minderåriga skulle vårdnadshavare behöva samtycka — en fråga som den här appen hellre undviker än besvarar till hälften. Från {{age}} år är avsnittet öppet. KYDON-regel, inte vetenskapligt granskad: KYDON har satt gränsen på {{age}} år.",
       "noBirthDate": "Utan födelsedatum i profilen förblir avsnittet stängt: en okänd ålder är ingen uppnådd ålder."
     },
     "consent": {
@@ -1871,15 +1871,15 @@
       },
       "fueling_below_plan": {
         "title": "Intag under långa pass under intervallet",
-        "body": "{{count}} pass de senaste två veckorna låg under det publicerade intervallet för sin längd (senast {{perHour}} g/h). En anledning att se över intaget — inget fynd."
+        "body": "{{count}} pass de senaste två veckorna låg under det publicerade intervallet för sin längd (senast {{perHour}} g/h). En anledning att se över intaget — inget fynd. KYDON-regel, inte vetenskapligt granskad: KYDON har bestämt när den här notisen visas."
       },
       "gi_issue_pattern": {
         "title": "Upprepade mag-tarmbesvär",
-        "body": "{{count}} pass de senaste två veckorna med tydliga besvär. En anledning att se över intag och tidpunkt — vid ihållande besvär: låt en läkare bedöma."
+        "body": "{{count}} pass de senaste två veckorna med tydliga besvär. En anledning att se över intag och tidpunkt — vid ihållande besvär: låt en läkare bedöma. KYDON-regel, inte vetenskapligt granskad: KYDON har bestämt när den här notisen visas."
       },
       "weight_rate_outside_target": {
         "title": "Vikten två veckor utanför ditt band",
-        "body": "Den här veckan {{rate}} %, veckan innan {{previous}} %; ditt band ligger på {{min}} till {{max}} % per vecka."
+        "body": "Den här veckan {{rate}} %, veckan innan {{previous}} %; ditt band ligger på {{min}} till {{max}} % per vecka. KYDON-regel, inte vetenskapligt granskad: KYDON har bestämt när den här notisen visas."
       }
     }
   },
@@ -2085,7 +2085,10 @@
       "noWeight": "Utan kroppsvikt inget intervall — registrera din vikt i dagboken.",
       "noDiary": "Utan dagboksanteckning de senaste sju dagarna är belastningen okänd.",
       "eaten": "Ätit i dag: {{value}} g",
-      "source": "Intervall per kg kroppsvikt enligt Thomas, Erdman & Burke (2016, ACSM-ståndpunkt) och Burke et al. (2011); protein: Morton et al. (2018): kolhydrater 3–5 / 5–7 / 6–10 / 8–12 g/kg efter nivå, protein 1,6–2,2 g/kg. Nivån utifrån träningsminuterna är ett val av KYDON. En måttstock, inget mål — vad du äter bestämmer du."
+      "source": "Intervall per kg kroppsvikt enligt Thomas, Erdman & Burke (2016, ACSM-ståndpunkt) och Burke et al. (2011): kolhydrater 3–5 / 5–7 / 6–10 / 8–12 g/kg efter nivå. Nivån utifrån träningsminuterna är ett val av KYDON. En måttstock, inget mål — vad du äter bestämmer du.",
+      "proteinRule": "KYDON-regel, inte vetenskapligt granskad: Protein 1,6–2,2 g/kg gäller här lika för alla idrotter. Forskningen bakom gäller styrketräning hos vuxna.",
+      "proteinMinor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år eller utan födelsedatum i profilen visar KYDON inget proteinintervall. Fråga en kostkunnig person.",
+      "proteinSource": "Protein: intervall satt av KYDON, utifrån Morton et al. (2018, styrketräning). International Society of Sports Nutrition anger 1,4–2,0 g/kg för de flesta som tränar (Jäger et al. 2017, CC BY 4.0)."
     },
     "band": {
       "none": "under 45 min: inget intag behövs",
@@ -2130,8 +2133,8 @@
       "title": "Regel för din gren",
       "noDiscipline": "Ingen gren vald",
       "noDisciplineBody": "Välj din gren i profilen så visar KYDON den passande regeln.",
-      "none": "Det finns ännu ingen belagd regel för den här grenen. KYDON härleder ingen — tills vidare gäller intervallet efter belastning.",
-      "scope": "En måttstock baserad på konsensusdokument, inget individuellt mål och ingen kostrådgivning. Vid viktklasser, viktnedgång eller tecken på energibrist hör beslutet hemma hos idrottsmedicin och kostkunnig personal; KYDON räknar inget på detta (IOC-konsensus REDs 2023).",
+      "none": "Det finns ännu ingen regel för den här grenen. KYDON härleder ingen — tills vidare gäller intervallet efter belastning.",
+      "scope": "En grov måttstock, inget individuellt mål och ingen kostrådgivning. Vid viktklasser, viktnedgång eller tecken på energibrist hör beslutet hemma hos idrottsmedicin och kostkunnig personal; KYDON räknar inget på detta (IOC-konsensus REDs 2023).",
       "carbsHow": "Inom intervallet följer dagen belastningen: lätta dagar nedtill, hårda dagar och dagarna före tävling upptill.",
       "hyponatremia": "Drick inte mer än nödvändigt: viktökning under ett långt pass är en varningssignal, inget mål.",
       "version": "Regelversion {{version}}, granskad {{date}}",
@@ -2175,7 +2178,8 @@
           "secondary_verified": "Kontrollerad via sekundär källa",
           "not_reverified": "Ännu inte kontrollerad mot originaltexten"
         }
-      }
+      },
+      "houseBand": "KYDON-regel, inte vetenskapligt granskad: KYDON har satt det här intervallet för din idrott. Hårda dagar kan det behövas mer."
     },
     "plan": {
       "title": "Plan för ett pass",
@@ -2215,9 +2219,9 @@
       "gut": "Magens gräns",
       "tolerated": "Tolererat upp till {{value}} g/h",
       "trouble": "Besvär från {{value}} g/h",
-      "gutN": "Från {{n}} pass på 45 minuter eller mer med intag och besvärsangivelse.",
+      "gutN": "Från {{n}} pass på 45 minuter eller mer med intag och besvärsangivelse. KYDON-regel, inte vetenskapligt granskad: Som tolererade räknas högst lätta besvär (0 eller 1 av 3).",
       "feel": "Energi efter intag",
-      "feelWithin": "inom intervallet: {{mean}} av 5 ({{n}} pass)",
+      "feelWithin": "inom intervallet eller över: {{mean}} av 5 ({{n}} pass)",
       "feelBelow": "under: {{mean}} av 5 ({{n}} pass)",
       "feelNote": "Beskrivande: två grupper med medelvärde, inget bevis för orsak.",
       "source": "Självrapportering och mätvärden från din dagbok. Svettmängd enligt Sawka et al. (2007), magförlopp enligt Costa et al. (2017)."
@@ -2292,7 +2296,7 @@
         "small": "Kort paus (10–29 minuter): små mängder lättsmält kolhydrat och vätska.",
         "snack": "Längre paus (30 minuter eller mer): en liten mellanmål med kolhydrat, lite fett och fiber, plus vätska."
       },
-      "evidence": "Mängderna är överförda från uthållighetsstudier (30–60 g per timme, omräknat till pausen) — evidens låg. Källorna om kampsport säger bara ”litet och lättsmält”.",
+      "evidence": "Mängderna är överförda från uthållighetsstudier (30–60 g per timme, omräknat till pausen) — evidens låg. Källorna om kampsport säger bara ”litet och lättsmält”. KYDON-regel, inte vetenskapligt granskad: KYDON har satt gränserna 10 och 30 minuter.",
       "scope": "Endast mat och vätska mellan matcherna. Inget om invägning, vikt eller tiden efter."
     },
     "weightClass": {

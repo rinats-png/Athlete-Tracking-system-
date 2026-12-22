@@ -1236,7 +1236,7 @@
     "age": {
       "title": "Solo a partir de los dieciocho",
       "subtitle": "La capa de salud se desbloquea a partir de los {{age}}",
-      "tooYoung": "Estos datos son categorías especiales según el art. 9 RGPD. En el caso de menores tendrían que consentir sus tutores legales — una cuestión que esta aplicación prefiere evitar antes que responder a medias. A partir de los {{age}} la sección está abierta.",
+      "tooYoung": "Estos datos son categorías especiales según el art. 9 RGPD. En el caso de menores tendrían que consentir sus tutores legales — una cuestión que esta aplicación prefiere evitar antes que responder a medias. A partir de los {{age}} la sección está abierta. Regla de KYDON, sin revisión científica: KYDON ha fijado el límite de {{age}} años.",
       "noBirthDate": "Sin fecha de nacimiento en el perfil la sección permanece cerrada: una edad desconocida no es una edad alcanzada."
     },
     "consent": {
@@ -1871,15 +1871,15 @@
       },
       "fueling_below_plan": {
         "title": "Ingesta en sesiones largas por debajo del rango",
-        "body": "{{count}} sesiones de las últimas dos semanas quedaron por debajo del rango publicado para su duración (la última, {{perHour}} g/h). Un motivo para revisar el avituallamiento — no un hallazgo."
+        "body": "{{count}} sesiones de las últimas dos semanas quedaron por debajo del rango publicado para su duración (la última, {{perHour}} g/h). Un motivo para revisar el avituallamiento — no un hallazgo. Regla de KYDON, sin revisión científica: KYDON ha decidido a partir de cuándo aparece este aviso."
       },
       "gi_issue_pattern": {
         "title": "Molestias gastrointestinales repetidas",
-        "body": "{{count}} sesiones de las últimas dos semanas con molestias marcadas. Un motivo para revisar avituallamiento y momento — si las molestias persisten, consulta a un médico."
+        "body": "{{count}} sesiones de las últimas dos semanas con molestias marcadas. Un motivo para revisar avituallamiento y momento — si las molestias persisten, consulta a un médico. Regla de KYDON, sin revisión científica: KYDON ha decidido a partir de cuándo aparece este aviso."
       },
       "weight_rate_outside_target": {
         "title": "Peso dos semanas fuera de tu banda",
-        "body": "Esta semana {{rate}} %, la anterior {{previous}} %; tu banda está entre {{min}} y {{max}} % por semana."
+        "body": "Esta semana {{rate}} %, la anterior {{previous}} %; tu banda está entre {{min}} y {{max}} % por semana. Regla de KYDON, sin revisión científica: KYDON ha decidido a partir de cuándo aparece este aviso."
       }
     }
   },
@@ -2085,7 +2085,10 @@
       "noWeight": "Sin masa corporal no hay rango — el peso se registra en el diario.",
       "noDiary": "Sin entradas en el diario en los últimos siete días, la carga es desconocida.",
       "eaten": "Comido hoy: {{value}} g",
-      "source": "Rangos por kg de masa corporal según Thomas, Erdman & Burke (2016, documento de posición del ACSM) y Burke et al. (2011); proteína: Morton et al. (2018): hidratos de carbono 3–5 / 5–7 / 6–10 / 8–12 g/kg según el nivel, proteína 1,6–2,2 g/kg. El nivel a partir de los minutos de entrenamiento es una convención de KYDON. Una referencia, no un objetivo — lo que comes lo decides tú."
+      "source": "Rangos por kg de masa corporal según Thomas, Erdman & Burke (2016, documento de posición del ACSM) y Burke et al. (2011): hidratos de carbono 3–5 / 5–7 / 6–10 / 8–12 g/kg según el nivel. El nivel a partir de los minutos de entrenamiento es una convención de KYDON. Una referencia, no un objetivo — lo que comes lo decides tú.",
+      "proteinRule": "Regla de KYDON, sin revisión científica: La proteína 1,6–2,2 g/kg se aplica aquí por igual a todos los deportes. La investigación en la que se basa trata del entrenamiento de fuerza en adultos.",
+      "proteinMinor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, KYDON no muestra un rango de proteína. Consulta a un profesional de la nutrición.",
+      "proteinSource": "Proteína: rango fijado por KYDON, basado en Morton et al. (2018, entrenamiento de fuerza). La Sociedad Internacional de Nutrición Deportiva indica 1,4–2,0 g/kg para la mayoría de las personas que entrenan (Jäger et al. 2017, CC BY 4.0)."
     },
     "band": {
       "none": "menos de 45 min: no hace falta ingesta",
@@ -2130,8 +2133,8 @@
       "title": "Regla de tu disciplina",
       "noDiscipline": "Ninguna disciplina elegida",
       "noDisciplineBody": "Elige tu disciplina en el perfil y KYDON muestra la regla correspondiente.",
-      "none": "Todavía no hay una regla con fuente para esta disciplina. KYDON no deduce ninguna — mientras tanto se aplica el rango según la carga.",
-      "scope": "Una referencia basada en documentos de consenso, no un objetivo individual ni asesoramiento nutricional. En categorías de peso, pérdida de peso o signos de baja disponibilidad de energía, la decisión corresponde a la medicina deportiva y a profesionales de la nutrición; KYDON no calcula nada al respecto (consenso IOC REDs 2023).",
+      "none": "Todavía no hay una regla para esta disciplina. KYDON no deduce ninguna — mientras tanto se aplica el rango según la carga.",
+      "scope": "Una referencia aproximada, no un objetivo individual ni asesoramiento nutricional. En categorías de peso, pérdida de peso o signos de baja disponibilidad de energía, la decisión corresponde a la medicina deportiva y a profesionales de la nutrición; KYDON no calcula nada al respecto (consenso IOC REDs 2023).",
       "carbsHow": "Dentro del rango el día sigue la carga: días fáciles abajo, días duros y los previos a la competición arriba.",
       "hyponatremia": "No bebas más de lo necesario: ganar masa corporal durante una sesión larga es una señal de alerta, no un objetivo.",
       "version": "Regla versión {{version}}, revisada el {{date}}",
@@ -2175,7 +2178,8 @@
           "secondary_verified": "Comprobado en una fuente secundaria",
           "not_reverified": "Aún no comprobado en el texto original"
         }
-      }
+      },
+      "houseBand": "Regla de KYDON, sin revisión científica: KYDON ha fijado este rango para tu deporte. En días duros puede hacer falta más."
     },
     "plan": {
       "title": "Plan para una sesión",
@@ -2215,9 +2219,9 @@
       "gut": "Límite digestivo",
       "tolerated": "Tolerado hasta {{value}} g/h",
       "trouble": "Molestias a partir de {{value}} g/h",
-      "gutN": "De {{n}} sesiones de 45 minutos o más con ingesta y valoración de molestias.",
+      "gutN": "De {{n}} sesiones de 45 minutos o más con ingesta y valoración de molestias. Regla de KYDON, sin revisión científica: Solo cuentan como toleradas las molestias leves como máximo (0 o 1 de 3).",
       "feel": "Energía según la ingesta",
-      "feelWithin": "dentro del rango: {{mean}} de 5 ({{n}} sesiones)",
+      "feelWithin": "dentro del rango o por encima: {{mean}} de 5 ({{n}} sesiones)",
       "feelBelow": "por debajo: {{mean}} de 5 ({{n}} sesiones)",
       "feelNote": "Descriptivo: dos grupos con una media, no prueba de una causa.",
       "source": "Autoinforme y mediciones de tu diario. Tasa de sudoración según Sawka et al. (2007), evolución digestiva según Costa et al. (2017)."
@@ -2292,7 +2296,7 @@
         "small": "Pausa corta (10–29 minutos): pequeñas cantidades de hidratos de carbono fáciles de digerir y líquido.",
         "snack": "Pausa más larga (30 minutos o más): un tentempié pequeño con hidratos de carbono, poca grasa y fibra, y líquido."
       },
-      "evidence": "Las cantidades se han trasladado de estudios de resistencia (30–60 g por hora, ajustadas a la pausa) — evidencia baja. Las fuentes sobre deportes de combate solo dicen «pequeño y fácil de digerir».",
+      "evidence": "Las cantidades se han trasladado de estudios de resistencia (30–60 g por hora, ajustadas a la pausa) — evidencia baja. Las fuentes sobre deportes de combate solo dicen «pequeño y fácil de digerir». Regla de KYDON, sin revisión científica: KYDON ha fijado los límites de 10 y 30 minutos.",
       "scope": "Solo comida y líquido entre combates. Nada sobre el pesaje, el peso ni el tiempo posterior."
     },
     "weightClass": {

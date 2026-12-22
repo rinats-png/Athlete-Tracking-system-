@@ -1236,7 +1236,7 @@
     "age": {
       "title": "Erst ab achtzehn",
       "subtitle": "Die Gesundheitsschicht ist ab {{age}} freigeschaltet",
-      "tooYoung": "Diese Daten sind besondere Kategorien nach Art. 9 DSGVO. Bei Minderjährigen müssten Erziehungsberechtigte einwilligen — eine Frage, die diese App lieber vermeidet, als sie halb zu beantworten. Ab {{age}} steht der Bereich offen.",
+      "tooYoung": "Diese Daten sind besondere Kategorien nach Art. 9 DSGVO. Bei Minderjährigen müssten Erziehungsberechtigte einwilligen — eine Frage, die diese App lieber vermeidet, als sie halb zu beantworten. Ab {{age}} steht der Bereich offen. KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenze von {{age}} Jahren hat KYDON gesetzt.",
       "noBirthDate": "Ohne Geburtsdatum im Profil bleibt der Bereich zu: ein unbekanntes Alter ist kein erreichtes Alter."
     },
     "consent": {
@@ -1871,15 +1871,15 @@
       },
       "fueling_below_plan": {
         "title": "Zufuhr in langen Einheiten unter der Spanne",
-        "body": "{{count}} Einheiten der letzten zwei Wochen lagen unter der publizierten Spanne für ihre Dauer (zuletzt {{perHour}} g/h). Ein Anlass, die Verpflegung anzusehen — kein Befund."
+        "body": "{{count}} Einheiten der letzten zwei Wochen lagen unter der publizierten Spanne für ihre Dauer (zuletzt {{perHour}} g/h). Ein Anlass, die Verpflegung anzusehen — kein Befund. KYDON-Regel, nicht wissenschaftlich geprüft: Ab wann dieser Hinweis erscheint, hat KYDON festgelegt."
       },
       "gi_issue_pattern": {
         "title": "Wiederholt Magen-Darm-Beschwerden",
-        "body": "{{count}} Einheiten der letzten zwei Wochen mit deutlichen Beschwerden. Ein Anlass, Verpflegung und Zeitpunkt anzusehen — bei anhaltenden Beschwerden ärztlich abklären."
+        "body": "{{count}} Einheiten der letzten zwei Wochen mit deutlichen Beschwerden. Ein Anlass, Verpflegung und Zeitpunkt anzusehen — bei anhaltenden Beschwerden ärztlich abklären. KYDON-Regel, nicht wissenschaftlich geprüft: Ab wann dieser Hinweis erscheint, hat KYDON festgelegt."
       },
       "weight_rate_outside_target": {
         "title": "Gewicht zwei Wochen ausserhalb deines Bands",
-        "body": "Diese Woche {{rate}} %, davor {{previous}} %; dein Band liegt bei {{min}} bis {{max}} % je Woche."
+        "body": "Diese Woche {{rate}} %, davor {{previous}} %; dein Band liegt bei {{min}} bis {{max}} % je Woche. KYDON-Regel, nicht wissenschaftlich geprüft: Ab wann dieser Hinweis erscheint, hat KYDON festgelegt."
       }
     }
   },
@@ -2085,7 +2085,10 @@
       "noWeight": "Ohne Körpermasse keine Spanne — trag im Tagebuch dein Gewicht ein.",
       "noDiary": "Ohne Tagebucheintrag in den letzten sieben Tagen ist die Belastung unbekannt.",
       "eaten": "Heute gegessen: {{value}} g",
-      "source": "Spannen je kg Körpermasse nach Thomas, Erdman & Burke (2016, ACSM-Positionspapier) und Burke et al. (2011); Protein: Morton et al. (2018): Kohlenhydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg nach Stufe, Protein 1,6–2,2 g/kg. Die Stufe aus den Trainingsminuten ist eine Festlegung von KYDON. Ein Massstab, kein Ziel — was du isst, entscheidest du."
+      "source": "Spannen je kg Körpermasse nach Thomas, Erdman & Burke (2016, ACSM-Positionspapier) und Burke et al. (2011): Kohlenhydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg nach Stufe. Die Stufe aus den Trainingsminuten ist eine Festlegung von KYDON. Ein Massstab, kein Ziel — was du isst, entscheidest du.",
+      "proteinRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Protein 1,6–2,2 g/kg gilt hier für alle Sportarten gleich. Die Forschung dahinter betrifft Krafttraining bei Erwachsenen.",
+      "proteinMinor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren oder ohne Geburtsdatum im Profil zeigt KYDON keine Proteinspanne. Frag dazu eine Ernährungsfachperson.",
+      "proteinSource": "Protein: Spanne von KYDON, angelehnt an Morton et al. (2018, Krafttraining). Die Internationale Gesellschaft für Sporternährung nennt für die meisten Trainierenden 1,4–2,0 g/kg (Jäger u. a. 2017, CC BY 4.0)."
     },
     "band": {
       "none": "unter 45 min: keine Zufuhr nötig",
@@ -2130,8 +2133,8 @@
       "title": "Regel deiner Disziplin",
       "noDiscipline": "Keine Disziplin gewählt",
       "noDisciplineBody": "Wähle im Profil deine Disziplin, dann zeigt KYDON die passende Regel.",
-      "none": "Für diese Disziplin liegt noch keine belegte Regel vor. KYDON leitet keine her — bis dahin gilt die Spanne nach Belastung.",
-      "scope": "Ein Massstab nach Konsensuspapieren, kein individueller Sollwert und keine Ernährungsberatung. Bei Gewichtsklassen, Gewichtsabnahme oder Anzeichen von Energiemangel gehört die Entscheidung zu Sportmedizin und Ernährungsfachpersonal; KYDON rechnet dazu nichts (IOC-Konsens REDs 2023).",
+      "none": "Für diese Disziplin liegt noch keine Regel vor. KYDON leitet keine her — bis dahin gilt die Spanne nach Belastung.",
+      "scope": "Ein grober Massstab, kein individueller Sollwert und keine Ernährungsberatung. Bei Gewichtsklassen, Gewichtsabnahme oder Anzeichen von Energiemangel gehört die Entscheidung zu Sportmedizin und Ernährungsfachpersonal; KYDON rechnet dazu nichts (IOC-Konsens REDs 2023).",
       "carbsHow": "Innerhalb der Spanne richtet sich der Tag nach der Belastung: leichte Tage unten, harte Tage und die Tage vor dem Wettkampf oben.",
       "hyponatremia": "Nicht mehr trinken als nötig: Ein Körpermassegewinn während einer langen Einheit ist ein Warnzeichen, kein Ziel.",
       "version": "Regelversion {{version}}, durchgesehen am {{date}}",
@@ -2175,7 +2178,8 @@
           "secondary_verified": "Über Sekundärquelle geprüft",
           "not_reverified": "Noch nicht am Primärtext geprüft"
         }
-      }
+      },
+      "houseBand": "KYDON-Regel, nicht wissenschaftlich geprüft: Diese Spanne hat KYDON für deine Sportart gesetzt. An harten Tagen kann mehr nötig sein."
     },
     "plan": {
       "title": "Plan für eine Einheit",
@@ -2215,9 +2219,9 @@
       "gut": "Magen-Darm-Grenze",
       "tolerated": "Vertragen bis {{value}} g/h",
       "trouble": "Beschwerden ab {{value}} g/h",
-      "gutN": "Aus {{n}} Einheiten ab 45 Minuten mit Zufuhr und Beschwerdeangabe.",
+      "gutN": "Aus {{n}} Einheiten ab 45 Minuten mit Zufuhr und Beschwerdeangabe. KYDON-Regel, nicht wissenschaftlich geprüft: Als vertragen gelten höchstens leichte Beschwerden (0 oder 1 von 3).",
       "feel": "Energie nach Zufuhr",
-      "feelWithin": "in der Spanne: {{mean}} von 5 ({{n}} Einheiten)",
+      "feelWithin": "in der Spanne oder darüber: {{mean}} von 5 ({{n}} Einheiten)",
       "feelBelow": "darunter: {{mean}} von 5 ({{n}} Einheiten)",
       "feelNote": "Beschreibend: zwei Gruppen mit Mittelwert, kein Beleg für eine Ursache.",
       "source": "Selbstauskunft und Messwerte aus deinem Tagebuch. Schweissrate nach Sawka et al. (2007), Magen-Darm-Verlauf nach Costa et al. (2017)."
@@ -2292,7 +2296,7 @@
         "small": "Kurze Pause (10–29 Minuten): kleine, leicht verdauliche Kohlenhydrate und Flüssigkeit.",
         "snack": "Längere Pause (ab 30 Minuten): kleiner Snack mit Kohlenhydraten, wenig Fett und Ballaststoffen, dazu Flüssigkeit."
       },
-      "evidence": "Die Mengen sind aus Ausdauerstudien übertragen (30–60 g je Stunde, auf die Pause gerechnet) — Evidenz niedrig. Die Quellen zum Kampfsport nennen nur «klein und leicht verdaulich».",
+      "evidence": "Die Mengen sind aus Ausdauerstudien übertragen (30–60 g je Stunde, auf die Pause gerechnet) — Evidenz niedrig. Die Quellen zum Kampfsport nennen nur «klein und leicht verdaulich». KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen bei 10 und 30 Minuten hat KYDON gesetzt.",
       "scope": "Nur Verpflegung und Flüssigkeit zwischen den Kämpfen. Nichts zu Wiegen, Gewicht oder der Zeit danach."
     },
     "weightClass": {

@@ -1236,7 +1236,7 @@
     "age": {
       "title": "Pas vanaf achttien",
       "subtitle": "De gezondheidslaag is vrijgegeven vanaf {{age}} jaar",
-      "tooYoung": "Deze gegevens zijn bijzondere categorieën volgens art. 9 AVG. Bij minderjarigen zouden ouders of voogden toestemming moeten geven — een vraag die deze app liever vermijdt dan half beantwoordt. Vanaf {{age}} jaar staat het onderdeel open.",
+      "tooYoung": "Deze gegevens zijn bijzondere categorieën volgens art. 9 AVG. Bij minderjarigen zouden ouders of voogden toestemming moeten geven — een vraag die deze app liever vermijdt dan half beantwoordt. Vanaf {{age}} jaar staat het onderdeel open. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft de grens van {{age}} jaar vastgesteld.",
       "noBirthDate": "Zonder geboortedatum in je profiel blijft het onderdeel dicht: een onbekende leeftijd is geen bereikte leeftijd."
     },
     "consent": {
@@ -1871,15 +1871,15 @@
       },
       "fueling_below_plan": {
         "title": "Inname in lange sessies onder het bereik",
-        "body": "{{count}} sessies uit de laatste twee weken lagen onder het gepubliceerde bereik voor hun duur (laatst {{perHour}} g/h). Een aanleiding om de voeding te bekijken — geen bevinding."
+        "body": "{{count}} sessies uit de laatste twee weken lagen onder het gepubliceerde bereik voor hun duur (laatst {{perHour}} g/h). Een aanleiding om de voeding te bekijken — geen bevinding. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
       },
       "gi_issue_pattern": {
         "title": "Herhaaldelijk maag-darmklachten",
-        "body": "{{count}} sessies uit de laatste twee weken met duidelijke klachten. Een aanleiding om voeding en tijdstip te bekijken — bij aanhoudende klachten medisch laten beoordelen."
+        "body": "{{count}} sessies uit de laatste twee weken met duidelijke klachten. Een aanleiding om voeding en tijdstip te bekijken — bij aanhoudende klachten medisch laten beoordelen. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
       },
       "weight_rate_outside_target": {
         "title": "Gewicht twee weken buiten je band",
-        "body": "Deze week {{rate}} %, daarvoor {{previous}} %; je band ligt tussen {{min}} en {{max}} % per week."
+        "body": "Deze week {{rate}} %, daarvoor {{previous}} %; je band ligt tussen {{min}} en {{max}} % per week. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft vastgelegd vanaf wanneer deze melding verschijnt."
       }
     }
   },
@@ -2085,7 +2085,10 @@
       "noWeight": "Zonder lichaamsmassa geen bereik — voer je gewicht in het dagboek in.",
       "noDiary": "Zonder dagboekinvoer in de laatste zeven dagen is de belasting onbekend.",
       "eaten": "Vandaag gegeten: {{value}} g",
-      "source": "Bereiken per kg lichaamsmassa volgens Thomas, Erdman & Burke (2016, ACSM-standpunt) en Burke et al. (2011); eiwit: Morton et al. (2018): koolhydraten 3–5 / 5–7 / 6–10 / 8–12 g/kg per niveau, eiwit 1,6–2,2 g/kg. Het niveau uit de trainingsminuten is een keuze van KYDON. Een maatstaf, geen doel — wat je eet, bepaal je zelf."
+      "source": "Bereiken per kg lichaamsmassa volgens Thomas, Erdman & Burke (2016, ACSM-standpunt) en Burke et al. (2011): koolhydraten 3–5 / 5–7 / 6–10 / 8–12 g/kg per niveau. Het niveau uit de trainingsminuten is een keuze van KYDON. Een maatstaf, geen doel — wat je eet, bepaal je zelf.",
+      "proteinRule": "KYDON-regel, niet wetenschappelijk getoetst: Eiwit 1,6–2,2 g/kg geldt hier voor alle sporten gelijk. Het onderzoek erachter gaat over krachttraining bij volwassenen.",
+      "proteinMinor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel toont KYDON geen eiwitbereik. Vraag dit aan een voedingsdeskundige.",
+      "proteinSource": "Eiwit: bereik van KYDON, aansluitend bij Morton et al. (2018, krachttraining). De International Society of Sports Nutrition noemt voor de meeste sporters 1,4–2,0 g/kg (Jäger et al. 2017, CC BY 4.0)."
     },
     "band": {
       "none": "onder 45 min: geen inname nodig",
@@ -2130,8 +2133,8 @@
       "title": "Regel voor jouw discipline",
       "noDiscipline": "Geen discipline gekozen",
       "noDisciplineBody": "Kies je discipline in het profiel, dan toont KYDON de passende regel.",
-      "none": "Voor deze discipline is er nog geen onderbouwde regel. KYDON leidt er geen af — tot dan geldt het bereik naar belasting.",
-      "scope": "Een maatstaf op basis van consensusdocumenten, geen individueel doel en geen voedingsadvies. Bij gewichtsklassen, gewichtsverlies of tekenen van een energietekort ligt de beslissing bij sportgeneeskunde en voedingsdeskundigen; KYDON rekent hier niets voor uit (IOC-consensus REDs 2023).",
+      "none": "Voor deze discipline is er nog geen regel. KYDON leidt er geen af — tot dan geldt het bereik naar belasting.",
+      "scope": "Een grove maatstaf, geen individueel doel en geen voedingsadvies. Bij gewichtsklassen, gewichtsverlies of tekenen van een energietekort ligt de beslissing bij sportgeneeskunde en voedingsdeskundigen; KYDON rekent hier niets voor uit (IOC-consensus REDs 2023).",
       "carbsHow": "Binnen het bereik volgt de dag de belasting: rustige dagen onderaan, zware dagen en de dagen voor de wedstrijd bovenaan.",
       "hyponatremia": "Drink niet meer dan nodig: lichaamsmassa erbij tijdens een lange training is een waarschuwing, geen doel.",
       "version": "Regelversie {{version}}, herzien op {{date}}",
@@ -2175,7 +2178,8 @@
           "secondary_verified": "Gecontroleerd via een secundaire bron",
           "not_reverified": "Nog niet aan de brontekst gecontroleerd"
         }
-      }
+      },
+      "houseBand": "KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft dit bereik voor jouw sport vastgesteld. Op zware dagen kan meer nodig zijn."
     },
     "plan": {
       "title": "Plan voor een training",
@@ -2215,9 +2219,9 @@
       "gut": "Darmgrens",
       "tolerated": "Verdragen tot {{value}} g/u",
       "trouble": "Klachten vanaf {{value}} g/u",
-      "gutN": "Uit {{n}} trainingen van 45 minuten of langer met inname en klachtenscore.",
+      "gutN": "Uit {{n}} trainingen van 45 minuten of langer met inname en klachtenscore. KYDON-regel, niet wetenschappelijk getoetst: Als verdragen gelden hooguit lichte klachten (0 of 1 van 3).",
       "feel": "Energie naar inname",
-      "feelWithin": "binnen het bereik: {{mean}} van 5 ({{n}} trainingen)",
+      "feelWithin": "binnen het bereik of erboven: {{mean}} van 5 ({{n}} trainingen)",
       "feelBelow": "eronder: {{mean}} van 5 ({{n}} trainingen)",
       "feelNote": "Beschrijvend: twee groepen met een gemiddelde, geen bewijs voor een oorzaak.",
       "source": "Zelfrapportage en metingen uit je dagboek. Zweetverlies volgens Sawka et al. (2007), darmverloop volgens Costa et al. (2017)."
@@ -2292,7 +2296,7 @@
         "small": "Korte pauze (10–29 minuten): kleine hoeveelheden makkelijk verteerbare koolhydraten en vocht.",
         "snack": "Langere pauze (30 minuten of meer): een kleine snack met koolhydraten, weinig vet en vezels, plus vocht."
       },
-      "evidence": "De hoeveelheden zijn overgenomen uit duurstudies (30–60 g per uur, omgerekend naar de pauze) — bewijs laag. De bronnen over vechtsporten zeggen alleen «klein en makkelijk verteerbaar».",
+      "evidence": "De hoeveelheden zijn overgenomen uit duurstudies (30–60 g per uur, omgerekend naar de pauze) — bewijs laag. De bronnen over vechtsporten zeggen alleen «klein en makkelijk verteerbaar». KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft de grenzen van 10 en 30 minuten vastgesteld.",
       "scope": "Alleen eten en vocht tussen de gevechten. Niets over wegen, gewicht of de tijd erna."
     },
     "weightClass": {

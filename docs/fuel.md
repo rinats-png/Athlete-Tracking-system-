@@ -143,6 +143,11 @@ Markennamen, keine Dosierungsanweisung, keine Rangliste nach Ziel.
   Absicherung durch `tests/fuelGate.spec.ts`. Nicht geändert: die Pro-Beschreibung auf
   der Preisseite (nennt weiter «Ernährung»); ein Hinweis auf Fuel dort wäre eine
   Preisseiten-Änderung und braucht Ihre Freigabe.
+- **Nachtrag (Schutzregeln, Vorschläge Nr. 16 und 162):** Die Kampf-, Fecht- und
+  Teamspannen sind als «niedrig, übertragen» geführt und sichtbar als KYDON-Regel
+  gekennzeichnet; das Abzeichen ist nie näher als die Regel selbst. Die Proteinspanne
+  trägt einen sichtbaren Hinweis und fehlt unter 18 Jahren oder ohne Geburtsdatum.
+  Offen beim Betreiber: eigene Spannen behalten (Nr. 16), 1,6–2,2 oder 1,4–2,0 g/kg (Nr. 162).
 - Morton et al. (2018) ist eine Meta-Analyse zu **Krafttraining**. Für Ausdauer
   ist 1,6–2,2 g/kg damit übertragen; das Abzeichen zeigt «Übertragen» nur, wenn die
   Regel so gekennzeichnet ist — für die Proteinspanne fehlt noch ein eigenes

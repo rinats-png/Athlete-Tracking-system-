@@ -34,6 +34,8 @@ export interface FuelPlanInput {
   gutTroubleGPerH: number | null
   /** Gemessener Körpermasseverlust der Einheit in kg. Null = nicht gemessen. */
   lossKg: number | null
+  /** Unter 18 oder Alter unbekannt: keine Proteinmenge. */
+  minor?: boolean
 }
 
 export interface FuelPlan {
@@ -85,7 +87,7 @@ export function planFuel(i: FuelPlanInput): FuelPlan {
   let band: IntraBand = intraSessionBand(i.durationMin)
   if (race && band.kind === 'range') {
     if (i.rule.intra === 'g30_60') band = { kind: 'range', lo: band.lo, hi: Math.min(band.hi, 60) }
-    if (i.rule.intra === 'g60_90' && i.durationMin >= 120) band = { kind: 'range', lo: 60, hi: 90 }
+    // Auch im Rennen gilt die Dauerstaffel: bei 2–3 h rund 60 g/h, mehr erst bei sehr langer Belastung (Jeukendrup 2014).
   }
   const betweenBouts = race && i.rule.intra === 'between_bouts'
   if (betweenBouts) band = { kind: 'none' }
@@ -110,7 +112,7 @@ export function planFuel(i: FuelPlanInput): FuelPlan {
     during: { band, gutCapGPerH, needsMixAndPractice: band.kind === 'range' && band.hi >= 60, betweenBouts },
     after: {
       rapid: rapidOn ? { carbsPerKgH: rapidPerKgH, hours: 4, carbsG: g(rapidPerKgH, kg) } : null,
-      proteinPerMealG: kg ? Math.round(0.3 * kg) : null,
+      proteinPerMealG: kg && !i.minor ? Math.round(0.3 * kg) : null,
       rehydrateMl: i.lossKg != null && i.lossKg > 0 ? [Math.round(i.lossKg * 1250), Math.round(i.lossKg * 1500)] : null,
     },
     sourceIds: ['thomas2016', 'jeukendrup2014', 'sawka2007', 'hewbutler2015'],

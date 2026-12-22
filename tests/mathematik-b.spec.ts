@@ -1114,7 +1114,6 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
   })
 
   test('B-67 Register Disziplinspannen nennt Kampfsport und Mannschaft', () => {
-    test.fail(true, 'Mangel M-B67 (bekannt, formeln.md Nr. 14)')
     expect(FUEL_RULES.find((r) => r.id === 'combat_weight')!.carbsPerKg).toEqual([4, 7])
     expect(text('fuel_sport_carbs_g_per_kg')).toMatch(/Kampf/)
   })
