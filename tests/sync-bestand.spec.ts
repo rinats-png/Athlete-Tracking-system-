@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
+import { emptyData, parseStoredData } from '../src/lib/store/schema'
+import { isUntouched } from '../src/lib/store/placeholder'
 import { newerMark, type DeletionMark } from '../src/domain/syncRecords'
 import { buildDemoData } from '../src/data/demoSeed'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
@@ -524,6 +526,26 @@ test.describe('Beispieldaten (Nr. 3)', () => {
     await expect(empty.getByRole('navigation').first()).toBeVisible({ timeout: 30_000 })
     await expect.poll(async () => (await store(empty)).athletes.map((a) => a.id)).toEqual(['demo-athlete'])
     expect(server.writes).toEqual([])
+  })
+
+  test('auch Ernährungsziele, Schwellen und Höchstalter sind schon etwas', () => {
+    const blank = emptyData()
+    const parsed = parseStoredData(JSON.parse(JSON.stringify(blank))).data!
+    expect(isUntouched(blank)).toBe(true)
+    expect(isUntouched(parsed)).toBe(true)
+    expect(isUntouched(blankStore()), 'nur eingerichtet').toBe(true)
+    const a = parsed.athletes[0]
+    const patches: Partial<StoredAthlete>[] = [
+      { nutrition: { ...a.nutrition, pal: 1.8 } },
+      { cockpit: { ...a.cockpit, sleepDropPct: 20 } },
+      { coachMaxAge: { defaultDays: 90, perTest: {} } },
+      { diaryFields: ['steps'] as unknown as StoredAthlete['diaryFields'] },
+      { shareCheckins: true },
+      { archived: true },
+      { health: { ...a.health, trainingKcalPerDay: 400 } },
+      { insightState: [{}] as unknown as StoredAthlete['insightState'] },
+    ]
+    for (const patch of patches) expect(isUntouched({ ...parsed, athletes: [{ ...a, ...patch }] }), Object.keys(patch)[0]).toBe(false)
   })
 
   test('liegen sie noch in einem eigenen Bestand, gehen sie nicht ins Konto — auch nicht als «offen»', async () => {
