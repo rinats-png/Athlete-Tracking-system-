@@ -3207,7 +3207,8 @@
       "methodsDiffer": "{{name}}: {{n}} ulike målebetingelser, sammenligningen er begrenset.",
       "allComparable": "For {{count}} tester med gjentakelse stemmer de registrerte betingelsene overens.",
       "level": "Datagrunnlag: {{level}}.",
-      "component": "{{name}}: {{value}} %"
+      "component": "{{name}}: {{value}} %",
+      "otherProtocol": "Målt under andre betingelser og derfor ikke sammenlignet: {{n}}."
     },
     "comp": {
       "coverage": "Dekning",

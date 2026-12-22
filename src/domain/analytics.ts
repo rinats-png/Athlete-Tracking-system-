@@ -1,3 +1,4 @@
+import { protocolKey } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { lookupPercentile } from '@/domain/benchmark'
 import type { RatingContext } from '@/domain/referenceSelection'
@@ -221,6 +222,8 @@ export interface AssessmentComparisonRow {
   onlyIn: 'before' | 'after' | null
   /** Gerätegebundener Test auf zwei verschiedenen Geräten gemessen — nicht vergleichbar. */
   otherDevice: boolean
+  /** Unter verschiedenen Protokollen gemessen (Methode, Last, Strecke …) — nicht vergleichbar. */
+  otherProtocol: boolean
   /** Eigener Messfehler (change.ts), am Gerät der späteren Messung; null = unbekannt. */
   typicalErrorPercent: number | null
   /** Urteil gegen den Messfehler; null ohne Veränderung. */
@@ -255,12 +258,14 @@ export function compareAssessments(
       const devA = (a?.context?.equipment ?? '').trim()
       const otherDevice = critical && b != null && a != null && (devA !== '' || devB !== '') && !sameDevice(devB, devA)
 
+      const otherProtocol = !otherDevice && b != null && a != null && protocolKey(a) !== protocolKey(b)
+
       let changePercent: number | null = null
-      if (test && !otherDevice && b?.score != null && a?.score != null && b.score !== 0) {
+      if (test && !otherDevice && !otherProtocol && b?.score != null && a?.score != null && b.score !== 0) {
         const raw = ((a.score - b.score) / Math.abs(b.score)) * 100
         changePercent = Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
       }
-      const typical = changePercent == null ? null : typicalErrorPercent(data.results, testSlug, critical ? devA || null : null)
+      const typical = changePercent == null ? null : typicalErrorPercent(data.results, testSlug, critical ? devA || null : null, a ?? undefined)
 
       return {
         testSlug,
@@ -269,6 +274,7 @@ export function compareAssessments(
         changePercent,
         onlyIn: b && !a ? 'before' : a && !b ? 'after' : null,
         otherDevice,
+        otherProtocol,
         typicalErrorPercent: typical,
         verdict: changePercent == null ? null : judgeChange(changePercent, typical).verdict,
       }

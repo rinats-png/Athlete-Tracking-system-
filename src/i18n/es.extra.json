@@ -3207,7 +3207,8 @@
       "methodsDiffer": "{{name}}: {{n}} condiciones de medición distintas, la comparación es limitada.",
       "allComparable": "En {{count}} pruebas con repeticiones, las condiciones registradas coinciden.",
       "level": "Fiabilidad de los datos: {{level}}.",
-      "component": "{{name}}: {{value}} %"
+      "component": "{{name}}: {{value}} %",
+      "otherProtocol": "Medidos en otras condiciones y, por tanto, no comparados: {{n}}."
     },
     "comp": {
       "coverage": "Cobertura",

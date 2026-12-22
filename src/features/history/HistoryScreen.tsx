@@ -1,3 +1,4 @@
+import { comparableResults } from '@/domain/change'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -45,11 +46,10 @@ export function HistoryScreen() {
 
   const points = useMemo(() => {
     if (!activeSlug) return []
-    return data.results
-      .filter((r) => r.testSlug === activeSlug && r.score != null)
-      .sort((a, b) => new Date(a.performedAt).getTime() - new Date(b.performedAt).getTime())
-      .map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
+    // Eine Kurve verbindet nur Messungen unter demselben Protokoll.
+    return comparableResults(data.results, activeSlug).map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
   }, [data.results, activeSlug])
+  const left = activeSlug ? data.results.filter((r) => r.testSlug === activeSlug && r.score != null).length - points.length : 0
 
   if (data.results.length === 0) {
     return <EmptyState title={t('history.emptyTitle')} body={t('history.emptyBody')} />
@@ -121,6 +121,11 @@ export function HistoryScreen() {
                   height={220}
                 />
               </div>
+              {left > 0 && (
+                <p className="px-2 pt-2 text-[11px] text-ink-muted" data-testid="history-protocol">
+                  {t('historyHome.otherProtocol', { count: left })}
+                </p>
+              )}
             </div>
           </Panel>
         )}

@@ -3207,7 +3207,8 @@
       "methodsDiffer": "{{name}}: {{n}} olika mätförhållanden, jämförelsen är begränsad.",
       "allComparable": "För {{count}} test med upprepning stämmer de registrerade förhållandena överens.",
       "level": "Datakvalitet: {{level}}.",
-      "component": "{{name}}: {{value}} %"
+      "component": "{{name}}: {{value}} %",
+      "otherProtocol": "Uppmätta under andra förhållanden och därför inte jämförda: {{n}}."
     },
     "comp": {
       "coverage": "Täckning",

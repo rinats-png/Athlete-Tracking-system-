@@ -3207,7 +3207,8 @@
       "methodsDiffer": "{{name}}: {{n}} different measurement conditions, the comparison is limited.",
       "allComparable": "For {{count}} tests with repeats, the recorded conditions match.",
       "level": "Data confidence: {{level}}.",
-      "component": "{{name}}: {{value}} %"
+      "component": "{{name}}: {{value}} %",
+      "otherProtocol": "Measured under different conditions and therefore not compared: {{n}}."
     },
     "comp": {
       "coverage": "Coverage",

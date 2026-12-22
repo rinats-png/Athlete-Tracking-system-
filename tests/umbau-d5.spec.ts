@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test'
-import { performanceBalance } from '../src/domain/analytics'
+import { compareAssessments, performanceBalance, testTrend } from '../src/domain/analytics'
+import { answer } from '../src/domain/askKydon'
+import { changeReport, comparableResults, MIN_POINTS_FOR_ERROR, missingForError, typicalErrorPercent } from '../src/domain/change'
+import { flagsFor } from '../src/domain/flags'
+import { personalBests } from '../src/domain/historyQuery'
 import { performanceScore } from '../src/domain/performanceScore'
+import { CONDITION_FIELDS, sameProtocol } from '../src/domain/protocolMatch'
 import type { RatingContext } from '../src/domain/referenceSelection'
-import { radarProfile } from '../src/lib/scoring'
+import { yearReview } from '../src/domain/yearReview'
+import { getTest } from '../src/data/testCatalog'
+import { deltaPercent, isPersonalBest, radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
 import type { AxisBasis, RadarAxis } from '../src/types/domain'
 
@@ -56,5 +63,67 @@ test.describe('Gemeinsame Grundlage', () => {
     const balance = performanceBalance([rated('endurance', 60, a), rated('power', 1, b), rated('max_strength', 40, a)])
     expect(JSON.stringify(balance)).toContain('max_strength')
     expect(JSON.stringify([balance.strongest, balance.weakest])).not.toContain('power')
+  })
+})
+
+test.describe('Verlauf nur bei gleichem Protokoll', () => {
+  const method = (m: string | null, version = 'v1.0') => ({ protocol: { version, method: m, tester: null, deviation: null, abortReason: null, invalidAttempts: 0 } }) as unknown as Partial<StoredResult>
+  const sprint = (id: string, date: string, score: number, m: string | null) => result(id, 'sprint_10m', date, score, { ...method(m), values: { durationSeconds: score } })
+  // Fünfmal von Hand gestoppt, dann Lichtschranke: der Sprung ist kein Rückschritt.
+  const series = [
+    sprint('h1', '2026-01-01', 1.7, 'hand'), sprint('h2', '2026-01-15', 1.72, 'hand'), sprint('h3', '2026-02-01', 1.69, 'hand'),
+    sprint('h4', '2026-02-15', 1.71, 'hand'), sprint('h5', '2026-03-01', 1.7, 'hand'), sprint('g1', '2026-04-01', 1.95, 'gates'),
+  ]
+
+  test('andere Methode: erste Messung unter diesen Bedingungen, kein Urteil, kein Rekord', () => {
+    const last = series[5]
+    expect(changeReport(series, last)).toMatchObject({ verdict: 'first', otherProtocol: 5, points: 1, typicalErrorPercent: null, previous: null })
+    expect(deltaPercent(series, last)).toBeNull()
+    expect(comparableResults(series, 'sprint_10m').map((r) => r.id)).toEqual(['g1'])
+    expect(typicalErrorPercent(series, 'sprint_10m')).toBeNull()
+    expect(missingForError(series, 'sprint_10m')).toBe(MIN_POINTS_FOR_ERROR - 1)
+    expect(testTrend(series, 'sprint_10m').points).toBe(1)
+    const better = { ...last, score: 1.5 }
+    expect(isPersonalBest([...series.slice(0, 5), better], better)).toBe(false)
+    expect(flagsFor(last, series).map((f) => f.kind)).not.toContain('significant_regression')
+    // Die Handzeiten untereinander bleiben unverändert auswertbar.
+    expect(changeReport(series, series[4])).toMatchObject({ verdict: 'within_noise', points: 5, otherProtocol: 0 })
+    expect(personalBests(series)[0]).toMatchObject({ attempts: 1, result: { id: 'g1' } })
+    expect(axisPb(series)).toBeNull()
+  })
+  const axisPb = (list: StoredResult[]) => radarProfile(list, 'personal_best', asOf).find((a) => a.axisId === 'power')!.score
+
+  test('unbekanntes Protokoll ist nicht das heutige; Last, Abweichung und Zählweise zählen', () => {
+    const carry = (id: string, loadKg: number | null, over: Partial<StoredResult> = {}) =>
+      result(id, 'farmers_carry', '2026-05-01', 60, { ...method(null), values: { distanceM: 40, ...(loadKg == null ? {} : { loadKg }) }, ...over })
+    expect(sameProtocol(carry('a', 40), carry('b', 40))).toBe(true)
+    expect(sameProtocol(carry('a', 40), carry('b', 32))).toBe(false)
+    expect(sameProtocol(carry('a', 40), carry('b', null))).toBe(false)
+    expect(sameProtocol(carry('a', 40), carry('b', 40, { protocol: undefined }))).toBe(false)
+    expect(sameProtocol(carry('a', 40), carry('b', 40, { attemptSelection: 'mean' }))).toBe(false)
+    expect(sameProtocol(carry('a', 40, { attemptSelection: 'best' }), carry('b', 40))).toBe(true)
+    const deviating = carry('b', 40)
+    expect(sameProtocol(carry('a', 40), { ...deviating, protocol: { ...deviating.protocol!, deviation: 'Handschuhe' } })).toBe(false)
+  })
+
+  test('die Vorgabefelder gibt es an den Tests wirklich', () => {
+    for (const [slug, keys] of Object.entries(CONDITION_FIELDS)) {
+      const fields = getTest(slug)?.fields.map((f) => f.key) ?? []
+      for (const key of keys) expect(fields, `${slug}.${key}`).toContain(key)
+    }
+  })
+
+  test('Terminvergleich, Jahresrückblick und Fragen nennen die andere Messung, statt sie zu verrechnen', () => {
+    const [a, b] = [{ ...series[4], assessmentId: 'x' }, { ...series[5], assessmentId: 'y' }]
+    const data = { results: [...series.slice(0, 4), a, b] } as Parameters<typeof compareAssessments>[0]
+    expect(compareAssessments(data, 'x', 'y')[0]).toMatchObject({ otherProtocol: true, otherDevice: false, changePercent: null, verdict: null })
+    expect(yearReview(series, [], 2026).changes).toEqual([])
+    const facts = answer('whyUnchanged', { athlete: { results: series }, testSlug: 'sprint_10m' } as unknown as Parameters<typeof answer>[1]).facts
+    expect(facts).toEqual([{ key: 'otherProtocol', params: { n: 5 } }])
+  })
+
+  test('von einer Vormessung mit Wert 0 aus gibt es keine Prozentangabe, aber eine Vormessung', () => {
+    const list = [result('n', 'pull_up_max_reps', '2026-01-01', 0), result('p', 'pull_up_max_reps', '2026-02-01', 3)]
+    expect(changeReport(list, list[1])).toMatchObject({ verdict: 'unknown_error', changePercent: null, previous: { id: 'n' } })
   })
 })

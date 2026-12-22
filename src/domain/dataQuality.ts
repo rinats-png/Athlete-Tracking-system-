@@ -1,3 +1,4 @@
+import { sameProtocol } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 
@@ -79,7 +80,7 @@ function isMaximalTest(slug: string): boolean {
  */
 export function isOutlier(result: StoredResult, history: StoredResult[]): boolean {
   const previous = history
-    .filter((r) => r.testSlug === result.testSlug && r.id !== result.id && r.score != null)
+    .filter((r) => r.id !== result.id && r.score != null && sameProtocol(r, result))
     .map((r) => r.score as number)
 
   if (previous.length < 3 || result.score == null) return false

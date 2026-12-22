@@ -1,3 +1,4 @@
+import { comparableResults } from '@/domain/change'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -58,7 +59,8 @@ export function TestDetailScreen() {
   const { test } = model
   const latest = history[0] ?? null
   const rating = latest ? rateResult(latest, context) : null
-  const points = [...history].reverse().map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
+  const comparable = comparableResults(data.results, slug ?? '')
+  const points = comparable.map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
 
   return (
     <>
@@ -238,6 +240,11 @@ export function TestDetailScreen() {
                 <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
                   <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
                 </div>
+                {history.length > points.length && (
+                  <p className="px-2 pt-2 text-[11px] text-ink-muted" data-testid="history-protocol">
+                    {t('historyHome.otherProtocol', { count: history.length - points.length })}
+                  </p>
+                )}
               </div>
               <Button asChild variant="ghost" size="sm" className="m-2">
                 <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>

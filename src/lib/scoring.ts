@@ -1,6 +1,7 @@
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
 import { basisOf } from '@/domain/comparisonBasis'
+import { protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { selectForResult, type RatingContext } from '@/domain/referenceSelection'
 import { GENERAL_AXIS_IDS, axisById } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
@@ -51,6 +52,12 @@ interface Measurement {
   performedAt: string
   direction: 'higher_is_better' | 'lower_is_better'
   result: StoredResult
+}
+
+/** Eine Bestleistung gilt nur unter demselben Protokoll; ein anderes Gerät zählt bei gerätegebundenen Tests ebenso. */
+const bestKey = (m: Measurement) => {
+  const device = getTest(m.testSlug)?.deviceBound === 'critical' ? (m.result.context?.equipment ?? '').trim().toLowerCase() : ''
+  return [m.testSlug, m.axisId, m.metricKey, device, protocolKey(m.result)].join('|')
 }
 
 /**
@@ -127,10 +134,10 @@ export function radarProfile(
 
   const all = toMeasurements(results, axisIds).filter((m) => new Date(m.performedAt) <= asOf)
 
-  // Bestleistung je Test und Achse über die gesamte Historie bis zum Stichtag.
+  // Bestleistung je Test, Protokoll und Achse über die gesamte Historie bis zum Stichtag.
   const best = new Map<string, number>()
   for (const m of all) {
-    const key = `${m.testSlug}|${m.axisId}|${m.metricKey}`
+    const key = bestKey(m)
     const current = best.get(key)
     const better =
       current == null
@@ -145,7 +152,7 @@ export function radarProfile(
   // überhaupt einen Bezug gibt.
   const countPerKey = new Map<string, number>()
   for (const m of all) {
-    const key = `${m.testSlug}|${m.axisId}|${m.metricKey}`
+    const key = bestKey(m)
     countPerKey.set(key, (countPerKey.get(key) ?? 0) + 1)
   }
 
@@ -165,7 +172,6 @@ export function radarProfile(
     let score: number | null = null
     let basis: AxisBasis | null = null
     let rank = 0
-    const key = `${m.testSlug}|${m.axisId}|${m.metricKey}`
 
     if (mode === 'population') {
       // Ausschliesslich belegte Referenzwerte. Früher stand hier ein
@@ -184,6 +190,7 @@ export function radarProfile(
       // Erst ab der zweiten Messung gibt es einen Bezug. Die erste wäre ihr
       // eigener Massstab und stünde immer bei 100 % — ein volles Profil beim
       // allerersten Termin, das nichts bedeutet.
+      const key = bestKey(m)
       const measurements = countPerKey.get(key) ?? 0
       const reference = best.get(key)
       if (measurements >= 2 && reference != null && reference > 0 && m.value > 0) {
@@ -254,8 +261,8 @@ function leadingFirst(a: AxisScore, b: AxisScore): number {
 }
 
 /**
- * Veränderung der Leistung gegenüber dem vorherigen Ergebnis desselben Tests,
- * in Prozent. Bei Zeit-Tests wird das Vorzeichen gedreht, damit "schneller"
+ * Veränderung der Leistung gegenüber dem vorherigen Ergebnis desselben Tests
+ * unter demselben Protokoll, in Prozent. Bei Zeit-Tests wird das Vorzeichen gedreht, damit "schneller"
  * positiv erscheint.
  */
 export function deltaPercent(
@@ -266,7 +273,7 @@ export function deltaPercent(
   if (!test) return null
 
   const history = results
-    .filter((r) => r.testSlug === result.testSlug && new Date(r.performedAt) < new Date(result.performedAt))
+    .filter((r) => sameProtocol(r, result) && new Date(r.performedAt) < new Date(result.performedAt))
     .sort((a, b) => new Date(b.performedAt).getTime() - new Date(a.performedAt).getTime())
 
   const previous = history[0]
@@ -276,6 +283,10 @@ export function deltaPercent(
   return Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
 }
 
+/**
+ * Bestwert unter demselben Protokoll. Die erste Messung überhaupt gilt als
+ * solcher; die erste unter neuen Bedingungen nicht — ihr fehlt der Bezug.
+ */
 export function isPersonalBest(results: StoredResult[], result: StoredResult): boolean {
   const test = getTest(result.testSlug)
   if (!test || result.score == null) return false
@@ -283,9 +294,11 @@ export function isPersonalBest(results: StoredResult[], result: StoredResult): b
     (r) => r.testSlug === result.testSlug && r.id !== result.id && r.score != null,
   )
   if (others.length === 0) return true
+  const comparable = others.filter((r) => sameProtocol(r, result))
+  if (comparable.length === 0) return false
   return test.direction === 'higher_is_better'
-    ? others.every((r) => (r.score as number) <= (result.score as number))
-    : others.every((r) => (r.score as number) >= (result.score as number))
+    ? comparable.every((r) => (r.score as number) <= (result.score as number))
+    : comparable.every((r) => (r.score as number) >= (result.score as number))
 }
 
 export const CATALOG_SLUGS = TEST_CATALOG.map((t) => t.slug)

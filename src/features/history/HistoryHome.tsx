@@ -15,7 +15,8 @@ import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent } from '@/domain/change'
+import { comparableDevice, comparableResults, judgeChange, otherProtocolCount, typicalErrorPercent } from '@/domain/change'
+import { sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -71,6 +72,10 @@ export function HistoryHome() {
       .filter((r) => new Date(r.performedAt).getTime() >= cutoff)
       .map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
   }, [data.results, activeSlug, range, device])
+  // Mit Gerätehinweis nur, was auf demselben Gerät anders gemessen ist.
+  const left = activeSlug
+    ? otherProtocolCount(device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results, activeSlug, comparableResults(data.results, activeSlug, device))
+    : 0
   const error = activeSlug ? typicalErrorPercent(data.results, activeSlug, device) : null
 
   if (measured.length === 0) {
@@ -195,6 +200,11 @@ export function HistoryHome() {
                 )}
               </div>
             </dl>
+            {left > 0 && (
+              <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-protocol">
+                {t('historyHome.otherProtocol', { count: left })}
+              </p>
+            )}
             {device && (
               <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-device">
                 {t('historyHome.deviceOnly', { device })}

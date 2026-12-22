@@ -1,3 +1,4 @@
+import { comparableResults } from '@/domain/change'
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -41,9 +42,7 @@ export function goalProgress(
   const test = getTest(testSlug)
   if (!test || goal == null || !Number.isFinite(goal)) return null
 
-  const series = results
-    .filter((r) => r.testSlug === testSlug && r.score != null)
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  const series = comparableResults(results, testSlug)
   if (series.length === 0) return null
 
   const start = series[0].score as number
