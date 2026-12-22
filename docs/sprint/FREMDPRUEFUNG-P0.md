@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Gemischte App-Fassungen und Fotos, gemessen an `1a5a718f`:** Was auf einem neuen Gerät widerrufen, verworfen oder gelöscht wurde, war in 240 Zufallsläufen überall weg. Ein neuer, leichter Fund (M2). Ein Widerruf in der älteren App kann verloren gehen, auch ohne die neue Fassung (M3). Insgesamt offen: 24, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **Kürzen der Trainerabschrift, gemessen an `1a5a718f`:** hält, auch bei Kontowechsel, Abbruch und zwei Trainern. Zwei neue, leichte Funde (S1, S6). Insgesamt offen: 23, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **«Kennung je Zusage», gemessen an `69ebc18d`:** E1 bis E9, G1 bis G11, W3, P2, P3 und P10 sind am nachgestellten Server nicht mehr nachstellbar. Drei neue Funde (U2, U4, U5), alle mittel. Insgesamt offen: 21, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -426,3 +428,32 @@ Prüffälle: `tests/fremdpruefung-kuerzen.spec.ts` (S), je dreimal, jedes Mal gl
 **Weiter rot (ein Lauf):** U2, U4, U5, W4, W8. Die übrigen Einwilligungsfälle und die mitgelieferten sind grün (326). FP, Z, T und K sind an diesem Stand nicht wiederholt.
 
 **Nicht geprüft:** echter Server. Der Schutz vor dem Überschreiben hängt daran, dass die Datenbank `updated_at` bei jeder Änderung neu setzt; der Auslöser dafür steht in der Migration `20260922160000_health_shares.sql`, gelaufen ist er hier nicht.
+
+## Gemischte App-Fassungen und Fotos an `1a5a718f`
+
+Prüffälle: `tests/fremdpruefung-gemischt.spec.ts` (M, F), je dreimal. «Ältere App» ist der echte Quelltext der ausgelieferten Fassung `fcb5f5c8`.
+
+| Fund | Schwere | Was geschieht | Ursache |
+|---|---|---|---|
+| M2 | leicht | Gerät B widerruft und willigt neu ein. Die ältere App erfasst danach etwas, ohne davon zu wissen. Gerät A hält den Eintrag für unklar und fragt, auf Gerät B gilt er, und B kann ihn dem Trainer freigeben. Das bleibt so, auch nach weiteren Abgleichen. Alle Uhren gehen richtig | Einträge der älteren App tragen keine Kennung. Jedes Gerät ergänzt sie selbst (`labelled` in `healthConsent.ts`), nach dem Stand, den es gerade kennt. A kennt noch die alte Zusage, B schon die neue. Der Abgleich vergleicht nur `updatedAt` und bemerkt den Unterschied nicht |
+
+**Zufallsläufe (M1):** 120 feste Abläufe mit richtigen Uhren und 120 mit Uhren, die bis zu zwei Stunden falsch gehen. Zwei neue Geräte und ein älteres, Laborwerte und Fotos, je 26 Schritte, danach vier Abgleiche je Gerät.
+
+- Was auf einem neuen Gerät widerrufen, verworfen oder gelöscht wurde, war am Ende auf beiden neuen Geräten, am Server und beim Trainer weg (274 Einträge).
+- Keine Freigabe stand ohne geltende Einwilligung.
+- Mit richtigen Uhren fehlte nichts ohne Grund auf allen Geräten. In einem von drei Durchgängen blieb ein Eintrag der älteren App nur auf ihrem Gerät; die Ursache ist nicht untersucht.
+- In 9 von 480 Vergleichen (je Lauf Laborwerte und Fotos) waren sich die neuen Geräte uneinig: 3 mit richtigen, 6 mit falschen Uhren. Fünf sind im Einzelnen angesehen: Jedes Mal fragt ein Gerät nach und das andere hält denselben Eintrag für gültig, wie in M2.
+
+**Schwächen der älteren App, für die Entscheidung über ihre Ablösung:**
+
+- Ihr Widerruf kann verloren gehen (M3). Hat ein anderes Gerät inzwischen irgendetwas an den Einwilligungen geändert, überschreibt sie beim nächsten Abgleich ihren eigenen Widerruf. Die Zusage gilt wieder, der Befund bleibt am Server. Das geschieht genauso, wenn beide Geräte die ältere App haben, ist also heute schon so. In den Läufen galten so 28 (richtige Uhren) und 24 (falsche Uhren) Einträge weiter, die in der älteren App widerrufen waren; nicht jeder davon ist einzeln auf die Ursache geprüft.
+- Mit nachgehender Uhr schickt sie auch neue Einträge nie ab. In den Läufen mit falschen Uhren lagen 38 Einträge am Ende nur auf dem älteren Gerät.
+- Geht die Uhr beim Widerruf vor, löscht sie Eigenes, das sie danach erfasst hat, beim nächsten Abgleich selbst (ein Eintrag in diesen Läufen, ein zweiter in einem weiteren Lauf). Das ist U2 von der anderen Seite. **Die beschlossene Nachfrage hilft hier nicht:** Kam der Eintrag nie zum Server, sieht ihn kein neues Gerät.
+
+**Fotos, hält:**
+
+- Acht Fotos in voller Grösse (160 000 Zeichen): Abgleich, Freigabe, Löschen eines einzelnen und Widerruf. Danach liegt auf keinem Gerät, am Server und beim Trainer noch etwas davon. Die Zeilen bleiben unter den Grenzen der Tabellen; acht Fotos belegen beim Trainer 1,63 von 8 MB (F1).
+- Kein Platz auf dem zweiten Gerät: Der Abgleich meldet einen Fehler, am Server und auf dem ersten Gerät bleibt alles, und mit Platz kommt alles an (F2).
+- Unklare Einwilligung in der App: Auf sechs Seiten ist kein Bild zu sehen, keines geht im Klartext hinaus, und nach «verwerfen» liegt es weder im Speicher des Browsers noch in der Zweitschrift (F3).
+
+**Nicht geprüft:** echter Server, eine Freigabe über 8 MB (rechnerisch ab rund 40 Fotos in voller Grösse), Foto aufnehmen über die Kamera.
