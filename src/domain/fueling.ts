@@ -167,7 +167,23 @@ export function recentFueling(diary: StoredDiaryEntry[], today: string, days = 2
     )
 }
 
+/**
+ * Wog die Person nach einer Einheit am jüngsten gewogenen Tag mehr als davor?
+ * `rows` steht jüngste zuerst. KYDON-Regel, nicht wissenschaftlich geprüft;
+ * Kleidung oder Essen können die Zunahme auch erklären.
+ */
+export function latestSessionGain(rows: SessionFueling[]): boolean {
+  const day = rows.find((r) => r.massLossPct != null)?.day
+  return rows.some((r) => r.day === day && r.massLossPct != null && r.massLossPct < 0)
+}
+
 // --- Gewichtsband ------------------------------------------------------------
+
+/**
+ * KYDON-Hausregel, eigene Setzung: 1 % je Woche wie der Vorgabewert
+ * `weightChangePctWeek` im Cockpit. Nur Warnung, keine Freigabe darunter.
+ */
+export const FAST_LOSS_PCT_WEEK = 1
 
 /**
  * Wöchentliche Gewichtsänderung in Prozent der Körpermasse: 7-Tage-Mittel

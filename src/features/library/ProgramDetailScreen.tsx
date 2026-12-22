@@ -8,6 +8,7 @@ import { PhotoCard } from '@/components/ui/PhotoCard'
 import { goalImage } from '@/data/visuals'
 import { libraryPlanUsable, materializePlan, nextMonday, planFit } from '@/domain/library'
 import { planMode } from '@/domain/planMode'
+import { isKnownAdult } from '@/domain/minor'
 import type { MethodRule } from '@/domain/libraryTypes'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
@@ -132,7 +133,8 @@ export function ProgramDetailScreen() {
             <p><span className="label-tag">{t('prog.prerequisites')}</span><br />{plan.prerequisites}</p>
             <p><span className="label-tag">{t('lib.equipment')}</span><br />{plan.equipment_required.join(', ')}</p>
             <p><span className="label-tag">{t('prog.autonomy')}</span><br />{t(`prog.autonomyLevel.${plan.autonomy}`)}{plan.autonomy_reason ? ` — ${plan.autonomy_reason}` : ''}</p>
-            {plan.fuel_note && <p><span className="label-tag">{t('prog.fuel')}</span><br />{plan.fuel_note}</p>}
+            {/* KYDON-Regel unter 18: Verpflegungssätze können Stoffe nennen, darum nur für belegt Erwachsene. */}
+            {plan.fuel_note && isKnownAdult(data.profile.birthDate, today) && <p><span className="label-tag">{t('prog.fuel')}</span><br />{plan.fuel_note}</p>}
           </div>
         </Panel>
 

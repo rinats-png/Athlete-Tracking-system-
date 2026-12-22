@@ -1307,7 +1307,7 @@
       "empty": "Nog niets vastgelegd.",
       "scale": "0 = niets, 3 = sterk. Wat je niet aantikt, geldt als niet vastgelegd.",
       "legend": "{{from}} tot {{to}} · streepjes zijn dagen zonder invoer",
-      "safety": "Bij flauwvallen, verwardheid, aanhoudend braken, hartkloppingen of hevige pijn: medische hulp — niet deze app. Deze melding staat hier altijd; de app leest je invoer niet om te bepalen of ze die toont."
+      "safety": "Bij pijn op de borst, kortademigheid, flauwvallen, verwardheid, aanhoudend braken, hartkloppingen of hevige pijn: alarmnummer of medische hulp — niet deze app. Deze melding staat hier altijd; de app leest je invoer niet om te bepalen of ze die toont."
     },
     "cycle": {
       "title": "Cyclus",
@@ -2106,7 +2106,9 @@
       "lossAbove2": "meer dan 2 % van de lichaamsmassa",
       "gi": "Maag-darm {{score}} van 3",
       "source": "Bereiken volgens Thomas et al. (2016) en Jeukendrup (2014); 90 g/h veronderstelt glucose-fructosemengsels en gewenning. Zweetsnelheid en de 2-%-grens volgens Sawka et al. (2007, ACSM). Urine en ademvocht zijn niet afgetrokken.",
-      "feel": "Energie tijdens de training: {{score}} van 5"
+      "feel": "Energie tijdens de training: {{score}} van 5",
+      "gain": "Zweetsnelheid {{rate}} l/h, massatoename {{gain}} %",
+      "gainWarning": "KYDON-regel, niet wetenschappelijk getoetst: Je bent tijdens de training zwaarder geworden; drink niet meer dan nodig. Bel bij braken, hevige hoofdpijn of verwardheid het alarmnummer."
     },
     "weight": {
       "title": "Gewichtsband",
@@ -2124,7 +2126,8 @@
       "unit": "%",
       "clear": "Band verwijderen",
       "note": "De band stel je zelf in, bijvoorbeeld met je trainer of voedingsdeskundige. KYDON stelt er geen voor. Een aandachtspunt verschijnt pas als twee weken op rij aan dezelfde kant liggen.",
-      "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar en zonder geboortedatum in het profiel is er geen gewichtsband. Bespreek vragen over gewicht met je ouders en een arts."
+      "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel is er geen gewichtsband. Bespreek vragen over gewicht met je ouders en een arts.",
+      "fastLoss": "KYDON-regel, niet wetenschappelijk getoetst: Meer dan 1 % per week afvallen is veel. Praat eerst met een sportarts of voedingsdeskundige."
     },
     "rule": {
       "title": "Regel voor jouw discipline",
@@ -2278,7 +2281,7 @@
           "limits": "Tintelingen van de huid komen vaak voor. Het effect bouwt zich over weken op, niet in één dag."
         }
       },
-      "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar en zonder geboortedatum in het profiel toont KYDON geen informatie over prestatiebevorderende middelen. Bespreek dit met je ouders en een arts."
+      "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel toont KYDON geen informatie over prestatiebevorderende middelen. Bespreek dit met je ouders en een arts."
     },
     "tournament": {
       "title": "Toernooidag: tussen de gevechten",
@@ -6491,7 +6494,8 @@
     "compareIf": "Te vergelijken met: {{groups}} — mits meetmethode en uitvoering bij de bron passen.",
     "warningSigns": "KYDON-regel, niet wetenschappelijk getoetst: Stop direct bij pijn op de borst, ongewone kortademigheid, hartkloppingen of het gevoel flauw te vallen. Bel het alarmnummer bij flauwvallen of als het niet snel afneemt.",
     "notToday": "KYDON-regel, niet wetenschappelijk getoetst: Test niet bij koorts of een infectie. Overleg eerst met een arts bij een hartaandoening, tijdens zwangerschap of als een arts je sporten heeft verboden.",
-    "groupWarning": "KYDON-regel, niet wetenschappelijk getoetst: Wie koorts, een infectie of klachten heeft, doet vandaag geen maximale test. Bij een hartaandoening, zwangerschap of een medisch sportverbod eerst met een arts overleggen. Direct stoppen bij pijn op de borst, kortademigheid, hartkloppingen, duizeligheid of pijn; bel het alarmnummer bij flauwvallen of als het niet snel afneemt."
+    "groupWarning": "KYDON-regel, niet wetenschappelijk getoetst: Wie koorts, een infectie of klachten heeft, doet vandaag geen maximale test. Bij een hartaandoening, zwangerschap of een medisch sportverbod eerst met een arts overleggen. Direct stoppen bij pijn op de borst, kortademigheid, hartkloppingen, duizeligheid of pijn; bel het alarmnummer bij flauwvallen of als het niet snel afneemt.",
+    "heat": "KYDON-regel, niet wetenschappelijk getoetst: Stel deze test uit bij grote hitte. Bij verwardheid door de hitte direct stoppen, koelen en het alarmnummer bellen."
   },
   "retest": {
     "title": "Herhaaltest plannen",
@@ -7082,7 +7086,7 @@
       },
       "formula": "Basaalmetabolisme volgens Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·jaren ± constante. In studies met volwassen sporters lag de formule maar bij ongeveer de helft binnen ±10% van de gemeten waarde (O’Neill et al. 2023, CC BY 4.0). Zie haar als een grove schatting. De PAL is een eigen opgave, geen meting.",
       "noTarget": "Dit is een maatstaf, geen doel. De app zegt niet wat je moet eten.",
-      "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar en zonder geboortedatum in het profiel toont KYDON geen calorieverbruik. Kinderen en jongeren groeien nog; bespreek vragen over eten met je ouders en een arts.",
+      "minor": "KYDON-regel, niet wetenschappelijk getoetst: Onder de 18 jaar of zonder geboortedatum in het profiel toont KYDON geen calorieverbruik. Kinderen en jongeren groeien nog; bespreek vragen over eten met je ouders en een arts.",
       "observedRule": "KYDON-regel, niet wetenschappelijk getoetst: Grove schatting met 7700 kcal per kg gewichtsverandering. Water, weinig lichaamsvet of ontbrekende maaltijden kunnen die sterk verschuiven.",
       "palRule": "KYDON-regel, niet wetenschappelijk getoetst: De vijf niveaus zijn een grove indeling. Bij veel training kan je behoefte duidelijk hoger zijn."
     }

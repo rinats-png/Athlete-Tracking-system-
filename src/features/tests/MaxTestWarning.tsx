@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { TestDefinition } from '@/data/testCatalog'
-import { needsEffortConfirmation } from './preparation'
+import { heatSensitive, needsEffortConfirmation } from './preparation'
 
 /**
  * Sicherheitshinweis, wo andere testen (Gruppentest, Kiosk). Nur Anzeige:
@@ -13,6 +13,7 @@ export function MaxTestWarning({ test }: { test: TestDefinition | undefined }) {
   return (
     <p role="note" className="mb-3 rounded-[var(--radius-md)] border border-line-strong px-4 py-3 text-[13px] leading-relaxed text-warning" data-testid="group-warning">
       {t('prep.groupWarning')}
+      {heatSensitive(test) && <span className="mt-1 block">{t('prep.heat')}</span>}
     </p>
   )
 }

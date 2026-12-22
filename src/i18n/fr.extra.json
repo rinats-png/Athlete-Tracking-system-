@@ -1307,7 +1307,7 @@
       "empty": "Rien d'enregistré pour l'instant.",
       "scale": "0 = rien, 3 = fort. Ce que tu ne touches pas compte comme non enregistré.",
       "legend": "{{from}} à {{to}} · les tirets sont des jours sans entrée",
-      "safety": "En cas d'évanouissement, de confusion, de vomissements persistants, de palpitations ou de douleurs fortes : une aide médicale — pas cette application. Cet avis figure toujours ici ; l'application ne lit pas tes entrées pour décider de l'afficher."
+      "safety": "En cas de douleur dans la poitrine, d'essoufflement, d'évanouissement, de confusion, de vomissements persistants, de palpitations ou de douleurs fortes : les secours ou une aide médicale — pas cette application. Cet avis figure toujours ici ; l'application ne lit pas tes entrées pour décider de l'afficher."
     },
     "cycle": {
       "title": "Cycle",
@@ -2106,7 +2106,9 @@
       "lossAbove2": "plus de 2 % de la masse corporelle",
       "gi": "Troubles digestifs {{score}} sur 3",
       "source": "Fourchettes selon Thomas et al. (2016) et Jeukendrup (2014) ; 90 g/h supposent des mélanges glucose-fructose et une accoutumance. Taux de sudation et seuil de 2 % selon Sawka et al. (2007, ACSM). L'urine et l'eau respiratoire ne sont pas déduites.",
-      "feel": "Énergie pendant la séance : {{score}} sur 5"
+      "feel": "Énergie pendant la séance : {{score}} sur 5",
+      "gain": "Taux de sudation {{rate}} l/h, prise de masse {{gain}} %",
+      "gainWarning": "Règle KYDON, non vérifiée scientifiquement : Tu as pris du poids pendant la séance ; ne bois pas plus que nécessaire. En cas de vomissements, de fort mal de tête ou de confusion, appelle les secours."
     },
     "weight": {
       "title": "Plage de poids",
@@ -2124,7 +2126,8 @@
       "unit": "%",
       "clear": "Supprimer la plage",
       "note": "Tu fixes la plage toi-même, par exemple avec ton entraîneuse ou ton conseil en nutrition. KYDON n'en propose aucune. Une remarque n'apparaît que lorsque deux semaines de suite se situent du même côté.",
-      "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, il n’y a pas de bande de poids. Parle des questions de poids avec tes parents et un médecin."
+      "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, il n’y a pas de plage de poids. Parle des questions de poids avec tes parents et un médecin.",
+      "fastLoss": "Règle KYDON, non vérifiée scientifiquement : Perdre plus de 1 % par semaine, c’est beaucoup. Parle d’abord à un médecin du sport ou à un professionnel de la nutrition."
     },
     "rule": {
       "title": "Règle de ta discipline",
@@ -6491,7 +6494,8 @@
     "compareIf": "Comparaison possible avec : {{groups}} — à condition que la méthode de mesure et l'exécution correspondent à la source.",
     "warningSigns": "Règle KYDON, non vérifiée scientifiquement : Arrête immédiatement en cas de douleur dans la poitrine, d’essoufflement inhabituel, de palpitations ou de sensation de malaise. En cas d’évanouissement ou si cela ne passe pas vite, appelle les secours.",
     "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical.",
-    "groupWarning": "Règle KYDON, non vérifiée scientifiquement : Toute personne ayant de la fièvre, une infection ou des symptômes ne passe pas de test maximal aujourd’hui. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demander d’abord un avis médical. Arrêter immédiatement en cas de douleur dans la poitrine, d’essoufflement, de palpitations, de vertiges ou de douleur ; appeler les secours en cas d’évanouissement ou si cela ne passe pas vite."
+    "groupWarning": "Règle KYDON, non vérifiée scientifiquement : Toute personne ayant de la fièvre, une infection ou des symptômes ne passe pas de test maximal aujourd’hui. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demander d’abord un avis médical. Arrêter immédiatement en cas de douleur dans la poitrine, d’essoufflement, de palpitations, de vertiges ou de douleur ; appeler les secours en cas d’évanouissement ou si cela ne passe pas vite.",
+    "heat": "Règle KYDON, non vérifiée scientifiquement : Reporte ce test en cas de forte chaleur. En cas de confusion due à la chaleur, arrêter immédiatement, refroidir et appeler les secours."
   },
   "retest": {
     "title": "Planifier un nouveau test",

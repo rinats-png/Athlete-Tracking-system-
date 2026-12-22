@@ -11,7 +11,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate, formatDuration } from '@/lib/format'
 import { localDay } from '@/domain/diary'
 import { pick } from '@/i18n/pick'
-import { matchingReferences, needsEffortConfirmation, possibleReferences, profileWouldHelp, withheldGap } from './preparation'
+import { heatSensitive, matchingReferences, needsEffortConfirmation, possibleReferences, profileWouldHelp, withheldGap } from './preparation'
 
 /**
  * Was man vor dem Test wissen muss — sieben Angaben, immer alle sieben.
@@ -75,6 +75,7 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
             </span>
           ))}
           {needsEffortConfirmation(test) && <span className="mt-1 block font-semibold text-warning">{t('prep.warningSigns')}</span>}
+          {heatSensitive(test) && <span className="mt-1 block text-warning">{t('prep.heat')}</span>}
         </Field>
         <Field name="context">
           <span className="block">

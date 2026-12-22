@@ -1307,7 +1307,7 @@
       "empty": "Intet registreret endnu.",
       "scale": "0 = intet, 3 = stærkt. Det, du ikke trykker på, gælder som ikke registreret.",
       "legend": "{{from}} til {{to}} · streger er dage uden post",
-      "safety": "Ved besvimelse, forvirring, vedvarende opkastning, hjertebanken eller stærke smerter: lægehjælp — ikke denne app. Denne oplysning står altid her; appen læser ikke dine poster for at afgøre, om den skal vises."
+      "safety": "Ved brystsmerter, åndenød, besvimelse, forvirring, vedvarende opkastning, hjertebanken eller stærke smerter: ring 112 eller søg lægehjælp — ikke denne app. Denne oplysning står altid her; appen læser ikke dine poster for at afgøre, om den skal vises."
     },
     "cycle": {
       "title": "Cyklus",
@@ -2106,7 +2106,9 @@
       "lossAbove2": "over 2 % af kropsmassen",
       "gi": "Mave-tarm {{score}} af 3",
       "source": "Spænd efter Thomas et al. (2016) og Jeukendrup (2014); 90 g/t forudsætter glukose-fruktose-blandinger og tilvænning. Svedrate og 2-%-grænsen efter Sawka et al. (2007, ACSM). Urin og vand fra åndedrættet er ikke fratrukket.",
-      "feel": "Energi under træningen: {{score}} af 5"
+      "feel": "Energi under træningen: {{score}} af 5",
+      "gain": "Svedrate {{rate}} l/t, masseøgning {{gain}} %",
+      "gainWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Du blev tungere under træningen; drik ikke mere end nødvendigt. Ring 112 ved opkastning, stærk hovedpine eller forvirring."
     },
     "weight": {
       "title": "Vægtbånd",
@@ -2124,7 +2126,8 @@
       "unit": "%",
       "clear": "Fjern bånd",
       "note": "Båndet sætter du selv, fx sammen med din træner eller ernæringsrådgiver. KYDON foreslår ikke noget. En bemærkning vises først, når to uger i træk ligger på samme side.",
-      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år og uden fødselsdato i profilen findes der intet vægtbånd. Tal med dine forældre og en læge om spørgsmål om vægt."
+      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år eller uden fødselsdato i profilen findes der intet vægtbånd. Tal med dine forældre og en læge om spørgsmål om vægt.",
+      "fastLoss": "KYDON-regel, ikke videnskabeligt efterprøvet: At tabe mere end 1 % om ugen er meget. Tal først med en idrætslæge eller en ernæringsfaglig person."
     },
     "rule": {
       "title": "Regel for din disciplin",
@@ -2278,7 +2281,7 @@
           "limits": "Prikken i huden er almindeligt. Effekten opbygges over uger, ikke over en dag."
         }
       },
-      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år og uden fødselsdato i profilen viser KYDON ingen oplysninger om præstationsfremmende midler. Tal med dine forældre og en læge om det."
+      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år eller uden fødselsdato i profilen viser KYDON ingen oplysninger om præstationsfremmende midler. Tal med dine forældre og en læge om det."
     },
     "tournament": {
       "title": "Konkurrencedag: mellem kampene",
@@ -6491,7 +6494,8 @@
     "compareIf": "Kan sammenlignes med: {{groups}} — forudsat at målemetode og udførelse passer til kilden.",
     "warningSigns": "KYDON-regel, ikke videnskabeligt efterprøvet: Stop straks ved brystsmerter, usædvanlig åndenød, hjertebanken eller følelse af at besvime. Ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
     "notToday": "KYDON-regel, ikke videnskabeligt efterprøvet: Test ikke med feber eller infektion. Ved hjertesygdom, under graviditet eller hvis en læge har forbudt dig at dyrke sport, skal du først tale med en læge.",
-    "groupWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den, der har feber, infektion eller gener, laver ikke maksimaltest i dag. Ved hjertesygdom, graviditet eller lægeligt sportsforbud skal man først tale med en læge. Stop straks ved brystsmerter, åndenød, hjertebanken, svimmelhed eller smerter; ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager."
+    "groupWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den, der har feber, infektion eller gener, laver ikke maksimaltest i dag. Ved hjertesygdom, graviditet eller lægeligt sportsforbud skal man først tale med en læge. Stop straks ved brystsmerter, åndenød, hjertebanken, svimmelhed eller smerter; ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
+    "heat": "KYDON-regel, ikke videnskabeligt efterprøvet: Udskyd denne test i stærk varme. Ved forvirring i varmen: stop straks, afkøl og ring 112."
   },
   "retest": {
     "title": "Planlæg gentest",
@@ -7082,7 +7086,7 @@
       },
       "formula": "Hvilestofskifte efter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier med voksne idrætsudøvere lå formlen kun for omkring halvdelen inden for ±10 % af den målte værdi (O’Neill m.fl. 2023, CC BY 4.0). Brug den som et groft skøn. PAL er din egen oplysning, ikke en måling.",
       "noTarget": "Det er en målestok, ikke et mål. Appen siger ikke, hvad du skal spise.",
-      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år og uden fødselsdato i profilen viser KYDON intet kalorieforbrug. Børn og unge vokser stadig; tal med dine forældre og en læge om spørgsmål om mad.",
+      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år eller uden fødselsdato i profilen viser KYDON intet kalorieforbrug. Børn og unge vokser stadig; tal med dine forældre og en læge om spørgsmål om mad.",
       "observedRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Groft skøn med 7700 kcal pr. kg vægtændring. Vand, lav fedtprocent eller manglende måltider kan forskyde det meget.",
       "palRule": "KYDON-regel, ikke videnskabeligt efterprøvet: De fem niveauer er en grov inddeling. Med meget træning kan dit behov være klart højere."
     }

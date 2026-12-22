@@ -108,7 +108,8 @@ und Ist stehen in getrennten Spalten.* Übersetzt in Kydons Sprache:
 
 > Die App rechnet einen **Referenzwert** nach einer benannten Formel mit
 > benannter Quelle und benanntem Fehler — «Grundumsatz nach Mifflin-St Jeor,
-> 1990, Schätzfehler etwa ±10 %» — und stellt daneben, was tatsächlich
+> 1990, bei Sportlern nur in rund der Hälfte der Fälle auf ±10 % genau» (nur
+> für belegt Erwachsene) — und stellt daneben, was tatsächlich
 > gegessen wurde. Sie sagt nie «iss 3.265 kcal». Sie sagt: «Die Formel
 > schätzt 3.265 kcal. Du lagst im Schnitt bei 2.398. Dein beobachteter
 > Umsatz über 28 Tage liegt bei 2.909.»
@@ -631,7 +632,7 @@ er weh tut, ist keiner mehr — deshalb steht das hier und nicht im Code.
 - Nährwerte je 100 g liegen IN der Position: was gegessen wurde, ändert
   sich nicht rückwirkend, wenn die Quelle sich ändert (§89).
 - Referenz statt Ziel (Abschnitt 4 eingelöst): Grundumsatz Mifflin-St Jeor
-  mit Quelle und ±10 %, Gesamtumsatz mit PAL als Selbstauskunft, und der
+  mit Quelle und Hinweis zur Ungenauigkeit (nur ab 18), Gesamtumsatz mit PAL als Selbstauskunft, und der
   **beobachtete Umsatz** aus Zufuhr und Gewicht ab 14 Tagen — gemessen
   schlägt geschätzt. Der Bildschirm sagt «kein Ziel», und der Prüffall
   sucht nach «Ziel», «solltest», «iss».

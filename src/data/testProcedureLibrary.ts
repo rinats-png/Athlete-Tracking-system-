@@ -1666,7 +1666,7 @@ export const OBSERVATION_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Gerät nicht stabilisiert/falsch positioniert.", "Device not stabilized/wrongly positioned.")],
     standardise: [bi("Messhöhe/Ort, Sonne/Schatten und Gerät dokumentieren.", "Record measuring height/location, sun/shade and device.")],
-    scoring: bi("°C WBGT. Quelldatei nennt >28 °C als in Registerbeschreibung erwähnte ACSM-bezogene Wettkampfverschiebungsgrenze; lokale Regeln haben Vorrang.", "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence."),
+    scoring: bi("°C WBGT. Lokale Regeln haben Vorrang.", "°C WBGT. Local rules take precedence."),
   },
   smo2_percent: {
     prepare: [],

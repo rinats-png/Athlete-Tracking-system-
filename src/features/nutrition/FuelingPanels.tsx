@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { EvidenceDrawer } from '@/components/ui/EvidenceDrawer'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -14,11 +15,23 @@ import { fuelRuleFor, sportDailyNeed } from '@/domain/fuel'
 import { contextNotes, feelByBand, gutProfile, planFuel, sweatProfile, tournamentPlan, type Conditions, type SessionKind, type Travel } from '@/domain/fuelPlan'
 import { pick } from '@/i18n/pick'
 import { isKnownAdult } from '@/domain/minor'
+import { ageAt } from '@/domain/age'
 import { localDay } from '@/domain/diary'
-import { bandPosition, dailyFuelNeed, recentFueling, weeklyWeightRate, type IntraBand } from '@/domain/fueling'
+import { bandPosition, dailyFuelNeed, FAST_LOSS_PCT_WEEK, latestSessionGain, recentFueling, weeklyWeightRate, type IntraBand } from '@/domain/fueling'
 import type { Macros } from '@/domain/nutrition'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
+
+/** Weg ins Profil, solange kein gültiges Geburtsdatum vorliegt. */
+function AgeProfileLink({ birthDate }: { birthDate: string | null | undefined }) {
+  const { t } = useTranslation()
+  if (ageAt(birthDate ?? null, localDay()) != null) return null
+  return (
+    <Button asChild variant="outline" size="sm" className="mx-4 mb-3">
+      <Link to="/profil">{t('nav.profile')}</Link>
+    </Button>
+  )
+}
 
 function shift(day: string, delta: number): string {
   return new Date(Date.parse(`${day}T00:00:00Z`) + delta * 86_400_000).toISOString().slice(0, 10)
@@ -130,7 +143,11 @@ function SessionFuelingPanel({ day }: { day: string }) {
               {(f.sweatRateLph != null || f.giScore != null) && (
                 <p className="mt-0.5 text-[11px] text-ink-muted">
                   {f.sweatRateLph != null &&
-                    t('fueling.sessions.sweat', { rate: formatNumber(f.sweatRateLph, locale, 2), loss: formatNumber(f.massLossPct, locale, 1) })}
+                    (f.massLossPct != null && f.massLossPct < 0 ? (
+                      <span className="text-warning">{t('fueling.sessions.gain', { rate: formatNumber(f.sweatRateLph, locale, 2), gain: formatNumber(-f.massLossPct, locale, 1) })}</span>
+                    ) : (
+                      t('fueling.sessions.sweat', { rate: formatNumber(f.sweatRateLph, locale, 2), loss: formatNumber(f.massLossPct, locale, 1) })
+                    ))}
                   {f.massLossPct != null && f.massLossPct > 2 && ` · ${t('fueling.sessions.lossAbove2')}`}
                   {f.sweatRateLph != null && f.giScore != null && ' · '}
                   {f.giScore != null && t('fueling.sessions.gi', { score: f.giScore })}
@@ -139,6 +156,9 @@ function SessionFuelingPanel({ day }: { day: string }) {
             </li>
           ))}
         </ul>
+      )}
+      {latestSessionGain(rows) && (
+        <p role="note" className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-warning" data-testid="fuel-gain-warning">{t('fueling.sessions.gainWarning')}</p>
       )}
       <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.sessions.source')}</p>
     </Panel>
@@ -160,6 +180,7 @@ function WeightBandPanel({ day }: { day: string }) {
       <Panel className="mb-4" data-testid="weight-band">
         <PanelHeader title={t('fueling.weight.title')} />
         <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t('fueling.weight.minor')}</p>
+        <AgeProfileLink birthDate={data.profile.birthDate} />
       </Panel>
     )
   }
@@ -203,6 +224,9 @@ function WeightBandPanel({ day }: { day: string }) {
           <Button variant="ghost" size="sm" className="-ml-3 justify-self-start" onClick={() => saveNutrition({ weightRateBand: null })}>
             {t('fueling.weight.clear')}
           </Button>
+        )}
+        {band && band.minPctWeek < -FAST_LOSS_PCT_WEEK && (
+          <p className="text-[12px] leading-relaxed text-warning sm:col-span-2" data-testid="weight-fast-loss">{t('fueling.weight.fastLoss')}</p>
         )}
         <p className="text-[11px] leading-relaxed text-ink-muted sm:col-span-2">{t('fueling.weight.note')}</p>
       </div>
@@ -583,7 +607,10 @@ function SupplementPanel() {
         </p>
       </div>
       {!adult ? (
-        <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="fuel-supp-minor">{t('fueling.supplements.minor')}</p>
+        <>
+          <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="fuel-supp-minor">{t('fueling.supplements.minor')}</p>
+          <AgeProfileLink birthDate={data.profile.birthDate} />
+        </>
       ) : (
         <>
           <ul className="divide-y divide-line">

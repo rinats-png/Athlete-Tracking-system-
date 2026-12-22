@@ -57,8 +57,12 @@ async function asAthlete(page: Page, birthDate: string | null) {
     const p = store.athletes[0].profile
     Object.assign(p, { heightCm: 170, sex: 'male', birthDate: born })
     const d = new Date().toISOString().slice(0, 10)
-    store.athletes[0].diary = [{ id: 'e', day: d, weightKg: 60, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }]
-    store.athletes[0].peakWeeks = [{ id: 'w1', name: 'Alt', eventDate: d, days: [], note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }]
+    // 28 Tage Gewicht und Essen, ein gespeichertes Band und ein Peak-Tag: auch Vorhandenes darf nichts freischalten.
+    const back = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
+    store.athletes[0].diary = Array.from({ length: 28 }, (_, i) => ({ id: `e${i}`, day: back(i), weightKg: 60 + i * 0.1, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: `${back(i)}T08:00:00.000Z`, updatedAt: `${back(i)}T08:00:00.000Z` }))
+    store.athletes[0].meals = Array.from({ length: 28 }, (_, i) => ({ id: `m${i}`, day: back(i), slot: 'lunch', items: [{ id: `p${i}`, foodKey: null, name: 'Essen', source: 'custom', grams: 1000, per100: { kcal: 240, protein: 12, fat: 7, carbs: 30, fiber: 2 }, barcode: null }], note: '', createdAt: `${back(i)}T12:00:00.000Z` }))
+    store.athletes[0].nutrition = { pal: 1.55, weightRateBand: { minPctWeek: -0.7, maxPctWeek: -0.3 } }
+    store.athletes[0].peakWeeks = [{ id: 'w1', name: 'Alt', eventDate: d, days: [{ id: 'pd', day: d, stage: 'peak', weightKg: 60, lookIndex: null, giComfort: null, posingMin: null, note: 'Alter Tag', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }], note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }]
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
   }, birthDate)
 }
@@ -76,6 +80,7 @@ for (const [name, born] of [['16 Jahre', `${year - 16}-01-01`], ['ohne Geburtsda
       await expect(ref.getByRole('radio')).toHaveCount(0)
       const band = page.getByTestId('weight-band')
       await expect(band).toContainText('kein Gewichtsband')
+      await expect(band.getByRole('link', { name: 'Profil' })).toHaveCount(born ? 0 : 1)
       await expect(band.getByRole('textbox')).toHaveCount(0)
       await expect(band.getByRole('spinbutton')).toHaveCount(0)
     })
@@ -86,6 +91,7 @@ for (const [name, born] of [['16 Jahre', `${year - 16}-01-01`], ['ohne Geburtsda
       await expect(page.getByTestId('fuel-doping')).toBeVisible()
       await expect(page.getByTestId('fuel-supp-minor')).toContainText('leistungssteigernden Mitteln')
       await expect(page.getByTestId('fuel-supp-caffeine')).toHaveCount(0)
+      await expect(page.getByTestId('fuel-supplements').getByRole('link', { name: 'Profil' })).toHaveCount(born ? 0 : 1)
     })
 
     test('Peak Week: nichts Neues, Vorhandenes bleibt', async ({ page }) => {
@@ -95,6 +101,22 @@ for (const [name, born] of [['16 Jahre', `${year - 16}-01-01`], ['ohne Geburtsda
       await expect(page.getByRole('button', { name: /Neue|Tag eintragen/ })).toHaveCount(0)
       await expect(page.getByTestId('peak-w1')).toContainText('Alt')
       await expect(page.getByTestId('peak-w1').getByRole('button', { name: 'Löschen' })).toBeVisible()
+      // Der vorhandene Tag bleibt lesbar; Neues lässt sich auch in der (offen angezeigten) Woche nicht eintragen.
+      await expect(page.locator('[data-testid^="peak-day-"]')).toContainText('Alter Tag')
+      await expect(page.getByRole('button', { name: /Neue|Tag eintragen/ })).toHaveCount(0)
+    })
+
+    test('Programmseite: kein Verpflegungssatz mit Stoffnamen', async ({ page }) => {
+      await asAthlete(page, born)
+      await page.goto('/plan/programme/PLN_HYROX_PERF_12W', { waitUntil: 'domcontentloaded' })
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      await expect(page.locator('main')).not.toContainText('Koffein')
     })
   })
 }
+
+test('Programmseite, Erwachsene: der Verpflegungssatz bleibt', async ({ page }) => {
+  await asAthlete(page, `${year - 30}-01-01`)
+  await page.goto('/plan/programme/PLN_HYROX_PERF_12W', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main')).toContainText('Koffein nur individuell erprobt')
+})

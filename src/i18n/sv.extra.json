@@ -1307,7 +1307,7 @@
       "empty": "Inget registrerat ännu.",
       "scale": "0 = inget, 3 = starkt. Det du inte trycker på räknas som inte registrerat.",
       "legend": "{{from}} till {{to}} · streck är dagar utan post",
-      "safety": "Vid svimning, förvirring, ihållande kräkningar, hjärtklappning eller starka smärtor: sök läkarhjälp — inte den här appen. Den här upplysningen står alltid här; appen läser inte dina poster för att avgöra om den ska visas."
+      "safety": "Vid bröstsmärta, andnöd, svimning, förvirring, ihållande kräkningar, hjärtklappning eller starka smärtor: ring nödnumret eller sök läkarhjälp — inte den här appen. Den här upplysningen står alltid här; appen läser inte dina poster för att avgöra om den ska visas."
     },
     "cycle": {
       "title": "Cykel",
@@ -2106,7 +2106,9 @@
       "lossAbove2": "över 2 % av kroppsvikten",
       "gi": "Mag-tarm {{score}} av 3",
       "source": "Intervall enligt Thomas et al. (2016) och Jeukendrup (2014); 90 g/h förutsätter glukos-fruktosblandningar och tillvänjning. Svetthastighet och 2 %-gränsen enligt Sawka et al. (2007, ACSM). Urin och vatten i utandningsluften är inte fråndragna.",
-      "feel": "Energi under passet: {{score}} av 5"
+      "feel": "Energi under passet: {{score}} av 5",
+      "gain": "Svetthastighet {{rate}} l/h, viktökning {{gain}} %",
+      "gainWarning": "KYDON-regel, inte vetenskapligt granskad: Du blev tyngre under passet; drick inte mer än nödvändigt. Ring nödnumret vid kräkningar, svår huvudvärk eller förvirring."
     },
     "weight": {
       "title": "Viktband",
@@ -2124,7 +2126,8 @@
       "unit": "%",
       "clear": "Ta bort band",
       "note": "Bandet sätter du själv, till exempel med din tränare eller kostrådgivare. KYDON föreslår inget. En flagga visas först när två veckor i rad ligger på samma sida.",
-      "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år och utan födelsedatum i profilen finns inget viktband. Prata om frågor kring vikt med dina föräldrar och en läkare."
+      "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år eller utan födelsedatum i profilen finns inget viktband. Prata om frågor kring vikt med dina föräldrar och en läkare.",
+      "fastLoss": "KYDON-regel, inte vetenskapligt granskad: Att gå ner mer än 1 % i veckan är mycket. Prata först med idrottsmedicin eller en dietist."
     },
     "rule": {
       "title": "Regel för din gren",
@@ -2278,7 +2281,7 @@
           "limits": "Stickningar i huden är vanliga. Effekten byggs upp över veckor, inte över en dag."
         }
       },
-      "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år och utan födelsedatum i profilen visar KYDON inga uppgifter om prestationshöjande medel. Prata om det med dina föräldrar och en läkare."
+      "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år eller utan födelsedatum i profilen visar KYDON inga uppgifter om prestationshöjande medel. Prata om det med dina föräldrar och en läkare."
     },
     "tournament": {
       "title": "Tävlingsdag: mellan matcherna",
@@ -6491,7 +6494,8 @@
     "compareIf": "Kan jämföras med: {{groups}} — förutsatt att mätmetod och genomförande stämmer med källan.",
     "warningSigns": "KYDON-regel, inte vetenskapligt granskad: Avbryt direkt vid bröstsmärta, ovanlig andnöd, hjärtklappning eller svimningskänsla. Ring nödnumret vid svimning eller om det inte går över snabbt.",
     "notToday": "KYDON-regel, inte vetenskapligt granskad: Testa inte med feber eller infektion. Vid hjärtsjukdom, under graviditet eller om en läkare har förbjudit dig att träna: rådgör med läkare först.",
-    "groupWarning": "KYDON-regel, inte vetenskapligt granskad: Den som har feber, infektion eller besvär gör inget maxtest i dag. Vid hjärtsjukdom, graviditet eller läkares träningsförbud: rådgör med läkare först. Avbryt direkt vid bröstsmärta, andnöd, hjärtklappning, yrsel eller smärta; ring nödnumret vid svimning eller om det inte går över snabbt."
+    "groupWarning": "KYDON-regel, inte vetenskapligt granskad: Den som har feber, infektion eller besvär gör inget maxtest i dag. Vid hjärtsjukdom, graviditet eller läkares träningsförbud: rådgör med läkare först. Avbryt direkt vid bröstsmärta, andnöd, hjärtklappning, yrsel eller smärta; ring nödnumret vid svimning eller om det inte går över snabbt.",
+    "heat": "KYDON-regel, inte vetenskapligt granskad: Skjut upp det här testet vid stark värme. Vid förvirring i värmen: avbryt direkt, kyl ner och ring nödnumret."
   },
   "retest": {
     "title": "Planera omtest",
@@ -7082,7 +7086,7 @@
       },
       "formula": "Basalomsättning enligt Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier av vuxna idrottare låg formeln bara för ungefär hälften inom ±10 % av det uppmätta värdet (O’Neill m.fl. 2023, CC BY 4.0). Se den som en grov uppskattning. PAL är en egen uppgift, ingen mätning.",
       "noTarget": "Det är en måttstock, inget mål. Appen säger inte vad du ska äta.",
-      "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år och utan födelsedatum i profilen visar KYDON ingen kaloriförbrukning. Barn och unga växer fortfarande; prata om frågor kring mat med dina föräldrar och en läkare.",
+      "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år eller utan födelsedatum i profilen visar KYDON ingen kaloriförbrukning. Barn och unga växer fortfarande; prata om frågor kring mat med dina föräldrar och en läkare.",
       "observedRule": "KYDON-regel, inte vetenskapligt granskad: Grov uppskattning med 7700 kcal per kg viktförändring. Vatten, lite kroppsfett eller saknade måltider kan förskjuta den kraftigt.",
       "palRule": "KYDON-regel, inte vetenskapligt granskad: De fem nivåerna är en grov indelning. Vid mycket träning kan ditt behov vara klart högre."
     }

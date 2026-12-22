@@ -1307,7 +1307,7 @@
       "empty": "Nothing recorded yet.",
       "scale": "0 = none, 3 = strong. What you do not tap counts as not recorded.",
       "legend": "{{from}} to {{to}} · dashes are days without an entry",
-      "safety": "For fainting, confusion, persistent vomiting, a racing heart or severe pain: seek medical help — not this app. This notice is always here; the app does not read your entries to decide whether to show it."
+      "safety": "For chest pain, shortness of breath, fainting, confusion, persistent vomiting, a racing heart or severe pain: call the emergency services or seek medical help — not this app. This notice is always here; the app does not read your entries to decide whether to show it."
     },
     "cycle": {
       "title": "Cycle",
@@ -2106,7 +2106,9 @@
       "lossAbove2": "over 2 % of body mass",
       "gi": "Gastrointestinal {{score}} of 3",
       "source": "Ranges after Thomas et al. (2016) and Jeukendrup (2014); 90 g/h presupposes glucose–fructose mixtures and gut training. Sweat rate and the 2 % mark after Sawka et al. (2007, ACSM). Urine and respiratory water are not subtracted.",
-      "feel": "Energy during the session: {{score}} of 5"
+      "feel": "Energy during the session: {{score}} of 5",
+      "gain": "Sweat rate {{rate}} l/h, mass gain {{gain}} %",
+      "gainWarning": "KYDON rule, not scientifically reviewed: You got heavier during the session; do not drink more than you need. With vomiting, severe headache or confusion, call the emergency services."
     },
     "weight": {
       "title": "Weight band",
@@ -2124,7 +2126,8 @@
       "unit": "%",
       "clear": "Remove band",
       "note": "You set the band yourself, for example with your coach or nutritionist. KYDON does not suggest one. A hint only appears once two weeks in a row fall on the same side.",
-      "minor": "KYDON rule, not scientifically reviewed: Under 18, and without a date of birth in the profile, there is no weight band. Discuss questions about weight with your parents and a doctor."
+      "minor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, there is no weight band. Discuss questions about weight with your parents and a doctor.",
+      "fastLoss": "KYDON rule, not scientifically reviewed: Losing more than 1% a week is a lot. Talk to sports medicine or a nutrition professional first."
     },
     "rule": {
       "title": "Rule for your discipline",
@@ -2278,7 +2281,7 @@
           "limits": "Skin tingling is common. The effect builds over weeks, not a day."
         }
       },
-      "minor": "KYDON rule, not scientifically reviewed: Under 18, and without a date of birth in the profile, KYDON shows no information on performance-enhancing substances. Discuss this with your parents and a doctor."
+      "minor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, KYDON shows no information on performance-enhancing substances. Discuss this with your parents and a doctor."
     },
     "tournament": {
       "title": "Tournament day: between bouts",
@@ -6491,7 +6494,8 @@
     "compareIf": "Can be compared with: {{groups}} — provided the measurement method and procedure match the source.",
     "warningSigns": "KYDON rule, not scientifically reviewed: Stop immediately if you have chest pain, unusual shortness of breath, palpitations or feel faint. If you pass out or it does not ease quickly, call the emergency services.",
     "notToday": "KYDON rule, not scientifically reviewed: Do not test with a fever or an infection. With a heart condition, during pregnancy or if a doctor has told you not to exercise, get medical clearance first.",
-    "groupWarning": "KYDON rule, not scientifically reviewed: Anyone with a fever, an infection or symptoms does no maximal test today. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Stop immediately with chest pain, shortness of breath, palpitations, dizziness or pain; call the emergency services if someone passes out or it does not ease quickly."
+    "groupWarning": "KYDON rule, not scientifically reviewed: Anyone with a fever, an infection or symptoms does no maximal test today. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Stop immediately with chest pain, shortness of breath, palpitations, dizziness or pain; call the emergency services if someone passes out or it does not ease quickly.",
+    "heat": "KYDON rule, not scientifically reviewed: Postpone this test in great heat. If someone becomes confused in the heat, stop immediately, cool them and call the emergency services."
   },
   "retest": {
     "title": "Plan a retest",
@@ -7082,7 +7086,7 @@
       },
       "formula": "Basal metabolic rate after Mifflin-St Jeor 1990: 10·kg + 6.25·cm − 5·years ± constant. In studies of adult athletes the formula was within ±10% of the measured value for only about half of them (O’Neill et al. 2023, CC BY 4.0). Treat it as a rough estimate. PAL is self-reported, not measured.",
       "noTarget": "This is a yardstick, not a target. The app does not say what you should eat.",
-      "minor": "KYDON rule, not scientifically reviewed: Under 18, and without a date of birth in the profile, KYDON shows no energy expenditure. Children and teenagers are still growing; discuss questions about eating with your parents and a doctor.",
+      "minor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, KYDON shows no energy expenditure. Children and teenagers are still growing; discuss questions about eating with your parents and a doctor.",
       "observedRule": "KYDON rule, not scientifically reviewed: A rough estimate using 7,700 kcal per kg of weight change. Water, low body fat or missing meals can shift it considerably.",
       "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
     }

@@ -10,6 +10,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isKnownAdult } from '@/domain/minor'
+import { ageAt } from '@/domain/age'
 import { entryOn, localDay, rollingMean, toDay } from '@/domain/diary'
 import { bmrMifflin, dayMacros, itemMacros, mealMacros, microCoverage, observedTdee, observedTdeeMetric, PAL_LEVELS, tdeeFromBmr, type Pal } from '@/domain/nutrition'
 import { newId } from '@/lib/store/localStore'
@@ -255,7 +256,7 @@ export function NutritionScreen() {
             <StatTile label={t('nutrition.reference.intake')} value={intake28 ? formatNumber(intake28.mean, locale, 0) : '—'} unit={intake28 ? 'kcal' : undefined} meta={intake28 ? t('nutrition.reference.intakeMeta', { n: intake28.n }) : t('nutrition.day.empty')} />
             <div className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="nutrition-reference-minor">
               <p>{t('nutrition.reference.minor')}</p>
-              {!data.profile.birthDate && (
+              {ageAt(data.profile.birthDate, today) == null && (
                 <Button asChild variant="outline" size="sm" className="mt-2">
                   <Link to="/profil">{t('nav.profile')}</Link>
                 </Button>

@@ -17,7 +17,7 @@ import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { StationResults } from './StationResults'
 import { kioskSupported } from '@/domain/kiosk'
-import { needsEffortConfirmation } from '@/features/tests/preparation'
+import { heatSensitive, needsEffortConfirmation } from '@/features/tests/preparation'
 import { procedureFor } from '@/data/testProcedure'
 import { formatDate } from '@/lib/format'
 import type { AppLocale } from '@/types/domain'
@@ -401,6 +401,7 @@ function StationSheet({
         <dt className="mt-1 font-semibold">{t('prep.abort')}</dt>
         <dd>{procedure.abort.map((a) => pick(a, locale)).join(' ')}</dd>
         {needsEffortConfirmation(test) && <dd className="mt-1 font-semibold">{t('prep.groupWarning')}</dd>}
+        {heatSensitive(test) && <dd className="font-semibold">{t('prep.heat')}</dd>}
       </dl>
 
       <table className="mt-4 w-full border-collapse text-[12px]">

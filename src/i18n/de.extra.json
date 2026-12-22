@@ -1307,7 +1307,7 @@
       "empty": "Noch nichts erfasst.",
       "scale": "0 = nichts, 3 = stark. Was du nicht antippst, gilt als nicht erfasst.",
       "legend": "{{from}} bis {{to}} · Striche sind Tage ohne Eintrag",
-      "safety": "Bei Ohnmacht, Verwirrtheit, anhaltendem Erbrechen, Herzrasen oder starken Schmerzen: ärztliche Hilfe — nicht diese App. Dieser Hinweis steht immer hier; die App liest deine Einträge nicht, um zu entscheiden, ob sie ihn zeigt."
+      "safety": "Bei Brustschmerz, Atemnot, Ohnmacht, Verwirrtheit, anhaltendem Erbrechen, Herzrasen oder starken Schmerzen: Notruf oder ärztliche Hilfe — nicht diese App. Dieser Hinweis steht immer hier; die App liest deine Einträge nicht, um zu entscheiden, ob sie ihn zeigt."
     },
     "cycle": {
       "title": "Zyklus",
@@ -2106,7 +2106,9 @@
       "lossAbove2": "über 2 % der Körpermasse",
       "gi": "Magen-Darm {{score}} von 3",
       "source": "Spannen nach Thomas et al. (2016) und Jeukendrup (2014); 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Schweissrate und die 2-%-Marke nach Sawka et al. (2007, ACSM). Urin und Atemwasser sind nicht abgezogen.",
-      "feel": "Energie in der Einheit: {{score}} von 5"
+      "feel": "Energie in der Einheit: {{score}} von 5",
+      "gain": "Schweissrate {{rate}} l/h, Massezunahme {{gain}} %",
+      "gainWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Du bist in der Einheit schwerer geworden; trink nicht mehr als nötig. Bei Erbrechen, starkem Kopfschmerz oder Verwirrtheit wähle den Notruf."
     },
     "weight": {
       "title": "Gewichtsband",
@@ -2124,7 +2126,8 @@
       "unit": "%",
       "clear": "Band entfernen",
       "note": "Das Band setzt du selbst, zum Beispiel mit deiner Trainerin oder Ernährungsberatung. KYDON schlägt keines vor. Ein Hinweis erscheint erst, wenn zwei Wochen in Folge auf derselben Seite liegen.",
-      "minor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren und ohne Geburtsdatum im Profil gibt es kein Gewichtsband. Besprich Fragen zum Gewicht mit deinen Eltern und einer Ärztin oder einem Arzt."
+      "minor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren oder ohne Geburtsdatum im Profil gibt es kein Gewichtsband. Besprich Fragen zum Gewicht mit deinen Eltern und einer Ärztin oder einem Arzt.",
+      "fastLoss": "KYDON-Regel, nicht wissenschaftlich geprüft: Mehr als 1 % Abnahme je Woche ist viel. Sprich vorher mit Sportmedizin oder Ernährungsfachpersonal."
     },
     "rule": {
       "title": "Regel deiner Disziplin",
@@ -2278,7 +2281,7 @@
           "limits": "Kribbeln der Haut ist häufig. Die Wirkung baut sich über Wochen auf, nicht über einen Tag."
         }
       },
-      "minor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren und ohne Geburtsdatum im Profil zeigt KYDON keine Angaben zu leistungssteigernden Mitteln. Besprich das mit deinen Eltern und einer Ärztin oder einem Arzt."
+      "minor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren oder ohne Geburtsdatum im Profil zeigt KYDON keine Angaben zu leistungssteigernden Mitteln. Besprich das mit deinen Eltern und einer Ärztin oder einem Arzt."
     },
     "tournament": {
       "title": "Turniertag: zwischen den Kämpfen",
@@ -6491,7 +6494,8 @@
     "compareIf": "Vergleich möglich mit: {{groups}} — sofern Messverfahren und Durchführung zur Quelle passen.",
     "warningSigns": "KYDON-Regel, nicht wissenschaftlich geprüft: Brich sofort ab bei Brustschmerz, ungewöhnlicher Atemnot, Herzstolpern oder Ohnmachtsgefühl. Bei Ohnmacht oder wenn es nicht rasch nachlässt, wähle den Notruf.",
     "notToday": "KYDON-Regel, nicht wissenschaftlich geprüft: Teste nicht mit Fieber oder Infekt. Bei Herzleiden, in der Schwangerschaft oder nach ärztlichem Sportverbot kläre den Test vorher ärztlich ab.",
-    "groupWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Wer Fieber, einen Infekt oder Beschwerden hat, macht heute keinen Maximaltest. Bei Herzleiden, Schwangerschaft oder ärztlichem Sportverbot vorher ärztlich abklären. Bei Brustschmerz, Atemnot, Herzstolpern, Schwindel oder Schmerz sofort abbrechen; bei Ohnmacht oder wenn es nicht rasch nachlässt, den Notruf wählen."
+    "groupWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Wer Fieber, einen Infekt oder Beschwerden hat, macht heute keinen Maximaltest. Bei Herzleiden, Schwangerschaft oder ärztlichem Sportverbot vorher ärztlich abklären. Bei Brustschmerz, Atemnot, Herzstolpern, Schwindel oder Schmerz sofort abbrechen; bei Ohnmacht oder wenn es nicht rasch nachlässt, den Notruf wählen.",
+    "heat": "KYDON-Regel, nicht wissenschaftlich geprüft: Verschiebe diesen Test bei grosser Hitze. Bei Verwirrtheit in der Hitze sofort abbrechen, kühlen und den Notruf wählen."
   },
   "retest": {
     "title": "Wiederholung planen",
@@ -7082,7 +7086,7 @@
       },
       "formula": "Grundumsatz nach Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·Jahre ± Konstante. In Studien mit erwachsenen Sportlerinnen und Sportlern lag die Formel nur bei rund der Hälfte innerhalb von ±10 % des gemessenen Werts (O’Neill u. a. 2023, CC BY 4.0). Nimm sie als grobe Schätzung. Der PAL ist eine Selbstauskunft, keine Messung.",
       "noTarget": "Das ist ein Massstab, kein Ziel. Die App sagt nicht, was du essen sollst.",
-      "minor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren und ohne Geburtsdatum im Profil zeigt KYDON keinen Kalorienumsatz. Kinder und Jugendliche wachsen noch; Fragen zum Essen klärst du mit deinen Eltern und einer Ärztin oder einem Arzt.",
+      "minor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren oder ohne Geburtsdatum im Profil zeigt KYDON keinen Kalorienumsatz. Kinder und Jugendliche wachsen noch; Fragen zum Essen klärst du mit deinen Eltern und einer Ärztin oder einem Arzt.",
       "observedRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Grobe Schätzung mit 7700 kcal je kg Gewichtsänderung. Wasser, wenig Körperfett oder fehlende Mahlzeiten können sie stark verschieben.",
       "palRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die fünf Stufen sind eine grobe Einteilung. Bei viel Training kann dein Bedarf deutlich höher sein."
     }

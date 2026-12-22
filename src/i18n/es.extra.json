@@ -1307,7 +1307,7 @@
       "empty": "Todavía no se ha registrado nada.",
       "scale": "0 = nada, 3 = fuerte. Lo que no tocas cuenta como no registrado.",
       "legend": "{{from}} a {{to}} · las rayas son días sin entrada",
-      "safety": "En caso de desmayo, confusión, vómitos persistentes, taquicardia o dolores intensos: ayuda médica — no esta aplicación. Este aviso está siempre aquí; la aplicación no lee tus entradas para decidir si lo muestra."
+      "safety": "En caso de dolor en el pecho, falta de aire, desmayo, confusión, vómitos persistentes, taquicardia o dolores intensos: llama a emergencias o busca ayuda médica — no esta aplicación. Este aviso está siempre aquí; la aplicación no lee tus entradas para decidir si lo muestra."
     },
     "cycle": {
       "title": "Ciclo",
@@ -1565,7 +1565,7 @@
       "show": "Día del evento",
       "post": "Post-competición"
     },
-    "age": "Regla de KYDON, sin revisión científica: La semana de puesta a punto solo está disponible a partir de los 18 años. Sin fecha de nacimiento, la sección permanece cerrada. Las entradas existentes se pueden leer y borrar."
+    "age": "Regla de KYDON, sin revisión científica: La Peak Week solo está disponible a partir de los 18 años. Sin fecha de nacimiento, la sección permanece cerrada. Las entradas existentes se pueden leer y borrar."
   },
   "coachPlan": {
     "title": "Tu nivel: {{tier}}",
@@ -2106,7 +2106,9 @@
       "lossAbove2": "más del 2 % de la masa corporal",
       "gi": "Gastrointestinal {{score}} de 3",
       "source": "Rangos según Thomas et al. (2016) y Jeukendrup (2014); 90 g/h presuponen mezclas de glucosa y fructosa y adaptación. Tasa de sudoración y la marca del 2 % según Sawka et al. (2007, ACSM). No se descuentan la orina ni el agua respiratoria.",
-      "feel": "Energía durante la sesión: {{score}} de 5"
+      "feel": "Energía durante la sesión: {{score}} de 5",
+      "gain": "Tasa de sudoración {{rate}} l/h, aumento de masa {{gain}} %",
+      "gainWarning": "Regla de KYDON, sin revisión científica: Has ganado peso durante la sesión; no bebas más de lo necesario. Con vómitos, dolor de cabeza intenso o confusión, llama a emergencias."
     },
     "weight": {
       "title": "Banda de peso",
@@ -2124,7 +2126,8 @@
       "unit": "%",
       "clear": "Quitar banda",
       "note": "La banda la fijas tú, por ejemplo con tu entrenadora o tu asesoría nutricional. KYDON no propone ninguna. Solo aparece un aviso cuando dos semanas seguidas quedan del mismo lado.",
-      "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, no hay banda de peso. Habla de las cuestiones de peso con tus padres y con un médico."
+      "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, no hay banda de peso. Habla de las cuestiones de peso con tus padres y con un médico.",
+      "fastLoss": "Regla de KYDON, sin revisión científica: Perder más del 1 % por semana es mucho. Habla antes con medicina deportiva o con un profesional de la nutrición."
     },
     "rule": {
       "title": "Regla de tu disciplina",
@@ -6491,7 +6494,8 @@
     "compareIf": "Se puede comparar con: {{groups}} — siempre que el método de medición y la ejecución coincidan con la fuente.",
     "warningSigns": "Regla de KYDON, sin revisión científica: Para de inmediato si sientes dolor en el pecho, falta de aire inusual, palpitaciones o sensación de desmayo. Si hay desmayo o no mejora pronto, llama a emergencias.",
     "notToday": "Regla de KYDON, sin revisión científica: No hagas el test con fiebre o una infección. Si tienes una enfermedad cardíaca, estás embarazada o un médico te ha prohibido hacer deporte, consulta antes con un médico.",
-    "groupWarning": "Regla de KYDON, sin revisión científica: Quien tenga fiebre, una infección o molestias no hace hoy un test máximo. Con enfermedad cardíaca, embarazo o prohibición médica de hacer deporte, consultar antes con un médico. Parar de inmediato ante dolor en el pecho, falta de aire, palpitaciones, mareo o dolor; llamar a emergencias si hay desmayo o no mejora pronto."
+    "groupWarning": "Regla de KYDON, sin revisión científica: Quien tenga fiebre, una infección o molestias no hace hoy un test máximo. Con enfermedad cardíaca, embarazo o prohibición médica de hacer deporte, consultar antes con un médico. Parar de inmediato ante dolor en el pecho, falta de aire, palpitaciones, mareo o dolor; llamar a emergencias si hay desmayo o no mejora pronto.",
+    "heat": "Regla de KYDON, sin revisión científica: Aplaza este test si hace mucho calor. Ante confusión con calor, parar de inmediato, enfriar y llamar a emergencias."
   },
   "retest": {
     "title": "Planificar la repetición",

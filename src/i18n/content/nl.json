@@ -1860,7 +1860,7 @@
   "Record WBGT before and during the exercise.": "Leg WBGT vóór en tijdens de inspanning vast.",
   "Device not stabilized/wrongly positioned.": "Apparaat niet gestabiliseerd/verkeerd geplaatst.",
   "Record measuring height/location, sun/shade and device.": "Documenteer meethoogte/locatie, zon/schaduw en apparaat.",
-  "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.": "°C WBGT. Het bronbestand noemt >28 °C als ACSM-gerelateerde grens voor het uitstellen van wedstrijden, vermeld in de registerbeschrijving; lokale regels gaan voor.",
+  "°C WBGT. Local rules take precedence.": "°C WBGT. Lokale regels gaan voor.",
   "Local muscle oxygenation at rest and during exercise.": "Lokale spieroxygenatie in rust en tijdens inspanning.",
   "NIRS sensor (e.g. MOXY), fixation.": "NIRS-sensor (bijv. MOXY), bevestiging.",
   "Mark the measuring site anatomically.": "Markeer de meetplaats anatomisch.",
