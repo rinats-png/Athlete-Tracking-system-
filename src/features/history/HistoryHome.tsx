@@ -20,6 +20,7 @@ import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 type Range = '1m' | '3m' | '6m' | '1y' | 'all'
 const RANGES: Range[] = ['1m', '3m', '6m', '1y', 'all']
@@ -195,6 +196,9 @@ export function HistoryHome() {
                 )}
               </div>
             </dl>
+            {activeSlug && comparableByProtocol(data.results).filter((r) => r.testSlug === activeSlug).length < data.results.filter((r) => r.testSlug === activeSlug).length && (
+              <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="protocol-excluded">{t('protocol.excluded')}</p>
+            )}
             {device && (
               <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-device">
                 {t('historyHome.deviceOnly', { device })}

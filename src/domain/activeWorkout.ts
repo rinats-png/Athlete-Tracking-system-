@@ -45,6 +45,12 @@ export interface ActiveWorkout {
    * ({@link forgottenAfterMs}).
    */
   plannedMin?: number
+  /**
+   * Die Plan-Einheit, aus der Lauf oder Rundenuhr gestartet wurden (gemischte
+   * Einheit): sie ruht hier mit ihren Sätzen und kommt beim Speichern oder
+   * Verwerfen zurück. Ihre Laufzeit zählt weiter. Nie tiefer als eine Stufe.
+   */
+  parent?: ActiveWorkout
 }
 
 export const WORKOUT_KINDS: readonly WorkoutKind[] = ['plan', 'free', 'run', 'clock', 'camera']
@@ -98,7 +104,14 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     data: o.data ?? null,
     ...(num(o.lastActiveAt) ? { lastActiveAt: o.lastActiveAt } : {}),
     ...(validPlannedMin(o.plannedMin) ? { plannedMin: o.plannedMin } : {}),
+    ...parentOf(o.parent),
   }
+}
+
+function parentOf(raw: unknown): { parent?: ActiveWorkout } {
+  if (!raw || typeof raw !== 'object') return {}
+  const p = parseActiveWorkout({ ...(raw as object), parent: undefined })
+  return p?.kind === 'plan' ? { parent: p } : {}
 }
 
 /** Geplante Dauer in Minuten, 1..24 h. */

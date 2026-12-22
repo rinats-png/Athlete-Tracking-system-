@@ -5,6 +5,7 @@ import { directionOf } from '@/data/metricDirection'
 import { REFERENCE_VERSION, type ReferenceEntry, type WithheldReference } from '@/data/referenceModel'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { ScoringDirection, Sex } from '@/types/domain'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
  * Die EINE Auswahl der Referenz — für Ergebnis, Testdetail, Profil, Bericht,
@@ -120,12 +121,13 @@ export type ExclusionReason = 'sex_unknown' | 'age_unknown' | 'sex_mismatch' | '
  *
  *   orientation_only    nur ein Perzentil zur Orientierung (Protokoll weicht ab)
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
+ *   old_protocol        nach einer früheren Anleitung gemessen (protocolRevision.ts)
  *   license_pending     belegte Norm, Nutzung nicht geklärt (etwa CC BY-NC)
  *   reference_withdrawn der frühere Vergleichswert ist zurückgezogen (Quellenprüfung)
  */
 export type RatingGap =
   | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only'
-  | 'orientation_only' | 'comparison_locked' | 'license_pending' | 'reference_withdrawn'
+  | 'orientation_only' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn'
 
 const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
   protocol: 'comparison_locked',
@@ -308,6 +310,8 @@ function withheldOf(testSlug: string, keys: string[], subject: SubjectContext) {
 
 /** Auswahl für ein gespeichertes Ergebnis — der gemeinsame Einstieg aller Oberflächen. */
 export function selectForResult(result: StoredResult, context: RatingContext, metricKeys?: string[]): Selection {
+  // Anders durchgeführt als die Referenzen: keine Einordnung, kein Perzentil.
+  if (isOutdatedProtocol(result)) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'old_protocol' }
   return selectReferences(
     result.testSlug,
     { ...result.values, ...result.metrics },

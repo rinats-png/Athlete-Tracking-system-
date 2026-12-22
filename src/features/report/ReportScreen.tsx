@@ -34,6 +34,7 @@ import { plannedRetests } from '@/domain/reminders'
 import { athleteNames } from '@/domain/athleteName'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { ratingContextOf } from '@/domain/referenceSelection'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
  * Diagnostikbericht.
@@ -376,6 +377,7 @@ export function ReportScreen() {
                   </td>
                   <td className="num">
                     {formatResultValue(result, locale, data.profile.unitSystem)}
+                    {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
                   </td>
                   <td className="num" data-rule={reference?.ruleId}>
                     {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
@@ -513,7 +515,9 @@ export function ReportScreen() {
                   <td className="num">
                     {row.onlyIn
                       ? t(`analysis.onlyIn.${row.onlyIn}`)
-                      : row.changePercent == null
+                      : row.otherProtocol
+                        ? t('analysis.otherProtocol')
+                        : row.changePercent == null
                         ? '—'
                         : `${formatSigned(row.changePercent, locale, 1)} %`}
                   </td>

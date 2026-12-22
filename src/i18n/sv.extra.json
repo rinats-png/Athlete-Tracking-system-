@@ -1006,7 +1006,8 @@
     "withinNoise": "inom din variation på {{error}} %",
     "noVerdict": "inget utlåtande – mätfelet ännu okänt",
     "deviceOnly": "endast mätningar på {{device}}",
-    "otherDevice": "annan enhet – inte jämförbar"
+    "otherDevice": "annan enhet – inte jämförbar",
+    "otherProtocol": "Annan instruktion – inte jämförbart"
   },
   "result": {
     "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
@@ -5275,7 +5276,9 @@
       "optional": "valfritt",
       "note": "Anteckning – hur gick det?",
       "less": "{{field}} mindre",
-      "more": "{{field}} mer"
+      "more": "{{field}} mer",
+      "invalid": "{{field}}: endast heltal från {{min}} till {{max}}.",
+      "invalidDistance": "{{field}}: endast {{min}} till {{max}} km."
     }
   },
   "ownAdapt": {

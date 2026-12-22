@@ -1006,7 +1006,8 @@
     "withinNoise": "innenfor din variasjon på {{error}} %",
     "noVerdict": "ingen vurdering – målefeil ennå ukjent",
     "deviceOnly": "bare målinger på {{device}}",
-    "otherDevice": "annen enhet – ikke sammenlignbar"
+    "otherDevice": "annen enhet – ikke sammenlignbar",
+    "otherProtocol": "Annen instruksjon – ikke sammenlignbar"
   },
   "result": {
     "modelPercentile": "Modellanslag ut fra gjennomsnitt og spredning",
@@ -5275,7 +5276,9 @@
       "optional": "valgfritt",
       "note": "Notat – hvordan gikk det?",
       "less": "{{field}} mindre",
-      "more": "{{field}} mer"
+      "more": "{{field}} mer",
+      "invalid": "{{field}}: kun heltall fra {{min}} til {{max}}.",
+      "invalidDistance": "{{field}}: kun {{min}} til {{max}} km."
     }
   },
   "ownAdapt": {

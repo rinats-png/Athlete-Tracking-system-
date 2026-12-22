@@ -29,16 +29,16 @@ export function AthleteSwitcher() {
   const label = (athlete: (typeof athletes)[number]) => nameOf(athlete.id)
 
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className="flex min-h-11 max-w-[46vw] items-center gap-1.5 border border-line px-2.5 text-[13px] transition-colors hover:bg-surface-sunken sm:max-w-none"
+        className="flex min-h-11 w-full min-w-11 max-w-[46vw] items-center gap-1.5 rounded-pill border border-line bg-surface px-3 max-[359px]:px-2 text-[13px] transition-colors hover:bg-surface-sunken sm:max-w-none"
       >
-        <Users size={14} className="shrink-0 text-ink-muted" aria-hidden />
-        <span className="truncate">{active ? label(active) : t('coach.unnamed')}</span>
+        <Users size={14} className="shrink-0 text-ink-muted max-[359px]:hidden" aria-hidden />
+        <span className="min-w-0 truncate">{active ? label(active) : t('coach.unnamed')}</span>
         <ChevronDown size={14} className="shrink-0 text-ink-muted" aria-hidden />
       </button>
 
@@ -55,7 +55,7 @@ export function AthleteSwitcher() {
           <ul
             role="listbox"
             aria-label={t('coach.athletes')}
-            className="absolute right-0 z-40 mt-1 max-h-[60vh] w-64 overflow-y-auto border border-line bg-plane shadow-lg"
+            className="absolute right-0 z-40 mt-1 max-h-[60vh] w-64 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-[var(--radius-md)] border border-line bg-surface-raised shadow-elev-3"
           >
             {visible.map((athlete) => (
               <li key={athlete.id}>

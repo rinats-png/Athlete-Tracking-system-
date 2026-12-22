@@ -1001,7 +1001,8 @@
       "orientation_only": "De bron meet volgens een ander protocol dan de app. Het percentiel staat er daarom alleen ter oriëntatie, met een opmerking over het protocol — een niveau volgt daar niet uit.",
       "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
       "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",
-      "reference_withdrawn": "De eerdere vergelijkingswaarde voor deze test is ingetrokken: de controle van de bron bevestigde die niet voor deze groep. De waarde blijft vergelijkbaar met jezelf."
+      "reference_withdrawn": "De eerdere vergelijkingswaarde voor deze test is ingetrokken: de controle van de bron bevestigde die niet voor deze groep. De waarde blijft vergelijkbaar met jezelf.",
+      "old_protocol": "Gemeten volgens een eerdere instructie — geen beoordeling ten opzichte van referentiewaarden."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
@@ -2039,7 +2040,10 @@
       "tape_measure": "Meetlint",
       "audio_protocol": "Audioprotocol",
       "rep_count": "Herhalingen geteld"
-    }
+    },
+    "outdated": "Gemeten volgens een eerdere instructie; de uitvoering van deze test is sindsdien gecorrigeerd. De waarde blijft bewaard, maar wordt niet vergeleken met nieuwere metingen of referentiewaarden.",
+    "outdatedShort": "Eerdere instructie",
+    "excluded": "Oudere metingen volgens een eerdere instructie ontbreken in deze vergelijking: ze zijn niet vergelijkbaar met de nieuwe."
   },
   "push": {
     "title": "Pushmeldingen",
@@ -2087,7 +2091,7 @@
     "notifyCoachHint": "Ben je gekoppeld aan een trainer, dan hoort hij per push DAT je iets hebt vastgelegd — niet wat. Hier kun je dat uitzetten."
   },
   "athleteToday": {
-    "eyebrow": "Vandaag",
+    "eyebrow": "Jouw diagnostiek",
     "greeting": {
       "morning": "Goedemorgen{{name}}",
       "day": "Goedemiddag{{name}}",
@@ -2157,7 +2161,8 @@
       "resume": {
         "chip": "Open meting",
         "title": "Meting voortzetten",
-        "progress": "{{done}} van {{total}} tests vastgelegd"
+        "progress": "{{done}} van {{total}} tests vastgelegd",
+        "go": "Verder meten"
       },
       "retest": {
         "chip": "Hertest nodig",
@@ -2171,11 +2176,18 @@
       "first": {
         "chip": "Diagnostiek",
         "title": "Kies je eerste test",
-        "sub": "Na de eerste meting zie je hier je stand."
+        "sub": "Na de eerste meting zie je hier je stand.",
+        "go": "Test kiezen"
       }
     },
     "training": {
       "title": "Training"
+    },
+    "coverageMissing": "Nog open: {{names}}.",
+    "coverageComplete": "Alle kerntests zijn vastgelegd.",
+    "singles": {
+      "title": "Losse tests",
+      "all": "Alle tests"
     }
   },
   "performance": {

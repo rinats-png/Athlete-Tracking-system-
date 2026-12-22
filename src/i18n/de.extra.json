@@ -1006,7 +1006,8 @@
     "withinNoise": "im Bereich deiner Schwankung von {{error}} %",
     "noVerdict": "keine Aussage – Messfehler noch unbekannt",
     "deviceOnly": "nur Messungen auf {{device}}",
-    "otherDevice": "anderes Gerät – nicht vergleichbar"
+    "otherDevice": "anderes Gerät – nicht vergleichbar",
+    "otherProtocol": "Andere Anleitung – nicht vergleichbar"
   },
   "result": {
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
@@ -5275,7 +5276,9 @@
       "optional": "optional",
       "note": "Notiz – wie lief es?",
       "less": "{{field}} weniger",
-      "more": "{{field}} mehr"
+      "more": "{{field}} mehr",
+      "invalid": "{{field}}: nur ganze Zahlen von {{min}} bis {{max}}.",
+      "invalidDistance": "{{field}}: nur {{min}} bis {{max}} km."
     }
   },
   "ownAdapt": {

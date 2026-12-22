@@ -2,6 +2,7 @@ import { getTest } from '@/data/testCatalog'
 import { MIN_TREND_POINTS } from '@/domain/analytics'
 import { typicalErrorPercent } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Formvorhersage auf einen Stichtag — meist den Wettkampf.
@@ -96,7 +97,7 @@ export function projectForm(
   asOf: Date = new Date(),
 ): FormProjection {
   const test = getTest(testSlug)
-  const series = results
+  const series = comparableByProtocol(results)
     .filter((r) => r.testSlug === testSlug && r.score != null)
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const points = series.length

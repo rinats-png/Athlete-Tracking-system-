@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { RATING_THRESHOLDS, rateResult, ratingFromPercentile } from '../src/domain/rating'
 import { withReference } from './referenceFixture'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { revisedVersionOf } from '../src/domain/protocolRevision'
 
 /**
  * Die Einordnung Schwach → Durchschnitt → Gut → Sehr gut → Elite.
@@ -24,6 +25,7 @@ const result = (
     values,
     metrics,
     score: Object.values(values)[0] ?? null,
+    protocol: { version: revisedVersionOf(testSlug), invalidAttempts: [] },
     bodyWeightKg: 78,
     ageYears: 28,
     sex: 'male',

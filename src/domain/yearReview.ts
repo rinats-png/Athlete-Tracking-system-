@@ -2,6 +2,7 @@ import { getTest } from '@/data/testCatalog'
 import { comparableResults, typicalErrorPercent, DETECTION_FACTOR } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Jahr eines Zeitpunkts nach dem ORTSTAG des Geräts (R11.5): eine Messung an
@@ -135,7 +136,7 @@ export function yearReview(
  */
 function countPersonalBests(results: StoredResult[], year: number): number {
   const bySlug = new Map<string, StoredResult[]>()
-  for (const result of results) {
+  for (const result of comparableByProtocol(results)) {
     if (result.score == null) continue
     const list = bySlug.get(result.testSlug) ?? []
     list.push(result)
