@@ -1709,7 +1709,7 @@
     "doneWhy": "Remarques confirmées dont le constat persiste. Après le délai de repos, elles sont réévaluées.",
     "suppressed_one": "{{count}} remarque masquée est en veille.",
     "suppressed_other": "{{count}} remarques masquées sont en veille.",
-    "noAdvice": "Une remarque est une occasion de regarder, pas une consigne ni un diagnostic. Si quelque chose doit changer, et quoi, c'est une personne qui le décide.",
+    "noAdvice": "Une remarque est une occasion de regarder, pas une consigne ni un diagnostic. Si quelque chose doit changer, et quoi, c'est une personne qui le décide. Règle KYDON, non vérifiée scientifiquement : KYDON a choisi lui-même à partir de combien de valeurs et de jours une remarque apparaît. L’absence de remarque n’est pas un feu vert.",
     "summaryTitle_one": "{{count}} remarque",
     "summaryTitle_other": "{{count}} remarques",
     "summaryNew_one": "dont {{count}} nouvelle",
@@ -2767,7 +2767,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "Variation 7 jours",
-        "note": "Forme = fitness moins fatigue (Banister, 42 et 7 jours). La charge est la durée multipliée par la fraction de fréquence cardiaque au carré.",
+        "note": "Forme = fitness moins fatigue (Banister, 42 et 7 jours). La charge est la durée multipliée par la fraction de fréquence cardiaque au carré. Règle KYDON, non vérifiée scientifiquement : KYDON a choisi lui-même les limites des mots. « Frais » signifie seulement moins de charge qu’avant et ne vaut pas autorisation.",
         "estimated": "Pour {{n}} séances sans fréquence cardiaque, la charge est estimée."
       },
       "year": {
@@ -2781,11 +2781,11 @@
       },
       "week": {
         "title": "Volume hebdomadaire",
-        "sub": "Kilomètres par semaine et fréquence à laquelle tu atteins ton objectif",
+        "sub": "Kilomètres par semaine et semaines avec au moins trois sorties",
         "noGoal": "Aucun objectif hebdomadaire déductible pour l'instant",
-        "ringsAlt": "Cette semaine {{week}} pour cent de l'objectif, {{hits}} semaines sur 6 atteintes",
+        "ringsAlt": "Cette semaine {{week}} pour cent de l’objectif kilométrique, {{hits}} semaines sur 6 avec au moins trois sorties",
         "ringWeek": "Cette semaine",
-        "ringConsistency": "6 dernières semaines",
+        "ringConsistency": "6 dernières semaines à 3+ sorties",
         "derived": "L'objectif est déduit de tes dernières semaines, pas imposé.",
         "w12": "12 semaines",
         "w26": "26 semaines",
@@ -2799,7 +2799,7 @@
         "sub": "À partir de ta meilleure sortie : VDOT {{vdot}} ({{km}} km le {{date}})",
         "half": "Semi-marathon",
         "marathon": "Marathon",
-        "easy": "Allure facile : {{fast}} à {{slow}} par km",
+        "easy": "Règle KYDON, non vérifiée scientifiquement : facile signifie ici pas plus vite que {{fast}} par km. Si cela ne vous paraît pas facile, courez plus lentement.",
         "target": "Distance visée",
         "outlook": {
           "ambitious": "Ambitieux",
@@ -2844,7 +2844,7 @@
       },
       "shoes": {
         "title": "Chaussures",
-        "sub": "Kilomètres par paire — le trait marque 700 km"
+        "sub": "Kilomètres par paire. Règle KYDON, non vérifiée scientifiquement : mise en couleur à partir de 600 km."
       },
       "data": {
         "title": "Données et hypothèses",
@@ -2854,7 +2854,7 @@
         "noHr": "Séances sans fréquence cardiaque",
         "assumed": "supposée",
         "none": "non déductible",
-        "formula": "Formules : VDOT selon Daniels et Gilbert, temps de course selon Riegel, forme selon Banister. Fréquence cardiaque au seuil, charge sans fréquence cardiaque et classement des sorties sont des hypothèses propres et provisoires."
+        "formula": "Formules : VDOT selon Daniels et Gilbert, temps de course selon Riegel, forme selon Banister. Fréquence cardiaque au seuil, charge sans fréquence cardiaque et classement des sorties sont des hypothèses propres et provisoires. Règle KYDON, non vérifiée scientifiquement : sans votre propre fréquence cardiaque au repos dans le profil, KYDON calcule avec 50 battements. Cela modifie la charge et la courbe de forme."
       },
       "weather": {
         "title": "Météo le jour de la course (facultatif)",
@@ -2906,9 +2906,9 @@
         "text": "À {{lo}} à {{hi}} battements par minute, l'écart entre le début et récemment est de {{delta}} secondes par km."
       },
       "steady": {
-        "lead": "Tu restes",
-        "accent": "régulier",
-        "text": "Tu as atteint ton objectif hebdomadaire sur {{hits}} des 6 dernières semaines. Rien ne ressort — ici, c'est bon signe."
+        "lead": "Pour l’instant",
+        "accent": "aucune remarque",
+        "text": "Au cours de {{hits}} des 6 dernières semaines complètes, vous avez couru au moins trois fois. L’absence de remarque n’est pas un feu vert."
       },
       "num": {
         "easyAboveZ3": "au-dessus zone 2",
@@ -2926,7 +2926,7 @@
         "deltaPace": "écart",
         "runsInBand": "sorties dans la plage",
         "vdot": "VDOT",
-        "weeksHit": "semaines atteintes",
+        "weeksHit": "Semaines à 3 sorties et plus (3+)",
         "activeDays": "jours actifs",
         "runs": "sorties"
       }
@@ -2946,7 +2946,7 @@
       },
       "consistency": {
         "title": "Régularité",
-        "text": "{{hits}} semaines sur 6 atteintes."
+        "text": "{{hits}} semaines sur 6 avec au moins trois sorties."
       },
       "habit": {
         "title": "Part des sorties matinales",
@@ -2954,7 +2954,7 @@
       },
       "gear": {
         "title": "Chaussure en service",
-        "text": "{{name}} compte {{km}} km. À partir de 600 à 800 km environ, un coup d'œil à son état s'impose."
+        "text": "{{name}} : {{km}} km enregistrés. Règle KYDON, non vérifiée scientifiquement : à partir de 600 km, il vaut la peine de vérifier leur état. Le chiffre seul n’est pas une raison d’acheter de nouvelles chaussures."
       }
     },
     "fileError": {

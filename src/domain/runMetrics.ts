@@ -166,6 +166,7 @@ export function raceOutlook(targetS: number, p: RacePrediction): RaceOutlook {
 // --- Parameter ------------------------------------------------------------------
 
 /** Maximalpuls: höchster Wert aus Läufen, den ein zweiter Lauf bis auf 3 Schläge erreicht; über 215 ist Messfehler. */
+// 215 = eigener Messfehlerfilter nur für die Anzeige «Maximalpuls»; der Import lässt bis 230 zu.
 export function maxHeartRate(acts: StoredActivity[]): number | null {
   const vals = acts.filter(isRunOrTrail).map((a) => a.maxHr).filter((v): v is number => v != null && v <= 215).sort((a, b) => b - a)
   for (let i = 0; i < vals.length; i++) if (vals.some((w, j) => j !== i && Math.abs(w - vals[i]) <= 3)) return vals[i]
@@ -372,7 +373,10 @@ export interface Consistency {
   longestActiveDayStreak: number
 }
 
-/** Wochen mit mindestens drei Läufen; aktive Tage der zwölf Monate. */
+/**
+ * Wochen mit mindestens drei Läufen; aktive Tage der zwölf Monate. Die Zahl 3
+ * ist nicht das Wochenziel (Kilometer) und keine Trainingsempfehlung.
+ */
 export function consistency(acts: StoredActivity[], today: string): Consistency {
   const weeks = weeklyVolume(acts, today).filter((w) => w.closed)
   const hit = weeks.map((w) => w.runs >= 3)
@@ -666,6 +670,7 @@ export interface RunMetrics {
 export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
+  // 50 = KYDON-Annahme ohne Profilwert; sie geht in Belastung, Form und den Befund `overload` ein.
   const restHr = opts.restHr ?? 50
   const thr = thresholdHr(acts)
   const series = dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, today)
@@ -692,6 +697,8 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     weeklyGoal: derivedWeeklyGoal(weeklyVolume(acts, today)),
     consistency: consistency(acts, today),
     predictions: pred,
+    // KYDON-Regel: angezeigt wird nur `fast` (70 % des VDOT) als Obergrenze für lockere Läufe; angelehnt an
+    // Daniels, Lehrbuch nicht am Original geprüft. Der VDOT kann bis 150 Tage alt sein.
     easyPace: pred ? { fast: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.7)), slow: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.62)) } : null,
     paceAtHr: paceAtSameHr(acts, today),
     intensity: intensity(acts, today, thr?.hr ?? null, marathonPace),

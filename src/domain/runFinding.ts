@@ -85,6 +85,8 @@ export function findFinding(m: RunMetrics): Finding {
       basis: m.paceAtHr.runsInBand >= 10 ? 'evidenced' : 'hint',
     }
   }
+  // Auffangfall: zählt Wochen mit mindestens drei Läufen. Das ist NICHT das Wochenziel
+  // (Kilometer, derivedWeeklyGoal), keine Trainingsempfehlung und keine Entwarnung.
   return {
     kind: 'steady',
     numbers: [
@@ -131,7 +133,8 @@ export function findInsights(m: RunMetrics): Insight[] {
   }
   if (m.shoes.length > 0) {
     const s = m.shoes[0]
-    out.push({ key: 'gear', value: { type: 'number', n: Math.round(s.km), digits: 0 }, unit: 'km', params: { name: s.name, km: Math.round(s.km) }, basis: 'evidenced' })
+    // KYDON-Regel: eine Marke bei 600 km (unteres Ende der früheren Angabe), keine belegte Verschleissgrenze.
+    out.push({ key: 'gear', value: { type: 'number', n: Math.round(s.km), digits: 0 }, unit: 'km', params: { name: s.name, km: Math.round(s.km) }, basis: 'hint' })
   }
   return out
 }

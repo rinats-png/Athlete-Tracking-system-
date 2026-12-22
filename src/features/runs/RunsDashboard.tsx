@@ -345,7 +345,7 @@ function PredictionPanel({ m }: { m: RunMetrics }) {
             <b className="readout text-[20px] font-light">{clock(x.low)}{x.low !== x.high ? `–${clock(x.high)}` : ''}</b>
           </div>
         ))}
-        {m.easyPace && <p className="mt-1 text-[12px] text-ink-secondary">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast), slow: pace(m.easyPace.slow) })}</p>}
+        {m.easyPace && <p className="mt-1 text-[12px] text-ink-secondary">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast) })}</p>}
       </div>
       <div className="border-t border-line px-4 py-3">
         <Label>{t('runs.dash.pred.target')}</Label>
@@ -696,8 +696,8 @@ function ShoesPanel({ m }: { m: RunMetrics }) {
           <li key={s.name} className="border-t border-line py-2.5 first:border-t-0">
             <div className="flex justify-between text-[13px]"><span>{s.name}</span><b className="readout font-normal">{formatNumber(s.km, locale, 0)} km</b></div>
             <div className="relative mt-1.5 h-2 rounded-pill bg-surface-sunken" aria-hidden>
+              {/* KYDON-Regel: eine Marke bei 600 km, keine belegte Verschleissgrenze. 800 ist nur die Balkenskala. */}
               <i className="absolute inset-y-0 left-0 rounded-pill" style={{ width: `${Math.min(100, (s.km / 800) * 100)}%`, background: s.km >= 600 ? 'var(--warning)' : 'var(--accent)' }} />
-              <i className="absolute inset-y-[-2px] w-[2px] bg-ink-muted" style={{ left: `${(700 / 800) * 100}%` }} />
             </div>
           </li>
         ))}

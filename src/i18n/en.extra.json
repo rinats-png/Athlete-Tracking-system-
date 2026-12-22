@@ -1709,7 +1709,7 @@
     "doneWhy": "Acknowledged hints whose finding still stands. After the rest period they are re-evaluated.",
     "suppressed_one": "{{count}} hidden hint is currently paused.",
     "suppressed_other": "{{count}} hidden hints are currently paused.",
-    "noAdvice": "A hint is a reason to take a look, not an instruction and not a diagnosis. Whether and what should change is decided by a person.",
+    "noAdvice": "A hint is a reason to take a look, not an instruction and not a diagnosis. Whether and what should change is decided by a person. KYDON rule, not scientifically tested: KYDON chose how many values and days it takes before a hint appears. No hint does not mean all clear.",
     "summaryTitle_one": "{{count}} hint",
     "summaryTitle_other": "{{count}} hints",
     "summaryNew_one": "{{count}} of them new",
@@ -2767,7 +2767,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "7-day change",
-        "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared.",
+        "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared. KYDON rule, not scientifically tested: KYDON chose the limits of these words itself. “Fresh” only means less load than before and is not a clearance.",
         "estimated": "For {{n}} sessions without heart rate the load is estimated."
       },
       "year": {
@@ -2781,11 +2781,11 @@
       },
       "week": {
         "title": "Weekly volume",
-        "sub": "Kilometres per week and how often you hit your weekly goal",
+        "sub": "Kilometres per week and weeks with at least three runs",
         "noGoal": "No weekly goal can be derived yet",
-        "ringsAlt": "This week {{week}} percent of the goal, {{hits}} of 6 weeks reached",
+        "ringsAlt": "This week {{week}} percent of the distance target, {{hits}} of 6 weeks with at least three runs",
         "ringWeek": "This week",
-        "ringConsistency": "Last 6 weeks",
+        "ringConsistency": "Last 6 weeks with 3+ runs",
         "derived": "The goal is derived from your recent weeks, not preset.",
         "w12": "12 weeks",
         "w26": "26 weeks",
@@ -2799,7 +2799,7 @@
         "sub": "From your strongest run: VDOT {{vdot}} ({{km}} km on {{date}})",
         "half": "Half marathon",
         "marathon": "Marathon",
-        "easy": "Easy pace: {{fast}} to {{slow}} per km",
+        "easy": "KYDON rule, not scientifically tested: easy here means no faster than {{fast}} per km. If it does not feel easy, run slower.",
         "target": "Target distance",
         "outlook": {
           "ambitious": "Ambitious",
@@ -2844,7 +2844,7 @@
       },
       "shoes": {
         "title": "Shoes",
-        "sub": "Kilometres per pair — the line marks 700 km"
+        "sub": "Kilometres per pair. KYDON rule, not scientifically tested: highlighted in colour from 600 km."
       },
       "data": {
         "title": "Data and assumptions",
@@ -2854,7 +2854,7 @@
         "noHr": "Sessions without heart rate",
         "assumed": "assumed",
         "none": "not derivable",
-        "formula": "Formulas: VDOT after Daniels and Gilbert, race times after Riegel, form after Banister. Threshold heart rate, load without heart rate and run classification are own, provisional assumptions."
+        "formula": "Formulas: VDOT after Daniels and Gilbert, race times after Riegel, form after Banister. Threshold heart rate, load without heart rate and run classification are own, provisional assumptions. KYDON rule, not scientifically tested: without your own resting heart rate in the profile, KYDON calculates with 50 beats. This changes load and form curve."
       },
       "weather": {
         "title": "Weather on race day (optional)",
@@ -2906,9 +2906,9 @@
         "text": "At {{lo}} to {{hi}} beats per minute the difference between the start and lately is {{delta}} seconds per km."
       },
       "steady": {
-        "lead": "You are",
-        "accent": "staying on it",
-        "text": "You hit your weekly goal in {{hits}} of the last 6 weeks. Nothing stands out — which is a good sign here."
+        "lead": "Right now",
+        "accent": "no hint",
+        "text": "In {{hits}} of the last 6 completed weeks you ran at least three times. No hint does not mean all clear."
       },
       "num": {
         "easyAboveZ3": "above zone 2",
@@ -2926,7 +2926,7 @@
         "deltaPace": "difference",
         "runsInBand": "runs in band",
         "vdot": "VDOT",
-        "weeksHit": "weeks reached",
+        "weeksHit": "Weeks with 3+ runs",
         "activeDays": "active days",
         "runs": "runs"
       }
@@ -2946,7 +2946,7 @@
       },
       "consistency": {
         "title": "Consistency",
-        "text": "{{hits}} of 6 weeks reached."
+        "text": "{{hits}} of 6 weeks with at least three runs."
       },
       "habit": {
         "title": "Early-run share",
@@ -2954,7 +2954,7 @@
       },
       "gear": {
         "title": "Shoe in use",
-        "text": "{{name}} has {{km}} km. From about 600 to 800 km it is worth checking its condition."
+        "text": "{{name}} has {{km}} recorded km. KYDON rule, not scientifically tested: from 600 km it is worth checking their condition. The number alone is no reason for new shoes."
       }
     },
     "fileError": {

@@ -1709,7 +1709,7 @@
     "doneWhy": "Bestätigte Hinweise, deren Befund noch besteht. Nach der Ruhefrist werden sie neu bewertet.",
     "suppressed_one": "{{count}} ausgeblendeter Hinweis ruht gerade.",
     "suppressed_other": "{{count}} ausgeblendete Hinweise ruhen gerade.",
-    "noAdvice": "Ein Hinweis ist ein Anlass zum Hinschauen, keine Anweisung und keine Diagnose. Ob und was sich ändern soll, entscheidet ein Mensch.",
+    "noAdvice": "Ein Hinweis ist ein Anlass zum Hinschauen, keine Anweisung und keine Diagnose. Ob und was sich ändern soll, entscheidet ein Mensch. KYDON-Regel, nicht wissenschaftlich geprüft: Ab wie vielen Werten und Tagen ein Hinweis kommt, hat KYDON selbst gewählt. Kein Hinweis ist keine Entwarnung.",
     "summaryTitle_one": "{{count}} Hinweis",
     "summaryTitle_other": "{{count}} Hinweise",
     "summaryNew_one": "{{count}} davon neu",
@@ -2767,7 +2767,7 @@
         "fitness": "Fitness",
         "fatigue": "Ermüdung",
         "ramp": "Anstieg 7 Tage",
-        "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat.",
+        "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat. KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen der Wörter hat KYDON selbst gewählt. «Frisch» heisst nur weniger Belastung als zuvor und ist keine Freigabe.",
         "estimated": "Bei {{n}} Einheiten ohne Puls ist die Belastung geschätzt."
       },
       "year": {
@@ -2781,11 +2781,11 @@
       },
       "week": {
         "title": "Wochenumfang",
-        "sub": "Kilometer je Woche und wie oft du dein Wochenziel erreichst",
+        "sub": "Kilometer je Woche und Wochen mit mindestens drei Läufen",
         "noGoal": "Noch kein Wochenziel ableitbar",
-        "ringsAlt": "Diese Woche {{week}} Prozent des Ziels, {{hits}} von 6 Wochen erreicht",
+        "ringsAlt": "Diese Woche {{week}} Prozent des Kilometerziels, {{hits}} von 6 Wochen mit mindestens drei Läufen",
         "ringWeek": "Diese Woche",
-        "ringConsistency": "Letzte 6 Wochen",
+        "ringConsistency": "Letzte 6 Wochen mit 3+ Läufen",
         "derived": "Das Ziel ist aus deinen letzten Wochen abgeleitet, nicht vorgegeben.",
         "w12": "12 Wochen",
         "w26": "26 Wochen",
@@ -2799,7 +2799,7 @@
         "sub": "Aus deinem stärksten Lauf: VDOT {{vdot}} ({{km}} km am {{date}})",
         "half": "Halbmarathon",
         "marathon": "Marathon",
-        "easy": "Lockeres Tempo: {{fast}} bis {{slow}} pro km",
+        "easy": "KYDON-Regel, nicht wissenschaftlich geprüft: Locker heisst hier nicht schneller als {{fast}} pro km. Fühlt es sich nicht locker an, lauf langsamer.",
         "target": "Zielstrecke",
         "outlook": {
           "ambitious": "Ehrgeizig",
@@ -2844,7 +2844,7 @@
       },
       "shoes": {
         "title": "Schuhe",
-        "sub": "Kilometer je Paar — der Strich markiert 700 km"
+        "sub": "Kilometer je Paar. KYDON-Regel, nicht wissenschaftlich geprüft: Ab 600 km farbig markiert."
       },
       "data": {
         "title": "Daten und Annahmen",
@@ -2854,7 +2854,7 @@
         "noHr": "Einheiten ohne Puls",
         "assumed": "angenommen",
         "none": "nicht ableitbar",
-        "formula": "Formeln: VDOT nach Daniels und Gilbert, Rennzeiten nach Riegel, Form nach Banister. Schwellenpuls, Belastung ohne Puls und Lauf-Einstufung sind eigene, vorläufige Annahmen."
+        "formula": "Formeln: VDOT nach Daniels und Gilbert, Rennzeiten nach Riegel, Form nach Banister. Schwellenpuls, Belastung ohne Puls und Lauf-Einstufung sind eigene, vorläufige Annahmen. KYDON-Regel, nicht wissenschaftlich geprüft: Ohne eigenen Ruhepuls im Profil rechnet KYDON mit 50 Schlägen. Das verändert Belastung und Formkurve."
       },
       "weather": {
         "title": "Wetter am Renntag (freiwillig)",
@@ -2906,9 +2906,9 @@
         "text": "Bei {{lo}} bis {{hi}} Schlägen pro Minute liegt der Unterschied zwischen Anfang und zuletzt bei {{delta}} Sekunden pro km."
       },
       "steady": {
-        "lead": "Du bleibst",
-        "accent": "dran",
-        "text": "In {{hits}} der letzten 6 Wochen hast du dein Wochenziel erreicht. Nichts sticht heraus — das ist hier ein gutes Zeichen."
+        "lead": "Gerade",
+        "accent": "kein Hinweis",
+        "text": "In {{hits}} der letzten 6 abgeschlossenen Wochen bist du mindestens dreimal gelaufen. Kein Hinweis ist keine Entwarnung."
       },
       "num": {
         "easyAboveZ3": "über Zone 2",
@@ -2926,7 +2926,7 @@
         "deltaPace": "Unterschied",
         "runsInBand": "Läufe im Band",
         "vdot": "VDOT",
-        "weeksHit": "Wochen erreicht",
+        "weeksHit": "Wochen mit 3+ Läufen",
         "activeDays": "aktive Tage",
         "runs": "Läufe"
       }
@@ -2946,7 +2946,7 @@
       },
       "consistency": {
         "title": "Beständigkeit",
-        "text": "{{hits}} von 6 Wochen erreicht."
+        "text": "{{hits}} von 6 Wochen mit mindestens drei Läufen."
       },
       "habit": {
         "title": "Frühlauf-Anteil",
@@ -2954,7 +2954,7 @@
       },
       "gear": {
         "title": "Schuh im Einsatz",
-        "text": "{{name}} hat {{km}} km. Ab etwa 600 bis 800 km lohnt ein Blick auf den Zustand."
+        "text": "{{name}} hat {{km}} erfasste km. KYDON-Regel, nicht wissenschaftlich geprüft: Ab 600 km lohnt ein Blick auf den Zustand. Die Zahl allein ist kein Grund für neue Schuhe."
       }
     },
     "fileError": {

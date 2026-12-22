@@ -471,6 +471,8 @@ const decisionReviewDue: InsightRule = {
  * eine neue `version` — so bleibt nachvollziehbar, welche Fassung einen
  * Hinweis erzeugt hat.
  */
+// Zeitfenster und Mindestzahlen der Auslöser sind KYDON-Regeln, nicht aus der Literatur.
+// Ein Rückgang zählt nur jenseits der Nachweisgrenze (change.ts).
 export const INSIGHT_RULES: InsightRule[] = [
   addProfileData,
   measureMissingAxis,

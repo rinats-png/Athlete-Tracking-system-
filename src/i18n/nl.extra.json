@@ -1709,7 +1709,7 @@
     "doneWhy": "Bevestigde aandachtspunten waarvan de bevinding nog bestaat. Na de rustperiode worden ze opnieuw beoordeeld.",
     "suppressed_one": "{{count}} verborgen aandachtspunt rust op dit moment.",
     "suppressed_other": "{{count}} verborgen aandachtspunten rusten op dit moment.",
-    "noAdvice": "Een aandachtspunt is een aanleiding om te kijken, geen instructie en geen diagnose. Of en wat er moet veranderen, beslist een mens.",
+    "noAdvice": "Een aandachtspunt is een aanleiding om te kijken, geen instructie en geen diagnose. Of en wat er moet veranderen, beslist een mens. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft zelf gekozen bij hoeveel waarden en dagen een aandachtspunt verschijnt. Geen aandachtspunt betekent niet dat alles in orde is.",
     "summaryTitle_one": "{{count}} aandachtspunt",
     "summaryTitle_other": "{{count}} aandachtspunten",
     "summaryNew_one": "{{count}} daarvan nieuw",
@@ -2767,7 +2767,7 @@
         "fitness": "Fitheid",
         "fatigue": "Vermoeidheid",
         "ramp": "Verschil 7 dagen",
-        "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat.",
+        "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft de grenzen van de woorden zelf gekozen. “Fris” betekent alleen minder belasting dan ervoor en is geen vrijgave.",
         "estimated": "Bij {{n}} sessies zonder hartslag is de belasting geschat."
       },
       "year": {
@@ -2781,11 +2781,11 @@
       },
       "week": {
         "title": "Weekomvang",
-        "sub": "Kilometers per week en hoe vaak je je weekdoel haalt",
+        "sub": "Kilometers per week en weken met minstens drie loopjes",
         "noGoal": "Nog geen weekdoel af te leiden",
-        "ringsAlt": "Deze week {{week}} procent van het doel, {{hits}} van 6 weken gehaald",
+        "ringsAlt": "Deze week {{week}} procent van het kilometerdoel, {{hits}} van 6 weken met minstens drie loopjes",
         "ringWeek": "Deze week",
-        "ringConsistency": "Laatste 6 weken",
+        "ringConsistency": "Laatste 6 weken met 3+ loopjes",
         "derived": "Het doel is afgeleid van je laatste weken, niet vooraf ingesteld.",
         "w12": "12 weken",
         "w26": "26 weken",
@@ -2799,7 +2799,7 @@
         "sub": "Uit je sterkste loop: VDOT {{vdot}} ({{km}} km op {{date}})",
         "half": "Halve marathon",
         "marathon": "Marathon",
-        "easy": "Rustig tempo: {{fast}} tot {{slow}} per km",
+        "easy": "KYDON-regel, niet wetenschappelijk getoetst: rustig betekent hier niet sneller dan {{fast}} per km. Voelt het niet rustig, loop dan langzamer.",
         "target": "Doelafstand",
         "outlook": {
           "ambitious": "Ambitieus",
@@ -2844,7 +2844,7 @@
       },
       "shoes": {
         "title": "Schoenen",
-        "sub": "Kilometers per paar — de streep markeert 700 km"
+        "sub": "Kilometers per paar. KYDON-regel, niet wetenschappelijk getoetst: vanaf 600 km in kleur gemarkeerd."
       },
       "data": {
         "title": "Gegevens en aannames",
@@ -2854,7 +2854,7 @@
         "noHr": "Sessies zonder hartslag",
         "assumed": "aangenomen",
         "none": "niet af te leiden",
-        "formula": "Formules: VDOT volgens Daniels en Gilbert, wedstrijdtijden volgens Riegel, vorm volgens Banister. Drempelhartslag, belasting zonder hartslag en indeling van loopjes zijn eigen, voorlopige aannames."
+        "formula": "Formules: VDOT volgens Daniels en Gilbert, wedstrijdtijden volgens Riegel, vorm volgens Banister. Drempelhartslag, belasting zonder hartslag en indeling van loopjes zijn eigen, voorlopige aannames. KYDON-regel, niet wetenschappelijk getoetst: zonder je eigen rusthartslag in het profiel rekent KYDON met 50 slagen. Dat verandert belasting en vormcurve."
       },
       "weather": {
         "title": "Weer op wedstrijddag (vrijwillig)",
@@ -2906,9 +2906,9 @@
         "text": "Bij {{lo}} tot {{hi}} slagen per minuut is het verschil tussen begin en recent {{delta}} seconden per km."
       },
       "steady": {
-        "lead": "Je blijft",
-        "accent": "erbij",
-        "text": "In {{hits}} van de laatste 6 weken haalde je je weekdoel. Niets valt op — hier is dat een goed teken."
+        "lead": "Nu",
+        "accent": "geen aandachtspunt",
+        "text": "In {{hits}} van de laatste 6 afgeronde weken heb je minstens drie keer gelopen. Geen aandachtspunt betekent niet dat alles in orde is."
       },
       "num": {
         "easyAboveZ3": "boven zone 2",
@@ -2926,7 +2926,7 @@
         "deltaPace": "verschil",
         "runsInBand": "loopjes in de band",
         "vdot": "VDOT",
-        "weeksHit": "weken gehaald",
+        "weeksHit": "Weken met 3+ loopjes",
         "activeDays": "actieve dagen",
         "runs": "loopjes"
       }
@@ -2946,7 +2946,7 @@
       },
       "consistency": {
         "title": "Regelmaat",
-        "text": "{{hits}} van 6 weken gehaald."
+        "text": "{{hits}} van 6 weken met minstens drie loopjes."
       },
       "habit": {
         "title": "Aandeel vroege loopjes",
@@ -2954,7 +2954,7 @@
       },
       "gear": {
         "title": "Schoen in gebruik",
-        "text": "{{name}} heeft {{km}} km. Vanaf ongeveer 600 tot 800 km is het verstandig de staat te bekijken."
+        "text": "{{name}} heeft {{km}} geregistreerde km. KYDON-regel, niet wetenschappelijk getoetst: vanaf 600 km loont het de staat te bekijken. Het getal alleen is geen reden voor nieuwe schoenen."
       }
     },
     "fileError": {

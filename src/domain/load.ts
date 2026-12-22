@@ -85,6 +85,8 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     weeks.push({ end, ...w })
   }
 
+  // KYDON-Festlegung, nicht aus Foster: Mindestzahl erfasster Tage (3 je Woche, 2 von 4 Vorwochen,
+  // 5 für die Monotonie). Darunter wird nichts gerechnet, damit Lücken nicht als Ruhe zählen.
   const thisWeek = weeks[11]
   const prevWeek = weeks[10]
   const changeValue = prevWeek.load > 0 && prevWeek.daysWithEntry >= 3 ? ((thisWeek.load - prevWeek.load) / prevWeek.load) * 100 : null
@@ -132,6 +134,8 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
 
   return {
     today,
+    // KYDON-Festlegung der Anzeige: Summen erst ab 3/10/30 erfassten Tagen (7/28/90 Tage),
+    // 80 % als Ziel für volle Belastbarkeit. Keine Literaturwerte.
     load7: sum(7, 3),
     load28: sum(28, 10),
     load90: sum(90, 30),

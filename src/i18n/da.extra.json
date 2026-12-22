@@ -1709,7 +1709,7 @@
     "doneWhy": "Bekræftede bemærkninger, hvis fund stadig består. Efter hvileperioden vurderes de på ny.",
     "suppressed_one": "{{count}} skjult bemærkning hviler lige nu.",
     "suppressed_other": "{{count}} skjulte bemærkninger hviler lige nu.",
-    "noAdvice": "En bemærkning er en anledning til at se efter, ikke en anvisning og ikke en diagnose. Om og hvad der skal ændres, afgør et menneske.",
+    "noAdvice": "En bemærkning er en anledning til at se efter, ikke en anvisning og ikke en diagnose. Om og hvad der skal ændres, afgør et menneske. KYDON-regel, ikke videnskabeligt afprøvet: KYDON har selv valgt, hvor mange værdier og dage der skal til, før en bemærkning vises. Ingen bemærkning er ikke en friseddel.",
     "summaryTitle_one": "{{count}} bemærkning",
     "summaryTitle_other": "{{count}} bemærkninger",
     "summaryNew_one": "{{count}} af dem ny",
@@ -2767,7 +2767,7 @@
         "fitness": "Kondition",
         "fatigue": "Træthed",
         "ramp": "Ændring 7 dage",
-        "note": "Form = kondition minus træthed (Banister, 42 og 7 dage). Belastning er varighed gange pulsandel i anden.",
+        "note": "Form = kondition minus træthed (Banister, 42 og 7 dage). Belastning er varighed gange pulsandel i anden. KYDON-regel, ikke videnskabeligt afprøvet: KYDON har selv valgt grænserne for ordene. ”Udhvilet” betyder kun mindre belastning end før og er ikke en tilladelse.",
         "estimated": "For {{n}} pas uden puls er belastningen anslået."
       },
       "year": {
@@ -2781,11 +2781,11 @@
       },
       "week": {
         "title": "Ugevolumen",
-        "sub": "Kilometer pr. uge og hvor ofte du når dit ugemål",
+        "sub": "Kilometer pr. uge og uger med mindst tre løbeture",
         "noGoal": "Intet ugemål kan udledes endnu",
-        "ringsAlt": "Denne uge {{week}} procent af målet, {{hits}} af 6 uger nået",
+        "ringsAlt": "Denne uge {{week}} procent af kilometermålet, {{hits}} af 6 uger med mindst tre løbeture",
         "ringWeek": "Denne uge",
-        "ringConsistency": "Seneste 6 uger",
+        "ringConsistency": "Seneste 6 uger med 3+ løbeture",
         "derived": "Målet er udledt af dine seneste uger, ikke forudindstillet.",
         "w12": "12 uger",
         "w26": "26 uger",
@@ -2799,7 +2799,7 @@
         "sub": "Ud fra din stærkeste tur: VDOT {{vdot}} ({{km}} km den {{date}})",
         "half": "Halvmaraton",
         "marathon": "Maraton",
-        "easy": "Roligt tempo: {{fast}} til {{slow}} pr. km",
+        "easy": "KYDON-regel, ikke videnskabeligt afprøvet: roligt betyder her ikke hurtigere end {{fast}} pr. km. Føles det ikke roligt, så løb langsommere.",
         "target": "Måldistance",
         "outlook": {
           "ambitious": "Ambitiøst",
@@ -2844,7 +2844,7 @@
       },
       "shoes": {
         "title": "Sko",
-        "sub": "Kilometer pr. par — stregen markerer 700 km"
+        "sub": "Kilometer pr. par. KYDON-regel, ikke videnskabeligt afprøvet: farvemarkeret fra 600 km."
       },
       "data": {
         "title": "Data og antagelser",
@@ -2854,7 +2854,7 @@
         "noHr": "Pas uden puls",
         "assumed": "antaget",
         "none": "kan ikke udledes",
-        "formula": "Formler: VDOT efter Daniels og Gilbert, løbstider efter Riegel, form efter Banister. Tærskelpuls, belastning uden puls og inddeling af ture er egne, foreløbige antagelser."
+        "formula": "Formler: VDOT efter Daniels og Gilbert, løbstider efter Riegel, form efter Banister. Tærskelpuls, belastning uden puls og inddeling af ture er egne, foreløbige antagelser. KYDON-regel, ikke videnskabeligt afprøvet: uden din egen hvilepuls i profilen regner KYDON med 50 slag. Det ændrer belastning og formkurve."
       },
       "weather": {
         "title": "Vejr på løbsdagen (frivilligt)",
@@ -2906,9 +2906,9 @@
         "text": "Ved {{lo}} til {{hi}} slag i minuttet er forskellen mellem begyndelsen og det seneste {{delta}} sekunder pr. km."
       },
       "steady": {
-        "lead": "Du bliver",
-        "accent": "ved",
-        "text": "Du nåede dit ugemål i {{hits}} af de seneste 6 uger. Intet stikker ud — her er det et godt tegn."
+        "lead": "Lige nu",
+        "accent": "ingen bemærkning",
+        "text": "I {{hits}} af de seneste 6 afsluttede uger har du løbet mindst tre gange. Ingen bemærkning er ikke en friseddel."
       },
       "num": {
         "easyAboveZ3": "over zone 2",
@@ -2926,7 +2926,7 @@
         "deltaPace": "forskel",
         "runsInBand": "ture i båndet",
         "vdot": "VDOT",
-        "weeksHit": "uger nået",
+        "weeksHit": "Uger med 3+ løbeture",
         "activeDays": "aktive dage",
         "runs": "ture"
       }
@@ -2946,7 +2946,7 @@
       },
       "consistency": {
         "title": "Jævnhed",
-        "text": "{{hits}} af 6 uger nået."
+        "text": "{{hits}} af 6 uger med mindst tre løbeture."
       },
       "habit": {
         "title": "Andel tidlige ture",
@@ -2954,7 +2954,7 @@
       },
       "gear": {
         "title": "Sko i brug",
-        "text": "{{name}} har {{km}} km. Fra omkring 600 til 800 km kan det betale sig at tjekke stand."
+        "text": "{{name}} har {{km}} registrerede km. KYDON-regel, ikke videnskabeligt afprøvet: fra 600 km kan det betale sig at se på standen. Tallet alene er ingen grund til nye sko."
       }
     },
     "fileError": {
