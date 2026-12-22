@@ -1019,6 +1019,8 @@
     },
     "trendInsufficientHint": "Une droite de régression est calculée à partir de trois mesures. Deux points font toujours une droite parfaite — ce n'est pas une tendance.",
     "trendUnclearHint": "Il faut au moins cinq mesures à des jours différents pour conclure. D'ici là, il n'y a ici qu'une direction provisoire.",
+    "sinceBaseline": "Depuis le début",
+    "sinceBaselineHint": "La première mesure comparable de chaque test face à la plus récente.",
     "trendBasis": "{{points}} mesures, {{days}} jours, R² {{r2}}",
     "compareAssessments": "Comparer deux sessions",
     "compareHint": "Sessions closes seulement. Les tests présents dans une seule des deux sont signalés, pas écartés.",
