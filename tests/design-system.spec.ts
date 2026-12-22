@@ -226,9 +226,8 @@ test.describe('Schwebende Navigation', () => {
 
     const buttons = nav!.getByRole('button')
     await expect(buttons).toHaveCount(4)
-    const plan = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
     const names = await buttons.evaluateAll((els) => els.map((el) => (el.getAttribute('aria-label') ?? el.textContent ?? '').replace(/\u00ad/g, '')))
-    expect(names).toEqual(['Übersicht', 'Messen', 'Leistungsprofil', plan ? 'Entwickeln' : 'Profil'])
+    expect(names).toEqual(['Übersicht', 'Messen', 'Leistungsprofil', 'Entwickeln'])
     // Treffflächen mindestens 44 px und überlappungsfrei.
     const boxes = await buttons.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.right, r.width, r.height] }))
     for (const [, , w, h] of boxes) expect(Math.min(w, h)).toBeGreaterThanOrEqual(43.5)

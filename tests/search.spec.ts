@@ -131,7 +131,7 @@ test.describe('Suche: Fachlogik', () => {
 /**
  * Die Einheiten der Bibliothek erscheinen nur, wenn der Bau den
  * Trainingsbereich zeigt (`VITE_TRAINING_PLAN=preview`, wie in der
- * Auslieferung). Ohne Schalter findet die Suche Tests und Sportarten und
+ * Auslieferung). Ohne Schalter findet die Suche Tests, Sportarten und Übungen und
  * zeigt keine Einheiten — auch das wird geprüft.
  */
 const PLAN_ON = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
@@ -185,7 +185,7 @@ test.describe('Suche: Bildschirm', () => {
     await expect(page.getByTestId('search-input')).toBeVisible()
   })
 
-  test('Ohne Trainingsbereich: Tests und Sportarten ja, Einheiten nein', async ({ page }) => {
+  test('Ohne Plan-Schalter: Tests, Sportarten und Übungen ja, Einheiten nein', async ({ page }) => {
     test.skip(PLAN_ON, 'nur im Bau ohne Trainingsbereich')
     await openDemo(page)
     await page.goto('/suche?q=Cooper', { waitUntil: 'domcontentloaded' })
@@ -193,5 +193,8 @@ test.describe('Suche: Bildschirm', () => {
     await page.getByTestId('search-input').fill('norwegian 4x4')
     await expect(page.getByTestId('search-group-session')).toHaveCount(0)
     await expect(page.getByTestId('search-none')).toBeVisible()
+    await page.getByTestId('search-input').fill('Kniebeuge')
+    await expect(page.getByTestId('search-group-exercise')).toBeVisible()
+    await expect(page.getByTestId('search-group-plan')).toHaveCount(0)
   })
 })

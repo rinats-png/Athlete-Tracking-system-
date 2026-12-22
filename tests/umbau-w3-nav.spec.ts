@@ -10,10 +10,9 @@ import type { StoredAssessment, StoredResult } from '../src/lib/store/localStore
 
 /** Umbau W3-N: Navigation, Übersicht (Diagnostik zuerst), Suche. Akzeptanz 1–5. */
 
-const PLAN_ON = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
 const LANGS = ['de', 'en', 'es', 'fr', 'nl', 'da', 'nb', 'sv'] as const
 const WIDTHS = [320, 360, 375, 390, 412, 430, 768, 1280]
-const TABS = ['athleteToday', 'athleteTest', 'athletePerformance', ...(PLAN_ON ? ['athletePlan'] : [])]
+const TABS = ['athleteToday', 'athleteTest', 'athletePerformance', 'athletePlan']
 const plain = (s: string) => s.replace(/­/g, '')
 
 const DAY = 86_400_000
@@ -209,7 +208,7 @@ test.describe('Bildschirm: Reiter', () => {
         if (!wide) {
           // Nur die vier Bereiche (17B); die Schnellaktionen stehen im Kopf.
           await expect(bar.getByRole('button')).toHaveCount(4)
-          const profile = PLAN_ON ? page.getByTestId('header-profile') : page.getByTestId('dock-dockProfile')
+          const profile = page.getByTestId('header-profile')
           const box = (await profile.boundingBox())!
           expect(Math.min(box.width, box.height), `${width}px Profil`).toBeGreaterThanOrEqual(44)
         } else {
@@ -226,14 +225,15 @@ test.describe('Bildschirm: Reiter', () => {
     test.setTimeout(90_000)
     await openDemo(page)
     const current = () => page.evaluate(() => [...document.querySelectorAll('[aria-current="page"][data-testid]')].filter((e) => e.checkVisibility()).map((e) => e.getAttribute('data-testid')))
-    const profile = PLAN_ON ? 'header-profile' : 'dock-dockProfile'
+    const profile = 'header-profile'
     for (const [path, tab] of [
       ['/', 'dock-athleteToday'],
       ['/diagnostik', 'dock-athleteTest'],
       ['/tests/grip_strength', 'dock-athleteTest'],
       ['/verlauf', 'dock-athletePerformance'],
       ['/bericht', 'dock-athletePerformance'],
-      ...(PLAN_ON ? [['/plan', 'dock-athletePlan'], ['/training', 'dock-athletePlan']] : []),
+      ['/plan', 'dock-athletePlan'],
+      ['/training', 'dock-athletePlan'],
       ['/fuel', profile],
       ['/tagebuch', profile],
     ]) {
@@ -316,10 +316,7 @@ test.describe('Bildschirm: Übersicht', () => {
       await expect(page.getByTestId('quick-starts')).toBeVisible()
       const hrefs = await page.evaluate(() => [...new Set([...document.querySelectorAll('main a[href^="/"]')].map((a) => a.getAttribute('href')!))])
       expect(hrefs.length).toBeGreaterThan(3)
-      if (!PLAN_ON) {
-        await expect(page.getByTestId('dock-athletePlan')).toHaveCount(0)
-        expect(hrefs.filter((h) => h === '/plan')).toEqual([])
-      }
+      await expect(page.getByTestId('dock-athletePlan')).toBeVisible()
       for (const href of hrefs) {
         await page.goto(href, { waitUntil: 'domcontentloaded' })
         await expect(page.locator('main h1, main h2, [data-testid="free-player"]').first(), href).toBeVisible()
