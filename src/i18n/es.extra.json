@@ -2743,7 +2743,7 @@
         "evidenced": "Respaldado por tus datos",
         "hint": "Un indicio, no un diagnóstico"
       },
-      "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico.",
+      "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico. Regla de KYDON, sin revisión científica: KYDON solo señala un salto de volumen a partir de 30 km semanales y un aumento de más del 30 %. Por debajo no hay aviso.",
       "period": "Periodo",
       "sourceNote": "Todos los valores se calculan con tus sesiones importadas en este dispositivo.",
       "form": {
@@ -2878,22 +2878,22 @@
       "easy_too_hard": {
         "lead": "Tus salidas suaves",
         "accent": "no son suaves",
-        "text": "{{above}} de {{total}} salidas suaves estuvieron por encima de la zona 2, es decir, desde {{zone3}} pulsaciones por minuto. Lo que parece suave suele ser ya el rango medio."
+        "text": "{{above}} de {{total}} salidas suaves estuvieron por encima de la zona 2, es decir, desde {{zone3}} pulsaciones por minuto. Regla de KYDON, sin revisión científica: KYDON estima qué es suave a partir del ritmo, la distancia y el nombre."
       },
       "volume_jump": {
         "lead": "Tu volumen ha",
         "accent": "dado un salto",
-        "text": "La última semana superó en un {{pct}} por ciento la media anterior: {{km}} km. Muchos corredores notan los saltos grandes antes de que el cuerpo se adapte."
+        "text": "La última semana superó en un {{pct}} por ciento la media anterior: {{km}} km. Regla de KYDON, sin revisión científica: Tras un salto así, presta más atención a las molestias."
       },
       "hard_too_hard": {
         "lead": "Las sesiones duras están",
         "accent": "en el umbral",
-        "text": "{{above}} de {{total}} sesiones duras alcanzaron la frecuencia cardiaca de umbral de {{thr}} pulsaciones — mucho estímulo con poca recuperación entre ellas."
+        "text": "{{above}} de {{total}} sesiones duras alcanzaron la frecuencia cardiaca de umbral de {{thr}} pulsaciones. Regla de KYDON, sin revisión científica: Aviso a partir de 3 sesiones duras en 12 semanas, si al menos la mitad llegó tan alto."
       },
       "overload": {
         "lead": "Estás",
         "accent": "muy cargado",
-        "text": "La forma está en {{form}}: la fatiga de los últimos días supera claramente tu fitness. Un valor descriptivo, no un veredicto."
+        "text": "La forma está en {{form}}: la fatiga de los últimos días supera claramente tu fitness. Un valor descriptivo, no un veredicto. Regla de KYDON, sin revisión científica: Aviso con una forma por debajo de −25."
       },
       "progress": {
         "lead": "Tu ritmo con la misma frecuencia cardiaca",

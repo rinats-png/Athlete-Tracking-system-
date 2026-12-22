@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { formulaFor } from '../src/domain/formulaRegistry'
 import { openDemo } from './helpers'
 import { computeRunMetrics, shiftDay } from '../src/domain/runMetrics'
 import { findFinding, findInsights } from '../src/domain/runFinding'
@@ -144,4 +146,48 @@ test('Anzeige: Gerät leeren entfernt die Anzeige wieder', async ({ page }) => {
   await page.getByTestId('runs-clear').click()
   await page.getByTestId('runs-clear-confirm').click()
   await expect(page.getByTestId('runs-dashboard')).toHaveCount(0)
+})
+
+/** Vorschläge 11 und 12: Schutzhinweise zuerst, eigene Grenzen sind keine Belege. */
+test.describe('Befund: Rangfolge und Einstufung', () => {
+  /** 16 ruhige Wochen, dann fünf harte Läufe über der Schwelle in sechs Tagen. */
+  function overloaded(name: string, avgHr: number): StoredActivity[] {
+    const acts = steadyBlock()
+    const start = shiftDay('2026-06-01', 16 * 7)
+    for (let d = 0; d < 6; d++) acts.push(act(shiftDay(start, d), { km: 16, min: 96, avgHr, name }))
+    // Ein schneller Wettkampf setzt Schwellenpuls und Zonen; sonst gälte jeder Lauf als Rennen.
+    acts.push(act('2026-07-05', { km: 10, min: 35, avgHr: 176, name: 'Wettkampf' }))
+    return acts
+  }
+
+  test('«stark belastet» wird nicht von harten oder lockeren Läufen verdeckt', () => {
+    for (const [name, hr] of [['Intervalle', 176], ['Lockerer Lauf', 172]] as const) {
+      const m = computeRunMetrics(overloaded(name, hr))!
+      expect(m.form!.value, name).toBeLessThan(-25)
+      // Der verdeckende Befund träfe ohne die Reihenfolge ebenfalls zu.
+      const i = m.intensity
+      if (name === 'Intervalle') expect(i.hardAtOrAboveThreshold / i.hardSessions12w).toBeGreaterThanOrEqual(0.5)
+      else expect(i.easyAboveZ3 / i.easyRuns12w.length).toBeGreaterThanOrEqual(0.1)
+      expect(findFinding({ ...m, jump: null }).kind, name).toBe('overload')
+    }
+  })
+
+  test('Umfangssprung und «stark belastet» sind Hinweise, keine Belege', () => {
+    const m = computeRunMetrics(overloaded('Intervalle', 176))!
+    expect(findFinding(m).basis).toBe('hint')
+    expect(findFinding({ ...m, jump: null }).basis).toBe('hint')
+    const reg = formulaFor('run_volume_jump')!
+    expect(reg.source).toBe('provisional')
+    expect(reg.reference).toBeNull()
+    expect(reg.note).toContain('Nielsen')
+  })
+
+  test('die Texte behaupten nichts Ungerechnetes und nennen die KYDON-Regel', () => {
+    const de = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf-8')).runs
+    expect(de.finding.hard_too_hard.text).not.toContain('wenig Erholung')
+    expect(de.finding.volume_jump.text).not.toContain('vielen Läufern')
+    expect(de.finding.easy_too_hard.text).not.toContain('Wer locker meint')
+    for (const k of ['hard_too_hard', 'volume_jump', 'easy_too_hard', 'overload']) expect(de.finding[k].text, k).toContain('KYDON-Regel')
+    expect(de.dash.findingNote).toContain('30 Wochenkilometern')
+  })
 })
