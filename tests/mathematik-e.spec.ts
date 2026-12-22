@@ -82,8 +82,12 @@ test('E-03 Satzform anwenden: Erledigtes bleibt, Rest der Form, hÃ¶chstens 20 SÃ
     ]
     const out = applyFormat(rows, f.id, f.steps)
     const rest = f.steps.slice(did % f.steps.length)
-    const expectedLen = Math.min(20, warm + did + rest.length)
-    expect(out.length, `${f.id} ${did}`).toBe(expectedLen)
+    // Ganz oder gar nicht: passt der Rest der Form nicht unter 20 Zeilen, bleibt alles stehen.
+    if (warm + did + rest.length > 20) {
+      expect(out, `${f.id} ${did}`).toBe(rows)
+      continue
+    }
+    expect(out.length, `${f.id} ${did}`).toBe(warm + did + rest.length)
     out.slice(0, warm + did).forEach((row, i) => expect(row).toBe(rows[i]))
     out.slice(warm + did).forEach((row, i) => {
       const s = rest[i]
