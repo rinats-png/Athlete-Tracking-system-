@@ -7,7 +7,7 @@ import type { StoredResult } from '../src/lib/store/localStore'
 import { revisedVersionOf } from '../src/domain/protocolRevision'
 
 /**
- * Die Ergänzungen aus der erweiterten Quelltabelle.
+ * Referenzen nach Altersklasse, eigene Stützstellen und die Tests dazu.
  *
  * Geprüft wird nicht, dass die Zahlen dastehen — das sagt die Datei selbst.
  * Geprüft wird, was aus ihnen FOLGT: dass eine Sechzehnjährige an ihrer
@@ -98,13 +98,13 @@ test.describe('SJFT nach Altersklasse', () => {
 })
 
 test.describe('Klassifikationen für vorhandene Tests', () => {
-  test('die Cooper-Originalnormen stufen nach Alter', () => {
-    const [young] = compareToReferences('cooper_12min', 'distanceM', 2200, 'higher_is_better', 'male', 25, null)
-    const [older] = compareToReferences('cooper_12min', 'distanceM', 2200, 'higher_is_better', 'male', 45, null)
-    // Dieselben 2200 m: mit 25 Jahren Durchschnitt, mit 45 überdurchschnittlich.
-    // Die Originaltabelle staffelt nach Dekade, und das ist der ganze Punkt.
-    expect(young.band?.label.de).toBe('Durchschnittlich')
-    expect(older.band?.label.de).toBe('Überdurchschnittlich')
+  test('die Cooper-Stufen sind zurückgezogen — die Distanz bleibt ohne Fremdvergleich', () => {
+    for (const age of [25, 45]) {
+      expect(compareToReferences('cooper_12min', 'distanceM', 2200, 'higher_is_better', 'male', age, null)).toEqual([])
+    }
+    const rating = rateResult(result('cooper_12min', { distanceM: 2200 }), context([]))
+    expect(rating.level).toBeNull()
+    expect(rating.gap).toBe('reference_withdrawn')
   })
 
   test('der SWFT hat keinen Fremdvergleich — die Quelle wirft auf eine Puppe', () => {
@@ -208,12 +208,14 @@ test.describe('Neue Tests', () => {
   })
 
   test('die Griffausdauer am Anzug ist ein eigener Test, nicht eine Variante des Hangs', () => {
-    // Beide messen Sekunden, aber gegen verschiedene Referenzen: der eine an
-    // der Stange, der andere am Stoff.
-    const gi = compareToReferences('gi_grip_hang', 'durationSeconds', 45, 'higher_is_better', 'male', 25, 'bjj')
-    const bar = compareToReferences('grip_hang_time', 'durationSeconds', 45, 'higher_is_better', 'male', 25, 'bjj')
-    expect(gi.length).toBeGreaterThan(0)
-    expect(gi.some((c) => bar.some((b) => b.entry === c.entry))).toBe(false)
+    expect(getTest('gi_grip_hang')).toBeTruthy()
+    expect(getTest('grip_hang_time')).toBeTruthy()
+    // Beide messen Sekunden, aber am Anzug und an der Stange. Bis es für den
+    // Griff eine geprüfte Referenz gibt, vergleicht keiner von beiden — und
+    // keiner leiht sich die des anderen.
+    for (const slug of ['gi_grip_hang', 'grip_hang_time']) {
+      expect(compareToReferences(slug, 'durationSeconds', 45, 'higher_is_better', 'male', 25, 'bjj'), slug).toEqual([])
+    }
   })
 
   test('jeder neue Test steht bei mindestens einer Sportart', async () => {

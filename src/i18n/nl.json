@@ -1001,6 +1001,7 @@
       "orientation_only": "De bron meet volgens een ander protocol dan de app. Het percentiel staat er daarom alleen ter oriëntatie, met een opmerking over het protocol — een niveau volgt daar niet uit.",
       "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
       "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",
+      "reference_withdrawn": "De eerdere vergelijkingswaarde voor deze test is ingetrokken: de controle van de bron bevestigde die niet voor deze groep. De waarde blijft vergelijkbaar met jezelf.",
       "old_protocol": "Gemeten volgens een eerdere instructie — geen beoordeling ten opzichte van referentiewaarden."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",

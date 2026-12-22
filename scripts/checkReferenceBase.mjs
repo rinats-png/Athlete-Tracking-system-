@@ -4,10 +4,11 @@
  *
  *   node scripts/checkReferenceBase.mjs
  */
-import { pruefeReferenzbasis } from '../src/data/referenceBase/check.ts'
+import { pruefeReferenzbasis, pruefeZurueckgezogen } from '../src/data/referenceBase/check.ts'
 import { REFERENZBASIS } from '../src/data/referenceBase/index.ts'
+import { WITHDRAWN_REFERENCES } from '../src/data/referencesWithdrawn.ts'
 
-const fehler = pruefeReferenzbasis(REFERENZBASIS)
+const fehler = [...pruefeReferenzbasis(REFERENZBASIS), ...pruefeZurueckgezogen(WITHDRAWN_REFERENCES, REFERENZBASIS)]
 if (fehler.length) {
   console.error(`Referenzbasis: ${fehler.length} Befund(e)`)
   for (const f of fehler) console.error(`  ${f}`)
@@ -15,5 +16,6 @@ if (fehler.length) {
 }
 console.log(
   `Referenzbasis ${REFERENZBASIS.version}: ${REFERENZBASIS.eintraege.length} Einträge, ` +
-    `${REFERENZBASIS.fundstellen.length} Fundstellen, ohne Befund`,
+    `${REFERENZBASIS.fundstellen.length} Fundstellen, ` +
+    `${WITHDRAWN_REFERENCES.length} zurückgezogene Vergleichswerte, ohne Befund`,
 )

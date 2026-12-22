@@ -1001,6 +1001,7 @@
       "orientation_only": "Kilden måler etter en annen protokoll enn appen. Persentilen vises derfor bare til orientering, med en merknad om protokollen — den gir ikke et nivå.",
       "comparison_locked": "Det finnes en publisert norm for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
       "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv.",
+      "reference_withdrawn": "Den tidligere sammenligningsverdien for denne testen er trukket tilbake: gjennomgangen av kilden bekreftet den ikke for denne gruppen. Verdien forblir sammenlignbar med deg selv.",
       "old_protocol": "Målt etter en tidligere instruksjon — ingen vurdering mot referanseverdier."
     },
     "basisPercentile": "fra persentil {{percentile}} mot {{group}}",

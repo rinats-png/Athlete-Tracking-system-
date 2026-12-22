@@ -1001,6 +1001,7 @@
       "orientation_only": "Die Quelle misst nach einem anderen Protokoll als die App. Ihr Perzentil steht deshalb nur zur Orientierung da, mit Hinweis zum Protokoll — eine Stufe ergibt sich daraus nicht.",
       "comparison_locked": "Für diesen Test gibt es eine publizierte Norm, aber ihr Protokoll weicht von dem der App ab — ein Vergleich wäre nicht zulässig. Der Wert bleibt vergleichbar mit dir selbst.",
       "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst.",
+      "reference_withdrawn": "Der frühere Vergleichswert für diesen Test ist zurückgezogen: Die Prüfung der Quelle hat ihn für diese Gruppe nicht bestätigt. Der Wert bleibt vergleichbar mit dir selbst.",
       "old_protocol": "Nach einer früheren Anleitung gemessen — keine Einordnung gegenüber Referenzwerten."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",

@@ -5,6 +5,7 @@ import { bodyComposition, compositionChange } from "../src/domain/bodyCompositio
 import { coverageByDimension, lookupPercentile } from "../src/domain/benchmark";
 import { rateResult } from "../src/domain/rating";
 import { emptyData } from "../src/lib/store/schema";
+import { VO2_POPULATION, withReference } from "./referenceFixture";
 import type { AthleteData, StoredResult } from "../src/lib/store/localStore";
 
 /**
@@ -101,13 +102,10 @@ test.describe("Einordnung eines Ergebnisses", () => {
     // Beim Cooper-Test ist die Primärkennzahl die Laufdistanz. Eine Suche
     // allein über die Primärkennzahl fand die Referenzen auf der daraus
     // geschätzten VO2max nie und zeigte still einen Strich.
-    //
-    // Seit den Cooper-Originalnormen von 1968 trägt die Distanz selbst eine
-    // Referenz — und weil das die passendste ist, die es für diesen Test
-    // gibt, führt sie. Die abgeleitete Kennzahl muss trotzdem gefunden
-    // werden; sie steht als zweiter Vergleich daneben. Genau das prüft
-    // dieser Fall.
-    const rating = rateResult(result(), { sex: "male", birthDate: null, disciplineIds: [] });
+    // Der Bestand hat derzeit keine VO2max-Referenz; die Suche bleibt geprüft.
+    const rating = withReference(VO2_POPULATION, () =>
+      rateResult(result(), { sex: "male", birthDate: null, disciplineIds: [] }),
+    );
     expect(rating.comparison).not.toBeNull();
     const all = [rating.comparison, ...rating.alternatives];
     expect(
@@ -120,10 +118,11 @@ test.describe("Einordnung eines Ergebnisses", () => {
   });
 
   test("eine geschlechtsneutrale Kohorte gilt auch ohne Geschlechtsangabe", () => {
-    // Für die VO2max gibt es eine Referenz über beide Geschlechter. Wer sein
-    // Geschlecht nicht angibt, bekommt deshalb trotzdem eine Antwort — nur
-    // eben aus der Gruppe, die ohne diese Angabe passt.
-    const noSex = rateResult(result({ sex: null }), { sex: null, birthDate: null, disciplineIds: [] });
+    // Gibt es eine Referenz über beide Geschlechter, bekommt auch eine Antwort,
+    // wer sein Geschlecht nicht angibt — nur eben aus dieser Gruppe.
+    const noSex = withReference(VO2_POPULATION, () =>
+      rateResult(result({ sex: null }), { sex: null, birthDate: null, disciplineIds: [] }),
+    );
     expect(noSex.level).not.toBeNull();
     expect(noSex.comparison!.entry.sex).toBe("all");
   });
@@ -139,7 +138,10 @@ test.describe("Einordnung eines Ergebnisses", () => {
   });
 
   test("jede Einordnung trägt Kohorte, Quelle und Datenqualität mit", () => {
-    const rating = rateResult(result(), { sex: "male", birthDate: null, disciplineIds: [] });
+    const rating = rateResult(
+      result({ testSlug: "grip_strength", values: { gripKg: 35 }, metrics: {}, score: 35 }),
+      { sex: "male", birthDate: null, disciplineIds: ["fencing"] },
+    );
     const entry = rating.comparison!.entry;
     expect(entry.cohortLabel.de.length).toBeGreaterThan(3);
     expect(entry.source.study.length).toBeGreaterThan(3);
@@ -148,10 +150,11 @@ test.describe("Einordnung eines Ergebnisses", () => {
 
   test("ohne geprüfte Bevölkerungsnorm gibt es keinen VO2max-Median mehr", () => {
     // Die FRIEND-Mediane (Peterman 2019) sind entfernt: zwei Dekaden belegt,
-    // vier fortgeschrieben. Was bleibt, sind benannte Kohorten mit Streuung.
+    // vier fortgeschrieben. Auch die übrigen VO2max-Kohorten sind zurückgezogen.
     const rating = rateResult(result(), { sex: "male", birthDate: null, disciplineIds: [] });
     const all = [rating.comparison, ...rating.alternatives];
     expect(all.some((c) => c?.entry.method === "median")).toBe(false);
+    expect(rating.gap).toBe("reference_withdrawn");
   });
 
   test("ohne Referenz gibt es kein Perzentil im Export", () => {
