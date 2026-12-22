@@ -5548,7 +5548,7 @@
     "boundsNote": "Leeg gelaten geldt de begrenzing zonder regel (±{{pct}}% rond de oorspronkelijke waarde). De grenzen worden met het plan opgeslagen.",
     "min": "min.",
     "max": "max.",
-    "none": "Geen wijziging mogelijk. Op de grens: {{n}} (zonder eigen instelling hoogstens 30% van het oorspronkelijke plan; onder ‘Eigen grenzen per positie’ kun je meer toestaan). Zonder bereik in de regel: {{open}}.",
+    "none": "Geen wijziging mogelijk. Op de grens: {{n}} (zonder eigen instelling omhoog hoogstens 30% boven het oorspronkelijke plan; onder ‘Eigen grenzen per positie’ kun je meer toestaan). Zonder bereik in de regel: {{open}}.",
     "preview": "{{n}} wijzigingen; {{limit}} posities blijven, omdat ze op hun grens staan.",
     "bound": {
       "rule": "bereik van regel ‘{{rule}}’ {{min}}–{{max}}, niet gecontroleerd",

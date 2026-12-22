@@ -5548,7 +5548,7 @@
     "boundsNote": "If left empty, the cap without a rule applies (±{{pct}}% around the original value). The limits are saved with the plan.",
     "min": "min",
     "max": "max",
-    "none": "No change possible. At the limit: {{n}} (without your own setting at most 30% from the original plan; under “Your own limits per item” you can allow more). Without a range in the rule: {{open}}.",
+    "none": "No change possible. At the limit: {{n}} (without your own setting upwards at most 30% above the original plan; under “Your own limits per item” you can allow more). Without a range in the rule: {{open}}.",
     "preview": "{{n}} changes; {{limit}} items stay because they are at their limit.",
     "bound": {
       "rule": "range of rule “{{rule}}” {{min}}–{{max}}, unreviewed",
