@@ -95,8 +95,8 @@ Alle Mangelfälle ohne die Kennzeichnung «erwartet rot» wiederholt und jede Fe
 
 | Nr. | Ergebnis | Belege und Mängel |
 |---|---|---|
-| A13 Gruppen bis 250 | **nicht abnahmefähig** (Mängel A13-1 bis A13-5; Nachweis fehlt: Firefox, WebKit, Trainerteam über den Server) | Zahlen bei 1, 2, 30, 249, 250, 251 stimmen in Gruppentest, Kiosk, Testtag und Bericht; 250 Werte je bei der richtigen Person, kein Doppel bei Wiederholung; Korrektur bei Gleichnamigen; 8 Sprachen bei 320 px; ohne Netz; `abnahme-gruppen` |
-| A14 Barrierefreiheit aller Seiten | **nicht abnahmefähig** (Mängel A14-1 bis A14-10, A14-12 bis A14-15; Nachweis fehlt: Firefox, WebKit, echter Bildschirmleser) | axe 2.0 bis 2.2 A/AA hell und dunkel, eigene Kontrastmessung mit Gegenprobe, Tastaturlauf über 109 Routen ohne Falle, Zoom 200 und 400 % ohne waagrechtes Rollen; `abnahme-a11y` |
+| A13 Gruppen bis 250 | **nicht abnahmefähig** (Mängel A13-2 bis A13-5, A13-1 behoben; Nachweis fehlt: Firefox, WebKit, Trainerteam über den Server) | Zahlen bei 1, 2, 30, 249, 250, 251 stimmen in Gruppentest, Kiosk, Testtag und Bericht; 250 Werte je bei der richtigen Person, kein Doppel bei Wiederholung; Korrektur bei Gleichnamigen; 8 Sprachen bei 320 px; ohne Netz; `abnahme-gruppen` |
+| A14 Barrierefreiheit aller Seiten | **nicht abnahmefähig** (Mängel A14-1 bis A14-10, A14-12 bis A14-14; Nachweis fehlt: Firefox, WebKit, echter Bildschirmleser) | axe 2.0 bis 2.2 A/AA hell und dunkel, eigene Kontrastmessung mit Gegenprobe, Tastaturlauf über 109 Routen ohne Falle, Zoom 200 und 400 % ohne waagrechtes Rollen; `abnahme-a11y` |
 
 ### Nachprüfung auf `b1946b00` (cloud/integration, 22.12., abends)
 
@@ -110,14 +110,23 @@ Eigene Prüffälle auf einem frischen Bau. Die Kennzeichnung «erwartet rot» is
 | A10-5 bis A10-8 | **behoben** |
 | A11-1, A11-3, A11-4 | **behoben** |
 | K-050-1 | **behoben**, der Rest K-050-2 ebenfalls (nachgeprüft auf `ee2c1156`) |
-| A01-1 bis A01-4, A05-4, A07-1, A08-2 bis A08-4, A08-12, A08-13, A11-2, A13-1 bis A13-5, A14-1 bis A14-10, A14-12 bis A14-15, übrige K-Mängel | **bestehen weiter** |
-| nicht erneut geprüft | A07-2, A08-5, A08-7 bis A08-11; axe, Tastatur und Zoom über alle Seiten zuletzt auf `a89c6753` |
+| A01-1 bis A01-4, A05-4, A07-1, A08-2 bis A08-4, A08-12, A08-13, A11-2, A13-1 bis A13-5, A14-1 bis A14-10, A14-12 bis A14-14, übrige K-Mängel | **bestehen weiter** |
+| A14-15 | **behoben** (`758dec8b`), nachgeprüft auf `eebf016d` |
+| nicht erneut geprüft | A07-2, A08-5, A08-7 bis A08-11 |
+| Barrierefreiheit | axe, Tastatur und Zoom über alle Seiten am 22.12. auf `eebf016d` wiederholt: 47 Fälle, 46 wie erwartet, die eine Abweichung ist die Korrektur A14-15 |
 
 **Gegenprobe:** Dieselben Prüffälle gegen Bauten des fehlerhaften Codes. Auf `a89c6753` werden die Fälle zu A02-1, A03-2 bis A03-5, A04-5, A09-1 bis A09-4, A10-4 bis A10-8, A11-1, A11-3 und A11-4 rot, auf `61e7ad20` die zu A03-1, A04-1 bis A04-3, A05-2, A08-6 und A10-1 bis A10-3. A04-2 war schon auf `a89c6753` behoben. Leer war nur A05-1.
 
+### Nachprüfung auf `eebf016d` (cloud/integration, 22.12., abends)
+
+276 von 276 Prüffällen wie erwartet (alle Pakete ausser A14 Barrierefreiheit, die auf diesem Stand nicht erneut lief). Neu **behoben**: A13-1, K-038-1; die
+Prüffälle waren am alten Code rot, geändert wurde an ihnen nur die Markierung. A02-1, A03-1 bis A03-5, A04-1 bis A04-3, A04-5, A09-1 bis A09-4,
+A10-1 bis A10-8, A11-1, A11-3 und A11-4 bleiben behoben. Alle übrigen Mängel bestehen weiter. Die Rechenwege stehen in
+[MATHEMATIK-PRUEFUNG.md](MATHEMATIK-PRUEFUNG.md).
+
 ### Abnahmefälle K-001 bis K-050 (Auftrag 05, Paket H)
 
-Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, sonst genannt. Das Forschungspaket liegt ausserhalb des Repositorys.
+Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`, Uhrfälle `eebf016d` (alle acht bei eingebautem Fehler rot); `abnahme-k-faelle`, sonst genannt. Das Forschungspaket liegt ausserhalb des Repositorys.
 «Gegenbeispiel hält» heisst: Es gibt noch keine geprüfte Vergleichsgruppe, und die App ordnet darum nichts zu. Der eigentliche Vergleich ist damit nicht geprüft.
 
 | Fall | Stand |
@@ -129,10 +138,10 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, son
 | K-027 | **Mangel K-027-1**. Eine 30-s-Fassung gibt es nicht |
 | K-030 | grün: Der Ringertest vergibt keine Stufe; die Tabelle gilt für die Puppe, die App misst am Partner |
 | K-032 | **Mangel K-032-1** |
-| K-034 | 600 s + 540 s = 1140 s grün; zusätzliche aktive Erholung noch nicht umgesetzt |
+| K-034 | 600 s + 540 s = 1140 s grün; Auslaufen als eigene Phase grün auf `eebf016d` |
 | K-036 | grün, Sperren im Browser nachgebildet, nicht am Telefon |
-| K-038 | Abbruch behält die geschafften Runden. **Mangel K-038-1**. Verpasste Minute kenntlich machen: noch nicht umgesetzt |
-| K-039 | Summe und Runden grün; aktuelle Übung getrennt aufbewahren: noch nicht umgesetzt |
+| K-038 | Abbruch behält die geschafften Runden. K-038-1 behoben auf `eebf016d`. Verpasste Minuten nennt der Abschluss, grün auf `eebf016d`; im gespeicherten Eintrag stehen sie nicht mehr |
+| K-039 | Summe, Runden und Folge der Wiederholungen grün auf `eebf016d`; die Übung, bei der abgebrochen wurde, steht nicht im Eintrag |
 | K-041 | **Mangel K-041-1** |
 | K-042 | bis 250 über A13 geprüft, ohne Netz grün, keine Nullen; Wiederanmeldung nicht geprüft |
 | K-043 | übertragen wird nichts. **Mangel K-043-1**, wartet auf eine Entscheidung des Betreibers (`docs/offen.md`) |
@@ -140,7 +149,25 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, son
 | K-048 | Altersregel grün über A02; **verletzt durch A05-1**: die Einstufung der Kindergriffkraft springt am Geburtstag |
 | K-050 | grün auf `ee2c1156`: K-050-1 und K-050-2 behoben. Eigene Gegenprobe: jede der 12 Quellen einzeln zurückgezogen, gesperrt sind genau ihre Einträge, zusammen 175 von 175; eine unlesbare Referenzdatei bricht den Lauf ab. Ohne Netz geprüft |
 | K-004, 006, 009, 013, 014, 018, 022, 033 | Gegenbeispiel hält. Bahnlänge, Lage, Wettkampfstatus und Versuchszahl erfasst die App nicht, sie kann sie also nicht einzeln nachfordern |
-| K-001 bis 003, 005, 007, 008, 011, 012, 016, 017, 019 bis 021, 023, 024, 028, 029, 035, 040, 044, 045 | noch nicht umgesetzt: Vergleichsgruppe, Test oder Funktion fehlt |
+| K-028, 035, 040 | grün auf `eebf016d` (`abnahme-k-uhr`), eigene Zahlen bis zum gespeicherten Eintrag. K-028 nur als Uhr, einen eigenen Test dafür gibt es nicht |
+| K-044, 045 | nur Rechenlogik grün (`abnahme-k-uhr`); keine Oberfläche, für Athleten also nicht umgesetzt |
+| K-001 bis 003, 005, 007, 008, 011, 012, 016, 017, 019 bis 021, 023, 024, 029 | noch nicht umgesetzt, Einordnung unten |
+
+#### Was für die nicht umgesetzten Fälle fehlt
+
+Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen ganz**. Zuständig ist nur genannt, wer in `docs/offen.md` steht.
+
+| Fall | Fehlt | Einordnung |
+|---|---|---|
+| K-001, 002, 003, 005 | Vergleichstabellen Schwimmen (Kurzbahn, nach Alter) | wartet auf Betreiber: Nutzung der ungeklärten Tabellen ist vorerst untersagt, die Lizenzanfrage liegt ungesendet bereit; freie Alternativen sucht die Sitzung Leistungsdaten |
+| K-007, 008 | Bahnlänge und Wettkampfstatus bei der Schwimmzeit, Wendenzahl je Becken | Produktlücke. Bahnlänge: Sitzung Referenzen. Wettkampfstatus: niemandem zugeteilt |
+| K-011, 012 | Vergleichstabellen Gewichtheben | wartet auf Betreiber (Rechtefrage) |
+| K-015 (Rest), 016, 017, 019 | Sprint aus kumulierten Zeiten (20 und 40 m) mit Prüfung der Reihenfolge; dazu Vergleichswerte 20–40 m | Produktlücke, niemandem zugeteilt |
+| K-020, 021 | Vergleichswerte exzentrische Adduktion mit Regel für die schwächere Seite | Datenlücke, niemandem zugeteilt |
+| K-023 | Sprintzeiten aus Andrašić 2021 mit sichtbarem Widerspruch in n | Forschung, nach Freigabe der Reihenfolge |
+| K-024 | 10-km-Tabelle Männer (Brasilien) | Datenlücke, niemandem zugeteilt |
+| K-029 | 30 s gerade Schläge als eigener Test neben den 60 s | Produktlücke, niemandem zugeteilt |
+| K-044, 045 | Oberfläche und Speicherort für den Wiedereinstieg | wartet auf Betreiber, rechtliche Prüfung und Fachperson |
 
 ### Mängel und Nachstellen
 
@@ -192,7 +219,7 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, son
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
 | A11-3 | mittel | Die eigene Export-CSV wird beim Einlesen nicht erkannt | Bericht-CSV einlesen |
 | A11-4 | mittel | Notizen gehen beim Wiedereinlesen verloren | wie A11-3 |
-| A13-1 | schwer | Voller Testtag lässt sich über «Abwesend» auf 251 bringen; beim nächsten Laden fehlt er (Quarantäne mit Hinweis und Sicherung, Messwerte bleiben). `TestDayDetailScreen.tsx:238` prüft die Grenze nicht | 251 Personen, 250 anwesend; bei der 251. zweimal «Abwesend», neu laden |
+| A13-1 | schwer | **Behoben** (`eebf016d`). Voller Testtag lässt sich über «Abwesend» auf 251 bringen; beim nächsten Laden fehlt er (Quarantäne mit Hinweis und Sicherung, Messwerte bleiben). `TestDayDetailScreen.tsx:238` prüft die Grenze nicht | 251 Personen, 250 anwesend; bei der 251. zweimal «Abwesend», neu laden |
 | A13-3 | schwer | Lange gleiche Namen bei 320 px: die unterscheidende Kennung ist abgeschnitten, Verwechslungsgefahr | 12 Personen gleichen langen Namens; Kiosk und Testtag |
 | A13-5 | mittel | Langer Name lässt den Kiosk 149 px waagrecht rollen | Kiosk, 320 px |
 | A13-4 | mittel | Heatmap, Nachweis, Wochenbericht, CSV-Zielperson ohne Suche und Sportartfilter | 30 Personen |
@@ -206,13 +233,13 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`; `abnahme-k-faelle`, son
 | A14-8, A14-9 | mittel, gering | Kontrast: Nachbarmonat 2,7:1 hell, 3,7:1 dunkel; gesperrte Stufen 4,0:1; Zeitangabe 4,45:1 hell, 4,15:1 dunkel | Kalender, Tarifseite, neue Diagnostik |
 | A14-10, A14-12 | gering | Verweise 19,5 px hoch; Liste im Neuigkeiten-Fenster ohne Tastaturzugang | Testdetails, Neuigkeiten |
 | A14-11 | gering | Tabelle im Diagnostik-Abschluss ohne Tastaturzugang. Auf `a89c6753` **nicht mehr nachstellbar** | `/diagnostik/…/abschluss` |
-| A14-15 | gering | Begründung auf der grünen Karte 4,49:1 statt 4,5:1 (hell), neu auf `a89c6753` | `/uebersicht` |
+| A14-15 | gering | Begründung auf der grünen Karte 4,49:1 statt 4,5:1 (hell), neu auf `a89c6753`, **behoben** mit `758dec8b` | `/uebersicht` |
 | K-050-1 | schwer | Der Monatslauf kann die Referenzbasis nicht lesen: `entries.generated.ts` ist seit `c83bc685` kompakt, `bestand.py:16` erwartet je Zeile JSON. Auch die Sperre nach einer Retraktion fällt aus | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 28 von 60 mit Fehler; auf `38366a70` 48 von 48 grün |
 | K-050-2 | mittel | **Behoben** (`82918b17`, 63 von 63 grün). Acht Prüffälle des Monatslaufs sind rot: `tests/test_archive.py` setzt ein Repo ohne Verzeichnis voraus, `konfig.repo` zeigt im Lauf aber auf das echte, das seit `51bbe2a2` ein `verzeichnis.json` enthält. Fehler der Prüffälle, nicht des Laufs: ohne die Datei sind alle grün. Seit `45e13c70` ruft `npm run check:monatslauf` sie auf; auch dieser Befehl ist auf `4f2df7c3` rot | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 8 von 63 rot |
 | K-041-1 | schwer | Eigenes Profil steht in Startseite, Neuzugängen, Heatmap, Vergleich und Wochenbericht; Startseite und Heatmap zählen «4 Athleten» statt 3 (Entscheidung N3: nie als Athlet) | Rolle «Beides», drei Betreute |
 | K-043-1 | schwer | Nach einfachem «Abmelden» sieht das nächste Konto Werte und ungesendete Messung der ersten Person; ein Hinweis nennt den fremden Bestand. `docs/architecture.md` §10 sagt «Abmelden leert das Gerät» | messen ohne Netz, abmelden, anderes Konto |
 | K-027-1 | mittel | Bosco 60 s wertet unmögliche Eingaben: 12 Sprünge mit 48 s Flugzeit ergeben 481 W/kg | `/tests/bosco_jump_60s` |
-| K-038-1 | mittel | Mit «Weiter» übersprungene Arbeit zählt als geschaffte Runde | Intervalluhr, Runde 1 überspringen, beenden |
+| K-038-1 | mittel | **Behoben** (`eebf016d`). Mit «Weiter» übersprungene Arbeit zählt als geschaffte Runde | Intervalluhr, Runde 1 überspringen, beenden |
 | K-010-1 | mittel | Schwimmzeit 67,43 s erscheint als «1:07» | `/tests/swim_100m` |
 | K-032-1 | mittel | Sprint-Drag-Carry: deutsch «seitliches Überkreuzlaufen», englisch «lateral shuffle» | Anleitung in beiden Sprachen |
 | K-025-1 | mittel | Einbeinsprung nimmt je Seite einen Wert; Mittel und Bestwert aus drei Versuchen sind nicht zu trennen | `/tests/single_leg_hop` |
