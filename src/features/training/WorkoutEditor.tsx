@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils'
 import { DecimalInput } from '@/components/ui/DecimalInput'
 import { localDay } from '@/domain/diary'
 import { withoutMotion } from '@/domain/motionRecord'
+import { MAX_SET_REPS } from '@/domain/setLog'
 
 /**
  * Eine Einheit erfassen — ohne Tabelle.
@@ -189,7 +190,7 @@ export function WorkoutEditor({
                         <button
                           type="button"
                           aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.moreReps')}`}
-                          onClick={() => patchSet(ex.id, set.id, { reps: Math.min(300, (set.reps ?? 0) + 1) })}
+                          onClick={() => patchSet(ex.id, set.id, { reps: Math.min(MAX_SET_REPS, (set.reps ?? 0) + 1) })}
                           className="min-h-11 w-10 text-ink-secondary hover:bg-accent-quiet"
                         >
                           <Plus size={14} aria-hidden className="mx-auto" />

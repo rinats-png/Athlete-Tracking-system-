@@ -5275,7 +5275,9 @@
       "optional": "optioneel",
       "note": "Notitie – hoe ging het?",
       "less": "{{field}} minder",
-      "more": "{{field}} meer"
+      "more": "{{field}} meer",
+      "invalid": "{{field}}: alleen hele getallen van {{min}} tot {{max}}.",
+      "invalidDistance": "{{field}}: alleen {{min}} tot {{max}} km."
     }
   },
   "ownAdapt": {

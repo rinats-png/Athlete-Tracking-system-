@@ -5275,7 +5275,9 @@
       "optional": "valfritt",
       "note": "Anteckning – hur gick det?",
       "less": "{{field}} mindre",
-      "more": "{{field}} mer"
+      "more": "{{field}} mer",
+      "invalid": "{{field}}: endast heltal från {{min}} till {{max}}.",
+      "invalidDistance": "{{field}}: endast {{min}} till {{max}} km."
     }
   },
   "ownAdapt": {

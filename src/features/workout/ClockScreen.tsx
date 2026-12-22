@@ -75,7 +75,7 @@ export function ClockScreen() {
       : CLOCK_PRESETS.boxing,
   )
   const title = t(`workout.clock.preset.${preset}`)
-  const run = useWorkoutSession({ kind: 'clock', title, path: PATH, autoStart: false })
+  const run = useWorkoutSession({ kind: 'clock', title, path: PATH, autoStart: false, parentPath: back })
   const data = (run.workout?.data as ClockData | null) ?? null
   const active = data ? normalizeClock(data.spec) : null
   const elapsed = run.workout ? workoutElapsedS(run.workout, run.now) : 0

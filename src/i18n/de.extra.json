@@ -5275,7 +5275,9 @@
       "optional": "optional",
       "note": "Notiz – wie lief es?",
       "less": "{{field}} weniger",
-      "more": "{{field}} mehr"
+      "more": "{{field}} mehr",
+      "invalid": "{{field}}: nur ganze Zahlen von {{min}} bis {{max}}.",
+      "invalidDistance": "{{field}}: nur {{min}} bis {{max}} km."
     }
   },
   "ownAdapt": {

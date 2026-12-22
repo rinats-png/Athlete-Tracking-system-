@@ -10,6 +10,7 @@ import { resultFields, totalReps, type WorkoutResult } from '@/domain/workoutRes
 import { RUN_IMAGE } from '@/data/visuals'
 import { formatClock } from '@/domain/workoutClock'
 import type { HrSummary } from '@/domain/liveHr'
+import { mergeHr, parseHrSummary } from '@/domain/workoutResume'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { announce, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
 import { readActiveWorkout } from '@/lib/activeWorkout'
@@ -45,6 +46,8 @@ interface RunData {
   back?: string | null
   /** Zielwerte aus dem Einstellungsblatt (docs/training-starten.md): nur für diese Einheit. */
   target?: RunTarget | null
+  /** Puls bis hierher: übersteht ein Neuladen. */
+  hr?: HrSummary | null
 }
 
 /** Zielpace (s/km) oder Zielzeit je Abschnitt; beim Dauerlauf Zieldauer oder Zielstrecke; Pausenart. */
@@ -91,12 +94,18 @@ export function RunScreen() {
     restS: Number(params.get('restS')) > 0 ? Number(params.get('restS')) : 90,
   }))
   const title = mode === 'intervals' ? t('workout.run.intervalsTitle', { reps: spec.reps, m: spec.workM }) : t('workout.run.freeTitle')
-  const run = useWorkoutSession({ kind: 'run', title, path: PATH, autoStart: false })
+  const run = useWorkoutSession({ kind: 'run', title, path: PATH, autoStart: false, parentPath: back })
   const data = (run.workout?.data as RunData | null) ?? null
   const elapsed = run.workout ? workoutElapsedS(run.workout, run.now) : 0
   const paused = run.workout?.pausedAt != null
   const [gps, setGps] = useState<'wait' | 'ok' | 'weak' | 'off'>('wait')
-  const [hr, setHr] = useState<HrSummary | null>(null)
+  const [priorHr] = useState(() => parseHrSummary(data?.hr))
+  const [liveHr, setHr] = useState<HrSummary | null>(null)
+  const hr = mergeHr(priorHr, liveHr)
+  useEffect(() => {
+    if (liveHr) run.mergeData({ hr: mergeHr(priorHr, liveHr) }, false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveHr])
   const [voice, setVoice] = useState(voiceEnabled)
   const [finishing, setFinishing] = useState(false)
   const [locked, setLocked] = useState(false)
@@ -190,7 +199,7 @@ export function RunScreen() {
     }
     run.clear()
     if (back) {
-      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, hr: hr ? { avg: hr.avg, max: hr.max } : null } } })
+      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, hr } } })
       return
     }
     const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, splits: data.run.splits, back: '/plan' }

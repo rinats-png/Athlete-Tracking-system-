@@ -5275,7 +5275,9 @@
       "optional": "valgfritt",
       "note": "Notat – hvordan gikk det?",
       "less": "{{field}} mindre",
-      "more": "{{field}} mer"
+      "more": "{{field}} mer",
+      "invalid": "{{field}}: kun heltall fra {{min}} til {{max}}.",
+      "invalidDistance": "{{field}}: kun {{min}} til {{max}} km."
     }
   },
   "ownAdapt": {
