@@ -249,6 +249,42 @@ test.describe('Laufanalyse: Zeitbasis', () => {
     }
   })
 
+  test('abschnittsweise wechselnde Bildrate ist kein Bildausfall', () => {
+    for (const [slow, fast] of [[30, 60], [60, 120], [25, 50], [30, 120]])
+      for (const share of [0.05, 0.1, 0.15, 0.2, 0.3])
+        for (const blocks of [1, 4]) {
+          // Bekannte Grenze: sind die schnellen Abstände in der Mehrheit, hält der Median die langsamen für Lücken
+          if (share * fast >= 0.45 * (share * fast + (1 - share) * slow)) continue
+          // Zeitanteil `share` mit hoher Rate, in `blocks` Abschnitten; kein Bild fehlt
+          const t = [0]
+          while (t[t.length - 1] < 8) {
+            const x = t[t.length - 1]
+            const phase = ((x * blocks) / 8) % 1
+            t.push(x + 1 / (phase >= 0.4 && phase < 0.4 + share ? fast : slow))
+          }
+          const name = `${slow}/${fast}, ${share}, ${blocks}`
+          expect(gaitTimebase({ t, timing: 'frame' })!.missingShare, name).toBeLessThan(0.02)
+          expect(gaitTimebase({ t, timing: 'frame', containerFrames: t.length })!.missingShare, name).toBeLessThan(0.02)
+        }
+  })
+
+  test('belegt die Bildzahl der Datei Vollständigkeit, gelten kurze Abstände nicht als Raster', () => {
+    // 30 B/s mit zwei Bildern hoher Rate nach jedem fünften Bild, alle Bilder gelesen
+    const t = [0]
+    for (let i = 0; i < 300; i++) t.push(t[t.length - 1] + ([0, 2].includes(i % 5) ? 1 / 60 : 1 / 30))
+    expect(gaitTimebase({ t, timing: 'frame', containerFrames: t.length })!.missingShare).toBe(0)
+  })
+
+  test('über die Hälfte fehlt, Zeitstempel auf 1 ms gerundet: der Anteil stimmt', () => {
+    for (const fps of [60, 120])
+      for (const drop of [0.6, 0.7]) {
+        const r = rng(100 * drop + fps)
+        const t = Array.from({ length: 1200 }, (_, i) => Math.round((1000 * i) / fps) / 1000).filter(() => r.uniform() >= drop)
+        const all = Math.round((t[t.length - 1] - t[0]) * fps) + 1
+        expect(gaitTimebase({ t, timing: 'frame' })!.missingShare, `${fps} B/s, ${drop}`).toBeCloseTo(1 - t.length / all, 1)
+      }
+  })
+
   test('schwankende Abstände heißen variabel', () => {
     const r = rng(3)
     let x = 0

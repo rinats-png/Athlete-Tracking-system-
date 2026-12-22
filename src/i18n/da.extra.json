@@ -2540,7 +2540,7 @@
       "apply": "Analyser igen",
       "captureWhy": "Kun nødvendigt, hvis videoen afspilles i slowmotion, og filen ikke angiver optagehastigheden. Alle tider omregnes så til realtid.",
       "effective": "Effektiv billedhastighed",
-      "effectiveSub": "læste billeder pr. sekund realtid, huller medregnet; median afstand: {{nominal}} billeder/s",
+      "effectiveSub": "læste billeder pr. sekund realtid, huller medregnet; den normale billedafstand svarer til {{nominal}} billeder/s",
       "missing": "Manglende billeder",
       "missingSub": "{{missing}} billeder i {{gaps}} huller; uden genkendt person: {{noPerson}}",
       "intervals": "Udsving i billedafstande",

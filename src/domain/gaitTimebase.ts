@@ -15,18 +15,18 @@
  *     wenn die Aufnahmerate bekannt ist (Datei-Metadaten oder Angabe des
  *     Nutzers). Ohne diese Angabe wird nichts umgerechnet, nur vermutet
  *     (`slowMotionSuspect`).
- *   - Bildrate: Median der Abstände (nominal) und wirksam (gelesene Bilder je
- *     Sekunde Echtzeit)
- *   - Lücken (Abstand > 1,5 Median) und die darin fehlenden Bilder; mit der
+ *   - Bildrate: aus dem Bildabstand (nominal, `baseStep`) und wirksam (gelesene
+ *     Bilder je Sekunde Echtzeit)
+ *   - Lücken (Abstand > 1,5 Bildabstände) und die darin fehlenden Bilder; mit der
  *     Bildzahl laut Datei, falls bekannt, der größere der beiden Werte
  *   - Gleichmäßigkeit: Variationskoeffizient der Abstände ohne Lücken
  *
  * FESTLEGUNGEN DIESER APP (technisch, nicht sportwissenschaftlich):
- *   - Lücke ab 1,5 Medianabständen: ein fehlendes Bild verdoppelt den Abstand;
+ *   - Lücke ab 1,5 Bildabständen: ein fehlendes Bild verdoppelt den Abstand;
  *     die Mitte zwischen 1 und 2 trennt beides.
  *   - Raster statt Median, wenn die Hälfte der Bilder oder mehr fehlt
- *     (`baseStep`): der häufigste Abstand umfasst dann schon zwei Bilder, und
- *     der Median hielte Lücken für den normalen Bildabstand.
+ *     (`baseStep`): der mittlere der sortierten Abstände umfasst dann schon
+ *     mehrere Bilder, und der Median hielte Lücken für den Bildabstand.
  *   - «variable Bildrate» ab 5 % Variationskoeffizient der Abstände — nur eine
  *     Beschreibung; das Fehlerband rechnet ohnehin mit der gemessenen Schwankung.
  *   - Zeitlupe erst ab einem Faktor 1,2: darunter ist es eine Rundung der
@@ -36,11 +36,15 @@
  */
 import { median, std } from './gaitSignals'
 
-/** Abstand, ab dem zwischen zwei Bildern eines fehlt (Vielfaches des Medians). */
+/** Abstand, ab dem zwischen zwei Bildern eines fehlt (Vielfaches des Bildabstands). */
 export const GAP_FACTOR = 1.5
 /** Raster: Anteil der Abstände, die ein Vielfaches des kleinsten sein müssen, und die Toleranz (Anteil eines Bildabstands). */
 const GRID_SHARE = 0.9
 const GRID_TOLERANCE = 0.2
+/** Bildausfall wechselt ständig zwischen kurzen und langen Abständen (bei der Hälfte: 2 von 3 Nachbarn), eine wechselnde Bildrate nur zwischen Abschnitten. */
+const GRID_SWITCH_SHARE = 0.5
+/** Fehlen laut Bildzahl der Datei höchstens so viele Bilder (Anteil der gelesenen), gibt es kein Raster. */
+const COMPLETE_TOLERANCE = 0.1
 /** Ab diesem Variationskoeffizienten der Abstände heißt die Bildrate «variabel». */
 export const VARIABLE_JITTER = 0.05
 /** Ab diesem Verhältnis Aufnahmerate/Dateirate gilt ein Video als Zeitlupe. */
@@ -104,17 +108,24 @@ export interface Timebase {
 /**
  * Bildabstand der Datei: der Median der Abstände. Fehlt die Hälfte der Bilder
  * oder mehr, ist der Median selbst schon eine Lücke. Dann zählt der kleinste
- * Abstand, aber nur, wenn fast alle anderen Vielfache davon sind; sonst (etwa
- * bei schwankender Bildrate) bleibt es beim Median.
+ * Abstand, aber nur, wenn fast alle anderen Vielfache davon sind, kurze und
+ * lange Abstände sich ständig abwechseln und die Bildzahl der Datei nicht
+ * Vollständigkeit belegt. Sonst (schwankende oder abschnittsweise wechselnde
+ * Bildrate, etwa 30/60) bleibt es beim Median.
  */
-function baseStep(steps: number[]): number {
+function baseStep(steps: number[], containerFrames: number | null | undefined): number {
   const med = median(steps)
+  if (containerFrames != null && containerFrames > 0 && containerFrames <= (1 + COMPLETE_TOLERANCE) * (steps.length + 1)) return med
   const low = [...steps].sort((a, b) => a - b)[Math.floor(0.1 * (steps.length - 1))]
-  const base = median(steps.filter((d) => d <= GAP_FACTOR * low))
+  // Mittel statt Median: auf 1 ms gerundete Zeitstempel träfen sonst das Raster nicht
+  const short = steps.filter((d) => d <= GAP_FACTOR * low)
+  const base = short.reduce((a, b) => a + b, 0) / short.length
   // Lücke nach derselben Grenze wie unten: sonst ist der Median der Bildabstand
   if (!(base > 0) || med <= GAP_FACTOR * base) return med
-  const onGrid = steps.filter((d) => Math.abs(d / base - Math.round(d / base)) <= GRID_TOLERANCE).length
-  return onGrid >= GRID_SHARE * steps.length ? base : med
+  const frames = steps.map((d) => Math.round(d / base))
+  const onGrid = steps.filter((d, k) => Math.abs(d / base - frames[k]) <= GRID_TOLERANCE).length
+  const switches = frames.filter((f, k) => k > 0 && f !== frames[k - 1]).length
+  return onGrid >= GRID_SHARE * steps.length && switches >= GRID_SWITCH_SHARE * (steps.length - 1) ? base : med
 }
 
 /**
@@ -140,7 +151,7 @@ export function gaitTimebase(input: TimebaseInput): Timebase | null {
   if (kept.length < 2) return null
   const tm = kept.map((i) => raw[i])
   const steps = tm.slice(1).map((x, k) => x - tm[k])
-  const medFile = baseStep(steps)
+  const medFile = baseStep(steps, input.containerFrames)
   if (!(medFile > 0)) return null
   const fileFps = 1 / medFile
 

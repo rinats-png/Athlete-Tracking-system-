@@ -2540,7 +2540,7 @@
       "apply": "Analysera igen",
       "captureWhy": "Behövs bara om videon spelas upp i slow motion och filen inte anger inspelningsfrekvensen. Alla tider räknas då om till realtid.",
       "effective": "Effektiv bildfrekvens",
-      "effectiveSub": "lästa bilder per sekund realtid, luckor inräknade; medianavstånd: {{nominal}} bilder/s",
+      "effectiveSub": "lästa bilder per sekund realtid, luckor inräknade; det vanliga bildavståndet motsvarar {{nominal}} bilder/s",
       "missing": "Saknade bilder",
       "missingSub": "{{missing}} bilder i {{gaps}} luckor; utan igenkänd person: {{noPerson}}",
       "intervals": "Variation i bildavstånd",
