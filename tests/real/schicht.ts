@@ -162,7 +162,7 @@ export async function trainerMitSchluessel(browser: Parameters<typeof geraet>[0]
   const t = await neu(browser, 'Trainer')
   await anmelden(t, trainer)
   await bestandSetzen(t, { profile: { birthDate: '1985-05-01' } })
-  await schluesselAnlegen(t)
+  const phrase = await schluesselAnlegen(t)
   const liest = async () => {
     t.netz = true
     await t.page.goto('/freigaben', { waitUntil: 'domcontentloaded' })
@@ -171,7 +171,7 @@ export async function trainerMitSchluessel(browser: Parameters<typeof geraet>[0]
   }
   // Das Schlüsselpaar entsteht beim ersten Öffnen.
   expect(await liest(), 'Ausgangslage: nichts freigegeben').toBe(false)
-  return { trainer, t, liest }
+  return { trainer, t, liest, phrase }
 }
 
 /** Trainer und Athlet aktiv verknüpfen; gibt die Kennung des Athleten auf dem Server zurück. */
