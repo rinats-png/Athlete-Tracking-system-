@@ -1,3 +1,4 @@
+import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -311,6 +312,7 @@ export function ReportScreen() {
             disciplineLabel={pick(discipline?.name, locale)}
           />
         </div>
+        <OutdatedNote results={data.results} />
       </Section>
 
       <Section no={++sectionNo} title={t('coverage.title')}>

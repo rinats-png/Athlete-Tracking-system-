@@ -406,6 +406,7 @@
     "pullGrip": "Greb"
   },
   "metrics": {
+    "reps": "Gentagelser",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrke",
@@ -545,6 +546,7 @@
     "hintSides": "Hver række er ét forsøg pr. side (forsøg 1, 2, 3). For hver side tæller det bedste eller gennemsnittet, og alle forsøg gemmes. Er kun den ene side ugyldig, så lad dens felt stå tomt."
   },
   "quality": {
+    "csImplausible": "Disse løb giver ingen plausibel værdi: mindst ét var sandsynligvis ikke maksimalt (KYDON-regel, ikke videnskabeligt efterprøvet).",
     "status": {
       "valid": "Pålidelig",
       "questionable": "Med forbehold",
@@ -1216,7 +1218,7 @@
       "trendMeta": "7-dages gennemsnit mod de 7 før",
       "trendNeeds": "kræver 3 vejninger i hver af to uger",
       "ratio": "Belastningsforhold {{ratio}} (7 mod 28 dage)",
-      "ratioNeeds": "forhold efter fire ugers dagbog: 14 vurderede dage, heraf 5 i de sidste 7, og registreringer i hver uge",
+      "ratioNeeds": "forhold efter fire fuldt registrerede uger; en hviledag er en registrering uden træningspas",
       "completeness": "{{pct}} % af de sidste 14 dage registreret",
       "noJudgement": "Intet her er en anbefaling."
     },

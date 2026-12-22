@@ -147,6 +147,9 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
           <StatTile label={t('load.detail.monotony')} value={n(summary.monotony, 2)} meta={<MetricMeta metric={summary.monotony} />} />
           <StatTile label={t('load.detail.strain')} value={n(summary.strain)} unit="AU" meta={<MetricMeta metric={summary.strain} />} />
         </div>
+        {(summary.weeklyChangePct.value == null || summary.monotony.value == null) && (
+          <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary" data-testid="load-needs-full-weeks">{t('load.fullWeeks')}</p>
+        )}
         <div className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
           {spike.spike ? (
             <p data-testid="load-spike">{t('load.detail.spike', { pct: spike.pct, threshold: LOAD_SPIKE_PCT })}</p>

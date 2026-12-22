@@ -110,8 +110,9 @@ test.describe('Rechnung, geprüft gegen den Testbericht v4.0.0', () => {
       entry(new Date(Date.UTC(2026, 0, from + i)).toISOString().slice(0, 10), { sessions: [session(60, 5)] }))
     // Zwei Wochen lückenlos: die zwei Wochen davor sind nicht beobachtet, nicht trainingsfrei.
     expect(acuteChronic(days(14, 15), '2026-01-28')).toBeNull()
-    // Jede Woche beobachtet: einzelne Tage ohne Eintrag sind Ruhetage.
-    expect(acuteChronic([...days(1, 1), ...days(1, 8), ...days(14, 15)], '2026-01-28')).not.toBeNull()
+    // Jede Woche beobachtet reicht nicht: ein Tag ohne Eintrag ist unbekannt, kein Ruhetag.
+    expect(acuteChronic([...days(1, 1), ...days(1, 8), ...days(14, 15)], '2026-01-28')).toBeNull()
+    expect(acuteChronic(days(28, 1), '2026-01-28')).not.toBeNull()
     // Ein alter Eintrag und eine lange Pause sind keine Aufzeichnung.
     expect(acuteChronic([...days(1, -90), ...days(14, 15)], '2026-01-28')).toBeNull()
     expect(acuteChronic([...days(1, 1), ...days(14, 15)], '2026-01-28')).toBeNull()

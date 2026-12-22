@@ -1,3 +1,4 @@
+import { monotonyFrom } from '@/domain/monotony'
 import { RIEGEL_EXPONENTS } from '@/data/paceRules'
 import type { StoredActivity } from '@/lib/store/localStore'
 import { riegelTime } from './riegel'
@@ -281,7 +282,7 @@ export function monotony(s: DailySeries): number | null {
   if (w.length < 7) return null
   const m = mean(w)
   const sd = Math.sqrt(mean(w.map((x) => (x - m) ** 2)))
-  return sd > 0 ? m / sd : null
+  return monotonyFrom(m, sd)
 }
 
 /**

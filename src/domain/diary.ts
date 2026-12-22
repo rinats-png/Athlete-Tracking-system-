@@ -141,21 +141,32 @@ export function knownDayLoad(entry: StoredDiaryEntry | null | undefined): number
   return !entry || entry.sessions.some(isRpeMissing) ? null : dayLoad(entry)
 }
 
-/** Mittel der bekannten Tageslasten der letzten `days` Tage, mit der Zahl dieser Tage. */
-export function knownLoad(entries: StoredDiaryEntry[], endDay: string, days: number): { mean: number | null; n: number } {
-  const loads = window(entries, endDay, days)
-    .map((w) => knownDayLoad(w.entry))
-    .filter((v): v is number => v != null)
-  return { mean: loads.length ? loads.reduce((a, b) => a + b, 0) / loads.length : null, n: loads.length }
+/**
+ * Letzter abgeschlossene Tag: ohne Eintrag oder ohne Einheit ist der laufende
+ * Tag noch offen (ein Check-in am Morgen sagt nichts über den Nachmittag).
+ */
+export function closedEnd(entries: StoredDiaryEntry[], today: string): string {
+  return entries.some((e) => e.day === today && e.sessions.length > 0) ? today : shiftDay(today, -1)
 }
 
-/** So viele bekannte Tage braucht eine Woche, damit sie für die Woche steht (wie bei der Monotonie). */
-export const WEEK_MIN_KNOWN = 5
+/**
+ * Mittlere Tageslast über `days` Tage bis `endDay`; null, sobald ein Tag
+ * unbekannt ist. Unbekannte Tage sind weder 0 noch der Durchschnitt.
+ */
+export function fullLoadMean(entries: StoredDiaryEntry[], endDay: string, days: number): number | null {
+  let sum = 0
+  for (const { entry } of window(entries, endDay, days)) {
+    const load = knownDayLoad(entry)
+    if (load == null) return null
+    sum += load
+  }
+  return sum / days
+}
 
-/** Wochenlast aus den bekannten Tagen, auf sieben Tage gerechnet; null mit weniger als fünf. */
+/** Wochenlast, nur wenn alle sieben Tage bekannt sind. */
 export function weekLoad(entries: StoredDiaryEntry[], endDay: string): number | null {
-  const { mean, n } = knownLoad(entries, endDay, 7)
-  return n >= WEEK_MIN_KNOWN ? mean! * 7 : null
+  const mean = fullLoadMean(entries, endDay, 7)
+  return mean == null ? null : mean * 7
 }
 
 /**
@@ -164,25 +175,17 @@ export function weekLoad(entries: StoredDiaryEntry[], endDay: string): number | 
  * Bewusst nur als Zahl, ohne «Korridor». Die Literatur zum acute:chronic
  * workload ratio ist umstritten; als Vorhersage von Verletzungen taugt er
  * nicht. Als Beschreibung — «diese Woche war das 1,4-fache deiner letzten
- * vier» — ist er ehrlich und nützlich. Gemittelt wird nur über bekannte Tage
- * (`knownDayLoad`). Ohne Wert bleibt die Zahl, solange das Tagebuch keine vier
- * Wochen zurückreicht, weniger als 14 der 28 Tage bekannt sind, eine der vier
- * Wochen ganz unbekannt ist oder von den letzten sieben weniger als fünf
- * bekannt sind.
+ * vier» — ist er ehrlich und nützlich. Gerechnet wird nur, wenn alle 28 Tage
+ * bis zum letzten abgeschlossenen Tag bekannt sind (`closedEnd`,
+ * `knownDayLoad`): ein Ruhetag ist ein Eintrag ohne Einheit.
  */
 export const CHRONIC_DAYS = 28
 export const ACUTE_DAYS = 7
 export function acuteChronic(entries: StoredDiaryEntry[], endDay: string): number | null {
-  for (let week = 0; week < CHRONIC_DAYS / ACUTE_DAYS; week++) {
-    if (knownLoad(entries, shiftDay(endDay, -week * ACUTE_DAYS), ACUTE_DAYS).n === 0) return null
-  }
-  // Das Fenster muss ganz abgedeckt sein: Tage vor dem ersten Eintrag sind unbekannt, nicht Ruhe.
-  const covered = shiftDay(endDay, -(CHRONIC_DAYS - 1))
-  if (!entries.some((e) => e.day <= covered)) return null
-  const chronic = knownLoad(entries, endDay, CHRONIC_DAYS)
-  const acute = knownLoad(entries, endDay, ACUTE_DAYS)
-  if (chronic.n < CHRONIC_DAYS * 0.5 || acute.n < WEEK_MIN_KNOWN || !chronic.mean) return null
-  return acute.mean! / chronic.mean
+  const end = closedEnd(entries, endDay)
+  const chronic = fullLoadMean(entries, end, CHRONIC_DAYS)
+  if (chronic == null || chronic <= 0) return null
+  return fullLoadMean(entries, end, ACUTE_DAYS)! / chronic
 }
 
 /**

@@ -406,6 +406,7 @@
     "pullGrip": "Greep"
   },
   "metrics": {
+    "reps": "Herhalingen",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relatieve kracht",
@@ -545,6 +546,7 @@
     "hintSides": "Elke rij is één poging per kant (poging 1, 2, 3). Per kant telt de beste of het gemiddelde; alle pogingen blijven bewaard. Is maar één kant ongeldig, laat dat veld dan leeg."
   },
   "quality": {
+    "csImplausible": "Deze lopen geven geen plausibele waarde: minstens één was waarschijnlijk niet maximaal (KYDON-regel, niet wetenschappelijk getoetst).",
     "status": {
       "valid": "Betrouwbaar",
       "questionable": "Met voorbehoud",
@@ -1216,7 +1218,7 @@
       "trendMeta": "7-daags gemiddelde tegen de 7 ervoor",
       "trendNeeds": "vereist 3 wegingen in elk van twee weken",
       "ratio": "Belastingsverhouding {{ratio}} (7 tegen 28 dagen)",
-      "ratioNeeds": "verhouding na vier weken dagboek: 14 beoordeelde dagen, waarvan 5 in de laatste 7, en invoer in elke week",
+      "ratioNeeds": "verhouding na vier volledig geregistreerde weken; een rustdag is een invoer zonder training",
       "completeness": "{{pct}} % van de laatste 14 dagen vastgelegd",
       "noJudgement": "Niets hier is een aanbeveling."
     },

@@ -406,6 +406,7 @@
     "pullGrip": "Grep"
   },
   "metrics": {
+    "reps": "Repetisjoner",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrke",
@@ -545,6 +546,7 @@
     "hintSides": "Hver rad er ett forsøk per side (forsøk 1, 2, 3). For hver side teller det beste eller gjennomsnittet, og alle forsøk beholdes. Er bare den ene siden ugyldig, la feltet stå tomt."
   },
   "quality": {
+    "csImplausible": "Disse løpene gir ingen plausibel verdi: minst ett var trolig ikke maksimalt (KYDON-regel, ikke vitenskapelig vurdert).",
     "status": {
       "valid": "Pålitelig",
       "questionable": "Med forbehold",
@@ -1216,7 +1218,7 @@
       "trendMeta": "7-dagers snitt mot de 7 før",
       "trendNeeds": "krever 3 veiinger i hver av to uker",
       "ratio": "Belastningsforhold {{ratio}} (7 mot 28 dager)",
-      "ratioNeeds": "forhold etter fire ukers dagbok: 14 vurderte dager, derav 5 de siste 7, og registreringer i hver uke",
+      "ratioNeeds": "forhold etter fire fullt registrerte uker; en hviledag er en oppføring uten økt",
       "completeness": "{{pct}} % av de siste 14 dagene registrert",
       "noJudgement": "Ingenting her er en anbefaling."
     },

@@ -42,6 +42,8 @@ export interface MetricReadout {
   change: number | null
   lowerIsBetter: boolean
   digits: number
+  /** Es gibt Messungen, aber nur nach früherer Rechnung: nicht vergleichbar. */
+  outdated: boolean
 }
 
 function pick(results: StoredResult[], metric: ModuleMetric): MetricReadout {
@@ -64,6 +66,7 @@ function pick(results: StoredResult[], metric: ModuleMetric): MetricReadout {
     change: latestValue != null && previousValue != null ? latestValue - previousValue : null,
     lowerIsBetter: Boolean(metric.lowerIsBetter),
     digits: metric.digits ?? 0,
+    outdated: !latest && results.some((r) => metric.fromTests.includes(r.testSlug) && r.metrics[metric.key] != null && outdatedMetric(r, metric.key)),
   }
 }
 
@@ -83,7 +86,7 @@ export function moduleReadout(results: StoredResult[], category: SportCategoryId
 
 /** Quelle des Modells hinter {@link criticalSpeed}. */
 export const CRITICAL_SPEED_SOURCE = 'Monod & Scherrer 1965; Hughson, Orok & Staudt 1984'
-export const CRITICAL_SPEED_FORMULA = 'd = CS · t + D′ — aus zwei maximalen Läufen verschiedener Dauer'
+export const CRITICAL_SPEED_FORMULA = 'd = CS · t + D′ — aus maximalen Läufen verschiedener Dauer, je Strecke der jüngste'
 
 export interface CriticalSpeed {
   /** Meter je Sekunde. */
@@ -121,6 +124,16 @@ export interface CriticalSpeed {
 const MAX_DAYS_APART = 90
 
 export function criticalSpeed(results: StoredResult[]): CriticalSpeed | null {
+  return fitRuns(results).value
+}
+
+/** Warum es trotz Läufen keinen Wert gibt, oder was weggelassen wurde. */
+export function criticalSpeedIssue(results: StoredResult[]): { outside: number; implausible: boolean } {
+  const { outside, implausible } = fitRuns(results)
+  return { outside, implausible }
+}
+
+function fitRuns(results: StoredResult[]): { value: CriticalSpeed | null; outside: number; implausible: boolean } {
   const runs: { testSlug: string; meters: number; seconds: number; performedAt: string }[] = []
   let outside = 0
   // Ein nicht maximaler oder abgebrochener Lauf trägt das Modell nicht.
@@ -139,11 +152,14 @@ export function criticalSpeed(results: StoredResult[]): CriticalSpeed | null {
   }
   runs.sort((a, b) => b.performedAt.localeCompare(a.performedAt))
   const recent = runs[0]
-  if (!recent) return null
-  // Alle Läufe im Zeitfenster um den jüngsten; die Rechnung ist dieselbe wie im Test.
-  const used = runs.filter((r) => Date.parse(recent.performedAt) - Date.parse(r.performedAt) <= MAX_DAYS_APART * 86_400_000)
+  const none = (implausible = false) => ({ value: null, outside, implausible })
+  if (!recent) return none()
+  // Je Strecke nur der jüngste Lauf im Zeitfenster: ein älterer beschreibt einen anderen Formstand.
+  const used = runs.filter(
+    (r, i) => runs.findIndex((x) => x.testSlug === r.testSlug) === i && Date.parse(recent.performedAt) - Date.parse(r.performedAt) <= MAX_DAYS_APART * 86_400_000,
+  )
   // Zwei fast gleich lange Läufe bestimmen die Steigung nicht.
-  if (!used.some((r) => Math.abs(r.seconds - recent.seconds) > 60)) return null
+  if (!used.some((r) => Math.abs(r.seconds - recent.seconds) > 60)) return none()
   const fit = criticalSpeedFromRuns(used)
-  return fit ? { speed: fit.speed, reserve: fit.reserve, from: used, outside } : null
+  return fit ? { value: { speed: fit.speed, reserve: fit.reserve, from: used, outside }, outside, implausible: false } : none(true)
 }

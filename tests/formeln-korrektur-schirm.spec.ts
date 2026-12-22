@@ -1,0 +1,28 @@
+import { expect, test, type Page } from '@playwright/test'
+import { openGuest } from './helpers'
+
+/** Die Hinweise der Nachprüfung am Bildschirm. */
+async function saeen(page: Page) {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const a = s.athletes[0]
+    const tag = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
+    a.results = [{ id: 'alt-zirkel', createdAt: '2026-10-01T10:00:00.000Z', testSlug: 'fatigue_circuit_4x30s', performedAt: '2026-10-01T10:00:00.000Z', values: { repsSet1: 30, repsSet2: 28, repsSet3: 26, repsSet4: 29 }, metrics: { fatigue_index_percent: 13.33, reps: 113 }, score: 113, deriveVersion: '2026.12.1', bodyWeightKg: 80, sex: 'male', ageYears: 30, note: '' }]
+    a.diary = [0, 1, 2].map((n) => ({ id: `d${n}`, createdAt: '2026-10-01T10:00:00.000Z', updatedAt: '2026-10-01T10:00:00.000Z', day: tag(n), sessions: [{ id: `s${n}`, durationMin: 60, rpe: 5 }], weightKg: null, sleepHours: null, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' }))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  })
+}
+
+test('Auswertung: alter Zirkelwert trägt den Hinweis, kein roher Schlüssel', async ({ page }) => {
+  await saeen(page)
+  await page.goto('/ergebnis/alt-zirkel')
+  await expect(page.getByText('nach früherer Rechnung, nicht vergleichbar').first()).toBeVisible()
+  await expect(page.getByText(/metrics\./)).toHaveCount(0)
+})
+
+test('Belastung: ohne ganz erfasste Wochen steht, warum', async ({ page }) => {
+  await saeen(page)
+  await page.goto('/belastung')
+  await expect(page.getByTestId('load-needs-full-weeks')).toContainText('Ein Ruhetag ist ein Eintrag ohne Einheit')
+})

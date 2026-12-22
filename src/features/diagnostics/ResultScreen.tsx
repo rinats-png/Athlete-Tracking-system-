@@ -1,3 +1,4 @@
+import { outdatedMetric } from '@/domain/metricContract'
 import { useMemo, useState } from 'react'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { statedMethod } from '@/domain/protocolMatch'
@@ -144,6 +145,7 @@ export function ResultScreen() {
                     <div key={key} className="contents">
                       <dt className="text-ink-muted">
                         {t(`metrics.${key}`)}
+                        {outdatedMetric(result, key) && <span className="ml-1 text-[10px] text-warning">{t('result.outdatedMetric')}</span>}
                         {formulaFor(key)?.source === 'provisional' && (
                           <span className="ml-1 text-[10px]">{t('tests.provisional')}</span>
                         )}

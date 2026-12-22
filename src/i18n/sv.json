@@ -406,6 +406,7 @@
     "pullGrip": "Grepp"
   },
   "metrics": {
+    "reps": "Repetitioner",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrka",
@@ -545,6 +546,7 @@
     "hintSides": "Varje rad är ett försök per sida (försök 1, 2, 3). För varje sida räknas det bästa eller medelvärdet, och alla försök sparas. Är bara ena sidan ogiltig, lämna dess fält tomt."
   },
   "quality": {
+    "csImplausible": "De här loppen ger inget rimligt värde: minst ett var troligen inte maximalt (KYDON-regel, inte vetenskapligt granskad).",
     "status": {
       "valid": "Tillförlitlig",
       "questionable": "Med förbehåll",
@@ -1216,7 +1218,7 @@
       "trendMeta": "7-dagarsmedel mot de 7 innan",
       "trendNeeds": "kräver 3 vägningar i var och en av två veckor",
       "ratio": "Belastningskvot {{ratio}} (7 mot 28 dagar)",
-      "ratioNeeds": "kvot efter fyra veckors dagbok: 14 bedömda dagar, varav 5 av de senaste 7, och poster varje vecka",
+      "ratioNeeds": "kvot efter fyra fullständigt registrerade veckor; en vilodag är en post utan pass",
       "completeness": "{{pct}} % av de senaste 14 dagarna registrerade",
       "noJudgement": "Inget här är en rekommendation."
     },

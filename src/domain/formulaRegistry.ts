@@ -111,7 +111,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'load_spike',
     source: 'provisional',
-    formula: 'Wochenlast (sRPE, 7 Tage) mehr als 30 % über der mittleren Wochenlast der Vorwochen (letzte vier, mindestens zwei davon). Eine Woche zählt ab fünf bekannten Tagen und wird auf sieben gerechnet; kein Eintrag und Einheiten ohne RPE sind unbekannt, nicht 0',
+    formula: 'Wochenlast (sRPE, 7 Tage) mehr als 30 % über der mittleren Wochenlast der Vorwochen (letzte vier, mindestens zwei davon). Verglichen werden nur Wochen, in denen alle sieben Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag und Einheiten ohne RPE sind unbekannt). Ist der laufende Tag noch offen, endet die Woche gestern',
     reference: null,
     note: 'Die Session-Last selbst ist publiziert (Foster 1998/2001). Die Schwelle von 30 % ist eine Festlegung dieser App für den Hinweis «Belastung ansehen», kein Grenzwert für Verletzungsrisiko — ein solcher ist nicht belegt.',
   },
@@ -237,14 +237,14 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'load_monotony',
     source: 'published',
-    formula: 'Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage (Tagebuch: ab fünf erfassten Tagen; Lauf-Auswertung: alle sieben Kalendertage); Strain = Wochenlast × Monotonie (im Tagebuch nur, wenn alle sieben Tage bekannt sind)',
+    formula: 'Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage (alle sieben Tage, sonst kein Wert); Strain = Wochenlast × Monotonie',
     reference: 'Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115',
-    note: 'Im Tagebuch zählen nur Tage mit Eintrag und vollständigem RPE (ein fehlender Tag ist kein Ruhetag), ab fünf Einträgen (Festlegung der App). Die Lauf-Auswertung nutzt die pulsbasierte Last und zählt Tage ohne Aktivität als 0. Fast gleiche Tageslasten ergeben sehr grosse Werte. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare.',
+    note: 'Im Tagebuch braucht es alle sieben Tage mit Eintrag und vollständigem RPE: ein fehlender Tag ist kein Ruhetag, ein Ruhetag ist ein Eintrag ohne Einheit. Die Lauf-Auswertung nutzt die pulsbasierte Last und zählt Tage ohne Aktivität als 0. KYDON-Regel, nicht wissenschaftlich geprüft: streuen die Tage um weniger als 5 % des Mittels, gibt es keinen Wert. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare.',
   },
   {
     metricKey: 'acute_chronic_ratio',
     source: 'published',
-    formula: 'Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt), nur über bekannte Tage (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag oder eine Einheit ohne RPE ist unbekannt). Erst wenn das Tagebuch 28 Tage abdeckt, mindestens 14 davon bekannt sind, davon fünf der letzten sieben, und keine Woche ganz fehlt. Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt), ab 35 Tagen seit dem ersten Lauf',
+    formula: 'Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt), nur wenn alle 28 Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag oder eine Einheit ohne RPE ist unbekannt); ist der laufende Tag noch offen, endet das Fenster gestern. Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt), ab 35 Tagen seit dem ersten Lauf',
     reference: 'Kritik: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913',
     note: 'Nur beschreibend, ohne Korridor und ohne Ampel. Impellizzeri et al. (2020): kein Beleg, dass das Steuern des Quotienten Verletzungen verhindert; die gekoppelte Form erzeugt Scheinkorrelationen (Lolli 2019). Die beiden Fassungen im Produkt sind nicht dieselbe Zahl.',
   },

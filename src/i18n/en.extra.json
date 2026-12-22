@@ -1050,6 +1050,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Earlier circuit values for the fatigue index were calculated differently and are not counted.",
+    "outdatedMetric": "from an earlier calculation, not comparable",
     "modelPercentile": "Model estimate from mean and standard deviation",
     "eyebrow": "Evaluation",
     "yourValue": "Your value",
@@ -1957,6 +1959,7 @@
     "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this."
   },
   "load": {
+    "fullWeeks": "Comparisons need fully recorded weeks. A rest day is an entry without a session.",
     "eyebrow": "Load",
     "title": "Training load and fatigue resistance",
     "intro": "The load from your diary (duration × effort) over days and weeks, and below it, how much performance you retain under fatigue. Everything against yourself, not against others.",

@@ -1050,6 +1050,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Les anciennes valeurs de circuit pour l’indice de fatigue étaient calculées autrement et ne sont pas prises en compte.",
+    "outdatedMetric": "selon un calcul antérieur, non comparable",
     "modelPercentile": "Estimation par modèle à partir de la moyenne et de l’écart type",
     "eyebrow": "Évaluation",
     "yourValue": "Ta valeur",
@@ -1957,6 +1959,7 @@
     "disclaimer": "Toutes les entrées sont des auto-évaluations d'un jour donné, pas des mesures. La disponibilité est la moyenne non pondérée des questions répondues — une pondération ne pourrait pas être justifiée. KYDON n'en tire ni feu vert pour l'entraînement ni évaluation de santé."
   },
   "load": {
+    "fullWeeks": "Les comparaisons demandent des semaines entièrement saisies. Un jour de repos est une saisie sans séance.",
     "eyebrow": "Charge",
     "title": "Charge d'entraînement et résistance à la fatigue",
     "intro": "La charge issue de ton journal (durée × effort) sur les jours et les semaines, et en dessous, la part de ta performance qui reste sous fatigue. Tout par rapport à toi-même, pas aux autres.",

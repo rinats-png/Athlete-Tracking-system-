@@ -1050,6 +1050,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Tidligere cirkelværdier for træthedsindekset er beregnet anderledes og tæller ikke med.",
+    "outdatedMetric": "efter en tidligere beregning, kan ikke sammenlignes",
     "modelPercentile": "Modelskøn ud fra middelværdi og spredning",
     "eyebrow": "Evaluering",
     "yourValue": "Din værdi",
@@ -1957,6 +1959,7 @@
     "disclaimer": "Alle indtastninger er selvvurderinger på én dag, ikke målinger. Parathed er det uvægtede gennemsnit af de besvarede spørgsmål — en vægtning kunne ikke begrundes. KYDON udleder hverken træningsfrigivelse eller helbredsvurdering af dette."
   },
   "load": {
+    "fullWeeks": "Sammenligninger kræver fuldt registrerede uger. En hviledag er en registrering uden træningspas.",
     "eyebrow": "Belastning",
     "title": "Træningsbelastning og træthedsresistens",
     "intro": "Belastningen fra din dagbog (varighed × anstrengelse) over dage og uger, og nedenunder, hvor meget præstation du bevarer under træthed. Alt mod dig selv, ikke mod andre.",

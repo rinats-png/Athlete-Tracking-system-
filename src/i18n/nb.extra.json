@@ -1050,6 +1050,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Tidligere sirkelverdier for utmattelsesindeksen er beregnet annerledes og telles ikke med.",
+    "outdatedMetric": "etter en tidligere beregning, kan ikke sammenlignes",
     "modelPercentile": "Modellanslag ut fra gjennomsnitt og spredning",
     "eyebrow": "Vurdering",
     "yourValue": "Din verdi",
@@ -1957,6 +1959,7 @@
     "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette."
   },
   "load": {
+    "fullWeeks": "Sammenligninger krever fullt registrerte uker. En hviledag er en oppføring uten økt.",
     "eyebrow": "Belastning",
     "title": "Treningsbelastning og tretthetsresistens",
     "intro": "Belastningen fra dagboken din (varighet × anstrengelse) over dager og uker, og under det hvor mye prestasjon du beholder under tretthet. Alt mot deg selv, ikke mot andre.",

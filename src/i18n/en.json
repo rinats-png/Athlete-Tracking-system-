@@ -406,6 +406,7 @@
     "pullGrip": "Grip"
   },
   "metrics": {
+    "reps": "Repetitions",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relative strength",
@@ -545,6 +546,7 @@
     "hintSides": "Each row is one attempt per side (attempt 1, 2, 3). The best or the mean counts for each side, and all attempts are kept. If only one side is invalid, leave its field empty."
   },
   "quality": {
+    "csImplausible": "These runs give no plausible value: at least one was probably not maximal (KYDON rule, not scientifically reviewed).",
     "status": {
       "valid": "Reliable",
       "questionable": "With caveats",
@@ -1216,7 +1218,7 @@
       "trendMeta": "7-day mean vs the 7 before",
       "trendNeeds": "needs 3 weigh-ins in each of two weeks",
       "ratio": "Load ratio {{ratio}} (7 vs 28 days)",
-      "ratioNeeds": "ratio after four weeks of diary: 14 rated days, 5 of them in the last 7, and entries in every week",
+      "ratioNeeds": "ratio after four fully recorded weeks; a rest day is an entry without a session",
       "completeness": "{{pct}} % of the last 14 days recorded",
       "noJudgement": "Nothing here is a recommendation."
     },

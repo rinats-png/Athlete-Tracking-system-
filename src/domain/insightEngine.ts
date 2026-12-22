@@ -344,15 +344,15 @@ const loadSpikeReview: InsightRule = {
     const spike = loadSpike(summary)
     if (!spike.spike) return []
     const week = summary.weeks[summary.weeks.length - 1]
-    // Dieselbe Grundlage wie der Prozentwert: bei Lücken auf sieben Tage gerechnet.
-    const load = Math.round(week.comparable ?? week.load)
+    // Dieselbe Grundlage wie der Prozentwert.
+    const load = summary.week ?? week.load
     return [
       {
         subject: week.end,
         values: { load, typical: Math.round(summary.typicalWeek ?? 0), pct: spike.pct ?? 0 },
         evidence: [{ kind: 'metric', key: 'load_7d', value: load, day: ctx.today }],
         whyNow: 'week_above_own_level',
-        confidence: Math.min(1, week.daysWithEntry / 7),
+        confidence: 1,
         link: { kind: 'route', target: '/belastung' },
       },
     ]

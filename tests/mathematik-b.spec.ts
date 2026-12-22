@@ -1149,10 +1149,11 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
   })
 
   test('B-72 Register Monotonie sagt, was fehlende Tage zählen', () => {
-    const s = loadSummary([0, 1, 2, 3, 4].map((i) => entry(i, 40 + i * 10)), day(6))
-    near(s.monotony.value, 60 / Math.sqrt(200), 0.0051) // fünf erfasste Tage
+    const s = loadSummary([0, 1, 2, 3, 4, 5, 6].map((i) => entry(i, 40 + i * 10)), day(6))
+    near(s.monotony.value, 70 / 20, 0.0051) // alle sieben Tage erfasst
+    expect(loadSummary([0, 1, 2, 3, 4].map((i) => entry(i, 40 + i * 10)), day(6)).monotony.value).toBeNull()
     // Die Regel steht im Hinweisfeld des Registers, nicht in der Formel.
-    expect(FORMULA_BY_METRIC.get('load_monotony')!.note).toMatch(/fehlender Tag ist kein Ruhetag.*fünf Einträgen/)
+    expect(FORMULA_BY_METRIC.get('load_monotony')!.note).toMatch(/alle sieben Tage.*fehlender Tag ist kein Ruhetag/)
   })
 
   test('B-73 Akut/chronisch im Tagebuch und Formkurve der Läufe', () => {

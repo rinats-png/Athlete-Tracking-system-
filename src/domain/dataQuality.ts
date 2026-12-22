@@ -2,7 +2,7 @@ import { isEstimatedMax, sameProtocol } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
-import { CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
+import { criticalSpeedFromRuns, CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
 import { lowEffortIsFine } from '@/domain/testEffort'
 
 /**
@@ -48,8 +48,9 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
 
   if (!test) return { status: 'incomplete', reasons: ['quality.unknownTest'] }
   if (result.score == null) {
-    return { status: 'incomplete', reasons: ['quality.noScore'] }
+    return { status: 'incomplete', reasons: ['quality.noScore', ...criticalRunReasons(result)] }
   }
+  reasons.push(...criticalRunReasons(result))
 
   // Relativkraft ohne Körpergewicht ist schlicht nicht berechenbar.
   if (test.requiresBodyWeight && result.bodyWeightKg == null) {
@@ -78,16 +79,21 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
     status = 'questionable'
   }
 
-  // Critical-Speed-Test: ein Lauf ausserhalb des Fensters zählt nicht; das wird gesagt.
-  if (result.testSlug === 'critical_speed_run') {
-    const outside = [1, 2, 3].some((i) => {
-      const s = result.values[`run${i}Seconds`]
-      return s != null && (s < CS_MIN_SECONDS || s > CS_MAX_SECONDS)
-    })
-    if (outside) reasons.push('quality.runOutside')
-  }
-
   return { status, reasons }
+}
+
+/** Critical-Speed-Test: warum ein Lauf nicht zählt oder kein Wert entsteht. */
+function criticalRunReasons(result: StoredResult): string[] {
+  if (result.testSlug !== 'critical_speed_run') return []
+  const runs = [1, 2, 3].flatMap((i) => {
+    const meters = result.values[`run${i}DistanceM`]
+    const seconds = result.values[`run${i}Seconds`]
+    return seconds == null ? [] : [{ meters: meters ?? 0, seconds }]
+  })
+  const inside = runs.filter((r) => r.seconds >= CS_MIN_SECONDS && r.seconds <= CS_MAX_SECONDS)
+  const reasons = inside.length < runs.length ? ['quality.runOutside'] : []
+  if (inside.length >= 2 && !criticalSpeedFromRuns(inside)) reasons.push('quality.csImplausible')
+  return reasons
 }
 
 /** Tests, die per Protokoll bis zur Ausbelastung gehen. */

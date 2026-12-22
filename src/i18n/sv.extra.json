@@ -1050,6 +1050,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Tidigare cirkelvärden för trötthetsindexet räknades annorlunda och räknas inte med.",
+    "outdatedMetric": "enligt en tidigare beräkning, inte jämförbart",
     "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
     "eyebrow": "Utvärdering",
     "yourValue": "Ditt värde",
@@ -1957,6 +1959,7 @@
     "disclaimer": "Alla poster är självskattningar en viss dag, inte mätningar. Readiness är det oviktade medelvärdet av de besvarade frågorna — en viktning gick inte att motivera. KYDON härleder varken träningsklartecken eller hälsobedömning ur detta."
   },
   "load": {
+    "fullWeeks": "Jämförelser kräver fullständigt registrerade veckor. En vilodag är en post utan pass.",
     "eyebrow": "Belastning",
     "title": "Träningsbelastning och trötthetsresistens",
     "intro": "Belastningen från din dagbok (längd × ansträngning) över dagar och veckor, och därunder hur mycket prestation du behåller under trötthet. Allt mot dig själv, inte mot andra.",

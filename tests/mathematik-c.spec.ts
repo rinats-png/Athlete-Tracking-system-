@@ -284,7 +284,7 @@ test.describe('Belastung', () => {
     expect(empty.strain.value).toBeNull()
     expect(loadSum([], TODAY, 7)).toBe(0)
     const one = loadSummary([entry(TODAY, [session(60, 7)])], TODAY)
-    expect(one.weeks[11]).toEqual({ end: TODAY, load: 420, daysWithEntry: 1, comparable: null })
+    expect(one.weeks[11]).toEqual({ end: TODAY, load: 420, daysWithEntry: 1 })
     expect(one.load7.value).toBeNull()
     expect(loadSum([entry(TODAY, [session(60, 7), session(30, null)])], TODAY, 7)).toBe(420)
   })
@@ -292,17 +292,14 @@ test.describe('Belastung', () => {
   test('C-02 Veränderung zur Vorwoche in Prozent', () => {
     const r = rng(12)
     for (let run = 0; run < 60; run++) {
-      const nThis = int(r, 3, 7)
-      const nPrev = int(r, 3, 7)
-      const a = [...Array(nThis)].map(() => int(r, 0, 900))
-      const b = [...Array(nPrev)].map(() => int(r, 1, 900))
-      const s = loadSummary([...a.map((l, i) => loadEntry(add(TODAY, -i), Math.max(l, 0) || 1)), ...b.map((l, i) => loadEntry(add(TODAY, -7 - i), l))], TODAY)
-      const t = sum(a.map((l) => Math.max(l, 0) || 1))
-      near(s.weeklyChangePct.value, r1(((t - sum(b)) / sum(b)) * 100), 1e-9, 'pct')
+      const a = [...Array(7)].map(() => int(r, 1, 900))
+      const b = [...Array(7)].map(() => int(r, 1, 900))
+      const s = loadSummary([...a.map((l, i) => loadEntry(add(TODAY, -i), l)), ...b.map((l, i) => loadEntry(add(TODAY, -7 - i), l))], TODAY)
+      near(s.weeklyChangePct.value, r1(((sum(a) - sum(b)) / sum(b)) * 100), 1e-9, 'pct')
     }
-    // zu wenige Vorwochentage oder Vorwochenlast 0: kein Wert
-    expect(loadSummary([0, 1, 2, 7, 8].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).weeklyChangePct.value).toBeNull()
-    expect(loadSummary([0, 1, 2, 7, 8, 9].map((i) => entry(add(TODAY, -i), [])), TODAY).weeklyChangePct.value).toBeNull()
+    // eine Woche mit Lücke oder Vorwochenlast 0: kein Wert
+    expect(loadSummary([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).weeklyChangePct.value).toBeNull()
+    expect(loadSummary([...Array(14).keys()].map((i) => entry(add(TODAY, -i), [])), TODAY).weeklyChangePct.value).toBeNull()
   })
 
   test('C-03 typische Woche und Sprung über 30 %', () => {
@@ -347,19 +344,17 @@ test.describe('Belastung', () => {
   test('C-04 Monotonie (Mittel/Standardabweichung) und Strain nach Foster', () => {
     const r = rng(14)
     for (let run = 0; run < 100; run++) {
-      const n = int(r, 5, 7)
-      const loads = [...Array(n)].map(() => int(r, 0, 800))
-      if (new Set(loads).size === 1) continue
-      const s = loadSummary(loads.map((l, i) => (l === 0 ? entry(add(TODAY, -i), []) : loadEntry(add(TODAY, -i), Math.min(l, 600)))), TODAY)
-      const x = loads.map((l) => Math.min(l, 600))
+      const x = [...Array(7)].map(() => Math.min(int(r, 0, 800), 600))
+      const s = loadSummary(x.map((l, i) => (l === 0 ? entry(add(TODAY, -i), []) : loadEntry(add(TODAY, -i), l))), TODAY)
       const m = avg(x)
-      const mono = m / Math.sqrt(avg(x.map((v) => (v - m) ** 2)))
-      near(s.monotony.value, r2(mono), 1e-9, 'monotonie')
-      if (x.length === 7) near(s.strain.value, Math.round(sum(x) * r2(mono)), 0, 'strain')
-      else expect(s.strain.value).toBeNull()
+      const sd = Math.sqrt(avg(x.map((v) => (v - m) ** 2)))
+      // Heute ohne Einheit ist der Tag offen; das Fenster endet dann gestern.
+      if (x[0] === 0 || sd < 0.05 * m) continue
+      near(s.monotony.value, r2(m / sd), 1e-9, 'monotonie')
+      near(s.strain.value, Math.round(sum(x) * r2(m / sd)), 0, 'strain')
     }
-    expect(loadSummary([0, 1, 2, 3].map((i) => loadEntry(add(TODAY, -i), 100 + i)), TODAY).monotony.value).toBeNull()
-    expect(loadSummary([0, 1, 2, 3, 4].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).monotony.value).toBeNull()
+    expect(loadSummary([0, 1, 2, 3, 4, 5].map((i) => loadEntry(add(TODAY, -i), 100 + i * 20)), TODAY).monotony.value).toBeNull()
+    expect(loadSummary([0, 1, 2, 3, 4, 5, 6].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).monotony.value).toBeNull()
   })
 
   test('C-05 akut/chronisch im Tagebuch (gekoppelt, voll abgedecktes Fenster)', () => {
@@ -367,7 +362,7 @@ test.describe('Belastung', () => {
     for (let run = 0; run < 80; run++) {
       const loads = [...Array(28)].map(() => int(r, 0, 600))
       const diary = loads.map((l, i) => (l ? loadEntry(add(TODAY, -i), l) : entry(add(TODAY, -i))))
-      if (sum(loads) === 0) continue
+      if (sum(loads) === 0 || loads[0] === 0) continue
       near(diaryAcuteChronic(diary, TODAY), sum(loads.slice(0, 7)) / 7 / (sum(loads) / 28), 1e-12)
     }
     expect(diaryAcuteChronic([], TODAY)).toBeNull()

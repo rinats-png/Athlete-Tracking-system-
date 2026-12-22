@@ -1050,6 +1050,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Frühere Zirkelwerte zum Ermüdungsindex wurden anders gerechnet und zählen nicht mit.",
+    "outdatedMetric": "nach früherer Rechnung, nicht vergleichbar",
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
     "eyebrow": "Auswertung",
     "yourValue": "Dein Wert",
@@ -1957,6 +1959,7 @@
     "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Die Bereitschaft ist das ungewichtete Mittel der beantworteten Fragen — eine Gewichtung liesse sich nicht begründen. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab."
   },
   "load": {
+    "fullWeeks": "Vergleiche brauchen vollständig erfasste Wochen. Ein Ruhetag ist ein Eintrag ohne Einheit.",
     "eyebrow": "Belastung",
     "title": "Trainingslast und Ermüdungsresistenz",
     "intro": "Die Last aus deinem Tagebuch (Dauer × Anstrengung) über Tage und Wochen, darunter, wie viel Leistung dir unter Ermüdung bleibt. Alles gegen dich selbst, nicht gegen andere.",

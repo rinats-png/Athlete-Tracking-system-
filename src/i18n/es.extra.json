@@ -1050,6 +1050,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Los valores anteriores del circuito para el índice de fatiga se calcularon de otra forma y no cuentan.",
+    "outdatedMetric": "según un cálculo anterior, no comparable",
     "modelPercentile": "Estimación por modelo a partir de media y desviación estándar",
     "eyebrow": "Valoración",
     "yourValue": "Tu valor",
@@ -1957,6 +1959,7 @@
     "disclaimer": "Todas las entradas son autoevaluaciones de un día, no mediciones. La disposición es la media no ponderada de las preguntas respondidas — una ponderación no podría justificarse. KYDON no deriva de esto ninguna autorización para entrenar ni ninguna valoración de salud."
   },
   "load": {
+    "fullWeeks": "Las comparaciones necesitan semanas registradas por completo. Un día de descanso es un registro sin sesión.",
     "eyebrow": "Carga",
     "title": "Carga de entrenamiento y resistencia a la fatiga",
     "intro": "La carga de tu diario (duración × esfuerzo) a lo largo de días y semanas y, debajo, cuánto rendimiento conservas bajo fatiga. Todo frente a ti mismo, no frente a otros.",

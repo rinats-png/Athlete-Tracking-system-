@@ -4,7 +4,7 @@ import { deriveMetrics } from '../src/lib/metrics/derive'
 import { loadSpike, loadSummary } from '../src/domain/load'
 import { acuteChronic } from '../src/domain/diary'
 import { readinessContext } from '../src/domain/readinessContext'
-import { criticalSpeed } from '../src/domain/sportModule'
+import { criticalSpeed, criticalSpeedIssue, moduleReadout } from '../src/domain/sportModule'
 import { criticalSpeedFromRuns } from '../src/domain/fieldPhysiology'
 import { assessQuality } from '../src/domain/dataQuality'
 import { FUEL_RULES } from '../src/data/fuelRules'
@@ -38,13 +38,13 @@ const tag = (i: number, rpe: number | null | 'ruhe' = 5) => ({ day: DAY(i), sess
 const reihe = (from: number, to: number, f: (i: number) => never | null = (i) => tag(i)) => Array.from({ length: to - from + 1 }, (_, k) => f(from + k)).filter((x) => x != null) as never[]
 
 test('S1: unbekannte Tage zählen im Belastungsverhältnis nicht als 0', () => {
-  // Lücken in den Wochen 2–4, letzte Woche voll: gleiche Last je erfasstem Tag.
-  expect(acuteChronic(reihe(0, 27, (i) => (i <= 20 && i % 2 ? null : tag(i))), DAY(27))).toBeCloseTo(1, 6)
+  // Lücken in den Wochen 2–4: kein Wert, auch nicht aus dem Mittel der bekannten Tage.
+  expect(acuteChronic(reihe(0, 27, (i) => (i <= 20 && i % 2 ? null : tag(i))), DAY(27))).toBeNull()
   // Ältere 21 Tage ohne RPE, oder die letzte Woche ohne RPE: kein Wert.
   expect(acuteChronic(reihe(0, 27, (i) => tag(i, i <= 20 ? null : 5)), DAY(27))).toBeNull()
   expect(acuteChronic(reihe(0, 27, (i) => tag(i, i > 20 ? null : 5)), DAY(27))).toBeNull()
   // Ein eingetragener Tag ohne Einheit ist ein Ruhetag und zählt 0.
-  expect(acuteChronic(reihe(0, 27, (i) => tag(i, i > 24 ? 'ruhe' : 5)), DAY(27))!).toBeLessThan(0.7)
+  expect(acuteChronic(reihe(0, 28, (i) => tag(i, i > 24 ? 'ruhe' : 5)), DAY(28))!).toBeLessThan(0.7)
 })
 
 test('M5: Strain nur aus einer ganz bekannten Woche', () => {
@@ -81,4 +81,62 @@ test('M9: ein Lauf ausserhalb 2–15 min wird am Ergebnis genannt', () => {
 
 test('Nr. 14: übertragene Disziplinspannen heissen nicht Konsensuspapier', () => {
   expect(FUEL_RULES.filter((r) => r.evidence.type === 'consensus' && r.evidence.specificity === 'general_athlete')).toEqual([])
+})
+
+// --- Nachprüfung -------------------------------------------------------------
+
+/** Fünfmal 300 je Woche; die Tage i % 7 = 5 und 6 sind Ruhetage. */
+const fuenf = (to: number, offen: number[] = []) => reihe(0, to, (i) => (offen.includes(i) ? null : tag(i, i % 7 > 4 ? 'ruhe' : 5)))
+const band = (d: never[], day: number) => readinessContext(d, [], DAY(day)).components.find((c) => c.key === 'load7')!
+
+test('N1: fehlende Tage werden weder als 0 noch als Durchschnitt gerechnet', () => {
+  // Alles eingetragen: 1,00 und kein Sprung.
+  expect(acuteChronic(fuenf(34), DAY(34))).toBeCloseTo(1, 6)
+  expect(loadSummary(fuenf(34), DAY(34)).weeklyChangePct.value).toBe(0)
+  // Nur heute noch offen: das Fenster endet gestern.
+  const heute = fuenf(34, [34])
+  expect(acuteChronic(heute, DAY(34))).toBeCloseTo(1, 6)
+  expect(loadSpike(loadSummary(heute, DAY(34))).pct).toBe(0)
+  expect(band(heute, 34).status).not.toBe('above')
+  // Heute nur ein Check-in ohne Einheit, gestern war ein Trainingstag: auch offen.
+  const checkin = fuenf(28)
+  expect(acuteChronic([...checkin.slice(0, 28), tag(28, 'ruhe')] as never[], DAY(28))).toBeCloseTo(1, 6)
+  // Zwei Ruhetage fehlen: kein Vergleich.
+  const luecke = fuenf(34, [33, 34])
+  const s = loadSummary(luecke, DAY(34))
+  expect(acuteChronic(luecke, DAY(34))).toBeNull()
+  expect(loadSpike(s)).toEqual({ spike: false, pct: null })
+  expect(s.weeklyChangePct.value).toBeNull()
+  expect(s.monotony.value).toBeNull()
+  expect(s.strain.value).toBeNull()
+  expect(band(luecke, 34).current).toBeNull()
+})
+
+test('M5: fast gleiche Belastung ergibt keine Monotonie', () => {
+  const s = loadSummary([...reihe(0, 5), { day: DAY(6), sessions: [{ id: 'x', durationMin: 43, rpe: 7 }] } as never], DAY(6))
+  expect(s.monotony.value).toBeNull()
+  expect(s.strain.value).toBeNull()
+})
+
+const lauf = (testSlug: string, values: Record<string, number>, day = '2026-10-01') => ({ testSlug, values, performedAt: `${day}T10:00:00.000Z`, metrics: {}, score: 1 }) as unknown as StoredResult
+
+test('N2: je Strecke zählt nur der jüngste Lauf', () => {
+  const neu = [lauf('run_1_5_mile', { durationSeconds: 540 }), lauf('cooper_12min', { distanceM: 3000 })]
+  const cs = criticalSpeed([...neu, lauf('cooper_12min', { distanceM: 2600 }, '2026-07-15')])!
+  expect(cs.speed).toBeCloseTo(3.256, 2)
+  expect(cs.from).toHaveLength(2)
+})
+
+test('M9: auch ohne Wert wird gesagt, warum', () => {
+  expect(criticalSpeedIssue([lauf('run_1_5_mile', { durationSeconds: 1000 }), lauf('cooper_12min', { distanceM: 2500 })])).toEqual({ outside: 1, implausible: false })
+  expect(criticalSpeedIssue([lauf('run_1_5_mile', { durationSeconds: 600 }), lauf('cooper_12min', { distanceM: 2500 })])).toEqual({ outside: 0, implausible: true })
+  const t = (values: Record<string, number>) => assessQuality({ testSlug: 'critical_speed_run', score: null, values, performedAt: '2026-10-01T10:00:00.000Z', protocol: {} } as never).reasons
+  expect(t({ run1DistanceM: 800, run1Seconds: 100, run2DistanceM: 2400, run2Seconds: 520 })).toContain('quality.runOutside')
+  expect(t({ run1DistanceM: 2400, run1Seconds: 520, run2DistanceM: 2500, run2Seconds: 600 })).toContain('quality.csImplausible')
+})
+
+test('S2: ein alter Zirkelwert heisst nicht «noch nicht gemessen»', () => {
+  const alt = { testSlug: 'fatigue_circuit_4x30s', values: {}, metrics: { fatigue_index_percent: 13.3 }, deriveVersion: '2026.12.1', performedAt: '2026-10-01T10:00:00.000Z', protocol: {}, score: 1 } as unknown as StoredResult
+  const m = moduleReadout([alt], 'combat')!.metrics.find((x) => x.key === 'fatigue_index_percent')!
+  expect(m).toMatchObject({ latest: null, outdated: true })
 })

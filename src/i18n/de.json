@@ -406,6 +406,7 @@
     "pullGrip": "Griff"
   },
   "metrics": {
+    "reps": "Wiederholungen",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativkraft",
@@ -545,6 +546,7 @@
     "hintSides": "Jede Zeile ist ein Versuch je Seite (Versuch 1, 2, 3). Gewertet wird je Seite der Bestwert oder der Mittelwert, alle Versuche bleiben erhalten. Ist nur eine Seite ungültig, ihr Feld leer lassen."
   },
   "quality": {
+    "csImplausible": "Aus diesen Läufen entsteht kein plausibler Wert: Mindestens einer war vermutlich nicht maximal (KYDON-Regel, nicht wissenschaftlich geprüft).",
     "status": {
       "valid": "Belastbar",
       "questionable": "Mit Vorbehalt",
@@ -1216,7 +1218,7 @@
       "trendMeta": "7-Tage-Mittel gegen die 7 davor",
       "trendNeeds": "braucht je 3 Wägungen in zwei Wochen",
       "ratio": "Belastungsverhältnis {{ratio}} (7 zu 28 Tage)",
-      "ratioNeeds": "Verhältnis ab vier Wochen Tagebuch: 14 bewertete Tage, davon 5 in den letzten 7, und Einträge in jeder Woche",
+      "ratioNeeds": "Verhältnis ab vier vollständig erfassten Wochen; ein Ruhetag ist ein Eintrag ohne Einheit",
       "completeness": "{{pct}} % der letzten 14 Tage erfasst",
       "noJudgement": "Nichts hier ist eine Empfehlung."
     },

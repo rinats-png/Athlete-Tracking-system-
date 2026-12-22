@@ -1050,6 +1050,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Eerdere circuitwaarden voor de vermoeidheidsindex zijn anders berekend en tellen niet mee.",
+    "outdatedMetric": "volgens een eerdere berekening, niet vergelijkbaar",
     "modelPercentile": "Modelschatting op basis van gemiddelde en spreiding",
     "eyebrow": "Evaluatie",
     "yourValue": "Jouw waarde",
@@ -1957,6 +1959,7 @@
     "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af."
   },
   "load": {
+    "fullWeeks": "Vergelijkingen vragen volledig geregistreerde weken. Een rustdag is een invoer zonder training.",
     "eyebrow": "Belasting",
     "title": "Trainingsbelasting en vermoeidheidsresistentie",
     "intro": "De belasting uit je dagboek (duur × inspanning) over dagen en weken, daaronder hoeveel prestatie je onder vermoeidheid overhoudt. Alles ten opzichte van jezelf, niet van anderen.",
