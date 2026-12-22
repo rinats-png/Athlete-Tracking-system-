@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { resetState } from './helpers'
 import { emptyData } from '../src/lib/store/schema'
-import type { AppLocale } from '../src/i18n/pick'
+import type { AppLocale } from '../src/i18n/locales'
 
 /**
  * Unabhängige Abnahme A07 (docs/sprint/ABNAHME-PAKETE.md): Kraftdreikampf-Vergleich in der Oberfläche.

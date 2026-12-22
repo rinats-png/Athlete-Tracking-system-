@@ -9,7 +9,7 @@ import { selectReferences, type SubjectContext } from '../src/domain/referenceSe
  */
 
 const person = (over: Partial<SubjectContext> = {}): SubjectContext => ({
-  sex: 'male', ageYears: 12, disciplineIds: [], mainSport: null, method: null, protocolVersion: null, ...over,
+  sex: 'male', ageYears: 12, disciplineIds: [], method: null, protocolVersion: null, ...over,
 })
 const griff = (kg: number, s: SubjectContext) => selectReferences('grip_strength', { gripKg: kg }, s)
 
@@ -25,6 +25,7 @@ test('A05-2: jede Regel mit Stufe stammt aus der zweitgelesenen Basis und trägt
   const kennungen = new Set(REFERENZBASIS.eintraege.map((e) => e.id))
   const fremd = REFERENCES.filter((e) => !e.id || !kennungen.has(e.id) || !/doi\.org/.test(e.source.study))
   const sel = griff(45, person({ ageYears: 55, disciplineIds: ['fencing'], mainSport: { disciplineId: 'fencing', performanceLevel: 'recreational', position: '', weightClass: '' } }))
+  expect(sel.primary).toBeNull()
   expect(fremd.map((e) => `${e.testSlug}: ${e.source.study}`)).toEqual([])
 })
 
@@ -44,7 +45,7 @@ test('A05-4: vermerkte Abweichung sperrt den Vergleich bei jedem Test', () => {
       mainSport: { disciplineId: e.disciplineIds?.[0] ?? null, performanceLevel: e.requires?.performanceLevels?.[0] ?? 'elite', position: '', weightClass: '' },
       method: e.requires?.methods?.[0] ?? null, protocolVersion: e.requires?.protocolVersions?.[0] ?? null, protocolDeviated: true,
     }
-    const wert = e.values?.[4] ?? e.mean ?? e.bands?.[1]?.min ?? 25
+    const wert = e.values?.[4] ?? e.mean ?? 25
     if (selectReferences(e.testSlug, { [e.metricKey]: wert, reps: 1 }, s).all.length) offen.push(e.id ?? e.testSlug)
   }
   expect(offen).toEqual([])
