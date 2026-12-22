@@ -60,11 +60,50 @@ englisch; angehängte Sätze fielen ebenfalls auf Englisch zurück
 (`contentRegistry.ts`, `testProcedure.ts:1103`). Die neuen Übersetzungen sind
 maschinell und nicht muttersprachlich geprüft.
 
+## Versuchstabelle (behoben)
+
+Die Tabelle schreibt den gewerteten Versuch in ein Feld. Bei 14 Tests
+überschrieb sie damit eine Einzeleingabe. Sie steht jetzt nur noch, wo ein
+Versuch genau einer Kennzahl entspricht (`attemptContextFor`,
+`src/domain/assessment.ts`); sonst gelten die Einzelfelder. Dieselben Tests
+nimmt auch der Kiosk nicht mehr an. Beim 1RM bleibt die Tabelle (ein Versuch =
+eine Last); die Wiederholungen werden einmal für die gewertete Last eingetragen.
+
+| Test | überschriebenes Feld |
+|---|---|
+| `repeated_sprint_ability` | `sprint1S` |
+| `fatigue_circuit_4x30s` | `repsSet1` |
+| `strength_3rm`, `strength_5rm`, `strength_10rm` | Kniebeuge |
+| `single_leg_hop` | `hopLeftCm` |
+| `eccentric_adductor_strength`, `isometric_adduction_single_leg` | `forceLeftN` |
+| `repeated_sprint_bike` | `peakPowerW` (bei Wertung «bester» inhaltlich richtig) |
+| `multiple_jump_test` | `meanJumpHeightCm` |
+| `critical_power_test`, `fv_profile_ergometer`, `force_velocity_jump_profile` | die Modellgrösse (CP, Pmax) |
+| `opener_simulation` | `successfulAttempts` (grösste Einzelzahl statt Summe) |
+
+Nebenbefund, mitbehoben: 47 Eingabefelder hatten in keiner Sprache eine
+Beschriftung; angezeigt wurde der Schlüssel (`fields.sprint1S`).
+
+### Bereits gespeicherte Messungen
+
+Nichts wird umgerechnet. **Betroffen ist erkennbar:** ein Ergebnis eines dieser
+Tests mit nicht leerem `attempts` (im CSV: Anzahl Versuche grösser 0). Dort
+steht im genannten Feld der gewertete Versuch; daraus gerechnete Werte (Mittel,
+Abfall, Summe, Asymmetrie, Bestwert) folgen ihm. **Ob der Wert falsch ist, ist
+nicht sicher erkennbar:** die überschriebene Eingabe wurde nicht gespeichert.
+Anhaltspunkt bei RSA: weicht `sprint1S` vom ersten Versuch ab, wurde
+wahrscheinlich die Zeit eines anderen Sprints eingesetzt. Berichtigen lässt
+sich der Wert unter «Wert korrigieren»; die Versuche bleiben stehen. Ob es
+solche Ergebnisse gibt, ist offen (kein Zugriff auf Nutzerdaten). Ein Hinweis
+am Ergebnis in der App ist nicht gebaut.
+
+`tests/versuche.spec.ts` prüft die Regel über alle 160 Tests und je einen
+Ablauf für RSA und 5RM im Browser.
+
 ## Offen: nur gemeldet
 
 | Schwere | Test | Widerspruch | Vorschlag | Stelle |
 |---|---|---|---|---|
-| verfälscht | `repeated_sprint_ability`, `fatigue_circuit_4x30s`, `single_leg_hop`, `eccentric_adductor_strength`, `isometric_adduction_single_leg`, `strength_3rm`, `strength_5rm`, `strength_10rm` | Kennzahl ist kein Eingabefeld. Die Versuchstabelle schreibt den «besten Versuch» in das erste Pflichtfeld (Sprint 1, Satz 1, linke Seite, Kniebeuge) und überschreibt dort die Eingabe | `attemptContextFor` gibt `null`, wenn die Kennzahl kein Feld ist (keine Tabelle). Ändert die Eingabe, deshalb erst entscheiden | `src/domain/assessment.ts:168`, `src/features/tests/AttemptTable.tsx` |
 | verfälscht | `squat_jump` | Halten: Katalog 3 s, Vorschrift und Bibliothek 2 s | «mindestens 2 Sekunden»; neue Protokollfassung | `testCatalogAdditions.ts:181`, `testProcedure.ts:616`, `testProcedureLibrary.ts:51` |
 | verfälscht | `grip_strength` | Pause 1 min / mindestens 30 s / 30–60 s; Drücken 2–3 s / 3–5 s; Stehen / Sitzen | eine Fassung festlegen (z. B. 60 s, 3 s), neue Protokollfassung | `testCatalogSportSpecific.ts:116`, `testProcedure.ts:929`, `testProcedureLibrary.ts:25` |
 | verfälscht | `lunge_time` | Zeit ab «Signal/Bewegungsbeginn» — unterscheidet sich um die Reaktionszeit | ab Signal oder ab Bewegung festlegen | `testCatalogLibrary.ts:362` |
