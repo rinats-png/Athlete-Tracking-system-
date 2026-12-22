@@ -81,7 +81,7 @@ und 12, nicht die Beschreibung des Erbauers. Die Liste steht vor den Prüffälle
 | S13 | L13: Wiederholte Sprints nur von 14 bis 35, Grenzen eingeschlossen, auch beim Einlesen einer Plandatei; Aufsichtshinweis unter 18 an jeder Einheit mit Maximalkraft | 13, 14, 35, 36, unbekannt; Vorlage, Block, Datei |
 | S14 | L19: Ohne Einwilligung kein automatischer Vorschlag zum Steigern, und der Hinweis steht an jeder der drei Stellen | Regel und Oberfläche |
 | S15 | Nr. 11: Überlast vor Umfangssprung vor «locker zu hart» vor «hart zu hart», für jede Kombination | alle 16 Kombinationen |
-| S16 | Nr. 12: Kein Lauf-Befund trägt «belegt», wenn seine Grenze eine Hausregel ist; die Lücke unter 30 km steht unter jedem Befund | Regel und Texte |
+| S16 | Nr. 12: Kein Lauf-Befund trägt «belegt», wenn seine Grenze eine Hausregel ist (Nr. 12 verlangt es für die vier Warnungen, `schwellen.md` auch für den Befund zum Tempo; klargestellt 22.12. nach der Prüfung); die Lücke unter 30 km steht unter jedem Befund | Regel und Texte |
 | S17 | Jeder neue Schutztext nennt sich eigene Regel und «nicht wissenschaftlich geprüft», in 8 Sprachen | Wörterbücher |
 | S18 | Schutz läuft ohne Netz; 320 px ohne waagrechtes Rollen, hell und dunkel, axe ohne Befund; Firefox und WebKit | O1 bis O6 |
 | S19 | Erwachsene mit Geburtsdatum verlieren nichts: Umsatz, Gewichtsband, Stoffliste und Peak Week bleiben | Oberfläche am 18. Geburtstag |
