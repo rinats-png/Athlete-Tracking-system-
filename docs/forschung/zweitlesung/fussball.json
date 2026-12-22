@@ -1,0 +1,1021 @@
+{
+ "lesung": "KI-Zweitlesung; per Skript aus den Originalquellen extrahiert. Dossier war vorher gelesen (nicht blind). Keine Freigabe.",
+ "datum": "2026-12-22",
+ "quellen": [
+  {
+   "id": "F7",
+   "zitat": "Paco u. a. 2025, Biol Sport",
+   "doi": "10.5114/biolsport.2025.144406",
+   "pmid": "40182728",
+   "lizenz": "CC BY (ohne Versionsangabe im PMC-Lizenztext)",
+   "fundstelle": "Tab. 1 (Alter); Ergebnistext zu Abb. 4 (Position)",
+   "protokoll": "Laufband-Rampe 1 %, Start 8 km/h, +1 km/h je 60 s; Italien Serie A, Maenner; VO2peak ml/kg/min",
+   "werte": {
+    "alter": [
+     {
+      "alter": "18-20",
+      "n_tests": 165,
+      "mittel": 61.83,
+      "sd": 4.87
+     },
+     {
+      "alter": "21-25",
+      "n_tests": 234,
+      "mittel": 61.82,
+      "sd": 6.11
+     },
+     {
+      "alter": "26-30",
+      "n_tests": 222,
+      "mittel": 61.64,
+      "sd": 5.19
+     },
+     {
+      "alter": ">=31",
+      "n_tests": 108,
+      "mittel": 59.91,
+      "sd": 6.12
+     }
+    ],
+    "position": [
+     {
+      "position": "Mittelfeld",
+      "mittel": 62.88,
+      "sd": 5.63
+     },
+     {
+      "position": "Sturm",
+      "mittel": 61.1,
+      "sd": 5.74
+     },
+     {
+      "position": "Abwehr",
+      "mittel": 60.78,
+      "sd": 5.13
+     }
+    ]
+   },
+   "hinweis": "n zaehlt Tests; Methodik nennt 16-38 Jahre, erste Gruppe im Text 18-20; Gruppensumme 729 gegen 727 ausgewertete Tests; Positions-n nicht angegeben"
+  },
+  {
+   "id": "F4",
+   "zitat": "Silva u. a. 2022, IJERPH",
+   "doi": "10.3390/ijerph19020998",
+   "pmid": "35055819",
+   "lizenz": "CC BY 4.0",
+   "fundstelle": "Tab. 4",
+   "protokoll": "Nachwuchs m U15-U19, eine Mannschaft; CMJ Optojump, Haende an der Huefte, 3 Versuche; Sprint 0,5 m vor Lichtschranke; Mittel (SD)",
+   "werte": {
+    "n": {
+     "CD": 26,
+     "CM": 33,
+     "ED": 26,
+     "EM": 19,
+     "F": 19
+    },
+    "tabelle": {
+     "CMJ (cm)": {
+      "CD": "38.88 ± 5.76",
+      "CM": "38.68 ± 4.58",
+      "ED": "39.30 ± 5.81",
+      "EM": "42.31 ± 7.87",
+      "F": "40.88 ± 5.72"
+     },
+     "5-m (s)": {
+      "CD": "1.27 ± 0.14",
+      "CM": "1.25 ± 0.14",
+      "ED": "1.27 ± 0.13",
+      "EM": "1.23 ± 0.18",
+      "F": "1.25 ± 0.16"
+     },
+     "10-m (s)": {
+      "CD": "2 ± 0.15",
+      "CM": "2 ± 0.17",
+      "ED": "2.02 ± 0.14",
+      "EM": "1.95 ± 0.21",
+      "F": "1.98 ± 0.21"
+     },
+     "15-m (s)": {
+      "CD": "2.68 ± 0.20",
+      "CM": "2.68 ± 0.22",
+      "ED": "2.67 ± 0.19",
+      "EM": "2.59 ± 0.26",
+      "F": "2.63 ± 0.25"
+     },
+     "20-m (s)": {
+      "CD": "3.34 ± 0.21",
+      "CM": "3.34 ± 0.25",
+      "ED": "3.32 ± 0.21",
+      "EM": "3.23 ± 0.30",
+      "F": "3.30 ± 0.27"
+     },
+     "25-m (s)": {
+      "CD": "3.99 ± 0.23",
+      "CM": "3.98 ± 0.29",
+      "ED": "3.97 ± 0.23",
+      "EM": "3.87 ± 0.33",
+      "F": "3.94 ± 0.31"
+     },
+     "30-m (s)": {
+      "CD": "4.58 ± 0.25",
+      "CM": "4.58 ± 0.33",
+      "ED": "4.56 ± 0.28",
+      "EM": "4.46 ± 0.37",
+      "F": "4.54 ± 0.35"
+     },
+     "MSS (km/h)": {
+      "CD": "30.76 ± 2.50",
+      "CM": "30.52 ± 0.64",
+      "ED": "31.18 ± 2.98",
+      "EM": "31.34 ± 2.61",
+      "F": "31.06 ± 2.87"
+     },
+     "VIFT (km/h)": {
+      "CD": "18.09 ± 1.34",
+      "CM": "18.42 ± 1.50",
+      "ED": "18.55 ± 1.13",
+      "EM": "18.71 ± 1.05",
+      "F": "18.02 ± 1.64"
+     },
+     "ASR (km/h)": {
+      "CD": "12.67 ± 2.57",
+      "CM": "12.10 ± 2.60",
+      "ED": "12.63 ± 3.16",
+      "EM": "12.63 ± 2.34",
+      "F": "13.03 ± 2.66"
+     },
+     "COD right (s)": {
+      "CD": "8.91 ± 0.36",
+      "CM": "9 ± 0.32",
+      "ED": "8.93 ± 0.34",
+      "EM": "8.87 ± 0.30",
+      "F": "9 ± 0.38"
+     },
+     "COD left (s)": {
+      "CD": "8.91 ± 0.31",
+      "CM": "8.99 ± 0.34",
+      "ED": "8.94 ± 0.35",
+      "EM": "8.86 ± 0.33",
+      "F": "8.93 ± 0.32"
+     },
+     "COD–AI%": {
+      "CD": "−1.90 ± 1.97",
+      "CM": "−1.83 ± 1.35",
+      "ED": "−2.19 ± 1.99",
+      "EM": "−1.82 ± 1.05",
+      "F": "−1.76 ± 1.18"
+     }
+    }
+   },
+   "hinweis": "Text nennt 124, Alters- und Positions-n ergeben je 123; keine signifikanten Positionsunterschiede"
+  },
+  {
+   "id": "F5",
+   "zitat": "Nikolaidis u. a. 2018, Front Physiol",
+   "doi": "10.3389/fphys.2018.01619",
+   "pmid": "30498457",
+   "lizenz": "CC BY 4.0",
+   "fundstelle": "Tab. 4 (Mittel [90-%-KI])",
+   "protokoll": "Griechenland 3./4. Liga, m; SJ/CMJ Optojump, 2 Versuche, bester; 20 m, 0,5 m vor Lichtschranke, 2 Versuche",
+   "werte": [
+    {
+     "alter": "12–14 YO (N = 16)",
+     "position": "GK",
+     "n": 1,
+     "sj_cm": "32.5",
+     "cmj_cm": "32.1",
+     "sprint20m_s": "3.41"
+    },
+    {
+     "alter": "12–14 YO (N = 16)",
+     "position": "DF",
+     "n": 4,
+     "sj_cm": "26.5[22.6;30.4]",
+     "cmj_cm": "29.2[25.1;33.3]",
+     "sprint20m_s": "3.41[3.29;3.53]"
+    },
+    {
+     "alter": "12–14 YO (N = 16)",
+     "position": "MF",
+     "n": 7,
+     "sj_cm": "27.3[22.1;32.4]",
+     "cmj_cm": "30.2[25.8;34.6]",
+     "sprint20m_s": "3.40[3.27;3.53]"
+    },
+    {
+     "alter": "12–14 YO (N = 16)",
+     "position": "FW",
+     "n": 4,
+     "sj_cm": "23.6[20.1;27.1]",
+     "cmj_cm": "23.8[20.7;27.0]",
+     "sprint20m_s": "3.57[3.39;3.75]"
+    },
+    {
+     "alter": "14–16 YO (N = 36)",
+     "position": "GK",
+     "n": 3,
+     "sj_cm": "28.8[22.3;35.4]",
+     "cmj_cm": "31.4[27.8;34.9]",
+     "sprint20m_s": "3.37[2.93;3.81]"
+    },
+    {
+     "alter": "14–16 YO (N = 36)",
+     "position": "DF",
+     "n": 11,
+     "sj_cm": "26.9[24.1;29.6]",
+     "cmj_cm": "29.1[26.4;31.8]",
+     "sprint20m_s": "3.24[3.15;3.33]"
+    },
+    {
+     "alter": "14–16 YO (N = 36)",
+     "position": "MF",
+     "n": 16,
+     "sj_cm": "28.6[26.5;30.6]",
+     "cmj_cm": "30.0[28.3;31.7]",
+     "sprint20m_s": "3.19[3.13;3.24]"
+    },
+    {
+     "alter": "14–16 YO (N = 36)",
+     "position": "FW",
+     "n": 6,
+     "sj_cm": "24.2[21.7;26.8]",
+     "cmj_cm": "26.7[23.7;28.9]",
+     "sprint20m_s": "3.39[3.23;3.54]"
+    },
+    {
+     "alter": "16–18 YO (N = 47)",
+     "position": "GK",
+     "n": 4,
+     "sj_cm": "27.3[22.9;31.7]",
+     "cmj_cm": "30.0[25.1;34.8]",
+     "sprint20m_s": "3.29[3.17;3.40]"
+    },
+    {
+     "alter": "16–18 YO (N = 47)",
+     "position": "DF",
+     "n": 21,
+     "sj_cm": "29.0[27.0;31.0]",
+     "cmj_cm": "31.8[29.8;33.8]",
+     "sprint20m_s": "3.20[3.15;3.25]"
+    },
+    {
+     "alter": "16–18 YO (N = 47)",
+     "position": "MF",
+     "n": 16,
+     "sj_cm": "32.3[29.4;35.3]",
+     "cmj_cm": "33.9[31.2;36.6]",
+     "sprint20m_s": "3.13[3.07;3.19]"
+    },
+    {
+     "alter": "16–18 YO (N = 47)",
+     "position": "FW",
+     "n": 6,
+     "sj_cm": "36.6[32.5;40.7]",
+     "cmj_cm": "36.7[33.6;39.8]",
+     "sprint20m_s": "3.09[2.98;3.19]"
+    },
+    {
+     "alter": ">18 YO (N = 93)",
+     "position": "GK",
+     "n": 7,
+     "sj_cm": "36.0[33.6;38.3]",
+     "cmj_cm": "37.3[34.9;39.6]",
+     "sprint20m_s": "3.10[3.03;3.17]"
+    },
+    {
+     "alter": ">18 YO (N = 93)",
+     "position": "DF",
+     "n": 33,
+     "sj_cm": "36.0[34.7;37.2]",
+     "cmj_cm": "37.7[36.4;39.0]",
+     "sprint20m_s": "3.08[3.05;3.10]"
+    },
+    {
+     "alter": ">18 YO (N = 93)",
+     "position": "MF",
+     "n": 41,
+     "sj_cm": "35.3[34.2;36.4]",
+     "cmj_cm": "37.4[36.2;38.6]",
+     "sprint20m_s": "3.07[3.05;3.10]"
+    },
+    {
+     "alter": ">18 YO (N = 93)",
+     "position": "FW",
+     "n": 12,
+     "sj_cm": "34.7[32.6;36.7]",
+     "cmj_cm": "36.0[34.2;37.9]",
+     "sprint20m_s": "3.07[3.02;3.11]"
+    }
+   ],
+   "hinweis": "Intervalle sind 90-%-Vertrauensintervalle, keine SD; GK 12-14 n=1"
+  },
+  {
+   "id": "BK1",
+   "zitat": "Ramos u. a. 2021, Front Sports Act Living",
+   "doi": "10.3389/fspor.2021.629453",
+   "pmid": "34179772",
+   "lizenz": "CC BY 4.0",
+   "fundstelle": "Tab. 4",
+   "protokoll": "Portugal Basketball m, Auswahlteams; CMJ Chronojump, T-Test Lichtschranke; 1 Uebungs- + 2 Wertungsversuche, bester",
+   "werte": {
+    "n": {
+     "12": 12,
+     "13": 97,
+     "14": 75,
+     "15": 70,
+     "16": 27
+    },
+    "cmj_cm": {
+     "12": {
+      "P10": 25.4,
+      "P25": 27.9,
+      "P50": 29.8,
+      "P75": 32.1
+     },
+     "13": {
+      "P10": 23.18,
+      "P25": 26.5,
+      "P50": 29.5,
+      "P75": 32.7,
+      "P90": 37.05
+     },
+     "14": {
+      "P10": 25.6,
+      "P25": 28.1,
+      "P50": 31.6,
+      "P75": 34.7,
+      "P90": 37.4
+     },
+     "15": {
+      "P10": 27.4,
+      "P25": 31.4,
+      "P50": 33.9,
+      "P75": 37.2,
+      "P90": 39.5
+     },
+     "16": {
+      "P10": 28.5,
+      "P25": 31.3,
+      "P50": 35.8,
+      "P75": 39.4,
+      "P90": 42.0
+     }
+    },
+    "t_test_s": {
+     "13": {
+      "P10": 11.2,
+      "P25": 10.68,
+      "P50": 10.33,
+      "P75": 9.93,
+      "P90": 9.62
+     },
+     "14": {
+      "P10": 11.33,
+      "P25": 10.76,
+      "P50": 10.16,
+      "P75": 9.76,
+      "P90": 9.43
+     },
+     "15": {
+      "P10": 10.16,
+      "P25": 9.9,
+      "P50": 9.5,
+      "P75": 9.1,
+      "P90": 9.03
+     },
+     "16": {
+      "P10": 10.27,
+      "P25": 9.82,
+      "P50": 9.44,
+      "P75": 9.09,
+      "P90": 8.84
+     },
+     "12": {
+      "P25": 10.69,
+      "P50": 10.32,
+      "P75": 9.77,
+      "P90": 9.43
+     }
+    }
+   },
+   "hinweis": "T-Test: P10 = langsam"
+  },
+  {
+   "id": "H1",
+   "zitat": "Krichen u. a. 2026, J Funct Morphol Kinesiol",
+   "doi": "10.3390/jfmk11030250",
+   "pmid": "42496389",
+   "lizenz": "CC BY 4.0",
+   "fundstelle": "Tab. 5",
+   "protokoll": "Tunesien Handball; Takei, stehend, 2 Versuche, dominante Hand, kg",
+   "werte": {
+    "perzentile": [
+     5,
+     10,
+     25,
+     50,
+     75,
+     90,
+     95
+    ],
+    "n": {
+     "m U11": 75,
+     "w U11": 55,
+     "m U13": 67,
+     "w U13": 91,
+     "m U15": 40,
+     "w U15": 42
+    },
+    "zeilen": {
+     "m U11": [
+      12.0,
+      12.6,
+      13.9,
+      16.2,
+      19.2,
+      22.3,
+      23.5
+     ],
+     "w U11": [
+      10.2,
+      11.7,
+      14.1,
+      15.7,
+      17.9,
+      20.2,
+      21.5
+     ],
+     "m U13": [
+      13.4,
+      15.3,
+      17.9,
+      20.9,
+      24.0,
+      31.3,
+      33.7
+     ],
+     "w U13": [
+      11.9,
+      12.7,
+      15.6,
+      19.2,
+      23.2,
+      26.6,
+      30.0
+     ],
+     "m U15": [
+      19.9,
+      22.5,
+      25.3,
+      31.1,
+      34.5,
+      39.6,
+      40.0
+     ],
+     "w U15": [
+      16.7,
+      18.2,
+      21.0,
+      23.2,
+      26.4,
+      28.7,
+      34.3
+     ]
+    }
+   },
+   "hinweis": "n je Zelle im Text der Quelle bestaetigt"
+  },
+  {
+   "id": "R1",
+   "zitat": "McMahon u. a. 2022, Sensors",
+   "doi": "10.3390/s22228669",
+   "pmid": "36433265",
+   "lizenz": "CC BY 4.0",
+   "fundstelle": "Ergebnistext",
+   "protokoll": "Rugby League Profis England; Kraftmessplatte, Haende an der Huefte, Mittel aus 3",
+   "werte": [
+    {
+     "position": "Stuermer",
+     "n": 66,
+     "cmj_cm": 34.1,
+     "sd": 4.2
+    },
+    {
+     "position": "Hintermannschaft",
+     "n": 55,
+     "cmj_cm": 36.4,
+     "sd": 4.5
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "zitat": "Compton u. a., Sports Med, online 2025; Korrektur 10.1007/s40279-025-02337-9",
+   "doi": "10.1007/s40279-025-02251-0",
+   "pmid": "40887564",
+   "lizenz": "CC BY 4.0",
+   "fundstelle": "Zusatzmaterial 9, Tab. S7",
+   "protokoll": "Meta-Regression Frauenfussball nach Stufe; Verfahren gemischt; Werte = Achsenabschnitt bzw. Unterschied (90-%-KI)",
+   "werte": [
+    [
+     "Table S7. A summary of meta-regression results."
+    ],
+    [
+     "Protocol and procedure",
+     "Reference",
+     "",
+     "Difference",
+     "",
+     "Magnitude",
+     "Qualitative interpretation"
+    ],
+    [
+     "",
+     "Tier",
+     "Intercept (90% CIs)",
+     "",
+     "Tier",
+     "Slope (90% CIs)",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Cardiorespiratory fitness",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "O2 max",
+     "",
+     "Tier 3",
+     "48.9 (47.3 to 50.6)",
+     "",
+     "Tier 4 to 5",
+     "0.8 (–2.1 to 3.7)",
+     "",
+     "Small",
+     "Inconclusive"
+    ],
+    [
+     "YYIRL1",
+     "",
+     "Tier 2",
+     "921 (675 to 1167)",
+     "",
+     "Tier 3",
+     "170 (–25 to 364)",
+     "",
+     "Moderate",
+     "Trivial and substantial"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Tier 4 to 5",
+     "354 (141 to 567)",
+     "",
+     "Large",
+     "Substantial"
+    ],
+    [
+     "",
+     "",
+     "Tier 3",
+     "1091 (991 to 1190)",
+     "",
+     "Tier 4 to 5",
+     "184 (66 to 302)",
+     "",
+     "Moderate",
+     "Substantial"
+    ],
+    [
+     "vIFT",
+     "",
+     "Tier 2",
+     "16.5 (14.1 to 18.9)",
+     "",
+     "Tier 3",
+     "2.0 (–0.2 to 4.2)",
+     "",
+     "Large",
+     "Trivial and substantial"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Tier 4 to 5",
+     "2.5 (0.4 to 4.5)",
+     "",
+     "Large",
+     "Substantial"
+    ],
+    [
+     "",
+     "",
+     "Tier 3",
+     "18.5 (17.7 to 19.3)",
+     "",
+     "Tier 4 to 5",
+     "0.5 (–1.9 to 2.9)",
+     "",
+     "Small",
+     "Inconclusive"
+    ],
+    [
+     "Acceleration",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "5 m",
+     "",
+     "Tier 2",
+     "1.18 (1.03 to 1.33)",
+     "",
+     "Tier 3",
+     "0.02 (–0.11 to 0.14)",
+     "",
+     "Small",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Tier 4 to 5",
+     "–0.01 (–0.14 to 0.13)",
+     "",
+     "Trivial",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "",
+     "Tier 3",
+     "1.20 (1.13 to 1.26)",
+     "",
+     "Tier 4 to 5",
+     "–0.03 (–0.04 to 0.00)",
+     "",
+     "Small",
+     "Trivial and substantial"
+    ],
+    [
+     "10 m",
+     "",
+     "Tier 2",
+     "2.02 (1.94 to 2.11)",
+     "",
+     "Tier 3",
+     "–0.03 (–0.12 to 0.05)",
+     "",
+     "Small",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Tier 4 to 5",
+     "–0.06 (–0.14 to 0.02)",
+     "",
+     "Moderate",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "",
+     "Tier 3",
+     "1.99 (1.96 to 2.02)",
+     "",
+     "Tier 4 to 5",
+     "–0.03 (–0.05 to 0.00)",
+     "",
+     "Small",
+     "Trivial and substantial"
+    ],
+    [
+     "Sprint",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "20 m",
+     "",
+     "Tier 2",
+     "3.61 (3.50 to 3.72)",
+     "",
+     "Tier 3",
+     "–0.17 (–0.28 to –0.06)",
+     "",
+     "Moderate",
+     "Substantial"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Tier 4 to 5",
+     "–0.22 (–0.32 to –0.11)",
+     "",
+     "Large",
+     "Substantial"
+    ],
+    [
+     "",
+     "",
+     "Tier 3",
+     "3.43 (3.39 to 3.48)",
+     "",
+     "Tier 4 to 5",
+     "–0.04 (–0.08 to –0.01)",
+     "",
+     "Small",
+     "Substantial"
+    ],
+    [
+     "30 m",
+     "",
+     "Tier 2",
+     "5.23 (5.08 to 5.38)",
+     "",
+     "Tier 3",
+     "–0.32 (–0.46 to –0.18)",
+     "",
+     "Large",
+     "Substantial"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Tier 4 to 5",
+     "–0.47 (–0.60 to –0.34)",
+     "",
+     "Large",
+     "Substantial"
+    ],
+    [
+     "",
+     "",
+     "Tier 3",
+     "4.91 (4.82 to 5.00)",
+     "",
+     "Tier 4 to 5",
+     "–0.15 (–0.24 to –0.05)",
+     "",
+     "Moderate",
+     "Substantial"
+    ],
+    [
+     "C",
+     ""
+    ],
+    [
+     "Change of direction",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "5-0-5",
+     "",
+     "Tier 2",
+     "2.65 (2.51 to 2.80)",
+     "",
+     "Tier 3",
+     "–0.06 (–0.20 to 0.07)",
+     "",
+     "Moderate",
+     "Inconclusive"
+    ],
+    [
+     "Maximal velocity",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Measured and observed",
+     "",
+     "Tier 3",
+     "26.3 (25.4 to 27.1)",
+     "",
+     "Tier 4 and 5",
+     "0.8 (–0.1 to 0.7)",
+     "",
+     "Small",
+     "Trivial and substantial"
+    ],
+    [
+     "Lower limb strength",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "1 RM back squat",
+     "",
+     "Tier 3",
+     "84.3 (69.0 to 99.5)",
+     "",
+     "Tier 4 and 5",
+     "–2.0 (–17.5 to 13.6)",
+     "",
+     "Trivial",
+     "Inconclusive"
+    ],
+    [
+     "Lower limb power",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "SJ",
+     "Optical/contact",
+     "Restricted",
+     "Tier 2",
+     "25.5 (22.9 to 28.1)",
+     "",
+     "Tier 3",
+     "2.6 (–1.1 to 6.3)",
+     "",
+     "Moderate",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Tier 4 and 5",
+     "6.2 (2.7 to 9.7)",
+     "",
+     "Large",
+     "Substantial"
+    ],
+    [
+     "",
+     "",
+     "",
+     "Tier 3",
+     "28.1 (26.1 to 30.1)",
+     "",
+     "Tier 4 and 5",
+     "3.6 (0.7 to 6.4)",
+     "",
+     "Moderate",
+     "Substantial"
+    ],
+    [
+     "CMJ",
+     "Force plate",
+     "Restricted",
+     "Tier 3",
+     "28.5 (27.0 to 30.1)",
+     "",
+     "Tier 4 and 5",
+     "0.2 (–3.1 to 3.4)",
+     "",
+     "Trivial",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "Optical/contact",
+     "Restricted",
+     "Tier 2",
+     "30.0 (24.2 to 35.8)",
+     "",
+     "Tier 3",
+     "0.01 (–4.9 to 4.9)",
+     "",
+     "Trivial",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Tier 4 and 5",
+     "3.3 (–3.6 to 10.2)",
+     "",
+     "Moderate",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "",
+     "",
+     "Tier 3",
+     "30.0 (28.4 to 31.6)",
+     "",
+     "Tier 4 and",
+     "3.3 (1.3 to 5.4)",
+     "",
+     "Moderate",
+     "Substantial"
+    ],
+    [
+     "",
+     "",
+     "Unrestricted",
+     "Tier 3",
+     "34.5 (31.3 to 37.8)",
+     "",
+     "Tier 4 and",
+     "8.8 (2.5 to 15.1)",
+     "",
+     "Large",
+     "Substantial"
+    ],
+    [
+     "BJ",
+     "",
+     "Unrestricted",
+     "Tier 2",
+     "189.7 (181.2 to 198.3)",
+     "",
+     "Tier 3",
+     "–0.7 (–6.2 to 4.9)",
+     "",
+     "Trivial",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Tier 4 and 5",
+     "–0.1 (–5.7 to 5.5)",
+     "",
+     "Trivial",
+     "Inconclusive"
+    ],
+    [
+     "",
+     "",
+     "",
+     "Tier 3",
+     "189.1 (181.3 to 196.9)",
+     "",
+     "Tier 4 and 5",
+     "0.5 (–6.2 to 7.2)",
+     "",
+     "Trivial",
+     "Inconclusive"
+    ]
+   ],
+   "hinweis": "Zeilen unveraendert uebernommen. Stufenmittel waeren berechnet (Abschnitt + Unterschied), ohne Stufen-SD und ohne n je Stufe"
+  }
+ ]
+}
