@@ -67,8 +67,9 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
       {offered.length > 1 && (
         <div className="mt-3">
           <p className="text-[12px] text-ink-secondary" aria-hidden>{t('development.compareWith')}</p>
+          {/* Zwei Spalten statt umbrechender Bahn: bei 320 px höchstens drei Zeilen, alles sichtbar. */}
           <SegmentedControl<ComparisonKey>
-            className="mt-1"
+            className="mt-1 grid! grid-cols-2 sm:flex! [&>button]:px-2 [&>button]:text-[13px] max-sm:[&>button:last-child:nth-child(odd)]:col-span-2"
             label={t('development.compareWith')}
             value={selected!.key}
             onChange={setPicked}
@@ -139,7 +140,8 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
   const slug = result.testSlug
   const { key, base } = option
   const verdict = option.verdict
-  const tone = verdict ? TONE[verdict] : 'text-ink-secondary'
+  // Besser/schlechter-Farbe nur, wenn auch die belastbare Einordnung ein Urteil hat (Regel 7).
+  const tone = verdict && a.reliable.verdict ? TONE[verdict] : 'text-ink-secondary'
   const { literature } = option
   const limit = formatLimit(slug, option, locale)
   const value = base ? formatDifference(slug, base.value, locale, { near: base.value, signed: false }) : ''

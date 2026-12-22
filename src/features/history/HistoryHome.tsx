@@ -17,6 +17,8 @@ import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
 import { comparableDevice, comparableResults, judgeAgainst, typicalErrorPercent } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
+import { ratingContextOf } from '@/features/shared/profileContext'
+import { assessPerformance } from '@/domain/performanceAssessment'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
@@ -89,6 +91,8 @@ export function HistoryHome() {
   const judged = shown.length >= 2 ? judgeAgainst(data.results, shown[shown.length - 1], [shown[0]]) : null
   // Nur für die Balken an den Punkten; das Urteil kommt aus `judgeAgainst`.
   const error = activeSlug && judged?.reason !== 'too_few' ? typicalErrorPercent(data.results, activeSlug, device) : null
+  // Farbe nur, wenn auch die belastbare Einordnung der jüngsten Messung ein Urteil hat.
+  const coloured = shown.length >= 2 && assessPerformance(data.results, shown[shown.length - 1], { context: ratingContextOf(data.profile) }).reliable.verdict != null
   const change = judged && test ? formatChange(test.slug, judged, locale) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
@@ -139,7 +143,7 @@ export function HistoryHome() {
           ) : (
             <>
               <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <span className="font-display text-[46px] leading-none font-bold tracking-[-0.03em] tabular-nums">{fmt(last!.value)}</span>
+                <span className="font-display text-[clamp(34px,12vw,46px)] leading-none font-bold tracking-[-0.03em] tabular-nums">{fmt(last!.value)}</span>
                 {judged && test && <ChangePill diff={judged.difference} value={last!.value} unit={test.primaryUnit} locale={locale} />}
               </div>
               {last && <OutdatedMark result={last} className="mt-1 text-[var(--k-deep-soft)]" />}
@@ -163,7 +167,7 @@ export function HistoryHome() {
             {/* Veränderung im gewählten Zeitraum; grün nur, wenn sie über dem
                 eigenen Messfehler liegt (Regel 7). */}
             <p className="text-[14px] text-ink-secondary">{change ? t('historyHome.change') : t('historyHome.latest')}</p>
-            <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')}>
+            <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', coloured && improved === 'improved' && 'text-delta-up', coloured && improved === 'declined' && 'text-delta-down')}>
               {change ?? (last ? fmt(last.value) : '—')}
             </p>
             <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
@@ -188,7 +192,7 @@ export function HistoryHome() {
               </div>
               <div>
                 <dt className="label-tag">{t('historyHome.development')}</dt>
-                <dd className={cn('mt-0.5 font-semibold', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')} data-testid="history-verdict" data-verdict={improved ?? 'insufficient'}>
+                <dd className={cn('mt-0.5 font-semibold', coloured && improved === 'improved' && 'text-delta-up', coloured && improved === 'declined' && 'text-delta-down')} data-testid="history-verdict" data-verdict={improved ?? 'insufficient'}>
                   {improved ? t(`historyHome.${improved}`) : t('historyHome.insufficient')}
                 </dd>
                 {improved && (

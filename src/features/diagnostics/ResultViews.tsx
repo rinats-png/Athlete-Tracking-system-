@@ -67,7 +67,7 @@ export function ResultViews({
       <span>{t('result.yourValue')}</span> · {pick(test.name, locale)}
     </span>
   )
-  const big = 'font-display text-[52px] leading-none font-bold tracking-[-0.03em] tabular-nums'
+  const big = 'font-display text-[clamp(36px,12vw,52px)] leading-none font-bold tracking-[-0.03em] tabular-nums'
   const previous = change.previous
   const gap = <p className="rounded-[var(--radius-card)] bg-[var(--k-tone-note)] p-[18px] text-[13px] leading-relaxed text-[var(--k-tone-note-ink)]">{t(gapKey(result.testSlug, rating.gap))}</p>
 

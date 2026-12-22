@@ -67,7 +67,6 @@ test('ohne Netz nach dem ersten Laden: messen und einordnen', async ({ page, con
 })
 
 test('320 px: der grosse Messwert bleibt innerhalb der Karte', async ({ page }) => {
-  test.fail(true, 'Mangel A07-1: «kg» läuft bei dreistelligen Werten bis an den Kartenrand und wird angeschnitten')
   await page.setViewportSize({ width: 320, height: 720 })
   await messen(page, 'de', 'light', '180', '1')
   await page.waitForTimeout(1500)
