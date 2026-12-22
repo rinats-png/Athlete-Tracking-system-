@@ -528,7 +528,9 @@
     "soloTitle": "Le test de groupe appartient au mode entraîneur",
     "soloBody": "En mode entraîneur, tu gères plusieurs athlètes et peux les tester à une station, à tour de rôle.",
     "toKiosk": "Saisir en mode kiosque",
-    "otherMethod": "Méthode de mesure différente ou manquante, non prise en compte"
+    "otherMethod": "Méthode de mesure différente ou manquante, non prise en compte",
+    "openFields_one": "Champs obligatoires restants : {{count}}",
+    "openFields_other": "Champs obligatoires restants : {{count}}"
   },
   "coachDash": {
     "title": "Espace entraîneur",
@@ -2529,7 +2531,8 @@
       "band": "Contrôle synthétique",
       "bandText": "{{runs}} courses synthétiques à {{fps}} images/s et {{noise}} px de bruit ; {{found}} contacts trouvés sur {{expected}}.",
       "bandConditions": "Reproduit comme dans cette vidéo : {{missing}} % d'images manquantes, {{uncertain}} % de jambes détectées de façon incertaine.",
-      "bandFrontal": "{{runs}} courses synthétiques de face/de dos à {{fps}} images/s avec {{noise}} px de bruit ; {{found}} analysées."
+      "bandFrontal": "{{runs}} courses synthétiques de face/de dos à {{fps}} images/s avec {{noise}} px de bruit ; {{found}} analysées.",
+      "noBand": "Règle KYDON, non vérifiée scientifiquement : si les points de l’image sont trop instables ou trop incertains, ou s’il manque trop d’images, nous n’affichons aucune valeur. Sinon, la bande d’erreur serait trop étroite."
     },
     "demo": {
       "button": "Exemple avec un coureur synthétique",
@@ -2651,7 +2654,7 @@
     },
     "pelvic": {
       "title": "Obliquité du bassin, amplitude",
-      "sub": "angle dans l'image de la ligne des hanches, mouvement moyen sur {{n}} foulées ; une caméra en biais l'agrandit jusqu'à 19 % – inclus dans l'erreur"
+      "sub": "Angle à l’image de la ligne des hanches, mouvement moyen sur {{n}} foulées. Règle KYDON, non vérifiée scientifiquement : une caméra placée de biais donne un angle trop grand. Nous prévoyons pour cela jusqu’à 39 % d’erreur."
     },
     "sections": {
       "title": "Début et fin de la vidéo",
@@ -4801,7 +4804,9 @@
       "motionEntries": "Analyses du mouvement",
       "calibrations": "Étalonnages de la caméra",
       "referenceReps": "Répétitions de référence personnelles"
-    }
+    },
+    "trimmed_one": "Journées de test de plus de 250 participants ramenées à 250 : {{count}}.",
+    "trimmed_other": "Journées de test de plus de 250 participants ramenées à 250 : {{count}}."
   },
   "sync": {
     "title": "Synchronisation avec le compte",
@@ -5032,9 +5037,10 @@
         "wristsOverhead": "Mains au-dessus de la tête",
         "flight": "Pieds décollés du sol"
       },
+      "criterionNote": "Règle KYDON, non vérifiée scientifiquement : la caméra compare uniquement des points articulaires. Ce n’est pas une décision d’arbitre et elle peut être trop indulgente.",
       "criterionTally": "{{criterion}} : atteinte sur {{yes}} de {{of}} rép.",
       "criterion": {
-        "ipf_squat_depth": "Profondeur selon la règle de compétition IPF"
+        "ipf_squat_depth": "Point de la hanche sous le point du genou"
       },
       "unreviewed": "Règle non vérifiée · aperçu",
       "say": {
@@ -5042,7 +5048,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Objectif atteint.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Profondeur de compétition non atteinte."
+          "ipf_squat_depth": "{{count}}. Point de la hanche pas sous le point du genou."
         }
       },
       "flip": "Changer de caméra",
@@ -5487,6 +5493,7 @@
       },
       "hints": "Indications",
       "noHints": "Aucune indication pour cette série.",
+      "ruleNote": "Règle KYDON, non vérifiée scientifiquement : si l’enregistrement est trop incertain, KYDON n’affiche aucune valeur. Les conseils sur le mouvement n’apparaissent généralement qu’après deux répétitions qui ressortent.",
       "notCounted": "Non comptées : {{count}}",
       "maybePartial": "{{count}} répétitions détectées. {{maybe}} de plus peut-être effectuées (faible amplitude). Ajoute-les avec +1 si elles comptent.",
       "history": "Séances précédentes",
@@ -5565,7 +5572,7 @@
     "boundsNote": "Laissé vide, le plafond sans règle s’applique (±{{pct}} % autour de la valeur d’origine). Les limites sont enregistrées avec le plan.",
     "min": "min",
     "max": "max",
-    "none": "Aucune modification possible : {{n}} positions sont à leur limite, {{open}} n’ont pas de plage dans leur règle.",
+    "none": "Aucune modification possible. À la limite : {{n}} (sans réglage de ta part, à la hausse, au plus 30 % au-dessus du plan d’origine ; sous « Tes limites par position », tu peux autoriser plus). Sans plage dans la règle : {{open}}.",
     "preview": "{{n}} modifications ; {{limit}} positions restent, car elles sont à leur limite.",
     "bound": {
       "rule": "plage de la règle « {{rule}} » {{min}}–{{max}}, non vérifiée",
@@ -6840,7 +6847,8 @@
       "same_as_previous": "Avec deux mesures, c'est la même chose que la dernière mesure.",
       "too_few": "Il faut pour cela trois mesures à des jours différents.",
       "no_sport": "Ton sport manque dans ton profil.",
-      "no_organisation": "Aucune exigence d'une organisation n'est enregistrée pour ce test."
+      "no_organisation": "Aucune exigence d'une organisation n'est enregistrée pour ce test.",
+      "needs_five": "À partir de la cinquième mesure : comparaison avec la moyenne des quatre précédentes."
     },
     "otherNote": "Cela montre où tu te situes par rapport à ce groupe. Cela ne dit rien de ta propre évolution."
   },

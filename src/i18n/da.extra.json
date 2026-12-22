@@ -528,7 +528,9 @@
     "soloTitle": "Gruppetesten hører til trænertilstand",
     "soloBody": "I trænertilstand administrerer du flere atleter og kan teste dem ved én station efter tur.",
     "toKiosk": "Registrér i kioskfunktion",
-    "otherMethod": "Anden eller manglende målemetode, ikke medregnet"
+    "otherMethod": "Anden eller manglende målemetode, ikke medregnet",
+    "openFields_one": "Obligatoriske felter, der mangler: {{count}}",
+    "openFields_other": "Obligatoriske felter, der mangler: {{count}}"
   },
   "coachDash": {
     "title": "Trænerområde",
@@ -2045,7 +2047,7 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, endnu ikke et fund.",
       "share": "{{pct}} % af den samlede tid",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Løbefaldet sammenligner løb 7–8 med løb 1–2. Kun simuleringer med samme forudsætninger sammenlignes. KYDON-regel, ikke videnskabeligt gennemgået: En vurdering gives fra seks simuleringer på forskellige dage og kun, hvis de to seneste afviger til samme side fra medianen af de tidligere (uden disse to). Afvigelsen skal være større end din sædvanlige variation, på stationerne mindst 3 %."
+      "method": "Løbefaldet sammenligner løb 7–8 med løb 1–2. Kun simuleringer med samme forudsætninger sammenlignes. KYDON-regel, ikke videnskabeligt efterprøvet: En vurdering gives fra seks simuleringer på forskellige dage og kun, hvis de to seneste afviger til samme side fra medianen af de tidligere (uden disse to). Afvigelsen skal være større end din sædvanlige variation, på stationerne mindst 3 %."
     },
     "combat": {
       "title": "Kampsportsrunder",
@@ -2053,7 +2055,7 @@
       "decay": "Sidste mod første runde: −{{pct}} % · {{date}}",
       "decayUp": "Sidste mod første runde: +{{pct}} % · {{date}}",
       "aria": "Aktioner pr. runde som søjler",
-      "method": "KYDON-regel, ikke videnskabeligt gennemgået: Rundefaldet sammenligner sidste runde med den første, fra tre runder. En vurdering gives fra seks målinger på forskellige dage med samme forudsætninger og kun, hvis de to seneste afviger til samme side, mere end din sædvanlige variation."
+      "method": "KYDON-regel, ikke videnskabeligt efterprøvet: Rundefaldet sammenligner sidste runde med den første, fra tre runder. En vurdering gives fra seks målinger på forskellige dage med samme forudsætninger og kun, hvis de to seneste afviger til samme side, mere end din sædvanlige variation."
     }
   },
   "fueling": {
@@ -2529,7 +2531,8 @@
       "band": "Kunstig prøve",
       "bandText": "{{runs}} kunstige løb med {{fps}} billeder/s og {{noise}} px støj; {{found}} af {{expected}} isæt fundet.",
       "bandConditions": "Efterlignet som i denne video: {{missing}} % manglende billeder, {{uncertain}} % usikkert genkendte ben.",
-      "bandFrontal": "{{runs}} kunstige løb forfra/bagfra med {{fps}} billeder/s og {{noise}} px støj; {{found}} analyseret."
+      "bandFrontal": "{{runs}} kunstige løb forfra/bagfra med {{fps}} billeder/s og {{noise}} px støj; {{found}} analyseret.",
+      "noBand": "KYDON-regel, ikke videnskabeligt efterprøvet: Er billedpunkterne for urolige eller for usikre, eller mangler der for mange billeder, viser vi ingen værdi. Ellers ville fejlmargenen blive for smal."
     },
     "demo": {
       "button": "Eksempel med en kunstig løber",
@@ -2651,7 +2654,7 @@
     },
     "pelvic": {
       "title": "Bækkenskævhed, udsving",
-      "sub": "billedvinkel af hoftelinjen, gennemsnitlig bevægelse over {{n}} dobbeltskridt; et skråt kamera forstørrer den op til 19 % – med i fejlen"
+      "sub": "Hoftelinjens billedvinkel, gennemsnitlig bevægelse over {{n}} dobbeltskridt. KYDON-regel, ikke videnskabeligt efterprøvet: Et skråt kamera gør vinklen for stor. Derfor regner vi med op til 39 % fejl."
     },
     "sections": {
       "title": "Start og slut i videoen",
@@ -4801,7 +4804,9 @@
       "motionEntries": "Bevægelsesanalyser",
       "calibrations": "Kamerakalibreringer",
       "referenceReps": "Egne referencegentagelser"
-    }
+    },
+    "trimmed_one": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}.",
+    "trimmed_other": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}."
   },
   "sync": {
     "title": "Synkronisering med kontoen",
@@ -5032,9 +5037,10 @@
         "wristsOverhead": "Hænder over hovedet",
         "flight": "Fødder fri af gulvet"
       },
+      "criterionNote": "KYDON-regel, ikke videnskabeligt efterprøvet: Kameraet sammenligner kun ledpunkter. Det er ingen dommerkendelse og kan være for mildt.",
       "criterionTally": "{{criterion}}: nået i {{yes}} af {{of}} gent.",
       "criterion": {
-        "ipf_squat_depth": "Dybde efter IPF-konkurrenceregel"
+        "ipf_squat_depth": "Hoftepunkt under knæpunkt"
       },
       "unreviewed": "Regel ikke gennemgået · forhåndsvisning",
       "say": {
@@ -5042,7 +5048,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Mål nået.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Konkurrencedybde ikke nået."
+          "ipf_squat_depth": "{{count}}. Hoftepunktet ikke under knæpunktet."
         }
       },
       "flip": "Skift kamera",
@@ -5487,6 +5493,7 @@
       },
       "hints": "Hint",
       "noHints": "Ingen hint i dette sæt.",
+      "ruleNote": "KYDON-regel, ikke videnskabeligt efterprøvet: Er optagelsen for usikker, viser KYDON ingen værdi. Tip om bevægelsen kommer for det meste først efter to iøjnefaldende gentagelser.",
       "notCounted": "Ikke talt: {{count}}",
       "maybePartial": "{{count}} gentagelser registreret. {{maybe}} flere muligvis udført (lille bevægelsesudslag). Tilføj med +1, hvis de hører med.",
       "history": "Tidligere træninger",
@@ -5565,7 +5572,7 @@
     "boundsNote": "Står feltet tomt, gælder loftet uden regel (±{{pct}} % omkring den oprindelige værdi). Grænserne gemmes sammen med planen.",
     "min": "min.",
     "max": "maks.",
-    "none": "Ingen ændring mulig: {{n}} positioner er ved deres grænse, {{open}} har intet interval i deres regel.",
+    "none": "Ingen ændring mulig. Ved grænsen: {{n}} (uden egen indstilling opad højst 30 % over den oprindelige plan; under »Egne grænser pr. position« kan du tillade mere). Uden interval i reglen: {{open}}.",
     "preview": "{{n}} ændringer; {{limit}} positioner bliver, fordi de er ved deres grænse.",
     "bound": {
       "rule": "interval for reglen »{{rule}}« {{min}}–{{max}}, ikke kontrolleret",
@@ -6840,7 +6847,8 @@
       "same_as_previous": "Med to målinger er det det samme som den seneste måling.",
       "too_few": "Det kræver tre målinger på forskellige dage.",
       "no_sport": "Din sport mangler i profilen.",
-      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test."
+      "no_organisation": "Der er ikke gemt krav fra en organisation for denne test.",
+      "needs_five": "Fra femte måling: sammenligning med gennemsnittet af de fire forrige."
     },
     "otherNote": "Det viser, hvor du står i forhold til gruppen. Det siger intet om din egen udvikling."
   },

@@ -92,6 +92,11 @@ export function AuthScreen({ onSignedIn }: { onSignedIn: (account: Account) => v
   const leave = (account: Account) => {
     writeAccount(account)
     setPhase('scatter')
+    try {
+      sessionStorage.removeItem('kydon.auth.email.v1')
+    } catch {
+      // Ohne Sitzungsspeicher gibt es nichts zu räumen.
+    }
     window.setTimeout(() => onSignedIn(account), 1150)
   }
 
@@ -194,10 +199,34 @@ function useAuthError() {
   return (reason: AuthOutcome['reason']) => (reason ? t(`auth.error.${reason}`) : null)
 }
 
+/**
+ * Die getippte E-Mail übersteht ein Neuladen (App-Update, nachgeladener
+ * Baustein fehlt). Nur sie, nur in diesem Tab, und nach der Anmeldung weg.
+ */
+const KEPT_EMAIL = 'kydon.auth.email.v1'
+function useKeptEmail(initial: string) {
+  const [email, setEmail] = useState(() => {
+    try {
+      return initial || sessionStorage.getItem(KEPT_EMAIL) || ''
+    } catch {
+      return initial
+    }
+  })
+  const keep = (value: string) => {
+    setEmail(value)
+    try {
+      sessionStorage.setItem(KEPT_EMAIL, value)
+    } catch {
+      // Ohne Sitzungsspeicher bleibt sie nur bis zum Neuladen.
+    }
+  }
+  return [email, keep] as const
+}
+
 function SignInPane({ onDone, initialEmail }: { onDone: (account: Account) => void; initialEmail: string }) {
   const { t } = useTranslation()
   const message = useAuthError()
-  const [email, setEmail] = useState(initialEmail)
+  const [email, setEmail] = useKeptEmail(initialEmail)
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -444,10 +473,15 @@ function RegisterDetails({
 }) {
   const { t } = useTranslation()
   const message = useAuthError()
-  const { name, email, sensitive } = draft
+  const { name, sensitive } = draft
   const setName = (v: string) => onDraft({ ...draft, name: v })
-  const setEmail = (v: string) => onDraft({ ...draft, email: v })
   const setSensitive = (v: RegisterDraft['sensitive']) => onDraft({ ...draft, sensitive: v })
+  // Die Adresse übersteht zusätzlich das Neuladen (Sitzungsspeicher), der Entwurf nur den Schritt zurück.
+  const [email, keepEmail] = useKeptEmail(draft.email)
+  const setEmail = (v: string) => {
+    keepEmail(v)
+    onDraft({ ...draft, email: v })
+  }
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)

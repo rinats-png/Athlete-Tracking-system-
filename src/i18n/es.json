@@ -409,7 +409,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Fuerza relativa",
-    "sinclair_points": "Puntos Sinclair",
+    "sinclair_points": "Estimación Sinclair (un solo levantamiento, factores 2021–2024)",
     "avg_pace_s_per_500m": "Ritmo por 500 m",
     "avg_power_w": "Potencia media",
     "watts_per_kg": "Vatios por kg",
@@ -515,7 +515,8 @@
     "deviceRequired": "En este test el resultado depende del dispositivo. Anota cuál se usó — si no, el valor no será comparable después.",
     "notANumber": "Número no válido o ambiguo – p. ej. {{example}}",
     "date": "Introduce una fecha válida",
-    "choice": "Elige una de las opciones"
+    "choice": "Elige una de las opciones",
+    "flightPerJump": "No es posible más de 1 s de vuelo por salto. Revisa el número de saltos y el tiempo de vuelo."
   },
   "attempts": {
     "title": "Intentos",
@@ -540,7 +541,8 @@
       "line_missed": "No válido: línea no alcanzada",
       "equipment": "No válido: equipo",
       "other": "No válido: otro motivo"
-    }
+    },
+    "hintSides": "Cada fila es un intento por lado (intento 1, 2, 3). Cuenta el mejor o la media de cada lado y se conservan todos los intentos. Si solo un lado no es válido, deja su campo vacío."
   },
   "quality": {
     "status": {

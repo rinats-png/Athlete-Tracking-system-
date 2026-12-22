@@ -1,5 +1,5 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, Medal, Search } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -44,16 +44,18 @@ export function SearchScreen() {
   const locale = useLocale()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
-  /*
-   * Das Feld führt seinen eigenen Text. Hinge es an der Adresse, gingen auf
-   * langsamen Geräten Zeichen verloren: die Adresse zieht erst nach, wenn die
-   * Treffer gezeichnet sind, und überschriebe bis dahin das Getippte. Gefiltert
-   * wird nachrangig, die Adresse folgt nach einer kurzen Pause.
-   */
-  const urlQuery = params.get('q') ?? ''
-  const [text, setText] = useState(urlQuery)
-  const query = useDeferredValue(text)
-  const written = useRef(urlQuery)
+  const location = useLocation()
+  const navigationType = useNavigationType()
+  // Das Feld führt seinen Wert selbst: hinge er an der Adresse, gingen auf langsamen Geräten Zeichen verloren.
+  const [query, setQuery] = useState(() => params.get('q') ?? '')
+  useEffect(() => {
+    // Nur fremde Wechsel (zurück, Menü) übernehmen, nicht das eigene Mitschreiben.
+    // Die Marke bleibt im Verlaufseintrag stehen: «zurück» dorthin ist kein eigenes Mitschreiben.
+    const own = navigationType === 'REPLACE' && (location.state as { typed?: boolean } | null)?.typed
+    if (!own) setQuery(params.get('q') ?? '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key])
+  const searched = useDeferredValue(query)
   const chip = (TRAINING_FOCI as readonly string[]).includes(params.get('ziel') ?? '') ? (params.get('ziel') as TrainingFocus) : null
   const [open, setOpen] = useState<Partial<Record<SearchKind, boolean>>>({})
   const { data } = useAppData()
@@ -90,33 +92,19 @@ export function SearchScreen() {
     const plans = index.plans.filter((p) => libraryPlanUsable(p, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN)))
     return [...sessionDocs(plans, w, exercises, DISCIPLINES), ...planDocs(plans, w, DISCIPLINES), ...exerciseDocs(exercises)]
   }, [planOn, index, exercises, weeks])
-  const groups = useMemo(() => groupHits(searchAll([...library, ...base], query, chip ? [chip] : [])), [library, base, query, chip])
+  const groups = useMemo(() => groupHits(searchAll([...library, ...base], searched, chip ? [chip] : [])), [library, base, searched, chip])
   const active = query.trim() !== '' || chip != null
   const sessionsLoading = planOn && active && (weeks == null || index == null || exercises == null)
 
-  const write = (q: string, ziel: string | null) => {
-    if (q === urlQuery && ziel === chip) return
+  const setParam = (key: 'q' | 'ziel', value: string | null) => {
     const next = new URLSearchParams(params)
-    if (q) next.set('q', q)
-    else next.delete('q')
-    if (ziel) next.set('ziel', ziel)
-    else next.delete('ziel')
-    written.current = q
-    setParams(next, { replace: true })
+    if (key === 'q') setQuery(value ?? '')
+    else if (query) next.set('q', query)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setParams(next, { replace: true, state: { typed: true } })
+    setOpen({})
   }
-  // Kurze Pause beim Tippen → Adresse nachführen.
-  useEffect(() => {
-    if (text === urlQuery) return
-    const id = window.setTimeout(() => write(text, chip), 400)
-    return () => window.clearTimeout(id)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, urlQuery, chip])
-  // Die Adresse hat sich von aussen geändert (Verweis, Zurück): Feld folgt.
-  useEffect(() => {
-    if (urlQuery === written.current) return
-    written.current = urlQuery
-    setText(urlQuery)
-  }, [urlQuery])
 
   const start = (doc: SearchDoc) => {
     const ref = doc.session
@@ -213,13 +201,8 @@ export function SearchScreen() {
           <Search size={18} aria-hidden className="shrink-0 text-ink-muted" />
           <input
             type="search"
-            value={text}
-            onChange={(e) => {
-              setText(e.target.value)
-              setOpen({})
-            }}
-            // Vor dem Sprung zu einem Treffer: der Rückweg zeigt dieselbe Suche.
-            onBlur={() => write(text, chip)}
+            value={query}
+            onChange={(e) => setParam('q', e.target.value)}
             placeholder={t('search.placeholder')}
             autoFocus
             enterKeyHint="search"
@@ -239,10 +222,7 @@ export function SearchScreen() {
             key={f}
             type="button"
             aria-pressed={chip === f}
-            onClick={() => {
-              write(text, chip === f ? null : f)
-              setOpen({})
-            }}
+            onClick={() => setParam('ziel', chip === f ? null : f)}
             data-testid={`search-focus-${f}`}
             className={cn('min-h-11 rounded-pill border px-3 text-[13px]', chip === f ? 'border-accent bg-accent-quiet font-semibold text-accent-text' : 'border-glass-border bg-glass-strong text-ink-secondary')}
           >

@@ -217,9 +217,13 @@ test.describe('Anwendung', () => {
     const { record } = standCalibration('mittel', ORTHO_FRONT, null, squat(FULL.mittel))
     const a = perform('back_squat', 'back_squat', { cam: ORTHO_FRONT, mods: { hipShift: 0.06 } })
     const b = perform('back_squat', 'back_squat', { cam: ORTHO_FRONT, mods: { hipShift: 0.06 }, calibration: record })
-    const ua = valueOf(a.features[1], 'hip_shift')?.u ?? 0
-    const ub = valueOf(b.features[1], 'hip_shift')?.u ?? Infinity
-    expect(ub).toBeLessThan(ua)
+    // Ohne eigene Schulterbreite ist die Drehung zu unsicher: kein Wert (Schwellen nr 40)
+    expect(valueOf(a.features[1], 'hip_shift')).toBeUndefined()
+    expect(reasonOf(a.features[1], 'hip_shift')).toBe('view')
+    const truth = truthAt(b, b.reps[1].turnT).hipLateral - truthAt(b, b.reps[1].startT).hipLateral
+    const v = valueOf(b.features[1], 'hip_shift')
+    expect(v, reasonOf(b.features[1], 'hip_shift')).toBeDefined()
+    expect(Math.abs((v?.value ?? NaN) - truth), `hip_shift = ${v?.value} ± ${v?.u}, Wahrheit ${truth.toFixed(3)}`).toBeLessThanOrEqual((v?.u ?? 0) + 0.004)
   })
 
   test('Kalibrierung einer anderen Ansicht: Seitenmerkmale ohne abgeleiteten Wert, Grund «calibration»', () => {

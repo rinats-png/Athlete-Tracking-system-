@@ -25,7 +25,7 @@ import { localDay } from '@/domain/diary'
 export function MedsPanel() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { health, updateHealth } = useAppData()
+  const { health, updateHealth, activeAthleteId } = useAppData()
   const [open, setOpen] = useState(false)
   const today = localDay()
   const active = health.meds.filter((m) => m.to == null || m.to >= today)
@@ -64,7 +64,7 @@ export function MedsPanel() {
         }
       />
       <div className="px-4 py-3">
-        {open && <MedForm onDone={() => setOpen(false)} />}
+        {open && <MedForm key={activeAthleteId} onDone={() => setOpen(false)} />}
         {health.meds.length === 0 && !open && <p className="text-[13px] text-ink-secondary">{t('health.meds.empty')}</p>}
         {active.length > 0 && (
           <>
@@ -82,12 +82,16 @@ export function MedsPanel() {
       </div>
     </Panel>
   )
+}
 
-  function MedForm({ onDone }: { onDone: () => void }) {
+/** Steht auf Modulebene, damit eine Änderung im Bestand Getipptes nicht verwirft; der Schlüssel je Person sitzt am Aufruf. */
+function MedForm({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation()
+  const { updateHealth } = useAppData()
     const [kind, setKind] = useState<StoredMedEntry['kind']>('supplement')
     const [name, setName] = useState('')
     const [dose, setDose] = useState('')
-    const [from, setFrom] = useState(today)
+  const [from, setFrom] = useState(localDay)
     const [to, setTo] = useState('')
     const [note, setNote] = useState('')
 
@@ -156,5 +160,4 @@ export function MedsPanel() {
         </div>
       </div>
     )
-  }
 }

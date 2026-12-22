@@ -74,10 +74,14 @@ export function ProfileScreen() {
   const athleteName = athletes.find((a) => a.id === activeAthleteId)?.name.trim()
 
   const latestWeight = data.biometrics.find((b) => b.bodyWeightKg != null)
-  const [weight, setWeight] = useState<number | null>(latestWeight?.bodyWeightKg ?? null)
-  // Freiwillig und ohne Vorbelegung: ein Körperfettwert gilt für den Tag
-  // seiner Messung, nicht für jedes spätere Wiegen.
-  const [bodyFat, setBodyFat] = useState<number | null>(null)
+  // Eingaben gehören Person und Tag; unberührt zeigen die Felder den Bestand. Ein
+  // Körperfettwert gilt nur für den Tag seiner Messung.
+  const owner = `${activeAthleteId}|${localDay()}`
+  const [weightInput, setWeightInput] = useState<{ owner: string; value: number | null } | null>(null)
+  const [fatInput, setFatInput] = useState<{ owner: string; value: number | null } | null>(null)
+  const todaysFat = data.biometrics.find((b) => b.measuredOn === localDay())?.bodyFatPercent ?? null
+  const weight = weightInput?.owner === owner ? weightInput.value : (latestWeight?.bodyWeightKg ?? null)
+  const bodyFat = fatInput?.owner === owner ? fatInput.value : todaysFat
   const [confirmReset, setConfirmReset] = useState(false)
   const [importError, setImportError] = useState<string | null>(null)
   const [intro, setIntro] = useState(() => introEnabled())
@@ -237,7 +241,7 @@ export function ProfileScreen() {
                 label={t('dashboard.bodyWeight')}
                 unit="kg"
                 value={weight}
-                onChange={setWeight}
+                onChange={(value) => setWeightInput({ owner, value })}
                 min={20}
                 max={400}
                 step={0.1}
@@ -249,7 +253,7 @@ export function ProfileScreen() {
                 label={t('profile.bodyFat')}
                 unit="%"
                 value={bodyFat}
-                onChange={setBodyFat}
+                onChange={(value) => setFatInput({ owner, value })}
                 min={0}
                 max={70}
                 step={0.1}
@@ -259,15 +263,17 @@ export function ProfileScreen() {
                 size="md"
                 className="w-full"
                 disabled={weight == null || (bodyFat != null && (bodyFat < 0 || bodyFat > 70))}
-                onClick={() =>
-                  weight != null &&
+                onClick={() => {
+                  if (weight == null) return
+                  const day = localDay()
                   saveBiometric({
-                    measuredOn: localDay(),
+                    measuredOn: day,
                     bodyWeightKg: weight,
-                    bodyFatPercent: bodyFat,
+                    // Über Mitternacht offen: das Feld von gestern gilt nicht für heute.
+                    bodyFatPercent: owner.endsWith(day) ? bodyFat : (data.biometrics.find((b) => b.measuredOn === day)?.bodyFatPercent ?? null),
                     restingHr: data.profile.restingHr,
                   })
-                }
+                }}
               >
                 {t('profile.saveWeight')}
               </Button>

@@ -146,12 +146,15 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
         performanceLevel: draft.performanceLevel,
         onboardingStep: nextIndex,
       })
-      if (draft.weightKg != null) {
+      // Nur ein geändertes Gewicht ist eine Messung von heute; das vorbelegte ist womöglich alt.
+      // Was heute schon gemessen wurde, bleibt daneben stehen.
+      if (draft.weightKg != null && draft.weightKg !== data.biometrics.find((b) => b.bodyWeightKg != null)?.bodyWeightKg) {
+        const today = data.biometrics.find((b) => b.measuredOn === localDay())
         saveBiometric({
           measuredOn: localDay(),
           bodyWeightKg: draft.weightKg,
-          bodyFatPercent: null,
-          restingHr: null,
+          bodyFatPercent: today?.bodyFatPercent ?? null,
+          restingHr: today?.restingHr ?? null,
         })
       }
       return

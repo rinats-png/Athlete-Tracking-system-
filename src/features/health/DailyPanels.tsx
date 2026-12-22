@@ -37,7 +37,7 @@ function lastDays(n: number): string[] {
 export function SymptomPanel() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { health, updateHealth } = useAppData()
+  const { health, activeAthleteId } = useAppData()
   const [open, setOpen] = useState(false)
   const days = useMemo(() => lastDays(DAYS_SHOWN), [])
   const used = symptomsUsed(health.symptoms)
@@ -54,7 +54,7 @@ export function SymptomPanel() {
         }
       />
       <div className="px-4 py-3">
-        {open && <SymptomForm onDone={() => setOpen(false)} />}
+        {open && <SymptomForm key={activeAthleteId} onDone={() => setOpen(false)} />}
         {used.length === 0 && !open && <p className="text-[13px] text-ink-secondary">{t('health.symptoms.empty')}</p>}
         {used.map((key) => {
           const series = symptomSeries(health.symptoms, key, days)
@@ -78,13 +78,20 @@ export function SymptomPanel() {
       </div>
     </Panel>
   )
+}
 
-  function SymptomForm({ onDone }: { onDone: () => void }) {
-    const today = localDay()
-    const [day, setDay] = useState(today)
+/** Gemerkt wird nur, was geändert wurde; alles andere zeigt den Eintrag des gewählten Tages. */
+function SymptomForm({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation()
+  const { health, updateHealth } = useAppData()
+  const [day, setDay] = useState(localDay)
     const existing = health.symptoms.find((s) => s.day === day)
-    const [items, setItems] = useState<Record<string, number>>(() => Object.fromEntries((existing?.items ?? []).map((i) => [i.key, i.severity])))
-    const [note, setNote] = useState(existing?.note ?? '')
+  const [touched, setTouched] = useState<Record<string, number | null>>({})
+  const [noteInput, setNote] = useState<string | null>(null)
+  const items = Object.fromEntries(
+    Object.entries({ ...Object.fromEntries((existing?.items ?? []).map((i) => [i.key, i.severity])), ...touched }).filter((e): e is [string, number] => e[1] != null),
+  )
+  const note = noteInput ?? existing?.note ?? ''
 
     const save = () => {
       const at = new Date().toISOString()
@@ -116,7 +123,7 @@ export function SymptomPanel() {
                   key={v}
                   type="button"
                   aria-pressed={items[key] === v}
-                  onClick={() => setItems((cur) => (cur[key] === v ? Object.fromEntries(Object.entries(cur).filter(([k]) => k !== key)) : { ...cur, [key]: v }))}
+                onClick={() => setTouched((cur) => ({ ...cur, [key]: items[key] === v ? null : v }))}
                   className={cn('readout min-h-11 w-11 rounded-pill border text-[13px]', items[key] === v ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-muted')}
                 >
                   {v}
@@ -130,7 +137,7 @@ export function SymptomPanel() {
           <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <div className="mt-3 flex gap-2">
-          <Button type="button" variant="primary" size="sm" onClick={save}>
+        <Button type="button" variant="primary" size="sm" onClick={save} disabled={!day}>
             {t('actions.save')}
           </Button>
           <Button type="button" variant="ghost" size="sm" onClick={onDone}>
@@ -139,7 +146,6 @@ export function SymptomPanel() {
         </div>
       </div>
     )
-  }
 }
 
 /**

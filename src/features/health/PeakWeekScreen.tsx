@@ -34,9 +34,15 @@ import { localDay } from '@/domain/diary'
  * kein Zusammenhang lesen, und die App behauptet auch keinen.
  */
 export function PeakWeekScreen() {
+  // Geöffnetes und Getipptes gehört der Person: beim Wechsel beginnt der Bildschirm neu.
+  const { activeAthleteId } = useAppData()
+  return <PeakWeeks key={activeAthleteId} />
+}
+
+function PeakWeeks() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, health, peakWeeks, savePeakWeek, deletePeakWeek } = useAppData()
+  const { data, peakWeeks, savePeakWeek, deletePeakWeek } = useAppData()
   const [openId, setOpenId] = useState<string | null>(peakWeeks[0]?.id ?? null)
   const [creating, setCreating] = useState(false)
   const sorted = [...peakWeeks].sort((a, b) => b.eventDate.localeCompare(a.eventDate))
@@ -120,11 +126,13 @@ export function PeakWeekScreen() {
         </div>
       </Panel>
 
-      {open && <WeekDetail week={open} />}
+      {open && <WeekDetail key={open.id} week={open} adult={adult} />}
     </>
   )
+}
 
-  function NewWeek({ onCreate, onCancel }: { onCreate: (name: string, eventDate: string) => void; onCancel: () => void }) {
+function NewWeek({ onCreate, onCancel }: { onCreate: (name: string, eventDate: string) => void; onCancel: () => void }) {
+  const { t } = useTranslation()
     const [name, setName] = useState('')
     const [eventDate, setEventDate] = useState(localDay())
     return (
@@ -149,9 +157,12 @@ export function PeakWeekScreen() {
         </div>
       </div>
     )
-  }
+}
 
-  function WeekDetail({ week }: { week: StoredPeakWeek }) {
+function WeekDetail({ week, adult }: { week: StoredPeakWeek; adult: boolean }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { savePeakWeek } = useAppData()
     const s = peakSummary(week)
     const [adding, setAdding] = useState(false)
     const days = [...week.days].sort((a, b) => a.day.localeCompare(b.day))
@@ -229,9 +240,9 @@ export function PeakWeekScreen() {
         </Panel>
       </div>
     )
-  }
+}
 
-  /**
+/**
    * Die Fotos dieses Tages, falls es welche gibt.
    *
    * Aufgenommen werden sie in der Gesundheitsschicht, nicht hier — ein
@@ -240,7 +251,10 @@ export function PeakWeekScreen() {
    * Wettkampf der Tag ist, an dem man sie ansieht. Ohne Einwilligung fuer
    * die Kategorie erscheint nichts.
    */
-  function DayPhotos({ day }: { day: string }) {
+function DayPhotos({ day }: { day: string }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { health } = useAppData()
     if (!hasConsent(health, 'photos')) return null
     const photos = photosOfDay(health.photos, day)
     if (photos.length === 0) return null
@@ -254,17 +268,21 @@ export function PeakWeekScreen() {
         ))}
       </div>
     )
-  }
+}
 
-  function DayForm({ week, onSave, onDone }: { week: StoredPeakWeek; onSave: (day: StoredPeakDay) => void; onDone: () => void }) {
-    const [day, setDay] = useState(localDay())
-    const [stage, setStage] = useState<(typeof PEAK_STAGES)[number]>('peak')
-    const [weight, setWeight] = useState('')
-    const [look, setLook] = useState<number | null>(null)
-    const [gi, setGi] = useState<number | null>(null)
-    const [posing, setPosing] = useState('')
-    const [note, setNote] = useState('')
+/** Gemerkt wird nur, was geändert wurde; alles andere zeigt den Eintrag des gewählten Tages. */
+function DayForm({ week, onSave, onDone }: { week: StoredPeakWeek; onSave: (day: StoredPeakDay) => void; onDone: () => void }) {
+  const { t } = useTranslation()
+  const [day, setDay] = useState(localDay)
+  const [input, setInput] = useState<{ stage?: (typeof PEAK_STAGES)[number]; weight?: string; look?: number | null; gi?: number | null; posing?: string; note?: string }>({})
     const existing = week.days.find((d) => d.day === day)
+  const stage = input.stage ?? existing?.stage ?? 'peak'
+  const weight = input.weight ?? String(existing?.weightKg ?? '')
+  const look = input.look !== undefined ? input.look : (existing?.lookIndex ?? null)
+  const gi = input.gi !== undefined ? input.gi : (existing?.giComfort ?? null)
+  const posing = input.posing ?? String(existing?.posingMin ?? '')
+  const note = input.note ?? existing?.note ?? ''
+  const set = (patch: typeof input) => setInput((cur) => ({ ...cur, ...patch }))
 
     const num = (s: string) => (s.trim() === '' ? null : Number(s.replace(',', '.')))
 
@@ -277,11 +295,11 @@ export function PeakWeekScreen() {
           </label>
           <label className="block text-[13px]">
             <span className="label-tag">{t('peak.weight')}</span>
-            <input inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+            <input inputMode="decimal" value={weight} onChange={(e) => set({ weight: e.target.value })} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
           <label className="block text-[13px]">
             <span className="label-tag">{t('peak.posing')}</span>
-            <input inputMode="numeric" value={posing} onChange={(e) => setPosing(e.target.value)} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+            <input inputMode="numeric" value={posing} onChange={(e) => set({ posing: e.target.value })} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
         </div>
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t('peak.stage')}>
@@ -290,25 +308,26 @@ export function PeakWeekScreen() {
               key={st}
               type="button"
               aria-pressed={stage === st}
-              onClick={() => setStage(st)}
+            onClick={() => set({ stage: st })}
               className={cn('min-h-11 rounded-pill border px-3 text-[12px]', stage === st ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted')}
             >
               {t(`peak.stages.${st}`)}
             </button>
           ))}
         </div>
-        <TapScale className="mt-3" label={t('peak.look')} value={look} onChange={setLook} min={1} max={10} />
+      <TapScale className="mt-3" label={t('peak.look')} value={look} onChange={(v) => set({ look: v })} min={1} max={10} />
         <p className="mt-1 text-[12px] text-ink-muted">{t('peak.lookHint')}</p>
-        <TapScale className="mt-3" label={t('peak.gi')} value={gi} onChange={setGi} min={0} max={3} lowLabel={t('peak.giLow')} highLabel={t('peak.giHigh')} />
+      <TapScale className="mt-3" label={t('peak.gi')} value={gi} onChange={(v) => set({ gi: v })} min={0} max={3} lowLabel={t('peak.giLow')} highLabel={t('peak.giHigh')} />
         <label className="mt-3 block text-[13px]">
           <span className="label-tag">{t('health.note')}</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+          <input value={note} onChange={(e) => set({ note: e.target.value })} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <div className="mt-3 flex gap-2">
           <Button
             type="button"
             variant="primary"
             size="sm"
+          disabled={!day}
             onClick={() => {
               const at = new Date().toISOString()
               onSave({
@@ -334,5 +353,4 @@ export function PeakWeekScreen() {
         </div>
       </div>
     )
-  }
 }

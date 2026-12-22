@@ -92,7 +92,7 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
     const score = axis?.score ?? null
     const leverage =
       requirement != null && score != null ? Math.round(requirement * (100 - score) * 10) / 10 : null
-    const measurements = axis?.testCount ?? 0
+    const measurements = axis?.measurementCount ?? axis?.testCount ?? 0
     return {
       axisId,
       dimension,

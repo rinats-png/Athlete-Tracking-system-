@@ -250,17 +250,25 @@ export function GaitResult({ ev, report, profile, previous, speedKmh, onSpeed, s
             <Row title={t('gait.video.contacts')} value={`${ev.side.analysis.steps.length} / ${ev.side.analysis.steps.filter((s) => s.scored).length}`} sub={t('gait.video.contactsSub')} />
             <Row title={t('gait.video.near')} value={t(`gait.video.side.${ev.side.analysis.nearSide}`)} />
             <Disclosure title={t('gait.video.band')} testId="gait-band">
+              {Number.isFinite(ev.side.band.noisePx) ? (
+                <>
               <p className="text-[13px] leading-relaxed text-ink-secondary">
                 {t('gait.video.bandText', { runs: ev.side.band.runs, found: ev.side.band.found, expected: ev.side.band.expected, noise: n1(ev.side.band.noisePx), fps: n0(ev.side.band.frameRate) })}
               </p>
               <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary">{t('gait.video.bandConditions', { missing: n0(100 * (ev.side.band.conditions?.dropShare ?? 0)), uncertain: n0(100 * (ev.side.band.conditions?.lowVisShare ?? 0)) })}</p>
+                </>
+              ) : (
+                <p className="text-[13px] leading-relaxed text-ink-secondary">{t('gait.video.noBand')}</p>
+              )}
             </Disclosure>
           </>
         )}
         {ev.frontal && (
           <Disclosure title={t('gait.video.band')} testId="gait-band">
             <p className="text-[13px] leading-relaxed text-ink-secondary">
-              {t('gait.video.bandFrontal', { runs: ev.frontal.band.runs, found: ev.frontal.band.found, noise: n1(ev.frontal.band.noisePx), fps: n0(ev.frontal.band.frameRate) })}
+              {Number.isFinite(ev.frontal.band.noisePx)
+                ? t('gait.video.bandFrontal', { runs: ev.frontal.band.runs, found: ev.frontal.band.found, noise: n1(ev.frontal.band.noisePx), fps: n0(ev.frontal.band.frameRate) })
+                : t('gait.video.noBand')}
             </p>
           </Disclosure>
         )}

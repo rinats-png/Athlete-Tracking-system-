@@ -409,7 +409,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrke",
-    "sinclair_points": "Sinclair-point",
+    "sinclair_points": "Sinclair-estimat (enkelt løft, faktorer 2021–2024)",
     "avg_pace_s_per_500m": "Pace pr. 500 m",
     "avg_power_w": "Gns. effekt",
     "watts_per_kg": "Watt pr. kg",
@@ -515,7 +515,8 @@
     "deviceRequired": "I denne test afhænger resultatet af apparatet. Notér, hvad der blev brugt — ellers er værdien ikke sammenlignelig senere.",
     "notANumber": "Intet entydigt tal – f.eks. {{example}}",
     "date": "Angiv en gyldig dato",
-    "choice": "Vælg en af mulighederne"
+    "choice": "Vælg en af mulighederne",
+    "flightPerJump": "Mere end 1 s svævetid pr. spring er ikke muligt. Tjek antal spring og svævetid."
   },
   "attempts": {
     "title": "Forsøg",
@@ -540,7 +541,8 @@
       "line_missed": "Ugyldigt: linje ikke nået",
       "equipment": "Ugyldigt: udstyr",
       "other": "Ugyldigt: anden årsag"
-    }
+    },
+    "hintSides": "Hver række er ét forsøg pr. side (forsøg 1, 2, 3). For hver side tæller det bedste eller gennemsnittet, og alle forsøg gemmes. Er kun den ene side ugyldig, så lad dens felt stå tomt."
   },
   "quality": {
     "status": {
@@ -1264,7 +1266,7 @@
     },
     "best": {
       "title": "Rekorder",
-      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM. KYDON-regel, ikke videnskabeligt gennemgået: reserven (RIR) tæller som gentagelser. De seneste 4 uger sammenlignes med de 4 før, fra fire træningsdage i den tidligere blok og to i den seneste. En forskel tæller først ud over din sædvanlige variation, og mindst cirka 3 % (én gentagelse).",
+      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM. KYDON-regel, ikke videnskabeligt efterprøvet: reserven (RIR) tæller som gentagelser. De seneste 4 uger sammenlignes med de 4 før, fra fire træningsdage i den tidligere blok og to i den seneste. En forskel tæller først ud over din sædvanlige variation, og mindst cirka 3 % (én gentagelse).",
       "empty": "Rekorder opstår med det første pas.",
       "sessions_one": "{{count}} pas",
       "sessions_other": "{{count}} pas",

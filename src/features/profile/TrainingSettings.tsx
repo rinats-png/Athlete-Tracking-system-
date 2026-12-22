@@ -52,7 +52,7 @@ export function TrainingSettings() {
         </label>
         <label className="block text-[14px]">
           {t('profile.training.rest')}
-          <select value={rest} onChange={(e) => { setRest(Number(e.target.value)); setDefaultRestS(Number(e.target.value)) }} data-testid="settings-rest" className="mt-1.5 block h-12 w-40 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]">
+          <select value={rest} onChange={(e) => { setRest(Number(e.target.value)); setDefaultRestS(Number(e.target.value)) }} data-testid="settings-rest" className="mt-1.5 block h-12 w-40 max-w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]">
             {REST_CHOICES.map((s) => <option key={s} value={s}>{s === 0 ? t('profile.training.restOff') : t('free.restN', { s })}</option>)}
           </select>
           <span className="mt-1.5 block text-[12px] text-ink-secondary">{t('profile.training.restHint')}</span>

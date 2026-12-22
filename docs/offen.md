@@ -55,6 +55,9 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Zwei Prüffälle unter hoher Last rot, allein grün: `langzeit-ui` (Seite nach 5 s noch leer) und Bedienzeiten bei 250 Personen (Testtagbericht über 10 s, gedrosselt). Ladezeit der nachgeladenen Teile messen | Cloud (Regression) |
 | `umbau-maengel.spec.ts:240` (M7, knapper Abstand) ist rot, weil Griffkraft nur noch Orientierungswert ohne Stufe ist und es daher kein «nächstes Ziel» gibt. Kein Programmfehler. Der Fall braucht einen Test mit einstufbarer Referenz; nicht überspringen, die Anzeige bleibt sonst ungeprüft | Cloud (Referenzen) |
 | Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
+| Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
+| Auslieferung mit `preview` oder `off` (`netlify.toml`)? Werkzeuge sind entschieden (22.12.): Uhr- und Satzformen in jedem Bau, nur 17, 20 und 63 hinter dem Schalter. Offen bleiben nur Pläne und Regeln, die selbst eine Belastung vorschlagen (37 Regeln, fachlich ungeprüft). Empfehlung: `off`, bis eine Fachperson geprüft hat | Betreiber |
+| Technikstufe je Übung (Methode Nr. 14) braucht ein neues Datenfeld. Aufnehmen? | Betreiber |
 | Ohne Geburtsdatum zeigt die App jetzt auch Erwachsenen weder Kalorienumsatz noch Gewichtsband, mit Verweis aufs Profil (Schutz unter 18) | Betreiber (zur Kenntnis) |
 | Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab. Gewollt? Daten gehen dabei nicht verloren; bis zur Antwort unverändert | Betreiber (Produkt) |
 | Beobachtungswerte, genauer Umfang: Ein Ja brächte vier Messgrössen mit Vergleich (Y-Balance Beine und Arme, Schulterbeweglichkeit, FMS), Sit-and-Reach erst mit abgefragtem Nullpunkt | Betreiber (gehört zur Grundsatzfrage) |
@@ -68,7 +71,6 @@ Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten sind umgesetzt, ni
 
 Unabhängige Prüfung der 40 eingebauten Methoden ([Bericht](training/PRUEFUNG-METHODEN-2.md)): 20 stimmen, 15 kennzeichnen, 5 ändern, keine streichen. Offen daraus:
 
-- Betreiber: Dürfen ungeprüfte Uhrformate und Satzformen auch ohne Vorschauschalter sichtbar sein (Regel 11)? Vorschlag: nur 17, 20 und 63 ausblenden.
 - App-Code: sieben alte Uhr-Voreinstellungen kennzeichnen; Wortlaut bei 19, 21, 22; Übungstexte Nordic Curl und tiefe Hocke berichtigen; sechs Übersetzungsfehler.
 - Sitzung Methoden: `METHODENSTAND.md` und `ABGLEICH-METHODEN.md` nachführen.
 Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben. **K-046 (Widerruf) ist damit offen**.
@@ -262,7 +264,7 @@ T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 |---|---|
 | Datenverlust aus der Gegenprüfung des Abgleichs: Gesundheitsangaben werden durch Trainer ohne Einwilligung bzw. nach fehlgeschlagener Einwilligungsabfrage gelöscht; Testtage und Löschungen gehen beim Teambeitritt verloren (9 Befunde). Vor jeder Auslieferung beheben | Entwicklung (läuft) |
 | Abgleich gegen echtes Supabase (lokaler Stack) | Entwicklung (läuft) |
-| `npm audit`: Zweig `sp-a11y` senkt auf 4 mittlere Befunde (wird eingefügt) | Entwicklung (läuft) |
+| `npm audit`: 4 mittlere Befunde (Stand 22.12.). Drei nur in Bauwerkzeugen (`glob`, `minimatch`, `workbox-build`). In der App `i18next` 24: Fehler beim Zusammenführen fremder Übersetzungsdaten; die App lädt nur eigene. Behebung ist ein grosser Versionssprung, als eigener geprüfter Schritt nach dem Abgleich | Entwicklung |
 | 12 Entscheidungen in `docs/sprint/ENTSCHEIDUNGEN-OFFEN.md` | Betreiber |
 | Zeitpläne: Bericht 16:00 ausgelöst; täglicher Plan und Monatslauf (erstmals 03.01.) noch nicht | erster Lauf |
 ## Stand 22.12. — Gruppen und grosse Teams (AP-12, AP-18)
@@ -433,7 +435,7 @@ Belege: `docs/r13/entscheidungen-2026-12-21.md`, Marktanalyse auf Zweig `researc
 - Höchstalter je Test (Auftraggeber, 28.10.; erledigt): unter der Coach-Empfehlung einstellbar (Standard und je Test, zurücksetzbar, 14–730 Tage), auf dem Gerät (`kydon.coachMaxAge.v1`), ohne Schemaänderung.
 - Kalenderdatei: TZID statt UTC (Auftraggeber, 28.10.; erledigt): Termine mit Uhrzeit als Wanduhrzeit mit `TZID` der Gerätezeitzone und `VTIMEZONE` (RFC 5545), ganztägig bleibt `DATE`.
 - Hantelweg über Detektor statt Marker; ohne frei lizenziertes Modell klassisch (Kreis/Ellipse + Kalman) plus Rezept zum Feinjustieren (Auftraggeber, 27.10.; gebaut, `bewegungsanalyse/README.md`).
-- Kamera E1 «Übungsregeln als Daten» (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/kamera-zaehler.md`): 20 Regeln im Katalog, Merkmale je Wiederholung als Messwert, einziges Urteil Wettkampftiefe Kniebeuge (IPF, ungeprüft → nur Vorschau), Aufstellhilfe (Körper im Bild, Ansicht), Ansage der Wiederholungszahl.
+- Kamera E1 «Übungsregeln als Daten» (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/kamera-zaehler.md`): 20 Regeln im Katalog, Merkmale je Wiederholung als Messwert, einziges Urteil Kniebeugentiefe, ohne Wettkampf-Etikett (IPF-Regel, ungeprüft → nur Vorschau), Aufstellhilfe (Körper im Bild, Ansicht), Ansage der Wiederholungszahl.
 - Laufanalyse in der App (E2, Auftraggeber 28.10.; gebaut, `docs/laufanalyse-app.md`): Messkette Lauf auf MediaPipe «full», nur auf dem Gerät, nichts gespeichert (Schema bleibt 47); Kontaktzeit und Fußaufsatz erst ab 100 Bildern/s, Schrittlänge nur mit Geschwindigkeit; `bewegungsanalyse/` ist Prüfstand.
 - «Training starten» F1–F7 (Auftraggeber, 28.10.; gebaut ohne Schemaänderung, `docs/training-starten.md` → «Umsetzung»): ein Hauptknopf, Blatt je Art, Vollbild für alle Arten, Gesamtzeit oben mittig, Fehler Thruster-Bild/0 kg behoben, vergessene Sitzung nach 3 h ins Trainingslog gesichert (ohne RPE), «mit Karte starten» unter Profil → Training; Zielpace aus Test nur nach Riegel und nur in der Vorschau.
 - Hantelweg in der App (E3, Auftraggeber 28.10.; gebaut, `docs/hantelweg-app.md`): Kreis-Hough + Ellipse + Kalman/RTS in TypeScript auf dem Gerät; Bahn, Wiederholungen, relatives Tempo immer, m/s nur Vorschau und «ungeprüft»; nichts gespeichert, keine Schemaänderung.
@@ -662,3 +664,9 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 - Erwachsene bekommen aus der Griffkraft keine Lücke mehr für den berechneten Plan (ab 18 nur Orientierung).
 - Fällt der Zusatzteil des Wörterbuchs ganz aus, zeigen Bildschirme Schlüsselnamen.
 - Wird die Rundenuhr aus dem Player gestartet, geht die Notiz der Uhr verloren (der Player übernimmt nur Dauer, RPE, Strecke, Runden, Wiederholungen, Puls).
+
+## Training: Abnahmereste und Mathematikpunkte (Zweige cloud/s-training-reste, cloud/s-training-mathe)
+
+- Gegengelesen, nicht abgenommen; die letzte Drop-Jump-Korrektur im Gruppentest ist noch nicht gegengelesen.
+- Gruppentest mit sehr vielen Feldern (Hyrox, 16 je Person): bei 250 Personen 39–209 ms je Eingabe, auf dem Telefon nicht gemessen; «Pflichtfeld» erscheint sofort an allen übrigen Feldern.
+- Eigene Pläne: bei 3 Sätzen gibt es keinen ganzen Satz mehr dazu (wäre +33 %).

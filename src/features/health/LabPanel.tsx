@@ -28,7 +28,7 @@ import { localDay } from '@/domain/diary'
 export function LabPanel() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { health, updateHealth } = useAppData()
+  const { health, updateHealth, activeAthleteId } = useAppData()
   const [open, setOpen] = useState(false)
   const [marker, setMarker] = useState<string | null>(null)
   const markers = useMemo(() => labMarkers(health.labs), [health.labs])
@@ -46,7 +46,7 @@ export function LabPanel() {
         }
       />
       <div className="px-4 py-3">
-        {open && <LabForm onDone={() => setOpen(false)} />}
+        {open && <LabForm key={activeAthleteId} onDone={() => setOpen(false)} />}
 
         {markers.length === 0 && !open && <p className="text-[13px] text-ink-secondary">{t('health.lab.empty')}</p>}
 
@@ -155,8 +155,12 @@ export function LabPanel() {
     ].filter(Boolean)
     return <span className="text-ink-muted">{bits.join(' · ')}</span>
   }
+}
 
-  function LabForm({ onDone }: { onDone: () => void }) {
+/** Steht auf Modulebene, damit eine Änderung im Bestand Getipptes nicht verwirft; der Schlüssel je Person sitzt am Aufruf. */
+function LabForm({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation()
+  const { updateHealth } = useAppData()
     const today = localDay()
     const [day, setDay] = useState(today)
     const [key, setKey] = useState(LAB_MARKERS[0].key)
@@ -201,26 +205,6 @@ export function LabPanel() {
       updateHealth((h) => ({ ...h, labs: [...h.labs, entry] }))
       onDone()
     }
-
-    const Tri = ({ label, value: v, onChange }: { label: string; value: boolean | null; onChange: (n: boolean | null) => void }) => (
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={label}>
-        <span className="label-tag">{label}</span>
-        {[
-          { v: true, l: t('actions.yes') },
-          { v: false, l: t('actions.no') },
-        ].map((o) => (
-          <button
-            key={String(o.v)}
-            type="button"
-            aria-pressed={v === o.v}
-            onClick={() => onChange(v === o.v ? null : o.v)}
-            className={cn('min-h-11 rounded-pill border px-3 text-[12px]', v === o.v ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted')}
-          >
-            {o.l}
-          </button>
-        ))}
-      </div>
-    )
 
     return (
       <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="lab-form">
@@ -321,5 +305,27 @@ export function LabPanel() {
         </div>
       </div>
     )
-  }
+}
+
+function Tri({ label, value: v, onChange }: { label: string; value: boolean | null; onChange: (n: boolean | null) => void }) {
+  const { t } = useTranslation()
+  return (
+    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={label}>
+      <span className="label-tag">{label}</span>
+      {[
+        { v: true, l: t('actions.yes') },
+        { v: false, l: t('actions.no') },
+      ].map((o) => (
+        <button
+          key={String(o.v)}
+          type="button"
+          aria-pressed={v === o.v}
+          onClick={() => onChange(v === o.v ? null : o.v)}
+          className={cn('min-h-11 rounded-pill border px-3 text-[12px]', v === o.v ? 'border-accent bg-accent-quiet text-ink' : 'border-line text-ink-muted')}
+        >
+          {o.l}
+        </button>
+      ))}
+    </div>
+  )
 }

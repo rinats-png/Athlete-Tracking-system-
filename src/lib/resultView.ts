@@ -5,6 +5,7 @@ import { formatAmount, formatMeasurement, formatNumber, formatSigned, type UnitS
 import type { AppLocale, TestSummary } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
+import { isMetricShown } from '@/domain/retiredMetrics'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /** Kurzformen der abgeleiteten Metriken für die Ergebnisliste. */
@@ -30,7 +31,7 @@ export function toSummaries(results: StoredResult[], locale: AppLocale): TestSum
 
       // Die aussagekräftigste abgeleitete Metrik als Zusatz unter dem Namen.
       const derived: TestSummary['derived'] = {}
-      for (const key of test.derivedMetrics) {
+      for (const key of test.derivedMetrics.filter(isMetricShown)) {
         const value = result.metrics[key]
         if (value != null) derived[key] = { value, unit: METRIC_UNITS[key] ?? null }
       }
