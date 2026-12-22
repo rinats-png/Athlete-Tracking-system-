@@ -548,7 +548,7 @@
     "belegt": "teilweise",
     "quelle": "Wikipedia «Sprawl (grappling)» (CC BY-SA, nur Verweis)",
     "url": "https://en.wikipedia.org/wiki/Sprawl_(grappling)",
-    "bemerkung": "Beine nach hinten, Hüfte strecken, Knie vom Boden fernhalten, dort als Abwehr gegen einen Partner. Die Form ohne Partner die Hände am Boden und die Rückkehr in die Ausgangsstellung sind eigene Ergänzung"
+    "bemerkung": "Beine nach hinten, Hüfte strecken, Knie vom Boden fernhalten, dort als Abwehr gegen einen Partner. Die Form ohne Partner, die Hände am Boden und die Rückkehr in die Ausgangsstellung sind eigene Ergänzung"
    },
    "hinweise": [
     {
@@ -1721,6 +1721,7 @@
     "ACCESSORY_ISOLATION"
    ],
    "equipment": [
+    "eq_punch_pads",
     "eq_partner"
    ],
    "complexity": "LOW",
@@ -1739,7 +1740,7 @@
    ],
    "transferDefault": "RELATED",
    "hauptmuskel": "Ganzkörper",
-   "beschreibung": "Ein Partner hält Pratzen und zeigt Ziele an, der andere reagiert mit Schlägen darauf. Kombinationen und Signale vorher absprechen. Der Haltende führt die Pratze dem Schlag kontrolliert entgegen, statt sie nur hinzuhalten.",
+   "beschreibung": "Ein Partner hält Pratzen und zeigt Ziele an, der andere reagiert mit Schlägen darauf. Kombinationen und Signale vorher absprechen. Beim Treffen gibt der Haltende mit der Pratze leichten Gegendruck, damit der Aufprall für beide beherrschbar bleibt.",
    "errors": "Pratzen dem Schlag mit Wucht entgegenschlagen; Ziele zu weit außen halten; Deckung vergessen.",
    "aufsicht": {
     "noetig": false,
@@ -2726,7 +2727,7 @@
    "name": "Y-T-W in Bauchlage",
    "name_en": "Prone Y-T-W raise",
    "aliases": [
-    "YTWL"
+    "YTW"
    ],
    "gruppe": "Stabilisation",
    "category": "BW",
@@ -2751,7 +2752,7 @@
    ],
    "transferDefault": "GENERAL",
    "hauptmuskel": "untere und mittlere Trapezmuskeln",
-   "beschreibung": "In Bauchlage die Arme knapp vom Boden heben: zuerst schräg nach oben (Y), dann seitlich (T), dann mit gebeugten Ellenbogen am Körper (W). Der Kopf bleibt in einer Linie mit der Brustwirbelsäule.",
+   "beschreibung": "In Bauchlage die Arme vom Boden heben: zuerst schräg nach vorn über den Kopf (Y), dann seitlich (T), dann mit gebeugten Ellenbogen am Körper (W). Der Kopf bleibt in einer Linie mit der Brustwirbelsäule.",
    "errors": "Brustkorb hebt mit ab; Arme werden hochgeworfen; Buchstaben gehen ohne Pause ineinander über.",
    "aufsicht": {
     "noetig": false,
@@ -2779,7 +2780,7 @@
     "belegt": "ja",
     "quelle": "American Council on Exercise, Exercise Library (alle Rechte vorbehalten, nur Verweis)",
     "url": "https://www.acefitness.org/resources/everyone/exercise-library/249/prone-scapular-shoulder-stabilization-series-i-y-t-w-o-formation/",
-    "bemerkung": "Bauchlage, nur die Arme heben ab, Stellungen Y, T und W einzeln"
+    "bemerkung": "Bauchlage, nur die Arme heben ab, Stellungen Y, T und W einzeln. Der Fehlerhinweis zum Brustkorb ist strenger als die Quelle, die etwas Streckung im unteren Rücken erlaubt"
    },
    "hinweise": [
     {
@@ -3821,7 +3822,7 @@
    ],
    "transferDefault": "GENERAL",
    "hauptmuskel": "Halsmuskeln",
-   "beschreibung": "Im Sitzen den Kopf langsam beugen, strecken, drehen und zur Seite neigen, eine Richtung nach der anderen. Nur so weit gehen, wie es ohne Druck möglich ist. Bei Schwindel, Schmerz oder Kribbeln aufhören.",
+   "beschreibung": "Im Sitzen den Kopf langsam beugen, strecken, drehen und zur Seite neigen, eine Richtung nach der anderen. Nur so weit gehen, wie es angenehm ist. Bei Schwindel, Schmerz oder Kribbeln aufhören.",
    "errors": "Schnelles Kreisen; mit den Händen nachziehen.",
    "aufsicht": {
     "noetig": false,
@@ -3847,7 +3848,7 @@
    "stand": "entwurf",
    "ausfuehrung": {
     "belegt": "teilweise",
-    "quelle": "Britischer Gesundheitsdienst: Übungsseite (Drehen, Seitneigen) und Merkblatt North Cheshire and Mersey (Beugen, Strecken); nur Verweis",
+    "quelle": "Britischer Gesundheitsdienst: Übungsseite (Drehen, Seitneigen) und Merkblatt einer Physiotherapie des Gesundheitsdienstes, abgelegt bei North Cheshire and Mersey (Beugen, Strecken); nur Verweis",
     "url": "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/",
     "bemerkung": "Der Abbruch bei Schwindel oder Kribbeln ist eigene Ergänzung; das Merkblatt nennt nur Unwohlsein und deutliche Schmerzen. Je eine Richtung im Sitzen, nur so weit wie angenehm. Beugen und Strecken im Merkblatt mit eingezogenem Kinn; es richtet sich an angeleitete Patienten: https://northcheshireandmersey.nhs.uk/media/emlfdohl/neck-range-of-motion-exercises-patient-advice-sheet.pdf"
    },
