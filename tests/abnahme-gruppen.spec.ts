@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { athleteNames } from '../src/domain/athleteName'
+import { codeFirst } from '../src/features/coach/nameCode'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredTestDay } from '../src/lib/store/localStore'
 import { messung, openStore } from './trainerDemo'
@@ -348,7 +349,10 @@ async function abgeschnitten(page: Page, sel: string) {
       .filter((e) => /#[0-9A-Z]+/.test(e.textContent ?? ''))
       .map((e) => {
         const t = e.textContent!
-        const knoten = [...document.createTreeWalker(e, NodeFilter.SHOW_TEXT).currentNode.childNodes].find((n) => n.nodeType === 3 && n.textContent!.includes('#')) ?? e.firstChild!
+        // Die Kennung darf in einem eigenen Element stehen: den Textknoten in der Tiefe suchen.
+        const lauf = document.createTreeWalker(e, NodeFilter.SHOW_TEXT)
+        let knoten = lauf.nextNode()!
+        while (!knoten.textContent!.includes('#')) knoten = lauf.nextNode()!
         const r = document.createRange()
         const ab = knoten.textContent!.indexOf('#')
         r.setStart(knoten, ab)
@@ -359,7 +363,6 @@ async function abgeschnitten(page: Page, sel: string) {
 }
 
 test('Lange gleiche Namen bei 320 px: die Kennung bleibt sichtbar', async ({ page }) => {
-  test.fail(true, 'Mangel A13-3: Namen werden mit Auslassung gekürzt, die unterscheidende Kennung am Ende verschwindet')
   const basis = bestand(14, { namen: (i) => `Maximiliane Alexandra Mustermann-Beispiel` + (i > 11 ? ` ${i}` : '') })
   basis.testDays = [testTag(team(basis).map((a) => a.id)) as unknown as StoredTestDay]
   await openStore(page, basis)
@@ -472,7 +475,7 @@ test('CSV-Import mit Vorschau geht an die gewählte von zwei gleichnamigen Perso
   const namen = athleteNames(store.athletes, 'ohne Namen')
   await openStore(page, store)
   await geh(page, '/profil/import')
-  await page.locator('main select').first().selectOption({ label: namen.get(b.id)! })
+  await page.locator('main select').first().selectOption({ label: codeFirst(namen.get(b.id)!) })
   await page.setInputFiles('input[type="file"]', { name: 'werte.csv', mimeType: 'text/csv', buffer: Buffer.from('Datum;Griffkraft (Handdynamometer)\n01.05.2026;52,5\n') })
   await expect(page.getByText(/1 Wert/).first()).toBeVisible()
   expect((await lies(page)).athletes.flatMap((a) => a.results).filter((r) => r.values.gripKg === 52.5)).toHaveLength(0)
@@ -580,7 +583,6 @@ test('Ohne Netz: Gruppentest und Kiosk speichern bei 250 Personen', async ({ pag
 test.beforeAll(() => mkdirSync(BILDER, { recursive: true }))
 
 test('Kiosk bei 320 px mit langen Namen: kein waagrechtes Rollen', async ({ page }) => {
-  test.fail(true, 'Mangel A13-5: ein langer Name macht die Kiosk-Liste breiter als den Bildschirm')
   await openStore(page, bestand(14, { namen: (i) => `Maximiliane Alexandra Mustermann-Beispiel ${i}` }))
   await page.setViewportSize({ width: 320, height: 700 })
   await geh(page, '/trainer/kiosk?test=grip_strength')

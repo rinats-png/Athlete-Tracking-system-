@@ -184,6 +184,11 @@ test.describe('Bildschirme', () => {
     await seed(page, ['Ida'])
     await go(page, '/trainer/gruppenbericht?testtag=d1')
     const region = page.getByRole('group', { name: 'Stationen' })
+    // Auf dem Telefon steht der Bericht untereinander: nichts, wohin man rollen müsste.
+    await expect(region).toBeVisible()
+    expect(await region.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+    // Ab 640 px ist es wieder eine breite Tabelle.
+    await page.setViewportSize({ width: 640, height: 700 })
     await region.focus()
     await expect(region).toBeFocused()
     await page.keyboard.press('ArrowRight')
