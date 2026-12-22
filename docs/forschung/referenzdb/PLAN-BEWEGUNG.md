@@ -27,7 +27,7 @@ Geschrieben, als die Ergebnisse beider Rechnungen bekannt waren. Es ändert nur,
 - **Sprunglandungen:** nur 10 bis 12 Personen je Gruppe, keine Werte. Zwei Gruppen wichen um höchstens 0,1 cm ab, weil der Umgang mit kurzen Unterbrechungen der
   Flugphase nicht geregelt war.
 
-## Publizierte Tabellen (22.12.2026, 17:20 UTC)
+## Publizierte Tabellen (22.12.2026, 17:17 UTC)
 
 Festgelegt nach der ersten und zweiten Lesung der Griffsport-Tabellen, also in Kenntnis dieser Werte; für Schlag- und Trittsport und Beweglichkeit vor deren Ergebnis.
 
