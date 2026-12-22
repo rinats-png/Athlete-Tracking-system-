@@ -59,12 +59,17 @@ export function LeverPanel({
         </ol>
       )}
 
-      {!compact && gap.unmeasured.length > 0 && (
-        <p className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted">
-          {t('lever.unmeasured')}{' '}
-          {gap.unmeasured.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
-        </p>
-      )}
+      {/* «Nie gemessen» und «gemessen, aber ohne Vergleich» sind zwei Dinge — wie auf /performance. */}
+      {!compact &&
+        ([['unmeasured', gap.unmeasured.filter((r) => r.measurements === 0)], ['noReference', gap.unmeasured.filter((r) => r.measurements > 0)]] as const).map(
+          ([key, list]) =>
+            list.length > 0 && (
+              <p key={key} className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted" data-testid={`lever-${key}`}>
+                {t(`lever.${key}`)}{' '}
+                {list.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
+              </p>
+            ),
+        )}
       {!compact && gap.unweighted.length > 0 && (
         <p className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted">
           {t('lever.unweighted')}{' '}

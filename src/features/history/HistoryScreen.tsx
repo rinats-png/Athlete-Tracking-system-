@@ -19,6 +19,7 @@ import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { VariantMark } from '@/features/shared/VariantFields'
 import { MethodMark } from '@/features/shared/MethodMark'
+import { DirectionNote } from '@/features/shared/DirectionNote'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
@@ -122,6 +123,7 @@ export function HistoryScreen() {
                   height={220}
                 />
               </div>
+              <div className="px-2"><DirectionNote slug={activeTest.slug} /></div>
               <ExcludedNote results={data.results} comparable={comparableResults(data.results, activeSlug ?? '')} className="px-2 pt-2 text-[11px] text-ink-muted" />
             </div>
           </Panel>

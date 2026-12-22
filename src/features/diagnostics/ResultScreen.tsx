@@ -22,7 +22,7 @@ import { GroupStandingPanel } from './MeaningPanel'
 import { ResultViews } from './ResultViews'
 import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
-import { changeReport } from '@/domain/change'
+import { assessPerformance } from '@/domain/performanceAssessment'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
@@ -53,7 +53,7 @@ export function ResultScreen() {
   const { id = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, setResultPhoto } = useAppData()
+  const { data, setResultPhoto, coachMaxAge } = useAppData()
   const result = data.results.find((r) => r.id === id) ?? null
   const test = result ? getTest(result.testSlug) : undefined
   const context = ratingContextOf(data.profile)
@@ -89,7 +89,7 @@ export function ResultScreen() {
     )
   }
 
-  const change = changeReport(data.results, result)
+  const assessment = assessPerformance(data.results, result, { context, maxAge: coachMaxAge })
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
   const nextTest = next ? getTest(next.slug) : null
@@ -114,7 +114,22 @@ export function ResultScreen() {
         result={result}
         results={data.results}
         rating={rating}
-        change={change}
+        assessment={assessment}
+        notes={
+          <div className="space-y-2 empty:hidden">
+            {quality && quality.status !== 'valid' && (
+              <p className="rounded-[var(--radius-md)] bg-[var(--k-tone-note)] px-4 py-3 text-[13px] text-[var(--k-tone-note-ink)]" data-testid="result-quality">
+                {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
+              </p>
+            )}
+            <AgeNote result={result} />
+            {isOutdatedProtocol(result) && (
+              <p className="rounded-[var(--radius-md)] bg-accent-quiet px-4 py-3 text-[13px] leading-relaxed" data-testid="protocol-outdated">
+                {t('protocol.outdated')}
+              </p>
+            )}
+          </div>
+        }
         disciplineIds={[data.profile.disciplineId, ...(data.profile.additionalDisciplineIds ?? [])]}
         reclassified={
           reclassified && (
@@ -166,11 +181,6 @@ export function ResultScreen() {
                 {t(`metrics.${rating.metricKey}`)}: <span className="readout">{formatNumber(value(rating.metricKey)!, locale, 1)}</span>
               </p>
             )}
-            {quality && quality.status !== 'valid' && (
-              <p className="mt-2 rounded-[var(--radius-md)] bg-[var(--k-tone-note)] px-3 py-2 text-[13px] text-[var(--k-tone-note-ink)]">
-                {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
-              </p>
-            )}
             {test.derivedMetrics.some((key) => result.metrics[key] != null) && (
               <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-t border-line pt-3 text-[13px]">
                 {test.derivedMetrics
@@ -193,15 +203,8 @@ export function ResultScreen() {
                   ))}
               </dl>
             )}
-            <AgeNote result={result} />
             {result.notes && <p className="mt-3 text-[13px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
-            {isOutdatedProtocol(result) ? (
-              <p className="mt-3 rounded-[var(--radius-md)] bg-accent-quiet px-3 py-2 text-[13px] leading-relaxed" data-testid="protocol-outdated">
-                {t('protocol.outdated')}
-              </p>
-            ) : (
-              <ProtocolLine result={result} documented={protocolSpecFor(result.testSlug) != null} />
-            )}
+            {!isOutdatedProtocol(result) && <ProtocolLine result={result} documented={protocolSpecFor(result.testSlug) != null} />}
             <ContextLine context={result.context} />
           </div>
           <GoalBlock testSlug={result.testSlug} />
@@ -232,7 +235,7 @@ export function ResultScreen() {
           die Referenz, steht die Auskunft offen da — eine Lücke versteckt man nicht.
         */}
         <Panel className="lg:col-span-2">
-          <Disclosure title={t('rating.title')} aside={<RatingWord level={rating.level} />} open={!rating.level}>
+          <Disclosure title={t('rating.title')} aside={<RatingWord level={rating.level} />} open>
             <div className="px-4 pb-4">
               <RatingScale level={rating.level} />
               <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
@@ -615,7 +618,7 @@ function AgeNote({ result }: { result: StoredResult & { asStored?: AsStored } })
   if (!stored) return null
   const changed = Object.keys({ ...stored.metrics, ...result.metrics }).filter((key) => stored.metrics[key] !== result.metrics[key])
   return changed.map((key) => (
-    <p key={key} className="mt-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
+    <p key={key} className="text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
       {t(`result.${stored.metrics[key] == null ? 'ageAdded' : result.metrics[key] == null ? 'ageNoEstimate' : 'ageRecalculated'}`, {
         metric: t(`metrics.${key}`),
         age: result.ageYears,

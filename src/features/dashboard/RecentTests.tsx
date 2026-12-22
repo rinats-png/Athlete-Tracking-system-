@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Star } from 'lucide-react'
-import { formatDate, formatMeasurement, type UnitSystem } from '@/lib/format'
+import { formatAmount, formatDate, formatMeasurement, type UnitSystem } from '@/lib/format'
 import { formatChange } from '@/lib/resultView'
 import type { AppLocale, TestSummary } from '@/types/domain'
 
@@ -54,7 +54,7 @@ export function RecentTests({
                       <>
                         {' · '}
                         <span className="readout">
-                          {derived[1].value} {derived[1].unit}
+                          {formatAmount(derived[1].value, locale)} {derived[1].unit}
                         </span>
                       </>
                     )}

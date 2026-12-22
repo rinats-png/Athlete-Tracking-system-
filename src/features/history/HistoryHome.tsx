@@ -5,20 +5,21 @@ import { Activity, Bell, CalendarDays, ListOrdered } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
-import { TrendChart } from '@/components/charts/TrendChart'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { ChangePill } from '@/components/charts/ChangePill'
+import { DeepChart } from '@/components/charts/DeepChart'
+import { scatterLine } from '@/features/shared/scatterLine'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults, judgeAgainst, typicalErrorPercent } from '@/domain/change'
+import { changeReport, comparableDevice, comparableResults, earlierComparable, judgeAgainst } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ratingContextOf } from '@/features/shared/profileContext'
-import { assessPerformance } from '@/domain/performanceAssessment'
+import { assessPerformance, publishedErrorFor } from '@/domain/performanceAssessment'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
@@ -87,12 +88,17 @@ export function HistoryHome() {
 
   const first = points[0] ?? null
   const last = points[points.length - 1] ?? null
+  // Der Literaturwert gilt, wo die jüngste Messung dazu passt — wie am Ergebnis.
+  const context = ratingContextOf(data.profile)
+  const latestShown = shown[shown.length - 1] ?? null
+  const sem = latestShown ? (publishedErrorFor(latestShown, context, earlierComparable(data.results, latestShown).length)?.sem ?? null) : null
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
-  const judged = shown.length >= 2 ? judgeAgainst(data.results, shown[shown.length - 1], [shown[0]]) : null
-  // Nur für die Balken an den Punkten; das Urteil kommt aus `judgeAgainst`.
-  const error = activeSlug && judged?.reason !== 'too_few' ? typicalErrorPercent(data.results, activeSlug, device) : null
+  const judged = shown.length >= 2 ? judgeAgainst(data.results, latestShown!, [shown[0]], { sem }) : null
+  // Schwankung und Grundlage: dieselbe Quelle wie das Ergebnis der jüngsten Messung.
+  const latestReliable = latestShown ? assessPerformance(data.results, latestShown, { context }).reliable : null
+  const error = latestShown ? changeReport(data.results, latestShown, { sem }).typicalErrorPercent : null
   // Farbe nur, wenn auch die belastbare Einordnung der jüngsten Messung ein Urteil hat.
-  const coloured = shown.length >= 2 && assessPerformance(data.results, shown[shown.length - 1], { context: ratingContextOf(data.profile) }).reliable.verdict != null
+  const coloured = shown.length >= 2 && latestReliable?.verdict != null
   const change = judged && test ? formatChange(test.slug, judged, locale) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
@@ -129,7 +135,7 @@ export function HistoryHome() {
           label={t('historyHome.range.all')}
           value={range}
           onChange={setRange}
-          className="[&>button]:px-2 [&>button]:text-[13px]"
+          className="[&>button]:min-w-0 [&>button]:whitespace-normal [&>button]:[overflow-wrap:anywhere] [&>button]:px-2 [&>button]:text-[13px]"
           options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
         />
       </div>
@@ -144,20 +150,16 @@ export function HistoryHome() {
             <>
               <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <span className="font-display text-[clamp(34px,12vw,46px)] leading-none font-bold tracking-[-0.03em] tabular-nums">{fmt(last!.value)}</span>
-                {judged && test && <ChangePill diff={judged.difference} value={last!.value} unit={test.primaryUnit} locale={locale} />}
+                {judged && test && (
+                  <ChangePill slug={test.slug} diff={judged.difference} near={first!.value} locale={locale} units={data.profile.unitSystem} reference={t('result.refFirst')} />
+                )}
               </div>
               {last && <OutdatedMark result={last} className="mt-1 text-[var(--k-deep-soft)]" />}
-              {test && (
-                <div
-                  className="mt-3"
-                  style={{ ['--series-1' as string]: 'var(--k-deep-accent)', ['--line' as string]: 'rgb(255 255 255 / 0.18)', ['--line-strong' as string]: 'rgb(255 255 255 / 0.3)', ['--ink-muted' as string]: 'var(--k-deep-soft)', ['--surface-raised' as string]: 'var(--k-deep)' }}
-                >
-                  <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={200} showFit errorPercent={error} />
-                </div>
-              )}
+              {test && <DeepChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={200} showFit errorPercent={error} />}
               <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
-                {test && `${test.primaryUnit} · ${t(`testDetail.${test.direction}`)} · `}
-                {error == null ? t('result.errorNone') : t('result.errorBars', { error: Math.round(error * 10) / 10 })}
+                {test && !(test.primaryUnit === 's' && points.some((p) => p.value >= 60)) && test.primaryUnit && `${test.primaryUnit} · `}
+                {test && `${t(`testDetail.${test.direction}`)} · `}
+                {scatterLine(t, locale, latestReliable?.basis ?? null, error)}
               </p>
             </>
           )}
@@ -172,7 +174,7 @@ export function HistoryHome() {
             </p>
             <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
             {test && <DirectionNote slug={test.slug} />}
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-3 text-[13px] sm:grid-cols-4">
+            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-3 text-[13px] sm:grid-cols-4 [&>div]:min-w-0 [&>div]:[overflow-wrap:anywhere]">
               <div>
                 <dt className="label-tag">{t('historyHome.first')}</dt>
                 <dd className="readout mt-0.5">{first ? fmt(first.value) : '—'}</dd>
@@ -198,6 +200,7 @@ export function HistoryHome() {
                 {improved && (
                   <dd className="text-[11px] text-ink-muted" data-testid="history-error">
                     {judged?.detectable == null || !test ? t(judged?.reason === 'too_few' ? 'historyHome.errorUnknown' : 'historyHome.noBasis') : t('historyHome.errorBasis', { limit: formatLimit(test.slug, judged, locale) })}
+                    {judged?.basis === 'published' && ` ${t('historyHome.limitPublished')}`}
                   </dd>
                 )}
               </div>
@@ -232,7 +235,7 @@ export function HistoryHome() {
         </Panel>
       )}
 
-      <RowGroup className="mt-4">
+      <RowGroup className="mt-4 hyphens-auto [overflow-wrap:anywhere]">
         <Row to="/verlauf/werte" lead={<RowThumb><ListOrdered aria-hidden /></RowThumb>} title={t('historyHome.values')} sub={t('historyHome.valuesHint')} />
         <Row to="/verlauf/kalender" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('historyHome.calendar')} sub={t('historyHome.calendarHint')} />
         <Row to="/verlauf/erinnerungen" lead={<RowThumb><Bell aria-hidden /></RowThumb>} title={t('historyHome.reminders')} sub={t('historyHome.remindersHint')} />

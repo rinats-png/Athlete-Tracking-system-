@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useLocale } from '@/features/shared/useLocale'
 import { getTest } from '@/data/testCatalog'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatMeasurement } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { JourneyNode } from '@/domain/journey'
 import { pick } from '@/i18n/pick'
@@ -68,7 +68,7 @@ export function PerformanceJourney({
               {test && (
                 <span className="readout mt-0.5 block text-[9px] text-accent-text">
                   {pick(test.shortName, locale)}
-                  {node.value != null && ` · ${formatNumber(node.value, locale, 1)}`}
+                  {node.value != null && ` · ${Object.values(formatMeasurement(node.value, test.primaryUnit, locale)).filter(Boolean).join('\u00a0')}`}
                 </span>
               )}
             </li>

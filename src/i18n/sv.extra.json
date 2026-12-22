@@ -297,7 +297,8 @@
     "summaryLine": "{{measured}} av {{planned}} axlar täckta. Profilkonfidens: {{confidence}} %.",
     "noData": "Inga mätningar finns för den här atleten ännu.",
     "disclaimer": "KYDON är ingen medicinsk diagnostik. Rapporten ställer ingen diagnos, ger ingen terapeutisk rekommendation och bedömer inget kliniskt tillstånd. Referensvärden är en jämförelsegrund, inte en fysiologisk gräns; där ingen publicerad referens finns anger raden det.",
-    "generated": "Skapad {{date}} med KYDON"
+    "generated": "Skapad {{date}} med KYDON",
+    "valueOfBest": "% av personbästa"
   },
   "meaning": {
     "title": "Vad betyder det här?",
@@ -1128,9 +1129,18 @@
     "details": "Detaljer",
     "retestTitle": "Mät igen",
     "retestBody": "Du kan också träna utanför KYDON och lägga till resultatet senare.",
-    "errorBars": "Staplar vid punkterna: mätfel ±{{error}} %",
+    "errorBars": "Staplar: mätvariation ±{{error}} %, skattad från dina värden",
     "measurement": "Om mätningen",
-    "errorNone": "Mätvariation ännu okänd"
+    "errorNone": "Mätvariation ännu okänd",
+    "errorPublished": "Din egen mätvariation kan inte skattas än; bedömningen använder ett litteraturvärde",
+    "refPrevious": "mot förra",
+    "refFirst": "sedan första",
+    "vsPrevious": "mot förra mätningen",
+    "vsAverage": "mot medelvärdet av de {{count}} före",
+    "ageRange": "Källans åldersspann: {{from}}–{{to}} år",
+    "ageFrom": "Källans åldersspann: från {{from}} år",
+    "ageTo": "Källans åldersspann: upp till {{to}} år",
+    "ageNone": "Källan anger inget åldersspann."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -7121,7 +7131,8 @@
     "errorUnknown": "Din vanliga variation är känd från fem mätningar. Till dess står det varken bättre eller sämre här.",
     "deviceOnly": "Endast mätningar på den här enheten: {{device}}. Andra enheter mäter annorlunda och jämförs inte.",
     "otherProtocol": "Inte i kurvan eftersom mätningen gjordes på annat sätt (metod, utförande, protokoll eller belastning): {{count}}. Bara mätningar under samma förhållanden jämförs.",
-    "noBasis": "Om det är mer än variation går inte att säga här."
+    "noBasis": "Om det är mer än variation går inte att säga här.",
+    "limitPublished": "Gräns från ett litteraturvärde (källa under «Din utveckling»)."
   },
   "radar": {
     "title": "Prestationsprofil",
@@ -7378,5 +7389,8 @@
       "observedRule": "KYDON-regel, inte vetenskapligt granskad: Grov uppskattning med 7700 kcal per kg viktförändring. Vatten, lite kroppsfett eller saknade måltider kan förskjuta den kraftigt.",
       "palRule": "KYDON-regel, inte vetenskapligt granskad: De fem nivåerna är en grov indelning. Vid mycket träning kan ditt behov vara klart högre."
     }
+  },
+  "lever": {
+    "noReference": "Uppmätt, men utan passande jämförelsegrupp:"
   }
 }

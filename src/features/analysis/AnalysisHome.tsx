@@ -204,7 +204,7 @@ export function AnalysisHome() {
           und nicht in der Navigation: Es ist eine Vertiefung der Analyse,
           keine eigene Ebene. Hinter der Stufe Elite — der Gate an der Route
           sagt es, wenn sie fehlt. */}
-      <RowGroup className="mt-4">
+      <RowGroup className="mt-4 hyphens-auto [overflow-wrap:anywhere]">
         <Row to="/analyse/jahr" lead={<RowThumb><CalendarRange aria-hidden /></RowThumb>} title={t('year.title', { year: new Date().getFullYear() })} sub={t('year.intro')} />
         <Row to="/hinweise" lead={<RowThumb><Lightbulb aria-hidden /></RowThumb>} title={t('hints.title')} sub={t('hints.summarySub')} />
         <Row to="/belastung" lead={<RowThumb><Activity aria-hidden /></RowThumb>} title={t('load.title')} sub={t('load.eyebrow')} />

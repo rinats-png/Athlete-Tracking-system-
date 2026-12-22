@@ -297,7 +297,8 @@
     "summaryLine": "{{measured}} af {{planned}} akser dækket. Profilkonfidens: {{confidence}} %.",
     "noData": "Der findes ingen målinger for denne atlet endnu.",
     "disclaimer": "KYDON er ikke medicinsk diagnostik. Denne rapport stiller ingen diagnose, giver ingen behandlingsanbefaling og vurderer ingen klinisk tilstand. Referenceværdier er et sammenligningsgrundlag, ikke en fysiologisk grænse; hvor der ikke findes en publiceret reference, siger rækken det.",
-    "generated": "Oprettet den {{date}} med KYDON"
+    "generated": "Oprettet den {{date}} med KYDON",
+    "valueOfBest": "% af personlig rekord"
   },
   "meaning": {
     "title": "Hvad betyder dette?",
@@ -1128,9 +1129,18 @@
     "details": "Detaljer",
     "retestTitle": "Mål igen",
     "retestBody": "Du kan også træne uden for KYDON og tilføje dit resultat senere.",
-    "errorBars": "Streger ved punkterne: målefejl ±{{error}} %",
+    "errorBars": "Søjler: måleudsving ±{{error}} %, anslået ud fra dine værdier",
     "measurement": "Om målingen",
-    "errorNone": "Måleudsving endnu ukendt"
+    "errorNone": "Måleudsving endnu ukendt",
+    "errorPublished": "Dit eget måleudsving kan endnu ikke anslås; vurderingen bruger en litteraturværdi",
+    "refPrevious": "ift. forrige",
+    "refFirst": "siden første",
+    "vsPrevious": "i forhold til forrige måling",
+    "vsAverage": "i forhold til gennemsnittet af de {{count}} før",
+    "ageRange": "Kildens aldersspænd: {{from}}–{{to}} år",
+    "ageFrom": "Kildens aldersspænd: fra {{from}} år",
+    "ageTo": "Kildens aldersspænd: op til {{to}} år",
+    "ageNone": "Kilden angiver intet aldersspænd."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -7121,7 +7131,8 @@
     "errorUnknown": "Din sædvanlige variation er kendt fra fem målinger. Indtil da står der hverken bedre eller dårligere.",
     "deviceOnly": "Kun målinger på denne enhed: {{device}}. Andre enheder måler anderledes og sammenlignes ikke.",
     "otherProtocol": "Ikke i kurven, fordi der er målt anderledes (metode, udførelse, protokol eller belastning): {{count}}. Kun målinger under samme betingelser sammenlignes.",
-    "noBasis": "Om det er mere end variation, kan ikke siges her."
+    "noBasis": "Om det er mere end variation, kan ikke siges her.",
+    "limitPublished": "Grænse fra en litteraturværdi (kilde under «Din udvikling»)."
   },
   "radar": {
     "title": "Præstationsprofil",
@@ -7378,5 +7389,8 @@
       "observedRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Groft skøn med 7700 kcal pr. kg vægtændring. Vand, lav fedtprocent eller manglende måltider kan forskyde det meget.",
       "palRule": "KYDON-regel, ikke videnskabeligt efterprøvet: De fem niveauer er en grov inddeling. Med meget træning kan dit behov være klart højere."
     }
+  },
+  "lever": {
+    "noReference": "Målt, men uden passende sammenligningsgruppe:"
   }
 }

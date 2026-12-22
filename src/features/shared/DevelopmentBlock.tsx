@@ -46,7 +46,7 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
 
   return (
     <section className={className} data-testid="development" data-stage={a.stage} aria-label={t('development.title')}>
-      <h3 className="label-tag">{t('development.title')}</h3>
+      <h2 className="label-tag">{t('development.title')}</h2>
       <p className="mt-0.5 text-[12px] text-ink-muted" data-testid="development-count">
         {t('development.count', { count: a.count })}
         {a.otherProtocol > 0 && ` ${t('development.otherProtocol', { count: a.otherProtocol })}`}
@@ -69,7 +69,7 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
           <p className="text-[12px] text-ink-secondary" aria-hidden>{t('development.compareWith')}</p>
           {/* Zwei Spalten statt umbrechender Bahn: bei 320 px höchstens drei Zeilen, alles sichtbar. */}
           <SegmentedControl<ComparisonKey>
-            className="mt-1 grid! grid-cols-2 sm:flex! [&>button]:px-2 [&>button]:text-[13px] max-sm:[&>button:last-child:nth-child(odd)]:col-span-2"
+            className="mt-1 grid! grid-cols-2 sm:flex! [&>button]:min-w-0 [&>button]:whitespace-normal [&>button]:[overflow-wrap:anywhere] [&>button]:px-2 [&>button]:text-[13px] max-sm:[&>button:last-child:nth-child(odd)]:col-span-2"
             label={t('development.compareWith')}
             value={selected!.key}
             onChange={setPicked}

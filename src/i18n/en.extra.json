@@ -297,7 +297,8 @@
     "summaryLine": "{{measured}} of {{planned}} axes covered. Profile confidence: {{confidence}} %.",
     "noData": "No measurements exist for this athlete yet.",
     "disclaimer": "KYDON is not medical diagnostics. This report makes no diagnosis, gives no therapeutic recommendation and assesses no clinical condition. Reference values are a basis for comparison, not a physiological limit; where no published reference exists, the row says so.",
-    "generated": "Created on {{date}} with KYDON"
+    "generated": "Created on {{date}} with KYDON",
+    "valueOfBest": "% of personal best"
   },
   "meaning": {
     "title": "What does this mean?",
@@ -1128,9 +1129,18 @@
     "details": "Details",
     "retestTitle": "Measure again",
     "retestBody": "You can also train outside KYDON and add your result later.",
-    "errorBars": "Bars on the points: measurement error ±{{error}} %",
+    "errorBars": "Bars: measurement variation ±{{error}}%, estimated from your values",
     "measurement": "About this measurement",
-    "errorNone": "Measurement variation not yet known"
+    "errorNone": "Measurement variation not yet known",
+    "errorPublished": "Your own measurement variation cannot be estimated yet; the verdict uses a published value",
+    "refPrevious": "vs. last",
+    "refFirst": "since the first",
+    "vsPrevious": "compared with the last test",
+    "vsAverage": "compared with the average of the {{count}} before",
+    "ageRange": "Source age range: {{from}}–{{to}} years",
+    "ageFrom": "Source age range: {{from}} years and over",
+    "ageTo": "Source age range: up to {{to}} years",
+    "ageNone": "The source gives no age range."
   },
   "reminders": {
     "eyebrow": "History",
@@ -7121,7 +7131,8 @@
     "errorUnknown": "Your usual variation is known from five measurements on. Until then this says neither better nor worse.",
     "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared.",
     "otherProtocol": "Not in the curve because measured differently (method, execution, protocol or load): {{count}}. Only measurements taken under the same conditions are compared.",
-    "noBasis": "Whether this is more than variation cannot be said here."
+    "noBasis": "Whether this is more than variation cannot be said here.",
+    "limitPublished": "Limit from a published value (source under «Your development»)."
   },
   "radar": {
     "title": "Performance profile",
@@ -7378,5 +7389,8 @@
       "observedRule": "KYDON rule, not scientifically reviewed: A rough estimate using 7,700 kcal per kg of weight change. Water, low body fat or missing meals can shift it considerably.",
       "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
     }
+  },
+  "lever": {
+    "noReference": "Measured, but without a matching comparison group:"
   }
 }

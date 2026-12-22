@@ -297,7 +297,8 @@
     "summaryLine": "{{measured}} axes sur {{planned}} couverts. Confiance du profil : {{confidence}} %.",
     "noData": "Aucune mesure n'existe encore pour cet athlète.",
     "disclaimer": "KYDON n'est pas un diagnostic médical. Ce rapport ne pose aucun diagnostic, ne donne aucune recommandation thérapeutique et n'évalue aucun état clinique. Les valeurs de référence sont une base de comparaison, pas une limite physiologique ; là où aucune référence publiée n'existe, la ligne le dit.",
-    "generated": "Créé le {{date}} avec KYDON"
+    "generated": "Créé le {{date}} avec KYDON",
+    "valueOfBest": "% du record perso"
   },
   "meaning": {
     "title": "Qu'est-ce que cela signifie ?",
@@ -1128,9 +1129,18 @@
     "details": "Détails",
     "retestTitle": "Mesurer à nouveau",
     "retestBody": "Tu peux aussi t’entraîner en dehors de KYDON et ajouter ton résultat plus tard.",
-    "errorBars": "Barres sur les points : erreur de mesure ±{{error}} %",
+    "errorBars": "Barres : variation de mesure ±{{error}} %, estimée à partir de tes valeurs",
     "measurement": "À propos de la mesure",
-    "errorNone": "Variation de mesure encore inconnue"
+    "errorNone": "Variation de mesure encore inconnue",
+    "errorPublished": "Ta propre variation ne peut pas encore être estimée ; le verdict utilise une valeur publiée",
+    "refPrevious": "vs la dernière",
+    "refFirst": "depuis la première",
+    "vsPrevious": "par rapport à la dernière mesure",
+    "vsAverage": "par rapport à la moyenne des {{count}} précédentes",
+    "ageRange": "Âges de la source : {{from}}–{{to}} ans",
+    "ageFrom": "Âges de la source : à partir de {{from}} ans",
+    "ageTo": "Âges de la source : jusqu’à {{to}} ans",
+    "ageNone": "La source n’indique pas de tranche d’âge."
   },
   "reminders": {
     "eyebrow": "Historique",
@@ -7121,7 +7131,8 @@
     "errorUnknown": "Ta variation habituelle est connue à partir de cinq mesures. D'ici là, rien n'indique ici mieux ou moins bien.",
     "deviceOnly": "Uniquement les mesures sur cet appareil : {{device}}. Les autres appareils mesurent différemment et ne sont pas comparés.",
     "otherProtocol": "Hors de la courbe, car mesuré autrement (méthode, exécution, protocole ou charge) : {{count}}. Seules les mesures prises dans les mêmes conditions sont comparées.",
-    "noBasis": "On ne peut pas dire ici si c'est plus que la variation."
+    "noBasis": "On ne peut pas dire ici si c'est plus que la variation.",
+    "limitPublished": "Limite issue d’une valeur publiée (source sous « Ton évolution »)."
   },
   "radar": {
     "title": "Profil de performance",
@@ -7378,5 +7389,8 @@
       "observedRule": "Règle KYDON, non vérifiée scientifiquement : Estimation grossière avec 7 700 kcal par kg de variation de poids. L’eau, une faible masse grasse ou des repas manquants peuvent la décaler fortement.",
       "palRule": "Règle KYDON, non vérifiée scientifiquement : Les cinq niveaux sont un classement grossier. Avec beaucoup d’entraînement, tes besoins peuvent être nettement plus élevés."
     }
+  },
+  "lever": {
+    "noReference": "Mesuré, mais sans groupe de comparaison adapté :"
   }
 }

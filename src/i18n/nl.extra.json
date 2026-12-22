@@ -297,7 +297,8 @@
     "summaryLine": "{{measured}} van {{planned}} assen gedekt. Profielbetrouwbaarheid: {{confidence}} %.",
     "noData": "Voor deze atleet bestaan nog geen metingen.",
     "disclaimer": "KYDON is geen medische diagnostiek. Dit rapport stelt geen diagnose, geeft geen therapeutisch advies en beoordeelt geen klinische toestand. Referentiewaarden zijn een vergelijkingsbasis, geen fysiologische grens; waar geen gepubliceerde referentie bestaat, zegt de rij dat.",
-    "generated": "Aangemaakt op {{date}} met KYDON"
+    "generated": "Aangemaakt op {{date}} met KYDON",
+    "valueOfBest": "% van je beste"
   },
   "meaning": {
     "title": "Wat betekent dit?",
@@ -1128,9 +1129,18 @@
     "details": "Details",
     "retestTitle": "Opnieuw meten",
     "retestBody": "Je kunt ook buiten KYDON trainen en je resultaat later toevoegen.",
-    "errorBars": "Balken bij de punten: meetfout ±{{error}} %",
+    "errorBars": "Balken: meetschommeling ±{{error}} %, geschat uit je eigen waarden",
     "measurement": "Over de meting",
-    "errorNone": "Meetschommeling nog onbekend"
+    "errorNone": "Meetschommeling nog onbekend",
+    "errorPublished": "Je eigen meetschommeling is nog niet te schatten; het oordeel gebruikt een literatuurwaarde",
+    "refPrevious": "t.o.v. vorige",
+    "refFirst": "sinds de eerste",
+    "vsPrevious": "t.o.v. de vorige meting",
+    "vsAverage": "t.o.v. het gemiddelde van de {{count}} ervoor",
+    "ageRange": "Leeftijden in de bron: {{from}}–{{to}} jaar",
+    "ageFrom": "Leeftijden in de bron: vanaf {{from}} jaar",
+    "ageTo": "Leeftijden in de bron: tot {{to}} jaar",
+    "ageNone": "De bron noemt geen leeftijdsbereik."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -7121,7 +7131,8 @@
     "errorUnknown": "Je gebruikelijke variatie is vanaf vijf metingen bekend. Tot dan staat hier geen beter of slechter.",
     "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken.",
     "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, uitvoering, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken.",
-    "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen."
+    "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen.",
+    "limitPublished": "Grens uit een literatuurwaarde (bron onder «Je ontwikkeling»)."
   },
   "radar": {
     "title": "Prestatieprofiel",
@@ -7378,5 +7389,8 @@
       "observedRule": "KYDON-regel, niet wetenschappelijk getoetst: Grove schatting met 7700 kcal per kg gewichtsverandering. Water, weinig lichaamsvet of ontbrekende maaltijden kunnen die sterk verschuiven.",
       "palRule": "KYDON-regel, niet wetenschappelijk getoetst: De vijf niveaus zijn een grove indeling. Bij veel training kan je behoefte duidelijk hoger zijn."
     }
+  },
+  "lever": {
+    "noReference": "Gemeten, maar zonder passende vergelijkingsgroep:"
   }
 }

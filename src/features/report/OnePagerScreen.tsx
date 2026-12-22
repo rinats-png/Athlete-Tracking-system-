@@ -16,7 +16,7 @@ import { rateResult } from '@/domain/rating'
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatNumber } from '@/lib/format'
 import { formatChange, formatResultValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
@@ -116,20 +116,20 @@ export function OnePagerScreen() {
         <section className="mt-4">
           <h2 className="label-tag">{t('onePager.profile')}</h2>
           <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
-          <table className="report-table mt-1 w-full border-collapse text-[12px] [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
-            <thead>
-              <tr className="border-b border-line text-left">
-                <th className="py-1 pr-2 font-semibold">{t('onePager.axis')}</th>
-                <th className="py-1 pr-2 font-semibold sm:w-24">{t('onePager.value')}</th>
-                <th className="py-1 font-semibold sm:w-28">{t('onePager.coverage')}</th>
+          <table role="table" className="report-stack report-table mt-1 w-full border-collapse text-[12px] [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
+            <thead role="rowgroup">
+              <tr role="row" className="border-b border-line text-left">
+                <th role="columnheader" className="py-1 pr-2 font-semibold">{t('onePager.axis')}</th>
+                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-32">{t('onePager.valueOfBest')}</th>
+                <th role="columnheader" className="py-1 font-semibold sm:w-28">{t('onePager.coverage')}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {axes.map((axis) => (
-                <tr key={axis.axisId} className="border-b border-line/50">
-                  <td className="py-1 pr-2">{axisLabel(axis.axisId, t, locale)}</td>
-                  <td className="readout py-1 pr-2">{axis.hasData ? (axis.score ?? '—') : t('performance.status.unmeasured')}</td>
-                  <td className="py-1">
+                <tr role="row" key={axis.axisId} className="border-b border-line/50">
+                  <td role="cell" className="py-1 pr-2">{axisLabel(axis.axisId, t, locale)}</td>
+                  <td role="cell" data-label={t('onePager.valueOfBest')} className="readout py-1 pr-2">{axis.hasData ? (axis.score != null ? `${formatNumber(axis.score, locale, 0)} %` : '—') : t('performance.status.unmeasured')}</td>
+                  <td role="cell" data-label={t('onePager.coverage')} className="py-1">
                     <span
                       className="coverage-bar align-middle"
                       style={
@@ -152,35 +152,35 @@ export function OnePagerScreen() {
         <section className="mt-4">
           <h2 className="label-tag">{t('onePager.measured')}</h2>
           <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
-          <table className="report-table mt-1 w-full border-collapse text-[12px] [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
-            <thead>
-              <tr className="border-b border-line text-left">
-                <th className="py-1 pr-2 font-semibold">{t('onePager.measured')}</th>
-                <th className="py-1 pr-2 font-semibold sm:w-24">{t('onePager.value')}</th>
-                <th className="py-1 pr-2 font-semibold sm:w-28">{t('onePager.rating')}</th>
-                <th className="py-1 text-right font-semibold">{t('onePager.change')}</th>
+          <table role="table" className="report-stack report-table mt-1 w-full border-collapse text-[12px] [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
+            <thead role="rowgroup">
+              <tr role="row" className="border-b border-line text-left">
+                <th role="columnheader" className="py-1 pr-2 font-semibold">{t('onePager.measured')}</th>
+                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-24">{t('onePager.value')}</th>
+                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-28">{t('onePager.rating')}</th>
+                <th role="columnheader" className="py-1 text-right font-semibold">{t('onePager.change')}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {latest.map((result) => {
                 const test = getTest(result.testSlug)
                 const rating = rateResult(result, context)
                 const change = changeReport(data.results, result)
                 return (
-                  <tr key={result.id} className="border-b border-line/50">
-                    <td className="py-1 pr-2 hyphens-auto [overflow-wrap:anywhere]">{pick(test?.name, locale) ?? result.testSlug}</td>
-                    <td className="readout py-1 pr-2 whitespace-nowrap">
+                  <tr role="row" key={result.id} className="border-b border-line/50">
+                    <td role="cell" className="py-1 pr-2 hyphens-auto [overflow-wrap:anywhere] max-sm:font-semibold">{pick(test?.name, locale) ?? result.testSlug}</td>
+                    <td role="cell" data-label={t('onePager.value')} className="readout py-1 pr-2 sm:whitespace-nowrap">
                       {formatResultValue(result, locale, data.profile.unitSystem)}
                       {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
                     </td>
-                    <td className="py-1 pr-2">
+                    <td role="cell" data-label={t('onePager.rating')} className="py-1 pr-2">
                       {rating.level ? t(`rating.levels.${rating.level}`) : '—'}
                       <span className="block text-[11px] text-ink-muted hyphens-auto [overflow-wrap:anywhere]" data-testid={`onepager-group-${result.testSlug}`}>
                         {rating.comparison ? pick(rating.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
                       </span>
                       <RuleStatusNote result={result} context={context} />
                     </td>
-                    <td className="py-1 text-right whitespace-nowrap text-ink-secondary">
+                    <td role="cell" data-label={t('onePager.change')} className="py-1 text-right text-ink-secondary sm:whitespace-nowrap max-sm:text-left">
                       {change.verdict === 'first'
                         ? t('onePager.noChange')
                         : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}

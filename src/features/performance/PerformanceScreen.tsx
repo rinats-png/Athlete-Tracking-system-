@@ -219,9 +219,9 @@ export function PerformanceScreen() {
 
 function Row({ label, value, testId }: { label: string; value: string; testId?: string }) {
   return (
-    <div className="flex justify-between gap-3 border-t border-line py-2 first:border-t-0" data-testid={testId}>
+    <div className="flex flex-wrap justify-between gap-x-3 border-t border-line py-2 first:border-t-0" data-testid={testId}>
       <dt className="text-ink-secondary">{label}</dt>
-      <dd className="readout text-right">{value}</dd>
+      <dd className="readout min-w-0 text-right [overflow-wrap:anywhere]">{value}</dd>
     </div>
   )
 }
@@ -229,7 +229,7 @@ function Row({ label, value, testId }: { label: string; value: string; testId?: 
 /** Eine Aussage als ruhige Zeile in der gemeinsamen Karte — keine Karte in der Karte. */
 function Card({ title, testId, children }: { title: string; testId: string; children: React.ReactNode }) {
   return (
-    <div className="min-w-0 py-4" data-testid={testId}>
+    <div className="min-w-0 py-4 hyphens-auto [overflow-wrap:anywhere]" data-testid={testId}>
       <p className="eyebrow mb-1.5">{title}</p>
       {children}
     </div>

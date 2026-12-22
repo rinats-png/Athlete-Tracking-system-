@@ -5,6 +5,10 @@ import { ChevronRight } from 'lucide-react'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepTrend } from '@/components/charts/DeepTrend'
 import { changeReport, comparableResults } from '@/domain/change'
+import { assessPerformance } from '@/domain/performanceAssessment'
+import { ratingContextOf } from '@/features/shared/profileContext'
+import { scatterLine } from '@/features/shared/scatterLine'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
@@ -23,6 +27,7 @@ import { pick } from '@/i18n/pick'
 export function LatestTrend({ results }: { results: StoredResult[] }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  const { data } = useAppData()
   const view = useMemo(() => {
     const newest = [...results].filter((r) => r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))
     for (const candidate of newest) {
@@ -31,12 +36,14 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
       const last = series[series.length - 1]
       const test = getTest(last.testSlug)
       if (!test) continue
-      return { test, last, previous: series[series.length - 2], series: series.slice(-6), report: changeReport(results, last) }
+      const { reliable } = assessPerformance(results, last, { context: ratingContextOf(data.profile) })
+      const scatter = changeReport(results, last, { sem: reliable.literature?.sem ?? null }).typicalErrorPercent
+      return { test, last, previous: series[series.length - 2], series: series.slice(-6), reliable, scatter }
     }
     return null
-  }, [results])
+  }, [results, data.profile])
   if (!view) return null
-  const { test, last, previous, series, report } = view
+  const { test, last, previous, series, reliable, scatter } = view
 
   const diff = (last.score as number) - (previous.score as number)
   const name = pick(test.name, locale) ?? test.slug
@@ -46,12 +53,16 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
       <span className="eyebrow block">{name}</span>
       <span className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span className="font-display text-[42px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{formatResultValue(last, locale)}</span>
-        <ChangePill diff={diff} value={last.score as number} unit={test.primaryUnit} locale={locale} testId="perf-trend-diff" />
+        <ChangePill slug={test.slug} diff={diff} near={previous.score as number} locale={locale} reference={t('result.refPrevious')} testId="perf-trend-diff" />
       </span>
       <OutdatedMark result={last} className="mt-1 text-[var(--k-deep-soft)]" />
-      <DeepTrend points={series.map((r) => ({ id: r.id, at: r.performedAt, value: r.score as number }))} errorPercent={report.typicalErrorPercent} locale={locale} dates="month" />
+      <DeepTrend points={series.map((r) => ({ id: r.id, at: r.performedAt, value: r.score as number }))} errorPercent={scatter} locale={locale} dates="month" />
       <span className="mt-3 flex items-end justify-between gap-3 border-t pt-3 text-[13px] leading-snug text-[var(--k-deep-soft)]" style={{ borderColor: 'rgb(255 255 255 / 0.16)' }}>
-        <span>{formatDate(previous.performedAt, locale)} → {formatDate(last.performedAt, locale)} · {t(`athleteToday.changes.verdict.${report.verdict}`)}</span>
+        <span>
+          {formatDate(previous.performedAt, locale)} → {formatDate(last.performedAt, locale)} · {t(`athleteToday.changes.verdict.${reliable.verdict ?? 'unknown_error'}`)}
+          {reliable.verdict && ` · ${reliable.comparedTo === 'average' ? t('result.vsAverage', { count: reliable.base!.count }) : t('result.vsPrevious')}`}
+          <span className="block">{t(`testDetail.${test.direction}`)} · {scatterLine(t, locale, reliable.basis, scatter)}</span>
+        </span>
         <ChevronRight size={18} aria-hidden className="shrink-0" />
       </span>
     </Link>

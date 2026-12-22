@@ -1,7 +1,7 @@
+import { useMeasuredWidth } from './marks'
 import { formatDate } from '@/lib/format'
 import type { AppLocale } from '@/types/domain'
 
-const W = 320
 const H = 112
 const PAD = 8
 
@@ -23,6 +23,8 @@ export function DeepTrend({
   errorPercent?: number | null
   dates?: 'full' | 'month'
 }) {
+  // Breite gemessen, Höhe fest: eine breite Karte macht die Kurve nicht höher.
+  const [box, W] = useMeasuredWidth()
   if (points.length < 2) return null
   const times = points.map((p) => Date.parse(p.at))
   const spread = (v: number) => (errorPercent == null ? 0 : (Math.abs(v) * errorPercent) / 100)
@@ -37,7 +39,8 @@ export function DeepTrend({
 
   return (
     <span className="mt-4 block">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full overflow-visible" aria-hidden>
+      <div ref={box} className="w-full">
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block max-w-full overflow-visible" aria-hidden>
         {[PAD, H / 2, H - PAD].map((g) => <line key={g} x1={PAD} x2={W - PAD} y1={g} y2={g} stroke="currentColor" strokeOpacity="0.18" strokeDasharray="3 5" />)}
         <polygon points={`${x(0)},${H} ${line} ${x(points.length - 1)},${H}`} fill="var(--k-deep-accent)" fillOpacity="0.14" />
         {errorPercent != null &&
@@ -49,6 +52,7 @@ export function DeepTrend({
           <circle key={p.id} cx={x(i)} cy={y(p.value)} r={p.current ? 6 : 4.5} fill={p.current ? '#fff' : 'var(--k-deep-accent)'} stroke="var(--k-deep)" strokeWidth="2" />
         ))}
       </svg>
+      </div>
       <span className="mt-2 flex justify-between gap-2 text-[13px] text-[var(--k-deep-soft)] tabular-nums">
         <span>{label(points[0].at)}</span>
         <span className="text-right">{label(points[points.length - 1].at)}</span>

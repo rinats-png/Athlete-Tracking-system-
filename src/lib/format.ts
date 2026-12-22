@@ -120,7 +120,7 @@ export function formatSigned(value: number | null | undefined, locale: AppLocale
     minimumFractionDigits: fractionDigits,
     maximumFractionDigits: fractionDigits,
     signDisplay: 'exceptZero',
-  }).format(value)
+  }).format(value).replace('-', '−')
 }
 
 export function formatDate(iso: string | null | undefined, locale: AppLocale): string {
@@ -157,7 +157,7 @@ export function formatMeasurement(
         const rounded = Math.round(value * 100) / 100
         return { value: formatNumber(rounded, locale, Number.isInteger(Math.round(rounded * 100) / 10) ? 1 : 2), unit: 's' }
       }
-      return { value: `${value < 0 ? '-' : ''}${formatDuration(Math.abs(value))}`, unit: '' }
+      return { value: `${value < 0 ? '−' : ''}${formatDuration(Math.abs(value))}`, unit: '' }
     case 'kg':
       return units === 'imperial'
         ? { value: formatNumber(value / KG_PER_LB, locale, 1), unit: 'lb' }

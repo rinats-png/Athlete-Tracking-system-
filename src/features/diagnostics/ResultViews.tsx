@@ -1,18 +1,20 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight } from 'lucide-react'
 import { Panel } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Disclosure } from '@/components/ui/Row'
 import { ChangePill } from '@/components/charts/ChangePill'
-import { DeepTrend } from '@/components/charts/DeepTrend'
+import { DeepChart } from '@/components/charts/DeepChart'
+import { scatterLine } from '@/features/shared/scatterLine'
 import { standingText } from '@/features/shared/BenchmarkRow'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { MeaningPanel } from './MeaningPanel'
-import { comparableResults, type ChangeReport } from '@/domain/change'
+import { changeReport, comparableResults } from '@/domain/change'
 import { gapKey } from '@/domain/meaning'
+import type { PerformanceAssessment } from '@/domain/performanceAssessment'
 import { isModelPercentile, ruleIdOf } from '@/domain/referenceSelection'
 import type { Rating } from '@/domain/rating'
 import type { ReferenceComparison } from '@/data/references'
@@ -33,7 +35,8 @@ export function ResultViews({
   result,
   results,
   rating,
-  change,
+  assessment: a,
+  notes,
   disciplineIds,
   reclassified,
   comparisonBlock,
@@ -41,7 +44,9 @@ export function ResultViews({
   result: StoredResult
   results: StoredResult[]
   rating: Rating
-  change: ChangeReport
+  assessment: PerformanceAssessment
+  /** Vorbehalte zur Messung: direkt unter der Wertkarte, in jeder Ansicht. */
+  notes: ReactNode
   disciplineIds: (string | null | undefined)[]
   reclassified: ReactNode
   /** «Quelle & Messverfahren» zu einer Gruppe. */
@@ -59,8 +64,16 @@ export function ResultViews({
   }
   const series = comparableResults(results, result.testSlug, undefined, result)
   const primaryView: View | null = !primary ? null : primary.entry.cohort === 'population' ? 'age' : 'sport'
-  const [view, setView] = useState<View>(series.length >= 2 ? 'own' : (primaryView ?? 'own'))
+  const [view, setView] = useState<View>(a.series.length >= 2 ? 'own' : (primaryView ?? 'own'))
 
+  // Ein älteres Ergebnis zeigt nur, was bis dahin gemessen war.
+  const past = a.series
+  const scatter = result.score == null ? null : changeReport(results, result, { sem: a.reliable.literature?.sem ?? null }).typicalErrorPercent
+  const root = useRef<HTMLDivElement>(null)
+  const openReference = () => {
+    setView(primaryView!)
+    requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus())
+  }
   const value = formatResultValue(result, locale)
   const eyebrow = (
     <span className="eyebrow block">
@@ -68,13 +81,15 @@ export function ResultViews({
     </span>
   )
   const big = 'font-display text-[clamp(36px,12vw,52px)] leading-none font-bold tracking-[-0.03em] tabular-nums'
-  const previous = change.previous
+  const previous = a.previous
+  const seconds = test.primaryUnit === 's' && past.some((r) => (r.score as number) >= 60)
   const gap = <p className="rounded-[var(--radius-card)] bg-[var(--k-tone-note)] p-[18px] text-[13px] leading-relaxed text-[var(--k-tone-note-ink)]">{t(gapKey(result.testSlug, rating.gap))}</p>
 
   const compare = view === 'own' ? null : groups[view]
   return (
-    <div className="space-y-3" data-testid="result-views">
+    <div ref={root} className="space-y-3" data-testid="result-views">
       <SegmentedControl<View>
+        className="[&>button]:min-w-0 [&>button]:whitespace-normal [&>button]:[overflow-wrap:anywhere] [&>button]:px-2 [&>button]:text-[13px]"
         label={t('result.viewLabel')}
         value={view}
         onChange={setView}
@@ -93,24 +108,33 @@ export function ResultViews({
               <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <p className={`readout ${big}`}>{value}</p>
                 {previous?.score != null && result.score != null && (
-                  <ChangePill diff={result.score - previous.score} value={result.score} unit={test.primaryUnit} locale={locale} />
+                  <ChangePill slug={result.testSlug} diff={result.score - previous.score} near={previous.score} locale={locale} reference={t('result.refPrevious')} />
                 )}
               </div>
-              <DeepTrend
-                points={series.map((r) => ({ id: r.id, at: r.performedAt, value: r.score as number, current: r.id === result.id }))}
-                errorPercent={change.typicalErrorPercent}
-                locale={locale}
-              />
-              {series.length >= 2 && (
-                <p className="mt-3 text-[12px] leading-snug text-[var(--k-deep-soft)]">
-                  {t(`testDetail.${test.direction}`)} · {change.typicalErrorPercent == null ? t('result.errorNone') : t('result.errorBars', { error: Math.round(change.typicalErrorPercent * 10) / 10 })}
-                </p>
+              {past.length >= 2 && (
+                <>
+                  <DeepChart
+                    testId="development-chart"
+                    points={past.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol }))}
+                    unit={test.primaryUnit}
+                    locale={locale}
+                    label={t('development.chart', { test: pick(test.name, locale) })}
+                    height={190}
+                    showFit={a.stage === 'established'}
+                    errorPercent={scatter}
+                  />
+                  <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
+                    {!seconds && test.primaryUnit && `${test.primaryUnit} · `}
+                    {t(`testDetail.${test.direction}`)} · {scatterLine(t, locale, a.reliable.basis, scatter)}
+                  </p>
+                </>
               )}
             </div>
+            {notes}
             {primary && (
               <button
                 type="button"
-                onClick={() => setView(primaryView!)}
+                onClick={openReference}
                 className="panel flex min-h-14 w-full items-center gap-3 p-[18px] text-left"
               >
                 <span className="min-w-0 flex-1">
@@ -135,7 +159,7 @@ export function ResultViews({
               {eyebrow}
               <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <span className={big}>{value}</span>
-                <span className="rounded-pill bg-[var(--k-tone-ok)] px-3 py-1 text-[13px] font-semibold text-[var(--k-tone-ok-ink)]" data-testid={compare === primary ? 'result-standing' : undefined}>
+                <span className="rounded-pill bg-surface-sunken px-3 py-1 text-[13px] font-semibold text-ink" data-testid={compare === primary ? 'result-standing' : undefined}>
                   {standingText(compare, t, locale)}
                 </span>
               </div>
@@ -152,11 +176,23 @@ export function ResultViews({
               {isModelPercentile(compare) && <p className="mt-2 text-[12px] text-ink-muted">{t('result.modelPercentile')}</p>}
               <p className="mt-3 text-[13px] text-ink-secondary">{t(`testDetail.${test.direction}`)}</p>
             </Panel>
+            {notes}
             <Panel className="px-[18px] py-1">
               <div className="py-3">
                 <h2 className="eyebrow block">{t('result.comparison')}</h2>
                 <p className="mt-1 text-[21px] leading-tight font-bold tracking-[-0.02em]">{pick(compare.entry.cohortLabel, locale)}</p>
                 <p className="mt-1 text-[13px] text-ink-secondary">{t(`result.groups.${compare.entry.cohort}`)}</p>
+                {view === 'age' && (
+                  <p className="text-[13px] text-ink-secondary" data-testid="age-range">
+                    {compare.entry.ageMin > 0 && compare.entry.ageMax < 120
+                      ? t('result.ageRange', { from: compare.entry.ageMin, to: compare.entry.ageMax })
+                      : compare.entry.ageMin > 0
+                        ? t('result.ageFrom', { from: compare.entry.ageMin })
+                        : compare.entry.ageMax < 120
+                          ? t('result.ageTo', { to: compare.entry.ageMax })
+                          : t('result.ageNone')}
+                  </p>
+                )}
               </div>
               {comparisonBlock(compare)}
             </Panel>
@@ -167,6 +203,7 @@ export function ResultViews({
               {eyebrow}
               <span className={`mt-1 block ${big}`}>{value}</span>
             </Panel>
+            {notes}
             <p className="rounded-[var(--radius-card)] bg-[var(--k-tone-note)] p-[18px] text-[13px] leading-relaxed text-[var(--k-tone-note-ink)]" data-testid="no-checked-comparison">
               {t('result.noChecked')}
               {!primary && <span className="mt-1 block">{t(gapKey(result.testSlug, rating.gap))}</span>}
@@ -176,7 +213,7 @@ export function ResultViews({
       </div>
       {/* Der Vergleich mit sich selbst und der Umschalter «Vergleichen mit»: in jeder Ansicht da. */}
       <Panel className="p-[18px]">
-        <DevelopmentBlock results={results} result={result} />
+        <DevelopmentBlock results={results} result={result} chart={false} />
         <div className="mt-3 -mb-3 border-t border-line">
           <Disclosure title={t('result.howCompared')} value={<span className="font-semibold text-accent-text">{t('result.details')}</span>}>
             <p className="text-[13px] leading-relaxed text-ink-secondary">{t('protocol.methodHint')}</p>
