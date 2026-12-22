@@ -4078,7 +4078,9 @@
     "minor": "Du er under 18. Ta bare imot planen hvis foreldrene dine har samtykket; treneren din avklarer det med dem. Du kan ikke dele pulsen din.",
     "shareDetails": "Flyttinger og sett: treneren ser når du flytter en økt (dag, klokkeslett) og settene du registrerer per økt",
     "detailsNote": "På som standard sammen med «Fullført». Slår du det av, stopper fremtidige meldinger, og det treneren allerede kunne se, slettes.",
-    "detailsFailed": "Planen er godtatt, men «Flyttinger og sett» kunne ikke slås av. Slå det av ved planen når du er tilkoblet igjen."
+    "detailsFailed": "Planen er godtatt, men «Flyttinger og sett» kunne ikke slås av. Slå det av ved planen når du er tilkoblet igjen.",
+    "emptyUnits_one": "{{count}} økt ville komme tom frem, fordi regelen ikke gjelder for profilen din. Legg inn idrett og treningsår i profilen, eller be om en annen plan.",
+    "emptyUnits_other": "{{count}} økter ville komme tomme frem, fordi reglene ikke gjelder for profilen din. Legg inn idrett og treningsår i profilen, eller be om en annen plan."
   },
   "assign": {
     "off": "Tildel plan",

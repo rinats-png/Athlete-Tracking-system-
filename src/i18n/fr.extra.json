@@ -4078,7 +4078,9 @@
     "minor": "Tu as moins de 18 ans. N’accepte le plan que si tes parents ont donné leur accord ; ton entraîneur le clarifie avec eux. Tu ne peux pas partager ton pouls.",
     "shareDetails": "Déplacements et séries : ton entraîneur voit quand tu déplaces une séance (jour, heure) et les séries que tu saisis",
     "detailsNote": "Activé par défaut avec « Fait ». Le désactiver arrête les envois futurs et supprime ce que ton entraîneur voyait déjà.",
-    "detailsFailed": "Le plan est accepté, mais « Déplacements et séries » n’a pas pu être désactivé. Désactive-le sur le plan dès que tu es reconnecté."
+    "detailsFailed": "Le plan est accepté, mais « Déplacements et séries » n’a pas pu être désactivé. Désactive-le sur le plan dès que tu es reconnecté.",
+    "emptyUnits_one": "{{count}} séance arriverait vide, car sa règle ne s’applique pas à ton profil. Indique ton sport et tes années d’entraînement dans le profil, ou demande un autre plan.",
+    "emptyUnits_other": "{{count}} séances arriveraient vides, car leurs règles ne s’appliquent pas à ton profil. Indique ton sport et tes années d’entraînement dans le profil, ou demande un autre plan."
   },
   "assign": {
     "off": "Attribuer un plan",
