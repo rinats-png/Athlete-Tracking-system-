@@ -63,13 +63,14 @@ import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
-import { isBlankPlaceholder } from './placeholder'
+import { isBlankPlaceholder, isFreshSetup } from './placeholder'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
-import { mergeSeries, type SeriesRow } from '@/lib/supabase/series'
+import { mergeSeries, removedEntries, type SeriesRow } from '@/lib/supabase/series'
+import { markEntriesDeleted } from '@/lib/supabase/syncState'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
@@ -304,7 +305,7 @@ export interface AppDataValue {
    * hier ist, bleibt unangetastet; über abweichende Stände entscheidet der
    * Nutzer im Profil.
    */
-  mergeAthletes: (incoming: StoredAthlete[]) => void
+  mergeAthletes: (incoming: StoredAthlete[]) => string[]
   /** Athleten entfernen, die ein anderes Gerät gelöscht hat (Grabstein vom Server). */
   dropAthletes: (ids: string[]) => void
   /** Den Bestand auf diesem Gerät durch einen leeren ersetzen (Teamwechsel). */
@@ -644,6 +645,22 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     [mode, persist],
   )
 
+  /** `commitStore` für Handlungen, die Zeitreihen-Einträge entfernen können: sie werden für den Abgleich vorgemerkt. */
+  const commitRemoving = useCallback(
+    (before: StoredData, next: StoredData) => {
+      if (mode !== 'demo') {
+        markEntriesDeleted(
+          before.athletes.flatMap((a) => {
+            const after = next.athletes.find((b) => b.id === a.id)
+            return after ? removedEntries(a, after) : []
+          }),
+        )
+      }
+      commitStore(next)
+    },
+    [mode, commitStore],
+  )
+
   /** Sicht auf den aktiven Athleten eines beliebigen Stands. */
   const viewOf = (source: StoredData): AthleteData => {
     const athlete = source.athletes.find((a) => a.id === source.activeAthleteId) ?? source.athletes[0]
@@ -869,7 +886,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       saveDiaryEntry: (day, patch) => {
         const current = latest()
         const now = new Date().toISOString()
-        commitStore({
+        commitRemoving(current, {
           ...current,
           athletes: current.athletes.map((a) => {
             if (a.id !== current.activeAthleteId) return a
@@ -947,7 +964,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       saveWorkout: (workout, opts) => {
         const current = latest()
         const now = new Date().toISOString()
-        commitStore({
+        commitRemoving(current, {
           ...current,
           athletes: current.athletes.map((a) => {
             if (a.id !== current.activeAthleteId) return a
@@ -1142,7 +1159,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       deleteMeal: (id) => {
         const current = latest()
-        commitStore({
+        commitRemoving(current, {
           ...current,
           athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, meals: a.meals.filter((m) => m.id !== id) } : a)),
         })
@@ -1200,7 +1217,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       deleteWorkout: (id) => {
         const current = latest()
-        commitStore({
+        commitRemoving(current, {
           ...current,
           athletes: current.athletes.map((a) => {
             if (a.id !== current.activeAthleteId) return a
@@ -1531,15 +1548,30 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       currentStore: () => storeRef.current,
       mergeAthletes: (incoming) => {
         const current = latest()
-        const known = new Set(current.athletes.map((a) => a.id))
-        const fresh = incoming.filter((a) => a && !known.has(a.id))
-        if (fresh.length === 0) return
+        const arriving = new Set(incoming.map((a) => a.id))
         // Ein leerer Platzhalter (frischer Bestand) weicht, sobald echte
         // Athleten kommen — sonst stünde neben dem Teambestand ein namenloser.
-        const kept = current.athletes.filter((a) => !isBlankPlaceholder(a))
-        const athletes = [...kept, ...fresh]
+        // Unter derselben Kennung weicht auch ein nur eingerichteter Stand.
+        const kept = current.athletes.filter((a) => !(arriving.has(a.id) ? isFreshSetup(a) : isBlankPlaceholder(a)))
+        const known = new Set(kept.map((a) => a.id))
+        const fresh = incoming.filter((a) => a && !known.has(a.id))
+        const refused = incoming.filter((a) => known.has(a.id)).map((a) => a.id)
+        if (fresh.length === 0) return refused
+        // Gewicht und Termine aus dem Einstieg gehen mit, wo das Konto nichts hat.
+        const athletes = [...kept, ...fresh.map((a) => {
+          const own = current.athletes.find((o) => o.id === a.id)
+          if (!own) return a
+          const days = new Set(a.biometrics.map((b) => b.measuredOn))
+          const ids = new Set(a.assessments.map((s) => s.id))
+          return {
+            ...a,
+            biometrics: [...a.biometrics, ...own.biometrics.filter((b) => !days.has(b.measuredOn))].sort((x, y) => y.measuredOn.localeCompare(x.measuredOn)),
+            assessments: [...a.assessments, ...own.assessments.filter((s) => !ids.has(s.id))],
+          }
+        })]
         const activeAthleteId = athletes.some((a) => a.id === current.activeAthleteId) ? current.activeAthleteId : athletes[0].id
         commitStore({ ...current, athletes, activeAthleteId })
+        return refused
       },
       dropAthletes: (ids) => {
         const current = latest()
