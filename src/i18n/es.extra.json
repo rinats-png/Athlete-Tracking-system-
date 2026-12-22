@@ -4766,8 +4766,18 @@
       "blocked": "Sin cambios: estos datos pertenecen a otra cuenta.",
       "failed": "No se ha podido hacer una copia de los datos actuales. No se ha cambiado nada. Libera espacio en el dispositivo e inténtalo de nuevo."
     },
+    "gone": {
+      "shown": "«{{name}}» ya no está en tus datos, por ejemplo porque se eliminó en otro dispositivo. Lo que registres aquí no se asigna a nadie más. Se queda en una copia en este dispositivo.",
+      "unnamed": "Esta persona",
+      "absent": "La entrada de {{names}} ya no corresponde a nadie en tus datos.",
+      "unsure": "Ya no se puede saber para quién era esta entrada. Comprueba quién está seleccionado, toca «Continuar» y vuelve a registrarla.",
+      "blocked": "Sin cambios: esta persona ya no está en tus datos.",
+      "next": "Continuar con {{name}}",
+      "go": "Continuar"
+    },
     "unsentStore": "El {{date}} empezó otra cuenta en este dispositivo. Desde entonces tus datos están aquí como copia, entradas: {{count}}. Lo que ya estaba sincronizado vuelve desde tu cuenta. Para lo demás, guarda la copia como archivo e impórtala en tu perfil.",
     "unsentEntered": "Registrado el {{date}}, cuando este dispositivo no podía guardar nada porque los datos pertenecían a otra cuenta. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tus propios datos.",
+    "unsentGone": "Registrado el {{date}} para una persona que ya no estaba en tus datos. Entradas: {{count}}. Solo están aquí: guárdalas como archivo e impórtalas en tu perfil si quieres conservarlas.",
     "unsentSave": "Guardar como archivo",
     "unsentDrop": "Descartar",
     "unsentAsk": "¿Descartar de verdad? No se puede deshacer.",

@@ -18,6 +18,7 @@ import { AreaSwitch } from '@/features/dashboard/AreaSwitch'
 import { syncAccountRole } from '@/features/auth/roleSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
 import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
+import { GoneNotice } from '@/features/shared/GoneNotice'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
@@ -66,7 +67,9 @@ export function AppShell() {
     void syncAccountRole()
   }, [])
   usePageTracking(pathname)
-  const { mode, storageBlocked, role, loadReport, foreign } = useAppData()
+  const { mode, storageBlocked, role, loadReport, foreign, gone, refusedGone, screenOpened } = useAppData()
+  useEffect(screenOpened, [pathname, screenOpened])
+  const someoneGone = gone.shown != null || refusedGone != null
   const workout = useActiveWorkout()
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
@@ -87,6 +90,7 @@ export function AppShell() {
     return (
       <main id="main" className="min-h-dvh">
         {foreign && <div className="px-4 pt-4"><ForeignStoreNotice /></div>}
+        {someoneGone && <div className="px-4 pt-4"><GoneNotice /></div>}
         <Outlet />
       </main>
     )
@@ -135,6 +139,7 @@ export function AppShell() {
           </Suspense>
         )}
         {foreign ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
+        {someoneGone && <GoneNotice />}
         <AdminBar />
         <AnalyticsConsentStrip />
         {autoSaved && (

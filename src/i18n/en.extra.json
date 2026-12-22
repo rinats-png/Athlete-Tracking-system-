@@ -4766,8 +4766,18 @@
       "blocked": "Not changed: these records belong to another account.",
       "failed": "The existing records could not be backed up. Nothing was changed. Free up space on the device and try again."
     },
+    "gone": {
+      "shown": "“{{name}}” is no longer in your records, for example deleted on another device. Anything you still enter here is not added to anyone else. It stays on this device as a saved copy.",
+      "unnamed": "This person",
+      "absent": "The entry for {{names}} no longer belongs to anyone in your records.",
+      "unsure": "It is no longer clear who this entry was for. Check who is selected, tap “Continue” and enter it again there.",
+      "blocked": "Not changed: this person is no longer in your records.",
+      "next": "Continue with {{name}}",
+      "go": "Continue"
+    },
     "unsentStore": "On {{date}} another account started on this device. Your records have been here as a saved copy since then, entries: {{count}}. Whatever was already synced comes back from your account. For everything else, save the copy as a file and import it in your profile.",
     "unsentEntered": "Entered on {{date}}, when this device could not save to the records because they belonged to another account. Entries: {{count}}. They exist only here: save them as a file and import them into your own records.",
+    "unsentGone": "Entered on {{date}} for a person who was no longer in your records. Entries: {{count}}. They exist only here: save them as a file and import them in your profile if you want to keep them.",
     "unsentSave": "Save as file",
     "unsentDrop": "Discard",
     "unsentAsk": "Really discard? This cannot be undone.",

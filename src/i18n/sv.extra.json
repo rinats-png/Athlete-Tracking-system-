@@ -4766,8 +4766,18 @@
       "blocked": "Inget ändrat: datan hör till ett annat konto.",
       "failed": "Den nuvarande datan gick inte att säkerhetskopiera. Inget har ändrats. Frigör utrymme på enheten och försök igen."
     },
+    "gone": {
+      "shown": "”{{name}}” finns inte längre i din data, till exempel för att personen har raderats på en annan enhet. Det du skriver in här hamnar inte hos någon annan. Det blir kvar som en sparad kopia på enheten.",
+      "unnamed": "Den här personen",
+      "absent": "Det du skrev in för {{names}} hör inte längre till någon i din data.",
+      "unsure": "Det går inte längre att se vem det här var för. Kontrollera vem som är vald, tryck på ”Fortsätt” och skriv in det där igen.",
+      "blocked": "Inget ändrat: personen finns inte längre i din data.",
+      "next": "Fortsätt med {{name}}",
+      "go": "Fortsätt"
+    },
     "unsentStore": "Den {{date}} började ett annat konto på den här enheten. Sedan dess finns din data här som en sparad kopia, poster: {{count}}. Det som redan var synkat kommer tillbaka från ditt konto. För allt annat sparar du kopian som fil och importerar den i profilen.",
     "unsentEntered": "Inmatat den {{date}}, när enheten inte kunde spara något eftersom datan hörde till ett annat konto. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i din egen data.",
+    "unsentGone": "Inmatat den {{date}} för en person som inte längre fanns i din data. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i profilen om du vill behålla dem.",
     "unsentSave": "Spara som fil",
     "unsentDrop": "Kasta",
     "unsentAsk": "Vill du verkligen kasta? Det går inte att ångra.",
