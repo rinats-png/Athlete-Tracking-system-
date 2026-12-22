@@ -1456,9 +1456,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             audit: [entry, ...athlete.audit].slice(0, AUDIT_LIMIT),
           }
         })
-        if (athletes.some((a, i) => a !== source.athletes[i])) {
-          commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, performedAt.slice(0, 10)) })
-        }
+        // Auch ohne neuen Wert schreiben: eine Wiederholung nach vollem Speicher
+        // darf erst «gespeichert» heissen, wenn sie wirklich auf dem Gerät liegt.
+        if (written > 0 && !commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, performedAt.slice(0, 10)) })) return 0
         return written
       },
       recordKioskResult: (athleteId, testSlug, performedAt, res, conditions, method = null) => {
@@ -1467,7 +1467,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const athlete = source.athletes.find((a) => a.id === athleteId)
         if (!test || !athlete || res.attempts.length === 0) return false
         if (Object.entries(res.values).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return false
-        if (isRepeatSave(athlete.results, { testSlug, performedAt, values: res.values, attempts: res.attempts })) return true
+        if (isRepeatSave(athlete.results, { testSlug, performedAt, values: res.values, attempts: res.attempts })) return commitStore(source)
         const view = {
           branding: source.branding,
           profile: athlete.profile,
@@ -1510,7 +1510,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           entityId: result.id,
           label: test.name.de,
         }
-        commitStore({
+        return commitStore({
           ...source,
           testDays: clearSkipped(source.testDays, new Set([athleteId]), testSlug, performedAt.slice(0, 10)),
           athletes: source.athletes.map((a) =>
@@ -1519,7 +1519,6 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
               : a,
           ),
         })
-        return true
       },
       setResultPhoto: (id, dataUrl) => {
         const data = viewOf(latest())

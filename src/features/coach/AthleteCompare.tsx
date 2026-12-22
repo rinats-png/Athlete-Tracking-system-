@@ -186,13 +186,16 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
           selected: comparison.selected,
         })}
       />
+      {comparison.covered > 1 && (
+        <p className="px-4 pb-2 text-[13px] text-ink-secondary" data-testid="compare-no-verdict">{t('compare.noVerdict')}</p>
+      )}
       {comparison.covered > 1 && <ScrollRegion label={pick(test.name, locale)}>
-        <table className="w-full min-w-[520px] border-collapse text-[13px]">
+        <table className="w-full border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-line text-left">
-              {(['rank', 'value', 'shareOfBest', 'date'] as const).map((col) => (
+              {(['athlete', 'value', 'shareOfBest'] as const).map((col) => (
                 <th key={col} className="label-tag px-3 py-2 font-semibold">
-                  {col === 'rank' ? t('compare.rank') : t(`compare.${col}`)}
+                  {t(col === 'athlete' ? 'coachDash.name' : `compare.${col}`)}
                 </th>
               ))}
             </tr>
@@ -203,12 +206,14 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
               return (
                 <tr key={entry.athleteId} className="border-b border-line/60">
                   <td className="px-3 py-2">
-                    <span className="readout mr-2">{entry.rank}</span>
                     <PersonName name={nameOf(entry.athleteId)} />
                   </td>
-                  <td className="readout px-3 py-2">
-                    {shown.value}
-                    {shown.unit ? ` ${shown.unit}` : ''}
+                  <td className="px-3 py-2" data-testid="compare-value">
+                    <span className="readout">
+                      {shown.value}
+                      {shown.unit ? ` ${shown.unit}` : ''}
+                    </span>
+                    <span className="block text-[12px] text-ink-secondary">{formatDate(entry.performedAt, locale)}</span>
                   </td>
                   <td className="px-3 py-2">
                     <span
@@ -217,9 +222,6 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
                       aria-hidden
                     />
                     <span className="readout text-[12px]">{entry.shareOfBest}</span>
-                  </td>
-                  <td className="px-3 py-2 text-ink-secondary">
-                    {formatDate(entry.performedAt, locale)}
                   </td>
                 </tr>
               )

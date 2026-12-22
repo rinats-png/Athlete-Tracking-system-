@@ -168,7 +168,8 @@
       "print": "Skriv ut rapport",
       "generated": "Skapad {{date}}",
       "medianHint": "Median i stället för medelvärde: en enda avvikare förskjuter medelvärdet mer än ett träningsblock förskjuter gruppen."
-    }
+    },
+    "noVerdict": "Sorterat efter värde, utan mätfel: en skillnad säger inte vem som är bäst."
   },
   "testDay": {
     "attendance": "Deltagande",
@@ -263,7 +264,9 @@
     "savedState": "Sparat",
     "enter": "Mata in",
     "change": "Ändra",
-    "emptyTitle": "Planera din första testdag"
+    "emptyTitle": "Planera din första testdag",
+    "noParticipants": "Ingen är vald som deltagare på den här testdagen.",
+    "draftLoss": "Kasta värdet som inte har sparats? {{values}}"
   },
   "consent": {
     "title": "Samtycke",
@@ -534,7 +537,11 @@
     "noAthletes": "Inga atleter finns ännu. Du kan lägga till dem i tränarområdet.",
     "rowHint": "Tomma fält hoppas över — den som var frånvarande får inget värde.",
     "unnamed": "namnlös",
-    "save": "Spara {{count}} värden",
+    "save_one": "Spara {{count}} värde",
+    "save_other": "Spara {{count}} värden",
+    "again_one": "{{count}} person har redan ett värde i dag. Spara som ett extra värde",
+    "again_other": "{{count}} personer har redan ett värde i dag. Spara som extra värden",
+    "measuredValue": "Uppmätt: {{value}}",
     "progress": "{{filled}} av {{total}} angivna",
     "result": "Gruppen vid den här stationen",
     "resultHint": "Median och spridning, inte medelvärde.",
@@ -3130,7 +3137,7 @@
       },
       "compare": {
         "title": "Jämförelse",
-        "body": "Atleter sida vid sida, med mätmetod och fel."
+        "body": "Idrottare sida vid sida, varje värde med datum."
       },
       "report": {
         "title": "Grupprapport",

@@ -57,6 +57,8 @@ test.describe('1 Station und Person stehen in der Adresse', () => {
     await secondStation(page)
     await rowOf(page, 'countermovement_jump', 'Tim Berger').getByRole('button', { name: 'Korrigieren' }).click()
     await page.waitForURL('**/ergebnis/**')
+    // Erst wenn der Testtag wirklich weg ist, prüft «Zurück» etwas.
+    await expect(page.getByTestId('station-card')).toHaveCount(0)
     await page.goBack()
     await stillSecond(page)
   })
@@ -190,18 +192,22 @@ test('6 voller Speicher: nichts wird «gespeichert» genannt, der Entwurf bleibt
   await expect(page.getByText('Gespeichert für')).toHaveCount(0)
   expect(await draft()).toContain('40')
 
+  // Tims Wert hat die Zweitschrift gerettet; hier geht es um eine neue Eingabe.
   await go(page, group('grip_strength'))
   await full()
+  await page.getByLabel('Mira Kaya').fill('44')
   await page.getByTestId('group-save-card').getByRole('button', { name: /speichern/i }).click()
   await expect(page.getByTestId('storage-blocked')).toBeVisible()
-  await expect(page.getByLabel('Tim Berger')).toHaveValue('40')
+  await expect(page.getByLabel('Mira Kaya')).toHaveValue('44')
+  await expect(page.getByTestId('group-save-card')).not.toContainText('gespeichert.')
+  await expect(page.getByRole('listitem').filter({ hasText: 'Mira Kaya' })).not.toContainText('Gemessen')
 
   await go(page, kiosk('grip_strength'))
   await full()
   await page.getByTestId('kiosk-athlete-kader-jonas').click()
   await page.getByTestId('kiosk-input-1').fill('42')
   await page.getByTestId('kiosk-save').click()
-  await expect(page.getByRole('alert').filter({ hasText: /Speicher/ })).toBeVisible()
+  await expect(page.getByTestId('storage-blocked').last()).toBeVisible()
   await expect(page.getByTestId('kiosk-flash')).toHaveCount(0)
   await expect(page.getByTestId('kiosk-input-1')).toHaveValue('42')
 })
@@ -224,15 +230,24 @@ test('7 die Suchtaste behält 44 px neben einem langen Namen', async ({ page }) 
     await go(page, '/trainer')
     const box = await page.getByTestId('header-search').boundingBox()
     expect(box!.width, `${width}`).toBeGreaterThanOrEqual(44)
+    // Bei normaler Schrift bleibt der Kopf eine Zeile.
+    expect((await page.locator('header').first().boundingBox())!.height, `${width}`).toBeLessThan(90)
   }
 })
 
 test.describe('8 200 % Schrift bei 390 px', () => {
   const large = async (page: Page, url: string) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '200%')))
     await open(page, url, longStore())
     await expect(page.locator('h1').first()).toBeVisible()
+    await page.waitForTimeout(500)
+    // Wie «nur Text vergrössern»: auch feste Pixelgrössen wachsen mit.
+    await page.evaluate(() => {
+      const all = [...document.querySelectorAll<HTMLElement>('body *')]
+      const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize))
+      document.documentElement.style.fontSize = '200%'
+      all.forEach((e, i) => (e.style.fontSize = `${sizes[i] * 2}px`))
+    })
   }
   const overflow = (page: Page) =>
     page.evaluate(() => {
@@ -319,8 +334,10 @@ test('Kiosk übernimmt das am Testtag gewählte Messverfahren', async ({ page })
   await page.getByTestId('station-toggle-countermovement_jump').click()
   const method = card(page).getByRole('combobox', { name: 'Messmethode' })
   const value = (await method.locator('option').nth(1).getAttribute('value'))!
+  const label = (await method.locator('option').nth(1).textContent())!.trim()
   await method.selectOption(value)
   await go(page, kiosk('countermovement_jump'))
-  await page.getByTestId('kiosk-athlete-kader-tim').click()
   await expect(page.getByRole('combobox', { name: 'Messmethode' })).toHaveValue(value)
+  await page.getByTestId('kiosk-athlete-kader-tim').click()
+  await expect(page.getByTestId('kiosk-method')).toContainText(label)
 })

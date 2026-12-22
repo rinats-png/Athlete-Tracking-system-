@@ -168,7 +168,8 @@
       "print": "Imprimer le rapport",
       "generated": "Créé le {{date}}",
       "medianHint": "La médiane plutôt que la moyenne : une seule valeur aberrante déplace la moyenne plus qu'un bloc d'entraînement ne déplace le groupe."
-    }
+    },
+    "noVerdict": "Trié par valeur, sans erreur de mesure : un écart ne dit pas qui est meilleur."
   },
   "testDay": {
     "attendance": "Participation",
@@ -263,7 +264,9 @@
     "savedState": "Enregistré",
     "enter": "Saisir",
     "change": "Modifier",
-    "emptyTitle": "Planifiez votre première journée de tests"
+    "emptyTitle": "Planifiez votre première journée de tests",
+    "noParticipants": "Personne n’est sélectionné comme participant pour cette journée de tests.",
+    "draftLoss": "Abandonner la valeur non enregistrée ? {{values}}"
   },
   "consent": {
     "title": "Consentement",
@@ -534,7 +537,11 @@
     "noAthletes": "Aucun athlète pour l'instant. Tu peux en ajouter dans l'espace entraîneur.",
     "rowHint": "Les champs vides sont ignorés — qui était absent n'a pas de valeur.",
     "unnamed": "sans nom",
-    "save": "Enregistrer {{count}} valeurs",
+    "save_one": "Enregistrer {{count}} valeur",
+    "save_other": "Enregistrer {{count}} valeurs",
+    "again_one": "{{count}} personne a déjà une valeur aujourd’hui. Enregistrer comme valeur supplémentaire",
+    "again_other": "{{count}} personnes ont déjà une valeur aujourd’hui. Enregistrer comme valeurs supplémentaires",
+    "measuredValue": "Mesuré : {{value}}",
     "progress": "{{filled}} sur {{total}} saisis",
     "result": "Le groupe à cette station",
     "resultHint": "Médiane et dispersion, pas la moyenne.",
@@ -3130,7 +3137,7 @@
       },
       "compare": {
         "title": "Comparaison",
-        "body": "Athlètes côte à côte, avec méthode de mesure et erreur."
+        "body": "Athlètes côte à côte, chaque valeur avec sa date."
       },
       "report": {
         "title": "Rapport de groupe",

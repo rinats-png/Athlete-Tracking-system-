@@ -12,6 +12,7 @@ import { methodChoicesFor } from '@/data/protocolV1'
 import { hasErrors, valueIssues } from '@/domain/validation'
 import type { TestDefinition } from '@/data/testCatalog'
 import { readDraft, writeDraftEntry } from './groupDraft'
+import { NumberHint } from './NumberHint'
 
 /**
  * Dunkle Eingabekarte: eine Person, ein Wert, eine Taste. Schreibt über
@@ -32,6 +33,7 @@ export function StationEntryCard({
   variant,
   onVariant,
   onSave,
+  holdUntil,
   onAbsent,
 }: {
   /** Derselbe Schlüssel wie im Gruppentest: `test|tag`. */
@@ -48,10 +50,13 @@ export function StationEntryCard({
   variant: Record<string, number | null>
   onVariant: (key: string, value: number | null) => void
   onSave: (value: number) => void
+  /** Bis dahin zählt nur ein selbst getippter Wert (Doppeltipp nach dem Weiterspringen). */
+  holdUntil: number
   onAbsent?: () => void
 }) {
   const { t } = useTranslation()
   const [value, setValue] = useState<number | null>(() => readDraft(draftKey)[athleteId] ?? null)
+  const typed = useRef(false)
   const issues = valueIssues(test, test.primaryMetric, value)
   const errors = issues.filter((i) => i.severity === 'error')
   const ready = value != null && !hasErrors(issues) && !locked
@@ -60,12 +65,12 @@ export function StationEntryCard({
 
   return (
     <form
-      className="deep-card scroll-mt-24 p-5 sm:p-6"
+      className="group/entry deep-card scroll-mt-24 p-5 sm:p-6"
       data-testid="station-entry"
       aria-label={t('testDay.entry')}
       onSubmit={(e) => {
         e.preventDefault()
-        if (ready) onSave(value)
+        if (ready && (typed.current || Date.now() >= holdUntil)) onSave(value)
       }}
     >
       <p className="eyebrow">{t('testDay.entry')}</p>
@@ -92,6 +97,7 @@ export function StationEntryCard({
           disabled={!!locked}
           aria-invalid={errors.length > 0 || undefined}
           onValue={(next) => {
+            typed.current = true
             setValue(next)
             writeDraftEntry(draftKey, athleteId, next)
           }}
@@ -102,6 +108,7 @@ export function StationEntryCard({
         />
         <span aria-hidden className="w-1/3 shrink-0 text-[22px] font-semibold [overflow-wrap:anywhere]">{test.primaryUnit}</span>
       </label>
+      <NumberHint className="group-has-[[data-number-state=invalid]]/entry:block text-[#FFD9A0]" />
       {errors.length > 0 && (
         <p role="alert" className="mt-2 text-[13px] font-semibold text-[#FFD9A0]">{errors.map((i) => t(i.messageKey, i.values)).join(' · ')}</p>
       )}

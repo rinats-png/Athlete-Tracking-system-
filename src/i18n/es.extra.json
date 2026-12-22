@@ -168,7 +168,8 @@
       "print": "Imprimir informe",
       "generated": "Creado el {{date}}",
       "medianHint": "Mediana en lugar de media: un solo valor atípico desplaza la media más de lo que un bloque de entrenamiento desplaza al grupo."
-    }
+    },
+    "noVerdict": "Ordenado por valor, sin error de medición: una diferencia no dice quién es mejor."
   },
   "testDay": {
     "attendance": "Asistencia",
@@ -263,7 +264,9 @@
     "savedState": "Guardado",
     "enter": "Registrar",
     "change": "Cambiar",
-    "emptyTitle": "Planifica tu primer día de test"
+    "emptyTitle": "Planifica tu primer día de test",
+    "noParticipants": "Nadie está marcado como participante en este día de pruebas.",
+    "draftLoss": "¿Descartar el valor sin guardar? {{values}}"
   },
   "consent": {
     "title": "Consentimiento",
@@ -534,7 +537,11 @@
     "noAthletes": "Aún no hay atletas. Puedes añadirlos en el área de entrenador.",
     "rowHint": "Los campos vacíos se omiten — quien estuvo ausente no recibe valor.",
     "unnamed": "sin nombre",
-    "save": "Guardar {{count}} valores",
+    "save_one": "Guardar {{count}} valor",
+    "save_other": "Guardar {{count}} valores",
+    "again_one": "{{count}} persona ya tiene un valor hoy. Guardar como valor adicional",
+    "again_other": "{{count}} personas ya tienen un valor hoy. Guardar como valores adicionales",
+    "measuredValue": "Medido: {{value}}",
     "progress": "{{filled}} de {{total}} introducidos",
     "result": "El grupo en esta estación",
     "resultHint": "Mediana y dispersión, no la media.",
@@ -3130,7 +3137,7 @@
       },
       "compare": {
         "title": "Comparación",
-        "body": "Atletas lado a lado, con método de medición y error."
+        "body": "Atletas uno junto a otro, cada valor con su fecha."
       },
       "report": {
         "title": "Informe de grupo",

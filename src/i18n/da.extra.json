@@ -168,7 +168,8 @@
       "print": "Udskriv rapport",
       "generated": "Oprettet den {{date}}",
       "medianHint": "Median frem for gennemsnit: en enkelt outlier flytter gennemsnittet mere, end en træningsblok flytter gruppen."
-    }
+    },
+    "noVerdict": "Sorteret efter værdi, uden målefejl: en forskel siger ikke, hvem der er bedst."
   },
   "testDay": {
     "attendance": "Deltagelse",
@@ -263,7 +264,9 @@
     "savedState": "Gemt",
     "enter": "Indtast",
     "change": "Ændr",
-    "emptyTitle": "Planlæg din første testdag"
+    "emptyTitle": "Planlæg din første testdag",
+    "noParticipants": "Ingen er valgt som deltager på denne testdag.",
+    "draftLoss": "Kassér den værdi, der ikke er gemt? {{values}}"
   },
   "consent": {
     "title": "Samtykke",
@@ -534,7 +537,11 @@
     "noAthletes": "Der findes ingen atleter endnu. Du kan tilføje dem i trænerområdet.",
     "rowHint": "Tomme felter springes over — den, der var fraværende, får ingen værdi.",
     "unnamed": "unavngivet",
-    "save": "Gem {{count}} værdier",
+    "save_one": "Gem {{count}} værdi",
+    "save_other": "Gem {{count}} værdier",
+    "again_one": "{{count}} person har allerede en værdi i dag. Gem som ekstra værdi",
+    "again_other": "{{count}} personer har allerede en værdi i dag. Gem som ekstra værdier",
+    "measuredValue": "Målt: {{value}}",
     "progress": "{{filled}} af {{total}} indtastet",
     "result": "Gruppen ved denne station",
     "resultHint": "Median og spredning, ikke gennemsnittet.",
@@ -3130,7 +3137,7 @@
       },
       "compare": {
         "title": "Sammenligning",
-        "body": "Atleter side om side, med målemetode og fejl."
+        "body": "Atleter side om side, hver værdi med dato."
       },
       "report": {
         "title": "Grupperapport",

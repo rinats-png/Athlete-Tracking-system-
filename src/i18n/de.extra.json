@@ -168,7 +168,8 @@
       "print": "Bericht drucken",
       "generated": "Erstellt am {{date}}",
       "medianHint": "Median statt Mittelwert: ein einzelner Ausreisser verschiebt den Mittelwert um mehr, als eine Trainingsperiode die Gruppe bewegt."
-    }
+    },
+    "noVerdict": "Nach Messwert sortiert, ohne Messfehler: Ein Unterschied sagt nicht, wer besser ist."
   },
   "testDay": {
     "attendance": "Teilnahme",
@@ -263,7 +264,9 @@
     "savedState": "Gespeichert",
     "enter": "Erfassen",
     "change": "Ändern",
-    "emptyTitle": "Plane deinen ersten Testtag"
+    "emptyTitle": "Plane deinen ersten Testtag",
+    "noParticipants": "Für diesen Testtag ist niemand als teilnehmend gewählt.",
+    "draftLoss": "Nicht gespeicherten Wert verwerfen? {{values}}"
   },
   "consent": {
     "title": "Einwilligung",
@@ -534,7 +537,11 @@
     "noAthletes": "Es sind keine Athleten angelegt. Im Trainerbereich lassen sich welche hinzufügen.",
     "rowHint": "Leere Felder werden übersprungen — wer nicht da war, bekommt keinen Wert.",
     "unnamed": "ohne Namen",
-    "save": "{{count}} Werte speichern",
+    "save_one": "{{count}} Wert speichern",
+    "save_other": "{{count}} Werte speichern",
+    "again_one": "{{count}} Person hat heute schon einen Wert. Als weiteren Wert speichern",
+    "again_other": "{{count}} Personen haben heute schon einen Wert. Als weitere Werte speichern",
+    "measuredValue": "Gemessen: {{value}}",
     "progress": "{{filled}} von {{total}} eingetragen",
     "result": "Die Gruppe an dieser Station",
     "resultHint": "Median und Spanne, nicht Mittelwert.",
@@ -3130,7 +3137,7 @@
       },
       "compare": {
         "title": "Vergleich",
-        "body": "Athleten nebeneinander, mit Messmethode und Fehler."
+        "body": "Athleten nebeneinander, jeder Wert mit Datum."
       },
       "report": {
         "title": "Gruppenbericht",

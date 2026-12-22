@@ -168,7 +168,8 @@
       "print": "Rapport afdrukken",
       "generated": "Aangemaakt op {{date}}",
       "medianHint": "Mediaan in plaats van gemiddelde: één uitschieter verschuift het gemiddelde meer dan een trainingsblok de groep verschuift."
-    }
+    },
+    "noVerdict": "Gesorteerd op meetwaarde, zonder meetfout: een verschil zegt niet wie beter is."
   },
   "testDay": {
     "attendance": "Deelname",
@@ -263,7 +264,9 @@
     "savedState": "Opgeslagen",
     "enter": "Invoeren",
     "change": "Wijzigen",
-    "emptyTitle": "Plan je eerste testdag"
+    "emptyTitle": "Plan je eerste testdag",
+    "noParticipants": "Niemand is als deelnemer gekozen voor deze testdag.",
+    "draftLoss": "Niet-opgeslagen waarde verwerpen? {{values}}"
   },
   "consent": {
     "title": "Toestemming",
@@ -534,7 +537,11 @@
     "noAthletes": "Er bestaan nog geen atleten. Je kunt ze toevoegen in het trainersgedeelte.",
     "rowHint": "Lege velden worden overgeslagen — wie afwezig was, krijgt geen waarde.",
     "unnamed": "naamloos",
-    "save": "{{count}} waarden opslaan",
+    "save_one": "{{count}} waarde opslaan",
+    "save_other": "{{count}} waarden opslaan",
+    "again_one": "{{count}} persoon heeft vandaag al een waarde. Als extra waarde opslaan",
+    "again_other": "{{count}} personen hebben vandaag al een waarde. Als extra waarden opslaan",
+    "measuredValue": "Gemeten: {{value}}",
     "progress": "{{filled}} van {{total}} ingevoerd",
     "result": "De groep op dit station",
     "resultHint": "Mediaan en spreiding, niet het gemiddelde.",
@@ -3130,7 +3137,7 @@
       },
       "compare": {
         "title": "Vergelijking",
-        "body": "Atleten naast elkaar, met meetmethode en fout."
+        "body": "Atleten naast elkaar, elke waarde met datum."
       },
       "report": {
         "title": "Groepsrapport",

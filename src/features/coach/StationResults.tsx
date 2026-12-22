@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import { useAthleteNames } from './useAthleteNames'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
+import { confirmDraftLoss } from './draftGuard'
 
 const ACTION = 'min-h-11 min-w-11 rounded-pill px-1 text-left text-[14px] leading-tight font-semibold text-accent-text hover:underline underline-offset-4 disabled:opacity-40'
 const CHIP = {
@@ -37,6 +38,7 @@ export function StationResults({
   testDay,
   selectedId,
   onEnter,
+  onDiscard,
 }: {
   athletes: StoredAthlete[]
   testSlug: string
@@ -46,6 +48,8 @@ export function StationResults({
   selectedId?: string | null
   /** Offene Person zur Eingabe wählen (nur dort, wo es eine Eingabekarte gibt). */
   onEnter?: (athleteId: string) => void
+  /** Der Entwurf dieser Person wurde nach Rückfrage verworfen. */
+  onDiscard?: (athleteId: string) => void
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -108,7 +112,13 @@ export function StationResults({
                         </button>
                       )}
                       {testDay && (state === 'open' || state === 'skipped') && (
-                        <button type="button" className={cn(ACTION, 'font-medium text-ink-secondary')} aria-describedby={nameId} onClick={() => saveTestDay(withSkipped(testDay, athlete.id, testSlug, state !== 'skipped'))}>
+                        <button type="button" className={cn(ACTION, 'font-medium text-ink-secondary')} aria-describedby={nameId} onClick={() => {
+                          if (state !== 'skipped') {
+                            if (!confirmDraftLoss(t, locale, day, [testSlug], athlete.id)) return
+                            onDiscard?.(athlete.id)
+                          }
+                          saveTestDay(withSkipped(testDay, athlete.id, testSlug, state !== 'skipped'))
+                        }}>
                           {t(state === 'skipped' ? 'testDay.unskip' : 'testDay.skip')}
                         </button>
                       )}

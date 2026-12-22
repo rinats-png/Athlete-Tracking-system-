@@ -2,7 +2,7 @@ import { PersonName, PersonNames } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState, useSyncExternalStore } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Printer } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -22,7 +22,10 @@ import { StationResults } from './StationResults'
 import { StationProgress } from './StationProgress'
 import { StationEntryCard } from './StationEntryCard'
 import { useStationSave } from './useStationSave'
-import { readMeta, writeDraftEntry, writeMeta, type DraftMeta } from './groupDraft'
+import { writeDraftEntry } from './groupDraft'
+import { useDraftMeta } from './useDraftMeta'
+import { SyncParams } from './SyncParams'
+import { confirmDraftLoss } from './draftGuard'
 import { consentStatus } from '@/domain/consent'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { useSportName } from './RosterFilter'
@@ -41,6 +44,7 @@ const PAGE = 60
 const STATION_LINK = 'inline-flex min-h-11 min-w-11 items-center text-[13px] font-semibold text-accent-text underline-offset-4 hover:underline'
 
 /** Ab 1024 px stehen Bericht und Druck neben dem Titel, darunter nach der Durchführung. */
+const HOLD_MS = 800
 const WIDE = '(min-width: 64rem)'
 const useWide = () =>
   useSyncExternalStore(
@@ -94,10 +98,14 @@ export function TestDayDetailScreen() {
   const progress = useMemo(() => (day ? progressOf(day, athletes) : []), [day, athletes])
 
   const nameOf = useAthleteNames()
-  const [chosenStation, setStation] = useState<string | null>(null)
-  const [chosenPerson, setPerson] = useState<string | null>(null)
-  /** Messverfahren und Variante gelten je Station und Tag — dieselben wie im Gruppentest; ohne Wahl unbekannt. */
-  const [metas, setMetas] = useState<Record<string, DraftMeta>>({})
+  // Station und Person stehen in der Adresse (SyncParams).
+  const [params] = useSearchParams()
+  const [chosenStation, setStation] = useState<string | null>(() => params.get('station'))
+  const [chosenPerson, setPerson] = useState<string | null>(() => params.get('person'))
+  /** Nach dem Weiterspringen kurz nichts annehmen: ein Doppeltipp träfe schon die nächste Person. */
+  const [holdUntil, setHoldUntil] = useState(0)
+  /** Speichern ist am vollen Speicher gescheitert: die Person bleibt vorne. */
+  const [unsaved, setUnsaved] = useState<string | null>(null)
   const [saved, setSaved] = useState('')
   const navigate = useNavigate()
   const { switchAthlete } = useAppData()
@@ -113,6 +121,9 @@ export function TestDayDetailScreen() {
   const filter = useRosterFilter(invitable, nameOf)
   const [limit, setLimit] = useState(PAGE)
   const [showNames, setShowNames] = useState(false)
+  // Messverfahren und Variante der gezeigten Station; der Schlüssel folgt erst nach dem Ausstieg unten.
+  const known = plan?.stations.find((x) => x.slug === chosenStation)
+  const [meta, setMeta] = useDraftMeta(`${known?.slug}|${day?.plannedOn}`)
 
   if (role !== 'coach' || !day || !plan) {
     return (
@@ -132,15 +143,10 @@ export function TestDayDetailScreen() {
   if (current && current.slug !== chosenStation) setStation(current.slug)
   const test = current ? getTest(current.slug) : undefined
   const counts = progress.find((p) => p.slug === current?.slug)
-  const openPeople = current ? present.filter((a) => stationState(day, a, current.slug) === 'open') : []
+  const openPeople = current ? present.filter((a) => a.id === unsaved || stationState(day, a, current.slug) === 'open') : []
   // Ohne Wahl die erste offene Person, die gemessen werden darf; Gesperrte nur, wenn sonst niemand offen ist.
   const person = openPeople.find((a) => a.id === chosenPerson) ?? openPeople.find((a) => !stationSave.blocked(a)) ?? openPeople[0] ?? null
   const draftKey = `${current?.slug}|${day.plannedOn}`
-  const meta = metas[draftKey] ?? readMeta(draftKey)
-  const setMeta = (next: DraftMeta) => {
-    writeMeta(draftKey, next)
-    setMetas((all) => ({ ...all, [draftKey]: next }))
-  }
   /** Die nächste offene, nicht gesperrte Person nach der jetzigen. */
   const nextAfter = (athleteId: string) => {
     const at = openPeople.findIndex((a) => a.id === athleteId)
@@ -153,14 +159,21 @@ export function TestDayDetailScreen() {
   const choose = (slug: string) => {
     setStation(slug)
     setPerson(null)
+    setUnsaved(null)
     setSaved('')
   }
 
   const saveValue = (value: number) => {
     if (!test || !person) return
     const written = stationSave.save([person], test, day.plannedOn, { [person.id]: value }, day, meta.method, meta.variant)
-    if (written === 0) return
+    setUnsaved(written === 0 ? person.id : null)
+    if (written === 0) {
+      setPerson(person.id)
+      setSaved('')
+      return
+    }
     writeDraftEntry(draftKey, person.id, null)
+    setHoldUntil(Date.now() + HOLD_MS)
     setSaved(t('testDay.savedFor', { name: nameOf(person.id) }))
     setPerson(nextAfter(person.id))
     requestAnimationFrame(focusEntry)
@@ -183,6 +196,7 @@ export function TestDayDetailScreen() {
 
   return (
     <>
+      <SyncParams values={{ station: current?.slug ?? null, person: person?.id ?? null }} />
       <div className="no-print">
         <BackLink />
       </div>
@@ -221,15 +235,18 @@ export function TestDayDetailScreen() {
                 variant={meta.variant}
                 onVariant={(key, v) => setMeta({ ...meta, variant: { ...meta.variant, [key]: v } })}
                 onSave={saveValue}
+                holdUntil={holdUntil}
                 onAbsent={person.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
+                  if (Date.now() < holdUntil || !confirmDraftLoss(t, locale, day.plannedOn, day.testSlugs, person.id)) return
                   setPerson(nextAfter(person.id))
+                  setHoldUntil(Date.now() + HOLD_MS)
                   saveTestDay(withAttendance(day, person.id, 'absent'))
                 }}
               />
             ) : (
               <div className="deep-card scroll-mt-24 p-5 sm:p-6" tabIndex={-1} data-testid="station-entry-done">
                 <p className="eyebrow">{t('testDay.stationN', { n: current.number })}</p>
-                <p className="mt-2 text-[22px] leading-tight font-bold">{t(present.length === 0 ? 'group.noAthletes' : 'testDay.noneOpen')}</p>
+                <p className="mt-2 text-[22px] leading-tight font-bold">{t(present.length === 0 ? 'testDay.noParticipants' : 'testDay.noneOpen')}</p>
               </div>
             )}
             <p role="status" className="mt-2 min-h-5 text-[13px] text-accent-text">{saved}</p>
@@ -460,7 +477,10 @@ export function TestDayDetailScreen() {
                       type="checkbox"
                       checked={on}
                       disabled={!on && day.athleteIds.length >= MAX_PARTICIPANTS}
-                      onChange={() => saveTestDay(withAttendance(day, athlete.id, on ? 'out' : 'present'))}
+                      onChange={() => {
+                        if (on && !confirmDraftLoss(t, locale, day.plannedOn, day.testSlugs, athlete.id)) return
+                        saveTestDay(withAttendance(day, athlete.id, on ? 'out' : 'present'))
+                      }}
                     />
                     <span className="min-w-0 [overflow-wrap:anywhere]"><PersonName name={nameOf(athlete.id)} /></span>
                   </label>
@@ -469,7 +489,10 @@ export function TestDayDetailScreen() {
                     aria-pressed={attendance === 'absent'}
                     aria-label={t('testDay.absentFor', { name: nameOf(athlete.id) })}
                     disabled={measured}
-                    onClick={() => saveTestDay(withAttendance(day, athlete.id, attendance === 'absent' ? 'present' : 'absent'))}
+                    onClick={() => {
+                      if (attendance !== 'absent' && !confirmDraftLoss(t, locale, day.plannedOn, day.testSlugs, athlete.id)) return
+                      saveTestDay(withAttendance(day, athlete.id, attendance === 'absent' ? 'present' : 'absent'))
+                    }}
                     className={`min-h-11 border-l border-line pr-3 pl-2 text-[12px] disabled:opacity-40 ${attendance === 'absent' ? 'bg-warning/15 text-ink' : ''}`}
                   >
                     {t('testDay.absent')}

@@ -168,7 +168,8 @@
       "print": "Print report",
       "generated": "Created on {{date}}",
       "medianHint": "Median rather than mean: a single outlier shifts the mean by more than a training block shifts the group."
-    }
+    },
+    "noVerdict": "Sorted by value, without measurement error: a difference does not say who is better."
   },
   "testDay": {
     "attendance": "Attendance",
@@ -263,7 +264,9 @@
     "savedState": "Saved",
     "enter": "Enter",
     "change": "Change",
-    "emptyTitle": "Plan your first test day"
+    "emptyTitle": "Plan your first test day",
+    "noParticipants": "Nobody is selected as taking part in this test day.",
+    "draftLoss": "Discard the unsaved value? {{values}}"
   },
   "consent": {
     "title": "Consent",
@@ -534,7 +537,11 @@
     "noAthletes": "No athletes exist yet. You can add them in the coach area.",
     "rowHint": "Empty fields are skipped — whoever was absent gets no value.",
     "unnamed": "unnamed",
-    "save": "Save {{count}} values",
+    "save_one": "Save {{count}} value",
+    "save_other": "Save {{count}} values",
+    "again_one": "{{count}} person already has a value today. Save as an additional value",
+    "again_other": "{{count}} people already have a value today. Save as additional values",
+    "measuredValue": "Measured: {{value}}",
     "progress": "{{filled}} of {{total}} entered",
     "result": "The group at this station",
     "resultHint": "Median and spread, not the mean.",
@@ -3130,7 +3137,7 @@
       },
       "compare": {
         "title": "Comparison",
-        "body": "Athletes side by side, with measurement method and error."
+        "body": "Athletes side by side, each value with its date."
       },
       "report": {
         "title": "Group report",

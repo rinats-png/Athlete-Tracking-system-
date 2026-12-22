@@ -1,5 +1,9 @@
 import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
+import { useDraftMeta } from './useDraftMeta'
+import { SyncParams } from './SyncParams'
+import { writeDraftEntry } from './groupDraft'
+import { confirmDraftLoss } from './draftGuard'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -50,7 +54,7 @@ export function KioskScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked } = useAppData()
   const billing = useBilling()
   const [params] = useSearchParams()
   const [slug, setSlug] = useState(() => {
@@ -63,10 +67,9 @@ export function KioskScreen() {
   })
   const [selected, setSelected] = useState<string | null>(null)
   const [fields, setFields] = useState(blank)
-  /** Einmal je Station gewählt, gilt für alle; ohne Wahl bleibt es unbekannt. */
-  const [method, setMethod] = useState<string | null>(null)
-  /** Ebenso die Messvariante. */
-  const [variant, setVariant] = useState<Record<string, number | null>>({})
+  /** Einmal je Station gewählt, gilt für alle — auch die Wahl vom Testtag; ohne Wahl unbekannt. */
+  const [{ method, variant }, setMeta] = useDraftMeta(`${slug}|${day}`)
+  const setMethod = (next: string | null) => setMeta({ method: next, variant })
   const [flash, setFlash] = useState<string | null>(null)
   const nameOf = useAthleteNames()
 
@@ -75,7 +78,7 @@ export function KioskScreen() {
   const dayPlans = testDaysFor(testDays, day, slug)
   const dayPlan = testDayFor(testDays, day, slug, testDayId)
   const roster = useMemo(() => {
-    return dayPlan ? athletes.filter((a) => !a.archived && dayPlan.athleteIds.includes(a.id)) : teamRoster(athletes)
+    return dayPlan ? dayPlan.athleteIds.flatMap((id) => athletes.find((a) => a.id === id && !a.archived) ?? []) : teamRoster(athletes)
   }, [athletes, dayPlan])
   const filter = useRosterFilter(roster, nameOf)
   const done = useMemo(() => doneOnDay(roster, slug, day), [roster, slug, day])
@@ -115,6 +118,8 @@ export function KioskScreen() {
     const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }
     const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, measured, dayPlan?.conditions, method)
     if (!ok) return
+    // Der angefangene Wert aus Testtag oder Gruppentest ist damit überholt.
+    writeDraftEntry(`${slug}|${day}`, selectedAthlete.id, null)
     const value = Object.values(preview.values)[0]
     setFlash(t('kiosk.saved', { name: nameOf(selectedAthlete.id), value: formatNumber(value, locale, 2), unit: test.primaryUnit }))
     const nowDone = new Set([...done, ...skipped]).add(selectedAthlete.id)
@@ -128,6 +133,7 @@ export function KioskScreen() {
   const toggleSkip = () => {
     if (!dayPlan || !selectedAthlete) return
     const skip = !skipped.has(selectedAthlete.id)
+    if (skip && !confirmDraftLoss(t, locale, day, [slug], selectedAthlete.id)) return
     saveTestDay(withSkipped(dayPlan, selectedAthlete.id, slug, skip))
     if (!skip) return
     setSelected(nextOpen(callable(), new Set([...done, ...skipped]).add(selectedAthlete.id), selectedAthlete.id))
@@ -135,7 +141,7 @@ export function KioskScreen() {
     setFlash(null)
   }
 
-  const exit = () => navigate(dayPlan ? `/trainer/testtag/${dayPlan.id}` : '/trainer/testtag')
+  const exit = () => navigate(dayPlan ? `/trainer/testtag/${dayPlan.id}${slug ? `?station=${slug}` : ''}` : '/trainer/testtag')
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 pb-8 pt-[max(1rem,env(safe-area-inset-top))]" data-testid="kiosk">
@@ -149,6 +155,13 @@ export function KioskScreen() {
           {t('kiosk.exit')}
         </Button>
       </header>
+
+      <SyncParams values={{ test: slug || null, tag: isDay(day) ? day : null, testtag: testDayId }} />
+      {storageBlocked && (
+        <p role="alert" data-testid="storage-blocked" className="mb-3 rounded-[14px] bg-critical/10 px-3 py-2 text-[14px]">
+          {t('storage.blocked')}
+        </p>
+      )}
 
       {!test && (
         <div className="space-y-3" data-testid="kiosk-setup">
@@ -217,7 +230,7 @@ export function KioskScreen() {
 
           {!selectedAthlete && roster.length > 0 && variantFieldsOf(slug).length > 0 && (
             <div className="my-3">
-              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant((s) => ({ ...s, [key]: v }))} />
+              <VariantFields slug={slug} values={variant} onChange={(key, v) => setMeta({ method, variant: { ...variant, [key]: v } })} />
             </div>
           )}
 

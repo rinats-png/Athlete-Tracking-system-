@@ -33,6 +33,9 @@ import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
 import { StationProgress } from './StationProgress'
+import { SyncParams } from './SyncParams'
+import { NumberHint } from './NumberHint'
+import { formatResultValue } from '@/lib/resultView'
 import { useStationSave } from './useStationSave'
 import { useSportName } from './RosterFilter'
 import { formatDate } from '@/lib/format'
@@ -100,7 +103,7 @@ export function GroupTestScreen() {
   const dayPlans = testDaysFor(testDays, day, slug)
   const dayPlan = testDayFor(testDays, day, slug, testDayId)
   const active = useMemo(() => {
-    return dayPlan ? athletes.filter((a) => !a.archived && dayPlan.athleteIds.includes(a.id)) : teamRoster(athletes)
+    return dayPlan ? dayPlan.athleteIds.flatMap((id) => athletes.find((a) => a.id === id && !a.archived) ?? []) : teamRoster(athletes)
   }, [athletes, dayPlan])
   const nameOf = useAthleteNames()
   const filter = useRosterFilter(active, nameOf)
@@ -125,6 +128,19 @@ export function GroupTestScreen() {
   const { mayMeasure } = billing
   const locked = useMemo(() => new Set(active.filter((a) => !consentStatus(a).mayRecord || !mayMeasure(a)).map((a) => a.id)), [active, mayMeasure])
 
+  // Wer an diesem Tag schon einen Wert hat: ein zweiter entsteht nur bewusst.
+  const [again, setAgain] = useState(false)
+  // Am vollen Speicher gescheitert: das zählt nicht als gemessen.
+  const [unsaved, setUnsaved] = useState<string[]>([])
+  const measuredValue = new Map(
+    active.flatMap((a) => {
+      if (unsaved.includes(a.id)) return []
+      const results = a.results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
+      return results.length ? [[a.id, results.map((r) => formatResultValue(r, locale)).join(' · ')] as const] : []
+    }),
+  )
+  const [from] = useState(() => params.get('testtag'))
+
   if (role !== 'coach') {
     return (
       <EmptyState
@@ -139,7 +155,10 @@ export function GroupTestScreen() {
     )
   }
 
-  const filled = active.filter((a) => !locked.has(a.id) && entries[a.id] != null).length
+  const typedIds = active.filter((a) => !locked.has(a.id) && entries[a.id] != null).map((a) => a.id)
+  const repeats = typedIds.filter((id) => measuredValue.has(id)).length
+  const filled = typedIds.length
+  const toSave = again ? filled : filled - repeats
 
   const issuesOf = (athleteId: string) => (test ? valueIssues(test, test.primaryMetric, entries[athleteId]) : [])
   const implausible = active.some((a) => !locked.has(a.id) && hasErrors(issuesOf(a.id)))
@@ -149,8 +168,14 @@ export function GroupTestScreen() {
 
   const save = () => {
     if (!test || implausible || !isDay(day)) return
-    setWritten(stationSave.save(active, test, day, entries, dayPlan, method, variant))
-    const saved = new Set(active.filter((a) => entries[a.id] != null && !locked.has(a.id)).map((a) => a.id))
+    const chosen = active.filter((a) => again || !measuredValue.has(a.id))
+    const count = stationSave.save(chosen, test, day, entries, dayPlan, method, variant)
+    // Nichts geschrieben (Speicher voll): Felder und Entwurf bleiben.
+    setUnsaved(count === 0 ? chosen.filter((a) => entries[a.id] != null && !locked.has(a.id)).map((a) => a.id) : [])
+    if (count === 0) return
+    setWritten(count)
+    setAgain(false)
+    const saved = new Set(chosen.filter((a) => entries[a.id] != null && !locked.has(a.id)).map((a) => a.id))
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
     // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
     // Was nicht geschrieben wurde (anderer Testtag am selben Tag), bleibt stehen.
@@ -169,11 +194,12 @@ export function GroupTestScreen() {
   return (
     <>
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-        <Link to="/trainer">
+        <Link to={from ? `/trainer/testtag/${from}${slug ? `?station=${slug}` : ''}` : '/trainer'}>
           <ArrowLeft size={14} aria-hidden />
-          {t('coachDash.title')}
+          {t(from ? 'testDay.title' : 'coachDash.title')}
         </Link>
       </Button>
+      <SyncParams values={{ test: slug || null, tag: isDay(day) ? day : null, testtag: testDayId }} />
       <ScreenHeader
         eyebrow={crumbs}
         title={t('group.title')}
@@ -271,7 +297,7 @@ export function GroupTestScreen() {
 
           {test && active.length === 0 && (
             <Panel className="p-[18px]">
-              <p className="text-[14px] text-ink-secondary">{t('group.noAthletes')}</p>
+              <p className="text-[14px] text-ink-secondary">{t(dayPlan ? 'testDay.noParticipants' : 'group.noAthletes')}</p>
             </Panel>
           )}
 
@@ -300,6 +326,7 @@ export function GroupTestScreen() {
                     value={entries[athlete.id] ?? null}
                     skipped={skipped.has(athlete.id)}
                     locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
+                    measured={measuredValue.get(athlete.id) ?? null}
                     onChange={setEntry}
                   />
                 ))}
@@ -347,7 +374,7 @@ export function GroupTestScreen() {
               </Button>
               {showValues && (
                 <div className="mt-2">
-                  <StationResults athletes={active} testSlug={slug} day={day} testDay={dayPlan} />
+                  <StationResults athletes={active} testSlug={slug} day={day} testDay={dayPlan} onDiscard={(id) => setEntry(id, null)} />
                 </div>
               )}
             </Panel>
@@ -362,9 +389,15 @@ export function GroupTestScreen() {
               {t('group.progress', { filled, total: active.filter((a) => !locked.has(a.id) && (!skipped.has(a.id) || entries[a.id] != null)).length })}
             </p>
             {implausible && <p role="status" className="mt-2 text-[13px] font-semibold text-[#FFD9A0]">{t('tests.fixErrors')}</p>}
-            <Button variant="primary" size="lg" className="mt-4 w-full" onClick={save} disabled={filled === 0 || implausible || !isDay(day)}>
+            {repeats > 0 && (
+              <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-[13px] leading-snug">
+                <input type="checkbox" className="size-5 shrink-0" checked={again} onChange={(e) => setAgain(e.target.checked)} data-testid="group-again" />
+                {t('group.again', { count: repeats })}
+              </label>
+            )}
+            <Button variant="primary" size="lg" className="mt-4 w-full" onClick={save} disabled={toSave === 0 || implausible || !isDay(day)}>
               <Check size={16} aria-hidden />
-              {t('group.save', { count: filled })}
+              {t('group.save', { count: toSave })}
             </Button>
             {isDay(day) && kioskSupported(slug) && (
               <Link
@@ -393,6 +426,7 @@ const EntryRow = memo(function EntryRow({
   value,
   skipped,
   locked,
+  measured,
   onChange,
 }: {
   id: string
@@ -402,6 +436,8 @@ const EntryRow = memo(function EntryRow({
   skipped: boolean
   /** Gesperrt (Einwilligung oder Stufe): statt des Felds der Grund und der Weg. */
   locked: ConsentStatus | null
+  /** Schon gespeicherter Wert dieses Tages. */
+  measured: string | null
   onChange: (id: string, value: number | null) => void
 }) {
   const { t } = useTranslation()
@@ -409,7 +445,7 @@ const EntryRow = memo(function EntryRow({
   const { switchAthlete } = useAppData()
   if (locked) {
     return (
-      <li className="flex items-center gap-3 py-2" data-testid={`group-locked-${id}`}>
+      <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2" data-testid={`group-locked-${id}`}>
         <span className="w-2/5 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]"><PersonName name={name} /></span>
         <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12px] text-ink-secondary">
           <span>
@@ -434,12 +470,13 @@ const EntryRow = memo(function EntryRow({
   }
   return (
     // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
-    <li className="flex items-center gap-3 py-2 [contain-intrinsic-size:auto_60px] [content-visibility:auto]">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 [contain-intrinsic-size:auto_60px] [content-visibility:auto]">
       <span className="w-2/5 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">
         <PersonName name={name} />
-        {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
+ {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
+        {measured && <span className="block text-[12px] font-normal text-ink-secondary">{t('group.measuredValue', { value: measured })}</span>}
       </span>
-      <div className="min-w-0 flex-1 [&_label]:sr-only [&_label+div]:mt-0 [&_label+div]:rounded-[14px]">
+      <div className="group/row min-w-0 flex-1 basis-[8rem] [&_label]:sr-only [&_label+div]:mt-0 [&_label+div]:rounded-[14px]">
         <NumberField
           label={name}
           unit={test.primaryUnit}
@@ -448,6 +485,7 @@ const EntryRow = memo(function EntryRow({
           step={0.1}
           issues={valueIssues(test, test.primaryMetric, value)}
         />
+        <NumberHint className="group-has-[[data-number-state=invalid]]/row:block text-critical" />
       </div>
     </li>
   )
