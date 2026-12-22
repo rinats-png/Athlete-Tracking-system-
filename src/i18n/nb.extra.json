@@ -2321,7 +2321,7 @@
       "too_short": "For få brukbare slag til å si noe — mål på nytt."
     },
     "noContact": "Ingen hudkontakt — juster beltet, fukt elektrodene.",
-    "method": "RMSSD etter Task Force (1996), vanlig i treningsstyring (Plews et al. 2013), pålitelig fra ett minutt (Esco & Flatt 2014). Artefakter: intervaller utenfor 300–2000 ms eller mer enn 20 % sprang fra forrige slag — en vanlig avgrensning, ingen norm.",
+    "method": "RMSSD etter Task Force (1996), vanlig i treningsstyring (Plews et al. 2013). Artefakter: intervaller utenfor 300–2000 ms eller mer enn 20 % sprang fra forrige slag — en vanlig avgrensning, ingen norm. KYDON-regel, ikke vitenskapelig vurdert: De første 30 sekundene teller ikke. Det analyseres minst ett minutt.",
     "straps": {
       "title": "Hvilke belter som regel fungerer",
       "why": "Alle Bluetooth-belter leverer puls. For HRV trengs intervallene mellom hjerteslagene — dem sender bare pulsbelter med EKG-elektroder.",

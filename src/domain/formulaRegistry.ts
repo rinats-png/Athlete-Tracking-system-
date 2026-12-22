@@ -210,7 +210,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     metricKey: 'hrv_rmssd_ms',
     source: 'published',
     formula: 'Wurzel aus dem Mittel der quadrierten Differenzen benachbarter RR-Intervalle, nach 30 s Einschwingen, mindestens 60 s ausgewertet',
-    reference: 'Task Force of the ESC and NASPE (1996); Plews et al. (2013); Esco & Flatt (2014)',
+    reference: 'Task Force of the ESC and NASPE (1996); Plews et al. (2013)',
     note: 'Nur gegen die eigene Bandbreite gelesen. Messzeitpunkt, Körperlage und Gerät verschieben den Wert stark — deshalb immer gleich messen.',
   },
   {

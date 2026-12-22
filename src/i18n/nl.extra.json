@@ -2321,7 +2321,7 @@
       "too_short": "Te weinig bruikbare slagen voor een uitspraak — meet nog een keer."
     },
     "noContact": "Geen huidcontact — band goed leggen, elektroden bevochtigen.",
-    "method": "RMSSD volgens Task Force (1996), gangbaar in de trainingssturing (Plews et al. 2013), vanaf één minuut betrouwbaar (Esco & Flatt 2014). Artefacten: intervallen buiten 300–2000 ms of meer dan 20 % sprong ten opzichte van de vorige slag — een gangbare afspraak, geen norm.",
+    "method": "RMSSD volgens Task Force (1996), gangbaar in de trainingssturing (Plews et al. 2013). Artefacten: intervallen buiten 300–2000 ms of meer dan 20 % sprong ten opzichte van de vorige slag — een gangbare afspraak, geen norm. KYDON-regel, niet wetenschappelijk getoetst: De eerste 30 seconden tellen niet. Er wordt minstens één minuut geanalyseerd.",
     "straps": {
       "title": "Welke banden meestal werken",
       "why": "Elke Bluetooth-band levert de hartslag. Voor HRV zijn de intervallen tussen de hartslagen nodig — die sturen alleen borstbanden met ecg-elektroden.",

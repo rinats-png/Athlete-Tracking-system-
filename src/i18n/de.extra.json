@@ -2358,7 +2358,7 @@
     "savedNote": "Brustgurt, {{seconds}} s ausgewertet, {{artifacts}} % Artefakte",
     "toContext": "Zum Tageskontext",
     "again": "Neue Messung",
-    "method": "RMSSD nach Task Force (1996), in der Trainingssteuerung üblich (Plews et al. 2013), ab einer Minute verlässlich (Esco & Flatt 2014). Artefakte: Abstände ausserhalb 300–2000 ms oder mehr als 20 % Sprung zum vorigen Schlag — eine übliche Festlegung, keine Norm.",
+    "method": "RMSSD nach Task Force (1996), in der Trainingssteuerung üblich (Plews et al. 2013). Artefakte: Abstände ausserhalb 300–2000 ms oder mehr als 20 % Sprung zum vorigen Schlag — eine übliche Festlegung, keine Norm. KYDON-Regel, nicht wissenschaftlich geprüft: Die ersten 30 Sekunden zählen nicht. Ausgewertet wird mindestens eine Minute.",
     "straps": {
       "title": "Welche Gurte in der Regel funktionieren",
       "why": "Puls liefert jeder Bluetooth-Gurt. Für die HRV braucht es die Abstände zwischen den Herzschlägen — die senden nur Brustgurte mit EKG-Elektroden.",

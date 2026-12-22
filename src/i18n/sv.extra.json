@@ -2321,7 +2321,7 @@
       "too_short": "För få användbara slag för ett resultat — mät gärna igen."
     },
     "noContact": "Ingen hudkontakt — justera bandet, fukta elektroderna.",
-    "method": "RMSSD enligt Task Force (1996), vanligt inom träningsstyrning (Plews et al. 2013), tillförlitligt från en minut (Esco & Flatt 2014). Artefakter: intervall utanför 300–2000 ms eller mer än 20 % språng mot föregående slag — en vanlig fastställning, ingen norm.",
+    "method": "RMSSD enligt Task Force (1996), vanligt inom träningsstyrning (Plews et al. 2013). Artefakter: intervall utanför 300–2000 ms eller mer än 20 % språng mot föregående slag — en vanlig fastställning, ingen norm. KYDON-regel, inte vetenskapligt granskad: De första 30 sekunderna räknas inte. Minst en minut utvärderas.",
     "straps": {
       "title": "Vilka pulsband som brukar fungera",
       "why": "Puls levererar varje Bluetooth-band. För HRV krävs intervallen mellan hjärtslagen — dem skickar bara pulsband med EKG-elektroder.",

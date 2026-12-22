@@ -2321,7 +2321,7 @@
       "too_short": "Too few usable beats for a result — please measure again."
     },
     "noContact": "No skin contact — adjust the strap, moisten the electrodes.",
-    "method": "RMSSD according to Task Force (1996), common in training monitoring (Plews et al. 2013), reliable from one minute (Esco & Flatt 2014). Artefacts: intervals outside 300–2000 ms or a jump of more than 20 % from the previous beat — a common convention, not a norm.",
+    "method": "RMSSD according to Task Force (1996), common in training monitoring (Plews et al. 2013). Artefacts: intervals outside 300–2000 ms or a jump of more than 20 % from the previous beat — a common convention, not a norm. KYDON rule, not scientifically reviewed: The first 30 seconds do not count. At least one minute is evaluated.",
     "straps": {
       "title": "Which straps usually work",
       "why": "Every Bluetooth strap provides heart rate. HRV needs the intervals between heartbeats — only chest straps with ECG electrodes send those.",

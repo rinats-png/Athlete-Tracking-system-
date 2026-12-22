@@ -2321,7 +2321,7 @@
       "too_short": "Trop peu de battements exploitables pour conclure — merci de mesurer à nouveau."
     },
     "noContact": "Pas de contact avec la peau — réajuste la ceinture, humidifie les électrodes.",
-    "method": "RMSSD selon la Task Force (1996), courante dans le pilotage de l'entraînement (Plews et al. 2013), fiable dès une minute (Esco & Flatt 2014). Artefacts : intervalles en dehors de 300–2000 ms ou écart de plus de 20 % par rapport au battement précédent — une convention usuelle, pas une norme.",
+    "method": "RMSSD selon la Task Force (1996), courante dans le pilotage de l'entraînement (Plews et al. 2013). Artefacts : intervalles en dehors de 300–2000 ms ou écart de plus de 20 % par rapport au battement précédent — une convention usuelle, pas une norme. Règle KYDON, non vérifiée scientifiquement : Les 30 premières secondes ne comptent pas. Au moins une minute est analysée.",
     "straps": {
       "title": "Quelles ceintures fonctionnent en général",
       "why": "Toute ceinture Bluetooth fournit la fréquence cardiaque. Pour la VFC, il faut les intervalles entre les battements — seules les ceintures thoraciques à électrodes ECG les envoient.",

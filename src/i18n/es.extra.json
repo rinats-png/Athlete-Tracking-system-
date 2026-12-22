@@ -2321,7 +2321,7 @@
       "too_short": "Muy pocos latidos aprovechables para sacar conclusiones — vuelve a medir."
     },
     "noContact": "Sin contacto con la piel — recoloca la banda y humedece los electrodos.",
-    "method": "RMSSD según la Task Force (1996), habitual en el control del entrenamiento (Plews et al. 2013), fiable a partir de un minuto (Esco & Flatt 2014). Artefactos: intervalos fuera de 300–2000 ms o un salto de más del 20 % respecto al latido anterior — un criterio habitual, no una norma.",
+    "method": "RMSSD según la Task Force (1996), habitual en el control del entrenamiento (Plews et al. 2013). Artefactos: intervalos fuera de 300–2000 ms o un salto de más del 20 % respecto al latido anterior — un criterio habitual, no una norma. Regla de KYDON, sin revisión científica: Los primeros 30 segundos no cuentan. Se evalúa como mínimo un minuto.",
     "straps": {
       "title": "Qué bandas suelen funcionar",
       "why": "Cualquier banda Bluetooth proporciona el pulso. Para la VFC hacen falta los intervalos entre latidos — y solo los envían las bandas pectorales con electrodos de ECG.",

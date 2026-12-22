@@ -2321,7 +2321,7 @@
       "too_short": "For få brugbare slag til en vurdering — mål venligst igen."
     },
     "noContact": "Ingen hudkontakt — ret bæltet til, fugt elektroderne.",
-    "method": "RMSSD efter Task Force (1996), udbredt i træningsstyring (Plews et al. 2013), pålidelig fra ét minut (Esco & Flatt 2014). Artefakter: intervaller uden for 300–2000 ms eller et spring på mere end 20 % i forhold til det forrige slag — en almindelig fastsættelse, ikke en norm.",
+    "method": "RMSSD efter Task Force (1996), udbredt i træningsstyring (Plews et al. 2013). Artefakter: intervaller uden for 300–2000 ms eller et spring på mere end 20 % i forhold til det forrige slag — en almindelig fastsættelse, ikke en norm. KYDON-regel, ikke videnskabeligt gennemgået: De første 30 sekunder tæller ikke. Der analyseres mindst ét minut.",
     "straps": {
       "title": "Hvilke bælter der som regel virker",
       "why": "Alle Bluetooth-bælter leverer puls. Til HRV kræves intervallerne mellem hjerteslagene — dem sender kun brystbælter med EKG-elektroder.",
