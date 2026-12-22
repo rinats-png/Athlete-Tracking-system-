@@ -7,6 +7,39 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12., 18:00 — Zweitrecherche, Referenzdatenbank, weitere Funde
+
+Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
+
+| Was | Wartet auf |
+|---|---|
+| Abgleich mit der Zweitrecherche (123 Tests), Protokollkorrekturen (u. a. «doppelt so viele Wenden» beim 100-m-Schwimmen ist falsch: drei statt einer) | Sitzungen Wissenschaft 1 und 2, Einbau Referenzen |
+| Referenzdatenbank aus offenen Datensätzen; Rohdaten liegen nur in den flüchtigen Cloud-Containern und sind über Skript und Prüfsumme neu ladbar. Dauerhafter privater Ablageort? | Datensitzungen; Ablageort: Betreiber |
+| Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
+| Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
+| Messfehler aller 160 Tests geprüft (`docs/forschung/messfehler/`): 9 Werte für 7 Tests könnten ein Urteil vor der 5. Messung tragen, nur mit Auflagen; für 77 Tests keine passende Quelle. Vorher muss die App das Messverfahren beim Messfehler prüfen | Sitzung Korrekturen, dann Einbau |
+| Datensatz Dublin-Stufentests: Archiv nennt CC BY, die Beschreibung nur Forschung und Lehre. Ausgeschlossen; auch die neuere Fassung trägt denselben Widerspruch. Autoren anfragen? | Betreiber |
+| Startpaket 1496 von 1500 KiB | Sitzung Training |
+| Monatslauf beobachtet jetzt auch 211 Veröffentlichungen der Zweitrecherche, 12 Datensätze und neue offene Datensätze je Testbereich (60 Prüfungen ohne Netz grün, dazu eine Teilprobe mit Netz). Offen: der Befehl zum Neuladen der Referenzdatenbank in `wissenschaft/CLOUD-LAUF.md` §3b, sobald `scripts/referenzdb/` integriert ist | Koordination, erster fälliger Lauf 03.01.2027 |
+| Korrekturhinweise zu zwei Quellen der Gruppe B: `ramp_test_bike` (falscher Faktor in Gleichung 2, in der App nicht verwendet), `reaction_choice_tap` (Inhalt der Korrektur unbekannt, bis dahin keine Werte) | Sitzung Wissenschaft 2 |
+| `tests/planTorAblauf.spec.ts`: 2 von 3 rot auf `89d43920` und `53071ea0`. Das Prüftor ist offen, der berechnete Plan hat keine Einheit | Sitzung Training |
+| Fremden Bestand nach einem Kontowechsel sperren oder sichtbar lassen? Geräte, die sich noch mit der alten Fassung abgemeldet haben: hinnehmen oder einmal nachfragen? Zweitschrift ohne bekannten Besitzer anzeigen? | Betreiber |
+| Nie abgeglichene Symptome oder Schlafwerte, wenn der Athlet auf einem anderen Gerät gelöscht wird: heute gesichert und angezeigt | Betreiber (Grundsatz) |
+| Schwellen (245 Einträge, 15 dringlich), Formeln (51 von 51, 11 dringlich) und Testdauern (108 von 108) auf Quellen geprüft (`docs/forschung/schwellen`, `formeln`, `dauer`). Darunter: Belastungsverhältnis zeigt bei gleicher Last an Tag 14 den Wert 2,0; Schweissrate rechnet fehlende Trinkmenge als 0; 4 × 30 s; Kampfrunden 3 gegen 5; 1-%-Regel | Sitzung Korrekturen |
+| Produktentscheide aus der Prüfung: Meldung «e1RM unverändert» (Plateau) abschalten? HYROX-Stationsurteil erst nach zwei Simulationen? VO2max aus dem 30-15-Test: Altersgrenze oder Hinweis (die Formel steigt mit dem Alter)? Sinclair 2025–2028 übernehmen (nur aus zweiter Hand belegt, ändert gespeicherte Werte)? Judogi-Hang und gehaltener Klimmzug zusammenlegen? Seitenvergleich per Kamera ohne Frontkalibrierung sperren? | Betreiber |
+| HYROX: Die Nutzungsbedingungen des Veranstalters untersagen laut KI-Lesung die Nutzung in KI-Systemen. Das Regelwerk 26/27 war am 22.12. zuvor kurz geladen; Kopien sind gelöscht, im Repository steht nichts daraus, weitere Abrufe sind untersagt. Zu klären: Regelwerkbezüge in App und Dossiers behalten? Werte aus frei lizenzierten Artikeln nutzen, deren Daten aus den offiziellen Ranglisten stammen? Bis dahin kein Einbau | Betreiber, rechtliche Prüfung |
+| Gruppe B: `run_2_mile` (Armee 1988) ohne ausdrücklichen Lizenzhinweis; Marathon-Finisher bleibt ausgeschlossen; Rechte an Judogi-Tabellen | Betreiber |
+| Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche | Betreiber (berührt Nutzerdaten und RLS) |
+| Firefox und WebKit für die Abnahme in die Cloud-Umgebung aufnehmen | Betreiber |
+## Stand Sitzung Training — Abnahmemängel A10
+
+A10-1 bis A10-4 behoben (`cloud/s-training-nachbesserung`, Prüffälle `tests/a10Maengel.spec.ts`). Die erwarteten Fehlschläge zu A10-1 bis A10-4 in `tests/abnahme-training.spec.ts` sind zu entfernen.
+
+| Was | Wartet auf |
+|---|---|
+| A10-4: Ein Angebot mit Regeln, die für die Person nicht gelten, lässt sich jetzt nicht annehmen (mit Erklärung) statt leer anzukommen. Der Abnahmefall erwartet noch eine Annahme und ist anzupassen | Abnahme |
+| A10-5 bis A10-8 (ungültiges Gewicht, langer Übungsname, Eingaben der anderen Einheit, Korrektur im Log) | Entwicklung |
+
 ## Stand 22.12., 16:35 — Nachsteuerung und neue Fehler im Abgleich
 
 Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/sprint/SITZUNGEN.md`.
@@ -17,6 +50,35 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Rolle «Beides»: Trennung vom Teambestand und Pro-Funktionen im Trainertarif entschieden, noch nicht gebaut; rechtliche Prüfung bleibt nötig | Sitzung Supabase |
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
+
+## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
+
+Ergebnis in `docs/forschung/welle2/abgleich-zweitrecherche-a.md` (35 Tests, KI-Lesung, kein Einbau). Zusätzlich auswertbar würden zwei Tests,
+nur als eigene Variante und Orientierung: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzend).
+
+| Offen | Wartet auf |
+|---|---|
+| Drei Protokollfehler samt sechs Folgestellen einbauen (`docs/forschung/welle2/protokollfehler-vorschlag.json`); Übersetzungen muttersprachlich gegenlesen | Sitzung Referenzen; Gegenlesung durch einen Menschen |
+| HYROX: Regelwerk gesperrt (Nutzungsbedingungen untersagen KI-Nutzung). Dürfen Werte aus freien Artikeln, deren Daten aus den offiziellen Ranglisten stammen, in die App? | Entscheidung des Nutzers |
+| Reaktive Agilität: Vorschrift nennt Median und Bestwert, vorbelegt und gespeichert wird nur der Bestwert | Sitzung Referenzen |
+| Ringertest: Einträge führen die Gruppe als Männer, die Quelle nennt kein Geschlecht (`entries.generated.ts`, `EINBAULISTE.md`) | Sitzung Referenzen |
+| Judogi-Hang: Testbild und `docs/bildauftrag.md` zeigen gestreckte statt gebeugte Arme | Bildsitzung |
+| `TESTSTATUS.md` bei `casualty_drag_20m`, `eccentric_adductor_strength`, `copenhagen_adductor_hold` veraltet | Koordination |
+| Neue Varianten in `varianten.json` ergänzen; Sprintzeiten aus Andrašić 2021 (5, 10, 20 m) prüfen | Forschung, nach Freigabe der Reihenfolge |
+
+## Stand 22.12. — Messfehler aller 160 Tests (Zweig `cloud/s-wissenschaft-ad`)
+
+Ergebnis in `docs/forschung/messfehler/` (KI-Lesung, keine Fachprüfung, kein Einbau): 9 Einträge für 7 Tests können ein Urteil vor der
+fünften Messung tragen, jeweils nur mit Auflagen. Für 77 Tests fand sich keine passende Quelle.
+
+| Offen | Wartet auf |
+|---|---|
+| Bestand berichtigen: Burpee 3 min `ageMin` 15 → 17; 30-15 IFT Männer `minEarlier` 1 → 2 (`src/data/measurementError.ts`) | Sitzung Referenzen |
+| `publishedErrorFor` prüft Messverfahren und Rechenweg nicht; ohne das griffe ein Sprungwert der Kraftplatte auch bei Matte und Reichhöhe | Sitzung Referenzen, vor jedem neuen Sprungwert |
+| App speichert nicht: Griffart beim Klimmzug, Rechenweg der Kraftplatte, Video-App mit Bildrate; Schwelle in Prozent fehlt (Rumpfstreckung) | Sitzung Referenzen |
+| Dossier `C01-ausdauer.md`, Zeile 184: «TE 0,24» beim 30-15 IFT ist standardisiert, nicht km/h | Koordination |
+| Kniebeuge 1RM: fest 10 kg oder das Grössere aus 10 kg und 9,7 %? Varianten «Bankdrücken ohne Pause» und «Kniebeuge parallel»? Eishockeywert beim Sprung auf andere Elitesportler übertragen? | Entscheidung des Nutzers bzw. Fachprüfung |
+| Autoren oder Verlage anfragen (u. a. Atkins 2024, Raya 2013, Darrall-Jones 2016, Jenner 2025, Jimenez-Iglesias 2024) | Freigabe des Nutzers |
 
 ## Stand 22.12. — Forschung Welle 2: Messvarianten (Zweig `cloud/s-wissenschaft-ad`)
 
@@ -33,7 +95,6 @@ Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtest
 | Dossier C06, T-Test Jungen 13 J.: P20 ist in der Quelle falsch gedruckt (11,96 statt 11,69 s); Dossier und Zweitlesung nachtragen | Sitzung Wissenschaft |
 | Dossier C19: Reliabilität des Mid-Thigh Pull stammt aus dem Abstract, Table 2 ist ungünstiger | Sitzung Wissenschaft |
 
-## Stand 22.12. — Audit Training (Zweig `cloud/p1-training`)
 ## Stand 22.12. — Audit Training (Zweige `cloud/p1-training`, `cloud/p1-plandatei`)
 
 T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `tests/trainingAudit.spec.ts`. Die Plandatei hat eine zweite Fassung (`docs/training-engine.md`, «Plan als Datei»): Bibliothekspläne gehen wieder ohne Verlust in Datei, Vorlage und Zuweisung (`tests/planFileV2.spec.ts`), ohne Datenbankmigration.
