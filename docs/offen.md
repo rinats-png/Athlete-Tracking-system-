@@ -82,6 +82,8 @@ Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei 
 | Kampfzeiten Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai: Verbandsseiten untersagen das Auslesen oder waren nicht prüfbar. Die Uhr startet neutral, die Zeit stellt der Nutzer ein. Zahlen von Hand nachtragen oder Verbände anfragen? | Betreiber |
 | Alle Uhr- und Satzformate sind ungeprüft (nur Lesung durch Modelle) | Fachperson |
 | Doppelte Progression («jeder Satz am oberen Ende, zwei in Reserve») und «Technik vor Last» unter 18: Bedingung und Wortlaut prüfen. Beide nur im Vorschaubau | Fachperson |
+| Ältere Einsteiger (Nr. 15): eine eigene Einstiegseinheit wäre eine Dosierung; der gelesene Konsens (Izquierdo 2021) verlangt einzelne Anpassung und Aufsicht. Nicht gebaut; wer legt den Einstieg fachlich fest? | Betreiber, Fachprüfung |
+| Gerade Schläge 30 s (K-029): Test ist gebaut, ohne Norm; Übersetzungen und Ablauf brauchen einen Blick aus dem Boxen | Fachprüfung |
 | Nachwuchs: Technikstufe je Übung festhalten braucht ein neues Datenfeld (Bestandsfassung, Sichtbarkeit für Trainer) | Betreiber |
 | `bear_complex`: Die Pause im Katalog der Datenbank (`rest_seconds: 120`) weicht vom Protokoll ab (3–5 Minuten). Ob der Wert irgendwo wirkt, ist nicht geprüft; Migration nicht nebenbei ändern | Cloud |
 

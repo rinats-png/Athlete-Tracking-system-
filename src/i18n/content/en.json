@@ -8866,5 +8866,15 @@
   "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": {
     "en": "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.",
     "de": "Peak Torque Nm und ggf. Flexor/Extensor-Verhältnis. Die App hat dafür keine Norm."
-  }
+  },
+  "Straight punches 30 s": "Straight punches 30 s",
+  "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test: pacing is different. There are no comparison values, only your own trend.": "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test: pacing is different. There are no comparison values, only your own trend.",
+  "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.": "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.",
+  "Warm up, then punch loosely on the bag and find your distance.": "Warm up, then punch loosely on the bag and find your distance.",
+  "The full 30 seconds were completed and only straight punches that land on the bag were counted.": "The full 30 seconds were completed and only straight punches that land on the bag were counted.",
+  "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.": "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.",
+  "Keep the bag, bag weight, gloves, distance and way of counting the same.": "Keep the bag, bag weight, gloves, distance and way of counting the same.",
+  "Let someone else count or film the attempt and count in slow motion.": "Let someone else count or film the attempt and count in slow motion.",
+  "Number of straight punches in one short all-out effort.": "Number of straight punches in one short all-out effort.",
+  "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.": "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions."
 }

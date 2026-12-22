@@ -23,7 +23,7 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 12 | Schnellkraft | Schlittensprints | teilweise | Übung Schlittensprint mit Last und Strecke; keine Last aus dem Tempoverlust | bleibt |
 | 13 | Schnellkraft | Geplanter und reaktiver Richtungswechsel | teilweise | Übungen für geplante und reaktive Richtungswechsel, Reaktionstest; keine Auswertung Seite gegen Seite | bleibt |
 | 14 | Zielgruppen | Nachwuchs · Technik vor Last | teilweise | Altersgrenzen und Schutzregeln, keine eigene Technikstufe | bleibt |
-| 15 | Zielgruppen | Ältere Einsteiger · Alltagskraft | teilweise | Übungen und Tests vorhanden, kein eigener Einstieg | bleibt |
+| 15 | Zielgruppen | Ältere Einsteiger · Alltagskraft | teilweise | Übungen und Tests vorhanden, kein eigener Einstieg | bleibt: Der gelesene Konsens ([Izquierdo 2021](https://doi.org/10.1007/s12603-021-1665-8), Abstract) verlangt eine einzeln angepasste und überwachte Dosis; eine feste Einstiegseinheit wäre eine Dosierung ohne Beleg |
 | 16 | Zielgruppen | Rollstuhlsport · Belastung der oberen Extremität | fehlt | Keine Übungen und keine Lastzählung für den Rollstuhl | fachlich offen |
 | 17 | Intervalle | 10 × 60 s hart mit 60 s locker | teilweise | Freie Intervalle; Auslaufen zählte nicht als eigene Phase | **Uhr: «10 × 60/60 kontrolliert»** |
 | 18 | Intervalle | 10 × 1 min all-out, 1 min Pause | teilweise | Gleiche Zeiten möglich, aber nicht von Nr. 17 zu unterscheiden | **Uhr: «10 × 60/60 so viel wie möglich», ohne Quelle gekennzeichnet** |
@@ -45,7 +45,7 @@ Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
 | 34 | Planung | Kraft und Ausdauer kombinieren | vorhanden | Wochenplan mit Grenze für harte Einheiten | — |
 | 35 | Planung | Taper vor Wettkampf | vorhanden | Phase und Vorlagen zum Zuspitzen | — |
 | 36 | Planung | Belastung über Dauer und Empfinden | vorhanden | Dauer × Empfinden, Verlauf der Belastung | — |
-| 37 | Beweglichkeit | Dynamisches Aufwärmen | teilweise | Übungen vorhanden, kein geführtes Aufwärmen | **Aktiv und passiv getrennt, Hinweis je Sportart** |
+| 37 | Beweglichkeit | Dynamisches Aufwärmen | teilweise | Übungen vorhanden, kein geführtes Aufwärmen | **Aktiv und passiv getrennt, Hinweis je Sportart; feste Folge vor dem freien Training (eigene Vorgabe)** |
 | 38 | Beweglichkeit | Kraft im nutzbaren Bewegungsumfang | teilweise | Kraftübungen über den vollen Weg, Bewegungsumfang nicht festgehalten | bleibt |
 | 39 | Beweglichkeit | Knie zur Wand · belastete Dorsalflexion | teilweise | Knie zur Wand als Übung; der Messtest in Zentimetern fehlt | Sitzung Referenzen (Test) |
 | 40 | Beweglichkeit | Foam Rolling als Option | fehlt | Rolle nicht im Übungskatalog | Sitzung Referenzdatenbank 2 |

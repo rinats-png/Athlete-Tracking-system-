@@ -299,6 +299,7 @@ const COMBAT: Discipline[] = [
     dimensionWeights: { strength_endurance: 1, endurance: 0.8, power: 0.7, agility: 0.6, relative_strength: 0.5 },
     tests: [
       docCore('punch_test_60s', '1-min punch test'),
+      addedOptional('straight_punches_30s', 'Schlagzahl in einem kurzen, vollen Durchgang; ohne Vergleichswerte, nur der eigene Verlauf.'),
       docCore('punch_test_180s', 'Boxing Conditioning/Fitness Test'),
       docCore('rope_skipping_3min', 'rope skipping'),
       docCore('sprint_30m', 'sprint'),

@@ -35,6 +35,7 @@
   {"test": "grip_strength", "status": "nicht_ausreichend_geprueft", "quelle": "10.1016/j.jshs.2024.101014", "grund": "Quelle geprüft und eingebaut; gilt nur, falls die Bindung in der App wieder entfällt", "stand": "2026-12-22"},
   {"test": "grip_hang_time", "status": "keine_quelle", "quelle": null, "grund": "Organisationen messen Beugehang", "stand": "2026-12-22"},
   {"test": "repeated_throws_30s", "status": "keine_quelle", "quelle": null, "grund": "Eigenes Verfahren der App", "stand": "2026-12-22"},
+  {"test": "straight_punches_30s", "status": "nicht_ausreichend_geprueft", "quelle": "10.3390/sports12090231", "grund": "Nur 12 Elite-Boxer mit eigener Sack- und Handschuhvorgabe; dient als Vorlage für den Aufbau, kein Vergleichswert", "stand": "2026-12-22"},
   {"test": "punch_test_60s", "status": "keine_quelle", "quelle": null, "grund": "Eigenes Verfahren der App", "stand": "2026-12-22"},
   {"test": "kick_test_60s", "status": "keine_quelle", "quelle": null, "grund": "Eigenes Verfahren der App", "stand": "2026-12-22"},
   {"test": "plank_hold", "status": "nicht_ausreichend_geprueft", "quelle": "10.3389/fspor.2026.1804617", "grund": "Abbruchregel der Quelle nicht beschrieben", "stand": "2026-12-22"},

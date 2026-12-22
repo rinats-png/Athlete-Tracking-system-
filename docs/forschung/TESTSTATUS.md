@@ -6,11 +6,11 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 |---|---|
 | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 9 |
 | zusätzliche Testvariante möglich | 6 |
-| Quelle gefunden, aber nicht ausreichend geprüft | 16 |
+| Quelle gefunden, aber nicht ausreichend geprüft | 17 |
 | Quelle vorhanden, Protokoll abweichend | 18 |
 | Nutzungsstatus ungeklärt | 13 |
 | keine Quelle gefunden | 98 |
-| **Summe** | **160** |
+| **Summe** | **161** |
 
 Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 5 dieser Tests gibt es eine Stufe, bei 4 nur eine Orientierung oder ein Gruppenmittel.
 
@@ -41,6 +41,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `fran` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1186/s40798-018-0156-x | Zweimal gelesen, selbst gemeldete Zeiten; höchstens Orientierung für Männer | – |
 | `grace` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1186/s40798-018-0156-x | Last passt; Zeiten selbst gemeldet | – |
 | `murph` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3390/sports8070092 | Nur Abstract; Weste nicht genannt | – |
+| `straight_punches_30s` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3390/sports12090231 | Nur 12 Elite-Boxer mit eigener Sack- und Handschuhvorgabe; dient als Vorlage für den Aufbau, kein Vergleichswert | – |
 | `plank_hold` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fspor.2026.1804617 | Abbruchregel der Quelle nicht beschrieben | – |
 | `mcgill_flexor_endurance` | Quelle gefunden, aber nicht ausreichend geprüft | 10.7717/peerj.14469 | Geschlechter in der Quelle zusammen | – |
 | `trunk_extension_endurance` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fspor.2026.1804617 | Armhaltung und Abbruchregel nicht beschrieben | – |

@@ -2215,5 +2215,15 @@
   "Time in min:s. The app does not calculate AFT points.": "Temps en min:s. L'application ne calcule pas de points AFT.",
   "Use only current official AFT rules.": "Utilisez uniquement les règles AFT officielles en vigueur.",
   "Load in kg. The app does not calculate AFT points.": "Charge en kg. L'application ne calcule pas de points AFT.",
-  "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": "Couple maximal en Nm et, le cas échéant, rapport fléchisseurs/extenseurs. L'application n'a pas de norme pour cela."
+  "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this.": "Couple maximal en Nm et, le cas échéant, rapport fléchisseurs/extenseurs. L'application n'a pas de norme pour cela.",
+  "Straight punches 30 s": "Coups directs 30 s",
+  "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test: pacing is different. There are no comparison values, only your own trend.": "Nombre maximal de coups directs en 30 secondes. Un test à part entière, et non la première moitié du test de 60 secondes : l’effort se répartit autrement. Il n’y a pas de valeurs de comparaison, seulement ta propre évolution.",
+  "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power.": "30 secondes de coups directs au sac de frappe, gauche et droite en alternance, autant que possible avec une exécution complète. Les crochets, les uppercuts et les demi-coups ne comptent pas. Indique le poids du sac et les gants dans la note. On compte le nombre, pas la force : ce test ne mesure pas la puissance de frappe.",
+  "Warm up, then punch loosely on the bag and find your distance.": "S’échauffer, puis frapper le sac en souplesse et trouver sa distance.",
+  "The full 30 seconds were completed and only straight punches that land on the bag were counted.": "Les 30 secondes ont été tenues en entier et seuls les coups directs qui touchent le sac ont été comptés.",
+  "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded.": "Arrêter en cas de douleur à la main, au poignet ou à l’épaule, ou en cas de vertige. Un essai interrompu n’est pas enregistré.",
+  "Keep the bag, bag weight, gloves, distance and way of counting the same.": "Garder le même sac, le même poids de sac, les mêmes gants, la même distance et la même façon de compter.",
+  "Let someone else count or film the attempt and count in slow motion.": "Faire compter par une autre personne ou filmer l’essai et compter au ralenti.",
+  "Number of straight punches in one short all-out effort.": "Nombre de coups directs en un effort court et maximal.",
+  "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions.": "Coups directs en 30 s ; plus il y en a, mieux c’est. À comparer uniquement à tes propres résultats dans les mêmes conditions."
 }

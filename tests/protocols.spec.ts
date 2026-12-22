@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { strikeTest } from '../src/data/testProtocols'
@@ -12,6 +13,17 @@ import { strikeTest } from '../src/data/testProtocols'
 
 const strikeSlugs = ['punch_test_60s', 'kick_test_60s', 'punch_test_180s']
 const strikes = strikeSlugs.map((slug) => TEST_CATALOG.find((t) => t.slug === slug)!)
+
+test('K-029: gerade Schläge 30 s sind ein eigener Test ohne Zwischensumme und ohne Vergleichswerte', () => {
+  const t = TEST_CATALOG.find((x) => x.slug === 'straight_punches_30s')!
+  expect(t.protocol).toMatchObject({ mode: 'countdown', durationSeconds: 30 })
+  expect(t.fields.map((f) => f.key)).toEqual(['reps', 'maxHeartRate', 'rpe'])
+  expect(t.derivedMetrics).toEqual([])
+  expect(t.instructions.de).toContain('Schlagkraft misst dieser Test nicht')
+  expect(t.summary.de).toContain('Vergleichswerte gibt es nicht')
+  // Keine Referenz im Bestand, weder Norm noch Gruppenmittel.
+  for (const f of readdirSync('src/data', { recursive: true }) as string[]) if (/reference/i.test(f) && f.endsWith('.ts')) expect(readFileSync(`src/data/${f}`, 'utf8'), f).not.toContain('straight_punches_30s')
+})
 
 test.describe('Parametrisierte Protokolle', () => {
   test('die drei Schlag- und Tritttests stehen weiter im Katalog', () => {

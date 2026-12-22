@@ -203,6 +203,32 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     equipmentIds: [['partner'], ['mat']],
     equipment: { de: 'Partner, Matte', en: 'Partner, mat' },
   },
+  /**
+   * Eigener Durchgang, nicht die Zwischensumme der 60 s (K-029). Aufbau angelehnt an
+   * Venckunas 2024 (doi 10.3390/sports12090231, 12 Elite-Boxer); deren Zahlen sind
+   * weder Norm noch Vergleich.
+   */
+  {
+    slug: 'straight_punches_30s',
+    primaryMetric: 'reps',
+    primaryUnit: 'Schläge',
+    fields: [
+      { key: 'reps', type: 'integer', unit: 'Schläge', required: true, min: 0, max: 300 },
+      { key: 'maxHeartRate', type: 'integer', unit: 'bpm', required: false, min: 80, max: 240 },
+      { key: 'rpe', type: 'rpe', required: false, min: 1, max: 10 },
+    ],
+    protocol: { mode: 'countdown', durationSeconds: 30 },
+    requiresBodyWeight: false,
+    derivedMetrics: [],
+    variant: { action: 'punch', durationSeconds: 30 },
+    sortOrder: 507,
+    name: { de: "Gerade Schläge 30 s", en: "Straight punches 30 s" },
+    shortName: { de: "Gerade Schläge 30 s", en: "Straight punches 30 s" },
+    summary: { de: "Maximale Zahl gerader Schläge in 30 Sekunden. Ein eigener Test, nicht die erste Hälfte des 60-Sekunden-Tests: Man teilt sich die Kraft anders ein. Vergleichswerte gibt es nicht, nur den eigenen Verlauf.", en: "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test: pacing is different. There are no comparison values, only your own trend." },
+    instructions: { de: "30 Sekunden gerade Schläge am Sandsack, links und rechts im Wechsel, so viele wie möglich bei voller Ausführung. Haken, Aufwärtshaken und halbe Schläge zählen nicht. Sackgewicht und Handschuhe in der Notiz festhalten. Gezählt wird die Zahl, nicht die Härte: Schlagkraft misst dieser Test nicht.", en: "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power." },
+    equipmentIds: [['heavy_bag'], ['counter']],
+    equipment: { de: 'Sandsack, Handschuhe, Zähler', en: 'Heavy bag, gloves, counter' },
+  },
   strikeTest({
     slug: 'punch_test_60s',
     sortOrder: 504,
