@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Clock, TriangleAlert } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { InfoNote } from '@/components/ui/InfoNote'
+import { splitLead } from '@/features/tests/preparation'
 import { Button } from '@/components/ui/Button'
 import { TEST_BATTERIES, batteryDimensions, disciplineBattery } from '@/data/testBatteries'
 import { provenanceOf, additionReason } from '@/data/documentCoverage'
@@ -107,6 +109,7 @@ export function AssessmentCreateScreen() {
   // Aufgeklappt nur, wenn jemand danach fragt: der übrige Katalog ist lang,
   // und er ist hier nicht die Hauptsache.
   const [showOther, setShowOther] = useState(false)
+  const [allOptional, setAllOptional] = useState(false)
   const [filter, setFilter] = useState<Filter>('all')
 
   const [performedOn, setPerformedOn] = useState(() => localDay())
@@ -177,29 +180,30 @@ export function AssessmentCreateScreen() {
   const testRow = (test: TestDefinition, isCore: boolean) => {
     const checked = selected.includes(test.slug)
     const why = disciplineId ? additionReason(disciplineId, test.slug) : null
+    // Sichtbar ist der erste Satz; der Rest der Begründung steht hinter dem ⓘ.
+    const [lead, rest] = splitLead(why ?? pick(test.summary, locale))
     return (
-      <li key={test.slug} className="border-t border-line first:border-t-0">
-        <label className="flex cursor-pointer gap-3 px-4 py-3">
+      <li key={test.slug} className="flex items-start gap-2 border-t border-line pr-[18px] first:border-t-0">
+        <label className="flex min-w-0 flex-1 cursor-pointer gap-3 py-3 pl-[18px]">
           <input
             type="checkbox"
             checked={checked}
             onChange={() => toggleTest(test.slug)}
-            className="mt-1 h-5 w-5 shrink-0 accent-[var(--accent)]"
+            className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"
           />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-medium">{pick(test.name, locale)}</span>
-            <span className="mt-0.5 block text-[11px] tracking-wide text-ink-muted">
+          <span className="min-w-0 flex-1 hyphens-auto [overflow-wrap:anywhere]">
+            <span className="block text-[15px] leading-snug font-semibold">{pick(test.name, locale)}</span>
+            <span className="mt-0.5 block text-[12px] text-ink-muted">
               {t(`dimensions.${test.dimension}`)}
               {isCore && ` · ${t('assessments.core')}`}
               {origin(test.slug) === 'document' && ` · ${t('assessments.fromDocument')}`}
               {origin(test.slug) === 'addition' && ` · ${t('assessments.addedForDiscipline')}`}
               {test.setting === 'lab' && ` · ${t('tests.labSetting')}`}
             </span>
-            <span className="mt-1 block text-[12px] leading-relaxed text-ink-secondary">
-              {why ?? pick(test.summary, locale)}
-            </span>
+            <span className="mt-1 block text-[13px] leading-snug text-ink-secondary">{lead}</span>
           </span>
         </label>
+        {rest && <InfoNote title={pick(test.name, locale)} text={`${lead} ${rest}`} className="mt-2 px-3" />}
       </li>
     )
   }
@@ -252,7 +256,24 @@ export function AssessmentCreateScreen() {
                     title={t('assessments.moreForSport', { sport: pick(discipline.name, locale) })}
                     note={t('assessments.moreForSportHint')}
                   />
-                  <ul>{optionalTests.map((test) => testRow(test, false))}</ul>
+                  <ul>
+                    {/* Gekürzt: die ersten sechs und alles bereits Angehakte. */}
+                    {optionalTests
+                      .filter((test, i) => allOptional || i < 6 || selected.includes(test.slug))
+                      .map((test) => testRow(test, false))}
+                  </ul>
+                  {optionalTests.length > 7 && (
+                    <button
+                      type="button"
+                      aria-expanded={allOptional}
+                      onClick={() => setAllOptional((v) => !v)}
+                      className="flex min-h-12 w-full items-center justify-center border-t border-line text-[14px] font-semibold text-accent-text"
+                    >
+                      {allOptional
+                        ? t('tests.showLess')
+                        : t('tests.showMore', { count: optionalTests.filter((test, i) => i >= 6 && !selected.includes(test.slug)).length })}
+                    </button>
+                  )}
                 </Panel>
               )}
             </>

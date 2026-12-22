@@ -95,7 +95,7 @@ export function withheldGap(test: TestDefinition, person: ReferencePerson, measu
 export function splitLead(text: string): [string, string] {
   for (const match of text.matchAll(/[.!?](?=\s+[\p{Lu}«"])/gu)) {
     const head = text.slice(0, match.index + 1)
-    if (head.length < 20 || /(^|\s)\p{L}\.$/u.test(head)) continue
+    if (head.length < 20 || /(^|[\s(«"])\p{L}\.$/u.test(head)) continue
     return [head, text.slice(match.index + 1).trim()]
   }
   return [text, '']

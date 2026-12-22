@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Bluetooth, Check, HeartPulse, Square } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
+import { Fold } from '@/features/tests/Fold'
 import { Button } from '@/components/ui/Button'
+import { KydonArc } from '@/components/kydon/KydonFormen'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { KydonArc, KydonCurve } from '@/components/kydon/KydonFormen'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { MetricMeta } from '@/features/shared/MetricMeta'
@@ -193,14 +194,14 @@ export function HrvMeasureScreen() {
           <div className="space-y-2 px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">
             <p>{t('hrv.consent.body')}</p>
             <p>{t('hrv.consent.storage')}</p>
-            <Button variant="primary" size="md" onClick={giveConsent}>
+            <Button variant="primary" size="lg" className="min-h-[52px] w-full" onClick={giveConsent}>
               <Check size={15} aria-hidden />
               {t('hrv.consent.agree')}
             </Button>
           </div>
         </Panel>
       ) : (
-        <Panel ticked float className="mb-4" data-testid="hrv-measure">
+        <Panel className="mb-4" data-testid="hrv-measure">
           <PanelHeader title={t('hrv.protocol.title')} note={t('hrv.protocol.subtitle')} />
           {phase === 'idle' && (
             <div className="space-y-4 px-4 py-4">
@@ -221,7 +222,7 @@ export function HrvMeasureScreen() {
                   {t(`hrv.failure.${failure}`)}
                 </p>
               )}
-              <Button variant="primary" size="md" onClick={begin} disabled={support === 'unsupported'}>
+              <Button variant="primary" size="lg" className="min-h-[52px] w-full" onClick={begin} disabled={support === 'unsupported'}>
                 <Bluetooth size={15} aria-hidden />
                 {t('hrv.connect')}
               </Button>
@@ -263,8 +264,7 @@ export function HrvMeasureScreen() {
           {phase === 'done' && result && (
             <div data-testid="hrv-result">
               {/* Muster «Recovery» der Vorlage: ein Wert groß, leiser grüner Verlauf; Nebenwerte als Zeilen. */}
-              <div className="relative isolate px-5 pt-4 pb-12">
-                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[62%]"><KydonCurve type="focus" /></div>
+              <div className="px-[18px] pt-4 pb-5">
                 <p className="text-[14px] text-ink-secondary">{t('hrv.result.rmssd')}</p>
                 <p className="readout text-[52px] leading-none font-semibold text-ink">
                   {result.rmssd.value == null ? '—' : formatNumber(result.rmssd.value, locale, 0)} <span className="text-[16px] font-normal text-ink-secondary">ms</span>
@@ -302,12 +302,12 @@ export function HrvMeasureScreen() {
                     </Link>
                   </p>
                 ) : (
-                  <Button variant="primary" size="md" className="mt-2" onClick={save}>
+                  <Button variant="primary" size="lg" className="mt-2 min-h-[52px] w-full" onClick={save}>
                     <Check size={15} aria-hidden />
                     {t('hrv.save')}
                   </Button>
                 )}
-                <Button variant="ghost" size="sm" className="mt-2 ml-2" onClick={() => setPhase('idle')}>
+                <Button variant="ghost" size="sm" className="mt-2" onClick={() => setPhase('idle')}>
                   {t('hrv.again')}
                 </Button>
               </div>
@@ -317,11 +317,11 @@ export function HrvMeasureScreen() {
         </Panel>
       )}
 
-      <Panel className="mb-4" data-testid="hrv-straps">
-        <PanelHeader title={t('hrv.straps.title')} note={t('hrv.straps.why')} />
+      <Fold className="mb-4" testId="hrv-straps" title={t('hrv.straps.title')}>
+        <p className="px-[18px] pt-3 text-[13px] leading-snug text-ink-secondary">{t('hrv.straps.why')}</p>
         <ul className="divide-y divide-line">
           {HEART_RATE_STRAPS.map((s) => (
-            <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-2.5 text-[13px]" data-strap={s.id}>
+            <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-2 px-[18px] py-2.5 text-[13px]" data-strap={s.id}>
               <span>
                 <span className="block">
                   {s.id === 'watch' ? t('hrv.straps.watch') : s.name}
@@ -335,8 +335,8 @@ export function HrvMeasureScreen() {
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('hrv.straps.browsers')}</p>
-      </Panel>
+        <p className="border-t border-line px-[18px] py-2 text-[11px] leading-relaxed text-ink-muted">{t('hrv.straps.browsers')}</p>
+      </Fold>
 
       <p className="mb-6 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('hrv.noAdvice')}</p>
     </>
