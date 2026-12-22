@@ -118,3 +118,13 @@ Teilweise zurückgenommen oder genauer gefasst: Nr. 15 (`ckcuest`), 23 (`shuttle
 - `gi_grip_hang`: Testbild und `docs/bildauftrag.md` zeigen oder nennen gestreckte Arme und widersprechen der Testbeschreibung.
 - `bear_complex`: Die Anleitung nennt nur die Abfolge. Runden und Wiederholungen stehen nur in der Kurzbeschreibung.
 - An den Urteilen der beiden Abgleiche ändert sich nichts. Kein Test wird durch die Nachprüfung zusätzlich auswertbar.
+
+## Nachtrag zu Nr. 46: Werden die Sprintdaten heute verwendet?
+
+Geprüft am 22.12.2026 in `cloud/integration` (6049e61d).
+
+- **App: nein.** Weder der Datensatz noch der zugehörige Artikel kommen in `src`, `landing`, `public` oder `supabase` vor. `flying_sprint_20m` hat keinen Vergleichswert, nur den Eigenvergleich.
+- **Dokumente: keine Sprintzeiten.** Aus der Datei selbst stammen aber einzelne Zählungen und Angaben: `referenzdb/PROTOKOLLE.md` §1 (388 Personen mit schnellerem letztem Abschnitt, Höchstalter, 18 Handballer und 10 Basketballer),
+  `referenzdb/PRUEFUNG.md` §4 (dieselben 388) und `abgleich-zweitrecherche-b.json` (Datenvergleich mit Tabelle 1). Die übrigen Angaben stehen im Artikel (CC BY 4.0).
+- **Skripte:** `scripts/referenzdb/sprint.py` kann den Datensatz laden, der normale Lauf überspringt ihn als zurückgehalten.
+- **Historie:** Zusammengefasste Sprintwerte stehen noch in Commit 49ebd659. Er ist nur über den Zweig `cloud/r-daten-leistung` erreichbar, nicht über `main` oder `cloud/integration`.

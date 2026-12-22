@@ -60,6 +60,26 @@ Eigene Ziehungen passen zu den Intervallen. Die Grenze von 15 % (Nachtrag 12) h�
 
 **Vorschlag:** für diese Entscheidung mehr Ziehungen verwenden. Beide heutigen Entscheidungen sind vertretbar.
 
+### Ist die Grenze von 15 % vertretbar?
+
+**Ja, als Setzung.** Sie wurde nach Kenntnis der Werte gewählt; das macht sie anfällig für Wunschergebnisse, und das muss dabeistehen. Hier entscheidet sie aber nur über 3 von 804 Einträgen (alle, die sonst übergeben würden).
+
+| Grenze | zurückgestellt | davon 30–49 / 50–119 Personen | kleine Gruppen, die bleiben |
+|---|---|---|---|
+| 10 % | 27 | 13 / 14 | 73 |
+| 12 % | 8 | 5 / 3 | 92 |
+| **15 %** | **3** | **2 / 1** | **97** |
+| 20 % | 2 | 2 / 0 | 98 |
+
+Gruppen ab 120 Personen trifft keine dieser Grenzen.
+
+- **Bei 10 %** fielen 24 weitere Einträge weg, darunter 11 der 16 Orientierungswerte. 26 der 27 betreffen Frauen von 60 bis 79 Jahren. Die Regel nähme also vor allem ihnen den Vergleich und höbe die Freigabe von 30 bis 49 Personen weitgehend auf.
+- **Bei 20 %** käme nur die Kniebeuge je Körpergewicht der Frauen 70–79 (nicht als geprüft vermerkt, 56 Personen) zurück.
+- **Die Begründung trägt nur teilweise.** Der Rückgang von den 60ern zu den 70ern beträgt im Median tatsächlich 16,0 % (124 Paare), in einem Viertel der Fälle aber höchstens 12 %. Von den 50ern zu den 60ern sind es im Median 11,7 %.
+  Ein Wert mit ±15 % unterscheidet Altersgruppen also nicht zuverlässig.
+
+**Empfehlung:** 15 % behalten, als Setzung bezeichnen und für künftige Datenstände festschreiben. Der Schutz für Athleten kommt vor allem aus der Anzeige: Innerhalb des Intervalls steht «im Bereich der Mitte». Diese Auflage ist deshalb Pflicht.
+
 ## 4. Einbau
 
 Der Zweig `cloud/s-referenzen-kdk` (Stand 10a92f18) übernimmt noch den alten Bestand mit 704 Gruppen; die Anzeige der neuen ist daher **nicht geprüft**. Mit der neuen Wertedatei bricht `scripts/buildOpenpowerlifting.mjs` ab,
