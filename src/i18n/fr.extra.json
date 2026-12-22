@@ -4521,7 +4521,8 @@
       "fits": "Tes retours ({{n}}) disent : adapté. Pas de proposition nécessaire.",
       "too_easy": "Tes retours ({{n}}) disent : plutôt facile. Proposition : un peu plus dur.",
       "too_hard": "Tes retours ({{n}}) disent : plutôt dur. Proposition : un peu plus facile.",
-      "pain": "Tu as signalé une douleur. Les augmentations sont bloquées ; proposition : un peu plus facile. Si la gêne persiste, consulte un médecin."
+      "pain": "Tu as signalé une douleur. Les augmentations sont bloquées ; proposition : un peu plus facile. Si la gêne persiste, consulte un médecin.",
+      "easy_minor": "Tes retours ({{n}}) disent : plutôt facile. Avant 18 ans, l’app ne propose pas d’augmentation. Parles-en avec le professionnel qui encadre ton entraînement."
     },
     "useSuggestion": "Voir la proposition ({{pct}} %)",
     "manual": "Ton souhait",
@@ -4605,11 +4606,11 @@
       "hold": "La dernière fois {{reps}} avec {{kg}} kg. Garde cette charge jusqu’à ce que toutes les séries prévues atteignent {{target}} répétitions.",
       "close": "La dernière fois {{reps}} avec {{kg}} kg : haut de la fourchette atteint, mais avec moins de {{rir}} répétitions en réserve. Garde encore cette charge.",
       "reserve": "La dernière fois {{reps}} avec {{kg}} kg : haut de la fourchette atteint. Aujourd’hui, note sous RIR combien de répétitions auraient encore été possibles à chaque série. C’est seulement ainsi que l’étape suivante peut être évaluée. Ce nombre est une estimation.",
-      "source": "Règle pratique maison, pas encore vérifiée par un spécialiste. Voir aussi : Larsen et al. 2021, Plotkin et al. 2022."
+      "source": "Règle pratique maison : aucune source ne l’a testée, la vérification par un expert reste à faire. Travaux proches : Larsen et al. 2021, Plotkin et al. 2022."
     },
     "youth": {
       "title": "D’abord la technique, puis plus de charge",
-      "why": "Les enfants et les adolescents ne font de la musculation que sous la surveillance d’un professionnel adulte qualifié. La charge n’augmente qu’après que ce professionnel a vu ta technique, jamais seulement d’après des chiffres ou l’âge.",
+      "why": "Les enfants et les adolescents ne font de la musculation que sous la surveillance d’un professionnel adulte qualifié. La charge n’augmente que lorsque ce professionnel juge ta technique sûre, jamais seulement d’après des chiffres ou l’âge.",
       "source": "Aperçu, pas encore vérifié par un spécialiste. Voir aussi : Chaabene et al. 2025."
     },
     "superset": "Superset {{letter}}",
@@ -5106,7 +5107,8 @@
         "box_bursts": "Boxe : séries courtes",
         "kick_bursts": "Coups de pied : séries courtes",
         "boxing_olympic": "Boxe olympique",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Course + atelier"
       },
       "work": "Effort (s)",
       "total": "Durée totale (s)",
@@ -5150,7 +5152,8 @@
         "kick_bursts": "Six secondes de coups de pied, dix secondes de pause. L’étude commençait par trois blocs.",
         "rules": "Durée de combat selon le règlement ({{name}}).",
         "own": "Réglage neutre. Adapte les rounds, la durée et la pause à ton règlement.",
-        "practice": "Format de terrain courant, non issu d’une étude."
+        "practice": "Format de terrain courant, non issu d’une étude.",
+        "run_station": "Course et atelier en alternance, une touche par partie. Le trajet compte dans la partie suivante. Variante maison, non comparable à une compétition."
       },
       "source": "Source : {{name}} · pas encore validée par un expert",
       "cap": "Au maximum (s)",
@@ -5185,7 +5188,9 @@
       "note": {
         "steps": "Suite {{steps}}",
         "stepsEach": "Suite {{steps}} par côté",
-        "time": "Temps {{time}}"
+        "time": "Temps {{time}}",
+        "run": "Course {{times}}",
+        "station": "Atelier {{times}}"
       },
       "fight": {
         "title": "Côté, partenaire, actions",
@@ -5205,7 +5210,9 @@
         "less": "Une action de moins",
         "total": "Actions : {{n}}",
         "count": "Compter les actions valides"
-      }
+      },
+      "tapRun": "Course terminée",
+      "runMetres": "Distance de course par tour (m)"
     },
     "punch": {
       "enable": "Compter les coups (micro, aperçu)",

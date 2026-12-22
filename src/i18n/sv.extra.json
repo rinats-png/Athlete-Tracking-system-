@@ -4521,7 +4521,8 @@
       "fits": "Din återkoppling ({{n}}) säger: lagom. Inget förslag behövs.",
       "too_easy": "Din återkoppling ({{n}}) säger: ganska lätt. Förslag: lite tyngre.",
       "too_hard": "Din återkoppling ({{n}}) säger: ganska tungt. Förslag: lite lättare.",
-      "pain": "Du har rapporterat smärta. Ökningar är spärrade; förslag: lite lättare. Kontakta läkare vid ihållande besvär."
+      "pain": "Du har rapporterat smärta. Ökningar är spärrade; förslag: lite lättare. Kontakta läkare vid ihållande besvär.",
+      "easy_minor": "Din återkoppling ({{n}}) säger: ganska lätt. Under 18 föreslår appen ingen ökning. Prata med fackpersonen som leder din träning."
     },
     "useSuggestion": "Visa förslag ({{pct}} %)",
     "manual": "Egen önskan",
@@ -4600,17 +4601,17 @@
       "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Ännu inte fackgranskad."
     },
     "double": {
-      "title": "Förhandsvisning · ogranskat: först repetitioner, sedan belastning",
-      "raise": "Förra gången {{reps}} med {{kg}} kg: varje set i toppen av intervallet ({{target}}) och minst {{rir}} repetitioner i reserv. Om tekniken var ren kan du överväga ett litet steg upp i belastning. Hur mycket bestämmer du.",
-      "hold": "Förra gången {{reps}} med {{kg}} kg. Stanna på den här belastningen tills alla planerade set når {{target}} repetitioner.",
-      "close": "Förra gången {{reps}} med {{kg}} kg: toppen av intervallet nådd, men med färre än {{rir}} repetitioner i reserv. Stanna på den här belastningen ett tag till.",
+      "title": "Förhandsvisning · ej granskad: först repetitioner, sedan vikt",
+      "raise": "Förra gången {{reps}} med {{kg}} kg: varje set i toppen av intervallet ({{target}}) och minst {{rir}} repetitioner i reserv. Om tekniken var ren kan du överväga ett litet steg upp i vikt. Hur mycket bestämmer du.",
+      "hold": "Förra gången {{reps}} med {{kg}} kg. Behåll den här vikten tills alla planerade set når {{target}} repetitioner.",
+      "close": "Förra gången {{reps}} med {{kg}} kg: toppen av intervallet nådd, men med färre än {{rir}} repetitioner i reserv. Behåll den här vikten ett tag till.",
       "reserve": "Förra gången {{reps}} med {{kg}} kg: toppen av intervallet nådd. Skriv i dag under RIR hur många fler repetitioner som hade varit möjliga i varje set. Först då går nästa steg att bedöma. Siffran är en uppskattning.",
-      "source": "Vår egen praktiska regel, ännu inte granskad av en fackperson. Se även: Larsen m.fl. 2021, Plotkin m.fl. 2022."
+      "source": "Vår egen praktiska regel: ingen källa har prövat den och den är ännu inte fackgranskad. Närliggande: Larsen m.fl. 2021, Plotkin m.fl. 2022."
     },
     "youth": {
-      "title": "Först tekniken, sedan mer belastning",
-      "why": "Barn och ungdomar styrketränar bara under uppsikt av en kvalificerad vuxen fackperson. Belastningen ökas först när fackpersonen har sett din teknik, aldrig enbart utifrån siffror eller ålder.",
-      "source": "Förhandsvisning, ännu inte granskad av en fackperson. Se även: Chaabene m.fl. 2025."
+      "title": "Först tekniken, sedan mer vikt",
+      "why": "Barn och ungdomar styrketränar bara under uppsikt av en kvalificerad vuxen fackperson. Vikten ökas först när fackpersonen bedömer att din teknik är säker, aldrig enbart utifrån siffror eller ålder.",
+      "source": "Förhandsvisning, ännu inte fackgranskad. Se även: Chaabene m.fl. 2025."
     },
     "superset": "Superset {{letter}}",
     "gear": "Vad har du här?",
@@ -5106,7 +5107,8 @@
         "box_bursts": "Boxning: korta serier",
         "kick_bursts": "Sparkar: korta serier",
         "boxing_olympic": "Olympisk boxning",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Löpning + station"
       },
       "work": "Arbete (sek)",
       "total": "Total tid (sek)",
@@ -5150,7 +5152,8 @@
         "kick_bursts": "Sex sekunder sparkar, tio sekunder vila. Studien började med tre block.",
         "rules": "Matchtid enligt reglerna ({{name}}).",
         "own": "Neutral förinställning. Ställ in ronder, matchtid och vila enligt ditt regelverk.",
-        "practice": "Vanligt praktikformat, inte hämtat från en studie."
+        "practice": "Vanligt praktikformat, inte hämtat från en studie.",
+        "run_station": "Löpning och en station växelvis, ett tryck per del. Vägen emellan räknas till nästa del. Vår egen variant, inte jämförbar med en tävling."
       },
       "source": "Källa: {{name}} · ännu inte fackligt godkänd",
       "cap": "Högst (sek)",
@@ -5185,7 +5188,9 @@
       "note": {
         "steps": "Följd {{steps}}",
         "stepsEach": "Följd {{steps}} per sida",
-        "time": "Tid {{time}}"
+        "time": "Tid {{time}}",
+        "run": "Löpning {{times}}",
+        "station": "Station {{times}}"
       },
       "fight": {
         "title": "Sida, partner, aktioner",
@@ -5205,7 +5210,9 @@
         "less": "En aktion mindre",
         "total": "Aktioner: {{n}}",
         "count": "Räkna giltiga aktioner"
-      }
+      },
+      "tapRun": "Löpning klar",
+      "runMetres": "Löpsträcka per varv (m)"
     },
     "punch": {
       "enable": "Räkna slag (mikrofon, förhandsvisning)",

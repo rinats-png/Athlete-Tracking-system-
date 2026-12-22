@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
-import { clockAt, clockCues, clockPhases, CLOCK_PRESETS, normalizeClock, plannedRestS, plannedWorkS, tapProgress, type ClockSpec } from '../src/domain/workoutClock'
+import { clockAt, clockCues, clockPhases, CLOCK_PRESETS, legTimes, normalizeClock, plannedRestS, plannedWorkS, tapProgress, type ClockSpec } from '../src/domain/workoutClock'
 import { clockPrefill, clockRoundsDone } from '../src/domain/clockResult'
 import { totalReps } from '../src/domain/workoutResult'
-import { CLOCK_FORMATS } from '../src/data/clockFormats'
+import { clockFormat, CLOCK_FORMATS } from '../src/data/clockFormats'
 import { countAction, EMPTY_FIGHT, fightNote, parseFight, sideInRound } from '../src/domain/fightLog'
-import { openDemo } from './helpers'
+import { openDemo, openGuest } from './helpers'
 
 /**
  * Trainingsformate der Rundenuhr: K-034 bis K-036, K-038 bis K-040 des
@@ -283,5 +283,57 @@ test.describe('Oberfläche', () => {
     await expect(page.getByTestId('clock-tap')).toBeInViewport()
     await expect(page.getByTestId('clock-finish-hold')).toBeInViewport()
     await page.screenshot({ path: test.info().outputPath('leiter-320.png') })
+  })
+})
+
+test.describe('Nr. 29 Lauf und Station im Wechsel', () => {
+  test('Abschnittszeiten, Runden und Strecke aus den Tipps', () => {
+    const spec = clockFormat('run_station')!.spec
+    // Vorlauf 10 s: Lauf 120 s, Station 60 s, Lauf 130 s.
+    expect(legTimes([130, 190, 320], 10)).toEqual({ run: [120, 130], station: [60] })
+    expect(legTimes([], 10)).toEqual({ run: [], station: [] })
+    expect(tapProgress(spec, 3)).toMatchObject({ rounds: 1, station: 1, finished: false, reps: null })
+    expect(tapProgress(spec, 6).finished).toBe(true)
+    // Zwei Läufe sind fertig, erst eine Runde.
+    expect(clockPrefill(spec, null, { taps: 3 })).toMatchObject({ rounds: 1, distanceM: 800, repsPerRound: null })
+    // Nur «auf Zeit» kennt den Wechsel.
+    expect(normalizeClock({ ...spec, kind: 'amrap' })).not.toHaveProperty('legs')
+  })
+
+  test('Bildschirm: Lauf und Station antippen, Zeiten getrennt im Tagebuch', async ({ page }) => {
+    await openGuest(page)
+    await page.goto('/plan/uhr')
+    await page.getByTestId('clock-more').click()
+    await page.getByTestId('clock-preset-run_station').click()
+    await expect(page.getByTestId('clock-steps')).toHaveCount(0)
+    await page.getByTestId('clock-rounds').fill('1')
+    // Zu weit wird nicht still gekürzt.
+    await page.getByTestId('clock-metres').fill('20000')
+    await expect(page.getByTestId('clock-start')).toBeDisabled()
+    await page.getByTestId('clock-metres').fill('500')
+    await page.getByTestId('clock-start').click()
+    await page.getByTestId('clock-skip').click()
+    const tap = page.getByTestId('clock-tap').or(page.getByTestId('clock-amrap-round'))
+    await expect(tap).toHaveText('Lauf fertig')
+    await tap.click()
+    await expect(tap).toHaveText('Station fertig')
+    // Zurückgenommen gehört auch die Zeit nicht mehr dazu.
+    await page.getByTestId('clock-untap').click()
+    await expect(tap).toHaveText('Lauf fertig')
+    await tap.click()
+    await tap.click()
+    await expect(page.getByTestId('finish-rounds')).toHaveValue('1')
+    await expect(page.getByTestId('finish-distanceM')).toHaveValue('0,5')
+    await page.getByTestId('finish-note').fill('Rudern')
+    await page.getByTestId('finish-rpe-7').click()
+    await page.getByTestId('finish-save').click()
+    await expect(page).toHaveURL(/fertig/)
+    const s = await page.evaluate(() => {
+      const raw = Object.values(localStorage).map((v) => { try { return JSON.parse(v) } catch { return null } }).find((v) => Array.isArray(v?.athletes))
+      return raw.athletes.find((a: { id: string }) => a.id === raw.activeAthleteId).diary.flatMap((e: { sessions: unknown[] }) => e.sessions)
+    })
+    expect(s).toHaveLength(1)
+    expect(s[0].note).toMatch(/Lauf 0:0\d · Station 0:0\d · Zeit 0:0\d · Rudern/)
+    expect(s[0].distanceM).toBe(500)
   })
 })

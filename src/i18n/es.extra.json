@@ -4521,7 +4521,8 @@
       "fits": "Tus valoraciones ({{n}}) dicen: adecuado. No hace falta propuesta.",
       "too_easy": "Tus valoraciones ({{n}}) dicen: algo fácil. Propuesta: un poco más duro.",
       "too_hard": "Tus valoraciones ({{n}}) dicen: algo duro. Propuesta: un poco más fácil.",
-      "pain": "Has indicado dolor. Los aumentos están bloqueados; propuesta: un poco más fácil. Si las molestias persisten, consulta a un médico."
+      "pain": "Has indicado dolor. Los aumentos están bloqueados; propuesta: un poco más fácil. Si las molestias persisten, consulta a un médico.",
+      "easy_minor": "Tus valoraciones ({{n}}) dicen: más bien fácil. Con menos de 18 años, la app no propone subir la carga. Háblalo con el profesional que supervisa tu entrenamiento."
     },
     "useSuggestion": "Ver propuesta ({{pct}} %)",
     "manual": "Tu deseo",
@@ -4601,15 +4602,15 @@
     },
     "double": {
       "title": "Vista previa · sin revisar: primero repeticiones, luego carga",
-      "raise": "La última vez {{reps}} con {{kg}} kg: todas las series en el límite superior ({{target}}) y al menos {{rir}} repeticiones en reserva. Si la técnica fue limpia, puedes plantearte subir un poco la carga. Cuánto, lo decides tú.",
+      "raise": "La última vez {{reps}} con {{kg}} kg: todas las series en el extremo superior del rango ({{target}}) y al menos {{rir}} repeticiones en reserva. Si la técnica fue limpia, puedes plantearte subir un poco la carga. Cuánto, lo decides tú.",
       "hold": "La última vez {{reps}} con {{kg}} kg. Mantén esta carga hasta que todas las series previstas lleguen a {{target}} repeticiones.",
-      "close": "La última vez {{reps}} con {{kg}} kg: límite superior alcanzado, pero con menos de {{rir}} repeticiones en reserva. Mantén esta carga por ahora.",
-      "reserve": "La última vez {{reps}} con {{kg}} kg: límite superior alcanzado. Anota hoy en RIR cuántas repeticiones más habrían sido posibles en cada serie. Solo así se puede valorar el siguiente paso. El número es una estimación.",
-      "source": "Regla práctica propia, aún sin revisar por un especialista. Véase: Larsen et al. 2021, Plotkin et al. 2022."
+      "close": "La última vez {{reps}} con {{kg}} kg: extremo superior del rango alcanzado, pero con menos de {{rir}} repeticiones en reserva. Mantén esta carga por ahora.",
+      "reserve": "La última vez {{reps}} con {{kg}} kg: extremo superior del rango alcanzado. Anota hoy en RIR cuántas repeticiones más habrían sido posibles en cada serie. Solo así se puede valorar el siguiente paso. El número es una estimación.",
+      "source": "Regla práctica propia: ninguna fuente la ha probado y falta la revisión experta. Trabajos afines: Larsen et al. 2021, Plotkin et al. 2022."
     },
     "youth": {
       "title": "Primero la técnica, luego más carga",
-      "why": "Los niños y adolescentes solo entrenan fuerza bajo la supervisión de un profesional adulto cualificado. La carga sube solo cuando ese profesional ha visto tu técnica, nunca solo por números o por edad.",
+      "why": "Los niños y adolescentes solo entrenan fuerza bajo la supervisión de un profesional adulto cualificado. La carga sube solo cuando ese profesional considera segura tu técnica, nunca solo por números o por edad.",
       "source": "Vista previa, aún sin revisar por un especialista. Véase: Chaabene et al. 2025."
     },
     "superset": "Superserie {{letter}}",
@@ -5106,7 +5107,8 @@
         "box_bursts": "Boxeo: series cortas",
         "kick_bursts": "Patadas: series cortas",
         "boxing_olympic": "Boxeo olímpico",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Carrera + estación"
       },
       "work": "Trabajo (s)",
       "total": "Tiempo total (s)",
@@ -5150,7 +5152,8 @@
         "kick_bursts": "Seis segundos de patadas, diez de descanso. El estudio empezó con tres bloques.",
         "rules": "Tiempo de combate según el reglamento ({{name}}).",
         "own": "Ajuste neutro. Pon los asaltos, la duración y el descanso según tu reglamento.",
-        "practice": "Formato práctico habitual, no procede de un estudio."
+        "practice": "Formato práctico habitual, no procede de un estudio.",
+        "run_station": "Carrera y estación en alternancia, un toque por tramo. El trayecto cuenta para el tramo siguiente. Variante propia, no comparable con una competición."
       },
       "source": "Fuente: {{name}} · aún sin validar por un experto",
       "cap": "Como máximo (s)",
@@ -5185,7 +5188,9 @@
       "note": {
         "steps": "Serie {{steps}}",
         "stepsEach": "Serie {{steps}} por lado",
-        "time": "Tiempo {{time}}"
+        "time": "Tiempo {{time}}",
+        "run": "Carrera {{times}}",
+        "station": "Estación {{times}}"
       },
       "fight": {
         "title": "Lado, compañero, acciones",
@@ -5205,7 +5210,9 @@
         "less": "Una acción menos",
         "total": "Acciones: {{n}}",
         "count": "Contar acciones válidas"
-      }
+      },
+      "tapRun": "Carrera terminada",
+      "runMetres": "Distancia de carrera por ronda (m)"
     },
     "punch": {
       "enable": "Contar golpes (micrófono, vista previa)",

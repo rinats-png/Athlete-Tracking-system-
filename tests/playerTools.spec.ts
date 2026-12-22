@@ -167,6 +167,8 @@ test.describe('Progression: 2-für-2-Regel', () => {
     await page.evaluate((b) => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
       d.athletes[0].trainingBlocks = [b]
+      // Ein späteres freies Training mit der Übung liesse den Hinweis schweigen.
+      d.athletes[0].workouts = []
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
     }, block)
     await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })

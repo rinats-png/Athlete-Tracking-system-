@@ -52,6 +52,8 @@ export interface ClockSpec {
   /** Wiederholungen je Station (AMRAP, auf Zeit) bzw. je Stufe (Leiter). */
   steps?: number[]
   sides?: RepSides
+  /** «Auf Zeit» mit Lauf und Station im Wechsel: je Runde zwei Tipps, jeder hält die Zeit fest ({@link legTimes}). `metres` ist dann die Laufstrecke. */
+  legs?: true
 }
 
 export type PhaseKind = 'prep' | 'work' | 'rest' | 'cooldown'
@@ -132,7 +134,8 @@ export function normalizeClock(spec: ClockSpec): ClockSpec {
   const blocks = tapped || kind === 'emom' ? 1 : clamp(spec.blocks ?? 1, CLOCK_LIMITS.blocks.min, CLOCK_LIMITS.blocks.max)
   const blockRestS = clamp(spec.blockRestS ?? 0, CLOCK_LIMITS.blockRestS.min, CLOCK_LIMITS.blockRestS.max)
   const cooldownS = clamp(spec.cooldownS ?? 0, CLOCK_LIMITS.cooldownS.min, CLOCK_LIMITS.cooldownS.max)
-  const steps = tapped ? cleanSteps(spec.steps) : []
+  const legs = kind === 'forTime' && spec.legs === true
+  const steps = tapped && !legs ? cleanSteps(spec.steps) : []
   const metres = spec.metres ? clamp(spec.metres, 1, 10_000) : 0
   return {
     kind,
@@ -146,6 +149,7 @@ export function normalizeClock(spec: ClockSpec): ClockSpec {
     ...(cooldownS > 0 ? { cooldownS } : {}),
     ...(spec.openWork === true && !tapped ? { openWork: true } : {}),
     ...(metres > 0 ? { metres } : {}),
+    ...(legs ? { legs: true as const } : {}),
     ...(steps.length > 0 ? { steps } : {}),
     ...(steps.length > 0 && (spec.sides === 'total' || spec.sides === 'each') ? { sides: spec.sides } : {}),
   }
@@ -196,7 +200,7 @@ export interface TapProgress {
 export function tapProgress(input: ClockSpec, taps: number): TapProgress {
   const spec = normalizeClock(input)
   const steps = spec.steps ?? []
-  const n = Math.max(1, steps.length)
+  const n = spec.legs ? 2 : Math.max(1, steps.length)
   const limit = spec.kind === 'ladder' ? steps.length : spec.kind === 'forTime' ? spec.rounds * n : Number.POSITIVE_INFINITY
   const done = Math.min(limit, Math.max(0, Math.floor(taps)))
   const finished = Number.isFinite(limit) && done >= limit
@@ -211,6 +215,17 @@ export function tapProgress(input: ClockSpec, taps: number): TapProgress {
     repsPerSide: base != null && spec.sides === 'each' ? base : null,
     finished,
   }
+}
+
+/**
+ * Zeiten der Abschnitte aus den Tipps (Laufzeit der Uhr in Sekunden): Lauf,
+ * Station, Lauf … Der Weg dazwischen steckt im nächsten Abschnitt, denn
+ * getippt wird am Ende eines Abschnitts.
+ */
+export function legTimes(splits: readonly number[], prepS: number): { run: number[]; station: number[] } {
+  const out = { run: [] as number[], station: [] as number[] }
+  splits.forEach((at, i) => (i % 2 === 0 ? out.run : out.station).push(Math.max(0, at - (i === 0 ? prepS : splits[i - 1]))))
+  return out
 }
 
 export const clockTotalS = (spec: ClockSpec): number => clockPhases(spec).reduce((s, p) => s + p.durationS, 0)

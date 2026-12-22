@@ -4521,7 +4521,8 @@
       "fits": "Your feedback ({{n}}) says: about right. No suggestion needed.",
       "too_easy": "Your feedback ({{n}}) says: rather easy. Suggestion: a little harder.",
       "too_hard": "Your feedback ({{n}}) says: rather hard. Suggestion: a little easier.",
-      "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor."
+      "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor.",
+      "easy_minor": "Your feedback ({{n}}) says: rather easy. Under 18, the app does not suggest an increase. Talk it over with the professional who supervises your training."
     },
     "useSuggestion": "View suggestion ({{pct}} %)",
     "manual": "Your own wish",
@@ -4605,11 +4606,11 @@
       "hold": "Last time {{reps}} with {{kg}} kg. Stay at this load until all planned sets reach {{target}} reps.",
       "close": "Last time {{reps}} with {{kg}} kg: top of the range reached, but with fewer than {{rir}} reps in reserve. Stay at this load for now.",
       "reserve": "Last time {{reps}} with {{kg}} kg: top of the range reached. Today, enter under RIR how many more reps would have been possible in each set. Only then can the next step be judged. The number is an estimate.",
-      "source": "Our own practice rule, not yet reviewed by an expert. Related: Larsen et al. 2021, Plotkin et al. 2022."
+      "source": "Our own practice rule: no source has tested it, and expert review is pending. Related: Larsen et al. 2021, Plotkin et al. 2022."
     },
     "youth": {
       "title": "Technique first, then more load",
-      "why": "Children and teenagers should do strength training only under the supervision of a qualified adult professional. Add load only once that professional has seen your technique, never based on numbers or age alone.",
+      "why": "Children and teenagers should do strength training only under the supervision of a qualified adult professional. Add load only once that professional considers your technique safe, never based on numbers or age alone.",
       "source": "Preview, not yet reviewed by an expert. Related: Chaabene et al. 2025."
     },
     "superset": "Superset {{letter}}",
@@ -5106,7 +5107,8 @@
         "box_bursts": "Boxing: short bursts",
         "kick_bursts": "Kicks: short bursts",
         "boxing_olympic": "Olympic boxing",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Run + station"
       },
       "work": "Work (sec)",
       "total": "Total time (sec)",
@@ -5150,7 +5152,8 @@
         "kick_bursts": "Six seconds of kicks, ten seconds rest. The study started with three blocks.",
         "rules": "Bout time from the rules ({{name}}).",
         "own": "Neutral default. Set rounds, bout time and rest to match your rule book.",
-        "practice": "Common practice format, not taken from a study."
+        "practice": "Common practice format, not taken from a study.",
+        "run_station": "Alternate a run and one station, one tap per section. The walk between counts towards the next section. Our own version, not comparable to a race."
       },
       "source": "Source: {{name}} · not yet reviewed by an expert",
       "cap": "At most (sec)",
@@ -5185,7 +5188,9 @@
       "note": {
         "steps": "Sequence {{steps}}",
         "stepsEach": "Sequence {{steps}} per side",
-        "time": "Time {{time}}"
+        "time": "Time {{time}}",
+        "run": "Run {{times}}",
+        "station": "Station {{times}}"
       },
       "fight": {
         "title": "Side, partner, actions",
@@ -5205,7 +5210,9 @@
         "less": "One action fewer",
         "total": "Actions: {{n}}",
         "count": "Count valid actions"
-      }
+      },
+      "tapRun": "Run done",
+      "runMetres": "Run distance per round (m)"
     },
     "punch": {
       "enable": "Count punches (microphone, preview)",

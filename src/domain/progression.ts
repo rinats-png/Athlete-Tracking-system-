@@ -2,6 +2,7 @@ import type { DoubleProgressionRule, LoadRule, ProgressionRule } from '@/data/pr
 import type { PlanMode } from '@/domain/planMode'
 import type { SetLogEntry } from '@/domain/setLog'
 import { reviewFeedback } from '@/domain/adaptation'
+import { blockWeek, sessionInWeek } from '@/domain/trainingBlock'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 
 /**
@@ -75,16 +76,20 @@ export function progressionBlockers(ctx: {
   recent: { day: string }[]
 }): ProgressionBlocker[] {
   const out: ProgressionBlocker[] = []
-  if (ctx.session.note === 'reduced') out.push('deload')
+  // Eine freie Einheit gehört zu keinem Block: dann gilt die Lage des aktiven.
+  const active = ctx.blocks.filter((b) => b.status === 'active')
+  const own = active.find((b) => b.sessions.some((s) => s.id === ctx.session.id))
+  const reducedWeek = (b: StoredTrainingBlock) => {
+    const w = blockWeek(b, ctx.today)
+    return typeof w === 'number' && b.sessions.some((s) => !s.removed && s.note === 'reduced' && sessionInWeek(s, w, b.weeks))
+  }
+  if (ctx.session.note === 'reduced' || (!own && active.some(reducedWeek))) out.push('deload')
   const today = dayNum(ctx.today)
   if (ctx.blocks.some((b) => b.completions.some((c) => c.pain && dayNum(c.day) <= today && today - dayNum(c.day) <= 14))) out.push('pain')
   const days = [today, ...ctx.recent.map((r) => dayNum(r.day))]
   if (days.some((d, i) => i > 0 && days[i - 1] - d > PROGRESSION_MAX_GAP_DAYS)) out.push('pause')
-  const block = ctx.blocks.find((b) => b.status === 'active' && b.sessions.some((s) => s.id === ctx.session.id))
-  if (block) {
-    const r = reviewFeedback(block, ctx.today)
-    if (r.suggestedPct != null && r.suggestedPct < 0) out.push('feedback_down')
-  }
+  const down = (b: StoredTrainingBlock) => (reviewFeedback(b, ctx.today).suggestedPct ?? 0) < 0
+  if ((own ? [own] : active).some(down)) out.push('feedback_down')
   return out
 }
 
@@ -98,29 +103,34 @@ export interface DoubleState {
   top: number
 }
 
-/** Obere Zahl einer Wiederholungs-SPANNE («6–8» → 8); ein einzelnes Ziel ist keine Spanne. */
-export function rangeTopOf(planned: string | null | undefined): number | null {
+/** Wiederholungs-SPANNE («6–8» → 6 und 8); ein einzelnes Ziel ist keine. */
+export function rangeOf(planned: string | null | undefined): [number, number] | null {
   const m = planned?.match(/^\s*(\d+)\s*[–-]\s*(\d+)/)
-  return m && Number(m[2]) > Number(m[1]) && targetRepsOf(planned) === Number(m[2]) ? Number(m[2]) : null
+  return m && Number(m[2]) > Number(m[1]) && targetRepsOf(planned) === Number(m[2]) ? [Number(m[1]), Number(m[2])] : null
 }
 
 /**
  * Doppelte Progression: zählt nur die jüngste Einheit und nur gerade
- * Arbeitssätze mit derselben Last. Ohne Spanne, ohne Last, mit gemischten
- * Lasten oder nach einer Entlastungseinheit sagt die Regel nichts.
+ * Arbeitssätze mit derselben Last. Sie sagt nichts ohne Spanne, ohne Last, mit
+ * gemischten Lasten, nach einer Entlastungseinheit, unter der Spanne (die Last
+ * war zu schwer) oder wenn damals eine andere Vorgabe galt.
  */
 export function doubleProgression(rule: DoubleProgressionRule, exerciseId: string, blocks: StoredTrainingBlock[], planned: { reps: string | null | undefined; sets: number | null }): DoubleState | null {
-  const top = rangeTopOf(planned.reps)
-  if (top == null) return null
+  const range = rangeOf(planned.reps)
+  if (!range) return null
+  const [bottom, top] = range
   const latest = blocks
-    .flatMap((b) => b.completions.map((c) => ({ day: c.day, reduced: b.sessions.find((s) => s.id === c.sessionId)?.note === 'reduced', work: (c.sets ?? []).filter((s: SetLogEntry) => s.exerciseId === exerciseId && s.kind !== 'warmup' && s.reps != null) })))
+    .flatMap((b) => b.completions.map((c) => ({ day: c.day, session: b.sessions.find((s) => s.id === c.sessionId), work: (c.sets ?? []).filter((s: SetLogEntry) => s.exerciseId === exerciseId && s.kind !== 'warmup' && s.reps != null) })))
     .filter((x) => x.work.length > 0)
     .sort((a, z) => z.day.localeCompare(a.day))[0]
-  if (!latest || latest.reduced) return null
+  if (!latest?.session || latest.session.note === 'reduced') return null
+  const then = latest.session.blocks.find((p) => p.type === 'library_exercise' && p.exerciseId === exerciseId)
+  if (then?.type !== 'library_exercise' || rangeOf(then.reps)?.join() !== range.join()) return null
   const kg = latest.work[0].weightKg
   if (kg == null || kg <= 0 || latest.work.some((s) => s.kind === 'drop' || s.weightKg !== kg)) return null
   const sets = [...latest.work].sort((a, z) => a.set - z.set)
   const reps = sets.map((s) => s.reps as number)
+  if (reps.some((n) => n < bottom)) return null
   const full = reps.every((n) => n >= top) && reps.length >= (planned.sets ?? 1)
   const state = !full ? 'hold' : sets.some((s) => s.rir != null && s.rir < rule.minReserve) ? 'close' : sets.some((s) => s.rir == null) ? 'reserve' : 'raise'
   return { state, day: latest.day, reps, weightKg: kg, top }
@@ -153,10 +163,14 @@ export function loadHint(ctx: {
 }): LoadHint | null {
   const { rules, mode, today, session, blocks } = ctx
   if (ctx.minor) return progressionVisible(rules.youth, mode) ? { kind: 'youth' } : null
-  const free = (recent: { day: string }[]) => progressionBlockers({ today, session, blocks, recent }).length === 0
+  // Danach frei trainiert oder in einer Entlastungseinheit gezählt: diese Zahlen sagen nichts über die heutige Last.
+  const reducedOn = (day: string) => blocks.some((b) => b.completions.some((c) => c.day === day && (c.sets ?? []).some((s) => s.exerciseId === ctx.exerciseId) && b.sessions.find((s) => s.id === c.sessionId)?.note === 'reduced'))
+  const free = (recent: { day: string }[]) =>
+    !(ctx.lastDay != null && recent.length > 0 && ctx.lastDay > recent[0].day) && !recent.some((r) => reducedOn(r.day)) && progressionBlockers({ today, session, blocks, recent }).length === 0
   const d = ctx.hasReserve && progressionVisible(rules.double, mode) ? doubleProgression(rules.double, ctx.exerciseId, blocks, ctx.planned) : null
-  const double: LoadHint | null = d && !(ctx.lastDay != null && ctx.lastDay > d.day) && free([d]) ? { kind: 'double', rule: rules.double, ...d } : null
-  if (d?.state === 'raise' && double) return double
+  const double: LoadHint | null = d && free([d]) ? { kind: 'double', rule: rules.double, ...d } : null
+  // Ohne Reserve am oberen Ende geht «bleib bei dieser Last» vor.
+  if (double && (d?.state === 'raise' || d?.state === 'close')) return double
   if (progressionVisible(rules.twoForTwo, mode)) {
     const target = targetRepsOf(ctx.planned.reps)
     const recent = recentLastSets(ctx.exerciseId, blocks, rules.twoForTwo.consecutiveSessions)

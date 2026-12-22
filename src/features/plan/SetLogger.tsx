@@ -20,6 +20,7 @@ import { SetStage } from '@/features/workout/SetStage'
 import { announce, cueCount, cueDone } from '@/lib/workoutCues'
 import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { loadHintOf } from '@/features/plan/startFlow'
+import { planMode } from '@/domain/planMode'
 import { localDay } from '@/domain/diary'
 import { applyFormat, carryFormat, clearFormat, copyRow } from '@/domain/setFormats'
 import { RepTotalLine, SetFormatPicker } from '@/features/plan/SetFormatPicker'
@@ -211,7 +212,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   initial?: SetLoggerState | null
   /** Kamera gleich öffnen (Schnellstart «Kamera»). */
   autoCamera?: boolean
-  /** Unter 18: statt eines Steigerungshinweises «Technik vor Last». */
+  /** Unter 18: statt eines Steigerungshinweises «Technik vor Last»; in der Vorschau geht das Vollbild nicht von selbst auf, dort stünde der Satz nicht. */
   minor?: boolean
   /** Laufzeit der Einheit (oben in Vollbild und Pause). */
   elapsedS?: number | null
@@ -229,7 +230,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const [restTotal, setRestTotal] = useState(initial?.restTotal ?? 0)
   const [now, setNow] = useState(() => Date.now())
   const [camera, setCamera] = useState(autoCamera)
-  const [stage, setStage] = useState(initial?.stage ?? startStage)
+  const [stage, setStage] = useState(initial?.stage ?? (startStage && !(minor && planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview')))
   const swipeX = useRef<number | null>(null)
   const [menu, setMenu] = useState<{ i: number; n: number } | null>(null)
   const [undo, setUndo] = useState<{ i: number; n: number; row: Row } | null>(null)
@@ -365,7 +366,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   /** Hinweis am Satz, dem die Zählangabe fehlt: nach dem Haken, nicht schon vorher. */
   const missingText = (i: number, n: number): string | null => {
     const row = rows[i]?.[n]
-    if (!row || row.was || !(row.lapsed || row.short)) return null
+    if (!row || row.was || !(row.lapsed || row.short) || invalidSetFields(row.values).length > 0) return null
     const need = missingCount(countFields(i), row.values)
     return need.length > 0 ? t('setlog.missing', { field: need.map((f) => t(`setlog.f.${f}`)).join(' / ') }) : null
   }
@@ -800,7 +801,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                     ) : null,
                     missingText(i, n) ? (
                       <tr key={`${n}-missing`}>
-                        <td colSpan={fields.length + 2} role={focus?.i === i && focus.n === n ? undefined : 'alert'} className="pb-1 text-[12px] text-warning" data-testid={`setlog-missing-${i}-${n}`}>{missingText(i, n)}</td>
+                        <td colSpan={fields.length + 2} className="pb-1 text-[12px] text-warning" data-testid={`setlog-missing-${i}-${n}`}><p role={focus?.i === i && focus.n === n ? undefined : 'alert'}>{missingText(i, n)}</p></td>
                       </tr>
                     ) : null,
                     menu?.i === i && menu.n === n ? (

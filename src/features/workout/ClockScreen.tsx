@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Pause, Play, RotateCcw, SkipForward, X } from 'lucide-react'
-import { CLOCK_LIMITS, CLOCK_PRESETS, clockAt, clockCues, clockPhases, countsUp, formatClock, isTapped, normalizeClock, parseSteps, tapProgress, totalRounds, type ClockSpec, type ClockState } from '@/domain/workoutClock'
+import { CLOCK_LIMITS, CLOCK_PRESETS, clockAt, clockCues, clockPhases, countsUp, formatClock, isTapped, legTimes, normalizeClock, parseSteps, tapProgress, totalRounds, type ClockSpec, type ClockState } from '@/domain/workoutClock'
 import { workoutElapsedS } from '@/domain/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { safeBack } from '@/domain/sessionStart'
@@ -15,6 +15,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { announce, cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
 import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
+import { DecimalInput } from '@/components/ui/DecimalInput'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { useWorkoutSession } from './useWorkoutSession'
 import { WorkoutConflict } from './WorkoutConflict'
@@ -51,6 +52,8 @@ interface ClockData extends ClockLog {
   /** Ältere Zwischenstände: angetippte AMRAP-Runden (heute `taps`). */
   amrapRounds?: number
   punches: number[]
+  /** Laufzeit der Uhr bei jedem Tipp (Lauf und Station im Wechsel). */
+  splits?: number[]
   /** Übersprungene Zeit in ms: gehört nicht zur Trainingsdauer. */
   skipMs?: number
   /** Zuletzt gesehene Phase, und ob dazwischen Phasen ungesehen abliefen. */
@@ -190,7 +193,24 @@ export function ClockScreen() {
     patchData({ skipMs: (data?.skipMs ?? 0) - ms })
     run.rewind(ms)
   }
+  const legNote = (() => {
+    if (!active?.legs || !data?.splits?.length) return null
+    const legs = legTimes(data.splits, active.prepS)
+    // Viele Runden sprengen die Notiz: dann die Summe je Art.
+    const show = (list: number[]) => (active.rounds > 6 ? `Σ ${formatClock(Math.round(list.reduce((a, b) => a + b, 0)))}` : list.map((x) => formatClock(Math.round(x))).join(', '))
+    return [t('workout.clock.note.run', { times: show(legs.run) }), legs.station.length > 0 ? t('workout.clock.note.station', { times: show(legs.station) }) : null].filter(Boolean).join(' · ')
+  })()
+  const tap = () => {
+    if (!active) return
+    patchData({ taps: taps + 1, ...(active.legs ? { splits: [...(data?.splits ?? []), elapsed] } : {}) })
+    if (tapProgress(active, taps + 1).finished) {
+      run.pause()
+      setFinishing(true)
+    }
+  }
+  const untap = () => patchData({ taps: taps - 1, ...(data?.splits ? { splits: data.splits.slice(0, taps - 1) } : {}) })
   const autoNote = !active ? '' : [
+    legNote,
     active.steps ? t(active.sides === 'each' ? 'workout.clock.note.stepsEach' : 'workout.clock.note.steps', { steps: active.steps.join('-') }) : null,
     // «Auf Zeit»: die Zeit ist nur dann das Ergebnis, wenn alles geschafft ist; das Tagebuch kennt nur ganze Minuten.
     active.kind === 'forTime' && tapProgress(active, taps).finished ? t('workout.clock.note.time', { time: formatClock(Math.floor(Math.max(0, Math.min(elapsed, state?.totalS ?? elapsed) - active.prepS))) }) : null,
@@ -232,7 +252,7 @@ export function ClockScreen() {
   // --- Einstellen ---------------------------------------------------------------
   if (!run.workout) {
     // Leiter: ohne Stufen und ohne Angabe zur Seite wäre die Summe zweideutig.
-    const ready = spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
+    const ready = spec.legs ? (spec.metres ?? 0) <= 10_000 : spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
     const total = clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
     const num = (k: keyof typeof CLOCK_LIMITS, label: string, seconds: boolean) => (
       <label className="block text-[13px]">
@@ -273,7 +293,13 @@ export function ClockScreen() {
           {spec.blocks != null && num('blockRestS', t('workout.clock.blockRest'), true)}
           {num('warnS', t('workout.clock.warn'), false)}
           {spec.kind === 'intervals' && num('cooldownS', t('workout.clock.cooldown'), true)}
-          {isTapped(spec.kind) && (
+          {spec.legs && (
+            <label className="block text-[13px]">
+              <span className="label-tag">{t('workout.clock.runMetres')}</span>
+              <DecimalInput value={spec.metres ?? null} onValue={(x) => setSpec((s) => ({ ...s, metres: x == null ? undefined : Math.round(x) }))} min={0} max={10000} step={100} data-testid="clock-metres" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
+            </label>
+          )}
+          {isTapped(spec.kind) && !spec.legs && (
             <label className="col-span-2 block text-[13px]">
               <span className="label-tag">{t(spec.kind === 'ladder' ? 'workout.clock.steps' : 'workout.clock.stations')}</span>
               <input value={stepsText} inputMode="text" maxLength={80} placeholder="5, 7, 8" onChange={(e) => setStepsText(e.target.value)} data-testid="clock-steps" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
@@ -374,9 +400,9 @@ export function ClockScreen() {
       <div className={cn('mt-2 grid shrink-0 grid-cols-2 gap-2.5', STAGE_COL, LAND_HIDE)}>
         {tapped && active && progress && !state?.done && state?.phase?.kind !== 'prep' && (
           <div className="col-span-2 flex gap-2.5">
-            {taps > 0 && <button type="button" onClick={() => patchData({ taps: taps - 1 })} aria-label={t('workout.clock.untap')} data-testid="clock-untap" className="kt-chip min-h-16 w-16 text-[22px] font-semibold text-ink">−1</button>}
-            <button type="button" disabled={progress.finished} onClick={() => { patchData({ taps: taps + 1 }); if (tapProgress(active, taps + 1).finished) { run.pause(); setFinishing(true) } }} data-testid={active.kind === 'amrap' && !active.steps ? 'clock-amrap-round' : 'clock-tap'} className="kt-chip min-h-16 flex-1 text-[18px] font-semibold text-ink disabled:opacity-45">
-              {active.steps ? t(active.kind === 'ladder' ? 'workout.clock.tapStep' : 'workout.clock.tapStation') : t('workout.clock.amrapTap', { n: progress.rounds })}
+            {taps > 0 && <button type="button" onClick={untap} aria-label={t('workout.clock.untap')} data-testid="clock-untap" className="kt-chip min-h-16 w-16 text-[22px] font-semibold text-ink">−1</button>}
+            <button type="button" disabled={progress.finished} onClick={tap} data-testid={active.kind === 'amrap' && !active.steps ? 'clock-amrap-round' : 'clock-tap'} className="kt-chip min-h-16 flex-1 text-[18px] font-semibold text-ink disabled:opacity-45">
+              {active.legs ? t(progress.station === 0 ? 'workout.clock.tapRun' : 'workout.clock.tapStation') : active.steps ? t(active.kind === 'ladder' ? 'workout.clock.tapStep' : 'workout.clock.tapStation') : t('workout.clock.amrapTap', { n: progress.rounds })}
             </button>
           </div>
         )}
@@ -407,7 +433,7 @@ export function ClockScreen() {
         <FinishSheet
           title={run.workout.title}
           stats={[{ label: t('stage.duration'), value: formatClock(trainedS), testId: 'finish-stat-duration' }, ...(punches > 0 ? [{ label: t('stage.punches'), value: String(punches) }] : [])]}
-          fields={RESULT_FIELDS[active.kind]}
+          fields={active.legs ? ['rounds', 'distanceM'] : RESULT_FIELDS[active.kind]}
           initial={prefill ?? { rounds: roundsDone }}
           // «Gemessen» nur, was die Uhr oder ein Tipp wirklich belegt.
           measured={data?.unseen && !tapped ? [] : ['rounds']}

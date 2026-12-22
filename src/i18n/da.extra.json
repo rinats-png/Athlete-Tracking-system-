@@ -4521,7 +4521,8 @@
       "fits": "Dine tilbagemeldinger ({{n}}) siger: passende. Intet forslag nødvendigt.",
       "too_easy": "Dine tilbagemeldinger ({{n}}) siger: lidt let. Forslag: lidt hårdere.",
       "too_hard": "Dine tilbagemeldinger ({{n}}) siger: lidt hårdt. Forslag: lidt lettere.",
-      "pain": "Du har meldt smerter. Øgninger er spærret; forslag: lidt lettere. Ved vedvarende gener, kontakt læge."
+      "pain": "Du har meldt smerter. Øgninger er spærret; forslag: lidt lettere. Ved vedvarende gener, kontakt læge.",
+      "easy_minor": "Din feedback ({{n}}) siger: ret let. Under 18 foreslår appen ikke en øgning. Tal med den fagperson, der følger din træning."
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
@@ -4600,17 +4601,17 @@
       "source": "2-for-2-reglen, NSCA (Haff & Triplett 2016). Endnu ikke fagligt gennemgået."
     },
     "double": {
-      "title": "Forhåndsvisning · ikke kontrolleret: først gentagelser, så belastning",
-      "raise": "Sidste gang {{reps}} med {{kg}} kg: hvert sæt i toppen af intervallet ({{target}}) og mindst {{rir}} gentagelser i reserve. Var teknikken ren, kan du overveje et lille trin op i belastning. Hvor meget bestemmer du.",
-      "hold": "Sidste gang {{reps}} med {{kg}} kg. Bliv på denne belastning, indtil alle planlagte sæt når {{target}} gentagelser.",
-      "close": "Sidste gang {{reps}} med {{kg}} kg: toppen af intervallet er nået, men med færre end {{rir}} gentagelser i reserve. Bliv på denne belastning lidt endnu.",
+      "title": "Forhåndsvisning · ikke gennemgået: først gentagelser, så vægt",
+      "raise": "Sidste gang {{reps}} med {{kg}} kg: hvert sæt i toppen af intervallet ({{target}}) og mindst {{rir}} gentagelser i reserve. Var teknikken ren, kan du overveje et lille trin op i vægt. Hvor meget bestemmer du.",
+      "hold": "Sidste gang {{reps}} med {{kg}} kg. Bliv ved denne vægt, indtil alle planlagte sæt når {{target}} gentagelser.",
+      "close": "Sidste gang {{reps}} med {{kg}} kg: toppen af intervallet er nået, men med færre end {{rir}} gentagelser i reserve. Bliv ved denne vægt lidt endnu.",
       "reserve": "Sidste gang {{reps}} med {{kg}} kg: toppen af intervallet er nået. Notér i dag under RIR, hvor mange flere gentagelser der havde været mulige i hvert sæt. Først da kan næste trin vurderes. Tallet er et skøn.",
-      "source": "Vores egen praksisregel, endnu ikke kontrolleret af en fagperson. Se også: Larsen m.fl. 2021, Plotkin m.fl. 2022."
+      "source": "Vores egen praksisregel: ingen kilde har afprøvet den, og den er endnu ikke fagligt gennemgået. Beslægtet: Larsen m.fl. 2021, Plotkin m.fl. 2022."
     },
     "youth": {
-      "title": "Først teknikken, så mere belastning",
-      "why": "Børn og unge styrketræner kun under opsyn af en kvalificeret voksen fagperson. Belastningen øges først, når fagpersonen har set din teknik, aldrig alene ud fra tal eller alder.",
-      "source": "Forhåndsvisning, endnu ikke kontrolleret af en fagperson. Se også: Chaabene m.fl. 2025."
+      "title": "Først teknikken, så mere vægt",
+      "why": "Børn og unge styrketræner kun under opsyn af en kvalificeret voksen fagperson. Vægten øges først, når fagpersonen vurderer, at din teknik er sikker, aldrig alene ud fra tal eller alder.",
+      "source": "Forhåndsvisning, endnu ikke fagligt gennemgået. Se også: Chaabene m.fl. 2025."
     },
     "superset": "Supersæt {{letter}}",
     "gear": "Hvad har du her?",
@@ -5106,7 +5107,8 @@
         "box_bursts": "Boksning: korte serier",
         "kick_bursts": "Spark: korte serier",
         "boxing_olympic": "Olympisk boksning",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Løb + station"
       },
       "work": "Arbejde (sek)",
       "total": "Samlet tid (sek)",
@@ -5150,7 +5152,8 @@
         "kick_bursts": "Seks sekunders spark, ti sekunders pause. Studiet begyndte med tre blokke.",
         "rules": "Kamptid efter reglerne ({{name}}).",
         "own": "Neutral indstilling. Sæt runder, kamptid og pause efter dit regelsæt.",
-        "practice": "Almindeligt praksisformat, ikke fra et studie."
+        "practice": "Almindeligt praksisformat, ikke fra et studie.",
+        "run_station": "Løb og en station på skift, ét tryk pr. del. Vejen imellem tæller med i næste del. Vores egen variant, kan ikke sammenlignes med en konkurrence."
       },
       "source": "Kilde: {{name}} · endnu ikke fagligt godkendt",
       "cap": "Højst (sek.)",
@@ -5185,7 +5188,9 @@
       "note": {
         "steps": "Rækkefølge {{steps}}",
         "stepsEach": "Rækkefølge {{steps}} pr. side",
-        "time": "Tid {{time}}"
+        "time": "Tid {{time}}",
+        "run": "Løb {{times}}",
+        "station": "Station {{times}}"
       },
       "fight": {
         "title": "Side, makker, aktioner",
@@ -5205,7 +5210,9 @@
         "less": "Én aktion mindre",
         "total": "Aktioner: {{n}}",
         "count": "Tæl gyldige aktioner"
-      }
+      },
+      "tapRun": "Løb færdigt",
+      "runMetres": "Løbedistance pr. runde (m)"
     },
     "punch": {
       "enable": "Tæl slag (mikrofon, forhåndsvisning)",

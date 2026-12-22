@@ -4521,7 +4521,8 @@
       "fits": "Je feedback ({{n}}) zegt: passend. Geen voorstel nodig.",
       "too_easy": "Je feedback ({{n}}) zegt: eerder licht. Voorstel: iets zwaarder.",
       "too_hard": "Je feedback ({{n}}) zegt: eerder zwaar. Voorstel: iets lichter.",
-      "pain": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd; voorstel: iets lichter. Bij aanhoudende klachten een arts raadplegen."
+      "pain": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd; voorstel: iets lichter. Bij aanhoudende klachten een arts raadplegen.",
+      "easy_minor": "Je feedback ({{n}}) zegt: eerder licht. Onder de 18 stelt de app geen verhoging voor. Bespreek het met de deskundige die je training begeleidt."
     },
     "useSuggestion": "Voorstel bekijken ({{pct}} %)",
     "manual": "Eigen wens",
@@ -4600,17 +4601,17 @@
       "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Nog niet inhoudelijk gecontroleerd."
     },
     "double": {
-      "title": "Voorbeeld · niet gecontroleerd: eerst herhalingen, dan gewicht",
-      "raise": "Vorige keer {{reps}} met {{kg}} kg: elke set aan de bovenkant ({{target}}) en minstens {{rir}} herhalingen over. Was je techniek goed, dan kun je een kleine stap meer gewicht overwegen. Hoeveel, bepaal je zelf.",
+      "title": "Voorbeeld · ongecontroleerd: eerst herhalingen, dan gewicht",
+      "raise": "Vorige keer {{reps}} met {{kg}} kg: elke set aan de bovenkant van het bereik ({{target}}) en minstens {{rir}} herhalingen over. Was je techniek goed, dan kun je een kleine stap meer gewicht overwegen. Hoeveel, bepaal je zelf.",
       "hold": "Vorige keer {{reps}} met {{kg}} kg. Blijf bij dit gewicht tot alle geplande sets {{target}} herhalingen halen.",
-      "close": "Vorige keer {{reps}} met {{kg}} kg: bovenkant gehaald, maar met minder dan {{rir}} herhalingen over. Blijf voorlopig bij dit gewicht.",
-      "reserve": "Vorige keer {{reps}} met {{kg}} kg: bovenkant gehaald. Vul vandaag bij RIR in hoeveel herhalingen er per set nog mogelijk waren geweest. Pas dan is de volgende stap te beoordelen. Het getal is een schatting.",
-      "source": "Eigen praktijkregel, nog niet door een deskundige gecontroleerd. Zie ook: Larsen e.a. 2021, Plotkin e.a. 2022."
+      "close": "Vorige keer {{reps}} met {{kg}} kg: bovenkant van het bereik gehaald, maar met minder dan {{rir}} herhalingen over. Blijf voorlopig bij dit gewicht.",
+      "reserve": "Vorige keer {{reps}} met {{kg}} kg: bovenkant van het bereik gehaald. Vul vandaag bij RIR in hoeveel herhalingen er per set nog mogelijk waren geweest. Pas dan is de volgende stap te beoordelen. Het getal is een schatting.",
+      "source": "Eigen praktijkregel: geen bron heeft hem getoetst en inhoudelijke controle volgt nog. Verwant: Larsen e.a. 2021, Plotkin e.a. 2022."
     },
     "youth": {
       "title": "Eerst de techniek, dan meer gewicht",
-      "why": "Kinderen en jongeren doen alleen aan krachttraining onder toezicht van een gekwalificeerde volwassen deskundige. Meer gewicht komt pas als die deskundige je techniek heeft gezien, nooit alleen op basis van getallen of leeftijd.",
-      "source": "Voorbeeld, nog niet door een deskundige gecontroleerd. Zie ook: Chaabene e.a. 2025."
+      "why": "Kinderen en jongeren doen alleen aan krachttraining onder toezicht van een gekwalificeerde volwassen deskundige. Meer gewicht komt pas als die deskundige je techniek veilig vindt, nooit alleen op basis van getallen of leeftijd.",
+      "source": "Voorbeeld, nog niet inhoudelijk gecontroleerd. Zie ook: Chaabene e.a. 2025."
     },
     "superset": "Superset {{letter}}",
     "gear": "Wat heb je hier?",
@@ -5106,7 +5107,8 @@
         "box_bursts": "Boksen: korte series",
         "kick_bursts": "Trappen: korte series",
         "boxing_olympic": "Olympisch boksen",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Lopen + station"
       },
       "work": "Werk (sec)",
       "total": "Totale tijd (sec)",
@@ -5150,7 +5152,8 @@
         "kick_bursts": "Zes seconden trappen, tien seconden rust. Het onderzoek begon met drie blokken.",
         "rules": "Partijduur volgens het reglement ({{name}}).",
         "own": "Neutrale voorinstelling. Stel rondes, wedstrijdtijd en rust in volgens jouw reglement.",
-        "practice": "Gangbaar praktijkformat, niet uit een onderzoek."
+        "practice": "Gangbaar praktijkformat, niet uit een onderzoek.",
+        "run_station": "Lopen en een station afwisselend, één tik per deel. De weg ertussen telt bij het volgende deel. Eigen variant, niet te vergelijken met een wedstrijd."
       },
       "source": "Bron: {{name}} · nog niet vakkundig vrijgegeven",
       "cap": "Hoogstens (sec)",
@@ -5185,7 +5188,9 @@
       "note": {
         "steps": "Reeks {{steps}}",
         "stepsEach": "Reeks {{steps}} per kant",
-        "time": "Tijd {{time}}"
+        "time": "Tijd {{time}}",
+        "run": "Loop {{times}}",
+        "station": "Station {{times}}"
       },
       "fight": {
         "title": "Kant, partner, acties",
@@ -5205,7 +5210,9 @@
         "less": "Eén actie minder",
         "total": "Acties: {{n}}",
         "count": "Geldige acties tellen"
-      }
+      },
+      "tapRun": "Loop klaar",
+      "runMetres": "Loopafstand per ronde (m)"
     },
     "punch": {
       "enable": "Stoten tellen (microfoon, preview)",

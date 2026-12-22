@@ -1,3 +1,4 @@
+import type { SheetHint } from '@/features/plan/startFlow'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Play, X } from 'lucide-react'
@@ -59,7 +60,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
   /** Kraft: je Übung des (ersten) Kraftblocks. */
   parts?: SheetPart[]
   /** Kraft: Progressionshinweis je Position (nur, wo die Regel ihn zeigt). */
-  progression?: Record<number, 'double' | 'progression'>
+  progression?: Record<number, SheetHint>
   /** Lauf: Vorbelegung. */
   run?: RunSheetValues
   paceOffers?: PaceOffers
@@ -134,7 +135,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                   {invalidOf(p).length > 0 && <p role="alert" className="mt-2 text-[12px] text-warning" data-testid={`start-sheet-invalid-${p.part}`}>{invalidOf(p).join(' ')}</p>}
                   {progression?.[p.part] && (
                     <p className="mt-2 text-[12px] text-accent-text" data-testid={`start-sheet-progression-${p.part}`}>
-                      {t(`setlog.${progression[p.part]}.title`)} · <span className="text-ink-muted">{t(`setlog.${progression[p.part]}.source`)}</span>
+                      {t(`setlog.${progression[p.part]}.title`)}{progression[p.part] === 'youth' && `. ${t('setlog.youth.why')}`} · <span className="text-ink-muted">{t(`setlog.${progression[p.part]}.source`)}</span>
                     </p>
                   )}
                 </li>

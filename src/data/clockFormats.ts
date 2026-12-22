@@ -45,6 +45,8 @@ export const CLOCK_FORMATS: readonly ClockFormat[] = [
   { id: 'blocks_30_15', group: 'intervals', spec: iv(30, 15, 10, { blocks: 1, blockRestS: 180 }), basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },
   { id: 'sprints_30m', group: 'intervals', spec: iv(30, 20, 6, { openWork: true, metres: 30, warnS: 0 }), basis: 'study', source: { label: 'Thurlow 2023', url: pubmed(37222864) }, evidence: 'LOW', status: 'unreviewed' },
   { id: 'for_time', group: 'circuit', spec: { kind: 'forTime', workS: 1200, restS: 0, rounds: 3, warnS: 10, prepS: 10 }, basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },
+  // Eigene Variante: der gelesene Versuch zu Lauf und Stationen (Brandt 2025) belegt weder eine Dosis noch eine Trainingswirkung.
+  { id: 'run_station', group: 'circuit', spec: { kind: 'forTime', workS: 1800, restS: 0, rounds: 3, warnS: 10, prepS: 10, legs: true, metres: 400 }, basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },
   { id: 'ladder', group: 'circuit', spec: { kind: 'ladder', workS: 1200, restS: 0, rounds: 1, warnS: 10, prepS: 10, steps: [2, 4, 6, 8, 6, 4, 2] }, basis: 'practice', source: null, evidence: 'NONE', status: 'unreviewed' },
   // Kampfzeiten nur aus Regelwerken, deren Fundstelle das Lesen nicht untersagt (docs/training/).
   { id: 'boxing_olympic', group: 'combat', spec: bout(3, 180, 60), basis: 'rules', source: { label: 'World Boxing, 2024', url: 'https://boksing.no/media/vzifckvx/world-boxing-competition-rules-feb-2024-v3-9-clean.pdf' }, evidence: 'NONE', status: 'unreviewed' },

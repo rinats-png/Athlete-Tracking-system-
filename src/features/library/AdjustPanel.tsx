@@ -7,6 +7,7 @@ import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
 import { useLibrary } from './useLibrary'
 import { localDay } from '@/domain/diary'
+import { isMinor } from '@/domain/minor'
 
 /**
  * «Training anpassen» für Bibliothekspläne: ein Vorschlag aus den
@@ -16,10 +17,10 @@ import { localDay } from '@/domain/diary'
  */
 export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
-  const { saveTrainingBlock } = useAppData()
+  const { data, saveTrainingBlock } = useAppData()
   const { index } = useLibrary()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today), [block, today])
+  const review = useMemo(() => reviewFeedback(block, today, isMinor(data.profile.birthDate, today)), [block, today, data.profile.birthDate])
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
   const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today) : null), [pct, index, block, today])

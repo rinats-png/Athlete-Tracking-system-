@@ -4521,7 +4521,8 @@
       "fits": "Deine Rückmeldungen ({{n}}) sagen: passt. Kein Vorschlag nötig.",
       "too_easy": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. Vorschlag: etwas schwerer.",
       "too_hard": "Deine Rückmeldungen ({{n}}) sagen: eher schwer. Vorschlag: etwas leichter.",
-      "pain": "Du hast Schmerzen gemeldet. Steigerungen sind gesperrt; Vorschlag: etwas leichter. Bei anhaltenden Beschwerden ärztlich abklären."
+      "pain": "Du hast Schmerzen gemeldet. Steigerungen sind gesperrt; Vorschlag: etwas leichter. Bei anhaltenden Beschwerden ärztlich abklären.",
+      "easy_minor": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. Unter 18 schlägt die App keine Steigerung vor. Besprich sie mit der Fachperson, die dich beim Training betreut."
     },
     "useSuggestion": "Vorschlag ansehen ({{pct}} %)",
     "manual": "Eigener Wunsch",
@@ -4605,11 +4606,11 @@
       "hold": "Letztes Mal {{reps}} mit {{kg}} kg. Bleib bei dieser Last, bis alle geplanten Sätze {{target}} Wiederholungen erreichen.",
       "close": "Letztes Mal {{reps}} mit {{kg}} kg: oberes Ende erreicht, aber mit weniger als {{rir}} Wiederholungen in Reserve. Bleib noch bei dieser Last.",
       "reserve": "Letztes Mal {{reps}} mit {{kg}} kg: oberes Ende erreicht. Trag heute unter RIR ein, wie viele Wiederholungen je Satz noch möglich gewesen wären. Erst dann lässt sich der nächste Schritt einordnen. Die Zahl ist eine Schätzung.",
-      "source": "Eigene Praxisregel, fachlich noch nicht geprüft. Dazu: Larsen u. a. 2021, Plotkin u. a. 2022."
+      "source": "Eigene Praxisregel: Keine Quelle hat sie geprüft, eine fachliche Prüfung steht aus. Verwandt: Larsen u. a. 2021, Plotkin u. a. 2022."
     },
     "youth": {
       "title": "Zuerst die Technik, dann mehr Last",
-      "why": "Kinder und Jugendliche trainieren Kraft nur unter Aufsicht einer qualifizierten erwachsenen Fachperson. Mehr Last kommt erst, wenn die Fachperson deine Technik gesehen hat, nie allein nach Zahlen oder Alter.",
+      "why": "Kinder und Jugendliche trainieren Kraft nur unter Aufsicht einer qualifizierten erwachsenen Fachperson. Mehr Last kommt erst, wenn die Fachperson deine Technik für sicher hält, nie allein nach Zahlen oder Alter.",
       "source": "Vorschau, fachlich noch nicht geprüft. Dazu: Chaabene u. a. 2025."
     },
     "superset": "Supersatz {{letter}}",
@@ -5106,7 +5107,8 @@
         "box_bursts": "Boxen: Kurzserien",
         "kick_bursts": "Tritte: Kurzserien",
         "boxing_olympic": "Boxen olympisch",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Lauf + Station"
       },
       "work": "Arbeit (Sek.)",
       "total": "Gesamtzeit (Sek.)",
@@ -5150,7 +5152,8 @@
         "kick_bursts": "Sechs Sekunden Tritte, zehn Sekunden Pause. Der Versuch begann mit drei Blöcken.",
         "rules": "Kampfzeit nach dem Regelwerk ({{name}}).",
         "own": "Neutral voreingestellt. Stell Runden, Kampfzeit und Pause nach deinem Regelwerk ein.",
-        "practice": "Übliches Praxisformat, nicht aus einer Studie."
+        "practice": "Übliches Praxisformat, nicht aus einer Studie.",
+        "run_station": "Laufen und eine Station im Wechsel, je Abschnitt ein Tipp. Der Weg zählt zum nächsten Abschnitt. Eigene Variante, kein Wettkampfvergleich."
       },
       "source": "Quelle: {{name}} · fachlich noch nicht freigegeben",
       "cap": "Höchstens (Sek.)",
@@ -5185,7 +5188,9 @@
       "note": {
         "steps": "Folge {{steps}}",
         "stepsEach": "Folge {{steps}} je Seite",
-        "time": "Zeit {{time}}"
+        "time": "Zeit {{time}}",
+        "run": "Lauf {{times}}",
+        "station": "Station {{times}}"
       },
       "fight": {
         "title": "Seite, Partner, Aktionen",
@@ -5205,7 +5210,9 @@
         "less": "Eine Aktion weniger",
         "total": "Aktionen: {{n}}",
         "count": "Gültige Aktionen zählen"
-      }
+      },
+      "tapRun": "Lauf fertig",
+      "runMetres": "Laufstrecke je Runde (m)"
     },
     "punch": {
       "enable": "Schläge zählen (Mikrofon, Vorschau)",

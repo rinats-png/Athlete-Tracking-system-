@@ -73,19 +73,22 @@ export function sheetParts(session: StoredPlannedSession, plan: StartPlan, ctx: 
   )
 }
 
+export type SheetHint = 'double' | 'progression' | 'youth'
+
 /** Der Hinweis zur Last nach den Regeln dieses Baus (`data/progressionRules.ts`). */
 export const loadHintOf = (ctx: Omit<Parameters<typeof loadHint>[0], 'mode' | 'rules'>): LoadHint | null =>
   loadHint({ ...ctx, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN), rules: { twoForTwo: PROGRESSION_RULES[0], double: DOUBLE_PROGRESSION, youth: YOUTH_TECHNIQUE_FIRST } })
 
-/** Je Position der Hinweis, wenn eine Regel für mehr Last spricht; der Zwischenstand steht erst im Satz-Log. */
-export function sheetProgression(session: StoredPlannedSession, parts: SheetPart[], ctx: { byId: Map<string, LibraryExercise> | null; blocks: StoredTrainingBlock[]; workouts: StoredWorkout[]; today: string; minor: boolean }): Record<number, 'double' | 'progression'> {
-  const out: Record<number, 'double' | 'progression'> = {}
+/** Je Position der Hinweis, wenn eine Regel für mehr Last spricht, unter 18 «Technik vor Last»; der Zwischenstand steht erst im Satz-Log. */
+export function sheetProgression(session: StoredPlannedSession, parts: SheetPart[], ctx: { byId: Map<string, LibraryExercise> | null; blocks: StoredTrainingBlock[]; workouts: StoredWorkout[]; today: string; minor: boolean }): Record<number, SheetHint> {
+  const out: Record<number, SheetHint> = {}
   for (const sp of parts) {
     const p = session.blocks[sp.part]
     if (p.type !== 'library_exercise' || !sp.load) continue
     const ex = ctx.byId?.get(p.exerciseId)
     const hint = loadHintOf({ exerciseId: p.exerciseId, planned: { reps: p.reps, sets: p.sets }, hasReserve: ex != null && setFieldsFor(ex.parameters).includes('rir'), lastDay: lastSetsAnywhere(p.exerciseId, p.name, ctx.blocks, ctx.workouts, catalogKeyOf)?.day ?? null, minor: ctx.minor, today: ctx.today, session, blocks: ctx.blocks })
     if (hint?.kind === 'two_for_two') out[sp.part] = 'progression'
+    else if (hint?.kind === 'youth') out[sp.part] = 'youth'
     else if (hint?.kind === 'double' && hint.state === 'raise') out[sp.part] = 'double'
   }
   return out
