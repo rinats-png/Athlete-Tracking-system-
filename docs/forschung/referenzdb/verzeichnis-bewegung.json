@@ -3273,7 +3273,7 @@
    "personen": 622,
    "messungen_verwertbar": 9952,
    "entscheidung": "verwendet",
-   "grund": "32 publizierte Gruppen, zweimal unabhängig gelesen, nur als eigene Variante. Perzentile unter der Mindestzahl weggelassen.",
+   "grund": "32 publizierte Gruppen, zweimal unabhängig gelesen, nur als eigene Variante. Perzentile unter der Mindestzahl weggelassen. Nur Ablage: In der App ist das ein Beobachtungswert ohne Vergleich mit anderen; bis zum Entscheid des Betreibers nicht anzeigen, auch wenn die Personenzahl reicht.",
    "tests": [
     "shoulder_rom_deg"
    ],
@@ -3378,7 +3378,7 @@
    "personen": 301,
    "messungen_verwertbar": 1204,
    "entscheidung": "verwendet",
-   "grund": "301 Tennis-Jugendliche in vier Gruppen nach Geschlecht und Alter (51 bis 94), passive Rotation je Seite, nur Mittel und Streuung, regionaler und nationaler Kader gemischt. Nur Orientierung ohne Stufe. Mädchen ab 15 Jahren nicht zeigen: Dort sind nur 23 aus dem regionalen Kader gesichert. Das Kraftverhältnis Aussen- zu Innenrotation (zweimal gelesen) wird nicht übernommen: Alter nicht getrennt, Armstellung und Verrechnung der Versuche widersprüchlich beschrieben.",
+   "grund": "301 Tennis-Jugendliche in vier Gruppen nach Geschlecht und Alter (51 bis 94), passive Rotation je Seite, nur Mittel und Streuung, regionaler und nationaler Kader gemischt. Nur Orientierung ohne Stufe. Mädchen ab 15 Jahren nicht zeigen: Dort sind nur 23 aus dem regionalen Kader gesichert. Das Kraftverhältnis Aussen- zu Innenrotation (zweimal gelesen) wird nicht übernommen: Alter nicht getrennt, Armstellung und Verrechnung der Versuche widersprüchlich beschrieben. Nur Ablage: In der App ist das ein Beobachtungswert ohne Vergleich mit anderen; bis zum Entscheid des Betreibers nicht anzeigen, auch wenn die Personenzahl reicht.",
    "tests": [
     "shoulder_rom_deg"
    ],
@@ -3957,7 +3957,7 @@
    "personen": null,
    "messungen_verwertbar": 518,
    "entscheidung": "verwendet",
-   "grund": "7 publizierte Gruppen ab 30 Personen, zweimal unabhängig gelesen, nur als eigene Variante. Quartile nur ab 120 Personen.",
+   "grund": "7 publizierte Gruppen ab 30 Personen, zweimal unabhängig gelesen, nur als eigene Variante. Quartile nur ab 120 Personen. Nur Ablage: In der App ist das ein Beobachtungswert ohne Vergleich mit anderen; bis zum Entscheid des Betreibers nicht anzeigen, auch wenn die Personenzahl reicht.",
    "tests": [
     "y_balance_composite"
    ],

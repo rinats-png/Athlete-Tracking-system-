@@ -144,8 +144,7 @@ nichts eingebaut. Nach den Mindestgrössen des Betreibers zeigbar ([Tabelle](for
 | 56 Übungsvorschläge ([Übersicht](forschung/referenzdb/uebungen/README.md)): 50 Entwürfe mit Quelle für die Ausführung (17 davon nur teilweise), 6 erst nach Prüfung durch einen Judo- oder Ringertrainer | Fachprüfung |
 | Vor dem Einbau dieser Übungen: Warntexte in 8 Sprachen, Namen der neuen Geräte, Platz für Hinweise (auch Schwangerschaft), Aufsicht und Alter | Sitzung App |
 | Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) | Betreiber |
-| Sit-and-Reach: Welche Zahl gilt an der Fusssohle (0 oder 23 cm)? Davon hängen geprüfte Werte von 721 Erwachsenen und von Basketballspielern (13 bis 15 Jahre) ab | Koordination, danach Betreiber |
-| Beweglichkeit und Gleichgewicht sind in der App Beobachtungswerte ohne Vergleich mit anderen. Soll das so bleiben? Betrifft auch Y-Balance und Schulterbeweglichkeit | Betreiber |
+| Sit-and-Reach: Die App fragt nicht, welche Zahl an der Fusssohle steht; ohne das kein Vergleich. Variante beschrieben in [VARIANTE-SIT-AND-REACH.md](forschung/referenzdb/VARIANTE-SIT-AND-REACH.md), braucht eine Migration. Geprüfte Werte von Erwachsenen (Norwegen) und Basketballspielern (13 bis 15 Jahre) warten darauf | spätere Migration (Messvarianten) |
 | Geprüfte Gruppen einbauen; das Feld `publiziert_zeigen` ist mit dem Einbauplan abgestimmt. Y-Balance-Kader: Die Quelle nennt keine Altersgrenzen, nach dem Einbauplan also Quartile ohne Stufe | Sitzung Referenzen, nach Gegenprüfung |
 | Handkraft der Achtjährigen (10.3390/jfmk10010076) wirkt auffällig hoch; bis zur Klärung nicht verwenden | fachliche Prüfung |
 
