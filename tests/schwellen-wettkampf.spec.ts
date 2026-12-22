@@ -105,6 +105,25 @@ test.describe('Brick: der 5-km-Lauf wird nicht nach Vorgaben gefiltert', () => {
   })
 })
 
+/** Zweite Messung am selben Tag, zwei Stunden später. */
+const later = (r: StoredResult): StoredResult => ({ ...r, id: `${r.id}-b`, performedAt: r.performedAt.replace('T10:', 'T12:') })
+
+test.describe('Zwei Simulationen am selben Tag bestätigen einander nicht', () => {
+  test('HYROX-Station: je Kalendertag zählt die letzte', () => {
+    const prior = sleds(180, 180, 180, 180, 180)
+    const slow = sim(0, { sledPush: 215 })
+    const results = [...prior, slow, later(slow)]
+    expect(sledRow(results).verdict).toBe('within_noise')
+    expect(hyroxBreakdown(results)!.resultId).toBe(`${slow.id}-b`)
+    expect(hyroxBreakdown(results)!.confirmation!.resultId).toBe(prior[4].id)
+  })
+
+  test('Reihen der Ermüdungsresistenz: je Kalendertag ein Punkt', () => {
+    const first = combat(-1)
+    expect(durabilityPoints([combat(-20), first, later(first)]).map((p) => p.resultId)).toEqual([combat(-20).id, `${first.id}-b`])
+  })
+})
+
 test.describe('Stationsurteil erst ab sechs Simulationen und nur bei zweien', () => {
   test('eine langsame Simulation: Zahl ohne Urteil', () => {
     const results = sleds(178, 182, 180, 181, 180, 215)

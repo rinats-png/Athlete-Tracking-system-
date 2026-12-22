@@ -1,6 +1,7 @@
 import { HYROX_STATIONS, type HyroxStation } from '@/data/testCatalogRaceSim'
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
 import { assessQuality } from '@/domain/dataQuality'
+import { localDay } from '@/domain/diary'
 import { durabilityPoints, durabilitySeries, DURABILITY_MIN_BASELINE, type DurabilitySource } from '@/domain/durability'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -98,7 +99,9 @@ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
   if (!last) return null
   // Eine fragliche frühere Simulation ist kein Bezug; die jüngste bleibt immer sichtbar, dann ohne Urteil.
   const fraglich = (r: StoredResult) => assessQuality(r).status === 'questionable'
-  const prior = sims.slice(0, -1).filter((x) => !fraglich(x.r))
+  // Je Kalendertag zählt nur die letzte: zwei am selben Tag bestätigen einander nicht.
+  const dayOf = (r: StoredResult) => localDay(new Date(r.performedAt))
+  const prior = [...new Map(sims.filter((x) => !fraglich(x.r) && dayOf(x.r) !== dayOf(last.r)).map((x) => [dayOf(x.r), x])).values()]
   const second = !fraglich(last.r) && prior.length + 1 >= STATION_MIN_SIMS ? prior.at(-1)! : null
   const reference = second ? prior.slice(0, -1) : prior
   const { runs, stations, roxzone } = last.v

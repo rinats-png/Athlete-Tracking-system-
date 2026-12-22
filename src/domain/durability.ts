@@ -1,5 +1,6 @@
 import { assessQuality } from '@/domain/dataQuality'
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
+import { localDay } from '@/domain/diary'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -114,7 +115,7 @@ function freshPace(r: StoredResult): number | null {
   return d == null ? null : d / 5
 }
 
-/** Ein Punkt je gültigem Ergebnis der vier Quellen, älteste zuerst. */
+/** Ein Punkt je Quelle und Kalendertag aus den gültigen Ergebnissen (das letzte des Tages), älteste zuerst. */
 export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
   const good = comparableByProtocol(results)
     // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
@@ -174,7 +175,9 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
     }
     if (p) out.push(p)
   }
-  return out
+  // Zwei Messungen am selben Tag bestätigen einander nicht: die spätere ersetzt die frühere.
+  const at = new Map(valid.map((r) => [r.id, r.performedAt]))
+  return [...new Map(out.map((p) => [`${p.source}|${localDay(new Date(at.get(p.resultId)!))}`, p])).values()]
 }
 
 function median(xs: number[]): number | null {
