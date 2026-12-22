@@ -1986,7 +1986,7 @@
     "title": "Vermoeidheidsresistentie",
     "why": "Hoeveel van je frisse prestatie onder vermoeidheid overblijft — vermoeid in procenten van fris.",
     "empty": "Het getal komt uit tests die fris en vermoeid in zich dragen. Eén daarvan volstaat om te beginnen:",
-    "method": "Vermoeidheidscircuit: set 4 ten opzichte van set 1. Herhaalde sprint: laatste ten opzichte van hoogste sprint. SJFT: worpfrequentie van serie C ten opzichte van serie A. Brick (alleen bij precies 5 km lopen): frisse 5-km-pace (hoogstens 56 dagen daarvoor) ten opzichte van de looppace na de fiets. Alleen metingen met dezelfde instellingen worden vergeleken. Een verandering telt pas als de twee meest recente waarden verder van je eigen eerdere mediaan afwijken dan je spreiding verklaart (minstens 3 procentpunten — een keuze van KYDON).",
+    "method": "Vermoeidheidscircuit: set 4 ten opzichte van set 1. Herhaalde sprint: laatste ten opzichte van hoogste sprint. SJFT: worpfrequentie van serie C ten opzichte van serie A. Brick: frisse 5-km-pace (hoogstens 56 dagen daarvoor) ten opzichte van de looppace na de fiets. Een verandering telt pas als de twee meest recente waarden verder van je eigen eerdere mediaan afwijken dan je spreiding verklaart (minstens 3 procentpunten — een keuze van KYDON).",
     "detail": {
       "reps": "fris {{fresh}} herh., vermoeid {{fatigued}} herh.",
       "W": "hoogste sprint {{fresh}} W, laatste {{fatigued}} W",
@@ -2042,7 +2042,7 @@
       "largestShare": "Grootste tijdsaandeel: {{station}} — een beschrijving, nog geen bevinding.",
       "share": "{{pct}} % van de totale tijd",
       "vsMedian": "je mediaan {{median}}, {{delta}} %",
-      "method": "Het loopverval vergelijkt loop 7–8 met loop 1–2. Alleen simulaties met dezelfde instellingen worden vergeleken. KYDON-regel, niet wetenschappelijk getoetst: Een oordeel is er vanaf zes simulaties en alleen als de twee meest recente naar dezelfde kant afwijken van de mediaan van de eerdere (zonder deze twee). De afwijking moet groter zijn dan je gebruikelijke schommeling en minstens 3 % bedragen (bij het loopverval 3 procentpunten)."
+      "method": "Het loopverval vergelijkt loop 7–8 met loop 1–2. Alleen simulaties met dezelfde instellingen worden vergeleken. KYDON-regel, niet wetenschappelijk getoetst: Een oordeel is er vanaf zes simulaties en alleen als de twee meest recente naar dezelfde kant afwijken van de mediaan van de eerdere (zonder deze twee). De afwijking moet groter zijn dan je gebruikelijke schommeling, op de stations minstens 3 %."
     },
     "combat": {
       "title": "Vechtsportrondes",
@@ -2050,7 +2050,7 @@
       "decay": "Laatste t.o.v. eerste ronde: −{{pct}} % · {{date}}",
       "decayUp": "Laatste t.o.v. eerste ronde: +{{pct}} % · {{date}}",
       "aria": "Acties per ronde als balken",
-      "method": "KYDON-regel, niet wetenschappelijk getoetst: Het rondeverval vergelijkt de laatste ronde met de eerste, vanaf drie rondes. Een oordeel is er vanaf zes metingen met dezelfde instellingen en alleen als de twee meest recente naar dezelfde kant afwijken, meer dan je gebruikelijke schommeling en minstens 3 procentpunten."
+      "method": "KYDON-regel, niet wetenschappelijk getoetst: Het rondeverval vergelijkt de laatste ronde met de eerste, vanaf drie rondes. Een oordeel is er vanaf zes metingen met dezelfde instellingen en alleen als de twee meest recente naar dezelfde kant afwijken, meer dan je gebruikelijke schommeling."
     }
   },
   "fueling": {

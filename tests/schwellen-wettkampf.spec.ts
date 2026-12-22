@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { durabilityPoints } from '../src/domain/durability'
+import { comparableResults } from '../src/domain/change'
 import { sameProtocol } from '../src/domain/protocolMatch'
 import { hyroxBreakdown } from '../src/domain/raceSim'
 import { runInsights, type InsightContext } from '../src/domain/insightEngine'
@@ -62,22 +62,16 @@ function ctx(results: StoredResult[]): InsightContext {
 }
 
 test.describe('Vergleich nur unter gleichen Vorgaben', () => {
-  test('Runden: andere Pause beginnt eine neue Reihe', () => {
+  test('Runden: andere Pause ist eine andere Messung', () => {
     const results = [combat(-40), combat(-30), combat(-1, { rest: 30 })]
-    expect(durabilityPoints(results).map((p) => p.resultId)).toEqual([results[2].id])
+    expect(comparableResults(results, 'combat_rounds').map((r) => r.id)).toEqual([results[2].id])
     expect(sameProtocol(results[0], results[2])).toBe(false)
   })
 
-  test('Runden: andere Rundenzahl beginnt eine neue Reihe', () => {
+  test('Runden: andere Rundenzahl ist eine andere Messung', () => {
     const results = [combat(-40), combat(-30), combat(-1, { rounds: 5 })]
-    expect(durabilityPoints(results).map((p) => p.resultId)).toEqual([results[2].id])
+    expect(comparableResults(results, 'combat_rounds').map((r) => r.id)).toEqual([results[2].id])
     expect(sameProtocol(results[0], results[1])).toBe(true)
-  })
-
-  test('Brick: nur 5 km Lauf gegen die frische 5-km-Pace', () => {
-    const fresh = { ...stored('run_5k', { durationSeconds: 1200 }, -10), metrics: { avg_pace_s_per_km: 240 } }
-    const brick = { ...stored('brick_bike_run', { durationSeconds: 7200, bikeMinutes: 60, runDistanceM: 10000 }, -1), metrics: { avg_pace_s_per_km: 300 } }
-    expect(durabilityPoints([fresh, brick])).toHaveLength(0)
   })
 
   test('HYROX: abgebrochene und fragliche frühere Simulationen zählen nicht', () => {
@@ -95,16 +89,6 @@ test.describe('Vergleich nur unter gleichen Vorgaben', () => {
   })
 })
 
-test.describe('Brick: der 5-km-Lauf wird nicht nach Vorgaben gefiltert', () => {
-  test('ein neuer 5-km-Lauf mit Notiz löscht die früheren Brick-Punkte nicht', () => {
-    const run = (offset: number) => ({ ...stored('run_5k', { durationSeconds: 1200 }, offset), metrics: { avg_pace_s_per_km: 240 } })
-    const brick = { ...stored('brick_bike_run', { durationSeconds: 5100, bikeMinutes: 60, runDistanceM: 5000 }, -20), metrics: { avg_pace_s_per_km: 300 } }
-    const noted = run(-1)
-    noted.protocol = { ...noted.protocol!, deviation: 'Gegenwind' }
-    expect(durabilityPoints([run(-30), brick, noted]).map((p) => p.resultId)).toEqual([brick.id])
-  })
-})
-
 /** Zweite Messung am selben Tag, zwei Stunden später. */
 const later = (r: StoredResult): StoredResult => ({ ...r, id: `${r.id}-b`, performedAt: r.performedAt.replace('T10:', 'T12:') })
 
@@ -118,10 +102,6 @@ test.describe('Zwei Simulationen am selben Tag bestätigen einander nicht', () =
     expect(hyroxBreakdown(results)!.confirmation!.resultId).toBe(prior[4].id)
   })
 
-  test('Reihen der Ermüdungsresistenz: je Kalendertag ein Punkt', () => {
-    const first = combat(-1)
-    expect(durabilityPoints([combat(-20), first, later(first)]).map((p) => p.resultId)).toEqual([combat(-20).id, `${first.id}-b`])
-  })
 })
 
 test.describe('Stationsurteil erst ab sechs Simulationen und nur bei zweien', () => {
