@@ -1,0 +1,314 @@
+import { expect, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
+import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
+import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
+import { canonicalJson } from '../src/domain/fingerprint'
+import { stubSession } from './helpers'
+
+/**
+ * Gefälschter Server mit Zustand für den Abgleich, den sich mehrere Geräte
+ * teilen, und die Geräte dazu. Nur synthetische Daten; keine Anfrage geht nach
+ * aussen.
+ */
+
+export const USER = '00000000-0000-4000-8000-000000000001'
+
+export type Row = Record<string, unknown>
+
+/**
+ * PostgREST im Kleinen: eq/gt/is/in, order, limit/offset, insert, update,
+ * upsert — mit den Revisionen aus 20261222100000_sync_revisions.sql.
+ *
+ * Eine NACHBILDUNG. Sie belegt die Entscheidungen der App, nicht das Verhalten
+ * der Datenbank (RLS, Sperren, Trigger); das prüft nur eine echte.
+ */
+/** `jsonb` ordnet Schlüssel um — wie der echte Server. */
+const reorder = (v: unknown): unknown =>
+  Array.isArray(v) ? v.map(reorder) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().reverse().map((k) => [k, reorder((v as Row)[k])])) : v
+
+export class FakeServer {
+  documents: Row[] = []
+  series: Row[] = []
+  consent: Row[] = []
+  private clock = 0
+  revision = 0
+  purgedThrough = 0
+  /** Schreibvorgänge an Dokumenten und Zeilen, in Reihenfolge. */
+  writes: string[] = []
+  /** Jede Anfrage an die Daten. */
+  calls: string[] = []
+  /** Wessen Bestand `my_pool_owner` nennt — für Teams ein anderer als das Konto. */
+  poolOwner = USER
+  /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
+  maxRows = 1000
+  /** Antworten auf Bestellung: die nächste passende Anfrage bekommt diesen Fehler; 'lost' = geschrieben, Antwort verloren. */
+  faults: { match: (method: string, url: string) => boolean; status: number | 'lost' }[] = []
+  private gate: { match: (method: string, url: string) => boolean; reached: () => void; open: Promise<void> } | null = null
+
+  now(): string {
+    this.clock = Math.max(Date.now(), this.clock + 1)
+    return new Date(this.clock).toISOString()
+  }
+
+  /** Die nächste passende Anfrage anhalten. `reached` meldet ihr Eintreffen, `release` lässt sie durch. */
+  hold(match: (method: string, url: string) => boolean): { reached: Promise<void>; release: () => void } {
+    let release!: () => void
+    let reached!: () => void
+    const open = new Promise<void>((r) => (release = r))
+    const arrived = new Promise<void>((r) => (reached = r))
+    this.gate = { match, reached, open }
+    return { reached: arrived, release }
+  }
+
+  /** Jeder Schreibvorgang bekommt die nächste Nummer, wie im Trigger. */
+  stamp(row: Row): Row {
+    return Object.assign(row, { revision: ++this.revision, updated_at: this.now() })
+  }
+
+  /** Zeilen, die ein Prüffall direkt hineinlegt, bekommen ihre Nummer beim ersten Lesen. */
+  private number() {
+    for (const row of [...this.documents, ...this.series]) {
+      if (row.revision != null) continue
+      row.revision = ++this.revision
+      if (row.schema_version == null) row.schema_version = CURRENT_SCHEMA_VERSION
+    }
+  }
+
+  /** Ein anderes Gerät löscht den Athleten: Grabstein, Dokument und Zeitreihen leer. */
+  bury(id: string, device = 'fremd') {
+    this.number()
+    const row = this.documents.find((d) => d.athlete_id === id)!
+    this.stamp(Object.assign(row, { deleted_at: this.now(), document: {}, device_id: device }))
+    for (const r of this.series.filter((r) => r.athlete_id === id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
+  }
+
+  private pushSeries(body: { p_owner: string; p_rows: Row[] }): Row[] {
+    return body.p_rows.map((r) => {
+      const deleted = Boolean(r.deleted)
+      const row = this.series.find((s) => s.owner_id === body.p_owner && s.athlete_id === r.athlete_id && s.kind === r.kind && s.entry_id === r.entry_id)
+      if (row && deleted && row.deleted_at) return { status: 'same', revision: row.revision }
+      if (row && !deleted && !row.deleted_at && canonicalJson(row.payload) === canonicalJson(r.payload)) return { status: 'same', revision: row.revision }
+      if (!deleted && this.documents.some((d) => d.owner_id === body.p_owner && d.athlete_id === r.athlete_id && d.deleted_at)) return { status: 'gone', revision: null }
+      if (!row) {
+        if (deleted) return { status: 'same', revision: null }
+        if (r.expected != null) return { status: 'gone', revision: null }
+        const fresh = this.stamp({ owner_id: body.p_owner, athlete_id: r.athlete_id, kind: r.kind, entry_id: r.entry_id, day: r.day, payload: r.payload, device_id: r.device_id, schema_version: r.schema_version, deleted_at: null })
+        this.series.push(fresh)
+        this.writes.push(`${r.kind}/${r.entry_id}`)
+        return { status: 'ok', revision: fresh.revision }
+      }
+      if (r.expected !== row.revision) return { status: 'conflict', revision: row.revision }
+      this.stamp(Object.assign(row, { payload: deleted ? {} : r.payload, device_id: r.device_id, schema_version: r.schema_version, deleted_at: deleted ? this.now() : null }, deleted ? {} : { day: r.day }))
+      this.writes.push(`${r.kind}/${r.entry_id}${deleted ? ' gelöscht' : ''}`)
+      return { status: 'ok', revision: row.revision }
+    })
+  }
+
+  live(kind: string): Row[] {
+    return this.series.filter((r) => r.kind === kind && !r.deleted_at)
+  }
+
+  async attach(context: BrowserContext | Page) {
+    await context.route('**/*.supabase.co/**', (route) => this.handle(route))
+  }
+
+  private async handle(route: Route) {
+    const req = route.request()
+    const url = new URL(req.url())
+    const method = req.method()
+    const json = (status: number, body: unknown) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+    const gate = this.gate
+    if (gate?.match(method, req.url())) {
+      this.gate = null
+      gate.reached()
+      await gate.open
+    }
+    const path = url.pathname
+    const at = this.faults.findIndex((f) => f.match(method, req.url()))
+    const fault = at >= 0 ? this.faults.splice(at, 1)[0].status : null
+    if (typeof fault === 'number') return json(fault, { message: 'Fehler im Prüflauf' })
+    if (path.endsWith('/auth/v1/token')) return json(200, stubSession())
+    if (path.endsWith('/auth/v1/logout')) return route.fulfill({ status: 204 })
+    if (path.endsWith('/auth/v1/user')) return json(200, { id: USER, email: 'pruef@baseline.test' })
+    if (path.endsWith('/rest/v1/rpc/my_pool_owner')) return json(200, this.poolOwner)
+    this.calls.push(`${method} ${path.split('/').pop()}`)
+    this.number()
+    if (path.endsWith('/rest/v1/rpc/push_series')) {
+      const answers = this.pushSeries(req.postDataJSON() as { p_owner: string; p_rows: Row[] })
+      return fault === 'lost' ? route.abort('connectionreset') : json(200, answers)
+    }
+    const table = path.endsWith('/rest/v1/sync_revisions') ? [{ owner_id: this.poolOwner, revision: this.revision, purged_through: this.purgedThrough }] : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : null
+    if (!table) return path.includes('/rest/v1/') ? json(200, []) : route.abort()
+
+    const filters = [...url.searchParams].filter(([k]) => !['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(k))
+    const matches = (row: Row) =>
+      filters.every(([key, value]) => {
+        const [op, ...rest] = value.split('.')
+        const arg = rest.join('.')
+        if (op === 'eq') return String(row[key]) === arg
+        if (op === 'gt') return typeof row[key] === 'number' ? row[key] > Number(arg) : String(row[key]) > arg
+        if (op === 'is') return row[key] == null
+        if (op === 'in') return arg.slice(1, -1).split(',').map((v) => v.replace(/^"|"$/g, '')).includes(String(row[key]))
+        throw new Error(`Filter ${op} nicht nachgebildet`)
+      })
+    const single = (req.headers()['accept'] ?? '').includes('pgrst.object')
+    const answer = (rows: Row[]) => {
+      if (fault === 'lost') return route.abort('connectionreset')
+      rows = rows.map(reorder) as Row[]
+      if (!single) return json(200, rows)
+      return rows.length === 1 ? json(200, rows[0]) : json(406, { code: 'PGRST116', details: 'The result contains 0 rows', message: 'no rows' })
+    }
+
+    if (method === 'GET') {
+      let rows = table.filter(matches)
+      const order = (url.searchParams.get('order') ?? '').split(',').filter(Boolean).map((o) => o.split('.'))
+      if (order.length) {
+        rows = [...rows].sort((a, b) => {
+          for (const [key, dir] of order) {
+            const c = typeof a[key] === 'number' ? a[key] - Number(b[key]) : String(a[key]).localeCompare(String(b[key]))
+            if (c) return dir === 'desc' ? -c : c
+          }
+          return 0
+        })
+      }
+      const offset = Number(url.searchParams.get('offset') ?? 0)
+      const limit = Math.min(Number(url.searchParams.get('limit') ?? this.maxRows), this.maxRows)
+      return answer(rows.slice(offset, offset + limit))
+    }
+
+    const body = req.postDataJSON() as Row | Row[]
+    if (method === 'PATCH') {
+      const rows = table.filter(matches)
+      for (const row of rows) {
+        // Wie der Auslöser athlete_document_tombstone: ein Grabstein leert Dokument und Zeitreihen.
+        const buried = table === this.documents && (body as Row).deleted_at && row.deleted_at !== (body as Row).deleted_at
+        this.stamp(Object.assign(row, body))
+        this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
+        if (!buried) continue
+        row.document = {}
+        for (const r of this.series.filter((r) => r.athlete_id === row.athlete_id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
+      }
+      return answer(rows)
+    }
+    if (method === 'POST') {
+      const conflict = url.searchParams.get('on_conflict')?.split(',') ?? (table === this.documents ? ['owner_id', 'athlete_id'] : [])
+      const written: Row[] = []
+      for (const incoming of Array.isArray(body) ? body : [body]) {
+        const found = table.find((r) => conflict.every((k) => r[k] === incoming[k]))
+        if (found && !url.searchParams.get('on_conflict')) return json(409, { code: '23505', message: 'duplicate key' })
+        const row = found ?? { deleted_at: null }
+        this.stamp(Object.assign(row, JSON.parse(JSON.stringify(incoming))))
+        this.writes.push(`document/${row.athlete_id}`)
+        if (!found) table.push(row)
+        written.push(row)
+      }
+      return answer(written)
+    }
+    return route.abort()
+  }
+}
+
+// --- Synthetischer Bestand ----------------------------------------------------
+
+export const AT = '2026-12-01T10:00:00.000Z'
+
+export function workout(id: string, title: string): StoredWorkout {
+  return {
+    id, day: '2026-12-01', title, durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: AT, updatedAt: AT,
+    exercises: [{ id: `${id}-e`, exerciseKey: 'back_squat', customName: '', sets: [{ id: `${id}-s`, weightKg: 100, reps: 5, rir: 2 }] }],
+  }
+}
+
+export function blankStore(): StoredData {
+  const store = emptyData()
+  store.athletes[0].profile.onboardingCompletedAt = AT
+  return store
+}
+
+export function filledStore(): StoredData {
+  const store = blankStore()
+  const a = store.athletes[0]
+  a.results = [{
+    id: 'r1', testSlug: 'cooper_12min', performedAt: AT, values: { distance_m: 3000 }, metrics: {}, score: 3000,
+    bodyWeightKg: 75, ageYears: 30, sex: 'male', assessmentId: null, createdAt: AT,
+  } as unknown as StoredAthlete['results'][number]]
+  a.workouts = [workout('w1', 'Erste Einheit'), workout('w2', 'Zweite Einheit')]
+  const parsed = parseStoredData(JSON.parse(JSON.stringify(store)))
+  expect(parsed.report.rejected).toEqual([])
+  return parsed.data!
+}
+
+// --- Geräte -------------------------------------------------------------------
+
+export async function device(browser: Browser, server: FakeServer, store: StoredData, extra: Record<string, string> = {}): Promise<{ context: BrowserContext; page: Page }> {
+  const context = await browser.newContext()
+  await context.route('**/fonts.g**', (route) => route.abort())
+  await server.attach(context)
+  await context.addInitScript(({ store, session, extra }) => {
+    if (sessionStorage.getItem('geraet')) return
+    sessionStorage.setItem('geraet', '1')
+    localStorage.setItem('kydon.theme', 'dark')
+    localStorage.setItem('kydon.locale', 'de')
+    localStorage.setItem('kydon.intro', 'off')
+    localStorage.setItem('kydon.whatsnew.seen', '9999-12-31')
+    localStorage.setItem('kydon.mode', 'own')
+    localStorage.setItem('kydon.analytics.consent.v1', JSON.stringify({ state: 'denied', at: '2026-01-01T00:00:00.000Z' }))
+    localStorage.setItem('kydon.account.v1', JSON.stringify({ name: 'Prueflauf', email: 'pruef@baseline.test', role: 'athlete', planId: null, createdAt: '2026-01-01T00:00:00.000Z', dpaAcceptedAt: null, dpaVersion: null }))
+    localStorage.setItem('kydon.auth', JSON.stringify(session))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    for (const [key, value] of Object.entries(extra)) localStorage.setItem(key, value)
+  }, { store, session: stubSession(), extra })
+  const page = await context.newPage()
+  return { context, page }
+}
+
+export const athlete = (page: Page): Promise<StoredAthlete> =>
+  page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0])
+
+export const syncState = (page: Page): Promise<{ lastSyncedAt: string | null; conflicts: string[] }> =>
+  page.evaluate(() => JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{"lastSyncedAt":null,"conflicts":[]}'))
+
+/** Seite (neu) laden und warten, bis der automatische Abgleich einmal durch ist. */
+export async function syncRun(page: Page, path = '/') {
+  const before = page.url() === 'about:blank' ? null : (await syncState(page)).lastSyncedAt
+  await page.goto(path, { waitUntil: 'domcontentloaded' })
+  await expect.poll(async () => (await syncState(page)).lastSyncedAt, { timeout: 20_000 }).not.toBe(before)
+}
+
+export const doc = (server: FakeServer, id = 'athlete-1') => server.documents.find((d) => d.athlete_id === id)!.document as StoredAthlete
+
+/** Ein anderes Gerät ändert das Dokument. */
+export function changeElsewhere(server: FakeServer, patch: (a: StoredAthlete) => Partial<StoredAthlete>, id = 'athlete-1') {
+  const row = server.documents.find((d) => d.athlete_id === id)!
+  const current = JSON.parse(JSON.stringify(row.document)) as StoredAthlete
+  Object.assign(row, { document: { ...current, ...patch(current) }, device_id: 'fremd' })
+  server.stamp(row)
+}
+
+export function seriesRow(server: FakeServer, payload: { id: string; day: string }, kind = 'workout', athleteId = 'athlete-1'): Row {
+  return { owner_id: USER, athlete_id: athleteId, kind, entry_id: payload.id, day: payload.day, payload, device_id: 'fremd', schema_version: CURRENT_SCHEMA_VERSION, updated_at: server.now(), deleted_at: null }
+}
+
+export const withResult = (a: StoredAthlete, id: string): Partial<StoredAthlete> => ({ results: [...a.results, { ...filledStore().athletes[0].results[0], id }] })
+
+/** Den Bestand auf dem Gerät ändern, wie es eine Handlung in der App täte. */
+export async function changeHere(page: Page, patch: (a: StoredAthlete) => Partial<StoredAthlete>) {
+  const next = await athlete(page)
+  Object.assign(next, patch(next))
+  await page.evaluate((a) => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    d.athletes[0] = a
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  }, next)
+}
+
+/** Eine Exportdatei im Profil einlesen: es öffnet sich die Vorschau, geändert ist noch nichts. */
+export async function openRestore(page: Page, data: StoredData, extra: Record<string, unknown> = {}) {
+  await page.locator('input[type=file][aria-label]').first().setInputFiles({
+    name: 'kydon-export.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ format: 'KYDON_DATA_EXPORT', schemaVersion: data.version, appVersion: 'x', createdAt: AT, data, ...extra })),
+  })
+  await expect(page.getByTestId('restore')).toBeVisible()
+}
+
+export const ids = (list: { id: string }[]) => list.map((e) => e.id).sort()
+

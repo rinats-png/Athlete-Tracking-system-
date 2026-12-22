@@ -2238,9 +2238,13 @@
   "syncAttention": {
     "signedOut": "Your sign-in has expired. Measuring continues on this device; syncing resumes after you sign in again.",
     "otherAccount": "The records on this device belong to another account, so they are not synced. Sign in with that account or clear the device in your profile.",
-    "conflict": "An athlete was changed differently on another device. KYDON overwrote nothing — decide in your profile.",
+    "conflict": "An entry was changed differently on two devices. Both versions are kept — decide in your profile.",
     "signIn": "Sign in again",
-    "open": "Open sync"
+    "open": "Open sync",
+    "unreadable": "Part of the data in your account could not be read and is missing on this device. It is unchanged there; everything else is synced.",
+    "newerVersion": "Your account holds data from a newer KYDON version. It stays untouched. Update the app to see it here.",
+    "plans": "Two training plans are running at once. Both are kept — choose which one continues.",
+    "openPlans": "Open plans"
   },
   "quickStart": {
     "title": "Go now — no plan needed",

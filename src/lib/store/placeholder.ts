@@ -29,6 +29,7 @@ export function isFreshSetup(a: StoredAthlete): boolean {
     a.referenceReps.length === 0 &&
     a.peakWeeks.length === 0 &&
     [a.health.consents, a.health.labs, a.health.symptoms, a.health.cycle, a.health.selfImage, a.health.meds, a.health.photos].every((l) => l.length === 0) &&
+    a.deletions.length === 0 &&
     !a.audit.some((e) => e.action === 'deleted')
   )
 }

@@ -186,6 +186,8 @@ test.describe('Dateien: Export und Import', () => {
     const datei = readFileSync((await dl.path())!, 'utf8')
     expect(datei).toContain('2.44')
     await page.getByLabel('Importieren').setInputFiles({ name: 'sicherung.json', mimeType: 'application/json', buffer: Buffer.from(datei) })
+    // Derselbe Stand: die Vorschau sagt, dass es nichts zu tun gibt.
+    await expect(page.getByTestId('restore-apply')).toBeDisabled()
     await expect(page.getByRole('alert')).toHaveCount(0)
     await erwarteSauber(page, p, erlaubtFremd)
   })

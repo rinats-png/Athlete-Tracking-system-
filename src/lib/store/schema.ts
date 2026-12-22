@@ -21,7 +21,14 @@ import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 50
+export const CURRENT_SCHEMA_VERSION = 51
+
+/**
+ * Obergrenzen dieser Listen ab Version 51: doppelt bis dreifach dessen, was die
+ * Bildschirme zulassen. Führt der Abgleich zwei Geräte zusammen, die beide bis
+ * zur Grenze gefüllt sind, darf kein Eintrag wegfallen.
+ */
+export const MERGE_ROOM = 3
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -653,7 +660,7 @@ const diaryEntrySchema = z.object({
   steps: z.number().int().min(0).max(200000).nullable().default(null),
   /** Wie gut der Plan eingehalten wurde — Selbstauskunft, 1–5. */
   adherence: scale5.nullable().default(null),
-  sessions: z.array(diarySessionSchema).max(6).default([]),
+  sessions: z.array(diarySessionSchema).max(6 * MERGE_ROOM).default([]),
   note: z.string().max(500).default(''),
   createdAt: isoDate,
   updatedAt: isoDate,
@@ -1087,7 +1094,7 @@ const trainingBlockSchema = z.object({
   /** Zuweisung des Trainers, aus der der Block stammt (Server `plan_assignments`); sonst `null`. */
   assignmentId: z.string().uuid().nullable().default(null),
   sessions: z.array(plannedSessionSchema).max(100).default([]),
-  completions: z.array(planCompletionSchema).max(600).default([]),
+  completions: z.array(planCompletionSchema).max(600 * MERGE_ROOM).default([]),
   /** Bibliotheksplan, aus dem der Block stammt (`PLN_…`, Programm-Seed v4), mit Seed-Version. */
   libraryPlanId: z.string().max(60).nullable().default(null),
   libraryVersion: z.string().max(20).nullable().default(null),
@@ -1101,8 +1108,13 @@ const trainingBlockSchema = z.object({
    * Ab Version 47 kann ein Eintrag auch nur die Uhrzeit dieses Termins ändern
    * (`to` = `from`, `time` gesetzt); `time: null` heißt «an diesem Tag ohne Uhrzeit».
    */
-  moves: z.array(z.object({ sessionId: z.string().min(1).max(80), from: dayString, to: dayString, at: isoDate, time: timeString.nullable().optional() })).max(400).default([]),
-  status: z.enum(['active', 'closed']).default('active'),
+  moves: z.array(z.object({ sessionId: z.string().min(1).max(80), from: dayString, to: dayString, at: isoDate, time: timeString.nullable().optional() })).max(400 * MERGE_ROOM).default([]),
+  /**
+   * `paused` (ab Version 51): läuft gerade nicht, ist aber nicht abgeschlossen.
+   * Entsteht nur durch eine Wahl des Menschen, etwa wenn nach einem Abgleich
+   * zwei Pläne laufen. Der Abgleich selbst schließt oder pausiert nie.
+   */
+  status: z.enum(['active', 'paused', 'closed']).default('active'),
   /**
    * Rotation statt Wochentage (ab Version 44): Die Einheiten folgen einander
    * in ihrer Reihenfolge (`day` ist dann die Stelle in der Reihe), egal an
@@ -1747,6 +1759,24 @@ const coachMaxAgeSchema = z.object({
   perTest: z.record(z.string().max(80), z.number().int().min(1).max(3650)).default({}),
 })
 
+/**
+ * Löschmarke (ab Version 51). Ein gelöschter Eintrag hinterlässt seine
+ * Kennung, sonst nichts: damit ihn weder ein anderes Gerät noch eine alte
+ * Sicherung unbemerkt zurückbringt.
+ *
+ * `n` zählt jede Löschung und jedes ausdrückliche Zurückholen; die höhere Zahl
+ * gilt. Eine Uhr entscheidet hier nicht. `gone: false` heißt: zurückgeholt.
+ */
+const deletionMarkSchema = z.object({
+  /** Bereich aus `domain/syncRecords.ts`. */
+  area: z.string().min(1).max(40),
+  id: z.string().min(1).max(200),
+  at: isoDate,
+  n: z.number().int().min(1).max(1_000_000),
+  gone: z.boolean(),
+})
+const deletionsSchema = z.array(deletionMarkSchema).max(5000)
+
 const athleteSchema = z.object({
   id: z.string().min(1),
   name: z.string().max(120).default(''),
@@ -1776,8 +1806,8 @@ const athleteSchema = z.object({
   /** Trainingslog: Einheiten mit Sätzen (Schicht S2). */
   workouts: z.array(workoutSchema).default([]),
   trainingBlocks: z.array(trainingBlockSchema).default([]),
-  planTemplates: z.array(planTemplateSchema).max(20).default([]),
-  customExercises: z.array(customExerciseSchema).max(50).default([]),
+  planTemplates: z.array(planTemplateSchema).max(20 * MERGE_ROOM).default([]),
+  customExercises: z.array(customExerciseSchema).max(50 * MERGE_ROOM).default([]),
   /** Decision-Log (Schicht S3): was entschieden wurde, und was danach geschah. */
   decisions: z.array(decisionSchema).default([]),
   /** Schwellen des Cockpits für diesen Athleten. */
@@ -1825,19 +1855,21 @@ const athleteSchema = z.object({
    * die Notiz ist unstrukturierter Freitext über den Menschen, ein
    * Schwerpunkt ist eine strukturierte Zuordnung zu einem gemessenen Bereich.
    */
-  focuses: z.array(trainingFocusSchema).max(FOCUS_HARD_LIMIT).default([]),
+  focuses: z.array(trainingFocusSchema).max(FOCUS_HARD_LIMIT * MERGE_ROOM).default([]),
   /** Änderungsnachweis, neueste zuerst. */
   audit: z.array(auditSchema).default([]),
   /** Was mit den Hinweisen der Insight Engine geschehen ist (bestätigt, verworfen, Sperrfrist). */
   insightState: z.array(insightStateSchema).max(500).default([]),
-  /** Gespeicherte Zusammenfassungen von Lauf- und Hantelanalysen (ab Version 48), höchstens 200. */
-  motionEntries: z.array(motionEntrySchema).max(200).default([]),
+  /** Gespeicherte Zusammenfassungen von Lauf- und Hantelanalysen (ab Version 48). */
+  motionEntries: z.array(motionEntrySchema).max(200 * MERGE_ROOM).default([]),
   /** Eingestelltes Höchstalter je Test für den KYDON-Coach (ab Version 48). */
   coachMaxAge: coachMaxAgeSchema.default(() => ({ defaultDays: null, perTest: {} })),
   /** Individuelle Kalibrierungen der Kamera (ab Version 49), höchstens {@link CALIBRATION_MAX}. */
-  calibrations: z.array(calibrationSchema).max(CALIBRATION_MAX).default([]),
+  calibrations: z.array(calibrationSchema).max(CALIBRATION_MAX * MERGE_ROOM).default([]),
   /** Referenzwiederholungen je Übung, Ansicht und Modell (innerhalb Version 49, optional), höchstens {@link REFERENCE_MAX}. */
-  referenceReps: z.array(referenceRepsSchema).max(REFERENCE_MAX).default([]),
+  referenceReps: z.array(referenceRepsSchema).max(REFERENCE_MAX * MERGE_ROOM).default([]),
+  /** Löschmarken der Einträge dieses Athleten (ab Version 51). */
+  deletions: deletionsSchema.default([]),
   createdAt: isoDate,
 })
 
@@ -1857,6 +1889,8 @@ export const storedDataSchema = z.object({
   activeAthleteId: z.string().min(1),
   /** Geplante und durchgeführte Testtage. Gehören dem Gerät, nicht einem Athleten. */
   testDays: z.array(testDaySchema).default([]),
+  /** Löschmarken für Athleten und Testtage (ab Version 51). */
+  deletions: deletionsSchema.default([]),
 })
 
 export type ValidatedData = z.infer<typeof storedDataSchema>
@@ -2640,7 +2674,32 @@ export const MIGRATIONS: Migration[] = [
       })),
     }),
   },
+  {
+    from: 50,
+    to: 51,
+    describe: 'Löschmarken je Athlet und für den Bestand (aus dem Änderungsnachweis übernommen, soweit er sie kennt), Plan-Status «pausiert», mehr Platz in Listen für das Zusammenführen',
+    // Bestehende Einträge bleiben, wie sie sind; kein Plan wechselt den Status.
+    run: (data: any) => ({
+      ...data,
+      version: 51,
+      deletions: data.deletions ?? [],
+      athletes: (data.athletes ?? []).map((athlete: any) => ({ ...athlete, deletions: athlete?.deletions ?? deletionsFromAudit(athlete) })),
+    }),
+  },
 ]
+
+/** Was der Änderungsnachweis als gelöscht führt und was nicht wieder da ist. */
+function deletionsFromAudit(athlete: any): unknown[] {
+  const areas: Record<string, string> = { result: 'results', assessment: 'assessments', focus: 'focuses' }
+  const marks = new Map<string, unknown>()
+  for (const e of Array.isArray(athlete?.audit) ? athlete.audit : []) {
+    const area = areas[e?.entity]
+    if (e?.action !== 'deleted' || !area || typeof e.entityId !== 'string' || !e.entityId || typeof e.at !== 'string') continue
+    if (Array.isArray(athlete[area]) && athlete[area].some((x: any) => x?.id === e.entityId)) continue
+    if (!marks.has(`${area}/${e.entityId}`)) marks.set(`${area}/${e.entityId}`, { area, id: e.entityId, at: e.at, n: 1, gone: true })
+  }
+  return [...marks.values()]
+}
 
 export interface LoadReport {
   /** Wurde der Bestand von einer älteren Version angehoben? */
@@ -2717,6 +2776,7 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
     coachMaxAge: { defaultDays: null, perTest: {} },
     calibrations: [],
     referenceReps: [],
+    deletions: [],
     createdAt: new Date().toISOString(),
   }
 }
@@ -2726,6 +2786,7 @@ export function emptyData(): ValidatedData {
   return {
     version: CURRENT_SCHEMA_VERSION,
     testDays: [],
+    deletions: [],
     branding: brandingSchema.parse({}),
     lastExportAt: null,
     role: 'solo',

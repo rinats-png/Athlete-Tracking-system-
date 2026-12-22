@@ -47,6 +47,7 @@ function athlete(id: string, name: string, values: number[]): StoredAthlete {
     consent: { grantedAt: null, grantedBy: '', forMinor: false, withdrawnAt: null },
     focuses: [],
     audit: [],
+    deletions: [],
     insightState: [],
     motionEntries: [],
     coachMaxAge: { defaultDays: null, perTest: {} },

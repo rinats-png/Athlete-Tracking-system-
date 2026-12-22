@@ -115,12 +115,13 @@ test.describe('Export und Import des Bestands (V11)', () => {
     await expect(page.getByRole('alert').filter({ hasText: 'kein KYDON-Export' })).toBeVisible()
     expect(await ergebnisse(page)).toHaveLength(2)
 
-    // Der eigene Export stellt den früheren Stand wieder her (ein Ergebnis).
+    // Der eigene Export bringt nichts Neues; das später Gemessene bleibt.
     await eingabe.setInputFiles({ name: 'export.json', mimeType: 'application/json', buffer: datei })
-    await expect.poll(async () => (await ergebnisse(page)).length).toBe(1)
+    await expect(page.getByTestId('restore-apply')).toBeDisabled()
+    expect(await ergebnisse(page)).toHaveLength(2)
     await expect(page.getByRole('alert')).toHaveCount(0)
     await page.reload({ waitUntil: 'domcontentloaded' })
-    expect(await ergebnisse(page)).toHaveLength(1)
+    expect(await ergebnisse(page)).toHaveLength(2)
   })
 
   test('der Export zieht auf ein anderes Gerät um: frischer Bestand, Import im Profil, Messung im Verlauf', async ({ page, browser }, info) => {
@@ -138,6 +139,7 @@ test.describe('Export und Import des Bestands (V11)', () => {
     expect(await ergebnisse(zweit)).toHaveLength(0)
     await profilOeffnen(zweit)
     await zweit.getByLabel('Importieren').setInputFiles({ name: 'umzug.json', mimeType: 'application/json', buffer: datei })
+    await zweit.getByTestId('restore-apply').click()
     await expect.poll(async () => (await ergebnisse(zweit)).length).toBe(1)
     await zweit.goto('/verlauf/werte', { waitUntil: 'domcontentloaded' })
     await expect(zweit.getByText(/45/).first()).toBeVisible()

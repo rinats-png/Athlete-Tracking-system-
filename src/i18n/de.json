@@ -2238,9 +2238,13 @@
   "syncAttention": {
     "signedOut": "Deine Anmeldung ist abgelaufen. Gemessen wird weiter auf diesem Gerät, abgeglichen erst nach einer neuen Anmeldung.",
     "otherAccount": "Der Bestand auf diesem Gerät gehört zu einem anderen Konto und wird deshalb nicht abgeglichen. Melde dich mit jenem Konto an oder leere das Gerät im Profil.",
-    "conflict": "Ein Athlet wurde auf einem anderen Gerät anders geändert. KYDON hat nichts überschrieben — entscheide im Profil.",
+    "conflict": "Ein Eintrag wurde auf zwei Geräten verschieden geändert. Beide Fassungen sind erhalten — entscheide im Profil.",
     "signIn": "Neu anmelden",
-    "open": "Zum Abgleich"
+    "open": "Zum Abgleich",
+    "unreadable": "Ein Teil deiner Daten im Konto liess sich nicht lesen und fehlt auf diesem Gerät. Er liegt dort unverändert; alles Übrige ist abgeglichen.",
+    "newerVersion": "Im Konto liegen Daten aus einer neueren KYDON-Version. Sie bleiben unberührt. Aktualisiere die App, damit sie hier erscheinen.",
+    "plans": "Zwei Trainingspläne laufen gleichzeitig. Beide sind erhalten — wähle, welcher weiterläuft.",
+    "openPlans": "Zu den Plänen"
   },
   "quickStart": {
     "title": "Sofort los — ohne Plan",

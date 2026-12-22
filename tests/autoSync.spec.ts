@@ -32,10 +32,11 @@ async function fakeServer(page: Page, options: { user?: boolean } = {}) {
     if (url.includes('/rest/v1/athlete_documents')) {
       if (req.method() === 'GET') return json(200, [])
       const single = (req.headers()['accept'] ?? '').includes('pgrst.object')
-      const row = { updated_at: '2026-10-13T10:00:00.000Z' }
+      const row = { revision: 1 }
       return json(201, single ? row : [row])
     }
     if (url.includes('/rest/v1/athlete_series')) return json(req.method() === 'GET' ? 200 : 201, [])
+    if (url.includes('/rest/v1/rpc/push_series')) return json(200, (req.postDataJSON() as { p_rows: unknown[] }).p_rows.map((_, i) => ({ status: 'ok', revision: 2 + i })))
     // Alles andere (Stufen, Push, Pläne): leer, nicht abgewiesen.
     if (url.includes('/rest/v1/')) return json(200, [])
     return route.abort()

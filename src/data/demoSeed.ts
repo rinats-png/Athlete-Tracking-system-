@@ -506,6 +506,7 @@ export function buildDemoData(): StoredData {
   return {
     version: CURRENT_SCHEMA_VERSION,
     testDays: [],
+    deletions: [],
     // Der Demobestand trägt bewusst keine fremde Marke.
     branding: { organisation: '', logoDataUrl: null, footer: '' },
     lastExportAt: null,
@@ -540,6 +541,7 @@ export function buildDemoData(): StoredData {
     consent: { grantedAt: null, grantedBy: '', forMinor: false, withdrawnAt: null },
         focuses: DEMO_FOCUSES,
         audit: [],
+        deletions: [],
         insightState: [],
         motionEntries: [],
         coachMaxAge: { defaultDays: null, perTest: {} },

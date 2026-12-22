@@ -57,7 +57,7 @@ export function DevelopmentScreen() {
             <li key={block.id} className="flex gap-3 border-t border-line px-4 py-3 first:border-t-0" data-testid={`dev-block-${block.id}`}>
               <Thumb src={block.sessions.find((x) => !x.removed) ? sessionImage(block.sessions.find((x) => !x.removed)!) : AREA_IMAGES.development} />
               <div className="min-w-0 flex-1">
-              <p className="font-display text-[15px] font-semibold">{block.name || t(`plan.phase.${block.phase}`)}<span className="ml-2 text-[12px] font-normal text-ink-secondary">{t(block.status === 'active' ? 'dev.active' : 'dev.closed')}</span></p>
+              <p className="font-display text-[15px] font-semibold">{block.name || t(`plan.phase.${block.phase}`)}<span className="ml-2 text-[12px] font-normal text-ink-secondary">{t(block.status === 'active' ? 'dev.active' : block.status === 'paused' ? 'record.status.paused' : 'dev.closed')}</span></p>
               <p className="text-[12px] text-ink-secondary">{formatDate(block.startDay, locale)} · {t('tpl.weeksTotal', { n: block.weeks })} · {t('block.report.count', { done: report.done, planned: report.planned })}</p>
               {report.metrics.length === 0 ? (
                 <p className="mt-1 text-[13px] text-ink-secondary">{t('block.report.noMetrics')}</p>

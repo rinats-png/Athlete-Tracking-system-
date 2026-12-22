@@ -1,0 +1,418 @@
+import type { StoredAthlete } from '@/lib/store/localStore'
+import {
+  DOC_AREAS,
+  arrange,
+  entriesOf,
+  fieldsOf,
+  hashOf,
+  isFieldArea,
+  markKey,
+  newerMark,
+  packMarks,
+  signatureOf,
+  valueOf,
+  withList,
+  type DeletionMark,
+  type DocArea,
+  type Entry,
+  type FieldArea,
+  type RecordArea,
+} from './syncRecords'
+
+/**
+ * Zwei Geräte, ein Bestand: der Drei-Wege-Vergleich.
+ *
+ * Verglichen werden immer drei Stände desselben Datensatzes: der letzte
+ * GEMEINSAME (als Fingerabdruck), der hiesige und der vom Server. Daraus folgt:
+ *
+ *   nur eine Seite hat geändert  → deren Fassung gilt, auf beiden Seiten
+ *   beide gleich                 → erledigt
+ *   beide verschieden            → KONFLIKT: hier bleibt die hiesige Fassung,
+ *                                  auf dem Server die dortige, und ein Mensch
+ *                                  entscheidet. Überschrieben wird nichts.
+ *   gelöscht gegen geändert      → ebenfalls Konflikt
+ *
+ * Keine Uhr entscheidet. Messergebnisse werden als Ganzes übertragen und nie
+ * neu gerechnet — Punktzahl, Referenzstempel und Alter am Messtag bleiben, wie
+ * sie bei der Messung gespeichert wurden.
+ *
+ * Rein: kein Speicher, kein Netz.
+ */
+
+/** Der gemeinsame Stand eines Datensatzes: ein Fingerabdruck oder einer je Feld. */
+export type Shared = string | Record<string, string>
+/** Hier steht ein ungelöster Konflikt: kein gemeinsamer Stand, bis jemand entscheidet. */
+export const OPEN = '?'
+/** Zeitreihen: die Zeile ist dort gelöscht, und das ist hier bekannt. */
+export const GONE = ''
+
+export interface Conflict {
+  athleteId: string
+  area: RecordArea
+  id: string
+  /** Bei feldweise geführten Datensätzen: die strittigen Felder. */
+  fields: string[]
+  /** Die Fassung auf dem Server; `null` = dort gelöscht. */
+  theirs: Entry | null
+  /** Hier gelöscht, dort geändert. */
+  mineGone: boolean
+  /** Zählerstand der dortigen Löschmarke. */
+  markN: number
+  /** Revision, auf der `theirs` steht (Zeitreihen und ganze Athleten). */
+  revision: number | null
+}
+
+export const conflictKey = (c: Pick<Conflict, 'athleteId' | 'area' | 'id'>): string => `${c.athleteId}/${c.area}/${c.id}`
+
+export interface Verdict {
+  /** Was hier stehen soll; `undefined` = nichts. */
+  local: Entry | undefined
+  /** Was auf dem Server stehen soll; `undefined` = nichts. */
+  server: Entry | undefined
+  conflict: { fields: string[]; theirs: Entry | null; mineGone: boolean } | null
+}
+
+/** Der gemeinsame Stand, wenn beide Seiten `value` tragen — strittige Felder ausgenommen. */
+export function sharedOf(area: RecordArea, value: Entry, open: string[] = []): Shared {
+  if (!isFieldArea(area)) return open.length > 0 ? OPEN : hashOf(value)
+  const out: Record<string, string> = {}
+  for (const [key, v] of fieldsOf(area, value)) out[key] = hashOf(v)
+  for (const key of open) out[key] = OPEN
+  return out
+}
+
+/** Ob `value` noch der gemeinsame Stand ist. */
+export function isShared(area: RecordArea, value: Entry, base: Shared | undefined): boolean {
+  if (base === undefined || base === OPEN || base === GONE) return false
+  if (typeof base === 'string') return !isFieldArea(area) && hashOf(value) === base
+  if (!isFieldArea(area)) return false
+  const fields = fieldsOf(area, value)
+  const keys = Object.keys(base)
+  return keys.length === fields.size && keys.every((k) => fields.has(k) && hashOf(fields.get(k)) === base[k])
+}
+
+/** Felder, die kein Mensch entscheiden muss: Einrichtungsstand, Schalterlisten. */
+function settle(area: FieldArea, key: string, mine: unknown, theirs: unknown): unknown {
+  if (area === 'profile' && key === 'onboardingCompletedAt') return [mine, theirs].filter(Boolean).sort()[0]
+  if (area === 'profile' && key === 'onboardingStep') return Math.max(Number(mine) || 0, Number(theirs) || 0)
+  if (area === 'athlete' && key === 'diaryFields') return [...new Set([...((mine as string[]) ?? []), ...((theirs as string[]) ?? [])])].sort()
+  if (area === 'athlete' && key === 'isSelf') return Boolean(mine) || Boolean(theirs)
+  return undefined
+}
+
+function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<string, string> | undefined): Verdict {
+  const m = fieldsOf(area, mine)
+  const t = fieldsOf(area, theirs)
+  const local = new Map<string, unknown>()
+  const server = new Map<string, unknown>()
+  const open: string[] = []
+  const both = (key: string, v: unknown) => {
+    if (v === undefined) return
+    local.set(key, v)
+    server.set(key, v)
+  }
+  for (const key of new Set([...m.keys(), ...t.keys()])) {
+    const mv = m.get(key)
+    const tv = t.get(key)
+    const mh = m.has(key) ? hashOf(mv) : undefined
+    const th = t.has(key) ? hashOf(tv) : undefined
+    const bh = base?.[key]
+    if (mh === th) both(key, mv)
+    // Ohne gemeinsamen Stand ist ein leeres Feld kein Widerspruch.
+    else if (!base && (mh === undefined || th === undefined)) both(key, mv ?? tv)
+    else if (base && mh === bh) both(key, tv)
+    else if (base && th === bh) both(key, mv)
+    else {
+      const settled = settle(area, key, mv, tv)
+      if (settled !== undefined) {
+        both(key, settled)
+        continue
+      }
+      if (mv !== undefined) local.set(key, mv)
+      if (tv !== undefined) server.set(key, tv)
+      open.push(key)
+    }
+  }
+  const id = String(mine.id) < String(theirs.id) ? mine.id : theirs.id
+  const build = (fields: Map<string, unknown>, like: Entry) => {
+    const value = valueOf(area, fields, like)
+    if (area !== 'biometrics') return value
+    return { ...value, id }
+  }
+  return { local: build(local, mine), server: build(server, theirs), conflict: open.length > 0 ? { fields: open, theirs, mineGone: false } : null }
+}
+
+/** Was mit einem Datensatz geschieht. `mm`/`tm`: die Löschmarken beider Seiten. */
+export function decide(
+  area: RecordArea,
+  mine: Entry | undefined,
+  theirs: Entry | undefined,
+  base: Shared | undefined,
+  mm?: DeletionMark,
+  tm?: DeletionMark,
+  /** Der Server trägt keine Marken (Stand einer älteren App): was fehlt, ist gelöscht. */
+  trustAbsence = false,
+): Verdict {
+  if (mine && theirs) {
+    if (isFieldArea(area)) return mergeFields(area, mine, theirs, typeof base === 'object' ? base : undefined)
+    const mh = hashOf(mine)
+    const th = hashOf(theirs)
+    if (mh === th) return { local: mine, server: theirs, conflict: null }
+    if (mh === base) return { local: theirs, server: theirs, conflict: null }
+    if (th === base) return { local: mine, server: mine, conflict: null }
+    return { local: mine, server: theirs, conflict: { fields: [], theirs, mineGone: false } }
+  }
+  if (mine) {
+    const goneThere = (tm?.gone === true && (mm == null || mm.gone || tm.n > mm.n)) || (trustAbsence && base !== undefined)
+    if (!goneThere) return { local: mine, server: mine, conflict: null }
+    if (isShared(area, mine, base)) return { local: undefined, server: undefined, conflict: null }
+    return { local: mine, server: undefined, conflict: { fields: [], theirs: null, mineGone: false } }
+  }
+  if (theirs) {
+    const goneHere = mm?.gone === true && mm.n > (tm?.n ?? 0)
+    if (!goneHere) return { local: theirs, server: theirs, conflict: null }
+    if (isShared(area, theirs, base)) return { local: undefined, server: undefined, conflict: null }
+    return { local: undefined, server: theirs, conflict: { fields: [], theirs, mineGone: true } }
+  }
+  return { local: undefined, server: undefined, conflict: null }
+}
+
+// --- Das Dokument eines Athleten --------------------------------------------------
+
+export interface MergedDocument {
+  /** Der Stand für dieses Gerät. Zeitreihen und Gesundheitsschicht sind die von `own`. */
+  local: StoredAthlete
+  /** Der Stand für den Server, noch mit den Zeitreihen von `own` (der Aufrufer entfernt sie). */
+  server: StoredAthlete
+  /** Der gemeinsame Stand mit dem, was JETZT auf dem Server steht (`remote`). */
+  base: Record<string, Shared>
+  conflicts: Conflict[]
+}
+
+/** Bereiche, in denen derselbe Inhalt unter zwei Kennungen ein Doppel ist und kein zweiter Eintrag. */
+const TWINS = new Set<string>(['results', 'observations'])
+
+const docMark = (m: DeletionMark) => (DOC_AREAS as readonly string[]).includes(m.area)
+
+type Audit = StoredAthlete['audit'][number]
+type Insight = StoredAthlete['insightState'][number]
+
+const later = (a: string | null, b: string | null): string | null => (a == null ? b : b == null ? a : a > b ? a : b)
+
+/** Merkstände der Hinweise: kein Streitfall. Was irgendwo bestätigt oder verworfen wurde, gilt. */
+function joinInsights(a: Insight[], b: Insight[]): Insight[] {
+  const out = new Map(a.map((s) => [s.key, s]))
+  for (const s of b) {
+    const own = out.get(s.key)
+    if (!own) out.set(s.key, s)
+    else if (hashOf(own) !== hashOf(s)) {
+      const lead = own.lastSeenAt >= s.lastSeenAt ? own : s
+      out.set(s.key, {
+        ...lead,
+        firstSeenAt: own.firstSeenAt < s.firstSeenAt ? own.firstSeenAt : s.firstSeenAt,
+        acknowledgedAt: later(own.acknowledgedAt, s.acknowledgedAt),
+        dismissedAt: later(own.dismissedAt, s.dismissedAt),
+        cooldownUntil: later(own.cooldownUntil, s.cooldownUntil),
+      })
+    }
+  }
+  // Feste Reihenfolge: sonst sähe jedes Gerät eine Änderung, wo keine ist.
+  return [...out.values()].sort((x, y) => x.key.localeCompare(y.key)).slice(0, 500)
+}
+
+function joinAudit(a: Audit[], b: Audit[], keep: number): Audit[] {
+  const out = new Map([...b, ...a].map((e) => [e.id, e]))
+  return [...out.values()].sort((x, y) => y.at.localeCompare(x.at) || x.id.localeCompare(y.id)).slice(0, keep)
+}
+
+/**
+ * Zwei Dokumente zusammenführen. `own` und `remote` sind beide schon um das
+ * bereinigt, was dieses Gerät nicht senden darf. `base` ist der gemeinsame
+ * Stand je Datensatz («Bereich/Kennung»); fehlt er ganz, kennt dieses Gerät
+ * den Serverstand noch nicht.
+ */
+export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: Record<string, Shared> | undefined, options: { trustAbsence?: boolean; auditKeep?: number } = {}): MergedDocument {
+  let local = own
+  let server: StoredAthlete = { ...remote, diary: own.diary, workouts: own.workouts, decisions: own.decisions, meals: own.meals, activities: own.activities, health: own.health, peakWeeks: own.peakWeeks }
+  const nextBase: Record<string, Shared> = {}
+  const conflicts: Conflict[] = []
+
+  const mineMarks = new Map(own.deletions.map((m) => [markKey(m), m]))
+  const theirMarks = new Map(remote.deletions.filter(docMark).map((m) => [markKey(m), m]))
+  const localMarks = new Map(mineMarks)
+  const serverMarks = new Map(theirMarks)
+  for (const [key, mark] of mineMarks) if (docMark(mark)) serverMarks.set(key, newerMark(mark, theirMarks.get(key))!)
+  for (const [key, mark] of theirMarks) localMarks.set(key, newerMark(mineMarks.get(key), mark)!)
+
+  const report = (area: RecordArea, id: string, v: Verdict) => {
+    if (!v.conflict) return
+    const key = `${area}/${id}`
+    conflicts.push({ athleteId: own.id, area, id, ...v.conflict, markN: theirMarks.get(key)?.n ?? 0, revision: null })
+    // Solange niemand entschieden hat, behält jede Seite ihre eigene Marke.
+    const restore = (into: Map<string, DeletionMark>, mark: DeletionMark | undefined) => (mark ? into.set(key, mark) : into.delete(key))
+    restore(localMarks, mineMarks.get(key))
+    restore(serverMarks, theirMarks.get(key))
+  }
+
+  for (const area of DOC_AREAS) {
+    const m = entriesOf(own, area)
+    const t = entriesOf(remote, area)
+    if (TWINS.has(area)) dropTwins(area, m, t, base, localMarks, serverMarks)
+    const localOut = new Map<string, Entry>()
+    const serverOut = new Map<string, Entry>()
+    for (const id of new Set([...m.keys(), ...t.keys()])) {
+      const key = `${area}/${id}`
+      const theirs = t.get(id)
+      const v = decide(area, m.get(id), theirs, base?.[key], mineMarks.get(key), theirMarks.get(key), options.trustAbsence)
+      if (v.local) localOut.set(id, v.local)
+      if (v.server) serverOut.set(id, v.server)
+      if (theirs) nextBase[key] = sharedOf(area, theirs, v.conflict ? (isFieldArea(area) && v.conflict.fields.length > 0 ? v.conflict.fields : [OPEN]) : [])
+      else if (v.conflict) nextBase[key] = OPEN
+      report(area, id, v)
+    }
+    local = withList(local, area, arrange(area, m.keys(), localOut))
+    server = withList(server, area, arrange(area, t.keys(), serverOut))
+  }
+
+  for (const area of ['profile', 'athlete'] as const) {
+    const pick = (a: StoredAthlete) => (area === 'profile' ? a.profile : a) as unknown as Entry
+    const v = decide(area, pick(own), pick(remote), base?.[`${area}/`])
+    nextBase[`${area}/`] = sharedOf(area, pick(remote), v.conflict?.fields)
+    if (area === 'profile') {
+      local = { ...local, profile: v.local as unknown as StoredAthlete['profile'] }
+      server = { ...server, profile: v.server as unknown as StoredAthlete['profile'] }
+    } else {
+      local = { ...local, ...onlyFields(v.local!) }
+      server = { ...server, ...onlyFields(v.server!) }
+    }
+    if (v.conflict) v.conflict.theirs = area === 'athlete' ? onlyFields(v.conflict.theirs!) : v.conflict.theirs
+    report(area, '', v)
+  }
+
+  const audit = joinAudit(own.audit, remote.audit, options.auditKeep ?? 200)
+  const insightState = joinInsights(own.insightState, remote.insightState)
+  const createdAt = own.createdAt < remote.createdAt ? own.createdAt : remote.createdAt
+  return {
+    local: { ...local, audit, insightState, createdAt, deletions: packMarks(localMarks.values()) },
+    server: { ...server, audit, insightState, createdAt, deletions: packMarks(serverMarks.values()) },
+    base: nextBase,
+    conflicts,
+  }
+}
+
+function onlyFields(value: Entry): Entry {
+  const { name, notes, isSelf, shareCheckins, archived, consent, cockpit, nutrition, coachMaxAge, diaryFields } = value
+  return { name, notes, isSelf, shareCheckins, archived, consent, cockpit, nutrition, coachMaxAge, diaryFields }
+}
+
+/**
+ * Derselbe Messwert, auf zwei Geräten zugleich eingetragen oder importiert:
+ * gleicher Inhalt, zwei Kennungen, beide neu. Es bleibt einer — auf jedem
+ * Gerät derselbe (die kleinere Kennung).
+ */
+function dropTwins(
+  area: DocArea,
+  mine: Map<string, Entry>,
+  theirs: Map<string, Entry>,
+  base: Record<string, Shared> | undefined,
+  localMarks: Map<string, DeletionMark>,
+  serverMarks: Map<string, DeletionMark>,
+): void {
+  const fresh = (own: Map<string, Entry>, other: Map<string, Entry>) => [...own].filter(([id]) => !other.has(id) && base?.[`${area}/${id}`] === undefined && !localMarks.get(`${area}/${id}`)?.gone)
+  const bySignature = new Map(fresh(theirs, mine).map(([id, e]) => [signatureOf(e), id]))
+  if (bySignature.size === 0) return
+  for (const [id, entry] of fresh(mine, theirs)) {
+    const signature = signatureOf(entry)
+    const twin = bySignature.get(signature)
+    if (!twin) continue
+    bySignature.delete(signature)
+    const gone = id < twin ? twin : id
+    ;(gone === id ? mine : theirs).delete(gone)
+    const mark: DeletionMark = { area, id: gone, at: entry.createdAt ? String(entry.createdAt) : new Date(0).toISOString(), n: 1, gone: true }
+    localMarks.set(markKey(mark), mark)
+    serverMarks.set(markKey(mark), mark)
+  }
+}
+
+/** Der gemeinsame Stand eines Dokuments, wenn beide Seiten `athlete` tragen. */
+export function sharedDocument(athlete: StoredAthlete): Record<string, Shared> {
+  const out: Record<string, Shared> = {}
+  for (const area of DOC_AREAS) for (const [id, entry] of entriesOf(athlete, area)) out[`${area}/${id}`] = sharedOf(area, entry)
+  out['profile/'] = sharedOf('profile', athlete.profile as unknown as Entry)
+  out['athlete/'] = sharedOf('athlete', athlete as unknown as Entry)
+  return out
+}
+
+/** Datensätze des Dokuments, die vom gemeinsamen Stand abweichen (Neues, Geändertes, Gelöschtes). */
+export function changedInDocument(athlete: StoredAthlete, base: Record<string, Shared>): string[] {
+  const out: string[] = []
+  const seen = new Set<string>()
+  const check = (area: RecordArea, id: string, value: Entry) => {
+    const key = `${area}/${id}`
+    seen.add(key)
+    if (!isShared(area, value, base[key]) && !isOpen(base[key])) out.push(key)
+  }
+  for (const area of DOC_AREAS) for (const [id, entry] of entriesOf(athlete, area)) check(area, id, entry)
+  check('profile', '', athlete.profile as unknown as Entry)
+  check('athlete', '', athlete as unknown as Entry)
+  const gone = new Set(athlete.deletions.filter((m) => m.gone).map(markKey))
+  for (const key of Object.keys(base)) if (!seen.has(key) && gone.has(key) && !isOpen(base[key])) out.push(key)
+  return out
+}
+
+export function isOpen(base: Shared | undefined): boolean {
+  return base === OPEN || (typeof base === 'object' && Object.values(base).includes(OPEN))
+}
+
+// --- Einen Konflikt entscheiden ------------------------------------------------------
+
+export type Choice = 'mine' | 'theirs' | 'both'
+
+const COPYABLE = new Set<string>(['results', 'observations', 'planTemplates', 'focuses', 'motionEntries', 'trainingBlocks', 'workouts', 'decisions', 'meals'])
+
+/** «Beide behalten» nur, wo zwei Einträge nebeneinander einen Sinn ergeben. */
+export function canKeepBoth(c: Conflict, mine: Entry | undefined): boolean {
+  if (!c.theirs || c.mineGone || !mine) return false
+  if (c.area === 'athlete') return c.fields.length === 1 && c.fields[0] === 'notes'
+  return COPYABLE.has(c.area)
+}
+
+/**
+ * Die andere Fassung als eigener Eintrag. Die Kennung folgt aus dem Inhalt:
+ * entscheiden zwei Geräte gleich, entsteht dieselbe Kopie, nicht zwei. Ein Plan
+ * kommt pausiert dazu — es läuft nie unbemerkt ein zweiter.
+ */
+export function copyOf(c: Conflict): Entry {
+  const theirs = c.theirs!
+  const id = `${c.id.slice(0, 50)}~${hashOf(theirs).split('-').slice(1).join('')}`
+  if (c.area === 'trainingBlocks') return { ...theirs, id, status: theirs.status === 'active' ? 'paused' : theirs.status, assignmentId: null }
+  // Die Last steht schon an der Tagebuch-Einheit der eigenen Fassung.
+  if (c.area === 'workouts') return { ...theirs, id, diarySessionId: null }
+  return { ...theirs, id }
+}
+
+/** Die strittigen Felder aus `theirs` in den hiesigen Datensatz übernehmen, oder ihn ganz ersetzen. */
+export function takeTheirs(c: Conflict, mine: Entry | undefined): Entry | undefined {
+  if (!c.theirs) return undefined
+  if (!mine || !isFieldArea(c.area) || c.fields.length === 0) return c.theirs
+  const theirs = fieldsOf(c.area, c.theirs)
+  const fields = fieldsOf(c.area, mine)
+  for (const key of c.fields) {
+    if (theirs.has(key)) fields.set(key, theirs.get(key))
+    else fields.delete(key)
+  }
+  return valueOf(c.area, fields, mine)
+}
+
+/** Der gemeinsame Stand nach der Entscheidung: der Serverstand ist gesehen, strittig ist nichts mehr. */
+export function settleShared(c: Conflict, base: Shared | undefined): Shared | undefined {
+  if (!c.theirs) return undefined
+  if (!isFieldArea(c.area) || c.fields.length === 0) return sharedOf(c.area, c.theirs)
+  const theirs = fieldsOf(c.area, c.theirs)
+  const out: Record<string, string> = typeof base === 'object' ? { ...base } : (sharedOf(c.area, c.theirs) as Record<string, string>)
+  for (const key of c.fields) {
+    if (theirs.has(key)) out[key] = hashOf(theirs.get(key))
+    else delete out[key]
+  }
+  return out
+}

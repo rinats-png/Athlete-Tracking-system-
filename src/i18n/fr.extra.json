@@ -4640,7 +4640,12 @@
       "name": "Nom",
       "athlete": "Athlète",
       "store": "Données",
-      "other": "Autre"
+      "other": "Autre",
+      "profile": "Profil",
+      "settings": "Nom, notes et réglages",
+      "motionEntries": "Analyses du mouvement",
+      "calibrations": "Étalonnages de la caméra",
+      "referenceReps": "Répétitions de référence personnelles"
     }
   },
   "sync": {
@@ -4652,14 +4657,9 @@
     "now": "Synchroniser maintenant",
     "working": "Synchronisation …",
     "last": "Dernière synchronisation : {{date}}",
-    "never": "Jamais synchronisé.",
     "result": "{{pushed}} envoyés, {{pulled}} récupérés, {{series}} entrées synchronisées.",
     "offline": "Pas de connexion. La synchronisation rattrapera dès que tu seras en ligne.",
-    "conflictTitle": "États divergents",
-    "conflictBody": "Cet athlète a été modifié différemment sur deux appareils. KYDON n’a rien écrasé. Décide quelles données s’appliquent.",
-    "conflictKeepLocal": "Garder les données de cet appareil",
-    "conflictKeepServer": "Reprendre les données du compte",
-    "conflictExplain": "Il s’agit des données uniques, comme le nom, le profil et les notes. Les résultats et les plans présents sur un seul appareil sont conservés dans les deux cas.",
+    "conflictBody": "Ces entrées ont été modifiées différemment sur deux appareils. Les deux versions sont conservées. Choisis pour chaque entrée celle qui s’applique.",
     "whatLeaves": "Synchronisés : mesures, données de profil, notes, priorités d’entraînement, plans ainsi que journal, séances, décisions et repas. Non inclus : ton mot de passe, les sorties importées et les données de santé — elles ont leur propre canal chiffré. Les données liées à la santé (sommeil, stress, pouls, masse grasse, troubles) uniquement avec ton consentement explicite.",
     "auto": "KYDON synchronise tout seul : au démarrage, après chaque modification et dès que le réseau revient.",
     "paused": "La synchronisation est désactivée depuis le {{date}}.",
@@ -4677,6 +4677,26 @@
       "local": "La mesure continue comme avant, même hors ligne. Tu peux réactiver la synchronisation à tout moment ; elle rattrape alors ce qui manque.",
       "confirm": "Désactiver quand même",
       "keep": "Garder la synchronisation"
+    },
+    "mine": "Cet appareil",
+    "theirs": "Autre appareil",
+    "detail": "Donnée",
+    "keepMine": "Utiliser ma version",
+    "keepTheirs": "Utiliser l’autre version",
+    "keepBoth": "Garder les deux",
+    "deletedHere": "Supprimé sur cet appareil, mais modifié sur l’autre. « Ma version » supprime l’entrée partout, « l’autre version » la rétablit.",
+    "deletedThere": "Supprimé sur l’autre appareil, modifié ici. « Ma version » garde l’entrée, « l’autre version » la supprime aussi ici.",
+    "otherDiffer": "Les versions diffèrent sur d’autres détails.",
+    "status": {
+      "synced": "Tout est synchronisé",
+      "working": "Synchronisation …",
+      "never": "Jamais synchronisé",
+      "pending_one": "Une modification attend la synchronisation",
+      "pending_other": "{{count}} modifications attendent la synchronisation",
+      "offline_one": "Hors ligne : une modification attend sur cet appareil",
+      "offline_other": "Hors ligne : {{count}} modifications attendent sur cet appareil",
+      "conflicts_one": "Une entrée attend ta décision",
+      "conflicts_other": "{{count}} entrées attendent ta décision"
     }
   },
   "sensitiveConsent": {
@@ -6374,5 +6394,100 @@
     "listEmpty": "Rien de prévu. Ouvre un test dans l’historique et choisis l’intervalle.",
     "remove": "Retirer",
     "removeNamed": "Retirer la planification de {{test}}"
+  },
+  "record": {
+    "status": {
+      "active": "en cours",
+      "paused": "en pause",
+      "closed": "terminé"
+    },
+    "field": {
+      "date": "Date",
+      "score": "Résultat",
+      "note": "Note",
+      "value": "Valeur",
+      "weight": "Poids",
+      "bodyFat": "Masse grasse (%)",
+      "restingHr": "FC au repos",
+      "maxHr": "FC maximale",
+      "session": "Séance",
+      "title": "Titre",
+      "duration": "Durée (min)",
+      "rpe": "RPE",
+      "name": "Nom",
+      "status": "État",
+      "weeks": "Semaines",
+      "sessions": "Séances prévues",
+      "completions": "Séances effectuées",
+      "items": "Aliments",
+      "decision": "Décision",
+      "observation": "Observation",
+      "expected": "Attendu",
+      "actual": "Constaté",
+      "reviewOn": "À revoir le",
+      "firstName": "Prénom",
+      "lastName": "Nom de famille",
+      "birthDate": "Date de naissance",
+      "height": "Taille (cm)",
+      "sport": "Sport",
+      "goal": "Objectif",
+      "sessionsPerWeek": "Séances par semaine",
+      "competition": "Compétition",
+      "archived": "Archivé"
+    }
+  },
+  "restore": {
+    "title": "Restaurer une sauvegarde",
+    "from": "Sauvegarde du {{date}}.",
+    "fromUnknown": "Sauvegarde sans date.",
+    "intro": "Rien ne disparaît de tes données actuelles. Choisis ce qui doit être ajouté.",
+    "foreign": "Cette sauvegarde provient d’un autre compte. Les entrées choisies iraient dans ce compte et seraient synchronisées avec lui. Je le veux.",
+    "group": {
+      "new": "Nouveau : {{n}}",
+      "changed": "Modifié : {{n}}",
+      "conflict": "Conflits possibles : {{n}}",
+      "deleted": "Supprimé entre-temps : {{n}}",
+      "same": "Inchangé : {{n}}"
+    },
+    "hint": {
+      "new": "Absent des données actuelles.",
+      "changed": "Différent aujourd’hui. Si tu le choisis, la version de la sauvegarde s’applique.",
+      "conflict": "Modifié après la sauvegarde. Si tu le choisis, l’ancienne version écrase la plus récente.",
+      "deleted": "Tu l’as supprimé volontairement. Il ne revient que si tu le choisis ici, et alors aussi sur tes autres appareils.",
+      "same": "Rien à faire ici."
+    },
+    "all": "Tout",
+    "show": "Voir en détail",
+    "more": "Afficher {{count}} de plus",
+    "wholeAthlete": "athlète complet, {{count}} entrées",
+    "change": "{{label}} : maintenant {{now}}, ensuite {{then}}",
+    "safety": "KYDON enregistre d’abord tes données actuelles sur cet appareil. Tu pourras ensuite annuler la restauration.",
+    "apply_one": "Restaurer une entrée",
+    "apply_other": "Restaurer {{count}} entrées",
+    "nothing": "Rien de sélectionné",
+    "error": {
+      "no_backup": "Tes données actuelles n’ont pas pu être enregistrées (mémoire pleine ou mode privé). Rien n’a été restauré.",
+      "changed": "Tes données viennent de changer. Vérifie l’aperçu et appuie à nouveau.",
+      "storage_full": "La mémoire de l’appareil ne suffit pas. Rien n’a été restauré."
+    },
+    "last_one": "Une entrée a été restaurée le {{date}}.",
+    "last_other": "{{count}} entrées ont été restaurées le {{date}}.",
+    "undo": "Annuler",
+    "undone_one": "Une entrée est revenue à son état précédent.",
+    "undone_other": "{{count}} entrées sont revenues à leur état précédent.",
+    "undoKept_one": "Une a été modifiée depuis et reste telle quelle.",
+    "undoKept_other": "{{count}} ont été modifiées depuis et restent telles quelles.",
+    "undoFailed": "L’annulation a échoué. Tes données sont inchangées."
+  },
+  "planChoice": {
+    "title": "Deux plans sont en cours en même temps",
+    "body": "Ils viennent d’appareils différents. Choisis celui qui continue. L’autre est mis en pause et garde toutes ses séances.",
+    "pausedTitle": "Plans en pause",
+    "pausedBody": "Conservés avec toutes leurs séances. Tu peux les reprendre à tout moment.",
+    "pausedSwap": "Conservés avec toutes leurs séances. Si tu en reprends un, le plan en cours est mis en pause.",
+    "line": "Début {{date}} · {{weeks}} semaines · {{done}} effectuées",
+    "continue": "Reprendre",
+    "pause": "Mettre en pause",
+    "isPaused": "Ce plan est en pause. Toutes ses séances sont conservées."
   }
 }

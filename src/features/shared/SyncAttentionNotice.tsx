@@ -5,9 +5,9 @@ import type { SyncAttention } from './useAutoSync'
 
 /**
  * Was der automatische Abgleich nicht allein lösen kann — als schmale Zeile
- * über dem Inhalt. Nur drei Fälle: die Anmeldung ist abgelaufen, der Bestand
- * gehört zu einem anderen Konto, oder ein Athlet wurde auf zwei Geräten
- * verschieden geändert. Alles andere (kein Netz, Server kurz weg) holt der
+ * über dem Inhalt: abgelaufene Anmeldung, fremder Bestand, zwei Fassungen
+ * desselben Eintrags, zwei laufende Pläne, oder etwas im Konto, das diese App
+ * nicht lesen kann. Alles andere (kein Netz, Server kurz weg) holt der
  * Abgleich von selbst nach.
  */
 export function SyncAttentionNotice({ attention }: { attention: SyncAttention }) {
@@ -39,10 +39,10 @@ export function SyncAttentionNotice({ attention }: { attention: SyncAttention })
         </Button>
       ) : (
         <Link
-          to="/profil#sync"
+          to={attention === 'plans' ? '/plan' : '/profil#sync'}
           className="inline-flex min-h-11 items-center font-medium text-accent-text underline underline-offset-2"
         >
-          {t('syncAttention.open')}
+          {t(attention === 'plans' ? 'syncAttention.openPlans' : 'syncAttention.open')}
         </Link>
       )}
     </div>

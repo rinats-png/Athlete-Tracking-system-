@@ -4640,7 +4640,12 @@
       "name": "Naam",
       "athlete": "Atleet",
       "store": "Gegevens",
-      "other": "Overig"
+      "other": "Overig",
+      "profile": "Profiel",
+      "settings": "Naam, notities en instellingen",
+      "motionEntries": "Bewegingsanalyses",
+      "calibrations": "Camerakalibraties",
+      "referenceReps": "Eigen referentieherhalingen"
     }
   },
   "sync": {
@@ -4652,14 +4657,9 @@
     "now": "Nu synchroniseren",
     "working": "Synchroniseren …",
     "last": "Laatst gesynchroniseerd: {{date}}",
-    "never": "Nooit gesynchroniseerd.",
     "result": "{{pushed}} geüpload, {{pulled}} opgehaald, {{series}} items gesynchroniseerd.",
     "offline": "Geen verbinding. De synchronisatie haalt het in zodra je weer online bent.",
-    "conflictTitle": "Afwijkende toestand",
-    "conflictBody": "Deze atleet is op twee apparaten verschillend gewijzigd. KYDON heeft niets overschreven. Beslis welke gegevens gelden.",
-    "conflictKeepLocal": "Gegevens van dit apparaat houden",
-    "conflictKeepServer": "Gegevens uit het account overnemen",
-    "conflictExplain": "Het gaat om gegevens die maar één keer bestaan, zoals naam, profiel en notities. Resultaten en plannen die maar één apparaat heeft, blijven in beide gevallen behouden.",
+    "conflictBody": "Deze items zijn op twee apparaten verschillend gewijzigd. Beide versies zijn bewaard. Kies per item welke geldt.",
     "whatLeaves": "Gesynchroniseerd worden metingen, profielgegevens, notities, trainingsprioriteiten, plannen en daarnaast dagboek, trainingen, beslissingen en maaltijden. Niet inbegrepen: je wachtwoord, geïmporteerde activiteiten en gezondheidsgegevens — die hebben hun eigen versleutelde route. Gezondheidsgerelateerde gegevens (slaap, stress, hartslag, vetpercentage, klachten) alleen met je uitdrukkelijke toestemming.",
     "auto": "KYDON synchroniseert vanzelf: na het starten, na elke wijziging en zodra er weer netwerk is.",
     "paused": "De synchronisatie staat sinds {{date}} uit.",
@@ -4677,6 +4677,26 @@
       "local": "Meten werkt zoals altijd, ook zonder netwerk. Je kunt de synchronisatie op elk moment weer inschakelen; dan wordt ingehaald wat ontbreekt.",
       "confirm": "Toch uitschakelen",
       "keep": "Synchronisatie aanhouden"
+    },
+    "mine": "Dit apparaat",
+    "theirs": "Ander apparaat",
+    "detail": "Gegeven",
+    "keepMine": "Mijn versie gebruiken",
+    "keepTheirs": "Andere versie gebruiken",
+    "keepBoth": "Beide bewaren",
+    "deletedHere": "Verwijderd op dit apparaat, maar gewijzigd op het andere. ‘Mijn versie’ verwijdert het item overal, ‘andere versie’ haalt het terug.",
+    "deletedThere": "Verwijderd op het andere apparaat, hier gewijzigd. ‘Mijn versie’ bewaart het item, ‘andere versie’ verwijdert het ook hier.",
+    "otherDiffer": "De versies verschillen in verdere details.",
+    "status": {
+      "synced": "Alles gesynchroniseerd",
+      "working": "Synchroniseert …",
+      "never": "Nog nooit gesynchroniseerd",
+      "pending_one": "Eén wijziging wacht op synchronisatie",
+      "pending_other": "{{count}} wijzigingen wachten op synchronisatie",
+      "offline_one": "Offline: één wijziging wacht op dit apparaat",
+      "offline_other": "Offline: {{count}} wijzigingen wachten op dit apparaat",
+      "conflicts_one": "Eén item vraagt om je beslissing",
+      "conflicts_other": "{{count}} items vragen om je beslissing"
     }
   },
   "sensitiveConsent": {
@@ -6374,5 +6394,100 @@
     "listEmpty": "Nog niets gepland. Open een test in je verloop en kies het interval.",
     "remove": "Verwijderen",
     "removeNamed": "Planning voor {{test}} verwijderen"
+  },
+  "record": {
+    "status": {
+      "active": "loopt",
+      "paused": "gepauzeerd",
+      "closed": "afgerond"
+    },
+    "field": {
+      "date": "Datum",
+      "score": "Resultaat",
+      "note": "Notitie",
+      "value": "Waarde",
+      "weight": "Gewicht",
+      "bodyFat": "Lichaamsvet (%)",
+      "restingHr": "Rusthartslag",
+      "maxHr": "Maximale hartslag",
+      "session": "Training",
+      "title": "Titel",
+      "duration": "Duur (min)",
+      "rpe": "RPE",
+      "name": "Naam",
+      "status": "Status",
+      "weeks": "Weken",
+      "sessions": "Geplande trainingen",
+      "completions": "Voltooide trainingen",
+      "items": "Voedingsmiddelen",
+      "decision": "Beslissing",
+      "observation": "Observatie",
+      "expected": "Verwacht",
+      "actual": "Uitkomst",
+      "reviewOn": "Beoordelen op",
+      "firstName": "Voornaam",
+      "lastName": "Achternaam",
+      "birthDate": "Geboortedatum",
+      "height": "Lengte (cm)",
+      "sport": "Sport",
+      "goal": "Doel",
+      "sessionsPerWeek": "Trainingen per week",
+      "competition": "Wedstrijd",
+      "archived": "Gearchiveerd"
+    }
+  },
+  "restore": {
+    "title": "Back-up terugzetten",
+    "from": "Back-up van {{date}}.",
+    "fromUnknown": "Back-up zonder datum.",
+    "intro": "Er verdwijnt niets uit je huidige gegevens. Kies wat erbij moet komen.",
+    "foreign": "Deze back-up komt uit een ander account. Gekozen items komen in dit account en worden ermee gesynchroniseerd. Dat wil ik.",
+    "group": {
+      "new": "Nieuw: {{n}}",
+      "changed": "Gewijzigd: {{n}}",
+      "conflict": "Mogelijke conflicten: {{n}}",
+      "deleted": "Intussen verwijderd: {{n}}",
+      "same": "Ongewijzigd: {{n}}"
+    },
+    "hint": {
+      "new": "Ontbreekt in de huidige gegevens.",
+      "changed": "Is nu anders. Als je het kiest, geldt de versie uit de back-up.",
+      "conflict": "Na de back-up nog gewijzigd. Als je het kiest, overschrijft de oudere versie de nieuwere.",
+      "deleted": "Je hebt dit bewust verwijderd. Het komt alleen terug als je het hier kiest, en dan ook op je andere apparaten.",
+      "same": "Hier is niets te doen."
+    },
+    "all": "Alles",
+    "show": "Afzonderlijk bekijken",
+    "more": "Nog {{count}} tonen",
+    "wholeAthlete": "volledige atleet, {{count}} items",
+    "change": "{{label}}: nu {{now}}, daarna {{then}}",
+    "safety": "KYDON bewaart eerst je huidige gegevens op dit apparaat. Je kunt het terugzetten daarna ongedaan maken.",
+    "apply_one": "Eén item terugzetten",
+    "apply_other": "{{count}} items terugzetten",
+    "nothing": "Niets gekozen",
+    "error": {
+      "no_backup": "Je huidige gegevens konden niet worden bewaard (geheugen vol of privémodus). Er is niets teruggezet.",
+      "changed": "Je gegevens zijn net gewijzigd. Controleer het voorbeeld en tik opnieuw.",
+      "storage_full": "Er is niet genoeg geheugen op dit apparaat. Er is niets teruggezet."
+    },
+    "last_one": "Op {{date}} is één item teruggezet.",
+    "last_other": "Op {{date}} zijn {{count}} items teruggezet.",
+    "undo": "Ongedaan maken",
+    "undone_one": "Eén item staat weer zoals eerst.",
+    "undone_other": "{{count}} items staan weer zoals eerst.",
+    "undoKept_one": "Eén is sindsdien gewijzigd en blijft zoals het is.",
+    "undoKept_other": "{{count}} zijn sindsdien gewijzigd en blijven zoals ze zijn.",
+    "undoFailed": "Ongedaan maken is niet gelukt. Je gegevens zijn ongewijzigd."
+  },
+  "planChoice": {
+    "title": "Er lopen twee plannen tegelijk",
+    "body": "Ze komen van verschillende apparaten. Kies het plan dat doorloopt. Het andere pauzeert en behoudt alle trainingen.",
+    "pausedTitle": "Gepauzeerde plannen",
+    "pausedBody": "Bewaard met alle trainingen. Je kunt ze altijd voortzetten.",
+    "pausedSwap": "Bewaard met alle trainingen. Zet je er een voort, dan pauzeert het lopende plan.",
+    "line": "Start {{date}} · {{weeks}} weken · {{done}} voltooid",
+    "continue": "Voortzetten",
+    "pause": "Pauzeren",
+    "isPaused": "Dit plan is gepauzeerd. Alle trainingen zijn bewaard."
   }
 }

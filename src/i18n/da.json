@@ -2238,9 +2238,13 @@
   "syncAttention": {
     "signedOut": "Dit login er udløbet. Du kan stadig måle på denne enhed; synkronisering sker først efter et nyt login.",
     "otherAccount": "Dataene på denne enhed hører til en anden konto og synkroniseres derfor ikke. Log ind med den konto, eller ryd enheden i profilen.",
-    "conflict": "En atlet er ændret anderledes på en anden enhed. KYDON har ikke overskrevet noget — beslut i profilen.",
+    "conflict": "En post er ændret forskelligt på to enheder. Begge versioner er bevaret — beslut i profilen.",
     "signIn": "Log ind igen",
-    "open": "Til synkronisering"
+    "open": "Til synkronisering",
+    "unreadable": "En del af dine data i kontoen kunne ikke læses og mangler på denne enhed. Den ligger uændret der; alt andet er synkroniseret.",
+    "newerVersion": "I kontoen ligger data fra en nyere KYDON-version. De forbliver urørte. Opdater appen for at se dem her.",
+    "plans": "To træningsplaner kører samtidig. Begge er bevaret — vælg, hvilken der fortsætter.",
+    "openPlans": "Til planerne"
   },
   "quickStart": {
     "title": "Kom i gang nu — uden plan",

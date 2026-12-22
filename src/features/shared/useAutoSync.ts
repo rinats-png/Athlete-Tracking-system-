@@ -4,6 +4,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { hasStoredSession } from '@/lib/supabase/session'
 import { onSyncPreferenceChange, syncEnabled } from '@/lib/supabase/syncPreference'
 import { onSyncStateChange, readSyncState } from '@/lib/supabase/syncState'
+import { planMode } from '@/domain/planMode'
 
 /**
  * Der automatische Abgleich.
@@ -23,7 +24,7 @@ import { onSyncStateChange, readSyncState } from '@/lib/supabase/syncState'
  * Zurück kommt, was der Mensch wissen muss — und nur das. Ein fehlendes Netz
  * ist kein Hinweis wert, es ist der Normalfall in der Halle.
  */
-export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount'
+export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'plans'
 
 const START_DELAY_MS = 2_000
 const AFTER_CHANGE_MS = 12_000
@@ -33,15 +34,11 @@ const RETRY_MS = 15_000
 const RETRY_MAX_MS = 15 * 60_000
 
 export function useAutoSync(): SyncAttention {
-  const { mode, store, currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes } = useAppData()
+  const { mode, store, syncTarget } = useAppData()
   const [enabled, setEnabled] = useState(syncEnabled)
   const [attention, setAttention] = useState<SyncAttention>(() =>
     readSyncState().conflicts.length > 0 ? 'conflict' : null,
   )
-
-  // Immer der jüngste Stand, ohne den Zeitplan bei jedem Bestand neu zu bauen.
-  const latest = useRef({ currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes })
-  latest.current = { currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes }
 
   const running = useRef(false)
   const again = useRef(false)
@@ -72,12 +69,13 @@ export function useAutoSync(): SyncAttention {
     let failed = false
     try {
       const { syncOnce } = await import('@/lib/supabase/sync')
-      const l = latest.current
       // Der Bestand wird erst in der Sperre gelesen (syncOnce), nicht hier.
-      const report = await syncOnce(l.currentStore, l.mergeAthletes, l.mergeSeriesRows, l.replacePool, l.dropAthletes)
+      const report = await syncOnce(syncTarget)
       lastRun.current = Date.now()
       if (report.reason === 'not_signed_in') setAttention('signedOut')
       else if (report.reason === 'other_account') setAttention('otherAccount')
+      else if (report.reason === 'newer_version') setAttention('newerVersion')
+      else if (report.reason === 'unreadable') setAttention('unreadable')
       // `ok` ist bei einem Konflikt falsch — der Lauf ist trotzdem durch, und
       // genau dann muss der Hinweis erscheinen.
       else if (report.reason == null) setAttention(report.conflicts.length > 0 ? 'conflict' : null)
@@ -99,7 +97,7 @@ export function useAutoSync(): SyncAttention {
     }
     // `schedule` ist unten definiert und stabil.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [syncTarget])
 
   const schedule = useCallback(
     (ms: number) => {
@@ -141,5 +139,7 @@ export function useAutoSync(): SyncAttention {
     [],
   )
 
-  return active ? attention : null
+  // Nach einem Abgleich können zwei Pläne laufen: das entscheidet ein Mensch.
+  const plansOpen = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off' && (store.athletes.find((a) => a.id === store.activeAthleteId)?.trainingBlocks.filter((b) => b.status === 'active').length ?? 0) > 1
+  return (active ? attention : null) ?? (plansOpen ? 'plans' : null)
 }

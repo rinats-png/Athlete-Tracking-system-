@@ -6,7 +6,7 @@ import {
   parseStoredData,
 } from "../src/lib/store/schema";
 import type { StoredResult } from "../src/lib/store/localStore";
-import { exportData, importData, loadData } from "../src/lib/store/localStore";
+import { exportData, importData, loadData, saveData } from "../src/lib/store/localStore";
 
 /**
  * Bestandsschutz.
@@ -223,8 +223,8 @@ test.describe("Export und Import", () => {
     expect(outcome.error).toBeNull();
     expect(outcome.ok).toBe(true);
     expect(outcome.data).toEqual(original);
-    // Und der Bestand liegt danach wirklich im Speicher.
-    expect(loadData().data).toEqual(original);
+    // Gespeichert ist noch nichts: erst zeigt die Vorschau, was dazukäme.
+    expect(loadData().data.athletes[0].results).toEqual([]);
   });
 
   test("ein Export ohne Umschlag bleibt lesbar", () => {
@@ -248,7 +248,7 @@ test.describe("Export und Import", () => {
 
   test("ein fehlgeschlagener Import lässt den vorhandenen Bestand stehen", () => {
     const bestand = storeWith([result("r1")]);
-    importData(exportData(bestand, APP_VERSION));
+    saveData(bestand);
 
     expect(importData("{kein json").ok).toBe(false);
     expect(loadData().data.athletes[0].results.map((r) => r.id)).toEqual(["r1"]);

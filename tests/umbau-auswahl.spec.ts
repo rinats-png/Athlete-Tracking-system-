@@ -172,14 +172,14 @@ test('Stufe einer Bandtabelle folgt der Richtung der Kennzahl', () => {
 })
 
 test('Schema 50: Referenzstempel, Wiederholung und Rückweg', () => {
-  expect(CURRENT_SCHEMA_VERSION).toBe(50)
+  expect(CURRENT_SCHEMA_VERSION).toBeGreaterThanOrEqual(50)
   const old = emptyData() as any
   old.version = 49
   const stored = result(SJFT, { sjft_index: 12 }, { ageYears: 25 })
   old.athletes[0].results = [stored]
   const original = JSON.parse(JSON.stringify(old))
   const up = parseStoredData(old).data!
-  expect(up.version).toBe(50)
+  expect(up.version).toBe(CURRENT_SCHEMA_VERSION)
   expect(old).toEqual(original)
   expect(up.athletes[0].results[0].metrics).toEqual(stored.metrics)
   expect(up.athletes[0].results[0].reference ?? null).toBeNull()
@@ -197,7 +197,7 @@ test('Schema 50: Referenzstempel, Wiederholung und Rückweg', () => {
   delete down.athletes[0].results[0].reference
   expect(parseStoredData(down).data).toEqual(parseStoredData(original).data)
   // Ein neuerer Bestand wird nicht angefasst.
-  expect(parseStoredData({ ...again, version: 51 }).report.fromNewerVersion).toBe(true)
+  expect(parseStoredData({ ...again, version: CURRENT_SCHEMA_VERSION + 1 }).report.fromNewerVersion).toBe(true)
 })
 
 test('Schema 50: 300 Wiederholungen und leeres Gewicht bleiben; Art nur bei eindeutiger Herkunft berichtigt', () => {

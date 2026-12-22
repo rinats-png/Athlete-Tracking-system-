@@ -2238,9 +2238,13 @@
   "syncAttention": {
     "signedOut": "Din inloggning har gått ut. Du kan fortsätta mäta på den här enheten; synkningen sker först efter en ny inloggning.",
     "otherAccount": "Datan på den här enheten hör till ett annat konto och synkas därför inte. Logga in med det kontot eller töm enheten i profilen.",
-    "conflict": "En idrottare har ändrats på ett annat sätt på en annan enhet. KYDON har inte skrivit över något — bestäm i profilen.",
+    "conflict": "En post har ändrats olika på två enheter. Båda versionerna finns kvar — bestäm i profilen.",
     "signIn": "Logga in igen",
-    "open": "Till synkningen"
+    "open": "Till synkningen",
+    "unreadable": "En del av dina data i kontot kunde inte läsas och saknas på den här enheten. Den ligger oförändrad kvar där; allt annat är synkroniserat.",
+    "newerVersion": "I kontot finns data från en nyare KYDON-version. De lämnas orörda. Uppdatera appen så visas de här.",
+    "plans": "Två träningsplaner pågår samtidigt. Båda finns kvar — välj vilken som ska fortsätta.",
+    "openPlans": "Till planerna"
   },
   "quickStart": {
     "title": "Kör direkt — utan plan",

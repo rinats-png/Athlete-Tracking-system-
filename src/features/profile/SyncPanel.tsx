@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -7,7 +7,9 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
-import { onSyncStateChange, readSyncState, resolveConflict, syncOnce, type SyncReport } from '@/lib/supabase/sync'
+import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveConflict, syncOnce, type SyncReport } from '@/lib/supabase/sync'
+import type { Choice, Conflict } from '@/domain/syncMerge'
+import { ConflictList } from './ConflictList'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
 
 /**
@@ -22,9 +24,8 @@ import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } fro
  * Gerät, der Trainer sieht nur noch den alten Stand. Die Kopie auf dem Server
  * bleibt dabei liegen, wie sie ist — gelöscht wird sie nur mit dem Konto.
  *
- * KONFLIKTE ENTSCHEIDET EIN MENSCH. Haben zwei Geräte denselben Athleten
- * geändert, schreibt die App nicht — sie sagt es. Gewählt wird, wessen Angaben
- * gelten; Einträge, die nur eine Seite hat, bleiben in beiden Fällen (§89).
+ * KONFLIKTE ENTSCHEIDET EIN MENSCH, Eintrag für Eintrag: beide Fassungen
+ * stehen nebeneinander (`ConflictList`). Alles andere gleicht weiter ab.
  *
  * Die Gesundheitsangaben gehen nie mit; sie haben ihren eigenen Abgleich mit
  * eigener Einwilligung und eigenem Schlüssel.
@@ -32,13 +33,16 @@ import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } fro
 export function SyncPanel() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { mode, store, currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes, athletes } = useAppData()
+  const { mode, store, syncTarget } = useAppData()
   const [enabled, setEnabled] = useState(syncEnabled)
   const [pausedAt, setPausedAt] = useState(syncPausedAt)
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
   const [busy, setBusy] = useState(false)
   const [report, setReport] = useState<SyncReport | null>(null)
   const [state, setState] = useState(readSyncState)
+  const [conflicts, setConflicts] = useState(readConflicts)
+  const [online, setOnline] = useState(() => navigator.onLine)
+  const pending = useMemo(() => countPending(store), [store, state])
   const [confirming, setConfirming] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -53,10 +57,23 @@ export function SyncPanel() {
   }, [])
 
   // Der automatische Abgleich schreibt im Hintergrund — den Stand mitziehen.
+  useEffect(
+    () =>
+      onSyncStateChange(() => {
+        setState(readSyncState())
+        setConflicts(readConflicts())
+      }),
+    [],
+  )
   useEffect(() => {
-    setState(readSyncState())
-  }, [store])
-  useEffect(() => onSyncStateChange(() => setState(readSyncState())), [])
+    const update = () => setOnline(navigator.onLine)
+    window.addEventListener('online', update)
+    window.addEventListener('offline', update)
+    return () => {
+      window.removeEventListener('online', update)
+      window.removeEventListener('offline', update)
+    }
+  }, [])
 
   useEffect(
     () =>
@@ -82,7 +99,7 @@ export function SyncPanel() {
     // immer auf «läuft» stehen lassen (R11.6).
     let outcome: SyncReport
     try {
-      outcome = await syncOnce(currentStore, mergeAthletes, mergeSeriesRows, replacePool, dropAthletes)
+      outcome = await syncOnce(syncTarget)
     } catch {
       outcome = { ok: false, pushed: 0, pulled: 0, seriesPushed: 0, seriesPulled: 0, conflicts: [], reason: 'unknown' }
     } finally {
@@ -92,13 +109,16 @@ export function SyncPanel() {
     setState(readSyncState())
   }
 
-  const resolve = async (id: string, keep: 'local' | 'server') => {
+  const resolve = async (c: Conflict, choice: Choice) => {
     setBusy(true)
-    await resolveConflict(id, keep, currentStore, mergeAthletes).catch(() => false)
-    await run()
+    const done = await resolveConflict(syncTarget, c, choice).catch(() => false)
+    setConflicts(readConflicts())
+    if (done) await run()
+    else setBusy(false)
   }
 
-  const nameOf = (id: string) => athletes.find((a) => a.id === id)?.name || id
+  // Eine Zeile, die sagt, woran man ist — das Dringendste zuerst.
+  const status = busy ? 'working' : conflicts.length > 0 ? 'conflicts' : !online ? 'offline' : state.lastSyncedAt == null ? 'never' : pending > 0 ? 'pending' : 'synced'
   const frozenAt = state.lastSyncedAt ? formatDate(state.lastSyncedAt, locale) : null
 
   return (
@@ -127,14 +147,14 @@ export function SyncPanel() {
           </>
         ) : (
           <>
-            <p className="readout text-ink-secondary">
-              {state.lastSyncedAt
-                ? t('sync.last', { date: formatDate(state.lastSyncedAt, locale) })
-                : t('sync.never')}
+            <p className="font-medium" role="status" data-testid="sync-status" data-state={status} data-pending={pending}>
+              {t(`sync.status.${status}`, { count: status === 'conflicts' ? conflicts.length : pending })}
             </p>
+            {state.lastSyncedAt && <p className="readout text-ink-secondary">{t('sync.last', { date: formatDate(state.lastSyncedAt, locale) })}</p>}
             <p className="text-[12px] text-ink-muted">{t('sync.auto')}</p>
 
-            {report?.reason === 'offline' && <p className="text-ink-secondary">{t('sync.offline')}</p>}
+            {report?.reason === 'offline' && online && <p className="text-ink-secondary">{t('sync.offline')}</p>}
+            {report?.reason === 'unreadable' && <p className="text-ink-secondary" data-testid="sync-unreadable">{t('syncAttention.unreadable')}</p>}
             {report?.reason === 'not_signed_in' && <p className="text-ink-secondary" data-testid="sync-signed-out">{t('sync.signedOut')}</p>}
             {report?.reason === 'unknown' && <p className="text-ink-secondary" data-testid="sync-failed" role="status">{t('sync.failed')}</p>}
             {report?.reason === 'newer_version' && <p className="text-ink-secondary">{t('storage.newerTitle')}</p>}
@@ -145,32 +165,12 @@ export function SyncPanel() {
               </p>
             )}
 
-            {state.conflicts.map((id) => (
-              <div key={id} className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2">
-                <p className="font-medium">
-                  {t('sync.conflictTitle')} — {nameOf(id)}
-                </p>
-                <p className="mt-1 text-[12px] leading-relaxed">{t('sync.conflictBody')}</p>
-                <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-                  {t('sync.conflictExplain')}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {(['local', 'server'] as const).map((keep) => (
-                    <Button
-                      key={keep}
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      disabled={busy}
-                      data-testid={`conflict-keep-${keep}`}
-                      onClick={() => void resolve(id, keep)}
-                    >
-                      {t(keep === 'local' ? 'sync.conflictKeepLocal' : 'sync.conflictKeepServer')}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            ))}
+            {conflicts.length > 0 && (
+              <>
+                <p>{t('sync.conflictBody')}</p>
+                <ConflictList conflicts={conflicts} busy={busy} onChoose={(c, choice) => void resolve(c, choice)} />
+              </>
+            )}
 
             <div className="flex flex-wrap gap-2">
               <Button type="button" size="sm" variant="outline" disabled={busy || signedIn === false} onClick={run}>

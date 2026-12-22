@@ -33,9 +33,9 @@ import { localDay } from '@/domain/diary'
 export function BlockScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, trainingBlocks, saveTrainingBlock } = useAppData()
+  const { data, trainingBlocks, saveTrainingBlock, continueTrainingBlock } = useAppData()
   const block = shownBlock(trainingBlocks)
-  const readOnly = block?.status === 'closed'
+  const readOnly = block != null && block.status !== 'active'
   const today = localDay()
   const [editing, setEditing] = useState<string | null>(null)
   const [day, setDay] = useState(1)
@@ -221,8 +221,19 @@ export function BlockScreen() {
             </li>
           ))}
         </ul>
+        {block.status === 'paused' && (
+          <div className="border-t border-line px-4 py-3">
+            <p className="mb-2 text-[13px] text-ink-secondary">{t('planChoice.isPaused')}</p>
+            <button type="button" data-testid="block-continue" onClick={() => continueTrainingBlock(block.id)} className="min-h-11 rounded-pill border border-line px-4 text-[13px] hover:bg-surface-sunken">
+              {t('planChoice.continue')}
+            </button>
+          </div>
+        )}
         {!readOnly && (
-        <div className="border-t border-line px-4 py-3">
+        <div className="flex flex-wrap gap-2 border-t border-line px-4 py-3">
+          <button type="button" data-testid="block-pause" onClick={() => saveTrainingBlock({ ...block, status: 'paused' })} className="min-h-11 rounded-pill border border-line px-4 text-[13px] hover:bg-surface-sunken">
+            {t('planChoice.pause')}
+          </button>
           <button
             type="button"
             data-testid="block-close"

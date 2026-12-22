@@ -100,8 +100,13 @@ async function fakeServer(page: Page, consent: { version: string; kind: string; 
     }
     if (table === 'athlete_documents') {
       if (req.method() === 'GET') return json(200, [])
-      const row = { updated_at: '2026-10-13T10:00:00.000Z' }
+      const row = { revision: 1 }
       return json(201, single ? row : [row])
+    }
+    if (url.includes('/rest/v1/rpc/push_series')) {
+      const rows = (req.postDataJSON() as { p_rows: unknown[] }).p_rows
+      writes.push({ table: 'athlete_series', method: 'POST', body: rows })
+      return json(200, rows.map((_, i) => ({ status: 'ok', revision: 2 + i })))
     }
     if (table === 'athlete_series') return json(req.method() === 'GET' ? 200 : 201, [])
     if (url.includes('/rest/v1/')) return json(200, [])

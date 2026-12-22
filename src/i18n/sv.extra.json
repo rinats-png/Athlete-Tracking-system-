@@ -4640,7 +4640,12 @@
       "name": "Namn",
       "athlete": "Idrottare",
       "store": "Data",
-      "other": "Övrigt"
+      "other": "Övrigt",
+      "profile": "Profil",
+      "settings": "Namn, anteckningar och inställningar",
+      "motionEntries": "Rörelseanalyser",
+      "calibrations": "Kamerakalibreringar",
+      "referenceReps": "Egna referensrepetitioner"
     }
   },
   "sync": {
@@ -4652,14 +4657,9 @@
     "now": "Synkronisera nu",
     "working": "Synkroniserar …",
     "last": "Senast synkroniserat: {{date}}",
-    "never": "Aldrig synkroniserat.",
     "result": "{{pushed}} uppladdade, {{pulled}} hämtade, {{series}} poster synkade.",
     "offline": "Ingen anslutning. Synkroniseringen kommer ikapp när du är online igen.",
-    "conflictTitle": "Avvikande tillstånd",
-    "conflictBody": "Den här idrottaren har ändrats olika på två enheter. KYDON har inte skrivit över något. Bestäm vilka uppgifter som gäller.",
-    "conflictKeepLocal": "Behåll den här enhetens uppgifter",
-    "conflictKeepServer": "Använd uppgifterna från kontot",
-    "conflictExplain": "Det gäller uppgifter som bara finns en gång, som namn, profil och anteckningar. Resultat och planer som bara en enhet har behålls i båda fallen.",
+    "conflictBody": "De här posterna har ändrats olika på två enheter. Båda versionerna finns kvar. Välj för varje post vilken som gäller.",
     "whatLeaves": "Synkas: mätningar, profiluppgifter, anteckningar, träningsprioriteringar, planer samt dagbok, pass, beslut och måltider. Inte med: ditt lösenord, importerade löprundor och hälsodata — de har en egen krypterad väg. Hälsorelaterade uppgifter (sömn, stress, puls, kroppsfett, besvär) bara med ditt uttryckliga samtycke.",
     "auto": "KYDON synkar av sig själv: efter start, efter varje ändring och så snart nätet är tillbaka.",
     "paused": "Synkningen har varit avstängd sedan {{date}}.",
@@ -4677,6 +4677,26 @@
       "local": "Mätningen fungerar som förut, även utan nät. Du kan slå på synkningen igen när som helst; då hämtas det som saknas in.",
       "confirm": "Stäng av ändå",
       "keep": "Behåll synkningen"
+    },
+    "mine": "Den här enheten",
+    "theirs": "Annan enhet",
+    "detail": "Uppgift",
+    "keepMine": "Använd min version",
+    "keepTheirs": "Använd den andra versionen",
+    "keepBoth": "Behåll båda",
+    "deletedHere": "Raderad på den här enheten men ändrad på den andra. ”Min version” raderar posten överallt, ”den andra versionen” hämtar tillbaka den.",
+    "deletedThere": "Raderad på den andra enheten, ändrad här. ”Min version” behåller posten, ”den andra versionen” raderar den även här.",
+    "otherDiffer": "Versionerna skiljer sig åt i fler detaljer.",
+    "status": {
+      "synced": "Allt är synkroniserat",
+      "working": "Synkroniserar …",
+      "never": "Aldrig synkroniserat",
+      "pending_one": "En ändring väntar på synkronisering",
+      "pending_other": "{{count}} ändringar väntar på synkronisering",
+      "offline_one": "Offline: en ändring väntar på den här enheten",
+      "offline_other": "Offline: {{count}} ändringar väntar på den här enheten",
+      "conflicts_one": "En post behöver ditt beslut",
+      "conflicts_other": "{{count}} poster behöver ditt beslut"
     }
   },
   "sensitiveConsent": {
@@ -6374,5 +6394,100 @@
     "listEmpty": "Inget är planerat än. Öppna ett test i historiken och välj intervall.",
     "remove": "Ta bort",
     "removeNamed": "Ta bort planeringen för {{test}}"
+  },
+  "record": {
+    "status": {
+      "active": "pågår",
+      "paused": "pausad",
+      "closed": "avslutad"
+    },
+    "field": {
+      "date": "Datum",
+      "score": "Resultat",
+      "note": "Anteckning",
+      "value": "Värde",
+      "weight": "Vikt",
+      "bodyFat": "Kroppsfett (%)",
+      "restingHr": "Vilopuls",
+      "maxHr": "Maxpuls",
+      "session": "Pass",
+      "title": "Titel",
+      "duration": "Längd (min)",
+      "rpe": "RPE",
+      "name": "Namn",
+      "status": "Status",
+      "weeks": "Veckor",
+      "sessions": "Planerade pass",
+      "completions": "Genomförda pass",
+      "items": "Livsmedel",
+      "decision": "Beslut",
+      "observation": "Observation",
+      "expected": "Förväntat",
+      "actual": "Utfall",
+      "reviewOn": "Följs upp",
+      "firstName": "Förnamn",
+      "lastName": "Efternamn",
+      "birthDate": "Födelsedatum",
+      "height": "Längd (cm)",
+      "sport": "Idrott",
+      "goal": "Mål",
+      "sessionsPerWeek": "Pass per vecka",
+      "competition": "Tävling",
+      "archived": "Arkiverad"
+    }
+  },
+  "restore": {
+    "title": "Återställ en säkerhetskopia",
+    "from": "Säkerhetskopia från {{date}}.",
+    "fromUnknown": "Säkerhetskopia utan datum.",
+    "intro": "Inget försvinner ur dina nuvarande data. Välj vad som ska läggas till.",
+    "foreign": "Säkerhetskopian kommer från ett annat konto. Valda poster hamnar i det här kontot och synkroniseras med det. Det vill jag.",
+    "group": {
+      "new": "Nytt: {{n}}",
+      "changed": "Ändrat: {{n}}",
+      "conflict": "Möjliga konflikter: {{n}}",
+      "deleted": "Raderat sedan dess: {{n}}",
+      "same": "Oförändrat: {{n}}"
+    },
+    "hint": {
+      "new": "Saknas i nuvarande data.",
+      "changed": "Ser annorlunda ut nu. Om du väljer det gäller säkerhetskopians version.",
+      "conflict": "Ändrat efter säkerhetskopian. Om du väljer det skriver den äldre versionen över den nyare.",
+      "deleted": "Du raderade detta medvetet. Det kommer bara tillbaka om du väljer det här, och då även på dina andra enheter.",
+      "same": "Inget att göra här."
+    },
+    "all": "Alla",
+    "show": "Visa enskilt",
+    "more": "Visa {{count}} till",
+    "wholeAthlete": "hela idrottaren, {{count}} poster",
+    "change": "{{label}}: nu {{now}}, sedan {{then}}",
+    "safety": "KYDON sparar först dina nuvarande data på den här enheten. Du kan ångra återställningen efteråt.",
+    "apply_one": "Återställ en post",
+    "apply_other": "Återställ {{count}} poster",
+    "nothing": "Inget valt",
+    "error": {
+      "no_backup": "Dina nuvarande data kunde inte sparas (fullt minne eller privat läge). Inget har återställts.",
+      "changed": "Dina data ändrades just. Kontrollera förhandsvisningen och tryck igen.",
+      "storage_full": "Enhetens minne räcker inte. Inget har återställts."
+    },
+    "last_one": "En post återställdes {{date}}.",
+    "last_other": "{{count}} poster återställdes {{date}}.",
+    "undo": "Ångra",
+    "undone_one": "En post är som förut.",
+    "undone_other": "{{count}} poster är som förut.",
+    "undoKept_one": "En har ändrats sedan dess och förblir som den är.",
+    "undoKept_other": "{{count}} har ändrats sedan dess och förblir som de är.",
+    "undoFailed": "Det gick inte att ångra. Dina data är oförändrade."
+  },
+  "planChoice": {
+    "title": "Två planer pågår samtidigt",
+    "body": "De kommer från olika enheter. Välj den som ska fortsätta. Den andra pausas och behåller alla pass.",
+    "pausedTitle": "Pausade planer",
+    "pausedBody": "Sparade med alla pass. Du kan fortsätta när du vill.",
+    "pausedSwap": "Sparade med alla pass. Om du fortsätter en pausas den pågående planen.",
+    "line": "Start {{date}} · {{weeks}} veckor · {{done}} klara",
+    "continue": "Fortsätt",
+    "pause": "Pausa",
+    "isPaused": "Den här planen är pausad. Alla pass finns kvar."
   }
 }
