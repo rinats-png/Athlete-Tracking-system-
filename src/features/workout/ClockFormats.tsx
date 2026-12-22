@@ -17,7 +17,7 @@ const GROUPS: ClockFormatGroup[] = ['intervals', 'circuit', 'combat']
  * Satz, was sie ist: Zeitgeber mit Startwerten oder ein Format mit Herkunft
  * und Prüfstatus. Ungeprüfte Formate gibt es nur in der Vorschau (Regel 11).
  */
-export function ClockFormats({ preset, onPick }: { preset: string; onPick: (id: string) => void }) {
+export function ClockFormats({ preset, planned, onPick }: { preset: string; /** Zahlen aus der Einheit: dann sind es nicht unsere Startwerte. */ planned: boolean; onPick: (id: string) => void }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const picked = clockFormat(preset)
@@ -46,7 +46,7 @@ export function ClockFormats({ preset, onPick }: { preset: string; onPick: (id: 
             ? <> <a href={picked.source.url} target="_blank" rel="noopener noreferrer" className="text-accent-text underline underline-offset-2" data-testid="clock-format-source">{t('workout.clock.source', { name: picked.source.label })}</a></>
             : <> <span data-testid="clock-format-status">{t('workout.clock.unreviewed')}</span></>}
         </p>
-      ) : preset in CLOCK_TIMERS && <p className="text-[13px] text-ink-secondary" data-testid="clock-timer-about">{t('workout.clock.about.timer')}</p>}
+      ) : !planned && preset in CLOCK_TIMERS && <p className="text-[13px] text-ink-secondary" data-testid="clock-timer-about">{t('workout.clock.about.timer')}</p>}
     </div>
   )
 }

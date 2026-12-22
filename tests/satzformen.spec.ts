@@ -125,6 +125,15 @@ test.describe('Gegenprüfung', () => {
     expect(kg(clearFormat(more))).toEqual([120, 120, 120])
   })
 
+  test('Alles erledigt: die Form lässt sich lösen, Zahlen und Satzart bleiben', () => {
+    const rows = applyFormat(open(3, 100), 'drop_sets', steps('drop_sets')).map((r) => ({ ...r, done: true }))
+    const off = clearFormat(rows)
+    expect(currentFormat(rows)).toBe('drop_sets')
+    expect(currentFormat(off)).toBeUndefined()
+    expect(kg(off)).toEqual(kg(rows))
+    expect(off.map((r) => [r.done, r.kind])).toEqual(rows.map((r) => [r.done, r.kind]))
+  })
+
   test('Laufende Form noch einmal angetippt: Geändertes bleibt', () => {
     const rows = applyFormat(open(3, 100), 'gvt_10x10', steps('gvt_10x10'))
     rows[4] = { ...rows[4], edited: true, values: { weightKg: 110, reps: 8 } }
@@ -172,6 +181,7 @@ test('Kontrast: verbundene Übungen teilen einen Buchstaben, die erste kann kein
 })
 
 test.describe('Im freien Training', () => {
+  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Formate nur im Vorschaubau, siehe regel11Schalter')
   const start = async (page: Page, ids: string[], pair = false) => {
     await openGuest(page)
     await page.goto('/plan/frei/neu')

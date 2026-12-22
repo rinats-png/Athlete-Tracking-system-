@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { CLOCK_FORMATS, CLOCK_TIMERS, NAMED_PRESETS } from '../src/data/clockFormats'
 import { SET_FORMATS } from '../src/data/setFormats'
+import { textKey } from '../src/domain/libraryI18n'
 import { statusVisible } from '../src/domain/planMode'
 import { openGuest } from './helpers'
 
@@ -35,7 +36,7 @@ test('Uhr: ohne Schalter nur neutrale Zeitgeber, mit Schalter jedes Format mit H
   if (!PREVIEW) {
     expect(await ids()).toEqual(Object.keys(CLOCK_TIMERS))
     await expect(page.getByTestId('clock-more')).toHaveCount(0)
-    await expect(page.getByTestId('clock-setup')).not.toContainText(/Tabata|Studie|12 × 3/)
+    await expect(page.locator('#main')).not.toContainText(/Tabata|Studie|12 × 3/)
     return
   }
   await page.getByTestId('clock-more').click()
@@ -120,7 +121,7 @@ test('Freies Training: Satzformen nur mit Schalter; eine gespeicherte bleibt les
   await expect(page.locator('[data-testid^="setfmt-0-"]')).toHaveCount(1)
   await page.getByTestId('setfmt-0-none').click()
   await expect(page.getByTestId('setfmt-open-0')).toHaveCount(0)
-  await expect(page.getByTestId('setlog-tick-0-0')).toBeVisible()
+  await expect(page.getByTestId('setlog-0-0-reps')).toHaveValue('8')
 })
 
 test('Übungstexte: berichtigte Aussagen, Zahlen als eigene Vorgabe gekennzeichnet', async ({ page }) => {
@@ -133,12 +134,27 @@ test('Übungstexte: berichtigte Aussagen, Zahlen als eigene Vorgabe gekennzeichn
   await openGuest(page)
   await page.goto('/plan/uebungen/EX_CORE_109_PALLOF_PRESS')
   await expect(page.getByTestId('ex-dose-note')).toContainText('keine belegte Dosis')
+  await page.goto('/plan/uebungen/EX_CORE_107_UNTERARMSTUTZ')
+  await expect(page.getByTestId('ex-dose-note')).toBeVisible()
+  await page.goto('/plan/uebungen/EX_BW_034_LIEGESTUTZ')
+  await expect(page.getByTestId('ex-steps')).toBeVisible()
+  await expect(page.getByTestId('ex-dose-note')).toHaveCount(0)
 })
 
 test('Übersetzungen: Rumpf heisst Rumpf, Richtungswechsel keine Finten, Medizinball genannt', () => {
   const json = (p: string) => JSON.parse(readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8'))
-  const pallof = (l: string) => Object.values(json(`data/library/i18n/${l}/texts_CORE.json`) as Record<string, string>).filter((x) => x.includes('Pallof press') || x.includes('Pallof walk')).join(' ')
-  for (const l of ['da', 'nb']) expect(pallof(l), l).not.toContain('Overkroppen')
+  const core = json('data/library/exerciseTexts/CORE.json') as Record<string, unknown>
+  const texts = (o: unknown): string[] => (typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flatMap(texts) : [])
+  const all = (l: string, id: string) => {
+    const d = json(`data/library/i18n/${l}/texts_CORE.json`) as Record<string, string>
+    return texts(core[id]).map((x) => d[textKey(x)] ?? '').join(' ')
+  }
+  const pallof = (l: string) => all(l, 'EX_CORE_109_PALLOF_PRESS')
+  for (const l of ['da', 'nb']) for (const id of ['EX_CORE_109_PALLOF_PRESS', 'EX_CORE_110_DEAD_BUG', 'EX_CORE_111_BIRD_DOG', 'EX_CORE_115_SUITCASE_CARRY']) {
+    expect(all(l, id).length, id).toBeGreaterThan(300)
+    expect(all(l, id), `${l} ${id}`).not.toMatch(/overkrop/i)
+  }
+  for (const l of ['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb']) expect(json(`i18n/${l}.extra.json`).quickTimer.toClock, l).not.toContain('Tabata')
   for (const l of ['sv', 'nb']) expect(pallof(l), l).not.toContain('finter')
   const da = json('i18n/da.extra.json').lib.methodNote
   expect(da.wrestling + da.running).not.toContain('kropstræning')

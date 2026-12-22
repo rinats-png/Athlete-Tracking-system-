@@ -84,15 +84,16 @@ export function applyFormat<R extends FormatRow>(rows: R[], id: string, steps: F
 }
 
 /**
- * Satzform lösen: offene Zeilen verlieren Pause, Anteil und Ziel; Erledigtes und
- * Eingetragenes bleibt. Eine vorgeschlagene verringerte Last wird wieder voll.
+ * Satzform lösen: alle Zeilen verlieren Form, Pause, Anteil und Ziel; Erledigtes
+ * behält Zahlen und Satzart, Eingetragenes bleibt. Eine vorgeschlagene verringerte Last wird wieder voll.
  */
 export function clearFormat<R extends FormatRow>(rows: R[]): R[] {
   let full: number | null = null
   return rows.map((r) => {
     if (plain(r)) full = r.values.weightKg ?? full
-    if (r.done || !r.fmt) return r
+    if (!r.fmt) return r
     const { fmt: _f, goal: _g, restS: _r, share, kind, ...rest } = r
+    if (r.done) return { ...rest, ...(kind ? { kind } : {}) } as unknown as R
     const values = share != null && full != null && 'weightKg' in r.values && (!r.edited || r.values.weightKg === shareOf(full, share)) ? { ...r.values, weightKg: full } : r.values
     return { ...rest, values, ...(kind && share == null ? { kind } : {}) } as unknown as R
   })

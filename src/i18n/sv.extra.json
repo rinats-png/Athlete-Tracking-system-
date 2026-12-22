@@ -5155,7 +5155,7 @@
         "rules": "Matchtid enligt reglerna ({{name}}).",
         "own": "Neutral förinställning. Ställ in ronder, matchtid och vila enligt ditt regelverk.",
         "run_station": "Löpning och en station växelvis, ett tryck per del. Vägen emellan räknas till nästa del. Vår egen variant, inte jämförbar med en tävling.",
-        "boxing_olympic": "Matchtid enligt reglerna ({{name}}) för elit och U19. U17 boxas 2 minuter.",
+        "boxing_olympic": "Matchtid enligt reglerna ({{name}}) för elit och U19. U17 boxar 2 minuter.",
         "start": "Vårt startvärde, inte hämtat från en studie. Allt går att ändra.",
         "timer": "En timer med våra startvärden, ingen träningsanvisning. Allt går att ändra.",
         "boxing": "Tolv ronder på tre minuter med en minuts vila emellan.",
@@ -5163,7 +5163,7 @@
         "grappling": "Fem ronder på sex minuter med en minuts vila emellan.",
         "tabata": "Åtta rundor med 20 sekunders arbete och 10 sekunders vila. Studien från 1997 hade sex till sju rundor på cykel."
       },
-      "source": "Källa: {{name}} · ännu inte fackligt godkänd",
+      "source": "Källa: {{name}} · ännu inte fackgranskad",
       "cap": "Högst (sek)",
       "blocks": "Block",
       "roundsPerBlock": "Rundor per block",
@@ -5221,7 +5221,7 @@
       },
       "tapRun": "Löpning klar",
       "runMetres": "Löpsträcka per varv (m)",
-      "unreviewed": "Ännu inte fackligt godkänt."
+      "unreviewed": "Ännu inte fackgranskat."
     },
     "punch": {
       "enable": "Räkna slag (mikrofon, förhandsvisning)",
@@ -5423,7 +5423,7 @@
     "pause": "Pausa",
     "resume": "Fortsätt",
     "stop": "Stoppa timern",
-    "toClock": "Rondklocka: ronder, Tabata, EMOM, AMRAP, intervaller"
+    "toClock": "Rondklocka: ronder, varje minut, räkna varv, intervaller"
   },
   "feedback": {
     "hint": {

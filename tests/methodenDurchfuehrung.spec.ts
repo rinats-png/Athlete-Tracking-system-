@@ -35,6 +35,7 @@ const CLOCKS: [string, string, boolean?][] = [
   ['Nr. 69 Kickboxen', 'kickboxing', true],
   ['Nr. 70 Karate', 'karate', true],
 ]
+test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Formate nur im Vorschaubau, siehe regel11Schalter')
 for (const [name, preset, fight] of CLOCKS) {
   test(`${name}: gestartet, beendet, im Tagebuch`, async ({ page }) => {
     await openGuest(page)

@@ -5163,7 +5163,7 @@
         "grappling": "Vijf rondes van zes minuten, met een minuut rust ertussen.",
         "tabata": "Acht rondes met 20 seconden arbeid en 10 seconden rust. De studie uit 1997 had zes tot zeven rondes op de fiets."
       },
-      "source": "Bron: {{name}} · nog niet vakkundig vrijgegeven",
+      "source": "Bron: {{name}} · nog niet door een deskundige goedgekeurd",
       "cap": "Hoogstens (sec)",
       "blocks": "Blokken",
       "roundsPerBlock": "Rondes per blok",
@@ -5221,7 +5221,7 @@
       },
       "tapRun": "Loop klaar",
       "runMetres": "Loopafstand per ronde (m)",
-      "unreviewed": "Nog niet vakkundig vrijgegeven."
+      "unreviewed": "Nog niet door een deskundige goedgekeurd."
     },
     "punch": {
       "enable": "Stoten tellen (microfoon, preview)",
@@ -5423,7 +5423,7 @@
     "pause": "Pauzeren",
     "resume": "Verder",
     "stop": "Timer stoppen",
-    "toClock": "Rondetimer: rondes, Tabata, EMOM, AMRAP, intervallen"
+    "toClock": "Rondetimer: rondes, elke minuut, rondes tellen, intervallen"
   },
   "feedback": {
     "hint": {

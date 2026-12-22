@@ -283,7 +283,7 @@ export function ClockScreen() {
             </button>
           ))}
         </div>
-        <ClockFormats preset={preset} onPick={pick} />
+        <ClockFormats preset={preset} planned={fromPlan && preset === 'intervals'} onPick={pick} />
         <div className="mt-4 grid grid-cols-2 gap-3 rounded-2xl bg-surface p-4">
           {num('workS', t(spec.kind === 'amrap' ? 'workout.clock.total' : isTapped(spec.kind) || spec.openWork ? 'workout.clock.cap' : 'workout.clock.work'), true)}
           {!isTapped(spec.kind) && spec.kind !== 'emom' && num('restS', t('workout.clock.rest'), true)}

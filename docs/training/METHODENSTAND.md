@@ -2,7 +2,7 @@
 
 Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.md](ABGLEICH-METHODEN.md).
 
-**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 41 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2 und 29 mit `cloud/s-methoden-3`; diese 32 liegen **fachlich ungeprüft hinter dem Vorschauschalter**. Nichts ist abgenommen.
+**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 41 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2 und 29 mit `cloud/s-methoden-3`; diese 32 sind **fachlich ungeprüft**. 28 davon liegen hinter dem Vorschauschalter; Nr. 7, 11, 25 und 26 (Abwechseln, Supersatz, Minutentakt, Runden zählen) sind reine Bedienung oder Zeitgeber und in jedem Bau da. Nichts ist abgenommen.
 
 | Stand | Anzahl |
 |---|---|
@@ -20,7 +20,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 - 29 ist eine eigene Variante: Lauf und Station im Wechsel, je Abschnitt ein Tipp, Zeiten getrennt im Tagebuch. Keine Gewichte, keine Endzeit, kein Wettkampfvergleich; die Station selbst benennt nur die Notiz.
 - 46 zählt als teilweise: «Technik» ist nur der Name der Einheit, einen eigenen Schwerpunkt dafür gibt es im Plan nicht.
 - «Nur teilweise» zählt nicht als eingebaut. `methodenTeilweise` belegt, dass die Übungen heute ausgeführt und festgehalten werden können, und nennt je Methode, was fehlt. Ein grüner Fall macht sie nicht vollständig.
-- Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. Benannte Uhrformate, Satzformen, Pläne und Lasthinweise erscheinen nur mit dem Schalter, Uhrformate und Satzformen dort mit Herkunft und Prüfstatus. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo sie Zahlen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
+- Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. Benannte Uhrformate, Satzformen, Pläne und Lasthinweise erscheinen nur mit dem Schalter, Uhrformate und Satzformen dort mit Herkunft und Prüfstatus. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo Ausführung oder Merksätze Zeiten, Strecken oder Wiederholungen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
 - Unabhängige Prüfung der eingebauten Methoden: [PRUEFUNG-METHODEN-2.md](PRUEFUNG-METHODEN-2.md).
 
 | Nr. | Methode | Stand | Bildschirm | Commit | Prüffall |

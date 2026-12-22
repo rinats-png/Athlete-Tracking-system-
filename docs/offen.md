@@ -59,6 +59,7 @@ Unabhängige Prüfung der 40 eingebauten Methoden ([Bericht](training/PRUEFUNG-M
 
 - Auf `cloud/s-methoden-3` umgesetzt, nicht abgenommen: Uhrformate und Satzformen nur noch mit Vorschauschalter, dort mit Herkunft und Prüfstatus; ohne Schalter vier neutrale Zeitgeber. Wortlaut, Übungstexte und Übersetzungsfehler berichtigt, Prüffall `regel11Schalter` in beiden Bauarten.
 - Betreiber: `netlify.toml` baut mit `preview`. Solange das so ist, sieht auch die Auslieferung die ungeprüften Formate (Entscheidung `off` steht aus, siehe unten).
+- Übersetzung da/nb: «Rumpf» heisst in vielen weiteren Übungstexten «overkroppen/overkropp» (Oberkörper); bei Pallof Press, Dead Bug, Bird Dog und Suitcase Carry berichtigt, der Rest braucht eine Durchsicht Satz für Satz.
 - Fachperson oder Quellensuche: gleichartige Aussagen ohne Quelle in weiteren Übungstexten («sicherste Form» bei Landmine-Rotation, Katze-Kuh und Bergsprints, «einzige Übung» beim Beinstrecker, «direkteste» an zwei Stellen).
 
 Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben. **K-046 (Widerruf) ist damit offen**.

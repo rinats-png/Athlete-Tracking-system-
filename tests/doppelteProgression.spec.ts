@@ -48,6 +48,11 @@ test('Genau ein Hinweis: Sperren, Altersschutz und Schalter gehen vor', () => {
   const strong = block([done(3, three(10, 10, 10)), done(6, three(10, 10, 10))])
   expect(loadHint(ctx({ blocks: strong, hasReserve: false }))).toMatchObject({ kind: 'two_for_two' })
   expect(loadHint(ctx({ blocks: strong, minor: true }))).toEqual({ kind: 'youth' })
+  // Die 2-für-2-Regel vergleicht nur Gleiches: andere Vorgabe damals, leichter letzter Satz, Reduktionssatz.
+  const twice = (sets: S[], session = before()) => block([done(3, sets), done(6, sets)], [session])
+  expect(loadHint(ctx({ hasReserve: false, blocks: twice(three(12, 12, 12), before('frueher', '12–15')) }))).toBeNull()
+  expect(loadHint(ctx({ hasReserve: false, blocks: twice([{ reps: 5 }, { reps: 5 }, { reps: 10, kg: 50 }]) }))).toBeNull()
+  expect(loadHint(ctx({ hasReserve: false, blocks: twice([{ reps: 6 }, { reps: 6 }, { reps: 12, kg: 45, kind: 'drop' }]) }))).toBeNull()
   expect(loadHint(ctx({ mode: 'live', minor: true }))).toBeNull()
   // Entlastungswoche, Schmerz, lange Pause und ein Bau ohne Vorschau: Stille, auch kein «bleib bei der Last».
   expect(loadHint(ctx({ session: { id: 's', note: 'reduced' } }))).toBeNull()

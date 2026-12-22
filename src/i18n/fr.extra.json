@@ -5423,7 +5423,7 @@
     "pause": "Pause",
     "resume": "Reprendre",
     "stop": "Arrêter le minuteur",
-    "toClock": "Minuteur de rounds : rounds, Tabata, EMOM, AMRAP, intervalles"
+    "toClock": "Minuteur de rounds : rounds, chaque minute, compter les tours, intervalles"
   },
   "feedback": {
     "hint": {

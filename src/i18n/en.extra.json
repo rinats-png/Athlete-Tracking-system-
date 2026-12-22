@@ -5423,7 +5423,7 @@
     "pause": "Pause",
     "resume": "Resume",
     "stop": "Stop timer",
-    "toClock": "Round timer: rounds, Tabata, EMOM, AMRAP, intervals"
+    "toClock": "Round timer: rounds, every minute, count rounds, intervals"
   },
   "feedback": {
     "hint": {

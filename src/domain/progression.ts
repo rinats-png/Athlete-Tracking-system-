@@ -26,10 +26,30 @@ export function recentLastSets(exerciseId: string, blocks: StoredTrainingBlock[]
   const out: { day: string; reps: number }[] = []
   for (const b of blocks)
     for (const c of b.completions) {
-      const work = (c.sets ?? []).filter((s: SetLogEntry) => s.exerciseId === exerciseId && s.kind !== 'warmup' && s.reps != null)
+      const work = (c.sets ?? []).filter((s: SetLogEntry) => s.exerciseId === exerciseId && s.kind !== 'warmup' && s.kind !== 'drop' && s.reps != null)
       if (work.length > 0) out.push({ day: c.day, reps: work.sort((a, z) => a.set - z.set)[work.length - 1].reps as number })
     }
   return out.sort((a, z) => z.day.localeCompare(a.day)).slice(0, n)
+}
+
+/**
+ * Sind die gezählten Einheiten mit heute vergleichbar? Nur mit einer einzigen
+ * Last über alle Arbeitssätze und derselben Vorgabe wie heute: «zwei mehr als
+ * geplant» sagt sonst nichts über die Last, die heute ansteht.
+ */
+export function sameBasis(exerciseId: string, blocks: StoredTrainingBlock[], recent: { day: string }[], reps: string | null | undefined): boolean {
+  const days = new Set(recent.map((x) => x.day))
+  const loads = new Set<number | null>()
+  for (const b of blocks)
+    for (const c of b.completions) {
+      if (!days.has(c.day)) continue
+      const work = (c.sets ?? []).filter((s: SetLogEntry) => s.exerciseId === exerciseId && s.kind !== 'warmup' && s.kind !== 'drop' && s.reps != null)
+      if (work.length === 0) continue
+      work.forEach((s) => loads.add(s.weightKg ?? null))
+      const then = b.sessions.find((s) => s.id === c.sessionId)?.blocks.find((p) => p.type === 'library_exercise' && p.exerciseId === exerciseId)
+      if (then?.type === 'library_exercise' && targetRepsOf(then.reps) !== targetRepsOf(reps)) return false
+    }
+  return loads.size <= 1
 }
 
 /** Ist die Regel in diesem Bau sichtbar? Ungeprüft nur in der Vorschau. */
@@ -174,7 +194,7 @@ export function loadHint(ctx: {
   if (progressionVisible(rules.twoForTwo, mode)) {
     const target = targetRepsOf(ctx.planned.reps)
     const recent = recentLastSets(ctx.exerciseId, blocks, rules.twoForTwo.consecutiveSessions)
-    if (target != null && suggestsIncrease(rules.twoForTwo, recent, target) && free(recent)) return { kind: 'two_for_two', rule: rules.twoForTwo, target, recent }
+    if (target != null && suggestsIncrease(rules.twoForTwo, recent, target) && sameBasis(ctx.exerciseId, blocks, recent, ctx.planned.reps) && free(recent)) return { kind: 'two_for_two', rule: rules.twoForTwo, target, recent }
   }
   return double
 }

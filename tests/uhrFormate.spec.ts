@@ -158,6 +158,7 @@ async function away(page: Page, s: number) {
 }
 
 test.describe('Oberfläche', () => {
+  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Formate nur im Vorschaubau, siehe regel11Schalter')
   test.beforeEach(async ({ page }) => {
     await openDemo(page)
     await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
@@ -301,6 +302,7 @@ test.describe('Nr. 29 Lauf und Station im Wechsel', () => {
   })
 
   test('Bildschirm: Lauf und Station antippen, Zeiten getrennt im Tagebuch', async ({ page }) => {
+    test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Formate nur im Vorschaubau, siehe regel11Schalter')
     await openGuest(page)
     await page.goto('/plan/uhr')
     await page.getByTestId('clock-more').click()

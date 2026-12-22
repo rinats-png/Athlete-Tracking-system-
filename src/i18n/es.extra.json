@@ -5423,7 +5423,7 @@
     "pause": "Pausa",
     "resume": "Seguir",
     "stop": "Parar temporizador",
-    "toClock": "Temporizador de rondas: rondas, Tabata, EMOM, AMRAP, intervalos"
+    "toClock": "Temporizador de rondas: rondas, cada minuto, contar rondas, intervalos"
   },
   "feedback": {
     "hint": {

@@ -5423,7 +5423,7 @@
     "pause": "Pause",
     "resume": "Fortsæt",
     "stop": "Stop timer",
-    "toClock": "Rundeur: runder, Tabata, EMOM, AMRAP, intervaller"
+    "toClock": "Rundeur: runder, hvert minut, tæl runder, intervaller"
   },
   "feedback": {
     "hint": {

@@ -5423,7 +5423,7 @@
     "pause": "Anhalten",
     "resume": "Weiter",
     "stop": "Timer beenden",
-    "toClock": "Rundenuhr: Runden, Tabata, EMOM, AMRAP, Intervalle"
+    "toClock": "Rundenuhr: Runden, Minutentakt, Runden zählen, Intervalle"
   },
   "feedback": {
     "hint": {

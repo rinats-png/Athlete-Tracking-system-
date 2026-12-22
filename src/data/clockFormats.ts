@@ -23,7 +23,7 @@ export interface ClockFormat {
   id: string
   group: ClockFormatGroup
   spec: ClockSpec
-  /** Woher die Zahlen stammen: Versuch, Regelwerk des Verbands, unser Startwert (`start`), Zeiten aus Studien, deren Zahlen wir nur als Fundstelle in der Doku führen (`seen`) — oder `own`: neutrale Vorgabe, die Kampfzeit stellt der Nutzer ein. */
+  /** Woher die Zahlen stammen: Versuch, Regelwerk des Verbands, unser Startwert (`start`), Zeiten, die in Studien vorkommen, ohne dass der Rest des Formats dorther stammt (`seen`) — oder `own`: neutrale Vorgabe, die Kampfzeit stellt der Nutzer ein. */
   basis: 'study' | 'seen' | 'rules' | 'start' | 'own'
   source: { label: string; url: string } | null
   /** Evidenz für eine Trainingswirkung; ein Regelwerk belegt keine. */
@@ -40,8 +40,8 @@ const pubmed = (id: number) => `https://pubmed.ncbi.nlm.nih.gov/${id}/`
 export const CLOCK_FORMATS: readonly ClockFormat[] = [
   { id: 'steady_60_60', group: 'intervals', spec: iv(60, 60, 10), basis: 'study', source: { label: 'Mao 2022', url: pubmed(36160857) }, evidence: 'LOW', status: 'unreviewed' },
   { id: 'max_60_60', group: 'intervals', spec: iv(60, 60, 10), basis: 'start', source: null, evidence: 'NONE', status: 'unreviewed' },
-  { id: 'four_by_four', group: 'intervals', spec: iv(240, 180, 4, { warnS: 10 }), basis: 'seen', source: null, evidence: 'NONE', status: 'unreviewed' },
-  { id: 'sit_30_240', group: 'intervals', spec: iv(30, 240, 4), basis: 'seen', source: null, evidence: 'NONE', status: 'unreviewed' },
+  { id: 'four_by_four', group: 'intervals', spec: iv(240, 180, 4, { warnS: 10 }), basis: 'seen', source: { label: 'Helgerud 2007', url: 'https://pubmed.ncbi.nlm.nih.gov/17414804/' }, evidence: 'LOW', status: 'unreviewed' },
+  { id: 'sit_30_240', group: 'intervals', spec: iv(30, 240, 4), basis: 'seen', source: { label: 'Hazell 2014', url: 'https://pubmed.ncbi.nlm.nih.gov/25350032/' }, evidence: 'LOW', status: 'unreviewed' },
   // Nur das Verhältnis; Runden und Blöcke wählt der Nutzer. Fundstelle des Versuchs steht in der Doku, seine Zahlen übernehmen wir nicht.
   { id: 'blocks_30_15', group: 'intervals', spec: iv(30, 15, 10, { blocks: 1, blockRestS: 180 }), basis: 'seen', source: null, evidence: 'NONE', status: 'unreviewed' },
   { id: 'sprints_30m', group: 'intervals', spec: iv(30, 20, 6, { openWork: true, metres: 30, warnS: 0 }), basis: 'study', source: { label: 'Thurlow 2023', url: pubmed(37222864) }, evidence: 'LOW', status: 'unreviewed' },
