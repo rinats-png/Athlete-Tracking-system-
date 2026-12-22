@@ -158,7 +158,7 @@ test('Rolle «Beides»: Eingabe im Trainerbereich steht nicht im eigenen Bereich
   // Kundennavigation ohne Neuladen in den eigenen Bereich und zurück zur Peak Week.
   await page.locator('nav').getByRole('button', { name: 'Heute' }).first().click()
   await page.waitForURL((u) => u.pathname !== '/peakweek')
-  await page.getByRole('radio', { name: 'Athletenbereich' }).or(page.getByRole('button', { name: 'Athlet' })).first().click()
+  await page.getByRole('radio', { name: 'Athletenbereich' }).or(page.getByRole('button', { name: 'Athlet', exact: true })).first().click()
   await expect.poll(async () => (await bestand(page)).activeAthleteId).toBe('selbst')
   await page.goBack()
   await expect(page.getByRole('button', { name: 'Neuer Wettkampf' })).toBeVisible()
