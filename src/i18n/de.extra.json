@@ -1012,6 +1012,8 @@
     },
     "trendInsufficientHint": "Ab drei Messungen wird eine Ausgleichsgerade gerechnet. Zwei Punkte ergeben immer eine perfekte Gerade — ein Trend ist das nicht.",
     "trendUnclearHint": "Der Messfehler für diesen Test ist noch nicht bekannt — ab vier Messungen lässt er sich schätzen. Bis dahin sagt KYDON weder «steigend» noch «fallend».",
+    "sinceBaseline": "Seit Beginn",
+    "sinceBaselineHint": "Die erste gegen die neueste vergleichbare Messung je Test.",
     "trendBasis": "{{points}} Messungen, {{days}} Tage, R² {{r2}}",
     "compareAssessments": "Zwei Termine vergleichen",
     "compareHint": "Nur abgeschlossene Termine. Tests, die nur in einem der beiden vorkommen, werden gekennzeichnet statt weggelassen.",

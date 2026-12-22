@@ -277,7 +277,6 @@ test.describe('A02 Oberfläche', () => {
   })
 
   test('Bericht und Analyse: Abschnitt «seit Beginn» trägt eine Überschrift statt eines Schlüssels', async ({ page }) => {
-    test.fail(true, 'Mangel A02-1: analysis.sinceBaseline fehlt in den Sprachdateien, die Überschrift zeigt den Schlüssel')
     for (const lang of ['de', 'en']) expect(readDict(lang).analysis.sinceBaseline, lang).toBeTruthy()
     await seed(page, BORN)
     await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
