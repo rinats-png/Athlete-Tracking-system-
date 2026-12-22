@@ -100,6 +100,16 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
+## Stand 22.12. — Prüfung des Teils Bewegung (Zweig `cloud/s-wissenschaft-ad`)
+
+[Bericht](forschung/referenzdb/PRUEFUNG-BEWEGUNG.md): Werte, Verzeichnis und Skripte von `cloud/r-daten-bewegung` (522ce495) übernehmbar, Übungsvorschläge erst nach Änderung. Keine Rohdaten oder Namen gefunden.
+
+| Offen | Wartet auf |
+|---|---|
+| Acht Übungen (6, 25, 29, 36, 41, 42, 47, 55) stützen die Ausführung nur auf maschinell erzeugte Anleitungen: auf «Quelle fehlt» setzen | Datensitzung Bewegung |
+| Werte der Sportstudierenden haben keine Altersangabe: Wem werden sie gezeigt? | Betreiber, vor der Anzeige |
+| `pruefe.py`: fünf Lücken, vor allem fehlendes `zeigen_alter` bei einseitig offener Altersgruppe | Datensitzung Bewegung |
+
 ## Stand 22.12. — Gegenprüfung der Referenzdatenbank (Zweig `cloud/s-wissenschaft-ad`)
 
 Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Freigabe). Schwimmen, Sprunghöhe, Kraftdreikampf und Sportstudierende stimmen in der Nachrechnung.
