@@ -158,8 +158,23 @@ export function masterV2Tests(disciplineId: string, existing: DisciplineTest[]):
     have.add(slug)
     out.push(v2(slug, role, role === 'Kern' && (PROMOTED_CORE[disciplineId] ?? []).includes(slug)))
   }
+  for (const { slug, reason, disciplines } of ADDED) {
+    if (disciplines.includes(disciplineId) && !have.has(slug)) out.push({ slug, role: 'optional', provenance: 'addition', reason })
+  }
   return out
 }
+
+/**
+ * Später hinzugekommen, NICHT aus der Tabelle: dort steht kein 505-Test. Er
+ * steht nur bei Sportarten mit schnellen Wenden, als Zusatztest mit Grund.
+ */
+const ADDED: { slug: string; reason: string; disciplines: string[] }[] = [
+  {
+    slug: 'agility_505',
+    reason: 'Richtungswechsel je Bein getrennt gemessen; der Sprint geradeaus zeigt Wenden nicht. Eigene Zuordnung, ohne Norm.',
+    disciplines: ['football', 'basketball', 'handball', 'rugby', 'volleyball', 'cricket'],
+  },
+]
 
 /** Alle Disziplin-Kennungen, die hier vorkommen — für die Prüfung. */
 export const MASTER_V2_DISCIPLINE_IDS = Object.keys(RAW)

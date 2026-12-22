@@ -7376,5 +7376,18 @@
       "observedRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Grobe Schätzung mit 7700 kcal je kg Gewichtsänderung. Wasser, wenig Körperfett oder fehlende Mahlzeiten können sie stark verschieben.",
       "palRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die fünf Stufen sind eine grobe Einteilung. Bei viel Training kann dein Bedarf deutlich höher sein."
     }
+  },
+  "sides": {
+    "title": "Links und rechts",
+    "left": "Wende auf dem linken Bein",
+    "right": "Wende auf dem rechten Bein",
+    "left_slower": "In dieser Messung warst du links {{difference}} langsamer. Das ist mehr als deine übliche Schwankung (belegt erst über {{limit}}).",
+    "right_slower": "In dieser Messung warst du rechts {{difference}} langsamer. Das ist mehr als deine übliche Schwankung (belegt erst über {{limit}}).",
+    "within_noise": "Unterschied {{difference}}, innerhalb deiner üblichen Schwankung (belegt erst über {{limit}}). Dass eine Seite langsamer ist, ist nicht belegt.",
+    "open_one": "Unterschied {{difference}}. Ob das mehr ist als Tagesform, ist offen. Nach {{count}} weiteren Messung an einem anderen Tag lässt es sich schätzen.",
+    "open_other": "Unterschied {{difference}}. Ob das mehr ist als Tagesform, ist offen. Nach {{count}} weiteren Messungen an verschiedenen Tagen lässt es sich schätzen.",
+    "note": "Verglichen wird nur mit deinen eigenen Messungen. Woher ein Unterschied kommt, sagt der Test nicht.",
+    "open_past": "Unterschied {{difference}}. Ob das mehr ist als Tagesform, ist offen: Davor gab es zu wenige vergleichbare Messungen.",
+    "reversed": "Im Mittel deiner früheren Messungen war es die andere Seite."
   }
 }

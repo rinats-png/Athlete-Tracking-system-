@@ -118,7 +118,7 @@ Status: ✅ gebaut · 🟡 teilweise / hinter Schalter · ⬜ offen.
 ### 7.1 Messen
 | ID | Anforderung | Status |
 |---|---|---|
-| M-1 | Testkatalog mit Protokoll, Ausrüstung, Wertung (derzeit 160 Tests, `TEST_CATALOG` in `src/data/testCatalog.ts`) | ✅ |
+| M-1 | Testkatalog mit Protokoll, Ausrüstung, Wertung (derzeit 161 Tests, `TEST_CATALOG` in `src/data/testCatalog.ts`) | ✅ |
 | M-2 | Sportprofile je Disziplin mit eigenem Achsensatz (derzeit 53 Disziplinen in 11 Kategorien, `src/data/sportProfiles.ts`) | ✅ |
 | M-3 | Testbatterien (derzeit 11, z. B. Judo, HYROX, Tactical) | ✅ |
 | M-4 | Durchführung mit Timer, Zähler, Stufen; Wert nachträglich bearbeitbar | ✅ |
