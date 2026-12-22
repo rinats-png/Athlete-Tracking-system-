@@ -2,9 +2,9 @@
 
 Zu jeder Schwelle, die in [schwellen.md](schwellen.md) das Urteil «ohne Quelle» oder «abweichend» trägt, steht hier genau ein Vorschlag. Die Liste ist zum Abarbeiten gedacht: Datei, Zeile, Änderung, sichtbarer Text, Folgen.
 
-**Stand:** KI-Lesung, keine Fachprüfung. Freigegeben oder umgesetzt ist damit nichts. Die Zeilennummern gelten für den Stand `06b036d3`; vor dem Ändern den Wortlaut in «Heute im Code» suchen. Sichtbare Texte sind nur deutsch vorgeschlagen und brauchen alle 8 Sprachen; dabei die ß-Schreibung der App verwenden (grösser → größer, ausser → außer).
+**Stand:** KI-Lesung, keine Fachprüfung. Freigegeben oder umgesetzt ist damit nichts. Die Zeilennummern gelten für den Stand `8647d057`; vor dem Ändern den Wortlaut in «Heute im Code» suchen. Sichtbare Texte sind nur deutsch vorgeschlagen und brauchen alle 8 Sprachen; dabei die ß-Schreibung der App verwenden (grösser → größer, ausser → außer).
 
-**Vorgehen:** Risikogruppe und Grenzen für «besser/schlechter» wurden von zwei Lesungen unabhängig bearbeitet und danach entschieden. Die übrigen Gruppen hatten eine Lesung und ein prüfendes Endurteil. Ein neuer Wert aus einer Quelle verlangt immer zwei unabhängige Lesungen und eine freie Lizenz.
+**Vorgehen:** Risikogruppe und Grenzen für «besser/schlechter» wurden von zwei Lesungen unabhängig bearbeitet und danach entschieden. Die neuen Schutzregeln (L) und die übrigen Gruppen hatten eine Lesung und ein prüfendes Endurteil. Einige Schutzregeln setzt bereits eine eigene Sitzung um; vor dem Ändern nachsehen. Ein neuer Wert aus einer Quelle verlangt immer zwei unabhängige Lesungen und eine freie Lizenz.
 
 **Arten:** (a) freie Quelle mit Fundstelle; (b) vorsichtige Hausregel mit sichtbarem Text «KYDON-Regel, nicht wissenschaftlich geprüft: …», bei reiner Technik nur ein Kommentar im Code; (c) streichen, weil mehr behauptet als belegt ist.
 
@@ -17,11 +17,9 @@ Zu jeder Schwelle, die in [schwellen.md](schwellen.md) das Urteil «ohne Quelle�
 | 5. Risikogruppe: Schutzregeln, die fehlen oder neu sind | 0 | 17 | 2 | 0 | 19 |
 | 6. Grenzen für «besser» und «schlechter», Unsicherheitsangaben | 0 | 20 | 10 | 0 | 30 |
 | 7. Aussagen in Katalogtexten und Messvorschriften | 2 | 5 | 24 | 1 | 32 |
-| 8. Kamera- und Signaltechnik | 0 | 24 | 0 | 1 | 25 |
+| 8. Kamera- und Signaltechnik | 1 | 45 | 2 | 1 | 49 |
 | 9. Übrige Rechenregeln | 0 | 17 | 7 | 0 | 24 |
-| **Summe** | 5 | 115 | 51 | 5 | 176 |
-
-Noch in Arbeit: C1.
+| **Summe** | 6 | 136 | 53 | 5 | 200 |
 
 ## Entscheidungen, die beim Betreiber liegen
 
@@ -40,18 +38,32 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 - **L2, Nahrungsergänzung wird auch Minderjährigen erklärt:** Sollen Unter-18-Jährige die Stoffliste gar nicht sehen (Vorschlag) oder nur mit dem Hinweis darüber?
 - **L16, Mindestalter 16 für Einwilligungen:** Mindestalter 16 oder 18 für Einwilligung (Gesundheitsangaben und KI)? Durch Juristen klären lassen, auch für Österreich und die Schweiz.
 - **L19, Schmerzsperre fehlt auf dem zweiten Gerät:** Soll eine neutrale Sperre ohne Grund («nicht steigern bis …») abgeglichen werden? Sie würde sicherer schützen, lässt aber auf Schmerz schliessen; vorher rechtlich klären (Art. 9 DSGVO).
-- **4, Meldung «e1RM unverändert» (Plateau):** Steht schon in docs/offen.md:40 («e1RM unverändert» abschalten?). Empfehlung: ja.
-- **9, HYROX-Station «langsamer als sonst»:** Steht schon in docs/offen.md:40 (Stationsurteil erst nach zwei Simulationen?). Empfehlung: ja.
+- **4, Meldung «e1RM unverändert» (Plateau):** Steht schon in docs/offen.md:43 («e1RM unverändert» abschalten?). Empfehlung: ja.
+- **9, HYROX-Station «langsamer als sonst»:** Steht schon in docs/offen.md:43 (Stationsurteil erst nach zwei Simulationen?). Empfehlung: ja.
 - **19, Kampfausdauer und Laufökonomie: Achsen ohne Messwert:** Sollen «Kampfausdauer» und «Laufökonomie» gekennzeichnet im Profil bleiben (Vorschlag), oder ganz entfallen? Beim 10-km-Lauf bliebe ohne sie nur die Achse Ausdauer.
 - **77, Lauftempo aus einem Test: Hinweis bei Strecken über Halbmarathon:** Soll KYDON für Strecken über Halbmarathon gar kein Tempo aus einem Test mehr vorschlagen (maxM 42195 auf 21100)? Vorschlag bis dahin: Tempo bleibt, mit Warnhinweis.
-- **65, Sinclair-Punkte: Einzelübung statt Zweikampf, Faktoren 2021–2024:** Sinclair-Punkte entfernen oder auf 2025–2028 umstellen? Empfehlung: entfernen (nicht mehr rechnen und zeigen, alte gespeicherte Werte nicht löschen), weil KYDON keinen Zweikampf erfasst. Bei Umstellung: nur Zweitquellen vorhanden; Faktoren nach Datum der Hebung wählen, Werte verschiedener Zyklen nicht vergleichen, alte Werte nicht still nachrechnen. Bisher ist nichts entschieden (offen in docs/offen.md:39 und docs/r11/offene-entscheidungen.md A12, B13).
+- **65, Sinclair-Punkte: Einzelübung statt Zweikampf, Faktoren 2021–2024:** Sinclair-Punkte entfernen oder auf 2025–2028 umstellen? Empfehlung: entfernen (nicht mehr rechnen und zeigen, alte gespeicherte Werte nicht löschen), weil KYDON keinen Zweikampf erfasst. Bei Umstellung: nur Zweitquellen vorhanden; Faktoren nach Datum der Hebung wählen, Werte verschiedener Zyklen nicht vergleichen, alte Werte nicht still nachrechnen. Bisher ist nichts entschieden (offen in docs/offen.md:42 und docs/r11/offene-entscheidungen.md A12, B13).
 - **66, Sinclair bei Frauen: b aus dem falschen Zyklus:** Mit nr 65 beantworten. Bleibt Sinclair: b für neue Werte auf 153,757 berichtigen und alte Frauenwerte stehen lassen? Empfehlung: ja.
+
+## Gemeinsam umsetzen
+
+Diese Einträge betreffen dieselbe Stelle oder teilen sich einen Text.
+
+- L3, 56, 57 (Umsatz erst ab 18)
+- 5 und 45 (eine Liste nicht maximaler Tests)
+- 20, 21, 107, 108 (ein gemeinsamer Hinweis)
+- 4, 14, 238, 239 (eine Schwelle für Trainingsblöcke)
+- 9 und 208 (HYROX-Methodentext)
+- 41 und 44 (Ermüdungstext)
+- 50, 153, 177, 190 («Belastbarkeit»)
+- 140 und 179 (gleicher Wortlaut)
+- 167 mit 165, 168, 170–172; 180 mit 183, 185; 191 mit den übrigen Zählergrenzen (je ein Hinweis)
 
 ## 1. Risikogruppe: Trainingsdosis, Steigerung und Schmerz
 
 ### 3. Power-Training: falsche Obergrenze je Satz
 
-`src/data/trainingRules.ts:158` · **(c) streichen** · Risikogruppe
+`src/data/trainingRules.ts`, Zeile 158 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `repsPerSet: [1, 24],`
 - **Änderung:** 1) trainingRules.ts:158 löschen, keine Ersatzzahl eintragen. 2) limitations[0] (Zeile 167) und plan.rules.power_30_70.limit0 ersetzen durch: «Maximale konzentrische Bewegungsabsicht. Sätze und Wiederholungen legt KYDON nicht fest; eine Frequenz nennt die Quelle nicht.» 3) Regelversion 1.0.0 auf 1.1.0. 4) planText.ts:16: maxRepsPerSet nicht mehr anzeigen; bei b.sets != null plan.block.strength, sonst neuer Schlüssel plan.block.strengthOpen (sonst stünde «0 Sätze» da). So verschwindet die Zahl auch aus gespeicherten Blöcken. 5) plan.block.strengthMax löschen. 6) planFile.ts:330: im Zweig strength maxRepsPerSet auf beiden Seiten vor dem Vergleich auf null setzen; sonst würden früher exportierte Power-Einheiten beim Einlesen zu eigenen Einheiten ohne Regel und Prüfstatus. 7) docs/training-engine.md:56: «höchstens … Wiederholungen je Satz» streichen. 8) Der Bereich in % 1RM (Zeile 150 und 157) bleibt unverändert als einzelne, selbst formulierte Tatsache mit Verweis auf die Quelle, weiter «unreviewed».
@@ -66,7 +78,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 8. Schwerpunkt: Einheiten pro Woche ohne Quelle
 
-`src/domain/emphasis.ts:44` · **(c) streichen** · Risikogruppe
+`src/domain/emphasis.ts`, Zeile 44 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `sessionsPerWeek: [2, 3],`
 - **Änderung:** 1) sessionsPerWeek aus Interface (Zeile 28) und allen sechs Achsen löschen. 2) minSessions/maxSessions in InsightsPanel.tsx:173–174 und ReportScreen.tsx:566–567 löschen. 3) emphasis.volume durch den sichtbaren Text ersetzen. 4) emphasis.disclaimer: «Performance-Empfehlung, keine medizinische oder trainingsplanerische Beratung. Benannt sind nur die Qualitäten der Achse, kein Umfang, keine Übungen, Sätze oder Wiederholungen.» 5) emphasis.confidence.high/medium/low: «Achse mindestens dreimal gemessen» / «Achse zweimal gemessen» / «Achse höchstens einmal gemessen». 6) Dateikommentar: Zeilen 14–15 (Fenster, in dem sich eine Veränderung einstellen kann) und 18–19 (Umfang als Bandbreite) streichen. weeksToRetest bleibt.
@@ -81,7 +93,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 18. Planvorlagen: Blocklängen und Einstiegswochen
 
-`src/data/planTemplates.ts:52` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/planTemplates.ts`, Zeile 52 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `weeks: 2,`
 - **Änderung:** Werte behalten. 1) tpl.structureNote durch den sichtbaren Text ersetzen: der heutige Satz «Zahlen stehen nur dort, wo eine Regel des Registers sie nennt» stimmt nicht, denn Wochen und Häufigkeit offener Einheiten (perWeek) stehen auch ohne Regel da. 2) An die drei *_return.sum anhängen: «Nach Verletzung oder Krankheit vorher ärztlich abklären.» 3) hybrid_return.sum: «und Kampfrunden» streichen, die Vorlage enthält keine (Zeile 72). 4) Kommentar über taper setzen.
@@ -97,7 +109,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 37. 4×4-Intervalle: Häufigkeit, Dauer, Trainingsalter
 
-`src/data/trainingRules.ts:57` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/trainingRules.ts`, Zeile 57 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `frequencyPerWeek: [1, 3],`
 - **Änderung:** Werte behalten, nicht auf die Häufigkeit der Studie anheben. 1) Vierten Eintrag in limitations und Schlüssel plan.rules.vo2_4x4.limit3 mit dem sichtbaren Text ergänzen. 2) Kommentar an den drei Feldern setzen. 3) Regelversion bleibt 1.0.0, weil sich keine Dosis ändert.
@@ -113,7 +125,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 63. Wochenbudget für harte Einheiten
 
-`src/domain/trainingPlan.ts:28` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/trainingPlan.ts`, Zeile 28 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `export const HIGH_INTENSITY_BUDGET = 3`
 - **Änderung:** Werte behalten (3 / 1 / 6 / 2, Nachbartag-Sperre). 1) plan.budget: «KYDON-Regel, nicht wissenschaftlich geprüft: höchstens {{max}} harte Einheiten je Woche. Geplant sind {{used}}, harte Runden zählen mit.» 2) why.day durch den sichtbaren Text ersetzen. 3) Verweis «Concurrent-Training-Literatur» in trainingPlan.ts:23 und docs/training-engine.md:80 streichen und durch «Festlegung von KYDON» ersetzen.
@@ -129,13 +141,13 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 78. 2-für-2-Regel: Hinweis auf mehr Last
 
-`src/data/progressionRules.ts:40` · **(c) streichen** · Risikogruppe
+`src/data/progressionRules.ts`, Zeile 40 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `repsOverTarget: 2,`
 - **Änderung:** Zurückgenommen wird die Aufforderung, nicht die Regel; Werte 2 und 2 und Vorschauschalter bleiben. 1) setlog.progression.title: «Vorschau · ungeprüft: 2-für-2-Regel erfüllt» statt «Zeit für mehr Last?». 2) setlog.progression.why, letzter Satz: «Das ist keine Empfehlung: Ob und um wie viel du steigerst, entscheidest du, und nur bei sauberer Technik.» 3) setlog.progression.source: siehe sichtbarer_text. 4) limitations ergänzen: «Zwei freie Studien (10.1371/journal.pone.0354725, 10.7717/peerj.21376) haben die Regel bei krafterfahrenen jungen Erwachsenen angewandt; geprüft haben sie ihre Wirkung nicht.» Beide nicht als Wirkungsbeleg in sourceIds führen, evidence LOW/expert und unreviewed bleiben. Version 1.0.1. 5) Nebenfund, eigener kleiner Schritt: recentLastSets (progression.ts:28) schliesst nur Aufwärmsätze aus; ein Drop-Satz mit weniger Last kann als letzter Satz zählen und den Hinweis falsch auslösen. Auch kind «drop» ausschliessen, mit Prüffall.
 - **Sichtbarer Text:** 2-für-2-Regel, NSCA (Haff & Triplett 2016). In Studien angewandt, ihre Wirkung ist nicht geprüft. Fachlich noch nicht geprüft.
 - **Begründung:** Beide Belege selbst im Volltext nachgelesen (Methodenteil). PLOS One: 30 Sportstudierende mit mindestens zwei Jahren Krafttraining, nur Kniebeuge; alle Gruppen nutzten die Regel, und die Sätze gingen bis zum Abbruch ohne genanntes Wiederholungsziel. PeerJ: 12 Küstenruderer ohne Kontrollgruppe, Regel nur für einen Teil der Übungen und nur bei sauberer Technik. Beide beschreiben die Bedingung wie der Code, keine vergleicht sie mit einer anderen: Beschreibung, keine Wirkung. Die App zeigt sie allen, auch Einsteigern, bei allen Lastübungen. Gruppe und Verwendung passen also nicht, darum nicht a.
-- **Weitere Stellen:** src/data/progressionRules.ts:41; src/data/progressionRules.ts:46; src/domain/progression.ts:28; src/domain/progression.ts:43; src/features/plan/SetLogger.tsx:476; src/features/plan/SetLogger.tsx:584; src/features/plan/startFlow.ts:78; src/features/workout/StartSheet.tsx:137; docs/training-engine.md:235
+- **Weitere Stellen:** src/data/progressionRules.ts:41; src/data/progressionRules.ts:46; src/domain/progression.ts:28; src/domain/progression.ts:43; src/features/plan/SetLogger.tsx:486; src/features/plan/SetLogger.tsx:594; src/features/plan/startFlow.ts:78; src/features/workout/StartSheet.tsx:137; docs/training-engine.md:235
 - **Textschlüssel:** setlog.progression.title; setlog.progression.why; setlog.progression.source
 - **Folgen:** playerTools.spec.ts:173–175 verlangt «ungeprüft», das Ziel in Klammern und «NSCA»: bleibt erfüllt. docs/training-engine.md:235 ergänzen. Keine Daten, keine Schemaversion. Texte in allen 8 Sprachen (de, en, es, fr, nl, sv, da, nb), danach checkLocale und npm run lint.
 - **Schutz:** Schützt mehr: keine Aufforderung zur Steigerung, Technikbedingung sichtbar; Sperren bei Schmerz, Pause und Entlastung bleiben. Bleibt hinter Vorschauschalter. Fachprüfung nötig.
@@ -144,7 +156,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 115. Training anpassen: Stufen und Vorschläge
 
-`src/domain/adaptation.ts:48` · **(c) streichen** · Risikogruppe
+`src/domain/adaptation.ts`, Zeile 48 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `if (mean <= 2) return { ...base, eligible: true, reason: 'too_easy', suggestedPct: 10 }`
 - **Änderung:** Zwei Aussagen entfallen, alle Bremsen bleiben. 1) Nebenfund adapt.manualNote: «kein Multiplikator» ist falsch. Bei Ausdauerteilen rechnet adaptation.ts:109 Dauer mal (1 + Prozent/100); bei eigenen Dauereinheiten ebenso (ownAdaptation.ts:202). adapt.manualNote durch den sichtbaren Text ersetzen. ownAdapt.manualNote: «KYDON-Regel, nicht wissenschaftlich geprüft: ±10 ändert Wiederholungen um eins, ±20 einen Satz, ±30 zwei Sätze; Intervalle ändern die Wiederholungen, reine Dauer-Einheiten die Minuten um diese Prozentzahl. Nur für kommende Termine.» Kommentare in adaptation.ts:11 und ownAdaptation.ts:17 sowie docs/trainingsbibliothek.md:58 anpassen. 2) Vorschlag zur Steigerung: in Zeile 48 suggestedPct auf null; adapt.review.too_easy: «Deine Rückmeldungen ({{n}}) sagen: eher leicht. Ob du etwas änderst, entscheidest du oder dein Trainer.» Der eigene Wunsch +10/+20/+30 bleibt möglich, in den Regelgrenzen und bei Schmerz gesperrt. Rücknahmevorschläge (-10) bleiben. Teil 1 ist sofort umsetzbar, Teil 2 erst nach Antwort auf die Betreiberfrage.
@@ -160,7 +172,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 136. KYDON-Coach: Auswahl des Plans
 
-`src/domain/coachRecommend.ts:56` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/coachRecommend.ts`, Zeile 56 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `export const EVENT_PHASE_WEEKS = 12`
 - **Änderung:** Werte behalten. Neuen Schlüssel coachRec.ruleNote mit dem sichtbaren Text unter coachRec.noAuto zeigen (CoachRecommendation.tsx:113). Kommentar an Zeile 56.
@@ -176,19 +188,19 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 207. Keine Steigerung nach Pause oder Schmerz
 
-`src/domain/progression.ts:66` · **schon erledigt** · Risikogruppe
+`src/domain/progression.ts`, Zeile 66 · **schon erledigt** · Risikogruppe
 
 - **Heute im Code:** `export const PROGRESSION_MAX_GAP_DAYS = 14`
 - **Änderung:** Nichts ändern. Der Kommentar über ProgressionBlocker nennt die 14 Tage schon «eine Produktfestlegung, keine Trainingsregel».
 - **Begründung:** Die Sperre unterdrückt nur den Steigerungshinweis nach Schmerz oder Pause. Sie gibt nichts frei, und niemand sieht eine Zahl.
-- **Weitere Stellen:** src/domain/progression.ts:80; src/domain/progression.ts:82; src/features/plan/SetLogger.tsx:481; src/features/plan/startFlow.ts:86
+- **Weitere Stellen:** src/domain/progression.ts:80; src/domain/progression.ts:82; src/features/plan/SetLogger.tsx:491; src/features/plan/startFlow.ts:86
 - **Schutz:** Gleich, wirkt nur bremsend. Bleibt hinter Vorschauschalter. Fachprüfung nötig.
 - **Sicherheit des Urteils:** hoch
 - **Abweichung der Lesungen:** Keine Abweichung, selbst am Code bestätigt.
 
 ### 227. Reserve-Wiederholungen über 5
 
-`src/domain/setLog.ts:103` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/setLog.ts`, Zeile 103 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `rir: s.rir != null && s.rir <= 5 ? s.rir : null,`
 - **Änderung:** Verhalten behalten, nur den Kommentar über Zeile 103 setzen. Nicht auf 5 kappen.
@@ -202,14 +214,14 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 240. Hinweise beim Verschieben im Kalender
 
-`src/domain/trainingBlock.ts:265` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/trainingBlock.ts`, Zeile 274 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `export const MOVE_GRACE_DAYS = 14`
 - **Änderung:** Werte behalten. 1) cal.warn.event_close: «Nah am Wettkampf: Diese Einheit bewusst planen.» Die Wirkungsaussage «kosten Frische» entfällt; der Text passt so auch für leichte Einheiten am Wettkampftag. 2) Unter der Warnliste (nach PlanCalendarScreen.tsx:396, nur wenn Warnungen da sind) cal.warnNote mit dem sichtbaren Text zeigen. 3) Kommentar an Zeile 265, kurzer Verweis darauf an 245, 283 und 449.
 - **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Diese Hinweise sollen dich aufmerksam machen. Sie sperren nichts und geben nichts frei.
 - **Kommentar im Code:** // Tagesfenster (Nachholen 14, Vorschau 14, Nachbartag 1, Wettkampf 2, voll ab 2, Bericht +14): Festlegungen von KYDON ohne Studienbeleg.
 - **Begründung:** Die Hinweise mahnen nur zu weniger Häufung, das ist eine Bremse. Nachholfrist, Vorschau und Berichtsfenster sind Bedienfestlegungen ohne Dosis; «besser/schlechter» bleibt im Bericht am Messfehler (changeReport).
-- **Weitere Stellen:** src/domain/trainingBlock.ts:245; src/domain/trainingBlock.ts:282; src/domain/trainingBlock.ts:283; src/domain/trainingBlock.ts:284; src/domain/trainingBlock.ts:311; src/domain/trainingBlock.ts:449; src/features/plan/PlanCalendarScreen.tsx:250; src/features/plan/PlanCalendarScreen.tsx:393
+- **Weitere Stellen:** src/domain/trainingBlock.ts:254; src/domain/trainingBlock.ts:291; src/domain/trainingBlock.ts:292; src/domain/trainingBlock.ts:293; src/domain/trainingBlock.ts:320; src/domain/trainingBlock.ts:458; src/features/plan/PlanCalendarScreen.tsx:250; src/features/plan/PlanCalendarScreen.tsx:393
 - **Textschlüssel:** cal.warn.event_close; cal.warnNote (neu)
 - **Folgen:** calendarSetlog.spec prüft nur die Warnschlüssel und bleibt. Keine Daten, keine Schemaversion. Texte in allen 8 Sprachen (de, en, es, fr, nl, sv, da, nb), danach checkLocale und npm run lint.
 - **Schutz:** Gleich, alle Warnungen lösen unverändert aus. Bleibt hinter Vorschauschalter (bei ungeprüften Plänen steht das Kennzeichen oben im Kalender). Fachprüfung nötig.
@@ -220,7 +232,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 11. Harte Läufe: Aussage über Erholung und Rangfolge der Befunde
 
-`src/domain/runFinding.ts:48` · **(c) streichen** · Risikogruppe
+`src/domain/runFinding.ts`, Zeile 48 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `if (i.hardSessions12w >= 3 && i.hardAtOrAboveThreshold / i.hardSessions12w >= 0.5) { / if (m.form && m.form.value < -25) {`
 - **Änderung:** 1) runs.finding.hard_too_hard.text: den Halbsatz «— viel Reiz bei wenig Erholung dazwischen» streichen und durch den sichtbaren Text ersetzen. 3 und 50 % bleiben, basis bleibt hint. 2) In findFinding die Reihenfolge der bestehenden Blöcke ändern, ohne neue Zahl: zuerst overload (heute Zeilen 60-71), dann volume_jump (36-47), dann easy_too_hard (24-35), dann hard_too_hard (48-59), danach progress und steady wie heute. 3) docs/laeufe.md Zeile 88 auf diese Reihenfolge nachführen. 4) Neuer Prüffall in tests/runsDashboard.spec.ts: 5 harte Läufe über der Schwelle in der letzten Woche mit Form unter −25 ergeben overload, nicht hard_too_hard; ebenso overload vor easy_too_hard.
@@ -236,7 +248,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 12. Umfangssprung und «stark belastet»: Einstufung und Folgesatz
 
-`src/domain/runFinding.ts:45` · **(c) streichen** · Risikogruppe
+`src/domain/runFinding.ts`, Zeile 45 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `basis: 'evidenced', / basis: 'evidenced', / if (m.form && m.form.value < -25) { / basis: 'evidenced', / return last.km >= 30 && avg > 0 && last.km > avg * 1.3 ? { start: last.start, km: last.km, pct: Math.round((last.km / avg - 1) * 100) } : null`
 - **Änderung:** 1) runFinding.ts Zeilen 33, 45, 69: basis 'hint' statt 'evidenced'. 2) volume_jump.text: den Satz «Größere Sprünge fallen vielen Läufern auf, bevor der Körper nachkommt.» streichen und «KYDON-Regel, nicht wissenschaftlich geprüft: Achte nach so einem Sprung genauer auf Beschwerden.» anfügen. 3) overload.text: «KYDON-Regel, nicht wissenschaftlich geprüft: Hinweis bei einer Form unter −25.» anfügen. 4) easy_too_hard.text: den Satz «Wer locker meint, läuft hier oft schon im mittleren Bereich.» ersetzen durch «KYDON-Regel, nicht wissenschaftlich geprüft: Was locker ist, schätzt KYDON aus Tempo, Länge und Namen.» 5) runs.dash.findingNote (steht unter jedem Befund): «KYDON-Regel, nicht wissenschaftlich geprüft: Einen Umfangssprung meldet KYDON erst ab 30 Wochenkilometern und mehr als 30 % Zuwachs. Darunter gibt es keine Warnung.» anfügen. 6) formulaRegistry run_volume_jump: source 'provisional', reference null (Prüffall verlangt das bei provisional), Nielsen et al. (2014) mit Fundstelle in note nennen; Rest der note bleibt. Keine Zahl ändern.
@@ -252,7 +264,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 13. Wochenziel «erreicht», obwohl nur Läufe gezählt werden
 
-`src/domain/runMetrics.ts:378` · **(c) streichen** · Risikogruppe
+`src/domain/runMetrics.ts`, Zeile 378 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `const hit = weeks.map((w) => w.runs >= 3) / "text": "In {{hits}} der letzten 6 Wochen hast du dein Wochenziel erreicht. Nichts sticht heraus — das ist hier ein gutes Zeichen."`
 - **Änderung:** Nur Texte, keine Rechnung, keine neuen Schlüssel, keine neue Befundart. steady.lead = «Gerade», steady.accent = «kein Hinweis», steady.text = sichtbarer Text. num.weeksHit = «Wochen mit 3+ Läufen». week.sub = «Kilometer je Woche und Wochen mit mindestens drei Läufen». week.ringsAlt = «Diese Woche {{week}} Prozent des Kilometerziels, {{hits}} von 6 Wochen mit mindestens drei Läufen». week.ringConsistency = «Letzte 6 Wochen mit 3+ Läufen». insight.consistency.text = «{{hits}} von 6 Wochen mit mindestens drei Läufen.» Es entfallen: «Wochenziel erreicht», «Du bleibst dran», «Nichts sticht heraus — das ist hier ein gutes Zeichen».
@@ -268,13 +280,13 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 113. Vergessenes Training: Frist von 3 Stunden
 
-`src/domain/activeWorkout.ts:63` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/activeWorkout.ts`, Zeile 69 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const FORGOTTEN_HOURS = 3 / export const LONG_SESSION_BUFFER_MIN = 60 / const MAX_PLANNED_MIN = 24 * 60`
 - **Änderung:** Werte und sichtbare Texte behalten. Im Kommentar activeWorkout.ts Zeilen 70-78 die Behauptung zum üblichen Überziehen («üblicherweise …», «bis etwa einer halben Stunde», «eher vergessen als trainiert») durch den Kommentar ersetzen. In docs/training-starten.md Zeilen 177-179 denselben Satz auf «eigene Festlegung, keine Studie» kürzen.
 - **Kommentar im Code:** WARUM 60 MINUTEN: eigene Festlegung der Bedienung, keine Trainingsregel, keine Studie. Der Puffer bleibt unter der 3-h-Grundregel, damit eine vergessene lange Einheit nicht länger nachläuft als eine kurze.
 - **Begründung:** Reine App-Mechanik: Die Einheit wird gesichert, nichts wird verworfen. Die Texte nennen die Frist und bitten bei angenommener Zeit schon um Prüfung.
-- **Weitere Stellen:** src/domain/activeWorkout.ts:70-78 (Kommentar); src/domain/activeWorkout.ts:146-169; docs/training-starten.md:177-179; src/i18n/de.extra.json:5148-5153
+- **Weitere Stellen:** src/domain/activeWorkout.ts:76-84 (Kommentar); src/domain/activeWorkout.ts:153-176; docs/training-starten.md:177-179; src/i18n/de.extra.json:5283-5288
 - **Folgen:** Keine Prüffälle, keine Sprachen betroffen. Keine gespeicherten Daten, keine Schemaversion.
 - **Schutz:** gleich
 - **Sicherheit des Urteils:** hoch
@@ -282,7 +294,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 178. Hinweise: ab wie vielen Werten und Tagen
 
-`src/domain/insightEngine.ts:224` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/insightEngine.ts`, Zeile 224 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `const since = shift(ctx.today, -60) / const since = shift(ctx.today, -14) / if (!test || series.length < 6) continue / const recent = series.slice(-2) / if (context.markers < 2) return [] / if (d.withValue < 3 || d.outside < 3) return []`
 - **Änderung:** Alle Werte behalten. An hints.noAdvice den sichtbaren Text anfügen (steht unten auf der Seite, auch wenn kein Hinweis offen ist). Kommentar über die Regelliste setzen.
@@ -298,7 +310,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 187. Wochenlast: Mindestzahl an Einträgen
 
-`src/domain/load.ts:90` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/load.ts`, Zeile 90 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `const changeValue = prevWeek.load > 0 && prevWeek.daysWithEntry >= 3 ? ((thisWeek.load - prevWeek.load) / prevWeek.load) * 100 : null / const previousFour = weeks.slice(7, 11).filter((w) => w.daysWithEntry >= 3) / const typicalWeek = previousFour.length >= 2 ? previousFour.reduce((s, w) => s + w.load, 0) / previousFour.length : null / if (dayLoads.length >= 5) {`
 - **Änderung:** Werte und Texte behalten. Nur den Kommentar vor Zeile 90 einfügen.
@@ -312,7 +324,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 188. Lastsummen: ab wie vielen Tagen sie erscheinen
 
-`src/domain/load.ts:135` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/load.ts`, Zeile 135 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `{ key: 'load_${days}d', algorithm: LOAD_ALGORITHM, algorithmVersion: LOAD_VERSION, unit: 'AU', minSample: min, targetSample: Math.ceil(days * 0.8) }, / for (let i = 11; i >= 0; i--) { / load7: sum(7, 3), / load28: sum(28, 10), / load90: sum(90, 30),`
 - **Änderung:** Werte behalten. Nur den Kommentar vor Zeile 135 einfügen.
@@ -326,7 +338,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 189. Hinweis auf hohe Belastungswoche ab 30 %
 
-`src/domain/load.ts:151` · **schon erledigt** · Risikogruppe
+`src/domain/load.ts`, Zeile 151 · **schon erledigt** · Risikogruppe
 
 - **Heute im Code:** `export const LOAD_SPIKE_PCT = 30 / return { spike: pct > LOAD_SPIKE_PCT, pct: Math.round(pct) }`
 - **Änderung:** Nichts zu tun. 30 % behalten.
@@ -338,7 +350,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 223. Angenommener Ruhepuls 50 und das Wort «Frisch»
 
-`src/domain/runMetrics.ts:669` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/runMetrics.ts`, Zeile 669 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `const restHr = opts.restHr ?? 50 / const vals = acts.filter(isRunOrTrail).map((a) => a.maxHr).filter((v): v is number => v != null && v <= 215).sort((a, b) => b - a) / return form < -25 ? 'very_loaded' : form <= -10 ? 'building' : form <= 5 ? 'balanced' : form <= 15 ? 'fresh' : 'very_fresh'`
 - **Änderung:** Werte behalten. 1) runs.dash.data.formula: sichtbaren Text anfügen. 2) runs.dash.form.note: «KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen der Wörter hat KYDON selbst gewählt. «Frisch» heisst nur weniger Belastung als zuvor und ist keine Freigabe.» anfügen; in jeder Sprache das dort benutzte Wort für «Frisch» einsetzen. 3) Kommentare an Zeile 168 und 669. 215 nicht auf 230 anheben.
@@ -354,7 +366,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 224. Lockeres Tempo aus dem stärksten Lauf
 
-`src/domain/runMetrics.ts:695` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/runMetrics.ts`, Zeile 695 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `easyPace: pred ? { fast: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.7)), slow: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.62)) } : null, / "easy": "Lockeres Tempo: {{fast}} bis {{slow}} pro km",`
 - **Änderung:** Rechnung behalten. runs.dash.pred.easy durch den sichtbaren Text ersetzen: nur noch die Obergrenze {{fast}}, die langsamere Zahl {{slow}} entfällt in der Anzeige. RunsDashboard.tsx:348 darf slow weiter übergeben oder weglassen. Kommentar ergänzen.
@@ -370,13 +382,13 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 242. Uhrvorlagen für Runden und Intervalle
 
-`src/domain/workoutClock.ts:68` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/workoutClock.ts`, Zeile 100 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `/** Gängige Formate als Startpunkt; jede Zahl bleibt änderbar. */ / export const CLOCK_PRESETS: Record<string, ClockSpec> = { / boxing: { kind: 'rounds', workS: 180, restS: 60, rounds: 12, warnS: 10, prepS: 10 }, / mma: { kind: 'rounds', workS: 300, restS: 60, rounds: 3, warnS: 10, prepS: 10 }, / grappling: { kind: 'rounds', workS: 360, restS: 60, rounds: 5, warnS: 10, prepS: 10 }, / tabata: { kind: 'tabata', workS: 20, restS: 10, rounds: 8, warnS: 3, prepS: 10 }, / emom: { kind: 'emom', workS: 60, restS: 0, rounds: 10, warnS: 5, prepS: 10 }, / amrap: { kind: 'amrap', workS: 720, restS: 0, rounds: 1, warnS: 10, prepS: 10 }, / intervals: { kind: 'intervals', workS: 40, restS: 20, rounds: 10, warnS: 3, prepS: 10 },`
 - **Änderung:** Werte behalten. Nur den Kommentar in Zeile 67 ersetzen.
 - **Kommentar im Code:** /** Übliche Formate als Startpunkt, keine Trainingsregel und kein geprüftes Wettkampfreglement (Rundenzeiten unterscheiden sich nach Verband, Alter und Klasse); jede Zahl bleibt änderbar. */
 - **Begründung:** Reine Uhr-Einstellungen. Die Knöpfe nennen nur Runden und Zeiten und behaupten weder Wirkung noch Reglement.
-- **Weitere Stellen:** src/domain/workoutClock.ts:59-65; src/features/workout/ClockScreen.tsx:74-75; src/features/workout/ClockScreen.tsx:184-190; tests/workout.spec.ts
+- **Weitere Stellen:** src/domain/workoutClock.ts:83-92; src/features/workout/ClockScreen.tsx:96-97; src/features/workout/ClockScreen.tsx:260-266; tests/workout.spec.ts
 - **Folgen:** Keine. Keine gespeicherten Daten, keine Schemaversion.
 - **Schutz:** gleich
 - **Sicherheit des Urteils:** hoch
@@ -384,7 +396,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 64. Laufschuh prüfen ab einer Kilometerzahl
 
-`src/i18n/de.extra.json:2945` · **(b) KYDON-Regel kennzeichnen**
+`src/i18n/de.extra.json`, Zeile 2945 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `"text": "{{name}} hat {{km}} km. Ab etwa 600 bis 800 km lohnt ein Blick auf den Zustand." / "sub": "Kilometer je Paar — der Strich markiert 700 km" / <i className="absolute inset-y-0 left-0 rounded-pill" style={{ width: '${Math.min(100, (s.km / 800) * 100)}%', background: s.km >= 600 ? 'var(--warning)' : 'var(--accent)' }} /> / <i className="absolute inset-y-[-2px] w-[2px] bg-ink-muted" style={{ left: '${(700 / 800) * 100}%' }} /> / out.push({ key: 'gear', value: { type: 'number', n: Math.round(s.km), digits: 0 }, unit: 'km', params: { name: s.name, km: Math.round(s.km) }, basis: 'evidenced' })`
 - **Änderung:** 1) runs.insight.gear.text = sichtbarer Text; «600 bis 800» entfällt. 2) RunsDashboard.tsx:700 (Strich bei 700 km) entfernen. 3) runs.dash.shoes.sub = «Kilometer je Paar. KYDON-Regel, nicht wissenschaftlich geprüft: Ab 600 km farbig markiert.» 4) runFinding.ts:131 basis 'hint'. Farbe ab 600 km bleibt, 800 bleibt nur Balkenlänge.
@@ -402,7 +414,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 16. Kohlenhydrat-Spannen für Kampf-, Fecht- und Teamsport
 
-`src/data/fuelRules.ts:241` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/fuelRules.ts`, Zeile 241 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `evidence: ev('moderate', ['ricci2025', 'reale2017', 'thomas2016'], 'consensus', 'related_sport'),`
 - **Änderung:** 1) Alle Spannen unverändert lassen. 2) Evidenz auf ev('low', <gleiche Quellen>, 'extrapolation', <gleiche specificity wie heute>) bei combat_weight (Z. 241), football (287), team_court (297), rugby (307), volleyball (317). Bei combat_weight bleibt 'related_sport', bei den vier anderen 'general_athlete' (Vorgabe von ev; nicht auf 'related_sport' anheben). ruleVersion dieser fünf Regeln auf 1.0.1; das Datum «durchgesehen am» nicht ändern, denn eine Fachdurchsicht fand nicht statt. 3) Abzeichen richtigstellen (gilt für ALLE Regeln, auch Ausdauer): FuelingPanels Z. 227 und 289 zeigen match.specificity, also «Gleiche Sportart» bzw. «direkt, aus derselben Sportart». In src/domain/fuel.ts eine reine Funktion shownSpecificity(match) ergänzen, die von match.specificity und rule.evidence.specificity die schwächere liefert (same_sport < related_sport < general_athlete), und an beiden Stellen verwenden. fuelRuleFor selbst nicht ändern (tests/fuelRules.spec.ts prüft dessen Rückgabe). 4) Neuen Text fueling.rule.houseBand direkt unter den Zahlen zeigen, wenn rule.group 'g6_combat', 'intermittent' oder 'team' ist. 5) fueling.rule.scope: «Ein Massstab nach Konsensuspapieren, kein individueller Sollwert» wird «Ein grober Massstab, kein individueller Sollwert»; Rest bleibt. fueling.rule.none: «noch keine belegte Regel» wird «noch keine Regel». 6) formulaRegistry fuel_sport_carbs_g_per_kg: Kampf-, Fecht- und Teamspannen mit aufführen; docs/fuel.md nachführen.
@@ -418,7 +430,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 56. Beobachteter Umsatz: 7700 kcal je kg
 
-`src/domain/nutrition.ts:32` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/nutrition.ts`, Zeile 32 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `export const KCAL_PER_KG_BODY_MASS = 7700`
 - **Änderung:** 1) Zahl 7700 behalten. 2) Neuen Text nutrition.reference.observedRule zeigen, wenn ein beobachteter Wert da ist (NutritionScreen, bei Z. 241). 3) nutrition.reference.why ersetzen durch: «Beide Umsätze sind Schätzungen. Der aus deinen Einträgen steht vorne, der aus der Formel daneben.» Kommentare nutrition.ts Z. 28–29 und NutritionScreen Z. 42 anpassen. 4) nutrition.reference.observedMeta ersetzen durch: «aus {{days}} Tagen mit Mahlzeiten und {{delta}} kg Unterschied zwischen erster und letzter Woche (Abstand 21 Tage)». Platzhalter bleiben gleich. 5) Unter 18 (isMinor aus src/domain/minor.ts mit data.profile.birthDate und today): keinen beobachteten Umsatz und keine MetricMeta zeigen, statt observedNeeds den Text adultsOnly aus nr 57. observedTdee selbst nicht ändern.
@@ -434,7 +446,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 57. Grundumsatz-Formel: wie genau sie bei Sportlern ist
 
-`src/domain/nutrition.ts:42` · **(a) freie Quelle** · Risikogruppe
+`src/domain/nutrition.ts`, Zeile 42 · **(a) freie Quelle** · Risikogruppe
 
 - **Heute im Code:** `export const MIFFLIN_ERROR_PCT = 10`
 - **Änderung:** 1) MIFFLIN_ERROR_PCT löschen, samt Import (NutritionScreen Z. 13) und Parameter {{error}} (Z. 242). Kopfkommentar nutrition.ts Z. 20 anpassen. 2) nutrition.reference.formula ersetzen durch: «Grundumsatz nach Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·Jahre ± Konstante. In Studien mit erwachsenen Sportlerinnen und Sportlern lag die Formel nur bei rund der Hälfte innerhalb von ±10 % des gemessenen Werts (O’Neill u. a. 2023, CC BY 4.0). Nimm sie als grobe Schätzung. Der PAL ist eine Selbstauskunft, keine Messung.» 3) bmrMifflin (nutrition.ts Z. 90): if (ageYears < ADULT_AGE) return null; ADULT_AGE aus src/domain/consent.ts importieren, keine neue Zahl. 4) NutritionScreen Z. 230: Ist die Person nach isMinor unter 18, statt nutrition.reference.missing den neuen Text adultsOnly zeigen: «KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren zeigt KYDON keinen geschätzten Umsatz. Die Studien zur Formel haben Erwachsene untersucht.»
@@ -452,7 +464,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 58. Aktivitätsstufen (PAL)
 
-`src/domain/nutrition.ts:45` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/nutrition.ts`, Zeile 45 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `export const PAL_LEVELS = [1.2, 1.375, 1.55, 1.725, 1.9] as const`
 - **Änderung:** Stufen und Vorgabe unverändert. Neuen Text nutrition.reference.palRule direkt unter der Auswahl zeigen (NutritionScreen nach Z. 240). Kommentar bei der Konstante ergänzen.
@@ -468,7 +480,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 139. Signal schnelle Gewichtsänderung (ausgeschaltet)
 
-`src/domain/cockpit.ts:62` · **schon erledigt** · Risikogruppe
+`src/domain/cockpit.ts`, Zeile 62 · **schon erledigt** · Risikogruppe
 
 - **Heute im Code:** `weightChangePctWeek: 1,`
 - **Änderung:** Nichts ändern. Vor einem Einschalten: Quelle oder sichtbare Kennzeichnung, Regel für Minderjährige und neue Prüfung.
@@ -481,7 +493,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 160. Kohlenhydrate im Rennen ab zwei Stunden
 
-`src/domain/fuelPlan.ts:88` · **(a) freie Quelle** · Risikogruppe
+`src/domain/fuelPlan.ts`, Zeile 88 · **(a) freie Quelle** · Risikogruppe
 
 - **Heute im Code:** `if (i.rule.intra === 'g60_90' && i.durationMin >= 120) band = { kind: 'range', lo: 60, hi: 90 }`
 - **Änderung:** Zeile 88 ersatzlos streichen. Dann gilt auch im Rennen die Dauerstaffel intraSessionBand: bis 150 min 30–60 g/h, darüber wie heute. Neuer Prüffall: triathlon_long, Rennen 130 min → 30–60 (180 min → Wert der Staffel).
@@ -498,7 +510,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 162. Protein-Spanne 1,6–2,2 g/kg
 
-`src/domain/fueling.ts:56` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/fueling.ts`, Zeile 56 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `export const PROTEIN_BAND: [number, number] = [1.6, 2.2]`
 - **Änderung:** 1) Spanne 1,6–2,2 behalten: Entscheid des Auftraggebers (docs/fuel.md §1 Nr. 5; fueling.ts Z. 50–55). 2) Neuen Text fueling.need.proteinRule unter der Proteinzahl zeigen, in «Bedarf nach Belastung» (Z. 84–91) und in «Regel deiner Disziplin» (Z. 247–249). 3) fueling.need.source: «; Protein: Morton et al. (2018)» und «, Protein 1,6–2,2 g/kg» entfernen, dafür anfügen: «Protein: Spanne von KYDON, angelehnt an Morton et al. (2018, Krafttraining). Die Internationale Gesellschaft für Sporternährung nennt für die meisten Trainierenden 1,4–2,0 g/kg (Jäger u. a. 2017, CC BY 4.0).» 4) FuelingPanels Z. 247: feste «1,6–2,2» aus PROTEIN_BAND bilden (formatNumber mit 1 Nachkommastelle). 5) Unter 18 (isMinor, src/domain/minor.ts) keine Proteinspanne: dailyFuelNeed und sportDailyNeed erhalten einen optionalen Parameter minor = false und liefern dann proteinG: null (Typ erweitern); planFuel liefert mit minor proteinPerMealG: null. An der Stelle der Spanne steht fueling.need.proteinMinor: «KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren zeigt KYDON keine Proteinspanne. Frag dazu eine Ernährungsfachperson.» Die gegessene Menge bleibt sichtbar. Ohne Geburtsdatum bleibt die Spanne mit Text aus Punkt 2. 6) formulaRegistry fuel_carbs_g_per_kg: im Feld note «Protein: eigene Festlegung, auf alle Sportarten übertragen» ergänzen; docs/fuel.md Z. 145–150 (Kennzeichnung offen) schliessen.
@@ -514,7 +526,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 164. Wann Hinweise zur Verpflegung erscheinen
 
-`src/domain/fueling.ts:201` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/fueling.ts`, Zeile 201 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `if (below.length < 2) return []`
 - **Änderung:** 1) Alle Zahlen unverändert. 2) Den sichtbaren Text an die drei body-Texte der Hinweise anhängen. 3) An fueling.tournament.evidence anhängen: «KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen bei 10 und 30 Minuten hat KYDON gesetzt.» 4) An fueling.profile.gutN anhängen: «KYDON-Regel, nicht wissenschaftlich geprüft: Als vertragen gelten höchstens leichte Beschwerden (0 oder 1 von 3).» 5) fueling.profile.feelWithin: «in der Spanne» wird «in der Spanne oder darüber», denn belowBand === false (fuelPlan.ts Z. 167) zählt auch höhere Zufuhr mit. 6) Kommentar bei den Regeln.
@@ -530,25 +542,25 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 176. Gesundheitsbereich erst ab 18
 
-`src/lib/store/schema.ts:1289` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/lib/store/schema.ts`, Zeile 1289 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `export const HEALTH_MIN_AGE = 18`
 - **Änderung:** 18 behalten, keine Schwelle zur Energieverfügbarkeit einführen. An health.age.tooYoung den sichtbaren Text anhängen ({{age}} ist dort schon vorhanden). EA_SOURCE bleibt als Fundstelle des Begriffs.
 - **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenze von {{age}} Jahren hat KYDON gesetzt.
 - **Kommentar im Code:** // 18: Festlegung von KYDON (Einwilligung, Art. 9 DSGVO), gleich wie ADULT_AGE und isMinor; kein wissenschaftlicher Wert.
 - **Begründung:** Die Grenze schützt Minderjährige und sperrt auch bei unbekanntem Alter. Sie ist ein Entscheid zur Einwilligung, kein Forschungswert. Vom genannten Artikel (Loucks u. a. 2011) ist nur das Abstract gelesen; es enthält weder Schwelle noch Altersgrenze.
-- **Weitere Stellen:** src/domain/health.ts:88-99; src/domain/health.ts:178; src/features/health/HealthScreen.tsx:57-59; src/features/health/EnergyPanel.tsx:85-87; tests/health.spec.ts:105-114
+- **Weitere Stellen:** src/domain/health.ts:79-90; src/domain/health.ts:169; src/features/health/HealthScreen.tsx:57-59; src/features/health/EnergyPanel.tsx:85-87; tests/health.spec.ts:105-114
 - **Textschlüssel:** health.age.tooYoung
 - **Folgen:** Ein Text in 8 Sprachen (de, en, es, fr, nl, da, nb, sv), danach checkLocale. Prüffälle, Daten und Schema unverändert.
 - **Schutz:** gleich: Sperre bleibt.
 - **Sicherheit des Urteils:** hoch
-- **Abweichung der Lesungen:** Beide b und inhaltlich gleich; Text vereinheitlicht. Hauptstelle ist schema.ts:1289 (Lesung B), nicht health.ts:178.
+- **Abweichung der Lesungen:** Beide b und inhaltlich gleich; Text vereinheitlicht. Hauptstelle ist schema.ts:1289 (Lesung B), nicht health.ts:169.
 
 ## 4. Risikogruppe: Erholung, Ausbelastung und Aufwärmen
 
 ### 59. Schlafdauer im Check-in: strengere Grenze unter 18 Jahren
 
-`src/domain/readiness.ts:134` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/readiness.ts`, Zeile 134 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `const sleepLean: ReadinessLean = n >= 7 / 8 ? 'favourable' : n < 6 / 8 ? 'unfavourable' : 'middle'`
 - **Änderung:** 1) readinessParts(readiness, ageYears: number | null = null). 2) Nur bei der Schlafdauer: ageYears unter 13: unter 540 min 'unfavourable', ab 540 'favourable'. 13 bis 17: unter 480 'unfavourable', ab 480 'favourable'. Kein 'middle' unter 18. Ab 18 oder ohne Alter wie heute (unter 360 ungünstig, ab 420 günstig). In Minuten vergleichen, nicht über normalised. 3) ReadinessBreakdown bekommt ageYears = ageAt(Geburtsdatum, assessment.performedOn). In AssessmentDetailScreen über ReadinessSummary durchreichen; in ReportScreen das vorhandene age (Zeile 129) nutzen. 4) Unter der Aufschlüsselung den Regeltext zeigen, nur wenn eine Schlafdauer da ist: unter 18 readiness.sleepRuleMinor, sonst readiness.sleepRule. 5) SLEEP_TARGET_MINUTES und readinessScore bleiben.
@@ -565,7 +577,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 138. Cockpit: Startwerte für Schlaf, Energie und Stress
 
-`src/domain/cockpit.ts:59` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/cockpit.ts`, Zeile 59 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `sleepDropPct: 15, / energyDropPct: 15, / stressRisePct: 25,`
 - **Änderung:** Werte behalten. Text cockpit.thresholds.why ersetzen. Er gilt für alle Schwellen der Tafel, auch nr 140.
@@ -573,7 +585,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 - **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Alle Startwerte sind gewählt, nicht belegt; stell sie passend zu diesem Menschen ein. Kein Signal heisst nicht, dass alles in Ordnung ist.
 - **Kommentar im Code:** // KYDON-Regel ohne Quelle: Startwerte. Prozent auf Stufenskalen (Energie, Stress) ist eine Vereinfachung.
 - **Begründung:** Ein Signal heisst nur «hinschauen» und die Schwelle ist einstellbar. Höhere Werte würden seltener warnen, tiefere sind nicht belegbar.
-- **Weitere Stellen:** src/data/demoSeed.ts:531; src/domain/cockpit.ts:115; src/domain/cockpit.ts:119; src/domain/cockpit.ts:123; src/features/cockpit/CockpitScreen.tsx:262; src/features/cockpit/CockpitScreen.tsx:264; src/lib/store/AppDataProvider.tsx:1168; src/lib/store/schema.ts:1193; src/lib/store/schema.ts:1194; src/lib/store/schema.ts:1195; src/lib/store/schema.ts:2333; src/lib/store/schema.ts:2759
+- **Weitere Stellen:** src/data/demoSeed.ts:531; src/domain/cockpit.ts:115; src/domain/cockpit.ts:119; src/domain/cockpit.ts:123; src/features/cockpit/CockpitScreen.tsx:262; src/features/cockpit/CockpitScreen.tsx:264; src/lib/store/AppDataProvider.tsx:1172; src/lib/store/schema.ts:1193; src/lib/store/schema.ts:1194; src/lib/store/schema.ts:1195; src/lib/store/schema.ts:2333; src/lib/store/schema.ts:2759
 - **Textschlüssel:** cockpit.thresholds.why
 - **Folgen:** 1 Text in 8 Sprachen. Keine Daten, keine Schemaversion.
 - **Schutz:** gleich; der Text verhindert zusätzlich eine falsche Entwarnung. Fachprüfung nötig.
@@ -582,7 +594,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 140. Tagebuch: Grenzen für Umsetzung und Vollständigkeit
 
-`src/domain/cockpit.ts:63` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/cockpit.ts`, Zeile 63 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `adherenceBelow: 4, / minCompletenessPct: 70,`
 - **Änderung:** Beide Stufen behalten (70 % im Cockpit, einstellbar; 50 % im Hinweis). Cockpit: Kennzeichnung über den Text von nr 138. hints.rule.data_incomplete.body ersetzen; «Unter der Hälfte lassen sich Verläufe kaum lesen» entfällt.
@@ -599,7 +611,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 141. Cockpit: Rechenfenster und Mindestzahlen
 
-`src/domain/cockpit.ts:84` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/cockpit.ts`, Zeile 84 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `const BASELINE_DAYS = 28 / const RECENT_DAYS = 7 / /** Ein Vergleich von sieben gegen achtundzwanzig Tage braucht in beiden Fenstern Substanz. */ / const MIN_RECENT = 3 / const MIN_BASELINE = 10`
 - **Änderung:** Werte behalten, nur Kommentar ergänzen (bei Zeile 84 und 194).
@@ -614,7 +626,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 45. RPE unter 8: Hinweis «nicht ausbelastet»
 
-`src/domain/flags.ts:50` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/flags.ts`, Zeile 50 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const SUBMAXIMAL_RPE = 8`
 - **Änderung:** 1) SUBMAXIMAL_RPE = 8 nur einmal: in der neuen Datei src/domain/testEffort.ts (siehe nr 5); flags.ts und dataQuality.ts importieren sie. 2) flags.ts:99: Bedingung ergänzen um !lowEffortIsFine(result.testSlug). NICHT isMaximalTest verwenden: sonst verschwände der Hinweis bei 44 weiteren Tests mit RPE-Feld, etwa wingate_30s oder row_1000m, die maximal sind. 3) flags.submaximal_effort und quality.submaximal ersetzen. 4) In den beiden anderen Texten «nicht ausbelastet war» zu «vielleicht nicht ausbelastet war».
@@ -631,7 +643,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 5. Bewusst schonende Tests nicht mehr als «nicht ausbelastet» melden
 
-`src/domain/dataQuality.ts:26` · **(c) streichen**
+`src/domain/dataQuality.ts`, Zeile 26 · **(c) streichen**
 
 - **Heute im Code:** `const SUBMAXIMAL_RPE = 8 ; return test.category === 'max_strength' || test.protocol.mode === 'attempts' || test.category === 'endurance'`
 - **Änderung:** Es entfällt für sechs Tests die Aussage «RPE unter 8: nicht ausbelastet», der Status «Mit Vorbehalt» daraus und die Empfehlung zur Wiederholung. Neue Datei src/domain/testEffort.ts mit EINER Liste und zwei Angaben je Test: niedrige RPE in Ordnung (ja/nein) und Start ohne Bestätigung (ja/nein). Niedrige RPE in Ordnung: submax_efficiency_bike, hr_drift_test, vt1_talk_test, opener_simulation, downhill_run_test, lactate_step_test. Start ohne Bestätigung, unverändert: reaction_simple_tap, reaction_choice_tap, vt1_talk_test, submax_efficiency_bike, hr_drift_test. opener_simulation, downhill_run_test und lactate_step_test verlangen die Startbestätigung weiter. Funktionen lowEffortIsFine(slug) und startsWithoutConfirmation(slug). isMaximalTest in dataQuality.ts gibt bei lowEffortIsFine false zurück; needsEffortConfirmation in features/tests/preparation.ts liest dieselbe Liste, das Set SUBMAXIMAL dort entfällt.
@@ -647,7 +659,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 20. Aufwärmen etwa 10 Minuten
 
-`src/data/protocolV1.ts:78` · **(b) KYDON-Regel kennzeichnen**
+`src/data/protocolV1.ts`, Zeile 78 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `'Standardisiertes Aufwärmen von etwa 10 Minuten; Inhalt bei der Wiederholung gleich halten.',`
 - **Änderung:** Wert behalten. Gemeinsamer Text procedure.houseRule für nr 20, 21, 107 und 108: einmal in ProcedureBody (src/features/tests/ProcedurePanel.tsx) unter der Vorschrift und einmal im Testtag-Ausdruck (src/features/coach/TestDayDetailScreen.tsx, nach der dl). Nicht in ProcedureContent, weil ObservationScreen diese Komponente für Beobachtungswerte mitbenutzt.
@@ -664,7 +676,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 21. Wiederholung frühestens nach 48 Stunden
 
-`src/data/protocolV1.ts:82` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/protocolV1.ts`, Zeile 82 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `'Wiederholungsmessung frühestens nach 48 Stunden, möglichst zur selben Tageszeit.',`
 - **Änderung:** Wert behalten. Gemeinsamer Text procedure.houseRule für nr 20, 21, 107 und 108: einmal in ProcedureBody (src/features/tests/ProcedurePanel.tsx) unter der Vorschrift und einmal im Testtag-Ausdruck (src/features/coach/TestDayDetailScreen.tsx, nach der dl). Nicht in ProcedureContent, weil ObservationScreen diese Komponente für Beobachtungswerte mitbenutzt.
@@ -681,7 +693,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 34. 30-Minuten-Lauf: Schätzung der Schwellen-Herzfrequenz
 
-`src/data/testCatalogSportSpecific.ts:473` · **(b) KYDON-Regel kennzeichnen**
+`src/data/testCatalogSportSpecific.ts`, Zeile 473 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `de: 'Nach Aufwärmen 30 Minuten maximal gleichmässig laufen. Die mittlere Herzfrequenz der letzten 20 Minuten ist die gebräuchliche Schätzung der Schwellenherzfrequenz.',`
 - **Änderung:** In instructions (de, en) den zweiten Satz ersetzen; «gebräuchliche Schätzung» entfällt. Der englische Text ist Schlüssel: in allen 7 Dateien src/i18n/content/*.json Schlüssel und Übersetzung nachführen.
@@ -698,7 +710,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 90. Bergablauf: mehrere Tage Erholung, nicht vor dem Wettkampf
 
-`src/data/testCatalogDocument.ts:434` · **(a) freie Quelle** · Risikogruppe
+`src/data/testCatalogDocument.ts`, Zeile 434 · **(a) freie Quelle** · Risikogruppe
 
 - **Heute im Code:** `de: 'Dieselbe Strecke wie beim Bergauflauf, in umgekehrter Richtung, kontrolliert schnell. Nicht in der Woche vor einem Wettkampf durchführen: die exzentrische Belastung braucht mehrere Tage Erholung. Bei Beschwerden abbrechen.',`
 - **Änderung:** instructions de/en: mittleren Satz durch den sichtbaren Text ersetzen; «Bei Beschwerden abbrechen.» bleibt am Schluss. summary (Zeile 430) auf «Die exzentrische Seite des Geländelaufs: kontrolliert schnell bergab.» kürzen; der Vergleich mit der Steigleistung und «selten gemessen» sind unbelegt. Schlüssel in 7 content-Dateien nachführen. Quelle mit Lizenz ins Quellenverzeichnis.
@@ -716,7 +728,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 102. Opener-Simulation: höchstens etwa 90 % des Ziel-Maximums
 
-`src/data/testCatalogProgram.ts:171` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/testCatalogProgram.ts`, Zeile 171 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `summary: { de: 'Je ein Versuch in Kniebeuge, Bankdrücken und Kreuzheben mit dem geplanten Opener (etwa 90 % des Ziel-Maximums) unter Wettkampfkommandos. Kein Maximalversuch.', en: '…about 90 % of the target maximum… Not a max attempt.' },`
 - **Änderung:** summary de/en: Klammer «(etwa 90 % des Ziel-Maximums)» streichen, sichtbaren Text nach «Kein Maximalversuch.» anhängen. Schlüssel in 7 content-Dateien nachführen. Die Startbestätigung bleibt (siehe nr 5).
@@ -733,7 +745,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 107. Aufwärmsätze vor dem 1RM (8/5/3/1)
 
-`src/data/testProcedure.ts:278` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/testProcedure.ts`, Zeile 278 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `de: 'Allgemein aufwärmen, dann Aufwärmsätze mit steigender Last: etwa 8 Wiederholungen leicht, 5 mittel, 3 schwer, 1 nahe am erwarteten Maximum.',`
 - **Änderung:** Wert behalten. Gemeinsamer Text procedure.houseRule für nr 20, 21, 107 und 108: einmal in ProcedureBody (src/features/tests/ProcedurePanel.tsx) unter der Vorschrift und einmal im Testtag-Ausdruck (src/features/coach/TestDayDetailScreen.tsx, nach der dl). Nicht in ProcedureContent, weil ObservationScreen diese Komponente für Beobachtungswerte mitbenutzt. Im Kommentar um Zeile 271 den Hinweis auf übliches Vorgehen durch den neuen Kommentar ersetzen.
@@ -750,7 +762,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 108. Pausen und Einlaufen bei Sprung, Agilität und Lauf
 
-`src/data/testProcedure.ts:378` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/testProcedure.ts`, Zeile 378 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `de: 'Drei gültige Versuche mit mindestens 30 Sekunden Pause. Gewertet wird der höchste.',`
 - **Änderung:** Wert behalten. Gemeinsamer Text procedure.houseRule für nr 20, 21, 107 und 108: einmal in ProcedureBody (src/features/tests/ProcedurePanel.tsx) unter der Vorschrift und einmal im Testtag-Ausdruck (src/features/coach/TestDayDetailScreen.tsx, nach der dl). Nicht in ProcedureContent, weil ObservationScreen diese Komponente für Beobachtungswerte mitbenutzt.
@@ -767,7 +779,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 225. Testtermine 12, 6 und 2 Wochen vor dem Wettkampf
 
-`src/domain/seasonPlan.ts:42` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/seasonPlan.ts`, Zeile 42 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const CHECKPOINT_WEEKS: Record<CheckpointKind, number> = { / foundation: 12, / specific: 6, / form: 2,`
 - **Änderung:** Werte behalten. Im Kopfkommentar von seasonPlan.ts streichen: «kurz genug vor dem Tag, dass er ihn nicht stört» und alles ab «Sie folgen dem Wiederholungsabstand …». In CompetitionPanel unter der Liste der Kontrollpunkte den neuen Text zeigen.
@@ -786,14 +798,14 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L1. Peak Week prüft das Alter nicht
 
-`src/features/health/PeakWeekScreen.tsx:39` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/features/health/PeakWeekScreen.tsx`, Zeile 39 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `const { health, peakWeeks, savePeakWeek, deletePeakWeek } = useAppData()`
 - **Änderung:** In PeakWeekScreen useAppData um data ergänzen und ageAllows(data.profile.birthDate) aus src/domain/health.ts prüfen. Bei false: Neu-Knopf und alle Eingaben (NewWeek, Tag eintragen) ausblenden und das Alterspanel mit dem neuen Text und Knopf zu /profil zeigen. Vorhandene Einträge bleiben lesbar und löschbar. Die Texte health.age.* nicht wiederverwenden: sie begründen die Sperre mit Art. 9 DSGVO und dem Gesundheitsbereich. Neuer Schlüssel peak.age.
 - **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Peak Week gibt es erst ab 18 Jahren. Ohne Geburtsdatum bleibt der Bereich zu.
 - **Quelle:** titel: Patterns of weight cycling in youth Olympic combat sports: a systematic review; autoren: Lakicevic u. a.; jahr: 2022; doi: 10.1186/s40337-022-00595-w; fundstelle: «Practical recommendations and conclusions» (PMC9131524); was_sie_sagt: Unterstützt den dort zitierten Konsens der ACSM, Minderjährige vom Gewichtmachen abzuhalten, und fordert ein Verbot von Methoden über Austrocknung.; gruppe: jugendliche Kampfsportler; lizenz: CC BY 4.0; lizenz_beleg: Crossref: CC BY 4.0, Europe PMC: cc by; gelesen: teilweise
 - **Begründung:** Bestätigt: Gate an /peakweek (App.tsx:222) prüft nur die Preisstufe; MoreScreen:53 verlinkt direkt. Nur der Weg über /gesundheit ist ab 18. docs/rechtspruefung-art9-mdr.md empfiehlt die ganze Schicht samt Peak Week ab 18. Die freie Quelle betrifft Gewichtmachen im Jugend-Kampfsport, nicht Bodybuilding; sie stützt nur die Richtung, nicht die Zahl 18. (Quelle nur als Hinweis: eine Lesung, Gruppe oder Verwendung passt nicht genau.)
-- **Weitere Stellen:** src/App.tsx:222; src/features/health/HealthScreen.tsx:42; src/features/more/MoreScreen.tsx:53; src/domain/health.ts:96
+- **Weitere Stellen:** src/App.tsx:222; src/features/health/HealthScreen.tsx:42; src/features/more/MoreScreen.tsx:53; src/domain/health.ts:87
 - **Textschlüssel:** health.age.title; health.age.tooYoung; health.age.noBirthDate; peak.intro
 - **Folgen:** Neuer Schlüssel in 8 Sprachen. Prüffälle health.spec und gesundheitAblauf.spec nutzen asElite (Erwachsene) und sollten weiterlaufen; neuer Prüffall für 16 Jahre und ohne Geburtsdatum. a11y-axe und analytics-client rufen die Seite nur auf. Keine Schemaversion.
 - **Schutz:** schützt mehr. Fachprüfung nötig.
@@ -802,7 +814,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L2. Nahrungsergänzung wird auch Minderjährigen erklärt
 
-`src/features/nutrition/FuelingPanels.tsx:571` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/features/nutrition/FuelingPanels.tsx`, Zeile 571 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `{SUPPLEMENTS.map((sup) => (`
 - **Änderung:** In SupplementPanel isMinor(data.profile.birthDate, localDay()) aus src/domain/minor.ts nutzen. Bei true: Liste (Zeile 571 ff.) und Fussnote fueling.supplements.note weglassen, Anti-Doping-Kasten behalten, neuen Text zeigen. Ohne Geburtsdatum: Liste wie heute, neuer Text darüber. Zusätzlich fueling.context.notes.hot_caffeine bei Minderjährigen im Plan weglassen.
@@ -817,7 +829,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L3. Kalorienumsatz für Minderjährige
 
-`src/features/nutrition/NutritionScreen.tsx:58` · **(c) streichen** · Risikogruppe
+`src/features/nutrition/NutritionScreen.tsx`, Zeile 58 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `const bmr = bmrMifflin({ weightKg: weight, heightCm: data.profile.heightCm, ageYears: ageFromBirthDate(data.profile.birthDate), sex: data.profile.sex })`
 - **Änderung:** Entfällt unter 18: Kachel «Berechneter Umsatz», Formelzeile, PAL-Auswahl und Kachel «Beobachteter Umsatz» samt MetricMeta (NutritionScreen Zeilen 224–241). Die gegessene Menge bleibt. bmrMifflin liefert bei ageYears < 18 null. Im Bildschirm isMinor prüfen, sonst erscheint fälschlich «braucht Gewicht, Grösse …» (nutrition.reference.missing).
@@ -832,7 +844,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L4. Gewichtsband für Minderjährige
 
-`src/features/nutrition/FuelingPanels.tsx:146` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/features/nutrition/FuelingPanels.tsx`, Zeile 146 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `function WeightBandPanel({ day }: { day: string }) {`
 - **Änderung:** WeightBandPanel: bei isMinor(data.profile.birthDate, localDay()) nur Titel und neuen Text zeigen, keine Felder und keine Lage im Band. In weightRateOutsideTarget (src/domain/fueling.ts:235 ff.) zuerst: if (isMinor(ctx.profile.birthDate, ctx.today)) return []. Gespeichertes Band nicht löschen. FUELING_VERSION erhöhen.
@@ -848,7 +860,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L5. Gewichtsband bis −2 % je Woche ohne Warnung
 
-`src/features/nutrition/FuelingPanels.tsx:177` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/features/nutrition/FuelingPanels.tsx`, Zeile 177 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `min={-2}`
 - **Änderung:** Eingabegrenzen und Schema lassen. Wenn band.minPctWeek < −1: Text unter den Feldern als Warnung (text-warning). Die Zahl als benannte Konstante in src/domain/fueling.ts ablegen, nicht aus der verstellbaren Cockpit-Einstellung lesen.
@@ -865,7 +877,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L6. Schwerer nach der Einheit: keine Warnung
 
-`src/features/nutrition/FuelingPanels.tsx:132` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/features/nutrition/FuelingPanels.tsx`, Zeile 132 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `{f.massLossPct != null && f.massLossPct > 2 && ' · ${t('fueling.sessions.lossAbove2')}'}`
 - **Änderung:** In SessionFuelingPanel bei f.massLossPct < 0 «Massezunahme x %» statt «Masseverlust −x %» schreiben (zweiter Schlüssel neben fueling.sessions.sweat) und text-warning setzen. Den Warntext einmal unter der Liste zeigen, wenn die jüngste gewogene Einheit eine Zunahme hat, nicht an jeder alten Zeile.
@@ -881,7 +893,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L7. Abbruchhinweise ohne Brustschmerz und Atemnot
 
-`src/data/testProcedure.ts:103` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/testProcedure.ts`, Zeile 103 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `de: 'Bei Schmerz, Schwindel oder wenn die Bewegung nicht mehr sauber gelingt: abbrechen. Ein abgebrochener Versuch wird nicht eingetragen.',`
 - **Änderung:** Neuer i18n-Schlüssel prep.warningSigns, gezeigt in PreparationPanel im Feld «abort» (nach Zeile 76), wenn needsEffortConfirmation(test). Die Vorschriften in src/data nicht ändern. Damit steht er in TestRunScreen und TestDetailScreen.
@@ -897,7 +909,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L8. Vor dem Maximaltest wird nicht nach Fieber gefragt
 
-`src/i18n/de.extra.json:6481` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/i18n/de.extra.json`, Zeile 6616 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `"confirm": "Dieser Test geht an die Leistungsgrenze. Ich habe die Abbruchhinweise gelesen, fühle mich heute fit genug und höre bei Beschwerden auf.",`
 - **Änderung:** prep.confirm nicht ändern. Neuer Schlüssel prep.notToday als eigene Zeile direkt über dem Häkchen im Block effort-gate (TestRunScreen ab Zeile 302). Das Häkchen bleibt die einzige Bestätigung; nichts davon wird gespeichert (sonst Gesundheitsangabe).
@@ -913,7 +925,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L9. Gruppentest, Kiosk und Stationsblatt ohne Sicherheitshinweis
 
-`src/features/coach/GroupTestScreen.tsx:115` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/features/coach/GroupTestScreen.tsx`, Zeile 115 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `fehlt`
 - **Änderung:** Bei needsEffortConfirmation(test) denselben Hinweis (neuer Schlüssel prep.groupWarning) zeigen: GroupTestScreen oben im Panel der Eingabeliste, KioskScreen über der Namensliste. Zusätzlich im Druckblatt StationSheet (TestDayDetailScreen, nach procedure.valid) den Hinweis und procedure.abort drucken. Kein Häkchen, keine Sperre (harte Regel 8).
@@ -928,7 +940,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L10. Keine Hitzewarnung vor Ausdauertests
 
-`src/features/tests/PreparationPanel.tsx:71` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/features/tests/PreparationPanel.tsx`, Zeile 71 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `fehlt`
 - **Änderung:** Neuer Schlüssel prep.heat im Feld «abort» von PreparationPanel, nur für Tests der Dimension Ausdauer und Ausbelastungstests im Freien. Keine Gradzahl. Die Testliste als kleine benannte Menge neben SUBMAXIMAL pflegen.
@@ -943,7 +955,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L11. WBGT: falsche ACSM-Grenze von 28 °C
 
-`src/data/testProcedureLibrary.ts:1669` · **(c) streichen** · Risikogruppe
+`src/data/testProcedureLibrary.ts`, Zeile 1669 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `scoring: bi("°C WBGT. Quelldatei nennt >28 °C als in Registerbeschreibung erwähnte ACSM-bezogene Wettkampfverschiebungsgrenze; lokale Regeln haben Vorrang.", "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence."),`
 - **Änderung:** In src/data/testProcedureLibrary.ts:1669 streichen: de ab «Quelldatei nennt … Wettkampfverschiebungsgrenze;», en entsprechend. Neu: «°C WBGT. Lokale Regeln haben Vorrang.» / «°C WBGT. Local rules take precedence.» Der englische Text ist Schlüssel in src/i18n/content/*.json: Eintrag in en.json (7446–7448) und in da, es, fr, nb, nl, sv (je Zeile 1863) mit ändern.
@@ -957,7 +969,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L12. Notfallzeile ohne Brustschmerz und Atemnot
 
-`src/i18n/de.extra.json:1310` · **(b) KYDON-Regel kennzeichnen**
+`src/i18n/de.extra.json`, Zeile 1310 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `"safety": "Bei Ohnmacht, Verwirrtheit, anhaltendem Erbrechen, Herzrasen oder starken Schmerzen: ärztliche Hilfe — nicht diese App. Dieser Hinweis steht immer hier; die App liest deine Einträge nicht, um zu entscheiden, ob sie ihn zeigt."`
 - **Änderung:** health.symptoms.safety in 8 Sprachen: «Brustschmerz, Atemnot» voranstellen und «ärztliche Hilfe» durch «Notruf oder ärztliche Hilfe» ersetzen. Sonst nichts.
@@ -973,7 +985,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L13. Trainingsregeln beachten das Lebensalter nicht
 
-`src/data/trainingRules.ts:104` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/trainingRules.ts`, Zeile 104 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `'Läufe bis 10 Sekunden, Pause bis 60 Sekunden; Alter 14 bis 35 Jahre, 2 bis 12 Wochen.',`
 - **Änderung:** EvidenceRule um ageRange?: [number, number] ergänzen (rst_30m: [14, 35]); RuleQuery um ageYears. Bekanntes Alter ausserhalb: Regel nicht wählbar. Unbekanntes Alter: wie heute, die Grenze steht als Text da. max_strength_80 nicht sperren, aber bei isMinor den Text an der Einheit zeigen (PlanPreviewScreen, SessionWhy). Alter durchreichen in trainingPlan.ts:165, planFit.ts:94, planFile.ts:281 und ihren Aufrufern (PlanPreviewScreen, PlanTemplatesScreen, usePlanReader).
@@ -988,7 +1000,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L14. Volljährig ab 18 (Einwilligung, Messsperre)
 
-`src/domain/consent.ts:26` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/consent.ts`, Zeile 26 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const ADULT_AGE = 18`
 - **Änderung:** Beibehalten, keine Codeänderung.
@@ -1002,7 +1014,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L15. Unter 18 keine Pulsfreigabe
 
-`src/domain/minor.ts:12` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/minor.ts`, Zeile 12 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `return age < 18`
 - **Änderung:** Beibehalten, keine Codeänderung. isMinor für L2, L3, L4 und L13 wiederverwenden.
@@ -1016,7 +1028,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L16. Mindestalter 16 für Einwilligungen
 
-`src/features/shared/SensitiveConsent.tsx:82` · **(b) KYDON-Regel kennzeichnen**
+`src/features/shared/SensitiveConsent.tsx`, Zeile 82 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `<span>{t('sensitiveConsent.age')}</span>`
 - **Änderung:** Zahl nicht ändern, nichts lockern. Entscheidung abwarten.
@@ -1026,11 +1038,11 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 - **Folgen:** keine
 - **Schutz:** gleich
 - **Sicherheit des Urteils:** mittel
-- **Abweichung der Lesungen:** Bestätigt; offen in docs/offen.md:483. Rechtslage hier nicht geprüft.
+- **Abweichung der Lesungen:** Bestätigt; offen in docs/offen.md:550. Rechtslage hier nicht geprüft.
 
 ### L17. Kein VO2max-Schätzwert unter 8 Jahren
 
-`src/lib/metrics/endurance.ts:44` · **(b) KYDON-Regel kennzeichnen**
+`src/lib/metrics/endurance.ts`, Zeile 44 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const LEGER_MIN_AGE = 8`
 - **Änderung:** Beibehalten, keine Codeänderung.
@@ -1043,7 +1055,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L18. Kein Gewichtmachen unter 18, keine Anleitung
 
-`src/i18n/de.extra.json:2297` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/i18n/de.extra.json`, Zeile 2297 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `"body": "Wiegen, Gewichtsabnahme und Abkochen gehören in die Hand von Sportmedizin und Ernährungsfachpersonal, bei unter 18-Jährigen nicht als akute Maßnahme. KYDON rechnet dazu nichts und gibt keine Anleitung — auch keinen Zeitplan nach dem Wiegen. Zum Nachlesen:"`
 - **Änderung:** Beibehalten, keine Änderung.
@@ -1058,14 +1070,14 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### L19. Schmerzsperre fehlt auf dem zweiten Gerät
 
-`src/domain/sensitiveData.ts:83` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/sensitiveData.ts`, Zeile 83 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `completions: b.completions.map((c) => ({ ...c, avgHr: null, maxHr: null, pain: false })),`
 - **Änderung:** Schmerzmarke weiterhin nicht ohne Einwilligung senden. Wenn readSensitiveConsent().state nicht «granted» ist, den neuen Text zeigen: in AdjustPanel und OwnAdjustPanel immer über Vorschlag und Wunsch, im SetLogger beim Hinweis «Last steigern». reviewFeedback darf dann keinen automatischen Vorschlag +10 machen: ein Parameter painKnown (false ohne Einwilligung) macht aus too_easy «kein Vorschlag». Ein eigener Wunsch bleibt möglich, mit dem Text darüber. Der Einwilligungstext bleibt unverändert.
 - **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Schmerzmeldungen von anderen Geräten sind hier nicht sichtbar. Steigere nicht, wenn du in den letzten 14 Tagen Schmerzen hattest.
 - **Kommentar im Code:** pain: false heisst nach dem Abgleich ohne Einwilligung «unbekannt», nicht «kein Schmerz». Steigerungssperren dürfen sich darauf nicht verlassen.
 - **Begründung:** Bestätigt und mit dem echten Code nachgerechnet: Auf Gerät 1 sperrt die Schmerzmeldung (Vorschlag −10, +10 gesperrt). Nach dem Abgleich ohne Einwilligung steht auf Gerät 2 pain=false; dieselben Rückmeldungen ergeben dort den Vorschlag +10, die Sperre ist offen, progressionBlockers ist leer. Gerät 1 behält seine Marke. Die App sagt aber «Schmerzen … (dann wird nichts gesteigert)»; dieses Versprechen gilt nur auf dem Gerät der Meldung. Dasselbe trifft ein neues Gerät und einen Trainer, der den Bestand ohne Einwilligung sieht.
-- **Weitere Stellen:** src/domain/documentMerge.ts:102; src/domain/adaptation.ts:46; src/domain/adaptation.ts:86; src/domain/ownAdaptation.ts:155; src/domain/progression.ts:80; src/features/library/AdjustPanel.tsx:22; src/features/plan/OwnAdjustPanel.tsx:23; src/features/plan/SetLogger.tsx:481
+- **Weitere Stellen:** src/domain/documentMerge.ts:102; src/domain/adaptation.ts:46; src/domain/adaptation.ts:86; src/domain/ownAdaptation.ts:155; src/domain/progression.ts:80; src/features/library/AdjustPanel.tsx:22; src/features/plan/OwnAdjustPanel.tsx:23; src/features/plan/SetLogger.tsx:491
 - **Textschlüssel:** adapt.pain; adapt.review.pain; adapt.blocked; sensitiveConsent.without
 - **Folgen:** Neuer Schlüssel adapt.painUnknown in 8 Sprachen. Prüffälle: sensitiveConsent.spec, Anpassung, Fortschritt (Zwei-Geräte-Fall). Keine Schemaversion. Eine auf Gerät 2 angenommene Steigerung kann über den Plan auch auf Gerät 1 ankommen; nicht im Browser geprüft.
 - **Schutz:** schützt mehr, ohne Gesundheitsangaben zu senden. Fachprüfung nötig.
@@ -1076,12 +1088,12 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 4. Meldung «e1RM unverändert» (Plateau)
 
-`src/domain/cockpit.ts:144` · **(c) streichen**
+`src/domain/cockpit.ts`, Zeile 144 · **(c) streichen**
 
 - **Heute im Code:** `if (block.verdict === 'unchanged') {`
 - **Änderung:** 1) cockpit.ts: Schleife Zeile 141–147 und 'plateau' aus SignalKey (73) entfernen, dazu die dann ungenutzten Importe blockCompare und exerciseSummary, das Feld exerciseKey am Signal und den ungenutzten Parameter workouts (oder ihn mit _ behalten). 2) insightEngine.ts: Regel strengthPlateau und ihren Eintrag in der Liste (516) entfernen. 3) Sonderfälle 'plateau' in CockpitScreen.tsx:53–55 und :131 sowie 'strength_plateau' in InsightCard.tsx:132–135 entfernen. 4) Vier Texte löschen. 5) DECISION_TRIGGERS 'plateau' im Schema und cockpit.triggers.plateau behalten: Gespeicherte Entscheidungen tragen den Anlass, und er bleibt von Hand wählbar. 6) Der Vergleich in den Bestwerten bleibt und folgt nr 14.
 - **Begründung:** «Kein erkennbarer Unterschied» ist mit der ehrlichen Schwelle aus nr 14 der Normalfall und kein Befund. Bei einem echten Zuwachs von 2,5 % steht er trotzdem in 73 bis 92 % der Fälle da (eigene Simulation simulation/b1_sim.ts, Ergebnis b1_ergebnis.txt; Annahmen: Normalverteilung, unabhängige Messungen, 20 000 Durchläufe je Fall, Streuung angenommen statt gemessen). Eine Plateau-Meldung daraus wäre meist falsch. Heute (1 %) meldet sie auch bei echtem Zuwachs von 2,5 % noch in 8 bis 22 % der Fälle «unverändert». Dieselbe Schwelle für Blockvergleich und Plateau heisst darum: Vergleich ja, Meldung nein.
-- **Weitere Stellen:** src/domain/cockpit.ts:73; src/domain/cockpit.ts:141-147; src/domain/insightEngine.ts:452-476; src/domain/insightEngine.ts:516; src/features/insights/InsightCard.tsx:132-135; src/features/cockpit/CockpitScreen.tsx:53-55; src/features/cockpit/CockpitScreen.tsx:131; src/lib/store/schema.ts:1160 (bleibt); docs/offen.md:40
+- **Weitere Stellen:** src/domain/cockpit.ts:73; src/domain/cockpit.ts:141-147; src/domain/insightEngine.ts:452-476; src/domain/insightEngine.ts:516; src/features/insights/InsightCard.tsx:132-135; src/features/cockpit/CockpitScreen.tsx:53-55; src/features/cockpit/CockpitScreen.tsx:131; src/lib/store/schema.ts:1160 (bleibt); docs/offen.md:43
 - **Textschlüssel:** cockpit.signals.plateau (löschen); hints.rule.strength_plateau.title (löschen); hints.rule.strength_plateau.body (löschen); hints.why.e1rm_flat_two_blocks (löschen); cockpit.triggers.plateau (bleibt)
 - **Folgen:** Kein Prüffall erwartet Signal oder Regel (gesucht; der Prototyp ohne beides brachte keinen neuen Fehler ausser denen aus nr 14). Alle 8 Sprachen (de, en, es, fr, nl, sv, da, nb), danach checkLocale und npm run lint. Keine gespeicherten Daten, keine Schemaversion.
 - **Schutz:** gleich (eine Beschreibung ohne Vorgabe entfällt). Fachprüfung nötig, falls je wieder eine Plateau-Regel kommt.
@@ -1090,7 +1102,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 6. Vorbehalt «aus vielen Wiederholungen geschätzt»
 
-`src/domain/dataQuality.ts:73` · **(c) streichen**
+`src/domain/dataQuality.ts`, Zeile 73 · **(c) streichen**
 
 - **Heute im Code:** `if (reps != null && reps > 10) {`
 - **Änderung:** Bedingung ersetzen durch: if (reps != null && reps > 10 && isEstimatedMax(result)). isEstimatedMax gibt es schon in protocolMatch.ts, dataQuality.ts importiert bereits aus dieser Datei. Es entfällt der Vorbehalt bei Tests, deren Ergebnis die Wiederholungszahl selbst ist. Die Zahl 10 bleibt.
@@ -1105,7 +1117,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 7. Vergleich nur unter gleichen Vorgaben
 
-`src/domain/durability.ts:119` · **(c) streichen**
+`src/domain/durability.ts`, Zeile 119 · **(c) streichen**
 
 - **Heute im Code:** `const valid = comparableByProtocol(results)`
 - **Änderung:** Es entfallen Urteile über Messungen mit verschiedenen Vorgaben. 1) durability.ts: nach dem Qualitätsfilter je Kennung in [...DURABILITY_SOURCES, 'run_5k'] comparableResults(good, slug) aus change.ts verwenden, zusammenführen, nach Datum sortieren. comparableByProtocol davor bleibt. 2) protocolMatch.ts:44: combat_rounds: ['roundSeconds', 'restSeconds']. 3) protocolKey: bei combat_rounds die Zahl der ausgefüllten Runden (round1Actions bis round5Actions) mit aufnehmen. 4) hyroxBreakdown: sims aus comparableResults(results, 'hyrox_simulation') bilden und frühere Messungen mit assessQuality 'questionable' weglassen. Die jüngste Simulation bleibt immer sichtbar; ist sie selbst fraglich, gibt es kein Urteil. 5) Satz im gemeinsamen Text (nr 41) und in sportAnalysis.hyrox.method (nr 208): «Verglichen werden nur Messungen mit gleichen Vorgaben.»
@@ -1120,14 +1132,14 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 9. HYROX-Station «langsamer als sonst»
 
-`src/domain/raceSim.ts:109` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/raceSim.ts`, Zeile 109 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `detectablePct = round1(Math.max(3, own))`
 - **Änderung:** 1) Ab sechs vergleichbaren Simulationen: Bezug sind alle ausser den beiden jüngsten (mindestens 4). «slower» nur, wenn BEIDE jüngsten Simulationen über Median + Grenze liegen, «faster» nur, wenn beide darunter liegen. Grenze unverändert max(3 %, detectionLimit(ownScatter(frühere in % des Medians), Anzahl)); mit Rundungstoleranz 1e-9 und ungerundet vergleichen. 2) Unter sechs Simulationen: Bezug für die Zahl wie heute alle früheren, Urteil bleibt 'within_noise' («ohne Urteil»). 3) priorSims ist die Zahl der Simulationen im Bezug. 4) Hinweisregel: beide Simulationen als Beleg (evidence); RACE_SIM_VERSION auf 1.1.0. 5) Texte: verdict.slower «in beiden jüngsten Simulationen langsamer, als deine Streuung erklärt (ab {{detectable}} %)», faster entsprechend; hints…body «In der jüngsten Simulation {{delta}} % über deinem eigenen Median, auch die davor lag darüber. Erkennbar ist eine Veränderung ab {{detectable}} %.»; hints.why «Beide jüngsten Simulationen liegen über der Grenze für diese Station.»; hyrox.method wie sichtbarer_text plus nr 208.
 - **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Ein Urteil gibt es ab sechs Simulationen und nur, wenn die beiden jüngsten auf dieselbe Seite abweichen. Die Abweichung muss grösser sein als deine übliche Schwankung und mindestens 3 % betragen.
 - **Kommentar im Code:** // 3 %: Festlegung von KYDON, keine Quelle. Zwei Simulationen, weil bei acht Stationen sonst fast jede fünfte Auswertung falsch «langsamer» meldet.
 - **Begründung:** Fehlalarm = mindestens eine von acht Stationen «langsamer» ohne echte Veränderung. Heute: 0 % bei 0,5 % Schwankung je Station, 1 bis 2 % bei 1 %, 12 bis 16 % bei 2 %, 15 bis 19 % ab 3 %. Heute ohne die 3 %: immer 14 bis 19 %. Neu (zwei Läufe, mindestens 3 %): 0 bis 2,9 %. Über die Simulationen 6 bis 12 hinweg meldet die heutige Regel in 71 % der Fälle mindestens einmal falsch, die neue in 13 %. Eine echte Verlangsamung um 20 % in beiden Läufen findet sie in 83 %, um 10 % in 30 % der Fälle (eigene Simulation simulation/b1_sim.ts, Ergebnis b1_ergebnis.txt; Annahmen: Normalverteilung, unabhängige Messungen, 20 000 Durchläufe je Fall, Streuung angenommen statt gemessen). Auch mit gemeinsamer Tagesform (2,1 %) und schweren Ausreissern (1,9 %) bleibt sie tief. Wird jemand stetig langsamer, meldet sie häufiger (15 %), das ist gewollt. Wie stark Stationen wirklich schwanken, ist nicht veröffentlicht: Die freie Suche fand keine Wiederholungsstudie. Die 3 % bleiben, weil sie Fehlalarme bei ruhigen Stationen auf 0 drücken und bei gleichbleibenden Zeiten (Streuung 0) die einzige Grenze sind.
-- **Weitere Stellen:** src/domain/raceSim.ts:38; src/domain/raceSim.ts:94-111; src/domain/raceSim.ts:117; src/domain/raceSim.ts:199-223; src/features/sport/SportAnalysisScreen.tsx:118; docs/offen.md:40
+- **Weitere Stellen:** src/domain/raceSim.ts:38; src/domain/raceSim.ts:94-111; src/domain/raceSim.ts:117; src/domain/raceSim.ts:199-223; src/features/sport/SportAnalysisScreen.tsx:118; docs/offen.md:43
 - **Textschlüssel:** sportAnalysis.hyrox.method; sportAnalysis.verdict.slower; sportAnalysis.verdict.faster; hints.rule.hyrox_station_slower.body; hints.why.station_beyond_own_noise
 - **Folgen:** tests/raceSim.spec.ts:96 anpassen: 178/182/180/181 plus EINE 215 → kein Urteil; plus 214 und 215 → sledPush «slower» und ein Hinweis (am Prototyp gesehen). Alle 8 Sprachen (de, en, es, fr, nl, sv, da, nb), danach checkLocale und npm run lint. Keine gespeicherten Daten, keine Schemaversion.
 - **Schutz:** schützt mehr vor falschen Hinweisen; ein echter Rückgang wird einen Lauf später gemeldet. Kein Einfluss auf Trainingsvorgaben. Fachprüfung nötig.
@@ -1136,7 +1148,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 10. Judotest SJFT: Bänder der Quelle als App-Stufe
 
-`src/domain/referenceSelection.ts:55` · **(c) streichen**
+`src/domain/referenceSelection.ts`, Zeile 55 · **(c) streichen**
 
 - **Heute im Code:** `return RATING_LEVELS[Math.round(((steps - rankFromBest) / steps) * (RATING_LEVELS.length - 1))]`
 - **Änderung:** Es entfällt die Umrechnung der Bänder in «Schwach» bis «Elite»; gezeigt wird nur der Bandname der Quelle. 1) ratingFromBand samt Kommentar und beide Re-Exporte löschen; candidateOf (393) liefert bei Bändern level null. 2) Neuer RatingGap 'source_band', gesetzt wenn primary vorhanden und primary.level null ist; basis bleibt 'band'. 3) Neuer Text rating.gap.source_band. 4) Wo heute die Stufe steht, bei basis 'band' den Bandnamen zeigen statt «—»: ReportScreen:389, AssessmentSummaryScreen:133, OnePagerScreen:177, TestCard:114, SportScreen:154, TestDetailScreen:221. 5) ResultScreen: bei basis 'band' rating.basisBand plus rating.gap.source_band zeigen; die Stufenleiter und rating.caveat (Standardabweichungen) dort weglassen; ebenso die Leiter in TestDetailScreen:229. Frühere Einordnung (191) auch ohne Stufe mit dem Band zeigen. 6) BenchmarkRow: bei Bändern keine Stufe, der Bandname steht dort schon.
@@ -1152,7 +1164,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 14. Blockvergleich e1RM: Schwelle 1 %
 
-`src/domain/training.ts:178` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/training.ts`, Zeile 178 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const BLOCK_THRESHOLD = 0.01`
 - **Änderung:** 1) BLOCK_THRESHOLD streichen. 2) Je Block und Trainingstag nur den besten e1RM zählen (Map Tag → Wert), den früheren Block vor ownScatter nach Tag sortieren. 3) Früherer Block unter MIN_POINTS_FOR_ERROR (4, change.ts) Trainingstagen oder jüngster Block unter BLOCK_MIN_SESSIONS (2) Tagen → 'insufficient' (die Anzeige blendet das schon aus). 4) Grenze = detectionLimit(ownScatter(prev), prev.length, previous / 30, cur.length); previous / 30 ist eine Wiederholung nach Epley. Liegt |current − previous| nicht darüber (Toleranz 1e-9) → 'within_noise', sonst 'up'/'down'. 5) BlockVerdict 'unchanged' → 'within_noise'. Text: «letzte 4 Wochen: kein Unterschied zu den 4 davor, der über deine übliche Schwankung hinausgeht». up/down unverändert. 6) formulaRegistry e1rm_block_compare: Formel «Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (change.ts), mindestens eine Wiederholung», 1 % und die Notiz dazu streichen, source bleibt 'provisional'. 7) nr 4 entfernt die Plateau-Meldung; damit gibt es nur noch diese eine Schwelle.
@@ -1168,7 +1180,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 38. Verfügbarkeit: Entwarnungstext für Trainer
 
-`src/domain/availability.ts:62` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/availability.ts`, Zeile 62 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const AVAILABILITY_DROP_POINTS = 15`
 - **Änderung:** Zahlen und Rechnung unverändert (3, 15, 45). 1) steady ersetzen durch sichtbarer_text. 2) declining berichtigen: «{{name}}: {{latest}} nach zuvor {{baseline}}, {{drop}} Punkte unter der eigenen Linie. Auch der Termin davor lag darunter.» (heute klingt es, als hätten beide Termine diesen Abstand). availabilityIntro bleibt («keine Freigabe, keine Sperre»).
@@ -1184,7 +1196,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 41. Ermüdungsresistenz: Untergrenze 3 Prozentpunkte
 
-`src/domain/durability.ts:39` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/durability.ts`, Zeile 39 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const DURABILITY_MIN_CHANGE_PP = 3`
 - **Änderung:** 1) Die 3 behalten, dazu ein Zählschritt für gezählte Werte: detectable = max(3, zählschritt, detectionLimit(...) ?? 0). zählschritt = grösste Änderung des Erhalts am jüngsten Punkt, wenn erster oder letzter Wert um 1 höher oder tiefer wäre; nur für Wiederholungen, Aktionen und Würfe (Rate vorher mit 15 bzw. 30 s in Würfe zurückrechnen). Für Watt und Zeiten 0, dort ist der Schritt immer kleiner als 3 Punkte. Vergleich mit Toleranz 1e-9 wie change.ts. Vorlage: simulation/b1_prototyp.diff (countStepPp). 2) Median und «beide jüngsten Werte» bleiben. 3) DURABILITY_VERSION 1.1.0. 4) Hinweistext durability_improved: zweiter Teil wie bei worsened «erkennbar ist eine Veränderung ab {{detectable}} Prozentpunkten» (heute behauptet er, die Zahl komme immer aus der Streuung). 5) formulaRegistry: Untergrenze und Zählschritt als Festlegung nennen, HYROX und Runden ergänzen. 6) durability.method, ganzer neuer Text (ersetzt den heutigen, Kennzeichen nur einmal; gilt für nr 7, 41, 42, 43, 44, 152): «Ermüdungszirkel: Satz 4 zu Satz 1. Wiederholter Sprint: letzter zu höchstem Sprint. SJFT: Wurfrate der Serie C zu Serie A. Brick über 5 km: frische 5-km-Pace (höchstens 56 Tage davor) zur Laufpace nach dem Rad. HYROX: Läufe 1–2 zu Läufen 7–8. Runden: letzte zur ersten, ab drei Runden. Verglichen werden nur Messungen mit gleichen Vorgaben. KYDON-Regel, nicht wissenschaftlich geprüft: Der Erhalt aus so wenigen Werten ist grob und hat keine Norm. Eine Veränderung zählt erst, wenn die beiden jüngsten Werte weiter vom Median deiner früheren Werte abweichen, als deine Schwankung erklärt: mindestens 3 Prozentpunkte und mehr, als eine Wiederholung, ein Wurf oder eine Aktion ausmacht.»
@@ -1200,7 +1212,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 42. Koppellauf: Bezug auf frischen 5-km-Lauf
 
-`src/domain/durability.ts:43` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/durability.ts`, Zeile 43 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const BRICK_FRESH_MAX_DAYS = 56`
 - **Änderung:** 56 Tage behalten. Einen Punkt nur rechnen, wenn v.runDistanceM === 5000 ist; sonst keiner (die Laufpace steht weiter am Ergebnis). Bezugsläufe run_5k nach nr 7 nur mit gleichem Verfahren. Text: Brick-Satz im gemeinsamen durability.method (nr 41).
@@ -1216,7 +1228,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 43. Erhalt aus zwei Einzelwerten (Zirkel, Sprint)
 
-`src/domain/durability.ts:130` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/durability.ts`, Zeile 130 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `p = point(r, num(v.repsSet1), num(v.repsSet4), 'reps', r.testSlug)`
 - **Änderung:** Rechnung unverändert. Kennzeichen im gemeinsamen durability.method (nr 41): «Der Erhalt aus so wenigen Werten ist grob und hat keine Norm.» Im Formelregister ergänzen: Quotienten aus zwei Einzelwerten schwanken stark, Urteil nur gegen die eigene Streuung.
@@ -1232,7 +1244,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 44. SJFT: ein einzelner Wurf darf nicht entscheiden
 
-`src/domain/durability.ts:138` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/durability.ts`, Zeile 138 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `p = point(r, a == null ? null : a / 15, c == null ? null : c / 30, 'throws_per_s', r.testSlug)`
 - **Änderung:** Rechnung unverändert. Untergrenze durch den Zählschritt aus nr 41. Text im gemeinsamen durability.method (nr 41).
@@ -1248,7 +1260,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 152. Was als Anfang und Ende zählt (HYROX, Runden)
 
-`src/domain/durability.ts:154` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/durability.ts`, Zeile 154 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `if (rounds.length >= 3) p = point(r, rounds[0], rounds[rounds.length - 1], 'actions', r.testSlug)`
 - **Änderung:** Werte unverändert. durability.method nennt heute weder HYROX noch Runden; der gemeinsame Text aus nr 41 ergänzt beide.
@@ -1264,7 +1276,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 153. Hinweise: «gute Belastbarkeit»
 
-`src/domain/durability.ts:246` · **(c) streichen**
+`src/domain/durability.ts`, Zeile 246 · **(c) streichen**
 
 - **Heute im Code:** `confidence: series.points.length >= 8 ? 0.8 : 0.6,`
 - **Änderung:** Die Angabe «gute/mittlere Belastbarkeit» entfällt an allen Hinweisen. Umsetzung einmal, zusammen mit nr 177 (C5): InsightCard.tsx:62 löschen, confidenceLabel aus insightEngine.ts (Zeilen 11, 127, 580) entfernen. Hier nur zusätzlich den Kommentar an durability.ts:246 und raceSim.ts:192 und :218. confidence (Reihenfolge) und cooldownDays 28 (Wiederholsperre) bleiben. «Datenmenge: hoch/mittel/gering» steht nur in MetricMeta (nr 190).
@@ -1279,7 +1291,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 208. Sportanalyse: Lauf- und Rundenabfall
 
-`src/domain/raceSim.ts:154` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/raceSim.ts`, Zeile 154 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `if (rounds.length < 3) return null`
 - **Änderung:** Werte unverändert. 1) sportAnalysis.hyrox.method neu, ganzer Text (mit nr 7 und 9, Kennzeichen nur einmal): «Der Laufabfall vergleicht die Läufe 7–8 mit den Läufen 1–2. Verglichen werden nur Simulationen mit gleichen Vorgaben. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Urteil gibt es ab sechs Simulationen und nur, wenn die beiden jüngsten auf dieselbe Seite abweichen. Die Abweichung muss grösser sein als deine übliche Schwankung und mindestens 3 % betragen (beim Laufabfall 3 Prozentpunkte).» 2) Neuer Schlüssel sportAnalysis.combat.method, als kleiner Absatz unten im Kasten der Kampfsport-Runden (dort steht heute keine Regel): sichtbarer_text.
@@ -1295,7 +1307,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 39. Hantel: Messfehler beim Tempoverlust
 
-`src/domain/barPath.ts:1336` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/barPath.ts`, Zeile 1336 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `return 0.02 + 1.96 * Math.sqrt(scale * scale + timing * timing + noise * noise)`
 - **Änderung:** 1) In compare() (Zeile ~1668) die feste 1,96 durch z ersetzen: const z = lossZ(measuredReps.length - 1); bandPct = best === r ? 0 : 100 * z * Math.hypot(relOnly(best), relOnly(r)) * (r.meanVelocity / best.meanVelocity). 2) lossZ(m) = Normalquantil von 1 − 0,025/m, m mindestens 1. Dafür die vorhandene Funktion probit aus src/domain/biomech/measure.ts nach src/domain/studentT.ts verschieben und von beiden Stellen nutzen, nicht neu schreiben. Prüfwerte: m=1 1,960; 2 2,241; 3 2,394; 4 2,498; 7 2,690; 9 2,773. 3) velocityErrRel95 samt 1,96, Sockel 0,02 und relOnly NICHT ändern: relOnly rechnet mit derselben 1,96 zurück. 4) BAR_PATH_ANALYSIS_VERSION auf 1.2.0. 5) Sichtbaren Text als neuen Schlüssel unter der Verlustzeile zeigen (8 Sprachen).
@@ -1312,7 +1324,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 47. Laufanalyse von vorn: Fehler durch schräge Kamera
 
-`src/domain/gaitProfile.ts:88` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/gaitProfile.ts`, Zeile 88 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const FRONTAL_PERSPECTIVE_SHARE = 1 / Math.cos((33 * Math.PI) / 180) - 1`
 - **Änderung:** 1) export const FRONTAL_PERSPECTIVE_SHARE = 0.9 / 0.65 - 1. 2) gaitProfile bekommt zusätzlich shoulderRatio (wie hipRatio). Zeile ~279: Beckenwert auch weglassen (off('view','pelvicObliquity')), wenn shoulderRatio endlich und < FRONTAL_SHOULDER_RATIO ist. RunAnalysisScreen.tsx:242 und :249 geben ev.detected.shoulderRatio mit. Der Grund: Wer «von vorn» selbst wählt, umgeht heute die Ansichtsprüfung, dann ist die Drehung unbegrenzt. 3) Text gait.pelvic.sub kürzen auf «Bildwinkel der Hüftlinie, mittlere Bewegung über {{n}} Doppelschritte.» und den sichtbaren Text anfügen (8 Sprachen). 4) Kommentare in gaitView.ts:17–25 und gaitProfile.ts anpassen («33°» gilt nur für ein Verhältnis von 0,78). 5) GAIT_ANALYSIS_VERSION erhöhen (gemeinsam mit nr 48).
@@ -1329,7 +1341,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 48. Laufanalyse: Fehlerband bei unruhigem Video
 
-`src/domain/gaitSynthetic.ts:97` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/gaitSynthetic.ts`, Zeile 97 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `noisePx: 3,`
 - **Änderung:** noisePx 3 in den Vorgaben des Kunstläufers bleibt. 1) errorBandForVideo (~615) und errorBandFrontal (~709): Ist factor oder noiseRel nicht endlich oder factor ≤ 0, oder ist noiseRel/factor > 25, den zweiten Lauf NICHT rechnen und alle Bandwerte (auch kin, section95, stepAsym95, stepSd95Ms, toeOff95Pct, pelvic95) als NaN zurückgeben, noisePx NaN, found/expected 0. Die Untergrenze 0,3 bleibt (sie macht das Band breiter). 2) Ebenso kein Band, wenn dropShare > 0,6, lowVisShare > 0,6 oder jitter > 0,45 gemessen wurde; das Feld conditions behält die gekappten Werte. 3) gait.ts gaitReport: neuer Grund 'no_band'. Jede Kennzahl ohne endliches Band wird { shown: false, reason: 'no_band' } (cadence, contactTime, footStrike, stepLength). In Zeile ~1037 den Ersatz «Number.isFinite(band.strikeMean95) ? band.strikeMean95 : 0» durch band.strikeMean95 ersetzen; ist band.strikeStep95 nicht endlich, ebenfalls kein Fussaufsatz. 4) GaitResult: gait.video.bandText/bandFrontal nur bei endlichem noisePx zeigen, sonst den sichtbaren Text. 5) GAIT_ANALYSIS_VERSION auf 1.2.0; tests/gaitPro.spec.ts:81 anpassen.
@@ -1346,7 +1358,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 50. Analyse: «gut belegt» nach Zahl der Messungen
 
-`src/domain/insights.ts:60` · **(c) streichen**
+`src/domain/insights.ts`, Zeile 60 · **(c) streichen**
 
 - **Heute im Code:** `if (measurements >= 3) return 'strong'`
 - **Änderung:** Entfällt: die Wörter «gut belegt» und «eingeschränkt belegt». 1) insights.evidence.strong/.moderate nicht mehr anzeigen (InsightsPanel.tsx:127, :160; ReportScreen.tsx:467, :477, :574); bei Befunden bleibt «n Messungen» (insights.basedOn). Trennzeichen davor mit entfernen. 2) insights.evidence.weak bleibt als Warnung, neuer Wortlaut «bisher nur eine Messung». 3) InsightsPanel.tsx:187: emphasis.confidence.high/medium nicht mehr anzeigen; low bleibt als Warnung «bisher wenig Messungen». Ungenutzte Schlüssel in 8 Sprachen löschen. 4) insights.findingsMethod: Satz «Ab 10 Punkten Abstand wird sie hier genannt.» durch den sichtbaren Text ersetzen. 5) InsightCard: nichts hier; die Zeile entfällt mit nr 177 (C5). Codewerte strong/moderate/weak bleiben für die Reihenfolge.
@@ -1362,7 +1374,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 51. Abstand bis zum nächsten Test
 
-`src/domain/insights.ts:351` · **(c) streichen**
+`src/domain/insights.ts`, Zeile 351 · **(c) streichen**
 
 - **Heute im Code:** `export const DEFAULT_RETEST_INTERVAL_DAYS = 90`
 - **Änderung:** Entfällt: die Behauptung, der Abstand sei so gewählt, dass eine Veränderung grösser als die Messstreuung entstehen kann. insights.nextBasis.last_assessment neu (8 Sprachen): «{{days}} Tage nach der letzten abgeschlossenen Diagnostik. Der Abstand ist eine Voreinstellung dieser App, keine Vorgabe aus der Literatur.» Im Kommentar ~346–349 denselben Halbsatz streichen. 90 und 120 Tage bleiben.
@@ -1377,7 +1389,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 62. Laufen: «belegt durch deine Daten» beim Fortschritt
 
-`src/domain/runFinding.ts:82` · **(c) streichen**
+`src/domain/runFinding.ts`, Zeile 82 · **(c) streichen**
 
 - **Heute im Code:** `basis: m.paceAtHr.runsInBand >= 10 ? 'evidenced' : 'hint',`
 - **Änderung:** Entfällt: die Marke «Belegt durch deine Daten» beim Befund progress. Zeile 82 wird: basis: 'hint',. An runs.finding.progress.text anfügen (8 Sprachen): «Ob das mehr ist als deine normale Schwankung, ist nicht geprüft.» Schwellen (10 s/km, 6 Läufe) bleiben, sie bremsen nur.
@@ -1393,7 +1405,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 123. Bewegungsmerkmale: ab wann kein Wert mehr
 
-`src/domain/biomech/catalog.ts:121` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/biomech/catalog.ts`, Zeile 121 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const MAX_U: Record<FeatureValue['unit'], number> = { deg: 12, rel: 0.15, ratio: 0.25, s: 0.25 }`
 - **Änderung:** Werte behalten, nur den Kommentar darüber (Zeilen 115–120) ersetzen.
@@ -1407,7 +1419,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 130. Kamera: Vergleich mit dem Satzbeginn
 
-`src/domain/biomech/observations.ts:29` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/biomech/observations.ts`, Zeile 29 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const START_REPS = 2`
 - **Änderung:** Wert behalten, Kommentar ergänzen. Sichtbaren Text als feedback.sum.startRule einmal unter der Wiederholungstabelle zeigen (SetFeedbackSummary.tsx, nach feedback.sum.tempoNote), 8 Sprachen.
@@ -1423,7 +1435,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 155. Kamera: Wort «vermutlich» in Hinweisen
 
-`src/domain/feedback/catalog.ts:78` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/feedback/catalog.ts`, Zeile 78 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const UNCERTAIN_FACTOR = 2`
 - **Änderung:** Werte behalten, Kommentar an UNCERTAIN_FACTOR, MIN_OBSERVATION_QUALITY (0,6) und romUncertainty. Sichtbaren Text als feedback.sum.uncertainRule unter der Überschrift «Hinweise» zeigen, nur wenn ein Hinweis mit «vermutlich» dabei ist. 8 Sprachen.
@@ -1439,7 +1451,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 174. Trainer: Muster in der Gruppe
 
-`src/domain/groupHeatmap.ts:68` · **(c) streichen**
+`src/domain/groupHeatmap.ts`, Zeile 68 · **(c) streichen**
 
 - **Heute im Code:** `export const PATTERN_MIN_ATHLETES = 4`
 - **Änderung:** Entfällt: der Satz «Das sind nicht {{open}} Einzelbefunde — das ist eine Aussage über das Programm.» in coachDash.heatmap.patternBody (8 Sprachen). 4 und 0,5 bleiben. In coachDash.heatmap.method den Satz «Muster ab {{min}} Athleten und der Hälfte der Eingeordneten.» durch den sichtbaren Text ersetzen. Kopfkommentar groupHeatmap.ts:13 ebenso berichtigen.
@@ -1455,7 +1467,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 181. Sprung: ab wann kein Wert gezeigt wird
 
-`src/domain/jump.ts:69` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/jump.ts`, Zeile 69 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const JUMP_MAX_REL_BAND = 0.1`
 - **Änderung:** Wert behalten. jump.result.omit.band durch den sichtbaren Text ersetzen (8 Sprachen). Der Zusatz «mehr Bilder je Sekunde nötig» entfällt: Bei der Weite zählen Bildrauschen und Massstab.
@@ -1471,7 +1483,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 190. Kennzahlen: Wort «Belastbarkeit»
 
-`src/domain/metricContract.ts:66` · **(c) streichen**
+`src/domain/metricContract.ts`, Zeile 66 · **(c) streichen**
 
 - **Heute im Code:** `if (confidence >= 0.7) return 'HIGH'`
 - **Änderung:** Entfällt: «gute/mittlere/geringe Belastbarkeit». metric.confidence neu (8 Sprachen): HIGH «Datenmenge: hoch», MEDIUM «Datenmenge: mittel», LOW «Datenmenge: gering». Grenzen, Codewerte, Warnfarbe bei LOW und die Warnung zu Lücken bleiben. Anzeige danach nur noch in MetricMeta; in InsightCard entfällt sie mit nr 177 (C5).
@@ -1486,7 +1498,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 205. Gesamtzahl erst ab drei Achsen
 
-`src/domain/performanceScore.ts:37` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/performanceScore.ts`, Zeile 37 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const MIN_AXES_FOR_SCORE = 3`
 - **Änderung:** Wert behalten. In ScoreSummary im Fall ohne Zahl unter score.tooFew den sichtbaren Text als score.minRule zeigen (8 Sprachen).
@@ -1502,7 +1514,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 206. Datenlage: Stufen und Planfreigabe
 
-`src/domain/performanceView.ts:40` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/domain/performanceView.ts`, Zeile 40 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `const level: ConfidenceLevel = score >= 70 ? 'HIGH' : score >= 40 ? 'MODERATE' : 'LOW'`
 - **Änderung:** Alle Zahlen unverändert. In der Karte «Datenbasis» (PerformanceScreen.tsx) den sichtbaren Text als performance.basis.rule zeigen (8 Sprachen). In gate.note genügt der vorhandene Satz «Festlegungen der App, keine Literaturwerte». Dazu gate.level.ANALYZE.body berichtigen: «Ab guter Datenzuverlässigkeit» wird «Ab mittlerer Datenzuverlässigkeit», denn planGate.ts:69 verlangt MODERATE.
@@ -1518,7 +1530,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 214. Auswahl der Vergleichsgruppe: Rangpunkte
 
-`src/domain/referenceSelection.ts:262` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/referenceSelection.ts`, Zeile 262 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `function rank(c: ReferenceComparison, disciplineIds: string[]): number {`
 - **Änderung:** Punkte behalten, Kommentar in Zeile 261 ergänzen.
@@ -1532,7 +1544,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 219. Kamera: Messfehler beim Tempoverlust
 
-`src/domain/repCounter.ts:862` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/repCounter.ts`, Zeile 862 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export function velocityLossPercent(reps: Rep[]): number | null {`
 - **Änderung:** Rechnung und Zahlen unverändert. In feedback.sum.pace.note den Satz «Die Messunsicherheit ist eine Untergrenze.» durch den sichtbaren Text ersetzen (8 Sprachen). Kommentar bei simulatedLossBand (~1132) berichtigen. workout.camera.loss nicht ändern: Dessen Zeile (lossLineText) wird nirgends aufgerufen.
@@ -1550,7 +1562,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 0. Judo-Fitnesstest: falscher Studienverweis
 
-`src/data/methodEvidence.ts:52` · **(c) streichen**
+`src/data/methodEvidence.ts`, Zeile 52 · **(c) streichen**
 
 - **Heute im Code:** `testSlugs: ['special_judo_fitness_test', 'grip_strength', 'gi_grip_hang'],`
 - **Änderung:** 1) methodEvidence.ts:52: 'special_judo_fitness_test' aus testSlugs streichen; grip_strength und gi_grip_hang bleiben. 2) outcomes und caveat nach «ersetzungen» ändern.
@@ -1564,7 +1576,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 1. Ringer-Fitnesstest: falscher Studienverweis
 
-`src/data/methodEvidence.ts:68` · **(c) streichen**
+`src/data/methodEvidence.ts`, Zeile 68 · **(c) streichen**
 
 - **Heute im Code:** `testSlugs: ['special_wrestling_fitness_test'],`
 - **Änderung:** Den ganzen Eintrag NCT07083258 löschen (methodEvidence.ts, Block ab der Klammer in Zeile 67 bis zur schliessenden Klammer vor dem Eintrag NCT04075929). Nichts einsetzen.
@@ -1578,7 +1590,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 2. HYROX: «Kraftausdauer begrenzt, nicht das Laufen»
 
-`src/data/sportRationale.ts:97` · **(c) streichen**
+`src/data/sportRationale.ts`, Zeile 97 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Acht 1-km-Läufe im Wechsel mit acht standardisierten Kraftausdauerstationen. Die Standardisierung macht das Format diagnostisch ungewöhnlich gut zugänglich; begrenzend ist regelmässig die Kraftausdauer, nicht die Laufleistung.',`
 - **Änderung:** Den Halbsatz «; begrenzend ist regelmässig die Kraftausdauer, nicht die Laufleistung» streichen. Beim Neufassen auch «ungewöhnlich» weglassen (Vergleich ohne Beleg). Keine Gegenbehauptung.
@@ -1592,7 +1604,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 17. Radtests: «im Labor und im Feld» steht nicht im Register
 
-`src/data/methodEvidence.ts:91` · **(c) streichen**
+`src/data/methodEvidence.ts`, Zeile 91 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Functional Threshold Power und Peak Power Output, im Labor und im Feld.',`
 - **Änderung:** 1) outcomes und caveat des Eintrags NCT04075929 nach «ersetzungen» ändern. 2) evidence.hint in allen 8 Sprachen ersetzen (Feld «neue_oberflaechentexte»). 3) Dateikommentar methodEvidence.ts Zeile 4–5 und 16–18: «dass eine Messgrösse erfasst wird, nicht unbedingt mit unserem Ablauf». Titel «Methodenbeleg» und testSlugs bleiben.
@@ -1607,7 +1619,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 19. Kampfausdauer und Laufökonomie: Achsen ohne Messwert
 
-`src/data/profileAxes.ts:114` · **(c) streichen**
+`src/data/profileAxes.ts`, Zeile 114 · **(c) streichen**
 
 - **Heute im Code:** `source: { kind: 'metric', metricKey: 'fight_endurance_score', direction: 'higher_is_better' },`
 - **Änderung:** Keine Achse entfernen. Zurückgenommen wird nur die Aussage «noch nicht gemessen — die grösste Unbekannte». / 1) profileAxes.ts: Feld `pending?: boolean` in ProfileAxis, bei fight_endurance und run_economy auf true; dazu `isPendingAxis(axisId)`. / 2) LeverPanel.tsx:62–67: Achsen mit pending aus der Liste lever.unmeasured nehmen und in einer eigenen Zeile mit lever.pending zeigen. / 3) PerformanceScreen.tsx:142–143: bei pending performance.dimensions.pending statt performance.dimensions.unmeasured. / 4) TrainingFocuses.tsx:311: bei pending performance.dimensions.pending statt focus.unmeasured. / 5) nextTest.ts:145–148 (weakest): Achsen mit pending überspringen. Heute gilt eine solche Achse für immer als die offenste; kein Test kann sie füllen, und die wirklich schwächste Achse wird nicht mehr berücksichtigt. / 6) askKydon.ts:140: Achsen mit pending nicht als «noch nicht gemessen» zählen. / 7) AnalysisScreen.tsx:131: axisLabel(d, t, locale) statt t(`dimensions.${d}`); für Kennzahlachsen gibt es dort keinen Schlüssel. / Keine Kennzahl anschliessen, axisIds unverändert.
@@ -1624,7 +1636,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 22. Gewichte der Sportarten: Herkunft überall zeigen
 
-`src/data/sportProfiles.ts:213` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/sportProfiles.ts`, Zeile 213 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `dimensionWeights: { relative_strength: 1, strength_endurance: 0.9, power: 0.7, max_strength: 0.6, endurance: 0.5, agility: 0.4 },`
 - **Änderung:** Gewichte unverändert. 1) Neuer Schlüssel lever.weightsNote; zeigen in LeverPanel.tsx in der Kurzfassung (nach lever.where, Zeile 78) und in GroupHeatmapScreen.tsx nach coachDash.heatmap.method (Zeile 53). 2) lever.intro ersetzen. 3) Kommentar requirementGap.ts:8 «wo acht Wochen am meisten bringen» streichen. lever.method bleibt.
@@ -1640,7 +1652,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 23. Sportart-Texte: Superlative und Ursachen ohne Beleg
 
-`src/data/sportRationale.ts:125` · **(c) streichen**
+`src/data/sportRationale.ts`, Zeile 125 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Multifaktoriell: Ökonomie, Ermüdungsresistenz, Körperzusammensetzung und Renneinteilung wirken zusammen. Eine einzelne Testzahl erklärt die Leistung hier am wenigsten von allen Laufdistanzen.',`
 - **Änderung:** 1) Die Sätze nach «ersetzungen» kürzen. Übrige Sätze bleiben. 2) Neuer Schlüssel sport.rationaleNote, an allen fünf Anzeigen direkt nach dem Text: SportScreen.tsx:112, BatteryScreen.tsx:84, AssessmentCreateScreen.tsx:244 und :356, TestCatalogScreen.tsx:181. Am einfachsten über eine gemeinsame Hilfsfunktion in src/features/shared, die Text und Hinweis zusammensetzt; Hinweis nur, wenn rationaleFor() einen Text liefert. 3) Kopfkommentar von sportRationale.ts ergänzen.
@@ -1657,7 +1669,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 24. 2000 m Rudern: vor allem Ausdauer
 
-`src/data/testCatalog.ts:245` · **(a) freie Quelle**
+`src/data/testCatalog.ts`, Zeile 245 · **(a) freie Quelle**
 
 - **Heute im Code:** `de: 'Klassischer Ruderergometer-Test über 2000 m. Misst anaerobe Kapazität und Ausdauerleistung.',`
 - **Änderung:** Zweiten Satz ersetzen. Keine Prozentzahl anzeigen: Die Gruppe ist klein und gut trainiert.
@@ -1672,7 +1684,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 26. Testtexte: Deutungen ohne Beleg
 
-`src/data/testCatalogDocument.ts:140` · **(c) streichen**
+`src/data/testCatalogDocument.ts`, Zeile 140 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Eine volle Runde statt einer Minute. Der Unterschied zum 60-Sekunden-Test ist die eigentliche Aussage: wer beide macht, sieht, ob die Frequenz oder die Ausdauer begrenzt.',`
 - **Änderung:** Die Sätze nach «ersetzungen» ändern (Deutsch und Englisch). Tests, Felder und Berechnungen bleiben unverändert.
@@ -1686,7 +1698,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 27. Submaximaler Radtest: «ohne Erholung zu kosten»
 
-`src/data/testCatalogDocument.ts:510` · **(c) streichen** · Risikogruppe
+`src/data/testCatalogDocument.ts`, Zeile 510 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `de: 'Leistung je Herzschlag bei fester Wattzahl. Der einzige Test dieser Liste, der sich wöchentlich wiederholen lässt, ohne Erholung zu kosten — und genau deshalb für die Verlaufsbeobachtung der nützlichste.',`
 - **Änderung:** 1) summary: die Aussagen «wöchentlich … ohne Erholung zu kosten» und «der nützlichste» streichen. 2) instructions: Kennzeichnung voranstellen; die Zahlen 10 min, etwa 70 % und 15 min und die Warnung vor harten Einheiten und Hitze bleiben.
@@ -1701,7 +1713,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 28. 100 m Schwimmen: Zahl der Wenden falsch
 
-`src/data/testCatalogDocument.ts:580` · **(c) streichen**
+`src/data/testCatalogDocument.ts`, Zeile 580 · **(c) streichen**
 
 - **Heute im Code:** `de: '100 m in der angegebenen Lage, maximal. Bahnlänge eintragen — eine 25-m-Bahn hat doppelt so viele Wenden wie eine 50-m-Bahn und ergibt dadurch eine schnellere Zeit. Zugzahl mitzählen lassen, wenn jemand am Beckenrand steht.',`
 - **Änderung:** Halbsatz nach «ersetzungen» ändern.
@@ -1715,7 +1727,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 29. Vergleich mit einem Trainingsblock
 
-`src/data/testCatalogExtended.ts:194` · **(c) streichen**
+`src/data/testCatalogExtended.ts`, Zeile 194 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Nach lockerem Einlaufen 3,22 km (zwei Meilen) so schnell wie möglich, auf ebener Strecke oder Bahn. Strecke und Untergrund festhalten — ein Höhenunterschied von zwanzig Metern verschiebt die Zeit deutlicher als ein Trainingsblock.',`
 - **Änderung:** An drei Stellen den Grössenvergleich streichen (2-Meilen-Lauf, Griffausdauer am Anzug, Cooper-Test). Der Hinweis auf gleiche Bedingungen bleibt.
@@ -1729,7 +1741,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 30. Kritische Geschwindigkeit: Läufe von 2 bis 15 Minuten
 
-`src/data/testCatalogFieldV2.ts:108` · **(b) KYDON-Regel kennzeichnen**
+`src/data/testCatalogFieldV2.ts`, Zeile 108 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `de: 'Zwei oder drei maximale Läufe verschiedener Länge auf der Bahn, z. B. 1200, 2400 und 3600 m, mit mindestens 30 Minuten Pause dazwischen. Jeder Lauf muss zwischen 2 und 15 Minuten dauern; kürzere oder längere Läufe zählen nicht. Strecke und Zeit je Lauf eintragen.',`
 - **Änderung:** Zahlen unverändert (2–15 min, mindestens 30 min Pause, CS_MIN_SECONDS, CS_MAX_SECONDS, Eingabegrenzen). 1) instructions nach «ersetzungen». 2) Kommentar bei CS_MIN_SECONDS (fieldPhysiology.ts:52). 3) formulaRegistry.ts:297: nach «je 2–15 min» ergänzen «(Zeitfenster: Festlegung von KYDON)».
@@ -1745,7 +1757,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 31. 30-15 IFT: Schätzung liegt eher zu hoch
 
-`src/data/testCatalogFieldV2.ts:212` · **(a) freie Quelle**
+`src/data/testCatalogFieldV2.ts`, Zeile 212 · **(a) freie Quelle**
 
 - **Heute im Code:** `de: '30 Sekunden Pendellauf, 15 Sekunden Pause, mit steigendem Tempo. Ergebnis ist die Endgeschwindigkeit; daraus eine geschätzte VO2max. Gegenüber einer Labormessung kann sie um etwa ±5 ml/kg/min danebenliegen; das ist nicht der Messfehler zwischen zwei Testtagen.',`
 - **Änderung:** Die letzten zwei Sätze der summary nach «ersetzungen» ändern. Nichts vom Schätzwert abziehen. IFT_VO2MAX_SEE und Formelregister bleiben.
@@ -1762,7 +1774,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 32. 1000 m Rudern: «einzige Station mit Leistungsmessung»
 
-`src/data/testCatalogSportSpecific.ts:421` · **(c) streichen**
+`src/data/testCatalogSportSpecific.ts`, Zeile 421 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Kürzeres Zeitfenster als die 2000 m und dadurch stärker anaerob geprägt. Im HYROX-Format die einzige Station mit direkter Leistungsmessung.',`
 - **Änderung:** Zweiten Satz streichen.
@@ -1776,7 +1788,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 33. 30-Minuten-Lauf: «Schwelle sagt besser voraus»
 
-`src/data/testCatalogSportSpecific.ts:469` · **(c) streichen**
+`src/data/testCatalogSportSpecific.ts`, Zeile 469 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Maximale Distanz in 30 Minuten. Über Stunden ist die Schwelle der bessere Prädiktor als die maximale Sauerstoffaufnahme — und dieser Test kommt ohne Labor an sie heran.',`
 - **Änderung:** Zweiten Satz ersetzen. Nur sagen, was die App tut.
@@ -1790,7 +1802,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 35. Sprinttest: Satz «misst man Ermüdung statt Schnelligkeit»
 
-`src/data/testProcedure.ts:337` · **(c) streichen**
+`src/data/testProcedure.ts`, Zeile 337 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Drei Versuche mit voller Pause (3 bis 5 Minuten). Gewertet wird der schnellste. Ohne diese Pause misst man Ermüdung statt Schnelligkeit.',`
 - **Änderung:** In testProcedure.ts Z. 337/338 nur den letzten Satz streichen. de neu: «Drei Versuche mit voller Pause (3 bis 5 Minuten). Gewertet wird der schnellste.» en neu: 'Three attempts with full recovery (3 to 5 minutes). The fastest counts.' Aufwärmen, Versuche und Pausen bleiben. Ihre Kennzeichnung kommt aus nr 36.
@@ -1805,7 +1817,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 36. Messvorschriften: eine zentrale Zeile «keine Quelle hinterlegt»
 
-`src/data/testProcedureLibrary.ts:35` · **(b) KYDON-Regel kennzeichnen**
+`src/data/testProcedureLibrary.ts`, Zeile 35 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `timeSpec: bi("3–5 s je Versuch; 30–60 s Pause.", "3–5 s per attempt; 30–60 s rest."),`
 - **Änderung:** Keine Zahl ändern. 1) ProcedurePanel.tsx, ProcedureContent, Z. 105-109: {procedure.origin ? (bestehende Zeile) : (<p gleiche Klasse data-testid="procedure-no-source">{t('procedure.noSource')}</p>)}. Das deckt Testdetail, Testdurchführung und Beobachtungswerte ab. 2) TestDayDetailScreen.tsx, StationSheet: es baut die Vorschrift selbst und zeigt weder Herkunft noch Hinweis. Nach der </dl> (nach Z. 400) dieselbe Zeile ergänzen: {!procedure.origin && <p className="mt-1 text-[10px]">{t('procedure.noSource')}</p>}. 3) Neuer Schlüssel procedure.noSource in {de,en,es,fr,nl,da,nb,sv}.extra.json, Abschnitt procedure. Sonst nichts.
@@ -1821,7 +1833,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 71. Höchstalter einer Messung (120 Tage) und höchstens 6 Pflichttests
 
-`src/data/coachSettings.ts:29` · **schon erledigt**
+`src/data/coachSettings.ts`, Zeile 29 · **schon erledigt**
 
 - **Heute im Code:** `export const DEFAULT_TEST_MAX_AGE_DAYS = 120`
 - **Änderung:** Nichts ändern.
@@ -1833,7 +1845,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 72. Brustgurte: «Empfohlen» und «Welche Gurte funktionieren»
 
-`src/data/heartRateStraps.ts:24` · **(c) streichen**
+`src/data/heartRateStraps.ts`, Zeile 24 · **(c) streichen**
 
 - **Heute im Code:** `{ id: 'polar_h10', name: 'Polar H10', rr: true, recommended: true, note: 'dualBluetooth' },`
 - **Änderung:** Es entfällt die Auszeichnung «Empfohlen» beim Polar H10 und die Aussage zur Qualität günstiger Gurte. App: 1) heartRateStraps.ts: Feld recommended (Z. 19) und recommended: true (Z. 24) entfernen. 2) HrvMeasureScreen.tsx:328 (Marke) entfernen, Schlüssel hrv.straps.recommended in 8 Sprachen löschen. 3) hrv.straps.title: «Welche Gurte in der Regel funktionieren». 4) hrv.strapNote.budget: «Günstig. Vor dem Kauf prüfen, ob der Gurt Schlagabstände sendet.» 5) Neue Zeile hrv.straps.unchecked über hrv.straps.browsers (Z. 338). Landingpage: landing/index.html:501 die Marke <span class="straps__rec"> entfernen, straps.recommended in landing/src/i18n/{de,en,es,fr,nl,da,nb,sv}.ts und .straps__rec in landing/src/style.css:567 löschen; unter der Liste (index.html:508) die gleiche Zeile als straps.unchecked in 8 Sprachen. Geräteliste und «HRV + Puls / nur Puls» bleiben.
@@ -1849,7 +1861,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 75. Studienhinweis beim Beep-Test: Lauf fälschlich als Messgrösse
 
-`src/data/methodEvidence.ts:107` · **(c) streichen**
+`src/data/methodEvidence.ts`, Zeile 107 · **(c) streichen**
 
 - **Heute im Code:** `de: '20-m-Shuttle-Run, FVC, FEV1, FEV1/FVC, FEF25/75, PEF, SDNN, RMSSD, pNN50, LF/HF, Blutdruck und Herzfrequenz.',`
 - **Änderung:** Z. 107/108 ersetzen. de: «FVC, FEV1, FEV1/FVC, FEF25, FEF75, FEF25–75, PEF, SDNN, RMSSD, pNN50, TP, LF, HF, LF/HF, Blutdruck und Herzfrequenz. Gemessen vor und nach einem 20-m-Shuttle-Run; der Lauf ist die Belastung.» en: 'FVC, FEV1, FEV1/FVC, FEF25, FEF75, FEF25–75, PEF, SDNN, RMSSD, pNN50, TP, LF, HF, LF/HF, blood pressure and heart rate. Measured before and after a 20 m shuttle run; the run is the exercise load.' Es entfällt der Shuttle-Run als registrierte Messgrösse.
@@ -1863,7 +1875,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 77. Lauftempo aus einem Test: Hinweis bei Strecken über Halbmarathon
 
-`src/data/paceRules.ts:73` · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
+`src/data/paceRules.ts`, Zeile 73 · **(b) KYDON-Regel kennzeichnen** · Risikogruppe
 
 - **Heute im Code:** `maxM: 42195,`
 - **Änderung:** Umfang nicht ändern: maxM 42195, minM 1500 und maxAgeDays 365 bleiben. 1) paceRules.ts: neues Feld im Typ PaceRule und in der Regel: cautionAboveM: 21100; version 1.1.0 -> 1.2.0. 2) startFlow.ts:110 paceOffers: im Objekt test das Feld caution: targetM != null && targetM > PACE_RULES[0].cautionAboveM ergänzen (Typ PaceOffers mitziehen). 3) StartSheet.tsx nach Z. 184 (im Block start-sheet-pace-why): wenn paceOffers.test.caution, eigene Zeile data-testid="start-sheet-pace-caution" mit t('startSheet.paceCaution') in text-warning. 4) limitations, letzter Eintrag: «Gültig für etwa 3,5–230 min Belastungsdauer.» ersetzen durch «Bereich 1500 m bis Marathon: Festlegung der App; der Volltext von 1981 ist nicht gelesen. Über Halbmarathon oft zu schnell (Vickers & Vertosick 2016).» 5) docs/training-starten.md Z. 125 ff. nachführen.
@@ -1880,7 +1892,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 81. Halbmarathon: Aussage, was die Leistung bestimmt
 
-`src/data/sportRationale.ts:121` · **(c) streichen**
+`src/data/sportRationale.ts`, Zeile 121 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Erste Distanz, auf der Ökonomie und Ermüdungsresistenz über die reine Sauerstoffaufnahme dominieren. Die 10-km-Zeit sagt die Halbmarathonzeit nur so gut voraus, wie die Ökonomie hält.',`
 - **Änderung:** Text ersetzen. de: «21,1 km, gut doppelt so lang wie 10 km. Die 10-km-Zeit sagt die Halbmarathonzeit nur ungefähr voraus.» en: '21.1 km, a little more than twice 10 km. A 10 km time predicts the half marathon time only roughly.' Es entfällt: «Erste Distanz, auf der Ökonomie und Ermüdungsresistenz … dominieren» und «nur so gut voraus, wie die Ökonomie hält».
@@ -1894,7 +1906,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 82. Triathlon Sprint und Olympisch: «durchgehend nahe der Schwelle»
 
-`src/data/sportRationale.ts:177` · **(c) streichen**
+`src/data/sportRationale.ts`, Zeile 177 · **(c) streichen**
 
 - **Heute im Code:** `de: '750 m / 20 km / 5 km. Kurz genug, dass durchgehend nahe der Schwelle gefahren und gelaufen wird — die Wechsel kosten hier anteilig am meisten.',`
 - **Änderung:** Sprint (Z. 177/178) de: «750 m / 20 km / 5 km. Weil die Gesamtzeit kurz ist, fallen die Wechsel anteilig stärker ins Gewicht.» en: '750 m / 20 km / 5 km. Because total time is short, transitions take up a larger share of it.' Olympisch (Z. 181/182) de: «1,5 / 40 / 10 km. Drei getrennte Bestzeiten zeigen nicht, wie gut jemand nach dem Rad noch läuft.» en: '1.5 / 40 / 10 km. Three separate personal bests do not show how well someone still runs after the bike.' Es entfallen die Intensitätsaussage und «Die diagnostische Kernfrage».
@@ -1908,7 +1920,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 84. Dauer von Testbatterien: nur grobe Schätzung
 
-`src/data/testBatteries.ts:222` · **(b) KYDON-Regel kennzeichnen**
+`src/data/testBatteries.ts`, Zeile 222 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `const MINUTES_PER_TEST = 15`
 - **Änderung:** Zahlen behalten. 1) DiagnosticsHub.tsx:119 und SportScreen.tsx:228: «{n} min» durch t('assessments.minutes', { count: … }) ersetzen. 2) assessments.minutes_one/_other: de «ca. {{count}} Min.», übrige Sprachen entsprechend; wirkt auch in AssessmentCreateScreen.tsx:360. 3) BatteryScreen.tsx: unter dem Kopf (Z. 89) eine kleine Zeile battery.durationRule. battery.duration und assessments.estimate sagen schon «Geschätzt» und bleiben. 4) Kommentar bei MINUTES_PER_TEST: «eigenen, genauer geschätzten Zeiten» -> «eigenen, ebenfalls nur geschätzten Zeiten».
@@ -1924,7 +1936,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 87. 1,5-Meilen-Lauf: «Verbreiteter Behörden- und Militärstandard»
 
-`src/data/testCatalogAdditions.ts:391` · **(c) streichen**
+`src/data/testCatalogAdditions.ts`, Zeile 391 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Zeitlauf über 2414 m. Verbreiteter Behörden- und Militärstandard.',`
 - **Änderung:** Z. 391/392 ersetzen. de: «Zeitlauf über 2414 m (1,5 Meilen).» en: 'Timed run over 2414 m (1.5 miles).' Es entfällt der Satz zum Behörden- und Militärstandard.
@@ -1938,7 +1950,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 88. 5-km-Lauf: «stärker von der aeroben Schwelle geprägt»
 
-`src/data/testCatalogAdditions.ts:416` · **(c) streichen**
+`src/data/testCatalogAdditions.ts`, Zeile 416 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Zeitlauf über 5 km. Längeres Zeitfenster als der Cooper-Test und dadurch stärker von der aeroben Schwelle geprägt.',`
 - **Änderung:** Z. 416/417 ersetzen. de: «Zeitlauf über 5 km auf vermessener, flacher Strecke.» en: 'Timed 5 km run on a measured, flat route.' Es entfällt der ganze Vergleich mit dem Cooper-Test.
@@ -1952,7 +1964,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 94. Bronco-Test: «für die aerobe Leistungsfähigkeit»
 
-`src/data/testCatalogFieldV2.ts:183` · **(c) streichen**
+`src/data/testCatalogFieldV2.ts`, Zeile 183 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Fünf Durchgänge 20-40-60 m Pendellauf ohne Pause, 1200 m insgesamt. Mannschaftssporttest für die aerobe Leistungsfähigkeit.',`
 - **Änderung:** Z. 183/184, zweiter Satz. de: «… 1200 m insgesamt. Ausdauertest aus dem Mannschaftssport.» en: '… 1200 m in total. An endurance test from team sport.' Es entfällt der Anspruch, die aerobe Leistungsfähigkeit zu messen. Einordnung unter Ausdauer (testClassification.ts:842) bleibt.
@@ -1966,7 +1978,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 99. Übertriebene Aussagen zu Gewicht, Untergrund und Gelände
 
-`src/data/testCatalogFieldV2.ts:751` · **(c) streichen**
+`src/data/testCatalogFieldV2.ts`, Zeile 751 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Puppe oder Partner von hinten unter den Achseln greifen und 20 m rückwärts ziehen. Masse der Puppe eintragen und bei Wiederholung gleich lassen — sie bestimmt das Ergebnis mehr als alles andere.',`
 - **Änderung:** Nur die Stärke streichen, die Aufforderung zum Festhalten bleibt. FieldV2 Z. 751: «— sie bestimmt das Ergebnis mehr als alles andere» -> «— sie beeinflusst das Ergebnis» ('it affects the result'). Extended Z. 160: «unterscheidet sich erheblich» -> «kann sich unterscheiden» ('can differ'). Extended Z. 194: «ein Höhenunterschied von zwanzig Metern verschiebt die Zeit deutlicher als ein Trainingsblock» -> «Höhenunterschiede verändern die Zeit» ('elevation changes the time'). SportSpecific Z. 315: «unterscheiden sich erheblich» -> «können sich unterscheiden» ('can differ'). Z. 374: «beides verändert die Zeit erheblich» -> «beides kann die Zeit verändern» ('both can change the time'). Z. 533: «sie verändert das Ergebnis erheblich» -> «sie kann das Ergebnis verändern» ('it can change the result'). Additions Z. 395: «verändern das Ergebnis deutlich» -> «können das Ergebnis verändern» ('can change the result').
@@ -1980,7 +1992,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 104. FTP-Test: «etablierte Feldschätzung der Schwellenleistung»
 
-`src/data/testCatalogSportSpecific.ts:502` · **(c) streichen**
+`src/data/testCatalogSportSpecific.ts`, Zeile 502 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Die etablierte Feldschätzung der Schwellenleistung: 95 % der mittleren Leistung über 20 Minuten. Kein Laborwert.',`
 - **Änderung:** 95 % bleibt, das ist die Rechenvorschrift. summary Z. 502/503 de: «Gebräuchliche Schätzung der FTP: 95 % der mittleren Leistung über 20 Minuten. Kein Laborwert, keine gemessene Schwelle.» en: 'Common estimate of FTP: 95 % of mean power over 20 minutes. Not a lab value, not a measured threshold.' formulaRegistry.ts:65: «Etablierte Schätzung der Schwellenleistung» -> «Gebräuchliche Schätzung der FTP»; der Rest der Notiz bleibt. Es entfällt die Gleichsetzung mit der Schwellenleistung.
@@ -1994,7 +2006,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 105. Rampentest: «weniger belastend» und «anaerobe Kapazität»
 
-`src/data/testCatalogSportSpecific.ts:529` · **(c) streichen** · Risikogruppe
+`src/data/testCatalogSportSpecific.ts`, Zeile 529 · **(c) streichen** · Risikogruppe
 
 - **Heute im Code:** `de: 'Stufenweise Steigerung bis zur Ausbelastung. Kürzer und weniger belastend als ein 20-Minuten-Test, dafür stärker von der anaeroben Kapazität beeinflusst.',`
 - **Änderung:** Z. 529/530 ersetzen. de: «Steigerung in Stufen von einer Minute bis zur Ausbelastung.» en: 'Increase in one-minute steps to exhaustion.' Es entfallen «Kürzer und weniger belastend als ein 20-Minuten-Test» und «stärker von der anaeroben Kapazität beeinflusst».
@@ -2008,7 +2020,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 109. Aufbau mit Massband: «schon 20 cm verschieben die Zeit deutlich»
 
-`src/data/testProcedure.ts:433` · **(c) streichen**
+`src/data/testProcedure.ts`, Zeile 433 · **(c) streichen**
 
 - **Heute im Code:** `de: 'Massband statt Schrittmass: schon 20 cm Abweichung im Aufbau verschieben die Zeit deutlich.',`
 - **Änderung:** Z. 433/434 ersetzen. de: «Massband statt Schrittmass: Abweichungen im Aufbau verändern die Zeit.» en: 'Measure the layout with a tape, not by paces: differences in the layout change the time.' Es entfallen die Zahl 20 cm und «deutlich».
@@ -2022,9 +2034,383 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ## 8. Kamera- und Signaltechnik
 
+### 15. Mindestweg, damit eine Wiederholung zählt
+
+`src/data/cameraExercises.ts`, Zeile 216 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `minAmplitudeDeg: 35, / export const MIN_AMPLITUDE_DEG = 35`
+- **Änderung:** Werte behalten. Gemeinsamen sichtbaren Hinweis einbauen und Kommentar am Feld minAmplitudeDeg ergänzen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera zählt nur Bewegungen mit genug Weg, die zur Übung passen. Prüfe die Zahl und korrigiere sie, wenn nötig.
+- **Kommentar im Code:** Erkennungsschwelle von KYDON, keine Norm. Nicht an echten Aufnahmen geprüft.
+- **Begründung:** Der Mindestweg verhindert, dass Zittern oder kleine Bewegungen als Wiederholung zählen. Er ist nur an künstlichen Daten bzw. eigenen Prüfsätzen abgestimmt. Ein kleinerer Wert würde eher zu viel zählen.
+- **Weitere Stellen:** src/domain/repCounter.ts:93; src/domain/repCounter.ts:138; src/data/cameraExercises.ts:380; src/data/cameraExercises.ts:390; src/data/cameraExercises.ts:461; src/data/cameraExercises.ts:476; src/data/cameraExercises.ts:488
+- **Textschlüssel:** workout.camera.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel workout.camera.ruleNote in 8 Sprachen (src/i18n/*.extra.json), einmal in src/features/workout/CameraCounter.tsx beim Zählstand zeigen. Ein Text für nr 15, 52, 53, 54, 55, 61, 69, 70 und 144. checkLocale. Werte, Prüffälle und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Nur eine Lesung; am Code geprüft. Wert bleibt, weil keine Quelle ihn ersetzt. Er steuert, was als Wiederholung zählt, darum sichtbarer Hinweis.
+
+### 40. Annahme zur Schulterbreite ohne Frontkalibrierung
+
+`src/domain/biomech/measure.ts`, Zeile 75 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const FRONT_RATIO_LOW = 0.6 / export const FRONT_RATIO_HIGH = 0.8`
+- **Änderung:** 1) src/domain/biomech/measure.ts:75: FRONT_RATIO_HIGH = 1.06 (oberes Ende der eigenen Spanne 0,73–1,06 aus motionModels/signals.ts:161). FRONT_RATIO_LOW bleibt. 2) src/domain/biomech/release.ts: elbow_flex_turn_lr und elbow_flex_diff bei pull_up und lat_pulldown auf «nurPruefmodus» sperren. Dafür eine kleine Menge ohne Prozentangabe, die featureStatus vor FEATURE_RELEASES abfragt (keine Abweichungszahl erfinden). 3) Den Kommentar measure.ts:64–73 und docs/r12/biomechanik.md:97–98 angleichen. 4) Gemeinsamen Hinweis feedback.sum.ruleNote zeigen (nr 127).
+- **Neuer Wert:** 1.06
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Ist die Aufnahme zu unsicher, zeigt KYDON keinen Wert. Hinweise zur Bewegung kommen meist erst nach zwei auffälligen Wiederholungen.
+- **Kommentar im Code:** Eigene Setzung: oberes Ende der Spanne der eigenen künstlichen Körper (0,73–1,06). Ohne Frontkalibrierung wird die Drehung eher überschätzt, u eher zu groß. Echte Aufnahmen können außerhalb der Spanne liegen. Seitenvergleich am Ellbogen bei Klimmzug und Latzug gesperrt: Liegen die Arme nicht in der Bildebene, deckt u die Drehung nicht ab, auch nicht mit Frontkalibrierung.
+- **Begründung:** u ist wirklich zu klein. Der Median der eigenen Körper ist 0,94, also grösser als 0,8; eine leichte Drehung wird dann als null geschätzt. Eigene Rechnung mit symmetrischer Bewegung, 10–30° Drehung und 4 Körpern: Der Hinweis «links und rechts verschieden» kam beim Klimmzug falsch in 13 von 24 Sätzen, beim Latzug in 14 von 24. Mit 1,06 noch 3 und 4 von 24. Mit richtigem eigenem Verhältnis (wie nach Frontkalibrierung) 12 und 16 von 24. Der Wert allein löst es also nicht, und eine Kalibrierung auch nicht. Mit der Sperre sind es 0. Beim Schulterdrücken kam kein falscher Hinweis.
+- **Weitere Stellen:** src/domain/biomech/measure.ts:263; src/domain/biomech/collector.ts:97; src/domain/motionModels/signals.ts:206; src/domain/biomech/index.ts:33; docs/r12/biomechanik.md:97; src/domain/biomech/release.ts:86; src/features/workout/CameraCounter.tsx:558; tests/biomech.spec.ts:338; tests/biomechCalibration.spec.ts:216
+- **Textschlüssel:** feedback.sum.ruleNote (neu); feedback.hint.sideDiff
+- **Folgen:** In einer Kopie geprüft (biomech, biomechCalibration, biomechRelease, biomechWiring, feedback): 113 grün, 2 rot. Anpassen: tests/biomech.spec.ts:338 und tests/biomechCalibration.spec.ts:216 (Hüftverschiebung ohne Frontkalibrierung hat keinen Wert, Grund view). Neuer Prüffall: Klimmzug und Latzug symmetrisch, gedreht, kein sideDiff-Hinweis. Ohne Frontkalibrierung fällt die Hüftverschiebung in fast allen Fällen weg. Gesperrte Werte werden weiter gespeichert und im Prüfmodus gezeigt, dort ohne Abweichungszeile. Keine Schemaversion. Neuer Schlüssel feedback.sum.ruleNote in 8 Sprachen, einmal in src/features/workout/feedback/SetFeedbackSummary.tsx zeigen. Ein Text für nr 40, 127, 129, 131, 154 und 156. checkLocale. Werte und gespeicherte Daten bleiben.
+- **Schutz:** schützt mehr (breiteres Band, weniger falsche Hinweise; harte Regel 7)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Die Lesung a wollte nur 1,06. Die eigene Rechnung (sim/c1_front.ts, c1_front_kal.ts, c1_seiten.ts, c1_seiten_gesperrt.ts) zeigt, dass das nicht reicht. Darum zusätzlich die Sperre. Nur künstliche Körper ohne Perspektive.
+
+### 52. Knie und Hüfte müssen zusammen beugen
+
+`src/domain/motionModels/models.ts`, Zeile 49 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `value: 0.8, / value: 0.05, / value: 0.8,`
+- **Änderung:** Werte behalten. Gemeinsamen Hinweis (nr 15) zeigen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera zählt nur Bewegungen mit genug Weg, die zur Übung passen. Prüfe die Zahl und korrigiere sie, wenn nötig.
+- **Kommentar im Code:** Erkennungsparameter von KYDON (basis parameter), nur synthetisch abgestimmt, keine Technikgrenze.
+- **Begründung:** Die Merkmale verwerfen Zyklen, die nicht zur gewählten Übung passen; das schützt vor falschen Zählungen. Die Werte stammen nur vom künstlichen Körper.
+- **Weitere Stellen:** src/domain/motionModels/models.ts:239; src/domain/motionModels/models.ts:394; src/domain/motionModels/models.ts:423; src/domain/motionModels/models.ts:447
+- **Textschlüssel:** workout.camera.ruleNote (neu); motionModel.rejected
+- **Folgen:** Neuer Schlüssel workout.camera.ruleNote in 8 Sprachen (src/i18n/*.extra.json), einmal in src/features/workout/CameraCounter.tsx beim Zählstand zeigen. Ein Text für nr 15, 52, 53, 54, 55, 61, 69, 70 und 144. checkLocale. Werte, Prüffälle und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Nur eine Lesung; am Code geprüft. Wert bleibt, weil keine Quelle ihn ersetzt. Er steuert, was als Wiederholung zählt, darum sichtbarer Hinweis.
+
+### 53. Winkelgrenzen zur Erkennung der Übung
+
+`src/domain/motionModels/models.ts`, Zeile 89 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `value: 55, / value: 40, / value: 20, / value: 50,`
+- **Änderung:** Werte behalten. Gemeinsamen Hinweis (nr 15) zeigen. Kein Text darf diese Winkel als richtige Technik darstellen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera zählt nur Bewegungen mit genug Weg, die zur Übung passen. Prüfe die Zahl und korrigiere sie, wenn nötig.
+- **Kommentar im Code:** Erkennungsparameter von KYDON, keine Idealwinkel und keine Norm.
+- **Begründung:** Die Merkmale verwerfen Zyklen, die nicht zur gewählten Übung passen; das schützt vor falschen Zählungen. Die Werte stammen nur vom künstlichen Körper.
+- **Weitere Stellen:** src/domain/motionModels/models.ts:535; src/domain/motionModels/models.ts:713; src/domain/motionModels/models.ts (MOTION_MODELS ab Zeile 332)
+- **Textschlüssel:** workout.camera.ruleNote (neu); motionModel.rejected
+- **Folgen:** Neuer Schlüssel workout.camera.ruleNote in 8 Sprachen (src/i18n/*.extra.json), einmal in src/features/workout/CameraCounter.tsx beim Zählstand zeigen. Ein Text für nr 15, 52, 53, 54, 55, 61, 69, 70 und 144. checkLocale. Werte, Prüffälle und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Nur eine Lesung; am Code geprüft. Wert bleibt, weil keine Quelle ihn ersetzt. Er steuert, was als Wiederholung zählt, darum sichtbarer Hinweis.
+
+### 54. Handhöhe in der Ablage
+
+`src/domain/motionModels/models.ts`, Zeile 318 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `const RACK_LOW = -0.4 / const RACK_HIGH = 0.5`
+- **Änderung:** Werte behalten. Gemeinsamen Hinweis (nr 15) zeigen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera zählt nur Bewegungen mit genug Weg, die zur Übung passen. Prüfe die Zahl und korrigiere sie, wenn nötig.
+- **Kommentar im Code:** Erkennungsparameter von KYDON, aus künstlichen Abläufen; nicht vermessen.
+- **Begründung:** Die enge Zone trennt Umsetzen und Stossen vom Reissen. Liegt die Hand ausserhalb, wird eher nicht gezählt als falsch gezählt.
+- **Weitere Stellen:** src/domain/motionModels/models.ts:829; src/domain/motionModels/models.ts:881
+- **Textschlüssel:** workout.camera.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel workout.camera.ruleNote in 8 Sprachen (src/i18n/*.extra.json), einmal in src/features/workout/CameraCounter.tsx beim Zählstand zeigen. Ein Text für nr 15, 52, 53, 54, 55, 61, 69, 70 und 144. checkLocale. Werte, Prüffälle und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Nur eine Lesung; am Code geprüft. Wert bleibt, weil keine Quelle ihn ersetzt. Er steuert, was als Wiederholung zählt, darum sichtbarer Hinweis.
+
+### 55. Haltezeit in der Ablage
+
+`src/domain/motionModels/models.ts`, Zeile 327 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `const CLEAN_RACK_HOLD_S = 0.5 / const KB_RACK_HOLD_S = 0.3`
+- **Änderung:** Werte behalten. Gemeinsamen Hinweis (nr 15) zeigen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera zählt nur Bewegungen mit genug Weg, die zur Übung passen. Prüfe die Zahl und korrigiere sie, wenn nötig.
+- **Kommentar im Code:** Annahme von KYDON, nicht vermessen.
+- **Begründung:** Die Mindestdauer verhindert, dass ein Reissen als Umsetzen und Stossen zählt. Sehr schnelle Ausführungen werden eher nicht gezählt, das ist die vorsichtige Richtung.
+- **Weitere Stellen:** src/domain/motionModels/models.ts:830; src/domain/motionModels/models.ts:882
+- **Textschlüssel:** workout.camera.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel workout.camera.ruleNote in 8 Sprachen (src/i18n/*.extra.json), einmal in src/features/workout/CameraCounter.tsx beim Zählstand zeigen. Ein Text für nr 15, 52, 53, 54, 55, 61, 69, 70 und 144. checkLocale. Werte, Prüffälle und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Nur eine Lesung; am Code geprüft. Wert bleibt, weil keine Quelle ihn ersetzt. Er steuert, was als Wiederholung zählt, darum sichtbarer Hinweis.
+
+### 61. Teilwiederholung unter der Hälfte des Umfangs
+
+`src/domain/repCounter.ts`, Zeile 102 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const PARTIAL_REP_MIN_SHARE = 0.5`
+- **Änderung:** Wert behalten. Gemeinsamen Hinweis (nr 15) zeigen. Die vorhandenen Texte bleiben.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera zählt nur Bewegungen mit genug Weg, die zur Übung passen. Prüfe die Zahl und korrigiere sie, wenn nötig.
+- **Kommentar im Code:** KYDON-Regel: Anteil am Median der gezählten Wiederholungen; nur an eigenen Daten gewählt.
+- **Begründung:** Zählt lieber eine Wiederholung zu wenig: Ein Zyklus unter der Hälfte des üblichen Umfangs im Satz zählt nicht. Die Stufe stammt aus eigenen Prüfsätzen.
+- **Weitere Stellen:** src/domain/repCounter.ts:111; src/domain/repCounter.ts:536; tests/motion/teilwiederholung.spec.ts:74; tests/motion/teilwiederholung-faelle.spec.ts:127
+- **Textschlüssel:** workout.camera.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel workout.camera.ruleNote in 8 Sprachen (src/i18n/*.extra.json), einmal in src/features/workout/CameraCounter.tsx beim Zählstand zeigen. Ein Text für nr 15, 52, 53, 54, 55, 61, 69, 70 und 144. checkLocale. Werte, Prüffälle und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Abweichung von der Lesung a: motionModel.reason.partialRep wird nicht geändert. Die Regel steht schon in motionModel.partial und feedback.sum.maybePartial, mit dem Hinweis auf +1.
+
+### 67. Technische Werte der Bildauswertung
+
+`src/domain/barPath.ts`, Zeile 98 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `const BLUR_SIGMA = 1.2 / const BINS = 72`
+- **Änderung:** Behalten. Kein sichtbarer Text.
+- **Kommentar im Code:** Technischer Parameter, keine fachliche Schwelle.
+- **Begründung:** Reine Technik: Bildverarbeitung, Punktindizes, Puffer und Speichergrenzen. Keine fachliche Aussage.
+- **Weitere Stellen:** src/domain/barPathBody.ts:53; src/domain/biomech/calibration.ts:38; src/domain/biomech/calibration.ts:74; src/domain/biomech/collector.ts:27; src/domain/biomech/frontReps.ts:39; src/domain/biomech/measure.ts:46; src/domain/feedback/catalog.ts:87; src/domain/gait.ts:68; src/domain/jump.ts:81; src/domain/motionRecord.ts:82; src/domain/motionRecord.ts:717; src/domain/repCounter.ts:950
+- **Folgen:** Nur Kommentar. Keine Prüffälle, Daten, Schemaversion oder Sprachen betroffen.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Reine Technik bestätigt. Werte aus der Sammlung, die Messwerte zeigen oder verbergen, stehen einzeln unter nr 122, 127, 129 und 154.
+
+### 68. Kniebeugentiefe ohne Wettkampf-Etikett
+
+`src/data/cameraExercises.ts`, Zeile 188 · **(c) streichen**
+
+- **Heute im Code:** `const DEPTH: PositionCondition = { feature: 'depthReached', window: 'rep', test: { kind: 'below', a: same('hip'), b: same('knee') } }`
+- **Änderung:** Das Etikett «Wettkampfregel» entfällt in allen sichtbaren und gesprochenen Texten. workout.camera.criterion.ipf_squat_depth = «Hüftpunkt unter Kniepunkt». workout.camera.say.criterion.ipf_squat_depth = «{{count}}. Hüftpunkt nicht unter dem Kniepunkt.» Neuer Text workout.camera.criterionNote unter der Kriteriumszeile (CameraCounter.tsx:760) und in der Zusammenfassung. cameraExercises.ts:201: «das PDF selbst ist nicht gelesen» ersetzen durch «Wortlaut am PDF 2026 (Version 3) gelesen; fachlich nicht abgezeichnet». Blockkommentar darüber ebenso. feedback/catalog.ts techniqueSpec.why: «die Grenze stammt aus der Quelle, nicht aus KYDON» ersetzen durch «die Regel stammt aus der Quelle, die Näherung über Gelenkpunkte von KYDON». Bedingung, Kennung und review unreviewed bleiben.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera vergleicht nur Gelenkpunkte. Das ist kein Kampfrichterurteil und kann zu großzügig sein.
+- **Kommentar im Code:** Näherung an die IPF-Regel über Gelenkpunkte; kein Regelurteil.
+- **Begründung:** Die IPF-Regel meint die Körperoberflächen (am PDF 2026 v3 gelesen, Squat, Rules of Performance 3). Die App vergleicht Gelenkpunkte, die Abweichung ist nicht vermessen. Das kann zu grosszügig sein und darf nicht wie ein Kampfrichterurteil wirken.
+- **Weitere Stellen:** src/data/cameraExercises.ts:190; src/data/cameraExercises.ts:201; src/data/cameraExercises.ts:219; src/domain/repCounter.ts:1237; src/features/workout/CameraCounter.tsx:628; src/features/workout/CameraCounter.tsx:184; src/features/workout/CameraCounter.tsx:760; src/features/workout/feedback/hintText.ts:61; src/domain/feedback/catalog.ts:249; src/domain/biomech/catalog.ts:248; src/domain/biomech/catalog.ts:254
+- **Textschlüssel:** workout.camera.criterion.ipf_squat_depth; workout.camera.say.criterion.ipf_squat_depth; workout.camera.criterionNote (neu)
+- **Folgen:** 2 Texte geändert, 1 neu, je 8 Sprachen (en heute «Depth per IPF competition rule» und «Competition depth not reached.»). checkLocale. tests/feedback.spec.ts und tests/cameraCounter.spec.ts nutzen nur die Kennung. Auch nachziehen: biomech/catalog.ts:248 und 254, docs/kamera-zaehler.md:79–90, docs/quellenpruefung.md:54, docs/offen.md. Landingpage, public, content und marketing: kein solcher Text gefunden.
+- **Schutz:** schützt mehr (kein scheinbares Regelurteil)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Berichtigung der Lesung a: Der Text ist heute in der ausgelieferten App sichtbar, weil der Vorschauschalter offen steht. Am Bildschirm steht «Regel ungeprüft · Vorschau», bei der Ansage fehlt die Kennzeichnung. Darum muss die Ansage selbst neutral sein.
+
+### 69. Rückweg von 80 Prozent
+
+`src/data/cameraExercises.ts`, Zeile 206 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `const base = { returnFraction: 0.8, record: [] as AngleId[], conditions: [] as PositionCondition[], criteria: [] as TechniqueCriterion[] } / returnFraction: 0.8,`
+- **Änderung:** Wert behalten. Gemeinsamen Hinweis (nr 15) zeigen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera zählt nur Bewegungen mit genug Weg, die zur Übung passen. Prüfe die Zahl und korrigiere sie, wenn nötig.
+- **Kommentar im Code:** Erkennungsschwelle von KYDON, keine Norm.
+- **Begründung:** Erst 80 % Rückweg zählen verhindert, dass halb beendete Bewegungen zählen.
+- **Weitere Stellen:** src/domain/repCounter.ts:139; src/domain/repCounter.ts:794; src/domain/repCounter.ts:801; src/domain/repCounter.ts:1077
+- **Textschlüssel:** workout.camera.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel workout.camera.ruleNote in 8 Sprachen (src/i18n/*.extra.json), einmal in src/features/workout/CameraCounter.tsx beim Zählstand zeigen. Ein Text für nr 15, 52, 53, 54, 55, 61, 69, 70 und 144. checkLocale. Werte, Prüffälle und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Nur eine Lesung; am Code geprüft. Wert bleibt, weil keine Quelle ihn ersetzt. Er steuert, was als Wiederholung zählt, darum sichtbarer Hinweis.
+
+### 70. Füße vom Boden beim Sprung
+
+`src/data/cameraExercises.ts`, Zeile 436 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `conditions: [{ feature: 'flight', window: 'after', test: { kind: 'rise', point: mid('ankle'), fraction: 0.1, scale: ['hip', 'ankle'] } }],`
+- **Änderung:** Wert behalten. Gemeinsamen Hinweis (nr 15) zeigen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera zählt nur Bewegungen mit genug Weg, die zur Übung passen. Prüfe die Zahl und korrigiere sie, wenn nötig.
+- **Kommentar im Code:** Erkennungsschwelle von KYDON für «Füsse vom Boden»; keine Messung der Sprunghöhe.
+- **Begründung:** Die Füsse müssen sichtbar steigen (10 % der Beinlänge), damit Zittern nicht als Sprung zählt. Das ist keine Sprunghöhe.
+- **Textschlüssel:** workout.camera.feature.flight; workout.camera.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel workout.camera.ruleNote in 8 Sprachen (src/i18n/*.extra.json), einmal in src/features/workout/CameraCounter.tsx beim Zählstand zeigen. Ein Text für nr 15, 52, 53, 54, 55, 61, 69, 70 und 144. checkLocale. Werte, Prüffälle und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Nur eine Lesung; am Code geprüft. Wert bleibt, weil keine Quelle ihn ersetzt. Er steuert, was als Wiederholung zählt, darum sichtbarer Hinweis.
+
+### 118. Grenzen der Hantelbahn
+
+`src/domain/barPath.ts`, Zeile 842 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const RADIUS_TOLERANCE = 0.15 / export const AMBIGUITY_RATIO = 0.7 / export const MAX_REP_GAP_S = 0.1 / export const MIN_REP_COVERAGE = 0.6 / export const PERSPECTIVE_CORRECT_BELOW = 0.97 / const minTravel = opts.minTravelM ?? 0.15`
+- **Änderung:** Werte behalten. Kurzen Hinweis im Ergebnis der Hantelbahn zeigen (neuer Schlüssel barPath.ruleNote).
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Als Wiederholung zählt ein Hantelweg ab 15 cm. Fehlt die Scheibe zu lange im Bild, zeigt KYDON für diese Wiederholung kein Tempo.
+- **Kommentar im Code:** Konstruktionsgrenzen von KYDON, nicht aus echten Videos abgeleitet.
+- **Begründung:** Die Grenzen verwerfen unsichere Bilder und Wiederholungen, statt Werte zu erfinden. Sie stammen aus künstlichen Messreihen.
+- **Weitere Stellen:** src/domain/barPath.ts:922; src/domain/barPath.ts:964; src/domain/barPath.ts:998; src/domain/barPath.ts:1496; src/domain/barPath.ts:1579; src/domain/barPathBody.ts:114; tests/barPathMessung.spec.ts:12; src/features/motion/BarPathScreen.tsx:458
+- **Textschlüssel:** barPath.ruleNote (neu); barPath.abs.note
+- **Folgen:** 1 neuer Text in 8 Sprachen, checkLocale. Werte unverändert, Prüffälle bleiben. Keine Schemaversion.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Text der Lesung a verworfen: «Lücken werden nicht ergänzt» stimmt nicht. Lücken bis 0,1 s überbrückt der Filter, und bis 40 Prozent der Bilder dürfen fehlen.
+
+### 119. Scheibendurchmesser 45 cm
+
+`src/domain/barPath.ts`, Zeile 908 · **(a) freie Quelle**
+
+- **Heute im Code:** `this.plateM = opts.plateM ?? 0.45 / return Number.isFinite(v) && v >= 20 && v <= 60 ? v / 100 : null`
+- **Änderung:** 45 cm behalten. barPath.plateSource: «45 cm ist der übliche Durchmesser großer Wettkampfscheiben. Andere Scheiben vorher nachmessen.» In src/data/barPathValidation.ts iwf_equipment (Zeile 54 und in sourceIds, Zeile 98) durch die PeerJ-Quelle ersetzen, fullTextChecked true. docs/r12/hantelanalyse.md:137 angleichen. Eingabegrenzen 20–60 cm bleiben.
+- **Neuer Wert:** 0.45
+- **Sichtbarer Text:** 45 cm ist der übliche Durchmesser großer Wettkampfscheiben. Andere Scheiben vorher nachmessen.
+- **Kommentar im Code:** Vorgabe 450 mm: übliche Regelscheibe nach 10.7717/peerj.17789 (Methoden, Equipment). Die Quelle setzt das Maß voraus, sie misst die Scheibe nicht.
+- **Quelle:** titel: Validation of a commercially available mobile application for velocity-based resistance training; autoren: Trowell, Carruthers Collins, Hendy, Drinkwater; jahr: 2024; doi: 10.7717/peerj.17789; fundstelle: PMC11283170, Methods, Abschnitt Equipment; was_sie_sagt: Die geprüfte App verfolgt übliche Regelscheiben von 450 mm Durchmesser; eine solche Scheibe muss auf der Stange und aussen sein.; gruppe: Kniebeuge und Bankdrücken mit Langhantel, Videoverfolgung der Scheibe; lizenz: CC BY 4.0; lizenz_beleg: Lizenztext CC BY 4.0 im Volltext bei PubMed Central gelesen; gelesen: ja (Methoden im Volltext selbst gelesen)
+- **Begründung:** Die freie, begutachtete Arbeit prüft eine App, die 450-mm-Scheiben im Video verfolgt. Das ist dieselbe Verwendung. Die Verbandsseite war nicht lesbar, darum entfällt der Verbandsbezug.
+- **Weitere Stellen:** src/features/motion/BarPathScreen.tsx:225; src/data/barPathValidation.ts:54; src/data/barPathValidation.ts:98; docs/r12/hantelanalyse.md:137
+- **Textschlüssel:** barPath.plateSource; barPath.plateNote
+- **Folgen:** barPath.plateSource in 8 Sprachen, checkLocale. Wert unverändert, keine Daten betroffen.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Eigene Werte vor dem Vergleich notiert: 450 mm, gleich wie Lesung a. Einschränkung: Die Quelle setzt das Mass voraus und misst es nicht; ihre Zollangabe ist falsch gerundet. 45 cm bestimmt die gezeigten Werte in m/s und cm.
+
+### 120. Ab wann ein Geschwindigkeitsminimum gemeldet wird
+
+`src/domain/barPath.ts`, Zeile 1151 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const DIP_MIN_REL = 0.06 / export const DIP_Z = 3`
+- **Änderung:** Werte behalten. An barPath.phase.note den KYDON-Satz anhängen. Im Kommentar «übliche Signifikanzschwelle» streichen (nicht belegt).
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Gemeldet wird erst ein Abfall ab 6 % der Spitze, der klar über dem Messrauschen liegt.
+- **Kommentar im Code:** Eigene vorsichtige Schwelle (3 Streuungen und 6 % der Spitze); an echten Videos ungeprüft.
+- **Begründung:** Ein Minimum wird erst gemeldet, wenn es deutlich grösser ist als das Rauschen. So wird eher nichts gemeldet als etwas Falsches. Beide Zahlen stammen aus eigener künstlicher Messreihe.
+- **Weitere Stellen:** src/domain/barPath.ts:1145; src/domain/barPath.ts:1469; src/data/barPathValidation.ts (elliott_1989, fullTextChecked false)
+- **Textschlüssel:** barPath.phase.note; barPath.phase.dip
+- **Folgen:** barPath.phase.note in 8 Sprachen, checkLocale. Keine Wertänderung.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Text der Lesung a war kein ganzer Satz und nannte die Zahl nicht; neu gefasst. Der Wert steuert, ob eine Beobachtung erscheint.
+
+### 122. Wann eine Kalibrierung angenommen wird
+
+`src/domain/biomech/calibration.ts`, Zeile 42 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const CALIBRATION_LIMITS = { / minFrames: 20, / minDurationS: 1.5, / /** Rumpflänge in Bildhöhen: darunter zu weit weg (Körper kleiner als etwa 40 % des Bildes). */ / minDistance: 0.12, / /** darüber zu nah (Körper passt nicht ganz ins Bild). */ / maxDistance: 0.45, / /** Anteil Bilder mit allen Kernpunkten im Bild. */ / minInFrame: 0.8, / minVisibility: 0.5, / /** Spannweite (10.–90. Perzentil) der Rumpfmitte in Rumpflängen. */ / maxSpread: 0.08, / minReps: 3, / } as const`
+- **Änderung:** Werte behalten. Kurzen Satz an calib.optional anhängen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Angenommen wird nur eine ruhige Aufnahme mit gut sichtbarem Körper.
+- **Kommentar im Code:** Eigene Annahmen von KYDON für die Aufnahmequalität, nicht vermessen.
+- **Begründung:** Die Grenzen lehnen unruhige, zu nahe oder zu ferne Aufnahmen ab. Der Nutzer sieht die Ablehnung, darum ist es nicht reine Technik.
+- **Weitere Stellen:** src/domain/biomech/calibration.ts:38
+- **Textschlüssel:** calib.optional; calib.issue.*
+- **Folgen:** calib.optional in 8 Sprachen, checkLocale. Werte, Prüffälle und Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Abweichung von der Lesung a: nicht reine Technik, darum ein kurzer Text.
+
+### 124. Fremde Gradzahlen zum Messfehler
+
+`src/domain/biomech/catalog.ts`, Zeile 129 · **(c) streichen**
+
+- **Heute im Code:** `const ERR_POSE = 'systematische Abweichung der Gelenkmitten der Posenerkennung (Ota 2020; Washabaugh 2022: Hüfte 3,7°, Knie 5,1° im Gang) — nicht in u enthalten'`
+- **Änderung:** Keine Gradzahl bleibt. ERR_POSE neu: «systematische Abweichung der Gelenkmitten der Posenerkennung; für das Modell der App nicht bekannt — nicht in u enthalten». src/domain/biomech/sources.ts, washabaugh2022.supports: «Größenordnung des Messfehlers» streichen und ergänzen: «andere Posenmodelle, beim Gehen; nicht auf das Modell der App übertragbar». docs/r12/biomechanik.md (Merkmalstabelle und Zeile 243) nachziehen.
+- **Begründung:** 3,7° und 5,1° stammen aus Washabaugh 2022: andere Posenmodelle, nur Gehen. Neben den Merkmalen wirken sie wie die Genauigkeit der App. Deren Fehler ist unbekannt.
+- **Weitere Stellen:** src/domain/biomech/catalog.ts:182; src/domain/biomech/sources.ts:295; src/domain/biomech/measure.ts:25; docs/r12/biomechanik.md
+- **Folgen:** tests/biomech.spec.ts:505 gleicht docs/r12/biomechanik.md mit dem Katalog ab; nach der Änderung laufen lassen. Kein i18n, keine Daten.
+- **Schutz:** gleich (nur Dokumentation)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Es bleibt keine Zahl. Das Feld errors zeigt die App nirgends an. Die Herkunft ist über die Projektunterlagen geprüft, nicht am Original; darum wird nichts Neues daraus behauptet.
+
+### 126. Mindestweg der Zählung von vorn
+
+`src/domain/biomech/frontReps.ts`, Zeile 36 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const FRONT_MIN_DROP_PERCENT = 25`
+- **Änderung:** Behalten. Kein Text. Vor einem Anschluss an die Oberfläche neu prüfen und dann kennzeichnen.
+- **Kommentar im Code:** Ist schon als Annahme beschrieben; ergänzen: «noch nicht an die Oberfläche angeschlossen».
+- **Begründung:** Die Frontzählung ruft kein Bildschirm auf (nur Export und Prüffälle). Der Kommentar nennt die Zahl schon eine Annahme.
+- **Weitere Stellen:** src/domain/biomech/frontReps.ts:52; src/domain/biomech/index.ts:32
+- **Folgen:** Nur Kommentar. Keine Prüffälle, Daten, Schemaversion oder Sprachen betroffen.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Bestätigt: kein Bildschirm ruft die Zählung von vorn auf. Darum nicht sichtbar.
+
+### 127. Mindestzahl Bilder für einen Messwert
+
+`src/domain/biomech/measure.ts`, Zeile 33 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const MIN_FRAMES = 6 / export const MIN_COVERAGE = 0.6 / export const NOISE_K = 2.5`
+- **Änderung:** Werte behalten. Gemeinsamen Hinweis feedback.sum.ruleNote zeigen, Kommentar ergänzen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Ist die Aufnahme zu unsicher, zeigt KYDON keinen Wert. Hinweise zur Bewegung kommen meist erst nach zwei auffälligen Wiederholungen.
+- **Kommentar im Code:** Eigene Festlegung von KYDON; NOISE_K ist kein statistisches 95-%-Mass.
+- **Begründung:** Zu wenige Bilder ergeben keinen Wert. Das Rauschen geht mit Faktor 2,5 vorsichtig in die Unsicherheit ein.
+- **Weitere Stellen:** src/domain/biomech/measure.ts:151; src/domain/biomech/measure.ts:152; src/domain/biomech/measure.ts:219; src/domain/biomech/measure.ts:236; src/domain/biomech/collector.ts:23
+- **Textschlüssel:** feedback.sum.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel feedback.sum.ruleNote in 8 Sprachen, einmal in src/features/workout/feedback/SetFeedbackSummary.tsx zeigen. Ein Text für nr 40, 127, 129, 131, 154 und 156. checkLocale. Werte und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Abweichung von der Lesung a: nicht reine Technik, weil es Messwerte oder Hinweise zeigt oder verbirgt. Ein gemeinsamer Hinweis genügt.
+
+### 129. Annahmen zur Messunsicherheit
+
+`src/domain/biomech/measure.ts`, Zeile 74 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const FRONT_RATIO_LOW = 0.6 / export const SAGITTAL_TRAVEL = 0.3 / export const MIN_THIGH_IN_IMAGE = 0.5 / export const MIN_EXTENSION_DEG = 15 / const thr = Math.max(0.05 * range, 2.5 * 0.7 * hi.sigma)`
+- **Änderung:** Werte behalten (FRONT_RATIO_HIGH siehe nr 40). Gemeinsamen Hinweis feedback.sum.ruleNote zeigen, Kommentar ergänzen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Ist die Aufnahme zu unsicher, zeigt KYDON keinen Wert. Hinweise zur Bewegung kommen meist erst nach zwei auffälligen Wiederholungen.
+- **Kommentar im Code:** Eigene Annahmen von KYDON, ungeprüft (bei compute.ts 702/738/774 ergänzen).
+- **Begründung:** Mindestbedingungen und Fehlerschätzung: Im Zweifel entsteht kein Wert oder eine grössere Unsicherheit. FRONT_RATIO_LOW 0,6 liegt unter der eigenen Spanne und überschätzt die Drehung, wie beschrieben.
+- **Weitere Stellen:** src/domain/biomech/compute.ts:702; src/domain/biomech/compute.ts:738; src/domain/biomech/measure.ts:256
+- **Textschlüssel:** feedback.sum.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel feedback.sum.ruleNote in 8 Sprachen, einmal in src/features/workout/feedback/SetFeedbackSummary.tsx zeigen. Ein Text für nr 40, 127, 129, 131, 154 und 156. checkLocale. Werte und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** mittel
+- **Abweichung der Lesungen:** Abweichung von der Lesung a: nicht reine Technik, weil es Messwerte oder Hinweise zeigt oder verbirgt. Ein gemeinsamer Hinweis genügt.
+
+### 131. Gesperrte Merkmale
+
+`src/domain/biomech/release.ts`, Zeile 66 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `{ featureId: 'hand_foot_x_max', ruleId: 'deadlift', status: 'nurPruefmodus', maxDeviationPct: 56, deviationAt4mPct: -1, causes: ['depthDiff', 'lateralOffset', 'handNotBar'], conditions: COND }, / { featureId: 'bar_path_x', ruleId: 'deadlift', status: 'eingeschraenkt', maxDeviationPct: -10, deviationAt4mPct: -1, causes: ['cameraHeight', 'handNotBar'], conditions: COND },`
+- **Änderung:** Werte behalten. Gemeinsamen Hinweis feedback.sum.ruleNote zeigen, Kommentar ergänzen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Ist die Aufnahme zu unsicher, zeigt KYDON keinen Wert. Hinweise zur Bewegung kommen meist erst nach zwei auffälligen Wiederholungen.
+- **Kommentar im Code:** Eigene künstliche Messung; nie als Genauigkeit der App zeigen.
+- **Begründung:** Die Einträge sperren Merkmale nur oder schränken sie ein. Die Prozente stammen aus eigenen künstlichen Messungen und stehen nur im Prüfmodus.
+- **Weitere Stellen:** src/domain/biomech/release.ts:68; src/domain/biomech/release.ts:75; tests/biomechRelease.spec.ts; docs/r12/biomechanik.md
+- **Textschlüssel:** feedback.sum.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel feedback.sum.ruleNote in 8 Sprachen, einmal in src/features/workout/feedback/SetFeedbackSummary.tsx zeigen. Ein Text für nr 40, 127, 129, 131, 154 und 156. checkLocale. Werte und gespeicherte Daten bleiben. Zusätzliche Sperren siehe nr 40.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Abweichung von der Lesung a: nicht reine Technik, weil es Messwerte oder Hinweise zeigt oder verbirgt. Ein gemeinsamer Hinweis genügt.
+
+### 144. Unruhige Zyklen nicht zählen
+
+`src/domain/cycleStability.ts`, Zeile 24 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const STABILITY_ROM_FACTOR = 2 / export const STABILITY_SOURCE_JUMP_DEG = 12 / export const STABILITY_SOURCE_JUMP_SHARE = 0.25 / export const STABILITY_MIN_EFFICIENCY = 0.8 / export const STABILITY_MIN_REVERSALS = 2 / export const STABILITY_TURN_DEG = 6`
+- **Änderung:** Werte behalten. Der gemeinsame Hinweis aus nr 15 gilt auch hier.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Die Kamera zählt nur Bewegungen mit genug Weg, die zur Übung passen. Prüfe die Zahl und korrigiere sie, wenn nötig.
+- **Kommentar im Code:** Eigene Filterwerte von KYDON aus dem Prüfstand, keine Norm.
+- **Begründung:** Verworfen wird nur ein Zyklus, der klein und unruhig ist. Das steuert die gezeigte Zahl und ist darum nicht reine Technik.
+- **Weitere Stellen:** src/domain/repCounter.ts:651
+- **Textschlüssel:** workout.camera.ruleNote (neu); motionModel.reason.unstable
+- **Folgen:** Neuer Schlüssel workout.camera.ruleNote in 8 Sprachen (src/i18n/*.extra.json), einmal in src/features/workout/CameraCounter.tsx beim Zählstand zeigen. Ein Text für nr 15, 52, 53, 54, 55, 61, 69, 70 und 144. checkLocale. Werte, Prüffälle und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Abweichung von der Lesung a: nicht reine Technik. Der gemeinsame Hinweis genügt.
+
+### 146. Wann die geschätzte Tiefe benutzt wird
+
+`src/domain/depthReliability.ts`, Zeile 81 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const DEFAULT_DEPTH: DepthParams = { / minVisibility: 0.5, / noiseFrames: 15, / maxNoiseTrunk: 0.06, / jumpTrunk: 0.25, / swapTrunk: 0.2, / swapHoldS: 1, / boneTol: 0.25, / boneWindowS: 2, / maxTurnDegPerS: 120, / onS: 0.5, / offS: 0.5, / } /`
+- **Änderung:** Behalten. Kein Text.
+- **Kommentar im Code:** Bereits als Erkennungsparameter beschrieben; keine Ergänzung nötig.
+- **Begründung:** Reine Signalverarbeitung: entscheidet, ob die geschätzte Tiefe benutzt wird. Der Kommentar sagt schon, dass sie nicht an echten Aufnahmen geprüft ist.
+- **Folgen:** Keine.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Bestätigt als Technik: Aufruf nur über src/domain/motionPipeline.ts. Kein eigener Text.
+
+### 154. Wann und wie oft Hinweise kommen
+
+`src/domain/feedback/catalog.ts`, Zeile 34 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const CONFIRM_REPS = 2 / export const LIGHT_HOLD_S = 2 / export const CAPTURE_COOLDOWN_S = 20 / export const MIN_GAP_S = 8 / export const MAX_IN_SET = 2 / export const HINT_DISPLAY_S = 4 / export const UNCERTAIN_FACTOR = 2 / export const HISTORY_MIN_REPS = 3`
+- **Änderung:** Werte behalten. Gemeinsamen Hinweis feedback.sum.ruleNote zeigen. Im Kommentar zu MAX_IN_SET die Lernforschung als «hier nicht geprüft» markieren.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Ist die Aufnahme zu unsicher, zeigt KYDON keinen Wert. Hinweise zur Bewegung kommen meist erst nach zwei auffälligen Wiederholungen.
+- **Kommentar im Code:** Gestaltungsparameter von KYDON. Genannte Literatur nicht geprüft, keine Zahl daraus.
+- **Begründung:** Gestaltung: wie oft und wie lange Hinweise erscheinen. Wenige, bestätigte Hinweise sind die zurückhaltende Wahl.
+- **Textschlüssel:** feedback.sum.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel feedback.sum.ruleNote in 8 Sprachen, einmal in src/features/workout/feedback/SetFeedbackSummary.tsx zeigen. Ein Text für nr 40, 127, 129, 131, 154 und 156. checkLocale. Werte und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Abweichung von der Lesung a: nicht reine Technik, weil es Messwerte oder Hinweise zeigt oder verbirgt. Ein gemeinsamer Hinweis genügt.
+
+### 156. Rang der Technikhinweise
+
+`src/domain/feedback/catalog.ts`, Zeile 224 · **(b) KYDON-Regel kennzeichnen**
+
+- **Heute im Code:** `export const TECHNIQUE_PRIORITY = 25`
+- **Änderung:** Werte behalten. Gemeinsamen Hinweis feedback.sum.ruleNote zeigen, Kommentar ergänzen.
+- **Sichtbarer Text:** KYDON-Regel, nicht wissenschaftlich geprüft: Ist die Aufnahme zu unsicher, zeigt KYDON keinen Wert. Hinweise zur Bewegung kommen meist erst nach zwei auffälligen Wiederholungen.
+- **Kommentar im Code:** Reihenfolge von KYDON, keine fachliche Schwelle.
+- **Begründung:** Nur eine Reihenfolge: Messwerte gehen vor Urteilen. Sie bestimmt aber mit, welcher Hinweis im Satz erscheint. Ungeprüfte Technikhinweise sind heute in der ausgelieferten App sichtbar, gekennzeichnet als «Regel ungeprüft · Vorschau».
+- **Textschlüssel:** feedback.sum.ruleNote (neu)
+- **Folgen:** Neuer Schlüssel feedback.sum.ruleNote in 8 Sprachen, einmal in src/features/workout/feedback/SetFeedbackSummary.tsx zeigen. Ein Text für nr 40, 127, 129, 131, 154 und 156. checkLocale. Werte und gespeicherte Daten bleiben.
+- **Schutz:** gleich (kein Wert geändert)
+- **Sicherheit des Urteils:** hoch
+- **Abweichung der Lesungen:** Abweichung von der Lesung a: nicht reine Technik, weil es Messwerte oder Hinweise zeigt oder verbirgt. Ein gemeinsamer Hinweis genügt.
+
 ### 165. Laufanalyse: Erkennung der Bodenkontakte
 
-`src/domain/gait.ts:89` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/gait.ts`, Zeile 89 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z89: export const GAIT_DEFAULTS: GaitOptions = { | Z90: minVisibility: 0.3, | Z91: scoreVisibility: 0.75, | Z92: hampelShare: 0.25, | Z93: gapShare: 0.25, | Z94: flatFrom: 0.15, | Z95: flatTo: 0.55, | Z96: flatWidth: 0.2, | Z97: approachShare: 0.15,`
 - **Änderung:** Kommentar direkt über GAIT_DEFAULTS einfügen. Werte unverändert. Sichtbar: der gemeinsame Satz gait.ruleNote aus nr 167 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2039,7 +2425,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 167. Laufanalyse: Mindestbildraten
 
-`src/domain/gait.ts:924` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/gait.ts`, Zeile 924 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z924: export const GAIT_MIN_FPS = { contact: 100, strike: 100 } as const`
 - **Änderung:** 1) Neuer Schlüssel gait.ruleNote (Text siehe sichtbarer_text). Anzeigen: GaitResult.tsx als eigener kleiner Absatz direkt unter der Marke gait-unvalidated (immer sichtbar), und RunAnalysisScreen.tsx, Funktion Start, unter der Liste gait-hints. Dieser Satz gilt auch für nr 165, 168, 170, 171, 172. 2) gait.record.fpsWhy berichtigen, neu: «Kontaktzeit, Flugzeit und Fußaufsatz gibt es erst ab {{fps}} Bildern/s.» Der Teil «darunter nur die Schrittfrequenz» entfällt: laut METRIC_REQUIREMENTS (gaitProfile.ts) gibt es Winkel und Schrittzeiten ab 25 und die Kniebeugung beim Aufsatz ab 60 Bildern/s. 3) Kommentar über GAIT_MIN_FPS ersetzen (kommentar_im_code). Werte unverändert; die Kommentare in gaitProfile.ts bleiben.
@@ -2055,7 +2441,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 168. Laufanalyse: Mindestdauer, schräge Kamera, Hinweise
 
-`src/domain/gait.ts:926` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/gait.ts`, Zeile 926 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z926: export const GAIT_MIN_DURATION_S = 5 | Z928: export const GAIT_MAX_OBLIQUE = 0.25 | Z991: if (a.uncertainLegShare > 0.2) warnings.push('uncertain_legs') | Z992: if (a.swappedFrames > 0.2 * a.duration * a.frameRate) warnings.push('feet_swapped') | Z994: if ((opts.droppedShare ?? 0) > 0.05) warnings.push('dropped_frames') | Z1013: if (ct.length < 3) contactTime = { shown: false, reason: 'too_few_contacts' } | Z1031: if (ang.length < 3) footStrike = { shown: false, reason: 'too_few_contacts' }`
 - **Änderung:** 1) gait.ts: Kommentar über GAIT_MIN_DURATION_S ersetzen (kommentar_im_code). 2) RunAnalysisScreen.tsx Zeile 352: «seconds: 5» durch «seconds: GAIT_MIN_DURATION_S» ersetzen und GAIT_MIN_DURATION_S in Zeile 13 aus @/domain/gait importieren. 3) Sichtbar: der gemeinsame Satz gait.ruleNote aus nr 167 deckt diese Zahlen mit ab; keinen zweiten Text anlegen. Werte unverändert. Freiwillig: gait.warn.short und gait.error.hint nennen die 5 s fest im Text; die 5 % fehlenden Bilder stehen doppelt (gait.ts:994 und RunAnalysisScreen.tsx:248). Beides stimmt heute überein.
@@ -2071,7 +2457,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 170. Laufanalyse: ab wann ein Bild als fehlend gilt
 
-`src/domain/gaitTimebase.ts:37` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/gaitTimebase.ts`, Zeile 37 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z37: export const GAP_FACTOR = 1.5`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: Dateikopf, Abschnitt «FESTLEGUNGEN DIESER APP (technisch, nicht sportwissenschaftlich)», nennt 1,5 mit Herleitung. Sichtbar: der gemeinsame Satz gait.ruleNote aus nr 167 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2085,7 +2471,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 171. Laufanalyse: «variable Bildrate» und Zeitlupe
 
-`src/domain/gaitTimebase.ts:39` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/gaitTimebase.ts`, Zeile 39 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z39: export const VARIABLE_JITTER = 0.05 | Z41: export const SLOW_MIN_FACTOR = 1.2`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: Dateikopf «FESTLEGUNGEN DIESER APP» nennt 5 % und Faktor 1,2 mit Begründung. Sichtbar: der gemeinsame Satz gait.ruleNote aus nr 167 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2099,7 +2485,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 172. Laufanalyse: Erkennung der Filmrichtung
 
-`src/domain/gaitView.ts:38` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/gaitView.ts`, Zeile 38 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z38: export const FRONTAL_SHOULDER_RATIO = 0.65 | Z39: export const CROSSES_LEGS = 1 | Z40: export const APPROACH_SCALE = 0.15`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: Dateikopf «FESTLEGUNGEN (technisch, an echten Videos noch zu prüfen, Stufe 3)» nennt alle drei. Sichtbar: der gemeinsame Satz gait.ruleNote aus nr 167 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2113,7 +2499,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 180. Sprunganalyse: Mindestbildrate
 
-`src/domain/jump.ts:66` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/jump.ts`, Zeile 66 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z66: export const JUMP_MIN_FPS = 100`
 - **Änderung:** 1) Kommentar über JUMP_MIN_FPS ersetzen (kommentar_im_code). Wert 100 bleibt. 2) Neuer Schlüssel jump.ruleNote (Text siehe sichtbarer_text). Anzeigen: JumpResult.tsx im Bereich jump-timing als letzter kleiner Absatz (immer sichtbar), und JumpAnalysisScreen.tsx im Bereich jump-setup unter der Liste. Er gilt auch für nr 183 und 185. 3) docs/r12/sprungdiagnostik.md Zeile 61 und 84: «120–240 B/s» genau zuordnen: 120 Hz Balsalobre-Fernández 2015, 240 Bilder/s Haynes 2019 (iPhone 6), Gallardo-Fuentes 2016 Bildrate nicht nachgelesen. 4) docs/workout-player-vorschlaege.md Zeile 136: «bei 240 Hz (Balsalobre-Fernández 2015 …)» ist falsch; diese Arbeit nahm mit 120 Hz auf.
@@ -2129,7 +2515,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 183. Sprunganalyse: Stand, Flug und Aufnahmehinweise
 
-`src/domain/jump.ts:83` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/jump.ts`, Zeile 83 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z83: const VIS = 0.5 | Z85: const STILL_S = 0.3 | Z87: const STILL_REL = 0.025 | Z401: if (poseShare < 0.3) return { ...base, signals: null, signalsIssue: 'no_person' } | Z423: const tol = (input.test === 'slj' ? 0.15 : 0.06) * legPx | Z428: const p98 = lowSorted.length ? lowSorted[Math.floor(0.98 * (lowSorted.length - 1))] : NaN | Z482: const thrPx = Math.max(3 * noisePx, 0.01 * legPx, 1) | Z751: const minPeak = Math.max(2 * sig.thrPx, 0.03 * sig.legPx) | Z761: if (peak < minPeak || dur < 0.06) { | Z788: if (!before.length || Math.max(...before.map((k) => sig.h[k])) < 0.08 * sig.legPx) return { ok: false, reason: 'dj_no_drop' } | Z289: const irregular = steps.length && finite(stepFile) ? steps.filter((d) => Math.abs(d - stepFile) > 0.25 * stepFile).length / steps.length : 0 | Z1111: if (clip.timing.irregular > 0.1) warnings.add('irregular_frames') | Z1112: if (sig && sig.poseShare < 0.8) warnings.add('pose_gaps')`
 - **Änderung:** Sammelkommentar direkt über «const VIS» einfügen. Werte unverändert. Sichtbar: der gemeinsame Satz jump.ruleNote aus nr 180 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2145,7 +2531,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 185. Sprunganalyse: Landung gebeugt, Gegenbewegung, Halten
 
-`src/domain/jump.ts:98` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/jump.ts`, Zeile 98 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z98: const LANDING_DROP_REL = 0.03 | Z100: const SJ_DIP_REL = 0.03 | Z102: const SJ_HOLD_S = 0.5`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: jede der drei Konstanten ist mit «Gesetzt» bzw. «Erkennungsparameter, keine Norm» bezeichnet. Die Warnungen nennen die Zahlen nicht; der Verweis auf Linthorne in jump.warn.landing_flexed stützt nur die Richtung des Fehlers (hier nicht nachgeprüft). Sichtbar: der gemeinsame Satz jump.ruleNote aus nr 180 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2160,7 +2546,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 191. Kamerazähler: wann eine Wiederholung nicht bewertbar ist
 
-`src/domain/motionModels/evaluate.ts:26` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/motionModels/evaluate.ts`, Zeile 26 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z26: export const MIN_CYCLE_FRAMES = 4 | Z34: export const MIN_MEAN_VISIBILITY = 0.6 | Z42: export const VIEW_CONFLICT_SHARE = 0.6 | Z52: export const AFTER_WINDOW_S = 1 | Z58: export const DROP_PER_KNEE_MIN_DEG = 20 | Z87: export const ONE_HAND_SHARE = 0.5`
 - **Änderung:** Code: nichts zu tun, jede Konstante ist als Verarbeitungsgrenze oder Erkennungsparameter begründet. Neuer Schlüssel feedback.sum.ruleNote (Text siehe sichtbarer_text). Anzeigen: SetFeedbackSummary.tsx als kleiner Absatz direkt unter feedback-summary-count, immer sichtbar (auch gezählte Wiederholungen beruhen auf diesen Grenzen). Das Livebild bleibt unverändert; dort steht schon «Schätzung». Der Satz gilt auch für nr 193, 194, 196 bis 199, 215 bis 218 und 220.
@@ -2175,7 +2561,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 192. Kamerazähler: extremstes Einzelbild weglassen
 
-`src/domain/motionModels/evaluate.ts:60` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/motionModels/evaluate.ts`, Zeile 60 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z60: const ROBUST_FROM = 8 | Z146: const robustMin = (e: Extremes) => (e.n >= ROBUST_FROM ? e.lo2 : e.lo1)`
 - **Änderung:** Kommentar über ROBUST_FROM ersetzen. Wert 8 bleibt.
@@ -2189,7 +2575,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 193. Kamerazähler: «Erkennung unsicher»
 
-`src/domain/motionModels/evaluate.ts:74` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/motionModels/evaluate.ts`, Zeile 74 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z74: export const UNCERTAIN_VISIBILITY = 0.75`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: Kommentar «Verarbeitungsgrenzen, nicht an Aufnahmen vermessen» mit Begründung. Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2203,7 +2589,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 194. Kamerazähler: was als knapp verfehlt gilt
 
-`src/domain/motionModels/evaluate.ts:75` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/motionModels/evaluate.ts`, Zeile 75 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z75: const UNCERTAIN_DEG = 5 | Z76: const UNCERTAIN_REL = 0.05`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: derselbe Kommentarblock nennt 5° bzw. 0,05 oder 5 % als nicht vermessene Verarbeitungsgrenzen. Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2217,7 +2603,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 196. Kamerazähler: Merkmale der Übungen
 
-`src/domain/motionModels/models.ts:115` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/motionModels/models.ts`, Zeile 115 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z115: const HANDS_BELOW_HEAD: MotionRequirement = { | Z221: const STEP_STANCE: MotionRequirement = { | Z243: const SHOULDERS_STILL: MotionRequirement = { | Z254: const HANDS_FIXED: MotionRequirement = { | Z318: const RACK_LOW = -0.4 | Z319: const RACK_HIGH = 0.5`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: Dateikopf: «SCHWELLEN: Erkennungsparameter oder Teil einer Merkmalsdefinition … Keine Idealwinkel, keine Normen, keine Technikurteile»; jedes Merkmal hat basis und why. Die why-Texte werden in der Oberfläche nicht angezeigt. Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2230,7 +2616,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 197. Kamerazähler: Ansicht mit Tiefe
 
-`src/domain/motionModels/signals.ts:178` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/motionModels/signals.ts`, Zeile 178 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z178: export const VIEW_DEPTH_FRONT_MAX_DEG = 25 | Z179: export const VIEW_DEPTH_SIDE_MIN_DEG = 65`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: Kommentar «Erkennungsparameter», Herleitung und Hinweis, dass erst reale Aufnahmen das Rauschen zeigen. Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2244,7 +2630,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 198. Kamerazähler: Bezugslängen für die Ansicht
 
-`src/domain/motionModels/signals.ts:206` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/motionModels/signals.ts`, Zeile 206 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z206: export const VIEW_SHOULDER_FRONT = 0.94 | Z207: export const VIEW_HIP_FRONT = 0.42 | Z208: export const VIEW_FOOT_SIDE = 0.5`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: Kommentar: Mediane am eigenen Prüfstand (Bildgeometrie am Generator), an realen Aufnahmen nicht geprüft (Stufe 3). Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2258,7 +2644,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 199. Kamerazähler: Ansicht ohne Tiefe
 
-`src/domain/motionModels/signals.ts:209` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/motionModels/signals.ts`, Zeile 209 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z209: export const VIEW_SEGMENTS_FRONT_MAX_DEG = 38 | Z210: export const VIEW_SEGMENTS_SIDE_MIN_DEG = 62`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: derselbe Kommentarblock begründet 38° und 62° aus den Verteilungen des eigenen Prüfstands, als nicht an realen Aufnahmen geprüft bezeichnet. Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2272,7 +2658,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 200. Vergleich mit früheren Sätzen: höchstens 12
 
-`src/domain/motionRecord.ts:652` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/motionRecord.ts`, Zeile 652 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z652: export const PAST_SETS_MAX = 12`
 - **Änderung:** 1) Kommentar über PAST_SETS_MAX ersetzen. Wert 12 bleibt. 2) Neuer Schlüssel feedback.sum.pastSetsNote (Text siehe sichtbarer_text, n = PAST_SETS_MAX). Anzeigen: SetFeedbackSummary.tsx im Bereich feedback-summary-history unter der Liste, nur wenn history.sets > 0.
@@ -2288,7 +2674,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 215. Kamerazähler: ab wann ein Körperpunkt erkannt ist
 
-`src/domain/repCounter.ts:91` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/repCounter.ts`, Zeile 91 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z91: export const MIN_VISIBILITY = 0.5`
 - **Änderung:** Nur in repCounter.ts den Kommentar über MIN_VISIBILITY ergänzen. Die anderen Stellen verweisen auf den Zähler; skeleton/quality.ts sagt schon «Erkennungsparameter … nicht vermessen». Werte unverändert. Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2303,7 +2689,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 216. Kamerazähler: Ansicht von vorn
 
-`src/domain/repCounter.ts:312` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/repCounter.ts`, Zeile 312 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z312: export const VIEW_FRONT_MIN = 0.5`
 - **Änderung:** repCounter.ts: Kommentar über VIEW_FRONT_MIN und VIEW_SIDE_MAX ersetzen (ein Kommentar für nr 216 und 217). Werte unverändert; sie stehen gleich in signals.ts. Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2318,7 +2704,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 217. Kamerazähler: Ansicht von der Seite
 
-`src/domain/repCounter.ts:313` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/repCounter.ts`, Zeile 313 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z313: export const VIEW_SIDE_MAX = 0.3`
 - **Änderung:** repCounter.ts: Kommentar über VIEW_FRONT_MIN und VIEW_SIDE_MAX ersetzen (ein Kommentar für nr 216 und 217). Werte unverändert; sie stehen gleich in signals.ts. Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2333,7 +2719,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 218. Kamerazähler: Lücken, Toleranz, Seitenwahl
 
-`src/domain/repCounter.ts:605` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/repCounter.ts`, Zeile 605 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z605: const TOP_TOLERANCE_DEG = 3 | Z602: export const MAX_TIMED_GAP_S = 2 * DEFAULT_STREAM.halfWidthS | Z586: const RISE_MEDIAN_N = 3 | Z908: export const SIDE_SWITCH_VIS = 0.2`
 - **Änderung:** Nur den Kommentar über TOP_TOLERANCE_DEG ergänzen. Die drei anderen sind schon als Verarbeitungsgrenze bzw. Erkennungsparameter begründet. Werte unverändert. Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2348,7 +2734,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 220. Kamerazähler: Zeit bis zum Seitenwechsel
 
-`src/domain/repCounter.ts:909` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/repCounter.ts`, Zeile 909 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z909: export const SIDE_SWITCH_S = 0.5`
 - **Änderung:** Code: nichts zu tun, die Kennzeichnung steht schon dort. Beleg: Kommentar «Erkennungsparameter … Nicht an Aufnahmen vermessen». Sichtbar: der gemeinsame Satz feedback.sum.ruleNote aus nr 191 deckt diese Zahl mit ab; keinen zweiten Text anlegen.
@@ -2362,7 +2748,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 228. Skelett: Glättung und Ausreisser
 
-`src/domain/skeleton/filter.ts:99` · **schon erledigt**
+`src/domain/skeleton/filter.ts`, Zeile 99 · **schon erledigt**
 
 - **Heute im Code:** `Z99: export const DEFAULT_FILTER: Record<FilterClass, OneEuroParams> = {`
 - **Änderung:** Nichts zu tun. Beleg: filter.ts, sides.ts, identity.ts, tracker.ts, segments.ts und plausibility.ts bezeichnen die Werte als Erkennungsparameter (synthetisch geprüft, keine Norm). Selbst geprüft: Hinweis steht im Dateikopf oder am Feld von filter.ts, sides.ts, identity.ts, tracker.ts, segments.ts, plausibility.ts und quality.ts.
@@ -2374,7 +2760,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 230. Kamerazähler: Live-Glättung
 
-`src/domain/smoothing.ts:124` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/smoothing.ts`, Zeile 124 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `Z124: export const DEFAULT_STREAM: StreamOptions = { halfWidthS: 0.12, k: 3.5, order: 2 }`
 - **Änderung:** Kommentar direkt über DEFAULT_STREAM einfügen. Werte unverändert.
@@ -2390,7 +2776,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 49. HRV-Messung: Zusage «ab einer Minute verlässlich»
 
-`src/domain/hrv.ts:39` · **(c) streichen**
+`src/domain/hrv.ts`, Zeile 39 · **(c) streichen**
 
 - **Heute im Code:** `export const HRV_SETTLE_S = 30`
 - **Änderung:** Werte lassen. 1) hrv.method in allen 8 Sprachen: den Halbsatz «, ab einer Minute verlässlich (Esco & Flatt 2014)» streichen und den sichtbaren Text am Ende anfügen. 2) hrv.ts Kopfkommentar Zeilen 15–16: «und lässt sich schon aus einer Minute verlässlich bestimmen (Esco & Flatt 2014)» streichen. 3) formulaRegistry.ts:213: «; Esco & Flatt (2014)» streichen (steht im Bericht als Quelle). 4) Kommentar an HRV_SETTLE_S.
@@ -2406,23 +2792,23 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 65. Sinclair-Punkte: Einzelübung statt Zweikampf, Faktoren 2021–2024
 
-`src/lib/metrics/strength.ts:66` · **(c) streichen**
+`src/lib/metrics/strength.ts`, Zeile 66 · **(c) streichen**
 
 - **Heute im Code:** `cycle: '2021-2024',`
 - **Änderung:** SOFORT, ohne Entscheid (keine Rechnung, keine gespeicherten Werte): 1) metrics.sinclair_points in allen 8 Sprachen von «Sinclair-Punkte» auf den sichtbaren Text ändern. Dieser eine Schlüssel beschriftet die Zahl im Testlauf, im Ergebnis, im Sportmodul und im Bericht. 2) formulaRegistry.ts:217–221, source bleibt published. formula: «Geschätztes 1RM der Einzelübung × 10^(A · (log10(Körpermasse / b))²) unter b, sonst × 1; A und b 2021–2024, bei Frauen b = 153,655 aus 2017–2020 (Abweichung unter 0,1 %)». reference: «Tabellen der Alberta Weightlifting Association und BC Weightlifting (Zweitquellen; IWF-Dokument nicht eingesehen)». note: «Die Formel ist für den Zweikampf gedacht. Hier steht eine geschätzte Einzelübung; nicht mit offiziellen Sinclair-Punkten vergleichen. Für 2025–2028 gibt es neue Tabellen, die App rechnet noch mit 2021–2024.» 3) Kommentar in strength.ts. NACH ENTSCHEID (Empfehlung: entfernen): sinclair_points aus derivedMetrics (testCatalog.ts:303, testCatalogAdditions.ts:290) und sportModules.ts:91 nehmen; Zweig in derive.ts:85–93, SINCLAIR_COEFFICIENTS, sinclairCoefficient und sinclairPoints löschen. Alte result.metrics nicht löschen. Der Registereintrag und die Beschriftung bleiben, weil der Bericht alte Werte über die Schlüssel in result.metrics findet.
 - **Sichtbarer Text:** Sinclair-Schätzung (Einzelübung, Faktoren 2021–2024)
 - **Kommentar im Code:** // Zyklus 2021–2024, nur aus Zweitquellen belegt. Gedacht für den Zweikampf; hier auf ein geschätztes 1RM angewendet. Ersatz oder Entfernen: Betreiberentscheid (docs/offen.md).
 - **Begründung:** Die App rechnet aus einem geschätzten 1RM einer einzelnen Übung, auch beim Umsetzen ohne Ausstossen. Die Formel ist für das Zweikampf-Total gemacht, und der Zyklus ist abgelaufen. Beschriftet ist die Zahl heute wie ein offizieller Wert. Die neuen Tabellen 2025–2028 sind lesbar, aber nur aus zweiter Hand und ohne Lizenzangabe; darum kein a.
-- **Weitere Stellen:** src/lib/metrics/derive.ts:85; src/lib/metrics/strength.ts:71; src/lib/metrics/strength.ts:83; src/data/testCatalog.ts:303; src/data/testCatalogAdditions.ts:290; src/data/sportModules.ts:91; src/domain/formulaRegistry.ts:217; src/features/diagnostics/ResultScreen.tsx:136; src/features/tests/TestRunScreen.tsx:452; src/features/sport/SportModuleScreen.tsx:184; src/features/report/ReportScreen.tsx:686; src/lib/resultView.ts:15; src/lib/format.ts:212; tests/sportwissenschaft.spec.ts:187; tests/sportwissenschaft.spec.ts:305; docs/r11/sportwissenschaft.md:91; docs/offen.md:39
+- **Weitere Stellen:** src/lib/metrics/derive.ts:85; src/lib/metrics/strength.ts:71; src/lib/metrics/strength.ts:83; src/data/testCatalog.ts:303; src/data/testCatalogAdditions.ts:290; src/data/sportModules.ts:91; src/domain/formulaRegistry.ts:217; src/features/diagnostics/ResultScreen.tsx:136; src/features/tests/TestRunScreen.tsx:452; src/features/sport/SportModuleScreen.tsx:184; src/features/report/ReportScreen.tsx:686; src/lib/resultView.ts:15; src/lib/format.ts:212; tests/sportwissenschaft.spec.ts:187; tests/sportwissenschaft.spec.ts:305; docs/r11/sportwissenschaft.md:91; docs/offen.md:42
 - **Textschlüssel:** metrics.sinclair_points
-- **Folgen:** Sofortteil: 8 Sprachdateien, checkLocale; tests/sportwissenschaft.spec.ts:305 bleibt grün. Bei Entfernen: tests/sportwissenschaft.spec.ts:187–201 anpassen; DERIVE_VERSION +1; keine Schemaversion; docs/offen.md:39 nachführen.
+- **Folgen:** Sofortteil: 8 Sprachdateien, checkLocale; tests/sportwissenschaft.spec.ts:305 bleibt grün. Bei Entfernen: tests/sportwissenschaft.spec.ts:187–201 anpassen; DERIVE_VERSION +1; keine Schemaversion; docs/offen.md:42 nachführen.
 - **Schutz:** gleich (keine Schutzfunktion)
 - **Sicherheit des Urteils:** hoch
 - **Abweichung der Lesungen:** Lesung a: ganz entfernen, vorher nichts. Hier getrennt: ehrliche Beschriftung sofort, Entfernen nach Entscheid. metricMeaning.sinclair_points ist keine Lösung: Der Text erscheint bei diesen Tests nie, weil one_rm_kg zuerst kommt (ResultScreen.tsx:265).
 
 ### 66. Sinclair bei Frauen: b aus dem falschen Zyklus
 
-`src/lib/metrics/strength.ts:68` · **(c) streichen**
+`src/lib/metrics/strength.ts`, Zeile 68 · **(c) streichen**
 
 - **Heute im Code:** `female: { a: 0.787004341, b: 153.655 },`
 - **Änderung:** SOFORT: Rechnung nicht ändern. Die Aussage «Zyklus 2021–2024» für Frauen fällt weg: Kommentar an strength.ts:68 und Registertext aus nr 65 setzen; docs/r11/sportwissenschaft.md:93–95 (K4) berichtigen. NACH ENTSCHEID zu nr 65: Beim Entfernen erledigt. Bleibt Sinclair mit 2021–2024, dann b auf 153.757 setzen (Zweitquelle), Prüffall tests/sportwissenschaft.spec.ts:195–196 auf 1,353466, DERIVE_VERSION +1.
@@ -2437,7 +2823,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 117. Belastbarkeit des Profils und Ausgewogenheit
 
-`src/domain/analytics.ts:331` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/analytics.ts`, Zeile 331 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const RECENCY_FULL_DAYS = 90`
 - **Änderung:** Werte lassen. 1) Kommentar analytics.ts:330 «(Monate)» berichtigen. 2) Den sichtbaren Text an analysis.confidenceFormula und report.methodConfidence anfügen (Zahlen sind RECENCY_FULL_DAYS und RECENCY_ZERO_DAYS). 3) analysis.balanceHint ersetzen durch «KYDON-Regel, nicht wissenschaftlich geprüft: 100 minus Abstand zwischen stärkster und schwächster gemessener Achse.»
@@ -2453,7 +2839,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 134. Trainer: Hinweis «Datenlage dünn»
 
-`src/domain/coach.ts:62` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/coach.ts`, Zeile 62 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const THIN_DATA_CONFIDENCE = 60`
 - **Änderung:** 60 und 250 lassen. coach.ts:133: «Datenlage dünn» auch setzen, wenn nur eine gewertete Messung vorliegt: if (confidence < THIN_DATA_CONFIDENCE || data.results.filter((r) => r.score != null).length < 2). Kommentar Zeilen 52–61 berichtigen. Sichtbaren Text an coachDash.method anfügen. MAX_BULK_NAMES ist Technik.
@@ -2469,7 +2855,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 135. Wirksamkeitsnachweis: Fenster zwölf Monate
 
-`src/domain/coachProof.ts:91` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/coachProof.ts`, Zeile 91 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const PROOF_WINDOW_DAYS = 365`
 - **Änderung:** Behalten, nur Kommentar. Das Fenster steht schon sichtbar da (von–bis).
@@ -2484,7 +2870,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 137. Trainer heute: Umfang der Übersicht
 
-`src/domain/coachToday.ts:92` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/coachToday.ts`, Zeile 92 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const PRIORITY_LIMIT = 3`
 - **Änderung:** Behalten, nur Kommentar.
@@ -2499,7 +2885,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 142. Kennzahlen aus zwei Tests: höchstens 30 Tage Abstand
 
-`src/domain/combinedMetrics.ts:23` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/combinedMetrics.ts`, Zeile 23 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const MAX_DAYS_APART = 30`
 - **Änderung:** Wert lassen. Sichtbaren Text an sportModule.combinedNote anfügen.
@@ -2515,7 +2901,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 147. Entwicklung: zwölf Wochen in der Anzeige
 
-`src/domain/development.ts:36` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/development.ts`, Zeile 36 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const DEVELOPMENT_WEEKS = 12`
 - **Änderung:** Behalten, nur Kommentar. Die Zahl steht schon sichtbar im Titel.
@@ -2530,7 +2916,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 148. Geräteprüfung: mindestens 20 Zyklen
 
-`src/domain/deviceProtocol.ts:71` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/deviceProtocol.ts`, Zeile 71 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const MIN_CYCLES = 20`
 - **Änderung:** Behalten, nur Kommentar.
@@ -2544,7 +2930,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 149. Reihenfolge der vorgeschlagenen Starttests
 
-`src/domain/diagnosticProfile.ts:94` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/diagnosticProfile.ts`, Zeile 94 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `score += 3`
 - **Änderung:** Behalten, nur Kommentar.
@@ -2558,7 +2944,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 173. Vergleich: Hinweis bei grossem Zeitabstand
 
-`src/domain/groupCompare.ts:27` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/groupCompare.ts`, Zeile 27 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const COMPARABLE_WINDOW_DAYS = 180`
 - **Änderung:** Wert lassen, sichtbaren Text an compare.gaps.age_spread anhängen.
@@ -2574,7 +2960,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 177. Hinweise: Angabe «gute Belastbarkeit»
 
-`src/domain/insightEngine.ts:154` · **(c) streichen**
+`src/domain/insightEngine.ts`, Zeile 154 · **(c) streichen**
 
 - **Heute im Code:** `confidence: r.evidence === 'strong' ? 0.9 : r.evidence === 'moderate' ? 0.6 : 0.3,`
 - **Änderung:** 1) InsightCard.tsx:62 löschen; der Satz «Warum jetzt» bleibt. Das gilt für alle Hinweisregeln und erledigt damit auch die Anzeige aus nr 153 (B1) und den InsightCard-Teil von nr 50 (B2). 2) insightEngine.ts: ungenutztes Feld confidenceLabel (Zeilen 11, 127, 580) entfernen. confidence und cooldownDays bleiben für Rangfolge und Wiederholsperre. 3) Kommentar Zeile 86 ersetzen. Die Schlüssel metric.confidence.* bleiben für MetricMeta; ihr neuer Wortlaut «Datenmenge: hoch / mittel / gering» kommt aus nr 190 (B2).
@@ -2589,7 +2975,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 179. Hinweis «Tagebuch lückenhaft» unter 50 %
 
-`src/domain/insightEngine.ts:436` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/insightEngine.ts`, Zeile 436 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `if (pct >= 50) return []`
 - **Änderung:** Werte lassen. hints.rule.data_incomplete.body durch den sichtbaren Text ersetzen; «Unter der Hälfte lassen sich Verläufe kaum lesen» entfällt. Gleiche Änderung wie nr 140 (A4), nur einmal ausführen.
@@ -2605,7 +2991,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 201. Wiederholung eines Tests nach 42 Tagen
 
-`src/domain/nextTest.ts:69` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/nextTest.ts`, Zeile 69 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const DEFAULT_RETEST_DAYS = 42`
 - **Änderung:** Werte lassen. In reminders.intervalsHint den Satz «Ohne Angabe gilt die Vorgabe von {{days}} Tagen.» durch den sichtbaren Text ersetzen. Gewichte nur im Kommentar kennzeichnen.
@@ -2621,7 +3007,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 210. Reaktionstest: zu früh und ausgelassen
 
-`src/domain/reactionTime.ts:43` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/reactionTime.ts`, Zeile 43 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const ANTICIPATION_MS = 100`
 - **Änderung:** Werte lassen, sichtbaren Text an reaction.noNorms anhängen.
@@ -2636,7 +3022,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 212. Reaktionstest: ab wann es ein Ergebnis gibt
 
-`src/domain/reactionTime.ts:55` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/reactionTime.ts`, Zeile 55 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const MIN_VALID_SHARE = 0.5`
 - **Änderung:** Werte lassen. Sichtbaren Text an reaction.tooFew anfügen. reaction.aborted nennt die Zahl der Fehlstarts schon. rts >= 3 und ±5 % sind Technik: nur Kommentar.
@@ -2652,7 +3038,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 222. Laufprognose: welche Läufe zählen
 
-`src/domain/runMetrics.ts:120` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/runMetrics.ts`, Zeile 120 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `const pool = acts.filter((a) => diffDays(today, a.day) >= 0 && diffDays(today, a.day) < 365 && a.distanceM != null && a.distanceM >= 4900)`
 - **Änderung:** Werte lassen. Sichtbaren Text an runs.dash.pred.note anfügen. Übrige Fenster nur im Kommentar. Die Zählung «mindestens drei Läufe» regelt nr 13, das lockere Tempo nr 224 (beide A2).
@@ -2668,7 +3054,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 231. Ungenutzte Sammelwerte: Griff, Ermüdung, Laufökonomie
 
-`src/domain/sportScores.ts:70` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/sportScores.ts`, Zeile 70 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `gripRelative: { low: 0.4, high: 1.0 },`
 - **Änderung:** Behalten, nicht anzeigen. Kommentar ergänzen. (Kein Aufrufer in src; nur Prüffälle.)
@@ -2682,7 +3068,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 232. Kampfindex: Kommentar «sehr gut» bis «Weltklasse»
 
-`src/domain/sportScores.ts:74` · **(c) streichen**
+`src/domain/sportScores.ts`, Zeile 74 · **(c) streichen**
 
 - **Heute im Code:** `fightIndex: { low: 16, high: 8 },`
 - **Änderung:** Kommentar «16 (sehr gut) bis 8 (Weltklasse)» streichen und durch den Kommentarvorschlag ersetzen. Zahlen lassen, solange nichts angezeigt wird.
@@ -2696,7 +3082,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 234. Normalverteilung: falscher Name im Kommentar
 
-`src/domain/targetValue.ts:37` · **(c) streichen**
+`src/domain/targetValue.ts`, Zeile 37 · **(c) streichen**
 
 - **Heute im Code:** `* Näherung nach Beasley-Springer-Moro in der einfachen Form; die Genauigkeit`
 - **Änderung:** Kommentar targetValue.ts:35–41 ersetzen: Es entfallen «Beasley-Springer-Moro» und «rund 4·10⁻⁴». Rechnung bleibt.
@@ -2710,7 +3096,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 238. Geschätztes 1RM mit Reserve-Wiederholungen
 
-`src/domain/training.ts:62` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/training.ts`, Zeile 62 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `return load * (1 + effort / 30)`
 - **Änderung:** Formel lassen. Sichtbaren Text einmal an training.best.why anfügen; der zweite Satz gehört zu nr 239. Kommentar an training.ts:62.
@@ -2726,7 +3112,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 239. Blockvergleich: Fenster 4 Wochen
 
-`src/domain/training.ts:179` · **(b) KYDON-Regel kennzeichnen**
+`src/domain/training.ts`, Zeile 179 · **(b) KYDON-Regel kennzeichnen**
 
 - **Heute im Code:** `export const BLOCK_DAYS = 28`
 - **Änderung:** Fenster lassen, nur Kommentar. Der sichtbare Text steht gemeinsam mit nr 238 an training.best.why und wird nur einmal eingefügt. Mindestzahl des früheren Blocks (dann 4 Trainingstage) und die 1-%-Grenze regelt nr 14 (B1); darum hier keine Mindestzahl nennen.
@@ -2742,7 +3128,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 ### 244. Ungenutztes zweites Zonensystem
 
-`src/lib/metrics/endurance.ts:147` · **(c) streichen**
+`src/lib/metrics/endurance.ts`, Zeile 147 · **(c) streichen**
 
 - **Heute im Code:** `export const TRAINING_ZONES = [`
 - **Änderung:** endurance.ts:142–161 löschen: TRAINING_ZONES, trainingZonesFromThresholdHr und den Kommentar darüber. Die Zonen in runMetrics.ts:195 bleiben die einzigen.
@@ -2757,7 +3143,7 @@ Bis dahin gilt jeweils der Vorschlag unten; er ist ohne Antwort umsetzbar.
 
 Beim Prüfen aufgefallen, nicht im Einzelnen entschieden. Gleiches Vorgehen wie bei den genannten Nummern.
 
-- «Belastbarkeit» steht auch in `summaryLine`, `methodConfidence`, `confidence` (Zeilen 297, 945, 979) und `overallNote` (Zeile 6908) von `src/i18n/de.extra.json`: wie Nr. 190 auf «Datenmenge» oder «Datenlage» prüfen.
+- «Belastbarkeit» steht auch in `summaryLine`, `methodConfidence`, `confidence` (Zeilen 297, 945, 979) und `overallNote` (`src/i18n/de.extra.json:7043`): wie Nr. 190 auf «Datenmenge» oder «Datenlage» prüfen.
 - Begründungen in `src/data/sportProfiles.ts` (zum Beispiel «aussagekräftigere Form» bei Klimmzügen, «begrenzende Grösse» beim OCR-Griff) und `profileAxes.ts:147/174` («am Berg entscheidet»): wie Nr. 23.
 - Die Läufe-Übersicht (`RunsDashboard`) zeigt Marathonprognosen ohne den Hinweis aus Nr. 77.
 - Von vorn oder hinten gefilmt fehlt der Hinweis «kürzer als 5 s» ganz (Nr. 168).
