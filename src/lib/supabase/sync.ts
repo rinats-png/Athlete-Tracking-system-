@@ -143,7 +143,9 @@ export async function syncOnce(
     // des Laufs gelöscht wird, gehört erst zum nächsten.
     const current = typeof store === 'function' ? store() : store
     const marks = readSyncState().deletedEntries
-    return syncUnlocked(current, marks, onPull, onSeries, onPoolSwitch ?? (() => current), onRemoteDelete)
+    // 1 ms Luft: ein Eintrag aus derselben Millisekunde soll nicht durchfallen.
+    const readAt = new Date(Date.now() - 1).toISOString()
+    return syncUnlocked(current, { marks, readAt }, onPull, onSeries, onPoolSwitch ?? (() => current), onRemoteDelete)
   })
 }
 
@@ -165,7 +167,7 @@ function stillOpen<T>(now: Record<string, T>, atStart: Record<string, T>, left: 
 
 async function syncUnlocked(
   initialStore: StoredData,
-  marksAtStart: SyncState['deletedEntries'],
+  { marks: marksAtStart, readAt }: { marks: SyncState['deletedEntries']; readAt: string },
   onPull: (athletes: StoredAthlete[]) => void,
   onSeries: (rows: SeriesRow[]) => number,
   onPoolSwitch: () => StoredData,
@@ -429,7 +431,9 @@ async function syncUnlocked(
     // eben geholte Einträge gleich wieder hochgeschrieben.
     const merged = mergeSeries(athlete, foreign).athlete
     // Ohne Serverzeilen: Grabsteine kommen aus den Vormerkungen (oben).
-    const plan = planSeriesPush(shape(merged), [], rewriteSeries ? null : state.seriesSyncedAt, device)
+    // Stände ohne `seriesPushedAt` (vor der Marke) schieben einmal alles hoch
+    // und holen damit auch nach, was bisher durchgefallen ist.
+    const plan = planSeriesPush(shape(merged), [], rewriteSeries ? null : state.seriesPushedAt, device)
     for (let i = 0; i < plan.upserts.length; i += 200) {
       const batch = plan.upserts.slice(i, i + 200).map((r) => ({ owner_id: uid, ...r, deleted_at: null }))
       const { error } = await supabase.from('athlete_series').upsert(batch, { onConflict: 'owner_id,athlete_id,kind,entry_id' })
@@ -451,7 +455,7 @@ async function syncUnlocked(
     .maybeSingle()
   const seriesSyncedAt = newest?.updated_at ?? newestServerTime ?? state.seriesSyncedAt
 
-  writeSyncState({ seen, lastSyncedAt: new Date().toISOString(), seriesSyncedAt, conflicts, pool: uid, ...openMarks() })
+  writeSyncState({ seen, lastSyncedAt: new Date().toISOString(), seriesSyncedAt, seriesPushedAt: readAt, conflicts, pool: uid, ...openMarks() })
   writeSensitiveMode(sensitiveMode)
   return { ok: conflicts.length === 0, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: null, poolSwitched }
 }
