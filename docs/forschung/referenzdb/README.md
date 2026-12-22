@@ -24,18 +24,18 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 ## Stand
 
 <!-- zaehler:anfang -->
-166 Einträge, davon 52 aus der übergebenen Projektliste und 114 eigene Funde. 77 Quellen wurden geladen.
+162 Einträge, davon 52 aus der übergebenen Projektliste und 110 eigene Funde. 74 Quellen wurden geladen.
 
 | Entscheidung | Einträge |
 |---|---|
 | verwendet | 1 |
 | wartet auf den Betreiber | 13 |
-| offen | 10 |
-| geladen, nicht verwendet | 56 |
+| offen | 9 |
+| geladen, nicht verwendet | 55 |
 | lizenzbedingt ausgeschlossen | 15 |
-| fachlich ausgeschlossen | 32 |
+| fachlich ausgeschlossen | 31 |
 | enthält keine Leistungsdaten | 17 |
-| nicht erreichbar | 22 |
+| nicht erreichbar | 21 |
 
 | Wertedatei | Art | Gruppen | mit Median | mit Quartilen | mit P10 und P90 | übergeben | Tests | geprüft |
 |---|---|---|---|---|---|---|---|---|
@@ -126,7 +126,6 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | – | [Fitness in Flux: A 50-Year Chronicle of the Steady Decline in Physical Fitness of College Students](https://figshare.com/articles/dataset/_/25139216) | CC0-1.0 | geladen, nicht verwendet | Gerechnet: 18 bis 24 Jahre, gelaufen, ab 2010. Für die Übergabe vorgesehen sind nur die Männer (1056 Messungen). Die Frauen (1112) sind zurückgestellt: Ohne Altersbedingung weicht der Median um 2,1 % ab, Grenze 2 %. Einzelne Personen können mehrfach vorkommen. Die unabhängige Prüfung steht aus. |
 | – | [DATADOI re-318](https://doi.org/10.23673/re-318) | CC-BY-ND-4.0 | lizenzbedingt ausgeschlossen | Keine Bearbeitungen erlaubt; Perzentile wären eine. Nicht geladen. |
 | – | [Fitnesstest von 8772 Studierenden, Jiangxi](https://doi.org/10.5061/dryad.qbzkh18sd) | CC0-1.0 | nicht erreichbar | Abruf wiederholt mit 403 abgelehnt. Gleiche Stichprobengrösse (2404 m, 6368 w) wie die PLOS-Zusatzdatei 10.1371/journal.pone.0308483.s002; dort ist der Ausdauerlauf nur als Punktzahl enthalten, nicht als Zeit, also für 1000 m voraussichtlich unbrauchbar. |
-| – | [Fitnesstest von 17 618 Kindern und Jugendlichen, Xinjiang](https://doi.org/10.5061/dryad.8qb118r) | CC0-1.0 | nicht erreichbar | Abruf wiederholt mit 403 abgelehnt; Testumfang deshalb nicht am Original geprüft. |
 | – | [EMOTIKON, Drittklässler in Brandenburg 2011–2022](https://osf.io/w975d/) | CC-BY-4.0 | geladen, nicht verwendet | 152617 Kinder von 8 bis 9 Jahren, 532 Schulen: Standweitsprung n = 149112, 20 m n = 147902, je Kind ein Wert. 20 m steht als m/s und wurde von Lehrkräften auf 0,1 s nach Tonsignal gemessen; Ballstoss stehend mit 1 kg passt nicht. Alter weit unter der Zielgruppe. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig. |
 | – | [FIT FIRST Teen 10 week study - data](https://osf.io/r4ue9/) | CC-BY-4.0 | geladen, nicht verwendet | 1536 Schülerinnen und Schüler, 1238 mit Yo-Yo-Eingangswert (11–16 Jahre). Alle Werte sind Vielfache von 32 m, das spricht für die Kinderfassung IR1C mit 16-m-Bahn und nicht für IR1; nur Eingangswerte zulässig. Noch nicht gerechnet: braucht vorher einen Nachtrag im Statistikplan. |
 | – | [ACTN3 und Leistung, U13–U15 China](https://figshare.com/articles/dataset/_/22248397) | CC-BY-4.0 | geladen, nicht verwendet | 142 Spieler: Standweitsprung, 20 und 30 m, 47 je Altersjahr im Mittel. Offenbar dieselben Personen wie 10.7717/peerj.19696; nur eine der beiden Dateien verwenden. Protokoll noch zu lesen. |
@@ -198,7 +197,6 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | – | [NNYFS 2012: Plank, modifizierter Klimmzug, Griffkraft](https://wwwn.cdc.gov/Nchs/Data/Nnyfs/Public/2012/DataFiles/Y_PLX.htm) | vorbehalt | wartet auf den Betreiber | Gleiche Vereinbarung wie NHANES. Probeweise geladene Dateien gelöscht, nichts übernommen. Fachlich wertvoll: Unterarmstütz mit Abbruch bei zweitem Haltungsfehler, 3–15 Jahre. |
 | – | [Cardiometabolic risk factor levels in Norwegian children](https://doi.org/10.1371/journal.pone.0220239) | CC-BY-4.0 | fachlich ausgeschlossen | 913 Kinder von 9 bis 11 Jahren mit Andersen-Lauftest (10 Minuten); KYDON führt diesen Test nicht. |
 | – | [Pace Notes](https://figshare.com/articles/dataset/_/33965155) | ungeklaert | fachlich ausgeschlossen | Aus Datenschutzgründen nicht verwendet; keine lokale Kopie. |
-| – | [Fitness von Polizeischülern im ersten Jahr](https://zenodo.org/records/23946552) | CC-BY-4.0 | fachlich ausgeschlossen | 552 Kadetten (475 Männer, 77 Frauen). Die Plank-Zeit ist bei 180 s gedeckelt, 84 % der Männer und 62 % der Frauen erreichen den Deckel: für Perzentile unbrauchbar. Liegestütze ohne passenden KYDON-Test. |
 | – | [Reaktionszeit im College-Sport](https://zenodo.org/records/10976289) | CC-BY-4.0 | fachlich ausgeschlossen | Rund 60 Sportler, Lichttafel, Fall-Lineal und Trail-Test. Reaktionszeit auf dem Bildschirm ist geräteabhängig, KYDON führt dafür bewusst keine Vergleichswerte. |
 | – | [Critical Speed im Schwimmen](https://doi.org/10.25824/redu/iodq8g) | CC-BY-NC-4.0 | lizenzbedingt ausgeschlossen | Nur nicht kommerziell; Grundlage sind Ergebnisse des Weltverbands. |
 | – | [Replication data for: desempenho no triathlon](https://doi.org/10.25824/redu/pbvxvc) | CC-BY-NC-4.0 | lizenzbedingt ausgeschlossen | Nur nicht kommerziell. |
@@ -210,10 +208,8 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | – | [Körpermasse und Fitness, Studenten Saudi-Arabien](https://doi.org/10.1371/journal.pone.0333942) | CC-BY-4.0 | geladen, nicht verwendet | 495 Männer, 4×10 m mit Lichtschranke. Über die Hälfte der 536 im Artikel genannten Männer hat Übergewicht oder Adipositas, die Stichprobe ist also nicht typisch; Alter fehlt in der Datei. Liegestütze ohne passenden KYDON-Test. |
 | – | [Alters- und geschlechtsbezogene Perzentile im Schwimmen, Zusatzdatei 1](https://doi.org/10.1038/s41598-022-13837-3) | CC-BY-4.0 | wartet auf den Betreiber | Rechte offen: Der Artikel steht unter CC BY 4.0, die Rechte an der Ausgangsdatenbank der Schwimmzeiten sind nicht geklärt. Modellierte Perzentiltabellen der Autoren, keine Einzelwerte. Nur Einordnung im Wettkampffeld auf der 25-m-Bahn. |
 | – | [Fitness und Mobbing bei spanischen Jugendlichen](https://doi.org/10.1371/journal.pone.0259087) | CC-BY-4.0 | geladen, nicht verwendet | 1641 Jugendliche, 12–20 Jahre: Weitsprung n = 1434, Griffkraft beste Hand n = 1428 (Takei TKK 5110, Arm leicht vom Körper, 2 Versuche). Je Geschlecht und Jahr 100–185 von 12 bis 16. Zwei doppelte Zeilen. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig. |
-| – | [Percentiles Vertical Jump, 6–17 Jahre](https://zenodo.org/records/18658001) | CC-BY-4.0 | offen | 3525 Zeilen, je Geschlecht und Jahr 100–227, mit Sportart. Weder Beschreibung noch Protokoll, Gerät oder Artikel gefunden; Kennung fehlt 1070-mal und wiederholt sich. Ohne Protokoll kein Vergleich möglich. |
 | – | [Vertikalsprung untrainierter Jugendlicher, Ecuador](https://doi.org/10.7717/peerj.17298) | CC-BY-4.0 | geladen, nicht verwendet | 3705 Messungen: Mädchen 907 und 854, Jungen 983 und 961 (13–14 und 15–16 Jahre). Sargent-Test an der Wand, passt zu Sprungreichhöhe. Personenkennung fehlt; mehrere Teildateien enthalten dieselben Werte, nur Percentiles-Gender/jumpData.sav verwenden. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig. |
 | – | [Griffkraft von Studierenden, Taiwan](https://doi.org/10.1371/journal.pone.0350147) | CC-BY-4.0 | geladen, nicht verwendet | 501 Studierende, 18–26 Jahre. Jamar hydraulisch, sitzend, Ellbogen 90 Grad, 3 Versuche je Hand: sehr nahe am KYDON-Protokoll. Aufteilung nach Geschlecht vor dem Rechnen festlegen; welche Hand der Wert meint, noch klären. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig. |
-| – | [Feldtests bei Sportstudierenden, Valencia](https://zenodo.org/records/18190244) | CC-BY-4.0 | geladen, nicht verwendet | 156 Studierende, 19–28 Jahre, 128 Männer und 28 Frauen (laut Protokoll). Kontaktplatte, Hände an der Hüfte, bester von 2; Squat Jump nach 4 s Halten; Biering-Sørensen mit Abbruch bei 240 s. Nur die Männer erreichen eine Quartilsgruppe; bestes Protokoll aller Funde für Sprung und Rumpfstreckung. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig. |
 | – | [Vertikalsprung und Kniebeugenkraft, Unicamp](https://doi.org/10.25824/redu/EHAGXN) | CC-BY-NC-4.0 | lizenzbedingt ausgeschlossen | Nicht kommerziell: für KYDON ausgeschlossen. Nicht geladen. |
 | – | [Bioimpedanz und Fitness bei Jugendlichen, Unicamp](https://doi.org/10.25824/redu/P9OBOC) | CC-BY-NC-4.0 | lizenzbedingt ausgeschlossen | Nicht kommerziell: für KYDON ausgeschlossen. Nicht geladen. |
 | – | [1RM-Schätzung aus der Stangengeschwindigkeit](https://zenodo.org/records/22184533) | CC-BY-4.0 | fachlich ausgeschlossen | 22 Kraftdreikämpfer mit 16303 Wiederholungen: viele Messungen, zu wenige Personen. |

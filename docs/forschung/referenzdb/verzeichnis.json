@@ -2037,30 +2037,6 @@
    "geprueft_von": "ki_einfach"
   },
   {
-   "id": "dryad-xinjiang-kinder",
-   "titel": "Fitnesstest von 17 618 Kindern und Jugendlichen, Xinjiang",
-   "paket_nr": null,
-   "feld": "Ausdauer und Leistungsphysiologie",
-   "art": "datensatz",
-   "quelle": "Dryad 8qb118r",
-   "doi": "10.5061/dryad.8qb118r",
-   "url": "https://doi.org/10.5061/dryad.8qb118r",
-   "version": null,
-   "abruf": "2026-12-22",
-   "lizenz": "CC0-1.0",
-   "lizenz_fundstelle": "DataCite-Metadaten",
-   "lizenz_urteil": "frei",
-   "dateien": [],
-   "zeilen": null,
-   "personen": null,
-   "messungen_verwertbar": 0,
-   "entscheidung": "nicht_erreichbar",
-   "grund": "Abruf wiederholt mit 403 abgelehnt; Testumfang deshalb nicht am Original geprüft.",
-   "tests": [],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
-  },
-  {
    "id": "emotikon-w975d",
    "titel": "EMOTIKON, Drittklässler in Brandenburg 2011–2022",
    "paket_nr": null,
@@ -4288,39 +4264,6 @@
    "geprueft_von": "ki_einfach"
   },
   {
-   "id": "polizei-kadetten-23946552",
-   "titel": "Fitness von Polizeischülern im ersten Jahr",
-   "paket_nr": null,
-   "feld": "Kraft, Sprung, Sprint",
-   "art": "datensatz",
-   "quelle": "Vărzaru, Ticală 2026",
-   "doi": "10.5281/zenodo.23946552",
-   "url": "https://zenodo.org/records/23946552",
-   "version": null,
-   "abruf": "2026-12-22",
-   "lizenz": "CC-BY-4.0",
-   "lizenz_fundstelle": "Zenodo-Datensatzseite und API, Feld license: cc-by-4.0",
-   "lizenz_urteil": "frei",
-   "dateien": [
-    {
-     "name": "Data set_article.xlsx",
-     "url": "https://zenodo.org/api/records/23946553/files/Data%20set_article.xlsx/content",
-     "bytes": 79759,
-     "sha256": "a54f279f606791423321262b86b48432130f5642df98695a7d1dce1766298bfc"
-    }
-   ],
-   "zeilen": 552,
-   "personen": 552,
-   "messungen_verwertbar": 0,
-   "entscheidung": "fachlich_ausgeschlossen",
-   "grund": "552 Kadetten (475 Männer, 77 Frauen). Die Plank-Zeit ist bei 180 s gedeckelt, 84 % der Männer und 62 % der Frauen erreichen den Deckel: für Perzentile unbrauchbar. Liegestütze ohne passenden KYDON-Test.",
-   "tests": [
-    "plank_hold"
-   ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
-  },
-  {
    "id": "reaktion-licht-10976289",
    "titel": "Reaktionszeit im College-Sport",
    "paket_nr": null,
@@ -4715,40 +4658,6 @@
    "geprueft_von": "ki_einfach"
   },
   {
-   "id": "sprung-perzentile-18658001",
-   "titel": "Percentiles Vertical Jump, 6–17 Jahre",
-   "paket_nr": null,
-   "feld": "Kraft, Sprung, Sprint",
-   "art": "datensatz",
-   "quelle": "Moreno Gonzalez 2026",
-   "doi": "10.5281/zenodo.18658001",
-   "url": "https://zenodo.org/records/18658001",
-   "version": null,
-   "abruf": "2026-12-22",
-   "lizenz": "CC-BY-4.0",
-   "lizenz_fundstelle": "Zenodo-Datensatzseite und API, Feld license: cc-by-4.0",
-   "lizenz_urteil": "frei",
-   "dateien": [
-    {
-     "name": "Data.xlsx",
-     "url": "https://zenodo.org/api/records/18658001/files/Data.xlsx/content",
-     "bytes": 176711,
-     "sha256": "87567930c9e116c7132236d994ba1a3a7b8ef07ac84a993944765c6ff298cb20"
-    }
-   ],
-   "zeilen": 3525,
-   "personen": null,
-   "messungen_verwertbar": 0,
-   "entscheidung": "offen",
-   "grund": "3525 Zeilen, je Geschlecht und Jahr 100–227, mit Sportart. Weder Beschreibung noch Protokoll, Gerät oder Artikel gefunden; Kennung fehlt 1070-mal und wiederholt sich. Ohne Protokoll kein Vergleich möglich.",
-   "tests": [
-    "countermovement_jump",
-    "vertical_jump_reach"
-   ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
-  },
-  {
    "id": "sprung-untrainiert-17298",
    "titel": "Vertikalsprung untrainierter Jugendlicher, Ecuador",
    "paket_nr": null,
@@ -4834,83 +4743,6 @@
    "grund": "501 Studierende, 18–26 Jahre. Jamar hydraulisch, sitzend, Ellbogen 90 Grad, 3 Versuche je Hand: sehr nahe am KYDON-Protokoll. Aufteilung nach Geschlecht vor dem Rechnen festlegen; welche Hand der Wert meint, noch klären. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
    "tests": [
     "grip_strength"
-   ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
-  },
-  {
-   "id": "uni-sport-valencia-18190244",
-   "titel": "Feldtests bei Sportstudierenden, Valencia",
-   "paket_nr": null,
-   "feld": "Kraft, Sprung, Sprint",
-   "art": "datensatz",
-   "quelle": "Martín-Ruiz, Ruiz-Sanchis 2026",
-   "doi": "10.5281/zenodo.18190244",
-   "url": "https://zenodo.org/records/18190244",
-   "version": null,
-   "abruf": "2026-12-22",
-   "lizenz": "CC-BY-4.0",
-   "lizenz_fundstelle": "Zenodo-Datensatzseite und API, Feld license: cc-by-4.0",
-   "lizenz_urteil": "frei",
-   "dateien": [
-    {
-     "name": "LICENSE",
-     "url": "https://zenodo.org/api/records/18190244/files/LICENSE/content",
-     "bytes": 505,
-     "sha256": "7dbe6a7129b3596cd793c08dd7b2a212b5734d24b07236a46a9990d88c4cc9bd"
-    },
-    {
-     "name": "Protocolo.docx",
-     "url": "https://zenodo.org/api/records/18190244/files/Protocolo.docx/content",
-     "bytes": 19174,
-     "sha256": "c14076484efba4d3066f63810da6b7e50fc70066646711cde2d6809310e0b032"
-    },
-    {
-     "name": "README.md",
-     "url": "https://zenodo.org/api/records/18190244/files/README.md/content",
-     "bytes": 3890,
-     "sha256": "aabb540f9f87d7da8aab09e846702d69e75c6c2e30c420182287ee308618e0d9"
-    },
-    {
-     "name": "variables_CF.txt",
-     "url": "https://zenodo.org/api/records/18190244/files/variables_CF.txt/content",
-     "bytes": 993,
-     "sha256": "00ee6943c0bfbd354279691af871b39b31da3f47cfd1ed30aa56a49e770db878"
-    },
-    {
-     "name": "CITATION.cff",
-     "url": "https://zenodo.org/api/records/18190244/files/CITATION.cff/content",
-     "bytes": 767,
-     "sha256": "bb2315c2eafe7f3b1594fba80b1475f15ff37477359abba396e7d37f06825f53"
-    },
-    {
-     "name": "CF_dataset_final.csv",
-     "url": "https://zenodo.org/api/records/18190244/files/CF_dataset_final.csv/content",
-     "bytes": 14614,
-     "sha256": "93fafbe8a3c8f9f3cd1f227fc1bf35eeebac14f49bfe50ba5ea6b8d9eb1cdc2e"
-    },
-    {
-     "name": "CF_data_dictionary.csv",
-     "url": "https://zenodo.org/api/records/18190244/files/CF_data_dictionary.csv/content",
-     "bytes": 1439,
-     "sha256": "8cb6691a183b682016492d18810ad855ed3f30cb7959ecea1ed8b1b84e982d73"
-    },
-    {
-     "name": "README_DataMDPI.md",
-     "url": "https://zenodo.org/api/records/18190244/files/README_DataMDPI.md/content",
-     "bytes": 698,
-     "sha256": "0f1c15383ba81925876af555e75612949114dea0cfd6da42e978006d741ead87"
-    }
-   ],
-   "zeilen": 156,
-   "personen": 156,
-   "messungen_verwertbar": 0,
-   "entscheidung": "geladen_nicht_verwendet",
-   "grund": "156 Studierende, 19–28 Jahre, 128 Männer und 28 Frauen (laut Protokoll). Kontaktplatte, Hände an der Hüfte, bester von 2; Squat Jump nach 4 s Halten; Biering-Sørensen mit Abbruch bei 240 s. Nur die Männer erreichen eine Quartilsgruppe; bestes Protokoll aller Funde für Sprung und Rumpfstreckung. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
-   "tests": [
-    "countermovement_jump",
-    "squat_jump",
-    "trunk_extension_endurance"
    ],
    "werte": [],
    "geprueft_von": "ki_einfach"
