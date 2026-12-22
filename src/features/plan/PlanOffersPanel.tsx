@@ -20,7 +20,7 @@ import { PlanSuspectNote } from '@/features/plan/PlanSuspectNote'
  */
 export function PlanOffersPanel() {
   const { t } = useTranslation()
-  const { data, trainingBlocks, saveTrainingBlock } = useAppData()
+  const { data, trainingBlocks, saveTrainingBlock, foreign } = useAppData()
   const [offers, setOffers] = useState<Assignment[]>([])
   const [openId, setOpenId] = useState<string | null>(null)
   const [shares, setShares] = useState<Shares>({ done: false, results: false, hr: false })
@@ -66,9 +66,13 @@ export function PlanOffersPanel() {
     // Erst prüfen, ob der Plan lesbar ist: angenommen wird nichts, was die App nicht öffnen kann.
     const imported = await read(JSON.stringify(a.payload ?? null), a.id)
     if (!imported.ok) return setMessage(['newer', 'library', 'unreviewed'].includes(imported.error) ? t(`file.err.${imported.error}`) : t('offers.unreadable'))
+    const block = { ...imported.block, name: a.name || imported.block.name }
+    // Vor dem Bestand eines anderen Kontos wird nichts zugesagt, was hier nicht gespeichert wird: der Plan
+    // liegt als Sicherung da, ohne Bindung an die Zuweisung, und das Angebot bleibt offen.
+    if (foreign) return saveTrainingBlock({ ...block, assignmentId: null })
     const r = await respondAssignment(a.id, true, shares)
     if (!r.ok || !r.value) return setMessage(t('offers.failed'))
-    saveTrainingBlock({ ...imported.block, name: a.name || imported.block.name })
+    saveTrainingBlock(block)
     setOffers((o) => o.filter((x) => x.id !== a.id))
     setOpenId(null)
     // Neue Zuweisungen haben die Freigabe auf dem Server an; wer sie abwählt, schaltet sie gleich aus.
