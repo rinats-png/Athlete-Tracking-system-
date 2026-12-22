@@ -20,7 +20,7 @@ nichts eingebaut. Zeigbar wären nach heutigen Regeln fünf Gruppen mit Quartile
 | Griffkraft ab 55 Jahren (Taiwan, 3332 Personen): Die Quelle druckt weder Einheit noch Gerät. Klären könnten das nur die Autoren | Betreiber (Kontaktaufnahme) |
 | «Knie zur Wand» in cm als neue Messgrösse? Geprüfte Werte von 693 Basketball-Jugendlichen liegen bereit | Koordination, danach Betreiber |
 | Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) und 10.5061/dryad.8qb118r (Kinder, Sit-and-Reach) | Betreiber |
-| Feld `publiziert_zeigen` gegen den Einbauplan prüfen, geprüfte Gruppen einbauen | Sitzung Referenzen |
+| Geprüfte Gruppen einbauen; das Feld `publiziert_zeigen` ist mit dem Einbauplan abgestimmt. Y-Balance-Kader: Die Quelle nennt keine Altersgrenzen, nach dem Einbauplan also Quartile ohne Stufe | Sitzung Referenzen, nach Gegenprüfung |
 | Handkraft der Achtjährigen (10.3390/jfmk10010076) wirkt auffällig hoch; bis zur Klärung nicht verwenden | fachliche Prüfung |
 
 Regelverstösse beim Beschaffen, abgestellt: Rohdaten mit einzelnen Personennamen lagen rund 40 Minuten im Container (gelöscht, nie eingecheckt); einige Dateien wurden geladen, bevor der Artikel auf
