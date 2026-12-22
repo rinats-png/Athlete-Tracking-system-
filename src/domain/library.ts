@@ -1,3 +1,4 @@
+import { ROM_KIND, type RomKind } from '@/data/mobility'
 import type {
   Autonomy,
   Complexity,
@@ -395,9 +396,11 @@ export interface ExerciseFilter {
   complexity: Complexity | null
   selfGuidedOnly: boolean
   category: string | null
+  /** Beweglichkeit: bewegt oder gehalten. */
+  rom: RomKind | null
 }
 
-export const EMPTY_FILTER: ExerciseFilter = { query: '', pattern: null, equipment: null, complexity: null, selfGuidedOnly: false, category: null }
+export const EMPTY_FILTER: ExerciseFilter = { query: '', pattern: null, equipment: null, complexity: null, selfGuidedOnly: false, category: null, rom: null }
 
 export const fold = (s: string) =>
   s
@@ -415,7 +418,8 @@ export function filterExercises(list: LibraryExercise[], f: ExerciseFilter): Lib
       (!f.equipment || e.equipment.includes(f.equipment)) &&
       (!f.complexity || e.complexity === f.complexity) &&
       (!f.selfGuidedOnly || e.coachGate === 'SELF_GUIDED_WITH_CUES') &&
-      (!f.category || e.category === f.category),
+      (!f.category || e.category === f.category) &&
+      (!f.rom || ROM_KIND[e.id] === f.rom),
   )
 }
 

@@ -136,65 +136,8 @@
     "percentile": "percentil",
     "percentOfBest": "% de la mejor marca"
   },
-  "welcome": {
-    "eyebrow": "KYDON – Performance Diagnostics",
-    "headline": "Descubre dónde estás de verdad.",
-    "body": "Tests específicos de tu deporte, valores de referencia con fuente, un perfil de rendimiento y el siguiente test con sentido. De ahí puede surgir un plan de entrenamiento, solo a partir de reglas fundamentadas.",
-    "continueEmail": "Continuar con correo",
-    "haveAccount": "Ya tengo cuenta",
-    "viewDemo": "Ver demo",
-    "legal": "Al continuar aceptas las condiciones de uso y confirmas que has leído la política de privacidad.",
-    "startOwn": "Crear tus propios datos",
-    "privacy": "Se mide primero en tu dispositivo, también sin conexión. Con tu cuenta, tus datos se guardan automáticamente en servidores de la UE; un entrenador solo ve lo que tú compartes. La exportación es siempre completa y gratuita.",
-    "points": [
-      "Diagnóstico específico por deporte",
-      "Valores de referencia con fuente",
-      "Comparación de rendimiento",
-      "Evolución personal"
-    ],
-    "halo": {
-      "version": "Performance Diagnostics · v1",
-      "navLabel": "Navegación de la página",
-      "nav": {
-        "what": "Qué se mide",
-        "how": "Enfoque",
-        "privacy": "Privacidad"
-      },
-      "lines": [
-        "Descubre",
-        "dónde estás",
-        "de verdad."
-      ],
-      "since": "guardado en la UE",
-      "aboutLabel": "sobre kydon",
-      "aboutHeadline": "Kydon mide, lo pone en contexto y muestra qué cambió de verdad — y qué fue solo un buen día.",
-      "aboutBody": "Protocolos de test específicos de cada deporte, valores de referencia con fuente, un perfil de rendimiento en seis ejes y el siguiente test con sentido. Sin normas inventadas, sin afirmaciones médicas.",
-      "cards": {
-        "protocol": {
-          "title": "Protocolos de test",
-          "body": "Cada test con procedimiento, unidad y condiciones — para que la siguiente medición sea comparable con la anterior."
-        },
-        "dimensions": {
-          "title": "Seis ejes",
-          "body": "Fuerza máxima, fuerza relativa, fuerza resistencia, resistencia, potencia, agilidad — valorados por separado, leídos en conjunto."
-        },
-        "reference": {
-          "title": "Referencia y cambio",
-          "body": "Tu percentil donde existe una referencia documentada — y un cambio solo cuando supera tu propia variabilidad."
-        }
-      },
-      "claim": "Measure. Benchmark. Develop.",
-      "missionLabel": "enfoque:",
-      "missionA": "Diagnóstico para cualquier",
-      "missionB": "ambición",
-      "systemNote": "Sistemas de medición para atletas modernos.",
-      "missionBody": "Convertimos mediciones brutas en perfiles claros — del protocolo de test al perfil de rendimiento y a la evolución a largo plazo. No afirmamos lo que no se puede demostrar: sin referencia documentada no hay percentil, y por debajo de tu propio error típico no hay cambio."
-    },
-    "legalTerms": "Condiciones de uso",
-    "legalPrivacy": "Política de privacidad",
-    "legalImprint": "Aviso legal"
-  },
   "storage": {
+    "reimportRuns": "Carreras rechazadas: vuelve a importar el archivo original en Análisis → Carreras. Las entradas antiguas se conservan.",
     "blocked": "El almacenamiento del dispositivo está lleno o no disponible (modo privado). Las nuevas entradas no se guardan de forma segura: exporta tus datos ahora.",
     "migrated": "Tus datos proceden de una versión anterior (versión {{from}}) y se han migrado. No se perdió nada.",
     "newerVersion": "Estos datos se guardaron con una versión más reciente de KYDON. Esta app es más antigua y no los toca: no se muestran y los cambios de esta sesión no se guardan. Actualiza la app antes de continuar.",
@@ -452,6 +395,7 @@
     "squat10RmKg": "Sentadilla 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Frecuencia cardíaca al final",
+    "hrAfter1min": "Frecuencia cardíaca tras 1 min",
     "hrAfter60Bpm": "Frecuencia cardíaca tras 60 s",
     "successfulAttempts": "Intentos válidos",
     "posture": "Postura",
@@ -1053,22 +997,6 @@
       "now": "Hoy"
     }
   },
-  "intro": {
-    "label": "Secuencia de inicio",
-    "tagline": "Medir · Situar · Entender · Evolucionar",
-    "skip": "Omitir",
-    "notMeasured": "aún sin medir",
-    "setting": "Secuencia al abrir",
-    "settingHint": "La breve secuencia de inicio al abrir la app. Se ejecuta como máximo una vez por sesión y siempre se puede omitir.",
-    "system": "Sistema listo",
-    "stages": [
-      "Diagnóstico del rendimiento",
-      "Protocolos de test",
-      "Seis ejes",
-      "Comparación de referencia",
-      "Kydon"
-    ]
-  },
   "focus": {
     "title": "Focos de entrenamiento",
     "hint": "Un hallazgo del diagnóstico, una prioridad y tu frase al respecto. No es un plan de entrenamiento.",
@@ -1109,82 +1037,6 @@
     "reportIntro": "Fijados por el entrenador. La valoración junto a ellos está medida, no estimada."
   },
   "auth": {
-    "eyebrow": "Iniciar sesión",
-    "claim": "Measure. Benchmark. Develop.",
-    "noBackend": "Esta versión no tiene ningún servicio configurado. KYDON necesita una cuenta, así que aquí no es posible iniciar sesión.",
-    "signIn": "Iniciar sesión",
-    "register": "Crear cuenta",
-    "email": "Correo",
-    "password": "Contraseña",
-    "passwordNotStored": "Se transmite cifrada al servicio de acceso y no se guarda en este dispositivo.",
-    "name": "Nombre",
-    "defaultName": "Atleta",
-    "createAccount": "Crear cuenta",
-    "next": "Siguiente",
-    "back": "Atrás",
-    "roleQuestion": "¿Para qué usas KYDON?",
-    "role": {
-      "athlete": "Quiero evaluarme",
-      "coach": "Entreno a un equipo",
-      "both": "Ambas cosas"
-    },
-    "roleHint": {
-      "athlete": "Tus propios valores, tu historial, tus informes.",
-      "coach": "Varios atletas, tests de grupo, focos de entrenamiento por persona.",
-      "both": "Quiero usar KYDON para mis propias pruebas de rendimiento y para entrenar a mis deportistas. Las dos áreas se mantienen separadas. Yo decido qué datos comparto con otros."
-    },
-    "planQuestion": "¿Qué nivel encaja? Puedes cambiarlo en cualquier momento.",
-    "planNotYet": "Aún no se puede comprar nada: no hay procesamiento de pagos. La elección se recuerda y da forma a lo que ofrece la app — no es un pedido.",
-    "planSkip": "Decidir más tarde",
-    "signOut": "Cerrar sesión",
-    "signOutAndWipe": "Cerrar sesión y borrar el dispositivo",
-    "wipeConfirmTitle": "¿Borrar todos los datos de este dispositivo?",
-    "wipeConfirmBody": "Las mediciones, perfiles y ajustes de esta app se eliminan de este dispositivo de forma definitiva. Lo sincronizado con tu cuenta sigue en el servidor y vuelve al iniciar sesión de nuevo. Lo añadido desde la última sincronización solo existirá en la exportación.",
-    "wipeConfirm": "Borrar definitivamente",
-    "wipeCancel": "Cancelar",
-    "deleteAccount": "Eliminar la cuenta definitivamente",
-    "deleteAccountHint": "Elimina la cuenta y todos los datos guardados con ella en el servidor. Exporta antes lo que quieras conservar.",
-    "deleteConfirmTitle": "¿Eliminar la cuenta y todos los datos?",
-    "deleteConfirmBody": "Se eliminarán la cuenta, la copia del servidor y todas las mediciones. Los clientes que gestionas sin cuenta propia también se eliminan; los que tienen cuenta propia conservan sus datos. Este paso no se puede deshacer.",
-    "deleteConfirm": "Eliminar definitivamente",
-    "deleteFailed": {
-      "not_configured": "Esta versión no tiene ningún servicio configurado; no hay nada que borrar en un servidor.",
-      "offline": "Sin conexión. Inténtalo de nuevo más tarde.",
-      "unauthorized": "La sesión ha caducado. Inicia sesión de nuevo e inténtalo otra vez.",
-      "failed": "La eliminación ha fallado. No se ha eliminado nada."
-    },
-    "signedInAs": "Sesión iniciada como {{name}}",
-    "planChosen": "Nivel elegido: {{plan}}",
-    "planNone": "Aún no se ha elegido nivel.",
-    "signOutKeepsData": "Cerrar sesión termina la sesión en este dispositivo. Tus mediciones se quedan aquí y guardadas en tu cuenta: al volver a iniciar sesión sigues donde lo dejaste.",
-    "backendNote": "KYDON necesita una cuenta. Se mide primero en tu dispositivo, también sin conexión; al iniciar sesión, tus datos se guardan automáticamente en servidores de la UE. Lo que ya está en este dispositivo se conserva.",
-    "passwordRule": "Al menos {{count}} caracteres.",
-    "confirmTitle": "Confirma tu correo",
-    "confirmBody": "Hemos enviado un mensaje a {{email}}. Abre el enlace que contiene y podrás iniciar sesión.",
-    "backToSignIn": "Volver al inicio de sesión",
-    "forgotPassword": "¿Has olvidado la contraseña?",
-    "resetSent": "Si existe una cuenta con esa dirección, el mensaje está en camino.",
-    "resetNeedsEmail": "Primero escribe arriba tu dirección de correo: allí llegará el enlace para la nueva contraseña.",
-    "resetTooMany": "Se han solicitado demasiados enlaces en poco tiempo. Espera un momento y vuelve a intentarlo.",
-    "working": "Un momento …",
-    "error": {
-      "invalid_credentials": "Correo o contraseña incorrectos.",
-      "email_taken": "Ya existe una cuenta con este correo. Inicia sesión o restablece la contraseña.",
-      "weak_password": "La contraseña es demasiado corta.",
-      "needs_confirmation": "Este correo aún no está confirmado. El enlace está en tu bandeja de entrada.",
-      "too_many_attempts": "Demasiados intentos fallidos. Espera un momento y vuelve a intentarlo.",
-      "offline": "Sin conexión. KYDON necesita red una vez para iniciar sesión; después también mides sin conexión.",
-      "not_configured": "No hay ningún proyecto configurado para este dispositivo.",
-      "unknown": "No ha funcionado. Inténtalo de nuevo más tarde."
-    },
-    "recovery": {
-      "title": "Nueva contraseña",
-      "intro": "Para {{email}}. Después habrás iniciado sesión.",
-      "newPassword": "Nueva contraseña",
-      "save": "Guardar contraseña",
-      "expired": "Este enlace ha caducado o ya se ha utilizado. Solicita uno nuevo con «¿Has olvidado la contraseña?» en la pantalla de inicio de sesión.",
-      "samePassword": "La nueva contraseña debe ser distinta de la anterior."
-    },
     "planPrice": {
       "free": "gratis, de forma permanente",
       "once": "{{amount}} € pago único · hasta tu fecha",
@@ -1412,7 +1264,7 @@
     },
     "best": {
       "title": "Marcas",
-      "why": "Mejor e1RM por ejercicio, con su historial. Estimado por Epley con RIR; no es un 1RM medido.",
+      "why": "Mejor e1RM por ejercicio, con su historial. Estimado por Epley con RIR; no es un 1RM medido. Regla de KYDON, sin revisión científica: la reserva (RIR) cuenta como repeticiones. Se comparan las últimas 4 semanas con las 4 anteriores, a partir de cuatro días de entrenamiento en el bloque anterior y dos en el más reciente. Una diferencia solo cuenta si supera tu variación habitual, y como mínimo alrededor del 3 % (una repetición).",
       "empty": "Las marcas aparecen con la primera sesión.",
       "sessions_one": "{{count}} sesión",
       "sessions_other": "{{count}} sesiones",
@@ -1420,7 +1272,7 @@
       "block": {
         "up": "últimas 4 semanas {{delta}} % por encima de las 4 anteriores",
         "down": "últimas 4 semanas {{delta}} % por debajo de las 4 anteriores",
-        "unchanged": "últimas 4 semanas sin cambio frente a las 4 anteriores"
+        "within_noise": "últimas 4 semanas: ninguna diferencia apreciable con las 4 anteriores"
       }
     },
     "week": {
@@ -1480,7 +1332,6 @@
       "stress_above_baseline": "Estrés: media7 {{recent}} está {{pct}} % por encima de media28 {{base}}.",
       "weight_change_fast": "Peso: {{kg}} kg en siete días ({{pct}} %), fuera del marco fijado de {{limit}} % por semana.",
       "adherence_low": "Adherencia al plan: media7 {{recent}} de 5, por debajo del umbral fijado {{limit}}.",
-      "plateau": "{{exercise}}: e1RM de las últimas cuatro semanas ({{current}} kg) sin cambio frente a las cuatro anteriores ({{previous}} kg).",
       "data_thin": "Completitud {{pct}} % de los últimos 14 días, por debajo del {{limit}} % fijado."
     },
     "decision": {
@@ -1607,9 +1458,9 @@
     },
     "reference": {
       "title": "Referencia, no objetivo",
-      "why": "Lo medido vence a lo estimado: el gasto observado va antes que el calculado.",
+      "why": "Los dos gastos son estimaciones. Primero va el de tus registros y al lado el de la fórmula.",
       "observed": "Gasto observado",
-      "observedMeta": "de {{days}} días de ingesta y {{delta}} kg de cambio de peso en 28 días",
+      "observedMeta": "de {{days}} días con comidas y {{delta}} kg de diferencia entre la primera y la última semana (separadas 21 días)",
       "observedNeeds": "necesita {{days}} días con comidas y peso al inicio y al final",
       "tdee": "Gasto calculado",
       "tdeeMeta": "TMB {{bmr}} kcal × PAL {{pal}}",
@@ -1624,7 +1475,7 @@
         "1_725": "Muy activo",
         "1_9": "Extremadamente activo"
       },
-      "formula": "Tasa metabólica basal según Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·años ± constante. Error de estimación de aproximadamente ±{{error}} %. El PAL es autodeclarado, no medido.",
+      "formula": "Metabolismo basal según Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·años ± constante. En estudios con deportistas adultos, la fórmula solo quedó dentro del ±10 % del valor medido en aproximadamente la mitad de los casos (O’Neill et al. 2023, CC BY 4.0). Tómala como una estimación aproximada. El PAL es una autodeclaración, no una medición.",
       "noTarget": "Es una vara de medir, no un objetivo. La app no dice qué debes comer."
     },
     "links": {

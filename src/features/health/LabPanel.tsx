@@ -76,7 +76,7 @@ export function LabPanel() {
                     {t('health.lab.count', { count: m.count })}
                   </p>
                 </button>
-                {marker === m.marker && <LabDetail marker={m.marker} series={series} />}
+                {marker === m.marker && <LabDetail series={series} />}
               </li>
             )
           })}
@@ -85,7 +85,7 @@ export function LabPanel() {
     </Panel>
   )
 
-  function LabDetail({ marker: key, series }: { marker: string; series: ReturnType<typeof labSeries> }) {
+  function LabDetail({ series }: { series: ReturnType<typeof labSeries> }) {
     const values = series.map((p) => p.value)
     const refLow = series[series.length - 1]?.refLow ?? null
     const refHigh = series[series.length - 1]?.refHigh ?? null
@@ -105,7 +105,7 @@ export function LabPanel() {
             )}
             <polyline points={series.map((p, i) => `${x(i)},${y(p.value)}`).join(' ')} fill="none" className="stroke-accent" strokeWidth="2" />
             {series.map((p, i) => (
-              <circle key={p.day} cx={x(i)} cy={y(p.value)} r="3.5" className="fill-accent" />
+              <circle key={p.id} cx={x(i)} cy={y(p.value)} r="3.5" className="fill-accent" />
             ))}
             <text x="4" y="82" className="fill-ink-muted text-[9px]">
               {formatDate(series[0].day, locale)}
@@ -116,10 +116,10 @@ export function LabPanel() {
           </svg>
         )}
         <ul className="mt-1 space-y-1">
-          {[...series].reverse().map((p, i) => {
-            const entry = health.labs.filter((l) => l.marker === key).sort((a, b) => b.day.localeCompare(a.day))[i]
+          {[...series].reverse().map((p) => {
+            const entry = health.labs.find((l) => l.id === p.id)
             return (
-              <li key={`${p.day}-${i}`} className="flex flex-wrap items-baseline gap-x-2 text-[12px] text-ink-secondary">
+              <li key={p.id} className="flex flex-wrap items-baseline gap-x-2 text-[12px] text-ink-secondary">
                 <span className="readout tabular-nums">
                   {formatNumber(p.value, locale, 2)} {p.unit}
                 </span>

@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, ExternalLink, Search, SlidersHorizontal, X } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EMPTY_FILTER, filterExercises, type ExerciseFilter } from '@/domain/library'
 import type { Complexity, LibraryExercise } from '@/domain/libraryTypes'
 import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
+import { ROM_KIND, notesFor } from '@/data/mobility'
+import { planMode } from '@/domain/planMode'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
 import { ComplexityDot, CoachPill } from './bits'
 
@@ -25,7 +28,10 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
   const { t } = useTranslation()
   const [f, setF] = useState<ExerciseFilter>(EMPTY_FILTER)
   const list = useMemo(() => filterExercises(exercises, f), [exercises, f])
-  const set = (patch: Partial<ExerciseFilter>) => setF((x) => ({ ...x, ...patch }))
+  // «Bewegt/gehalten» gilt nur innerhalb der Beweglichkeit.
+  const set = (patch: Partial<ExerciseFilter>) => setF((x) => ({ ...x, ...('pattern' in patch ? { rom: null } : {}), ...patch }))
+  const { data } = useAppData()
+  const notes = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'preview' ? notesFor(f.pattern, data.profile.disciplineId) : []
   const patterns = useMemo(() => [...new Set(exercises.flatMap((e) => e.patterns))].sort(), [exercises])
   const equipment = useMemo(() => [...new Set(exercises.flatMap((e) => e.equipment))].sort(), [exercises])
   const categories = useMemo(() => [...new Set(exercises.map((e) => e.category))], [exercises])
@@ -65,6 +71,19 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
           ))}
         </div>
       </div>
+      {f.pattern === 'MOBILITY_ROM' && (
+        <div className="mb-2 flex gap-2" role="group" aria-label={t('lib.rom.title')} data-testid="exdb-rom">
+          {([null, 'active', 'passive'] as const).map((k) => (
+            <button key={k ?? 'all'} type="button" aria-pressed={f.rom === k} onClick={() => set({ rom: k })} className={chip(f.rom === k)} data-testid={`exdb-rom-${k ?? 'all'}`}>{k ? t(`lib.rom.${k}`) : t('tpl.goal.all')}</button>
+          ))}
+        </div>
+      )}
+      {notes.map((n) => (
+        <p key={n.id} className="mb-2 text-[13px] text-ink-secondary" data-testid={`exdb-note-${n.id}`}>
+          {t(`lib.methodNote.${n.id}`)}{' '}
+          <a href={n.source.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: n.source.label })}<ExternalLink size={12} aria-hidden /></a>
+        </p>
+      ))}
       {active.length > 0 && (
         <div className="mb-2 flex flex-wrap items-center gap-1.5" data-testid="exdb-active" aria-label={t('lib.filter.active')} role="group">
           {active.map((a) => (
@@ -128,6 +147,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
                         <span>{t(`lib.cat.${e.category}`)}</span>
                         <span aria-hidden>·</span>
                         <span>{t(`lib.complexity.${e.complexity}`)}</span>
+                        {ROM_KIND[e.id] && <><span aria-hidden>·</span><span>{t(`lib.rom.${ROM_KIND[e.id]}`)}</span></>}
                         <CoachPill gate={e.coachGate} />
                         {e.caution.slice(0, 2).map((c) => <span key={c} className="rounded-pill bg-[var(--k-tone-note)] px-2 py-0.5 text-[var(--k-tone-note-ink)]">{t(`lib.cautionShort.${c}`)}</span>)}
                       </span>

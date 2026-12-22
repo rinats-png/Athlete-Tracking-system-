@@ -18,7 +18,7 @@
   },
   "neu": {
    "nein": 31,
-   "zurückgestellt (unter 30 je Gruppe)": 2,
+   "nein (unter 30 je Gruppe, nur persönlicher Vergleich)": 2,
    "gesperrt": 1,
    "nur zusätzliche Zahlen": 1
   }
@@ -105,7 +105,7 @@
    "lesestand": "zwei",
    "urteil": "variante",
    "neu_auswertbar": false,
-   "begruendung": "Freie, zweimal gleich gelesene Arbeit mit Mittel und SD für U15, U17 und U19; Feld, Hütchenabstand, Bauchlage und Hände auf Schulterhöhe stimmen mit der App überein. Abweichend sind drei statt zwei Läufe und ein festgelegter Zeitstart beim Kommando, daher nur als eigene Variante und als Orientierung. Die Zahlen des Paketauszugs stimmen: alle 30 Zeilen der Fussball.csv entsprechen Tabelle 2.",
+   "begruendung": "Freie, zweimal gleich gelesene Arbeit mit Mittel und SD für U15, U17 und U19; Feld, Hütchenabstand, Bauchlage und Hände auf Schulterhöhe stimmen mit der App überein. Abweichend sind drei statt zwei Läufe und ein festgelegter Zeitstart beim Kommando, daher nur als eigene Variante; wegen der Gruppengrösse nur persönlicher Vergleich. Die Zahlen des Paketauszugs stimmen: alle 30 Zeilen des Fussball-Auszugs entsprechen Tabelle 2.",
    "paketfehler": [
     "Das Paket nennt Ergebniswerte der Arbeit von 2017 und vermerkt nur «separat prüfen»; dass sie unter NC-ND steht, fehlt."
    ],
@@ -118,8 +118,8 @@
    ],
    "auflagen": [
     "Nur Variante: Bauchlage, Hände auf Schulterhöhe, Zeit ab Kommando «Go» bis Ziellinie, umgestossenes Hütchen ungültig, bester aus 3.",
-    "Beschriften: «männliche Nachwuchs-Feldspieler, höchste serbische Altersklassen-Liga, Kunstrasen, 14–19 Jahre»; Orientierung, keine Norm, nicht für Mädchen oder Erwachsene.",
-    "Nur Mittel ± SD je Altersgruppe, keine Perzentile ableiten; jede Gruppe hat weniger als 30 Personen.",
+    "Beschriften: «männliche Nachwuchs-Feldspieler, höchste serbische Altersklassen-Liga, Kunstrasen, 14–19 Jahre»; nur Beschreibung der Quelle, kein Fremdvergleich, nicht für Mädchen oder Erwachsene.",
+    "Nur Mittel ± SD je Altersgruppe, nicht als Fremdvergleich anzeigen; jede Gruppe hat weniger als 30 Personen.",
     "n mit Vorbehalt anzeigen: Tabellen U15 = 25, U17 = 27, U19 = 23, Abstract und Methodenteil umgekehrt für U15 und U17.",
     "Bisherige Messungen (bester aus 2, Zeitstart offen) nicht zuordnen."
    ],
@@ -130,7 +130,8 @@
     "Dieselbe Tabelle enthält 5-, 10- und 20-m-Zeiten (Start 0,5 m hinter der Schranke, bester aus 2): für die Sprinttests gesondert prüfen."
    ],
    "im_paket_als": "Protokoll weicht ab",
-   "neu": "zurückgestellt (unter 30 je Gruppe)"
+   "neu": "nein (unter 30 je Gruppe, nur persönlicher Vergleich)",
+   "fremdvergleich": "nur persönlicher Vergleich (Betreiberentscheidung 06, Ziffer 1: unter 30 Personen je Gruppe)"
   },
   {
    "id": "repeated_jump_15s",
@@ -259,8 +260,8 @@
    "neu_auswertbar": false,
    "begruendung": "3 × 30 s mit 20 s Pause und derselbe Index wie in der App, aber Suplex an der Wurfpuppe statt Partnerwurf. Tabelle 1 stimmt in beiden Lesungen und am Original (13 Kadetten, 16 Junioren). Die Quelle ergänzt die schon vorgesehene Puppenvariante, ist aber keine Norm.",
    "paketfehler": [
-    "Detailzahlen.csv führt das Geschlecht als «k. A. im Methodenabschnitt»; Abschnitt 4.3 der Quelle sagt, dass nur Männer teilnahmen. Die Angabe ist unvollständig, die Zahlen stimmen.",
-    "Die offene Dreiminutenfrage begründet keinen Timerbefund: Die 3 min stehen nur in der Diskussion, das beschriebene Protokoll ergibt 130 s."
+    "Der Zahlenauszug führt das Geschlecht als «k. A. im Methodenabschnitt»; Abschnitt 4.3 der Quelle sagt, dass nur Männer teilnahmen. Die Angabe ist unvollständig, die Zahlen stimmen.",
+    "[Zurückgenommen, PAKETFEHLER Nr. 6] Die offene Dreiminutenfrage begründet keinen Timerbefund: Die 3 min stehen nur in der Diskussion, das beschriebene Protokoll ergibt 130 s."
    ],
    "eigene_fehler": [
     "Marković 2022 (10.2478/hukin-2022-0069): Der Volltext nennt kein Geschlecht der Stichprobe. src/data/referenceBase/entries.generated.ts (Z. 82–83) und docs/forschung/EINBAULISTE.md (Z. 118) führen die Gruppe dennoch als Männer."
@@ -304,7 +305,7 @@
    "neu_auswertbar": false,
    "begruendung": "Die Quelle misst sechs Sätze zu 20 s mit zunehmendem Halten am Judogi und zwei Uke im Abstand von 4 m. Die App misst 120 s durchgehend, die Ergebnisse sind nicht vergleichbar. Die Lizenz lässt nur einen Verweis zu.",
    "paketfehler": [
-    "Zweiter Link führt nicht zur genannten Studie, sondern zu einer Übersicht von 2012 mit teils anderen Protokollangaben (2 m Abstand, andere Haltezeiten).",
+    "[Zurückgenommen, PAKETFEHLER Nr. 7] Zweiter Link führt nicht zur genannten Studie, sondern zu einer Übersicht von 2012 mit teils anderen Protokollangaben (2 m Abstand, andere Haltezeiten).",
     "Unvollständig: DOI fehlt und Rechte gelten als offen, obwohl CC BY-NC-ND 4.0 angegeben ist."
    ],
    "eigene_fehler": [],
@@ -939,14 +940,15 @@
    ],
    "auflagen": [
     "Eigene Fassung «sitzend, 90 Grad, Metronom»; nie mit Messungen der heutigen App-Fassung vergleichen",
-    "Nur Orientierung: Gelegenheitsstichprobe aus Florida, 18 bis 64 Jahre, nach Geschlecht getrennt",
+    "Kein Fremdvergleich (22 Frauen, 18 Männer): Gelegenheitsstichprobe aus Florida, 18 bis 64 Jahre, nach Geschlecht getrennt",
     "Keine Fitnessklassen; Tabellen 3 und 4 sind VO2max-Normen, keine Indexnormen"
    ],
    "offen": [
     "Körperlage bei der Pulsmessung direkt nach den Kniebeugen nennt die Quelle nicht; vor dem Einbau festlegen und als Abweichung ausweisen"
    ],
    "im_paket_als": "Protokoll weicht ab",
-   "neu": "zurückgestellt (unter 30 je Gruppe)"
+   "neu": "nein (unter 30 je Gruppe, nur persönlicher Vergleich)",
+   "fremdvergleich": "nur persönlicher Vergleich (Betreiberentscheidung 06, Ziffer 1: unter 30 Personen je Gruppe)"
   },
   {
    "id": "drop_jump_rsi",
@@ -1003,7 +1005,7 @@
    "neu_auswertbar": false,
    "begruendung": "Der Erstleser hatte nur die Kurzfassung; die beiden gescannten Seiten sind frei einsehbar und wurden von Zweitleser und Endurteil gelesen. Dauer, 90° Kniebeugung, Hände an den Hüften und Flugzeitmatte passen zur App, Mittel und SD je Sportart sind vorhanden. Ohne freie Lizenz bleibt es beim Verweis.",
    "paketfehler": [
-    "Das Paket gibt einen Ergebniswert weiter, obwohl es die Rechte selbst als offen führt."
+    "[Zurückgenommen, PAKETFEHLER Nr. 21] Das Paket gibt einen Ergebniswert weiter, obwohl es die Rechte selbst als offen führt."
    ],
    "eigene_fehler": [
     "Kirkendall 1986 fehlt bei uns, obwohl es die am besten passende Vergleichsarbeit ist. Unser Satz, die passenden Arbeiten seien nur als Abstract gelesen, ist damit überholt; der Status sollte «nutzungsstatus_ungeklaert» lauten."
@@ -1155,7 +1157,7 @@
    "begruendung": "Die Quelle hält isometrisch mit maximal gebeugten Ellbogen, und die App verlangt ebenfalls gebeugte Arme mit dem Kinn über den Händen. Damit entfällt der Grund, den das Paket gegen eine Zusammenlegung mit judogi_chin_up_hold anführt. Die Lizenz ist ungeklärt, die Gruppen sind klein (16 und 12 Männer).",
    "paketfehler": [
     "Falsch: KYDON beschreibe den Hang mit gestreckten Armen. Die Testbeschreibung im Code verlangt gebeugte Ellbogen.",
-    "Der zweite Link gehört zu einer anderen Arbeit (Branco), nicht zur genannten Studie mit zwei Teams."
+    "[Zurückgenommen, PAKETFEHLER Nr. 27] Der zweite Link gehört zu einer anderen Arbeit (Branco), nicht zur genannten Studie mit zwei Teams."
    ],
    "eigene_fehler": [
     "docs/bildauftrag.md Z. 149 beschreibt noch gestreckte Arme («arms extended») und widerspricht dem Code.",
@@ -1306,8 +1308,8 @@
    "neu_auswertbar": false,
    "begruendung": "Die Tabelle fasst beide Hüften und wiederholte Untersuchungen zusammen (107 von 344 Spielerinnen mehrfach), die App wertet dagegen das Minimum beider Seiten. Wie viele Personen hinter einer Altersgruppe stehen, ist nicht angegeben. Unser Stand hatte die Quelle schon zweimal gelesen und gesperrt; das bleibt richtig.",
    "paketfehler": [
-    "Messpunkt für die Adduktion falsch: Der Kraftmesser liegt 8 cm oberhalb auf der Innenseite; aussen gilt nur für die Abduktion.",
-    "Unvollständig: Die Spalte «Screenings» zählt Untersuchungen; die Zahl der Hüften steht in Anhang A und ist etwa doppelt so gross. Die Mittelwerte und Streuungen in Hueftwerte.csv stimmen."
+    "[Zurückgenommen, PAKETFEHLER Nr. 31] Messpunkt für die Adduktion falsch: Der Kraftmesser liegt 8 cm oberhalb auf der Innenseite; aussen gilt nur für die Abduktion.",
+    "Unvollständig: Die Spalte «Screenings» zählt Untersuchungen; die Zahl der Hüften steht in Anhang A und ist etwa doppelt so gross. Die Mittelwerte und Streuungen im Zahlenauszug stimmen."
    ],
    "eigene_fehler": [
     "docs/forschung/TESTSTATUS.md Z. 148 meldet «keine Quelle gefunden, nicht systematisch gesucht», gruppe-b führt sechs Quellen."

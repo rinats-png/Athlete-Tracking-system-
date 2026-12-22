@@ -85,7 +85,7 @@ Garmin, Polar oder Strava über deren Schnittstellen bleiben weiter aussen vor.
 
 Reiter «Läufe» in der Analyse zeigt über dem Import (nur Pro, Funktion `runAnalysis`) die Auswertung. Alles rechnet lokal aus `computeRunMetrics`; die Bildschirme rechnen nichts selbst.
 
-- **`src/domain/runFinding.ts`** (rein): `findFinding` wählt den einen Befund (lockere Läufe zu hart, Umfangssprung, harte Einheiten an der Schwelle, starke Belastung, Tempo bei gleichem Puls bewegt, sonst «dran»), `findInsights` bis zu sechs Einblicke. Jeder trägt die Grundlage «belegt durch deine Daten» oder «Hinweis, keine Diagnose».
+- **`src/domain/runFinding.ts`** (rein): `findFinding` wählt den einen Befund (in dieser Rangfolge: starke Belastung, Umfangssprung, lockere Läufe zu hart, harte Einheiten an der Schwelle, Tempo bei gleichem Puls bewegt, sonst «dran»; Schutzhinweise stehen zuerst, die Grenzen sind KYDON-Regeln), `findInsights` bis zu sechs Einblicke. Jeder trägt die Grundlage «belegt durch deine Daten» oder «Hinweis, keine Diagnose».
 - **`src/features/runs/RunsDashboard.tsx`:** Befund, Formkurve (3/6/12 Monate), Skyline des Jahres, Wochenumfang mit Ringen und Balken (12/26/52 Wochen), Rennprognose mit Zielzeit als Spanne und Wort (kein Prozentwert), Tempo bei gleichem Puls, Einblicke, Intensität, Gewohnheit, Rekorde, Schuhe, «Daten und Annahmen».
 - **Texte:** `runs.dash.*`, `runs.finding.*`, `runs.insight.*` in allen acht Sprachen; Beschreibung statt Urteil, keine Reparaturanleitung, keine Prognose-Chance in Prozent.
 - **Prüfung:** `tests/runsDashboard.spec.ts` (Befund, Einblicke, Anzeige nach Import, hell und dunkel ohne Überlauf, Leeren).

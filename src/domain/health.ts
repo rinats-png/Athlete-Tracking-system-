@@ -2,6 +2,7 @@ import { HEALTH_CATEGORIES, HEALTH_CONSENT_VERSION, HEALTH_MIN_AGE, PHOTO_POSES,
 import { ageFromBirthDate } from '@/lib/format'
 import type { StoredHealth, StoredLabEntry, StoredPeakWeek, StoredPhotoEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { LIST_OF } from '@/domain/healthLists'
 
 /**
  * Die Gesundheitsschicht (S5) — die Rechnung dahinter.
@@ -52,16 +53,6 @@ export function grantConsent(health: StoredHealth, category: HealthCategory, at:
   return { ...health, consents: [...rest, { category, grantedAt: at, withdrawnAt: null, version: HEALTH_CONSENT_VERSION }] }
 }
 
-/** Welche Liste zu welcher Kategorie gehört. Eine Stelle, damit der Widerruf nichts übersieht. */
-const LIST_OF: Record<HealthCategory, keyof StoredHealth> = {
-  lab: 'labs',
-  symptoms: 'symptoms',
-  cycle: 'cycle',
-  selfImage: 'selfImage',
-  meds: 'meds',
-  photos: 'photos',
-}
-
 /**
  * Widerruf: die Einwilligung wird als zurückgezogen vermerkt UND die Einträge
  * der Kategorie werden gelöscht — sofort, nicht später.
@@ -103,6 +94,8 @@ export function ageAllows(birthDate: string | null, asOf: Date = new Date()): bo
 // =============================================================================
 
 export interface LabPoint {
+  /** Kennung des Befunds: am selben Tag kann es mehrere geben. */
+  id: string
   day: string
   value: number
   unit: string
@@ -116,7 +109,7 @@ export function labSeries(labs: StoredLabEntry[], marker: string): LabPoint[] {
   return labs
     .filter((l) => l.marker === marker)
     .sort((a, b) => a.day.localeCompare(b.day))
-    .map((l) => ({ day: l.day, value: l.value, unit: l.unit, refLow: l.refLow, refHigh: l.refHigh, lab: l.lab }))
+    .map((l) => ({ id: l.id, day: l.day, value: l.value, unit: l.unit, refLow: l.refLow, refHigh: l.refHigh, lab: l.lab }))
 }
 
 export interface MarkerSummary {
@@ -129,7 +122,7 @@ export interface MarkerSummary {
 export function labMarkers(labs: StoredLabEntry[]): MarkerSummary[] {
   const out = new Map<string, MarkerSummary>()
   for (const l of [...labs].sort((a, b) => a.day.localeCompare(b.day))) {
-    const point: LabPoint = { day: l.day, value: l.value, unit: l.unit, refLow: l.refLow, refHigh: l.refHigh, lab: l.lab }
+    const point: LabPoint = { id: l.id, day: l.day, value: l.value, unit: l.unit, refLow: l.refLow, refHigh: l.refHigh, lab: l.lab }
     const current = out.get(l.marker)
     out.set(l.marker, { marker: l.marker, count: (current?.count ?? 0) + 1, latest: point })
   }

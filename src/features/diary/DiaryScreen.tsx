@@ -18,6 +18,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { DIARY_OPTIONAL_FIELDS, type DiaryOptionalField } from '@/lib/store/schema'
 import { newId } from '@/lib/store/localStore'
 import type { StoredDiarySession } from '@/lib/store/localStore'
+import { shownNote } from '@/domain/activeWorkout'
 import {
   acuteChronic,
   completeness,
@@ -282,7 +283,7 @@ export function DiaryScreen() {
               {entry!.sessions.map((s) => (
                 <li
                   key={s.id}
-                  className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface-sunken py-1 pr-1 pl-3 text-[13px]"
+                  className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-line bg-surface-sunken py-1 pr-1 pl-3 text-[13px]"
                 >
                   <span>
                     {t(`diary.sessions.kinds.${s.kind}`)} · {s.durationMin} min ·{' '}
@@ -293,6 +294,7 @@ export function DiaryScreen() {
                         {t('fueling.chip.carbs', { perHour: formatNumber(sessionFueling(s, day).carbsPerHour, locale, 0) })}
                       </span>
                     )}
+                    {shownNote(s.note) && <span className="block text-[12px] text-ink-secondary [overflow-wrap:anywhere]" data-testid="session-note">{shownNote(s.note)}</span>}
                   </span>
                   <Button
                     variant="ghost"

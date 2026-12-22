@@ -250,10 +250,10 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   },
   {
     metricKey: 'run_volume_jump',
-    source: 'published',
+    source: 'provisional',
     formula: 'Jüngste abgeschlossene Woche ab 30 km mehr als 30 % über dem Schnitt der vier Wochen davor',
-    reference: 'Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747',
-    note: 'Explorative Kohorte mit Laufanfängern: über 30 % Steigerung ging mit mehr umfangsbedingten Verletzungen einher (HR 1,59; 95-%-KI 0,96–2,66, nicht signifikant). Vergleichsbasis vier Wochen und die 30-km-Untergrenze sind Festlegungen dieser App. Hinweis, kein Risikowert.',
+    reference: null,
+    note: 'Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Explorative Kohorte mit Laufanfängern: über 30 % Steigerung ging mit mehr umfangsbedingten Verletzungen einher (HR 1,59; 95-%-KI 0,96–2,66, nicht signifikant). Vergleichsbasis vier Wochen und die 30-km-Untergrenze sind Festlegungen dieser App. Hinweis, kein Risikowert.',
   },
   {
     metricKey: 'run_taper_projection',
@@ -279,9 +279,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'e1rm_block_compare',
     source: 'provisional',
-    formula: 'Mittel der besten e1RM je Einheit der letzten 28 Tage gegen die 28 davor; unter 1 % «unverändert»',
+    formula: 'Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens eine Wiederholung',
     reference: null,
-    note: 'Die 1-%-Grenze stammt aus dem Coaching-System v4 und hat keine Quelle; sie liegt unter der üblichen Tagesschwankung eines e1RM. Zu ersetzen durch einen Vergleich gegen die eigene Streuung wie in change.ts (1,96 · √2 · typischer Fehler).',
+    note: 'KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen.',
   },
   {
     metricKey: 'hrv_artifact_rule',

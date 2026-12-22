@@ -136,65 +136,8 @@
     "percentile": "percentil",
     "percentOfBest": "% af bedste"
   },
-  "welcome": {
-    "eyebrow": "KYDON – Performance Diagnostics",
-    "headline": "Find ud af, hvor du reelt står.",
-    "body": "Sportsspecifikke test, referenceværdier med kilde, en præstationsprofil og den næste fornuftige test. Derfra kan der komme en træningsplan — kun ud fra dokumenterede regler.",
-    "continueEmail": "Fortsæt med e-mail",
-    "haveAccount": "Jeg har en konto",
-    "viewDemo": "Se demo",
-    "legal": "Ved at fortsætte accepterer du brugsbetingelserne og bekræfter, at du har læst privatlivspolitikken.",
-    "startOwn": "Opret dine egne data",
-    "privacy": "Der måles først på din enhed, også uden net. Med din konto sikkerhedskopieres dine data automatisk på servere i EU; en træner ser kun det, du deler. Eksporten er altid komplet og gratis.",
-    "points": [
-      "Sportsspecifik diagnostik",
-      "Referenceværdier med kilder",
-      "Benchmarking af præstation",
-      "Personlig udvikling"
-    ],
-    "halo": {
-      "version": "Performance Diagnostics · v1",
-      "navLabel": "Sidenavigation",
-      "nav": {
-        "what": "Hvad der måles",
-        "how": "Tilgang",
-        "privacy": "Privatliv"
-      },
-      "lines": [
-        "Find ud af,",
-        "hvor du reelt",
-        "står."
-      ],
-      "since": "sikret i EU",
-      "aboutLabel": "om kydon",
-      "aboutHeadline": "Kydon måler, sætter det i kontekst og viser, hvad der faktisk ændrede sig — og hvad der bare var en god dag.",
-      "aboutBody": "Sportsspecifikke testprotokoller, referenceværdier med kilde, en præstationsprofil over seks akser og den næste fornuftige test. Ingen opfundne normer, ingen medicinske udsagn.",
-      "cards": {
-        "protocol": {
-          "title": "Testprotokoller",
-          "body": "Hver test med fremgangsmåde, enhed og betingelser — så den næste måling kan sammenlignes med den forrige."
-        },
-        "dimensions": {
-          "title": "Seks akser",
-          "body": "Maksimal styrke, relativ styrke, styrkeudholdenhed, udholdenhed, power, agility — vurderet hver for sig, læst samlet."
-        },
-        "reference": {
-          "title": "Reference og ændring",
-          "body": "Din percentil, hvor der findes en dokumenteret reference — og en ændring først, når den overstiger din egen variation."
-        }
-      },
-      "claim": "Measure. Benchmark. Develop.",
-      "missionLabel": "tilgang:",
-      "missionA": "Diagnostik for enhver",
-      "missionB": "ambition",
-      "systemNote": "Målesystemer til moderne atleter.",
-      "missionBody": "Vi omsætter rå målinger til klare profiler — fra testprotokol over præstationsprofil til langsigtet udvikling. Vi påstår ikke, hvad der ikke kan vises: uden en dokumenteret reference er der ingen percentil, og under din egen typiske målefejl er der ingen ændring."
-    },
-    "legalTerms": "Brugsbetingelser",
-    "legalPrivacy": "Privatlivspolitik",
-    "legalImprint": "Kolofon"
-  },
   "storage": {
+    "reimportRuns": "Afviste løb: importér den oprindelige fil igen under Analyse → Løb. De gamle poster bevares.",
     "blocked": "Enhedens lager er fuldt eller utilgængeligt (privat tilstand). Nye indtastninger er ikke sikkert gemt — eksportér dine data nu.",
     "migrated": "Dine data stammer fra en ældre version (version {{from}}) og er blevet overført. Intet er gået tabt.",
     "newerVersion": "Disse data er gemt af en nyere version af KYDON. Denne app er ældre og rører dem ikke: de vises ikke, og ændringer i denne session gemmes ikke. Opdater appen, før du fortsætter.",
@@ -452,6 +395,7 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Pres 10RM",
     "hrEndBpm": "Puls ved slut",
+    "hrAfter1min": "Puls efter 1 min",
     "hrAfter60Bpm": "Puls efter 60 s",
     "successfulAttempts": "Vellykkede forsøg",
     "posture": "Kropsstilling",
@@ -1053,22 +997,6 @@
       "now": "I dag"
     }
   },
-  "intro": {
-    "label": "Introsekvens",
-    "tagline": "Mål · Placér · Forstå · Udvikl",
-    "skip": "Spring over",
-    "notMeasured": "ikke målt endnu",
-    "setting": "Sekvens ved åbning",
-    "settingHint": "Den korte introsekvens, når appen starter. Den kører højst én gang pr. session og kan altid springes over.",
-    "system": "System klar",
-    "stages": [
-      "Præstationsdiagnostik",
-      "Testprotokoller",
-      "Seks akser",
-      "Referencesammenligning",
-      "Kydon"
-    ]
-  },
   "focus": {
     "title": "Træningsfokus",
     "hint": "Et fund fra diagnostikken, en prioritet og din sætning om det. Ikke en træningsplan.",
@@ -1109,82 +1037,6 @@
     "reportIntro": "Sat af træneren. Vurderingen ved siden af er målt, ikke skønnet."
   },
   "auth": {
-    "eyebrow": "Log ind",
-    "claim": "Measure. Benchmark. Develop.",
-    "noBackend": "Der er ingen tjeneste sat op til denne version. KYDON kræver en konto, så login er ikke muligt her.",
-    "signIn": "Log ind",
-    "register": "Opret konto",
-    "email": "E-mail",
-    "password": "Adgangskode",
-    "passwordNotStored": "Sendes krypteret til login-tjenesten og gemmes ikke på denne enhed.",
-    "name": "Navn",
-    "defaultName": "Atlet",
-    "createAccount": "Opret konto",
-    "next": "Næste",
-    "back": "Tilbage",
-    "roleQuestion": "Hvad bruger du KYDON til?",
-    "role": {
-      "athlete": "Jeg vil teste mig selv",
-      "coach": "Jeg træner et hold",
-      "both": "Begge dele"
-    },
-    "roleHint": {
-      "athlete": "Dine egne værdier, din historik, dine rapporter.",
-      "coach": "Flere atleter, gruppetests, træningsfokus pr. person.",
-      "both": "Jeg vil bruge KYDON til mine egne præstationstest og til at træne mine atleter. De to områder holdes adskilt. Jeg bestemmer selv, hvilke data jeg deler med andre."
-    },
-    "planQuestion": "Hvilken pakke passer? Du kan altid ændre det.",
-    "planNotYet": "Intet kan købes endnu: der er ingen betalingsbehandling. Valget huskes og former, hvad appen tilbyder — det er ikke en bestilling.",
-    "planSkip": "Beslut senere",
-    "signOut": "Log ud",
-    "signOutAndWipe": "Log ud, og ryd enheden",
-    "wipeConfirmTitle": "Slet alle data på denne enhed?",
-    "wipeConfirmBody": "Målinger, profiler og indstillinger for denne app fjernes fra enheden — endeligt. Det, der er synkroniseret med din konto, bliver på serveren og kommer tilbage ved næste login. Det, der er kommet til siden sidste synkronisering, findes så kun i eksporten.",
-    "wipeConfirm": "Slet permanent",
-    "wipeCancel": "Annuller",
-    "deleteAccount": "Slet kontoen permanent",
-    "deleteAccountHint": "Sletter kontoen og alle data, der er gemt med den på serveren. Eksportér først det, du vil beholde.",
-    "deleteConfirmTitle": "Slet kontoen og alle data?",
-    "deleteConfirmBody": "Kontoen, serverkopien og alle måleværdier fjernes. Klienter, du håndterer uden egen konto, slettes også; klienter med egen konto beholder deres data. Dette trin kan ikke fortrydes.",
-    "deleteConfirm": "Slet permanent",
-    "deleteFailed": {
-      "not_configured": "Der er ingen tjeneste sat op til denne version; der er intet at slette på en server.",
-      "offline": "Ingen forbindelse. Prøv igen senere.",
-      "unauthorized": "Sessionen er udløbet. Log ind igen, og prøv på ny.",
-      "failed": "Sletningen mislykkedes. Intet blev fjernet."
-    },
-    "signedInAs": "Logget ind som {{name}}",
-    "planChosen": "Valgt pakke: {{plan}}",
-    "planNone": "Ingen pakke valgt endnu.",
-    "signOutKeepsData": "Log ud afslutter login på denne enhed. Dine målinger bliver her og er sikret på din konto — efter næste login fortsætter du, hvor du slap.",
-    "backendNote": "KYDON kræver en konto. Der måles først på din enhed, også uden net; når du logger ind, sikkerhedskopieres dine data automatisk på servere i EU. Det, der allerede ligger på enheden, bevares.",
-    "passwordRule": "Mindst {{count}} tegn.",
-    "confirmTitle": "Bekræft din e-mail",
-    "confirmBody": "Vi har sendt en besked til {{email}}. Åbn linket i den, så kan du logge ind.",
-    "backToSignIn": "Tilbage til login",
-    "forgotPassword": "Glemt adgangskode?",
-    "resetSent": "Hvis der findes en konto for den adresse, er en besked på vej.",
-    "resetNeedsEmail": "Skriv først din e-mailadresse ovenfor — det er dertil, linket til en ny adgangskode bliver sendt.",
-    "resetTooMany": "Der er lige bedt om for mange links. Vent et øjeblik, og prøv så igen.",
-    "working": "Et øjeblik …",
-    "error": {
-      "invalid_credentials": "E-mail eller adgangskode er ikke korrekt.",
-      "email_taken": "Der findes allerede en konto for denne e-mail. Log ind eller nulstil adgangskoden.",
-      "weak_password": "Adgangskoden er for kort.",
-      "needs_confirmation": "Denne e-mail er ikke bekræftet endnu. Linket ligger i din indbakke.",
-      "too_many_attempts": "For mange mislykkede forsøg. Vent et øjeblik, og prøv igen.",
-      "offline": "Ingen forbindelse. KYDON skal bruge net én gang til login — derefter kan du også måle offline.",
-      "not_configured": "Der er ikke konfigureret noget projekt for denne enhed.",
-      "unknown": "Det virkede ikke. Prøv venligst igen senere."
-    },
-    "recovery": {
-      "title": "Ny adgangskode",
-      "intro": "For {{email}}. Bagefter er du logget ind.",
-      "newPassword": "Ny adgangskode",
-      "save": "Gem adgangskode",
-      "expired": "Linket er udløbet eller allerede brugt. Bed om et nyt via »Glemt adgangskode?« på login-skærmen.",
-      "samePassword": "Den nye adgangskode skal være forskellig fra den tidligere."
-    },
     "planPrice": {
       "free": "gratis, permanent",
       "once": "{{amount}} € én gang · indtil din dato",
@@ -1412,7 +1264,7 @@
     },
     "best": {
       "title": "Rekorder",
-      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM.",
+      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM. KYDON-regel, ikke videnskabeligt gennemgået: reserven (RIR) tæller som gentagelser. De seneste 4 uger sammenlignes med de 4 før, fra fire træningsdage i den tidligere blok og to i den seneste. En forskel tæller først ud over din sædvanlige variation, og mindst cirka 3 % (én gentagelse).",
       "empty": "Rekorder opstår med det første pas.",
       "sessions_one": "{{count}} pas",
       "sessions_other": "{{count}} pas",
@@ -1420,7 +1272,7 @@
       "block": {
         "up": "seneste 4 uger {{delta}} % over de 4 før",
         "down": "seneste 4 uger {{delta}} % under de 4 før",
-        "unchanged": "seneste 4 uger uændret i forhold til de 4 før"
+        "within_noise": "seneste 4 uger: ingen påviselig forskel til de 4 før"
       }
     },
     "week": {
@@ -1480,7 +1332,6 @@
       "stress_above_baseline": "Stress: gns7 {{recent}} ligger {{pct}} % over gns28 {{base}}.",
       "weight_change_fast": "Vægt: {{kg}} kg på syv dage ({{pct}} %), uden for den satte ramme på {{limit}} % pr. uge.",
       "adherence_low": "Planoverholdelse: gns7 {{recent}} af 5, under den satte tærskel {{limit}}.",
-      "plateau": "{{exercise}}: e1RM de sidste fire uger ({{current}} kg) uændret i forhold til de fire før ({{previous}} kg).",
       "data_thin": "Fuldstændighed {{pct}} % af de sidste 14 dage, under de satte {{limit}} %."
     },
     "decision": {
@@ -1607,9 +1458,9 @@
     },
     "reference": {
       "title": "Reference, intet mål",
-      "why": "Målt slår skønnet: det observerede forbrug står før det beregnede.",
+      "why": "Begge forbrugstal er skøn. Tallet fra dine poster står forrest, tallet fra formlen ved siden af.",
       "observed": "Observeret forbrug",
-      "observedMeta": "fra {{days}} dages indtag og {{delta}} kg vægtændring over 28 dage",
+      "observedMeta": "ud fra {{days}} dage med måltider og {{delta}} kg forskel mellem første og sidste uge (21 dages afstand)",
       "observedNeeds": "kræver {{days}} dage med måltider og vægt i start og slutning",
       "tdee": "Beregnet forbrug",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1624,7 +1475,7 @@
         "1_725": "Meget aktiv",
         "1_9": "Ekstremt aktiv"
       },
-      "formula": "Basalstofskifte efter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. Skønsfejl omkring ±{{error}} %. PAL er selvangivet, ikke målt.",
+      "formula": "Hvilestofskifte efter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier med voksne idrætsudøvere lå formlen kun for omkring halvdelen inden for ±10 % af den målte værdi (O’Neill m.fl. 2023, CC BY 4.0). Brug den som et groft skøn. PAL er din egen oplysning, ikke en måling.",
       "noTarget": "Det er en målestok, ikke et mål. Appen siger ikke, hvad du skal spise."
     },
     "links": {

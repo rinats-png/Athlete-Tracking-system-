@@ -9,7 +9,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAllPlanWeeks, useLibrary } from '@/features/library/useLibrary'
 import { UnreviewedBanner } from '@/features/library/bits'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
-import { DISCIPLINES } from '@/data/sportProfiles'
+import { DISCIPLINES, SPORT_CATEGORIES } from '@/data/sportProfiles'
 import { TRAINING_FOCI, type TrainingFocus } from '@/data/searchFocus'
 import { testThumbImage } from '@/data/testImages'
 import { exerciseThumbImage, goalImage, intentImage } from '@/data/visuals'
@@ -189,7 +189,7 @@ export function SearchScreen() {
           `search-sport-${doc.id}`,
           <span className="thumb inline-flex items-center justify-center bg-accent-quiet text-accent-text"><Medal size={18} aria-hidden /></span>,
           name(doc),
-          d ? t('search.sportSub', { count: d.tests.filter((x) => x.role === 'core').length }) : '',
+          d ? `${pick(SPORT_CATEGORIES.find((c) => c.id === d.categoryId)?.name, locale)} · ${t('search.sportSub', { count: d.tests.filter((x) => x.role === 'core').length })}` : '',
         )
       }
       case 'plan': {

@@ -11,7 +11,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { newId } from '@/lib/store/localStore'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { hasConsent, peakSummary, photosOfDay } from '@/domain/health'
+import { ageAllows, hasConsent, peakSummary, photosOfDay } from '@/domain/health'
 import { PEAK_STAGES } from '@/lib/store/schema'
 import type { StoredPeakDay, StoredPeakWeek } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
@@ -36,11 +36,13 @@ import { localDay } from '@/domain/diary'
 export function PeakWeekScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { health, peakWeeks, savePeakWeek, deletePeakWeek } = useAppData()
+  const { data, health, peakWeeks, savePeakWeek, deletePeakWeek } = useAppData()
   const [openId, setOpenId] = useState<string | null>(peakWeeks[0]?.id ?? null)
   const [creating, setCreating] = useState(false)
   const sorted = [...peakWeeks].sort((a, b) => b.eventDate.localeCompare(a.eventDate))
   const open = sorted.find((w) => w.id === openId) ?? null
+  // Schutzregel (KYDON, nicht wissenschaftlich geprüft): Neues nur ab 18; Vorhandenes bleibt lesbar und löschbar.
+  const adult = ageAllows(data.profile.birthDate)
 
   const create = (name: string, eventDate: string) => {
     const at = new Date().toISOString()
@@ -60,19 +62,32 @@ export function PeakWeekScreen() {
       </Button>
       <ScreenHeader eyebrow={t('peak.eyebrow')} title={t('peak.title')} intro={t('peak.intro')} image={AREA_IMAGES.peak} />
 
+      {!adult && (
+        <Panel className="mb-4" data-testid="peak-age">
+          <div className="px-4 py-3 text-[13px] leading-relaxed">
+            <p className="max-w-[62ch] text-ink-secondary">{t('peak.age')}</p>
+            <Button asChild variant="outline" size="sm" className="mt-3">
+              <Link to="/profil">{t('nav.profile')}</Link>
+            </Button>
+          </div>
+        </Panel>
+      )}
+
       <Panel className="mb-4">
         <PanelHeader
           title={t('peak.events')}
           subtitle={t('peak.eventsHint')}
           action={
-            <Button type="button" variant="primary" size="sm" onClick={() => setCreating((v) => !v)}>
-              <Plus size={13} aria-hidden />
-              {t('peak.new')}
-            </Button>
+            adult ? (
+              <Button type="button" variant="primary" size="sm" onClick={() => setCreating((v) => !v)}>
+                <Plus size={13} aria-hidden />
+                {t('peak.new')}
+              </Button>
+            ) : undefined
           }
         />
         <div className="px-4 py-3">
-          {creating && <NewWeek onCreate={create} onCancel={() => setCreating(false)} />}
+          {adult && creating && <NewWeek onCreate={create} onCancel={() => setCreating(false)} />}
           {sorted.length === 0 && !creating && <p className="text-[13px] text-ink-secondary">{t('peak.empty')}</p>}
           <ul className="divide-y divide-line">
             {sorted.map((w) => {
@@ -180,14 +195,16 @@ export function PeakWeekScreen() {
             title={t('peak.days')}
             subtitle={t('peak.daysHint')}
             action={
-              <Button type="button" variant="primary" size="sm" onClick={() => setAdding((v) => !v)}>
-                <Plus size={13} aria-hidden />
-                {t('peak.addDay')}
-              </Button>
+              adult ? (
+                <Button type="button" variant="primary" size="sm" onClick={() => setAdding((v) => !v)}>
+                  <Plus size={13} aria-hidden />
+                  {t('peak.addDay')}
+                </Button>
+              ) : undefined
             }
           />
           <div className="px-4 py-3">
-            {adding && <DayForm week={week} onSave={saveDay} onDone={() => setAdding(false)} />}
+            {adult && adding && <DayForm week={week} onSave={saveDay} onDone={() => setAdding(false)} />}
             {days.length === 0 && !adding && <p className="text-[13px] text-ink-secondary">{t('peak.noDays')}</p>}
             <ul className="divide-y divide-line">
               {days.map((d) => (
