@@ -39,26 +39,29 @@
   --plane:          var(--k-sand);
   --plane-glow-1: #F9FAF6;
   --plane-glow-2: #DCEADA;
-  --surface: #FCFCF9;
+  --surface: #FEFEFD;
   --surface-raised: #FFFFFF;
   --surface-sunken: var(--k-stone);
 
   /* Schrift. */
   --ink:            var(--k-ink);
-  --ink-secondary: #3F4A43;
-  --ink-muted: #535E57;
+  --ink-secondary: #47524B;
+  --ink-muted: #59655E;
+  /* Kennung über Titeln (Messwert der Vorschau #527161, für AA auf allen Flächen leicht dunkler). */
+  --eyebrow: #4C6A5A;
 
   /* Linien. */
   --line: #E1E5DD;
   --line-strong: #737B74;
   --grid: #E1E5DD;
 
-  /* Aktion: das tiefe Grün trägt Schrift und kontraststarke Flächen, der
-     Verlauf zum Blattgrün die Aktionsfläche (--k-action). */
+  /* Aktion: das tiefe Grün trägt Schrift und die Haupttaste auf hellem
+     Grund. Limette ist Aktionsfläche nur auf Dunkel (Wert-, Bildkarte,
+     dunkler Modus) — so stehen nie zwei Aktionsfarben auf einem Grund. */
   --accent-glow: #B8F694;
-  --accent: #15603A;
+  --accent: #176A45;
   --accent-ink:     #FFFFFF;
-  --accent-text: #11633A;
+  --accent-text: #146F40;
   --accent-quiet:   rgb(22 163 74 / 0.10);
   --card-image-opacity: 0.42;
   --focus:          #15532F;
@@ -108,8 +111,19 @@
   --halo-plume-2: rgb(245 158 11 / 0.08);
 
   /* Formrollen der Vorlage. */
-  --k-action: linear-gradient(142deg, #BEF79C, #B2F08C);
-  --k-action-ink: #13261A;
+  --k-action: linear-gradient(180deg, #1A7049, #176A45);
+  --k-action-ink: #FFFFFF;
+  --k-action-edge: rgb(255 255 255 / 0.16);
+  /* Umschalter: Bahn hinter den Segmenten. */
+  --segment-track: #E5E9E1;
+  /* Fortschritt: Balken und Bahn. */
+  --k-progress: #1A9C59;
+  --k-progress-track: #E8EEE8;
+  /* Leise Hinweisflächen: bestätigend und warnend (Schrift --k-tone-*-ink). */
+  --k-tone-ok: #E4EEDF;
+  --k-tone-ok-ink: #17503A;
+  --k-tone-note: #FFF0D9;
+  --k-tone-note-ink: #73491C;
   --k-signal-ok: var(--k-green);
   --k-signal-note: var(--k-amber);
   --k-signal-error: var(--k-red);
@@ -223,6 +237,7 @@
     --ink: #F1F4EF;
     --ink-secondary: #D8E0DA;
     --ink-muted: #ADBAB1;
+    --eyebrow: #A9C9B4;
     --line: #2E3D33;
     --line-strong: #7F9085;
     --grid: #26342B;
@@ -257,6 +272,14 @@
     --halo-plume-2: rgb(184 246 148 / 0.08);
     --k-action: linear-gradient(142deg, #C3F8A3, #B2F08C);
     --k-action-ink: #10251A;
+    --k-action-edge: rgb(255 255 255 / 0.4);
+    --segment-track: rgb(240 250 242 / 0.10);
+    --k-progress: #6FD391;
+    --k-progress-track: rgb(240 250 242 / 0.12);
+    --k-tone-ok: #1B3427;
+    --k-tone-ok-ink: #CDEFD7;
+    --k-tone-note: #3A2D16;
+    --k-tone-note-ink: #F4D49A;
     --k-signal-ok: var(--k-green);
     --k-signal-note: #E9B45C;
     --k-signal-error: #EF4444;
@@ -317,6 +340,7 @@
   --ink: #F1F4EF;
   --ink-secondary: #D8E0DA;
   --ink-muted: #ADBAB1;
+  --eyebrow: #A9C9B4;
   --line: #2E3D33;
   --line-strong: #7F9085;
   --grid: #26342B;
@@ -351,6 +375,14 @@
   --halo-plume-2: rgb(184 246 148 / 0.08);
   --k-action: linear-gradient(142deg, #C3F8A3, #B2F08C);
   --k-action-ink: #10251A;
+  --k-action-edge: rgb(255 255 255 / 0.4);
+  --segment-track: rgb(240 250 242 / 0.10);
+  --k-progress: #6FD391;
+  --k-progress-track: rgb(240 250 242 / 0.12);
+  --k-tone-ok: #1B3427;
+  --k-tone-ok-ink: #CDEFD7;
+  --k-tone-note: #3A2D16;
+  --k-tone-note-ink: #F4D49A;
   --k-signal-ok: var(--k-green);
   --k-signal-note: #E9B45C;
   --k-signal-error: #EF4444;
@@ -501,13 +533,20 @@ body {
 /* Kennung über dem Seitentitel und über Wertkarten (Vorschau 17B):
    gesperrte Versalien, leise grün. */
 .eyebrow {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--eyebrow-ink, color-mix(in oklab, var(--accent-text) 62%, var(--ink-muted)));
+  color: var(--eyebrow-ink, var(--eyebrow));
   overflow-wrap: anywhere;
+}
+
+/* Auf dunklen Karten ist die Aktionsfläche Limette (in beiden Modi). */
+.deep-card, .measure-hero, .photo-card {
+  --k-action: linear-gradient(142deg, #BEF79C, #B2F08C);
+  --k-action-ink: #13261A;
+  --k-action-edge: rgb(255 255 255 / 0.4);
 }
 
 /* Dunkelgrüne Wertkarte (Vorschau 17B «Dein Ergebnis»): in beiden Themes dunkel. */
@@ -582,8 +621,11 @@ body {
 }
 
 /* Inter für Überschriften: normale Großschreibung, leicht verdichtet. */
-.font-display { letter-spacing: -0.015em; }
-h1.font-display, h2.font-display { letter-spacing: -0.02em; }
+.font-display { letter-spacing: -0.02em; }
+h1.font-display { letter-spacing: -0.035em; }
+h2.font-display { letter-spacing: -0.025em; }
+/* Abschnittstitel der Vorschau: 21 px, fett, eng. */
+.section-title { font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); hyphens: auto; overflow-wrap: anywhere; }
 
 /* --- Flächen und Ebenen -------------------------------------------------
  *
@@ -1217,7 +1259,7 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 }
 
 /* Kleines Vorschaubild in Listen (Pläne, Tests, Einheiten). */
-.thumb { width: 48px; height: 48px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; background: var(--surface-sunken); }
+.thumb { width: 60px; height: 48px; border-radius: 14px; object-fit: cover; flex-shrink: 0; background: var(--surface-sunken); }
 
 /* Übungsdatenbank (R10.4): Schnellmuster in einer Zeile, seitlich scrollbar
    ohne Balken; rechts blendet die Zeile weich aus, damit erkennbar ist, dass
@@ -1304,7 +1346,7 @@ h1.font-display, h2.font-display { letter-spacing: -0.02em; }
 .k-value { font-family:var(--font-body); font-weight:500; line-height:1.04; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
 .k-stage .k-value { font-size:clamp(40px,min(16vw,11dvh),68px); }
 .k-action { min-block-size:48px; min-inline-size:48px; border:0; border-radius:999px;
-  background:var(--k-action); color:var(--k-action-ink); box-shadow:inset 0 1px 0 var(--glass-edge),var(--elev-1); }
+  background:var(--k-action); color:var(--k-action-ink); box-shadow:inset 0 1px 0 var(--k-action-edge),var(--elev-1); }
 .k-shell :focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
 }
 @supports (corner-shape:squircle) {

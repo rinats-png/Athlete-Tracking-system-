@@ -4,7 +4,8 @@ import { PLAN_IDS, loadExercises, loadExerciseText, loadLibraryTable, loadPlanWe
 import type { ExerciseText, LibraryExercise, PlanWeek, ProgramIndex } from '@/domain/libraryTypes'
 import type { ImportLibrary } from '@/domain/planLibraryMatch'
 import { mapExercise, mapExerciseText, mapPlanWeeks, mapProgramIndex, translator } from '@/domain/libraryI18n'
-import { toAppLocale } from '@/i18n/locales'
+import { APP_LOCALES, toAppLocale } from '@/i18n/locales'
+import type { SuspectReference } from '@/domain/planSuspect'
 
 /**
  * Bibliothek in der Sprache der Oberfläche. Deutsch kommt unverändert; jede
@@ -121,4 +122,35 @@ export function useExerciseText(category: string | undefined, id: string | undef
     }
   }, [category, id, lang])
   return text
+}
+
+/** Jede Bibliothekseinheit in jeder Sprache: eine alte Vorlage kann in einer anderen Oberflächensprache entstanden sein. */
+async function suspectReferences(): Promise<SuspectReference[]> {
+  const out: SuspectReference[] = []
+  for (const lang of APP_LOCALES) {
+    const names = new Map((await exercisesIn(lang)).map((e) => [e.id, e.name]))
+    for (const weeks of await Promise.all(PLAN_IDS.map((id) => weeksIn(lang, id)))) {
+      for (const session of (weeks ?? []).flatMap((w) => w.sessions)) {
+        out.push({
+          title: session.name,
+          conditioning: session.items.some((i) => i.kind === 'conditioning'),
+          exercises: session.items.flatMap((i) => (i.kind === 'exercise' ? [{ name: names.get(i.exercise_id) ?? i.exercise_id, reps: i.reps == null ? null : String(i.reps) }] : [])),
+        })
+      }
+    }
+  }
+  return out
+}
+
+/** Vergleichsgrundlage für `planSuspicion`; `null`, solange sie lädt. */
+export function useSuspectReferences(): SuspectReference[] | null {
+  const [refs, setRefs] = useState<SuspectReference[] | null>(null)
+  useEffect(() => {
+    let alive = true
+    void cached('suspect', suspectReferences).then((r) => alive && setRefs(r), () => undefined)
+    return () => {
+      alive = false
+    }
+  }, [])
+  return refs
 }
