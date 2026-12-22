@@ -72,6 +72,9 @@ def nachpruefen(alle):
             'groesste': groesste, 'richtung_verletzt': verkehrt}
 
 
+LAGE_TEXT = {'freistil': 'Freistil', 'ruecken': 'Rücken', 'brust': 'Brust', 'schmetterling': 'Schmetterling'}
+
+
 def rechnen(ordner):
     alle = tabellen(g.xlsx(g.datei(ordner, DATENSATZ)))
     p = nachpruefen(alle)
@@ -88,20 +91,25 @@ def rechnen(ordner):
                     von, _, bis = stufe.partition('-')
                     gruppen.append({
                         'test': test, 'passung': 'wettkampffeld',
-                        'bedingungen': ['Offizielle Wettkampfzeit auf der 25-m-Bahn.',
-                                        'Verglichen werden Jahresbestzeiten; eine Trainingszeit passt nicht.'],
+                        'bedingungen': [f'Offizielle Wettkampfzeit über {meter} m {LAGE_TEXT[lage]} auf der 25-m-Bahn.',
+                                        'Verglichen werden Jahresbestzeiten; eine Trainingszeit passt nicht.',
+                                        'Alter ist Wettkampfjahr minus Geburtsjahr.', 'Ohne Neoprenanzug.'],
                         'kennzahl': 'zeit', 'einheit': 's', 'besser': 'niedrig',
                         'geschlecht': geschlecht, 'alter_von': int(von), 'alter_bis': int(bis or von),
                         'merkmale': {'lage': lage, 'strecke_m': meter, 'bahn_m': 25, 'analyse': analyse},
                         'n': None, 'n_art': 'messungen',
                         'perzentile': {str(k): g.runden(t['C'][k], 0.01) for k in PERZENTILE},
                         'perzentil_richtung': 'hoch_ist_besser',
-                        'hausvorschlag': 'keine'})
+                        'hausvorschlag': 'keine',
+                        'zurueck_grund': None if analyse == 'querschnitt' else
+                        'Der Längsschnitt zählt nur, wer mit 21 bis 26 Jahren noch antrat; laut Prüfung nicht anzeigen.'})
     return g.ergebnis(
         DATENSATZ['id'], art='modelliert',
         zuschreibung='Born, D.-P., Rüeger, E., Beaven, C. M., Romann, M. (2022): Sci Rep 12, 10292, '
-                     'doi 10.1038/s41598-022-13837-3, Zusatzdatei 1. Auswahl und Rundung durch KYDON.',
+                     'doi 10.1038/s41598-022-13837-3, Zusatzdatei 1. Auswahl und Rundung durch KYDON. '
+                     'Lizenz: https://creativecommons.org/licenses/by/4.0/',
         lizenz='CC-BY-4.0',
         auswahl='Verglichen wird mit Jahresbestzeiten aus europäischen Kurzbahn-Wettkämpfen 2003 bis '
-                '2019, also mit Wettkampfschwimmern und nicht mit Freizeitschwimmern.',
+                '2019, also mit Wettkampfschwimmern und nicht mit Freizeitschwimmern. '
+                'Die Werte sind modelliert. Ab 21 Jahren ist die Altersgruppe breiter, der Rang springt dort ohne Leistungsänderung.',
         ausschluesse=[], gruppen=gruppen)

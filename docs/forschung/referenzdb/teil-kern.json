@@ -33,7 +33,7 @@
    "flying_sprint_20m"
   ],
   "werte": [],
-  "geprueft_von": "ki_doppelt"
+  "geprueft_von": "ki_doppelt_und_unabhaengig"
  },
  {
   "abruf": "2026-12-22",
@@ -73,7 +73,7 @@
   "werte": [
    "schwimmen-born.json"
   ],
-  "geprueft_von": "ki_doppelt"
+  "geprueft_von": "ki_doppelt_und_unabhaengig"
  },
  {
   "abruf": "2026-12-22",
@@ -101,7 +101,7 @@
   "personen": 307456,
   "messungen_verwertbar": 934492,
   "entscheidung": "verwendet",
-  "grund": "Wettkampflasten, nur Einordnung im Wettkampffeld. Gleiche Rohdaten wie die schon eingebaute Arbeit 10.1016/j.jsams.2024.07.005, also kein zweiter Beleg. «Personen» zählt die Personen mit verwertbarer Zeile.",
+  "grund": "Wettkampflasten, nur Einordnung im Wettkampffeld. Gleiche Rohdaten wie die schon eingebaute Arbeit 10.1016/j.jsams.2024.07.005, also kein zweiter Beleg. Die Quelle gibt ihre Daten gemeinfrei, sammelt sie aber von Verbänden; deren Rechte sind nicht geprüft. «Personen» zählt die Personen mit verwertbarer Zeile.",
   "tests": [
    "back_squat_1rm",
    "bench_press_1rm",
@@ -110,7 +110,7 @@
   "werte": [
    "openpowerlifting.json"
   ],
-  "geprueft_von": "ki_doppelt"
+  "geprueft_von": "ki_doppelt_und_unabhaengig"
  },
  {
   "abruf": "2026-12-22",
@@ -180,7 +180,7 @@
   "werte": [
    "cmj-15525532.json"
   ],
-  "geprueft_von": "ki_doppelt"
+  "geprueft_von": "ki_doppelt_und_unabhaengig"
  },
  {
   "abruf": "2026-12-22",
@@ -194,7 +194,7 @@
   "url": "https://zenodo.org/records/6325735",
   "version": null,
   "lizenz": "vorbehalt",
-  "lizenz_fundstelle": "Zenodo-Metadaten CC BY 4.0; Beschreibung §4.1 «Terms of Use» beschränkt auf Forschung und Lehre",
+  "lizenz_fundstelle": "Zenodo-Metadaten CC BY 4.0; Beschreibung §4.1 «Terms of Use»: «for coach, athlete and exercise science / exercise medicine education and usage only»",
   "lizenz_urteil": "ausgeschlossen",
   "dateien": [
    {
@@ -208,7 +208,7 @@
   "personen": null,
   "messungen_verwertbar": 0,
   "entscheidung": "lizenz_ausgeschlossen",
-  "grund": "Nutzungsvorbehalt trotz CC-Angabe; die Dateien enthalten Geburts- und Testdatum. Geladene Kopie gelöscht. Klärung mit den Autoren wäre Sache des Betreibers.",
+  "grund": "Nutzungsvorbehalt widerspricht der CC-Angabe und ist mehrdeutig; die Dateien enthalten Geburts- und Testdatum. Geladene Kopie gelöscht. Klärung mit den Autoren wäre Sache des Betreibers.",
   "tests": [],
   "werte": [],
   "geprueft_von": "ki_einfach"

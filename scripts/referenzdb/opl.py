@@ -8,6 +8,7 @@ Die Gegenproben landen als Gruppenzahlen in <ordner>/gegenproben.json.
 """
 import io
 import json
+import os
 import random
 import re
 import secrets
@@ -16,6 +17,7 @@ import zipfile
 from bisect import bisect_left
 from collections import Counter
 from math import ceil
+from multiprocessing import Pool
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
@@ -113,19 +115,34 @@ def kennwerte(werte, schritt, schluessel):
     return k
 
 
-def bedingungen(ausruestung, art, doping):
-    ausr = {'raw': 'Ohne Kniebandagen und ohne Stützanzug (Raw; Kniestulpen erlaubt).',
+def bedingungen(ausruestung, art, doping, test):
+    ausr = {'raw': 'Ohne Kniebandagen und ohne Stützanzug (Raw; Kniehülsen (Sleeves) erlaubt).',
             'wraps': 'In einer Klasse, in der Kniebandagen erlaubt sind (Wraps).',
             'single-ply': 'In einlagiger Stützausrüstung (Single-ply).',
             'multi-ply': 'In mehrlagiger Stützausrüstung (Multi-ply).'}[ausruestung]
     return [
         'Gültiger Versuch in einem Wettkampf nach Verbandsregeln; bester von drei Versuchen.',
+        'Genau eine Wiederholung, nicht aus mehreren geschätzt.',
+        'Körpergewicht von der Wettkampfwaage, Alter am Wettkampftag.',
         ausr,
         'Im Dreikampf (Kniebeuge, Bankdrücken, Kreuzheben am selben Tag).' if art == 'dreikampf'
         else 'In einem Wettkampf nur in dieser Übung.',
         'Start in einer als dopinggeprüft geführten Kategorie.' if doping == 'geprueft'
         else 'Start in einer Kategorie, die nicht als dopinggeprüft vermerkt ist.',
-    ]
+    ] + (['Konventionell und Sumo sind in der Quelle nicht getrennt.'] if test == 'deadlift_1rm' else [])
+
+
+def zurueck(ausruestung, geschlecht, klasse_, alter, n):
+    """Auflagen aus PRUEFUNG.md; None heisst: übergeben."""
+    if ausruestung != 'raw':
+        return 'Ausrüstung: in der Prüfung nicht freigegeben, bei Single-ply fehlt das Alter meist.'
+    if alter[0] < 20:
+        return 'Unter 20 Jahren fehlt das Alter vor allem bei schwächeren Startenden; das Feld ist nach oben verzerrt.'
+    if klasse_ == {'F': '-43', 'M': '-53'}[geschlecht]:
+        return 'Diese Klasse gibt es nach IPF-Regeln nur für Sub-Junioren und Junioren.'
+    if n < g.MINDESTZAHL[50]:
+        return 'Zu wenige Personen.'
+    return None
 
 
 def gruppen_bauen(sammlung):
@@ -135,7 +152,7 @@ def gruppen_bauen(sammlung):
         stelle = 0 if kl is None else 1 + [klasse(sex, x) for x in (*KLASSEN[sex], 999)].index(kl)
         return ((ausr, art, dop) != HAUPT, ausr, art, dop, test, sex, stelle, alter)
 
-    gruppen = []
+    gruppen, auftraege = [], []
     for schluessel in sorted(sammlung, key=ordnung):
         (ausr, art, dop), test, sex, kl, alter = schluessel
         for i, (kennzahl, einheit, schritt) in enumerate(KENNZAHLEN):
@@ -144,11 +161,15 @@ def gruppen_bauen(sammlung):
                 merkmale['gewichtsklasse'] = kl
             seed = '|'.join(map(str, (ausr, art, dop, test, sex, kl, alter, kennzahl)))
             werte = [w[1 + i] for w in sammlung[schluessel].values()]
-            k = kennwerte(werte, schritt, seed)
+            auftraege.append((werte, schritt, seed))
             gruppen.append({'test': test, 'passung': 'wettkampffeld',
-                            'bedingungen': bedingungen(ausr, art, dop), 'kennzahl': kennzahl,
+                            'bedingungen': bedingungen(ausr, art, dop, test), 'kennzahl': kennzahl,
                             'einheit': einheit, 'besser': 'hoch', 'geschlecht': GESCHLECHT[sex],
-                            'alter_von': alter[0], 'alter_bis': alter[1], 'merkmale': merkmale, **k})
+                            'alter_von': alter[0], 'alter_bis': alter[1], 'merkmale': merkmale,
+                            'zurueck_grund': zurueck(ausr, sex, kl, alter, len(werte))})
+    with Pool(min(4, os.cpu_count() or 1)) as pool:  # Startwert je Gruppe, Ergebnis unabhängig von der Aufteilung
+        for x, k in zip(gruppen, pool.starmap(kennwerte, auftraege, chunksize=8)):
+            x.update(k, zurueck_grund=x.pop('zurueck_grund'))
     return gruppen
 
 
@@ -362,7 +383,8 @@ def rechnen(ordner):
         lizenz='gemeinfrei',
         auswahl='Verglichen wird nur mit Menschen, die an Kraftdreikampf- oder Einzelwettkämpfen '
                 'teilgenommen und dort gültig gehoben haben, nicht mit der Allgemeinheit oder mit '
-                'Trainierenden ohne Wettkampf.',
+                'Trainierenden ohne Wettkampf. Viele sind nur einmal angetreten, fast die Hälfte in den USA. '
+                'Starts ohne bekanntes Alter fehlen.',
         ausschluesse=ausschluesse, gruppen=gruppen_bauen(sammlung))
 
 

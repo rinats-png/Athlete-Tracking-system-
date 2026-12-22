@@ -42,18 +42,24 @@ def rechnen(ordner):
                     roh = [x for x in (g.zahl(z.get(kopf[spalte])) for z in teil) if x is not None]
                     werte = [x * faktor for x in roh if x > 0]
                     unmoeglich += len(roh) - len(werte)
+                    basketball = population == 'basketball'
                     test = 'countermovement_jump' if kennzahl == 'sprunghoehe' and prefix == 'BILATERAL' else None
-                    bedingungen = (['Gleiches Berechnungsverfahren der Sprunghöhe.',
+                    bedingungen = ([f'Sprunghöhe aus der {verfahren.capitalize()} berechnet.',
                                     'Kraftmessplatte, Hände an der Hüfte.',
-                                    'Die Quelle nennt das Mittel aus drei Sprüngen, nicht den höchsten.']
+                                    'Mittel aus drei Sprüngen, nicht der höchste.']
+                                   + (['Hauptsportart Basketball.'] if basketball else [])
                                    if kennzahl == 'sprunghoehe' else
                                    ['Kraftmessplatte mit gleicher Phasendefinition.'])
-                    gruppen.append(g.gruppe(
+                    x = g.gruppe(
                         werte, schritt=schritt,
                         schluessel=f'cmj|{pop}|{code}|{prefix}|{kennzahl}|{verfahren}',
-                        test=test, passung='variante' if test else 'nicht', bedingungen=bedingungen,
+                        test=test, passung='variante' if test and verfahren != 'flugzeit' else 'nicht', bedingungen=bedingungen,
                         kennzahl=kennzahl, einheit=einheit, besser='hoch', geschlecht=geschlecht,
-                        merkmale={'population': population, 'sprung': sprung, 'verfahren': verfahren}))
+                        alter_von=14 if basketball else None, alter_bis=20 if basketball else None,
+                        merkmale={'population': population, 'sprung': sprung, 'verfahren': verfahren})
+                    x['zurueck_grund'] = ('Zu wenige Personen.' if x['p50'] is None else
+                                          'Kein passender KYDON-Test oder anderes Verfahren.' if x['passung'] == 'nicht' else None)
+                    gruppen.append(x)
     ausschluesse = []
     if len(daten) > len(gueltig):
         ausschluesse.append({'grund': 'Gruppe oder Geschlecht fehlt', 'zeilen': len(daten) - len(gueltig)})
@@ -61,8 +67,10 @@ def rechnen(ordner):
         ausschluesse.append({'grund': 'Einzelwert nicht grösser als null (nur dieser Wert)', 'zeilen': unmoeglich})
     return g.ergebnis(
         DATENSATZ['id'], art='empirisch',
-        zuschreibung='Kozinc, Ž., Šarabon, N. (2025): Dataset for study on braking RFD and braking '
-                     'impulse in countermovement jumps. Zenodo, doi 10.5281/zenodo.15525532.',
+        zuschreibung='Kozinc, Ž., Šarabon, N. (2025): DATASET FOR STUDY: The Contribution of Braking Rate of '
+                     'Force Development and Braking Impulse to Push-Off Force Distribution and Jump Performance: '
+                     'An Exploratory Study. Zenodo, doi 10.5281/zenodo.15525532. Eigene Auswertung durch KYDON. '
+                     'Lizenz: https://creativecommons.org/licenses/by/4.0/',
         lizenz='CC-BY-4.0',
         auswahl='Verglichen wird mit jungen slowenischen Auswahl-Basketballern und Sportstudierenden, nicht mit '
                 'der Bevölkerung und nicht mit anderen Sportarten.',

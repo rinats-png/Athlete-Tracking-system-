@@ -29,7 +29,8 @@ ZUSCHLAG = 0.5
 
 _LICHT = ['Lichtschranken, erste Schranke 0,5 m vor der Startlinie, Start aus dem Stand ohne Anlauf.',
           'Feste, ebene Hallenbahn; bester Versuch.',
-          'Von den Quellzeiten sind die 0,5 s abgezogen, die die Autoren addiert hatten.']
+          'Von den Quellzeiten sind die 0,5 s abgezogen, die die Autoren addiert hatten.',
+          'Die Quelle startete 60 cm statt 50 cm hinter der Schranke und wechselte 2011 das Messsystem (vorher Matte).']
 # Kennzahl, Test-ID, Passung, Bedingungen
 GROESSEN = [
     ('zeit_10m', 'sprint_10m', 'variante', _LICHT),
@@ -91,7 +92,7 @@ def rechnen(ordner):
         DATENSATZ['id'], art='empirisch',
         zuschreibung='Haugen, T., Seiler, S., Breitschädel, F. (2019): 40m sprint mechanics dataset '
                      'male and female athletes UiA/Olympiatoppen. DataverseNO, doi 10.18710/PJONBM.',
-        lizenz='CC0-1.0',
-        auswahl='Verglichen wird mit norwegischen Nationalmannschaftsathleten bei ihrem besten Lauf; ein Platz '
-                'im unteren Bereich heisst dort noch lange nicht langsam.',
+        lizenz='ungeklaert',
+        auswahl='Verglichen wird mit norwegischen Nationalmannschaftsathleten bei ihrem besten Lauf; eine '
+                'langsamere Zeit als die meisten dieser Gruppe heisst noch lange nicht langsam.',
         ausschluesse=ausschluesse, gruppen=gruppen)

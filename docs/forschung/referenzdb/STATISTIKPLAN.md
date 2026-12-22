@@ -135,3 +135,11 @@ Geburts- und Testdatum; die geladene Kopie wurde gelöscht.
 - Abgleich: 1760 Gruppen, alle Gruppengrössen und alle 8596 Perzentile stimmen überein. 448 von 8596 Intervallen (5,2 %) liegen ausserhalb der Toleranz aus §8.
   Die Abweichungen haben keine Richtung (mittlere Differenz der Grenzen höchstens 0,03 kg) und betragen höchstens 5 kg. Gehobene Lasten springen in Stufen,
   deshalb springt auch eine Intervallgrenze. Die Toleranz bleibt; die Intervalle gelten als Näherung mit dieser Unschärfe.
+
+**5, 22.12.2026, nach der unabhängigen Prüfung ([PRUEFUNG.md](PRUEFUNG.md)).** Keine Zahl ändert sich. Jede geprüfte Gruppe trägt jetzt `zurueck_grund`; nur `null` wird übergeben.
+- OpenPowerlifting: übergeben werden nur Raw, ab 20 Jahren, ohne die Klassen 43 kg (Frauen) und 53 kg (Männer), mit mindestens 50 Personen. Unter 20 Jahren und in
+  Stützausrüstung fehlt das Alter nicht zufällig.
+- Nachgerechnet für alle übrigen Raw-Gruppen (Einzelwettkampf, nicht als geprüft vermerkt), offene Klasse, je Person der jüngste Start, Last je Körpergewicht: Der Median mit
+  Altersangabe weicht vom Median aller Starts höchstens 0,01 kg/kg ab. Das stützt die Übergabe auch dieser Erwachsenengruppen; es ist eine einfache, nicht doppelte Rechnung.
+- Schwimmen: nur der Querschnitt. CMJ: nur Basketball, 14–20 Jahre, Absprunggeschwindigkeit, nur gegen das Mittel aus drei Sprüngen; Flugzeit jetzt `nicht`.
+- Sprint: Lizenz `ungeklaert`, weiter zurückgehalten. Bedingungen, Auswahlsätze und Lizenzlinks nach den Auflagen ergänzt.

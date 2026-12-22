@@ -53,6 +53,7 @@ Zähler werden aus den Verzeichnissen berechnet. Zeilen, Personen, Messungen, Gr
 | `p5` … `p95` | Perzentile des Rohwerts, `null` unter der Mindestzahl |
 | `ki95` | je vorhandenem Perzentil `[unten, oben]`, nur bei `empirisch` |
 | `hausvorschlag` | `keine`, `quartile`, `p10p90` |
+| `zurueck_grund` | `null`: nach der unabhängigen Prüfung übergeben. Sonst der Grund, warum die Gruppe nicht angezeigt werden soll |
 | `mittel`, `sd` | nur bei `publiziert`, wenn die Quelle keine Perzentile nennt; `p5` … `p95` bleiben dann `null` und werden nie daraus berechnet |
 | `fundstelle`, `lesestand` | nur bei `publiziert`: Tabelle oder Seite; `eins` oder `zwei` unabhängige Lesungen |
 

@@ -26,7 +26,7 @@ diese Ablage als Datenquelle. Die README nennt stattdessen die Arbeit zu Handbal
 
 | Merkmal | Befund | Fundstelle | gelesen |
 |---|---|---|---|
-| Personen | 666 (235 Frauen, 431 Männer), 23 Sportarten, norwegische Nationalmannschaften, 128 mit WM- oder Olympiamedaille | PLOS, Methods | V |
+| Personen | 666 (Text: 235 Frauen, 431 Männer; Tabelle 1 und Datei: 246 und 420, Widerspruch in der Quelle), 23 Sportarten, norwegische Nationalmannschaften, 128 mit WM- oder Olympiamedaille | PLOS, Methods | V |
 | Alter | 15,6 bis 39,4 Jahre, 84 Personen unter 18 | Datei, eigene Rechnung | D |
 | Zeitraum | 1995–2018; Messjahr je Zeile fehlt | PLOS, Methods; Datei | V, D |
 | Startart | Stand, Start aus eigenem Antrieb nach Freigabe | PLOS, Methods | V |

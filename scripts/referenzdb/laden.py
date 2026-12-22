@@ -3,7 +3,7 @@
     python3 -I scripts/referenzdb/laden.py [--ordner PFAD] [--nur id,id] [--schreiben]
 
 Jedes Modul in diesem Ordner mit DATENSATZ und rechnen(ordner) zählt mit.
-Zurückgehaltene Datensätze (`zurueckgehalten` in DATENSATZ) schreibt es nur in den Rohdatenordner.
+Zurückgehaltene Datensätze (`zurueckgehalten` in DATENSATZ) laufen nur mit --nur und nur in den Rohdatenordner.
 Rückkehrcode 1 bei Unterschieden oder Fehlern. Schaltet nichts frei.
 """
 import argparse
@@ -88,6 +88,10 @@ def main():
     for kennung, m in alle.items():  # nacheinander
         if nur and kennung not in nur:
             continue
+        gesperrt = m.DATENSATZ.get('zurueckgehalten')
+        if gesperrt and not nur:
+            print(f'{kennung}: übersprungen, zurückgehalten: {gesperrt}')
+            continue
         rohdaten = ordner / m.DATENSATZ.get('ordner', kennung)
         try:
             holen(rohdaten, m.DATENSATZ)
@@ -96,7 +100,6 @@ def main():
             print(f'{kennung}: FEHLER {type(e).__name__}: {e}')
             fehler += 1
             continue
-        gesperrt = m.DATENSATZ.get('zurueckgehalten')
         werte = ordner / 'zurueckgehalten' if gesperrt else WERTE
         if gesperrt:
             print(f'{kennung}: zurückgehalten, nicht im Repository: {gesperrt}')
