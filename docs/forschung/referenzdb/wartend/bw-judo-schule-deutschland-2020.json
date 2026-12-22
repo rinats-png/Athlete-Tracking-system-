@@ -39,7 +39,7 @@
    "sd": 5.5,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "countermovement_jump",
@@ -71,7 +71,7 @@
    "sd": 4.6,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   }
  ]
 }

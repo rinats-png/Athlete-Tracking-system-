@@ -45,7 +45,7 @@ def pruefe_eintrag(e):
             yield f"{ort}: Prüfsumme oder Grösse fehlt bei {d.get('name')}"
 
 
-def pruefe_gruppe(ort, g, art, tests):
+def pruefe_gruppe(ort, g, art, tests, wartet=False):
     n = g.get('n')
     if not isinstance(n, int) or n < 1:
         yield f'{ort}: n fehlt'
@@ -69,6 +69,14 @@ def pruefe_gruppe(ort, g, art, tests):
                 yield f'{ort}: Intervall zu {p} fehlt'
     elif not g.get('fundstelle'):
         yield f'{ort}: Fundstelle fehlt'
+    if art == 'publiziert':
+        zeigen = g.get('publiziert_zeigen')
+        if zeigen not in {'keine', 'orientierung', 'quartile', 'p10p90'} or 'hausvorschlag' in g:
+            yield f'{ort}: publiziert_zeigen fehlt oder hausvorschlag steht noch da'
+        if n < {'quartile': 120, 'p10p90': 400}.get(zeigen, 1) or (zeigen in {'quartile', 'p10p90'} and g.get('p50') is None):
+            yield f'{ort}: publiziert_zeigen = {zeigen} bei n = {n} nicht erlaubt'
+        if wartet and zeigen != 'keine':
+            yield f'{ort}: wartende Gruppe darf nichts zeigen'
     if not kurve and g.get('mittel') is None and not g.get('perzentile') and not (art == 'empirisch' and n < MINDEST['p50']):
         yield f'{ort}: Gruppe ohne Wert'
 
@@ -101,7 +109,11 @@ def main(wurzel, quellcode):
             for i, g in enumerate(w['gruppen'], 1):
                 gruppen += 1
                 fehler += pruefe_gruppe(f'{name}#{i}', g, w['art'], tests)
-    for pfad in [wurzel / 'verzeichnis-bewegung.json', *(wurzel / 'werte').glob('bw-*')]:
+    for pfad in sorted((wurzel / 'wartend').glob('bw-*.json')):
+        w = json.loads(pfad.read_text(encoding='utf-8'))
+        for i, g in enumerate(w['gruppen'], 1):
+            fehler += pruefe_gruppe(f'wartend/{pfad.name}#{i}', g, w['art'], tests, wartet=True)
+    for pfad in [wurzel / 'verzeichnis-bewegung.json', *(wurzel / 'wartend').glob('bw-*'), *(wurzel / 'werte').glob('bw-*')]:
         if MAIL.search(pfad.read_text(encoding='utf-8')):
             fehler.append(f'{pfad.name}: E-Mail-Adresse enthalten')
     print(f'{len(eintraege)} Einträge, davon {len(nummern)} aus der Projektliste; {gruppen} Gruppen; {len(tests)} bekannte Kennungen')

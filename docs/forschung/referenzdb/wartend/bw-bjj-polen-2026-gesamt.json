@@ -1,0 +1,243 @@
+{
+ "schema": 1,
+ "datensatz": "bw-bjj-polen-2026",
+ "art": "publiziert",
+ "zuschreibung": "Wąsacz u. a. (2026): The Effect of the Experimental Training Program ‘Grappler Quest’ on the Motor Fitness of Brazilian Jiu-Jitsu Athletes. Journal of Clinical Medicine, doi 10.3390/jcm15135176. Aus zwei berichteten Gruppen selbst zusammengerechnet. Lizenz: https://creativecommons.org/licenses/by/4.0/",
+ "lizenz": "CC-BY-4.0",
+ "auswahl": "Wettkämpfer im brasilianischen Jiu-Jitsu aus Polen vor einer Trainingsstudie, eine kleine Stichprobe, in der Quelle in zwei Gruppen geteilt: keine Norm für den Sport.",
+ "plan": "PLAN-BEWEGUNG.md, Abschnitt publizierte Tabellen",
+ "ausschluesse": [],
+ "hinweis": "Dieselben Personen wie in bw-bjj-polen-2026.json; nie beide Dateien verwenden oder zählen.",
+ "gruppen": [
+  {
+   "test": "grip_strength",
+   "passung": "variante",
+   "bedingungen": [
+    "Nur bei Haltung stehend und als eigene Variante «Arm am Rumpf entlang» (Ellbogenwinkel nennt die Quelle nicht); die App verlangt Ellbogen 90 Grad.",
+    "Die Quelle wertet den besten von 2 Versuchen der dominanten Hand; die App drei Versuche je Hand, rechts und links."
+   ],
+   "kennzahl": "Griffkraft: Handkraft",
+   "einheit": "kg",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 21,
+   "alter_bis": 31,
+   "merkmale": {
+    "sport": "bjj",
+    "alter_mittel": 25.81
+   },
+   "n": 44,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 49.15,
+   "sd": 9.84,
+   "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
+   "lesestand": "zwei",
+   "zusammengerechnet": [
+    {
+     "gruppe": "EXP",
+     "n": 22,
+     "mittel": 48.66,
+     "sd": 9.95
+    },
+    {
+     "gruppe": "CON",
+     "n": 22,
+     "mittel": 49.65,
+     "sd": 9.93
+    }
+   ],
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "bench_press_1rm",
+   "passung": "variante",
+   "bedingungen": [
+    "Nur bei genau 1 Wiederholung, nie gegen ein nach Epley geschätztes 1RM.",
+    "Brustkontakt und Streckung sind in der Quelle nicht beschrieben, in der App Pflicht."
+   ],
+   "kennzahl": "Bankdruecken 1RM: 1RM",
+   "einheit": "kg",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 21,
+   "alter_bis": 31,
+   "merkmale": {
+    "sport": "bjj",
+    "alter_mittel": 25.81
+   },
+   "n": 44,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 88.45,
+   "sd": 14.2,
+   "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
+   "lesestand": "zwei",
+   "zusammengerechnet": [
+    {
+     "gruppe": "EXP",
+     "n": 22,
+     "mittel": 88.09,
+     "sd": 14.34
+    },
+    {
+     "gruppe": "CON",
+     "n": 22,
+     "mittel": 88.82,
+     "sd": 14.39
+    }
+   ],
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "judogi_chin_up_reps",
+   "passung": "variante",
+   "bedingungen": [
+    "Die Quelle zählt bis zur maximalen Ellbogenbeugung, die App bis das Kinn über der Griffhöhe ist.",
+    "Revers als Griffstelle, Tempo und Umgang mit Teilwiederholungen nennt die Quelle nicht."
+   ],
+   "kennzahl": "Klimmzuege am Judogi: Wiederholungen",
+   "einheit": "Wdh",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 21,
+   "alter_bis": 31,
+   "merkmale": {
+    "sport": "bjj",
+    "alter_mittel": 25.81
+   },
+   "n": 44,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 13.71,
+   "sd": 4.91,
+   "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
+   "lesestand": "zwei",
+   "zusammengerechnet": [
+    {
+     "gruppe": "EXP",
+     "n": 22,
+     "mittel": 13.36,
+     "sd": 5.13
+    },
+    {
+     "gruppe": "CON",
+     "n": 22,
+     "mittel": 14.05,
+     "sd": 4.77
+    }
+   ],
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "judogi_chin_up_hold",
+   "passung": "variante",
+   "bedingungen": [
+    "Die Quelle stoppt erst, wenn der Ellbogen über 90 Grad aufgeht; die App, sobald das Kinn unter die Griffhöhe sinkt.",
+    "Die Quelle startet die Uhr mit dem freien Hang, die App mit stabiler Position."
+   ],
+   "kennzahl": "Halten am Judogi gebeugt: Haltezeit",
+   "einheit": "s",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 21,
+   "alter_bis": 31,
+   "merkmale": {
+    "sport": "bjj",
+    "alter_mittel": 25.81
+   },
+   "n": 44,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 40.64,
+   "sd": 11.35,
+   "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
+   "lesestand": "zwei",
+   "zusammengerechnet": [
+    {
+     "gruppe": "EXP",
+     "n": 22,
+     "mittel": 40.21,
+     "sd": 9.83
+    },
+    {
+     "gruppe": "CON",
+     "n": 22,
+     "mittel": 41.07,
+     "sd": 12.91
+    }
+   ],
+   "publiziert_zeigen": "keine"
+  },
+  {
+   "test": "standing_broad_jump",
+   "passung": "variante",
+   "bedingungen": [
+    "Die Quelle wertet den besten von 2 Sprüngen, die App den besten von 3.",
+    "Landung auf Turnmatten; die App misst in m, die Quelle in cm."
+   ],
+   "kennzahl": "Standweitsprung: Weite",
+   "einheit": "cm",
+   "besser": "hoch",
+   "geschlecht": "m",
+   "alter_von": 21,
+   "alter_bis": 31,
+   "merkmale": {
+    "sport": "bjj",
+    "alter_mittel": 25.81
+   },
+   "n": 44,
+   "n_art": "personen",
+   "p5": null,
+   "p10": null,
+   "p25": null,
+   "p50": null,
+   "p75": null,
+   "p90": null,
+   "p95": null,
+   "mittel": 229.36,
+   "sd": 11.95,
+   "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
+   "lesestand": "zwei",
+   "zusammengerechnet": [
+    {
+     "gruppe": "EXP",
+     "n": 22,
+     "mittel": 228.77,
+     "sd": 13.02
+    },
+    {
+     "gruppe": "CON",
+     "n": 22,
+     "mittel": 229.95,
+     "sd": 11.05
+    }
+   ],
+   "publiziert_zeigen": "keine"
+  }
+ ]
+}

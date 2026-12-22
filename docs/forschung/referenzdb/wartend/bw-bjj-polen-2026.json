@@ -39,7 +39,7 @@
    "sd": 9.95,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "grip_strength",
@@ -72,7 +72,7 @@
    "sd": 9.93,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "bench_press_1rm",
@@ -105,7 +105,7 @@
    "sd": 14.34,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "bench_press_1rm",
@@ -138,7 +138,7 @@
    "sd": 14.39,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "judogi_chin_up_reps",
@@ -171,7 +171,7 @@
    "sd": 5.13,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "judogi_chin_up_reps",
@@ -204,7 +204,7 @@
    "sd": 4.77,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "judogi_chin_up_hold",
@@ -237,7 +237,7 @@
    "sd": 9.83,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "judogi_chin_up_hold",
@@ -270,7 +270,7 @@
    "sd": 12.91,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "standing_broad_jump",
@@ -303,7 +303,7 @@
    "sd": 13.02,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "standing_broad_jump",
@@ -336,7 +336,7 @@
    "sd": 11.05,
    "fundstelle": "Tab. 5, I pre-test; Gegenprobe Tab. A1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "keine"
   }
  ]
 }

@@ -42,7 +42,7 @@
    "sd": null,
    "fundstelle": "Tab. 2; Alter Tab. 1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "quartile"
   },
   {
    "test": "y_balance_composite",
@@ -78,7 +78,7 @@
    "sd": null,
    "fundstelle": "Tab. 2; Alter Tab. 1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "quartile"
   },
   {
    "test": "y_balance_composite",
@@ -114,7 +114,7 @@
    "sd": null,
    "fundstelle": "Tab. 2; Alter Tab. 1",
    "lesestand": "zwei",
-   "hausvorschlag": "keine"
+   "publiziert_zeigen": "orientierung"
   }
  ]
 }
