@@ -107,7 +107,7 @@ export function NutritionScreen() {
           <div className="relative isolate grid aspect-square w-full max-w-[220px] place-items-center justify-self-center">
             <MacroRing macros={totals} />
             <p className="text-center">
-              <span className="readout block text-[36px] leading-none font-bold tracking-[-0.03em] text-ink">{formatNumber(totals.kcal, locale, 0)}</span>
+              <span className="readout block text-[clamp(26px,9.2vw,36px)] leading-none font-bold tracking-[-0.03em] text-ink">{formatNumber(totals.kcal, locale, 0)}</span>
               <span className="block text-[13px] text-ink-secondary">kcal</span>
             </p>
           </div>
@@ -156,9 +156,9 @@ export function NutritionScreen() {
                   {meal.items.map((item) => {
                     const im = itemMacros(item)
                     return (
-                      <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-2">
+                      <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-2 [&>button]:shrink-0">
                         <div className="min-w-0">
-                          <p className="truncate text-[14px]">
+                          <p className="text-[14px] leading-snug [overflow-wrap:anywhere]">
                             {item.name}
                             <span className="ml-2 text-[12px] text-ink-muted">{t(`nutrition.source.${item.source}`)}</span>
                           </p>

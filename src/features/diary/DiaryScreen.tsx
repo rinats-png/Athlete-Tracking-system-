@@ -297,7 +297,7 @@ export function DiaryScreen() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="-my-1 size-11"
+                    className="-my-1 size-11 shrink-0"
                     aria-label={`${t('diary.sessions.remove')}: ${t(`diary.sessions.kinds.${s.kind}`)} ${s.durationMin} min`}
                     onClick={() => removeSession(s.id)}
                   >

@@ -34,7 +34,7 @@ export function TrainingSettings() {
             <legend className="text-[13px] text-ink-secondary">{t('profile.training.voiceKind')}</legend>
             <div className="mt-1 flex flex-wrap gap-2" role="radiogroup" aria-label={t('profile.training.voiceKind')}>
               {kinds.map(([k, label]) => (
-                <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => { setKind(k); setVoiceKind(k) }} data-testid={`settings-voice-${k}`} className={kind === k ? 'min-h-11 rounded-pill bg-ink px-4 text-[14px] text-surface' : 'min-h-11 rounded-pill border border-line px-4 text-[14px]'}>
+                <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => { setKind(k); setVoiceKind(k) }} data-testid={`settings-voice-${k}`} className={kind === k ? 'min-h-11 rounded-pill bg-accent px-4 text-[14px] font-medium text-accent-ink' : 'min-h-11 rounded-pill border border-line bg-surface-raised px-4 text-[14px]'}>
                   {label}
                 </button>
               ))}

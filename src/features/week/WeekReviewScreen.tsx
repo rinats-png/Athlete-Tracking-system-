@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, TrendingUp } from 'lucide-react'
+import { ArrowRight, ChevronRight, TrendingUp } from 'lucide-react'
 import { CoachSegments } from '@/features/insights/CoachSegments'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -111,10 +111,10 @@ export function WeekReviewScreen() {
             <ul className="panel mt-3 divide-y divide-line px-4">
               {restDue.map((o) => (
                 <li key={o.slug}>
-                  <Link to={`/tests/${o.slug}`} className="flex min-h-14 items-center gap-3 text-[14px]">
+                  <Link to={`/tests/${o.slug}`} className="flex min-h-16 items-center gap-3 py-2 text-[14px]">
                     <Thumb src={testThumbImage(o.slug)} />
-                    <span className="min-w-0 flex-1">{name(o.slug)}</span>
-                    <span className="text-[12.5px] text-ink-secondary">{t('week.due.days', { count: Math.max(0, o.overdueDays) })}</span>
+                    <span className="min-w-0 flex-1"><span className="block text-[16px] leading-snug font-semibold">{name(o.slug)}</span><span className="mt-0.5 block text-[13px] text-ink-secondary">{t('week.due.days', { count: Math.max(0, o.overdueDays) })}</span></span>
+                    <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
                   </Link>
                 </li>
               ))}

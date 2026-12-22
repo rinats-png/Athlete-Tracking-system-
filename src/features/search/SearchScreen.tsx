@@ -194,7 +194,7 @@ export function SearchScreen() {
             autoFocus
             enterKeyHint="search"
             data-testid="search-input"
-            className="min-h-11 w-full bg-transparent text-[16px] outline-none"
+            className="min-h-11 w-full min-w-0 text-ellipsis bg-transparent text-[16px] outline-none placeholder:text-[clamp(13px,4vw,16px)] placeholder:text-ellipsis"
             // Den Fokus zeigt die ganze Suchzeile (focus-within); der globale
             // :focus-visible-Rahmen stünde sonst eckig in der runden Zeile.
             style={{ outline: 'none' }}
