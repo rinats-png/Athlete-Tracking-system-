@@ -11,13 +11,14 @@ Stand: 22. Dezember 2026
 
 Alle 55 Listeneinträge dieses Teils sind untersucht, dazu 72 eigene Funde ([Verzeichnis](forschung/referenzdb/verzeichnis-bewegung.json)). Doppelt durch KI geprüft, nicht menschlich. In der App ist
 nichts eingebaut. Zeigbar wären nach heutigen Regeln fünf Gruppen mit Quartilen (Sportstudierende: CMJ, Squat Jump, Rumpfstrecker; Y-Balance: Eishockey und Volleyball Männer, Junioren) und
-42 Gruppen nur als Orientierung ohne Rang.
+41 Gruppen nur als Orientierung ohne Rang.
 
 | Offen | Wartet auf |
 |---|---|
 | Gruppen mit 20 bis 29 Personen zeigen? Daran hängen Judo, Fechten und Karate (`forschung/referenzdb/wartend/`), ausserdem die Einzelgruppen von BJJ und Ringen | Betreiber |
 | BJJ (44) und Ringen (49), aus zwei gedruckten Teilgruppen zusammengerechnet: verwenden? | Betreiber |
 | Griffkraft ab 55 Jahren (Taiwan, 3332 Personen): Die Quelle druckt weder Einheit noch Gerät. Klären könnten das nur die Autoren | Betreiber (Kontaktaufnahme) |
+| CMJ von 183 boxenden Jugendlichen (Median 15 Jahre): Beschreibung berichtigt, liegt bis zur Nachprüfung unter `wartend/` | Sitzung Wissenschaft 1 |
 | «Knie zur Wand» in cm als neue Messgrösse? Geprüfte Werte von 693 Basketball-Jugendlichen liegen bereit | Koordination, danach Betreiber |
 | Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) und 10.5061/dryad.8qb118r (Kinder, Sit-and-Reach) | Betreiber |
 | Geprüfte Gruppen einbauen; das Feld `publiziert_zeigen` ist mit dem Einbauplan abgestimmt. Y-Balance-Kader: Die Quelle nennt keine Altersgrenzen, nach dem Einbauplan also Quartile ohne Stufe | Sitzung Referenzen, nach Gegenprüfung |

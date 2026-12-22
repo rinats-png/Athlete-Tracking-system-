@@ -4,7 +4,7 @@
  "art": "publiziert",
  "zuschreibung": "Merlo u. a. (2023): Profiling the Physical Performance of Young Boxers with Unsupervised Machine Learning: A Cross-Sectional Study. Sports, doi 10.3390/sports11070131. Gruppenwerte aus der Tabelle übernommen. Lizenz: https://creativecommons.org/licenses/by/4.0/",
  "lizenz": "CC-BY-4.0",
- "auswahl": "Verglichen wird mit jungen Männern, die sich an einer Boxschule in Mexiko-Stadt beworben haben, nicht mit Leistungsboxern.",
+ "auswahl": "Verglichen wird mit boxenden männlichen Jugendlichen aus Mexiko-Stadt, meist um 15 Jahre alt, die sich für eine Schule mit Schwerpunkt Boxen beworben haben.",
  "plan": "PLAN-BEWEGUNG.md, Abschnitt publizierte Tabellen",
  "ausschluesse": [],
  "gruppen": [
@@ -25,7 +25,9 @@
    "alter_bis": null,
    "merkmale": {
     "sportart": "Boxen",
-    "niveau": "Bewerber einer Boxschule, Mexiko-Stadt",
+    "altersklasse": "Jugendliche",
+    "alter_gedruckt": "Median 15 Jahre, Quartile 15 und 16; Altersgrenzen nennt die Quelle nicht",
+    "niveau": "Amateure auf lokaler, regionaler und nationaler Ebene, Bewerber für eine Schule mit Schwerpunkt Boxen",
     "erfahrung": "widersprüchlich: über 1 Jahr oder über 3 Jahre"
    },
    "n": 183,
@@ -41,7 +43,7 @@
    "sd": null,
    "fundstelle": "Tabelle 1",
    "lesestand": "zwei",
-   "publiziert_zeigen": "orientierung"
+   "publiziert_zeigen": "keine"
   }
  ]
 }

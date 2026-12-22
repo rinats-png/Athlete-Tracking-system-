@@ -1902,15 +1902,13 @@
    ],
    "zeilen": null,
    "personen": 227,
-   "messungen_verwertbar": 183,
-   "entscheidung": "verwendet",
-   "grund": "Nur der CMJ der 183 Männer. Bei den 44 Frauen widersprechen sich Median und Quartile; Handkraft ohne Haltung und Seite, Schlagkraft mit unklarer Anzeige.",
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "CMJ von 183 männlichen Jugendlichen, Alter im Median 15 Jahre. Zahlen gegengeprüft, Beschreibung danach berichtigt; bis zur Nachprüfung unter wartend/. Bei den 44 Frauen widersprechen sich Median und Quartile; Handkraft ohne Haltung und Seite, Schlagkraft mit unklarer Anzeige.",
    "tests": [
     "countermovement_jump"
    ],
-   "werte": [
-    "bw-boxen-jugend-mexiko.json"
-   ],
+   "werte": [],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
@@ -2256,7 +2254,7 @@
    "lizenz_urteil": "frei",
    "dateien": [
     {
-     "name": "DATA AKSH 1.xlsx",
+     "name": "Tabelle (Dateiname ausgelassen).xlsx",
      "url": "https://data.mendeley.com/datasets/xrr4mrphsv/1",
      "bytes": 54499,
      "sha256": "c50f3614c96df7c73ceb28abbf0333e0cd2f581d6b377a0fe983236cfbdc960e"
@@ -2571,7 +2569,7 @@
   },
   {
    "id": "bw-karate-polen",
-   "titel": "Karate, Kader Polen",
+   "titel": "Karate (Shotokan), Polen",
    "paket_nr": null,
    "feld": "Kampfsport",
    "art": "publikation",
