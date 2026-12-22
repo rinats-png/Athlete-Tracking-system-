@@ -5,7 +5,7 @@ import { axisIdsFor } from '@/lib/scoring'
 import { axisById } from '@/data/profileAxes'
 import type { RadarAxis } from '@/types/domain'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { comparisonGroups, statedMethod } from '@/domain/protocolMatch'
+import { leadingMethod, methodKey } from '@/domain/groupStats'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -42,16 +42,13 @@ export interface CompareEntry {
 
 export interface TestComparison {
   slug: string
-  /** Wie viele der Ausgewählten diesen Test haben. */
+  /** Wie viele der Ausgewählten im Vergleich stehen. */
   covered: number
+  /** Wie viele den Test anders gemessen haben (Verfahren oder Variante) und deshalb nicht im Rang stehen. */
+  otherMethod: number
   /** Wie viele ausgewählt waren. Der Nenner gehört neben jede Zahl. */
   selected: number
-  /** Die Rangfolge der grössten vergleichbaren Gruppe. */
   entries: CompareEntry[]
-  /** Das Messverfahren dieser Gruppe; null = nicht angegeben. */
-  method: string | null
-  /** Anders Gemessene: je eigene Rangfolge, nie gemeinsam mit `entries`. */
-  others: { method: string | null; entries: CompareEntry[] }[]
   /**
    * Womit der Vergleich zu nehmen ist: auseinandergehende Bedingungen oder
    * ein zu weiter Zeitraum. Leer heisst nicht «geprüft», sondern nur: in dem,
@@ -106,74 +103,74 @@ export function comparableTests(athletes: StoredAthlete[]): string[] {
  * Verglichen wird die jeweils jüngste Messung. Nicht die beste: die beste
  * Messung eines Athleten kann drei Jahre alt sein, und der Vergleich hiesse
  * dann «damals gegen heute».
+ *
+ * Rang und Anteil gibt es nur unter gleich Gemessenem: es zählt das häufigste
+ * Verfahren samt Messvariante, mit `like` das dieser Messung. Wer anders
+ * gemessen hat, steht nicht im Rang, sondern in `otherMethod`.
  */
-export function compareOnTest(slug: string, athletes: StoredAthlete[]): TestComparison | null {
+export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: StoredResult): TestComparison | null {
   const test = getTest(slug)
   if (!test) return null
 
   // Hat jemand schon nach der berichtigten Anleitung gemessen, zählen die
   // Werte nach der früheren auch zwischen Personen nicht mehr.
   const renewed = athletes.some((a) => a.results.some((r) => r.testSlug === slug && r.score != null && !isOutdatedProtocol(r)))
-  const raw = athletes
-    .map((athlete) => {
-      const result = latestFor(renewed ? athlete.results.filter((r) => !isOutdatedProtocol(r)) : athlete.results, slug)
-      return result ? { athlete, result } : null
-    })
-    .filter((x): x is { athlete: StoredAthlete; result: StoredResult } => x != null)
-
+  const current = athletes.map((athlete) => ({ athlete, results: renewed ? athlete.results.filter((r) => !isOutdatedProtocol(r)) : athlete.results }))
+  const all = current.flatMap(({ athlete, results }) => {
+    // Mit Vorgabe die jüngste gleich gemessene, sonst die jüngste überhaupt.
+    const result = (like && latestFor(results.filter((r) => methodKey(r) === methodKey(like)), slug)) ?? latestFor(results, slug)
+    return result ? [{ athlete, result }] : []
+  })
+  if (all.length === 0) return null
+  const key = like ? methodKey(like) : methodKey(leadingMethod(all.map((r) => r.result))[0])
+  const raw = all.filter((r) => methodKey(r.result) === key)
   if (raw.length === 0) return null
 
   const higher = test.direction === 'higher_is_better'
-  const names = athleteNames(athletes)
+  const values = raw.map((r) => r.result.score as number)
+  const best = higher ? Math.max(...values) : Math.min(...values)
 
-  // Rang und Anteil gelten nur innerhalb dessen, was gleich gemessen wurde.
-  const ranked = (group: typeof raw): CompareEntry[] => {
-    const values = group.map((r) => r.result.score as number)
-    const best = higher ? Math.max(...values) : Math.min(...values)
-    const sorted = [...group].sort((a, b) => {
-      const av = a.result.score as number
-      const bv = b.result.score as number
-      return higher ? bv - av : av - bv
-    })
-    const entries: CompareEntry[] = sorted.map((r, i) => {
-      const value = r.result.score as number
-      // Gleiche Werte teilen den Rang — sonst behauptete die Liste einen
-      // Unterschied, den die Messung nicht hergibt.
-      const previous = i > 0 ? (sorted[i - 1].result.score as number) : null
-      const rank = previous != null && previous === value ? -1 : i + 1
-      return {
-        athleteId: r.athlete.id,
-        name: names.get(r.athlete.id) ?? '',
-        value,
-        performedAt: r.result.performedAt,
-        rank,
-        shareOfBest: best === 0 ? 0 : Math.round((higher ? value / best : best / value) * 100),
-      }
-    })
-    // Geteilte Ränge nachtragen: -1 übernimmt den Rang des Vorgängers.
-    for (let i = 1; i < entries.length; i++) {
-      if (entries[i].rank === -1) entries[i].rank = entries[i - 1].rank
+  const sorted = [...raw].sort((a, b) => {
+    const av = a.result.score as number
+    const bv = b.result.score as number
+    return higher ? bv - av : av - bv
+  })
+
+  const names = athleteNames(athletes)
+  const entries: CompareEntry[] = sorted.map((r, i) => {
+    const value = r.result.score as number
+    // Gleiche Werte teilen den Rang — sonst behauptete die Liste einen
+    // Unterschied, den die Messung nicht hergibt.
+    const previous = i > 0 ? (sorted[i - 1].result.score as number) : null
+    const rank = previous != null && previous === value ? -1 : i + 1
+    return {
+      athleteId: r.athlete.id,
+      name: names.get(r.athlete.id) ?? '',
+      value,
+      performedAt: r.result.performedAt,
+      rank,
+      shareOfBest: best === 0 ? 0 : Math.round((higher ? value / best : best / value) * 100),
     }
-    return entries
+  })
+  // Geteilte Ränge nachtragen: -1 übernimmt den Rang des Vorgängers.
+  for (let i = 1; i < entries.length; i++) {
+    if (entries[i].rank === -1) entries[i].rank = entries[i - 1].rank
   }
 
-  const [leading, ...rest] = comparisonGroups(raw, (r) => r.result).map((group) => ({ method: statedMethod(group[0].result), entries: ranked(group) }))
-  const entries = leading.entries
-
-  const dates = raw.map((r) => r.result.performedAt).sort()
+  const dates = entries.map((e) => e.performedAt).sort()
   const spreadDays = Math.round(daysBetween(dates[0], dates[dates.length - 1]))
 
   const gaps: ContextGap[] = []
   const distinct = (pick: (r: StoredResult) => string | null) =>
     new Set(raw.map((r) => pick(r.result)).filter((v) => v != null && v !== '')).size > 1
-  // Auch «angegeben» gegen «unbekannt» ist ein Vorbehalt.
-  if (new Set(raw.map((r) => statedMethod(r.result))).size > 1) gaps.push('method')
+  // Auch «angegeben» gegen «unbekannt» trennt.
+  if (all.length > raw.length) gaps.push('method')
   if (distinct((r) => r.context.surface)) gaps.push('surface')
   if (distinct((r) => r.context.equipment)) gaps.push('equipment')
   if (distinct((r) => r.context.timeOfDay)) gaps.push('time_of_day')
   if (spreadDays > COMPARABLE_WINDOW_DAYS) gaps.push('age_spread')
 
-  return { slug, covered: raw.length, selected: athletes.length, entries, method: leading.method, others: rest, gaps, spreadDays }
+  return { slug, covered: raw.length, otherMethod: all.length - raw.length, selected: athletes.length, entries, gaps, spreadDays }
 }
 
 /**

@@ -1,0 +1,15 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,rsi_best5,m/s,m,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",45,mean,1.2,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,rsi_best5,m/s,m,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",45,sd,0.35,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,sprunghoehe_best5,m,m,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",45,mean,0.24,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,sprunghoehe_best5,m,m,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",45,sd,0.06,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,kontaktzeit_best5,s,m,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",45,median,0.199,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,kontaktzeit_best5,s,m,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",45,p25,0.188,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,kontaktzeit_best5,s,m,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",45,p75,0.212,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,rsi_best5,m/s,w,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",46,mean,0.91,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,rsi_best5,m/s,w,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",46,sd,0.32,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,sprunghoehe_best5,m,w,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",46,mean,0.18,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,sprunghoehe_best5,m,w,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",46,sd,0.05,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,kontaktzeit_best5,s,w,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",46,median,0.2,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,kontaktzeit_best5,s,w,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",46,p25,0.188,zwei
+10.3390/sports14110482,Abschn. 3.3,multiple_jump_test,multiple_jump_test__rjt105_freizeit,kontaktzeit_best5,s,w,18,,"freizeitaktive Erwachsene, optisches Kontaktgitter",46,p75,0.215,zwei

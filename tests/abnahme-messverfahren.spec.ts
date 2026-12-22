@@ -14,10 +14,9 @@ import { runInsights } from '../src/domain/insightEngine'
 import { journey } from '../src/domain/journey'
 import { answer } from '../src/domain/askKydon'
 import { recentChanges } from '../src/domain/performanceView'
-import { personalComparison } from '../src/domain/personalComparison'
 import { weekReview } from '../src/domain/weekReview'
 import { yearReview } from '../src/domain/yearReview'
-import { isPersonalBest, deltaPercent, radarProfile } from '../src/lib/scoring'
+import { isPersonalBest, radarProfile } from '../src/lib/scoring'
 import { resultsToCsv } from '../src/lib/export/csv'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
@@ -86,8 +85,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
 
       expect(changeReport(all, neu)).toMatchObject({ verdict: 'first', previous: null, otherProtocol: 4 })
       expect(isPersonalBest(all, neu)).toBe(false)
-      expect(deltaPercent(all, neu)).toBeNull()
-      expect(personalComparison(all, neu)).toBeNull()
+      expect(changeReport(all, neu).sincePrevious).toBeNull()
       expect(comparableResults(all, slug).map((r) => r.id)).toEqual(['n'])
       expect(personalBests(all)[0]).toMatchObject({ attempts: 1, result: { id: 'n' } })
       expect(journey(all, [], asOf).filter((n) => n.kind === 'personal_best')).toEqual([])
@@ -95,7 +93,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
       expect(testTrend(all, slug).points).toBe(1)
       expect(baselineComparisons(all)).toEqual([])
       const data = { ...person('p', all), assessments: [] } as never
-      expect(compareAssessments(data, 'T1', 'T2')[0]).toMatchObject({ changePercent: null, verdict: null, otherProtocol: true })
+      expect(compareAssessments(data, 'T1', 'T2')[0]).toMatchObject({ changePercent: null, judged: null, otherProtocol: true })
       expect(yearReview(all, [], 2026)).toMatchObject({ changes: [], personalBests: 0, biggestGain: null })
       expect(coachProof([person('p', all)], asOf).athletes[0]).toMatchObject({ testsCompared: 0, gains: 0 })
       expect(flagsFor(neu, all).map((f) => f.kind)).not.toContain('personal_best')
@@ -251,8 +249,8 @@ test.describe('A03 Oberfläche', () => {
     const zeilen = page.getByRole('main').locator('table').last().locator('tbody tr')
     await expect(zeilen.first()).toBeVisible()
     await shot(page, 'vergleich-gemischt')
-    await expect(zeilen.filter({ hasText: '4,1' })).toHaveCount(1)
-    await expect(zeilen.filter({ hasText: '4,1' })).not.toHaveText(/^\s*1\s*Jonas/, { timeout: 4000 })
+    // Anders Gemessene stehen nicht im Rang; die Zahl der Ausgelassenen wird genannt.
+    await expect(zeilen.filter({ hasText: '4,1' })).toHaveCount(0)
   })
 
   test('Ergebnis im Trainermodus: Rang und Median nur innerhalb des Verfahrens', async ({ page }) => {
@@ -349,16 +347,15 @@ test.describe('A03 Oberfläche', () => {
   })
 })
 
-test('Athletenvergleich: anders Gemessene stehen in eigener Rangfolge, Vorgaben trennen ebenso', () => {
-  const at = (id: string, slug: string, score: number, m: string | null, values = {}) => person(id, [result(id, slug, '2026-03-01', score, m, { values })])
-  const c = compareOnTest('sprint_30m', [at('g1', 'sprint_30m', 4.7, 'light_gate'), at('h1', 'sprint_30m', 4.1, 'hand_stopwatch'), at('g2', 'sprint_30m', 4.5, 'light_gate'), at('u', 'sprint_30m', 4.0, null)])!
-  expect(c.method).toBe('light_gate')
+test('Athletenvergleich: anders Gemessene stehen nicht im Rang', () => {
+  const at = (id: string, score: number, m: string | null) => person(id, [result(id, 'sprint_30m', '2026-03-01', score, m)])
+  const c = compareOnTest('sprint_30m', [at('g1', 4.7, 'light_gate'), at('h1', 4.1, 'hand_stopwatch'), at('g2', 4.5, 'light_gate'), at('u', 4.0, null)])!
   expect(c.entries.map((e) => [e.athleteId, e.rank])).toEqual([['g2', 1], ['g1', 2]])
-  expect(c.others.map((g) => [g.method, g.entries.map((e) => e.athleteId)])).toEqual([['hand_stopwatch', ['h1']], [null, ['u']]])
+  expect(c).toMatchObject({ covered: 2, otherMethod: 2 })
   // Andere Last ist eine andere Aufgabe.
-  const last = compareOnTest('farmers_carry', [at('a', 'farmers_carry', 30, null, { loadKg: 32, distanceM: 40 }), at('b', 'farmers_carry', 20, null, { loadKg: 16, distanceM: 40 })])!
-  expect(last.entries).toHaveLength(1)
-  expect(last.others).toHaveLength(1)
+  const load = (id: string, score: number, loadKg: number) => person(id, [result(id, 'farmers_carry', '2026-03-01', score, null, { values: { loadKg, distanceM: 40 } })])
+  const last = compareOnTest('farmers_carry', [load('a', 30, 32), load('b', 20, 16)])!
+  expect(last).toMatchObject({ covered: 1, otherMethod: 1 })
 })
 
 test('1RM: gespeicherte Wiederholungen ordnen Altbestand als Schätzung ein, ohne ihn zu ändern', () => {

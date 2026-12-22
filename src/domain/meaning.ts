@@ -2,13 +2,14 @@ import { getTest } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
 import { procedureFor } from '@/data/testProcedure'
 import { disciplineById } from '@/data/sportProfiles'
-import { changeReport } from '@/domain/change'
+import { changeReport, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { referencesForTest } from '@/domain/testModel'
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
 import { isModelPercentile, referenceStampStatus, type RatingContext } from '@/domain/referenceSelection'
-import { formatDuration, formatNumber } from '@/lib/format'
+import { formatDuration } from '@/lib/format'
+import { formatChange, formatLimit } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
@@ -174,22 +175,14 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   if (change.verdict === 'first') {
     lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
   } else if (change.verdict === 'unknown_error') {
-    lines.push({ key: 'changeUnknown', params: { points: change.points } })
-  } else if (change.changePercent != null && change.detectablePercent != null) {
-    const magnitude = Math.abs(change.changePercent)
+    lines.push(change.points < MIN_POINTS_FOR_VERDICT ? { key: 'changeUnknown', params: { points: change.points } } : { key: 'changeNoBasis' })
+  } else {
     lines.push({
-      key:
-        change.verdict === 'within_noise'
-          ? 'changeNoise'
-          : change.verdict === 'better'
-            ? 'changeBetter'
-            : 'changeWorse',
+      key: change.verdict === 'within_noise' ? 'changeNoise' : change.verdict === 'better' ? 'changeBetter' : 'changeWorse',
       params: {
-        percent: formatNumber(magnitude, locale, 1),
-        // Schwankung und Nachweisgrenze sind zwei Grössen — dieselben wie unter «Veränderung».
-        error: formatNumber(change.typicalErrorPercent, locale, 1),
-        detectable: formatNumber(change.detectablePercent, locale, 1),
-        days: change.daysSincePrevious ?? 0,
+        change: formatChange(result.testSlug, change, locale, { signed: false }),
+        // Dieselbe Grenze wie unter «Deine Entwicklung».
+        limit: formatLimit(result.testSlug, change, locale),
       },
     })
   }

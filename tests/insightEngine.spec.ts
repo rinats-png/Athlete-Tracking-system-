@@ -97,16 +97,17 @@ test.describe('Regeln', () => {
 
   test('Bezug des Rückgangs ist der Median: bei gerader Anzahl das Mittel der beiden mittleren, für beide Richtungen gleich', () => {
     const series = (slug: string, scores: number[]) => scores.map((s, i) => result(slug, s, -200 + i * 38))
-    // Davor 198, 206, 199, 205: Median (199 + 205) / 2 = 202; Schwelle 2,86 % · 1,96 · √2 = 7,9 %.
-    // 188 und 187 liegen 6,9 % und 7,4 % darunter: im Rauschen. Gegen 205 wären es 8,3 % und 8,8 %.
-    const higher = series('standing_broad_jump', [198, 206, 199, 205, 188, 187])
+    // Davor 198, 206, 199, 205: Median (199 + 205) / 2 = 202; Schwankung √(149 / 6) = 4,98,
+    // Schwelle 3,93 · 4,98 · √(1 + 1/4) = 21,9. 183 und 182 liegen 19 und 20 darunter: im Rauschen.
+    // Gegen 205 wären es 22 und 23.
+    const higher = series('standing_broad_jump', [198, 206, 199, 205, 183, 182])
     expect(onlyRule('performance_regression', ctx({ results: higher }))).toHaveLength(0)
-    // Kleiner ist besser: Median 2,02 s; 2,19 und 2,20 s sind 8,4 % und 8,9 % langsamer — über der Schwelle.
-    // Gegen 2,05 wären es nur 6,8 % und 7,3 %: der Rückgang bliebe unerwähnt.
-    const lower = series('sprint_10m', [1.98, 2.06, 1.99, 2.05, 2.19, 2.2])
+    // Kleiner ist besser: Median 2,02 s, Schwelle 0,219 s; 2,24 und 2,25 s sind 0,22 und 0,23 s langsamer.
+    // Gegen 2,05 wären es nur 0,19 und 0,20 s: der Rückgang bliebe unerwähnt.
+    const lower = series('sprint_10m', [1.98, 2.06, 1.99, 2.05, 2.24, 2.25])
     const hits = onlyRule('performance_regression', ctx({ results: lower }))
     expect(hits).toHaveLength(1)
-    expect(hits[0].values.change).toBe(-8.9)
+    expect(hits[0].values).toMatchObject({ change: -11.4, unit: '%' })
   })
 
   test('Bestleistung nur bei gültiger, junger Messung', () => {

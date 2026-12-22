@@ -185,7 +185,7 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
           selected: comparison.selected,
         })}
       />
-      <ScrollRegion label={pick(test.name, locale)}>
+      {comparison.covered > 1 && <ScrollRegion label={pick(test.name, locale)}>
         <table className="w-full min-w-[520px] border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-line text-left">
@@ -196,59 +196,42 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
               ))}
             </tr>
           </thead>
-          {[comparison, ...comparison.others].map((group) => (
-            <tbody key={group.entries[0].athleteId}>
-              {comparison.others.length > 0 && (
-                <tr className="border-b border-line">
-                  <th colSpan={4} scope="rowgroup" className="label-tag px-3 py-2 text-left font-semibold">
-                    {group.method == null ? t('protocol.methodUnstated') : t(`protocol.methods.${group.method}`)}
-                  </th>
+          <tbody>
+            {comparison.entries.map((entry) => {
+              const shown = formatMeasurement(entry.value, test.primaryUnit, locale)
+              return (
+                <tr key={entry.athleteId} className="border-b border-line/60">
+                  <td className="px-3 py-2">
+                    <span className="readout mr-2">{entry.rank}</span>
+                    {nameOf(entry.athleteId)}
+                  </td>
+                  <td className="readout px-3 py-2">
+                    {shown.value}
+                    {shown.unit ? ` ${shown.unit}` : ''}
+                  </td>
+                  <td className="px-3 py-2">
+                    <span
+                      className="coverage-bar mr-2 align-middle"
+                      style={{ '--coverage': `${entry.shareOfBest}%` } as React.CSSProperties}
+                      aria-hidden
+                    />
+                    <span className="readout text-[12px]">{entry.shareOfBest}</span>
+                  </td>
+                  <td className="px-3 py-2 text-ink-secondary">
+                    {formatDate(entry.performedAt, locale)}
+                  </td>
                 </tr>
-              )}
-              {group.entries.map((entry) => {
-                const shown = formatMeasurement(entry.value, test.primaryUnit, locale)
-                // Wer allein so gemessen hat, hat keinen Rang und keinen Anteil am Besten.
-                const alone = comparison.others.length > 0 && group.entries.length < 2
-                return (
-                  <tr key={entry.athleteId} className="border-b border-line/60">
-                    <td className="px-3 py-2">
-                      <span className="readout mr-2">{alone ? '—' : entry.rank}</span>
-                      {nameOf(entry.athleteId)}
-                    </td>
-                    <td className="readout px-3 py-2">
-                      {shown.value}
-                      {shown.unit ? ` ${shown.unit}` : ''}
-                    </td>
-                    <td className="px-3 py-2">
-                      {alone ? (
-                        <span className="text-[12px] text-ink-muted">—</span>
-                      ) : (
-                        <>
-                          <span
-                            className="coverage-bar mr-2 align-middle"
-                            style={{ '--coverage': `${entry.shareOfBest}%` } as React.CSSProperties}
-                            aria-hidden
-                          />
-                          <span className="readout text-[12px]">{entry.shareOfBest}</span>
-                        </>
-                      )}
-                    </td>
-                    <td className="px-3 py-2 text-ink-secondary">
-                      {formatDate(entry.performedAt, locale)}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          ))}
+              )
+            })}
+          </tbody>
         </table>
-      </ScrollRegion>
+      </ScrollRegion>}
       {comparison.gaps.length > 0 && (
         <div className="border-t border-line px-4 py-3">
           <span className="label-tag">{t('compare.gapsTitle')}</span>
           <ul className="mt-1 space-y-1 text-[12px] text-ink-secondary">
             {comparison.gaps.map((gap) => (
-              <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays })}</li>
+              <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays, count: comparison.otherMethod })}</li>
             ))}
           </ul>
         </div>

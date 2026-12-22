@@ -11,6 +11,7 @@ import {
 } from '@/lib/metrics'
 import { deriveRowing } from './testDeriveShared'
 import { strikeTest } from './testProtocols'
+import { variantField } from './testVariants'
 
 /**
  * Sportartspezifische Tests zur Zielgruppenliste.
@@ -119,6 +120,7 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     fields: [
       { key: 'gripKg', type: 'number', unit: 'kg', required: true, min: 5, max: 120, step: 0.5 },
       { key: 'gripLeftKg', type: 'number', unit: 'kg', required: false, min: 5, max: 120, step: 0.5 },
+      variantField('posture'),
       { key: 'rpe', type: 'rpe', required: false, min: 1, max: 10 },
     ],
     protocol: { mode: 'attempts', attempts: 3 },
@@ -145,8 +147,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
       en: 'Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.',
     },
     instructions: {
-      de: 'Aufrecht stehen, Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus.',
-      en: 'Stand upright, arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.',
+      de: 'Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus.',
+      en: 'Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.',
     },
     equipmentIds: [['hand_dynamometer']],
     equipment: { de: 'Handdynamometer', en: 'Hand dynamometer' },

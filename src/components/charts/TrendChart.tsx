@@ -27,6 +27,8 @@ import type { AppLocale, TrendPoint } from '@/types/domain'
 
 const PAD_L = 46
 const PAD_R = 12
+/** Platz für ein Datum unter der Achse, samt Abstand. */
+const DATE_W = 68
 const PAD_T = 16
 
 /**
@@ -117,6 +119,16 @@ export function TrendChart({
 
   // Drei Marken auf der Werteachse: mehr wäre ein Gitter, weniger kein Bezug.
   const ticks = [lo + (hi - lo) * 0.12, (lo + hi) / 2, hi - (hi - lo) * 0.12]
+
+  // Daten unter der Achse nur, wo sie nebeneinander passen; erstes und letztes immer.
+  const last = sorted.length - 1
+  const dated = new Set([0, last])
+  let right = x(0) + DATE_W
+  for (let i = 1; i < last; i++) {
+    if (x(i) - DATE_W / 2 < right || x(i) + DATE_W / 2 > x(last) - DATE_W) continue
+    dated.add(i)
+    right = x(i) + DATE_W / 2
+  }
 
   return (
     <div ref={box} className="w-full">
@@ -221,7 +233,7 @@ export function TrendChart({
               stroke="var(--ink)"
               strokeWidth={2}
             />
-            <text
+            {dated.has(i) && <text
               x={x(i)}
               y={H - 10}
               // Am Rand bündig, sonst mittig: das letzte Datum lief sonst
@@ -232,7 +244,7 @@ export function TrendChart({
               fill="var(--ink-muted)"
             >
               {formatDate(p.performedAt, locale)}
-            </text>
+            </text>}
           </g>
         ))}
 

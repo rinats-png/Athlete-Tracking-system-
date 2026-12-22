@@ -88,8 +88,8 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
 
   const roster = useMemo(() => teamRoster(athletes), [athletes])
   const comparison = useMemo(
-    () => (role === 'coach' ? compareOnTest(result.testSlug, roster) : null),
-    [role, roster, result.testSlug],
+    () => (role === 'coach' ? compareOnTest(result.testSlug, roster, result) : null),
+    [role, roster, result],
   )
 
   // Das Eigenprofil des Trainers gehört nicht zur Gruppe — weder im Rang noch als Leser.
@@ -97,10 +97,8 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
   const test = getTest(result.testSlug)
   if (!test) return null
 
-  // Rang und Median nur unter denen, die gleich gemessen haben.
-  const group = comparison && [comparison, ...comparison.others].find((g) => g.entries.some((e) => e.athleteId === activeAthleteId))
-  const mine = group?.entries.find((e) => e.athleteId === activeAthleteId) ?? null
-  const values = group?.entries.map((e) => e.value) ?? []
+  const mine = comparison?.entries.find((e) => e.athleteId === activeAthleteId) ?? null
+  const values = comparison?.entries.map((e) => e.value) ?? []
   const sorted = [...values].sort((a, b) => a - b)
   const median =
     sorted.length === 0
@@ -113,12 +111,14 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
     <Panel className="lg:col-span-2">
       <PanelHeader title={t('meaning.group.title')} subtitle={t('meaning.group.hint')} />
       <div className="px-4 py-3">
-        {mine == null || comparison == null || values.length < 2 ? (
-          <p className="text-[13px] text-ink-secondary">{t('meaning.group.alone')}</p>
+        {mine == null || comparison == null || comparison.covered < 2 ? (
+          <p className="text-[13px] text-ink-secondary">
+            {comparison?.otherMethod ? t('compare.gaps.method', { count: comparison.otherMethod }) : t('meaning.group.alone')}
+          </p>
         ) : (
           <>
             <p className="readout text-[20px]">
-              {t('meaning.group.rank', { rank: mine.rank, count: values.length })}
+              {t('meaning.group.rank', { rank: mine.rank, count: comparison.covered })}
             </p>
             {median != null && (
               <p className="mt-1 text-[13px] text-ink-secondary">
@@ -133,7 +133,7 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
             {comparison.gaps.length > 0 && (
               <ul className="mt-2 space-y-1 text-[12px] text-ink-muted">
                 {comparison.gaps.map((gap) => (
-                  <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays })}</li>
+                  <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays, count: comparison.otherMethod })}</li>
                 ))}
               </ul>
             )}

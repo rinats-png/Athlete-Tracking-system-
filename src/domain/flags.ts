@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { changeReport } from '@/domain/change'
+import { changeReport, directedPercent, type ChangeReport } from '@/domain/change'
 import { sameProtocol } from '@/domain/protocolMatch'
 import { assessQuality, isOutlier, type QualityPerson } from '@/domain/dataQuality'
 import { isPersonalBest } from '@/lib/scoring'
@@ -36,10 +36,9 @@ export interface Flag {
 /*
  * Ab wann eine Veränderung als bedeutsam gilt, entscheidet NICHT diese Datei,
  * sondern `changeReport` aus `src/domain/change.ts` (Regel 7): nur was über
- * der eigenen Messstreuung des Athleten in diesem Test liegt (1,96 · √2 ×
- * typische Abweichung, Hopkins 2000, PMID 10907753), heisst «Verbesserung»
- * oder «Verschlechterung». Unter vier Messungen ist die Streuung unbekannt —
- * dann wird gar nichts bewertet.
+ * der eigenen Schwankung des Athleten in diesem Test liegt, heisst
+ * «Verbesserung» oder «Verschlechterung». Unter fünf Messungen ist sie
+ * unbekannt — dann wird gar nichts bewertet.
  *
  * Bis R11.4 stand hier eine feste Schwelle von 5 % ohne Quelle. Sie war für
  * Sprints (typische Abweichung etwa 1–2 %) viel zu grob und für Sprung- oder
@@ -71,29 +70,15 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
   if (isPersonalBest(history, result)) {
     flags.push({
       kind: 'personal_best',
-      values: previous
-        ? {
-            previous: previous.score as number,
-            changePercent: signedChange(test.direction, previous.score as number, result.score),
-          }
-        : {},
+      values: previous ? { previous: previous.score as number, ...numbers(directedPercent(result.testSlug, previous.score as number, result.score), result.score - (previous.score as number)) } : {},
     })
   }
 
-  if (previous && previous.score !== 0) {
+  if (previous) {
     const report = changeReport(history, result)
-    const change = report.changePercent
-    if (report.verdict === 'better' && change != null) {
-      flags.push({
-        kind: 'significant_improvement',
-        values: { changePercent: change, detectablePercent: report.detectablePercent ?? 0 },
-      })
-    } else if (report.verdict === 'worse' && change != null) {
-      flags.push({
-        kind: 'significant_regression',
-        values: { changePercent: change, detectablePercent: report.detectablePercent ?? 0 },
-      })
-    }
+    const values = numbers(report.changePercent, report.difference ?? 0)
+    if (report.verdict === 'better') flags.push({ kind: 'significant_improvement', values })
+    else if (report.verdict === 'worse') flags.push({ kind: 'significant_regression', values })
 
     // §26: Leistung und empfundene Anstrengung zusammen lesen. Mehr Leistung
     // bei geringerem RPE ist die aussagekräftigste Einzelbeobachtung, die
@@ -101,17 +86,8 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
     // wenn sie über der eigenen Streuung liegt (Regel 7).
     const rpe = result.values.rpe
     const previousRpe = previous.values.rpe
-    if (
-      report.verdict === 'better' &&
-      change != null &&
-      typeof rpe === 'number' &&
-      typeof previousRpe === 'number' &&
-      rpe < previousRpe
-    ) {
-      flags.push({
-        kind: 'efficiency_gain',
-        values: { changePercent: change, rpeDelta: previousRpe - rpe },
-      })
+    if (report.verdict === 'better' && typeof rpe === 'number' && typeof previousRpe === 'number' && rpe < previousRpe) {
+      flags.push({ kind: 'efficiency_gain', values: { ...values, rpeDelta: previousRpe - rpe } })
     }
   }
 
@@ -135,16 +111,8 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
   return flags
 }
 
-/** Richtungsbereinigte Veränderung in Prozent: positiv heisst besser. */
-function signedChange(
-  direction: 'higher_is_better' | 'lower_is_better',
-  from: number,
-  to: number,
-): number {
-  if (from === 0) return 0
-  const raw = ((to - from) / Math.abs(from)) * 100
-  return Math.round((direction === 'lower_is_better' ? -raw : raw) * 10) / 10
-}
+/** Differenz wie gemessen, dazu Prozent in Testrichtung, wo sie etwas bedeuten. */
+const numbers = (percent: number | null, difference: number): Record<string, number> => ({ difference, ...(percent != null && { changePercent: Math.round(percent * 10) / 10 }) })
 
 /**
  * Die grösste Verschlechterung im Bestand (§71).
@@ -155,24 +123,21 @@ function signedChange(
  */
 export interface RegressionNotice {
   result: StoredResult
-  previous: StoredResult
-  changePercent: number
+  report: ChangeReport
 }
 
 export function largestRegression(results: StoredResult[]): RegressionNotice | null {
   let worst: RegressionNotice | null = null
+  // Über Tests hinweg lässt sich nur Prozent vergleichen; ein Test ohne Prozentangabe steht zurück.
+  const size = (n: RegressionNotice) => n.report.changePercent ?? 0
 
   for (const result of results) {
     if (result.score == null || !getTest(result.testSlug)) continue
-    // Nur was über der eigenen Messstreuung liegt, ist eine Verschlechterung
+    // Nur was über der eigenen Schwankung liegt, ist eine Verschlechterung
     // (Regel 7, `change.ts`) — eine Tagesschwankung gehört nicht hierher.
     const report = changeReport(results, result)
-    if (report.verdict !== 'worse' || report.previous == null || report.changePercent == null) {
-      continue
-    }
-    if (!worst || report.changePercent < worst.changePercent) {
-      worst = { result, previous: report.previous, changePercent: report.changePercent }
-    }
+    if (report.verdict !== 'worse') continue
+    if (!worst || size({ result, report }) < size(worst)) worst = { result, report }
   }
 
   return worst
