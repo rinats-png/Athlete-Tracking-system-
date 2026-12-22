@@ -9,7 +9,7 @@ Rohdaten, Namen, Geburtsdaten, Kennungen und Links zum Forschungspaket stehen in
 
 | Feld | Inhalt |
 |---|---|
-| `id` | Kleinbuchstaben, Ziffern, Bindestrich; eindeutig über beide Verzeichnisse |
+| `id` | Kleinbuchstaben, Ziffern, Bindestrich; eindeutig über beide Verzeichnisse; im zweiten Verzeichnis mit Präfix `bw-` |
 | `titel` | Name des Datensatzes oder Projekts |
 | `paket_nr` | Zeile 1–107 der übergebenen Projektliste, sonst `null` (eigener Fund) |
 | `feld` | Sachgebiet |
@@ -53,5 +53,7 @@ Zähler werden aus den Verzeichnissen berechnet. Zeilen, Personen, Messungen, Gr
 | `p5` … `p95` | Perzentile des Rohwerts, `null` unter der Mindestzahl |
 | `ki95` | je vorhandenem Perzentil `[unten, oben]`, nur bei `empirisch` |
 | `hausvorschlag` | `keine`, `quartile`, `p10p90` |
+| `mittel`, `sd` | nur bei `publiziert`, wenn die Quelle keine Perzentile nennt; `p5` … `p95` bleiben dann `null` und werden nie daraus berechnet |
+| `fundstelle`, `lesestand` | nur bei `publiziert`: Tabelle oder Seite; `eins` oder `zwei` unabhängige Lesungen |
 
 Modellierte Tabellen verwenden statt `p5` … `p95` das Feld `perzentile` (`{ "1": …, "99": … }`) und `perzentil_richtung` (`hoch_ist_besser` oder `rohwert`).
