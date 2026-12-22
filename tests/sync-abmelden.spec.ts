@@ -556,6 +556,15 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     expect(JSON.stringify(await copyData(page, TRAINER))).toContain('2900')
   })
 
+  test('auch in der Demo: liegt dort der Bestand von A, schreibt B nicht hinein', async ({ browser }) => {
+    const { page, before } = await handedOver(browser)
+    await setKeys(page, { 'kydon.mode': 'demo' })
+    await measure(page, '3210')
+    await page.waitForTimeout(1_500)
+    expect(JSON.stringify((await storeOf(page)).athletes)).toBe(JSON.stringify(before.athletes))
+    await expect(notice(page)).toBeVisible()
+  })
+
   test('eine laufende Einheit von A wartet auf A: sie landet weder in der Sicherung noch im Bestand von B', async ({ browser }) => {
     const { page, context, server } = await handedOver(browser)
     await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
@@ -664,6 +673,18 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     const kept = JSON.stringify(await readBackup(page))
     expect(kept).toContain('Nur hier')
     expect(kept).not.toContain('demo-athlete')
+  })
+
+  test('ein anderes Konto wählt danach die Demo: es bekommt Beispieldaten, der Bestand des ersten liegt für dieses beiseite', async ({ browser }) => {
+    const { page, before } = await handedOver(browser)
+    expect(JSON.stringify(await readBackup(page))).toContain('Bea')
+    await evict(page)
+    await setKeys(page, { 'kydon.mode': 'demo' })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect.poll(() => copiesOf(page, USER).then((c) => c.length), { timeout: 20_000 }).toBe(1)
+    expect((await copyData(page, USER))[0].athletes.map((a) => a.id)).toEqual(before.athletes.map((a) => a.id))
+    expect((await storeOf(page)).athletes.map((a) => a.id)).toContain('demo-athlete')
+    expect(JSON.stringify(await storeOf(page))).not.toMatch(/Ada|Bea/)
   })
 
   test('nach dem Abgleich kennt die Zweitschrift ihren Besitzer, auch wenn sich danach nichts mehr ändert', async ({ browser }) => {

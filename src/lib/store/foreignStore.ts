@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { AppMode } from './AppDataProvider'
 import type { StoredData } from './localStore'
+import { DEMO_ATHLETE } from './placeholder'
 import { onSyncStateChange, readSyncOwner, storeIsForeign } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 import { workoutsFor } from '@/lib/activeWorkout'
@@ -25,7 +26,7 @@ export type Foreign = null | 'store' | 'window'
 /** Was aus der letzten abgewiesenen Eingabe wurde: gesichert, nicht gesichert, oder es gab nichts zu sichern. */
 export type Refused = null | 'kept' | 'lost' | 'blocked'
 
-export function useForeignStore(mode: AppMode) {
+export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
   // Abmelden lädt die App neu: das Konto dieses Reiters steht beim Start fest.
   const [openedBy] = useState(() => {
     const user = storedUser()?.id ?? readSyncOwner()
@@ -34,11 +35,13 @@ export function useForeignStore(mode: AppMode) {
   })
 
   const foreignNow = useCallback((): Foreign => {
-    if (mode === 'demo') return null
+    // Beispieldaten gehören niemandem. In der Demo kann aber auch ein echter
+    // Bestand liegen: sie ersetzt keinen, in dem schon etwas steht.
+    if (mode === 'demo' && store.current.athletes.some((a) => a.id === DEMO_ATHLETE)) return null
     const user = storedUser()?.id
     if (user && openedBy && user !== openedBy) return 'window'
     return storeIsForeign() ? 'store' : null
-  }, [mode, openedBy])
+  }, [mode, openedBy, store])
 
   const [foreign, setForeign] = useState<Foreign>(foreignNow)
   const [refused, setRefused] = useState<Refused>(null)

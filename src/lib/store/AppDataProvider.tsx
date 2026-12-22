@@ -538,7 +538,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const storeRef = useRef<StoredData>(store)
   /** Der Stand beim Start; in der Demo die eben angelegten Beispieldaten. */
   const [start] = useState(store)
-  const { foreign, foreignNow, refused, refuse, refusing } = useForeignStore(mode)
+  const { foreign, foreignNow, refused, refuse, refusing } = useForeignStore(mode, storeRef)
   const [recoveredAt, setRecoveredAt] = useState<string | null>(null)
   /** Der Speichertext, auf dem `storeRef` steht. Weicht er ab, hat ein anderer Tab geschrieben. */
   const lastRawRef = useRef<string | null | undefined>(undefined)
@@ -632,7 +632,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // sie bekäme ihn das nächste Konto, das sich hier anmeldet. Kennt ihn auch
       // die Zweitschrift nicht (vor dem 22.12.2026), wird nicht geraten.
       const owned = recovery.ownership?.user != null
-      if (owned ? !adoptOwnership(recovery.ownership!) : readSyncOwner() == null && storedUser() != null) {
+      // In der Demo hat ein anderes Konto nichts vom Bestand des ersten: es bekommt die Beispieldaten.
+      const passing = mode === 'demo' && owned && storedUser() != null && recovery.ownership!.user !== storedUser()!.id
+      if (passing || (owned ? !adoptOwnership(recovery.ownership!) : readSyncOwner() == null && storedUser() != null)) {
         void setAside(recovery)
         return
       }
