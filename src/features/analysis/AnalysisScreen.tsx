@@ -22,7 +22,7 @@ import { buildInsights } from '@/domain/insights'
 import { radarProfile } from '@/lib/scoring'
 import { axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatNumber } from '@/lib/format'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { formatChange, formatLimit, formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
@@ -367,6 +367,7 @@ function TrendBadge({
   trend: Trend
 }) {
   const { t } = useTranslation()
+  const locale = useLocale()
 
   if (trend.label === 'insufficient') {
     return (
@@ -383,7 +384,7 @@ function TrendBadge({
         {t('analysis.trendBasis', {
           points: trend.points,
           days: trend.spanDays,
-          r2: (trend.rSquared ?? 0).toFixed(2),
+          r2: formatNumber(trend.rSquared ?? 0, locale, 2),
         })}
       </span>
     </span>

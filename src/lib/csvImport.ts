@@ -1,4 +1,6 @@
+import { parseVariants } from '@/domain/testVariants'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
+import { MEASUREMENT_METHODS } from '@/data/protocolV1'
 
 /**
  * Werte aus einer Tabelle übernehmen.
@@ -33,40 +35,61 @@ function detectDelimiter(firstLine: string): string {
   return best.n > 0 ? best.d : ';'
 }
 
-/** Eine Zeile in Felder zerlegen, mit Beachtung von "…" und doppelten "". */
-function splitLine(line: string, delimiter: string): string[] {
-  const out: string[] = []
+/**
+ * Die Datei in Zeilen und Felder zerlegen, mit Beachtung von "…" und doppelten "".
+ *
+ * Zeilen werden erst HIER getrennt, nicht vorher: eine Notiz mit Zeilenumbruch
+ * steht in Anführungszeichen und gehört zu einem Feld. Wer zuerst nach Zeilen
+ * trennt, verliert jeden Wert dahinter. Ein Anführungszeichen mitten im Feld
+ * (5" Hantel) oder ohne Gegenstück ist gewöhnlicher Text.
+ */
+function splitRows(text: string, delimiter: string): string[][] {
+  const rows: string[][] = []
+  let row: string[] = []
   let field = ''
   let quoted = false
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i]
+  const endRow = () => {
+    row.push(field.trim())
+    if (row.some((f) => f !== '')) rows.push(row)
+    row = []
+    field = ''
+  }
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
     if (quoted) {
       if (c === '"') {
-        if (line[i + 1] === '"') {
+        if (text[i + 1] === '"') {
           field += '"'
           i++
         } else quoted = false
       } else field += c
-    } else if (c === '"') quoted = true
+    } else if (c === '"' && field.trim() === '' && closes(text, i + 1)) quoted = true
     else if (c === delimiter) {
-      out.push(field.trim())
+      row.push(field.trim())
       field = ''
-    } else field += c
+    } else if (c === '\n') endRow()
+    else if (c === '\r' && text[i + 1] === '\n') continue
+    else field += c
   }
-  out.push(field.trim())
-  return out
+  endRow()
+  return rows
+}
+
+/** Gibt es ab hier ein schliessendes Anführungszeichen (kein verdoppeltes)? */
+function closes(text: string, from: number): boolean {
+  for (let i = text.indexOf('"', from); i >= 0; i = text.indexOf('"', i + 2)) {
+    if (text[i + 1] !== '"') return true
+  }
+  return false
 }
 
 export function parseCsv(text: string): CsvTable | null {
   // Byte-Order-Mark: Excel schreibt ihn, und ohne dieses Entfernen hiesse die
-  // erste Spalte «﻿Datum» und würde nie zugeordnet.
-  const clean = text.replace(/^﻿/, '')
-  const lines = clean.split(/\r?\n/).filter((l) => l.trim() !== '')
-  if (lines.length < 2) return null
-  const delimiter = detectDelimiter(lines[0])
-  const headers = splitLine(lines[0], delimiter)
-  if (headers.length < 2) return null
-  const rows = lines.slice(1).map((l) => splitLine(l, delimiter))
+  // erste Spalte «\uFEFFDatum» und würde nie zugeordnet.
+  const clean = text.replace(/^\uFEFF/, '')
+  const delimiter = detectDelimiter(clean.split(/\r?\n/).find((l) => l.trim() !== '') ?? '')
+  const [headers, ...rows] = splitRows(clean, delimiter)
+  if (!headers || headers.length < 2 || rows.length === 0) return null
   return { headers, rows, delimiter }
 }
 
@@ -103,7 +126,14 @@ export function parseDay(raw: string): string | null {
   return null
 }
 
-export type ColumnRole = { kind: 'ignore' } | { kind: 'date' } | { kind: 'test'; slug: string }
+export type ColumnRole =
+  | { kind: 'ignore' }
+  | { kind: 'date' }
+  | { kind: 'test'; slug: string }
+  /** Langformat (eigener Export): je Zeile der Test in dieser, der Wert in jener Spalte. */
+  | { kind: 'testColumn' }
+  | { kind: 'value' }
+  | { kind: 'note' }
 
 /**
  * Vorschlag, welche Spalte was ist.
@@ -121,12 +151,21 @@ export function suggestRoles(headers: string[]): ColumnRole[] {
     }
   }
 
+  // Der eigene Export führt einen Messwert je Zeile statt einer Spalte je Test.
+  const long = ['testslug', 'primaryvalue'].every((k) => headers.some((h) => norm(h) === k))
   let dateTaken = false
+  let noteTaken = false
   return headers.map((header) => {
     const key = norm(header)
-    if (!dateTaken && /^(datum|date|tag|day|messdatum|performedon)$/.test(key)) {
+    if (!dateTaken && /^(datum|date|tag|day|messdatum|performedon|performedat)$/.test(key)) {
       dateTaken = true
       return { kind: 'date' as const }
+    }
+    if (long && key === 'testslug') return { kind: 'testColumn' as const }
+    if (long && key === 'primaryvalue') return { kind: 'value' as const }
+    if (!noteTaken && /^(notes?|notiz(en)?|bemerkung(en)?)$/.test(key)) {
+      noteTaken = true
+      return { kind: 'note' as const }
     }
     const slug = byName.get(key)
     return slug ? { kind: 'test' as const, slug } : { kind: 'ignore' as const }
@@ -139,6 +178,12 @@ export interface ImportRow {
   day: string
   testSlug: string
   value: number
+  /** Die Notiz aus der Datei; fehlt, wenn keine dasteht. */
+  note?: string
+  /** Nur Langformat: das Messverfahren, wie die Datei es nennt. */
+  method?: string
+  /** Nur Langformat: die Messvarianten (`measurement_variant`). */
+  variants?: Record<string, number>
 }
 
 export interface CsvPreview {
@@ -146,6 +191,9 @@ export interface CsvPreview {
   /** Zeilen, die nicht übernommen werden, mit Grund. */
   skipped: { line: number; reason: 'no_date' | 'no_value' | 'unknown_test' }[]
 }
+
+/** Den Apostroph wieder abnehmen, den der Export gegen Formeln voranstellt (`escapeField`). */
+const unescapeText = (text: string): string => (/^'(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/.test(text) ? text.slice(1) : text)
 
 /**
  * Was aus der Tabelle würde, wenn man sie übernimmt.
@@ -156,6 +204,12 @@ export interface CsvPreview {
  */
 export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview {
   const dateIndex = roles.findIndex((r) => r.kind === 'date')
+  const column = (kind: ColumnRole['kind']) => roles.findIndex((r) => r.kind === kind)
+  const slugIndex = column('testColumn')
+  const valueIndex = column('value')
+  const noteIndex = column('note')
+  const long = slugIndex >= 0 && valueIndex >= 0
+  const header = (name: string) => table.headers.indexOf(name)
   const rows: ImportRow[] = []
   const skipped: CsvPreview['skipped'] = []
 
@@ -167,6 +221,20 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
       return
     }
     let taken = 0
+    const note = noteIndex >= 0 ? unescapeText(cells[noteIndex] ?? '') : ''
+    const extra = note ? { note } : {}
+    if (long) {
+      const testSlug = (cells[slugIndex] ?? '').trim()
+      const value = parseNumber(cells[valueIndex] ?? '')
+      if (!getTest(testSlug)) skipped.push({ line, reason: 'unknown_test' })
+      else if (value != null) {
+        const method = cells[header('measurement_method')] ?? ''
+        const known = (MEASUREMENT_METHODS as readonly string[]).includes(method)
+        const variants = parseVariants(testSlug, cells[header('measurement_variant')] ?? '')
+        rows.push({ line, day, testSlug, value, ...extra, ...(known ? { method } : {}), ...(Object.keys(variants).length ? { variants } : {}) })
+        taken++
+      }
+    }
     roles.forEach((role, column) => {
       if (role.kind !== 'test') return
       if (!getTest(role.slug)) {
@@ -175,7 +243,7 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
       }
       const value = parseNumber(cells[column] ?? '')
       if (value == null) return
-      rows.push({ line, day, testSlug: role.slug, value })
+      rows.push({ line, day, testSlug: role.slug, value, ...extra })
       taken++
     })
     if (taken === 0 && !skipped.some((s) => s.line === line)) {

@@ -230,7 +230,7 @@ Gebaut, mit Prüffällen, auf dem Branch:
 |---|---|---|
 | Anforderungslücke | `domain/requirementGap.ts`, Übersicht (kompakt), Analyse (ganz) | Sagt WO, nicht WAS (§81). Ungemessen ≠ schwach. Kennzahlachsen ohne Gewicht werden nicht eingereiht. |
 | Wettkampf als Rahmen | Schema v19 `profile.competition`, `domain/seasonPlan.ts`, Profil, Übersicht | 12 / 6 / 2 Wochen als offene Produktentscheidung; ein Testplan, kein Trainingsplan. |
-| Formvorhersage | `domain/formProjection.ts`, Übersicht | Gerade + eigenes Streuungsband; nie über den doppelten Messzeitraum, nie über ein Jahr. Zielaussage nur, wenn das ganze Band auf einer Seite liegt. |
+| Formvorhersage | `domain/formProjection.ts`, Übersicht | Gerade + eigenes Streuungsband, als Balken gezeichnet; erst ab vier Messungen, Band nie schmaler als die Ablesung; Auswahl der gezeigten Tests unabhängig von der Passung; nie über den doppelten Messzeitraum, nie über ein Jahr. Zielaussage nur, wenn das ganze Band auf einer Seite liegt. |
 | Report im Moment der Veränderung | `ResultScreen` (`ChangeBlock`) | Angebot nur bei belegter Veränderung. Innerhalb der Schwankung wird der Vorteil benannt. |
 | Zwischen den Tests | `data/observations.ts` (Schlaf, sRPE-Belastung), Übersicht | Erfasst, nie bewertet. |
 | Performance Card | `lib/performanceCard.ts` (1080 × 1350, Radar, belegte Veränderungen, ein Satz) | Ohne Name, ohne Geburtsdatum. Abdeckung und Vorbehalt stehen immer drauf. |

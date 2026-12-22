@@ -28,7 +28,7 @@ export function PlanOffersPanel() {
   /** «Verschiebungen und Sätze» — Vorgabe an (Entscheidung 27.10.2026), wirkt nur mit «erledigt». */
   const [details, setDetails] = useState(true)
   /** Der geöffnete Plan, wie er ankäme — für den Prüfstand vor der Annahme (Regel 11). */
-  const [preview, setPreview] = useState<{ id: string; block: StoredTrainingBlock } | null>(null)
+  const [preview, setPreview] = useState<{ id: string; block: StoredTrainingBlock; emptyUnits: number } | null>(null)
   const read = usePlanReader()
   const hasActive = trainingBlocks.some((b) => b.status === 'active')
   const minor = isMinor(data.profile.birthDate, localDay())
@@ -46,7 +46,7 @@ export function PlanOffersPanel() {
     const a = offers.find((x) => x.id === openId)
     if (!a) return
     let alive = true
-    void read(JSON.stringify(a.payload ?? null), a.id).then((r) => alive && r.ok && setPreview({ id: a.id, block: r.block }))
+    void read(JSON.stringify(a.payload ?? null), a.id).then((r) => alive && r.ok && setPreview({ id: a.id, block: r.block, emptyUnits: r.report.unknownRules }))
     return () => {
       alive = false
     }
@@ -66,6 +66,8 @@ export function PlanOffersPanel() {
     // Erst prüfen, ob der Plan lesbar ist: angenommen wird nichts, was die App nicht öffnen kann.
     const imported = await read(JSON.stringify(a.payload ?? null), a.id)
     if (!imported.ok) return setMessage(['newer', 'library', 'unreviewed'].includes(imported.error) ? t(`file.err.${imported.error}`) : t('offers.unreadable'))
+    // Regeln, die für diese Person nicht gelten, kämen als leere Einheiten an (Regel 11).
+    if (imported.report.unknownRules > 0) return setMessage(t('offers.emptyUnits', { count: imported.report.unknownRules }))
     const r = await respondAssignment(a.id, true, shares)
     if (!r.ok || !r.value) return setMessage(t('offers.failed'))
     saveTrainingBlock({ ...imported.block, name: a.name || imported.block.name })
@@ -113,9 +115,10 @@ export function PlanOffersPanel() {
                 <p className="text-[12px] text-ink-muted">{t('offers.revocable')}</p>
                 <ReviewChip block={preview?.id === a.id ? preview.block : null} testId="offer-unreviewed" />
                 <PlanSuspectNote plan={a.payload} testId="offer-suspect" />
+                {preview?.id === a.id && preview.emptyUnits > 0 && <p role="note" className="text-[13px] text-accent-text" data-testid="offer-empty">{t('offers.emptyUnits', { count: preview.emptyUnits })}</p>}
                 {hasActive && <p className="text-[12px] text-accent-text" data-testid="offer-blocked">{t('offers.activeBlock')}</p>}
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" data-testid={`offer-accept-${a.id}`} disabled={hasActive} onClick={() => void decide(a, true)} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('offers.accept')}</button>
+                  <button type="button" data-testid={`offer-accept-${a.id}`} disabled={hasActive || (preview?.id === a.id && preview.emptyUnits > 0)} onClick={() => void decide(a, true)} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('offers.accept')}</button>
                   <button type="button" data-testid={`offer-decline-${a.id}`} onClick={() => void decide(a, false)} className="min-h-11 rounded-pill border border-line px-5 text-[13px]">{t('offers.decline')}</button>
                 </div>
               </div>
