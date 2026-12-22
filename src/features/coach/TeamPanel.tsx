@@ -100,7 +100,7 @@ function NoTeamView() {
           <p className="text-ink-secondary">{t('team.createHint', { seats: coach.seats })}</p>
           <label className="block">
             <span className="label-tag">{t('team.name')}</span>
-            <input className="w-full h-12 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+            <input className="w-full h-12 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px]" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
           </label>
           <Button
             size="sm"
@@ -159,7 +159,7 @@ export function JoinTeam({ initialCode = '' }: { initialCode?: string }) {
       <p className="label-tag">{t('team.join')}</p>
       <p className="text-ink-secondary">{t('team.joinHint')}</p>
       <input
-        className="w-full h-12 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
+        className="w-full h-12 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px]"
         value={code}
         placeholder={t('team.codePlaceholder')}
         onChange={(e) => setCode(e.target.value)}
@@ -273,7 +273,7 @@ function OwnerView() {
       <div className="flex flex-wrap items-end gap-2">
         <label className="block grow">
           <span className="label-tag">{t('team.name')}</span>
-          <input className="w-full h-12 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+          <input className="w-full h-12 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px]" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
         </label>
         <Button size="sm" variant="outline" disabled={name === team.name} onClick={async () => {
           const r = await renameTeam(name)
@@ -293,7 +293,7 @@ function OwnerView() {
           <>
             <label className="block">
               <span className="label-tag">{t('team.inviteEmail')}</span>
-              <input type="email" className="w-full h-12 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />
+              <input type="email" className="w-full h-12 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px]" value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />
             </label>
             {both && (
               <label className="flex min-h-11 items-start gap-2 py-1">
