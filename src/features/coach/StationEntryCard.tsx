@@ -1,27 +1,31 @@
-import { useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { DecimalInput } from '@/components/ui/DecimalInput'
 import { MethodField } from '@/features/shared/MethodField'
 import { VariantFields } from '@/features/shared/VariantFields'
-import { variantFieldsOf } from '@/domain/testVariants'
+import { statedVariants, variantFieldsOf } from '@/domain/testVariants'
+import type { ConsentStatus } from '@/domain/consent'
 import { methodChoicesFor } from '@/data/protocolV1'
 import { hasErrors, valueIssues } from '@/domain/validation'
 import type { TestDefinition } from '@/data/testCatalog'
+import { readDraft, writeDraftEntry } from './groupDraft'
 
 /**
  * Dunkle Eingabekarte: eine Person, ein Wert, eine Taste. Schreibt über
- * denselben Weg wie der Gruppentest (`useStationSave`); die Karte wird je
- * Person und Station neu aufgebaut, damit nie ein Wert bei der falschen
- * Person landet.
+ * denselben Weg wie der Gruppentest (`useStationSave`) und teilt sich mit ihm
+ * den Entwurf (`groupDraft`). Die Karte wird je Person und Station neu
+ * aufgebaut, damit nie ein Wert bei der falschen Person landet.
  */
 export function StationEntryCard({
-  number,
+  draftKey,
+  athleteId,
   name,
   stationLabel,
   test,
-  blocked,
+  locked,
+  onGrant,
   method,
   onMethod,
   variant,
@@ -29,11 +33,15 @@ export function StationEntryCard({
   onSave,
   onAbsent,
 }: {
-  number: string
+  /** Derselbe Schlüssel wie im Gruppentest: `test|tag`. */
+  draftKey: string
+  athleteId: string
   name: string
   stationLabel: string
   test: TestDefinition
-  blocked: boolean
+  /** Gesperrt (Einwilligung oder Stufe): statt der Taste der Grund und der Weg. */
+  locked: ConsentStatus | null
+  onGrant: () => void
   method: string | null
   onMethod: (method: string | null) => void
   variant: Record<string, number | null>
@@ -42,14 +50,16 @@ export function StationEntryCard({
   onAbsent?: () => void
 }) {
   const { t } = useTranslation()
-  const [value, setValue] = useState<number | null>(null)
+  const [value, setValue] = useState<number | null>(() => readDraft(draftKey)[athleteId] ?? null)
   const issues = valueIssues(test, test.primaryMetric, value)
   const errors = issues.filter((i) => i.severity === 'error')
-  const ready = value != null && !hasErrors(issues) && !blocked
+  const ready = value != null && !hasErrors(issues) && !locked
+  const fields = variantFieldsOf(test.slug)
+  const stated = statedVariants({ testSlug: test.slug, values: variant as Record<string, number> })
 
   return (
     <form
-      className="deep-card p-5 sm:p-6"
+      className="deep-card scroll-mt-24 p-5 sm:p-6"
       data-testid="station-entry"
       aria-label={t('testDay.entry')}
       onSubmit={(e) => {
@@ -57,50 +67,109 @@ export function StationEntryCard({
         if (ready) onSave(value)
       }}
     >
-      <p className="eyebrow">{t('testDay.entry')} / {number}</p>
+      <p className="eyebrow">{t('testDay.entry')}</p>
       <p className="mt-2 text-[28px] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto" data-testid="station-entry-name">{name}</p>
       <p className="mt-2 text-[14px] text-[color:var(--k-deep-soft)]">{stationLabel}</p>
 
-      {methodChoicesFor(test.slug).length > 0 && (
-        <div className="mt-4 rounded-[18px] bg-surface p-3 text-ink">
+      {!locked && methodChoicesFor(test.slug).length > 0 && (
+        <Fold summary={method ? `${t('protocol.method')}: ${t(`protocol.methods.${method}`)}` : null}>
           <MethodField slug={test.slug} value={method} onChange={onMethod} />
-        </div>
+        </Fold>
       )}
 
-      {variantFieldsOf(test.slug).length > 0 && (
-        <div className="mt-4 rounded-[18px] bg-surface p-3 text-ink">
+      {!locked && fields.length > 0 && (
+        <Fold summary={stated.length === fields.length ? stated.map((v) => `${t(`fields.${v.key}`)}: ${t(`variants.${v.key}.${v.value}`)}`).join(' · ') : null}>
           <VariantFields slug={test.slug} values={variant} onChange={onVariant} />
-        </div>
+        </Fold>
       )}
 
-      <label className="mt-4 flex items-baseline justify-center gap-2 rounded-[20px] border border-white/30 px-4 py-4 focus-within:border-[color:var(--k-deep-accent)] focus-within:outline-3 focus-within:outline-[color:var(--k-deep-accent)]">
+      <label className="mt-4 flex items-baseline justify-center gap-2 rounded-[20px] border border-[color-mix(in_srgb,var(--k-deep-soft)_65%,var(--k-deep))] px-4 py-4 focus-within:border-[color:var(--k-deep-accent)] focus-within:outline-3 focus-within:outline-[color:var(--k-deep-accent)]">
         <span className="sr-only">{t('testDay.valueLabel', { unit: test.primaryUnit })}</span>
         <DecimalInput
           value={value}
           step={0.1}
-          disabled={blocked}
+          disabled={!!locked}
           aria-invalid={errors.length > 0 || undefined}
-          onValue={setValue}
+          onValue={(next) => {
+            setValue(next)
+            writeDraftEntry(draftKey, athleteId, next)
+          }}
           placeholder="—"
           size={5}
-          className="readout min-h-14 w-full min-w-0 bg-transparent text-right text-[52px] leading-none font-bold outline-none placeholder:text-white/45"
+          // Den Fokusring trägt der Rahmen; ein zweiter am Feld wäre doppelt.
+          className="readout min-h-14 w-full min-w-0 bg-transparent text-right text-[52px] leading-none font-bold outline-none placeholder:text-white/45 focus-visible:outline-none!"
         />
         <span aria-hidden className="w-1/3 shrink-0 text-[22px] font-semibold [overflow-wrap:anywhere]">{test.primaryUnit}</span>
       </label>
       {errors.length > 0 && (
         <p role="alert" className="mt-2 text-[13px] font-semibold text-[#FFD9A0]">{errors.map((i) => t(i.messageKey, i.values)).join(' · ')}</p>
       )}
-      {blocked && <p role="status" className="mt-2 text-[13px] text-[#FFD9A0]">{t('kiosk.blocked')}</p>}
 
-      <Button type="submit" variant="primary" size="lg" className="mt-4 w-full [overflow-wrap:anywhere]" disabled={!ready} data-testid="station-entry-save">
-        {t('testDay.saveFor', { name })}
-        <ArrowRight size={18} aria-hidden className="shrink-0" />
-      </Button>
+      {locked ? (
+        <div className="mt-4">
+          <p role="status" className="text-[14px] font-semibold text-[#FFD9A0]">
+            {t('kiosk.blocked')}
+            {!locked.mayRecord && ` · ${t(`consent.state.${locked.state}`)}`}
+          </p>
+          {!locked.mayRecord && (
+            <Button variant="primary" size="lg" className="mt-3 w-full" onClick={onGrant}>
+              {t('consent.grant')}
+            </Button>
+          )}
+        </div>
+      ) : (
+        // Schmal nur «Speichern»; wessen Wert, steht gross darüber und im zugänglichen Namen.
+        <Button type="submit" variant="primary" size="lg" className="mt-4 w-full [overflow-wrap:anywhere]" disabled={!ready} aria-label={t('testDay.saveFor', { name })} data-testid="station-entry-save">
+          <span className="sm:hidden">{t('actions.save')}</span>
+          <span className="hidden sm:inline">{t('testDay.saveFor', { name })}</span>
+          <ArrowRight size={18} aria-hidden className="shrink-0" />
+        </Button>
+      )}
       {onAbsent && (
         <button type="button" onClick={onAbsent} className="mt-2 min-h-11 w-full text-center text-[15px] underline-offset-4 hover:underline" data-testid="station-entry-absent">
           {t('testDay.markAbsent')}
         </button>
       )}
     </form>
+  )
+}
+
+/**
+ * Verfahren oder Variante: offen, solange nichts gewählt ist; nach der Wahl
+ * eine Zeile, damit Wertfeld und Taste auf dem Telefon nach oben rücken.
+ */
+function Fold({ summary, children }: { summary: string | null; children: ReactNode }) {
+  const [open, setOpen] = useState(!summary)
+  const [seen, setSeen] = useState(summary)
+  // Pfeiltasten am geschlossenen Auswahlfeld melden jeden Schritt: dann offen lassen.
+  const byKey = useRef(false)
+  if (seen !== summary) {
+    setSeen(summary)
+    if (!byKey.current) setOpen(!summary)
+  }
+  return (
+    <details
+      className="mt-4 rounded-[18px] bg-surface text-ink"
+      open={open}
+      onKeyDown={(e) => {
+        if (e.target instanceof HTMLSelectElement) byKey.current = true
+      }}
+      onPointerDown={() => {
+        byKey.current = false
+      }}
+    >
+      {/* Ohne Wahl ist der Block offen und braucht keine Zeile darüber. */}
+      <summary
+        className={summary ? 'flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-[13px] font-semibold [&::-webkit-details-marker]:hidden' : 'hidden'}
+        onClick={(e) => {
+          e.preventDefault()
+          if (summary) setOpen((v) => !v)
+        }}
+      >
+        <span className="min-w-0 [overflow-wrap:anywhere]">{summary}</span>
+        <ChevronDown size={16} aria-hidden className="shrink-0" />
+      </summary>
+      <div className="p-3">{children}</div>
+    </details>
   )
 }

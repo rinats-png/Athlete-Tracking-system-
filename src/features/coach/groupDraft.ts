@@ -33,3 +33,8 @@ export function writeDraft(key: string, entries: Entries): void {
 export function dropDraft(key: string): void {
   writeDraft(key, {})
 }
+
+/** Den Entwurf einer Person setzen oder (null) entfernen; die übrigen bleiben. */
+export function writeDraftEntry(key: string, id: string, value: number | null): void {
+  writeDraft(key, { ...readDraft(key), [id]: value })
+}

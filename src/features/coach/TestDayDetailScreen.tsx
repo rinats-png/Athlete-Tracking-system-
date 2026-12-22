@@ -1,7 +1,7 @@
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
-import { useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useMemo, useState, useSyncExternalStore } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Printer } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -21,6 +21,9 @@ import { StationResults } from './StationResults'
 import { StationProgress } from './StationProgress'
 import { StationEntryCard } from './StationEntryCard'
 import { useStationSave } from './useStationSave'
+import { writeDraftEntry } from './groupDraft'
+import { consentStatus } from '@/domain/consent'
+import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { useSportName } from './RosterFilter'
 import { kioskSupported } from '@/domain/kiosk'
 import { procedureFor } from '@/data/testProcedure'
@@ -34,6 +37,30 @@ const NAMES_OPEN = 8
 /** Anwesenheit je Seite. */
 const PAGE = 60
 const STATION_LINK = 'inline-flex min-h-11 min-w-11 items-center text-[13px] font-semibold text-accent-text underline-offset-4 hover:underline'
+
+/** Ab 1024 px stehen Bericht und Druck neben dem Titel, darunter nach der Durchführung. */
+const WIDE = '(min-width: 64rem)'
+const useWide = () =>
+  useSyncExternalStore(
+    (notify) => {
+      const query = matchMedia(WIDE)
+      query.addEventListener('change', notify)
+      return () => query.removeEventListener('change', notify)
+    },
+    () => matchMedia(WIDE).matches,
+  )
+
+/**
+ * Zur Eingabekarte: unter die klebende Kopfzeile rücken (`scroll-mt` an der
+ * Karte) und ins Wertfeld; ist niemand mehr offen, auf den Hinweis.
+ */
+function focusEntry() {
+  const entry = document.querySelector<HTMLElement>('[data-testid="station-entry"], [data-testid="station-entry-done"]')
+  if (!entry) return
+  const box = entry.getBoundingClientRect()
+  if (box.top < 96 || box.bottom > innerHeight) entry.scrollIntoView({ block: 'start' })
+  ;(entry.querySelector<HTMLElement>('input:not(:disabled)') ?? entry).focus({ preventScroll: true })
+}
 
 /**
  * Ein Testtag in der Durchführung.
@@ -71,11 +98,17 @@ export function TestDayDetailScreen() {
   const [methods, setMethods] = useState<Record<string, string | null>>({})
   const [variants, setVariants] = useState<Record<string, Record<string, number | null>>>({})
   const [saved, setSaved] = useState('')
+  const navigate = useNavigate()
+  const { switchAthlete } = useAppData()
+  const wide = useWide()
 
   // Team plus alle, die schon eingetragen sind (auch inzwischen Archivierte).
   const invitable = athletes.filter((a) => day?.athleteIds.includes(a.id) || day?.absentIds.includes(a.id) || teamRoster([a]).length > 0)
-  const present = invitable.filter((a) => day?.athleteIds.includes(a.id))
-  const absentCount = invitable.filter((a) => day?.absentIds.includes(a.id)).length
+  // Reihenfolge der Meldeliste, nicht die des Teams.
+  const listed = (ids: string[]) => ids.flatMap((id) => athletes.find((a) => a.id === id) ?? [])
+  const present = listed(day?.athleteIds ?? [])
+  const absent = listed(day?.absentIds ?? [])
+  const absentCount = absent.length
   const filter = useRosterFilter(invitable, nameOf)
   const [limit, setLimit] = useState(PAGE)
   const [showNames, setShowNames] = useState(false)
@@ -94,11 +127,19 @@ export function TestDayDetailScreen() {
     return p != null && p.planned + p.skipped > 0 && p.measured === p.planned
   }
   const current = plan.stations.find((x) => x.slug === chosenStation) ?? plan.stations.find((x) => !isDone(x.slug)) ?? plan.stations[0]
+  // Einmal gezeigt, bleibt die Station stehen — auch wenn dort niemand mehr offen ist.
+  if (current && current.slug !== chosenStation) setStation(current.slug)
   const test = current ? getTest(current.slug) : undefined
   const counts = progress.find((p) => p.slug === current?.slug)
   const openPeople = current ? present.filter((a) => stationState(day, a, current.slug) === 'open') : []
-  const person = openPeople.find((a) => a.id === chosenPerson) ?? openPeople[0] ?? null
-  const numberOf = (id: string) => `#${String(day.athleteIds.indexOf(id) + 1).padStart(2, '0')}`
+  // Ohne Wahl die erste offene Person, die gemessen werden darf; Gesperrte nur, wenn sonst niemand offen ist.
+  const person = openPeople.find((a) => a.id === chosenPerson) ?? openPeople.find((a) => !stationSave.blocked(a)) ?? openPeople[0] ?? null
+  const draftKey = `${current?.slug}|${day.plannedOn}`
+  /** Die nächste offene, nicht gesperrte Person nach der jetzigen. */
+  const nextAfter = (athleteId: string) => {
+    const at = openPeople.findIndex((a) => a.id === athleteId)
+    return [...openPeople.slice(at + 1), ...openPeople.slice(0, at)].find((a) => !stationSave.blocked(a))?.id ?? null
+  }
   // Kennung als Brotkrumen: Organisation, gemeinsame Sportart, Termin.
   const sports = new Set(present.map((a) => a.profile.disciplineId).filter(Boolean))
   const crumbs = [data.branding.organisation, sports.size === 1 ? sportName([...sports][0]!) : '', formatDate(day.plannedOn, locale)].filter(Boolean).join(' / ')
@@ -113,11 +154,26 @@ export function TestDayDetailScreen() {
     if (!test || !person) return
     const written = stationSave.save([person], test, day.plannedOn, { [person.id]: value }, day, methods[test.slug] ?? null, variants[test.slug])
     if (written === 0) return
+    writeDraftEntry(draftKey, person.id, null)
     setSaved(t('testDay.savedFor', { name: nameOf(person.id) }))
-    // Weiter in der Reihenfolge der Meldeliste.
-    const at = openPeople.indexOf(person)
-    setPerson((openPeople[at + 1] ?? openPeople.find((a) => a !== person))?.id ?? null)
+    setPerson(nextAfter(person.id))
+    requestAnimationFrame(focusEntry)
   }
+
+  const actions = (
+    <>
+      <Button asChild variant="primary" size="lg" className="no-print w-full sm:w-auto">
+        <Link to={`/trainer/gruppenbericht?testtag=${day.id}`} data-testid="testday-report">
+          {t('testDay.report')}
+          <ArrowRight size={18} aria-hidden />
+        </Link>
+      </Button>
+      <Button variant="ghost" className="no-print w-full sm:w-auto" onClick={() => window.print()}>
+        <Printer size={14} aria-hidden />
+        {t('testDay.sheets')}
+      </Button>
+    </>
+  )
 
   return (
     <>
@@ -128,21 +184,14 @@ export function TestDayDetailScreen() {
         eyebrow={crumbs}
         title={day.title || t('testDay.title')}
         intro={t('testDay.duration', { minutes: plan.totalMinutes })}
-        action={
-          <>
-            <Button asChild variant="primary" size="lg" className="no-print w-full sm:w-auto">
-              <Link to={`/trainer/gruppenbericht?testtag=${day.id}`} data-testid="testday-report">
-                {t('testDay.report')}
-                <ArrowRight size={18} aria-hidden />
-              </Link>
-            </Button>
-            <Button variant="ghost" className="no-print w-full sm:w-auto" onClick={() => window.print()}>
-              <Printer size={14} aria-hidden />
-              {t('testDay.sheets')}
-            </Button>
-          </>
-        }
+        action={wide ? actions : undefined}
       />
+
+      {stationSave.limit && (
+        <div className="no-print mb-4">
+          <LimitNotice limit={stationSave.limit} compact />
+        </div>
+      )}
 
       {/* --- Durchführung: Eingabe zuerst (Telefon), breit zweispaltig ---- */}
       {current && test && (
@@ -151,20 +200,28 @@ export function TestDayDetailScreen() {
             {person ? (
               <StationEntryCard
                 key={`${current.slug}-${person.id}`}
-                number={numberOf(person.id)}
+                draftKey={draftKey}
+                athleteId={person.id}
                 name={nameOf(person.id)}
                 stationLabel={`${t('testDay.stationN', { n: current.number })} · ${label(current.slug)}`}
                 test={test}
-                blocked={stationSave.blocked(person)}
+                locked={stationSave.blocked(person) ? consentStatus(person) : null}
+                onGrant={() => {
+                  switchAthlete(person.id)
+                  navigate('/profil')
+                }}
                 method={methods[current.slug] ?? null}
                 onMethod={(m) => setMethods((all) => ({ ...all, [current.slug]: m }))}
                 variant={variants[current.slug] ?? {}}
                 onVariant={(key, v) => setVariants((all) => ({ ...all, [current.slug]: { ...all[current.slug], [key]: v } }))}
                 onSave={saveValue}
-                onAbsent={person.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => saveTestDay(withAttendance(day, person.id, 'absent'))}
+                onAbsent={person.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
+                  setPerson(nextAfter(person.id))
+                  saveTestDay(withAttendance(day, person.id, 'absent'))
+                }}
               />
             ) : (
-              <div className="deep-card p-5 sm:p-6" data-testid="station-entry-done">
+              <div className="deep-card scroll-mt-24 p-5 sm:p-6" tabIndex={-1} data-testid="station-entry-done">
                 <p className="eyebrow">{t('testDay.stationN', { n: current.number })}</p>
                 <p className="mt-2 text-[22px] leading-tight font-bold">{t(present.length === 0 ? 'group.noAthletes' : 'testDay.noneOpen')}</p>
               </div>
@@ -203,7 +260,7 @@ export function TestDayDetailScreen() {
               <h2 className="section-title">{t('testDay.results')}</h2>
               <StationResults
                 key={current.slug}
-                athletes={invitable}
+                athletes={[...present, ...absent]}
                 testSlug={current.slug}
                 day={day.plannedOn}
                 testDay={day}
@@ -211,7 +268,7 @@ export function TestDayDetailScreen() {
                 onEnter={(id) => {
                   setPerson(id)
                   setSaved('')
-                  requestAnimationFrame(() => document.querySelector('[data-testid="station-entry"]')?.scrollIntoView({ block: 'nearest' }))
+                  requestAnimationFrame(focusEntry)
                 }}
               />
             </Panel>
@@ -260,6 +317,8 @@ export function TestDayDetailScreen() {
           </Panel>
         </div>
       )}
+
+      {!wide && <div className="no-print mb-6 flex flex-wrap gap-2">{actions}</div>}
 
       {/* --- Laufplan ------------------------------------------------- */}
       <Panel className="mb-4">

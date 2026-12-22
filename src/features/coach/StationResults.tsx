@@ -19,8 +19,10 @@ const CHIP = {
   skipped: 'bg-surface-sunken text-ink-secondary',
   absent: 'bg-surface-sunken text-ink-secondary',
 }
-// Schmal: Name und Wert oben, Status und Aktionen darunter. Ab 40 rem (Container) eine Tabellenzeile.
-const COLS = '@[40rem]:grid-cols-[3.5rem_minmax(0,1fr)_5rem_7rem_14.5rem]'
+// Schmal: Name und Wert oben, Status und Aktionen in einer Zeile darunter. Ab 40 rem (Container)
+// eine Tabelle; die Zeilen übernehmen die Spalten (subgrid), damit sie untereinander stehen.
+const TABLE = '@[40rem]:grid @[40rem]:grid-cols-[minmax(0,1fr)_minmax(4rem,max-content)_max-content_auto] @[40rem]:gap-x-3'
+const ROW = '@[40rem]:col-span-full @[40rem]:grid-cols-subgrid'
 
 /**
  * Was an einer Station gemessen wurde, Person für Person — mit dem Weg zur
@@ -52,9 +54,6 @@ export function StationResults({
   const id = useId()
   const filter = useRosterFilter(athletes, nameOf)
   const [limit, setLimit] = useState(30)
-  // Die Kennung ist die Nummer in der Meldeliste des Testtags, unabhängig vom Filter.
-  const numbers = new Map((testDay?.athleteIds ?? athletes.map((a) => a.id)).map((a, i) => [a, `#${String(i + 1).padStart(2, '0')}`]))
-
   const open = (athleteId: string, resultId: string) => {
     switchAthlete(athleteId)
     navigate(`/ergebnis/${resultId}`)
@@ -63,58 +62,63 @@ export function StationResults({
   return (
     <div className="@container">
       <RosterFilter filter={filter} className="mt-2" />
-      <div aria-hidden className={cn('mt-2 hidden gap-x-3 border-b border-line px-3 pb-2 text-[11px] font-bold tracking-[0.04em] text-ink-muted uppercase @[40rem]:grid', COLS)}>
-        <span>{t('testDay.colNumber')}</span>
-        <span>{t('testDay.colPerson')}</span>
-        <span>{t('testDay.colValue')}</span>
-        <span>{t('testDay.colStatus')}</span>
+      <div className={cn('mt-2', TABLE)}>
+        <div aria-hidden className={cn('hidden border-b border-line px-3 pb-2 text-[11px] font-bold tracking-[0.04em] text-ink-muted uppercase @[40rem]:grid', ROW)}>
+          <span>{t('testDay.colPerson')}</span>
+          <span>{t('testDay.colValue')}</span>
+          <span>{t('testDay.colStatus')}</span>
+        </div>
+        <ul className={cn('divide-y divide-line @[40rem]:grid', ROW)} data-testid={`station-results-${testSlug}`}>
+          {filter.filtered.slice(0, limit).map((athlete) => {
+            const results = athlete.results.filter((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === day)
+            const absent = !!testDay?.absentIds.includes(athlete.id)
+            const state = absent ? 'absent' : testDay ? stationState(testDay, athlete, testSlug) : results.length ? 'measured' : 'open'
+            const nameId = `${id}-${athlete.id}`
+            return (
+              // Rundung innen: am Listeneintrag bögen sich die Trennlinien mit.
+              <li key={athlete.id} className={cn('grid py-0.5', ROW)}>
+                <div className={cn('grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-[14px] px-3 py-2', ROW, selectedId === athlete.id && 'bg-accent-quiet')}>
+                  <span id={nameId} className="min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">{nameOf(athlete.id)}</span>
+                  <span className="readout flex flex-col items-end text-[15px] @[40rem]:items-start">
+                    {results.length === 0 ? <span className="text-ink-muted">—</span> : results.map((result) => (
+                      <span key={result.id}>{formatResultValue(result, locale)}<OutdatedMark result={result} /></span>
+                    ))}
+                  </span>
+                  <span className="col-span-2 flex flex-wrap items-center justify-between gap-x-3 @[40rem]:contents">
+                    <span>
+                      <span className={cn('inline-block rounded-pill px-3 py-1 text-[12px] font-semibold', CHIP[state === 'measured' ? 'saved' : state])}>
+                        {t(state === 'measured' ? 'testDay.savedState' : state === 'skipped' ? 'testDay.skippedState' : state === 'absent' ? 'testDay.absent' : 'testDay.openState')}
+                      </span>
+                    </span>
+                    <span className="ml-auto flex flex-wrap items-center justify-end gap-x-3 @[40rem]:ml-0 @[40rem]:justify-start">
+                      {results.map((result) => (
+                        <button key={result.id} type="button" className={ACTION} aria-describedby={nameId} onClick={() => open(athlete.id, result.id)}>
+                          {t('testDay.correct')}
+                        </button>
+                      ))}
+                      {onEnter && state === 'open' && (
+                        <button type="button" className={ACTION} aria-describedby={nameId} aria-pressed={selectedId === athlete.id} onClick={() => onEnter(athlete.id)}>
+                          {t('testDay.enter')}
+                        </button>
+                      )}
+                      {testDay && state === 'absent' && (
+                        <button type="button" className={ACTION} aria-describedby={nameId} onClick={() => saveTestDay(withAttendance(testDay, athlete.id, 'present'))}>
+                          {t('testDay.change')}
+                        </button>
+                      )}
+                      {testDay && (state === 'open' || state === 'skipped') && (
+                        <button type="button" className={cn(ACTION, 'font-medium text-ink-secondary')} aria-describedby={nameId} onClick={() => saveTestDay(withSkipped(testDay, athlete.id, testSlug, state !== 'skipped'))}>
+                          {t(state === 'skipped' ? 'testDay.unskip' : 'testDay.skip')}
+                        </button>
+                      )}
+                    </span>
+                  </span>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
       </div>
-      <ul className="divide-y divide-line" data-testid={`station-results-${testSlug}`}>
-        {filter.filtered.slice(0, limit).map((athlete) => {
-          const results = athlete.results.filter((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === day)
-          const absent = !!testDay?.absentIds.includes(athlete.id)
-          const state = absent ? 'absent' : testDay ? stationState(testDay, athlete, testSlug) : results.length ? 'measured' : 'open'
-          const nameId = `${id}-${athlete.id}`
-          return (
-            <li key={athlete.id} className={cn('grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-[14px] px-3 py-2.5', COLS, selectedId === athlete.id && 'bg-accent-quiet')}>
-              <span className="hidden text-[14px] text-ink-secondary tabular-nums @[40rem]:block">{numbers.get(athlete.id) ?? '—'}</span>
-              <span id={nameId} className="min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">{nameOf(athlete.id)}</span>
-              <span className="readout flex flex-col items-end text-[15px] @[40rem]:items-start">
-                {results.length === 0 ? <span className="text-ink-muted">—</span> : results.map((result) => (
-                  <span key={result.id}>{formatResultValue(result, locale)}<OutdatedMark result={result} /></span>
-                ))}
-              </span>
-              <span>
-                <span className={cn('inline-block rounded-pill px-3 py-1 text-[12px] font-semibold', CHIP[state === 'measured' ? 'saved' : state])}>
-                  {t(state === 'measured' ? 'testDay.savedState' : state === 'skipped' ? 'testDay.skippedState' : state === 'absent' ? 'testDay.absent' : 'testDay.openState')}
-                </span>
-              </span>
-              <span className="col-span-2 flex flex-wrap items-center justify-end gap-x-3 @[40rem]:col-span-1 @[40rem]:justify-start">
-                {results.map((result) => (
-                  <button key={result.id} type="button" className={ACTION} aria-describedby={nameId} onClick={() => open(athlete.id, result.id)}>
-                    {t('testDay.correct')}
-                  </button>
-                ))}
-                {onEnter && state === 'open' && (
-                  <button type="button" className={ACTION} aria-describedby={nameId} aria-pressed={selectedId === athlete.id} onClick={() => onEnter(athlete.id)}>
-                    {t('testDay.enter')}
-                  </button>
-                )}
-                {testDay && state === 'absent' && (
-                  <button type="button" className={ACTION} aria-describedby={nameId} onClick={() => saveTestDay(withAttendance(testDay, athlete.id, 'present'))}>
-                    {t('testDay.change')}
-                  </button>
-                )}
-                {testDay && (state === 'open' || state === 'skipped') && (
-                  <button type="button" className={cn(ACTION, 'font-medium text-ink-secondary')} aria-describedby={nameId} onClick={() => saveTestDay(withSkipped(testDay, athlete.id, testSlug, state !== 'skipped'))}>
-                    {t(state === 'skipped' ? 'testDay.unskip' : 'testDay.skip')}
-                  </button>
-                )}
-              </span>
-            </li>
-          )
-        })}
-      </ul>
       <ShowMore rest={filter.filtered.length - limit} onMore={() => setLimit((n) => n + 30)} />
     </div>
   )
