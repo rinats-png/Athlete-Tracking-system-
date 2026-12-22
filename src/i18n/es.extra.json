@@ -4817,7 +4817,9 @@
       "motionEntries": "Análisis de movimiento",
       "calibrations": "Calibraciones de la cámara",
       "referenceReps": "Repeticiones de referencia propias"
-    }
+    },
+    "trimmed_one": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}.",
+    "trimmed_other": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}."
   },
   "sync": {
     "title": "Sincronización con la cuenta",
@@ -5595,7 +5597,7 @@
     "boundsNote": "Si se deja vacío, rige el tope sin regla (±{{pct}} % del valor original). Los límites se guardan con el plan.",
     "min": "mín.",
     "max": "máx.",
-    "none": "No es posible ningún cambio: {{n}} posiciones están en su límite, {{open}} no tienen rango en su regla.",
+    "none": "No es posible ningún cambio. En el límite: {{n}} (sin ajuste propio, hacia arriba, como máximo un 30 % sobre el plan original; en «Límites propios por posición» puedes permitir más). Sin rango en la regla: {{open}}.",
     "preview": "{{n}} cambios; {{limit}} posiciones se mantienen porque están en su límite.",
     "bound": {
       "rule": "rango de la regla «{{rule}}» {{min}}–{{max}}, sin revisar",
@@ -6870,7 +6872,8 @@
       "same_as_previous": "Con dos mediciones es lo mismo que la última medición.",
       "too_few": "Para eso hacen falta tres mediciones en días distintos.",
       "no_sport": "Falta tu deporte en el perfil.",
-      "no_organisation": "Para este test no hay requisitos de ninguna organización guardados."
+      "no_organisation": "Para este test no hay requisitos de ninguna organización guardados.",
+      "needs_five": "A partir de la quinta medición: comparación con la media de las cuatro anteriores."
     },
     "otherNote": "Esto muestra dónde estás frente a este grupo. No dice nada sobre tu propia evolución."
   },

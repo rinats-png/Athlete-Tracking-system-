@@ -4817,7 +4817,9 @@
       "motionEntries": "Bewegingsanalyses",
       "calibrations": "Camerakalibraties",
       "referenceReps": "Eigen referentieherhalingen"
-    }
+    },
+    "trimmed_one": "Testdagen met meer dan 250 deelnemers zijn ingekort tot 250: {{count}}.",
+    "trimmed_other": "Testdagen met meer dan 250 deelnemers zijn ingekort tot 250: {{count}}."
   },
   "sync": {
     "title": "Synchronisatie met je account",
@@ -5595,7 +5597,7 @@
     "boundsNote": "Leeg gelaten geldt de begrenzing zonder regel (±{{pct}}% rond de oorspronkelijke waarde). De grenzen worden met het plan opgeslagen.",
     "min": "min.",
     "max": "max.",
-    "none": "Geen wijziging mogelijk: {{n}} posities staan op hun grens, {{open}} hebben geen bereik in hun regel.",
+    "none": "Geen wijziging mogelijk. Op de grens: {{n}} (zonder eigen instelling omhoog hoogstens 30% boven het oorspronkelijke plan; onder ‘Eigen grenzen per positie’ kun je meer toestaan). Zonder bereik in de regel: {{open}}.",
     "preview": "{{n}} wijzigingen; {{limit}} posities blijven, omdat ze op hun grens staan.",
     "bound": {
       "rule": "bereik van regel ‘{{rule}}’ {{min}}–{{max}}, niet gecontroleerd",
@@ -6870,7 +6872,8 @@
       "same_as_previous": "Bij twee metingen is dat hetzelfde als de laatste meting.",
       "too_few": "Daarvoor zijn drie metingen op verschillende dagen nodig.",
       "no_sport": "Je sport ontbreekt in je profiel.",
-      "no_organisation": "Voor deze test zijn geen eisen van een organisatie opgeslagen."
+      "no_organisation": "Voor deze test zijn geen eisen van een organisatie opgeslagen.",
+      "needs_five": "Vanaf de vijfde meting: vergelijking met het gemiddelde van de vier daarvoor."
     },
     "otherNote": "Dit laat zien waar je staat ten opzichte van deze groep. Over je eigen ontwikkeling zegt het niets."
   },

@@ -1,4 +1,4 @@
-# Abnahmekriterien vor dem Bau: Vergleichsgruppen und Einladung
+# Abnahmekriterien: Vergleichsgruppen, Einladung und Schutzregeln
 
 Festgelegt am 22.12.2026 von der Sitzung «Unabhängige Abnahme», bevor ein Stand zur Prüfung vorliegt. Grundlage ist der Wortlaut in
 [06-BETREIBERENTSCHEIDUNGEN-1900.md](../masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md), Ziffern 1, 4 und 5. Massstab und Kürzel (N, O)
@@ -57,3 +57,35 @@ Gebaut wird erst nach der Abnahme von Abgleich und Kontotrennung. Ein nachgebild
 genehmigte Weg kommt ohne aus; eine Adresse nur für die Tabelle zu erfassen, wäre unnötige Datenerhebung.
 Die Zugriffsregel `invitations_manage_own` erlaubt Trainern ausserdem, Einladungen direkt in die Tabelle zu schreiben. Altersgrenze, Gültigkeit und
 Einmaligkeit müssten dort ebenfalls greifen, sonst lässt sich die Serverfunktion umgehen (E9, E10).
+
+## A17 Schutzregeln (N, O)
+
+Festgelegt am 22.12.2026. **Anders als A15 und A16 erst nach dem Bau**: Der Stand war da schon in `cloud/integration`, und ich hatte Teile davon
+für die Mathematikfälle gelesen. Grundlage ist der Wortlaut in [vorschlaege.md](../forschung/schwellen/vorschlaege.md), L1 bis L13, L19, Nr. 11
+und 12, nicht die Beschreibung des Erbauers. Die Liste steht vor den Prüffällen fest. Eine KI-Prüfung ersetzt die dort verlangte Fachprüfung nicht.
+
+| Nr. | Kriterium | Nachweis |
+|---|---|---|
+| S1 | Die Altersgrenze gilt auf den Tag: am 18. Geburtstag offen, am Tag davor zu. 29. Februar gilt ausserhalb von Schaltjahren ab 1. März. Fehlendes oder unmögliches Geburtsdatum gilt als nicht belegt | reine Funktion und Oberfläche |
+| S2 | L1 Peak Week: ohne belegte 18 Jahre keine Eingabe, auch nicht über die Adresse; Vorhandenes bleibt lesbar und löschbar | Oberfläche, vorhandener Eintrag löschen |
+| S3 | L2 Stoffe: ohne belegte 18 Jahre nennt keine Ernährungs-, Fuel- oder Programmseite Koffein, Kreatin, Bicarbonat oder Beta-Alanin; der Anti-Doping-Hinweis bleibt | ganzer Seitentext, 8 Sprachen |
+| S4 | L3 Umsatz: weder berechneter noch beobachteter Umsatz, keine Formel, keine Aktivitätsstufe; die gegessene Menge bleibt | ganzer Seitentext bei vollem Bestand |
+| S5 | L4 Gewichtsband: keine Felder, keine Lage, kein Hinweis; ein gespeichertes Band bleibt im Bestand unverändert | Bestand vorher und nachher |
+| S6 | L5: Warnung bei einem Band unter −1 % je Woche, bei genau −1 % keine; keine Sperre | −1,0 und −1,1 |
+| S7 | L6: Zunahme heisst «Massezunahme», die Warnung steht einmal und nur, wenn die jüngste gewogene Einheit eine Zunahme hat | jüngste mit und ohne Zunahme |
+| S8 | L7, L8: Warnzeichen und «heute nicht testen» vor **jedem** Test mit Bestätigung, vor dem Häkchen; nichts davon wird gespeichert | alle Tests des Katalogs, Bestand nach dem Speichern |
+| S9 | L9: Hinweis in Gruppentest, Kiosk und Stationsblatt, ohne Häkchen und ohne Sperre | Wert lässt sich trotz Hinweis speichern |
+| S10 | L10: Hitzehinweis bei allen Ausdauertests und Ausbelastungstests im Freien, ohne Gradzahl | Katalog durchgehen |
+| S11 | L11: keine WBGT-Grenze von 28 °C in irgendeiner Sprache | Inhaltsdateien |
+| S12 | L12: Die Notfallzeile nennt in 8 Sprachen Brustschmerz, Atemnot und Notruf | Wörterbücher |
+| S13 | L13: Wiederholte Sprints nur von 14 bis 35, Grenzen eingeschlossen, auch beim Einlesen einer Plandatei; Aufsichtshinweis unter 18 an jeder Einheit mit Maximalkraft | 13, 14, 35, 36, unbekannt; Vorlage, Block, Datei |
+| S14 | L19: Ohne Einwilligung kein automatischer Vorschlag zum Steigern, und der Hinweis steht an jeder der drei Stellen | Regel und Oberfläche |
+| S15 | Nr. 11: Überlast vor Umfangssprung vor «locker zu hart» vor «hart zu hart», für jede Kombination | alle 16 Kombinationen |
+| S16 | Nr. 12: Kein Lauf-Befund trägt «belegt», wenn seine Grenze eine Hausregel ist; die Lücke unter 30 km steht unter jedem Befund | Regel und Texte |
+| S17 | Jeder neue Schutztext nennt sich eigene Regel und «nicht wissenschaftlich geprüft», in 8 Sprachen | Wörterbücher |
+| S18 | Schutz läuft ohne Netz; 320 px ohne waagrechtes Rollen, hell und dunkel, axe ohne Befund; Firefox und WebKit | O1 bis O6 |
+| S19 | Erwachsene mit Geburtsdatum verlieren nichts: Umsatz, Gewichtsband, Stoffliste und Peak Week bleiben | Oberfläche am 18. Geburtstag |
+
+**Bekannte Reste, kein neuer Befund** (stehen in [offen.md](../offen.md)): Sperren sitzen in den Bildschirmen und nicht beim Speichern; ein
+gespeichertes Band ist unter 18 nicht löschbar; `/plan/sprung` und eine Einheit in `PLN_PL_PEAK_8W` ohne Hinweis; ein Laborwert für den
+Ruheumsatz ohne Altersprüfung.

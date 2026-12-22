@@ -665,3 +665,9 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 - Erwachsene bekommen aus der Griffkraft keine Lücke mehr für den berechneten Plan (ab 18 nur Orientierung).
 - Fällt der Zusatzteil des Wörterbuchs ganz aus, zeigen Bildschirme Schlüsselnamen.
 - Wird die Rundenuhr aus dem Player gestartet, geht die Notiz der Uhr verloren (der Player übernimmt nur Dauer, RPE, Strecke, Runden, Wiederholungen, Puls).
+
+## Training: Abnahmereste und Mathematikpunkte (Zweige cloud/s-training-reste, cloud/s-training-mathe)
+
+- Gegengelesen, nicht abgenommen; die letzte Drop-Jump-Korrektur im Gruppentest ist noch nicht gegengelesen.
+- Gruppentest mit sehr vielen Feldern (Hyrox, 16 je Person): bei 250 Personen 39–209 ms je Eingabe, auf dem Telefon nicht gemessen; «Pflichtfeld» erscheint sofort an allen übrigen Feldern.
+- Eigene Pläne: bei 3 Sätzen gibt es keinen ganzen Satz mehr dazu (wäre +33 %).
