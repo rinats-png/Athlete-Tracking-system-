@@ -137,12 +137,14 @@
     "percentOfBest": "% af bedste"
   },
   "storage": {
+    "reimportRuns": "Afviste løb: importér den oprindelige fil igen under Analyse → Løb. De gamle poster bevares.",
     "blocked": "Enhedens lager er fuldt eller utilgængeligt (privat tilstand). Nye indtastninger er ikke sikkert gemt — eksportér dine data nu.",
     "migrated": "Dine data stammer fra en ældre version (version {{from}}) og er blevet overført. Intet er gået tabt.",
     "newerVersion": "Disse data er gemt af en nyere version af KYDON. Denne app er ældre og rører dem ikke: de vises ikke, og ændringer i denne session gemmes ikke. Opdater appen, før du fortsætter.",
     "rejected_one": "Én post kunne ikke læses og mangler i analysen:",
     "rejected_other": "{{count}} poster kunne ikke læses og mangler i analysen:",
     "kind": {
+      "activities": "Løb",
       "result": "Resultat",
       "assessment": "Testrunde",
       "biometric": "Biometrisk post",

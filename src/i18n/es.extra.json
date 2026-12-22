@@ -2670,6 +2670,11 @@
       "runs": "Carreras"
     },
     "preview": {
+      "ambiguous": "«{{sample}}»: el archivo no indica qué signo separa los decimales.",
+      "commaDecimal": "La coma es el signo decimal",
+      "dotDecimal": "El punto es el signo decimal",
+      "implausible": "{{n}} sesiones con distancia o ritmo inverosímil. Revisa el archivo antes de aplicar.",
+      "replaced": "{{n}} sesiones con la misma hora de inicio ya están guardadas con otros valores; «Aplicar» las sustituye.",
       "title": "Lo que he reconocido",
       "source": "Fuente: {{source}} · zona horaria {{tz}}",
       "period": "{{n}} sesiones del {{from}} al {{to}}",

@@ -137,12 +137,14 @@
     "percentOfBest": "% van record"
   },
   "storage": {
+    "reimportRuns": "Afgewezen runs: importeer het oorspronkelijke bestand opnieuw onder Analyse → Runs. De oude items blijven bewaard.",
     "blocked": "De apparaatopslag is vol of niet beschikbaar (privémodus). Nieuwe invoer is niet veilig opgeslagen — exporteer je gegevens nu.",
     "migrated": "Je gegevens komen uit een oudere versie (versie {{from}}) en zijn overgenomen. Er is niets verloren gegaan.",
     "newerVersion": "Deze gegevens zijn opgeslagen door een nieuwere versie van KYDON. Deze app is ouder en laat ze ongemoeid: ze worden niet getoond en wijzigingen in deze sessie worden niet opgeslagen. Werk de app bij voordat je verdergaat.",
     "rejected_one": "Eén record kon niet worden gelezen en ontbreekt in de analyse:",
     "rejected_other": "{{count}} records konden niet worden gelezen en ontbreken in de analyse:",
     "kind": {
+      "activities": "Run",
       "result": "Resultaat",
       "assessment": "Testsessie",
       "biometric": "Biometrische invoer",

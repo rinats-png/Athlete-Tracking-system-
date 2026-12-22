@@ -2670,6 +2670,11 @@
       "runs": "Løb"
     },
     "preview": {
+      "ambiguous": "«{{sample}}»: filen viser ikke, hvilket tegn der adskiller decimalerne.",
+      "commaDecimal": "Komma er decimaltegnet",
+      "dotDecimal": "Punktum er decimaltegnet",
+      "implausible": "{{n}} pas med usandsynlig distance eller tempo. Tjek filen, før du overtager.",
+      "replaced": "{{n}} pas med samme starttid findes allerede med andre værdier; «Overtag» erstatter dem.",
       "title": "Det her genkendte jeg",
       "source": "Kilde: {{source}} · tidszone {{tz}}",
       "period": "{{n}} træninger fra {{from}} til {{to}}",

@@ -2670,6 +2670,11 @@
       "runs": "Runs"
     },
     "preview": {
+      "ambiguous": "«{{sample}}»: the file does not reveal which mark separates the decimals.",
+      "commaDecimal": "Comma is the decimal mark",
+      "dotDecimal": "Dot is the decimal mark",
+      "implausible": "{{n}} sessions with an implausible distance or pace. Please check the file before applying.",
+      "replaced": "{{n}} sessions with the same start time are already stored with different values; «Apply» replaces them.",
       "title": "What I found",
       "source": "Source: {{source}} · time zone {{tz}}",
       "period": "{{n}} sessions from {{from}} to {{to}}",

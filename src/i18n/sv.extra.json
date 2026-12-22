@@ -2670,6 +2670,11 @@
       "runs": "Löpning"
     },
     "preview": {
+      "ambiguous": "«{{sample}}»: filen visar inte vilket tecken som avskiljer decimalerna.",
+      "commaDecimal": "Komma är decimaltecknet",
+      "dotDecimal": "Punkt är decimaltecknet",
+      "implausible": "{{n}} pass med orimlig sträcka eller orimligt tempo. Kontrollera filen innan du tar in den.",
+      "replaced": "{{n}} pass med samma starttid finns redan med andra värden; «Ta in» ersätter dem.",
       "title": "Det här kände jag igen",
       "source": "Källa: {{source}} · tidszon {{tz}}",
       "period": "{{n}} pass från {{from}} till {{to}}",

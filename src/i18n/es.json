@@ -137,12 +137,14 @@
     "percentOfBest": "% de la mejor marca"
   },
   "storage": {
+    "reimportRuns": "Carreras rechazadas: vuelve a importar el archivo original en Análisis → Carreras. Las entradas antiguas se conservan.",
     "blocked": "El almacenamiento del dispositivo está lleno o no disponible (modo privado). Las nuevas entradas no se guardan de forma segura: exporta tus datos ahora.",
     "migrated": "Tus datos proceden de una versión anterior (versión {{from}}) y se han migrado. No se perdió nada.",
     "newerVersion": "Estos datos se guardaron con una versión más reciente de KYDON. Esta app es más antigua y no los toca: no se muestran y los cambios de esta sesión no se guardan. Actualiza la app antes de continuar.",
     "rejected_one": "Un registro no pudo leerse y falta en el análisis:",
     "rejected_other": "{{count}} registros no pudieron leerse y faltan en el análisis:",
     "kind": {
+      "activities": "Carrera",
       "result": "Resultado",
       "assessment": "Evaluación",
       "biometric": "Entrada biométrica",
