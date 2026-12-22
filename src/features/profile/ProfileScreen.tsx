@@ -56,9 +56,9 @@ export function ProfileScreen() {
 
   const latestWeight = data.biometrics.find((b) => b.bodyWeightKg != null)
   const [weight, setWeight] = useState<number | null>(latestWeight?.bodyWeightKg ?? null)
-  // Freiwillig und ohne Vorbelegung: ein Körperfettwert gilt für den Tag
-  // seiner Messung, nicht für jedes spätere Wiegen.
-  const [bodyFat, setBodyFat] = useState<number | null>(null)
+  // Freiwillig und nur mit dem Wert von heute vorbelegt: ein Körperfettwert gilt
+  // für den Tag seiner Messung, und erneutes Speichern darf ihn nicht löschen.
+  const [bodyFat, setBodyFat] = useState<number | null>(data.biometrics.find((b) => b.measuredOn === localDay())?.bodyFatPercent ?? null)
   const [confirmReset, setConfirmReset] = useState(false)
   const [importError, setImportError] = useState<string | null>(null)
   const [intro, setIntro] = useState(() => introEnabled())

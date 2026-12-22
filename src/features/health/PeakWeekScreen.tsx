@@ -257,14 +257,29 @@ export function PeakWeekScreen() {
   }
 
   function DayForm({ week, onSave, onDone }: { week: StoredPeakWeek; onSave: (day: StoredPeakDay) => void; onDone: () => void }) {
+    // Ein Eintrag je Tag: was es schon gibt, steht im Formular, sonst löschte Speichern es.
+    const text = (v: number | null | undefined) => (v == null ? '' : String(v))
+    const first = week.days.find((d) => d.day === localDay())
     const [day, setDay] = useState(localDay())
-    const [stage, setStage] = useState<(typeof PEAK_STAGES)[number]>('peak')
-    const [weight, setWeight] = useState('')
-    const [look, setLook] = useState<number | null>(null)
-    const [gi, setGi] = useState<number | null>(null)
-    const [posing, setPosing] = useState('')
-    const [note, setNote] = useState('')
+    const [stage, setStage] = useState<(typeof PEAK_STAGES)[number]>(first?.stage ?? 'peak')
+    const [weight, setWeight] = useState(text(first?.weightKg))
+    const [look, setLook] = useState<number | null>(first?.lookIndex ?? null)
+    const [gi, setGi] = useState<number | null>(first?.giComfort ?? null)
+    const [posing, setPosing] = useState(text(first?.posingMin))
+    const [note, setNote] = useState(first?.note ?? '')
     const existing = week.days.find((d) => d.day === day)
+    const changeDay = (next: string) => {
+      const found = week.days.find((d) => d.day === next)
+      if (found || existing) {
+        setStage(found?.stage ?? 'peak')
+        setWeight(text(found?.weightKg))
+        setLook(found?.lookIndex ?? null)
+        setGi(found?.giComfort ?? null)
+        setPosing(text(found?.posingMin))
+        setNote(found?.note ?? '')
+      }
+      setDay(next)
+    }
 
     const num = (s: string) => (s.trim() === '' ? null : Number(s.replace(',', '.')))
 
@@ -273,7 +288,7 @@ export function PeakWeekScreen() {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-[13px]">
             <span className="label-tag">{t('health.day')}</span>
-            <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input type="date" value={day} onChange={(e) => changeDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
           </label>
           <label className="block text-[13px]">
             <span className="label-tag">{t('peak.weight')}</span>

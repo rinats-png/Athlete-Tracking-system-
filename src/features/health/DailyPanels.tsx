@@ -85,6 +85,15 @@ export function SymptomPanel() {
     const existing = health.symptoms.find((s) => s.day === day)
     const [items, setItems] = useState<Record<string, number>>(() => Object.fromEntries((existing?.items ?? []).map((i) => [i.key, i.severity])))
     const [note, setNote] = useState(existing?.note ?? '')
+    // Ein anderer Tag zeigt seinen Eintrag: Speichern ersetzt ihn, also muss er im Formular stehen.
+    const changeDay = (next: string) => {
+      const found = health.symptoms.find((s) => s.day === next)
+      if (found || existing) {
+        setItems(Object.fromEntries((found?.items ?? []).map((i) => [i.key, i.severity])))
+        setNote(found?.note ?? '')
+      }
+      setDay(next)
+    }
 
     const save = () => {
       const at = new Date().toISOString()
@@ -104,7 +113,7 @@ export function SymptomPanel() {
       <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="symptom-form">
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" value={day} onChange={(e) => changeDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
         </label>
         <p className="mt-3 text-[12px] text-ink-muted">{t('health.symptoms.scale')}</p>
         <div className="mt-2 space-y-2">
