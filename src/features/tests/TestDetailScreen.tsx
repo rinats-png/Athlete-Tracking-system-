@@ -22,6 +22,7 @@ import { gapsForTest } from '@/data/references'
 import { evidenceForTest } from '@/data/methodEvidence'
 import type { ReferenceEntry } from '@/data/references'
 import { pick } from '@/i18n/pick'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Die Testdetailseite (Konzept §12).
@@ -58,7 +59,8 @@ export function TestDetailScreen() {
   const { test } = model
   const latest = history[0] ?? null
   const rating = latest ? rateResult(latest, context) : null
-  const points = [...history].reverse().map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
+  const comparable = comparableByProtocol(history)
+  const points = [...comparable].reverse().map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
 
   return (
     <>
@@ -239,6 +241,7 @@ export function TestDetailScreen() {
                   <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
                 </div>
               </div>
+              {comparable.length < history.length && <p className="px-4 pb-1 text-[11px] text-ink-muted" data-testid="protocol-excluded">{t('protocol.excluded')}</p>}
               <Button asChild variant="ghost" size="sm" className="m-2">
                 <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
               </Button>

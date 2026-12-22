@@ -1,6 +1,7 @@
 import { RUN_DISTANCES, moduleFor, type ModuleMetric, type SportModule } from '@/data/sportModules'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import type { StoredResult } from '@/lib/store/localStore'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Das Sportmodul eines Athleten — die Rechnung dahinter.
@@ -36,7 +37,7 @@ export interface MetricReadout {
 }
 
 function pick(results: StoredResult[], metric: ModuleMetric): MetricReadout {
-  const matching = results
+  const matching = comparableByProtocol(results)
     .filter((r) => metric.fromTests.includes(r.testSlug) && typeof r.metrics[metric.key] === 'number')
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
 

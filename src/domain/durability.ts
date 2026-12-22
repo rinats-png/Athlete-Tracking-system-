@@ -3,6 +3,7 @@ import { DETECTION_FACTOR } from '@/domain/change'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Ermüdungsresistenz (Durability) aus Tests — Master-Spezifikation D4.
@@ -115,7 +116,7 @@ function freshPace(r: StoredResult): number | null {
 
 /** Ein Punkt je gültigem Ergebnis der vier Quellen, älteste zuerst. */
 export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
-  const valid = results
+  const valid = comparableByProtocol(results)
     // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
     .filter((r) => assessQuality(r).status !== 'questionable')
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))

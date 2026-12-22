@@ -11,12 +11,14 @@ import { radarProfile } from '../src/lib/scoring'
 import { resultsToCsv } from '../src/lib/export/csv'
 import { CURRENT_SCHEMA_VERSION, emptyData, MIGRATIONS, parseStoredData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { revisedVersionOf } from '../src/domain/protocolRevision'
 
 /** Umbau Welle 1: Beispiele 1–8 des Datenvertrags, Auswahl, Alter, Migration. Reine Fachlogik, fiktive Daten. */
 
 const result = (testSlug: string, metrics: Record<string, number>, over: Partial<StoredResult> = {}): StoredResult =>
   ({
     id: 'r1', testSlug, performedAt: '2026-05-01T09:00:00.000Z', values: {}, metrics, score: Object.values(metrics)[0],
+    protocol: { version: revisedVersionOf(testSlug), invalidAttempts: [] },
     bodyWeightKg: 75, ageYears: 25, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
     createdAt: '2026-05-01T09:00:00.000Z', ...over,
   }) as StoredResult

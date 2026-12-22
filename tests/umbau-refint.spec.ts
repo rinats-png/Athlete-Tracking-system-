@@ -14,6 +14,7 @@ import { resultsToCsv } from '../src/lib/export/csv'
 import { radarProfile } from '../src/lib/scoring'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { revisedVersionOf } from '../src/domain/protocolRevision'
 
 /**
  * Anbindung der zweitgelesenen Referenzbasis (Sprint «refint»).
@@ -28,6 +29,7 @@ import type { StoredResult } from '../src/lib/store/localStore'
 const result = (testSlug: string, metrics: Record<string, number>, over: Partial<StoredResult> = {}): StoredResult =>
   ({
     id: 'r1', testSlug, performedAt: '2026-05-01T09:00:00.000Z', values: {}, metrics, score: Object.values(metrics)[0],
+    protocol: { version: revisedVersionOf(testSlug), invalidAttempts: [] },
     bodyWeightKg: 60, ageYears: 25, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
     createdAt: '2026-05-01T09:00:00.000Z', ...over,
   }) as StoredResult
@@ -38,7 +40,7 @@ const SWFT = 'special_wrestling_fitness_test'
 function csvOf(results: StoredResult[], disciplineId: string | null = null): string {
   const data = emptyData().athletes[0]
   data.profile = { ...data.profile, sex: 'male', disciplineId }
-  data.results = results.map((r) => ({ ...r, protocol: {} as StoredResult['protocol'], context: {} as StoredResult['context'] }))
+  data.results = results.map((r) => ({ ...r, context: {} as StoredResult['context'] }))
   return resultsToCsv({ ...data, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')
 }
 

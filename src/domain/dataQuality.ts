@@ -1,5 +1,6 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
+import { sameProtocolAs } from '@/domain/protocolRevision'
 
 /**
  * Datenqualität je Ergebnis.
@@ -78,7 +79,7 @@ function isMaximalTest(slug: string): boolean {
  * markiert — ein echter Leistungssprung sieht statistisch aus wie ein Tippfehler.
  */
 export function isOutlier(result: StoredResult, history: StoredResult[]): boolean {
-  const previous = history
+  const previous = sameProtocolAs(history, result)
     .filter((r) => r.testSlug === result.testSlug && r.id !== result.id && r.score != null)
     .map((r) => r.score as number)
 

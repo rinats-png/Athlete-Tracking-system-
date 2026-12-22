@@ -1000,7 +1000,8 @@
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
       "orientation_only": "The source measures with a different protocol than the app. Its percentile is therefore shown for orientation only, with a note on the protocol — it does not yield a level.",
       "comparison_locked": "A published norm exists for this test, but its protocol differs from the app’s — a comparison would not be valid. The value stays comparable with yourself.",
-      "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself."
+      "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself.",
+      "old_protocol": "Measured under earlier instructions — no rating against reference values."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
@@ -2038,7 +2039,10 @@
       "tape_measure": "Tape measure",
       "audio_protocol": "Audio protocol",
       "rep_count": "Repetitions counted"
-    }
+    },
+    "outdated": "Measured under earlier instructions; how this test is performed has since been corrected. The value is kept but is not compared with newer measurements or reference values.",
+    "outdatedShort": "Earlier instructions",
+    "excluded": "Older measurements taken under earlier instructions are left out of this comparison: they are not comparable with the new ones."
   },
   "push": {
     "title": "Push notifications",
