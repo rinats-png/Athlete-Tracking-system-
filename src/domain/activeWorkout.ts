@@ -222,6 +222,12 @@ export function diaryKindOfSession(s: { kind: string; primaryIntent: string; blo
   return onlyErgometer ? 'endurance' : diaryKindOf(s.primaryIntent)
 }
 
+/** Notiz einer Plan-Einheit im Tagebuch: die Kennung «plan:…», dahinter die eigene Notiz (etwa aus der Rundenuhr). */
+export const planNote = (sessionId: string, note?: string | null): string => `plan:${sessionId}${note?.trim() ? ` · ${note.trim()}` : ''}`.slice(0, 200)
+/** Lesbarer Teil einer Tagebuch-Notiz ohne die Kennung davor; leer, wenn nichts dahinter steht. */
+export const shownNote = (note: string): string => (/^plan:\S/.test(note) ? note.split(' · ').slice(1).join(' · ') : note.replace(/^frei:/, '')).trim()
+const isPlanNote = (note: string, sessionId: string): boolean => note === planNote(sessionId) || note.startsWith(`${planNote(sessionId)} · `)
+
 /**
  * Früher als Kraft gespeicherte Ausdauereinheiten: Kennungen der
  * Tagebuch-Einheiten, deren Ursprung EINDEUTIG ist — eine Plan-Erledigung
@@ -239,7 +245,7 @@ export function mislabelledEnduranceIds(athlete: {
       if (c.diarySessionId && planned && diaryKindOf(planned.primaryIntent) === 'endurance') origin.set(c.diarySessionId, c.sessionId)
     }
   }
-  return athlete.diary.flatMap((e) => e.sessions.filter((s) => s.kind === 'strength' && origin.has(s.id) && s.note === `plan:${origin.get(s.id)}`.slice(0, 200)).map((s) => s.id))
+  return athlete.diary.flatMap((e) => e.sessions.filter((s) => s.kind === 'strength' && origin.has(s.id) && isPlanNote(s.note, origin.get(s.id) ?? '')).map((s) => s.id))
 }
 
 /** Gemessene Dauer in ganzen Minuten für das Tagebuch (1..600). */
