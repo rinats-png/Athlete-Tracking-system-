@@ -1,7 +1,8 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Browser } from '@playwright/test'
+import type { StoredAthlete, StoredData } from '../../src/lib/store/localStore'
 import { abgleichen, aktiver, anmelden, bestand, geraet, messen, type Geraet } from './geraet'
-import { fundstellen, laufZuEnde, nachgleichen, speicher } from './handgriffe'
-import { dokumente, festhalten, konto } from './stack'
+import { laufZuEnde, nachgleichen, speicher } from './handgriffe'
+import { dokumente, festhalten, konto, reihen } from './stack'
 
 /**
  * Eine offene Eingabe gehört der Person, für die sie begonnen wurde. Löscht ein
@@ -20,8 +21,9 @@ async function waehlen(g: Geraet, name: string, id: string) {
   await expect.poll(async () => (await bestand(g)).activeAthleteId).toBe(id)
 }
 
-test('Z1 offene Messung für Bea, ein anderes Gerät löscht Bea: der Wert landet nicht bei Ada', async ({ browser }) => {
-  const k = await konto('z1', 'coach')
+/** Ada und Bea auf zwei Geräten, beide mit eigener Messung; auf Gerät 2 ist Bea gewählt. */
+async function zweiPersonen(browser: Browser, nr: string) {
+  const k = await konto(nr, 'coach')
   const [eins, zwei] = [await geraet(browser, 'Gerät 1'), await geraet(browser, 'Gerät 2')]
   offen.push(eins, zwei)
   await anmelden(eins, k)
@@ -37,43 +39,115 @@ test('Z1 offene Messung für Bea, ein anderes Gerät löscht Bea: der Wert lande
   await messen(eins, 3500)
   await waehlen(eins, 'Ada', ada)
   await abgleichen(eins)
-
   await anmelden(zwei, k)
   await abgleichen(zwei)
   await waehlen(zwei, 'Bea', bea)
-  // Gerät 2: die Eingabe für Bea ist offen und noch nicht gespeichert.
-  await zwei.page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
-  await zwei.page.getByLabel(/^Distanz/).fill('3333')
-  expect((await aktiver(zwei)).name, 'Ausgangslage: Bea ist gewählt').toBe('Bea')
+  return { k, eins, zwei, ada, bea }
+}
 
+/** Gerät 1 löscht Bea und gleicht ab; Gerät 2 bekommt es bei offener Seite von selbst mit. */
+async function beaVerschwindet({ k, eins, zwei, bea }: Awaited<ReturnType<typeof zweiPersonen>>) {
+  expect((await aktiver(zwei)).name, 'Ausgangslage: Bea ist gewählt').toBe('Bea')
   await eins.page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await person(eins, 'Bea').getByRole('button', { name: 'Athlet löschen' }).click()
   await person(eins, 'Bea').getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
   await expect.poll(async () => (await bestand(eins)).athletes.map((x) => x.name)).toEqual(['Ada'])
   await abgleichen(eins)
   expect(dokumente(k.id).find((d) => d.athlete_id === bea)?.deleted_at, 'Ausgangslage: im Konto gelöscht').not.toBeNull()
-
-  // Das Netz kommt zurück, die Seite bleibt offen: der Abgleich läuft von selbst.
   zwei.netz = true
   await zwei.page.evaluate(() => window.dispatchEvent(new Event('online')))
   await expect.poll(async () => (await bestand(zwei)).athletes.map((x) => x.name), { timeout: 60_000, message: 'die Löschung ist angekommen' }).toEqual(['Ada'])
   await laufZuEnde(zwei.page)
-  const vorher = await zwei.page.locator('main').innerText()
-  const knopf = zwei.page.getByRole('button', { name: 'Ergebnis speichern' })
-  const gespeichert = (await knopf.count()) > 0 && (await knopf.isEnabled())
-  if (gespeichert) await knopf.click()
+}
+
+/** Was eine Person trägt, ohne ihre Messung aus der Ausgangslage. */
+const eingaben = (a: StoredAthlete) => ({
+  messungen: a.results.map((r) => r.score).filter((v) => v !== 3000 && v !== 3500),
+  tagebuch: a.diary.map((d) => ({ gewicht: d.weightKg, einheiten: d.sessions.map((s) => s.rpe) })),
+  einheiten: a.workouts.map((w) => w.exercises.map((e) => e.sets.map((s) => [s.weightKg, s.reps]))),
+  koerper: a.biometrics.map((b) => b.bodyWeightKg),
+})
+const LEER = { messungen: [], tagebuch: [], einheiten: [], koerper: [] }
+
+/** Die Sicherungen auf dem Gerät, je Person ihre Eingaben. */
+async function sicherungen(g: Geraet) {
+  const alles = await speicher(g.page)
+  return Object.entries(alles)
+    .filter(([ort]) => ort.startsWith('idb:snapshots/unsent:'))
+    .flatMap(([, text]) => (JSON.parse(text) as StoredData).athletes.map((a) => ({ id: a.id, ...eingaben(a) })))
+}
+
+/** Nach dem Speichern und einem weiteren Abgleich: Ada unberührt, Beas Eingabe gesichert. */
+async function pruefen(nr: string, lage: Awaited<ReturnType<typeof zweiPersonen>>, erwartet: Record<string, unknown>, hinweis = '«Bea» ist nicht mehr in deinem Bestand') {
+  const { k, zwei, ada, bea } = lage
   await zwei.page.waitForTimeout(1_500)
-  const nachher = await zwei.page.locator('main').innerText()
-  const feld = zwei.page.getByLabel(/^Distanz/)
-  const nochImFeld = (await feld.count()) > 0 && (await feld.inputValue()) === '3333'
-  const wo = fundstellen(await speicher(zwei.page), '3333')
+  const seite = (await zwei.page.locator('main').innerText()).slice(0, 700)
   await nachgleichen(zwei)
-  const werteVon = (id: string) => (dokumente(k.id).find((d) => d.athlete_id === id)?.document.results ?? []).map((r) => Number(r.score))
+  const dok = dokumente(k.id).find((d) => d.athlete_id === ada)!
+  const zeilen = reihen(k.id).filter((r) => r.athlete_id === ada && !r.deleted_at).map((r) => [r.kind, r.payload])
   const ende = {
-    geraet: (await bestand(zwei)).athletes.map((x) => [x.name, x.results.map((r) => r.score)]),
-    konto: werteVon(ada),
+    geraet: (await bestand(zwei)).athletes.map((a) => ({ name: a.name, ...eingaben(a) })),
+    konto: { messungen: (dok.document.results ?? []).map((r) => Number(r.score)), koerper: dok.document.biometrics ?? [], zeilen },
+    sicherung: await sicherungen(zwei),
   }
-  festhalten('z1', { gespeichert, nochImFeld, wo, vorher, nachher, ende })
-  expect.soft(ende, 'bei Ada steht nur ihre eigene Messung').toEqual({ geraet: [['Ada', [3000]]], konto: [3000] })
-  expect.soft(nochImFeld || wo.length > 0, 'die Eingabe ist nicht still verschwunden').toBe(true)
+  festhalten(nr, { seite, ende })
+  expect.soft(ende.geraet, 'auf dem Gerät steht bei Ada nichts von Bea').toEqual([{ name: 'Ada', ...LEER }])
+  expect.soft(ende.konto, 'im Konto steht bei Ada nur ihre eigene Messung').toEqual({ messungen: [3000], koerper: [], zeilen: [] })
+  expect.soft(ende.sicherung.map((s) => s.id), 'gesichert ist nur Beas Eingabe').toEqual([bea])
+  expect.soft(ende.sicherung[0], 'und zwar vollständig').toMatchObject(erwartet)
+  expect.soft(seite, 'der Hinweis steht da').toContain(hinweis)
+  expect.soft(seite, 'und sagt, wo die Eingabe liegt').toContain('Deine Eingabe liegt als Sicherung auf diesem Gerät')
+}
+
+test('Z1 offene Messung für Bea, ein anderes Gerät löscht Bea: der Wert landet nicht bei Ada', async ({ browser }) => {
+  const lage = await zweiPersonen(browser, 'z1')
+  const { page } = lage.zwei
+  await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+  await page.getByLabel(/^Distanz/).fill('3333')
+  await beaVerschwindet(lage)
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await pruefen('z1', lage, { messungen: [3333] })
+})
+
+test('Z2 Tagebuch für Bea offen, ein anderes Gerät löscht Bea: der Eintrag landet nicht bei Ada', async ({ browser }) => {
+  const lage = await zweiPersonen(browser, 'z2')
+  const { page } = lage.zwei
+  await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+  const feld = page.getByLabel(/^Gewicht/).first()
+  await expect(feld).toBeVisible()
+  await beaVerschwindet(lage)
+  // Das Tagebuch speichert beim Verlassen des Felds von selbst.
+  await feld.fill('81')
+  await feld.blur()
+  await pruefen('z2', lage, { tagebuch: [{ gewicht: 81, einheiten: [] }] })
+})
+
+test('Z3 Satzprotokoll für Bea offen, ein anderes Gerät löscht Bea: die Einheit landet nicht bei Ada', async ({ browser }) => {
+  const lage = await zweiPersonen(browser, 'z3')
+  const { page } = lage.zwei
+  await page.goto('/training', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Neue Einheit' }).click()
+  await page.getByLabel('Übung hinzufügen').fill('knie')
+  await page.getByRole('option', { name: /Kniebeuge \(Langhantel\)/ }).click()
+  await page.getByLabel('Satz 1: Gewicht').fill('100')
+  await beaVerschwindet(lage)
+  await page.getByRole('button', { name: 'Einheit speichern' }).click()
+  await pruefen('z3', lage, { einheiten: [[[[100, expect.anything()]]]] })
+})
+
+test('Z4 laufende Einheit für Bea, ein anderes Gerät löscht Bea, dann Neuladen: sie landet nicht bei Ada', async ({ browser }) => {
+  const lage = await zweiPersonen(browser, 'z4')
+  const { page } = lage.zwei
+  await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('clock-preset-tabata').click()
+  await page.getByTestId('clock-start').click()
+  await page.getByTestId('clock-skip').click()
+  await beaVerschwindet(lage)
+  // Beas Name ging mit ihrem Bestand; nach dem Neuladen kennt die App nur noch ihre Kennung.
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.getByTestId('clock-pause').click()
+  await page.getByTestId('clock-finish').click()
+  await page.getByTestId('finish-rpe-8').click()
+  await page.getByTestId('finish-save').click()
+  await pruefen('z4', lage, { tagebuch: [{ gewicht: null, einheiten: [8] }] }, 'Für wen diese Eingabe war, ist nicht mehr zu erkennen')
 })

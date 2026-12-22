@@ -26,6 +26,21 @@ gezählt sind die Läufe nach der Berichtigung. Auf `cb6e54de` nicht geprüft: B
 löscht Bea: der Wert steht danach bei Ada, auf dem Gerät und im Konto) und `gesundheit` G6b (Widerruf und neue Einwilligung
 mit zweitem Gerät: die alten Befunde kommen überall zurück).
 
+**Stand `f429ba7b`, mit Spalte `cleared_withdrawal`, je 2 Läufe:**
+
+| Fälle | Ergebnis |
+|---|---|
+| `zuordnung` Z1 Messung, Z2 Tagebuch, Z3 Satzprotokoll, Z4 laufende Einheit mit Neuladen | grün |
+| `gesundheit` G1, G2, G3, G4, G5b, G6, G6b, G8 | grün |
+| `gesundheit` G5 (Widerruf, während ein zweites Gerät schreibt), G7 (Widerruf bei nachgehender Uhr) | **rot** |
+| `fremdes-konto` FP1, A mit eigenem Kalender-Abo | grün |
+| `fremdes-konto` FP1, A ohne Abo: 24 Termine von A stehen im Abo von B | **rot** |
+| `fremdes-konto` FP2: der wartende KI-Widerruf von A trifft B, bei A kommt er nie an | **rot** |
+| Bruchfälle (46 Durchgänge), Regression (52 Durchgänge) | grün |
+
+FP1 legt das Abo unmittelbar in der Datenbank an, weil die Adresse `https` verlangt; das Einschalten über die Oberfläche
+und die Function `calendar-feed` sind lokal nicht geprüft.
+
 ## Stand vor den Korrekturen
 
 Aufruf (Umgebung siehe `ABGLEICH-REAL.md`):
