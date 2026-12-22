@@ -53,9 +53,12 @@ Zähler werden aus den Verzeichnissen berechnet. Zeilen, Personen, Messungen, Gr
 | `n`, `n_art` | Zahl und `personen` oder `messungen` |
 | `p5` … `p95` | Perzentile des Rohwerts, `null` unter der Mindestzahl |
 | `ki95` | je vorhandenem Perzentil `[unten, oben]`, nur bei `empirisch` |
-| `hausvorschlag` | `keine`, `quartile`, `p10p90` |
+| `hausvorschlag` | nur bei `empirisch` und `modelliert`: `keine`, `quartile`, `p10p90` |
+| `publiziert_zeigen` | nur bei `publiziert`, statt `hausvorschlag`: `keine` (nichts zeigen, wartet), `orientierung` (Mittel, Streuung oder gedruckter Median als Angabe zur Gruppe, ohne Rang und ohne Stufe), `quartile` (Median und inneres Band, ab 120 Personen), `p10p90` (zusätzlich P10 und P90, ab 400 Personen). Gezeigt wird höchstens das, auch wenn mehr Perzentile gefüllt sind. Fehlt das Feld, wird nichts gezeigt |
+| `zusammengerechnet` | nur wenn wir n, Mittel und SD aus zwei Teilgruppen derselben Quelle zusammengerechnet haben: Liste der gedruckten Teilgruppen. Die Anzeige muss das nennen |
 | `zurueck_grund` | `null`: nach der unabhängigen Prüfung übergeben. Sonst der Grund, warum die Gruppe nicht angezeigt werden soll |
 | `mittel`, `sd` | nur bei `publiziert`, wenn die Quelle keine Perzentile nennt; `p5` … `p95` bleiben dann `null` und werden nie daraus berechnet |
+| `weitere_perzentile` | nur bei `publiziert`: gedruckte Perzentile ausserhalb der festen Felder, z. B. `{ "30": …, "70": … }` |
 | `fundstelle`, `lesestand` | nur bei `publiziert`: Tabelle oder Seite; `eins` oder `zwei` unabhängige Lesungen |
 
 Modellierte Tabellen verwenden statt `p5` … `p95` das Feld `perzentile` (`{ "1": …, "99": … }`) und `perzentil_richtung` (`hoch_ist_besser` oder `rohwert`).

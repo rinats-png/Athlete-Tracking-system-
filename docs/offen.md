@@ -41,6 +41,17 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Gruppe B: `run_2_mile` (Armee 1988) ohne ausdrücklichen Lizenzhinweis; Marathon-Finisher bleibt ausgeschlossen; Rechte an Judogi-Tabellen | Betreiber |
 | Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche. Vorschlag: [VORSCHLAG-ATHLETENEINLADUNG.md](sprint/VORSCHLAG-ATHLETENEINLADUNG.md) | Betreiber (berührt Nutzerdaten und RLS) |
 | Firefox und WebKit für die Abnahme in die Cloud-Umgebung aufnehmen | Betreiber |
+## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-verzeichnis`)
+
+Zehn weitere offene Datensätze (Ausdauer, Sprung, Sprint, Wurf, Unterarmstütz) sind doppelt gerechnet und durch KI unabhängig geprüft. Daraus wird **keine** Gruppe übergeben; Gründe in `docs/forschung/referenzdb/PRUEFUNG.md` §5 und §6.
+
+| Offen | Wartet auf |
+|---|---|
+| Autoren anfragen? 1,5-Meilen-Lauf (USA): Strecke, Zeitmessung, Laufregel. 20-m-Shuttle-Run (Barcelona): Zählweise der Stufen. CMJ Schottland: Messverfahren der Saison 2005/06 | Entscheidung des Nutzers |
+| Altersklassen U11 bis U17 kennt KYDON nicht; Vergleiche mit Vereinsdaten sind deshalb nicht zuzuordnen. Stichtagsregel ergänzen? | Entscheidung des Nutzers |
+| Medizinballwurf im Sitzen: Nullpunkt der Messung festlegen. Modifizierter Liegestütz: Haltung, Tiefe und Takt festlegen. Vorher kein Fremdvergleich | Sitzung Referenzen |
+| Rechte für Gewichtheben (OpenWeightlifting) und US-Marathons einholen? Ohne Erlaubnis bleiben beide ausgeschlossen | Entscheidung des Nutzers |
+
 ## Stand Sitzung Training — Abnahmemängel A10
 
 A10-1 bis A10-8 behoben (`cloud/s-training-nachbesserung`, Prüffälle `tests/a10Maengel.spec.ts`). Die erwarteten Fehlschläge zu A10-1 bis A10-8 in `tests/abnahme-training.spec.ts` sind zu entfernen.
@@ -72,7 +83,7 @@ Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Fre
 | BJJ (44) und Ringen (49): zusammengerechnet und geprüft, liegen unter `wartend/`. Zeigen, mit Kennzeichnung? | Entscheidung des Nutzers |
 | Boxen Mexiko (183): Alter ergänzen (Median 15 Jahre) und Auswahlsatz berichtigen, vor einer Anzeige; kleine Angaben bei Fechten und Karate | Datensitzung Bewegung |
 | Griffkraft Taiwan ab 55 Jahren: Kilogramm ist nicht belegbar. Autorenanfrage erlauben? | Entscheidung des Nutzers |
-| Softwarelizenz und Datenlizenz in beiden Verzeichnissen trennen (Vorschlag in `GEGENPRUEFUNG.md`); betrifft sechs Copyleft-Einträge der Leistung | Koordination, dann beide Datensitzungen |
+| Softwarelizenz und Datenlizenz in beiden Verzeichnissen trennen (Vorschlag in `GEGENPRUEFUNG.md`); die sechs Copyleft-Einträge der Leistung stehen inzwischen auf «ausgeschlossen» | Koordination, dann beide Datensitzungen |
 | Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
 
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)

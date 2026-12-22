@@ -161,6 +161,37 @@ Die Gruppen 30–39 Jahre (22 und 21 Personen) sind zu Recht leer. Skispringer, 
 3. Anlauf beim fliegenden Sprint abfragen; ohne Angabe kein Vergleich.
 4. Gruppen unter 50 Personen auch mit ihrer Zahl nicht zeigen, weil Einzelne erkennbar sein könnten.
 
+## 5. Ausdauer: 1,5-Meilen-Lauf (USA), 20-m-Shuttle-Run (Barcelona, Tschechien)
+
+Zweite Prüfung am 22.12.2026 durch einen Agenten, der nicht mitgearbeitet hat. **Keine Gruppe wird übergeben.** Alle 10 Gruppen nachgerechnet: n und Perzentile stimmen überein.
+
+**1,5-Meilen-Lauf.** Vorgesehen war `direkt`, das widerspricht §9: Strecke, Zeitmessung und Laufregel sind nicht beschrieben. Alter liegt nur für 2016 und 2018–2023 vor. Innerhalb der
+Gruppe steigt der Median von 2016–2019 auf 2020–2023 bei Männern um 7 %, bei Frauen um 17 %; ein gemeinsames Perzentil beschreibt keine einheitliche Gruppe. Zieht man ganze Kurse statt
+einzelner Messungen, wird das Intervall des Medians breiter (Männer 669–694 statt 672–690 s, Frauen 845–900 statt 855–878 s). 9 % der «gelaufenen» Zeiten der Frauen liegen im Gehtempo.
+Die 2-%-Regel ist bei den Frauen richtig angewandt, misst aber den Zeittrend und nicht das Alter.
+Freigabe frühestens mit belegtem Protokoll, engem Zeitraum, Intervallen nach Kursen und engerer Altersgrenze.
+
+**Shuttle-Run Barcelona.** Die Fassung (Start 8,5 km/h, +0,5 je Minute) passt zu KYDON. Offen ist, ob die begonnene oder die letzte vollständige Stufe zählt und was eine halbe Stufe bedeutet;
+eine halbe Stufe verschiebt den Rang um rund 10 Punkte. Der Median liegt etwa zwei bis drei Stufen über europäischen Referenzwerten (Gegenprobe, nicht übernommen).
+**KYDON beschreibt die Wertung selbst uneinheitlich:** `testProcedure.ts` wertet die letzte vollständige Stufe, `protocolV1.ts` die letzte vollständige Strecke. Das ist vor jeder Übergabe zu klären.
+
+**Shuttle-Run Tschechien.** Zu Recht nur Variante. Falls KYDON sie führt: ohne 15–16 Jahre, nur Quartile, 12–14 Jahre nicht als eine Gruppe.
+
+## 6. Sprung, Sprint, Wurf und Unterarmstütz: sieben Studien
+
+Prüfung am 22.12.2026 durch einen Agenten, der nicht mitgearbeitet hat. **Keine Gruppe wird übergeben.** Aus jedem Datensatz nachgerechnete Gruppen stimmen überein. Abgleich beider Rechnungen: 51 Gruppen,
+n und Perzentile ohne Abweichung; 6 von 245 Intervallen knapp ausserhalb der Toleranz (gestufte Werte, wenige Vereine).
+
+**CMJ Schottland, vorgesehen war `direkt`.** Von der Sitzung nachgerechnet und bestätigt: In der Saison 2005/06 sind 96 % der 57 Werte ganze Zentimeter, später 6 bis 17 %. Der Median der U11 liegt bei 33,5 cm,
+in den Folgejahren zwischen 20 und 25 cm. Von 37 Personen, die auch 2006/07 gemessen wurden, sanken 32, im Median um 9,1 cm. Das spricht für ein anderes Gerät oder Armschwung (Vermutung).
+Die Regel «erste Messung» zog diese Werte in die Gruppen und verdeckte den Zeittrend. Ohne 2005/06 beträgt die Abweichung der Zeithälften U11 2,9 %, U12 4,0 %, U13 6,7 %, U14 4,8 %, U17 5,1 % (Grenze 5 %).
+Auch später springen die Werte zwischen Testterminen, ohne dass sich der Sprint entsprechend ändert (nur vom Prüfagenten gerechnet). Ausserdem kennt KYDON unter 20 Jahren keine Altersklassen U11 bis U17.
+Freigabe frühestens für U11 und U12, ohne 2005/06, mit neuem Nachtrag vor neuer doppelter Rechnung und einer Lösung für die Altersklassen.
+
+**Unterarmstütz Irland.** 29 Jungen und 24 Mädchen stehen auf genau 180 s, die meisten aus wenigen Schulen, in denen kein Wert darüber liegt. Wahrscheinlich wurde dort bei 180 s beendet. P75, P90 und P95 sind nicht belastbar.
+
+**Übrige.** Alle Zurückstellungen sind begründet. In Ecuador übertrifft P75 der 15- und 16-Jährigen (46 und 48 cm) die trainierten U15-Fussballer aus Kroatien (44 cm); die Aussage, Sporttreibende lägen über der Mitte, ist deshalb gestrichen.
+
 ## Nicht geprüft
 
 - Bootstrap-Intervalle, in keinem Datensatz nachgerechnet.

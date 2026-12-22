@@ -17,6 +17,7 @@ STARTWERT = 20261222
 ZIEHUNGEN = 2000
 MINDESTZAHL = {5: 400, 10: 200, 25: 120, 50: 50, 75: 120, 90: 200, 95: 400}
 MINDEST_ANZEIGE = 120  # Koordination 22.12.: darunter wird nichts übergeben, bis der Betreiber entscheidet
+AUSSTEHEND = 'Unabhängige Prüfung steht aus.'  # Zurückstellungsgrund bis zur Prüfung
 PLAN = 'STATISTIKPLAN.md Fassung 1'
 
 _NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
@@ -108,13 +109,16 @@ def hausvorschlag(n):
     return 'p10p90' if n >= 400 else 'quartile'
 
 
-def bootstrap(sortiert, anteile, schluessel):
-    """95-%-Intervalle (Perzentilmethode) je Anteil, Ziehung über Personen."""
+def bootstrap(sortiert, anteile, schluessel, klumpen=None):
+    """95-%-Intervalle (Perzentilmethode) je Anteil, Ziehung über Personen oder ganze Klumpen (Listen von Werten)."""
     zufall = random.Random(f'{STARTWERT}|{schluessel}')
     n = len(sortiert)
     ziehungen = [[] for _ in anteile]
     for _ in range(ZIEHUNGEN):
-        probe = sorted(zufall.choices(sortiert, k=n))
+        if klumpen:
+            probe = sorted(x for k in zufall.choices(klumpen, k=len(klumpen)) for x in k)
+        else:
+            probe = sorted(zufall.choices(sortiert, k=n))
         for liste, p in zip(ziehungen, anteile):
             liste.append(quantil(probe, p))
     grenzen = []
@@ -126,8 +130,17 @@ def bootstrap(sortiert, anteile, schluessel):
 
 def gruppe(werte, *, schritt, schluessel, test, passung, bedingungen, kennzahl, einheit,
            besser, geschlecht, alter_von=None, alter_bis=None, merkmale=None,
-           n_art='personen'):
-    """Eine empirische Gruppe laut Schema; unter der Mindestzahl steht None."""
+           n_art='personen', einheiten=None):
+    """Eine empirische Gruppe laut Schema; unter der Mindestzahl steht None.
+
+    einheiten: Schule oder Verein je Wert; dann werden diese für die Intervalle gezogen (Nachtrag 8).
+    """
+    klumpen = None
+    if einheiten is not None:
+        je = {}
+        for e, x in zip(einheiten, werte, strict=True):
+            je.setdefault(e, []).append(x)
+        klumpen = [je[e] for e in sorted(je)]
     s = sorted(werte)
     n = len(s)
     g = {'test': test, 'passung': passung, 'bedingungen': bedingungen, 'kennzahl': kennzahl,
@@ -139,7 +152,7 @@ def gruppe(werte, *, schritt, schluessel, test, passung, bedingungen, kennzahl, 
         g[f'p{p}'] = runden(quantil(s, p / 100), schritt) if p in zulaessig else None
     g['ki95'] = {}
     if zulaessig:
-        grenzen = bootstrap(s, [p / 100 for p in zulaessig], schluessel)
+        grenzen = bootstrap(s, [p / 100 for p in zulaessig], schluessel, klumpen)
         for p, (u, o) in zip(zulaessig, grenzen):
             g['ki95'][f'p{p}'] = [runden(u, schritt), runden(o, schritt)]
     g['hausvorschlag'] = hausvorschlag(n)

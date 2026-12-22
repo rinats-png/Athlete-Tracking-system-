@@ -204,3 +204,65 @@ Beide sind **keine unabhängigen Belege**: für 2020–2022 überschneiden sie s
 3. Jugendfussball: ob Artikel und Datei dieselbe Stichprobe beschreiben; Geschlecht.
 4. Haugen 2012, 2015, Haugen & Buchheit 2016, Haugen 2019 (IJSPP): Volltexte nicht frei erreichbar, nur Abstracts gelesen.
 5. Born: Jahresbegriff, Nutzungsbedingungen der Ausgangsdatenbank.
+
+## Kraft, Sprung und Sprint (Suche vom 22.12.2026)
+
+
+Gelesen: **V** = Volltext selbst gelesen, **D** = Datei selbst geprüft. «n. g.» = in der Quelle nicht genannt. PMC-Nummern führen zum frei lesbaren Artikel.
+
+| Datensatz, Test | Start, Abstand Schranke | Gerät | Arme, Haltung | Versuche, Wertung | Abbruch, Ungültiges | Urteil | Begründung | Fundstelle |
+|---|---|---|---|---|---|---|---|---|
+| Ecuador, `vertical_jump_reach` | Anlauf nicht erwähnt | Wand mit cm-Skala | Arm- und Beinschwung, Reichhöhe mit gestrecktem Arm | 3, bester | n. g. | `variante` | Anlauf nicht beschrieben | PMC11188930, Methods, V, D |
+| Schottland, `countermovement_jump` | – | MuscleLab-Infrarotmatte, 0,1 cm | Hände an der Hüfte, Tiefe frei | 3 gültige, höchster | falsche Technik (z. B. Knie angezogen) wird wiederholt | `nicht` | Protokoll belegt, aber die Datei enthält 2005/06 offenbar ein anderes Messverfahren (PRUEFUNG.md §6) | Methods der Begleitarbeit 10.1080/02701367.2025.2594709 (V); PMC12091877 (V); D |
+| Schottland, `sprint_10m`, `sprint_20m` | ein Fuss vorn, **1 m** hinter der Schranke | Brower, 0,01 s, Halle | – | 3, schnellster; 10 m ist Zwischenzeit; Pause mind. 1:10 min | n. g. | `variante` | 1 m statt 0,5 m Anlauf macht die Zeit kürzer | wie oben |
+| Kroatien, `sprint_10m`, `_20m`, `_30m` | 0,5 m hinter der Linie, **Starthaltung n. g.** | Brower, 0,01 s | – | 3 (Datei), schnellster; 10 und 20 m sind Zwischenzeiten; 3 min Pause | n. g. | `variante` | Ausführung nicht beschrieben (Nachtrag 8) | PMC12258587, Methods, V, D |
+| Kroatien, `vertical_jump_reach` | Anlauf nicht erwähnt | Wand, Fingerspitzen markiert | seitlich zur Wand, dominante Hand, beidbeinig; Armschwung n. g. | 3 (Datei), bester | Fersen am Boden bei der Reichhöhe | `variante` | Armschwung und Anlauf nicht beschrieben | wie oben |
+| Kroatien, `standing_broad_jump` | hinter der Linie | n. g. | Armschwung n. g., Messpunkt n. g. | 3 (Datei), bester | n. g. | `variante` | Messpunkt fehlt | wie oben |
+| Kroatien, Medizinball | hinter der Linie, stehend | 3 kg | Hocke, ganzer Körper | 3 | n. g. | `nicht` | KYDON misst im Sitzen | wie oben |
+| Fussballschulen China, `sprint_10m`, `sprint_30m` | 0,5 m hinter der Schranke | Brower | – | **2**, bester; mind. 3 min Pause | n. g. | `variante` | zwei statt drei Versuche | PMC9080430, Methods, V, D |
+| Fussballschulen China, `standing_broad_jump` | hinter der Linie | Massband | beidbeinig, bis zur nächsten Ferse | **2**, bester | n. g. | `variante` | zwei statt drei Versuche | wie oben |
+| Rugby League, `countermovement_jump` | – | Takei-Sprungmesser mit Gurt | Hände an der Hüfte | 3, bester; 60 s Pause | n. g. | `variante` | Messverfahren in KYDON nicht geführt | PMC4880304, Methods, V, D |
+| Rugby League, `seated_med_ball_throw` | Rücken an der Wand | 2 kg | sitzend, Beinhaltung n. g. | 3, bester; ab Wand bis Aufprall | n. g. | `variante` | KYDON legt den Nullpunkt nicht fest | wie oben |
+| Rugby League, `sprint_10m` | **n. g.** | Brower, 0,01 s | – | 3, bester; 3 min Pause | n. g. | `variante` | Startabstand fehlt | wie oben |
+| Irland, `plank_hold` | Zeit ab richtiger Haltung | Stoppuhr, 1 s | Unterarme und Zehen, Füsse zusammen | 1 (nach 5 s Probe) | **eine** Korrektur erlaubt, Ende bei der zweiten Abweichung; Höchstzeit n. g. | `variante` | KYDON endet beim ersten Absinken | PMC7323969; Protokoll 10.1123/pes.2019-0166, Manuskript in der Ablage der Universität Limerick, V, D |
+| Irland, `standing_broad_jump` | hinter der Linie | Sprungmatte | Zehen bis Ferse, Armschwung n. g. | **2** (nach 3 Proben), bester | n. g. | `variante` | zwei statt drei Versuche | wie oben |
+| Irland, `grip_strength` | – | Takei 5401 digital | Arm **gestreckt** neben dem Körper | 2 je Hand; **Mittel beider Hände** | n. g. | `nicht` | andere Haltung und andere Kennzahl | wie oben |
+| Irland, `shuttle_4x10m` | – | Zeit auf 0,1 s | mit **Schwämmen**, beide Füsse über die Linie | n. g. | – | `nicht` | KYDON ohne Gegenstände | wie oben |
+| Spanien, `standing_broad_jump` | n. g. | Massband, fester rutschfester Boden | Messpunkt n. g. | **2**, bester | n. g. | `variante` | zwei Versuche, Messpunkt fehlt | PMC8568104, Methods, V, D |
+| Spanien, `grip_strength` | – | Takei TKK 5110 | Arm vom Körper gelöst, nicht 90° | 2 je Hand, beste Hand | n. g. | `variante` | Haltung und Versuchszahl weichen ab | wie oben |
+| Taiwan, `grip_strength` | – | Jamar hydraulisch | sitzend, Ellbogen 90° | 3 je Hand, laut Artikel Höchstwert; Datei spricht für Mittel | – | `nicht` | Artikel und Datei widersprechen sich | PMC13257985, Methods, V, D |
+| Kosovo, Griff, CMJ, Weitsprung, Sprint | rund 0,4 m vor der Startlinie | Jamar, Leonardo-Kraftplatte, Brower | Griff sitzend 90°; CMJ Hände an der Hüfte | 2, bester | n. g. | `nicht` | Geschlecht fehlt in der Datei | PMC5602925, Methods, V, D |
+| Jiangxi, `standing_broad_jump` | hinter der Linie | elektronische Matte | bis zur nächsten Ferse | **2**, bester | n. g. | `nicht` | Werte unten abgeschnitten | PMC11482695, Methods, V, D |
+| Wenzhou, `standing_broad_jump` | hinter der Linie | elektronische Matte | bis zur nächsten Ferse | **2**, bester | n. g. | `variante` | zwei Versuche, Matte | PMC12554305 mit Verweis auf PMC11482695, V, D |
+| Jiangxi und Wenzhou, `pull_up_max_reps` | Hang | Stange | Griffangabe unklar («back hand») | 1 Satz | zählt ab Ellbogen über 90° | `nicht` | Kinn über der Stange nicht genannt | wie oben |
+| Tschechien, `modified_push_up_test` | Bauchlage | Tennisball unter der Brust | Beine **gestreckt**, Hände etwas breiter als die Schultern | 1, alle 3 s eine Wiederholung nach Tonspur | falsche Haltung oder Takt verloren | `variante` | KYDON legt Haltung, Tiefe und Takt nicht fest und nennt eine Knieposition | 10.21101/cejph.a7645, Methods, V, D |
+
+#### Rechte, Verein und Jahr in der Datei
+
+| Datensatz | Lizenz am Original | Schule oder Verein in der Datei | Jahr in der Datei |
+|---|---|---|---|
+| Ecuador | CC BY 4.0 (Artikel, Crossref) | nein | nein; Zeitraum auch im Artikel nicht gefunden |
+| Schottland | CC BY 4.0 (Zenodo und PLOS) | ein Verein | ja |
+| Kroatien | CC BY 4.0 (Artikel, Crossref) | ja, wird nicht übernommen | nein (Juni 2016) |
+| Fussballschulen China | CC BY 4.0 (Artikel) | nein | nein (Herbst 2020) |
+| Rugby League | CC BY 4.0 | nein | nein (Juli 2005–2007) |
+| Irland | CC BY 4.0 | ja, Schulnummer | nein (11/2018–1/2019) |
+| Spanien | CC BY 4.0 (Artikel, Crossref) | nein | nein (11/2018–12/2020) |
+| Taiwan | CC BY 4.0 | eine Universität | nein (November 2023) |
+| Kosovo | CC BY 4.0 (Artikel) | nein | nein |
+| Jiangxi | Artikel CC BY 4.0, Ablage CC0 | nein | nein |
+| Wenzhou | CC BY 4.0 (Artikel) | eine Hochschule | ja, ein Blatt je Jahr |
+| Tschechien | DataCite CC BY 4.0; das Lizenzfeld der Figshare-Schnittstelle ist derzeit leer | nur Ort | nein (2013–2016) |
+
+Für keinen Datensatz ist eine fremde Ausgangsdatenbank genannt; die Autoren haben selbst gemessen oder Pflichttests der eigenen Einrichtung genutzt.
+Kroatien enthält Verein, Geburtsmonat, Alter und Spielposition zusammen, Irland Schulnummern, Tschechien Orte. Namen und volle Geburtsdaten wurden nicht gefunden. Nichts davon übernehmen; Vereine nur als Laufnummer.
+
+#### Auswahlsätze der Varianten
+
+- Fussballschulen China: «Verglichen wird mit ausgewählten Nachwuchsfussballern aus drei Fussballschulen, ohne Torhüter.»
+- Rugby League: «Verglichen wird mit Jungen, die für ein englisches Förderprogramm ausgewählt wurden, gemessen 2005 bis 2007.»
+- Irland: «Verglichen wird mit 13-Jährigen aus 20 irischen Schulen, nicht mit Sportlern. Die Teilnahme war freiwillig.»
+- Spanien: «Verglichen wird mit Jugendlichen aus vier Schulen in Südspanien, zum Teil während der Pandemie gemessen.»
+- Taiwan (nur falls geklärt): «Verglichen wird mit freiwilligen Studierenden einer medizinischen Hochschule.»
+- Wenzhou: «Verglichen wird mit Studierenden einer chinesischen Fachhochschule im jährlichen Pflichttest, nicht mit Sportlern.»
+- Tschechien: «Verglichen wird mit Schülerinnen und Schülern aus 32 Schulen ohne Sportklassen, die freiwillig teilnahmen.»
