@@ -9,16 +9,17 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. 13 Funde sind offen, je mit rotem Prüffall in `tests/fremdpruefung-p0.spec.ts` oder `tests/fremdpruefung-zuordnung.spec.ts`. **Keine Abnahme.**
+Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. 15 Funde sind offen, je mit rotem Prüffall in `tests/fremdpruefung-p0.spec.ts` oder `tests/fremdpruefung-zuordnung.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
 | Schwer: Nach einem Kontowechsel geht der Plan des ersten Kontos in das Kalender-Abo des zweiten (FP1) | Entwicklung |
 | Schwer: Ein wartender KI-Widerruf trifft das nächste Konto statt des eigenen (FP2) | Entwicklung |
+| Schwer: Bei «Beides» stellt ein Bereichswechsel in einem zweiten Fenster das erste von selbst um; der offene Wert landet im eigenen Profil (Z10) | Entwicklung |
 | Mittel: Nach «Weiter» im Hinweis steht der Wert der gelöschten Person noch im Feld und geht beim Speichern an die nächste (Z2) | Entwicklung |
 | Mittel: Nach dem Neuladen fehlt der Hinweis auf die gelöschte Person, und ihr getippter Wert im Gruppentest ist still weg (Z1, Z8) | Entwicklung |
-| Mittel und leicht: Push-Termine, KI-Text, Planannahme, Löschung nach «Eigenen Bestand beginnen», Importmeldung, Name an der Sicherung (FP3, FP4, FP5, FP10, FP11, Z7) | Entwicklung |
-| Wechselt der Trainer bei offener Eingabe den Athleten, wandert die Eingabe mit (FP14, FP15). Leeren, nachfragen oder so lassen? | Betreiber |
+| Mittel und leicht: Push-Termine, KI-Text, Planannahme, Löschung nach «Eigenen Bestand beginnen», Importmeldung, Name an der Sicherung, unlesbare Kennung ohne Bericht (FP3, FP4, FP5, FP10, FP11, Z7, Z13) | Entwicklung |
+| Eine offene Eingabe gehört der Person, für die sie begonnen wurde, und wandert beim Wechsel nicht mit (FP14, FP15; entschieden von der steuernden Sitzung) | Entwicklung |
 
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 

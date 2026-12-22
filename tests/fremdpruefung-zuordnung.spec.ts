@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { emptyAthlete, emptyData } from '../src/lib/store/schema'
+import { readFileSync } from 'node:fs'
+import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { AT, FakeServer, device, syncRun, syncState } from './syncServer'
 
@@ -27,9 +28,9 @@ const copies = (page: Page): Promise<number> => page.evaluate(() => JSON.parse(l
 const field = (page: Page) => page.getByLabel(/^Distanz/)
 const save = (page: Page) => page.getByRole('button', { name: 'Ergebnis speichern' })
 
-async function opened(browser: Browser, store: StoredData, path = '/tests/cooper_12min') {
+async function opened(browser: Browser, store: StoredData, path = '/tests/cooper_12min', extra: Record<string, string> = {}) {
   const server = new FakeServer()
-  const { page, context } = await device(browser, server, store)
+  const { page, context } = await device(browser, server, store, extra)
   await syncRun(page)
   await page.goto(path, { waitUntil: 'domcontentloaded' })
   // Der Lauf beim Öffnen soll durch sein, sonst träfe die Löschung mitten hinein.
@@ -162,4 +163,71 @@ test('Z9 Bea wird anderswo umbenannt, während ihre Eingabe offen ist: der Wert 
   await expect.poll(async () => (await storeOf(page)).athletes.map((a) => a.name)).toEqual(['Ada', 'Beate'])
   await save(page).click()
   await expect.poll(() => scores(page)).toEqual({ ada: [], bea: [2222] })
+})
+
+test('Z10 «Beides»: ein zweites Fenster wechselt in den eigenen Bereich, der offene Wert für Bea landet nicht im eigenen Profil', async ({ browser }) => {
+  const store = coach('ada', 'bea')
+  Object.assign(store.athletes[0], { name: '', isSelf: true })
+  const account = { name: 'Prueflauf', email: 'pruef@baseline.test', role: 'coach', tests: true, planId: null, createdAt: '2026-01-01T00:00:00.000Z', dpaAcceptedAt: null, dpaVersion: null }
+  const { page, context } = await opened(browser, store, '/tests/cooper_12min', { 'kydon.account.v1': JSON.stringify(account) })
+  await field(page).fill('2222')
+  const other = await context.newPage()
+  await other.addInitScript(() => sessionStorage.setItem('geraet', '1'))
+  await other.goto('/', { waitUntil: 'domcontentloaded' })
+  await other.getByRole('radiogroup', { name: 'Bereich' }).getByRole('radio', { name: 'Athlet' }).click()
+  await expect.poll(async () => (await storeOf(page)).activeAthleteId).toBe('ada')
+  await page.waitForTimeout(1_000)
+  if ((await field(page).count()) && (await field(page).inputValue()) === '2222' && (await save(page).isEnabled())) await save(page).click()
+  await page.waitForTimeout(1_000)
+  expect((await scores(page)).ada, 'eigenes Profil').toEqual([])
+})
+
+test('Z11 Rückweg der Sicherung: als Datei gespeichert und eingelesen ist Beas Wert wieder bei Bea, auch nach dem Abgleich', async ({ browser }) => {
+  const { server, page } = await opened(browser, coach('ada', 'bea'))
+  await field(page).fill('2222')
+  server.bury('bea')
+  await pull(page)
+  await save(page).click()
+  await expect.poll(() => copies(page)).toBe(1)
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const download = page.waitForEvent('download')
+  await page.getByTestId('sync-unsent-save').click()
+  const file = await (await download).path()
+  await page.locator('input[type=file][accept="application/json"]').first().setInputFiles({ name: 'sicherung.json', mimeType: 'application/json', buffer: readFileSync(file) })
+  await expect(page.getByTestId('restore-apply')).toBeVisible()
+  for (const box of await page.locator('[data-testid^="restore-all-"]').all()) await box.check()
+  await page.getByTestId('restore-apply').click()
+  await expect.poll(() => scores(page)).toEqual({ ada: [], bea: [2222] })
+  await pull(page)
+  await pull(page)
+  expect(await scores(page), 'nach dem Abgleich').toEqual({ ada: [], bea: [2222] })
+})
+
+test('Z12 Gruppentest, Bea und Cara verschwinden: jeder Wert liegt unter seiner eigenen Person in der Sicherung', async ({ browser }) => {
+  const { server, page } = await opened(browser, coach('ada', 'bea', 'cara'), '/trainer/gruppentest?test=grip_strength')
+  await page.getByLabel('Ada', { exact: true }).fill('40')
+  await page.getByLabel('Bea', { exact: true }).fill('44')
+  await page.getByLabel('Cara', { exact: true }).fill('48')
+  server.bury('bea')
+  await pull(page)
+  server.bury('cara')
+  await pull(page)
+  await page.getByRole('button', { name: /Werte speichern/ }).click()
+  await expect.poll(() => copies(page)).toBe(1)
+  expect(await scores(page)).toEqual({ ada: [40] })
+  const kept = await page.evaluate(async () => {
+    const at = JSON.parse(localStorage.getItem('kydon.unsent.v1')!)[0].at
+    const db = await new Promise<IDBDatabase>((ok) => { const o = indexedDB.open('kydon'); o.onsuccess = () => ok(o.result) })
+    return new Promise<StoredData>((ok) => { const g = db.transaction('snapshots').objectStore('snapshots').get(`unsent:${at}`); g.onsuccess = () => ok(g.result) })
+  })
+  expect(Object.fromEntries(kept.athletes.map((a) => [a.id, a.results.map((r) => r.score)]))).toEqual({ bea: [44], cara: [48] })
+})
+
+test('Z13 Laden: ist die Kennung der gewählten Person unlesbar, steht das im Bericht und nicht still Ada da', () => {
+  const store = JSON.parse(JSON.stringify(coach('ada', 'bea')))
+  store.athletes[1].id = 7
+  const { data, report } = parseStoredData(store)
+  expect(data!.athletes.map((a) => a.name)).toEqual(['Ada', 'Bea'])
+  const active = data!.athletes.find((a) => a.id === data!.activeAthleteId)!.name
+  expect(active === 'Bea' || report.rejected.length > 0, `gewählt ist jetzt ${active}, Bericht leer`).toBe(true)
 })

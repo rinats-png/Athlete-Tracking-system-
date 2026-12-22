@@ -1,6 +1,6 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
-> **Nachprüfung an `f429ba7b`:** FP6, FP9, FP12 und FP13 sind dort nicht mehr nachstellbar. Vier neue Funde (Z1, Z2, Z7, Z8). Offen sind damit 13, davon zwei schwere (FP1, FP2). Weiter nicht abgenommen. Einzelheiten am Ende. Alles davor beschreibt den Stand `454a270`.
+> **Nachprüfung an `f429ba7b`:** FP6, FP9, FP12 und FP13 sind dort nicht mehr nachstellbar. Sechs neue Funde (Z1, Z2, Z7, Z8, Z10, Z13). Offen sind damit 15, davon drei schwere (FP1, FP2, Z10). Weiter nicht abgenommen. Einzelheiten am Ende. Alles davor beschreibt den Stand `454a270`.
 
 Stand 22.12.2026. Geprüft: `cloud/p0-gesamt` @ `454a270`, begonnen an `cb6e54d`. Verglichen mit `74b35733` und `cloud/integration` @ `417ae47`.
 Geprüft hat eine Sitzung, die am Abgleich nicht mitgebaut hat. An `src/` wurde nichts geändert.
@@ -130,10 +130,16 @@ Geprüft wurde die Behebung der falschen Athletenzuordnung (`8cefc837`). Prüff�
 
 | Fall | Schwere | Schritte | Fundstelle |
 |---|---|---|---|
+| Z10 | **schwer** | Konto mit «Beides», Trainerbereich, Testwert für Bea eintippen. In einem zweiten Fenster auf den Bereich «Athlet» wechseln. Das erste Fenster stellt sich von selbst auf das eigene Profil um, die Eingabe bleibt gefüllt. «Ergebnis speichern» legt Beas Wert ohne Hinweis im eigenen Profil ab. Keine Löschung, kein Netz nötig. | `src/features/dashboard/AreaSwitch.tsx:22`: Der Effekt ruft `switchArea` auf jedem Bildschirm auf, nicht nur auf Knopfdruck. Dazu `src/routes/AppShell.tsx:150` |
 | Z2 | mittel | Testwert für Bea eintippen, sie wird anderswo gelöscht. Im Hinweis «Weiter» antippen, dann «Ergebnis speichern». Das Feld ist noch mit Beas Wert gefüllt, er steht danach bei Ada. | `settle` in `src/lib/store/AppDataProvider.tsx`; `src/features/shared/GonePersonNotice.tsx` |
 | Z8 | mittel | Im Gruppentest einen Wert für Bea eintippen, sie wird anderswo gelöscht, Seite neu laden. Beas Zeile ist weg, ohne Hinweis und ohne Sicherung. | `src/features/coach/GroupTestScreen.tsx` (`strays`); die Liste der Verschwundenen steht nur im Arbeitsspeicher |
 | Z1 | mittel | Bea ist gewählt und wird anderswo gelöscht, Seite neu laden. Derselbe Bildschirm ist offen, jetzt für Ada, ohne Hinweis. Wer den Wert neu eintippt, gibt ihn Ada. | wie Z8 |
 | Z7 | leicht | Die Sicherung ist im Profil zu finden und lässt sich speichern. Sie nennt aber nicht, für wen sie ist. | `src/features/profile/UnsentCopies.tsx` |
+| Z13 | leicht | Ist beim Laden nur die Kennung der gewählten Person unlesbar, bekommt sie eine neue, und Ada ist gewählt. Der Ladebericht bleibt leer. Nur als Rechenregel geprüft, kein bekannter Weg dorthin. | `src/lib/store/schema.ts`, Rettung je Athlet in `parseStoredData` |
+
+### Entschieden: FP14 und FP15
+
+Die steuernde Sitzung hat entschieden: Eine Eingabe gehört der Person, für die sie begonnen wurde, und wandert beim Wechsel nicht mit. FP14 und FP15 sind damit Fehler und bleiben rot, bis das umgesetzt ist. Der Betreiber selbst hat sich dazu nicht geäussert.
 
 ### Was den Angriffen standhielt
 
@@ -141,11 +147,13 @@ Geprüft wurde die Behebung der falschen Athletenzuordnung (`8cefc837`). Prüff�
 - Z4: die letzte Person gelöscht, der Wert liegt als Sicherung da, die App bleibt nach dem Neuladen bedienbar.
 - Z5: gelöscht und unter derselben Kennung wiederhergestellt, der Wert kommt zu Bea. Das Wiederherstellen wurde am nachgestellten Server erzeugt, nicht über die App.
 - Z6: ein zweites Fenster wechselt Person und Rolle, Ada bekommt den Wert nicht. Der Wechsel wurde direkt in den Speicher geschrieben, nicht über die Bedienung.
+- Z11: Die Sicherung lässt sich als Datei speichern und einlesen. Beas Wert steht wieder bei Bea, auch nach zwei weiteren Abgleichen.
+- Z12: Gruppentest, zwei Personen verschwinden, jeder Wert liegt unter seiner eigenen Person in der Sicherung.
+- `restore.ts` und `unsent.ts`: Der Rückfall auf den Ersten bestimmt dort nur, wer nach dem Zurückspielen oder in der Sicherungsdatei gewählt ist. Die Einträge behalten ihre Person. Zurücknehmen einer Wiederherstellung in einem zweiten Fenster ist nur gelesen.
 - Z9: Bea wird anderswo umbenannt, der Wert bleibt ihrer.
 
 ### Nicht geprüft
 
 - Kontowechsel zwischen dem Verschwinden und dem Speichern: nur gelesen. Die Sicherungen werden nach Konto gefiltert.
 - Mehrfaches Speichern: von der Bearbeitung als bekannt gemeldet, nicht erneut geprüft.
-- Ob sich eine Sicherung für eine gelöschte Person wieder einlesen lässt.
 - Gesundheitsangaben auf diesem Stand: auf Wunsch der Bearbeitung ausgelassen.
