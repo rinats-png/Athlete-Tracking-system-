@@ -178,7 +178,7 @@ test.describe('Bei der Registrierung', () => {
     await openColdStart(page)
     await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 10_000 })
     await page.getByRole('tab', { name: 'Konto anlegen' }).click()
-    await page.getByRole('button', { name: /Für mich selbst/ }).click()
+    await page.getByRole('button', { name: /Ich möchte mich testen/ }).click()
     await page.getByRole('button', { name: 'Später entscheiden' }).click()
 
     const field = page.getByTestId('sensitive-consent-field')
@@ -205,7 +205,7 @@ test.describe('Bei der Registrierung', () => {
     await openColdStart(page)
     await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 10_000 })
     await page.getByRole('tab', { name: 'Konto anlegen' }).click()
-    await page.getByRole('button', { name: /Ich betreue andere/ }).click()
+    await page.getByRole('button', { name: /Ich betreue ein Team/ }).click()
     await page.getByRole('button', { name: 'Später entscheiden' }).click()
     // Ein Trainer bestätigt, statt für andere einzuwilligen.
     await expect(page.getByTestId('sensitive-consent-field')).toContainText('Ich bestätige, dass mir die ausdrückliche Einwilligung der Athleten vorliegt')

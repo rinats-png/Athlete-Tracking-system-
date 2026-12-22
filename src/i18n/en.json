@@ -845,7 +845,7 @@
     },
     "sport": {
       "title": "Your main sport",
-      "body": "It decides which tests are suggested first and which athlete groups you are compared with. Further sports come in the next step.",
+      "body": "It decides which tests are suggested first and which athlete groups you are compared with. You can add more sports later in your profile.",
       "search": "Search sport",
       "searchPlaceholder": "Search — e.g. judo, marathon, firefighter",
       "noMatch": "No sport found for \"{{query}}\". \"General fitness\" fits everything not on the list.",
@@ -910,20 +910,6 @@
         "data": "Your data belongs to you. It lives on your device first, and measuring works offline. With your account it is also backed up automatically on servers in the EU. A coach sees only what you share, and you can withdraw any share. The export is always complete and free."
       }
     },
-    "role": {
-      "title": "For you or for others?",
-      "body": "This decides the whole path ahead. You can change it any time in the profile.",
-      "options": {
-        "solo": {
-          "label": "For myself",
-          "hint": "You measure yourself and follow your own development."
-        },
-        "coach": {
-          "label": "I coach others",
-          "hint": "You test athletes, manage their profiles and analyse groups."
-        }
-      }
-    },
     "person": {
       "title": "Your details",
       "body": "Each of these decides which group you are compared with. Without them a value can be stored but not placed — and placing values is what this app is built for."
@@ -958,6 +944,33 @@
       "startFirst": "Create the first session",
       "firstTitle": "First assessment",
       "toCoach": "To the coach area"
+    },
+    "way": {
+      "title": "How do you want to start?",
+      "body": "We only ask about time and equipment when we recommend something.",
+      "options": {
+        "check": {
+          "label": "Fitness check",
+          "hint": "A general picture, no sport needed."
+        },
+        "sport": {
+          "label": "Sport diagnostics",
+          "hint": "Tests that fit your sport."
+        },
+        "single": {
+          "label": "Single test",
+          "hint": "You pick a test from the catalogue yourself."
+        }
+      }
+    },
+    "time": {
+      "label": "How much time do you have?",
+      "options": {
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min+"
+      },
+      "hint": "Sets how many tests we suggest to start with."
     }
   },
   "ageClass": {
@@ -1428,12 +1441,14 @@
     "back": "Back",
     "roleQuestion": "What do you use KYDON for?",
     "role": {
-      "athlete": "For myself",
-      "coach": "I coach others"
+      "athlete": "I want to test myself",
+      "coach": "I coach a team",
+      "both": "Both"
     },
     "roleHint": {
       "athlete": "Your own values, your history, your reports.",
-      "coach": "Several athletes, group tests, training focuses per person."
+      "coach": "Several athletes, group tests, training focuses per person.",
+      "both": "You test yourself and coach athletes."
     },
     "planQuestion": "Which tier fits? You can change this at any time.",
     "planNotYet": "Nothing can be bought yet: there is no payment processing. The choice is remembered and shapes what the app offers — it is not an order.",

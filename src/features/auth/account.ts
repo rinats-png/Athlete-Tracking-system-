@@ -28,6 +28,8 @@ export interface Account {
    */
   email: string
   role: AccountRole
+  /** Trainerkonto, das auch sich selbst testet («beides»). */
+  tests?: boolean
   /**
    * Gewählte Stufe: eine Kennung aus `data/pricing.ts`, oder null, wenn
    * niemand eine gewählt hat. Freigeschaltet wird nur über den Server
@@ -110,6 +112,7 @@ export function readAccount(): Account | null {
       name: parsed.name.slice(0, 80),
       email: typeof parsed.email === 'string' ? parsed.email.slice(0, 160) : '',
       role,
+      ...(parsed.tests === true ? { tests: true } : {}),
       // Eine Stufe, die nicht zur Rolle gehört, wird verworfen statt
       // angezeigt: sonst stünde beim Athleten eine Trainerstufe.
       planId:
