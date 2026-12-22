@@ -101,6 +101,8 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
     setError(null)
     const outcome = await shareCategory(athleteId, category, health, coachId)
     if (!outcome.ok) setError(t(`health.share.error.${outcome.reason}`))
+    // Währenddessen gelöscht und noch nicht daraus entfernt: gleich noch einmal.
+    await retractShares(syncTarget.read)
     await refresh()
     setBusy('')
   }

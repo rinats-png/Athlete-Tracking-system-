@@ -2,7 +2,8 @@ import { getSupabase, isSupabaseConfigured } from './client'
 import { outgoing } from './outgoing'
 import { sha256Hex } from './calendarFeed'
 import { readMemory } from './healthMemory'
-import { dismissEnded, retractionPending } from './retractionQueue'
+import { dismissEnded, removedSoFar, retractionPending } from './retractionQueue'
+import { storedUser } from './session'
 import { placeCopy } from './shareCopy'
 import type { HealthKeys } from '@/lib/health/crypto'
 import {
@@ -120,12 +121,16 @@ export async function shareCategory(
   health: StoredHealth,
   coachId: string,
 ): Promise<ShareOutcome> {
+  const since = removedSoFar(storedUser()?.id ?? '')
   // Die Angaben eines anderen Kontos gibt niemand unter seinem Namen frei.
   const out = await outgoing('store')
   if (!out.ok) return { ok: false, reason: out.reason === 'foreign' ? 'failed' : out.reason }
   // Ein Entzug, der noch aussteht, träfe auch die neue Freigabe.
   if (retractionPending(athleteId, category)) return { ok: false, reason: 'failed' }
-  const outcome = await placeCopy(out, health, { athleteId, category, coachId, takenAt: new Date().toISOString() }, (row) =>
+  const { data: running, error } = await out.supabase.from('health_shares').select('envelope').eq('owner_id', out.userId).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category).maybeSingle()
+  if (error) return { ok: false, reason: 'failed' }
+  const over = running ? await sha256Hex(String(running.envelope)) : undefined
+  const outcome = await placeCopy(out, health, { athleteId, category, coachId, takenAt: new Date().toISOString(), over, since }, (row) =>
     out.send((db) => db.from('health_shares').upsert({ owner_id: out.userId, coach_id: coachId, athlete_id: athleteId, category, ...row }, { onConflict: 'owner_id,coach_id,athlete_id,category' }).select('updated_at')),
   )
   if (outcome !== 'ok') return { ok: false, reason: outcome === 'overtaken' ? 'failed' : outcome }
