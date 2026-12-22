@@ -101,8 +101,9 @@ export function planRestore(
 
   for (const theirs of backup.athletes) {
     if (isEmpty(theirs)) continue
-    // Trägt die Sicherung nur ein Profil, ersetzt sie keinen Einstiegsstand: verglichen wird Angabe für Angabe.
-    const mine = known.get(theirs.id) ?? (isBlankPlaceholder(theirs) ? current.athletes.find((a) => a.id === theirs.id) : undefined)
+    // Trägt die Sicherung nur ein Profil, ersetzt sie kein ausgefülltes: verglichen wird Angabe für Angabe.
+    const here = current.athletes.find((a) => a.id === theirs.id)
+    const mine = known.get(theirs.id) ?? (isBlankPlaceholder(theirs) && here && !isEmpty(here) ? here : undefined)
     if (!mine) {
       const gone = goneTop.has(`person/${theirs.id}`) || options.deletedAthletes?.has(theirs.id) === true
       compare(theirs.id, 'person', theirs.id, undefined, theirs as unknown as Entry, gone)
@@ -132,10 +133,11 @@ export function planRestore(
 /**
  * Eine Sicherung aus einem ANDEREN Konto: jeder Bestand beginnt mit derselben
  * Kennung. Steht hier schon eine andere Person darunter, kommt die aus der
- * Datei als eigene dazu, statt in sie hineinzufliessen.
+ * Datei als eigene dazu, statt in sie hineinzufliessen. Ein ausgefülltes
+ * Profil genügt: auch das ist schon ein Mensch.
  */
 export function separatePersons(current: StoredData, backup: StoredData, newId: () => string): StoredData {
-  const here = new Map(current.athletes.filter((a) => !isBlankPlaceholder(a)).map((a) => [a.id, a.createdAt]))
+  const here = new Map(current.athletes.filter((a) => !isEmpty(a)).map((a) => [a.id, a.createdAt]))
   const renamed = new Map(backup.athletes.filter((a) => here.has(a.id) && here.get(a.id) !== a.createdAt).map((a) => [a.id, newId()]))
   if (renamed.size === 0) return backup
   const of = (id: string) => renamed.get(id) ?? id
@@ -183,8 +185,9 @@ function setAll(store: StoredData, changes: { athleteId: string; area: RestoreAr
     }
     const index = athletes.findIndex((a) => a.id === c.athleteId)
     if (c.area === 'person') {
-      if (c.value && index < 0) athletes = [...athletes, c.value as unknown as StoredAthlete]
-      else if (!c.value) athletes = athletes.filter((_, i) => i !== index)
+      const person = c.value as unknown as StoredAthlete | undefined
+      if (!person) athletes = athletes.filter((_, i) => i !== index)
+      else athletes = index < 0 ? [...athletes, person] : athletes.map((a, i) => (i === index ? person : a))
       continue
     }
     if (index < 0) continue
@@ -246,7 +249,8 @@ export interface AppliedEntry {
 export function applyRestore(current: StoredData, backup: StoredData, plan: RestorePlan, selected: ReadonlySet<string>, at: string): RestoreResult {
   const chosen = plan.items.filter((i) => i.state !== 'same' && selected.has(i.key))
   const persons = chosen.some((i) => i.area === 'person')
-  const base = persons ? { ...current, athletes: current.athletes.filter((a) => !isBlankPlaceholder(a)) } : current
+  // Der leere Platzhalter weicht; ein ausgefülltes Profil nur seinem eigenen Stand aus der Sicherung.
+  const base = persons ? { ...current, athletes: current.athletes.filter((a) => !isEmpty(a)) } : current
   const stamped = (i: RestoreItem): Entry => (i.state !== 'new' && i.area !== 'person' && typeof i.result.updatedAt === 'string' ? { ...i.result, updatedAt: at } : i.result)
   let data = keepOneRunning(base, setAll(base, chosen.map((i) => ({ athleteId: i.athleteId, area: i.area, id: i.id, value: stamped(i) }))))
   if (plan.fresh) data = { ...data, role: backup.role, branding: backup.branding, lastExportAt: backup.lastExportAt }

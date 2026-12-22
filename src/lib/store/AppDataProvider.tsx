@@ -57,7 +57,8 @@ import {
   type StoredPlanCompletion,
 } from './localStore'
 import { workoutFromSets, type SetLogEntry } from '@/domain/setLog'
-import { compactWorkoutsMotion, keepCalibrations, withoutMotion } from '@/domain/motionRecord'
+import { keepWithin } from '@/domain/listLimit'
+import { compactWorkoutsMotion, keepCalibrations, keepMotionEntries, withoutMotion } from '@/domain/motionRecord'
 import type { CalibrationRecordV1 } from '@/domain/biomech/types'
 import { keepReferences, type ReferenceRepsV1 } from '@/domain/referenceRecord'
 import { completionResultFields } from '@/domain/workoutResult'
@@ -73,7 +74,7 @@ import type { KioskResult } from '@/domain/kiosk'
 import { continueBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
-import { forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { adoptOwnership, forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
@@ -587,6 +588,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       }
       // In der Zwischenzeit wurde schon geschrieben: dann gilt das Neue.
       if (storeRef.current !== initial.data) return
+      // Mit der Räumung ging auch die Marke, wem dieser Bestand gehört. Ohne
+      // sie bekäme ihn das nächste Konto, das sich hier anmeldet.
+      if (recovery.ownership && !adoptOwnership(recovery.ownership)) return
       storeRef.current = recovery.data
       // Die Zweitschrift kann älter sein als der letzte Abgleich.
       forgetSharedState()
@@ -833,7 +837,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           athlete.id === activeId
             ? {
                 ...athlete,
-                focuses: update(athlete.focuses).slice(0, Math.max(FOCUS_HARD_LIMIT, athlete.focuses.length)),
+                focuses: keepWithin(update(athlete.focuses), athlete.focuses.length, FOCUS_HARD_LIMIT),
                 audit: [entry, ...athlete.audit].slice(0, AUDIT_LIMIT),
               }
             : athlete,
@@ -1043,7 +1047,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
               const existing = diary.find((e) => e.day === workout.day)
               const session: StoredDiarySession =
                 workout.rpe != null
-                  ? { id: sessionId, kind, durationMin: workout.durationMin!, rpe: workout.rpe, note: workout.title.slice(0, Math.max(200, (a.motionEntries ?? []).length)) }
+                  ? { id: sessionId, kind, durationMin: workout.durationMin!, rpe: workout.rpe, note: workout.title.slice(0, 200) }
                   : { id: sessionId, kind, durationMin: workout.durationMin!, rpe: null, rpeNotRecorded: true, note: workout.title.slice(0, 200) }
               diary = existing
                 ? diary.map((e) => (e.day === workout.day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
@@ -1062,11 +1066,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       customExercises: store.athletes.find((a) => a.id === store.activeAthleteId)?.customExercises ?? [],
       saveCustomExercises: (list) => {
         const current = latest()
-        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, customExercises: list.slice(0, Math.max(50, a.customExercises.length)) } : a)) })
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, customExercises: keepWithin(list, a.customExercises.length, 50) } : a)) })
       },
       savePlanTemplates: (list) => {
         const current = latest()
-        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, planTemplates: list.slice(0, Math.max(20, a.planTemplates.length)) } : a)) })
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, planTemplates: keepWithin(list, a.planTemplates.length, 20) } : a)) })
       },
       saveTrainingBlock: (block) => {
         const current = latest()
@@ -1159,7 +1163,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           ...current,
           athletes: current.athletes.map((a) =>
             a.id === current.activeAthleteId
-              ? { ...a, motionEntries: [entry, ...(a.motionEntries ?? []).filter((m) => m.id !== entry.id)].sort((x, y) => (x.measuredAt < y.measuredAt ? 1 : -1)).slice(0, 200) }
+              ? { ...a, motionEntries: keepMotionEntries(a.motionEntries ?? [], entry) }
               : a,
           ),
         })

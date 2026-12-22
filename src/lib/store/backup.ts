@@ -2,6 +2,7 @@ import type { HealthKeys } from '@/lib/health/crypto'
 import { parseStoredData, type LoadReport } from './schema'
 import type { StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
+import { readOwnership, type Ownership } from '@/lib/supabase/syncState'
 
 /**
  * Zweitschrift des Bestands in IndexedDB.
@@ -111,6 +112,8 @@ async function migrateLegacyBackup(): Promise<BackupRecord | null> {
 export interface BackupRecord {
   savedAt: string
   data: StoredData
+  /** Fehlt in Zweitschriften von vor dem 22.12.2026. */
+  ownership?: Ownership
 }
 
 /**
@@ -124,7 +127,7 @@ export async function writeBackup(data: StoredData): Promise<boolean> {
   return new Promise((resolve) => {
     try {
       const tx = db.transaction(STORE, 'readwrite')
-      const record: BackupRecord = { savedAt: new Date().toISOString(), data }
+      const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership: readOwnership() }
       tx.objectStore(STORE).put(record, KEY)
       tx.oncomplete = () => {
         db.close()
@@ -394,6 +397,7 @@ export interface Recovery {
   data: StoredData
   report: LoadReport
   savedAt: string
+  ownership: Ownership | null
 }
 
 /**
@@ -409,7 +413,7 @@ export async function recoverFromBackup(): Promise<Recovery | null> {
   if (!record) return null
   const { data, report } = parseStoredData(record.data)
   if (!data) return null
-  return { data, report, savedAt: record.savedAt }
+  return { data, report, savedAt: record.savedAt, ownership: record.ownership ?? null }
 }
 
 // =============================================================================

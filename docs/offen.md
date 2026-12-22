@@ -88,6 +88,14 @@ Gebaut: serverseitige Revisionen, Zusammenführen je Datensatz, Gegenüberstellu
 | Geräte mit einer älteren App rühren ein Dokument ab Bestand 51 nicht mehr an, bis sie aktualisiert sind | Auslieferung |
 | Verschlüsselte Gesundheitsschicht (`health_entries`) gleicht weiter nach Gerätezeit ab | eigener Auftrag |
 
+Nachgebessert nach der unabhängigen Gegenprüfung (Einwilligung im Team, Wechsel des Bestands, Zurückspielen, Obergrenzen, derselbe Tagebuchtag unter zwei Kennungen; Fälle in `tests/sync-besitz.spec.ts`, `tests/sync-merge.spec.ts` und `tests/sync-konflikte.spec.ts`). Nicht abgenommen — auch diese Fälle laufen gegen den nachgebildeten Server. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Zweitschriften aus der Zeit vor dieser Fassung kennen ihren Besitzer nicht: räumt der Browser den Gerätespeicher und meldet sich dann ein anderes Konto an, bekommt es sie wie bisher. Mit dem ersten Speichern in der neuen Fassung ist es behoben | nichts; läuft aus |
+| Fehlt der gemeinsame Stand beim Verlassen eines Teams, zählt als ungesendet nur, was nach dem letzten Abgleich entstand; Einträge ohne Zeitstempel und ältere, nie übertragene Änderungen gelten dann als Teambestand und bleiben nicht zurück | Betreiber, falls anders gewünscht |
+| Widerruft ein Trainer im Team, behält sein Gerät die bis dahin erhaltenen gesundheitsnahen Angaben (`docs/datenschutz-art9-abgleich.md`, Grenzen) | Betreiber (rechtliche Bewertung) |
+
 ## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
 
 Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft bis 19, Stufe), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–20 und 21+, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:

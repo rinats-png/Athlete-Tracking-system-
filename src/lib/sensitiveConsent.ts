@@ -92,9 +92,10 @@ export function onSensitiveConsentChange(listener: () => void): () => void {
 }
 
 /**
- * Mit oder ohne gesundheitsnahe Angaben zuletzt abgeglichen. Wechselt das,
- * schreibt der nächste Abgleich alle Zeitreihen neu — sonst blieben nach einem
- * Widerruf alte Tagebuchzeilen mit Schlaf und Stress auf dem Server stehen.
+ * Ob dieses Gerät gesundheitsnahe Angaben im eigenen Bestand auf dem Server
+ * hinterlassen haben kann: `with` seit dem ersten Lauf mit Einwilligung,
+ * `without`, nachdem ein Abgleich nach einem Widerruf dort aufgeräumt hat. Bis
+ * dahin räumt jeder Lauf weiter; danach nie wieder von selbst.
  */
 export function readSensitiveMode(): 'with' | 'without' | null {
   try {
@@ -109,6 +110,6 @@ export function writeSensitiveMode(mode: 'with' | 'without'): void {
   try {
     localStorage.setItem(MODE_KEY, mode)
   } catch {
-    /* Dann schreibt der nächste Abgleich die Zeitreihen eben noch einmal. */
+    /* Dann räumt der nächste Abgleich eben noch einmal. */
   }
 }

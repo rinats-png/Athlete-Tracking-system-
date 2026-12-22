@@ -21,6 +21,7 @@
  * Abhängigkeit zu React, Netz oder Speicher; Zeitpunkte werden übergeben.
  */
 import { judgeChange, typicalErrorOfSeries } from '@/domain/change'
+import { MERGE_ROOM, keepWithin } from '@/domain/listLimit'
 import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/quality'
 import type { PastSet } from '@/domain/feedback/history'
 import type { CameraVelocityLoss, CounterSummary, Rep } from '@/domain/repCounter'
@@ -712,6 +713,15 @@ export const pastSetsFromWorkouts = (workouts: StoredWorkout[], ruleId: string, 
     opt,
   )
 
+/** So viele Aufnahmen je Athlet zeigt und führt die App. */
+export const MOTION_ENTRIES_MAX = 200
+
+/** Neue Aufnahme: gleiche Kennung ersetzt, jüngste zuerst, höchstens {@link MOTION_ENTRIES_MAX} — Zusammengeführtes fällt nicht heraus ({@link keepWithin}). */
+export function keepMotionEntries(list: readonly StoredMotionEntry[], next: StoredMotionEntry): StoredMotionEntry[] {
+  const all = [next, ...list.filter((m) => m.id !== next.id)].sort((x, y) => (x.measuredAt < y.measuredAt ? 1 : -1))
+  return keepWithin(all, list.length, MOTION_ENTRIES_MAX)
+}
+
 // ---------------------------------------------------------------------------
 // Kalibrierung (R12.7)
 // ---------------------------------------------------------------------------
@@ -719,19 +729,22 @@ export const pastSetsFromWorkouts = (workouts: StoredWorkout[], ruleId: string, 
 /**
  * Neue Kalibrierung aufnehmen: gleiche Kennung ersetzt, je Ansicht bleiben die
  * jüngsten {@link CALIBRATION_PER_VIEW}, insgesamt höchstens
- * {@link CALIBRATION_MAX}; jüngste zuerst.
+ * {@link CALIBRATION_MAX}; jüngste zuerst. Hat der Abgleich mehr
+ * zusammengeführt, fällt davon keine heraus.
  */
 export function keepCalibrations(list: StoredCalibration[], next: CalibrationRecordV1): StoredCalibration[] {
   const all = [next as StoredCalibration, ...list.filter((c) => c.id !== next.id)].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))
+  const merged = (view: string) => list.filter((c) => c.view === view).length > CALIBRATION_PER_VIEW
   const perView = new Map<string, number>()
   const out: StoredCalibration[] = []
   for (const c of all) {
     const n = perView.get(c.view) ?? 0
-    if (n >= CALIBRATION_PER_VIEW) continue
+    if (n >= CALIBRATION_PER_VIEW && !merged(c.view)) continue
     perView.set(c.view, n + 1)
     out.push(c)
   }
-  return out.slice(0, CALIBRATION_MAX)
+  // Ohne Zusammengeführtes sind es je Ansicht höchstens drei, also nie mehr als CALIBRATION_MAX.
+  return out.slice(0, CALIBRATION_MAX * MERGE_ROOM)
 }
 
 /**

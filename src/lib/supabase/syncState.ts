@@ -168,6 +168,32 @@ export function writeSyncOwner(userId: string): void {
   }
 }
 
+/** Wem ein Bestand gehört — reist mit der Zweitschrift, die eine Räumung des Gerätespeichers überlebt. */
+export interface Ownership {
+  /** Konto; `null` vor dem ersten Abgleich. */
+  user: string | null
+  /** Bestand, gegen den zuletzt abgeglichen wurde — im Team nicht der eigene. */
+  pool: string | null
+  lastSyncedAt: string | null
+}
+
+export function readOwnership(): Ownership {
+  const { pool, lastSyncedAt } = readSyncState()
+  return { user: readSyncOwner(), pool, lastSyncedAt }
+}
+
+/**
+ * Einem wiederhergestellten Bestand seinen Besitzer zurückgeben. `false`: auf
+ * diesem Gerät arbeitet inzwischen ein anderes Konto — dann gehört er nicht hierher.
+ */
+export function adoptOwnership({ user, pool, lastSyncedAt }: Ownership): boolean {
+  const known = readSyncOwner()
+  if (known || !user) return !user || known === user
+  writeSyncOwner(user)
+  writeSyncState({ ...readSyncState(), pool, lastSyncedAt })
+  return true
+}
+
 export function clearSyncState(): void {
   try {
     localStorage.removeItem(STATE_KEY)

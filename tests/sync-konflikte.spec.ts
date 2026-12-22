@@ -161,6 +161,25 @@ test.describe('Derselbe Tag auf zwei Geräten', () => {
     expect(server.live('diary')).toHaveLength(1)
   })
 
+  for (const keep of ['local', 'server'] as const)
+    test(`beide legen den Tag mit verschiedenem Gewicht an, B entscheidet «${keep}»: A wird nicht noch einmal gefragt`, async ({ browser }) => {
+      const { server, a, b } = await pair(browser)
+      await changeHere(a, () => ({ diary: [diary('zA', { weightKg: 80 }, T(-2))] }))
+      await syncRun(a)
+      await changeHere(b, () => ({ diary: [diary('aB', { weightKg: 81 }, T(-1))] }))
+      await syncRun(b, '/profil')
+      await b.getByTestId(`conflict-keep-${keep}`).click()
+      await expect.poll(async () => (await syncState(b)).conflicts).toEqual([])
+      await syncRun(b)
+      await syncRun(a)
+      await syncRun(b)
+      for (const p of [a, b]) {
+        expect((await syncState(p)).conflicts).toEqual([])
+        expect((await athlete(p)).diary.map((d) => [d.id, d.weightKg])).toEqual([['aB', keep === 'local' ? 81 : 80]])
+      }
+      expect(server.live('diary').map((r) => r.entry_id)).toEqual(['aB'])
+    })
+
   test('G4 ohne Einwilligung: Schlaf bleibt auf A, das Gewicht von B kommt dazu', async ({ browser }) => {
     const s = filledStore()
     s.athletes[0].diary = [diary('d1', { weightKg: 80, sleepHours: 7.5, stress: 3 })]

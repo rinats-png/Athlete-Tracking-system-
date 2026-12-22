@@ -55,6 +55,8 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
   revive?: boolean
   /** Zeilen, die diese App-Fassung nicht lesen kann: nicht anfassen. */
   held?: ReadonlySet<string>
+  /** Der gemeinsame Stand kennt nur einen Teil jeder Zeile (ohne gesundheitsnahe Angaben): auch Bekanntes neu lesen. */
+  reread?: boolean
 }): SeriesPlan {
   const nextBase: SeriesBase = { ...base }
   const pushes: SeriesPush[] = []
@@ -97,7 +99,14 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
           arriving.delete(match(entry))
           const keep = id < row.id ? id : row.id
           const drop = keep === id ? row.id : id
-          const v = area === 'diary' ? decide('diary', entry, row.value, undefined) : { local: entry, server: entry, conflict: null }
+          // Ist die hiesige Kennung dort schon abgelöst, hat das andere Gerät
+          // unseren Stand zusammengeführt: verglichen wird mit dem gemeinsamen,
+          // sonst fragte dieses Gerät dasselbe noch einmal. Steht sie noch da,
+          // kennt die fremde Zeile unsere Angaben nicht — was ihr fehlt, ist
+          // dann nicht gelöscht.
+          const had = base[`${area}/${id}`]
+          const replaced = read.has(id) ? read.get(id)!.value === null : options.full && had !== undefined && had[0] <= options.purgedThrough
+          const v = area === 'diary' ? decide('diary', entry, row.value, replaced ? had?.[1] : undefined) : { local: entry, server: entry, conflict: null }
           const fields = v.conflict?.fields ?? []
           const server = { ...v.server!, id: keep }
           out.delete(id)
@@ -133,7 +142,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       let row = read.get(id)
       let shared = before?.[1]
       // Unverändert seit dem letzten Lesen (auch: die eigene, eben geschriebene Zeile).
-      if (row && before && row.revision === before[0]) row = undefined
+      if (row && before && row.revision === before[0] && !options.reread) row = undefined
       // Vollständig gelesen, und die Zeile fehlt: ihr Grabstein ist schon abgeräumt.
       if (!row && !read.has(id) && options.full && before && before[0] <= options.purgedThrough) row = { area, id, revision: before[0], value: null, own: false }
 
@@ -176,7 +185,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
         continue
       }
       // Die Antwort auf das eigene Schreiben ging verloren: das ist der gemeinsame Stand.
-      if (row.own && before && row.value && !isOpen(shared)) shared = sharedOf(area, row.value)
+      if (row.own && before && row.value && !isOpen(shared) && !options.reread) shared = sharedOf(area, row.value)
       // Lebt die Zeile und kennt dieses Gerät sie nicht (mehr), gilt sie, nicht die alte Marke.
       const mm = row.value && !before ? undefined : mark
       const tm = row.value ? undefined : tombstone(area, id, mark, shared)

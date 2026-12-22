@@ -1,6 +1,7 @@
 import { CURRENT_SCHEMA_VERSION } from '@/lib/store/schema'
 import type { Conflict, Shared } from '@/domain/syncMerge'
 import type { SeriesBase } from '@/domain/syncSeries'
+import { readSensitiveMode } from '@/lib/sensitiveConsent'
 import { BASE_KEY } from './syncState'
 
 /**
@@ -22,6 +23,8 @@ export interface DocumentBase {
   items: Record<string, Shared>
   /** Löschen trotz fremder Änderungen bestätigt: alle Änderungen bis zu dieser Revision sind gesehen. */
   confirmed?: number
+  /** Ob die Fingerabdrücke dieses Athleten (auch seiner Zeitreihen) gesundheitsnahe Angaben enthalten. */
+  sensitive?: boolean
 }
 
 export interface SyncBase {
@@ -48,7 +51,8 @@ export function readSyncBase(): SyncBase | null {
       pool: v.pool,
       schema: typeof v.schema === 'number' ? v.schema : 0,
       cursor: typeof v.cursor === 'number' ? v.cursor : null,
-      documents: v.documents,
+      // Ältere Stände sagen es nicht: dann gilt, wie dieses Gerät zuletzt abgeglichen hat.
+      documents: Object.fromEntries(Object.entries(v.documents).map(([id, d]) => [id, { ...d, sensitive: d.sensitive ?? readSensitiveMode() === 'with' }])),
       series: v.series,
       conflicts: Array.isArray(v.conflicts) ? v.conflicts : [],
     }
