@@ -54,7 +54,9 @@ test.describe('Perzentil nur aus belegten Referenzen', () => {
 
   test('eine belegte Referenz liefert eines', () => {
     // VO2max: mean_sd der nicht-athletischen Kontrollgruppe.
-    const value = result('cooper_12min', { distanceM: 2800 }, { vo2max_ml_kg_min: 45 })
+    // Beim Cooper-Test führt die Klassifikation von Cooper (Band) — dort gibt es keines.
+    expect(lookupPercentile(result('cooper_12min', { distanceM: 2800 }, { vo2max_ml_kg_min: 45 }))).toBeNull()
+    const value = result('vo2max_ergospirometry', { vo2max_ml_kg_min: 45 }, { vo2max_ml_kg_min: 45 })
     const percentile = lookupPercentile(value)
     expect(percentile).not.toBeNull()
     expect(percentile!).toBeGreaterThan(50)

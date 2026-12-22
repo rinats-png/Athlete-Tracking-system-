@@ -15,18 +15,17 @@ import type { StoredResult } from '@/lib/store/localStore'
  */
 
 /**
- * Perzentil eines Ergebnisses — dieselbe Auswahl wie auf allen Oberflächen.
+ * Die Einordnung eines Ergebnisses — dieselbe wie auf der Ergebnisseite.
  *
- * Bericht und Export nennen die Vergleichsgruppe dazu. Der führende Vergleich
- * muss kein Perzentil haben (eine Klassifikation gibt keines her); dann gilt
- * der erste mit Perzentil in derselben Rangfolge. Ohne Kontext zählt nur, was
- * am Ergebnis steht.
+ * Der führende Vergleich muss kein Perzentil haben (ein Band gibt keines her).
+ * Dann gibt es keines: ein Perzentil gegen eine nachrangige Gruppe würde dem
+ * Ergebnis widersprechen. Ohne Kontext zählt nur, was am Ergebnis steht.
  */
 export function lookupCandidate(
   result: StoredResult,
   context: RatingContext = { sex: null, birthDate: null, disciplineIds: [] },
 ): Candidate | null {
-  return selectForResult(result, context).percentile
+  return selectForResult(result, context).primary
 }
 
 export function lookupPercentile(result: StoredResult, context?: RatingContext): number | null {

@@ -10,7 +10,12 @@ import { athleteToday } from '../src/domain/performanceView'
 import { personalComparison } from '../src/domain/personalComparison'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import { yearReview } from '../src/domain/yearReview'
-import { getTest } from '../src/data/testCatalog'
+import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
+import { REFERENCES } from '../src/data/references'
+import { lookupCandidate } from '../src/domain/benchmark'
+import { rateResult } from '../src/domain/rating'
+import { metricKeysFor, ruleIdOf, selectForResult } from '../src/domain/referenceSelection'
+import { resultsToCsv } from '../src/lib/export/csv'
 import { deltaPercent, isPersonalBest, radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
@@ -164,17 +169,6 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     expect(view.strongest).toBeNull()
   })
 
-  async function seed(page: Page, results: StoredResult[]) {
-    await resetState(page)
-    const data = emptyData()
-    Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1998-01-01' })
-    data.athletes[0].results = results
-    await page.evaluate((store) => {
-      localStorage.setItem('kydon.data.v1', JSON.stringify(store))
-      localStorage.setItem('kydon.mode', 'guest')
-    }, data)
-  }
-
   test('Bildschirme: Ergebnis, Testseite und Leistungsprofil tragen den Vergleich ohne Norm, 320 px ohne Überlauf', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 })
     const other = hold('p0', '2026-08-01', 300, { protocol: { ...protocol, deviation: 'mit Weste' } } as unknown as Partial<StoredResult>)
@@ -206,5 +200,82 @@ test.describe('Persönlicher Vergleich ohne Norm', () => {
     await expect(page.getByRole('radio', { name: 'Bestleistung' })).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByTestId('performance-screen')).toContainText('gegen persönliche Bestleistung')
     await fits()
+  })
+})
+
+async function seed(page: Page, results: StoredResult[], change: (store: ReturnType<typeof emptyData>) => void = () => {}) {
+  await resetState(page)
+  const data = emptyData()
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1998-01-01' })
+  data.athletes[0].results = results
+  change(data)
+  await page.evaluate((store) => {
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    localStorage.setItem('kydon.mode', 'guest')
+  }, data)
+}
+
+test.describe('Abnahme M1 und M13', () => {
+  const empty = { protocol: { version: 'v1.0', method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] }, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null }
+  const cooper = (over: Partial<StoredResult> = {}) =>
+    result('c', 'cooper_12min', '2026-11-01', 2800, { values: { distanceM: 2800 }, metrics: { distanceM: 2800, vo2max_ml_kg_min: 51.3 }, ageYears: 28, ...empty, ...over } as unknown as Partial<StoredResult>)
+
+  test('M1: Einordnung, CSV und Radar nennen für jeden Test dieselbe Gruppe wie das Ergebnis', () => {
+    const sports = [null, ...new Set(REFERENCES.flatMap((e) => e.disciplineIds ?? []))]
+    let bands = 0
+    for (const definition of TEST_CATALOG) for (const sex of ['male', 'female'] as const) for (const ageYears of [15, 19, 28, 55]) for (const sport of sports) {
+      const r = result('r', definition.slug, '2026-05-01', 40, { metrics: Object.fromEntries(metricKeysFor(definition).map((k) => [k, 40])), sex, ageYears })
+      const context: RatingContext = { sex, birthDate: null, disciplineIds: sport ? [sport] : [] }
+      const rating = rateResult(r, context)
+      const label = `${definition.slug} ${sex} ${ageYears} ${sport}`
+      const row = lookupCandidate(r, context)
+      if (rating.level) expect(row?.ruleId, label).toBe(ruleIdOf(rating.comparison!.entry))
+      else expect(row, label).toBeNull()
+      if (rating.basis === 'band') bands++
+      for (const key of Object.values(definition.dimensionMetrics) as string[]) {
+        // Die Achse fragt nach IHRER Kennzahl; ist es die des Ergebnisses, gilt dieselbe Regel.
+        const onAxis = selectForResult(r, context, [key])
+        if (onAxis.percentile) expect(onAxis.percentile, label).toBe(onAxis.primary)
+        if (rating.level && key === rating.metricKey) expect(onAxis.primary!.ruleId, label).toBe(ruleIdOf(rating.comparison!.entry))
+      }
+    }
+    expect(bands).toBeGreaterThan(0)
+  })
+
+  test('M1: Judo, Cooper 2.800 m — Ergebnis, Bericht, Radar und CSV sagen dasselbe', async ({ page }) => {
+    const store = emptyData()
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1998-01-01', disciplineId: 'judo' })
+    store.athletes[0].results = [cooper()]
+    const csv = resultsToCsv(store.athletes[0] as unknown as Parameters<typeof resultsToCsv>[0], 'de')
+    expect(csv).toContain('Judo — Reviewbandbreite')
+    expect(csv).toContain(',band,')
+    expect(csv).not.toContain('Nicht-athletische')
+    expect(radarProfile([cooper()], 'population', new Date('2026-12-01'), 'judo', ctx(['judo'])).every((a) => a.score == null)).toBe(true)
+
+    await seed(page, [cooper()], (data) => { data.athletes[0].profile.disciplineId = 'judo' })
+    await page.goto('/ergebnis/c', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('result-comparison')).toContainText('Judo — Reviewbandbreite')
+    await page.goto('/bericht', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('report-group-cooper_12min')).toHaveText('Judo — Reviewbandbreite')
+    await expect(page.getByRole('row').filter({ has: page.getByTestId('report-group-cooper_12min') })).toContainText('Gut')
+    await expect(page.locator('main')).not.toContainText('Nicht-athletische Erwachsene')
+  })
+
+  test('M13: das Eigenprofil des Trainers zählt im Gruppenrang nicht mit', async ({ page }) => {
+    const prepare = (activeId: string) => (data: ReturnType<typeof emptyData>) => {
+      const own = data.athletes[0]
+      expect(own.isSelf).toBe(true)
+      own.results = [cooper({ id: 'own', score: 3200 })]
+      const person = (id: string, score: number) => ({ ...own, id, name: id, isSelf: false, results: [cooper({ id: `r-${id}`, score })] })
+      data.athletes = [own, person('kim', 3000), person('lou', 2700)]
+      Object.assign(data, { role: 'coach', activeAthleteId: activeId === 'own' ? own.id : activeId })
+    }
+    await seed(page, [], prepare('kim'))
+    await page.goto('/ergebnis/r-kim', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByText('Rang 1 von 2')).toBeVisible()
+    await seed(page, [], prepare('own'))
+    await page.goto('/ergebnis/own', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('result-actions')).toBeVisible()
+    await expect(page.getByText(/Rang \d von/)).toHaveCount(0)
   })
 })

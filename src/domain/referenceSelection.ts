@@ -153,7 +153,7 @@ export interface Candidate {
 export interface Selection {
   /** Trägt die Stufe: erster bewertbarer Kandidat in der Rangfolge. */
   primary: Candidate | null
-  /** Trägt das Perzentil: erster Kandidat mit Perzentil, gleiche Rangfolge. */
+  /** `primary`, wenn er ein Perzentil hat — nie ersatzweise eine nachrangige Gruppe. */
   percentile: Candidate | null
   all: Candidate[]
   excluded: Partial<Record<ExclusionReason, number>>
@@ -299,7 +299,7 @@ export function selectReferences(
     else if (excluded.age_unknown) gap = 'no_age'
     else gap = 'no_reference'
   }
-  return { primary, percentile: all.find((c) => c.comparison.percentile != null) ?? null, all, excluded, gap }
+  return { primary, percentile: primary?.comparison.percentile != null ? primary : null, all, excluded, gap }
 }
 
 /** Die gesperrte Norm, die auf diese Messung passt — über alle Kennzahlen und Sportarten. */

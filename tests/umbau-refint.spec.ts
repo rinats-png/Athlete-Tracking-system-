@@ -202,8 +202,10 @@ test('SJFT Junior: die Bandregel steht am Ergebnis und im Stempel; Radar und Ber
   expect(rating.comparison?.band?.label.en).toBe('Very poor')
   expect(rating.level).toBe('weak')
   expect(referenceStampOf(r, context)?.ruleId).toBe('sjft-meta-sjft_index-male-junior')
-  expect(lookupCandidate(r, context)).toBeNull()
-  expect(csvOf([r], 'judo')).not.toContain('sjft-meta')
+  // Bericht und CSV nennen dieselbe Bandregel wie das Ergebnis, ohne Perzentil (Abnahme M1).
+  expect(lookupCandidate(r, context)).toMatchObject({ ruleId: 'sjft-meta-sjft_index-male-junior', comparison: { percentile: null } })
+  expect(csvOf([r], 'judo')).toContain(',band,')
+  expect(csvOf([r], 'judo')).toContain('sjft-meta-sjft_index-male-junior')
 })
 
 test('gesperrt und offen: der Grund steht da statt «keine Referenz»', () => {

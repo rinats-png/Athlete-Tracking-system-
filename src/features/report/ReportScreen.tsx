@@ -359,10 +359,10 @@ export function ReportScreen() {
           <tbody>
             {results.map((result) => {
               const test = getTest(result.testSlug)
-              // Dieselbe Auswahl wie alle Oberflächen (Vertrag a): Perzentil vor Stufe,
+              // Dieselbe Auswahl wie die Ergebnisseite (Vertrag a, Beispiel 7),
               // und die Vergleichsgruppe steht bei jedem Wert.
               const selection = test ? selectForResult(result, ratingContextOf(data.profile)) : null
-              const candidate = selection?.percentile ?? selection?.primary ?? null
+              const candidate = selection?.primary ?? null
               const reference = candidate ?? selection?.all[0] ?? null
               const quality = assessQuality(result)
               return (
