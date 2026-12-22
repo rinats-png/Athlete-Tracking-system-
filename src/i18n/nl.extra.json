@@ -4706,7 +4706,14 @@
       "offline_other": "Offline: {{count}} wijzigingen wachten op dit apparaat",
       "conflicts_one": "Eén item vraagt om je beslissing",
       "conflicts_other": "{{count}} items vragen om je beslissing"
-    }
+    },
+    "unsent_one": "Op {{date}} is dit apparaat overgegaan op andere gegevens. Eén item was nog niet gesynchroniseerd. Het staat alleen hier: sla het op als bestand, dan kan het in de vorige gegevens worden geïmporteerd.",
+    "unsent_other": "Op {{date}} is dit apparaat overgegaan op andere gegevens. {{count}} items waren nog niet gesynchroniseerd. Ze staan alleen hier: sla ze op als bestand, dan kunnen ze in de vorige gegevens worden geïmporteerd.",
+    "unsentSave": "Opslaan als bestand",
+    "unsentDrop": "Verwijderen",
+    "unsentAsk": "Echt verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "unsentDropNow": "Definitief verwijderen",
+    "unsentFailed": "De opgeslagen kopie kon niet worden gelezen."
   },
   "sensitiveConsent": {
     "title": "Gezondheidsgerelateerde gegevens synchroniseren",

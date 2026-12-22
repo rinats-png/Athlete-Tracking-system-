@@ -1,5 +1,5 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { arrange, entriesOf, listOf, markKey, newerMark, packMarks, signatureOf, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
+import { arrange, entriesOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
 import { GONE, OPEN, decide, isOpen, isShared, sharedOf, type Conflict, type Shared } from './syncMerge'
 
 /**
@@ -86,7 +86,8 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
      * Gerät dieselbe; die Inhalte werden zusammengeführt.
      */
     if (area === 'diary' || area === 'workouts') {
-      const match = (e: Entry) => (area === 'diary' ? String(e.day) : signatureOf(e))
+      // Aus einem Fremdprogramm übernommene Einheiten erkennt man am Inhalt: der Erfassungszeitpunkt ist der des Imports.
+      const match = (e: Entry) => (area === 'diary' ? String(e.day) : e.origin ? signatureOf(e) : twinKey(e))
       const arriving = new Map([...read.values()].filter((r) => r.value && !mine.has(r.id) && base[`${area}/${r.id}`] === undefined).map((r) => [match(r.value!), r]))
       if (arriving.size > 0) {
         for (const [id, entry] of mine) {

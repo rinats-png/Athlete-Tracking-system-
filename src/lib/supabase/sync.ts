@@ -20,15 +20,17 @@ import {
   type RecordArea,
   type SeriesArea,
 } from '@/domain/syncRecords'
-import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isShared, mergeDocuments, settleShared, sharedDocument, sharedOf, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
+import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, mergeDocuments, settleShared, sharedDocument, sharedOf, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
+import { unsentKeys, unsentOnly } from '@/domain/unsent'
+import { keepUnsent } from '@/lib/store/unsent'
 import { carriesSeries, stripSeries } from './series'
 import { meansSignedOut } from './authError'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { resolveSensitiveConsent } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
 import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
-import { readSyncOwner, readSyncState, writeSyncOwner, writeSyncState, type LegacyState } from './syncState'
+import { printOf, readSyncOwner, readSyncState, writeSyncOwner, writeSyncState, type LegacyState } from './syncState'
 
 /**
  * Synchronisierung: der Bestand als Zweitschrift auf dem Server.
@@ -75,6 +77,9 @@ import { readSyncOwner, readSyncState, writeSyncOwner, writeSyncState, type Lega
  *     beim Beitritt ausdrücklich gewählt hat (`carry`). Dann zählt er im
  *     Team. Sonst verlässt er dieses Gerät und bleibt im eigenen Konto auf
  *     dem Server, bis der Trainer das Team wieder verlässt.
+ *   - WAS NOCH NICHT OBEN IST, geht dabei nicht verloren: nur diese Einträge
+ *     bleiben als getrennte Sicherung auf dem Gerät (`store/unsent.ts`), die
+ *     sich als Datei speichern oder verwerfen lässt.
  *
  * ZEITREIHEN — Tagebuch, Einheiten, Entscheidungen, Mahlzeiten — liegen als je
  * eine Zeile in `athlete_series`, alles andere im Dokument des Athleten.
@@ -235,7 +240,14 @@ async function syncUnlocked(target: SyncTarget): Promise<SyncReport> {
     // Aus einem fremden Bestand heraus (previous ≠ ich): nie mitnehmen.
     // In einen fremden hinein: nur, wenn beim Beitritt so gewählt.
     const carry = previous === me && readCarryChoice() === 'carry'
-    if (!carry) target.switchPool()
+    if (!carry) {
+      // Was noch nicht oben ist, verschwindet nicht mit: es bleibt als eigene
+      // Sicherung liegen, bis jemand entscheidet. Hochgeladen wird es nie.
+      const saved = readSyncBase()
+      const unsent = unsentOnly(target.read(), saved?.pool === previous ? saved : null)
+      if (unsent && !(await keepUnsent({ at: new Date().toISOString(), count: unsent.count, user: me, owner: printOf(previous) }, unsent.data))) return fail('unknown')
+      target.switchPool()
+    }
     clearCarryChoice()
     poolSwitched = true
     // Gleich festhalten: nach einem Abbruch darf der Wechsel nicht ein zweites Mal räumen.
@@ -955,28 +967,12 @@ function batches(pushes: SeriesPush[]): SeriesPush[][] {
  */
 export function countPending(store: StoredData): number {
   const base = readSyncBase()
-  const state = readSyncState()
   const withSensitive = readSensitiveMode() === 'with'
-  let count = Object.keys(state.deleted).length
+  let count = Object.keys(readSyncState().deleted).length
   for (const raw of store.athletes) {
     if (isBlankPlaceholder(raw)) continue
     const athlete = withSensitive ? raw : athleteWithoutSensitive(raw)
-    const known = base?.documents[raw.id]
-    if (!known) {
-      count += 1 + SERIES_AREAS.reduce((n, area) => n + listOf(athlete, area).length, 0)
-      continue
-    }
-    count += changedInDocument(athlete, known.items).length
-    const series = base!.series[raw.id] ?? {}
-    for (const area of SERIES_AREAS) {
-      for (const [id, entry] of entriesOf(athlete, area)) {
-        const shared = series[`${area}/${id}`]?.[1]
-        if (shared === undefined && area === 'diary' && fieldsOf('diary', entry).size === 0) continue
-        const open = base!.conflicts.some((c) => c.athleteId === raw.id && c.area === area && c.id === id)
-        if (!open && !isShared(area, entry, shared)) count += 1
-      }
-    }
-    count += raw.deletions.filter((m) => m.gone && (series[`${m.area}/${m.id}`]?.[1] ?? GONE) !== GONE && !base!.conflicts.some((c) => c.athleteId === raw.id && c.area === m.area && c.id === m.id)).length
+    count += unsentKeys(athlete, base)?.length ?? 1 + SERIES_AREAS.reduce((n, area) => n + listOf(athlete, area).length, 0)
   }
   return count
 }

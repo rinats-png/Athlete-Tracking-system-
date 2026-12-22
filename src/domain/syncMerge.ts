@@ -9,7 +9,7 @@ import {
   markKey,
   newerMark,
   packMarks,
-  signatureOf,
+  twinKey,
   valueOf,
   withList,
   type DeletionMark,
@@ -306,9 +306,8 @@ function onlyFields(value: Entry): Entry {
 }
 
 /**
- * Derselbe Messwert, auf zwei Geräten zugleich eingetragen oder importiert:
- * gleicher Inhalt, zwei Kennungen, beide neu. Es bleibt einer — auf jedem
- * Gerät derselbe (die kleinere Kennung).
+ * Dieselbe Messung unter zwei Kennungen (`twinKey`), beide neu. Es bleibt einer —
+ * auf jedem Gerät derselbe (die kleinere Kennung).
  */
 function dropTwins(
   area: DocArea,
@@ -319,10 +318,10 @@ function dropTwins(
   serverMarks: Map<string, DeletionMark>,
 ): void {
   const fresh = (own: Map<string, Entry>, other: Map<string, Entry>) => [...own].filter(([id]) => !other.has(id) && base?.[`${area}/${id}`] === undefined && !localMarks.get(`${area}/${id}`)?.gone)
-  const bySignature = new Map(fresh(theirs, mine).map(([id, e]) => [signatureOf(e), id]))
+  const bySignature = new Map(fresh(theirs, mine).map(([id, e]) => [twinKey(e), id]))
   if (bySignature.size === 0) return
   for (const [id, entry] of fresh(mine, theirs)) {
-    const signature = signatureOf(entry)
+    const signature = twinKey(entry)
     const twin = bySignature.get(signature)
     if (!twin) continue
     bySignature.delete(signature)

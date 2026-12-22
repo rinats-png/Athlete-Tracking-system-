@@ -1,4 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
 import { AT, FakeServer, athlete, blankStore, changeElsewhere, changeHere, device, doc, filledStore, ids, openRestore, syncRun, syncState, withResult, workout } from './syncServer'
 
@@ -283,9 +285,13 @@ test.describe('Gegenüberstellen und entscheiden', () => {
 
 test.describe('Zwei laufende Pläne', () => {
   test('keiner wird abgeschlossen; der Nutzer wählt, der andere pausiert mit allen Einheiten', async ({ browser }) => {
-    const { buildDemoData } = await import('../src/data/demoSeed')
-    const sample = buildDemoData().athletes.flatMap((x) => x.trainingBlocks)[0]
-    test.skip(!sample, 'kein Plan im Demobestand')
+    const raw = filledStore()
+    raw.athletes[0].trainingBlocks = [{ id: 'p', family: null, phase: 'GPP', startDay: day0, weeks: 4, status: 'active', createdAt: AT, updatedAt: AT,
+      sessions: [{ id: 's1', day: 1, title: 'Kraft', kind: 'own', primaryIntent: 'strength', plannedDurationMin: 60 }], completions: [{ sessionId: 's1', day: day0, durationMin: 60, rpe: 7, at: AT }] }] as unknown as StoredAthlete['trainingBlocks']
+    const parsed = parseStoredData(JSON.parse(JSON.stringify(raw)))
+    expect(parsed.report.rejected).toEqual([])
+    const sample = parsed.data!.athletes[0].trainingBlocks[0]
+    expect(sample.completions).toHaveLength(1)
     const plan = (id: string, name: string) => ({ ...sample, id, name, status: 'active' as const, assignmentId: null })
     const { server, a, b } = await pair(browser)
     await changeHere(a, () => ({ trainingBlocks: [plan('pA', 'Plan A')] }))
@@ -295,7 +301,7 @@ test.describe('Zwei laufende Pläne', () => {
     const status = async (p: Page) => Object.fromEntries((await athlete(p)).trainingBlocks.map((x) => [x.id, x.status]))
     expect(await status(b)).toEqual({ pA: 'active', pB: 'active' })
     await expect(b.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'plans')
-    await b.getByRole('button', { name: 'Zu den Plänen' }).click()
+    await b.getByRole('link', { name: 'Zu den Plänen' }).click()
     await expect(b.getByTestId('plan-choice')).toBeVisible()
     await b.getByTestId('plan-continue-pA').click()
     await expect.poll(() => status(b)).toEqual({ pA: 'active', pB: 'paused' })
@@ -407,6 +413,7 @@ test.describe('Warteschlange und Wiederholung', () => {
     await expect(status).toHaveAttribute('data-state', 'synced')
     await changeHere(a.page, (d) => ({ results: [...d.results, { ...d.results[0], id: 'r2', score: 3050 }], workouts: [...d.workouts, workout('w3', 'Neu')] }))
     await a.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await expect(status).toBeVisible()
     await a.context.setOffline(true)
     await expect(status).toHaveAttribute('data-state', 'offline')
     await expect(status).toHaveAttribute('data-pending', '2')
@@ -448,7 +455,7 @@ test.describe('Übergang vom bisherigen Abgleich', () => {
     const store = filledStore()
     store.athletes[0].workouts = store.athletes[0].workouts.filter((w) => w.id !== 'w1')
     const b = await device(browser, server, store, {
-      'kydon.sync.v1': JSON.stringify({ seen: { 'athlete-1': seenAt }, base: {}, lastSyncedAt: seriesAt, seriesSyncedAt: seriesAt, seriesPushedAt: seriesAt, conflicts: [], pool: null, deleted: {}, deletedEntries: [{ athlete_id: 'athlete-1', kind: 'workout', entry_id: 'w1', at: seriesAt }] }),
+      'kydon.sync.v1': JSON.stringify({ seen: { 'athlete-1': seenAt }, base: {}, lastSyncedAt: null, seriesSyncedAt: seriesAt, seriesPushedAt: seriesAt, conflicts: [], pool: null, deleted: {}, deletedEntries: [{ athlete_id: 'athlete-1', kind: 'workout', entry_id: 'w1', at: seriesAt }] }),
     })
     await syncRun(b.page)
     expect(ids((await athlete(b.page)).results)).toEqual(['r1', 'r2'])
@@ -456,5 +463,52 @@ test.describe('Übergang vom bisherigen Abgleich', () => {
     expect(server.live('workout').map((r) => r.entry_id)).toEqual(['w2'])
     await syncRun(a.page)
     expect(ids((await athlete(a.page)).workouts)).toEqual(['w2'])
+  })
+})
+
+test.describe('Der Bestand wechselt (Team verlassen)', () => {
+  test('Ungesendetes bleibt als eigene Sicherung, sonst nichts; ins eigene Konto geht nichts davon', async ({ browser }) => {
+    const server = new FakeServer()
+    server.poolOwner = '00000000-0000-4000-8000-000000000002'
+    // Beim Beitritt mitgenommen: der Bestand liegt im Team.
+    const a = await device(browser, server, filledStore(), { 'kydon.team.carry': 'carry' })
+    await syncRun(a.page)
+    await changeHere(a.page, (d) => ({ results: [...d.results, { ...d.results[0], id: 'r2', score: 3444, values: { distance_m: 3444 } }], workouts: [...d.workouts, workout('w3', 'Ungesendet')] as StoredWorkout[] }))
+    server.poolOwner = '00000000-0000-4000-8000-000000000001'
+    const before = server.writes.length
+    await a.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect.poll(async () => (await athlete(a.page)).results.length, { timeout: 20_000 }).toBe(0)
+    await a.page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      d.athletes[0].profile.onboardingCompletedAt = '2026-01-01T00:00:00.000Z'
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    })
+    await a.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(a.page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'unsent')
+    await a.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    const row = a.page.getByTestId('sync-unsent')
+    await expect(row).toHaveAttribute('data-count', '2')
+    const [download] = await Promise.all([a.page.waitForEvent('download'), a.page.getByTestId('sync-unsent-save').click()])
+    const text = readFileSync((await download.path())!, 'utf8')
+    const file = JSON.parse(text)
+    expect(ids(file.data.athletes[0].results)).toEqual(['r2'])
+    expect(ids(file.data.athletes[0].workouts)).toEqual(['w3'])
+    expect(text, 'was schon im Teambestand liegt, bleibt draussen').not.toContain('Erste Einheit')
+    expect(server.writes.slice(before).filter((w) => w.includes('w3')), 'nichts hochgeladen').toEqual([])
+
+    // Der Inhaber spielt die Datei ein: nur das Fehlende kommt dazu.
+    const owner = await device(browser, new FakeServer(), filledStore())
+    await owner.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await owner.page.locator('input[type=file][aria-label]').first().setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(text) })
+    await expect(owner.page.getByTestId('restore-new')).toHaveAttribute('data-count', '2')
+    if (await owner.page.getByTestId('restore-foreign').isVisible()) await owner.page.getByTestId('restore-foreign').getByRole('checkbox').check()
+    await owner.page.getByTestId('restore-apply').click()
+    await expect.poll(async () => ids((await athlete(owner.page)).results)).toEqual(['r1', 'r2'])
+    expect(ids((await athlete(owner.page)).workouts)).toEqual(['w1', 'w2', 'w3'])
+
+    // Verwerfen erst nach Rückfrage.
+    await a.page.getByTestId('sync-unsent-ask').click()
+    await a.page.getByTestId('sync-unsent-drop').click()
+    await expect(row).toHaveCount(0)
   })
 })

@@ -4706,7 +4706,14 @@
       "offline_other": "Ohne Netz: {{count}} Änderungen warten auf diesem Gerät",
       "conflicts_one": "Ein Eintrag braucht deine Entscheidung",
       "conflicts_other": "{{count}} Einträge brauchen deine Entscheidung"
-    }
+    },
+    "unsent_one": "Am {{date}} hat der Bestand auf diesem Gerät gewechselt. Ein Eintrag war noch nicht übertragen. Er liegt nur hier: Speichere ihn als Datei, dann lässt er sich im früheren Bestand importieren.",
+    "unsent_other": "Am {{date}} hat der Bestand auf diesem Gerät gewechselt. {{count}} Einträge waren noch nicht übertragen. Sie liegen nur hier: Speichere sie als Datei, dann lassen sie sich im früheren Bestand importieren.",
+    "unsentSave": "Als Datei speichern",
+    "unsentDrop": "Verwerfen",
+    "unsentAsk": "Wirklich verwerfen? Das lässt sich nicht zurücknehmen.",
+    "unsentDropNow": "Endgültig verwerfen",
+    "unsentFailed": "Die Sicherung liess sich nicht lesen."
   },
   "sensitiveConsent": {
     "title": "Gesundheitsnahe Angaben abgleichen",

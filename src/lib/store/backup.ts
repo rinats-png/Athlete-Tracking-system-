@@ -367,6 +367,29 @@ export function clearRestorePoints(): Promise<boolean> {
   }, false)
 }
 
+// Einzelne Ablagen unter eigenem Schlüssel (`unsent.ts`). Sie überdauern einen
+// Bestandswechsel und gehen mit «alles löschen» und dem Räumen des Geräts.
+export function writeSnapshot(key: string, value: unknown): Promise<boolean> {
+  return points('readwrite', (store, done) => {
+    store.put(value, key)
+    done(true)
+  }, false)
+}
+
+export function readSnapshot<T>(key: string): Promise<T | null> {
+  return points<T | null>('readonly', (store, done) => {
+    const value = store.get(key)
+    value.onsuccess = () => done((value.result as T | undefined) ?? null)
+  }, null)
+}
+
+export function dropSnapshot(key: string): Promise<boolean> {
+  return points('readwrite', (store, done) => {
+    store.delete(key)
+    done(true)
+  }, false)
+}
+
 export interface Recovery {
   data: StoredData
   report: LoadReport

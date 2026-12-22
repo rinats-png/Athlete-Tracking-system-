@@ -150,6 +150,85 @@ test.describe('Was der Abgleich nicht allein lösen kann, wird gesagt', () => {
   })
 })
 
+test.describe('Uhr und Sitzung', () => {
+  /** Geräteuhr verschieben; `__uhr` ändert sie später. */
+  const shiftClock = (page: Page, days: number) =>
+    page.addInitScript((days) => {
+      const Real = Date
+      const shift = () => Number(sessionStorage.getItem('__uhr') ?? days) * 864e5
+      class Shifted extends Real {
+        constructor(...a: unknown[]) {
+          if (a.length === 0) super(Real.now() + shift())
+          else super(...(a as [number]))
+        }
+        static now() {
+          return Real.now() + shift()
+        }
+      }
+      ;(globalThis as { Date: DateConstructor }).Date = Shifted as unknown as DateConstructor
+    }, days)
+
+  /** Der Dienst nennt den Ablauf in SEINER Zeit. */
+  async function tokens(page: Page, answer: 'fresh' | 'revoked') {
+    const seen: string[] = []
+    await page.route('**/auth/v1/token**', (route) => {
+      seen.push(route.request().url())
+      if (answer === 'revoked') return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ code: 'refresh_token_not_found', message: 'Invalid Refresh Token' }) })
+      const now = Math.floor(Date.now() / 1000)
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ access_token: `t${seen.length}`, refresh_token: `r${seen.length}`, token_type: 'bearer', expires_in: 3600, expires_at: now + 3600, user: USER }) })
+    })
+    return seen
+  }
+
+  for (const days of [3, -3]) {
+    test(`Uhr ${days} Tage verstellt: höchstens eine Auffrischung, keine Endlosschleife`, async ({ page }) => {
+      await fakeServer(page)
+      const seen = await tokens(page, 'fresh')
+      await openGuest(page)
+      await syncDefault(page)
+      await page.evaluate(() => {
+        const s = JSON.parse(localStorage.getItem('kydon.auth')!)
+        localStorage.setItem('kydon.auth', JSON.stringify({ ...s, expires_at: Math.floor(Date.now() / 1000) + 3600 }))
+      })
+      await shiftClock(page, days)
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(6000)
+      expect(seen.length).toBe(1)
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(4000)
+      expect(seen.length, 'auch nach dem nächsten Start nicht').toBe(1)
+      await expect(page.getByTestId('sync-attention')).toHaveCount(0)
+      // Uhr wieder richtig: einmal auffrischen, dann Ruhe.
+      await page.evaluate(() => sessionStorage.setItem('__uhr', '0'))
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(5000)
+      expect(seen.length).toBe(2)
+    })
+  }
+
+  test('der Dienst hat die Sitzung beendet: Hinweis, Bestand bleibt, App bleibt offen', async ({ page }) => {
+    await fakeServer(page)
+    await tokens(page, 'revoked')
+    await openGuest(page)
+    await syncDefault(page)
+    await page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('kydon.auth')!)
+      localStorage.setItem('kydon.auth', JSON.stringify({ ...s, expires_at: Math.floor(Date.now() / 1000) - 10 }))
+    })
+    const store = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
+    for (let i = 0; i < 2; i++) {
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await expect(page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'signedOut', { timeout: 10_000 })
+    }
+    expect(await page.evaluate(() => localStorage.getItem('kydon.auth')), 'die Sitzung ist weg').toBeNull()
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes)).toEqual(JSON.parse(store!).athletes)
+    // Neu anmelden führt zum Tor und ist kein Hinweis mehr.
+    await page.getByRole('button', { name: 'Neu anmelden' }).click()
+    await expect(page.getByRole('tab', { name: 'Anmelden' })).toBeVisible({ timeout: 10_000 })
+    expect(await page.evaluate(() => localStorage.getItem('kydon.auth.lost'))).toBeNull()
+  })
+})
+
 test.describe('Konto Pflicht', () => {
   test('ein Gerätekonto ohne Anmeldung kommt nicht herein', async ({ page }) => {
     await openGuest(page)
@@ -165,6 +244,6 @@ test.describe('Konto Pflicht', () => {
     // Ohne Dienst kein Konto nur auf dem Gerät, sondern eine Meldung.
     expect(code).not.toMatch(/if \(!isSupabaseConfigured\(\)\) \{\s*onDone\(/)
     const app = readFileSync('src/App.tsx', 'utf8')
-    expect(app).toContain('if (!account || !hasStoredSession())')
+    expect(app).toContain('if (!account || !(hasStoredSession() || sessionLost()))')
   })
 })

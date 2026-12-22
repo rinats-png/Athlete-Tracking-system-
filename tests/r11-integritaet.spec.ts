@@ -401,7 +401,8 @@ test.describe('Gerätespeicher', () => {
     // Den Bestand verändern, dann die Datei zurückspielen.
     await page.evaluate((k) => {
       const d = JSON.parse(localStorage.getItem(k) as string)
-      d.athletes[0].results = []
+      // Nicht alle: eine Demo ohne Ergebnis baut sich beim Laden neu auf.
+      d.athletes[0].results = d.athletes[0].results.slice(0, 1)
       localStorage.setItem(k, JSON.stringify(d))
     }, DATA)
     await page.reload({ waitUntil: 'domcontentloaded' })

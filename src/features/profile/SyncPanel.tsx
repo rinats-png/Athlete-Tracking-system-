@@ -9,6 +9,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
 import { countPending, onSyncStateChange, readConflicts, readSyncState, resolveConflict, syncOnce, type SyncReport } from '@/lib/supabase/sync'
 import type { Choice, Conflict } from '@/domain/syncMerge'
+import { UnsentCopies } from './UnsentCopies'
 import { ConflictList } from './ConflictList'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
 
@@ -126,6 +127,7 @@ export function SyncPanel() {
       <PanelHeader title={t('sync.title')} subtitle={t('sync.hint')} />
       <div className="space-y-3 px-4 py-4 text-[13px] leading-relaxed">
         {signedIn === false && <p className="text-ink-secondary">{t('sync.signedOut')}</p>}
+        <UnsentCopies />
 
         {!enabled ? (
           <>

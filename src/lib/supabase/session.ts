@@ -1,24 +1,113 @@
 /**
- * Liegt auf diesem Gerät eine Anmeldung?
+ * Die Anmeldung auf diesem Gerät: ob eine da ist, und die Ablage dafür.
  *
  * Geprüft wird nur, OB eine Sitzung gespeichert ist — nicht, ob sie noch
  * gilt. Das geht ohne Netz und ohne den Supabase-Client zu laden: in der
  * Halle ohne Empfang muss die App starten. Ob die Sitzung noch gilt, merkt
  * der Abgleich (Grund `not_signed_in`) und bittet dann um eine neue Anmeldung.
- *
- * Der Schlüssel ist der `storageKey` aus `client.ts`.
  */
-const AUTH_KEY = 'kydon.auth'
+export const AUTH_KEY = 'kydon.auth'
+/** Der Dienst hat die Sitzung beendet, nicht der Mensch. */
+const LOST_KEY = 'kydon.auth.lost'
+const LOST_EVENT = 'kydon:session-lost'
+
+interface StoredSession {
+  access_token?: unknown
+  refresh_token?: unknown
+  expires_at?: unknown
+  expires_in?: unknown
+}
+
+const parse = (raw: string | null): StoredSession | null => {
+  try {
+    const value = raw == null ? null : (JSON.parse(raw) as unknown)
+    return value && typeof value === 'object' ? (value as StoredSession) : null
+  } catch {
+    return null
+  }
+}
 
 export function hasStoredSession(): boolean {
   try {
-    const raw = localStorage.getItem(AUTH_KEY)
-    if (!raw) return false
-    const parsed = JSON.parse(raw) as { access_token?: unknown; refresh_token?: unknown } | null
-    return typeof parsed?.access_token === 'string' || typeof parsed?.refresh_token === 'string'
+    const session = parse(localStorage.getItem(AUTH_KEY))
+    return typeof session?.access_token === 'string' || typeof session?.refresh_token === 'string'
   } catch {
     return false
   }
+}
+
+/**
+ * Hat der Dienst die Sitzung beendet (widerrufen, abgelaufen)? Dann läuft die
+ * App weiter und bittet um eine neue Anmeldung — sie sperrt niemanden mitten
+ * am Testtag aus.
+ */
+export function sessionLost(): boolean {
+  try {
+    return localStorage.getItem(LOST_KEY) != null && !hasStoredSession()
+  } catch {
+    return false
+  }
+}
+
+export function onSessionLost(listener: () => void): () => void {
+  window.addEventListener(LOST_EVENT, listener)
+  return () => window.removeEventListener(LOST_EVENT, listener)
+}
+
+let leaving = false
+
+/** Ab hier beendet der Mensch die Sitzung selbst: kein Hinweis «neu anmelden». */
+export function leaveSession(): void {
+  leaving = true
+  try {
+    localStorage.removeItem(LOST_KEY)
+  } catch {
+    /* Ohne Speicher gibt es keine Marke. */
+  }
+}
+
+/** Kleiner Spielraum für Rundung und Laufzeit der Antwort. */
+const SLACK_S = 60
+
+/**
+ * Ablage der Sitzung für den Supabase-Client.
+ *
+ * DER ABLAUF ZÄHLT IN DER ZEIT DIESES GERÄTS. Der Dienst nennt ihn in seiner
+ * Zeit (`expires_at`); verglichen wird er mit der Geräteuhr. Geht sie mehr als
+ * eine Stunde vor, war jede frische Sitzung sofort abgelaufen, und die App
+ * holte ohne Ende neue. Darum: Ablauf = jetzt auf diesem Gerät + Laufzeit.
+ * Wird die Uhr danach zurückgestellt, läge der Ablauf zu weit in der Zukunft;
+ * eine längere Restlaufzeit als die ganze Laufzeit gilt deshalb als abgelaufen.
+ */
+export const sessionStorageAdapter = {
+  getItem(key: string): string | null {
+    const raw = localStorage.getItem(key)
+    if (key !== AUTH_KEY) return raw
+    const session = parse(raw)
+    if (typeof session?.expires_at !== 'number' || typeof session.expires_in !== 'number') return raw
+    const now = Math.floor(Date.now() / 1000)
+    return session.expires_at - now > session.expires_in + SLACK_S ? JSON.stringify({ ...session, expires_at: now - 1 }) : raw
+  },
+  setItem(key: string, value: string): void {
+    if (key !== AUTH_KEY) return localStorage.setItem(key, value)
+    leaving = false
+    localStorage.removeItem(LOST_KEY)
+    const session = parse(value)
+    const fresh = session != null && session.access_token !== parse(localStorage.getItem(key))?.access_token
+    const local = fresh && typeof session.expires_in === 'number' ? JSON.stringify({ ...session, expires_at: Math.floor(Date.now() / 1000) + session.expires_in }) : value
+    localStorage.setItem(key, local)
+  },
+  removeItem(key: string): void {
+    const lost = key === AUTH_KEY && !leaving && hasStoredSession()
+    localStorage.removeItem(key)
+    if (!lost) return
+    try {
+      localStorage.setItem(LOST_KEY, new Date().toISOString())
+    } catch {
+      /* Dann fehlt nur der Hinweis nach dem nächsten Start. */
+    }
+    window.dispatchEvent(new Event(LOST_EVENT))
+  },
 }
 
 /** Der Nutzer aus der gespeicherten Sitzung — ohne Netz, ungeprüft. */

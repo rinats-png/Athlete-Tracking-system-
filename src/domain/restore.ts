@@ -1,6 +1,7 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
-import { ATHLETE_FIELDS, LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, signatureOf, valueOf, withList, type Entry, type FieldArea, type ListArea } from './syncRecords'
+import { emptyAthlete } from '@/lib/store/schema'
+import { ATHLETE_FIELDS, LIST_AREAS, entriesOf, fieldsOf, hashOf, isFieldArea, listOf, markKey, twinKey, valueOf, withList, type Entry, type FieldArea, type ListArea } from './syncRecords'
 
 /**
  * Eine Sicherung zurückspielen — ergänzend, mit Vorschau, rücknehmbar.
@@ -63,6 +64,13 @@ function combined(area: RestoreArea, mine: Entry, backup: Entry): Entry {
   return differs ? { ...valueOf(area, fields, mine), ...(area === 'diary' || area === 'biometrics' || area === 'trainingBlocks' ? { id: mine.id } : {}) } : mine
 }
 
+/** Ein Athlet ohne jede Angabe. Ein ausgefülltes Profil allein ist schon eine: es kommt aus der Sicherung zurück. */
+function isEmpty(a: StoredAthlete): boolean {
+  if (!isBlankPlaceholder(a)) return false
+  const blank = fieldsOf('profile', emptyAthlete(a.id).profile as unknown as Entry)
+  return [...fieldsOf('profile', a.profile as unknown as Entry)].every(([key, value]) => KEPT.profile.has(key) || hashOf(value) === hashOf(blank.get(key)))
+}
+
 export function planRestore(
   current: StoredData,
   backup: StoredData,
@@ -92,8 +100,9 @@ export function planRestore(
   }
 
   for (const theirs of backup.athletes) {
-    if (isBlankPlaceholder(theirs)) continue
-    const mine = known.get(theirs.id)
+    if (isEmpty(theirs)) continue
+    // Trägt die Sicherung nur ein Profil, ersetzt sie keinen Einstiegsstand: verglichen wird Angabe für Angabe.
+    const mine = known.get(theirs.id) ?? (isBlankPlaceholder(theirs) ? current.athletes.find((a) => a.id === theirs.id) : undefined)
     if (!mine) {
       const gone = goneTop.has(`person/${theirs.id}`) || options.deletedAthletes?.has(theirs.id) === true
       compare(theirs.id, 'person', theirs.id, undefined, theirs as unknown as Entry, gone)
@@ -105,10 +114,10 @@ export function planRestore(
     for (const area of LIST_AREAS) {
       const own = entriesOf(mine, area)
       const days = area === 'diary' ? new Map([...own.values()].map((e) => [e.day, e])) : null
-      const twins = TWINS.has(area) ? new Map([...own.values()].map((e) => [signatureOf(e), e])) : null
+      const twins = TWINS.has(area) ? new Map([...own.values()].map((e) => [twinKey(e), e])) : null
       for (const [id, entry] of entriesOf(theirs, area)) {
         const same = own.get(id) ?? days?.get(entry.day)
-        const twin = same ? undefined : twins?.get(signatureOf(entry))
+        const twin = same ? undefined : twins?.get(twinKey(entry))
         if (twin) items.push({ key: restoreKey(mine.id, area, id), athleteId: mine.id, area, id, state: 'same', mine: twin, backup: entry, result: twin })
         else compare(mine.id, area, same ? String(area === 'biometrics' ? same.measuredOn : same.id) : id, same, entry, gone.has(`${area}/${id}`))
       }

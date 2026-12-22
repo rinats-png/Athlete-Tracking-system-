@@ -2255,7 +2255,8 @@
     "unreadable": "Part of the data in your account could not be read and is missing on this device. It is unchanged there; everything else is synced.",
     "newerVersion": "Your account holds data from a newer KYDON version. It stays untouched. Update the app to see it here.",
     "plans": "Two training plans are running at once. Both are kept — choose which one continues.",
-    "openPlans": "Open plans"
+    "openPlans": "Open plans",
+    "unsent": "Some entries had not been synced when the data on this device changed. They are saved on this device."
   },
   "quickStart": {
     "title": "Go now — no plan needed",

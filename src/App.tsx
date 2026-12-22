@@ -52,7 +52,7 @@ import { AuthScreen } from '@/features/auth/AuthScreen'
 import { RecoveryScreen } from '@/features/auth/RecoveryScreen'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { readAccount, type Account } from '@/features/auth/account'
-import { hasStoredSession } from '@/lib/supabase/session'
+import { hasStoredSession, sessionLost } from '@/lib/supabase/session'
 import { BillingProvider } from '@/features/billing/BillingProvider'
 import { Gate } from '@/features/billing/Gate'
 
@@ -313,8 +313,9 @@ export default function App() {
   }
 
   // 1. Das Tor. Ohne Konto kommt niemand weiter — auch kein Gerätekonto
-  // ohne Anmeldung beim Dienst.
-  if (!account || !hasStoredSession()) {
+  // ohne Anmeldung beim Dienst. Hat der Dienst eine Sitzung beendet, bleibt
+  // die App offen und bittet um eine neue Anmeldung (SyncAttentionNotice).
+  if (!account || !(hasStoredSession() || sessionLost())) {
     return <AuthScreen onSignedIn={signedIn} />
   }
 

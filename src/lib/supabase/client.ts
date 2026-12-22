@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { AUTH_KEY, sessionStorageAdapter } from './session'
 
 /**
  * Zugang zum Supabase-Projekt — optional, nie Voraussetzung.
@@ -116,7 +117,8 @@ export function getSupabase(): Promise<SupabaseClient | null> {
           autoRefreshToken: true,
           // Der Anmeldezustand gehört in denselben Speicher wie der Bestand:
           // ein Gerät, ein Ort.
-          storageKey: 'kydon.auth',
+          storageKey: AUTH_KEY,
+          storage: sessionStorageAdapter,
         },
       })
       return client

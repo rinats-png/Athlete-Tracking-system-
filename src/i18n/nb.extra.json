@@ -4706,7 +4706,14 @@
       "offline_other": "Frakoblet: {{count}} endringer venter på denne enheten",
       "conflicts_one": "Én oppføring trenger din avgjørelse",
       "conflicts_other": "{{count}} oppføringer trenger din avgjørelse"
-    }
+    },
+    "unsent_one": "{{date}} byttet denne enheten til andre data. Én oppføring var ennå ikke synkronisert. Den finnes bare her: Lagre den som fil, så kan den importeres i de tidligere dataene.",
+    "unsent_other": "{{date}} byttet denne enheten til andre data. {{count}} oppføringer var ennå ikke synkronisert. De finnes bare her: Lagre dem som fil, så kan de importeres i de tidligere dataene.",
+    "unsentSave": "Lagre som fil",
+    "unsentDrop": "Forkast",
+    "unsentAsk": "Vil du virkelig forkaste? Det kan ikke angres.",
+    "unsentDropNow": "Forkast for godt",
+    "unsentFailed": "Den lagrede kopien kunne ikke leses."
   },
   "sensitiveConsent": {
     "title": "Synkroniser helserelaterte opplysninger",

@@ -2255,7 +2255,8 @@
     "unreadable": "Ein Teil deiner Daten im Konto liess sich nicht lesen und fehlt auf diesem Gerät. Er liegt dort unverändert; alles Übrige ist abgeglichen.",
     "newerVersion": "Im Konto liegen Daten aus einer neueren KYDON-Version. Sie bleiben unberührt. Aktualisiere die App, damit sie hier erscheinen.",
     "plans": "Zwei Trainingspläne laufen gleichzeitig. Beide sind erhalten — wähle, welcher weiterläuft.",
-    "openPlans": "Zu den Plänen"
+    "openPlans": "Zu den Plänen",
+    "unsent": "Beim Wechsel des Bestands waren Einträge noch nicht übertragen. Sie sind auf diesem Gerät gesichert."
   },
   "quickStart": {
     "title": "Sofort los — ohne Plan",

@@ -288,7 +288,10 @@ export function seriesRow(server: FakeServer, payload: { id: string; day: string
   return { owner_id: USER, athlete_id: athleteId, kind, entry_id: payload.id, day: payload.day, payload, device_id: 'fremd', schema_version: CURRENT_SCHEMA_VERSION, updated_at: server.now(), deleted_at: null }
 }
 
-export const withResult = (a: StoredAthlete, id: string): Partial<StoredAthlete> => ({ results: [...a.results, { ...filledStore().athletes[0].results[0], id }] })
+/** Eine zweite, unabhängig erfasste Messung: eigener Erfassungszeitpunkt. Sonst gälte sie beim Zusammenführen als Doppel. */
+export const withResult = (a: StoredAthlete, id: string): Partial<StoredAthlete> => ({
+  results: [...a.results, { ...filledStore().athletes[0].results[0], id, createdAt: new Date(Date.parse(AT) + Number(id.replace(/\D/g, '') || 1) * 1000).toISOString() }],
+})
 
 /** Den Bestand auf dem Gerät ändern, wie es eine Handlung in der App täte. */
 export async function changeHere(page: Page, patch: (a: StoredAthlete) => Partial<StoredAthlete>) {

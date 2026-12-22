@@ -4706,7 +4706,14 @@
       "offline_other": "Offline: {{count}} ändringar väntar på den här enheten",
       "conflicts_one": "En post behöver ditt beslut",
       "conflicts_other": "{{count}} poster behöver ditt beslut"
-    }
+    },
+    "unsent_one": "Den {{date}} bytte den här enheten till andra data. En post var ännu inte synkroniserad. Den finns bara här: spara den som fil, så kan den importeras i de tidigare uppgifterna.",
+    "unsent_other": "Den {{date}} bytte den här enheten till andra data. {{count}} poster var ännu inte synkroniserade. De finns bara här: spara dem som fil, så kan de importeras i de tidigare uppgifterna.",
+    "unsentSave": "Spara som fil",
+    "unsentDrop": "Kasta",
+    "unsentAsk": "Vill du verkligen kasta? Det går inte att ångra.",
+    "unsentDropNow": "Kasta för gott",
+    "unsentFailed": "Den sparade kopian gick inte att läsa."
   },
   "sensitiveConsent": {
     "title": "Synka hälsorelaterade uppgifter",

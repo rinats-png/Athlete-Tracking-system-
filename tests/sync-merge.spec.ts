@@ -102,6 +102,14 @@ test.describe('Dokument: drei Stände', () => {
     expect(ids(a.server.results)).toEqual(['x1'])
   })
 
+  test('gleicher Wert zu verschiedenen Zeitpunkten: zwei Messungen, beide bleiben', () => {
+    const later = { ...result('x2'), createdAt: '2026-12-01T10:05:00.000Z' }
+    const m = mergeDocuments(one({ results: [result('x1')] }), one({ results: [later] }), {})
+    expect(ids(m.local.results).sort()).toEqual(['x1', 'x2'])
+    expect(ids(m.server.results).sort()).toEqual(['x1', 'x2'])
+    expect(m.local.deletions).toEqual([])
+  })
+
   test('zwei Gewichte am selben Tag sind ein Konflikt am Tag, kein stiller Verlust', () => {
     const m = mergeDocuments(one({ biometrics: [weight('a', 80)] }), one({ biometrics: [weight('b', 81)] }), {})
     expect(m.local.biometrics.map((b) => b.bodyWeightKg)).toEqual([80])

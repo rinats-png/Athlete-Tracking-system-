@@ -1,6 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { meansSignedOut } from './authError'
-import { storedUser } from './session'
+import { leaveSession, storedUser } from './session'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
 import { trackEvent } from '@/lib/analytics'
 import { clearBillingState } from '@/lib/billing'
@@ -182,6 +182,7 @@ export async function signOut(): Promise<void> {
   trackEvent('logout')
   clearBillingState()
   clearCoachStatus()
+  leaveSession()
   const supabase = await getSupabase()
   await supabase?.auth.signOut()
 }

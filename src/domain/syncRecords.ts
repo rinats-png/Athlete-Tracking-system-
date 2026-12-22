@@ -121,6 +121,14 @@ export function signatureOf(entry: Entry): string {
   return hashOf(strip(entry))
 }
 
+/**
+ * Technisches Doppel: gleicher Inhalt UND gleicher Erfassungszeitpunkt. Gleiche
+ * Werte zu verschiedenen Zeitpunkten sind zwei Einträge und bleiben beide: ein
+ * sichtbares Doppel lässt sich löschen, ein still verworfener Eintrag nicht
+ * zurückholen.
+ */
+export const twinKey = (entry: Entry): string => `${String(entry.createdAt ?? '')}|${signatureOf(entry)}`
+
 // --- Felder ------------------------------------------------------------------
 
 /** Bereiche, die Feld für Feld zusammengeführt werden statt als Ganzes. */

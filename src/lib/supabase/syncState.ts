@@ -155,8 +155,10 @@ export function readSyncOwner(): string | null {
 /** Fingerabdruck des Kontos, zu dem der Bestand gehört — für Exportdateien, ohne die Kennung zu verraten. */
 export function ownerPrint(): string | null {
   const owner = readSyncOwner()
-  return owner && fingerprint(`kydon-owner:${owner}`)
+  return owner && printOf(owner)
 }
+
+export const printOf = (userId: string): string => fingerprint(`kydon-owner:${userId}`)
 
 export function writeSyncOwner(userId: string): void {
   try {
