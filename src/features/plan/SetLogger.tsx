@@ -130,7 +130,6 @@ const focusFields = (fields: SetField[]): SetField[] => {
 }
 
 const LEGACY_FIELDS: SetField[] = ['weightKg', 'reps', 'rir']
-/** Pause, wenn der Plan keine nennt (freies Training): änderbar mit ±15 s. */
 
 const loggable = (p: Part) => p.type === 'library_exercise' || p.type === 'strength' || p.type === 'exercise'
 const plannedSets = (p: Part) => (p.type === 'library_exercise' || p.type === 'strength' || p.type === 'exercise' ? (p.sets ?? 1) : 1)

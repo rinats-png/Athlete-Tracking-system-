@@ -2018,7 +2018,7 @@
       "largestShare": "Largest share of time: {{station}} — a description, not yet a finding.",
       "share": "{{pct}} % of total time",
       "vsMedian": "your median {{median}}, {{delta}} %",
-      "method": "The median comes from your earlier simulations. A verdict is given from four earlier simulations: by then it is known how much a station varies for you from one time to the next (× 1.96·√2, at least 3 %)."
+      "method": "The median comes from your earlier simulations. A verdict is given from four earlier simulations: by then it is known how much a station varies for you from one time to the next (× 1.96·√2, at least 3 %). This threshold is a choice made by the app."
     },
     "combat": {
       "title": "Combat sports rounds",
@@ -4019,20 +4019,19 @@
   "file": {
     "export": "Export plan",
     "import": "Import plan from file",
-    "importNote": "A KYDON plan file (JSON). The app never takes dose or evidence from the file: sessions with a known rule are rebuilt from the rule registry, everything else becomes own sessions. Import only works when no block is active.",
-    "report": "{{fromRules}} sessions from rules, {{own}} own sessions, of which {{unknownRules}} with an unknown or not permitted rule, {{skipped}} skipped.",
+    "importNote": "A KYDON plan file (JSON). The app never takes evidence or review status from the file: rule sessions come from the rule registry, library sessions are checked against the library on this device, everything else becomes own sessions. Import only works when no block is active.",
+    "report": "{{fromRules}} sessions from rules, {{fromLibrary}} from the library, {{own}} own sessions, of which {{unknownRules}} with an unknown or not permitted rule, {{skipped}} skipped.",
     "err": {
       "too_big": "The file is too large.",
       "not_json": "The file is not valid JSON.",
-      "not_a_plan": "The file is not a KYDON plan."
+      "not_a_plan": "The file is not a KYDON plan.",
+      "newer": "This plan comes from a newer version of the app. Update the app and try again.",
+      "library": "This plan is based on a library plan that this version of the app does not have. Update the app and try again.",
+      "unreviewed": "This plan contains library content that has not been reviewed yet or was changed. This version of the app does not take it over."
     },
     "loss": {
       "intro": "This cannot be done without loss, so nothing is exported, saved or assigned. The plan contains:",
-      "conditioning": "endurance and conditioning parts",
-      "dose": "time, distance or text targets instead of reps",
-      "restRpe": "rest times, RPE targets or exercise notes",
-      "parts": "blocks the file cannot carry",
-      "limits": "too many exercises, names that are too long or open set counts"
+      "limits": "too many or too large sessions"
     }
   },
   "hr": {
@@ -4411,7 +4410,8 @@
       "So": "Sun"
     },
     "retest": "Retest at the end",
-    "errorNote": "Measurement error (no cited source yet; until then no \"better/worse\" verdict):",
+    "errorNote": "What can distort the result:",
+    "noTypicalError": "There is no sourced measurement error for this test.",
     "rules": "Rules behind the plan",
     "rulesNote": "Every dose must stay within these method rules – also after every adjustment. All rules are still awaiting expert review.",
     "cutoff": "Stop when",

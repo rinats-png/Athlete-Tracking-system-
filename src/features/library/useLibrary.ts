@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PLAN_IDS, loadExercises, loadExerciseText, loadLibraryTable, loadPlanWeeks, loadProgramIndex } from '@/data/library'
 import type { ExerciseText, LibraryExercise, PlanWeek, ProgramIndex } from '@/domain/libraryTypes'
+import type { ImportLibrary } from '@/domain/planLibraryMatch'
 import { mapExercise, mapExerciseText, mapPlanWeeks, mapProgramIndex, translator } from '@/domain/libraryI18n'
 import { toAppLocale } from '@/i18n/locales'
 
@@ -97,6 +98,13 @@ export function useAllPlanWeeks(enabled = true): Record<string, PlanWeek[]> | nu
     }
   }, [enabled, lang])
   return all
+}
+
+/** Ein Plan mit Index und Übungen in der Sprache der Oberfläche, zum Prüfen einer Plandatei; `null`, wenn es ihn nicht gibt. */
+export async function libraryForImport(lang: string, planId: string): Promise<ImportLibrary | null> {
+  const [index, exercises, weeks] = await Promise.all([indexIn(lang), exercisesIn(lang), weeksIn(lang, planId)])
+  const plan = index.plans.find((p) => p.plan_id === planId)
+  return plan && weeks ? { plan, weeks, index, exercises } : null
 }
 
 /** Texte einer Übung; `undefined` beim Laden, `null` wenn es keine gibt. */

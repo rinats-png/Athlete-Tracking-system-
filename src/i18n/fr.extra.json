@@ -2018,7 +2018,7 @@
       "largestShare": "Plus grande part du temps : {{station}} — une description, pas encore un constat.",
       "share": "{{pct}} % du temps total",
       "vsMedian": "ta médiane {{median}}, {{delta}} %",
-      "method": "La médiane provient de tes simulations antérieures. Un verdict n'est donné qu'à partir de quatre simulations antérieures : on sait alors à quel point une station varie chez toi d'une fois à l'autre (× 1,96·√2, au moins 3 %)."
+      "method": "La médiane provient de tes simulations antérieures. Un verdict n'est donné qu'à partir de quatre simulations antérieures : on sait alors à quel point une station varie chez toi d'une fois à l'autre (× 1,96·√2, au moins 3 %). Ce seuil est un choix de l’app."
     },
     "combat": {
       "title": "Reprises de sports de combat",
@@ -4019,20 +4019,19 @@
   "file": {
     "export": "Exporter le plan",
     "import": "Importer un plan depuis un fichier",
-    "importNote": "Un fichier de plan KYDON (JSON). L’app ne reprend jamais dose ni preuves du fichier : les séances à règle connue sont reconstruites depuis le registre, le reste devient séances perso. L’import n’est possible que sans bloc actif.",
-    "report": "{{fromRules}} séances issues de règles, {{own}} séances perso, dont {{unknownRules}} avec une règle inconnue ou non autorisée, {{skipped}} ignorées.",
+    "importNote": "Un fichier de plan KYDON (JSON). L’app ne reprend jamais du fichier les preuves ni l’état de relecture : les séances à règle viennent du registre, les séances de la bibliothèque sont comparées à la bibliothèque de cet appareil, le reste devient séances perso. L’import n’est possible que sans bloc actif.",
+    "report": "{{fromRules}} séances issues de règles, {{fromLibrary}} de la bibliothèque, {{own}} séances perso, dont {{unknownRules}} avec une règle inconnue ou non autorisée, {{skipped}} ignorées.",
     "err": {
       "too_big": "Le fichier est trop volumineux.",
       "not_json": "Le fichier n’est pas un JSON valide.",
-      "not_a_plan": "Le fichier n’est pas un plan KYDON."
+      "not_a_plan": "Le fichier n’est pas un plan KYDON.",
+      "newer": "Ce plan vient d’une version plus récente de l’app. Mettez l’app à jour puis réessayez.",
+      "library": "Ce plan s’appuie sur un plan de la bibliothèque absent de cette version de l’app. Mettez l’app à jour puis réessayez.",
+      "unreviewed": "Ce plan contient du contenu de bibliothèque pas encore relu ou modifié. Cette version de l’app ne le reprend pas."
     },
     "loss": {
       "intro": "Impossible sans perte : rien n'est exporté, enregistré ni attribué. Le plan contient :",
-      "conditioning": "des parties d’endurance et de conditionnement",
-      "dose": "des consignes de temps, de distance ou de texte au lieu de répétitions",
-      "restRpe": "des temps de repos, des consignes RPE ou des notes d’exercice",
-      "parts": "des blocs que le fichier ne peut pas contenir",
-      "limits": "trop d’exercices, des noms trop longs ou un nombre de séries ouvert"
+      "limits": "des séances trop nombreuses ou trop grandes"
     }
   },
   "hr": {
@@ -4411,7 +4410,8 @@
       "So": "Dim"
     },
     "retest": "Retest à la fin",
-    "errorNote": "Erreur de mesure (pas encore de source citée ; d'ici là, pas de verdict « mieux/moins bien ») :",
+    "errorNote": "Ce qui peut fausser le résultat :",
+    "noTypicalError": "Il n’existe pas d’erreur de mesure sourcée pour ce test.",
     "rules": "Règles derrière le plan",
     "rulesNote": "Chaque dosage doit rester dans ces règles – aussi après chaque ajustement. Toutes les règles attendent encore une relecture.",
     "cutoff": "Arrêt",

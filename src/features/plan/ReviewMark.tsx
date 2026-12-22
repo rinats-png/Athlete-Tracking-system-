@@ -13,12 +13,12 @@ import { cn } from '@/lib/utils'
  * Vorgabe aus `planReview.ts`: ungeprüft.
  */
 export function useReviewState(
-  block: Pick<StoredTrainingBlock, 'sessions' | 'libraryPlanId'> | null,
+  block: Pick<StoredTrainingBlock, 'sessions' | 'libraryPlanId' | 'libraryVersion'> | null,
   session?: Pick<StoredPlannedSession, 'kind' | 'ruleId'> | null,
 ): ReviewState | null {
   // Regelregister, Bibliotheksindex und -prüfung werden nachgeladen: «Heute»
   // liegt im Startpaket, sie nicht (Grenze 1100 KB, tests/loading.spec.ts).
-  const [deps, setDeps] = useState<{ rules: readonly EvidenceRule[]; planReviewed: typeof import('@/domain/library').planReviewed; index: ProgramIndex | null } | null>(null)
+  const [deps, setDeps] = useState<{ rules: readonly EvidenceRule[]; libraryBlockReviewed: typeof import('@/domain/library').libraryBlockReviewed; index: ProgramIndex | null } | null>(null)
   const needsIndex = block?.libraryPlanId != null
   useEffect(() => {
     if (!block) return
@@ -28,7 +28,7 @@ export function useReviewState(
       import('@/domain/library'),
       needsIndex ? import('@/data/library').then((m) => m.loadProgramIndex()) : Promise.resolve(null),
     ]).then(([r, l, index]) => {
-      if (live) setDeps({ rules: r.TRAINING_RULES, planReviewed: l.planReviewed, index })
+      if (live) setDeps({ rules: r.TRAINING_RULES, libraryBlockReviewed: l.libraryBlockReviewed, index })
     })
     return () => {
       live = false
@@ -38,7 +38,7 @@ export function useReviewState(
   const index = deps.index
   const libraryReviewed = (planId: string) => {
     const plan = index?.plans.find((p) => p.plan_id === planId)
-    return plan && index ? deps.planReviewed(plan, index.methodRules) : false
+    return plan && index ? deps.libraryBlockReviewed(plan, block.libraryVersion, index.methodRules) : false
   }
   return session
     ? sessionReviewState(session, deps.rules, block.libraryPlanId, libraryReviewed)
@@ -75,7 +75,7 @@ export function ReviewChip({
   onImage,
   testId,
 }: {
-  block: Pick<StoredTrainingBlock, 'sessions' | 'libraryPlanId'> | null
+  block: Pick<StoredTrainingBlock, 'sessions' | 'libraryPlanId' | 'libraryVersion'> | null
   session?: Pick<StoredPlannedSession, 'kind' | 'ruleId'> | null
   onImage?: boolean
   testId?: string

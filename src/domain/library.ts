@@ -296,6 +296,15 @@ export function planReviewed(plan: PlanHead, rules: MethodRule[]): boolean {
 }
 
 /**
+ * Prüfstand eines übernommenen Blocks: Die Prüfung gilt für eine Fassung des
+ * Plans. Trägt der Block eine andere (ältere Fassung, oder beim Import
+ * abweichend: Kennzeichen «~», `domain/planFile.ts`), ist er ungeprüft.
+ */
+export function libraryBlockReviewed(plan: PlanHead, libraryVersion: string | null, rules: MethodRule[]): boolean {
+  return libraryVersion === plan.version && planReviewed(plan, rules)
+}
+
+/**
  * Darf ein Bibliotheksplan in diesem Bau gezeigt und übernommen werden?
  * Vorschau: jeder (als ungeprüft gekennzeichnet). Ohne Vorschauschalter
  * (`live`): nur geprüfte Pläne — dieselbe Regel wie `ruleUsable` für das

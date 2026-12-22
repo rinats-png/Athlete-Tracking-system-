@@ -10,7 +10,8 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { libraryPlanUsable, librarySession } from '@/domain/library'
-import { canStartCustom, customSession, freeDiaryKind, MAX_FREE_EXERCISES, type FreePick } from '@/domain/freeSession'
+import { diaryKindOfSession } from '@/domain/activeWorkout'
+import { canStartCustom, customSession, MAX_FREE_EXERCISES, wholeRepsInput, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { AREA_IMAGES, exerciseThumbImage, goalImage, sessionImage } from '@/data/visuals'
@@ -200,7 +201,7 @@ export function FreeBuildScreen() {
                   <span className="readout w-14 text-center text-[13px]" data-testid={`free-sets-${i}`}>{t('free.setsN', { n: p.sets })}</span>
                   <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(20, p.sets + 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Plus size={14} aria-hidden /></button>
                 </span>
-                <input value={p.reps ?? ''} maxLength={20} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: e.target.value || null })} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
+                <input value={p.reps ?? ''} maxLength={p.exerciseId ? 20 : 3} inputMode={p.exerciseId ? undefined : 'numeric'} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: (p.exerciseId ? e.target.value : wholeRepsInput(e.target.value)) || null })} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
                 {p.exerciseId && (
                   <select value={p.restS ?? ''} aria-label={t('free.rest')} onChange={(e) => update(i, { restS: e.target.value === '' ? null : Number(e.target.value) })} data-testid={`free-rest-${i}`} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[16px]">
                     <option value="">{t('free.restDefault')}</option>
@@ -250,7 +251,7 @@ export function FreePlayerScreen() {
     if (rpe == null || durationMin == null || minutesProblem) return
     const today = localDay()
     const summary = summarizeSession(log.sets, workouts, catalogKeyOf)
-    logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: freeDiaryKind(session, new Map((exercises ?? []).map((e) => [e.id, e]))), sets: log.sets })
+    logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOfSession(session), sets: log.sets })
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }
     navigate('/plan/fertig', { state })

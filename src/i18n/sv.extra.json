@@ -2018,7 +2018,7 @@
       "largestShare": "Största tidsandel: {{station}} — en beskrivning, ännu inget fynd.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen kommer från dina tidigare simuleringar. En bedömning ges från fyra tidigare simuleringar: då är det känt hur mycket en station varierar för dig från gång till gång (× 1,96·√2, minst 3 %)."
+      "method": "Medianen kommer från dina tidigare simuleringar. En bedömning ges från fyra tidigare simuleringar: då är det känt hur mycket en station varierar för dig från gång till gång (× 1,96·√2, minst 3 %). Den här tröskeln är appens eget val."
     },
     "combat": {
       "title": "Kampsportsronder",
@@ -4019,20 +4019,19 @@
   "file": {
     "export": "Exportera plan",
     "import": "Importera plan från fil",
-    "importNote": "En KYDON-planfil (JSON). Appen tar aldrig dos eller evidens från filen: pass med känd regel byggs om från regelregistret, allt annat blir egna pass. Import går bara när inget block är aktivt.",
-    "report": "{{fromRules}} pass från regler, {{own}} egna pass, varav {{unknownRules}} med okänd eller otillåten regel, {{skipped}} överhoppade.",
+    "importNote": "En KYDON-planfil (JSON). Appen tar aldrig evidens eller granskningsstatus från filen: regelpass kommer från regelregistret, bibliotekspass jämförs med biblioteket på den här enheten, allt annat blir egna pass. Import går bara när inget block är aktivt.",
+    "report": "{{fromRules}} pass från regler, {{fromLibrary}} från biblioteket, {{own}} egna pass, varav {{unknownRules}} med okänd eller otillåten regel, {{skipped}} överhoppade.",
     "err": {
       "too_big": "Filen är för stor.",
       "not_json": "Filen är inte giltig JSON.",
-      "not_a_plan": "Filen är inte en KYDON-plan."
+      "not_a_plan": "Filen är inte en KYDON-plan.",
+      "newer": "Planen kommer från en nyare version av appen. Uppdatera appen och försök igen.",
+      "library": "Planen bygger på en biblioteksplan som den här versionen av appen inte har. Uppdatera appen och försök igen.",
+      "unreviewed": "Planen innehåller biblioteksinnehåll som inte är fackgranskat än eller har ändrats. Den här versionen av appen tar inte över den."
     },
     "loss": {
       "intro": "Det går inte utan förluster, så inget exporteras, sparas eller tilldelas. Planen innehåller:",
-      "conditioning": "uthållighets- och konditionsdelar",
-      "dose": "tids-, distans- eller textmål i stället för repetitioner",
-      "restRpe": "vilotider, RPE-mål eller övningsanteckningar",
-      "parts": "block som filen inte kan innehålla",
-      "limits": "för många övningar, för långa namn eller öppet antal set"
+      "limits": "för många eller för stora pass"
     }
   },
   "hr": {
@@ -4411,7 +4410,8 @@
       "So": "Sön"
     },
     "retest": "Omtest i slutet",
-    "errorNote": "Mätfel (ännu utan källa; till dess ingen bedömning \"bättre/sämre\"):",
+    "errorNote": "Detta kan snedvrida resultatet:",
+    "noTypicalError": "Det finns inget belagt mätfel för det här testet.",
     "rules": "Regler bakom planen",
     "rulesNote": "Varje dos måste ligga inom dessa metodregler – även efter varje justering. Alla regler väntar ännu på fackgranskning.",
     "cutoff": "Avbryt när",

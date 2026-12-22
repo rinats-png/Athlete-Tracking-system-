@@ -71,22 +71,16 @@ export function customSession(id: string, title: string, picks: FreePick[]): Sto
   }
 }
 
+/** Eingabefeld einer eigenen Übung: nur eine Zahl 1–100 bleibt stehen, nichts geht beim Start still verloren. */
+export function wholeRepsInput(text: string): string {
+  const digits = text.replace(/\D/g, '').replace(/^0+/, '').slice(0, 3)
+  return Number(digits) > 100 ? '100' : digits
+}
+
 /** Eigene Übungen kennen nur ganze Wiederholungen (1..100); sonst frei. */
 function wholeReps(text: string | null): number | null {
   const n = text && /^\s*\d+\s*$/.test(text) ? Number(text) : 0
   return n >= 1 && n <= 100 ? n : null
-}
-
-/**
- * Tagebuch-Art einer freien Einheit: Ausdauer nur, wenn JEDE Übung ein
- * Ausdauergerät ist (zyklisch und nach Zeit, z. B. Rudern, Ski, Rad).
- */
-export function freeDiaryKind(session: StoredPlannedSession, byId: ReadonlyMap<string, { patterns: readonly string[]; parameters: readonly string[] }>): 'strength' | 'endurance' {
-  const endurance = session.blocks.length > 0 && session.blocks.every((b) => {
-    const e = b.type === 'library_exercise' ? byId.get(b.exerciseId) : undefined
-    return !!e && e.patterns.includes('CONDITIONING_CYCLIC_MIXED') && e.parameters.includes('duration_s')
-  })
-  return endurance ? 'endurance' : 'strength'
 }
 
 /** Ob eine Einheit sich führen lässt: Name und mindestens eine Übung. */

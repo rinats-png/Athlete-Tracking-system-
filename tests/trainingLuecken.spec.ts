@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise } from '../src/domain/libraryTypes'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
-import { applyAdjustment, revertible, revertLast, SESSION_PART } from '../src/domain/adaptation'
-import { customSession, freeDiaryKind } from '../src/domain/freeSession'
+import { applyAdjustment, canRevert, revertLast, SESSION_PART } from '../src/domain/adaptation'
+import { customSession, wholeRepsInput } from '../src/domain/freeSession'
+import { diaryKindOfSession } from '../src/domain/activeWorkout'
 import { createOwnBlock } from '../src/domain/trainingBlock'
 import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 
@@ -30,14 +31,20 @@ test('T12: ein zweites «Rückgängig» wendet die Anpassung nicht wieder an', (
   expect(back1.sessions[0].plannedDurationMin).toBe(44)
   const back2 = revertLast(back1, { id: 'r2', now: NOW })
   expect(back2.sessions[0].plannedDurationMin).toBe(40)
-  expect(revertible(back2)).toBeNull()
+  expect(canRevert(back2)).toBe(false)
   expect(revertLast(back2, { id: 'r3', now: NOW })).toBe(back2)
 })
 
-test('T13: nur reine Ausdauergeräte ergeben eine Ausdauereinheit', () => {
-  expect(freeDiaryKind(customSession('a', 'Rudern', [pick(ROWER)]), byId)).toBe('endurance')
-  expect(freeDiaryKind(customSession('b', 'Gemischt', [pick(ROWER), pick(SQUAT)]), byId)).toBe('strength')
-  expect(freeDiaryKind(customSession('c', 'Kraft', [pick(SQUAT)]), byId)).toBe('strength')
+test('T13: nur Ergometer ergeben eine Ausdauereinheit, Katalogeinheiten behalten ihre Absicht', () => {
+  expect(diaryKindOfSession(customSession('a', 'Rudern', [pick(ROWER)]))).toBe('endurance')
+  expect(diaryKindOfSession(customSession('b', 'Gemischt', [pick(ROWER), pick(SQUAT)]))).toBe('strength')
+  expect(diaryKindOfSession(customSession('c', 'Kraft', [pick(SQUAT)]))).toBe('strength')
+  // Eine Katalogeinheit mit Ausdauerteil bleibt nach ihrer Absicht Ausdauer.
+  expect(diaryKindOfSession({ kind: 'library', primaryIntent: 'AEROBIC_BASE', blocks: [{ type: 'library_conditioning' }] })).toBe('endurance')
+})
+
+test('eigene Übung: das Feld behält nur Zahlen von 1 bis 100', () => {
+  expect([wholeRepsInput('30 s'), wholeRepsInput('150'), wholeRepsInput('0'), wholeRepsInput('abc')]).toEqual(['30', '100', '', ''])
 })
 
 test('F1/F3: Pause je Übung und eigene Übung landen in der freien Einheit', () => {

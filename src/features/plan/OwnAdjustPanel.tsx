@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { applyAdjustment, INTENT_STEPS, reviewFeedback, revertible, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
+import { applyAdjustment, INTENT_STEPS, reviewFeedback, canRevert, revertLast, SESSION_PART, type IntentPct } from '@/domain/adaptation'
 import { cleanBounds, ownPositions, proposeOwnAdjustment, type OwnBounds, type OwnField } from '@/domain/ownAdaptation'
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -138,7 +138,9 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
                 <li key={a.id}>{t('adapt.historyRow', { from: a.fromVersion, to: a.toVersion, pct: a.intentPct > 0 ? `+${a.intentPct}` : a.intentPct, n: a.changes.length, date: a.at.slice(0, 10) })}</li>
               ))}
             </ul>
-            <button type="button" onClick={() => saveTrainingBlock(revertLast(block, { id: newId(), now: new Date().toISOString() }))} data-testid="own-adjust-revert" disabled={!revertible(block)} className="mt-1 min-h-11 text-[13px] text-accent-text underline underline-offset-2 disabled:opacity-45">{t('adapt.revert')}</button>
+            {canRevert(block) && (
+              <button type="button" onClick={() => saveTrainingBlock(revertLast(block, { now: new Date().toISOString() }))} data-testid="own-adjust-revert" className="mt-1 min-h-11 text-[13px] text-accent-text underline underline-offset-2">{t('adapt.revert')}</button>
+            )}
           </div>
         )}
       </div>

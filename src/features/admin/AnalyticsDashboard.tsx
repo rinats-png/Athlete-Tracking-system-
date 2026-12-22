@@ -23,6 +23,7 @@ import {
 } from '@/lib/supabase/analyticsAdmin'
 import { AdminBroadcast, AdminRelease } from './AdminBroadcast'
 import { cn } from '@/lib/utils'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
  * Nutzungsstatistik — nur für info@kydon.app.
@@ -244,7 +245,7 @@ function PagesPanel({ pages }: { pages: PageRow[] }) {
   return (
     <Panel>
       <PanelHeader title="Was die Leute hält" subtitle="Je Seite: Aufrufe, Verweildauer, und wie oft sie die letzte Seite vor dem Gehen war" />
-      <div className="overflow-x-auto px-4 py-3">
+      <ScrollRegion label="Was die Leute hält" className="px-4 py-3">
         {pages.length === 0 ? (
           <p className="text-[13px] text-ink-muted">Noch keine Seitenaufrufe im Zeitraum.</p>
         ) : (
@@ -271,7 +272,7 @@ function PagesPanel({ pages }: { pages: PageRow[] }) {
             </tbody>
           </table>
         )}
-      </div>
+      </ScrollRegion>
     </Panel>
   )
 }
@@ -408,7 +409,7 @@ function LogPanel({ range }: { range: Range }) {
   return (
     <Panel data-testid="event-log">
       <PanelHeader title="Ereignisprotokoll" subtitle="Die jüngsten Ereignisse, seitenweise" />
-      <div className="overflow-x-auto px-4 py-3">
+      <ScrollRegion label="Ereignisprotokoll" className="px-4 py-3">
         {rows.length === 0 && !loading ? (
           <p className="text-[13px] text-ink-muted">Noch keine Ereignisse im Zeitraum.</p>
         ) : (
@@ -440,7 +441,7 @@ function LogPanel({ range }: { range: Range }) {
             {loading ? 'Lädt …' : 'Ältere laden'}
           </Button>
         )}
-      </div>
+      </ScrollRegion>
     </Panel>
   )
 }

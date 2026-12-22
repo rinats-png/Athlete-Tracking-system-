@@ -193,10 +193,15 @@ test.describe('Acht Sprachen (X01)', () => {
     const wahl = page.getByTestId('language-select')
     await wahl.scrollIntoViewIfNeeded()
     const profilName: Record<string, string> = { en: 'Profile', fr: 'Profil', es: 'Perfil', nl: 'Profiel', da: 'Profil', nb: 'Profil', sv: 'Profil' }
+    // Ab lg ist der Eintrag ausgeblendet (Kopfzeile mit Bereichen) und hat keinen zugänglichen
+    // Namen; dort wird seine übersetzte Beschriftung geprüft.
+    const breit = (page.viewportSize()?.width ?? 0) >= 1024
+    const heisst = async (name: string) =>
+      breit ? expect(profileEntry(page)).toHaveAttribute('aria-label', name) : expect(profileEntry(page)).toHaveAccessibleName(name)
     for (const [code, name] of Object.entries(profilName)) {
       await wahl.selectOption(code)
       await expect(page.locator('html')).toHaveAttribute('lang', new RegExp(`^${code}`))
-      await expect(profileEntry(page)).toHaveAccessibleName(name)
+      await heisst(name)
     }
     // Eine Sprache bleibt nach dem Neuladen.
     await wahl.selectOption('en')
@@ -207,6 +212,6 @@ test.describe('Acht Sprachen (X01)', () => {
     expect((await bestand(page)).athletes[0].results).toHaveLength(1)
     await page.getByTestId('language-select').selectOption('de')
     await expect(page.locator('html')).toHaveAttribute('lang', /^de/)
-    await expect(profileEntry(page)).toHaveAccessibleName('Profil')
+    await heisst('Profil')
   })
 })
