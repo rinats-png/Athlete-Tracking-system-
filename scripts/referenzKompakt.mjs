@@ -30,3 +30,20 @@ export function kompakteEintraege(eintraege) {
   })
   return { konstanten: konstanten.join('\n'), zeilen: zeilen.join('\n') }
 }
+
+/** Lange Texte, die mindestens dreimal vorkommen, stehen einmal als `T0`, `T1` … im Kopf. */
+export function textKonstanten(inhalt) {
+  const TEXT = /"(?:[^"\\\n]|\\.){40,}"/g
+  const anzahl = new Map()
+  for (const t of inhalt.match(TEXT) ?? []) anzahl.set(t, (anzahl.get(t) ?? 0) + 1)
+  const namen = new Map()
+  const ersetzt = inhalt.replace(TEXT, (t) => {
+    if (anzahl.get(t) < 3) return t
+    if (!namen.has(t)) namen.set(t, `T${namen.size}`)
+    return namen.get(t)
+  })
+  if (namen.size === 0) return inhalt
+  const kopf = [...namen].map(([t, n]) => `const ${n} = ${t}`).join('\n')
+  const nachImport = /^import type .*$/m
+  return ersetzt.replace(nachImport, (zeile) => `${zeile}\n\n${kopf}`)
+}

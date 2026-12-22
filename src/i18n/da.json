@@ -110,72 +110,6 @@
     "speed": "Hurtighed",
     "conditioning": "Conditioning"
   },
-  "radar": {
-    "title": "Præstationsprofil",
-    "subtitle": "Seks akser, {{mode}}",
-    "modePersonalBest": "mod personlig rekord",
-    "modePopulation": "mod referencedata",
-    "personalBest": "Personlig rekord",
-    "population": "Reference",
-    "current": "Aktuel",
-    "previous": "Forrige",
-    "referenceMedian": "Median (P50)",
-    "noData": "Ikke testet endnu",
-    "axisUnitPersonalBest": "% af personlig rekord",
-    "axisUnitPopulation": "Percentil",
-    "emptyTitle": "Ingen profil endnu",
-    "emptyBody": "Gennemfør mindst én test pr. akse for at opbygge profilen.",
-    "coverage": "{{count}} af {{total}} akser dækket",
-    "modeHintPersonalBest": "100 = dit hidtil bedste resultat på denne akse. Viser formen i forhold til dig selv.",
-    "modeHintPopulation": "Percentil i forhold til den nævnte sammenligningsgruppe.",
-    "hatchMeaning": "Skraveret: ikke dækket",
-    "mixedBasis": "Akserne sammenlignes med forskellige grupper. Sammenlign kun akser, der står på samme linje.",
-    "otherBasisTests": "Indgår ikke i akseværdien, fordi de er vurderet mod en anden gruppe – tests: {{count}}.",
-    "noneRated": "Ingen akse har endnu en reference, derfor er der intet radardiagram.",
-    "noneRatedPersonal": "Ingen akse er endnu målt to gange, derfor er der intet radardiagram.",
-    "measuredUnrated": "Målt, men uden reference: {{count}}",
-    "measuredOnce": "Kun målt én gang: {{count}}"
-  },
-  "dashboard": {
-    "greeting": "Præstationsprofil",
-    "lastAssessment": "Seneste testrunde",
-    "nextDue": "Næste testrunde forfalder",
-    "testsLogged": "Registrerede tests",
-    "strongest": "Stærkeste akse",
-    "weakest": "Største gab",
-    "biometrics": "Biometri",
-    "bodyWeight": "Kropsvægt",
-    "height": "Højde",
-    "restingHr": "Hvilepuls",
-    "maxHr": "Makspuls",
-    "age": "Alder",
-    "years": "år",
-    "recentTests": "Seneste resultater",
-    "trend": "Tendens",
-    "breakdown": "Akserne i detaljer",
-    "demoNotice": "Demodata — ingen session forbundet endnu.",
-    "testCount_one": "{{count}} test",
-    "testCount_other": "{{count}} tests",
-    "retestHint": "Anbefalet interval: 4 måneder",
-    "keyData": "Nøgletal",
-    "strongestIs": "Stærkeste akse: {{dimension}}",
-    "anonymousAthlete": "Atlet",
-    "emptyTitle": "Ingen målinger endnu",
-    "emptyBody": "Gennemfør din første test, så begynder din præstationsprofil at tage form. Relativ styrke og percentiler kræver desuden køn, fødselsdato og kropsvægt i din profil.",
-    "completeProfile": "Udfyld profil",
-    "overall": "Samlet præstation",
-    "overallNote": "Konfidens {{confidence}} %",
-    "primaryLimiter": "Primær begrænsning",
-    "noLimiter": "Ingen akse ligger tydeligt bagud",
-    "biggestChange": "Største ændring",
-    "assessmentStatus": "Testrunde i gang",
-    "plannedAhead": "foreslået",
-    "sportScores": "Sportsspecifikke samlescorer",
-    "sportScoresHint": "Dannet af flere tests. Komponenterne er målt; måden de kombineres på er en definition fastsat af denne app.",
-    "scoreBasis": "fra {{tests}}",
-    "noSportTitle": "Vælg din sport",
-    "noSportHint": "KYDON foreslår derefter præcis de tests, der måles for din disciplin."
-  },
   "table": {
     "dimension": "Akse",
     "score": "Score",
@@ -259,14 +193,6 @@
     "legalTerms": "Brugsbetingelser",
     "legalPrivacy": "Privatlivspolitik",
     "legalImprint": "Kolofon"
-  },
-  "body": {
-    "figureLabel": "Kropsvisning med fremhævede præstationsdimensioner",
-    "index": "Kydon-indeks",
-    "detail_population_one": "Fra {{count}} test, sammenlignet med trænede voksne af din alder og dit køn.",
-    "detail_population_other": "Fra {{count}} tests, sammenlignet med trænede voksne af din alder og dit køn.",
-    "detail_personalBest_one": "Fra {{count}} test, målt mod din personlige rekord.",
-    "detail_personalBest_other": "Fra {{count}} tests, målt mod din personlige rekord."
   },
   "storage": {
     "blocked": "Enhedens lager er fuldt eller utilgængeligt (privat tilstand). Nye indtastninger er ikke sikkert gemt — eksportér dine data nu.",
@@ -679,41 +605,6 @@
     "submaximal": "RPE under 8: ikke ført til maksimum",
     "estimatedFromManyReps": "1RM estimeret fra mange gentagelser — større spredning"
   },
-  "insights": {
-    "findings": "Bemærkelsesværdige akser",
-    "findingsHint": "Akser tydeligt over eller under dine øvrige.",
-    "noFindings": "Ingen akse ligger tydeligt over eller under de andre. Dette udsagn kræver mindst tre belagte akser — med to er den ene altid den svageste.",
-    "findingsMethod": "Hver akse sammenlignes med gennemsnittet af de øvrige, ikke med det samlede gennemsnit: ellers trækker en svag akse sin egen reference ned. Den nævnes her fra et gab på 10 point. Umålte akser vises ikke — en manglende måling er ikke en svag præstation.",
-    "limiterGap": "ligger {{gap}} point under dine øvrige akser",
-    "strengthGap": "ligger {{gap}} point over dine øvrige akser",
-    "basedOn_one": "{{count}} måling",
-    "basedOn_other": "{{count}} målinger",
-    "evidence": {
-      "strong": "godt belagt",
-      "moderate": "delvist belagt",
-      "weak": "svagt belagt — kun én måling indtil videre"
-    },
-    "nextAssessment": "Næste session",
-    "nextNone": "Når en testrunde er afsluttet, vises et forslag her.",
-    "overdue": "forfalden",
-    "nextBasis": {
-      "last_assessment": "{{days}} dage efter din seneste afsluttede testrunde. Intervallet er en standard i denne app, ikke en forskrift fra litteraturen: det er valgt, så en ændring større end målespredningen kan opstå mellem to sessioner.",
-      "last_result": "{{days}} dage efter din seneste måling — der er ingen afsluttet testrunde endnu.",
-      "none": "Intet grundlag for et forslag endnu.",
-      "planned": "Fastsat af dig."
-    },
-    "recommendations": "Hvad der gør profilen mere sigende",
-    "recommendationsHint": "Sorteret efter værdi for profilens udsagnskraft, ikke efter træningsmæssig betydning.",
-    "noRecommendations": "Intet udestående — profilen er komplet, aktuel og belagt mere end én gang.",
-    "recommendation": {
-      "add_profile_data": "Tilføj køn og fødselsdato. Uden begge er der ingen sammenligning med en reference, kun med dig selv.",
-      "measure_missing_axis": "{{dimension}} er ikke målt. Så længe denne akse mangler, er profilen et fragment.",
-      "retest_stale": "Den seneste måling er {{days}} dage gammel. Den beskriver ikke nødvendigvis længere, hvor du står i dag.",
-      "deepen_axis": "{{dimension}} hviler på en enkelt måling. En anden værdi viser, om den første var reglen eller undtagelsen.",
-      "improve_data_quality": "{{count}} af {{total}} målinger læses kun med forbehold — som regel mangler kropsvægt, eller testen blev ikke ført til maksimum.",
-      "address_limiter": "{{dimension}} ligger {{gap}} point under dine øvrige akser, baseret på {{measurements}} målinger. KYDON måler og sætter i kontekst; hvad du udleder til din træning, er op til dig eller din træner."
-    }
-  },
   "charts": {
     "unavailable": "Grafen kunne ikke indlæses. Værdierne findes fuldt ud i tabelvisningen.",
     "gapHint": "Skraveret: periode uden måling"
@@ -738,33 +629,6 @@
     "notValidated": "Eksperimentel reference — ikke afstemt mod en publiceret normstikprøve.",
     "method": "Metode",
     "sampleUnknown": "stikprøve ikke indsamlet"
-  },
-  "readiness": {
-    "title": "Selvvurdering",
-    "optional": "Valgfri — kan springes over.",
-    "notRecorded": "Ikke registreret",
-    "record": "Registrer",
-    "sleepDuration": "Søvnlængde",
-    "sleepHint": "Som 7:30 eller som 7,5 — begge forstås.",
-    "sleepInvalid": "Brug venligst timer:minutter (7:30) eller et decimaltal (7,5).",
-    "sleepQuality": "Søvnkvalitet",
-    "fatigue": "Træthed",
-    "stress": "Stress",
-    "soreness": "Ømhed",
-    "motivation": "Motivation",
-    "scale": {
-      "sleepQuality": "1 = meget dårlig, 10 = meget god",
-      "fatigue": "1 = udhvilet, 10 = helt udkørt",
-      "stress": "1 = afslappet, 10 = stærkt belastet",
-      "soreness": "1 = ingen, 10 = kraftig",
-      "motivation": "1 = ingen, 10 = meget høj"
-    },
-    "score": "Parathed",
-    "basis": "{{answered}} af {{total}} spørgsmål besvaret",
-    "noAnswers": "Intet spørgsmål besvaret endnu.",
-    "save": "Anvend",
-    "skip": "Spring over",
-    "disclaimer": "Alle indtastninger er selvvurderinger på én dag, ikke målinger. Parathed er det uvægtede gennemsnit af de besvarede spørgsmål — en vægtning kunne ikke begrundes. KYDON udleder hverken træningsfrigivelse eller helbredsvurdering af dette."
   },
   "context": {
     "title": "Betingelser",
@@ -828,20 +692,6 @@
       "runningEconomy": "Løbeøkonomi"
     }
   },
-  "flags": {
-    "personal_best": "Ny personlig rekord",
-    "personal_best_change": "Ny personlig rekord — tidligere {{previous}}, {{changePercent}} %",
-    "significant_improvement": "Markant fremgang: {{changePercent}} %",
-    "significant_regression": "Markant tilbagegang: {{changePercent}} %",
-    "insufficient_data": "Første måling i denne test",
-    "submaximal_effort": "Ikke ført til maksimum (RPE {{rpe}})",
-    "missing_context": "Detaljer ufuldstændige",
-    "outlier": "Usædvanlig værdi — kontrollér venligst målingen",
-    "efficiency_gain": "{{changePercent}} % mere ydelse ved {{rpeDelta}} point lavere oplevet anstrengelse",
-    "threshold": "En ændring regnes først som markant, når den er større end din egen målespredning i denne test (1,96 · √2 × typisk afvigelse). Det kræver mindst fire målinger; før da meldes intet som forbedring eller forværring. Denne tærskel er appens eget valg.",
-    "regressionTitle": "Største tilbagegang",
-    "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus."
-  },
   "notes": {
     "title": "Noter",
     "hint": "Fritekst om denne person. Analyseres ikke af appen.",
@@ -864,169 +714,6 @@
       "athlete": "Atlet",
       "data": "Data",
       "focus": "Fokus"
-    }
-  },
-  "gate": {
-    "step": "Trin 1 af 1",
-    "title": "Hvilken sport?",
-    "body": "KYDON foreslår derefter præcis de test, der måles for denne disciplin — med protokol og begrundelse. Du kan til enhver tid ændre det.",
-    "noMatch": "Ingen sport fundet for “{{query}}”. Vælg “Generel testrunde” nedenfor — sporten kan tilføjes senere.",
-    "general": "Generel testrunde",
-    "generalHint": "Uden sport: ét batteri på tværs af alle seks akser. Kan altid ændres i testområdet."
-  },
-  "onboarding": {
-    "stepOf": "Trin {{step}} af {{total}}",
-    "next": "Næste",
-    "back": "Tilbage",
-    "skip": "Spring over",
-    "finish": "Opret diagnostikprofil",
-    "toOverview": "Til oversigten",
-    "allTests": "Se alle tests",
-    "profile": {
-      "title": "Din profil",
-      "body": "Alder, køn og kropsdata afgør, hvilke referencegrupper dine værdier sammenlignes med. Oplysningerne tilhører dig og kan altid ændres.",
-      "required": "Påkrævet",
-      "optional": "Valgfri",
-      "weight": "Kropsvægt",
-      "ageClass": "Aldersklasse",
-      "age": "Alder",
-      "years": "år",
-      "trainingYears": "Træningsår",
-      "sessionsPerWeek": "Pas om ugen",
-      "level": "Erfaringsniveau",
-      "levelNone": "Ikke angivet",
-      "missing": "Mangler stadig: {{fields}}",
-      "birthDateWhy": "Uden fødselsdato passer ingen aldersklasse — og næsten enhver reference er inddelt efter alder.",
-      "weightWhy": "Vægt er nødvendig til relativ styrke og til tests, hvis metrik er relativ til kropsmassen."
-    },
-    "sport": {
-      "title": "Din hovedsport",
-      "body": "Den afgør, hvilke test der foreslås først, og hvilke atletgrupper du sammenlignes med. Flere sportsgrene kan du tilføje senere i profilen.",
-      "search": "Søg sport",
-      "searchPlaceholder": "Søg — fx judo, marathon, brandmand",
-      "noMatch": "Ingen sport fundet for \"{{query}}\". \"Generel fitness\" passer til alt, der ikke er på listen.",
-      "selected": "Valgt: {{name}}",
-      "main": "Hovedsport",
-      "more": "Yderligere sportsgrene",
-      "change": "Skift"
-    },
-    "additional": {
-      "title": "Yderligere sportsgrene",
-      "body": "Valgfrit. Hver yderligere sport får sine egne tests, referencer og profil — oversigten følger hovedsporten.",
-      "count": "{{count}} valgt",
-      "none": "Ingen yderligere sport"
-    },
-    "goal": {
-      "title": "Dit mål",
-      "body": "Valgfrit. Målet vægter det næste testforslag — ikke andet. Det ændrer ingen måling og ingen reference.",
-      "options": {
-        "general_performance": "Generel præstationsfremgang",
-        "competition": "Konkurrenceforberedelse",
-        "diagnostics": "Præstationsdiagnostik",
-        "elite": "Elite / landsholdsniveau",
-        "hyrox": "HYROX-mål",
-        "fitness": "Forbedre fitness",
-        "orientation": "Bare finde ud af, hvor jeg står"
-      }
-    },
-    "existing": {
-      "title": "Eksisterende værdier",
-      "body": "Valgfrit. Har du resultater fra tidligere tests, kan du indtaste dem her — de går direkte ind i din profil med dagens dato.",
-      "none": "Der er ingen tests med en enkelt værdi for dette valg.",
-      "hint": "Kun tests med én målt værdi. Alt andet kan registreres senere med den fulde protokol.",
-      "fromTable": "Fra et regneark",
-      "byHand": "Indtast manuelt",
-      "csvFound": "{{count}} værdier genkendt. De importeres, når du fortsætter.",
-      "csvNone": "Ingen værdier blev genkendt i denne fil. Profilen rummer den fulde import, hvor du selv tildeler kolonnerne."
-    },
-    "result": {
-      "eyebrow": "Din diagnostikprofil",
-      "title": "Din {{sport}}-diagnostik",
-      "titleGeneral": "Din diagnostik",
-      "found": "{{count}} relevante tests fundet",
-      "start": "Anbefalet at starte med",
-      "further": "Yderligere relevante tests",
-      "reasons": {
-        "core": "bærer profilen",
-        "reference": "reference tilgængelig",
-        "field": "intet laboratorium nødvendigt",
-        "not_measured": "ikke målt endnu",
-        "universal": "på tværs af sportsgrene"
-      },
-      "body": "Du bestemmer, om du følger anbefalingen eller ser på alle tests. Udvalget tilpasser sig, så snart de første resultater er inde."
-    },
-    "intro": {
-      "title": "Hvad KYDON er",
-      "body": "Før du indtaster noget: hvad denne app gør, og hvad den udtrykkeligt ikke gør.",
-      "points": {
-        "measures": "Den måler din præstation med tests, der følger en fast protokol — så samme test betyder det samme om et år.",
-        "compares": "Den placerer dine værdier i navngivne referencegrupper, med kilde og datakvalitet på hver sammenligning. Hvor der ikke findes en kildebelagt reference, siger den det i stedet for at opfinde et tal.",
-        "plan": "KYDON måler, hvor du står. Derfra kan der komme en træningsplan, men kun ud fra dokumenterede regler med kilde og kontrolstatus. Hver blok slutter med en ny måling. Du eller din træner bestemmer.",
-        "notMedical": "Den er ikke medicinsk diagnostik. Ingen diagnoser, ingen behandlingsanbefalinger, ingen vurdering af sygdom.",
-        "data": "Dine data tilhører dig. De ligger først på din enhed, og måling virker også uden net. Med din konto sikkerhedskopieres de desuden automatisk på servere i EU. En træner ser kun det, du deler, og du kan trække enhver deling tilbage. Eksporten er altid komplet og gratis."
-      }
-    },
-    "person": {
-      "title": "Dine oplysninger",
-      "body": "Hver af disse afgør, hvilken gruppe du sammenlignes med. Uden dem kan en værdi gemmes, men ikke placeres — og at placere værdier er det, denne app er bygget til."
-    },
-    "equipment": {
-      "title": "Hvor tester du?",
-      "body": "Dette afgør, hvilke tests du faktisk kan udføre. Flere valg mulige — måler du både i klubben og i fitnesscentret, så vælg begge.",
-      "hint": "En tilnærmelse, ikke en kontrakt: i testkataloget kan du altid angive udstyret præcist. Vælger du intet, får du hele kataloget — et tomt filter skjuler intet."
-    },
-    "rhythm": {
-      "title": "Hvor ofte vil du måle?",
-      "body": "Intervallet afgør, hvornår en test igen regnes som forfalden. Det kan justeres pr. test.",
-      "interval": "Interval mellem to målinger",
-      "monthly": "4 uger",
-      "sixWeeks": "6 uger",
-      "quarterly": "3 måneder",
-      "halfYear": "6 måneder",
-      "remind": "Mind mig om det, når en test forfalder"
-    },
-    "athletes": {
-      "title": "Dine atleter",
-      "body": "Tilføj de personer, du træner. Navne er nok — køn, fødselsdato og sport udfylder du senere pr. atlet, når du har dem.",
-      "name": "Navn",
-      "add": "Tilføj",
-      "none": "Ingen tilføjet endnu. Du kan også gøre det senere i trænerområdet.",
-      "firstIsYou": "Den eksisterende første post bliver — du kan omdøbe eller arkivere den i trænerområdet.",
-      "hint": "Op til 10 atleter er inkluderet i trænerpakken. Hver atlet beholder sine egne data og sin egen eksport."
-    },
-    "plan": {
-      "coachBody": "Opsætningen er færdig. I trænerområdet ser du alle, du træner, på ét blik og kan teste en gruppe ved én station efter tur.",
-      "coachHint": "En atlet, du tilføjer, gennemgår ikke denne opsætning igen — det ville være et spørgeskema til den forkerte person.",
-      "startFirst": "Opret den første session",
-      "firstTitle": "Første testrunde",
-      "toCoach": "Til trænerområdet"
-    },
-    "way": {
-      "title": "Hvordan vil du starte?",
-      "body": "Vi spørger kun om tid og udstyr, når vi anbefaler noget.",
-      "options": {
-        "check": {
-          "label": "Fitnesstjek",
-          "hint": "Et generelt billede uden sportsgren."
-        },
-        "sport": {
-          "label": "Sportsdiagnostik",
-          "hint": "Test der passer til din sport."
-        },
-        "single": {
-          "label": "Enkelt test",
-          "hint": "Du vælger selv en test i kataloget."
-        }
-      }
-    },
-    "time": {
-      "label": "Hvor meget tid har du?",
-      "options": {
-        "15": "15 min",
-        "30": "30 min",
-        "60": "60 min+"
-      },
-      "hint": "Bestemmer, hvor mange test vi foreslår til start."
     }
   },
   "ageClass": {
@@ -1195,18 +882,6 @@
     "isAdditional": "Yderligere sport",
     "profileTitle": "Præstationsprofil {{sport}}"
   },
-  "battery": {
-    "eyebrow": "Testbatteri",
-    "progress": "{{done}} / {{total}} gennemført",
-    "done": "målt",
-    "open": "åben",
-    "start": "Start batteri",
-    "startHint": "Opretter en session med disse tests. Hver test startes enkeltvis; fremskridt bevares.",
-    "duration": "Anslået varighed: {{minutes}} min",
-    "notFound": "Dette batteri findes ikke.",
-    "doneWithin": "Et resultat fra de seneste {{days}} dage regnes som målt.",
-    "summary": "Efter gennemførelse opretter appen en samlet evaluering."
-  },
   "testCard": {
     "lastValue": "Seneste resultat",
     "noValue": "Ikke testet endnu",
@@ -1227,22 +902,6 @@
       "external": "Ekstern måling"
     }
   },
-  "analysisHome": {
-    "eyebrow": "Analyse",
-    "title": "Hvor er jeg stærk — og hvor er der potentiale?",
-    "intro": "Styrker, potentiale, den næste meningsfulde test og præstationsprofilen pr. sport. Den dybere evaluering — konfidens, balance, sessionssammenligning — ligger nedenfor.",
-    "recommendation": "Anbefaling",
-    "reasonLabel": "Begrundelse",
-    "profiles": "Præstationsprofil",
-    "profileNote": "Disse værdier er ikke originale målinger, men en normaliseret fremstilling (0–100). Måleværdien forbliver synlig i historikken.",
-    "benchmark": "Benchmarking",
-    "benchmarkHint": "Dit seneste resultat pr. test mod hver passende referencegruppe — aldersklasse, køn, sport, elite og, hvor det findes, den almene befolkning.",
-    "chooseTest": "Vælg test",
-    "noMeasured": "Så snart der findes et resultat, vises sammenligningen her.",
-    "community": "Community-benchmark",
-    "communityHint": "Anonymiseret sammenligning med andre brugere — ingen data endnu.",
-    "deepDive": "Dybere evaluering"
-  },
   "community": {
     "eyebrow": "Community",
     "title": "Anonymiseret benchmarking",
@@ -1255,65 +914,6 @@
     "principle1": "Intet feed, ingen likes, ingen flammer — en sammenligning, ikke andet.",
     "principle2": "Benchmarkdata håndteres adskilt fra dine data og deles kun efter samtykke.",
     "principle3": "En community-percentil erstatter ingen publiceret reference; begge står side om side, med oprindelse."
-  },
-  "historyHome": {
-    "eyebrow": "Historik",
-    "title": "Udvikling",
-    "intro": "Hver test over tid — absolut og, hvor det giver mening, i procent.",
-    "range": {
-      "1m": "1 måned",
-      "3m": "3 måneder",
-      "6m": "6 måneder",
-      "1y": "1 år",
-      "all": "Alle"
-    },
-    "development": "Udvikling",
-    "improved": "Forbedret",
-    "declined": "Forringet",
-    "stable": "Stabil",
-    "insufficient": "For få målinger endnu",
-    "first": "Første",
-    "latest": "Seneste",
-    "change": "Ændring",
-    "noneInRange": "Ingen måling i denne periode.",
-    "chooseTest": "Vælg test",
-    "values": "Mine værdier",
-    "valuesHint": "Alle resultater med filtre.",
-    "calendar": "Kalender",
-    "calendarHint": "Hvornår du testede, og hvad der forfalder.",
-    "reminders": "Påmindelser",
-    "remindersHint": "Forfaldne tests og gentagelsesintervaller.",
-    "emptyTitle": "Ingen historik endnu",
-    "emptyBody": "Så snart der findes resultater, vises udviklingen pr. test her.",
-    "observations": "Observationer",
-    "observationsHint": "Restitution, omgivelser, sensorer, krop — registreret, ikke vurderet.",
-    "withinNoise": "Ingen påvist ændring",
-    "noVerdict": "Intet udsagn",
-    "errorBasis": "Din målefejl: {{error}} %, påvist fra {{detect}} %",
-    "errorUnknown": "Målefejlen er endnu ukendt (fra 4 målinger) – derfor hverken bedre eller dårligere.",
-    "deviceOnly": "Kun målinger på denne enhed: {{device}}. Andre enheder måler anderledes og sammenlignes ikke.",
-    "otherProtocol": "Ikke i kurven, fordi der er målt anderledes (metode, protokol eller belastning): {{count}}. Kun målinger under samme betingelser sammenlignes."
-  },
-  "calendar": {
-    "eyebrow": "Historik",
-    "title": "Kalender",
-    "prev": "Forrige måned",
-    "next": "Næste måned",
-    "today": "I dag",
-    "legendResult": "resultat",
-    "legendDue": "forfalder",
-    "dayEmpty": "Ingen test på denne dag.",
-    "due": "Forfalder",
-    "results": "Resultater",
-    "weekdays": [
-      "Ma",
-      "Ti",
-      "On",
-      "To",
-      "Fr",
-      "Lø",
-      "Sø"
-    ]
   },
   "stages": {
     "up": "Et trin op",
@@ -1603,16 +1203,6 @@
       "coach": "Trænerområde",
       "own": "Egen profil"
     }
-  },
-  "editResult": {
-    "open": "Ret værdi",
-    "title": "Ret værdi",
-    "hint": "Til en tastefejl. Dato, betingelser, dokumentationsfoto og tilknytningen til sessionen bevares.",
-    "day": "Måledag",
-    "recalculates": "Afledte værdier genberegnes — inklusive kropsvægt og alder på måledagen. Loggen registrerer, at noget blev ændret her.",
-    "save": "Gem rettelse",
-    "cancel": "Annuller",
-    "saved": "Gemt."
   },
   "lever": {
     "title": "Afstand til kravet",
@@ -2368,5 +1958,15 @@
   "sheet": {
     "close": "Luk",
     "infoTitle": "Forklaring"
+  },
+  "editResult": {
+    "open": "Ret værdi",
+    "title": "Ret værdi",
+    "hint": "Til en tastefejl. Dato, betingelser, dokumentationsfoto og tilknytningen til sessionen bevares.",
+    "day": "Måledag",
+    "recalculates": "Afledte værdier genberegnes — inklusive kropsvægt og alder på måledagen. Loggen registrerer, at noget blev ændret her.",
+    "save": "Gem rettelse",
+    "cancel": "Annuller",
+    "saved": "Gemt."
   }
 }

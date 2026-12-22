@@ -15,6 +15,7 @@
  * Alle Lesungen stammen von einer KI; eine menschliche Fachprüfung fehlt.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
+import { kompakteEintraege, textKonstanten } from './referenzKompakt.mjs'
 import { kategorienAus } from '../src/data/referenceBase/kategorien.ts'
 import { GRUPPENTEXT } from '../src/data/referenceBase/texte.ts'
 
@@ -536,22 +537,24 @@ for (const e of eintraege) {
   gruppen.set(schluessel, [...(gruppen.get(schluessel) ?? []), e])
 }
 const innen = (objekt) => JSON.stringify(objekt).slice(1, -1)
-const zeilen = []
-let i = 0
-for (const liste of gruppen.values()) {
-  const { basis, quelle } = liste[0]
-  zeilen.push(`const G${i}: Gruppe = ${JSON.stringify(basis)}`, `const Q${i}: Quelle = ${JSON.stringify(quelle)}`)
-  i++
-}
+// Was mehrere Gruppen gemeinsam haben (Lizenz, Verfahren, Prüfvermerk), steht einmal.
+const kompakt = kompakteEintraege([...gruppen.values()].map((liste) => liste[0].basis))
+const basen = kompakt.zeilen.split('\n')
+const zeilen = [...gruppen.values()].flatMap((liste, i) => [
+  `const G${i}: Gruppe = ${basen[i].trim().slice(0, -1)}`,
+  `const Q${i}: Quelle = ${JSON.stringify(liste[0].quelle)}`,
+])
 const listen = [...gruppen.values()].flatMap((liste, g) =>
   liste.map(({ zeile: { fund, ...zeile } }) => `  { ...G${g}, ${innen(zeile)}, quelle: { ...Q${g}, ${innen(fund)} } },`),
 )
-const inhalt = `// Erzeugt von scripts/buildReferenceBaseForschung.mjs aus docs/forschung (Dossiertabelle und Zweitlesung).
+const inhalt = textKonstanten(`// Erzeugt von scripts/buildReferenceBaseForschung.mjs aus docs/forschung (Dossiertabelle und Zweitlesung).
 // Nicht von Hand ändern.
 import type { ReferenzEintrag } from './schema.ts'
 
 type Gruppe = Omit<ReferenzEintrag, 'id' | 'alter' | 'geschlecht' | 'n' | 'nUntergruppe' | 'statistik' | 'quelle'>
 type Quelle = Omit<ReferenzEintrag['quelle'], 'tabelle' | 'zeile' | 'spalte'>
+
+${kompakt.konstanten}
 
 ${zeilen.join('\n')}
 
@@ -560,7 +563,7 @@ export const FORSCHUNG_VERSION = '${VERSION}'
 export const FORSCHUNG_EINTRAEGE: ReferenzEintrag[] = [
 ${listen.join('\n')}
 ]
-`
+`)
 if (process.argv.includes('--pruefen')) {
   sicher(readFileSync(ziel, 'utf-8') === inhalt, 'forschung.generated.ts entspricht nicht den Lesungen (Skript ohne --pruefen ausführen)')
 } else writeFileSync(ziel, inhalt)
