@@ -1,6 +1,6 @@
 # Unabhängige Gegenprüfung der Referenzdatenbank
 
-Stand 22.12.2026, zweite Fassung. Geprüft: Leistungsdaten `fb36b36` und `53ba0d1`, Bewegung `63a431a`. KI-Prüfung durch eine Sitzung, die an keiner der beiden Rechnungen
+Stand 22.12.2026, dritte Fassung. Geprüft: Leistungsdaten `fb36b36` und `53ba0d1`, Bewegung `63a431a` und `ef9196e`. KI-Prüfung durch eine Sitzung, die an keiner der beiden Rechnungen
 beteiligt war. **Keine menschliche Fachprüfung, keine Freigabe.** Die Rechnungen beruhen auf neu geladenen Originaldateien und eigenen Skripten.
 Deren Skripte wurden nicht gelesen, ihre Werte erst nach der eigenen Rechnung verglichen. Rohdaten liegen ausserhalb des Repositorys.
 
@@ -26,9 +26,16 @@ Deren Skripte wurden nicht gelesen, ihre Werte erst nach der eigenen Rechnung ve
 | Sportstudierende Valencia, Männer, Rumpfstrecker | stimmt | **nur Orientierung** | unklar, welcher der zwei Versuche zählt; P25 unsicher (38 bis 60 s) |
 | Sportstudierende Valencia, Frauen (28) | Gruppengrösse stimmt | **verwerfen** | zu klein, richtig ohne Werte |
 | Sprunglandungen, Y-Balance | keine Werte veröffentlicht | Zurückhalten **richtig** | 10 bis 12 Personen je Gruppe bzw. falsche Spalte möglich |
-| Wartende Kampfsportgruppen (20 bis 29 Personen) | nicht am Original geprüft | offen | Entscheid des Betreibers; vier Gruppen (Judo, Ringen) tragen dort `direkt`, das sollte vor einem Einbau geprüft werden |
+| Judo Eliteschule: Griffkraft (23), CMJ (20) | gleich mit dem Original | `direkt` **bestätigt**, Anzeige wartet | unter 30 Personen; Griffkraft nur sitzend und dominante Hand |
+| Ringen Kroatien: CMJ (26 und 23) | gleich mit dem Original | `direkt` **bestätigt**, Anzeige wartet | nur optisches System; zusammengelegt 49 Personen, siehe unten |
+| BJJ Polen, fünf Tests (22 und 22) | gleich mit dem Original | als Variante **richtig**, Anzeige wartet | zusammengelegt 44 Personen, siehe unten |
+| Schulterbeweglichkeit Kadetten (32 Gruppen) | gleich mit dem PDF | **nur Orientierung** | die App hält Armstellung, aktiv oder passiv und Armdominanz nicht fest; Versuchszahl der Quelle unbekannt |
+| Y-Balance Kader: Eishockey und Volleyball Männer | gleich mit dem PDF | **haltbar** als Variante, Junioren, P25 bis P75 | die App muss dafür das Mittel beider Beine bilden |
+| Y-Balance Kader: Volleyball Frauen (70) | gleich mit dem PDF | **nur Orientierung** | Median unter 120 Personen |
+| Oberkörper-Y-Balance Handball (8 Gruppen) | gleich mit dem PDF | **nur Orientierung** | Mädchen und Jungen gemischt, Anteile wechseln je Alter |
+| Knie zur Wand, Basketball (8 Gruppen) | gleich mit Tab. 3 | Zurückhalten **richtig** | die Grösse in cm fehlt in der App |
 
-Kein geprüfter Wert ist `direkt` mit einem Test der App vergleichbar.
+Unter den eigenen Auswertungen ist kein Wert `direkt` vergleichbar, unter den publizierten nur die vier Gruppen aus Judo und Ringen.
 
 ## Befunde, nach Dringlichkeit
 
@@ -98,6 +105,56 @@ Der Einbau muss dieses Feld auswerten, sonst erscheinen Werte, die nach der Fest
 Blind nach `PLAN-BEWEGUNG.md` gerechnet, erst danach verglichen (der Plan nannte allerdings schon den Median des Rumpfstreckers): alle neun Perzentile gleich, Intervalle bis auf 2 s und 0,1 cm. Keine doppelte Zeile, BMI und
 Elastizitätsindex passen zu den Einzelwerten. Lizenz CC BY 4.0 in Archiv und Datenartikel, kein Vorbehalt im Beschreibungstext. Bei der Haltezeit enden 47 von 156 Werten auf 0, es wurde also teils gerundet.
 
+## Wartende Kampfsportgruppen
+
+Alle 14 Gruppen am Volltext geprüft: Mittel, SD, Personenzahl und Lizenz (CC BY 4.0) stimmen. Die vier `direkt` halten: Judo Griffkraft (sitzend, Ellbogen 90°, 3 s, bester aus 3),
+Judo CMJ und Ringen CMJ (Hände an der Hüfte, optisches System, bester aus 3).
+
+**Vorschlag: aufgeteilte Stichproben zusammenlegen.** BJJ (Versuchs- und Kontrollgruppe vor dem Training) und Ringen (mit und ohne Medaille) sind je eine Stichprobe, nur getrennt berichtet.
+Aus n, Mittel und SD folgt der Gesamtwert exakt. Gegenprobe an gedruckten Gesamtwerten: Alter der Ringer 17,75 ± 1,51 und Körpergewicht BJJ 78,33 ± 10,89, beides genau getroffen.
+
+| Test | Personen | Mittel ± SD, eigene Rechnung |
+|---|---|---|
+| Ringen, CMJ (cm) | 49 | 35,28 ± 6,00 |
+| BJJ, Griffkraft, Arm am Rumpf (kg) | 44 | 49,15 ± 9,84 |
+| BJJ, Bankdrücken 1RM (kg) | 44 | 88,45 ± 14,20 |
+| BJJ, Klimmzüge am Judogi (Wdh.) | 44 | 13,71 ± 4,91 |
+| BJJ, Halten am Judogi (s) | 44 | 40,64 ± 11,35 |
+| BJJ, Standweitsprung (cm) | 44 | 229,36 ± 11,95 |
+
+Damit lägen beide über 30. Die Anzeige müsste «aus zwei berichteten Gruppen zusammengerechnet» sagen. Beim Judo geht das nicht; Altersklassen wie bei Illinois dürfen nicht zusammengelegt werden.
+
+## Publizierte Beweglichkeit und Balance
+
+Die 43 Gruppen aus `ef9196e` gegen die PDF-Fassungen der Verlage gelesen, nicht nur stichprobenweise:
+
+- **Schulter (Vairo 2012):** 32 Gruppen, 192 Zahlen aus Tab. 3, 4 und 5, keine Abweichung. Lizenz CC BY 2.0. Die Perzentile liegen meist auf ganzen 5 Grad, es wurde also grob abgelesen.
+- **Handball (Bauer 2021):** 8 Gruppen, alle gleich, Geschlechteranteile richtig. Der Summenwert passt zu den drei Richtungen. Ab 16 Jahren ist die Streuung von zwei Richtungen
+  fast doppelt so gross wie zuvor, die des Summenwerts nicht. Das kann auf vertauschte Richtungen in den Originaldaten hindeuten. Den Summenwert berührt das nicht; Einzelrichtungen nicht verwenden.
+- **Kader (Cermak 2026):** 3 Gruppen, alle gleich. Die Einstufung als Variante ist richtig.
+- **Knie zur Wand (Adillón 2022, wartend):** 8 Gruppen gleich mit Tab. 3. Bei U16 weiblich widersprechen sich die Tabellen der Quelle (SD 2,09 gegen 2,90); 2,09 ist richtig, weil Tab. 4 damit rechnet.
+
+**Zu klären:** Alle 43 Gruppen tragen `hausvorschlag: keine`, obwohl Perzentile gefüllt sind. Wertet der Einbau das Feld streng aus, erscheint nichts; ignoriert er es, erscheint auch,
+was nicht soll. Für publizierte Werte braucht es eine eigene Angabe.
+
+## Stichprobe aus den Verzeichnissen
+
+15 zufällige Einträge aus 161 (fester Startwert 20261222):
+
+| Ergebnis | Einträge |
+|---|---|
+| Lizenz am Archiv oder in der Paketablage bestätigt (10) | `jugend-14518979`, `bw-laufband-kinematik`, `bw-lunge-30-50`, `bw-senioren-taiwan`, `bw-projekt-055`, `-073`, `-049`, `-048`, `neurokit2` (nur Code), `tracker-cran` |
+| Lizenzwiderspruch bestätigt (1) | `heartpy`: Paketablage nennt GPL, das Verzeichnis führt den Widerspruch richtig |
+| Hier nicht prüfbar, nur auf GitHub (4) | `neuromechahnics-cmj`, `owlcms-4`, `bw-projekt-040`, `bw-uebungen-open-exercise-catalogue` |
+
+Die Ausschlussgründe sind plausibel, mit diesen Einwänden:
+
+1. **`bw-senioren-taiwan`: Grund unvollständig.** Dort steht, KYDON führe beide Tests nicht. Die Arbeit (CC BY 4.0, 3332 Personen ab 55 Jahren) enthält aber auch Griffkraft-Perzentile je
+   Geschlecht und Altersgruppe. Griffkraft führt die App. Passung nur `variante`: Arm gestreckt statt Ellbogen 90°, dominante Hand, bester aus 2. Für ältere Athleten neu bewerten.
+2. **Copyleft uneinheitlich.** Sechs Einträge im Verzeichnis Leistung mit GPL oder AGPL stehen auf `frei` (`openlifter`, `chronojump`, `goldencheetah`, `tracker-cran`, `racehorology`, `pytrainer`),
+   im Verzeichnis Bewegung heisst dieselbe Lage `ausgeschlossen`. Genutzt wird keiner davon; die Angabe sollte trotzdem gleich lauten, damit niemand Code übernimmt.
+3. **`bw-lunge-30-50`:** Die 102 doppelten Zeilen konnte ich nicht nachzählen, der Abruf der Datei verlangt eine Browserprüfung.
+
 ## Kraftdreikampf: eigene Werte, bevor die Datensitzung ihre veröffentlicht
 
 Stand der Datei 19.12.2026, Regeln nach Statistikplan §7: ab 2020, Raw, Dreikampf, als geprüft geführt, je Person und Gruppe der jüngste Wettkampf.
@@ -136,5 +193,5 @@ Die App fragt weder Wettkampf noch Ausrüstungsklasse ab. Bis dahin sind auch ha
 ## Noch offen
 
 1. Sprint: Rechte und Historie, Entscheid des Betreibers.
-2. Wartende Kampfsportgruppen und die beiden Verzeichnisse sind nicht am Original geprüft.
+2. Verzeichnisse nur in der Stichprobe geprüft; vier Einträge davon gar nicht.
 3. Protokollangaben zu Sprung und Schwimmen nur stichprobenweise am Original geprüft.

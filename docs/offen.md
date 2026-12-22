@@ -60,7 +60,7 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
-## Stand 22.12. — Gegenprüfung der Referenzdatenbank, Zwischenstand (Zweig `cloud/s-wissenschaft-ad`)
+## Stand 22.12. — Gegenprüfung der Referenzdatenbank (Zweig `cloud/s-wissenschaft-ad`)
 
 Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Freigabe). Schwimmen, Sprunghöhe, Kraftdreikampf und Sportstudierende stimmen in der Nachrechnung.
 
@@ -68,7 +68,10 @@ Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Fre
 |---|---|
 | Sprintwerte mit ungeklärten Rechten stehen noch in der Historie von `cloud/r-daten-leistung` (Commit `49ebd65`). Vor einem Merge klären, wie sie draussen bleiben | Entscheidung des Nutzers |
 | Schwimmen und HYROX: Artikel frei, Ausgangsdaten aus Ranglisten mit ungeklärten Bedingungen. Beide Fälle gleich entscheiden | Entscheidung des Nutzers |
-| Gruppen mit 20 bis 29 Personen (Illinois, Ruffier-Dickson, drei wartende Kampfsportdateien): zeigen oder nicht? | Entscheidung des Nutzers |
+| Gruppen mit 20 bis 29 Personen (Judo, Illinois, Ruffier-Dickson): zeigen oder nicht? | Entscheidung des Nutzers |
+| BJJ (44) und Ringen (49) aus je zwei berichteten Gruppen zusammenrechnen und als solche kennzeichnen? | Entscheidung des Nutzers |
+| `bw-senioren-taiwan` neu bewerten (Griffkraft ab 55 Jahren übersehen); `hausvorschlag` bei publizierten Werten klären | Datensitzung Bewegung |
+| Copyleft-Angabe bei sechs Einträgen im Verzeichnis Leistung angleichen | Datensitzung Leistung |
 | Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
 
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
