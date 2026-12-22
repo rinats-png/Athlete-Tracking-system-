@@ -1,5 +1,5 @@
 import { confidenceScore } from '@/domain/analytics'
-import { changeReport, DETECTION_FACTOR, comparableResults, typicalErrorPercent, type ChangeVerdict } from '@/domain/change'
+import { changeReport, comparableResults, type ChangeReport } from '@/domain/change'
 import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
@@ -62,7 +62,6 @@ export interface AskInput {
 
 const fact = (key: string, params: Record<string, FactValue> = {}): Fact => ({ key, params })
 const day = (iso: string) => iso.slice(0, 10)
-const r1 = (n: number) => Math.round(n * 10) / 10
 
 /** Tests, zu denen es mindestens eine bewertete Messung gibt — die Auswahl für Fragen mit Test. */
 export function askableTests(results: StoredResult[]): string[] {
@@ -94,7 +93,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (same.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) }), fact('otherProtocol', { n: s.length - 1 })], `/verlauf/test/${slug}`)
       const rep = changeReport(results, last)
       facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
-      facts.push(...verdictFacts(rep.verdict, rep.changePercent, rep.detectablePercent))
+      facts.push(...verdictFacts(slug, rep))
       if (s.length > same.length) facts.push(fact('otherProtocol', { n: s.length - same.length }))
       return base(facts, `/verlauf/test/${slug}`)
     }
@@ -102,7 +101,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       const proven = recentChanges(results, 10).filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse')
       if (proven.length === 0) return base([fact('noneProven')], '/verlauf', true)
       return base(
-        proven.map((c) => fact('changed', { slug: c.slug, percent: c.report.changePercent ?? 0, verdict: c.report.verdict, detectable: c.report.detectablePercent ?? 0 })),
+        proven.map((c) => fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) })),
         '/verlauf',
       )
     }
@@ -117,18 +116,17 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const last = s[s.length - 1]
       const rep = changeReport(results, last)
-      const typical = typicalErrorPercent(results, slug, undefined, last)
       if (rep.verdict === 'first') return base([rep.otherProtocol > 0 ? fact('otherProtocol', { n: rep.otherProtocol }) : fact('first')], `/verlauf/test/${slug}`)
-      if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', { percent: rep.changePercent ?? 0 })], `/verlauf/test/${slug}`)
+      if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', changeNumbers(slug, rep))], `/verlauf/test/${slug}`)
       if (rep.verdict === 'within_noise') {
         return base(
           [
-            fact('withinNoise', { percent: Math.abs(rep.changePercent ?? 0), detectable: rep.detectablePercent ?? 0, error: typical ?? 0, points: rep.points, factor: r1(DETECTION_FACTOR) }),
+            fact('withinNoise', { points: rep.points, ...changeNumbers(slug, rep) }),
           ],
           `/verlauf/test/${slug}`,
         )
       }
-      return base([fact('notUnchanged', { percent: rep.changePercent ?? 0, verdict: rep.verdict })], `/verlauf/test/${slug}`)
+      return base([fact('notUnchanged', { verdict: rep.verdict, ...changeNumbers(slug, rep) })], `/verlauf/test/${slug}`)
     }
     case 'missing': {
       const today = athleteToday({ profile: athlete.profile, results, workouts: athlete.workouts }, asOf)
@@ -169,9 +167,22 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
   }
 }
 
-function verdictFacts(verdict: ChangeVerdict, percent: number | null, detectable: number | null): Fact[] {
-  if (verdict === 'better' || verdict === 'worse') return [fact('verdict', { verdict, percent: percent ?? 0, detectable: detectable ?? 0 })]
-  if (verdict === 'within_noise') return [fact('verdictNoise', { percent: Math.abs(percent ?? 0), detectable: detectable ?? 0 })]
-  if (verdict === 'unknown_error') return [fact('verdictUnknown', { percent: percent ?? 0 })]
+/**
+ * Veränderung und Grenze ohne Vorzeichen, mit ihrer Einheit: Prozent, wo sie
+ * etwas bedeuten, sonst die Einheit des Tests. Als Zahlen, damit der
+ * Zahlenwächter (`answerGuard.ts`) sie prüfen kann.
+ */
+export function changeNumbers(slug: string, report: ChangeReport): { amount: number; limit: number; unit: string } {
+  if (report.changePercent != null) return { amount: Math.abs(report.changePercent), limit: report.detectablePercent ?? 0, unit: '%' }
+  const r2 = (n: number | null) => Math.round(Math.abs(n ?? 0) * 100) / 100
+  return { amount: r2(report.difference), limit: r2(report.detectable), unit: getTest(slug)?.primaryUnit ?? '' }
+}
+
+function verdictFacts(slug: string, report: ChangeReport): Fact[] {
+  const { verdict } = report
+  const numbers = changeNumbers(slug, report)
+  if (verdict === 'better' || verdict === 'worse') return [fact('verdict', { verdict, ...numbers })]
+  if (verdict === 'within_noise') return [fact('verdictNoise', numbers)]
+  if (verdict === 'unknown_error') return [fact('verdictUnknown', { amount: numbers.amount, unit: numbers.unit })]
   return []
 }

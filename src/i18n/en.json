@@ -830,15 +830,15 @@
   },
   "flags": {
     "personal_best": "New personal best",
-    "personal_best_change": "New personal best — previously {{previous}}, {{changePercent}} %",
-    "significant_improvement": "Marked improvement: {{changePercent}} %",
-    "significant_regression": "Marked decline: {{changePercent}} %",
+    "personal_best_change": "New personal best — previously {{previous}}, {{change}}",
+    "significant_improvement": "Improvement beyond your usual variation: {{change}}",
+    "significant_regression": "Decline beyond your usual variation: {{change}}",
     "insufficient_data": "First measurement of this test",
     "submaximal_effort": "Not taken to maximum (RPE {{rpe}})",
     "missing_context": "Details incomplete",
     "outlier": "Unusual value — please verify the measurement",
-    "efficiency_gain": "{{changePercent}} % more output at {{rpeDelta}} points lower perceived effort",
-    "threshold": "A change only counts as marked when it is larger than your own measurement variation in this test (1.96 · √2 × typical error). That needs at least four measurements; until then nothing is reported as an improvement or a decline. This threshold is a choice made by the app.",
+    "efficiency_gain": "{{change}} more output at {{rpeDelta}} points lower perceived effort",
+    "threshold": "A change is only named once it is larger than your own usual variation in this test. That takes at least five comparable measurements. This threshold is a choice made by the app.",
     "regressionTitle": "Largest decline",
     "regressionNeutral": "A decline is named here just as a improvement is. It can have many causes — daily form, illness, a training block with a different focus."
   },
@@ -1287,12 +1287,13 @@
     "emptyBody": "As soon as results exist, the development per test appears here.",
     "observations": "Observations",
     "observationsHint": "Recovery, environment, sensors, body — recorded, not rated.",
-    "withinNoise": "No proven change",
+    "withinNoise": "Within your variation",
     "noVerdict": "No statement",
-    "errorBasis": "Your measurement error: {{error}} %, proven from {{detect}} %",
-    "errorUnknown": "Measurement error not yet known (from 4 measurements) – so neither better nor worse.",
+    "errorBasis": "Only a difference of more than {{limit}} is more than your usual variation.",
+    "errorUnknown": "Your usual variation is known from five measurements on. Until then this says neither better nor worse.",
     "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared.",
-    "otherProtocol": "Not in the curve because measured differently (method, protocol or load): {{count}}. Only measurements taken under the same conditions are compared."
+    "otherProtocol": "Not in the curve because measured differently (method, protocol or load): {{count}}. Only measurements taken under the same conditions are compared.",
+    "noBasis": "Whether this is more than variation cannot be said here."
   },
   "calendar": {
     "eyebrow": "History",
@@ -1322,22 +1323,9 @@
     "hint": "The counter tracks the stages reached and runs from the first one. The signal tones come from your protocol's audio — the app deliberately sets no beat of its own, which would be a different load under the same name."
   },
   "change": {
-    "title": "Change",
-    "first": "This is your first measurement in this test. From the second one on, the change appears here.",
-    "sincePrevious": "against the measurement {{days}} days ago",
-    "unknownError": "How much your values in this test vary from day to day is not known yet. After {{count}} more measurements the app can tell whether a change exceeds that variation.",
-    "verdict": {
-      "better": "That is more than needed to establish a real change: with your usual variation of {{error}} % in this test (from {{points}} measurements), it counts from {{detectable}} %. The improvement holds.",
-      "worse": "That is more than needed to establish a real change: with your usual variation of {{error}} % (from {{points}} measurements), it counts from {{detectable}} %. So the drop is not measurement noise.",
-      "within_noise": "Too little to tell apart from your usual variation. At {{error}} % variation in this test (from {{points}} measurements), a change would be detectable from {{detectable}} %.",
-      "unknown_error": "How much your values in this test vary is not known yet."
-    },
-    "provenTitle": "Proven change",
-    "provenBody": "This is more than a good day. That is what the report is for: the change recorded with variation, reference and provenance — for you, your coach or the club.",
+    "provenBody": "The report records the change with its limit, reference group and origin — for you, your coach or the club.",
     "toReport": "Record in report",
-    "toPricing": "Bundles",
     "noiseAdvantage": "The advantage of knowing this: those who don't change their programme now — over a number that looks different tomorrow.",
-    "firstProtocol": "This is your first measurement under these conditions. Earlier measurements with a different method, protocol or load are not compared: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = value went up",
       "lower_is_better": "Plus = value went down"
@@ -1404,8 +1392,8 @@
     "ofTwelve": "{{count}} of 12",
     "development": "Development",
     "developmentHint": "Only what exceeds your own variation is counted.",
-    "gain": "Largest established gain: {{test}}, +{{percent}} %.",
-    "drop": "Largest established drop: {{test}}, −{{percent}} %.",
+    "gain": "Largest gain beyond your usual variation: {{test}}, {{change}}.",
+    "drop": "Largest drop beyond your usual variation: {{test}}, {{change}}.",
     "noGain": "No change this year exceeds your usual variation. That does not mean nothing happened — only that these measurements cannot establish it.",
     "withinNoise": "{{count}} further tests changed, but within your usual variation.",
     "generalProfile": "General profile",
@@ -1416,12 +1404,12 @@
     "cardFooter": "{{results}} measurements in {{year}}",
     "cardCaveat": "Mean of the percentiles of the sourced axes. Not a medical statement and not comparable across sports.",
     "cardPrivacy": "The image is made on your device and uploaded nowhere. What you do with it is up to you.",
-    "cardSentenceGain": "{{test}}: +{{percent}} % — beyond your own variation.",
+    "cardSentenceGain": "{{test}}: {{change}} — beyond your own variation.",
     "cardSentenceNone": "No change beyond your own variation. And none invented.",
-    "cardProven": "proven",
+    "cardProven": "beyond variation",
     "cardWithinNoise": "within variation",
     "cardProfile": "Profile",
-    "noVerdict": "No statement for {{count}} more tests: your measurement error there is not yet known (from 4 measurements; for reaction time on the same device)."
+    "noVerdict": "No statement for {{count}} further tests: that takes at least five comparable measurements on different days."
   },
   "orb": {
     "alt": "Performance profile as a shape: value {{score}}, from {{rated}} of {{total}} axes with a sourced reference.",
@@ -1503,10 +1491,10 @@
     "firstMeasure": "Measured on {{date}} — no earlier measurement to compare against.",
     "noTests": "No tests are mapped to this area. You decide the follow-up measurement yourself.",
     "verdict": {
-      "better": "Measured {{amount}} % better since ({{date}}) — beyond your own spread.",
-      "worse": "Measured {{amount}} % lower since ({{date}}) — beyond your own spread.",
-      "within_noise": "{{amount}} % difference since ({{date}}) — within your own spread, no demonstrated progress.",
-      "unknown_error": "Measured again on {{date}}. Too few measurements to state the spread.",
+      "better": "Measured {{change}} better since ({{date}}) — more than your own variation.",
+      "worse": "Measured {{change}} worse since ({{date}}) — more than your own variation.",
+      "within_noise": "{{change}} difference since ({{date}}) — within your own variation.",
+      "unknown_error": "Measured again on {{date}}: {{change}} difference. Whether that is more than variation is still open.",
       "first": "Measured on {{date}} — no earlier measurement to compare against."
     },
     "notATrainingPlan": "KYDON measures and classifies. Exercises, sets and training plans are deliberately absent — the sentence above is yours, the app adds nothing and does not analyse it.",
@@ -2201,17 +2189,18 @@
     "coverage": "{{measured}} of {{total}} core tests",
     "changes": {
       "title": "Changes",
-      "sub": "Compared with the previous measurement, checked against measurement error.",
       "all": "History",
       "none": "From the second measurement of a test, the change appears here.",
       "verdict": {
         "better": "above measurement noise, better",
         "worse": "above measurement noise, worse",
-        "within_noise": "within noise, no proven difference",
-        "unknown_error": "measurement error not yet known",
+        "within_noise": "within measurement noise",
+        "unknown_error": "measurement noise not yet known",
         "first": "first measurement"
       },
-      "unsure": "unproven"
+      "unsure": "unproven",
+      "sub_average": "compared with the average of the four measurements before",
+      "sub_previous": "compared with the measurement before"
     },
     "gap": {
       "title": "Largest measurable gap",

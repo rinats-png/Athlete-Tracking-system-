@@ -1,5 +1,5 @@
 import { assessQuality } from '@/domain/dataQuality'
-import { DETECTION_FACTOR } from '@/domain/change'
+import { detectionLimit, ownScatter } from '@/domain/change'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -27,8 +27,8 @@ import { comparableByProtocol } from '@/domain/protocolRevision'
  *
  * VERÄNDERUNG nur gegen die eigene Streuung, wie überall (§19 Regel 7): Es
  * gibt keinen veröffentlichten Messfehler für diese Quotienten. Die
- * Schwelle kommt aus den eigenen früheren Werten (typischer Fehler aus
- * aufeinanderfolgenden Differenzen, × 1,96·√2), mit einer Untergrenze von
+ * Schwelle kommt aus den eigenen früheren Werten (`detectionLimit` in
+ * change.ts), mit einer Untergrenze von
  * DURABILITY_MIN_CHANGE_PP Prozentpunkten. Diese Untergrenze ist gesetzt,
  * nicht belegt — sie steht deshalb als vorläufig im Formelregister.
  */
@@ -180,15 +180,6 @@ function median(xs: number[]): number | null {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
 }
 
-/** Typischer Fehler aus aufeinanderfolgenden Differenzen, in Prozentpunkten. */
-export function typicalErrorPp(values: number[]): number | null {
-  if (values.length < 3) return null
-  const diffs = values.slice(1).map((v, i) => v - values[i])
-  const mean = diffs.reduce((a, b) => a + b, 0) / diffs.length
-  const variance = diffs.reduce((a, d) => a + (d - mean) ** 2, 0) / (diffs.length - 1)
-  return Math.sqrt(variance) / Math.SQRT2
-}
-
 /**
  * Eine Quelle im Verlauf. Das Urteil verlangt, dass BEIDE jüngsten Werte
  * jenseits der Schwelle auf derselben Seite des früheren Medians liegen —
@@ -212,8 +203,7 @@ export function durabilitySeries(points: DurabilityPoint[], source: DurabilitySo
   if (baseline.length < DURABILITY_MIN_BASELINE || recent.length < 2) {
     return { ...base, baselineMedian: median(baseline), detectablePp: null, verdict: 'unknown' }
   }
-  const te = typicalErrorPp(baseline) ?? 0
-  const detectable = Math.max(DURABILITY_MIN_CHANGE_PP, te * DETECTION_FACTOR)
+  const detectable = Math.max(DURABILITY_MIN_CHANGE_PP, detectionLimit(ownScatter(baseline), baseline.length) ?? 0)
   const ref = median(baseline)!
   const deltas = recent.map((v) => v - ref)
   const verdict: DurabilityVerdict = deltas.every((d) => d > detectable)
