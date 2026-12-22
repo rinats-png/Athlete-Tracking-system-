@@ -717,7 +717,7 @@ begin
     new.document := '{}'::jsonb;
     return new;
   end if;
-  if tg_op = 'INSERT' and auth.uid() is not null and not public.can_use_pool(new.owner_id) then
+  if tg_op = 'INSERT' and coalesce(auth.role(), '') in ('anon', 'authenticated') and public.can_use_pool(new.owner_id) is not true then
     -- Den Rest weist die Zugriffsregel ab, ohne die Übernahme zu verraten.
     return new;
   end if;
@@ -764,7 +764,7 @@ begin
   if exists (
     select 1 from public.athlete_documents d
      where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id and d.deleted_at is null
-  ) or (auth.uid() is not null and not public.can_use_pool(new.owner_id)) then
+  ) or (coalesce(auth.role(), '') in ('anon', 'authenticated') and public.can_use_pool(new.owner_id) is not true) then
     return new;
   end if;
   return null;
@@ -772,13 +772,16 @@ end;
 $$;
 revoke execute on function public.keep_moved_series_out() from public, anon, authenticated;
 
--- Die Namen stehen vor allen anderen Triggern: ein abgewiesener Schreibvorgang
--- verbraucht keine Revision.
+-- Am Dokument vor allen anderen Triggern: ein abgewiesener Schreibvorgang
+-- verbraucht keine Revision. An den Zeitreihen dagegen NACH der Revision: deren
+-- Zähler wartet auf eine laufende Übernahme, und erst danach steht fest, ob es
+-- das Profil hier noch gibt.
 drop trigger if exists athlete_documents_a_moved on public.athlete_documents;
 create trigger athlete_documents_a_moved before insert or update on public.athlete_documents
   for each row execute function public.keep_moved_profile_out();
 drop trigger if exists athlete_series_a_moved on public.athlete_series;
-create trigger athlete_series_a_moved before insert or update on public.athlete_series
+drop trigger if exists athlete_series_s_moved on public.athlete_series;
+create trigger athlete_series_s_moved before insert or update on public.athlete_series
   for each row execute function public.keep_moved_series_out();
 
 -- --- Revisionen, Grabsteine, Zeitstempel ---------------------------------------------
@@ -985,7 +988,9 @@ begin
     values (new.user_id, case new.kind when 'coach' then 'managed' else 'own' end, new.version, new.granted_at, null, new.age_confirmed)
     on conflict (user_id, scope) do update
       set version = excluded.version, granted_at = excluded.granted_at, withdrawn_at = null,
-          age_confirmed = excluded.age_confirmed, updated_at = now();
+          age_confirmed = excluded.age_confirmed, updated_at = now()
+      -- Eine ältere Fassung fragt nach ihrem alten Text: ein geltendes Ja bleibt, wie es ist.
+      where sensitive_consent_scopes.withdrawn_at is not null;
   end if;
   return null;
 end;
@@ -1064,10 +1069,13 @@ as $$
   update public.health_entries a set athlete_id = p_to
    where a.owner_id = p_owner and a.athlete_id = p_from and not exists (
      select 1 from public.health_entries b where b.owner_id = p_owner and b.athlete_id = p_to and b.entry_id = a.entry_id);
+  -- Eine Freigabe ist nur eine Abschrift. Bliebe sie unter beiden Kennungen,
+  -- liesse ein Widerruf die andere lesbar.
   update public.health_shares a set athlete_id = p_to
    where a.owner_id = p_owner and a.athlete_id = p_from and not exists (
      select 1 from public.health_shares b
       where b.owner_id = p_owner and b.athlete_id = p_to and b.coach_id = a.coach_id and b.category = a.category);
+  delete from public.health_shares where owner_id = p_owner and athlete_id = p_from;
 $$;
 revoke execute on function public.move_health_rows(uuid, text, text) from public, anon, authenticated;
 

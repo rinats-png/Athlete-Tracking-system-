@@ -98,6 +98,10 @@ das Ziel lebt, und zieht nur liegen gebliebene Gesundheitszeilen nach.
 - Eine leere Antwort auf das Schreiben eines übernommenen Profils heisst nicht «jemand war schneller»: über
   `moved_in_pool` erkennen und nicht wiederholen, sonst endet jeder Lauf mit «unknown».
 - «Früher vom Konto bekannt, dort nicht mehr vorhanden» gilt als gelöscht, nicht als neu.
+- Liegen gebliebene Gesundheitszeilen unter der alten Kennung (dort stand unter der neuen schon etwas) gehören
+  nie einer anderen Person: Der Gesundheitsabgleich überspringt Kennungen aus `moved_profiles`, deren Zeilen
+  älter sind als das Profil, das heute so heisst.
+- `push_series` meldet `ok` ohne Revision, wenn ein übernommenes Profil dort ganz fehlt: wie `gone` behandeln.
 - Verklemmung (`40P01`) und veralteter Stand (`40001`) werden wiederholt.
 - Auch das Zurückspielen einer eigenen Sicherung benennt um (`movedLocally`), sonst kommt `athlete-1` als neue
   Person zurück.

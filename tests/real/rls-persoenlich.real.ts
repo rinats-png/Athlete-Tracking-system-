@@ -96,6 +96,12 @@ test('Zugriff: Mitglied, ehemaliges Mitglied, Fremder und Unangemeldete sehen ni
   pruefen('Z12 eigener Eintrag bewegt den Zähler des Teams nicht', [vor, zaehler(k.id)], vor === zaehler(k.id))
   const spurlos = await anfrage(fremd.token, 'POST', '/rest/v1/athlete_documents', { owner_id: k.id, athlete_id: 'athlete-1', schema_version: 1, document: doc('athlete-1') })
   pruefen('Z14 Fremde erfahren nichts von der Übernahme', kurz(spurlos), code(spurlos) === '42501')
+  for (const [wer, token] of [['Fremder', fremd.token], ['ohne Anmeldung', null]] as const) {
+    for (const [t, zeile] of [['athlete_documents', { schema_version: 1, document: {} }], ['athlete_series', { kind: 'diary', entry_id: 'x', day: tag(0), payload: {} }]] as const) {
+      const [moved, nie] = await Promise.all(['athlete-1', 'athlete-7'].map((athlete_id) => anfrage(token, 'POST', `/rest/v1/${t}`, { owner_id: k.id, athlete_id, ...zeile })))
+      pruefen(`Z15 ${wer}: ${t} antwortet bei übernommener Kennung wie bei jeder anderen`, `${kurz(moved)} / ${kurz(nie)}`, verweigert(moved) && moved.status === nie.status && code(moved) === code(nie))
+    }
+  }
   for (const f of ['lock_personal_revision', 'move_health_rows', 'keep_moved_profile_out', 'keep_moved_series_out', 'mirror_sensitive_consent']) {
     const r = await rpc(k.token, f, f === 'move_health_rows' ? { p_owner: k.id, p_from: 'a', p_to: 'b' } : {})
     pruefen(`Z13 interne Funktion ${f} von aussen`, kurz(r), r.status === 404 || verweigert(r))
@@ -146,6 +152,10 @@ test('Übernahme: vollständig, ohne Wiederkehr von Gelöschtem, genau einmal', 
   ausfuehren(`insert into public.health_entries (owner_id, athlete_id, entry_id, payload, updated_at) values ('${k.id}', 'athlete-1', 'h1', 'v1.veraltet', now() + interval '1 hour')`)
   await uebernehmen(k, { p_revision: 1 })
   pruefen('U16 eine nachgereichte alte Fassung überschreibt keine Gesundheitsangabe', 'Datenbank', sql<{ payload: string }>(`select payload from public.health_entries where owner_id = '${k.id}' and athlete_id = '${id}' and entry_id = 'h1'`)[0]?.payload === 'v1.alt')
+  for (const kennung of ['athlete-1', id]) ausfuehren(`insert into public.health_shares (owner_id, coach_id, athlete_id, category, envelope, payload) values ('${k.id}', '${arzt.id}', '${kennung}', 'lab', repeat('x', 200), 'v1.z')`)
+  await uebernehmen(k, { p_revision: 1 })
+  await anfrage(k.token, 'DELETE', `/rest/v1/health_shares?owner_id=eq.${k.id}&athlete_id=eq.${id}`)
+  pruefen('U19 ein Widerruf der Freigabe lässt keine zweite Abschrift stehen', 'Datenbank', sql(`select 1 from public.health_shares where owner_id = '${k.id}'`).length === 0)
   const betreut = await uebernehmen(k, { p_from: 'betreut', p_revision: dokumente(k.id).find((d) => d.athlete_id === 'betreut')?.revision })
   pruefen('U14 kein zweites eigenes Profil', kurz(betreut), code(betreut) === '23505' && persoenlich(k).length === 1)
   const direkt = await anfrage(k.token, 'POST', '/rest/v1/personal_documents', { owner_id: k.id, athlete_id: neueKennung(), schema_version: 1, document: {} })
@@ -157,6 +167,19 @@ test('Zwei gleichzeitige Übernahmen ergeben ein Profil', async () => {
   await einwilligen(k, 'own')
   const antworten = await Promise.all(Array.from({ length: 4 }, () => uebernehmen(k)))
   pruefen('G1 alle erhalten dieselbe Kennung', antworten.map(kurz), new Set(antworten.map((a) => a.body)).size === 1 && persoenlich(k).length === 1)
+})
+
+test('Wettlauf: eine alte Fassung schreibt neue Zeitreihen, während übernommen wird', async () => {
+  for (let i = 0; i < 8; i++) {
+    const k = await trainer(`pers-lauf${i}`)
+    await einwilligen(k, 'own')
+    const schreiben = (n: number) => anfrage(k.token, 'POST', '/rest/v1/athlete_series', { owner_id: k.id, athlete_id: 'athlete-1', kind: 'diary', entry_id: `neu${n}`, day: tag(0), payload: { weightKg: 83 }, device_id: 'alt', schema_version: 1 })
+    await Promise.all([uebernehmen(k), ...Array.from({ length: 12 }, (_, n) => schreiben(n))])
+    // Verlor die Übernahme gegen einen Schreibvorgang, wiederholt sie das Gerät.
+    if (persoenlich(k).length === 0) await uebernehmen(k)
+    const lebend = reihen(k.id).filter((r) => r.athlete_id === 'athlete-1' && (r.deleted_at == null || JSON.stringify(r.payload) !== '{}'))
+    pruefen(`L${i} im Teambestand lebt danach keine Zeile`, lebend.length, persoenlich(k).length === 1 && lebend.length === 0)
+  }
 })
 
 test('Keine Wiederkehr in den Teambestand', async () => {
@@ -217,6 +240,9 @@ test('Einwilligungen: Bereiche getrennt, alte Fassungen eingeschlossen', async (
   // Ausgelieferte Fassungen räumten sonst die Angaben der Betreuten.
   const alteZeile = () => sql<{ w: string | null; kind: string }>(`select withdrawn_at w, kind from public.sensitive_consents where user_id = '${k.id}'`)[0]
   pruefen('E4 alte Fassungen behalten die Einwilligung für Betreute', alteZeile(), alteZeile().w == null)
+  await einwilligen(k, 'own')
+  await anfrage(k.token, 'POST', '/rest/v1/sensitive_consents?on_conflict=user_id', { ...alteApp, version: 'alt' }, { prefer: 'resolution=merge-duplicates,return=representation' })
+  pruefen('E11 das alte Ja überschreibt kein geltendes neueres', 'Datenbank', sql<{ version: string }>(`select version from public.sensitive_consent_scopes where user_id = '${k.id}' and scope = 'managed'`)[0].version === '2026-10-13')
   await einwilligen(k, 'managed', false)
   pruefen('E8 Widerruf für Betreute erreicht alte Fassungen', alteZeile(), alteZeile().w != null)
   await einwilligen(k, 'own')
