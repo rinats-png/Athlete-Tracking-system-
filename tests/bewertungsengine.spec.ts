@@ -229,7 +229,7 @@ const ergebnis = (slug: string, metrics: Record<string, number>, over: Partial<S
 const protokoll = (slug: string, s: SubjectContext) =>
   ({ version: s.protocolVersion ?? revisedVersionOf(slug), method: s.method ?? undefined, invalidAttempts: [] }) as unknown as StoredResult['protocol']
 
-const LUECKE: Record<string, RatingGap> = { protocol: 'comparison_locked', license: 'license_pending', review: 'reference_withdrawn', age: 'age_open', sample: 'sample_unproven' }
+const LUECKE: Record<string, RatingGap> = { protocol: 'comparison_locked', license: 'license_pending', review: 'reference_withdrawn', data_doubt: 'data_doubt', age: 'age_open', sample: 'sample_unproven' }
 
 // --- Bestand ------------------------------------------------------------------
 
@@ -687,7 +687,7 @@ test('gesperrte und zurückgezogene Werte erscheinen nirgends', () => {
   // Die Zahlen einer nicht vergleichenden Zeile der Basis stehen an keinem Eintrag.
   const zahlen = (e: ReferenceEntry) => JSON.stringify(e.values ?? e.bands?.map((b) => b.upTo) ?? e.median ?? null)
   for (const z of REFERENZBASIS.eintraege) {
-    if (z.nutzung.status === 'freigegeben' && BINDUNG[z.gruppe.id] && !['gesperrt', 'rechte_offen', 'mehrfach'].includes(BINDUNG[z.gruppe.id])) continue
+    if (z.nutzung.status === 'freigegeben' && BINDUNG[z.gruppe.id] && !['gesperrt', 'rechte_offen', 'mehrfach', 'datenzweifel'].includes(BINDUNG[z.gruppe.id])) continue
     const st = z.statistik
     const eigen = JSON.stringify(st.art === 'perzentile' ? st.werte.map((x) => x.wert) : st.art === 'stufen' ? st.stufen.map((x) => x.bis) : st.median)
     pruefe(!aktiv.has(z.id) && ruleById(z.id) == null, () => `${z.id}: gesperrte Zeile ist aktiv`)

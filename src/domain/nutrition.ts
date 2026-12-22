@@ -1,4 +1,5 @@
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
+import { ADULT_AGE } from './consent'
 import { coreFoodByKey, type Per100 } from '@/data/foods'
 import { localDay, rollingMean, toDay, window as diaryWindow } from '@/domain/diary'
 import type { StoredDiaryEntry, StoredMeal, StoredMealItem } from '@/lib/store/localStore'
@@ -29,6 +30,8 @@ import type { StoredDiaryEntry, StoredMeal, StoredMealItem } from '@/lib/store/l
  * vor dem berechneten.
  */
 
+// 7700 kcal/kg: Faustzahl, für Sportler nicht geprüft; Festlegung von KYDON. Beim Abnehmen eher
+// zu hoher, beim Zunehmen eher zu tiefer Umsatz.
 export const KCAL_PER_KG_BODY_MASS = 7700
 export const OBSERVED_MIN_DAYS = 14
 export const OBSERVED_WINDOW_DAYS = 28
@@ -39,9 +42,9 @@ export const OBSERVED_WINDOW_DAYS = 28
  * Energiedefizit um ein Viertel (R12.15, docs/r12/sportwissenschaft.md).
  */
 export const OBSERVED_WEIGHT_SPAN_DAYS = OBSERVED_WINDOW_DAYS - 7
-export const MIFFLIN_ERROR_PCT = 10
 
 /** Die PAL-Stufen, wie v4 sie führt. Eine Selbstauskunft, keine Messung. */
+// Fünf Stufen: übliche Rechnerkonvention ohne geprüfte Quelle, Festlegung von KYDON. Nicht nach unten erweitern.
 export const PAL_LEVELS = [1.2, 1.375, 1.55, 1.725, 1.9] as const
 export type Pal = (typeof PAL_LEVELS)[number]
 
@@ -86,12 +89,20 @@ export function microCoverage(meals: StoredMeal[], day: string): { covered: numb
   return { covered, total: items.length }
 }
 
-/** Grundumsatz nach Mifflin-St Jeor 1990. Null, wenn eine Grösse fehlt — kein geratener Körper. */
+/**
+ * Grundumsatz nach Mifflin-St Jeor 1990. Null, wenn eine Grösse fehlt — kein
+ * geratener Körper.
+ *
+ * Kein fester Fehlerwert: bei Sportlern rund die Hälfte innerhalb ±10 %
+ * (O'Neill 2023, doi 10.1007/s40279-023-01896-z, Table 3, CC BY 4.0).
+ */
 export function bmrMifflin(input: { weightKg: number | null; heightCm: number | null; ageYears: number | null; sex: 'male' | 'female' | 'other' | null }): number | null {
   const { weightKg, heightCm, ageYears, sex } = input
   if (weightKg == null || heightCm == null || ageYears == null) return null
   // Für 'other' gibt es keine belegte Konstante. Lieber keine Zahl als eine erfundene.
   if (sex !== 'male' && sex !== 'female') return null
+  // Unter ADULT_AGE keine Zahl: Festlegung von KYDON. Mifflin wurde an 19- bis 78-Jährigen aufgestellt.
+  if (ageYears < ADULT_AGE) return null
   return 10 * weightKg + 6.25 * heightCm - 5 * ageYears + (sex === 'male' ? 5 : -161)
 }
 

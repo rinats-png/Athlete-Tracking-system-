@@ -240,8 +240,8 @@ Beide Lesungen stammen von KI, eine Fachprüfung fehlt.
 
 | Test | Gruppe | Personen | Was erscheint |
 |---|---|---|---|
-| `countermovement_jump` | Sportstudierende Valencia, Männer 18–24, Kontaktmatte | 123 | Viertel der Gruppe |
-| `squat_jump` | dieselben, 4 s in der Hocke (neue Ausführung), Kontaktmatte | 123 | Viertel der Gruppe |
+| `countermovement_jump` | Sportstudierende Valencia, Männer 18–24, Kontaktmatte | 123 | gesperrt, Zweifel an der Datei (unten) |
+| `squat_jump` | dieselben, 4 s in der Hocke (neue Ausführung), Kontaktmatte | 123 | gesperrt, Zweifel an der Datei (unten) |
 | `t_test_agility` | Taekwondo Iran, Männer 18–35, regional, Handstoppuhr | 33 | Median, als kleine Stichprobe gekennzeichnet |
 | `standing_broad_jump` | Jiu-Jitsu Polen, Männer 21–31, Wettkämpfer | 44 | Mittel, als kleine Stichprobe gekennzeichnet |
 | `bench_press_1rm` | dieselben, direktes 1RM | 44 | Mittel, als kleine Stichprobe gekennzeichnet |
@@ -257,7 +257,10 @@ Beide Lesungen stammen von KI, eine Fachprüfung fehlt.
 
 **Zweifel, die bleiben**
 
-- Valencia: Gewicht und Grösse der Datei wirken unecht (Frauen im Mittel grösser und schwerer als Männer, beide Angaben fast im Gleichschritt). Die App verwendet sie nicht.
+- **Valencia gesperrt** (unabhängige Gegenprüfung): Der Body-Mass-Index der Männer liegt von P5 bis P95 nur zwischen 19,8 und 21,7, das Gewicht hängt kaum mit der
+  Armkraft zusammen, und Artikel und Protokoll widersprechen sich beim Abalakov-Sprung. Die Sprünge selbst sind unauffällig, belegt sind sie damit nicht.
+  Gleicher Massstab wie beim Lauf über 1000 m; aufheben erst nach Klärung mit den Autoren.
+- Valencia: Gewicht und Grösse der Datei wirken unecht (Frauen im Mittel grösser und schwerer als Männer, beide Angaben fast im Gleichschritt). Die App verwendet diese Angaben nicht.
   Die Sprünge passen dagegen zusammen: CMJ und Squat Jump hängen eng zusammen (Rangkorrelation 0,92), Männer springen deutlich höher als Frauen, und kein Abschnitt fällt heraus.
 - Valencia: Für den CMJ steht «Hände an der Hüfte» nur mittelbar da («same starting position»). Welcher der zwei Versuche zählt, ist nicht ausdrücklich genannt.
 - Taekwondo: Die Zeiten liegen in der Zusatzdatei s004, die innen «S3 File» heisst. Die 17-Jährigen der Datei sind ausgeschlossen.

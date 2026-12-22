@@ -253,8 +253,8 @@ liessen sich ungeprüfte Bibliothekspläne weiter übernehmen: `planReviewed`
 `preview`, also greift das derzeit nicht. Vor dem Umschalten auf `live` muss
 das geschlossen werden.
 
-Ebenfalls offen ist der Blockvergleich im Trainingslog (`training.ts`,
-`blockCompare`). Er urteilt mit einer festen Schwelle von 1 % über den
-e1RM. Das ist eine Trainingsmessung, kein Test, braucht aber dieselbe
-Entscheidung.
+Erledigt: Der Blockvergleich im Trainingslog (`training.ts`,
+`blockCompare`) urteilt nicht mehr mit 1 %, sondern gegen die eigene
+Streuung (`change.ts`), mindestens eine Wiederholung. Die Plateau-Meldung
+ist entfernt. Eine Fachprüfung der Regel steht aus.
 

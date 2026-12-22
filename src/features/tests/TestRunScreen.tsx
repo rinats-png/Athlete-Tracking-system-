@@ -300,6 +300,7 @@ export function TestRunScreen() {
 
           {gated && (
             <div className="border-t border-line px-4 py-3" data-testid="effort-gate">
+              <p className="mb-2 text-[13px] leading-relaxed text-warning">{t('prep.notToday')}</p>
               <label className="flex min-h-11 items-start gap-3 text-[13px] leading-snug">
                 <input
                   type="checkbox"

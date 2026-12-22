@@ -15,7 +15,7 @@ import { parseCsv, type CsvTable } from '@/lib/csvImport'
  * der Ortszeit gerechnet, damit Tagesgrenzen und Startuhrzeiten stimmen.
  */
 
-export const ACTIVITY_IMPORT_VERSION = '1.0.0'
+export const ACTIVITY_IMPORT_VERSION = '1.1.0'
 
 export type ActivitySport = 'run' | 'trail' | 'bike' | 'strength' | 'hike' | 'swim' | 'other'
 /** Herkunft: ein CSV-Export (Strava, Garmin, andere) oder eine einzelne Datei der Uhr (`activityFiles.ts`). */
@@ -61,7 +61,13 @@ export interface ImportReport {
   countsBySport: Record<ActivitySport, number>
   /** Einheiten ohne Puls — dafür muss die Belastung später geschätzt werden. */
   withoutHr: number
+  /** Beispielwert, wenn die Datei nicht verrät, ob «,» oder «.» das Dezimalzeichen ist; sonst `null`. */
+  ambiguousNumber: string | null
+  /** Einheiten mit einer Strecke oder einem Tempo, das so nicht vorkommt. */
+  implausible: number
 }
+
+export type DecimalMark = ',' | '.'
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '')
 
@@ -80,33 +86,53 @@ const ROLE_NAMES: Record<ColumnRoleKey, string[]> = {
   cadence: ['averagecadence', 'avgcadence', 'durchschnittlichekadenz', 'ø kadenz', 'avgrunningcadence', 'durchschnittlichelaufkadenz'],
 }
 
-/** Zahl in deutscher oder englischer Schreibweise. Das letzte Trennzeichen ist das Dezimalzeichen. */
-export function readNumber(raw: string | undefined): number | null {
+const clean = (raw: string) => raw.trim().replace(/\s/g, '').replace(/[^\d.,\-−]/g, '').replace('−', '-')
+/** «5,125» oder «1.500»: kann Dezimalzahl oder Tausendertrennung sein. Eine führende Null ist nie ein Tausender. */
+const GROUPED = /^-?[1-9]\d{0,2}[.,]\d{3}$/
+
+/** Was ein einzelner Wert über das Dezimalzeichen verrät. */
+function markOf(text: string): DecimalMark | null {
+  const comma = text.lastIndexOf(',')
+  const dot = text.lastIndexOf('.')
+  if (comma >= 0 && dot >= 0) return comma > dot ? ',' : '.'
+  const mark: DecimalMark | null = comma >= 0 ? ',' : dot >= 0 ? '.' : null
+  if (mark == null || GROUPED.test(text)) return null
+  // «1.234.567»: das wiederholte Zeichen trennt Tausender.
+  if (text.indexOf(mark) !== text.lastIndexOf(mark)) return mark === ',' ? '.' : ','
+  return mark
+}
+
+/** Das Dezimalzeichen vieler Werte; `null`, wenn keiner es verrät oder sie sich widersprechen. */
+function detectDecimal(values: (string | undefined)[]): DecimalMark | null {
+  const marks = new Set(values.map((v) => (v == null ? null : markOf(clean(v)))).filter((m) => m != null))
+  return marks.size === 1 ? ([...marks][0] as DecimalMark) : null
+}
+
+/**
+ * Zahl in deutscher oder englischer Schreibweise. Ist das Dezimalzeichen der
+ * Datei bekannt, gilt es; sonst entscheidet der Wert allein.
+ */
+export function readNumber(raw: string | undefined, decimal?: DecimalMark | null): number | null {
   if (raw == null) return null
-  const text = raw.trim().replace(/\s/g, '').replace(/[^\d.,\-−]/g, '').replace('−', '-')
+  const text = clean(raw)
   if (text === '' || text === '-' || text === '--') return null
-  const lastComma = text.lastIndexOf(',')
-  const lastDot = text.lastIndexOf('.')
-  let s: string
-  if (lastComma >= 0 && lastDot >= 0) s = lastComma > lastDot ? text.replace(/\./g, '').replace(',', '.') : text.replace(/,/g, '')
-  else if (lastComma >= 0) s = /^-?\d{1,3}(,\d{3})+$/.test(text) ? text.replace(/,/g, '') : text.replace(',', '.')
-  else s = text
-  const n = Number(s)
+  const mark = markOf(text) ?? decimal ?? (GROUPED.test(text) && text.includes(',') ? '.' : text.includes(',') ? ',' : '.')
+  const n = Number(mark === ',' ? text.replace(/\./g, '').replace(',', '.') : text.replace(/,/g, ''))
   return Number.isFinite(n) ? n : null
 }
 
 /** Dauer als Sekunden: «00:48:12», «48:12» oder eine Zahl in Sekunden. */
-export function readDuration(raw: string | undefined): number | null {
+export function readDuration(raw: string | undefined, decimal?: DecimalMark | null): number | null {
   if (raw == null) return null
   const t = raw.trim()
   if (t === '' || t === '--') return null
   if (t.includes(':')) {
-    const parts = t.split(':').map((p) => readNumber(p))
+    const parts = t.split(':').map((p) => readNumber(p, decimal))
     if (parts.some((p) => p == null)) return null
     const nums = parts as number[]
     return nums.length === 3 ? nums[0] * 3600 + nums[1] * 60 + nums[2] : nums.length === 2 ? nums[0] * 60 + nums[1] : null
   }
-  return readNumber(t)
+  return readNumber(t, decimal)
 }
 
 const MONTHS: Record<string, number> = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12, mär: 3, mrz: 3, mai: 5, okt: 10, dez: 12 }
@@ -206,10 +232,46 @@ function makeId(source: string, startedAt: string, sport: string, distanceM: num
 }
 
 /**
+ * Grobe Plausibilität, keine Norm: über 500 km (Rad 2000 km), zu Fuss schneller
+ * als 10 m/s, oder unter 100 m in über zehn Minuten Lauf — so sieht ein falsch
+ * gelesenes Trennzeichen aus.
+ */
+export function isImplausible(a: Pick<ParsedActivity, 'sport' | 'distanceM' | 'movingS' | 'elapsedS'>): boolean {
+  if (a.distanceM == null) return false
+  if (a.distanceM > (a.sport === 'bike' ? 2_000_000 : 500_000)) return true
+  if (a.sport !== 'run' && a.sport !== 'trail') return false
+  const seconds = a.movingS ?? a.elapsedS
+  return seconds != null && (a.distanceM / seconds > 10 || (a.distanceM < 100 && seconds > 600))
+}
+
+/**
+ * Was beim erneuten Einlesen derselben Datei gleich bleibt, auch wenn das
+ * Trennzeichen anders gelesen wird: alles ausser den Zahlen mit Trennzeichen.
+ */
+const rereadKey = (a: ParsedActivity) => [a.source, a.startedAt, a.sport, a.name, a.movingS, a.elapsedS].join('|')
+
+/**
+ * Gespeicherte Einheiten, die eine neu gelesene ersetzt. Nur eindeutig eins
+ * zu eins, und nie eine, die selbst wieder in der Datei steht — sonst bleibt
+ * alles stehen.
+ */
+export function replacedActivities<T extends ParsedActivity>(stored: T[], incoming: ParsedActivity[]): T[] {
+  const incomingIds = new Set(incoming.map((a) => a.id))
+  const storedIds = new Set(stored.map((a) => a.id))
+  const group = <A extends ParsedActivity>(list: A[]) => {
+    const out = new Map<string, A[]>()
+    for (const a of list) out.set(rereadKey(a), [...(out.get(rereadKey(a)) ?? []), a])
+    return out
+  }
+  const fresh = group(incoming.filter((a) => !storedIds.has(a.id)))
+  return [...group(stored.filter((a) => !incomingIds.has(a.id)))].flatMap(([key, old]) => (old.length === 1 && fresh.get(key)?.length === 1 ? old : []))
+}
+
+/**
  * Eine Aktivitätenliste einlesen.
  * `timeZone` ist die Zone, in der Tage und Startstunden gezählt werden.
  */
-export function parseActivityExport(text: string, timeZone: string): ImportReport | null {
+export function parseActivityExport(text: string, timeZone: string, chosen?: DecimalMark): ImportReport | null {
   const table: CsvTable | null = parseCsv(text)
   if (!table) return null
   const source = detectSource(table.headers)
@@ -219,11 +281,18 @@ export function parseActivityExport(text: string, timeZone: string): ImportRepor
   const cell = (row: string[], i: number | undefined) => (i == null ? undefined : row[i])
   const firstOf = (role: ColumnRoleKey) => cols[role][0]
 
+  // Das Dezimalzeichen: gewählt, sonst aus den Streckenspalten, sonst aus den übrigen Zahlen der Datei.
+  const column = (roles: ColumnRoleKey[]) => roles.flatMap((r) => cols[r]).flatMap((i) => table.rows.map((row) => row[i]))
+  const known = chosen ?? detectDecimal(column(['distance'])) ?? detectDecimal(column(['distance', 'elev', 'calories', 'avgHr', 'maxHr', 'cadence', 'moving', 'elapsed']))
+  const ambiguousNumber = known ? null : (column(['distance']).find((v) => v != null && GROUPED.test(clean(v))) ?? null)
+  const num = (raw: string | undefined) => readNumber(raw, known)
+  const dur = (raw: string | undefined) => readDuration(raw, known)
+
   // Strecke: bei zwei Spalten die mit den grösseren Werten (Strava: zuerst km, dann m).
   const distIdx = (() => {
     const list = cols.distance
     if (list.length === 0) return { idx: undefined as number | undefined, factor: 1000 }
-    const meds = list.map((i) => median(table.rows.map((r) => readNumber(r[i])).filter((v): v is number => v != null && v > 0)) ?? 0)
+    const meds = list.map((i) => median(table.rows.map((r) => num(r[i])).filter((v): v is number => v != null && v > 0)) ?? 0)
     const best = meds.indexOf(Math.max(...meds))
     const idx = list[best]
     // Grössenordnung: ein Median über 500 sind Meter (eine Aktivität von einem halben Kilometer ist kein Median).
@@ -260,6 +329,7 @@ export function parseActivityExport(text: string, timeZone: string): ImportRepor
 
   const out = new Map<string, ParsedActivity>()
   let skipped = 0
+  let tooFar = 0
   for (const row of table.rows) {
     const wall = readWallTime(cell(row, firstOf('date')))
     if (!wall) {
@@ -269,17 +339,20 @@ export function parseActivityExport(text: string, timeZone: string): ImportRepor
     const utc = source === 'strava' ? Date.UTC(wall.y, wall.mo - 1, wall.d, wall.h, wall.mi, wall.s) : localToUtc(wall, timeZone)
     const { day, hour } = localParts(utc, timeZone)
     const sport = classifySport(cell(row, firstOf('type')) ?? '')
-    const dist = distIdx.idx == null ? null : readNumber(row[distIdx.idx])
-    const distanceM = dist != null && dist > 0 ? Math.round(dist * distIdx.factor) : null
-    let hr = firstValue(row, 'avgHr', readNumber)
+    const dist = distIdx.idx == null ? null : num(row[distIdx.idx])
+    // Über 1000 km nimmt der Bestand nicht an: lieber keine Strecke als eine aussortierte Einheit.
+    const metres = dist != null && dist > 0 ? Math.round(dist * distIdx.factor) : null
+    if (metres != null && metres > 1_000_000) tooFar++
+    const distanceM = metres != null && metres <= 1_000_000 ? metres : null
+    let hr = firstValue(row, 'avgHr', num)
     if (hr != null && (hr < 30 || hr > 230)) hr = null
-    let maxHr = firstValue(row, 'maxHr', readNumber)
+    let maxHr = firstValue(row, 'maxHr', num)
     if (maxHr != null && (maxHr < 60 || maxHr > 230)) maxHr = null
-    let cadence = firstValue(row, 'cadence', readNumber)
+    let cadence = firstValue(row, 'cadence', num)
     if (cadence != null && cadence > 0 && (sport === 'run' || sport === 'trail') && cadence < 120) cadence *= 2
     const startedAt = new Date(utc).toISOString()
-    const elapsed = firstValue(row, 'elapsed', readDuration)
-    const moving = firstValue(row, 'moving', readDuration)
+    const elapsed = firstValue(row, 'elapsed', dur)
+    const moving = firstValue(row, 'moving', dur)
     const a: ParsedActivity = {
       id: makeId(source, startedAt, sport, distanceM),
       source,
@@ -293,9 +366,9 @@ export function parseActivityExport(text: string, timeZone: string): ImportRepor
       elapsedS: elapsed != null && elapsed > 0 ? Math.round(elapsed) : null,
       avgHr: hr != null ? Math.round(hr) : null,
       maxHr: maxHr != null ? Math.round(maxHr) : null,
-      elevM: firstValue(row, 'elev', readNumber),
+      elevM: firstValue(row, 'elev', num),
       gear: (cell(row, firstOf('gear')) ?? '').trim().slice(0, 80) || null,
-      calories: firstValue(row, 'calories', readNumber),
+      calories: firstValue(row, 'calories', num),
       cadence: cadence != null && cadence > 0 ? Math.round(cadence) : null,
     }
     out.set(a.id, a)
@@ -303,6 +376,9 @@ export function parseActivityExport(text: string, timeZone: string): ImportRepor
   const activities = [...out.values()].sort((a, b) => a.startedAt.localeCompare(b.startedAt))
   const countsBySport: Record<ActivitySport, number> = { run: 0, trail: 0, bike: 0, strength: 0, hike: 0, swim: 0, other: 0 }
   for (const a of activities) countsBySport[a.sport]++
+  // Gefragt wird nur, wenn die Antwort etwas ändert: «5,125» ist als km und als Meter dieselbe Strecke.
+  const metresAs = (mark: DecimalMark) => parseActivityExport(text, timeZone, mark)!.activities.map((a) => a.distanceM).join()
+  const open = ambiguousNumber != null && metresAs(',') !== metresAs('.')
   return {
     source,
     timeZone,
@@ -313,6 +389,8 @@ export function parseActivityExport(text: string, timeZone: string): ImportRepor
     lastDay: activities[activities.length - 1]?.day ?? null,
     countsBySport,
     withoutHr: activities.filter((a) => a.avgHr == null).length,
+    ambiguousNumber: open ? ambiguousNumber!.trim() : null,
+    implausible: tooFar + activities.filter(isImplausible).length,
   }
 }
 

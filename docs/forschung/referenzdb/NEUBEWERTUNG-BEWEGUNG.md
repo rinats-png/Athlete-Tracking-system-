@@ -5,6 +5,11 @@ Stand 22.12.2026. Erzeugt aus den Wertedateien; «vorher» ist Commit 268ee080. 
 
 Unter `werte/`: 5 Gruppen mit Quartilen, 1 mit Median, 55 als Orientierung, 7 ohne Anzeige.
 
+**Davon heute anzeigbar: 10 Gruppen in 9 Tests** (3 mit Quartilen, 7 als Orientierung). Die übrigen 51 (Y-Balance 7, Schulterbeweglichkeit 44) gehören zu Beobachtungswerten, die
+die App nie mit anderen vergleicht; bis zum Entscheid des Betreibers bleiben sie Ablage. Der Einbau steht in beiden Fällen noch aus.
+
+**Beweglichkeit und Gleichgewicht, Suche vom 22.12.2026:** kein zusätzlicher Test mit anzeigbarem Vergleich. Alle an diesem Tag aus der Suche abgelegten Gruppen (Sit-and-Reach, Oberkörper-Y-Balance, FMS) sind Beobachtungswerte und liegen unter `wartend/`.
+
 **Weggefallen:** Ringen zusammengerechnet (49), weil die Studie nach Medaille trennt, also nach Leistungsniveau.
 
 **Nach der Grösse zeigbar, aber zurückgehalten:** Handkraft Grappling Brasilien (56 Männer): Weiss- bis Schwarzgurt gemischt, und die Werte hängen nicht vom Körpergewicht ab.
@@ -65,12 +70,12 @@ Unter `werte/`: 5 Gruppen mit Quartilen, 1 mit Median, 55 als Orientierung, 7 oh
 | `schulter-tennis-jugend` | Innenrotation bei 90° Abduktion, Tennis, nicht dominant, passiv, 15 Jahre und älter | w | 51 | nicht geführt | Median | **keine** | Kader gemischt, nur 23 Regionale gesichert |
 | `schulter-tennis-jugend` | Aussenrotation bei 90° Abduktion, Tennis, dominant, passiv, 15 Jahre und älter | w | 51 | nicht geführt | Median | **keine** | Kader gemischt, nur 23 Regionale gesichert |
 | `schulter-tennis-jugend` | Aussenrotation bei 90° Abduktion, Tennis, nicht dominant, passiv, 15 Jahre und älter | w | 51 | nicht geführt | Median | **keine** | Kader gemischt, nur 23 Regionale gesichert |
-| `sportstudierende-valencia` | CMJ Sprunghöhe (Alter nicht genannt) | m | 128 | Quartile | Quartile | **Quartile** | nach Grösse |
-| `sportstudierende-valencia` | CMJ Sprunghöhe (Alter nicht genannt) | w | 28 | keine | keine | **keine** | unter 30 |
-| `sportstudierende-valencia` | Squat Jump Sprunghöhe (Alter nicht genannt) | m | 128 | Quartile | Quartile | **Quartile** | nach Grösse |
-| `sportstudierende-valencia` | Squat Jump Sprunghöhe (Alter nicht genannt) | w | 28 | keine | keine | **keine** | unter 30 |
-| `sportstudierende-valencia` | Rumpfstrecker-Haltezeit (Alter nicht genannt) | m | 128 | Quartile | Quartile | **Quartile** | nach Grösse |
-| `sportstudierende-valencia` | Rumpfstrecker-Haltezeit (Alter nicht genannt) | w | 28 | keine | keine | **keine** | unter 30 |
+| `sportstudierende-valencia` | CMJ Sprunghöhe (18–24 J.) | m | 123 | Quartile | Quartile | **Quartile** | nach Grösse |
+| `sportstudierende-valencia` | CMJ Sprunghöhe (18–24 J.) | w | 28 | keine | keine | **keine** | unter 30 |
+| `sportstudierende-valencia` | Squat Jump Sprunghöhe (18–24 J.) | m | 123 | Quartile | Quartile | **Quartile** | nach Grösse |
+| `sportstudierende-valencia` | Squat Jump Sprunghöhe (18–24 J.) | w | 28 | keine | keine | **keine** | unter 30 |
+| `sportstudierende-valencia` | Rumpfstrecker-Haltezeit (18–24 J.) | m | 123 | Quartile | Quartile | **Quartile** | nach Grösse |
+| `sportstudierende-valencia` | Rumpfstrecker-Haltezeit (18–24 J.) | w | 28 | keine | keine | **keine** | unter 30 |
 | `taekwondo-iran-ttest` | T-Test, 18–35 J., Taekwondo, regional | m | 33 | nicht geführt | Orientierung | **Orientierung** | neu; 9 Nationale (anderes Niveau) und 8 unter 18 (ausserhalb des Einschlusses im Artikel) ausgeschlossen |
 | `y-balance-kader` | Summenwert (Mittel aus links und rechts), Basketball 3x3, junior | m | 47 | nicht geführt | Orientierung | **Orientierung** | nach Grösse; keine Stufe, weil Altersgrenzen fehlen |
 | `y-balance-kader` | Summenwert (Mittel aus links und rechts), Basketball 3x3, junior | w | 39 | nicht geführt | Orientierung | **Orientierung** | nach Grösse; keine Stufe, weil Altersgrenzen fehlen |

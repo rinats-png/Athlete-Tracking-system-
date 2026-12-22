@@ -137,6 +137,7 @@
     "percentOfBest": "% van record"
   },
   "storage": {
+    "reimportRuns": "Afgewezen runs: importeer het oorspronkelijke bestand opnieuw onder Analyse → Runs. De oude items blijven bewaard.",
     "blocked": "De apparaatopslag is vol of niet beschikbaar (privémodus). Nieuwe invoer is niet veilig opgeslagen — exporteer je gegevens nu.",
     "migrated": "Je gegevens komen uit een oudere versie (versie {{from}}) en zijn overgenomen. Er is niets verloren gegaan.",
     "newerVersion": "Deze gegevens zijn opgeslagen door een nieuwere versie van KYDON. Deze app is ouder en laat ze ongemoeid: ze worden niet getoond en wijzigingen in deze sessie worden niet opgeslagen. Werk de app bij voordat je verdergaat.",
@@ -511,7 +512,9 @@
     "lactate_threshold_4mmol": "Lactaatdrempel 4 mmol/l",
     "readiness_band": "Paraatheid ten opzichte van je eigen bandbreedte",
     "e1rm_block_compare": "e1RM-blokvergelijking",
-    "race_station_change": "Kleinste verandering per station"
+    "race_station_change": "Kleinste verandering per station",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Reactieve krachtindex (RSI)"
   },
   "categoriesShort": {
     "endurance": "Uithouding",
@@ -717,6 +720,7 @@
       "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
       "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",
       "reference_withdrawn": "De eerdere vergelijkingswaarde voor deze test is ingetrokken: de controle van de bron bevestigde die niet voor deze groep. De waarde blijft vergelijkbaar met jezelf.",
+      "data_doubt": "Er zijn vergelijkingswaarden voor deze test, maar er bestaat twijfel over de oorspronkelijke gegevens van de bron die niet kon worden weggenomen. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "old_protocol": "Gemeten volgens een eerdere instructie — geen beoordeling ten opzichte van referentiewaarden.",
       "no_level": "De vergelijkingswaarden gelden voor een bepaald prestatieniveau. In je profiel staat er geen voor deze sport.",
       "no_position": "De vergelijkingswaarden gelden voor een bepaalde positie of discipline. In je profiel staat er geen voor deze sport.",
@@ -1289,7 +1293,7 @@
     },
     "best": {
       "title": "Records",
-      "why": "Beste e1RM per oefening, met verloop. Geschat via Epley met RIR — geen gemeten 1RM.",
+      "why": "Beste e1RM per oefening, met verloop. Geschat via Epley met RIR — geen gemeten 1RM. KYDON-regel, niet wetenschappelijk getoetst: de reserve (RIR) telt als herhalingen. De laatste 4 weken worden vergeleken met de 4 ervoor, vanaf vier trainingsdagen in het eerdere blok en twee in het laatste. Een verschil telt pas boven je gebruikelijke schommeling, en minstens ongeveer 3 % (één herhaling).",
       "empty": "Records ontstaan met de eerste sessie.",
       "sessions_one": "{{count}} sessie",
       "sessions_other": "{{count}} sessies",
@@ -1297,7 +1301,7 @@
       "block": {
         "up": "laatste 4 weken {{delta}} % boven de 4 ervoor",
         "down": "laatste 4 weken {{delta}} % onder de 4 ervoor",
-        "unchanged": "laatste 4 weken onveranderd tegenover de 4 ervoor"
+        "within_noise": "laatste 4 weken: geen herkenbaar verschil met de 4 ervoor"
       }
     },
     "week": {
@@ -1357,7 +1361,6 @@
       "stress_above_baseline": "Stress: gem7 {{recent}} ligt {{pct}} % boven gem28 {{base}}.",
       "weight_change_fast": "Gewicht: {{kg}} kg in zeven dagen ({{pct}} %), buiten het ingestelde kader van {{limit}} % per week.",
       "adherence_low": "Plantrouw: gem7 {{recent}} van 5, onder de ingestelde drempel {{limit}}.",
-      "plateau": "{{exercise}}: e1RM van de laatste vier weken ({{current}} kg) onveranderd tegenover de vier ervoor ({{previous}} kg).",
       "data_thin": "Volledigheid {{pct}} % van de laatste 14 dagen, onder de ingestelde {{limit}} %."
     },
     "decision": {
@@ -1484,9 +1487,9 @@
     },
     "reference": {
       "title": "Referentie, geen doel",
-      "why": "Gemeten wint van geschat: het waargenomen verbruik staat vóór het berekende.",
+      "why": "Beide verbruikswaarden zijn schattingen. Die uit je invoer staat voorop, die uit de formule ernaast.",
       "observed": "Waargenomen verbruik",
-      "observedMeta": "uit {{days}} dagen inname en {{delta}} kg gewichtsverandering over 28 dagen",
+      "observedMeta": "uit {{days}} dagen met maaltijden en {{delta}} kg verschil tussen de eerste en de laatste week (21 dagen uit elkaar)",
       "observedNeeds": "vereist {{days}} dagen met maaltijden en gewicht aan begin en eind",
       "tdee": "Berekend verbruik",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1501,7 +1504,7 @@
         "1_725": "Zeer actief",
         "1_9": "Extreem actief"
       },
-      "formula": "Basaal metabolisme volgens Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·jaar ± constante. Schattingsfout ongeveer ±{{error}} %. De PAL is zelf opgegeven, niet gemeten.",
+      "formula": "Basaalmetabolisme volgens Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·jaren ± constante. In studies met volwassen sporters lag de formule maar bij ongeveer de helft binnen ±10% van de gemeten waarde (O’Neill et al. 2023, CC BY 4.0). Zie haar als een grove schatting. De PAL is een eigen opgave, geen meting.",
       "noTarget": "Dit is een maatstaf, geen doel. De app zegt niet wat je moet eten."
     },
     "links": {

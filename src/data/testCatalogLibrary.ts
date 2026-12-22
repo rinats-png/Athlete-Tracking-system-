@@ -861,6 +861,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     requiresBodyWeight: false,
     deviceBound: 'high',
     derivedMetrics: [],
+    referenceMetrics: ['rsi'],
     sortOrder: 761,
     name: { de: "Multiple-Jump-Test (10 Sprünge)", en: "Multiple jump test (10 jumps)" },
     shortName: { de: "Multiple Jump", en: "Multiple jump" },

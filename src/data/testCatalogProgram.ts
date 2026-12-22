@@ -78,6 +78,7 @@ export const PROGRAM_TESTS: TestBlueprint[] = [
     protocol: { mode: 'attempts', attempts: 3 },
     requiresBodyWeight: false,
     derivedMetrics: ['total10RmKg'],
+    referenceMetrics: ['press10RmKg'],
     derive: sumOf(['squat10RmKg', 'press10RmKg'], 'total10RmKg'),
     sortOrder: 765,
     name: { de: '10RM Kniebeuge- und Drückvariante', en: '10RM squat and press variation' },
@@ -147,7 +148,7 @@ export const PROGRAM_TESTS: TestBlueprint[] = [
     sortOrder: 933,
     name: { de: 'Herzfrequenz-Rückgang 60 s', en: 'Heart rate recovery 60 s' },
     shortName: { de: 'HF-Rückgang', en: 'HR recovery' },
-    summary: { de: 'Nach 3 min definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe.', en: 'After 3 min of defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.' },
+    summary: { de: 'Nach definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe.', en: 'After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.' },
     instructions: {
       de: 'Gleiche Belastung, gleiche Position in der Erholung (sitzend oder stehend). Koffein, Schlaf und Raumtemperatur beeinflussen die Herzfrequenz – notieren.',
       en: 'Same load, same recovery position (seated or standing). Caffeine, sleep and room temperature affect heart rate – note them.',

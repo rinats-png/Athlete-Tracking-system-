@@ -70,7 +70,7 @@ export function SportList({
               position="50% 40%"
             />
             <span className="min-w-0">
-              <span className="block truncate text-[15px] font-medium">{pick(discipline.name, lang)}</span>
+              <span className="block text-[15px] font-medium hyphens-auto [overflow-wrap:anywhere]">{pick(discipline.name, lang)}</span>
               {searching && (
                 <span className="block truncate text-[12px] text-ink-muted">
                   {pick(SPORT_CATEGORIES.find((c) => c.id === discipline.categoryId)?.name, lang)}

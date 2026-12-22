@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.9'
+const VERSION = 'forschung.10'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -1063,7 +1063,7 @@ function taekwondoTTest() {
   const median = wert('median', g.orientierung.median)
   return [eintrag({
     id: 'ttest-taati-taekwondo-male', gruppe: 'ttest_taekwondo', test: 't_test_agility', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
-    kohorte: 'athlete', sport: 'taekwondo', niveau: { stufen: ['trained', 'advanced', 'competitive'], angabeQuelle: 'regional, Rot- und Schwarzgurt' },
+    kohorte: 'athlete', sport: 'taekwondo', niveau: { stufen: ['advanced', 'competitive'], angabeQuelle: 'regional, mindestens drei Jahre Training, Rot- und Schwarzgurt' },
     methoden: ['hand_stopwatch'], fassungen: ['1.0'],
     messverfahren: 'T-Test 9,14 m und je 4,57 m, zuerst nach links, zwei Versuche, der schnellere', geraet: 'Handstoppuhr',
     bereich: 'Taekwondo, regionales Niveau', land: 'Iran',

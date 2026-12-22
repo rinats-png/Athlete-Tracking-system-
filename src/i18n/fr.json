@@ -137,6 +137,7 @@
     "percentOfBest": "% du record"
   },
   "storage": {
+    "reimportRuns": "Courses rejetées : importez à nouveau le fichier d'origine sous Analyse → Courses. Les anciennes entrées sont conservées.",
     "blocked": "Le stockage de l'appareil est plein ou indisponible (mode privé). Les nouvelles saisies ne sont pas enregistrées de façon sûre — exporte tes données maintenant.",
     "migrated": "Tes données proviennent d'une version antérieure (version {{from}}) et ont été reprises. Rien n'a été perdu.",
     "newerVersion": "Ces données ont été enregistrées par une version plus récente de KYDON. Cette app est plus ancienne et n'y touche pas : elles ne sont pas affichées et les modifications de cette session ne sont pas enregistrées. Mets l'app à jour avant de continuer.",
@@ -262,7 +263,7 @@
     "throwsB": "Projections série B",
     "throwsC": "Projections série C",
     "hrEnd": "FC immédiatement après",
-    "hrAfter1min": "FC après 1 min",
+    "hrAfter1min": "Fréquence cardiaque après 1 min",
     "gripKg": "Force de préhension droite",
     "gripLeftKg": "Force de préhension gauche",
     "repsFirst30": "Dont dans les 30 premières s",
@@ -511,7 +512,9 @@
     "lactate_threshold_4mmol": "Seuil lactique 4 mmol/l",
     "readiness_band": "Disponibilité par rapport à ta propre plage",
     "e1rm_block_compare": "Comparaison de blocs e1RM",
-    "race_station_change": "Plus petite variation par station"
+    "race_station_change": "Plus petite variation par station",
+    "press10RmKg": "Développé 10RM",
+    "rsi": "Indice de force réactive (RSI)"
   },
   "categoriesShort": {
     "endurance": "Endurance",
@@ -717,6 +720,7 @@
       "comparison_locked": "Il existe une norme publiée pour ce test, mais son protocole diffère de celui de l'app — une comparaison ne serait pas valable. La valeur reste comparable avec toi-même.",
       "license_pending": "Il existe une norme publiée pour ce groupe, mais son utilisation n'est pas clarifiée — elle n'est pas affichée. La valeur reste comparable avec toi-même.",
       "reference_withdrawn": "L'ancienne valeur de comparaison de ce test a été retirée : la vérification de la source ne l'a pas confirmée pour ce groupe. La valeur reste comparable avec toi-même.",
+      "data_doubt": "Il existe des valeurs de comparaison pour ce test, mais les données d’origine de la source soulèvent des doutes qui n’ont pas pu être levés. KYDON compare donc ici uniquement avec tes propres valeurs.",
       "old_protocol": "Mesuré selon une consigne antérieure — aucune évaluation par rapport aux valeurs de référence.",
       "no_level": "Les valeurs de comparaison valent pour un niveau de performance précis. Ton profil n'en indique aucun pour ce sport.",
       "no_position": "Les valeurs de comparaison valent pour un poste ou une épreuve précis. Ton profil n'en indique aucun pour ce sport.",
@@ -1289,7 +1293,7 @@
     },
     "best": {
       "title": "Records",
-      "why": "Meilleur e1RM par exercice, avec l'historique. Estimé par Epley avec RIR — pas un 1RM mesuré.",
+      "why": "Meilleur e1RM par exercice, avec l'historique. Estimé par Epley avec RIR — pas un 1RM mesuré. Règle KYDON, non vérifiée scientifiquement : la réserve (RIR) compte comme des répétitions. Les 4 dernières semaines sont comparées aux 4 précédentes, à partir de quatre jours d’entraînement dans le bloc précédent et deux dans le plus récent. Une différence ne compte qu’au-delà de ta variation habituelle, et à partir d’environ 3 % au moins (une répétition).",
       "empty": "Les records apparaissent avec la première séance.",
       "sessions_one": "{{count}} séance",
       "sessions_other": "{{count}} séances",
@@ -1297,7 +1301,7 @@
       "block": {
         "up": "4 dernières semaines {{delta}} % au-dessus des 4 précédentes",
         "down": "4 dernières semaines {{delta}} % en dessous des 4 précédentes",
-        "unchanged": "4 dernières semaines inchangées par rapport aux 4 précédentes"
+        "within_noise": "4 dernières semaines : aucune différence perceptible avec les 4 précédentes"
       }
     },
     "week": {
@@ -1357,7 +1361,6 @@
       "stress_above_baseline": "Stress : moy7 {{recent}} est {{pct}} % au-dessus de moy28 {{base}}.",
       "weight_change_fast": "Poids : {{kg}} kg en sept jours ({{pct}} %), au-delà du cadre fixé de {{limit}} % par semaine.",
       "adherence_low": "Respect du plan : moy7 {{recent}} sur 5, sous le seuil fixé {{limit}}.",
-      "plateau": "{{exercise}} : e1RM des quatre dernières semaines ({{current}} kg) inchangé par rapport aux quatre précédentes ({{previous}} kg).",
       "data_thin": "Complétude {{pct}} % des 14 derniers jours, sous les {{limit}} % fixés."
     },
     "decision": {
@@ -1484,9 +1487,9 @@
     },
     "reference": {
       "title": "Référence, pas objectif",
-      "why": "Mesuré bat estimé : la dépense observée passe avant la dépense calculée.",
+      "why": "Les deux dépenses sont des estimations. Celle tirée de tes saisies vient en premier, celle de la formule à côté.",
       "observed": "Dépense observée",
-      "observedMeta": "à partir de {{days}} jours d'apport et {{delta}} kg de variation de poids sur 28 jours",
+      "observedMeta": "à partir de {{days}} jours avec repas et d’un écart de {{delta}} kg entre la première et la dernière semaine (21 jours d’intervalle)",
       "observedNeeds": "nécessite {{days}} jours avec repas et poids au début et à la fin",
       "tdee": "Dépense calculée",
       "tdeeMeta": "MB {{bmr}} kcal × PAL {{pal}}",
@@ -1501,7 +1504,7 @@
         "1_725": "Très actif",
         "1_9": "Extrêmement actif"
       },
-      "formula": "Métabolisme de base selon Mifflin-St Jeor 1990 : 10·kg + 6,25·cm − 5·années ± constante. Erreur d'estimation d'environ ±{{error}} %. Le PAL est auto-déclaré, pas mesuré.",
+      "formula": "Métabolisme de base selon Mifflin-St Jeor 1990 : 10·kg + 6,25·cm − 5·années ± constante. Dans des études sur des sportifs adultes, la formule n’était à ±10 % de la valeur mesurée que pour environ la moitié d’entre eux (O’Neill et al. 2023, CC BY 4.0). Considère-la comme une estimation grossière. Le PAL est déclaré par toi, pas mesuré.",
       "noTarget": "C'est une échelle, pas un objectif. L'app ne dit pas ce que vous devez manger."
     },
     "links": {

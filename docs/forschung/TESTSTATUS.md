@@ -4,15 +4,15 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 17 |
-| zusätzliche Testvariante möglich | 33 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 26 |
+| zusätzliche Testvariante möglich | 24 |
 | Quelle gefunden, aber nicht ausreichend geprüft | 20 |
 | Quelle vorhanden, Protokoll abweichend | 58 |
 | Nutzungsstatus ungeklärt | 13 |
 | keine Quelle gefunden | 19 |
 | **Summe** | **160** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 8 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 17 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -22,25 +22,31 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176, openpowerlifting.org | Nur Orientierung für m 21–31 J. (bjj); m+w 20–79 J. (powerlifting) | – |
 | `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176, 10.3390/jfmk11030250, 10.3389/fphys.2024.1502694 | Nur Gruppenmittel für m 21–31 J. (bjj); m+w 9–14 J. (handball); m 12–16 J. (football) | – |
 | `t_test_agility` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0264910 | Nur Gruppenmittel für m 18–35 J. (taekwondo) | – |
-| `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423, 10.5281/zenodo.18190244 | Nur Orientierung für m+w 21–55 J.; m+w 12–15 J.; m 18–24 J. | – |
-| `squat_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.7717/peerj.5937, 10.5281/zenodo.18190244 | Nur Orientierung für m 16–34 J. (football); m 16–34 J. (handball); m 18–24 J. | – |
+| `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423 | Nur Gruppenmittel für m+w 21–55 J.; m+w 12–15 J. | – |
+| `squat_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.7717/peerj.5937 | Nur Gruppenmittel für m 16–34 J. (football); m 16–34 J. (handball) | – |
 | `vertical_jump_reach` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 30–64 J. | – |
 | `pull_up_max_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-021-04784-4 | Nur Orientierung für m+w 17–21 J. | – |
+| `weighted_pull_up_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-022-00502-5 | Nur Gruppenmittel für m 21–50 J. (special_forces) | – |
 | `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 25–79 J. | – |
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s12889-018-5891-x | Nur Orientierung für m+w 8–12 J. | – |
+| `farmers_carry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph192113918 | Nur Gruppenmittel für m+w 18–40 J. (firefighter) | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–39 J. (football) | – |
+| `lactate_step_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-022-05084-1, 10.3389/fphys.2019.00886 | Nur Orientierung für m+w 13–18 J.; m 18–35 J. (football) | – |
 | `judogi_chin_up_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176 | Nur Gruppenmittel für m 21–31 J. (bjj) | – |
 | `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Gruppenmittel für m+w 55–75 J.; m+w 20–90 J. | – |
+| `shuttle_5x5m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph22030417 | Nur Gruppenmittel für m+w 6–12 J. | – |
+| `fv_profile_ergometer` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fpsyg.2021.729247, 10.3389/fphys.2018.01563 | Nur Gruppenmittel für m 18–35 J. (football); w 22–58 J. (marathon) | – |
 | `modified_push_up_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 20–64 J. | – |
+| `multiple_jump_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/sports14110482 | Nur Gruppenmittel für m+w 18–60 J. | – |
+| `strength_10rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.47206/ijsc.v1i1.40 | Nur Orientierung für m 18–25 J. | – |
+| `bronco_shuttle_1200m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1519/jsc.0000000000005381 | Nur Gruppenmittel für m+w 18–35 J. (rugby) | – |
 | `seated_med_ball_throw` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fspor.2021.629453 | Nur Gruppenmittel für m 13–15 J. (basketball) | – |
+| `inverted_row_max_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | NHANES National Youth Fitness Survey 2012 | Nur Gruppenmittel für m+w 6–15 J. | – |
 | `cooper_12min` | zusätzliche Testvariante möglich | 10.1371/journal.pone.0142393 | Für den 12-min-Lauf selbst liegt keine frei lizenzierte Norm vor | – |
 | `clean_and_jerk_1rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v4i1.252 | WM-Ergebnisse je Lift nach Gewichtsklasse; bräuchte die Variante «Wettkampfergebnis», und die Klassen der Quelle (2018–2023) gelten nicht mehr | – |
 | `snatch_1rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v4i1.252 | WM-Ergebnisse je Lift nach Gewichtsklasse; bräuchte die Variante «Wettkampfergebnis», und die Klassen der Quelle (2018–2023) gelten nicht mehr | – |
 | `illinois_agility` | zusätzliche Testvariante möglich | 10.3390/su14116548 | Feld, Laufweg und Bauchlage der US-Feuerwehranwärter-Tabelle (CC BY) stimmen mit der App überein. Die Zeit läuft dort aber ab der ersten Bewegung, nicht ab dem Kommando; die App legt den Zeitstart nicht fest. Höchstens Orientierung: Männer und Frauen in gemeinsamen Zeitbändern, Personenzahl ungeklärt, nur Handzeit. | – |
 | `shuttle_5_10_5` | zusätzliche Testvariante möglich | 10.3390/ijerph19158952 | Eishockey-Jugend Québec (CC BY, m n = 80, w n = 107, Lichtschranke) wäre als enge Zusatzvariante brauchbar. Es fehlt eine Angabe: Keine der beiden Arbeiten nennt den Linienabstand. | – |
-| `weighted_pull_up_1rm` | zusätzliche Testvariante möglich | 10.1186/s13102-022-00502-5 | Eine freie Quelle: australische Spezialpolizei (47 Männer), direktes 1RM als Gesamtlast und je Körpermasse | – |
-| `farmers_carry` | zusätzliche Testvariante möglich | 10.3390/ijerph192113918 | Freie Werte (CC BY, Mittel/SD je Geschlecht) für eine feste Variante: 2 × 18 kg, 4 × 22,86 m, Feuerwehr-Anwärter | – |
-| `lactate_step_test` | zusätzliche Testvariante möglich | 10.3389/fphys.2019.00886 | Frei lizenzierte Werte für drei klar beschriebene Varianten: Laufband mit 4 mmol/l (Profifußballer), Laufband mit modifiziertem Dmax (Nachwuchskader) und Radergometer mit 3 mmol/l (Bevölkerung) | – |
 | `hyrox_simulation` | zusätzliche Testvariante möglich | 10.3390/app162110832 | Zwei freie Arbeiten (CC BY) liefern Mittel und SD aus offiziellen Rennen: 11 592 PRO-Männer mit allen 16 Teilzeiten und Roxzone sowie die 100 schnellsten PRO-Ergebnisse je Geschlecht der Saison 2024/25. Beides sind Wettkampfwerte, keine Werte einer Studio-Simulation; Perzentile gibt es nur als Abbildung | – |
 | `special_wrestling_fitness_test` | zusätzliche Testvariante möglich | 10.2478/hukin-2022-0069 | Die am besten belegte Fassung wirft eine gewichtsangepasste Puppe (Suplex, 3×30 s, 20 s Pause) statt eines Partners; Zeitstruktur und Indexformel gleichen der App | – |
 | `jjapt` | zusätzliche Testvariante möglich | 10.64898/2026.06.24.26356347 | Der publizierte JJAPT (nach Villar) sind fünf 1-min-Durchgänge Butterfly-Lifts mit 45 s Pause, nicht 180 s am Stück | – |
@@ -51,19 +57,13 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `ksat_karate` | zusätzliche Testvariante möglich | 10.3389/fspor.2024.1433117 | Der Ablauf steht vollständig in der Originalarbeit (Nunan 2006): feste Schlag-/Trittfolge in 7 s am schweren Sack, elf Stufen mit kürzer werdenden Pausen, höchstens 1182 s. Die App nennt weder Folge noch Stufen. Nunan 2006 führt die Lesung ohne DOI; verlinkt ist die Folgestudie von 2024, sie liefert nur Werte. | – |
 | `taikt_kick_test` | zusätzliche Testvariante möglich | 10.3389/fphys.2026.1825858 | Der Ablauf ist geklärt: 6 Serien zu 5 s Rundtritt im Beinwechsel, dazwischen 10 s aktive Pause. Per Video lassen sich die Tritte ohne Elektronik zuverlässig zählen; freigegeben ist nur die Gesamtzahl der Tritte von 22 jungen Leistungssportlern (Mittel ± SD, Frauen und Männer gemeinsam), keine Norm. | – |
 | `taaa_test` | zusätzliche Testvariante möglich | 10.1371/journal.pone.0264910 | TAAA steht für Taekwondo-specific Aerobic-Anaerobic-Agility (Taati u. a. 2022, CC BY); der Ablauf ist vollständig beschrieben. Einen Punktwert kennt die Quelle nicht, die App-Kennzahl «TAAA Score» ist unbelegt. | – |
-| `shuttle_5x5m` | zusätzliche Testvariante möglich | 10.3390/ijerph22030417 | CC-BY-Studie mit Schulkindern aus Québec: Mittel ± SD je Lebensjahr (6–12) und Geschlecht, alle Gruppen n ≥ 101. Nutzbar als Zusatzvariante «beide Füße über die Linie». | – |
 | `marathon_finish_time` | zusätzliche Testvariante möglich | 10.3390/ijerph16112022 | Ohne neue Angabe nicht ehrlich vergleichbar | – |
-| `fv_profile_ergometer` | zusätzliche Testvariante möglich | 10.3389/fpsyg.2021.729247 | Zwei freie Quellen mit gleichem Ablauf auf dem Monark-Reibungsergometer (4 × 7 s, 2–5 kg): Fußballer (n = 158) und Freizeit-Marathonläuferinnen (n = 33) | – |
 | `single_leg_hop` | zusätzliche Testvariante möglich | 10.1007/s11332-017-0410-5 | Das Zusatzmaterial von Leister 2018 beschreibt das Protokoll vollständig: mindestens 3 Probeversuche, 3 gültige Maximalversuche je Bein, Armschwung frei, Messung Zehe bis Ferse, Mittel der gültigen Versuche | – |
 | `repeated_sprint_ability` | zusätzliche Testvariante möglich | 10.1007/s40279-025-02188-4 | Für 6×30 m gerade mit 20 s Pause (App) fand sich keine freie Norm. Der im Männerfussball häufigste Test ist 6×40 m mit Wende (20+20) und 20 s passiver Pause; ein CC-BY-Review listet dafür Mittel ± SD aus acht Elitestudien. | – |
 | `ckcuest` | zusätzliche Testvariante möglich | 10.1590/s1980-657420220009921 | Teixeira u. a. (CC BY 4.0, vierfach belegt) passt nahe: 92 statt 91,4 cm, 15 s, ein Übungs- und drei Wertungsversuche, 30 s Pause, Mittelwert, Frauen mit gebeugten Beinen | – |
 | `isometric_mid_thigh_pull` | zusätzliche Testvariante möglich | 10.3390/jfmk11010118 | Zwei freie Quellen (CC BY) mit Werten: Perzentile einer kleinen Gruppe trainierter CrossFit-Athleten auf der Kraftmessplatte (41 m, 31 w) und Mittel/SD einer gesunden Schweizer Bevölkerungsstichprobe ab 20 Jahren mit Zugdynamometer bei 110° Kniewinkel, bezogen auf fettfreie Masse | – |
-| `multiple_jump_test` | zusätzliche Testvariante möglich | 10.3390/sports14110482 | Die Wertungsregel ist für die nutzbaren Quellen geklärt: ein ungewerteter Countermovement Jump, danach zehn Rebound-Sprünge, gewertet wird das Mittel der fünf Sprünge mit dem höchsten RSI. Die App legt die Wertung nicht eindeutig fest und führt die Höhe als Hauptwert; ihr heutiges Protokoll passt deshalb nicht | – |
 | `deadlift_3rm_aft` | zusätzliche Testvariante möglich | 10.1371/journal.pone.0283566 | Belegt, aber noch nicht eingebaut. Für Frauen 18–29 Jahre freie Werte (CC0, 83 Kadettinnen), erste Disziplin und damit ausgeruht. Männer dort durch die Obergrenze von 340 lb verfälscht. Nur für Ergebnisse mit höchstens zwei Wertungsversuchen. | – |
-| `strength_10rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v1i1.40 | Für die App-Summe aus frei gewählter Kniebeuge- und Drückvariante gibt es keine Norm | – |
 | `hr_recovery_60s` | zusätzliche Testvariante möglich | 10.3389/fphys.2024.1437962 | Für die Intervallbelastung der App gibt es keine Referenzwerte | – |
-| `bronco_shuttle_1200m` | zusätzliche Testvariante möglich | 10.1519/jsc.0000000000005381 | Super-Rugby-Perzentile je Geschlecht und Position (303 Männer, 159 Frauen) als CC-BY-4.0-Manuskript. Strecke identisch, Ablaufbedingungen in der App offen | – |
-| `inverted_row_max_reps` | zusätzliche Testvariante möglich | NHANES National Youth Fitness Survey 2012 | Als eigene Variante für Kinder und Jugendliche 6–15 ist der modifizierte Klimmzug aus einer US-Bevölkerungsstudie nutzbar (gemeinfrei). Die norwegischen Werte sind keine Norm für Körperrudern: Waagerecht zog nur, wer keinen normalen Klimmzug schaffte. | – |
 | `fv_profile_jump` | zusätzliche Testvariante möglich | 10.7717/peerj.5937 | Jiménez-Reyes 2018 (CC BY, 553 Sportler) nutzt genau Samozino-Methode, SJ 90°/2 s und den Abdruckweg der App, aber 5–8 Zusatzlasten statt 1–2. Mit einem Mehrlast-Modus werden F0, v0 und Pmax nach Sportart/Niveau als Orientierung verfügbar, meist mit n < 30. Das heutige 2–3-Punkte-Profil passt nicht | – |
 | `shuttle_4x10m` | zusätzliche Testvariante möglich | 10.3389/fpsyg.2021.627834 | Variante mit Schwammwechsel; die App läuft ohne | – |
 | `beep_test_20m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fpsyg.2021.627834 | Quelle geprüft; sie nennt keine Personenzahl je Lebensjahr, deshalb kein Vergleich | – |

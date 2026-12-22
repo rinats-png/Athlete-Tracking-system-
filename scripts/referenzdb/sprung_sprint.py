@@ -8,6 +8,9 @@ import spss
 PMC = 'https://pmc-oa-opendata.s3.amazonaws.com/'
 VARIANTE = 'KYDON führt diese Messvariante nicht.'
 KLUMPEN_FEHLT = 'Die Intervalle sind zu schmal, weil Schule oder Verein in der Datei fehlt.'
+SEKUNDEN_FEHLEN = ('Fehler in der Quelle: Zeiten mit 10, 20, 30, 40 oder 50 Sekunden kommen nie vor, 1 bis 5 Sekunden mehr als doppelt so oft wie üblich. '
+                   'Vermutlich wurde aus 4:10 beim Speichern 4:01; nicht rückrechenbar.')
+KEIN_LEISTUNGSSPORT = 'Kein Vergleich für Kampfsportler oder Leistungssportler.'
 SCHRITT = {'cm': 0.1, 'm': 0.01, 's': 0.01, 'kg': 0.1}
 MEHRERE = []
 # Unabhängige Prüfung, PRUEFUNG.md §6
@@ -44,12 +47,12 @@ class Rechnung:
         return True
 
     def gruppe(self, test, werte, *, ge, einheit, bedingungen, kennzahl, passung='variante', grund=VARIANTE, alter=(None, None),
-               klasse=None, schritt=None, **mehr):
+               klasse=None, schritt=None, besser=None, **mehr):
         merkmale = {'altersklasse': klasse} if klasse else {}
         merkmale.update(mehr.pop('merkmale', {}))
         x = g.gruppe(werte, schritt=schritt or SCHRITT[einheit], schluessel=f'{self.kennung}|{test}|{ge}|{alter[0]}|{klasse}', test=test,
                      passung=passung, bedingungen=bedingungen, kennzahl=kennzahl, einheit=einheit,
-                     besser='niedrig' if test.startswith('sprint') else 'hoch', geschlecht=ge, alter_von=alter[0], alter_bis=alter[1],
+                     besser=besser or ('niedrig' if test.startswith('sprint') else 'hoch'), geschlecht=ge, alter_von=alter[0], alter_bis=alter[1],
                      merkmale=merkmale, **mehr)
         gruende = [grund] if grund else []
         if x['n'] < g.MINDEST_ANZEIGE:
@@ -84,6 +87,19 @@ class Rechnung:
                        ausschluesse=[{'grund': k, 'zeilen': v} for k, v in self.aus.items()], gruppen=self.gruppen)
         e['pruefrechnungen'] = self.proben
         return e
+
+
+def zu_ungenau(x):
+    """Halbes Intervall über 15 % der Mitte: kein Wert (Nachtrag 12 und 14)."""
+    if x.get('orientierung'):
+        mitte, (u, o) = x['orientierung']['median'], x['orientierung']['ki95']
+    elif x['p50'] is not None:
+        mitte, (u, o) = x['p50'], x['ki95']['p50']
+    else:
+        return
+    if (o - u) / 2 > 0.15 * abs(mitte):
+        text = 'Zu unsicher: Das halbe Intervall liegt über 15 % der Mitte.'
+        x['zurueck_grund'] = text if x['zurueck_grund'] == g.AUSSTEHEND else f"{x['zurueck_grund']} {text}"
 
 
 def datensatz(kennung, dateien, **mehr):
@@ -260,6 +276,23 @@ def studierende_china(ordner, d, r):
             for blatt in ('Y2020', 'Y2021'):
                 r.probe(x, f'Jahrgang {blatt[1:]}', werte(blatt, ge, jahr), 0.02)
             r.probe(x, 'mit Einträgen von 50 cm und weniger', werte('Y2019', ge, jahr, ab=0), 0.02)
+    laeufe = {}
+    for blatt in ('Y2019', 'Y2020', 'Y2021'):  # Nachtrag 14
+        alle = [z for z in tabelle(pfad, blatt) if zu.get(z.get('Gender', '')) == 'm']
+        einmal = list({tuple(sorted(z.items())): z for z in alle}.values())
+        laeufe[blatt] = [(g.zahl(z.get('Age')), g.zahl(z.get('1000 m(s)'))) for z in einmal]
+        if blatt == 'Y2019':
+            r.aus['1000 m 2019: vollständig gleiche Zeile'] = len(alle) - len(einmal)
+            r.aus['1000 m 2019: ohne Wert oder nicht zwischen 140 und 600 s'] = sum(w is None or not 140 <= w <= 600 for _, w in laeufe[blatt])
+
+    def zeiten(blatt, jahr):
+        return [w for a, w in laeufe[blatt] if a == jahr and w is not None and 140 <= w <= 600]
+    for jahr in range(18, 23):
+        x = r.gruppe('run_1000m', zeiten('Y2019', jahr), ge='m', alter=(jahr, jahr), einheit='s', schritt=1, kennzahl='zeit', besser='niedrig', grund=SEKUNDEN_FEHLEN,
+                     bedingungen=['Studierende in China, Pflichttest, keine Sportler.', 'Gemessen im Oktober 2019; in ganzen Sekunden.',
+                                  'Die Intervalle sind zu schmal, weil der Kurs in der Datei fehlt.', KEIN_LEISTUNGSSPORT])
+        for blatt in ('Y2020', 'Y2021'):
+            r.probe(x, f'Jahrgang {blatt[1:]}', zeiten(blatt, jahr), 0.02)
     r.aus['Weitsprung 2019: ohne Wert, höchstens 0,50 m oder über 3,80 m'] = sum(w is None or not 0.5 < w <= 3.8 for _, _, w in blaetter['Y2019'])
     return r.fertig('Sun J., Qiao B., Lin C. (2025): The profound impact of COVID-19 on college students’ physical fitness. PeerJ 13:e20293, doi 10.7717/peerj.20293.',
                     'Verglichen wird mit Studierenden einer medizinischen Fachhochschule in Wenzhou (China) im jährlichen Pflichttest, nicht mit Sportlern.')

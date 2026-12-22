@@ -1,3 +1,5 @@
+import { ageAt } from '@/domain/age'
+import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -59,6 +61,7 @@ export function PlanPreviewScreen() {
             disciplineId: profile.disciplineId,
             phase,
             trainingAgeYears: profile.trainingAgeYears,
+            ageYears: ageAt(profile.birthDate, localDay()),
             availableDays: available,
             fixedSessions: hard.map((day) => ({ day, kind: 'hard_rounds' as const })),
             maxSessionMinutes: null,
@@ -67,7 +70,7 @@ export function PlanPreviewScreen() {
             mode,
           })
         : null,
-    [family, phase, profile.trainingAgeYears, profile.maxHr, available, hard, gap, mode],
+    [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gap, mode],
   )
 
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
@@ -125,6 +128,7 @@ export function PlanPreviewScreen() {
                     {t('plan.session.line', { day: t(`plan.day.${s.day}`), intent: t(`plan.intent.${s.primaryIntent}`) })}
                   </p>
                   <p className="text-[12px] text-ink-secondary">{t(`plan.rules.${rule.id}.title`)}</p>
+                  <SupervisionNote ruleId={rule.id} />
                   {s.blocks.map((b, i) => (
                     <p key={i} className="mt-1 text-[14px]">
                       {blockText(b as StoredPlannedSession['blocks'][number], t)}

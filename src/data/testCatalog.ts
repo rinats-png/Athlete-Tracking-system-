@@ -110,6 +110,11 @@ export interface TestDefinition extends TestClassification {
   deviceBound?: 'none' | 'high' | 'critical'
   derivedMetrics: string[]
   /**
+   * Eingetragene Felder, die neben der Hauptkennzahl eine eigene Referenz
+   * haben können (10RM Drücken allein, nicht die Summe mit der Kniebeuge).
+   */
+  referenceMetrics?: string[]
+  /**
    * Der Parametersatz, wenn dieser Test aus einem parametrisierten Protokoll
    * entsteht (Dauer, Zielaktion, Lage). Steht hier, damit erkennbar bleibt,
    * worin sich zwei Tests desselben Protokolls unterscheiden.
@@ -284,8 +289,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
       en: 'Maximal strength. With more than one repetition the 1RM is estimated using Epley.',
     },
     instructions: {
-      de: 'Nach Aufwärmsätzen in 2–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen.',
-      en: 'After warm-up sets, work up to a maximum in 2–5 attempts. Only clean repetitions count.',
+      de: 'Nach Aufwärmsätzen in 3–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen.',
+      en: 'After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.',
     },
     equipmentIds: [['barbell']],
     equipment: { de: 'Langhantel, Rack, Scheiben', en: 'Barbell, rack, plates' },

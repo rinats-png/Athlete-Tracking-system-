@@ -150,8 +150,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
       en: 'Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.',
     },
     instructions: {
-      de: 'Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus. Bei «Stehend, Arm gestreckt» hängt der Arm gerade neben dem Körper.',
-      en: 'Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.',
+      de: 'Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus. Bei «Stehend, Arm gestreckt» hängt der Arm gerade neben dem Körper.',
+      en: 'Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.',
     },
     equipmentIds: [['hand_dynamometer']],
     equipment: { de: 'Handdynamometer', en: 'Hand dynamometer' },
@@ -278,6 +278,8 @@ const loadedTask = (
   equipmentDe: string,
   equipmentEn: string,
   equipmentIds: EquipmentId[][],
+  /** Längste übliche Strecke in Metern; Tragen und Ziehen sind kurz, Märsche nicht. */
+  maxM = 2000,
   variants: TestField[] = [],
 ): TestBlueprint => ({
   slug,
@@ -286,7 +288,7 @@ const loadedTask = (
   fields: [
     { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: minS, max: maxS },
     { key: 'loadKg', type: 'number', unit: 'kg', required: true, min: 5, max: 300, step: 2.5 },
-    { key: 'distanceM', type: 'number', unit: 'm', required: false, min: 5, max: 2000, step: 1 },
+    { key: 'distanceM', type: 'number', unit: 'm', required: false, min: 5, max: maxM, step: 1 },
     ...variants,
     ...HR_RPE,
   ],
@@ -312,7 +314,7 @@ export const LOADED_TESTS: TestBlueprint[] = [
     'Two equal weights, upright gait, no setting down. Load and distance must match between measurements, otherwise the time is not comparable.',
     'Zwei Kurzhanteln oder Farmers-Griffe, vermessene Strecke',
     'Two dumbbells or farmers handles, measured distance',
-      [['dumbbells'], ['measured_course']], [variantField('carryForm')],
+      [['dumbbells'], ['measured_course']], undefined, [variantField('carryForm')],
   ),
   loadedTask(
     'sled_push', 521, 'Sled Push', 'Sled push', 'Sled Push', 5, 600,
@@ -345,7 +347,7 @@ export const LOADED_TESTS: TestBlueprint[] = [
       [['stairs'], ['added_load']],
   ),
   loadedTask(
-    'loaded_march', 524, 'Marsch unter Last', 'Loaded march', 'Marsch', 600, 28800,
+    'loaded_march', 524, 'Marsch unter Last', 'Loaded march', 'Marsch', 600, 86400,
     'Gehen oder Laufen mit Rucksacklast über lange Distanz. Die Kombination aus Zusatzlast und Dauer unterscheidet das militärische Profil von jedem Sportprofil.',
     'Walking or running with pack load over long distance. The combination of added load and duration separates the military profile from any sporting one.',
     'Feste Strecke mit fester Last, so schnell wie möglich. Last, Strecke und Höhenmeter müssen zwischen zwei Messungen gleich sein.',
@@ -353,6 +355,7 @@ export const LOADED_TESTS: TestBlueprint[] = [
     'Rucksack mit definierter Last, vermessene Strecke',
     'Pack with defined load, measured route',
       [['added_load'], ['measured_course']],
+    100_000,
   ),
 ]
 

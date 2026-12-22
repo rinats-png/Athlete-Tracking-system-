@@ -137,6 +137,7 @@
     "percentOfBest": "% de la mejor marca"
   },
   "storage": {
+    "reimportRuns": "Carreras rechazadas: vuelve a importar el archivo original en Análisis → Carreras. Las entradas antiguas se conservan.",
     "blocked": "El almacenamiento del dispositivo está lleno o no disponible (modo privado). Las nuevas entradas no se guardan de forma segura: exporta tus datos ahora.",
     "migrated": "Tus datos proceden de una versión anterior (versión {{from}}) y se han migrado. No se perdió nada.",
     "newerVersion": "Estos datos se guardaron con una versión más reciente de KYDON. Esta app es más antigua y no los toca: no se muestran y los cambios de esta sesión no se guardan. Actualiza la app antes de continuar.",
@@ -262,7 +263,7 @@
     "throwsB": "Proyecciones serie B",
     "throwsC": "Proyecciones serie C",
     "hrEnd": "FC justo al terminar",
-    "hrAfter1min": "FC tras 1 min",
+    "hrAfter1min": "Frecuencia cardíaca tras 1 min",
     "gripKg": "Fuerza de prensión derecha",
     "gripLeftKg": "Fuerza de prensión izquierda",
     "repsFirst30": "De ellas en los primeros 30 s",
@@ -511,7 +512,9 @@
     "lactate_threshold_4mmol": "Umbral de lactato 4 mmol/l",
     "readiness_band": "Disposición frente a tu propio rango",
     "e1rm_block_compare": "Comparación de bloques e1RM",
-    "race_station_change": "Cambio mínimo por estación"
+    "race_station_change": "Cambio mínimo por estación",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Índice de fuerza reactiva (RSI)"
   },
   "categoriesShort": {
     "endurance": "Resistencia",
@@ -717,6 +720,7 @@
       "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
       "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
       "reference_withdrawn": "El valor de comparación anterior de este test se ha retirado: la revisión de la fuente no lo confirmó para este grupo. El valor sigue siendo comparable contigo mismo.",
+      "data_doubt": "Existen valores de comparación para este test, pero hay dudas sobre los datos originales de la fuente que no se han podido aclarar. Por eso KYDON compara aquí solo con tus propios valores.",
       "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia.",
       "no_level": "Los valores de comparación valen para un nivel de rendimiento concreto. Tu perfil no indica ninguno para este deporte.",
       "no_position": "Los valores de comparación valen para una posición o prueba concreta. Tu perfil no indica ninguna para este deporte.",
@@ -1289,7 +1293,7 @@
     },
     "best": {
       "title": "Marcas",
-      "why": "Mejor e1RM por ejercicio, con su historial. Estimado por Epley con RIR; no es un 1RM medido.",
+      "why": "Mejor e1RM por ejercicio, con su historial. Estimado por Epley con RIR; no es un 1RM medido. Regla de KYDON, sin revisión científica: la reserva (RIR) cuenta como repeticiones. Se comparan las últimas 4 semanas con las 4 anteriores, a partir de cuatro días de entrenamiento en el bloque anterior y dos en el más reciente. Una diferencia solo cuenta si supera tu variación habitual, y como mínimo alrededor del 3 % (una repetición).",
       "empty": "Las marcas aparecen con la primera sesión.",
       "sessions_one": "{{count}} sesión",
       "sessions_other": "{{count}} sesiones",
@@ -1297,7 +1301,7 @@
       "block": {
         "up": "últimas 4 semanas {{delta}} % por encima de las 4 anteriores",
         "down": "últimas 4 semanas {{delta}} % por debajo de las 4 anteriores",
-        "unchanged": "últimas 4 semanas sin cambio frente a las 4 anteriores"
+        "within_noise": "últimas 4 semanas: ninguna diferencia apreciable con las 4 anteriores"
       }
     },
     "week": {
@@ -1357,7 +1361,6 @@
       "stress_above_baseline": "Estrés: media7 {{recent}} está {{pct}} % por encima de media28 {{base}}.",
       "weight_change_fast": "Peso: {{kg}} kg en siete días ({{pct}} %), fuera del marco fijado de {{limit}} % por semana.",
       "adherence_low": "Adherencia al plan: media7 {{recent}} de 5, por debajo del umbral fijado {{limit}}.",
-      "plateau": "{{exercise}}: e1RM de las últimas cuatro semanas ({{current}} kg) sin cambio frente a las cuatro anteriores ({{previous}} kg).",
       "data_thin": "Completitud {{pct}} % de los últimos 14 días, por debajo del {{limit}} % fijado."
     },
     "decision": {
@@ -1484,9 +1487,9 @@
     },
     "reference": {
       "title": "Referencia, no objetivo",
-      "why": "Lo medido vence a lo estimado: el gasto observado va antes que el calculado.",
+      "why": "Los dos gastos son estimaciones. Primero va el de tus registros y al lado el de la fórmula.",
       "observed": "Gasto observado",
-      "observedMeta": "de {{days}} días de ingesta y {{delta}} kg de cambio de peso en 28 días",
+      "observedMeta": "de {{days}} días con comidas y {{delta}} kg de diferencia entre la primera y la última semana (separadas 21 días)",
       "observedNeeds": "necesita {{days}} días con comidas y peso al inicio y al final",
       "tdee": "Gasto calculado",
       "tdeeMeta": "TMB {{bmr}} kcal × PAL {{pal}}",
@@ -1501,7 +1504,7 @@
         "1_725": "Muy activo",
         "1_9": "Extremadamente activo"
       },
-      "formula": "Tasa metabólica basal según Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·años ± constante. Error de estimación de aproximadamente ±{{error}} %. El PAL es autodeclarado, no medido.",
+      "formula": "Metabolismo basal según Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·años ± constante. En estudios con deportistas adultos, la fórmula solo quedó dentro del ±10 % del valor medido en aproximadamente la mitad de los casos (O’Neill et al. 2023, CC BY 4.0). Tómala como una estimación aproximada. El PAL es una autodeclaración, no una medición.",
       "noTarget": "Es una vara de medir, no un objetivo. La app no dice qué debes comer."
     },
     "links": {

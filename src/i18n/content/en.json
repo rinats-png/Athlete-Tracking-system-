@@ -1111,10 +1111,6 @@
     "en": "Maximal strength. With more than one repetition the 1RM is estimated using Epley.",
     "de": "Maximalkraft. Bei mehr als einer Wiederholung wird das 1RM nach Epley geschätzt."
   },
-  "After warm-up sets, work up to a maximum in 2–5 attempts. Only clean repetitions count.": {
-    "en": "After warm-up sets, work up to a maximum in 2–5 attempts. Only clean repetitions count.",
-    "de": "Nach Aufwärmsätzen in 2–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen."
-  },
   "Barbell, rack, plates": {
     "en": "Barbell, rack, plates",
     "de": "Langhantel, Rack, Scheiben"
@@ -1602,14 +1598,6 @@
   "Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.": {
     "en": "Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.",
     "de": "Maximale isometrische Griffkraft. In allen Griffkampfsportarten regelmässig leistungsbegrenzend und in keiner Wettkampfleistung enthalten."
-  },
-  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.": {
-    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.",
-    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
-  },
-  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.": {
-    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.",
-    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus. Bei «Stehend, Arm gestreckt» hängt der Arm gerade neben dem Körper."
   },
   "Dead hang": {
     "en": "Dead hang",
@@ -3359,17 +3347,9 @@
     "en": "Set the dynamometer grip span to the hand and note the setting.",
     "de": "Griffweite des Dynamometers auf die Hand einstellen und die Einstellung notieren."
   },
-  "Three attempts per hand, alternating, with at least 30 seconds rest. The highest value per hand counts.": {
-    "en": "Three attempts per hand, alternating, with at least 30 seconds rest. The highest value per hand counts.",
-    "de": "Drei Versuche je Hand im Wechsel, mit mindestens 30 Sekunden Pause. Gewertet wird der höchste Wert je Hand."
-  },
   "The arm stays in the fixed position; no swinging, no bracing against the body.": {
     "en": "The arm stays in the fixed position; no swinging, no bracing against the body.",
     "de": "Der Arm bleibt in der festgelegten Haltung; kein Schwung, kein Anlehnen an den Körper."
-  },
-  "The squeeze is held for two to three seconds, not applied as a jerk.": {
-    "en": "The squeeze is held for two to three seconds, not applied as a jerk.",
-    "de": "Der Druck wird zwei bis drei Sekunden gehalten, nicht ruckartig gegeben."
   },
   "Stop on pain in hand, wrist or elbow.": {
     "en": "Stop on pain in hand, wrist or elbow.",
@@ -7455,10 +7435,6 @@
     "en": "Record measuring height/location, sun/shade and device.",
     "de": "Messhöhe/Ort, Sonne/Schatten und Gerät dokumentieren."
   },
-  "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.": {
-    "en": "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.",
-    "de": "°C WBGT. Quelldatei nennt >28 °C als in Registerbeschreibung erwähnte ACSM-bezogene Wettkampfverschiebungsgrenze; lokale Regeln haben Vorrang."
-  },
   "Local muscle oxygenation at rest and during exercise.": {
     "en": "Local muscle oxygenation at rest and during exercise.",
     "de": "Lokale Muskeloxygenierung während Ruhe/Belastung."
@@ -7642,10 +7618,6 @@
   "HR recovery": {
     "en": "HR recovery",
     "de": "HF-Rückgang"
-  },
-  "After 3 min of defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.": {
-    "en": "After 3 min of defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.",
-    "de": "Nach 3 min definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe."
   },
   "Same load, same recovery position (seated or standing). Caffeine, sleep and room temperature affect heart rate – note them.": {
     "en": "Same load, same recovery position (seated or standing). Caffeine, sleep and room temperature affect heart rate – note them.",
@@ -9207,21 +9179,57 @@
     "en": "Students of one university, active at least three times a week, not a population sample. Held in the squat for four seconds, hands on hips, measured on a contact mat. Two attempts, three in the app. Quartiles calculated by KYDON from the individual values.",
     "de": "Studierende einer Universität, mindestens dreimal je Woche aktiv, keine Bevölkerungsstichprobe. Vier Sekunden in der Hocke gehalten, Hände an der Hüfte, auf der Kontaktmatte gemessen. Zwei Versuche, in der App drei. Quartile von KYDON aus den Einzelwerten gerechnet."
   },
-  "Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts, of three in the app. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.": {
-    "en": "Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts, of three in the app. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.",
-    "de": "Von Hand gestoppt, zuerst nach links gelaufen, jede Markierung mit der Hand berührt. Der schnellere von zwei Versuchen zählt, in der App von dreien. Nur Männer mit Rot- oder Schwarzgurt aus einem Land. Median von KYDON aus den Einzelwerten gerechnet."
+  "Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts; the app allows two to three. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.": {
+    "en": "Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts; the app allows two to three. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.",
+    "de": "Von Hand gestoppt, zuerst nach links gelaufen, jede Markierung mit der Hand berührt. Der schnellere von zwei Versuchen zählt; die App lässt zwei bis drei zu. Nur Männer mit Rot- oder Schwarzgurt aus einem Land. Median von KYDON aus den Einzelwerten gerechnet."
   },
-  "Men with a blue to black belt from two clubs. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.": {
-    "en": "Men with a blue to black belt from two clubs. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.",
-    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen. Der weitere von zwei Sprüngen zählt, in der App von dreien. Gelandet wurde auf Turnmatten. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
+  "Men with a blue to black belt from two clubs, from local to international level. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.": {
+    "en": "Men with a blue to black belt from two clubs, from local to international level. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.",
+    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Der weitere von zwei Sprüngen zählt, in der App von dreien. Gelandet wurde auf Turnmatten. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
   },
-  "Men with a blue to black belt from two clubs. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.": {
-    "en": "Men with a blue to black belt from two clubs. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.",
-    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen. Ob die Stange die Brust berühren und die Arme ganz gestreckt sein mussten, beschreibt die Quelle nicht; in der App ist beides Pflicht. Das Körpergewicht ist nicht berücksichtigt. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
+  "Men with a blue to black belt from two clubs, from local to international level. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.": {
+    "en": "Men with a blue to black belt from two clubs, from local to international level. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.",
+    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Ob die Stange die Brust berühren und die Arme ganz gestreckt sein mussten, beschreibt die Quelle nicht; in der App ist beides Pflicht. Das Körpergewicht ist nicht berücksichtigt. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
   },
-  "Men with a blue to black belt from two clubs. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.": {
-    "en": "Men with a blue to black belt from two clubs. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.",
-    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen. Die Quelle zählt eine Wiederholung bei grösster Beugung im Ellbogen, die App erst, wenn das Kinn über der Griffhöhe ist. Griffstelle, Tempo und Umgang mit Teilwiederholungen nennt die Quelle nicht. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
+  "Men with a blue to black belt from two clubs, from local to international level. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.": {
+    "en": "Men with a blue to black belt from two clubs, from local to international level. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.",
+    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Die Quelle zählt eine Wiederholung bei grösster Beugung im Ellbogen, die App erst, wenn das Kinn über der Griffhöhe ist. Griffstelle, Tempo und Umgang mit Teilwiederholungen nennt die Quelle nicht. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
+  },
+  "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.": {
+    "en": "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.",
+    "de": "Nach Aufwärmsätzen in 3–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen."
+  },
+  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.": {
+    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.",
+    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
+  },
+  "One attempt. The clock runs until the first visible drop of the hips.": {
+    "en": "One attempt. The clock runs until the first visible drop of the hips.",
+    "de": "Ein Versuch. Die Zeit läuft bis zum ersten sichtbaren Absinken der Hüfte."
+  },
+  "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.": {
+    "en": "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.",
+    "de": "Drei Versuche je Hand im Wechsel, mit 30–60 s Pause. Gewertet wird der höchste Wert je Hand."
+  },
+  "The squeeze is held for 3–5 s, not applied as a jerk.": {
+    "en": "The squeeze is held for 3–5 s, not applied as a jerk.",
+    "de": "Der Druck wird 3–5 s gehalten, nicht ruckartig gegeben."
+  },
+  "°C WBGT. Local rules take precedence.": {
+    "en": "°C WBGT. Local rules take precedence.",
+    "de": "°C WBGT. Lokale Regeln haben Vorrang."
+  },
+  "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.": {
+    "en": "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.",
+    "de": "Nach definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe."
+  },
+  "Ends after two consecutive missed lines; the last fully completed stage counts.": {
+    "en": "Ends after two consecutive missed lines; the last fully completed stage counts.",
+    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Stufe."
+  },
+  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.": {
+    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.",
+    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus. Bei «Stehend, Arm gestreckt» hängt der Arm gerade neben dem Körper."
   },
   "Super Rugby, same position": {
     "en": "Super Rugby, same position",

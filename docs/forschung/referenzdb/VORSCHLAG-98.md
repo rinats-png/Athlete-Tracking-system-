@@ -8,7 +8,7 @@ Platz 8: Gruppengrössen aus den Codes der Datei; das Baseballteam zählte die S
 
 | Rang | Test | Fundstelle | Personen je Gruppe | Nähe zum Protokoll | Grösster Haken |
 |---|---|---|---|---|---|
-| 1 | `run_1000m` | 10.7717/peerj.20293 (Blatt 2019), Gegenprobe 10.1371/journal.pone.0335309 (Blatt 2018) | Männer je Lebensjahr 18 bis 22: 355 bis 1012; 23: 64; 17: 25 (zu klein) | nah: 1000 m auf Zeit | Pflichttest chinesischer Studierender, keine Sportler; Frauen liefen 800 m. In anderen Blättern der zweiten Datei sind Spalten vertauscht |
+| gesperrt: Zeiten der Quellen beschädigt (EINBAU.md) | `run_1000m` | 10.7717/peerj.20293 (Blatt 2019), Gegenprobe 10.1371/journal.pone.0335309 (Blatt 2018) | Männer je Lebensjahr 18 bis 22: 355 bis 1012; 23: 64; 17: 25 (zu klein) | nah: 1000 m auf Zeit | Pflichttest chinesischer Studierender, keine Sportler; Frauen liefen 800 m. In anderen Blättern der zweiten Datei sind Spalten vertauscht |
 | 2 | `run_5k` | 10.6084/m9.figshare.4442066 | Männer bis 29/30–39/40–49/50–59/ab 60: 233/324/178/86/34; Frauen 167/242/97/22/4 | nah: 5000 m, aber Rennen | Zeiten selbst angegeben, Teilnahme über eine Webseite: eher ambitionierte Freizeitläufer |
 | 3 | `run_10k` | wie 2 | Männer 139/227/142/67/32; Frauen 93/163/58/22/3 | wie 2 | wie 2 |
 | 4 | `marathon_finish_time` | wie 2 | Männer 112/270/193/62/19; Frauen 92/182/71/19/2 | nah: Marathonzeit | wie 2 |
@@ -20,6 +20,15 @@ Platz 8: Gruppengrössen aus den Codes der Datei; das Baseballteam zählte die S
 | 10 | `ift_30_15` | 10.6084/m9.figshare.33368107 | männliche U17/U18-Fussballer 34 | wahrscheinlich nah, Ablauf nicht geprüft | ein Verein, Saisonvorbereitung |
 
 Alle Quellen CC BY 4.0, Platz 6 CC0.
+
+## Nachtrag nach der Rechnung
+
+- **`run_1000m` entfällt.** In allen Blättern beider Quellen fehlen Zeiten mit 10, 20, 30, 40 und 50 Sekunden vollständig, 1 bis 5 Sekunden sind mehr als doppelt so häufig wie üblich.
+  Vermutlich wurde aus 4:10 beim Speichern 4:01. Das ist nicht rückrechenbar und betrifft auch die 800 m der Frauen.
+- **`ruffier_dickson_test` entfällt vorerst.** Nach Alter getrennt bleiben 37 Männer von 18 bis 29 Jahren; das halbe Intervall liegt über 15 % der Mitte.
+- **`run_5k`, `run_10k`, `marathon_finish_time`: keine Gruppe übergeben.** Nur 5 km kommt überhaupt in Frage, für sechs Gruppen und nur mit einer eigenen Variante «Rennen». Einzelheiten: [PRUEFUNG.md](PRUEFUNG.md) §8.
+- **Fehler dieses Vorschlags:** Welle 2 hatte die Laufquelle schon als «passt nicht» eingestuft, Nachtrag 7 schloss sie aus, und die Koordination hatte Marathonzeiten aus Wettkämpfen ausgeschlossen. Das stand hier nicht.
+- **Ergebnis:** Aus den gerechneten Kandidaten schliesst derzeit keiner eine Lücke.
 
 ## Empfehlung
 

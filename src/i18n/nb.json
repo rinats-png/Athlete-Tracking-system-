@@ -137,6 +137,7 @@
     "percentOfBest": "% av beste"
   },
   "storage": {
+    "reimportRuns": "Avviste løp: importer den opprinnelige filen på nytt under Analyse → Løp. De gamle postene beholdes.",
     "blocked": "Enhetens lagring er full eller utilgjengelig (privat modus). Nye oppføringer er ikke trygt lagret — eksporter dataene dine nå.",
     "migrated": "Dataene dine kommer fra en eldre versjon (versjon {{from}}) og er overført. Ingenting gikk tapt.",
     "newerVersion": "Disse dataene ble lagret av en nyere versjon av KYDON. Denne appen er eldre og lar dem være i fred: de vises ikke, og endringer i denne økten lagres ikke. Oppdater appen før du fortsetter.",
@@ -511,7 +512,9 @@
     "lactate_threshold_4mmol": "Laktatterskel 4 mmol/l",
     "readiness_band": "Beredskap mot ditt eget spenn",
     "e1rm_block_compare": "e1RM-blokksammenligning",
-    "race_station_change": "Minste endring per stasjon"
+    "race_station_change": "Minste endring per stasjon",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Reaktiv styrkeindeks (RSI)"
   },
   "categoriesShort": {
     "endurance": "Utholdenhet",
@@ -717,6 +720,7 @@
       "comparison_locked": "Det finnes en publisert norm for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
       "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv.",
       "reference_withdrawn": "Den tidligere sammenligningsverdien for denne testen er trukket tilbake: gjennomgangen av kilden bekreftet den ikke for denne gruppen. Verdien forblir sammenlignbar med deg selv.",
+      "data_doubt": "Det finnes sammenligningsverdier for denne testen, men det er tvil om de opprinnelige dataene i kilden som ikke lot seg avklare. Derfor sammenligner KYDON her bare med dine egne verdier.",
       "old_protocol": "Målt etter en tidligere instruksjon — ingen vurdering mot referanseverdier.",
       "no_level": "Sammenligningsverdiene gjelder for et bestemt prestasjonsnivå. Profilen din oppgir ikke noe for denne idretten.",
       "no_position": "Sammenligningsverdiene gjelder for en bestemt posisjon eller øvelse. Profilen din oppgir ingen for denne idretten.",
@@ -1289,7 +1293,7 @@
     },
     "best": {
       "title": "Rekorder",
-      "why": "Beste e1RM per øvelse, med forløp. Anslått etter Epley med RIR — ikke en målt 1RM.",
+      "why": "Beste e1RM per øvelse, med forløp. Anslått etter Epley med RIR — ikke en målt 1RM. KYDON-regel, ikke vitenskapelig vurdert: reserven (RIR) teller som repetisjoner. De siste 4 ukene sammenlignes med de 4 før, fra fire treningsdager i den tidligere blokken og to i den siste. En forskjell teller først utover din vanlige variasjon, og minst rundt 3 % (én repetisjon).",
       "empty": "Rekorder oppstår med første økt.",
       "sessions_one": "{{count}} økt",
       "sessions_other": "{{count}} økter",
@@ -1297,7 +1301,7 @@
       "block": {
         "up": "siste 4 uker {{delta}} % over de 4 før",
         "down": "siste 4 uker {{delta}} % under de 4 før",
-        "unchanged": "siste 4 uker uendret mot de 4 før"
+        "within_noise": "siste 4 uker: ingen påviselig forskjell fra de 4 før"
       }
     },
     "week": {
@@ -1357,7 +1361,6 @@
       "stress_above_baseline": "Stress: snitt7 {{recent}} ligger {{pct}} % over snitt28 {{base}}.",
       "weight_change_fast": "Vekt: {{kg}} kg på sju dager ({{pct}} %), utenfor den satte rammen på {{limit}} % per uke.",
       "adherence_low": "Planetterlevelse: snitt7 {{recent}} av 5, under den satte terskelen {{limit}}.",
-      "plateau": "{{exercise}}: e1RM de siste fire ukene ({{current}} kg) uendret mot de fire før ({{previous}} kg).",
       "data_thin": "Fullstendighet {{pct}} % av de siste 14 dagene, under de satte {{limit}} %."
     },
     "decision": {
@@ -1484,9 +1487,9 @@
     },
     "reference": {
       "title": "Referanse, ikke mål",
-      "why": "Målt slår anslått: det observerte forbruket står før det beregnede.",
+      "why": "Begge forbrukstallene er anslag. Tallet fra oppføringene dine står først, tallet fra formelen ved siden av.",
       "observed": "Observert forbruk",
-      "observedMeta": "fra {{days}} dagers inntak og {{delta}} kg vektendring over 28 dager",
+      "observedMeta": "fra {{days}} dager med måltider og {{delta}} kg forskjell mellom første og siste uke (21 dagers avstand)",
       "observedNeeds": "krever {{days}} dager med måltider og vekt i start og slutt",
       "tdee": "Beregnet forbruk",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1501,7 +1504,7 @@
         "1_725": "Svært aktiv",
         "1_9": "Ekstremt aktiv"
       },
-      "formula": "Basalmetabolisme etter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. Anslagsfeil rundt ±{{error}} %. PAL er selvrapportert, ikke målt.",
+      "formula": "Hvilestoffskifte etter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier med voksne idrettsutøvere lå formelen bare for omtrent halvparten innenfor ±10 % av målt verdi (O’Neill mfl. 2023, CC BY 4.0). Bruk den som et grovt anslag. PAL er din egen oppgave, ikke en måling.",
       "noTarget": "Dette er en målestokk, ikke et mål. Appen sier ikke hva du skal spise."
     },
     "links": {

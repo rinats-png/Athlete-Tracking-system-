@@ -199,7 +199,7 @@ export const WITHDRAWN_REFERENCES: WithdrawnReference[] = [
     ageMax: 45,
     reason: 'review',
     source: { study: 'Franchini, Miarka, Matheus et al. 2011, Arch Budo 7(1):1–4', doi: null, url: null },
-    note: 'Original nicht gelesen. Der Wert der Nationalmannschaft steht nur in einer Übersicht, dort mit einer anderen Quellenangabe; der Wert der Regionalliga ist unbelegt.',
+    note: 'Original gelesen; 16 und 12 Männer, Alter nicht angegeben, keine freie Lizenz.',
     ruleIds: [
       'gi_grip_hang|durationSeconds|athlete|judo|male|16-45|mean_sd|Franchini et al. 2011, Arch Budo — Judogi-Griffausdauer|Judo — national team',
       'gi_grip_hang|durationSeconds|athlete|judo|male|18-40|mean_sd|Franchini et al., Arch Budo 2011 · Sportdiagnostik-Referenzhandbuch (Ausgangstabelle + ClinicalTrials.gov)|Judo national team — isometric gi grip',

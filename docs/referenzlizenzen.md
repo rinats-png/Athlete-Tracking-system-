@@ -70,7 +70,7 @@ Dieselben Zahlen sind auch aus den Bewertungstexten der Testbibliothek entfernt.
 | vo2max_ergospirometry, cooper_12min, beep_test_20m | Schick et al. 2010, Biology of Sport, zitiert nach Spanias et al. 2019 | Quellenprüfung | Primärarbeit nicht gelesen; laut Sekundärquelle Amateure, nicht «Wettkampfathleten». |
 | gi_grip_hang | Diaz-Lara et al. 2016, zitiert nach Andreato et al. 2017, Sports Med Open 3:9 | Quellenprüfung | Placebobedingung eines Koffeinversuchs; Alter und Ju-Jutsu nicht belegt. |
 | gi_grip_hang | Follmer et al. 2015, zitiert nach Andreato et al. 2017, Sports Med Open 3:9 | Quellenprüfung | Original nicht gelesen; Alter und Ju-Jutsu nicht belegt. |
-| gi_grip_hang | Franchini, Miarka, Matheus et al. 2011, Arch Budo 7(1):1–4 | Quellenprüfung | Original nicht gelesen. Der Wert der Nationalmannschaft steht nur in einer Übersicht, dort mit einer anderen Quellenangabe; der Wert der Regionalliga ist unbelegt. |
+| gi_grip_hang | Franchini, Miarka, Matheus et al. 2011, Arch Budo 7(1):1–4 | Quellenprüfung | Original gelesen; 16 und 12 Männer, Alter nicht angegeben, keine freie Lizenz. |
 | grip_hang_time | Diaz-Lara et al. 2016, Eur J Sport Sci | Protokoll | Die Quelle greift Stoff, die App misst den Hang an der Stange. |
 | sprint_10m | Cinarli et al. 2025, BMC Sports Sci Med Rehabil | Lizenz | CC BY-NC-ND; anderer Startabstand als in der App. |
 | cooper_12min | Cooper 1968, JAMA 203:201–204 | Quellenprüfung | Die Stufen sind in der Originalarbeit nicht belegt; Webseiten nennen einander widersprechende Fassungen. |

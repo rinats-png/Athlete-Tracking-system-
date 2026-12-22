@@ -28,6 +28,37 @@ export function needsEffortConfirmation(test: Pick<TestDefinition, 'slug'>): boo
   return !SUBMAXIMAL.has(test.slug)
 }
 
+/**
+ * Schwere Belastungen ausserhalb der Dimension Ausdauer, die im Freien oder
+ * warm stattfinden können. KYDON-Regel, nicht wissenschaftlich geprüft.
+ */
+const HOT_LOADS = new Set([
+  'murph',
+  'loaded_march',
+  'sled_push',
+  'sled_drag',
+  'sprint_drag_carry',
+  'casualty_drag_20m',
+  'obstacle_course_sim',
+  'hyrox_simulation',
+  'stair_climb',
+  'repeated_sprint_ability',
+  'repeated_sprint_bike',
+  'cindy_20min_amrap',
+  'assault_bike_10min_cal',
+  'combat_rounds',
+  'grappling_circuit_5min',
+  'sandbag_lunges_100m',
+  'burpee_broad_jump_80m',
+  'row_1000m',
+  'farmers_carry',
+])
+
+/** Zeigt die Vorbereitung den Hinweis zur Hitze? Keine Gradzahl. */
+export function heatSensitive(test: Pick<TestDefinition, 'slug' | 'dimension'>): boolean {
+  return test.dimension === 'endurance' || HOT_LOADS.has(test.slug)
+}
+
 export type ReferencePerson = RatingContext
 
 /** Messmethode und Anleitungsfassung stehen vor dem Test noch nicht fest und gelten als unbekannt. */
@@ -85,5 +116,5 @@ export function profileWouldHelp(references: ReferenceEntry[], person: Reference
 export function withheldGap(test: TestDefinition, person: ReferencePerson, measuredOn: string): RatingGap | null {
   const values = Object.fromEntries(metricKeysFor(test).map((key) => [key, 1]))
   const { gap } = selectReferences(test.slug, values, subjectBefore(person, measuredOn))
-  return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn', 'age_open', 'sample_unproven'].includes(gap) ? gap : null
+  return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn', 'data_doubt', 'age_open', 'sample_unproven'].includes(gap) ? gap : null
 }

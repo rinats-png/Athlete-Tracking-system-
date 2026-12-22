@@ -71,7 +71,7 @@ Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung a
 | Kraftdreikampf unter 20 Jahren, mit Stützausrüstung, Nachwuchsklassen | bleiben zurück: fachliche Gründe, nicht die Grösse |
 | Illinois, Ruffier-Dickson | unter 30 Personen, nur persönlicher Vergleich |
 | Schwimmen | auch nach einem Ja zu den Rechten gesperrt: Die Quelle nennt keine Personen je Alter. Eine Lizenzanfrage sollte danach fragen |
-| Bewegung und Kampfsport | geprüft ([Neubewertung](referenzdb/NEUBEWERTUNG-BEWEGUNG.md)), noch nicht eingebaut |
+| Bewegung und Kampfsport | geprüft ([Neubewertung](referenzdb/NEUBEWERTUNG-BEWEGUNG.md)); eingebaut sind T-Test Taekwondo (33) und Jiu-Jitsu (44) als Orientierung, die Sportstudierenden aus Valencia sind gesperrt ([EINBAU.md](EINBAU.md)) |
 
 ## Personenzahl nicht unmittelbar aus der Quelle
 
