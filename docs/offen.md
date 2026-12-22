@@ -43,7 +43,10 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | HYROX: Die Nutzungsbedingungen des Veranstalters untersagen laut KI-Lesung die Nutzung in KI-Systemen. Das Regelwerk 26/27 war am 22.12. zuvor kurz geladen; Kopien sind gelöscht, im Repository steht nichts daraus, weitere Abrufe sind untersagt. Zu klären: Regelwerkbezüge in App und Dossiers behalten? Werte aus frei lizenzierten Artikeln nutzen, deren Daten aus den offiziellen Ranglisten stammen? Bis dahin kein Einbau | Betreiber, rechtliche Prüfung |
 | Gruppe B: `run_2_mile` (Armee 1988) ohne ausdrücklichen Lizenzhinweis; Marathon-Finisher bleibt ausgeschlossen; Rechte an Judogi-Tabellen | Betreiber |
 | Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche. Vorschlag: [VORSCHLAG-ATHLETENEINLADUNG.md](sprint/VORSCHLAG-ATHLETENEINLADUNG.md) | Betreiber (berührt Nutzerdaten und RLS) |
-| Firefox und WebKit für die Abnahme in die Cloud-Umgebung aufnehmen | Betreiber |
+| Firefox und WebKit: laufen über GitHub (`.github/workflows/browser-abnahme.yml`, Zweig `cloud/browserlauf`), erstes Ergebnis steht aus. Echter Bildschirmleser und echtes Telefon fehlen weiter | Cloud, danach Betreiber (Gerät) |
+| Das Security Gate auf GitHub wird auf den Arbeitszweigen nicht fertig: Alle Browserfälle brauchen über zwei Stunden, erlaubt sind 30 Minuten. Letzter ganz grüner Lauf am 07.12. auf einem Designzweig. Typen, Zugriffsregeln, Schwachstellen und Geheimnissuche laufen vorher und greifen. Aufteilung in Arbeit | Cloud (Regression) |
+| Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
+| Einladung: `athlete_invitations` verlangt eine E-Mail-Adresse und erlaubt Trainern direktes Schreiben; vor dem Bau über eine neue Migration lösen (Kriterien E1–E16 in `docs/sprint/ABNAHMEKRITERIEN-NEU.md`) | Cloud, nach Abnahme des Abgleichs |
 ## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-verzeichnis`)
 
 Zehn weitere offene Datensätze (Ausdauer, Sprung, Sprint, Wurf, Unterarmstütz) sind doppelt gerechnet und durch KI unabhängig geprüft. Daraus wird **keine** Gruppe übergeben; Gründe in `docs/forschung/referenzdb/PRUEFUNG.md` §5 und §6.

@@ -127,9 +127,10 @@ export default defineConfig({
     /**
      * Firefox und WebKit für die Abnahme (O6). In der Cloud-Umgebung nicht installiert;
      * sie laufen über `.github/workflows/browser-abnahme.yml`. Telefongrösse wie bei `phone`.
-     * Der feste Chromium-Pfad darf hier nicht greifen.
+     * Der feste Chromium-Pfad darf hier nicht greifen. Nur mit `KYDON_ALLE_BROWSER=1`,
+     * sonst scheiterte `npm test` überall, wo die beiden Browser fehlen.
      */
-    ...(['firefox', 'webkit'] as const).map((name) => ({
+    ...(process.env.KYDON_ALLE_BROWSER === '1' ? (['firefox', 'webkit'] as const) : []).map((name) => ({
       name,
       use: {
         ...devices[name === 'firefox' ? 'Desktop Firefox' : 'Desktop Safari'],
