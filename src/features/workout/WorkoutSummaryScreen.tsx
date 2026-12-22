@@ -123,7 +123,7 @@ function CompareRow({ e }: { e: ExerciseSummary }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const unit = e.metric === 'e1rm' ? ' kg' : ''
-  const label = e.metric === 'e1rm' ? t('workout.summary.e1rm', { name: e.name, value: formatNumber(e.value, locale, 1) }) : t('workout.summary.reps', { name: e.name, value: e.value })
+  const label = e.metric === 'e1rm' ? t('workout.summary.e1rm', { name: e.name, value: formatNumber(e.value, locale, 1) }) : `${e.name} · ${formatNumber(e.value, locale, 0)} ${t('workout.summary.reps')}`
   const verdict = e.verdict
   const band = e.detectablePercent
   // Punkt auf der Skala: ±(2 × Schwelle) bzw. ±20 % ohne Schwelle, Mitte = gleich.
@@ -150,7 +150,7 @@ function CompareRow({ e }: { e: ExerciseSummary }) {
         {!e.previous
           ? t('workout.summary.first')
           : verdict === 'unknown_error'
-            ? t('workout.summary.unknown', { previous: `${formatNumber(e.previous.value, locale, 1)}${unit}`, count: Math.max(0, 4 - e.points) })
+            ? t(e.missing > 0 ? 'workout.summary.unknown' : 'workout.summary.same', { previous: `${formatNumber(e.previous.value, locale, 1)}${unit}`, count: e.missing })
             : t(`workout.summary.v.${verdict}`, { detectable: formatNumber(e.detectablePercent ?? 0, locale, 1) })}
         {e.metric === 'e1rm' && ` ${t('workout.summary.estimate')}`}
       </p>

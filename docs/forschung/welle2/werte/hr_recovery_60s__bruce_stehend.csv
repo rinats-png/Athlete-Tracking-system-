@@ -1,0 +1,5 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.3389/fphys.2024.1437962,Tab. 3,hr_recovery_60s,bruce_stehend,hrDropBpm,bpm,m,30,60,"Gesunde ohne Sportgewohnheit, 30–60 J. (Teilstichprobe nicht angegeben)",,mean,21.79,zwei
+10.3389/fphys.2024.1437962,Tab. 3,hr_recovery_60s,bruce_stehend,hrDropBpm,bpm,m,30,60,"Gesunde ohne Sportgewohnheit, 30–60 J. (Teilstichprobe nicht angegeben)",,sd,5.19,zwei
+10.3389/fphys.2024.1437962,Tab. 3,hr_recovery_60s,bruce_stehend,hrDropBpm,bpm,w,30,60,"Gesunde ohne Sportgewohnheit, 30–60 J. (Teilstichprobe nicht angegeben)",,mean,19.41,zwei
+10.3389/fphys.2024.1437962,Tab. 3,hr_recovery_60s,bruce_stehend,hrDropBpm,bpm,w,30,60,"Gesunde ohne Sportgewohnheit, 30–60 J. (Teilstichprobe nicht angegeben)",,sd,5.61,zwei

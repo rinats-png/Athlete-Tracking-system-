@@ -9,7 +9,9 @@ import { deriveMetrics, primaryValue } from '../src/lib/metrics/derive'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 import type { NextTestInput } from '../src/domain/nextTest'
+import type { PerformanceLevel } from '../src/types/domain'
 import { resetState } from './helpers'
+import { withReference } from './referenceFixture'
 
 /** Umbau W3-E: Ergebnis in Alltagssprache, Akzeptanz 1–7. Fiktive Daten. */
 
@@ -34,10 +36,10 @@ const lines = (r: StoredResult, disciplineId: string | null) =>
   meaningLines({ result: r, rating: rateResult(r, context(disciplineId ? [disciplineId] : [])), results: [r], locale: 'de', nextInput: input(disciplineId, [r]) })
 
 /** Ein eingerichteter Bestand mit vorgegebenen Messungen (Geschlecht m, 28 Jahre). */
-async function seed(page: Page, results: StoredResult[], disciplineId: string | null = null) {
+async function seed(page: Page, results: StoredResult[], disciplineId: string | null = null, performanceLevel: PerformanceLevel | null = null) {
   await resetState(page)
   const data = emptyData()
-  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1998-01-01', disciplineId })
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1998-01-01', disciplineId, performanceLevel })
   data.athletes[0].results = results
   await page.evaluate((store) => {
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
@@ -82,67 +84,71 @@ test('4: ohne Norm steht der Eigenvergleich mit Datum, ohne Perzentil', async ({
   await seed(page, [before, after])
   await open(page, after)
   await expect(page.getByTestId('self-comparison')).toContainText('01. März 2026')
-  await expect(page.getByTestId('self-comparison')).toContainText('mehr als damals')
-  await expect(page.getByTestId('change-certainty')).toHaveText('Messfehler noch unbekannt')
+  await expect(page.getByTestId('self-comparison')).toContainText('zur letzten Messung')
+  await expect(page.getByTestId('change-certainty')).toHaveText('Noch offen')
   await expect(page.getByTestId('result-comparison')).not.toContainText(/Perzentil|P\d/)
   await expect(page.getByTestId('result-comparison')).toContainText('keine belastbare Referenz')
 })
 
-test('4: ab vier Messungen heisst es «innerhalb Messfehler» oder «echte Änderung»', async ({ page }) => {
+test('4: ab der fünften Messung heisst es «innerhalb der Schwankung» oder «besser»', async ({ page }) => {
   const series = [50, 51, 50, 51].map((gripKg, i) => result('grip_strength', { gripKg }, { performedAt: `2026-0${i + 1}-05T09:00:00.000Z` }))
   const jump = result('grip_strength', { gripKg: 62 })
   const same = result('grip_strength', { gripKg: 51.5 }, { performedAt: '2026-04-20T09:00:00.000Z' })
   await seed(page, [...series, same, jump])
   await open(page, same)
-  await expect(page.getByTestId('change-certainty')).toHaveText('Innerhalb des Messfehlers')
+  await expect(page.getByTestId('change-certainty')).toHaveText('Innerhalb der üblichen Schwankung')
   await open(page, jump)
-  await expect(page.getByTestId('change-certainty')).toHaveText('Echte Änderung')
+  await expect(page.getByTestId('change-certainty')).toHaveText('Besser, mehr als die übliche Schwankung')
 })
 
-test('5: Modellperzentil mit ≈ und Hinweis, publiziertes ohne, nie 0 oder 100', async ({ page }) => {
-  const model = result('grip_strength', { gripKg: 35 })
-  expect(rateResult(model, context(['fencing'])).comparison?.entry.method).toBe('mean_sd')
-  expect(lines(model, 'fencing')[0].key).toBe('percentileModel')
-  const extreme = result('grip_strength', { gripKg: 95 }, { performedAt: '2026-05-02T09:00:00.000Z' })
-  await seed(page, [model, extreme], 'fencing')
-  await open(page, model)
-  await expect(page.getByTestId('result-standing')).toHaveText(/^≈ Perzentil \d+$/)
-  await expect(page.getByTestId('result-comparison')).toContainText('Modellschätzung aus Mittelwert und Streuung')
-  await open(page, extreme)
-  await expect(page.getByTestId('result-standing')).not.toHaveText(/Perzentil (0|100)\b/)
+/** Kniebeuge, 170 kg bei 75 kg im Kraftdreikampf: ein veröffentlichtes Perzentil aus dem Bestand. */
+const squat = (loadKg: number, over: Partial<StoredResult> = {}) =>
+  result('back_squat_1rm', { loadKg, reps: 1 }, { ...over, protocol: { version: '1.0', method: 'direct_1rm', tester: '', deviation: '', abortReason: '', invalidAttempts: [] } })
+const kdk: RatingContext = { ...context(['powerlifting']), mainSport: { disciplineId: 'powerlifting', performanceLevel: 'competitive', position: '', weightClass: '' } }
 
-  // Publiziertes Perzentil an derselben Gruppe, nachgestellt.
-  const rating = rateResult(model, context(['fencing']))
-  const published = { ...rating, comparison: { ...rating.comparison!, entry: { ...rating.comparison!.entry, method: 'percentiles' as const } } }
-  expect(meaningLines({ result: model, rating: published, results: [model], locale: 'de', nextInput: input('fencing', [model]) })[0].key).toBe('percentile')
+test('5: Modellperzentil heisst Modell, publiziertes nicht; ausserhalb der Quelle steht keines', async ({ page }) => {
+  const model = result('grip_strength', { gripKg: 35 })
+  // Im Bestand gibt es keine Gruppe mit Mittelwert und Streuung mehr; hier nachgestellt.
+  withReference({ testSlug: 'grip_strength', metricKey: 'gripKg', method: 'mean_sd', mean: 33, sd: 9, disciplineIds: ['fencing'] }, () => {
+    expect(lines(model, 'fencing')[0].key).toBe('percentileModel')
+  })
+  const published = squat(170)
+  expect(rateResult(published, kdk).comparison?.entry.method).toBe('percentiles')
+  const extreme = squat(500, { performedAt: '2026-05-02T09:00:00.000Z' })
+  await seed(page, [published, extreme], 'powerlifting', 'competitive')
+  await open(page, published)
+  await expect(page.getByTestId('result-standing')).toHaveText(/^Perzentil \d+$/)
+  await expect(page.getByTestId('result-comparison')).not.toContainText('Modellschätzung')
+  await open(page, extreme)
+  await expect(page.getByTestId('result-comparison')).not.toContainText(/Perzentil (0|100)\b/)
 })
 
 test('6: Ergebnisansicht und CSV nennen dieselbe Regel', async ({ page }) => {
-  const r = result('grip_strength', { gripKg: 35 })
-  const candidate = lookupCandidate(r, context(['fencing']))!
-  await seed(page, [r], 'fencing')
+  const r = squat(170)
+  const candidate = lookupCandidate(r, kdk)!
+  await seed(page, [r], 'powerlifting', 'competitive')
   await open(page, r)
   await expect(page.getByTestId('result-comparison')).toHaveAttribute('data-rule', candidate.ruleId)
   const athlete = emptyData().athletes[0]
-  athlete.profile = { ...athlete.profile, sex: 'male', birthDate: '1998-01-01', disciplineId: 'fencing' }
+  athlete.profile = { ...athlete.profile, sex: 'male', birthDate: '1998-01-01', disciplineId: 'powerlifting', performanceLevel: 'competitive' }
   athlete.results = [r]
   expect(resultsToCsv({ ...athlete, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')).toContain(candidate.ruleId)
 })
 
 test('7: alter Stempel zeigt «neu berechnet», eine verschwundene Regel «Regel zurückgezogen»', async ({ page }) => {
-  const base = result('grip_strength', { gripKg: 35 })
-  const stamp = referenceStampOf(base, context(['fencing']))!
+  const base = squat(170)
+  const stamp = referenceStampOf(base, kdk)!
   const current = { ...base, reference: stamp }
-  expect(reclassification(base, context(['fencing']))).toBeNull()
-  expect(reclassification(current, context(['fencing']))).toBeNull()
-  const old = result('grip_strength', { gripKg: 36 }, { performedAt: '2026-05-02T09:00:00.000Z', reference: { ...stamp, referenceVersion: '2025-01-01' } })
-  expect(reclassification(old, context(['fencing']))).toBe('recalculated')
+  expect(reclassification(base, kdk)).toBeNull()
+  expect(reclassification(current, kdk)).toBeNull()
+  const old = squat(171, { performedAt: '2026-05-02T09:00:00.000Z', reference: { ...stamp, referenceVersion: '2025-01-01' } })
+  expect(reclassification(old, kdk)).toBe('recalculated')
   // Die Regel gibt es noch, sie passt nur nicht mehr zur Person: neu berechnet, nicht zurückgezogen.
   expect(reclassification(old, context())).toBe('recalculated')
-  const gone = result('grip_strength', { gripKg: 37 }, { performedAt: '2026-05-03T09:00:00.000Z', reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
-  expect(reclassification(gone, context(['fencing']))).toBe('withdrawn')
+  const gone = squat(172, { performedAt: '2026-05-03T09:00:00.000Z', reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
+  expect(reclassification(gone, kdk)).toBe('withdrawn')
 
-  await seed(page, [current, old, gone], 'fencing')
+  await seed(page, [current, old, gone], 'powerlifting', 'competitive')
   await open(page, current)
   await expect(page.getByTestId('reclassified')).toHaveCount(0)
   await open(page, old)
@@ -152,7 +158,7 @@ test('7: alter Stempel zeigt «neu berechnet», eine verschwundene Regel «Regel
   await expect(page.getByTestId('reclassified')).toContainText('Regel zurückgezogen')
   await expect(page.getByTestId('reclassified')).toContainText('Dein Messwert ist unverändert')
   await page.goto('/einseiter', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('rule-status-grip_strength')).toHaveText('Regel zurückgezogen')
+  await expect(page.getByTestId('rule-status-back_squat_1rm')).toHaveText('Regel zurückgezogen')
 })
 
 test('Aktionsleiste: Messtag, Rohdaten, Nochmals, Wiederholung, Bericht — ohne Preisliste, 320 px ohne Überlauf', async ({ page }) => {

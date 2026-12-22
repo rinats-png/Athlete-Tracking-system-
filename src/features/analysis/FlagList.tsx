@@ -9,9 +9,9 @@ import {
   Trophy,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { formatAmount, formatSigned } from '@/lib/format'
-import { useLocale } from '@/features/shared/useLocale'
 import type { Flag, FlagKind } from '@/domain/flags'
+import { useLocale } from '@/features/shared/useLocale'
+import { formatChange, formatDifference } from '@/lib/resultView'
 
 /**
  * Markierungen zu einem Ergebnis (§72).
@@ -42,19 +42,12 @@ const TONE: Partial<Record<FlagKind, string>> = {
   submaximal_effort: 'text-warning',
 }
 
-export function FlagList({ flags, className }: { flags: Flag[]; className?: string }) {
+export function FlagList({ slug, flags, className }: { slug: string; flags: Flag[]; className?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  const change = ({ changePercent, difference }: Flag['values'], signed: boolean) =>
+    formatChange(slug, { changePercent: typeof changePercent === 'number' ? changePercent : null, difference: typeof difference === 'number' ? difference : null }, locale, { signed })
   if (flags.length === 0) return null
-
-  // Zahlen in der Schreibweise der Sprache: Prozente mit Vorzeichen («−9,8»).
-  const shown = (flag: Flag) =>
-    Object.fromEntries(
-      Object.entries(flag.values).map(([k, v]) => [
-        k,
-        typeof v !== 'number' ? v : k === 'changePercent' && flag.kind !== 'efficiency_gain' ? formatSigned(v, locale, 1) : formatAmount(v, locale),
-      ]),
-    )
 
   return (
     <ul className={cn('flex flex-wrap gap-x-3 gap-y-1', className)}>
@@ -70,7 +63,11 @@ export function FlagList({ flags, className }: { flags: Flag[]; className?: stri
             className={cn('flex items-center gap-1 text-[12px]', TONE[flag.kind] ?? 'text-ink-secondary')}
           >
             <Icon size={12} strokeWidth={2.2} aria-hidden />
-            {t(key, shown(flag))}
+            {t(key, {
+              ...flag.values,
+              ...(typeof flag.values.previous === 'number' && { previous: formatDifference(slug, flag.values.previous, locale, { near: flag.values.previous, signed: false }) }),
+              change: change(flag.values, flag.kind !== 'efficiency_gain'),
+            })}
           </li>
         )
       })}

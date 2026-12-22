@@ -1,6 +1,6 @@
 import { protocolKey } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
-import { comparableResults, typicalErrorPercent, DETECTION_FACTOR } from '@/domain/change'
+import { comparableResults, judgeAgainst } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { comparableByProtocol } from '@/domain/protocolRevision'
@@ -25,8 +25,8 @@ const monthOf = (iso: string): number => Number(localDay(new Date(iso)).slice(5,
  * peinlichste Stelle der App: sie steht dann als Bild in einem Gruppenchat.
  *
  * Deshalb gilt hier dasselbe Mass wie am einzelnen Ergebnis: eine
- * Verbesserung zählt nur, wenn sie grösser ist als die eigene Streuung mal
- * {@link DETECTION_FACTOR}. Was darunter liegt, erscheint als «stabil», nicht
+ * Verbesserung zählt nur, wenn sie über der Schwelle aus der eigenen Streuung
+ * liegt (`judgeAgainst` in change.ts). Was darunter liegt, erscheint als «stabil», nicht
  * als Fortschritt.
  *
  * Ein persönlicher Bestwert dagegen ist ein Fakt und braucht kein Mass: die
@@ -38,7 +38,12 @@ export interface YearTestChange {
   testSlug: string
   first: number
   last: number
-  changePercent: number
+  /** Richtungsbereinigt: positiv heisst besser; null, wo Prozent nichts bedeuten. */
+  changePercent: number | null
+  /** In der Einheit des Tests, Vorzeichen wie gemessen. */
+  difference: number
+  /** In Richtung «besser», auch wo es keine Prozentangabe gibt. */
+  up: boolean
   /** Grösser als die eigene Streuung? Null, wenn die Streuung unbekannt ist. */
   proven: boolean | null
 }
@@ -88,32 +93,29 @@ export function yearReview(
     const list = comparableResults(all, testSlug, undefined, latest)
     if (list.length < 2) continue
     const sorted = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))
-    const first = sorted[0].score as number
-    const last = sorted[sorted.length - 1].score as number
-    if (first === 0) continue
-    const raw = ((last - first) / Math.abs(first)) * 100
-    const changePercent =
-      Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
+    const [first, last] = [sorted[0], sorted[sorted.length - 1]]
 
-    // Das Mass kommt aus der GESAMTEN Historie, nicht nur aus dem Jahr: die
-    // Streuung eines Tests ist eine Eigenschaft des Tests und des Athleten,
-    // keine des Kalenders.
-    const error = typicalErrorPercent(results, testSlug, undefined, latest)
+    // Das Mass kommt aus der GESAMTEN Historie davor, nicht nur aus dem Jahr:
+    // die Streuung eines Tests ist eine Eigenschaft des Tests und des
+    // Athleten, keine des Kalenders.
+    const { verdict, changePercent, difference } = judgeAgainst(results, last, [first])
     changes.push({
       testSlug,
-      first,
-      last,
+      first: first.score as number,
+      last: last.score as number,
       changePercent,
-      proven: error == null ? null : Math.abs(changePercent) > error * DETECTION_FACTOR,
+      difference,
+      up: difference > 0 !== (test.direction === 'lower_is_better'),
+      proven: verdict === 'unknown_error' ? null : verdict !== 'within_noise',
     })
   }
-  changes.sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent))
+  changes.sort((a, b) => Math.abs(b.changePercent ?? 0) - Math.abs(a.changePercent ?? 0))
 
   const proven = changes.filter((c) => c.proven === true)
-  const biggestGain = proven.filter((c) => c.changePercent > 0)[0] ?? null
+  const biggestGain = proven.find((c) => c.up) ?? null
   // `proven` ist nach dem Betrag der Änderung sortiert — der erste Rückgang
   // ist damit der grösste, nicht der kleinste.
-  const biggestDrop = proven.find((c) => c.changePercent < 0) ?? null
+  const biggestDrop = proven.find((c) => !c.up) ?? null
 
   return {
     year,

@@ -615,8 +615,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
   ),
   squat_jump: verticalJump(
     bi(
-      'Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei Sekunden ruhig stehen.',
-      'From a held squat, about 90 degrees at the knee, still for two seconds.',
+      'Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei oder drei Sekunden ruhig stehen.',
+      'From a held squat, about 90 degrees at the knee, still for two or three seconds.',
     ),
     [
       bi(
@@ -959,8 +959,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
     ],
     standardise: [
       bi(
-        'Armhaltung gleich halten: am Körper anliegend oder ausgestreckt ergibt verschiedene Werte.',
-        'Keep the arm position: at the side or extended gives different values.',
+        'Körper- und Armhaltung gleich halten: sitzend oder stehend, am Körper anliegend oder ausgestreckt ergibt verschiedene Werte.',
+        'Keep body posture and arm position: seated or standing, at the side or extended gives different values.',
       ),
       bi(
         'Dasselbe Gerät und dieselbe Griffweite verwenden.',

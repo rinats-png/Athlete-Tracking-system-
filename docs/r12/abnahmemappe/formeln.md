@@ -205,7 +205,7 @@ Prüfer/in: ______________ Datum: __________
 
 **Ermüdungsresistenz, Wettkampfsimulation (B / C / A)** · P2
 
-- **Rechnung:** Quotient ermüdet/frisch (B); Untergrenze 3 Prozentpunkte (C); Veränderung gegen die eigene Streuung 1,96·√2 (A).
+- **Rechnung:** Quotient ermüdet/frisch (B); Untergrenze 3 Prozentpunkte (C); Veränderung gegen die eigene Streuung wie in `change.ts` (A).
 - **Offene Frage:** Untergrenze 3 Prozentpunkte belegen oder an den typischen Fehler koppeln?
 
 **Entscheidung:** ☐ freigegeben ☐ abgelehnt ☐ ändern  
@@ -276,10 +276,11 @@ Prüfer/in: ______________ Datum: __________
 
 **Messfehler: Mindestzahl und Schwelle (A; Mindestzahl C)** · P1
 
-- **Rechnung:** TE = SD der prozentualen Differenzen / √2, nachweisbar ab 1,96·√2·TE (`src/domain/change.ts:43`, `:119`), ab 4 Messungen.
+- **Rechnung bis 22.12.2026:** TE = SD der prozentualen Differenzen / √2, nachweisbar ab 1,96·√2·TE, ab 4 Messungen.
+- **Rechnung seither:** Unterschied zum Mittel der vier Messungen davor > max(t(0,975; df)·s·√(1 + 1/4), ein Ableseschritt); s aus den Folgedifferenzen aller früheren Messungen, ab der 5. Messung (`judgeDifference` in `src/domain/change.ts`; Zahlen `docs/sprint/OFFEN-AENDERUNGSREGEL.md`, Teil A).
 - **Quelle:** Hopkins 2000, Sports Med 30(1):1–15, PMID 10907753.
 - **Befund (aus R11, bestätigt):** Die zu bewertende Änderung geht selbst in die Streuung ein; bei genau 4 Messungen kann ein einzelner Sprung nie als nachweisbar gelten (Schwelle 1,96·D/√3 > D). Vorsichtig im Sinne von Regel 7, für Nutzer aber nicht offensichtlich (R11 V10).
-- **Offene Frage:** V10 — Hinweis bei 4 Messungen oder Leave-one-out?
+- **Offene Frage:** V10 ist mit der neuen Regel beantwortet (der beurteilte Wert bleibt draussen). Offen: Freigabe der neuen Regel und der Literaturwerte in `src/data/measurementError.ts`.
 
 **Entscheidung:** ☐ freigegeben ☐ abgelehnt ☐ ändern  
 Prüfer/in: ______________ Datum: __________

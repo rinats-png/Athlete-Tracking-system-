@@ -1,5 +1,6 @@
 import type { TestBlueprint, TestField } from './testCatalog'
 import { deriveRowing } from './testDeriveShared'
+import { variantField } from './testVariants'
 import { fatigueIndexPercent } from '@/lib/metrics'
 
 /**
@@ -185,6 +186,8 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     primaryUnit: "N",
     fields: [
       { key: 'peakForceN', type: 'number', unit: "N", required: true, min: 100, max: 12000, step: 1 },
+      variantField('punchType'),
+      variantField('bodySide'),
     ],
     protocol: { mode: 'attempts', attempts: 3 },
     requiresBodyWeight: false,
@@ -205,6 +208,8 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     primaryUnit: "W/kg",
     fields: [
       { key: 'punchPowerWkg', type: 'number', unit: "W/kg", required: true, min: 5, max: 2000, step: 0.1 },
+      variantField('punchType'),
+      variantField('bodySide'),
     ],
     protocol: { mode: 'attempts', attempts: 3 },
     requiresBodyWeight: false,
@@ -215,7 +220,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     name: { de: "Schlagleistung (PowerKube)", en: "Punch power (PowerKube)" },
     shortName: { de: "Schlagleistung", en: "Punch power" },
     summary: { de: "Relative Schlagleistung mit PowerKube-System.", en: "Relative punch power with the PowerKube system." },
-    instructions: { de: "Körpergewicht erfassen. PowerKube kalibrieren. Jab, Cross und Hook getrennt testen.", en: "Record body weight. Calibrate the PowerKube. Test jab, cross and hook separately." },
+    instructions: { de: "Körpergewicht erfassen. PowerKube kalibrieren. Jede Schlagart und Körperseite getrennt testen.", en: "Record body weight. Calibrate the PowerKube. Test each punch type and body side separately." },
     equipmentIds: [['punch_sensor']],
     equipment: { de: "PowerKube-Schlagleistungssystem, Handschuhe, Waage", en: "PowerKube punch power system, gloves, scale" },
   },

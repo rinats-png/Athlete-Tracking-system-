@@ -14,10 +14,9 @@ import { runInsights } from '../src/domain/insightEngine'
 import { journey } from '../src/domain/journey'
 import { answer } from '../src/domain/askKydon'
 import { recentChanges } from '../src/domain/performanceView'
-import { personalComparison } from '../src/domain/personalComparison'
 import { weekReview } from '../src/domain/weekReview'
 import { yearReview } from '../src/domain/yearReview'
-import { isPersonalBest, deltaPercent, radarProfile } from '../src/lib/scoring'
+import { isPersonalBest, radarProfile } from '../src/lib/scoring'
 import { resultsToCsv } from '../src/lib/export/csv'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
@@ -86,8 +85,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
 
       expect(changeReport(all, neu)).toMatchObject({ verdict: 'first', previous: null, otherProtocol: 4 })
       expect(isPersonalBest(all, neu)).toBe(false)
-      expect(deltaPercent(all, neu)).toBeNull()
-      expect(personalComparison(all, neu)).toBeNull()
+      expect(changeReport(all, neu).sincePrevious).toBeNull()
       expect(comparableResults(all, slug).map((r) => r.id)).toEqual(['n'])
       expect(personalBests(all)[0]).toMatchObject({ attempts: 1, result: { id: 'n' } })
       expect(journey(all, [], asOf).filter((n) => n.kind === 'personal_best')).toEqual([])

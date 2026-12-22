@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { compareAssessments, testTrend } from '../src/domain/analytics'
-import { changeReport, directedPercent } from '../src/domain/change'
-import { deltaPercent } from '../src/lib/scoring'
+import { changeReport, directedPercent, hasRatioScale } from '../src/domain/change'
 import { toSummaries } from '../src/lib/resultView'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
@@ -37,11 +36,15 @@ test('Fachlogik: jeder Test urteilt in seiner Richtung', () => {
     for (const besser of [true, false]) {
       const soll = besser ? 1 : -1
       const rs = paar(t.slug, t.direction === 'lower_is_better', besser)
+      if (!hasRatioScale(t.slug)) {
+        if (directedPercent(t.slug, rs[0].score!, rs[1].score!) != null) falsch.push(`${t.slug}:ohne Verhältnis:${besser}`)
+        continue
+      }
       const werte = {
-        deltaPercent: deltaPercent(rs, rs[1]),
-        liste: toSummaries(rs, 'de')[1].deltaPercent,
+        liste: toSummaries(rs, 'de')[1].delta?.changePercent,
         directedPercent: directedPercent(t.slug, rs[0].score!, rs[1].score!),
         changeReport: changeReport(rs, rs[1]).changePercent,
+        seitVorwert: changeReport(rs, rs[1]).sincePrevious?.changePercent,
         // Trend erst ab drei Punkten, Assessment-Vergleich zwischen zwei Testtagen.
         trend: testTrend([...rs, { ...rs[1], id: 'c', performedAt: '2026-03-10T11:00:00.000Z' }], t.slug).changeOverSpanPercent,
         assessment: compareAssessments({ results: rs.map((r, i) => ({ ...r, assessmentId: String(i) })) } as never, '0', '1')[0].changePercent,
@@ -53,7 +56,7 @@ test('Fachlogik: jeder Test urteilt in seiner Richtung', () => {
 })
 
 for (const besser of [true, false]) {
-  test(`«Alle Ergebnisse»: ${besser ? 'bessere' : 'schlechtere'} Messung in allen Tests gleich gefärbt und mit Vorzeichen`, async ({ page }) => {
+  test(`«Alle Ergebnisse»: ${besser ? 'bessere' : 'schlechtere'} Messung in allen Tests mit richtigem Vorzeichen, ohne Farbe`, async ({ page }) => {
     await openGuest(page)
     const results = TEST_CATALOG.flatMap((t) => paar(t.slug, t.direction === 'lower_is_better', besser))
     await page.evaluate((results) => {
@@ -64,16 +67,14 @@ for (const besser of [true, false]) {
     await page.goto('/verlauf/werte', { waitUntil: 'domcontentloaded' })
     const zeilen = page.getByRole('main').locator('table').last().locator('tbody tr')
     await expect(zeilen).toHaveCount(results.length)
-    const zellen = await zeilen.evaluateAll((rows) =>
-      rows.map((r) => {
-        const badge = r.querySelectorAll('td')[3].querySelector('span')!
-        return { text: badge.textContent!, klasse: badge.className }
-      }),
-    )
-    // Die Hälfte sind erste Messungen («—»); jede andere folgt der Leistung.
-    const bewertet = zellen.filter((z) => z.text.includes('%'))
-    expect(bewertet).toHaveLength(TEST_CATALOG.length)
-    const falsch = bewertet.filter((z) => !z.klasse.includes(besser ? 'text-delta-up' : 'text-delta-down') || !z.text.startsWith(besser ? '+' : '-'))
-    expect(falsch).toEqual([])
+    const zellen = await zeilen.evaluateAll((rows) => rows.map((r) => r.querySelectorAll('td')[3].outerHTML))
+    expect(zellen.filter((z) => z.includes('text-delta'))).toEqual([])
+    // Die Hälfte sind erste Messungen («—»). Prozent folgen der Leistung, eine blosse Differenz dem Messwert.
+    const texte = zellen.map((z) => z.replace(/<[^>]*>/g, '')).filter((z) => z !== '—')
+    expect(texte).toHaveLength(TEST_CATALOG.length)
+    // Mit Verhältnisskala ist «+» = besser; ohne sie «+» = gestiegener Messwert (10 → 11 statt 9).
+    const plus = TEST_CATALOG.filter((t) => (hasRatioScale(t.slug) ? besser : besser !== (t.direction === 'lower_is_better'))).length
+    expect(texte.filter((z) => z.startsWith('+'))).toHaveLength(plus)
+    expect(texte.filter((z) => /^[-−]/.test(z))).toHaveLength(TEST_CATALOG.length - plus)
   })
 }

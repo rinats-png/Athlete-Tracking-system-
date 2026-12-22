@@ -1,0 +1,13 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.64898/2026.06.24.26356347,Table 1,jjapt,4x1min_45s,jjapt_4saetze_peak,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, erste Sitzung",23,mean,18.7,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,4x1min_45s,jjapt_4saetze_peak,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, erste Sitzung",23,sd,2.4,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,4x1min_45s,jjapt_4saetze_sum,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, erste Sitzung",23,mean,69.6,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,4x1min_45s,jjapt_4saetze_sum,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, erste Sitzung",23,sd,9.3,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,5x1min_45s,jjapt_5saetze_peak,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, erste Sitzung",23,mean,19,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,5x1min_45s,jjapt_5saetze_peak,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, erste Sitzung",23,sd,2.4,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,5x1min_45s,jjapt_5saetze_sum,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, erste Sitzung",23,mean,88.2,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,5x1min_45s,jjapt_5saetze_sum,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, erste Sitzung",23,sd,11.8,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,4x1min_45s,jjapt_4saetze_peak,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, Test-Retest",23,ICC,0.74,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,4x1min_45s,jjapt_4saetze_sum,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, Test-Retest",23,ICC,0.82,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,5x1min_45s,jjapt_5saetze_peak,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, Test-Retest",23,ICC,0.79,zwei
+10.64898/2026.06.24.26356347,Table 1,jjapt,5x1min_45s,jjapt_5saetze_sum,Wdh.,gemischt,,,"Amateur-BJJ Brasilien, Test-Retest",23,ICC,0.80,zwei
