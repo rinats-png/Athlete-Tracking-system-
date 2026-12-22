@@ -17,6 +17,7 @@ import { axisLabel } from '@/data/profileAxes'
 import { formatDate, formatMeasurement } from '@/lib/format'
 import type { AppLocale } from '@/types/domain'
 import { pick } from '@/i18n/pick'
+import { ScrollRegion } from './ScrollRegion'
 
 /**
  * Athleten nebeneinander (§37, §38).
@@ -112,7 +113,7 @@ export function AthleteCompare() {
         <>
           <Panel className="mb-4">
             <PanelHeader title={t('compare.axes')} subtitle={t('compare.axesHint')} />
-            <div className="overflow-x-auto">
+            <ScrollRegion label={t('compare.axes')}>
               <table className="w-full min-w-[520px] border-collapse text-[13px]">
                 <thead>
                   <tr className="border-b border-line text-left">
@@ -141,7 +142,7 @@ export function AthleteCompare() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </Panel>
 
           {comparisons.length === 0 ? (
@@ -174,7 +175,7 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
           selected: comparison.selected,
         })}
       />
-      <div className="overflow-x-auto">
+      <ScrollRegion label={pick(test.name, locale)}>
         <table className="w-full min-w-[520px] border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-line text-left">
@@ -214,7 +215,7 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
             })}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       {comparison.gaps.length > 0 && (
         <div className="border-t border-line px-4 py-3">
           <span className="label-tag">{t('compare.gapsTitle')}</span>

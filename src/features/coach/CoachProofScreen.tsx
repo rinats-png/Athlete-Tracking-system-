@@ -14,6 +14,7 @@ import { DETECTION_FACTOR } from '@/domain/change'
 import { formatDate, formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
+import { ScrollRegion } from './ScrollRegion'
 
 /**
  * Wirksamkeitsnachweis — für den Druck gebaut, wie der Bericht.
@@ -71,7 +72,7 @@ export function CoachProofScreen() {
           <div className="grid gap-4 lg:grid-cols-2">
             <Panel>
               <PanelHeader title={t('coachDash.proof.perAthlete')} />
-              <div className="overflow-x-auto">
+              <ScrollRegion label={t('coachDash.proof.perAthlete')}>
                 <table className="w-full min-w-[680px] text-[13px]">
                   <thead>
                     <tr className="border-b border-line text-left text-ink-muted">
@@ -100,12 +101,12 @@ export function CoachProofScreen() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </ScrollRegion>
             </Panel>
 
             <Panel>
               <PanelHeader title={t('coachDash.proof.perTest')} />
-              <div className="overflow-x-auto">
+              <ScrollRegion label={t('coachDash.proof.perTest')}>
                 <table className="w-full min-w-[440px] text-[13px]">
                   <thead>
                     <tr className="border-b border-line text-left text-ink-muted">
@@ -128,7 +129,7 @@ export function CoachProofScreen() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </ScrollRegion>
             </Panel>
           </div>
         </>
