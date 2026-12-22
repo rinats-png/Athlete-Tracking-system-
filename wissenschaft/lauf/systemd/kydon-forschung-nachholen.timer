@@ -1,0 +1,10 @@
+[Unit]
+Description=KYDON: täglich offene Recherche-Aufgaben nachholen
+
+[Timer]
+OnCalendar=*-*-* 11:23:00 Europe/Berlin
+OnStartupSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

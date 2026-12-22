@@ -79,3 +79,26 @@ Vor jedem Commit: `npm run lint`, betroffene Prüffälle, bei Sprachtexten
 - Kleine, geprüfte Schritte; keine neuen Bibliotheken ohne Rückfrage.
 - Nutzerdaten, Preise, RLS und Rechtstexte nur nach Rückfrage ändern.
 - Keine Modellnamen in Commits, Code oder Doku.
+
+## Cloud-Übergabe (Zweig `cloud/uebergabe`)
+
+Dieser Zweig enthält zusätzlich die Übergabe für eine Cloud-Sitzung ohne Zugriff auf den lokalen Entwicklungsrechner.
+Die obigen Regeln bleiben unverändert gültig; die Übergabedokumente ergänzen sie nur.
+
+**Reihenfolge am Sitzungsanfang:**
+
+1. [CLOUD-START.md](CLOUD-START.md): Befehle, Umgebungsvariablen (nur Namen), blockierte Schritte.
+2. [MASTERSTATUS.md](MASTERSTATUS.md): Stand, Fortschrittswerte, offene Punkte.
+3. [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md) und [docs/entscheidungen/](docs/entscheidungen/ENTSCHEIDUNGEN-Nutzer.md): verbindliche Entscheidungen des Nutzers.
+4. [SPRINTPLAN.md](SPRINTPLAN.md), [WIEDERANLAUF.md](WIEDERANLAUF.md): Arbeitsteilung und Wiederaufnahme.
+5. [WISSENSCHAFT.md](WISSENSCHAFT.md), [ABNAHMEMATRIX.md](ABNAHMEMATRIX.md): Forschungsstand und Abnahmestatus.
+6. Vollständiger Wortlaut der Aufträge: [docs/masterauftraege/](docs/masterauftraege/).
+
+**Zusätzliche harte Regeln für die Übergabephase:**
+
+- Kein Merge in `main`, kein Deployment, kein Force-Push, keine Produktionszugriffe, keine echten Konten.
+- Nichts als «abgenommen» melden ohne den Nachweis aus Abschnitt G des Masterauftrags und der Abnahmematrix. Mock-Tests genügen für die Abnahme der Synchronisation nicht.
+- Keine Modellnamen, keine E-Mail-Adressen, keine personenbezogenen Angaben, keine Zugangsdaten in Dateien, Commits oder Berichten. Das Repository ist öffentlich lesbar.
+- Lizenzpflichtige Forschungsdaten (CC BY-NC, CC BY-NC-ND, ungeklärt) nie als Inhalt übernehmen, nur als Verweis mit Quelle. Die Liste der absichtlich nicht übertragenen Unterlagen steht in [docs/AUSSCHLUSS.md](docs/AUSSCHLUSS.md).
+- Keine externe Kontaktaufnahme (Rechteanfragen, Behörden) ohne ausdrückliche Freigabe des Nutzers.
+- Commits deutsch, Autor «Claude» mit der Anthropic-noreply-Adresse (Wert wie bei den bisherigen Umbau-Commits: `git log -1 --format=%ae umbau/integration`), Trailer «Co-Authored-By: Claude Code» mit derselben Adresse.

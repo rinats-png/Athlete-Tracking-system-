@@ -1,0 +1,1671 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kydon-referenz-1",
+ "title": "KYDON Referenzextrakt",
+ "type": "array",
+ "items": {
+  "$ref": "#/$defs/Referenz"
+ },
+ "$defs": {
+  "Methodik": {
+   "additionalProperties": false,
+   "properties": {
+    "zusatz": {
+     "additionalProperties": true,
+     "description": "Felder ausserhalb des Schemas, unveraendert",
+     "title": "Zusatz",
+     "type": "object"
+    },
+    "messverfahren": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Messverfahren"
+    },
+    "geraete": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Geraete"
+    },
+    "vorbereitung": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Vorbereitung"
+    },
+    "versuche": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Versuche"
+    },
+    "auswertung": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Auswertung"
+    },
+    "best_oder_mittel": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Best Oder Mittel"
+    },
+    "bedingungen": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Bedingungen"
+    },
+    "einflussfaktoren": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Einflussfaktoren"
+    }
+   },
+   "title": "Methodik",
+   "type": "object"
+  },
+  "Population": {
+   "additionalProperties": false,
+   "properties": {
+    "zusatz": {
+     "additionalProperties": true,
+     "description": "Felder ausserhalb des Schemas, unveraendert",
+     "title": "Zusatz",
+     "type": "object"
+    },
+    "alter": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "description": "Wortlaut der Quelle, z. B. '20-29', '>=80', 'U18', 'exakt 25'",
+     "title": "Alter"
+    },
+    "geschlecht": {
+     "default": "unbekannt",
+     "description": "Kategorie gemaess Originalquelle (m/w/alle oder Wortlaut)",
+     "title": "Geschlecht",
+     "type": "string"
+    },
+    "gruppe": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "description": "Bezeichnung der Kohorte",
+     "title": "Gruppe"
+    },
+    "sportart": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Sportart"
+    },
+    "disziplin": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Disziplin"
+    },
+    "position": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "description": "Position oder Gewichtsklasse",
+     "title": "Position"
+    },
+    "niveau": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Niveau"
+    },
+    "region_land": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Region Land"
+    },
+    "n": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": "unbekannt",
+     "description": "Stichprobengroesse gesamt laut Tabelle",
+     "title": "N"
+    },
+    "n_untergruppe": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "N Untergruppe"
+    },
+    "n_bedeutung": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "N Bedeutung"
+    },
+    "erhebungszeitraum": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Erhebungszeitraum"
+    },
+    "ein_ausschluss": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Ein Ausschluss"
+    }
+   },
+   "title": "Population",
+   "type": "object"
+  },
+  "Qualitaet": {
+   "additionalProperties": false,
+   "description": "§10: getrennt, bewusst ohne Gesamtscore.",
+   "properties": {
+    "zusatz": {
+     "additionalProperties": true,
+     "description": "Felder ausserhalb des Schemas, unveraendert",
+     "title": "Zusatz",
+     "type": "object"
+    },
+    "methodische_qualitaet": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Methodische Qualitaet"
+    },
+    "repraesentativitaet": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Repraesentativitaet"
+    },
+    "stichprobengroesse": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Stichprobengroesse"
+    },
+    "aktualitaet": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Aktualitaet"
+    },
+    "protokolluebereinstimmung": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Protokolluebereinstimmung"
+    },
+    "statistische_belastbarkeit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Statistische Belastbarkeit"
+    },
+    "anwendbarkeit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Anwendbarkeit"
+    },
+    "quellenstufe_erstlesung": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "description": "A-D der Erstlesung; kein Gesamtscore",
+     "title": "Quellenstufe Erstlesung"
+    }
+   },
+   "title": "Qualitaet",
+   "type": "object"
+  },
+  "Quelle": {
+   "additionalProperties": false,
+   "properties": {
+    "zusatz": {
+     "additionalProperties": true,
+     "description": "Felder ausserhalb des Schemas, unveraendert",
+     "title": "Zusatz",
+     "type": "object"
+    },
+    "autoren": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Autoren"
+    },
+    "titel": {
+     "default": "unbekannt",
+     "title": "Titel",
+     "type": "string"
+    },
+    "jahr": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Jahr"
+    },
+    "journal": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Journal"
+    },
+    "doi": {
+     "default": "unbekannt",
+     "title": "Doi",
+     "type": "string"
+    },
+    "pmid": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Pmid"
+    },
+    "pmcid": {
+     "default": "unbekannt",
+     "title": "Pmcid",
+     "type": "string"
+    },
+    "url": {
+     "default": "unbekannt",
+     "title": "Url",
+     "type": "string"
+    },
+    "seite": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Seite"
+    },
+    "tabelle": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Tabelle"
+    },
+    "zeile_spalte": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Zeile Spalte"
+    },
+    "ergaenzend": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Ergaenzend"
+    },
+    "abrufdatum": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Abrufdatum"
+    },
+    "nutzungsstatus": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Nutzungsstatus"
+    },
+    "korrekturen_ruecknahmen": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Korrekturen Ruecknahmen"
+    },
+    "pruefer": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Pruefer"
+    },
+    "pruefdatum": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Pruefdatum"
+    },
+    "versionshistorie": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Versionshistorie"
+    }
+   },
+   "title": "Quelle",
+   "type": "object"
+  },
+  "Statistik": {
+   "additionalProperties": false,
+   "properties": {
+    "zusatz": {
+     "additionalProperties": true,
+     "description": "Felder ausserhalb des Schemas, unveraendert",
+     "title": "Zusatz",
+     "type": "object"
+    },
+    "mittelwert": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Mittelwert"
+    },
+    "sd": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Sd"
+    },
+    "median": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Median"
+    },
+    "perzentile": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "description": "Objekt {'p5': 33.9, ...} oder Erlaeuterungstext",
+     "title": "Perzentile"
+    },
+    "referenzintervalle": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "description": "Objekt Stufe -> '11.16-12.38' oder Liste {stufe,von,bis}",
+     "title": "Referenzintervalle"
+    },
+    "konfidenzintervalle": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Konfidenzintervalle"
+    },
+    "modellparameter": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Modellparameter"
+    },
+    "reliabilitaet": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Reliabilitaet"
+    },
+    "messunsicherheit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Messunsicherheit"
+    },
+    "veraenderungsschwellen": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Veraenderungsschwellen"
+    },
+    "beschreibung": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Beschreibung"
+    },
+    "grenzinklusion": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Grenzinklusion"
+    }
+   },
+   "title": "Statistik",
+   "type": "object"
+  },
+  "Referenz": {
+   "additionalProperties": false,
+   "properties": {
+    "zusatz": {
+     "additionalProperties": true,
+     "description": "Felder ausserhalb des Schemas, unveraendert",
+     "title": "Zusatz",
+     "type": "object"
+    },
+    "referenz_id": {
+     "minLength": 1,
+     "title": "Referenz Id",
+     "type": "string"
+    },
+    "test_id": {
+     "description": "ID aus out/TESTKATALOG.json, sonst Recherche-Schluessel",
+     "minLength": 1,
+     "title": "Test Id",
+     "type": "string"
+    },
+    "messgroesse": {
+     "minLength": 1,
+     "title": "Messgroesse",
+     "type": "string"
+    },
+    "einheit": {
+     "default": "unbekannt",
+     "title": "Einheit",
+     "type": "string"
+    },
+    "richtung": {
+     "default": "unbekannt",
+     "enum": [
+      "higher_is_better",
+      "lower_is_better",
+      "neutral",
+      "unbekannt"
+     ],
+     "title": "Richtung",
+     "type": "string"
+    },
+    "testvariante": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Testvariante"
+    },
+    "protokollversion": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Protokollversion"
+    },
+    "kategorien": {
+     "description": "mehrere moeglich, keine Rangfolge",
+     "items": {
+      "enum": [
+       "R0",
+       "R1",
+       "R2",
+       "R3",
+       "R4",
+       "R5",
+       "R6",
+       "T"
+      ],
+      "type": "string"
+     },
+     "title": "Kategorien",
+     "type": "array"
+    },
+    "studie_id": {
+     "default": "unbekannt",
+     "description": "gleich setzen, wenn mehrere Publikationen dieselbe Studie berichten",
+     "title": "Studie Id",
+     "type": "string"
+    },
+    "stichprobe_id": {
+     "default": "unbekannt",
+     "description": "gleich setzen, wenn dieselben Personen mehrfach publiziert sind",
+     "title": "Stichprobe Id",
+     "type": "string"
+    },
+    "population": {
+     "$ref": "#/$defs/Population"
+    },
+    "methodik": {
+     "$ref": "#/$defs/Methodik"
+    },
+    "statistik": {
+     "$ref": "#/$defs/Statistik"
+    },
+    "anforderung": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "description": "nur Kategorie T: {typ, operator, wert, gueltigkeit, hinweis}; keine Norm",
+     "title": "Anforderung"
+    },
+    "quelle": {
+     "$ref": "#/$defs/Quelle"
+    },
+    "qualitaet": {
+     "$ref": "#/$defs/Qualitaet"
+    },
+    "status": {
+     "default": "extraktion_A",
+     "description": "extraktion_A | extraktion_B | erstlesung",
+     "title": "Status",
+     "type": "string"
+    },
+    "hinweis": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "integer"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "items": {},
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ],
+     "default": "unbekannt",
+     "title": "Hinweis"
+    }
+   },
+   "required": [
+    "referenz_id",
+    "test_id",
+    "messgroesse",
+    "quelle"
+   ],
+   "title": "Referenz",
+   "type": "object"
+  },
+  "Wert": {
+   "additionalProperties": false,
+   "description": "Ein einzelner Normwert, wie er in Tabelle `wert` steht.",
+   "properties": {
+    "teil": {
+     "default": "",
+     "title": "Teil",
+     "type": "string"
+    },
+    "art": {
+     "enum": [
+      "mittelwert",
+      "sd",
+      "median",
+      "perzentil",
+      "stufe",
+      "intervall",
+      "ki",
+      "mindestwert",
+      "anforderung",
+      "sonstig",
+      "text"
+     ],
+     "title": "Art",
+     "type": "string"
+    },
+    "p": {
+     "anyOf": [
+      {
+       "exclusiveMaximum": 100,
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "P"
+    },
+    "stufe": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Stufe"
+    },
+    "wert": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Wert"
+    },
+    "von": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Von"
+    },
+    "bis": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Bis"
+    },
+    "von_inklusiv": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Von Inklusiv"
+    },
+    "bis_inklusiv": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Bis Inklusiv"
+    },
+    "n": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "N"
+    },
+    "einheit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Einheit"
+    },
+    "original": {
+     "title": "Original",
+     "type": "string"
+    }
+   },
+   "required": [
+    "art",
+    "original"
+   ],
+   "title": "Wert",
+   "type": "object"
+  }
+ },
+ "x-statusstufen": [
+  "quelle_gefunden",
+  "metadaten_bestaetigt",
+  "volltext_verfuegbar",
+  "methodisch_geprueft",
+  "testprotokoll_passend",
+  "daten_extrahiert",
+  "unabhaengig_gegengeprueft",
+  "nutzungsstatus_geklaert",
+  "technisch_integriert",
+  "automatisiert_getestet",
+  "in_anwendung_nutzbar",
+  "fachlich_freigegeben"
+ ]
+}

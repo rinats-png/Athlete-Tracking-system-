@@ -1,0 +1,82 @@
+# Handgeschriebene Suchstrategien. Für alle übrigen Tests und Sportarten erzeugt
+# konfig.bereiche() je eine Strategie aus config/katalog.json.
+[kontext]
+norm = ["normative", "reference values", "percentile", "reliability", "validity", "minimal detectable change"]
+
+[[bereich]]
+id = "griffkraft"
+titel = "Griffkraft"
+tests = ["grip_strength"]
+begriffe = ["grip strength", "handgrip strength"]
+muss = ["grip"]
+
+[[bereich]]
+id = "cooper"
+titel = "Cooper-Test"
+tests = ["cooper_12min"]
+begriffe = ["Cooper test", "12-minute run", "12 min run test"]
+muss = ["cooper", "12-min", "12 min", "12-minute", "12 minute"]
+
+[[bereich]]
+id = "cmj"
+titel = "Countermovement Jump"
+tests = ["cmj"]
+begriffe = ["countermovement jump", "counter movement jump"]
+muss = ["countermovement", "counter movement", "counter-movement", "cmj"]
+
+[[bereich]]
+id = "vo2max"
+titel = "VO2max"
+tests = ["vo2max_ergospirometry"]
+begriffe = ["VO2max", "maximal oxygen uptake", "cardiorespiratory fitness"]
+muss = ["vo2max", "vo2 max", "vo2peak", "oxygen uptake", "oxygen consumption", "cardiorespiratory fitness"]
+
+[[bereich]]
+id = "judo"
+titel = "Judospezifische Leistungsdiagnostik"
+tests = ["special_judo_fitness_test", "judogi_chin_up_reps", "judogi_chin_up_hold"]
+begriffe = ["Special Judo Fitness Test", "judo athletes", "judogi"]
+muss = ["judo"]
+kontext = ["normative", "reference values", "percentile", "reliability", "validity", "classificatory table", "physical fitness"]
+
+[[bereich]]
+id = "kinder_jugend"
+titel = "Kinder und Jugendliche"
+begriffe = ["youth athletes", "children + physical fitness", "adolescents + physical fitness"]
+muss = ["child", "youth", "adolescent", "junior"]
+
+[[bereich]]
+id = "aeltere"
+titel = "Ältere Sportler"
+begriffe = ["masters athletes", "older adults + physical performance"]
+muss = ["masters", "older", "elderly", "aging", "ageing"]
+
+[[bereich]]
+id = "leistungssport"
+titel = "Leistungs- und Profisport"
+begriffe = ["elite athletes", "professional athletes"]
+muss = ["elite", "professional"]
+
+[[bereich]]
+id = "tactical"
+titel = "Tactical-Anforderungen"
+begriffe = ["military + physical fitness", "firefighter + physical ability", "police + physical fitness"]
+muss = ["military", "soldier", "firefighter", "police", "tactical"]
+
+[[bereich]]
+id = "methodik"
+titel = "Messunsicherheit und Veränderungsschwellen"
+begriffe = ["smallest worthwhile change", "minimal detectable change + physical performance"]
+muss = ["smallest worthwhile", "minimal detectable", "measurement error", "reliability"]
+
+[[bereich]]
+id = "training"
+titel = "Trainingsableitung"
+begriffe = ["training prescription + performance test", "individualized training + testing + athletes"]
+muss = ["training"]
+
+[[bereich]]
+id = "neue_tests"
+titel = "Neue Leistungstests"
+begriffe = ["novel + field test + athletes", "development + sport-specific test"]
+muss = ["new test", "novel", "development", "sport-specific", "sport specific"]

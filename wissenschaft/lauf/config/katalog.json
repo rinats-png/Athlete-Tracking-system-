@@ -1,0 +1,1073 @@
+{
+ "ref": "umbau/integration",
+ "commit": "ae006b9e38a6fae5ff883c1ce6d86e40eadb22b7",
+ "tests": [
+  {
+   "slug": "cooper_12min",
+   "name_de": "Cooper-Test (12 Minuten)",
+   "name_en": "Cooper Test (12 minutes)"
+  },
+  {
+   "slug": "beep_test_20m",
+   "name_de": "20 m Shuttle Run (Beep-Test)",
+   "name_en": "20 m Shuttle Run (Beep Test)"
+  },
+  {
+   "slug": "row_2000m",
+   "name_de": "2000 m Rudern",
+   "name_en": "2000 m Row"
+  },
+  {
+   "slug": "back_squat_1rm",
+   "name_de": "Kniebeuge (Back Squat) 1RM",
+   "name_en": "Back Squat 1RM"
+  },
+  {
+   "slug": "deadlift_1rm",
+   "name_de": "Kreuzheben (Deadlift) 1RM",
+   "name_en": "Deadlift 1RM"
+  },
+  {
+   "slug": "bench_press_1rm",
+   "name_de": "Bankdrücken (Bench Press) 1RM",
+   "name_en": "Bench Press 1RM"
+  },
+  {
+   "slug": "clean_and_jerk_1rm",
+   "name_de": "Umsetzen und Stossen (Clean & Jerk)",
+   "name_en": "Clean & Jerk 1RM"
+  },
+  {
+   "slug": "snatch_1rm",
+   "name_de": "Reissen (Snatch)",
+   "name_en": "Snatch 1RM"
+  },
+  {
+   "slug": "bear_complex",
+   "name_de": "Bear Complex (Maximallast)",
+   "name_en": "Bear Complex (Max Load)"
+  },
+  {
+   "slug": "cindy_20min_amrap",
+   "name_de": "Cindy (20 Min AMRAP)",
+   "name_en": "Cindy (20 min AMRAP)"
+  },
+  {
+   "slug": "assault_bike_10min_cal",
+   "name_de": "Assault Bike — 10 Minuten",
+   "name_en": "Assault Bike — 10 minutes"
+  },
+  {
+   "slug": "illinois_agility",
+   "name_de": "Illinois Agility Test",
+   "name_en": "Illinois Agility Test"
+  },
+  {
+   "slug": "standing_broad_jump",
+   "name_de": "Standweitsprung",
+   "name_en": "Standing Broad Jump"
+  },
+  {
+   "slug": "sprint_10m",
+   "name_de": "10 m Sprint",
+   "name_en": "10 m sprint"
+  },
+  {
+   "slug": "sprint_20m",
+   "name_de": "20 m Sprint",
+   "name_en": "20 m sprint"
+  },
+  {
+   "slug": "sprint_30m",
+   "name_de": "30 m Sprint",
+   "name_en": "30 m sprint"
+  },
+  {
+   "slug": "sprint_40yd",
+   "name_de": "40 Yards Sprint",
+   "name_en": "40 yard dash"
+  },
+  {
+   "slug": "shuttle_5_10_5",
+   "name_de": "5-10-5 Shuttle (Pro Agility)",
+   "name_en": "5-10-5 shuttle (pro agility)"
+  },
+  {
+   "slug": "t_test_agility",
+   "name_de": "T-Test",
+   "name_en": "T-test"
+  },
+  {
+   "slug": "countermovement_jump",
+   "name_de": "Countermovement Jump",
+   "name_en": "Countermovement jump"
+  },
+  {
+   "slug": "squat_jump",
+   "name_de": "Squat Jump",
+   "name_en": "Squat jump"
+  },
+  {
+   "slug": "vertical_jump_reach",
+   "name_de": "Vertikalsprung (Reichhöhe)",
+   "name_en": "Vertical jump (reach)"
+  },
+  {
+   "slug": "repeated_jump_15s",
+   "name_de": "Wiederholungssprünge 15 s",
+   "name_en": "Repeated jumps 15 s"
+  },
+  {
+   "slug": "overhead_press_1rm",
+   "name_de": "Schulterdrücken (Overhead Press)",
+   "name_en": "Overhead press 1RM"
+  },
+  {
+   "slug": "clean_1rm",
+   "name_de": "Umsetzen (Clean)",
+   "name_en": "Clean 1RM"
+  },
+  {
+   "slug": "pull_up_max_reps",
+   "name_de": "Klimmzüge maximal",
+   "name_en": "Max pull-ups"
+  },
+  {
+   "slug": "weighted_pull_up_1rm",
+   "name_de": "Klimmzug mit Zusatzgewicht",
+   "name_en": "Weighted pull-up 1RM"
+  },
+  {
+   "slug": "run_1_5_mile",
+   "name_de": "1,5 Meilen Lauf (2414 m)",
+   "name_en": "1.5 mile run"
+  },
+  {
+   "slug": "run_5k",
+   "name_de": "5 km Lauf",
+   "name_en": "5 km run"
+  },
+  {
+   "slug": "fran",
+   "name_de": "Fran (21-15-9)",
+   "name_en": "Fran (21-15-9)"
+  },
+  {
+   "slug": "grace",
+   "name_de": "Grace (30 Clean & Jerks)",
+   "name_en": "Grace (30 clean & jerks)"
+  },
+  {
+   "slug": "murph",
+   "name_de": "Murph",
+   "name_en": "Murph"
+  },
+  {
+   "slug": "special_judo_fitness_test",
+   "name_de": "Special Judo Fitness Test",
+   "name_en": "Special judo fitness test"
+  },
+  {
+   "slug": "grip_strength",
+   "name_de": "Griffkraft (Handdynamometer)",
+   "name_en": "Grip strength (dynamometer)"
+  },
+  {
+   "slug": "grip_hang_time",
+   "name_de": "Hang am gestreckten Arm",
+   "name_en": "Dead hang"
+  },
+  {
+   "slug": "repeated_throws_30s",
+   "name_de": "Wiederholte Würfe 30 s",
+   "name_en": "Repeated throws 30 s"
+  },
+  {
+   "slug": "punch_test_60s",
+   "name_de": "Schlagtest 60 s",
+   "name_en": "Punch test 60 s"
+  },
+  {
+   "slug": "kick_test_60s",
+   "name_de": "Tritttest 60 s",
+   "name_en": "Kick test 60 s"
+  },
+  {
+   "slug": "plank_hold",
+   "name_de": "Unterarmstütz (isometrisch)",
+   "name_en": "Plank hold"
+  },
+  {
+   "slug": "farmers_carry",
+   "name_de": "Farmers Carry",
+   "name_en": "Farmers carry"
+  },
+  {
+   "slug": "sled_push",
+   "name_de": "Sled Push",
+   "name_en": "Sled push"
+  },
+  {
+   "slug": "sled_drag",
+   "name_de": "Sled Drag / Ziehen",
+   "name_en": "Sled drag"
+  },
+  {
+   "slug": "stair_climb",
+   "name_de": "Treppensteigen unter Last",
+   "name_en": "Loaded stair climb"
+  },
+  {
+   "slug": "loaded_march",
+   "name_de": "Marsch unter Last",
+   "name_en": "Loaded march"
+  },
+  {
+   "slug": "wall_balls_75",
+   "name_de": "Wall Balls (75 Wdh.)",
+   "name_en": "Wall balls (75 reps)"
+  },
+  {
+   "slug": "burpee_broad_jump_80m",
+   "name_de": "Burpee Broad Jump 80 m",
+   "name_en": "Burpee broad jump 80 m"
+  },
+  {
+   "slug": "row_1000m",
+   "name_de": "1000 m Rudern",
+   "name_en": "1000 m row"
+  },
+  {
+   "slug": "run_10k",
+   "name_de": "10 km Lauf",
+   "name_en": "10 km run"
+  },
+  {
+   "slug": "threshold_run_30min",
+   "name_de": "30-Minuten-Schwellentest",
+   "name_en": "30-minute threshold test"
+  },
+  {
+   "slug": "ftp_20min",
+   "name_de": "FTP-Test (20 Minuten)",
+   "name_en": "FTP test (20 minutes)"
+  },
+  {
+   "slug": "ramp_test_bike",
+   "name_de": "Rampentest (Rad)",
+   "name_en": "Ramp test (bike)"
+  },
+  {
+   "slug": "peak_power_5s",
+   "name_de": "Spitzenleistung 5 s",
+   "name_en": "Peak power 5 s"
+  },
+  {
+   "slug": "wingate_30s",
+   "name_de": "Wingate-Test (30 s)",
+   "name_en": "Wingate test (30 s)"
+  },
+  {
+   "slug": "lactate_step_test",
+   "name_de": "Laktatstufentest",
+   "name_en": "Lactate step test"
+  },
+  {
+   "slug": "swim_100m",
+   "name_de": "100 m Schwimmen",
+   "name_en": "100 m swim"
+  },
+  {
+   "slug": "swim_400m",
+   "name_de": "400 m Schwimmen",
+   "name_en": "400 m swim"
+  },
+  {
+   "slug": "swim_incremental",
+   "name_de": "Inkrementeller Schwimmtest",
+   "name_en": "Incremental swim test"
+  },
+  {
+   "slug": "brick_bike_run",
+   "name_de": "Brick-Test (Rad auf Lauf)",
+   "name_en": "Brick test (bike to run)"
+  },
+  {
+   "slug": "hyrox_simulation",
+   "name_de": "HYROX-Simulation",
+   "name_en": "HYROX simulation"
+  },
+  {
+   "slug": "combat_rounds",
+   "name_de": "Kampfsport-Runden",
+   "name_en": "Combat rounds"
+  },
+  {
+   "slug": "special_wrestling_fitness_test",
+   "name_de": "Special Wrestling Fitness Test",
+   "name_en": "Special wrestling fitness test"
+  },
+  {
+   "slug": "uchi_komi_fitness_test",
+   "name_de": "Uchi-komi Fitness Test",
+   "name_en": "Uchi-komi fitness test"
+  },
+  {
+   "slug": "jjapt",
+   "name_de": "JJAPT (BJJ-Anaerobtest)",
+   "name_en": "JJAPT (BJJ anaerobic test)"
+  },
+  {
+   "slug": "punch_test_180s",
+   "name_de": "Schlagtest über 3 Minuten",
+   "name_en": "Three-minute punch test"
+  },
+  {
+   "slug": "grappling_circuit_5min",
+   "name_de": "Grappling-Zirkel 5 Minuten",
+   "name_en": "Five-minute grappling circuit"
+  },
+  {
+   "slug": "fatigue_circuit_4x30s",
+   "name_de": "Ermüdungszirkel 4 × 30 s",
+   "name_en": "Fatigue circuit 4 × 30 s"
+  },
+  {
+   "slug": "rope_climb",
+   "name_de": "Seilklettern",
+   "name_en": "Rope climb"
+  },
+  {
+   "slug": "rope_skipping_3min",
+   "name_de": "Seilspringen 3 Minuten",
+   "name_en": "Rope skipping, three minutes"
+  },
+  {
+   "slug": "ski_erg_1000m",
+   "name_de": "Ski-Ergometer 1000 m",
+   "name_en": "Ski erg 1000 m"
+  },
+  {
+   "slug": "crawl_30m",
+   "name_de": "Kriechen 30 m",
+   "name_en": "Crawl 30 m"
+  },
+  {
+   "slug": "obstacle_course_sim",
+   "name_de": "Hindernisbahn",
+   "name_en": "Obstacle course"
+  },
+  {
+   "slug": "uphill_run_test",
+   "name_de": "Bergauflauf",
+   "name_en": "Uphill run test"
+  },
+  {
+   "slug": "downhill_run_test",
+   "name_de": "Bergablauf",
+   "name_en": "Downhill run test"
+  },
+  {
+   "slug": "hr_drift_test",
+   "name_de": "Herzfrequenzdrift",
+   "name_en": "Heart rate drift"
+  },
+  {
+   "slug": "submax_efficiency_bike",
+   "name_de": "Submaximaler Effizienztest",
+   "name_en": "Submaximal efficiency test"
+  },
+  {
+   "slug": "repeated_sprint_bike",
+   "name_de": "Wiederholter Sprint auf dem Rad",
+   "name_en": "Repeated sprint, bike"
+  },
+  {
+   "slug": "swim_100m_backstroke",
+   "name_de": "Rücken 100 m",
+   "name_en": "Backstroke 100 m"
+  },
+  {
+   "slug": "swim_100m_breaststroke",
+   "name_de": "Brust 100 m",
+   "name_en": "Breaststroke 100 m"
+  },
+  {
+   "slug": "swim_100m_butterfly",
+   "name_de": "Schmetterling 100 m",
+   "name_en": "Butterfly 100 m"
+  },
+  {
+   "slug": "swim_css_test",
+   "name_de": "Kritische Schwimmgeschwindigkeit (CSS)",
+   "name_en": "Critical swim speed (CSS)"
+  },
+  {
+   "slug": "gi_grip_hang",
+   "name_de": "Griffausdauer am Anzug",
+   "name_en": "Gi grip endurance"
+  },
+  {
+   "slug": "hand_release_push_up",
+   "name_de": "Liegestütz mit Handlösen",
+   "name_en": "Hand-release push-up"
+  },
+  {
+   "slug": "sprint_drag_carry",
+   "name_de": "Sprint-Drag-Carry",
+   "name_en": "Sprint-drag-carry"
+  },
+  {
+   "slug": "run_2_mile",
+   "name_de": "2-Meilen-Lauf",
+   "name_en": "Two-mile run"
+  },
+  {
+   "slug": "judogi_chin_up_reps",
+   "name_de": "Judogi-Klimmzug (dynamisch)",
+   "name_en": "Judogi chin-up (dynamic)"
+  },
+  {
+   "slug": "judogi_chin_up_hold",
+   "name_de": "Judogi-Klimmzug (isometrisch)",
+   "name_en": "Judogi chin-up (isometric)"
+  },
+  {
+   "slug": "chin_up_max_reps",
+   "name_de": "Klimmzug im Untergriff (maximal)",
+   "name_en": "Chin-up, underhand (max reps)"
+  },
+  {
+   "slug": "mcgill_flexor_endurance",
+   "name_de": "Rumpfbeuger-Ausdauer (McGill)",
+   "name_en": "Trunk flexor endurance (McGill)"
+  },
+  {
+   "slug": "side_plank_endurance",
+   "name_de": "Seitstütz-Ausdauer",
+   "name_en": "Side plank endurance"
+  },
+  {
+   "slug": "trunk_extension_endurance",
+   "name_de": "Rumpfstrecker-Ausdauer",
+   "name_en": "Trunk extensor endurance"
+  },
+  {
+   "slug": "reactive_agility_test",
+   "name_de": "Reactive Agility Test",
+   "name_en": "Reactive agility test"
+  },
+  {
+   "slug": "trunk_peak_torque",
+   "name_de": "Rumpf-Spitzendrehmoment",
+   "name_en": "Trunk peak torque"
+  },
+  {
+   "slug": "peak_punch_force",
+   "name_de": "Maximale Schlagkraft",
+   "name_en": "Peak punch force"
+  },
+  {
+   "slug": "powerkube_punch_power",
+   "name_de": "Schlagleistung (PowerKube)",
+   "name_en": "Punch power (PowerKube)"
+  },
+  {
+   "slug": "vo2max_ergospirometry",
+   "name_de": "VO₂max (Spiroergometrie)",
+   "name_en": "VO₂max (cardiopulmonary testing)"
+  },
+  {
+   "slug": "ksat_karate",
+   "name_de": "Karate Specific Aerobic Test (KSAT)",
+   "name_en": "Karate Specific Aerobic Test (KSAT)"
+  },
+  {
+   "slug": "force_velocity_jump_profile",
+   "name_de": "Kraft-Geschwindigkeits-Sprungprofil (Messsystem)",
+   "name_en": "Force-velocity jump profile (measurement system)"
+  },
+  {
+   "slug": "taikt_kick_test",
+   "name_de": "TAIKT (Taekwondo-Kicktest)",
+   "name_en": "TAIKT (taekwondo kick test)"
+  },
+  {
+   "slug": "taaa_test",
+   "name_de": "TAAA-Test (Taekwondo)",
+   "name_en": "TAAA test (taekwondo)"
+  },
+  {
+   "slug": "fencing_endurance_test",
+   "name_de": "Fencing Endurance Test (FET)",
+   "name_en": "Fencing Endurance Test (FET)"
+  },
+  {
+   "slug": "shuttle_5x5m",
+   "name_de": "5×5-m-Shuttle",
+   "name_en": "5×5 m shuttle"
+  },
+  {
+   "slug": "lunge_time",
+   "name_de": "Ausfallzeit (Fechten)",
+   "name_en": "Lunge time (fencing)"
+  },
+  {
+   "slug": "pencak_silat_agility",
+   "name_de": "Agility-Test (Pencak Silat)",
+   "name_en": "Agility test (Pencak Silat)"
+  },
+  {
+   "slug": "marathon_finish_time",
+   "name_de": "Marathon-Zielzeit",
+   "name_en": "Marathon finish time"
+  },
+  {
+   "slug": "critical_power_test",
+   "name_de": "Critical-Power-Test",
+   "name_en": "Critical power test"
+  },
+  {
+   "slug": "fv_profile_ergometer",
+   "name_de": "Kraft-Geschwindigkeits-Profil (Ergometer)",
+   "name_en": "Force-velocity profile (ergometer)"
+  },
+  {
+   "slug": "swim_50m",
+   "name_de": "50 m Freistil auf Zeit",
+   "name_en": "50 m freestyle time trial"
+  },
+  {
+   "slug": "tethered_swim_30s",
+   "name_de": "Zugleinen-Schwimmen (30 s maximal)",
+   "name_en": "Tethered swimming (30 s max)"
+  },
+  {
+   "slug": "triathlon_sprint_time",
+   "name_de": "Sprint-Triathlon (Gesamtzeit)",
+   "name_en": "Sprint triathlon (total time)"
+  },
+  {
+   "slug": "triathlon_olympic_time",
+   "name_de": "Olympische Distanz (Gesamtzeit)",
+   "name_en": "Olympic distance (total time)"
+  },
+  {
+   "slug": "whole_body_isometric_force",
+   "name_de": "Ganzkörper-Isometrik-Kraft",
+   "name_en": "Whole-body isometric force"
+  },
+  {
+   "slug": "single_leg_hop",
+   "name_de": "Einbeinsprung auf Weite",
+   "name_en": "Single-leg hop for distance"
+  },
+  {
+   "slug": "row_500m",
+   "name_de": "500 m Ergometer auf Zeit",
+   "name_en": "500 m ergometer time trial"
+  },
+  {
+   "slug": "row_30s_power",
+   "name_de": "30-s-Anaerobe Leistung (Ruderergometer)",
+   "name_en": "30 s anaerobic power (rowing ergometer)"
+  },
+  {
+   "slug": "run_1000m",
+   "name_de": "1000-m-Lauf",
+   "name_en": "1000 m run"
+  },
+  {
+   "slug": "yo_yo_ir1",
+   "name_de": "Yo-Yo Intermittent Recovery Test, Stufe 1",
+   "name_en": "Yo-Yo intermittent recovery test, level 1"
+  },
+  {
+   "slug": "repeated_sprint_ability",
+   "name_de": "Repeated Sprint Ability (6 × 30 m)",
+   "name_en": "Repeated sprint ability (6 × 30 m)"
+  },
+  {
+   "slug": "approach_vertical_jump",
+   "name_de": "Sprunghöhe mit Anlauf",
+   "name_en": "Approach vertical jump"
+  },
+  {
+   "slug": "ckcuest",
+   "name_de": "Liegestütz-Berührungstest (CKCUEST)",
+   "name_en": "Closed kinetic chain upper extremity stability test (CKCUEST)"
+  },
+  {
+   "slug": "modified_push_up_test",
+   "name_de": "Modifizierter Liegestütztest",
+   "name_en": "Modified push-up test"
+  },
+  {
+   "slug": "eccentric_adductor_strength",
+   "name_de": "Exzentrische Adduktorenkraft",
+   "name_en": "Eccentric adductor strength"
+  },
+  {
+   "slug": "isometric_adduction_single_leg",
+   "name_de": "Isometrische Adduktion (ein Bein)",
+   "name_en": "Single-leg isometric adduction"
+  },
+  {
+   "slug": "isometric_mid_thigh_pull",
+   "name_de": "Isometric Mid-Thigh Pull (IMTP)",
+   "name_en": "Isometric mid-thigh pull (IMTP)"
+  },
+  {
+   "slug": "multiple_jump_test",
+   "name_de": "Multiple-Jump-Test (10 Sprünge)",
+   "name_en": "Multiple jump test (10 jumps)"
+  },
+  {
+   "slug": "deadlift_3rm_aft",
+   "name_de": "Kreuzheben 3RM (AFT-MDL)",
+   "name_en": "3-repetition maximum deadlift (AFT MDL)"
+  },
+  {
+   "slug": "strength_5rm",
+   "name_de": "5RM Kniebeuge, Bankdrücken, Kreuzheben",
+   "name_en": "5RM squat, bench press, deadlift"
+  },
+  {
+   "slug": "strength_3rm",
+   "name_de": "3RM Kniebeuge, Bankdrücken, Kreuzheben",
+   "name_en": "3RM squat, bench press, deadlift"
+  },
+  {
+   "slug": "strength_10rm",
+   "name_de": "10RM Kniebeuge- und Drückvariante",
+   "name_en": "10RM squat and press variation"
+  },
+  {
+   "slug": "hyrox_half_sim",
+   "name_de": "Halb-HYROX-Simulation",
+   "name_en": "Half HYROX simulation"
+  },
+  {
+   "slug": "gpp_circuit",
+   "name_de": "Standardisierter GPP-Zirkel",
+   "name_en": "Standardised GPP circuit"
+  },
+  {
+   "slug": "hr_recovery_60s",
+   "name_de": "Herzfrequenz-Rückgang 60 s",
+   "name_en": "Heart rate recovery 60 s"
+  },
+  {
+   "slug": "opener_simulation",
+   "name_de": "Wettkampf-Simulation mit Openern",
+   "name_en": "Competition simulation with openers"
+  },
+  {
+   "slug": "critical_speed_run",
+   "name_de": "Critical-Speed-Test (2–3 Läufe)",
+   "name_en": "Critical speed test (2–3 runs)"
+  },
+  {
+   "slug": "run_3min_all_out",
+   "name_de": "3-Minuten-All-Out-Lauf",
+   "name_en": "3-minute all-out run"
+  },
+  {
+   "slug": "run_5min_mas",
+   "name_de": "5-Minuten-Lauf (MAS)",
+   "name_en": "5-minute run (MAS)"
+  },
+  {
+   "slug": "bronco_shuttle_1200m",
+   "name_de": "Bronco-Test (1200 m Pendel)",
+   "name_en": "Bronco test (1200 m shuttle)"
+  },
+  {
+   "slug": "ift_30_15",
+   "name_de": "30-15 Intermittent Fitness Test",
+   "name_en": "30-15 Intermittent Fitness Test"
+  },
+  {
+   "slug": "vt1_talk_test",
+   "name_de": "Talk-Test (erste Schwelle)",
+   "name_en": "Talk test (first threshold)"
+  },
+  {
+   "slug": "ruffier_dickson_test",
+   "name_de": "Ruffier-Dickson-Test",
+   "name_en": "Ruffier-Dickson test"
+  },
+  {
+   "slug": "margaria_kalamen_stair",
+   "name_de": "Margaria-Kalamen-Treppensprint",
+   "name_en": "Margaria-Kalamen stair sprint"
+  },
+  {
+   "slug": "flying_sprint_20m",
+   "name_de": "Fliegender 20-m-Sprint",
+   "name_en": "Flying 20 m sprint"
+  },
+  {
+   "slug": "drop_jump_rsi",
+   "name_de": "Drop Jump (Reaktivkraftindex)",
+   "name_en": "Drop jump (reactive strength index)"
+  },
+  {
+   "slug": "five_bound_test",
+   "name_de": "Fünfersprung (5-Bound-Test)",
+   "name_en": "Five-bound test"
+  },
+  {
+   "slug": "bosco_jump_60s",
+   "name_de": "Bosco-Sprungtest (60 s)",
+   "name_en": "Bosco jump test (60 s)"
+  },
+  {
+   "slug": "seated_med_ball_throw",
+   "name_de": "Medizinballstoss im Sitzen",
+   "name_en": "Seated medicine ball throw"
+  },
+  {
+   "slug": "plyo_push_up_10s",
+   "name_de": "Explosive Liegestütze (10 s)",
+   "name_en": "Plyometric push-ups (10 s)"
+  },
+  {
+   "slug": "wall_sit_hold",
+   "name_de": "Wandsitz (90°)",
+   "name_en": "Wall sit (90°)"
+  },
+  {
+   "slug": "pistol_squat_test",
+   "name_de": "Einbeinige Kniebeuge (Pistol)",
+   "name_en": "Single-leg squat (pistol)"
+  },
+  {
+   "slug": "dips_max_reps",
+   "name_de": "Dips (maximal)",
+   "name_en": "Dips (max reps)"
+  },
+  {
+   "slug": "inverted_row_max_reps",
+   "name_de": "Körperrudern (maximal)",
+   "name_en": "Inverted row (max reps)"
+  },
+  {
+   "slug": "copenhagen_adductor_hold",
+   "name_de": "Copenhagen-Adduktorenhalten",
+   "name_en": "Copenhagen adductor hold"
+  },
+  {
+   "slug": "single_leg_hamstring_bridge",
+   "name_de": "Einbeinige Hamstring-Brücke",
+   "name_en": "Single-leg hamstring bridge"
+  },
+  {
+   "slug": "fv_profile_jump",
+   "name_de": "Kraft-Geschwindigkeits-Profil (Squat Jump)",
+   "name_en": "Force-velocity profile (squat jump)"
+  },
+  {
+   "slug": "sandbag_lunges_100m",
+   "name_de": "Sandbag Lunges 100 m",
+   "name_en": "Sandbag lunges 100 m"
+  },
+  {
+   "slug": "burpee_test_3min",
+   "name_de": "3-Minuten-Burpee-Test",
+   "name_en": "3-minute burpee test"
+  },
+  {
+   "slug": "sprawl_test_60s",
+   "name_de": "Sprawl-Test (60 s)",
+   "name_en": "Sprawl test (60 s)"
+  },
+  {
+   "slug": "casualty_drag_20m",
+   "name_de": "Personenrettung ziehen (20 m)",
+   "name_en": "Casualty drag (20 m)"
+  },
+  {
+   "slug": "shuttle_4x10m",
+   "name_de": "4 × 10 m Pendellauf",
+   "name_en": "4 × 10 m shuttle run"
+  },
+  {
+   "slug": "reaction_simple_tap",
+   "name_de": "Einfachreaktion am Bildschirm",
+   "name_en": "Simple reaction time on screen"
+  },
+  {
+   "slug": "reaction_choice_tap",
+   "name_de": "Wahlreaktion am Bildschirm (4 Felder)",
+   "name_en": "Choice reaction time on screen (4 boxes)"
+  }
+ ],
+ "disziplinen": [
+  {
+   "id": "judo",
+   "name_de": "Judo",
+   "name_en": "Judo"
+  },
+  {
+   "id": "wrestling",
+   "name_de": "Ringen",
+   "name_en": "Wrestling"
+  },
+  {
+   "id": "bjj",
+   "name_de": "Brazilian Jiu-Jitsu",
+   "name_en": "Brazilian jiu-jitsu"
+  },
+  {
+   "id": "boxing",
+   "name_de": "Boxen",
+   "name_en": "Boxing"
+  },
+  {
+   "id": "kickboxing",
+   "name_de": "Kickboxen",
+   "name_en": "Kickboxing"
+  },
+  {
+   "id": "muay_thai",
+   "name_de": "Muay Thai",
+   "name_en": "Muay Thai"
+  },
+  {
+   "id": "taekwondo",
+   "name_de": "Taekwondo",
+   "name_en": "Taekwondo"
+  },
+  {
+   "id": "mma",
+   "name_de": "MMA",
+   "name_en": "MMA"
+  },
+  {
+   "id": "karate",
+   "name_de": "Karate",
+   "name_en": "Karate"
+  },
+  {
+   "id": "ju_jutsu",
+   "name_de": "Ju-Jutsu",
+   "name_en": "Ju-jutsu"
+  },
+  {
+   "id": "pencak_silat",
+   "name_de": "Pencak Silat",
+   "name_en": "Pencak silat"
+  },
+  {
+   "id": "fencing",
+   "name_de": "Fechten",
+   "name_en": "Fencing"
+  },
+  {
+   "id": "hyrox",
+   "name_de": "HYROX",
+   "name_en": "HYROX"
+  },
+  {
+   "id": "functional_fitness",
+   "name_de": "Functional Fitness",
+   "name_en": "Functional fitness"
+  },
+  {
+   "id": "general_fitness",
+   "name_de": "Allgemeine Fitness",
+   "name_en": "General fitness"
+  },
+  {
+   "id": "ocr",
+   "name_de": "Hindernislauf (OCR)",
+   "name_en": "Obstacle course racing"
+  },
+  {
+   "id": "run_800m",
+   "name_de": "800 m",
+   "name_en": "800 m"
+  },
+  {
+   "id": "run_1500m",
+   "name_de": "1500 m",
+   "name_en": "1500 m"
+  },
+  {
+   "id": "run_5k_discipline",
+   "name_de": "5 km",
+   "name_en": "5 km"
+  },
+  {
+   "id": "run_10k_discipline",
+   "name_de": "10 km",
+   "name_en": "10 km"
+  },
+  {
+   "id": "half_marathon",
+   "name_de": "Halbmarathon",
+   "name_en": "Half marathon"
+  },
+  {
+   "id": "marathon",
+   "name_de": "Marathon",
+   "name_en": "Marathon"
+  },
+  {
+   "id": "trail_running",
+   "name_de": "Trailrunning",
+   "name_en": "Trail running"
+  },
+  {
+   "id": "ultramarathon",
+   "name_de": "Ultramarathon",
+   "name_en": "Ultramarathon"
+  },
+  {
+   "id": "road_race",
+   "name_de": "Strassenrennen",
+   "name_en": "Road race"
+  },
+  {
+   "id": "time_trial",
+   "name_de": "Zeitfahren",
+   "name_en": "Time trial"
+  },
+  {
+   "id": "track_cycling",
+   "name_de": "Bahnradsport",
+   "name_en": "Track cycling"
+  },
+  {
+   "id": "mtb",
+   "name_de": "Mountainbike",
+   "name_en": "Mountain bike"
+  },
+  {
+   "id": "gravel",
+   "name_de": "Gravel",
+   "name_en": "Gravel"
+  },
+  {
+   "id": "freestyle",
+   "name_de": "Freistil",
+   "name_en": "Freestyle"
+  },
+  {
+   "id": "backstroke",
+   "name_de": "Rücken",
+   "name_en": "Backstroke"
+  },
+  {
+   "id": "breaststroke",
+   "name_de": "Brust",
+   "name_en": "Breaststroke"
+  },
+  {
+   "id": "butterfly",
+   "name_de": "Schmetterling",
+   "name_en": "Butterfly"
+  },
+  {
+   "id": "open_water",
+   "name_de": "Freiwasser",
+   "name_en": "Open water"
+  },
+  {
+   "id": "triathlon_sprint",
+   "name_de": "Triathlon Sprint",
+   "name_en": "Sprint triathlon"
+  },
+  {
+   "id": "triathlon_olympic",
+   "name_de": "Triathlon Olympisch",
+   "name_en": "Olympic triathlon"
+  },
+  {
+   "id": "triathlon_70_3",
+   "name_de": "Triathlon Mitteldistanz (70.3)",
+   "name_en": "Middle distance (70.3)"
+  },
+  {
+   "id": "triathlon_ironman",
+   "name_de": "Ironman (Langdistanz)",
+   "name_en": "Ironman (long distance)"
+  },
+  {
+   "id": "police",
+   "name_de": "Polizei / Streifendienst",
+   "name_en": "Police / patrol"
+  },
+  {
+   "id": "firefighter",
+   "name_de": "Feuerwehr",
+   "name_en": "Firefighter"
+  },
+  {
+   "id": "military",
+   "name_de": "Militär",
+   "name_en": "Military"
+  },
+  {
+   "id": "special_forces",
+   "name_de": "Spezialeinheiten",
+   "name_en": "Special forces"
+  },
+  {
+   "id": "ems",
+   "name_de": "Rettungsdienst",
+   "name_en": "Emergency medical services"
+  },
+  {
+   "id": "basketball",
+   "name_de": "Basketball",
+   "name_en": "Basketball"
+  },
+  {
+   "id": "handball",
+   "name_de": "Handball",
+   "name_en": "Handball"
+  },
+  {
+   "id": "volleyball",
+   "name_de": "Volleyball",
+   "name_en": "Volleyball"
+  },
+  {
+   "id": "rugby",
+   "name_de": "Rugby",
+   "name_en": "Rugby"
+  },
+  {
+   "id": "cricket",
+   "name_de": "Cricket",
+   "name_en": "Cricket"
+  },
+  {
+   "id": "long_jump",
+   "name_de": "Weitsprung",
+   "name_en": "Long jump"
+  },
+  {
+   "id": "sprint_athletics",
+   "name_de": "Sprint / Schnellkraft",
+   "name_en": "Sprint / power"
+  },
+  {
+   "id": "rowing",
+   "name_de": "Rudern",
+   "name_en": "Rowing"
+  },
+  {
+   "id": "powerlifting",
+   "name_de": "Kraftdreikampf",
+   "name_en": "Powerlifting"
+  },
+  {
+   "id": "football",
+   "name_de": "Fußball",
+   "name_en": "Football (soccer)"
+  }
+ ]
+}

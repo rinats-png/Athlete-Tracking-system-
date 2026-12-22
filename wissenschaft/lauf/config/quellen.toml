@@ -1,0 +1,54 @@
+# Zentrale Konfiguration der Datenquellen. Keine E-Mail-Adresse, keine privaten Daten.
+[allgemein]
+user_agent = "kydon-research-run/1.0"
+ueberlappung_tage = 90
+erstlauf_tage = 90          # inkrementell ohne früheren Erfolg
+timeout_s = 40
+wiederholungen = [3, 15]    # Pausen in Sekunden vor Wiederholung 2 und 3
+abbruch_nach_netzfehlern = 3
+cache_stunden = 20
+cache_behalten_tage = 40    # ältere Cache-Dateien werden beim nächsten Lauf entfernt (> Wiederanlauffrist 25 Tage)
+vollpruefung_monate = [1, 4, 7, 10]
+kurs_eines_laufs_verwerfen_tage = 25
+
+[sperre]
+# Diese Domains (samt Unterdomains) werden nie abgerufen, auch nicht per Weiterleitung.
+# bundeswehr.de: Impressum untersagt automatisches Auslesen zur Speicherung (REGELN.md, 22.12.).
+domains = ["bundeswehr.de"]
+
+[quelle.europepmc]
+aktiv = true
+url = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+abstand_s = 0.3
+treffer = { hand = 200, auto = 50 }
+treffer_voll = { hand = 2000, auto = 150 }
+
+[quelle.pubmed]
+aktiv = true
+url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+abstand_s = 0.5             # Grenze ohne Schlüssel: 3 Anfragen/s
+treffer = { hand = 200, auto = 50 }
+treffer_voll = { hand = 1500, auto = 100 }
+
+[quelle.crossref]
+aktiv = true
+url = "https://api.crossref.org"
+abstand_s = 1.0
+treffer = { hand = 40, auto = 20 }
+treffer_voll = { hand = 100, auto = 40 }
+
+[quelle.openalex]
+aktiv = true
+url = "https://api.openalex.org"
+abstand_s = 0.5
+treffer = { hand = 100, auto = 0 }        # 0 = nicht abfragen
+treffer_voll = { hand = 100, auto = 0 }
+# Ohne Schlüssel: gemeinsames Gratisbudget je IP (0,10 USD/Tag = ca. 100 Suchen).
+max_suchen_je_lauf = 80
+optional = true             # fehlt das Kontingent, endet der Lauf nach 3 Versuchen mit Lücke
+schluessel_umgebung = "OPENALEX_API_KEY"   # optional, kostenloser Schlüssel
+
+[benachrichtigung]
+# Optionaler Befehl (Argumentliste); erhält den Meldungstext als letztes Argument.
+# Leer = nur Ablage in daten/benachrichtigungen/ und Journal. Kein Smartphone-Push eingerichtet.
+befehl = []

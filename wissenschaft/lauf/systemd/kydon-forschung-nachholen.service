@@ -1,0 +1,13 @@
+[Unit]
+Description=KYDON: unterbrochenen oder unvollständigen Recherchelauf fortsetzen
+
+[Service]
+Type=oneshot
+WorkingDirectory=@LAUF@
+Environment=PYTHONUNBUFFERED=1
+Environment=KYDON_NODE=@NODE@
+EnvironmentFile=-%h/.config/kydon-forschung.env
+ExecStart=@PYTHON@ -m kydon_lauf nachholen
+SuccessExitStatus=75
+TimeoutStartSec=6h
+Nice=10

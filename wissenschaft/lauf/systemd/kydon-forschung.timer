@@ -1,0 +1,10 @@
+[Unit]
+Description=KYDON: erster Sonntag im Monat, 02:00 Europe/Berlin
+
+[Timer]
+OnCalendar=Sun *-*-01..07 02:00:00 Europe/Berlin
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

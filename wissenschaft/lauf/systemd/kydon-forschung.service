@@ -1,0 +1,17 @@
+[Unit]
+Description=KYDON: monatliche wissenschaftliche Recherche (deterministischer Teil)
+StartLimitIntervalSec=2d
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+WorkingDirectory=@LAUF@
+Environment=PYTHONUNBUFFERED=1
+Environment=KYDON_NODE=@NODE@
+# Optional, z. B. OPENALEX_API_KEY=... (kostenloser Schlüssel)
+EnvironmentFile=-%h/.config/kydon-forschung.env
+ExecStart=@PYTHON@ -m kydon_lauf monatlich
+Restart=on-failure
+RestartSec=2h
+TimeoutStartSec=6h
+Nice=10
