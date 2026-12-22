@@ -1566,6 +1566,37 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-back-saver-spanien",
+   "titel": "DAFIS Back-saver Sit-and-Reach, Spanien 6-18",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3389/fpsyg.2021.627834",
+   "doi": "10.3389/fpsyg.2021.627834",
+   "url": "https://doi.org/10.3389/fpsyg.2021.627834",
+   "version": "Front Psychol 2021",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML (Frontiers-Text)",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.3389/fpsyg.2021.627834",
+     "bytes": 399425,
+     "sha256": "4cff6fe7c989511064a0743e59332057c6fb8d6f984b77cb1e5bde4b0eeda2de"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Einbeiniger Back-Saver-Test, nicht der beidbeinige der App; modellierte Perzentile, Personenzahl je Alter nicht genannt.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-backfit-rumpfausdauer",
    "titel": "BACKFIT Rumpfausdauer",
    "paket_nr": null,
@@ -1710,6 +1741,37 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-einbeinstand-kinder",
+   "titel": "Standzeiten Kinder 2-13 (Einbeinstand augen offen)",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/children12010035",
+   "doi": "10.3390/children12010035",
+   "url": "https://doi.org/10.3390/children12010035",
+   "version": "Children 12:35 (2025)",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.3390/children12010035",
+     "bytes": 226016,
+     "sha256": "65c0c91583e9c2480fad8f6cc32d2c5d9ae42a59815b341f0d4670a533b84285"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Kinder von 2 bis 13 Jahren, bei 120 s abgebrochen, viele am Deckel; nur Mittel und Streuung.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-fitness-kinder-xinjiang",
    "titel": "Xinjiang Fitness Kinder (Dryad)",
    "paket_nr": null,
@@ -1833,6 +1895,37 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-huefte-fussballerinnen",
+   "titel": "Heijboer 2024, Hüftkraft/ROM Fussballerinnen NL",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1016/j.ptsp.2024.06.005",
+   "doi": "10.1016/j.ptsp.2024.06.005",
+   "url": "https://doi.org/10.1016/j.ptsp.2024.06.005",
+   "version": "Phys Ther Sport 69:51-58",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Artikelfuss und Pure-Deckblatt im PDF; Crossref vor CC BY 4.0",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "h.pdf",
+     "url": "https://doi.org/10.1016/j.ptsp.2024.06.005",
+     "bytes": 4048786,
+     "sha256": "a8faaab844053cb7986a00ff6df0e016c5a701e5946c21a5db26a8e0bd59a721"
+    }
+   ],
+   "zeilen": null,
+   "personen": 344,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "504 Untersuchungen an 344 Personen, Personen je Altersgruppe nicht genannt; keine passende KYDON-Grösse für die Hüfte.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-huefte-profifussball",
    "titel": "Hüft-Ab-/Adduktion Profifussball (BORDaR)",
    "paket_nr": null,
@@ -1885,6 +1978,37 @@
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
    "grund": "41 Personen: unter der Mindestzahl; kein KYDON-Test für diese Hüftmasse.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-hueftrotation-amateurfussball",
+   "titel": "Hüftrotation Amateurfussball",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3389/fspor.2026.1837082",
+   "doi": "10.3389/fspor.2026.1837082",
+   "url": "https://doi.org/10.3389/fspor.2026.1837082",
+   "version": "Front Sports Act Living 2026",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.3389/fspor.2026.1837082",
+     "bytes": 128927,
+     "sha256": "4205bd59575274c4fb7fd222e0620bb0fb6d8d819c1012d7b8cc514a33199e86"
+    }
+   ],
+   "zeilen": null,
+   "personen": 56,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "56 Männer; KYDON hat keine Grösse für die Hüftrotation.",
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_einfach"
@@ -1953,6 +2077,63 @@
    ],
    "werte": [],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-knie-zur-wand-basketball",
+   "titel": "Kniebeuge-Ausfallschritt Jugendbasketball Katalonien",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/ijerph191811740",
+   "doi": "10.3390/ijerph191811740",
+   "url": "https://doi.org/10.3390/ijerph191811740",
+   "version": "IJERPH 19:11740",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.3390/ijerph191811740",
+     "bytes": 126616,
+     "sha256": "e41cf4d360bd44e3e13930df769a8ec6a3c4259f7b439ecf112c057b571d043b"
+    }
+   ],
+   "zeilen": null,
+   "personen": 693,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Quartile und Mittel in cm, zweimal gelesen, Ablauf nachstellbar. KYDON führt das Sprunggelenk nur in Grad; erst mit einer eigenen cm-Grösse nutzbar, nie umrechnen. Werte unter wartend/. In Tab. 2 steht bei U16 weiblich eine vertauschte Streuung (richtig 2,09).",
+   "tests": [
+    "ankle_dorsiflexion_deg"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-knie-zur-wand-erwachsene",
+   "titel": "McBride 2026 Knee-to-wall (899 Erwachsene)",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1016/j.msksp.2026.103525",
+   "doi": "10.1016/j.msksp.2026.103525",
+   "url": "https://doi.org/10.1016/j.msksp.2026.103525",
+   "version": "2026",
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "nur Metadaten; ScienceDirect HTTP 403",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [],
+   "zeilen": null,
+   "personen": 899,
+   "messungen_verwertbar": 0,
+   "entscheidung": "nicht_erreichbar",
+   "grund": "899 Erwachsene, Verlagsseite gesperrt (403). Lohnt einen Abruf von Hand durch den Betreiber.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
   },
   {
    "id": "bw-koala-hop",
@@ -2045,6 +2226,41 @@
    ],
    "werte": [],
    "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-oberkoerper-y-balance-handball",
+   "titel": "UQ-YBT Handball Jugend Deutschland",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1186/s13102-021-00364-3",
+   "doi": "10.1186/s13102-021-00364-3",
+   "url": "https://doi.org/10.1186/s13102-021-00364-3",
+   "version": "BMC Sports Sci Med Rehabil 13 (2021)",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.1186/s13102-021-00364-3",
+     "bytes": 68877,
+     "sha256": "b273f3fb485f0a836cb794aeb2507493a8ad892d63f020922486ebf30b3d532b"
+    }
+   ],
+   "zeilen": null,
+   "personen": 190,
+   "messungen_verwertbar": 296,
+   "entscheidung": "verwendet",
+   "grund": "8 publizierte Gruppen, zweimal unabhängig gelesen, nur als eigene Variante. Perzentile unter der Mindestzahl weggelassen.",
+   "tests": [
+    "uq_y_balance_pct"
+   ],
+   "werte": [
+    "bw-oberkoerper-y-balance-handball.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
    "id": "bw-polizeianwaerter",
@@ -2342,6 +2558,46 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-rumpfausdauer-erwachsene",
+   "titel": "Rumpfausdauer Erwachsene (Beuger, Strecker, Seitstütz)",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1186/s40798-021-00338-2",
+   "doi": "10.1186/s40798-021-00338-2",
+   "url": "https://doi.org/10.1186/s40798-021-00338-2",
+   "version": "Sports Med Open 7 (2021)",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.1186/s40798-021-00338-2",
+     "bytes": 125715,
+     "sha256": "955c77d3013315f91d3fbae01735c813029bbd31eb7302ac0c3729748d4615ab"
+    },
+    {
+     "name": "esm.docx",
+     "url": "https://doi.org/10.1186/s40798-021-00338-2",
+     "bytes": 20737,
+     "sha256": "150b6e4ee56a0263d34a5f4cf9f725b18d03bcc72a80da3bbcfe34a10da16fde"
+    }
+   ],
+   "zeilen": null,
+   "personen": 400,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Rumpfausdauer nicht sportlicher Erwachsener. Seitstütz mit gebeugtem Knie und in sich widersprüchlich beschrieben, Strecker am Boden statt über der Bankkante, Beuger anders als in der App.",
+   "tests": [
+    "side_plank_endurance",
+    "trunk_extension_endurance"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
    "id": "bw-sambo-kadetten-2021",
    "titel": "Sambo Kadetten-WM, EQOL 2021",
    "paket_nr": null,
@@ -2375,6 +2631,109 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-schulter-beachtennis",
+   "titel": "Shoulder ROM/Kraft Beach-Tennis",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1186/s13018-025-05600-x",
+   "doi": "10.1186/s13018-025-05600-x",
+   "url": "https://doi.org/10.1186/s13018-025-05600-x",
+   "version": "2025",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.1186/s13018-025-05600-x",
+     "bytes": 67902,
+     "sha256": "6907c1fbb99ee61766282d433b21c7ddff73dd7e946150a05296e71a44c403af"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Artikel zurückgezogen (10.1186/s13018-025-06295-w).",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-schulter-kadetten",
+   "titel": "Schulter-ROM US-Militärkadetten",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1186/1758-2555-4-33",
+   "doi": "10.1186/1758-2555-4-33",
+   "url": "https://doi.org/10.1186/1758-2555-4-33",
+   "version": "Sports Med Arthrosc Rehabil Ther Technol 4:33 (2012)",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-2.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.1186/1758-2555-4-33",
+     "bytes": 101202,
+     "sha256": "86038ccb252687d49ce0917d9f5c01835623ccd0625f5bc0ced39702bc42ca92"
+    }
+   ],
+   "zeilen": null,
+   "personen": 622,
+   "messungen_verwertbar": 9952,
+   "entscheidung": "verwendet",
+   "grund": "32 publizierte Gruppen, zweimal unabhängig gelesen, nur als eigene Variante. Perzentile unter der Mindestzahl weggelassen.",
+   "tests": [
+    "shoulder_rom_deg"
+   ],
+   "werte": [
+    "bw-schulter-kadetten.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
+  },
+  {
+   "id": "bw-schulter-markerlos",
+   "titel": "Schulter-ROM markerlos, USA gemischt",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1016/j.jseint.2022.09.008",
+   "doi": "10.1016/j.jseint.2022.09.008",
+   "url": "https://doi.org/10.1016/j.jseint.2022.09.008",
+   "version": "JSES Int 2022",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML; PMC license_code; OpenAlex cc-by",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.1016/j.jseint.2022.09.008",
+     "bytes": 61947,
+     "sha256": "94af94ac940141cebdd19395a3872db334a91ecd3d7a355d2c1c396453d0fbe6"
+    },
+    {
+     "name": "mmc1.docx",
+     "url": "https://doi.org/10.1016/j.jseint.2022.09.008",
+     "bytes": 19438,
+     "sha256": "6478a81b170acd241539bf7ff5ca3621858a50aa4ec0d6562bd3275c96574793"
+    }
+   ],
+   "zeilen": null,
+   "personen": 6635,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "6635 Personen, darunter Patienten, mit markerloser Kamera gemessen: keine klare Vergleichsgruppe.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-schulter-tennis",
    "titel": "Passive Schulterrotation Tennis",
    "paket_nr": null,
@@ -2404,6 +2763,37 @@
    "tests": [
     "shoulder_rom_deg"
    ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-schulter-tennis-jugend",
+   "titel": "Schulterrotation Tennis Jugend Schweden",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3389/fspor.2022.798255",
+   "doi": "10.3389/fspor.2022.798255",
+   "url": "https://doi.org/10.3389/fspor.2022.798255",
+   "version": "Front Sports Act Living 2022",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML (Frontiers-Text)",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.3389/fspor.2022.798255",
+     "bytes": 152099,
+     "sha256": "7ab7a84bcf48bc1a253a3217b36133201f92b1a5aebaef58d64a2af218ad6f68"
+    }
+   ],
+   "zeilen": null,
+   "personen": 301,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "301 Tennis-Jugendliche, passive Rotation mit Handy-Neigungsmesser, nur Mittel und Streuung. Erst einmal gelesen, Zweitlesung offen.",
+   "tests": [],
    "werte": [],
    "geprueft_von": "ki_einfach"
   },
@@ -2442,6 +2832,68 @@
    "geprueft_von": "ki_einfach"
   },
   {
+   "id": "bw-schulter-volleyball-schule",
+   "titel": "Schulter-ROM Schüler-Volleyball",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/jfmk10010067",
+   "doi": "10.3390/jfmk10010067",
+   "url": "https://doi.org/10.3390/jfmk10010067",
+   "version": "JFMK 10:67",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.3390/jfmk10010067",
+     "bytes": 90162,
+     "sha256": "50dba88ca6f28125175afd8bdc4b22d6e200eccd876575e1a849d0d2fa6df096"
+    }
+   ],
+   "zeilen": null,
+   "personen": 40,
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "40 Schüler, Winkel aus Video. Erst einmal gelesen; anderes Messverfahren.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-senioren-taiwan",
+   "titel": "Senior Fitness Taiwan (Back Scratch, Chair Sit-and-Reach)",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/healthcare12020213",
+   "doi": "10.3390/healthcare12020213",
+   "url": "https://doi.org/10.3390/healthcare12020213",
+   "version": "Healthcare 12:213 (2024)",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.3390/healthcare12020213",
+     "bytes": 188535,
+     "sha256": "fdac13ff4d67915c6fa48540d65718db6bda8180e296649ee15cdff8c5e39f78"
+    }
+   ],
+   "zeilen": null,
+   "personen": 3332,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "3332 ältere Menschen, Back Scratch und Chair Sit-and-Reach: beide Tests führt KYDON nicht.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
    "id": "bw-sitreach-dorsalflexion",
    "titel": "Sit-and-Reach und Dorsalflexion, Reproduzierbarkeit",
    "paket_nr": null,
@@ -2472,6 +2924,37 @@
     "sit_and_reach_cm",
     "ankle_dorsiflexion_deg"
    ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-sitreach-florenz",
+   "titel": "Sit-and-Reach Gymnasium Florenz",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/healthcare10122486",
+   "doi": "10.3390/healthcare10122486",
+   "url": "https://doi.org/10.3390/healthcare10122486",
+   "version": "Healthcare 10:2486",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.3390/healthcare10122486",
+     "bytes": 122478,
+     "sha256": "fdb320fae8ee1d50fcd638b522ef2133c6125036f8a079cf4f2ba1b641ebae27"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Perzentile für 14- und 15-Jährige, aber der Nullpunkt der Messbox ist nicht genannt.",
+   "tests": [],
    "werte": [],
    "geprueft_von": "ki_einfach"
   },
@@ -2703,6 +3186,72 @@
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-unterarmstuetz-college",
+   "titel": "Norms for an Isometric Muscle Endurance Test (Unterarmstütz, College)",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.2478/hukin-2014-0011",
+   "doi": "10.2478/hukin-2014-0011",
+   "url": "https://doi.org/10.2478/hukin-2014-0011",
+   "version": "J Hum Kinet 40:93-102 (2014)",
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "XML <permissions>; api.crossref.org license; PDF ohne CC-Vermerk",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.2478/hukin-2014-0011",
+     "bytes": 80471,
+     "sha256": "368c8c5637f28ad7abe9087d3baa07f0609c9f32105d67f138c068187fec9a91"
+    }
+   ],
+   "zeilen": null,
+   "personen": 471,
+   "messungen_verwertbar": 0,
+   "entscheidung": "offen",
+   "grund": "Lizenzangaben widersprechen sich (CC BY gegen CC BY-NC-ND). Schon früher gesperrt, bleibt gesperrt; klären könnte das nur der Verlag.",
+   "tests": [],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-y-balance-kader",
+   "titel": "LQ-YBT Nachwuchskader Deutschland",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1186/s13102-026-02264-w",
+   "doi": "10.1186/s13102-026-02264-w",
+   "url": "https://doi.org/10.1186/s13102-026-02264-w",
+   "version": "BMC Sports Sci Med Rehabil 2026",
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "full.xml",
+     "url": "https://doi.org/10.1186/s13102-026-02264-w",
+     "bytes": 166873,
+     "sha256": "d598913bebadc11b08b1ad6a3decea95ce98a409c14d71aa67602103a64258b3"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 354,
+   "entscheidung": "verwendet",
+   "grund": "3 publizierte Gruppen, zweimal unabhängig gelesen, nur als eigene Variante. Perzentile unter der Mindestzahl weggelassen.",
+   "tests": [
+    "y_balance_composite"
+   ],
+   "werte": [
+    "bw-y-balance-kader.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   }
  ]
 }

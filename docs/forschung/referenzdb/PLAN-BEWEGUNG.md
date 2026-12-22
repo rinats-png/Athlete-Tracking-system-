@@ -40,3 +40,5 @@ Festgelegt nach der ersten und zweiten Lesung der Griffsport-Tabellen, also in K
   App erscheinen, ist nicht entschieden.
 - Nur wenn ein Athlet die Messung nachstellen kann. Lässt die Quelle Haltung, Tiefe, Armeinsatz oder Nullpunkt offen, wird nichts übernommen.
 - Gleiche Personen in mehreren Arbeiten zählen einmal (kroatische Ringer: drei Arbeiten mit derselben Genehmigungsnummer).
+- Gedruckte Perzentile gelten nur, wenn die Gruppe die Mindestzahl aus STATISTIKPLAN.md erreicht; kleinere stehen als `null`. Ergänzt um 17:24 UTC, nachdem die
+  Tabellen zur Beweglichkeit gelesen waren. Ohne diese Regel stünden mehr Werte da, nicht andere.
