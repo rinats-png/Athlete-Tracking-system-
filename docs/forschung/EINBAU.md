@@ -176,9 +176,72 @@ Zwei Fehler in `referenceSelection.ts`, beim Einbau der VO2max gefunden und beho
 
 ### Special Judo Fitness Test: Altersgrenze 21
 
-Sterkowicz-Przybycień et al. 2019, 10.3390/sports7080194: Junioren bis 21, Senioren über 21. Die App stufte 21-Jährige bei den
-Senioren ein. Seit Stand 2026-12-22T14:00: Senioren ab 22, Junioren unverändert bis 20, **mit 21 kein Vergleich** und der Grund
-«Altersklasse nicht geklärt», bis der Nutzer entscheidet ([entscheide.md](zweitlesung/entscheide.md)). Die bisherige Fassung liegt im
-Archiv, eine gespeicherte Einordnung bleibt nachrechenbar.
+Sterkowicz-Przybycień et al. 2019, 10.3390/sports7080194: «junior (≤21 years old)», «senior (>21)». Entscheid des Betreibers vom
+22.12.2026: Altersgruppen genau nach der Quelle.
+
+| Alter | bis Stand 13:00 | Stand 14:00 bis 18:00 | seit Stand 2026-12-22T19:00 |
+|---|---|---|---|
+| 18–20 | Junioren | Junioren | Junioren |
+| 21 | Senioren | kein Vergleich | **Junioren** |
+| ab 22 | Senioren | Senioren | Senioren |
+
+Gilt nur für männliche Judoka. Alle früheren Fassungen liegen im Archiv; eine gespeicherte Einordnung bleibt nachrechenbar.
+
+Das sind Altersgruppen einer Studie, **keine Wettkampfklassen**. Der Name «U21» ist deshalb aus der Bezeichnung entfernt. Es zählt
+das vollendete Lebensjahr am Messtag, nicht die Klasse, in der jemand startet.
 
 Die untere Grenze 18 der Junioren steht nicht in der Quelle; sie ist eine **Annahme der App** und unverändert.
+
+## Nicht eingebaut
+
+| Kandidat | Grund |
+|---|---|
+| VO2max Fahrrad 10–59 (LowLands), Fussballprofis Serie A | nur Gleichungen und gesperrte Kurven; Übertragung auf andere Fussballer nicht belegt |
+| Biering-Sørensen (Novak) | Häufung bei 180 s, 19–37 Personen je Gruppe, Armhaltung und Abbruch offen |
+| Sit-and-Reach | in der App nur Beobachtungswert ohne Protokollangabe, kein Test; Nullpunkt nicht festgelegt |
+| Y-Balance oben und unten | in der App nur Beobachtungswert ohne Seite, Richtung und Protokollangabe, kein Test (Dossier C08) |
+| Ältere ab 65 (Senior Fitness Test u. a.) | Tests fehlen im Katalog |
+| Griffkraft 65–75 (Albrecht) | nur eine Lesung, Maximum beider Hände |
+| Standweitsprung Galicien (DAFIS) | zweite Bevölkerung neben MoMo, nicht zufällig |
+| Beep-Test Zagreb, Beep-Test FUPRECOL | n widersprüchlich; Höhenlage und Shuttle-Summe |
+| FRIEND | Nutzung nicht geklärt, fortgeschriebene Dekaden |
+| T-Test | die Quelle nennt die Kursmasse nicht |
+| Wingate | Bremslast in der App nicht festgelegt; nur eine Lesung |
+| Frauenfussball-Metaanalyse | enthält zurückgezogene Studien |
+| OpenPowerlifting, eigene Auswertung | Regel bei gleichem Total offen, verschiebt 49 Werte |
+| US-Army-Werte | Anforderung einer Organisation, keine Leistungsnorm; eigener Schritt |
+| Fran, Frauen | App 30 kg, Quelle 24,5 kg |
+| Kjær 2016 | zweitgelesen (`sprung-mobilitaet.json`); EINBAULISTE sagt «eine Lesung». Die Tests bräuchten eine Protokolländerung |
+
+## Übergabe: was noch fehlt
+
+**Reihenfolge und Festlegungen**
+
+1. **Beep-Test, 10–18 Jahre** (DAFIS, 10.3389/fpsyg.2021.627834). Drei gleiche Lesungen: Dossier C11 §4.3, `jugend.json` (dritte
+   Quelle im Feld `quellen`), `dafis_20msrt.csv`. Bindung Orientierung; Verfahren `audio_protocol`, Fassung 1.0; `abrunden: 1`, weil
+   die Quelle nur volle Stufen zählt; Mädchen 18 ohne P5. Gruppe heisst «Schulkinder in Galicien, Spanien». Die Quelle sagt nicht,
+   ob das Alter vollendet ist: als `annahme` vermerken. Der Hinweis sollte sagen, dass die letzte ganz gelaufene Stufe zählt. Den
+   Lückentext zu Tomkinson in `references.ts` ergänzen, nicht löschen (`tests/referenceGaps.spec.ts` verlangt ihn samt DOI).
+2. **Medizinballwurf sitzend, 2 kg** (Ramos, Basketball, Jungen 13–16) und **Weitsprung Fussball 12–16** (Nowak, 2 statt 3
+   Versuche, Messpunkt offen, cm → m). Zweitlesung `sportarten.json` war **nicht blind**. Vor dem Einbau prüfen, ob die Werte in
+   Dossier **und** Zweitlesung stehen; bei nur einer Lesung nicht einbauen. Ballgewicht als Vorgabe `ballKg: 2`. Ramos 15 Jahre P10
+   steht im Original als «5,31»: Zelle prüfen oder auslassen.
+3. **Fran (nur Männer) und Grace** (Mangine, 10.1186/s40798-018-0156-x), höchstens als Mittelwertvergleich für die CrossFit-Gruppe.
+   Im Hinweis nennen, dass die Zeiten selbst gemeldet sind. Kleiner ist besser: Vorzeichen und Wortlaut des Abstands prüfen.
+
+**Ablauf je Quelle**
+
+1. Funktion in `scripts/buildReferenceBaseForschung.mjs` und Eintrag in `QUELLEN`; `VERSION` erhöhen. `beide` vergleicht zwei
+   Lesungen, `drei` zusätzlich die blinde.
+2. Name und Hinweis in `texte.ts`, Bindung in `referencesBase.ts`, Einheit und Grenzen in `check.ts` (`KENNZAHLEN`), sechs
+   Übersetzungen in `src/i18n/content`.
+3. `REFERENCE_VERSION` erhöhen, dann `node scripts/checkReferenceBase.mjs --stand`. Ändert sich eine **bestehende** Regel, auch nur
+   ihr Name, gehört die alte Fassung vorher in `referencesArchive.ts`.
+4. Prüffälle in `tests/referenzeinbau.spec.ts`: passend, falsches Verfahren, Alter, Geschlecht, Niveau, Ränder, Richtung.
+
+**Worauf zu achten ist**
+
+- Eine gesperrte Marke innen als `gesperrt` angeben (die App nennt dann nur den Bereich), am Rand einfach weglassen.
+- Mehrere Sportarten in einer Gruppe: nur als Orientierung und mit verlangtem Niveau, sonst schlägt `tests/references.spec.ts` an.
+- `tests/umbau-sperren.spec.ts` und `tests/bewertungsengine.spec.ts` erfassen neue Einträge selbst; nicht abschwächen.
+- Kiosk und Gruppenaufnahme speichern keine Protokollfassung. Vergleiche, die eine Fassung verlangen, erscheinen dort nicht.

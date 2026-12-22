@@ -2105,10 +2105,6 @@
   "UK population, reference age ±2.5 years": "Population britannique, âge de référence ±2,5 ans",
   "International population (69 countries and regions), orientation only": "Population internationale (69 pays et régions), à titre d'orientation seulement",
   "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.": "S'applique au protocole de référence de la source (assis, dynamomètre hydraulique). Les instructions de l'app mesurent debout ; les valeurs ne sont que partiellement comparables.",
-  "Judo, male juniors (U21) — meta-analysis, index": "Judo, juniors masculins (U21) — méta-analyse, indice",
-  "Judo, male seniors — meta-analysis, index": "Judo, seniors masculins — méta-analyse, indice",
-  "Judo, male juniors (U21) — meta-analysis, throws": "Judo, juniors masculins (U21) — méta-analyse, projections",
-  "Judo, male seniors — meta-analysis, throws": "Judo, seniors masculins — méta-analyse, projections",
   "Best value per hand in kg.": "Meilleure valeur par main en kg.",
   "Jump height in cm.": "Hauteur de saut en cm.",
   "Best time in s.": "Meilleur temps en s.",
@@ -2154,5 +2150,9 @@
   "Children and adolescents in Germany (MoMo)": "Enfants et adolescents en Allemagne (MoMo)",
   "The source uses the best of two attempts, the app the best of three. The source does not state arm swing or measuring point. The percentile is therefore for orientation only.": "La source retient le meilleur de deux essais, l'application le meilleur de trois. La source n'indique ni l'élan des bras ni le point de mesure. Le percentile sert donc uniquement de repère.",
   "Youth handball, clubs in Tunisia": "Jeunes handballeurs, clubs en Tunisie",
-  "Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.": "Petits groupes de 40 à 91 personnes d'un seul pays, au moins 6 heures d'entraînement par semaine. La maturité physique n'a pas été relevée ; le percentile sert donc uniquement de repère."
+  "Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.": "Petits groupes de 40 à 91 personnes d'un seul pays, au moins 6 heures d'entraînement par semaine. La maturité physique n'a pas été relevée ; le percentile sert donc uniquement de repère.",
+  "Judo, male juniors (up to 21 years) — meta-analysis, index": "Judo, juniors masculins (jusqu'à 21 ans) — méta-analyse, indice",
+  "Judo, male juniors (up to 21 years) — meta-analysis, throws": "Judo, juniors masculins (jusqu'à 21 ans) — méta-analyse, projections",
+  "Judo, male seniors (over 21 years) — meta-analysis, index": "Judo, seniors masculins (plus de 21 ans) — méta-analyse, indice",
+  "Judo, male seniors (over 21 years) — meta-analysis, throws": "Judo, seniors masculins (plus de 21 ans) — méta-analyse, projections"
 }

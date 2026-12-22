@@ -2105,10 +2105,6 @@
   "UK population, reference age ±2.5 years": "Befolkning i Storbritannien, referencealder ±2,5 år",
   "International population (69 countries and regions), orientation only": "International befolkning (69 lande og regioner), kun til orientering",
   "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.": "Gælder kildens referenceprotokol (siddende, hydraulisk dynamometer). Appens vejledning måler stående; værdierne er kun delvist sammenlignelige.",
-  "Judo, male juniors (U21) — meta-analysis, index": "Judo, mandlige juniorer (U21) — metaanalyse, indeks",
-  "Judo, male seniors — meta-analysis, index": "Judo, mandlige seniorer — metaanalyse, indeks",
-  "Judo, male juniors (U21) — meta-analysis, throws": "Judo, mandlige juniorer (U21) — metaanalyse, kast",
-  "Judo, male seniors — meta-analysis, throws": "Judo, mandlige seniorer — metaanalyse, kast",
   "Best value per hand in kg.": "Bedste værdi pr. hånd i kg.",
   "Jump height in cm.": "Springhøjde i cm.",
   "Best time in s.": "Bedste tid i s.",
@@ -2154,5 +2150,9 @@
   "Children and adolescents in Germany (MoMo)": "Børn og unge i Tyskland (MoMo)",
   "The source uses the best of two attempts, the app the best of three. The source does not state arm swing or measuring point. The percentile is therefore for orientation only.": "Kilden tæller det bedste af to forsøg, appen det bedste af tre. Kilden angiver hverken armsving eller målepunkt. Percentilen er derfor kun til orientering.",
   "Youth handball, clubs in Tunisia": "Ungdomshåndbold, klubber i Tunesien",
-  "Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.": "Små grupper på 40 til 91 personer fra ét land, mindst 6 timers træning om ugen. Den fysiske modenhed blev ikke registreret; percentilen er derfor kun til orientering."
+  "Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.": "Små grupper på 40 til 91 personer fra ét land, mindst 6 timers træning om ugen. Den fysiske modenhed blev ikke registreret; percentilen er derfor kun til orientering.",
+  "Judo, male juniors (up to 21 years) — meta-analysis, index": "Judo, mandlige juniorer (til og med 21 år) — metaanalyse, indeks",
+  "Judo, male juniors (up to 21 years) — meta-analysis, throws": "Judo, mandlige juniorer (til og med 21 år) — metaanalyse, kast",
+  "Judo, male seniors (over 21 years) — meta-analysis, index": "Judo, mandlige seniorer (over 21 år) — metaanalyse, indeks",
+  "Judo, male seniors (over 21 years) — meta-analysis, throws": "Judo, mandlige seniorer (over 21 år) — metaanalyse, kast"
 }

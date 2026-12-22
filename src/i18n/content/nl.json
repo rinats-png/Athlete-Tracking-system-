@@ -2105,10 +2105,6 @@
   "UK population, reference age ±2.5 years": "Bevolking Verenigd Koninkrijk, referentieleeftijd ±2,5 jaar",
   "International population (69 countries and regions), orientation only": "Internationale bevolking (69 landen en regio's), alleen ter oriëntatie",
   "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.": "Geldt voor het referentieprotocol van de bron (zittend, hydraulische dynamometer). De instructies van de app meten staand; de waarden zijn slechts deels vergelijkbaar.",
-  "Judo, male juniors (U21) — meta-analysis, index": "Judo, mannelijke junioren (U21) — meta-analyse, index",
-  "Judo, male seniors — meta-analysis, index": "Judo, mannelijke senioren — meta-analyse, index",
-  "Judo, male juniors (U21) — meta-analysis, throws": "Judo, mannelijke junioren (U21) — meta-analyse, worpen",
-  "Judo, male seniors — meta-analysis, throws": "Judo, mannelijke senioren — meta-analyse, worpen",
   "Best value per hand in kg.": "Beste waarde per hand in kg.",
   "Jump height in cm.": "Spronghoogte in cm.",
   "Best time in s.": "Beste tijd in s.",
@@ -2154,5 +2150,9 @@
   "Children and adolescents in Germany (MoMo)": "Kinderen en jongeren in Duitsland (MoMo)",
   "The source uses the best of two attempts, the app the best of three. The source does not state arm swing or measuring point. The percentile is therefore for orientation only.": "De bron telt de beste van twee pogingen, de app de beste van drie. De bron vermeldt armzwaai en meetpunt niet. Het percentiel dient daarom alleen ter oriëntatie.",
   "Youth handball, clubs in Tunisia": "Jeugdhandbal, clubs in Tunesië",
-  "Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.": "Kleine groepen van 40 tot 91 personen uit één land, minstens 6 uur training per week. De lichamelijke rijpheid is niet vastgelegd; het percentiel dient daarom alleen ter oriëntatie."
+  "Small groups of 40 to 91 people from one country, at least 6 hours of training per week. Physical maturity was not recorded; the percentile is therefore for orientation only.": "Kleine groepen van 40 tot 91 personen uit één land, minstens 6 uur training per week. De lichamelijke rijpheid is niet vastgelegd; het percentiel dient daarom alleen ter oriëntatie.",
+  "Judo, male juniors (up to 21 years) — meta-analysis, index": "Judo, mannelijke junioren (tot en met 21 jaar) — meta-analyse, index",
+  "Judo, male juniors (up to 21 years) — meta-analysis, throws": "Judo, mannelijke junioren (tot en met 21 jaar) — meta-analyse, worpen",
+  "Judo, male seniors (over 21 years) — meta-analysis, index": "Judo, mannelijke senioren (ouder dan 21 jaar) — meta-analyse, index",
+  "Judo, male seniors (over 21 years) — meta-analysis, throws": "Judo, mannelijke senioren (ouder dan 21 jaar) — meta-analyse, worpen"
 }

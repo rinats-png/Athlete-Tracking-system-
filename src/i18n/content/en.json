@@ -8423,22 +8423,6 @@
     "en": "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.",
     "de": "Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar."
   },
-  "Judo, male juniors (U21) — meta-analysis, index": {
-    "en": "Judo, male juniors (U21) — meta-analysis, index",
-    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Index"
-  },
-  "Judo, male seniors — meta-analysis, index": {
-    "en": "Judo, male seniors — meta-analysis, index",
-    "de": "Judo, männliche Senioren — Metaanalyse, Index"
-  },
-  "Judo, male juniors (U21) — meta-analysis, throws": {
-    "en": "Judo, male juniors (U21) — meta-analysis, throws",
-    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Würfe"
-  },
-  "Judo, male seniors — meta-analysis, throws": {
-    "en": "Judo, male seniors — meta-analysis, throws",
-    "de": "Judo, männliche Senioren — Metaanalyse, Würfe"
-  },
   "Best value per hand in kg.": {
     "en": "Best value per hand in kg.",
     "de": "Bestwert je Hand in kg."
@@ -8622,5 +8606,21 @@
   "The source uses the best of two attempts, the app the best of three. The source does not state arm swing or measuring point. The percentile is therefore for orientation only.": {
     "en": "The source uses the best of two attempts, the app the best of three. The source does not state arm swing or measuring point. The percentile is therefore for orientation only.",
     "de": "Die Quelle wertet den besten von zwei Versuchen, die App den besten von drei. Armschwung und Messpunkt nennt die Quelle nicht. Das Perzentil dient deshalb nur zur Orientierung."
+  },
+  "Judo, male juniors (up to 21 years) — meta-analysis, index": {
+    "en": "Judo, male juniors (up to 21 years) — meta-analysis, index",
+    "de": "Judo, männliche Junioren (bis 21 Jahre) — Metaanalyse, Index"
+  },
+  "Judo, male seniors (over 21 years) — meta-analysis, index": {
+    "en": "Judo, male seniors (over 21 years) — meta-analysis, index",
+    "de": "Judo, männliche Senioren (über 21 Jahre) — Metaanalyse, Index"
+  },
+  "Judo, male juniors (up to 21 years) — meta-analysis, throws": {
+    "en": "Judo, male juniors (up to 21 years) — meta-analysis, throws",
+    "de": "Judo, männliche Junioren (bis 21 Jahre) — Metaanalyse, Würfe"
+  },
+  "Judo, male seniors (over 21 years) — meta-analysis, throws": {
+    "en": "Judo, male seniors (over 21 years) — meta-analysis, throws",
+    "de": "Judo, männliche Senioren (über 21 Jahre) — Metaanalyse, Würfe"
   }
 }
