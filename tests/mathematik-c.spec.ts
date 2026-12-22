@@ -42,6 +42,7 @@ import { assessTempo, repTempo } from '../src/domain/repTempo'
 import { analyzeBarPath, compareLoads, perspectiveOf, unprojectMatrix, velocityErrRel95 } from '../src/domain/barPath'
 import { interiorAngle, jointFlexion, periodicRange, segmentAngle, stepTiming, uprightAngle } from '../src/domain/gaitKinematics'
 import { compareProfiles, compareSections, meanBand } from '../src/domain/gaitProfile'
+import { errorBandForVideo } from '../src/domain/gaitSynthetic'
 import { gaitReport } from '../src/domain/gait'
 import { gaitProfile, FRONTAL_PERSPECTIVE_SHARE } from '../src/domain/gaitProfile'
 import { barLossLine, barPathEntry, barPathRelease, barPathSuits, compareReps, loadSetFrom } from '../src/domain/barPath'
@@ -1828,19 +1829,44 @@ test.describe('Training', () => {
     const to = (pct: Any) => ownProp(ex, pct).changes.map((c) => [c.field, Number(c.to)])
     expect(to(10)).toEqual([['reps', 11]])
     expect(to(20)).toEqual([['sets', 7]])
-    expect(to(30)).toEqual([['sets', 8]])
-    expect(to(-30)).toEqual([['sets', 4]])
+    expect(to(30)).toEqual([['sets', 7]]) // 8 wären +33 %
+    expect(to(-30)).toEqual([['sets', 5]]) // 4 wären −33 %
     for (const m of [20, 33, 40, 90]) {
       const got = ownProp([], 20, { plannedDurationMin: m }).changes[0]
-      near(Number(got.to), Math.round(m * 1.2), 0)
+      near(Number(got.to), Math.floor((m * 6) / 5), 0)
     }
     expect(capRange(10, 'sets')).toEqual([7, 13])
     expect(capRange(1, 'sets')[0]).toBe(1)
     expect(capRange(20, 'sets')[1]).toBe(20)
   })
 
-  test('C-59 Mangel: Kappung «höchstens ±30 %» lässt bis ±50 % zu', () => {
-    test.fail(true, 'Mangel M-C13: Grenzen nach aussen gerundet (floor/ceil)')
+  test('C-59 Kappung über alle Ausgangswerte: nie über +30 %, nie gegen die Richtung, nichts verfällt', () => {
+    for (let from = 1; from <= 20; from++) {
+      for (const pct of [10, 20, 30, -10, -20, -30]) {
+        const field = Math.abs(pct) === 10 ? 'reps' : 'sets'
+        const step = Math.abs(pct) === 30 ? 2 : 1
+        const got = ownProp([{ type: 'exercise', sets: field === 'sets' ? from : 3, reps: field === 'reps' ? from : 10 }], pct)
+        // Eigene Rechnung in ganzen Zahlen: die grösste erlaubte Änderung bis zur gewünschten Stufe.
+        let want = from
+        for (let k = 1; k <= step; k++) {
+          const next = from + Math.sign(pct) * k
+          if (pct > 0 ? next * 10 <= from * 13 && (field === 'reps' || next <= 20) : next >= 1 && (k === 1 || next * 10 >= from * 7)) want = next
+        }
+        expect(got.changes.map((c) => Number(c.to)), `${from} ${field} ${pct} %`).toEqual(want === from ? [] : [want])
+        expect(got.atLimit, `${from} ${field} ${pct} %`).toBe(want === from ? 1 : 0)
+      }
+    }
+    for (let m = 5; m <= 240; m++) {
+      for (const pct of [10, 20, 30, -10, -20, -30]) {
+        const c = ownProp([], pct, { plannedDurationMin: m }).changes[0]
+        if (!c) continue
+        expect((Number(c.to) - m) * pct).toBeGreaterThan(0)
+        if (pct > 0) expect(Number(c.to) * 10).toBeLessThanOrEqual(m * 13)
+      }
+    }
+  })
+
+  test('C-59 wenige Sätze: 2, 3 und 4 werden nicht über +30 % erhöht', () => {
     for (const sets of [2, 3, 4]) {
       for (const c of ownProp([{ type: 'exercise', sets, reps: 10 }], 20).changes) expect(Math.abs(Number(c.to) - sets) / sets).toBeLessThanOrEqual(0.3)
     }
@@ -2200,6 +2226,22 @@ test.describe('Gangprofil', () => {
     expect((100 * hit) / N).toBeGreaterThan(94)
   })
 
+  test('C-74 ohne Fehlerband kein Wert: unruhiges Video, viele Störungen', async () => {
+    const ct = [0.21, 0.22, 0.23, 0.22]
+    const a = analysis(170, ct, [2, 3, 2, 3])
+    const band = (noiseRel: number, conditions = {}) => errorBandForVideo(60, noiseRel, { runs: 2, probeRuns: 2, conditions } as Any)
+    const ruhig = await band(0.01)
+    expect(Number.isFinite(ruhig.cadence95)).toBe(true)
+    for (const b of [await band(NaN), await band(0.5), await band(0.01, { dropShare: 0.61 }), await band(0.01, { lowVisShare: 0.61 }), await band(0.01, { jitter: 0.46 })]) {
+      expect([b.noisePx, b.cadence95, b.strikeMean95, b.strikeStep95, b.contactMean95Ms].every(Number.isNaN)).toBe(true)
+      const rep: Any = gaitReport(a, b, { speedMs: 3 })
+      expect(['cadence', 'footStrike', 'stepLength'].map((k) => [k, rep[k].shown, rep[k].reason])).toEqual([['cadence', false, 'no_band'], ['footStrike', false, 'no_band'], ['stepLength', false, 'no_band']])
+      expect(rep.contactTime.shown).toBe(false)
+    }
+    // An der Grenze selbst wird noch gerechnet.
+    expect(Number.isFinite((await band(0.01, { dropShare: 0.6 })).noisePx)).toBe(true)
+  })
+
   test('C-74 Perspektiv- und Bildratengrenzen', () => {
     const ct = [0.21, 0.22, 0.23, 0.22]
     const ang = [2, 3, 2, 3]
@@ -2223,16 +2265,28 @@ test.describe('Gangprofil', () => {
     expect([why(schraeg, 'footStrike'), why(schraeg, 'kneeContact'), why(schraeg, 'pelvisRangeRel')]).toEqual(['oblique', 'oblique', 'oblique'])
     expect([why(at(100, 0), 'contactTime'), why(at(99.9, 0), 'contactTime'), why(at(99.9, 0), 'flightTime')]).toEqual(['gezeigt', 'frame_rate', 'frame_rate'])
     expect([why(at(60, 0), 'kneeContact'), why(at(59.9, 0), 'kneeContact')]).toEqual(['gezeigt', 'frame_rate'])
-    // von vorn: Beckenschiefstand mit Perspektivanteil 1/cos 33° − 1
-    const share = 1 / Math.cos((33 * Math.PI) / 180) - 1
+    // von vorn: Beckenschiefstand mit Perspektivanteil. Annahme der App: Schulter/Rumpf höchstens 0,9, im Bild mindestens 0,65.
+    const share = 0.9 / 0.65 - 1
     near(FRONTAL_PERSPECTIVE_SHARE, share, 1e-12)
-    const front = (hipRatio: number, speed: number | null = 3) =>
+    // Eigene Projektion: Hüftlinie um psi gedreht. Solange Schultern ab 0,65 zu sehen sind, deckt der Anteil die Vergrösserung.
+    const rp = rng(74)
+    let groesste = 0
+    for (let k = 0; k < 20_000; k++) {
+      const [schulter, psi, tilt] = [0.6 + 0.3 * rp(), (rp() * Math.PI) / 2, (0.5 + 12 * rp()) * (Math.PI / 180)]
+      if (schulter * Math.cos(psi) < 0.65) continue
+      const bild = Math.atan2(Math.sin(tilt), Math.cos(tilt) * Math.cos(psi))
+      groesste = Math.max(groesste, bild / tilt - 1)
+    }
+    expect(groesste).toBeLessThanOrEqual(share)
+    expect(groesste).toBeGreaterThan(0.3) // der frühere Anteil 0,19 reichte nicht
+    const front = (hipRatio: number, speed: number | null = 3, shoulderRatio?: number) =>
       gaitProfile({
         view: 'front',
         fps: 60,
         seekTiming: false,
         speedMs: speed,
         hipRatio,
+        shoulderRatio,
         frontal: { analysis: { frameRate: 60, cadence: { value: 168, contacts: 12 }, pelvicRange: { value: 8, n: 3 }, timing: null } as Any, band: { cadence95: 2.5, pelvic95: 1.2, stepSd95Ms: 30, stepAsym95: 5 } as Any },
       })
     const f = front(0.6)
@@ -2240,6 +2294,7 @@ test.describe('Gangprofil', () => {
     near(val(f, 'stepLength').value, 3 / (168 / 60), 1e-12)
     near(val(f, 'stepLength').band, (3 / (168 / 60)) * (2.5 / 168), 1e-12)
     expect(why(front(0.25), 'pelvicObliquity')).toBe('view')
+    expect([0.6499, 0.65, 0.9].map((s) => why(front(0.6, 3, s), 'pelvicObliquity'))).toEqual(['view', 'gezeigt', 'gezeigt'])
     expect(why(front(0.6, 0), 'stepLength')).toBe('no_speed')
     expect(why(f, 'contactTime')).toBe('view')
     expect(why(f, 'kneeContact')).toBe('view')
