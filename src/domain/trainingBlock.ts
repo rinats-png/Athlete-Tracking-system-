@@ -478,6 +478,17 @@ export function continueBlock(blocks: StoredTrainingBlock[], id: string, now: st
   })
 }
 
+/**
+ * Einen Block speichern. Ein NEUER laufender Block löst den bisherigen ab
+ * (pausiert, nichts geht verloren) — sonst liefen zwei Pläne, und Heute,
+ * Player und Blockansicht zeigten weiter den alten.
+ */
+export function putBlock(blocks: StoredTrainingBlock[], block: StoredTrainingBlock, now: string): StoredTrainingBlock[] {
+  const isNew = !blocks.some((b) => b.id === block.id)
+  const next = [...blocks.filter((b) => b.id !== block.id), { ...block, updatedAt: now }]
+  return isNew && block.status === 'active' ? continueBlock(next, block.id, now) : next
+}
+
 /** Der Block, der gezeigt wird: der aktive, sonst der zuletzt geänderte. */
 export function shownBlock(blocks: StoredTrainingBlock[]): StoredTrainingBlock | null {
   return blocks.find((b) => b.status === 'active') ?? [...blocks].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] ?? null

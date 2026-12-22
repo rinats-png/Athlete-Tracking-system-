@@ -72,7 +72,7 @@ import { isEmptyEntry } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
-import { continueBlock, isRecordedCompletion, planDayFor } from '@/domain/trainingBlock'
+import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
 import { adoptOwnership, forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
@@ -1086,7 +1086,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const now = new Date().toISOString()
         commitStore({
           ...current,
-          athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, trainingBlocks: [...a.trainingBlocks.filter((b) => b.id !== block.id), { ...block, updatedAt: now }] } : a)),
+          athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, trainingBlocks: putBlock(a.trainingBlocks, block, now) } : a)),
         })
       },
       deleteTrainingBlock: (id) => {

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, openGuest, PLAN_LIVE, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 import { bestand, messen } from './r12-ablauf-helfer'
 import { occurrences } from '../src/domain/trainingBlock'
 
@@ -27,6 +27,8 @@ const block = async (page: Page) => (await athlete(page)).trainingBlocks.find((b
 async function trainieren(page: Page, rpe = 7) {
   await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('session-player')).toBeVisible()
+  // Erst wenn die Übungsdatenbank da ist, stehen die Sätze (sonst würde ohne Satz abgeschlossen).
+  await expect(page.getByTestId('player-go')).toBeEnabled()
   const haken = page.getByTestId('setlog-tick-0-0')
   if (await haken.count()) await haken.click()
   await page.getByTestId(`player-rpe-${rpe}`).click()
@@ -420,5 +422,94 @@ test.describe('Weit nach Blockende', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('h1').first()).toBeVisible()
     await expect(page.getByTestId('tl-missed')).toHaveCount(0)
+  })
+})
+
+test.describe('Berechneter Plan über zwölf Wochen', () => {
+  test.skip(!PLAN_ON || PLAN_LIVE, 'braucht den Vorschauschalter (ungeprüfte Regeln)')
+  test.describe.configure({ timeout: 300_000 })
+
+  const SCHWACH: Record<string, string[]> = {
+    grip_hang_time: ['durationSeconds'],
+    pull_up_max_reps: ['reps'],
+    deadlift_1rm: ['loadKg', 'one_rm_kg', 'relative_strength_bw'],
+  }
+
+  test('Prüftor, Plan, Einheiten bis Blockende, Folgeblock, Wochenbericht des Trainers', async ({ page }) => {
+    await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
+    await openDemo(page)
+    // Ringer mit offener Lücke, Messungen zehn Tage alt (wie planTorAblauf, mit der Uhr der Seite).
+    await page.evaluate((schwach) => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const a = data.athletes[0]
+      a.profile.disciplineId = 'wrestling'
+      a.profile.birthDate = '2007-11-01'
+      const latest = Math.max(...a.results.map((r: { performedAt: string }) => Date.parse(r.performedAt)))
+      const shift = Date.now() - 10 * 86_400_000 - latest
+      for (const r of a.results) {
+        for (const k of schwach[r.testSlug] ?? []) {
+          if (k in r.values) r.values[k] = Math.round(r.values[k] * 40) / 100
+          if (k in r.metrics) r.metrics[k] = Math.round(r.metrics[k] * 40) / 100
+        }
+        if (schwach[r.testSlug]) r.score = Math.round(r.score * 40) / 100
+        if (r.testSlug === 'grip_strength') { r.values.gripKg = 33; r.metrics.gripKg = 33; r.score = 33 }
+        r.performedAt = new Date(Date.parse(r.performedAt) + shift).toISOString()
+      }
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    }, SCHWACH)
+
+    const uebernehmen = async () => {
+      await page.getByTestId('plan-adopt-button').click()
+      const aktiv = async () => (await athlete(page)).trainingBlocks.filter((b: { status: string }) => b.status === 'active').length
+      if ((await aktiv()) === 0) await page.getByTestId('plan-adopt-button').click()
+      await expect.poll(aktiv).toBe(1)
+    }
+    await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('gate-compute').click()
+    await uebernehmen()
+
+    let gesamt = 0
+    let woche = 0
+    for (let runde = 1; woche < 12 && runde <= 4; runde++) {
+      const b = (await athlete(page)).trainingBlocks.find((x: { status: string }) => x.status === 'active')
+      const termine = occurrences(b)
+      expect(termine.length, `Block ${runde} hat Termine`).toBeGreaterThan(0)
+      const soll: Record<number, number> = {}
+      for (const o of termine) {
+        if (woche + o.week > 12) break
+        await clockTo(page, o.date)
+        await trainieren(page, 6)
+        soll[o.week] = (soll[o.week] ?? 0) + 1
+        gesamt++
+      }
+      const bis = Math.min(b.weeks, 12 - woche)
+      woche += b.weeks
+      await clockTo(page, addDays(b.startDay, b.weeks * 7 - 1), 20)
+      for (let w = 1; w <= bis; w++) expect(await wochenpruefung(page, w), `Block ${runde}, Woche ${w}`).toContain(`${soll[w] ?? 0} von ${termine.filter((o) => o.week === w).length}`)
+      if (woche >= 12) break
+      // Blockende: der nächste Schritt führt zum Folgeblock.
+      await clockTo(page, addDays(b.startDay, b.weeks * 7))
+      await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
+      await expect(page.getByTestId('block-next')).toBeVisible()
+      await page.getByTestId('block-next-plan').click()
+      await expect(page).toHaveURL(/\/plan\/neu/)
+      await uebernehmen()
+    }
+    const a = await athlete(page)
+    expect(a.trainingBlocks.flatMap((b: { completions: unknown[] }) => b.completions)).toHaveLength(gesamt)
+    expect(a.trainingBlocks.filter((b: { status: string }) => b.status === 'active'), 'es läuft genau ein Plan').toHaveLength(1)
+
+    // Der Trainer: Wochenbericht über die letzte trainierte Woche.
+    await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      d.role = 'coach'
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    })
+    await page.goto('/trainer/wochenbericht', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('report-body')).toContainText(/Woche \d+ von \d+|Einheit/)
+    await expect(page.getByTestId('report-copy')).toBeDisabled()
+    await page.getByTestId('report-checked').check()
+    await expect(page.getByTestId('report-copy')).toBeEnabled()
+    console.log('BERICHT', await page.getByTestId('report-body').innerText())
   })
 })
