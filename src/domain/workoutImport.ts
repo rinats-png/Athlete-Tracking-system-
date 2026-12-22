@@ -257,7 +257,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
       skippedNoReps++
       continue
     }
-    if ((row.reps != null && row.reps > 100) || row.weightKg < 0 || row.weightKg > 1000) {
+    if ((row.reps != null && row.reps > 300) || row.weightKg < 0 || row.weightKg > 1000) {
       skippedInvalid++
       continue
     }

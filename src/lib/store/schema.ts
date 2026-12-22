@@ -3,6 +3,7 @@ import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
 import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionRecord'
 import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceRecord'
+import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
 
 /**
  * Schema, Validierung und Migration des lokalen Bestands.
@@ -519,7 +520,7 @@ const testDaySchema = z.object({
   /** Die Stationen in ihrer Reihenfolge. */
   testSlugs: z.array(z.string().min(1)).max(20).default([]),
   /** Wer teilnimmt. Kennungen betreuter Athleten. */
-  athleteIds: z.array(z.string().min(1)).max(60).default([]),
+  athleteIds: z.array(z.string().min(1)).max(250).default([]),
   /** Veranschlagte Minuten je Station und Gruppe. */
   stationMinutes: z.number().int().min(5).max(120).default(20),
   /** Beginn des Testtags, `HH:MM`. Ohne Angabe gibt es Minuten nach Start statt Uhrzeiten. */
@@ -816,14 +817,15 @@ const motionSetSchema = z.object({
 
 const workoutSetSchema = z.object({
   id: z.string().min(1),
-  weightKg: finite.min(0).max(1000),
+  /** Ab Version 50 null: kein Gewicht erfasst. Eine 0 ist eine eingetragene 0. */
+  weightKg: finite.min(0).max(1000).nullable(),
   /**
    * Wiederholungen. Ab Version 45 null bei einem Satz auf Zeit oder Strecke
    * (Plank 60 s, Farmers Walk 40 m) — dann trägt `durationS` oder `distanceM`
    * den Satz. Ein Satz ohne alle drei entsteht nicht (`domain/setLog.ts`,
    * Import, Editor).
    */
-  reps: z.number().int().min(1).max(100).nullable(),
+  reps: z.number().int().min(1).max(300).nullable(),
   /** Dauer des Satzes in Sekunden (ab Version 45). */
   durationS: z.number().int().min(1).max(36000).nullable().optional(),
   /** Strecke des Satzes in Metern (ab Version 45). */
@@ -1926,6 +1928,22 @@ type Migration = { from: number; to: number; describe: string; run: (data: any) 
  * sie der Reihe nach durch. Neue Schritte werden hinten angehängt, alte nie
  * verändert — sonst brechen Dateien, die ein Nutzer vor Monaten exportiert hat.
  */
+/** Siehe Migration 49 → 50. Unvollständige Datensätze bleiben unberührt. */
+function correctEnduranceKind(athlete: any): any {
+  if (!Array.isArray(athlete?.diary) || !Array.isArray(athlete?.trainingBlocks)) return athlete
+  const whole = athlete.trainingBlocks.every((b: any) => Array.isArray(b?.sessions) && Array.isArray(b?.completions))
+  if (!whole || !athlete.diary.every((e: any) => Array.isArray(e?.sessions))) return athlete
+  const ids = new Set(mislabelledEnduranceIds(athlete))
+  if (ids.size === 0) return athlete
+  return {
+    ...athlete,
+    diary: athlete.diary.map((e: any) => ({
+      ...e,
+      sessions: e.sessions.map((s: any) => (ids.has(s.id) ? { ...s, kind: 'endurance' } : s)),
+    })),
+  }
+}
+
 export const MIGRATIONS: Migration[] = [
   {
     from: 1,
@@ -2603,8 +2621,15 @@ export const MIGRATIONS: Migration[] = [
   {
     from: 49,
     to: 50,
-    describe: 'Referenzstempel am Ergebnis (optional, nichts zu füllen)',
-    run: (data: any) => ({ ...data, version: 50 }),
+    describe:
+      'Referenzstempel am Ergebnis, Satzgewicht darf leer sein, bis 300 Wiederholungen, bis 250 Teilnehmende je Testtag; eindeutig als Plan-Ausdauer erkennbare «Kraft»-Einträge im Tagebuch berichtigt',
+    // Werte bleiben, wie sie sind: eine alte 0 kg ist von «leer» nicht zu
+    // unterscheiden. Berichtigt wird nur die Art, und nur bei eindeutiger Herkunft.
+    run: (data: any) => ({
+      ...data,
+      version: 50,
+      athletes: (data.athletes ?? []).map(correctEnduranceKind),
+    }),
   },
 ]
 

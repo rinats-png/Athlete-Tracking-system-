@@ -56,8 +56,10 @@ export const e1rmReliable = (set: Pick<StoredWorkoutSet, 'reps' | 'rir'>): boole
 /** Epley mit RIR. Ein Satz mit 1 Wdh bei RIR 0 IST der 1RM — dann keine Formel. */
 export function e1rm(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir'>): number {
   const effort = setEffort(set)
-  if (effort <= 1) return set.weightKg
-  return set.weightKg * (1 + effort / 30)
+  // Ohne erfasstes Gewicht keine Last — `hasLoad` lässt solche Sätze nicht zum Bestwert.
+  const load = set.weightKg ?? 0
+  if (effort <= 1) return load
+  return load * (1 + effort / 30)
 }
 
 /** Arbeitssatz: alles ausser Aufwärmen. Ein Satz ohne Satzart ist ein Arbeitssatz. */
@@ -67,7 +69,7 @@ export function isWorkSet(set: Pick<StoredWorkoutSet, 'kind'>): boolean {
 
 /** Gewicht × Wiederholungen. Ein Satz auf Zeit oder Strecke hat kein Volumen in kg·Wdh. */
 export function setVolume(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps'>): number {
-  return set.weightKg * (set.reps ?? 0)
+  return set.weightKg == null ? 0 : set.weightKg * (set.reps ?? 0)
 }
 
 export function workoutVolume(workout: Pick<StoredWorkout, 'exercises'>): number {
@@ -87,7 +89,7 @@ export function workoutSetCount(workout: Pick<StoredWorkout, 'exercises'>): numb
  */
 export function hasLoad(set: Pick<StoredWorkoutSet, 'weightKg' | 'kind' | 'reps'>): boolean {
   // Ein e1RM braucht Last UND Wiederholungen: ein Farmers Walk mit 2 × 32 kg über 40 m hat keinen.
-  return set.weightKg > 0 && set.reps != null && isWorkSet(set)
+  return set.weightKg != null && set.weightKg > 0 && set.reps != null && isWorkSet(set)
 }
 
 /** Satz auf Zeit oder Strecke statt Wiederholungen (ab Schema 45). */

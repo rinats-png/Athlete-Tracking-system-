@@ -292,7 +292,7 @@ function simulate(p: Profile): Sim {
   /** Speichern wie AppDataProvider.saveWorkout: gleiche Kennung ersetzt (idempotent). */
   const saveWorkout = (w: StoredWorkout) => {
     sim.workouts = [...sim.workouts.filter((x) => x.id !== w.id), w]
-    sim.ledger.set(w.id, { id: w.id, day: w.day, ex: w.exercises.map((e) => ({ key: e.exerciseKey === 'custom' ? `custom:${e.customName}` : e.exerciseKey, sets: e.sets.map((s) => ({ weightKg: s.weightKg, reps: s.reps, rir: s.rir, warmup: s.kind === 'warmup' })) })) })
+    sim.ledger.set(w.id, { id: w.id, day: w.day, ex: w.exercises.map((e) => ({ key: e.exerciseKey === 'custom' ? `custom:${e.customName}` : e.exerciseKey, sets: e.sets.map((s) => ({ weightKg: s.weightKg!, reps: s.reps, rir: s.rir, warmup: s.kind === 'warmup' })) })) })
   }
   /** Gewicht aus einer getippten Eingabe, wie der Editor es übernimmt (readInputNumber + Klemme 0–1000). */
   const typed = (raw: string) => Math.min(1000, Math.max(0, readInputNumber(raw, 'de').value ?? 0))
@@ -437,7 +437,7 @@ function simulate(p: Profile): Sim {
       const older = sim.workouts.filter((x) => x.day < day && dayNo(day) - dayNo(x.day) <= 14 && x.exercises.length > 0)
       if (older.length > 0) {
         const o = pick(older)
-        const fixed: StoredWorkout = { ...o, exercises: o.exercises.map((e, i) => (i === 0 ? { ...e, sets: e.sets.map((s, k) => (k === e.sets.length - 1 && s.kind !== 'warmup' ? { ...s, weightKg: Math.min(1000, Math.max(2.5, s.weightKg >= 1000 || s.weightKg === 0 ? Math.round(oneRm(e.exerciseKey) * 0.7) : s.weightKg)) } : s)).filter((s, k, arr) => k === 0 || s.weightKg !== arr[k - 1].weightKg || s.reps !== arr[k - 1].reps || s.kind === 'warmup') } : e)), updatedAt: new Date(ms).toISOString() }
+        const fixed: StoredWorkout = { ...o, exercises: o.exercises.map((e, i) => (i === 0 ? { ...e, sets: e.sets.map((s, k) => (k === e.sets.length - 1 && s.kind !== 'warmup' ? { ...s, weightKg: Math.min(1000, Math.max(2.5, s.weightKg! >= 1000 || s.weightKg! === 0 ? Math.round(oneRm(e.exerciseKey) * 0.7) : s.weightKg!)) } : s)).filter((s, k, arr) => k === 0 || s.weightKg! !== arr[k - 1].weightKg || s.reps !== arr[k - 1].reps || s.kind === 'warmup') } : e)), updatedAt: new Date(ms).toISOString() }
         saveWorkout(fixed)
         sim.events.push({ kind: 'correction', day, detail: o.day })
       }
@@ -614,7 +614,8 @@ test.describe('R11.5 Langzeitsimulation: Trainingslog', () => {
         if (!(Number.isFinite(v) && v >= 0)) bad.push(`${w.id} Volumen ${v}`)
         for (const e of w.exercises) for (const x of e.sets) {
           sets++
-          if (!(Number.isFinite(x.weightKg) && x.weightKg >= 0 && x.weightKg <= 1000)) bad.push(`${w.id} kg ${x.weightKg}`)
+          // Leeres Gewicht ist erlaubt (ab Schema 50); ein erfasstes muss im Bereich liegen.
+          if (x.weightKg != null && !(Number.isFinite(x.weightKg) && x.weightKg >= 0 && x.weightKg <= 1000)) bad.push(`${w.id} kg ${x.weightKg}`)
           const r = e1rm(x)
           if (!(Number.isFinite(r) && r >= 0)) bad.push(`${w.id} e1RM ${r}`)
         }
@@ -729,8 +730,8 @@ test.describe('R11.5 Langzeitsimulation: Trainingslog', () => {
     expect(sum(again.map(workoutVolume))).toBe(before.v)
     expect(JSON.stringify(exerciseSummary(again))).toBe(before.x)
     // Korrektur: genau eine Einheit ändert sich, alle anderen bleiben.
-    const target = s.workouts.find((w) => w.exercises.some((e) => e.sets.some((x) => x.kind !== 'warmup' && x.weightKg > 0)))!
-    const fixed = { ...target, exercises: target.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => ({ ...x, weightKg: x.kind === 'warmup' ? x.weightKg : x.weightKg + 2.5 })) })) }
+    const target = s.workouts.find((w) => w.exercises.some((e) => e.sets.some((x) => x.kind !== 'warmup' && x.weightKg! > 0)))!
+    const fixed = { ...target, exercises: target.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => ({ ...x, weightKg: x.kind === 'warmup' ? x.weightKg! : x.weightKg! + 2.5 })) })) }
     const after = [...s.workouts.filter((w) => w.id !== target.id), fixed]
     expect(sum(after.map(workoutVolume)) - before.v).toBeCloseTo(workoutVolume(fixed) - workoutVolume(target), 6)
   })

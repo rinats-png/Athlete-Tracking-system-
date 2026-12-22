@@ -9,7 +9,7 @@ import {
 } from '../src/domain/referenceSelection'
 import { radarProfile } from '../src/lib/scoring'
 import { resultsToCsv } from '../src/lib/export/csv'
-import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
+import { CURRENT_SCHEMA_VERSION, emptyData, MIGRATIONS, parseStoredData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 
 /** Umbau Welle 1: Beispiele 1–8 des Datenvertrags, Auswahl, Alter, Migration. Reine Fachlogik, fiktive Daten. */
@@ -191,4 +191,46 @@ test('Schema 50: Referenzstempel, Wiederholung und Rückweg', () => {
   expect(parseStoredData(down).data).toEqual(parseStoredData(original).data)
   // Ein neuerer Bestand wird nicht angefasst.
   expect(parseStoredData({ ...again, version: 51 }).report.fromNewerVersion).toBe(true)
+})
+
+test('Schema 50: 300 Wiederholungen und leeres Gewicht bleiben; Art nur bei eindeutiger Herkunft berichtigt', () => {
+  const old = emptyData() as any
+  old.version = 49
+  const a = old.athletes[0]
+  const set = { id: 's', weightKg: 0, reps: 8, rir: null }
+  a.workouts = [{ id: 'w', day: '2026-01-01', title: 't', exercises: [{ id: 'e', exerciseKey: 'custom', customName: 'x', sets: [set] }], durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }]
+  const before = parseStoredData({ ...old, version: 50 }).data!
+  const up = parseStoredData(old).data!
+  // Eine alte 0 bleibt 0.
+  expect(up.athletes[0].workouts[0].exercises[0].sets[0].weightKg).toBe(0)
+  expect(up).toEqual(before)
+  const next = JSON.parse(JSON.stringify(up))
+  next.athletes[0].workouts[0].exercises[0].sets = [{ ...set, weightKg: null, reps: 300 }]
+  const read = parseStoredData(next)
+  expect(read.report.rejected).toEqual([])
+  expect(read.data!.athletes[0].workouts[0].exercises[0].sets[0]).toMatchObject({ weightKg: null, reps: 300 })
+})
+
+test('Migration 49 → 50 berichtigt nur eindeutige Ausdauer-Einträge, auf einer Kopie', () => {
+  const migrate = MIGRATIONS.find((m) => m.from === 49)!
+  const old = {
+    version: 49,
+    athletes: [{
+      trainingBlocks: [{ sessions: [{ id: 'a', primaryIntent: 'THRESHOLD' }], completions: [{ sessionId: 'a', diarySessionId: 'd1' }] }],
+      diary: [{ sessions: [{ id: 'd1', kind: 'strength', note: 'plan:a' }, { id: 'd2', kind: 'strength', note: 'frei' }] }],
+    }],
+  }
+  const original = JSON.parse(JSON.stringify(old))
+  const up = migrate.run(old)
+  expect(up.athletes[0].diary[0].sessions.map((s: { kind: string }) => s.kind)).toEqual(['endurance', 'strength'])
+  expect(old).toEqual(original)
+  expect(migrate.run(up)).toEqual(up)
+})
+
+test('Schema 50: 250 Teilnehmende je Testtag laden', () => {
+  const store = emptyData() as any
+  store.testDays = [{ id: 'd', plannedOn: '2026-05-01', athleteIds: Array.from({ length: 250 }, (_, i) => `a${i}`), createdAt: '2026-05-01T09:00:00.000Z' }]
+  const read = parseStoredData(store)
+  expect(read.report.rejected).toEqual([])
+  expect(read.data!.testDays[0]?.athleteIds).toHaveLength(250)
 })

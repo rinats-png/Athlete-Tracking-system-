@@ -28,7 +28,7 @@ export type SetLogEntry = StoredPlanCompletion['sets'][number] & { motion?: Stor
  * (`lib/store/schema.ts`): was darüber liegt, wird VOR dem Erfassen abgelehnt,
  * sonst verschwände der Satz beim Schreiben ins Trainingslog.
  */
-export const MAX_SET_REPS = 100
+export const MAX_SET_REPS = 300
 
 /** Gültiger Bereich je Satzfeld; `integer`, wo der Bestand nur ganze Zahlen annimmt. */
 export const SET_LIMITS: Record<SetField, { min: number; max: number; integer?: true }> = {
@@ -74,7 +74,7 @@ export function workoutFromSets(
       sets: list
         .sort((a, b) => a.set - b.set)
         .slice(0, 20)
-        .map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? 0, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}), ...(s.motion ? { motion: s.motion } : {}) })),
+        .map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? null, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}), ...(s.motion ? { motion: s.motion } : {}) })),
     }
   })
   return { id: ctx.id, day: ctx.day, title: ctx.title.slice(0, 60), exercises, durationMin: null, rpe: null, diarySessionId: ctx.diarySessionId, note: '', createdAt: ctx.now, updatedAt: ctx.now }
@@ -103,8 +103,9 @@ export const setVolumeKg = (sets: SetLogEntry[]): number => Math.round(sets.redu
  * Was beim letzten Mal war — aus allen Quellen (docs/training-starten.md, A7):
  * erledigte Planeinheiten UND das Trainingslog (freies Training, ältere
  * Einträge). Im Trainingslog steht eine Übung unter ihrer alten Kennung oder,
- * ohne Gegenstück, als eigene Übung mit Namen. Dort heißt Gewicht 0 «nicht
- * erfasst» (`workoutFromSets`), es wird darum nicht als 0 kg übernommen.
+ * ohne Gegenstück, als eigene Übung mit Namen. Ein leeres Gewicht ist «nicht
+ * erfasst»; eine 0 aus Beständen vor Version 50 kann dasselbe heissen und
+ * wird darum nicht als 0 kg übernommen.
  */
 export function lastSetsAnywhere(
   exerciseId: string,
