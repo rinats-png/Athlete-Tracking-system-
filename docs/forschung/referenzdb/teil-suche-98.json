@@ -181,16 +181,25 @@
   "lizenz": "CC0-1.0",
   "lizenz_fundstelle": "DataCite rightsList CC0",
   "lizenz_urteil": "frei",
-  "dateien": [],
+  "dateien": [
+   {
+    "name": "data.xlsx",
+    "url": "https://zenodo.org/api/records/4991057/files/Sartor_F_RD_Data_2016.xlsx/content",
+    "bytes": 36212,
+    "sha256": "0aa53c5ba0b073b96260bf312f532484dd680c999545957ad538aa7a28468d8b"
+   }
+  ],
   "zeilen": null,
   "personen": 81,
   "messungen_verwertbar": 0,
   "entscheidung": "geladen_nicht_verwendet",
-  "grund": "Einzelwerte im Vorschlag docs/forschung/referenzdb/VORSCHLAG-98.md eingeordnet. 63 Männer von 18 bis 67 Jahren, 18 Frauen. Puls nach der Belastung im Liegen statt im Stehen, Kniewinkel 90 Grad: nur Variante. Noch nicht gerechnet.",
+  "grund": "Männer 18 bis 29: 37 Personen, Orientierungswert zu unsicher (halbes Intervall über 15 % der Mitte). Männer 30 bis 39: 21, Frauen: 18, zu wenige. Eigene Variante, Puls im Liegen. Keine Gruppe übergeben.",
   "tests": [
    "ruffier_dickson_test"
   ],
-  "werte": [],
+  "werte": [
+   "ruffier-dryad-vh610.json"
+  ],
   "geprueft_von": "ki_einfach"
  },
  {

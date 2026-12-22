@@ -537,7 +537,7 @@
     "personen": null,
     "messungen_verwertbar": 0,
     "entscheidung": "geladen_nicht_verwendet",
-    "grund": "Standweitsprung des Jahrgangs 2019 je Geschlecht und Lebensjahr doppelt gerechnet, zurückgestellt: zwei statt drei Versuche; in fünf von zehn Gruppen weicht ein anderer Jahrgang um mehr als 2 % ab. Klimmzugausführung passt nicht. Der im Artikel gedruckte DOI löste beim Abruf nicht auf (404). Enthält auch 1000-m-Zeiten der Männer, noch nicht gerechnet (VORSCHLAG-98.md).",
+    "grund": "Standweitsprung des Jahrgangs 2019 je Geschlecht und Lebensjahr doppelt gerechnet, zurückgestellt: zwei statt drei Versuche; in fünf von zehn Gruppen weicht ein anderer Jahrgang um mehr als 2 % ab. Klimmzugausführung passt nicht. Der im Artikel gedruckte DOI löste beim Abruf nicht auf (404). 1000 m der Männer je Lebensjahr gerechnet (Nachtrag 14), Prüfung läuft.",
     "tests": [
       "standing_broad_jump",
       "pull_up_max_reps",

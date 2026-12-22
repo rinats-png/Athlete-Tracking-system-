@@ -197,13 +197,15 @@
     "personen": 2303,
     "messungen_verwertbar": 0,
     "entscheidung": "geladen_nicht_verwendet",
-    "grund": "2303 Freizeitläufer mit selbst angegebenen Rennzeiten: 5 km 1387, 10 km 946, Halbmarathon 1579, Marathon 1022. Selbstauswahl über eine Webseite, daher ambitionierter als der Durchschnitt. Noch nicht gerechnet: braucht vorher einen Nachtrag im Statistikplan.",
+    "grund": "5 km, 10 km und Marathon je Geschlecht und Altersjahrzehnt gerechnet (Nachtrag 14); zweite Rechnung und unabhängige Prüfung laufen. Nichts übergeben.",
     "tests": [
       "run_5k",
       "run_10k",
       "marathon_finish_time"
     ],
-    "werte": [],
+    "werte": [
+      "vickers-laufzeiten-freizeit.json"
+    ],
     "geprueft_von": "ki_einfach"
   },
   {
