@@ -71,7 +71,7 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
         {o.time && <span className="readout text-accent-text" data-testid={`cal-time-${s.id}`}>{o.time}</span>}
         {sessionName(s, t)}
       </span>
-      <span className="mt-1 flex flex-wrap gap-1.5 text-[11px] text-ink-secondary">
+      <span className="mt-1 flex flex-wrap gap-1.5 text-[12px] text-ink-secondary">
         {s.plannedDurationMin != null && <span>{t('cal.minutes', { n: s.plannedDurationMin })}</span>}
         {s.highIntensity && <span>{t('cal.key')}</span>}
         {o.moved && <span className="text-accent-text" data-testid={`cal-moved-${s.id}`}>{t('cal.movedFrom', { date: dm(o.planned) })}</span>}
@@ -106,7 +106,7 @@ export function PlanCalendarScreen() {
   const [exported, setExported] = useState<{ changed: number; cancelled: number } | null>(null)
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
+  if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('planHub.empty.cta')}</Link>} />
 
   const end = blockEndDay(block)
   const shown = anchor ?? (today < block.startDay ? block.startDay : today > end ? end : today)
@@ -308,7 +308,7 @@ export function PlanCalendarScreen() {
             <p className="font-display text-[16px] font-semibold" data-testid="cal-month-label">{new Date(`${monthFirst}T00:00:00Z`).toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
             <button type="button" aria-label={t('cal.nextMonth')} onClick={() => setAnchor(nextMonth)} data-testid="cal-next-month" className="min-h-11 min-w-11"><ChevronRight size={20} /></button>
           </div>
-          <div className="mb-1 grid grid-cols-7 gap-1 text-center text-[11px] text-ink-secondary">{[1, 2, 3, 4, 5, 6, 7].map((d) => <span key={d}>{t(`plan.day.${d}`)}</span>)}</div>
+          <div className="mb-1 grid grid-cols-7 gap-1 text-center text-[12px] text-ink-secondary">{[1, 2, 3, 4, 5, 6, 7].map((d) => <span key={d}>{t(`plan.day.${d}`)}</span>)}</div>
           <div className="grid grid-cols-7 gap-1">
             {monthDays.map((c) => {
               const inMonth = c.date.slice(0, 7) === monthFirst.slice(0, 7)
@@ -322,7 +322,7 @@ export function PlanCalendarScreen() {
                   onDrop={(e) => dropOn(c.date, e.dataTransfer.getData('text/plain'))}
                   onClick={() => (canTarget ? pickTarget(c.date) : (setAnchor(c.date), setView('week')))}
                   aria-label={`${t(`plan.day.${c.weekday}`)} ${c.date}${c.items.length ? ` · ${c.items.length}` : ''}${(events.get(c.date) ?? []).map((e) => ` · ${t(`cal.ev.${e.kind}`)}`).join('')}`}
-                  className={cn('flex min-h-14 flex-col items-center justify-between rounded-md border p-1 text-[11px]', c.date === today ? 'border-accent' : 'border-line', !inMonth && 'opacity-40', target === c.date && 'bg-accent-quiet', canTarget && 'border-dashed')}
+                  className={cn('flex min-h-14 flex-col items-center justify-between rounded-md border p-1 text-[12px]', c.date === today ? 'border-accent' : 'border-line', !inMonth && 'opacity-40', target === c.date && 'bg-accent-quiet', canTarget && 'border-dashed')}
                 >
                   <span className={cn(block.eventDay === c.date && 'font-semibold text-warning')}>{c.date.slice(8, 10)}</span>
                   {(events.get(c.date) ?? []).length > 0 && <span className="flex gap-0.5" data-testid={`cal-mev-${c.date}`}>{(events.get(c.date) ?? []).map((e) => <span key={`${e.kind}${e.ref ?? ''}`} className={cn('h-1.5 w-1.5', e.kind === 'competition' ? 'bg-warning' : 'bg-accent')} aria-hidden />)}</span>}
@@ -333,7 +333,7 @@ export function PlanCalendarScreen() {
               )
             })}
           </div>
-          <p className="mt-2 text-[11px] text-ink-muted">{t('cal.monthHint')}</p>
+          <p className="mt-2 text-[12px] text-ink-muted">{t('cal.monthHint')}</p>
         </div>
       )}
 
@@ -415,7 +415,7 @@ export function PlanCalendarScreen() {
               <button type="button" onClick={reset} data-testid="cal-cancel" className="min-h-11 px-3 text-[13px] text-ink-secondary underline underline-offset-2">{t('cal.cancel')}</button>
             </div>
             {error && <p role="alert" className="text-[13px] text-accent-text" data-testid="cal-error">{error}</p>}
-            <p className="text-[11px] text-ink-muted">{series ? t('cal.seriesNote') : t('cal.singleNote')}</p>
+            <p className="text-[12px] text-ink-muted">{series ? t('cal.seriesNote') : t('cal.singleNote')}</p>
           </div>
         </Panel>
         </div>

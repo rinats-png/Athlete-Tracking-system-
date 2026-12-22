@@ -114,7 +114,7 @@ export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null
               </button>
             ))}
           </div>
-          <p className="text-[11px] text-ink-muted">{t('calFeed.titlesNote')}</p>
+          <p className="text-[12px] text-ink-muted">{t('calFeed.titlesNote')}</p>
         </fieldset>
 
         {!canAccount && <p className="text-[13px]" data-testid="cal-feed-need-account">{t('calFeed.needAccount')}</p>}
@@ -147,12 +147,12 @@ export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null
                   </button>
                 </div>
                 {copied && <p role="status" className="text-[12px] text-ink-secondary" data-testid="cal-feed-copied">{t(copied === 'ok' ? 'calFeed.copied' : 'calFeed.copyFailed')}</p>}
-                <p className="text-[11px] text-ink-muted">{t('calFeed.googleHint')}</p>
+                <p className="text-[12px] text-ink-muted">{t('calFeed.googleHint')}</p>
               </>
             ) : (
               <p className="text-[13px]" data-testid="cal-feed-lost">{t('calFeed.lost')}</p>
             )}
-            {active.uploadedAt > 0 && <p className="text-[11px] text-ink-muted" data-testid="cal-feed-updated">{t('calFeed.updated', { time: new Date(active.uploadedAt).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' }) })}</p>}
+            {active.uploadedAt > 0 && <p className="text-[12px] text-ink-muted" data-testid="cal-feed-updated">{t('calFeed.updated', { time: new Date(active.uploadedAt).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' }) })}</p>}
 
             {confirm ? (
               <div className="space-y-2 rounded-md border border-warning p-3" data-testid={`cal-feed-confirm-${confirm}`}>
@@ -178,7 +178,7 @@ export function CalendarFeedPanel({ block }: { block: StoredTrainingBlock | null
         )}
 
         {error && <p role="alert" className="text-[13px] text-accent-text" data-testid="cal-feed-error">{t(`calFeed.err.${error}`)}</p>}
-        <p className="text-[11px] text-ink-muted">{t('calFeed.secret')}</p>
+        <p className="text-[12px] text-ink-muted">{t('calFeed.secret')}</p>
       </div>
     </Panel>
   )

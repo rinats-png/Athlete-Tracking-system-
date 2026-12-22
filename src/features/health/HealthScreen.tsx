@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Info } from 'lucide-react'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -45,10 +44,9 @@ export function HealthScreen() {
     <>
       <ScreenHeader eyebrow={t('health.eyebrow')} title={t('health.title')} intro={t('health.intro')} image={AREA_IMAGES.health} />
 
-      {/* Fester Platz für den Grundsatzhinweis: immer oben, gleiche Form — mit leisem grünem Verlauf der Recovery-Vorlage. */}
-      <p role="note" className="k-glass relative isolate mb-4 flex gap-3 overflow-hidden rounded-[var(--radius-md)] px-4 py-3 text-[13.5px] leading-relaxed text-ink-secondary" data-testid="health-scope">
-        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[60%]"><KydonCurve type="exercise" /></span>
-        <Info size={18} aria-hidden className="mt-0.5 shrink-0 text-[var(--k-green)]" />
+      {/* Fester Platz für den Grundsatzhinweis: immer oben, gleiche Form. */}
+      <p role="note" className="mb-4 flex gap-3 rounded-[20px] bg-[var(--k-tone-ok)] px-[18px] py-4 text-[14px] leading-snug text-ink" data-testid="health-scope">
+        <Info size={18} aria-hidden className="mt-0.5 shrink-0 text-accent-text" />
         <span>{t('health.scope')}</span>
       </p>
 

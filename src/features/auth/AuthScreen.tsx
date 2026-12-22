@@ -263,7 +263,7 @@ function SignInPane({ onDone, initialEmail }: { onDone: (account: Account) => vo
       </label>
 
       {error && (
-        <p role="alert" className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[14px] leading-snug">
+        <p role="alert" className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[14px] leading-snug">
           {error}
         </p>
       )}
@@ -548,7 +548,7 @@ function RegisterDetails({
       </Suspense>
 
       {error && (
-        <p role="alert" className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[14px] leading-snug">
+        <p role="alert" className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[14px] leading-snug">
           {error}
         </p>
       )}

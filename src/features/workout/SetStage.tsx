@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronLeft, Layers, Minus, Plus, Repeat, Weight } from 'lucide-react'
 import { useTheme } from '@/lib/theme'
@@ -27,7 +27,7 @@ type Field = 'weightKg' | 'reps' | 'durationS' | 'distanceM' | 'rir' | 'rpe'
  *
  * GESTALT (R6, 63461/63462): Ring mit Glasscheibe; − und + sitzen in den
  * freien unteren Ecken des Ringfelds. Darunter die Übungskarte mit
- * geschwungener Unterkante und Lichtlinie (`.kt-card`): dunkel Bild, Name,
+ * ruhiger Fläche (`.kt-card`): dunkel Bild, Name,
  * Ziel und Gewicht (Vorlage rechts), hell Bild und die Dreierzeile Wdh. ·
  * Gewicht · Satz (Vorlage links). Dann «Als Nächstes» als kleine Bildkarte.
  * Keine Kürzung mit Auslassungspunkten: Namen umbrechen auf höchstens zwei
@@ -151,7 +151,6 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
               </div>
             )}
           </div>
-          <CardEdge />
         </div>
         {last && <p className="mt-1.5 text-center text-[13.5px] text-ink-secondary">{last}</p>}
         {nextName && <StageNext label={t('workout.rest.next')} name={nextName} image={nextImage} testId="setlog-stage-next" className="kt-next-opt mt-3" />}
@@ -163,32 +162,5 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
       {locked && <LockLayer onUnlock={() => setLocked(false)} />}
     </div>
     </StagePortal>
-  )
-}
-
-/**
- * Geschwungene Unterkante der Übungskarte: die Karte selbst ist per Maske
- * ausgeschnitten (`.kt-card-body`), diese Linie legt das Licht auf die Kante
- * — dunkel grün, hell blattgrün, zum Rand hin auslaufend. Reine Dekoration.
- */
-export function CardEdge() {
-  const id = 'kt-' + useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  return (
-    <svg className="kt-card-edge" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id={id + '-line'} x1="0" x2="1" y1="0" y2="0">
-          <stop offset=".22" stopColor="var(--kt-line)" stopOpacity="0" />
-          <stop offset=".6" stopColor="var(--kt-line)" />
-          <stop offset=".86" stopColor="var(--kt-line)" stopOpacity=".7" />
-          <stop offset="1" stopColor="var(--kt-line)" stopOpacity=".15" />
-        </linearGradient>
-        <linearGradient id={id + '-glow'} x1="0" x2="0" y1="0" y2="1">
-          <stop stopColor="var(--kt-line)" stopOpacity="var(--kt-line-glow)" />
-          <stop offset="1" stopColor="var(--kt-line)" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M30 30 C48 30 56 17.6 69 14.6 C80 12 86 16 95 15.6 L95 30 Z" fill={'url(#' + id + '-glow)'} />
-      <path d="M22 29.8 C48 29.8 56 17.6 69 14.6 C80 12 86 16 95 15.6 C98 15.5 100 13 100 9" fill="none" stroke={'url(#' + id + '-line)'} strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
-    </svg>
   )
 }

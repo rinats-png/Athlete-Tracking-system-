@@ -52,7 +52,7 @@ export function MotionTrendPanel({ workouts }: { workouts: StoredWorkout[] }) {
           const lines = [line(t('motionTrend.rom'), r.rom, 0, unit), line(t('motionTrend.duration'), r.duration, 2, ' s'), line(t('motionTrend.cv'), r.cvDuration, 1, ' %')]
           return (
             <li key={r.key} className="px-4 py-3" data-testid="motion-trend-row">
-              <p className="truncate text-[14px]">{name}</p>
+              <p className="text-[14px] leading-snug hyphens-auto [overflow-wrap:anywhere]">{name}</p>
               <p className="text-[12px] text-ink-muted">{t('motionTrend.sets', { count: r.n, date: formatDate(r.latestAt, locale) })}</p>
               <dl className="mt-1 space-y-0.5 text-[12px]">
                 {lines.map((l) => (

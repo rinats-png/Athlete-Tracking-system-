@@ -269,8 +269,8 @@ export function SessionPlayerScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveHr])
 
-  if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
-  if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
+  if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('player.toBlock')}</Link>} />
+  if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('player.toBlock')}</Link>} />
 
   const toggle = (openStage = true) => {
     if (steps.length === 0) return
@@ -437,21 +437,20 @@ export function SessionPlayerScreen() {
 
   return (
     <div data-testid="session-player" className="pb-8">
-      {/* Fotokopf: die erste bebilderte Übung der Einheit, läuft in den dunklen Grund aus. */}
-      <div className="relative -mx-4 h-[220px] overflow-hidden sm:-mx-6 sm:rounded-t-2xl">
-        <CoverImage src={sessionImage(session)} lazy={false} className="size-full object-cover" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, var(--plane) 4%, color-mix(in oklab, var(--plane) 38%, transparent) 58%, color-mix(in oklab, var(--plane) 12%, transparent))' }} />
-        <Link to="/plan" aria-label={t('look.player.close')} className="absolute top-3 left-4 inline-flex size-11 items-center justify-center rounded-pill border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)] sm:left-6">
+      {/* Bildkarte der Einheit: erste bebilderte Übung, Titel hell auf dunklem Grund. */}
+      <header className="photo-card mt-1 mb-2 min-h-[196px] p-5 pt-16">
+        <CoverImage src={sessionImage(session)} lazy={false} className="photo-card__img" />
+        <Link to="/plan" aria-label={t('look.player.close')} className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-pill bg-white/90 text-[#0F172A]">
           <X size={20} aria-hidden />
         </Link>
-      </div>
-      <header className="relative -mt-16 mb-4">
-        {run.workout && <p className="label-tag mb-1 !text-accent-text" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
-        <span className="label-tag">{t('player.eyebrow')} · {sessionSource(session, t)}</span>
-        <h1 className="mt-1 font-display text-[36px] leading-none font-semibold">{sessionName(session, t)}</h1>
-        <span className="mt-2 block"><ReviewMark state={review} testId="player-unreviewed" /></span>
-        <InfoNote text={t('player.intro')} />
+        {run.workout && <p className="mb-1 text-[14px] font-semibold text-[var(--k-deep-accent)] tabular-nums" data-testid="player-elapsed">{t('workout.running', { time: formatClock(run.elapsedS) })}</p>}
+        <span className="text-[13px] text-white/85">{t('player.eyebrow')} · {sessionSource(session, t)}</span>
+        <h1 className="mt-1 max-w-[80%] font-display text-[28px] leading-[1.12] font-bold text-white hyphens-auto [overflow-wrap:anywhere]">{sessionName(session, t)}</h1>
       </header>
+      <div className="mb-3 flex min-h-11 items-center gap-4">
+        <ReviewMark state={review} testId="player-unreviewed" />
+        <InfoNote text={t('player.intro')} />
+      </div>
       {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} />}
       {open.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('player.pick')}>
@@ -483,7 +482,7 @@ export function SessionPlayerScreen() {
             <Link to={`/plan/lauf?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-run" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Play size={15} aria-hidden />{t('player.startRun')}</Link>
           </div>
           {fromWorkout && <p className="text-[13px] text-accent-text" data-testid="player-from-workout">{fromWorkout.distanceM ? t('player.fromWorkoutDist', { min: fromWorkout.durationMin, km: (fromWorkout.distanceM / 1000).toFixed(2).replace('.', ',') }) : t('player.fromWorkout', { min: fromWorkout.durationMin })}{fromWorkout.rounds != null ? ` · ${t('stage.result.rounds')} ${fromWorkout.rounds}` : ''}{fromWorkout.reps != null ? ` · ${t('workout.summary.reps')} ${fromWorkout.reps}` : ''}</p>}
-          <p className="text-[11px] text-ink-muted">{t('player.startNote')}</p>
+          <p className="text-[12px] text-ink-muted">{t('player.startNote')}</p>
         </div>
       </Panel>
 
@@ -626,7 +625,7 @@ export function SessionPlayerScreen() {
             <span className="label-tag">{t('adapt.feedbackQ')}</span>
             <div className="mt-1.5 grid grid-cols-5 gap-2">
               {[1, 2, 3, 4, 5].map((n) => (
-                <button key={n} type="button" role="radio" aria-checked={feedback === n} data-testid={`player-feedback-${n}`} onClick={() => setFeedback(feedback === n ? null : n)} className={cn('flex min-h-11 flex-col items-center justify-center rounded-md border px-1 text-[11px] leading-tight', feedback === n ? 'border-accent bg-accent text-accent-ink' : 'border-line')}>
+                <button key={n} type="button" role="radio" aria-checked={feedback === n} data-testid={`player-feedback-${n}`} onClick={() => setFeedback(feedback === n ? null : n)} className={cn('flex min-h-11 flex-col items-center justify-center rounded-md border px-1 text-[12px] leading-tight', feedback === n ? 'border-accent bg-accent text-accent-ink' : 'border-line')}>
                   <span className="text-[15px]">{n}</span>
                   <span>{t(`adapt.fb.${n}`)}</span>
                 </button>

@@ -157,7 +157,7 @@ export function SharePanel() {
                           </Button>
                         )}
                         {asking === key && (
-                          <div role="alert" className="w-full border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+                          <div role="alert" className="w-full rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-snug">
                             <p className="max-w-[62ch]">{t('health.share.revokeWarning')}</p>
                             <Button type="button" variant="primary" size="sm" className="mt-2" onClick={() => void take(coach.coachId, category)}>
                               {t('health.share.revokeYes')}
@@ -181,7 +181,7 @@ export function SharePanel() {
           </p>
         )}
 
-        <p role="note" className="mt-3 border-l-2 border-line-strong px-3 py-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="share-nature">
+        <p role="note" className="mt-3 rounded-[14px] bg-surface-sunken px-3 py-2 text-[13px] leading-snug text-ink-secondary" data-testid="share-nature">
           {t('health.share.nature')}
         </p>
       </div>

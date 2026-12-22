@@ -46,7 +46,7 @@ export function BlockScreen() {
   const report = useMemo(() => (block ? blockReport(block, data.results, today) : null), [block, data.results, today])
 
   if (trainingPlanMode() === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('block.toPlan')}</Link>} />
+  if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('block.toPlan')}</Link>} />
 
   const week = blockWeek(block, today)
   // Bibliothekspläne tragen jede Woche eigene Einheiten: gezeigt wird die laufende (vor dem Start Woche 1, danach die letzte).
@@ -83,16 +83,16 @@ export function BlockScreen() {
       />
 
       <p className="mb-3">
-        <Link to="/plan/kalender" data-testid="block-to-calendar" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
+        <Link to="/plan/kalender" data-testid="block-to-calendar" className="inline-flex min-h-11 items-center rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold text-ink">
           {t('cal.link')}
         </Link>
       </p>
 
       {!readOnly && (
-        <div className="mb-3 flex flex-wrap items-center gap-4">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
           <PlanExportButton block={block} />
           <SaveTemplateButton block={block} />
-          {planAssignEnabled() && <Link to="/plan/zuweisen" data-testid="block-to-assign" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('assign.link')}</Link>}
+          {planAssignEnabled() && <Link to="/plan/zuweisen" data-testid="block-to-assign" className="inline-flex min-h-11 items-center rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold text-ink">{t('assign.link')}</Link>}
         </div>
       )}
 
@@ -118,7 +118,7 @@ export function BlockScreen() {
             </Link>
           </p>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.checkNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('block.checkNote')}</p>
       </Panel>
 
       {block.libraryPlanId && !readOnly && <AdjustPanel block={block} />}
@@ -192,7 +192,7 @@ export function BlockScreen() {
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.overrideNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('block.overrideNote')}</p>
       </Panel>
 
       {next && (
@@ -244,7 +244,7 @@ export function BlockScreen() {
           </button>
         </div>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.report.note')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('block.report.note')}</p>
       </Panel>
     </div>
   )

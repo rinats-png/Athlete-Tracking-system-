@@ -118,7 +118,7 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
                   <input type="checkbox" checked={shareCheckins} onChange={(e) => void toggleShare(e.target.checked)} className="size-5 accent-[var(--accent)]" data-testid="checkin-share-toggle" />
                   <span>{t('checkin.share.label')}</span>
                 </label>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-ink-secondary">{t('checkin.share.hint')}</p>
+                <p className="mt-1 text-[13px] leading-snug text-ink-secondary">{t('checkin.share.hint')}</p>
                 {shareNote && shareNote !== 'ok' && (
                   <p role="status" className="mt-1 text-[12.5px] text-ink-secondary" data-testid="checkin-share-note">
                     {t(`checkin.share.note.${shareNote}`)}

@@ -103,7 +103,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
         <div className="flex items-center gap-2 px-4 pt-3">
           <div className="min-w-0 flex-1">
             <p className="label-tag">{t('startSheet.eyebrow')}</p>
-            <h2 id="start-sheet-title" className="truncate font-display text-[24px] leading-tight font-semibold">{title}</h2>
+            <h2 id="start-sheet-title" className="font-display text-[24px] leading-tight [overflow-wrap:anywhere] font-semibold">{title}</h2>
           </div>
           <button type="button" onClick={onClose} aria-label={t('startSheet.close')} data-testid="start-sheet-close" className="grid size-11 place-items-center rounded-full"><X size={20} aria-hidden /></button>
         </div>
@@ -178,7 +178,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                     {paceOffers.test && <button type="button" onClick={() => setText(formatTarget('pace_km', paceOffers.test?.paceSPerKm ?? null))} data-testid="start-sheet-pace-test" className={chip(false)}>{t('startSheet.fromTest', { pace: formatTarget('pace_km', paceOffers.test.paceSPerKm) })}</button>}
                   </div>
                   {paceOffers.test && (
-                    <p className="text-[11px] text-ink-muted" data-testid="start-sheet-pace-why">
+                    <p className="text-[12px] text-ink-muted" data-testid="start-sheet-pace-why">
                       {t('startSheet.testWhy', { test: paceOffers.test.testName, day: `${paceOffers.test.day.slice(8, 10)}.${paceOffers.test.day.slice(5, 7)}.${paceOffers.test.day.slice(0, 4)}` })} {paceOffers.test.group && paceOffers.test.exponent != null && <span data-testid="start-sheet-pace-group">{t('startSheet.riegelGroup', { exp: paceOffers.test.exponent.toFixed(3).replace('.', t('startSheet.decimal')), group: t(`startSheet.riegel.${paceOffers.test.group}`) })} </span>}{source.citation} · {t('plan.evidence.strength', { level: t(`plan.strength.${rule.evidence.strength}`) })} · <span className="font-semibold text-warning" data-testid="start-sheet-pace-review">{rule.review.state === 'reviewed' ? t('plan.review.reviewed', { name: rule.review.reviewer, date: rule.review.reviewedOn }) : t('plan.review.unreviewed')}</span>
                     </p>
                   )}

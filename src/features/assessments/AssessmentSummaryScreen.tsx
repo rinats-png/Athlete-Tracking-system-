@@ -84,7 +84,7 @@ export function AssessmentSummaryScreen() {
       </header>
 
       {missing.length > 0 && (
-        <p className="mb-4 flex gap-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary">
+        <p className="mb-4 flex gap-2 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-snug">
           <TriangleAlert size={15} className="mt-px shrink-0" aria-hidden />
           <span>
             {t('assessments.summaryGaps', {

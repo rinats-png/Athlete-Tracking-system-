@@ -131,7 +131,7 @@ export function SyncPanel() {
 
         {!enabled ? (
           <>
-            <p className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-ink-secondary" data-testid="sync-paused">
+            <p className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2" data-testid="sync-paused">
               {t('sync.paused', { date: pausedAt ? formatDate(pausedAt, locale) : '—' })}{' '}
               {frozenAt ? t('sync.frozen', { date: frozenAt }) : t('sync.frozenNever')}
             </p>

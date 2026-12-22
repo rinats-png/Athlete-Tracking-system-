@@ -51,7 +51,7 @@ export function DurabilityPanel({ className }: { className?: string }) {
           ))}
         </ul>
       )}
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('durability.method')}</p>
+      <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">{t('durability.method')}</p>
     </Panel>
   )
 }

@@ -552,6 +552,13 @@ body {
 /* Dunkelgrüne Wertkarte (Vorschau 17B «Dein Ergebnis»): in beiden Themes dunkel. */
 .deep-card {
   --eyebrow-ink: var(--k-deep-accent);
+  /* Schriftrollen auf dunklem Grund: gemeinsame Bausteine (InfoNote, MetricMeta) bleiben lesbar. */
+  --ink: var(--k-deep-ink);
+  --ink-secondary: var(--k-deep-soft);
+  --ink-muted: var(--k-deep-soft);
+  --accent-text: var(--k-deep-accent);
+  --warning: #FFD9A0;
+  --line: rgb(255 255 255 / 0.16);
   background: var(--k-deep);
   color: var(--k-deep-ink);
   border-radius: var(--radius-card);
@@ -1381,23 +1388,6 @@ h2.font-display { letter-spacing: -0.025em; }
     linear-gradient(180deg, var(--k-veil-top), transparent 24%),
     linear-gradient(98deg, var(--k-veil) 0%, color-mix(in oklab, var(--k-veil) 45%, transparent) 38%, transparent 64%);
 }
-/* Ernährung: Mahlzeit rechts oben neben Kennung und Titel. Schmaler als die
-   Seite, damit das Motiv (im Ausgangsbild unten) bei voller Höhe neben dem
-   Titel steht; Maske nach unten (Segmentleiste) und nach links (Titel). */
-.nutrition-photo {
-  top: -196px; right: -20px; inline-size: min(80%, 560px); block-size: 330px;
-  -webkit-mask-image: linear-gradient(180deg, #000 46%, transparent 86%), linear-gradient(90deg, transparent, #000 38%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(180deg, #000 46%, transparent 86%), linear-gradient(90deg, transparent, #000 38%);
-  mask-composite: intersect;
-}
-.nutrition-photo img { object-position: 100% 100%; }
-:root[data-theme="dark"] .nutrition-photo { top: -150px; }
-:root[data-theme="dark"] .nutrition-photo img { object-position: 82% 60%; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .nutrition-photo { top: -150px; }
-  :root:not([data-theme="light"]) .nutrition-photo img { object-position: 82% 60%; }
-}
 @media (min-width: 640px) {
   .today-landscape { block-size: 520px; }
   .today-landscape, .k-photo-band {
@@ -1432,6 +1422,7 @@ input[data-number-state='range'] {
 }
 
 /* Ziele mindestens 24 px (WCAG 2.5.8): kein Kontrollkästchen kleiner, auch wo es `size-4`/`h-5` trägt. */
+input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); }
 input[type='checkbox'] {
   min-width: 24px;
   min-height: 24px;

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { StatTile } from '@/components/ui/StatTile'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { MetricMeta } from '@/features/shared/MetricMeta'
@@ -45,7 +44,7 @@ export function LoadScreen() {
           title={t('load.emptyTitle')}
           body={t('load.emptyBody')}
           action={
-            <Link to="/tagebuch" className="underline underline-offset-2">
+            <Link to="/tagebuch" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">
               {t('load.toDiary')}
             </Link>
           }
@@ -58,7 +57,7 @@ export function LoadScreen() {
         <DurabilityPanel className="mb-4" />
       </Gate>
 
-      <p className="mb-6 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('load.noAdvice')}</p>
+      <p className="mb-6 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('load.noAdvice')}</p>
     </>
   )
 }
@@ -72,14 +71,13 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
 
   return (
     <>
-      {/* Blickfang: die Last der letzten sieben Tage groß mit ruhiger Welle; 28 und 90 Tage als Zeilen darunter. */}
-      <section className="k-glass mb-3 overflow-hidden rounded-[var(--radius-card)]" data-testid="load-sums">
-        <div className="relative isolate px-5 pt-4 pb-12">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[52%]"><KydonCurve type="week" /></div>
-          <h2 className="text-[14px] font-medium text-ink-secondary">{t('load.sums.title')}</h2>
-          <p className="mt-2 text-[15px] font-medium text-ink">{t('load.sums.days', { days: '7' })}</p>
-          <p className="readout text-[40px] leading-none font-semibold text-ink">
-            {n(summary.load7)} <span className="text-[14px] font-normal text-ink-secondary">AU</span>
+      {/* Blickfang: die Last der letzten sieben Tage groß auf dunkler Wertkarte; 28 und 90 Tage als Zeilen darunter. */}
+      <section className="panel mb-3 overflow-hidden" data-testid="load-sums">
+        <div className="deep-card !rounded-b-none px-[22px] py-5">
+          <h2 className="eyebrow">{t('load.sums.title')}</h2>
+          <p className="mt-1.5 text-[15px] font-medium">{t('load.sums.days', { days: '7' })}</p>
+          <p className="readout mt-1 text-[48px] leading-none font-bold tracking-[-0.03em]">
+            {n(summary.load7)} <span className="text-[22px] font-semibold tracking-normal">AU</span>
           </p>
           <MetricMeta metric={summary.load7} className="mt-2" />
         </div>
@@ -99,7 +97,7 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-5 py-3 text-[12.5px] leading-relaxed text-ink-secondary">{t('load.sums.why')}</p>
+        <p className="border-t border-line px-5 py-3 text-[13px] leading-snug text-ink-secondary">{t('load.sums.why')}</p>
       </section>
 
       <Panel className="mb-4" data-testid="load-weeks">
@@ -127,11 +125,11 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
               </div>
             ))}
           </div>
-          <div className="mt-1 flex justify-between text-[11px] text-ink-muted">
+          <div className="mt-1 flex justify-between text-[12px] text-ink-muted">
             <span>{formatDate(summary.weeks[0].end, locale)}</span>
             <span>{t('load.weeks.thisWeek')}</span>
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('load.weeks.legend')}</p>
+          <p className="mt-2 text-[13px] leading-snug text-ink-muted">{t('load.weeks.legend')}</p>
         </div>
       </Panel>
 
@@ -147,13 +145,13 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
           <StatTile label={t('load.detail.monotony')} value={n(summary.monotony, 2)} meta={<MetricMeta metric={summary.monotony} />} />
           <StatTile label={t('load.detail.strain')} value={n(summary.strain)} unit="AU" meta={<MetricMeta metric={summary.strain} />} />
         </div>
-        <div className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
+        <div className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-secondary">
           {spike.spike ? (
             <p data-testid="load-spike">{t('load.detail.spike', { pct: spike.pct, threshold: LOAD_SPIKE_PCT })}</p>
           ) : spike.pct != null ? (
             <p>{t('load.detail.vsTypical', { pct: `${spike.pct > 0 ? '+' : ''}${spike.pct}` })}</p>
           ) : null}
-          <p className="mt-1 text-[11px] text-ink-muted">{t('load.detail.method')}</p>
+          <p className="mt-1 text-[12px] text-ink-muted">{t('load.detail.method')}</p>
         </div>
       </Panel>
     </>

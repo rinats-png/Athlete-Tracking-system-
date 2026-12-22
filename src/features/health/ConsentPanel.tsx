@@ -48,7 +48,7 @@ export function ConsentPanel() {
                       {granted ? <Check size={15} className="shrink-0 text-accent-text" aria-hidden /> : <Lock size={14} className="shrink-0 text-ink-muted" aria-hidden />}
                       {t(`health.categories.${row.category}`)}
                     </p>
-                    <p className="mt-0.5 max-w-[56ch] text-[12px] leading-relaxed text-ink-muted">{t(`health.consentText.${row.category}`)}</p>
+                    <p className="mt-0.5 max-w-[56ch] text-[13px] leading-snug text-ink-muted">{t(`health.consentText.${row.category}`)}</p>
                     <p className="mt-1 text-[12px] text-ink-secondary">
                       {row.state === 'granted' && t('health.consent.granted', { date: formatDate(row.grantedAt!, locale) })}
                       {row.state === 'missing' && t('health.consent.missing')}
@@ -68,7 +68,7 @@ export function ConsentPanel() {
                   ) : (
                     <Button
                       type="button"
-                      variant="primary"
+                      variant="outline"
                       size="sm"
                       onClick={() => updateHealth((h) => grantConsent(h, row.category, new Date().toISOString()))}
                     >
@@ -77,7 +77,7 @@ export function ConsentPanel() {
                   )}
                 </div>
                 {confirming === row.category && (
-                  <div className={cn('mt-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed')} role="alert">
+                  <div className={cn('mt-2 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-snug')} role="alert">
                     <p>{t('health.consent.confirm', { count })}</p>
                     <div className="mt-2 flex gap-2">
                       <Button
@@ -101,7 +101,7 @@ export function ConsentPanel() {
             )
           })}
         </ul>
-        <p className="mt-3 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('health.consent.local')}</p>
+        <p className="mt-3 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.consent.local')}</p>
       </div>
     </Panel>
   )

@@ -93,7 +93,7 @@ export function WorkoutEditor({
             placeholder={t('training.editor.titlePlaceholder')}
             value={workout.title}
             onChange={(e) => update({ title: e.target.value })}
-            className="mt-1.5 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
         <label className="text-[13px]">
@@ -104,7 +104,7 @@ export function WorkoutEditor({
             value={workout.day}
             max={localDay()}
             onChange={(e) => e.target.value && update({ day: e.target.value })}
-            className="mt-1.5 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
       </div>
@@ -117,10 +117,10 @@ export function WorkoutEditor({
           <section key={ex.id} className="border border-line bg-surface-sunken" aria-label={name}>
             <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
               <div className="min-w-0 flex-1">
-                <p className="truncate font-display text-[15px] font-semibold">
+                <p className="font-display text-[15px] leading-snug hyphens-auto [overflow-wrap:anywhere] font-semibold">
                   {index + 1}. {name}
                 </p>
-                {def && <p className="text-[11px] text-ink-muted">{t(`training.muscles.names.${def.muscle}`)}</p>}
+                {def && <p className="text-[12px] text-ink-muted">{t(`training.muscles.names.${def.muscle}`)}</p>}
               </div>
               <Button
                 variant="ghost"
@@ -169,7 +169,7 @@ export function WorkoutEditor({
                     <div className="text-[12px]">
                       <div className="flex gap-1" role="radiogroup" aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.modeLabel')}`}>
                         {(['reps', 'time', 'distance'] as const).map((m) => (
-                          <button key={m} type="button" role="radio" aria-checked={modeOf(set) === m} data-testid={`set-mode-${m}`} onClick={() => modeOf(set) !== m && switchMode(ex.id, set, m)} className={cn('rounded-pill border px-2 py-0.5 text-[11px]', modeOf(set) === m ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>
+                          <button key={m} type="button" role="radio" aria-checked={modeOf(set) === m} data-testid={`set-mode-${m}`} onClick={() => modeOf(set) !== m && switchMode(ex.id, set, m)} className={cn('rounded-pill border px-2 py-0.5 text-[12px]', modeOf(set) === m ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>
                             {t(`training.editor.mode.${m}`)}
                           </button>
                         ))}
@@ -271,7 +271,7 @@ export function WorkoutEditor({
               placeholder={t('training.editor.searchPlaceholder')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="mt-1.5 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
             />
           </label>
           <div className="mt-2 flex flex-wrap gap-2" role="listbox" aria-label={t('training.editor.results')}>
@@ -287,7 +287,7 @@ export function WorkoutEditor({
                 )}
               >
                 {pick(e.name, locale)}
-                <span className="ml-1.5 text-[10px] tracking-wide text-ink-muted">{t(`training.muscles.names.${e.muscle}`)}</span>
+                <span className="ml-1.5 text-[12px] tracking-wide text-ink-muted">{t(`training.muscles.names.${e.muscle}`)}</span>
               </button>
             ))}
           </div>
@@ -301,7 +301,7 @@ export function WorkoutEditor({
                   aria-label={t('training.editor.customName')}
                   value={customName || query}
                   onChange={(e) => setCustomName(e.target.value)}
-                  className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
                 />
               </label>
               <Button variant="outline" size="sm" onClick={() => addExercise(CUSTOM_EXERCISE, (customName || query).trim())}>

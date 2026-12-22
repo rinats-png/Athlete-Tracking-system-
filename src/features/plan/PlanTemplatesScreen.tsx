@@ -35,7 +35,7 @@ function Off() {
 }
 
 const Chip = ({ children, tone = 'quiet' }: { children: React.ReactNode; tone?: 'quiet' | 'accent' }) => (
-  <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[11px]', tone === 'accent' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>{children}</span>
+  <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[12px]', tone === 'accent' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line text-ink-secondary')}>{children}</span>
 )
 
 /** Wochenspanne einer Einheit als Text: «Woche 3–6» oder leer, wenn sie den ganzen Block gilt. */
@@ -61,7 +61,7 @@ export function PlanLibraryScreen() {
       <MyTemplates />
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('tpl.goalLabel')}>
         {GOALS.map((g) => (
-          <button key={g} type="button" aria-pressed={goal === g} data-testid={`tpl-goal-${g}`} onClick={() => setGoal(g)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', goal === g ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
+          <button key={g} type="button" aria-pressed={goal === g} data-testid={`tpl-goal-${g}`} onClick={() => setGoal(g)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', goal === g ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line bg-surface-raised')}>
             {t(`tpl.goal.${g}`)}
           </button>
         ))}
@@ -72,7 +72,7 @@ export function PlanLibraryScreen() {
         <ul className="space-y-3">
           {list.map((x) => (
             <li key={x.id}>
-              <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="block rounded-lg border border-line bg-surface-raised p-4">
+              <Link to={`/plan/vorlagen/${x.id}`} data-testid={`tpl-card-${x.id}`} className="panel block p-4">
                 <p className="font-display text-[17px] font-semibold">{t(`tpl.t.${x.id}.name`)}</p>
                 <p className="mt-1 text-[13px] text-ink-secondary">{t(`tpl.t.${x.id}.sum`)}</p>
                 <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
@@ -130,7 +130,7 @@ export function PlanTemplateDetailScreen() {
       <Panel className="mb-4">
         <PanelHeader title={t('tpl.structure')} />
         <ul>{tpl.slots.map((s) => <SlotRow key={s.key} tpl={tpl} slot={s} />)}</ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('tpl.structureNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('tpl.structureNote')}</p>
       </Panel>
       <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
         {t('tpl.fit.cta')}
@@ -214,7 +214,7 @@ export function PlanTemplateFitScreen() {
               {EQUIPMENT.map((e) => {
                 const on = equipment.includes(e)
                 return (
-                  <button key={e} type="button" aria-pressed={on} data-testid={`fit-equipment-${e}`} onClick={() => setEquipment(on ? equipment.filter((x) => x !== e) : [...equipment, e])} className={cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
+                  <button key={e} type="button" aria-pressed={on} data-testid={`fit-equipment-${e}`} onClick={() => setEquipment(on ? equipment.filter((x) => x !== e) : [...equipment, e])} className={cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line bg-surface-raised')}>
                     {t(`tpl.equipment.${e}`)}
                   </button>
                 )

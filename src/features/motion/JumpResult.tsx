@@ -165,7 +165,7 @@ export function JumpResult({
 
       {report.warnings.length > 0 && (
         <ul className="space-y-2" data-testid="jump-warnings">
-          {report.warnings.map((w) => <li key={w} data-warning={w} className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]">{t(`jump.warn.${w}`)}</li>)}
+          {report.warnings.map((w) => <li key={w} data-warning={w} className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]">{t(`jump.warn.${w}`)}</li>)}
         </ul>
       )}
 

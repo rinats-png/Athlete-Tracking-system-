@@ -117,11 +117,11 @@ export function PeakWeekScreen() {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-[13px]">
             <span className="label-tag">{t('peak.name')}</span>
-            <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
           <label className="block text-[13px]">
             <span className="label-tag">{t('peak.eventDate')}</span>
-            <input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
         </div>
         <div className="mt-3 flex gap-2">
@@ -172,7 +172,7 @@ export function PeakWeekScreen() {
               <p className="mt-1 text-[12px] text-ink-muted">{t('peak.ofDays', { count: s.days })}</p>
             </div>
           </div>
-          <p className="px-4 py-3 text-[12px] leading-relaxed text-ink-muted">{t('peak.noPrescription')}</p>
+          <p className="px-4 py-3 text-[13px] leading-snug text-ink-muted">{t('peak.noPrescription')}</p>
         </Panel>
 
         <Panel>
@@ -232,7 +232,7 @@ export function PeakWeekScreen() {
         {photos.map((photo) => (
           <figure key={photo.id} className="w-[96px]">
             <img src={photo.dataUrl} alt={t('health.photos.alt', { pose: t(`health.poses.${photo.pose}`), date: formatDate(day, locale) })} className="w-full border border-line" />
-            <figcaption className="mt-1 text-[11px] text-ink-muted">{t(`health.poses.${photo.pose}`)}</figcaption>
+            <figcaption className="mt-1 text-[12px] text-ink-muted">{t(`health.poses.${photo.pose}`)}</figcaption>
           </figure>
         ))}
       </div>
@@ -256,15 +256,15 @@ export function PeakWeekScreen() {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-[13px]">
             <span className="label-tag">{t('health.day')}</span>
-            <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
           <label className="block text-[13px]">
             <span className="label-tag">{t('peak.weight')}</span>
-            <input inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
           <label className="block text-[13px]">
             <span className="label-tag">{t('peak.posing')}</span>
-            <input inputMode="numeric" value={posing} onChange={(e) => setPosing(e.target.value)} className="readout mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+            <input inputMode="numeric" value={posing} onChange={(e) => setPosing(e.target.value)} className="readout mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
           </label>
         </div>
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t('peak.stage')}>
@@ -285,7 +285,7 @@ export function PeakWeekScreen() {
         <TapScale className="mt-3" label={t('peak.gi')} value={gi} onChange={setGi} min={0} max={3} lowLabel={t('peak.giLow')} highLabel={t('peak.giHigh')} />
         <label className="mt-3 block text-[13px]">
           <span className="label-tag">{t('health.note')}</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <div className="mt-3 flex gap-2">
           <Button

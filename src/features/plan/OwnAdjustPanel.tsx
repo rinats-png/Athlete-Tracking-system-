@@ -65,7 +65,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
         )}
         <div>
           <span className="label-tag">{t('adapt.manual')}</span>
-          <div className="mt-1.5 grid grid-cols-6 gap-1.5" role="group" aria-label={t('adapt.manual')}>
+          <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-6" role="group" aria-label={t('adapt.manual')}>
             {INTENT_STEPS.map((p) => (
               <button key={p} type="button" aria-pressed={pct === p && source === 'manual'} onClick={() => { setPct(p); setSource('manual') }} data-testid={`own-adjust-${p}`} className={cn('min-h-11 rounded-md border text-[13px]', pct === p ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
                 {p > 0 ? `+${p}` : p} %

@@ -81,7 +81,7 @@ export function FoodSearch({ onAdd }: { onAdd: (item: StoredMealItem) => void })
             setQuery(e.target.value)
             setPicked(null)
           }}
-          className="mt-1.5 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]"
+          className="mt-1.5 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
         />
       </label>
 
@@ -90,7 +90,7 @@ export function FoodSearch({ onAdd }: { onAdd: (item: StoredMealItem) => void })
           {core.map((f) => (
             <button key={f.key} type="button" role="option" aria-selected={false} onClick={() => setPicked({ kind: 'core', food: f })} className="min-h-11 rounded-pill border border-line px-3 text-left text-[12px] hover:border-accent hover:bg-accent-quiet">
               {f.name}
-              <span className="readout ml-1.5 text-[11px] text-ink-muted">{f.per100.kcal} kcal</span>
+              <span className="readout ml-1.5 text-[12px] text-ink-muted">{f.per100.kcal} kcal</span>
             </button>
           ))}
           {core.length === 0 && <p className="text-[12px] text-ink-muted">{t('nutrition.search.noneCore')}</p>}
@@ -116,11 +116,11 @@ export function FoodSearch({ onAdd }: { onAdd: (item: StoredMealItem) => void })
                   <button key={f.code} type="button" role="option" aria-selected={false} onClick={() => setPicked({ kind: 'off', food: f })} className="min-h-11 rounded-pill border border-line px-3 text-left text-[12px] hover:border-accent hover:bg-accent-quiet">
                     {f.name}
                     {f.brand && <span className="ml-1 text-ink-muted">· {f.brand}</span>}
-                    <span className="readout ml-1.5 text-[11px] text-ink-muted">{Math.round(f.per100.kcal)} kcal</span>
+                    <span className="readout ml-1.5 text-[12px] text-ink-muted">{Math.round(f.per100.kcal)} kcal</span>
                   </button>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] text-ink-muted">{OFF_ATTRIBUTION} · {t('nutrition.search.offQuality')}</p>
+              <p className="mt-1.5 text-[12px] text-ink-muted">{OFF_ATTRIBUTION} · {t('nutrition.search.offQuality')}</p>
             </>
           )}
         </div>
@@ -137,7 +137,7 @@ export function FoodSearch({ onAdd }: { onAdd: (item: StoredMealItem) => void })
           {picked.kind === 'core' && picked.food.sourceRef && (
             // Herkunft am Eintrag: Kennung und Datenstand beim Herausgeber.
             // SR Legacy wird nicht mehr gepflegt — das gehoert sichtbar hin.
-            <p className="text-[11px] text-ink-muted">
+            <p className="text-[12px] text-ink-muted">
               {picked.food.sourceRef}
               {picked.food.sourceDate ? ` · ${picked.food.sourceDate}` : ''}
             </p>

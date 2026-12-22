@@ -60,13 +60,13 @@ export function LeverPanel({
       )}
 
       {!compact && gap.unmeasured.length > 0 && (
-        <p className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted">
+        <p className="border-t border-line px-4 py-2.5 text-[13px] leading-snug text-ink-muted">
           {t('lever.unmeasured')}{' '}
           {gap.unmeasured.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
         </p>
       )}
       {!compact && gap.unweighted.length > 0 && (
-        <p className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-ink-muted">
+        <p className="border-t border-line px-4 py-2.5 text-[13px] leading-snug text-ink-muted">
           {t('lever.unweighted')}{' '}
           {gap.unweighted
             .map((r) => `${axisLabel(r.axisId, t, locale)} ${formatNumber(r.score, locale, 0)}`)
@@ -75,7 +75,7 @@ export function LeverPanel({
       )}
 
       <div className="border-t border-line px-4 py-3">
-        <p className="text-[12px] leading-relaxed text-ink-secondary">{t('lever.where')}</p>
+        <p className="text-[13px] leading-snug text-ink-secondary">{t('lever.where')}</p>
         {compact ? (
           <Button asChild variant="ghost" size="sm" className="mt-2 -ml-2">
             <Link to="/analyse">
@@ -84,7 +84,7 @@ export function LeverPanel({
             </Link>
           </Button>
         ) : (
-          <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
+          <p className="mt-2 text-[13px] leading-snug text-ink-muted">
             {t('lever.method', { req: formatNumber(OPEN_AXIS_MIN_REQUIREMENT, locale, 1), score: OPEN_AXIS_MAX_SCORE })}
           </p>
         )}
@@ -128,7 +128,7 @@ function LeverRow({ row, rank }: { row: RequirementRow; rank: number }) {
           style={{ left: `calc(${requirementPercent}% - 1px)` }}
         />
       </div>
-      <p className="mt-1.5 flex flex-wrap gap-x-3 text-[11px] text-ink-muted">
+      <p className="mt-1.5 flex flex-wrap gap-x-3 text-[12px] text-ink-muted">
         <span>
           {t('lever.requirement')}{' '}
           <span className="readout tabular-nums text-ink-secondary">{formatNumber(row.requirement, locale, 1)}</span>
@@ -139,7 +139,7 @@ function LeverRow({ row, rank }: { row: RequirementRow; rank: number }) {
         </span>
         <span>{t('lever.evidence', { count: row.measurements })}</span>
       </p>
-      {meaning && <p className="mt-1 text-[11px] leading-snug text-ink-muted">{meaning}</p>}
+      {meaning && <p className="mt-1 text-[12px] leading-snug text-ink-muted">{meaning}</p>}
     </li>
   )
 }

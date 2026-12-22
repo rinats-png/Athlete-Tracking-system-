@@ -17,7 +17,7 @@ export function ThemeToggle() {
     <div
       role="radiogroup"
       aria-label={t('theme.label')}
-      className="inline-flex items-stretch border border-line bg-surface-sunken p-[2px]"
+      className="inline-flex items-stretch rounded-pill bg-[var(--segment-track)] p-1"
     >
       {OPTIONS.map(({ value, icon: Icon, labelKey }) => {
         const selected = preference === value
@@ -31,11 +31,11 @@ export function ThemeToggle() {
             onClick={() => setPreference(value)}
             className={cn(
               // 44 px Kantenlänge: die kleinste zuverlässig treffbare Fläche.
-              'flex h-11 w-11 items-center justify-center transition-colors',
-              selected ? 'bg-accent text-accent-ink' : 'text-ink-muted hover:text-ink',
+              'flex h-11 w-11 items-center justify-center rounded-pill transition-colors',
+              selected ? 'bg-[var(--segment-on)] text-[var(--segment-on-ink)] shadow-[var(--elev-1)]' : 'text-ink-secondary hover:text-ink',
             )}
           >
-            <Icon size={14} strokeWidth={2} aria-hidden />
+            <Icon size={18} strokeWidth={1.8} aria-hidden />
             <span className="sr-only">{t(labelKey)}</span>
           </button>
         )

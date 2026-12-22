@@ -44,7 +44,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
       <div key={k} className="flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-surface-raised px-4 py-2" data-testid={`finish-field-${k}`}>
         <span className="text-[15px]">
           {t(`stage.result.${k}`)}
-          {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text" data-testid={`finish-measured-${k}`}>{t('stage.result.measured')}</span>}
+          {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[12px] font-semibold tracking-wide text-accent-text" data-testid={`finish-measured-${k}`}>{t('stage.result.measured')}</span>}
         </span>
         <span className="flex items-center gap-2">
           <button type="button" aria-label={t('stage.result.less', { field: t(`stage.result.${k}`) })} onClick={() => set(k, Math.max(RESULT_LIMITS[k].min, (v ?? 0) - 1))} data-testid={`finish-minus-${k}`} className="grid size-11 place-items-center rounded-full border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]"><Minus size={18} aria-hidden /></button>
@@ -88,7 +88,7 @@ export function FinishSheet({ onSave, onDiscard, onCancel, title, stats = [], fi
                 <label key={k} className="flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-surface-raised px-4 py-2" data-testid="finish-field-distanceM">
                   <span className="text-[15px]">
                     {t('stage.result.distanceM')}
-                    {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-accent-text">{t('stage.result.measured')}</span>}
+                    {measured.includes(k) && <span className="ml-2 rounded-md bg-accent-quiet px-1.5 py-0.5 text-[12px] font-semibold tracking-wide text-accent-text">{t('stage.result.measured')}</span>}
                   </span>
                   <span className="flex items-baseline gap-1">
                     <DecimalInput

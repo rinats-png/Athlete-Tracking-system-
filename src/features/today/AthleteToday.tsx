@@ -243,7 +243,7 @@ function TodayWithData() {
                   value={
                     // Etikett unter der Zahl: bei 320 px bleibt dem Testnamen die Breite.
                     <span className="inline-flex flex-col-reverse items-end gap-1">
-                      {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[11px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>{t('athleteToday.changes.unsure')}</span>}
+                      {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[12px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>{t('athleteToday.changes.unsure')}</span>}
                       <span className={cn('inline-flex items-center gap-1 font-display text-[22px] leading-none font-semibold', tone)}>
                         {Icon && <Icon size={16} aria-hidden />}
                         {c.report.changePercent != null ? `${formatSigned(c.report.changePercent, locale, 1)} %` : '–'}

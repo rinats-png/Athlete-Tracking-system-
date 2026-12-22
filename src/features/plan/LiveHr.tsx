@@ -55,7 +55,7 @@ export function LiveHr({ hrMax, target, running, onSummary }: { hrMax: number | 
           <HeartPulse size={22} aria-hidden />
           <p className="readout text-[36px] leading-none" data-testid="hr-bpm">{bpm ?? '–'}</p>
           <span className="text-[12px] text-ink-secondary">{t('hr.unit')}</span>
-          {status && <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[11px]', status === 'in' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')} data-testid="hr-zone">{t(`hr.zone.${status}`, { min: target?.min, max: target?.max })}</span>}
+          {status && <span className={cn('inline-flex min-h-6 items-center rounded-pill border px-2.5 text-[12px]', status === 'in' ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')} data-testid="hr-zone">{t(`hr.zone.${status}`, { min: target?.min, max: target?.max })}</span>}
         </div>
         {bluetoothHrSupported() ? (
           !device && <button type="button" data-testid="hr-connect" onClick={() => void connect()} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('hr.connect')}</button>
@@ -71,7 +71,7 @@ export function LiveHr({ hrMax, target, running, onSummary }: { hrMax: number | 
         </form>
         {hrMax == null && <p className="text-[12px] text-ink-secondary">{t('hr.noMax')}</p>}
         {error && <p role="alert" className="text-[12px] text-accent-text" data-testid="hr-error">{error}</p>}
-        <p className="text-[11px] text-ink-muted">{t('hr.note')}</p>
+        <p className="text-[12px] text-ink-muted">{t('hr.note')}</p>
       </div>
     </Panel>
   )
