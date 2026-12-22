@@ -250,15 +250,20 @@ export function isImplausible(a: Pick<ParsedActivity, 'sport' | 'distanceM' | 'm
  */
 const rereadKey = (a: ParsedActivity) => [a.source, a.startedAt, a.sport, a.name, a.movingS, a.elapsedS].join('|')
 
+/** `a` ist gespeichert, `b` neu gelesen. */
 const reread = (a: ParsedActivity, b: ParsedActivity) => {
-  if (a.distanceM == null || b.distanceM == null) return false
+  // Gerätedateien tragen den Startzeitpunkt auf die Sekunde: gleicher Schlüssel heisst gleiche Datei.
+  if (a.source === 'gpx' || a.source === 'tcx' || a.source === 'fit') return true
+  if (b.distanceM == null) return false
+  // Leer gespeichert wurde, was falsch gelesen über 1000 km lag.
+  if (a.distanceM == null) return b.distanceM >= 1000
   const [small, big] = [a.distanceM, b.distanceM].sort((x, y) => x - y)
   return small > 0 && Math.abs(big / 1000 - small) <= 1
 }
 
 /**
- * Gespeicherte Einheiten, die eine neu gelesene ersetzt. Nur wenn sich die
- * Strecke wie ein anders gelesenes Trennzeichen unterscheidet (Faktor 1000),
+ * Gespeicherte Einheiten, die eine neu gelesene ersetzt. Bei Tabellen nur, wenn
+ * sich die Strecke wie ein anders gelesenes Trennzeichen unterscheidet (Faktor 1000),
  * nur eindeutig eins zu eins, und nie eine, die selbst wieder in der Datei steht — sonst bleibt
  * alles stehen.
  */

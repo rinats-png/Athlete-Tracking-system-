@@ -43,6 +43,12 @@ test('ersetzt wird nur dieselbe Einheit, eins zu eins', () => {
   expect(replacedActivities(zwei, day(['abends;0,008;00:45:00'])).map((a) => a.name)).toEqual(['abends'])
   // Eine andere Strecke ist eine andere Einheit, auch bei gleichem Titel und gleicher Dauer.
   expect(replacedActivities(zwei, day(['abends;3,0;00:45:00']))).toEqual([])
+  // Falsch gelesen über 1000 km liegt leer im Bestand: die richtige Lesung ersetzt sie.
+  const leer = zwei.map((a) => ({ ...a, id: `alt-${a.name}`, distanceM: null }))
+  expect(replacedActivities(leer, day(['abends;8,0;00:45:00'])).map((a) => a.name)).toEqual(['abends'])
+  // Gerätedatei (Startzeit auf die Sekunde): jede neu gelesene Fassung ersetzt, auch mit kürzerer Strecke.
+  const gpx = (a: (typeof zwei)[number], distanceM: number) => ({ ...a, source: 'gpx' as const, id: `g${distanceM}`, distanceM })
+  expect(replacedActivities([gpx(zwei[0], 20237)], [gpx(zwei[0], 222)]).map((a) => a.id)).toEqual(['g20237'])
   // Zwei gleiche alte: nicht eindeutig, nichts.
   expect(replacedActivities([...day(['x;5,0;00:30:00']), ...day(['x;6,0;00:30:00'])], day(['x;7,0;00:30:00']))).toEqual([])
   // Was wieder in der Datei steht, bleibt.
