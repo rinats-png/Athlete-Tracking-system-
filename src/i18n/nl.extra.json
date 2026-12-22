@@ -7208,5 +7208,157 @@
       "Za",
       "Zo"
     ]
+  },
+  "intro": {
+    "label": "Introsequentie",
+    "tagline": "Meten · Plaatsen · Begrijpen · Ontwikkelen",
+    "skip": "Overslaan",
+    "notMeasured": "nog niet gemeten",
+    "setting": "Sequentie bij openen",
+    "settingHint": "De korte introsequentie bij het starten van de app. Ze loopt hoogstens één keer per sessie en kan altijd worden overgeslagen.",
+    "system": "Systeem gereed",
+    "stages": [
+      "Prestatiediagnostiek",
+      "Testprotocollen",
+      "Zes assen",
+      "Referentievergelijking",
+      "Kydon"
+    ]
+  },
+  "welcome": {
+    "eyebrow": "KYDON – Performance Diagnostics",
+    "headline": "Ontdek waar je werkelijk staat.",
+    "body": "Sportspecifieke tests, referentiewaarden met bron, een prestatieprofiel en de volgende zinvolle test. Daaruit kan een trainingsplan ontstaan — alleen op basis van onderbouwde regels.",
+    "continueEmail": "Doorgaan met e-mail",
+    "haveAccount": "Ik heb een account",
+    "viewDemo": "Demo bekijken",
+    "legal": "Door verder te gaan ga je akkoord met de gebruiksvoorwaarden en bevestig je dat je het privacybeleid hebt gelezen.",
+    "startOwn": "Eigen gegevens aanmaken",
+    "privacy": "Er wordt eerst op je apparaat gemeten, ook zonder netwerk. Met je account worden je gegevens automatisch geback-upt op servers in de EU; een trainer ziet alleen wat jij deelt. De export is altijd volledig en gratis.",
+    "points": [
+      "Sportspecifieke diagnostiek",
+      "Referentiewaarden met bronnen",
+      "Prestatiebenchmarking",
+      "Persoonlijke ontwikkeling"
+    ],
+    "halo": {
+      "version": "Performance Diagnostics · v1",
+      "navLabel": "Paginanavigatie",
+      "nav": {
+        "what": "Wat gemeten wordt",
+        "how": "Aanpak",
+        "privacy": "Privacy"
+      },
+      "lines": [
+        "Ontdek",
+        "waar je werkelijk",
+        "staat."
+      ],
+      "since": "geback-upt in de EU",
+      "aboutLabel": "over kydon",
+      "aboutHeadline": "Kydon meet, plaatst het in context en toont wat werkelijk veranderd is — en wat gewoon een goede dag was.",
+      "aboutBody": "Sportspecifieke testprotocollen, referentiewaarden met bron, een prestatieprofiel over zes assen en de volgende zinvolle test. Geen verzonnen normen, geen medische uitspraak.",
+      "cards": {
+        "protocol": {
+          "title": "Testprotocollen",
+          "body": "Elke test met uitvoering, eenheid en omstandigheden — zodat de volgende meting vergelijkbaar is met de vorige."
+        },
+        "dimensions": {
+          "title": "Zes assen",
+          "body": "Maximaalkracht, relatieve kracht, krachtuithoudingsvermogen, uithoudingsvermogen, explosieve kracht, wendbaarheid — apart beoordeeld, samen gelezen."
+        },
+        "reference": {
+          "title": "Referentie & verandering",
+          "body": "Je percentiel waar een gedocumenteerde referentie bestaat — en een verandering pas zodra die je eigen variatie overstijgt."
+        }
+      },
+      "claim": "Measure. Benchmark. Develop.",
+      "missionLabel": "aanpak:",
+      "missionA": "Diagnostiek voor elke",
+      "missionB": "ambitie",
+      "systemNote": "Meetsystemen voor moderne atleten.",
+      "missionBody": "Wij zetten ruwe metingen om in heldere profielen — van testprotocol via prestatieprofiel tot langetermijnontwikkeling. Wij beweren niet wat niet aantoonbaar is: zonder gedocumenteerde referentie is er geen percentiel, en onder je eigen typische meetfout is er geen verandering."
+    },
+    "legalTerms": "Gebruiksvoorwaarden",
+    "legalPrivacy": "Privacybeleid",
+    "legalImprint": "Colofon"
+  },
+  "auth": {
+    "eyebrow": "Aanmelden",
+    "claim": "Measure. Benchmark. Develop.",
+    "noBackend": "Voor deze versie is geen dienst ingesteld. KYDON heeft een account nodig, dus inloggen is hier niet mogelijk.",
+    "signIn": "Aanmelden",
+    "register": "Account aanmaken",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "passwordNotStored": "Versleuteld doorgegeven aan de aanmelddienst en niet op dit apparaat opgeslagen.",
+    "name": "Naam",
+    "defaultName": "Atleet",
+    "createAccount": "Account aanmaken",
+    "next": "Volgende",
+    "back": "Terug",
+    "roleQuestion": "Waarvoor gebruik je KYDON?",
+    "role": {
+      "athlete": "Ik wil mezelf testen",
+      "coach": "Ik begeleid een team",
+      "both": "Beide"
+    },
+    "roleHint": {
+      "athlete": "Je eigen waarden, je historie, je rapporten.",
+      "coach": "Meerdere atleten, groepstests, trainingsfocus per persoon.",
+      "both": "Ik wil KYDON gebruiken voor mijn eigen prestatietests en om mijn sporters te begeleiden. De twee gedeelten blijven gescheiden. Ik beslis zelf welke gegevens ik met anderen deel."
+    },
+    "planQuestion": "Welk niveau past? Je kunt dit altijd wijzigen.",
+    "planNotYet": "Er kan nog niets worden gekocht: er is geen betalingsverwerking. De keuze wordt onthouden en bepaalt wat de app aanbiedt — het is geen bestelling.",
+    "planSkip": "Later beslissen",
+    "signOut": "Afmelden",
+    "signOutAndWipe": "Uitloggen en apparaat wissen",
+    "wipeConfirmTitle": "Alle gegevens op dit apparaat verwijderen?",
+    "wipeConfirmBody": "Metingen, profielen en instellingen van deze app worden van dit apparaat verwijderd — definitief. Wat met je account is gesynchroniseerd, blijft op de server en komt bij de volgende keer inloggen terug. Wat sinds de laatste synchronisatie is toegevoegd, bestaat dan alleen nog in de export.",
+    "wipeConfirm": "Definitief verwijderen",
+    "wipeCancel": "Annuleren",
+    "deleteAccount": "Account definitief verwijderen",
+    "deleteAccountHint": "Verwijdert het account en alle gegevens die ermee op de server zijn opgeslagen. Exporteer eerst wat u wilt bewaren.",
+    "deleteConfirmTitle": "Account en alle gegevens verwijderen?",
+    "deleteConfirmBody": "Het account, de serverkopie en alle metingen worden verwijderd. Cliënten die u begeleidt zonder eigen account worden ook verwijderd; cliënten met een eigen account behouden hun gegevens. Deze stap kan niet ongedaan worden gemaakt.",
+    "deleteConfirm": "Definitief verwijderen",
+    "deleteFailed": {
+      "not_configured": "Voor deze versie is geen dienst ingesteld; er is niets op een server te verwijderen.",
+      "offline": "Geen verbinding. Probeer het later opnieuw.",
+      "unauthorized": "De sessie is verlopen. Meld u opnieuw aan en probeer het nogmaals.",
+      "failed": "Verwijderen is mislukt. Er is niets verwijderd."
+    },
+    "signedInAs": "Aangemeld als {{name}}",
+    "planChosen": "Gekozen niveau: {{plan}}",
+    "planNone": "Nog geen niveau gekozen.",
+    "signOutKeepsData": "Uitloggen beëindigt de aanmelding op dit apparaat. Je metingen blijven hier staan en geback-upt in je account — na de volgende keer inloggen ga je verder waar je was.",
+    "backendNote": "KYDON heeft een account nodig. Er wordt eerst op je apparaat gemeten, ook zonder netwerk; na het inloggen worden je gegevens automatisch geback-upt op servers in de EU. Wat al op dit apparaat staat, blijft bewaard.",
+    "passwordRule": "Minstens {{count}} tekens.",
+    "confirmTitle": "Bevestig je e-mail",
+    "confirmBody": "We hebben een bericht gestuurd naar {{email}}. Open de link erin, daarna kun je je aanmelden.",
+    "backToSignIn": "Terug naar aanmelden",
+    "forgotPassword": "Wachtwoord vergeten?",
+    "resetSent": "Als er een account bestaat voor dat adres, is er een bericht onderweg.",
+    "resetNeedsEmail": "Vul eerst hierboven je e-mailadres in — daar gaat de link voor een nieuw wachtwoord naartoe.",
+    "resetTooMany": "Er zijn zojuist te veel links aangevraagd. Wacht even en probeer het dan opnieuw.",
+    "working": "Een ogenblik …",
+    "error": {
+      "invalid_credentials": "E-mail of wachtwoord klopt niet.",
+      "email_taken": "Voor dit e-mailadres bestaat al een account. Meld je aan of reset het wachtwoord.",
+      "weak_password": "Het wachtwoord is te kort.",
+      "needs_confirmation": "Dit e-mailadres is nog niet bevestigd. De link staat in je inbox.",
+      "too_many_attempts": "Te veel mislukte pogingen. Wacht even en probeer het opnieuw.",
+      "offline": "Geen verbinding. KYDON heeft één keer netwerk nodig om in te loggen — daarna meet je ook offline.",
+      "not_configured": "Voor dit apparaat is geen project geconfigureerd.",
+      "unknown": "Dat is niet gelukt. Probeer het later opnieuw."
+    },
+    "recovery": {
+      "title": "Nieuw wachtwoord",
+      "intro": "Voor {{email}}. Daarna ben je ingelogd.",
+      "newPassword": "Nieuw wachtwoord",
+      "save": "Wachtwoord opslaan",
+      "expired": "Deze link is verlopen of al gebruikt. Vraag via ‘Wachtwoord vergeten?’ op het inlogscherm een nieuwe aan.",
+      "samePassword": "Het nieuwe wachtwoord moet verschillen van het vorige."
+    }
   }
 }

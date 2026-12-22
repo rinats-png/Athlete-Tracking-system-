@@ -2,24 +2,26 @@
 
 Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.md](ABGLEICH-METHODEN.md).
 
-**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 40 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2 mit `cloud/s-methoden-3`; diese 31 liegen **fachlich ungeprüft hinter dem Vorschauschalter**. Nichts ist abgenommen.
+**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 41 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2 und 29 mit `cloud/s-methoden-3`; diese 32 liegen **fachlich ungeprüft hinter dem Vorschauschalter**. Nichts ist abgenommen.
 
 | Stand | Anzahl |
 |---|---|
-| in der Integration bedienbar | 40 |
-| in der Integration nur teilweise | 22 |
+| in der Integration bedienbar | 41 |
+| in der Integration nur teilweise | 21 |
 | nur Entwurf | 10 |
 | fehlt, nicht hier geplant | 8 |
 | nicht geplant | 4 |
 | Summe | 84 |
 
-- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 40 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
+- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 41 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
 - Bei 58 bis 62 und 65 bis 70 heisst «bedienbar»: Runden, Seite und gezählte Aktionen. Ob die Aufgabe der Methode selbst ausgeführt wurde, sieht die App nicht. Die Paare 59/60, 61/62 und 65/66 teilen sich eine Uhr und einen Prüffall.
 - 2 ist eine eigene Praxisregel: keine Quelle hat sie geprüft. Sie erhöht keine Last und nennt keinen Betrag.
 - 14 bleibt teilweise: Unter 18 ersetzt «Technik vor Last» jeden Steigerungshinweis (ohne Geburtsdatum greift das nicht). Eine festgehaltene Technikstufe fehlt; sie braucht ein neues Datenfeld.
+- 29 ist eine eigene Variante: Lauf und Station im Wechsel, je Abschnitt ein Tipp, Zeiten getrennt im Tagebuch. Keine Gewichte, keine Endzeit, kein Wettkampfvergleich; die Station selbst benennt nur die Notiz.
 - 46 zählt als teilweise: «Technik» ist nur der Name der Einheit, einen eigenen Schwerpunkt dafür gibt es im Plan nicht.
 - «Nur teilweise» zählt nicht als eingebaut. `methodenTeilweise` belegt, dass die Übungen heute ausgeführt und festgehalten werden können, und nennt je Methode, was fehlt. Ein grüner Fall macht sie nicht vollständig.
-- Alle Trainingsbildschirme brauchen den Schalter `VITE_TRAINING_PLAN`. Die Uhrformate und Satzformen sind fachlich ungeprüft.
+- Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. Benannte Uhrformate, Satzformen, Pläne und Lasthinweise erscheinen nur mit dem Schalter, Uhrformate und Satzformen dort mit Herkunft und Prüfstatus. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo sie Zahlen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
+- Unabhängige Prüfung der eingebauten Methoden: [PRUEFUNG-METHODEN-2.md](PRUEFUNG-METHODEN-2.md).
 
 | Nr. | Methode | Stand | Bildschirm | Commit | Prüffall |
 |---|---|---|---|---|---|
@@ -51,7 +53,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 26 | AMRAP · Runden im Zeitfenster | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (K-039) |
 | 27 | Auf Zeit · Runden oder Chipper | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (Auf Zeit) |
 | 28 | Leiter · 2/4/6/8 und zurück | in der Integration bedienbar | Rundenuhr | f10a3a7a | methodenDurchfuehrung, uhrFormate (K-040) |
-| 29 | Hybrid · Lauf und Stationen | in der Integration nur teilweise | Sportanalyse | Bestand | raceSim (nur Auswertung) |
+| 29 | Hybrid · Lauf und Stationen | in der Integration bedienbar | Rundenuhr | cloud/s-methoden-3 | uhrFormate (eigene Variante) |
 | 30 | Kleine Spielformen im Fussball | in der Integration nur teilweise | Rundenuhr | Bestand | methodenTeilweise |
 | 31 | Laufen · Kraft als Ergänzung | in der Integration bedienbar | Wochenplan | Bestand | methodenBestand, calendarSetlog, trainingPlan |
 | 32 | Rad · niedrige Trittfrequenz | nicht geplant | — | — | — |
@@ -68,7 +70,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 43 | Hintere Kette · Nordic als Präventionsbaustein | in der Integration bedienbar | Freies Training | Bestand | methodenBestand |
 | 44 | Fussball · strukturiertes Aufwärmen | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 45 | Judo · IPPON als Aufwärmalternative | nicht geplant | — | — | — |
-| 46 | Kraft, Technik und Kondition trennen | in der Integration nur teilweise | Einheit im Plan | Bestand | methodenBestand |
+| 46 | Kraft, Technik und Kondition trennen | in der Integration nur teilweise | Eigener Plan | Bestand | methodenBestand, planOwn |
 | 47 | Wiedereinstieg als Prozess | nur Entwurf | — | f10a3a7a (nur Logik) | wiedereinstieg |
 | 48 | Aussenbandverletzung am Sprunggelenk · PAASS | nur Entwurf | — | f10a3a7a (nur Logik) | wiedereinstieg |
 | 49 | Nach Rekonstruktion des vorderen Kreuzbands | nur Entwurf | — | f10a3a7a (nur Logik) | wiedereinstieg |

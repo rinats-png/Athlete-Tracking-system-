@@ -7208,5 +7208,157 @@
       "Lö",
       "Sö"
     ]
+  },
+  "intro": {
+    "label": "Introsekvens",
+    "tagline": "Mät · Placera · Förstå · Utveckla",
+    "skip": "Hoppa över",
+    "notMeasured": "inte mätt ännu",
+    "setting": "Sekvens vid start",
+    "settingHint": "Den korta introsekvensen när appen startar. Den körs högst en gång per session och kan alltid hoppas över.",
+    "system": "Systemet klart",
+    "stages": [
+      "Prestationsdiagnostik",
+      "Testprotokoll",
+      "Sex axlar",
+      "Referensjämförelse",
+      "Kydon"
+    ]
+  },
+  "welcome": {
+    "eyebrow": "KYDON – Performance Diagnostics",
+    "headline": "Ta reda på var du faktiskt står.",
+    "body": "Idrottsspecifika tester, referensvärden med källa, en prestationsprofil och nästa rimliga test. Därifrån kan en träningsplan växa fram — bara ur belagda regler.",
+    "continueEmail": "Fortsätt med e-post",
+    "haveAccount": "Jag har ett konto",
+    "viewDemo": "Visa demo",
+    "legal": "Genom att fortsätta godkänner du användarvillkoren och bekräftar att du har läst integritetspolicyn.",
+    "startOwn": "Skapa dina egna data",
+    "privacy": "Mätningen sker först på din enhet, även utan nät. Med ditt konto säkerhetskopieras dina data automatiskt på servrar i EU; en tränare ser bara det du delar. Exporten är alltid fullständig och gratis.",
+    "points": [
+      "Sportspecifik diagnostik",
+      "Referensvärden med källor",
+      "Prestationsjämförelse",
+      "Personlig utveckling"
+    ],
+    "halo": {
+      "version": "Performance Diagnostics · v1",
+      "navLabel": "Sidnavigering",
+      "nav": {
+        "what": "Vad som mäts",
+        "how": "Metod",
+        "privacy": "Integritet"
+      },
+      "lines": [
+        "Ta reda på",
+        "var du faktiskt",
+        "står."
+      ],
+      "since": "säkrat i EU",
+      "aboutLabel": "om kydon",
+      "aboutHeadline": "Kydon mäter, sätter i sammanhang och visar vad som faktiskt förändrades — och vad som bara var en bra dag.",
+      "aboutBody": "Idrottsspecifika testprotokoll, referensvärden med källa, en prestationsprofil över sex axlar och nästa rimliga test. Inga påhittade normer, inga medicinska påståenden.",
+      "cards": {
+        "protocol": {
+          "title": "Testprotokoll",
+          "body": "Varje test med genomförande, enhet och villkor — så att nästa mätning är jämförbar med den förra."
+        },
+        "dimensions": {
+          "title": "Sex axlar",
+          "body": "Maxstyrka, relativ styrka, styrkeuthållighet, uthållighet, power, agility — bedömda var för sig, lästa tillsammans."
+        },
+        "reference": {
+          "title": "Referens & förändring",
+          "body": "Din percentil där en dokumenterad referens finns — och en förändring först när den överstiger din egen variation."
+        }
+      },
+      "claim": "Measure. Benchmark. Develop.",
+      "missionLabel": "metod:",
+      "missionA": "Diagnostik för varje",
+      "missionB": "ambition",
+      "systemNote": "Mätsystem för moderna atleter.",
+      "missionBody": "Vi gör råa mätvärden till tydliga profiler — från testprotokollet via prestationsprofilen till långsiktig utveckling. Vi påstår inget som inte kan visas: utan dokumenterad referens ingen percentil, och under ditt eget typiska mätfel ingen förändring."
+    },
+    "legalTerms": "Användarvillkor",
+    "legalPrivacy": "Integritetspolicy",
+    "legalImprint": "Ansvarig utgivare"
+  },
+  "auth": {
+    "eyebrow": "Logga in",
+    "claim": "Measure. Benchmark. Develop.",
+    "noBackend": "Ingen tjänst är konfigurerad för den här versionen. KYDON kräver ett konto, så inloggning är inte möjlig här.",
+    "signIn": "Logga in",
+    "register": "Skapa konto",
+    "email": "E-post",
+    "password": "Lösenord",
+    "passwordNotStored": "Skickas krypterat till inloggningstjänsten och lagras inte på den här enheten.",
+    "name": "Namn",
+    "defaultName": "Atlet",
+    "createAccount": "Skapa konto",
+    "next": "Nästa",
+    "back": "Tillbaka",
+    "roleQuestion": "Vad använder du KYDON till?",
+    "role": {
+      "athlete": "Jag vill testa mig",
+      "coach": "Jag tränar ett lag",
+      "both": "Båda"
+    },
+    "roleHint": {
+      "athlete": "Dina egna värden, din historik, dina rapporter.",
+      "coach": "Flera atleter, grupptester, träningsfokus per person.",
+      "both": "Jag vill använda KYDON för mina egna prestationstester och för att träna mina idrottare. De två områdena hålls åtskilda. Jag bestämmer själv vilka uppgifter jag delar med andra."
+    },
+    "planQuestion": "Vilken nivå passar? Du kan ändra det när som helst.",
+    "planNotYet": "Inget kan köpas ännu: det finns ingen betalningshantering. Valet sparas och formar vad appen erbjuder — det är ingen beställning.",
+    "planSkip": "Bestäm senare",
+    "signOut": "Logga ut",
+    "signOutAndWipe": "Logga ut och rensa enheten",
+    "wipeConfirmTitle": "Radera alla data på den här enheten?",
+    "wipeConfirmBody": "Mätningar, profiler och inställningar för den här appen tas bort från enheten — permanent. Det som synkats med ditt konto finns kvar på servern och kommer tillbaka vid nästa inloggning. Det som tillkommit sedan senaste synkningen finns då bara i exporten.",
+    "wipeConfirm": "Radera permanent",
+    "wipeCancel": "Avbryt",
+    "deleteAccount": "Radera kontot permanent",
+    "deleteAccountHint": "Raderar kontot och alla data som sparats med det på servern. Exportera först det du vill behålla.",
+    "deleteConfirmTitle": "Radera kontot och alla data?",
+    "deleteConfirmBody": "Kontot, serverkopian och alla mätvärden tas bort. Adepter du hanterar utan eget konto raderas också; de med eget konto behåller sina data. Steget går inte att ångra.",
+    "deleteConfirm": "Radera permanent",
+    "deleteFailed": {
+      "not_configured": "Ingen tjänst är konfigurerad för den här versionen; det finns inget att radera på en server.",
+      "offline": "Ingen anslutning. Försök igen senare.",
+      "unauthorized": "Sessionen har gått ut. Logga in igen och försök på nytt.",
+      "failed": "Raderingen misslyckades. Inget togs bort."
+    },
+    "signedInAs": "Inloggad som {{name}}",
+    "planChosen": "Vald nivå: {{plan}}",
+    "planNone": "Ingen nivå vald ännu.",
+    "signOutKeepsData": "Logga ut avslutar inloggningen på den här enheten. Dina mätningar ligger kvar här och säkrade i ditt konto — efter nästa inloggning fortsätter du där du var.",
+    "backendNote": "KYDON kräver ett konto. Mätningen sker först på din enhet, även utan nät; när du loggar in säkerhetskopieras dina data automatiskt på servrar i EU. Det som redan finns på enheten behålls.",
+    "passwordRule": "Minst {{count}} tecken.",
+    "confirmTitle": "Bekräfta din e-post",
+    "confirmBody": "Vi har skickat ett meddelande till {{email}}. Öppna länken i det, sedan kan du logga in.",
+    "backToSignIn": "Tillbaka till inloggning",
+    "forgotPassword": "Glömt lösenordet?",
+    "resetSent": "Om ett konto finns för adressen är ett meddelande på väg.",
+    "resetNeedsEmail": "Skriv först in din e-postadress ovan — dit skickas länken till ett nytt lösenord.",
+    "resetTooMany": "Just nu har för många länkar begärts. Vänta en stund och försök sedan igen.",
+    "working": "Ett ögonblick …",
+    "error": {
+      "invalid_credentials": "E-post eller lösenord stämmer inte.",
+      "email_taken": "Ett konto finns redan för den här e-posten. Logga in eller återställ lösenordet.",
+      "weak_password": "Lösenordet är för kort.",
+      "needs_confirmation": "E-posten är inte bekräftad ännu. Länken finns i din inkorg.",
+      "too_many_attempts": "För många misslyckade försök. Vänta en stund och försök igen.",
+      "offline": "Ingen anslutning. KYDON behöver nät en gång för att logga in — sedan kan du mäta även offline.",
+      "not_configured": "Inget projekt är konfigurerat för den här enheten.",
+      "unknown": "Det gick inte. Försök igen senare."
+    },
+    "recovery": {
+      "title": "Nytt lösenord",
+      "intro": "För {{email}}. Efteråt är du inloggad.",
+      "newPassword": "Nytt lösenord",
+      "save": "Spara lösenord",
+      "expired": "Länken har gått ut eller har redan använts. Begär en ny via ”Glömt lösenordet?” på inloggningsskärmen.",
+      "samePassword": "Det nya lösenordet måste skilja sig från det tidigare."
+    }
   }
 }

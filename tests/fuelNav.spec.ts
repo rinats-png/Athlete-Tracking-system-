@@ -25,7 +25,9 @@ test('Mehr → «Fuel» öffnet den Bereich; von dort geht es zur Ernährung und
   await expect(page).toHaveURL(/\/fuel$/)
 })
 
-test('die Leiste passt in die Breite, fünf Positionen mit Trefferflächen ab 44 px', async ({ page }) => {
+// Seit 17B (fdecc9a8, docs/design/17B-UMSETZUNG.md §5) trägt die Athletenleiste nur die vier Bereiche;
+// der Plus-Knopf und das Profil stehen in der Kopfzeile.
+test('die Leiste passt in die Breite, vier Bereiche mit Trefferflächen ab 44 px; Profil oben', async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'die schwebende Leiste gibt es erst unter lg; darüber übernimmt die Kopfzeile')
   await openDemo(page)
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
@@ -33,7 +35,11 @@ test('die Leiste passt in die Breite, fünf Positionen mit Trefferflächen ab 44
   const viewport = page.viewportSize()!
   expect(box!.x).toBeGreaterThanOrEqual(0)
   expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1)
-  await expect(nav.getByRole('button')).toHaveCount(5)
+  await expect(nav.getByRole('button')).toHaveCount(4)
+  const profil = page.getByTestId('header-profile')
+  await expect(profil).toBeVisible()
+  const pb = await profil.boundingBox()
+  expect(Math.min(pb!.width, pb!.height), 'Profil oben ab 44 px').toBeGreaterThanOrEqual(44)
   for (const b of await nav.getByRole('button').all()) {
     const bb = await b.boundingBox()
     expect(bb!.width, 'jeder Reiter mindestens 44 px breit').toBeGreaterThanOrEqual(44)
