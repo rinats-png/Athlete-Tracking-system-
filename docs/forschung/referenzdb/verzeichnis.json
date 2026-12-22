@@ -1815,7 +1815,7 @@
   },
   {
    "id": "china-studierende-20293",
-   "titel": "Fitness von Studierenden vor und nach COVID-19, Chizhou 2019–2021",
+   "titel": "Fitness von Studierenden vor und nach COVID-19, Wenzhou 2019–2021",
    "paket_nr": null,
    "feld": "Kraft, Sprung, Sprint",
    "art": "supplement",
@@ -1845,13 +1845,15 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "35151 Zeilen in drei Jahrgängen: Standweitsprung, Klimmzüge (Männer n = 12831). Studierende können in mehreren Jahren stehen und sind nicht erkennbar: nur einen Jahrgang nehmen. Nationaler chinesischer Test, Klimmzugausführung nicht beschrieben; Bereich bis 43 Klimmzüge prüfen. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig. Der im Artikel gedruckte DOI löst derzeit nicht auf (404).",
+   "grund": "Standweitsprung des Jahrgangs 2019 je Geschlecht und Lebensjahr doppelt gerechnet, zurückgestellt: zwei statt drei Versuche; in fünf von zehn Gruppen weicht ein anderer Jahrgang um mehr als 2 % ab. Klimmzugausführung passt nicht. Der im Artikel gedruckte DOI löste beim Abruf nicht auf (404).",
    "tests": [
     "standing_broad_jump",
     "pull_up_max_reps"
    ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
+   "werte": [
+    "china-studierende-20293.json"
+   ],
+   "geprueft_von": "ki_doppelt"
   },
   {
    "id": "china-studierende-335309",
@@ -2210,14 +2212,16 @@
    "personen": 167,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "167 Spieler, 13–15 Jahre: Standweitsprung, 10 und 30 m. T-Test nur links und rechts getrennt, RSA 5×25 m passt nicht zu 6×30 m. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "10 m, 30 m und Standweitsprung doppelt gerechnet, zurückgestellt: zwei statt drei Versuche; Schule fehlt in der Datei.",
    "tests": [
     "standing_broad_jump",
     "sprint_10m",
     "sprint_30m"
    ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
+   "werte": [
+    "fussball-elite-pmc9080430.json"
+   ],
+   "geprueft_von": "ki_doppelt"
   },
   {
    "id": "fussball-england-pmc12121789",
@@ -3009,15 +3013,17 @@
    "personen": 1215,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "20 zufällig gezogene Schulen, 11–15 Jahre, meist 13: Plank n = 1177, Standweitsprung n = 1206, Griffkraft n = 1201 (Mittel beider Hände), 4×10 m n = 1174 (Höchstwert 33 s unplausibel). Protokolldetails (Plank-Haltung, Abbruch, Hebebereich 4×10 m) stehen in einer zitierten Arbeit und fehlen noch; höchstens Variante. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "Unterarmstütz und Standweitsprung (13 Jahre) doppelt gerechnet, zurückgestellt: andere Abbruchregel (eine Korrektur erlaubt) und zwei statt drei Versuche. Häufung bei genau 180 s ungeklärt. Griffkraft (Mittel beider Hände, Arm gestreckt) und 4×10 m (mit Schwämmen) passen nicht.",
    "tests": [
     "plank_hold",
     "standing_broad_jump",
     "grip_strength",
     "shuttle_4x10m"
    ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
+   "werte": [
+    "irland-plank-235293.json"
+   ],
+   "geprueft_von": "ki_doppelt"
   },
   {
    "id": "ironman-ag-plos-0311202",
@@ -3119,7 +3125,7 @@
    "personen": 8772,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "8772 Studierende: Standweitsprung bis zur Ferse, bester von 2, Messmatte; Klimmzüge Männer n = 2403, Obergriff nicht eindeutig beschrieben. Kleinste Sprungweiten 156 cm (m) und 142 cm (w) sprechen für gekappte untere Werte; vorher prüfen. 50 m ist kein KYDON-Test. Inhaltsgleiche Dryad-Ablage steht bei den Ausdauerdaten. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "Nicht gerechnet: Der Standweitsprung ist unten abgeschnitten, Median und Quartile wären zu hoch. Die Klimmzugausführung ist nicht passend beschrieben. Inhaltsgleiche Dryad-Ablage steht bei den Ausdauerdaten.",
    "tests": [
     "standing_broad_jump",
     "pull_up_max_reps"
@@ -3378,7 +3384,7 @@
    "personen": 354,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "159 Mädchen und 195 Jungen, 13–16 Jahre. Jamar sitzend, Ellbogen 90 Grad; CMJ auf Kraftplatte, Hände an der Hüfte; Standweitsprung; 10 und 20 m. Zahlentabelle erst ab Zeile 4 und Geschlecht nicht als Spalte erkannt: Zuordnung vor dem Rechnen am Original klären. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "Nicht gerechnet: Die Datei nennt weder Geschlecht noch Alter je Zeile.",
    "tests": [
     "grip_strength",
     "countermovement_jump",
@@ -3442,7 +3448,7 @@
    "personen": 177,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "177 Spieler, 12–15 Jahre, drei Einzelversuche je Test: Standweitsprung, Sargent-Test an der Wand, 10, 20 und 30 m. Medizinball 3 kg im Stand mit Ganzkörperstreckung passt nicht. Lichtschranken mit Start 50 cm hinter der Linie: entspricht dem KYDON-Protokoll. Höhe und Bodenart noch zu lesen. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "Fünf Tests (U15) doppelt gerechnet, zurückgestellt: beim Sprint fehlt die Starthaltung, beim Weitsprung der Messpunkt, beim Wandsprung Armschwung und Anlauf. Nur sechs Vereine in der Datei. Medizinball 3 kg im Stehen passt nicht.",
    "tests": [
     "standing_broad_jump",
     "vertical_jump_reach",
@@ -3450,8 +3456,10 @@
     "sprint_20m",
     "sprint_30m"
    ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
+   "werte": [
+    "kroatien-u15-327878.json"
+   ],
+   "geprueft_von": "ki_doppelt"
   },
   {
    "id": "kunshan-32956007",
@@ -3506,14 +3514,16 @@
    "personen": 512,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "2016 Tests von 512 Kennungen, Altersklassen 10–17: 10 m und 20 m (n = 1960), CMJ ohne Arme (n = 1930). Je Altersklasse 42–176 Personen, viele mehrfach; Lichtschranken Brower, Sprungmatte, Start 1 m hinter der ersten Schranke, also Variante. Dieselbe Datei liegt 10.1371/journal.pone.0323971.s001 bei, nicht doppelt zählen. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "CMJ, 10 m und 20 m je Altersklasse (U11 bis U17) doppelt gerechnet. Sprint zurückgestellt: Start 1 m statt 0,5 m hinter der Schranke. CMJ U15 zurückgestellt wegen Zeittrend; übrige CMJ-Gruppen: unabhängige Prüfung steht aus. Dieselbe Datei liegt 10.1371/journal.pone.0323971.s001 bei, nicht doppelt zählen.",
    "tests": [
     "sprint_10m",
     "sprint_20m",
     "countermovement_jump"
    ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
+   "werte": [
+    "laas-fussball-laengsschnitt-15542515.json"
+   ],
+   "geprueft_von": "ki_doppelt"
   },
   {
    "id": "lanferdini-radsportler",
@@ -4449,14 +4459,16 @@
    "personen": 257,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "257 Auswahlspieler, 14,9–15,9 Jahre: Medizinball-Bruststoss sitzend, Rücken an der Wand, 2 kg, bester von 3 (n = 247); Sprung Hände an der Hüfte mit Takei-Messgerät (n = 246); 10 m mit Lichtschranke (n = 242, 1,32 s auffällig). Zwei Dateien derselben Erhebung, ohne doppelte Zeilen; nur diese eine Gruppe. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "Sprung, Medizinballwurf und 10 m (U15) doppelt gerechnet, zurückgestellt: Sprungmesser mit Gurt führt KYDON nicht, der Startabstand beim Sprint fehlt, und KYDON legt den Nullpunkt beim Wurf nicht fest. Zwei Dateien derselben Erhebung, ohne doppelte Zeilen.",
    "tests": [
     "seated_med_ball_throw",
     "countermovement_jump",
     "sprint_10m"
    ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
+   "werte": [
+    "rugby-league-u15-155047.json"
+   ],
+   "geprueft_von": "ki_doppelt"
   },
   {
    "id": "salter-fussball-sprint-32825528",
@@ -4649,7 +4661,7 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "1641 Jugendliche, 12–20 Jahre: Weitsprung n = 1434, Griffkraft beste Hand n = 1428 (Takei TKK 5110, Arm leicht vom Körper, 2 Versuche). Je Geschlecht und Jahr 100–185 von 12 bis 16. Zwei doppelte Zeilen. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "Nicht gerechnet: Erhebung über mehr als zwei Jahre, das Jahr fehlt in der Datei; 1641 Zeilen stehen 1035 Personen im Artikel gegenüber.",
    "tests": [
     "standing_broad_jump",
     "grip_strength"
@@ -4683,12 +4695,14 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "3705 Messungen: Mädchen 907 und 854, Jungen 983 und 961 (13–14 und 15–16 Jahre). Sargent-Test an der Wand, passt zu Sprungreichhöhe. Personenkennung fehlt; mehrere Teildateien enthalten dieselben Werte, nur Percentiles-Gender/jumpData.sav verwenden. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "Sprungreichhöhe an der Wand je Geschlecht und Lebensjahr (13 bis 16) doppelt gerechnet, stimmt mit den gedruckten Perzentilen überein. Zurückgestellt: Erhebungszeitraum nicht genannt, Anlauf nicht beschrieben, Schule fehlt in der Datei.",
    "tests": [
     "vertical_jump_reach"
    ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
+   "werte": [
+    "sprung-untrainiert-17298.json"
+   ],
+   "geprueft_von": "ki_doppelt"
   },
   {
    "id": "taiwan-griff-pmc13257985",
@@ -4740,7 +4754,7 @@
    "personen": 501,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "501 Studierende, 18–26 Jahre. Jamar hydraulisch, sitzend, Ellbogen 90 Grad, 3 Versuche je Hand: sehr nahe am KYDON-Protokoll. Aufteilung nach Geschlecht vor dem Rechnen festlegen; welche Hand der Wert meint, noch klären. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "Nicht gerechnet: Artikel und Datei widersprechen sich. Der Artikel nennt den Höchstwert, die Werte sehen nach Mitteln aus drei Versuchen aus; welche Hand gemeint ist, fehlt.",
    "tests": [
     "grip_strength"
    ],
