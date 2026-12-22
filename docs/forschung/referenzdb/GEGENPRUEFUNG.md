@@ -1,6 +1,6 @@
 # Unabhängige Gegenprüfung der Referenzdatenbank
 
-Stand 22.12.2026, dritte Fassung. Geprüft: Leistungsdaten `fb36b36` und `53ba0d1`, Bewegung `63a431a` und `ef9196e`. KI-Prüfung durch eine Sitzung, die an keiner der beiden Rechnungen
+Stand 22.12.2026, vierte Fassung. Geprüft: Leistungsdaten `fb36b36` und `53ba0d1`, Bewegung `63a431a`, `ef9196e` und `7ac3f41`. KI-Prüfung durch eine Sitzung, die an keiner der beiden Rechnungen
 beteiligt war. **Keine menschliche Fachprüfung, keine Freigabe.** Die Rechnungen beruhen auf neu geladenen Originaldateien und eigenen Skripten.
 Deren Skripte wurden nicht gelesen, ihre Werte erst nach der eigenen Rechnung verglichen. Rohdaten liegen ausserhalb des Repositorys.
 
@@ -34,6 +34,10 @@ Deren Skripte wurden nicht gelesen, ihre Werte erst nach der eigenen Rechnung ve
 | Y-Balance Kader: Volleyball Frauen (70) | gleich mit dem PDF | **nur Orientierung** | Median unter 120 Personen |
 | Oberkörper-Y-Balance Handball (8 Gruppen) | gleich mit dem PDF | **nur Orientierung** | Mädchen und Jungen gemischt, Anteile wechseln je Alter |
 | Knie zur Wand, Basketball (8 Gruppen) | gleich mit Tab. 3 | Zurückhalten **richtig** | die Grösse in cm fehlt in der App |
+| Boxen Mexiko, CMJ (183) | gleich mit dem Original | **nur Orientierung**, erst nach Ergänzung des Alters | Jugendliche, Alter im Median 15 Jahre; die Wertedatei nennt kein Alter |
+| Fechten Tunesien, Männer (21), vier Tests | gleich mit dem Original | als Variante **richtig**, Anzeige wartet | unter 30 Personen |
+| Karate Polen, Männer (20), Griffkraft und Standweitsprung | gleich mit dem Original | als Variante **richtig**, Anzeige wartet | unter 30 Personen |
+| Griffkraft Taiwan ab 55 Jahren (16 Gruppen) | gleich mit dem Original | Zurückhalten **richtig** | Einheit nicht gedruckt, Kilogramm nicht belegbar |
 
 Unter den eigenen Auswertungen ist kein Wert `direkt` vergleichbar, unter den publizierten nur die vier Gruppen aus Judo und Ringen.
 
@@ -154,6 +158,60 @@ Die Ausschlussgründe sind plausibel, mit diesen Einwänden:
 2. **Copyleft uneinheitlich.** Sechs Einträge im Verzeichnis Leistung mit GPL oder AGPL stehen auf `frei` (`openlifter`, `chronojump`, `goldencheetah`, `tracker-cran`, `racehorology`, `pytrainer`),
    im Verzeichnis Bewegung heisst dieselbe Lage `ausgeschlossen`. Genutzt wird keiner davon; die Angabe sollte trotzdem gleich lauten, damit niemand Code übernimmt.
 3. **`bw-lunge-30-50`:** Die 102 doppelten Zeilen konnte ich nicht nachzählen, der Abruf der Datei verlangt eine Browserprüfung.
+
+## Nachzügler der Bewegungsdaten (`7ac3f41`)
+
+Verglichen mit dem Volltext bei Europe PMC. Keine Zahl weicht ab.
+
+- **Boxen, Mexiko-Stadt** (10.3390/sports11070131, Tab. 1): 183 Männer, Median 29,60 cm, Quartile 25,00 und 34,25. Hände an der Hüfte und Kontaktmatte stimmen.
+  Der Widerspruch bei den 44 Frauen besteht: CMJ-Median 27,90 über dem oberen Quartil 25,72, Handkraft 32,20 über 30,00. Bei den Männern liegen alle Mediane zwischen den Quartilen.
+  **Einwand 1, vor einer Anzeige zu beheben:** Es sind Bewerber für ein Sportgymnasium, Alter im Median 15 Jahre (Quartile 15 und 16; Gesamtgruppe 15,65 ± 1,79). Die Datei spricht von
+  «jungen Männern» und lässt das Alter leer. So würde die Gruppe auch Erwachsenen gezeigt. Vorschlag: «Jugendliche, meist um 15 Jahre» im Auswahlsatz und das Alter als Merkmal; Altersgrenzen druckt die Quelle nicht.
+  **Einwand 2:** «nicht mit Leistungsboxern» ist nicht gedeckt. Die Quelle nennt Amateure auf lokaler, regionaler und nationaler Ebene.
+- **Fechten, Tunesien** (10.3390/ijerph17124545, Tab. 2): 21 Männer, vier Tests gleich. Gegenprobe: Aus Frauen und Männern ergibt sich bei allen vier Tests die gedruckte Gesamtgruppe (39), abgesehen von der Rundung.
+  Startabstand 0,3 m, Schrankenhöhe 0,75 m, Kraftmessplatte und bester aus drei Versuchen stimmen. **Einwand 3:** «13 je Waffe» gilt für alle 39, nicht für die 21 Männer. Deren Verteilung ist nicht gedruckt.
+- **Karate, Polen** (10.3390/ijerph18094423, Tab. 1): 20 Männer, Griffkraft 44,30 ± 9,55 kg, Standweitsprung 254,85 ± 20,18 cm. Die gedruckten Vertrauensbereiche passen dazu.
+  Widerspruch beim Alter (18 bis 25 Jahre, aber 20,40 ± 4,16) und ungenannte Messreihe bestätigt. **Einwand 4, gering:** «Kader» steht so nicht im Text. Gedruckt sind Lehrgänge im Olympiazentrum, 1. Kyu bis 3. Dan.
+- **Griffkraft, Taiwan** (10.3390/healthcare12020213, Tab. 1, 2 und 4): 98 Zahlen verglichen, Personenzahl, Mittel, Streuung und Perzentile je Gruppe. Die Gruppenmittel ergeben die gedruckten Gesamtmittel (30,83 und 21,82).
+  **Kilogramm lässt sich aus dem Text nicht belegen.** «kg» steht nur in der Formel des BMI. Weder Methode noch Tabellen noch Diskussion nennen bei der Griffkraft eine Einheit oder ein Gerät, die Hanteln sind sogar in Pfund angegeben.
+  Die Grössenordnung passt zu Kilogramm, das ist aber ein Schluss und kein Beleg. Die Werte bleiben unter `wartend/`. Geklärt wäre es durch eine Anfrage bei den Autoren, die der Betreiber freigeben muss.
+  Das PDF des Verlags war nicht abrufbar; gelesen ist nur die Volltextfassung.
+- **Zusammengerechnete Gruppen** BJJ (44) und Ringen (49): gleich mit der eigenen Rechnung oben, als zusammengerechnet gekennzeichnet, Anzeige `keine`.
+- **Feld `publiziert_zeigen`:** Alle publizierten Gruppen tragen es. Keine zeigt mehr, als die Mindestzahlen erlauben, und unter `wartend/` steht überall `keine`.
+
+## Vorschlag: eine Bedeutung von «frei» in beiden Verzeichnissen
+
+**Lage.** `lizenz_urteil` beantwortet heute zwei Fragen zugleich: Dürfen wir den Programmcode übernehmen? Dürfen wir die Daten nutzen? Das Verzeichnis Leistung liest «frei» als «quelloffen»,
+das Verzeichnis Bewegung als «ohne Copyleft übernehmbar». Dieselbe GPL ist darum einmal `frei` und einmal `ausgeschlossen`. Ausserdem gilt eine Softwarelizenz nicht von selbst für Messdaten, die im selben Projekt liegen.
+
+**Vorschlag.** Vier Felder ersetzen `lizenz` und `lizenz_urteil`. `lizenz_fundstelle` nennt die Stelle für beide.
+
+| Feld | Werte | Bedeutung |
+|---|---|---|
+| `lizenz_software` | SPDX-Kennung, `ungeklaert`, `null` | `null`: der Eintrag enthält keinen Code |
+| `urteil_software` | `frei`, `copyleft`, `ausgeschlossen`, `ungeklaert`, `null` | `frei`: Code darf mit Nennung in die App (MIT, BSD, Apache). `copyleft`: ansehen ja, Code übernehmen nein, solange der Betreiber nicht anders entscheidet (GPL, AGPL, EPL) |
+| `lizenz_daten` | SPDX-Kennung, `gemeinfrei`, `vorbehalt`, `ungeklaert`, `null` | `null`: keine Mess- oder Vergleichsdaten enthalten. Nur eine Angabe, die sich auf die Daten bezieht; nie aus der Softwarelizenz abgeleitet |
+| `urteil_daten` | `frei`, `ausgeschlossen`, `ungeklaert`, `null` | `frei`: Werte dürfen mit Quellenangabe in die App (CC0, CC BY, gemeinfrei) |
+
+Regeln für die Prüfung: `entscheidung: verwendet` verlangt `urteil_daten: frei`. Copyleft darf nie `frei` heissen. Bei Datensätzen und Publikationen wandern die bisherigen Angaben unverändert in die Datenfelder,
+bei Code in die Softwarefelder; dort muss `lizenz_daten` je Eintrag neu gesetzt werden. Rechtlich ist das eine Arbeitsregel, keine Rechtsberatung.
+
+Die sechs Einträge im Verzeichnis Leistung:
+
+| Eintrag | `lizenz_software` | `urteil_software` | `lizenz_daten` | `urteil_daten` | `entscheidung` |
+|---|---|---|---|---|---|
+| `openlifter` | AGPL-3.0-or-later | `copyleft` | `ungeklaert` | `ungeklaert` | bleibt `nicht_erreichbar` |
+| `chronojump` | GPL-2.0-or-later | `copyleft` | `ungeklaert` | `ungeklaert` | bleibt `fachlich_ausgeschlossen` |
+| `goldencheetah` | GPL-3.0-or-later | `copyleft` | `ungeklaert` | `ungeklaert` | bleibt `keine_daten` |
+| `tracker-cran` | GPL-3.0-only | `copyleft` | `ungeklaert` | `ungeklaert` | bleibt `keine_daten` |
+| `racehorology` | AGPL-3.0-or-later | `copyleft` | `ungeklaert` | `ungeklaert` | bleibt `fachlich_ausgeschlossen` |
+| `pytrainer` | GPL-2.0-only | `copyleft` | `ungeklaert` | `ungeklaert` | bleibt `offen` |
+
+`ungeklaert` bei den Daten, weil die Einträge zu chronojump, goldencheetah und racehorology ausdrücklich keine Datenlizenz fanden, tracker-cran keine eigene nennt und openlifter und pytrainer nicht vollständig durchgesehen sind.
+Die Angabe zu `openlifter` betrifft nur den Code; der Datensatz des Kraftdreikampfs hat einen eigenen Eintrag. `fittrackee` (AGPL, bisher `ungeklaert`) erhält ebenso `copyleft`. Im Verzeichnis Bewegung werden aus `ausgeschlossen` mit GPL, AGPL und EPL (11 Einträge) ebenfalls `copyleft`.
+
+**Kleinste Lösung, falls die Umstellung warten soll:** Im Verzeichnis Leistung nur `lizenz_urteil` der sechs Einträge auf `ausgeschlossen` setzen und in beiden Schemata ergänzen: «Bei Code heisst `frei`: ohne Copyleft übernehmbar. Über enthaltene Daten sagt das Feld nichts.»
+Keiner der sechs Einträge wird genutzt; an angezeigten Werten ändert sich nichts.
 
 ## Kraftdreikampf: eigene Werte, bevor die Datensitzung ihre veröffentlicht
 
