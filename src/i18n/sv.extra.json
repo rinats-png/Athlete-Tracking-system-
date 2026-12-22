@@ -4286,7 +4286,8 @@
       "eq_sled": "Släde",
       "eq_smith_machine": "Smithmaskin",
       "eq_stability_ball": "Pilatesboll",
-      "eq_track": "Löparbana"
+      "eq_track": "Löparbana",
+      "eq_rings": "Gymnastikringar"
     },
     "cat": {
       "STR_BAR": "Skivstångsstyrka",
@@ -4395,7 +4396,16 @@
       "wrestling": "Brottning: hos 20 juniorer förbättrade extra bålträning brygga och medicinbollskast över huvudet. Studien är liten.",
       "running": "Löpning: nybörjare fick färre benskador med handledd höft- och bålträning än med stretching. Utan handledning är det oklart."
     },
-    "doseNote": "Tider, sträckor och repetitioner i beskrivningen är vårt eget förslag, ingen belagd dos. Ännu inte fackgranskat."
+    "doseNote": "Tider, sträckor och repetitioner i beskrivningen är vårt eget förslag, ingen belagd dos. Ännu inte fackgranskat.",
+    "sled": {
+      "title": "Fartförlust med släden",
+      "intro": "Ta tid på samma sträcka en gång utan och en gång med släden, med samma start.",
+      "free": "Tid utan",
+      "with": "Tid med",
+      "result": "Du är {{percent}} % långsammare med släden.",
+      "faster": "Snabbare med släden än utan: kontrollera om tiderna är omkastade eller om sträckan var densamma.",
+      "note": "Vi jämför medelfarten över sträckan, inte toppfarten. Vi rekommenderar ingen belastning. Tiderna sparas inte."
+    }
   },
   "fuelPlan": {
     "title": "Planerat idag",

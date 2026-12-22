@@ -935,6 +935,13 @@
       "replace": "ist die einzige Übung, die Anti-Lateralflexions-Rumpfkraft unter Geh-Belastung trainiert:",
       "with": "trainiert Anti-Lateralflexions-Rumpfkraft unter Geh-Belastung:",
       "reason": "Prüfung der eingebauten Methoden (docs/training/PRUEFUNG-METHODEN-2.md): «einzige Übung» ohne Quelle."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "execution",
+      "replace": "Progression: Unterschenkel → Knie → Oberschenkel auf der Bank (längerer Hebel = schwerer), unteres Bein heben/senken.",
+      "with": "Hebelstufen, von leicht zu schwer: Knie auf der Bank (kurzer Hebel) → Unterschenkel → Fuß (langer Hebel). Leichter wird es, wenn das untere Bein am Boden mitträgt, schwerer, wenn es frei ist.",
+      "reason": "Methode 80, Hebelstufen: Die Reihenfolge stand verkehrt herum. Je näher am Fuß aufgelegt wird, desto länger der Hebel; Polglass u. a. 2019 (https://doi.org/10.1136/bmjsem-2019-000570) steigern ebenfalls vom kurzen zum langen Hebel. Eigener Wortlaut, keine Dosis übernommen."
     }
   ]
 }

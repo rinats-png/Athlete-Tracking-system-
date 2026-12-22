@@ -4286,7 +4286,8 @@
       "eq_sled": "Slee",
       "eq_smith_machine": "Smithmachine",
       "eq_stability_ball": "Fitnessbal",
-      "eq_track": "Atletiekbaan"
+      "eq_track": "Atletiekbaan",
+      "eq_rings": "Turnringen"
     },
     "cat": {
       "STR_BAR": "Kracht met halter",
@@ -4395,7 +4396,16 @@
       "wrestling": "Worstelen: bij 20 junioren verbeterde extra romptraining de brug en de medicijnbalworp boven het hoofd. De studie is klein.",
       "running": "Hardlopen: beginners hadden minder beenblessures met begeleide heup- en romptraining dan met rekken. Zonder begeleiding is dat onbekend."
     },
-    "doseNote": "Tijden, afstanden en herhalingen in de beschrijving zijn ons eigen voorstel, geen bewezen dosis. Nog niet inhoudelijk gecontroleerd."
+    "doseNote": "Tijden, afstanden en herhalingen in de beschrijving zijn ons eigen voorstel, geen bewezen dosis. Nog niet inhoudelijk gecontroleerd.",
+    "sled": {
+      "title": "Tempoverlies met de slee",
+      "intro": "Klok dezelfde afstand één keer zonder en één keer met de slee, met dezelfde start.",
+      "free": "Tijd zonder",
+      "with": "Tijd met",
+      "result": "Met de slee ben je {{percent}} % langzamer.",
+      "faster": "Sneller met de slee dan zonder: controleer of de tijden zijn verwisseld of de afstand gelijk was.",
+      "note": "We vergelijken het gemiddelde tempo over de afstand, niet het hoogste tempo. We bevelen geen gewicht aan. De tijden worden niet opgeslagen."
+    }
   },
   "fuelPlan": {
     "title": "Vandaag gepland",

@@ -71,6 +71,9 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 |---|---|
 | Nr. 13, neuer Test `agility_505` (505 je Bein): ohne Norm, Verlauf nur gegen eigene Messungen, Seitenunterschied nur gegen die eigene Schwankung. Eigene Festlegungen, nicht aus der Studie: die langsamere Seite zählt als Gesamtwert, Versuch ohne Berühren der Linie ist ungültig | Fachperson |
 | 505 benutzt vorerst Motiv 41 mit; eigenes Bild ist in `docs/bildauftrag.md` vermerkt | Betreiber (Bild) |
+| Zweig `cloud/s-methoden-5` (über `cloud/s-methoden-klassen`): Nr. 71, 82, 83 als vier Übungen, Nr. 80 Hebelstufen berichtigt, Nr. 12 Rechner. Klassen im [Nachtrag](training/METHODENKLASSEN-NACHTRAG.md); METHODENSTAND, ABGLEICH und Summen noch nachführen | Sitzung Wissenschaft 1; Fachperson (Texte) |
+| Vier Übungen ohne Bild, sie zeigen das neutrale Bild | Betreiber (Bild) |
+| Schlittenrechner nur im Bau mit Trainingsplan erreichbar, weil das Übungsdetail dort liegt | Betreiber |
 | Nr. 39, Knie zur Wand: heute Winkel in Grad als Beobachtungswert. Vorschlag Abstand Zehe–Wand in Zentimetern je Seite; die beiden Werte lassen sich nicht umrechnen | Betreiber (Einheit) |
 
 ## Stand Sitzung Methoden (übernommen mit f10a3a7a, Fortsetzung auf `cloud/s-methoden-2`)

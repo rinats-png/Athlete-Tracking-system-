@@ -4286,7 +4286,8 @@
       "eq_sled": "Schlitten",
       "eq_smith_machine": "Multipresse",
       "eq_stability_ball": "Gymnastikball",
-      "eq_track": "Laufbahn"
+      "eq_track": "Laufbahn",
+      "eq_rings": "Turnringe"
     },
     "cat": {
       "STR_BAR": "Langhantel",
@@ -4395,7 +4396,16 @@
       "wrestling": "Ringen: Bei 20 Junioren verbesserte zusätzliches Rumpftraining Brücken und Medizinballwurf über Kopf. Die Studie ist klein.",
       "running": "Laufen: Bei Anfängern gab es mit angeleitetem Hüft- und Rumpftraining weniger Beinverletzungen als mit Dehnen. Ohne Anleitung ist das offen."
     },
-    "doseNote": "Zeiten, Strecken und Wiederholungen in der Beschreibung sind unsere Vorgabe, keine belegte Dosis. Fachlich noch nicht geprüft."
+    "doseNote": "Zeiten, Strecken und Wiederholungen in der Beschreibung sind unsere Vorgabe, keine belegte Dosis. Fachlich noch nicht geprüft.",
+    "sled": {
+      "title": "Tempoverlust mit Schlitten",
+      "intro": "Miss dieselbe Strecke einmal ohne und einmal mit Schlitten, mit gleichem Start.",
+      "free": "Zeit ohne",
+      "with": "Zeit mit",
+      "result": "Du bist mit Schlitten {{percent}} % langsamer.",
+      "faster": "Mit Schlitten schneller als ohne: Prüf, ob die Zeiten vertauscht sind oder die Strecke gleich war.",
+      "note": "Verglichen wird das mittlere Tempo über die Strecke, nicht das Höchsttempo. Eine empfohlene Last geben wir nicht an. Die Zeiten werden nicht gespeichert."
+    }
   },
   "fuelPlan": {
     "title": "Heute geplant",

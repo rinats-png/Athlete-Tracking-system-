@@ -4286,7 +4286,8 @@
       "eq_sled": "Slede",
       "eq_smith_machine": "Smithmaskin",
       "eq_stability_ball": "Treningsball",
-      "eq_track": "Løpebane"
+      "eq_track": "Løpebane",
+      "eq_rings": "Turnringer"
     },
     "cat": {
       "STR_BAR": "Vektstangstyrke",
@@ -4395,7 +4396,16 @@
       "wrestling": "Bryting: hos 20 juniorer ga ekstra kjernetrening bedre bro og medisinballkast over hodet. Studien er liten.",
       "running": "Løping: nybegynnere fikk færre beinskader med veiledet hofte- og kjernetrening enn med tøying. Uten veiledning er det uvisst."
     },
-    "doseNote": "Tider, distanser og repetisjoner i beskrivelsen er vårt eget forslag, ikke en dokumentert dose. Ennå ikke faglig gjennomgått."
+    "doseNote": "Tider, distanser og repetisjoner i beskrivelsen er vårt eget forslag, ikke en dokumentert dose. Ennå ikke faglig gjennomgått.",
+    "sled": {
+      "title": "Fartstap med sleden",
+      "intro": "Ta tiden på samme distanse én gang uten og én gang med sleden, med samme start.",
+      "free": "Tid uten",
+      "with": "Tid med",
+      "result": "Du er {{percent}} % langsommere med sleden.",
+      "faster": "Raskere med sleden enn uten: Sjekk om tidene er byttet om, eller om distansen var den samme.",
+      "note": "Vi sammenligner gjennomsnittsfarten over distansen, ikke toppfarten. Vi anbefaler ingen belastning. Tidene lagres ikke."
+    }
   },
   "fuelPlan": {
     "title": "Planlagt i dag",

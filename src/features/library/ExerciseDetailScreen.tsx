@@ -11,6 +11,7 @@ import { resolveByName, substitutes } from '@/domain/library'
 import { exerciseImageUrl } from '@/data/exerciseImages'
 import { useExerciseText, useLibrary } from './useLibrary'
 import { CoachPill, ComplexityDot } from './bits'
+import { SledLoss } from './SledLoss'
 
 /**
  * Übungsdetail: der kanonische Datensatz der Übungsdatenbank. Ausführung als
@@ -59,6 +60,8 @@ export function ExerciseDetailScreen() {
       {barPathSuits(e) && (
         <Row to={`/plan/hantelweg?ex=${encodeURIComponent(e.id)}`} testId="ex-bar-path" className="mb-4" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />
       )}
+
+      {e.id.startsWith('EX_PLYO_066_') && <SledLoss />}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel data-testid="ex-steps">

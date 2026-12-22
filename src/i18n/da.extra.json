@@ -4286,7 +4286,8 @@
       "eq_sled": "Slæde",
       "eq_smith_machine": "Smithmaskine",
       "eq_stability_ball": "Træningsbold",
-      "eq_track": "Løbebane"
+      "eq_track": "Løbebane",
+      "eq_rings": "Gymnastikringe"
     },
     "cat": {
       "STR_BAR": "Vægtstangsstyrke",
@@ -4395,7 +4396,16 @@
       "wrestling": "Brydning: hos 20 juniorer forbedrede ekstra træning af kropsstammen bro og medicinboldkast over hovedet. Studiet er lille.",
       "running": "Løb: begyndere fik færre benskader med vejledt træning af hofte og kropsstamme end med udstrækning. Uden vejledning er det uvist."
     },
-    "doseNote": "Tider, distancer og gentagelser i beskrivelsen er vores eget forslag, ikke en dokumenteret dosis. Endnu ikke fagligt gennemgået."
+    "doseNote": "Tider, distancer og gentagelser i beskrivelsen er vores eget forslag, ikke en dokumenteret dosis. Endnu ikke fagligt gennemgået.",
+    "sled": {
+      "title": "Tempotab med slæden",
+      "intro": "Tag tid på den samme strækning én gang uden og én gang med slæden, med samme start.",
+      "free": "Tid uden",
+      "with": "Tid med",
+      "result": "Du er {{percent}} % langsommere med slæden.",
+      "faster": "Hurtigere med slæden end uden: Tjek, om tiderne er byttet om, eller om strækningen var den samme.",
+      "note": "Vi sammenligner gennemsnitsfarten over strækningen, ikke topfarten. Vi anbefaler ingen belastning. Tiderne gemmes ikke."
+    }
   },
   "fuelPlan": {
     "title": "Planlagt i dag",

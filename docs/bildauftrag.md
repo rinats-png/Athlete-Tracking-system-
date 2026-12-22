@@ -334,3 +334,12 @@ Werte, die erfasst, aber nicht bewertet werden (Screening, Sensor, Körper, Erho
 - Beobachtungswerte: 39 aktive, **alle mit Bild** (5 aus der Ergänzung).
 - Übungen: 72, **alle ohne** Bild (die Anzeige kennt für Übungen noch keine Bilder; Namensform `U_<key>.jpg`).
 - Ergänzung «KYDON-Testbilder» vom 3. Oktober 2026: 55 Bilder, eingebaut über `SLUG_IMAGE_KEYS` in `src/data/testImages.ts`.
+
+Übungen der Datenbank ohne Freisteller (zeigen heute das neutrale Bild), je `public/uebungen/<Kennung>-<Breite>.webp`:
+
+| Kennung | Motiv |
+|---|---|
+| `EX_BW_129_RINGSTUTZ_HALTEN` | Gestreckter Stütz an zwei Turnringen, Schultern tief, Ringe nah am Körper |
+| `EX_MOB_130_HURDEN_SCHWUNGBEIN` | Gehend über einer niedrigen Hürde, Knie des vorderen Beins hoch |
+| `EX_MOB_131_HURDEN_NACHZIEHBEIN` | Hinteres Bein gebeugt und seitlich über die niedrige Hürde geführt |
+| `EX_MOB_132_AKTIVE_ARABESQUE` | Stand auf einem Bein, eine Hand an der Stange, anderes Bein gestreckt nach hinten gehoben |

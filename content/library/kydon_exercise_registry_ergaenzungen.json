@@ -1,0 +1,182 @@
+{
+  "about": "Eigene Ergänzungen zur gelieferten Übungsdatenbank (Methoden 71, 82, 83). Texte selbst geschrieben, keine Wirkungsaussage, Klasse «Praxisorientierte Trainingsmethode» (docs/training/METHODENKLASSEN.md). Kein Freisteller vorhanden: Bildauftrag in docs/bildauftrag.md.",
+  "exercises": [
+    {
+      "section": 5,
+      "section_title": "Bodyweight / Calisthenics",
+      "name": "Stütz an Ringen halten (Ring Support Hold)",
+      "raw_name": "Stütz an Ringen halten (Ring Support Hold)",
+      "execution": "1) Ringe etwa hüftbreit und auf Hüfthöhe einstellen, beide greifen und in den Stütz gehen; die Füße dürfen anfangs am Boden mittragen. 2) Arme strecken, Ringe nah am Körper halten und die Schultern aktiv nach unten drücken. 3) Ruhig halten und weiteratmen; aufhören, sobald die Schultern hochrutschen oder die Ringe stark wandern. Technikpunkte: Schultern weg von den Ohren, Rumpf gespannt, Blick nach vorn. Häufige Fehler: Gebeugte Ellenbogen, hochgezogene Schultern, Ringe weit vom Körper.",
+      "muscles": "Vor allem: Trizeps, Brustmuskel, breiter Rückenmuskel und die Muskeln, die das Schulterblatt führen. Dazu: Rumpf.",
+      "abilities": "Kontrolle der Schulterblätter im Stütz, Halten an einem beweglichen Griff.",
+      "sports": "Klettern, Turnen, Calisthenics.",
+      "transfer": "Praxisorientierte Übung. Ob sie die Leistung verbessert oder Verletzungen vorbeugt, ist in den von uns gelesenen Quellen nicht belegt. Sätze, Haltezeit und Wiederholungen legst du selbst fest.",
+      "source_repo_ids": [],
+      "exercise_id": "EX_BW_129_RINGSTUTZ_HALTEN",
+      "category_id": "BW",
+      "regression_options": [],
+      "progression_options": [],
+      "transfer_default": "GENERAL",
+      "evidence_activation": "REQUIRES_RULE_OR_COACH_TEMPLATE",
+      "movement_patterns": [
+        "ACCESSORY_ISOLATION"
+      ],
+      "equipment_ids": [
+        "eq_rings"
+      ],
+      "technical_complexity": "MODERATE",
+      "coach_gate": "SELF_GUIDED_WITH_CUES",
+      "load_types": [
+        "BODYWEIGHT"
+      ],
+      "allowed_parameters": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional"
+      ],
+      "caution_tags": [
+        "shoulder_load",
+        "elbow_grip_load"
+      ]
+    },
+    {
+      "section": 10,
+      "section_title": "Mobilität & Flexibilität",
+      "name": "Hürden-Schwungbein im Gehen (Lead Leg Walkover)",
+      "raw_name": "Hürden-Schwungbein im Gehen (Lead Leg Walkover)",
+      "execution": "1) Eine niedrige Hürde oder eine Linie am Boden wählen und locker darauf zugehen. 2) Das Knie des Schwungbeins hoch nach vorn führen, den Unterschenkel erst über der Hürde strecken. 3) Den Fuß kurz hinter der Hürde aufsetzen, das andere Bein folgt locker; danach die Seite wechseln. Technikpunkte: Knie zuerst, Becken zeigt nach vorn, ruhiges Tempo. Häufige Fehler: Gestrecktes Bein über die Hürde schwingen, Oberkörper weicht zurück, Bein in den Schmerz ziehen.",
+      "muscles": "Vor allem: Hüftbeuger und Rückseite des Oberschenkels. Dazu: Gesäß des Standbeins und Rumpf.",
+      "abilities": "Aktive Beweglichkeit der Hüfte nach vorn, Ablauf des Schwungbeins.",
+      "sports": "Hürdensprint, Leichtathletik.",
+      "transfer": "Praxisorientierte Übung. Ob sie die Leistung verbessert oder Verletzungen vorbeugt, ist in den von uns gelesenen Quellen nicht belegt. Sätze, Haltezeit und Wiederholungen legst du selbst fest.",
+      "source_repo_ids": [],
+      "exercise_id": "EX_MOB_130_HURDEN_SCHWUNGBEIN",
+      "category_id": "MOB",
+      "regression_options": [],
+      "progression_options": [],
+      "transfer_default": "GENERAL",
+      "evidence_activation": "REQUIRES_RULE_OR_COACH_TEMPLATE",
+      "movement_patterns": [
+        "MOBILITY_ROM"
+      ],
+      "equipment_ids": [
+        "eq_bodyweight"
+      ],
+      "technical_complexity": "LOW",
+      "coach_gate": "SELF_GUIDED_WITH_CUES",
+      "load_types": [
+        "BODYWEIGHT",
+        "DURATION_ROM"
+      ],
+      "allowed_parameters": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "sets_optional",
+        "duration_s_or_reps",
+        "rom_target_optional",
+        "side"
+      ],
+      "caution_tags": [
+        "avoid_forced_rom"
+      ]
+    },
+    {
+      "section": 10,
+      "section_title": "Mobilität & Flexibilität",
+      "name": "Hürden-Nachziehbein im Gehen (Trail Leg Walkover)",
+      "raw_name": "Hürden-Nachziehbein im Gehen (Trail Leg Walkover)",
+      "execution": "1) Seitlich neben einer niedrigen Hürde gehen oder sich daneben an einer Wand abstützen. 2) Das hintere Bein beugen, das Knie zur Seite anheben und mit angezogenem Fuß über die Hürde führen. 3) Das Knie vor den Körper bringen und den Fuß nach vorn aufsetzen; danach die Seite wechseln. Technikpunkte: Knie hoch halten, Becken möglichst ruhig, fließend statt schnell. Häufige Fehler: Knie sinkt vor der Hürde ab, Oberkörper kippt zur Gegenseite, Bein in den Schmerz ziehen.",
+      "muscles": "Vor allem: Abspreizer und Beuger der Hüfte. Dazu: Gesäß des Standbeins und Rumpf.",
+      "abilities": "Aktive Beweglichkeit der Hüfte zur Seite, Ablauf des Nachziehbeins.",
+      "sports": "Hürdensprint, Leichtathletik.",
+      "transfer": "Praxisorientierte Übung. Ob sie die Leistung verbessert oder Verletzungen vorbeugt, ist in den von uns gelesenen Quellen nicht belegt. Sätze, Haltezeit und Wiederholungen legst du selbst fest.",
+      "source_repo_ids": [],
+      "exercise_id": "EX_MOB_131_HURDEN_NACHZIEHBEIN",
+      "category_id": "MOB",
+      "regression_options": [],
+      "progression_options": [],
+      "transfer_default": "GENERAL",
+      "evidence_activation": "REQUIRES_RULE_OR_COACH_TEMPLATE",
+      "movement_patterns": [
+        "MOBILITY_ROM"
+      ],
+      "equipment_ids": [
+        "eq_bodyweight"
+      ],
+      "technical_complexity": "LOW",
+      "coach_gate": "SELF_GUIDED_WITH_CUES",
+      "load_types": [
+        "BODYWEIGHT",
+        "DURATION_ROM"
+      ],
+      "allowed_parameters": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "sets_optional",
+        "duration_s_or_reps",
+        "rom_target_optional",
+        "side"
+      ],
+      "caution_tags": [
+        "avoid_forced_rom"
+      ]
+    },
+    {
+      "section": 10,
+      "section_title": "Mobilität & Flexibilität",
+      "name": "Aktive Arabesque (Bein nach hinten heben und halten)",
+      "raw_name": "Aktive Arabesque (Bein nach hinten heben und halten)",
+      "execution": "1) Aufrecht auf einem Bein stehen, eine Hand an Stange oder Wand. 2) Das andere Bein gestreckt nach hinten anheben, nur so hoch, wie es ohne Schwung geht. 3) Oben kurz halten, langsam senken; danach die Seite wechseln. Technikpunkte: Standbein gestreckt, Rumpf lang, Becken möglichst gerade. Häufige Fehler: Bein mit Schwung hochwerfen, ins Hohlkreuz fallen, Becken weit aufdrehen.",
+      "muscles": "Vor allem: Gesäß, Rückseite des Oberschenkels, Rückenstrecker. Dazu: Standbein und Rumpf.",
+      "abilities": "Aktive Beweglichkeit der Hüfte nach hinten, Gleichgewicht auf einem Bein.",
+      "sports": "Tanz, Ballett, Turnen, Eiskunstlauf.",
+      "transfer": "Praxisorientierte Übung. Ob sie die Leistung verbessert oder Verletzungen vorbeugt, ist in den von uns gelesenen Quellen nicht belegt. Sätze, Haltezeit und Wiederholungen legst du selbst fest.",
+      "source_repo_ids": [],
+      "exercise_id": "EX_MOB_132_AKTIVE_ARABESQUE",
+      "category_id": "MOB",
+      "regression_options": [],
+      "progression_options": [],
+      "transfer_default": "GENERAL",
+      "evidence_activation": "REQUIRES_RULE_OR_COACH_TEMPLATE",
+      "movement_patterns": [
+        "MOBILITY_ROM"
+      ],
+      "equipment_ids": [
+        "eq_bodyweight"
+      ],
+      "technical_complexity": "LOW",
+      "coach_gate": "SELF_GUIDED_WITH_CUES",
+      "load_types": [
+        "BODYWEIGHT",
+        "DURATION_ROM"
+      ],
+      "allowed_parameters": [
+        "sets",
+        "reps_or_time",
+        "rpe",
+        "rir_optional",
+        "rest_s",
+        "added_load_optional",
+        "sets_optional",
+        "duration_s_or_reps",
+        "rom_target_optional",
+        "side"
+      ],
+      "caution_tags": [
+        "avoid_forced_rom",
+        "lumbar_trunk_load"
+      ]
+    }
+  ]
+}
