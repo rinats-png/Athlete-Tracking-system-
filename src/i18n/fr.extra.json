@@ -3527,7 +3527,8 @@
     "adopt": {
       "button": "Adopter comme bloc",
       "hint": "Le bloc commence lundi prochain. Ensuite tu peux modifier les séances ; chaque modification demande une raison.",
-      "toBlock": "Vers le bloc actif"
+      "toBlock": "Vers le bloc actif",
+      "pauses": "Ton plan en cours sera mis en pause. Tu le retrouveras sous « Plans en pause » et pourras le reprendre."
     },
     "openSession": "Séance ouverte : une intention sans dose documentée"
   },

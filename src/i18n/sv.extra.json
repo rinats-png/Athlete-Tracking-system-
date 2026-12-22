@@ -3527,7 +3527,8 @@
     "adopt": {
       "button": "Ta över som block",
       "hint": "Blocket börjar nästa måndag. Därefter kan du ändra pass; varje ändring kräver en anledning.",
-      "toBlock": "Till aktivt block"
+      "toBlock": "Till aktivt block",
+      "pauses": "Din pågående plan pausas. Du hittar den under ”Pausade planer” och kan återuppta den där."
     },
     "openSession": "Öppet pass: avsikt utan belagd dos"
   },

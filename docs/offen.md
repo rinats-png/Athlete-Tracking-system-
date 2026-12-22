@@ -13,8 +13,8 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 
 | Was | Wartet auf |
 |---|---|
-| Abgleich mit der Zweitrecherche fertig: Gruppe A/C/D 35 Tests, Gruppe B 96 von 96 (`docs/forschung/welle2/abgleich-zweitrecherche-*.md`). Zusätzlich möglich nur 2 Tests als eigene Variante zur Orientierung (Illinois, Ruffier-Dickson; Illinois wegen kleiner Gruppen nochmals strittig). Nichts davon eingebaut. Drei Protokollfehler bestätigt | Einbau: Sitzung Referenzen |
-| Referenzdatenbank ([Übersicht](forschung/referenzdb/README.md)): 704 Kraftdreikampf-Gruppen doppelt gerechnet und unabhängig nachgerechnet (KI, keine Fachprüfung), noch nicht in der App. Rohdaten nur in flüchtigen Cloud-Containern, per `scripts/referenzdb/laden.py` neu ladbar, läuft monatlich mit. Dauerhafter privater Ablageort? | Einbau: Sitzung Referenzen; Ablageort: Betreiber |
+| Abgleich mit der Zweitrecherche fertig: Gruppe A/C/D 35 Tests, Gruppe B 96 von 96 (`docs/forschung/welle2/abgleich-zweitrecherche-*.md`). Illinois und Ruffier-Dickson bleiben mit den neuen Quellen nur persönlich vergleichbar (unter 30 Personen je Gruppe, entschieden). Nichts davon eingebaut. Drei Protokollfehler bestätigt | Einbau: Sitzung Referenzen |
+| Referenzdatenbank ([Übersicht](forschung/referenzdb/README.md)): 801 Kraftdreikampf-Gruppen (704 ab 120 Personen, 97 kleinere als Median oder Orientierungswert) doppelt gerechnet und unabhängig nachgerechnet (KI, keine Fachprüfung), noch nicht in der App. Rohdaten nur in flüchtigen Cloud-Containern, per `scripts/referenzdb/laden.py` neu ladbar, läuft monatlich mit. Dauerhafter privater Ablageort? | Einbau: Sitzung Referenzen; Ablageort: Betreiber |
 | Sprintdaten Olympiatoppen: Das Archiv nennt CC0, der Artikel sagt, die Daten gehörten dem Verband und seien nicht weiterzugeben. Werte zurückgehalten, im aktuellen Stand gelöscht. In der öffentlichen Historie eines Arbeitszweigs stehen noch zusammengefasste Sprintwerte und zwei Personenkennungen aus Forschungsdaten (ohne Namen). Entfernen ginge nur durch Umschreiben der Historie oder Löschen des Zweigs | Betreiber |
 | Kraftdreikampf (OpenPowerlifting): Das Projekt gibt die Daten gemeinfrei, sammelt sie aber von Verbänden, deren Rechte nicht geprüft sind. Betrifft auch die schon eingebauten Werte aus van den Hoek 2024 | rechtliche Prüfung |
 | Schwimmen und HYROX: **entschieden**, vorerst keine Nutzung der ungeklärten Tabellen. Offen: freie Alternativen suchen, Lizenzanfragen versandfertig vorbereiten (nicht versenden) | Sitzung Leistungsdaten |
@@ -27,7 +27,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Wiedereinstieg nach Verletzung: 8 Wege nur teilweise belegt, Kreuzband-Karte falsch; nur Entwurf, keine Oberfläche. Speicherort, Einwilligung, Sichtbarkeit und rechtliche Einordnung offen | Betreiber, Fachperson |
 | Kampfzeiten der Verbände: starten neutral mit 3×3:00, weil die Seiten das Auslesen untersagen oder ungeprüft sind. Von Hand nachtragen? | Betreiber |
 | Neuer Trainingsplan: pausiert heute sofort den laufenden (auf dem Trainingszweig jetzt mit Hinweis). Oder erst ab dem Startdatum des neuen? | Betreiber |
-| `cloud/r-daten-leistung` löschen: **genehmigt**, erst nach geprüfter Sicherung aller zulässigen Änderungen; danach prüfen, was öffentlich erreichbar bleibt | Koordination |
+| `cloud/r-daten-leistung`: Löschung genehmigt, Sicherung zweifach geprüft ([SICHERUNG.md](forschung/referenzdb/SICHERUNG.md)). Die Cloud-Umgebung darf Zweige nicht löschen (Zugriff verweigert), deshalb von Hand auf GitHub. Danach bleiben Inhalte über Prüfsummen und in älteren Ständen anderer Arbeitszweige erreichbar; Einzelheiten nur im Chat | **Betreiber, eine Minute** |
 | Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
 | Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
 | Messfehler aller 160 Tests geprüft (`docs/forschung/messfehler/`): 9 Werte für 7 Tests könnten ein Urteil vor der 5. Messung tragen, nur mit Auflagen; für 77 Tests keine passende Quelle. Vorher muss die App das Messverfahren beim Messfehler prüfen | Sitzung Korrekturen, dann Einbau |
@@ -43,7 +43,31 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | HYROX: Die Nutzungsbedingungen des Veranstalters untersagen laut KI-Lesung die Nutzung in KI-Systemen. Das Regelwerk 26/27 war am 22.12. zuvor kurz geladen; Kopien sind gelöscht, im Repository steht nichts daraus, weitere Abrufe sind untersagt. Zu klären: Regelwerkbezüge in App und Dossiers behalten? Werte aus frei lizenzierten Artikeln nutzen, deren Daten aus den offiziellen Ranglisten stammen? Bis dahin kein Einbau | Betreiber, rechtliche Prüfung |
 | Gruppe B: `run_2_mile` (Armee 1988) ohne ausdrücklichen Lizenzhinweis; Marathon-Finisher bleibt ausgeschlossen; Rechte an Judogi-Tabellen | Betreiber |
 | Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche. Vorschlag: [VORSCHLAG-ATHLETENEINLADUNG.md](sprint/VORSCHLAG-ATHLETENEINLADUNG.md) | Betreiber (berührt Nutzerdaten und RLS) |
-| Firefox und WebKit für die Abnahme in die Cloud-Umgebung aufnehmen | Betreiber |
+| Firefox und WebKit: laufen über GitHub (`.github/workflows/browser-abnahme.yml`, Zweig `cloud/browserlauf`), erstes Ergebnis steht aus. Echter Bildschirmleser und echtes Telefon fehlen weiter | Cloud, danach Betreiber (Gerät) |
+| Das Security Gate auf GitHub wird auf den Arbeitszweigen nicht fertig: Alle Browserfälle brauchen über zwei Stunden, erlaubt sind 30 Minuten. Letzter ganz grüner Lauf am 07.12. auf einem Designzweig. Typen, Zugriffsregeln, Schwachstellen und Geheimnissuche laufen vorher und greifen. Aufteilung in Arbeit | Cloud (Regression) |
+| Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
+| Einladung: `athlete_invitations` verlangt eine E-Mail-Adresse und erlaubt Trainern direktes Schreiben; vor dem Bau über eine neue Migration lösen (Kriterien E1–E16 in `docs/sprint/ABNAHMEKRITERIEN-NEU.md`) | Cloud, nach Abnahme des Abgleichs |
+## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-verzeichnis`)
+
+Zehn weitere offene Datensätze (Ausdauer, Sprung, Sprint, Wurf, Unterarmstütz) sind doppelt gerechnet und durch KI unabhängig geprüft. Daraus wird **keine** Gruppe übergeben; Gründe in `docs/forschung/referenzdb/PRUEFUNG.md` §5 und §6.
+
+| Offen | Wartet auf |
+|---|---|
+| Autoren anfragen? 1,5-Meilen-Lauf (USA): Strecke, Zeitmessung, Laufregel. 20-m-Shuttle-Run (Barcelona): Zählweise der Stufen. CMJ Schottland: Messverfahren der Saison 2005/06 | Entscheidung des Nutzers |
+| Altersklassen U11 bis U17 kennt KYDON nicht; Vergleiche mit Vereinsdaten sind deshalb nicht zuzuordnen. Stichtagsregel ergänzen? | Entscheidung des Nutzers |
+| Medizinballwurf im Sitzen: Nullpunkt der Messung festlegen. Modifizierter Liegestütz: Haltung, Tiefe und Takt festlegen. Vorher kein Fremdvergleich | Sitzung Referenzen |
+| Rechte für Gewichtheben (OpenWeightlifting) und US-Marathons einholen? Ohne Erlaubnis bleiben beide ausgeschlossen | Entscheidung des Nutzers |
+| OpenPowerlifting ist vom Projekt gemeinfrei gegeben, aber bei Verbänden gesammelt; deren Rechte sind nicht geprüft. Betrifft auch van den Hoek 2024 | Entscheidung des Nutzers |
+| Gewichtheben nach Gillen 2024 und 2025 (Artikel CC BY, Lasten von der Ergebnisseite des Weltverbands): gleiche Rechtefrage wie beim Schwimmen, gleich entscheiden | Entscheidung des Nutzers |
+| Dublin-Stufentests und Marathon 2000–2019: Rechte nur durch Rückfrage bei den Urhebern zu klären. Schweizer Läufe 1999–2019: Rechte der Zeitmessfirmen offen | Entscheidung des Nutzers |
+| NHANES, NNYFS (Griffkraft, Unterarmstütz, geschätzte VO2max) und Canada Fitness Survey 1981: Nutzung bedeutet Zustimmung zu einer Nutzungsvereinbarung. Nichts gerechnet, geladene Dateien gelöscht | Entscheidung des Nutzers |
+| KiGGS/DEGS Laktat Rad (OSF u8h9b): beste gefundene Quelle für Laktatschwellen, aber ohne Lizenz; bräuchte eine Anfrage | Entscheidung des Nutzers |
+| Concept2, World Aquatics, World Athletics: gesperrt ohne schriftliche Zustimmung | Entscheidung des Nutzers |
+| Sieben Lizenz- und Auskunftsanfragen (Schwimmen, HYROX, drei Datensätze) sind entworfen, nichts versendet: [anfragen-leistung.md](forschung/anfragen-leistung.md) | Freigabe des Nutzers |
+| Mendeley- und Dryad-Datensätze, die sich nur im Browser laden lassen (Verzeichnis, «nicht erreichbar») | Mensch lädt von Hand |
+| Eigene Varianten nötig: Shuttle-Run in FitnessGram-Fassung, Yo-Yo IR1 für Kinder über 16 m | Entscheidung des Nutzers |
+| Pflichtfeld Bahnlänge bei `swim_50m`, `swim_100m`, `swim_400m`; Mittelwert aus drei Sprüngen beim CMJ; Eingabeschritt 0,5 beim Shuttle-Run | Sitzung Referenzen |
+
 ## Stand Sitzung Training — Abnahmemängel A10
 
 A10-1 bis A10-8 behoben (`cloud/s-training-nachbesserung`, Prüffälle `tests/a10Maengel.spec.ts`). Die erwarteten Fehlschläge zu A10-1 bis A10-8 in `tests/abnahme-training.spec.ts` sind zu entfernen.
@@ -69,17 +93,36 @@ Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Fre
 
 | Offen | Wartet auf |
 |---|---|
-| Sprintwerte mit ungeklärten Rechten stehen noch in der Historie von `cloud/r-daten-leistung` (Commit `49ebd65`). Vor einem Merge klären, wie sie draussen bleiben | Entscheidung des Nutzers |
-| BJJ (44) und Ringen (49): zusammengerechnet und geprüft, liegen unter `wartend/`. Zeigen, mit Kennzeichnung? | Entscheidung des Nutzers |
+| BJJ (44) darf als Orientierungswert mit Kennzeichnung erscheinen. Ringen (49) nicht zusammenlegen: Medaille und keine Medaille sind verschiedene Niveaus | Datensitzung Bewegung, Sitzung Referenzen |
 | Boxen Mexiko (183): Alter ergänzen (Median 15 Jahre) und Auswahlsatz berichtigen, vor einer Anzeige; kleine Angaben bei Fechten und Karate | Datensitzung Bewegung |
 | Griffkraft Taiwan ab 55 Jahren: Kilogramm ist nicht belegbar. Autorenanfrage erlauben? | Entscheidung des Nutzers |
-| Softwarelizenz und Datenlizenz in beiden Verzeichnissen trennen (Vorschlag in `GEGENPRUEFUNG.md`); betrifft sechs Copyleft-Einträge der Leistung | Koordination, dann beide Datensitzungen |
+| Softwarelizenz und Datenlizenz in beiden Verzeichnissen trennen (Vorschlag in `GEGENPRUEFUNG.md`); die sechs Copyleft-Einträge der Leistung stehen inzwischen auf «ausgeschlossen» | Koordination, dann beide Datensitzungen |
 | Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
+
+## Stand 22.12. — Prüfung der 57 Übungsvorschläge (Zweig `cloud/s-wissenschaft-ad`)
+
+Ergebnis in `docs/forschung/referenzdb/UEBUNGEN-PRUEFUNG.md` (KI-Prüfung, keine Freigabe): 15 als Entwurf, 36 nach Änderung, 6 nicht übernehmen.
+
+| Offen | Wartet auf |
+|---|---|
+| Quellen ersetzen oder nachtragen, zwei Texte neu schreiben (Uchi-komi mit Band, Hüft-Flugzeug), vier umformulieren | Datensitzung Bewegung |
+| Warnhinweise für Nacken, Partnerkontakt, Sturz und Höhe fehlen in der App; Aufsicht und Alter haben kein Feld; Hinweis Schwangerschaft | Sitzung mit App-Code, danach Übersetzung |
+| Würfe, Fallschule, Granby-Rolle, Kopfgeschirr: erst nach Prüfung durch eine Fachperson | Entscheidung des Nutzers, Fachperson |
+
+## Stand 22.12. — Fehlerliste zum Forschungspaket (Zweig `cloud/s-wissenschaft-ad`)
+
+Ergebnis in `docs/forschung/welle2/PAKETFEHLER.md` (KI-Prüfung am Original): 56 Beanstandungen, davon 53 verschiedene. 6 falsche Angaben,
+39 Auslassungen, 2 tote Adressen, 6 eigene Beanstandungen zurückgenommen. 4 sind schwer und doppelt bestätigt.
+
+| Offen | Wartet auf |
+|---|---|
+| `bear_complex`: Runden und Wiederholungen in die Anleitung aufnehmen, heute nennt sie nur die Abfolge | Sitzung mit App-Code, danach Übersetzung |
+| Dateinamen des Pakets standen in den Abgleichen A und B. Im aktuellen Stand entfernt, in der öffentlichen Historie bleiben sie | Betreiber: hinnehmen (keine Historie umschreiben) |
 
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
 
 Ergebnis in `docs/forschung/welle2/abgleich-zweitrecherche-a.md` (35 Tests, KI-Lesung, kein Einbau). Kein Test wird sicher
-zusätzlich auswertbar: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzend) sind zurückgestellt, weil alle Gruppen unter 30 Personen haben.
+zusätzlich auswertbar: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzend) bleiben nur persönlich vergleichbar, weil alle Gruppen unter 30 Personen haben (entschieden).
 
 | Offen | Wartet auf |
 |---|---|

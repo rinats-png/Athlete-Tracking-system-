@@ -46,6 +46,12 @@ export interface ActiveWorkout {
    */
   plannedMin?: number
   /**
+   * Wessen Einheit das ist (Trainer mit mehreren Athleten): nur dieser Athlet
+   * setzt sie fort, und gesichert wird sie bei ihm. Fehlt bei älteren
+   * Zwischenständen: dann gilt der gerade gewählte Athlet.
+   */
+  athleteId?: string
+  /**
    * Die Plan-Einheit, aus der Lauf oder Rundenuhr gestartet wurden (gemischte
    * Einheit): sie ruht hier mit ihren Sätzen und kommt beim Speichern oder
    * Verwerfen zurück. Ihre Laufzeit zählt weiter. Nie tiefer als eine Stufe.
@@ -104,6 +110,7 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     data: o.data ?? null,
     ...(num(o.lastActiveAt) ? { lastActiveAt: o.lastActiveAt } : {}),
     ...(validPlannedMin(o.plannedMin) ? { plannedMin: o.plannedMin } : {}),
+    ...(typeof o.athleteId === 'string' && o.athleteId ? { athleteId: o.athleteId.slice(0, 80) } : {}),
     ...parentOf(o.parent),
   }
 }
@@ -117,8 +124,8 @@ function parentOf(raw: unknown): { parent?: ActiveWorkout } {
 /** Geplante Dauer in Minuten, 1..24 h. */
 export const validPlannedMin = (v: unknown): v is number => num(v) && v >= 1 && v <= MAX_PLANNED_MIN
 
-export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown; plannedMin?: number | null }): ActiveWorkout {
-  return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null, lastActiveAt: input.now, ...(validPlannedMin(input.plannedMin) ? { plannedMin: input.plannedMin } : {}) }
+export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown; plannedMin?: number | null; athleteId?: string }): ActiveWorkout {
+  return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null, lastActiveAt: input.now, ...(validPlannedMin(input.plannedMin) ? { plannedMin: input.plannedMin } : {}), ...(input.athleteId ? { athleteId: input.athleteId } : {}) }
 }
 
 /** Aktivität vermerken (nie rückwärts). */

@@ -3527,7 +3527,8 @@
     "adopt": {
       "button": "Adopt as block",
       "hint": "The block starts next Monday. After that you can change sessions; every change needs a reason.",
-      "toBlock": "To the active block"
+      "toBlock": "To the active block",
+      "pauses": "Your current plan will be paused. You will find it under “Paused plans” and can resume it there."
     },
     "openSession": "Open session: intent without a sourced dose"
   },
