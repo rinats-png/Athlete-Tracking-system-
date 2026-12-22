@@ -134,17 +134,17 @@ Nordic Curl (43) bleibt trotz zweier Metaanalysen bei «untersucht», weil eine 
 
 ## Falsche oder ungenaue Angaben im Code
 
-| Stelle | Befund | Vorschlag |
-|---|---|---|
-| `tabata`, `basis: 'start'`, `source: null` | Der Zusatz «nicht aus einer Studie» ist falsch. Die Trainingsstudie von 1996 hatte 7–8 Runden. | `basis: 'seen'`, Quelle Tabata 1996, `evidence: 'LOW'` |
-| `sit_30_240`, Hazell 2014 | Der Link ist richtig: Die Studie prüft genau 4 × 30 s mit 4 min. Sie misst aber keine Trainingswirkung. Auch der Bericht hat recht, Hazell 2010 ist die Trainingsstudie. | Hazell 2010 ergänzen oder tauschen |
-| `evidence: 'LOW'` bei `steady_60_60`, `sit_30_240`, `sprints_30m` | Das Feld meint laut Kommentar die Evidenz für eine Trainingswirkung. Mao, Hazell 2014 und Thurlow 2023 messen nur die Sofortreaktion. | `NONE`, oder eine Trainingsstudie als Quelle |
-| `blocks_30_15`, `source: null` | Der Text nennt Studien, ohne sie zu verlinken. | Rønnestad 2020 als reinen Verweis verlinken |
-| `gvt_10x10`, `volume_5x10` | Verlinkt ist nur Amirthalingam; die Pause steht nur bei Hackett. | Hackett 2018 ergänzen |
-| Satzformen, Zusatz «Aufteilung ist unser Startwert» | Stimmt nicht für 10 × 10 und 5 × 10. | Text unten |
-| `vo2_4x4` in `trainingRules.ts`, `strength: 'HIGH'` | Einzige Quelle ist Helgerud 2007; dieselbe Quelle steht bei der Uhr mit `LOW`. | angleichen, bei einer Einzelstudie nicht `HIGH` |
-| Übungstext Nordic Curl, «evidenzstärkste Einzelübung» | Die widersprechende Neuauswertung fehlt. | Satz streichen oder Widerspruch nennen |
-| `PRUEFUNG-METHODEN-2.md`, Nr. 23 | «8 Runden sind nicht die Studienform» gilt nur für 1997. | Hinweis auf 1996 ergänzen |
+| Stelle | Befund | Vorschlag | Stand |
+|---|---|---|---|
+| `tabata`, `basis: 'start'`, `source: null` | Der Zusatz «nicht aus einer Studie» ist falsch. Die Trainingsstudie von 1996 hatte 7–8 Runden. | `basis: 'seen'`, Quelle Tabata 1996, `evidence: 'LOW'` | behoben |
+| `sit_30_240`, Hazell 2014 | Der Link ist richtig: Die Studie prüft genau 4 × 30 s mit 4 min. Sie misst aber keine Trainingswirkung. Auch der Bericht hat recht, Hazell 2010 ist die Trainingsstudie. | Hazell 2010 ergänzen oder tauschen | behoben (beide Studien) |
+| `evidence: 'LOW'` bei `steady_60_60`, `sit_30_240`, `sprints_30m` | Das Feld meint laut Kommentar die Evidenz für eine Trainingswirkung. Mao, Hazell 2014 und Thurlow 2023 messen nur die Sofortreaktion. | `NONE`, oder eine Trainingsstudie als Quelle | behoben (`NONE`) |
+| `blocks_30_15`, `source: null` | Der Text nennt Studien, ohne sie zu verlinken. | Rønnestad 2020 als reinen Verweis verlinken | behoben |
+| `gvt_10x10`, `volume_5x10` | Verlinkt ist nur Amirthalingam; die Pause steht nur bei Hackett. | Hackett 2018 ergänzen | behoben |
+| Satzformen, Zusatz «Aufteilung ist unser Startwert» | Stimmt nicht für 10 × 10 und 5 × 10. | Text unten | behoben |
+| `vo2_4x4` in `trainingRules.ts`, `strength: 'HIGH'` | Einzige Quelle ist Helgerud 2007; dieselbe Quelle steht bei der Uhr mit `LOW`. | angleichen, bei einer Einzelstudie nicht `HIGH` | behoben (`LOW`) |
+| Übungstext Nordic Curl, «evidenzstärkste Einzelübung» | Die widersprechende Neuauswertung fehlt. | Satz streichen oder Widerspruch nennen | hier nicht geändert (Übungstexte sind ein eigener Auftrag) |
+| `PRUEFUNG-METHODEN-2.md`, Nr. 23 | «8 Runden sind nicht die Studienform» gilt nur für 1997. | Hinweis auf 1996 ergänzen | offen |
 
 ## Texte für die Oberfläche
 
@@ -153,7 +153,7 @@ Nordic Curl (43) bleibt trotz zweier Metaanalysen bei «untersucht», weil eine 
 - `workout.clock.about`: `steady_60_60`, `max_60_60`, `four_by_four`, `sit_30_240`, `blocks_30_15`, `sprints_30m`, `for_time`, `run_station`, `ladder`, `box_bursts`, `kick_bursts`, `boxing_olympic`, `boxing`, `mma`, `grappling`, `own` (Ringen, Judo, BJJ, Taekwondo, Karate, Muay Thai), `timer` (Runden, EMOM, AMRAP, Intervalle), `start`.
 - `setlog.format.about`: `cluster`, `rest_pause`, `drop_sets`, `pyramid`, `reverse_pyramid`, dazu `own`.
 
-**Ändern oder ergänzen** (nur Deutsch, die übrigen sieben Sprachen fehlen noch):
+**Geändert oder ergänzt** (eingebaut in allen acht Sprachen; massgebend ist `src/i18n`). Ausserhalb der Vorschau schlagen Reduktionssätze keine Last vor, dafür gibt es `format.about.drop_sets_own`:
 
 | Stelle | Neu |
 |---|---|
