@@ -194,7 +194,7 @@ function pruefeAngaben(e: ReferenzEintrag, melde: (text: string) => void): void 
   const eigen = e.herkunft?.fundweise === 'eigene_auswertung'
   if (e.nutzung.art === 'gemeinfrei' && !eigen && !e.quelle.url) melde('gemeinfreie Veröffentlichung ohne Adresse')
   if (eigen && e.nutzung.art === 'cc_by' && !e.quelle.doi) melde('eigene Auswertung unter CC BY ohne DOI des Datensatzes')
-  if (eigen && !/KYDON/.test(e.verfahren.protokollhinweis ?? '')) melde('eigene Auswertung, aber der Hinweis nennt sie nicht')
+  if (eigen && !/KYDON[^.]*(gerechnet|ausgewertet)|(gerechnet|ausgewertet)[^.]*KYDON/.test(e.verfahren.protokollhinweis ?? '')) melde('eigene Auswertung, aber der Hinweis nennt sie nicht')
   if (eigen && e.n === null) melde('eigene Auswertung ohne Personenzahl')
   // Die Auswahl rechnet mit dem Alter am Messtag; nach Jahrgang gruppierte Werte passten bis zu ein Jahr daneben.
   if (e.herkunft?.altersregel === 'jahrgang') melde('Altersregel Jahrgang kann die Auswahl noch nicht')

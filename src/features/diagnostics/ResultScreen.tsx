@@ -215,7 +215,7 @@ export function ResultScreen() {
               // «34,2 ± 2,8» und niemand wüsste, was womit verglichen wird.
               valueLabel={
                 rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null
-                  ? `${formatNumber(value(rating.metricKey)!, locale, Math.abs(value(rating.metricKey)!) < 10 ? 2 : 1)} (${t(`metrics.${rating.metricKey}`)})`
+                  ? `${formatReferenceValue({ testSlug: result.testSlug, metricKey: rating.metricKey }, value(rating.metricKey)!, locale)} (${t(`metrics.${rating.metricKey}`)})`
                   : formatResultValue(result, locale)
               }
             />
