@@ -401,6 +401,59 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     expect(eins.workouts).toHaveLength(1)
     expect(z.workouts).toHaveLength(0)
   })
+
+  // Funde der Gegenprüfung
+  const KEY = 'kydon.workout.active.v1'
+
+  test('vergessen mit fremder ruhender Einheit: jeder bekommt seine Sätze', async ({ page }) => {
+    await zweiMitDemselbenPlan(page)
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('setlog-tick-0-0').click()
+    await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+    await page.evaluate((key) => {
+      const eins = JSON.parse(localStorage.getItem(key)!)
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const zweiId = data.athletes.find((a: { name: string }) => a.name === 'Athlet Zwei').id
+      const satz = { ...eins.data.sets[0], weightKg: 55 }
+      localStorage.setItem(key, JSON.stringify({ ...eins, athleteId: zweiId, data: { sets: [satz] }, parent: eins }))
+    }, KEY)
+    await page.clock.setSystemTime(new Date(`${START}T12:00:00+01:00`))
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(async () => { const d = await zwei(page); return [d.eins.workouts.length, d.zwei.workouts.length] }).toEqual([1, 1])
+  })
+
+  test('vergessen mit unbekannter Kennung: die Sätze gehen beim gewählten Athleten nicht verloren', async ({ page }) => {
+    await zweiMitDemselbenPlan(page)
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('setlog-tick-0-0').click()
+    await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+    await page.evaluate((key) => {
+      localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), athleteId: 'gibt-es-nicht' }))
+    }, KEY)
+    await page.clock.setSystemTime(new Date(`${START}T12:00:00+01:00`))
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(async () => { const d = await zwei(page); return d.eins.workouts.length + d.zwei.workouts.length }).toBe(1)
+  })
+
+  test('neuer Block während der Einheit: «Zurück» führt wieder zu den abgehakten Sätzen', async ({ page }) => {
+    await zweiMitDemselbenPlan(page)
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('setlog-tick-0-0').click()
+    await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).data.sets.length, KEY)).toBe(1)
+    const path = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).path as string, KEY)
+    await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+    // Wie nach der Übernahme eines neuen Plans (putBlock): der alte ist pausiert, der neue hat andere Einheiten.
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const a = data.athletes.find((x: { id: string }) => x.id === data.activeAthleteId)
+      const alt = a.trainingBlocks.find((b: { status: string }) => b.status === 'active')
+      alt.status = 'paused'
+      a.trainingBlocks.push({ ...alt, id: 'neu', status: 'active', sessions: alt.sessions.map((s: { id: string }) => ({ ...s, id: `neu-${s.id}` })) })
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    })
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
+  })
 })
 
 test.describe('Weit nach Blockende', () => {

@@ -21,16 +21,23 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
   await loadExtra()
   const now = new Date()
   // Ruht darunter eine Plan-Einheit, trägt sie die Sätze: ein Eintrag bis zur letzten Aktivität.
-  const unit = cur.parent ? { ...cur.parent, lastActiveAt: lastActivity(cur) } : cur
-  const entry = forgottenWorkout(unit, {
-    id: newId(),
-    now: now.toISOString(),
-    newId,
-    legacyOf: catalogKeyOf,
-    note: i18n.t('workout.forgotten.note'),
-    notePlanned: i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
-  })
-  if (entry) saveWorkout(entry, { rpeNotRecorded: true, origin: cur, athleteId: cur.athleteId })
+  // Gehört sie jemand anderem (Trainer), werden beide getrennt gesichert.
+  const fremd = cur.parent?.athleteId != null && cur.athleteId != null && cur.parent.athleteId !== cur.athleteId
+  const units: ActiveWorkout[] = fremd ? [cur.parent!, { ...cur, parent: undefined }] : [cur.parent ? { ...cur.parent, lastActiveAt: lastActivity(cur) } : cur]
+  let notice: Parameters<typeof writeAutoSaved>[0] | null = null
+  for (const unit of units) {
+    const entry = forgottenWorkout(unit, {
+      id: newId(),
+      now: now.toISOString(),
+      newId,
+      legacyOf: catalogKeyOf,
+      note: i18n.t('workout.forgotten.note'),
+      notePlanned: i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
+    })
+    if (!entry) continue
+    saveWorkout(entry, { rpeNotRecorded: true, origin: unit, athleteId: unit.athleteId ?? cur.athleteId })
+    notice ??= { title: unit.title, minutes: entry.durationMin ?? 0, sets: setsOf(unit.data).length, planned: forgottenAssumedPlanned(unit, now.getTime()) }
+  }
   writeActiveWorkout(null)
-  if (entry) writeAutoSaved({ title: unit.title, minutes: entry.durationMin ?? 0, sets: setsOf(unit.data).length, planned: forgottenAssumedPlanned(unit, now.getTime()) })
+  if (notice) writeAutoSaved(notice)
 }
