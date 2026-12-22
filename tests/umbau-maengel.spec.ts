@@ -1,7 +1,20 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { REFERENCE_VERSION } from '../src/data/referenceModel'
+import { REFERENCES, WITHHELD_REFERENCES } from '../src/data/references'
 import { getTest } from '../src/data/testCatalog'
-import { isDay, validateTestInput, valueIssues } from '../src/domain/validation'
+import { changeReport } from '../src/domain/change'
 import { kioskResult } from '../src/domain/kiosk'
+import { gapKey, meaningLines, reclassification } from '../src/domain/meaning'
+import { nextTests, type NextTestInput } from '../src/domain/nextTest'
+import type { Rating } from '../src/domain/rating'
+import { ruleIdOf } from '../src/domain/referenceSelection'
+import { referencesForTest } from '../src/domain/testModel'
+import { isDay, validateTestInput, valueIssues } from '../src/domain/validation'
+import { withheldGap } from '../src/features/tests/preparation'
+import { formatDuration, formatMeasurement, formatNumber } from '../src/lib/format'
+import { deriveMetrics, primaryValue } from '../src/lib/metrics/derive'
+import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
 
 /** Mängel der unabhängigen Abnahme vom 22.12.2026, je Mangel ein Regressionsfall. Fiktive Daten. */
@@ -110,4 +123,152 @@ test.describe('M11: unmögliche Werte', () => {
     await form.locator('button[type="submit"]').click()
     await expect.poll(() => valuesOf(page, 0)).toEqual([41])
   })
+})
+
+const result = (slug: string, values: Record<string, number>, over: Partial<StoredResult> = {}): StoredResult => {
+  const definition = getTest(slug)!
+  const metrics = deriveMetrics(definition, values, { bodyWeightKg: 75, ageYears: 28, sex: 'male' })
+  const at = over.performedAt ?? '2026-05-01T09:00:00.000Z'
+  return {
+    id: `${slug}-${at.slice(0, 10)}`, testSlug: slug, performedAt: at, values, metrics,
+    score: primaryValue(definition, values, metrics), bodyWeightKg: 75, ageYears: 28, sex: 'male',
+    assessmentId: null, attempts: [], attemptSelection: null,
+    protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+    photo: null, createdAt: at, ...over,
+  } as StoredResult
+}
+const nextInput = (over: Partial<NextTestInput> = {}): NextTestInput => ({
+  disciplineId: null, additionalDisciplineIds: [], goalKey: null, sex: 'male', birthDate: '1998-01-01', reminderIntervalDays: {}, results: [], ...over,
+})
+/** Nachgestellte Gruppe: unabhängig davon, welche Referenzen gerade freigegeben sind. */
+const ratingOn = (slug: string, metricKey: string, percentile: number, method: 'mean_sd' | 'percentiles'): Rating =>
+  ({
+    level: 'good', basis: 'percentile', alternatives: [], gap: null, metricKey,
+    comparison: { entry: { testSlug: slug, metricKey, method, cohort: 'athlete', cohortLabel: { de: 'Gruppe', en: 'Group' } }, percentile },
+  }) as unknown as Rating
+const linesOf = (r: StoredResult, rating: Rating, results = [r], locale: 'de' | 'en' = 'de') =>
+  meaningLines({ result: r, rating, results, locale, nextInput: nextInput({ results }) })
+
+async function seed(page: Page, results: StoredResult[], locale = 'de') {
+  await openGuest(page)
+  await page.evaluate(({ list, lang }) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1998-01-01' })
+    store.athletes[0].results = list
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    localStorage.setItem('kydon.locale', lang)
+  }, { list: results, lang: locale })
+}
+const open = async (page: Page, r: StoredResult) => {
+  await page.goto(`/ergebnis/${r.id}`, { waitUntil: 'domcontentloaded' })
+  await page.getByTestId('result-actions').waitFor()
+}
+const LOCALES = ['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb']
+const extra = (locale: string) => JSON.parse(readFileSync(`src/i18n/${locale}.extra.json`, 'utf8'))
+
+test('M3: ohne Stufe steht der wahre Grund, «keine Vergleichsgruppe» nur, wenn keine hinterlegt ist', () => {
+  const grip = result('grip_strength', { gripKg: 40 })
+  const none: Rating = { level: null, basis: 'none', comparison: null, alternatives: [], gap: 'orientation_only', metricKey: 'gripKg' }
+  expect(linesOf(grip, none)[0]).toMatchObject({ key: 'noLevel', fullKey: 'rating.gap.orientation_only' })
+  expect(linesOf(grip, { ...none, gap: 'comparison_locked' })[0].fullKey).toBe('rating.gap.comparison_locked')
+  // Für Griffkraft sind Gruppen hinterlegt: passt keine, heisst es nicht «es gibt keine».
+  expect(gapKey('grip_strength', 'no_reference')).toBe('prep.selfNoMatch')
+  expect(linesOf(result('rope_climb', { reps: 4, ropeHeightM: 5 }), { ...none, gap: 'no_reference' })[0]).toEqual({ key: 'noReference' })
+})
+
+test('M4: bei Zeiten liegen die Schwächeren über dem eigenen Wert, in 8 Sprachen', () => {
+  const sprint = result('sprint_10m', { durationSeconds: 1.95 })
+  expect(linesOf(sprint, ratingOn('sprint_10m', 'durationSeconds', 63, 'mean_sd'))[0]).toMatchObject({ key: 'percentileModelLower', params: { above: 63, below: 37 } })
+  expect(linesOf(sprint, ratingOn('sprint_10m', 'durationSeconds', 63, 'percentiles'))[0].key).toBe('percentileLower')
+  expect(linesOf(result('grip_strength', { gripKg: 40 }), ratingOn('grip_strength', 'gripKg', 63, 'percentiles'))[0]).toMatchObject({ key: 'percentile', params: { below: 63, above: 37 } })
+  for (const locale of LOCALES) {
+    for (const key of ['percentileLower', 'percentileModelLower']) {
+      const text: string = extra(locale).meaning[key]
+      expect(text.indexOf('{{above}}'), `${locale}.${key}`).toBeGreaterThan(0)
+      expect(text.indexOf('{{below}}'), `${locale}.${key}`).toBeGreaterThan(text.indexOf('{{above}}'))
+    }
+  }
+})
+
+test('M5: Messstreuung ist die Schwankung, nicht die Nachweisgrenze; Zahlen im Format der Sprache', async ({ page }) => {
+  const series = [50, 51, 50, 51].map((gripKg, i) => result('grip_strength', { gripKg }, { performedAt: `2026-0${i + 1}-05T09:00:00.000Z` }))
+  const last = result('grip_strength', { gripKg: 51.5 })
+  const all = [...series, last]
+  const change = changeReport(all, last)
+  const { params } = linesOf(last, ratingOn('grip_strength', 'gripKg', 50, 'percentiles'), all)[1]
+  expect(params).toMatchObject({ error: formatNumber(change.typicalErrorPercent, 'de', 1), detectable: formatNumber(change.detectablePercent, 'de', 1) })
+  expect(params!.error).not.toBe(params!.detectable)
+  for (const locale of LOCALES) for (const key of ['changeNoise', 'changeBetter', 'changeWorse']) expect(extra(locale).meaning[key], locale).toMatch(/\{\{error\}\}.*\{\{detectable\}\}/)
+  await seed(page, all)
+  await open(page, last)
+  await expect(page.getByText(`Deine Messstreuung liegt bei ${params!.error} %`)).toBeVisible()
+})
+
+test('M6: Sprintzeiten tragen Hundertstel, gerundet wird vor dem Zerlegen', async ({ page }) => {
+  expect(formatMeasurement(1.95, 's', 'de')).toEqual({ value: '1,95', unit: 's' })
+  expect(formatMeasurement(1.95, 's', 'en').value).toBe('1.95')
+  expect(formatMeasurement(45, 's', 'de').value).toBe('45,0')
+  expect(formatMeasurement(1.95 - 1.9, 's', 'de').value).toBe('0,05')
+  expect(formatDuration(119.7)).toBe('2:00')
+  expect(formatDuration(3599.8)).toBe('1:00:00')
+  expect(formatMeasurement(430, 's', 'de')).toEqual({ value: '7:10', unit: '' })
+  const before = result('sprint_10m', { durationSeconds: 1.98 }, { performedAt: '2026-04-01T09:00:00.000Z' })
+  const now = result('sprint_10m', { durationSeconds: 1.95 })
+  await seed(page, [before, now])
+  await open(page, now)
+  await expect(page.locator('p.readout').first()).toHaveText(/^1,95\ss$/)
+  await expect(page.getByTestId('self-comparison')).toContainText(/1,98\ss/)
+  await expect(page.getByTestId('self-comparison')).toContainText(/0,03\ss/)
+})
+
+test('M7: ein Abstand unter der Anzeigegenauigkeit steht nie als «0 schneller» da', () => {
+  const source = readFileSync('src/features/diagnostics/TargetAndShare.tsx', 'utf8')
+  expect(source).toContain("tooSmall ? 'result.targetLineClose'")
+  // 0,05 s sind sichtbar, 0,004 s nicht.
+  expect(formatMeasurement(0.05, 's', 'de').value).toMatch(/[1-9]/)
+  expect(formatMeasurement(0.004, 's', 'de').value).not.toMatch(/[1-9]/)
+  for (const locale of LOCALES) {
+    expect(extra(locale).result.targetLineClose, locale).toContain('{{value}}')
+    expect(extra(locale).result.targetLineClose, locale).not.toContain('{{distance}}')
+  }
+})
+
+test('M8: der Untertitel behauptet weder vier Sätze noch nur eigene Daten', () => {
+  for (const locale of LOCALES) expect(extra(locale).meaning.hint, locale).not.toMatch(/^(Vier|Four|Quatre|Cuatro|Vier|Fire|Fyra)\b/)
+})
+
+test('M9: unbekannte Regel ist zurückgezogen, ein geändertes Profil ist neu berechnet', () => {
+  const r = result('grip_strength', { gripKg: 40 })
+  const known = REFERENCES[0]
+  const context = { sex: null, birthDate: null, disciplineIds: [] }
+  expect(reclassification({ ...r, reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } }, context)).toBe('withdrawn')
+  expect(reclassification({ ...r, testSlug: 'rope_climb', reference: { ruleId: ruleIdOf(known), referenceVersion: REFERENCE_VERSION } }, context)).toBe('recalculated')
+  expect(reclassification(r, context)).toBeNull()
+})
+
+test('M10: ohne Geburtsdatum gilt keine altersgebundene Referenz als passend', () => {
+  const bounded = (slug: string) => referencesForTest(getTest(slug)!).every((e) => e.ageMin > 0 || e.ageMax < 120)
+  const asOf = new Date('2026-05-01T12:00:00Z')
+  const withAge = nextTests(nextInput(), asOf).filter((s) => s.reasons.includes('reference') && bounded(s.slug))
+  expect(withAge.length).toBeGreaterThan(0)
+  const without = nextTests(nextInput({ birthDate: null }), asOf).filter((s) => s.reasons.includes('reference') && bounded(s.slug))
+  expect(without.map((s) => s.slug)).toEqual([])
+})
+
+test('M12: das Fotodatum folgt der App-Sprache', async ({ page }) => {
+  const dataUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
+  const r = result('grip_strength', { gripKg: 40 }, { photo: { dataUrl, addedAt: '2026-05-01T09:00:00.000Z' } })
+  await seed(page, [r], 'en')
+  await open(page, r)
+  await expect(page.getByText(/01 May 2026|May 01, 2026/).first()).toBeVisible()
+  await expect(page.locator('main')).not.toContainText('Mai 2026')
+})
+
+test('N2: die Vorbereitung nennt den Grund, wenn eine belegte Norm gesperrt ist', () => {
+  const person = { sex: 'male' as const, birthDate: '1998-01-01', disciplineIds: ['wrestling'] }
+  const locked = WITHHELD_REFERENCES.find((w) => w.reason === 'protocol' && w.testSlug === 'special_wrestling_fitness_test')!
+  expect(locked).toBeTruthy()
+  expect(withheldGap(getTest('special_wrestling_fitness_test')!, person, '2026-05-01')).toBe('comparison_locked')
+  expect(withheldGap(getTest('rope_climb')!, person, '2026-05-01')).toBeNull()
 })

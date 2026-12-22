@@ -129,13 +129,13 @@ test('6: Ergebnisansicht und CSV nennen dieselbe Regel', async ({ page }) => {
   expect(resultsToCsv({ ...athlete, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')).toContain(candidate.ruleId)
 })
 
-test('7: alter Stempel und geänderte Regel zeigen «Einordnung neu berechnet»', async ({ page }) => {
+test('7: ein Stempel mit unbekannter Regel zeigt «Einordnung neu berechnet» samt zurückgezogener Gruppe', async ({ page }) => {
   const base = result('countermovement_jump', { jumpHeightCm: 35 })
   const current = { ...base, reference: referenceStampOf(base, context(['mma'])) }
   expect(reclassification(base, context(['mma']))).toBeNull()
   expect(reclassification(current, context(['mma']))).toBeNull()
   const old = result('countermovement_jump', { jumpHeightCm: 36 }, { performedAt: '2026-05-02T09:00:00.000Z', reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
-  expect(reclassification(old, context(['mma']))).toBe('recalculated')
+  expect(reclassification(old, context(['mma']))).toBe('withdrawn')
   const gone = result('rope_climb', { reps: 4, ropeHeightM: 5 }, { reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
   expect(reclassification(gone, context())).toBe('withdrawn')
 
