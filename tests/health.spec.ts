@@ -419,6 +419,47 @@ test.describe('Im Bildschirm', () => {
     expect((await athlete(page)).biometrics.find((b: { measuredOn: string }) => b.measuredOn === today()).bodyFatPercent).toBe(15)
   })
 
+  test('Symptome: Getipptes bleibt beim Datumswechsel und bei Änderungen im Bestand', async ({ page }) => {
+    await asElite(page)
+    await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('consent-symptoms').getByRole('button', { name: 'Einwilligen' }).click()
+    await page.getByTestId('consent-cycle').getByRole('button', { name: 'Einwilligen' }).click()
+    await page.getByTestId('symptom-panel').getByRole('button', { name: 'Tag eintragen' }).click()
+    const form = page.getByTestId('symptom-form')
+    await form.locator('input:not([type=date])').fill('Knie links')
+    await form.locator('input[type=date]').fill(dayBefore())
+    await page.getByTestId('cycle-panel').getByRole('group').first().getByRole('button').first().click()
+    await expect(form.locator('input[type=date]')).toHaveValue(dayBefore())
+    await expect(form.locator('input:not([type=date])')).toHaveValue('Knie links')
+    await form.locator('input[type=date]').fill('')
+    await expect(form.getByRole('button', { name: 'Speichern' })).toBeDisabled()
+  })
+
+  test('Körperfett wandert nicht zum anderen Athleten und bewusstes Leeren gilt', async ({ page }) => {
+    await asElite(page)
+    await page.evaluate(() => {
+      const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const next = { ...store.athletes[0], id: 'berta', name: 'Berta Zweite', profile: { ...store.athletes[0].profile, name: 'Berta Zweite' }, biometrics: [] }
+      localStorage.setItem('kydon.data.v1', JSON.stringify({ ...store, role: 'coach', athletes: [...store.athletes, next] }))
+    })
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    const weight = page.getByRole('spinbutton', { name: 'Körpergewicht' })
+    const fat = page.getByRole('spinbutton', { name: 'Körperfett' })
+    await weight.fill('80')
+    await fat.fill('15')
+    await page.locator('header button[aria-haspopup=listbox]').click()
+    await page.getByRole('option', { name: /Berta Zweite/ }).click()
+    await expect(weight).toHaveValue('')
+    await expect(fat).toHaveValue('')
+    await weight.fill('60')
+    await fat.fill('25')
+    await page.getByRole('button', { name: 'Gewicht speichern' }).click()
+    await fat.fill('')
+    await page.getByRole('button', { name: 'Gewicht speichern' }).click()
+    const berta = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[1].biometrics)
+    expect(berta.map((b: { bodyWeightKg: number; bodyFatPercent: number | null }) => [b.bodyWeightKg, b.bodyFatPercent])).toEqual([[60, null]])
+  })
+
   test('Peak Week protokolliert, ohne etwas vorzugeben', async ({ page }) => {
     await asElite(page)
     await page.goto('/peakweek', { waitUntil: 'domcontentloaded' })
