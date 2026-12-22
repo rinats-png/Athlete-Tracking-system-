@@ -4,6 +4,7 @@ import { isWriteLocked, type StoredAthlete, type StoredData } from '@/lib/store/
 import { documentAction, mergeSeries, planSeriesPush, seriesRows, stripSeries, type SeriesRow } from './series'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { isBlankPlaceholder, isFreshSetup } from '@/lib/store/placeholder'
+import { meansSignedOut } from './authError'
 import { planDeletions, type RemoteDocHead } from './deletions'
 import { resolveSensitiveConsent } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
@@ -181,9 +182,9 @@ async function syncUnlocked(
   const supabase = await getSupabase()
   if (!supabase) return fail('offline')
 
-  const { data: auth } = await supabase.auth.getUser()
+  const { data: auth, error: authError } = await supabase.auth.getUser()
   const me = auth.user?.id
-  if (!me) return fail('not_signed_in')
+  if (!me) return fail(meansSignedOut(authError) ? 'not_signed_in' : 'offline')
 
   // Wem gehört der Bestand auf diesem Gerät? Beim ersten Abgleich dem, der
   // angemeldet ist; danach nur noch ihm.
