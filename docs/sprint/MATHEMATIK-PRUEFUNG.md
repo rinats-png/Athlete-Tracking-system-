@@ -1,20 +1,20 @@
 # Mathematische Gesamtprüfung
 
-Stand 22.12.2026, Prüfstand `cloud/integration` `2df30430`: alle 326 Prüffälle wie erwartet (Teile A bis D zuerst auf `4f2df7c3` nachgerechnet, Teil E auf `eebf016d`, danach wiederholt; C-35, C-48, C-52, C-76, B-78 und D-18 nach den neuen Schutz- und Schwellenregeln neu hergeleitet). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
+Stand 22.12.2026, Prüfstand `cloud/integration` `2df30430`: alle 326 Prüffälle wie erwartet, Teil D zusätzlich auf `71ced1e3` (Teile A bis D zuerst auf `4f2df7c3` nachgerechnet, Teil E auf `eebf016d`, danach wiederholt; C-35, C-48, C-52, C-76, B-78 und D-18 nach den neuen Schutz- und Schwellenregeln neu hergeleitet). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
 hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurde nichts geändert.
 
 ## Ergebnis
 
-**326 von 342 Rechenwegen unabhängig nachgerechnet: 289 stimmen, 37 weichen ab. 16 sind offen.**
+**326 von 342 Rechenwegen unabhängig nachgerechnet: 290 stimmen, 36 weichen ab. 16 sind offen.**
 
 | Teil | Bereich | Wege | geprüft | abweichend | offen | Prüffälle |
 |---|---|---|---|---|---|---|
 | A | Bewertung und Statistik | 77 | 71 | 6 | 0 | `tests/mathematik-a.spec.ts` |
 | B | Kennzahlen aus Testeingaben | 100 | 91 | 7 | 2 | `tests/mathematik-b.spec.ts` |
 | C | Belastung, Erholung, Lauf, Ernährung, Training | 80 | 62 | 15 | 3 | `tests/mathematik-c.spec.ts` |
-| D | Import, Uhr, Übersicht, Geometrie | 61 | 45 | 7 | 9 | `tests/mathematik-d.spec.ts` |
+| D | Import, Uhr, Übersicht, Geometrie | 61 | 46 | 6 | 9 | `tests/mathematik-d.spec.ts` |
 | E | Satzformen, neue Uhrformen, Kampfrunde, Wiedereinstieg | 24 | 20 | 2 | 2 | `tests/mathematik-e.spec.ts` |
-| | **Summe** | **342** | **289** | **37** | **16** | |
+| | **Summe** | **342** | **290** | **36** | **16** | |
 
 **Was das heisst und was nicht:**
 
@@ -31,9 +31,7 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 
 ### Schwer
 
-| Mangel | Was passiert | Nachstellen | Fundstelle |
-|---|---|---|---|
-| M-D02 | Import von Läufen mit Dezimalkomma: Ein Wert mit genau drei Nachkommastellen gilt als Tausenderzahl. Einzelner Wert: Der Lauf zählt mit 5125 km und wird beim nächsten Laden als unlesbar aussortiert (in der Quarantäne bewahrt, übriger Bestand heil). Mehrere Werte: Die Einheitenerkennung kippt auf Meter, aus 10,02 km werden 10 m, ohne Hinweis | `/analyse/laeufe`, CSV mit Distanz «10,02 / 8,41 / 5,125 / 6,30 / 7,77» bzw. «10,02 / 5,125 / 0,850»; `tests/mathematik-oberflaeche.spec.ts` | `activityImport.ts` `readNumber` |
+Keine offen. **M-D02** (Laufimport mit Dezimalkomma) ist behoben und auf `71ced1e3` nachgeprüft: In 4000 Zufallsdateien stimmt jede Strecke, oder die App fragt nach (`abnahme-laufimport`, am alten Code rot).
 
 ### Mittel
 
@@ -372,7 +370,7 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | D-05 | FIT: Session-Felder, Skalierung, CRC | `domain/activityFiles.ts:189` | Distanz/100, Zeiten/1000, Epoche 31.12.1989, CRC-16/ARC | FIT-Protokoll (im Code ohne Verweis) | 200 selbst gebaute Dateien, eigene CRC, beide Byte-Reihenfolgen · 0xFF-Werte, veränderte Datei | geprüft |
 | D-06 | Zeitgrenzen und Sammelbericht | `domain/activityFiles.ts:610` | ab 2000, höchstens 24 h in der Zukunft; Dubletten über Kennung | Regel der App | 4 Ergebnisse · vor 2000, Zukunft, Dublette | geprüft |
 | D-07 | CSV: Zahlen, Dauern, Zeitangaben | `domain/activityImport.ts:99` | h·3600+m·60+s; Komma/Punkt | Regel der App | 12 Zahlformen, 1000 Dauern · leer, --, AM/PM | geprüft |
-| D-08 | CSV: Komma bei führender Null | `domain/activityImport.ts:84` | 0,850 = 0.85 | Definition Tausendertrennung | 1 Fall · führende Null | **abweichend** M-D02 |
+| D-08 | CSV: Dezimalzeichen im Laufimport | `domain/activityImport.ts:84` | Dezimalzeichen aus der ganzen Datei; sonst Nachfrage | Definition Tausendertrennung | 4000 Zufallsdateien · führende Null, drei Nachkommastellen, Meter mit Tausendertrennung | geprüft |
 | D-09 | Ortszeit ↔ UTC mit Sommerzeit | `domain/activityImport.ts:154` | Versatz nach EU- und US-Regel | EU/US-Sommerzeitregel | rund 880 Augenblicke, 2 Zonen · Umstellungen, doppelte Stunde | geprüft |
 | D-10 | CSV-Abgleich: Distanzeinheit, Kadenz, Pulsgrenzen, Dubletten | `domain/activityImport.ts:212` | km→m, Meterspalte bei zwei Spalten | Regel der App | 2 Exporte, 7 Sportarten · ungültiges Datum, Dublette | geprüft |
 | D-11 | Strong/Hevy: lb→kg, Meilen, Zählung | `domain/workoutImport.ts:154` | 1 lb = 0,45359237 kg; 1 mi = 1609,344 m | Internationale Einheitendefinition | 23 Sätze · 0 Wdh., >1000 kg, 29. Februar | geprüft |
