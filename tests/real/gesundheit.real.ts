@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { abgleichen, abmelden, aktiver, anmelden, geraet, messen, type Geraet } from './geraet'
-import { bestandSetzen, fundstellen, speicher } from './handgriffe'
+import { abgleichen, abmelden, aktiver, anmelden, geraet, messen, uhrStellen, type Geraet } from './geraet'
+import { bestandSetzen, fundstellen, haltestelle, speicher } from './handgriffe'
 import { festhalten, konto, sql, type Konto } from './stack'
 
 /**
@@ -71,8 +71,8 @@ async function schluesselAnlegen(g: Geraet): Promise<string> {
   return phrase
 }
 
-/** Die Gesundheitsschicht abgleichen, wie es der Bildschirm anbietet; entsperrt vorher, wenn nötig. */
-async function schichtAbgleichen(g: Geraet, phrase: string) {
+/** Den Abgleich der Schicht anstossen, wie es der Bildschirm anbietet; entsperrt vorher, wenn nötig. */
+async function schichtAnstossen(g: Geraet, phrase: string) {
   g.netz = true
   await gesundheit(g)
   const feld = g.page.getByTestId('health-key')
@@ -84,9 +84,25 @@ async function schichtAbgleichen(g: Geraet, phrase: string) {
     await feld.getByRole('button', { name: 'Entsperren' }).click()
   }
   await knopf.click()
-  await expect(feld.getByRole('status'), 'der Abgleich der Schicht ist durchgelaufen').toContainText('hochgeladen', { timeout: 30_000 })
+}
+async function schichtFertig(g: Geraet) {
+  await expect(g.page.getByTestId('health-key').getByRole('status'), 'der Abgleich der Schicht ist durchgelaufen').toContainText('hochgeladen', { timeout: 30_000 })
   g.netz = false
 }
+async function schichtAbgleichen(g: Geraet, phrase: string) {
+  await schichtAnstossen(g, phrase)
+  await schichtFertig(g)
+}
+/** Was ein neues Gerät vom Server bekommt: das ist der Stand, den der Server wirklich trägt. */
+async function neuesGeraet(browser: Parameters<typeof geraet>[0], k: Konto, phrase: string) {
+  const g = await neu(browser, 'neues Gerät')
+  await anmelden(g, k)
+  await abgleichen(g)
+  await schichtAbgleichen(g, phrase)
+  return { befunde: await befunde(g), erlaubt: await laborErlaubt(g) }
+}
+/** Der Schreibvorgang der Schicht: davor hat das Gerät schon gelesen. */
+const schreibt = (req: { method: () => string }, url: URL) => req.method() === 'POST' && url.pathname.endsWith('/health_entries')
 
 /** Gerät 1 mit zwei Befunden (48 und 52), beide auf dem Server. */
 async function einGeraet(browser: Parameters<typeof geraet>[0], nr: string) {
@@ -184,4 +200,86 @@ test('G4 ein einziges Gerät: der gelöschte Befund und sein Inhalt sind auf dem
   // Drei verschlüsselte Inhalte vorher; einer gehörte dem gelöschten Befund. Ein Löschvermerk darf ihn nicht weitertragen.
   // Die Einwilligungen werden bei jeder Änderung neu geschrieben: höchstens der Befund 52 ist unverändert.
   expect.soft(vorher.filter((p) => nachher.includes(p)).length, 'das alte Chiffrat des gelöschten Befunds liegt noch auf dem Server').toBeLessThanOrEqual(1)
+})
+
+test('G5 Gerät 2 steht zwischen Lesen und Schreiben, während Gerät 1 widerruft: der Widerruf gilt überall', async ({ browser }) => {
+  const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'g5')
+  await befund(zwei, 55, '2026-09-02')
+  const halt = await haltestelle(zwei, schreibt)
+  await schichtAnstossen(zwei, phrase)
+  await halt.erreicht
+  await laborWiderrufen(eins)
+  await schichtAbgleichen(eins, phrase)
+  halt.frei()
+  await schichtFertig(zwei)
+  for (const g of [zwei, eins, zwei]) await schichtAbgleichen(g, phrase)
+  const ende = { server: lebende(k), eins: await befunde(eins), zwei: await befunde(zwei), erlaubt: [await laborErlaubt(eins), await laborErlaubt(zwei)] }
+  const neues = await neuesGeraet(browser, k, phrase)
+  festhalten('g5', { ende, neues, zeilen: zeilen(k) })
+  expect.soft(ende, 'der Widerruf gilt auf beiden Geräten, kein Befund bleibt').toEqual({ server: 1, eins: [], zwei: [], erlaubt: [false, false] })
+  expect.soft(neues, 'auf dem Server steht «widerrufen»').toEqual({ befunde: [], erlaubt: false })
+})
+
+test('G5b Gerät 2 steht zwischen Lesen und Schreiben, während Gerät 1 einen Befund sendet: Gerät 2 liest ihn später nach', async ({ browser }) => {
+  const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'g5b')
+  await befund(zwei, 55, '2026-09-02')
+  await befund(eins, 60, '2026-10-02')
+  const halt = await haltestelle(zwei, schreibt)
+  await schichtAnstossen(zwei, phrase)
+  await halt.erreicht
+  await schichtAbgleichen(eins, phrase)
+  halt.frei()
+  await schichtFertig(zwei)
+  for (const g of [zwei, eins, zwei]) await schichtAbgleichen(g, phrase)
+  const ende = { server: lebende(k), eins: await befunde(eins), zwei: await befunde(zwei) }
+  festhalten('g5b', { ende, zeilen: zeilen(k) })
+  expect(ende).toEqual({ server: 5, eins: [48, 52, 55, 60], zwei: [48, 52, 55, 60] })
+})
+
+test('G6 Widerruf und neue Einwilligung vor dem nächsten Abgleich: die alten Befunde sind weg und bleiben weg', async ({ browser }) => {
+  const { k, eins, phrase } = await einGeraet(browser, 'g6')
+  await laborWiderrufen(eins)
+  await eins.page.getByTestId('consent-lab').getByRole('button', { name: 'Einwilligen' }).click()
+  await expect.poll(() => laborErlaubt(eins)).toBe(true)
+  await schichtAbgleichen(eins, phrase)
+  await schichtAbgleichen(eins, phrase)
+  const ende = { server: lebende(k), eins: await befunde(eins) }
+  const neues = await neuesGeraet(browser, k, phrase)
+  festhalten('g6', { ende, neues, zeilen: zeilen(k) })
+  expect.soft(ende, 'nur die Einwilligungen').toEqual({ server: 1, eins: [] })
+  expect.soft(neues, 'ein neues Gerät bekommt keinen alten Befund').toEqual({ befunde: [], erlaubt: true })
+})
+
+test('G7 die Geräteuhr geht eine Stunde nach: der Widerruf kommt trotzdem auf dem Server an', async ({ browser }) => {
+  const { k, eins, phrase } = await einGeraet(browser, 'g7')
+  await uhrStellen(eins, -3_600_000)
+  await laborWiderrufen(eins)
+  await schichtAbgleichen(eins, phrase)
+  await schichtAbgleichen(eins, phrase)
+  const ende = { server: lebende(k), erlaubt: await laborErlaubt(eins) }
+  const neues = await neuesGeraet(browser, k, phrase)
+  festhalten('g7', { ende, neues, zeilen: zeilen(k) })
+  expect.soft(ende, 'nur die Einwilligungen, widerrufen').toEqual({ server: 1, erlaubt: false })
+  expect.soft(neues, 'auf dem Server steht «widerrufen»').toEqual({ befunde: [], erlaubt: false })
+})
+
+test('G8 Widerruf auf demselben Gerät, während dessen Abgleich schreibt: er kommt mit dem nächsten Abgleich an', async ({ browser }) => {
+  const { k, eins, phrase } = await einGeraet(browser, 'g8')
+  await befund(eins, 55, '2026-09-02')
+  const halt = await haltestelle(eins, schreibt)
+  await schichtAnstossen(eins, phrase)
+  await halt.erreicht
+  // Derselbe Bildschirm, ohne ihn zu verlassen: der Lauf ist unterwegs.
+  await eins.page.getByTestId('consent-lab').getByRole('button', { name: 'Widerrufen' }).click()
+  await eins.page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
+  await expect.poll(() => laborErlaubt(eins)).toBe(false)
+  halt.frei()
+  await schichtFertig(eins)
+  await schichtAbgleichen(eins, phrase)
+  await schichtAbgleichen(eins, phrase)
+  const ende = { server: lebende(k), eins: await befunde(eins), erlaubt: await laborErlaubt(eins) }
+  const neues = await neuesGeraet(browser, k, phrase)
+  festhalten('g8', { ende, neues, zeilen: zeilen(k) })
+  expect.soft(ende, 'nur die Einwilligungen, widerrufen').toEqual({ server: 1, eins: [], erlaubt: false })
+  expect.soft(neues, 'auf dem Server steht «widerrufen»').toEqual({ befunde: [], erlaubt: false })
 })
