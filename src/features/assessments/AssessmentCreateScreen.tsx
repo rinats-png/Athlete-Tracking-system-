@@ -197,7 +197,7 @@ export function AssessmentCreateScreen() {
               {test.setting === 'lab' && ` · ${t('tests.labSetting')}`}
             </span>
             <span className="mt-1 block text-[12px] leading-relaxed text-ink-secondary">
-              {why ?? pick(test.summary, locale)}
+              {pick(why ?? test.summary, locale)}
             </span>
           </span>
         </label>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { Fragment, lazy, Suspense, useState } from 'react'
 import { AthleteContext } from './AthleteContext'
 import { SportsPanel } from './SportsPanel'
 import { GoalPanel } from './GoalPanel'
@@ -58,6 +58,9 @@ export function ProfileScreen() {
   // Eingaben gehören Person und Tag; unberührt zeigen die Felder den Bestand. Ein
   // Körperfettwert gilt nur für den Tag seiner Messung.
   const owner = `${activeAthleteId}|${localDay()}`
+  // Das Profil stellt die Person selbst zur Auswahl: Suche und Liste bleiben stehen
+  // (screenKeyFor), was zur Person gehört, beginnt mit ihr neu.
+  const person = activeAthleteId
   const [weightInput, setWeightInput] = useState<{ owner: string; value: number | null } | null>(null)
   const [fatInput, setFatInput] = useState<{ owner: string; value: number | null } | null>(null)
   const todaysFat = data.biometrics.find((b) => b.measuredOn === localDay())?.bodyFatPercent ?? null
@@ -121,7 +124,7 @@ export function ProfileScreen() {
       {/* grid-cols-1 = minmax(0,1fr): bei großer Systemschrift darf die Karte
           nicht auf die Mindestbreite des Datumsfelds wachsen (R7, 200 % Text). */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Panel>
+        <Panel key={person}>
           <PanelHeader title={t('profile.person')} subtitle={t('profile.personHint')} />
           <div className="space-y-4 px-4 py-4">
             <label className="block">
@@ -200,7 +203,7 @@ export function ProfileScreen() {
         </Panel>
 
         <div className="space-y-4">
-          <Panel>
+          <Panel key={`koerper-${person}`}>
             <PanelHeader title={t('profile.bodyWeight')} note={t('profile.bodyWeightHint')} />
             <div className="space-y-3 px-4 py-4">
               <NumberField
@@ -262,7 +265,7 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
-          <Panel data-testid="competition-settings">
+          <Panel key={`wettkampf-${person}`} data-testid="competition-settings">
             <PanelHeader title={t('profile.competition.title')} note={t('profile.competition.hint')} />
             <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
               <label className="block">
@@ -305,7 +308,7 @@ export function ProfileScreen() {
             )}
           </Panel>
 
-          <Panel data-testid="weekly-target-settings">
+          <Panel key={`wochenziel-${person}`} data-testid="weekly-target-settings">
             <PanelHeader title={t('profile.weeklyTarget.title')} note={t('profile.weeklyTarget.hint')} />
             <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
               <NumberField
@@ -368,7 +371,7 @@ export function ProfileScreen() {
             <div className="space-y-3 px-4 py-4">
               <AnalyticsConsentSetting />
               <AiConsentSetting />
-              <SensitiveConsentSetting />
+              <SensitiveConsentSetting key={person} />
               <p className="flex gap-2 text-[13px] leading-relaxed text-ink-secondary">
                 <ShieldCheck size={16} className="mt-px shrink-0 text-accent-text" aria-hidden />
                 <span>{t('profile.privacy')}</span>
@@ -524,9 +527,10 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
-          <SportsPanel />
-
-          <GoalPanel />
+          <Fragment key={`sport-${person}`}>
+            <SportsPanel />
+            <GoalPanel />
+          </Fragment>
 
           <Panel>
             <PanelHeader title={t('historyHome.reminders')} />
@@ -540,13 +544,12 @@ export function ProfileScreen() {
             </div>
           </Panel>
 
-          <AthleteContext />
-
-          <BodyCompositionPanel locale={locale} />
-
-          <TrainingFocuses locale={locale} />
-
-          <AthleteNotes locale={locale} />
+          <Fragment key={`kontext-${person}`}>
+            <AthleteContext />
+            <BodyCompositionPanel locale={locale} />
+            <TrainingFocuses locale={locale} />
+            <AthleteNotes locale={locale} />
+          </Fragment>
 
           <AccountPanel />
 

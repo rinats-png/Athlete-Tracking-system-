@@ -997,7 +997,7 @@
     },
     "balance": "Balanse",
     "balanceHint": "Gap mellom sterkeste og svakeste målte akse.",
-    "balanceTooFew": "Dette krever minst to belagte akser.",
+    "balanceTooFew": "Dette krever minst to akser med måleverdier.",
     "strongest": "Sterkeste akse",
     "weakest": "Svakeste akse",
     "spread": "Gap",
@@ -2559,7 +2559,7 @@
       "apply": "Analyser på nytt",
       "captureWhy": "Bare nødvendig hvis videoen spilles av i sakte film og filen ikke oppgir opptaksfrekvensen. Alle tider regnes da om til sanntid.",
       "effective": "Effektiv bildefrekvens",
-      "effectiveSub": "leste bilder per sekund sanntid, hull medregnet; median avstand: {{nominal}} bilder/s",
+      "effectiveSub": "leste bilder per sekund sanntid, hull medregnet; bildeavstanden uten hull tilsvarer {{nominal}} bilder/s",
       "missing": "Manglende bilder",
       "missingSub": "{{missing}} bilder i {{gaps}} hull; uten gjenkjent person: {{noPerson}}",
       "intervals": "Variasjon i bildeavstander",
@@ -7428,5 +7428,18 @@
       "observedRule": "KYDON-regel, ikke vitenskapelig vurdert: Grovt anslag med 7700 kcal per kg vektendring. Vann, lite kroppsfett eller manglende måltider kan forskyve det mye.",
       "palRule": "KYDON-regel, ikke vitenskapelig vurdert: De fem nivåene er en grov inndeling. Med mye trening kan behovet ditt være klart høyere."
     }
+  },
+  "sides": {
+    "title": "Venstre og høyre",
+    "left": "Vending på venstre bein",
+    "right": "Vending på høyre bein",
+    "left_slower": "I denne målingen var du {{difference}} tregere på venstre. Det er mer enn din vanlige variasjon (først påvist over {{limit}}).",
+    "right_slower": "I denne målingen var du {{difference}} tregere på høyre. Det er mer enn din vanlige variasjon (først påvist over {{limit}}).",
+    "within_noise": "Forskjell {{difference}}, innenfor din vanlige variasjon (først påvist over {{limit}}). Det er ikke påvist at den ene siden er tregere.",
+    "open_one": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent. Etter {{count}} måling til på en annen dag kan det anslås.",
+    "open_other": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent. Etter {{count}} målinger til på ulike dager kan det anslås.",
+    "note": "Det sammenlignes bare med dine egne målinger. Testen sier ikke hvor en forskjell kommer fra.",
+    "open_past": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent: Det var for få sammenlignbare målinger før den.",
+    "reversed": "I snitt var det den andre siden i dine tidligere målinger."
   }
 }

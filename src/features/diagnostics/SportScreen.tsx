@@ -210,7 +210,7 @@ export function SportScreen() {
               results={data.results}
               context={context}
               reminders={reminders}
-              reason={additionReason(sport.id, test.slug)}
+              reason={pick(additionReason(sport.id, test.slug), locale)}
             />
           ))}
         </div>
