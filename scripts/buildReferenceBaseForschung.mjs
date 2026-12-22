@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.7'
+const VERSION = 'forschung.8'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -123,6 +123,7 @@ const eintrag = (e) => {
       reliabilitaet: null,
       grenzinklusion: 'nicht_anwendbar',
       qualitaet: e.qualitaet,
+      ...(e.herkunft ? { herkunft: e.herkunft } : {}),
       nutzung: { art: 'cc_by', status: 'freigegeben', lizenz: 'CC BY 4.0', namensnennung: e.namensnennung },
       pruefung: {
         status: 'zweitgelesen_mit_auflage',
@@ -993,8 +994,137 @@ function griffStehend() {
 const QUELLEN = [
   kraftdreikampf, vo2maxLaufband, vo2maxFahrrad, yoyo, cmjMatte, cmjOptisch, sprungMomo, sprungHandball,
   klimmzug, sprungReichhoehe, liegestuetzGestreckt, liegestuetzKnie, lauf1000, rudern, squatJump, beepTest, medizinball, sprungFussball, crossfit, plank, wingate, griffStehend,
+  sportstudierende, taekwondoTTest, jiuJitsu,
   ...(SCHWIMMEN_FREIGEGEBEN ? [schwimmen] : []),
 ]
+
+// --- Bewegung: Wertedateien aus docs/forschung/referenzdb/werte, blind nachgerechnet -------------
+
+const BLIND_BEWEGUNG = 'bewegung'
+/** Eigene Rechnung aus offenen Einzelwerten; die Quelle druckt diese Zahlen nicht. */
+const EIGENE_RECHNUNG = { entstehung: 'empirisch', fundweise: 'eigene_auswertung', altersregel: 'messtag' }
+
+/** Eine Gruppe der Wertedatei und dazu die blinde Rechnung derselben Zelle. */
+function bewegung(datei, quelle) {
+  const { gruppen } = JSON.parse(lies(`referenzdb/werte/${datei}.json`))
+  const blind = blindlesung(BLIND_BEWEGUNG)
+  return (test) => {
+    const treffer = gruppen.filter((g) => g.test === test && g.geschlecht === 'm')
+    sicher(treffer.length === 1 && treffer[0].n_art === 'personen' && !treffer[0].zurueck_grund, `${datei} ${test}: ${treffer.length} Gruppen`)
+    const g = treffer[0]
+    const zelle = (statistik) => blind({ quelle, test, geschlecht: 'm', statistik }).wert
+    const wert = (statistik, erst) => beide(`${datei} ${test} ${statistik}`, erst, zelle(statistik))
+    /** Selbst gerechnete Werte: die blinde Rechnung steht mit einer Stelle mehr da und darf nur im Runden abweichen. */
+    const gerechnet = (statistik, erst, stellen) => {
+      const [a, b] = [zahl(erst), zahl(zelle(statistik))]
+      sicher(Math.abs(a - b) <= 0.5 * 10 ** -stellen + 0.0051, `${datei} ${test} ${statistik}: gerechnet ${a}, blind ${b}`)
+      verglichen++
+      return a
+    }
+    return { g, wert, gerechnet, n: wert('n', g.n) }
+  }
+}
+
+/**
+ * Sportstudierende der Universität Valencia (Martín-Ruiz & Ruiz-Sanchis 2026),
+ * Männer von 18 bis 24 Jahren. Die Rumpfhaltezeit fehlt mit Absicht: ein
+ * Abschnitt der Datei hat auffällig kurze Zeiten (EINBAU.md).
+ */
+function sportstudierende() {
+  const lesung = bewegung('bw-sportstudierende-valencia', 'valencia')
+  return [
+    ['countermovement_jump', 'cmj_valencia', 'jumpHeightCm', 'cm', { methoden: ['contact_mat'], fassungen: ['1.0'], messverfahren: 'Counter Movement Jump auf der Kontaktmatte, zwei Versuche', geraet: 'Kontaktmatte' }],
+    ['squat_jump', 'sj4_valencia', 'jumpHeightCm', 'cm', { methoden: ['contact_mat'], fassungen: ['1.0'], vorgaben: { holdSeconds: 4 }, messverfahren: 'Squat Jump aus 90° Hocke, 4 s gehalten, Hände an der Hüfte, zwei Versuche', geraet: 'Kontaktmatte' }],
+  ].map(([test, gruppe, kennzahl, einheit, verfahren]) => {
+    const { g, gerechnet, n } = lesung(test)
+    return eintrag({
+      id: `${gruppe.replace('_', '-')}-male-18-24`, gruppe, test, kennzahl, einheit, kohorte: 'population', ...verfahren,
+      bereich: 'Sportstudierende einer Universität in Spanien, mindestens dreimal je Woche aktiv', land: 'Spanien',
+      alter: { min: g.alter_von, max: g.alter_bis, angabeQuelle: 'Alter je Person in der Datei', annahme: 'Die Spanne 18 bis 24 hat die App gesetzt; 18-Jährige kommen in der Datei nicht vor.' },
+      geschlecht: 'male',
+      statistik: perzentile('Quartile, aus den Einzelwerten der Quelle gerechnet', [25, 50, 75].map((p) => [p, gerechnet(`P${p}`, g[`p${p}`], 1)])),
+      n, nBedeutung: 'Personen mit gültigem Wert', qualitaet: 'C', herkunft: EIGENE_RECHNUNG,
+      namensnennung: 'Martín-Ruiz, Ruiz-Sanchis (2026), Zenodo, https://doi.org/10.5281/zenodo.18190244, CC BY 4.0',
+      punkt: 'referenzdb/werte/bw-sportstudierende-valencia.json; blindlesung/bewegung.csv',
+      quelle: {
+        titel: 'Martín-Ruiz, Ruiz-Sanchis: Physical fitness field-test dataset in sport sciences university students',
+        seite: null, doi: '10.5281/zenodo.18190244', pmid: null, pmcid: null, url: 'https://doi.org/10.5281/zenodo.18190244', jahr: 2026,
+      },
+      fund: { tabelle: 'Einzelwerte der Datei', zeile: 'Männer, 18 bis 24 Jahre', spalte: test },
+    })
+  })
+}
+
+/** T-Test, regionale Taekwondo-Kämpfer im Iran (Taati et al. 2022, Zusatzdatei s004). */
+function taekwondoTTest() {
+  const { g, wert, n } = bewegung('bw-taekwondo-iran-ttest', 'taekwondo')('t_test_agility')
+  const median = wert('median', g.orientierung.median)
+  return [eintrag({
+    id: 'ttest-taati-taekwondo-male', gruppe: 'ttest_taekwondo', test: 't_test_agility', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
+    kohorte: 'athlete', sport: 'taekwondo', niveau: { stufen: ['trained', 'advanced', 'competitive'], angabeQuelle: 'regional, Rot- und Schwarzgurt' },
+    methoden: ['hand_stopwatch'], fassungen: ['1.0'],
+    messverfahren: 'T-Test 9,14 m und je 4,57 m, zuerst nach links, zwei Versuche, der schnellere', geraet: 'Handstoppuhr',
+    bereich: 'Taekwondo, regionales Niveau', land: 'Iran',
+    alter: { min: g.alter_von, max: g.alter_bis, angabeQuelle: 'Alter je Person in der Datei', annahme: null },
+    geschlecht: 'male',
+    statistik: { ...perzentile('Median, aus den Einzelwerten der Quelle gerechnet', [[50, median]]), medianKi95: g.orientierung.ki95 },
+    n, nBedeutung: 'Personen', qualitaet: 'C', herkunft: EIGENE_RECHNUNG,
+    namensnennung: 'Taati et al. (2022), PLoS One 17(3):e0264910, https://doi.org/10.1371/journal.pone.0264910, © The Author(s), CC BY 4.0',
+    punkt: 'referenzdb/werte/bw-taekwondo-iran-ttest.json; blindlesung/bewegung.csv',
+    quelle: {
+      titel: 'Taati et al. (2022), PLoS One 17(3):e0264910', seite: null, doi: '10.1371/journal.pone.0264910', pmid: null, pmcid: null,
+      url: 'https://doi.org/10.1371/journal.pone.0264910', jahr: 2022,
+    },
+    fund: { tabelle: 'Zusatzdatei s004, Blatt «Agility Test»', zeile: 'Regional, ab 18 Jahren', spalte: 'T_test' },
+  })]
+}
+
+/** Mittelwert und Streuung zweier Teilgruppen als eine Gruppe, exakt aus n, Mittel und SD. */
+function zusammen([a, b]) {
+  const n = a.n + b.n
+  const mittel = (a.n * a.mittel + b.n * b.mittel) / n
+  const quadrate = [a, b].reduce((s, t) => s + (t.n - 1) * t.sd ** 2 + t.n * (t.mittel - mittel) ** 2, 0)
+  return { mittel, sd: Math.sqrt(quadrate / (n - 1)) }
+}
+
+/**
+ * Brasilianisches Jiu-Jitsu, Polen (Wąsacz et al. 2026): eine Stichprobe, vom
+ * Zufall in zwei Trainingsgruppen geteilt. Werte vor dem Training, aus beiden
+ * Gruppen zusammengerechnet. Griffkraft und Halten am Judogi fehlen: Haltung
+ * und Abbruchregel der Quelle passen nicht zur App (EINBAU.md).
+ */
+function jiuJitsu() {
+  const lesung = bewegung('bw-bjj-polen-2026-gesamt', 'bjj')
+  return [
+    ['standing_broad_jump', 'bjj_sprung', 'distanceM', 'm', { methoden: ['tape_measure'], fassungen: ['1.0'], messverfahren: 'Beidbeiniger Standweitsprung, zwei Versuche, bester' }],
+    ['bench_press_1rm', 'bjj_bank', 'one_rm_kg', 'kg', { methoden: ['direct_1rm'], fassungen: ['1.0'], vorgaben: { reps: 1 }, messverfahren: 'Bankdrücken, direkt getestetes 1RM' }],
+    ['judogi_chin_up_reps', 'bjj_judogi', 'reps', 'Wdh.', { messverfahren: 'Klimmzüge an der Judojacke bis zur grössten Beugung im Ellbogen, so viele wie möglich' }],
+  ].map(([test, gruppe, kennzahl, einheit, verfahren]) => {
+    const { g, wert, gerechnet, n } = lesung(test)
+    // Gedruckt sind die Teilgruppen; sie müssen in beiden Lesungen gleich sein, zusammengerechnet wird hier.
+    const teile = g.zusammengerechnet.map((t) => Object.fromEntries(['n', 'mittel', 'sd'].map((s) => [s, wert(`${s}_${t.gruppe.toLowerCase()}`, t[s])])))
+    const gesamt = zusammen(teile)
+    for (const s of ['mittel', 'sd']) sicher(Math.abs(gesamt[s] - gerechnet(s, g[s], 2)) <= 0.011, `${test} ${s}: ${gesamt[s]} statt ${g[s]}`)
+    const eine = (w) => Number(w.toFixed(1))
+    const um = (w) => (kennzahl === 'distanceM' ? inMeter(eine(w)) : eine(w))
+    return eintrag({
+      id: `${gruppe.replace('_', '-')}-male`, gruppe, test, kennzahl, einheit, kohorte: 'athlete', sport: 'bjj',
+      niveau: { stufen: ['competitive', 'elite'], angabeQuelle: 'Wettkämpfer, international, national oder lokale Meisterklasse, Blau- bis Schwarzgurt' },
+      ...verfahren, bereich: 'Wettkämpfer aus zwei Vereinen', land: 'Polen',
+      alter: { min: g.alter_von, max: g.alter_bis, angabeQuelle: '21–31 Jahre', annahme: null },
+      geschlecht: 'male',
+      statistik: mittelSd('Mittelwert und Standardabweichung, aus zwei gedruckten Teilgruppen zusammengerechnet', um(gesamt.mittel), um(gesamt.sd)),
+      n, nBedeutung: 'Personen, beide Trainingsgruppen vor dem Training', qualitaet: 'C',
+      namensnennung: 'Wąsacz et al. (2026), J Clin Med, https://doi.org/10.3390/jcm15135176, © the authors, CC BY 4.0',
+      punkt: 'referenzdb/werte/bw-bjj-polen-2026-gesamt.json; blindlesung/bewegung.csv',
+      quelle: {
+        titel: 'Wąsacz et al. (2026): The Effect of the Experimental Training Program «Grappler Quest» on the Motor Fitness of Brazilian Jiu-Jitsu Athletes',
+        seite: null, doi: '10.3390/jcm15135176', pmid: null, pmcid: null, url: 'https://doi.org/10.3390/jcm15135176', jahr: 2026,
+      },
+      fund: { tabelle: 'Table 5', zeile: 'I pre-test, EXP und CON', spalte: 'Mittelwert, SD' },
+    })
+  })
+}
 
 // --- Schreiben -------------------------------------------------------------------
 

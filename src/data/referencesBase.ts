@@ -116,6 +116,15 @@ export const BINDUNG: Record<string, Bindung> = {
   wingate_fussball_erw: 'orientierung',
   // GenoFit 2021: Arm gestreckt, zwei Versuche; Mittel der Bestwerte beider Hände.
   griff_stehend_irland: 'orientierung',
+  // Martín-Ruiz & Ruiz-Sanchis 2026: Sportstudierende einer Universität, zwei Versuche; Quartile selbst gerechnet.
+  cmj_valencia: 'orientierung',
+  sj4_valencia: 'orientierung',
+  // Taati et al. 2022: 33 Personen, Handzeit; Median selbst gerechnet.
+  ttest_taekwondo: 'orientierung',
+  // Wąsacz et al. 2026: 44 Personen, nur Mittelwert und Streuung.
+  bjj_sprung: 'mittelwert',
+  bjj_bank: 'mittelwert',
+  bjj_judogi: 'mittelwert',
 }
 
 /**
@@ -380,13 +389,13 @@ export function withheldFromBase(eintraege: readonly ReferenzEintrag[]): Withhel
     .sort(nachId)
 }
 
-const KI_GELESEN = new Set(REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki' && e.herkunft?.fundweise !== 'eigene_auswertung').map((e) => e.id))
+const KI_GELESEN = new Set(REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki' && e.nutzung.art !== 'gemeinfrei').map((e) => e.id))
 
 /**
  * Die Werte haben zwei KI-Lesungen hinter sich, aber keine menschliche
  * Fachprüfung. Das steht am Vergleich dabei; die Güte der Studie
- * (`quality`) sagt darüber nichts. Eigene Auswertungen sind gerechnet, nicht
- * gelesen; dort steht der Prüfstand im Hinweis.
+ * (`quality`) sagt darüber nichts. Beim gemeinfreien Wettkampffeld steht der
+ * Prüfstand im Hinweis.
  */
 export const readByAi = (entry: Pick<ReferenceEntry, 'id'>): boolean => entry.id != null && KI_GELESEN.has(entry.id)
 

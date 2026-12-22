@@ -21,7 +21,7 @@ export const VARIANT_CODES = {
   /** Körper- und Armhaltung; 2 ist die Haltung der Anleitung (Ellbogen gebeugt), 3 der hängende, gestreckte Arm */
   posture: { 1: 'seated', 2: 'standing', 3: 'standing_arm_straight' },
   /** Haltezeit in der Hocke: die Zahl ist die Dauer in Sekunden */
-  holdSeconds: { 2: '2_s', 3: '3_s' },
+  holdSeconds: { 2: '2_s', 3: '3_s', 4: '4_s' },
   takeOff: { 1: 'standing', 2: 'approach_step' },
   punchType: { 1: 'jab', 2: 'cross', 3: 'hook', 4: 'uppercut' },
   bodySide: { 1: 'left', 2: 'right' },

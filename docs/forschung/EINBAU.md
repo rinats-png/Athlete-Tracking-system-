@@ -233,6 +233,36 @@ Nachprüfung) rückt ein Junge vom Median mit 5 Jahren auf etwa P87, mit 10 auf 
 Mit 15 Jahren hat laut Table 1 keine der Studien gemessen; der Wert ist aus der Kurve der Quelle geschätzt. Beides steht im Hinweis. Der Vergleich zum Fechten ist seit 20:00 zurückgezogen.
 Frühere Fassungen liegen im Archiv.
 
+### Bewegungsdaten: Sportstudierende, Taekwondo, Jiu-Jitsu (Stand 2026-12-22T23:30, nur Orientierung oder Gruppenmittel)
+
+Quellen: `referenzdb/werte/bw-*.json`, blind nachgerechnet in `blindlesung/bewegung.csv`. Alle drei Arbeiten stehen unter CC BY 4.0.
+Beide Lesungen stammen von KI, eine Fachprüfung fehlt.
+
+| Test | Gruppe | Personen | Was erscheint |
+|---|---|---|---|
+| `countermovement_jump` | Sportstudierende Valencia, Männer 18–24, Kontaktmatte | 123 | Viertel der Gruppe |
+| `squat_jump` | dieselben, 4 s in der Hocke (neue Ausführung), Kontaktmatte | 123 | Viertel der Gruppe |
+| `t_test_agility` | Taekwondo Iran, Männer 18–35, regional, Handstoppuhr | 33 | Median, als kleine Stichprobe gekennzeichnet |
+| `standing_broad_jump` | Jiu-Jitsu Polen, Männer 21–31, Wettkämpfer | 44 | Mittel, als kleine Stichprobe gekennzeichnet |
+| `bench_press_1rm` | dieselben, direktes 1RM | 44 | Mittel, als kleine Stichprobe gekennzeichnet |
+| `judogi_chin_up_reps` | dieselben | 44 | Mittel, als kleine Stichprobe gekennzeichnet |
+
+**Nicht übernommen**
+
+- **Rumpfhaltezeit Valencia:** Bei 23 aufeinanderfolgenden Männern (Kennung 28–53) liegt der Median bei 23 s, in den übrigen Abschnitten zwischen 64 und 109 s.
+  In 5000 zufälligen Reihenfolgen kam ein so tiefer Abschnitt nie vor. Die Quelle erklärt ihn nicht, er drückt P25 von 64,5 auf 49 s und den Median von 89,5 auf 78 s.
+- **Griffkraft Jiu-Jitsu:** Arm am Rumpf entlang, Ellbogenwinkel nicht genannt. Passt zu keiner Haltung der App sicher.
+- **Halten am Judogi, Jiu-Jitsu:** Die Quelle stoppt erst, wenn der Ellbogen über 90° aufgeht, die App schon, wenn das Kinn sinkt. Die Zeiten wären systematisch länger.
+- **Beobachtungswerte** (Y-Balance, Schulterbeweglichkeit) und die Boxjugend aus Mexiko.
+
+**Zweifel, die bleiben**
+
+- Valencia: Gewicht und Grösse der Datei wirken unecht (Frauen im Mittel grösser und schwerer als Männer, beide Angaben fast im Gleichschritt). Die App verwendet sie nicht.
+  Die Sprünge passen dagegen zusammen: CMJ und Squat Jump hängen eng zusammen (Rangkorrelation 0,92), Männer springen deutlich höher als Frauen, und kein Abschnitt fällt heraus.
+- Valencia: Für den CMJ steht «Hände an der Hüfte» nur mittelbar da («same starting position»). Welcher der zwei Versuche zählt, ist nicht ausdrücklich genannt.
+- Taekwondo: Die Zeiten liegen in der Zusatzdatei s004, die innen «S3 File» heisst. Die 17-Jährigen der Datei sind ausgeschlossen.
+- Jiu-Jitsu: Die Quelle druckt zwei zufällig geteilte Gruppen zu je 22; zusammengerechnet hat KYDON.
+
 ## Bestehende Vergleiche berichtigt
 
 ### Auswahl: Abweichung und fehlende Angabe

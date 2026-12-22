@@ -1,7 +1,7 @@
 """Feldtests bei Sportstudierenden (Martín-Ruiz und Ruiz-Sanchis 2026, Zenodo 18190244, CC-BY-4.0).
 
 Läuft über laden.py. Regeln: PLAN-BEWEGUNG.md. Beugehang und Abalakov bleiben draussen,
-weil Protokoll oder Messweg nicht zur App passen.
+weil Protokoll oder Messweg nicht zur App passen. Gerechnet wird nur die feste Stufe 18 bis 24 Jahre (PLAN-BEWEGUNG.md).
 """
 import csv
 
@@ -29,11 +29,13 @@ TESTS = [
         'Keine Höchstzeit genannt.']),
 ]
 GESCHLECHT = {'Male': 'm', 'Female': 'w'}
+ALTER = (18, 24)  # von uns gesetzt, bevor die Werte dieser Stufe gerechnet waren
 
 
 def rechnen(ordner):
     with open(g.datei(ordner, DATENSATZ), encoding='utf-8-sig', newline='') as f:
-        zeilen = list(csv.DictReader(f))
+        alle = list(csv.DictReader(f))
+    zeilen = [z for z in alle if ALTER[0] <= g.zahl(z['Age']) <= ALTER[1]]
     gruppen, unmoeglich = [], 0
     for spalte, test, kennzahl, einheit, schritt, hoechst, bedingungen in TESTS:
         for code, geschlecht in GESCHLECHT.items():
@@ -43,9 +45,9 @@ def rechnen(ordner):
             unmoeglich += len(paare) - len(gut)
             x = g.gruppe(gut, schritt=schritt, schluessel=f'sportstudierende|{spalte}|{geschlecht}',
                          test=test, passung='variante', bedingungen=bedingungen, kennzahl=kennzahl, einheit=einheit,
-                         besser='hoch', geschlecht=geschlecht,
+                         besser='hoch', geschlecht=geschlecht, alter_von=ALTER[0], alter_bis=ALTER[1],
                          merkmale={'population': 'sportstudierende', 'land': 'Spanien',
-                                   'alter_gedruckt': 'keine Altersangabe in der Quelle'})
+                                   'alter_herkunft': 'Einzelangaben der Quelle, Altersstufe von uns gesetzt'})
             x['zurueck_grund'] = 'Zu wenige Personen.' if x['p50'] is None else None
             gruppen.append(x)
     return g.ergebnis(
@@ -54,7 +56,7 @@ def rechnen(ordner):
                      'university students. Zenodo, doi 10.5281/zenodo.18190244. Eigene Auswertung durch KYDON. '
                      'Lizenz: https://creativecommons.org/licenses/by/4.0/',
         lizenz='CC-BY-4.0',
-        auswahl='Verglichen wird mit Sportstudierenden einer spanischen Universität, die mindestens dreimal je Woche '
-                'aktiv sind, nicht mit der Bevölkerung und nicht mit einer bestimmten Sportart.',
-        ausschluesse=[{'grund': 'Einzelwert nicht grösser als null oder unmöglich hoch (nur dieser Wert)', 'zeilen': unmoeglich}]
-        if unmoeglich else [], gruppen=gruppen)
+        auswahl='Verglichen wird mit 18- bis 24-jährigen Sportstudierenden einer spanischen Universität, die mindestens dreimal je Woche '
+                'aktiv sind (18-Jährige kommen darin nicht vor), nicht mit der Bevölkerung und nicht mit einer bestimmten Sportart.',
+        ausschluesse=[{'grund': 'ausserhalb der Altersstufe 18 bis 24', 'anzahl': len(alle) - len(zeilen)}] +
+                     ([{'grund': 'Einzelwert nicht grösser als null oder unmöglich hoch (nur dieser Wert)', 'zeilen': unmoeglich}] if unmoeglich else []), gruppen=gruppen)

@@ -1371,9 +1371,9 @@
     "en": "Vertical jump from a held squat, without a countermovement. The gap to the CMJ shows how well the stretch-shortening cycle is used.",
     "de": "Vertikalsprung aus gehaltener Hocke, ohne Ausholbewegung. Die Differenz zum CMJ zeigt, wie gut der Dehnungs-Verkürzungs-Zyklus genutzt wird."
   },
-  "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.": {
-    "en": "Hold a squat position still for two or three seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.",
-    "de": "Hocke einnehmen, zwei oder drei Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Die Haltezeit immer gleich wählen und angeben. Jeder Ausholimpuls macht den Versuch ungültig."
+  "Hold a squat position still for two, three or four seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.": {
+    "en": "Hold a squat position still for two, three or four seconds, then jump maximally with no dip. Always use the same hold time and state it. Any countermovement invalidates the attempt.",
+    "de": "Hocke einnehmen, zwei, drei oder vier Sekunden ruhig halten, dann ohne Nachfedern maximal nach oben springen. Die Haltezeit immer gleich wählen und angeben. Jeder Ausholimpuls macht den Versuch ungültig."
   },
   "Vertical jump (reach)": {
     "en": "Vertical jump (reach)",
@@ -3495,9 +3495,9 @@
     "en": "Take a squat position of approx. 90°.",
     "de": "Kniebeugeposition ca. 90° einnehmen."
   },
-  "Hold statically for 2 or 3 s; state the hold time.": {
-    "en": "Hold statically for 2 or 3 s; state the hold time.",
-    "de": "2 oder 3 s statisch halten; Haltezeit angeben."
+  "Hold statically for 2, 3 or 4 s; state the hold time.": {
+    "en": "Hold statically for 2, 3 or 4 s; state the hold time.",
+    "de": "2, 3 oder 4 s statisch halten; Haltezeit angeben."
   },
   "Jump maximally without countermovement.": {
     "en": "Jump maximally without countermovement.",
@@ -3507,9 +3507,9 @@
     "en": "Three attempts.",
     "de": "Drei Versuche."
   },
-  "2 or 3 s hold phase, always the same.": {
-    "en": "2 or 3 s hold phase, always the same.",
-    "de": "2 oder 3 s Haltephase, immer gleich."
+  "2, 3 or 4 s hold phase, always the same.": {
+    "en": "2, 3 or 4 s hold phase, always the same.",
+    "de": "2, 3 oder 4 s Haltephase, immer gleich."
   },
   "Linear acceleration performance.": {
     "en": "Linear acceleration performance.",
@@ -9186,5 +9186,41 @@
   "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 6 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.": {
     "en": "Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle. All weight classes together, load divided by body weight; this favours light people. Conventional and sumo stance are not separated. Age is missing for 6 of 100 starts, which are not counted; on average they lifted less. In the groups from age 70, values from 75 are usually lower. Counted by the name in the source; a few people may appear twice. Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.",
     "de": "Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben. Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen. Konventionell und Sumo sind nicht getrennt. Bei 6 von 100 Starts fehlt das Alter, sie zählen nicht mit; im Mittel hoben sie weniger. In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer. Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen. Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung."
+  },
+  "Sport science students in Spain, men aged 18 to 24": {
+    "en": "Sport science students in Spain, men aged 18 to 24",
+    "de": "Sportstudierende in Spanien, Männer von 18 bis 24 Jahren"
+  },
+  "Taekwondo, regional fighters from Iran": {
+    "en": "Taekwondo, regional fighters from Iran",
+    "de": "Taekwondo, regionale Kämpfer aus dem Iran"
+  },
+  "Brazilian jiu-jitsu, competitors from Poland": {
+    "en": "Brazilian jiu-jitsu, competitors from Poland",
+    "de": "Brasilianisches Jiu-Jitsu, Wettkämpfer aus Polen"
+  },
+  "Students of one university, active at least three times a week, not a population sample. Measured on a contact mat, two attempts instead of three as in the app. For this jump the source does not say explicitly whether the hands were on the hips. Quartiles calculated by KYDON from the individual values.": {
+    "en": "Students of one university, active at least three times a week, not a population sample. Measured on a contact mat, two attempts instead of three as in the app. For this jump the source does not say explicitly whether the hands were on the hips. Quartiles calculated by KYDON from the individual values.",
+    "de": "Studierende einer Universität, mindestens dreimal je Woche aktiv, keine Bevölkerungsstichprobe. Auf der Kontaktmatte gemessen, zwei Versuche statt drei wie in der App. Ob die Hände an der Hüfte lagen, sagt die Quelle für diesen Sprung nicht ausdrücklich. Quartile von KYDON aus den Einzelwerten gerechnet."
+  },
+  "Students of one university, active at least three times a week, not a population sample. Held in the squat for four seconds, hands on hips, measured on a contact mat. Two attempts, three in the app. Quartiles calculated by KYDON from the individual values.": {
+    "en": "Students of one university, active at least three times a week, not a population sample. Held in the squat for four seconds, hands on hips, measured on a contact mat. Two attempts, three in the app. Quartiles calculated by KYDON from the individual values.",
+    "de": "Studierende einer Universität, mindestens dreimal je Woche aktiv, keine Bevölkerungsstichprobe. Vier Sekunden in der Hocke gehalten, Hände an der Hüfte, auf der Kontaktmatte gemessen. Zwei Versuche, in der App drei. Quartile von KYDON aus den Einzelwerten gerechnet."
+  },
+  "Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts, of three in the app. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.": {
+    "en": "Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts, of three in the app. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.",
+    "de": "Von Hand gestoppt, zuerst nach links gelaufen, jede Markierung mit der Hand berührt. Der schnellere von zwei Versuchen zählt, in der App von dreien. Nur Männer mit Rot- oder Schwarzgurt aus einem Land. Median von KYDON aus den Einzelwerten gerechnet."
+  },
+  "Men with a blue to black belt from two clubs. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.": {
+    "en": "Men with a blue to black belt from two clubs. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.",
+    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen. Der weitere von zwei Sprüngen zählt, in der App von dreien. Gelandet wurde auf Turnmatten. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
+  },
+  "Men with a blue to black belt from two clubs. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.": {
+    "en": "Men with a blue to black belt from two clubs. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.",
+    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen. Ob die Stange die Brust berühren und die Arme ganz gestreckt sein mussten, beschreibt die Quelle nicht; in der App ist beides Pflicht. Das Körpergewicht ist nicht berücksichtigt. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
+  },
+  "Men with a blue to black belt from two clubs. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.": {
+    "en": "Men with a blue to black belt from two clubs. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.",
+    "de": "Männer mit Blau- bis Schwarzgurt aus zwei Vereinen. Die Quelle zählt eine Wiederholung bei grösster Beugung im Ellbogen, die App erst, wenn das Kinn über der Griffhöhe ist. Griffstelle, Tempo und Umgang mit Teilwiederholungen nennt die Quelle nicht. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet."
   }
 }

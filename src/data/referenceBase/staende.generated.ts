@@ -957,6 +957,9 @@ export const REFERENZSTAENDE: Referenzstand[] = [
   {
     "version": "2026-12-22T23:30",
     "regeln": {
+      "bjj-bank-male": "e177e832299cd14b",
+      "bjj-judogi-male": "1a7a66f3335b84ee",
+      "bjj-sprung-male": "ceaab179549030d1",
       "cmj-koivunen-female-21-25": "21034d641567cd32",
       "cmj-koivunen-female-26-30": "4980ed9f2bd0bdf4",
       "cmj-koivunen-female-31-35": "4cd6c82dfff05fa3",
@@ -976,6 +979,7 @@ export const REFERENZSTAENDE: Referenzstand[] = [
       "cmj-lesinski-male-12": "2dade1cf17a470b9",
       "cmj-lesinski-male-14": "8c4d6cb9f041bfcd",
       "cmj-lesinski-male-15": "b3745b09a388be94",
+      "cmj-valencia-male-18-24": "2a430c690ea3383a",
       "griff-genofit-female-18-29": "4974b89a615b2bde",
       "griff-genofit-female-30-39": "27bcc97ea8a531a9",
       "griff-genofit-female-40-49": "d4eb275add92053f",
@@ -1457,6 +1461,7 @@ export const REFERENZSTAENDE: Referenzstand[] = [
       "rudern-suszter-male-ab19": "0755e2c9a1674a6a",
       "sj2-jimenez-football-male": "bd41cad502650288",
       "sj2-jimenez-handball-male": "711efd1ae8d2fc46",
+      "sj4-valencia-male-18-24": "74b46b7ac01705b4",
       "slj-krichen-female-u11": "0ba05d03f4fdfb2c",
       "slj-krichen-female-u13": "46a7111cac77140e",
       "slj-krichen-female-u15": "3a410d425d329207",
@@ -1468,6 +1473,7 @@ export const REFERENZSTAENDE: Referenzstand[] = [
       "slj-nowak-male-14": "d5fc6c6aeb3dae6e",
       "slj-nowak-male-15": "ee678b8d908db21e",
       "slj-nowak-male-16": "5266efae12e748ff",
+      "ttest-taati-taekwondo-male": "ec2bec106fbecff7",
       "vo2max-amcohf-female-55-59": "2983cc0581015ed0",
       "vo2max-amcohf-female-60-64": "445311b54fe866d4",
       "vo2max-amcohf-female-65-69": "41111ab45583c4e4",

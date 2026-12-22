@@ -47,6 +47,12 @@ export const KENNZAHLEN: Record<
   modified_push_up_test: {
     reps: { einheit: 'Wdh.', richtung: 'higher_is_better', min: 0, max: 150 },
   },
+  judogi_chin_up_reps: {
+    reps: { einheit: 'Wdh.', richtung: 'higher_is_better', min: 0, max: 100 },
+  },
+  t_test_agility: {
+    durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 6, max: 25 },
+  },
   plank_hold: {
     durationSeconds: { einheit: 's', richtung: 'higher_is_better', min: 5, max: 900 },
   },
@@ -156,7 +162,8 @@ function pruefeAngaben(e: ReferenzEintrag, melde: (text: string) => void): void 
   }
 
   const eigen = e.herkunft?.fundweise === 'eigene_auswertung'
-  if ((e.nutzung.art === 'gemeinfrei') !== eigen) melde('gemeinfrei und eigene Auswertung gehören zusammen')
+  if (e.nutzung.art === 'gemeinfrei' && !eigen) melde('gemeinfrei nur als eigene Auswertung')
+  if (eigen && e.nutzung.art === 'cc_by' && !e.quelle.doi) melde('eigene Auswertung unter CC BY ohne DOI des Datensatzes')
   if (eigen && e.n === null) melde('eigene Auswertung ohne Personenzahl')
   // Die Auswahl rechnet mit dem Alter am Messtag; nach Jahrgang gruppierte Werte passten bis zu ein Jahr daneben.
   if (e.herkunft?.altersregel === 'jahrgang') melde('Altersregel Jahrgang kann die Auswahl noch nicht')

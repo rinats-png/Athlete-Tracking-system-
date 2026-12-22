@@ -4,30 +4,32 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 15 |
-| zusätzliche Testvariante möglich | 34 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 17 |
+| zusätzliche Testvariante möglich | 33 |
 | Quelle gefunden, aber nicht ausreichend geprüft | 20 |
 | Quelle vorhanden, Protokoll abweichend | 58 |
-| Nutzungsstatus ungeklärt | 14 |
+| Nutzungsstatus ungeklärt | 13 |
 | keine Quelle gefunden | 19 |
 | **Summe** | **160** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 7 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 8 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 8 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
 | `row_2000m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph19138115, 10.3390/jfmk11010039 | Nur Gruppenmittel für m+w 15–18 J. (rowing); m 16–39 J. (rowing) | – |
 | `back_squat_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
 | `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
-| `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
-| `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jfmk11030250, 10.3389/fphys.2024.1502694 | Nur Gruppenmittel für m+w 9–14 J. (handball); m 12–16 J. (football) | – |
-| `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423 | Nur Gruppenmittel für m+w 21–55 J.; m+w 12–15 J. | – |
-| `squat_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.7717/peerj.5937 | Nur Gruppenmittel für m 16–34 J. (football); m 16–34 J. (handball) | – |
+| `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176, openpowerlifting.org | Nur Orientierung für m 21–31 J. (bjj); m+w 20–79 J. (powerlifting) | – |
+| `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176, 10.3390/jfmk11030250, 10.3389/fphys.2024.1502694 | Nur Gruppenmittel für m 21–31 J. (bjj); m+w 9–14 J. (handball); m 12–16 J. (football) | – |
+| `t_test_agility` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0264910 | Nur Gruppenmittel für m 18–35 J. (taekwondo) | – |
+| `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423, 10.5281/zenodo.18190244 | Nur Orientierung für m+w 21–55 J.; m+w 12–15 J.; m 18–24 J. | – |
+| `squat_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.7717/peerj.5937, 10.5281/zenodo.18190244 | Nur Orientierung für m 16–34 J. (football); m 16–34 J. (handball); m 18–24 J. | – |
 | `vertical_jump_reach` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 30–64 J. | – |
 | `pull_up_max_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-021-04784-4 | Nur Orientierung für m+w 17–21 J. | – |
 | `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 25–79 J. | – |
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s12889-018-5891-x | Nur Orientierung für m+w 8–12 J. | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–39 J. (football) | – |
+| `judogi_chin_up_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jcm15135176 | Nur Gruppenmittel für m 21–31 J. (bjj) | – |
 | `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Gruppenmittel für m+w 55–75 J.; m+w 20–90 J. | – |
 | `modified_push_up_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 20–64 J. | – |
 | `seated_med_ball_throw` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fspor.2021.629453 | Nur Gruppenmittel für m 13–15 J. (basketball) | – |
@@ -36,7 +38,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `snatch_1rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v4i1.252 | WM-Ergebnisse je Lift nach Gewichtsklasse; bräuchte die Variante «Wettkampfergebnis», und die Klassen der Quelle (2018–2023) gelten nicht mehr | – |
 | `illinois_agility` | zusätzliche Testvariante möglich | 10.3390/su14116548 | Feld, Laufweg und Bauchlage der US-Feuerwehranwärter-Tabelle (CC BY) stimmen mit der App überein. Die Zeit läuft dort aber ab der ersten Bewegung, nicht ab dem Kommando; die App legt den Zeitstart nicht fest. Höchstens Orientierung: Männer und Frauen in gemeinsamen Zeitbändern, Personenzahl ungeklärt, nur Handzeit. | – |
 | `shuttle_5_10_5` | zusätzliche Testvariante möglich | 10.3390/ijerph19158952 | Eishockey-Jugend Québec (CC BY, m n = 80, w n = 107, Lichtschranke) wäre als enge Zusatzvariante brauchbar. Es fehlt eine Angabe: Keine der beiden Arbeiten nennt den Linienabstand. | – |
-| `t_test_agility` | zusätzliche Testvariante möglich | 10.3390/jfmk10010006 | Belegt, aber noch nicht eingebaut. Die chilenische Quelle (CC BY, 9–14 J., Lichtschranke) nennt genau die Kursmasse der App: 9,14 m und je 4,57 m. Die Bewegungsfolge steht dort nicht, sondern im zitierten Protokoll (Negra 2017); eine zweite freie Arbeit gibt dieses Protokoll wieder, und es gleicht der App. Nur Orientierung und nur bei Messung mit Lichtschranke. | – |
 | `weighted_pull_up_1rm` | zusätzliche Testvariante möglich | 10.1186/s13102-022-00502-5 | Eine freie Quelle: australische Spezialpolizei (47 Männer), direktes 1RM als Gesamtlast und je Körpermasse | – |
 | `farmers_carry` | zusätzliche Testvariante möglich | 10.3390/ijerph192113918 | Freie Werte (CC BY, Mittel/SD je Geschlecht) für eine feste Variante: 2 × 18 kg, 4 × 22,86 m, Feuerwehr-Anwärter | – |
 | `lactate_step_test` | zusätzliche Testvariante möglich | 10.3389/fphys.2019.00886 | Frei lizenzierte Werte für drei klar beschriebene Varianten: Laufband mit 4 mmol/l (Profifußballer), Laufband mit modifiziertem Dmax (Nachwuchskader) und Radergometer mit 3 mmol/l (Bevölkerung) | – |
@@ -149,7 +150,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `swim_100m_breaststroke` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
 | `swim_100m_butterfly` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |
 | `gi_grip_hang` | Nutzungsstatus ungeklärt | 10.12965/jer.1836020.010 | Inhaltlich derselbe Versuch wie judogi_chin_up_hold; passende Werte nur für Judo-Nachwuchs unter CC BY-NC, für erwachsene BJJ-Athleten nichts Ausreichendes | – |
-| `judogi_chin_up_reps` | Nutzungsstatus ungeklärt | 10.12965/jer.1836020.010 | Protokoll passt zu Agostinho 2018 (Kadetten/Junioren, n je Gruppe ≥35), Lizenz CC BY-NC; keine freie Alternative mit ausreichendem n | – |
 | `judogi_chin_up_hold` | Nutzungsstatus ungeklärt | 10.12965/jer.1836020.010 | Protokoll passt zu Agostinho 2018 (Ende bei Armstreckung; App: Kinn sinkt), Lizenz CC BY-NC. Freie BJJ-Quelle zu klein und anderes Abbruchkriterium | – |
 | `fencing_endurance_test` | Nutzungsstatus ungeklärt | 10.18725/oparu-4274 | Das Ulmer Stufenprotokoll ist in zwei frei lesbaren Dissertationen beschrieben: 7 m, Start 3 km/h, +1 km/h je 3 min, 30 s Pause, Abbruch bei Erschöpfung oder dreimaligem Verfehlen | – |
 | `swim_50m` | Nutzungsstatus ungeklärt | 10.1038/s41598-022-13837-3 | Zweimal gelesen und eingebaut, aber gesperrt: Der Artikel ist CC BY, die Rechte an der Ergebnisdatenbank dahinter sind offen. Entscheid des Betreibers. | – |

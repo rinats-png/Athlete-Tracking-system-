@@ -54,8 +54,12 @@ test('jede Kennzahl gehört zu einem Test im Katalog', () => {
 })
 
 test('Zahlen stehen nur unter CC BY, gesperrte Arbeiten nur als Fundstelle', () => {
-  // Gemeinfrei ist nur die eigene Auswertung offener Daten; alles Veröffentlichte steht unter CC BY.
-  expect(REFERENZBASIS.eintraege.every((e) => e.nutzung.art === (e.herkunft?.fundweise === 'eigene_auswertung' ? 'gemeinfrei' : 'cc_by'))).toBe(true)
+  // Gemeinfrei ist nur eine eigene Auswertung offener Daten; eigene Auswertungen freier Datensätze (CC BY) nennen deren DOI.
+  for (const e of REFERENZBASIS.eintraege) {
+    const eigen = e.herkunft?.fundweise === 'eigene_auswertung'
+    expect(eigen || e.nutzung.art === 'cc_by', e.id).toBe(true)
+    expect(e.nutzung.art === 'gemeinfrei' || e.quelle.doi || !eigen, e.id).toBeTruthy()
+  }
   const gesperrt = REFERENZBASIS.fundstellen.filter((f) => f.grund !== 'zweitlesung_fehlt')
   expect(gesperrt.length).toBeGreaterThan(0)
   for (const f of REFERENZBASIS.fundstellen) expect(f).not.toHaveProperty('statistik')

@@ -54,11 +54,11 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Hände an Hüften.", "Hands on hips."),
       bi("Kniebeugeposition ca. 90° einnehmen.", "Take a squat position of approx. 90°."),
-      bi("2 oder 3 s statisch halten; Haltezeit angeben.", "Hold statically for 2 or 3 s; state the hold time."),
+      bi("2, 3 oder 4 s statisch halten; Haltezeit angeben.", "Hold statically for 2, 3 or 4 s; state the hold time."),
       bi("Ohne Gegenbewegung maximal springen.", "Jump maximally without countermovement."),
       bi("Drei Versuche.", "Three attempts."),
     ],
-    timeSpec: bi("2 oder 3 s Haltephase, immer gleich.", "2 or 3 s hold phase, always the same."),
+    timeSpec: bi("2, 3 oder 4 s Haltephase, immer gleich.", "2, 3 or 4 s hold phase, always the same."),
     scoring: bi("Sprunghöhe in cm.", "Jump height in cm."),
   },
   sprint_10m: {
