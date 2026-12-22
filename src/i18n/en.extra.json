@@ -3455,6 +3455,8 @@
     "closedNote": "This block is closed. You can only view it."
   },
   "player": {
+    "minutesMissing": "No measured time. Please enter the duration.",
+    "minutesInvalid": "Enter the duration in whole minutes from 1 to 600.",
     "eyebrow": "Session",
     "title": "Session of the day",
     "intro": "Guides you through the session of the day. Works offline.",
@@ -4363,6 +4365,7 @@
     "sessionsOfWeek": "Sessions in week {{n}}"
   },
   "setlog": {
+    "invalid": "{{field}}: only {{min}} to {{max}}. Nothing was changed, the set is still open.",
     "title": "Set log",
     "count": "Sets logged: {{n}}",
     "note": "Tick a set once it is done. Prefilled numbers only count once ticked.",

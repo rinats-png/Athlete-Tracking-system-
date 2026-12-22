@@ -3455,6 +3455,8 @@
     "closedNote": "Denne blokken er avsluttet. Du kan bare se på den."
   },
   "player": {
+    "minutesMissing": "Ingen målt tid. Skriv inn varigheten.",
+    "minutesInvalid": "Skriv inn varigheten i hele minutter fra 1 til 600.",
     "eyebrow": "Økt",
     "title": "Dagens økt",
     "intro": "Leder deg gjennom dagens økt. Fungerer uten nett.",
@@ -4363,6 +4365,7 @@
     "sessionsOfWeek": "Økter uke {{n}}"
   },
   "setlog": {
+    "invalid": "{{field}}: bare {{min}} til {{max}}. Ingenting er endret, settet er fortsatt åpent.",
     "title": "Settlogg",
     "count": "Loggede sett: {{n}}",
     "note": "Kryss av et sett når det er gjort. Forhåndsutfylte tall teller først når de er krysset av.",

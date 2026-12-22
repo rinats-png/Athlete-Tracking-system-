@@ -3455,6 +3455,8 @@
     "closedNote": "Denne blok er afsluttet. Du kan kun se den."
   },
   "player": {
+    "minutesMissing": "Ingen målt tid. Indtast varigheden.",
+    "minutesInvalid": "Indtast varigheden i hele minutter fra 1 til 600.",
     "eyebrow": "Session",
     "title": "Dagens session",
     "intro": "Fører dig gennem dagens session. Virker uden net.",
@@ -4363,6 +4365,7 @@
     "sessionsOfWeek": "Pas i uge {{n}}"
   },
   "setlog": {
+    "invalid": "{{field}}: kun {{min}} til {{max}}. Intet er ændret, sættet er stadig åbent.",
     "title": "Sætlog",
     "count": "Loggede sæt: {{n}}",
     "note": "Sæt flueben, når sættet er lavet. Forudfyldte tal tæller først med flueben.",

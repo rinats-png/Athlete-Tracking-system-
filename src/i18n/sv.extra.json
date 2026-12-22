@@ -3455,6 +3455,8 @@
     "closedNote": "Det här blocket är avslutat. Du kan bara titta på det."
   },
   "player": {
+    "minutesMissing": "Ingen uppmätt tid. Ange varaktigheten.",
+    "minutesInvalid": "Ange varaktigheten i hela minuter från 1 till 600.",
     "eyebrow": "Pass",
     "title": "Dagens pass",
     "intro": "Leder dig genom dagens pass. Fungerar utan nätverk.",
@@ -4363,6 +4365,7 @@
     "sessionsOfWeek": "Pass vecka {{n}}"
   },
   "setlog": {
+    "invalid": "{{field}}: endast {{min}} till {{max}}. Inget har ändrats, setet är fortfarande öppet.",
     "title": "Setlogg",
     "count": "Loggade set: {{n}}",
     "note": "Bocka av ett set när det är gjort. Förifyllda värden räknas först när de är bockade.",

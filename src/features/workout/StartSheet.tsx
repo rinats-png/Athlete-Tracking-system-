@@ -5,6 +5,7 @@ import { PACE_RULES, PACE_SOURCES, type RiegelGroup } from '@/data/paceRules'
 import { formatMinSec, formatTarget, parseRunTarget, parseTarget, type RunTargetMode, type TargetUnit } from '@/domain/targetPace'
 import type { SheetPart, StartKind } from '@/domain/trainingStart'
 import { cn } from '@/lib/utils'
+import { invalidSetFields, SET_LIMITS } from '@/domain/setLog'
 import { DecimalInput } from '@/components/ui/DecimalInput'
 
 /**
@@ -76,9 +77,16 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
   useEffect(() => go.current?.focus(), [])
 
   const setPart = (i: number, k: 'weightKg' | 'reps' | 'sets', v: string) =>
-    setList((l) => l.map((p, n) => (n === i ? { ...p, [k]: v === '' ? (k === 'sets' ? p.sets : null) : Math.max(0, Math.min(k === 'weightKg' ? 1000 : k === 'reps' ? 300 : 20, Number(v))) } : p)))
+    setList((l) => l.map((p, n) => (n === i ? { ...p, [k]: v === '' ? (k === 'sets' ? 0 : null) : Number(v) } : p)))
+  // Nichts wird still begrenzt: ungültige Werte bleiben stehen und sperren den Start.
+  const invalidOf = (p: SheetPart) => [
+    ...invalidSetFields({ weightKg: p.weightKg, reps: p.reps }).map((f) => t('setlog.invalid', { field: t(`setlog.f.${f}`), min: SET_LIMITS[f].min, max: SET_LIMITS[f].max })),
+    ...(Number.isInteger(p.sets) && p.sets >= 1 && p.sets <= 20 ? [] : [t('setlog.invalid', { field: t('startSheet.sets'), min: 1, max: 20 })]),
+  ]
+  const blocked = list.some((p) => invalidOf(p).length > 0)
 
   const start = () => {
+    if (blocked) return
     if (kind === 'strength' || kind === 'bodyweight' || kind === 'mixed') onStart({ kind: 'sets', parts: list })
     else if (rv) onStart({ kind: 'run', values: { ...rv, value: parseRunTarget(rv.mode, text) } })
     else if (cyclic) onStart({ kind: 'cyclic', unit: cyclic.unit, value: parseTarget(cyclic.unit, cyc) })
@@ -116,13 +124,14 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
                     )}
                     <label className="text-[12px]">
                       <span className="label-tag">{t('setlog.f.reps')}</span>
-                      <input type="number" inputMode="numeric" min={0} max={300} value={p.reps ?? ''} onChange={(e) => setPart(i, 'reps', e.target.value)} data-testid={`start-sheet-reps-${p.part}`} className={input} />
+                      <input type="number" inputMode="numeric" min={0} max={SET_LIMITS.reps.max} value={p.reps ?? ''} onChange={(e) => setPart(i, 'reps', e.target.value)} data-testid={`start-sheet-reps-${p.part}`} className={input} />
                     </label>
                     <label className="text-[12px]">
                       <span className="label-tag">{t('startSheet.sets')}</span>
-                      <input type="number" inputMode="numeric" min={1} max={20} value={p.sets} onChange={(e) => setPart(i, 'sets', e.target.value)} data-testid={`start-sheet-sets-${p.part}`} className={input} />
+                      <input type="number" inputMode="numeric" min={1} max={20} value={p.sets || ''} onChange={(e) => setPart(i, 'sets', e.target.value)} data-testid={`start-sheet-sets-${p.part}`} className={input} />
                     </label>
                   </div>
+                  {invalidOf(p).length > 0 && <p role="alert" className="mt-2 text-[12px] text-warning" data-testid={`start-sheet-invalid-${p.part}`}>{invalidOf(p).join(' ')}</p>}
                   {progression?.[p.part] && (
                     <p className="mt-2 text-[12px] text-accent-text" data-testid={`start-sheet-progression-${p.part}`}>
                       {t('setlog.progression.title')} · <span className="text-ink-muted">{t('setlog.progression.source')}</span>
@@ -187,7 +196,7 @@ export function StartSheet({ title, kind, parts, progression, run, paceOffers, c
         </div>
         {/* «Start» immer an derselben Stelle: unten, volle Breite. */}
         <div className="border-t border-line px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <button ref={go} type="button" onClick={start} data-testid="start-sheet-go" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold">
+          <button ref={go} type="button" onClick={start} disabled={blocked} data-testid="start-sheet-go" className="k-action disabled:opacity-45 flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold">
             <Play size={20} aria-hidden />{t('startSheet.go')}
           </button>
         </div>
