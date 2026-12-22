@@ -85,25 +85,18 @@ test.describe('Bildschirme', () => {
 
   test('Kiosk: auslassen, messen, Alter zum Messdatum und Stempel; Korrektur vom Testtag aus', async ({ page }) => {
     await seed(page, ['Ida', 'Ben'])
-    // 10-m-Sprint: für diese Person gibt es eine Referenz, also auch einen Stempel.
-    await page.evaluate(() => {
-      const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
-      store.testDays[0].testSlugs = ['sprint_10m']
-      // Die 10-m-Referenz gilt nur für Karate (die 30-m-Angabe ohne Primärquelle ist entfernt).
-      for (const a of store.athletes) a.profile.disciplineId = 'karate'
-      localStorage.setItem('kydon.data.v1', JSON.stringify(store))
-    })
+    // Griffkraft: für einen 19-Jährigen gibt es eine Referenz, also auch einen Stempel.
     await go(page, `/trainer/kiosk?test=standing_broad_jump&tag=${DAY}`)
     // Die Station gehört nicht zum Testtag: kein Auslassen.
     await page.getByTestId('kiosk-athlete-p-0').click()
     await expect(page.getByTestId('kiosk-skip')).toHaveCount(0)
 
-    await go(page, `/trainer/kiosk?test=sprint_10m&tag=${DAY}`)
+    await go(page, `/trainer/kiosk?test=grip_strength&tag=${DAY}`)
     await page.getByTestId('kiosk-athlete-p-1').click()
     await page.getByTestId('kiosk-skip').click()
     await expect(page.getByTestId('kiosk-progress')).toContainText('0 von 1')
-    expect((await stored(page)).testDays[0].skipped).toEqual([{ athleteId: 'p-1', testSlug: 'sprint_10m' }])
-    await page.getByTestId('kiosk-input-1').fill('1,8')
+    expect((await stored(page)).testDays[0].skipped).toEqual([{ athleteId: 'p-1', testSlug: 'grip_strength' }])
+    await page.getByTestId('kiosk-input-1').fill('41')
     await page.getByTestId('kiosk-save').click()
     await expect(page.getByTestId('kiosk-all-done')).toBeVisible()
 
@@ -116,13 +109,13 @@ test.describe('Bildschirme', () => {
     expect(result.reference).toEqual(expected)
 
     await go(page, '/trainer/testtag/d1')
-    await page.getByTestId('station-toggle-sprint_10m').click()
+    await page.getByTestId('station-toggle-grip_strength').click()
     await page.getByRole('button', { name: 'Ansehen und korrigieren' }).click()
     await page.waitForURL(`**/ergebnis/${result.id}`)
     await page.getByRole('button', { name: 'Wert korrigieren' }).click()
-    await page.getByLabel(/^Zeit|^Dauer/).first().fill('4.4')
+    await page.getByLabel(/^Griffkraft/).first().fill('44')
     await page.getByRole('button', { name: 'Korrektur speichern' }).click()
-    await expect.poll(async () => Object.values((await stored(page)).athletes[1].results[0].values)[0]).toBe(4.4)
+    await expect.poll(async () => Object.values((await stored(page)).athletes[1].results[0].values)[0]).toBe(44)
     const after = await stored(page)
     expect(after.activeAthleteId).toBe('p-0')
     expect(after.athletes[1].results).toHaveLength(1)

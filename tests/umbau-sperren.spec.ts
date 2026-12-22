@@ -11,6 +11,7 @@ import { personalBests } from '../src/domain/historyQuery'
 import { rateResult } from '../src/domain/rating'
 import { metricKeysFor, referenceStampStatus, ruleById, ruleIdOf, selectReferences, type RatingContext } from '../src/domain/referenceSelection'
 import { deltaPercent, isPersonalBest } from '../src/lib/scoring'
+import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 
 /**
@@ -141,4 +142,31 @@ test('der Grund «zurückgezogen» steht in allen 8 Sprachen', () => {
   const texte = LANGS.map((lang) => JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.json`, import.meta.url), 'utf-8')).rating.gap.reference_withdrawn)
   for (const text of texte) expect(text?.length ?? 0).toBeGreaterThan(40)
   expect(new Set(texte).size).toBe(LANGS.length)
+})
+
+test('Ergebnisansicht: Grund und Eigenvergleich stehen da, die alte Einordnung nicht', async ({ page }) => {
+  const { resetState } = await import('./helpers')
+  const cooper = WITHDRAWN_REFERENCES.find((w) => w.id === 'cooper-1968')!
+  const messung = (id: string, day: string, distanceM: number) => ({
+    ...result('cooper_12min', { id, performedAt: `${day}T09:00:00.000Z`, values: { distanceM }, metrics: {}, score: distanceM, ageYears: 28 }),
+    protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+    photo: null,
+    reference: { ruleId: cooper.ruleIds[0], referenceVersion: '2026-12-22T07:00' },
+  })
+  const data = emptyData()
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1998-01-01' })
+  data.athletes[0].results = [messung('alt', '2026-03-01', 2500), messung('neu', '2026-05-01', 2700)] as StoredResult[]
+  await resetState(page)
+  await page.evaluate((store) => {
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    localStorage.setItem('kydon.mode', 'guest')
+  }, data)
+  await page.goto('/ergebnis/neu', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('self-comparison')).toContainText('mehr als damals')
+  await expect(page.getByTestId('reclassified')).toBeVisible()
+  await expect(page.getByText(/frühere Vergleichswert für diesen Test ist zurückgezogen/).first()).toBeVisible()
+  await expect(page.getByTestId('result-comparison')).not.toContainText(/Perzentil|Cooper-Originalnormen/)
+  const gespeichert = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results.map((r: { reference: unknown }) => r.reference))
+  expect(gespeichert).toEqual(data.athletes[0].results.map((r) => r.reference))
 })

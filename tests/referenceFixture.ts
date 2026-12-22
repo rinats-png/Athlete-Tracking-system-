@@ -28,3 +28,18 @@ export function withReference<T>(entry: Partial<ReferenceEntry> & Pick<Reference
     REFERENCES.splice(REFERENCES.indexOf(full), 1)
   }
 }
+
+/** VO2max über beide Geschlechter und ohne Sportart — erfunden, nur für Prüffälle. */
+export const VO2_POPULATION = {
+  testSlug: '*',
+  metricKey: 'vo2max_ml_kg_min',
+  method: 'mean_sd',
+  mean: 40,
+  sd: 5,
+  cohort: 'population',
+  cohortLabel: { de: 'Bevölkerung (erfunden)', en: 'Population (invented)' },
+  disciplineIds: undefined,
+  sex: 'all',
+  ageMin: 18,
+  ageMax: 65,
+} as const

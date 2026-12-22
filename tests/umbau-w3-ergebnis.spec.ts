@@ -100,46 +100,46 @@ test('4: ab vier Messungen heisst es «innerhalb Messfehler» oder «echte Ände
 })
 
 test('5: Modellperzentil mit ≈ und Hinweis, publiziertes ohne, nie 0 oder 100', async ({ page }) => {
-  const model = result('countermovement_jump', { jumpHeightCm: 35 })
-  expect(rateResult(model, context(['mma'])).comparison?.entry.method).toBe('mean_sd')
-  expect(lines(model, 'mma')[0].key).toBe('percentileModel')
-  const extreme = result('countermovement_jump', { jumpHeightCm: 150 }, { performedAt: '2026-05-02T09:00:00.000Z' })
-  await seed(page, [model, extreme], 'mma')
+  const model = result('grip_strength', { gripKg: 35 })
+  expect(rateResult(model, context(['fencing'])).comparison?.entry.method).toBe('mean_sd')
+  expect(lines(model, 'fencing')[0].key).toBe('percentileModel')
+  const extreme = result('grip_strength', { gripKg: 95 }, { performedAt: '2026-05-02T09:00:00.000Z' })
+  await seed(page, [model, extreme], 'fencing')
   await open(page, model)
   await expect(page.getByTestId('result-standing')).toHaveText(/^≈ Perzentil \d+$/)
   await expect(page.getByTestId('result-comparison')).toContainText('Modellschätzung aus Mittelwert und Streuung')
   await open(page, extreme)
   await expect(page.getByTestId('result-standing')).not.toHaveText(/Perzentil (0|100)\b/)
 
-  // Publiziertes Perzentil: der Bestand hat derzeit keine Stützstellen-Gruppe, daher nachgestellt.
-  const rating = rateResult(model, context(['mma']))
+  // Publiziertes Perzentil an derselben Gruppe, nachgestellt.
+  const rating = rateResult(model, context(['fencing']))
   const published = { ...rating, comparison: { ...rating.comparison!, entry: { ...rating.comparison!.entry, method: 'percentiles' as const } } }
-  expect(meaningLines({ result: model, rating: published, results: [model], locale: 'de', nextInput: input('mma', [model]) })[0].key).toBe('percentile')
+  expect(meaningLines({ result: model, rating: published, results: [model], locale: 'de', nextInput: input('fencing', [model]) })[0].key).toBe('percentile')
 })
 
 test('6: Ergebnisansicht und CSV nennen dieselbe Regel', async ({ page }) => {
-  const r = result('countermovement_jump', { jumpHeightCm: 35 })
-  const candidate = lookupCandidate(r, context(['mma']))!
-  await seed(page, [r], 'mma')
+  const r = result('grip_strength', { gripKg: 35 })
+  const candidate = lookupCandidate(r, context(['fencing']))!
+  await seed(page, [r], 'fencing')
   await open(page, r)
   await expect(page.getByTestId('result-comparison')).toHaveAttribute('data-rule', candidate.ruleId)
   const athlete = emptyData().athletes[0]
-  athlete.profile = { ...athlete.profile, sex: 'male', birthDate: '1998-01-01', disciplineId: 'mma' }
+  athlete.profile = { ...athlete.profile, sex: 'male', birthDate: '1998-01-01', disciplineId: 'fencing' }
   athlete.results = [r]
   expect(resultsToCsv({ ...athlete, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')).toContain(candidate.ruleId)
 })
 
 test('7: alter Stempel und geänderte Regel zeigen «Einordnung neu berechnet»', async ({ page }) => {
-  const base = result('countermovement_jump', { jumpHeightCm: 35 })
-  const current = { ...base, reference: referenceStampOf(base, context(['mma'])) }
-  expect(reclassification(base, context(['mma']))).toBeNull()
-  expect(reclassification(current, context(['mma']))).toBeNull()
-  const old = result('countermovement_jump', { jumpHeightCm: 36 }, { performedAt: '2026-05-02T09:00:00.000Z', reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
-  expect(reclassification(old, context(['mma']))).toBe('recalculated')
+  const base = result('grip_strength', { gripKg: 35 })
+  const current = { ...base, reference: referenceStampOf(base, context(['fencing'])) }
+  expect(reclassification(base, context(['fencing']))).toBeNull()
+  expect(reclassification(current, context(['fencing']))).toBeNull()
+  const old = result('grip_strength', { gripKg: 36 }, { performedAt: '2026-05-02T09:00:00.000Z', reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
+  expect(reclassification(old, context(['fencing']))).toBe('recalculated')
   const gone = result('rope_climb', { reps: 4, ropeHeightM: 5 }, { reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
   expect(reclassification(gone, context())).toBe('withdrawn')
 
-  await seed(page, [current, old], 'mma')
+  await seed(page, [current, old], 'fencing')
   await open(page, current)
   await expect(page.getByTestId('reclassified')).toHaveCount(0)
   await open(page, old)
