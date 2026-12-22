@@ -36,7 +36,8 @@ Verzeichnis, Regeln und Prüfung: `docs/forschung/referenzdb/README.md`. OpenPow
 | KiGGS/DEGS Laktat Rad (OSF u8h9b): beste gefundene Quelle für Laktatschwellen, aber ohne Lizenz; bräuchte eine Anfrage | Entscheidung des Nutzers |
 | Schweizer Läufe 1999–2019 (Artikel CC BY): Zeiten stammen von Zeitmessfirmen, deren Rechte offen sind | Entscheidung des Nutzers |
 | Mendeley- und Dryad-Datensätze, die sich nur im Browser laden lassen (Liste: Verzeichnis, «nicht erreichbar») | Mensch lädt von Hand |
-| 20-m-Shuttle-Run: KYDON beschreibt die Wertung uneinheitlich (`testProcedure.ts`: letzte vollständige Stufe, `protocolV1.ts`: letzte vollständige Strecke), die Bedeutung der halben Stufe fehlt. Vor jedem Fremdvergleich festlegen | Sitzung Referenzen, bei Bedarf Entscheidung des Nutzers |
+| 20-m-Shuttle-Run: Wertung laut Sitzung Referenzen auf `cloud/s-referenzen-abnahme` vereinheitlicht (zuletzt ganz gelaufene Stufe), hier noch nicht enthalten. Offen: Eingabeschritt 0,5 | Sitzung Referenzen |
+| Medizinballwurf im Sitzen: Nullpunkt der Messung festlegen. Modifizierter Liegestütz: Haltung, Tiefe und Takt festlegen. Vorher kein Fremdvergleich | Sitzung Referenzen, bei Bedarf Entscheidung des Nutzers |
 | 1,5-Meilen-Lauf (USA) und 20-m-Shuttle-Run (Barcelona): geprüft und zurückgestellt, weil Protokoll oder Zählweise nicht belegt sind. Klärung nur durch Anfrage bei den Autoren | Entscheidung des Nutzers |
 | Kraft-, Sprung- und Sprintdaten aus der Suche: Protokollvergleich, dann Regeln festlegen und rechnen | Sitzung Referenzdatenbank (läuft) |
 | Eigene Varianten nötig: Shuttle-Run in FitnessGram-Fassung, Yo-Yo IR1 für Kinder über 16 m | Entscheidung des Nutzers |
