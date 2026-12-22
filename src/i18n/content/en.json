@@ -8539,9 +8539,9 @@
     "en": "Léger (1988) version. A different version gives different levels and is a protocol deviation.",
     "de": "Fassung nach Léger (1988). Eine andere Fassung ergibt andere Stufen und ist eine Protokollabweichung."
   },
-  "Ends after two consecutive missed lines; the last fully completed shuttle counts.": {
-    "en": "Ends after two consecutive missed lines; the last fully completed shuttle counts.",
-    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Strecke."
+  "Ends after two consecutive missed lines; the last fully completed stage counts.": {
+    "en": "Ends after two consecutive missed lines; the last fully completed stage counts.",
+    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Stufe."
   },
   "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.": {
     "en": "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.",
