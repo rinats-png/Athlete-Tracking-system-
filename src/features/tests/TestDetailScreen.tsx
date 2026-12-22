@@ -1,6 +1,6 @@
 import { comparableResults } from '@/domain/change'
 import { useMemo } from 'react'
-import { ScrollRegion } from '@/features/coach/ScrollRegion'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Play } from 'lucide-react'

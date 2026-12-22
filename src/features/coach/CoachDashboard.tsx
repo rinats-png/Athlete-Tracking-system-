@@ -10,7 +10,7 @@ import { athleteRows, coachSummary, type AthleteRow } from '@/domain/coach'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/types/domain'
-import { ScrollRegion } from './ScrollRegion'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
  * Übersicht für Trainer (§37, §38).

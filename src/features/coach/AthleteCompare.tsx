@@ -17,7 +17,7 @@ import { axisLabel } from '@/data/profileAxes'
 import { formatDate, formatMeasurement } from '@/lib/format'
 import type { AppLocale } from '@/types/domain'
 import { pick } from '@/i18n/pick'
-import { ScrollRegion } from './ScrollRegion'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
  * Athleten nebeneinander (§37, §38).
