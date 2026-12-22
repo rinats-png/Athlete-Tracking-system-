@@ -48,6 +48,12 @@ Festgelegt nach der ersten und zweiten Lesung der Griffsport-Tabellen, also in K
 ## Mindestgrössen nach dem Betreiberentscheid (22.12.2026, umgesetzt 18 Uhr UTC, alle Werte bekannt)
 
 Altersgrenzen stehen nur so da, wie die Quelle sie nennt, nie als kleinstes und grösstes Alter der Rohdaten.
+Einzige Ausnahme: eine feste Altersstufe, die wir selbst setzen und nach der wir die Personen aus den Einzelangaben auswählen.
+
+**Sportstudierende, berichtigt am 22.12.2026, etwa 19 Uhr UTC:** Der Vermerk «keine Altersangabe in der Quelle» war falsch, die Datei nennt das Alter je Person. Festgelegt ist jetzt die Stufe 18 bis 24 Jahre;
+gewählt nach der Zahl der Personen je Stufe und in Kenntnis der alten Werte (ohne Altersgrenze), aber bevor die Werte der Stufe gerechnet waren. Fünf Männer ab 25 fallen weg, es bleiben 123.
+Gezeigt werden die Quartile nur Männern von 18 bis 24.
+
 Unter 30 Personen kein Fremdvergleich. Ab 30 Orientierung, ab 50 Median, ab 120 Quartile, ab 200 P10/P90, ab 400 P5/P95. Diese Zahlen ersetzen die früheren Anzeigegrenzen in diesem Dokument.
 Die Grösse erlaubt nur, sie verpflichtet nicht: Fachliche Gründe senken die Anzeige weiter. Mischt die Quelle Niveaus, muss ein Niveau allein die Grösse sicher erreichen, sonst
 wird nichts gezeigt (Taekwondo: nur die 33 Regionalen ab 18; Tennis: Mädchen ab 15 nicht). Ergebnis je Gruppe: [NEUBEWERTUNG-BEWEGUNG.md](NEUBEWERTUNG-BEWEGUNG.md).

@@ -512,7 +512,7 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. Unlicense des Zusammenstellers sagt nichts über fremde Rechte; Herkunft laut README wrkout/exercises.json, dessen Textquelle nicht angegeben ist.",
+   "grund": "Zum Namensabgleich und als Verweis für die Ausführung benutzt, keine Texte oder Bilder übernommen. Unlicense des Zusammenstellers sagt nichts über fremde Rechte; Herkunft laut README wrkout/exercises.json, dessen Textquelle nicht angegeben ist.",
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_doppelt"
@@ -585,7 +585,7 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "lizenz_ausgeschlossen",
-   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. Überwiegend CC BY-SA. Code AGPL-3.0+ (nicht verwendet).",
+   "grund": "Zum Namensabgleich und als Verweis für die Ausführung benutzt, keine Texte oder Bilder übernommen. Überwiegend CC BY-SA. Code AGPL-3.0+ (nicht verwendet).",
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_doppelt"
@@ -1269,7 +1269,7 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. Reha nach Knie/Hand-OP u. a.; kaum Überschneidung.",
+   "grund": "Zum Namensabgleich und als Verweis für die Ausführung benutzt, keine Texte oder Bilder übernommen. Reha nach Knie/Hand-OP u. a.; kaum Überschneidung.",
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_doppelt"
@@ -1509,7 +1509,7 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "lizenz_ausgeschlossen",
-   "grund": "Nur zum Namensabgleich benutzt, keine Texte oder Bilder übernommen. SA, aus wger abgeleitet (keine unabhängige zweite Quelle), ungeprüft. Schema/Vokabular Apache-2.0.",
+   "grund": "Zum Namensabgleich benutzt; die maschinell erzeugten Anleitungen zählen nicht als Beleg, keine Texte oder Bilder übernommen. SA, aus wger abgeleitet (keine unabhängige zweite Quelle), ungeprüft. Schema/Vokabular Apache-2.0.",
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_doppelt"
@@ -3618,7 +3618,7 @@
    "personen": 156,
    "messungen_verwertbar": 384,
    "entscheidung": "verwendet",
-   "grund": "Männer (n = 128): CMJ, Squat Jump und Rumpfstrecker als eigene Variante. Frauen (n = 28) unter der Mindestzahl. Beugehang passt nicht zum gestreckten Hang der App, der Abalakov-Messweg ist widersprüchlich.",
+   "grund": "Männer von 18 bis 24 Jahren (n = 123, fünf ältere weggelassen): CMJ, Squat Jump und Rumpfstrecker als eigene Variante. Frauen (n = 28) unter der Mindestzahl. Beugehang passt nicht zum gestreckten Hang der App, der Abalakov-Messweg ist widersprüchlich.",
    "tests": [
     "countermovement_jump",
     "squat_jump",

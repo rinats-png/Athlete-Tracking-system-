@@ -23,6 +23,7 @@ PERZENTILE = ['p5', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95']
 MINDEST = {'p50': 50, 'p25': 120, 'p75': 120, 'p10': 200, 'p90': 200, 'p5': 400, 'p95': 400}
 # Betreiberentscheid 22.12.2026; «orientierung» heisst ohne Note und Rang, unter 50 Personen mit Hinweis auf die kleine Stichprobe
 ANZEIGE = {'keine': 1, 'orientierung': 30, 'median': 50, 'quartile': 120, 'p10p90': 200, 'p5p95': 400}
+ALTER_MOEGLICH = range(3, 111)  # ausserhalb ist es ein Tippfehler
 MAIL = re.compile(r'[\w.+-]+@[\w-]+\.[a-z]{2,}', re.I)
 
 
@@ -64,14 +65,19 @@ def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
         if not g.get(feld) and not (gesperrt and feld == 'einheit'):  # wartet gerade auf die Einheit
             yield f'{ort}: {feld} fehlt'
     von, bis = g.get('alter_von'), g.get('alter_bis')
-    if von is not None and bis is not None and von > bis:
+    if type(von) is int and type(bis) is int and von > bis:
         yield f'{ort}: Altersgrenzen verdreht'
+    z = g.get('zeigen_alter')
+    for feld, x in [('alter_von', von), ('alter_bis', bis), *(('zeigen_alter', x) for x in (z if isinstance(z, list) else []))]:
+        if x is not None and (type(x) is not int or x not in ALTER_MOEGLICH):
+            yield f'{ort}: {feld} = {x!r} ist kein mögliches Alter'
     if 'zeigen_alter' in g:
-        z = g['zeigen_alter']
         if art != 'publiziert':
             yield f'{ort}: zeigen_alter nur bei publizierten Werten'
         elif not (isinstance(z, list) and len(z) == 2 and all(x is None or type(x) is int for x in z) and z != [None, None]):
             yield f'{ort}: zeigen_alter ist keine Liste [von, bis] in ganzen Jahren'
+        elif any(x is not None and type(x) is not int for x in (von, bis)):
+            pass  # schon gemeldet, Vergleich nicht möglich
         elif None not in z and z[0] > z[1]:
             yield f'{ort}: zeigen_alter verdreht'
         elif (von is not None and (z[0] is None or z[0] < von)) or (bis is not None and (z[1] is None or z[1] > bis)):
@@ -105,6 +111,12 @@ def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
     if zeigen != 'keine':
         if not g.get('bedingungen'):
             yield f'{ort}: gezeigte Gruppe ohne Bedingungen'
+        if not g.get('test'):
+            yield f'{ort}: gezeigte Gruppe ohne Test'
+        if art == 'empirisch' and (von is None or bis is None):
+            yield f'{ort}: gezeigte empirische Gruppe braucht beide Altersgrenzen'
+        if art == 'publiziert' and (von is None) != (bis is None) and 'zeigen_alter' not in g:
+            yield f'{ort}: Gruppe mit nur einer Altersgrenze braucht zeigen_alter'
         if g.get('zurueck_grund'):
             yield f'{ort}: zurückgehaltene Gruppe darf nichts zeigen'
         if g.get('passung') == 'nicht':
@@ -128,6 +140,16 @@ def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
 
 def schluessel(w, g):
     return json.dumps([w.get('datensatz'), *(g.get(k) for k in ('test', 'kennzahl', 'geschlecht', 'n', 'alter_von', 'merkmale'))], sort_keys=True)
+
+
+def doppelte(ort, w):
+    """Dieselbe Gruppe zweimal in einer Datei, auch wenn sich nur Zahlen oder Personenzahl unterscheiden."""
+    gesehen = set()
+    for i, g in enumerate(w['gruppen'], 1):
+        k = json.dumps([g.get(f) for f in ('test', 'kennzahl', 'einheit', 'geschlecht', 'alter_von', 'alter_bis', 'merkmale', 'bedingungen')], sort_keys=True)
+        if k in gesehen:
+            yield f'{ort}#{i}: Gruppe doppelt'
+        gesehen.add(k)
 
 
 def main(wurzel, quellcode):
@@ -157,6 +179,7 @@ def main(wurzel, quellcode):
             if not w.get('zuschreibung') or not w.get('auswahl') or w.get('lizenz') != e['lizenz']:
                 fehler.append(f'{name}: Zuschreibung, Auswahl oder Lizenz fehlt oder weicht ab')
             benannt.add(name)
+            fehler += doppelte(name, w)
             fehlt = {g['test'] for g in w['gruppen'] if g.get('test')} - set(e.get('tests') or [])
             if fehlt:
                 fehler.append(f"{e['id']}: Tests fehlen im Verzeichnis: {', '.join(sorted(fehlt))}")
@@ -167,6 +190,7 @@ def main(wurzel, quellcode):
     gesperrt = [*sorted((wurzel / 'wartend').glob('bw-*.json')), *sorted((wurzel / 'ohne-vergleich').glob('bw-*.json'))]
     for pfad in gesperrt:
         w = json.loads(pfad.read_text(encoding='utf-8'))
+        fehler += doppelte(f'{pfad.parent.name}/{pfad.name}', w)
         for i, g in enumerate(w['gruppen'], 1):
             fehler += pruefe_gruppe(f'{pfad.parent.name}/{pfad.name}#{i}', g, w['art'], tests, gesperrt=True)
             if schluessel(w, g) in offen_gruppen:

@@ -106,9 +106,7 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 
 | Offen | Wartet auf |
 |---|---|
-| Acht Übungen (6, 25, 29, 36, 41, 42, 47, 55) stützen die Ausführung nur auf maschinell erzeugte Anleitungen: auf «Quelle fehlt» setzen | Datensitzung Bewegung |
-| Werte der Sportstudierenden haben keine Altersangabe: Wem werden sie gezeigt? | Betreiber, vor der Anzeige |
-| `pruefe.py`: fünf Lücken, vor allem fehlendes `zeigen_alter` bei einseitig offener Altersgruppe | Datensitzung Bewegung |
+| Nachtrag auf `cloud/r-daten-bewegung-2` (Übungsquellen, Altersstufe der Sportstudierenden, `pruefe.py` mit 35 Negativproben) gegenlesen | Sitzung Wissenschaft |
 
 ## Stand 22.12. — Gegenprüfung der Referenzdatenbank (Zweig `cloud/s-wissenschaft-ad`)
 
@@ -143,7 +141,7 @@ nichts eingebaut. Nach den Mindestgrössen des Betreibers zeigbar ([Tabelle](for
 | Griffkraft ab 55 Jahren (Taiwan, 3332 Personen): Die Quelle druckt weder Einheit noch Gerät. Klären könnten das nur die Autoren | Betreiber (Kontaktaufnahme) |
 | CMJ von 183 boxenden Jugendlichen: Orientierung nur für 15- und 16-Jährige, weil die Quelle keine Altersgrenzen druckt | Einbau, Sitzung Referenzen |
 | «Knie zur Wand» in cm als neue Messgrösse? Geprüfte Werte von 693 Basketball-Jugendlichen liegen bereit | Koordination, danach Betreiber |
-| 57 Übungsvorschläge (noch auf `cloud/r-daten-bewegung`): Belege aus maschinell erzeugten Anleitungen zählen nicht, danach 35 Entwürfe, 16 ohne Quelle, 6 erst nach Prüfung durch einen Judo- oder Ringertrainer | Fachprüfung |
+| 56 Übungsvorschläge ([Übersicht](forschung/referenzdb/uebungen/README.md)): 50 Entwürfe mit Quelle für die Ausführung (15 davon nur teilweise), 6 erst nach Prüfung durch einen Judo- oder Ringertrainer | Fachprüfung |
 | Vor dem Einbau dieser Übungen: Warntexte in 8 Sprachen, Namen der neuen Geräte, Platz für Hinweise (auch Schwangerschaft), Aufsicht und Alter | Sitzung App |
 | Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) und 10.5061/dryad.8qb118r (Kinder, Sit-and-Reach) | Betreiber |
 | Geprüfte Gruppen einbauen; das Feld `publiziert_zeigen` ist mit dem Einbauplan abgestimmt. Y-Balance-Kader: Die Quelle nennt keine Altersgrenzen, nach dem Einbauplan also Quartile ohne Stufe | Sitzung Referenzen, nach Gegenprüfung |
@@ -152,8 +150,8 @@ nichts eingebaut. Nach den Mindestgrössen des Betreibers zeigbar ([Tabelle](for
 Regelverstösse beim Beschaffen, abgestellt: Rohdaten mit einzelnen Personennamen lagen rund 40 Minuten im Container (gelöscht, nie eingecheckt); einige Dateien wurden geladen, bevor der Artikel auf
 engere Rechte gelesen war; mehrere Verlagsseiten wurden abgerufen, ohne ihre Bedingungen für automatischen Zugriff zu prüfen.
 
-Übernommen ohne die Historie des Zweigs. Unabhängige Prüfung: [PRUEFUNG-BEWEGUNG.md](forschung/referenzdb/PRUEFUNG-BEWEGUNG.md). Offen daraus: Die drei Quartilgruppen der Sportstudierenden
-(Valencia) tragen keine Altersangabe; vor der Anzeige klären, wem sie gezeigt werden.
+Übernommen ohne die Historie des Zweigs. Unabhängige Prüfung: [PRUEFUNG-BEWEGUNG.md](forschung/referenzdb/PRUEFUNG-BEWEGUNG.md). Die drei Quartilgruppen der Sportstudierenden
+(Valencia) gelten jetzt nur für Männer von 18 bis 24 Jahren (123 Personen); die Quelle nennt das Alter je Person doch.
 
 ## Stand 22.12. — Kraftdreikampf, kleine Gruppen gegengeprüft (Zweig `cloud/s-wissenschaft-ad`)
 
