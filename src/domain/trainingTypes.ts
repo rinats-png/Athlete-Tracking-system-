@@ -76,6 +76,8 @@ export interface EvidenceRule {
   eligibleFamilies: SportFamily[]
   eligiblePhases: Phase[]
   minimumTrainingAgeYears?: number
+  /** Lebensalter der untersuchten Gruppe [von, bis]; ausserhalb ist die Regel nicht wählbar. */
+  ageRange?: [number, number]
 
   prescription: {
     frequencyPerWeek?: Range

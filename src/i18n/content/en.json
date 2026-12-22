@@ -1111,9 +1111,9 @@
     "en": "Maximal strength. With more than one repetition the 1RM is estimated using Epley.",
     "de": "Maximalkraft. Bei mehr als einer Wiederholung wird das 1RM nach Epley geschätzt."
   },
-  "After warm-up sets, work up to a maximum in 2–5 attempts. Only clean repetitions count.": {
-    "en": "After warm-up sets, work up to a maximum in 2–5 attempts. Only clean repetitions count.",
-    "de": "Nach Aufwärmsätzen in 2–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen."
+  "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.": {
+    "en": "After warm-up sets, work up to a maximum in 3–5 attempts. Only clean repetitions count.",
+    "de": "Nach Aufwärmsätzen in 3–5 Versuchen an das Maximum herantasten. Nur saubere Wiederholungen zählen."
   },
   "Barbell, rack, plates": {
     "en": "Barbell, rack, plates",
@@ -1595,9 +1595,9 @@
     "en": "Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.",
     "de": "Maximale isometrische Griffkraft. In allen Griffkampfsportarten regelmässig leistungsbegrenzend und in keiner Wettkampfleistung enthalten."
   },
-  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.": {
-    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.",
-    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
+  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.": {
+    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with 30–60 s rest. If the second hand is recorded, the app reports the side difference.",
+    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit 30–60 s Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
   },
   "Dead hang": {
     "en": "Dead hang",
@@ -3319,9 +3319,9 @@
     "en": "Elbows under the shoulders, feet hip width; fix the position before the start.",
     "de": "Ellenbogen unter den Schultern, Füsse hüftbreit; die Position vor dem Start festlegen."
   },
-  "One attempt. The clock runs until the position is given up.": {
-    "en": "One attempt. The clock runs until the position is given up.",
-    "de": "Ein Versuch. Die Zeit läuft, bis die Position aufgegeben wird."
+  "One attempt. The clock runs until the first visible drop of the hips.": {
+    "en": "One attempt. The clock runs until the first visible drop of the hips.",
+    "de": "Ein Versuch. Die Zeit läuft bis zum ersten sichtbaren Absinken der Hüfte."
   },
   "Shoulder, hip and knee stay in line; a dropping hip ends the attempt.": {
     "en": "Shoulder, hip and knee stay in line; a dropping hip ends the attempt.",
@@ -3347,17 +3347,17 @@
     "en": "Set the dynamometer grip span to the hand and note the setting.",
     "de": "Griffweite des Dynamometers auf die Hand einstellen und die Einstellung notieren."
   },
-  "Three attempts per hand, alternating, with at least 30 seconds rest. The highest value per hand counts.": {
-    "en": "Three attempts per hand, alternating, with at least 30 seconds rest. The highest value per hand counts.",
-    "de": "Drei Versuche je Hand im Wechsel, mit mindestens 30 Sekunden Pause. Gewertet wird der höchste Wert je Hand."
+  "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.": {
+    "en": "Three attempts per hand, alternating, with 30–60 s rest. The highest value per hand counts.",
+    "de": "Drei Versuche je Hand im Wechsel, mit 30–60 s Pause. Gewertet wird der höchste Wert je Hand."
   },
   "The arm stays in the fixed position; no swinging, no bracing against the body.": {
     "en": "The arm stays in the fixed position; no swinging, no bracing against the body.",
     "de": "Der Arm bleibt in der festgelegten Haltung; kein Schwung, kein Anlehnen an den Körper."
   },
-  "The squeeze is held for two to three seconds, not applied as a jerk.": {
-    "en": "The squeeze is held for two to three seconds, not applied as a jerk.",
-    "de": "Der Druck wird zwei bis drei Sekunden gehalten, nicht ruckartig gegeben."
+  "The squeeze is held for 3–5 s, not applied as a jerk.": {
+    "en": "The squeeze is held for 3–5 s, not applied as a jerk.",
+    "de": "Der Druck wird 3–5 s gehalten, nicht ruckartig gegeben."
   },
   "Stop on pain in hand, wrist or elbow.": {
     "en": "Stop on pain in hand, wrist or elbow.",
@@ -7443,9 +7443,9 @@
     "en": "Record measuring height/location, sun/shade and device.",
     "de": "Messhöhe/Ort, Sonne/Schatten und Gerät dokumentieren."
   },
-  "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.": {
-    "en": "°C WBGT. The source file names >28 °C as an ACSM-related threshold for postponing competition, mentioned in the register description; local rules take precedence.",
-    "de": "°C WBGT. Quelldatei nennt >28 °C als in Registerbeschreibung erwähnte ACSM-bezogene Wettkampfverschiebungsgrenze; lokale Regeln haben Vorrang."
+  "°C WBGT. Local rules take precedence.": {
+    "en": "°C WBGT. Local rules take precedence.",
+    "de": "°C WBGT. Lokale Regeln haben Vorrang."
   },
   "Local muscle oxygenation at rest and during exercise.": {
     "en": "Local muscle oxygenation at rest and during exercise.",
@@ -7631,9 +7631,9 @@
     "en": "HR recovery",
     "de": "HF-Rückgang"
   },
-  "After 3 min of defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.": {
-    "en": "After 3 min of defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.",
-    "de": "Nach 3 min definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe."
+  "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.": {
+    "en": "After a defined interval load (e.g. 6 × 10 s hard / 50 s easy on the bike): heart rate at the end and after 60 s of rest.",
+    "de": "Nach definierter Intervallbelastung (z. B. 6 × 10 s hart / 50 s locker am Bike): Herzfrequenz am Ende und nach 60 s Ruhe."
   },
   "Same load, same recovery position (seated or standing). Caffeine, sleep and room temperature affect heart rate – note them.": {
     "en": "Same load, same recovery position (seated or standing). Caffeine, sleep and room temperature affect heart rate – note them.",
@@ -8539,9 +8539,9 @@
     "en": "Léger (1988) version. A different version gives different levels and is a protocol deviation.",
     "de": "Fassung nach Léger (1988). Eine andere Fassung ergibt andere Stufen und ist eine Protokollabweichung."
   },
-  "Ends after two consecutive missed lines; the last fully completed shuttle counts.": {
-    "en": "Ends after two consecutive missed lines; the last fully completed shuttle counts.",
-    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Strecke."
+  "Ends after two consecutive missed lines; the last fully completed stage counts.": {
+    "en": "Ends after two consecutive missed lines; the last fully completed stage counts.",
+    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Stufe."
   },
   "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.": {
     "en": "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.",

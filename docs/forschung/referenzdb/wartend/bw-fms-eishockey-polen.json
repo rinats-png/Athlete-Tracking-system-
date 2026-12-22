@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "datensatz": "bw-fms-eishockey-polen",
+ "art": "publiziert",
+ "zuschreibung": "Grabara u. a. (2023), Journal of Human Kinetics, doi 10.5114/jhk/161548. Gruppenwerte aus den Tabellen übernommen. Lizenz: https://creativecommons.org/licenses/by/4.0/",
+ "lizenz": "CC-BY-4.0",
+ "auswahl": "Verglichen wird mit Eishockeyprofis in Polen.",
+ "plan": "PLAN-BEWEGUNG.md, Abschnitt Gleichgewicht",
+ "ausschluesse": [],
+ "gruppen": [
+  {"test": "fms_total", "beobachtungswert": true, "passung": "variante", "bedingungen": ["Sieben Aufgaben, je 0 bis 3 Punkte, zusammen höchstens 21; Schmerz zählt 0.", "Drei Versuche, bester zählt; bei Seitenunterschied der niedrigere Wert; vor dem Aufwärmen; eine Prüfperson."], "kennzahl": "Gesamtwert", "einheit": "Punkte", "besser": "hoch", "geschlecht": "m", "alter_von": 18, "alter_bis": 38, "merkmale": {"sport": "Eishockey", "niveau": "Profis", "land": "Polen", "alter_mittel_sd": "24.5 ± 6.1"}, "n": 86, "n_art": "personen", "p5": null, "p10": null, "p25": null, "p50": 15, "p75": null, "p90": null, "p95": null, "mittel": 14.8, "sd": 2.38, "fundstelle": "Tab. 2", "lesestand": "zwei", "publiziert_zeigen": "keine", "zurueck_grund": "Beobachtungswert: Vergleich mit anderen nicht freigegeben"}
+ ]
+}

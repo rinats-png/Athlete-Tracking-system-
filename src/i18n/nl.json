@@ -394,6 +394,7 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Hartslag aan het einde",
+    "hrAfter1min": "Hartslag na 1 min",
     "hrAfter60Bpm": "Hartslag na 60 s",
     "successfulAttempts": "Geslaagde pogingen",
     "posture": "Lichaamshouding",
@@ -1266,7 +1267,7 @@
     },
     "best": {
       "title": "Records",
-      "why": "Beste e1RM per oefening, met verloop. Geschat via Epley met RIR — geen gemeten 1RM.",
+      "why": "Beste e1RM per oefening, met verloop. Geschat via Epley met RIR — geen gemeten 1RM. KYDON-regel, niet wetenschappelijk getoetst: de reserve (RIR) telt als herhalingen. De laatste 4 weken worden vergeleken met de 4 ervoor, vanaf vier trainingsdagen in het eerdere blok en twee in het laatste. Een verschil telt pas boven je gebruikelijke schommeling, en minstens ongeveer 3 % (één herhaling).",
       "empty": "Records ontstaan met de eerste sessie.",
       "sessions_one": "{{count}} sessie",
       "sessions_other": "{{count}} sessies",
@@ -1274,7 +1275,7 @@
       "block": {
         "up": "laatste 4 weken {{delta}} % boven de 4 ervoor",
         "down": "laatste 4 weken {{delta}} % onder de 4 ervoor",
-        "unchanged": "laatste 4 weken onveranderd tegenover de 4 ervoor"
+        "within_noise": "laatste 4 weken: geen herkenbaar verschil met de 4 ervoor"
       }
     },
     "week": {
@@ -1334,7 +1335,6 @@
       "stress_above_baseline": "Stress: gem7 {{recent}} ligt {{pct}} % boven gem28 {{base}}.",
       "weight_change_fast": "Gewicht: {{kg}} kg in zeven dagen ({{pct}} %), buiten het ingestelde kader van {{limit}} % per week.",
       "adherence_low": "Plantrouw: gem7 {{recent}} van 5, onder de ingestelde drempel {{limit}}.",
-      "plateau": "{{exercise}}: e1RM van de laatste vier weken ({{current}} kg) onveranderd tegenover de vier ervoor ({{previous}} kg).",
       "data_thin": "Volledigheid {{pct}} % van de laatste 14 dagen, onder de ingestelde {{limit}} %."
     },
     "decision": {
@@ -1461,9 +1461,9 @@
     },
     "reference": {
       "title": "Referentie, geen doel",
-      "why": "Gemeten wint van geschat: het waargenomen verbruik staat vóór het berekende.",
+      "why": "Beide verbruikswaarden zijn schattingen. Die uit je invoer staat voorop, die uit de formule ernaast.",
       "observed": "Waargenomen verbruik",
-      "observedMeta": "uit {{days}} dagen inname en {{delta}} kg gewichtsverandering over 28 dagen",
+      "observedMeta": "uit {{days}} dagen met maaltijden en {{delta}} kg verschil tussen de eerste en de laatste week (21 dagen uit elkaar)",
       "observedNeeds": "vereist {{days}} dagen met maaltijden en gewicht aan begin en eind",
       "tdee": "Berekend verbruik",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1478,7 +1478,7 @@
         "1_725": "Zeer actief",
         "1_9": "Extreem actief"
       },
-      "formula": "Basaal metabolisme volgens Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·jaar ± constante. Schattingsfout ongeveer ±{{error}} %. De PAL is zelf opgegeven, niet gemeten.",
+      "formula": "Basaalmetabolisme volgens Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·jaren ± constante. In studies met volwassen sporters lag de formule maar bij ongeveer de helft binnen ±10% van de gemeten waarde (O’Neill et al. 2023, CC BY 4.0). Zie haar als een grove schatting. De PAL is een eigen opgave, geen meting.",
       "noTarget": "Dit is een maatstaf, geen doel. De app zegt niet wat je moet eten."
     },
     "links": {

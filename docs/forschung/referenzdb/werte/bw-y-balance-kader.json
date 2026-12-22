@@ -10,6 +10,7 @@
  "gruppen": [
   {
    "test": "y_balance_composite",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Y-Balance-Kit, barfuss, Ferse bleibt am Boden, Arme frei.",
@@ -46,6 +47,7 @@
   },
   {
    "test": "y_balance_composite",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Y-Balance-Kit, barfuss, Ferse bleibt am Boden, Arme frei.",
@@ -82,6 +84,7 @@
   },
   {
    "test": "y_balance_composite",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Y-Balance-Kit, barfuss, Ferse bleibt am Boden, Arme frei.",
@@ -118,6 +121,7 @@
   },
   {
    "test": "y_balance_composite",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Y-Balance-Kit, barfuss, Ferse bleibt am Boden, Arme frei.",
@@ -154,6 +158,7 @@
   },
   {
    "test": "y_balance_composite",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Y-Balance-Kit, barfuss, Ferse bleibt am Boden, Arme frei.",
@@ -190,6 +195,7 @@
   },
   {
    "test": "y_balance_composite",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Y-Balance-Kit, barfuss, Ferse bleibt am Boden, Arme frei.",
@@ -226,6 +232,7 @@
   },
   {
    "test": "y_balance_composite",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Y-Balance-Kit, barfuss, Ferse bleibt am Boden, Arme frei.",
