@@ -93,7 +93,7 @@ export function clearFormat<R extends FormatRow>(rows: R[]): R[] {
     if (plain(r)) full = r.values.weightKg ?? full
     if (r.done || !r.fmt) return r
     const { fmt: _f, goal: _g, restS: _r, share, kind, ...rest } = r
-    const values = share != null && full != null && r.values.weightKg === shareOf(full, share) ? { ...r.values, weightKg: full } : r.values
+    const values = share != null && full != null && 'weightKg' in r.values && (!r.edited || r.values.weightKg === shareOf(full, share)) ? { ...r.values, weightKg: full } : r.values
     return { ...rest, values, ...(kind && share == null ? { kind } : {}) } as unknown as R
   })
 }

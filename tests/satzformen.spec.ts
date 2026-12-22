@@ -119,6 +119,10 @@ test.describe('Gegenprüfung', () => {
     // Nur Wiederholungen eingetragen: die Last war trotzdem ein Vorschlag.
     rows[1] = { ...rows[1], edited: true, values: { ...rows[1].values, reps: 6 } }
     expect(clearFormat(rows)[1].values).toEqual({ weightKg: 100, reps: 6 })
+    // Volle Last geändert, noch nicht abgehakt: auch die Vorschläge folgen.
+    const more = applyFormat(open(3, 100), 'drop_sets', steps('drop_sets'))
+    more[0] = { ...more[0], edited: true, values: { ...more[0].values, weightKg: 120 } }
+    expect(kg(clearFormat(more))).toEqual([120, 120, 120])
   })
 
   test('Laufende Form noch einmal angetippt: Geändertes bleibt', () => {

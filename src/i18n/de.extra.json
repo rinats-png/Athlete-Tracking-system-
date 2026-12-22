@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Als Block übernehmen",
       "hint": "Der Block beginnt am nächsten Montag. Danach kannst du Einheiten ändern; jede Änderung braucht einen Grund.",
-      "toBlock": "Zum aktiven Block"
+      "toBlock": "Zum aktiven Block",
+      "pauses": "Dein laufender Plan wird dabei pausiert. Du findest ihn unter «Pausierte Pläne» und kannst ihn dort fortsetzen."
     },
     "openSession": "Offene Einheit: Absicht ohne belegte Dosis"
   },

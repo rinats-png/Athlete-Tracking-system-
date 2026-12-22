@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Ta i bruk som blokk",
       "hint": "Blokken starter neste mandag. Etterpå kan du endre økter; hver endring krever en begrunnelse.",
-      "toBlock": "Til aktiv blokk"
+      "toBlock": "Til aktiv blokk",
+      "pauses": "Den pågående planen din settes på pause. Du finner den under «Planer på pause» og kan fortsette den der."
     },
     "openSession": "Åpen økt: hensikt uten belagt dose"
   },

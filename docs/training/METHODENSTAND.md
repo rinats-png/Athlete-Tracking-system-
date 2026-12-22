@@ -14,7 +14,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | nicht geplant | 4 |
 | Summe | 84 |
 
-- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training oder Tagebuch. Fünf davon spielt `methodenBestand` im Browser gegen einen Bau der Integration durch (9, 23, 41, 43, 75). Die anderen fünf (31, 34, 35, 36, 46) sind Planung oder Auswertung. Genannt ist dort der vorhandene Prüffall zum Bereich, nicht einer zur Methode.
+- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training oder Tagebuch. Fünf davon spielt `methodenBestand` im Browser gegen einen Bau der Integration durch (9, 23, 41, 43, 75); bei Tabata startet er die Uhr und trägt die Runden von Hand ein. Die anderen fünf (31, 34, 35, 36, 46) sind Planung oder Auswertung. Genannt ist dort der vorhandene Prüffall zum Bereich, nicht einer zur Methode.
 - «Gegengelesen» heisst: Ein unbeteiligter Prüfer hat Code und Texte gelesen. Es ist **keine Abnahme** und keine fachliche Prüfung.
 - «Nur teilweise» zählt nicht als eingebaut. Bei 37, 64, 72, 79, 82 und 83 ist auf dem Zweig die Trennung in bewegt und gehalten dazugekommen, die Methode selbst ist damit nicht vollständig.
 - Alle Trainingsbildschirme brauchen den Schalter `VITE_TRAINING_PLAN`. Die Uhrformate und Satzformen sind fachlich ungeprüft.
