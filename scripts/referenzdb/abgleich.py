@@ -1,0 +1,118 @@
+"""Vergleicht die erste Rechnung ungerundet mit der unabhängigen zweiten (Plan §8).
+
+Aufruf: python3 -I scripts/referenzdb/abgleich.py <datensatz-id>
+Die zweite Rechnung liegt ausserhalb des Repositorys unter forschungsdaten/kontrolle/.
+Rückkehrcode 1 bei jeder Abweichung.
+"""
+import importlib
+import json
+import sys
+from pathlib import Path
+
+HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER))
+import gemeinsam as g  # noqa: E402
+
+DATEN = Path('/home/user/forschungsdaten')
+PROZENTE = ('p5', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95')
+
+
+def modul(datensatz_id):
+    for pfad in sorted(HIER.glob('*.py')):
+        if pfad.stem in ('gemeinsam', 'laden', 'abgleich') or pfad.stem.startswith('kontrolle'):
+            continue
+        m = importlib.import_module(pfad.stem)
+        if getattr(m, 'DATENSATZ', {}).get('id') == datensatz_id:
+            return m
+    raise SystemExit(f'kein Modul für {datensatz_id}')
+
+
+def sprint(m, erste, zweite):
+    kz = {'zeit_10m': 't10', 'zeit_20m': 't20', 'zeit_30m': 't30', 'zeit_40m': 't40', 'abschnitt_20_40m': 't20_40'}
+    alter = {'unter20': (None, 19), '20-29': (20, 29), '30-39': (30, 39)}
+    a = {(kz[x['kennzahl']], x['geschlecht'], x['alter_von'], x['alter_bis'], x['merkmale'].get('sport')): x for x in erste}
+    b = {(x['kennzahl'], x['geschlecht'], *alter.get(x['merkmale'].get('alter'), (None, None)),
+          m.SPORT.get(x['merkmale'].get('sport'))): x for x in zweite['gruppen']}
+    return a, b
+
+
+def cmj(m, erste, zweite):
+    """Nur Kennzahlen, die die erste Rechnung ausgibt; die zweite hat weitere Spalten."""
+    def name(k):
+        for text, kurz in (('from Take Off V', 'absprunggeschwindigkeit'), ('from Flight T', 'flugzeit'), ('Eccentric Deceleration', 'kraftmessplatte')):
+            if text in k:
+                return ('bremsimpuls' if kurz == 'kraftmessplatte' else 'sprunghoehe', kurz, 'beidbeinig' if 'BILATERAL' in k else 'links')
+        return None
+    a = {(x['kennzahl'], x['merkmale'].get('verfahren'), x['merkmale']['sprung'], x['merkmale']['population'], x['geschlecht']): x
+         for x in erste if x['merkmale']['sprung'] in ('beidbeinig', 'links')}
+    b = {(*name(x['kennzahl']), x['merkmale']['gruppe'], x['geschlecht']): x for x in zweite['gruppen'] if name(x['kennzahl'])}
+    return a, b
+
+
+def opl(m, erste, zweite):
+    return ({m.schluessel(x): x for x in erste}, {m.schluessel_kontrolle(x): x for x in zweite['gruppen']})
+
+
+def schwimmen(m, erste, zweite):
+    lage = {'FR': 'freistil', 'BA': 'ruecken', 'BR': 'brust', 'BU': 'schmetterling'}
+    b = {(t['geschlecht'], lage.get(t['lage']), t['strecke'], 'querschnitt' if t['art'] == 'cross' else 'laengsschnitt',
+          str(t['alter']).split('-')[0]): t for t in zweite['tabellen']}
+    fehler = 0
+    for x in erste:
+        me = x['merkmale']
+        t = b[(x['geschlecht'], me['lage'], me['strecke_m'], me['analyse'], str(x['alter_von']))]
+        for p, wert in x['perzentile'].items():
+            if abs(wert - t['perzentile'][p]) > 1e-6:
+                fehler += 1
+                print('  Abweichung', x['test'], x['geschlecht'], x['alter_von'], me['analyse'], p, wert, t['perzentile'][p])
+    print(f'{len(erste)} Tabellenzeilen verglichen, {fehler} Abweichungen')
+    return fehler
+
+
+ARTEN = {'sprint-pjonbm': (sprint, 'sprint', 0.01), 'cmj-15525532': (cmj, 'cmj_bremsimpuls', 0.1),
+         'openpowerlifting': (opl, 'openpowerlifting', None), 'schwimmen-born': (None, 'schwimmen', None)}
+
+
+def main():
+    datensatz_id = sys.argv[1]
+    zuordnung, datei, schritt = ARTEN[datensatz_id]
+    m = modul(datensatz_id)
+    g.runden = lambda x, s: x
+    erste = m.rechnen(DATEN / datensatz_id)['gruppen']
+    zweite = json.loads((DATEN / 'kontrolle' / f'{datei}.json').read_text('utf-8'))
+    if zuordnung is None:
+        return 1 if schwimmen(m, erste, zweite) else 0
+    a, b = zuordnung(m, erste, zweite)
+    if len(a) != len(erste) and datensatz_id != 'cmj-15525532':
+        raise SystemExit('Schlüssel der ersten Rechnung nicht eindeutig')
+    nur_a, nur_b = [k for k in a if k not in b], [k for k in b if k not in a]
+    print(f'Gruppen: erste {len(a)}, zweite {len(b)}, nur erste {len(nur_a)}, nur zweite {len(nur_b)}', nur_a[:4], nur_b[:4])
+    n_ab = wert_ab = ki_ab = werte = kis = 0
+    for k in a.keys() & b.keys():
+        x, y = a[k], b[k]
+        if x['n'] != y['n']:
+            n_ab += 1
+            if n_ab <= 8:
+                print('  n', k, x['n'], y['n'])
+        for p in PROZENTE:
+            if (x.get(p) is None) != (y.get(p) is None):
+                wert_ab += 1
+            elif x.get(p) is not None:
+                werte += 1
+                if abs(x[p] - y[p]) > 1e-6:
+                    wert_ab += 1
+                    if wert_ab <= 8:
+                        print('  Wert', k, p, x[p], y[p])
+                (u1, o1), (u2, o2) = x['ki95'][p], y['ki95'][p]
+                grenze = max(schritt or (0.01 if 'je' in str(x['kennzahl']) else 0.5), 0.1 * max(o1 - u1, o2 - u2)) + 1e-9
+                kis += 1
+                if abs(u1 - u2) > grenze or abs(o1 - o2) > grenze:
+                    ki_ab += 1
+                    if ki_ab <= 8:
+                        print('  KI', k, p, x['ki95'][p], y['ki95'][p])
+    print(f'n abweichend {n_ab} | Perzentile {werte} verglichen, {wert_ab} abweichend | Intervalle {kis}, {ki_ab} ausserhalb der Toleranz')
+    return 1 if nur_a or nur_b or n_ab or wert_ab or ki_ab else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

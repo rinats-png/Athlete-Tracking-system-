@@ -106,3 +106,12 @@ Unklares Protokoll wird nie als `direkt` geführt.
 **1, 22.12.2026, vor jeder Rechnung.** Dublin-Stufentests (6325735) werden **nicht** gerechnet. Zenodo führt CC BY 4.0, die Beschreibung des Datensatzes
 beschränkt die Nutzung unter «4.1 Terms of Use» aber auf Forschung und Lehre. Bis das geklärt ist, gilt der Vorbehalt. Die Dateien enthalten ausserdem
 Geburts- und Testdatum; die geladene Kopie wurde gelöscht.
+
+**2, 22.12.2026, nach der ersten und zweiten Rechnung der kleinen Datensätze (Ergebnisse bekannt).** Klärungen, keine Änderung der Gruppen:
+- Sprint: Die Datei erlaubt kein sicheres Wiedererkennen von Personen. Die Zahl heisst deshalb «Messungen»; einzelne Personen können mehrfach vorkommen.
+- Schwimmen: Die Tabellen der Autoren lassen sich nur mit auf drei Stellen gerundetem z nachrechnen. Übernommen werden die gedruckten Tabellenwerte.
+  Personenzahlen je Altersgruppe nennt die Quelle nicht, `n` ist dort `null`.
+- Jugendfussball: Die Datei nennt weder Geschlecht noch Alter, und beide Gruppen sind kleiner als 50. Es wird nichts berechnet.
+- CMJ: Beide Verfahren der Sprunghöhe (Flugzeit, Absprunggeschwindigkeit) bleiben getrennt. Die Werte stammen aus einem Querschnitt; «Eingangswerte» entfällt.
+- Abgleich: Alle Gruppengrössen und Perzentile stimmen überein. Beim Sprint lagen 2 von 120 Intervallen knapp ausserhalb der Toleranz aus §8. Eine Probe
+  mit 200 000 Ziehungen zeigt reines Ziehungsrauschen bei 2000 Ziehungen. Die Toleranz bleibt unverändert.
