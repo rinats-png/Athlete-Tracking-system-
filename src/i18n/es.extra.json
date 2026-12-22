@@ -4373,7 +4373,18 @@
       "RUN_SHORT": "Carrera corta",
       "ALL": "Todos los deportes"
     },
-    "unreviewedShort": "Borrador · aún sin revisión experta"
+    "unreviewedShort": "Borrador · aún sin revisión experta",
+    "rom": {
+      "title": "En movimiento o mantenido",
+      "active": "Activo, en movimiento",
+      "passive": "Mantenido"
+    },
+    "methodNote": {
+      "warmup": "Los estiramientos en movimiento justo antes del esfuerzo se asociaron de media a una pequeña mejora breve del rendimiento.",
+      "handball": "Balonmano: un programa de hombro en el calentamiento ayudó un poco a equipos de élite; un segundo estudio con aficionados no halló diferencias.",
+      "wrestling": "Lucha: en 20 júniores, el trabajo extra de tronco mejoró el puente y el lanzamiento por encima de la cabeza. El estudio es pequeño.",
+      "running": "Carrera: los principiantes tuvieron menos lesiones de pierna con trabajo guiado de cadera y tronco que con estiramientos. Sin guía, no se sabe."
+    }
   },
   "fuelPlan": {
     "title": "Previsto para hoy",
@@ -4603,6 +4614,35 @@
     "stage": {
       "set": "Serie",
       "weight": "Peso"
+    },
+    "format": {
+      "title": "Formato de series",
+      "current": "Formato de series: {{name}}",
+      "none": "Series normales",
+      "source": "Fuente: {{name}}, sin revisión experta",
+      "totalOf": "{{done}} de {{plan}} repeticiones",
+      "total": "{{done}} repeticiones",
+      "missing_one": "{{count}} serie sin repeticiones",
+      "missing_other": "{{count}} series sin repeticiones",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Series descendentes",
+        "pyramid": "Pirámide",
+        "reverse_pyramid": "Pirámide inversa"
+      },
+      "about": {
+        "gvt_10x10": "Diez series con la misma carga, 90 s de descanso. Anota lo que logres.",
+        "volume_5x10": "Cinco series con la misma carga, 90 s de descanso.",
+        "cluster": "Tres bloques de 3 × 2, 20 s de descanso dentro del bloque y luego el descanso completo.",
+        "rest_pause": "Una serie, 20 s de descanso, sigues con la misma carga, y otra vez. Tú anotas las repeticiones.",
+        "drop_sets": "Una serie y luego más ligero sin descanso. La carga es una propuesta, ajústala.",
+        "pyramid": "12, 10, 8 repeticiones. Tú ajustas la carga de cada serie.",
+        "reverse_pyramid": "8, 10, 12 repeticiones. Tú ajustas la carga de cada serie."
+      },
+      "own": "Los descansos y el reparto son nuestro punto de partida, todo se puede cambiar."
     }
   },
   "fit": {
@@ -4680,7 +4720,8 @@
     "addOwn": "Añadir «{{name}}» como ejercicio propio",
     "rest": "Descanso tras la serie",
     "restDefault": "Descanso: predeterminado",
-    "restN": "{{s}} s de descanso"
+    "restN": "{{s}} s de descanso",
+    "pair": "Alternar con el ejercicio anterior"
   },
   "aiConsent": {
     "title": "Consentimiento: que un modelo de lenguaje redacte textos",
@@ -5039,7 +5080,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervalos"
+        "intervals": "Intervalos",
+        "steady_60_60": "60/60 constante",
+        "max_60_60": "60/60 al máximo",
+        "four_by_four": "4 × 4 minutos",
+        "sit_30_240": "Sprint 30 s / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "Sprints de 30 m",
+        "for_time": "Por tiempo",
+        "ladder": "Escalera",
+        "wrestling": "Lucha",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboxing",
+        "box_bursts": "Boxeo: series cortas",
+        "kick_bursts": "Patadas: series cortas",
+        "boxing_olympic": "Boxeo olímpico",
+        "bjj": "BJJ"
       },
       "work": "Trabajo (s)",
       "total": "Tiempo total (s)",
@@ -5063,6 +5122,81 @@
         "warn": "Últimos {{count}} segundos",
         "done": "Hecho",
         "lastRound": "Última ronda"
+      },
+      "more": "Más formatos",
+      "group": {
+        "intervals": "Intervalos",
+        "circuit": "Circuito",
+        "combat": "Deportes de combate"
+      },
+      "about": {
+        "steady_60_60": "Todos los intervalos al mismo ritmo. El estudio se hizo en bicicleta.",
+        "max_60_60": "Lo máximo posible en cada intervalo. Distinto del 60/60 constante.",
+        "four_by_four": "Cuatro intervalos largos con tres minutos suaves entre ellos.",
+        "sit_30_240": "Cuatro sprints con pausas largas. Muy duro, calienta bien antes.",
+        "blocks_30_15": "Esfuerzo corto, descanso más corto. Tú eliges las rondas y los bloques.",
+        "sprints_30m": "Toca tras cada sprint y empieza el descanso.",
+        "for_time": "El reloj avanza hasta marcar todas las rondas.",
+        "ladder": "Un ejercicio, las repeticiones suben y bajan.",
+        "box_bursts": "Cinco segundos de golpes rápidos al saco, quince segundos suaves.",
+        "kick_bursts": "Seis segundos de patadas, diez de descanso. El estudio empezó con tres bloques.",
+        "rules": "Tiempo de combate según el reglamento ({{name}}).",
+        "own": "Ajuste neutro. Pon los asaltos, la duración y el descanso según tu reglamento.",
+        "practice": "Formato práctico habitual, no procede de un estudio."
+      },
+      "source": "Fuente: {{name}} · aún sin validar por un experto",
+      "cap": "Como máximo (s)",
+      "blocks": "Bloques",
+      "roundsPerBlock": "Rondas por bloque",
+      "blockRest": "Descanso entre bloques (s)",
+      "cooldown": "Vuelta a la calma (s)",
+      "cooldownPhase": "Vuelta a la calma",
+      "thenCooldown": "luego {{time}} de vuelta a la calma",
+      "totalMax": "Dura como máximo {{time}}",
+      "steps": "Repeticiones por escalón",
+      "stations": "Repeticiones por estación (opcional)",
+      "sides": {
+        "label": "¿Cómo cuentas?",
+        "total": "En total",
+        "each": "Por lado"
+      },
+      "stepsDone": "Escalones",
+      "now": "Rep. ahora",
+      "nowEach": "Ahora por lado",
+      "doneReps": "Rep. hechas",
+      "doneEach": "Hechas por lado",
+      "tapStep": "Escalón hecho",
+      "tapStation": "Estación hecha",
+      "untap": "Deshacer el último toque",
+      "sprintDone": "Sprint hecho",
+      "minuteDone": "Minuto hecho",
+      "minuteTicked": "Hecho, descansa hasta el próximo minuto",
+      "openMinutes": "Sin marcar: minuto {{list}}.",
+      "checkRounds": "La pantalla estuvo apagada un rato. Revisa las rondas.",
+      "cutShort": "Terminadas antes: ronda {{list}}.",
+      "note": {
+        "steps": "Serie {{steps}}",
+        "stepsEach": "Serie {{steps}} por lado",
+        "time": "Tiempo {{time}}"
+      },
+      "fight": {
+        "title": "Lado, compañero, acciones",
+        "sideLabel": "Lado o guardia",
+        "side": {
+          "left": "izquierda",
+          "right": "derecha",
+          "alternate": "alternando"
+        },
+        "opponentLabel": "Enfrente",
+        "opponent": {
+          "partner": "Compañero",
+          "dummy": "Muñeco"
+        },
+        "mass": "Masa en kg",
+        "tap": "Acción válida · {{n}}",
+        "less": "Una acción menos",
+        "total": "Acciones: {{n}}",
+        "count": "Contar acciones válidas"
       }
     },
     "punch": {

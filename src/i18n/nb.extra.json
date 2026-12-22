@@ -4373,7 +4373,18 @@
       "RUN_SHORT": "Kort løping",
       "ALL": "Alle idretter"
     },
-    "unreviewedShort": "Utkast · ikke faglig kontrollert ennå"
+    "unreviewedShort": "Utkast · ikke faglig kontrollert ennå",
+    "rom": {
+      "title": "I bevegelse eller holdt",
+      "active": "Aktivt, i bevegelse",
+      "passive": "Holdt"
+    },
+    "methodNote": {
+      "warmup": "Tøying i bevegelse rett før belastning hang i snitt sammen med en liten, kortvarig prestasjonsgevinst.",
+      "handball": "Håndball: et skulderprogram i oppvarmingen hjalp elitelag litt; en ny studie blant amatører fant ingen forskjell.",
+      "wrestling": "Bryting: hos 20 juniorer ga ekstra kjernetrening bedre bro og kast over hodet. Studien er liten.",
+      "running": "Løping: nybegynnere fikk færre beinskader med veiledet hofte- og kjernetrening enn med tøying. Uten veiledning er det uvisst."
+    }
   },
   "fuelPlan": {
     "title": "Planlagt i dag",
@@ -4603,6 +4614,35 @@
     "stage": {
       "set": "Sett",
       "weight": "Vekt"
+    },
+    "format": {
+      "title": "Settform",
+      "current": "Settform: {{name}}",
+      "none": "Vanlige sett",
+      "source": "Kilde: {{name}}, ikke faglig vurdert",
+      "totalOf": "{{done}} av {{plan}} repetisjoner",
+      "total": "{{done}} repetisjoner",
+      "missing_one": "{{count}} sett uten repetisjoner",
+      "missing_other": "{{count}} sett uten repetisjoner",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Droppsett",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Omvendt pyramide"
+      },
+      "about": {
+        "gvt_10x10": "Ti sett med samme vekt, 90 s pause. Skriv det du klarer.",
+        "volume_5x10": "Fem sett med samme vekt, 90 s pause.",
+        "cluster": "Tre blokker med 3 × 2, 20 s pause i blokken, deretter full pause.",
+        "rest_pause": "Ett sett, 20 s pause, videre med samme vekt, en gang til. Du skriver inn repetisjonene.",
+        "drop_sets": "Ett sett, så lettere uten pause. Vekten er et forslag, tilpass den.",
+        "pyramid": "12, 10, 8 repetisjoner. Du stiller inn vekten for hvert sett.",
+        "reverse_pyramid": "8, 10, 12 repetisjoner. Du stiller inn vekten for hvert sett."
+      },
+      "own": "Pauser og oppdeling er vårt utgangspunkt, alt kan endres."
     }
   },
   "fit": {
@@ -4680,7 +4720,8 @@
     "addOwn": "Legg til «{{name}}» som egen øvelse",
     "rest": "Pause etter settet",
     "restDefault": "Pause: standard",
-    "restN": "{{s}} s pause"
+    "restN": "{{s}} s pause",
+    "pair": "Veksle med øvelsen før"
   },
   "aiConsent": {
     "title": "Samtykke: la en språkmodell formulere tekster",
@@ -5039,7 +5080,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervaller"
+        "intervals": "Intervaller",
+        "steady_60_60": "60/60 jevnt",
+        "max_60_60": "60/60 så mye som mulig",
+        "four_by_four": "4 × 4 minutter",
+        "sit_30_240": "30 s sprint / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "30 m-sprinter",
+        "for_time": "På tid",
+        "ladder": "Stige",
+        "wrestling": "Bryting",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboksing",
+        "box_bursts": "Boksing: korte serier",
+        "kick_bursts": "Spark: korte serier",
+        "boxing_olympic": "Olympisk boksing",
+        "bjj": "BJJ"
       },
       "work": "Arbeid (sek)",
       "total": "Total tid (sek)",
@@ -5063,6 +5122,81 @@
         "warn": "Siste {{count}} sekunder",
         "done": "Fullført",
         "lastRound": "Siste runde"
+      },
+      "more": "Flere formater",
+      "group": {
+        "intervals": "Intervaller",
+        "circuit": "Sirkel",
+        "combat": "Kampsport"
+      },
+      "about": {
+        "steady_60_60": "Alle runder i samme tempo. Studien var på sykkel.",
+        "max_60_60": "Så mye som mulig hver runde. Ikke det samme som 60/60 jevnt.",
+        "four_by_four": "Fire lange intervaller med tre rolige minutter mellom.",
+        "sit_30_240": "Fire sprinter med lange pauser. Veldig hardt, varm godt opp først.",
+        "blocks_30_15": "Kort drag, kortere pause. Du velger selv runder og blokker.",
+        "sprints_30m": "Trykk etter hver sprint, så starter pausen.",
+        "for_time": "Klokken teller opp til alle runder er trykket av.",
+        "ladder": "Én øvelse, repetisjonene øker og synker igjen.",
+        "box_bursts": "Fem sekunder raske slag på sekken, femten sekunder rolig.",
+        "kick_bursts": "Seks sekunder spark, ti sekunder pause. Studien startet med tre blokker.",
+        "rules": "Kamptid etter reglene ({{name}}).",
+        "own": "Nøytral innstilling. Still inn runder, kamptid og pause etter ditt regelverk.",
+        "practice": "Vanlig praksisformat, ikke hentet fra en studie."
+      },
+      "source": "Kilde: {{name}} · ennå ikke faglig godkjent",
+      "cap": "Høyst (sek)",
+      "blocks": "Blokker",
+      "roundsPerBlock": "Runder per blokk",
+      "blockRest": "Pause mellom blokker (sek)",
+      "cooldown": "Nedtrapping (sek)",
+      "cooldownPhase": "Nedtrapping",
+      "thenCooldown": "deretter {{time}} nedtrapping",
+      "totalMax": "Varer høyst {{time}}",
+      "steps": "Repetisjoner per trinn",
+      "stations": "Repetisjoner per stasjon (valgfritt)",
+      "sides": {
+        "label": "Hvordan teller du?",
+        "total": "Til sammen",
+        "each": "Per side"
+      },
+      "stepsDone": "Trinn",
+      "now": "Reps nå",
+      "nowEach": "Nå per side",
+      "doneReps": "Reps ferdig",
+      "doneEach": "Ferdig per side",
+      "tapStep": "Trinn ferdig",
+      "tapStation": "Stasjon ferdig",
+      "untap": "Angre siste trykk",
+      "sprintDone": "Sprint ferdig",
+      "minuteDone": "Minutt klart",
+      "minuteTicked": "Klart, pause til neste minutt",
+      "openMinutes": "Ikke krysset av: minutt {{list}}.",
+      "checkRounds": "Skjermen var av en stund. Sjekk rundene.",
+      "cutShort": "Avsluttet før tiden: runde {{list}}.",
+      "note": {
+        "steps": "Rekke {{steps}}",
+        "stepsEach": "Rekke {{steps}} per side",
+        "time": "Tid {{time}}"
+      },
+      "fight": {
+        "title": "Side, partner, aksjoner",
+        "sideLabel": "Side eller stilling",
+        "side": {
+          "left": "venstre",
+          "right": "høyre",
+          "alternate": "annenhver gang"
+        },
+        "opponentLabel": "Overfor",
+        "opponent": {
+          "partner": "Partner",
+          "dummy": "Dukke"
+        },
+        "mass": "Masse i kg",
+        "tap": "Gyldig aksjon · {{n}}",
+        "less": "Én aksjon mindre",
+        "total": "Aksjoner: {{n}}",
+        "count": "Tell gyldige aksjoner"
       }
     },
     "punch": {

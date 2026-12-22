@@ -4373,7 +4373,18 @@
       "RUN_SHORT": "Kort löpning",
       "ALL": "Alla idrotter"
     },
-    "unreviewedShort": "Utkast · ännu inte fackgranskat"
+    "unreviewedShort": "Utkast · ännu inte fackgranskat",
+    "rom": {
+      "title": "I rörelse eller hållet",
+      "active": "Aktivt, i rörelse",
+      "passive": "Hållet"
+    },
+    "methodNote": {
+      "warmup": "Rörlig stretching strax före belastning hängde i snitt ihop med en liten, kortvarig prestationsvinst.",
+      "handball": "Handboll: ett axelprogram i uppvärmningen hjälpte elitlag något; en andra studie på amatörer fann ingen skillnad.",
+      "wrestling": "Brottning: hos 20 juniorer förbättrade extra bålträning brygga och kast över huvudet. Studien är liten.",
+      "running": "Löpning: nybörjare fick färre benskador med handledd höft- och bålträning än med stretching. Utan handledning är det oklart."
+    }
   },
   "fuelPlan": {
     "title": "Planerat idag",
@@ -4603,6 +4614,35 @@
     "stage": {
       "set": "Set",
       "weight": "Vikt"
+    },
+    "format": {
+      "title": "Setform",
+      "current": "Setform: {{name}}",
+      "none": "Vanliga set",
+      "source": "Källa: {{name}}, inte fackgranskad",
+      "totalOf": "{{done}} av {{plan}} repetitioner",
+      "total": "{{done}} repetitioner",
+      "missing_one": "{{count}} set utan repetitioner",
+      "missing_other": "{{count}} set utan repetitioner",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Dropset",
+        "pyramid": "Pyramid",
+        "reverse_pyramid": "Omvänd pyramid"
+      },
+      "about": {
+        "gvt_10x10": "Tio set med samma vikt, 90 s vila. Skriv vad du klarar.",
+        "volume_5x10": "Fem set med samma vikt, 90 s vila.",
+        "cluster": "Tre block med 3 × 2, 20 s vila i blocket, sedan full vila.",
+        "rest_pause": "Ett set, 20 s vila, fortsätt med samma vikt, en gång till. Du skriver in repetitionerna.",
+        "drop_sets": "Ett set, sedan lättare utan vila. Vikten är ett förslag, anpassa den.",
+        "pyramid": "12, 10, 8 repetitioner. Du ställer in vikten för varje set.",
+        "reverse_pyramid": "8, 10, 12 repetitioner. Du ställer in vikten för varje set."
+      },
+      "own": "Vila och upplägg är vårt utgångsläge, allt går att ändra."
     }
   },
   "fit": {
@@ -4680,7 +4720,8 @@
     "addOwn": "Lägg till ”{{name}}” som egen övning",
     "rest": "Vila efter setet",
     "restDefault": "Vila: standard",
-    "restN": "{{s}} s vila"
+    "restN": "{{s}} s vila",
+    "pair": "Växla med övningen före"
   },
   "aiConsent": {
     "title": "Samtycke: låt en språkmodell formulera texter",
@@ -5039,7 +5080,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervaller"
+        "intervals": "Intervaller",
+        "steady_60_60": "60/60 jämnt",
+        "max_60_60": "60/60 så mycket som möjligt",
+        "four_by_four": "4 × 4 minuter",
+        "sit_30_240": "30 s sprint / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "30 m-sprinter",
+        "for_time": "På tid",
+        "ladder": "Stege",
+        "wrestling": "Brottning",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboxning",
+        "box_bursts": "Boxning: korta serier",
+        "kick_bursts": "Sparkar: korta serier",
+        "boxing_olympic": "Olympisk boxning",
+        "bjj": "BJJ"
       },
       "work": "Arbete (sek)",
       "total": "Total tid (sek)",
@@ -5063,6 +5122,81 @@
         "warn": "Sista {{count}} sekunderna",
         "done": "Klart",
         "lastRound": "Sista rundan"
+      },
+      "more": "Fler format",
+      "group": {
+        "intervals": "Intervaller",
+        "circuit": "Cirkel",
+        "combat": "Kampsport"
+      },
+      "about": {
+        "steady_60_60": "Alla rundor i samma tempo. Studien gjordes på cykel.",
+        "max_60_60": "Så mycket som möjligt varje runda. Inte samma som 60/60 jämnt.",
+        "four_by_four": "Fyra långa intervaller med tre lugna minuter emellan.",
+        "sit_30_240": "Fyra sprinter med lång vila. Mycket hårt, värm upp väl först.",
+        "blocks_30_15": "Kort arbete, kortare vila. Du ställer själv in rundor och block.",
+        "sprints_30m": "Tryck efter varje sprint, sedan startar vilan.",
+        "for_time": "Klockan räknar upp tills alla varv är markerade.",
+        "ladder": "En övning, repetitionerna ökar och minskar igen.",
+        "box_bursts": "Fem sekunder snabba slag på säcken, femton sekunder lugnt.",
+        "kick_bursts": "Sex sekunder sparkar, tio sekunder vila. Studien började med tre block.",
+        "rules": "Matchtid enligt reglerna ({{name}}).",
+        "own": "Neutral förinställning. Ställ in ronder, matchtid och vila enligt ditt regelverk.",
+        "practice": "Vanligt praktikformat, inte hämtat från en studie."
+      },
+      "source": "Källa: {{name}} · ännu inte fackligt godkänd",
+      "cap": "Högst (sek)",
+      "blocks": "Block",
+      "roundsPerBlock": "Rundor per block",
+      "blockRest": "Vila mellan block (sek)",
+      "cooldown": "Nedvarvning (sek)",
+      "cooldownPhase": "Nedvarvning",
+      "thenCooldown": "sedan {{time}} nedvarvning",
+      "totalMax": "Tar högst {{time}}",
+      "steps": "Repetitioner per steg",
+      "stations": "Repetitioner per station (valfritt)",
+      "sides": {
+        "label": "Hur räknar du?",
+        "total": "Totalt",
+        "each": "Per sida"
+      },
+      "stepsDone": "Steg",
+      "now": "Reps nu",
+      "nowEach": "Nu per sida",
+      "doneReps": "Reps klara",
+      "doneEach": "Klara per sida",
+      "tapStep": "Steget klart",
+      "tapStation": "Stationen klar",
+      "untap": "Ångra senaste tryck",
+      "sprintDone": "Sprinten klar",
+      "minuteDone": "Minuten klarad",
+      "minuteTicked": "Klart, vila till nästa minut",
+      "openMinutes": "Inte avbockad: minut {{list}}.",
+      "checkRounds": "Skärmen var släckt ett tag. Kontrollera rundorna.",
+      "cutShort": "Avslutad i förtid: runda {{list}}.",
+      "note": {
+        "steps": "Följd {{steps}}",
+        "stepsEach": "Följd {{steps}} per sida",
+        "time": "Tid {{time}}"
+      },
+      "fight": {
+        "title": "Sida, partner, aktioner",
+        "sideLabel": "Sida eller gard",
+        "side": {
+          "left": "vänster",
+          "right": "höger",
+          "alternate": "växelvis"
+        },
+        "opponentLabel": "Mittemot",
+        "opponent": {
+          "partner": "Partner",
+          "dummy": "Docka"
+        },
+        "mass": "Massa i kg",
+        "tap": "Giltig aktion · {{n}}",
+        "less": "En aktion mindre",
+        "total": "Aktioner: {{n}}",
+        "count": "Räkna giltiga aktioner"
       }
     },
     "punch": {

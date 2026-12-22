@@ -1,7 +1,11 @@
 /**
- * Uhrenmotor für Training: Runden (Kampfsport), Tabata, EMOM, AMRAP und
- * Intervalle. Eine Uhr, viele Formen — alle sind eine Folge von Phasen
- * (Vorlauf, Arbeit, Pause) mit fester Dauer.
+ * Uhrenmotor für Training: Runden (Kampfsport), Tabata, EMOM, AMRAP,
+ * Intervalle, «auf Zeit» und Leitern. Eine Uhr, viele Formen — alle sind eine
+ * Folge von Phasen (Vorlauf, Arbeit, Pause, Auslaufen) mit fester Dauer.
+ *
+ * ZEIT IST NICHT ARBEIT: die Uhr weiß, was abgelaufen ist, nicht, was jemand
+ * geschafft hat. Stationen, Leiterstufen, EMOM-Minuten und Sprints mit offenem
+ * Ende zählen nur, wenn sie angetippt wurden ({@link tapProgress}).
  *
  * GEGEN DIE WANDUHR: die Anzeige rechnet aus Startzeit und Pausensumme, nie
  * aus gezählten Ticks. Ein gedrosselter Timer im Hintergrund oder ein
@@ -14,7 +18,14 @@
  * Rein: kein React, kein Speicher, keine eigene Uhr — die Zeit wird übergeben.
  */
 
-export type ClockKind = 'rounds' | 'tabata' | 'emom' | 'amrap' | 'intervals'
+export type ClockKind = 'rounds' | 'tabata' | 'emom' | 'amrap' | 'intervals' | 'forTime' | 'ladder'
+
+/**
+ * Wie eine Leiterstufe bei einseitigen Übungen gemeint ist: beide Seiten
+ * zusammen oder je Seite. Vor dem Start festzulegen — sonst sind «32
+ * Wiederholungen» zweideutig.
+ */
+export type RepSides = 'total' | 'each'
 
 export interface ClockSpec {
   kind: ClockKind
@@ -28,13 +39,26 @@ export interface ClockSpec {
   warnS: number
   /** Vorlauf vor der ersten Runde in Sekunden. */
   prepS: number
+  /** Blöcke zu je `rounds` Runden (fehlt = einer). */
+  blocks?: number
+  /** Pause zwischen zwei Blöcken in Sekunden. */
+  blockRestS?: number
+  /** Auslaufen nach der letzten Arbeit, eigene Phase (fehlt = keins). */
+  cooldownS?: number
+  /** Arbeit endet mit einem Tipp (Sprint), `workS` ist nur die Obergrenze. */
+  openWork?: boolean
+  /** Strecke je Runde in Metern (Sprint). */
+  metres?: number
+  /** Wiederholungen je Station (AMRAP, auf Zeit) bzw. je Stufe (Leiter). */
+  steps?: number[]
+  sides?: RepSides
 }
 
-export type PhaseKind = 'prep' | 'work' | 'rest'
+export type PhaseKind = 'prep' | 'work' | 'rest' | 'cooldown'
 
 export interface Phase {
   kind: PhaseKind
-  /** Runde, zu der die Phase gehört (1-basiert; Vorlauf: 0). */
+  /** Runde, zu der die Phase gehört (1-basiert, über alle Blöcke; Vorlauf: 0). */
   round: number
   durationS: number
   /** Beginn relativ zum Start in Sekunden. */
@@ -62,7 +86,15 @@ export const CLOCK_LIMITS = {
   rounds: { min: 1, max: 99 },
   warnS: { min: 0, max: 60 },
   prepS: { min: 0, max: 60 },
+  blocks: { min: 1, max: 10 },
+  blockRestS: { min: 0, max: 900 },
+  cooldownS: { min: 0, max: 1800 },
 } as const
+
+/** Kurze Serien (z. B. 3 s am Sandsack) gibt es nur bei Intervallen. */
+const MIN_INTERVAL_WORK_S = 2
+export const MAX_STEPS = 20
+const MAX_STEP_REPS = 999
 
 /** Gängige Formate als Startpunkt; jede Zahl bleibt änderbar. */
 export const CLOCK_PRESETS: Record<string, ClockSpec> = {
@@ -77,38 +109,108 @@ export const CLOCK_PRESETS: Record<string, ClockSpec> = {
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(Number.isFinite(v) ? v : lo)))
 
-/** Eine Vorgabe in die erlaubten Grenzen bringen; EMOM und AMRAP haben keine Pause. */
+const KINDS: readonly ClockKind[] = ['rounds', 'tabata', 'emom', 'amrap', 'intervals', 'forTime', 'ladder']
+
+/** Eine einzige Arbeitsphase, Fortschritt nur über Antippen. */
+export const isTapped = (kind: ClockKind): boolean => kind === 'amrap' || kind === 'forTime' || kind === 'ladder'
+/** Die Uhr zeigt die verstrichene statt der verbleibenden Zeit. */
+export const countsUp = (spec: ClockSpec): boolean => spec.kind === 'forTime' || spec.kind === 'ladder' || spec.openWork === true
+/** Alle Arbeitsphasen einer Vorgabe über alle Blöcke. */
+export const totalRounds = (spec: ClockSpec): number => (isTapped(spec.kind) ? 1 : spec.rounds * (spec.blocks ?? 1))
+
+const cleanSteps = (raw: unknown): number[] =>
+  Array.isArray(raw) ? raw.filter((n): n is number => typeof n === 'number' && Number.isFinite(n)).slice(0, MAX_STEPS).map((n) => clamp(n, 1, MAX_STEP_REPS)) : []
+
+/** «5, 7, 8» oder «2/4/6» als Zahlenfolge lesen. */
+export const parseSteps = (text: string): number[] => cleanSteps((text.match(/\d+/g) ?? []).map(Number))
+
+/** Eine Vorgabe in die erlaubten Grenzen bringen; EMOM und angetippte Formen haben keine Pause. */
 export function normalizeClock(spec: ClockSpec): ClockSpec {
-  const kind: ClockKind = (['rounds', 'tabata', 'emom', 'amrap', 'intervals'] as const).includes(spec.kind) ? spec.kind : 'rounds'
-  const workS = clamp(spec.workS, CLOCK_LIMITS.workS.min, CLOCK_LIMITS.workS.max)
+  const kind: ClockKind = KINDS.includes(spec.kind) ? spec.kind : 'rounds'
+  const tapped = isTapped(kind)
+  const workS = clamp(spec.workS, kind === 'intervals' ? MIN_INTERVAL_WORK_S : CLOCK_LIMITS.workS.min, CLOCK_LIMITS.workS.max)
+  const blocks = tapped || kind === 'emom' ? 1 : clamp(spec.blocks ?? 1, CLOCK_LIMITS.blocks.min, CLOCK_LIMITS.blocks.max)
+  const blockRestS = clamp(spec.blockRestS ?? 0, CLOCK_LIMITS.blockRestS.min, CLOCK_LIMITS.blockRestS.max)
+  const cooldownS = clamp(spec.cooldownS ?? 0, CLOCK_LIMITS.cooldownS.min, CLOCK_LIMITS.cooldownS.max)
+  const steps = tapped ? cleanSteps(spec.steps) : []
+  const metres = spec.metres ? clamp(spec.metres, 1, 10_000) : 0
   return {
     kind,
     workS,
-    restS: kind === 'emom' || kind === 'amrap' ? 0 : clamp(spec.restS, CLOCK_LIMITS.restS.min, CLOCK_LIMITS.restS.max),
-    rounds: kind === 'amrap' ? 1 : clamp(spec.rounds, CLOCK_LIMITS.rounds.min, CLOCK_LIMITS.rounds.max),
+    restS: kind === 'emom' || tapped ? 0 : clamp(spec.restS, CLOCK_LIMITS.restS.min, CLOCK_LIMITS.restS.max),
+    rounds: kind === 'amrap' || kind === 'ladder' ? 1 : clamp(spec.rounds, CLOCK_LIMITS.rounds.min, CLOCK_LIMITS.rounds.max),
     warnS: Math.min(clamp(spec.warnS, CLOCK_LIMITS.warnS.min, CLOCK_LIMITS.warnS.max), Math.floor(workS / 2)),
     prepS: clamp(spec.prepS, CLOCK_LIMITS.prepS.min, CLOCK_LIMITS.prepS.max),
+    // Nur gesetzt, wenn es sie gibt: ein einfacher Zwischenstand bleibt, wie er war.
+    ...(blocks > 1 ? { blocks, blockRestS } : {}),
+    ...(cooldownS > 0 ? { cooldownS } : {}),
+    ...(spec.openWork === true && !tapped ? { openWork: true } : {}),
+    ...(metres > 0 ? { metres } : {}),
+    ...(steps.length > 0 ? { steps } : {}),
+    ...(steps.length > 0 && (spec.sides === 'total' || spec.sides === 'each') ? { sides: spec.sides } : {}),
   }
 }
 
-/** Die Phasen einer Vorgabe; nach der letzten Arbeitsphase keine Pause. */
+/** Die Phasen einer Vorgabe; nach der letzten Arbeitsphase keine Pause, höchstens das Auslaufen. */
 export function clockPhases(input: ClockSpec): Phase[] {
   const spec = normalizeClock(input)
   const out: Phase[] = []
   let t = 0
-  if (spec.prepS > 0) {
-    out.push({ kind: 'prep', round: 0, durationS: spec.prepS, startS: t })
-    t += spec.prepS
+  const push = (kind: PhaseKind, round: number, durationS: number) => {
+    if (durationS <= 0) return
+    out.push({ kind, round, durationS, startS: t })
+    t += durationS
   }
-  for (let r = 1; r <= spec.rounds; r++) {
-    out.push({ kind: 'work', round: r, durationS: spec.workS, startS: t })
-    t += spec.workS
-    if (r < spec.rounds && spec.restS > 0) {
-      out.push({ kind: 'rest', round: r, durationS: spec.restS, startS: t })
-      t += spec.restS
-    }
+  const total = totalRounds(spec)
+  push('prep', 0, spec.prepS)
+  for (let r = 1; r <= total; r++) {
+    push('work', r, spec.workS)
+    if (r < total) push('rest', r, spec.blocks != null && r % spec.rounds === 0 ? (spec.blockRestS ?? 0) : spec.restS)
   }
+  push('cooldown', total, spec.cooldownS ?? 0)
   return out
+}
+
+const sumOf = (spec: ClockSpec, kind: PhaseKind) => clockPhases(spec).reduce((s, p) => s + (p.kind === kind ? p.durationS : 0), 0)
+/** Geplante Arbeitszeit, ohne Vorlauf, Pausen und Auslaufen. */
+export const plannedWorkS = (spec: ClockSpec): number => sumOf(spec, 'work')
+/** Geplante Pausen zwischen den Runden, ohne Auslaufen. */
+export const plannedRestS = (spec: ClockSpec): number => sumOf(spec, 'rest')
+
+/** Stand einer angetippten Form (AMRAP, auf Zeit, Leiter). */
+export interface TapProgress {
+  /** Fertige Runden (Leiter: fertige Stufen). */
+  rounds: number
+  /** Laufende Station bzw. Stufe, 0-basiert. */
+  station: number
+  /** Wiederholungen der laufenden Station; ohne Angabe null. */
+  stepReps: number | null
+  /** Wiederholungen aller fertigen Stationen, beide Seiten zusammen; ohne Angabe null. */
+  reps: number | null
+  /** Dasselbe je Seite, wenn die Angabe je Seite gilt. */
+  repsPerSide: number | null
+  /** Alles Geplante ist angetippt (AMRAP: nie). */
+  finished: boolean
+}
+
+export function tapProgress(input: ClockSpec, taps: number): TapProgress {
+  const spec = normalizeClock(input)
+  const steps = spec.steps ?? []
+  const n = Math.max(1, steps.length)
+  const limit = spec.kind === 'ladder' ? steps.length : spec.kind === 'forTime' ? spec.rounds * n : Number.POSITIVE_INFINITY
+  const done = Math.min(limit, Math.max(0, Math.floor(taps)))
+  const finished = Number.isFinite(limit) && done >= limit
+  const station = done % n
+  const sum = (list: number[]) => list.reduce((a, b) => a + b, 0)
+  const base = steps.length ? Math.floor(done / n) * sum(steps) + sum(steps.slice(0, station)) : null
+  return {
+    rounds: spec.kind === 'ladder' ? done : Math.floor(done / n),
+    station,
+    stepReps: steps.length && !finished ? steps[station] : null,
+    reps: base == null ? null : spec.sides === 'each' ? base * 2 : base,
+    repsPerSide: base != null && spec.sides === 'each' ? base : null,
+    finished,
+  }
 }
 
 export const clockTotalS = (spec: ClockSpec): number => clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
@@ -121,7 +223,7 @@ export function clockAt(spec: ClockSpec, elapsedS: number): ClockState {
   const e = Math.max(0, elapsedS)
   if (e >= totalS) {
     const last = phases[phases.length - 1] ?? null
-    return { phaseIndex: phases.length - 1, phase: last, remainingS: 0, round: norm.rounds, warn: false, done: true, totalS, elapsedS: totalS }
+    return { phaseIndex: phases.length - 1, phase: last, remainingS: 0, round: totalRounds(norm), warn: false, done: true, totalS, elapsedS: totalS }
   }
   const phaseIndex = phases.findIndex((p) => e < p.startS + p.durationS)
   const phase = phases[phaseIndex]
