@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
+import { changeHealth, grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
 import { decryptJson, deriveKey, encryptJson, newSalt, type HealthKeys } from '../src/lib/health/crypto'
 import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
 import { TRAINER, USER, type FakeServer, type Row } from './syncServer'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
+import { antworte, aufServer, inhalt, liegtAufGeraet } from './zusageHilfen'
 
 /**
  * Gegenfälle, VORBEREITET für den Umbau «Kennung je Zusage»: Einträge,
@@ -16,7 +17,7 @@ import { Geraet, KernServer, person, storeOf } from './syncKern'
 
 const AT = '2026-12-01T08:00:00.000Z'
 type Health = StoredAthlete['health']
-const lab = (id: string, at = AT): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: `inhalt-${id}`, createdAt: at, updatedAt: at })
+const lab = (id: string, at = AT): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: inhalt(id), createdAt: at, updatedAt: at })
 const start = (): StoredData => {
   const a = person('athlete-1', 'Ada')
   return storeOf({ ...a, health: { ...grantConsent(a.health, 'lab', AT), labs: [lab('alt-1')] } })
@@ -33,7 +34,7 @@ test.beforeAll(async () => {
 })
 test.beforeEach(() => { test.setTimeout(120_000) })
 
-const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: { ...fn(a.health), updatedAt: now() } }))
+const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: changeHealth(a.health, fn, now()) }))
 const withdraw = (g: Geraet) => {
   change(g, (h) => withdrawConsent(h, 'lab', now()))
   g.k.nebenwege.noteRetraction('athlete-1', 'lab')
@@ -69,19 +70,6 @@ async function pair() {
   await ok(b)
   return { server, a, b }
 }
-/** Ob der INHALT des Eintrags irgendwo auf dem Gerät noch liegt, auch zurückgehalten. Die Kennung allein stünde auch in einer Löschmarke. */
-const liegtAufGeraet = (g: Geraet, id: string) => {
-  const alles = [...Array(g.speicher.length).keys()].map((i) => g.speicher.getItem(g.speicher.key(i)!)).join() + JSON.stringify([...g.ablage.values()])
-  return alles.includes(`inhalt-${id}`)
-}
-/** Ob ein Laboreintrag lesbar auf dem Server steht. */
-async function aufServer(server: FakeServer, id: string, k = key) {
-  for (const row of server.health) {
-    const inhalt = (await decryptJson(k, String(row.payload))) as { d?: { id?: string } } | null
-    if (inhalt?.d?.id === id) return true
-  }
-  return false
-}
 /** Eine ältere App schreibt die Einwilligungen neu: sie kennt nur diese Felder. */
 async function alteAppSchreibt(server: FakeServer) {
   for (const row of server.health) {
@@ -109,7 +97,7 @@ for (const wann of ['vor', 'nach'] as const) {
     await pause()
     await ok(c)
     expect.soft(liegtAufGeraet(c, 'von-c'), 'liegt noch auf C').toBe(true)
-    expect(await aufServer(server, 'von-c'), 'ohne Rückfrage gesendet').toBe(false)
+    expect(await aufServer(server, key, 'von-c'), 'ohne Rückfrage gesendet').toBe(false)
   })
 }
 
@@ -125,7 +113,7 @@ test('G2 eine ältere App schreibt die Einwilligungen neu: was unter der widerru
   await alteAppSchreibt(server)
   for (const g of [b, a, b]) await ok(g)
   for (const g of [a, b]) expect(labsOf(g)).toEqual(['neu'])
-  expect(await aufServer(server, 'alt-2')).toBe(false)
+  expect(await aufServer(server, key, 'alt-2')).toBe(false)
 })
 
 test('G3 As Zusage kommt durch eine ältere App zu C, C widerruft: das trifft As Zusage und ihre Einträge', async () => {
@@ -159,7 +147,7 @@ test('G4 neue Phrase auf einem Gerät, das den Widerruf nicht kennt: Bs widerruf
   const spaet = await b.neuGeladen()
   spaet.k.openTabFor(USER)
   await ok(spaet, key2)
-  expect(await aufServer(server, 'alt-1', key2)).toBe(false)
+  expect(await aufServer(server, key2, 'alt-1')).toBe(false)
 })
 
 test('G5 nach Widerruf und neuer Zusage frischt eine ältere App die Freigabe mit altem Befund auf: sie geht', async () => {
@@ -223,7 +211,7 @@ test('G8 B ändert ohne Netz einen Eintrag der widerrufenen Zusage: die Änderun
   change(b, (h) => ({ ...h, labs: h.labs.map((l) => ({ ...l, value: 99, updatedAt: now() })) }))
   for (const g of [b, a, b]) await ok(g)
   for (const g of [a, b]) expect(labsOf(g)).toEqual([])
-  expect(await aufServer(server, 'alt-1')).toBe(false)
+  expect(await aufServer(server, key, 'alt-1')).toBe(false)
 })
 
 test('G9 As Lauf bricht an irgendeiner Stelle ab, B gleicht dazwischen ab: der Eintrag unter der neuen Zusage geht nicht verloren', async () => {
@@ -244,3 +232,41 @@ test('G9 As Lauf bricht an irgendeiner Stelle ab, B gleicht dazwischen ab: der E
   }
   expect(verloren, 'Abbruchstellen mit Verlust').toEqual([])
 })
+
+/** C kannte den Widerruf nicht und hat unter seiner Zusage schon freigegeben: ob sie gilt, ist nicht feststellbar. */
+async function unklar() {
+  const { server, a } = await pair()
+  withdraw(a)
+  await ok(a)
+  await pause()
+  const c = await geraet(server, blank())
+  grant(c)
+  add(c, 'von-c')
+  expect((await give(c)).ok).toBe(true)
+  await ok(c)
+  await c.k.nebenwege.retractShares(() => c.data)
+  return { server, a, c }
+}
+
+test('G10 unklare Zusage mit laufender Freigabe: sie ist zurückgezogen, bis die Frage beantwortet ist', async () => {
+  const { server, c } = await unklar()
+  await reopen(c)
+  expect(server.shares.length).toBe(0)
+  expect((await give(c)).ok, 'keine neue Freigabe unter einer unklaren Zusage').toBe(false)
+})
+
+for (const gilt of [true, false]) {
+  test(`G11 Antwort auf die Nachfrage: ${gilt ? 'ja, der Eintrag gilt und kommt auf jedes Gerät' : 'nein, der Eintrag geht und war nie auf dem Server'}`, async () => {
+    const { server, a, c } = await unklar()
+    const vorher = await aufServer(server, key, 'von-c')
+    await antworte(c, 'athlete-1', 'lab', gilt)
+    for (const g of [c, a, c]) await ok(g)
+    expect(vorher, 'vor der Antwort gesendet').toBe(false)
+    for (const g of [a, c]) {
+      expect(allowed(g)).toBe(gilt)
+      expect(labsOf(g)).toEqual(gilt ? ['von-c'] : [])
+    }
+    expect(await aufServer(server, key, 'von-c')).toBe(gilt)
+    if (!gilt) expect(liegtAufGeraet(c, 'von-c'), 'auch nicht zurückgehalten').toBe(false)
+  })
+}

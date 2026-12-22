@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
+import { changeHealth, grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
 import { decryptJson, deriveKey, encryptJson, newSalt, type HealthKeys } from '../src/lib/health/crypto'
 import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
 import { TRAINER, FakeServer, USER, device, type Row } from './syncServer'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
+import { aufServer, inhalt, liegtAufGeraet } from './zusageHilfen'
 
 /**
  * Gegenfälle zum Entzug laufender Freigaben und zum Eintreffen von Einwilligung
@@ -17,7 +18,7 @@ const AT = '2026-12-01T08:00:00.000Z'
 const STUNDE = 3_600_000
 const ZWEITER = 'zweiter-trainer'
 type Health = StoredAthlete['health']
-const lab = (id: string, at = AT): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: '', createdAt: at, updatedAt: at })
+const lab = (id: string, at = AT): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: inhalt(id), createdAt: at, updatedAt: at })
 const start = (): StoredData => {
   const a = person('athlete-1', 'Ada')
   a.profile = { ...a.profile, birthDate: '1998-04-02', onboardingCompletedAt: AT }
@@ -45,7 +46,7 @@ let key: HealthKeys
 test.beforeAll(async () => { key = (await deriveKey('K7M2-9XQR-ABCD-EFGH-JKMN-NPQR', salt))! })
 test.beforeEach(() => { test.setTimeout(120_000) })
 
-const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: { ...fn(a.health), updatedAt: uhr() } }))
+const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: changeHealth(a.health, fn, uhr()) }))
 /** Wie der Knopf im Gesundheitsprofil: Bestand räumen und den Entzug vormerken. */
 const withdraw = (g: Geraet) => {
   change(g, (h) => withdrawConsent(h, 'lab', uhr()))
@@ -202,57 +203,85 @@ test('E6 während die Freigabe unterwegs ist, wird widerrufen: danach liegt kein
   expect(server.shares.length, 'nach dem nächsten Öffnen').toBe(0)
 })
 
-test('E7 eine ältere App schreibt die Zeile ohne die Eintreffzeit neu: Cs gültige neue Zusage und ihr Eintrag bleiben', async () => {
-  const { server, a } = await pair()
-  withdraw(a)
-  await ok(a)
-  await pause()
-  const c = await geraet(server, blank())
-  grant(c)
-  add(c, 'neu')
-  await pause()
-  // Was die Fassung davor schreibt: `{ consents, trainingKcalPerDay }`, sonst nichts.
-  let neu = 0
-  for (const row of server.health) {
-    const inhalt = (await decryptJson(key, String(row.payload))) as { e: string; d: { consents?: unknown; arrived?: unknown } | null } | null
-    if (!inhalt?.d?.consents) continue
-    const { arrived: _, ...alt } = inhalt.d
-    row.payload = (await encryptJson(key, { e: inhalt.e, d: { ...alt, trainingKcalPerDay: 500 } }))!
-    server.stamp(row)
-    neu += 1
-  }
-  expect(neu).toBe(1)
-  await pause()
-  await ok(c)
-  expect.soft(hasConsent(c.athlete('athlete-1')!.health, 'lab'), 'neue Zusage').toBe(true)
-  expect(c.athlete('athlete-1')!.health.labs.map((l) => l.id)).toEqual(['neu'])
-})
+/** Zurückgehalten: noch auf dem Gerät, nicht auf dem Server. */
+const gehalten = async (server: KernServer, g: Geraet, id = 'neu') => {
+  expect.soft(liegtAufGeraet(g, id), 'der Eintrag ist nicht verloren').toBe(true)
+  expect(await aufServer(server, key, id), 'ohne Rückfrage gesendet').toBe(false)
+}
 
-for (const [name, offA, offC, danach] of [
-  ['C geht eine Stunde vor, willigt NACH dem Widerruf ein', 0, STUNDE, true],
-  ['C geht eine Stunde vor, hat VOR dem Widerruf eingewilligt', 0, STUNDE, false],
-  ['A geht eine Stunde nach, C hat VOR dem Widerruf eingewilligt', -STUNDE, 0, false],
-  ['A geht eine Stunde vor, C willigt NACH dem Widerruf ein', STUNDE, 0, true],
-] as const) {
-  test(`E8 falsche Uhr: ${name}`, async () => {
+for (const kennt of [true, false]) {
+  test(`E7 eine ältere App schreibt die Zeile ohne die Eintreffzeit neu, C hat nach dem Widerruf neu eingewilligt: ${kennt ? 'C kannte ihn, Zusage und Eintrag bleiben' : 'C kannte ihn nicht, der Eintrag wird gehalten'}`, async () => {
+  // Ohne `kennt` UNKLAR, weil C ein neues Gerät ohne jeden Abgleich ist: es kannte den Widerruf nicht, und ob er vor oder nach
+  // seiner Zusage geschah, sagen nur zwei verschiedene Uhren. Vorsichtige Fassung, bis der Betreiber entschieden hat.
     const { server, a } = await pair()
+    withdraw(a)
+    await ok(a)
+    await pause()
     const c = await geraet(server, blank())
-    const willigtEin = () => atClock(offC, () => {
-      grant(c)
-      add(c, 'c')
-    })
-    if (!danach) await willigtEin()
+    if (kennt) await ok(c)
     await pause()
-    await atClock(offA, async () => {
-      withdraw(a)
-      await ok(a)
-    })
+    grant(c)
+    add(c, 'neu')
     await pause()
-    if (danach) await willigtEin()
+    // Was die Fassung davor schreibt: `{ consents, trainingKcalPerDay }`, sonst nichts.
+    let neu = 0
+    for (const row of server.health) {
+      const klar = (await decryptJson(key, String(row.payload))) as { e: string; d: { consents?: unknown; arrived?: unknown } | null } | null
+      if (!klar?.d?.consents) continue
+      const { arrived: _, ...alt } = klar.d
+      row.payload = (await encryptJson(key, { e: klar.e, d: { ...alt, trainingKcalPerDay: 500 } }))!
+      server.stamp(row)
+      neu += 1
+    }
+    expect(neu).toBe(1)
     await pause()
-    await atClock(offC, () => ok(c))
-    expect(c.athlete('athlete-1')!.health.labs.map((l) => l.id)).toEqual(danach ? ['c'] : [])
+    await ok(c)
+    if (!kennt) return gehalten(server, c)
+    expect.soft(hasConsent(c.athlete('athlete-1')!.health, 'lab'), 'neue Zusage').toBe(true)
+    expect(c.athlete('athlete-1')!.health.labs.map((l) => l.id)).toEqual(['neu'])
   })
+
+  // `kennt`: die Abstammung ist eindeutig. NACH dem Widerruf: C hatte ihn abgeglichen. VOR ihm: A hatte Cs Zusage abgeglichen.
+  for (const [name, offA, offC, danach] of [
+    ['C geht eine Stunde vor, willigt NACH dem Widerruf ein', 0, STUNDE, true],
+    ['C geht eine Stunde vor, hat VOR dem Widerruf eingewilligt', 0, STUNDE, false],
+    ['A geht eine Stunde nach, C hat VOR dem Widerruf eingewilligt', -STUNDE, 0, false],
+    ['A geht eine Stunde vor, C willigt NACH dem Widerruf ein', STUNDE, 0, true],
+  ] as const) {
+    test(`E8 falsche Uhr: ${name}, ${kennt ? `Abstammung eindeutig: der Eintrag ${danach ? 'bleibt' : 'geht'}` : 'keiner kannte den Stand des anderen: der Eintrag wird gehalten'}`, async () => {
+  // Ohne `kennt` UNKLAR, weil C ein neues Gerät ohne jeden Abgleich ist: es kannte den Widerruf nicht, und ob er vor oder nach
+  // seiner Zusage geschah, sagen nur zwei verschiedene Uhren. Vorsichtige Fassung, bis der Betreiber entschieden hat.
+      const { server, a } = await pair()
+      const c = await geraet(server, blank())
+      const willigtEin = () => atClock(offC, () => {
+        grant(c)
+        add(c, 'neu')
+      })
+      if (!danach) {
+        await willigtEin()
+        if (kennt) {
+          await atClock(offC, () => ok(c))
+          await atClock(offA, () => ok(a))
+          expect(a.athlete('athlete-1')!.health.labs.map((l) => l.id), 'A kennt Cs Eintrag').toContain('neu')
+        }
+      }
+      await pause()
+      await atClock(offA, async () => {
+        withdraw(a)
+        await ok(a)
+      })
+      await pause()
+      if (danach) {
+        if (kennt) await atClock(offC, () => ok(c))
+        await willigtEin()
+      }
+      await pause()
+      await atClock(offC, () => ok(c))
+      if (!kennt) return gehalten(server, c)
+      expect(c.athlete('athlete-1')!.health.labs.map((l) => l.id)).toEqual(danach ? ['neu'] : [])
+      expect(await aufServer(server, key, 'neu')).toBe(danach)
+    })
+  }
 }
 
 // --- In der App -----------------------------------------------------------------

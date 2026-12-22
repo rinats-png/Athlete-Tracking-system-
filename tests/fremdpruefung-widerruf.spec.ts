@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
-import { grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
+import { changeHealth, grantConsent, hasConsent, withdrawConsent } from '../src/domain/health'
 import { decryptJson, deriveKey, makeVerifier, newSalt, type HealthKeys } from '../src/lib/health/crypto'
 import { generateEnvelopeKeys, wrapPrivateKey } from '../src/lib/health/envelope'
 import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
 import { TRAINER, FakeServer, USER, device, syncRun } from './syncServer'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
+import { aufServer, inhalt, liegtAufGeraet } from './zusageHilfen'
 
 /**
  * Fremdprüfung Paket B: Widerruf und Löschung der Gesundheitsangaben
@@ -15,7 +16,7 @@ import { Geraet, KernServer, person, storeOf } from './syncKern'
 
 const PHRASE = 'K7M2-9XQR-ABCD-EFGH-JKMN-NPQR'
 const AT = '2026-12-01T08:00:00.000Z'
-const lab = (id: string, at = AT): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: '', createdAt: at, updatedAt: at })
+const lab = (id: string, at = AT): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: inhalt(id), createdAt: at, updatedAt: at })
 type Health = StoredAthlete['health']
 const start = (): StoredData => {
   const a = person('athlete-1', 'Ada')
@@ -32,7 +33,7 @@ test.beforeAll(async () => {
 })
 test.beforeEach(() => { test.setTimeout(120_000) })
 
-const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: { ...fn(a.health), updatedAt: now() } }))
+const change = (g: Geraet, fn: (h: Health) => Health) => g.edit('athlete-1', (a) => ({ health: changeHealth(a.health, fn, now()) }))
 const withdraw = (g: Geraet) => change(g, (h) => withdrawConsent(h, 'lab', now()))
 const grant = (g: Geraet) => change(g, (h) => grantConsent(h, 'lab', now()))
 const add = (g: Geraet, id: string, at = now()) => change(g, (h) => ({ ...h, labs: [...h.labs, lab(id, at)] }))
@@ -50,45 +51,63 @@ async function pair() {
   return { server, a, b }
 }
 
-test('W1 richtige Uhren: C willigt nach dem Widerruf neu ein, dann ändert A nur den Trainingsverbrauch: Cs Angaben bleiben', async () => {
+/** Zurückgehalten: noch auf dem Gerät, nicht auf dem Server. */
+const gehalten = async (server: KernServer, g: Geraet, id = 'neu') => {
+  expect.soft(liegtAufGeraet(g, id), 'der Eintrag ist nicht verloren').toBe(true)
+  expect(await aufServer(server, key, id), 'ohne Rückfrage gesendet').toBe(false)
+}
+
+/** C nach As Widerruf: neue Zusage und neuer Eintrag. `kennt`: C hat den Widerruf vorher schon abgeglichen. */
+async function nachWiderruf(kennt: boolean) {
   const { server, a } = await pair()
   withdraw(a)
   await ok(a)
   await pause()
-  // Neues Gerät, noch nie abgeglichen: neue Zusage und neuer Eintrag, beides nach dem Widerruf.
   const c = await Geraet.neu(server, blank())
+  if (kennt) await ok(c)
+  await pause()
   grant(c)
   add(c, 'neu')
   await pause()
-  change(a, (h) => ({ ...h, trainingKcalPerDay: 500 }))
-  await ok(a)
-  await pause()
-  await ok(c)
-  expect.soft(allowed(c), 'neue Zusage').toBe(true)
-  expect(labsOf(c), 'nach der neuen Zusage erfasst').toEqual(['neu'])
-})
+  return { server, a, c }
+}
 
-for (const what of ['lost', 'stopAfter'] as const) {
-  test(`W2 C willigt nach dem Widerruf neu ein, die Antwort auf eine Anfrage fehlt (${what}): Cs Angaben bleiben`, async () => {
-    const lost: number[] = []
-    for (let n = 0; n < 9; n++) {
-      const { server, a } = await pair()
-      withdraw(a)
-      await ok(a)
-      await pause()
-      let c = await Geraet.neu(server, blank())
-      grant(c)
-      add(c, 'neu')
-      await pause()
-      c.plan = (i) => (i === n ? what : undefined)
-      await Promise.race([c.syncHealth(key).catch(() => null), new Promise((r) => setTimeout(r, 1_000))])
-      c.plan = null
-      if (what === 'stopAfter') c = await c.neuGeladen()
-      await ok(c)
-      if (!allowed(c) || labsOf(c).join() !== 'neu') lost.push(n)
-    }
-    expect(lost, 'Anfragen, nach deren Verlust die Angaben weg sind').toEqual([])
+for (const kennt of [true, false]) {
+  test(`W1 richtige Uhren: C willigt nach dem Widerruf neu ein, dann ändert A nur den Trainingsverbrauch: ${kennt ? 'C kannte den Widerruf, seine Angaben gelten' : 'C kannte ihn nicht, seine Angaben werden gehalten'}`, async () => {
+  // Ohne `kennt` UNKLAR, weil C ein neues Gerät ohne jeden Abgleich ist: es kannte den Widerruf nicht, und ob er vor oder nach
+  // seiner Zusage geschah, sagen nur zwei verschiedene Uhren. Vorsichtige Fassung, bis der Betreiber entschieden hat.
+    const { server, a, c } = await nachWiderruf(kennt)
+    change(a, (h) => ({ ...h, trainingKcalPerDay: 500 }))
+    await ok(a)
+    await pause()
+    await ok(c)
+    if (!kennt) return gehalten(server, c)
+    expect.soft(allowed(c), 'neue Zusage').toBe(true)
+    expect(labsOf(c), 'nach der neuen Zusage erfasst').toEqual(['neu'])
+    await ok(a)
+    expect(labsOf(a), 'kommt bei A an').toEqual(['neu'])
   })
+
+  for (const what of ['lost', 'stopAfter'] as const) {
+    test(`W2 C willigt nach dem Widerruf neu ein, die Antwort auf eine Anfrage fehlt (${what}): ${kennt ? 'C kannte den Widerruf, seine Angaben gelten' : 'C kannte ihn nicht, seine Angaben werden gehalten'}`, async () => {
+  // Ohne `kennt` UNKLAR, weil C ein neues Gerät ohne jeden Abgleich ist: es kannte den Widerruf nicht, und ob er vor oder nach
+  // seiner Zusage geschah, sagen nur zwei verschiedene Uhren. Vorsichtige Fassung, bis der Betreiber entschieden hat.
+      const falsch: number[] = []
+      for (let n = 0; n < 9; n++) {
+        const nach = await nachWiderruf(kennt)
+        let c = nach.c
+        c.n = 0
+        c.plan = (i) => (i === n ? what : undefined)
+        await Promise.race([c.syncHealth(key).catch(() => null), new Promise((r) => setTimeout(r, 1_000))])
+        c.plan = null
+        if (what === 'stopAfter') c = await c.neuGeladen()
+        await ok(c)
+        const gut = kennt ? allowed(c) && labsOf(c).join() === 'neu' && (await aufServer(nach.server, key, 'neu')) : liegtAufGeraet(c, 'neu') && !(await aufServer(nach.server, key, 'neu'))
+        if (!gut) falsch.push(n)
+      }
+      expect(falsch, kennt ? 'Anfragen, nach deren Verlust die Angaben weg sind' : 'Anfragen, nach denen sie verloren oder ungefragt gesendet sind').toEqual([])
+    })
+  }
 }
 
 test('W3 Bs Uhr geht eine Stunde vor: was B vor dem Widerruf erfasste, kommt nach der neuen Zusage nicht zurück', async () => {

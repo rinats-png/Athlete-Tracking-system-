@@ -294,4 +294,22 @@ Die steuernde Sitzung stellt den Umbau so auf: Einträge, Freigaben und Vermerke
 
 G4 im Einzelnen: A widerruft und gleicht ab. Ein leeres Gerät legt eine neue Phrase an, dabei löscht `resetHealthKey` alle Zeilen, auch den Widerruf. B war so lange aus und gleicht danach mit der neuen Phrase ab: der widerrufene Befund steht wieder im Konto. Das Löschen ist im Prüffall nachgestellt.
 
-G1 folgt der Vorgabe der steuernden Sitzung (halten und einmal nachfragen); die Entscheidung des Betreibers steht aus. Gilt sie, widersprechen ihr die bisherigen Erwartungen in W1, W2, E7 und E8, wonach die Zusage von selbst gilt oder fällt.
+G1 folgt der Vorgabe der steuernden Sitzung (halten und einmal nachfragen); die Entscheidung des Betreibers steht aus. Gilt sie, widersprechen ihr die bisherigen Erwartungen in W1, W2, E7 und E8, wonach die Zusage von selbst gilt oder fällt. Sie sind inzwischen angepasst, siehe unten.
+
+### Angepasste Erwartungen in W1, W2, E7 und E8
+
+Vorsichtige Fassung bis zur Antwort des Betreibers, vorgegeben von der steuernden Sitzung. Entscheidet er anders, ändern sich Bau und Fälle.
+
+**Bisherige Fassung:** In allen vier Fällen war C ein neues Gerät ohne jeden Abgleich. W1, W2, E7 und E8 («nach dem Widerruf»): Cs Zusage gilt, der Eintrag bleibt. E8 («vor dem Widerruf»): der Eintrag fällt weg. Der frühere Wortlaut der Fälle steht im Stand `d3425972`.
+
+**Neue Fassung:** Jeder Fall läuft zweimal.
+
+| | Abstammung eindeutig | Nicht feststellbar |
+|---|---|---|
+| Wann | C hatte den Widerruf vor der neuen Zusage abgeglichen, oder A hatte Cs Zusage vor dem Widerruf abgeglichen | Keiner kannte den Stand des anderen; nur zwei verschiedene Uhren sagen etwas darüber |
+| Erwartet | wie bisher scharf: die neue Zusage gilt und der Eintrag kommt an, oder der widerrufene geht | der Eintrag ist nicht verloren und nicht ungefragt gesendet |
+| An `15001be0` | alle grün | alle rot |
+
+Dazu neu in `tests/fremdpruefung-zusage.spec.ts`: G10 (die laufende Freigabe einer unklaren Zusage ist zurückgezogen, eine neue gibt es nicht) und G11 (Antwort ja, Antwort nein). Beide sind rot; G11 kann erst grün werden, wenn es die Nachfrage gibt. Der Fall ruft sie über `antworte` in `tests/zusageHilfen.ts` auf. Dass die App den Rückzug und die Nachfrage auch zeigt, prüft noch kein Fall.
+
+Die Prüffälle erfassen Einträge jetzt über `changeHealth`, wie die App. Alle Fälle in den drei Dateien liefen dreimal, jedes Mal gleich.
