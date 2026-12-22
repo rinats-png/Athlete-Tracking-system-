@@ -21,20 +21,27 @@ on:
   schedule:
     - cron: '0 6 * * 1'
 
-# Ein neuer Push auf denselben Arbeitszweig löst den älteren Lauf ab. Ohne das stauen sich
-# überholte Läufe, und der aktuelle Stand wird stundenlang nicht geprüft. `main` ist
-# ausgenommen: dort soll jeder Stand sein eigenes Ergebnis behalten.
+# Ein neuer Push löst den älteren Lauf desselben Arbeitszweigs ab. Auf `main` und den
+# Integrationszweigen läuft ein begonnener Lauf zu Ende, nur wartende werden überholt:
+# sonst würde bei häufigen Pushes dort nie einer fertig.
 concurrency:
   group: gate-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ !contains(fromJSON('["refs/heads/main","refs/heads/cloud/integration","refs/heads/umbau/integration"]'), github.ref) }}
 
 permissions:
   contents: read
 
 jobs:
-  gate:
+  # Schnelles Tor: läuft immer und vollständig, auf jedem Zweig.
+  tor:
+    name: Schnelles Tor
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    outputs:
+      voll: ${{ steps.umfang.outputs.voll }}
+      nurtor: ${{ steps.umfang.outputs.nurtor }}
+      projekte: ${{ steps.umfang.outputs.projekte }}
+      parallel: ${{ steps.umfang.outputs.parallel }}
     steps:
       - uses: actions/checkout@v4
 
@@ -77,16 +84,97 @@ jobs:
         # Umgebungsvariable ins Bündel gelangt, steht im Quelltext nirgends.
         run: node scripts/scanSecrets.mjs
 
+      # Vollständig (desktop und phone): main, Pull Requests, die beiden
+      # Integrationszweige und der wöchentliche Lauf. Andere Zweige fahren nur
+      # das Profil phone, mit ALLEN Prüffällen dieses Profils. Die vielen
+      # Teilzweige unter `cloud/` fahren hier KEINE Browserfälle: sie werden vor
+      # dem Einbau gezielt geprüft und danach vollständig auf cloud/integration;
+      # sonst belegen sie alle Läufer und die Integration bekommt nie ein
+      # Ergebnis. Die Zusammenfassung des Laufs nennt den Umfang.
+      - name: Umfang der Browserprüfung festlegen
+        id: umfang
+        env:
+          VOLL: ${{ github.event_name != 'push' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/cloud/integration' || github.ref == 'refs/heads/umbau/integration' }}
+        run: |
+          echo "voll=$VOLL" >> "$GITHUB_OUTPUT"
+          case "$GITHUB_REF" in
+            refs/heads/cloud/*) [ "$VOLL" = "true" ] && NURTOR=false || NURTOR=true ;;
+            *) NURTOR=false ;;
+          esac
+          echo "nurtor=$NURTOR" >> "$GITHUB_OUTPUT"
+          if [ "$VOLL" = "true" ]; then
+            echo "projekte=--project=desktop --project=phone" >> "$GITHUB_OUTPUT"
+            echo "parallel=10" >> "$GITHUB_OUTPUT"
+          else
+            echo "projekte=--project=phone" >> "$GITHUB_OUTPUT"
+            echo "parallel=5" >> "$GITHUB_OUTPUT"
+          fi
+
+  browser:
+    name: Browserfälle ${{ matrix.teil }}/10
+    needs: tor
+    if: needs.tor.outputs.nurtor != 'true'
+    runs-on: ubuntu-latest
+    # Der längste Teil (er enthält die Barrierefreiheitsprüfung) brauchte auf
+    # einem 4-Kern-Rechner rechnerisch rund 31 Minuten, die übrigen 5 bis 26.
+    timeout-minutes: 45
+    strategy:
+      # Ein roter Teil bricht die anderen nicht ab: sonst blieben Fälle ungelaufen.
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.tor.outputs.parallel) }}
+      matrix:
+        teil: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
       - name: Browser bereitstellen
         run: npx playwright install --with-deps chromium
 
       - name: Tests
-        run: npx playwright test --project=desktop --project=phone
+        run: npx playwright test ${{ needs.tor.outputs.projekte }} --shard=${{ matrix.teil }}/10
 
       - name: Prüfbericht bei Fehlschlag sichern
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: playwright-report-${{ matrix.teil }}
+          path: |
+            playwright-report/
+            test-results/
           retention-days: 7
+
+  # Ein einziges Ergebnis für den ganzen Lauf, mit offener Angabe des Umfangs.
+  gate:
+    name: gate
+    if: always()
+    needs: [tor, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Umfang nennen und Ergebnis zusammenfassen
+        env:
+          VOLL: ${{ needs.tor.outputs.voll }}
+          NURTOR: ${{ needs.tor.outputs.nurtor }}
+          TOR: ${{ needs.tor.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          {
+            echo "Schnelles Tor: $TOR. Browserfälle: $BROWSER."
+            if [ "$VOLL" = "true" ]; then
+              echo "Umfang: VOLLSTÄNDIG (desktop und phone, 10 Teile)."
+            elif [ "$NURTOR" = "true" ]; then
+              echo "Umfang: NUR SCHNELLES TOR. Browserfälle auf diesem Teilzweig NICHT gelaufen."
+            else
+              echo "Umfang: TEILPRÜFUNG, nur Profil phone (alle Fälle, 10 Teile). Nicht gelaufen: desktop."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ "$TOR" = "success" ] || exit 1
+          if [ "$NURTOR" = "true" ]; then [ "$BROWSER" = "skipped" ]; else [ "$BROWSER" = "success" ]; fi
