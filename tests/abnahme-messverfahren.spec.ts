@@ -134,7 +134,6 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
   })
 
   test('CMJ/SJ-Verhältnis nur aus demselben Messverfahren', () => {
-    test.fail(true, 'Mangel A03-2: eurReadout teilt eine Kraftplatten- durch eine Reichhöhen-Messung')
     const cmj = result('c', 'countermovement_jump', '2026-03-01', 40, 'reach_height', { metrics: { jumpHeightCm: 40 } })
     const sj = result('s', 'squat_jump', '2026-03-01', 30, 'force_plate', { metrics: { jumpHeightCm: 30 } })
     expect(eurReadout([cmj, sj])).toBeNull()
