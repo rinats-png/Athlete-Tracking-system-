@@ -96,7 +96,9 @@ export function CockpitScreen() {
         </ul>
         <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
           {t('cockpit.overview.completeness', { pct: Math.round(overview.completeness * 100) })}
-          {overview.ratio != null && ` · ${t('diary.stats.ratio', { ratio: formatNumber(overview.ratio, locale, 2) })}`}
+          {overview.ratio != null
+            ? ` · ${t('diary.stats.ratio', { ratio: formatNumber(overview.ratio, locale, 2) })}`
+            : overview.loadGaps.days > 0 && ` · ${t('load.gapsShort', overview.loadGaps)}`}
         </p>
       </Panel>
 

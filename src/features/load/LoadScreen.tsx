@@ -11,7 +11,7 @@ import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { Gate } from '@/features/billing/Gate'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { localDay } from '@/domain/diary'
+import { loadGaps, localDay } from '@/domain/diary'
 import { LOAD_SPIKE_PCT, loadSpike, loadSummary, type LoadSummary } from '@/domain/load'
 import type { DerivedMetric } from '@/domain/metricContract'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
@@ -51,7 +51,7 @@ export function LoadScreen() {
           }
         />
       ) : (
-        <LoadPanels summary={summary} />
+        <LoadPanels summary={summary} gaps={loadGaps(diary, today)} />
       )}
 
       <Gate feature="durability">
@@ -63,7 +63,7 @@ export function LoadScreen() {
   )
 }
 
-function LoadPanels({ summary }: { summary: LoadSummary }) {
+function LoadPanels({ summary, gaps }: { summary: LoadSummary; gaps: { weeks: number; days: number } }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const spike = loadSpike(summary)
@@ -147,9 +147,14 @@ function LoadPanels({ summary }: { summary: LoadSummary }) {
           <StatTile label={t('load.detail.monotony')} value={n(summary.monotony, 2)} meta={<MetricMeta metric={summary.monotony} />} />
           <StatTile label={t('load.detail.strain')} value={n(summary.strain)} unit="AU" meta={<MetricMeta metric={summary.strain} />} />
         </div>
-        {(summary.weeklyChangePct.value == null || summary.monotony.value == null) && (
-          <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary" data-testid="load-needs-full-weeks">{t('load.fullWeeks')}</p>
-        )}
+        {gaps.days > 0 ? (
+          <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary" data-testid="load-needs-full-weeks">
+            {t('load.gaps', gaps)}
+            {spike.pct == null && ` ${t('load.spikeUnchecked')}`}
+          </p>
+        ) : summary.monotony.value == null ? (
+          <p className="border-t border-line px-4 py-3 text-[12px] text-ink-secondary">{t('load.evenLoad')}</p>
+        ) : null}
         <div className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
           {spike.spike ? (
             <p data-testid="load-spike">{t('load.detail.spike', { pct: spike.pct, threshold: LOAD_SPIKE_PCT })}</p>

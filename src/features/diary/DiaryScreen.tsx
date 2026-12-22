@@ -22,6 +22,7 @@ import type { StoredDiarySession } from '@/lib/store/localStore'
 import { shownNote } from '@/domain/activeWorkout'
 import {
   acuteChronic,
+  loadGaps,
   completeness,
   dayLoad,
   entryOn,
@@ -134,6 +135,7 @@ export function DiaryScreen() {
   const load7 = loadSum(diary, today, 7)
   const trend = weightTrend(diary, today)
   const ratio = acuteChronic(diary, today)
+  const gaps = loadGaps(diary, today)
   const full = completeness(diary, today, 14)
 
   return (
@@ -484,7 +486,7 @@ export function DiaryScreen() {
             unit="AU"
             meta={
               ratio == null
-                ? t('diary.stats.ratioNeeds')
+                ? gaps.days > 0 ? t('load.gapsShort', gaps) : t('diary.stats.ratioNeeds')
                 : t('diary.stats.ratio', { ratio: formatNumber(ratio, locale, 2) })
             }
           />

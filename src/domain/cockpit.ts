@@ -1,5 +1,5 @@
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
-import { acuteChronic, completeness, dayLoad, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
+import { acuteChronic, completeness, dayLoad, loadGaps, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
 import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
@@ -160,6 +160,7 @@ export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay()) {
     weight: pair('weightKg'),
     load: { recent: load7, baseWeekly: load28 / 4 },
     ratio: acuteChronic(diary, today),
+    loadGaps: loadGaps(diary, today),
     completeness: completeness(diary, today, 14),
   }
 }

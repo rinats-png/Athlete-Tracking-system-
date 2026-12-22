@@ -1959,7 +1959,10 @@
     "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af."
   },
   "load": {
-    "fullWeeks": "Vergelijkingen vragen volledig geregistreerde weken. Een rustdag is een invoer zonder training.",
+    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (dagen zonder invoer of met een training zonder RPE: {{days}}). Een rustdag is een invoer zonder training.",
+    "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
+    "spikeUnchecked": "De hint over een zware week wordt daarom ook niet gecontroleerd.",
+    "evenLoad": "De dagen zijn bijna even zwaar belast of allemaal zonder training; dan is er geen monotonie.",
     "eyebrow": "Belasting",
     "title": "Trainingsbelasting en vermoeidheidsresistentie",
     "intro": "De belasting uit je dagboek (duur × inspanning) over dagen en weken, daaronder hoeveel prestatie je onder vermoeidheid overhoudt. Alles ten opzichte van jezelf, niet van anderen.",

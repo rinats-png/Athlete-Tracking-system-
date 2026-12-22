@@ -1959,7 +1959,10 @@
     "disclaimer": "Alle indtastninger er selvvurderinger på én dag, ikke målinger. Parathed er det uvægtede gennemsnit af de besvarede spørgsmål — en vægtning kunne ikke begrundes. KYDON udleder hverken træningsfrigivelse eller helbredsvurdering af dette."
   },
   "load": {
-    "fullWeeks": "Sammenligninger kræver fuldt registrerede uger. En hviledag er en registrering uden træningspas.",
+    "gaps": "Der mangler oplysninger i {{weeks}} af de sidste 4 uger (dage uden registrering eller med pas uden RPE: {{days}}). En hviledag er en registrering uden træningspas.",
+    "gapsShort": "Oplysninger mangler i {{weeks}} af 4 uger",
+    "spikeUnchecked": "Rådet om en høj belastningsuge kontrolleres derfor heller ikke.",
+    "evenLoad": "Dagene er næsten lige belastede eller alle uden pas; så er der ingen monotoni.",
     "eyebrow": "Belastning",
     "title": "Træningsbelastning og træthedsresistens",
     "intro": "Belastningen fra din dagbog (varighed × anstrengelse) over dage og uger, og nedenunder, hvor meget præstation du bevarer under træthed. Alt mod dig selv, ikke mod andre.",

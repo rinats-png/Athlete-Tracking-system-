@@ -170,6 +170,17 @@ export function weekLoad(entries: StoredDiaryEntry[], endDay: string): number | 
 }
 
 /**
+ * Was dem Lastvergleich der letzten vier Wochen fehlt: Tage ohne Eintrag oder
+ * mit Einheit ohne RPE, und in wie vielen der Wochen sie liegen. Damit an der
+ * Stelle eines Werts steht, warum er fehlt.
+ */
+export function loadGaps(entries: StoredDiaryEntry[], today: string): { weeks: number; days: number } {
+  const end = closedEnd(entries, today)
+  const missing = [0, 1, 2, 3].map((k) => window(entries, shiftDay(end, -7 * k), 7).filter(({ entry }) => knownDayLoad(entry) == null).length)
+  return { weeks: missing.filter((n) => n > 0).length, days: missing.reduce((a, b) => a + b, 0) }
+}
+
+/**
  * Belastungsverhältnis: 7-Tage-Mittel zu 28-Tage-Mittel der Tageslast.
  *
  * Bewusst nur als Zahl, ohne «Korridor». Die Literatur zum acute:chronic

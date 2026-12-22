@@ -7,6 +7,16 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
+
+Verhaltensänderung: Lastsprung, Belastungsverhältnis, Monotonie, Strain und die
+Wochenlast in der Bereitschaft erscheinen nur noch, wenn jeder Tag des
+Zeitraums bekannt ist (ein Ruhetag ist ein Eintrag ohne Einheit). Wer nur
+Trainingstage einträgt, sieht diese Werte und den Hinweis auf eine hohe Woche
+nicht mehr; an ihrer Stelle steht, was fehlt. Eine eigene Ein-Tipp-Eingabe
+«Ruhetag» gibt es im Tagebuch nicht (ein Check-in ohne Einheit zählt als
+Ruhetag). Offen: ob sie gebaut wird.
+
 ## Stand 22.12. — Formelbefunde (zehn Nummern)
 
 - Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Gegenprüfung 1 eingearbeitet, Nachprüfung steht aus.

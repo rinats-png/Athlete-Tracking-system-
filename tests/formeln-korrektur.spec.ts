@@ -4,7 +4,8 @@ import { formulaFor } from '../src/domain/formulaRegistry'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { loadSpike, loadSummary } from '../src/domain/load'
-import { acuteChronic } from '../src/domain/diary'
+import { acuteChronic, loadGaps } from '../src/domain/diary'
+import type { StoredDiaryEntry } from '../src/lib/store/localStore'
 import { readinessContext } from '../src/domain/readinessContext'
 import { criticalSpeed, criticalSpeedIssue, moduleReadout } from '../src/domain/sportModule'
 import { criticalSpeedFromRuns } from '../src/domain/fieldPhysiology'
@@ -164,4 +165,14 @@ test('M4: die zehn Registertexte gibt es in acht Sprachen mit denselben Zahlen',
       }
     }
   }
+})
+
+test('Lücken: fehlende Tage und betroffene Wochen werden gezählt', () => {
+  const heute = '2026-12-22'
+  const tage = Array.from({ length: 28 }, (_, n) => new Date(Date.parse(heute) - n * 86_400_000).toISOString().slice(0, 10))
+  const eintrag = (day: string) => ({ day, sessions: [] }) as unknown as StoredDiaryEntry
+  const eintragMit = (day: string) => ({ day, sessions: [{ durationMin: 60, rpe: 5 }] }) as unknown as StoredDiaryEntry
+  const alle = tage.map((d, n) => (n === 0 ? eintragMit(d) : eintrag(d)))
+  expect(loadGaps(alle, heute)).toEqual({ weeks: 0, days: 0 })
+  expect(loadGaps(alle.filter((_, n) => n !== 3 && n !== 4 && n !== 20), heute)).toEqual({ weeks: 2, days: 3 })
 })

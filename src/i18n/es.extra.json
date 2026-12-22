@@ -1959,7 +1959,10 @@
     "disclaimer": "Todas las entradas son autoevaluaciones de un día, no mediciones. La disposición es la media no ponderada de las preguntas respondidas — una ponderación no podría justificarse. KYDON no deriva de esto ninguna autorización para entrenar ni ninguna valoración de salud."
   },
   "load": {
-    "fullWeeks": "Las comparaciones necesitan semanas registradas por completo. Un día de descanso es un registro sin sesión.",
+    "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días sin registro o con una sesión sin RPE: {{days}}). Un día de descanso es un registro sin sesión.",
+    "gapsShort": "Faltan datos en {{weeks}} de 4 semanas",
+    "spikeUnchecked": "Por eso tampoco se comprueba el aviso de una semana de carga alta.",
+    "evenLoad": "Los días tienen casi la misma carga o ninguno tiene sesión; entonces no hay monotonía.",
     "eyebrow": "Carga",
     "title": "Carga de entrenamiento y resistencia a la fatiga",
     "intro": "La carga de tu diario (duración × esfuerzo) a lo largo de días y semanas y, debajo, cuánto rendimiento conservas bajo fatiga. Todo frente a ti mismo, no frente a otros.",

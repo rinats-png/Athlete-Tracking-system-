@@ -1959,7 +1959,10 @@
     "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this."
   },
   "load": {
-    "fullWeeks": "Comparisons need fully recorded weeks. A rest day is an entry without a session.",
+    "gaps": "Data is missing in {{weeks}} of the last 4 weeks (days without an entry or with a session without RPE: {{days}}). A rest day is an entry without a session.",
+    "gapsShort": "Data missing in {{weeks}} of 4 weeks",
+    "spikeUnchecked": "The hint about a high load week is therefore not checked either.",
+    "evenLoad": "The days carry almost the same load or all have no session; then there is no monotony.",
     "eyebrow": "Load",
     "title": "Training load and fatigue resistance",
     "intro": "The load from your diary (duration × effort) over days and weeks, and below it, how much performance you retain under fatigue. Everything against yourself, not against others.",

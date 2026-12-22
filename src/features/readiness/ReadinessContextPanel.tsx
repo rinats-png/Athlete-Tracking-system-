@@ -7,7 +7,7 @@ import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { useExtraReady } from '@/features/shared/useExtraReady'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { localDay } from '@/domain/diary'
+import { localDay, loadGaps } from '@/domain/diary'
 import { readinessContext, type ReadinessComponent } from '@/domain/readinessContext'
 import { formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -35,6 +35,9 @@ export function ReadinessContextPanel({ className, compact = false }: { classNam
   const assessed = context.components.filter((c) => c.status === 'within' || c.status === 'below' || c.status === 'above')
   const pending = context.components.filter((c) => c.status === 'insufficient' || c.status === 'no_current')
   if (!ready || (compact && assessed.length === 0)) return null
+  // Fehlt die Wochenlast, steht da, warum — auch in der kurzen Fassung.
+  const gaps = loadGaps(diary, today)
+  const loadMissing = diary.length > 0 && gaps.days > 0 && pending.some((c) => c.key === 'load7')
 
   // «Alle im Rahmen» nur, wenn wirklich alle im Rahmen liegen — auch die
   // Belastung, die nicht als Marker zählt, aber sichtbar abweichen kann.
@@ -61,6 +64,11 @@ export function ReadinessContextPanel({ className, compact = false }: { classNam
             <ComponentRow key={c.key} c={c} locale={locale} />
           ))}
         </ul>
+      )}
+      {loadMissing && (
+        <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="readiness-load-gaps">
+          {t('load.gaps', gaps)}
+        </p>
       )}
       {!compact && pending.length > 0 && (
         <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">

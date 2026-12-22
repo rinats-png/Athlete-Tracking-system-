@@ -1959,7 +1959,10 @@
     "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Die Bereitschaft ist das ungewichtete Mittel der beantworteten Fragen — eine Gewichtung liesse sich nicht begründen. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab."
   },
   "load": {
-    "fullWeeks": "Vergleiche brauchen vollständig erfasste Wochen. Ein Ruhetag ist ein Eintrag ohne Einheit.",
+    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben ({{days}} Tage ohne Eintrag oder mit Einheit ohne RPE). Ein Ruhetag ist ein Eintrag ohne Einheit.",
+    "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
+    "spikeUnchecked": "Auch der Hinweis auf eine hohe Belastungswoche wird deshalb nicht geprüft.",
+    "evenLoad": "Die Tage sind fast gleich belastet oder alle ohne Einheit; dann gibt es keine Monotonie.",
     "eyebrow": "Belastung",
     "title": "Trainingslast und Ermüdungsresistenz",
     "intro": "Die Last aus deinem Tagebuch (Dauer × Anstrengung) über Tage und Wochen, darunter, wie viel Leistung dir unter Ermüdung bleibt. Alles gegen dich selbst, nicht gegen andere.",

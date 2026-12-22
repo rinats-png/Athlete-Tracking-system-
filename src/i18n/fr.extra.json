@@ -1959,7 +1959,10 @@
     "disclaimer": "Toutes les entrées sont des auto-évaluations d'un jour donné, pas des mesures. La disponibilité est la moyenne non pondérée des questions répondues — une pondération ne pourrait pas être justifiée. KYDON n'en tire ni feu vert pour l'entraînement ni évaluation de santé."
   },
   "load": {
-    "fullWeeks": "Les comparaisons demandent des semaines entièrement saisies. Un jour de repos est une saisie sans séance.",
+    "gaps": "Des données manquent dans {{weeks}} des 4 dernières semaines (jours sans saisie ou avec une séance sans RPE : {{days}}). Un jour de repos est une saisie sans séance.",
+    "gapsShort": "Données manquantes : {{weeks}} semaines sur 4",
+    "spikeUnchecked": "Le conseil sur une semaine chargée n’est donc pas vérifié non plus.",
+    "evenLoad": "Les jours sont presque également chargés ou tous sans séance ; il n’y a alors pas de monotonie.",
     "eyebrow": "Charge",
     "title": "Charge d'entraînement et résistance à la fatigue",
     "intro": "La charge issue de ton journal (durée × effort) sur les jours et les semaines, et en dessous, la part de ta performance qui reste sous fatigue. Tout par rapport à toi-même, pas aux autres.",

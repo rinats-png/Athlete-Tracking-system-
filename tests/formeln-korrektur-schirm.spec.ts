@@ -34,3 +34,11 @@ test('Profil: die Formeltexte erscheinen in der gewählten Sprache', async ({ pa
   await expect(page.getByText('Weekly load (sRPE, 7 days)', { exact: false }).first()).toBeAttached()
   await expect(page.getByText('Wochenlast (sRPE, 7 Tage)', { exact: false })).toHaveCount(0)
 })
+
+for (const [seite, ort] of [['/belastung', 'main'], ['/tagebuch', 'main'], ['/cockpit', 'main']] as const) {
+  test(`Lücken: ${seite} sagt, was für den Lastvergleich fehlt`, async ({ page }) => {
+    await saeen(page)
+    await page.goto(seite)
+    await expect(page.locator(ort)).toContainText(/4 (der letzten|von) 4 Wochen fehlen Angaben/)
+  })
+}

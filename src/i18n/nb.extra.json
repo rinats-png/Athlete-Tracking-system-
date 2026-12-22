@@ -1959,7 +1959,10 @@
     "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette."
   },
   "load": {
-    "fullWeeks": "Sammenligninger krever fullt registrerte uker. En hviledag er en oppføring uten økt.",
+    "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene (dager uten oppføring eller med økt uten RPE: {{days}}). En hviledag er en oppføring uten økt.",
+    "gapsShort": "Opplysninger mangler i {{weeks}} av 4 uker",
+    "spikeUnchecked": "Hintet om en høy belastningsuke blir derfor heller ikke kontrollert.",
+    "evenLoad": "Dagene er nesten likt belastet eller alle uten økt; da finnes det ingen monotoni.",
     "eyebrow": "Belastning",
     "title": "Treningsbelastning og tretthetsresistens",
     "intro": "Belastningen fra dagboken din (varighet × anstrengelse) over dager og uker, og under det hvor mye prestasjon du beholder under tretthet. Alt mot deg selv, ikke mot andre.",
