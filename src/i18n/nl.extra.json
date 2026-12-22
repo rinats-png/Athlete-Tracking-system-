@@ -1111,7 +1111,18 @@
     "rangeAbove": "boven percentiel {{percentile}}",
     "rangeBelow": "onder percentiel {{percentile}}",
     "rangeBetween": "tussen percentiel {{from}} en {{to}}",
-    "readByAi": "Waarden twee keer door een AI uit de bron gelezen, nog niet door een vakpersoon gecontroleerd."
+    "readByAi": "Waarden twee keer door een AI uit de bron gelezen, nog niet door een vakpersoon gecontroleerd.",
+    "viewLabel": "Weergave",
+    "viewOwn": "Mijn verloop",
+    "viewAge": "Leeftijd",
+    "viewSport": "Sport",
+    "noChecked": "Voor deze weergave is nog geen gecontroleerde vergelijking beschikbaar.",
+    "howCompared": "Hoe wordt vergeleken?",
+    "details": "Details",
+    "retestTitle": "Opnieuw meten",
+    "retestBody": "Je kunt ook buiten KYDON trainen en je resultaat later toevoegen.",
+    "errorBars": "Balken bij de punten: meetfout ±{{error}} %",
+    "measurement": "Over de meting"
   },
   "reminders": {
     "eyebrow": "Historie",

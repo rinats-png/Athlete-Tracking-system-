@@ -1111,7 +1111,18 @@
     "rangeAbove": "over persentil {{percentile}}",
     "rangeBelow": "under persentil {{percentile}}",
     "rangeBetween": "mellom persentil {{from}} og {{to}}",
-    "readByAi": "Verdiene er lest to ganger fra kilden av en KI, ennå ikke kontrollert av en fagperson."
+    "readByAi": "Verdiene er lest to ganger fra kilden av en KI, ennå ikke kontrollert av en fagperson.",
+    "viewLabel": "Visning",
+    "viewOwn": "Mitt forløp",
+    "viewAge": "Aldersgruppe",
+    "viewSport": "Idrett",
+    "noChecked": "Det finnes ennå ingen kontrollert sammenligning for denne visningen.",
+    "howCompared": "Hvordan sammenlignes det?",
+    "details": "Detaljer",
+    "retestTitle": "Mål på nytt",
+    "retestBody": "Du kan også trene utenfor KYDON og legge til resultatet senere.",
+    "errorBars": "Streker ved punktene: målefeil ±{{error}} %",
+    "measurement": "Om målingen"
   },
   "reminders": {
     "eyebrow": "Historikk",
