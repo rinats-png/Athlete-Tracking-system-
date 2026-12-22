@@ -117,7 +117,7 @@ Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2
 
 - Folge für Erwachsene: ohne geprüfte Referenz bleiben Profilachsen «ohne Referenz», die Gruppen-Heatmap zeigt dort kein Muster und der berechnete Plan findet dort keine offene Lücke (bei Erwachsenen im BJJ entsteht so kein Block). Fachliche Entscheidung, ob der Plan dann auf Eigenwerte ausweichen soll.
 - Korrigierbare Werte zweitlesen und nach Alter, Geschlecht und Gruppe über die Referenzbasis anbinden (AFT-Tabelle des Heeres, Gough 2025, Cooper).
-- Fechten-Griffkraft («Fitness Assessment of Fencers»): Primärquelle nicht gefunden, Eintrag ungeprüft aktiv.
+- Fechten-Griffkraft («Fitness Assessment of Fencers»): Primärquelle nicht gefunden, am 22.12.2026 zurückgezogen. Rückkehr nur mit gelesener Quelle.
 - Übrige Quellenzahlen in den Bewertungstexten der Testbibliothek (z. B. Shuttle, HYROX, Schlagkraft) sind nicht zweitgelesen.
 ## Stand 22.12. — Abgleich mit Revisionen (Umbau, P0)
 

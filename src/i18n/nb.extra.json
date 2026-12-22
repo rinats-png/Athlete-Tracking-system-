@@ -152,7 +152,7 @@
     "shareOfBest": "% av beste verdi",
     "gapsTitle": "Med forbehold",
     "gaps": {
-      "method": "Det er målt med ulike eller delvis ikke oppgitte målemetoder; verdiene kan ikke sammenlignes direkte.",
+      "method": "Ikke med i rangeringen fordi målemetoden eller utførelsen var en annen eller ikke oppgitt: {{count}}.",
       "surface": "Målingene ble tatt på ulike underlag.",
       "equipment": "Ulikt utstyr er registrert.",
       "time_of_day": "Målingene ble tatt til ulike tider på dagen.",

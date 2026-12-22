@@ -72,25 +72,7 @@ export type {
  * in `referencesWithdrawn.ts` geführt. Griffkraft und SJFT kommen aus der
  * Referenzbasis (`referencesBase.ts`).
  */
-const BASE_REFERENCES: ReferenceEntry[] = [
-  // Noch nicht gegen die Primärquelle geprüft (docs/referenzlizenzen.md).
-  {
-    testSlug: 'grip_strength',
-    metricKey: 'gripKg',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Fechten, nationalteamnah (rechte Hand)', en: 'Fencing, near national team (right hand)' },
-    categories: ['R4'],
-    disciplineIds: ['fencing'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 33.3,
-    sd: 9.6,
-    source: { study: 'Fitness Assessment of Fencers', n: null, license: 'published_values' },
-    quality: 'C',
-  },
-]
+const BASE_REFERENCES: ReferenceEntry[] = []
 
 /**
  * Alle Referenzwerte: der Grundbestand und die zweitgelesene Referenzbasis.

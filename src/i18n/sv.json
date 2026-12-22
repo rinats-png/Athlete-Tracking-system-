@@ -1301,7 +1301,7 @@
     "errorBasis": "Ditt mätfel: {{error}} %, belagt från {{detect}} %",
     "errorUnknown": "Mätfelet är ännu okänt (från 4 mätningar) – därför varken bättre eller sämre.",
     "deviceOnly": "Endast mätningar på den här enheten: {{device}}. Andra enheter mäter annorlunda och jämförs inte.",
-    "otherProtocol": "Inte i kurvan eftersom mätningen gjordes på annat sätt (metod, protokoll eller belastning): {{count}}. Bara mätningar under samma förhållanden jämförs."
+    "otherProtocol": "Inte i kurvan eftersom mätningen gjordes på annat sätt (metod, utförande, protokoll eller belastning): {{count}}. Bara mätningar under samma förhållanden jämförs."
   },
   "calendar": {
     "eyebrow": "Historik",
@@ -1346,7 +1346,7 @@
     "toReport": "Dokumentera i rapport",
     "toPricing": "Paket",
     "noiseAdvantage": "Fördelen med att veta det: den som vet ändrar inte programmet nu — på grund av en siffra som ser annorlunda ut i morgon.",
-    "firstProtocol": "Det här är din första mätning under dessa förhållanden. Tidigare mätningar med annan metod, annat protokoll eller annan belastning jämförs inte: {{count}}.",
+    "firstProtocol": "Det här är din första mätning under dessa förhållanden. Tidigare mätningar med annan metod, annat utförande, annat protokoll eller annan belastning jämförs inte: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = värdet har stigit",
       "lower_is_better": "Plus = värdet har sjunkit"
@@ -2380,8 +2380,9 @@
   },
   "variants": {
     "title": "Utförande",
-    "hint": "Utförandet ändrar värdet. Bara det som utförts på samma sätt jämförs.",
+    "hint": "Utförandet ändrar värdet. Bara det som utförts på samma sätt jämförs; utan uppgift endast med mätningar utan uppgift.",
     "changed": "Utfördes annorlunda förra gången. Värdet jämförs inte med de tidigare.",
+    "firstStated": "Tidigare mätningar anger inte utförandet och jämförs inte med den här. Var det samma, lägg till det där under ”Rätta värde”.",
     "withReference": "referensvärden finns",
     "suggestion": "Förslag: {{variant}}. För det finns belagda referensvärden.",
     "posture": {

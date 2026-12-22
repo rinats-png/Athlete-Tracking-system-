@@ -201,8 +201,8 @@ export const JUMP_TESTS: TestBlueprint[] = [
     'Vertikal',
     'Sprunghöhe als Differenz zwischen Standreichhöhe und höchstem erreichtem Punkt. Braucht kein Messsystem, ist dafür ungenauer als CMJ und SJ.',
     'Jump height as the difference between standing reach and the highest point touched. Needs no measurement system, but is less precise than CMJ and SJ.',
-    'Standreichhöhe mit ausgestrecktem Arm an der Wand markieren. Dann mit Anlaufschritt oder aus dem Stand maximal springen und den höchsten Punkt markieren. Die Differenz ist das Ergebnis.',
-    'Mark standing reach against the wall with an outstretched arm. Then jump maximally and mark the highest point touched. The difference is the result.',
+    'Standreichhöhe mit ausgestrecktem Arm an der Wand markieren. Dann aus dem Stand oder mit Anlaufschritt maximal springen, immer gleich, und den höchsten Punkt markieren. Die Differenz ist das Ergebnis.',
+    'Mark standing reach against the wall with an outstretched arm. Then jump maximally from a standstill or with an approach step, always the same way, and mark the highest point touched. The difference is the result.',
     // Reichhöhe braucht kein Messsystem — Wand und Massband genügen.
     {
       equipmentIds: [['tape_measure', 'jump_mat']],

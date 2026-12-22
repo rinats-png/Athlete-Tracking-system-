@@ -27,9 +27,9 @@ import type { ReferenceBand, ReferenceEntry, ReferenceRequirements, WithheldRefe
 type Bindung = 'stufe' | 'orientierung' | 'mittelwert' | 'gesperrt'
 
 export const BINDUNG: Record<string, Bindung> = {
-  // Dodds et al. 2014: Kinder und Jugendliche (Stützstellen, ±2,5 Jahre).
+  // Dodds et al. 2014: Kinder und Jugendliche (Stützstellen, ±2,5 Jahre). Haltung: siehe `haltungDodds`.
   gb_bevoelkerung: 'stufe',
-  // Tomkinson et al. 2025: auf «sitzend» harmonisiert, die App misst stehend.
+  // Tomkinson et al. 2025: auf «sitzend», hydraulisches Gerät und beste Hand harmonisiert.
   international_bevoelkerung: 'orientierung',
   // Sterkowicz-Przybycień, Fukuda & Franchini 2019: Metaanalyse, nur Männer.
   judo_meta_maenner: 'stufe',
@@ -93,11 +93,27 @@ function bezeichnung(e: ReferenzEintrag): ReferenceEntry['cohortLabel'] | null {
  */
 export const PROTOKOLLHINWEIS: Record<string, NonNullable<ReferenceEntry['protocolNote']>> = {
   international_bevoelkerung: {
-    de: 'Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar.',
-    en: 'Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.',
+    de: 'Gilt für das Bezugsprotokoll der Quelle: sitzend, hydraulisches Dynamometer, bester Wert beider Hände. Im Stehen, mit einem anderen Gerät oder nur mit der rechten Hand gemessen, ist der Vergleich eingeschränkt.',
+    en: 'Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.',
   },
   ...Object.fromEntries(Object.entries(GRUPPENTEXT).map(([id, text]) => [id, text.hinweis])),
 }
+
+/**
+ * Haltung bei Dodds et al. (Table 1, Dossier C03 §3): unter 16 Jahren haben die
+ * Studien nur sitzend gemessen, danach gemischt. Die Stützstellen 5, 10 und 15
+ * gelten deshalb nur für sitzend Gemessenes; die Stützstelle 20 passt zu keiner
+ * einzelnen Haltung und bleibt Orientierung.
+ */
+const HINWEIS_SITZEND: NonNullable<ReferenceEntry['protocolNote']> = {
+  de: 'Die Quelle hat in diesem Alter sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand.',
+  en: 'At this age the source measured seated and counts the best value of both hands; shown here is the right hand.',
+}
+const HINWEIS_GEMISCHT: NonNullable<ReferenceEntry['protocolNote']> = {
+  de: 'Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung.',
+  en: 'At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.',
+}
+const nurSitzend = (e: ReferenzEintrag) => (e.alter.min ?? 0) < 16
 
 /** Altersgrenzen, mit denen die Auswahl rechnet. `null` = nicht anbinden. */
 function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?: number } | null {
@@ -112,6 +128,9 @@ function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?
   return { ageMin: min, ageMax: max ?? 120 }
 }
 
+/** Code «sitzend» aus `VARIANT_CODES.posture` (`testVariants.ts`). */
+const POSTURE_SEATED = 1
+
 /** Was die Quelle über Sportart, Alter und Geschlecht hinaus verlangt; `undefined`, wenn nichts. */
 function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
   const { appMethoden, appProtokolle, appVorgaben } = e.verfahren
@@ -123,6 +142,7 @@ function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
     ...(appMethoden ? { methods: appMethoden } : {}),
     ...(appProtokolle ? { protocolVersions: appProtokolle } : {}),
     ...(appVorgaben ? { values: appVorgaben } : {}),
+    ...(e.gruppe.id === 'gb_bevoelkerung' && nurSitzend(e) ? { values: { posture: POSTURE_SEATED } } : {}),
   }
   return Object.keys(requires).length ? requires : undefined
 }
@@ -156,13 +176,14 @@ function werteAus(s: ReferenzEintrag['statistik'], bindung: Bindung) {
 }
 
 function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
-  const bindung = BINDUNG[e.gruppe.id]
+  const dodds = e.gruppe.id === 'gb_bevoelkerung'
+  const bindung = dodds && !nurSitzend(e) ? 'orientierung' : BINDUNG[e.gruppe.id]
   const label = bezeichnung(e)
   const ages = alter(e)
   const werte = bindung ? werteAus(e.statistik, bindung) : null
   if (!bindung || bindung === 'gesperrt' || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
 
-  const note = e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
+  const note = dodds ? (nurSitzend(e) ? HINWEIS_SITZEND : HINWEIS_GEMISCHT) : e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
   // Ein Protokollhinweis ohne Übersetzung bliebe unsichtbar oder deutsch — dann lieber nicht anbinden.
   if (e.verfahren.protokollhinweis && !note) return null
 

@@ -1301,7 +1301,7 @@
     "errorBasis": "Tu error de medición: {{error}} %, demostrado a partir de {{detect}} %",
     "errorUnknown": "Error de medición aún desconocido (a partir de 4 mediciones): por eso ni mejor ni peor.",
     "deviceOnly": "Solo mediciones en este dispositivo: {{device}}. Otros dispositivos miden de otra forma y no se comparan.",
-    "otherProtocol": "Fuera de la curva por haberse medido de otra forma (método, protocolo o carga): {{count}}. Solo se comparan mediciones hechas en las mismas condiciones."
+    "otherProtocol": "Fuera de la curva por haberse medido de otra forma (método, ejecución, protocolo o carga): {{count}}. Solo se comparan mediciones hechas en las mismas condiciones."
   },
   "calendar": {
     "eyebrow": "Historial",
@@ -1346,7 +1346,7 @@
     "toReport": "Documentar en el informe",
     "toPricing": "Paquetes",
     "noiseAdvantage": "La ventaja de saberlo: quien lo sabe no cambia su programa ahora — por un número que mañana será distinto.",
-    "firstProtocol": "Es tu primera medición en estas condiciones. Las mediciones anteriores con otro método, protocolo o carga no se comparan: {{count}}.",
+    "firstProtocol": "Es tu primera medición en estas condiciones. Las mediciones anteriores con otro método, otra ejecución, otro protocolo u otra carga no se comparan: {{count}}.",
     "plus": {
       "higher_is_better": "Más = el valor subió",
       "lower_is_better": "Más = el valor bajó"
@@ -2380,8 +2380,9 @@
   },
   "variants": {
     "title": "Variante",
-    "hint": "La forma de ejecución cambia el valor. Solo se compara lo que se ha ejecutado igual.",
+    "hint": "La forma de ejecución cambia el valor. Solo se compara lo que se ha ejecutado igual; sin indicación, solo con mediciones que tampoco la tienen.",
     "changed": "La última vez se ejecutó de otra forma. Este valor no se compara con los anteriores.",
+    "firstStated": "Las mediciones anteriores no indican la ejecución y no se comparan con esta. Si fue igual, añádela allí en «Corregir valor».",
     "withReference": "valores de referencia disponibles",
     "suggestion": "Sugerencia: {{variant}}. Para ello hay valores de referencia documentados.",
     "posture": {
@@ -2399,7 +2400,7 @@
     "punchType": {
       "1": "Jab",
       "2": "Cross",
-      "3": "Gancho",
+      "3": "Gancho (hook)",
       "4": "Uppercut"
     },
     "bodySide": {

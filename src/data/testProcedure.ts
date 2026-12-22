@@ -959,8 +959,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
     ],
     standardise: [
       bi(
-        'Armhaltung gleich halten: am Körper anliegend oder ausgestreckt ergibt verschiedene Werte.',
-        'Keep the arm position: at the side or extended gives different values.',
+        'Körper- und Armhaltung gleich halten: sitzend oder stehend, am Körper anliegend oder ausgestreckt ergibt verschiedene Werte.',
+        'Keep body posture and arm position: seated or standing, at the side or extended gives different values.',
       ),
       bi(
         'Dasselbe Gerät und dieselbe Griffweite verwenden.',

@@ -97,7 +97,10 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
       method === statedMethod(result)
         ? undefined
         : { method, ...(stated && result.protocol.version === PROTOCOL_VERSION ? { version: stated } : {}) }
-    editResult(result.id, { values: parsed, performedAt: `${day}${time}`, protocol })
+    // Was eine neuere App-Fassung festgehalten hat und diese nicht kennt, bleibt stehen.
+    const known = new Set(test.fields.map((f) => f.key))
+    const unknown = Object.fromEntries(Object.entries(result.values).filter(([key]) => !known.has(key)))
+    editResult(result.id, { values: { ...unknown, ...parsed }, performedAt: `${day}${time}`, protocol })
     setSaved(true)
     setOpen(false)
   }

@@ -1,4 +1,3 @@
-import { REFERENCES } from '@/data/references'
 import { VARIANT_CODES, type VariantKey } from '@/data/testVariants'
 import { getTest, type TestField } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -35,14 +34,3 @@ export const variantKeyOf = (result: Measured): string =>
 /** Die Varianten dieses Tests aus einer Wertemenge, für Stationen mit einer Wahl für alle. */
 export const variantValues = (testSlug: string, values: Record<string, number | null>): Record<string, number> =>
   Object.fromEntries(variantFieldsOf(testSlug).flatMap(({ key }) => (values[key] == null ? [] : [[key, values[key]]])))
-
-/**
- * Die Varianten, für die es einen Vergleich mit Stufe oder Rang gibt. Die
- * Oberfläche schlägt sie vor; vorbelegt wird nichts.
- */
-export function referencedChoices(testSlug: string, key: string): number[] {
-  const wanted = REFERENCES.flatMap((e) =>
-    e.testSlug === testSlug && !e.orientationOnly && e.requires?.values?.[key] != null ? [e.requires.values[key]] : [],
-  )
-  return [...new Set(wanted)]
-}

@@ -1301,7 +1301,7 @@
     "errorBasis": "Jouw meetfout: {{error}} %, aangetoond vanaf {{detect}} %",
     "errorUnknown": "Meetfout nog onbekend (vanaf 4 metingen) – dus niet beter en niet slechter.",
     "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken.",
-    "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken."
+    "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, uitvoering, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken."
   },
   "calendar": {
     "eyebrow": "Historie",
@@ -1346,7 +1346,7 @@
     "toReport": "In rapport vastleggen",
     "toPricing": "Bundels",
     "noiseAdvantage": "Het voordeel van dit te weten: wie dit weet, gooit zijn programma niet om — voor een getal dat er morgen anders uitziet.",
-    "firstProtocol": "Dit is je eerste meting onder deze omstandigheden. Eerdere metingen met een andere methode, een ander protocol of een andere last worden niet vergeleken: {{count}}.",
+    "firstProtocol": "Dit is je eerste meting onder deze omstandigheden. Eerdere metingen met een andere methode, een andere uitvoering, een ander protocol of een andere last worden niet vergeleken: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = waarde gestegen",
       "lower_is_better": "Plus = waarde gedaald"
@@ -2380,8 +2380,9 @@
   },
   "variants": {
     "title": "Uitvoering",
-    "hint": "De uitvoering verandert de waarde. Alleen wat gelijk is uitgevoerd, wordt vergeleken.",
+    "hint": "De uitvoering verandert de waarde. Alleen wat gelijk is uitgevoerd, wordt vergeleken; zonder opgave alleen met metingen zonder opgave.",
     "changed": "Vorige keer anders uitgevoerd. Deze waarde wordt niet met de eerdere vergeleken.",
+    "firstStated": "Eerdere metingen vermelden de uitvoering niet en worden niet met deze vergeleken. Was die gelijk, vul haar daar aan onder ‘Waarde corrigeren’.",
     "withReference": "vergelijkingswaarden beschikbaar",
     "suggestion": "Voorstel: {{variant}}. Daarvoor bestaan onderbouwde vergelijkingswaarden.",
     "posture": {

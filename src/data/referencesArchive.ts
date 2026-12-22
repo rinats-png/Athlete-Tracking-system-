@@ -1,4 +1,31 @@
+import { BASIS_REFERENCES } from './referencesBase.ts'
 import { ruleIdOf, type ArchivedReference, type ReferenceEntry } from './referenceModel.ts'
+
+const GRIFFKRAFT_VON = '2026-12-22T07:00'
+const GRIFFKRAFT_BIS = '2026-12-22T19:00'
+
+/**
+ * Griffkraft vor der Bindung an die Körperhaltung. Die Zahlen sind dieselben
+ * wie heute; geändert haben sich nur Bedingung, Bindung und Hinweis. Ob das
+ * noch stimmt, prüft der Fingerabdruck je Stand (`staende.generated.ts`) bei
+ * jedem Bau: ändert sich ein Wert, müssen die alten Fassungen hier ausgeschrieben werden.
+ */
+function ohneHaltung({ requires: _r, orientationOnly: _o, protocolNote: _n, ...entry }: ReferenceEntry): ArchivedReference {
+  return { from: GRIFFKRAFT_VON, until: GRIFFKRAFT_BIS, entry }
+}
+function mitAltemHinweis(entry: ReferenceEntry): ArchivedReference {
+  return {
+    from: GRIFFKRAFT_VON,
+    until: GRIFFKRAFT_BIS,
+    entry: {
+      ...entry,
+      protocolNote: {
+        de: 'Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar.',
+        en: 'Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.',
+      },
+    },
+  }
+}
 
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
@@ -15,7 +42,10 @@ import { ruleIdOf, type ArchivedReference, type ReferenceEntry } from './referen
  * zurückgezogenen Altvergleiche (`referencesWithdrawn.ts`) stehen deshalb
  * bewusst ohne Zahlen da und sind nicht nachrechenbar.
  */
-export const ARCHIVED_REFERENCES: ArchivedReference[] = []
+export const ARCHIVED_REFERENCES: ArchivedReference[] = [
+  ...BASIS_REFERENCES.filter((e) => e.id!.startsWith('grip-dodds-')).map(ohneHaltung),
+  ...BASIS_REFERENCES.filter((e) => e.id!.startsWith('grip-intl-')).map(mitAltemHinweis),
+]
 
 /** Die Fassung einer Regel zum Referenzstand `version`; null, wenn es sie nicht (mehr) mit Werten gibt. */
 export function referenceAt(

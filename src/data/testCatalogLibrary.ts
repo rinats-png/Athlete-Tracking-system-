@@ -220,7 +220,7 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
     name: { de: "Schlagleistung (PowerKube)", en: "Punch power (PowerKube)" },
     shortName: { de: "Schlagleistung", en: "Punch power" },
     summary: { de: "Relative Schlagleistung mit PowerKube-System.", en: "Relative punch power with the PowerKube system." },
-    instructions: { de: "Körpergewicht erfassen. PowerKube kalibrieren. Jab, Cross und Hook getrennt testen.", en: "Record body weight. Calibrate the PowerKube. Test jab, cross and hook separately." },
+    instructions: { de: "Körpergewicht erfassen. PowerKube kalibrieren. Jede Schlagart und Körperseite getrennt testen.", en: "Record body weight. Calibrate the PowerKube. Test each punch type and body side separately." },
     equipmentIds: [['punch_sensor']],
     equipment: { de: "PowerKube-Schlagleistungssystem, Handschuhe, Waage", en: "PowerKube punch power system, gloves, scale" },
   },

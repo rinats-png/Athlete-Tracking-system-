@@ -34,7 +34,7 @@ const result = (testSlug: string, over: Partial<StoredResult> = {}): StoredResul
   }) as StoredResult
 
 test('die Liste ist in sich stimmig und enthält keine Zahlen', () => {
-  expect(WITHDRAWN_REFERENCES).toHaveLength(31)
+  expect(WITHDRAWN_REFERENCES).toHaveLength(32)
   expect(pruefeZurueckgezogen(WITHDRAWN_REFERENCES, REFERENZBASIS)).toEqual([])
   // Die Prüfung schlägt an, wenn ein Wert, eine Dublette oder eine aktive Regel dazukommt.
   const [w] = WITHDRAWN_REFERENCES
@@ -46,8 +46,8 @@ test('die Liste ist in sich stimmig und enthält keine Zahlen', () => {
 test('kein zurückgezogener Wert ist noch Referenz', () => {
   const aktiv = new Set(REFERENCES.map(ruleIdOf))
   for (const w of WITHDRAWN_REFERENCES) for (const id of w.ruleIds) expect(aktiv.has(id), id).toBe(false)
-  // Aktiv bleiben die Referenzbasis und die eine nicht beanstandete Kohorte.
-  expect(REFERENCES.filter((e) => !e.id).map((e) => e.source.study)).toEqual(['Fitness Assessment of Fencers'])
+  // Aktiv ist nur die Referenzbasis: jeder Eintrag hat dort eine Kennung und eine gelesene Quelle.
+  expect(REFERENCES.filter((e) => !e.id).map((e) => e.source.study)).toEqual([])
   expect(REFERENCES.filter((e) => /vo2max/i.test(e.metricKey))).toEqual([])
 })
 

@@ -304,7 +304,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Fehlkontakt, Schritt außerhalb Vorgabe, Gerätfehler, Schmerz.", "Missed contact, step outside the specification, device error, pain.")],
     standardise: [bi("Gerät, Handschuh, Schlagart, Distanz, Stand und Zielhöhe speichern; Werte verschiedener Systeme nicht direkt vergleichen.", "Save device, glove, punch type, distance, stance and target height; do not compare values from different systems directly.")],
-    scoring: bi("Peak Force N je Jab/Cross/Hook; geräteabhängig.", "Peak force in N per jab/cross/hook; device-dependent."),
+    scoring: bi("Peak Force in N, getrennt nach Schlagart und Körperseite; geräteabhängig.", "Peak force in N, separately for each punch type and body side; device-dependent."),
   },
   powerkube_punch_power: {
     prepare: [],
@@ -314,7 +314,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Körpergewicht erfassen.", "Record body weight."),
       bi("PowerKube kalibrieren.", "Calibrate the PowerKube."),
-      bi("Jab, Cross und Hook getrennt testen.", "Test jab, cross and hook separately."),
+      bi("Jede Schlagart und Körperseite getrennt testen.", "Test each punch type and body side separately."),
       bi("Je Schlagart 3 maximale gültige Versuche.", "3 maximal valid attempts per punch type."),
       bi("Bestwert speichern.", "Save the best value."),
     ],

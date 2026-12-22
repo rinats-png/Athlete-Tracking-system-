@@ -1301,7 +1301,7 @@
     "errorBasis": "Ton erreur de mesure : {{error}} %, établi à partir de {{detect}} %",
     "errorUnknown": "Erreur de mesure encore inconnue (à partir de 4 mesures) – donc ni meilleur ni moins bon.",
     "deviceOnly": "Uniquement les mesures sur cet appareil : {{device}}. Les autres appareils mesurent différemment et ne sont pas comparés.",
-    "otherProtocol": "Hors de la courbe, car mesuré autrement (méthode, protocole ou charge) : {{count}}. Seules les mesures prises dans les mêmes conditions sont comparées."
+    "otherProtocol": "Hors de la courbe, car mesuré autrement (méthode, exécution, protocole ou charge) : {{count}}. Seules les mesures prises dans les mêmes conditions sont comparées."
   },
   "calendar": {
     "eyebrow": "Historique",
@@ -1346,7 +1346,7 @@
     "toReport": "Consigner dans le rapport",
     "toPricing": "Forfaits",
     "noiseAdvantage": "L'avantage de le savoir : on ne change pas son programme maintenant — pour un chiffre qui aura une autre allure demain.",
-    "firstProtocol": "C'est ta première mesure dans ces conditions. Les mesures antérieures avec une autre méthode, un autre protocole ou une autre charge ne sont pas comparées : {{count}}.",
+    "firstProtocol": "C'est ta première mesure dans ces conditions. Les mesures antérieures avec une autre méthode, une autre exécution, un autre protocole ou une autre charge ne sont pas comparées : {{count}}.",
     "plus": {
       "higher_is_better": "Plus = valeur en hausse",
       "lower_is_better": "Plus = valeur en baisse"
@@ -2380,8 +2380,9 @@
   },
   "variants": {
     "title": "Variante",
-    "hint": "La façon d’exécuter le test change la valeur. Seules des exécutions identiques sont comparées.",
+    "hint": "La façon d’exécuter le test change la valeur. Seules des exécutions identiques sont comparées ; sans indication, uniquement avec d’autres mesures sans indication.",
     "changed": "Exécuté autrement la dernière fois. Cette valeur n’est pas comparée aux précédentes.",
+    "firstStated": "Les mesures précédentes n’indiquent pas l’exécution et ne sont pas comparées à celle-ci. Si elle était identique, ajoute-la sous « Corriger la valeur ».",
     "withReference": "valeurs de référence disponibles",
     "suggestion": "Suggestion : {{variant}}. Des valeurs de référence documentées existent pour cette variante.",
     "posture": {

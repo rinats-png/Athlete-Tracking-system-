@@ -1301,7 +1301,7 @@
     "errorBasis": "Din målefeil: {{error}} %, påvist fra {{detect}} %",
     "errorUnknown": "Målefeilen er ennå ukjent (fra 4 målinger) – derfor verken bedre eller dårligere.",
     "deviceOnly": "Bare målinger på denne enheten: {{device}}. Andre enheter måler annerledes og sammenlignes ikke.",
-    "otherProtocol": "Ikke i kurven fordi det er målt annerledes (metode, protokoll eller belastning): {{count}}. Bare målinger under samme betingelser sammenlignes."
+    "otherProtocol": "Ikke i kurven fordi det er målt annerledes (metode, utførelse, protokoll eller belastning): {{count}}. Bare målinger under samme betingelser sammenlignes."
   },
   "calendar": {
     "eyebrow": "Historikk",
@@ -1346,7 +1346,7 @@
     "toReport": "Før inn i rapport",
     "toPricing": "Pakker",
     "noiseAdvantage": "Fordelen med å vite dette: du endrer ikke programmet nå — på grunn av et tall som ser annerledes ut i morgen.",
-    "firstProtocol": "Dette er din første måling under disse betingelsene. Tidligere målinger med annen metode, protokoll eller belastning sammenlignes ikke: {{count}}.",
+    "firstProtocol": "Dette er din første måling under disse betingelsene. Tidligere målinger med annen metode, utførelse, protokoll eller belastning sammenlignes ikke: {{count}}.",
     "plus": {
       "higher_is_better": "Pluss = verdien har økt",
       "lower_is_better": "Pluss = verdien har sunket"
@@ -2380,8 +2380,9 @@
   },
   "variants": {
     "title": "Utførelse",
-    "hint": "Utførelsen endrer verdien. Bare det som er utført likt, sammenlignes.",
+    "hint": "Utførelsen endrer verdien. Bare det som er utført likt, sammenlignes; uten angivelse bare med målinger uten angivelse.",
     "changed": "Utført annerledes sist. Verdien sammenlignes ikke med de tidligere.",
+    "firstStated": "Tidligere målinger oppgir ikke utførelsen og sammenlignes ikke med denne. Var den lik, legg den til der under «Korriger verdi».",
     "withReference": "referanseverdier finnes",
     "suggestion": "Forslag: {{variant}}. Det finnes dokumenterte referanseverdier for dette.",
     "posture": {

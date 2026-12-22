@@ -361,6 +361,22 @@ export function exclusionOf(entry: ReferenceEntry, subject: SubjectContext): Exc
   return reasons.find((reason) => !reason.endsWith('_unknown')) ?? reasons[0] ?? null
 }
 
+/**
+ * Die Messvarianten, für die es einen Vergleich mit Stufe oder Rang gibt; mit
+ * Person nur die, deren Gruppe ihr nicht widerspricht. Die Oberfläche schlägt
+ * sie vor, vorbelegt wird nichts.
+ */
+export function referencedChoices(testSlug: string, key: string, person?: SubjectContext): number[] {
+  const fits = (entry: ReferenceEntry) => {
+    const reason = person && exclusionOf(entry, { ...person, values: entry.requires?.values })
+    return !reason || reason.endsWith('_unknown')
+  }
+  const wanted = REFERENCES.flatMap((e) =>
+    e.testSlug === testSlug && !e.orientationOnly && e.requires?.values?.[key] != null && fits(e) ? [e.requires.values[key]] : [],
+  )
+  return [...new Set(wanted)]
+}
+
 function candidateOf(comparison: ReferenceComparison, metricKey: string, direction: ScoringDirection, reasons: SelectionReason[]): Candidate {
   const { entry } = comparison
   return {

@@ -1301,7 +1301,7 @@
     "errorBasis": "Your measurement error: {{error}} %, proven from {{detect}} %",
     "errorUnknown": "Measurement error not yet known (from 4 measurements) – so neither better nor worse.",
     "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared.",
-    "otherProtocol": "Not in the curve because measured differently (method, protocol or load): {{count}}. Only measurements taken under the same conditions are compared."
+    "otherProtocol": "Not in the curve because measured differently (method, execution, protocol or load): {{count}}. Only measurements taken under the same conditions are compared."
   },
   "calendar": {
     "eyebrow": "History",
@@ -1346,7 +1346,7 @@
     "toReport": "Record in report",
     "toPricing": "Bundles",
     "noiseAdvantage": "The advantage of knowing this: those who don't change their programme now — over a number that looks different tomorrow.",
-    "firstProtocol": "This is your first measurement under these conditions. Earlier measurements with a different method, protocol or load are not compared: {{count}}.",
+    "firstProtocol": "This is your first measurement under these conditions. Earlier measurements with a different method, execution, protocol or load are not compared: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = value went up",
       "lower_is_better": "Plus = value went down"
@@ -2380,8 +2380,9 @@
   },
   "variants": {
     "title": "Variant",
-    "hint": "The way the test is performed changes the value. Only like is compared with like.",
+    "hint": "The way the test is performed changes the value. Only like is compared with like; without a statement, only with others that have none.",
     "changed": "Performed differently last time. This value is not compared with the earlier ones.",
+    "firstStated": "Earlier measurements do not state how the test was performed and are not compared with this one. If it was the same, add it there under “Correct value”.",
     "withReference": "reference values available",
     "suggestion": "Suggestion: {{variant}}. Documented reference values exist for it.",
     "posture": {

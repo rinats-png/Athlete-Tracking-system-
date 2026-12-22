@@ -8,8 +8,9 @@ import { compareOnTest } from '../src/domain/groupCompare'
 import { groupStats } from '../src/domain/groupStats'
 import { personalBests } from '../src/domain/historyQuery'
 import { sameProtocol } from '../src/domain/protocolMatch'
-import { selectReferences, type SubjectContext } from '../src/domain/referenceSelection'
-import { referencedChoices, statedVariants, variantExport, variantValues } from '../src/domain/testVariants'
+import { referencedChoices, selectReferences, type SubjectContext } from '../src/domain/referenceSelection'
+import { statedVariants, variantExport, variantValues } from '../src/domain/testVariants'
+import { gripScore } from '../src/domain/sportScores'
 import { hasErrors, valueIssues } from '../src/domain/validation'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { isPersonalBest } from '../src/lib/scoring'
@@ -95,11 +96,34 @@ test.describe('Fachlogik', () => {
     expect(back.data!.athletes[0].results.map((r) => r.values)).toEqual([{ gripKg: 44, posture: 1 }, { gripKg: 40 }])
   })
 
-  test('Gruppe: kein gemeinsamer Median, Vorbehalt im Vergleich', () => {
+  test('Gruppe: kein gemeinsamer Median und kein gemeinsamer Rang', () => {
     const team = [1, 1, 2].map((posture, i) => person(`p${i}`, [result(`r${i}`, 'grip_strength', '2026-03-01', 40 + i * 10, { gripKg: 40 + i * 10, posture })]))
     expect(groupStats(team, 'grip_strength', '2026-03-01')).toMatchObject({ measured: 2, otherMethod: 1, median: 45 })
     expect(compareOnTest('grip_strength', team)!.gaps).toContain('method')
     expect(compareOnTest('grip_strength', team.slice(0, 2))!.gaps).not.toContain('method')
+    // Der stehend Gemessene (60) steht nicht vor den sitzend Gemessenen.
+    const rang = compareOnTest('grip_strength', team)!
+    expect(rang).toMatchObject({ covered: 2, otherMethod: 1, selected: 3 })
+    expect(rang.entries.map((e) => [e.value, e.rank, e.shareOfBest])).toEqual([[50, 1, 100], [40, 2, 80]])
+    // Am Ergebnis zählt dessen Variante, auch wenn die jüngste Messung einer anderen Person anders war.
+    const auch = person('p3', [result('s', 'grip_strength', '2026-02-01', 55, { gripKg: 55, posture: 2 }), result('t', 'grip_strength', '2026-03-05', 45, { gripKg: 45, posture: 1 })])
+    const stehend = compareOnTest('grip_strength', [...team, auch], team[2].results[0])!
+    expect(stehend.entries.map((e) => e.value)).toEqual([60, 55])
+    expect(stehend.otherMethod).toBe(2)
+  })
+
+  test('Griffwert der Sportart nimmt nur Messungen in der Haltung der jüngsten', () => {
+    const grip = (id: string, date: string, posture: number, relative: number) => ({ ...result(id, 'grip_strength', date, 40, { gripKg: 40, posture }), metrics: { grip_relative: relative } }) as StoredResult
+    const hang = { ...result('h', 'grip_hang_time', '2026-03-01', 60, { durationSeconds: 60 }), metrics: { durationSeconds: 60 } } as StoredResult
+    const sitzend = grip('b', '2026-03-01', 1, 0.6)
+    expect(gripScore([grip('a', '2026-01-01', 2, 0.9), sitzend, hang])!.value).toBe(gripScore([sitzend, hang])!.value)
+  })
+
+  test('Vorschlag: nur Varianten, deren Vergleichsgruppe zur Person passt', () => {
+    const s = (ageYears: number | null): SubjectContext => ({ sex: 'male', ageYears, disciplineIds: [] })
+    expect(referencedChoices('grip_strength', 'posture', s(15))).toEqual([1])
+    expect(referencedChoices('grip_strength', 'posture', s(null))).toEqual([1])
+    expect(referencedChoices('grip_strength', 'posture', s(19))).toEqual([])
   })
 
   test('Frage nach den Messverfahren nennt den Wechsel der Variante', () => {
@@ -170,4 +194,27 @@ test('Gruppentest und Kiosk: eine Variante für die Station landet an jedem Erge
   expect(values).toHaveLength(2)
   expect(values).toContainEqual({ reps: 10, pullGrip: 1 })
   expect(values).toContainEqual({ jumpHeightCm: 31, holdSeconds: 2 })
+})
+
+test('Erste Angabe nach Messungen ohne Angabe: vor dem Speichern steht, dass eine neue Reihe beginnt', async ({ page }) => {
+  await openGuest(page)
+  const alt = result('alt', 'grip_strength', '2026-01-01', 40, { gripKg: 40, zukunft: 7 })
+  await page.evaluate((r) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    store.athletes[0].results = [r]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  }, { ...alt, photo: null } as unknown as Record<string, string>)
+  await page.goto('/tests/grip_strength', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('variant-first-stated')).toHaveCount(0)
+  await page.getByTestId('variant-posture').selectOption('2')
+  await expect(page.getByTestId('variant-first-stated')).toContainText('Wert korrigieren')
+  await expect(page.getByTestId('variant-changed')).toHaveCount(0)
+
+  // Beim Korrigieren bleibt erhalten, was diese App-Fassung nicht kennt.
+  await page.goto('/ergebnis/alt', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Wert korrigieren' }).click()
+  await page.getByTestId('variant-posture').selectOption('2')
+  await page.getByTestId('variant-posture').locator('xpath=ancestor::form').getByRole('button').first().click()
+  await expect(page.getByTestId('result-variant').first()).toHaveText('Körperhaltung: Stehend')
+  expect((await stored(page))[0].results[0].values).toEqual({ gripKg: 40, zukunft: 7, posture: 2 })
 })

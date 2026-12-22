@@ -44,14 +44,18 @@ function quantile(sorted: number[], p: number): number {
   return sorted[low] + (sorted[high] - sorted[low]) * (pos - low)
 }
 
+/** Messverfahren und Messvariante; gleicher Text = gemeinsam auswertbar, leer = nichts angegeben. */
+export const methodKey = (hit: StoredResult): string =>
+  [statedMethod(hit) ?? '', variantKeyOf(hit)].filter((part) => part.replaceAll('/', '') !== '').join('|')
+
 /**
  * Handzeiten und Lichtschranke oder sitzend und stehend an einer Station
  * ergeben keinen gemeinsamen Median. Es zählt das häufigste Verfahren; bei Gleichstand ein angegebenes.
  */
-function leadingMethod(hits: StoredResult[]): StoredResult[] {
+export function leadingMethod(hits: StoredResult[]): StoredResult[] {
   const groups = new Map<string, StoredResult[]>()
   for (const hit of hits) {
-    const key = [statedMethod(hit) ?? '', variantKeyOf(hit)].filter((part) => part.replaceAll('/', '') !== '').join('|')
+    const key = methodKey(hit)
     groups.set(key, [...(groups.get(key) ?? []), hit])
   }
   const [first] = [...groups].sort(([a, x], [b, y]) => y.length - x.length || Number(a === '') - Number(b === '') || a.localeCompare(b))

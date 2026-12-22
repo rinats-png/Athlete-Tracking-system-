@@ -634,7 +634,8 @@ test('gesperrte und zurückgezogene Werte erscheinen nirgends', () => {
     for (const key of w.metricKeys) {
       const sel = selectReferences(w.testSlug, { [key]: 10 }, s)
       pruefeAuswahl(pruefe, w.testSlug, { [key]: 10 }, s, sel)
-      pruefe(sel.all.length > 0 || Object.values(LUECKE).includes(sel.gap!), () => `${w.basisId}: Grund ${sel.gap} statt «gesperrt»`)
+      // Gilt daneben eine Norm für eine bestimmte Messvariante, geht die nachtragbare Angabe vor.
+      pruefe(sel.all.length > 0 || Object.values(LUECKE).includes(sel.gap!) || sel.excluded.variant_unknown != null, () => `${w.basisId}: Grund ${sel.gap} statt «gesperrt»`)
       pruefe(sel.all.length > 0 || compareToReferences(w.testSlug, key, 10, directionOf(w.testSlug, key), s.sex, s.ageYears, s.disciplineIds[0] ?? null).length === 0, () => `${w.basisId}: compareToReferences vergleicht trotzdem`)
     }
   }
@@ -681,13 +682,13 @@ test('jeder Eintrag: Bewertung, Perzentil, Stempel und Archiv sagen dasselbe wie
 
 test('Wert über der obersten Stützstelle: der Grund nennt den höchsten belegten Wert, kein Perzentil', () => {
   const e = REFERENCES.find((x) => x.method === 'percentiles' && !x.orientationOnly && !x.disciplineIds)!
-  const sel = selectReferences(e.testSlug, { [e.metricKey]: Math.max(...e.values!) + 1 }, profilFuer(e))
+  const sel = selectReferences(e.testSlug, { ...e.requires?.values, [e.metricKey]: Math.max(...e.values!) + 1 }, profilFuer(e))
   expect([sel.gap, sel.primary, sel.all[0].level, sel.all[0].comparison.percentile]).toEqual(['above_range', null, null, null])
   expect(sel.all[0].comparison.percentileRange).toEqual({ from: e.percentileAnchors!.at(-1), to: null })
   // Mädchen, 10 Jahre, 22 kg: über P90 von Dodds.
-  const kind = selectReferences('grip_strength', { gripKg: 22 }, { sex: 'female', ageYears: 10, disciplineIds: [] })
+  const kind = selectReferences('grip_strength', { gripKg: 22, posture: 1 }, { sex: 'female', ageYears: 10, disciplineIds: [] })
   expect([kind.gap, kind.all[0].comparison.percentileRange]).toEqual(['above_range', { from: 90, to: null }])
-  expect(selectReferences('grip_strength', { gripKg: 5 }, { sex: 'female', ageYears: 10, disciplineIds: [] }).gap).toBe('below_range')
+  expect(selectReferences('grip_strength', { gripKg: 5, posture: 1 }, { sex: 'female', ageYears: 10, disciplineIds: [] }).gap).toBe('below_range')
 })
 
 test('gesperrte Stützstelle: dazwischen steht nur der Bereich', () => {

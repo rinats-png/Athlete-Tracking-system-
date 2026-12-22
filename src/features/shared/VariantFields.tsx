@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { referencedChoices, statedVariants, variantFieldsOf } from '@/domain/testVariants'
+import { referencedChoices, type SubjectContext } from '@/domain/referenceSelection'
+import { statedVariants, variantFieldsOf } from '@/domain/testVariants'
 import type { StoredResult } from '@/lib/store/localStore'
 
 type Measured = Pick<StoredResult, 'testSlug' | 'values'>
@@ -15,23 +16,28 @@ export function VariantFields({
   values,
   onChange,
   last,
+  person,
 }: {
   slug: string
   values: Record<string, number | null | undefined>
   onChange: (key: string, value: number | null) => void
   /** Die Messung davor: ein Wechsel wird vor dem Speichern gesagt. */
   last?: Measured | null
+  /** Für wen gemessen wird: vorgeschlagen wird nur, was zur Person passt. */
+  person?: SubjectContext
 }) {
   const { t } = useTranslation()
   const fields = variantFieldsOf(slug)
   if (fields.length === 0) return null
   const before = new Map(last ? statedVariants(last).map((v) => [v.key, v.value]) : [])
   const changed = fields.some(({ key }) => values[key] != null && before.has(key) && before.get(key) !== values[key])
+  // Die Vormessung nennt keine Ausführung: mit der ersten Angabe beginnt eine neue Reihe.
+  const firstStated = !changed && last != null && fields.some(({ key }) => values[key] != null && !before.has(key))
 
   return (
     <div className="space-y-3" data-testid="variant-fields">
       {fields.map(({ key, choices = [] }) => {
-        const suggested = referencedChoices(slug, key)
+        const suggested = referencedChoices(slug, key, person)
         return (
           <label key={key} className="block">
             <span className="label-tag">{t(`fields.${key}`)}</span>
@@ -61,6 +67,11 @@ export function VariantFields({
       {changed && (
         <p className="border-l-2 border-line px-3 text-[12px] leading-snug text-ink-secondary" data-testid="variant-changed">
           {t('variants.changed')}
+        </p>
+      )}
+      {firstStated && (
+        <p className="border-l-2 border-line px-3 text-[12px] leading-snug text-ink-secondary" data-testid="variant-first-stated">
+          {t('variants.firstStated')}
         </p>
       )}
     </div>

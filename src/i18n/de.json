@@ -1301,7 +1301,7 @@
     "errorBasis": "Dein Messfehler: {{error}} %, belegt ab {{detect}} %",
     "errorUnknown": "Messfehler noch unbekannt (ab 4 Messungen) – darum weder besser noch schlechter.",
     "deviceOnly": "Nur Messungen auf diesem Gerät: {{device}}. Andere Geräte messen anders und werden nicht verglichen.",
-    "otherProtocol": "Nicht in der Kurve, weil anders gemessen (Methode, Protokoll oder Last): {{count}}. Verglichen wird nur, was unter denselben Bedingungen gemessen wurde."
+    "otherProtocol": "Nicht in der Kurve, weil anders gemessen (Methode, Ausführung, Protokoll oder Last): {{count}}. Verglichen wird nur, was unter denselben Bedingungen gemessen wurde."
   },
   "calendar": {
     "eyebrow": "Verlauf",
@@ -1346,7 +1346,7 @@
     "toReport": "Im Bericht festhalten",
     "toPricing": "Kontingent",
     "noiseAdvantage": "Der Vorteil daran, das zu wissen: wer es nicht weiss, ändert jetzt sein Programm — wegen einer Zahl, die morgen anders aussieht.",
-    "firstProtocol": "Das ist deine erste Messung unter diesen Bedingungen. Frühere Messungen mit anderer Methode, anderem Protokoll oder anderer Last werden nicht verglichen: {{count}}.",
+    "firstProtocol": "Das ist deine erste Messung unter diesen Bedingungen. Frühere Messungen mit anderer Methode, anderer Ausführung, anderem Protokoll oder anderer Last werden nicht verglichen: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = Wert gestiegen",
       "lower_is_better": "Plus = Wert gesunken"
@@ -2380,8 +2380,9 @@
   },
   "variants": {
     "title": "Ausführung",
-    "hint": "Die Ausführung ändert den Wert. Verglichen wird nur, was gleich ausgeführt wurde.",
+    "hint": "Die Ausführung ändert den Wert. Verglichen wird nur, was gleich ausgeführt wurde; ohne Angabe nur mit Messungen ohne Angabe.",
     "changed": "Zuletzt anders ausgeführt. Dieser Wert wird nicht mit den früheren verglichen.",
+    "firstStated": "Frühere Messungen nennen keine Ausführung und werden mit dieser nicht verglichen. War sie gleich, trag sie dort unter «Wert korrigieren» nach.",
     "withReference": "Vergleichswerte vorhanden",
     "suggestion": "Vorschlag: {{variant}}. Dafür gibt es belegte Vergleichswerte.",
     "posture": {

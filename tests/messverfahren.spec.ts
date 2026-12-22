@@ -116,6 +116,7 @@ test.describe('Fachlogik', () => {
     // Gleichstand: das angegebene Verfahren zählt, nicht das unbekannte.
     expect(groupStats([mixed[3], mixed[0]], 'sprint_30m', '2026-03-01')).toMatchObject({ measured: 1, otherMethod: 1, median: 4.5 })
     expect(compareOnTest('sprint_30m', mixed)!.gaps).toContain('method')
+    expect(compareOnTest('sprint_30m', mixed)).toMatchObject({ covered: 2, otherMethod: 2 })
     expect(compareOnTest('sprint_30m', [mixed[0], mixed[3]])!.gaps).toContain('method')
     expect(compareOnTest('sprint_30m', mixed.slice(0, 2))!.gaps).not.toContain('method')
   })

@@ -27,6 +27,7 @@ import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { deriveMetrics } from '@/lib/metrics/derive'
 import { formatNumber } from '@/lib/format'
 import { ageAt } from '@/domain/age'
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -376,6 +377,7 @@ export function TestRunScreen() {
               values={values}
               onChange={(key, v) => setValues((s) => ({ ...s, [key]: v }))}
               last={lastResult}
+              person={{ ...ratingContextOf(data.profile), ageYears: ageAt(data.profile.birthDate, performedOn) }}
             />
 
             {test.fields.filter((f) => f.type !== 'choice').map((field) =>
