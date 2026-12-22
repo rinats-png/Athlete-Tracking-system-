@@ -321,7 +321,6 @@ test.describe('A10 Oberfläche', () => {
 
     for (const gapMs of [0, 120]) {
       test(`Freie Einheit: Doppeltipp (${gapMs} ms) auf Speichern ergibt genau eine Tagebuch-Einheit`, async ({ page }) => {
-        test.fail(gapMs === 0, 'Mangel A10-3: logFreeSession hat keinen Doppelschutz (FreeTraining.tsx save)')
         await seed(page)
         await buildFree(page, 'Doppel', [SQUAT])
         await page.getByTestId('setlog-0-0-reps').fill('5')
@@ -388,7 +387,6 @@ test.describe('A10 Oberfläche', () => {
   })
 
   test('T8 im Bibliotheksplan «Basiskraft 8 Wochen»: Unterarmstütz «30 s» hat ein Sekundenfeld mit 30 und landet im Trainingslog', async ({ page }) => {
-    test.fail(true, 'Mangel A10-2: Übungen mit «reps_or_time» haben kein Sekundenfeld; die Vorgabe wird verworfen (library.ts setFieldsFor)')
     const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
     const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b-bib', startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: null })
     const first = block.sessions[0]
@@ -460,7 +458,6 @@ test.describe('A10 Oberfläche', () => {
     })
 
     test('Einstellungsblatt «Training starten»: Vorgabe stammt vom Arbeitssatz, nicht vom Drop-Satz', async ({ page }) => {
-      test.fail(true, 'Mangel A10-1: startFlow.ts nimmt das Gewicht des letzten Nicht-Aufwärmsatzes (Drop-Satz)')
       await seed(page, { blocks: [block()], workouts: history() })
       await go(page, '/plan/heute')
       await page.getByTestId('player-go').click()
@@ -586,7 +583,6 @@ test.describe('A10 T6', () => {
   })
 
   for (const [label, discipline] of [['ohne Sportart', null], ['gleiche Sportart, Trainingsjahre nicht erfasst', 'hyrox']] as const) test(`Zuweisung eines Regelplans (${label}): keine leeren Einheiten`, async ({ page }) => {
-    test.fail(true, 'Mangel A10-4: importPlan legt unzulässige Regel-Einheiten als leere eigene Einheiten an; PlanOffersPanel meldet nichts')
     const payload = JSON.parse(exportPlan(ruleBlock()))
     await signedIn(page, { offers: [{ id: AID, athlete_id: 'ath-1', name: 'Vom Trainer', status: 'offered', share_done: false, share_results: false, share_hr: false, created_at: NOW, payload }] })
     await seed(page)
@@ -599,13 +595,22 @@ test.describe('A10 T6', () => {
     await go(page, '/plan')
     await page.getByTestId(`offer-open-${AID}`).click()
     await page.screenshot({ path: `${SHOTS}/t6-angebot.png`, fullPage: true })
+    // Behoben durch Sperre mit Erklärung: solange Einheiten leer ankämen, ist «Annehmen» aus.
+    await expect(page.getByTestId('offer-empty')).toContainText(/Trage Sportart und Trainingsjahre im Profil ein/)
+    await expect(page.getByTestId(`offer-accept-${AID}`)).toBeDisabled()
+    expect((await athlete(page)).trainingBlocks).toHaveLength(0)
+    // Mit den Angaben kommt der Plan vollständig an.
+    await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      d.athletes[0].profile.disciplineId = 'hyrox'
+      d.athletes[0].profile.trainingAgeYears = 5
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    })
+    await go(page, '/plan')
+    await page.getByTestId(`offer-open-${AID}`).click()
     await page.getByTestId(`offer-accept-${AID}`).click()
     await expect.poll(async () => (await athlete(page)).trainingBlocks.length).toBe(1)
-    await go(page, '/plan/block')
-    await page.screenshot({ path: `${SHOTS}/t6-angenommen.png`, fullPage: true })
-    const sessions = (await athlete(page)).trainingBlocks[0].sessions
-    test.info().annotations.push({ type: 'IST', description: JSON.stringify(sessions.map((x: { kind: string; blocks: unknown[] }) => [x.kind, x.blocks.length])) })
-    for (const x of sessions) expect(x.blocks.length).toBeGreaterThan(0)
+    for (const x of (await athlete(page)).trainingBlocks[0].sessions) expect(x.blocks.length).toBeGreaterThan(0)
   })
 
   /* ---------- T11: Regel und Phase beim Import ---------- */
@@ -939,7 +944,6 @@ test.describe('A10 Doppeltipp bei langsamem Nachladen', () => {
   test.use({ serviceWorkers: 'block' })
 
   test('Freie Einheit: zweiter Tipp nach 400 ms, während die Abschlussansicht lädt, bucht nicht doppelt', async ({ page }) => {
-    test.fail(true, 'Mangel A10-3: logFreeSession hat keinen Doppelschutz (FreeTraining.tsx save)')
     await page.addInitScript(() => localStorage.setItem('kydon.workout.startCard', 'on'))
     await page.route('**/assets/WorkoutSummaryScreen*.js', async (route) => {
       await new Promise((done) => setTimeout(done, 2000))

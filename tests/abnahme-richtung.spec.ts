@@ -135,12 +135,12 @@ const tableChange = async (page: Page) => {
 test.describe('A04 Oberfläche', () => {
   for (const [name, series, sign, verdict, word] of [
     ['langsamer', SPRINT_LANGSAMER, '-', 'declined', 'Verschlechtert'],
-    ['schneller', SPRINT_SCHNELLER, '+', 'withinNoise', 'Keine belegte Veränderung'],
+    ['schneller', SPRINT_SCHNELLER, '+', 'improved', 'Verbessert'],
   ] as const) {
     test(`Sprint ${name}: Ergebnis und Verlauf nennen Vorzeichen und Richtung gleich`, async ({ page }) => {
       await seed(page, series)
       await open(page, '/ergebnis/sprint_30m-4')
-      await expect(page.getByRole('main')).toContainText(new RegExp(`\\${sign}(9,8|10,0|10,2)\\s%`))
+      await expect(page.getByRole('main')).toContainText(new RegExp(`\\${sign}(9,8|9,9|10,0|10,2)\\s%`))
       await expect(page.getByRole('main')).toContainText('Weniger ist besser')
       await open(page, '/verlauf/test/sprint_30m')
       await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', verdict)

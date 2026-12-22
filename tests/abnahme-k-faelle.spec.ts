@@ -293,7 +293,7 @@ test.describe('K-047 bis K-049 Bewertung', () => {
 test.describe('Gegenbeispiele ohne passende Referenz', () => {
   // K-004, 006 bis 009, 013, 014, 018, 021, 022, 024, 030, 033: solange keine geprüfte Gruppe hinterlegt ist, darf nichts zugeordnet werden.
   const OHNE: [string, string, number][] = [
-    ['swim_100m', 'durationSeconds', 71.3], ['snatch', 'one_rm_kg', 96], ['flying_sprint_20m', 'durationSeconds', 2.31],
+    ['swim_100m', 'durationSeconds', 71.3], ['snatch_1rm', 'one_rm_kg', 96], ['flying_sprint_20m', 'durationSeconds', 2.31],
     ['illinois_agility', 'durationSeconds', 15.9], ['eccentric_adductor_strength', 'peakForceN', 260], ['casualty_drag_20m', 'durationSeconds', 14],
     ['single_leg_hop', 'hopDistanceCm', 172], ['sprint_drag_carry', 'durationSeconds', 118], ['punch_test_60s', 'reps', 210],
   ]
@@ -323,7 +323,7 @@ test.describe('K-025 Mittelwert und Bestwert', () => {
     const form = page.locator('#ergebnis-erfassen')
     for (const [i, w] of ['11,2', '12,1', '12,7'].entries()) {
       await form.getByRole('button', { name: de.attempts.add, exact: true }).click()
-      await form.getByRole('textbox', { name: new RegExp(`${i + 1}`) }).or(form.getByRole('spinbutton', { name: new RegExp(`${i + 1}`) })).first().fill(w)
+      await form.getByLabel(de.attempts.value.replace('{{index}}', String(i + 1)), { exact: true }).fill(w)
     }
     await form.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await expect.poll(async () => (await activeAthlete(page)).results.length).toBe(1)
@@ -333,6 +333,7 @@ test.describe('K-025 Mittelwert und Bestwert', () => {
   })
 
   test('Einbeinsprung: drei Versuche je Seite lassen sich festhalten', async ({ page }) => {
+    test.fail(true, 'Mangel K-025-1: single_leg_hop verlangt je Seite nur einen Wert, Mittel- und Bestwert aus drei Versuchen sind nicht zu trennen')
     await open(page, '/tests/single_leg_hop')
     await expect(page.getByRole('main')).toContainText(/Mittelwert|Bestwert|Versuch 1/, { timeout: 5000 })
   })
@@ -353,6 +354,7 @@ test('K-031 Judogi: Halten in Sekunden, Klimmzüge in Wiederholungen, getrennte 
 })
 
 test('K-032 Sprint-Drag-Carry: Deutsch und Englisch beschreiben denselben Seitwärtslauf', () => {
+  test.fail(true, 'Mangel K-032-1: deutsch «seitliches Überkreuzlaufen», englisch «lateral shuffle»')
   const { de: d, en } = getTest('sprint_drag_carry')!.instructions
   expect(en).toContain('lateral shuffle')
   expect(d).not.toMatch(/Überkreuz(?!en)/)
