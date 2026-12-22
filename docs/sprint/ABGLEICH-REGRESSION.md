@@ -51,6 +51,21 @@ G12 (Widerruf ohne Netz, ab- und angemeldet), G13 (1103 Zeilen), G14 und G14b (a
   sich ihren Eintrag über die Stelle in einer zweiten, anders sortierten Liste).
 - Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab (`auth.ts`, `signOut()` ohne `scope`); nichts geht verloren.
 
+**Stand `26c1cce9`, gelöschte Person** (`tests/real/gesundheit-person.real.ts`), ohne und mit der Migration `20261222150000` je 2 Läufe:
+
+- Grün: G9. P1 Gerät 2 führt Bea noch, seine Schicht schreibt sie nicht wieder hin. P1b dasselbe mit einem ohne Netz eingetragenen Befund: er kommt
+  nicht zurück und liegt auf Gerät 2 in der Sicherung nicht gesendeter Einträge (mit der Migration geprüft); eine Entscheidung wird nicht verlangt.
+  P2 gelöscht ohne Netz, Kontowechsel: B unberührt, Beas Zeilen gehen, sobald A wieder da ist. P3 die alte App (`15001be0`) schickt Bea wieder
+  hinauf (4 Zeilen): beim nächsten Start räumt das neue Gerät von selbst. P4 die alte App löscht: mit der Migration sofort weg, ohne sie erst durch das
+  neue Gerät. Adas Zeilen bleiben überall.
+- Migration zweimal eingespielt; Richtlinien, RLS und Rechte aller Tabellen vorher und nachher gleich. Direkt in der Datenbank nachgestellt: ein
+  Fremder löscht nichts; löscht ein Mitglied im Team, bleiben die Zeilen des Inhabers stehen, bis dessen App räumt; Löschvermerke bleiben.
+- Rot: G15 (ohne die Migration 1 Lauf), in diesem Stand nicht geändert.
+- Nicht geprüft: eine gelöschte Person aus einer Sicherung zurückholen.
+
+**Stand `92a348e4`, voller Satz:** Bruchfälle 46, Regression mit RLS 66, 01 bis 22 78, alle grün (je 2 Läufe). Gesundheit 1 Lauf: 20 grün, 2 übersprungen,
+rot G9, G15, W1, W2 (Anfrage 5), W4 und W7 wie erwartet.
+
 **Stand `15001be0`, Eintreffzeit je Kategorie und Entzug der Freigabe** (`tests/real/freigabe-entzug.real.ts`, `gesundheit-widerruf.real.ts`):
 
 - Grün, je 2 Läufe: W1, W7, W2 an Anfrage 5 (Anfragen 4, 6, 7 und 8 je 1 Lauf). E1 nach dem Widerruf liest der Trainer weder in der App noch mit
