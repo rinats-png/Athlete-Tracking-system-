@@ -1200,7 +1200,7 @@
   },
   "evidence": {
     "title": "Metodevidens",
-    "hint": "Inget referensvärde. En registerpost dokumenterar att en metod mäts så här i registrerad forskning — inte att en norm finns för den, och inget om studiens kvalitet eller effekt.",
+    "hint": "Inget referensvärde. En registerpost visar att ett mått registreras i registrerad forskning — inte nödvändigtvis med det här upplägget, inte att en norm finns för det, och inget om studiens kvalitet eller effekt.",
     "outcomes": "Registrerade mått",
     "caveat": "Att notera",
     "open": "Öppna studie",

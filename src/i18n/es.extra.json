@@ -1200,7 +1200,7 @@
   },
   "evidence": {
     "title": "Evidencia del método",
-    "hint": "No es un valor de referencia. Una entrada de registro documenta que un método se mide así en investigación registrada — no que exista una norma para él, y nada sobre la calidad o eficacia del estudio.",
+    "hint": "No es un valor de referencia. Una entrada de registro muestra que una variable se mide en investigación registrada — no necesariamente con este procedimiento, no que exista una norma para ella, y nada sobre la calidad o eficacia del estudio.",
     "outcomes": "Medidas registradas",
     "caveat": "A tener en cuenta",
     "open": "Abrir estudio",

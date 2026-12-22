@@ -1200,7 +1200,7 @@
   },
   "evidence": {
     "title": "Methodebewijs",
-    "hint": "Geen referentiewaarde. Een registervermelding documenteert dat een methode zo gemeten wordt in geregistreerd onderzoek — niet dat er een norm voor bestaat, en niets over de kwaliteit of werkzaamheid van de studie.",
+    "hint": "Geen referentiewaarde. Een registervermelding toont dat een meetgrootheid in geregistreerd onderzoek wordt vastgelegd — niet noodzakelijk met deze werkwijze, niet dat er een norm voor bestaat, en niets over de kwaliteit of werkzaamheid van de studie.",
     "outcomes": "Geregistreerde maten",
     "caveat": "Ter opmerking",
     "open": "Studie openen",

@@ -223,37 +223,25 @@
     "en": "Youth judo study — reaction, reactive agility, balance",
     "de": "Jugend-Judostudie — Reaktion, reaktive Agilität, Gleichgewicht"
   },
-  "Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception and judogi pull-up in 10- to 18-year-olds.": {
-    "en": "Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception and judogi pull-up in 10- to 18-year-olds.",
-    "de": "Reaktionszeit, reaktive Agilität, Einbeinstand, Y-Balance, Hand-Auge- und Fuss-Auge-Koordination, Propriozeption und Judogi-Klimmzug bei 10- bis 18-Jährigen."
+  "Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception, handgrip strength and judogi pull-up in 10- to 18-year-olds.": {
+    "en": "Reaction time, reactive agility, single-leg stance, Y-balance, hand-eye and foot-eye coordination, proprioception, handgrip strength and judogi pull-up in 10- to 18-year-olds.",
+    "de": "Reaktionszeit, reaktive Agilität, Einbeinstand, Y-Balance, Hand-Auge- und Fuss-Auge-Koordination, Propriozeption, Handkraft und Judogi-Klimmzug bei 10- bis 18-Jährigen."
   },
-  "No numeric reference range is published for any of these. In adolescents, maturity belongs beside chronological age.": {
-    "en": "No numeric reference range is published for any of these. In adolescents, maturity belongs beside chronological age.",
-    "de": "Für keine dieser Grössen ist ein numerischer Normbereich veröffentlicht. Bei Jugendlichen gehört ausserdem der Reifegrad neben das Lebensalter."
-  },
-  "Elite female wrestlers 16–22 — respiratory muscles, trunk, balance": {
-    "en": "Elite female wrestlers 16–22 — respiratory muscles, trunk, balance",
-    "de": "Elite-Ringerinnen 16–22 — Atemmuskulatur, Rumpf, Gleichgewicht"
-  },
-  "MIP, MEP, FEV1, FVC, FEV1/FVC, trunk hold times, isokinetic trunk torque, Y-balance and flamingo balance.": {
-    "en": "MIP, MEP, FEV1, FVC, FEV1/FVC, trunk hold times, isokinetic trunk torque, Y-balance and flamingo balance.",
-    "de": "MIP, MEP, FEV1, FVC, FEV1/FVC, Rumpf-Haltezeiten, isokinetisches Rumpfdrehmoment, Y-Balance und Flamingo-Balance."
-  },
-  "All registered as study endpoints without a numeric reference range. Isokinetics additionally requires angle, speed and device in the record.": {
-    "en": "All registered as study endpoints without a numeric reference range. Isokinetics additionally requires angle, speed and device in the record.",
-    "de": "Alle als Studienendpunkte registriert, ohne numerischen Referenzbereich. Isokinetik verlangt zusätzlich Winkel, Geschwindigkeit und Gerät im Datensatz."
+  "The registry provides no sourced norm for these. In adolescents, maturity belongs beside chronological age.": {
+    "en": "The registry provides no sourced norm for these. In adolescents, maturity belongs beside chronological age.",
+    "de": "Das Register liefert dafür keine belegte Norm. Bei Jugendlichen gehört ausserdem der Reifegrad neben das Lebensalter."
   },
   "Cycling — threshold power and peak power output as endpoints": {
     "en": "Cycling — threshold power and peak power output as endpoints",
     "de": "Radsport — Schwellenleistung und Spitzenleistung als Endpunkte"
   },
-  "Functional threshold power and peak power output, in the laboratory and in the field.": {
-    "en": "Functional threshold power and peak power output, in the laboratory and in the field.",
-    "de": "Functional Threshold Power und Peak Power Output, im Labor und im Feld."
+  "Functional threshold power and peak power output.": {
+    "en": "Functional threshold power and peak power output.",
+    "de": "Functional Threshold Power und Peak Power Output."
   },
-  "No numeric norms in the registry. The power source — trainer, power meter, ergometer — is part of the measurement.": {
-    "en": "No numeric norms in the registry. The power source — trainer, power meter, ergometer — is part of the measurement.",
-    "de": "Keine numerischen Normwerte im Register. Die Wattquelle — Trainer, Powermeter, Ergometer — gehört zum Messwert."
+  "The registry names the measures, but no test protocol and no norms. The power source — trainer, power meter, ergometer — is part of the measurement.": {
+    "en": "The registry names the measures, but no test protocol and no norms. The power source — trainer, power meter, ergometer — is part of the measurement.",
+    "de": "Das Register nennt die Messgrössen, aber kein Testprotokoll und keine Normwerte. Die Wattquelle — Trainer, Powermeter, Ergometer — gehört zum Messwert."
   },
   "Children 6–18 — shuttle run, lung function and heart rate variability": {
     "en": "Children 6–18 — shuttle run, lung function and heart rate variability",

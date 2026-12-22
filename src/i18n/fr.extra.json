@@ -1200,7 +1200,7 @@
   },
   "evidence": {
     "title": "Preuves sur la méthode",
-    "hint": "Pas une valeur de référence. Une entrée de registre documente qu'une méthode est mesurée ainsi dans une recherche enregistrée — pas qu'une norme existe pour elle, et rien sur la qualité ou l'efficacité de l'étude.",
+    "hint": "Pas une valeur de référence. Une entrée de registre montre qu'une grandeur est mesurée dans une recherche enregistrée — pas forcément avec ce protocole, pas qu'une norme existe pour elle, et rien sur la qualité ou l'efficacité de l'étude.",
     "outcomes": "Mesures enregistrées",
     "caveat": "À noter",
     "open": "Ouvrir l'étude",
