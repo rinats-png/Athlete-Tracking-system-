@@ -53,7 +53,12 @@ export function TestDayScreen() {
   const stations = battery?.testSlugs ?? own
   // Mehr nimmt der Speicher nicht an: ein grösserer Testtag ginge beim nächsten Laden verloren.
   const tooMany = picked.length > MAX_PARTICIPANTS
-  const canCreate = stations.length > 0 && picked.length > 0 && !tooMany && isDay(plannedOn)
+  // Dieselben Grenzen wie im Speicher (schema.ts): sonst fehlt der Testtag nach dem Neuladen.
+  const rangeProblem = (value: number, min: number, max: number) =>
+    !Number.isInteger(value) ? t('validation.integer') : value < min ? t('validation.min', { min, unit: 'min' }) : value > max ? t('validation.max', { max, unit: 'min' }) : null
+  const stationProblem = rangeProblem(stationMinutes, 5, 120)
+  const breakProblem = rangeProblem(breakMinutes, 0, 60)
+  const canCreate = stations.length > 0 && stations.length <= 20 && picked.length > 0 && !tooMany && isDay(plannedOn) && !stationProblem && !breakProblem
 
   const create = () => {
     if (!canCreate) return
@@ -113,6 +118,7 @@ export function TestDayScreen() {
               <input
                 type="text"
                 value={title}
+                maxLength={120}
                 onChange={(e) => setTitle(e.target.value)}
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
@@ -149,9 +155,11 @@ export function TestDayScreen() {
                 min={5}
                 max={120}
                 value={stationMinutes}
-                onChange={(e) => setStationMinutes(Number(e.target.value) || 20)}
+                onChange={(e) => setStationMinutes(Number(e.target.value))}
+                data-testid="testday-station-minutes"
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
+              {stationProblem && <span role="alert" className="mt-1 block text-[11px] text-critical">{stationProblem}</span>}
             </label>
             <label className="text-[13px]">
               <span className="label-tag">{t('testDay.startTime')}</span>
@@ -170,10 +178,11 @@ export function TestDayScreen() {
                 min={0}
                 max={60}
                 value={breakMinutes}
-                onChange={(e) => setBreakMinutes(Math.max(0, Math.min(60, Number(e.target.value) || 0)))}
+                onChange={(e) => setBreakMinutes(Number(e.target.value))}
                 data-testid="testday-break"
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
+              {breakProblem && <span role="alert" className="mt-1 block text-[11px] text-critical">{breakProblem}</span>}
             </label>
           </div>
 

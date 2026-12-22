@@ -27,6 +27,19 @@ export function statedVariants(result: Measured): { key: string; value: number }
 export const variantExport = (result: Measured): string =>
   statedVariants(result).map(({ key, value }) => `${key}=${(VARIANT_CODES[key as VariantKey] as Record<number, string>)[value]}`).join(';')
 
+/** Umkehrung von {@link variantExport}; was der Test nicht kennt, fällt weg. */
+export function parseVariants(testSlug: string, text: string): Record<string, number> {
+  const fields = variantFieldsOf(testSlug)
+  return Object.fromEntries(
+    text.split(';').flatMap((part) => {
+      const [key, code] = part.split('=')
+      const field = fields.find((f) => f.key === key)
+      const value = field?.choices?.find((c) => (VARIANT_CODES[key as VariantKey] as Record<number, string>)[c] === code)
+      return value == null ? [] : [[key, value]]
+    }),
+  )
+}
+
 /** Gleicher Text = gleiche Variante; unbekannt ist nur sich selbst gleich. */
 export const variantKeyOf = (result: Measured): string =>
   variantFieldsOf(result.testSlug).map(({ key }) => result.values?.[key] ?? '').join('/')

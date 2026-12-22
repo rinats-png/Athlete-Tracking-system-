@@ -132,9 +132,21 @@ def _bewerte(e, wert) -> str:
     if s["art"] == "stufen":
         gerundet = round(wert / s["rundung"]) * s["rundung"]
         return next(x["stufe"] for x in s["stufen"] if x["bis"] is None or gerundet <= x["bis"] + 1e-9)
+    if s["art"] == "kennwerte":  # nur Lage zum Mittel: aus Mittelwert und SD werden keine Perzentile gerechnet
+        mitte = s["median"] if s["mittelwert"] is None else s["mittelwert"]
+        return "ab Mittelwert" if wert >= mitte else "unter Mittelwert"
     besser = e["richtung"] == "higher_is_better"
     erreicht = [p["p"] for p in s["werte"] if (wert >= p["wert"] if besser else wert <= p["wert"])]
     return f"P{max(erreicht):g}" if erreicht else "unter kleinstem Perzentil"
+
+
+def _zahlen(s) -> list[float]:
+    if s["art"] == "perzentile":
+        return [p["wert"] for p in s["werte"]]
+    if s["art"] == "kennwerte":
+        mitte = s["median"] if s["mittelwert"] is None else s["mittelwert"]
+        return [mitte, mitte - (s["sd"] or 0), mitte + (s["sd"] or 0)]
+    return [x["bis"] for x in s["stufen"] if x["bis"] is not None]
 
 
 def auswirkungen(alt: list, alt_sperre: list, neu: list, neu_sperre: list) -> dict:
@@ -147,9 +159,7 @@ def auswirkungen(alt: list, alt_sperre: list, neu: list, neu_sperre: list) -> di
     a, n = nutzbar(alt, alt_sperre), nutzbar(neu, neu_sperre)
     bereiche: dict[tuple, list] = {}
     for e in alt + neu:
-        s = e["statistik"]
-        zahlen = [p["wert"] for p in s["werte"]] if s["art"] == "perzentile" else [x["bis"] for x in s["stufen"] if x["bis"] is not None]
-        bereiche.setdefault((e["testSlug"], e["metricKey"]), []).extend(zahlen)
+        bereiche.setdefault((e["testSlug"], e["metricKey"]), []).extend(_zahlen(e["statistik"]))
     geprueft = geaendert = 0
     gruende: dict[str, int] = {}
     for (test, metrik), zahlen in bereiche.items():

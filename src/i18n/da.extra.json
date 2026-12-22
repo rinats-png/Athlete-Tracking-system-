@@ -1019,6 +1019,8 @@
     },
     "trendInsufficientHint": "En regressionslinje beregnes fra tre målinger. To punkter giver altid en perfekt linje — det er ikke en tendens.",
     "trendUnclearHint": "En vurdering kræver mindst fem målinger på forskellige dage. Indtil da vises kun en foreløbig retning.",
+    "sinceBaseline": "Siden starten",
+    "sinceBaselineHint": "Den første sammenlignelige måling af hver test mod den nyeste.",
     "trendBasis": "{{points}} målinger, {{days}} dage, R² {{r2}}",
     "compareAssessments": "Sammenlign to sessioner",
     "compareHint": "Kun afsluttede sessioner. Tests, der kun findes i den ene af de to, markeres frem for at udelades.",
@@ -4109,8 +4111,8 @@
     "shareDetails": "Flytninger og sæt: din træner ser, når du flytter en træning (dag, klokkeslæt), og de sæt, du registrerer",
     "detailsNote": "Som standard slået til sammen med “Gennemført”. Slår du det fra, stopper fremtidige meldinger, og det, træneren allerede kunne se, slettes.",
     "detailsFailed": "Planen er accepteret, men “Flytninger og sæt” kunne ikke slås fra. Slå det fra ved planen, når du er online igen.",
-    "emptyUnits_one": "{{count}} pas ville ankomme tomt, fordi reglen ikke gælder for din profil. Angiv din sportsgren og dine træningsår i profilen, eller bed om en anden plan.",
-    "emptyUnits_other": "{{count}} pas ville ankomme tomme, fordi reglerne ikke gælder for din profil. Angiv din sportsgren og dine træningsår i profilen, eller bed om en anden plan."
+    "emptyUnits_one": "{{count}} pas ville ankomme tomt, fordi reglen ikke gælder for dig eller ikke er kontrolleret endnu. Tjek din sportsgren og dine træningsår i profilen, eller bed om en anden plan.",
+    "emptyUnits_other": "{{count}} pas ville ankomme tomme, fordi reglerne ikke gælder for dig eller ikke er kontrolleret endnu. Tjek din sportsgren og dine træningsår i profilen, eller bed om en anden plan."
   },
   "assign": {
     "off": "Tildel plan",
@@ -4148,7 +4150,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Flyttede træninger",
     "noMoves": "Ingen flytninger.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Planen indeholder regelbaserede pas. De ankommer kun, hvis personens profil har sportsgren og træningsår, og reglen gælder. Ellers kan personen ikke acceptere planen."
   },
   "lib": {
     "save": "Gem som skabelon",
