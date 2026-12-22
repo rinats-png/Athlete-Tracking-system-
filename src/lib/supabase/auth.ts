@@ -80,6 +80,8 @@ export async function signUp(params: {
   password: string
   displayName: string
   role: 'athlete' | 'coach'
+  /** «Beides»: Trainerkonto, das auch sich selbst testet. */
+  selfTesting?: boolean
   planId: string | null
 }): Promise<AuthOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, user: null, reason: 'not_configured' }
@@ -99,6 +101,7 @@ export async function signUp(params: {
       data: {
         display_name: params.displayName.slice(0, 120),
         role: params.role,
+        self_testing: params.selfTesting === true,
         plan_id: params.planId ?? '',
       },
     },

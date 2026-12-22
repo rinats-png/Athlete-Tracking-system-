@@ -31,6 +31,11 @@ export interface Account {
   /** Trainerkonto, das auch sich selbst testet («beides»). */
   tests?: boolean
   /**
+   * Stand der Rolle gegenüber dem Server (`accounts.role`, `self_testing`):
+   * 'pending' = hier gewählt und noch nicht angekommen; 'saved' = so steht er dort.
+   */
+  roleState?: 'pending' | 'saved'
+  /**
    * Gewählte Stufe: eine Kennung aus `data/pricing.ts`, oder null, wenn
    * niemand eine gewählt hat. Freigeschaltet wird nur über den Server
    * (Regel 5); die Wahl hier prägt, was die App anbietet.
@@ -48,6 +53,21 @@ export interface Account {
 }
 
 const KEY = 'kydon.account.v1'
+const CHANGED = 'kydon-account'
+
+/** Trainerkonto mit eigenem Athletenbereich. */
+export function isBoth(account: Pick<Account, 'role' | 'tests'> | null): boolean {
+  return account?.role === 'coach' && account.tests === true
+}
+
+export function onAccountChange(listener: () => void): () => void {
+  window.addEventListener(CHANGED, listener)
+  return () => window.removeEventListener(CHANGED, listener)
+}
+
+function announce(): void {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(CHANGED))
+}
 
 /**
  * Alle Stufen, die bei der Registrierung wählbar sind.
@@ -113,6 +133,7 @@ export function readAccount(): Account | null {
       email: typeof parsed.email === 'string' ? parsed.email.slice(0, 160) : '',
       role,
       ...(parsed.tests === true ? { tests: true } : {}),
+      ...(parsed.roleState === 'pending' || parsed.roleState === 'saved' ? { roleState: parsed.roleState } : {}),
       // Eine Stufe, die nicht zur Rolle gehört, wird verworfen statt
       // angezeigt: sonst stünde beim Athleten eine Trainerstufe.
       planId:
@@ -135,6 +156,7 @@ export function writeAccount(account: Account): void {
   } catch {
     /* Ohne Speicher gilt die Anmeldung für diese Sitzung. */
   }
+  announce()
 }
 
 export function clearAccount(): void {
@@ -143,6 +165,7 @@ export function clearAccount(): void {
   } catch {
     /* Nichts zu räumen. */
   }
+  announce()
 }
 
 /** Die Annahme des AV-Vertrags am Konto festhalten (Gerätekopie). */

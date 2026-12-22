@@ -1632,7 +1632,10 @@
       "invite_other_email": "Denne invitation gælder en anden e-mailadresse.",
       "not_team_owner": "Det er kun teamets ejer, der må det.",
       "failed": "Det lykkedes ikke. Prøv igen."
-    }
+    },
+    "selfNotice": "Din egen profil hører til holdets data: trænere på holdet kan se dine egne præstationsdata.",
+    "selfConfirm": "Jeg vil dele det.",
+    "selfCarry": "Tager du dine data med, kan holdet også se din egen profil."
   },
   "metric": {
     "algorithm": "Beregning: {{algorithm}} · version {{version}}",

@@ -1632,7 +1632,10 @@
       "invite_other_email": "Esta invitación es para otra dirección de correo electrónico.",
       "not_team_owner": "Solo el propietario del equipo puede hacer esto.",
       "failed": "No ha funcionado. Inténtalo de nuevo."
-    }
+    },
+    "selfNotice": "Tu propio perfil forma parte de los datos del equipo: los entrenadores del equipo ven tus datos de rendimiento.",
+    "selfConfirm": "Quiero compartirlo.",
+    "selfCarry": "Si llevas tus datos, el equipo también verá tu propio perfil."
   },
   "metric": {
     "algorithm": "Cálculo: {{algorithm}} · versión {{version}}",

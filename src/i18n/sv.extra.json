@@ -1632,7 +1632,10 @@
       "invite_other_email": "Den här inbjudan gäller en annan e-postadress.",
       "not_team_owner": "Det får bara teamets ägare göra.",
       "failed": "Det fungerade inte. Försök igen."
-    }
+    },
+    "selfNotice": "Din egen profil ingår i lagets data: tränare i laget kan se dina egna prestationsdata.",
+    "selfConfirm": "Jag vill dela det.",
+    "selfCarry": "Tar du med dina data ser laget även din egen profil."
   },
   "metric": {
     "algorithm": "Beräkning: {{algorithm}} · version {{version}}",

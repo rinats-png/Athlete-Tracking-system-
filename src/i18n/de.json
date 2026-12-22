@@ -1465,7 +1465,7 @@
     "roleHint": {
       "athlete": "Deine eigenen Werte, dein Verlauf, deine Reports.",
       "coach": "Mehrere Athleten, Gruppentests, Trainingsschwerpunkte je Person.",
-      "both": "Du testest dich selbst und betreust Athleten."
+      "both": "Ich möchte KYDON für meine eigenen Leistungstests und zur Betreuung meiner Athleten nutzen. Beide Bereiche bleiben getrennt. Ich entscheide selbst, welche Daten ich mit anderen teile."
     },
     "planQuestion": "Welche Stufe passt? Du kannst das später jederzeit ändern.",
     "planNotYet": "Noch kann nichts gekauft werden: es gibt keine Zahlungsabwicklung. Die Wahl wird gemerkt und prägt, was die App anbietet — sie ist keine Bestellung.",
@@ -1525,6 +1525,12 @@
       "yearly": "{{amount}} € / Jahr",
       "coachFree": "kostenlos · bis {{count}} gemessene Athleten im Jahr",
       "coachPaid": "{{amount}} € / Jahr · bis {{count}} gemessene Athleten"
+    },
+    "area": {
+      "label": "Bereich",
+      "athlete": "Athletenbereich",
+      "coach": "Trainerbereich",
+      "own": "Eigenes Profil"
     }
   },
   "editResult": {

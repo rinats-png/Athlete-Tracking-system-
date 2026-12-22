@@ -35,6 +35,8 @@ import { PlanSwitchOffer } from '@/features/billing/PlanSwitchOffer'
 import { startCheckout, type CheckoutInterval } from '@/lib/billing'
 import type { SwitchablePlan } from '@/lib/coachStatus'
 import { currentUser } from '@/lib/supabase/auth'
+import { useBoth } from '@/features/auth/useBoth'
+import { isOwnProfile } from '@/domain/athleteName'
 
 /**
  * Was KYDON kosten wird.
@@ -62,7 +64,9 @@ export function PricingScreen() {
   const money = (value: number) => eur(value, Number.isInteger(value) ? 0 : 2)
 
   // Die eigene Einstufung aus echten Messdaten, nicht aus der Listenlänge.
-  const measured = useMemo(() => athletesMeasuredInWindow(athletes), [athletes])
+  const both = useBoth()
+  // «Beides»: das eigene Profil ist kein betreuter Athlet (wie die Zählung auf dem Server).
+  const measured = useMemo(() => athletesMeasuredInWindow(both ? athletes.filter((a) => !isOwnProfile(a)) : athletes), [athletes, both])
   const tier = coachTierFor(measured)
 
   const featureName = (feature: PlanFeature) => t(`pricing.feature.${feature}`)

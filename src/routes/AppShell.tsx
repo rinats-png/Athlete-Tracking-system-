@@ -14,6 +14,8 @@ import { useTrainingReminders } from '@/features/push/useTrainingReminders'
 import { useCalendarFeedRefresh } from '@/features/plan/useCalendarFeedRefresh'
 import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
 import { useAutoSync } from '@/features/shared/useAutoSync'
+import { AreaSwitch } from '@/features/dashboard/AreaSwitch'
+import { syncAccountRole } from '@/features/auth/roleSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
@@ -58,6 +60,10 @@ export function AppShell() {
   useTrainingReminders()
   useCalendarFeedRefresh()
   const syncAttention = useAutoSync()
+  // Die Rolle gehört zum Konto: Offenes nachholen, anderswo Gewähltes übernehmen.
+  useEffect(() => {
+    void syncAccountRole()
+  }, [])
   usePageTracking(pathname)
   const { mode, storageBlocked, role, loadReport } = useAppData()
   const workout = useActiveWorkout()
@@ -133,6 +139,7 @@ export function AppShell() {
             <ForgottenNotice />
           </Suspense>
         )}
+        <AreaSwitch show={pathname === '/' || pathname === '/mehr'} />
         <Outlet />
         {showWorkout && (
           <Suspense fallback={null}>

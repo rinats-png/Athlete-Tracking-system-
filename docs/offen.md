@@ -7,6 +7,10 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12. — Rolle «Beides» (AP-11)
+
+Gebaut, mit nachgestelltem Server geprüft, nicht abgenommen; Migration `20261222120000_account_both.sql` nicht eingespielt und nur statisch geprüft. Offene Entscheidungen (Teambestand, Einwilligung, Datenschutzerklärung, Stufen): [sprint/OFFEN-ROLLE.md](sprint/OFFEN-ROLLE.md).
+
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 
 Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2, dazu aus der Abnahme P0: Uhr mit Pausen (SWFT, SJFT), Partnerzahl SWFT, Bild Anzuggriff, Datenqualität mit nachgetragenem Alter, Kennzeichnung alter Protokollwerte (M1 und M13 liegen bei der Vergleichsgruppen-Auswahl und dem Gruppenrang).

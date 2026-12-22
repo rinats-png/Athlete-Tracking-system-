@@ -1632,7 +1632,10 @@
       "invite_other_email": "Denne invitasjonen gjelder en annen e-postadresse.",
       "not_team_owner": "Bare eieren av teamet kan gjøre dette.",
       "failed": "Det gikk ikke. Prøv igjen."
-    }
+    },
+    "selfNotice": "Din egen profil er en del av lagets data: trenere i laget kan se dine egne prestasjonsdata.",
+    "selfConfirm": "Jeg vil dele dette.",
+    "selfCarry": "Tar du med deg dataene dine, ser laget også din egen profil."
   },
   "metric": {
     "algorithm": "Beregning: {{algorithm}} · versjon {{version}}",

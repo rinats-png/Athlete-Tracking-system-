@@ -1,4 +1,6 @@
 import { DERIVE_VERSION } from '@/domain/metricContract'
+import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
+import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { backupNow, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
@@ -142,6 +144,8 @@ export interface AppDataValue {
   athletes: StoredAthlete[]
   activeAthleteId: string
   switchAthlete: (id: string) => void
+  /** «Beides»: in den Athletenbereich (eigenes Profil) oder in den Trainerbereich wechseln. */
+  switchArea: (area: Area) => void
   /**
    * Legt einen betreuten Athleten an. `activate` steuert, ob er sofort der
    * aktive wird — im Einstieg darf er das NICHT, sonst wechselt der Bestand
@@ -429,6 +433,24 @@ function coachedAthlete(name: string) {
 const AppDataContext = createContext<AppDataValue | null>(null)
 
 const MODE_KEY = 'kydon.mode'
+/** Zuletzt gewählte betreute Person dieses Geräts («Beides»). */
+const COACH_ATHLETE_KEY = 'kydon.coach.athlete'
+
+function readCoachAthlete(): string | null {
+  try {
+    return localStorage.getItem(COACH_ATHLETE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function writeCoachAthlete(id: string) {
+  try {
+    localStorage.setItem(COACH_ATHLETE_KEY, id)
+  } catch {
+    /* Ohne Speicher zeigt der Trainerbereich die erste Person. */
+  }
+}
 
 export function readMode(): AppMode | null {
   try {
@@ -840,6 +862,25 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         if (store.athletes.some((a) => a.id === id)) {
           commitStore({ ...latest(), activeAthleteId: id })
         }
+      },
+      switchArea: (area) => {
+        const source = latest()
+        if (area === 'coach') {
+          commitStore({ ...source, role: 'coach', activeAthleteId: coachTarget(source.athletes, readCoachAthlete(), source.activeAthleteId) })
+          return
+        }
+        const before = source.athletes.find((a) => a.id === source.activeAthleteId)
+        if (before && !isOwnProfile(before)) writeCoachAthlete(before.id)
+        const found = ownProfileOf(source.athletes)
+        // Ohne eigenes Profil entsteht eines — ein neues, nie eine frühere Kennung.
+        const base = found ?? { ...coachedAthlete(''), isSelf: true }
+        const own = { ...base, profile: { ...base.profile, onboardingCompletedAt: base.profile.onboardingCompletedAt ?? new Date().toISOString() } }
+        commitStore({
+          ...source,
+          role: 'solo',
+          athletes: found ? source.athletes.map((a) => (a.id === own.id ? own : a)) : [...source.athletes, own],
+          activeAthleteId: own.id,
+        })
       },
       addAthlete: (name, options) => {
         const activate = options?.activate ?? true

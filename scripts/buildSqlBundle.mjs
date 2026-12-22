@@ -19,6 +19,7 @@ export const OPEN_MIGRATIONS = [
   // Revisionen für den Abgleich: MUSS vor der App-Fassung laufen, die sie nutzt.
   '20261222100000_sync_revisions.sql',
   '20261222110000_new_user_identity.sql',
+  '20261222120000_account_both.sql',
 ]
 
 export function buildBundle(read = (f) => readFileSync(`supabase/migrations/${f}`, 'utf8')) {

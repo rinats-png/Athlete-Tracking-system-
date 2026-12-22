@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
-import { clearAccount, plansForRole, readAccount } from './account'
+import { clearAccount, isBoth, plansForRole, readAccount } from './account'
 import { deleteAccount, signOut } from '@/lib/supabase/auth'
 import { clearSyncState } from '@/lib/supabase/sync'
 import { wipeDevice } from '@/lib/store/wipeDevice'
@@ -60,7 +60,7 @@ export function AccountPanel() {
 
   return (
     <Panel>
-      <PanelHeader title={t('auth.eyebrow')} subtitle={t(`auth.role.${account.role}`)} />
+      <PanelHeader title={t('auth.eyebrow')} subtitle={t(`auth.role.${isBoth(account) ? 'both' : account.role}`)} />
       <div className="space-y-2 px-4 py-4 text-[13px] leading-relaxed">
         <p>{t('auth.signedInAs', { name: account.name })}</p>
         {account.email && <p className="readout text-ink-secondary">{account.email}</p>}

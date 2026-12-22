@@ -5,6 +5,7 @@ import { BrandMark } from '@/components/kydon/BrandMark'
 import { MIN_PASSWORD_LENGTH, setNewPassword, startRecovery } from '@/lib/supabase/auth'
 import type { RecoveryLink } from '@/lib/supabase/session'
 import { readAccount, writeAccount, type Account } from './account'
+import { roleFromServer } from './roleSync'
 import { Atmosphere } from './Atmosphere'
 
 /**
@@ -77,7 +78,7 @@ export function RecoveryScreen({ link, onDone }: { link: Exclude<RecoveryLink, n
     const account: Account =
       known && known.email === email
         ? known
-        : { name: email.split('@')[0] || t('auth.defaultName'), email, role: 'athlete', planId: null, createdAt: new Date().toISOString(), dpaAcceptedAt: null, dpaVersion: null }
+        : { name: email.split('@')[0] || t('auth.defaultName'), email, ...(await roleFromServer()), planId: null, createdAt: new Date().toISOString(), dpaAcceptedAt: null, dpaVersion: null }
     writeAccount(account)
     onDone(account)
   }
