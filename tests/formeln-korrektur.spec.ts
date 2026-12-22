@@ -6,6 +6,8 @@ import { acuteChronic } from '../src/domain/diary'
 import { readinessContext } from '../src/domain/readinessContext'
 import { criticalSpeed } from '../src/domain/sportModule'
 import { criticalSpeedFromRuns } from '../src/domain/fieldPhysiology'
+import { assessQuality } from '../src/domain/dataQuality'
+import { FUEL_RULES } from '../src/data/fuelRules'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { weakerSpecificity } from '../src/domain/fuel'
 
@@ -70,4 +72,13 @@ test('S3: unmögliche Paare ergeben keine kritische Geschwindigkeit', () => {
   expect(cs.speed).toBeCloseTo(3.354, 2)
   expect(cs.reserve).toBeCloseTo(412.7, 0)
   expect(cs.from).toHaveLength(3)
+})
+
+test('M9: ein Lauf ausserhalb 2–15 min wird am Ergebnis genannt', () => {
+  const r = { testSlug: 'critical_speed_run', score: 4, values: { run1Seconds: 240, run2Seconds: 960, run3Seconds: 520 }, performedAt: '2026-10-01T10:00:00.000Z', sex: 'male', ageYears: 30, protocol: {} } as never
+  expect(assessQuality(r, { sex: 'male', birthDate: '1996-01-01' } as never).reasons).toContain('quality.runOutside')
+})
+
+test('Nr. 14: übertragene Disziplinspannen heissen nicht Konsensuspapier', () => {
+  expect(FUEL_RULES.filter((r) => r.evidence.type === 'consensus' && r.evidence.specificity === 'general_athlete')).toEqual([])
 })

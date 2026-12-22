@@ -556,7 +556,8 @@
     "noBodyWeight": "Pas de poids de corps enregistré — force relative non calculable",
     "noBenchmarkContext": "Sexe ou âge manquant — aucune comparaison par percentile possible",
     "submaximal": "RPE inférieur à 8 : effort non maximal",
-    "estimatedFromManyReps": "1RM estimé à partir de nombreuses répétitions — dispersion plus large"
+    "estimatedFromManyReps": "1RM estimé à partir de nombreuses répétitions — dispersion plus large",
+    "runOutside": "Une course de moins de 2 ou de plus de 15 minutes ne compte pas ; sans trois courses valides, il n’y a pas d’erreur d’estimation."
   },
   "charts": {
     "unavailable": "Le graphique n'a pas pu être chargé. Les valeurs sont intégralement disponibles dans la vue tableau.",

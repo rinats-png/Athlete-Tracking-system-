@@ -142,7 +142,8 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     load90: sum(90, 30),
     weeks,
     weeklyChangePct,
-    typicalWeek: typicalWeek == null ? null : Math.round(typicalWeek),
+    // Ungerundet, damit die Schwelle nicht an der Rundung kippt; gerundet wird bei der Anzeige.
+    typicalWeek,
     monotony,
     strain,
   }

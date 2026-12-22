@@ -335,7 +335,6 @@ test.describe('Belastung', () => {
   })
 
   test('C-03 Mangel: Schwelle wird gegen die gerundete typische Woche geprüft', () => {
-    test.fail(true, 'Mangel M-C01: typische Woche vor dem 30-%-Vergleich gerundet')
     const diary: Any[] = []
     ;[1301, 1000, 1001].forEach((total, w) => {
       for (let i = 0; i < 7; i++) diary.push(loadEntry(add(TODAY, -7 * w - i), i === 0 ? total - 6 : 1))

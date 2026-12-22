@@ -146,7 +146,7 @@ export interface FuelRule {
 }
 
 const REVIEWED = '2026-09-30'
-const ev = (strength: EvidenceStrength, sourceIds: string[], type: EvidenceType = 'consensus', specificity: SportSpecificity = 'general_athlete'): FuelEvidence => ({
+const ev = (strength: EvidenceStrength, sourceIds: string[], type: EvidenceType = 'extrapolation', specificity: SportSpecificity = 'general_athlete'): FuelEvidence => ({
   type,
   strength,
   specificity,

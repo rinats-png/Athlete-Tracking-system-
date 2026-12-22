@@ -556,7 +556,8 @@
     "noBodyWeight": "Ingen kroppsvikt registrerad — relativ styrka kan inte beräknas",
     "noBenchmarkContext": "Kön eller ålder saknas — ingen percentiljämförelse möjlig",
     "submaximal": "RPE under 8: inte utfört till max",
-    "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning"
+    "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning",
+    "runOutside": "Ett lopp under 2 eller över 15 minuter räknas inte; utan tre giltiga lopp finns inget skattningsfel."
   },
   "charts": {
     "unavailable": "Diagrammet kunde inte laddas. Värdena finns i sin helhet i tabellvyn.",

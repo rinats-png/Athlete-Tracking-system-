@@ -556,7 +556,8 @@
     "noBodyWeight": "Geen lichaamsgewicht bekend — relatieve kracht kan niet worden berekend",
     "noBenchmarkContext": "Geslacht of leeftijd ontbreekt — geen percentielvergelijking mogelijk",
     "submaximal": "RPE onder 8: niet tot het maximum uitgevoerd",
-    "estimatedFromManyReps": "1RM geschat uit veel herhalingen — grotere spreiding"
+    "estimatedFromManyReps": "1RM geschat uit veel herhalingen — grotere spreiding",
+    "runOutside": "Een loop korter dan 2 of langer dan 15 minuten telt niet; zonder drie geldige lopen is er geen schattingsfout."
   },
   "charts": {
     "unavailable": "De grafiek kon niet worden geladen. De waarden zijn volledig beschikbaar in de tabelweergave.",

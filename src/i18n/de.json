@@ -556,7 +556,8 @@
     "noBodyWeight": "Kein Körpergewicht hinterlegt — Relativkraft nicht berechenbar",
     "noBenchmarkContext": "Geschlecht oder Alter fehlt — kein Perzentilvergleich möglich",
     "submaximal": "RPE unter 8: nicht ausbelastet",
-    "estimatedFromManyReps": "1RM aus vielen Wiederholungen geschätzt — grössere Streuung"
+    "estimatedFromManyReps": "1RM aus vielen Wiederholungen geschätzt — grössere Streuung",
+    "runOutside": "Ein Lauf unter 2 oder über 15 Minuten zählt nicht; ohne drei gültige Läufe gibt es keinen Schätzfehler."
   },
   "charts": {
     "unavailable": "Das Diagramm konnte nicht geladen werden. Die Werte stehen vollständig in der Tabellenansicht.",

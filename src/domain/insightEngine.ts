@@ -351,7 +351,7 @@ const loadSpikeReview: InsightRule = {
     return [
       {
         subject: week.end,
-        values: { load, typical: summary.typicalWeek ?? 0, pct: spike.pct ?? 0 },
+        values: { load, typical: Math.round(summary.typicalWeek ?? 0), pct: spike.pct ?? 0 },
         evidence: [{ kind: 'metric', key: 'load_7d', value: load, day: ctx.today }],
         whyNow: 'week_above_own_level',
         confidence: Math.min(1, week.daysWithEntry / 7),

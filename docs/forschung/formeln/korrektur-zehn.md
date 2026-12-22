@@ -33,6 +33,8 @@ höhere Zahl an Einheiten fällt im Lastsprung weniger auf.
 - M4: Registertexte nur auf Deutsch (Entscheidung zum Umfang steht aus).
 - S2: Alte Zirkelwerte werden ausgeschlossen, nicht neu berechnet (keine stille
   Neuberechnung gespeicherter Ergebnisse).
-- M5: Keine Obergrenze für die Monotonie bei fast gleichen Tagen, dafür fehlt
-  eine Quelle.
-- M9: Der Hinweis auf ausgeschlossene Läufe erscheint nur, wenn es einen Wert gibt.
+- M5: Keine Obergrenze für die Monotonie bei fast gleichen Tagen (dafür fehlt
+  eine Quelle), keine eigene Ruhetag-Eingabe.
+- Nr. 10: Bei Steigerung steht weiter keine Erklärung.
+- Nr. 14: Prüfdatum unverändert, die Quellen wurden nicht neu gelesen.
+- Wochenrückblick: zeigt Summen, fehlende Tage zählen dort als 0.

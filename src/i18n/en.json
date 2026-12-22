@@ -556,7 +556,8 @@
     "noBodyWeight": "No body weight on file — relative strength cannot be computed",
     "noBenchmarkContext": "Sex or age missing — no percentile comparison possible",
     "submaximal": "RPE below 8: not taken to maximum",
-    "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread"
+    "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread",
+    "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error."
   },
   "charts": {
     "unavailable": "The chart could not be loaded. The values are fully available in the table view.",

@@ -657,7 +657,6 @@ test.describe('Kampfsport, Zirkel, Seiten', () => {
   })
 
   test('B-39 erste 30 s grösser als die Gesamtzahl ist kein 100-%-Abfall', () => {
-    test.fail(true, 'Mangel M-B39: Tippfehler ergibt Ermüdungsindex 100 % statt keiner Zahl')
     const a = d('punch_test_60s', { reps: 40, repsFirst30: 50 }).fatigue_index_percent
     const b = d('punch_test_180s', { reps: 40, repsFirst30: 50 }).fatigue_index_percent
     expect([a, b], `App: 60 s ${a} %, 180 s ${b} %`).toEqual([undefined, undefined])
@@ -1136,8 +1135,8 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
       const minuten = Array.from({ length: 35 }, () => int(10, 200))
       const s = loadSummary(minuten.map((m, i) => entry(i, m)), day(34))
       const wochen = [0, 1, 2, 3, 4].map((w) => minuten.slice(7 * w, 7 * w + 7).reduce((a, b) => a + b, 0))
-      const typisch = Math.round(mean(wochen.slice(0, 4)))
-      near(s.typicalWeek, typisch, 0)
+      const typisch = mean(wochen.slice(0, 4))
+      near(s.typicalWeek, typisch, 1e-9)
       near(loadSpike(s).pct, Math.round((wochen[4] / typisch - 1) * 100), 0)
       expect(loadSpike(s).spike).toBe((wochen[4] / typisch - 1) * 100 > 30)
       // Monotonie und Strain (alle sieben Tage erfasst)

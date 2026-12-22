@@ -556,7 +556,8 @@
     "noBodyWeight": "Ingen kroppsvekt registrert — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Kjønn eller alder mangler — ingen persentilsammenligning mulig",
     "submaximal": "RPE under 8: ikke tatt til maksimum",
-    "estimatedFromManyReps": "1RM estimert fra mange repetisjoner — større spredning"
+    "estimatedFromManyReps": "1RM estimert fra mange repetisjoner — større spredning",
+    "runOutside": "Et løp under 2 eller over 15 minutter teller ikke; uten tre gyldige løp finnes det ingen estimeringsfeil."
   },
   "charts": {
     "unavailable": "Diagrammet kunne ikke lastes. Verdiene er fullt tilgjengelige i tabellvisningen.",

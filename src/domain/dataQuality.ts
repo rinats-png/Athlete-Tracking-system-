@@ -2,6 +2,7 @@ import { sameProtocol } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
+import { CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
 
 /**
  * Datenqualität je Ergebnis.
@@ -76,6 +77,15 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   if (reps != null && reps > 10 && loaded && getTest(result.testSlug)?.primaryMetric !== 'reps') {
     reasons.push('quality.estimatedFromManyReps')
     status = 'questionable'
+  }
+
+  // Critical-Speed-Test: ein Lauf ausserhalb des Fensters zählt nicht; das wird gesagt.
+  if (result.testSlug === 'critical_speed_run') {
+    const outside = [1, 2, 3].some((i) => {
+      const s = result.values[`run${i}Seconds`]
+      return s != null && (s < CS_MIN_SECONDS || s > CS_MAX_SECONDS)
+    })
+    if (outside) reasons.push('quality.runOutside')
   }
 
   return { status, reasons }
