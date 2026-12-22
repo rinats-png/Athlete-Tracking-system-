@@ -28,8 +28,7 @@ export function blockText(b: StoredPlannedSession['blocks'][number], t: TFunctio
   }
 }
 
-/** Welche Art Tagebuch-Einheit zur Intention gehört. */
-export const diaryKindOf = (intent: string): 'strength' | 'endurance' => (intent === 'VO2MAX' || intent === 'REPEATED_SPRINT' || intent === 'REPEATED_HIGH_INTENSITY' ? 'endurance' : 'strength')
+export { diaryKindOf } from '@/domain/activeWorkout'
 
 type Tr = (key: string, opts?: Record<string, unknown>) => string
 interface NamedSession {

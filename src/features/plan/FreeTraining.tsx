@@ -20,7 +20,7 @@ import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLo
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
 import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
-import { measuredMinutes } from '@/domain/activeWorkout'
+import { measuredMinutes, validMinutes } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
@@ -221,15 +221,17 @@ export function FreePlayerScreen() {
   const [minutes, setMinutes] = useState<number | null>(null)
   const [rpe, setRpe] = useState<number | null>(null)
   const [card] = useState(startWithCard)
-  const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, data: session ? { session } : undefined })
+  const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session } : undefined })
 
   if (off()) return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="inline-flex min-h-11 items-center text-accent-text underline">{t('start.title')}</Link>} />
 
+  // Eingetragen geht vor gemessen. Ohne beides wird keine Dauer erfunden.
+  const durationMin = minutes ?? (run.workout ? measuredMinutes(run.workout, run.now) : null)
+  const minutesProblem = durationMin == null ? 'player.minutesMissing' : validMinutes(durationMin) ? null : 'player.minutesInvalid'
   const save = () => {
-    if (rpe == null) return
+    if (rpe == null || durationMin == null || minutesProblem) return
     const today = localDay()
-    const durationMin = Math.min(600, Math.max(1, minutes ?? (run.workout ? measuredMinutes(run.workout, Date.now()) : 30)))
     const summary = summarizeSession(log.sets, workouts, (id) => REGISTRY_TO_LEGACY[id])
     logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOf(session.primaryIntent), sets: log.sets })
     run.clear()
@@ -281,8 +283,9 @@ export function FreePlayerScreen() {
         <div className="space-y-3 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('player.minutes')}</span>
-            <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="free-minutes" className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
+            <input type="number" inputMode="numeric" min={1} max={600} value={minutes ?? ''} placeholder={run.workout ? String(measuredMinutes(run.workout, run.now)) : undefined} onChange={(e) => setMinutes(e.target.value === '' ? null : Number(e.target.value))} data-testid="free-minutes" aria-invalid={minutesProblem === 'player.minutesInvalid' || undefined} className="mt-1.5 min-h-11 w-28 rounded-md border border-line bg-surface px-3 text-[16px]" />
           </label>
+          {minutesProblem && <p role="alert" className="text-[13px] text-warning" data-testid="free-minutes-problem">{t(minutesProblem)}</p>}
           <div role="radiogroup" aria-label={t('player.rpe')}>
             <span className="label-tag">{t('player.rpe')}</span>
             <div className="mt-1.5 flex flex-wrap gap-2">
@@ -293,7 +296,7 @@ export function FreePlayerScreen() {
               ))}
             </div>
           </div>
-          <button type="button" data-testid="free-save" disabled={rpe == null} onClick={save} className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">
+          <button type="button" data-testid="free-save" disabled={rpe == null || minutesProblem != null} onClick={save} className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">
             {t('free.save')}
           </button>
         </div>
