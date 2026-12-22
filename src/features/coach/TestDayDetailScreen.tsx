@@ -456,7 +456,7 @@ export function TestDayDetailScreen() {
                       disabled={!on && day.athleteIds.length >= MAX_PARTICIPANTS}
                       onChange={() => saveTestDay(withAttendance(day, athlete.id, on ? 'out' : 'present'))}
                     />
-                    <span className="min-w-0 truncate">{nameOf(athlete.id)}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{nameOf(athlete.id)}</span>
                   </label>
                   <button
                     type="button"

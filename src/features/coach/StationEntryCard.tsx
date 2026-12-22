@@ -83,7 +83,7 @@ export function StationEntryCard({
         </Fold>
       )}
 
-      <label className="mt-4 flex items-baseline justify-center gap-2 rounded-[20px] border border-[color-mix(in_srgb,var(--k-deep-soft)_65%,var(--k-deep))] px-4 py-4 focus-within:border-[color:var(--k-deep-accent)] focus-within:outline-3 focus-within:outline-[color:var(--k-deep-accent)]">
+      <label className="mt-4 flex items-baseline justify-center gap-2 rounded-[20px] border border-[color:color-mix(in_srgb,var(--k-deep-soft)_65%,var(--k-deep))] px-4 py-4 focus-within:border-[color:var(--k-deep-accent)] focus-within:outline-3 focus-within:outline-[color:var(--k-deep-accent)]">
         <span className="sr-only">{t('testDay.valueLabel', { unit: test.primaryUnit })}</span>
         <DecimalInput
           value={value}
