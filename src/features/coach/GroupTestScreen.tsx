@@ -100,6 +100,12 @@ export function GroupTestScreen() {
   const stats = written != null && slug ? groupStats(active.filter((a) => !skipped.has(a.id)), slug, day) : null
   const recorded = slug && active.some((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day))
 
+  // Ohne Einwilligung oder über der Stufe wird nicht geschrieben. Dann darf es
+  // auch kein Feld geben, dessen Wert beim Speichern still verfällt.
+  // Gemerkt: bei 250 Personen nicht bei jedem Tastendruck neu.
+  const { mayMeasure } = billing
+  const locked = useMemo(() => new Set(active.filter((a) => !consentStatus(a).mayRecord || !mayMeasure(a)).map((a) => a.id)), [active, mayMeasure])
+
   if (role !== 'coach') {
     return (
       <EmptyState
@@ -114,9 +120,6 @@ export function GroupTestScreen() {
     )
   }
 
-  // Ohne Einwilligung oder über der Stufe wird nicht geschrieben. Dann darf es
-  // auch kein Feld geben, dessen Wert beim Speichern still verfällt.
-  const locked = new Set(active.filter((a) => !consentStatus(a).mayRecord || !billing.mayMeasure(a)).map((a) => a.id))
   const filled = active.filter((a) => !locked.has(a.id) && entries[a.id] != null).length
 
   const issuesOf = (athleteId: string) => (test ? valueIssues(test, test.primaryMetric, entries[athleteId]) : [])
