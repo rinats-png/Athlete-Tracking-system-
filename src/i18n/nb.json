@@ -597,7 +597,8 @@
       "line_missed": "Ugyldig: linje ikke nådd",
       "equipment": "Ugyldig: utstyr",
       "other": "Ugyldig: annen årsak"
-    }
+    },
+    "hintSides": "Hver rad er ett forsøk per side (forsøk 1, 2, 3). For hver side teller det beste eller gjennomsnittet, og alle forsøk beholdes."
   },
   "quality": {
     "status": {

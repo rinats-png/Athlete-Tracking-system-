@@ -597,7 +597,8 @@
       "line_missed": "Invalide : ligne manquée",
       "equipment": "Invalide : matériel",
       "other": "Invalide : autre motif"
-    }
+    },
+    "hintSides": "Chaque ligne est un essai par côté (essai 1, 2, 3). Le meilleur ou la moyenne compte pour chaque côté, et tous les essais sont conservés."
   },
   "quality": {
     "status": {

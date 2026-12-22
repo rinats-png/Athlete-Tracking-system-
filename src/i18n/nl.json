@@ -597,7 +597,8 @@
       "line_missed": "Ongeldig: lijn gemist",
       "equipment": "Ongeldig: materiaal",
       "other": "Ongeldig: andere reden"
-    }
+    },
+    "hintSides": "Elke rij is één poging per kant (poging 1, 2, 3). Per kant telt de beste of het gemiddelde; alle pogingen blijven bewaard."
   },
   "quality": {
     "status": {

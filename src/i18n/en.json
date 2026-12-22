@@ -597,7 +597,8 @@
       "line_missed": "Invalid: line missed",
       "equipment": "Invalid: equipment",
       "other": "Invalid: other reason"
-    }
+    },
+    "hintSides": "Each row is one attempt per side (attempt 1, 2, 3). The best or the mean counts for each side, and all attempts are kept."
   },
   "quality": {
     "status": {

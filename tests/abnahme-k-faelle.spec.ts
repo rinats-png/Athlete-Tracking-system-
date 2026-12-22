@@ -332,9 +332,23 @@ test.describe('K-025 Mittelwert und Bestwert', () => {
   })
 
   test('Einbeinsprung: drei Versuche je Seite lassen sich festhalten', async ({ page }) => {
-    test.fail(true, 'Mangel K-025-1: single_leg_hop verlangt je Seite nur einen Wert, Mittel- und Bestwert aus drei Versuchen sind nicht zu trennen')
     await open(page, '/tests/single_leg_hop')
     await expect(page.getByRole('main')).toContainText(/Mittelwert|Bestwert|Versuch 1/, { timeout: 5000 })
+  })
+
+  test('Einbeinsprung: je Seite drei Versuche, Bestwert je Seite, alle gespeichert', async ({ page }) => {
+    await open(page, '/tests/single_leg_hop')
+    const reihe = [[150, 160], [158, 157], [155, 165]]
+    for (const [i, [l, r]] of reihe.entries()) {
+      await page.getByRole('button', { name: 'Versuch', exact: true }).click()
+      await page.getByLabel(`Versuch ${i + 1}: Sprungweite links`).fill(String(l))
+      await page.getByLabel(`Versuch ${i + 1}: Sprungweite rechts`).fill(String(r))
+    }
+    await page.getByRole('button', { name: /speichern/i }).first().click()
+    await expect.poll(async () => (await activeAthlete(page)).results.length).toBe(1)
+    const r = (await activeAthlete(page)).results[0]
+    expect([r.values.hopLeftCm, r.values.hopRightCm, r.attemptSelection]).toEqual([158, 165, 'best'])
+    expect(r.attempts).toEqual(reihe.map(([hopLeftCm, hopRightCm]) => ({ hopLeftCm, hopRightCm })))
   })
 })
 

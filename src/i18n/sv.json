@@ -597,7 +597,8 @@
       "line_missed": "Ogiltigt: missad linje",
       "equipment": "Ogiltigt: utrustning",
       "other": "Ogiltigt: annan orsak"
-    }
+    },
+    "hintSides": "Varje rad är ett försök per sida (försök 1, 2, 3). För varje sida räknas det bästa eller medelvärdet, och alla försök sparas."
   },
   "quality": {
     "status": {

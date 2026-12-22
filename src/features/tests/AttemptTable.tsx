@@ -23,6 +23,7 @@ export function AttemptTable({
   selection,
   onSelectionChange,
   valueKey,
+  otherKey,
   unit,
   invalid = {},
   onInvalidChange,
@@ -35,6 +36,8 @@ export function AttemptTable({
   selection: AttemptSelection
   onSelectionChange: (next: AttemptSelection) => void
   valueKey: string
+  /** Zweite Seite: dann stehen in jeder Zeile zwei Felder. */
+  otherKey?: string
   unit: string | null
 }) {
   const { t } = useTranslation()
@@ -55,7 +58,7 @@ export function AttemptTable({
       </div>
 
       {attempts.length === 0 ? (
-        <p className="mt-1 text-[12px] leading-snug text-ink-muted">{t('attempts.hint')}</p>
+        <p className="mt-1 text-[12px] leading-snug text-ink-muted">{t(otherKey ? 'attempts.hintSides' : 'attempts.hint')}</p>
       ) : (
         <>
           <ul className="mt-2 space-y-2">
@@ -64,19 +67,23 @@ export function AttemptTable({
                 <span className="w-6 shrink-0 text-[12px] text-ink-muted tabular-nums">
                   {index + 1}.
                 </span>
-                <DecimalInput
-                  value={Number.isFinite(attempt[valueKey]) ? attempt[valueKey] : null}
-                  aria-label={t('attempts.value', { index: index + 1 })}
-                  onValue={(parsed) => {
-                    const next = [...attempts]
-                    next[index] =
-                      parsed == null || !Number.isFinite(parsed)
-                        ? {}
-                        : { ...next[index], [valueKey]: parsed }
-                    onChange(next)
-                  }}
-                  className="h-11 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
-                />
+                {(otherKey ? [valueKey, otherKey] : [valueKey]).map((key) => (
+                  <DecimalInput
+                    key={key}
+                    value={Number.isFinite(attempt[key]) ? attempt[key] : null}
+                    aria-label={otherKey ? `${t('attempts.value', { index: index + 1 })}: ${t(`fields.${key}`)}` : t('attempts.value', { index: index + 1 })}
+                    placeholder={otherKey ? t(`fields.${key}`) : undefined}
+                    onValue={(parsed) => {
+                      const next = [...attempts]
+                      const row = { ...next[index] }
+                      if (parsed == null || !Number.isFinite(parsed)) delete row[key]
+                      else row[key] = parsed
+                      next[index] = row
+                      onChange(next)
+                    }}
+                    className="h-11 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                  />
+                ))}
                 {unit && <span className="shrink-0 text-[12px] text-ink-muted">{unit}</span>}
                 <Button
                   variant="ghost"

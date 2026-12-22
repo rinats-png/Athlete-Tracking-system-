@@ -597,7 +597,8 @@
       "line_missed": "Ungültig: Linie verfehlt",
       "equipment": "Ungültig: Gerät",
       "other": "Ungültig: anderer Grund"
-    }
+    },
+    "hintSides": "Jede Zeile ist ein Versuch je Seite (Versuch 1, 2, 3). Gewertet wird je Seite der Bestwert oder der Mittelwert, alle Versuche bleiben erhalten."
   },
   "quality": {
     "status": {

@@ -418,6 +418,7 @@ export function TestRunScreen() {
                 selection={selection}
                 onSelectionChange={setSelection}
                 valueKey={attemptContext.key}
+                otherKey={attemptContext.other}
                 unit={test.fields.find((f) => f.key === attemptContext.key)?.unit ?? null}
               />
             )}

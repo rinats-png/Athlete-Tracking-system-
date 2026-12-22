@@ -597,7 +597,8 @@
       "line_missed": "Ugyldigt: linje ikke nået",
       "equipment": "Ugyldigt: udstyr",
       "other": "Ugyldigt: anden årsag"
-    }
+    },
+    "hintSides": "Hver række er ét forsøg pr. side (forsøg 1, 2, 3). For hver side tæller det bedste eller gennemsnittet, og alle forsøg gemmes."
   },
   "quality": {
     "status": {
