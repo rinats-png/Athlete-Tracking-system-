@@ -124,8 +124,15 @@ export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: 
 export async function markCleared(supabase: SupabaseClient, userId: string, consent: ConsentState): Promise<boolean> {
   if (!consent.remembers || !consent.withdrawnAt) return true
   // Nur für den Widerruf, der geräumt wurde: kam inzwischen ein neuer, gilt der.
-  const { error } = await supabase.from('sensitive_consents').update({ cleared_withdrawal: consent.withdrawnAt }).eq('user_id', userId).eq('withdrawn_at', consent.withdrawnAt)
-  return !error
+  // Dann trifft der Vermerk keine Zeile — auch das ist kein Erfolg.
+  const { data, error } = await supabase
+    .from('sensitive_consents')
+    .update({ cleared_withdrawal: consent.withdrawnAt })
+    .eq('user_id', userId)
+    .eq('withdrawn_at', consent.withdrawnAt)
+    .select('user_id')
+    .maybeSingle()
+  return !error && data != null
 }
 
 /**

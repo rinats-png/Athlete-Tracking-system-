@@ -196,3 +196,25 @@ test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
     expect(heartOf(server, USER)).toBeNull()
   })
 })
+
+test('trifft der Vermerk «geräumt» nichts, ist der Widerruf nicht erledigt', async () => {
+  const { server, a } = await first()
+  server.consentOf(USER, false)
+  const request = server.request.bind(server)
+  let again = false
+  server.request = (user, input, init) => {
+    // Kurz vorher auf einem anderen Gerät noch einmal eingewilligt und widerrufen: der Vermerk gälte dem falschen.
+    if (!again && String(init?.body ?? '').includes('cleared_withdrawal')) {
+      again = true
+      consentOf(server, USER)!.withdrawn_at = server.now()
+    }
+    return request(user, input, init)
+  }
+  expect((await a.sync()).ok).toBe(false)
+  expect(again).toBe(true)
+  expect(consentOf(server, USER)!.cleared_withdrawal).toBeNull()
+  expect(a.k.removalOpen()).toBe('own')
+  expect((await a.sync()).ok).toBe(true)
+  expect(consentOf(server, USER)!.cleared_withdrawal).toBe(consentOf(server, USER)!.withdrawn_at)
+  expect(a.k.removalOpen()).toBeNull()
+})
