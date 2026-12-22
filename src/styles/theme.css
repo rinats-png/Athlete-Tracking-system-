@@ -482,8 +482,12 @@
   --spacing-bottom-nav: var(--bottom-nav-h);
 }
 
-* {
-  border-color: var(--line);
+/* In der Grundebene, damit die Klassen gewinnen: ausserhalb jeder Ebene überstimmte
+   diese Regel jede Rahmenfarbe der App (border-accent, border-warning, border-line-strong …). */
+@layer base {
+  * {
+    border-color: var(--line);
+  }
 }
 
 html {

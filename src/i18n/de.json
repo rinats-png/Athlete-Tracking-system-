@@ -1145,7 +1145,7 @@
     "deleteAccount": "Konto endgültig löschen",
     "deleteAccountHint": "Löscht das Konto und alle damit gespeicherten Daten auf dem Server. Exportiere vorher, was du behalten willst.",
     "deleteConfirmTitle": "Konto und alle Daten löschen?",
-    "deleteConfirmBody": "Das Konto, der Serverstand und alle Messwerte werden entfernt. Von Ihnen betreute Klienten ohne eigenes Konto werden mitgelöscht; Klienten mit eigenem Konto behalten ihre Daten. Dieser Schritt lässt sich nicht rückgängig machen.",
+    "deleteConfirmBody": "Das Konto, der Serverstand und alle Messwerte werden entfernt. Von dir betreute Klienten ohne eigenes Konto werden mitgelöscht; Klienten mit eigenem Konto behalten ihre Daten. Dieser Schritt lässt sich nicht rückgängig machen.",
     "deleteConfirm": "Konto endgültig löschen",
     "deleteFailed": {
       "not_configured": "Für diese Ausgabe ist kein Dienst hinterlegt; auf einem Server gibt es nichts zu löschen.",

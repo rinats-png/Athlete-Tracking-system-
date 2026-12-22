@@ -82,7 +82,7 @@ export function ConsentPanel() {
                     <div className="mt-2 flex gap-2">
                       <Button
                         type="button"
-                        variant="primary"
+                        variant="outline"
                         size="sm"
                         onClick={() => {
                           updateHealth((h) => withdrawConsent(h, row.category, new Date().toISOString()))
@@ -91,7 +91,7 @@ export function ConsentPanel() {
                       >
                         {t('health.consent.confirmYes')}
                       </Button>
-                      <Button type="button" variant="ghost" size="sm" onClick={() => setConfirming(null)}>
+                      <Button autoFocus type="button" variant="ghost" size="sm" onClick={() => setConfirming(null)}>
                         {t('actions.cancel')}
                       </Button>
                     </div>

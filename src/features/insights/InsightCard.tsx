@@ -88,7 +88,7 @@ export function InsightCard({
           )}
         </>
       )}
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-2">
         {insight.link && (
           <Button asChild variant="outline" size="sm">
             <Link to={linkTarget(insight)}>
@@ -99,11 +99,11 @@ export function InsightCard({
         )}
         {onAction && insight.state !== 'acknowledged' && (
           <>
-            <Button variant="ghost" size="sm" onClick={() => onAction('acknowledge')}>
+            <Button variant="ghost" size="sm" className="px-2 max-[420px]:[&_svg]:hidden" onClick={() => onAction('acknowledge')}>
               <Check size={13} aria-hidden />
               {t('hints.acknowledge')}
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => onAction('dismiss')}>
+            <Button variant="ghost" size="sm" className="px-2 max-[420px]:[&_svg]:hidden" onClick={() => onAction('dismiss')}>
               <X size={13} aria-hidden />
               {t('hints.dismiss')}
             </Button>

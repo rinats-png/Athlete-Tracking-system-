@@ -309,7 +309,7 @@ export function DiaryScreen() {
           )}
 
           {adding ? (
-            <div className="mt-3 grid gap-4 border border-line bg-surface-sunken p-3 sm:grid-cols-2">
+            <div className="mt-3 grid gap-4 rounded-[18px] bg-surface-sunken p-4 sm:grid-cols-2">
               <SegmentedControl
                 label={t('diary.sessions.kind')}
                 value={kind}
@@ -345,7 +345,7 @@ export function DiaryScreen() {
                     type="button"
                     aria-expanded={fuelOpen}
                     onClick={() => setFuelOpen((o) => !o)}
-                    className="text-[12px] text-accent-text underline-offset-2 hover:underline"
+                    className="inline-flex min-h-11 items-center text-[14px] font-medium text-accent-text underline-offset-2 hover:underline"
                   >
                     {fuelOpen ? t('fueling.form.hide') : t('fueling.form.show')}
                   </button>

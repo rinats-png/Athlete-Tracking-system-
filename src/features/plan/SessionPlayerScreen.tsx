@@ -14,6 +14,7 @@ import { syncAssignedCompletions } from '@/lib/assignSync'
 import { LiveHr } from '@/features/plan/LiveHr'
 import type { HrSummary } from '@/domain/liveHr'
 import { SessionWhy } from '@/features/plan/SessionWhy'
+import { plannedDose } from '@/domain/library'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
@@ -459,7 +460,7 @@ function SessionPlayer() {
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: pulse?.avg ?? null, maxHr: pulse?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: pulse ? { avg: pulse.avg, max: pulse.max } : null, summary, distanceM: null, rounds: null, back: '/plan/block' }
-    navigate('/plan/fertig', { state })
+    navigate('/plan/fertig', { state, replace: true })
   }
 
   return (
@@ -554,7 +555,7 @@ function SessionPlayer() {
             </div>
           )}
           {steps.length > 0 && stage && (
-            <StagePortal>
+            <StagePortal label={sessionName(session, t)} onEscape={locked ? undefined : () => setStage(false)}>
             <div data-testid="player-stage" data-phase={current?.kind ?? 'done'} className={STAGE_SCENE}>
               <StageBackdrop image={sessionImage(session)} phase={finished ? 'done' : !running ? null : current?.kind === 'work' ? (remaining <= 5 ? 'warn' : 'work') : 'rest'} />
               <StageHeader onClose={() => setStage(false)} closeLabel={t('stage.toCard')} closeTestId="player-stage-close" elapsedS={run.workout ? run.elapsedS : null} totalTestId="player-stage-total" onLock={() => setLocked(true)} />
@@ -606,6 +607,9 @@ function SessionPlayer() {
           <StartSheet
             title={sessionName(session, t)}
             kind={plan.kind}
+            review={review}
+            distanceParts={session.blocks.flatMap((p, i) => (p.type === 'library_exercise' && plannedDose(p.reps).distanceM != null ? [i] : []))}
+            timeParts={session.blocks.flatMap((p, i) => (p.type === 'library_exercise' && plannedDose(p.reps).durationS != null ? [i] : []))}
             parts={parts}
             progression={parts ? sheetProgression(session, parts, trainingBlocks, today) : undefined}
             run={isRun ? runDefaults(sug) : undefined}

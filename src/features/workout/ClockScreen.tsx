@@ -141,7 +141,7 @@ export function ClockScreen() {
       return
     }
     const s: SummaryState = { title: run.workout.title, kind: 'clock', durationMin, rpe, hr: null, summary: null, distanceM: result?.distanceM ?? null, rounds, reps, back: '/plan' }
-    navigate('/plan/fertig', { state: s })
+    navigate('/plan/fertig', { state: s, replace: true })
   }
 
   // Aus «Training starten» (`go=1`): gleich loslegen, die Uhr füllt den Schirm.
@@ -219,7 +219,7 @@ export function ClockScreen() {
   const rewindMs = state?.phase ? Math.min(10_000, Math.max(0, (elapsed - state.phase.startS) * 1000)) : 0
   const headline = `${run.workout.title}${state && !state.done ? ` · ${t('stage.left', { time: formatClock(Math.max(0, state.totalS - state.elapsedS)) })}` : ''}`
   return (
-    <StagePortal>
+    <StagePortal label={run.workout.title}>
     <div data-testid="clock-run" data-phase={state?.done ? 'done' : state?.warn ? 'warn' : state?.phase?.kind} onPointerDown={() => unlockCues()} className={STAGE_SCENE}>
       <StageBackdrop image={clockImage(data?.preset)} phase={paused ? null : phaseOf(state)} />
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}

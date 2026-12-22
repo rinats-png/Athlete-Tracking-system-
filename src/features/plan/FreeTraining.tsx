@@ -264,7 +264,7 @@ function FreePlayer() {
     logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOfSession(session), sets: log.sets })
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }
-    navigate('/plan/fertig', { state })
+    navigate('/plan/fertig', { state, replace: true })
   }
 
   return (

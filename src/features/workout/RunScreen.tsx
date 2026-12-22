@@ -203,7 +203,7 @@ export function RunScreen() {
       return
     }
     const s: SummaryState = { title: run.workout.title, kind: 'run', durationMin, rpe, hr: hr ? { avg: hr.avg, max: hr.max } : null, summary: null, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, splits: data.run.splits, back: '/plan' }
-    navigate('/plan/fertig', { state: s })
+    navigate('/plan/fertig', { state: s, replace: true })
   }
 
   // Aus «Training starten» (`go=1`): gleich loslegen, die Uhr füllt den Schirm.
@@ -286,7 +286,7 @@ export function RunScreen() {
   const pace = paceSPerKm(r.phase === 'free' ? r.distanceM : segM, r.phase === 'free' ? elapsed : segS)
 
   return (
-    <StagePortal>
+    <StagePortal label={run.workout.title}>
     <div data-testid="run-active" data-phase={r.phase} onPointerDown={() => unlockCues()} className={STAGE_SCENE}>
       <StageBackdrop image={RUN_IMAGE} phase={paused ? null : r.phase === 'work' || r.phase === 'free' ? 'work' : r.phase === 'rest' ? 'rest' : 'done'} />
       <div data-testid="run-stage-main" className="flex min-h-[calc(100dvh-2.5rem)] shrink-0 flex-col">

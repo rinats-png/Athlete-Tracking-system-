@@ -45,7 +45,7 @@ function EventChip({ e }: { e: CalendarEvent }) {
   const { t } = useTranslation()
   const text = e.kind === 'retest' ? t(e.overdue ? 'cal.ev.retestOverdue' : 'cal.ev.retest', { n: e.count }) : e.label ? `${t(`cal.ev.${e.kind}`)}: ${e.label}` : t(`cal.ev.${e.kind}`)
   const to = e.kind === 'test_day' ? `/trainer/testtag/${e.ref}` : e.kind === 'assessment' ? `/diagnostik/${e.ref}` : e.kind === 'retest' ? '/verlauf/erinnerungen' : null
-  const cls = cn('inline-flex min-h-9 items-center rounded-pill border px-3 text-[12px]', e.kind === 'competition' ? 'border-warning text-warning' : e.overdue ? 'border-warning' : 'border-accent text-accent-text')
+  const cls = cn('inline-flex min-h-11 items-center rounded-pill border px-3 text-[12px]', e.kind === 'competition' ? 'border-warning text-warning' : e.overdue ? 'border-warning' : 'border-accent text-accent-text')
   return to ? <Link to={to} data-testid={`cal-ev-${e.kind}`} className={cls}>{text}</Link> : <span data-testid={`cal-ev-${e.kind}`} className={cls}>{text}</span>
 }
 
@@ -214,7 +214,7 @@ export function PlanCalendarScreen() {
           {block.eventDay === c.date && <span className="ml-1.5 text-warning" data-testid="cal-event">{t('cal.event')}</span>}
         </span>
         {picked && picked.date !== c.date && c.date >= today && (
-          <button type="button" data-testid={`cal-move-${c.weekday}`} aria-pressed={target === c.date} onClick={() => pickTarget(c.date)} className={cn('min-h-9 rounded-pill border px-3 text-[12px]', target === c.date ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
+          <button type="button" data-testid={`cal-move-${c.weekday}`} aria-pressed={target === c.date} onClick={() => pickTarget(c.date)} className={cn('min-h-11 rounded-pill border px-3 text-[12px]', target === c.date ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>
             {t('cal.moveHere')}
           </button>
         )}

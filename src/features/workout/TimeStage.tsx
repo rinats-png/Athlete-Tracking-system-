@@ -32,7 +32,7 @@ export function TimeStage({ title, image, elapsedS, paused, sub, onPause, onResu
   const { t } = useTranslation()
   const [locked, setLocked] = useState(false)
   return (
-    <StagePortal>
+    <StagePortal label={title} onEscape={locked ? undefined : onClose}>
     <div data-testid="time-stage" data-paused={paused ? 'true' : 'false'} className={STAGE_SCENE}>
       <StageBackdrop image={image} phase={paused ? null : 'work'} />
       <StageHeader onClose={onClose} closeLabel={t('stage.toCard')} closeTestId="time-stage-close" elapsedS={null} onLock={() => setLocked(true)} />

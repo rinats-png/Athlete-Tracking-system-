@@ -64,20 +64,26 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
   const [locked, setLocked] = useState(false)
   const [onSmall, setOnSmall] = useState(false)
   const unit = (f: Field) => (f === 'weightKg' ? 'kg' : f === 'durationS' ? 's' : f === 'distanceM' ? 'm' : '')
+  // Strecke und Zeit tragen ihren Namen; «m» stand sonst doppelt im Ring.
+  const bigName = big.field === 'distanceM' ? t('workout.summary.distance') : big.field === 'durationS' ? t('stage.duration') : t(`setlog.f.${big.field}`)
+  // Nur Zahl und Einheit in die schmale Spalte; der ganze Wortlaut steht auf der Karte.
+  const goal = target?.match(/^\d[\d.,\s–-]*(?:\s?(?:m|s|min)\b)?/)?.[0].trim() ?? null
   const active = onSmall && small ? small : big
   // Ring: der echte Satzfortschritt der Übung (erledigte Sätze / Sätze) — kein Countdown im Wiederholungsmodus.
   const fraction = setOf > 0 ? doneSets / setOf : null
   const dark = resolved === 'dark'
   const smallButton = small && (
-    <button type="button" onClick={() => setOnSmall(!onSmall)} aria-pressed={onSmall} aria-label={t('workout.focus.adjust', { field: t(`setlog.f.${small.field}`) })} data-testid={`setlog-stage-${small.field}`} className={cn('readout inline-flex min-h-12 min-w-12 items-baseline justify-center gap-1 rounded-[var(--radius-sm)] px-1.5 text-[22px] leading-none font-semibold tabular-nums text-ink', onSmall ? 'kt-picked' : 'bg-transparent')}>
-      {small.value != null ? num(small.value) : '–'}
-      <span className="text-[13px] font-normal text-ink-secondary">{unit(small.field) || t(`setlog.f.${small.field}`)}</span>
+    <button type="button" onClick={() => setOnSmall(!onSmall)} aria-pressed={onSmall} aria-label={t('workout.focus.adjust', { field: t(`setlog.f.${small.field}`) })} data-testid={`setlog-stage-${small.field}`} className={cn('readout inline-flex min-h-12 min-w-12 items-center justify-center rounded-[var(--radius-sm)] px-1.5 text-[22px] leading-none font-semibold tabular-nums text-ink', onSmall ? 'kt-picked' : 'bg-transparent')}>
+      <span className="inline-flex items-baseline gap-1">
+        {small.value != null ? num(small.value) : '–'}
+        <span className="text-[13px] font-normal text-ink-secondary">{unit(small.field) || t(`setlog.f.${small.field}`)}</span>
+      </span>
     </button>
   )
   const step1 = (sign: 1 | -1) => onValue(active.field, sign < 0 ? Math.max(0, (active.value ?? 0) - step[active.field]) : (active.value ?? 0) + step[active.field])
   const detail = [target && t('workout.focus.target', { target }), kindLabel].filter(Boolean).join(' · ')
   return (
-    <StagePortal>
+    <StagePortal label={name} onEscape={locked ? undefined : onClose}>
     <div data-testid="setlog-stage" className={STAGE_SCENE}>
       {/* Kopf (Vorlage): Rückweg, Übung mit Laufzeit, Sperre. */}
       <div className={cn('grid shrink-0 grid-cols-[2.75rem_1fr_2.75rem] items-center gap-2', STAGE_COL)}>
@@ -109,7 +115,7 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
           {big.value != null ? num(big.value) : '–'}
           {unit(big.field) && <span className="ml-1 text-[0.32em] text-ink-secondary">{unit(big.field)}</span>}
         </p>
-        <p className="mt-1 text-[15px] font-medium text-ink-secondary">{t(`setlog.f.${big.field}`)}</p>
+        <p className="mt-1 text-[15px] font-medium text-ink-secondary">{bigName}</p>
       </StageRing>
 
       {/* Unter dem Ring: Übungskarte mit geschwungener Unterkante (beide Modi, eigene Gliederung je Vorlage). */}
@@ -132,10 +138,10 @@ export function SetStage({ name, order, ofParts, setN, setOf, doneSets, target, 
             ) : (
               <div className="flex items-center gap-2.5">
                 <img {...pictureProps(image, 92)} alt="" decoding="async" className="kt-photo kt-card-img" data-testid="setlog-stage-image" />
-                <div className={cn('grid min-w-0 flex-1 items-center', small ? 'grid-cols-3' : 'grid-cols-2')}>
+                <div className="grid min-w-0 flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,2.9rem),1fr))] items-center gap-y-1">
                   <div className="kt-stat">
-                    <span className="kt-stat-label"><Repeat size={13} aria-hidden />{t(`setlog.f.${big.field}`)}</span>
-                    <span className="kt-stat-value">{target ? target.split(' · ')[0] : big.value != null ? num(big.value) : '–'}</span>
+                    <span className="kt-stat-label"><Repeat size={13} aria-hidden />{goal ? t('tpl.goalLabel') : bigName}</span>
+                    <span className="kt-stat-value">{goal ?? (big.value != null ? `${num(big.value)} ${unit(big.field)}`.trim() : '–')}</span>
                   </div>
                   {small && (
                     <div className="kt-stat">

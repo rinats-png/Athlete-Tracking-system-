@@ -35,7 +35,7 @@ import { SportArt } from '@/components/signature/SportArt'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { introEnabled, setIntroEnabled } from '@/features/intro/introPreference'
-import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
+import { formatAmount, ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
 import type { Sex } from '@/types/domain'
 import { useLocale } from '@/features/shared/useLocale'
 import { importFileTooBig } from '@/domain/fileLimits'
@@ -280,7 +280,7 @@ export function ProfileScreen() {
                         {formatDate(entry.measuredOn, locale)}
                       </span>
                       <span className="readout">
-                        {formatNumber(entry.bodyWeightKg, locale, 1)} kg
+                        {formatAmount(entry.bodyWeightKg, locale)} kg
                         {entry.bodyFatPercent != null && ` · ${formatNumber(entry.bodyFatPercent, locale, 1)} %`}
                       </span>
                     </li>
@@ -552,10 +552,10 @@ export function ProfileScreen() {
 
               <div className="border-t border-line pt-3">
                 {confirmReset ? (
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[13px] text-ink-secondary">
-                      {t('profile.resetConfirm')}
-                    </span>
+                  <div role="alert" className="rounded-[14px] bg-[var(--k-tone-note)] px-4 py-3 text-[14px] leading-snug text-[var(--k-tone-note-ink)]">
+                    <p className="font-semibold">{t('profile.resetConfirm')}</p>
+                    <p className="mt-1">{t('profile.resetWhat')}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
                     <Button
                       variant="outline"
                       size="sm"
@@ -566,9 +566,11 @@ export function ProfileScreen() {
                     >
                       {t('profile.resetYes')}
                     </Button>
-                    <Button variant="ghost" size="sm" onClick={() => setConfirmReset(false)}>
+                    {/* Der Fokus landet auf dem ungefährlichen Weg, nicht auf dem Seitenanfang. */}
+                    <Button autoFocus variant="ghost" size="sm" onClick={() => setConfirmReset(false)}>
                       {t('actions.cancel')}
                     </Button>
+                    </div>
                   </div>
                 ) : (
                   <Button variant="ghost" size="sm" onClick={() => setConfirmReset(true)}>
@@ -581,6 +583,23 @@ export function ProfileScreen() {
           </Panel>
           </Section>
           <Section id="profil-recht">
+          {/* Rechtliches gehört an eine Stelle, die man findet, ohne zu
+              suchen — und in die Fusszeile der Landeseite. */}
+          <Panel>
+            <PanelHeader title={t('profile.legalTitle')} subtitle={t('profile.legalBody')} />
+            <div className="flex flex-wrap gap-2 px-4 py-4">
+              <Button asChild size="sm" variant="outline">
+                <Link to="/impressum">{t('legal.imprint.title')}</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <Link to="/datenschutz">{t('legal.privacy.title')}</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <Link to="/nutzungsbedingungen">{t('legal.terms.title')}</Link>
+              </Button>
+            </div>
+          </Panel>
+
           {/* Offenlegung, welche Zahlen dieser App noch auf einer eigenen
               Festlegung beruhen. Sie steht sichtbar in der App und nicht nur
               im Code: eine gesetzte Zahl sieht sonst aus wie eine belegte
@@ -602,23 +621,6 @@ export function ProfileScreen() {
                 {t('profile.provisionalWeights')}
               </li>
             </ul>
-          </Panel>
-
-          {/* Rechtliches gehört an eine Stelle, die man findet, ohne zu
-              suchen — und in die Fusszeile der Landeseite. */}
-          <Panel>
-            <PanelHeader title={t('profile.legalTitle')} subtitle={t('profile.legalBody')} />
-            <div className="flex flex-wrap gap-2 px-4 py-4">
-              <Button asChild size="sm" variant="outline">
-                <Link to="/impressum">{t('legal.imprint.title')}</Link>
-              </Button>
-              <Button asChild size="sm" variant="outline">
-                <Link to="/datenschutz">{t('legal.privacy.title')}</Link>
-              </Button>
-              <Button asChild size="sm" variant="outline">
-                <Link to="/nutzungsbedingungen">{t('legal.terms.title')}</Link>
-              </Button>
-            </div>
           </Panel>
           </Section>
           {/* Echtgeräte-Prüfmodus (R12.17): bewusst unauffällig, nur für Entwicklung und Abnahme. */}

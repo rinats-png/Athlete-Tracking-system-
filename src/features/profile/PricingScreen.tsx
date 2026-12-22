@@ -532,7 +532,7 @@ function EnquiryForm() {
     [track, organisation, athletes, coaches, note, locale],
   )
 
-  const field = 'w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]'
+  const field = 'min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 py-2 text-[16px]'
 
   return (
     <Panel className="mt-4">

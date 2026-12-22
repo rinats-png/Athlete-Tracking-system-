@@ -114,7 +114,7 @@ export function WeekReviewScreen() {
                 <li key={o.slug}>
                   <Link to={`/tests/${o.slug}`} className="flex min-h-16 items-center gap-3 py-2 text-[14px]">
                     <Thumb src={testThumbImage(o.slug)} />
-                    <span className="min-w-0 flex-1"><span className="block text-[16px] leading-snug font-semibold">{name(o.slug)}</span><span className="mt-0.5 block text-[13px] text-ink-secondary">{t('week.due.days', { count: Math.max(0, o.overdueDays) })}</span></span>
+                    <span className="min-w-0 flex-1"><span className="block text-[16px] leading-snug font-semibold hyphens-auto [overflow-wrap:anywhere]">{name(o.slug)}</span><span className="mt-0.5 block text-[13px] text-ink-secondary">{t('week.due.days', { count: Math.max(0, o.overdueDays) })}</span></span>
                     <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
                   </Link>
                 </li>

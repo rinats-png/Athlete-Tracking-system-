@@ -7,7 +7,7 @@ import { formatNumber } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { bodyComposition } from '@/domain/bodyComposition'
 import { dayMacros } from '@/domain/nutrition'
-import { EA_FORMULA, EA_SOURCE, energyAvailability } from '@/domain/health'
+import { EA_SOURCE, energyAvailability } from '@/domain/health'
 import { localDay, shiftDay } from '@/domain/diary'
 
 const WINDOW_DAYS = 7
@@ -82,7 +82,7 @@ export function EnergyPanel() {
         <p className="mt-1 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.energy.trainingHint')}</p>
 
         <p className="mt-4 max-w-[62ch] text-[13px] leading-snug text-ink-secondary">
-          {EA_FORMULA} · {EA_SOURCE}
+          {t('health.energy.formula')} · {EA_SOURCE}
         </p>
         <p className="mt-1 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.energy.noThreshold')}</p>
       </div>

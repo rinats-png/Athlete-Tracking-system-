@@ -44,8 +44,9 @@ export function TapScale({
       <div
         role="radiogroup"
         aria-label={label}
+        // Mehr als sieben Stufen stehen in zwei Reihen: einreihig blieben auf dem Telefon 26 px je Taste.
         className="mt-1.5 grid gap-1"
-        style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
+        style={{ gridTemplateColumns: `repeat(${steps.length > 7 ? Math.ceil(steps.length / 2) : steps.length}, minmax(0, 1fr))` }}
       >
         {steps.map((step) => {
           const selected = value === step
@@ -70,7 +71,7 @@ export function TapScale({
         })}
       </div>
       {(lowLabel || highLabel) && (
-        <div className="mt-1 flex justify-between text-[11px] text-ink-muted">
+        <div className="mt-1 flex justify-between text-[12px] text-ink-secondary">
           <span>{lowLabel}</span>
           <span>{highLabel}</span>
         </div>

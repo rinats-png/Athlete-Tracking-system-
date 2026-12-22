@@ -30,3 +30,17 @@ test('Ein Wechsel nur der Adressangaben rollt nicht: Suche tippen lässt die Sei
   await page.waitForTimeout(900)
   expect(await rolle(page)).toBeGreaterThan(0)
 })
+
+test('Zurück kehrt an die alte Stelle zurück', async ({ page }) => {
+  await openDemo(page)
+  await page.goto('/tests/cooper_12min/details', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.evaluate(() => window.scrollTo(0, 500))
+  await expect.poll(() => rolle(page)).toBeGreaterThan(400)
+  await page.waitForTimeout(300)
+  await page.locator('main a[href="/tests/cooper_12min"]').last().evaluate((el: HTMLElement) => el.click())
+  await expect(page).toHaveURL(/\/tests\/cooper_12min$/)
+  await page.goBack()
+  await expect(page).toHaveURL(/details$/)
+  await expect.poll(() => rolle(page)).toBeGreaterThan(400)
+})

@@ -435,7 +435,7 @@ export function buildDemoData(): StoredData {
     onboardingStep: 0,
   }
 
-  const biometrics: StoredBiometric[] = SESSIONS.map((s) => ({
+  const biometrics: StoredBiometric[] = [...SESSIONS].reverse().map((s) => ({
     id: newId(),
     measuredOn: s.date,
     bodyWeightKg: s.bodyWeightKg,

@@ -318,6 +318,8 @@ function SignInPane({ onDone, initialEmail }: { onDone: (account: Account) => vo
 function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void; onSignIn: (email: string) => void }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  // Hier statt im letzten Schritt: «Zurück» und wieder «Weiter» leerte sonst das Formular.
+  const [draft, setDraft] = useState<RegisterDraft>({ name: '', email: '', sensitive: { granted: false, ageConfirmed: false } })
   const [step, setStep] = useState<Step>('role')
   const [role, setRole] = useState<AccountRole>('athlete')
   const [both, setBoth] = useState(false)
@@ -337,6 +339,8 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
               setBoth(option === 'both')
               // Eine Stufe der anderen Rolle darf nicht stehen bleiben.
               setPlanId(null)
+              // Die Einwilligung gilt für den Wortlaut der gewählten Rolle — nie für eine andere mitnehmen.
+              setDraft({ ...draft, sensitive: { granted: false, ageConfirmed: false } })
               setStep('plan')
             }}
           >
@@ -401,7 +405,7 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
     )
   }
 
-  return <RegisterDetails role={role} both={both} planId={planId} onBack={() => setStep('plan')} onDone={onDone} onSignIn={onSignIn} />
+  return <RegisterDetails draft={draft} onDraft={setDraft} role={role} both={both} planId={planId} onBack={() => setStep('plan')} onDone={onDone} onSignIn={onSignIn} />
 }
 
 /**
@@ -412,7 +416,16 @@ function RegisterPane({ onDone, onSignIn }: { onDone: (account: Account) => void
  * sondern der richtige Weg, und der Bildschirm sagt es, statt jemanden vor
  * einem Formular warten zu lassen, das schon alles getan hat.
  */
+/** Angaben, die «Zurück» überstehen. Das Passwort gehört nicht dazu. */
+interface RegisterDraft {
+  name: string
+  email: string
+  sensitive: { granted: boolean; ageConfirmed: boolean }
+}
+
 function RegisterDetails({
+  draft,
+  onDraft,
   role,
   both,
   planId,
@@ -420,6 +433,8 @@ function RegisterDetails({
   onDone,
   onSignIn,
 }: {
+  draft: RegisterDraft
+  onDraft: (next: RegisterDraft) => void
   both: boolean
   onSignIn: (email: string) => void
   role: AccountRole
@@ -429,13 +444,14 @@ function RegisterDetails({
 }) {
   const { t } = useTranslation()
   const message = useAuthError()
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
+  const { name, email, sensitive } = draft
+  const setName = (v: string) => onDraft({ ...draft, name: v })
+  const setEmail = (v: string) => onDraft({ ...draft, email: v })
+  const setSensitive = (v: RegisterDraft['sensitive']) => onDraft({ ...draft, sensitive: v })
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [confirmFor, setConfirmFor] = useState<string | null>(null)
-  const [sensitive, setSensitive] = useState({ granted: false, ageConfirmed: false })
 
   if (confirmFor) {
     return (

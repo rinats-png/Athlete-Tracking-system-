@@ -204,7 +204,7 @@ export function TrainingScreen() {
                         )}
                         </div>
                       </div>
-                      {history.length > 0 && <E1rmTrend points={history} label={`${name}: ${t('training.best.trend')}`} />}
+                      {/* Ein einzelner Punkt ist kein Verlauf. */ history.length > 1 && <E1rmTrend points={history} label={`${name}: ${t('training.best.trend')}`} />}
                     </li>
                   )
                 })}

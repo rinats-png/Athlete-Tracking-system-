@@ -162,6 +162,8 @@ function applyOverride(rows: Row[], o: SetOverrides[number]): Row[] {
     const values = { ...r.values }
     if (o.weightKg !== undefined && 'weightKg' in values) values.weightKg = o.weightKg
     if (o.reps !== undefined && 'reps' in values && o.reps != null) values.reps = o.reps
+    // Tragen und Schieben: das Blatt führt dieselbe Zahl als Strecke.
+    else if (o.reps != null && !('reps' in values) && 'distanceM' in values) values.distanceM = o.reps
     return { ...r, values }
   })
   if (o.sets != null) {
@@ -497,6 +499,14 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     return null
   })()
 
+  /** «82,5 kg × 6»: was «Satz fertig» abhakt. */
+  const focusDose = (() => {
+    const v = focus ? rows[focus.i]?.[focus.n]?.values : null
+    if (!v) return null
+    const work = v.reps != null ? kg(v.reps) + (v.weightKg == null ? ` ${t('setlog.f.reps')}` : '') : v.distanceM != null ? `${kg(v.distanceM)} m` : v.durationS != null ? `${kg(v.durationS)} s` : null
+    return [v.weightKg != null ? `${kg(v.weightKg)} kg` : null, work].filter(Boolean).join(' × ') || null
+  })()
+
   return (
     <section className="mt-4" data-testid="set-logger" aria-label={t('setlog.title')}>
       <div className="mb-2 flex items-center justify-between">
@@ -605,7 +615,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       {focus && (
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mb-4">
           <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold">
-            <Check size={22} aria-hidden />{t('workout.focus.done')}
+            <Check size={22} aria-hidden className="shrink-0" />
+            <span>
+              {t('workout.focus.done')}
+              {/* Die Taste klebt unten, die Felder können unter dem Falz liegen: sie sagt, was sie abhakt. */}
+              {focusDose && <span className="block text-[13px] leading-tight font-medium tabular-nums" data-testid="setlog-done-dose">{focusDose}</span>}
+            </span>
           </button>
         </div>
       )}
@@ -758,7 +773,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                           aria-expanded={menu?.i === i && menu.n === n}
                           aria-label={t('setlog.menu', { n: n + 1 })}
                           data-testid={`setlog-menu-${i}-${n}`}
-                          className={cn('grid min-h-11 min-w-9 place-items-center rounded-md', r.kind && 'text-[12px] text-ink-secondary')}
+                          className={cn('grid min-h-11 min-w-11 place-items-center rounded-md', r.kind && 'text-[12px] text-ink-secondary')}
                         >
                           {r.kind ? t(`setlog.kindShort.${r.kind}`) : n + 1}
                         </button>

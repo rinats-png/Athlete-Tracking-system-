@@ -54,7 +54,7 @@ export function LoadScreen() {
       )}
 
       <Gate feature="durability">
-        <DurabilityPanel className="mb-4" />
+        <DurabilityPanel className="my-4" />
       </Gate>
 
       <p className="mb-6 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('load.noAdvice')}</p>

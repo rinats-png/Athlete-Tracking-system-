@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { ReviewMark } from '@/features/plan/ReviewMark'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { MyTemplates } from '@/features/plan/MyTemplates'
 import { DayChips } from '@/features/plan/DayChips'
@@ -15,6 +16,8 @@ import { familyOfDiscipline } from '@/domain/trainingPlan'
 import { fitTemplate } from '@/domain/planFit'
 import { TRAINING_RULES } from '@/data/trainingRules'
 import { EQUIPMENT, PLAN_TEMPLATES, templateById, type Equipment, type PlanTemplate } from '@/data/planTemplates'
+import { formatDate } from '@/lib/format'
+import { useLocale } from '@/features/shared/useLocale'
 import { cn } from '@/lib/utils'
 import { GOAL_OF_FAMILY, planFit } from '@/domain/library'
 import { FitTag, useMySport } from '@/features/library/bits'
@@ -77,7 +80,7 @@ export function PlanLibraryScreen() {
                 <p className="mt-1 text-[13px] text-ink-secondary">{t(`tpl.t.${x.id}.sum`)}</p>
                 <FitTag fit={planFit(GOAL_OF_FAMILY[x.family], discipline)} sport={sport} testId={`tpl-fit-${x.id}`} />
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <Chip tone="accent">{t('tpl.unreviewed')}</Chip>
+                  <ReviewMark state="unreviewed" />
                   <Chip>{t('tpl.weeksTotal', { n: x.weeks })}</Chip>
                   <Chip>{t(`plan.phase.${x.phase}`)}</Chip>
                   <Chip>{t(`tpl.family.${x.family}`)}</Chip>
@@ -122,7 +125,7 @@ export function PlanTemplateDetailScreen() {
     <div data-testid="plan-template">
       <ScreenHeader eyebrow={t('tpl.libraryTitle')} title={t(`tpl.t.${tpl.id}.name`)} intro={t(`tpl.t.${tpl.id}.sum`)} />
       <div className="mb-4 flex flex-wrap gap-2">
-        <Chip tone="accent">{t('tpl.unreviewed')}</Chip>
+        <ReviewMark state="unreviewed" />
         <Chip>{t('tpl.weeksTotal', { n: tpl.weeks })}</Chip>
         <Chip>{t(`plan.phase.${tpl.phase}`)}</Chip>
         <Chip>{t(`tpl.family.${tpl.family}`)}</Chip>
@@ -141,6 +144,7 @@ export function PlanTemplateDetailScreen() {
 
 export function PlanTemplateFitScreen() {
   const { t } = useTranslation()
+  const locale = useLocale()
   const { id } = useParams()
   const navigate = useNavigate()
   const { data, saveTrainingBlock, trainingBlocks } = useAppData()
@@ -232,7 +236,7 @@ export function PlanTemplateFitScreen() {
             </label>
           </div>
           {fit.tooShort && <p className="text-[13px] text-accent-text" data-testid="fit-tooshort">{t('tpl.fit.tooShort', { weeks: tpl.weeks })}</p>}
-          <p className="text-[12px] text-ink-secondary" data-testid="fit-startinfo">{t('tpl.fit.startsOn', { day: fit.startDay })}</p>
+          <p className="text-[12px] text-ink-secondary" data-testid="fit-startinfo">{t('tpl.fit.startsOn', { day: formatDate(fit.startDay, locale) })}</p>
         </div>
       </Panel>
 

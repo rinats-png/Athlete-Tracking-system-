@@ -289,10 +289,10 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
         />
       </div>
       {rule.weightClass && (
-        <div className="border-t border-line bg-accent-quiet px-4 py-3 text-[12px]" data-testid="fuel-weightclass">
+        <div className="border-t border-line bg-[var(--k-tone-note)] px-4 py-3 text-[13px] text-[var(--k-tone-note-ink)]" data-testid="fuel-weightclass">
           <p className="font-medium">{t('fueling.weightClass.title')}</p>
-          <p className="mt-1 text-ink-secondary">{t('fueling.weightClass.body')}</p>
-          <ul className="mt-2 space-y-0.5 text-[12px] text-ink-muted">
+          <p className="mt-1">{t('fueling.weightClass.body')}</p>
+          <ul className="mt-2 space-y-0.5 text-[12px]">
             {['ricci2025', 'reale2017', 'mountjoy2023'].map((id) => (
               <li key={id}>
                 <a href={FUEL_SOURCES[id].url ?? undefined} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
@@ -554,9 +554,9 @@ function SupplementPanel() {
   return (
     <Panel className="mb-4" data-testid="fuel-supplements">
       <PanelHeader title={t('fueling.supplements.title')} subtitle={t('fueling.supplements.why')} />
-      <div className="border-b border-line bg-accent-quiet px-4 py-3 text-[13px]" data-testid="fuel-doping">
+      <div className="border-b border-line bg-[var(--k-tone-note)] px-4 py-3 text-[13px] text-[var(--k-tone-note-ink)]" data-testid="fuel-doping">
         <p className="font-medium">{t('fueling.supplements.dopingTitle')}</p>
-        <p className="mt-1 text-ink-secondary">{t('fueling.supplements.doping')}</p>
+        <p className="mt-1">{t('fueling.supplements.doping')}</p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
           {ANTI_DOPING_LINKS.map((l) => (
             <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
