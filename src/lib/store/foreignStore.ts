@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { AppMode } from './AppDataProvider'
 import type { StoredData } from './localStore'
 import { DEMO_ATHLETE } from './placeholder'
-import { onSyncStateChange, readSyncOwner, storeIsForeign } from '@/lib/supabase/syncState'
+import { foreignHere, onSyncStateChange, openTabFor, readSyncOwner } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
-import { workoutsFor } from '@/lib/activeWorkout'
+import { stripHealth } from '@/lib/supabase/series'
+import { athleteWithoutSensitive } from '@/domain/sensitiveData'
 
 /**
  * Der Bestand auf diesem Gerät gehört nicht dem Konto, das hier arbeitet:
@@ -23,6 +24,19 @@ import { workoutsFor } from '@/lib/activeWorkout'
  * Reiter geöffnet wurde (`foreignKeep.ts`) — auch ohne Netz und mitten am Testtag.
  */
 export type Foreign = null | 'store' | 'window'
+/**
+ * Was vor einem fremden Bestand zu sehen ist: Messwerte und Pläne, aber keine
+ * Gesundheitsangaben und nichts Gesundheitsnahes (dieselbe Liste wie beim
+ * Abgleich ohne Einwilligung, `domain/sensitiveData.ts`). Meldete sich ein
+ * anderes Konto an, standen Laborwerte, Körperbilder und Schmerzmeldungen des
+ * ersten offen da. Nur die Ansicht: der Bestand selbst bleibt, wie er ist.
+ *
+ * NICHT im Fenster, das noch das frühere Konto zeigt (`window`): dort steht
+ * vielleicht gerade eine Eingabe offen, die mit dem Bereich verschwände. Der
+ * Hinweis bittet, das Fenster neu zu laden; danach gilt der Fall `store`.
+ */
+export const withoutPrivate = (data: StoredData): StoredData => ({ ...data, athletes: data.athletes.map((a) => stripHealth(athleteWithoutSensitive(a))) })
+
 /** Was aus der letzten abgewiesenen Eingabe wurde: gesichert, nicht gesichert, oder es gab nichts zu sichern. */
 export type Refused = null | 'kept' | 'lost' | 'blocked'
 
@@ -33,7 +47,7 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
   // Abmelden lädt die App neu: das Konto dieses Reiters steht beim Start fest.
   const [openedBy] = useState(() => {
     const user = storedUser()?.id ?? readSyncOwner()
-    workoutsFor(user)
+    openTabFor(user)
     return user
   })
 
@@ -41,10 +55,8 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     // Beispieldaten gehören niemandem. In der Demo kann aber auch ein echter
     // Bestand liegen: sie ersetzt keinen, in dem schon etwas steht.
     if (mode === 'demo' && store.current.athletes.some((a) => a.id === DEMO_ATHLETE)) return null
-    const user = storedUser()?.id
-    if (user && openedBy && user !== openedBy) return 'window'
-    return storeIsForeign() ? 'store' : null
-  }, [mode, openedBy, store])
+    return foreignHere()
+  }, [mode, store])
 
   const [foreign, setForeign] = useState<Foreign>(foreignNow)
   const [refused, setRefused] = useState<Refused>(null)

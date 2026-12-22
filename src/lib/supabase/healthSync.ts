@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
-import { HEALTH_SYNC_KEY as STATE_KEY, claimStore, readEpoch, renewEpoch, storeIsForeign } from './syncState'
+import { outgoing } from './outgoing'
+import { HEALTH_SYNC_KEY as STATE_KEY, claimStore, foreignHere, readEpoch, renewEpoch } from './syncState'
 import { storedUser } from './session'
 import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
@@ -89,9 +90,9 @@ export async function createHealthKey(phrase: string): Promise<KeyOutcome> {
   const verifier = await makeVerifier(key)
   if (!verifier) return { ok: false, reason: 'failed' }
 
-  const supabase = await getSupabase()
-  if (!supabase) return { ok: false, reason: 'unavailable' }
-  const { error } = await supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', acc.id)
+  const out = await outgoing('account')
+  if (!out.ok || out.userId !== acc.id) return { ok: false, reason: 'failed' }
+  const { error } = await out.send((supabase) => supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', acc.id))
   if (error) return { ok: false, reason: 'failed' }
   await putHealthKey(acc.id, key)
   return { ok: true, key }
@@ -118,10 +119,9 @@ export async function unlockHealthKey(phrase: string): Promise<KeyOutcome> {
  * verliert, verliert die Daten; dafür gibt es den Export (§32).
  */
 export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
-  const acc = await account()
-  if (!acc) return { ok: false, reason: isSupabaseConfigured() ? 'not_signed_in' : 'unavailable' }
-  const supabase = await getSupabase()
-  if (!supabase) return { ok: false, reason: 'unavailable' }
+  // Geleert wird der Serverstand, weil alles noch auf dem Gerät liegt. Vor dem Bestand eines anderen Kontos stimmt das nicht.
+  const out = await outgoing('store')
+  if (!out.ok) return { ok: false, reason: out.reason === 'foreign' ? 'failed' : out.reason }
 
   const salt = newSalt()
   const key = await deriveKey(phrase, salt)
@@ -131,11 +131,11 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
 
   // Erst die alten Zeilen weg — sie sind mit dem alten Schlüssel
   // verschlüsselt und nach dem Wechsel für niemanden mehr lesbar.
-  const { error: wipeError } = await supabase.from('health_entries').delete().eq('owner_id', acc.id)
+  const { error: wipeError } = await out.send((supabase) => supabase.from('health_entries').delete().eq('owner_id', out.userId))
   if (wipeError) return { ok: false, reason: 'failed' }
-  const { error } = await supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', acc.id)
+  const { error } = await out.send((supabase) => supabase.from('accounts').update({ health_salt: salt, health_verifier: verifier }).eq('id', out.userId))
   if (error) return { ok: false, reason: 'failed' }
-  await putHealthKey(acc.id, key)
+  await putHealthKey(out.userId, key)
   // Der nächste Abgleich schreibt alles neu: ohne Stand gilt «alles ist neu».
   writeHealthRun(null)
   return { ok: true, key }
@@ -143,13 +143,11 @@ export async function resetHealthKey(phrase: string): Promise<KeyOutcome> {
 
 /** Alle verschlüsselten Zeilen auf dem Server löschen — ohne Phrase möglich. */
 export async function dropHealthOnServer(): Promise<boolean> {
-  const acc = await account()
-  if (!acc) return false
-  const supabase = await getSupabase()
-  if (!supabase) return false
-  const { error } = await supabase.from('health_entries').delete().eq('owner_id', acc.id)
+  const out = await outgoing('account')
+  if (!out.ok) return false
+  const { error } = await out.send((supabase) => supabase.from('health_entries').delete().eq('owner_id', out.userId))
   if (error) return false
-  await supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', acc.id)
+  await out.send((supabase) => supabase.from('accounts').update({ health_salt: null, health_verifier: null }).eq('id', out.userId))
   writeHealthRun(null)
   return true
 }
@@ -254,7 +252,7 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
   const { data: auth } = await supabase.auth.getUser()
   const uid = auth.user?.id
   if (!uid) return fail('not_signed_in')
-  if (storeIsForeign()) return fail('other_account')
+  if (foreignHere()) return fail('other_account')
   // Auf einem anderen Gerät neu angelegt oder gelöscht: mit dem alten Schlüssel Geschriebenes könnte niemand mehr lesen.
   const { data: acc } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
   if (acc && !(typeof acc.health_verifier === 'string' && (await checkVerifier(key, acc.health_verifier)))) return fail('locked')

@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { meansSignedOut } from './authError'
+import { mayLeave } from './outgoing'
 import { leaveSession, storedUser } from './session'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
 import { trackEvent } from '@/lib/analytics'
@@ -262,6 +263,8 @@ export type DeleteAccountOutcome =
 
 export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
+  // Dieser Reiter zeigt noch ein anderes Konto: gelöscht würde das inzwischen angemeldete.
+  if (!mayLeave('account')) return { ok: false, reason: 'unauthorized' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, reason: 'offline' }
 

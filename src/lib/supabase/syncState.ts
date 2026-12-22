@@ -223,6 +223,25 @@ export function storeIsForeign(): boolean {
   return owner != null && user != null && owner !== user.id
 }
 
+let openedBy: string | null = null
+/** Das Konto, unter dem dieser Reiter geöffnet wurde. Was er zeigt und im Arbeitsspeicher hält, gehört jenem. */
+export const tabAccount = (): string | null => openedBy
+/** Einmal beim Start (`store/foreignStore.ts`). */
+export function openTabFor(user: string | null): void {
+  openedBy = user
+}
+
+/**
+ * Wem gehört, was dieser Reiter gerade zeigt? `null`: dem angemeldeten Konto
+ * (oder noch niemandem). `window`: in einem anderen Reiter hat sich seither
+ * jemand anderes angemeldet. `store`: der Bestand gehört einem anderen Konto.
+ */
+export function foreignHere(): 'window' | 'store' | null {
+  const user = storedUser()?.id
+  if (user && openedBy && user !== openedBy) return 'window'
+  return storeIsForeign() ? 'store' : null
+}
+
 /**
  * Einwilligung in den Abgleich gesundheitsnaher Angaben (`lib/sensitiveConsent.ts`):
  * je Konto ein Eintrag, denn am selben Gerät wählt nicht immer derselbe Mensch.
@@ -231,6 +250,8 @@ export function storeIsForeign(): boolean {
  */
 export const CONSENT_KEY = 'kydon.sensitive.consent.v1'
 export const consentKey = (userId: string): string => `${CONSENT_KEY}:${userId}`
+export const AI_CONSENT_KEY = 'kydon.ai.consent.v1'
+export const aiConsentKey = (userId: string): string => `${AI_CONSENT_KEY}:${userId}`
 export const SENSITIVE_MODE_KEY = 'kydon.sync.sensitiveMode'
 export const HEALTH_SYNC_KEY = 'kydon.health.sync.v1'
 
@@ -253,9 +274,27 @@ export function adoptOldConsent(): void {
   }
 }
 
+/**
+ * Dasselbe für die Einwilligung in KI-Texte (`lib/aiConsent.ts`): der Eintrag
+ * ohne Konto gehört dem Besitzer des Bestands. Ein Widerruf, der darin noch auf
+ * den Server wartet, ist also seiner, nicht der des Nächsten an diesem Gerät.
+ */
+export function adoptOldAiConsent(): void {
+  const owner = readSyncOwner()
+  try {
+    const raw = localStorage.getItem(AI_CONSENT_KEY)
+    if (!owner || raw == null) return
+    if (localStorage.getItem(aiConsentKey(owner)) == null) localStorage.setItem(aiConsentKey(owner), raw)
+    localStorage.removeItem(AI_CONSENT_KEY)
+  } catch {
+    /* Kein Platz: der Eintrag bleibt liegen und gilt weiter nur für ihn. */
+  }
+}
+
 /** Der Bestand eines anderen Kontos ist von diesem Gerät gelöscht: es gehört keinem mehr. */
 export function releaseStore(): void {
   adoptOldConsent()
+  adoptOldAiConsent()
   const owner = readSyncOwner()
   try {
     // Mit dem Bestand geht, was das Gerät über die Einwilligung seines Kontos wusste; der Server weiss es auch.
@@ -266,6 +305,8 @@ export function releaseStore(): void {
     if (owner) {
       const choice = JSON.parse(localStorage.getItem(consentKey(owner)) ?? 'null') as { state?: unknown; pending?: unknown } | null
       if (choice?.state !== 'withdrawn' || choice.pending !== true) localStorage.removeItem(consentKey(owner))
+      const ai = JSON.parse(localStorage.getItem(aiConsentKey(owner)) ?? 'null') as { state?: unknown; serverPending?: unknown } | null
+      if (ai?.state !== 'withdrawn' || ai.serverPending !== true) localStorage.removeItem(aiConsentKey(owner))
     }
   } catch {
     /* Unlesbar: der Eintrag gilt ohnehin nur für sein Konto. */

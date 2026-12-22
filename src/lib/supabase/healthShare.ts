@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { outgoing } from './outgoing'
 import type { HealthKeys } from '@/lib/health/crypto'
 import {
   generateEnvelopeKeys,
@@ -55,10 +56,9 @@ async function userId(): Promise<string | null> {
  * wiederherstellen kann, weil niemand je die Phrase eingegeben hat.
  */
 export async function ensureEnvelope(keys: HealthKeys): Promise<{ privateKey: CryptoKey; publicKeyB64: string } | null> {
-  const uid = await userId()
-  if (!uid) return null
-  const supabase = await getSupabase()
-  if (!supabase) return null
+  const out = await outgoing('account')
+  if (!out.ok) return null
+  const { supabase, userId: uid } = out
 
   const { data } = await supabase.from('accounts').select('envelope_public, envelope_private').eq('id', uid).maybeSingle()
   const pub = typeof data?.envelope_public === 'string' ? data.envelope_public : null
@@ -76,12 +76,12 @@ export async function ensureEnvelope(keys: HealthKeys): Promise<{ privateKey: Cr
   if (!fresh) return null
   const wrap = await wrapPrivateKey(keys, fresh.privateKey)
   if (!wrap) return null
-  const { error } = await supabase.from('accounts').update({ envelope_public: fresh.publicKeyB64, envelope_private: wrap }).eq('id', uid)
+  const { error } = await out.send((db) => db.from('accounts').update({ envelope_public: fresh.publicKeyB64, envelope_private: wrap }).eq('id', uid))
   if (error) return null
   // Ein neues Paar macht jede vorhandene Freigabe unlesbar — sie ist für den
   // alten öffentlichen Schlüssel verschlossen. Also weg damit, statt sie als
   // Karteileiche liegen zu lassen.
-  await supabase.from('health_shares').delete().eq('coach_id', uid)
+  await out.send((db) => db.from('health_shares').delete().eq('coach_id', uid))
   return { privateKey: fresh.privateKey, publicKeyB64: fresh.publicKeyB64 }
 }
 
@@ -118,10 +118,10 @@ export async function shareCategory(
   health: StoredHealth,
   coachId: string,
 ): Promise<ShareOutcome> {
-  const uid = await userId()
-  if (!uid) return { ok: false, reason: isSupabaseConfigured() ? 'not_signed_in' : 'unavailable' }
-  const supabase = await getSupabase()
-  if (!supabase) return { ok: false, reason: 'unavailable' }
+  // Die Angaben eines anderen Kontos gibt niemand unter seinem Namen frei.
+  const out = await outgoing('store')
+  if (!out.ok) return { ok: false, reason: out.reason === 'foreign' ? 'failed' : out.reason }
+  const { supabase, userId: uid } = out
 
   const { data: coachKey } = await supabase.rpc('envelope_public_of', { p_coach_id: coachId })
   if (typeof coachKey !== 'string' || !coachKey) return { ok: false, reason: 'no_coach_key' }
@@ -134,9 +134,9 @@ export async function shareCategory(
   const payload = await sealPayload(shareKey, sharePayload(health, category, new Date().toISOString()))
   if (!envelope || !payload) return { ok: false, reason: 'failed' }
 
-  const { error } = await supabase
-    .from('health_shares')
-    .upsert({ owner_id: uid, coach_id: coachId, athlete_id: athleteId, category, envelope, payload }, { onConflict: 'owner_id,coach_id,athlete_id,category' })
+  const { error } = await out.send((db) =>
+    db.from('health_shares').upsert({ owner_id: uid, coach_id: coachId, athlete_id: athleteId, category, envelope, payload }, { onConflict: 'owner_id,coach_id,athlete_id,category' }),
+  )
   return error ? { ok: false, reason: 'failed' } : { ok: true }
 }
 
@@ -147,17 +147,11 @@ export async function shareCategory(
  * Bildschirm, statt einen Entzug zu versprechen, der mehr könnte als er kann.
  */
 export async function revokeShare(athleteId: string, category: HealthCategory, coachId: string): Promise<boolean> {
-  const uid = await userId()
-  if (!uid) return false
-  const supabase = await getSupabase()
-  if (!supabase) return false
-  const { error } = await supabase
-    .from('health_shares')
-    .delete()
-    .eq('owner_id', uid)
-    .eq('coach_id', coachId)
-    .eq('athlete_id', athleteId)
-    .eq('category', category)
+  const out = await outgoing('account')
+  if (!out.ok) return false
+  const { error } = await out.send((db) =>
+    db.from('health_shares').delete().eq('owner_id', out.userId).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category),
+  )
   return !error
 }
 

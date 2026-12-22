@@ -1,5 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
-import { storeIsForeign } from './syncState'
+import { outgoing } from './outgoing'
 import { sharedRows } from '@/lib/checkinShare'
 import type { CheckIn } from '@/domain/checkin'
 
@@ -20,27 +20,20 @@ async function client() {
 
 /** Eigene Check-ins der letzten Wochen für den Trainer bereitstellen. */
 export async function publishCheckins(checkins: CheckIn[]): Promise<ShareResult> {
-  const supabase = await client()
-  if (!supabase) return 'unavailable'
-  const { data } = await supabase.auth.getUser()
-  const uid = data.user?.id
-  if (!uid) return 'not_signed_in'
   // Das Tagebuch eines anderen Kontos teilt niemand unter seinem Namen.
-  if (storeIsForeign()) return 'failed'
-  const rows = sharedRows(checkins).map((r) => ({ owner_id: uid, ...r, updated_at: new Date().toISOString() }))
+  const out = await outgoing('store')
+  if (!out.ok) return out.reason === 'foreign' ? 'failed' : out.reason
+  const rows = sharedRows(checkins).map((r) => ({ owner_id: out.userId, ...r, updated_at: new Date().toISOString() }))
   if (rows.length === 0) return 'ok'
-  const { error } = await supabase.from('shared_checkins').upsert(rows, { onConflict: 'owner_id,day' })
+  const { error } = await out.send((supabase) => supabase.from('shared_checkins').upsert(rows, { onConflict: 'owner_id,day' }))
   return error ? 'failed' : 'ok'
 }
 
 /** Die Freigabe zurücknehmen: alle geteilten Zeilen des Kontos löschen. */
 export async function withdrawCheckins(): Promise<ShareResult> {
-  const supabase = await client()
-  if (!supabase) return 'unavailable'
-  const { data } = await supabase.auth.getUser()
-  const uid = data.user?.id
-  if (!uid) return 'not_signed_in'
-  const { error } = await supabase.from('shared_checkins').delete().eq('owner_id', uid)
+  const out = await outgoing('account')
+  if (!out.ok) return out.reason === 'foreign' ? 'failed' : out.reason
+  const { error } = await out.send((supabase) => supabase.from('shared_checkins').delete().eq('owner_id', out.userId))
   return error ? 'failed' : 'ok'
 }
 
