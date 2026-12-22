@@ -14,18 +14,16 @@ import { openDemo, openGuest, profileEntry } from './helpers'
 
 const theme = () => readFileSync(new URL('../src/styles/theme.css', import.meta.url), 'utf-8')
 
-test.describe('Farbwelt nach den Referenzen 63461 und 63462', () => {
-  test('die gedruckten Grundfarben beider Tafeln stehen im System', () => {
+test.describe('Farbwelt der Marke 17B', () => {
+  test('Markengrün, helle Gründe und dunkelgrüne Fassung stehen im System', () => {
     const css = theme()
-    // Hell (63461): Green, Amber, Red, Sand, Stone, Ink.
-    // Dunkel (63462): Bordeaux, Graphit, Mushroom, Gelb, Grün.
-    for (const hex of ['#16A34A', '#F59E0B', '#EF4444', '#F6F4F0', '#E7E5E1', '#0F172A', '#7A3E4E', '#1F2126', '#A89A8E', '#FFC43D', '#22C55E']) {
+    for (const hex of ['#16A34A', '#F4F4EF', '#212A25', '#B8F694', '#15603A', '#153D30', '#101813', '#F1F4EF']) {
       expect(css, `${hex} fehlt`).toContain(hex)
     }
   })
 
-  test('der Schatten ist warm getönt, keine erfundene Grauabstufung', () => {
-    expect(theme()).toContain('--shadow-hue: 42 37 29')
+  test('der Schatten ist grün getönt, keine erfundene Grauabstufung', () => {
+    expect(theme()).toContain('--shadow-hue: 35 52 40')
   })
 
   for (const mode of ['light', 'dark'] as const) {
@@ -44,12 +42,12 @@ test.describe('Farbwelt nach den Referenzen 63461 und 63462', () => {
         return out
       })
       if (mode === 'light') {
-        expect(roles.plane).toBe('rgb(246, 244, 240)')
-        expect(roles.ink).toBe('rgb(15, 23, 42)')
+        expect(roles.plane).toBe('rgb(244, 244, 239)')
+        expect(roles.ink).toBe('rgb(33, 42, 37)')
         expect(roles.green).toBe('rgb(22, 163, 74)')
       } else {
-        expect(roles.plane).toBe('rgb(31, 33, 38)')
-        expect(roles.ink).toBe('rgb(246, 244, 240)')
+        expect(roles.plane).toBe('rgb(16, 24, 19)')
+        expect(roles.ink).toBe('rgb(241, 244, 239)')
         expect(roles.green).toBe('rgb(34, 197, 94)')
       }
       expect(roles.body, 'der Grund ist die Fläche des Modus').toBe(roles.plane)

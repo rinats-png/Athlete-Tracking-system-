@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import { BarChart3, CalendarRange, ClipboardList, Ellipsis, House, TrendingUp, User, Users, UsersRound } from 'lucide-react'
+import { CalendarRange, ChartNoAxesColumnIncreasing, ClipboardList, Ellipsis, House, Timer, TrendingUp, User, Users, UsersRound } from 'lucide-react'
 import { navPick, primeNavSound } from '@/lib/navSound'
 import { ActionOrb } from '@/components/signature/ActionOrb'
 import { cn } from '@/lib/utils'
@@ -51,13 +51,13 @@ export const NAV_ITEMS = [
   { key: 'athleteToday', icon: House, path: '/', alsoMatches: ['/uebersicht', '/checkin', '/woche'] },
   {
     key: 'athleteTest',
-    icon: ClipboardList,
+    icon: Timer,
     path: '/diagnostik',
     alsoMatches: ['/tests', '/sport', '/batterie', '/ergebnis', '/beobachtung', '/hrv-messung'],
   },
   {
     key: 'athletePerformance',
-    icon: BarChart3,
+    icon: ChartNoAxesColumnIncreasing,
     path: '/performance',
     alsoMatches: ['/verlauf', '/analyse', '/bericht', '/community', '/hinweise', '/einseiter'],
   },
@@ -215,13 +215,13 @@ export function BottomNav({
             <span
               aria-hidden
               className={cn(
-                'grid h-7 w-11 shrink-0 place-items-center rounded-pill transition-[background-color,color,box-shadow] duration-[var(--motion-fast)]',
-                isActive ? 'bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]' : 'text-ink-secondary',
+                'grid h-7 w-11 shrink-0 place-items-center transition-colors duration-[var(--motion-fast)]',
+                isActive ? 'text-accent-text' : 'text-ink-muted',
               )}
             >
-              <Icon size={20} strokeWidth={isActive ? 2.1 : 1.8} />
+              <Icon size={22} strokeWidth={isActive ? 2.2 : 1.8} />
             </span>
-            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-manual [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-semibold text-ink' : 'text-ink-secondary')}>
+            <span className={cn('max-w-full text-center text-[10px] leading-[1.1] hyphens-manual [overflow-wrap:anywhere] min-[390px]:text-[11px]', isActive ? 'font-semibold text-accent-text' : 'text-ink-muted')}>
               {t(`nav.short.${key}`)}
             </span>
           </button>
@@ -239,8 +239,8 @@ export function BottomNav({
           <span
             aria-hidden
             className={cn(
-              'grid size-11 place-items-center rounded-pill transition-[background-color,color,box-shadow] duration-[var(--motion-fast)]',
-              isActive ? 'bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]' : 'text-ink-secondary',
+              'grid size-11 place-items-center rounded-pill transition-colors duration-[var(--motion-fast)]',
+              isActive ? 'bg-accent-quiet text-accent-text' : 'text-ink-muted',
             )}
           >
             <Icon size={22} strokeWidth={isActive ? 2.1 : 1.8} />
@@ -256,9 +256,9 @@ export function BottomNav({
       aria-label={t('nav.primary')}
       style={visualInset > 0 ? { bottom: visualInset } : undefined}
       data-visual-inset={visualInset || undefined}
-      className={cn('no-print fixed inset-x-0 bottom-0 z-40 pb-[calc(env(safe-area-inset-bottom)+12px)] lg:hidden', labelled ? 'px-[max(8px,env(safe-area-inset-left))]' : 'px-[max(14px,env(safe-area-inset-left))]')}
+      className={cn('nav-glass no-print fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] lg:hidden', labelled ? 'px-[max(8px,env(safe-area-inset-left))]' : 'px-[max(14px,env(safe-area-inset-left))]')}
     >
-      <div data-testid="nav-dock" className={cn('nav-glass mx-auto flex h-[68px] max-w-md items-center rounded-pill', labelled ? 'px-1.5' : 'px-2')}>
+      <div data-testid="nav-dock" className={cn('mx-auto flex h-[68px] max-w-md items-center bg-surface', labelled ? 'px-1.5' : 'px-2')}>
         <ul className="flex w-full items-center">
           {items.slice(0, 2).map(slot)}
           <li className={cn('flex justify-center', labelled ? 'shrink-0 px-0.5' : 'flex-1')}>
