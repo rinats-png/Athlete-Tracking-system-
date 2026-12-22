@@ -1,7 +1,7 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { AppHeader } from '@/features/dashboard/AppHeader'
 import { BottomNav, dockItemsFor, dockKeyForPath, headerProfileFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { loadExtra } from '@/i18n'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useTranslation } from 'react-i18next'
@@ -50,7 +50,19 @@ const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/Quick
 export function AppShell() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+  /*
+   * Eine neue Seite beginnt oben. «Zurück» überlässt die Stelle dem Browser,
+   * ein Sprungziel (`#…`) der Zielseite; ein Wechsel nur der Adressangaben
+   * (`?q=`) ist keine neue Seite.
+   */
+  const navigation = useNavigationType()
+  const shownPath = useRef(pathname)
+  useLayoutEffect(() => {
+    if (shownPath.current === pathname) return
+    shownPath.current = pathname
+    if (navigation !== 'POP' && !hash) window.scrollTo(0, 0)
+  }, [pathname, hash, navigation])
   // Auf der Prüfseite ruht die Sitzungsaktualisierung (lokaler Messbetrieb, siehe client.ts).
   useEffect(() => {
     sitzungsaktualisierungAn(!lokalerMessbetrieb())
