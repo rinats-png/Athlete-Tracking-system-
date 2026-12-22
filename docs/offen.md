@@ -32,6 +32,19 @@ Behoben nach der zweiten Gegenprüfung: Einwilligung und Widerruf gehören dem K
 | «Alle Daten löschen» entfernt auch die Sicherungen anderer Konten auf diesem Gerät. «Abmelden und Gerät leeren» entfernt zudem einen Widerruf, den der Server noch nicht hat. Vorher warnen? | Betreiber |
 | Nach dem Leeren eines Geräts läuft der erste Abgleich erst nach dem Einstieg an. Ein Widerruf, dessen Räumen dabei abbrach, bleibt so lange im Konto offen | Entwicklung (nach der Echtprüfung) |
 
+## Stand 22.12., abends — Verschlüsselter Abgleich der Gesundheitsangaben (Zweig `cloud/p0-gesamt`)
+
+Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und kommt von keinem Gerät zurück; geschrieben wird nur, was noch so dasteht wie gelesen; die Geräteuhr entscheidet nur noch, wenn zwei Geräte denselben Eintrag geändert haben. Der letzte Widerruf je Kategorie bleibt nach einer neuen Einwilligung stehen. Aufbau: `docs/architecture.md` §5. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Fälle G1–G8 am echten Stack nachprüfen (`tests/real/gesundheit.real.ts`) | Echtprüfung |
+| Migration `20261222140000_health_entries_touch_insert.sql` einspielen? Beim Anlegen setzt dann der Server den Zeitpunkt. Die App setzt sie nicht voraus | Betreiber |
+| Eine ältere App-Fassung zeigt nach Widerruf und neuer Einwilligung weiter «widerrufen», bis sie aktualisiert ist; sie löscht deshalb nichts | Auslieferung |
+| Wird ein ganzer Athlet gelöscht, bleiben seine verschlüsselten Zeilen in `health_entries` stehen: der Auslöser `athlete_document_tombstone` leert nur die Zeitreihen. Braucht eine Migration | Betreiber |
+| Ein Gerät, das länger als 90 Tage ohne Netz war, bringt Gelöschtes zurück: so lange bleibt der Löschvermerk auf dem Server | Betreiber |
+| Freigaben an Trainer (`health_shares`) sind Abschriften. Ob sie nach Löschung und Widerruf nachgezogen werden, ist nicht geprüft | Entwicklung |
+
 ## Stand 22.12. — Abgleich: Bestand und Widerruf (Zweig `cloud/p0-bestand`)
 
 Behoben aus `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`: Nr. 3, 4, 7, 8, 9, 11 und die Adresslänge bei vielen Athleten (Echtprüfung 20c, 20d). Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.
@@ -200,7 +213,6 @@ Gebaut: serverseitige Revisionen, Zusammenführen je Datensatz, Gegenüberstellu
 | Migration `20261222100000_sync_revisions.sql` VOR der App einspielen; ohne sie gleicht die neue App nicht ab (sie schreibt dann nichts) | Betreiber |
 | Prüfung gegen eine echte Datenbank mit mehreren Geräten; die Prüffälle im Repo laufen gegen einen nachgebildeten Server | Prüfung |
 | Geräte mit einer älteren App rühren ein Dokument ab Bestand 51 nicht mehr an, bis sie aktualisiert sind | Auslieferung |
-| Verschlüsselte Gesundheitsschicht (`health_entries`) gleicht weiter nach Gerätezeit ab | eigener Auftrag |
 
 Nachgebessert nach der unabhängigen Gegenprüfung (Einwilligung im Team, Wechsel des Bestands, Zurückspielen, Obergrenzen, derselbe Tagebuchtag unter zwei Kennungen; Fälle in `tests/sync-besitz.spec.ts`, `tests/sync-merge.spec.ts` und `tests/sync-konflikte.spec.ts`). Nicht abgenommen — auch diese Fälle laufen gegen den nachgebildeten Server. Offen:
 

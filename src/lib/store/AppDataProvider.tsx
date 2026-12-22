@@ -71,6 +71,7 @@ import { hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
+import { changeHealth } from '@/domain/health'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
@@ -1391,11 +1392,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const current = aimed()
         // Der Zeitstempel wird HIER gesetzt, an der einen Stelle, durch die
         // jede Aenderung laeuft: der verschluesselte Abgleich braucht ihn fuer
-        // Einwilligungen und Einstellungen, die selbst keinen tragen.
+        // Einstellungen, die selbst keinen tragen.
         const at = new Date().toISOString()
         commitStore({
           ...current,
-          athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, health: { ...fn(a.health), updatedAt: at } } : a)),
+          athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, health: changeHealth(a.health, fn, at) } : a)),
         })
       },
       peakWeeks: store.athletes.find((a) => a.id === store.activeAthleteId)?.peakWeeks ?? [],

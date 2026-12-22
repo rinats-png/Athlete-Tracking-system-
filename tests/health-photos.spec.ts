@@ -130,7 +130,7 @@ test.describe('Was der Server von den Fotos sieht', () => {
     expect(records.find((r) => r.entryId === 'photo:p1')?.kind).toBe('photo')
 
     // Gelöschte Fotos: tests/sync-gesundheit.spec.ts.
-    expect(planHealthPush(records, '2026-08-15T00:00:00.000Z').map((r) => r.entryId)).toContain('photo:p1')
+    expect(planHealthPush(records, new Map()).map((r) => r.entryId)).toContain('photo:p1')
   })
 })
 

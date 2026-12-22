@@ -57,7 +57,8 @@ test('Abgleich: der Widerruf räumt auch auf dem anderen Gerät', () => {
 
 test('Eine spätere neue Einwilligung gilt wieder', () => {
   const again = withdrawn(person())
-  const later = { ...again, health: { ...grantConsent(again.health, 'lab', T(12)), labs: [lab('l2')] } }
+  // l2 ist nach der neuen Einwilligung erfasst, l9 davor (ein Gerät, das vom Widerruf noch nicht wusste).
+  const later = { ...again, health: { ...grantConsent(again.health, 'lab', T(12)), labs: [{ ...lab('l2'), createdAt: T(13) }, lab('l9')] } }
   const { athlete } = mergeHealth(withdrawn(person()), healthRecords(later).map((r) => ({ entryId: r.entryId, deleted: false, data: r.data })))
   expect(hasConsent(athlete.health, 'lab')).toBe(true)
   expect(athlete.health.labs.map((l) => l.id)).toEqual(['l2'])

@@ -33,7 +33,7 @@ export interface CategoryConsent {
 export function consentFor(health: StoredHealth, category: HealthCategory): CategoryConsent {
   const row = health.consents.find((c) => c.category === category)
   if (!row || row.grantedAt == null) return { category, state: 'missing', grantedAt: null, version: '' }
-  if (row.withdrawnAt != null) return { category, state: 'withdrawn', grantedAt: row.grantedAt, version: row.version }
+  if (isWithdrawn(row)) return { category, state: 'withdrawn', grantedAt: row.grantedAt, version: row.version }
   if (row.version !== HEALTH_CONSENT_VERSION) return { category, state: 'outdated', grantedAt: row.grantedAt, version: row.version }
   return { category, state: 'granted', grantedAt: row.grantedAt, version: row.version }
 }
@@ -47,11 +47,6 @@ export function allConsents(health: StoredHealth): CategoryConsent[] {
   return HEALTH_CATEGORIES.map((c) => consentFor(health, c))
 }
 
-export function grantConsent(health: StoredHealth, category: HealthCategory, at: string): StoredHealth {
-  const rest = health.consents.filter((c) => c.category !== category)
-  return { ...health, consents: [...rest, { category, grantedAt: at, withdrawnAt: null, version: HEALTH_CONSENT_VERSION }] }
-}
-
 /** Welche Liste zu welcher Kategorie gehört. Eine Stelle, damit der Widerruf nichts übersieht. */
 const LIST_OF: Record<HealthCategory, keyof StoredHealth> = {
   lab: 'labs',
@@ -62,27 +57,133 @@ const LIST_OF: Record<HealthCategory, keyof StoredHealth> = {
   photos: 'photos',
 }
 
+type HealthConsent = StoredHealth['consents'][number]
+type Captured = { id: string; createdAt: string; updatedAt: string }
+
+const listOf = (health: StoredHealth, category: HealthCategory) => health[LIST_OF[category]] as unknown as Captured[]
+const latest = (...times: (string | null | undefined)[]): string => times.reduce<string>((max, t) => (t && t > max ? t : max), '')
+/** Der nächste Zeitpunkt nach `t`. */
+const after = (t: string): string => new Date(Date.parse(t) + 1).toISOString()
+
+/**
+ * Ob eine Einwilligung widerrufen ist.
+ *
+ * Der letzte Widerruf bleibt stehen, auch nach einer neuen Einwilligung: nur
+ * so weiss ein anderes Gerät, was davor erfasst wurde und weg muss. Die neue
+ * gilt, wenn sie DANACH liegt; bei Gleichstand gilt der Widerruf. Das ist die
+ * eine Stelle dafür — `withdrawnAt != null` allein sagt es nicht.
+ */
+export const isWithdrawn = (c: HealthConsent): boolean => c.withdrawnAt != null && !(c.grantedAt != null && c.grantedAt > c.withdrawnAt)
+
+/** Eine neue Einwilligung liegt immer nach dem letzten Widerruf, auch wenn die Uhr des Geräts nachgeht. */
+export function grantConsent(health: StoredHealth, category: HealthCategory, at: string): StoredHealth {
+  const rest = health.consents.filter((c) => c.category !== category)
+  const withdrawnAt = health.consents.find((c) => c.category === category)?.withdrawnAt ?? null
+  const grantedAt = withdrawnAt ? latest(at, after(withdrawnAt)) : at
+  return { ...health, consents: [...rest, { category, grantedAt, withdrawnAt, version: HEALTH_CONSENT_VERSION }] }
+}
+
 /**
  * Widerruf: die Einwilligung wird als zurückgezogen vermerkt UND die Einträge
  * der Kategorie werden gelöscht — sofort, nicht später.
  *
  * Der Vermerk bleibt, die Daten nicht. Das ist der Unterschied zwischen
  * «wir wissen, dass du widerrufen hast» und «wir haben deine Blutwerte noch».
+ * Er liegt nie vor der Einwilligung und nie vor dem, was er löscht.
  */
 export function withdrawConsent(health: StoredHealth, category: HealthCategory, at: string): StoredHealth {
   const rest = health.consents.filter((c) => c.category !== category)
   const previous = health.consents.find((c) => c.category === category)
+  const withdrawnAt = latest(at, previous?.grantedAt, previous?.withdrawnAt, ...listOf(health, category).map((e) => e.createdAt))
   return {
     ...health,
-    consents: [...rest, { category, grantedAt: previous?.grantedAt ?? null, withdrawnAt: at, version: previous?.version ?? '' }],
+    consents: [...rest, { category, grantedAt: previous?.grantedAt ?? null, withdrawnAt, version: previous?.version ?? '' }],
     [LIST_OF[category]]: [],
   }
 }
 
+/** Ob ein Eintrag unter einen Widerruf fällt: erfasst bis dahin. Der Tag, für den er gilt, zählt nicht. */
+export function isWithdrawnEntry(health: StoredHealth, category: HealthCategory, createdAt: string | null): boolean {
+  const c = health.consents.find((x) => x.category === category)
+  return c?.withdrawnAt != null && (isWithdrawn(c) || (createdAt != null && createdAt <= c.withdrawnAt))
+}
+
+/** Die Gesundheitsschicht ohne das, was unter einen Widerruf fällt. Dasselbe Objekt, wenn nichts dabei ist. */
+export function withoutWithdrawn(health: StoredHealth): StoredHealth {
+  let next = health
+  for (const { category } of health.consents) {
+    const list = listOf(health, category)
+    const kept = list.filter((e) => !isWithdrawnEntry(health, category, e.createdAt))
+    if (kept.length < list.length) next = { ...next, [LIST_OF[category]]: kept }
+  }
+  return next
+}
+
+/** Nach einer neuen Einwilligung erfasst: auch mit nachgehender Uhr nach dem Widerruf. */
+function captured<T extends Captured>(health: StoredHealth, category: HealthCategory, entry: T): T {
+  const c = health.consents.find((x) => x.category === category)
+  return c?.withdrawnAt != null && !isWithdrawn(c) && entry.createdAt <= c.withdrawnAt ? { ...entry, createdAt: after(c.withdrawnAt) } : entry
+}
+
+/** Jede Änderung an der Gesundheitsschicht geht hier durch. */
+export function changeHealth(before: StoredHealth, fn: (health: StoredHealth) => StoredHealth, at: string): StoredHealth {
+  let next = fn(before)
+  for (const { category } of next.consents) {
+    if (listOf(next, category) === listOf(before, category)) continue
+    const known = new Set(listOf(before, category).map((e) => e.id))
+    next = { ...next, [LIST_OF[category]]: listOf(next, category).map((e) => (known.has(e.id) ? e : captured(next, category, e))) }
+  }
+  return { ...next, updatedAt: at }
+}
+
+/** Aus einer Sicherung geholt, die älter ist als der letzte Widerruf: das gilt als neu erfasst. `area`: die Liste im Bestand. */
+export function takenBack<T extends object>(health: StoredHealth, area: string, entry: T, at: string): T {
+  const category = HEALTH_CATEGORIES.find((c) => LIST_OF[c] === area)
+  const was = entry as unknown as Captured
+  if (!category || !isWithdrawnEntry(health, category, was.createdAt)) return entry
+  return captured(health, category, { ...was, createdAt: at, updatedAt: at }) as unknown as T
+}
+
 /** Listen, deren Einwilligung widerrufen ist: aus einer Sicherung kommt dorthin nichts zurück. */
 export function withdrawnLists(health: StoredHealth): ReadonlySet<string> {
-  return new Set(health.consents.filter((c) => c.withdrawnAt != null).map((c) => LIST_OF[c.category]))
+  return new Set(health.consents.filter(isWithdrawn).map((c) => LIST_OF[c.category]))
 }
+
+/**
+ * Zwei Stände derselben Einwilligungen. Je Kategorie zählen der letzte Widerruf
+ * und die letzte Einwilligung, von welchem Gerät auch immer; die Reihenfolge,
+ * in der zwei Geräte zusammenkommen, ist damit einerlei.
+ */
+export function mergeConsents(mine: HealthConsent[], theirs: HealthConsent[]): HealthConsent[] {
+  const out = new Map(mine.map((c) => [c.category, c]))
+  for (const c of theirs) {
+    const own = out.get(c.category)
+    if (!own) {
+      out.set(c.category, c)
+      continue
+    }
+    const [older, newer] = `${own.grantedAt ?? ''}|${own.version}` < `${c.grantedAt ?? ''}|${c.version}` ? [own, c] : [c, own]
+    out.set(c.category, { ...newer, withdrawnAt: latest(older.withdrawnAt, newer.withdrawnAt) || null })
+  }
+  return [...out.values()]
+}
+
+/**
+ * Ein Widerruf von hier, den der Server noch nicht kennt (`isNew`), hebt jede
+ * Einwilligung auf, die bei seinem Eintreffen dort steht — auch eine von einem
+ * Gerät, dessen Uhr vorgeht.
+ */
+export function deliverWithdrawals(mine: HealthConsent[], theirs: HealthConsent[], isNew: (c: HealthConsent) => boolean): HealthConsent[] {
+  return mine.map((c) => {
+    const there = theirs.find((x) => x.category === c.category)
+    return there && isWithdrawn(c) && isNew(c) ? { ...c, withdrawnAt: latest(c.withdrawnAt, there.grantedAt, there.withdrawnAt) } : c
+  })
+}
+
+const sameTime = (a: string | null, b: string | null) => (a ?? '') === (b ?? '')
+/** Ob zwei Stände dieselben Einwilligungen tragen, in welcher Reihenfolge auch immer. */
+export const sameConsents = (a: HealthConsent[], b: HealthConsent[]): boolean =>
+  a.length === b.length && a.every((c) => b.some((x) => x.category === c.category && x.version === c.version && sameTime(x.grantedAt, c.grantedAt) && sameTime(x.withdrawnAt, c.withdrawnAt)))
 
 /** Wie viele Einträge eine Kategorie trägt — für den Satz vor dem Widerruf. */
 export function entryCount(health: StoredHealth, category: HealthCategory): number {

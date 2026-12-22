@@ -4,17 +4,16 @@ import { storedUser } from './session'
 import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
-import { deletedEntries, healthRecords, mergeHealth, planHealthPush, type IncomingHealth } from '@/lib/health/sync'
+import { deletedEntries, healthRecords, isWithdrawnRecord, mergeHealth, metaOf, planHealthPush, restoredEntries, sameMeta, settleMeta, type HealthMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
-import type { StoredData } from '@/lib/store/localStore'
+import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 
 /**
  * Die Gesundheitsschicht über das Netz — verschlüsselt.
  *
- * DER ABLAUF IST DERSELBE wie bei den Zeitreihen: holen, einarbeiten,
- * schreiben, Grabsteine setzen. Der Unterschied steckt in zwei Zeilen: vor
- * dem Schreiben wird verschlüsselt, nach dem Holen entschlüsselt. Was der
- * Server sieht, ist eine Kennung, ein Zeitstempel und ein Block Chiffrat.
+ * DER ABLAUF: Einwilligungen klären, holen, einarbeiten, schreiben, Grabsteine
+ * setzen. Vor dem Schreiben wird verschlüsselt, nach dem Holen entschlüsselt.
+ * Was der Server sieht, ist eine Kennung, ein Zeitstempel und ein Block Chiffrat.
  *
  * DIE KENNUNG IST STUMM. Lokal heisst ein Datensatz `photo:3f2a…`; auf dem
  * Server steht dort der HMAC davon. Sonst verriete schon die Tabelle, dass
@@ -156,32 +155,38 @@ export async function dropHealthOnServer(): Promise<boolean> {
 }
 
 /**
- * Der letzte vollständige Lauf. `at`: die jüngste Zeile, die er auf dem Server
- * sah (dessen Uhr). `local` und `merged`: wann er begann und wann Fremdes
- * eingearbeitet war, nach der Uhr dieses Geräts — nur damit lassen sich eigene
- * Änderungen und Löschungen vergleichen. Eine Löschung, die der Lauf selbst
- * eingearbeitet hat, kennt der Server schon. Beide fehlen bei Ständen von vor
- * dem 22.12.2026.
+ * Was dieses Gerät vom Server weiss, je Athlet und Zeile — kein Zeitpunkt des
+ * letzten Laufs. Eine Zeile gilt als neu, wenn ihr `updated_at` ein anderes ist
+ * als das gemerkte; so fehlt auch keine, die in der Lücke zwischen Lesen und
+ * Merken kam, und die Uhr des Geräts spielt nicht mit. `updated_at` setzt der
+ * Server bei jeder Änderung selbst (`touch_updated_at`).
  */
-interface HealthRun {
-  at: string | null
-  local: string | null
-  merged: string | null
+interface KnownRow {
+  /** `updated_at` der Zeile. */
+  at: string
+  /** Welche Fassung des Eintrags darin steht: dessen `updatedAt`; `''`: gelöscht. */
+  mine: string
 }
+interface Known {
+  meta: ServerMeta | null
+  rows: Record<string, KnownRow>
+}
+type HealthRun = Record<string, Known>
 
+/** Ein Stand von vor dieser Fassung (`{ at, local, merged }`) sagt nichts über einzelne Zeilen: er gilt als keiner. */
 function readHealthRun(): HealthRun {
   try {
-    const run = JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null') as Partial<HealthRun> | null
-    return { at: run?.at ?? null, local: run?.local ?? null, merged: run?.merged ?? null }
+    const run = JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null') as { athletes?: HealthRun } | null
+    return run?.athletes ?? {}
   } catch {
-    return { at: null, local: null, merged: null }
+    return {}
   }
 }
 
 function writeHealthRun(run: HealthRun | null): void {
   try {
     if (run == null) localStorage.removeItem(STATE_KEY)
-    else localStorage.setItem(STATE_KEY, JSON.stringify(run))
+    else localStorage.setItem(STATE_KEY, JSON.stringify({ athletes: run }))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
@@ -193,7 +198,10 @@ export interface HealthSyncReport {
   pulled: number
   /** Zeilen, die sich nicht entschlüsseln liessen — fremder Schlüssel oder beschädigt. */
   unreadable: number
-  /** `other_account`: der Bestand auf diesem Gerät gehört zu einem anderen Konto — wie beim Abgleich (`sync.ts`). */
+  /**
+   * `other_account`: der Bestand auf diesem Gerät gehört zu einem anderen Konto — wie beim Abgleich (`sync.ts`).
+   * `locked`: am Konto gilt inzwischen ein anderer Schlüssel oder keiner.
+   */
   reason: null | 'unavailable' | 'not_signed_in' | 'locked' | 'failed' | 'other_account'
 }
 
@@ -203,28 +211,43 @@ const fail = (reason: HealthSyncReport['reason']): HealthSyncReport => ({ ok: fa
 interface Head {
   athlete_id: string
   entry_id: string
-  device_id: string
   updated_at: string
   deleted_at: string | null
+}
+/** Eine lebende Zeile, geöffnet. */
+interface Opened {
+  id: string
+  at: string
+  entryId: string
+  data: unknown
 }
 
 const HEADS = 1000
 /** Mit Inhalt: ein Foto kann 256 kB gross sein. */
 const PAYLOADS = 20
+/** So oft beginnt ein Lauf von vorn, wenn ihm ein anderes Gerät dazwischenschreibt. */
+const PASSES = 6
 
 /**
- * Einmal abgleichen — holen, einarbeiten, schreiben.
+ * Einmal abgleichen.
  *
- * Reihenfolge wie beim Dokument: erst holen. Wer auf einem zweiten Gerät
- * einen Befund eingetragen hat, soll ihn sehen, bevor sein eigener Stand
- * hochgeht.
+ * ZWEI GERÄTE ZUGLEICH sind der Normalfall, nicht die Ausnahme. Darum schreibt
+ * ein Lauf eine Zeile nur, wenn sie noch so dasteht, wie er sie gelesen hat;
+ * sonst liest er neu und führt wieder zusammen. Geht das nach `PASSES`
+ * Durchgängen nicht auf, meldet er einen Fehler, statt still aufzuhören.
  *
- * Was hier gelöscht wurde, gilt, bis der Server es weiss: bis dahin holt keine
- * Zeile den Eintrag zurück, auch keine, die ein anderes Gerät inzwischen
- * geändert hat. Danach heisst eine neue Zeile, dass ihn jemand zurückgeholt hat.
+ * DIE EINWILLIGUNG ZUERST: ein Widerruf steht auf dem Server, bevor dieses
+ * Gerät die Zeilen liest, die er räumt; und wer Einträge geschrieben hat, sieht
+ * danach nach, ob inzwischen ein Widerruf kam. Eines von beiden trifft immer.
+ *
+ * GELÖSCHTES gilt, bis der Server es weiss: bis dahin holt keine Zeile den
+ * Eintrag zurück, auch keine, die ein anderes Gerät inzwischen geändert hat.
+ * Danach heisst eine lebende Zeile, dass ihn jemand zurückgeholt hat.
+ *
+ * `read` gibt den Bestand, wie er gerade ist: der Mensch arbeitet weiter,
+ * während der Lauf auf das Netz wartet.
  */
-export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge: (athleteId: string, incoming: IncomingHealth[]) => number): Promise<HealthSyncReport> {
-  const started = new Date().toISOString()
+export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, onMerge: (athleteId: string, incoming: IncomingHealth[]) => number): Promise<HealthSyncReport> {
   if (!isSupabaseConfigured()) return fail('unavailable')
   const supabase = await getSupabase()
   if (!supabase) return fail('unavailable')
@@ -232,103 +255,331 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const uid = auth.user?.id
   if (!uid) return fail('not_signed_in')
   if (storeIsForeign()) return fail('other_account')
+  // Auf einem anderen Gerät neu angelegt oder gelöscht: mit dem alten Schlüssel Geschriebenes könnte niemand mehr lesen.
+  const { data: acc } = await supabase.from('accounts').select('health_verifier').eq('id', uid).maybeSingle()
+  if (acc && !(typeof acc.health_verifier === 'string' && (await checkVerifier(key, acc.health_verifier)))) return fail('locked')
   claimStore(uid)
   // Abgemeldet oder alles gelöscht, während der Lauf wartet: dann rührt er nichts mehr an.
   const epoch = readEpoch() ?? renewEpoch()
   const holds = () => readEpoch() === epoch && storedUser()?.id === uid
 
-  const last = readHealthRun()
   const device = deviceId()
-  let pushed = 0
-  let pulled = 0
-  let unreadable = 0
-  const stop = (): HealthSyncReport => ({ ok: false, pushed, pulled, unreadable, reason: 'failed' })
+  const known = readHealthRun()
+  const metaId = await opaqueId(key, 'meta')
+  if (!metaId) return fail('failed')
+  const report = { pushed: 0, pulled: 0 }
+  const unreadable = new Set<string>()
 
-  // --- 1. Holen -------------------------------------------------------------
-  // Erst alle Zeilen ohne Inhalt: der Server gibt auf einmal nur einen Teil
-  // heraus, und fürs Löschen zählen auch die alten.
-  const heads: Head[] = []
-  for (;;) {
-    const { data, error } = await supabase.from('health_entries').select('athlete_id, entry_id, device_id, updated_at, deleted_at').eq('owner_id', uid).order('athlete_id').order('entry_id').range(heads.length, heads.length + HEADS - 1)
-    if (error || !data) return fail('failed')
-    if (data.length === 0) break
-    heads.push(...(data as Head[]))
+  const table = () => supabase.from('health_entries')
+  const athlete = (id: string) => read().athletes.find((a) => a.id === id)
+  const seal = (entryId: string, data: unknown) => encryptJson(key, { e: entryId, d: data })
+  const save = () => holds() && writeHealthRun(known)
+
+  /** Eine Zeile schreiben, wenn sie noch so dasteht wie gelesen. Gibt ihr neues `updated_at`; `null`: jemand war schneller. */
+  const rewrite = async (athleteId: string, id: string, seen: string, change: { payload?: string; deleted_at?: null }): Promise<string | null | 'failed'> => {
+    if (!holds()) return 'failed'
+    const { data, error } = await table().update({ ...change, device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id).eq('updated_at', seen).select('updated_at')
+    return error || !data ? 'failed' : data[0] ? String(data[0].updated_at) : null
   }
-  const table: HealthTable = {
-    liveIds: async (athleteId) => heads.filter((h) => h.athlete_id === athleteId && !h.deleted_at).map((h) => h.entry_id),
-    payloads: async (athleteId, ids) => {
-      const { data, error } = await supabase.from('health_entries').select('entry_id, payload').eq('owner_id', uid).eq('athlete_id', athleteId).in('entry_id', ids)
-      return error || !data ? null : data.map((r) => ({ id: String(r.entry_id), payload: String(r.payload) }))
-    },
-    bury: async (athleteId, id, payload) => {
-      if (!holds()) return false
-      const { error } = await supabase.from('health_entries').update({ payload, deleted_at: new Date().toISOString(), device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id)
-      return !error
-    },
+  /** Zeilen anlegen, die es noch nicht gibt. Zurück kommt, welche es wurden. */
+  const insert = async (athleteId: string, rows: { entry_id: string; payload: string }[]): Promise<Map<string, string> | null> => {
+    if (!holds()) return null
+    const { data, error } = await table()
+      .upsert(rows.map((row) => ({ owner_id: uid, athlete_id: athleteId, ...row, device_id: device, deleted_at: null })), { onConflict: 'owner_id,athlete_id,entry_id', ignoreDuplicates: true })
+      .select('entry_id, updated_at')
+    return error || !data ? null : new Map(data.map((row) => [String(row.entry_id), String(row.updated_at)]))
+  }
+  const open = async (athleteId: string, ids: string[]) => {
+    const { data, error } = await table().select('entry_id, payload, updated_at, deleted_at').eq('owner_id', uid).eq('athlete_id', athleteId).in('entry_id', ids)
+    return error || !data ? null : data.map((row) => ({ id: String(row.entry_id), payload: String(row.payload), at: String(row.updated_at), deleted: row.deleted_at != null }))
+  }
+  /** Alle Zeilen des Kontos ohne Inhalt, seitenweise: der Server gibt auf einmal nur einen Teil heraus. */
+  const allHeads = async (): Promise<Map<string, Map<string, Head>> | null> => {
+    const out = new Map<string, Map<string, Head>>()
+    for (let n = 0; ; ) {
+      const { data, error } = await table().select('athlete_id, entry_id, updated_at, deleted_at').eq('owner_id', uid).order('athlete_id').order('entry_id').range(n, n + HEADS - 1)
+      if (error || !data) return null
+      if (data.length === 0) return out
+      n += data.length
+      for (const head of data as Head[]) out.set(head.athlete_id, (out.get(head.athlete_id) ?? new Map<string, Head>()).set(head.entry_id, head))
+    }
   }
 
-  // --- 2. Entschlüsseln und einarbeiten ------------------------------------
-  // Ein Gerät ohne Stand kennt auch seine eigenen Zeilen nicht mehr.
-  const news = new Map<string, Head[]>()
-  for (const h of heads) if (last.at == null || (h.updated_at > last.at && h.device_id !== device)) news.set(h.athlete_id, [...(news.get(h.athlete_id) ?? []), h])
-  const byAthlete = new Map<string, IncomingHealth[]>()
-  for (const [athleteId, rows] of news) {
-    const athlete = store.athletes.find((a) => a.id === athleteId)
-    const deleted = athlete ? deletedEntries(athlete) : new Map<string, string>()
-    const byId = new Map(rows.map((h) => [h.entry_id, h]))
-    const incoming: IncomingHealth[] = []
-    for (let i = 0; i < rows.length; i += PAYLOADS) {
-      const payloads = await table.payloads(athleteId, rows.slice(i, i + PAYLOADS).map((h) => h.entry_id))
-      if (!payloads) return stop()
-      for (const { id, payload } of payloads) {
-        const row = byId.get(id)!
-        const envelope = (await decryptJson(key, payload)) as { e?: unknown; d?: unknown } | null
-        if (!envelope || typeof envelope.e !== 'string') {
-          // Ein fremder Schlüssel oder ein beschädigter Block. Nicht abbrechen:
-          // die übrigen Zeilen sind davon unberührt, und der Bildschirm nennt
-          // die Zahl, statt sie zu verschweigen.
-          unreadable += 1
-          continue
+  /** Ob der Bestand das Eingearbeitete angenommen hat. Sonst (kein Platz, inzwischen fremd) ginge gleich der alte Stand hinaus. */
+  const arrived = (athleteId: string, expected: StoredAthlete): boolean => {
+    const now = athlete(athleteId)
+    if (!now || !sameMeta(now.health, expected.health)) return false
+    const versions = new Map(healthRecords(now).map((record) => [record.entryId, record.updatedAt]))
+    const wanted = healthRecords(expected).filter((record) => record.kind !== 'meta')
+    return versions.size === wanted.length + 1 && wanted.every((record) => versions.get(record.entryId) === record.updatedAt)
+  }
+
+  type Step = 'ok' | 'again' | 'failed'
+
+  /** Einwilligungen und Einstellungen eines Athleten: überall derselbe Stand, bevor ein Eintrag gelesen oder geschrieben wird. */
+  const settle = async (athleteId: string, head: Head | undefined): Promise<Step> => {
+    const was = known[athleteId]?.meta ?? null
+    let theirs: ServerMeta | null = head && was?.at === head.updated_at ? was : null
+    let seen = head?.updated_at ?? null
+    if (head && !theirs) {
+      const rows = await open(athleteId, [metaId])
+      if (!rows) return 'failed'
+      if (!rows[0]) return 'again'
+      seen = rows[0].at
+      const envelope = (await decryptJson(key, rows[0].payload)) as { d?: unknown } | null
+      const meta = metaOf(envelope?.d)
+      if (meta) theirs = { ...meta, at: seen }
+      // Beschädigt: was hier steht, ersetzt es.
+      else unreadable.add(`${athleteId}/${metaId}`)
+    }
+    let mine = athlete(athleteId)
+    if (!mine) return 'ok'
+    let next: HealthMeta = { consents: mine.health.consents, trainingKcalPerDay: mine.health.trainingKcalPerDay }
+    let moved = false
+    if (theirs && seen) {
+      let settled = settleMeta(mine.health, was, theirs)
+      if (settled.doubt) {
+        // Wie weit die Uhr hier vorgeht, sagt die Zeile selbst: sie wird ohne Änderung neu geschrieben. Die Laufzeit
+        // der Antwort zählt als Vorsprung, also gegen die Einwilligung.
+        const since = Date.parse(seen)
+        const now = await rewrite(athleteId, metaId, seen, {})
+        if (now === 'failed') return now
+        if (now === null) return 'again'
+        const lead = Date.now() - Date.parse(now)
+        seen = now
+        mine = athlete(athleteId)
+        if (!mine) return 'again'
+        settled = settleMeta(mine.health, was, theirs, (grantedAt) => {
+          const at = Date.parse(grantedAt) - lead
+          return at > since && at <= Date.parse(now)
+        })
+      }
+      next = settled.meta
+      if (!holds()) return 'failed'
+      const incoming: IncomingHealth[] = [{ entryId: 'meta', deleted: false, data: next }]
+      const expected = mergeHealth(mine, incoming)
+      if (expected.changed > 0) {
+        report.pulled += onMerge(athleteId, incoming)
+        if (!arrived(athleteId, expected.athlete)) return 'failed'
+        moved = true
+        // Was dabei ging, hat hier niemand gelöscht: ein Widerruf hat es geräumt. Die Marke dafür ist keine Löschung,
+        // die der Server noch erfahren müsste — sonst träfe sie, was nach neuer Einwilligung dort steht.
+        const left = new Set(healthRecords(expected.athlete).map((record) => record.entryId))
+        const rows = { ...known[athleteId]?.rows }
+        for (const { entryId } of healthRecords(mine)) {
+          const id = left.has(entryId) ? null : await opaqueId(key, entryId)
+          if (id) rows[id] = { at: rows[id]?.at ?? '', mine: '' }
         }
-        const gone = deleted.get(envelope.e)
-        // Ohne Stand entscheidet der Zeitpunkt der Zeile; im Zweifel bleibt der Eintrag.
-        if (gone && !row.deleted_at && gone > (last.merged ?? row.updated_at)) continue
-        incoming.push({ entryId: envelope.e, deleted: Boolean(row.deleted_at), data: row.deleted_at ? null : envelope.d })
+        known[athleteId] = { meta: was, rows }
+        save()
       }
     }
-    byAthlete.set(athleteId, incoming)
-  }
-  if (!holds()) return fail('failed')
-  for (const [athleteId, incoming] of byAthlete) pulled += onMerge(athleteId, incoming)
-  const merged = new Date().toISOString()
-
-  // --- 3. Schreiben ---------------------------------------------------------
-  for (const athlete of store.athletes) {
-    const own = mergeHealth(athlete, byAthlete.get(athlete.id) ?? []).athlete
-    const batch: { owner_id: string; athlete_id: string; entry_id: string; payload: string; device_id: string; deleted_at: null }[] = []
-    for (const record of planHealthPush(healthRecords(own), last.local ?? last.at)) {
-      const entryId = await opaqueId(key, record.entryId)
-      const payload = await encryptJson(key, { e: record.entryId, d: record.data })
-      if (!entryId || !payload) return stop()
-      batch.push({ owner_id: uid, athlete_id: athlete.id, entry_id: entryId, payload, device_id: device, deleted_at: null })
+    if (!theirs || !sameMeta(next, theirs)) {
+      const payload = await seal('meta', next)
+      if (!payload) return 'failed'
+      const at = seen ? await rewrite(athleteId, metaId, seen, { payload, deleted_at: null }) : ((await insert(athleteId, [{ entry_id: metaId, payload }])) ?? 'failed')
+      if (at === 'failed') return at
+      const written = typeof at === 'string' ? at : at?.get(metaId)
+      if (!written) return 'again'
+      seen = written
+      report.pushed += 1
+      moved = true
     }
-    for (let i = 0; i < batch.length; i += 100) {
-      if (!holds()) return stop()
-      const { error } = await supabase.from('health_entries').upsert(batch.slice(i, i + 100), { onConflict: 'owner_id,athlete_id,entry_id' })
-      if (error) return stop()
-      pushed += Math.min(100, batch.length - i)
-    }
-
-    // --- 4. Widerruf und Löschungen -----------------------------------------
-    const buried = await purgeWithdrawn(own, key, table)
-    if (buried == null) return stop()
-    pushed += buried
+    known[athleteId] = { rows: known[athleteId]?.rows ?? {}, meta: { ...next, at: seen! } }
+    save()
+    return moved ? 'again' : 'ok'
   }
 
-  // Nur bis zu dem, was dieser Lauf gesehen hat: was ein anderes Gerät
-  // währenddessen schrieb, kommt beim nächsten Mal.
-  const at = heads.reduce<string | null>((max, h) => (max == null || h.updated_at > max ? h.updated_at : max), last.at)
-  if (holds()) writeHealthRun({ at, local: started, merged })
+  /** Die Einträge eines Athleten. `wrote`: hier wurde etwas geschrieben, das ein Widerruf von anderswo treffen könnte. */
+  const exchange = async (athleteId: string, heads: Map<string, Head>): Promise<Step | 'wrote'> => {
+    const last = known[athleteId]?.rows ?? {}
+    const ids = new Map<string, string>()
+    const idOf = async (entryId: string) => {
+      const id = ids.get(entryId) ?? (await opaqueId(key, entryId))
+      if (id) ids.set(entryId, id)
+      return id
+    }
+    const before = athlete(athleteId)
+    if (!before) return 'ok'
+    const here = new Map<string, string>()
+    for (const { entryId } of healthRecords(before)) {
+      const id = await idOf(entryId)
+      if (!id) return 'failed'
+      here.set(id, entryId)
+    }
 
-  return { ok: true, pushed, pulled, unreadable, reason: null }
+    // --- Holen: was neu ist oder hier fehlt. Eine gelöschte Zeile braucht dafür nicht geöffnet zu werden. ---
+    /** Welche Fassung jede Zeile auf dem Server trägt. */
+    const there = new Map<string, KnownRow>()
+    const buried: { entryId: string; at: string }[] = []
+    const wanted: string[] = []
+    const noteBuried = (id: string, at: string) => {
+      there.set(id, { at, mine: '' })
+      if (last[id]?.at !== at && here.has(id)) buried.push({ entryId: here.get(id)!, at })
+    }
+    for (const [id, head] of heads) {
+      if (id === metaId) continue
+      if (head.deleted_at) noteBuried(id, head.updated_at)
+      else if (last[id]?.at === head.updated_at && here.has(id)) there.set(id, last[id])
+      else wanted.push(id)
+    }
+    const opened: Opened[] = []
+    for (let i = 0; i < wanted.length; i += PAYLOADS) {
+      const rows = await open(athleteId, wanted.slice(i, i + PAYLOADS))
+      if (!rows) return 'failed'
+      for (const { id, payload, at, deleted } of rows) {
+        if (deleted) {
+          noteBuried(id, at)
+          continue
+        }
+        const envelope = (await decryptJson(key, payload)) as { e?: unknown; d?: unknown } | null
+        // Ein fremder Schlüssel oder ein beschädigter Block. Nicht abbrechen: die übrigen Zeilen sind davon unberührt,
+        // und der Bildschirm nennt die Zahl, statt sie zu verschweigen.
+        if (!envelope || typeof envelope.e !== 'string') {
+          unreadable.add(`${athleteId}/${id}`)
+          there.set(id, { at, mine: '?' })
+          continue
+        }
+        opened.push({ id, at, entryId: envelope.e, data: envelope.d })
+        there.set(id, { at, mine: String((envelope.d as { updatedAt?: unknown } | null)?.updatedAt ?? '?') })
+      }
+    }
+
+    // --- Einarbeiten: ab hier ohne Warten, gegen den Bestand, wie er jetzt ist. ---
+    const now = athlete(athleteId)
+    if (!now) return 'ok'
+    if (!holds()) return 'failed'
+    const marks = deletedEntries(now)
+    const back = restoredEntries(now)
+    const local = new Map(healthRecords(now).map((record) => [record.entryId, record.updatedAt]))
+    const incoming: IncomingHealth[] = []
+    // Gelöscht dort, und hier danach ausdrücklich zurückgeholt: dann gilt das.
+    for (const { entryId, at } of buried) if (!((back.get(entryId) ?? '') > at)) incoming.push({ entryId, deleted: true, data: null })
+    for (const { id, at, entryId, data } of opened) {
+      const gone = marks.get(entryId)
+      // Ohne Stand entscheidet der Zeitpunkt der Zeile; im Zweifel bleibt der Eintrag.
+      if (gone && (last[id] ? last[id].mine !== '' : gone > at)) continue
+      incoming.push({ entryId, deleted: false, data, wins: last[id] != null && last[id].mine === local.get(entryId) })
+    }
+    const expected = mergeHealth(now, incoming)
+    if (expected.changed > 0) {
+      report.pulled += onMerge(athleteId, incoming)
+      if (!arrived(athleteId, expected.athlete)) return 'failed'
+    }
+
+    // --- Schreiben: was der Server nicht so hat wie dieses Gerät. ---
+    const own = athlete(athleteId)
+    if (!own) return 'ok'
+    const versions = new Map<string, string>()
+    const records = healthRecords(own).filter((record) => record.kind !== 'meta' && !isWithdrawnRecord(own.health, record.entryId, record.data))
+    for (const { entryId } of records) {
+      const id = await idOf(entryId)
+      if (!id) return 'failed'
+      if (there.has(id)) versions.set(entryId, there.get(id)!.mine)
+    }
+    let again = false
+    let wrote = 0
+    const fresh: HealthRecord[] = []
+    for (const record of planHealthPush(records, versions)) {
+      const id = ids.get(record.entryId)!
+      const row = there.get(id)
+      if (!row) {
+        fresh.push(record)
+        continue
+      }
+      const payload = await seal(record.entryId, record.data)
+      if (!payload) return 'failed'
+      const at = await rewrite(athleteId, id, row.at, { payload, deleted_at: null })
+      if (at === 'failed') return at
+      if (at === null) again = true
+      else {
+        there.set(id, { at, mine: record.updatedAt ?? '?' })
+        wrote += 1
+      }
+    }
+    for (let i = 0; i < fresh.length; i += 100) {
+      const rows: { entry_id: string; payload: string }[] = []
+      for (const record of fresh.slice(i, i + 100)) {
+        const payload = await seal(record.entryId, record.data)
+        if (!payload) return 'failed'
+        rows.push({ entry_id: ids.get(record.entryId)!, payload })
+      }
+      const made = await insert(athleteId, rows)
+      if (!made) return 'failed'
+      if (made.size < rows.length) again = true
+      for (const record of fresh.slice(i, i + 100)) {
+        const at = made.get(ids.get(record.entryId)!)
+        if (at) there.set(ids.get(record.entryId)!, { at, mine: record.updatedAt ?? '?' })
+      }
+      wrote += made.size
+    }
+    report.pushed += wrote
+
+    // --- Widerruf und Löschungen: auf dem Server bleibt kein Inhalt. ---
+    const rows: HealthTable = {
+      liveIds: async () => [...there].filter(([, row]) => row.mine !== '').map(([id]) => id),
+      payloads: open,
+      bury: async (_, id, payload) => {
+        if (!holds()) return false
+        const { data, error } = await table().update({ payload, deleted_at: new Date().toISOString(), device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id).select('updated_at')
+        if (error || !data) return false
+        if (data[0]) there.set(id, { at: String(data[0].updated_at), mine: '' })
+        return true
+      },
+    }
+    const swept = await purgeWithdrawn(athlete(athleteId) ?? own, key, rows)
+    if (swept == null) return 'failed'
+    report.pushed += swept
+
+    // Gemerkt wird, was hier und dort gleich steht oder dort gelöscht ist. Alles andere liest der nächste Lauf wieder.
+    const kept = new Set(ids.values())
+    known[athleteId] = { ...known[athleteId], rows: Object.fromEntries([...there].filter(([id, row]) => row.mine === '' || kept.has(id))) }
+    save()
+    return again ? 'again' : wrote > 0 ? 'wrote' : 'ok'
+  }
+
+  /** Ob die Einwilligungen noch so stehen, wie dieser Lauf sie kennt: dort für die Athleten, deren Einträge er schrieb, und hier. */
+  const unchanged = async (athletes: string[], written: string[]): Promise<boolean | null> => {
+    for (let i = 0; i < written.length; i += 100) {
+      const some = written.slice(i, i + 100)
+      const { data, error } = await table().select('athlete_id, updated_at').eq('owner_id', uid).eq('entry_id', metaId).in('athlete_id', some)
+      if (error || !data) return null
+      if (some.some((id) => !data.some((row) => row.athlete_id === id && String(row.updated_at) === known[id].meta?.at))) return false
+    }
+    return athletes.every((id) => {
+      const [a, meta] = [athlete(id), known[id]?.meta]
+      return !a || (meta != null && sameMeta(a.health, meta))
+    })
+  }
+
+  const run = async (): Promise<Step> => {
+    const heads = await allHeads()
+    if (!heads) return 'failed'
+    const athletes = read().athletes.map((a) => a.id)
+    let again = false
+    for (const id of athletes) {
+      const step = await settle(id, heads.get(id)?.get(metaId))
+      if (step === 'failed') return step
+      again ||= step === 'again'
+    }
+    // Nach einer Änderung an den Einwilligungen gelten die gelesenen Zeilen nicht mehr.
+    if (again) return 'again'
+    const written: string[] = []
+    for (const id of athletes) {
+      const step = await exchange(id, heads.get(id) ?? new Map())
+      if (step === 'failed') return step
+      again ||= step === 'again'
+      if (step === 'wrote') written.push(id)
+    }
+    if (again) return 'again'
+    const calm = await unchanged(athletes, written)
+    return calm == null ? 'failed' : calm ? 'ok' : 'again'
+  }
+
+  for (let i = 0; i < PASSES; i++) {
+    const step = await run()
+    if (step === 'failed') break
+    if (step === 'ok') return { ok: true, ...report, unreadable: unreadable.size, reason: null }
+  }
+  return { ok: false, ...report, unreadable: unreadable.size, reason: 'failed' }
 }

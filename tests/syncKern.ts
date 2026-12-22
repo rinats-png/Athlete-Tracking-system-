@@ -226,7 +226,7 @@ export class Geraet {
 
   /** Der verschlüsselte Abgleich der Gesundheitsschicht, wie ihn das Gesundheitsprofil auslöst. */
   syncHealth(key: HealthKeys) {
-    return this.k.syncHealthOnce(this.data, key, (id, incoming) => {
+    return this.k.syncHealthOnce(() => this.data, key, (id, incoming) => {
       let changed = 0
       this.act((d) => ({ ...d, athletes: d.athletes.map((a) => {
         if (a.id !== id) return a
