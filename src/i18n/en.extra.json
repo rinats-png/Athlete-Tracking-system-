@@ -4660,15 +4660,16 @@
         "reverse_pyramid": "Reverse pyramid"
       },
       "about": {
-        "gvt_10x10": "Ten sets at the same load, 90 s rest. Log what you manage.",
-        "volume_5x10": "Five sets at the same load, 90 s rest.",
+        "gvt_10x10": "Ten sets of ten at the same load, 90 s rest. In two small studies, ten sets brought no more than five.",
+        "volume_5x10": "Five sets of ten at the same load, 90 s rest. This is how the comparison group trained in two small studies.",
         "cluster": "Three blocks of 3 × 2, 20 s rest within the block, then the full rest.",
         "rest_pause": "One set, 20 s rest, continue at the same load, once more. You enter the reps.",
         "drop_sets": "One set, then lighter without rest. The load is a suggestion, adjust it.",
         "pyramid": "12, 10, 8 reps. You set the load for each set.",
         "reverse_pyramid": "8, 10, 12 reps. You set the load for each set."
       },
-      "own": "Rest and set layout are our starting point, everything can be changed."
+      "own": "Rest and set layout are our starting point, everything can be changed.",
+      "ownPlain": "Everything can be changed."
     }
   },
   "fit": {
@@ -5173,7 +5174,6 @@
         "ladder": "One exercise, the reps go up and back down.",
         "box_bursts": "Five seconds of fast punches on the bag, fifteen seconds easy.",
         "kick_bursts": "Six seconds of kicks, ten seconds rest. The study started with three blocks.",
-        "rules": "Bout time from the rules ({{name}}).",
         "own": "Neutral default. Set rounds, bout time and rest to match your rule book.",
         "run_station": "Alternate a run and one station, one tap per section. The walk between counts towards the next section. Our own version, not comparable to a race.",
         "boxing_olympic": "Bout time from the rules ({{name}}) for Elite and U19. U17 boxes 2 minutes.",
@@ -5182,9 +5182,9 @@
         "boxing": "Twelve rounds of three minutes with one minute of rest between.",
         "mma": "Three rounds of five minutes with one minute of rest between.",
         "grappling": "Five rounds of six minutes with one minute of rest between.",
-        "tabata": "Eight rounds of 20 seconds of work and 10 seconds of rest. The 1997 study used six to seven rounds on a bike."
+        "tabata": "Eight rounds of 20 seconds of work and 10 seconds of rest. The 1996 training study used seven to eight very hard rounds on a bike.",
+        "kickboxing": "Bout time from the rules ({{name}}) for the ring. On the mat, shorter times apply depending on age and tournament."
       },
-      "source": "Source: {{name}} · not yet reviewed by an expert",
       "cap": "At most (sec)",
       "blocks": "Blocks",
       "roundsPerBlock": "Rounds per block",
@@ -5242,7 +5242,8 @@
       },
       "tapRun": "Run done",
       "runMetres": "Run distance per round (m)",
-      "unreviewed": "Not yet reviewed by an expert."
+      "openWork": "Work ends with a tap (sprint)",
+      "sprintMetres": "Distance per sprint (m)"
     },
     "punch": {
       "enable": "Count punches (microphone, preview)",
@@ -7403,6 +7404,47 @@
       "minor": "KYDON rule, not scientifically reviewed: Under 18, or without a date of birth in the profile, KYDON shows no energy expenditure. Children and teenagers are still growing; discuss questions about eating with your parents and a doctor.",
       "observedRule": "KYDON rule, not scientifically reviewed: A rough estimate using 7,700 kcal per kg of weight change. Water, low body fat or missing meals can shift it considerably.",
       "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
+    }
+  },
+  "method": {
+    "class": {
+      "proven": "Scientifically supported",
+      "studied": "Scientifically studied",
+      "practice": "Practice-based training method",
+      "configurable": "Freely configurable",
+      "experimental": "Experimental / not expert-reviewed"
+    },
+    "criterion": {
+      "proven": "A review or several controlled studies support the effect for a named group. The format here matches what was studied.",
+      "studied": "This format appears in at least one study we read. That says nothing about whether it works.",
+      "practice": "A method from sport, a rule book or our own compilation. This does not say that it works.",
+      "configurable": "A neutral tool with starting values. The app prescribes no method, you set everything yourself.",
+      "experimental": "A study-based template not reviewed by experts. It can only be newly selected in the preview."
+    },
+    "origin": {
+      "study": "from the source",
+      "partly": "partly from the source, the rest is our starting value",
+      "rules": "from the rule book",
+      "start": "our starting value",
+      "none": "no numbers given",
+      "planned": "from your session"
+    },
+    "originLabel": "Where the numbers come from: {{origin}}",
+    "source": "Source: {{name}}",
+    "background": "Background only: {{name}}",
+    "noSource": "No source on file.",
+    "unreviewed": "Not yet reviewed by an expert.",
+    "forTemplate": "The classification applies to the template, not to values you change.",
+    "allClasses": "All five classes",
+    "pair": {
+      "superset": {
+        "name": "Superset",
+        "about": "Two exercises in alternation, the rest comes after the pair."
+      },
+      "contrast": {
+        "name": "Contrast",
+        "about": "First a heavy, then a fast exercise, in alternation. You choose load and rest."
+      }
     }
   }
 }

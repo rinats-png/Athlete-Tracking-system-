@@ -9,7 +9,8 @@ import { safeBack } from '@/domain/sessionStart'
 import { clockPrefill, clockRoundsDone, type ClockLog } from '@/domain/clockResult'
 import { resultFields, totalReps, type WorkoutResult } from '@/domain/workoutResult'
 import { countAction, EMPTY_FIGHT, fightNote, hasFight, parseFight, sideInRound, type FightSetup } from '@/domain/fightLog'
-import { clockFormat, CLOCK_TIMERS } from '@/data/clockFormats'
+import { clockFormat, clockMethod, CLOCK_TIMERS } from '@/data/clockFormats'
+import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
 import { clockImage } from '@/data/visuals'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { announce, cueCount, cueDone, cueRest, cueWarn, cueWork, setVoiceEnabled, unlockCues, voiceEnabled } from '@/lib/workoutCues'
@@ -251,7 +252,7 @@ export function ClockScreen() {
   // --- Einstellen ---------------------------------------------------------------
   if (!run.workout) {
     // Leiter: ohne Stufen und ohne Angabe zur Seite wäre die Summe zweideutig.
-    const ready = spec.legs ? (spec.metres ?? 0) <= 10_000 : spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
+    const ready = spec.legs || spec.openWork ? (spec.metres ?? 0) <= 10_000 : spec.kind !== 'ladder' || (spec.sides != null && parseSteps(stepsText).length > 0)
     const total = clockPhases(spec).reduce((s, p) => s + p.durationS, 0)
     const num = (k: keyof typeof CLOCK_LIMITS, label: string, seconds: boolean) => (
       <label className="block text-[13px]">
@@ -288,13 +289,21 @@ export function ClockScreen() {
           {num('workS', t(spec.kind === 'amrap' ? 'workout.clock.total' : isTapped(spec.kind) || spec.openWork ? 'workout.clock.cap' : 'workout.clock.work'), true)}
           {!isTapped(spec.kind) && spec.kind !== 'emom' && num('restS', t('workout.clock.rest'), true)}
           {spec.kind !== 'amrap' && spec.kind !== 'ladder' && num('rounds', t(spec.blocks ? 'workout.clock.roundsPerBlock' : 'workout.clock.rounds'), false)}
-          {spec.blocks != null && num('blocks', t('workout.clock.blocks'), false)}
-          {spec.blocks != null && num('blockRestS', t('workout.clock.blockRest'), true)}
+          {spec.kind === 'intervals' || spec.blocks != null ? <>
+            {num('blocks', t('workout.clock.blocks'), false)}
+            {num('blockRestS', t('workout.clock.blockRest'), true)}
+          </> : null}
           {num('warnS', t('workout.clock.warn'), false)}
           {spec.kind === 'intervals' && num('cooldownS', t('workout.clock.cooldown'), true)}
-          {spec.legs && (
+          {spec.kind === 'intervals' && (
+            <label className="col-span-2 flex min-h-11 items-center gap-3 text-[14px]">
+              <input type="checkbox" checked={spec.openWork === true} onChange={(e) => setSpec((s) => ({ ...s, openWork: e.target.checked || undefined }))} data-testid="clock-openWork" className="size-5 shrink-0" />
+              {t('workout.clock.openWork')}
+            </label>
+          )}
+          {(spec.legs || (spec.kind === 'intervals' && spec.openWork)) && (
             <label className="block text-[13px]">
-              <span className="label-tag">{t('workout.clock.runMetres')}</span>
+              <span className="label-tag">{t(spec.legs ? 'workout.clock.runMetres' : 'workout.clock.sprintMetres')}</span>
               <DecimalInput value={spec.metres ?? null} onValue={(x) => setSpec((s) => ({ ...s, metres: x == null ? undefined : Math.round(x) }))} min={0} max={10000} step={100} data-testid="clock-metres" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
             </label>
           )}
@@ -357,6 +366,7 @@ export function ClockScreen() {
   ].filter((x) => x != null).join(' ')
   // «+10 s»: die laufende Phase verlängern, nie über ihren Anfang hinaus.
   const rewindMs = state?.phase ? Math.min(10_000, Math.max(0, (elapsed - state.phase.startS) * 1000)) : 0
+  const method = clockMethod(data?.preset)
   const headline = `${run.workout.title}${state && !state.done ? ` · ${t('stage.left', { time: formatClock(Math.max(0, state.totalS - state.elapsedS)) })}` : ''}`
   return (
     <StagePortal>
@@ -365,6 +375,10 @@ export function ClockScreen() {
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
       <StageHeader onClose="/plan" closeLabel={t('workout.minimize')} elapsedS={elapsed} totalTestId="clock-elapsed" onLock={() => setLocked(true)} />
       <p className={cn('mt-2 line-clamp-2 text-center text-[14px] leading-snug text-ink-secondary hyphens-auto [overflow-wrap:break-word]', LAND_HIDE)} title={headline}>{headline}</p>
+      {/* Einordnung der laufenden Methode: während der Uhr nur der Name (höchstens sechs Bedienelemente), in Pause und am Ende mit Quellen. */}
+      {method && (paused || state?.done
+        ? <MethodClassInfo method={method} planned={data?.preset === 'intervals' && (fromPlan || !!back)} testId="clock-run-class" className={cn('mt-1 shrink-0 text-center', STAGE_COL, LAND_HIDE)} />
+        : <p className={cn('mt-1 shrink-0 text-center text-[12.5px] text-ink-muted', LAND_HIDE)} data-testid="clock-run-class">{t(`method.class.${method.klass}`)}</p>)}
       {active && !tapped && <Segments className={cn('mt-3', STAGE_COL, LAND_HIDE)} total={total} done={state?.done ? total : Math.max(0, (state?.round ?? 1) - 1)} current={state && state.phase?.kind !== 'prep' && !state.done ? state.round - 1 : null} />}
       {/* Ring: Anteil der verbleibenden Phase (Dauer bekannt), Endpunkt folgt dem Wert; ohne Phase nur die Glasscheibe.
           Bedienung im Ringfeld: +10 s links unten, Pause am Fuß der Scheibe, Weiter rechts unten. */}

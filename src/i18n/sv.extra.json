@@ -4660,15 +4660,16 @@
         "reverse_pyramid": "Omvänd pyramid"
       },
       "about": {
-        "gvt_10x10": "Tio set med samma vikt, 90 s vila. Skriv vad du klarar.",
-        "volume_5x10": "Fem set med samma vikt, 90 s vila.",
+        "gvt_10x10": "Tio set med tio repetitioner på samma vikt, 90 s vila. I två små studier gav tio set inte mer än fem.",
+        "volume_5x10": "Fem set med tio repetitioner på samma vikt, 90 s vila. Så tränade jämförelsegruppen i två små studier.",
         "cluster": "Tre block med 3 × 2, 20 s vila i blocket, sedan full vila.",
         "rest_pause": "Ett set, 20 s vila, fortsätt med samma vikt, en gång till. Du skriver in repetitionerna.",
         "drop_sets": "Ett set, sedan lättare utan vila. Vikten är ett förslag, anpassa den.",
         "pyramid": "12, 10, 8 repetitioner. Du ställer in vikten för varje set.",
         "reverse_pyramid": "8, 10, 12 repetitioner. Du ställer in vikten för varje set."
       },
-      "own": "Vila och upplägg är vårt utgångsläge, allt går att ändra."
+      "own": "Vila och upplägg är vårt utgångsläge, allt går att ändra.",
+      "ownPlain": "Allt går att ändra."
     }
   },
   "fit": {
@@ -5173,7 +5174,6 @@
         "ladder": "En övning, repetitionerna ökar och minskar igen.",
         "box_bursts": "Fem sekunder snabba slag på säcken, femton sekunder lugnt.",
         "kick_bursts": "Sex sekunder sparkar, tio sekunder vila. Studien började med tre block.",
-        "rules": "Matchtid enligt reglerna ({{name}}).",
         "own": "Neutral förinställning. Ställ in ronder, matchtid och vila enligt ditt regelverk.",
         "run_station": "Löpning och en station växelvis, ett tryck per del. Vägen emellan räknas till nästa del. Vår egen variant, inte jämförbar med en tävling.",
         "boxing_olympic": "Matchtid enligt reglerna ({{name}}) för elit och U19. U17 boxar 2 minuter.",
@@ -5182,9 +5182,9 @@
         "boxing": "Tolv ronder på tre minuter med en minuts vila emellan.",
         "mma": "Tre ronder på fem minuter med en minuts vila emellan.",
         "grappling": "Fem ronder på sex minuter med en minuts vila emellan.",
-        "tabata": "Åtta rundor med 20 sekunders arbete och 10 sekunders vila. Studien från 1997 hade sex till sju rundor på cykel."
+        "tabata": "Åtta rundor med 20 sekunders arbete och 10 sekunders vila. I träningsstudien från 1996 var det sju till åtta mycket hårda rundor på cykel.",
+        "kickboxing": "Matchtid enligt reglerna ({{name}}) för ringen. På mattan gäller kortare tider beroende på ålder och turnering."
       },
-      "source": "Källa: {{name}} · ännu inte fackgranskad",
       "cap": "Högst (sek)",
       "blocks": "Block",
       "roundsPerBlock": "Rundor per block",
@@ -5242,7 +5242,8 @@
       },
       "tapRun": "Löpning klar",
       "runMetres": "Löpsträcka per varv (m)",
-      "unreviewed": "Ännu inte fackgranskat."
+      "openWork": "Arbetet avslutas med ett tryck (sprint)",
+      "sprintMetres": "Sträcka per sprint (m)"
     },
     "punch": {
       "enable": "Räkna slag (mikrofon, förhandsvisning)",
@@ -7403,6 +7404,47 @@
       "minor": "KYDON-regel, inte vetenskapligt granskad: Under 18 år eller utan födelsedatum i profilen visar KYDON ingen kaloriförbrukning. Barn och unga växer fortfarande; prata om frågor kring mat med dina föräldrar och en läkare.",
       "observedRule": "KYDON-regel, inte vetenskapligt granskad: Grov uppskattning med 7700 kcal per kg viktförändring. Vatten, lite kroppsfett eller saknade måltider kan förskjuta den kraftigt.",
       "palRule": "KYDON-regel, inte vetenskapligt granskad: De fem nivåerna är en grov indelning. Vid mycket träning kan ditt behov vara klart högre."
+    }
+  },
+  "method": {
+    "class": {
+      "proven": "Vetenskapligt belagd",
+      "studied": "Vetenskapligt undersökt",
+      "practice": "Praktikbaserad träningsmetod",
+      "configurable": "Fritt inställbar",
+      "experimental": "Experimentell / inte fackgranskad"
+    },
+    "criterion": {
+      "proven": "En översikt eller flera kontrollerade studier stöder effekten för en angiven grupp. Upplägget här motsvarar det undersökta.",
+      "studied": "Det här upplägget förekommer i minst en studie vi har läst. Det säger inget om huruvida det fungerar.",
+      "practice": "En metod från idrotten, ett regelverk eller vår egen sammanställning. Därmed är inte sagt att den fungerar.",
+      "configurable": "Ett neutralt verktyg med startvärden. Appen föreskriver ingen metod, du ställer in allt själv.",
+      "experimental": "En mall från studier som inte är fackgranskad. Den kan bara väljas på nytt i förhandsvisningen."
+    },
+    "origin": {
+      "study": "från källan",
+      "partly": "delvis från källan, resten är vårt startvärde",
+      "rules": "från regelverket",
+      "start": "vårt startvärde",
+      "none": "inga siffror angivna",
+      "planned": "från ditt pass"
+    },
+    "originLabel": "Siffrornas ursprung: {{origin}}",
+    "source": "Källa: {{name}}",
+    "background": "Endast bakgrund: {{name}}",
+    "noSource": "Ingen källa angiven.",
+    "unreviewed": "Ännu inte fackgranskat.",
+    "forTemplate": "Klassningen gäller mallen, inte värden du ändrar.",
+    "allClasses": "Alla fem klasser",
+    "pair": {
+      "superset": {
+        "name": "Superset",
+        "about": "Två övningar växelvis, vilan kommer efter paret."
+      },
+      "contrast": {
+        "name": "Kontrast",
+        "about": "Först en tung, sedan en snabb övning, växelvis. Vikt och vila väljer du själv."
+      }
     }
   }
 }

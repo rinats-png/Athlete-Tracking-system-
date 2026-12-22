@@ -4660,15 +4660,16 @@
         "reverse_pyramid": "Umgekehrte Pyramide"
       },
       "about": {
-        "gvt_10x10": "Zehn Sätze mit gleicher Last, 90 s Pause. Trag ein, was du schaffst.",
-        "volume_5x10": "Fünf Sätze mit gleicher Last, 90 s Pause.",
+        "gvt_10x10": "Zehn Sätze zu zehn mit gleicher Last, 90 s Pause. In zwei kleinen Studien brachten zehn Sätze nicht mehr als fünf.",
+        "volume_5x10": "Fünf Sätze zu zehn mit gleicher Last, 90 s Pause. So trainierte die Vergleichsgruppe in zwei kleinen Studien.",
         "cluster": "Drei Blöcke zu 3 × 2, im Block 20 s Pause, danach die volle Pause.",
         "rest_pause": "Ein Satz, 20 s Pause, weiter mit derselben Last, noch einmal. Wiederholungen trägst du ein.",
         "drop_sets": "Ein Satz, dann ohne Pause leichter weiter. Die Last ist ein Vorschlag, passe sie an.",
         "pyramid": "12, 10, 8 Wiederholungen. Die Last je Satz stellst du ein.",
         "reverse_pyramid": "8, 10, 12 Wiederholungen. Die Last je Satz stellst du ein."
       },
-      "own": "Pausen und Aufteilung sind unser Startwert, alles ist änderbar."
+      "own": "Pausen und Aufteilung sind unser Startwert, alles ist änderbar.",
+      "ownPlain": "Alles ist änderbar."
     }
   },
   "fit": {
@@ -5173,7 +5174,6 @@
         "ladder": "Eine Übung, die Wiederholungen steigen und fallen.",
         "box_bursts": "Fünf Sekunden schnelle Schläge am Sandsack, fünfzehn Sekunden locker.",
         "kick_bursts": "Sechs Sekunden Tritte, zehn Sekunden Pause. Der Versuch begann mit drei Blöcken.",
-        "rules": "Kampfzeit nach dem Regelwerk ({{name}}).",
         "own": "Neutral voreingestellt. Stell Runden, Kampfzeit und Pause nach deinem Regelwerk ein.",
         "run_station": "Laufen und eine Station im Wechsel, je Abschnitt ein Tipp. Der Weg zählt zum nächsten Abschnitt. Eigene Variante, kein Wettkampfvergleich.",
         "boxing_olympic": "Kampfzeit nach dem Regelwerk ({{name}}) für Elite und U19. U17 boxt 2 Minuten.",
@@ -5182,9 +5182,9 @@
         "boxing": "Zwölf Runden zu drei Minuten, dazwischen eine Minute Pause.",
         "mma": "Drei Runden zu fünf Minuten, dazwischen eine Minute Pause.",
         "grappling": "Fünf Runden zu sechs Minuten, dazwischen eine Minute Pause.",
-        "tabata": "Acht Runden mit 20 Sekunden Arbeit und 10 Sekunden Pause. Die Studie von 1997 hatte sechs bis sieben Runden auf dem Rad."
+        "tabata": "Acht Runden mit 20 Sekunden Arbeit und 10 Sekunden Pause. In der Trainingsstudie von 1996 waren es sieben bis acht sehr harte Runden auf dem Rad.",
+        "kickboxing": "Kampfzeit nach dem Regelwerk ({{name}}) für den Ring. Auf der Matte gelten je nach Alter und Turnier kürzere Zeiten."
       },
-      "source": "Quelle: {{name}} · fachlich noch nicht freigegeben",
       "cap": "Höchstens (Sek.)",
       "blocks": "Blöcke",
       "roundsPerBlock": "Runden je Block",
@@ -5242,7 +5242,8 @@
       },
       "tapRun": "Lauf fertig",
       "runMetres": "Laufstrecke je Runde (m)",
-      "unreviewed": "Fachlich noch nicht freigegeben."
+      "openWork": "Arbeit endet mit einem Tipp (Sprint)",
+      "sprintMetres": "Strecke je Sprint (m)"
     },
     "punch": {
       "enable": "Schläge zählen (Mikrofon, Vorschau)",
@@ -7403,6 +7404,47 @@
       "minor": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 Jahren oder ohne Geburtsdatum im Profil zeigt KYDON keinen Kalorienumsatz. Kinder und Jugendliche wachsen noch; Fragen zum Essen klärst du mit deinen Eltern und einer Ärztin oder einem Arzt.",
       "observedRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Grobe Schätzung mit 7700 kcal je kg Gewichtsänderung. Wasser, wenig Körperfett oder fehlende Mahlzeiten können sie stark verschieben.",
       "palRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die fünf Stufen sind eine grobe Einteilung. Bei viel Training kann dein Bedarf deutlich höher sein."
+    }
+  },
+  "method": {
+    "class": {
+      "proven": "Wissenschaftlich belegt",
+      "studied": "Wissenschaftlich untersucht",
+      "practice": "Praxisorientierte Trainingsmethode",
+      "configurable": "Individuell konfigurierbar",
+      "experimental": "Experimentell / fachlich ungeprüft"
+    },
+    "criterion": {
+      "proven": "Eine Übersichtsarbeit oder mehrere kontrollierte Studien stützen die Wirkung für eine benannte Gruppe. Die Form hier entspricht der untersuchten.",
+      "studied": "Diese Form kommt in mindestens einer gelesenen Studie vor. Das ist keine Aussage darüber, ob sie wirkt.",
+      "practice": "Eine Methode aus Sport, Regelwerk oder eigener Zusammenstellung. Ob sie wirkt, ist damit nicht gesagt.",
+      "configurable": "Ein neutrales Werkzeug mit Startwerten. Die App gibt keine Methode vor, du stellst alles selbst ein.",
+      "experimental": "Eine fachlich ungeprüfte Studienvorlage. Neu wählbar ist sie nur in der Vorschau."
+    },
+    "origin": {
+      "study": "aus der Quelle",
+      "partly": "zum Teil aus der Quelle, der Rest ist unser Startwert",
+      "rules": "aus dem Regelwerk",
+      "start": "unser Startwert",
+      "none": "keine Zahlen vorgegeben",
+      "planned": "aus deiner Einheit"
+    },
+    "originLabel": "Herkunft der Zahlen: {{origin}}",
+    "source": "Quelle: {{name}}",
+    "background": "Nur Hintergrund: {{name}}",
+    "noSource": "Keine Quelle hinterlegt.",
+    "unreviewed": "Fachlich noch nicht freigegeben.",
+    "forTemplate": "Die Einordnung gilt für die Vorlage, nicht für geänderte Werte.",
+    "allClasses": "Alle fünf Klassen",
+    "pair": {
+      "superset": {
+        "name": "Supersatz",
+        "about": "Zwei Übungen im Wechsel, die Pause kommt nach dem Paar."
+      },
+      "contrast": {
+        "name": "Kontrast",
+        "about": "Erst eine schwere, dann eine schnelle Übung im Wechsel. Last und Pause wählst du selbst."
+      }
     }
   }
 }

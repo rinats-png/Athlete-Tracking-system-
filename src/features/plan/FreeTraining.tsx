@@ -19,6 +19,7 @@ import { AREA_IMAGES, exerciseThumbImage, goalImage, sessionImage } from '@/data
 import { useLibrary, usePlanWeeks } from '@/features/library/useLibrary'
 import { UnreviewedBanner } from '@/features/library/bits'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
+import { PairMethodNotes } from '@/features/plan/PairMethodNotes'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
 import type { SummaryState } from '@/features/workout/WorkoutSummaryScreen'
@@ -244,6 +245,7 @@ export function FreeBuildScreen() {
               </li>
             ))}
           </ul>
+          {picks.some((p, i) => i > 0 && p.pair) && <PairMethodNotes testId="free-pair-notes" className="mt-2 border-t border-line pt-3" />}
         </div>
       </Panel>
 
