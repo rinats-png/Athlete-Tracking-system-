@@ -144,6 +144,8 @@ export function SessionPlayerScreen() {
   const [running, setRunning] = useState(false)
   const [remaining, setRemaining] = useState(0)
   const endAt = useRef(0)
+  // Uhr in diesem Durchgang benutzt: erst dann gehört ihr Stand in den Zwischenstand.
+  const timerUsed = useRef(false)
     const [rpe, setRpe] = useState<number | null>(() => restoreFinish.current?.rpe ?? null)
   const [minutes, setMinutes] = useState<number | null>(() => restoreFinish.current?.minutes ?? null)
   const [liveHr, setHr] = useState<HrSummary | null>(null)
@@ -165,7 +167,7 @@ export function SessionPlayerScreen() {
 
   // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
   const location = useLocation()
-  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null; hr?: { avg: number; max: number } | null } } | null)?.fromWorkout ?? null
+  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null; hr?: HrSummary | null } } | null)?.fromWorkout ?? null
   // Mit `auto=1` einmal je Öffnen starten — bei Kraft erst, wenn die Übungsdatenbank weiß, welche Übung eine Last trägt.
   useEffect(() => {
     if (!auto || begun.current || !session || !plan || fromWorkout) return
@@ -186,6 +188,7 @@ export function SessionPlayerScreen() {
     const timer = session?.id === restored.current.session ? parseIntervalTimer(restored.current.timer, steps.length) : null
     // Lief die Uhr, holt der Takt die verstrichene Zeit nach (feste Zeitpunkte).
     if (timer?.endAt != null) endAt.current = timer.endAt
+    timerUsed.current = timer != null
     setStep(timer?.step ?? 0)
     setRunning(timer?.endAt != null)
     setRemaining(timer ? (timer.endAt != null ? Math.max(0, (timer.endAt - Date.now()) / 1000) : timer.remaining) : (steps[0]?.seconds ?? 0))
@@ -243,7 +246,9 @@ export function SessionPlayerScreen() {
 
   // Intervalluhr in den Zwischenstand: bei Start, Halt und Schrittwechsel. Unberührt wird nichts geschrieben.
   useEffect(() => {
-    if (steps.length === 0 || (!running && step === 0 && (remaining === 0 || remaining === steps[0].seconds))) return
+    // Auch das Ende einer Ein-Schritt-Uhr zählt: sonst liefe sie nach dem Neuladen erneut ab.
+    if (running || step > 0) timerUsed.current = true
+    if (steps.length === 0 || !timerUsed.current) return
     run.mergeData({ timer: { step, remaining, endAt: running ? endAt.current : null } }, false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running, step, running ? 0 : remaining])
@@ -354,7 +359,8 @@ export function SessionPlayerScreen() {
   const durationMin = minutes ?? (run.workout ? measuredMinutes(run.workout, run.now) : null)
   const minutesProblem = durationMin == null ? 'player.minutesMissing' : validMinutes(durationMin) ? null : 'player.minutesInvalid'
   // Puls vom Gurt hier, sonst der aus dem Lauf, der für diese Einheit lief.
-  const pulse = hr ?? fromWorkout?.hr ?? null
+  // Beides (gemischte Einheit): nach Zahl der Werte zusammengeführt.
+  const pulse = mergeHr(hr, fromWorkout?.hr ?? null)
 
   const done = () => {
     if (rpe == null || durationMin == null || minutesProblem) return

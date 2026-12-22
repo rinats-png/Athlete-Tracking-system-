@@ -39,7 +39,8 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     if (input.path == null) return null
     const fresh = startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin })
     const cur = readActiveWorkout()
-    const parent = cur && (isParent(cur) ? cur : cur.parent && isParent(cur.parent) ? cur.parent : null)
+    // Eine schon ruhende Einheit bleibt ruhen, auch wenn die darüber ersetzt wird: sonst gingen ihre Sätze verloren.
+    const parent = cur && (isParent(cur) ? cur : (cur.parent ?? null))
     return parent ? { ...fresh, parent: { ...parent, parent: undefined } } : fresh
   }
   const started = useRef(false)
