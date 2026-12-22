@@ -40,6 +40,7 @@ Vollständige Trennung vom Teambestand; der bezahlte Trainertarif enthält Athle
 
 ## Noch zu prüfen
 
-- Neue Schemafassung für die Rolle (Rückfrage bei der Koordination läuft): offene alte Fassungen würden `own-…` an den Teambestand senden und abgewiesen.
+- Bestandsfassung 52 ist gebaut (`tests/storeSchema52.spec.ts`, Ausgangsstände 40 bis 51). Eine offene alte App neben der neuen verliert keine Messung und zeigt «App aktualisieren» (`tests/real/fassung.real.ts`, V1 und V2, ein Lauf am echten Stack; zweiter Lauf offen).
+- Die Übernahme zieht auch `health_entries` um. Deren Abgleich hat am Stand `cb6e54de` nachgewiesene Fehler (`ABGLEICH-REAL.md`, G1 bis G8); erst danach Schritt 5.
 - Erledigt: Sammeldatei mit den offenen Migrationen zweimal auf einem nachgebauten Grundstand eingespielt, fehlerfrei (Zeitplaner nachgestellt; `20260924100000_push.sql` brach dort mangels Tresor ab).
 - Abnahme auf zwei echten Geräten nach dem Einspielen.
