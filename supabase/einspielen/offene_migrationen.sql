@@ -699,40 +699,87 @@ alter table public.athlete_documents add constraint athlete_documents_not_person
 alter table public.athlete_series drop constraint if exists athlete_series_not_personal;
 alter table public.athlete_series add constraint athlete_series_not_personal check (athlete_id not like 'own-%');
 
--- Ein übernommenes Profil lebt dort nicht wieder auf. `return null` schreibt
--- nichts: das Gerät sieht «nicht mehr der Stand, den ich kannte» und liest den
--- Grabstein. Ein Fehler hielte stattdessen seinen ganzen Abgleich an.
+-- Ein übernommenes Profil lebt dort nicht wieder auf, auch nicht durch früher
+-- ausgelieferte Fassungen: die schreiben Dokumente ohne `deleted_at` und
+-- Zeitreihen unmittelbar in die Tabelle. `return null` schreibt nichts; ein
+-- Fehler hielte dort den ganzen Abgleich an.
 create or replace function public.keep_moved_profile_out()
 returns trigger
 language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  v_moved boolean;
 begin
-  if new.deleted_at is not null or not exists (
+  if new.deleted_at is not null then
+    -- Ein Grabstein trägt nie Inhalt, egal welche Spalten geschrieben wurden.
+    new.document := '{}'::jsonb;
+    return new;
+  end if;
+  if tg_op = 'INSERT' and auth.uid() is not null and not public.can_use_pool(new.owner_id) then
+    -- Den Rest weist die Zugriffsregel ab, ohne die Übernahme zu verraten.
+    return new;
+  end if;
+  if tg_op = 'UPDATE' and old.deleted_at is null then
+    -- Dort lebt inzwischen eine andere Person: das alte Profil ersetzt sie nicht.
+    v_moved := (new.document ->> 'createdAt') is distinct from (old.document ->> 'createdAt') and exists (
+      select 1 from public.moved_profiles m
+       where m.owner_id = new.owner_id and m.athlete_id = new.athlete_id and m.created_at = new.document ->> 'createdAt'
+    );
+    return case when v_moved then null else new end;
+  end if;
+  v_moved := exists (
     select 1 from public.moved_profiles m
      where m.owner_id = new.owner_id and m.athlete_id = new.athlete_id
        and m.created_at = coalesce(new.document ->> 'createdAt', m.created_at)
-  ) then
+  );
+  -- Steht der Grabstein noch, meldet bei INSERT der Schlüssel selbst den Zusammenstoss.
+  if not v_moved or (tg_op = 'INSERT' and exists (
+    select 1 from public.athlete_documents d where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id
+  )) then
     return new;
   end if;
-  if tg_op = 'INSERT' then
-    -- Steht der Grabstein noch, meldet der Schlüssel selbst den Zusammenstoss.
-    if exists (select 1 from public.athlete_documents d where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id) then
-      return new;
-    end if;
-    return null;
-  end if;
-  return case when old.deleted_at is not null then null else new end;
+  return null;
 end;
 $$;
 revoke execute on function public.keep_moved_profile_out() from public, anon, authenticated;
 
--- Der Name steht vor allen anderen Triggern: ein abgewiesener Schreibvorgang
+-- Dasselbe für die Zeitreihen. Lebt unter der Kennung ein Dokument, gehören sie
+-- dessen Person; Geräte schreiben das Dokument immer zuerst.
+create or replace function public.keep_moved_series_out()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.moved_profiles m where m.owner_id = new.owner_id and m.athlete_id = new.athlete_id) then
+    return new;
+  end if;
+  if new.deleted_at is not null then
+    new.payload := '{}'::jsonb;
+    return new;
+  end if;
+  if exists (
+    select 1 from public.athlete_documents d
+     where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id and d.deleted_at is null
+  ) or (auth.uid() is not null and not public.can_use_pool(new.owner_id)) then
+    return new;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.keep_moved_series_out() from public, anon, authenticated;
+
+-- Die Namen stehen vor allen anderen Triggern: ein abgewiesener Schreibvorgang
 -- verbraucht keine Revision.
 drop trigger if exists athlete_documents_a_moved on public.athlete_documents;
 create trigger athlete_documents_a_moved before insert or update on public.athlete_documents
   for each row execute function public.keep_moved_profile_out();
+drop trigger if exists athlete_series_a_moved on public.athlete_series;
+create trigger athlete_series_a_moved before insert or update on public.athlete_series
+  for each row execute function public.keep_moved_series_out();
 
 -- --- Revisionen, Grabsteine, Zeitstempel ---------------------------------------------
 
@@ -956,6 +1003,7 @@ set search_path = ''
 as $$
 declare
   v_user uuid := auth.uid();
+  v_kind text;
 begin
   if v_user is null then
     raise exception 'nicht angemeldet' using errcode = '42501';
@@ -971,15 +1019,32 @@ begin
     values (v_user, p_scope, p_version, true)
     on conflict (user_id, scope) do update
       set version = excluded.version, granted_at = now(), withdrawn_at = null, age_confirmed = true, updated_at = now();
+    -- Ältere Geräte lesen nur die alte Zeile, und die gilt dort für den ganzen
+    -- Bestand. Das Ja eines Trainers zu eigenen Angaben gibt sie deshalb nicht frei.
+    v_kind := case when p_scope = 'managed' then 'coach'
+                   when not exists (select 1 from public.accounts a where a.id = v_user and a.role = 'coach') then 'self' end;
+    if v_kind is not null then
+      perform set_config('kydon.consent_scoped', '1', true);
+      insert into public.sensitive_consents (user_id, version, kind, age_confirmed)
+      values (v_user, p_version, v_kind, true)
+      on conflict (user_id) do update
+        set version = excluded.version, kind = excluded.kind, granted_at = now(), withdrawn_at = null, age_confirmed = true;
+      perform set_config('kydon.consent_scoped', '', true);
+    end if;
     return;
   end if;
   update public.sensitive_consent_scopes set withdrawn_at = now(), updated_at = now()
    where user_id = v_user and scope = p_scope and withdrawn_at is null;
-  -- Ältere Geräte lesen nur die alte Zeile. Sie hören mit jedem Widerruf auf;
-  -- der andere Bereich bleibt auf aktuellen Geräten in Kraft.
-  perform set_config('kydon.consent_scoped', '1', true);
-  update public.sensitive_consents set withdrawn_at = now() where user_id = v_user and withdrawn_at is null;
-  perform set_config('kydon.consent_scoped', '', true);
+  -- Auf einen Widerruf in der alten Zeile hin räumen ältere Geräte den GANZEN
+  -- Teambestand. Er steht dort also nur, wenn er die Betreuten betrifft oder
+  -- keine Einwilligung mehr gilt.
+  if p_scope = 'managed' or not exists (
+    select 1 from public.sensitive_consent_scopes c where c.user_id = v_user and c.withdrawn_at is null
+  ) then
+    perform set_config('kydon.consent_scoped', '1', true);
+    update public.sensitive_consents set withdrawn_at = now() where user_id = v_user and withdrawn_at is null;
+    perform set_config('kydon.consent_scoped', '', true);
+  end if;
 end;
 $$;
 revoke execute on function public.set_sensitive_consent(text, boolean, text, boolean) from public, anon;
@@ -987,40 +1052,37 @@ grant execute on function public.set_sensitive_consent(text, boolean, text, bool
 
 -- --- Übernahme --------------------------------------------------------------------------
 
--- Alte Kennung → neue bei den strikt persönlichen Gesundheitstabellen. Steht
--- unter der neuen schon eine Zeile, gewinnt die jüngere.
+-- Alte Kennung → neue bei den strikt persönlichen Gesundheitstabellen. Was unter
+-- der neuen schon steht, auch ein Grabstein, gilt: der Zeitstempel einer
+-- nachgereichten Zeile sagt nur, wann sie hochgeladen wurde, nicht wie alt sie ist.
 create or replace function public.move_health_rows(p_owner uuid, p_from text, p_to text)
 returns void
 language sql
 security definer
 set search_path = ''
 as $$
-  delete from public.health_entries a using public.health_entries b
-   where a.owner_id = p_owner and b.owner_id = p_owner and a.entry_id = b.entry_id
-     and ((a.athlete_id = p_from and b.athlete_id = p_to and a.updated_at <= b.updated_at)
-       or (a.athlete_id = p_to and b.athlete_id = p_from and a.updated_at < b.updated_at));
-  update public.health_entries set athlete_id = p_to where owner_id = p_owner and athlete_id = p_from;
-  delete from public.health_shares a using public.health_shares b
-   where a.owner_id = p_owner and b.owner_id = p_owner and a.coach_id = b.coach_id and a.category = b.category
-     and ((a.athlete_id = p_from and b.athlete_id = p_to and a.updated_at <= b.updated_at)
-       or (a.athlete_id = p_to and b.athlete_id = p_from and a.updated_at < b.updated_at));
-  update public.health_shares set athlete_id = p_to where owner_id = p_owner and athlete_id = p_from;
+  update public.health_entries a set athlete_id = p_to
+   where a.owner_id = p_owner and a.athlete_id = p_from and not exists (
+     select 1 from public.health_entries b where b.owner_id = p_owner and b.athlete_id = p_to and b.entry_id = a.entry_id);
+  update public.health_shares a set athlete_id = p_to
+   where a.owner_id = p_owner and a.athlete_id = p_from and not exists (
+     select 1 from public.health_shares b
+      where b.owner_id = p_owner and b.athlete_id = p_to and b.coach_id = a.coach_id and b.category = a.category);
 $$;
 revoke execute on function public.move_health_rows(uuid, text, text) from public, anon, authenticated;
 
 /*
  * Das eigene Profil aus dem Teambestand des angemeldeten Kontos übernehmen.
  *
- * p_revision       Revision des Dokuments, wie das Gerät es kennt.
- * p_pool_revision  Nur ohne Einwilligung: Stand, bis zu dem das Gerät den ganzen
- *                  Bestand gelesen hat. Dann wird hier nichts übertragen, und das
- *                  Gerät hält die einzige Kopie. Es muss sie also ganz haben.
+ * p_revision ist die Revision des Dokuments, wie das Gerät es kennt. Ohne
+ * Einwilligung für eigene Angaben gibt es keine Übernahme: der alte Ort wird dabei
+ * geleert, und ein Gerät ohne Einwilligung hat die Angaben nicht unbedingt lokal.
  *
  * Rückgabe: die geltende neue Kennung. Ein zweiter Aufruf für dasselbe Profil
  * (Kennung UND createdAt) gibt die früher vergebene zurück.
  */
 create or replace function public.claim_own_profile(
-  p_from text, p_created_at text, p_to text, p_revision bigint, p_with_content boolean, p_pool_revision bigint default null
+  p_from text, p_created_at text, p_to text, p_revision bigint
 )
 returns text
 language plpgsql
@@ -1036,10 +1098,12 @@ begin
   if v_owner is null then
     raise exception 'nicht angemeldet' using errcode = '42501';
   end if;
-  if coalesce(p_from, '') = '' or coalesce(p_created_at, '') = '' or p_with_content is null
+  if coalesce(p_from, '') = '' or coalesce(p_created_at, '') = ''
      or coalesce(p_to, '') !~ '^own-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
     raise exception 'ungültige Angaben' using errcode = '22023';
   end if;
+  -- Erst die Zeile, dann die Zähler: so sperrt auch jedes UPDATE des Dokuments.
+  perform 1 from public.athlete_documents d where d.owner_id = v_owner and d.athlete_id = p_from for update;
   perform public.lock_sync_revision(v_owner);
   perform public.lock_personal_revision();
 
@@ -1066,30 +1130,27 @@ begin
     raise exception 'es gibt schon ein eigenes Profil' using errcode = '23505';
   end if;
 
-  if p_with_content then
-    if not exists (
-      select 1 from public.sensitive_consent_scopes c
-       where c.user_id = v_owner and c.scope = 'own' and c.withdrawn_at is null
-    ) then
-      raise exception 'Einwilligung für eigene Angaben fehlt' using errcode = '42501';
-    end if;
-    -- Kein «neue Aktivität» an den verbundenen Trainer: hier ziehen alte Einträge um.
-    perform set_config('kydon.claiming', '1', true);
-    insert into public.personal_documents (owner_id, athlete_id, schema_version, document, device_id)
-    values (v_owner, p_to, v_doc.schema_version,
-            v_doc.document || case when v_doc.document ? 'id' then jsonb_build_object('id', p_to) else '{}'::jsonb end,
-            v_doc.device_id);
-    -- Samt Grabsteinen: sonst lüde ein zweites Gerät Gelöschtes als neu hoch.
-    insert into public.personal_series (owner_id, athlete_id, kind, entry_id, day, payload, device_id, deleted_at, schema_version)
-    select v_owner, p_to, s.kind, s.entry_id, s.day, case when s.deleted_at is null then s.payload else '{}'::jsonb end,
-           s.device_id, s.deleted_at, s.schema_version
-      from public.athlete_series s
-     where s.owner_id = v_owner and s.athlete_id = p_from
-     order by s.revision;
-    perform set_config('kydon.claiming', '', true);
-  elsif p_pool_revision is distinct from (select r.revision from public.sync_revisions r where r.owner_id = v_owner) then
-    raise exception 'das Gerät kennt nicht den ganzen Stand' using errcode = '40001';
+  if not exists (
+    select 1 from public.sensitive_consent_scopes c
+     where c.user_id = v_owner and c.scope = 'own' and c.withdrawn_at is null and c.age_confirmed
+  ) then
+    raise exception 'Einwilligung für eigene Angaben fehlt' using errcode = '42501';
   end if;
+  -- Kein «neue Aktivität» an den verbundenen Trainer: hier ziehen alte Einträge um.
+  perform set_config('kydon.claiming', '1', true);
+  insert into public.personal_documents (owner_id, athlete_id, schema_version, document, device_id)
+  values (v_owner, p_to, v_doc.schema_version,
+          v_doc.document || case when v_doc.document ? 'id' then jsonb_build_object('id', p_to) else '{}'::jsonb end,
+          v_doc.device_id);
+  -- Samt Grabsteinen, deren Frist hier neu beginnt: sonst lüde ein zweites Gerät
+  -- Gelöschtes als neu hoch.
+  insert into public.personal_series (owner_id, athlete_id, kind, entry_id, day, payload, device_id, deleted_at, schema_version)
+  select v_owner, p_to, s.kind, s.entry_id, s.day, case when s.deleted_at is null then s.payload else '{}'::jsonb end,
+         s.device_id, case when s.deleted_at is not null then v_now end, s.schema_version
+    from public.athlete_series s
+   where s.owner_id = v_owner and s.athlete_id = p_from
+   order by s.revision;
+  perform set_config('kydon.claiming', '', true);
 
   perform public.move_health_rows(v_owner, p_from, p_to);
   insert into public.moved_profiles (owner_id, athlete_id, created_at, moved_to) values (v_owner, p_from, p_created_at, p_to);
@@ -1098,8 +1159,8 @@ begin
   return p_to;
 end;
 $$;
-revoke execute on function public.claim_own_profile(text, text, text, bigint, boolean, bigint) from public, anon;
-grant execute on function public.claim_own_profile(text, text, text, bigint, boolean, bigint) to authenticated;
+revoke execute on function public.claim_own_profile(text, text, text, bigint) from public, anon;
+grant execute on function public.claim_own_profile(text, text, text, bigint) to authenticated;
 
 -- Geräte im Team erkennen daran, dass eine Löschung eine Übernahme war, und
 -- bieten kein «Meine behalten» an. Ohne die neue Kennung.
@@ -1132,7 +1193,7 @@ begin
   -- Im Teambestand eines Kontos mit abgetrenntem eigenem Profil liegen nur
   -- betreute Personen: deren Einträge sind keine Aktivität des Inhabers.
   if tg_table_name in ('athlete_documents', 'athlete_series') and exists (
-    select 1 from public.personal_documents p where p.owner_id = new.owner_id and p.deleted_at is null
+    select 1 from public.personal_documents p where p.owner_id = new.owner_id
   ) then
     return null;
   end if;
@@ -1164,7 +1225,7 @@ begin
   -- Im Teambestand eines Kontos mit abgetrenntem eigenem Profil liegen nur
   -- betreute Personen: deren Einträge sind keine Aktivität des Inhabers.
   if tg_table_name in ('athlete_documents', 'athlete_series') and exists (
-    select 1 from public.personal_documents p where p.owner_id = new.owner_id and p.deleted_at is null
+    select 1 from public.personal_documents p where p.owner_id = new.owner_id
   ) then
     return null;
   end if;
@@ -1217,8 +1278,8 @@ begin
   where deleted_at is not null and deleted_at < now() - interval '90 days';
   get diagnostics v_tombstones = row_count;
 
-  -- Grabsteine übernommener Profile bleiben: ohne sie legte ein altes Gerät das
-  -- Profil im Teambestand neu an.
+  -- Grabsteine übernommener Profile bleiben an beiden Orten: ohne sie legte ein
+  -- altes Gerät das Profil neu an.
   delete from public.athlete_documents d
   where d.deleted_at is not null and d.deleted_at < now() - interval '90 days'
     and not exists (select 1 from public.moved_profiles m where m.owner_id = d.owner_id and m.athlete_id = d.athlete_id);
@@ -1226,8 +1287,9 @@ begin
 
   delete from public.personal_series
   where deleted_at is not null and deleted_at < now() - interval '90 days';
-  delete from public.personal_documents
-  where deleted_at is not null and deleted_at < now() - interval '90 days';
+  delete from public.personal_documents d
+  where d.deleted_at is not null and d.deleted_at < now() - interval '90 days'
+    and not exists (select 1 from public.moved_profiles m where m.owner_id = d.owner_id and m.moved_to = d.athlete_id);
 
   delete from public.health_entries
   where deleted_at is not null and deleted_at < now() - interval '90 days';

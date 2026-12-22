@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
+import { isBlankPlaceholder } from '@/lib/store/placeholder'
 
 /**
  * Das eigene Profil eines Kontos, getrennt vom Teambestand
@@ -34,10 +35,8 @@ export function renameAthletes(store: StoredData, renamed: ReadonlyMap<string, s
 /** Welcher Abgleichslauf für einen Athleten zuständig ist. */
 export const spaceOf = (id: string): 'own' | 'pool' => (isOwnId(id) ? 'own' : 'pool')
 
-type Candidate = Pick<StoredAthlete, 'id' | 'isSelf' | 'createdAt' | 'archived' | 'results' | 'diary'>
-
 export interface SeparationInput {
-  athletes: readonly Candidate[]
+  athletes: readonly StoredAthlete[]
   /** Ob der Bestand auf dem Gerät der eigene ist, nicht der eines fremden Teams. */
   ownPool: boolean
   /** Führt ein Team, tritt gerade einem bei oder testet sich selbst («Beides»). */
@@ -58,9 +57,9 @@ export type SeparationStep =
 export function separationStep({ athletes, ownPool, needed }: SeparationInput): SeparationStep {
   if (!needed || athletes.some((a) => isOwnId(a.id))) return { kind: 'none' }
   if (!ownPool) return { kind: 'startEmpty' }
-  const filled = athletes.filter((a) => a.results.length > 0 || a.diary.length > 0)
+  const filled = athletes.filter((a) => !isBlankPlaceholder(a))
   if (filled.length === 0) return { kind: 'startEmpty' }
-  const oldest = (list: readonly Candidate[]) => [...list].sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map((a) => a.id)
+  const oldest = (list: readonly StoredAthlete[]) => [...list].sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map((a) => a.id)
   return { kind: 'ask', suggested: oldest(filled.filter((a) => a.isSelf)), others: oldest(filled.filter((a) => !a.isSelf)) }
 }
 

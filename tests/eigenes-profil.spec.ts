@@ -45,6 +45,12 @@ test.describe('Übergang', () => {
     const athletes = [mitMessung('athlete-1'), mitMessung('b', { name: 'Betreut' })]
     expect(separationStep({ athletes, ownPool: true, needed: true })).toEqual({ kind: 'ask', suggested: ['athlete-1'], others: ['b'] })
   })
+  test('auch wer nur Training oder Körperwerte hat, wird gefragt', () => {
+    for (const nur of [{ workouts: [{ id: 'w' }] }, { biometrics: [{ measuredOn: '2026-01-01' }] }, { meals: [{ id: 'm' }] }]) {
+      expect(separationStep({ athletes: [person('athlete-1', nur as never)], ownPool: true, needed: true }).kind, Object.keys(nur)[0]).toBe('ask')
+    }
+    expect(separationStep({ athletes: [person('athlete-1')], ownPool: true, needed: true })).toEqual({ kind: 'startEmpty' })
+  })
   test('ein benanntes eigenes Profil steht unter den Vorschlägen', () => {
     expect(separationStep({ athletes: [mitMessung('athlete-1', { name: 'Ich' })], ownPool: true, needed: true })).toMatchObject({ suggested: ['athlete-1'] })
   })
@@ -92,7 +98,8 @@ test('Migration: persönliche Tabellen kennen den Teamzugriff nicht', () => {
   const regeln = [...text.matchAll(/create policy[\s\S]*?;/g)].map((m) => m[0])
   expect(regeln).toHaveLength(7)
   for (const r of regeln) expect(r).not.toContain('can_use_pool')
-  // Einziger Teamzugriff: der Umzugsvermerk ohne die neue Kennung.
-  expect(text.match(/can_use_pool/g)).toHaveLength(1)
+  // Drei Stellen: der Umzugsvermerk ohne die neue Kennung, und die beiden Wächter
+  // am Teambestand, die Fremden nichts verraten dürfen.
+  expect(text.match(/can_use_pool/g)).toHaveLength(3)
   expect(text).not.toMatch(/insert into public\.entitlements|grant[^;]*delete/i)
 })

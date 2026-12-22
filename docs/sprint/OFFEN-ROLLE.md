@@ -41,5 +41,5 @@ Vollständige Trennung vom Teambestand; der bezahlte Trainertarif enthält Athle
 ## Noch zu prüfen
 
 - Neue Schemafassung für die Rolle (Rückfrage bei der Koordination läuft): offene alte Fassungen würden `own-…` an den Teambestand senden und abgewiesen.
-- Die ganze Sammeldatei `supabase/einspielen/offene_migrationen.sql` am Stück gegen eine frische Datenbank.
+- Erledigt: Sammeldatei mit den offenen Migrationen zweimal auf einem nachgebauten Grundstand eingespielt, fehlerfrei (Zeitplaner nachgestellt; `20260924100000_push.sql` brach dort mangels Tresor ab).
 - Abnahme auf zwei echten Geräten nach dem Einspielen.

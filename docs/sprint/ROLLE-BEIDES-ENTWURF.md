@@ -40,14 +40,15 @@ sein eigenes Profil ab. Reine Athletenkonten ohne Team bleiben unverändert.
 | `personal_documents` | wie `athlete_documents` | lesen, anlegen, ändern nur `auth.uid() = owner_id`; Löschen nur als Grabstein; höchstens ein lebendes je Konto |
 | `personal_series` | wie `athlete_series` | lesen wie oben, schreiben nur über `push_personal_series` |
 | `personal_sync_revisions` | eigener Zähler samt `purged_through` | nur lesen, nur eigene Zeile |
-| `moved_profiles` | alte Kennung, `createdAt` des Profils, neue Kennung | nur lesen, nur eigene Zeile; geschrieben nur von der Übernahme |
+| `moved_profiles` | alte Kennung, `createdAt` des Profils, neue Kennung | nur lesen, nur eigene Zeile; geschrieben nur von der Übernahme. Teammitglieder erhalten über `moved_in_pool` alte Kennung und `createdAt`, nie die neue |
 
 - Nichts davon ruft `can_use_pool` auf. `push_personal_series(p_rows)` nimmt **keinen** Inhaber entgegen, er
   ist immer `auth.uid()`. DELETE und TRUNCATE sind ausdrücklich entzogen.
 - **Keine Wiederbelebung:** Steht Kennung **und** `createdAt` in `moved_profiles`, weist ein Trigger am
   Teambestand jede Änderung ab, die den Grabstein aufhebt. Das Gerät sieht einen Konflikt und liest den
   Grabstein erneut. Diese Grabsteine nimmt `purge_expired` aus, sonst liesse sich die Zeile nach 90 Tagen neu
-  anlegen. `createdAt` gehört dazu, weil `athlete-1` für eine andere Person gültig bleibt.
+  anlegen. Grabsteine tragen nie Inhalt, und derselbe Schutz gilt für
+  `athlete_series`: Früher ausgelieferte Fassungen schreiben beides unmittelbar in die Tabellen. `createdAt` gehört dazu, weil `athlete-1` für eine andere Person gültig bleibt.
 - Der verbundene **eigene** Trainer erhält Meldungen wie bisher. Die Übernahme selbst löst keine aus.
 - Kontolöschung und Aufbewahrung umfassen alle vier Tabellen.
 - `pool_measured_count` bleibt; persönliche Tabellen werden nicht gezählt.
@@ -80,9 +81,9 @@ Teams werden beim nächsten Start gefragt. Vor dem Ja steht, was geschieht:
   Gesundheitsangaben ohne Abgleich, Saisonhöhepunkte), gingen dort verloren.
 - Ausleitungen und lokale Sicherungen auf Geräten der Mitglieder holt die Übernahme nicht zurück.
 
-**Inhaber:** `claim_own_profile(from, created_at, to, expected_revision, mode)` in **einer** Transaktion.
+**Inhaber:** `claim_own_profile(from, created_at, to, expected_revision)` in **einer** Transaktion.
 
-1. Beide Zähler sperren; Inhaberschaft, `createdAt`, Revision und «noch kein eigenes Profil» prüfen.
+1. Dokumentzeile, dann beide Zähler sperren; Inhaberschaft, `createdAt`, Revision und «noch kein eigenes Profil» prüfen.
 2. Dokument und Reihen unter der neuen Kennung übertragen, **samt Grabsteinen** der Reihen (ohne Inhalt).
    Sonst lüde ein zweites Gerät gelöschte Einträge neu hoch.
 3. Kennung in den eigenen `health_entries` **und `health_shares`** nachziehen. Ohne die zweite Tabelle liesse
@@ -91,6 +92,15 @@ Teams werden beim nächsten Start gefragt. Vor dem Ja steht, was geschieht:
 
 Ein zweiter Aufruf mit gleicher Kennung und gleichem `createdAt` gibt die vergebene Kennung zurück, solange
 das Ziel lebt, und zieht nur liegen gebliebene Gesundheitszeilen nach.
+
+**Regeln für den Abgleich am Gerät (Schritt 5), aus der Prüfung der Migration:**
+
+- Eine leere Antwort auf das Schreiben eines übernommenen Profils heisst nicht «jemand war schneller»: über
+  `moved_in_pool` erkennen und nicht wiederholen, sonst endet jeder Lauf mit «unknown».
+- «Früher vom Konto bekannt, dort nicht mehr vorhanden» gilt als gelöscht, nicht als neu.
+- Verklemmung (`40P01`) und veralteter Stand (`40001`) werden wiederholt.
+- Auch das Zurückspielen einer eigenen Sicherung benennt um (`movedLocally`), sonst kommt `athlete-1` als neue
+  Person zurück.
 
 **Teammitglied:** kein Übernehmen und kein Kopieren aus dem Bestand des Inhabers. Es beginnt mit einem leeren
 eigenen Profil. Liegt sein Profil im Teambestand, gibt der Inhaber es über die vorhandene Übergabe heraus.
@@ -113,11 +123,16 @@ sie bleibt. Neu: `sensitive_consent_scopes` mit Schlüssel `(user_id, scope)`, `
 
 - Übernommen wird nur nach Art: `self` → `own`, `coach` → `managed`. Aus einer Trainererklärung entsteht
   **nie** eine Einwilligung für eigene Daten.
-- Vor der Übernahme wird nach `own` gefragt. Bei Nein überträgt `mode = 'empty'` keinen Inhalt: Der Server
-  prüft, dass das Gerät den ganzen Bestand gelesen hat, legt ein leeres persönliches Dokument an und räumt
-  den alten Ort. Das Gerät lädt danach nur hoch, was ohne Einwilligung erlaubt ist.
+- Vor der Übernahme wird nach `own` gefragt. Bei Nein gibt es vorerst **keine Übernahme**: Der alte Ort wird
+  dabei geleert, und ein Gerät ohne Einwilligung hält gesundheitsnahe Angaben absichtlich zurück, hat sie
+  also nicht sicher lokal. Der Weg ohne Inhalt kommt erst, wenn das Gerät das Profil vorher ungefiltert
+  sichert. Bis dahin bleibt: mit einem leeren eigenen Profil beginnen.
 - Ein Widerruf im neuen Bereich wirkt nur dort. Ein Widerruf aus einer **älteren** Fassung kennt keine
-  Bereiche und wirkt auf **beide**. Jeder neue Widerruf setzt auch die alte Zeile, damit alte Geräte aufhören.
+  Bereiche und wirkt auf **beide**. Die alte Zeile wird nur
+  widerrufen, wenn es die Betreuten betrifft oder keine Einwilligung mehr gilt: Ältere Geräte räumen auf ihren
+  Widerruf hin den **ganzen** Teambestand. Folge: Solange das eigene Profil noch im Teambestand liegt, senden
+  ältere Fassungen eigene Angaben trotz Widerruf von `own` weiter. Die Oberfläche bietet den getrennten
+  Widerruf deshalb erst nach der Trennung an; davor gilt ein Widerruf für alles.
 
 ## 7. Tarif
 
