@@ -43,7 +43,7 @@ Die lokale Sicherung bleibt vollständig erhalten. Kategorien: **Z** Zugangsdate
 | 33 | `app/` (unveränderte Testkopie des historischen Stands) | U | Referenzkopie, bleibt unverändert lokal |
 | 34 | `ergebnis/`, `lauf/` im Wurzelordner (Bedientest-Ergebnisse, Bildschirmaufnahmen, Skripte, Logs) | R/P | frühere Testläufe, Bildschirmaufnahmen mit unbekanntem Inhalt |
 | 35 | `umbau/wt/`, `umbau/pflege-bau/` (Arbeitsbäume, Baustände) | U | unveröffentlichte Arbeitsstände einzelner Agenten |
-| 36 | Zweige `umbau/sp-maengel` (22 Commits), `umbau/sp-a11y` (6), `umbau/sp-p0sync` (3) und ungesicherte Änderungen in Arbeitsbäumen (a11y, abnahme-p0, d5, f7, p0sync) | U | nicht in `umbau/integration`; nicht Teil des beauftragten Übergabezweigs; nur lokal gesichert |
+| 36 | Nicht committete Änderungen in lokalen Arbeitsbäumen (a11y, abnahme-p0, d5, f7, p0sync) und deren Diff-Snapshots | U | Zwischenstände ohne Prüfung; nur lokal gesichert. (Die drei nicht integrierten Zweige `sp-maengel`, `sp-a11y`, `sp-p0sync` sind separat im Repository, nicht Teil des Übergabezweigs.) |
 | 37 | Persönliche Konfiguration und Anmeldedaten des Entwicklungsrechners (Benutzer-Konfigurationsordner, Token-Speicher der Werkzeuge) | Z/P | nie übertragen |
 
 **Anzahl der Ausschlusseinträge: 37.**

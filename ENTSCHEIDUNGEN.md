@@ -41,4 +41,4 @@ integriert, **nicht abgenommen**, sofern nicht ausdrücklich «abgenommen» steh
 3. `planFit` für Kampfsport: Vorlagenauswahl; `gi_grip_hang` gleich `judogi_chin_up_hold`?
 4. Rechtliche Prüfung des Einwilligungstextes bei Rolle «beides».
 5. Kosten und Kontingent für Cloud-Zeitpläne (Monatslauf, Statusberichte).
-6. Umgang mit den drei lokal verbliebenen, nicht integrierten Arbeitszweigen (siehe [MASTERSTATUS.md](MASTERSTATUS.md)).
+6. Integration der drei noch nicht gemergten Arbeitszweige `umbau/sp-maengel`, `umbau/sp-a11y`, `umbau/sp-p0sync` (siehe [MASTERSTATUS.md](MASTERSTATUS.md)); Verbleib der nur lokal gesicherten, nicht committeten Änderungen.
