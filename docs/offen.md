@@ -18,6 +18,21 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
+## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-leistung`)
+
+Verzeichnis, Regeln und Prüfung: `docs/forschung/referenzdb/README.md`. Paket 1 (OpenPowerlifting, Schwimmen Born 2022, CMJ) ist doppelt gerechnet, durch KI unabhängig geprüft und an die Sitzung Referenzen übergeben. In der App ist noch nichts eingebaut.
+
+| Was | Wartet auf |
+|---|---|
+| Einbau der Gruppen ohne `zurueck_grund`, mit Prüffall für die Richtung der Perzentile beim Schwimmen | Sitzung Referenzen |
+| Sprint Olympiatoppen: Ablage CC0, Artikel sagt «Daten des Verbands, nicht teilbar». Werte zurückgehalten; die zusammengefassten Werte stehen noch in der Historie des Zweigs (Commit 49ebd65) | Entscheidung des Nutzers |
+| OpenPowerlifting: vom Projekt gemeinfrei gegeben, aber von Verbänden gesammelt; deren Rechte sind nicht geprüft. Betrifft auch van den Hoek 2024. OpenWeightlifting nach demselben Massstab entscheiden | Entscheidung des Nutzers |
+| Dublin-Stufentests und Marathon 2000–2019: Rechte nur durch Rückfrage bei den Urhebern zu klären | Entscheidung des Nutzers |
+| Concept2, World Aquatics, World Athletics, HYROX: gesperrt ohne schriftliche Zustimmung | Entscheidung des Nutzers |
+| Mindestzahlen für die Anzeige (Vorschlag: Quartile ab 120, P10/P90 ab 400 Personen) | Entscheidung des Nutzers |
+| Pflichtfeld Bahnlänge bei `swim_50m`, `swim_100m`, `swim_400m`; Mittelwert aus drei Sprüngen beim CMJ | Sitzung Referenzen |
+| Suche nach weiteren offenen Datensätzen, Beispieldaten der Projekte | Sitzung Referenzdatenbank (läuft) |
+
 ## Stand 22.12. — Forschung Welle 2: Messvarianten (Zweig `cloud/s-wissenschaft-ad`)
 
 Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtests als Zusatz. Ergebnis: `docs/forschung/welle2/varianten.md` und `varianten.json`, Tabellen in `werte/`. Je Quelle zwei getrennte Lesungen und ein Endurteil, durch KI-Agenten, nicht durch Menschen. In der App ist noch nichts eingebaut.
