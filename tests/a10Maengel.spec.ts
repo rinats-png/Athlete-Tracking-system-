@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { fieldsForDose, setFieldsFor } from '../src/domain/library'
+import { correctedSets, workoutFromSets } from '../src/domain/setLog'
 import { customSession } from '../src/domain/freeSession'
 import { createOwnBlock, mondayOf } from '../src/domain/trainingBlock'
 import { exportPlan } from '../src/domain/planFile'
@@ -51,6 +52,14 @@ function ruleBlock(): StoredTrainingBlock {
   b.sessions = [ruleSession('vo2_4x4', 'r1', 1), ruleSession('max_strength_80', 'r2', 3), ruleSession('rst_30m', 'r3', 5)]
   return b
 }
+
+test('A10-8: Korrektur im Log gilt für die Sätze der Erledigung, gelöschte fallen weg', () => {
+  const sets = [1, 2].map((set) => ({ part: 0, exerciseId: 'x', name: 'x', set, reps: 5, weightKg: 100, rir: 8, rpe: null, durationS: null, distanceM: null }))
+  const before = workoutFromSets(sets, { id: 'w', day: '2026-10-27', title: '', diarySessionId: 'd', now: NOW, newId: (() => { let n = 0; return () => `i${n++}` })(), legacyOf: () => undefined })!
+  const after = { ...before, exercises: [{ ...before.exercises[0], sets: [{ ...before.exercises[0].sets[0], weightKg: 110 }] }] }
+  // Der im Log auf 5 begrenzte RIR bleibt in der Erledigung, wie er erfasst wurde.
+  expect(correctedSets(sets, before, after)).toEqual([{ ...sets[0], weightKg: 110 }])
+})
 
 test.describe('A10-4: Angebot mit Regeln, die nicht gelten', () => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)

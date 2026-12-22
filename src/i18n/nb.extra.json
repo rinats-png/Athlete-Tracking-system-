@@ -4111,8 +4111,8 @@
     "shareDetails": "Flyttinger og sett: treneren ser når du flytter en økt (dag, klokkeslett) og settene du registrerer per økt",
     "detailsNote": "På som standard sammen med «Fullført». Slår du det av, stopper fremtidige meldinger, og det treneren allerede kunne se, slettes.",
     "detailsFailed": "Planen er godtatt, men «Flyttinger og sett» kunne ikke slås av. Slå det av ved planen når du er tilkoblet igjen.",
-    "emptyUnits_one": "{{count}} økt ville komme tom frem, fordi regelen ikke gjelder for profilen din. Legg inn idrett og treningsår i profilen, eller be om en annen plan.",
-    "emptyUnits_other": "{{count}} økter ville komme tomme frem, fordi reglene ikke gjelder for profilen din. Legg inn idrett og treningsår i profilen, eller be om en annen plan."
+    "emptyUnits_one": "{{count}} økt ville komme tom frem, fordi regelen ikke gjelder for deg eller ikke er kontrollert ennå. Sjekk idrett og treningsår i profilen, eller be om en annen plan.",
+    "emptyUnits_other": "{{count}} økter ville komme tomme frem, fordi reglene ikke gjelder for deg eller ikke er kontrollert ennå. Sjekk idrett og treningsår i profilen, eller be om en annen plan."
   },
   "assign": {
     "off": "Tildel plan",
@@ -4150,7 +4150,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Flyttede økter",
     "noMoves": "Ingen flyttinger.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Planen inneholder regelbaserte økter. De kommer bare frem hvis personens profil har idrett og treningsår og regelen gjelder. Ellers kan personen ikke godta planen."
   },
   "lib": {
     "save": "Lagre som mal",

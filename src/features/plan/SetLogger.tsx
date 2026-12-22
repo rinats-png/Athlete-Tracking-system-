@@ -249,7 +249,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     const id = current(i, p).id
     const e = id ? byId.get(id) : undefined
     const fields: SetField[] = e ? setFieldsFor(e.parameters) : p.type === 'library_exercise' ? ['weightKg', 'reps', 'rpe'] : LEGACY_FIELDS
-    return fieldsForDose(fields, plannedReps(p))
+    // Die Vorgabe gilt der geplanten Übung; ein Ersatz behält seine eigenen Felder.
+    return swaps.some((s) => s.part === i) ? fields : fieldsForDose(fields, plannedReps(p))
   }
 
   // Neue Einheit oder getauschte Übung: Zeilen neu anlegen (mit dem, was beim letzten Mal war).
@@ -362,6 +363,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     // Mit ungültiger Eingabe wird nichts abgehakt; die Meldung steht in der Karte.
     if (!was && invalidSetFields(rows[i]?.[n]?.values ?? {}).length > 0) {
       setStage(false)
+      return
+    }
+    // Unlesbarer Text im Feld (rot markiert) kommt als «leer» an: nicht abhaken, sondern hinspringen.
+    const bad = !was && document.querySelector<HTMLInputElement>(`:is([data-testid^="setlog-${i}-${n}-"], [data-testid^="setlog-focus-"])[data-number-state="invalid"]`)
+    if (bad) {
+      bad.focus()
       return
     }
     const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }
@@ -523,7 +530,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 {t('workout.focus.exercise', { n: focus.order, of: parts.length })}
                 {focus.superset && <span className="ml-2 rounded-pill bg-accent-quiet px-2 text-accent-text" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
               </p>
-              <p className="font-display text-[30px] leading-none font-semibold" data-testid="setlog-focus-name">{focus.name}</p>
+              <p className="font-display text-[30px] leading-none font-semibold [overflow-wrap:anywhere]" data-testid="setlog-focus-name">{focus.name}</p>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
