@@ -302,7 +302,7 @@
   "meaning": {
     "title": "Was bedeutet das?",
     "hint": "Gerechnet aus deinen Messungen und, wo es eine gibt, aus der genannten Vergleichsgruppe. Nichts davon ist eine medizinische Aussage.",
-    "percentile": "Von 100 Personen aus der Gruppe «{{group}}» lägen rund {{below}} unter deinem Wert und {{above}} darüber.",
+    "percentile": "Von 100 Werten der Gruppe «{{group}}» lägen rund {{below}} unter deinem Wert und {{above}} darüber.",
     "band": "Die Quelle ordnet diesen Wert dem Band «{{band}}» zu, bezogen auf {{group}}. Ein Perzentil gibt sie nicht her.",
     "noReference": "Für diesen Test gibt es keine publizierte Vergleichsgruppe. Der Wert sagt etwas über dich im Vergleich zu dir selbst — und mehr behauptet die App hier nicht.",
     "changeFirst": "Noch keine Vormessung: Ab der zweiten Messung siehst du den Unterschied, ab der fünften auch, ob er mehr ist als deine übliche Schwankung.",
@@ -321,11 +321,11 @@
       "median": "Median der Gruppe: {{median}}",
       "alone": "Bisher hat niemand sonst im Kader diesen Test gemessen. Ab zwei Messungen steht hier ein Vergleich."
     },
-    "percentileModel": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{below}} unter deinem Wert und ≈{{above}} darüber.",
+    "percentileModel": "Schätzung aus Mittelwert und Streuung: Von 100 Werten der Gruppe «{{group}}» lägen etwa ≈{{below}} unter deinem Wert und ≈{{above}} darüber.",
     "limitSwim": "Damit die nächste Messung vergleichbar ist: Becken, Schwimmstil, Startart, Zeitnahme und Tageszeit gleich halten.",
     "changeFirstProtocol": "Noch keine Vormessung unter denselben Bedingungen. Messungen mit anderer Methode, anderem Protokoll oder anderer Last zeigen keine Veränderung von dir, sondern eine andere Messung.",
-    "percentileLower": "Von 100 Personen aus der Gruppe «{{group}}» lägen rund {{above}} über deinem Wert und {{below}} darunter. Hier ist der niedrigere Wert der bessere.",
-    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere.",
+    "percentileLower": "Von 100 Werten der Gruppe «{{group}}» lägen rund {{above}} über deinem Wert und {{below}} darunter. Hier ist der niedrigere Wert der bessere.",
+    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Werten der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere.",
     "changeNoBasis": "Ob der Unterschied mehr ist als deine übliche Schwankung, lässt sich diesmal nicht sagen. Den Grund findest du unter «Deine Entwicklung»."
   },
   "metricMeaning": {

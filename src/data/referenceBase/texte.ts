@@ -39,53 +39,61 @@ const H_LAUF = {
   de: 'Teil einer Testreihe in Schule oder Hochschule; Bahn, Zahl der Versuche und Pausen davor nennt die Quelle nicht. Die Werte gelten für die benannte Gruppe in China und nur für Männer und Jungen; deshalb nur der Abstand zum Mittel.',
   en: 'Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average.',
 }
+const H_LAUF_STUDENTEN = {
+  de: 'Teil einer Testreihe in Schule oder Hochschule; Bahn, Zahl der Versuche und Pausen davor nennt die Quelle nicht. Die Werte gelten für die benannte Gruppe in China und nur für Männer und Jungen; deshalb nur der Abstand zum Mittel. Die Studenten waren im Mittel 19,4 Jahre alt.',
+  en: 'Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average. The students were 19.4 years old on average.',
+}
 const H_RUDERN_ZEIT = {
   de: 'Auf dem Concept2 gemessen. Dämpfer und Zahl der Versuche nennt die Quelle nicht. Lizenzierte Ruderer aus sieben Vereinen, 36 bis 55 Personen je Gruppe; deshalb nur der Abstand zum Mittel.',
   en: 'Measured on a Concept2. The source does not state damper setting or number of attempts. Licensed rowers from seven clubs, 36 to 55 people per group; therefore only the distance to the average.',
 }
 const H_RUDERN_WATT = {
-  de: 'Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel.',
-  en: 'Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer\'s formula. Participants of an international regatta from ten countries; therefore only the distance to the average.',
+  de: 'Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel. Gemessen während der Regatta, der Dämpfer ist nicht angegeben; die Teilnehmer waren im Mittel 21,5 Jahre alt. Auf einem anderen Ergometer gilt der Vergleich nicht.',
+  en: 'Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer\'s formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting not stated; the participants were 21.5 years old on average. On another ergometer the comparison does not apply.',
 }
 const H_SJ = {
-  de: 'Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel.',
-  en: 'Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average.',
+  de: 'Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei.',
+  en: 'Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.',
 }
 const H_BEEP = {
   de: 'Die Quelle zählt nur ganz gelaufene Stufen; die App rundet deine Stufe dafür ab. Schulkinder aus einer Region, keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
   en: 'The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.',
 }
 const H_MEDBALL = {
-  de: 'Ball 2 kg, sitzend mit dem Rücken an der Wand, bester von zwei Versuchen. Beinstellung und Messpunkt nennt die Quelle nicht. Spieler aus Regionalauswahlen; das Perzentil dient deshalb nur zur Orientierung.',
-  en: '2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only.',
+  de: 'Ball 2 kg, sitzend mit dem Rücken an der Wand, bester von zwei Versuchen. Beinstellung und Messpunkt nennt die Quelle nicht. Spieler aus Regionalauswahlen; das Perzentil dient deshalb nur zur Orientierung. Die App wertet den besten von drei Versuchen.',
+  en: '2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only. The app uses the best of three attempts.',
 }
 const H_SPRUNGFB = {
   de: 'Mit Armschwung, bester von zwei Versuchen; die App wertet den besten von drei. Den Messpunkt nennt die Quelle nicht. Spieler einer einzigen Akademie; das Perzentil dient deshalb nur zur Orientierung.',
   en: 'With arm swing, best of two attempts; the app uses the best of three. The source does not state the measuring point. Players from a single academy; the percentile is therefore for orientation only.',
 }
 const H_CROSSFIT = {
-  de: 'Selbst eingetragene Bestzeiten aus Online-Profilen, niemand hat sie überprüft. Der Vergleich gilt nur mit der Standardlast der Anleitung. Wie viele Personen je Workout zählen, nennt die Quelle nicht; deshalb nur der Abstand zum Mittel.',
-  en: 'Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average.',
+  de: 'Selbst eingetragene Bestzeiten aus Online-Profilen, niemand hat sie überprüft. Der Vergleich gilt nur mit der Standardlast der Anleitung. Wie viele Personen je Workout zählen, nennt die Quelle nicht; deshalb nur der Abstand zum Mittel. Bei Fran nennt die Quelle die Art der Klimmzüge nicht.',
+  en: 'Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average. For Fran the source does not state the type of pull-up.',
 }
 const H_LIEGE = {
   de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch.',
   en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high.',
 }
+const H_LIEGE_KNIE = {
+  de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch. Auf den Knien gewertet wurden nur Frauen, die den gestreckten Liegestütz nicht schafften.',
+  en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high. Only women who could not do the straight-body push-up were scored on the knees.',
+}
 const H_SCHWIMM = {
-  de: 'Offizielle Wettkampfzeiten auf der 25-m-Bahn, bei 50, 100 und 400 m ohne Lagenangabe Freistil. Verglichen wird mit den Jahresbestzeiten 2003 bis 2019; ein einzelnes Rennen fällt dagegen meist etwas tiefer aus. Das Perzentil dient deshalb nur zur Orientierung.',
-  en: 'Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only.',
+  de: 'Offizielle Wettkampfzeiten auf der 25-m-Bahn, bei 50, 100 und 400 m ohne Lagenangabe Freistil. Verglichen wird mit den Jahresbestzeiten 2003 bis 2019; ein einzelnes Rennen fällt dagegen meist etwas tiefer aus. Das Perzentil dient deshalb nur zur Orientierung. Ob das Alter am Renntag oder nach Jahrgang gezählt ist, nennt die Quelle nicht.',
+  en: 'Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only. The source does not state whether age is counted on race day or by year of birth.',
 }
 const H_PLANK = {
   de: 'Eine Korrektur der Haltung ist erlaubt, beim zweiten Verlust endet der Test. Kinder aus elf Orten, keine Zufallsauswahl; bei den Jungen verlaufen die Werte nicht gleichmässig mit dem Alter. Das Perzentil dient deshalb nur zur Orientierung.',
   en: 'One correction of posture is allowed; the test ends at the second loss of form. Children from eleven sites, not a random sample; for boys the values do not change evenly with age. The percentile is therefore for orientation only.',
 }
 const H_WINGATE = {
-  de: 'Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung.',
-  en: 'Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only.',
+  de: 'Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App startet fliegend und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht.',
+  en: 'Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.',
 }
 const H_GRIFF = {
-  de: 'Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche; die App misst mit gebeugtem Ellbogen. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
-  en: 'Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts; the app measures with a bent elbow. Not a random sample. The percentile is therefore for orientation only.',
+  de: 'Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
+  en: 'Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts. Not a random sample. The percentile is therefore for orientation only.',
 }
 
 export const GRUPPENTEXT: Record<string, Gruppentext> = {
@@ -168,7 +176,7 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
   },
   lauf1000_studenten: {
     name: { de: 'Studenten in Jiangsu, China, 2021', en: 'Male university students in Jiangsu, China, 2021' },
-    hinweis: H_LAUF,
+    hinweis: H_LAUF_STUDENTEN,
   },
   rudern_ungarn: {
     name: { de: 'Rudern, Vereine in Ungarn', en: 'Rowing, clubs in Hungary' },
@@ -208,7 +216,7 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
   },
   liege40_knie: {
     name: { de: 'Frauen in Norwegen, 40 s auf den Knien', en: 'Women in Norway, 40 s on the knees' },
-    hinweis: H_LIEGE,
+    hinweis: H_LIEGE_KNIE,
   },
   schwimmen_kurzbahn: {
     name: { de: 'Wettkampfschwimmen in Europa, 25-m-Bahn', en: 'Competitive swimming in Europe, 25 m pool' },

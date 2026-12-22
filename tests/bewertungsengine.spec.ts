@@ -54,13 +54,13 @@ function passt(e: ReferenceEntry, s: SubjectContext, values: Record<string, numb
   if (s.ageYears == null) {
     if (e.ageMin > 0 || e.ageMax < 120) return false
   } else if (s.ageYears < e.ageMin || s.ageYears > e.ageMax) return false
+  // Abbruch oder Abweichung sperrt jede Norm.
+  if (s.protocolDeviated) return false
   const r = e.requires
   if (!r) return true
   const haupt = s.mainSport
   const eigen = !e.disciplineIds || e.disciplineIds.includes(haupt?.disciplineId ?? '')
   if (r.protocolVersions && !r.protocolVersions.includes(s.protocolVersion ?? '')) return false
-  // Abbruch oder Abweichung: gilt für jede Norm, die Verfahren oder Fassung verlangt.
-  if ((r.protocolVersions || r.methods) && s.protocolDeviated) return false
   if (Object.entries(r.values ?? {}).some(([k, soll]) => values[k] !== soll)) return false
   if (r.methods && !(r.methods as string[]).includes(s.method ?? '')) return false
   if (r.performanceLevels && !(eigen && haupt?.performanceLevel && r.performanceLevels.includes(haupt.performanceLevel))) return false
@@ -527,7 +527,8 @@ test('verlangte Merkmale: ohne Angabe oder abweichend gibt es den Grund statt de
   const pruefeMerkmal = (requires: ReferenceEntry['requires'], faelle: [SubjectContext, RatingGap | null, Record<string, number>?][]) =>
     withReference({ ...basis, requires }, (e) => {
       for (const [s, grund, eingaben] of faelle) {
-        const values = { gripKg: 45, ...eingaben }
+        // Sitzend: sonst nennt die Auswahl zuerst die fehlende Haltung der Bevölkerungswerte.
+        const values = { gripKg: 45, posture: 1, ...eingaben }
         const sel = selectReferences('grip_strength', values, s)
         const wo = `${JSON.stringify(requires)} ${JSON.stringify(s)}`
         expect(sel.all.some((c) => c.comparison.entry === e), wo).toBe(grund == null)
@@ -724,7 +725,9 @@ test('unmögliche Werte aus einer Sicherung oder einem Abgleich bekommen keine S
     [ergebnis(sjft, { sjft_index: -3 }), judo],
     // Eingabe ausserhalb der Grenzen des Katalogfelds (hrEnd ab 80).
     [ergebnis(sjft, { sjft_index: 2, totalThrows: 25 }, { values: { throwsA: 5, throwsB: 10, throwsC: 10, hrEnd: 10, hrAfter1min: 40 } }), judo],
-    [ergebnis('grip_strength', { gripKg: 9999 }, { ageYears: 12 }), kind],
+    // Jede Eingabe für sich möglich, der Index nicht (110 statt 28 Würfe): ohne Grenze die oberste Klasse.
+    [ergebnis(sjft, { sjft_index: 3.2, totalThrows: 110 }, { values: { throwsA: 30, throwsB: 40, throwsC: 40, hrEnd: 200, hrAfter1min: 152 } }), judo],
+    [ergebnis('grip_strength', { gripKg: 9999 }, { ageYears: 10, values: { posture: 1 } }), kind],
   ]
   for (const [r, kontext] of faelle) {
     const wo = JSON.stringify([r.metrics, r.values])

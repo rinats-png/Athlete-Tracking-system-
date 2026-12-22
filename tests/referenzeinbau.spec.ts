@@ -358,6 +358,15 @@ test.describe('Gruppe C: Kraft und Kraftausdauer', () => {
       ['ohne Zeitgrenze', s(35), 'other_variant', { pushUpForm: 3 }],
       ['Form offen', s(35), 'no_variant'],
     ])
+    // Nur Quartile veröffentlicht: dazwischen steht der Bereich, kein gerechnetes Perzentil.
+    for (const [slug, id, extra, person_] of [
+      ['modified_push_up_test', 'liege40-kjaer-male-30-39', { pushUpForm: 1 }, s(35)],
+      ['vertical_jump_reach', 'reach-kjaer-male-30-39', { takeOff: 1 }, s(35, { method: 'reach_height', protocolVersion: '1.0' })],
+    ] as const) {
+      const [unten, oben] = regel(id).values!
+      const c = selectReferences(slug, { [regel(id).metricKey]: (unten + oben) / 2, ...extra }, person_).all[0].comparison
+      expect([c.orientationPercentile ?? c.percentile, c.percentileRange], id).toEqual([null, { from: 25, to: 75 }])
+    }
     // Gruppen unter 30 Personen fehlen: Frauen gestreckt ab 50 Jahren.
     expect(selectReferences('modified_push_up_test', { reps: 9, pushUpForm: 1 }, s(55, frau)).all).toEqual([])
   })
@@ -372,14 +381,15 @@ test.describe('Gruppe C: Kraft und Kraftausdauer', () => {
     ])
   })
 
-  test('Griffkraft stehend: Mittel beider Hände, nie gegen die sitzende Gruppe', () => {
+  test('Griffkraft stehend mit gestrecktem Arm: Mittel beider Hände; gebeugt oder sitzend nie gegen diese Gruppe', () => {
     const s = person(null, null, 45)
-    const werte = { gripKg: 50, grip_mean_kg: 48, posture: 2 }
-    // Daneben die internationale Gruppe aus gemischter Haltung, ebenfalls nur Orientierung.
-    expect(befund('grip_strength', werte, s)).toEqual(['griff-genofit-male-40-49', 'grip-intl-male-45-49'])
-    expect(befund('grip_strength', { ...werte, posture: 1 }, s)).not.toContain('griff-genofit-male-40-49')
+    const werte = { gripKg: 50, grip_mean_kg: 48, posture: 3 }
+    expect(befund('grip_strength', werte, s)).toEqual(['griff-genofit-male-40-49'])
+    expect(befund('grip_strength', { ...werte, posture: 1 }, s)).toEqual(['grip-intl-male-45-49'])
+    // Ellbogen gebeugt, die Haltung der Anleitung: keine Quelle hat so gemessen.
+    expect(befund('grip_strength', { ...werte, posture: 2 }, s)).toBe('other_variant')
     // Nur eine Hand gemessen: es gibt kein Mittel und damit keinen Vergleich.
-    expect(befund('grip_strength', { gripKg: 50, posture: 2 }, s)).toEqual(['grip-intl-male-45-49'])
+    expect(selectReferences('grip_strength', { gripKg: 50, posture: 3 }, s).all).toEqual([])
   })
 })
 
@@ -421,7 +431,7 @@ test.describe('Gruppe C: Ausdauer und Zeiten', () => {
     expect([14, 17, 20].map((a) => lauf(person(null, null, a)))).toEqual([
       ['lauf1000-china2019-male-13-15'], ['lauf1000-china2019-male-16-18'], ['lauf1000-jiangsu-male-18-24'],
     ])
-    expect(lauf(person(null, null, 18))).toEqual(['lauf1000-china2019-male-16-18', 'lauf1000-jiangsu-male-18-24'])
+    expect(lauf(person(null, null, 18))).toEqual(['lauf1000-jiangsu-male-18-24'])
     expect(selectReferences('run_1000m', { durationSeconds: 240 }, person(null, null, 20, frau)).all).toEqual([])
     const schnell = selectReferences('run_1000m', { durationSeconds: 200 }, person(null, null, 20)).all[0]
     expect([schnell.comparison.percentFromMean! > 0, schnell.comparison.percentile, schnell.level]).toEqual([true, null, null])
@@ -476,11 +486,14 @@ test.describe('Gruppe C: Ausdauer und Zeiten', () => {
 
   test('Fran und Grace: selbst gemeldet, nur Abstand zum Mittel; Fran ohne Frauen', () => {
     const s = (alter: number, over = {}) => person('functional_fitness', 'recreational', alter, over)
-    const sel = selectReferences('fran', { durationSeconds: 300 }, s(25))
+    const sel = selectReferences('fran', { durationSeconds: 300, workoutLoad: 1 }, s(25))
     expect([sel.all.map((c) => c.ruleId), sel.all[0].comparison.percentile, sel.gap]).toEqual([['fran-mangine-male-18-34'], null, 'mean_only'])
-    expect(befund('grace', { durationSeconds: 200 }, s(40, frau))).toEqual(['grace-mangine-female-ab35'])
-    expect(selectReferences('fran', { durationSeconds: 300 }, s(25, frau)).all).toEqual([])
-    expect(selectReferences('fran', { durationSeconds: 300 }, person('football', 'elite', 25)).all).toEqual([])
+    expect(befund('grace', { durationSeconds: 200, workoutLoad: 1 }, s(40, frau))).toEqual(['grace-mangine-female-ab35'])
+    expect(selectReferences('fran', { durationSeconds: 300, workoutLoad: 1 }, s(25, frau)).all).toEqual([])
+    // Angepasste oder nicht genannte Last: kein Vergleich.
+    expect(selectReferences('fran', { durationSeconds: 300, workoutLoad: 2 }, s(25))).toMatchObject({ all: [], gap: 'other_variant' })
+    expect(selectReferences('fran', { durationSeconds: 300 }, s(25))).toMatchObject({ all: [], gap: 'no_variant' })
+    expect(selectReferences('fran', { durationSeconds: 300, workoutLoad: 1 }, person('football', 'elite', 25)).all).toEqual([])
   })
 })
 

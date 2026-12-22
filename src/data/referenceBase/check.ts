@@ -360,3 +360,22 @@ export function pruefeZurueckgezogen(roh: readonly unknown[], basis: Pick<Refere
   })
   return fehler
 }
+
+/**
+ * Jeder aktive Vergleichswert muss aus der Referenzbasis stammen und seine
+ * Quelle mit DOI nennen. Von Hand eingetragene Werte wie die frühere
+ * Griffkraft beim Fechten fallen damit beim Bau auf.
+ */
+export function pruefeHerkunft(
+  aktiv: readonly { id?: string; testSlug: string; metricKey: string; source: { study: string } }[],
+  basis: Pick<Referenzbasis, 'eintraege'>,
+): string[] {
+  const bekannt = new Map(basis.eintraege.map((e) => [e.id, e]))
+  return aktiv.flatMap((r) => {
+    const name = r.id ?? `${r.testSlug}/${r.metricKey}`
+    const e = r.id ? bekannt.get(r.id) : undefined
+    if (!e) return [`${name}: aktiver Vergleichswert ohne Eintrag in der Referenzbasis`]
+    if (e.testSlug !== r.testSlug || e.metricKey !== r.metricKey) return [`${name}: gehört in der Basis zu einer anderen Kennzahl`]
+    return /https:\/\/doi\.org\/10\./.test(r.source.study) ? [] : [`${name}: Quellenangabe ohne DOI`]
+  })
+}

@@ -302,7 +302,7 @@
   "meaning": {
     "title": "¿Qué significa esto?",
     "hint": "Calculado a partir de tus mediciones y, cuando lo hay, del grupo de comparación indicado. Nada de ello es una afirmación médica.",
-    "percentile": "De 100 personas del grupo «{{group}}», aproximadamente {{below}} estarían por debajo de tu valor y {{above}} por encima.",
+    "percentile": "De 100 valores del grupo «{{group}}», aproximadamente {{below}} estarían por debajo de tu valor y {{above}} por encima.",
     "band": "La fuente asigna este valor a la banda «{{band}}», respecto a {{group}}. No da ningún percentil.",
     "noReference": "No hay grupo de comparación publicado para este test. El valor dice algo de ti comparado contigo mismo — y la app no afirma nada más aquí.",
     "changeFirst": "Aún no hay medición anterior: desde la segunda ves la diferencia, desde la quinta también si supera tu variación habitual.",
@@ -321,11 +321,11 @@
       "median": "Mediana del grupo: {{median}}",
       "alone": "Nadie más de la lista ha medido aún este test. A partir de dos mediciones aparece aquí una comparación."
     },
-    "percentileModel": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{below}} quedarían por debajo de tu valor y ≈{{above}} por encima.",
+    "percentileModel": "Estimación a partir de la media y la dispersión: de 100 valores del grupo «{{group}}», unos ≈{{below}} quedarían por debajo de tu valor y ≈{{above}} por encima.",
     "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día.",
     "changeFirstProtocol": "Aún no hay una medición anterior en las mismas condiciones. Las mediciones con otro método, protocolo o carga no muestran un cambio en ti, sino una medición distinta.",
-    "percentileLower": "De 100 personas del grupo «{{group}}», aproximadamente {{above}} estarían por encima de tu valor y {{below}} por debajo. Aquí el valor más bajo es el mejor.",
-    "percentileModelLower": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{above}} quedarían por encima de tu valor y ≈{{below}} por debajo. Aquí el valor más bajo es el mejor.",
+    "percentileLower": "De 100 valores del grupo «{{group}}», aproximadamente {{above}} estarían por encima de tu valor y {{below}} por debajo. Aquí el valor más bajo es el mejor.",
+    "percentileModelLower": "Estimación a partir de la media y la dispersión: de 100 valores del grupo «{{group}}», unos ≈{{above}} quedarían por encima de tu valor y ≈{{below}} por debajo. Aquí el valor más bajo es el mejor.",
     "changeNoBasis": "Esta vez no se puede decir si la diferencia supera tu variación habitual. El motivo está en «Tu evolución»."
   },
   "metricMeaning": {

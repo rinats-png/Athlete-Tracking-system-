@@ -49,6 +49,8 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['swim_100m_backstroke', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
   ['swim_100m_breaststroke', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
   ['swim_100m_butterfly', 'durationSeconds', { raceTime: 1 }, { raceTime: 2 }],
+  ['fran', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
+  ['grace', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
 ]
 
 test.describe('Fachlogik', () => {
@@ -132,7 +134,7 @@ test.describe('Fachlogik', () => {
     const s = (ageYears: number | null): SubjectContext => ({ sex: 'male', ageYears, disciplineIds: [] })
     expect(referencedChoices('grip_strength', 'posture', s(15))).toEqual([1])
     expect(referencedChoices('grip_strength', 'posture', s(null))).toEqual([1])
-    expect(referencedChoices('grip_strength', 'posture', s(19))).toEqual([])
+    for (const alter of [12, 16, 19]) expect(referencedChoices('grip_strength', 'posture', s(alter))).toEqual([])
   })
 
   test('Frage nach den Messverfahren nennt den Wechsel der Variante', () => {

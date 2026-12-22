@@ -799,7 +799,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Die Differenz zur Standreichhöhe ist das Ergebnis.", "The difference to standing reach is the result."),
       bi("3 Versuche.", "3 attempts."),
     ],
-    scoring: bi("Sprunghöhe in cm. Die App hat dafür keine Norm; vergleiche mit deinen eigenen Werten.", "Jump height in cm. The app has no norm for this; compare with your own results."),
+    scoring: bi("Sprunghöhe in cm. Vergleichswerte gibt es nur für den Sprung aus dem Stand.", "Jump height in cm. Comparison values exist only for the jump from standing."),
   },
   illinois_agility: {
     goal: bi("Vorgeplante Richtungswechselgeschwindigkeit.", "Pre-planned change-of-direction speed."),
@@ -909,9 +909,9 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     setup: bi("Matte, Timer/Zähler.", "Mat, timer/counter."),
     steps: [
       bi("Standardisierte modifizierte Ausgangsposition einnehmen.", "Assume the standardised modified starting position."),
-      bi("Brust bis definierte Tiefe absenken.", "Lower the chest to the defined depth."),
+      bi("40-Sekunden-Form: unten mit beiden Händen die Hüfte berühren. Ohne Zeitgrenze: die Brust jedes Mal gleich tief absenken.", "40-second form: touch the hips with both hands at the bottom. Untimed: lower the chest to the same depth every time."),
       bi("Vollständig hochdrücken.", "Push up fully."),
-      bi("Maximal gültige Wiederholungen nach festem App-Standard.", "Maximum valid repetitions according to the fixed app standard."),
+      bi("Gültige Wiederholungen zählen: in 40 Sekunden oder ohne Zeitgrenze bis zum Ende, je nach gewählter Form.", "Count valid repetitions: within 40 seconds, or untimed until you stop, depending on the chosen form."),
     ],
     abort: [bi("Teil-ROM/Positionsverlust.", "Partial ROM/loss of position.")],
     standardise: [bi("Gleiche Hand-/Knieposition und ROM.", "Same hand/knee position and ROM.")],

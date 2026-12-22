@@ -302,7 +302,7 @@
   "meaning": {
     "title": "Wat betekent dit?",
     "hint": "Berekend uit je metingen en, waar die er is, uit de genoemde vergelijkingsgroep. Niets daarvan is een medische uitspraak.",
-    "percentile": "Van 100 mensen uit de groep “{{group}}” zouden er ongeveer {{below}} onder jouw waarde liggen en {{above}} erboven.",
+    "percentile": "Van 100 waarden uit de groep “{{group}}” zouden er ongeveer {{below}} onder jouw waarde liggen en {{above}} erboven.",
     "band": "De bron deelt deze waarde in bij de band “{{band}}”, ten opzichte van {{group}}. Ze levert geen percentiel op.",
     "noReference": "Voor deze test bestaat geen gepubliceerde vergelijkingsgroep. De waarde zegt iets over jou vergeleken met jezelf — en de app beweert hier niets meer.",
     "changeFirst": "Nog geen eerdere meting: vanaf de tweede zie je het verschil, vanaf de vijfde ook of het meer is dan je gebruikelijke variatie.",
@@ -321,11 +321,11 @@
       "median": "Groepsmediaan: {{median}}",
       "alone": "Niemand anders in de lijst heeft deze test al gemeten. Vanaf twee metingen verschijnt hier een vergelijking."
     },
-    "percentileModel": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{below}} onder jouw waarde zitten en ≈{{above}} erboven.",
+    "percentileModel": "Schatting uit gemiddelde en spreiding: van 100 waarden uit de groep ‘{{group}}’ zouden er ongeveer ≈{{below}} onder jouw waarde zitten en ≈{{above}} erboven.",
     "limitSwim": "Om de volgende meting vergelijkbaar te houden: hetzelfde bad, dezelfde slag, startwijze, tijdmeting en tijd van de dag.",
     "changeFirstProtocol": "Nog geen eerdere meting onder dezelfde omstandigheden. Metingen met een andere methode, een ander protocol of een andere last tonen geen verandering bij jou, maar een andere meting.",
-    "percentileLower": "Van 100 mensen uit de groep “{{group}}” zouden er ongeveer {{above}} boven jouw waarde liggen en {{below}} eronder. Hier is de lagere waarde de betere.",
-    "percentileModelLower": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{above}} boven jouw waarde zitten en ≈{{below}} eronder. Hier is de lagere waarde de betere.",
+    "percentileLower": "Van 100 waarden uit de groep “{{group}}” zouden er ongeveer {{above}} boven jouw waarde liggen en {{below}} eronder. Hier is de lagere waarde de betere.",
+    "percentileModelLower": "Schatting uit gemiddelde en spreiding: van 100 waarden uit de groep ‘{{group}}’ zouden er ongeveer ≈{{above}} boven jouw waarde zitten en ≈{{below}} eronder. Hier is de lagere waarde de betere.",
     "changeNoBasis": "Of het verschil meer is dan je gebruikelijke variatie, is deze keer niet te zeggen. De reden staat onder ‘Jouw ontwikkeling’."
   },
   "metricMeaning": {

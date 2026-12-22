@@ -35,7 +35,7 @@ const SPORTDISZIPLINEN: Record<string, string[]> = {
 }
 
 export const BINDUNG: Record<string, Bindung> = {
-  // Dodds et al. 2014: Kinder und Jugendliche (Stützstellen, ±2,5 Jahre). Haltung: siehe `haltungDodds`.
+  // Dodds et al. 2014: Kinder und Jugendliche, nur mit genau 5, 10 und 15 Jahren. Nur sitzend.
   gb_bevoelkerung: 'stufe',
   // Tomkinson et al. 2025: auf «sitzend», hydraulisches Gerät und beste Hand harmonisiert.
   international_bevoelkerung: 'orientierung',
@@ -104,15 +104,13 @@ export const BINDUNG: Record<string, Bindung> = {
 }
 
 /**
- * Vorrang Griffkraft: Dodds und Tomkinson überschneiden sich bei Erwachsenen.
- * Ab 20 gilt Tomkinson (jüngere, internationale Norm, Altersbänder), davor
- * Dodds — wie in der Zweitlesung empfohlen. Die Stützstelle 20 deckt damit
- * nur noch 18 und 19 Jahre.
+ * Dodds et al. nennen ihre Perzentile «for the exact ages shown» (Tabelle 2);
+ * ±2,5 Jahre steht dort nur bei der Fallzahl. Der Wert gilt deshalb nur im
+ * genannten Lebensjahr, dazwischen gibt es keinen Vergleich — auch keinen
+ * gerechneten. Ab 16 Jahren mischen die Studien sitzend und stehend; ab 20
+ * gilt Tomkinson. Damit bleiben 5, 10 und 15 Jahre.
  */
-export const DODDS_BIS_ALTER = 19
-
-/** Zuordnung zu einer Stützstelle in vollendeten Jahren: |Alter − Stützstelle| ≤ 2,5. */
-const STUETZSTELLE_SPANNE = 2
+export const DODDS_BIS_ALTER = 15
 
 /** Die Stufen benennen die Quellen englisch; so stehen sie auch hier. */
 const STUFE: Record<string, ReferenceBand['label']> = {
@@ -130,7 +128,7 @@ const STUFE: Record<string, ReferenceBand['label']> = {
 function bezeichnung(e: ReferenzEintrag): ReferenceEntry['cohortLabel'] | null {
   switch (e.gruppe.id) {
     case 'gb_bevoelkerung':
-      return { de: 'Bevölkerung Grossbritannien, Stützstelle ±2,5 Jahre', en: 'UK population, reference age ±2.5 years' }
+      return { de: 'Bevölkerung Grossbritannien, gleiches Lebensjahr', en: 'UK population, same year of age' }
     case 'international_bevoelkerung':
       return { de: 'Bevölkerung international (69 Länder und Regionen), nur zur Orientierung', en: 'International population (69 countries and regions), orientation only' }
     case 'judo_meta_maenner': {
@@ -159,21 +157,11 @@ export const PROTOKOLLHINWEIS: Record<string, NonNullable<ReferenceEntry['protoc
   ...Object.fromEntries(Object.entries(GRUPPENTEXT).map(([id, text]) => [id, text.hinweis])),
 }
 
-/**
- * Haltung bei Dodds et al. (Table 1, Dossier C03 §3): unter 16 Jahren haben die
- * Studien nur sitzend gemessen, danach gemischt. Die Stützstellen 5, 10 und 15
- * gelten deshalb nur für sitzend Gemessenes; die Stützstelle 20 passt zu keiner
- * einzelnen Haltung und bleibt Orientierung.
- */
+/** Hinweis bei Dodds et al.: unter 16 Jahren haben die Studien nur sitzend gemessen (Table 1, Dossier C03 §3). */
 const HINWEIS_SITZEND: NonNullable<ReferenceEntry['protocolNote']> = {
-  de: 'Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand.',
-  en: 'Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.',
+  de: 'Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb etwas zu günstig aus. Gemessen wurde sitzend, gezählt der beste Wert beider Hände; hier steht die rechte Hand.',
+  en: 'The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore slightly too favourable. Measurements were taken seated and count the best value of both hands; shown here is the right hand.',
 }
-const HINWEIS_GEMISCHT: NonNullable<ReferenceEntry['protocolNote']> = {
-  de: 'Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung.',
-  en: 'At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.',
-}
-const nurSitzend = (e: ReferenzEintrag) => (e.alter.min ?? 0) < 16
 
 /**
  * SJFT-Metaanalyse, Altersgruppen im Wortlaut der Quelle: «junior (≤21 years
@@ -191,19 +179,21 @@ function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?
   const { art, min, max } = e.alter
   if (min == null) return null
   if (art === 'stuetzstelle') {
-    const ageMin = Math.max(0, min - STUETZSTELLE_SPANNE)
-    let ageMax = min + STUETZSTELLE_SPANNE
-    if (e.gruppe.id === 'gb_bevoelkerung') ageMax = Math.min(ageMax, DODDS_BIS_ALTER)
-    return ageMin > ageMax ? null : { ageMin, ageMax, ageAnchor: min }
+    if (e.gruppe.id === 'gb_bevoelkerung' && min > DODDS_BIS_ALTER) return null
+    return { ageMin: min, ageMax: min, ageAnchor: min }
   }
   if (e.gruppe.id === 'judo_meta_maenner') {
     return max == null ? { ageMin: SJFT_JUNIOREN_BIS + 1, ageMax: 120 } : { ageMin: min, ageMax: SJFT_JUNIOREN_BIS }
   }
+  // Mit 18 gilt nur die Gruppe der Studierenden (Yin): Schüler dieses Alters sind die Ausnahme.
+  if (e.gruppe.id === 'lauf1000_schueler' && max === 18) return { ageMin: min, ageMax: 17 }
   return { ageMin: min, ageMax: max ?? 120 }
 }
 
 /** Code «sitzend» aus `VARIANT_CODES.posture` (`testVariants.ts`). */
 const POSTURE_SEATED = 1
+/** Quellen, deren Griffkraft sitzend gemessen oder auf sitzend umgerechnet ist. */
+const SITZEND = new Set(['gb_bevoelkerung', 'international_bevoelkerung'])
 
 /** Was die Quelle über Sportart, Alter und Geschlecht hinaus verlangt; `undefined`, wenn nichts. */
 function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
@@ -216,7 +206,7 @@ function verlangt(e: ReferenzEintrag): ReferenceRequirements | undefined {
     ...(appMethoden ? { methods: appMethoden } : {}),
     ...(appProtokolle ? { protocolVersions: appProtokolle } : {}),
     ...(appVorgaben ? { values: appVorgaben } : {}),
-    ...(e.gruppe.id === 'gb_bevoelkerung' && nurSitzend(e) ? { values: { posture: POSTURE_SEATED } } : {}),
+    ...(SITZEND.has(e.gruppe.id) ? { values: { posture: POSTURE_SEATED } } : {}),
   }
   return Object.keys(requires).length ? requires : undefined
 }
@@ -251,13 +241,13 @@ function werteAus(s: ReferenzEintrag['statistik'], bindung: Bindung) {
 
 function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
   const dodds = e.gruppe.id === 'gb_bevoelkerung'
-  const bindung = dodds && !nurSitzend(e) ? 'orientierung' : BINDUNG[e.gruppe.id]
+  const bindung = BINDUNG[e.gruppe.id]
   const label = bezeichnung(e)
   const ages = alter(e)
   const werte = bindung ? werteAus(e.statistik, bindung) : null
   if (!bindung || bindung === 'gesperrt' || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
 
-  const note = dodds ? (nurSitzend(e) ? HINWEIS_SITZEND : HINWEIS_GEMISCHT) : e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
+  const note = dodds ? HINWEIS_SITZEND : e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
   // Ein Protokollhinweis ohne Übersetzung bliebe unsichtbar oder deutsch — dann lieber nicht anbinden.
   if (e.verfahren.protokollhinweis && !note) return null
 

@@ -302,15 +302,14 @@ const plainClass = (value: string | null | undefined) => plain(value).replace(/k
  * keine Bestätigung.
  */
 function requirementsNotMet(entry: ReferenceEntry, subject: SubjectContext): ExclusionReason[] {
-  const { requires } = entry
-  if (!requires) return []
+  const requires = entry.requires ?? {}
   const reasons: ExclusionReason[] = []
+  // Jede Quelle meint den vollständigen Ablauf: vermerkte Abweichung und Abbruch sperren immer.
+  if (subject.protocolDeviated) reasons.push('protocol_deviation')
   if (requires.protocolVersions) {
     if (!subject.protocolVersion) reasons.push('protocol_unknown')
     else if (!requires.protocolVersions.includes(subject.protocolVersion)) reasons.push('protocol_mismatch')
   }
-  // Wer Verfahren oder Fassung verlangt, meint den vollständigen Ablauf: Abbruch und Abweichung zählen.
-  if ((requires.protocolVersions || requires.methods) && subject.protocolDeviated) reasons.push('protocol_deviation')
   if (requires.methods) {
     if (!subject.method) reasons.push('method_unknown')
     else if (!(requires.methods as string[]).includes(subject.method)) reasons.push('method_mismatch')
@@ -471,6 +470,15 @@ function withheldOf(testSlug: string, keys: string[], subject: SubjectContext) {
 }
 
 /**
+ * Darunter gilt ein SJFT-Index als Eingabefehler. FESTLEGUNG DER APP, nicht der
+ * Quelle: vier Standardabweichungen unter dem Mittel der Senioren, beides aus
+ * den Klassengrenzen P20 und P80 der Metaanalyse zurückgerechnet
+ * ((11,68 + 14,22) / 2 − 4 · 2,54 / 1,683). Die oberste Klasse ist nach unten
+ * offen; ohne diese Grenze ergäbe jeder Tippfehler die höchste Stufe.
+ */
+export const SJFT_INDEX_MIN = 6.9
+
+/**
  * Kann das Gespeicherte ein Messwert sein? Formular, Kiosk und CSV-Übernahme
  * prüfen die Grenzen des Katalogfelds beim Speichern; eine Sicherung, ein
  * Abgleich oder ein alter Bestand kommt ungeprüft herein. Für abgeleitete
@@ -484,7 +492,8 @@ function isImplausible(result: StoredResult): boolean {
   const all = { ...result.values, ...result.metrics }
   return (
     test.fields.some(({ key, min, max }) => all[key] != null && ((min != null && all[key] < min) || (max != null && all[key] > max))) ||
-    REFERENCES.some((entry) => (entry.testSlug === '*' || entry.testSlug === test.slug) && all[entry.metricKey] <= 0)
+    REFERENCES.some((entry) => (entry.testSlug === '*' || entry.testSlug === test.slug) && all[entry.metricKey] <= 0) ||
+    (test.slug === 'special_judo_fitness_test' && all.sjft_index < SJFT_INDEX_MIN)
   )
 }
 

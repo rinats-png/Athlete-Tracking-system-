@@ -267,7 +267,7 @@ test('die neuen Gründe stehen in allen 8 Sprachen', () => {
 function gespeichert(over: Partial<StoredResult> = {}): StoredResult {
   return {
     id: 'r1', testSlug: 'grip_strength', performedAt: '2026-05-01T09:00:00.000Z', values: { posture: 1 }, metrics: { gripKg: 18.5 }, score: 18.5,
-    bodyWeightKg: 40, ageYears: 12, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
+    bodyWeightKg: 40, ageYears: 10, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
     createdAt: '2026-05-01T09:00:00.000Z', ...over,
   } as StoredResult
 }
@@ -310,7 +310,7 @@ test.describe('Nachrechnen mit der damaligen Fassung', () => {
         expect(jetzt).toEqual(damals)
         expect(jetzt.comparison.entry.cohortLabel).toEqual(damals.comparison.entry.cohortLabel)
         // Die heutige Auswahl folgt dem heutigen Bestand, die Messung bleibt unberührt.
-        expect(selectReferences('grip_strength', { gripKg: 18.5, posture: 1 }, { sex: 'male', ageYears: 12, disciplineIds: [] }).primary?.comparison.percentile ?? null)
+        expect(selectReferences('grip_strength', { gripKg: 18.5, posture: 1 }, { sex: 'male', ageYears: 10, disciplineIds: [] }).primary?.comparison.percentile ?? null)
           .not.toBe(damals.comparison.percentile)
       })
     })
@@ -379,7 +379,7 @@ test.describe('Bauprüfung der Referenzstände', () => {
 test('Ergebnisansicht nennt die damalige Einordnung neben der heutigen', async ({ page }) => {
   const { resetState } = await import('./helpers')
   const { emptyData } = await import('../src/lib/store/schema')
-  // Mit 12 gemessen, damals (vor der Korrektur des Geburtsdatums) als 15-Jähriger eingeordnet.
+  // Mit 10 gemessen, damals (vor der Korrektur des Geburtsdatums) als 15-Jähriger eingeordnet.
   const r = {
     ...gespeichert({ metrics: {}, values: { gripKg: 30 }, score: 30, reference: { ruleId: 'grip-dodds-male-15', referenceVersion: REFERENCE_VERSION } }),
     protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
@@ -389,7 +389,7 @@ test('Ergebnisansicht nennt die damalige Einordnung neben der heutigen', async (
   const damals = formerRatingOf(r)!
   expect(damals.level).not.toBeNull()
   const data = emptyData()
-  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '2014-01-10' })
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '2016-01-10' })
   data.athletes[0].results = [r]
   await resetState(page)
   await page.evaluate((store) => {

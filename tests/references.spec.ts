@@ -29,9 +29,11 @@ test.describe("Vergleich mit Referenzwerten", () => {
   });
 
   test("ohne Disziplin bleiben nur Bevölkerungswerte", () => {
-    const ohne = compareToReferences("grip_strength", "gripKg", 50, "higher_is_better", "male", 30, null);
-    expect(ohne.length).toBeGreaterThan(0);
-    expect(ohne.every((c) => c.entry.cohort === "population")).toBe(true);
+    const griff = { testSlug: "grip_strength", metricKey: "gripKg", method: "mean_sd", mean: 40, sd: 8 } as const;
+    withReference({ ...griff, cohort: "population", disciplineIds: undefined }, () => withReference(griff, () => {
+      const ohne = compareToReferences("grip_strength", "gripKg", 50, "higher_is_better", "male", 30, null);
+      expect(ohne.map((c) => c.entry.cohort)).toEqual(["population"]);
+    }));
   });
 
   test("Perzentil und SD-Abstand stimmen überein", () => {
@@ -81,9 +83,11 @@ test.describe("Vergleich mit Referenzwerten", () => {
   });
 
   test("das Geschlecht wird nicht übergangen", () => {
-    const frau = compareToReferences("grip_strength", "gripKg", 30, "higher_is_better", "female", 30, "fencing");
-    expect(frau.length).toBeGreaterThan(0);
-    expect(frau.some((c) => c.entry.sex === "male")).toBe(false);
+    const griff = { testSlug: "grip_strength", metricKey: "gripKg", method: "mean_sd", mean: 40, sd: 8 } as const;
+    withReference({ ...griff, sex: "female" }, () => withReference(griff, () => {
+      const frau = compareToReferences("grip_strength", "gripKg", 30, "higher_is_better", "female", 30, "mma");
+      expect(frau.map((c) => c.entry.sex)).toEqual(["female"]);
+    }));
   });
 });
 

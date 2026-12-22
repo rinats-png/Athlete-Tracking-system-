@@ -537,7 +537,8 @@
     "raceTime": "Soort tijd",
     "brakeLoad": "Remlast",
     "stopRule": "Stopregel",
-    "pushUpForm": "Vorm van de push-up"
+    "pushUpForm": "Vorm van de push-up",
+    "workoutLoad": "Last van de workout"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2381,7 +2382,8 @@
     "suggestion": "Voorstel: {{variant}}. Daarvoor bestaan onderbouwde vergelijkingswaarden.",
     "posture": {
       "1": "Zittend",
-      "2": "Staand"
+      "2": "Staand",
+      "3": "Staand, arm gestrekt"
     },
     "holdSeconds": {
       "2": "2 s",
@@ -2422,6 +2424,10 @@
     "stopRule": {
       "1": "Eerste daling van de heupen",
       "2": "Eén correctie toegestaan"
+    },
+    "workoutLoad": {
+      "1": "Zoals voorgeschreven",
+      "2": "Aangepast"
     },
     "pushUpForm": {
       "1": "40 s, gestrekt lichaam",

@@ -29,14 +29,14 @@ async function catchPrint(page: Page) {
 const prints = (page: Page) => page.evaluate(() => (window as unknown as { __prints: number }).__prints)
 
 /**
- * Der Kader als 16-jährige Ringer, sitzend gemessen. Ihre Griffkraft liegt an den Stützstellen
- * von Dodds et al. — der einen geprüften Referenz mit Perzentil, die eine
+ * Der Kader als 15-jährige Ringer, sitzend gemessen. Ihre Griffkraft liegt am Alterswert
+ * 15 von Dodds et al. — der einen geprüften Referenz mit Perzentil, die eine
  * Gruppenachse trägt. Alex über der Mitte, die vier anderen darunter.
  */
 function juniorenRinger() {
   const store = trainerDemo()
   const geburt = new Date()
-  geburt.setUTCFullYear(geburt.getUTCFullYear() - 17)
+  geburt.setUTCFullYear(geburt.getUTCFullYear() - 16)
   geburt.setUTCDate(geburt.getUTCDate() + 60)
   for (const a of store.athletes) {
     a.profile = { ...a.profile, disciplineId: 'wrestling', birthDate: geburt.toISOString().slice(0, 10), sex: 'male' }

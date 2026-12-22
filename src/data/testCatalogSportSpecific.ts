@@ -150,8 +150,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
       en: 'Maximal isometric grip strength. Regularly limiting in every grappling sport and contained in no competition result.',
     },
     instructions: {
-      de: 'Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus.',
-      en: 'Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.',
+      de: 'Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus. Bei «Stehend, Arm gestreckt» hängt der Arm gerade neben dem Körper.',
+      en: 'Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.',
     },
     equipmentIds: [['hand_dynamometer']],
     equipment: { de: 'Handdynamometer', en: 'Hand dynamometer' },

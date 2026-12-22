@@ -168,9 +168,8 @@ export interface ReferenceEntry {
    */
   orientationOnly?: boolean
   /**
-   * Stützstelle: die Quelle gibt den Wert für genau dieses Alter an. Die
-   * Altersgrenzen des Eintrags sind dann die Zuordnung ±2,5 Jahre in
-   * vollendeten Jahren, kein Altersband der Quelle.
+   * Stützstelle: die Quelle gibt den Wert für genau dieses Alter an. Er gilt
+   * nur in diesem Lebensjahr; dazwischen wird nicht geschätzt.
    */
   ageAnchor?: number
   /** `anchor`: der Bezugswert selbst. */
@@ -272,9 +271,11 @@ export interface WithdrawnReference {
  *   2026-12-22T18:00  Standweitsprung 4–16 Jahre (MoMo) und Handball-Nachwuchs (Krichen)
  *   2026-12-22T19:00  SJFT: Junioren bis einschliesslich 21, Senioren ab 22, wie die Quelle
  *   2026-12-22T20:00  Griffkraft an die Körperhaltung gebunden, Fechten zurückgezogen
- *   2026-12-22T21:00  Gruppe C und Welle 2: 18 weitere Tests (docs/forschung/EINBAU.md)
+ *   2026-12-22T22:00  Gruppe C und Welle 2: 18 weitere Tests; Griffkraft nur im genannten Alter
+ *                     und nur sitzend (Dodds, Tomkinson) — docs/forschung/EINBAU.md.
+ *                     T21:00 war ein Zwischenstand auf einem Arbeitszweig und wurde nie ausgeliefert.
  */
-export const REFERENCE_VERSION = '2026-12-22T21:00'
+export const REFERENCE_VERSION = '2026-12-22T22:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

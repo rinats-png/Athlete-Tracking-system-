@@ -18,8 +18,8 @@ import type { TestField } from './testCatalog'
  * Eine vergebene Zahl behält ihre Bedeutung für immer; neue kommen dazu.
  */
 export const VARIANT_CODES = {
-  /** Körperhaltung */
-  posture: { 1: 'seated', 2: 'standing' },
+  /** Körper- und Armhaltung; 2 ist die Haltung der Anleitung (Ellbogen gebeugt), 3 der hängende, gestreckte Arm */
+  posture: { 1: 'seated', 2: 'standing', 3: 'standing_arm_straight' },
   /** Haltezeit in der Hocke: die Zahl ist die Dauer in Sekunden */
   holdSeconds: { 2: '2_s', 3: '3_s' },
   takeOff: { 1: 'standing', 2: 'approach_step' },
@@ -34,6 +34,8 @@ export const VARIANT_CODES = {
   brakeLoad: { 75: '7_5_percent', 90: '9_percent', 100: '10_percent' },
   /** Wann die Haltezeit endet: beim ersten Absinken oder nach einer erlaubten Korrektur */
   stopRule: { 1: 'first_drop', 2: 'one_correction' },
+  /** Last eines festen Workouts: wie in der Anleitung oder abgeändert */
+  workoutLoad: { 1: 'as_prescribed', 2: 'scaled' },
   /** 40-Sekunden-Form (UKK) oder ohne Zeitgrenze, gestreckt oder auf den Knien */
   pushUpForm: { 1: '40_s_straight', 2: '40_s_knees', 3: 'untimed_straight', 4: 'untimed_knees' },
 } as const satisfies Record<string, Record<number, string>>

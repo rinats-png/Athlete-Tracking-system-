@@ -539,7 +539,7 @@ const BORN = beleg({
 })
 const KJAER = beleg({
   kurz: 'Kjær et al.', band: 'BMC Sports Sci Med Rehabil 8:37', jahr: 2016, doi: '10.1186/s13102-016-0059-4', pmid: '27891234', pmcid: 'PMC5116214',
-  titel: 'Normative values for musculoskeletal- and neuromotor fitness in apparently healthy Norwegian adults and the association with obesity',
+  titel: 'Normative values for musculoskeletal- and neuromotor fitness in apparently healthy Norwegian adults and the association with obesity: a cross-sectional study',
 })
 
 /** Klimmzüge im Obergriff, Musterung Norwegen (Aandstad 2021, Online Resource 6). */
@@ -565,7 +565,7 @@ function klimmzug() {
       qualitaet: 'C',
       punkt: 'welle2/werte/pull_up_max_reps__obergriff_strikt.csv; blindlesung/aandstad_klimmzug.csv',
       ...beleg({
-        kurz: 'Aandstad', band: 'Eur J Appl Physiol', jahr: 2021, doi: '10.1007/s00421-021-04784-4',
+        kurz: 'Aandstad', band: 'Eur J Appl Physiol 121:3189–3200', jahr: 2021, doi: '10.1007/s00421-021-04784-4',
         titel: 'Reference data on anthropometrics, aerobic fitness and muscle strength in young Norwegian men and women',
       }),
       fund: { tabelle: 'Online Resource 6', zeile: `${g === 'm' ? 'Men' : 'Women'}, vertical pull-ups`, spalte: `P${P[g][0]}–P95` },
@@ -591,7 +591,8 @@ function kjaer({ datei, test, klassen, id, rest, zeile }) {
       statistik: perzentile('Nur unteres und oberes Quartil veröffentlicht (Q1, Q3)', [
         [25, beide(`Kjær ${test} ${g} ${von} Q1`, e('p25').wert, b('Q1').wert)],
         [75, beide(`Kjær ${test} ${g} ${von} Q3`, e('p75').wert, b('Q3').wert)],
-      ]),
+      // Der Median fehlt in der Quelle: dazwischen gibt es keinen Rang, nur den Bereich.
+      ], [50]),
       n, nBedeutung: 'Personen je Altersklasse und Geschlecht', qualitaet: 'C',
       punkt: `welle2/werte/${datei}.csv; blindlesung/kjaer_msmf.csv`,
       ...KJAER,
@@ -627,11 +628,11 @@ const liegestuetzKnie = () => liegestuetz(true)
 function lauf1000() {
   const blind = blindlesung('1000m_china')
   const LI = beleg({
-    kurz: 'Li et al.', band: 'Sci Rep', jahr: 2023, doi: '10.1038/s41598-023-31190-x',
+    kurz: 'Li et al.', band: 'Sci Rep 13:4229', jahr: 2023, doi: '10.1038/s41598-023-31190-x',
     titel: 'Secular trends in physical fitness of rural Chinese children and adolescents aged 7–18 years from 1985 to 2019',
   })
   const YIN = beleg({
-    kurz: 'Yin et al.', band: 'PLoS One', jahr: 2025, doi: '10.1371/journal.pone.0335194',
+    kurz: 'Yin et al.', band: 'PLoS One 20(10):e0335194', jahr: 2025, doi: '10.1371/journal.pone.0335194',
     titel: 'Physical Fitness Index and body mass index: A cross-sectional study based on 1.3 million college students',
   })
   return [
@@ -764,7 +765,7 @@ function beepTest() {
       punkt: 'zweitlesung/jugend.json (Q2); entscheide.md §2; blindlesung/dafis_20msrt.csv',
       ...beleg({
         kurz: 'Iglesias-Soler et al.', band: 'Front Psychol 12:627834', jahr: 2021, doi: '10.3389/fpsyg.2021.627834', pmcid: 'PMC7932997',
-        titel: 'DAFIS, Schulsport in Galicien',
+        titel: 'Percentiles and Principal Component Analysis of Physical Fitness From a Big Sample of Children and Adolescents Aged 6-18 Years: The DAFIS Project',
       }),
       fund: { tabelle: 'Table 3', zeile: `20mSRT (stages), ${g === 'm' ? 'boys' : 'girls'}, ${alter}`, spalte: 'P5–P95' },
     })
@@ -801,7 +802,7 @@ function medizinball() {
       punkt: 'zweitlesung/sportarten.json (Ramos); blindlesung/ramos_medball.csv',
       ...beleg({
         kurz: 'Ramos et al.', band: 'Front Sports Act Living 3:629453', jahr: 2021, doi: '10.3389/fspor.2021.629453', pmcid: 'PMC8222820',
-        titel: 'Morphological and Fitness Attributes of Young Male Portuguese Basketball Players',
+        titel: 'Morphological and Fitness Attributes of Young Male Portuguese Basketball Players: Normative Values According to Chronological Age and Years From Peak Height Velocity',
       }),
       fund: { tabelle: 'Table 4', zeile: 'MBT (m), P10–P90', spalte: alter },
     })
@@ -831,7 +832,7 @@ function sprungFussball() {
       n: drei(`Nowak ${alter} n`, n, t.n[alter], b(50).n), nBedeutung: 'Personen je Lebensjahr', qualitaet: 'C',
       punkt: 'zweitlesung/sportarten.json (Nowak); blindlesung/nowak_sprung.csv',
       ...beleg({
-        kurz: 'Nowak et al.', band: 'Front Physiol 15:1502694', jahr: 2024, doi: '10.3389/fphys.2024.1502694', pmcid: 'PMC11751035',
+        kurz: 'Nowak et al.', band: 'Front Physiol 15:1502694', jahr: 2025, doi: '10.3389/fphys.2024.1502694', pmcid: 'PMC11751035',
         titel: 'Normative and limit values of speed, endurance and power tests results of young football players',
       }),
       fund: { tabelle: 'Table 3', zeile: `Long jump (cm), ${alter}`, spalte: 'P3–P97' },
@@ -852,6 +853,7 @@ function crossfit() {
       id: `${workout.toLowerCase()}-mangine-${SEX[g]}-${bis ? '18-34' : 'ab35'}`,
       gruppe: 'crossfit_selbst', test: workout.toLowerCase(), kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
       kohorte: 'athlete', sport: 'functional_fitness',
+      vorgaben: { workoutLoad: 1 },
       messverfahren: `${workout} mit ${last.replace('.', ',')} kg, selbst eingetragene Bestzeit, unbeaufsichtigt`, bereich: 'Zufällig gezogene öffentliche CrossFit-Profile, 2017',
       alter: { min: von, max: bis ?? 59, angabeQuelle: bis ? '18–34 Jahre' : 'ab 35 Jahren', ...(bis ? {} : { annahme: 'Die Quelle nennt keine obere Grenze; 59 ist eine Annahme von KYDON.' }) },
       geschlecht: SEX[g],
@@ -887,7 +889,7 @@ function plank() {
       punkt: 'welle2/werte/plank_hold__eine_korrektur_capl.csv; blindlesung/capl_plank.csv',
       ...beleg({
         kurz: 'Tremblay et al.', band: 'BMC Public Health 18(Suppl 2):1036', jahr: 2018, doi: '10.1186/s12889-018-5891-x', pmid: '30285693',
-        titel: 'Physical literacy levels of Canadian children aged 8–12 years',
+        titel: 'Physical literacy levels of Canadian children aged 8–12 years: descriptive and normative results from the RBC Learn to Play–CAPL project',
       }),
       fund: { tabelle: 'Additional file 3, Table 5', zeile: `${g === 'm' ? 'Boys' : 'Girls'}, ${alter}`, spalte: 'P5–P95 (s)' },
     })
@@ -967,7 +969,7 @@ function griffStehend() {
     return eintrag({
       id: `griff-genofit-${SEX[g]}-${von}-${bis}`,
       gruppe: 'griff_stehend_irland', test: 'grip_strength', kennzahl: 'grip_mean_kg', einheit: 'kg', kohorte: 'population',
-      vorgaben: { posture: 2 },
+      vorgaben: { posture: 3 },
       messverfahren: 'Handkraft stehend, Arm gestreckt an der Seite, zwei Versuche je Hand; Mittel der Bestwerte beider Hände', geraet: 'Jamar digital', land: 'Irland',
       bereich: 'Teilnehmende der GenoFit-Studie, zwei Kliniken, 2017–2020; keine Zufallsauswahl',
       alter: { min: von, max: bis, angabeQuelle: `${von}–${bis} Jahre` }, geschlecht: SEX[g],
@@ -975,7 +977,7 @@ function griffStehend() {
       n: beide(`GenoFit ${g} ${von} n`, e(50).n, b(50).n), nBedeutung: 'Personen je Altersklasse und Geschlecht', qualitaet: 'C',
       punkt: 'welle2/werte/grip_strength__stehend_genofit.csv; blindlesung/genofit_griffkraft.csv',
       ...beleg({
-        kurz: 'GenoFit-Studie', band: 'GeroScience 43:2533–2546', jahr: 2021, doi: '10.1007/s11357-021-00410-5', pmid: '34213693', pmcid: 'PMC8599604',
+        kurz: 'Pratt, De Vito, Narici, Segurado et al.', band: 'GeroScience 43:2533–2546', jahr: 2021, doi: '10.1007/s11357-021-00410-5', pmid: '34213693', pmcid: 'PMC8599604',
         titel: 'Grip strength performance from 9431 participants of the GenoFit study: normative data and associated factors',
       }),
       fund: { tabelle: 'Table 2', zeile: `${g === 'm' ? 'Men' : 'Women'}, ${von}–${bis}`, spalte: 'P5–P95 (kg)' },

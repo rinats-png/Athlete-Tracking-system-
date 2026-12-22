@@ -537,7 +537,8 @@
     "raceTime": "Tipo de tiempo",
     "brakeLoad": "Carga de freno",
     "stopRule": "Regla de parada",
-    "pushUpForm": "Forma de la flexión"
+    "pushUpForm": "Forma de la flexión",
+    "workoutLoad": "Carga del workout"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2381,7 +2382,8 @@
     "suggestion": "Sugerencia: {{variant}}. Para ello hay valores de referencia documentados.",
     "posture": {
       "1": "Sentado",
-      "2": "De pie"
+      "2": "De pie",
+      "3": "De pie, brazo estirado"
     },
     "holdSeconds": {
       "2": "2 s",
@@ -2422,6 +2424,10 @@
     "stopRule": {
       "1": "Primera caída de la cadera",
       "2": "Una corrección permitida"
+    },
+    "workoutLoad": {
+      "1": "Según lo prescrito",
+      "2": "Adaptada"
     },
     "pushUpForm": {
       "1": "40 s, cuerpo recto",

@@ -302,7 +302,7 @@
   "meaning": {
     "title": "What does this mean?",
     "hint": "Computed from your measurements and, where there is one, from the named comparison group. None of it is a medical statement.",
-    "percentile": "Of 100 people from the group “{{group}}”, roughly {{below}} would be below your value and {{above}} above it.",
+    "percentile": "Of 100 values in the group “{{group}}”, roughly {{below}} would be below your value and {{above}} above it.",
     "band": "The source assigns this value to the band “{{band}}”, relative to {{group}}. It yields no percentile.",
     "noReference": "There is no published comparison group for this test. The value says something about you compared with yourself — and the app claims nothing more here.",
     "changeFirst": "No earlier measurement yet: from the second one you see the difference, from the fifth also whether it is more than your usual variation.",
@@ -321,11 +321,11 @@
       "median": "Group median: {{median}}",
       "alone": "Nobody else in the roster has measured this test yet. From two measurements, a comparison appears here."
     },
-    "percentileModel": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
+    "percentileModel": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
     "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day.",
     "changeFirstProtocol": "No earlier measurement under the same conditions yet. Measurements with a different method, protocol or load do not show a change in you, but a different measurement.",
-    "percentileLower": "Of 100 people from the group “{{group}}”, roughly {{above}} would be above your value and {{below}} below it. Here the lower value is the better one.",
-    "percentileModelLower": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{above}} would be above your value and ≈{{below}} below it. Here the lower value is the better one.",
+    "percentileLower": "Of 100 values in the group “{{group}}”, roughly {{above}} would be above your value and {{below}} below it. Here the lower value is the better one.",
+    "percentileModelLower": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{above}} would be above your value and ≈{{below}} below it. Here the lower value is the better one.",
     "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”."
   },
   "metricMeaning": {

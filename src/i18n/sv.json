@@ -537,7 +537,8 @@
     "raceTime": "Typ av tid",
     "brakeLoad": "Bromslast",
     "stopRule": "Stoppregel",
-    "pushUpForm": "Armhävningens form"
+    "pushUpForm": "Armhävningens form",
+    "workoutLoad": "Belastning i passet"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2381,7 +2382,8 @@
     "suggestion": "Förslag: {{variant}}. För det finns belagda referensvärden.",
     "posture": {
       "1": "Sittande",
-      "2": "Stående"
+      "2": "Stående",
+      "3": "Stående, rak arm"
     },
     "holdSeconds": {
       "2": "2 s",
@@ -2422,6 +2424,10 @@
     "stopRule": {
       "1": "Första sänkningen av höfterna",
       "2": "En korrigering tillåten"
+    },
+    "workoutLoad": {
+      "1": "Enligt föreskrift",
+      "2": "Anpassad"
     },
     "pushUpForm": {
       "1": "40 s, rak kropp",

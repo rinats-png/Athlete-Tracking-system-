@@ -26,6 +26,11 @@ import type { StoredResult } from '@/lib/store/localStore'
  */
 
 export const RACE_SIM_VERSION = '1.0.0'
+/**
+ * Untergrenze der erkennbaren Abweichung einer Station, in Prozent. Gesetzt,
+ * nicht belegt — steht als vorläufig im Formelregister (`race_station_change`).
+ */
+export const STATION_MIN_CHANGE_PCT = 3
 
 export type StationVerdict = 'slower' | 'faster' | 'within_noise' | 'no_history'
 
@@ -106,7 +111,7 @@ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
     if (history.length >= DURABILITY_MIN_BASELINE && ownMedian != null) {
       // Streuung der Station in Prozent ihres Medians.
       const own = detectionLimit(ownScatter(history.map((h) => (h / ownMedian) * 100)), history.length) ?? 0
-      detectablePct = round1(Math.max(3, own))
+      detectablePct = round1(Math.max(STATION_MIN_CHANGE_PCT, own))
       if (deltaPct != null && deltaPct > detectablePct) verdict = 'slower'
       else if (deltaPct != null && deltaPct < -detectablePct) verdict = 'faster'
     }

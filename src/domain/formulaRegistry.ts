@@ -284,6 +284,13 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     note: 'Die 1-%-Grenze stammt aus dem Coaching-System v4 und hat keine Quelle; sie liegt unter der üblichen Tagesschwankung eines e1RM. Zu ersetzen durch einen Vergleich gegen die eigene Streuung wie in change.ts (1,96 · √2 · typischer Fehler).',
   },
   {
+    metricKey: 'race_station_change',
+    source: 'provisional',
+    formula: 'Zeit einer Station gegen den eigenen Median; «langsamer»/«schneller» erst über der eigenen Streuung, mindestens 3 %',
+    reference: null,
+    note: 'Die Untergrenze von 3 % ist eine Festlegung dieser App ohne Quelle. Sie greift nur, wenn die eigene Streuung kleiner ausfällt. Zu ersetzen durch einen veröffentlichten Messfehler je Station.',
+  },
+  {
     metricKey: 'hrv_artifact_rule',
     source: 'provisional',
     formula: 'RR ausserhalb 300–2000 ms oder mehr als 20 % Abweichung vom vorigen gültigen Intervall gilt als Artefakt; über 5 % Artefakte ist die Messung nicht auswertbar',

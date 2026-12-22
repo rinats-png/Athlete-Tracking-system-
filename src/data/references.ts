@@ -156,7 +156,7 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
   {
     subject: 'Griffkraft Erwachsene: nur Orientierung',
     reason:
-      'Ab 20 Jahren gilt Tomkinson et al. 2025 (69 Länder, Perzentile P5–P95). Die Quelle ist auf das Protokoll «sitzend, hydraulisches Dynamometer» harmonisiert, gemessen wird in der App auch stehend oder mit anderen Geräten. Das Perzentil steht deshalb nur zur Orientierung mit dem Protokollhinweis da — ohne Stufe, ohne Profil und ohne Bericht. Bis 19 Jahre gelten die Stützstellen von Dodds et al. 2014: bis 17 mit Stufe und nur für sitzend Gemessenes, mit 18 und 19 zur Orientierung.',
+      'Ab 20 Jahren gilt Tomkinson et al. 2025 (69 Länder, Perzentile P5–P95). Die Quelle ist auf das Protokoll «sitzend, hydraulisches Dynamometer» harmonisiert, das Gerät erfasst die App nicht. Das Perzentil steht deshalb nur bei sitzender Messung und nur zur Orientierung da — ohne Stufe, ohne Profil und ohne Bericht. Stehend mit gestrecktem Arm gilt Pratt et al. 2021 (Irland), ebenfalls zur Orientierung. Stehend mit gebeugtem Ellbogen, die Haltung der Anleitung, passt zu keiner geprüften Quelle. Unter 20 Jahren nennt Dodds et al. 2014 Werte nur für genau 5, 10 und 15 Jahre; dazwischen gibt es keinen Vergleich.',
   },
   {
     subject: 'FRIEND-Register, Laufband (Peterman et al. 2019)',

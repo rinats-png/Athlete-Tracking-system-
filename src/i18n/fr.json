@@ -537,7 +537,8 @@
     "raceTime": "Type de temps",
     "brakeLoad": "Charge de freinage",
     "stopRule": "Règle d'arrêt",
-    "pushUpForm": "Forme des pompes"
+    "pushUpForm": "Forme des pompes",
+    "workoutLoad": "Charge du workout"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2381,7 +2382,8 @@
     "suggestion": "Suggestion : {{variant}}. Des valeurs de référence documentées existent pour cette variante.",
     "posture": {
       "1": "Assis",
-      "2": "Debout"
+      "2": "Debout",
+      "3": "Debout, bras tendu"
     },
     "holdSeconds": {
       "2": "2 s",
@@ -2422,6 +2424,10 @@
     "stopRule": {
       "1": "Première chute des hanches",
       "2": "Une correction permise"
+    },
+    "workoutLoad": {
+      "1": "Comme prescrit",
+      "2": "Adaptée"
     },
     "pushUpForm": {
       "1": "40 s, corps tendu",

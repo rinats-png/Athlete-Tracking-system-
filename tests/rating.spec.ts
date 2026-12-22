@@ -95,7 +95,7 @@ test.describe('Einordnung', () => {
 
   test('die Athletenkohorte der eigenen Sportart trägt die Stufe, nicht die Bevölkerung', () => {
     const rating = withReference({ testSlug: 'grip_strength', metricKey: 'gripKg', method: 'mean_sd', mean: 40, sd: 8, disciplineIds: ['fencing'] }, () =>
-      rateResult(result('grip_strength', { gripKg: 43 }), male(['fencing'])))
+      rateResult(result('grip_strength', { gripKg: 43, posture: 1 }), male(['fencing'])))
     expect(rating.comparison?.entry.cohort).toBe('athlete')
     expect(rating.comparison?.entry.disciplineIds).toContain('fencing')
     // Die Bevölkerungsreferenz bleibt als Alternative erhalten (§17).
@@ -105,7 +105,7 @@ test.describe('Einordnung', () => {
   test('Griffkraft Erwachsener: Perzentil nur zur Orientierung, keine Stufe', () => {
     // Tomkinson et al. 2025 ist auf «sitzend», hydraulisches Gerät und die beste
     // Hand harmonisiert (Entscheidung der Leitung): Perzentil ja, Stufe nein.
-    const rating = rateResult(result('grip_strength', { gripKg: 52 }), male())
+    const rating = rateResult(result('grip_strength', { gripKg: 52, posture: 1 }), male())
     expect(rating.level).toBeNull()
     expect(rating.basis).toBe('none')
     expect(rating.gap).toBe('orientation_only')
@@ -122,7 +122,7 @@ test.describe('Einordnung', () => {
 
   test('ohne Geschlecht keine geschlechtsgebundene Referenz', () => {
     const rating = rateResult(
-      result('grip_strength', { gripKg: 52 }, {}, { sex: 'other' }),
+      result('grip_strength', { gripKg: 52, posture: 1 }, {}, { sex: 'other' }),
       { sex: 'other', birthDate: '1998-01-01', disciplineIds: [] },
     )
     expect(rating.level).toBeNull()
@@ -132,7 +132,7 @@ test.describe('Einordnung', () => {
   test('das Alter zum Messzeitpunkt zählt, nicht das heutige', () => {
     // Mit 72 Jahren gemessen: das Altersband 70–74 gilt, nicht das heutige.
     const rating = rateResult(
-      result('grip_strength', { gripKg: 20 }, {}, { sex: 'female', ageYears: 72 }),
+      result('grip_strength', { gripKg: 20, posture: 1 }, {}, { sex: 'female', ageYears: 72 }),
       { sex: 'female', birthDate: '1954-01-01', disciplineIds: [] },
     )
     expect(rating.comparison?.entry.ageMin).toBe(70)

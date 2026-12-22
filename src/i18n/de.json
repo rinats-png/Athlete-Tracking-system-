@@ -537,7 +537,8 @@
     "raceTime": "Art der Zeit",
     "brakeLoad": "Bremslast",
     "stopRule": "Abbruchregel",
-    "pushUpForm": "Form des Liegestützes"
+    "pushUpForm": "Form des Liegestützes",
+    "workoutLoad": "Last des Workouts"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2381,7 +2382,8 @@
     "suggestion": "Vorschlag: {{variant}}. Dafür gibt es belegte Vergleichswerte.",
     "posture": {
       "1": "Sitzend",
-      "2": "Stehend"
+      "2": "Stehend",
+      "3": "Stehend, Arm gestreckt"
     },
     "holdSeconds": {
       "2": "2 s",
@@ -2422,6 +2424,10 @@
     "stopRule": {
       "1": "Erstes Absinken der Hüfte",
       "2": "Eine Korrektur erlaubt"
+    },
+    "workoutLoad": {
+      "1": "Wie vorgeschrieben",
+      "2": "Angepasst"
     },
     "pushUpForm": {
       "1": "40 s, gestreckter Körper",

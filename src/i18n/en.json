@@ -537,7 +537,8 @@
     "raceTime": "Type of time",
     "brakeLoad": "Brake load",
     "stopRule": "Stopping rule",
-    "pushUpForm": "Push-up form"
+    "pushUpForm": "Push-up form",
+    "workoutLoad": "Workout load"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -2381,7 +2382,8 @@
     "suggestion": "Suggestion: {{variant}}. Documented reference values exist for it.",
     "posture": {
       "1": "Seated",
-      "2": "Standing"
+      "2": "Standing",
+      "3": "Standing, arm straight"
     },
     "holdSeconds": {
       "2": "2 s",
@@ -2422,6 +2424,10 @@
     "stopRule": {
       "1": "First drop of the hips",
       "2": "One correction allowed"
+    },
+    "workoutLoad": {
+      "1": "As prescribed",
+      "2": "Scaled"
     },
     "pushUpForm": {
       "1": "40 s, straight body",

@@ -216,8 +216,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
     name: { de: '20 m Shuttle Run (Beep-Test)', en: '20 m Shuttle Run (Beep Test)' },
     shortName: { de: 'Beep-Test', en: 'Beep Test' },
     summary: {
-      de: 'Stufentest über 20 m bis zur Ausbelastung. Ergebnis ist die erreichte Stufe.',
-      en: 'Incremental 20 m shuttle test to exhaustion. The result is the level reached.',
+      de: 'Stufentest über 20 m bis zur Ausbelastung. Ergebnis ist die zuletzt ganz gelaufene Stufe.',
+      en: 'Incremental 20 m shuttle test to exhaustion. The result is the last level completed in full.',
     },
     instructions: {
       de: 'Bei jedem Signalton die 20-m-Linie erreichen. Test endet, wenn die Linie zweimal in Folge verfehlt wird.',

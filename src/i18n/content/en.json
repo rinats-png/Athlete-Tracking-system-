@@ -1067,9 +1067,9 @@
     "en": "Beep Test",
     "de": "Beep-Test"
   },
-  "Incremental 20 m shuttle test to exhaustion. The result is the level reached.": {
-    "en": "Incremental 20 m shuttle test to exhaustion. The result is the level reached.",
-    "de": "Stufentest über 20 m bis zur Ausbelastung. Ergebnis ist die erreichte Stufe."
+  "Incremental 20 m shuttle test to exhaustion. The result is the last level completed in full.": {
+    "en": "Incremental 20 m shuttle test to exhaustion. The result is the last level completed in full.",
+    "de": "Stufentest über 20 m bis zur Ausbelastung. Ergebnis ist die zuletzt ganz gelaufene Stufe."
   },
   "Reach the 20 m line on every beep. The test ends after missing the line twice in a row.": {
     "en": "Reach the 20 m line on every beep. The test ends after missing the line twice in a row.",
@@ -1527,6 +1527,10 @@
     "en": "Thrusters at 43 kg (men) or 30 kg (women) and pull-ups, 21, 15 and 9 repetitions with no prescribed rest. Only the standard load makes the result comparable — note any deviation.",
     "de": "Thruster mit 43 kg (Männer) bzw. 30 kg (Frauen) und Klimmzüge, je 21, 15 und 9 Wiederholungen ohne vorgeschriebene Pause. Nur mit der Standardlast ist das Ergebnis vergleichbar — eine abweichende Last gehört in die Notiz."
   },
+  "Thrusters at 43 kg (men) or 30 kg (women) and pull-ups, 21, 15 and 9 repetitions with no prescribed rest. Only the standard load makes the result comparable — note any deviation. State under “Workout load” whether you used it.": {
+    "en": "Thrusters at 43 kg (men) or 30 kg (women) and pull-ups, 21, 15 and 9 repetitions with no prescribed rest. Only the standard load makes the result comparable — note any deviation. State under “Workout load” whether you used it.",
+    "de": "Thruster mit 43 kg (Männer) bzw. 30 kg (Frauen) und Klimmzüge, je 21, 15 und 9 Wiederholungen ohne vorgeschriebene Pause. Nur mit der Standardlast ist das Ergebnis vergleichbar — eine abweichende Last gehört in die Notiz. Gib unter «Last des Workouts» an, ob du sie verwendet hast."
+  },
   "Barbell, plates, pull-up bar": {
     "en": "Barbell, plates, pull-up bar",
     "de": "Langhantel, Scheiben, Klimmzugstange"
@@ -1546,6 +1550,10 @@
   "Thirty clean & jerks at 61 kg (men) or 43 kg (women), as fast as possible. A different load makes the value incomparable and belongs in the note.": {
     "en": "Thirty clean & jerks at 61 kg (men) or 43 kg (women), as fast as possible. A different load makes the value incomparable and belongs in the note.",
     "de": "Dreissig Wiederholungen Umsetzen und Ausstossen mit 61 kg (Männer) bzw. 43 kg (Frauen), so schnell wie möglich. Eine abweichende Last macht den Wert nicht vergleichbar und gehört in die Notiz."
+  },
+  "Thirty clean & jerks at 61 kg (men) or 43 kg (women), as fast as possible. A different load makes the value incomparable and belongs in the note. State under “Workout load” whether you used the prescribed one.": {
+    "en": "Thirty clean & jerks at 61 kg (men) or 43 kg (women), as fast as possible. A different load makes the value incomparable and belongs in the note. State under “Workout load” whether you used the prescribed one.",
+    "de": "Dreissig Wiederholungen Umsetzen und Ausstossen mit 61 kg (Männer) bzw. 43 kg (Frauen), so schnell wie möglich. Eine abweichende Last macht den Wert nicht vergleichbar und gehört in die Notiz. Gib unter «Last des Workouts» an, ob du die vorgeschriebene verwendet hast."
   },
   "Barbell, bumper plates, platform": {
     "en": "Barbell, bumper plates, platform",
@@ -1598,6 +1606,10 @@
   "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.": {
     "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference.",
     "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus."
+  },
+  "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.": {
+    "en": "Stand or sit upright and state the posture; arm at the side, elbow at 90 degrees. Three attempts per hand with one minute rest. If the second hand is recorded, the app reports the side difference. For “Standing, arm straight” the arm hangs straight down beside the body.",
+    "de": "Aufrecht stehen oder sitzen und die Haltung angeben; Arm am Körper, Ellenbogen 90 Grad. Drei Versuche je Hand mit einer Minute Pause. Wird die zweite Hand mit erfasst, weist die App die Seitendifferenz aus. Bei «Stehend, Arm gestreckt» hängt der Arm gerade neben dem Körper."
   },
   "Dead hang": {
     "en": "Dead hang",
@@ -3319,13 +3331,13 @@
     "en": "Elbows under the shoulders, feet hip width; fix the position before the start.",
     "de": "Ellenbogen unter den Schultern, Füsse hüftbreit; die Position vor dem Start festlegen."
   },
-  "One attempt. The clock runs until the position is given up.": {
-    "en": "One attempt. The clock runs until the position is given up.",
-    "de": "Ein Versuch. Die Zeit läuft, bis die Position aufgegeben wird."
+  "One attempt. The clock stops according to the chosen stopping rule: at the first drop of the hips or, if one correction is allowed, at the second.": {
+    "en": "One attempt. The clock stops according to the chosen stopping rule: at the first drop of the hips or, if one correction is allowed, at the second.",
+    "de": "Ein Versuch. Die Zeit endet nach der gewählten Abbruchregel: beim ersten Absinken der Hüfte oder, wenn eine Korrektur erlaubt ist, beim zweiten."
   },
-  "Shoulder, hip and knee stay in line; a dropping hip ends the attempt.": {
-    "en": "Shoulder, hip and knee stay in line; a dropping hip ends the attempt.",
-    "de": "Schulter, Hüfte und Knie bleiben in einer Linie; ein Absinken der Hüfte beendet den Versuch."
+  "Shoulder, hip and knee stay in line; every visible drop of the hips counts towards the stopping rule.": {
+    "en": "Shoulder, hip and knee stay in line; every visible drop of the hips counts towards the stopping rule.",
+    "de": "Schulter, Hüfte und Knie bleiben in einer Linie; jedes sichtbare Absinken der Hüfte zählt für die Abbruchregel."
   },
   "Stop immediately on pain in the lower back.": {
     "en": "Stop immediately on pain in the lower back.",
@@ -6387,17 +6399,17 @@
     "en": "Assume the standardised modified starting position.",
     "de": "Standardisierte modifizierte Ausgangsposition einnehmen."
   },
-  "Lower the chest to the defined depth.": {
-    "en": "Lower the chest to the defined depth.",
-    "de": "Brust bis definierte Tiefe absenken."
+  "40-second form: touch the hips with both hands at the bottom. Untimed: lower the chest to the same depth every time.": {
+    "en": "40-second form: touch the hips with both hands at the bottom. Untimed: lower the chest to the same depth every time.",
+    "de": "40-Sekunden-Form: unten mit beiden Händen die Hüfte berühren. Ohne Zeitgrenze: die Brust jedes Mal gleich tief absenken."
   },
   "Push up fully.": {
     "en": "Push up fully.",
     "de": "Vollständig hochdrücken."
   },
-  "Maximum valid repetitions according to the fixed app standard.": {
-    "en": "Maximum valid repetitions according to the fixed app standard.",
-    "de": "Maximal gültige Wiederholungen nach festem App-Standard."
+  "Count valid repetitions: within 40 seconds, or untimed until you stop, depending on the chosen form.": {
+    "en": "Count valid repetitions: within 40 seconds, or untimed until you stop, depending on the chosen form.",
+    "de": "Gültige Wiederholungen zählen: in 40 Sekunden oder ohne Zeitgrenze bis zum Ende, je nach gewählter Form."
   },
   "Partial ROM/loss of position.": {
     "en": "Partial ROM/loss of position.",
@@ -8315,9 +8327,9 @@
     "en": "Phone, tablet or computer",
     "de": "Telefon, Tablet oder Computer"
   },
-  "UK population, reference age ±2.5 years": {
-    "en": "UK population, reference age ±2.5 years",
-    "de": "Bevölkerung Grossbritannien, Stützstelle ±2,5 Jahre"
+  "UK population, same year of age": {
+    "en": "UK population, same year of age",
+    "de": "Bevölkerung Grossbritannien, gleiches Lebensjahr"
   },
   "International population (69 countries and regions), orientation only": {
     "en": "International population (69 countries and regions), orientation only",
@@ -8327,13 +8339,9 @@
     "en": "Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.",
     "de": "Gilt für das Bezugsprotokoll der Quelle: sitzend, hydraulisches Dynamometer, bester Wert beider Hände. Im Stehen, mit einem anderen Gerät oder nur mit der rechten Hand gemessen, ist der Vergleich eingeschränkt."
   },
-  "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.": {
-    "en": "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.",
-    "de": "Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand."
-  },
-  "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.": {
-    "en": "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.",
-    "de": "Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung."
+  "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore slightly too favourable. Measurements were taken seated and count the best value of both hands; shown here is the right hand.": {
+    "en": "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore slightly too favourable. Measurements were taken seated and count the best value of both hands; shown here is the right hand.",
+    "de": "Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb etwas zu günstig aus. Gemessen wurde sitzend, gezählt der beste Wert beider Hände; hier steht die rechte Hand."
   },
   "Best value per hand in kg.": {
     "en": "Best value per hand in kg.",
@@ -8819,9 +8827,9 @@
     "en": "The difference to standing reach is the result.",
     "de": "Die Differenz zur Standreichhöhe ist das Ergebnis."
   },
-  "Jump height in cm. The app has no norm for this; compare with your own results.": {
-    "en": "Jump height in cm. The app has no norm for this; compare with your own results.",
-    "de": "Sprunghöhe in cm. Die App hat dafür keine Norm; vergleiche mit deinen eigenen Werten."
+  "Jump height in cm. Comparison values exist only for the jump from standing.": {
+    "en": "Jump height in cm. Comparison values exist only for the jump from standing.",
+    "de": "Sprunghöhe in cm. Vergleichswerte gibt es nur für den Sprung aus dem Stand."
   },
   "Acceleration and sprint performance.": {
     "en": "Acceleration and sprint performance.",
@@ -8887,9 +8895,17 @@
     "en": "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average.",
     "de": "Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel."
   },
+  "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting not stated; the participants were 21.5 years old on average. On another ergometer the comparison does not apply.": {
+    "en": "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting not stated; the participants were 21.5 years old on average. On another ergometer the comparison does not apply.",
+    "de": "Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel. Gemessen während der Regatta, der Dämpfer ist nicht angegeben; die Teilnehmer waren im Mittel 21,5 Jahre alt. Auf einem anderen Ergometer gilt der Vergleich nicht."
+  },
   "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average.": {
     "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average.",
     "de": "Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel."
+  },
+  "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.": {
+    "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.",
+    "de": "Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei."
   },
   "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.": {
     "en": "The source counts only completed levels; the app rounds your level down for this. Schoolchildren from one region, not a random sample. The percentile is therefore for orientation only.",
@@ -8899,6 +8915,10 @@
     "en": "2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only.",
     "de": "Ball 2 kg, sitzend mit dem Rücken an der Wand, bester von zwei Versuchen. Beinstellung und Messpunkt nennt die Quelle nicht. Spieler aus Regionalauswahlen; das Perzentil dient deshalb nur zur Orientierung."
   },
+  "2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only. The app uses the best of three attempts.": {
+    "en": "2 kg ball, seated with the back against the wall, best of two attempts. The source does not state leg position or measuring point. Players from regional selections; the percentile is therefore for orientation only. The app uses the best of three attempts.",
+    "de": "Ball 2 kg, sitzend mit dem Rücken an der Wand, bester von zwei Versuchen. Beinstellung und Messpunkt nennt die Quelle nicht. Spieler aus Regionalauswahlen; das Perzentil dient deshalb nur zur Orientierung. Die App wertet den besten von drei Versuchen."
+  },
   "With arm swing, best of two attempts; the app uses the best of three. The source does not state the measuring point. Players from a single academy; the percentile is therefore for orientation only.": {
     "en": "With arm swing, best of two attempts; the app uses the best of three. The source does not state the measuring point. Players from a single academy; the percentile is therefore for orientation only.",
     "de": "Mit Armschwung, bester von zwei Versuchen; die App wertet den besten von drei. Den Messpunkt nennt die Quelle nicht. Spieler einer einzigen Akademie; das Perzentil dient deshalb nur zur Orientierung."
@@ -8907,13 +8927,17 @@
     "en": "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average.",
     "de": "Selbst eingetragene Bestzeiten aus Online-Profilen, niemand hat sie überprüft. Der Vergleich gilt nur mit der Standardlast der Anleitung. Wie viele Personen je Workout zählen, nennt die Quelle nicht; deshalb nur der Abstand zum Mittel."
   },
+  "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average. For Fran the source does not state the type of pull-up.": {
+    "en": "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average. For Fran the source does not state the type of pull-up.",
+    "de": "Selbst eingetragene Bestzeiten aus Online-Profilen, niemand hat sie überprüft. Der Vergleich gilt nur mit der Standardlast der Anleitung. Wie viele Personen je Workout zählen, nennt die Quelle nicht; deshalb nur der Abstand zum Mittel. Bei Fran nennt die Quelle die Art der Klimmzüge nicht."
+  },
   "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high.": {
     "en": "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high.",
     "de": "Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch."
   },
-  "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only.": {
-    "en": "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only.",
-    "de": "Offizielle Wettkampfzeiten auf der 25-m-Bahn, bei 50, 100 und 400 m ohne Lagenangabe Freistil. Verglichen wird mit den Jahresbestzeiten 2003 bis 2019; ein einzelnes Rennen fällt dagegen meist etwas tiefer aus. Das Perzentil dient deshalb nur zur Orientierung."
+  "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only. The source does not state whether age is counted on race day or by year of birth.": {
+    "en": "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only. The source does not state whether age is counted on race day or by year of birth.",
+    "de": "Offizielle Wettkampfzeiten auf der 25-m-Bahn, bei 50, 100 und 400 m ohne Lagenangabe Freistil. Verglichen wird mit den Jahresbestzeiten 2003 bis 2019; ein einzelnes Rennen fällt dagegen meist etwas tiefer aus. Das Perzentil dient deshalb nur zur Orientierung. Ob das Alter am Renntag oder nach Jahrgang gezählt ist, nennt die Quelle nicht."
   },
   "One correction of posture is allowed; the test ends at the second loss of form. Children from eleven sites, not a random sample; for boys the values do not change evenly with age. The percentile is therefore for orientation only.": {
     "en": "One correction of posture is allowed; the test ends at the second loss of form. Children from eleven sites, not a random sample; for boys the values do not change evenly with age. The percentile is therefore for orientation only.",
@@ -8923,9 +8947,13 @@
     "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only.",
     "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung."
   },
-  "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts; the app measures with a bent elbow. Not a random sample. The percentile is therefore for orientation only.": {
-    "en": "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts; the app measures with a bent elbow. Not a random sample. The percentile is therefore for orientation only.",
-    "de": "Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche; die App misst mit gebeugtem Ellbogen. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
+  "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.": {
+    "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.",
+    "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App startet fliegend und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht."
+  },
+  "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts. Not a random sample. The percentile is therefore for orientation only.": {
+    "en": "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts. Not a random sample. The percentile is therefore for orientation only.",
+    "de": "Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
   },
   "Conscription testing in Norway, 17 to 21 years": {
     "en": "Conscription testing in Norway, 17 to 21 years",
@@ -9002,5 +9030,13 @@
   "Adults in Ireland, measured standing": {
     "en": "Adults in Ireland, measured standing",
     "de": "Erwachsene in Irland, stehend gemessen"
+  },
+  "Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average. The students were 19.4 years old on average.": {
+    "en": "Part of a test battery at school or university; the source does not state track, number of attempts or rest beforehand. The values apply to the named group in China and only to men and boys; therefore only the distance to the average. The students were 19.4 years old on average.",
+    "de": "Teil einer Testreihe in Schule oder Hochschule; Bahn, Zahl der Versuche und Pausen davor nennt die Quelle nicht. Die Werte gelten für die benannte Gruppe in China und nur für Männer und Jungen; deshalb nur der Abstand zum Mittel. Die Studenten waren im Mittel 19,4 Jahre alt."
+  },
+  "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high. Only women who could not do the straight-body push-up were scored on the knees.": {
+    "en": "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high. Only women who could not do the straight-body push-up were scored on the knees.",
+    "de": "Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch. Auf den Knien gewertet wurden nur Frauen, die den gestreckten Liegestütz nicht schafften."
   }
 }
