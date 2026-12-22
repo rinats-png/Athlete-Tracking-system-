@@ -156,17 +156,16 @@ export function FreeBuildScreen() {
   // Bewegtes Aufwärmen steht vorn; schon Gewähltes kommt nicht doppelt.
   const warmup = useMemo((): FreePick[] => {
     if (!exercises || !statusVisible(WARMUP_FLOW.status, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return []
-    if (WARMUP_FLOW.steps.some((s) => picks.some((p) => p.exerciseId === s.exerciseId))) return []
-    return WARMUP_FLOW.steps.flatMap((s) => {
+    return WARMUP_FLOW.steps.filter((s) => !picks.some((p) => p.exerciseId === s.exerciseId)).flatMap((s) => {
       const e = exercises.find((x) => x.id === s.exerciseId)
-      return e ? [{ exerciseId: e.id, name: e.name, sets: 1, reps: s.reps, restS: 0 }] : []
+      return e ? [{ exerciseId: e.id, name: e.name, sets: 1, reps: s.reps, restS: 0, warmup: true }] : []
     })
   }, [exercises, picks])
 
   const update = (i: number, patch: Partial<FreePick>) => setPicks(picks.map((p, j) => (j === i ? { ...p, ...patch } : p)))
   const start = () => {
     if (!canStartCustom(title, picks)) return
-    navigate('/plan/frei', { state: { session: customSession(freeId(), title, picks.map(ownReps)) } })
+    navigate('/plan/frei', { state: { session: customSession(freeId(), title, picks.map(ownReps)), warmParts: picks.flatMap((p, i) => (p.warmup ? [i] : [])) } })
   }
 
   return (
@@ -266,7 +265,7 @@ function FreePlayer() {
   const navigate = useNavigate()
   const location = useLocation()
   const { data, trainingBlocks, logFreeSession, workouts, activeAthleteId } = useAppData()
-  const navState = location.state as { session?: StoredPlannedSession; camera?: boolean } | null
+  const navState = location.state as { session?: StoredPlannedSession; camera?: boolean; warmParts?: number[] } | null
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
     const raw = readActiveWorkout()
@@ -327,6 +326,7 @@ function FreePlayer() {
             minor={isMinor(data.profile.birthDate, localDay())}
             blocks={trainingBlocks}
             canKeep={false}
+            warmParts={navState?.warmParts}
             workouts={workouts}
             initial={resumed?.logger ?? null}
             autoCamera={navState?.camera === true && !resumed}

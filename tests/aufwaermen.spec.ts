@@ -15,6 +15,16 @@ test('Folge: nur bewegte Übungen, Wiederholungen wie in der Übungsdatenbank, u
   }
 })
 
+test('Schon gewählte Aufwärmübung: nur die fehlenden kommen dazu', async ({ page }) => {
+  test.skip(!PREVIEW, 'ungeprüfte Folge nur in der Vorschau (Regel 11)')
+  await openGuest(page)
+  await page.goto('/plan/frei/neu')
+  await page.getByTestId('free-search').fill('beinschwingen')
+  await page.getByTestId('free-add-EX_MOB_106_AKTIVE_BEINSCHWINGEN').click()
+  await page.getByTestId('free-warmup-add').click()
+  await expect(page.getByTestId('free-picks').getByRole('listitem')).toHaveCount(4)
+})
+
 test('Freies Training: Aufwärmen steht vorn, wird Übung für Übung geführt und gespeichert', async ({ page }) => {
   await openGuest(page)
   await page.goto('/plan/frei/neu')
@@ -52,4 +62,7 @@ test('Freies Training: Aufwärmen steht vorn, wird Übung für Übung geführt u
     return JSON.stringify(d.athletes.find((a: { id: string }) => a.id === d.activeAthleteId).workouts)
   })
   for (const n of names) expect(stored).toContain(n)
+  // Als Aufwärmsätze gespeichert, mit den eingetragenen Wiederholungen.
+  const sets = (JSON.parse(stored) as { exercises: { customName?: string; sets: { reps: number; kind?: string }[] }[] }[])[0].exercises.flatMap((e) => e.sets.map((s) => [s.reps, s.kind]))
+  expect(sets).toEqual([[10, 'warmup'], [8, 'warmup'], [12, 'warmup'], [12, 'warmup']])
 })

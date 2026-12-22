@@ -50,8 +50,8 @@ export function notesFor(pattern: string | null, disciplineId: string | null): M
 
 /**
  * Bewegtes Aufwärmen (Methode 37): eine feste Folge aus bewegten Übungen, je
- * ein Satz. Auswahl und Reihenfolge sind unsere Vorgabe, die Wiederholungen
- * stehen so in der Übungsdatenbank; belegt ist nur der Satz `warmup` oben.
+ * ein Aufwärmsatz. Auswahl und Reihenfolge sind unsere Vorgabe, ebenso «je Seite»
+ * bei einseitigen Übungen; die Zahlen stehen in der Übungsdatenbank. Belegt ist nur der Satz `warmup` oben.
  */
 export const WARMUP_FLOW: { status: 'unreviewed' | 'reviewed'; steps: readonly { exerciseId: string; reps: string }[] } = {
   status: 'unreviewed',

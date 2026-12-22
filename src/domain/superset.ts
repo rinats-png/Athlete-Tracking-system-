@@ -74,14 +74,17 @@ function withLetter(p: Part, letter: SupersetLetter | undefined): Part {
  * Im Supersatz: in dieser Gruppe die Übung mit den wenigsten erledigten
  * Sätzen (bei Gleichstand die frühere) — so wechseln sie sich ab. Die Gruppe steht
  * an der Stelle ihrer ersten Übung und wird fertig, bevor eine Übung dazwischen drankommt.
+ * `warm[i]`: der nächste offene Satz ist ein Aufwärmsatz; die kommen vor den Runden dran.
  */
-export function nextPart(order: number[], groups: Map<number, SupersetLetter>, open: Record<number, number>, done: Record<number, number>): number | null {
+export function nextPart(order: number[], groups: Map<number, SupersetLetter>, open: Record<number, number>, done: Record<number, number>, warm: Record<number, boolean> = {}): number | null {
   const place = (i: number) => (groups.has(i) ? order.findIndex((x) => groups.get(x) === groups.get(i)) : order.indexOf(i))
   const first = order.filter((i) => (open[i] ?? 0) > 0).sort((a, b) => place(a) - place(b))[0]
   if (first == null) return null
   const g = groups.get(first)
   if (!g) return first
   const members = order.filter((i) => groups.get(i) === g && (open[i] ?? 0) > 0)
+  const warming = members.find((i) => warm[i])
+  if (warming != null) return warming
   return members.reduce((best, i) => ((done[i] ?? 0) < (done[best] ?? 0) ? i : best), members[0])
 }
 

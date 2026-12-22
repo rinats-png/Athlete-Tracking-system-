@@ -64,6 +64,21 @@ test.describe('Supersatz: gelöste Mitte und Verbinden nach oben', () => {
   const at = (b: StoredTrainingBlock) => b.sessions.find((x) => x.id === 's-a')!.blocks
   const toggle = (b: StoredTrainingBlock, i: number) => (toggleSupersetWithPrevious(b, 's-a', i, NOW) as { block: StoredTrainingBlock }).block
 
+  test('Aufwärmsätze beider Partner kommen vor den Runden dran', () => {
+    const groups = new Map([[0, 'A' as const], [1, 'A' as const]])
+    const kinds: Record<number, boolean[]> = { 0: [true, false, false], 1: [true, false, false] }
+    const did: Record<number, number> = { 0: 0, 1: 0 }
+    const left = () => ({ 0: kinds[0].length, 1: kinds[1].length })
+    const warm = () => ({ 0: kinds[0][0] === true, 1: kinds[1][0] === true })
+    const seen: string[] = []
+    for (let i = nextPart([0, 1], groups, left(), did, warm()); i != null; i = nextPart([0, 1], groups, left(), did, warm())) {
+      const w = kinds[i].shift()
+      if (!w) did[i]++
+      seen.push(`${i}${w ? 'u' : ''}`)
+    }
+    expect(seen).toEqual(['0u', '1u', '0', '1', '0', '1'])
+  })
+
   test('M-E02: mittlere von drei gelöst, das Paar aussen wird bis zur letzten Runde fertig', () => {
     const groups = supersetGroups(at(toggle(toggle(toggle(own(), 1), 2), 1)))
     expect([...groups.keys()]).toEqual([0, 2])

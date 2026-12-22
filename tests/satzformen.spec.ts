@@ -134,6 +134,17 @@ test.describe('Gegenprüfung', () => {
     expect(off.map((r) => [r.done, r.kind])).toEqual(rows.map((r) => [r.done, r.kind]))
   })
 
+  test('Gelöst und wieder gewählt: Erledigtes zählt weiter an; fertig gelöst bleibt die Summe', () => {
+    let rows = applyFormat(open(3, 60), 'gvt_10x10', steps('gvt_10x10'))
+    for (let i = 0; i < 4; i++) rows = doSet(rows, i, { reps: 10 })
+    const off = clearFormat(rows)
+    expect(currentFormat(off)).toBeUndefined()
+    expect(applyFormat(off, 'gvt_10x10', steps('gvt_10x10'))).toHaveLength(10)
+    const all = clearFormat(rows.map((r) => ({ ...r, done: true, values: { ...r.values, reps: 10 } })))
+    expect(currentFormat(all)).toBeUndefined()
+    expect(repTotal(all, 8)).toEqual({ done: 100, plan: 100, open: 0 })
+  })
+
   test('Laufende Form noch einmal angetippt: Geändertes bleibt', () => {
     const rows = applyFormat(open(3, 100), 'gvt_10x10', steps('gvt_10x10'))
     rows[4] = { ...rows[4], edited: true, values: { weightKg: 110, reps: 8 } }

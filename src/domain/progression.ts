@@ -34,8 +34,11 @@ export function recentLastSets(exerciseId: string, blocks: StoredTrainingBlock[]
 
 /**
  * Sind die gezählten Einheiten mit heute vergleichbar? Nur mit einer einzigen
- * Last über alle Arbeitssätze und derselben Vorgabe wie heute: «zwei mehr als
- * geplant» sagt sonst nichts über die Last, die heute ansteht.
+ * eingetragenen Last über alle Arbeitssätze und derselben Vorgabe wie heute: «zwei
+ * mehr als geplant» sagt sonst nichts über die Last, die heute ansteht. War die
+ * Übung damals nur Ersatz oder ist die Einheit unbekannt, fehlt die Vorgabe: Stille.
+ * Verglichen werden bewusst nur die jüngsten Einheiten. Bei wechselnder Vorgabe
+ * (schwer, leicht) oder ungekennzeichneten Aufwärmsätzen schweigt die Regel lieber.
  */
 export function sameBasis(exerciseId: string, blocks: StoredTrainingBlock[], recent: { day: string }[], reps: string | null | undefined): boolean {
   const days = new Set(recent.map((x) => x.day))
@@ -47,9 +50,9 @@ export function sameBasis(exerciseId: string, blocks: StoredTrainingBlock[], rec
       if (work.length === 0) continue
       work.forEach((s) => loads.add(s.weightKg ?? null))
       const then = b.sessions.find((s) => s.id === c.sessionId)?.blocks.find((p) => p.type === 'library_exercise' && p.exerciseId === exerciseId)
-      if (then?.type === 'library_exercise' && targetRepsOf(then.reps) !== targetRepsOf(reps)) return false
+      if (then?.type !== 'library_exercise' || targetRepsOf(then.reps) !== targetRepsOf(reps)) return false
     }
-  return loads.size <= 1
+  return loads.size === 1 && !loads.has(null)
 }
 
 /** Ist die Regel in diesem Bau sichtbar? Ungeprüft nur in der Vorschau. */

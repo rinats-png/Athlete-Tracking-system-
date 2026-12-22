@@ -4748,7 +4748,7 @@
     "restN": "{{s}} s rest",
     "pair": "Alternate with the exercise before",
     "warmupAdd": "Put a moving warm-up first",
-    "warmupAbout": "Four moving exercises, one set each without rest. The selection and repetitions are our own suggestion."
+    "warmupAbout": "Moving exercises, one set each without rest, one-sided ones per side. They count as warm-up, not as working sets. The selection and repetitions are our own suggestion."
   },
   "aiConsent": {
     "title": "Consent: have texts phrased by a language model",

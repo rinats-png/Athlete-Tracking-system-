@@ -191,7 +191,7 @@ function applyOverride(rows: Row[], o: SetOverrides[number]): Row[] {
 /** Schritt der ±-Knöpfe im Fokus. */
 const STEP: Record<SetField, number> = { weightKg: 2.5, reps: 1, rir: 1, rpe: 0.5, durationS: 5, distanceM: 10 }
 
-export function SetLogger({ session, exercises, planSubs, blocks, workouts = [], onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null, startStage = false, overrides = null, stageRequest = 0, minor = false }: {
+export function SetLogger({ session, exercises, planSubs, blocks, workouts = [], onChange, canKeep = true, initial = null, autoCamera = false, elapsedS = null, startStage = false, overrides = null, stageRequest = 0, minor = false, warmParts }: {
   session: StoredPlannedSession
   /** Trainingslog, für «letztes Mal» auch aus freiem Training. */
   workouts?: StoredWorkout[]
@@ -214,6 +214,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   autoCamera?: boolean
   /** Unter 18: statt eines Steigerungshinweises «Technik vor Last»; in der Vorschau geht das Vollbild nicht von selbst auf, dort stünde der Satz nicht. */
   minor?: boolean
+  /** Positionen, deren Sätze als Aufwärmsätze beginnen (bewegtes Aufwärmen im freien Training). */
+  warmParts?: number[]
   /** Laufzeit der Einheit (oben in Vollbild und Pause). */
   elapsedS?: number | null
 }) {
@@ -246,11 +248,13 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const counts = (r: Record<number, Row[]>) => {
     const open: Record<number, number> = {}
     const done: Record<number, number> = {}
+    const warm: Record<number, boolean> = {}
     for (const [k, list] of Object.entries(r)) {
       open[Number(k)] = list.filter((x) => !x.done).length
       done[Number(k)] = list.filter((x) => x.done && x.kind !== 'warmup').length
+      warm[Number(k)] = list.find((x) => !x.done)?.kind === 'warmup'
     }
-    return { open, done }
+    return { open, done, warm }
   }
   const parts = session.blocks.map((p, i) => ({ p, i })).filter(({ p }) => loggable(p))
 
@@ -284,7 +288,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       const next: Record<number, Row[]> = {}
       for (const { p, i } of parts) {
         const now = ex[i]
-        const fresh = seed(p, fieldsOf(i, p), lastOf(now.id, now.name)?.sets, overrides?.[i])
+        const seeded = seed(p, fieldsOf(i, p), lastOf(now.id, now.name)?.sets, overrides?.[i])
+        const fresh = warmParts?.includes(i) ? seeded.map((r) => ({ ...r, kind: 'warmup' as const })) : seeded
         const was = before?.[i]
         if (!was || !old[i]) next[i] = fresh
         else if (was.id !== now.id) next[i] = rowsAfterSwap(old[i], was, now, fresh)
@@ -473,7 +478,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   // Der nächste offene Satz: erste Übung mit offenem Satz, dort der erste offene.
   const focus = (() => {
     const c = counts(rows)
-    const target = nextPart(parts.map(({ i }) => i), groups, c.open, c.done)
+    const target = nextPart(parts.map(({ i }) => i), groups, c.open, c.done, c.warm)
     for (const [k, { p, i }] of parts.entries()) {
       if (i !== target) continue
       const list = rows[i] ?? []
@@ -505,14 +510,17 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         countable: fieldsOf(i, p).includes('reps') ? cameraRuleFor(c.id, ex?.patterns) : null,
         barbell: fieldsOf(i, p).includes('weightKg') && (ex?.equipment ?? []).includes('eq_barbell'),
         // Nur für den ersten Satz der Übung: der Hinweis gilt der Einheit, nicht jedem Satz.
-        progression: n === 0 && !list[n].fmt && c.id && p.type === 'library_exercise' && fieldsOf(i, p).includes('weightKg')
+        progression: n === 0 && !warmParts?.includes(i) && !list[n].fmt && c.id && p.type === 'library_exercise' && fieldsOf(i, p).includes('weightKg')
           ? loadHintOf({ exerciseId: c.id, planned: { reps, sets: p.sets }, hasReserve: fieldsOf(i, p).includes('rir'), lastDay: last?.day ?? null, minor, today: localDay(), session, blocks })
           : null,
         kind: list[n].kind,
         doneInPart: list.filter((r) => r.done).length,
         // Die nächste Übung mit offenen Sätzen (für «Als Nächstes» im Vollbild), mit ihrem Bild (A7).
         ...(() => {
-          const after = [...parts.slice(k + 1), ...parts.slice(0, k)].find(({ i: j }) => (rows[j] ?? []).some((r) => !r.done))
+          // Im Supersatz ist der Partner dran, nicht die nächste in der Liste.
+          const ahead = groups.has(i) ? counts({ ...rows, [i]: list.map((r, x) => (x === n ? { ...r, done: true } : r)) }) : null
+          const partner = ahead ? nextPart(parts.map((x) => x.i), groups, ahead.open, ahead.done, ahead.warm) : null
+          const after = parts.find((x) => partner != null && partner !== i && x.i === partner) ?? [...parts.slice(k + 1), ...parts.slice(0, k)].find(({ i: j }) => (rows[j] ?? []).some((r) => !r.done))
           if (!after) return { nextName: null, nextImage: null }
           const nc = current(after.i, after.p)
           return { nextName: nc.name, nextImage: exerciseStageImage(nc.id ?? (after.p.type === 'strength' || after.p.type === 'exercise' ? after.p.exerciseKey : null)) }

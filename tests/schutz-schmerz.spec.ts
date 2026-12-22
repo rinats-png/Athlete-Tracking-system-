@@ -97,7 +97,7 @@ test.describe('Bildschirm', () => {
       b = r.block
     }
     const reps = Math.max(...((o.session.blocks[0] as { reps: string }).reps.match(/\d+/g) ?? []).map(Number)) + 2
-    const full = (day: string) => ({ ...done(day, 3), sessionId: 'frueher', feedback: null, sets: [{ part: 0, exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', set: 1, reps, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null }] })
+    const full = (day: string) => ({ ...done(day, 3), sessionId: o.session.id, feedback: null, sets: [{ part: 0, exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', set: 1, reps, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null }] })
     await openDemo(page)
     await page.evaluate((block) => {
       localStorage.removeItem('kydon.sensitive.consent.v1')

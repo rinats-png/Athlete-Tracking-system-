@@ -4537,7 +4537,7 @@
       "too_hard": "Je feedback ({{n}}) zegt: eerder zwaar. Voorstel: iets lichter.",
       "pain": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd; voorstel: iets lichter. Bij aanhoudende klachten een arts raadplegen.",
       "easy_minor": "Je feedback ({{n}}) zegt: eerder licht. Onder de 18 stelt de app geen verhoging voor. Bespreek het met de deskundige die je training begeleidt.",
-      "too_easy_held": "Je terugkoppeling ({{n}}) zegt: eerder licht. KYDON stelt hier geen verhoging voor."
+      "too_easy_held": "Je feedback ({{n}}) zegt: eerder licht. KYDON stelt hier geen verhoging voor."
     },
     "useSuggestion": "Voorstel bekijken ({{pct}} %)",
     "manual": "Eigen wens",
@@ -4748,7 +4748,7 @@
     "restN": "{{s}} s rust",
     "pair": "Afwisselen met de vorige oefening",
     "warmupAdd": "Begin met een bewegende warming-up",
-    "warmupAbout": "Vier bewegende oefeningen, elk één set zonder rust. De keuze en de herhalingen zijn ons eigen voorstel."
+    "warmupAbout": "Bewegende oefeningen, elk één set zonder rust, eenzijdige per kant. Ze tellen als warming-up, niet als werksets. De keuze en de herhalingen zijn ons eigen voorstel."
   },
   "aiConsent": {
     "title": "Toestemming: teksten laten formuleren door een taalmodel",

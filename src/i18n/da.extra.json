@@ -4748,7 +4748,7 @@
     "restN": "{{s}} s pause",
     "pair": "Skift med øvelsen før",
     "warmupAdd": "Start med en opvarmning i bevægelse",
-    "warmupAbout": "Fire øvelser i bevægelse, ét sæt af hver uden pause. Udvalget og gentagelserne er vores eget forslag."
+    "warmupAbout": "Øvelser i bevægelse, ét sæt af hver uden pause, ensidige pr. side. De tæller som opvarmning, ikke som arbejdssæt. Udvalget og gentagelserne er vores eget forslag."
   },
   "aiConsent": {
     "title": "Samtykke: lad en sprogmodel formulere tekster",

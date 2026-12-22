@@ -4748,7 +4748,7 @@
     "restN": "{{s}} s Pause",
     "pair": "Mit der Übung davor abwechseln",
     "warmupAdd": "Bewegtes Aufwärmen voranstellen",
-    "warmupAbout": "Vier bewegte Übungen, je ein Satz ohne Pause. Auswahl und Wiederholungen sind unsere Vorgabe."
+    "warmupAbout": "Bewegte Übungen, je ein Satz ohne Pause, einseitige je Seite. Sie zählen als Aufwärmen, nicht als Arbeitssätze. Auswahl und Wiederholungen sind unsere Vorgabe."
   },
   "aiConsent": {
     "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",

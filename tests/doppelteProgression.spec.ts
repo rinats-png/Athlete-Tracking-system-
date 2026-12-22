@@ -53,6 +53,10 @@ test('Genau ein Hinweis: Sperren, Altersschutz und Schalter gehen vor', () => {
   expect(loadHint(ctx({ hasReserve: false, blocks: twice(three(12, 12, 12), before('frueher', '12–15')) }))).toBeNull()
   expect(loadHint(ctx({ hasReserve: false, blocks: twice([{ reps: 5 }, { reps: 5 }, { reps: 10, kg: 50 }]) }))).toBeNull()
   expect(loadHint(ctx({ hasReserve: false, blocks: twice([{ reps: 6 }, { reps: 6 }, { reps: 12, kg: 45, kind: 'drop' }]) }))).toBeNull()
+  // Damals nur Ersatz (die Einheit plante etwas anderes) oder ohne eingetragene Last: Stille.
+  const other = { ...before(), blocks: [{ type: 'library_exercise', exerciseId: 'EX_X', reps: '12–15', sets: 3 }] }
+  expect(loadHint(ctx({ hasReserve: false, blocks: twice(three(12, 12, 12), other as never) }))).toBeNull()
+  expect(loadHint(ctx({ hasReserve: false, blocks: twice([{ reps: 12, kg: null }, { reps: 12, kg: null }]) }))).toBeNull()
   expect(loadHint(ctx({ mode: 'live', minor: true }))).toBeNull()
   // Entlastungswoche, Schmerz, lange Pause und ein Bau ohne Vorschau: Stille, auch kein «bleib bei der Last».
   expect(loadHint(ctx({ session: { id: 's', note: 'reduced' } }))).toBeNull()
@@ -82,6 +86,9 @@ test('Nr. 14 Rückmeldung «zu leicht» unter 18: kein Vorschlag zur Steigerung,
   const rated = (feedback: number) => (block([1, 2].map((d) => ({ ...done(d, three(8, 8, 8)), feedback }))) as StoredTrainingBlock[])[0]
   expect(reviewFeedback(rated(1), day(0))).toMatchObject({ reason: 'too_easy', suggestedPct: 10 })
   expect(reviewFeedback(rated(1), day(0), true, undefined, true)).toMatchObject({ reason: 'easy_minor', suggestedPct: null })
+  // Schmerz geht auch unter 18 vor.
+  const hurt = rated(1) as unknown as { completions: object[] }
+  expect(reviewFeedback({ ...hurt, completions: hurt.completions.map((c) => ({ ...c, pain: true })) } as never, day(0), true, undefined, true)).toMatchObject({ reason: 'pain', suggestedPct: -10 })
   // Schutz unter 18 gilt auch, wenn Schmerzangaben anderer Geräte fehlen.
   expect(reviewFeedback(rated(1), day(0), false, undefined, true)).toMatchObject({ reason: 'easy_minor', suggestedPct: null })
   expect(reviewFeedback(rated(5), day(0), true, undefined, true)).toMatchObject({ reason: 'too_hard', suggestedPct: -10 })
