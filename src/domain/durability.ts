@@ -120,8 +120,8 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
     // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
     .filter((r) => assessQuality(r).status !== 'questionable')
   // Je Test nur die Messungen mit den Vorgaben der jüngsten (Pause, Rundenzahl, Strecke …).
-  const valid = [...DURABILITY_SOURCES, 'run_5k']
-    .flatMap((slug) => comparableResults(good, slug))
+  // Der 5-km-Lauf ist nur der frische Bezug des Brick: eine Notiz am neuesten darf die früheren nicht löschen.
+  const valid = [...DURABILITY_SOURCES.flatMap((slug) => comparableResults(good, slug)), ...good.filter((r) => r.testSlug === 'run_5k')]
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const fives = valid.filter((r) => r.testSlug === 'run_5k')
   const out: DurabilityPoint[] = []
