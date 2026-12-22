@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { CONDITION_FIELDS, statedMethod } from '@/domain/protocolMatch'
+import { CONDITION_FIELDS, roundCount, statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
@@ -44,9 +44,9 @@ function quantile(sorted: number[], p: number): number {
   return sorted[low] + (sorted[high] - sorted[low]) * (pos - low)
 }
 
-/** Messverfahren, Messvariante und Vorgaben (Last, Strecke); gleicher Text = gemeinsam auswertbar, leer = nichts angegeben. */
+/** Messverfahren, Messvariante und Vorgaben (Last, Strecke, Rundenzahl); gleicher Text = gemeinsam auswertbar, leer = nichts angegeben. */
 export const methodKey = (hit: StoredResult): string =>
-  [statedMethod(hit) ?? '', variantKeyOf(hit), (CONDITION_FIELDS[hit.testSlug] ?? []).map((key) => hit.values?.[key] ?? '').join('/')]
+  [statedMethod(hit) ?? '', variantKeyOf(hit), (CONDITION_FIELDS[hit.testSlug] ?? []).map((key) => hit.values?.[key] ?? '').join('/'), String(roundCount(hit) ?? '')]
     .filter((part) => part.replaceAll('/', '') !== '')
     .join('|')
 
