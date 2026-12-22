@@ -3,7 +3,7 @@ import { useBoth } from '@/features/auth/useBoth'
 import { readAccount } from '@/features/auth/account'
 import { chooseRole } from '@/features/auth/roleSync'
 import { isOwnProfile } from '@/domain/athleteName'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Archive, ArchiveRestore, Download, Plus, Trash2, Upload } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -71,8 +71,18 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
   const [handover, setHandover] = useState<HandoverOutcome | null>(null)
   const [handoverTooBig, setHandoverTooBig] = useState(false)
 
+  const anchor = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (window.location.hash !== '#betreute-athleten') return
+    // Erst nach dem Seitenaufbau, sonst schiebt der Inhalt darüber das Ziel weg.
+    const timer = window.setTimeout(() => anchor.current?.scrollIntoView(), 150)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return (
     <Panel>
+      {/* Sprungziel aus dem Trainerbereich (Audit 6). */}
+      <span id="betreute-athleten" ref={anchor} className="block scroll-mt-24" />
       <PanelHeader title={t('coach.title')} note={t('coach.hint')} />
       <div className="space-y-4 px-4 py-4">
         <div>

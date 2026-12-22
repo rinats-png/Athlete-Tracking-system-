@@ -66,7 +66,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
 
   return (
     <>
-      <div className="mb-4 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label={t('coachDash.athletes')} value={summary.athletes} />
         <Stat label={t('coachDash.thisMonth')} value={summary.assessmentsThisMonth} />
         <Stat
@@ -79,6 +79,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
 
       <Panel>
         <PanelHeader
+          className="flex-wrap [&>div:first-child]:min-w-[10rem]"
           title={t('coachDash.roster')}
           note={t('coachDash.sortedBy')}
           action={
@@ -239,8 +240,8 @@ function Stat({
   tone?: 'neutral' | 'good' | 'warn'
 }) {
   return (
-    <div className="bg-plane px-4 py-3">
-      <span className="label-tag">{label}</span>
+    <div className="panel min-w-0 px-[18px] py-3">
+      <span className="label-tag block hyphens-auto [overflow-wrap:anywhere]">{label}</span>
       <p
         className={cn(
           'readout mt-1 font-display text-[26px] leading-none font-semibold tabular-nums',
