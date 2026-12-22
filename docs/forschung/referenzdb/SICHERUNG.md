@@ -1,6 +1,6 @@
 # Sicherung des alten Arbeitszweigs `cloud/r-daten-leistung`
 
-Erzeugt mit `scripts/referenzdb/sicherung.py`. Alter Stand `ab455832b78e`, verglichen mit `c82697aeef6a` auf `cloud/r-daten-verzeichnis`; gemeinsame Basis `38366a70224e`.
+Erzeugt mit `scripts/referenzdb/sicherung.py`. Alter Stand `ab455832b78e`, verglichen mit `a0b48caf18b9` auf `cloud/r-daten-verzeichnis`; gemeinsame Basis `38366a70224e`.
 Erfasst sind alle Dateien, die der alte Zweig seit der Basis in irgendeinem Commit angelegt oder geändert hat. Alles andere stammt aus der Basis und liegt ohnehin im gemeinsamen Zweig.
 
 46 Dateien: 14 gleich übernommen, 30 in neuerer Fassung, 2 absichtlich nicht.
@@ -38,7 +38,7 @@ Prüfsummen: SHA-256 des Dateiinhalts. «–»: im Stand nicht vorhanden.
 | `docs/forschung/referenzdb/werte/schwimmen-born.json` | **absichtlich nicht**: Rechte an der Ausgangsdatenbank (Rangliste) offen, Betreiber: vorerst keine Nutzung | `1d32d93ca4564ab57b077f2d83482cf1dc0bde0a2625dec2cc079cb7b35399d3` | `–` |
 | `docs/forschung/referenzdb/werte/sprint-pjonbm.json` | **absichtlich nicht**: lag nur in früheren Commits; Rechte widersprüchlich, sehr kleine Gruppen | `–` | `–` |
 | `docs/forschung/referenzdb/werte/sprung-untrainiert-17298.json` | gleiche Perzentile; Stufen und Gründe nach Nachtrag 10 und 11 | `065b788db377151780a9aab3fdfd88f37950b1785af1056ddfe0e4411a6d8b0f` | `50090642f9fca84cada6033bcd6c90a7925e0a775664f8e2affbdf201dc5d9c8` |
-| `docs/offen.md` | nicht als Datei: gilt die Fassung des gemeinsamen Zweigs; die noch offenen Punkte des alten Abschnitts stehen dort | `e0ea454ae4bc7b421d7b64d7d173924818cc387f491bbae6c839ed16a00a0de6` | `707bff82cf42d5c75af3e01f56655e7698c399f6b82190da5feb53dbcb72afc8` |
+| `docs/offen.md` | nicht als Datei: gilt die Fassung des gemeinsamen Zweigs; die noch offenen Punkte des alten Abschnitts stehen dort | `e0ea454ae4bc7b421d7b64d7d173924818cc387f491bbae6c839ed16a00a0de6` | `f0ac6aacc83b0a9933d45402e1b63a4f5bb800f6cea7a300ee1fe3a3909af14e` |
 | `scripts/referenzdb/abgleich.py` | übernommen, Byte für Byte gleich | `0838a6234769e9e63dff4848ba80841a0d885ccf35a55c0967865b8a98351b99` | `0838a6234769e9e63dff4848ba80841a0d885ccf35a55c0967865b8a98351b99` |
 | `scripts/referenzdb/cmj_bremsimpuls.py` | neuere Fassung: Gründe nach Nachtrag 11, Altersspanne entfernt (stand nicht im Artikel) | `457e80f3a06741b2551ece22ccb04fec22c4a24d7533fb2ca42470b1e5bddc6f` | `060c357abc0b55c5c8b9e1bfa4b3917aec45911b5966699aa149c4df1f8e09c5` |
 | `scripts/referenzdb/college_lauf.py` | übernommen, Byte für Byte gleich | `9c77962f202902542d3734e4534c03ce5c819b78013b8c46cd4b6aa16d327936` | `9c77962f202902542d3734e4534c03ce5c819b78013b8c46cd4b6aa16d327936` |
