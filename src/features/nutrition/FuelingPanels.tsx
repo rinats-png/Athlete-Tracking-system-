@@ -13,6 +13,8 @@ import { disciplineById } from '@/data/sportProfiles'
 import { fuelRuleFor, sportDailyNeed } from '@/domain/fuel'
 import { contextNotes, feelByBand, gutProfile, planFuel, sweatProfile, tournamentPlan, type Conditions, type SessionKind, type Travel } from '@/domain/fuelPlan'
 import { pick } from '@/i18n/pick'
+import { isKnownAdult } from '@/domain/minor'
+import { localDay } from '@/domain/diary'
 import { bandPosition, dailyFuelNeed, recentFueling, weeklyWeightRate, type IntraBand } from '@/domain/fueling'
 import type { Macros } from '@/domain/nutrition'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
@@ -146,11 +148,21 @@ function SessionFuelingPanel({ day }: { day: string }) {
 function WeightBandPanel({ day }: { day: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { diary, nutrition, saveNutrition } = useAppData()
+  const { data, diary, nutrition, saveNutrition } = useAppData()
   const band = nutrition.weightRateBand ?? null
   const thisWeek = weeklyWeightRate(diary, day)
   const lastWeek = weeklyWeightRate(diary, shift(day, -7))
   const pct = (v: number | null) => (v == null ? '—' : `${formatSigned(v, locale, 1)} %`)
+
+  // Schutzregel: ein gespeichertes Band bleibt im Bestand, wird aber weder gezeigt noch geändert.
+  if (!isKnownAdult(data.profile.birthDate, localDay())) {
+    return (
+      <Panel className="mb-4" data-testid="weight-band">
+        <PanelHeader title={t('fueling.weight.title')} />
+        <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary">{t('fueling.weight.minor')}</p>
+      </Panel>
+    )
+  }
 
   return (
     <Panel className="mb-4" data-testid="weight-band">
@@ -349,10 +361,11 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
   const [conditions, setConditions] = useState<Conditions>('normal')
   const [travel, setTravel] = useState<Travel>('none')
   const gut = useMemo(() => gutProfile(recentFueling(diary, day, 90)), [diary, day])
+  const adult = isKnownAdult(data.profile.birthDate, localDay())
   if (!match) return null
   const plan = planFuel({ rule: match.rule, weightKg, durationMin: durationMin ?? 0, kind, hoursToNext, gutTroubleGPerH: gut?.troubleGPerH ?? null, lossKg })
   const { before, during, after } = plan
-  const notes = contextNotes(conditions, travel)
+  const notes = contextNotes(conditions, travel, adult)
   const tournament = match.rule.tournament && kind === 'race' ? tournamentPlan({ bouts: bouts ?? 0, boutMin: boutMin ?? 0, gapMin: gapMin ?? 0 }) : null
 
   return (
@@ -553,9 +566,11 @@ function FuelProfilePanel({ day }: { day: string }) {
  */
 function SupplementPanel() {
   const { t } = useTranslation()
+  const { data } = useAppData()
+  const adult = isKnownAdult(data.profile.birthDate, localDay())
   return (
     <Panel className="mb-4" data-testid="fuel-supplements">
-      <PanelHeader title={t('fueling.supplements.title')} subtitle={t('fueling.supplements.why')} />
+      <PanelHeader title={t('fueling.supplements.title')} subtitle={adult ? t('fueling.supplements.why') : undefined} />
       <div className="border-b border-line bg-accent-quiet px-4 py-3 text-[13px]" data-testid="fuel-doping">
         <p className="font-medium">{t('fueling.supplements.dopingTitle')}</p>
         <p className="mt-1 text-ink-secondary">{t('fueling.supplements.doping')}</p>
@@ -567,41 +582,47 @@ function SupplementPanel() {
           ))}
         </p>
       </div>
-      <ul className="divide-y divide-line">
-        {SUPPLEMENTS.map((sup) => (
-          <li key={sup.id} className="space-y-1.5 px-4 py-3 text-[13px]" data-testid={`fuel-supp-${sup.id}`}>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-display text-[16px] font-semibold">{t(`fueling.supplements.items.${sup.id}.name`)}</span>
-              <span className="flex flex-wrap gap-1.5">
-                {[t(`fueling.rule.evidence.strength.${sup.strength}`), t(`fueling.rule.evidence.type.${sup.type}`), t('fueling.rule.evidence.verification.not_reverified')].map((b) => (
-                  <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">
-                    {b}
+      {!adult ? (
+        <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="fuel-supp-minor">{t('fueling.supplements.minor')}</p>
+      ) : (
+        <>
+          <ul className="divide-y divide-line">
+            {SUPPLEMENTS.map((sup) => (
+              <li key={sup.id} className="space-y-1.5 px-4 py-3 text-[13px]" data-testid={`fuel-supp-${sup.id}`}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-display text-[16px] font-semibold">{t(`fueling.supplements.items.${sup.id}.name`)}</span>
+                  <span className="flex flex-wrap gap-1.5">
+                    {[t(`fueling.rule.evidence.strength.${sup.strength}`), t(`fueling.rule.evidence.type.${sup.type}`), t('fueling.rule.evidence.verification.not_reverified')].map((b) => (
+                      <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">
+                        {b}
+                      </span>
+                    ))}
                   </span>
-                ))}
-              </span>
-            </div>
-            <p>{t(`fueling.supplements.items.${sup.id}.what`)}</p>
-            <p className="text-ink-secondary">{t(`fueling.supplements.items.${sup.id}.limits`)}</p>
-            <ul className="space-y-0.5 text-[11px] leading-relaxed text-ink-muted">
-              {sup.sourceIds.map((id) => {
-                const src = FUEL_SOURCES[id]
-                return (
-                  <li key={id}>
-                    {src.url ? (
-                      <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
-                        {src.citation}
-                      </a>
-                    ) : (
-                      src.citation
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
-          </li>
-        ))}
-      </ul>
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.supplements.note')}</p>
+                </div>
+                <p>{t(`fueling.supplements.items.${sup.id}.what`)}</p>
+                <p className="text-ink-secondary">{t(`fueling.supplements.items.${sup.id}.limits`)}</p>
+                <ul className="space-y-0.5 text-[11px] leading-relaxed text-ink-muted">
+                  {sup.sourceIds.map((id) => {
+                    const src = FUEL_SOURCES[id]
+                    return (
+                      <li key={id}>
+                        {src.url ? (
+                          <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
+                            {src.citation}
+                          </a>
+                        ) : (
+                          src.citation
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.supplements.note')}</p>
+        </>
+      )}
     </Panel>
   )
 }

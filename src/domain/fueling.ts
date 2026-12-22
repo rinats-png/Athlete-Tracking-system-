@@ -1,4 +1,5 @@
 import { rollingMean, toDay } from '@/domain/diary'
+import { isKnownAdult } from './minor'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredDiaryEntry, StoredDiarySession } from '@/lib/store/localStore'
 
@@ -36,7 +37,7 @@ import type { StoredDiaryEntry, StoredDiarySession } from '@/lib/store/localStor
  * die Grenzen in Minuten sind die Übersetzung dieser App.
  */
 
-export const FUELING_VERSION = '1.0.0'
+export const FUELING_VERSION = '1.1.0'
 
 export type LoadLevel = 'light' | 'moderate' | 'high' | 'very_high'
 
@@ -240,6 +241,8 @@ const weightRateOutsideTarget: InsightRule = {
   cooldownDays: 14,
   requires: 'nutrition',
   evaluate: (ctx) => {
+    // Schutzregel (KYDON, nicht wissenschaftlich geprüft): kein Hinweis zum Gewicht unter 18 oder bei unbekanntem Alter.
+    if (!isKnownAdult(ctx.profile.birthDate, ctx.today)) return []
     const band = ctx.nutrition.weightRateBand
     if (!band) return []
     const thisWeek = weeklyWeightRate(ctx.diary, ctx.today)

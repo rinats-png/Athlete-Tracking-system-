@@ -1609,28 +1609,6 @@
       "off": "Open Food Facts",
       "custom": "eigen"
     },
-    "reference": {
-      "title": "Referentie, geen doel",
-      "why": "Gemeten wint van geschat: het waargenomen verbruik staat vóór het berekende.",
-      "observed": "Waargenomen verbruik",
-      "observedMeta": "uit {{days}} dagen inname en {{delta}} kg gewichtsverandering over 28 dagen",
-      "observedNeeds": "vereist {{days}} dagen met maaltijden en gewicht aan begin en eind",
-      "tdee": "Berekend verbruik",
-      "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
-      "missing": "vereist gewicht (dagboek), lengte, geboortedatum en geslacht (profiel)",
-      "intake": "Gem. inname 28 d",
-      "intakeMeta": "op {{n}} dagen met maaltijden",
-      "pal": "Activiteitsniveau (PAL), zelf opgegeven",
-      "palLevels": {
-        "1_2": "Zittend",
-        "1_375": "Licht actief",
-        "1_55": "Matig actief",
-        "1_725": "Zeer actief",
-        "1_9": "Extreem actief"
-      },
-      "formula": "Basaal metabolisme volgens Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·jaar ± constante. Schattingsfout ongeveer ±{{error}} %. De PAL is zelf opgegeven, niet gemeten.",
-      "noTarget": "Dit is een maatstaf, geen doel. De app zegt niet wat je moet eten."
-    },
     "links": {
       "why": "Gewicht komt uit het dagboek; een voedingsbesluit wordt in de cockpit vastgelegd."
     }

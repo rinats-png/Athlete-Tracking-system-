@@ -1564,7 +1564,8 @@
       "peak": "Peak week",
       "show": "Show day",
       "post": "Post-contest"
-    }
+    },
+    "age": "KYDON rule, not scientifically reviewed: Peak week is only available from age 18. Without a date of birth the area stays closed. Existing entries can still be read and deleted."
   },
   "coachPlan": {
     "title": "Your tier: {{tier}}",
@@ -2122,7 +2123,8 @@
       "max": "Band to (% per week)",
       "unit": "%",
       "clear": "Remove band",
-      "note": "You set the band yourself, for example with your coach or nutritionist. KYDON does not suggest one. A hint only appears once two weeks in a row fall on the same side."
+      "note": "You set the band yourself, for example with your coach or nutritionist. KYDON does not suggest one. A hint only appears once two weeks in a row fall on the same side.",
+      "minor": "KYDON rule, not scientifically reviewed: Under 18, and without a date of birth in the profile, there is no weight band. Discuss questions about weight with your parents and a doctor."
     },
     "rule": {
       "title": "Rule for your discipline",
@@ -2275,7 +2277,8 @@
           "what": "Can improve performance in high-intensity efforts of roughly half a minute to ten minutes.",
           "limits": "Skin tingling is common. The effect builds over weeks, not a day."
         }
-      }
+      },
+      "minor": "KYDON rule, not scientifically reviewed: Under 18, and without a date of birth in the profile, KYDON shows no information on performance-enhancing substances. Discuss this with your parents and a doctor."
     },
     "tournament": {
       "title": "Tournament day: between bouts",
@@ -7052,5 +7055,32 @@
       "Sa",
       "Su"
     ]
+  },
+  "nutrition": {
+    "reference": {
+      "title": "Reference, not a target",
+      "why": "Both expenditure figures are estimates. The one from your entries comes first, the one from the formula next to it.",
+      "observed": "Observed expenditure",
+      "observedMeta": "from {{days}} days with meals and a difference of {{delta}} kg between the first and last week (21 days apart)",
+      "observedNeeds": "needs {{days}} days with meals and weight at start and end",
+      "tdee": "Computed expenditure",
+      "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
+      "missing": "needs weight (diary), height, birth date and sex (profile)",
+      "intake": "Avg intake 28 days",
+      "intakeMeta": "on {{n}} days with meals",
+      "pal": "Activity level (PAL), self-reported",
+      "palLevels": {
+        "1_2": "Sedentary",
+        "1_375": "Lightly active",
+        "1_55": "Moderately active",
+        "1_725": "Very active",
+        "1_9": "Extremely active"
+      },
+      "formula": "Basal metabolic rate after Mifflin-St Jeor 1990: 10·kg + 6.25·cm − 5·years ± constant. In studies of adult athletes the formula was within ±10% of the measured value for only about half of them (O’Neill et al. 2023, CC BY 4.0). Treat it as a rough estimate. PAL is self-reported, not measured.",
+      "noTarget": "This is a yardstick, not a target. The app does not say what you should eat.",
+      "minor": "KYDON rule, not scientifically reviewed: Under 18, and without a date of birth in the profile, KYDON shows no energy expenditure. Children and teenagers are still growing; discuss questions about eating with your parents and a doctor.",
+      "observedRule": "KYDON rule, not scientifically reviewed: A rough estimate using 7,700 kcal per kg of weight change. Water, low body fat or missing meals can shift it considerably.",
+      "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
+    }
   }
 }

@@ -1609,28 +1609,6 @@
       "off": "Open Food Facts",
       "custom": "egen"
     },
-    "reference": {
-      "title": "Referanse, ikke mål",
-      "why": "Målt slår anslått: det observerte forbruket står før det beregnede.",
-      "observed": "Observert forbruk",
-      "observedMeta": "fra {{days}} dagers inntak og {{delta}} kg vektendring over 28 dager",
-      "observedNeeds": "krever {{days}} dager med måltider og vekt i start og slutt",
-      "tdee": "Beregnet forbruk",
-      "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
-      "missing": "krever vekt (dagbok), høyde, fødselsdato og kjønn (profil)",
-      "intake": "Snittinntak 28 d",
-      "intakeMeta": "på {{n}} dager med måltider",
-      "pal": "Aktivitetsnivå (PAL), selvrapportert",
-      "palLevels": {
-        "1_2": "Stillesittende",
-        "1_375": "Lett aktiv",
-        "1_55": "Moderat aktiv",
-        "1_725": "Svært aktiv",
-        "1_9": "Ekstremt aktiv"
-      },
-      "formula": "Basalmetabolisme etter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. Anslagsfeil rundt ±{{error}} %. PAL er selvrapportert, ikke målt.",
-      "noTarget": "Dette er en målestokk, ikke et mål. Appen sier ikke hva du skal spise."
-    },
     "links": {
       "why": "Vekten kommer fra dagboken; en kostholdsbeslutning noteres i cockpiten."
     }

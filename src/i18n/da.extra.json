@@ -1564,7 +1564,8 @@
       "peak": "Topuge",
       "show": "Konkurrencedag",
       "post": "Efter konkurrence"
-    }
+    },
+    "age": "KYDON-regel, ikke videnskabeligt efterprøvet: Peak week findes først fra 18 år. Uden fødselsdato forbliver området lukket. Eksisterende poster kan stadig læses og slettes."
   },
   "coachPlan": {
     "title": "Dit niveau: {{tier}}",
@@ -2122,7 +2123,8 @@
       "max": "Bånd til (% pr. uge)",
       "unit": "%",
       "clear": "Fjern bånd",
-      "note": "Båndet sætter du selv, fx sammen med din træner eller ernæringsrådgiver. KYDON foreslår ikke noget. En bemærkning vises først, når to uger i træk ligger på samme side."
+      "note": "Båndet sætter du selv, fx sammen med din træner eller ernæringsrådgiver. KYDON foreslår ikke noget. En bemærkning vises først, når to uger i træk ligger på samme side.",
+      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år og uden fødselsdato i profilen findes der intet vægtbånd. Tal med dine forældre og en læge om spørgsmål om vægt."
     },
     "rule": {
       "title": "Regel for din disciplin",
@@ -2275,7 +2277,8 @@
           "what": "Kan forbedre præstationen ved højintense anstrengelser på cirka et halvt til ti minutter.",
           "limits": "Prikken i huden er almindeligt. Effekten opbygges over uger, ikke over en dag."
         }
-      }
+      },
+      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år og uden fødselsdato i profilen viser KYDON ingen oplysninger om præstationsfremmende midler. Tal med dine forældre og en læge om det."
     },
     "tournament": {
       "title": "Konkurrencedag: mellem kampene",
@@ -7052,5 +7055,32 @@
       "Lø",
       "Sø"
     ]
+  },
+  "nutrition": {
+    "reference": {
+      "title": "Reference, intet mål",
+      "why": "Begge forbrugstal er skøn. Tallet fra dine poster står forrest, tallet fra formlen ved siden af.",
+      "observed": "Observeret forbrug",
+      "observedMeta": "ud fra {{days}} dage med måltider og {{delta}} kg forskel mellem første og sidste uge (21 dages afstand)",
+      "observedNeeds": "kræver {{days}} dage med måltider og vægt i start og slutning",
+      "tdee": "Beregnet forbrug",
+      "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
+      "missing": "kræver vægt (dagbog), højde, fødselsdato og køn (profil)",
+      "intake": "Gns. indtag 28 d",
+      "intakeMeta": "på {{n}} dage med måltider",
+      "pal": "Aktivitetsniveau (PAL), selvangivet",
+      "palLevels": {
+        "1_2": "Stillesiddende",
+        "1_375": "Let aktiv",
+        "1_55": "Moderat aktiv",
+        "1_725": "Meget aktiv",
+        "1_9": "Ekstremt aktiv"
+      },
+      "formula": "Hvilestofskifte efter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier med voksne idrætsudøvere lå formlen kun for omkring halvdelen inden for ±10 % af den målte værdi (O’Neill m.fl. 2023, CC BY 4.0). Brug den som et groft skøn. PAL er din egen oplysning, ikke en måling.",
+      "noTarget": "Det er en målestok, ikke et mål. Appen siger ikke, hvad du skal spise.",
+      "minor": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år og uden fødselsdato i profilen viser KYDON intet kalorieforbrug. Børn og unge vokser stadig; tal med dine forældre og en læge om spørgsmål om mad.",
+      "observedRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Groft skøn med 7700 kcal pr. kg vægtændring. Vand, lav fedtprocent eller manglende måltider kan forskyde det meget.",
+      "palRule": "KYDON-regel, ikke videnskabeligt efterprøvet: De fem niveauer er en grov inddeling. Med meget træning kan dit behov være klart højere."
+    }
   }
 }

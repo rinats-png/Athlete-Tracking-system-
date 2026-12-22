@@ -1609,28 +1609,6 @@
       "off": "Open Food Facts",
       "custom": "libre"
     },
-    "reference": {
-      "title": "Référence, pas objectif",
-      "why": "Mesuré bat estimé : la dépense observée passe avant la dépense calculée.",
-      "observed": "Dépense observée",
-      "observedMeta": "à partir de {{days}} jours d'apport et {{delta}} kg de variation de poids sur 28 jours",
-      "observedNeeds": "nécessite {{days}} jours avec repas et poids au début et à la fin",
-      "tdee": "Dépense calculée",
-      "tdeeMeta": "MB {{bmr}} kcal × PAL {{pal}}",
-      "missing": "nécessite poids (journal), taille, date de naissance et sexe (profil)",
-      "intake": "Apport moyen 28 j",
-      "intakeMeta": "sur {{n}} jours avec repas",
-      "pal": "Niveau d'activité (PAL), auto-déclaré",
-      "palLevels": {
-        "1_2": "Sédentaire",
-        "1_375": "Légèrement actif",
-        "1_55": "Modérément actif",
-        "1_725": "Très actif",
-        "1_9": "Extrêmement actif"
-      },
-      "formula": "Métabolisme de base selon Mifflin-St Jeor 1990 : 10·kg + 6,25·cm − 5·années ± constante. Erreur d'estimation d'environ ±{{error}} %. Le PAL est auto-déclaré, pas mesuré.",
-      "noTarget": "C'est une échelle, pas un objectif. L'app ne dit pas ce que vous devez manger."
-    },
     "links": {
       "why": "Le poids vient du journal ; une décision sur la nutrition se consigne dans le cockpit."
     }

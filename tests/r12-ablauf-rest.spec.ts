@@ -64,7 +64,8 @@ test.describe('Fuel-Kontext und Gewichtsklasse (N05)', () => {
     await expect(page.getByTestId('fuel-weightclass')).toHaveCount(0)
     const vorher = await page.getByTestId('fuel-plan-during').innerText()
     await plan.getByRole('button', { name: 'heiss' }).click()
-    await expect(page.getByTestId('fuel-context').locator('[data-note]')).toHaveCount(3)
+    // Ohne Geburtsdatum fehlt der Koffein-Hinweis (tests/schutz-alter.spec.ts).
+    await expect(page.getByTestId('fuel-context').locator('[data-note]')).toHaveCount(2)
     expect(await page.getByTestId('fuel-plan-during').innerText()).toBe(vorher)
     // Zurück auf «normal»: die Hinweise verschwinden wieder.
     await plan.getByRole('button', { name: /normal/i }).click()

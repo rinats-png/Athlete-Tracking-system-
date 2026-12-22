@@ -9,8 +9,9 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { isKnownAdult } from '@/domain/minor'
 import { entryOn, localDay, rollingMean, toDay } from '@/domain/diary'
-import { bmrMifflin, dayMacros, itemMacros, mealMacros, microCoverage, observedTdee, observedTdeeMetric, PAL_LEVELS, tdeeFromBmr, MIFFLIN_ERROR_PCT, type Pal } from '@/domain/nutrition'
+import { bmrMifflin, dayMacros, itemMacros, mealMacros, microCoverage, observedTdee, observedTdeeMetric, PAL_LEVELS, tdeeFromBmr, type Pal } from '@/domain/nutrition'
 import { newId } from '@/lib/store/localStore'
 import type { StoredMeal, StoredMealItem } from '@/lib/store/localStore'
 import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
@@ -36,10 +37,10 @@ function shift(day: string, delta: number): string {
  * mit Gramm und Energie. Darüber die Tagessumme mit dem Makrobalken.
  *
  * DIE REFERENZ IST KEIN ZIEL. Unten steht der Grundumsatz nach Mifflin-St
- * Jeor mit Quelle und Fehler, der Gesamtumsatz mit dem PAL als
+ * Jeor mit Quelle und Vorbehalt, der Gesamtumsatz mit dem PAL als
  * Selbstauskunft — und, sobald 14 Tage vorliegen, der BEOBACHTETE Umsatz
  * aus Zufuhr und Gewicht. Der beobachtete steht vor dem berechneten:
- * gemessen schlägt geschätzt. Nichts davon sagt, was jemand essen soll
+ * beides sind Schätzungen. Nichts davon sagt, was jemand essen soll
  * (§81, und docs/ausbau.md Abschnitt 4).
  */
 export function NutritionScreen() {
@@ -57,6 +58,8 @@ export function NutritionScreen() {
   const weight = entryOn(diary, day)?.weightKg ?? rollingMean(diary, 'weightKg', day, 7).mean
   const bmr = bmrMifflin({ weightKg: weight, heightCm: data.profile.heightCm, ageYears: ageFromBirthDate(data.profile.birthDate), sex: data.profile.sex })
   const tdee = tdeeFromBmr(bmr, nutrition.pal)
+  // Schutzregel: ohne belegtes Erwachsenenalter keine Umsatzzahl, auch keine beobachtete.
+  const adult = isKnownAdult(data.profile.birthDate, today)
   const observed = useMemo(() => observedTdee(meals, diary, today), [meals, diary, today])
   const observedMetric = useMemo(() => observedTdeeMetric(meals, diary, today), [meals, diary, today])
   const intake28 = useMemo(() => {
@@ -218,30 +221,49 @@ export function NutritionScreen() {
 
       {/* --- Referenz, kein Ziel ------------------------------------------ */}
       <Panel className="mb-4" data-testid="nutrition-reference">
-        <PanelHeader title={t('nutrition.reference.title')} note={t('nutrition.reference.why')} />
-        <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <StatTile
-            label={t('nutrition.reference.observed')}
-            value={observed ? formatNumber(observed.tdee, locale, 0) : '—'}
-            unit={observed ? 'kcal' : undefined}
-            emphasis={observed != null}
-            meta={observed ? t('nutrition.reference.observedMeta', { days: observed.days, delta: formatNumber(observed.weightDelta, locale, 1) }) : t('nutrition.reference.observedNeeds', { days: 14 })}
-          />
-          <StatTile label={t('nutrition.reference.tdee')} value={tdee != null ? formatNumber(tdee, locale, 0) : '—'} unit={tdee != null ? 'kcal' : undefined} meta={bmr != null ? t('nutrition.reference.tdeeMeta', { bmr: formatNumber(bmr, locale, 0), pal: nutrition.pal }) : t('nutrition.reference.missing')} />
-          <StatTile label={t('nutrition.reference.intake')} value={intake28 ? formatNumber(intake28.mean, locale, 0) : '—'} unit={intake28 ? 'kcal' : undefined} meta={intake28 ? t('nutrition.reference.intakeMeta', { n: intake28.n }) : t('nutrition.day.empty')} />
-        </div>
-        <div className="border-t border-line px-4 py-3">
-          <SegmentedControl
-            label={t('nutrition.reference.pal')}
-            value={String(nutrition.pal)}
-            onChange={(v) => saveNutrition({ pal: Number(v) as Pal })}
-            options={PAL_LEVELS.map((p) => ({ value: String(p), label: t(`nutrition.reference.palLevels.${String(p).replace('.', '_')}`), hint: String(p) }))}
-            className="flex-wrap"
-          />
-          <MetricMeta metric={observedMetric} className="mb-2" />
-          <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.reference.formula', { error: MIFFLIN_ERROR_PCT })}</p>
-          <p className="mt-1 text-[11px] text-ink-muted">{t('nutrition.reference.noTarget')}</p>
-        </div>
+        <PanelHeader title={t('nutrition.reference.title')} note={adult ? t('nutrition.reference.why') : undefined} />
+        {adult ? (
+          <>
+            <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <StatTile
+                label={t('nutrition.reference.observed')}
+                value={observed ? formatNumber(observed.tdee, locale, 0) : '—'}
+                unit={observed ? 'kcal' : undefined}
+                emphasis={observed != null}
+                meta={observed ? t('nutrition.reference.observedMeta', { days: observed.days, delta: formatNumber(observed.weightDelta, locale, 1) }) : t('nutrition.reference.observedNeeds', { days: 14 })}
+              />
+              <StatTile label={t('nutrition.reference.tdee')} value={tdee != null ? formatNumber(tdee, locale, 0) : '—'} unit={tdee != null ? 'kcal' : undefined} meta={bmr != null ? t('nutrition.reference.tdeeMeta', { bmr: formatNumber(bmr, locale, 0), pal: nutrition.pal }) : t('nutrition.reference.missing')} />
+              <StatTile label={t('nutrition.reference.intake')} value={intake28 ? formatNumber(intake28.mean, locale, 0) : '—'} unit={intake28 ? 'kcal' : undefined} meta={intake28 ? t('nutrition.reference.intakeMeta', { n: intake28.n }) : t('nutrition.day.empty')} />
+            </div>
+            <div className="border-t border-line px-4 py-3">
+              <SegmentedControl
+                label={t('nutrition.reference.pal')}
+                value={String(nutrition.pal)}
+                onChange={(v) => saveNutrition({ pal: Number(v) as Pal })}
+                options={PAL_LEVELS.map((p) => ({ value: String(p), label: t(`nutrition.reference.palLevels.${String(p).replace('.', '_')}`), hint: String(p) }))}
+                className="flex-wrap"
+              />
+              <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.reference.palRule')}</p>
+              {observed && <p className="mb-2 text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.reference.observedRule')}</p>}
+              <MetricMeta metric={observedMetric} className="mb-2" />
+              <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">{t('nutrition.reference.formula')}</p>
+              <p className="mt-1 text-[11px] text-ink-muted">{t('nutrition.reference.noTarget')}</p>
+            </div>
+          </>
+        ) : (
+          <>
+            <StatTile label={t('nutrition.reference.intake')} value={intake28 ? formatNumber(intake28.mean, locale, 0) : '—'} unit={intake28 ? 'kcal' : undefined} meta={intake28 ? t('nutrition.reference.intakeMeta', { n: intake28.n }) : t('nutrition.day.empty')} />
+            <div className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="nutrition-reference-minor">
+              <p>{t('nutrition.reference.minor')}</p>
+              {!data.profile.birthDate && (
+                <Button asChild variant="outline" size="sm" className="mt-2">
+                  <Link to="/profil">{t('nav.profile')}</Link>
+                </Button>
+              )}
+              <p className="mt-2 text-[11px] text-ink-muted">{t('nutrition.reference.noTarget')}</p>
+            </div>
+          </>
+        )}
       </Panel>
 
       <Panel>

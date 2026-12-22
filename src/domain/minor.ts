@@ -1,3 +1,6 @@
+import { ageAt } from './age'
+import { ADULT_AGE } from './consent'
+
 /**
  * Minderjährig nach Geburtsdatum (Entscheidung des Inhabers, 5. Oktober 2026).
  * Ohne Geburtsdatum gilt: nicht bekannt, also nicht gesperrt; dann trägt die
@@ -10,4 +13,14 @@ export function isMinor(birthDate: string | null | undefined, today: string): bo
   let age = ty - by
   if (tm < bm || (tm === bm && td < bd)) age--
   return age < 18
+}
+
+/**
+ * Belegt erwachsen. Die Schutzregeln zu Essen, Gewicht und Stoffen (KYDON-Regel,
+ * nicht wissenschaftlich geprüft) brauchen die andere Richtung als `isMinor`:
+ * ohne gültiges Geburtsdatum gilt die vorsichtige Fassung.
+ */
+export function isKnownAdult(birthDate: string | null | undefined, today: string): boolean {
+  const age = ageAt(birthDate ?? null, today)
+  return age != null && age >= ADULT_AGE
 }

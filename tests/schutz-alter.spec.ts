@@ -1,0 +1,100 @@
+import { expect, test, type Page } from '@playwright/test'
+import { isKnownAdult } from '../src/domain/minor'
+import { bmrMifflin } from '../src/domain/nutrition'
+import { contextNotes } from '../src/domain/fuelPlan'
+import { runInsights, type InsightContext } from '../src/domain/insightEngine'
+import type { StoredDiaryEntry } from '../src/lib/store/localStore'
+import { openGuest } from './helpers'
+
+/**
+ * Schutz unter 18 Jahren (docs/forschung/schwellen/vorschlaege.md, L1–L4).
+ * KYDON-Regel, nicht wissenschaftlich geprüft. Ohne Geburtsdatum gilt die
+ * vorsichtige Fassung.
+ */
+
+const TODAY = '2026-09-26'
+const day = (o: number) => new Date(Date.parse(`${TODAY}T00:00:00Z`) + o * 86_400_000).toISOString().slice(0, 10)
+const weigh = (offset: number, weightKg: number) =>
+  ({ id: `d${offset}`, day: day(offset), weightKg, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: `${day(offset)}T08:00:00.000Z`, updatedAt: `${day(offset)}T08:00:00.000Z` }) as StoredDiaryEntry
+
+test.describe('Regel', () => {
+  test('erwachsen ist nur, wer es belegt ist', () => {
+    expect(isKnownAdult(null, TODAY)).toBe(false)
+    expect(isKnownAdult('', TODAY)).toBe(false)
+    expect(isKnownAdult('2008-13-01', TODAY)).toBe(false)
+    expect(isKnownAdult('2008-09-27', TODAY)).toBe(false)
+    expect(isKnownAdult('2008-09-26', TODAY)).toBe(true)
+  })
+
+  test('kein Grundumsatz unter 18', () => {
+    const body = { weightKg: 60, heightCm: 170, sex: 'male' as const }
+    expect(bmrMifflin({ ...body, ageYears: 17 })).toBeNull()
+    expect(bmrMifflin({ ...body, ageYears: 18 })).not.toBeNull()
+  })
+
+  test('kein Koffein-Hinweis ohne belegtes Erwachsenenalter', () => {
+    expect(contextNotes('hot', 'none').map((n) => n.id)).not.toContain('hot_caffeine')
+    expect(contextNotes('hot', 'none', false).map((n) => n.id)).toContain('hot_fluid')
+    expect(contextNotes('hot', 'none', true).map((n) => n.id)).toContain('hot_caffeine')
+  })
+
+  test('kein Gewichtsband-Hinweis für Minderjährige und bei unbekanntem Alter', () => {
+    const diary = Array.from({ length: 21 }, (_, i) => weigh(-20 + i, i < 7 ? 80 : i < 14 ? 79.2 : 78.4))
+    const run = (birthDate: string | null) => {
+      const ctx: InsightContext = { today: TODAY, axes: [], results: [], assessments: [], profile: { sex: 'male', birthDate }, diary, workouts: [], decisions: [], observations: [], meals: [], nutrition: { pal: 1.55, weightRateBand: { minPctWeek: -0.7, maxPctWeek: -0.3 } }, can: () => true }
+      return runInsights(ctx, []).active.filter((i) => i.ruleId === 'weight_rate_outside_target').length
+    }
+    expect(run('1995-01-01')).toBe(1)
+    expect(run('2010-01-01')).toBe(0)
+    expect(run(null)).toBe(0)
+  })
+})
+
+async function asAthlete(page: Page, birthDate: string | null) {
+  await openGuest(page)
+  await page.evaluate((born) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const p = store.athletes[0].profile
+    Object.assign(p, { heightCm: 170, sex: 'male', birthDate: born })
+    const d = new Date().toISOString().slice(0, 10)
+    store.athletes[0].diary = [{ id: 'e', day: d, weightKg: 60, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }]
+    store.athletes[0].peakWeeks = [{ id: 'w1', name: 'Alt', eventDate: d, days: [], note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  }, birthDate)
+}
+
+const year = new Date().getUTCFullYear()
+
+for (const [name, born] of [['16 Jahre', `${year - 16}-01-01`], ['ohne Geburtsdatum', null]] as const) {
+  test.describe(`Bildschirm, ${name}`, () => {
+    test('Ernährung: kein Umsatz, kein Gewichtsband', async ({ page }) => {
+      await asAthlete(page, born)
+      await page.goto('/ernaehrung', { waitUntil: 'domcontentloaded' })
+      const ref = page.getByTestId('nutrition-reference')
+      await expect(ref.getByTestId('nutrition-reference-minor')).toContainText('KYDON-Regel, nicht wissenschaftlich geprüft')
+      await expect(ref).not.toContainText('Mifflin')
+      await expect(ref.getByRole('radio')).toHaveCount(0)
+      const band = page.getByTestId('weight-band')
+      await expect(band).toContainText('kein Gewichtsband')
+      await expect(band.getByRole('textbox')).toHaveCount(0)
+      await expect(band.getByRole('spinbutton')).toHaveCount(0)
+    })
+
+    test('Fuel: keine Stoffliste, Anti-Doping bleibt', async ({ page }) => {
+      await asAthlete(page, born)
+      await page.goto('/fuel', { waitUntil: 'domcontentloaded' })
+      await expect(page.getByTestId('fuel-doping')).toBeVisible()
+      await expect(page.getByTestId('fuel-supp-minor')).toContainText('leistungssteigernden Mitteln')
+      await expect(page.getByTestId('fuel-supp-caffeine')).toHaveCount(0)
+    })
+
+    test('Peak Week: nichts Neues, Vorhandenes bleibt', async ({ page }) => {
+      await asAthlete(page, born)
+      await page.goto('/peakweek', { waitUntil: 'domcontentloaded' })
+      await expect(page.getByTestId('peak-age')).toContainText('erst ab 18')
+      await expect(page.getByRole('button', { name: /Neue|Tag eintragen/ })).toHaveCount(0)
+      await expect(page.getByTestId('peak-w1')).toContainText('Alt')
+      await expect(page.getByTestId('peak-w1').getByRole('button', { name: 'Löschen' })).toBeVisible()
+    })
+  })
+}

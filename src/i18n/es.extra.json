@@ -1564,7 +1564,8 @@
       "peak": "Semana pico",
       "show": "Día del evento",
       "post": "Post-competición"
-    }
+    },
+    "age": "Regla de KYDON, sin revisión científica: La semana de puesta a punto solo está disponible a partir de los 18 años. Sin fecha de nacimiento, la sección permanece cerrada. Las entradas existentes se pueden leer y borrar."
   },
   "coachPlan": {
     "title": "Tu nivel: {{tier}}",
@@ -2122,7 +2123,8 @@
       "max": "Banda hasta (% por semana)",
       "unit": "%",
       "clear": "Quitar banda",
-      "note": "La banda la fijas tú, por ejemplo con tu entrenadora o tu asesoría nutricional. KYDON no propone ninguna. Solo aparece un aviso cuando dos semanas seguidas quedan del mismo lado."
+      "note": "La banda la fijas tú, por ejemplo con tu entrenadora o tu asesoría nutricional. KYDON no propone ninguna. Solo aparece un aviso cuando dos semanas seguidas quedan del mismo lado.",
+      "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, no hay banda de peso. Habla de las cuestiones de peso con tus padres y con un médico."
     },
     "rule": {
       "title": "Regla de tu disciplina",
@@ -2275,7 +2277,8 @@
           "what": "Puede mejorar el rendimiento en esfuerzos de alta intensidad de aproximadamente medio minuto a diez minutos.",
           "limits": "El hormigueo de la piel es frecuente. El efecto se construye durante semanas, no en un día."
         }
-      }
+      },
+      "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, KYDON no muestra información sobre sustancias para mejorar el rendimiento. Coméntalo con tus padres y con un médico."
     },
     "tournament": {
       "title": "Jornada de torneo: entre combates",
@@ -7052,5 +7055,32 @@
       "Sá",
       "Do"
     ]
+  },
+  "nutrition": {
+    "reference": {
+      "title": "Referencia, no objetivo",
+      "why": "Los dos gastos son estimaciones. Primero va el de tus registros y al lado el de la fórmula.",
+      "observed": "Gasto observado",
+      "observedMeta": "de {{days}} días con comidas y {{delta}} kg de diferencia entre la primera y la última semana (separadas 21 días)",
+      "observedNeeds": "necesita {{days}} días con comidas y peso al inicio y al final",
+      "tdee": "Gasto calculado",
+      "tdeeMeta": "TMB {{bmr}} kcal × PAL {{pal}}",
+      "missing": "necesita peso (diario), altura, fecha de nacimiento y sexo (perfil)",
+      "intake": "Ingesta media 28 d",
+      "intakeMeta": "en {{n}} días con comidas",
+      "pal": "Nivel de actividad (PAL), autodeclarado",
+      "palLevels": {
+        "1_2": "Sedentario",
+        "1_375": "Ligeramente activo",
+        "1_55": "Moderadamente activo",
+        "1_725": "Muy activo",
+        "1_9": "Extremadamente activo"
+      },
+      "formula": "Metabolismo basal según Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·años ± constante. En estudios con deportistas adultos, la fórmula solo quedó dentro del ±10 % del valor medido en aproximadamente la mitad de los casos (O’Neill et al. 2023, CC BY 4.0). Tómala como una estimación aproximada. El PAL es una autodeclaración, no una medición.",
+      "noTarget": "Es una vara de medir, no un objetivo. La app no dice qué debes comer.",
+      "minor": "Regla de KYDON, sin revisión científica: Con menos de 18 años, o sin fecha de nacimiento en el perfil, KYDON no muestra el gasto calórico. Los niños y adolescentes aún están creciendo; habla de la alimentación con tus padres y con un médico.",
+      "observedRule": "Regla de KYDON, sin revisión científica: Estimación aproximada con 7700 kcal por kg de cambio de peso. El agua, poca grasa corporal o comidas sin registrar pueden desviarla mucho.",
+      "palRule": "Regla de KYDON, sin revisión científica: Los cinco niveles son una clasificación aproximada. Si entrenas mucho, tus necesidades pueden ser bastante mayores."
+    }
   }
 }

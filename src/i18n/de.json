@@ -1609,28 +1609,6 @@
       "off": "Open Food Facts",
       "custom": "frei"
     },
-    "reference": {
-      "title": "Referenz, kein Ziel",
-      "why": "Gemessen schlägt geschätzt: der beobachtete Umsatz steht vor dem berechneten.",
-      "observed": "Beobachteter Umsatz",
-      "observedMeta": "aus {{days}} Tagen Zufuhr und {{delta}} kg Gewichtsänderung über 28 Tage",
-      "observedNeeds": "braucht {{days}} Tage mit Mahlzeiten und Gewicht am Anfang und Ende",
-      "tdee": "Berechneter Umsatz",
-      "tdeeMeta": "Grundumsatz {{bmr}} kcal × PAL {{pal}}",
-      "missing": "braucht Gewicht (Tagebuch), Grösse, Geburtsdatum und Geschlecht (Profil)",
-      "intake": "Ø Zufuhr 28 Tage",
-      "intakeMeta": "an {{n}} Tagen mit Mahlzeiten",
-      "pal": "Aktivitätsniveau (PAL), Selbstauskunft",
-      "palLevels": {
-        "1_2": "Sitzend",
-        "1_375": "Leicht aktiv",
-        "1_55": "Mässig aktiv",
-        "1_725": "Sehr aktiv",
-        "1_9": "Extrem aktiv"
-      },
-      "formula": "Grundumsatz nach Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·Jahre ± Konstante. Schätzfehler etwa ±{{error}} %. Der PAL ist eine Selbstauskunft, keine Messung.",
-      "noTarget": "Das ist ein Massstab, kein Ziel. Die App sagt nicht, was du essen sollst."
-    },
     "links": {
       "why": "Gewicht kommt aus dem Tagebuch; eine Entscheidung zur Ernährung hält das Cockpit fest."
     }

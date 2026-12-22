@@ -1564,7 +1564,8 @@
       "peak": "Semaine de pic",
       "show": "Jour J",
       "post": "Après compétition"
-    }
+    },
+    "age": "Règle KYDON, non vérifiée scientifiquement : La peak week n’est disponible qu’à partir de 18 ans. Sans date de naissance, la section reste fermée. Les entrées existantes restent lisibles et supprimables."
   },
   "coachPlan": {
     "title": "Ton palier : {{tier}}",
@@ -2122,7 +2123,8 @@
       "max": "Plage jusqu'à (% par semaine)",
       "unit": "%",
       "clear": "Supprimer la plage",
-      "note": "Tu fixes la plage toi-même, par exemple avec ton entraîneuse ou ton conseil en nutrition. KYDON n'en propose aucune. Une remarque n'apparaît que lorsque deux semaines de suite se situent du même côté."
+      "note": "Tu fixes la plage toi-même, par exemple avec ton entraîneuse ou ton conseil en nutrition. KYDON n'en propose aucune. Une remarque n'apparaît que lorsque deux semaines de suite se situent du même côté.",
+      "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, il n’y a pas de bande de poids. Parle des questions de poids avec tes parents et un médecin."
     },
     "rule": {
       "title": "Règle de ta discipline",
@@ -2275,7 +2277,8 @@
           "what": "Peut améliorer la performance lors d'efforts intenses d'environ une demi-minute à dix minutes.",
           "limits": "Des fourmillements de la peau sont fréquents. L'effet se construit sur des semaines, pas sur un jour."
         }
-      }
+      },
+      "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche aucune information sur les substances visant à améliorer la performance. Parles-en avec tes parents et un médecin."
     },
     "tournament": {
       "title": "Journée de tournoi : entre les combats",
@@ -7052,5 +7055,32 @@
       "Sa",
       "Di"
     ]
+  },
+  "nutrition": {
+    "reference": {
+      "title": "Référence, pas objectif",
+      "why": "Les deux dépenses sont des estimations. Celle tirée de tes saisies vient en premier, celle de la formule à côté.",
+      "observed": "Dépense observée",
+      "observedMeta": "à partir de {{days}} jours avec repas et d’un écart de {{delta}} kg entre la première et la dernière semaine (21 jours d’intervalle)",
+      "observedNeeds": "nécessite {{days}} jours avec repas et poids au début et à la fin",
+      "tdee": "Dépense calculée",
+      "tdeeMeta": "MB {{bmr}} kcal × PAL {{pal}}",
+      "missing": "nécessite poids (journal), taille, date de naissance et sexe (profil)",
+      "intake": "Apport moyen 28 j",
+      "intakeMeta": "sur {{n}} jours avec repas",
+      "pal": "Niveau d'activité (PAL), auto-déclaré",
+      "palLevels": {
+        "1_2": "Sédentaire",
+        "1_375": "Légèrement actif",
+        "1_55": "Modérément actif",
+        "1_725": "Très actif",
+        "1_9": "Extrêmement actif"
+      },
+      "formula": "Métabolisme de base selon Mifflin-St Jeor 1990 : 10·kg + 6,25·cm − 5·années ± constante. Dans des études sur des sportifs adultes, la formule n’était à ±10 % de la valeur mesurée que pour environ la moitié d’entre eux (O’Neill et al. 2023, CC BY 4.0). Considère-la comme une estimation grossière. Le PAL est déclaré par toi, pas mesuré.",
+      "noTarget": "C'est une échelle, pas un objectif. L'app ne dit pas ce que vous devez manger.",
+      "minor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche pas de dépense calorique. Les enfants et les adolescents grandissent encore ; parle des questions d’alimentation avec tes parents et un médecin.",
+      "observedRule": "Règle KYDON, non vérifiée scientifiquement : Estimation grossière avec 7 700 kcal par kg de variation de poids. L’eau, une faible masse grasse ou des repas manquants peuvent la décaler fortement.",
+      "palRule": "Règle KYDON, non vérifiée scientifiquement : Les cinq niveaux sont un classement grossier. Avec beaucoup d’entraînement, tes besoins peuvent être nettement plus élevés."
+    }
   }
 }

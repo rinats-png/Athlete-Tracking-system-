@@ -1609,28 +1609,6 @@
       "off": "Open Food Facts",
       "custom": "custom"
     },
-    "reference": {
-      "title": "Reference, not a target",
-      "why": "Measured beats estimated: the observed expenditure comes before the computed one.",
-      "observed": "Observed expenditure",
-      "observedMeta": "from {{days}} days of intake and {{delta}} kg weight change over 28 days",
-      "observedNeeds": "needs {{days}} days with meals and weight at start and end",
-      "tdee": "Computed expenditure",
-      "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
-      "missing": "needs weight (diary), height, birth date and sex (profile)",
-      "intake": "Avg intake 28 days",
-      "intakeMeta": "on {{n}} days with meals",
-      "pal": "Activity level (PAL), self-reported",
-      "palLevels": {
-        "1_2": "Sedentary",
-        "1_375": "Lightly active",
-        "1_55": "Moderately active",
-        "1_725": "Very active",
-        "1_9": "Extremely active"
-      },
-      "formula": "BMR by Mifflin-St Jeor 1990: 10·kg + 6.25·cm − 5·years ± constant. Estimation error about ±{{error}} %. The PAL is self-reported, not measured.",
-      "noTarget": "This is a yardstick, not a target. The app does not say what you should eat."
-    },
     "links": {
       "why": "Weight comes from the diary; a nutrition decision is recorded in the cockpit."
     }
