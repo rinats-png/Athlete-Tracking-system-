@@ -1989,7 +1989,7 @@
     "title": "Resistencia a la fatiga",
     "why": "Cuánto de tu rendimiento en fresco se conserva bajo fatiga — fatigado en porcentaje de fresco.",
     "empty": "La cifra procede de tests que incluyen en sí mismos un estado fresco y uno fatigado. Uno de ellos basta para empezar:",
-    "method": "Circuito de fatiga: serie 4 frente a serie 1. Sprint repetido: último frente al sprint más alto. SJFT: tasa de proyecciones de la serie C frente a la serie A. Brick: ritmo de 5 km en fresco (como máximo 56 días antes) frente al ritmo de carrera tras la bici. Un cambio solo cuenta cuando los dos valores más recientes se alejan de la propia mediana anterior más de lo que explica tu dispersión (al menos 3 puntos porcentuales — una convención de KYDON).",
+    "method": "Circuito de fatiga: serie 4 frente a serie 1. Sprint repetido: último frente al sprint más alto. SJFT: tasa de proyecciones de la serie C frente a la serie A. Brick: ritmo de 5 km en fresco (como máximo 56 días antes) frente al ritmo de carrera tras la bici. Un cambio solo cuenta cuando los dos valores más recientes se alejan de la propia mediana anterior más de lo que explica tu dispersión (nunca menor que un paso de lectura de los valores medidos). Solo se comparan mediciones con las mismas condiciones, una por día. En el brick solo cuenta una carrera de exactamente 5 km, frente a una carrera fresca de 5 km no interrumpida.",
     "detail": {
       "reps": "fresco {{fresh}} reps, fatigado {{fatigued}} reps",
       "W": "sprint más alto {{fresh}} W, último {{fatigued}} W",
@@ -1999,8 +1999,8 @@
       "actions": "primer asalto {{fresh}} acciones, último {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} medición — para un veredicto hacen falta al menos seis.",
-      "unknown_other": "{{count}} mediciones — para un veredicto hacen falta al menos seis.",
+      "unknown_one": "{{count}} medición — para un veredicto hacen falta mediciones en al menos seis días distintos.",
+      "unknown_other": "{{count}} mediciones — para un veredicto hacen falta mediciones en al menos seis días distintos.",
       "within_noise": "Dentro de tu dispersión: antes lo habitual {{baseline}} %; un cambio sería reconocible a partir de {{detectable}} puntos porcentuales.",
       "improved": "Los dos valores más recientes están más de {{detectable}} puntos porcentuales por encima de tu mediana anterior ({{baseline}} %).",
       "worsened": "Los dos valores más recientes están más de {{detectable}} puntos porcentuales por debajo de tu mediana anterior ({{baseline}} %)."
@@ -2101,6 +2101,7 @@
       "perHour": "{{value}} g/h",
       "below": "por debajo del rango",
       "sweat": "Tasa de sudoración {{rate}} l/h, pérdida de masa {{loss}} %",
+      "massLoss": "Pérdida de masa {{loss}} %",
       "lossAbove2": "más del 2 % de la masa corporal",
       "gi": "Gastrointestinal {{score}} de 3",
       "source": "Rangos según Thomas et al. (2016) y Jeukendrup (2014); 90 g/h presuponen mezclas de glucosa y fructosa y adaptación. Tasa de sudoración y la marca del 2 % según Sawka et al. (2007, ACSM). No se descuentan la orina ni el agua respiratoria.",
@@ -3453,7 +3454,7 @@
       "interval": "{{reps}} × {{work}} min de trabajo, {{rec}} min de pausa activa, {{min}}–{{max}} % de la frecuencia cardíaca máxima",
       "sprint": "{{sets}} series × {{reps}} × {{dist}} m, máximo, pausa de {{rec}} s como mucho",
       "strength": "{{sets}} series al {{min}}–{{max}} % 1RM. El entrenador elige el ejercicio.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, como mucho {{reps}} repeticiones por serie, intención de movimiento máxima. El entrenador elige ejercicio y series.",
+      "strengthMax": "{{min}}–{{max}} % 1RM, como mucho {{reps}} repeticiones entre todas las series, intención de movimiento máxima. El entrenador elige ejercicio y series.",
       "jumps": "El entrenador elige las formas de salto y el volumen."
     },
     "evidence": {
@@ -3521,7 +3522,7 @@
       },
       "power_30_70": {
         "title": "Potencia al 30 al 70 % 1RM",
-        "limit0": "Como mucho 24 repeticiones por serie, intención de movimiento concéntrica máxima; la fuente no indica frecuencia.",
+        "limit0": "Como mucho 24 repeticiones entre todas las series, intención de movimiento concéntrica máxima; la fuente no indica frecuencia.",
         "limit1": "En deportes de combate, el entrenamiento de fuerza también mejoró acciones específicas; mujeres infrarrepresentadas."
       },
       "plyo_combat": {

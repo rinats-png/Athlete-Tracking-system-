@@ -149,7 +149,8 @@ export function sessionFueling(s: StoredDiarySession, day: string): SessionFueli
     const lossKg = s.massBeforeKg - s.massAfterKg
     massLossPct = Math.round((lossKg / s.massBeforeKg) * 1000) / 10
     // 1 kg Körpermasse ≈ 1 l Schweiss; Urin und Atemwasser sind nicht abgezogen.
-    sweatRateLph = Math.round(((lossKg + (s.fluidMl ?? 0) / 1000) / hours) * 100) / 100
+    // Ohne Trinkmenge wäre die Rate geraten: fehlend ist nicht null.
+    if (s.fluidMl != null) sweatRateLph = Math.round(((lossKg + s.fluidMl / 1000) / hours) * 100) / 100
   }
   return { sessionId: s.id, day, durationMin: s.durationMin, carbsPerHour, band, belowBand, sweatRateLph, massLossPct, giScore: s.giScore ?? null, energyFeel: s.energyFeel ?? null }
 }

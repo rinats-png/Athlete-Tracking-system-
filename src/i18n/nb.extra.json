@@ -1989,7 +1989,7 @@
     "title": "Tretthetsresistens",
     "why": "Hvor mye av den uthvilte prestasjonen din som blir igjen under tretthet — sliten i prosent av uthvilt.",
     "empty": "Tallet kommer fra tester som har både uthvilt og sliten i seg. Én av dem er nok til å begynne med:",
-    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastrate i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (minst 3 prosentpoeng — en fastsettelse fra KYDON).",
+    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastrate i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (aldri mindre enn ett telletrinn i måleverdiene). Bare målinger med samme forutsetninger sammenlignes, én per dag. For brick teller bare et løp på nøyaktig 5 km, mot et friskt 5 km-løp som ikke ble avbrutt.",
     "detail": {
       "reps": "uthvilt {{fresh}} rep., sliten {{fatigued}} rep.",
       "W": "høyeste sprint {{fresh}} W, siste {{fatigued}} W",
@@ -1999,8 +1999,8 @@
       "actions": "første runde {{fresh}} aksjoner, siste {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} måling — en vurdering krever minst seks.",
-      "unknown_other": "{{count}} målinger — en vurdering krever minst seks.",
+      "unknown_one": "{{count}} måling — en vurdering krever målinger på minst seks forskjellige dager.",
+      "unknown_other": "{{count}} målinger — en vurdering krever målinger på minst seks forskjellige dager.",
       "within_noise": "Innenfor spredningen din: tidligere vanlig {{baseline}} %, en endring kunne påvises fra {{detectable}} prosentpoeng.",
       "improved": "Begge de siste verdiene ligger mer enn {{detectable}} prosentpoeng over din tidligere median ({{baseline}} %).",
       "worsened": "Begge de siste verdiene ligger mer enn {{detectable}} prosentpoeng under din tidligere median ({{baseline}} %)."
@@ -2101,6 +2101,7 @@
       "perHour": "{{value}} g/h",
       "below": "under spennet",
       "sweat": "Svetterate {{rate}} l/h, massetap {{loss}} %",
+      "massLoss": "Massetap {{loss}} %",
       "lossAbove2": "over 2 % av kroppsmassen",
       "gi": "Mage-tarm {{score}} av 3",
       "source": "Spenn etter Thomas et al. (2016) og Jeukendrup (2014); 90 g/h forutsetter glukose-fruktose-blandinger og tilvenning. Svetterate og 2 %-grensen etter Sawka et al. (2007, ACSM). Urin og vann i utåndingsluften er ikke trukket fra.",
@@ -3453,7 +3454,7 @@
       "interval": "{{reps}} × {{work}} min arbeid, {{rec}} min aktiv pause, {{min}}–{{max}} % av makspuls",
       "sprint": "{{sets}} sett × {{reps}} × {{dist}} m, maksimalt, pause høyst {{rec}} s",
       "strength": "{{sets}} sett på {{min}}–{{max}} % 1RM. Treneren velger øvelsen.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, høyst {{reps}} repetisjoner per sett, maksimal bevegelsesintensjon. Treneren velger øvelse og sett.",
+      "strengthMax": "{{min}}–{{max}} % 1RM, høyst {{reps}} repetisjoner i alle sett, maksimal bevegelsesintensjon. Treneren velger øvelse og sett.",
       "jumps": "Treneren velger hoppformer og omfang."
     },
     "evidence": {
@@ -3521,7 +3522,7 @@
       },
       "power_30_70": {
         "title": "Power ved 30 til 70 % 1RM",
-        "limit0": "Høyst 24 repetisjoner per sett, maksimal konsentrisk bevegelsesintensjon; kilden oppgir ingen frekvens.",
+        "limit0": "Høyst 24 repetisjoner i alle sett, maksimal konsentrisk bevegelsesintensjon; kilden oppgir ingen frekvens.",
         "limit1": "I kampsport bedret styrketrening også spesifikke handlinger; kvinner underrepresentert."
       },
       "plyo_combat": {

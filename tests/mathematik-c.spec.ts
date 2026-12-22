@@ -714,7 +714,7 @@ test.describe('Puls und Messung', () => {
         result('special_judo_fitness_test', TODAY, { throwsA: a, throwsC: b }),
         result('hyrox_simulation', TODAY, { run1Seconds: 250 + a, run2Seconds: 260 + a, run7Seconds: 300 + b, run8Seconds: 310 + b }),
         result('combat_rounds', TODAY, { round1Actions: a, round2Actions: 7, round3Actions: b }),
-      ])
+      ].map((x) => ({ ...x, score: 1 })))
       const get = (s: string) => pts.find((p) => p.source === s)?.retentionPct
       near(get('fatigue_circuit_4x30s'), r1((b / a) * 100), 1e-9)
       near(get('repeated_sprint_bike'), r1((b / a) * 100), 1e-9)
@@ -723,8 +723,8 @@ test.describe('Puls und Messung', () => {
       near(get('combat_rounds'), r1((b / a) * 100), 1e-9)
     }
     // Brick: frische 5-km-Pace höchstens 56 Tage davor
-    const brick = result('brick_bike_run', TODAY, {}, { metrics: { avg_pace_s_per_km: 300 } })
-    const at = (n: number) => durabilityPoints([result('run_5k', add(TODAY, -n), { durationSeconds: 1350 }), brick]).find((p) => p.source === 'brick_bike_run')
+    const brick = result('brick_bike_run', TODAY, { runDistanceM: 5000 }, { metrics: { avg_pace_s_per_km: 300 }, score: 1 })
+    const at = (n: number) => durabilityPoints([result('run_5k', add(TODAY, -n), { durationSeconds: 1350 }, { score: 1 }), brick]).find((p) => p.source === 'brick_bike_run')
     near(at(56)?.retentionPct, 90, 1e-9)
     expect(at(57)).toBeUndefined()
     expect(durabilityPoints([result('fatigue_circuit_4x30s', TODAY, { repsSet1: 0, repsSet4: 3 })])).toEqual([])
@@ -738,7 +738,7 @@ test.describe('Puls und Messung', () => {
       const base = [...Array(n)].map(() => int(r, 780, 860) / 10)
       const shift = int(r, -200, 200) / 10
       const recent = [r1(82 + shift), r1(82 + shift + int(r, -20, 20) / 10)]
-      const pts = [...base, ...recent].map((v, i) => ({ source: 'combat_rounds', resultId: `p${i}`, day: add(TODAY, i), retentionPct: v, fresh: 1, fatigued: 1, unit: 'x' }) as DurabilityPoint)
+      const pts = [...base, ...recent].map((v, i) => ({ source: 'combat_rounds', resultId: `p${i}`, day: add(TODAY, i), retentionPct: v, fresh: 1, fatigued: 1, unit: 'x', stepPp: 3 }) as DurabilityPoint)
       const got = durabilitySeries(pts, 'combat_rounds')
       const limit = Math.max(3, ownLimit(base))
       near(got.baselineMedian, med(base), 1e-9)
@@ -1407,7 +1407,6 @@ test.describe('Ernährung', () => {
   })
 
   test('C-41 abweichend (bekannt, formeln #24): Schweissrate ohne Trinkangabe', () => {
-    test.fail(true, 'Mangel M-C10: fehlende Trinkmenge zählt als 0 ml')
     expect(sessionFueling(session(120, 5, { massBeforeKg: 70, massAfterKg: 69, fluidMl: null }), TODAY).sweatRateLph).toBeNull()
   })
 
@@ -2401,17 +2400,18 @@ test.describe('Hinweisregeln', () => {
     expect(go([98, 99.5, 101], undefined, null)).toHaveLength(0)
   })
 
-  const circuit = (values: number[]) => values.map((v, i) => result('fatigue_circuit_4x30s', add(TODAY, -100 + i), { repsSet1: 1000, repsSet4: v }))
+  const circuit = (values: number[]) => values.map((v, i) => result('fatigue_circuit_4x30s', add(TODAY, -100 + i), { repsSet1: 1000, repsSet4: v }, { score: 1 }))
 
-  test('C-76 Durability: beide jüngsten Werte mehr als 3 Punkte neben dem Median', () => {
+  test('C-76 Durability: beide jüngsten Werte mindestens einen Ableseschritt neben dem Median', () => {
     const base = [800, 800, 800, 800]
     const n = (v: number[], id: string) => hit(ctx({ results: circuit(v) }), id)
-    expect(n([...base, 769, 769], 'durability_worsened')[0].values).toEqual({ latest: 76.9, baseline: 80, detectable: 3 })
-    expect(n([...base, 770, 770], 'durability_worsened')).toHaveLength(0)
+    // Ohne eigene Streuung gilt ein Ableseschritt: 100 / 1000 = 0,1 Punkte.
+    expect(n([...base, 797, 797], 'durability_worsened')[0].values).toEqual({ latest: 79.7, baseline: 80, detectable: 0.1 })
+    expect(n([...base, 800, 800], 'durability_worsened')).toHaveLength(0)
     expect(n([...base, 800, 700], 'durability_worsened')).toHaveLength(0)
     expect(n([800, 800, 800, 700, 700], 'durability_worsened')).toHaveLength(0) // Grundlinie zu kurz
-    expect(n([...base, 831, 831], 'durability_improved')).toHaveLength(1)
-    expect(n([...base, 830, 830], 'durability_improved')).toHaveLength(0)
+    expect(n([...base, 803, 803], 'durability_improved')).toHaveLength(1)
+    expect(n([...base, 800, 800], 'durability_improved')).toHaveLength(0)
     near(n([...base, 700, 700], 'durability_worsened')[0].confidence, 0.6)
     near(n([800, 800, ...base, 700, 700], 'durability_worsened')[0].confidence, 0.8)
     expect(hit(ctx({ results: circuit([...base, 700, 700]), can: (f: string) => f !== 'durability' }), 'durability_worsened')).toHaveLength(0)
@@ -2436,13 +2436,13 @@ test.describe('Hinweisregeln', () => {
     expect(st(3, 250, 250)).toHaveLength(0) // fünf Simulationen reichen nicht
     near(st(5, 207, 207)[0].confidence, 0.6)
     near(st(6, 207, 207)[0].confidence, 0.8)
-    // Erhalt = 300 / Lauf 7+8: 100 % Grundlinie; 310 s → 96,8 % (−3,2), 309 s → 97,1 % (−2,9)
+    // Erhalt = 300 / Lauf 7+8: 100 % Grundlinie; Ableseschritt 1 s = 0,3 Punkte.
     const decay = (run78: number) => hit(ctx({ results: [...sims(3, [300, 200]), sim(10, run78, 200), sim(11, run78, 200)] }), 'hyrox_run_decay')
-    expect(decay(310)[0].values).toEqual({ latest: 96.8, baseline: 100, detectable: 3 })
-    expect(decay(309)).toHaveLength(0)
-    const fight = (last: number) => hit(ctx({ results: [800, 800, 800, 800, last, last].map((v, i) => result('combat_rounds', add(TODAY, -60 + i), { round1Actions: 1000, round2Actions: 900, round3Actions: v })) }), 'combat_round_decay')
-    expect(fight(769)).toHaveLength(1)
-    expect(fight(770)).toHaveLength(0)
+    expect(decay(310)[0].values).toEqual({ latest: 96.8, baseline: 100, detectable: 0.3 })
+    expect(decay(300)).toHaveLength(0)
+    const fight = (last: number) => hit(ctx({ results: [800, 800, 800, 800, last, last].map((v, i) => result('combat_rounds', add(TODAY, -60 + i), { round1Actions: 1000, round2Actions: 900, round3Actions: v }, { score: 1 })) }), 'combat_round_decay')
+    expect(fight(797)).toHaveLength(1)
+    expect(fight(800)).toHaveLength(0)
     expect(hit(ctx({ results: circuit([800, 800, 800, 800, 700, 700]) }), 'combat_round_decay')).toHaveLength(0)
   })
 

@@ -1,9 +1,9 @@
+import { localDay } from '@/domain/diary'
 import { assessQuality } from '@/domain/dataQuality'
-import { detectionLimit, ownScatter } from '@/domain/change'
+import { comparableResults, judgeDifference, ownScatter } from '@/domain/change'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
-import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Ermüdungsresistenz (Durability) aus Tests — Master-Spezifikation D4.
@@ -20,23 +20,21 @@ import { comparableByProtocol } from '@/domain/protocolRevision'
  *   - Brick Rad → Lauf: Laufpace nach dem Rad gegen die frische 5-km-Pace
  *     aus höchstens 56 Tagen davor
  *   - HYROX-Simulation: Mittel der Läufe 1–2 gegen Mittel der Läufe 7–8 (Zeit)
- *   - Kampfsport-Runden: letzte gegen erste Runde (Aktionen)
+ *   - Kampfsport-Runden: letzte gegen erste Runde (Aktionen), nur unter gleicher Rundenzahl
  *
  * RICHTUNG: Erhalt ist immer «höher ist besser» — beim Brick ist die Pace
  * deshalb umgedreht (frisch / ermüdet).
  *
  * VERÄNDERUNG nur gegen die eigene Streuung, wie überall (§19 Regel 7): Es
- * gibt keinen veröffentlichten Messfehler für diese Quotienten. Die
- * Schwelle kommt aus den eigenen früheren Werten (`detectionLimit` in
- * change.ts), mit einer Untergrenze von
- * DURABILITY_MIN_CHANGE_PP Prozentpunkten. Diese Untergrenze ist gesetzt,
- * nicht belegt — sie steht deshalb als vorläufig im Formelregister.
+ * gibt keinen veröffentlichten Messfehler für diese Quotienten. Die Schwelle
+ * kommt aus den früheren eigenen Werten (`judgeDifference` in change.ts) und
+ * ist nie kleiner als ein Ableseschritt: so viel ändert sich der Erhalt, wenn
+ * einer der beiden Messwerte um eins anders wäre. Verglichen werden nur
+ * Messungen unter den Vorgaben der jüngsten (`comparableResults`).
  */
 
 export const DURABILITY_ALGORITHM = 'durability_retention_pct'
-export const DURABILITY_VERSION = '1.0.0'
-/** Untergrenze der erkennbaren Veränderung, in Prozentpunkten. Vorläufig. */
-export const DURABILITY_MIN_CHANGE_PP = 3
+export const DURABILITY_VERSION = '1.1.0'
 /** So viele frühere Werte braucht die eigene Streuung. */
 export const DURABILITY_MIN_BASELINE = 4
 /** Höchster Abstand zwischen frischem 5-km-Lauf und Brick-Test. */
@@ -65,6 +63,10 @@ export const DURABILITY_SOURCES: DurabilitySource[] = [
 export const SPORT_SIM_SOURCES: DurabilitySource[] = ['hyrox_simulation', 'combat_rounds']
 
 export interface DurabilityPoint {
+  /** Ableseschritt dieses Punkts in Prozentpunkten. */
+  stepPp: number
+  /** Nur Kampfsport-Runden: wie viele Runden die Messung umfasst. */
+  rounds?: number
   source: DurabilitySource
   resultId: string
   day: string
@@ -101,9 +103,13 @@ function round1(v: number): number {
   return Math.round(v * 10) / 10
 }
 
-function point(r: StoredResult, fresh: number | null, fatigued: number | null, unit: string, source: DurabilitySource): DurabilityPoint | null {
+/** Änderung des Erhalts in Prozentpunkten, wenn ein Eingabewert um einen Ableseschritt anders wäre. */
+const stepPp = (fresh: number, fatigued: number, freshStep = 1, fatiguedStep = 1) =>
+  Math.max((100 * fatiguedStep) / fresh, (100 * fatigued * freshStep) / (fresh * fresh))
+
+function point(r: StoredResult, fresh: number | null, fatigued: number | null, unit: string, source: DurabilitySource, freshStep = 1, fatiguedStep = 1): DurabilityPoint | null {
   if (fresh == null || fatigued == null || fresh <= 0 || fatigued < 0) return null
-  return { source, resultId: r.id, day: r.performedAt.slice(0, 10), retentionPct: round1((fatigued / fresh) * 100), fresh, fatigued, unit }
+  return { source, resultId: r.id, day: localDay(new Date(r.performedAt)), retentionPct: round1((fatigued / fresh) * 100), fresh, fatigued, unit, stepPp: stepPp(fresh, fatigued, freshStep, fatiguedStep) }
 }
 
 /** Frische 5-km-Pace in s/km aus einem Ergebnis. */
@@ -116,11 +122,12 @@ function freshPace(r: StoredResult): number | null {
 
 /** Ein Punkt je gültigem Ergebnis der vier Quellen, älteste zuerst. */
 export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
-  const valid = comparableByProtocol(results)
-    // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
-    .filter((r) => assessQuality(r).status !== 'questionable')
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
-  const fives = valid.filter((r) => r.testSlug === 'run_5k')
+  // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
+  const sound = results.filter((r) => assessQuality(r).status !== 'questionable')
+  // Je Quelle nur, was unter den Vorgaben der jüngsten Messung entstand.
+  const valid = DURABILITY_SOURCES.flatMap((slug) => comparableResults(sound, slug)).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  // Die frische Pace nicht nach Vorgaben filtern: eine Notiz am jüngsten Lauf nähme sonst alle früheren mit.
+  const fives = sound.filter((r) => r.testSlug === 'run_5k' && !r.protocol?.abortReason).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const out: DurabilityPoint[] = []
   for (const r of valid) {
     const v = r.values
@@ -135,7 +142,7 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
       case 'special_judo_fitness_test': {
         const a = num(v.throwsA)
         const c = num(v.throwsC)
-        p = point(r, a == null ? null : a / 15, c == null ? null : c / 30, 'throws_per_s', r.testSlug)
+        p = point(r, a == null ? null : a / 15, c == null ? null : c / 30, 'throws_per_s', r.testSlug, 1 / 15, 1 / 30)
         break
       }
       case 'hyrox_simulation': {
@@ -145,13 +152,14 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
           const e = (early[0]! + early[1]!) / 2
           const l = (late[0]! + late[1]!) / 2
           // Zeit: kleiner ist schneller — Erhalt ist frisch / ermüdet.
-          if (e > 0 && l > 0) p = { source: r.testSlug, resultId: r.id, day: r.performedAt.slice(0, 10), retentionPct: round1((e / l) * 100), fresh: e, fatigued: l, unit: 's_per_run' }
+          if (e > 0 && l > 0) p = { source: r.testSlug, resultId: r.id, day: localDay(new Date(r.performedAt)), retentionPct: round1((e / l) * 100), fresh: e, fatigued: l, unit: 's_per_run', stepPp: stepPp(l, e) }
         }
         break
       }
       case 'combat_rounds': {
         const rounds = [v.round1Actions, v.round2Actions, v.round3Actions, v.round4Actions, v.round5Actions].map(num).filter((x): x is number => x != null)
         if (rounds.length >= 3) p = point(r, rounds[0], rounds[rounds.length - 1], 'actions', r.testSlug)
+        if (p) p.rounds = rounds.length
         break
       }
       case 'brick_bike_run': {
@@ -160,10 +168,11 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
         const fresh = fives
           .filter((f) => Date.parse(f.performedAt) <= at && at - Date.parse(f.performedAt) <= BRICK_FRESH_MAX_DAYS * DAY)
           .at(-1)
-        const fp = fresh ? freshPace(fresh) : null
+        // 10 km nach dem Rad gegen 5 km frisch wäre ein Streckenvergleich, kein Erhalt.
+        const fp = fresh && v.runDistanceM === 5000 ? freshPace(fresh) : null
         // Pace: kleiner ist schneller — Erhalt ist frisch / ermüdet.
         if (fp != null && brickPace != null && brickPace > 0) {
-          p = { source: r.testSlug, resultId: r.id, day: r.performedAt.slice(0, 10), retentionPct: round1((fp / brickPace) * 100), fresh: fp, fatigued: brickPace, unit: 's_per_km', freshResultId: fresh!.id }
+          p = { source: r.testSlug, resultId: r.id, day: localDay(new Date(r.performedAt)), retentionPct: round1((fp / brickPace) * 100), fresh: fp, fatigued: brickPace, unit: 's_per_km', freshResultId: fresh!.id, stepPp: stepPp(brickPace, fp) }
         }
         break
       }
@@ -186,7 +195,12 @@ function median(xs: number[]): number | null {
  * ein einzelner Ausreisser ist kein Trend.
  */
 export function durabilitySeries(points: DurabilityPoint[], source: DurabilitySource): DurabilitySeries {
-  const pts = points.filter((p) => p.source === source)
+  // Der Abfall über fünf Runden ist von Natur aus grösser als über drei:
+  // die Reihe führt nur Messungen mit der Rundenzahl der jüngsten.
+  const own = points.filter((p) => p.source === source)
+  // Je Tag eine Messung, wie in `change.ts`: Wiederholungen am selben Tag sind
+  // weder eigene Schwankung noch ein zweiter Trendpunkt.
+  const pts = [...new Map(own.filter((p) => p.rounds === own.at(-1)?.rounds).map((p) => [p.day, p])).values()]
   const latestValue = pts.at(-1)?.retentionPct ?? null
   const latest = buildMetric(
     { key: `durability_${source}`, algorithm: DURABILITY_ALGORITHM, algorithmVersion: DURABILITY_VERSION, unit: '%', minSample: 1, targetSample: 6 },
@@ -203,12 +217,14 @@ export function durabilitySeries(points: DurabilityPoint[], source: DurabilitySo
   if (baseline.length < DURABILITY_MIN_BASELINE || recent.length < 2) {
     return { ...base, baselineMedian: median(baseline), detectablePp: null, verdict: 'unknown' }
   }
-  const detectable = Math.max(DURABILITY_MIN_CHANGE_PP, detectionLimit(ownScatter(baseline), baseline.length) ?? 0)
   const ref = median(baseline)!
-  const deltas = recent.map((v) => v - ref)
-  const verdict: DurabilityVerdict = deltas.every((d) => d > detectable)
+  const step = Math.max(...pts.slice(-2).map((p) => p.stepPp))
+  const judged = recent.map((value) => judgeDifference({ value, base: ref, baseCount: baseline.length, scatter: ownScatter(baseline), lower: false, step }))
+  const detectable = judged[0].detectable
+  if (detectable == null) return { ...base, baselineMedian: ref, detectablePp: null, verdict: 'unknown' }
+  const verdict: DurabilityVerdict = judged.every((j) => j.verdict === 'better')
     ? 'improved'
-    : deltas.every((d) => d < -detectable)
+    : judged.every((j) => j.verdict === 'worse')
       ? 'worsened'
       : 'within_noise'
   return { ...base, baselineMedian: ref, detectablePp: round1(detectable), verdict }

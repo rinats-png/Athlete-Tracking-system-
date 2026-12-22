@@ -1213,7 +1213,7 @@
       "trendMeta": "7-day mean vs the 7 before",
       "trendNeeds": "needs 3 weigh-ins in each of two weeks",
       "ratio": "Load ratio {{ratio}} (7 vs 28 days)",
-      "ratioNeeds": "Ratio after four weeks of diary with 14 logged days",
+      "ratioNeeds": "ratio after four weeks of diary, with 14 recorded days and entries in every week",
       "completeness": "{{pct}} % of the last 14 days recorded",
       "noJudgement": "Nothing here is a recommendation."
     },

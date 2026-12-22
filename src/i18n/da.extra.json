@@ -1989,7 +1989,7 @@
     "title": "Træthedsresistens",
     "why": "Hvor meget af din friske præstation der bevares under træthed — træt i procent af frisk.",
     "empty": "Tallet kommer fra tests, der i sig selv rummer både frisk og træt. Én af dem er nok til at begynde med:",
-    "method": "Træthedscirkel: sæt 4 mod sæt 1. Gentagne sprint: sidste mod højeste sprint. SJFT: kastrate i serie C mod serie A. Brick: frisk 5-km-pace (højst 56 dage før) mod løbepace efter cyklen. En ændring gælder først, når de to seneste værdier afviger mere fra egen tidligere median, end din spredning forklarer (mindst 3 procentpoint — fastsat af KYDON).",
+    "method": "Træthedscirkel: sæt 4 mod sæt 1. Gentagne sprint: sidste mod højeste sprint. SJFT: kastrate i serie C mod serie A. Brick: frisk 5-km-pace (højst 56 dage før) mod løbepace efter cyklen. En ændring gælder først, når de to seneste værdier afviger mere fra egen tidligere median, end din spredning forklarer (aldrig mindre end ét tælletrin i måleværdierne). Kun målinger under samme forudsætninger sammenlignes, én pr. dag. For brick tæller kun et løb på præcis 5 km, mod et frisk 5 km-løb, der ikke blev afbrudt.",
     "detail": {
       "reps": "frisk {{fresh}} gent., træt {{fatigued}} gent.",
       "W": "højeste sprint {{fresh}} W, sidste {{fatigued}} W",
@@ -1999,8 +1999,8 @@
       "actions": "første runde {{fresh}} aktioner, sidste {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} måling — en vurdering kræver mindst seks.",
-      "unknown_other": "{{count}} målinger — en vurdering kræver mindst seks.",
+      "unknown_one": "{{count}} måling — en vurdering kræver målinger på mindst seks forskellige dage.",
+      "unknown_other": "{{count}} målinger — en vurdering kræver målinger på mindst seks forskellige dage.",
       "within_noise": "Inden for din spredning: tidligere typisk {{baseline}} %, en ændring kunne ses fra {{detectable}} procentpoint.",
       "improved": "Begge seneste værdier ligger mere end {{detectable}} procentpoint over din tidligere median ({{baseline}} %).",
       "worsened": "Begge seneste værdier ligger mere end {{detectable}} procentpoint under din tidligere median ({{baseline}} %)."
@@ -2101,6 +2101,7 @@
       "perHour": "{{value}} g/t",
       "below": "under spændet",
       "sweat": "Svedrate {{rate}} l/t, massetab {{loss}} %",
+      "massLoss": "Massetab {{loss}} %",
       "lossAbove2": "over 2 % af kropsmassen",
       "gi": "Mave-tarm {{score}} af 3",
       "source": "Spænd efter Thomas et al. (2016) og Jeukendrup (2014); 90 g/t forudsætter glukose-fruktose-blandinger og tilvænning. Svedrate og 2-%-grænsen efter Sawka et al. (2007, ACSM). Urin og vand fra åndedrættet er ikke fratrukket.",
@@ -3453,7 +3454,7 @@
       "interval": "{{reps}} × {{work}} min arbejde, {{rec}} min aktiv pause, {{min}}–{{max}} % af maksimalpuls",
       "sprint": "{{sets}} sæt × {{reps}} × {{dist}} m, maksimalt, pause højst {{rec}} s",
       "strength": "{{sets}} sæt ved {{min}}–{{max}} % 1RM. Træneren vælger øvelsen.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, højst {{reps}} gentagelser pr. sæt, maksimal bevægelsesintention. Træneren vælger øvelse og sæt.",
+      "strengthMax": "{{min}}–{{max}} % 1RM, højst {{reps}} gentagelser i alle sæt, maksimal bevægelsesintention. Træneren vælger øvelse og sæt.",
       "jumps": "Træneren vælger springformer og omfang."
     },
     "evidence": {
@@ -3521,7 +3522,7 @@
       },
       "power_30_70": {
         "title": "Power ved 30 til 70 % 1RM",
-        "limit0": "Højst 24 gentagelser pr. sæt, maksimal koncentrisk bevægelsesintention; kilden angiver ingen frekvens.",
+        "limit0": "Højst 24 gentagelser i alle sæt, maksimal koncentrisk bevægelsesintention; kilden angiver ingen frekvens.",
         "limit1": "I kampsport forbedrede styrketræning også specifikke handlinger; kvinder underrepræsenteret."
       },
       "plyo_combat": {

@@ -1,4 +1,5 @@
 import { CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
+import { outdatedMetric } from '@/domain/metricContract'
 import { RUN_DISTANCES, moduleFor, type ModuleMetric, type SportModule } from '@/data/sportModules'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -44,7 +45,7 @@ export interface MetricReadout {
 
 function pick(results: StoredResult[], metric: ModuleMetric): MetricReadout {
   const matching = comparableByProtocol(results)
-    .filter((r) => metric.fromTests.includes(r.testSlug) && typeof r.metrics[metric.key] === 'number')
+    .filter((r) => metric.fromTests.includes(r.testSlug) && typeof r.metrics[metric.key] === 'number' && !outdatedMetric(r, metric.key))
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
 
   const latest = matching[0] ?? null

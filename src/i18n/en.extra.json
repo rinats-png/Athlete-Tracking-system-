@@ -1989,7 +1989,7 @@
     "title": "Fatigue resistance",
     "why": "How much of your fresh performance remains under fatigue — fatigued as a percentage of fresh.",
     "empty": "The figure comes from tests that contain both fresh and fatigued in themselves. One of them is enough to start:",
-    "method": "Fatigue circuit: set 4 against set 1. Repeated sprint: last against highest sprint. SJFT: throw rate of series C against series A. Brick: fresh 5 km pace (at most 56 days before) against run pace after the bike. A change only counts once the two most recent values deviate further from your own earlier median than your variation explains (at least 3 percentage points — a KYDON setting).",
+    "method": "Fatigue circuit: set 4 against set 1. Repeated sprint: last against highest sprint. SJFT: throw rate of series C against series A. Brick: fresh 5 km pace (at most 56 days before) against run pace after the bike. A change only counts once the two most recent values deviate further from your own earlier median than your variation explains (never smaller than one counting step of the measured values). Only measurements under the same settings are compared, one per day. For the brick only a run of exactly 5 km counts, against a fresh 5 km run that was not aborted.",
     "detail": {
       "reps": "fresh {{fresh}} reps, fatigued {{fatigued}} reps",
       "W": "highest sprint {{fresh}} W, last {{fatigued}} W",
@@ -1999,8 +1999,8 @@
       "actions": "first round {{fresh}} actions, last {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} measurement — a verdict needs at least six.",
-      "unknown_other": "{{count}} measurements — a verdict needs at least six.",
+      "unknown_one": "{{count}} measurement — a verdict needs measurements on at least six different days.",
+      "unknown_other": "{{count}} measurements — a verdict needs measurements on at least six different days.",
       "within_noise": "Within your variation: previously typical {{baseline}} %, a change would be detectable from {{detectable}} percentage points.",
       "improved": "Both most recent values are more than {{detectable}} percentage points above your earlier median ({{baseline}} %).",
       "worsened": "Both most recent values are more than {{detectable}} percentage points below your earlier median ({{baseline}} %)."
@@ -2101,6 +2101,7 @@
       "perHour": "{{value}} g/h",
       "below": "below the range",
       "sweat": "Sweat rate {{rate}} l/h, mass loss {{loss}} %",
+      "massLoss": "Mass loss {{loss}} %",
       "lossAbove2": "over 2 % of body mass",
       "gi": "Gastrointestinal {{score}} of 3",
       "source": "Ranges after Thomas et al. (2016) and Jeukendrup (2014); 90 g/h presupposes glucose–fructose mixtures and gut training. Sweat rate and the 2 % mark after Sawka et al. (2007, ACSM). Urine and respiratory water are not subtracted.",
@@ -3453,7 +3454,7 @@
       "interval": "{{reps}} × {{work}} min work, {{rec}} min active rest, {{min}}–{{max}} % of maximum heart rate",
       "sprint": "{{sets}} sets × {{reps}} × {{dist}} m, maximal, rest at most {{rec}} s",
       "strength": "{{sets}} sets at {{min}}–{{max}} % 1RM. The coach chooses the exercise.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, at most {{reps}} repetitions per set, maximal movement intent. The coach chooses exercise and sets.",
+      "strengthMax": "{{min}}–{{max}} % 1RM, at most {{reps}} repetitions across all sets, maximal movement intent. The coach chooses exercise and sets.",
       "jumps": "The coach chooses jump forms and volume."
     },
     "evidence": {
@@ -3521,7 +3522,7 @@
       },
       "power_30_70": {
         "title": "Power at 30 to 70 % 1RM",
-        "limit0": "At most 24 repetitions per set, maximal concentric movement intent; the source gives no frequency.",
+        "limit0": "At most 24 repetitions across all sets, maximal concentric movement intent; the source gives no frequency.",
         "limit1": "In combat sports, strength training also improved specific actions; women under-represented."
       },
       "plyo_combat": {

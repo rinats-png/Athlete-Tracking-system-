@@ -1989,7 +1989,7 @@
     "title": "Ermüdungsresistenz",
     "why": "Wie viel deiner frischen Leistung unter Ermüdung bleibt — ermüdet in Prozent von frisch.",
     "empty": "Die Zahl kommt aus Tests, die frisch und ermüdet in sich tragen. Einer davon genügt für den Anfang:",
-    "method": "Ermüdungszirkel: Satz 4 zu Satz 1. Wiederholter Sprint: letzter zu höchstem Sprint. SJFT: Wurfrate der Serie C zu Serie A. Brick: frische 5-km-Pace (höchstens 56 Tage davor) zur Laufpace nach dem Rad. Eine Veränderung gilt erst, wenn die beiden jüngsten Werte weiter vom eigenen früheren Median abweichen als deine Streuung erklärt (mindestens 3 Prozentpunkte — eine Festlegung von KYDON).",
+    "method": "Ermüdungszirkel: Satz 4 zu Satz 1. Wiederholter Sprint: letzter zu höchstem Sprint. SJFT: Wurfrate der Serie C zu Serie A. Brick: frische 5-km-Pace (höchstens 56 Tage davor) zur Laufpace nach dem Rad. Eine Veränderung gilt erst, wenn die beiden jüngsten Werte weiter vom eigenen früheren Median abweichen als deine Streuung erklärt (nie kleiner als ein Zählschritt der Messwerte). Verglichen werden nur Messungen unter gleichen Vorgaben, je Tag eine. Beim Brick zählt nur ein Lauf über genau 5 km, gegen einen nicht abgebrochenen frischen 5-km-Lauf.",
     "detail": {
       "reps": "frisch {{fresh}} Wdh., ermüdet {{fatigued}} Wdh.",
       "W": "höchster Sprint {{fresh}} W, letzter {{fatigued}} W",
@@ -1999,8 +1999,8 @@
       "actions": "erste Runde {{fresh}} Aktionen, letzte {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} Messung — für ein Urteil braucht es mindestens sechs.",
-      "unknown_other": "{{count}} Messungen — für ein Urteil braucht es mindestens sechs.",
+      "unknown_one": "{{count}} Messung — für ein Urteil braucht es Messungen an mindestens sechs verschiedenen Tagen.",
+      "unknown_other": "{{count}} Messungen — für ein Urteil braucht es Messungen an mindestens sechs verschiedenen Tagen.",
       "within_noise": "Innerhalb deiner Streuung: früher üblich {{baseline}} %, erkennbar wäre eine Veränderung ab {{detectable}} Prozentpunkten.",
       "improved": "Beide jüngsten Werte liegen mehr als {{detectable}} Prozentpunkte über deinem früheren Median ({{baseline}} %).",
       "worsened": "Beide jüngsten Werte liegen mehr als {{detectable}} Prozentpunkte unter deinem früheren Median ({{baseline}} %)."
@@ -2101,6 +2101,7 @@
       "perHour": "{{value}} g/h",
       "below": "unter der Spanne",
       "sweat": "Schweissrate {{rate}} l/h, Masseverlust {{loss}} %",
+      "massLoss": "Masseverlust {{loss}} %",
       "lossAbove2": "über 2 % der Körpermasse",
       "gi": "Magen-Darm {{score}} von 3",
       "source": "Spannen nach Thomas et al. (2016) und Jeukendrup (2014); 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Schweissrate und die 2-%-Marke nach Sawka et al. (2007, ACSM). Urin und Atemwasser sind nicht abgezogen.",
@@ -3453,7 +3454,7 @@
       "interval": "{{reps}} × {{work}} Min. Arbeit, {{rec}} Min. aktive Pause, {{min}}–{{max}} % der maximalen Herzfrequenz",
       "sprint": "{{sets}} Sätze × {{reps}} × {{dist}} m, maximal, Pause höchstens {{rec}} s",
       "strength": "{{sets}} Sätze bei {{min}}–{{max}} % 1RM. Die Übung wählt der Trainer.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, höchstens {{reps}} Wiederholungen je Satz, maximale Bewegungsabsicht. Übung und Sätze wählt der Trainer.",
+      "strengthMax": "{{min}}–{{max}} % 1RM, höchstens {{reps}} Wiederholungen über alle Sätze, maximale Bewegungsabsicht. Übung und Sätze wählt der Trainer.",
       "jumps": "Sprungformen und Umfang wählt der Trainer."
     },
     "evidence": {
@@ -3521,7 +3522,7 @@
       },
       "power_30_70": {
         "title": "Power bei 30 bis 70 % 1RM",
-        "limit0": "Höchstens 24 Wiederholungen pro Satz, maximale konzentrische Bewegungsabsicht; eine Frequenz nennt die Quelle nicht.",
+        "limit0": "Höchstens 24 Wiederholungen über alle Sätze, maximale konzentrische Bewegungsabsicht; eine Frequenz nennt die Quelle nicht.",
         "limit1": "Im Kampfsport verbesserte Krafttraining auch spezifische Aktionen; Frauen unterrepräsentiert."
       },
       "plyo_combat": {

@@ -1213,7 +1213,7 @@
       "trendMeta": "7-dagers snitt mot de 7 før",
       "trendNeeds": "krever 3 veiinger i hver av to uker",
       "ratio": "Belastningsforhold {{ratio}} (7 mot 28 dager)",
-      "ratioNeeds": "Forholdet etter fire ukers dagbok med 14 registrerte dager",
+      "ratioNeeds": "forhold etter fire ukers dagbok, med 14 registrerte dager og registreringer i hver uke",
       "completeness": "{{pct}} % av de siste 14 dagene registrert",
       "noJudgement": "Ingenting her er en anbefaling."
     },

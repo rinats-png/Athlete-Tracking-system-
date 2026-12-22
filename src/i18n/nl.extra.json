@@ -1989,7 +1989,7 @@
     "title": "Vermoeidheidsresistentie",
     "why": "Hoeveel van je frisse prestatie onder vermoeidheid overblijft — vermoeid in procenten van fris.",
     "empty": "Het getal komt uit tests die fris en vermoeid in zich dragen. Eén daarvan volstaat om te beginnen:",
-    "method": "Vermoeidheidscircuit: set 4 ten opzichte van set 1. Herhaalde sprint: laatste ten opzichte van hoogste sprint. SJFT: worpfrequentie van serie C ten opzichte van serie A. Brick: frisse 5-km-pace (hoogstens 56 dagen daarvoor) ten opzichte van de looppace na de fiets. Een verandering telt pas als de twee meest recente waarden verder van je eigen eerdere mediaan afwijken dan je spreiding verklaart (minstens 3 procentpunten — een keuze van KYDON).",
+    "method": "Vermoeidheidscircuit: set 4 ten opzichte van set 1. Herhaalde sprint: laatste ten opzichte van hoogste sprint. SJFT: worpfrequentie van serie C ten opzichte van serie A. Brick: frisse 5-km-pace (hoogstens 56 dagen daarvoor) ten opzichte van de looppace na de fiets. Een verandering telt pas als de twee meest recente waarden verder van je eigen eerdere mediaan afwijken dan je spreiding verklaart (nooit kleiner dan één meetstap van de gemeten waarden). Alleen metingen onder dezelfde voorwaarden worden vergeleken, één per dag. Bij de brick telt alleen een loop van precies 5 km, tegenover een frisse 5 km die niet is afgebroken.",
     "detail": {
       "reps": "fris {{fresh}} herh., vermoeid {{fatigued}} herh.",
       "W": "hoogste sprint {{fresh}} W, laatste {{fatigued}} W",
@@ -1999,8 +1999,8 @@
       "actions": "eerste ronde {{fresh}} acties, laatste {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} meting — voor een oordeel zijn er minstens zes nodig.",
-      "unknown_other": "{{count}} metingen — voor een oordeel zijn er minstens zes nodig.",
+      "unknown_one": "{{count}} meting — voor een oordeel zijn metingen op minstens zes verschillende dagen nodig.",
+      "unknown_other": "{{count}} metingen — voor een oordeel zijn metingen op minstens zes verschillende dagen nodig.",
       "within_noise": "Binnen je spreiding: eerder gebruikelijk {{baseline}} %, een verandering zou herkenbaar zijn vanaf {{detectable}} procentpunten.",
       "improved": "Beide meest recente waarden liggen meer dan {{detectable}} procentpunten boven je eerdere mediaan ({{baseline}} %).",
       "worsened": "Beide meest recente waarden liggen meer dan {{detectable}} procentpunten onder je eerdere mediaan ({{baseline}} %)."
@@ -2101,6 +2101,7 @@
       "perHour": "{{value}} g/h",
       "below": "onder het bereik",
       "sweat": "Zweetsnelheid {{rate}} l/h, massaverlies {{loss}} %",
+      "massLoss": "Massaverlies {{loss}} %",
       "lossAbove2": "meer dan 2 % van de lichaamsmassa",
       "gi": "Maag-darm {{score}} van 3",
       "source": "Bereiken volgens Thomas et al. (2016) en Jeukendrup (2014); 90 g/h veronderstelt glucose-fructosemengsels en gewenning. Zweetsnelheid en de 2-%-grens volgens Sawka et al. (2007, ACSM). Urine en ademvocht zijn niet afgetrokken.",
@@ -3453,7 +3454,7 @@
       "interval": "{{reps}} × {{work}} min werk, {{rec}} min actieve rust, {{min}}–{{max}} % van de maximale hartslag",
       "sprint": "{{sets}} sets × {{reps}} × {{dist}} m, maximaal, rust hooguit {{rec}} s",
       "strength": "{{sets}} sets op {{min}}–{{max}} % 1RM. De trainer kiest de oefening.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, hooguit {{reps}} herhalingen per set, maximale bewegingsintentie. De trainer kiest oefening en sets.",
+      "strengthMax": "{{min}}–{{max}} % 1RM, hooguit {{reps}} herhalingen over alle sets, maximale bewegingsintentie. De trainer kiest oefening en sets.",
       "jumps": "De trainer kiest sprongvormen en omvang."
     },
     "evidence": {
@@ -3521,7 +3522,7 @@
       },
       "power_30_70": {
         "title": "Power op 30 tot 70 % 1RM",
-        "limit0": "Hooguit 24 herhalingen per set, maximale concentrische bewegingsintentie; de bron noemt geen frequentie.",
+        "limit0": "Hooguit 24 herhalingen over alle sets, maximale concentrische bewegingsintentie; de bron noemt geen frequentie.",
         "limit1": "Bij vechtsport verbeterde krachttraining ook specifieke acties; vrouwen ondervertegenwoordigd."
       },
       "plyo_combat": {
