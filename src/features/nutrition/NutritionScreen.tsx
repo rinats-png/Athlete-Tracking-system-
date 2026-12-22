@@ -19,9 +19,6 @@ import { MacroRing, MACRO_COLORS } from './MacroBar'
 import { FuelingPanels } from './FuelingPanels'
 import { CoachSegments } from '@/features/insights/CoachSegments'
 import { MetricMeta } from '@/features/shared/MetricMeta'
-import { useTheme } from '@/lib/theme'
-import foodLight from '@/assets/foto/essen-hell.webp'
-import foodDark from '@/assets/foto/essen-dunkel.webp'
 
 const SLOTS: StoredMeal['slot'][] = ['breakfast', 'lunch', 'dinner', 'snack', 'pre', 'intra', 'post']
 
@@ -82,7 +79,6 @@ export function NutritionScreen() {
 
   return (
     <div className="relative isolate">
-      <NutritionPhoto />
       <ScreenHeader eyebrow={t('nutrition.eyebrow')} title={t('nutrition.title')} intro={role === 'coach' ? t('nutrition.introCoach') : t('nutrition.intro')} />
       {role !== 'coach' && <CoachSegments active="/ernaehrung" />}
 
@@ -269,23 +265,6 @@ export function NutritionScreen() {
           </div>
         </div>
       </Panel>
-    </div>
-  )
-}
-
-/**
- * Fotofläche rechts neben dem Kopf (R6): eine Mahlzeit im Licht des Modus —
- * Hell auf hellem Stein, Dunkel auf Schiefer. Rein dekorativ (alt=""), läuft
- * nach unten und zur Schrift hin aus, damit Titel und Segmentleiste lesbar
- * bleiben. Die
- * Tageskarte darunter zeichnet das Foto weich (data-frost). Je Modus wird nur
- * ein Bild geladen.
- */
-function NutritionPhoto() {
-  const { resolved } = useTheme()
-  return (
-    <div aria-hidden data-testid="nutrition-photo" className="nutrition-photo pointer-events-none absolute -z-10 overflow-hidden">
-      <img src={resolved === 'dark' ? foodDark : foodLight} alt="" decoding="async" className="size-full object-cover" />
     </div>
   )
 }

@@ -28,27 +28,18 @@ export function KydonArc({ fraction, variant = 'timer', dot = false }: {
   if (variant === 'timer') return <TimerArc id={id} p={p} dot={dot} />
   const width = 7
   const angle = 2 * Math.PI * p
-  const yellow = variant === 'nutrition'
-  const first = yellow ? 'var(--k-signal-note)' : 'var(--k-green)'
-  const middle = yellow ? 'var(--k-signal-note)' : 'var(--k-halo)'
-  const last = 'var(--k-green)'
   return (
     <svg className="k-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="86" y1="8" x2="22" y2="84">
-          <stop stopColor={first} />
-          <stop offset=".45" stopColor={middle} />
-          <stop offset="1" stopColor={last} />
-        </linearGradient>
         <radialGradient id={id+'-end'} cx=".35" cy=".2" r=".85">
           <stop stopColor="white" />
           <stop offset=".58" stopColor="var(--k-halo)" />
-          <stop offset="1" stopColor={last} />
+          <stop offset="1" stopColor="var(--k-green)" />
         </radialGradient>
       </defs>
       <circle data-track="" cx="50" cy="50" r="45" fill="none" stroke="var(--k-track)" strokeWidth={width} />
       {p > 0 && <path data-arc="" d="M50 5 A45 45 0 1 1 50 95 A45 45 0 1 1 50 5" pathLength="1"
-        fill="none" stroke={'url(#'+id+')'} strokeWidth={width} strokeDasharray="1 1" strokeDashoffset={1-p}
+        fill="none" stroke="var(--k-progress)" strokeWidth={width} strokeDasharray="1 1" strokeDashoffset={1-p}
         strokeLinecap="round" />}
       {dot && p>0 && p<1 && <circle cx={50+45*Math.sin(angle)} cy={50-45*Math.cos(angle)}
         r="4.65" fill={'url(#'+id+'-end)'} stroke="var(--glass-edge)" strokeWidth=".42" />}

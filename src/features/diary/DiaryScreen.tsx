@@ -297,11 +297,11 @@ export function DiaryScreen() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8"
+                    className="-my-1 size-11"
                     aria-label={`${t('diary.sessions.remove')}: ${t(`diary.sessions.kinds.${s.kind}`)} ${s.durationMin} min`}
                     onClick={() => removeSession(s.id)}
                   >
-                    <Trash2 size={13} aria-hidden />
+                    <Trash2 size={16} aria-hidden />
                   </Button>
                 </li>
               ))}

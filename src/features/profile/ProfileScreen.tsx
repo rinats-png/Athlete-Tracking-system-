@@ -50,7 +50,7 @@ const SECTIONS = [
   { id: 'profil-person', label: 'profile.person' },
   { id: 'profil-sport', label: 'profile.sports' },
   { id: 'profil-team', label: 'nav.short.coachTeam' },
-  { id: 'profil-konto', label: 'auth.eyebrow' },
+  { id: 'profil-konto', label: 'badges.own' },
   { id: 'profil-darstellung', label: 'profile.appearance' },
   { id: 'profil-daten', label: 'profile.data' },
   { id: 'profil-recht', label: 'profile.legalTitle' },

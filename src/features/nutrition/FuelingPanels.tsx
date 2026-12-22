@@ -228,20 +228,20 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
   return (
     <Panel className="mb-4 overflow-hidden" data-testid="fuel-rule">
       {/* Blickfang der Seite: die Tagesspanne der Disziplin, Kohlenhydrate betont, Protein daneben (≈ 54 : 46). */}
-      <div className="relative isolate px-5 pt-4 pb-12">
-        <h2 className="text-[17px] font-semibold text-ink">{t('fueling.rule.title')}</h2>
+      <div className="px-4 pt-4 pb-4">
+        <h2 className="text-[17px] font-bold tracking-[-0.015em] text-ink">{t('fueling.rule.title')}</h2>
         <p className="text-[13.5px] text-ink-secondary">{pick(discipline.name, locale)}</p>
         <div className="mt-3 grid grid-cols-[minmax(0,1.17fr)_minmax(0,1fr)] gap-4">
           <div>
             <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-signal-note)]" />{t('nutrition.macros.carbs')}</p>
-            <p className="readout mt-1 text-[24px] leading-tight font-semibold text-ink">
+            <p className="readout mt-1 text-[28px] leading-tight font-bold tracking-[-0.02em] text-ink">
               {formatNumber(rule.carbsPerKg[0], locale, 0)}–{formatNumber(rule.carbsPerKg[1], locale, 0)} <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
             </p>
             {need && <p className="readout text-[14px] text-ink-secondary">{formatNumber(need.carbsG[0], locale, 0)}–{formatNumber(need.carbsG[1], locale, 0)} g</p>}
           </div>
           <div>
             <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-green)]" />{t('nutrition.macros.protein')}</p>
-            <p className="readout mt-1 text-[24px] leading-tight font-semibold text-ink">
+            <p className="readout mt-1 text-[28px] leading-tight font-bold tracking-[-0.02em] text-ink">
               1,6–2,2 <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
             </p>
             {need && <p className="readout text-[14px] text-ink-secondary">{formatNumber(need.proteinG[0], locale, 0)}–{formatNumber(need.proteinG[1], locale, 0)} g</p>}

@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, TrendingUp } from 'lucide-react'
+import { CoachSegments } from '@/features/insights/CoachSegments'
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -40,18 +41,7 @@ export function WeekReviewScreen() {
   return (
     <div data-testid="week-review">
       <ScreenHeader className="mb-3" eyebrow={t('week.range', { from: d(review.from), to: d(review.to) })} title={t('week.title')} />
-      {/* Segmentleiste der Vorlage: echte Wege zu den bestehenden Bereichen; aktiv ist die Woche. */}
-      <nav aria-label={t('week.title')} className="mb-3">
-        <ul className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-pill bg-[var(--k-track)] p-1 shadow-[inset_0_1px_2px_rgb(var(--shadow-hue)/calc(var(--k-scale)*0.9))]">
-          {([['segWeek', '/woche'], ['segNutrition', '/ernaehrung'], ['segTraining', '/plan'], ['segInsights', '/hinweise']] as const).map(([k, to]) => (
-            <li key={k}>
-              <Link to={to} aria-current={to === '/woche' ? 'page' : undefined} className={to === '/woche' ? 'flex h-11 items-center rounded-pill bg-[var(--segment-on)] px-4 text-[14px] font-semibold whitespace-nowrap text-[var(--segment-on-ink)] shadow-[inset_0_1px_0_#fff,var(--elev-1)]' : 'flex h-11 items-center rounded-pill px-3.5 text-[14px] font-medium whitespace-nowrap text-ink-secondary hover:text-ink'}>
-                {t(`week.coach.${k}`)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <CoachSegments active="/woche" />
 
       {/* Persönlicher Coach nach der rechten Ansicht von 63461/63462 (R6):
           kompakte Bilanz mit kräftiger Innenwelle, darunter ein asymmetrisches

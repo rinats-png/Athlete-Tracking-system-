@@ -68,7 +68,7 @@ export function ConsentPanel() {
                   ) : (
                     <Button
                       type="button"
-                      variant="primary"
+                      variant="outline"
                       size="sm"
                       onClick={() => updateHealth((h) => grantConsent(h, row.category, new Date().toISOString()))}
                     >

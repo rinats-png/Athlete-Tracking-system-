@@ -94,7 +94,7 @@ export function BriefScreen() {
         </Panel>
       </div>
       {phraseEnabled() && role !== 'coach' && (
-        <Panel className="mt-4" data-testid="brief-phrase">
+        <Panel className="mt-4 p-4" data-testid="brief-phrase">
           <PhraseButton kind="brief" facts={brief.facts} />
         </Panel>
       )}
