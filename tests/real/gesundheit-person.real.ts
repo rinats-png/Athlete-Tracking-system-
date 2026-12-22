@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { hasConsent } from '../../src/domain/health'
 import { abgleichen, abmelden, anmelden, bestand, konflikte, ungesendet, type Geraet } from './geraet'
 import { bestandSetzen } from './handgriffe'
-import { befund, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen } from './schicht'
-import { APP, ausfuehren, dokumente, festhalten, konto, sql, type Konto } from './stack'
+import { antworten, befund, frist, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen, serverLabor, zeigt } from './schicht'
+import { APP, dokumente, festhalten, konto, sql, type Konto } from './stack'
 
 /**
  * Eine ganze Person wird gelöscht: was von ihren Gesundheitszeilen auf dem Server
@@ -159,7 +160,10 @@ async function zurueckholen(g: Geraet, pfad: string) {
   await g.page.getByTestId('restore-apply').click()
   await expect.poll(() => namen(g), { timeout: 15_000 }).toContain('Bea')
 }
-const darf = async (g: Geraet) => (await bestand(g)).athletes.find((a) => a.name === 'Bea')?.health.consents.some((c) => c.category === 'lab' && (c.withdrawnAt == null || (c.grantedAt ?? '') > c.withdrawnAt)) ?? null
+const darf = async (g: Geraet) => {
+  const bea = (await bestand(g)).athletes.find((a) => a.name === 'Bea')
+  return bea ? hasConsent(bea.health, 'lab') : null
+}
 async function widerrufen(g: Geraet) {
   await wechseln(g, 'Bea')
   await gesundheit(g)
@@ -191,42 +195,92 @@ test('P5 gelöscht und aus einer Sicherung zurückgeholt, ohne Widerruf: ihre La
   expect(ende).toEqual({ server: { Ada: 2, Bea: 3 }, eins: { Ada: [70], Bea: [48, 52] }, zwei: { Ada: [70], Bea: [48, 52] }, darf: [true, true] })
 })
 
+/** Beas Zeilen sind die einzigen mit 48, 52, 55 oder 61; Adas Befund ist 70. */
+const beasWerte = async (k: Konto, phrase: string) => (await serverLabor(k, phrase)).lebend.filter((w) => w !== 70)
+
 /**
  * Laborwerte widerrufen, Person gelöscht, aus einer Sicherung von vor dem
  * Widerruf zurückgeholt. Die Sicherung trägt einen Befund (61), den der Server
  * nie hatte: für ihn steht dort kein Löschvermerk.
+ *
+ * Kennt das Gerät den Widerruf nicht, ist die Zusage UNKLAR: die Einträge dürfen
+ * im Bestand liegen, aber nicht gezeigt werden und nie auf den Server.
  */
-test('P6 über 90 Tage nach dem Löschen auf einem neuen Gerät zurückgeholt: Widerrufenes bleibt weg', async ({ browser }, info) => {
-  const { k, g, phrase, ids } = await adaUndBea(browser, 'p6')
+async function nachDerFrist(browser: Parameters<typeof neu>[0], nr: string, pfad: string) {
+  const { k, g, phrase, ids } = await adaUndBea(browser, nr)
   g.netz = false
   await befund(g, 61, '2026-11-02')
-  const pfad = info.outputPath('sicherung.json')
   await sichern(g, pfad)
   await widerrufen(g)
   await schichtAbgleichen(g, phrase)
   await personLoeschen(g, 'Bea')
   await abgleichen(g)
   await schichtAbgleichen(g, phrase)
-  // 91 Tage später, nur für dieses Konto: die Löschvermerke gehen, wie es `purge_expired` tut.
-  ausfuehren(`delete from public.health_entries where owner_id = '${k.id}' and deleted_at is not null; delete from public.athlete_documents where owner_id = '${k.id}' and deleted_at is not null`)
+  frist(k)
   const neues = await neu(browser, 'neues Gerät')
   await anmelden(neues, k)
   await abgleichen(neues)
   await zurueckholen(neues, pfad)
-  for (const x of [neues, g, neues, g]) {
+  await wechseln(neues, 'Bea')
+  return { k, g, neues, phrase, ids }
+}
+
+test('P6 über 90 Tage nach dem Löschen auf einem neuen Gerät zurückgeholt: Widerrufenes bleibt weg', async ({ browser }, info) => {
+  const { k, g, neues, phrase } = await nachDerFrist(browser, 'p6', info.outputPath('sicherung.json'))
+  const verlauf: unknown[] = []
+  for (const x of [neues, neues, g, neues, g]) {
     await abgleichen(x)
     await schichtAbgleichen(x, phrase)
+    verlauf.push({ geraet: x.name, server: await beasWerte(k, phrase), darf: await darf(x), liegt: (await labore(x)).Bea ?? [] })
   }
-  const ende = { darf: [await darf(neues), await darf(g)], neues: (await labore(neues)).Bea ?? [], eins: (await labore(g)).Bea ?? [], server: server(k, ids).Bea }
-  festhalten('p6', { ende })
+  const ende = { darf: [await darf(neues), await darf(g)], neues: (await labore(neues)).Bea ?? [], eins: (await labore(g)).Bea ?? [], anzeige: await zeigt(neues) }
+  festhalten('p6', { verlauf, ende })
+  expect.soft(verlauf.map((v) => (v as { server: number[] }).server), 'nach keinem Abgleich stand Widerrufenes auf dem Server').toEqual([[], [], [], [], []])
   expect.soft(ende.darf.includes(true), 'die widerrufene Einwilligung gilt wieder').toBe(false)
-  expect({ neues: ende.neues, eins: ende.eins }).toEqual({ neues: [], eins: [] })
+  expect(ende, 'sobald das widerrufende Gerät abgeglichen hat, ist auch nichts mehr zu fragen').toMatchObject({ neues: [], eins: [], anzeige: { frage: 0, laborwerte: 0 } })
 })
+
+for (const gilt of [false, true]) {
+  test(`P8 Sicherung mit unklarer Zusage, das widerrufende Gerät meldet sich nie: zurückgehalten bis zur Antwort «${gilt ? 'Ja' : 'Nein'}»`, async ({ browser }, info) => {
+    const nr = gilt ? 'p8-ja' : 'p8-nein'
+    const { k, neues, phrase } = await nachDerFrist(browser, nr, info.outputPath('sicherung.json'))
+    const vorher = await zeigt(neues)
+    const server: number[][] = []
+    for (let i = 0; i < 2; i++) {
+      await abgleichen(neues)
+      await schichtAbgleichen(neues, phrase)
+      server.push(await beasWerte(k, phrase))
+    }
+    // Ein Neustart mit Netz, ohne dass jemand etwas anstösst.
+    neues.netz = true
+    await neues.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await neues.page.waitForTimeout(6_000)
+    server.push(await beasWerte(k, phrase))
+    const drittes = await neu(browser, 'drittes Gerät')
+    await anmelden(drittes, k)
+    await abgleichen(drittes)
+    await schichtAbgleichen(drittes, phrase)
+    const beimDritten = (await labore(drittes)).Bea ?? []
+    const gehalten = { liegt: (await labore(neues)).Bea, anzeige: await zeigt(neues) }
+    await antworten(neues, gilt)
+    for (const x of [neues, drittes, neues]) {
+      await abgleichen(x)
+      await schichtAbgleichen(x, phrase)
+    }
+    const danach = { server: await beasWerte(k, phrase), neues: (await labore(neues)).Bea ?? [], drittes: (await labore(drittes)).Bea ?? [], darf: [await darf(neues), await darf(drittes)], anzeige: await zeigt(neues) }
+    festhalten(nr, { vorher, server, beimDritten, gehalten, danach })
+    expect.soft(vorher, 'gleich nach dem Einspielen').toEqual({ frage: 1, laborwerte: 0 })
+    expect.soft({ server, beimDritten }, 'vor der Antwort geht nichts hinaus').toEqual({ server: [[], [], []], beimDritten: [] })
+    expect.soft(gehalten, 'auf dem Gerät geht nichts verloren, gezeigt wird es nicht').toEqual({ liegt: [48, 52, 61], anzeige: { frage: 1, laborwerte: 0 } })
+    const soll = gilt ? [48, 52, 61] : []
+    expect(danach).toEqual({ server: soll, neues: soll, drittes: soll, darf: [gilt, gilt], anzeige: { frage: 0, laborwerte: gilt ? 1 : 0 } })
+  })
+}
 
 for (const phraseDa of [false, true]) {
   test(`P7 Gerät 1 widerruft, Gerät 2 ${phraseDa ? 'hat die Phrase, weiss davon aber noch nichts' : 'hat keine Phrase'}, löscht die Person und holt sie zurück: Widerrufenes bleibt weg`, async ({ browser }, info) => {
     const nr = phraseDa ? 'p7-mit' : 'p7-ohne'
-    const { k, g, phrase, ids } = await adaUndBea(browser, nr)
+    const { k, g, phrase } = await adaUndBea(browser, nr)
     const zwei = phraseDa ? await zweites(browser, k, phrase) : await neu(browser, 'Gerät 2')
     if (!phraseDa) {
       await anmelden(zwei, k)
@@ -240,21 +294,48 @@ for (const phraseDa of [false, true]) {
     await schichtAbgleichen(g, phrase)
     await personLoeschen(zwei, 'Bea')
     await abgleichen(zwei)
+    const nachLoeschen = await serverLabor(k, phrase)
     await zurueckholen(zwei, pfad)
+    await wechseln(zwei, 'Bea')
     await abgleichen(zwei)
     for (let i = 0; i < 2; i++) await schichtAbgleichen(zwei, phrase)
-    const vorher = { darf: await darf(zwei), befunde: (await labore(zwei)).Bea, server: server(k, ids).Bea }
+    const vorher = { darf: await darf(zwei), anzeige: await zeigt(zwei), server: await beasWerte(k, phrase), liegt: (await labore(zwei)).Bea }
     for (const x of [g, zwei]) {
       await abgleichen(x)
       await schichtAbgleichen(x, phrase)
     }
-    const danach = { darf: await darf(zwei), befunde: (await labore(zwei)).Bea, server: server(k, ids).Bea }
-    festhalten(nr, { migriert: mitMigration(), vorher, danach })
-    expect.soft(danach.darf, 'auch nachdem Gerät 1 abgeglichen hat').toBe(false)
-    expect.soft(danach.befunde).toEqual([])
-    expect(vorher, 'bevor Gerät 1 wieder abgleicht').toMatchObject({ darf: false, befunde: [] })
+    const danach = { darf: await darf(zwei), befunde: (await labore(zwei)).Bea, server: await beasWerte(k, phrase), anzeige: await zeigt(zwei) }
+    festhalten(nr, { migriert: mitMigration(), nachLoeschen, vorher, danach })
+    expect.soft(vorher, 'bevor Gerät 1 wieder abgleicht').toMatchObject({ darf: false, server: [], anzeige: { laborwerte: 0 } })
+    expect(danach, 'nachdem Gerät 1 abgeglichen hat').toEqual({ darf: false, befunde: [], server: [], anzeige: { frage: 0, laborwerte: 0 } })
   })
 }
+
+test('P9 Gerät 2 mit altem Stand kommt erst nach über 90 Tagen wieder; Gerät 1 hatte widerrufen und die Person gelöscht: Widerrufenes bleibt weg', async ({ browser }) => {
+  const { k, g, phrase } = await adaUndBea(browser, 'p9')
+  const zwei = await zweites(browser, k, phrase)
+  await wechseln(zwei, 'Bea')
+  await befund(zwei, 55, '2026-09-02')
+  await wechseln(g, 'Bea')
+  await widerrufen(g)
+  await schichtAbgleichen(g, phrase)
+  await personLoeschen(g, 'Bea')
+  await abgleichen(g)
+  await schichtAbgleichen(g, phrase)
+  frist(k)
+  await abgleichen(zwei)
+  await schichtAbgleichen(zwei, phrase)
+  const allein = { server: await beasWerte(k, phrase), liegt: (await labore(zwei)).Bea ?? null, darf: await darf(zwei) }
+  for (const x of [g, zwei]) {
+    await abgleichen(x)
+    await schichtAbgleichen(x, phrase)
+  }
+  const danach = { server: await beasWerte(k, phrase), eins: (await labore(g)).Bea ?? null, zwei: (await labore(zwei)).Bea ?? null, darf: [await darf(g), await darf(zwei)] }
+  festhalten('p9', { allein, danach })
+  expect.soft(allein.server, 'bevor Gerät 1 sich wieder meldet').toEqual([])
+  expect.soft(danach.server, 'danach').toEqual([])
+  expect(danach.darf.includes(true)).toBe(false)
+})
 
 test.describe('alte App-Fassung daneben', () => {
   test.skip(process.env.REAL_FASSUNGEN !== '1', 'REAL_FASSUNGEN=1 fehlt: es braucht die Weiche (`weiche.mjs`) zwischen altem und neuem Bau')

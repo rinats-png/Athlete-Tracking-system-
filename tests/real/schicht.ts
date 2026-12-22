@@ -1,4 +1,6 @@
 import { expect } from '@playwright/test'
+import { hasConsent } from '../../src/domain/health'
+import { decryptJson, deriveKey } from '../../src/lib/health/crypto'
 import { abgleichen, aktiver, anmelden, geraet, messen, type Geraet } from './geraet'
 import { bestandSetzen } from './handgriffe'
 import { anfrage, ausfuehren, konto, sql, type Konto } from './stack'
@@ -16,12 +18,40 @@ export const neu = async (...args: Parameters<typeof geraet>) => {
 export const zeilen = (k: Konto) => sql<{ entry_id: string; weg: boolean; bytes: number }>(`select entry_id, deleted_at is not null as weg, octet_length(payload) as bytes from public.health_entries where owner_id = '${k.id}' order by updated_at`)
 export const lebende = (k: Konto) => zeilen(k).filter((z) => !z.weg).length
 export const befunde = async (g: Geraet) => (await aktiver(g)).health.labs.map((l) => l.value).sort((x, y) => x - y)
-/** Der letzte Widerruf bleibt stehen; eine neue Einwilligung gilt, wenn sie danach liegt (`isWithdrawn` in `domain/health.ts`). */
-export const laborErlaubt = async (g: Geraet) => (await aktiver(g)).health.consents.some((c) => c.category === 'lab' && c.grantedAt != null && (c.withdrawnAt == null || c.grantedAt > c.withdrawnAt))
+/** Ob die Einwilligung gilt, nach der Regel der App selbst. «Unklar» heisst nein. */
+export const laborErlaubt = async (g: Geraet) => hasConsent((await aktiver(g)).health, 'lab')
 
 export async function gesundheit(g: Geraet) {
   await g.page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
   await expect(g.page.getByTestId('health-key')).toBeVisible({ timeout: 20_000 })
+}
+
+/** Was der Bildschirm zeigt: die Nachfrage zu den Laborwerten und die Laborwerte selbst. Zurückgehaltenes liegt im Bestand, steht hier aber nicht. */
+export async function zeigt(g: Geraet) {
+  await gesundheit(g)
+  await g.page.waitForTimeout(500)
+  return { frage: await g.page.getByTestId('consent-open-lab').count(), laborwerte: await g.page.getByTestId('lab-panel').count() }
+}
+/** «Gilt diese Einwilligung noch?» beantworten. */
+export async function antworten(g: Geraet, gilt: boolean) {
+  await gesundheit(g)
+  await g.page.getByTestId('consent-open-lab').getByTestId(gilt ? 'consent-open-keep' : 'consent-open-drop').click()
+  await expect(g.page.getByTestId('consent-open-lab')).toHaveCount(0)
+}
+/** Die Laborwerte, die auf dem Server mit der Phrase wirklich lesbar sind: lebend, und in gelöscht vermerkten Zeilen. */
+export async function serverLabor(k: Konto, phrase: string) {
+  const key = (await deriveKey(phrase, sql<{ health_salt: string }>(`select health_salt from public.accounts where id = '${k.id}'`)[0].health_salt))!
+  const out = { lebend: [] as number[], vermerkt: [] as number[] }
+  for (const z of sql<{ payload: string; weg: boolean }>(`select payload, deleted_at is not null as weg from public.health_entries where owner_id = '${k.id}'`)) {
+    const wert = ((await decryptJson(key, z.payload)) as { d?: { value?: unknown } } | null)?.d?.value
+    if (typeof wert === 'number') out[z.weg ? 'vermerkt' : 'lebend'].push(wert)
+  }
+  return { lebend: out.lebend.sort((a, b) => a - b), vermerkt: out.vermerkt.sort((a, b) => a - b) }
+}
+/** 91 Tage vergehen, nur für dieses Konto; dann räumt der Server mit seiner eigenen Funktion auf. */
+export function frist(k: Konto) {
+  ausfuehren(`update public.health_entries set deleted_at = now() - interval '91 days' where owner_id = '${k.id}' and deleted_at is not null; update public.athlete_documents set deleted_at = now() - interval '91 days' where owner_id = '${k.id}' and deleted_at is not null; select public.purge_expired()`)
+  expect(sql(`select 1 from public.health_entries where owner_id = '${k.id}' and deleted_at is not null union all select 1 from public.athlete_documents where owner_id = '${k.id}' and deleted_at is not null`).length, 'nach der Frist steht kein Löschvermerk mehr').toBe(0)
 }
 
 export async function befund(g: Geraet, wert: number, tag: string) {
