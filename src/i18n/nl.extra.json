@@ -4089,6 +4089,7 @@
     "sendButton": "Plan versturen",
     "sent": "Het plan is verstuurd. De atleet beslist.",
     "failed": "Versturen is niet gelukt.",
+    "actionFailed": "Dat is niet gelukt. Controleer de verbinding en probeer het opnieuw.",
     "list": "Toewijzingen",
     "none": "Nog geen toewijzing.",
     "shares": "Delen van de atleet: gedaan {{done}}, duur en RPE {{results}}, hartslag {{hr}}.",

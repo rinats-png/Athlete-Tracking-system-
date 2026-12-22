@@ -4089,6 +4089,7 @@
     "sendButton": "Send plan",
     "sent": "Planen blev sendt. Atleten bestemmer.",
     "failed": "Afsendelsen virkede ikke.",
+    "actionFailed": "Det lykkedes ikke. Tjek forbindelsen, og prøv igen.",
     "list": "Tildelinger",
     "none": "Ingen tildeling endnu.",
     "shares": "Atletens deling: udført {{done}}, varighed og RPE {{results}}, puls {{hr}}.",

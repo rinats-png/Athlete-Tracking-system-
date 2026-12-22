@@ -4089,6 +4089,7 @@
     "sendButton": "Send plan",
     "sent": "The plan was sent. The athlete decides.",
     "failed": "Sending did not work.",
+    "actionFailed": "That didn’t work. Check your connection and try again.",
     "list": "Assignments",
     "none": "No assignment yet.",
     "shares": "Athlete’s sharing: done {{done}}, duration and RPE {{results}}, heart rate {{hr}}.",

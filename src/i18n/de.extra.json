@@ -4089,6 +4089,7 @@
     "sendButton": "Plan senden",
     "sent": "Der Plan wurde gesendet. Der Athlet entscheidet.",
     "failed": "Das Senden hat nicht geklappt.",
+    "actionFailed": "Das hat nicht geklappt. Prüfe die Verbindung und versuche es noch einmal.",
     "list": "Zuweisungen",
     "none": "Noch keine Zuweisung.",
     "shares": "Freigaben des Athleten: erledigt {{done}}, Dauer und RPE {{results}}, Puls {{hr}}.",

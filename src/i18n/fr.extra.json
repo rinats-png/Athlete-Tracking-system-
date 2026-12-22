@@ -4089,6 +4089,7 @@
     "sendButton": "Envoyer le plan",
     "sent": "Le plan a été envoyé. L’athlète décide.",
     "failed": "L’envoi n’a pas fonctionné.",
+    "actionFailed": "Cela n’a pas fonctionné. Vérifie la connexion et réessaie.",
     "list": "Attributions",
     "none": "Pas encore d’attribution.",
     "shares": "Partage de l’athlète : fait {{done}}, durée et RPE {{results}}, pouls {{hr}}.",

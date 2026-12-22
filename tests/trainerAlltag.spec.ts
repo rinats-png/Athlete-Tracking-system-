@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete } from '../src/lib/store/localStore'
-import { openGuest } from './helpers'
+import { openDemo, openGuest } from './helpers'
 
 /**
  * Der Trainer-Alltag über die Oberfläche: testen (Gruppe und Kiosk) und
@@ -101,5 +101,92 @@ test.describe('Kiosk: gesperrte Personen', () => {
     await expect(page.getByTestId('kiosk-all-done')).toContainText('1')
     await expect(page.getByTestId('kiosk-next-open')).toHaveCount(0)
     await expect(page.getByTestId('kiosk-all-done').getByRole('link')).toBeVisible()
+  })
+})
+
+/** Angemeldeter Trainer mit nachgebildetem Server; Zuweisungen werden gezählt. */
+async function assignPage(page: Page, names: string[], over: { coachRows?: unknown[]; fail?: string[] } = {}) {
+  const offers: string[] = []
+  const user = { id: '00000000-0000-4000-8000-000000000001', email: 'pruef@baseline.test' }
+  await page.addInitScript((u) => {
+    localStorage.setItem('kydon.auth', JSON.stringify({ access_token: 'stub', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: 'stub', user: u }))
+  }, user)
+  const links = names.map((name, i) => ({ athlete_id: `ath-${String(i).padStart(4, '0')}`, athletes: { first_name: name, last_name: '', user_id: `u${i}` } }))
+  await page.route('**/*.supabase.co/**', async (route) => {
+    const url = route.request().url()
+    const json = (body: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+    if (over.fail?.some((part) => url.includes(part))) return json({ message: 'kaputt' }, 500)
+    if (url.includes('/auth/v1/user')) return json(user)
+    if (url.includes('/rpc/offer_plan_assignment')) {
+      offers.push(route.request().postData() ?? '')
+      await new Promise((r) => setTimeout(r, 400))
+      return json('11111111-2222-4333-8444-555555555555')
+    }
+    if (url.includes('/rest/v1/coach_athlete_links')) return json(links)
+    if (url.includes('/rest/v1/plan_assignments')) return json(over.coachRows ?? [])
+    return json([])
+  })
+  await openDemo(page)
+  await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+    const now = new Date().toISOString()
+    d.athletes[0].trainingBlocks = [{ id: 'x', name: 'Mein Plan', family: null, disciplineId: null, phase: 'BUILD', startDay: '2026-10-05', weeks: 4, retestMetrics: [], templateId: null, assignmentId: null, eventDay: null, completions: [], status: 'active', createdAt: now, updatedAt: now,
+      sessions: [{ id: 's', day: 1, weekFrom: 1, weekTo: null, kind: 'own', title: 'Beine', note: '', ruleId: null, ruleVersion: null, primaryIntent: 'MAX_STRENGTH', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: 60, highIntensity: false, blocks: [], retestMetric: '', coachModified: false, coachModificationReason: null, removed: false }] }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  })
+  await go(page, '/plan/zuweisen')
+  return offers
+}
+const roster = (n: number) => Array.from({ length: n }, (_, i) => `Person ${i}`)
+
+test.describe('Plan zuweisen: Empfänger', () => {
+  test('1: ein Empfänger, kein Suchfeld', async ({ page }) => {
+    await assignPage(page, roster(1))
+    await expect(page.getByTestId('assign-athlete-ath-0000')).toBeVisible()
+    await expect(page.getByTestId('assign-search')).toHaveCount(0)
+  })
+
+  test('250: suchen statt 250 Knöpfe, gleiche Namen unterscheidbar, die Wahl bleibt sichtbar', async ({ page }) => {
+    const names = roster(250)
+    names[7] = names[240] = 'Kim Berg'
+    await assignPage(page, names)
+    await expect(page.getByTestId('assign-search')).toBeVisible()
+    expect(await page.getByRole('radio').count()).toBeLessThanOrEqual(30)
+    await page.getByTestId('assign-search').fill('kim berg')
+    await expect(page.getByRole('radio')).toHaveCount(2)
+    const labels = await page.getByRole('radio').allInnerTexts()
+    expect(new Set(labels).size).toBe(2)
+    await page.getByTestId('assign-athlete-ath-0240').click()
+    await page.getByTestId('assign-search').fill('Person 1')
+    await expect(page.getByTestId('assign-athlete-ath-0240')).toHaveAttribute('aria-checked', 'true')
+  })
+
+  test('die Bestätigung zur Einwilligung gilt nur für die Person, für die sie gegeben wurde', async ({ page }) => {
+    const offers = await assignPage(page, roster(30))
+    await page.getByTestId('assign-athlete-ath-0000').click()
+    await page.getByTestId('assign-consent').check()
+    await page.getByTestId('assign-send').click()
+    await expect(page.getByTestId('assign-sent')).toBeVisible()
+    await page.getByTestId('assign-athlete-ath-0001').click()
+    await expect(page.getByTestId('assign-consent')).not.toBeChecked()
+    await expect(page.getByTestId('assign-sent')).toHaveCount(0)
+    await expect(page.getByTestId('assign-send')).toBeDisabled()
+    expect(offers).toHaveLength(1)
+  })
+
+  test('zweimal tippen sendet einmal', async ({ page }) => {
+    const offers = await assignPage(page, roster(1))
+    await page.getByTestId('assign-athlete-ath-0000').click()
+    await page.getByTestId('assign-consent').check()
+    await page.getByTestId('assign-send').dblclick()
+    await expect(page.getByTestId('assign-sent')).toBeVisible()
+    expect(offers).toHaveLength(1)
+  })
+
+  test('Rückmeldung nicht ladbar: der Knopf schweigt nicht', async ({ page }) => {
+    const row = { id: '11111111-2222-4333-8444-555555555555', coach_id: 'c', athlete_id: 'ath-0000', name: 'Plan', status: 'accepted', share_done: true, share_results: true, share_hr: false, created_at: '2026-10-01T00:00:00Z', responded_at: '2026-10-02T00:00:00Z', payload: {} }
+    await assignPage(page, roster(1), { coachRows: [row], fail: ['/rpc/coach_plan_progress', '/rpc/withdraw_plan_assignment'] })
+    await page.getByTestId(`assignment-progress-${row.id}`).click()
+    await expect(page.getByTestId('assign-action-failed')).toBeVisible()
   })
 })

@@ -4089,6 +4089,7 @@
     "sendButton": "Skicka plan",
     "sent": "Planen skickades. Idrottaren bestämmer.",
     "failed": "Det gick inte att skicka.",
+    "actionFailed": "Det gick inte. Kontrollera anslutningen och försök igen.",
     "list": "Tilldelningar",
     "none": "Ingen tilldelning än.",
     "shares": "Idrottarens delning: klart {{done}}, längd och RPE {{results}}, puls {{hr}}.",
