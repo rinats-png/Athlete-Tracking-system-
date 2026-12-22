@@ -9,8 +9,8 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12. — Formelbefunde (zehn Nummern)
 
-- Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Gegenprüfung steht aus.
-- Produktfrage: Zählt ein Tag ohne Eintrag als Ruhetag? Die drei Auswertungen lesen ihn verschieden.
+- Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Gegenprüfung 1 eingearbeitet, Nachprüfung steht aus.
+- Tagebuch: kein Eintrag gilt als unbekannt. Es fehlt eine ausdrückliche Angabe «Ruhetag» in der Oberfläche.
 - Registertexte nur auf Deutsch.
 
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»

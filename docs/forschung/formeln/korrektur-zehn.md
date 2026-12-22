@@ -19,13 +19,20 @@ Kein Originaltext wurde übernommen.
 
 ## Fehlende Tage
 
-Die Quellen nennen die Tageslast einer Woche; Ruhetage gehören mit 0 dazu.
-Ein Tag ohne Eintrag ist aber nicht dasselbe wie ein dokumentierter Ruhetag.
-Heute gilt: Tagebuch-Monotonie lässt Tage ohne Eintrag weg, Belastungsverhältnis
-und Lauf-Monotonie zählen sie als 0. Welche Lesart gelten soll, ist eine
-Produktentscheidung.
+Nach Gegenprüfung 1: Ein Eintrag ohne Einheit ist ein Ruhetag (0). Kein Eintrag
+und Einheiten ohne RPE sind unbekannt. Gilt für Belastungsverhältnis,
+Lastsprung, Erholungsband und Tagebuch-Monotonie; eine Woche zählt ab fünf
+bekannten Tagen und wird auf sieben gerechnet. Die Lauf-Auswertung zählt Tage
+ohne Aktivität weiter als 0.
 
-## Sprachen
+Folge: Wer nur Trainingstage einträgt, bekommt seltener einen Hinweis, und eine
+höhere Zahl an Einheiten fällt im Lastsprung weniger auf.
 
-Die Oberflächentexte zu den Änderungen liegen in acht Sprachen vor. Die Texte
-des Formelregisters gibt es, wie schon vorher, nur auf Deutsch.
+## Aus Gegenprüfung 1 nicht umgesetzt
+
+- M4: Registertexte nur auf Deutsch (Entscheidung zum Umfang steht aus).
+- S2: Alte Zirkelwerte werden ausgeschlossen, nicht neu berechnet (keine stille
+  Neuberechnung gespeicherter Ergebnisse).
+- M5: Keine Obergrenze für die Monotonie bei fast gleichen Tagen, dafür fehlt
+  eine Quelle.
+- M9: Der Hinweis auf ausgeschlossene Läufe erscheint nur, wenn es einen Wert gibt.
