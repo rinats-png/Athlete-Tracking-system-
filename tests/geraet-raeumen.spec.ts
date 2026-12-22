@@ -56,6 +56,15 @@ const lies = (page: Page) =>
     return out.join('\n')
   })
 const of = (text: string, marks = ['QBESTAND', '4817', 'QANDERE', 'QSCHLUESSEL']) => marks.filter((m) => text.includes(m))
+const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }
+async function answer(page: Page, status: number, error: string) {
+  await page.context().unroute('**/functions/v1/delete-account')
+  await page.context().route('**/functions/v1/delete-account', (r) => r.fulfill({ status, contentType: 'application/json', headers: cors, body: status === 200 ? '{"ok":true}' : JSON.stringify({ error }) }))
+}
+async function remove(page: Page) {
+  await page.getByTestId('delete-account').click()
+  await page.getByTestId('delete-account-confirm').click()
+}
 
 test('K1 «Abmelden und Gerät leeren», das Fenster schliesst dazwischen: der nächste Start räumt zu Ende', async ({ browser }) => {
   const { page } = await open(browser, TRAINER)
@@ -82,4 +91,76 @@ test('K1 was nach dem Räumen neu dazukommt, räumt ein zweiter Lauf nicht mit w
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.waitForTimeout(2_000)
   expect(await lies(page)).toContain('QNEU')
+})
+
+test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
+  const offer = (page: Page) => page.getByTestId('delete-unclear')
+
+  test('auch nach dem Neuladen steht das Angebot da; erst die Bestätigung räumt, und nur dieses Konto', async ({ browser }) => {
+    const { page, context } = await open(browser, USER)
+    await expect(offer(page)).toHaveCount(0)
+    await context.route('**/functions/v1/delete-account', (r) => r.abort())
+    await remove(page)
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toContainText('Keine Verbindung')
+    await expect(offer(page)).toBeVisible()
+    await profile(page)
+    await offer(page).getByTestId('delete-unclear-wipe').click()
+    expect(of(await lies(page)), 'noch nichts geräumt').toEqual(['QBESTAND', '4817', 'QANDERE', 'QSCHLUESSEL'])
+    await offer(page).getByTestId('delete-unclear-confirm').click()
+    await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 20_000 })
+    const text = await lies(page)
+    expect(of(text)).toEqual(['QBESTAND', '4817', 'QANDERE'])
+    expect(text).not.toContain(TRAINER)
+  })
+
+  test('kam die Anfrage nie an, verschwindet das Angebot von selbst, aber nicht sofort', async ({ browser }) => {
+    const { page, context } = await open(browser, TRAINER)
+    await context.route('**/functions/v1/delete-account', (r) => r.abort())
+    await remove(page)
+    await expect(offer(page)).toBeVisible()
+    await profile(page)
+    await page.waitForTimeout(2_000)
+    await expect(offer(page), 'der Dienst arbeitet vielleicht noch daran').toBeVisible()
+    await page.evaluate(() => localStorage.setItem('kydon.account.deleting.v1', localStorage.getItem('kydon.account.deleting.v1')!.replace(/"at":\d+/, `"at":${Date.now() - 600_000}`)))
+    await profile(page)
+    await expect(offer(page), 'das Konto gibt es noch').toHaveCount(0)
+    expect(of(await lies(page))).toEqual(['QBESTAND', '4817', 'QANDERE', 'QSCHLUESSEL'])
+  })
+
+  test('das Fenster schliesst, bevor die Antwort da ist: beim nächsten Mal steht das Angebot da', async ({ browser }) => {
+    const { page, context } = await open(browser, TRAINER)
+    let asked = false
+    await context.route('**/functions/v1/delete-account', () => { asked = true })
+    await remove(page)
+    await expect.poll(() => asked).toBe(true)
+    await profile(page)
+    await expect(offer(page)).toBeVisible()
+  })
+
+  test('eine abgelaufene Sitzung allein ist kein Grund, und ein klares Nein auch nicht', async ({ browser }) => {
+    const { page } = await open(browser, TRAINER)
+    for (const [status, error] of [[401, 'unauthorized'], [500, 'delete_failed'], [502, 'billing_cancel_failed']] as const) {
+      await answer(page, status, error)
+      await remove(page)
+      await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
+      await expect(offer(page), error).toHaveCount(0)
+      await profile(page)
+      await expect(offer(page), error).toHaveCount(0)
+    }
+  })
+
+  test('unklar, dann ein klares Nein: das Konto besteht, das Angebot geht', async ({ browser }) => {
+    const { page } = await open(browser, TRAINER)
+    await answer(page, 500, 'auth_delete_failed')
+    await remove(page)
+    await expect(offer(page)).toBeVisible()
+    await expect(page.getByText('Es wurde nichts entfernt')).toHaveCount(0)
+    await answer(page, 401, 'unauthorized')
+    await page.getByTestId('delete-account-confirm').click()
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
+    await expect(offer(page), 'die abgelaufene Sitzung klärt nichts').toBeVisible()
+    await answer(page, 500, 'delete_failed')
+    await page.getByTestId('delete-account-confirm').click()
+    await expect(offer(page)).toHaveCount(0)
+  })
 })

@@ -6690,5 +6690,12 @@
       "no_organisation": "Voor deze test zijn geen eisen van een organisatie opgeslagen."
     },
     "otherNote": "Dit laat zien waar je staat ten opzichte van deze groep. Over je eigen ontwikkeling zegt het niets."
+  },
+  "auth": {
+    "deleteUnclear": {
+      "body": "De app weet niet of je account al is verwijderd: het antwoord van de server kwam niet aan. Probeer het opnieuw of meld je opnieuw aan. Lukt geen van beide meer, dan bestaat het account waarschijnlijk niet meer. Dan kun je alles wat erbij hoort van dit apparaat verwijderen.",
+      "wipe": "Gegevens van dit account van het apparaat verwijderen",
+      "warning": "Wat alleen op dit apparaat staat, is daarna definitief weg. Bestaat het account toch nog, dan blijft het bestaan en word je hier afgemeld."
+    }
   }
 }

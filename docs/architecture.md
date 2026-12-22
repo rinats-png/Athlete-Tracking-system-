@@ -177,6 +177,11 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   `kydon.clearing.v1` steht, bevor etwas gelöscht wird, und fällt erst, wenn
   IndexedDB leer ist. Bis dahin liest dort niemand; der nächste Start räumt zu
   Ende (`finishClearing` in `backup.ts`).
+- **Konto löschen ohne klare Antwort** (`supabase/deletionNote.ts`): Ging die
+  Antwort verloren, weiss niemand, ob es das Konto noch gibt. Der Vermerk steht
+  vor der Anfrage; das Profil bietet dann an, die Daten dieses Kontos vom Gerät
+  zu entfernen. Von selbst räumt die App nicht, und eine abgelaufene Sitzung
+  allein ist kein Grund.
 - **Tor für alle anderen Schreibaufrufe** (`supabase/outgoing.ts`): Kalender-Abo,
   Push, Planzuweisung, Freigaben, KI-Texte, Kasse. `outgoing('store')` für
   Inhalte aus dem Bestand: er muss dem angemeldeten Konto gehören.

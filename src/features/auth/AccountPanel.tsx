@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { clearAccount, isBoth, plansForRole, readAccount } from './account'
-import { deleteAccount, signOut } from '@/lib/supabase/auth'
+import { currentUser, deleteAccount, signOut } from '@/lib/supabase/auth'
+import { unclearDeletion } from '@/lib/supabase/deletionNote'
 import { othersHere, wipeAccount, wipeDevice } from '@/lib/store/wipeDevice'
 import { storedUser } from '@/lib/supabase/session'
 import { useBilling } from '@/features/billing/BillingProvider'
@@ -39,6 +40,13 @@ export function AccountPanel() {
   const locale = useLocale()
   const [portalError, setPortalError] = useState<string | null>(null)
   const account = readAccount()
+  /** Ein Löschversuch ohne klare Antwort, von dem Konto, das hier arbeitet oder dessen Sitzung verloren ging. */
+  const [unclear, setUnclear] = useState(unclearDeletion)
+  // Meist kam die Anfrage gar nicht erst an, und es gibt das Konto noch: dann fällt der Hinweis weg.
+  useEffect(() => {
+    if (unclearDeletion()) void currentUser().then(() => setUnclear(unclearDeletion()))
+  }, [])
+  const unclearHere = unclear != null && (storedUser()?.id ?? unclear) === unclear ? unclear : null
   if (!account) return null
 
   // Die tatsächliche Stufe kommt aus den Freischaltungen, nicht aus der
@@ -138,6 +146,7 @@ export function AccountPanel() {
           >
             {t('auth.deleteAccount')}
           </Button>
+          {unclearHere && !askDelete && <DeletionUnclear user={unclearHere} />}
         </div>
 
         {askDelete && (
@@ -150,6 +159,7 @@ export function AccountPanel() {
                 {deleteError}
               </p>
             )}
+            {unclearHere && !busy && <DeletionUnclear user={unclearHere} />}
             <div className="flex flex-wrap gap-2">
               <Button
                 type="button"
@@ -168,7 +178,8 @@ export function AccountPanel() {
                     // hat: sonst stünde jemand ohne seine Daten da, dessen
                     // Konto noch existiert.
                     setBusy(false)
-                    setDeleteError(t(`auth.deleteFailed.${outcome.reason}`))
+                    setUnclear(unclearDeletion())
+                    setDeleteError(outcome.reason === 'unclear' ? null : t(`auth.deleteFailed.${outcome.reason}`))
                     return
                   }
                   if (user) await wipeAccount(user)
@@ -219,5 +230,45 @@ export function AccountPanel() {
         )}
       </div>
     </Panel>
+  )
+}
+
+/**
+ * Niemand weiss, ob das Konto schon gelöscht ist: die Antwort kam nicht an. Das
+ * Gerät räumt die App dann nicht von selbst, bietet es aber an, denn mit einem
+ * gelöschten Konto käme niemand mehr an die Daten heran.
+ */
+function DeletionUnclear({ user }: { user: string }) {
+  const { t } = useTranslation()
+  const [asking, setAsking] = useState(false)
+  const [busy, setBusy] = useState(false)
+  return (
+    <div role="status" className="mt-3 space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" data-testid="delete-unclear">
+      <p>{t('auth.deleteUnclear.body')}</p>
+      {asking && <p className="font-semibold">{t('auth.deleteUnclear.warning')}</p>}
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={busy}
+          data-testid={asking ? 'delete-unclear-confirm' : 'delete-unclear-wipe'}
+          onClick={async () => {
+            if (!asking) return setAsking(true)
+            setBusy(true)
+            await wipeAccount(user)
+            clearAccount()
+            window.location.assign('/')
+          }}
+        >
+          {t(asking ? 'auth.wipeConfirm' : 'auth.deleteUnclear.wipe')}
+        </Button>
+        {asking && (
+          <Button type="button" size="sm" variant="ghost" onClick={() => setAsking(false)}>
+            {t('auth.wipeCancel')}
+          </Button>
+        )}
+      </div>
+    </div>
   )
 }

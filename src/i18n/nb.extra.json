@@ -6690,5 +6690,12 @@
       "no_organisation": "Det er ikke lagt inn krav fra en organisasjon for denne testen."
     },
     "otherNote": "Dette viser hvor du står sammenlignet med gruppen. Det sier ingenting om din egen utvikling."
+  },
+  "auth": {
+    "deleteUnclear": {
+      "body": "Appen vet ikke om kontoen din allerede er slettet: svaret fra serveren kom ikke fram. Prøv igjen eller logg inn på nytt. Hvis ingen av delene virker lenger, finnes kontoen sannsynligvis ikke mer. Da kan du fjerne alt som hører til den, fra denne enheten.",
+      "wipe": "Fjern kontoens data fra enheten",
+      "warning": "Det som bare ligger på denne enheten, er deretter borte for godt. Finnes kontoen likevel fortsatt, beholdes den, og du logges ut her."
+    }
   }
 }

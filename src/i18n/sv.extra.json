@@ -6690,5 +6690,12 @@
       "no_organisation": "För det här testet finns inga krav från någon organisation inlagda."
     },
     "otherNote": "Det här visar var du står jämfört med gruppen. Det säger inget om din egen utveckling."
+  },
+  "auth": {
+    "deleteUnclear": {
+      "body": "Appen vet inte om ditt konto redan är raderat: serverns svar kom inte fram. Försök igen eller logga in på nytt. Om inget av det fungerar längre finns kontot förmodligen inte kvar. Då kan du ta bort allt som hör till det från den här enheten.",
+      "wipe": "Ta bort kontots data från enheten",
+      "warning": "Det som bara finns på den här enheten är sedan borta för gott. Om kontot ändå finns kvar behålls det, och du loggas ut här."
+    }
   }
 }

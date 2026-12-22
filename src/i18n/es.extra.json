@@ -6690,5 +6690,12 @@
       "no_organisation": "Para este test no hay requisitos de ninguna organización guardados."
     },
     "otherNote": "Esto muestra dónde estás frente a este grupo. No dice nada sobre tu propia evolución."
+  },
+  "auth": {
+    "deleteUnclear": {
+      "body": "La aplicación no sabe si tu cuenta ya se ha eliminado: la respuesta del servidor no llegó. Inténtalo de nuevo o vuelve a iniciar sesión. Si ya no funciona ninguna de las dos cosas, probablemente la cuenta ya no existe. Entonces puedes quitar de este dispositivo todo lo que le pertenece.",
+      "wipe": "Quitar del dispositivo los datos de esta cuenta",
+      "warning": "Lo que solo está en este dispositivo se pierde definitivamente. Si la cuenta todavía existe, se mantiene y aquí se cierra la sesión."
+    }
   }
 }

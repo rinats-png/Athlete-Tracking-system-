@@ -6690,5 +6690,12 @@
       "no_organisation": "Aucune exigence d'une organisation n'est enregistrée pour ce test."
     },
     "otherNote": "Cela montre où tu te situes par rapport à ce groupe. Cela ne dit rien de ta propre évolution."
+  },
+  "auth": {
+    "deleteUnclear": {
+      "body": "L’application ne sait pas si ton compte est déjà supprimé : la réponse du serveur n’est pas arrivée. Réessaie ou reconnecte-toi. Si plus rien ne fonctionne, le compte n’existe probablement plus. Tu peux alors retirer de cet appareil tout ce qui lui appartient.",
+      "wipe": "Retirer les données de ce compte de l’appareil",
+      "warning": "Ce qui n’existe que sur cet appareil est ensuite définitivement perdu. Si le compte existe encore, il reste, et ta session est fermée ici."
+    }
   }
 }

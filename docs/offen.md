@@ -25,6 +25,7 @@ Behoben (FP1 bis FP4, FP11 der Fremdprüfung): Meldet sich ein zweites Konto an,
 | Was | Wartet auf |
 |---|---|
 | Push am geteilten Gerät: nach dem Abmelden bleibt das Gerät beim ersten Konto angemeldet, dessen Meldungen kommen weiter an, und das zweite Konto kann Push dort nicht einschalten. Beim Abmelden abbestellen? | Betreiber |
+| «Konto löschen»: Scheitert der Dienst erst beim letzten Schritt (`auth_delete_failed`), sind die Daten schon weg, das Konto besteht aber noch. Die App sagt, dass der Ausgang unklar ist, und bietet den zweiten Versuch und das Räumen des Geräts an. Die Edge Function selbst ist im Teststack nie gelaufen | Echtprüfung |
 | Ein Fenster, das noch unter dem früheren Konto offen steht, zeigt dessen Gesundheitsangaben bis zum Neuladen. Sofort ausblenden hiesse, eine offene Eingabe zu verwerfen | Betreiber |
 
 ## Stand 22.12., abends — Verschlüsselter Abgleich der Gesundheitsangaben (Zweig `cloud/p0-gesamt`)

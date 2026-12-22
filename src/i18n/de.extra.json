@@ -6690,5 +6690,12 @@
       "no_organisation": "Für diesen Test sind keine Anforderungen einer Organisation hinterlegt."
     },
     "otherNote": "Das zeigt, wo du gegenüber dieser Gruppe stehst. Über deine eigene Entwicklung sagt es nichts."
+  },
+  "auth": {
+    "deleteUnclear": {
+      "body": "Ob dein Konto schon gelöscht ist, weiss die App nicht: Die Antwort des Servers kam nicht an. Versuche es noch einmal oder melde dich neu an. Geht beides nicht mehr, gibt es das Konto wahrscheinlich nicht mehr. Dann kannst du hier alles, was zu ihm gehört, von diesem Gerät entfernen.",
+      "wipe": "Daten dieses Kontos vom Gerät entfernen",
+      "warning": "Was nur auf diesem Gerät liegt, ist danach endgültig weg. Besteht das Konto doch noch, bleibt es bestehen, und du wirst hier abgemeldet."
+    }
   }
 }

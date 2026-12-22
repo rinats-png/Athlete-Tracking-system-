@@ -6690,5 +6690,12 @@
       "no_organisation": "No requirements of an organisation are stored for this test."
     },
     "otherNote": "This shows where you stand compared with this group. It says nothing about your own development."
+  },
+  "auth": {
+    "deleteUnclear": {
+      "body": "The app does not know whether your account has already been deleted: the server’s answer did not arrive. Try again or sign in again. If neither works any more, the account probably no longer exists. You can then remove everything that belongs to it from this device.",
+      "wipe": "Remove this account’s data from the device",
+      "warning": "Anything stored only on this device is then gone for good. If the account still exists after all, it stays, and you are signed out here."
+    }
   }
 }
