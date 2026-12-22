@@ -432,7 +432,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     const list = r[i] ?? []
     if (list.length >= 20) return r
     const last = list[list.length - 1]
-    return { ...r, [i]: [...list, { done: false, values: { ...(last?.values ?? {}) } }] }
+    return { ...r, [i]: [...list, { done: false, values: { ...(last?.values ?? {}) }, ...(warmParts?.includes(i) ? { kind: 'warmup' as const } : {}) }] }
   })
   const setKind = (i: number, n: number, kind: Row['kind']) =>
     setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, kind } : row)) }))

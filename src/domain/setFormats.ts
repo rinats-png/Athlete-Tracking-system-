@@ -46,11 +46,11 @@ export const shareOf = (kg: number, share: number): number => Math.min(kg, Math.
 /** Arbeitssatz mit voller Last, mit der Übung, die jetzt dran ist. */
 const plain = (r: FormatRow): boolean => r.kind == null && r.share == null && !r.was
 
-/** Kennung der Satzform: aus den offenen Sätzen; ist alles erledigt, aus den erledigten der jetzigen Übung. */
+/** Kennung der Satzform: aus den offenen Sätzen; ist alles erledigt, aus dem letzten Arbeitssatz der jetzigen Übung (eine gelöste Form bleibt weg). */
 export function currentFormat(rows: FormatRow[]): string | undefined {
   const mine = rows.filter((r) => !r.was && r.kind !== 'warmup')
   const open = mine.filter((r) => !r.done)
-  return (open.length > 0 ? open : mine).find((r) => r.fmt)?.fmt
+  return open.length > 0 ? open.find((r) => r.fmt)?.fmt : mine.at(-1)?.fmt
 }
 
 /** Kopie eines Satzes: Zahlen und Satzform ja, Haken, Handeingabe und Bewegungsdaten nein. */

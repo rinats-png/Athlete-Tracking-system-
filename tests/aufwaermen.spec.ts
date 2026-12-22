@@ -66,3 +66,25 @@ test('Freies Training: Aufwärmen steht vorn, wird Übung für Übung geführt u
   const sets = (JSON.parse(stored) as { exercises: { customName?: string; sets: { reps: number; kind?: string }[] }[] }[])[0].exercises.flatMap((e) => e.sets.map((s) => [s.reps, s.kind]))
   expect(sets).toEqual([[10, 'warmup'], [8, 'warmup'], [12, 'warmup'], [12, 'warmup']])
 })
+
+test('Aufwärmsatz bleibt Aufwärmsatz: über die Leiste zurück, Übung getauscht, Satz ergänzt', async ({ page }) => {
+  test.skip(!PREVIEW, 'ungeprüfte Folge nur in der Vorschau (Regel 11)')
+  await openGuest(page)
+  await page.goto('/plan/frei/neu')
+  await page.getByTestId('free-search').fill('goblet')
+  await page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT').click()
+  await page.getByTestId('free-warmup-add').click()
+  await page.getByTestId('free-build-start').click()
+  await page.getByTestId('setlog-stage-close').click()
+  await page.locator('[data-testid="free-player"] a[href="/plan/start"]').click()
+  await page.getByTestId('active-workout-back').click()
+  await page.getByTestId('setlog-swap-1').click()
+  await page.locator('[data-testid^="setlog-option-"]').first().click()
+  await page.getByTestId('setlog-add-1').click()
+  const kinds = () => page.evaluate(() => {
+    const raw = Object.values(localStorage).map((v) => { try { return JSON.parse(v) } catch { return null } }).find((v) => v?.data?.logger?.rows)
+    const rows = raw?.data.logger.rows as Record<string, { kind?: string }[]> | undefined
+    return rows && [rows[1].map((r) => r.kind), rows[4].map((r) => r.kind ?? null)]
+  })
+  await expect.poll(kinds).toEqual([['warmup', 'warmup'], [null, null, null]])
+})
