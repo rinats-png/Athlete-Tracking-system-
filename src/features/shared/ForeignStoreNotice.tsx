@@ -45,6 +45,7 @@ export function ForeignStoreNotice({ link = true }: { link?: boolean }) {
     >
       <div data-testid="foreign-store" data-foreign={foreign} className="space-y-2">
         <p>{t(foreign === 'window' ? 'sync.foreign.window' : 'syncAttention.otherAccount')}</p>
+        {foreign === 'store' && <p>{t('sync.foreign.hidden')}</p>}
         {refused && (
           <p ref={said} role="alert" className="font-medium text-ink" data-testid="foreign-refused" data-kept={refused === 'kept' ? 'yes' : 'no'}>
             {t(`sync.foreign.${refused}`)}

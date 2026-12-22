@@ -4757,6 +4757,7 @@
     "unsentUnknown_other": "På denne enhed lå en gemt kopi fra {{date}} med {{count}} poster. Det vides ikke, hvilken konto den hører til. Den er derfor ikke overtaget og synkroniseres ikke. Er den din, så gem den som fil og importér den i din profil.",
     "foreign": {
       "window": "Dette vindue er stadig åbent for den tidligere konto, men nu er en anden konto logget ind. Her gemmes der ikke mere i dataene. Sørg for din indtastning med »Gem«, og genindlæs derefter vinduet.",
+      "hidden": "Appen viser kun helbredsoplysninger og oplysninger om velbefindende i disse data til den konto, de tilhører.",
       "begin": "Begynd dine egne data",
       "beginHint": "De nuværende data bliver på enheden som en gemt kopi til deres konto.",
       "copies": "Til dine gemte kopier",

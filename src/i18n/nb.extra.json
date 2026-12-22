@@ -4757,6 +4757,7 @@
     "unsentUnknown_other": "På denne enheten lå en lagret kopi fra {{date}} med {{count}} oppføringer. Det er ikke kjent hvilken konto den hører til. Den er derfor ikke tatt i bruk og synkroniseres ikke. Er den din, lagre den som fil og importer den i profilen din.",
     "foreign": {
       "window": "Dette vinduet er fortsatt åpent for den forrige kontoen, men nå er en annen konto logget inn. Her lagres ikke mer i dataene. Sikre det du har skrevet inn med «Lagre», og last deretter vinduet på nytt.",
+      "hidden": "Appen viser helseopplysninger og opplysninger om velvære i disse dataene bare til kontoen de tilhører.",
       "begin": "Start med egne data",
       "beginHint": "De nåværende dataene blir liggende på enheten som en lagret kopi for sin konto.",
       "copies": "Til dine lagrede kopier",

@@ -82,7 +82,7 @@ import { adoptOwnership, claimStore, forgetSharedState, markAthleteDeleted, onSy
 import { storedUser } from '@/lib/supabase/session'
 import { dropUnsent, forgetUnsent, setAside } from './unsent'
 import { handOverActiveWorkout, readActiveWorkout, workoutPerson } from '@/lib/activeWorkout'
-import { useForeignStore, type Foreign, type Refused } from './foreignStore'
+import { useForeignStore, withoutPrivate, type Foreign, type Refused } from './foreignStore'
 import { NOBODY, aimedStore, departed, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
@@ -567,8 +567,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const screenOpened = useCallback(() => {
     if (goneRef.current.shown == null) settle()
   }, [settle])
-  /** Was die Ansichten zeigen. Bestand, Abgleich und Export nehmen `stored`. */
-  const store = useMemo(() => shownStore(stored, gone), [stored, gone])
+  /** Der Bestand, wie er das Gerät verlassen oder gezeigt werden darf: vor einem fremden ohne Gesundheitsangaben. */
+  const open = useMemo(() => (foreign === 'store' ? withoutPrivate(stored) : stored), [stored, foreign])
+  /** Was die Ansichten zeigen. Geschrieben und abgeglichen wird der Bestand selbst (`storeRef`), exportiert `open`. */
+  const store = useMemo(() => shownStore(open, gone), [open, gone])
   const [recoveredAt, setRecoveredAt] = useState<string | null>(null)
   /** Der Speichertext, auf dem `storeRef` steht. Weicht er ab, hat ein anderer Tab geschrieben. */
   const lastRawRef = useRef<string | null | undefined>(undefined)
@@ -1825,7 +1827,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         setStorageBlocked(false)
         return true
       },
-      store: stored,
+      store: open,
       currentStore: () => storeRef.current,
       syncTarget,
       focuses: active.focuses,
@@ -1856,7 +1858,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           ),
         }),
       audit: active.audit,
-      exportJson: () => exportData(stored, undefined, ownerPrint()),
+      exportJson: () => exportData(open, undefined, ownerPrint()),
       backupDue: backupReminder(stored),
       markExported: () => commitStore({ ...aimed(), lastExportAt: new Date().toISOString() }),
       recoveredAt,
@@ -1897,7 +1899,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       storageBlocked,
     }),
-    [mode, data, stored, store, gone, refusedGone, settle, screenOpened, setGone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
+    [mode, data, stored, open, store, gone, refusedGone, settle, screenOpened, setGone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

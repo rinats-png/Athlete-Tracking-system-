@@ -18,6 +18,15 @@ Behoben nach der zweiten Gegenprüfung: Einwilligung und Widerruf gehören dem K
 | «Alle Daten löschen» entfernt auch die Sicherungen anderer Konten auf diesem Gerät. «Abmelden und Gerät leeren» entfernt zudem einen Widerruf, den der Server noch nicht hat. Vorher warnen? | Betreiber |
 | Nach dem Leeren eines Geräts läuft der erste Abgleich erst nach dem Einstieg an. Ein Widerruf, dessen Räumen dabei abbrach, bleibt so lange im Konto offen | Entwicklung (nach der Echtprüfung) |
 
+## Stand 22.12., nachts — Zwei Konten an einem Gerät, Nebenwege (Zweig `cloud/p0-gesamt`)
+
+Behoben (FP1 bis FP4, FP11 der Fremdprüfung): Meldet sich ein zweites Konto an, geht aus dem Bestand des ersten nichts mehr unter dem Namen des zweiten hinaus, weder ins Kalender-Abo noch als Push-Termin, KI-Text, Planzusage oder Freigabe. Die KI-Einwilligung gilt je Konto, ein wartender Widerruf trifft nur das Konto, das ihn erteilt hat. Gesundheitsangaben des ersten Kontos sind nicht mehr zu sehen. Aufbau: `docs/architecture.md` §5. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Push am geteilten Gerät: nach dem Abmelden bleibt das Gerät beim ersten Konto angemeldet, dessen Meldungen kommen weiter an, und das zweite Konto kann Push dort nicht einschalten. Beim Abmelden abbestellen? | Betreiber |
+| Ein Fenster, das noch unter dem früheren Konto offen steht, zeigt dessen Gesundheitsangaben bis zum Neuladen. Sofort ausblenden hiesse, eine offene Eingabe zu verwerfen | Betreiber |
+
 ## Stand 22.12., abends — Verschlüsselter Abgleich der Gesundheitsangaben (Zweig `cloud/p0-gesamt`)
 
 Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und kommt von keinem Gerät zurück; geschrieben wird nur, was noch so dasteht wie gelesen; die Geräteuhr entscheidet nur noch, wenn zwei Geräte denselben Eintrag geändert haben. Der letzte Widerruf je Kategorie bleibt nach einer neuen Einwilligung stehen. Aufbau: `docs/architecture.md` §5. Gegen den nachgestellten Server geprüft: **keine Abnahme**.
