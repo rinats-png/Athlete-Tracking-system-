@@ -1,25 +1,26 @@
 {
  "stand": "2026-12-22",
  "hinweis": "Abgleich unserer 96 Tests ohne passende Quelle mit einer unabhängigen Zweitrecherche. Zwei getrennte KI-Lesungen am Original, abschließendes Urteil. Freigegeben oder eingebaut ist damit nichts. Aus der Zweitrecherche (in der Tabelle «Paket») selbst ist nichts übernommen.",
- "beurteilt": 24,
+ "beurteilt": 36,
  "von": 96,
  "zaehlung": {
   "verhaeltnis": {
-   "neue_quelle": 15,
-   "gleiche_quelle": 7,
+   "neue_quelle": 22,
+   "gleiche_quelle": 12,
    "widersprechendes_urteil": 2
   },
   "einstufung_paketquelle": {
-   "nur_methode": 13,
-   "blockiert": 7,
-   "nur_einordnung": 3,
+   "nur_methode": 14,
+   "blockiert": 12,
+   "nur_einordnung": 9,
    "eigene_variante": 1
   },
   "einstufung_gesamt": {
-   "nur_einordnung": 8,
-   "nur_methode": 7,
+   "nur_einordnung": 17,
+   "nur_methode": 9,
    "eigene_variante": 5,
-   "blockiert": 4
+   "blockiert": 4,
+   "direkt": 1
   },
   "geaenderte_urteile": 0,
   "fehler_in_der_zweitrecherche": 4
@@ -413,7 +414,7 @@
    ],
    "einstufung_paketquelle": "nur_methode",
    "blockiert_grund_paketquelle": null,
-   "einstufung_gesamt": "blockiert",
+   "einstufung_gesamt": "nur_methode",
    "blockiert_grund_gesamt": "Die einzige passende Gruppenquelle (unsere: 10.1177/17479541211020452) ist CC BY-NC-ND und nur als Abstract gelesen.",
    "urteil_gruppe_b_bisher": "quelle_gefunden_nicht_ausreichend_geprueft",
    "urteil_gruppe_b_neu": null,
@@ -539,6 +540,502 @@
    ],
    "wir_weiter": "Gegensuche nach Normen und Wiederholbarkeit dokumentiert, ohne Fund.",
    "lesungen_einig": true
+  },
+  {
+   "test": "wall_balls_75",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "HYROX Single Rulebook 2023/24",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 2023,
+     "doi": null,
+     "url": "https://hyrox.com/wp-content/uploads/2024/01/SINGLE_RULEBOOK_EN_23_24.pdf#page=19",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen; Adresse laut Erstlesung tot (404 am 22.12.2026), nicht erneut abgerufen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt",
+     "lizenz_fundstelle": "hyrox.com/terms-of-use, Ziff. 5.4 und 6.1, laut Erstlesung"
+    },
+    {
+     "titel": "Rulebooks | HYROX",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 0,
+     "doi": null,
+     "url": "https://hyrox.com/rulebook/",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt",
+     "lizenz_fundstelle": "hyrox.com/terms-of-use, Ziff. 5.4 und 6.1, laut Erstlesung"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquelle: Nutzungsbedingungen des Veranstalters untersagen die Nutzung in KI-Systemen",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Paketquelle wurde wegen der Nutzungsbedingungen nicht gelesen; ihre Angabe bleibt am Original unbestätigt. Ein Wettkampfziel ist ohnehin keine Norm. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Unsere freie Quelle Brandt u. a. 2025 (10.3389/fphys.2025.1519240, CC BY 4.0, Methoden) nennt für die Frauen ihrer Rennsimulation 75 Wall Balls mit 4 kg, für die Männer 100 mit 6 kg. Damit ist die 75er-Zahl für Frauen ohne Regelwerk zitierbar; die Zielhöhe steht dort nicht.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "burpee_broad_jump_80m",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "HYROX Single Rulebook 2025/26",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://hyrox.com/wp-content/uploads/2025/06/25_26-Singles-Rulebook_en_R1.pdf#page=21",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen; Adresse laut Erstlesung tot (404 am 22.12.2026), nicht erneut abgerufen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt",
+     "lizenz_fundstelle": "hyrox.com/terms-of-use, Ziff. 5.4 und 6.1, laut Erstlesung"
+    },
+    {
+     "titel": "Structural screening and event-aware analysis of official HYROX split data: a retrospective study of top-ranked results",
+     "autoren": "Shi, Zhong, Xu, Lu",
+     "jahr": 2026,
+     "doi": "10.1186/s13102-026-02187-6",
+     "url": "https://link.springer.com/article/10.1186/s13102-026-02187-6",
+     "gelesen": "teilweise (Vorabfassung: Methoden, Ergebnisse, Datenangaben)",
+     "population": "Bestplatzierte Ergebnisse aus offiziellen Ranglistengruppen",
+     "n": "2000 Datensätze, 1909 behalten; Hauptmodell 1121 Datensätze von 682 Kennungen",
+     "kennzahl": "Gesamtzeit, Lauf- und Stationsanteil, Pacing; kein Einzelwert für die Burpee-Station",
+     "protokollvergleich": "Rennen mit Vorbelastung, kein frischer Einzelversuch",
+     "lizenz": "Artikel CC BY 4.0; Quelldaten unter Bedingungen der Ergebnisplattform",
+     "lizenz_fundstelle": "Abschnitte «Open Access» und «Data availability»"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Nur Regelwerk: Nutzungsbedingungen des Veranstalters untersagen die Nutzung in KI-Systemen",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Shi u. a. werten Rennergebnisse aus und weisen keinen Wert für die Burpee-Station aus. Die Autoren geben an, die Plattformbedingungen eingehalten zu haben, verweisen für die Rohdaten aber auf die Plattform; eine übertragbare Erlaubnis ist das nicht. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Brandt u. a. 2025 belegt 4 x 20 m als Station einer Rennsimulation; Alternativtest 3-Minuten-Burpees mit Test-Retest fehlt im Paket.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "sandbag_lunges_100m",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Rulebooks | HYROX",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 0,
+     "doi": null,
+     "url": "https://hyrox.com/rulebook/",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt",
+     "lizenz_fundstelle": "hyrox.com/terms-of-use, Ziff. 5.4 und 6.1, laut Erstlesung"
+    },
+    {
+     "titel": "HYROX Singles Rulebook 2026/27 (Kopie eines Landesablegers)",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 2026,
+     "doi": null,
+     "url": "https://hyroxlatvia.com/wp-content/uploads/2026/09/2627_HYROX_RulebookSingles_EN_15092026-v2.pdf#page=33",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt",
+     "lizenz_fundstelle": "hyrox.com/terms-of-use, Ziff. 5.4 und 6.1, laut Erstlesung"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquelle: Nutzungsbedingungen des Veranstalters untersagen die Nutzung in KI-Systemen; gilt auch für Kopien",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Das Paket nennt nur gesperrte Regelwerke. Ein Regelwerk wäre eine Anforderung, keine Norm. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Brandt u. a. 2025 (CC BY 4.0) belegt 4 x 25 m mit 10 kg (Frauen) und 20 kg (Männer) als Station einer Rennsimulation, also Strecke und zwei der Lasten ohne Regelwerk.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "hyrox_half_sim",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Acute physiological responses and performance determinants in Hyrox© – a new running-focused high intensity functional fitness trend",
+     "autoren": "Brandt, Ebel, Lebahn, Schmidt",
+     "jahr": 2025,
+     "doi": "10.3389/fphys.2025.1519240",
+     "url": "https://doi.org/10.3389/fphys.2025.1519240",
+     "gelesen": "teilweise (Methoden, Ergebnisse; PMC11994925)",
+     "population": "Freizeitsportler mit Rennerfahrung, Deutschland",
+     "n": "11 (8 m, 3 w)",
+     "kennzahl": "Gesamt-, Lauf- und Stationszeiten, HF, Laktat, RPE (Median, IQR)",
+     "protokollvergleich": "Volle Simulation (8 x 1 km, 8 Stationen), nicht das verkürzte 4-Stationen-Format der App",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenzvermerk im PMC-Volltext"
+    },
+    {
+     "titel": "About the race",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 0,
+     "doi": null,
+     "url": "https://hyrox.com/about-race/",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt",
+     "lizenz_fundstelle": "hyrox.com/terms-of-use, Ziff. 5.4 und 6.1, laut Erstlesung"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Nur Veranstalterseite: Nutzungsbedingungen des Veranstalters untersagen die Nutzung in KI-Systemen",
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Volle Simulation mit 11 Personen und gemischten Geschlechtern; nicht auf das App-Format herunterrechenbar. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Unser Stand hält die Sperre der Veranstalterdaten fest.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "gpp_circuit",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "High-Intensity Functional Training (HIFT): Definition and Research Implications for Improved Fitness",
+     "autoren": "Feito, Heinrich, Butcher, Poston",
+     "jahr": 2018,
+     "doi": "10.3390/sports6030076",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162410/",
+     "gelesen": "teilweise",
+     "population": "Übersichtsarbeit",
+     "n": "entfällt",
+     "kennzahl": "keine",
+     "protokollvergleich": "kein Testzirkel",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenzvermerk im PMC-Volltext"
+    },
+    {
+     "titel": "Are Changes in Physical Work Capacity Induced by High-Intensity Functional Training Related to Changes in Associated Physiologic Measures?",
+     "autoren": "Crawford, Drake, Carper, DeBlauw u. a.",
+     "jahr": 2018,
+     "doi": "10.3390/sports6020026",
+     "url": "https://www.mdpi.com/2075-4663/6/2/26",
+     "gelesen": "teilweise (PMC6026831: Ergebnisse, Tab. 1, Anhang)",
+     "population": "untrainierte Erwachsene, USA",
+     "n": "25 gesamt, nachher 19",
+     "kennzahl": "Wiederholungen, Mittel und SD, gemischtgeschlechtlich",
+     "protokollvergleich": "10-min-AMRAP mit Goblet Squats, Burpees und Kalorien-Rudern statt drei Runden auf Zeit",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenzvermerk im PMC-Volltext"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Keine Arbeit prüft den App-Zirkel; Crawford hat unter 30 Personen, gemischte Geschlechter und eine andere Aufgabe, dazu verschiedene Ausgangswerte in Tab. 1 und Text. Der von der Erstlesung gemeldete Paketfehler zu url2 entfällt: Das Paket gibt die zweite Adresse nicht als dieselbe Arbeit aus. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Fight Gone Bad und 12-min-AMRAP mit Test-Retest-Angaben fehlen im Paket.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "cindy_20min_amrap",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Do physiological measures predict selected CrossFit® benchmark performance?",
+     "autoren": "Butcher, Neyedly, Horvey, Benko",
+     "jahr": 2015,
+     "doi": "10.2147/OAJSM.S88265",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4527742/",
+     "gelesen": "teilweise (Methoden, Ergebnisse)",
+     "population": "CrossFit-Athleten mit Wettkampferfahrung, Kanada",
+     "n": "14 (10 m, 4 w)",
+     "kennzahl": "Gesamtwiederholungen, gemischtgeschlechtlich",
+     "protokollvergleich": "Ablauf und Zählung wie App; Klimmzugart für Cindy nicht eigens geregelt",
+     "lizenz": "CC BY-NC 3.0",
+     "lizenz_fundstelle": "Lizenzvermerk im PMC-Volltext"
+    },
+    {
+     "titel": "The Cindy Workout",
+     "autoren": "CrossFit",
+     "jahr": 0,
+     "doi": null,
+     "url": "https://www.crossfit.com/cindy",
+     "gelesen": "teilweise",
+     "population": "keine Stichprobe",
+     "n": "entfällt",
+     "kennzahl": "Richtwerte in Runden ohne Datengrundlage",
+     "protokollvergleich": "Grundablauf wie App",
+     "lizenz": "alle Rechte vorbehalten",
+     "lizenz_fundstelle": "Fusszeile der Seite, laut Zweitlesung"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquellen: CC BY-NC bzw. alle Rechte vorbehalten",
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Der Ablauf ist belegt, Werte sind nicht übernehmbar: Butcher ist nichtkommerziell lizenziert und mit 14 Personen zu klein, die Niveaustufen der Anbieterseite haben keine Daten. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Drei weitere Quellen, darunter Maté-Muñoz u. a. 2017 (CC BY 4.0, n = 34) mit dokumentierten Protokollabweichungen.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "assault_bike_10min_cal",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "The Anaerobic Power Assessment in CrossFit® Athletes: An Agreement Study",
+     "autoren": "Ponce-García, Benítez-Porres, García-Romero, Castillo-Domínguez u. a.",
+     "jahr": 2021,
+     "doi": "10.3390/ijerph18168878",
+     "url": "https://www.mdpi.com/1660-4601/18/16/8878",
+     "gelesen": "teilweise (PMC8392654: Methoden)",
+     "population": "CrossFit-Sportler, Spanien",
+     "n": "19",
+     "kennzahl": "Leistung in Watt, Ermüdungsindex",
+     "protokollvergleich": "30 s maximal statt 10 min Kalorien",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenzvermerk im PMC-Volltext"
+    },
+    {
+     "titel": "Comparison of air bikes and their effect on selected physiological parameters",
+     "autoren": "Schlegel, Křehký, Taufmann",
+     "jahr": 2021,
+     "doi": "10.32725/sk.2021.005",
+     "url": "https://sk.pf.jcu.cz/doi/10.32725/sk.2021.005.pdf",
+     "gelesen": "teilweise (PDF: Protokoll, Tab. 1–2)",
+     "population": "aktive Männer, Tschechien",
+     "n": "10",
+     "kennzahl": "Kalorien und Meter je Gerät, Mittel und SD",
+     "protokollvergleich": "10 min maximal wie App, aber als mittlerer Teil eines dreiteiligen Protokolls nach 6 min bei mässiger Intensität",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Artikelseite, laut beiden Lesungen"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die neue Quelle misst einen 30-s-Sprint. Schlegel u. a. ist bei uns geführt und hat Kalorienwerte über 10 min, aber nur 10 Männer. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Gegensuche ohne weitere Treffer. Ergänzbar: Der 10-min-Teil folgte bei Schlegel auf einen 6-min-Teil, war also nicht frisch.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "ski_erg_1000m",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Concept2 Logbook, SkiErg 1000 m, 2025 (beide Adressen)",
+     "autoren": "Concept2",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://log.concept2.com/rankings/2025/skierg/1000?gender=F",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt: kommerzielle Nutzung nur mit Zustimmung",
+     "lizenz_fundstelle": "log.concept2.com/terms, laut Erstlesung"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund": "Paketquelle: Nutzungsbedingungen der Concept2-Rangliste (kein freies Nutzungsrecht)",
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Einzige Paketquelle ist die gesperrte Rangliste. Verwertbar bleibt allein unsere Verlässlichkeitsarbeit mit 10 Personen. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "10.3389/fspor.2025.1631229 (CC BY 4.0) zur Test-Retest-Güte.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "rope_skipping_3min",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "IJRU Rule Book, Competition Manual, Version 1.1.0",
+     "autoren": "International Jump Rope Union",
+     "jahr": 0,
+     "doi": null,
+     "url": "https://archive.ijru.sport/ijru/rule-books/1.1.0/%5B1.1.0%5D%20IJRU%20Rule%20Book%20-%20Competition%20Manual.pdf#page=10",
+     "gelesen": "teilweise (Abschnitt 4.3)",
+     "population": "Wettkampfregel",
+     "n": "entfällt",
+     "kennzahl": "Anforderung: 1 x 180 s",
+     "protokollvergleich": "Dauer wie App; Zählweise nicht in diesem Band",
+     "lizenz": "ungeklärt",
+     "lizenz_fundstelle": "kein Lizenzvermerk im PDF gefunden"
+    },
+    {
+     "titel": "Criterion-related Validity of a Cadence Rope Skipping Test for Estimating VO2peak in Adolescents",
+     "autoren": "Hui, Gao",
+     "jahr": 2019,
+     "doi": "10.1249/01.mss.0000562935.56484.c9",
+     "url": "https://research.cuhk.edu.hk/en/publications/criterion-related-validity-of-a-cadence-rope-skipping-test-for-es-2/",
+     "gelesen": "abstract (über OpenAlex)",
+     "population": "Sekundarschüler, 13,8 ± 1,1 J.",
+     "n": "58 (38 m, 20 w)",
+     "kennzahl": "VO2peak-Schätzung aus der Herzfrequenz",
+     "protokollvergleich": "3 min in festem Takt statt maximaler Sprungzahl",
+     "lizenz": "ungeklärt",
+     "lizenz_fundstelle": "OpenAlex: closed"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "IJRU belegt nur, dass 180 s Einzelspringen eine Wettkampfdisziplin ist. Der Tagungsbeitrag misst mit festem Takt etwas anderes. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Drei gelesene Quellen mit Gruppenwerten samt Begründung, warum sie nicht passen.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "row_2000m",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Anthropometric Characteristics Associated with 2000 m Rowing Ergometer Performance in Adolescent Athletes",
+     "autoren": "Suszter, Ihász, Alföldi, Barthalos",
+     "jahr": 2026,
+     "doi": "10.3390/physiologia6010015",
+     "url": "https://doi.org/10.3390/physiologia6010015",
+     "gelesen": "voll (gespeicherter Volltext aus der früheren Lesung; Verlagsseite heute gesperrt)",
+     "population": "Nachwuchsruderer 14–16 J., nationale Spitze ihrer Altersgruppe, Regatta Bled",
+     "n": "65 m, 61 w",
+     "kennzahl": "mittlere Leistung in Watt, Mittel und SD; keine Zeiten",
+     "protokollvergleich": "Concept2 D, maximal 2000 m wie App; Dämpfer, Drag Factor und Aufwärmen nicht genannt. App misst Zeit und berechnet Watt daraus.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Fussvermerk im Artikel, S. 1"
+    },
+    {
+     "titel": "Concept2 Logbook, RowErg 2000 m, 2026",
+     "autoren": "Concept2",
+     "jahr": 2026,
+     "doi": null,
+     "url": "https://log.concept2.com/rankings/2026/rower/2000?rower=rower&status=verified",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt: kommerzielle Nutzung nur mit Zustimmung",
+     "lizenz_fundstelle": "log.concept2.com/terms, laut Erstlesung"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "direkt",
+   "blockiert_grund": "Nur Rangliste: Nutzungsbedingungen der Concept2-Rangliste (kein freies Nutzungsrecht)",
+   "urteil_gruppe_b_bisher": "fremdvergleich_nutzbar",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Studie ist bei uns schon als «passt nicht» geführt und speist keine CSV: Zeiten stammen aus 10.3390/ijerph19138115, Watt aus der Schwesterarbeit 10.3390/jfmk11010039 (gleiche Regatta und Ethiknummer, andere Alters- und Länderzusammensetzung). Länderzahl und p-Wert allein tragen keine Abwertung; tragend ist, dass Tab. 1 nicht zu Tab. 2 und 3 passt (siehe pruefung). «fremdvergleich_nutzbar» bleibt, gestützt auf unsere Quellen und nicht auf diese Studie.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zeit- und Wattkohorten getrennt geführt, mit Auflagen; Unstimmigkeiten der Physiologia-Tabellen, die das Paket nicht erwähnt. Beiden fehlen freie Werte für Freizeitsportler und Masters.",
+   "lesungen_einig": false,
+   "pruefung": {
+    "gleiche_quelle_wie_csv": "nein. row_2000m__hu_zeit.csv = 10.3390/ijerph19138115; row_2000m__regatta_watt.csv = 10.3390/jfmk11010039 (JM 16–18, AM >18). Überschneidung mit der Physiologia-Stichprobe möglich, nicht belegt; keine der Stichproben kann ganz in der anderen enthalten sein (Deutschland 11 gegen 9, Portugal 18 gegen 1, Kroatien 19 gegen 47).",
+    "watt_gegen_zeit": "Einzelne Zeit in Watt umrechnen ist zulässig (eigene Berechnung, so ausweisen) und nur gegen Watt-Kohorten zu halten. Gruppenmittel in Watt nicht in eine mittlere Zeit zurückrechnen, weil der Zusammenhang nicht linear ist. Zeit zuerst gegen die Zeitkohorte vergleichen.",
+    "laenderzahl": "Methodenteil nennt zehn, Abstract acht; aufgelistet sind acht, und deren Fallzahlen ergeben 126. Schreibfehler ohne Einfluss auf die Werte.",
+    "p_wert": "Gedruckt p = 0,015 für 327,10 ± 48,65 (65) gegen 219,63 ± 30,96 (61); nachgerechnet t ≈ 14,7, also p weit unter 0,001. Der p-Wert ist falsch, die Richtung nicht; Mittel und SD widerlegt das allein nicht.",
+    "tragend": "Eigene Nachrechnung aus Tab. 2/3: Männer Mittel 327,3 W (passt), SD 22,9 statt 48,6; Frauen Mittel 227,3 statt 219,6 W, SD 21,0 statt 31,0. F aus den Nationenwerten 5,4 und 10,9 statt beide Male 2,09. Welche Tabelle stimmt, ist offen; nicht reparieren.",
+    "schwesterarbeit": "jfmk11010039: Männergesamtmittel aus JM und AM nachgerechnet 359,45 W = gedruckt; CSV-Werte stimmen mit Tab. 2 überein. Kein Anlass zur Sperre."
+   }
+  },
+  {
+   "test": "row_1000m",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Concept2 Logbook, RowErg 1000 m, 2026",
+     "autoren": "Concept2",
+     "jahr": 2026,
+     "doi": null,
+     "url": "https://log.concept2.com/rankings/2026/rower/1000",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt: kommerzielle Nutzung nur mit Zustimmung",
+     "lizenz_fundstelle": "log.concept2.com/terms, laut Erstlesung"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Paketquelle: Nutzungsbedingungen der Concept2-Rangliste (kein freies Nutzungsrecht)",
+   "urteil_gruppe_b_bisher": "quelle_gefunden_nicht_ausreichend_geprueft",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Einzige Paketquelle ist die gesperrte Rangliste. Unsere freien Studien haben je Gruppe unter 30 Personen, die grössere (n = 48) liegt nur als Abstract vor. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Vier Studien, die das Paket nicht nennt.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "row_500m",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Rowing: Reliability of power output during rowing changes with ergometer type and race distance",
+     "autoren": "Soper, Hume",
+     "jahr": 2004,
+     "doi": "10.1080/14763140408522843",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15552583/",
+     "gelesen": "abstract",
+     "population": "Ruderer nationalen Niveaus",
+     "n": "15",
+     "kennzahl": "Standardmessfehler in Prozent, keine Gruppenzeiten im Abstract",
+     "protokollvergleich": "500 m auf Concept II, aber fünf Wiederholungen",
+     "lizenz": "Verlag, keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref und OpenAlex, laut Zweitlesung"
+    },
+    {
+     "titel": "Concept2 Logbook, RowErg 500 m, 2025",
+     "autoren": "Concept2",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://log.concept2.com/rankings/2025/rower/500?page=101&rower=rower",
+     "gelesen": "nicht gelesen, Nutzungsbedingungen",
+     "population": "nicht geprüft",
+     "n": "nicht geprüft",
+     "kennzahl": "nicht geprüft",
+     "protokollvergleich": "nicht geprüft",
+     "lizenz": "gesperrt: kommerzielle Nutzung nur mit Zustimmung",
+     "lizenz_fundstelle": "log.concept2.com/terms, laut Erstlesung"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "blockiert",
+   "blockiert_grund": "Paket: nur die Rangliste gesperrt (Nutzungsbedingungen der Concept2-Rangliste (kein freies Nutzungsrecht)). Gesamt: unsere passende Studie ist CC BY-NC-ND bzw. CC BY-NC",
+   "urteil_gruppe_b_bisher": "nutzungsstatus_ungeklaert",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Soper und Hume liefern Messfehler statt Vergleichswerte und sind bei uns geführt; die Rangliste ist gesperrt. Urteil unverändert.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Podstawski u. a. (10.5604/20831862.1133936, n = 196, nichtkommerziell, nur Fundstelle) fehlt im Paket.",
+   "lesungen_einig": false
   },
   {
    "test": "critical_speed_run",
