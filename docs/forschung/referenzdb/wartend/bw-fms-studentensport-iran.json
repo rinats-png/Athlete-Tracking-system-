@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "datensatz": "bw-fms-studentensport-iran",
+ "art": "publiziert",
+ "zuschreibung": "Asgari u. a. (2024), Scientific Reports, doi 10.1038/s41598-024-64518-2. Gruppenwerte aus den Tabellen übernommen. Lizenz: https://creativecommons.org/licenses/by/4.0/",
+ "lizenz": "CC-BY-4.0",
+ "auswahl": "Verglichen wird mit Teilnehmerinnen einer nationalen Universitäts-Olympiade in Iran.",
+ "plan": "PLAN-BEWEGUNG.md, Abschnitt Gleichgewicht",
+ "ausschluesse": [{"grund": "Männer, Personenzahl widersprüchlich (347 oder 352)", "anzahl": null}],
+ "gruppen": [
+  {"test": "fms_total", "beobachtungswert": true, "passung": "variante", "bedingungen": ["Sieben Aufgaben, je 0 bis 3 Punkte, zusammen höchstens 21; Schmerz zählt 0.", "Höchstens drei Versuche, bester zählt; 5 Minuten Aufwärmen; geschulte Bewertende."], "kennzahl": "Gesamtwert", "einheit": "Punkte", "besser": "hoch", "geschlecht": "w", "alter_von": null, "alter_bis": null, "merkmale": {"niveau": "Studentensport", "land": "Iran", "alter_mittel_sd": "22.22 ± 3.37"}, "n": 280, "n_art": "personen", "p5": null, "p10": null, "p25": null, "p50": 17, "p75": null, "p90": null, "p95": null, "mittel": null, "sd": null, "fundstelle": "Tab. 1; n im Abstract", "lesestand": "zwei", "publiziert_zeigen": "keine", "zurueck_grund": "Beobachtungswert: Vergleich mit anderen nicht freigegeben"}
+ ]
+}

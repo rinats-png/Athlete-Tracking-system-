@@ -63,3 +63,13 @@ wird nichts gezeigt (Taekwondo: nur die 33 Regionalen ab 18; Tennis: Mädchen ab
 Norwegen: ein Wert je Person wie geliefert, Altersstufen wie im Artikel (20–29 bis 60–64), Quantile Typ 7. Die gedruckten Quartile folgen Typ 6 und weichen deshalb leicht ab.
 Basketball Portugal: nur die Altersstufen ab 30 Personen, davon nur Median, Mittel und Streuung. Beide zeigen nichts, bis die App den Nullpunkt festlegt. Werte mit verschiedenem Nullpunkt
 werden nicht ineinander umgerechnet.
+
+## Gleichgewicht (22.12.2026, nach beiden Lesungen festgelegt, alle Werte bekannt)
+
+Abgelegt wird nur, wo die Quelle einen Median und eine widerspruchsfreie Personenzahl von mindestens 30 je Gruppe druckt. Reine Mittelwerte bleiben im Verzeichnis und werden nicht in Mediane
+oder Perzentile umgerechnet. Alles liegt unter `wartend/`, weil es Beobachtungswerte sind.
+
+Oberkörper-Y-Balance Ruhrgebiet: rechter und linker Arm stehen als eigene Gruppen da, es sind dieselben Personen. Der Median ist geglättet, Mittel und Streuung nicht.
+
+Keine brauchbare Quelle fand sich für den Star Excursion Balance Test im Ablauf der App, den Storchenstand, den Stabilitätsindex und den Gelenksinn von Knie und Schulter. Nach
+Copenhagen-Halten, einbeiniger Beinbeuger-Brücke (`single_leg_hamstring_bridge`), Adduktorenkraft, Ausfallschritten auf Zeit, Wandsitz und Pistol Squat wurde nur kurz gesucht; der Leerbefund belegt dort wenig.

@@ -4376,6 +4376,877 @@
    ],
    "werte": [],
    "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-y-balance-studierende",
+   "titel": "Y-Balance aktive Studierende",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3389/fphys.2026.1861322",
+   "doi": "10.3389/fphys.2026.1861322",
+   "url": "https://doi.org/10.3389/fphys.2026.1861322",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC13642706.xml",
+     "url": "https://europepmc.org/article/PMC/PMC13642706",
+     "bytes": 137739,
+     "sha256": "a429e2ece56f6ceb7c6450fde8ff31653f358a902df5b107a2d83b6e7ac26c3e"
+    }
+   ],
+   "zeilen": null,
+   "personen": 263,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "131 Frauen und 132 Männer, nur Mittel und Streuung (90,2 und 91,0 % Beinlänge). Die Streuung von rund 2 Prozentpunkten ist für diesen Test auffallend klein und nicht erklärt.",
+   "tests": [
+    "y_balance_composite"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-y-balance-american-football",
+   "titel": "Y-Balance College American Football",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/sports8030027",
+   "doi": "10.3390/sports8030027",
+   "url": "https://doi.org/10.3390/sports8030027",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC7183065.xml",
+     "url": "https://europepmc.org/article/PMC/PMC7183065",
+     "bytes": 92047,
+     "sha256": "e53f4deb4f0e48a19d04f2cb24efdd91772447990504bd9475b0d3869dd5d3c6"
+    }
+   ],
+   "zeilen": null,
+   "personen": 59,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "59 Männer, nur Mittel und Streuung (Mittel beider Beine 98,3, SD 8,9 % Beinlänge), kein Median.",
+   "tests": [
+    "y_balance_composite"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-y-balance-nachwuchsfussball-koeln",
+   "titel": "Y-Balance Nachwuchsfussball",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/jfmk7020041",
+   "doi": "10.3390/jfmk7020041",
+   "url": "https://doi.org/10.3390/jfmk7020041",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC9225006.xml",
+     "url": "https://europepmc.org/article/PMC/PMC9225006",
+     "bytes": 119127,
+     "sha256": "d45c5682f82350b6bf2340a8f7a58165b4c5889af3eadafed5172f6609f02f07"
+    }
+   ],
+   "zeilen": null,
+   "personen": 146,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "146 Spieler, 11 bis 19 Jahre nur zusammen ausgewertet; einzelne Altersgruppen liegen unter 30.",
+   "tests": [
+    "y_balance_composite"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-sebt-amateurfussball",
+   "titel": "Star Excursion Balance Test Amateurfussball",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/sports11070129",
+   "doi": "10.3390/sports11070129",
+   "url": "https://doi.org/10.3390/sports11070129",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC10383250.xml",
+     "url": "https://europepmc.org/article/PMC/PMC10383250",
+     "bytes": 125274,
+     "sha256": "1c7409b4ac92414cc13c4c95e68f8646808c993899ca3770767780711ce15269"
+    }
+   ],
+   "zeilen": null,
+   "personen": 42,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "42 Männer, drei Richtungen und eine andere Messung der Beinlänge als in der App.",
+   "tests": [
+    "sebt_composite_pct"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-flamingo-kampanien",
+   "titel": "Flamingo Schulkinder Kampanien",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/ijerph19127412",
+   "doi": "10.3390/ijerph19127412",
+   "url": "https://doi.org/10.3390/ijerph19127412",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC9223406.xml",
+     "url": "https://europepmc.org/article/PMC/PMC9223406",
+     "bytes": 179839,
+     "sha256": "6b3bbbb0b9c2b89bb486e9ea8e00db6d6c064370acb92e626dfe5583179e233d"
+    }
+   ],
+   "zeilen": null,
+   "personen": 565,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "353 Jungen und 212 Mädchen, im Mittel knapp 12 Jahre. Innerer Widerspruch: Die Untergruppen ergeben gewichtet 12,5 und 14,9 Stürze, gedruckt sind 11,9 und 12,9. Personenzahlen je Lebensjahr fehlen.",
+   "tests": [
+    "flamingo_falls"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-flamingo-ecuador",
+   "titel": "Flamingo Jugendliche Ecuador",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1186/1471-2431-14-106",
+   "doi": "10.1186/1471-2431-14-106",
+   "url": "https://doi.org/10.1186/1471-2431-14-106",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-2.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC3997748.xml",
+     "url": "https://europepmc.org/article/PMC/PMC3997748",
+     "bytes": 168595,
+     "sha256": "3719eaa92b4455ff6343111523612478001dcbcdb017d017c53856a622c3c7ae"
+    }
+   ],
+   "zeilen": null,
+   "personen": 607,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "322 Jungen und 285 Mädchen, andere Zählweise als in der App.",
+   "tests": [
+    "flamingo_falls"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-flamingo-litauen",
+   "titel": "Flamingo Schulkinder Litauen",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3389/fphys.2018.01797",
+   "doi": "10.3389/fphys.2018.01797",
+   "url": "https://doi.org/10.3389/fphys.2018.01797",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC6297359.xml",
+     "url": "https://europepmc.org/article/PMC/PMC6297359",
+     "bytes": 153730,
+     "sha256": "8c0f702e4981a5b8a4531c2dd33c49f2915399d1454d3ce438d6625062eb829e"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Sehr grosse Stichprobe, Werte aber nur je Fünftel der Ausdauerleistung, nicht je Alter und Geschlecht insgesamt.",
+   "tests": [
+    "flamingo_falls"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-flamingo-zwillinge-madeira",
+   "titel": "Flamingo Zwillingskinder Madeira",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1249/MSS.0000000000003496",
+   "doi": "10.1249/MSS.0000000000003496",
+   "url": "https://doi.org/10.1249/MSS.0000000000003496",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC12376799.xml",
+     "url": "https://europepmc.org/article/PMC/PMC12376799",
+     "bytes": 88949,
+     "sha256": "d5d265fc73cef5a9235b0cfcde32814ffccb8204193c94c2d917f79f14775097"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Zwillinge sind keine unabhängigen Personen, alle Alter zusammen ausgewertet.",
+   "tests": [
+    "flamingo_falls"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-flamingo-slowenien",
+   "titel": "Flamingo Schulkinder Slowenien",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3389/fpsyg.2022.796838",
+   "doi": "10.3389/fpsyg.2022.796838",
+   "url": "https://doi.org/10.3389/fpsyg.2022.796838",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC8860831.xml",
+     "url": "https://europepmc.org/article/PMC/PMC8860831",
+     "bytes": 244944,
+     "sha256": "14b74160f8cb1caa109d792a5ee60b15edfdaa39a41bb2b2a5f0577b52a3bbbe"
+    }
+   ],
+   "zeilen": null,
+   "personen": 231,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Einheit des Werts widersprüchlich angegeben.",
+   "tests": [
+    "flamingo_falls"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-flamingo-kinder-fitness",
+   "titel": "Flamingo Kinder, Motorik und Selbstbild",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/children12101412",
+   "doi": "10.3390/children12101412",
+   "url": "https://doi.org/10.3390/children12101412",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC12564408.xml",
+     "url": "https://europepmc.org/article/PMC/PMC12564408",
+     "bytes": 150629,
+     "sha256": "2ab26cc26130a898dd981573ae76cacf4c7ae129333bcae8457b8011005ea0c5"
+    }
+   ],
+   "zeilen": null,
+   "personen": 103,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "42 Jungen und 61 Mädchen, nur Mittel und Streuung.",
+   "tests": [
+    "flamingo_falls"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-gleichgewicht-sportstudierende-galati",
+   "titel": "Flamingo und Storchenstand Sportstudierende",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/ijerph19137672",
+   "doi": "10.3390/ijerph19137672",
+   "url": "https://doi.org/10.3390/ijerph19137672",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC9265780.xml",
+     "url": "https://europepmc.org/article/PMC/PMC9265780",
+     "bytes": 209739,
+     "sha256": "92201089d04b40ea213b0ca5631dcb7b39ebbfde4a287c014470ef9a71931a54"
+    }
+   ],
+   "zeilen": null,
+   "personen": 157,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Gruppengrössen im Artikel widersprüchlich. Der Storchenstand passte sonst zum Ablauf der App.",
+   "tests": [
+    "flamingo_falls",
+    "stork_balance_s"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-fms-polizei-australien",
+   "titel": "Functional Movement Screen Polizei Australien",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1186/s12891-016-1146-0",
+   "doi": "10.1186/s12891-016-1146-0",
+   "url": "https://doi.org/10.1186/s12891-016-1146-0",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC4950801.xml",
+     "url": "https://europepmc.org/article/PMC/PMC4950801",
+     "bytes": 71166,
+     "sha256": "24eb36d70087a2e75957190c71cffc4b801afcbb690c494dab6d53bd8607836f"
+    }
+   ],
+   "zeilen": null,
+   "personen": 1512,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "1155 Männer und 357 Frauen, nur Mittel und Streuung (14,84 und 15,24 Punkte), kein Median, keine Altersgruppen. Rekruten und Beamte unterscheiden sich.",
+   "tests": [
+    "fms_total"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-fms-studentensport-iran",
+   "titel": "Functional Movement Screen Studentensport Iran",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1038/s41598-024-64518-2",
+   "doi": "10.1038/s41598-024-64518-2",
+   "url": "https://doi.org/10.1038/s41598-024-64518-2",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC11176160.xml",
+     "url": "https://europepmc.org/article/PMC/PMC11176160",
+     "bytes": 95743,
+     "sha256": "a0b8dd1050d3935f68a5fa57e6cd7c995b79b5e0bef624d90a69616368c7c3e4"
+    }
+   ],
+   "zeilen": null,
+   "personen": 627,
+   "messungen_verwertbar": null,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "280 Frauen (Median 17). Die Männer fehlen, weil der Artikel ihre Zahl einmal mit 347, einmal mit 352 angibt. Zweimal gelesen, Median unter wartend/. Beobachtungswert: keine Anzeige, bis der Betreiber über den Vergleich entscheidet.",
+   "tests": [
+    "fms_total"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-fms-kinder-10-12",
+   "titel": "Functional Movement Screen Kinder 10 bis 12 Jahre",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/children8030184",
+   "doi": "10.3390/children8030184",
+   "url": "https://doi.org/10.3390/children8030184",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC7998576.xml",
+     "url": "https://europepmc.org/article/PMC/PMC7998576",
+     "bytes": 115043,
+     "sha256": "4bbc3bb4971e99be80a32e77489d270b77108059229610496adfdd9f502df952"
+    }
+   ],
+   "zeilen": null,
+   "personen": 94,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "53 Jungen und 41 Mädchen. Widersprüche im Artikel: Die gedruckte Streuung des Alters ist bei dieser Altersspanne nicht möglich, die Gewichtsgruppen ergeben 93 statt 94 Kinder.",
+   "tests": [
+    "fms_total"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-fms-jugendliche-irland",
+   "titel": "Functional Movement Screen Jugendliche Irland",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1177/00315125221137182",
+   "doi": "10.1177/00315125221137182",
+   "url": "https://doi.org/10.1177/00315125221137182",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC10014897.xml",
+     "url": "https://europepmc.org/article/PMC/PMC10014897",
+     "bytes": 188058,
+     "sha256": "71a8e75b5d45c96418ec8acbbe3c495983de1f32e1f3b3f4258588d459b952df"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Gesamtwert nur je Schule; je Geschlecht insgesamt nur als Anteil des Höchstwerts. Die Schulmittel ergeben einen anderen Gesamtwert als gedruckt.",
+   "tests": [
+    "fms_total"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-fms-studierende-fitness",
+   "titel": "Functional Movement Screen Studierende",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3389/fpubh.2026.1776073",
+   "doi": "10.3389/fpubh.2026.1776073",
+   "url": "https://doi.org/10.3389/fpubh.2026.1776073",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC13137945.xml",
+     "url": "https://europepmc.org/article/PMC/PMC13137945",
+     "bytes": 227690,
+     "sha256": "912bddd7e8dcc33a1bdd854c0e0f54a6c9f8689634edb960f66c89246381f42d"
+    }
+   ],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "Nur Mittel und Streuung; Personenzahl je Geschlecht und Ablauf bei der ersten Lesung nicht geklärt.",
+   "tests": [
+    "fms_total"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-fms-eishockey-polen",
+   "titel": "Functional Movement Screen Eishockey Polen",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.5114/jhk/161548",
+   "doi": "10.5114/jhk/161548",
+   "url": "https://doi.org/10.5114/jhk/161548",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC10203833.xml",
+     "url": "https://europepmc.org/article/PMC/PMC10203833",
+     "bytes": 108406,
+     "sha256": "7d13f80f2aa6828dd8375aa625e232aa4888ec03c3afebea3f636971ef7d8a3c"
+    }
+   ],
+   "zeilen": null,
+   "personen": 86,
+   "messungen_verwertbar": null,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "86 Profispieler, 18 bis 38 Jahre. Zweimal gelesen, Median unter wartend/. Beobachtungswert: keine Anzeige, bis der Betreiber über den Vergleich entscheidet.",
+   "tests": [
+    "fms_total"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-fms-sportstudentinnen-polen",
+   "titel": "Functional Movement Screen Sportstudentinnen Polen",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.3390/ijerph18168872",
+   "doi": "10.3390/ijerph18168872",
+   "url": "https://doi.org/10.3390/ijerph18168872",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC8394023.xml",
+     "url": "https://europepmc.org/article/PMC/PMC8394023",
+     "bytes": 102104,
+     "sha256": "4b0d70af34d5b5fa051bb3e27b41cb4088e3d99eeafdee4835293f31729c34e7"
+    }
+   ],
+   "zeilen": null,
+   "personen": 101,
+   "messungen_verwertbar": null,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "101 Frauen. Mehrere p-Werte im Artikel widersprechen sich, der Gesamtwert ist davon nicht betroffen. Zweimal gelesen, Median unter wartend/. Beobachtungswert: keine Anzeige, bis der Betreiber über den Vergleich entscheidet.",
+   "tests": [
+    "fms_total"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-oberkoerper-y-balance-ruhrgebiet",
+   "titel": "Oberkörper-Y-Balance Jugendliche Ruhrgebiet",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1371/journal.pone.0253144",
+   "doi": "10.1371/journal.pone.0253144",
+   "url": "https://doi.org/10.1371/journal.pone.0253144",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC8213051.xml",
+     "url": "https://europepmc.org/article/PMC/PMC8213051",
+     "bytes": 134911,
+     "sha256": "2ccdb394d43179e9781c8986f368368e4467cacd860b076321694bba6eeae083"
+    }
+   ],
+   "zeilen": null,
+   "personen": 665,
+   "messungen_verwertbar": null,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "665 Jugendliche, 10 bis 17 Jahre, in Altersstufen. Jungen von 10 bis 11 fehlen (21 Personen). Die gedruckten Perzentile sind geglättet; übernommen ist nur der Median. Schuhe und Fussabstand nennt die Quelle nicht. Zweimal gelesen, Median unter wartend/. Beobachtungswert: keine Anzeige, bis der Betreiber über den Vergleich entscheidet.",
+   "tests": [
+    "uq_y_balance_pct"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-oberkoerper-y-balance-suedindien",
+   "titel": "Oberkörper-Y-Balance Erwachsene Südindien",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1371/journal.pone.0335443",
+   "doi": "10.1371/journal.pone.0335443",
+   "url": "https://doi.org/10.1371/journal.pone.0335443",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC12558448.xml",
+     "url": "https://europepmc.org/article/PMC/PMC12558448",
+     "bytes": 100183,
+     "sha256": "e92b343e53ad14f78de19935cb74f682bfad099fb5c90d5b8716dc24e1202510"
+    }
+   ],
+   "zeilen": null,
+   "personen": 190,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "95 Männer und 95 Frauen. Gewertet ist das Mittel aus drei Versuchen. Die Zahlen widersprechen sich: Die Spannen heissen einmal Quartile, einmal Konfidenzintervall, und mehrere Werte liegen ausserhalb ihrer Spanne.",
+   "tests": [
+    "uq_y_balance_pct"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_doppelt"
+  },
+  {
+   "id": "bw-gelenksinn-knie-referenz",
+   "titel": "Gelenksinn Knie, Erwachsene",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1186/s43019-023-00199-x",
+   "doi": "10.1186/s43019-023-00199-x",
+   "url": "https://doi.org/10.1186/s43019-023-00199-x",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC10680216.xml",
+     "url": "https://europepmc.org/article/PMC/PMC10680216",
+     "bytes": 82805,
+     "sha256": "f722de0f82f61900d726472686d2018ceaa778f9e25fe7f18551a0761c8cedd1"
+    }
+   ],
+   "zeilen": null,
+   "personen": 84,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "84 Personen, Zahl je Geschlecht nicht genannt.",
+   "tests": [
+    "jps_knee_deg"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-gelenksinn-knie-reliabilitaet",
+   "titel": "Gelenksinn Knie, Zuverlässigkeit",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1038/s41598-022-26932-2",
+   "doi": "10.1038/s41598-022-26932-2",
+   "url": "https://doi.org/10.1038/s41598-022-26932-2",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC9813362.xml",
+     "url": "https://europepmc.org/article/PMC/PMC9813362",
+     "bytes": 106916,
+     "sha256": "86daf430e6544b56cf7db1c457cede1a3f17f96dee2e48f0b5d4df754ce9c53d"
+    }
+   ],
+   "zeilen": null,
+   "personen": 20,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "10 Männer und 10 Frauen, unter der Mindestzahl.",
+   "tests": [
+    "jps_knee_deg"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-gelenksinn-schulter-geschlecht",
+   "titel": "Gelenksinn Schulter, Männer und Frauen",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1186/s12891-015-0731-y",
+   "doi": "10.1186/s12891-015-0731-y",
+   "url": "https://doi.org/10.1186/s12891-015-0731-y",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC4589903.xml",
+     "url": "https://europepmc.org/article/PMC/PMC4589903",
+     "bytes": 80750,
+     "sha256": "451f9cf9d9a46e66d23e51c96ba4b2d9326bf146172a733f7c9a15eed8dd1f0f"
+    }
+   ],
+   "zeilen": null,
+   "personen": 28,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "14 Männer und 14 Frauen, unter der Mindestzahl.",
+   "tests": [
+    "shoulder_jps_deg"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-stabilitaetsindex-biodex",
+   "titel": "Stabilitätsindex Biodex",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "publikation",
+   "quelle": "https://doi.org/10.1155/2013/850424",
+   "doi": "10.1155/2013/850424",
+   "url": "https://doi.org/10.1155/2013/850424",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Lizenzvermerk <permissions> im Volltext-XML",
+   "lizenz_urteil": "frei",
+   "dateien": [
+    {
+     "name": "PMC3581282.xml",
+     "url": "https://europepmc.org/article/PMC/PMC3581282",
+     "bytes": 59590,
+     "sha256": "3e3bd3d26f51e6c3bfc06a726aa79dacd05feba666585bd02f86e35ca40f2e32"
+    }
+   ],
+   "zeilen": null,
+   "personen": 40,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "25 Männer und 15 Frauen, unter der Mindestzahl.",
+   "tests": [
+    "stability_index"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-adduktoren-college-fussball",
+   "titel": "Adduktorenkraft College-Fussball",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "datensatz",
+   "quelle": "https://doi.org/10.17632/5dmw3nj8nb.1",
+   "doi": "10.17632/5dmw3nj8nb.1",
+   "url": "https://doi.org/10.17632/5dmw3nj8nb.1",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC-BY-4.0",
+   "lizenz_fundstelle": "Angabe auf der Archivseite",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": 54,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "54 Spieler; Messart, Einheit und Kodierung des Geschlechts sind nicht erklärt. Geprüft in der Sitzung Leistungsdaten.",
+   "tests": [
+    "eccentric_adductor_strength"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-adduktoren-simuliert",
+   "titel": "Adduktorenkraft, Roh- und Simulationsdaten",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "datensatz",
+   "quelle": "https://doi.org/10.5281/zenodo.15205417",
+   "doi": "10.5281/zenodo.15205417",
+   "url": "https://doi.org/10.5281/zenodo.15205417",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "ungeklaert",
+   "lizenz_fundstelle": "Angabe auf der Archivseite",
+   "lizenz_urteil": "ungeklaert",
+   "dateien": [],
+   "zeilen": null,
+   "personen": 30,
+   "messungen_verwertbar": null,
+   "entscheidung": "fachlich_ausgeschlossen",
+   "grund": "30 Personen in drei Gruppen; der Titel nennt simulierte Daten. Lizenz hier nicht geprüft. Geprüft in der Sitzung Leistungsdaten.",
+   "tests": [
+    "eccentric_adductor_strength"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
+  },
+  {
+   "id": "bw-copenhagen-kader-sciencedb",
+   "titel": "Copenhagen-Adduktion, Trainingsstudie eines Kaders",
+   "paket_nr": null,
+   "feld": "Beweglichkeit und Balance",
+   "art": "datensatz",
+   "quelle": "https://doi.org/10.57760/sciencedb.18072",
+   "doi": "10.57760/sciencedb.18072",
+   "url": "https://doi.org/10.57760/sciencedb.18072",
+   "version": null,
+   "abruf": "2026-12-22",
+   "lizenz": "CC0-1.0",
+   "lizenz_fundstelle": "Angabe auf der Archivseite",
+   "lizenz_urteil": "frei",
+   "dateien": [],
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": null,
+   "entscheidung": "nicht_erreichbar",
+   "grund": "Einzige offene Spur zum Copenhagen-Haltetest. Die Dateien liessen sich nicht abrufen. Geprüft in der Sitzung Leistungsdaten.",
+   "tests": [
+    "copenhagen_adductor_hold"
+   ],
+   "werte": [],
+   "geprueft_von": "ki_einfach"
   }
  ]
 }

@@ -8,6 +8,8 @@ Unter `werte/`: 5 Gruppen mit Quartilen, 1 mit Median, 55 als Orientierung, 7 oh
 **Davon heute anzeigbar: 10 Gruppen in 9 Tests** (3 mit Quartilen, 7 als Orientierung). Die übrigen 51 (Y-Balance 7, Schulterbeweglichkeit 44) gehören zu Beobachtungswerten, die
 die App nie mit anderen vergleicht; bis zum Entscheid des Betreibers bleiben sie Ablage. Der Einbau steht in beiden Fällen noch aus.
 
+**Beweglichkeit und Gleichgewicht, Suche vom 22.12.2026:** kein zusätzlicher Test mit anzeigbarem Vergleich. Alle neuen Gruppen sind Beobachtungswerte und liegen unter `wartend/`.
+
 **Weggefallen:** Ringen zusammengerechnet (49), weil die Studie nach Medaille trennt, also nach Leistungsniveau.
 
 **Nach der Grösse zeigbar, aber zurückgehalten:** Handkraft Grappling Brasilien (56 Männer): Weiss- bis Schwarzgurt gemischt, und die Werte hängen nicht vom Körpergewicht ab.
