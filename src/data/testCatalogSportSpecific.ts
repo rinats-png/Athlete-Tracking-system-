@@ -168,8 +168,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Hang am gestreckten Arm', en: 'Dead hang' },
     shortName: { de: 'Hang', en: 'Hang' },
     summary: {
-      de: 'Griffausdauer unter dem eigenen Körpergewicht. Die Grösse, die im Griffkampf über die letzten Minuten entscheidet.',
-      en: 'Grip endurance under body weight. The quantity that decides the last minutes of a gripping contest.',
+      de: 'Griffausdauer unter dem eigenen Körpergewicht.',
+      en: 'Grip endurance under body weight.',
     },
     instructions: {
       de: 'Aus dem vollständigen Hang, Arme gestreckt, ohne Hilfsmittel. Gemessen wird bis zum Loslassen. Kein Wechsel des Griffs während der Messung.',
@@ -193,8 +193,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Wiederholte Würfe 30 s', en: 'Repeated throws 30 s' },
     shortName: { de: 'Würfe 30 s', en: 'Throws 30 s' },
     summary: {
-      de: 'Maximale Wurfzahl in 30 Sekunden. Bildet den entscheidenden Abschnitt eines Kampfes ab, in dem trotz Ermüdung weiter angegriffen werden muss.',
-      en: 'Maximum number of throws in 30 seconds. Represents the decisive passage of a bout where attacking must continue despite fatigue.',
+      de: 'Maximale Wurfzahl in 30 Sekunden. Wiederholtes Angreifen unter Ermüdung.',
+      en: 'Maximum number of throws in 30 seconds. Repeated attacking under fatigue.',
     },
     instructions: {
       de: 'Ein Partner, eine Wurftechnik, 30 Sekunden maximale Wiederholungszahl. Nur vollständig durchgeführte Würfe zählen. Technik und Partnergewicht in der Notiz festhalten, sonst sind zwei Messungen nicht vergleichbar.',
@@ -212,8 +212,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Schlagtest 60 s', en: 'Punch test 60 s' },
     shortName: { de: 'Schläge 60 s', en: 'Punches 60 s' },
     summary: {
-      de: 'Maximale Schlagzahl in einer Minute. Wird die erste halbe Minute mit erfasst, zeigt die App den Abfall — die aussagekräftigere Zahl als die Gesamtsumme.',
-      en: 'Maximum punches in one minute. If the first half minute is recorded too, the app shows the drop-off — a more informative number than the total.',
+      de: 'Maximale Schlagzahl in einer Minute. Wird die erste halbe Minute mit erfasst, zeigt die App zusätzlich den Abfall.',
+      en: 'Maximum punches in one minute. If the first half minute is recorded too, the app also shows the drop-off.',
     },
   }),
   strikeTest({
@@ -418,8 +418,8 @@ export const HYBRID_TESTS: TestBlueprint[] = [
     name: { de: '1000 m Rudern', en: '1000 m row' },
     shortName: { de: '1000 m Rudern', en: '1000 m row' },
     summary: {
-      de: 'Kürzeres Zeitfenster als die 2000 m und dadurch stärker anaerob geprägt. Im HYROX-Format die einzige Station mit direkter Leistungsmessung.',
-      en: 'A shorter time domain than the 2000 m and therefore more anaerobic. In the HYROX format the only station with direct power measurement.',
+      de: 'Kürzeres Zeitfenster als die 2000 m und dadurch stärker anaerob geprägt.',
+      en: 'A shorter time domain than the 2000 m and therefore more anaerobic.',
     },
     instructions: {
       de: 'Widerstand auf einen festen Wert einstellen und festhalten. 1000 m so schnell wie möglich, gleichmässig eingeteilt.',
@@ -466,8 +466,8 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
     name: { de: '30-Minuten-Schwellentest', en: '30-minute threshold test' },
     shortName: { de: 'Schwelle 30 min', en: 'Threshold 30 min' },
     summary: {
-      de: 'Maximale Distanz in 30 Minuten. Über Stunden ist die Schwelle der bessere Prädiktor als die maximale Sauerstoffaufnahme — und dieser Test kommt ohne Labor an sie heran.',
-      en: 'Maximum distance in 30 minutes. Over hours, threshold predicts better than maximal oxygen uptake — and this test approaches it without a lab.',
+      de: 'Maximale Distanz in 30 Minuten, ohne Labor. Die App bildet daraus die mittlere Pace.',
+      en: 'Maximum distance in 30 minutes, without a lab. The app derives the average pace from it.',
     },
     instructions: {
       de: 'Nach Aufwärmen 30 Minuten maximal gleichmässig laufen. Die mittlere Herzfrequenz der letzten 20 Minuten ist die gebräuchliche Schätzung der Schwellenherzfrequenz.',

@@ -1595,9 +1595,9 @@
     "en": "Hang",
     "de": "Hang"
   },
-  "Grip endurance under body weight. The quantity that decides the last minutes of a gripping contest.": {
-    "en": "Grip endurance under body weight. The quantity that decides the last minutes of a gripping contest.",
-    "de": "Griffausdauer unter dem eigenen Körpergewicht. Die Grösse, die im Griffkampf über die letzten Minuten entscheidet."
+  "Grip endurance under body weight.": {
+    "en": "Grip endurance under body weight.",
+    "de": "Griffausdauer unter dem eigenen Körpergewicht."
   },
   "From a full hang, arms extended, no straps. Timed until release. No re-gripping during the measurement.": {
     "en": "From a full hang, arms extended, no straps. Timed until release. No re-gripping during the measurement.",
@@ -1611,9 +1611,9 @@
     "en": "Throws 30 s",
     "de": "Würfe 30 s"
   },
-  "Maximum number of throws in 30 seconds. Represents the decisive passage of a bout where attacking must continue despite fatigue.": {
-    "en": "Maximum number of throws in 30 seconds. Represents the decisive passage of a bout where attacking must continue despite fatigue.",
-    "de": "Maximale Wurfzahl in 30 Sekunden. Bildet den entscheidenden Abschnitt eines Kampfes ab, in dem trotz Ermüdung weiter angegriffen werden muss."
+  "Maximum number of throws in 30 seconds. Repeated attacking under fatigue.": {
+    "en": "Maximum number of throws in 30 seconds. Repeated attacking under fatigue.",
+    "de": "Maximale Wurfzahl in 30 Sekunden. Wiederholtes Angreifen unter Ermüdung."
   },
   "One partner, one throwing technique, maximum repetitions in 30 seconds. Only completed throws count. Record technique and partner weight in the note, otherwise two measurements are not comparable.": {
     "en": "One partner, one throwing technique, maximum repetitions in 30 seconds. Only completed throws count. Record technique and partner weight in the note, otherwise two measurements are not comparable.",
@@ -1631,13 +1631,13 @@
     "en": "Punches 60 s",
     "de": "Schläge 60 s"
   },
-  "Maximum punches in one minute. If the first half minute is recorded too, the app shows the drop-off — a more informative number than the total.": {
-    "en": "Maximum punches in one minute. If the first half minute is recorded too, the app shows the drop-off — a more informative number than the total.",
-    "de": "Maximale Schlagzahl in einer Minute. Wird die erste halbe Minute mit erfasst, zeigt die App den Abfall — die aussagekräftigere Zahl als die Gesamtsumme."
+  "Maximum punches in one minute. If the first half minute is recorded too, the app also shows the drop-off.": {
+    "en": "Maximum punches in one minute. If the first half minute is recorded too, the app also shows the drop-off.",
+    "de": "Maximale Schlagzahl in einer Minute. Wird die erste halbe Minute mit erfasst, zeigt die App zusätzlich den Abfall."
   },
-  "60 seconds of punches on the heavy bag, maximal frequency with full execution. Half punches do not count. The 30-second subtotal is optional but makes the result markedly more informative: what is counted is the number, not the force — this test explicitly does not measure striking power.": {
-    "en": "60 seconds of punches on the heavy bag, maximal frequency with full execution. Half punches do not count. The 30-second subtotal is optional but makes the result markedly more informative: what is counted is the number, not the force — this test explicitly does not measure striking power.",
-    "de": "60 Sekunden Schläge am Sandsack, maximale Frequenz bei voller Ausführung. Halbe Schläge zählen nicht. Die Zwischensumme nach 30 Sekunden ist freiwillig, macht das Ergebnis aber deutlich aussagekräftiger: gezählt wird die Zahl, nicht die Härte — Schlagkraft misst dieser Test ausdrücklich nicht."
+  "60 seconds of punches on the heavy bag, maximal frequency with full execution. Half punches do not count. The 30-second subtotal is optional; with it the app also shows the drop-off. What is counted is the number, not the force — this test explicitly does not measure striking power.": {
+    "en": "60 seconds of punches on the heavy bag, maximal frequency with full execution. Half punches do not count. The 30-second subtotal is optional; with it the app also shows the drop-off. What is counted is the number, not the force — this test explicitly does not measure striking power.",
+    "de": "60 Sekunden Schläge am Sandsack, maximale Frequenz bei voller Ausführung. Halbe Schläge zählen nicht. Die Zwischensumme nach 30 Sekunden ist freiwillig; mit ihr zeigt die App auch den Abfall. Gezählt wird die Zahl, nicht die Härte — Schlagkraft misst dieser Test ausdrücklich nicht."
   },
   "Heavy bag, gloves, counter": {
     "en": "Heavy bag, gloves, counter",
@@ -1655,9 +1655,9 @@
     "en": "Maximum kicks in one minute, alternating sides. Measures repeatability of leg work under fatigue.",
     "de": "Maximale Trittzahl in einer Minute, Seiten wechselnd. Misst die Wiederholbarkeit der Beinarbeit unter Ermüdung."
   },
-  "60 seconds of kicks on pads or bag, alternating sides, maximal frequency with full execution. Full execution with retraction; record the kick type in the note — a roundhouse and a front kick are not comparable. The 30-second subtotal is optional but makes the result markedly more informative: what is counted is the number, not the force — this test explicitly does not measure striking power.": {
-    "en": "60 seconds of kicks on pads or bag, alternating sides, maximal frequency with full execution. Full execution with retraction; record the kick type in the note — a roundhouse and a front kick are not comparable. The 30-second subtotal is optional but makes the result markedly more informative: what is counted is the number, not the force — this test explicitly does not measure striking power.",
-    "de": "60 Sekunden Tritte am Pratzen- oder Sandsackziel, Seiten abwechselnd, maximale Frequenz bei voller Ausführung. Volle Ausführung mit Rückführung; die Trittart in der Notiz festhalten — ein Roundhouse und ein Frontkick sind nicht vergleichbar. Die Zwischensumme nach 30 Sekunden ist freiwillig, macht das Ergebnis aber deutlich aussagekräftiger: gezählt wird die Zahl, nicht die Härte — Schlagkraft misst dieser Test ausdrücklich nicht."
+  "60 seconds of kicks on pads or bag, alternating sides, maximal frequency with full execution. Full execution with retraction; record the kick type in the note — a roundhouse and a front kick are not comparable. The 30-second subtotal is optional; with it the app also shows the drop-off. What is counted is the number, not the force — this test explicitly does not measure striking power.": {
+    "en": "60 seconds of kicks on pads or bag, alternating sides, maximal frequency with full execution. Full execution with retraction; record the kick type in the note — a roundhouse and a front kick are not comparable. The 30-second subtotal is optional; with it the app also shows the drop-off. What is counted is the number, not the force — this test explicitly does not measure striking power.",
+    "de": "60 Sekunden Tritte am Pratzen- oder Sandsackziel, Seiten abwechselnd, maximale Frequenz bei voller Ausführung. Volle Ausführung mit Rückführung; die Trittart in der Notiz festhalten — ein Roundhouse und ein Frontkick sind nicht vergleichbar. Die Zwischensumme nach 30 Sekunden ist freiwillig; mit ihr zeigt die App auch den Abfall. Gezählt wird die Zahl, nicht die Härte — Schlagkraft misst dieser Test ausdrücklich nicht."
   },
   "Bag or pads, partner, counter": {
     "en": "Bag or pads, partner, counter",
@@ -1827,9 +1827,9 @@
     "en": "1000 m row",
     "de": "1000 m Rudern"
   },
-  "A shorter time domain than the 2000 m and therefore more anaerobic. In the HYROX format the only station with direct power measurement.": {
-    "en": "A shorter time domain than the 2000 m and therefore more anaerobic. In the HYROX format the only station with direct power measurement.",
-    "de": "Kürzeres Zeitfenster als die 2000 m und dadurch stärker anaerob geprägt. Im HYROX-Format die einzige Station mit direkter Leistungsmessung."
+  "A shorter time domain than the 2000 m and therefore more anaerobic.": {
+    "en": "A shorter time domain than the 2000 m and therefore more anaerobic.",
+    "de": "Kürzeres Zeitfenster als die 2000 m und dadurch stärker anaerob geprägt."
   },
   "Set the damper to a fixed value and record it. 1000 m as fast as possible, evenly paced.": {
     "en": "Set the damper to a fixed value and record it. 1000 m as fast as possible, evenly paced.",
@@ -1847,9 +1847,9 @@
     "en": "Threshold 30 min",
     "de": "Schwelle 30 min"
   },
-  "Maximum distance in 30 minutes. Over hours, threshold predicts better than maximal oxygen uptake — and this test approaches it without a lab.": {
-    "en": "Maximum distance in 30 minutes. Over hours, threshold predicts better than maximal oxygen uptake — and this test approaches it without a lab.",
-    "de": "Maximale Distanz in 30 Minuten. Über Stunden ist die Schwelle der bessere Prädiktor als die maximale Sauerstoffaufnahme — und dieser Test kommt ohne Labor an sie heran."
+  "Maximum distance in 30 minutes, without a lab. The app derives the average pace from it.": {
+    "en": "Maximum distance in 30 minutes, without a lab. The app derives the average pace from it.",
+    "de": "Maximale Distanz in 30 Minuten, ohne Labor. Die App bildet daraus die mittlere Pace."
   },
   "After warming up, run 30 minutes at a maximal steady effort. Mean heart rate over the last 20 minutes is the common estimate of threshold heart rate.": {
     "en": "After warming up, run 30 minutes at a maximal steady effort. Mean heart rate over the last 20 minutes is the common estimate of threshold heart rate.",
@@ -2099,13 +2099,13 @@
     "en": "UFT",
     "de": "UFT"
   },
-  "Entry movements without the throw, two minutes straight. Measures repeatability of attack preparation — the movement that occurs most often in a bout.": {
-    "en": "Entry movements without the throw, two minutes straight. Measures repeatability of attack preparation — the movement that occurs most often in a bout.",
-    "de": "Eingangsbewegungen ohne Wurf, zwei Minuten am Stück. Misst die Wiederholbarkeit der Angriffsvorbereitung — die Bewegung, die im Kampf am häufigsten vorkommt."
+  "Entry movements without the throw, two minutes straight. Measures repeatability of attack preparation.": {
+    "en": "Entry movements without the throw, two minutes straight. Measures repeatability of attack preparation.",
+    "de": "Eingangsbewegungen ohne Wurf, zwei Minuten am Stück. Misst die Wiederholbarkeit der Angriffsvorbereitung."
   },
-  "Two minutes of uchi-komi with one constant technique on a partner of similar size; each complete entry counts. Note the first 30 seconds separately — the drop-off across the two minutes is the actual finding. Do not switch technique, or the value is not comparable.": {
-    "en": "Two minutes of uchi-komi with one constant technique on a partner of similar size; each complete entry counts. Note the first 30 seconds separately — the drop-off across the two minutes is the actual finding. Do not switch technique, or the value is not comparable.",
-    "de": "Zwei Minuten Uchi-komi in gleichbleibender Technik an einem Partner ähnlicher Grösse; jede vollständige Eindrehung zählt. Die Wiederholungen der ersten 30 Sekunden getrennt notieren — der Abfall über die zwei Minuten ist die eigentliche Aussage. Technik nicht wechseln, sonst ist der Wert nicht vergleichbar."
+  "Two minutes of uchi-komi with one constant technique on a partner of similar size; each complete entry counts. Note the first 30 seconds separately to see the drop-off across the two minutes. Do not switch technique, or the value is not comparable.": {
+    "en": "Two minutes of uchi-komi with one constant technique on a partner of similar size; each complete entry counts. Note the first 30 seconds separately to see the drop-off across the two minutes. Do not switch technique, or the value is not comparable.",
+    "de": "Zwei Minuten Uchi-komi in gleichbleibender Technik an einem Partner ähnlicher Grösse; jede vollständige Eindrehung zählt. Die Wiederholungen der ersten 30 Sekunden getrennt notieren, so sieht man den Abfall über die zwei Minuten. Technik nicht wechseln, sonst ist der Wert nicht vergleichbar."
   },
   "Partner of similar size, mat": {
     "en": "Partner of similar size, mat",
@@ -2139,13 +2139,13 @@
     "en": "3-min punch",
     "de": "3-min Schlag"
   },
-  "A full round instead of one minute. The difference from the 60-second test is the actual finding: doing both shows whether frequency or endurance is the limit.": {
-    "en": "A full round instead of one minute. The difference from the 60-second test is the actual finding: doing both shows whether frequency or endurance is the limit.",
-    "de": "Eine volle Runde statt einer Minute. Der Unterschied zum 60-Sekunden-Test ist die eigentliche Aussage: wer beide macht, sieht, ob die Frequenz oder die Ausdauer begrenzt."
+  "A full round instead of one minute. Together with the 60-second test it shows how punch rate changes over the longer duration.": {
+    "en": "A full round instead of one minute. Together with the 60-second test it shows how punch rate changes over the longer duration.",
+    "de": "Eine volle Runde statt einer Minute. Zusammen mit dem 60-Sekunden-Test zeigt er, wie sich die Schlagfrequenz über die längere Dauer ändert."
   },
-  "3 minutes of punches on the heavy bag, maximal frequency with full execution. Half punches do not count. The 30-second subtotal is optional but makes the result markedly more informative: what is counted is the number, not the force — this test explicitly does not measure striking power.": {
-    "en": "3 minutes of punches on the heavy bag, maximal frequency with full execution. Half punches do not count. The 30-second subtotal is optional but makes the result markedly more informative: what is counted is the number, not the force — this test explicitly does not measure striking power.",
-    "de": "3 Minuten Schläge am Sandsack, maximale Frequenz bei voller Ausführung. Halbe Schläge zählen nicht. Die Zwischensumme nach 30 Sekunden ist freiwillig, macht das Ergebnis aber deutlich aussagekräftiger: gezählt wird die Zahl, nicht die Härte — Schlagkraft misst dieser Test ausdrücklich nicht."
+  "3 minutes of punches on the heavy bag, maximal frequency with full execution. Half punches do not count. The 30-second subtotal is optional; with it the app also shows the drop-off. What is counted is the number, not the force — this test explicitly does not measure striking power.": {
+    "en": "3 minutes of punches on the heavy bag, maximal frequency with full execution. Half punches do not count. The 30-second subtotal is optional; with it the app also shows the drop-off. What is counted is the number, not the force — this test explicitly does not measure striking power.",
+    "de": "3 Minuten Schläge am Sandsack, maximale Frequenz bei voller Ausführung. Halbe Schläge zählen nicht. Die Zwischensumme nach 30 Sekunden ist freiwillig; mit ihr zeigt die App auch den Abfall. Gezählt wird die Zahl, nicht die Härte — Schlagkraft misst dieser Test ausdrücklich nicht."
   },
   "Five-minute grappling circuit": {
     "en": "Five-minute grappling circuit",
@@ -2215,9 +2215,9 @@
     "en": "Ankle stiffness and rhythm over a full round. In boxing it is part of the warm-up, so it is measurable without extra effort.",
     "de": "Fussgelenkssteifigkeit und Rhythmus über eine volle Runde. Im Boxen Teil des Aufwärmens und deshalb ohne Zusatzaufwand messbar."
   },
-  "Three minutes of skipping, single unders, maximum count. Count and enter the breaks — they are more informative than the raw jump count.": {
-    "en": "Three minutes of skipping, single unders, maximum count. Count and enter the breaks — they are more informative than the raw jump count.",
-    "de": "Drei Minuten Seilspringen, einfache Durchschläge, maximale Zahl. Unterbrechungen zählen und eintragen — sie sind der aussagekräftigere Wert als die reine Sprungzahl."
+  "Three minutes of skipping, single unders, maximum count. Count and enter the breaks.": {
+    "en": "Three minutes of skipping, single unders, maximum count. Count and enter the breaks.",
+    "de": "Drei Minuten Seilspringen, einfache Durchschläge, maximale Zahl. Unterbrechungen zählen und eintragen."
   },
   "Skipping rope, level floor": {
     "en": "Skipping rope, level floor",
@@ -2343,13 +2343,13 @@
     "en": "Submax bike",
     "de": "Submax Rad"
   },
-  "Power per heartbeat at fixed watts. The one test in this list that can be repeated weekly without costing recovery — and for that reason the most useful for tracking.": {
-    "en": "Power per heartbeat at fixed watts. The one test in this list that can be repeated weekly without costing recovery — and for that reason the most useful for tracking.",
-    "de": "Leistung je Herzschlag bei fester Wattzahl. Der einzige Test dieser Liste, der sich wöchentlich wiederholen lässt, ohne Erholung zu kosten — und genau deshalb für die Verlaufsbeobachtung der nützlichste."
+  "Power per heartbeat at fixed watts. Submaximal, meant for tracking over time.": {
+    "en": "Power per heartbeat at fixed watts. Submaximal, meant for tracking over time.",
+    "de": "Leistung je Herzschlag bei fester Wattzahl. Submaximal, gedacht für die Verlaufsbeobachtung."
   },
-  "Ten minutes at a fixed power, roughly 70 % of threshold, after 15 minutes of warm-up. Enter mean heart rate for the final five minutes. Keep the same wattage across sessions — the comparison depends on it. Do not perform it after hard sessions or in heat.": {
-    "en": "Ten minutes at a fixed power, roughly 70 % of threshold, after 15 minutes of warm-up. Enter mean heart rate for the final five minutes. Keep the same wattage across sessions — the comparison depends on it. Do not perform it after hard sessions or in heat.",
-    "de": "Zehn Minuten bei fest eingestellter Leistung, ungefähr 70 % der Schwelle, nach 15 Minuten Einfahren. Mittlere Herzfrequenz der letzten fünf Minuten eintragen. Dieselbe Wattzahl über die Termine beibehalten — der Vergleich lebt davon. Nicht nach harten Einheiten und nicht bei Hitze durchführen."
+  "KYDON rule, not scientifically reviewed: ten minutes at a fixed power, roughly 70 % of threshold, after 15 minutes of warm-up. Enter mean heart rate for the final five minutes. Keep the same wattage across sessions — the comparison depends on it. Do not perform it after hard sessions or in heat.": {
+    "en": "KYDON rule, not scientifically reviewed: ten minutes at a fixed power, roughly 70 % of threshold, after 15 minutes of warm-up. Enter mean heart rate for the final five minutes. Keep the same wattage across sessions — the comparison depends on it. Do not perform it after hard sessions or in heat.",
+    "de": "KYDON-Regel, nicht wissenschaftlich geprüft: Zehn Minuten bei fest eingestellter Leistung, ungefähr 70 % der Schwelle, nach 15 Minuten Einfahren. Mittlere Herzfrequenz der letzten fünf Minuten eintragen. Dieselbe Wattzahl über die Termine beibehalten — der Vergleich lebt davon. Nicht nach harten Einheiten und nicht bei Hitze durchführen."
   },
   "Power meter or ergometer, heart rate strap": {
     "en": "Power meter or ergometer, heart rate strap",
@@ -2363,9 +2363,9 @@
     "en": "Rep. sprint",
     "de": "Wdh.-Sprint"
   },
-  "Six efforts with short rest. In a race it is not the first effort that decides but the sixth — and the drop between them is the actual measurement.": {
-    "en": "Six efforts with short rest. In a race it is not the first effort that decides but the sixth — and the drop between them is the actual measurement.",
-    "de": "Sechs Antritte mit kurzer Pause. Im Rennen entscheidet nicht der erste Antritt, sondern der sechste — und der Abfall dazwischen ist der eigentliche Messwert."
+  "Six efforts with short rest. The highest peak power and the drop to the last sprint are recorded.": {
+    "en": "Six efforts with short rest. The highest peak power and the drop to the last sprint are recorded.",
+    "de": "Sechs Antritte mit kurzer Pause. Erfasst werden die höchste Spitzenleistung und der Abfall bis zum letzten Sprint."
   },
   "Power meter or ergometer": {
     "en": "Power meter or ergometer",
@@ -2375,29 +2375,29 @@
     "en": "Backstroke 100 m",
     "de": "Rücken 100 m"
   },
-  "Backstroke time beside freestyle time shows whether a weakness lies in endurance or in the stroke.": {
-    "en": "Backstroke time beside freestyle time shows whether a weakness lies in endurance or in the stroke.",
-    "de": "Die Rückenzeit neben der Freistilzeit zeigt, ob eine Schwäche an der Ausdauer liegt oder an der Lage."
+  "A timed trial of its own for backstroke. The test does not say what causes a gap to the freestyle time.": {
+    "en": "A timed trial of its own for backstroke. The test does not say what causes a gap to the freestyle time.",
+    "de": "Eigene Zeitmessung für die Rückenlage. Woran ein Abstand zur Freistilzeit liegt, sagt der Test nicht."
   },
-  "100 m in the given stroke, maximal. Enter the pool length — a 25 m pool has twice the turns of a 50 m pool and therefore yields a faster time. Have someone count strokes from the poolside if possible.": {
-    "en": "100 m in the given stroke, maximal. Enter the pool length — a 25 m pool has twice the turns of a 50 m pool and therefore yields a faster time. Have someone count strokes from the poolside if possible.",
-    "de": "100 m in der angegebenen Lage, maximal. Bahnlänge eintragen — eine 25-m-Bahn hat doppelt so viele Wenden wie eine 50-m-Bahn und ergibt dadurch eine schnellere Zeit. Zugzahl mitzählen lassen, wenn jemand am Beckenrand steht."
+  "100 m in the given stroke, maximal. Enter the pool length — a 25 m pool has three turns, a 50 m pool one. Do not compare times from different pool lengths directly. Have someone count strokes from the poolside if possible.": {
+    "en": "100 m in the given stroke, maximal. Enter the pool length — a 25 m pool has three turns, a 50 m pool one. Do not compare times from different pool lengths directly. Have someone count strokes from the poolside if possible.",
+    "de": "100 m in der angegebenen Lage, maximal. Bahnlänge eintragen — eine 25-m-Bahn hat drei Wenden, eine 50-m-Bahn eine. Zeiten von verschiedenen Bahnlängen nicht direkt vergleichen. Zugzahl mitzählen lassen, wenn jemand am Beckenrand steht."
   },
   "Breaststroke 100 m": {
     "en": "Breaststroke 100 m",
     "de": "Brust 100 m"
   },
-  "The most technique-dependent stroke: here stroke efficiency separates two swimmers of equal endurance most clearly.": {
-    "en": "The most technique-dependent stroke: here stroke efficiency separates two swimmers of equal endurance most clearly.",
-    "de": "Die technikabhängigste Lage: hier trennt die Zugeffizienz zwei Schwimmer mit gleicher Ausdauer am deutlichsten."
+  "A strongly technique-dependent stroke. Stroke count therefore belongs beside the time.": {
+    "en": "A strongly technique-dependent stroke. Stroke count therefore belongs beside the time.",
+    "de": "Stark technikabhängige Lage. Die Zugzahl gehört deshalb neben die Zeit."
   },
   "Butterfly 100 m": {
     "en": "Butterfly 100 m",
     "de": "Schmetterling 100 m"
   },
-  "The highest anaerobic load of all strokes. The drop on the second half is the most informative part of the time here.": {
-    "en": "The highest anaerobic load of all strokes. The drop on the second half is the most informative part of the time here.",
-    "de": "Höchste anaerobe Last aller Lagen. Der Einbruch auf der zweiten Bahnhälfte ist hier der aussagekräftigste Teil der Zeit."
+  "A timed trial of its own for butterfly.": {
+    "en": "A timed trial of its own for butterfly.",
+    "de": "Eigene Zeitmessung für die Schmetterlingslage."
   },
   "Critical swim speed (CSS)": {
     "en": "Critical swim speed (CSS)",
@@ -2427,9 +2427,9 @@
     "en": "A bent-arm hold on two gi lapels draped over a bar. The grip that actually occurs in gripping exchanges — cloth yields, a bar does not.",
     "de": "Halten mit gebeugten Armen an zwei über eine Stange gelegten Anzugaufschlägen. Die Griffform, die im Griffkampf tatsächlich vorkommt — Stoff gibt nach, eine Stange nicht."
   },
-  "Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result more than a training block does.": {
-    "en": "Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result more than a training block does.",
-    "de": "Zwei Anzugaufschläge über eine Klimmzugstange legen und je einen mit einer Hand fassen. Hochziehen, bis das Kinn über den greifenden Händen ist: Ellenbogen gebeugt, Füsse frei. Zeit, bis die Position nicht mehr gehalten wird; strecken sich die Arme, endet der Versuch. Dieselbe Anzugstärke über die Termine hinweg verwenden: ein dickerer Aufschlag verändert das Ergebnis mehr als ein Trainingsblock."
+  "Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result.": {
+    "en": "Drape two gi lapels over a pull-up bar and hold one in each hand. Pull up until the chin is above the gripping hands: elbows bent, feet off the ground. Time until the position is lost; the attempt ends when the arms extend. Use the same gi weight across sessions: a thicker lapel changes the result.",
+    "de": "Zwei Anzugaufschläge über eine Klimmzugstange legen und je einen mit einer Hand fassen. Hochziehen, bis das Kinn über den greifenden Händen ist: Ellenbogen gebeugt, Füsse frei. Zeit, bis die Position nicht mehr gehalten wird; strecken sich die Arme, endet der Versuch. Dieselbe Anzugstärke über die Termine hinweg verwenden: ein dickerer Aufschlag verändert das Ergebnis."
   },
   "Pull-up bar, judogi or gi, stopwatch": {
     "en": "Pull-up bar, judogi or gi, stopwatch",
@@ -2487,9 +2487,9 @@
     "en": "The running event of the US Army Fitness Test over 3.22 km. It is not shorter than the 1.5 mile run — it is the distance the official scoring tables apply to.",
     "de": "Die Laufdisziplin des US Army Fitness Test über 3,22 km. Kürzer als der 1,5-Meilen-Lauf ist sie nicht — sie ist die Distanz, für die die offiziellen Punktetabellen gelten."
   },
-  "After an easy warm-up, run 3.22 km (two miles) as fast as possible on a level course or track. Record the course and surface — twenty metres of elevation shift the time more than a training block does.": {
-    "en": "After an easy warm-up, run 3.22 km (two miles) as fast as possible on a level course or track. Record the course and surface — twenty metres of elevation shift the time more than a training block does.",
-    "de": "Nach lockerem Einlaufen 3,22 km (zwei Meilen) so schnell wie möglich, auf ebener Strecke oder Bahn. Strecke und Untergrund festhalten — ein Höhenunterschied von zwanzig Metern verschiebt die Zeit deutlicher als ein Trainingsblock."
+  "After an easy warm-up, run 3.22 km (two miles) as fast as possible on a level course or track. Record the course and surface and always use the same course — a different elevation profile changes the time.": {
+    "en": "After an easy warm-up, run 3.22 km (two miles) as fast as possible on a level course or track. Record the course and surface and always use the same course — a different elevation profile changes the time.",
+    "de": "Nach lockerem Einlaufen 3,22 km (zwei Meilen) so schnell wie möglich, auf ebener Strecke oder Bahn. Strecke und Untergrund festhalten und immer dieselbe Strecke nutzen — ein anderes Höhenprofil verändert die Zeit."
   },
   "Track or measured course, stopwatch": {
     "en": "Track or measured course, stopwatch",
@@ -3211,9 +3211,9 @@
     "en": "Keep course, surface, time of day and footwear the same.",
     "de": "Strecke, Untergrund, Tageszeit und Schuhe gleich halten."
   },
-  "Note the weather; heat and wind shift the distance by more than a training block does.": {
-    "en": "Note the weather; heat and wind shift the distance by more than a training block does.",
-    "de": "Wetter notieren; Hitze und Wind verschieben die Distanz um mehr, als eine Trainingsperiode sie bewegt."
+  "Note the weather; heat and wind change the distance.": {
+    "en": "Note the weather; heat and wind change the distance.",
+    "de": "Wetter notieren; Hitze und Wind verändern die Distanz."
   },
   "Warm up easily; the first stages are slow and count as part of the warm-up.": {
     "en": "Warm up easily; the first stages are slow and count as part of the warm-up.",

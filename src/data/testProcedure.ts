@@ -760,8 +760,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
         'Keep course, surface, time of day and footwear the same.',
       ),
       bi(
-        'Wetter notieren; Hitze und Wind verschieben die Distanz um mehr, als eine Trainingsperiode sie bewegt.',
-        'Note the weather; heat and wind shift the distance by more than a training block does.',
+        'Wetter notieren; Hitze und Wind verändern die Distanz.',
+        'Note the weather; heat and wind change the distance.',
       ),
     ],
   },
