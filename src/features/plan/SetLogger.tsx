@@ -1,3 +1,4 @@
+import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
 import { defaultRestS } from '@/lib/workoutPrefs'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -595,6 +596,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               <p className="mt-0.5 text-ink-secondary">
                 {t('setlog.progression.why', { n: focus.progression.rule.consecutiveSessions, over: focus.progression.rule.repsOverTarget, target: focus.progression.target, reps: focus.progression.recent.map((r) => r.reps).join(' · ') })}
               </p>
+              <PainUnknownNote className="mt-1" />
               <p className="mt-1 text-[11px] text-ink-muted">{t('setlog.progression.source')}</p>
             </div>
           )}

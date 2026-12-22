@@ -79,7 +79,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
   }
   // Dieselben Grenzen wie beim Erfassen. Die Geräteangabe steht nicht in
   // diesem Formular und darf eine Korrektur nicht sperren.
-  const issues = validateTestInput(test, parsed, { performedOn: day }).filter((i) => i.severity === 'error' && i.field !== 'equipment')
+  const issues = validateTestInput(test, parsed, { performedOn: day, stored: result.values }).filter((i) => i.severity === 'error' && i.field !== 'equipment')
   const blocked = unreadable || hasErrors(issues)
 
   const submit = (event: React.FormEvent) => {

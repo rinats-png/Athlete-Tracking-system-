@@ -137,6 +137,7 @@
     "percentOfBest": "% of best"
   },
   "storage": {
+    "reimportRuns": "Rejected runs: import the original file again under Analysis → Runs. The old entries are kept.",
     "blocked": "Device storage is full or unavailable (private mode). New entries are not safely stored — export your data now.",
     "migrated": "Your data comes from an older version (version {{from}}) and has been carried over. Nothing was lost.",
     "newerVersion": "This data was saved by a newer version of KYDON. This app is older and leaves it untouched: it is not shown, and changes made in this session are not saved. Please update the app before you continue.",
@@ -394,6 +395,7 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Heart rate at end",
+    "hrAfter1min": "Heart rate after 1 min",
     "hrAfter60Bpm": "Heart rate after 60 s",
     "successfulAttempts": "Successful attempts",
     "posture": "Posture",
@@ -1280,7 +1282,7 @@
     },
     "best": {
       "title": "Bests",
-      "why": "Best e1RM per exercise, with its history. Estimated by Epley with RIR — not a measured 1RM.",
+      "why": "Best e1RM per exercise, with its history. Estimated by Epley with RIR — not a measured 1RM. KYDON rule, not scientifically reviewed: reps in reserve (RIR) count as repetitions. The last 4 weeks are compared with the 4 before, from four training days in the earlier block and two in the latest. A difference only counts beyond your usual variation, and at least about 3 % (one repetition).",
       "empty": "Bests appear with the first session.",
       "sessions_one": "{{count}} session",
       "sessions_other": "{{count}} sessions",
@@ -1288,7 +1290,7 @@
       "block": {
         "up": "last 4 weeks {{delta}} % above the 4 before",
         "down": "last 4 weeks {{delta}} % below the 4 before",
-        "unchanged": "last 4 weeks unchanged versus the 4 before"
+        "within_noise": "last 4 weeks: no detectable difference from the 4 before"
       }
     },
     "week": {
@@ -1348,7 +1350,6 @@
       "stress_above_baseline": "Stress: avg7 {{recent}} is {{pct}} % above avg28 {{base}}.",
       "weight_change_fast": "Weight: {{kg}} kg in seven days ({{pct}} %), beyond the set frame of {{limit}} % per week.",
       "adherence_low": "Plan adherence: avg7 {{recent}} of 5, below the set threshold {{limit}}.",
-      "plateau": "{{exercise}}: e1RM of the last four weeks ({{current}} kg) unchanged versus the four before ({{previous}} kg).",
       "data_thin": "Completeness {{pct}} % of the last 14 days, below the set {{limit}} %."
     },
     "decision": {
@@ -1475,9 +1476,9 @@
     },
     "reference": {
       "title": "Reference, not a target",
-      "why": "Measured beats estimated: the observed expenditure comes before the computed one.",
+      "why": "Both expenditure figures are estimates. The one from your entries comes first, the one from the formula next to it.",
       "observed": "Observed expenditure",
-      "observedMeta": "from {{days}} days of intake and {{delta}} kg weight change over 28 days",
+      "observedMeta": "from {{days}} days with meals and a difference of {{delta}} kg between the first and last week (21 days apart)",
       "observedNeeds": "needs {{days}} days with meals and weight at start and end",
       "tdee": "Computed expenditure",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1492,7 +1493,7 @@
         "1_725": "Very active",
         "1_9": "Extremely active"
       },
-      "formula": "BMR by Mifflin-St Jeor 1990: 10·kg + 6.25·cm − 5·years ± constant. Estimation error about ±{{error}} %. The PAL is self-reported, not measured.",
+      "formula": "Basal metabolic rate after Mifflin-St Jeor 1990: 10·kg + 6.25·cm − 5·years ± constant. In studies of adult athletes the formula was within ±10% of the measured value for only about half of them (O’Neill et al. 2023, CC BY 4.0). Treat it as a rough estimate. PAL is self-reported, not measured.",
       "noTarget": "This is a yardstick, not a target. The app does not say what you should eat."
     },
     "links": {

@@ -10,6 +10,7 @@
  "gruppen": [
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -55,6 +56,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -100,6 +102,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -145,6 +148,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -190,6 +194,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -235,6 +240,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -280,6 +286,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -325,6 +332,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -370,6 +378,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -415,6 +424,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -460,6 +470,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -505,6 +516,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -550,6 +562,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -595,6 +608,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -640,6 +654,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",
@@ -685,6 +700,7 @@
   },
   {
    "test": "shoulder_rom_deg",
+   "beobachtungswert": true,
    "passung": "variante",
    "bedingungen": [
     "Rückenlage, Arm 90 Grad abgespreizt, passiv ohne Überdruck bewegt, zwei Untersuchende.",

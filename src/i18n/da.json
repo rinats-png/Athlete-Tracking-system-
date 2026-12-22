@@ -137,6 +137,7 @@
     "percentOfBest": "% af bedste"
   },
   "storage": {
+    "reimportRuns": "Afviste løb: importér den oprindelige fil igen under Analyse → Løb. De gamle poster bevares.",
     "blocked": "Enhedens lager er fuldt eller utilgængeligt (privat tilstand). Nye indtastninger er ikke sikkert gemt — eksportér dine data nu.",
     "migrated": "Dine data stammer fra en ældre version (version {{from}}) og er blevet overført. Intet er gået tabt.",
     "newerVersion": "Disse data er gemt af en nyere version af KYDON. Denne app er ældre og rører dem ikke: de vises ikke, og ændringer i denne session gemmes ikke. Opdater appen, før du fortsætter.",
@@ -394,6 +395,7 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Pres 10RM",
     "hrEndBpm": "Puls ved slut",
+    "hrAfter1min": "Puls efter 1 min",
     "hrAfter60Bpm": "Puls efter 60 s",
     "successfulAttempts": "Vellykkede forsøg",
     "posture": "Kropsstilling",
@@ -1280,7 +1282,7 @@
     },
     "best": {
       "title": "Rekorder",
-      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM.",
+      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM. KYDON-regel, ikke videnskabeligt gennemgået: reserven (RIR) tæller som gentagelser. De seneste 4 uger sammenlignes med de 4 før, fra fire træningsdage i den tidligere blok og to i den seneste. En forskel tæller først ud over din sædvanlige variation, og mindst cirka 3 % (én gentagelse).",
       "empty": "Rekorder opstår med det første pas.",
       "sessions_one": "{{count}} pas",
       "sessions_other": "{{count}} pas",
@@ -1288,7 +1290,7 @@
       "block": {
         "up": "seneste 4 uger {{delta}} % over de 4 før",
         "down": "seneste 4 uger {{delta}} % under de 4 før",
-        "unchanged": "seneste 4 uger uændret i forhold til de 4 før"
+        "within_noise": "seneste 4 uger: ingen påviselig forskel til de 4 før"
       }
     },
     "week": {
@@ -1348,7 +1350,6 @@
       "stress_above_baseline": "Stress: gns7 {{recent}} ligger {{pct}} % over gns28 {{base}}.",
       "weight_change_fast": "Vægt: {{kg}} kg på syv dage ({{pct}} %), uden for den satte ramme på {{limit}} % pr. uge.",
       "adherence_low": "Planoverholdelse: gns7 {{recent}} af 5, under den satte tærskel {{limit}}.",
-      "plateau": "{{exercise}}: e1RM de sidste fire uger ({{current}} kg) uændret i forhold til de fire før ({{previous}} kg).",
       "data_thin": "Fuldstændighed {{pct}} % af de sidste 14 dage, under de satte {{limit}} %."
     },
     "decision": {
@@ -1475,9 +1476,9 @@
     },
     "reference": {
       "title": "Reference, intet mål",
-      "why": "Målt slår skønnet: det observerede forbrug står før det beregnede.",
+      "why": "Begge forbrugstal er skøn. Tallet fra dine poster står forrest, tallet fra formlen ved siden af.",
       "observed": "Observeret forbrug",
-      "observedMeta": "fra {{days}} dages indtag og {{delta}} kg vægtændring over 28 dage",
+      "observedMeta": "ud fra {{days}} dage med måltider og {{delta}} kg forskel mellem første og sidste uge (21 dages afstand)",
       "observedNeeds": "kræver {{days}} dage med måltider og vægt i start og slutning",
       "tdee": "Beregnet forbrug",
       "tdeeMeta": "BMR {{bmr}} kcal × PAL {{pal}}",
@@ -1492,7 +1493,7 @@
         "1_725": "Meget aktiv",
         "1_9": "Ekstremt aktiv"
       },
-      "formula": "Basalstofskifte efter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. Skønsfejl omkring ±{{error}} %. PAL er selvangivet, ikke målt.",
+      "formula": "Hvilestofskifte efter Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·år ± konstant. I studier med voksne idrætsudøvere lå formlen kun for omkring halvdelen inden for ±10 % af den målte værdi (O’Neill m.fl. 2023, CC BY 4.0). Brug den som et groft skøn. PAL er din egen oplysning, ikke en måling.",
       "noTarget": "Det er en målestok, ikke et mål. Appen siger ikke, hvad du skal spise."
     },
     "links": {

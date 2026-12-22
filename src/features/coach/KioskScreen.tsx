@@ -26,6 +26,7 @@ import { VariantFields, VariantMark } from '@/features/shared/VariantFields'
 import { variantFieldsOf, variantValues } from '@/domain/testVariants'
 import { MethodField } from '@/features/shared/MethodField'
 import { testImageUrl } from '@/data/testImages'
+import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { AREA_IMAGES } from '@/data/visuals'
 import { localDay } from '@/domain/diary'
 
@@ -187,6 +188,8 @@ export function KioskScreen() {
               <i className="block h-full rounded-pill bg-[var(--k-green)]" style={{ width: `${planned === 0 ? 0 : Math.min(100, (done.size / planned) * 100)}%` }} />
             </div>
           </div>
+
+          <MaxTestWarning test={test} />
 
           {!selectedAthlete && dayPlans.length > 1 && (
             <div className="mb-3">

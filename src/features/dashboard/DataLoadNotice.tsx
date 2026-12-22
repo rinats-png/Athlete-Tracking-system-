@@ -86,6 +86,9 @@ export function DataLoadNotice() {
           )}
           <p className="mt-2">{t('storage.kept')}</p>
           <p className="mt-1">{t('storage.quarantined')}</p>
+          {loadReport.rejected.some((e) => e.kind.includes('activities')) && (
+            <p className="mt-1" data-testid="reimport-runs">{t('storage.reimportRuns')}</p>
+          )}
           {backupAt !== undefined && (
             <p className="mt-1" data-testid="backup-state">
               {backupAt ? t('storage.backup', { date: formatDate(backupAt, locale) }) : t('storage.noBackup')}

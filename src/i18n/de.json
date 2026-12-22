@@ -137,6 +137,7 @@
     "percentOfBest": "% Bestleistung"
   },
   "storage": {
+    "reimportRuns": "Abgewiesene Läufe: Importiere die ursprüngliche Datei unter Analyse → Läufe noch einmal. Die alten Einträge bleiben aufbewahrt.",
     "blocked": "Der Gerätespeicher ist voll oder nicht verfügbar (privater Modus). Neue Eingaben sind nicht sicher gespeichert — exportiere deine Daten jetzt.",
     "migrated": "Deine Daten stammen aus einer älteren Version (Stand {{from}}) und wurden übernommen. Es ist nichts verloren gegangen.",
     "newerVersion": "Diese Daten wurden mit einer neueren KYDON-Version gespeichert. Diese App ist älter und lässt sie unangetastet: Sie werden nicht angezeigt, und Änderungen in dieser Sitzung werden nicht gespeichert. Bitte aktualisiere die App, bevor du weiterarbeitest.",
@@ -394,6 +395,7 @@
     "squat10RmKg": "Kniebeuge 10RM",
     "press10RmKg": "Drücken 10RM",
     "hrEndBpm": "Puls am Ende",
+    "hrAfter1min": "Puls nach 1 min",
     "hrAfter60Bpm": "Puls nach 60 s",
     "successfulAttempts": "Gelungene Versuche",
     "posture": "Körperhaltung",
@@ -1280,7 +1282,7 @@
     },
     "best": {
       "title": "Bestwerte",
-      "why": "Bester e1RM je Übung, mit Verlauf. Geschätzt nach Epley mit RIR — kein gemessener 1RM.",
+      "why": "Bester e1RM je Übung, mit Verlauf. Geschätzt nach Epley mit RIR — kein gemessener 1RM. KYDON-Regel, nicht wissenschaftlich geprüft: Die Reserve (RIR) zählt als Wiederholungen. Verglichen werden die letzten 4 Wochen mit den 4 davor, ab vier Trainingstagen im früheren und zwei im jüngsten Block. Ein Unterschied gilt erst über deiner üblichen Schwankung, mindestens aber etwa 3 % (eine Wiederholung).",
       "empty": "Bestwerte entstehen mit der ersten Einheit.",
       "sessions_one": "{{count}} Einheit",
       "sessions_other": "{{count}} Einheiten",
@@ -1288,7 +1290,7 @@
       "block": {
         "up": "letzte 4 Wochen {{delta}} % über den 4 davor",
         "down": "letzte 4 Wochen {{delta}} % unter den 4 davor",
-        "unchanged": "letzte 4 Wochen unverändert gegenüber den 4 davor"
+        "within_noise": "letzte 4 Wochen: kein erkennbarer Unterschied zu den 4 davor"
       }
     },
     "week": {
@@ -1348,7 +1350,6 @@
       "stress_above_baseline": "Stress: Ø7 {{recent}} liegt {{pct}} % über Ø28 {{base}}.",
       "weight_change_fast": "Gewicht: {{kg}} kg in sieben Tagen ({{pct}} %), über dem gesetzten Rahmen von {{limit}} % je Woche.",
       "adherence_low": "Plan-Adhärenz: Ø7 {{recent}} von 5, unter der gesetzten Schwelle {{limit}}.",
-      "plateau": "{{exercise}}: e1RM der letzten vier Wochen ({{current}} kg) unverändert gegenüber den vier davor ({{previous}} kg).",
       "data_thin": "Vollständigkeit {{pct}} % der letzten 14 Tage, unter den gesetzten {{limit}} %."
     },
     "decision": {
@@ -1475,9 +1476,9 @@
     },
     "reference": {
       "title": "Referenz, kein Ziel",
-      "why": "Gemessen schlägt geschätzt: der beobachtete Umsatz steht vor dem berechneten.",
+      "why": "Beide Umsätze sind Schätzungen. Der aus deinen Einträgen steht vorne, der aus der Formel daneben.",
       "observed": "Beobachteter Umsatz",
-      "observedMeta": "aus {{days}} Tagen Zufuhr und {{delta}} kg Gewichtsänderung über 28 Tage",
+      "observedMeta": "aus {{days}} Tagen mit Mahlzeiten und {{delta}} kg Unterschied zwischen erster und letzter Woche (Abstand 21 Tage)",
       "observedNeeds": "braucht {{days}} Tage mit Mahlzeiten und Gewicht am Anfang und Ende",
       "tdee": "Berechneter Umsatz",
       "tdeeMeta": "Grundumsatz {{bmr}} kcal × PAL {{pal}}",
@@ -1492,7 +1493,7 @@
         "1_725": "Sehr aktiv",
         "1_9": "Extrem aktiv"
       },
-      "formula": "Grundumsatz nach Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·Jahre ± Konstante. Schätzfehler etwa ±{{error}} %. Der PAL ist eine Selbstauskunft, keine Messung.",
+      "formula": "Grundumsatz nach Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·Jahre ± Konstante. In Studien mit erwachsenen Sportlerinnen und Sportlern lag die Formel nur bei rund der Hälfte innerhalb von ±10 % des gemessenen Werts (O’Neill u. a. 2023, CC BY 4.0). Nimm sie als grobe Schätzung. Der PAL ist eine Selbstauskunft, keine Messung.",
       "noTarget": "Das ist ein Massstab, kein Ziel. Die App sagt nicht, was du essen sollst."
     },
     "links": {

@@ -66,13 +66,15 @@ test.describe('Rechnung, geprüft gegen den Testbericht v4.0.0', () => {
     const steady = [
       workout('2026-02-02', 'back_squat', [[100, 5, 1]]),
       workout('2026-02-09', 'back_squat', [[100, 5, 1]]),
+      workout('2026-02-16', 'back_squat', [[100, 5, 1]]),
+      workout('2026-02-23', 'back_squat', [[100, 5, 1]]),
       workout('2026-03-02', 'back_squat', [[100, 5, 1]]),
       workout('2026-03-09', 'back_squat', [[100, 5, 1]]),
     ]
     const r = blockCompare(steady, 'back_squat', '2026-03-28')
-    expect(r.verdict).toBe('unchanged')
+    expect(r.verdict).toBe('within_noise')
     expect(r.deltaPercent).toBeCloseTo(0, 5)
-    const up = steady.map((w, i) => (i >= 2 ? workout(w.day, 'back_squat', [[110, 5, 1]]) : w))
+    const up = steady.map((w, i) => (i >= 4 ? workout(w.day, 'back_squat', [[110, 5, 1]]) : w))
     expect(blockCompare(up, 'back_squat', '2026-03-28').verdict).toBe('up')
   })
 

@@ -42,7 +42,7 @@ export const CONDITION_FIELDS: Record<string, string[]> = {
   uphill_run_test: ['distanceM', 'elevationGainM'],
   downhill_run_test: ['distanceM', 'elevationLossM'],
   brick_bike_run: ['bikeMinutes', 'runDistanceM'],
-  combat_rounds: ['roundSeconds'],
+  combat_rounds: ['roundSeconds', 'restSeconds'],
   obstacle_course_sim: ['stations'],
   swim_100m_backstroke: ['poolLengthM'],
   swim_100m_breaststroke: ['poolLengthM'],
@@ -95,6 +95,8 @@ export function protocolKey(result: StoredResult): string {
     text(protocol?.abortReason),
     selection == null || selection === 'best' ? null : selection,
     ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
+    // Andere Vorgaben sind eine andere Messung (Regel wie in change.ts). Bei Runden zählen auch Pause und Rundenzahl.
+    result.testSlug === 'combat_rounds' ? [1, 2, 3, 4, 5].filter((n) => result.values[`round${n}Actions`] != null).length : null,
     ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice' && !VARIANT_NOT_SEPARATING.has(f.key)).map((f) => result.values[f.key] ?? null),
   ])
 }

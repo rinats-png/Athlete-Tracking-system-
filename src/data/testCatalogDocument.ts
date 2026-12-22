@@ -449,7 +449,7 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     fields: [
       { key: 'hrFirstHalf', type: 'integer', unit: 'bpm', required: true, min: 80, max: 220 },
       { key: 'hrSecondHalf', type: 'integer', unit: 'bpm', required: true, min: 80, max: 220 },
-      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 1800, max: 10800 },
+      { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 3600, max: 10800 },
       { key: 'distanceM', type: 'number', unit: 'm', required: false, min: 3000, max: 60000, step: 100 },
       RPE,
     ],
