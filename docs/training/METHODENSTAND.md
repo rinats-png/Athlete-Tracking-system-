@@ -2,12 +2,12 @@
 
 Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.md](ABGLEICH-METHODEN.md).
 
-**In `cloud/integration` tatsächlich eingebaut: 40 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu und liegen **fachlich ungeprüft hinter dem Vorschauschalter**. Nichts ist abgenommen.
+**In `cloud/integration` tatsächlich eingebaut: 39 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu und liegen **fachlich ungeprüft hinter dem Vorschauschalter**. Nichts ist abgenommen.
 
 | Stand | Anzahl |
 |---|---|
-| in der Integration bedienbar | 40 |
-| in der Integration nur teilweise | 22 |
+| in der Integration bedienbar | 39 |
+| in der Integration nur teilweise | 23 |
 | nur Entwurf | 10 |
 | fehlt, nicht hier geplant | 8 |
 | nicht geplant | 4 |
@@ -65,7 +65,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 43 | Hintere Kette · Nordic als Präventionsbaustein | in der Integration bedienbar | Freies Training | Bestand | methodenBestand |
 | 44 | Fussball · strukturiertes Aufwärmen | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 45 | Judo · IPPON als Aufwärmalternative | nicht geplant | — | — | — |
-| 46 | Kraft, Technik und Kondition trennen | in der Integration bedienbar | Eigener Plan | Bestand | methodenBestand, planOwn |
+| 46 | Kraft, Technik und Kondition trennen | in der Integration nur teilweise | Eigener Plan | Bestand | methodenBestand, planOwn |
 | 47 | Wiedereinstieg als Prozess | nur Entwurf | — | f10a3a7a (nur Logik) | wiedereinstieg |
 | 48 | Aussenbandverletzung am Sprunggelenk · PAASS | nur Entwurf | — | f10a3a7a (nur Logik) | wiedereinstieg |
 | 49 | Nach Rekonstruktion des vorderen Kreuzbands | nur Entwurf | — | f10a3a7a (nur Logik) | wiedereinstieg |
