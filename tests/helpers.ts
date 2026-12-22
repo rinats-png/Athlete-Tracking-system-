@@ -63,8 +63,8 @@ export async function resetState(page: Page) {
  * Eine gespeicherte Anmeldung, wie supabase-js sie unter `kydon.auth` ablegt.
  * Das Tor prüft nur, OB sie da ist (lib/supabase/session.ts).
  */
-export function stubSession(email = 'pruef@baseline.test') {
-  const user = { id: '00000000-0000-4000-8000-000000000001', email }
+export function stubSession(email = 'pruef@baseline.test', id = '00000000-0000-4000-8000-000000000001') {
+  const user = { id, email }
   return {
     access_token: 'stub',
     refresh_token: 'stub',

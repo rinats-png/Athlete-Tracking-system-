@@ -1,4 +1,5 @@
 import type { StoredAthlete, StoredDiaryEntry } from '@/lib/store/localStore'
+import { fieldsOf, type Entry } from './syncRecords'
 
 /**
  * Angaben, die Gesundheitsdaten im Sinne von Art. 9 DSGVO sein können — und
@@ -59,17 +60,21 @@ export function diaryWithoutSensitive(entry: StoredDiaryEntry): StoredDiaryEntry
   }
 }
 
+/** Ob an einem Tagebuchtag oder Körperwert nach dem Filtern noch etwas steht. */
+export const showsNothing = (area: 'diary' | 'biometrics', entry: object): boolean => fieldsOf(area, entry as Entry).size === 0
+
 /**
  * Ein Athlet ohne gesundheitsnahe Angaben — das Dokument, das ohne
  * Einwilligung auf den Server geht. Gewicht, Grösse, Maximalpuls (für Zonen),
- * Messwerte und Pläne bleiben; sie sind Leistungs- und Trainingsdaten.
+ * Messwerte und Pläne bleiben; sie sind Leistungs- und Trainingsdaten. Ein
+ * Körperwert, an dem danach nichts mehr steht, ist keiner.
  */
 export function athleteWithoutSensitive(athlete: StoredAthlete): StoredAthlete {
   const sensitive = new Set(SENSITIVE_OBSERVATION_KEYS)
   return {
     ...athlete,
     profile: { ...athlete.profile, restingHr: null },
-    biometrics: athlete.biometrics.map((b) => ({ ...b, bodyFatPercent: null, restingHr: null })),
+    biometrics: athlete.biometrics.map((b) => ({ ...b, bodyFatPercent: null, restingHr: null })).filter((b) => !showsNothing('biometrics', b)),
     assessments: athlete.assessments.map((a) => ({ ...a, readiness: null })),
     observations: athlete.observations.filter((o) => !sensitive.has(o.key)),
     diary: athlete.diary.map(diaryWithoutSensitive),
@@ -78,4 +83,31 @@ export function athleteWithoutSensitive(athlete: StoredAthlete): StoredAthlete {
       completions: b.completions.map((c) => ({ ...c, avgHr: null, maxHr: null, pain: false })),
     })),
   }
+}
+
+/** Antwort des Servers auf die Frage nach der Einwilligung; `null` = keine Auskunft. */
+export type SensitiveConsentAnswer = 'granted' | 'withdrawn' | 'none' | null
+
+/**
+ * Was ein Abgleich mit gesundheitsnahen Angaben tut:
+ *
+ *   with    Einwilligung liegt vor: sie gehen mit wie alles andere.
+ *   hold    Sie bleiben auf BEIDEN Seiten, wie sie sind. Das Gerät schickt
+ *           keine und löscht keine; schreibt es einen Eintrag, der dort welche
+ *           trägt, gehen sie unverändert mit zurück.
+ *   strip   Räumen nach einem ausdrücklichen Widerruf: der eigene Bestand auf
+ *           dem Server wird ohne sie neu geschrieben. Dieses Gerät behält sie.
+ *
+ * WAS EIN GERÄT NICHT SENDEN DARF, DARF ES AUCH NIE LÖSCHEN. Nicht gefragt,
+ * andere Fassung, keine Auskunft oder ein fremder Bestand heisst deshalb
+ * `hold` — eine fehlende Einwilligung ist kein Auftrag zu löschen, und im Team
+ * hängen an demselben Bestand auch Angaben, für die ein anderer eingewilligt
+ * hat. Geräumt wird je Gerät einmal (`cleaned`): was danach dort steht, hat
+ * jemand mit gültiger Einwilligung geschrieben.
+ */
+export type SensitiveRule = 'with' | 'hold' | 'strip'
+
+export function sensitiveRule(consent: SensitiveConsentAnswer, ownPool: boolean, cleaned: boolean): SensitiveRule {
+  if (consent === 'granted') return 'with'
+  return consent === 'withdrawn' && ownPool && !cleaned ? 'strip' : 'hold'
 }

@@ -11,6 +11,8 @@ import { stubSession } from './helpers'
  */
 
 export const USER = '00000000-0000-4000-8000-000000000001'
+/** Ein zweites Konto: Trainer im Team von `USER`. */
+export const TRAINER = '00000000-0000-4000-8000-000000000003'
 
 export type Row = Record<string, unknown>
 
@@ -38,6 +40,8 @@ export class FakeServer {
   calls: string[] = []
   /** Wessen Bestand `my_pool_owner` nennt — für Teams ein anderer als das Konto. */
   poolOwner = USER
+  /** Dasselbe je Konto, wenn mehrere Konten mitspielen. */
+  pools: Record<string, string> = {}
   /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
   maxRows = 1000
   /** Antworten auf Bestellung: die nächste passende Anfrage bekommt diesen Fehler; 'lost' = geschrieben, Antwort verloren. */
@@ -107,11 +111,16 @@ export class FakeServer {
     return this.series.filter((r) => r.kind === kind && !r.deleted_at)
   }
 
-  async attach(context: BrowserContext | Page) {
-    await context.route('**/*.supabase.co/**', (route) => this.handle(route))
+  /** Wie `can_use_pool`: der eigene Bestand immer, ein fremder nur als Trainer seines Teams. */
+  private mayUse(user: string, owner: unknown): boolean {
+    return owner === user || owner === (this.pools[user] ?? this.poolOwner)
   }
 
-  private async handle(route: Route) {
+  async attach(context: BrowserContext | Page, user = USER) {
+    await context.route('**/*.supabase.co/**', (route) => this.handle(route, user))
+  }
+
+  private async handle(route: Route, user: string) {
     const req = route.request()
     const url = new URL(req.url())
     const method = req.method()
@@ -126,21 +135,25 @@ export class FakeServer {
     const at = this.faults.findIndex((f) => f.match(method, req.url()))
     const fault = at >= 0 ? this.faults.splice(at, 1)[0].status : null
     if (typeof fault === 'number') return json(fault, { message: 'Fehler im Prüflauf' })
-    if (path.endsWith('/auth/v1/token')) return json(200, stubSession())
+    if (path.endsWith('/auth/v1/token')) return json(200, stubSession(undefined, user))
     if (path.endsWith('/auth/v1/logout')) return route.fulfill({ status: 204 })
-    if (path.endsWith('/auth/v1/user')) return json(200, { id: USER, email: 'pruef@baseline.test' })
-    if (path.endsWith('/rest/v1/rpc/my_pool_owner')) return json(200, this.poolOwner)
+    if (path.endsWith('/auth/v1/user')) return json(200, { id: user, email: 'pruef@baseline.test' })
+    if (path.endsWith('/rest/v1/rpc/my_pool_owner')) return json(200, this.pools[user] ?? this.poolOwner)
     this.calls.push(`${method} ${path.split('/').pop()}`)
     this.number()
     if (path.endsWith('/rest/v1/rpc/push_series')) {
-      const answers = this.pushSeries(req.postDataJSON() as { p_owner: string; p_rows: Row[] })
+      const body = req.postDataJSON() as { p_owner: string; p_rows: Row[] }
+      if (!this.mayUse(user, body.p_owner)) return json(403, { code: '42501', message: 'nicht dein Bestand' })
+      const answers = this.pushSeries(body)
       return fault === 'lost' ? route.abort('connectionreset') : json(200, answers)
     }
-    const table = path.endsWith('/rest/v1/sync_revisions') ? [{ owner_id: this.poolOwner, revision: this.revision, purged_through: this.purgedThrough }] : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : null
+    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : null
     if (!table) return path.includes('/rest/v1/') ? json(200, []) : route.abort()
 
     const filters = [...url.searchParams].filter(([k]) => !['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(k))
+    // Zeilenschutz: Fremdes fehlt still, wie beim echten Dienst.
     const matches = (row: Row) =>
+      (row.owner_id === undefined || this.mayUse(user, row.owner_id)) &&
       filters.every(([key, value]) => {
         const [op, ...rest] = value.split('.')
         const arg = rest.join('.')
@@ -193,6 +206,7 @@ export class FakeServer {
       const conflict = url.searchParams.get('on_conflict')?.split(',') ?? (table === this.documents ? ['owner_id', 'athlete_id'] : [])
       const written: Row[] = []
       for (const incoming of Array.isArray(body) ? body : [body]) {
+        if (incoming.owner_id !== undefined && !this.mayUse(user, incoming.owner_id)) return json(403, { code: '42501', message: 'new row violates row-level security policy' })
         const found = table.find((r) => conflict.every((k) => r[k] === incoming[k]))
         if (found && !url.searchParams.get('on_conflict')) return json(409, { code: '23505', message: 'duplicate key' })
         const row = found ?? { deleted_at: null }
@@ -239,10 +253,10 @@ export function filledStore(): StoredData {
 
 // --- Geräte -------------------------------------------------------------------
 
-export async function device(browser: Browser, server: FakeServer, store: StoredData, extra: Record<string, string> = {}): Promise<{ context: BrowserContext; page: Page }> {
+export async function device(browser: Browser, server: FakeServer, store: StoredData, extra: Record<string, string> = {}, user = USER): Promise<{ context: BrowserContext; page: Page }> {
   const context = await browser.newContext()
   await context.route('**/fonts.g**', (route) => route.abort())
-  await server.attach(context)
+  await server.attach(context, user)
   await context.addInitScript(({ store, session, extra }) => {
     if (sessionStorage.getItem('geraet')) return
     sessionStorage.setItem('geraet', '1')
@@ -256,7 +270,7 @@ export async function device(browser: Browser, server: FakeServer, store: Stored
     localStorage.setItem('kydon.auth', JSON.stringify(session))
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     for (const [key, value] of Object.entries(extra)) localStorage.setItem(key, value)
-  }, { store, session: stubSession(), extra })
+  }, { store, session: stubSession(undefined, user), extra })
   const page = await context.newPage()
   return { context, page }
 }

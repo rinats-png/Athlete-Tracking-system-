@@ -1,10 +1,11 @@
 /**
  * Ablage der Referenzwiederholungen (R12.19c): Datentyp, Grenzen, Auswahl je
- * Übung, Ansicht und Modell. Eigene Blattdatei ohne Importe — der
+ * Übung, Ansicht und Modell. Eigene Blattdatei, nur mit der Listengrenze — der
  * Gerätespeicher (`schema.ts`, `AppDataProvider`) braucht nur das und soll
  * beim Start weder den Zähler noch die Bewegungsmodelle mitladen (wie
  * `feedback/quality.ts`). Rechnen: `referenceReps.ts`.
  */
+import { keepWithin } from './listLimit'
 /**
  * Fassung der Referenzwiederholungen.
  * - `kydon-refreps-1` (R12.19c): Zähler 1.0.0 ohne Vorverarbeitung; nach dem
@@ -73,10 +74,11 @@ export interface ReferenceRepsV1 {
 
 const keyOf = (r: Pick<ReferenceRepsV1, 'rule' | 'view' | 'model'>) => `${r.rule}|${r.view}|${r.model ?? ''}`
 
-/** Neue Referenz aufnehmen: je Übung, Ansicht und Modell nur die jüngste; jüngste zuerst, höchstens {@link REFERENCE_MAX}. */
+/** Neue Referenz aufnehmen: je Übung, Ansicht und Modell nur die jüngste; jüngste zuerst, höchstens {@link REFERENCE_MAX} — Zusammengeführtes fällt nicht heraus ({@link keepWithin}). */
 export function keepReferences(list: readonly ReferenceRepsV1[], next: ReferenceRepsV1): ReferenceRepsV1[] {
   const k = keyOf(next)
-  return [next, ...list.filter((r) => r.id !== next.id && keyOf(r) !== k)].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0)).slice(0, REFERENCE_MAX)
+  const all = [next, ...list.filter((r) => r.id !== next.id && keyOf(r) !== k)].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))
+  return keepWithin(all, list.length, REFERENCE_MAX)
 }
 
 /** Referenzen der aktuellen Fassung ({@link REFERENCE_ALGO}); veraltete bleiben im Bestand, werden aber weder gezeigt noch angewandt. */

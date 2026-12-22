@@ -4,6 +4,7 @@ import { FOCUS_HARD_LIMIT, FOCUS_NOTE_MAX } from '@/domain/trainingFocus'
 import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_DETAIL_MAX } from '@/domain/motionRecord'
 import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceRecord'
 import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
+import { MERGE_ROOM } from '@/domain/listLimit'
 
 /**
  * Schema, Validierung und Migration des lokalen Bestands.
@@ -22,13 +23,6 @@ import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
  */
 
 export const CURRENT_SCHEMA_VERSION = 51
-
-/**
- * Obergrenzen dieser Listen ab Version 51: doppelt bis dreifach dessen, was die
- * Bildschirme zulassen. Führt der Abgleich zwei Geräte zusammen, die beide bis
- * zur Grenze gefüllt sind, darf kein Eintrag wegfallen.
- */
-export const MERGE_ROOM = 3
 
 // --- Bausteine ---------------------------------------------------------------
 

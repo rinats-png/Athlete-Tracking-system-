@@ -408,9 +408,11 @@ useAutoSync (AppShell): Start +2 s, Änderung +12 s, Netz zurück, Rückkehr nac
 SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  syncOnce()
   →  Besitzermarke kydon.sync.user: fremdes Konto auf dem Gerät? dann nichts schreiben
-  →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung, sonst
-     athleteWithoutSensitive (docs/datenschutz-art9-abgleich.md)
-  →  rpc('my_pool_owner')  (Pool wechseln? dann lokalen Bestand ersetzen)
+  →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung; sonst
+     bleiben sie auf beiden Seiten, wie sie sind — weder gesendet noch gelöscht
+     (sensitiveRule, docs/datenschutz-art9-abgleich.md)
+  →  rpc('my_pool_owner')  (Pool wechseln? Ungesendetes sichern, dann lokalen
+     Bestand ersetzen; aus dem eigenen Konto heraus vorher alles hochschicken)
   →  sync_revisions, Köpfe, geänderte Dokumente, Zeilen über dem Lesestand holen
   →  Drei-Wege-Vergleich und saveData() in einem Zug (SyncTarget.write)
   →  gemeinsamen Stand speichern (kydon.sync.base.v1)

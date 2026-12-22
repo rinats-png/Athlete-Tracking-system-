@@ -7,6 +7,11 @@ import { reconcileSeries, type ReadRow, type SeriesBase } from '../src/domain/sy
 import { DELETIONS_KEEP, entriesOf, hashOf, markDeletions, newerMark, packMarks, type DeletionMark, type Entry } from '../src/domain/syncRecords'
 import { applyRestore, defaultSelection, planRestore, separatePersons, undoRestore } from '../src/domain/restore'
 import { continueBlock } from '../src/domain/trainingBlock'
+import { CALIBRATION_PER_VIEW, MOTION_ENTRIES_MAX, keepCalibrations, keepMotionEntries } from '../src/domain/motionRecord'
+import { REFERENCE_MAX, keepReferences } from '../src/domain/referenceRecord'
+import { unsentOnly } from '../src/domain/unsent'
+import { adoptRemote, keepHidden } from '../src/domain/documentMerge'
+import { athleteWithoutSensitive, sensitiveRule } from '../src/domain/sensitiveData'
 
 /**
  * Zusammenführen, Löschen, Wiederherstellen — die Regeln ohne Netz.
@@ -183,6 +188,27 @@ test.describe('Zeitreihen', () => {
     expect(run(one({ deletions: [gone('diary', 'd1')] }), [], base).pushes).toMatchObject([{ id: 'd1', value: null, expected: 7 }])
   })
 
+  test('derselbe Tag unter zwei Kennungen: hat das andere Gerät ihn schon zusammengeführt und entschieden, wird hier nicht noch einmal gefragt', () => {
+    const mine = diary('x2', '2026-12-01', { weightKg: 80, note: 'gemeinsam' })
+    const base = { 'diary/x2': [7, run(one({ diary: [mine] }), [], {}, true).pushes[0].shared!] } as SeriesBase
+    const merged: ReadRow[] = [row(diary('x1', '2026-12-01', { weightKg: 81, note: 'gemeinsam' }), 9), { area: 'diary', id: 'x2', revision: 10, value: null, own: false }]
+    const plan = run(one({ diary: [mine] }), merged, base)
+    expect(plan.conflicts).toEqual([])
+    expect(plan.local.diary.map((e) => [e.id, e.weightKg, e.note])).toEqual([['x1', 81, 'gemeinsam']])
+    // Hat dieses Gerät seither selbst geändert, entscheidet weiter ein Mensch.
+    expect(run(one({ diary: [{ ...mine, weightKg: 82 }] }), merged, base).conflicts).toMatchObject([{ id: 'x1', fields: ['weightKg'] }])
+    // Ist der Grabstein der alten Kennung schon abgeräumt, gilt dasselbe.
+    expect(reconcileSeries(one({ diary: [mine] }), merged.slice(0, 1), base, [], { full: true, purgedThrough: 8 }).conflicts).toEqual([])
+  })
+
+  test('derselbe Tag unter zwei Kennungen, beide stehen noch da: was nur hier steht, gilt nicht als dort gelöscht', () => {
+    const mine = diary('x2', '2026-12-01', { weightKg: 80 })
+    const base = { 'diary/x2': [7, run(one({ diary: [mine] }), [], {}, true).pushes[0].shared!] } as SeriesBase
+    const plan = run(one({ diary: [mine] }), [row(diary('x1', '2026-12-01', { steps: 9000 }), 9)], base)
+    expect(plan.conflicts).toEqual([])
+    expect(plan.local.diary.map((e) => [e.id, e.weightKg, e.steps])).toEqual([['x1', 80, 9000]])
+  })
+
   test('die Uhr entscheidet nicht: die jüngere Änderung ohne Konflikt gilt, auch mit älterem Zeitstempel', () => {
     const old = diary('d1', '2026-12-01', { weightKg: 80, updatedAt: LATER })
     const base = { 'diary/d1': [7, run(one({ diary: [old] }), [], {}, true).pushes[0].shared!] } as SeriesBase
@@ -329,5 +355,122 @@ test.describe('Eine Sicherung zurückspielen', () => {
     const next = applyRestore(now, split, plan, defaultSelection(plan), LATER).data
     expect(next.athletes.map((a) => [a.id, a.name, ids(a.results)])).toEqual([[now.athletes[0].id, 'Ada', ['r1']], ['neu', 'Bea', ['r9']]])
     expect(entriesOf(next.athletes[0], 'results').size).toBe(1)
+  })
+
+  /** `athlete-1`, wie ihn jeder frische Bestand hat; mit `patch` ist das Profil ausgefüllt, mehr trägt er nicht. */
+  const profileOnly = (patch: object = {}, createdAt = AT): StoredAthlete => one({ createdAt, profile: { ...emptyData().athletes[0].profile, ...patch } })
+  const store = (...athletes: StoredAthlete[]): StoredData => ({ ...emptyData(), athletes, activeAthleteId: athletes[0].id })
+  const ADA = { sex: 'female', birthDate: '1999-04-01' }
+
+  test('ein Athlet mit nur einem Profil steht auf einem frischen Gerät als eigener in der Vorschau und kommt mit', () => {
+    const now = emptyData()
+    const backup = store(profileOnly(ADA), one({ id: 'b2', name: 'Bea', results: [result('r1')] }))
+    const plan = planRestore(now, backup, { createdAt: AT })
+    expect(plan.items.map((i) => [i.area, i.id, i.state])).toEqual([['person', 'athlete-1', 'new'], ['person', 'b2', 'new']])
+    const { data: next, applied } = applyRestore(now, backup, plan, defaultSelection(plan), LATER)
+    expect(next.athletes.map((a) => a.id)).toEqual(['athlete-1', 'b2'])
+    expect(next.athletes[0].profile).toMatchObject(ADA)
+    expect(hashOf(undoRestore(next, now, applied).data.athletes)).toBe(hashOf(now.athletes))
+  })
+
+  test('aus einem anderen Konto: auch ein reines Profil ist ein Mensch und wird nicht zur Änderung am eigenen', () => {
+    const now = store(profileOnly({ sex: 'male', birthDate: '1985-02-03' }))
+    const backup = store(profileOnly(ADA, '2026-01-01T00:00:00.000Z'), one({ id: 'b2', name: 'Bea', results: [result('r9')] }))
+    const split = separatePersons(now, backup, () => 'neu')
+    const plan = planRestore(now, split, { createdAt: AT })
+    expect(plan.items.map((i) => [i.area, i.id, i.state])).toEqual([['person', 'neu', 'new'], ['person', 'b2', 'new']])
+    const next = applyRestore(now, split, plan, new Set(plan.items.map((i) => i.key)), LATER).data
+    expect(next.athletes.map((a) => [a.id, a.profile.birthDate])).toEqual([['athlete-1', '1985-02-03'], ['neu', '1999-04-01'], ['b2', null]])
+  })
+})
+
+/** Der Abgleich hat mehrere Geräte zusammengeführt: die Liste ist länger, als ein Gerät allein sie führte. */
+test.describe('Obergrenzen: Zusammengeführtes fällt nicht durch Kürzen heraus', () => {
+  const at = (i: number) => new Date(Date.UTC(2026, 0, 1) + i * 60_000).toISOString()
+  const many = <T,>(n: number, make: (i: number) => object): T[] => Array.from({ length: n }, (_, i) => make(i) as T).reverse()
+  type Motion = Parameters<typeof keepMotionEntries>[1]
+  type Calibration = Parameters<typeof keepCalibrations>[1]
+  type Reference = Parameters<typeof keepReferences>[1]
+  const motion = (i: number) => ({ id: `m${i}`, measuredAt: at(i) })
+  const calibration = (view: string) => (i: number) => ({ id: `${view}${i}`, view, createdAt: at(i) })
+  const reference = (i: number) => ({ id: `r${i}`, rule: `rule_${i}`, view: 'side', model: null, createdAt: at(i) })
+
+  test('Bewegungsaufnahmen: nach 260 zusammengeführten löscht die nächste Aufnahme keine', () => {
+    const list = many<Motion>(260, motion)
+    const next = keepMotionEntries(list, motion(300) as Motion)
+    expect(next).toHaveLength(261)
+    expect(next[0].id).toBe('m300')
+    // Auf einem einzelnen Gerät verdrängt die neue wie bisher die älteste.
+    const full = keepMotionEntries(many<Motion>(MOTION_ENTRIES_MAX, motion), motion(300) as Motion)
+    expect([full.length, full[0].id, full.at(-1)!.id]).toEqual([MOTION_ENTRIES_MAX, 'm300', 'm1'])
+  })
+
+  test('Kalibrierungen und Referenzen: dasselbe', () => {
+    const side = many<Calibration>(CALIBRATION_PER_VIEW + 2, calibration('side'))
+    expect(keepCalibrations(side, calibration('side')(9) as Calibration)).toHaveLength(CALIBRATION_PER_VIEW + 3)
+    // Je Ansicht für sich: die zusammengeführte Seitenansicht hebt die Grenze der Frontansicht nicht auf.
+    const front = many<Calibration>(CALIBRATION_PER_VIEW, calibration('front'))
+    expect(keepCalibrations([...side, ...front], calibration('front')(9) as Calibration).map((c) => c.id).sort()).toEqual(['front1', 'front2', 'front9', 'side0', 'side1', 'side2', 'side3', 'side4'])
+    expect(keepReferences(many<Reference>(REFERENCE_MAX + 6, reference), reference(99) as Reference)).toHaveLength(REFERENCE_MAX + 7)
+    expect(keepReferences(many<Reference>(REFERENCE_MAX, reference), reference(99) as Reference)).toHaveLength(REFERENCE_MAX)
+  })
+})
+
+test.describe('Ungesendetes beim Wechsel des Bestands', () => {
+  const day = { id: 't1', title: 'Test', plannedOn: '2026-12-15' } as unknown as StoredData['testDays'][number]
+  const team = (patch: Partial<StoredAthlete> = {}): StoredData => ({ ...emptyData(), athletes: [one({ name: 'Bea', results: [result('r1')], workouts: [], ...patch })] })
+
+  test('fehlt der gemeinsame Stand, zählt nur, was nach dem letzten Abgleich entstand', () => {
+    const store = team({ results: [result('r1'), result('r2', 3100, { createdAt: LATER })], diary: [diary('d1', '2026-12-01'), diary('d2', '2026-12-02', { weightKg: 80, updatedAt: LATER })] })
+    const since = '2026-12-05T00:00:00.000Z'
+    const kept = unsentOnly(store, null, { since })!
+    expect([kept.count, ids(kept.data.athletes[0].results), ids(kept.data.athletes[0].diary)]).toEqual([2, ['r2'], ['d2']])
+    expect(unsentOnly(team(), null, { since })).toBeNull()
+    expect(unsentOnly(team({ createdAt: LATER }), null, { since })!.count, 'ein danach angelegter Athlet ganz').toBe(2)
+    expect(unsentOnly(store, null, { since: null }), 'nie abgeglichen: nichts bestimmbar').toBeNull()
+    // Der eigene Bestand ohne gemeinsamen Stand bleibt ganz.
+    expect(unsentOnly(store, null)!.count).toBe(5)
+  })
+
+  test('Testtage stehen auf keinem Server: sie sind immer dabei, auch ohne Athleten', () => {
+    const kept = unsentOnly({ ...team(), testDays: [day] }, null, { since: LATER })!
+    expect([kept.count, kept.data.testDays.map((d) => d.id), kept.data.athletes.length]).toEqual([1, ['t1'], 1])
+    expect(JSON.stringify(kept.data)).not.toContain('Bea')
+  })
+})
+
+test.describe('Gesundheitsnahe Angaben zurückhalten', () => {
+  const observation = (id: string, key: string) => ({ id, key, observedAt: AT, value: 50, device: '', note: '', createdAt: AT }) as unknown as StoredAthlete['observations'][number]
+  const there = one({
+    profile: { ...emptyData().athletes[0].profile, restingHr: 52 },
+    biometrics: [{ ...weight('a', 80, '2026-12-20'), bodyFatPercent: 14 }, { ...weight('b', 0, '2026-12-19'), bodyWeightKg: null, restingHr: 50 }, weight('c', 79, '2026-12-18')],
+    observations: [observation('o1', 'hrv_rmssd_ms'), observation('o2', 'y_balance_composite'), observation('o3', 'hrv_rmssd_ms')],
+  })
+  const seen = athleteWithoutSensitive(there)
+
+  test('ohne eigene Änderung entsteht kein Unterschied: es wird nichts geschrieben', () => {
+    expect(seen.biometrics.map((b) => b.measuredOn), 'ein Körperwert nur mit Ruhepuls ist hier keiner').toEqual(['2026-12-20', '2026-12-18'])
+    expect(keepHidden(there, seen)).toEqual(there)
+    expect(adoptRemote(there, seen, false)).toEqual(there)
+  })
+
+  test('Geändertes und Gelöschtes gilt, das Zurückgehaltene daran bleibt', () => {
+    const next = keepHidden(there, {
+      ...seen,
+      biometrics: [weight('c', 78, '2026-12-18')],
+      observations: [observation('neu', 'y_balance_composite')],
+      deletions: [gone('biometrics', '2026-12-20'), gone('observations', 'o1'), gone('observations', 'o2')],
+    })
+    expect(next.biometrics.map((b) => [b.measuredOn, b.bodyWeightKg, b.bodyFatPercent, b.restingHr])).toEqual([['2026-12-20', null, 14, null], ['2026-12-19', null, null, 50], ['2026-12-18', 78, null, null]])
+    expect(ids(next.observations)).toEqual(['neu', 'o1', 'o3'])
+    expect(next.deletions.map((m) => m.id), 'was noch dasteht, ist nicht als gelöscht vermerkt').toEqual(['o2'])
+  })
+
+  test('nur der ausdrückliche Widerruf räumt, nur im eigenen Bestand, einmal', () => {
+    expect(sensitiveRule('granted', false, false)).toBe('with')
+    expect(sensitiveRule('withdrawn', true, false)).toBe('strip')
+    expect(sensitiveRule('withdrawn', true, true)).toBe('hold')
+    for (const own of [true, false]) for (const answer of ['none', null] as const) expect(sensitiveRule(answer, own, false)).toBe('hold')
+    expect(sensitiveRule('withdrawn', false, false)).toBe('hold')
   })
 })

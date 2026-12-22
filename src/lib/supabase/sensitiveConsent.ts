@@ -7,16 +7,18 @@ import {
   writeSensitiveConsent,
   type SensitiveConsentKind,
 } from '@/lib/sensitiveConsent'
+import type { SensitiveConsentAnswer } from '@/domain/sensitiveData'
 
 /**
  * Einwilligung in den Abgleich gesundheitsnaher Angaben — der Weg zum Server.
  *
- * `resolveSensitiveConsent` läuft am Anfang jedes Abgleichs und beantwortet
- * genau eine Frage: dürfen gesundheitsnahe Angaben in DIESEM Lauf mit? Ja nur,
- * wenn der Server eine gültige Einwilligung für die aktuelle Fassung kennt.
- * Kann er nicht gefragt werden (Tabelle fehlt, Fehler), lautet die Antwort
- * `null`: es geht nichts Gesundheitsnahes hinaus, und der Abgleich löscht auch
- * nichts, was mit Einwilligung schon oben liegt.
+ * `resolveSensitiveConsent` läuft am Anfang jedes Abgleichs. Mit gehen
+ * gesundheitsnahe Angaben nur bei `granted`: der Server kennt eine gültige
+ * Einwilligung für die aktuelle Fassung. Sonst unterscheidet die Antwort, WARUM
+ * nicht — nur ein ausdrücklicher Widerruf (`withdrawn`) ist ein Auftrag, sie
+ * vom Server zu entfernen. Nie gefragt oder eine neue Fassung (`none`) und
+ * keine Auskunft (`null`: Tabelle fehlt, Fehler) sind keiner
+ * (`sensitiveRule` in domain/sensitiveData.ts).
  */
 
 interface ConsentRow {
@@ -60,12 +62,12 @@ async function pushPending(supabase: SupabaseClient, userId: string, email: stri
   }
 }
 
-export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: string, email: string | null): Promise<boolean | null> {
+export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: string, email: string | null): Promise<SensitiveConsentAnswer> {
   try {
     await pushPending(supabase, userId, email)
     const local = readSensitiveConsent()
-    // Ein Widerruf, der noch nicht oben ist, gilt hier schon.
-    if (local.pending) return false
+    // Ein Widerruf, der noch nicht oben ist, gilt hier schon; eine Einwilligung erst, wenn sie dort steht.
+    if (local.pending) return local.state === 'withdrawn' ? 'withdrawn' : 'none'
 
     const { data, error } = await supabase
       .from('sensitive_consents')
@@ -85,7 +87,8 @@ export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: 
       // Auf dem Server steht keine (gültige) Einwilligung mehr — etwa eine neue Fassung.
       writeSensitiveConsent({ ...local, state: 'unset', pending: false })
     }
-    return valid
+    if (valid) return 'granted'
+    return row?.withdrawn_at || local.state === 'withdrawn' ? 'withdrawn' : 'none'
   } catch {
     return null
   }
