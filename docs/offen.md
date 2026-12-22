@@ -14,9 +14,12 @@ Stand: 22. Dezember 2026
 | Datenverlust aus der Gegenprüfung des Abgleichs: Gesundheitsangaben werden durch Trainer ohne Einwilligung bzw. nach fehlgeschlagener Einwilligungsabfrage gelöscht; Testtage und Löschungen gehen beim Teambeitritt verloren (9 Befunde). Vor jeder Auslieferung beheben | Entwicklung (läuft) |
 | Abgleich gegen echtes Supabase (lokaler Stack) | Entwicklung (läuft) |
 | «Besser/schlechter»-Regel hält ihr 95-%-Band nicht (`docs/forschung/dossiers/B06-messfehler.md`); neue Schwellen sind eine Betreiberentscheidung | Entwicklung, dann Betreiber |
-| `npm audit`: 2 kritisch, 1 hoch, 7 mittel — Pakete anheben? | Betreiber |
+| `npm audit`: Zweig `sp-a11y` senkt auf 4 mittlere Befunde (wird eingefügt) | Entwicklung (läuft) |
 | 12 Entscheidungen in `docs/sprint/ENTSCHEIDUNGEN-OFFEN.md` | Betreiber |
 | Zeitpläne (Berichte, Monatslauf) sind angelegt, aber noch nie ausgelöst worden | erster Lauf |
+## Stand 22.12. — Quellentexte bereinigt
+
+Unbelegte Zahlenanker und überholte Aussagen entfernt. Was eine Entscheidung braucht: [sprint/OFFEN-PROTOKOLLE.md](sprint/OFFEN-PROTOKOLLE.md).
 
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 

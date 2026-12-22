@@ -963,9 +963,9 @@
     "en": "Judo performance check",
     "de": "Judo Performance Check"
   },
-  "SJFT index and throws, grip hang time, pull-ups, grip strength, aerobic capacity. The five quantities with published judo references.": {
-    "en": "SJFT index and throws, grip hang time, pull-ups, grip strength, aerobic capacity. The five quantities with published judo references.",
-    "de": "SJFT-Index und Würfe, Griffhaltezeit, Klimmzüge, Griffkraft, aerobe Kapazität. Die fünf Grössen, für die es im Judo publizierte Referenzen gibt."
+  "SJFT index and throws, grip hang time, pull-ups, grip strength, aerobic capacity.": {
+    "en": "SJFT index and throws, grip hang time, pull-ups, grip strength, aerobic capacity.",
+    "de": "SJFT-Index und Würfe, Griffhaltezeit, Klimmzüge, Griffkraft, aerobe Kapazität."
   },
   "Combat athlete check": {
     "en": "Combat athlete check",
@@ -1807,9 +1807,9 @@
     "en": "Wall balls",
     "de": "Wall Balls"
   },
-  "The closing station of the HYROX format and regularly where the race is decided. Whole-body strength endurance under high respiratory load.": {
-    "en": "The closing station of the HYROX format and regularly where the race is decided. Whole-body strength endurance under high respiratory load.",
-    "de": "Die abschliessende Station im HYROX-Format und regelmässig die, an der das Rennen entschieden wird. Ganzkörper-Kraftausdauer unter hoher Atemlast."
+  "75 repetitions for time. In the HYROX 26/27 rulebook the wall ball station is longer (100 repetitions). Whole-body strength endurance under high respiratory load.": {
+    "en": "75 repetitions for time. In the HYROX 26/27 rulebook the wall ball station is longer (100 repetitions). Whole-body strength endurance under high respiratory load.",
+    "de": "75 Wiederholungen auf Zeit. Im HYROX-Regelwerk 26/27 ist die Wall-Ball-Station länger (100 Wiederholungen). Ganzkörper-Kraftausdauer unter hoher Atemlast."
   },
   "75 repetitions for time, full squat and target height reached. Record ball weight and target height — both change the time considerably.": {
     "en": "75 repetitions for time, full squat and target height reached. Record ball weight and target height — both change the time considerably.",
@@ -1883,9 +1883,9 @@
     "en": "FTP 20 min",
     "de": "FTP 20 min"
   },
-  "The established field estimate of threshold power: 95 % of mean power over 20 minutes. Not a lab value, but the most accurate number obtainable without one.": {
-    "en": "The established field estimate of threshold power: 95 % of mean power over 20 minutes. Not a lab value, but the most accurate number obtainable without one.",
-    "de": "Die etablierte Feldschätzung der Schwellenleistung: 95 % der mittleren Leistung über 20 Minuten. Kein Laborwert, aber die genaueste Zahl, die ohne Labor erreichbar ist."
+  "The established field estimate of threshold power: 95 % of mean power over 20 minutes. Not a lab value.": {
+    "en": "The established field estimate of threshold power: 95 % of mean power over 20 minutes. Not a lab value.",
+    "de": "Die etablierte Feldschätzung der Schwellenleistung: 95 % der mittleren Leistung über 20 Minuten. Kein Laborwert."
   },
   "After a thorough warm-up, ride 20 minutes at a maximal steady effort. The app takes 95 % of it as FTP. Same bike and position as the comparison value.": {
     "en": "After a thorough warm-up, ride 20 minutes at a maximal steady effort. The app takes 95 % of it as FTP. Same bike and position as the comparison value.",
@@ -1939,9 +1939,9 @@
     "en": "Wingate",
     "de": "Wingate"
   },
-  "Anaerobic capacity over 30 seconds. The drop from peak to end power is more informative than mean power.": {
-    "en": "Anaerobic capacity over 30 seconds. The drop from peak to end power is more informative than mean power.",
-    "de": "Anaerobe Leistungsfähigkeit über 30 Sekunden. Der Abfall von der Spitzen- zur Endleistung ist die aussagekräftigere Zahl als die mittlere Leistung."
+  "Anaerobic capacity over 30 seconds.": {
+    "en": "Anaerobic capacity over 30 seconds.",
+    "de": "Anaerobe Leistungsfähigkeit über 30 Sekunden."
   },
   "Set resistance by body weight, 30 seconds maximal. Very taxing — not on the same day as other maximal tests.": {
     "en": "Set resistance by body weight, 30 seconds maximal. Very taxing — not on the same day as other maximal tests.",
@@ -2427,9 +2427,9 @@
     "en": "CSS",
     "de": "CSS"
   },
-  "The threshold in the water, computed from two time trials — the counterpart to cycling FTP. Needs neither a laboratory nor lactate sampling.": {
-    "en": "The threshold in the water, computed from two time trials — the counterpart to cycling FTP. Needs neither a laboratory nor lactate sampling.",
-    "de": "Die Schwelle im Wasser, aus zwei Zeitfahren gerechnet — das Gegenstück zur FTP im Radsport. Braucht kein Labor und keine Laktatmessung."
+  "An estimate of threshold pace in the water, computed from two time trials. Needs neither a laboratory nor lactate sampling.": {
+    "en": "An estimate of threshold pace in the water, computed from two time trials. Needs neither a laboratory nor lactate sampling.",
+    "de": "Ein Schätzwert für das Schwellentempo im Wasser, aus zwei Zeitfahren gerechnet. Braucht kein Labor und keine Laktatmessung."
   },
   "Swim 400 m maximally, recover fully (at least ten easy minutes), then 200 m maximally. Both from a push start, not a dive. The pace per 100 m follows from the difference between the two times divided by two. Record the pool length: short and long course differ by several seconds, and switching between them looks like a change in form.": {
     "en": "Swim 400 m maximally, recover fully (at least ten easy minutes), then 200 m maximally. Both from a push start, not a dive. The pace per 100 m follows from the difference between the two times divided by two. Record the pool length: short and long course differ by several seconds, and switching between them looks like a change in form.",
@@ -4055,9 +4055,9 @@
     "en": "Save device, glove, punch type, distance, stance and target height; do not compare values from different systems directly.",
     "de": "Gerät, Handschuh, Schlagart, Distanz, Stand und Zielhöhe speichern; Werte verschiedener Systeme nicht direkt vergleichen."
   },
-  "Peak force in N per jab/cross/hook. Source anchor device-dependent: Olympic cross 3427±811 N; other elite cross ~3000–4300 N.": {
-    "en": "Peak force in N per jab/cross/hook. Source anchor device-dependent: Olympic cross 3427±811 N; other elite cross ~3000–4300 N.",
-    "de": "Peak Force N je Jab/Cross/Hook. Quellenanker geräteabhängig: Olympia-Cross 3427±811 N; weitere Elite-Cross ~3000–4300 N."
+  "Peak force in N per jab/cross/hook; device-dependent.": {
+    "en": "Peak force in N per jab/cross/hook; device-dependent.",
+    "de": "Peak Force N je Jab/Cross/Hook; geräteabhängig."
   },
   "PowerKube, standardised gloves, scale.": {
     "en": "PowerKube, standardised gloves, scale.",
@@ -4091,9 +4091,9 @@
     "en": "Compare only PowerKube values with each other; same setup and gloves.",
     "de": "Nur PowerKube-Werte untereinander vergleichen; gleiches Setup und Handschuhe."
   },
-  "W/kg. Source anchor top 10 vs bottom 10: male jab 274/90, cross 484/199, hook 638/291; female 140/62, 287/145, 330/184.": {
-    "en": "W/kg. Source anchor top 10 vs bottom 10: male jab 274/90, cross 484/199, hook 638/291; female 140/62, 287/145, 330/184.",
-    "de": "W/kg. Quellenanker Top-10 vs Bottom-10: M Jab 274/90, Cross 484/199, Hook 638/291; F 140/62, 287/145, 330/184."
+  "W/kg.": {
+    "en": "W/kg.",
+    "de": "W/kg."
   },
   "Cardiopulmonary exercise testing, treadmill or cycle ergometer.": {
     "en": "Cardiopulmonary exercise testing, treadmill or cycle ergometer.",
@@ -4150,10 +4150,6 @@
   "Record time, HR and optionally lactate.": {
     "en": "Record time, HR and optionally lactate.",
     "de": "Zeit, HF und optional Laktat erfassen."
-  },
-  "Until exhaustion; source: mean TTE ~896 s.": {
-    "en": "Until exhaustion; source: mean TTE ~896 s.",
-    "de": "Bis Erschöpfung; Quelle: mittlere TTE ~896 s."
   },
   "Pace missed repeatedly, technique no longer compliant with the rules, medical stop.": {
     "en": "Pace missed repeatedly, technique no longer compliant with the rules, medical stop.",
@@ -4307,10 +4303,6 @@
     "en": "Record total duration.",
     "de": "Gesamtdauer erfassen."
   },
-  "Until exhaustion; elite ROC anchor 14.3 min.": {
-    "en": "Until exhaustion; elite ROC anchor 14.3 min.",
-    "de": "Bis Erschöpfung; Elite-ROC-Anker 14,3 min."
-  },
   "Pace/movement target missed repeatedly, technical instability, medical stop.": {
     "en": "Pace/movement target missed repeatedly, technical instability, medical stop.",
     "de": "Tempo/Bewegungsziel wiederholt verfehlt, technische Unsicherheit, medizinischer Abbruch."
@@ -4319,9 +4311,9 @@
     "en": "Identical FET audio and movement pattern only; same equipment and area.",
     "de": "Nur identisches FET-Audio und Bewegungsmuster; gleiche Ausrüstung und Fläche."
   },
-  "Time in min. Source anchor for elite classification: ≥14.3 min.": {
-    "en": "Time in min. Source anchor for elite classification: ≥14.3 min.",
-    "de": "Zeit min. Quellenanker für Eliteklassifikation: ≥14,3 min."
+  "Time in min.": {
+    "en": "Time in min.",
+    "de": "Zeit min."
   },
   "5-m course, lines, timing.": {
     "en": "5-m course, lines, timing.",
@@ -4355,9 +4347,9 @@
     "en": "Same shuttle definition, start technique and timing.",
     "de": "Gleiche Shuttledefinition, Starttechnik und Timing."
   },
-  "Time in s. Elite 12.43±0.95 s; Sub-Elite 13.28±0.93 s in the source.": {
-    "en": "Time in s. Elite 12.43±0.95 s; Sub-Elite 13.28±0.93 s in the source.",
-    "de": "Zeit s. Elite 12,43±0,95 s; Sub-Elite 13,28±0,93 s in Quelle."
+  "Time in s.": {
+    "en": "Time in s.",
+    "de": "Zeit s."
   },
   "Timing/motion capture system, fencing strip.": {
     "en": "Timing/motion capture system, fencing strip.",
@@ -4387,10 +4379,6 @@
     "en": "Same starting position, target distance and time definition.",
     "de": "Gleiche Startstellung, Zielentfernung und Zeitdefinition."
   },
-  "Time in s. Elite 0.18±0.03; Sub-Elite 0.21±0.04 in the source.": {
-    "en": "Time in s. Elite 0.18±0.03; Sub-Elite 0.21±0.04 in the source.",
-    "de": "Zeit s. Elite 0,18±0,03; Sub-Elite 0,21±0,04 in Quelle."
-  },
   "Marked agility course, timing.": {
     "en": "Marked agility course, timing.",
     "de": "Markierter Agility-Parcours, Timing."
@@ -4418,10 +4406,6 @@
   "Identical course, surface and timing.": {
     "en": "Identical course, surface and timing.",
     "de": "Identischer Parcours, Untergrund und Timing."
-  },
-  "Time in s; source anchor squad 5.63±0.28 s.": {
-    "en": "Time in s; source anchor squad 5.63±0.28 s.",
-    "de": "Zeit s; Quellenanker Kader 5,63±0,28 s."
   },
   "Dynamic single-leg balance and asymmetric reach.": {
     "en": "Dynamic single-leg balance and asymmetric reach.",
@@ -4855,9 +4839,9 @@
     "en": "Identical device/protocol only.",
     "de": "Nur identisches Gerät/Protokoll."
   },
-  "ms. Source finding: elite on average ~66 ms faster; total lunge response time ~753 ms.": {
-    "en": "ms. Source finding: elite on average ~66 ms faster; total lunge response time ~753 ms.",
-    "de": "ms. Quellenbefund: Elite im Mittel ~66 ms schneller; Gesamtantwortzeit Ausfall ~753 ms."
+  "Time in ms.": {
+    "en": "Time in ms.",
+    "de": "Zeit in ms."
   },
   "Mechanical load from acceleration peaks during boxing.": {
     "en": "Mechanical load from acceleration peaks during boxing.",
@@ -5211,9 +5195,9 @@
     "en": "10 km.",
     "de": "10 km."
   },
-  "Total time min:s; elite anchor source M <28:00, F <32:00.": {
-    "en": "Total time min:s; elite anchor source M <28:00, F <32:00.",
-    "de": "Gesamtzeit min:s; Eliteanker Quelle M <28:00, F <32:00."
+  "Total time min:s.": {
+    "en": "Total time min:s.",
+    "de": "Gesamtzeit min:s."
   },
   "Estimate of Functional Threshold Power from a maximal 20-min effort.": {
     "en": "Estimate of Functional Threshold Power from a maximal 20-min effort.",
@@ -5475,9 +5459,9 @@
     "en": "Document course profile, weather and race status.",
     "de": "Streckenprofil, Wetter und Wettkampfstatus dokumentieren."
   },
-  "Finish time; source ranges 2:30–3:00, 3:00–3:30, 3:30–4:00, 4:00–4:30, >4:30.": {
-    "en": "Finish time; source ranges 2:30–3:00, 3:00–3:30, 3:30–4:00, 4:00–4:30, >4:30.",
-    "de": "Finish Time; Quellenbänder 2:30–3:00, 3:00–3:30, 3:30–4:00, 4:00–4:30, >4:30."
+  "Finish time.": {
+    "en": "Finish time.",
+    "de": "Finish Time."
   },
   "Power meter/ergometer.": {
     "en": "Power meter/ergometer.",
@@ -5631,10 +5615,6 @@
     "en": "Record distance, course, weather, wind, drafting rule and event type.",
     "de": "Distanz, Kurs, Wetter, Wind, Drafting-Regel und Eventtyp speichern."
   },
-  "Total time. Source benchmark: M mean ~1:36, F mean ~1:46; top 20% M ~1:26, F ~1:30.": {
-    "en": "Total time. Source benchmark: M mean ~1:36, F mean ~1:46; top 20% M ~1:26, F ~1:30.",
-    "de": "Gesamtzeit. Quellenbenchmark: M Ø ~1:36, F Ø ~1:46; Top 20% M ~1:26, F ~1:30."
-  },
   "Measured course, timing.": {
     "en": "Measured course, timing.",
     "de": "Vermessener Kurs, Timing."
@@ -5658,10 +5638,6 @@
   "Record event/course conditions.": {
     "en": "Record event/course conditions.",
     "de": "Event-/Streckenbedingungen speichern."
-  },
-  "Source benchmark mean M ~2:53, F ~3:07; top 20% M ~2:35, F ~2:49.": {
-    "en": "Source benchmark mean M ~2:53, F ~3:07; top 20% M ~2:35, F ~2:49.",
-    "de": "Quellenbenchmark Ø M ~2:53, F ~3:07; Top 20% M ~2:35, F ~2:49."
   },
   "Standardised isometric dynamometer/force rig.": {
     "en": "Standardised isometric dynamometer/force rig.",
@@ -6235,10 +6211,6 @@
     "en": "Fixed dynamometer or force sensor",
     "de": "Fixiertes Dynamometer oder Kraftsensor"
   },
-  "Best time s. Basketball: best time; source band youth/professional approx. 2.5–3.5 s per level/sex.": {
-    "en": "Best time s. Basketball: best time; source band youth/professional approx. 2.5–3.5 s per level/sex.",
-    "de": "Bestzeit s. Basketball: Bestzeit; Quellenband Jugend/Profi ca. 2,5–3,5 s je Niveau/Geschlecht."
-  },
   "Vertical explosive strength.": {
     "en": "Vertical explosive strength.",
     "de": "Vertikale Explosivkraft."
@@ -6431,9 +6403,9 @@
     "en": "Store approach type, take-off leg/one- or two-legged.",
     "de": "Anlaufart, Absprungbein/ein- oder beidbeinig speichern."
   },
-  "Jump height cm; professional benchmarks in the source approx. M 68–74 cm, F 51–56 cm; device-dependent.": {
-    "en": "Jump height cm; professional benchmarks in the source approx. M 68–74 cm, F 51–56 cm; device-dependent.",
-    "de": "Sprunghöhe cm; Profi-Benchmarks in Quelle etwa M 68–74 cm, F 51–56 cm; geräteabhängig."
+  "Jump height cm; device-dependent.": {
+    "en": "Jump height cm; device-dependent.",
+    "de": "Sprunghöhe cm; geräteabhängig."
   },
   "Two parallel marks 91.4 cm apart, timer.": {
     "en": "Two parallel marks 91.4 cm apart, timer.",
@@ -6711,9 +6683,9 @@
     "en": "Same device/sampling; record playing time and position.",
     "de": "Gleiches Gerät/Sampling; Spielzeit und Position speichern."
   },
-  "km; professional source anchor M ~10–12 km, F ~8–10 km per match.": {
-    "en": "km; professional source anchor M ~10–12 km, F ~8–10 km per match.",
-    "de": "km; Profiquellenanker M ~10–12 km, F ~8–10 km pro Match."
+  "Distance in km.": {
+    "en": "Distance in km.",
+    "de": "Distanz in km."
   },
   "Distance above a defined speed threshold.": {
     "en": "Distance above a defined speed threshold.",
@@ -7063,10 +7035,6 @@
     "en": "8 × 1 km run plus 8 stations.",
     "de": "8 × 1 km Lauf plus 8 Stationen."
   },
-  "Total time. Source benchmark M Beginner 1:40–1:54, Average 1:24–1:39, Advanced 1:15–1:23, Elite <1:15; F 1:51–2:06, 1:36–1:50, 1:26–1:35, Elite <1:26.": {
-    "en": "Total time. Source benchmark M Beginner 1:40–1:54, Average 1:24–1:39, Advanced 1:15–1:23, Elite <1:15; F 1:51–2:06, 1:36–1:50, 1:26–1:35, Elite <1:26.",
-    "de": "Gesamtzeit. Quellenbenchmark M Beginner 1:40–1:54, Average 1:24–1:39, Advanced 1:15–1:23, Elite <1:15; F 1:51–2:06, 1:36–1:50, 1:26–1:35, Elite <1:26."
-  },
   "Sled push performance within the HYROX standard.": {
     "en": "Sled push performance within the HYROX standard.",
     "de": "Schlitten-Schubleistung innerhalb des HYROX-Standards."
@@ -7259,9 +7227,9 @@
     "en": "Keep bar height, angles, force plate/sampling identical.",
     "de": "Stangenhöhe, Winkel, Kraftplatte/Sampling identisch."
   },
-  "Peak force N/Nkg, RFD. Box source anchor: M heavyweight ~3418 N to flyweight ~2199 N; F flyweight ~1929 N, strawweight ~1740 N.": {
-    "en": "Peak force N/Nkg, RFD. Box source anchor: M heavyweight ~3418 N to flyweight ~2199 N; F flyweight ~1929 N, strawweight ~1740 N.",
-    "de": "Peak Force N/Nkg, RFD. Box-Quellenanker: M Heavyweight ~3418 N bis Flyweight ~2199 N; F Flyweight ~1929 N, Strawweight ~1740 N."
+  "Peak force N/Nkg, RFD.": {
+    "en": "Peak force N/Nkg, RFD.",
+    "de": "Peak Force N/Nkg, RFD."
   },
   "App standard: 10 continuous maximal two-legged jumps.": {
     "en": "App standard: 10 continuous maximal two-legged jumps.",
@@ -8255,9 +8223,9 @@
     "en": "Burpees 3 min",
     "de": "Burpees 3 min"
   },
-  "As many complete burpees as possible in three minutes. Highly reproducible (CV below 3 %).": {
-    "en": "As many complete burpees as possible in three minutes. Highly reproducible (CV below 3 %).",
-    "de": "So viele vollständige Burpees wie möglich in drei Minuten. Gut reproduzierbar (CV unter 3 %)."
+  "As many complete burpees as possible in three minutes.": {
+    "en": "As many complete burpees as possible in three minutes.",
+    "de": "So viele vollständige Burpees wie möglich in drei Minuten."
   },
   "From standing into a squat, jump the feet back into a plank, jump the feet forward again, stand up and extend. Every complete repetition counts.": {
     "en": "From standing into a squat, jump the feet back into a plank, jump the feet forward again, stand up and extend. Every complete repetition counts.",
@@ -8311,9 +8279,9 @@
     "en": "4×10 m",
     "de": "4×10 m"
   },
-  "Shuttle run four times over 10 m with three changes of direction. Acceleration and agility in a small space (HELENA battery).": {
-    "en": "Shuttle run four times over 10 m with three changes of direction. Acceleration and agility in a small space (HELENA battery).",
-    "de": "Pendellauf viermal über 10 m mit drei Richtungswechseln. Antritt und Wendigkeit auf kleinem Raum (HELENA-Batterie)."
+  "Shuttle run four times over 10 m with three changes of direction. Acceleration and agility in a small space.": {
+    "en": "Shuttle run four times over 10 m with three changes of direction. Acceleration and agility in a small space.",
+    "de": "Pendellauf viermal über 10 m mit drei Richtungswechseln. Antritt und Wendigkeit auf kleinem Raum."
   },
   "Two lines 10 m apart. On the signal sprint to the other line, step behind it with one foot, and back — four times 10 m in total. Time until crossing the finish line. Two attempts.": {
     "en": "Two lines 10 m apart. On the signal sprint to the other line, step behind it with one foot, and back — four times 10 m in total. Time until crossing the finish line. Two attempts.",

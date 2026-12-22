@@ -66,8 +66,8 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
     name: { de: 'Kritische Schwimmgeschwindigkeit (CSS)', en: 'Critical swim speed (CSS)' },
     shortName: { de: 'CSS', en: 'CSS' },
     summary: {
-      de: 'Die Schwelle im Wasser, aus zwei Zeitfahren gerechnet — das Gegenstück zur FTP im Radsport. Braucht kein Labor und keine Laktatmessung.',
-      en: 'The threshold in the water, computed from two time trials — the counterpart to cycling FTP. Needs neither a laboratory nor lactate sampling.',
+      de: 'Ein Schätzwert für das Schwellentempo im Wasser, aus zwei Zeitfahren gerechnet. Braucht kein Labor und keine Laktatmessung.',
+      en: 'An estimate of threshold pace in the water, computed from two time trials. Needs neither a laboratory nor lactate sampling.',
     },
     instructions: {
       de: '400 m maximal schwimmen, ausreichend erholen (mindestens zehn Minuten locker), dann 200 m maximal. Beide vom Abstoss, nicht vom Startsprung. Das Tempo je 100 m ergibt sich aus der Differenz der beiden Zeiten geteilt durch zwei. Bahnlänge festhalten: Kurz- und Langbahn unterscheiden sich um mehrere Sekunden, und ein Wechsel dazwischen sieht aus wie eine Formveränderung.',

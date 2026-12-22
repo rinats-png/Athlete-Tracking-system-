@@ -699,8 +699,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: '3-Minuten-Burpee-Test', en: '3-minute burpee test' },
     shortName: { de: 'Burpees 3 min', en: 'Burpees 3 min' },
     summary: {
-      de: 'So viele vollständige Burpees wie möglich in drei Minuten. Gut reproduzierbar (CV unter 3 %).',
-      en: 'As many complete burpees as possible in three minutes. Highly reproducible (CV below 3 %).',
+      de: 'So viele vollständige Burpees wie möglich in drei Minuten.',
+      en: 'As many complete burpees as possible in three minutes.',
     },
     instructions: {
       de: 'Aus dem Stand in die Hocke, Füsse in den Liegestütz zurückspringen, Füsse wieder nach vorn, aufrichten und strecken. Gezählt wird jede vollständige Wiederholung.',
@@ -766,8 +766,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: '4 × 10 m Pendellauf', en: '4 × 10 m shuttle run' },
     shortName: { de: '4×10 m', en: '4×10 m' },
     summary: {
-      de: 'Pendellauf viermal über 10 m mit drei Richtungswechseln. Antritt und Wendigkeit auf kleinem Raum (HELENA-Batterie).',
-      en: 'Shuttle run four times over 10 m with three changes of direction. Acceleration and agility in a small space (HELENA battery).',
+      de: 'Pendellauf viermal über 10 m mit drei Richtungswechseln. Antritt und Wendigkeit auf kleinem Raum.',
+      en: 'Shuttle run four times over 10 m with three changes of direction. Acceleration and agility in a small space.',
     },
     instructions: {
       de: 'Zwei Linien im Abstand von 10 m. Auf Signal zur anderen Linie sprinten, mit einem Fuss hinter die Linie treten, zurück — insgesamt viermal 10 m. Zeit bis zum Überqueren der Ziellinie. Zwei Versuche.',
