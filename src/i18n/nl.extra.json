@@ -1778,11 +1778,10 @@
       "several_days_below": "{{days}} van de laatste {{of}} dagen met een waarde onder je eigen bandbreedte.",
       "several_days_above": "{{days}} van de laatste {{of}} dagen met een waarde boven je eigen bandbreedte.",
       "diary_sparse": "Slechts {{pct}} % van de laatste 14 dagen is vastgelegd.",
-      "e1rm_flat_two_blocks": "De e1RM is over twee blokken van vier weken gelijk gebleven.",
       "review_date_passed": "De evaluatiedatum is bereikt.",
       "two_lower_beyond_noise": "De twee meest recente waarden liggen verder onder je eerdere mediaan dan je spreiding verklaart.",
       "two_higher_beyond_noise": "De twee meest recente waarden liggen verder boven je eerdere mediaan dan je spreiding verklaart.",
-      "station_beyond_own_noise": "De afwijking is groter dan je eigen spreiding op dit station.",
+      "station_beyond_own_noise": "Beide meest recente simulaties liggen boven de grens voor dit station.",
       "sessions_below_band": "Minstens twee sessies met opgave lagen onder de ondergrens.",
       "gi_repeated": "Minstens twee sessies met klachten 2 of 3 van 3.",
       "two_weeks_below_band": "Twee weken op rij onder de band.",
@@ -1846,10 +1845,6 @@
         "title": "Dagboek onvolledig",
         "body": "{{pct}} % van de laatste 14 dagen is vastgelegd. Onder de helft zijn verlopen nauwelijks te lezen."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM onveranderd",
-        "body": "Laatst {{current}} kg, in het blok daarvoor {{previous}} kg. Een bevinding, geen voorschrift."
-      },
       "decision_review_due": {
         "title": "Besluit evalueren",
         "body": "“{{decision}}” zou op {{reviewOn}} geëvalueerd worden."
@@ -1872,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} langzamer dan anders",
-        "body": "In de meest recente simulatie {{delta}} % boven je eigen mediaan — meer dan de {{detectable}} % die je spreiding op dit station verklaart."
+        "body": "In de meest recente simulatie {{delta}} % boven je eigen mediaan, en de vorige lag er ook boven. Een verandering is herkenbaar vanaf {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Inname in lange sessies onder het bereik",
@@ -2026,16 +2021,16 @@
       "wallBalls": "Wall balls"
     },
     "verdict": {
-      "no_history": "eerste simulatie",
+      "no_history": "nog geen vergelijking met dezelfde instellingen",
       "within_noise": "zonder oordeel",
-      "slower": "langzamer dan je spreiding verklaart (vanaf {{detectable}} %)",
-      "faster": "sneller dan je spreiding verklaart (vanaf {{detectable}} %)"
+      "slower": "in beide laatste simulaties langzamer dan je spreiding verklaart (vanaf {{detectable}} %)",
+      "faster": "in beide laatste simulaties sneller dan je spreiding verklaart (vanaf {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX-simulatie",
       "empty": "Nog geen simulatie. Vastgelegd worden acht loopstukken en acht stations afzonderlijk — daaruit ontstaan loopverval en stationsaandelen.",
-      "of_one": "Van {{date}} · t.o.v. {{count}} eerdere simulatie",
-      "of_other": "Van {{date}} · t.o.v. {{count}} eerdere simulaties",
+      "of_one": "Van {{date}} · t.o.v. {{count}} eerdere simulatie met dezelfde instellingen",
+      "of_other": "Van {{date}} · t.o.v. {{count}} eerdere simulaties met dezelfde instellingen",
       "total": "Totaal",
       "runs": "Loopstukken",
       "stations": "Stations",
@@ -2048,14 +2043,15 @@
       "largestShare": "Grootste tijdsaandeel: {{station}} — een beschrijving, nog geen bevinding.",
       "share": "{{pct}} % van de totale tijd",
       "vsMedian": "je mediaan {{median}}, {{delta}} %",
-      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (minstens 3 %). Deze drempel is een keuze van de app."
+      "method": "Het loopverval vergelijkt loop 7–8 met loop 1–2. Alleen simulaties met dezelfde instellingen worden vergeleken. KYDON-regel, niet wetenschappelijk getoetst: Een oordeel is er vanaf zes simulaties op verschillende dagen en alleen als de twee meest recente naar dezelfde kant afwijken van de mediaan van de eerdere (zonder deze twee). De afwijking moet groter zijn dan je gebruikelijke schommeling, op de stations minstens 3 %."
     },
     "combat": {
       "title": "Vechtsportrondes",
       "empty": "Nog geen rondes vastgelegd. Drie tot vijf rondes van wedstrijdlengte, elk apart geteld — daaruit ontstaat het rondeverval.",
       "decay": "Laatste t.o.v. eerste ronde: −{{pct}} % · {{date}}",
       "decayUp": "Laatste t.o.v. eerste ronde: +{{pct}} % · {{date}}",
-      "aria": "Acties per ronde als balken"
+      "aria": "Acties per ronde als balken",
+      "method": "KYDON-regel, niet wetenschappelijk getoetst: Het rondeverval vergelijkt de laatste ronde met de eerste, vanaf drie rondes. Een oordeel is er vanaf zes metingen op verschillende dagen met dezelfde instellingen en alleen als de twee meest recente naar dezelfde kant afwijken, meer dan je gebruikelijke schommeling."
     }
   },
   "fueling": {

@@ -1778,11 +1778,10 @@
       "several_days_below": "{{days}} of the last {{of}} days with a value below your own usual range.",
       "several_days_above": "{{days}} of the last {{of}} days with a value above your own usual range.",
       "diary_sparse": "Only {{pct}} % of the last 14 days are recorded.",
-      "e1rm_flat_two_blocks": "The e1RM has stayed the same over two four-week blocks.",
       "review_date_passed": "The review date has been reached.",
       "two_lower_beyond_noise": "The two most recent values are further below your earlier median than your variation explains.",
       "two_higher_beyond_noise": "The two most recent values are further above your earlier median than your variation explains.",
-      "station_beyond_own_noise": "The deviation is larger than your own variation at this station.",
+      "station_beyond_own_noise": "Both of your latest simulations are above the limit for this station.",
       "sessions_below_band": "At least two sessions with an entry were below the lower limit.",
       "gi_repeated": "At least two sessions with symptoms of 2 or 3 out of 3.",
       "two_weeks_below_band": "Two weeks in a row below the band.",
@@ -1846,10 +1845,6 @@
         "title": "Diary incomplete",
         "body": "{{pct}} % of the last 14 days are recorded. Below half, trends are hard to read."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM unchanged",
-        "body": "Most recently {{current}} kg, in the block before {{previous}} kg. A finding, not a target."
-      },
       "decision_review_due": {
         "title": "Review decision",
         "body": "“{{decision}}” was due for review on {{reviewOn}}."
@@ -1872,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} slower than usual",
-        "body": "In the most recent simulation {{delta}} % above your own median — more than the {{detectable}} % your variation at this station explains."
+        "body": "In the most recent simulation {{delta}} % above your own median, and the one before was above it too. A change is detectable from {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Intake in long sessions below the range",
@@ -2026,16 +2021,16 @@
       "wallBalls": "Wall balls"
     },
     "verdict": {
-      "no_history": "first simulation",
+      "no_history": "no comparison with the same settings yet",
       "within_noise": "no verdict",
-      "slower": "slower than your variation explains (from {{detectable}} %)",
-      "faster": "faster than your variation explains (from {{detectable}} %)"
+      "slower": "slower in both of your latest simulations than your variation explains (from {{detectable}} %)",
+      "faster": "faster in both of your latest simulations than your variation explains (from {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX simulation",
       "empty": "No simulation yet. Eight runs and eight stations are recorded individually — run decay and station shares are derived from them.",
-      "of_one": "From {{date}} · against {{count}} earlier simulation",
-      "of_other": "From {{date}} · against {{count}} earlier simulations",
+      "of_one": "From {{date}} · against {{count}} earlier simulation with the same settings",
+      "of_other": "From {{date}} · against {{count}} earlier simulations with the same settings",
       "total": "Total",
       "runs": "Runs",
       "stations": "Stations",
@@ -2048,14 +2043,15 @@
       "largestShare": "Largest share of time: {{station}} — a description, not yet a finding.",
       "share": "{{pct}} % of total time",
       "vsMedian": "your median {{median}}, {{delta}} %",
-      "method": "The median comes from your earlier simulations. A verdict is given from four earlier simulations: by then it is known how much a station varies for you from one time to the next (at least 3 %). This threshold is a choice made by the app."
+      "method": "Run decay compares runs 7–8 with runs 1–2. Only simulations with the same settings are compared. KYDON rule, not scientifically reviewed: A verdict is given from six simulations on different days, and only if the two latest deviate in the same direction from the median of the earlier ones (without these two). The deviation must be larger than your usual variation, and at least 3 % at the stations."
     },
     "combat": {
       "title": "Combat sports rounds",
       "empty": "No rounds recorded yet. Three to five rounds at competition length, each counted individually — round decay is derived from them.",
       "decay": "Last against first round: −{{pct}} % · {{date}}",
       "decayUp": "Last against first round: +{{pct}} % · {{date}}",
-      "aria": "Actions per round as bars"
+      "aria": "Actions per round as bars",
+      "method": "KYDON rule, not scientifically reviewed: Round decay compares the last round with the first, from three rounds on. A verdict is given from six measurements on different days with the same settings, and only if the two latest deviate in the same direction by more than your usual variation."
     }
   },
   "fueling": {

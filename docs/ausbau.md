@@ -593,7 +593,8 @@ er weh tut, ist keiner mehr — deshalb steht das hier und nicht im Code.
   sofort neben dem Satz, «Satz wiederholen» kopiert den letzten.
 - Rechnung geprüft gegen den Testbericht: e1RM Epley mit RIR 108 kg
   (`Trainingslog!J5`), Sätze je Primärmuskel 6 (`Muskelvolumen!V5`).
-  Blockvergleich 4 gegen 4 Wochen sagt «unverändert», nie «Plateau brechen».
+  Blockvergleich 4 gegen 4 Wochen nennt «über»/«unter» erst jenseits der
+  eigenen Schwankung (change.ts), nie «Plateau brechen».
 - Eine Wahrheit für die Last: Dauer und RPE der Einheit erzeugen die
   Session-Last im Tagebuch desselben Tages (verknüpft über
   `diarySessionId`); Löschen nimmt sie mit.
@@ -604,8 +605,9 @@ er weh tut, ist keiner mehr — deshalb steht das hier und nicht im Code.
 
 - Die Signale des Coach-Cockpits v4 als Hinweise: Schlaf, Energie und
   Stress sieben gegen achtundzwanzig Tage, Gewichtsänderung je Woche,
-  Adhärenz, e1RM-Block unverändert, Datenlage dünn — jede Schwelle ein
-  Regler am Athleten, Startwerte aus v4. Ein Signal heisst hinschauen,
+  Adhärenz, Datenlage dünn — jede Schwelle ein Regler am Athleten,
+  Startwerte aus v4. Die Plateau-Meldung aus v4 ist entfernt: «kein
+  erkennbarer Unterschied» ist der Normalfall, kein Befund. Ein Signal heisst hinschauen,
   nicht handeln; keine Farbe, keine Rangfolge.
 - Das Decision-Log mit den Feldern aus v4 (Anlass, Bereich, Beobachtung,
   Entscheidung, Begründung, Erwartung, Überprüfen am, tatsächliche Wirkung,

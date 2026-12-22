@@ -1778,11 +1778,10 @@
       "several_days_below": "{{days}} af de sidste {{of}} dage med en værdi under din egen variationsbredde.",
       "several_days_above": "{{days}} af de sidste {{of}} dage med en værdi over din egen variationsbredde.",
       "diary_sparse": "Kun {{pct}} % af de sidste 14 dage er registreret.",
-      "e1rm_flat_two_blocks": "e1RM er forblevet uændret over to firugersblokke.",
       "review_date_passed": "Datoen for opfølgning er nået.",
       "two_lower_beyond_noise": "De to seneste værdier ligger længere under din tidligere median, end din spredning forklarer.",
       "two_higher_beyond_noise": "De to seneste værdier ligger længere over din tidligere median, end din spredning forklarer.",
-      "station_beyond_own_noise": "Afvigelsen er større end din egen spredning på denne station.",
+      "station_beyond_own_noise": "Begge de seneste simuleringer ligger over grænsen for denne station.",
       "sessions_below_band": "Mindst to pas med angivelse lå under den nedre grænse.",
       "gi_repeated": "Mindst to pas med gener på 2 eller 3 af 3.",
       "two_weeks_below_band": "To uger i træk under båndet.",
@@ -1846,10 +1845,6 @@
         "title": "Dagbog med huller",
         "body": "{{pct}} % af de sidste 14 dage er registreret. Under halvdelen kan forløb næppe aflæses."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM uændret",
-        "body": "Senest {{current}} kg, i blokken før {{previous}} kg. Et fund, ikke en forskrift."
-      },
       "decision_review_due": {
         "title": "Følg op på beslutning",
         "body": "“{{decision}}” skulle følges op den {{reviewOn}}."
@@ -1872,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} langsommere end ellers",
-        "body": "I den seneste simulering {{delta}} % over din egen median — mere end de {{detectable}} %, som din spredning på denne station forklarer."
+        "body": "I den seneste simulering {{delta}} % over din egen median, og den forrige lå også over. En ændring kan ses fra {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Indtag i lange pas under spændet",
@@ -2026,16 +2021,16 @@
       "wallBalls": "Wall Balls"
     },
     "verdict": {
-      "no_history": "første simulering",
+      "no_history": "endnu ingen sammenligning med samme forudsætninger",
       "within_noise": "uden vurdering",
-      "slower": "langsommere end din spredning forklarer (fra {{detectable}} %)",
-      "faster": "hurtigere end din spredning forklarer (fra {{detectable}} %)"
+      "slower": "langsommere i begge de seneste simuleringer, end din spredning forklarer (fra {{detectable}} %)",
+      "faster": "hurtigere i begge de seneste simuleringer, end din spredning forklarer (fra {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX-simulering",
       "empty": "Endnu ingen simulering. Otte løb og otte stationer registreres hver for sig — heraf fremkommer løbefald og stationsandele.",
-      "of_one": "Fra {{date}} · mod {{count}} tidligere simulering",
-      "of_other": "Fra {{date}} · mod {{count}} tidligere simuleringer",
+      "of_one": "Fra {{date}} · mod {{count}} tidligere simulering med samme forudsætninger",
+      "of_other": "Fra {{date}} · mod {{count}} tidligere simuleringer med samme forudsætninger",
       "total": "I alt",
       "runs": "Løb",
       "stations": "Stationer",
@@ -2048,14 +2043,15 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, endnu ikke et fund.",
       "share": "{{pct}} % af den samlede tid",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen stammer fra dine tidligere simuleringer. En vurdering gives fra fire tidligere simuleringer: så er det kendt, hvor meget en station svinger hos dig fra gang til gang (mindst 3 %). Denne tærskel er appens eget valg."
+      "method": "Løbefaldet sammenligner løb 7–8 med løb 1–2. Kun simuleringer med samme forudsætninger sammenlignes. KYDON-regel, ikke videnskabeligt gennemgået: En vurdering gives fra seks simuleringer på forskellige dage og kun, hvis de to seneste afviger til samme side fra medianen af de tidligere (uden disse to). Afvigelsen skal være større end din sædvanlige variation, på stationerne mindst 3 %."
     },
     "combat": {
       "title": "Kampsportsrunder",
       "empty": "Endnu ingen runder registreret. Tre til fem runder af konkurrencelængde, hver talt for sig — heraf fremkommer rundefaldet.",
       "decay": "Sidste mod første runde: −{{pct}} % · {{date}}",
       "decayUp": "Sidste mod første runde: +{{pct}} % · {{date}}",
-      "aria": "Aktioner pr. runde som søjler"
+      "aria": "Aktioner pr. runde som søjler",
+      "method": "KYDON-regel, ikke videnskabeligt gennemgået: Rundefaldet sammenligner sidste runde med den første, fra tre runder. En vurdering gives fra seks målinger på forskellige dage med samme forudsætninger og kun, hvis de to seneste afviger til samme side, mere end din sædvanlige variation."
     }
   },
   "fueling": {

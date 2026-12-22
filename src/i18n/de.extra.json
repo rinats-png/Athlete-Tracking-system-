@@ -1778,11 +1778,10 @@
       "several_days_below": "{{days}} der letzten {{of}} Tage mit Wert unter deiner eigenen Bandbreite.",
       "several_days_above": "{{days}} der letzten {{of}} Tage mit Wert über deiner eigenen Bandbreite.",
       "diary_sparse": "Nur {{pct}} % der letzten 14 Tage sind erfasst.",
-      "e1rm_flat_two_blocks": "Der e1RM ist über zwei Vierwochenblöcke gleich geblieben.",
       "review_date_passed": "Das Überprüfungsdatum ist erreicht.",
       "two_lower_beyond_noise": "Die beiden jüngsten Werte liegen weiter unter deinem früheren Median, als deine Streuung erklärt.",
       "two_higher_beyond_noise": "Die beiden jüngsten Werte liegen weiter über deinem früheren Median, als deine Streuung erklärt.",
-      "station_beyond_own_noise": "Die Abweichung ist grösser als deine eigene Streuung an dieser Station.",
+      "station_beyond_own_noise": "Beide jüngsten Simulationen liegen über der Grenze für diese Station.",
       "sessions_below_band": "Mindestens zwei Einheiten mit Angabe lagen unter der unteren Grenze.",
       "gi_repeated": "Mindestens zwei Einheiten mit Beschwerden 2 oder 3 von 3.",
       "two_weeks_below_band": "Zwei Wochen in Folge unter dem Band.",
@@ -1846,10 +1845,6 @@
         "title": "Tagebuch lückenhaft",
         "body": "{{pct}} % der letzten 14 Tage sind erfasst. Unter der Hälfte lassen sich Verläufe kaum lesen."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM unverändert",
-        "body": "Zuletzt {{current}} kg, im Block davor {{previous}} kg. Ein Befund, keine Vorgabe."
-      },
       "decision_review_due": {
         "title": "Entscheidung überprüfen",
         "body": "«{{decision}}» sollte am {{reviewOn}} überprüft werden."
@@ -1872,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} langsamer als sonst",
-        "body": "In der jüngsten Simulation {{delta}} % über deinem eigenen Median — mehr als die {{detectable}} %, die deine Streuung an dieser Station erklärt."
+        "body": "In der jüngsten Simulation {{delta}} % über deinem eigenen Median, auch die davor lag darüber. Erkennbar ist eine Veränderung ab {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Zufuhr in langen Einheiten unter der Spanne",
@@ -2026,16 +2021,16 @@
       "wallBalls": "Wall Balls"
     },
     "verdict": {
-      "no_history": "erste Simulation",
+      "no_history": "noch kein Vergleich mit gleichen Vorgaben",
       "within_noise": "ohne Urteil",
-      "slower": "langsamer als deine Streuung erklärt (ab {{detectable}} %)",
-      "faster": "schneller als deine Streuung erklärt (ab {{detectable}} %)"
+      "slower": "in beiden jüngsten Simulationen langsamer, als deine Streuung erklärt (ab {{detectable}} %)",
+      "faster": "in beiden jüngsten Simulationen schneller, als deine Streuung erklärt (ab {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX-Simulation",
       "empty": "Noch keine Simulation. Erfasst werden acht Läufe und acht Stationen einzeln — daraus entstehen Laufabfall und Stationsanteile.",
-      "of_one": "Vom {{date}} · gegen {{count}} frühere Simulation",
-      "of_other": "Vom {{date}} · gegen {{count}} frühere Simulationen",
+      "of_one": "Vom {{date}} · gegen {{count}} frühere Simulation mit gleichen Vorgaben",
+      "of_other": "Vom {{date}} · gegen {{count}} frühere Simulationen mit gleichen Vorgaben",
       "total": "Gesamt",
       "runs": "Läufe",
       "stations": "Stationen",
@@ -2048,14 +2043,15 @@
       "largestShare": "Grösster Zeitanteil: {{station}} — eine Beschreibung, noch kein Befund.",
       "share": "{{pct}} % der Gesamtzeit",
       "vsMedian": "dein Median {{median}}, {{delta}} %",
-      "method": "Der Median stammt aus deinen früheren Simulationen. Ein Urteil gibt es ab vier früheren Simulationen: dann ist bekannt, wie stark eine Station bei dir von Mal zu Mal schwankt (mindestens 3 %). Diese Schwelle ist eine Festlegung der App."
+      "method": "Der Laufabfall vergleicht die Läufe 7–8 mit den Läufen 1–2. Verglichen werden nur Simulationen mit gleichen Vorgaben. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Urteil gibt es ab sechs Simulationen an verschiedenen Tagen und nur, wenn die beiden jüngsten auf dieselbe Seite vom Median der früheren (ohne diese beiden) abweichen. Die Abweichung muss größer sein als deine übliche Schwankung, an den Stationen mindestens 3 %."
     },
     "combat": {
       "title": "Kampfsport-Runden",
       "empty": "Noch keine Runden erfasst. Drei bis fünf Runden in Wettkampflänge, jede einzeln gezählt — daraus entsteht der Rundenabfall.",
       "decay": "Letzte gegen erste Runde: −{{pct}} % · {{date}}",
       "decayUp": "Letzte gegen erste Runde: +{{pct}} % · {{date}}",
-      "aria": "Aktionen je Runde als Balken"
+      "aria": "Aktionen je Runde als Balken",
+      "method": "KYDON-Regel, nicht wissenschaftlich geprüft: Der Rundenabfall vergleicht die letzte Runde mit der ersten, ab drei Runden. Ein Urteil gibt es ab sechs Messungen an verschiedenen Tagen mit gleichen Vorgaben und nur, wenn die beiden jüngsten auf derselben Seite abweichen, um mehr als deine übliche Schwankung."
     }
   },
   "fueling": {

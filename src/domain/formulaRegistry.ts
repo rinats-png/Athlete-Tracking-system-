@@ -279,9 +279,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'e1rm_block_compare',
     source: 'provisional',
-    formula: 'Mittel der besten e1RM je Einheit der letzten 28 Tage gegen die 28 davor; unter 1 % «unverändert»',
+    formula: 'Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens eine Wiederholung',
     reference: null,
-    note: 'Die 1-%-Grenze stammt aus dem Coaching-System v4 und hat keine Quelle; sie liegt unter der üblichen Tagesschwankung eines e1RM. Zu ersetzen durch einen Vergleich gegen die eigene Streuung wie in change.ts (1,96 · √2 · typischer Fehler).',
+    note: 'KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen.',
   },
   {
     metricKey: 'hrv_artifact_rule',

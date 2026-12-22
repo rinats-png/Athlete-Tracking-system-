@@ -1778,11 +1778,10 @@
       "several_days_below": "{{days}} de los últimos {{of}} días con un valor por debajo de tu propio rango.",
       "several_days_above": "{{days}} de los últimos {{of}} días con un valor por encima de tu propio rango.",
       "diary_sparse": "Solo está registrado el {{pct}} % de los últimos 14 días.",
-      "e1rm_flat_two_blocks": "El e1RM se ha mantenido igual durante dos bloques de cuatro semanas.",
       "review_date_passed": "Se ha alcanzado la fecha de revisión.",
       "two_lower_beyond_noise": "Los dos valores más recientes están más por debajo de tu mediana anterior de lo que explica tu dispersión.",
       "two_higher_beyond_noise": "Los dos valores más recientes están más por encima de tu mediana anterior de lo que explica tu dispersión.",
-      "station_beyond_own_noise": "La desviación es mayor que tu propia dispersión en esta estación.",
+      "station_beyond_own_noise": "Las dos simulaciones más recientes superan el límite de esta estación.",
       "sessions_below_band": "Al menos dos sesiones con dato quedaron por debajo del límite inferior.",
       "gi_repeated": "Al menos dos sesiones con molestias de 2 o 3 sobre 3.",
       "two_weeks_below_band": "Dos semanas seguidas por debajo de la banda.",
@@ -1846,10 +1845,6 @@
         "title": "Diario incompleto",
         "body": "Está registrado el {{pct}} % de los últimos 14 días. Por debajo de la mitad, las tendencias apenas se pueden leer."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM sin cambios",
-        "body": "Último {{current}} kg, en el bloque anterior {{previous}} kg. Un hallazgo, no una pauta."
-      },
       "decision_review_due": {
         "title": "Revisar decisión",
         "body": "«{{decision}}» debía revisarse el {{reviewOn}}."
@@ -1872,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} más lenta que de costumbre",
-        "body": "En la simulación más reciente, un {{delta}} % por encima de tu propia mediana — más que el {{detectable}} % que explica tu dispersión en esta estación."
+        "body": "En la simulación más reciente, un {{delta}} % por encima de tu propia mediana, y la anterior también estaba por encima. Un cambio es reconocible a partir del {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Ingesta en sesiones largas por debajo del rango",
@@ -2026,16 +2021,16 @@
       "wallBalls": "Wall Balls"
     },
     "verdict": {
-      "no_history": "primera simulación",
+      "no_history": "aún sin comparación con las mismas condiciones",
       "within_noise": "sin veredicto",
-      "slower": "más lenta de lo que explica tu dispersión (a partir del {{detectable}} %)",
-      "faster": "más rápida de lo que explica tu dispersión (a partir del {{detectable}} %)"
+      "slower": "en las dos últimas simulaciones, más lenta de lo que explica tu dispersión (a partir del {{detectable}} %)",
+      "faster": "en las dos últimas simulaciones, más rápida de lo que explica tu dispersión (a partir del {{detectable}} %)"
     },
     "hyrox": {
       "title": "Simulación HYROX",
       "empty": "Aún no hay simulaciones. Se registran ocho carreras y ocho estaciones por separado — de ahí salen la caída en carrera y la proporción de cada estación.",
-      "of_one": "Del {{date}} · frente a {{count}} simulación anterior",
-      "of_other": "Del {{date}} · frente a {{count}} simulaciones anteriores",
+      "of_one": "Del {{date}} · frente a {{count}} simulación anterior con las mismas condiciones",
+      "of_other": "Del {{date}} · frente a {{count}} simulaciones anteriores con las mismas condiciones",
       "total": "Total",
       "runs": "Carreras",
       "stations": "Estaciones",
@@ -2048,14 +2043,15 @@
       "largestShare": "Mayor proporción del tiempo: {{station}} — una descripción, aún no un hallazgo.",
       "share": "{{pct}} % del tiempo total",
       "vsMedian": "tu mediana {{median}}, {{delta}} %",
-      "method": "La mediana procede de tus simulaciones anteriores. Hay veredicto a partir de cuatro simulaciones anteriores: entonces se sabe cuánto varía en tu caso una estación de una vez a otra (al menos 3 %). Este umbral es una decisión de la app."
+      "method": "La caída en carrera compara las carreras 7–8 con las carreras 1–2. Solo se comparan simulaciones con las mismas condiciones. Regla de KYDON, sin revisión científica: Hay veredicto a partir de seis simulaciones en días distintos y solo si las dos más recientes se desvían hacia el mismo lado de la mediana de las anteriores (sin esas dos). La desviación debe ser mayor que tu variación habitual y, en las estaciones, de al menos un 3 %."
     },
     "combat": {
       "title": "Asaltos de deportes de combate",
       "empty": "Aún no hay asaltos registrados. De tres a cinco asaltos con la duración de competición, cada uno contado por separado — de ahí sale la caída por asaltos.",
       "decay": "Último frente al primer asalto: −{{pct}} % · {{date}}",
       "decayUp": "Último frente al primer asalto: +{{pct}} % · {{date}}",
-      "aria": "Acciones por asalto en barras"
+      "aria": "Acciones por asalto en barras",
+      "method": "Regla de KYDON, sin revisión científica: La caída por asaltos compara el último asalto con el primero, a partir de tres asaltos. Hay veredicto a partir de seis mediciones en días distintos con las mismas condiciones y solo si las dos más recientes se desvían hacia el mismo lado más que tu variación habitual."
     }
   },
   "fueling": {

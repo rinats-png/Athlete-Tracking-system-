@@ -1267,7 +1267,7 @@
     },
     "best": {
       "title": "Rekorder",
-      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM.",
+      "why": "Bedste e1RM pr. øvelse, med forløb. Skønnet efter Epley med RIR — ikke en målt 1RM. KYDON-regel, ikke videnskabeligt gennemgået: reserven (RIR) tæller som gentagelser. De seneste 4 uger sammenlignes med de 4 før, fra fire træningsdage i den tidligere blok og to i den seneste. En forskel tæller først ud over din sædvanlige variation, og mindst cirka 3 % (én gentagelse).",
       "empty": "Rekorder opstår med det første pas.",
       "sessions_one": "{{count}} pas",
       "sessions_other": "{{count}} pas",
@@ -1275,7 +1275,7 @@
       "block": {
         "up": "seneste 4 uger {{delta}} % over de 4 før",
         "down": "seneste 4 uger {{delta}} % under de 4 før",
-        "unchanged": "seneste 4 uger uændret i forhold til de 4 før"
+        "within_noise": "seneste 4 uger: ingen påviselig forskel til de 4 før"
       }
     },
     "week": {
@@ -1335,7 +1335,6 @@
       "stress_above_baseline": "Stress: gns7 {{recent}} ligger {{pct}} % over gns28 {{base}}.",
       "weight_change_fast": "Vægt: {{kg}} kg på syv dage ({{pct}} %), uden for den satte ramme på {{limit}} % pr. uge.",
       "adherence_low": "Planoverholdelse: gns7 {{recent}} af 5, under den satte tærskel {{limit}}.",
-      "plateau": "{{exercise}}: e1RM de sidste fire uger ({{current}} kg) uændret i forhold til de fire før ({{previous}} kg).",
       "data_thin": "Fuldstændighed {{pct}} % af de sidste 14 dage, under de satte {{limit}} %."
     },
     "decision": {

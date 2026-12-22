@@ -1778,11 +1778,10 @@
       "several_days_below": "{{days}} av de senaste {{of}} dagarna med värde under ditt eget spann.",
       "several_days_above": "{{days}} av de senaste {{of}} dagarna med värde över ditt eget spann.",
       "diary_sparse": "Bara {{pct}} % av de senaste 14 dagarna är registrerade.",
-      "e1rm_flat_two_blocks": "e1RM har legat still över två fyraveckorsblock.",
       "review_date_passed": "Uppföljningsdatumet är nått.",
       "two_lower_beyond_noise": "De två senaste värdena ligger längre under din tidigare median än din spridning förklarar.",
       "two_higher_beyond_noise": "De två senaste värdena ligger längre över din tidigare median än din spridning förklarar.",
-      "station_beyond_own_noise": "Avvikelsen är större än din egen spridning på den här stationen.",
+      "station_beyond_own_noise": "Båda de senaste simuleringarna ligger över gränsen för den här stationen.",
       "sessions_below_band": "Minst två pass med uppgift låg under den nedre gränsen.",
       "gi_repeated": "Minst två pass med besvär 2 eller 3 av 3.",
       "two_weeks_below_band": "Två veckor i rad under bandet.",
@@ -1846,10 +1845,6 @@
         "title": "Dagbok med luckor",
         "body": "{{pct}} % av de senaste 14 dagarna är registrerade. Under hälften går förlopp knappt att läsa."
       },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM oförändrat",
-        "body": "Senast {{current}} kg, i blocket innan {{previous}} kg. Ett fynd, ingen föreskrift."
-      },
       "decision_review_due": {
         "title": "Följ upp beslut",
         "body": "”{{decision}}” skulle följas upp den {{reviewOn}}."
@@ -1872,7 +1867,7 @@
       },
       "hyrox_station_slower": {
         "title": "{{station}} långsammare än vanligt",
-        "body": "I den senaste simuleringen {{delta}} % över din egen median — mer än de {{detectable}} % som din spridning på den här stationen förklarar."
+        "body": "I den senaste simuleringen {{delta}} % över din egen median, och även den förra låg över. En förändring är urskiljbar från {{detectable}} %."
       },
       "fueling_below_plan": {
         "title": "Intag under långa pass under intervallet",
@@ -2026,16 +2021,16 @@
       "wallBalls": "Wall Balls"
     },
     "verdict": {
-      "no_history": "första simuleringen",
+      "no_history": "ingen jämförelse med samma förutsättningar än",
       "within_noise": "ingen bedömning",
-      "slower": "långsammare än din spridning förklarar (från {{detectable}} %)",
-      "faster": "snabbare än din spridning förklarar (från {{detectable}} %)"
+      "slower": "långsammare i båda de senaste simuleringarna än din spridning förklarar (från {{detectable}} %)",
+      "faster": "snabbare i båda de senaste simuleringarna än din spridning förklarar (från {{detectable}} %)"
     },
     "hyrox": {
       "title": "HYROX-simulering",
       "empty": "Ingen simulering ännu. Åtta löpningar och åtta stationer registreras var för sig — av dem räknas tempotapp och stationsandelar fram.",
-      "of_one": "Från {{date}} · mot {{count}} tidigare simulering",
-      "of_other": "Från {{date}} · mot {{count}} tidigare simuleringar",
+      "of_one": "Från {{date}} · mot {{count}} tidigare simulering med samma förutsättningar",
+      "of_other": "Från {{date}} · mot {{count}} tidigare simuleringar med samma förutsättningar",
       "total": "Totalt",
       "runs": "Löpningar",
       "stations": "Stationer",
@@ -2048,14 +2043,15 @@
       "largestShare": "Största tidsandel: {{station}} — en beskrivning, ännu inget fynd.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen kommer från dina tidigare simuleringar. En bedömning ges från fyra tidigare simuleringar: då är det känt hur mycket en station varierar för dig från gång till gång (minst 3 %). Den här tröskeln är appens eget val."
+      "method": "Tempotappet jämför löpning 7–8 med löpning 1–2. Bara simuleringar med samma förutsättningar jämförs. KYDON-regel, inte vetenskapligt granskad: En bedömning ges från sex simuleringar på olika dagar och bara om de två senaste avviker åt samma håll från medianen för de tidigare (utan dessa två). Avvikelsen måste vara större än din vanliga variation, och på stationerna minst 3 %."
     },
     "combat": {
       "title": "Kampsportsronder",
       "empty": "Inga ronder registrerade ännu. Tre till fem ronder i tävlingslängd, var och en räknad för sig — av dem räknas tappet över ronderna fram.",
       "decay": "Sista mot första ronden: −{{pct}} % · {{date}}",
       "decayUp": "Sista mot första ronden: +{{pct}} % · {{date}}",
-      "aria": "Aktioner per rond som staplar"
+      "aria": "Aktioner per rond som staplar",
+      "method": "KYDON-regel, inte vetenskapligt granskad: Tappet över ronderna jämför sista ronden med den första, från tre ronder. En bedömning ges från sex mätningar på olika dagar med samma förutsättningar och bara om de två senaste avviker åt samma håll, mer än din vanliga variation."
     }
   },
   "fueling": {
