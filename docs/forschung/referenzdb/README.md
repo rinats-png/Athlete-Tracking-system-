@@ -24,7 +24,7 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 ## Stand
 
 <!-- zaehler:anfang -->
-162 Einträge, davon 52 aus der übergebenen Projektliste und 110 eigene Funde. 74 Quellen wurden geladen.
+169 Einträge, davon 52 aus der übergebenen Projektliste und 117 eigene Funde. 74 Quellen wurden geladen.
 
 | Entscheidung | Einträge |
 |---|---|
@@ -33,7 +33,7 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 | offen | 6 |
 | geladen, nicht verwendet | 54 |
 | lizenzbedingt ausgeschlossen | 18 |
-| fachlich ausgeschlossen | 31 |
+| fachlich ausgeschlossen | 38 |
 | enthält keine Leistungsdaten | 17 |
 | nicht erreichbar | 21 |
 
@@ -216,10 +216,17 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | – | [Replication data for: desempenho no triathlon](https://doi.org/10.25824/redu/pbvxvc) | CC-BY-NC-4.0 | lizenzbedingt ausgeschlossen | Nur nicht kommerziell. |
 | – | [Griffkraft von Rollhockeyspielern](https://doi.org/10.1371/journal.pone.0274894) | CC-BY-4.0 | geladen, nicht verwendet | 100 Elitespieler aus zwei Ländern, 18–43 Jahre, beide Hände. Gemessen mit gestrecktem Ellbogen, also Variante; nur Median möglich. |
 | – | [Normative-referenced values for health-related fitness among Czech youth](https://figshare.com/articles/dataset/_/19945802) | CC-BY-4.0 | geladen, nicht verwendet | Gerechnet, aber zurückgestellt: Die Quelle nutzt die FitnessGram-Fassung (Start 8,0, dann 9,0 km/h) und zählt Bahnen. KYDON führt die Fassung nach Léger mit Stufen; nötig wäre eine eigene Variante. Die Datei enthält auch modifizierte Liegestütze im Takt (eine Wiederholung je 3 s); noch nicht gerechnet. |
+| – | [The effect of transcutaneous electrical nerve stimulation on fatigue recovery in recreational rowers](https://doi.org/10.7717/peerj.19388) | CC-BY-4.0 | fachlich ausgeschlossen | 28 Freizeitruderer laut Artikel, unter 30. Nicht geladen. |
+| – | [Acute effects of inspiratory muscle warm-up on muscle oxygenation, perceived exertion and prefrontal cortical activation](https://doi.org/10.1371/journal.pone.0325228) | CC-BY-4.0 | fachlich ausgeschlossen | 54 trainierte Ruderer; der im Text erwähnte Ausgangstest über 2000 m fehlt in der Datei. Aus Datenschutzgründen keine lokale Kopie. |
 | – | [Talentsichtung Rugby League U15, England 2005–2007](https://doi.org/10.1371/journal.pone.0155047) | CC-BY-4.0 | geladen, nicht verwendet | Sprung, Medizinballwurf und 10 m (U15) doppelt gerechnet, zurückgestellt: Sprungmesser mit Gurt führt KYDON nicht, der Startabstand beim Sprint fehlt, und KYDON legt den Nullpunkt beim Wurf nicht fest. Zwei Dateien derselben Erhebung, ohne doppelte Zeilen. |
 | – | [Sprint und Reife, zwei englische Premier-League-Akademien](https://figshare.com/articles/dataset/_/32825528) | CC-BY-4.0 | geladen, nicht verwendet | 325 Messungen von 188 Kennungen, U13–U16: 10 m und 30 m n = 325, CMJ n = 318. Personen je Altersklasse 69, 75, 46, 31; Kennung wiederholt sich, deshalb eine Messung je Person und Klasse. Kein Protokoll in der Ablage. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig. |
 | – | [SALVO, Griffkraft an Berufsschulen, Niederlande](https://figshare.com/articles/dataset/_/20352897) | CC-BY-4.0 | fachlich ausgeschlossen | 4152 Kennungen, Griffkraft vorher n = 2685 (5370 Zeilen im Langformat). Interventionsstudie ohne Alter in der Datei, Ausgangswerte ganzzahlig, Folgewerte mit Nachkommastellen; Protokoll nicht in der Ablage. |
 | – | [Körpermasse und Fitness, Studenten Saudi-Arabien](https://doi.org/10.1371/journal.pone.0333942) | CC-BY-4.0 | geladen, nicht verwendet | 495 Männer, 4×10 m mit Lichtschranke. Über die Hälfte der 536 im Artikel genannten Männer hat Übergewicht oder Adipositas, die Stichprobe ist also nicht typisch; Alter fehlt in der Datei. Liegestütze ohne passenden KYDON-Test. |
+| – | [Feasibility and Preliminary Agreement of a Lower-Volume, Pool-Based Incremental Swimming Protocol in Trained Male University Swimmers: A Pilot Study](https://doi.org/10.6084/m9.figshare.32056185.v3) | CC-BY-4.0 | fachlich ausgeschlossen | 10 Personen laut Beschreibung, unter 30. Nicht geladen. |
+| – | [Study data: Repeated systematic massage improves perceptive outcomes over training sessions in young swimmers: A Randomized Controlled Clinical Trial](https://data.mendeley.com/datasets/d88r6svvds) | CC-BY-4.0 | fachlich ausgeschlossen | 19 Personen laut Beschreibung, unter 30; mögliche Überschneidung mit j4bwjsyggc. Nicht geladen. |
+| – | [Correlation between training load, performance, and perceptions of adolescent competitive swimmers](https://data.mendeley.com/datasets/j4bwjsyggc) | CC-BY-4.0 | fachlich ausgeschlossen | 19 Personen laut Beschreibung, unter 30. Nicht geladen. |
+| – | [Effect of intensity training block on anxiety state and performance in competitive swimmers](https://doi.org/10.7717/peerj.17708) | CC-BY-4.0 | fachlich ausgeschlossen | 22 Jungen laut Artikel, unter 30. Nicht geladen. |
+| – | [Sex-based differences in front crawl and butterfly sprint performance in age-group swimmers](https://doi.org/10.1371/journal.pone.0339480) | CC-BY-4.0 | fachlich ausgeschlossen | 30 Jugendliche, davon 15 Jungen und 15 Mädchen: je Geschlecht unter 30, eine Zusammenlegung ist nicht zulässig. Lokale Kopie gelöscht. |
 | – | [Alters- und geschlechtsbezogene Perzentile im Schwimmen, Zusatzdatei 1](https://doi.org/10.1038/s41598-022-13837-3) | CC-BY-4.0 | wartet auf den Betreiber | Rechte offen: Der Artikel steht unter CC BY 4.0, die Rechte an der Ausgangsdatenbank der Schwimmzeiten sind nicht geklärt. Modellierte Perzentiltabellen der Autoren, keine Einzelwerte. Nur Einordnung im Wettkampffeld auf der 25-m-Bahn. |
 | – | [Fitness und Mobbing bei spanischen Jugendlichen](https://doi.org/10.1371/journal.pone.0259087) | CC-BY-4.0 | geladen, nicht verwendet | Nicht gerechnet: Erhebung über mehr als zwei Jahre, das Jahr fehlt in der Datei; 1641 Zeilen stehen 1035 Personen im Artikel gegenüber. |
 | – | [Vertikalsprung untrainierter Jugendlicher, Ecuador](https://doi.org/10.7717/peerj.17298) | CC-BY-4.0 | geladen, nicht verwendet | Sprungreichhöhe an der Wand je Geschlecht und Lebensjahr (13 bis 16) doppelt gerechnet, stimmt mit den gedruckten Perzentilen überein. Zurückgestellt: Erhebungszeitraum nicht genannt, Anlauf nicht beschrieben, Schule fehlt in der Datei. |
