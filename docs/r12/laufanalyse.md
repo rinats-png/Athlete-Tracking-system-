@@ -1,6 +1,6 @@
 # R12.10 Professionelle Laufanalyse aus dem Video
 
-Stand: R12.10, Auswertungsfassung `GAIT_ANALYSIS_VERSION = 1.1.0`.
+Stand: R12.10, Auswertungsfassung `GAIT_ANALYSIS_VERSION = 1.2.0`.
 **Entwicklungsstufe 3 (synthetisch geprüft)** für alles, was hier steht. Keine Kennzahl ist an echten Aufnahmen
 geprüft (Stufe 4), keine gegen ein Referenzsystem validiert (Stufe 5), nichts auf einem echten Telefon verifiziert
 (Stufe 6). Jeder Wert erscheint mit Band (95 %) und dem Hinweis «nicht validiert».
@@ -133,6 +133,12 @@ R11 (`GAIT_MIN_FPS`).
 Dieselbe Kette läuft am **künstlichen Läufer** (`gaitSynthetic.ts`) mit der Bildrate des Videos, dem im Video
 gemessenen Punktrauschen und den Störungen des Videos (fehlende Bilder, schwankende Abstände, unsichere Beinpunkte;
 R11.9 O2). Die Wahrheit ist bekannt; gezeigt wird die Abweichung als Band.
+
+**Außerhalb des nachgebildeten Bereichs kein Band (Fassung 1.2.0, eigene Setzung, nicht wissenschaftlich geprüft).**
+Entspricht das gemessene Rauschen mehr als 25 px der Prüffigur, fehlt der Rauschwert, sind mehr als 60 % der Bilder
+weg oder mehr als 60 % der Beinpunkte unsicher, oder schwanken die Abstände um mehr als 0,45, wird kein zweiter Lauf
+gerechnet: kein Band, also kein Wert (`no_band`). Früher wurde auf diese Grenzen gekappt oder ersatzweise mit 3 px
+gerechnet; das Band war dann zu schmal. Auch innerhalb der Grenzen bleibt das Band eine Untergrenze.
 
 **Rangschranke statt Perzentil (Befund dieser Runde).** Bisher war das Band das 95. Perzentil aus 8 Durchläufen.
 Bei einem Wert je Durchlauf (Mittel, Frequenz, Winkel) deckt das im Mittel nur etwa 85 % ab: Bei austauschbaren Werten

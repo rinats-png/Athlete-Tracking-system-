@@ -2527,7 +2527,8 @@
       "band": "Contrôle synthétique",
       "bandText": "{{runs}} courses synthétiques à {{fps}} images/s et {{noise}} px de bruit ; {{found}} contacts trouvés sur {{expected}}.",
       "bandConditions": "Reproduit comme dans cette vidéo : {{missing}} % d'images manquantes, {{uncertain}} % de jambes détectées de façon incertaine.",
-      "bandFrontal": "{{runs}} courses synthétiques de face/de dos à {{fps}} images/s avec {{noise}} px de bruit ; {{found}} analysées."
+      "bandFrontal": "{{runs}} courses synthétiques de face/de dos à {{fps}} images/s avec {{noise}} px de bruit ; {{found}} analysées.",
+      "noBand": "Règle KYDON, non vérifiée scientifiquement : si les points de l’image sont trop instables, nous n’affichons aucune valeur. Sinon, la bande d’erreur serait trop étroite."
     },
     "demo": {
       "button": "Exemple avec un coureur synthétique",

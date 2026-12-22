@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { analyzeGait, gaitReport, GAIT_ANALYSIS_VERSION, type GaitErrorBand } from '../src/domain/gait'
+import { analyzeGait, gaitEntry, gaitReport, GAIT_ANALYSIS_VERSION, type GaitErrorBand } from '../src/domain/gait'
 import { analyzeFrontal } from '../src/domain/gaitFrontal'
 import { gaitKinematics, interiorAngle, jointFlexion, kinematicsInput, periodicRange, pooledPeriodicRange, segmentAngle, stepTiming, uprightAngle } from '../src/domain/gaitKinematics'
 import { compareProfiles, compareSections, FRONTAL_PERSPECTIVE_SHARE, gaitProfile, gateMetric, meanBand, METRIC_REQUIREMENTS, MIN_CYCLES, PRO_ORDER, shownCurves, type GaitProfile } from '../src/domain/gaitProfile'
@@ -37,6 +37,12 @@ const tightBand = (fps: number, extra: Partial<GaitErrorBand> = {}): GaitErrorBa
   contactMean95Ms: 15,
   ...extra,
 })
+
+/** Kein Band: kein Rauschwert, keine Schranke, kein Durchlauf. */
+const expectNoBand = (b: GaitErrorBand) => {
+  for (const x of [b.noisePx, b.cadence95, b.strikeStep95, b.strikeMean95, b.contactMean95Ms]) expect(x).toBeNaN()
+  expect([b.found, b.expected]).toEqual([0, 0])
+}
 
 test.describe('Laufanalyse R11.9: offene Befunde', () => {
   test('O2: fehlen Bilder, gilt die wirksame Bildrate — Kontaktzeit bei 120 B/s mit der Hälfte verloren nicht gezeigt', () => {
@@ -78,7 +84,50 @@ test.describe('Laufanalyse R11.9: offene Befunde', () => {
   })
 
   test('Fassung der Auswertung ist erhöht', () => {
-    expect(GAIT_ANALYSIS_VERSION).toBe('1.1.0')
+    expect(GAIT_ANALYSIS_VERSION).toBe('1.2.0')
+  })
+})
+
+test.describe('Laufanalyse: außerhalb des nachgebildeten Bereichs kein Band (Schwellen nr 48)', () => {
+  test('sehr unruhiges Video: was gezeigt wird, enthält den echten Fehler — sonst kein Wert', async () => {
+    // Künstlicher Läufer mit 75 px Rauschen: weit über den 25 px, die das Band nachbildet
+    const d = syntheticRunner({ frameRate: 60, noisePx: 75, seed: 5 })
+    const e = analyzeGait(d.t, d.frames)
+    if (!e.ok) throw new Error(e.reason)
+    const band = await errorBandForVideo(e.frameRate, e.noiseFootPx / e.legLengthPx, { runs: 8, kinematics: true })
+    const r = gaitReport(e, band, { speedMs: 3.4 })
+    if (r.cadence.shown) expect(Math.abs(r.cadence.value - d.truth.stepsPerMin)).toBeLessThanOrEqual(r.cadence.band)
+    expect(r.cadence).toEqual({ shown: false, reason: 'no_band' })
+    expect(r.stepLength).toEqual({ shown: false, reason: 'no_band' })
+    expect(r.footStrike.shown).toBe(false)
+    expect(r.contactTime.shown).toBe(false)
+    expectNoBand(band)
+    expect(Object.values(band.kin!).every(Number.isNaN)).toBe(true)
+    expect(Object.values(band.section95!).every(Number.isNaN)).toBe(true)
+    for (const x of [band.stepAsym95, band.stepSd95Ms, band.toeOff95Pct]) expect(x).toBeNaN()
+    const k = gaitKinematics(d.t, d.frames, kinematicsInput(e))
+    const p = gaitProfile({ view: 'side', fps: e.effectiveFrameRate, seekTiming: false, speedMs: 3.4, side: { analysis: e, report: r, band, kin: k } })
+    for (const m of PRO_ORDER) expect(p.metrics[m].shown, m).toBe(false)
+    expect(p.sections).toEqual([])
+    const g = gaitEntry(r, { id: 'x', now: '2026-12-22T10:00:00.000Z', speedKmh: 12 }).gait
+    expect([g.cadence, g.contactTimeMs, g.footStrike, g.stepLengthM]).toEqual([null, null, null, null])
+  })
+
+  test('ohne Rauschwert, mit zu großem Rauschen oder zu vielen Störungen: kein Band (Seite und vorn)', async () => {
+    const opts = { probeRuns: 1, runs: 1, seed: 5 }
+    for (const noise of [NaN, 0.3]) {
+      expectNoBand(await errorBandForVideo(60, noise, opts))
+      const f = await errorBandFrontal(60, noise, opts)
+      expect([f.noisePx, f.cadence95, f.stepAsym95, f.stepSd95Ms, f.pelvic95].every(Number.isNaN)).toBe(true)
+      expect(f.found).toBe(0)
+    }
+    for (const conditions of [{ dropShare: 0.61 }, { lowVisShare: 0.61 }, { jitter: 0.46 }]) {
+      expectNoBand(await errorBandForVideo(60, 0.01, { ...opts, conditions }))
+      expect((await errorBandFrontal(60, 0.004, { ...opts, conditions })).cadence95).toBeNaN()
+    }
+    // an der Grenze selbst wird noch gerechnet
+    const edge = await errorBandForVideo(60, 0.01, { ...opts, conditions: { dropShare: 0.6, lowVisShare: 0.6, jitter: 0.45 } })
+    expect(Number.isFinite(edge.noisePx)).toBe(true)
   })
 })
 

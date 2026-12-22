@@ -2527,7 +2527,8 @@
       "band": "Kunstig prøve",
       "bandText": "{{runs}} kunstige løb med {{fps}} billeder/s og {{noise}} px støj; {{found}} af {{expected}} isæt fundet.",
       "bandConditions": "Efterlignet som i denne video: {{missing}} % manglende billeder, {{uncertain}} % usikkert genkendte ben.",
-      "bandFrontal": "{{runs}} kunstige løb forfra/bagfra med {{fps}} billeder/s og {{noise}} px støj; {{found}} analyseret."
+      "bandFrontal": "{{runs}} kunstige løb forfra/bagfra med {{fps}} billeder/s og {{noise}} px støj; {{found}} analyseret.",
+      "noBand": "KYDON-regel, ikke videnskabeligt afprøvet: Er billedpunkterne for urolige, viser vi ingen værdi. Ellers ville fejlmargenen blive for smal."
     },
     "demo": {
       "button": "Eksempel med en kunstig løber",
