@@ -2,28 +2,166 @@
  "stand": "Endurteil",
  "gruppen": [
   "training",
-  "kataloge"
+  "kataloge",
+  "kataloge2"
  ],
  "fehlende_gruppen": [
   "ausdauer-gesundheit",
-  "bewegung",
-  "kataloge2"
+  "bewegung"
  ],
  "summe": {
   "urteil": {
-   "abweichend": 10,
-   "ohne_quelle": 69,
+   "abweichend": 18,
+   "ohne_quelle": 79,
    "plausibilitaetsgrenze": 9,
    "statistische_konvention": 13,
-   "belegt": 7
+   "belegt": 18
   },
   "dringlichkeit": {
-   "hoch": 9,
-   "mittel": 25,
-   "niedrig": 74
+   "hoch": 12,
+   "mittel": 31,
+   "niedrig": 94
   }
  },
  "eintraege": [
+  {
+   "gruppe": "kataloge2",
+   "id": "methodEvidence-judo",
+   "datei": "src/data/methodEvidence.ts",
+   "zeile": 59,
+   "konstante": "Text",
+   "wert": "10–18 Jahre; kein Normbereich; Tests special_judo_fitness_test, grip_strength, gi_grip_hang",
+   "einheit": "",
+   "verwendung": "Zeigt bei SJFT, Griffkraft und Judogi-Hang eine Registerstudie als Verfahrensbeleg samt Hinweis, es gebe keinen Normbereich.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Effects of Neuroathletic Training on Judokas",
+     "autoren": "Studienregister ClinicalTrials.gov",
+     "jahr": null,
+     "doi": null,
+     "url": "https://clinicaltrials.gov/study/NCT07095153",
+     "fundstelle": "Registereintrag: Outcome Measures, Description, Status",
+     "was_die_quelle_sagt": "Messungen: Reaktion, reaktive Agilität, Einbeinstand, Y-Balance, CNSVS, Judogi-Klimmzug isometrisch und dynamisch, Sit-and-Reach, Handkraft, Illinois, Koordination, Propriozeption. Ein Special Judo Fitness Test steht nicht in der Liste. Die Messbeschreibungen nennen selbst Orientierungswerte (Reaktionszeit, Halte- und Wiederholungszahlen Elite gegen Nicht-Elite), ohne Quelle.",
+     "wert_in_quelle": "NCT07095153",
+     "geltung": "39 Judoka 10–18 Jahre, Türkei, abgeschlossen, keine Ergebnisse im Register",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Alter und aufgezählte Messgrößen stimmen. Falsch: (1) Der SJFT kommt im Register nicht vor, die Studie steht aber beim SJFT als «Methodenbeleg». (2) «Für keine dieser Größen ist ein numerischer Normbereich veröffentlicht» ist nicht haltbar: Das Register nennt beim Judogi-Klimmzug selbst Vergleichswerte, allerdings ohne Quelle. Passend ist die Zuordnung zur Griffkraft (im Register als Handkraft geführt, in der Aufzählung der App aber vergessen) und zur Griffausdauer am Anzug (isometrischer Judogi-Klimmzug mit gebeugten Armen).",
+   "vorschlag": "Kleinste Lösung: 'special_judo_fitness_test' aus testSlugs streichen. Dazu in der Aufzählung «Handkraft» ergänzen und den Hinweis ändern auf «Das Register liefert dafür keine belegte Norm.» (alle 8 Sprachen).",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Nachweislich falsche Aussage: Beim SJFT wird ein Methodenbeleg gezeigt, den die Studie nicht enthält. Keine Einstufung betroffen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "ClinicalTrials.gov"
+    ],
+    "suchbegriffe": [
+     "NCT07095153"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Abgleich und Vorschlag präzisiert",
+    "begruendung": "Am Register und am Code geprüft. Der Nutzer liest auf der Testseite die Überschrift «Methodenbeleg» und darunter «Eine Registereintragung belegt, dass ein Verfahren in angemeldeter Forschung so gemessen wird» (src/i18n/de.extra.json:1197 f., angezeigt in src/features/tests/TestDetailScreen.tsx:164–191). Die Studie wird also als Beleg für das Verfahren ausgegeben, nicht als «misst Ähnliches». Für den SJFT ist das falsch. Mildernd: Der Text sagt zugleich, dass kein Normwert belegt ist, die Messgrößenliste zeigt keinen SJFT, und keine Einstufung hängt daran."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "methodEvidence-ringen",
+   "datei": "src/data/methodEvidence.ts",
+   "zeile": 71,
+   "konstante": "Text",
+   "wert": "Ringerinnen 16–22; special_wrestling_fitness_test",
+   "einheit": "",
+   "verwendung": "Zeigt beim Ringer-Fitnesstest eine Registerstudie als Verfahrensbeleg.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Inspiratory Muscle Training in Elite Freestyle Female Wrestling Athletes",
+     "autoren": "Studienregister ClinicalTrials.gov",
+     "jahr": null,
+     "doi": null,
+     "url": "https://clinicaltrials.gov/study/NCT07083258",
+     "fundstelle": "Registereintrag: Outcome Measures, Description, Status",
+     "was_die_quelle_sagt": "Endpunkte: MIP, MEP, FEV1, FVC, FEV1/FVC, McGill-Rumpfhaltezeiten, isokinetisches Rumpfdrehmoment, Y-Balance, Flamingo-Balance. Kein Ringer-Fitnesstest. Status NOT_YET_RECRUITING (verifiziert 11/2025), 30 geplant.",
+     "wert_in_quelle": "NCT07083258",
+     "geltung": "Geplante Studie, 16–22 Jahre, nur Frauen",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Die Aufzählung der Endpunkte stimmt, aber keiner davon ist der Test, bei dem die Studie als Methodenbeleg steht. Laut Register (Stand 11/2025) hatte die Studie noch nicht begonnen; das sagt die App nicht.",
+   "vorschlag": "Eintrag entfernen (samt nicht mehr gebrauchter Übersetzungen). Ohne Eintrag blendet die Seite den Abschnitt von selbst aus.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Nachweislich falscher Methodenbeleg für den Ringer-Fitnesstest. Keine Einstufung betroffen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "ClinicalTrials.gov"
+    ],
+    "suchbegriffe": [
+     "NCT07083258"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Abgleich und Vorschlag präzisiert",
+    "begruendung": "Alle Endpunkte im Register nachgelesen: kein Ringer-Fitnesstest und kein anderer ringerspezifischer Leistungstest. Unter der Überschrift «Methodenbeleg» mit dem Satz «belegt, dass ein Verfahren … so gemessen wird» ist das eine falsche Aussage. Der Test hat keinen weiteren Eintrag in dieser Datei, der Abschnitt entfiele also ganz."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "sportRationale-hyrox",
+   "datei": "src/data/sportRationale.ts",
+   "zeile": 97,
+   "konstante": "Text",
+   "wert": "begrenzend ist regelmässig die Kraftausdauer, nicht die Laufleistung",
+   "einheit": "",
+   "verwendung": "Sagt HYROX-Nutzern, woran ihre Leistung begrenzt ist.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Acute physiological responses and performance determinants in Hyrox – a new running-focused high intensity functional fitness trend",
+     "autoren": "Brandt T, Ebel C, Lebahn C, Schmidt A",
+     "jahr": 2025,
+     "doi": "10.3389/fphys.2025.1519240",
+     "url": "https://doi.org/10.3389/fphys.2025.1519240",
+     "fundstelle": "Abstract, Ergebnisse, Korrelationstabelle, Diskussion",
+     "was_die_quelle_sagt": "Läufe dauerten signifikant länger als die Stationen; die Gesamtzeit hing am stärksten mit VO2max, Ausdauerumfang und Körperfett zusammen, nicht mit Griffkraft oder Muskelmasse. Autoren: Ausdauerkapazität steht im Vordergrund.",
+     "wert_in_quelle": "Laufanteil 51,2 von 86,5 min (Mediane); VO2max rho = -0,71",
+     "geltung": "11 Freizeitathleten (27 % Frauen), simuliertes Rennen Open-Division, allein in einer Halle",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Kein Beleg für die Aussage gefunden. Eine kleine Studie (11 Freizeitathleten, simuliertes Rennen) fand Zusammenhänge der Gesamtzeit mit VO₂max, Ausdauerumfang und Körperfett, nicht mit Griffkraft oder Muskelmasse; die Läufe dauerten länger als die Stationen. Das reicht nicht, um die Laufleistung zum Begrenzer zu erklären, wohl aber, um den Satz nicht stehen zu lassen.",
+   "vorschlag": "Halbsatz ersatzlos streichen: «… macht das Format diagnostisch ungewöhnlich gut zugänglich.» Keine Gegenbehauptung einsetzen. Getrennt davon Produktentscheid: Die Gewichtung im Sportprofil (Kraftausdauer 1, Ausdauer 0,9; src/data/sportProfiles.ts) ist eine Festlegung der App und folgt aus dieser Studie weder so noch anders.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Unbelegte Tatsachenbehauptung darüber, was den Nutzer begrenzt; kann die Trainingswahl lenken.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "Hyrox performance determinants"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Vorschlag ersetzt; Abgleich vorsichtiger",
+    "begruendung": "Text erscheint als Einleitung der Sportart (src/features/diagnostics/SportScreen.tsx:112). «Regelmäßig begrenzend» ist eine unbelegte Tatsachenbehauptung, und die einzige gelesene Untersuchung stützt sie nicht. Mit n = 11 beweist diese aber auch nicht das Gegenteil: Kraftausdauer wurde nicht gemessen, und die Autoren halten sie an anderer Stelle selbst für möglicherweise wichtig. Der Vorschlag der Erstlesung hätte eine neue Aussage aus dieser kleinen Studie gemacht; verworfen."
+   }
+  },
   {
    "gruppe": "kataloge",
    "id": "trainingRules-power",
@@ -394,6 +532,52 @@
    }
   },
   {
+   "gruppe": "kataloge2",
+   "id": "methodEvidence-rad",
+   "datei": "src/data/methodEvidence.ts",
+   "zeile": 88,
+   "konstante": "Text",
+   "wert": "FTP, PPO «im Labor und im Feld»",
+   "einheit": "",
+   "verwendung": "Zeigt beim FTP- und Rampentest eine Registerstudie als Verfahrensbeleg.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Aerobic Short or Long High Intensity Interval Training",
+     "autoren": "Studienregister ClinicalTrials.gov",
+     "jahr": null,
+     "doi": null,
+     "url": "https://clinicaltrials.gov/study/NCT04075929",
+     "fundstelle": "Registereintrag: Outcome Measures, Description, Status",
+     "was_die_quelle_sagt": "Primär VO2max, sekundär FTP und PPO; Intervalltrainingsvergleich über 4 Wochen. Weder ein 20-Minuten- noch ein Rampenprotokoll noch Feldmessung wird genannt.",
+     "wert_in_quelle": "NCT04075929",
+     "geltung": "22 gut trainierte Radfahrer (Männer 18–40)",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "FTP und Spitzenleistung sind registrierte (sekundäre) Endpunkte. Nicht im Register stehen «im Labor und im Feld» sowie das 20-Minuten- und das Rampenprotokoll, bei denen die Studie als Methodenbeleg erscheint.",
+   "vorschlag": "«im Labor und im Feld» streichen und im Hinweis ergänzen: «Das Register nennt die Messgrößen, aber kein Testprotokoll.» Weitergehend (Produktentscheid): Überschrift und Einleitung des Abschnitts für alle Einträge auf «Registrierte Studien mit dieser Messgröße» abschwächen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Zwei Angaben ohne Deckung im Register; keine Einstufung betroffen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "ClinicalTrials.gov"
+    ],
+    "suchbegriffe": [
+     "NCT04075929"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeit von niedrig auf mittel; Vorschlag präzisiert",
+    "begruendung": "Register gelesen: VO₂max primär, FTP und PPO sekundär, kein Testprotokoll. Die App behauptet «so gemessen» und «im Labor und im Feld»; beides steht nicht im Register. Nicht «hoch», weil die Größen FTP und Spitzenleistung dort tatsächlich Endpunkte sind."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "vorlagen-wochen",
    "datei": "src/data/planTemplates.ts",
@@ -591,6 +775,53 @@
    }
   },
   {
+   "gruppe": "kataloge2",
+   "id": "testCatalog-row2000",
+   "datei": "src/data/testCatalog.ts",
+   "zeile": 238,
+   "konstante": "Text",
+   "wert": "Misst anaerobe Kapazität und Ausdauerleistung",
+   "einheit": "",
+   "verwendung": "Sagt, was der 2000-m-Test abbildet.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Energy systems contributions in 2,000 m race simulation: a comparison among rowing ergometers and water",
+     "autoren": "de Campos Mello F, de Moraes Bertuzzi RC, Grangeiro PM, Franchini E",
+     "jahr": 2009,
+     "doi": "10.1007/s00421-009-1172-9",
+     "url": "https://doi.org/10.1007/s00421-009-1172-9",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Am Ergometer 84 % aerob, 7 % alaktazid, 9 % laktazid.",
+     "wert_in_quelle": "84/7/9 %",
+     "geltung": "8 Ruderer",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Überwiegend Ausdauer; der anaerobe Anteil ist klein, und eine Zeitfahrt misst die anaerobe Kapazität nicht gesondert.",
+   "vorschlag": "«Überwiegend Ausdauerleistung, mit kleinerem anaerobem Anteil.»",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Nutzer kann die Zeit als Maß der anaeroben Kapazität lesen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "WebSearch",
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "2000 m rowing ergometer energy contribution"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "84/7/9 % am Abstract bestätigt (8 Ruderer). Der Vorschlag nennt keine Zahl und bleibt damit auch bei kleiner Stichprobe tragbar."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "testCatalog-gewichtheben-min",
    "datei": "src/data/testCatalog.ts",
@@ -620,6 +851,35 @@
    }
   },
   {
+   "gruppe": "kataloge2",
+   "id": "katalog-deutungsaussagen",
+   "datei": "src/data/testCatalogDocument.ts",
+   "zeile": 140,
+   "konstante": "Text",
+   "wert": "Abfall/Differenz «ist die eigentliche Aussage»; 60 s gegen 3 min zeigt Frequenz oder Ausdauer; Zwischensumme macht aussagekräftiger; 30-s-Würfe = entscheidender Kampfabschnitt",
+   "einheit": "",
+   "verwendung": "Leitet den Nutzer zur Deutung von Schlag-, Uchi-komi- und Wurftests an (auch Zeile 97, testProtocols.ts:131, testCatalogSportSpecific.ts:194).",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Kein Beleg genannt und keine Literatursuche durchgeführt. Gleichartige Deutung beim Rückenschwimmen («zeigt, ob eine Schwäche an der Ausdauer liegt oder an der Lage») und beim Schmetterling in derselben Datei.",
+   "vorschlag": "«zeigt, ob» durch «kann ein Hinweis sein, ob» ersetzen; «den entscheidenden Abschnitt» durch «einen Abschnitt». Unterschiede nur deuten, wenn sie über dem Messfehler liegen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Nutzer kann daraus ohne Beleg eine Schwäche ableiten.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Weitere Fundstellen; Vorschlag konkret",
+    "begruendung": "Texte nachgelesen. Am deutlichsten: Der Vergleich 60 s gegen 3 min «zeigt, ob die Frequenz oder die Ausdauer begrenzt», und «der entscheidende Abschnitt eines Kampfes». Eine Prüfung dieser Deutungen wurde nicht gesucht; deshalb «ohne Quelle», nicht «falsch»."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "testCatalogDocument-power70",
    "datei": "src/data/testCatalogDocument.ts",
@@ -646,6 +906,100 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Text Z. 510 bestätigt: «der sich wöchentlich wiederholen lässt, ohne Erholung zu kosten». Ohne Quelle."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogDocument-wenden",
+   "datei": "src/data/testCatalogDocument.ts",
+   "zeile": 580,
+   "konstante": "Text",
+   "wert": "25-m-Bahn hat doppelt so viele Wenden und ist schneller",
+   "einheit": "Wenden",
+   "verwendung": "Erklärt beim 100-m-Schwimmen, warum die Bahnlänge zählt.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "The effects of course length on freestyle swimming speed in elite female and male swimmers",
+     "autoren": "Wolfrum M, Knechtle B, Rüst CA, Rosemann T, Lepers R",
+     "jahr": 2013,
+     "doi": "10.1186/2193-1801-2-643",
+     "url": "https://doi.org/10.1186/2193-1801-2-643",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Auf der Kurzbahn im Mittel 2,0 ± 0,6 % schneller.",
+     "wert_in_quelle": "2,0 ± 0,6 %",
+     "geltung": "Freistil, nationale und internationale Elite",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Die Zahl ist falsch: Über 100 m sind es drei Wenden gegen eine. «Schneller» ist für Freistil belegt, für die drei anderen Lagen nicht eigens geprüft.",
+   "vorschlag": "«… eine 25-m-Bahn hat mehr Wenden als eine 50-m-Bahn (drei statt einer) und ergibt dadurch meist eine schnellere Zeit.» In allen 8 Sprachen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Sachlich falsche Angabe im Nutzertext.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "OpenAlex",
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "short course long course swimming difference"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Vorschlag ohne Prozentzahl",
+    "begruendung": "Selbst gerechnet: Wenden = Strecke / Bahnlänge − 1. 100 m: 25-m-Bahn 3, 50-m-Bahn 1, also dreimal so viele. Auch über 200 m (7 gegen 3) und 400 m (15 gegen 7) ist es nie genau das Doppelte; doppelt ist nur die Zahl der Bahnen. Die 2 % der Quelle gelten für Freistil-Elite, der Text steht bei Rücken, Brust und Schmetterling; deshalb keine Zahl übernehmen. Der Satz steht so auch in den Übersetzungen (src/i18n/content)."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogExtended-hoehenmeter",
+   "datei": "src/data/testCatalogExtended.ts",
+   "zeile": 194,
+   "konstante": "Text",
+   "wert": "20 m Höhenunterschied verschieben die Zeit deutlicher als ein Trainingsblock",
+   "einheit": "m",
+   "verwendung": "Warnt, Strecken mit anderem Profil zu vergleichen.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Energy cost of walking and running at extreme uphill and downhill slopes",
+     "autoren": "Minetti AE, Moia C, Roi GS, Susta D, Ferretti G",
+     "jahr": 2002,
+     "doi": "10.1152/japplphysiol.01177.2001",
+     "url": "https://iris.unibs.it/retrieve/ddc633e4-3c03-4e2e-e053-3705fe0a4c80/Minetti%20JAP%202002.pdf",
+     "fundstelle": "Regressionsgleichung Cr(i)",
+     "was_die_quelle_sagt": "Energiekosten des Laufens als Polynom 5. Grades der Steigung.",
+     "wert_in_quelle": "Cr = 155.4i^5 - 30.4i^4 - 43.3i^3 + 46.3i^2 + 19.5i + 3.6",
+     "geltung": "10 Läufer, Laufband",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Ein anderes Höhenprofil verändert die Zeit, das ist gedeckt. Wie stark, hängt davon ab, ob Start und Ziel gleich hoch liegen und wie steil die Stücke sind. Für «deutlicher als ein Trainingsblock» gibt es keine Quelle. Derselbe Vergleich steht unbelegt auch bei der Griffausdauer am Anzug (src/data/testCatalogExtended.ts:105).",
+   "vorschlag": "«Immer dieselbe Strecke nutzen: Ein anderes Höhenprofil verändert die Zeit.» Vergleich mit dem Trainingsblock an beiden Stellen streichen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Unbelegter Größenvergleich; kann eine echte Verschlechterung wegerklären.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "WebSearch"
+    ],
+    "suchbegriffe": [
+     "Minetti gradient running cost"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: 0,2 % gegen unter 0,1 % beim Rundkurs",
+    "geaendert": "Vorschlag ohne Wertung; Rechnung geklärt",
+    "begruendung": "Selbst nachgerechnet mit der Gleichung: netto 20 m bergauf auf 3219 m +3,4 % Energiekosten, netto bergab −3,3 %; je 20 m auf und ab, gleichmäßig verteilt, +0,2 % (Erstlesung richtig), auf kurzen steilen Stücken aber 2 bis 4 %. Der Vergleich mit einem Trainingsblock ist unbelegt."
    }
   },
   {
@@ -741,6 +1095,52 @@
     "zweitlesung": "abweichend: Zweitlesung sieht keine Deckung für «±5» als Abweichung",
     "geaendert": "Urteil belegt → abweichend; Dringlichkeit niedrig → mittel",
     "begruendung": "Volltext geprüft: Standardschätzfehler 4,91; mittlere Überschätzung 4,08; 95-%-Übereinstimmungsgrenzen −1,41 bis 9,56 ml/kg/min. «kann um etwa ±5 danebenliegen» verschweigt den einseitigen Versatz und ist zu eng. Das Formelregister (formulaRegistry.ts:327) nennt den Versatz bereits."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogSport-row1000",
+   "datei": "src/data/testCatalogSportSpecific.ts",
+   "zeile": 419,
+   "konstante": "Text",
+   "wert": "im HYROX-Format die einzige Station mit direkter Leistungsmessung; stärker anaerob als 2000 m",
+   "einheit": "",
+   "verwendung": "Beschreibt den 1000-m-Rudertest.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "HYROX Singles Rulebook Season 26/27",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 2026,
+     "doi": null,
+     "url": "https://maintain.hyrox.com/rulebooks/HYROX_RulebookSingles_EN.pdf",
+     "fundstelle": "4.1 Divisions; 9.1 SkiErg; 9.5 Rowing",
+     "was_die_quelle_sagt": "SkiErg 1000 m und Rudern 1000 m; bei beiden wird der Monitor vor dem Start zurückgesetzt.",
+     "wert_in_quelle": "zwei Stationen mit Monitor",
+     "geltung": "Einzelstart, Saison 26/27; Veranstalterregelwerk",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "SkiErg und Rudern sind beide Ergometerstationen mit Monitor. «Einzige Station mit direkter Leistungsmessung» ist damit falsch. «Stärker anaerob als 2000 m» ist plausibel wegen der kürzeren Dauer, aber ohne eigene Quelle.",
+   "vorschlag": "Den Satz «Im HYROX-Format die einzige Station mit direkter Leistungsmessung.» streichen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Falsche Tatsachenbehauptung.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "WebSearch"
+    ],
+    "suchbegriffe": [
+     "HYROX rulebook SkiErg rowing"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Beleg für den SkiErg ergänzt",
+    "begruendung": "Das Regelwerk selbst nennt bei beiden Stationen einen Monitor, der vor dem Start zurückgesetzt wird (9.1 SkiErg, 9.5 Rowing). Rudern ist also nicht die einzige Station mit Messgerät. Die App führt den SkiErg selbst als Station."
    }
   },
   {
@@ -1435,6 +1835,98 @@
    }
   },
   {
+   "gruppe": "kataloge2",
+   "id": "methodEvidence-sprint",
+   "datei": "src/data/methodEvidence.ts",
+   "zeile": 43,
+   "konstante": "Text",
+   "wert": "10/20/30 m; SJ/CMJ u. a.",
+   "einheit": "",
+   "verwendung": "Nennt beim Sprint und Sprung die in einer Registerstudie erhobenen Größen.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Recovery Kinetics After Different Sprint Training Protocols",
+     "autoren": "Studienregister ClinicalTrials.gov",
+     "jahr": null,
+     "doi": null,
+     "url": "https://clinicaltrials.gov/study/NCT04766411",
+     "fundstelle": "Registereintrag: Outcome Measures, Description, Status",
+     "was_die_quelle_sagt": "10/20/30-m-Sprint mit Lichtschranken, SJ/CMJ auf Kraftmessplatten, Kraft, Leistung, RFD, EMG, isokinetisches Drehmoment, VO2max, DXA.",
+     "wert_in_quelle": "NCT04766411",
+     "geltung": "10 Männer 18–30, Sprinttraining, abgeschlossen",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Stimmt. Der Text nennt weder n=10 noch «nur Männer».",
+   "vorschlag": "Behalten mit Quelle; «10 Männer, 18–30 Jahre» ergänzen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Nur Verfahrensbeleg.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "ClinicalTrials.gov"
+    ],
+    "suchbegriffe": [
+     "NCT04766411"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Sprintzeiten 10/20/30 m, SJ und CMJ sind registrierte Hauptendpunkte. VO₂max, Körperfett und fettfreie Masse sind sekundäre Endpunkte. Hier trägt das Wort «Methodenbeleg»."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "methodEvidence-shuttle",
+   "datei": "src/data/methodEvidence.ts",
+   "zeile": 103,
+   "konstante": "Text",
+   "wert": "Kinder 6–18",
+   "einheit": "",
+   "verwendung": "Nennt beim Beep-Test die Endpunkte einer Registerstudie.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Autonomic Responses of Amateur Child Athletes to Aerobic Exercise Test",
+     "autoren": "Studienregister ClinicalTrials.gov",
+     "jahr": null,
+     "doi": null,
+     "url": "https://clinicaltrials.gov/study/NCT06549192",
+     "fundstelle": "Registereintrag: Outcome Measures, Description, Status",
+     "was_die_quelle_sagt": "20-m-Shuttle-Run, Spirometrie (FVC, FEV1, FEF, PEF), HRV (SDNN, RMSSD, pNN50, LF/HF), Blutdruck, Herzfrequenz.",
+     "wert_in_quelle": "NCT06549192",
+     "geltung": "53 Kinder 6–18 aus Boxen, Gewichtheben, Taekwondo, Schwimmen; keine Eliteathleten",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Der 20-m-Shuttle-Run wird in der Studie durchgeführt, ist aber keine registrierte Messgröße, wie die App schreibt. Die übrigen Größen stimmen.",
+   "vorschlag": "«20-m-Shuttle-Run» aus der Liste nehmen und als «Belastung: 20-m-Shuttle-Run; gemessen davor und danach: …» schreiben.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Kleine Ungenauigkeit; der Test kommt in der Studie wirklich vor.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "ClinicalTrials.gov"
+    ],
+    "suchbegriffe": [
+     "NCT06549192"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Shuttle Run ist im Register die Belastung, kein Endpunkt",
+    "geaendert": "Urteil von belegt auf abweichend",
+    "begruendung": "Am Register bestätigt: 17 Hauptendpunkte, kein Shuttle Run darunter; er steht in der Beschreibung als Belastung. Das Verfahren wird dort also verwendet, der Methodenbeleg ist nicht falsch, nur die Einordnung unter «Registrierte Messgrößen»."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "observations-feldgrenzen",
    "datei": "src/data/observations.ts",
@@ -1522,6 +2014,133 @@
    }
   },
   {
+   "gruppe": "kataloge2",
+   "id": "sportRationale-800-1500",
+   "datei": "src/data/sportRationale.ts",
+   "zeile": 65,
+   "konstante": "Text",
+   "wert": "1500 m: aerobes Rennen mit anaerobem Finale",
+   "einheit": "",
+   "verwendung": "Begründet das 1500-m-Profil.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Energy system contribution during 200- to 1500-m running in highly trained athletes",
+     "autoren": "Spencer MR, Gastin PB",
+     "jahr": 2001,
+     "doi": "10.1097/00005768-200101000-00024",
+     "url": "https://doi.org/10.1097/00005768-200101000-00024",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Aerober Anteil 66 % (800 m) und 84 % (1500 m).",
+     "wert_in_quelle": "84 % aerob bei 1500 m",
+     "geltung": "20 hochtrainierte Läufer, Laufbandsimulation",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Deckt «überwiegend aerob». Die Ähnlichkeit zum 5-km-Training ist damit nicht belegt.",
+   "vorschlag": "Behalten mit Quelle; Trainingssatz als Einschätzung kennzeichnen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Im Kern richtig.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Crossref",
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "energy system contribution 1500 m"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "84 % aerob am Abstract bestätigt (auf 1500 m nur ein Teil der 20 Läufer). «Finale», Nähe zum 5-km-Training und Endspurtreserve sind nicht belegt."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "sportRationale-halbmarathon",
+   "datei": "src/data/sportRationale.ts",
+   "zeile": 121,
+   "konstante": "Text",
+   "wert": "erste Distanz, auf der Ökonomie über VO2max dominiert; 10-km-Zeit sagt nur so gut voraus wie Ökonomie",
+   "einheit": "",
+   "verwendung": "Begründet das Halbmarathonprofil.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Cooper Test Provides Better Half-Marathon Performance Prediction in Recreational Runners Than Laboratory Tests",
+     "autoren": "Alvero-Cruz JR, Carnero EA, García MAG, Alacid F, et al.",
+     "jahr": 2019,
+     "doi": "10.3389/fphys.2019.01349",
+     "url": "https://doi.org/10.3389/fphys.2019.01349",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Bei Freizeitläufern sagte die Cooper-Distanz die Halbmarathonzeit besser voraus als Laborgrößen; Ökonomie wird nicht als führende Größe ausgewiesen.",
+     "wert_in_quelle": "Cooper r = -0,93",
+     "geltung": "23 Freizeitläufer",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Keine Quelle für die Aussage «erste Distanz, auf der Ökonomie dominiert» gefunden. Die genannte Studie hat Laufökonomie und 10-km-Zeit nicht als Vorhersagegrößen geprüft.",
+   "vorschlag": "Als Einschätzung formulieren oder streichen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Erklärtext ohne Messurteil.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "OpenAlex",
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "half marathon performance predictors running economy VO2max"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Abgleich präzisiert",
+    "begruendung": "Die Studie nennt Laufökonomie nur in der Einleitung und prüft sie nicht. Sie widerlegt den Satz also nicht, belegt ihn aber auch nicht."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "sportRationale-triathlon",
+   "datei": "src/data/sportRationale.ts",
+   "zeile": 177,
+   "konstante": "Text",
+   "wert": "Sprint: durchgehend nahe Schwelle, Wechsel anteilig am teuersten; Olympisch: Lauf nach Rad ist Kernfrage",
+   "einheit": "",
+   "verwendung": "Begründet die Triathlonprofile.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Distanzen 750/20/5 und 1,5/40/10 sind Wettkampfformate. «Anteilig am meisten» folgt rechnerisch aus der kürzesten Gesamtzeit bei ähnlichen Wechselzeiten; «nahe der Schwelle» nicht geprüft.",
+   "vorschlag": "Als Einschätzung kennzeichnen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Plausibler Erklärtext.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "triathlon sprint distance transition time contribution"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Text und Verwendung nachgelesen; Einschätzung ohne Messurteil."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "testBatteries-dauer",
    "datei": "src/data/testBatteries.ts",
@@ -1577,6 +2196,134 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalog-cooper",
+   "datei": "src/data/testCatalog.ts",
+   "zeile": 182,
+   "konstante": "Text",
+   "wert": "Robuster Feldtest zur Schätzung der VO2max",
+   "einheit": "",
+   "verwendung": "Beschreibt die Güte des Cooper-Tests.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Criterion-Related Validity of the Distance- and Time-Based Walk/Run Field Tests for Estimating Cardiorespiratory Fitness: A Systematic Review and Meta-Analysis",
+     "autoren": "Mayorga-Vega D, Bocanegra-Parrilla R, Ornelas M, Viciana J",
+     "jahr": 2016,
+     "doi": "10.1371/journal.pone.0151671",
+     "url": "https://doi.org/10.1371/journal.pone.0151671",
+     "fundstelle": "Abstract, Schlussfolgerung",
+     "was_die_quelle_sagt": "12-min- und 1,5-Meilen-Test haben die höchste Kriteriumsvalidität; das Ergebnis bleibt eine Schätzung.",
+     "wert_in_quelle": "rp = 0,78 (95 %-KI 0,72–0,83)",
+     "geltung": "Meta-Analyse, gemischte Populationen",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "«Robust» ist im Vergleich der Feldtests gedeckt; der Zusammenhang ist nur mittel bis hoch.",
+   "vorschlag": "Behalten mit Quelle; auf Wunsch «robust» durch «gebräuchlich» ersetzen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Richtig, nur ohne Einschränkung.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "criterion validity run/walk tests meta-analysis"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "rp = 0,78 (0,72–0,83) am Volltext bestätigt. Der App-Text sagt bereits «Schätzung»."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogAdditions-15meilen",
+   "datei": "src/data/testCatalogAdditions.ts",
+   "zeile": 383,
+   "konstante": "Text",
+   "wert": "Verbreiteter Behörden- und Militärstandard (2414 m)",
+   "einheit": "",
+   "verwendung": "Ordnet den 1,5-Meilen-Lauf ein.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "The Use of Fitness Testing to Predict Occupational Performance in Tactical Personnel: A Critical Review",
+     "autoren": "Orr R, Sakurai T, Scott J, Movshovich J, et al.",
+     "jahr": 2021,
+     "doi": "10.3390/ijerph18147480",
+     "url": "https://doi.org/10.3390/ijerph18147480",
+     "fundstelle": "Tabelle, Studie Mitchell et al. 2014",
+     "was_die_quelle_sagt": "Der Fitnesstest der US Air Force enthielt den 1,5-Meilen-Lauf.",
+     "wert_in_quelle": "1.5-mile run",
+     "geltung": "US-Militär; Sekundärangabe",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Belegt ist nur der Einsatz im Fitnesstest der US Air Force (Zweitangabe). Für «verbreitet» und für Behörden fehlt eine Quelle; ob der Lauf dort heute noch gilt, ist nicht geprüft.",
+   "vorschlag": "«Zeitlauf über 2414 m, unter anderem im US-Militär verwendet.»",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Einordnung ohne Messurteil.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "WebSearch"
+    ],
+    "suchbegriffe": [
+     "1.5-mile run military fitness test"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: «verbreitet» und «Behörden» nicht gedeckt",
+    "geaendert": "Urteil von belegt auf ohne_quelle",
+    "begruendung": "In der Übersicht steht der Lauf in genau einer Testbatterie (US Air Force). Das belegt den militärischen Einsatz, nicht «verbreiteter Behördenstandard»."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogAdditions-5km",
+   "datei": "src/data/testCatalogAdditions.ts",
+   "zeile": 408,
+   "konstante": "Text",
+   "wert": "5 km stärker von der aeroben Schwelle geprägt als der Cooper-Test",
+   "einheit": "",
+   "verwendung": "Erklärt, was der 5-km-Lauf misst.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle für den Vergleich gefunden. «Aerobe Schwelle» meint üblicherweise die untere Schwelle; gemeint ist hier vermutlich die obere.",
+   "vorschlag": "Auf «Zeitlauf über 5 km. Längeres Zeitfenster als der Cooper-Test.» kürzen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Unklarer Begriff im Erklärtext, kein Messurteil.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "WebSearch",
+     "OpenAlex",
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "5 km race intensity lactate threshold VO2max"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit von mittel auf niedrig; Vorschlag gekürzt",
+    "begruendung": "Der behauptete Widerspruch zu sportRationale trägt nicht: Dort steht «deutlicher Schwellenanteil», hier ein Vergleich mit dem Cooper-Test. Es bleibt ein unbelegter Vergleich mit unklarem Begriff."
    }
   },
   {
@@ -1669,6 +2416,405 @@
    }
   },
   {
+   "gruppe": "kataloge2",
+   "id": "testCatalogExtended-bahnlaenge",
+   "datei": "src/data/testCatalogExtended.ts",
+   "zeile": 73,
+   "konstante": "Text",
+   "wert": "Kurz- und Langbahn unterscheiden sich um mehrere Sekunden (400/200 m)",
+   "einheit": "s",
+   "verwendung": "Warnt beim CSS-Test vor Bahnwechsel.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "The effects of course length on freestyle swimming speed in elite female and male swimmers",
+     "autoren": "Wolfrum M, Knechtle B, Rüst CA, Rosemann T, Lepers R",
+     "jahr": 2013,
+     "doi": "10.1186/2193-1801-2-643",
+     "url": "https://doi.org/10.1186/2193-1801-2-643",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Kurzbahn im Mittel 2,0 ± 0,6 % schneller.",
+     "wert_in_quelle": "2,0 %",
+     "geltung": "Freistil-Elite",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Beim CSS-Test (400/200 m) passt die Größenordnung (eigene Rechnung, Quelle nur Elite-Freistil). Beim 100-m-Schwimmen ist «mehrere Sekunden» zu hoch gegriffen.",
+   "vorschlag": "CSS-Text behalten mit Quelle. Beim 100-m-Schwimmen: «Zeiten von Kurz- und Langbahn sind nicht vergleichbar.»",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Der praktische Rat stimmt an beiden Stellen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "short course long course"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Zweite Fundstelle ergänzt",
+    "begruendung": "2 % sind über 400 m bei 6 min rund 7 s, über 200 m bei 3 min rund 4 s: «mehrere Sekunden» trägt. Derselbe Satz steht aber auch beim 100-m-Schwimmen (src/data/testCatalogSportSpecific.ts:629); dort wären es bei 60 bis 100 s nur rund 1 bis 2 s."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogExtended-2meilen",
+   "datei": "src/data/testCatalogExtended.ts",
+   "zeile": 190,
+   "konstante": "Text",
+   "wert": "2 Meilen = Laufdisziplin des US Army Fitness Test, offizielle Punktetabellen",
+   "einheit": "",
+   "verwendung": "Ordnet den 2-Meilen-Lauf ein.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Army Fitness Test (amtliche Seite)",
+     "autoren": "U.S. Army",
+     "jahr": 2025,
+     "doi": null,
+     "url": "https://www.army.mil/aft/",
+     "fundstelle": "Ereignisliste",
+     "was_die_quelle_sagt": "AFT mit fünf Disziplinen, darunter Two-Mile Run; gültig ab 1. Juni 2025.",
+     "wert_in_quelle": "Two-Mile Run",
+     "geltung": "US Army; Punktetabellen-PDF selbst nicht geöffnet (HTTP 403)",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Stimmt.",
+   "vorschlag": "Behalten mit Quelle; Testname «Army Fitness Test (seit 2025)».",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Richtig.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "WebSearch",
+     "army.mil"
+    ],
+    "suchbegriffe": [
+     "Army Fitness Test two-mile run"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Beide Lesungen übereinstimmend; die amtliche Seite wurde für das Endurteil nicht erneut geöffnet."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogFieldV2-3mt",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "zeile": 136,
+   "konstante": "Text",
+   "wert": "Tempo der letzten 30 s schätzt die kritische Geschwindigkeit",
+   "einheit": "s",
+   "verwendung": "Berechnet bzw. erklärt CS aus dem 3-Minuten-Test.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Field-based tests for determining critical speed among runners and its practical application: a systematic review",
+     "autoren": "Lipková L, Struhár I, Krajňák J, Puda D, et al.",
+     "jahr": 2025,
+     "doi": "10.3389/fspor.2025.1520914",
+     "url": "https://doi.org/10.3389/fspor.2025.1520914",
+     "fundstelle": "Ergebnisse, Tabellen, Schlussfolgerung",
+     "was_die_quelle_sagt": "3-Minuten-All-out-Test ist eine verbreitete Feldmethode mit hoher Reliabilität unter definierten Bedingungen; CS = Tempo der letzten 30 s (einzelne Studie: letzte 20 s).",
+     "wert_in_quelle": "letzte 30 s",
+     "geltung": "Läufer, standardisierte Bedingungen",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Stimmt; Genauigkeit hängt von echtem All-out ab. Formelprüfung liegt beim Register (CS).",
+   "vorschlag": "Behalten mit Quelle.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Gängige Methode.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "3-min all-out running test critical speed"
+    ]
+   },
+   "formelregister": "critical_speed_m_s",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Letzte 30 s in mehreren Studien der Übersicht bestätigt, einmal letzte 20 s."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogFieldV2-bronco",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "zeile": 183,
+   "konstante": "Text",
+   "wert": "Mannschaftssporttest für die aerobe Leistungsfähigkeit",
+   "einheit": "",
+   "verwendung": "Sagt, was der Bronco-Test misst.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine selbst gelesene Validierung gegen VO2max. Suchtreffer (nicht gelesen, Verlagsserver 403) zeigen nur Zusammenhänge mit anderen Feldtests im Rugby.",
+   "vorschlag": "«gebräuchlicher Ausdauertest im Rugby», ohne Validitätsbehauptung, oder Quelle nach Lektüre ergänzen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Keine Bewertung mit Norm.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "WebSearch"
+    ],
+    "suchbegriffe": [
+     "Bronco test validity VO2max"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Text nachgelesen; unbelegte Zweckangabe ohne Einstufung."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogFieldV2-ruffier",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "zeile": 270,
+   "konstante": "Text",
+   "wert": "Index der Pulsreaktion, kein Mass für die Ausdauerleistung",
+   "einheit": "",
+   "verwendung": "Begrenzt die Deutung des Ruffier-Werts.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "A 45-Second Self-Test for Cardiorespiratory Fitness: Heart Rate-Based Estimation in Healthy Individuals",
+     "autoren": "Sartor F, Bonato M, Papini G, Bosio A, et al.",
+     "jahr": 2016,
+     "doi": "10.1371/journal.pone.0168154",
+     "url": "https://doi.org/10.1371/journal.pone.0168154",
+     "fundstelle": "Abstract, Methoden (Protokoll), Reliabilität",
+     "was_die_quelle_sagt": "Der Ruffier-Dickson-Index korreliert nur schwach mit der kardiorespiratorischen Fitness und erklärt wenig Varianz.",
+     "wert_in_quelle": "r = -0,40; 15 % Varianz",
+     "geltung": "81 gesunde Erwachsene",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Die vorsichtige Aussage ist gedeckt (untersucht wurde VO₂max, nicht Wettkampfleistung). Durchführung weicht ab: Quelle Kniebeugen bis 90° und Puls im Liegen, App «tiefe Kniebeugen» und Puls im Stehen.",
+   "vorschlag": "Text behalten mit Quelle. Werte aus dieser Studie nicht zum Vergleich heranziehen; welche Durchführung gelten soll, ist bei der Formelprüfung des Ruffier-Index zu klären.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Angemessen zurückhaltend.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "Ruffier-Dickson validity"
+    ]
+   },
+   "formelregister": "ruffier_index",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Protokoll der App weicht von der Quelle ab",
+    "geaendert": "Abgleich und Vorschlag ergänzt",
+    "begruendung": "Am Volltext bestätigt: Die Quelle beugt nur bis 90° und vermeidet ausdrücklich tiefe Kniebeugen; danach legen sich die Teilnehmenden hin. Die App verlangt tiefe Kniebeugen und den Puls im Stehen. Die vorsichtige Aussage im Text bleibt gedeckt."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogFieldV2-slhb",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "zeile": 614,
+   "konstante": "Text",
+   "wert": "60 cm Box; Freckleton et al. 2014",
+   "einheit": "cm",
+   "verwendung": "Zitiert die Herkunft der einbeinigen Hüftbrücke.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "The predictive validity of a single leg bridge test for hamstring injuries in Australian Rules Football Players",
+     "autoren": "Freckleton G, Cook J, Pizzari T",
+     "jahr": 2014,
+     "doi": "10.1136/bjsports-2013-092356",
+     "url": "https://doi.org/10.1136/bjsports-2013-092356",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Der Test wurde als Verletzungsrisikofaktor geprüft; rechts niedrigere Werte bei später Verletzten, Autoren fordern weitere Studien.",
+     "wert_in_quelle": "kein Boxmaß im Abstract",
+     "geltung": "482 Amateur-/Halbprofi-Footballer, Ø 20,7 J.",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "A Field-Based Screening Protocol for Hamstring Injury Risk in Football Players: Evaluating Its Functionality Using Exploratory Factor Analysis",
+     "autoren": "Liveris NI, Tsarbou C, Papageorgiou G, Tsepis E, et al.",
+     "jahr": 2025,
+     "doi": "10.3390/sports13090295",
+     "url": "https://doi.org/10.3390/sports13090295",
+     "fundstelle": "Methoden, SLHB",
+     "was_die_quelle_sagt": "Ferse auf 60-cm-Unterlage, Knie etwa 20° gebeugt (Ausführung nach Literaturverweis).",
+     "wert_in_quelle": "60 cm",
+     "geltung": "Fussballer",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Zitat und Boxhöhe passen, 60 cm nur aus zweiter Hand. Der Abstract von 2014 beschreibt die Ausführung nicht. Die Fassung von 2025 weicht in Beinhaltung und Bodenkontakt von der App ab.",
+   "vorschlag": "Behalten mit Quelle, keine Risikogrenze ableiten. Ausführung am Original von 2014 prüfen, bevor je Vergleichswerte übernommen werden.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Zitat korrekt.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "single leg hamstring bridge Freckleton"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Ausführung unterscheidet sich in zwei Punkten",
+    "geaendert": "Abgleich und Vorschlag ergänzt",
+    "begruendung": "Am Text von 2025 bestätigt: freies Bein in Hüfte und Knie gebeugt, Boden kurz berühren. Die App schreibt «anderes Bein senkrecht» und «ohne abzulegen». Originalvolltext von 2014 nicht gelesen, deshalb kein Änderungsvorschlag zur Ausführung. In der App ist kein Vergleichswert für den Test hinterlegt."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogFieldV2-fv-fehler",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "zeile": 657,
+   "konstante": "Text",
+   "wert": "Messfehler ist gross",
+   "einheit": "",
+   "verwendung": "Warnt beim Kraft-Geschwindigkeits-Profil.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Force-velocity profiling in athletes: Reliability and agreement across methods",
+     "autoren": "Lindberg K, Solberg P, Bjørnsen T, Helland C, et al.",
+     "jahr": 2021,
+     "doi": "10.1371/journal.pone.0245791",
+     "url": "https://doi.org/10.1371/journal.pone.0245791",
+     "fundstelle": "Ergebnisse, Tabelle 3",
+     "was_die_quelle_sagt": "V0 und Steigung aus Sprüngen unzureichend reliabel; F0 und Pmax teils akzeptabel.",
+     "wert_in_quelle": "Squat Jump, Flugzeit, Messung 1–2: CV F0 5,2 %, v0 8,6 %, Pmax 4,4 %, Steigung 13,9 %",
+     "geltung": "27 Athleten, Squat Jump/CMJ, mehrere Messverfahren",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Stimmt, besonders für v0.",
+   "vorschlag": "Behalten mit Quelle.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Zurückhaltende Aussage.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "force-velocity profile reliability"
+    ]
+   },
+   "formelregister": "pmax_w_per_kg_fv",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Wert in der Quelle präzisiert",
+    "begruendung": "Tabelle 3 gelesen: beim Squat Jump über die Flugzeit CV F0 5,2 %, v0 8,6 %, Pmax 4,4 %, Steigung 13,9 % (Messung 1–2); mit Kraftmessplatte deutlich höher. «Groß» trifft v0 und Steigung klar, F0 und Pmax weniger."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogFieldV2-hyrox-sandsack",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "zeile": 685,
+   "konstante": "Text",
+   "wert": "10, 20 oder 30 kg",
+   "einheit": "kg",
+   "verwendung": "Nennt die Wettkampflasten der Sandsack-Ausfallschritte.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "HYROX Singles Rulebook Season 26/27",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 2026,
+     "doi": null,
+     "url": "https://maintain.hyrox.com/rulebooks/HYROX_RulebookSingles_EN.pdf",
+     "fundstelle": "4.1 Divisions, Gewichts-/Distanztabelle",
+     "was_die_quelle_sagt": "SkiErg 1000 m, Schlitten schieben und ziehen je 4 x 12,5 m, Burpee Broad Jumps 80 m, Rudern 1000 m, Farmers Carry 200 m, Lunges 100 m (10/20/30 kg), Wall Balls 100.",
+     "wert_in_quelle": "100 Wdh.; 10/20/30 kg",
+     "geltung": "Einzelstart, Saison 26/27; Veranstalterregelwerk",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Stimmt (Einzel; Open Frauen 10, Open Männer/Pro Frauen 20, Pro Männer 30).",
+   "vorschlag": "Behalten mit Quelle und Saison.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Richtig, saisonabhängig.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "WebSearch"
+    ],
+    "suchbegriffe": [
+     "HYROX rulebook 26/27"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Lasten im Regelwerk 26/27 nachgelesen: 10, 20 und 30 kg, 100 m."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "katalog-einflussaussagen",
+   "datei": "src/data/testCatalogFieldV2.ts",
+   "zeile": 751,
+   "konstante": "Text",
+   "wert": "Puppenmasse bestimmt das Ergebnis mehr als alles andere; Schlittenreibung unterscheidet sich erheblich; Ballgewicht/Zielhöhe ändern die Zeit erheblich",
+   "einheit": "",
+   "verwendung": "Begründet, warum Bedingungen festzuhalten sind (auch testCatalogExtended.ts:160, testCatalogSportSpecific.ts:372).",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Plausible Standardisierungshinweise; Rangfolge und Stärke nicht untersucht.",
+   "vorschlag": "Behalten; «sie bestimmt das Ergebnis mehr als alles andere» ersetzen durch «sie beeinflusst das Ergebnis».",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Fördert Standardisierung, kein Urteil.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Texte nachgelesen; sinnvolle Hinweise zum Gleichhalten der Bedingungen, nur der Superlativ geht zu weit."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "testCatalogLibrary-punch",
    "datei": "src/data/testCatalogLibrary.ts",
@@ -1727,6 +2873,99 @@
    }
   },
   {
+   "gruppe": "kataloge2",
+   "id": "testCatalogProgram-opener",
+   "datei": "src/data/testCatalogProgram.ts",
+   "zeile": 171,
+   "konstante": "Text",
+   "wert": "Opener etwa 90 % des Ziel-Maximums",
+   "einheit": "%",
+   "verwendung": "Legt die Last der Opener-Generalprobe fest.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "What are the odds? Identifying factors related to competitive success in powerlifting",
+     "autoren": "van den Hoek D, Owen P, Garrett J, Howells R, et al.",
+     "jahr": 2022,
+     "doi": "10.1186/s13102-022-00505-2",
+     "url": "https://doi.org/10.1186/s13102-022-00505-2",
+     "fundstelle": "Abstract, Diskussion",
+     "was_die_quelle_sagt": "Schwerere Erstversuche gingen mit Erfolg einher. Die Diskussion zitiert Travis u. a.: Eliteheber mit gelungener erster Kniebeuge begannen bei rund 91 % ihres 1RM.",
+     "wert_in_quelle": "rund 91 % 1RM (Zweitzitat, nur Kniebeuge)",
+     "geltung": "10 599 Wettkampfeinträge, Raw, Australien",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Die Größenordnung passt zu einem Zweitzitat für die Kniebeuge. Für Bankdrücken, Kreuzheben und das Ziel-Maximum als Bezug fehlt ein Beleg.",
+   "vorschlag": "Als Faustregel kennzeichnen: «als Faustregel etwa 90 % des Ziel-Maximums».",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Übliche Praxis, kein Messurteil.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "powerlifting opening attempt percentage"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Quelle nennt rund 91 % für die Kniebeuge (Zweitzitat)",
+    "geaendert": "Quellenangabe korrigiert",
+    "begruendung": "Volltext geprüft: Die Erstlesung hat die Stelle übersehen. Die Diskussion zitiert Travis u. a. mit rund 91 % des 1RM. Das gilt für gelungene erste Kniebeugen von Elitehebern, nicht für alle drei Übungen und nicht für ein Ziel-Maximum. Das macht die 90 % plausibel, belegt sie aber nicht."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogRaceSim-hyrox",
+   "datei": "src/data/testCatalogRaceSim.ts",
+   "zeile": 77,
+   "konstante": "Text",
+   "wert": "8 x 1 km + SkiErg 1000, Schieben 50, Ziehen 50, BBJ 80, Rudern 1000, Carry 200, Lunges 100, Wall Balls 100",
+   "einheit": "m / Wdh.",
+   "verwendung": "Gibt die Rennsimulation vor.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "HYROX Singles Rulebook Season 26/27",
+     "autoren": "HYROX (Veranstalter)",
+     "jahr": 2026,
+     "doi": null,
+     "url": "https://maintain.hyrox.com/rulebooks/HYROX_RulebookSingles_EN.pdf",
+     "fundstelle": "4.1 Divisions, Gewichts-/Distanztabelle",
+     "was_die_quelle_sagt": "SkiErg 1000 m, Schlitten schieben und ziehen je 4 x 12,5 m, Burpee Broad Jumps 80 m, Rudern 1000 m, Farmers Carry 200 m, Lunges 100 m (10/20/30 kg), Wall Balls 100.",
+     "wert_in_quelle": "100 Wdh.; 10/20/30 kg",
+     "geltung": "Einzelstart, Saison 26/27; Veranstalterregelwerk",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Stimmt mit Regelwerk 26/27. «75 Wdh.»-Einzeltest verweist korrekt auf 100 Wdh. (testCatalogSportSpecific.ts:368).",
+   "vorschlag": "Behalten mit Quelle und Saison.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Richtig.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "WebSearch"
+    ],
+    "suchbegriffe": [
+     "HYROX rulebook 26/27"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Stationen und Maße von beiden Lesungen bestätigt; SkiErg, Rudern, Lunges und Wall Balls selbst nachgelesen."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "testCatalogSport-ftp",
    "datei": "src/data/testCatalogSportSpecific.ts",
@@ -1772,6 +3011,40 @@
     "zweitlesung": "abweichend: Zweitlesung «teilweise»; Zahlen gleich (93,1 ± 5,1 %)",
     "geaendert": "Dringlichkeit mittel → niedrig; Urteil präzisiert",
     "begruendung": "Der Text sagt «Kein Laborwert», und das Formelregister nennt die Einschränkung samt Übereinstimmungsgrenzen. Die 95 % sind die Definition der FTP, falsch ist sie nicht."
+   }
+  },
+  {
+   "gruppe": "kataloge2",
+   "id": "testCatalogSport-rampe",
+   "datei": "src/data/testCatalogSportSpecific.ts",
+   "zeile": 527,
+   "konstante": "Text",
+   "wert": "Rampentest stärker von anaerober Kapazität beeinflusst als 20-min-Test",
+   "einheit": "",
+   "verwendung": "Vergleicht die beiden Radtests.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Plausibel, aber keine Quelle gefunden.",
+   "vorschlag": "Als Einschätzung kennzeichnen oder Quelle nachtragen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Vorsichtiger Vergleich.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "suchbegriffe": [
+     "ramp test FTP anaerobic capacity"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Text nachgelesen; Vergleich ohne Quelle, keine Einstufung."
    }
   },
   {

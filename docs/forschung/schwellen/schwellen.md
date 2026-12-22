@@ -2,13 +2,40 @@
 
 KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegeben oder eingebaut ist damit nichts; der Code wurde nicht geändert. «Abstract» oder «sekundär» heißt: der Volltext wurde nicht gelesen.
 
-**Zwischenstand.** Noch ohne Endurteil: ausdauer-gesundheit, bewegung, kataloge2.
+**Zwischenstand.** Noch ohne Endurteil: ausdauer-gesundheit, bewegung.
 
-108 Einträge. Urteil: ohne Quelle 69, statistische Konvention 13, abweichend 10, Plausibilitätsgrenze 9, belegt 7. Dringlichkeit: hoch 9, mittel 25, niedrig 74.
+137 Einträge. Urteil: ohne Quelle 79, abweichend 18, belegt 18, statistische Konvention 13, Plausibilitätsgrenze 9. Dringlichkeit: hoch 12, mittel 31, niedrig 94.
 
 «Ohne Quelle» heißt: keine gefunden, nicht: falsch. Dringlich ist ein Eintrag nur, wenn eine unbelegte oder falsche Aussage beim Nutzer ankommt.
 
 ## Dringlichkeit hoch
+
+### Text (src/data/methodEvidence.ts:59)
+
+- **Wert:** 10–18 Jahre; kein Normbereich; Tests special_judo_fitness_test, grip_strength, gi_grip_hang
+- **Verwendung:** Zeigt bei SJFT, Griffkraft und Judogi-Hang eine Registerstudie als Verfahrensbeleg samt Hinweis, es gebe keinen Normbereich.
+- **Urteil:** abweichend. Alter und aufgezählte Messgrößen stimmen. Falsch: (1) Der SJFT kommt im Register nicht vor, die Studie steht aber beim SJFT als «Methodenbeleg». (2) «Für keine dieser Größen ist ein numerischer Normbereich veröffentlicht» ist nicht haltbar: Das Register nennt beim Judogi-Klimmzug selbst Vergleichswerte, allerdings ohne Quelle. Passend ist die Zuordnung zur Griffkraft (im Register als Handkraft geführt, in der Aufzählung der App aber vergessen) und zur Griffausdauer am Anzug (isometrischer Judogi-Klimmzug mit gebeugten Armen).
+- **Vorschlag:** Kleinste Lösung: 'special_judo_fitness_test' aus testSlugs streichen. Dazu in der Aufzählung «Handkraft» ergänzen und den Hinweis ändern auf «Das Register liefert dafür keine belegte Norm.» (alle 8 Sprachen).
+- **Quelle:** Studienregister ClinicalTrials.gov –: [Effects of Neuroathletic Training on Judokas](https://clinicaltrials.gov/study/NCT07095153) (Registereintrag: Outcome Measures, Description, Status; gelesen: voll). Dort: NCT07095153
+- **Zweitlesung:** gleich
+
+### Text (src/data/methodEvidence.ts:71)
+
+- **Wert:** Ringerinnen 16–22; special_wrestling_fitness_test
+- **Verwendung:** Zeigt beim Ringer-Fitnesstest eine Registerstudie als Verfahrensbeleg.
+- **Urteil:** abweichend. Die Aufzählung der Endpunkte stimmt, aber keiner davon ist der Test, bei dem die Studie als Methodenbeleg steht. Laut Register (Stand 11/2025) hatte die Studie noch nicht begonnen; das sagt die App nicht.
+- **Vorschlag:** Eintrag entfernen (samt nicht mehr gebrauchter Übersetzungen). Ohne Eintrag blendet die Seite den Abschnitt von selbst aus.
+- **Quelle:** Studienregister ClinicalTrials.gov –: [Inspiratory Muscle Training in Elite Freestyle Female Wrestling Athletes](https://clinicaltrials.gov/study/NCT07083258) (Registereintrag: Outcome Measures, Description, Status; gelesen: voll). Dort: NCT07083258
+- **Zweitlesung:** gleich
+
+### Text (src/data/sportRationale.ts:97)
+
+- **Wert:** begrenzend ist regelmässig die Kraftausdauer, nicht die Laufleistung
+- **Verwendung:** Sagt HYROX-Nutzern, woran ihre Leistung begrenzt ist.
+- **Urteil:** ohne Quelle. Kein Beleg für die Aussage gefunden. Eine kleine Studie (11 Freizeitathleten, simuliertes Rennen) fand Zusammenhänge der Gesamtzeit mit VO₂max, Ausdauerumfang und Körperfett, nicht mit Griffkraft oder Muskelmasse; die Läufe dauerten länger als die Stationen. Das reicht nicht, um die Laufleistung zum Begrenzer zu erklären, wohl aber, um den Satz nicht stehen zu lassen.
+- **Vorschlag:** Halbsatz ersatzlos streichen: «… macht das Format diagnostisch ungewöhnlich gut zugänglich.» Keine Gegenbehauptung einsetzen. Getrennt davon Produktentscheid: Die Gewichtung im Sportprofil (Kraftausdauer 1, Ausdauer 0,9; src/data/sportProfiles.ts) ist eine Festlegung der App und folgt aus dieser Studie weder so noch anders.
+- **Quelle:** Brandt T, Ebel C, Lebahn C, Schmidt A 2025: [Acute physiological responses and performance determinants in Hyrox – a new running-focused high intensity functional fitness trend](https://doi.org/10.3389/fphys.2025.1519240) (Abstract, Ergebnisse, Korrelationstabelle, Diskussion; gelesen: teilweise). Dort: Laufanteil 51,2 von 86,5 min (Mediane); VO2max rho = -0,71
+- **Zweitlesung:** gleich
 
 ### power_30_70 (src/data/trainingRules.ts:149)
 
@@ -90,6 +117,15 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 
 ## Dringlichkeit mittel
 
+### Text (src/data/methodEvidence.ts:88)
+
+- **Wert:** FTP, PPO «im Labor und im Feld»
+- **Verwendung:** Zeigt beim FTP- und Rampentest eine Registerstudie als Verfahrensbeleg.
+- **Urteil:** abweichend. FTP und Spitzenleistung sind registrierte (sekundäre) Endpunkte. Nicht im Register stehen «im Labor und im Feld» sowie das 20-Minuten- und das Rampenprotokoll, bei denen die Studie als Methodenbeleg erscheint.
+- **Vorschlag:** «im Labor und im Feld» streichen und im Hinweis ergänzen: «Das Register nennt die Messgrößen, aber kein Testprotokoll.» Weitergehend (Produktentscheid): Überschrift und Einleitung des Abschnitts für alle Einträge auf «Registrierte Studien mit dieser Messgröße» abschwächen.
+- **Quelle:** Studienregister ClinicalTrials.gov –: [Aerobic Short or Long High Intensity Interval Training](https://clinicaltrials.gov/study/NCT04075929) (Registereintrag: Outcome Measures, Description, Status; gelesen: voll). Dort: NCT04075929
+- **Zweitlesung:** gleich
+
 ### Blocklängen und Einstiegswochen (src/data/planTemplates.ts:48)
 
 - **Wert:** 6/6/8/6/6/6/6; Taper 2; Comeback 4; Einstieg Woche 3-7 Wochen
@@ -139,12 +175,29 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Vorschlag:** Als Einschätzung formulieren («aus der Wettkampfstruktur abgeleitet»), Superlative streichen.
 - **Zweitlesung:** entfällt (keine Quelle)
 
+### Text (src/data/testCatalog.ts:238)
+
+- **Wert:** Misst anaerobe Kapazität und Ausdauerleistung
+- **Verwendung:** Sagt, was der 2000-m-Test abbildet.
+- **Urteil:** abweichend. Überwiegend Ausdauer; der anaerobe Anteil ist klein, und eine Zeitfahrt misst die anaerobe Kapazität nicht gesondert.
+- **Vorschlag:** «Überwiegend Ausdauerleistung, mit kleinerem anaerobem Anteil.»
+- **Quelle:** de Campos Mello F, de Moraes Bertuzzi RC, Grangeiro PM, Franchini E 2009: [Energy systems contributions in 2,000 m race simulation: a comparison among rowing ergometers and water](https://doi.org/10.1007/s00421-009-1172-9) (Abstract; gelesen: abstract). Dort: 84/7/9 %
+- **Zweitlesung:** gleich
+
 ### loadKg min 20 (auch Kraft-1RM Z. 259) (src/data/testCatalog.ts:290)
 
 - **Wert:** 20 kg
 - **Verwendung:** Lehnt kleinere Lasten ab.
 - **Urteil:** Plausibilitätsgrenze. Kann gültige Werte ausschließen (Anfänger, Kinder, leichtere Stangen unter 20 kg).
 - **Vorschlag:** Untergrenze senken; der Wert ist Produktentscheid.
+- **Zweitlesung:** entfällt (keine Quelle)
+
+### Text (src/data/testCatalogDocument.ts:140)
+
+- **Wert:** Abfall/Differenz «ist die eigentliche Aussage»; 60 s gegen 3 min zeigt Frequenz oder Ausdauer; Zwischensumme macht aussagekräftiger; 30-s-Würfe = entscheidender Kampfabschnitt
+- **Verwendung:** Leitet den Nutzer zur Deutung von Schlag-, Uchi-komi- und Wurftests an (auch Zeile 97, testProtocols.ts:131, testCatalogSportSpecific.ts:194).
+- **Urteil:** ohne Quelle. Kein Beleg genannt und keine Literatursuche durchgeführt. Gleichartige Deutung beim Rückenschwimmen («zeigt, ob eine Schwäche an der Ausdauer liegt oder an der Lage») und beim Schmetterling in derselben Datei.
+- **Vorschlag:** «zeigt, ob» durch «kann ein Hinweis sein, ob» ersetzen; «den entscheidenden Abschnitt» durch «einen Abschnitt». Unterschiede nur deuten, wenn sie über dem Messfehler liegen.
 - **Zweitlesung:** entfällt (keine Quelle)
 
 ### 10 min bei ca. 70 % der Schwelle, 15 min Einfahren; wöchentlich ohne Erholungskosten (Z. 510) (src/data/testCatalogDocument.ts:514)
@@ -154,6 +207,24 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Urteil:** ohne Quelle. Keine Quelle; «ohne Erholung zu kosten» ist eine Leistungsbehauptung.
 - **Vorschlag:** Abschwächen («belastet wenig») und als Festlegung kennzeichnen.
 - **Zweitlesung:** entfällt (keine Quelle)
+
+### Text (src/data/testCatalogDocument.ts:580)
+
+- **Wert:** 25-m-Bahn hat doppelt so viele Wenden und ist schneller Wenden
+- **Verwendung:** Erklärt beim 100-m-Schwimmen, warum die Bahnlänge zählt.
+- **Urteil:** abweichend. Die Zahl ist falsch: Über 100 m sind es drei Wenden gegen eine. «Schneller» ist für Freistil belegt, für die drei anderen Lagen nicht eigens geprüft.
+- **Vorschlag:** «… eine 25-m-Bahn hat mehr Wenden als eine 50-m-Bahn (drei statt einer) und ergibt dadurch meist eine schnellere Zeit.» In allen 8 Sprachen.
+- **Quelle:** Wolfrum M, Knechtle B, Rüst CA, Rosemann T, Lepers R 2013: [The effects of course length on freestyle swimming speed in elite female and male swimmers](https://doi.org/10.1186/2193-1801-2-643) (Abstract; gelesen: abstract). Dort: 2,0 ± 0,6 %
+- **Zweitlesung:** gleich
+
+### Text (src/data/testCatalogExtended.ts:194)
+
+- **Wert:** 20 m Höhenunterschied verschieben die Zeit deutlicher als ein Trainingsblock m
+- **Verwendung:** Warnt, Strecken mit anderem Profil zu vergleichen.
+- **Urteil:** abweichend. Ein anderes Höhenprofil verändert die Zeit, das ist gedeckt. Wie stark, hängt davon ab, ob Start und Ziel gleich hoch liegen und wie steil die Stücke sind. Für «deutlicher als ein Trainingsblock» gibt es keine Quelle. Derselbe Vergleich steht unbelegt auch bei der Griffausdauer am Anzug (src/data/testCatalogExtended.ts:105).
+- **Vorschlag:** «Immer dieselbe Strecke nutzen: Ein anderes Höhenprofil verändert die Zeit.» Vergleich mit dem Trainingsblock an beiden Stellen streichen.
+- **Quelle:** Minetti AE, Moia C, Roi GS, Susta D, Ferretti G 2002: [Energy cost of walking and running at extreme uphill and downhill slopes](https://doi.org/10.1152/japplphysiol.01177.2001) (Regressionsgleichung Cr(i); gelesen: teilweise). Dort: Cr = 155.4i^5 - 30.4i^4 - 43.3i^3 + 46.3i^2 + 19.5i + 3.6
+- **Zweitlesung:** abweichend: 0,2 % gegen unter 0,1 % beim Rundkurs
 
 ### Läufe 2–15 min, >=30 min Pause (auch Z. 108 und Feldgrenzen 30–1800 s) (src/data/testCatalogFieldV2.ts:104)
 
@@ -172,6 +243,15 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Vorschlag:** Text an das Formelregister angleichen: «In einer Studie mit 20 Fußballern lag die Schätzung im Mittel 4,1 ml/kg/min zu hoch, Standardfehler 4,9» (Cheng u. a. 2025).
 - **Quelle:** Cheng, Lin, Song, Pan 2025: [Re-examining the reliability and validity of 30-15IFT for VO2max prediction in male collegiate soccer players: a pilot study](https://doi.org/10.3389/fphys.2025.1668250) (Abstract, Ergebnisse; gelesen: voll). Dort: 4.91; +4.08; −1.41 bis 9.56
 - **Zweitlesung:** abweichend: Zweitlesung sieht keine Deckung für «±5» als Abweichung
+
+### Text (src/data/testCatalogSportSpecific.ts:419)
+
+- **Wert:** im HYROX-Format die einzige Station mit direkter Leistungsmessung; stärker anaerob als 2000 m
+- **Verwendung:** Beschreibt den 1000-m-Rudertest.
+- **Urteil:** abweichend. SkiErg und Rudern sind beide Ergometerstationen mit Monitor. «Einzige Station mit direkter Leistungsmessung» ist damit falsch. «Stärker anaerob als 2000 m» ist plausibel wegen der kürzeren Dauer, aber ohne eigene Quelle.
+- **Vorschlag:** Den Satz «Im HYROX-Format die einzige Station mit direkter Leistungsmessung.» streichen.
+- **Quelle:** HYROX (Veranstalter) 2026: [HYROX Singles Rulebook Season 26/27](https://maintain.hyrox.com/rulebooks/HYROX_RulebookSingles_EN.pdf) (4.1 Divisions; 9.1 SkiErg; 9.5 Rowing; gelesen: teilweise). Dort: zwei Stationen mit Monitor
+- **Zweitlesung:** gleich
 
 ### «Über Stunden ist die Schwelle der bessere Prädiktor als die VO2max» (src/data/testCatalogSportSpecific.ts:467)
 
@@ -311,16 +391,36 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 |---|---|---|---|---|
 | src/data/coachSettings.ts:29 | DEFAULT_TEST_MAX_AGE_DAYS / MAX_REQUIRED_TESTS (42); testMaxAge 14-730 | 120; 6 Tage; Tests | ohne Quelle | als Festlegung kennzeichnen (ist einstellbar) |
 | src/data/measurementError.ts:39 | Alter = Mittel der Quelle ± 2 SD; nur zweitgelesene Werte; minEarlier 2 bzw. 1; Stufenzuordnung | ±2 SD; 2; 1 SD / Messungen | statistische Konvention | behalten, als Festlegung kennzeichnen |
+| src/data/methodEvidence.ts:43 | Text | 10/20/30 m; SJ/CMJ u. a.  | belegt | Behalten mit Quelle; «10 Männer, 18–30 Jahre» ergänzen. |
+| src/data/methodEvidence.ts:103 | Text | Kinder 6–18  | abweichend | «20-m-Shuttle-Run» aus der Liste nehmen und als «Belastung: 20-m-Shuttle-Run; gemessen davor und danach: …» schreiben. |
 | src/data/observations.ts:85 | Grenzen der Messgrößen (CK 10–50000, HRV 1–300, Ruhepuls 25–120, Fett 2–60 %, fettfreie Masse 20–120 kg, u. a.) | diverse diverse | Plausibilitätsgrenze | Behalten. |
 | src/data/progressionRules.ts:40 | repsOverTarget / consecutiveSessions | 2 / 2 Wdh. / Einheiten | ohne Quelle | Fundstelle im Lehrbuch nachprüfen (dann sekundär/Lehrbuch) |
 | src/data/references.ts:412 | Perzentil-Klemme | 1–99 Perzentil | statistische Konvention | Behalten. |
+| src/data/sportRationale.ts:65 | Text | 1500 m: aerobes Rennen mit anaerobem Finale  | belegt | Behalten mit Quelle; Trainingssatz als Einschätzung kennzeichnen. |
+| src/data/sportRationale.ts:121 | Text | erste Distanz, auf der Ökonomie über VO2max dominiert; 10-km-Zeit sagt nur so gut voraus wie Ökonomie  | ohne Quelle | Als Einschätzung formulieren oder streichen. |
+| src/data/sportRationale.ts:177 | Text | Sprint: durchgehend nahe Schwelle, Wechsel anteilig am teuersten; Olympisch: Lauf nach Rad ist Kernfrage  | ohne Quelle | Als Einschätzung kennzeichnen. |
 | src/data/testBatteries.ts:222 | MINUTES_PER_TEST und durationMinutes 90–150 (ab Z. 46) | 15; 90–150 min | ohne Quelle | Durch Bausteinrechnung (Dauer-Auftrag) ersetzen. |
 | src/data/testCatalog*.ts:0 | übrige Feldgrenzen (HF 30–240 bzw. 80–240, RPE 1–10, Zeiten, Distanzen, Wiederholungen) | diverse diverse | Plausibilitätsgrenze | Behalten. |
+| src/data/testCatalog.ts:182 | Text | Robuster Feldtest zur Schätzung der VO2max  | belegt | Behalten mit Quelle; auf Wunsch «robust» durch «gebräuchlich» ersetzen. |
+| src/data/testCatalogAdditions.ts:383 | Text | Verbreiteter Behörden- und Militärstandard (2414 m)  | ohne Quelle | «Zeitlauf über 2414 m, unter anderem im US-Militär verwendet.» |
+| src/data/testCatalogAdditions.ts:408 | Text | 5 km stärker von der aeroben Schwelle geprägt als der Cooper-Test  | ohne Quelle | Auf «Zeitlauf über 5 km. Längeres Zeitfenster als der Cooper-Test.» kürzen. |
 | src/data/testCatalogDocument.ts:69 | SWFT 3×30 s, 20 s Pause | 30; 20 s | belegt | Behalten mit Quelle; Variante und Puppe/Partner benennen; keine Werte der 15/30/30-Fassung übertragen. |
 | src/data/testCatalogDocument.ts:434 | exzentrische Belastung braucht mehrere Tage Erholung; nicht in der Wettkampfwoche | mehrere Tage Tage | ohne Quelle | Behalten als Hinweis. |
+| src/data/testCatalogExtended.ts:73 | Text | Kurz- und Langbahn unterscheiden sich um mehrere Sekunden (400/200 m) s | belegt | CSS-Text behalten mit Quelle. Beim 100-m-Schwimmen: «Zeiten von Kurz- und Langbahn sind nicht vergleichbar.» |
+| src/data/testCatalogExtended.ts:190 | Text | 2 Meilen = Laufdisziplin des US Army Fitness Test, offizielle Punktetabellen  | belegt | Behalten mit Quelle; Testname «Army Fitness Test (seit 2025)». |
+| src/data/testCatalogFieldV2.ts:136 | Text | Tempo der letzten 30 s schätzt die kritische Geschwindigkeit s | belegt | Behalten mit Quelle. |
+| src/data/testCatalogFieldV2.ts:183 | Text | Mannschaftssporttest für die aerobe Leistungsfähigkeit  | ohne Quelle | «gebräuchlicher Ausdauertest im Rugby», ohne Validitätsbehauptung, oder Quelle nach Lektüre ergänzen. |
+| src/data/testCatalogFieldV2.ts:270 | Text | Index der Pulsreaktion, kein Mass für die Ausdauerleistung  | belegt | Text behalten mit Quelle. Werte aus dieser Studie nicht zum Vergleich heranziehen; welche Durchführung gelten soll, ist bei der Formelprüfung des Ruffier-Index zu klären. |
+| src/data/testCatalogFieldV2.ts:614 | Text | 60 cm Box; Freckleton et al. 2014 cm | belegt | Behalten mit Quelle, keine Risikogrenze ableiten. Ausführung am Original von 2014 prüfen, bevor je Vergleichswerte übernommen werden. |
+| src/data/testCatalogFieldV2.ts:657 | Text | Messfehler ist gross  | belegt | Behalten mit Quelle. |
+| src/data/testCatalogFieldV2.ts:685 | Text | 10, 20 oder 30 kg kg | belegt | Behalten mit Quelle und Saison. |
+| src/data/testCatalogFieldV2.ts:751 | Text | Puppenmasse bestimmt das Ergebnis mehr als alles andere; Schlittenreibung unterscheidet sich erheblich; Ballgewicht/Zielhöhe ändern die Zeit erheblich  | ohne Quelle | Behalten; «sie bestimmt das Ergebnis mehr als alles andere» ersetzen durch «sie beeinflusst das Ergebnis». |
 | src/data/testCatalogLibrary.ts:204 | punchPowerWkg 5–2000 | 5–2000 W/kg | Plausibilitätsgrenze | Einheit/Spanne mit Gerätebezug prüfen. |
 | src/data/testCatalogLibrary.ts:227 | vo2max 15–95 | 15–95 ml/kg/min | Plausibilitätsgrenze | Behalten oder leicht weiten. |
+| src/data/testCatalogProgram.ts:171 | Text | Opener etwa 90 % des Ziel-Maximums % | ohne Quelle | Als Faustregel kennzeichnen: «als Faustregel etwa 90 % des Ziel-Maximums». |
+| src/data/testCatalogRaceSim.ts:77 | Text | 8 x 1 km + SkiErg 1000, Schieben 50, Ziehen 50, BBJ 80, Rudern 1000, Carry 200, Lunges 100, Wall Balls 100 m / Wdh. | belegt | Behalten mit Quelle und Saison. |
 | src/data/testCatalogSportSpecific.ts:500 | FTP = 95 % der 20-min-Leistung, «etablierte Feldschätzung der Schwellenleistung» (auch testProcedureLibrary Z. 518) | 95 % | abweichend | Behalten; «Schwellenleistung» im Kurztext durch «FTP» ersetzen. |
+| src/data/testCatalogSportSpecific.ts:527 | Text | Rampentest stärker von anaerober Kapazität beeinflusst als 20-min-Test  | ohne Quelle | Als Einschätzung kennzeichnen oder Quelle nachtragen. |
 | src/data/testProcedure.ts:257 | 3 bis 5 Minuten Pause; 3–5 bzw. 6 Einzelversuche (auch protocolV1 Z. 86) | 3–5 min; 5/6 Versuche min, Versuche | belegt | Behalten mit Quelle (als Praxis, nicht Norm). |
 | src/data/testProcedure.ts:278 | 8 leicht, 5 mittel, 3 schwer, 1 nahe Maximum | 8/5/3/1 Wdh. | ohne Quelle | Als Beispiel der App formulieren. |
 | src/data/testProcedure.ts:378 | 30 s (Sprung), 3 min (Agilität), 10–15 min Einlaufen (Z. 416/448), 3–5 Probesprünge | 30 s; 3 min s, min | ohne Quelle | Als Festlegung kennzeichnen. |

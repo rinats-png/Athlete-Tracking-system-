@@ -1,10 +1,10 @@
 {
  "stand": "Endurteil",
- "fertig": 72,
+ "fertig": 108,
  "von": 108,
  "summe": {
-  "berechnet mit Annahmen": 55,
-  "teils belegt, teils angenommen": 17
+  "berechnet mit Annahmen": 87,
+  "teils belegt, teils angenommen": 21
  },
  "tests": [
   {
@@ -2333,6 +2333,1140 @@
     "max": 18.0
    },
    "kennzeichnung": "teils belegt, teils angenommen"
+  },
+  {
+   "test": "murph",
+   "name": "Murph",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo», ohne Minuten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "attempts: «Ein Versuch auf Zeit.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 2160,
+     "max": 3600,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: 36–60 min. Anhalt Carreker und Grosicki 2020: 36,56–54,21 min bei 11 geübten Männern; Ungeübte und Läufe mit Weste können länger dauern (App-Feld 25–150 min)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 10.0,
+    "max": 15.0
+   },
+   "anzeige": "10 bis 15 min Aufwärmen plus deine Zeit für Murph",
+   "quellen": [
+    {
+     "titel": "Physiological Predictors of Performance on the CrossFit “Murph” Challenge",
+     "autoren": "Carreker, Grosicki",
+     "jahr": 2020,
+     "doi": "10.3390/sports8070092",
+     "url": "https://doi.org/10.3390/sports8070092",
+     "fundstelle": "Methods, Results",
+     "was_die_quelle_sagt": "43,43 ± 4,63 min, Spanne 36,56–54,21 min; 11 Männer, Meile auf dem Laufband.",
+     "gelesen": "teilweise",
+     "stuetzt": "belastung_je_versuch_s (nur Anhalt, Spanne bleibt Annahme)"
+    }
+   ],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Carreker und Grosicki 2020 liefen auf dem Laufband und teilten meist in 10 Runden; die App lässt die Aufteilung frei."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 10–20 (annahme), Zweitlesung 10–15 (annahme), Endurteil 10–15 (annahme); Belastung Erstlesung 2190–3255 (quelle), Zweitlesung 2160–3600 (annahme), Endurteil 2160–3600 (annahme); Sonstiges Erstlesung 3–8 (annahme), Zweitlesung 1–3 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 46.0,
+    "max": 75.0
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "obstacle_course_sim",
+   "name": "Hindernisbahn",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo», ohne Minuten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "attempts: «Ein Versuch auf Zeit.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 60,
+     "max": 900,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: 1–15 min. Bahn und Länge legt die Person selbst fest (App-Feld 30–1800 s, 2–20 Stationen)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 10.0,
+    "max": 15.0
+   },
+   "anzeige": "10 bis 15 min Aufwärmen plus deine Zeit auf der Bahn",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Die Bahn ist frei gewählt; eine Quelle für die Dauer kann es deshalb nicht geben."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 10–20 (annahme), Zweitlesung 10–15 (annahme), Endurteil 10–15 (annahme); Belastung Erstlesung 30–600 (annahme), Zweitlesung 60–900 (annahme), Endurteil 60–900 (annahme); Sonstiges Erstlesung 5–15 (annahme), Zweitlesung 2–10 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 11.0,
+    "max": 30.0
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "repeated_sprint_bike",
+   "name": "Wiederholter Sprint auf dem Rad",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Allgemein aufwärmen, dann die Bewegung des Tests mit steigender Intensität vorbereiten», ohne Minuten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 6,
+     "max": 6,
+     "herkunft": "app",
+     "beleg": "instructions: «Sechs Sprints à 10 s»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 10,
+     "max": 10,
+     "herkunft": "app",
+     "beleg": "instructions: «Sechs Sprints à 10 s»"
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 30,
+     "max": 30,
+     "herkunft": "app",
+     "beleg": "instructions: «dazwischen 30 s locker»"
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "fest",
+   "fester_teil_min": {
+    "min": 12.5,
+    "max": 17.5
+   },
+   "anzeige": "etwa 13 bis 20 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Tortu u. a. 2024 (10.5114/jhk/175862) prüfen ebenfalls 6 × 10 s mit 30 s Pause: Aufwärmen 5 × 30 s bei 100 W ohne Angabe der Zwischenpausen, danach 5 min Ruhe. Daraus folgt keine Gesamtminutenzahl; die Ruhe verlangt die App nicht.",
+    "Kerhervé u. a. 2020 (10.3389/fspor.2020.00045) wärmen 10 min auf, aber für 10 × 6 s."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 7,5–10 (quelle), Zweitlesung 10–15 (annahme), Endurteil 10–15 (annahme); Sonstiges Erstlesung 3–8 (annahme), Zweitlesung 2–7 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 13.5,
+    "max": 18.5
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "row_1000m",
+   "name": "1000 m Rudern",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 10,
+     "herkunft": "app",
+     "beleg": "prepare: «Zehn Minuten locker einfahren, darin zwei kurze Antritte im Zieltempo.»"
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "attempts: «Ein Versuch über die 1000 m.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 180,
+     "max": 330,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: 3:00–5:30 min. Anhalt Huzarski u. a. 2022: 183,9–264,7 s im Ruderteam einer Hochschule; nach oben für weniger Geübte erweitert (App-Feld 120–1200 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 10.0,
+    "max": 10.0
+   },
+   "anzeige": "10 min Einrudern plus deine Ruderzeit",
+   "quellen": [
+    {
+     "titel": "1,000-m Rowing Ergometer Time Trial Performance in Female and Male Collegiate Rowers",
+     "autoren": "Huzarski, Pluta, Lubkowska",
+     "jahr": 2022,
+     "doi": "10.18276/cej.2022.1-09",
+     "url": "https://doi.org/10.18276/cej.2022.1-09",
+     "fundstelle": "Tabelle 2",
+     "was_die_quelle_sagt": "1000 m am Ergometer: Männer im Mittel 200,58 s (183,9–243,7), Frauen 241,58 s (224,2–264,7).",
+     "gelesen": "teilweise",
+     "stuetzt": "belastung_je_versuch_s (nur Anhalt, Spanne bleibt Annahme)"
+    }
+   ],
+   "hinweise": [
+    "Eine Pause zwischen Einrudern und Test nennt die App nicht."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 180–300 (annahme), Zweitlesung 180–330 (annahme), Endurteil 180–330 (annahme); Sonstiges Erstlesung 3–6 (annahme), Zweitlesung 1–3 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 13.0,
+    "max": 15.5
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "sandbag_lunges_100m",
+   "name": "Sandbag Lunges 100 m",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo», ohne Minuten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "attempts: «Ein Versuch auf Zeit.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 150,
+     "max": 480,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: 2:30–8 min; keine gelesene Quelle nennt eine Einzelzeit (App-Feld 30–900 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 10.0,
+    "max": 15.0
+   },
+   "anzeige": "10 bis 15 min Aufwärmen plus deine Zeit über die 100 m",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Brandt u. a. 2025 (10.3389/fphys.2025.1519240) beschreiben die Station im simulierten Wettkampf, nennen im gelesenen Text aber keine Zeit dafür."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 180–420 (annahme), Zweitlesung 150–480 (annahme), Endurteil 150–480 (annahme); Sonstiges Erstlesung 3–8 (annahme), Zweitlesung 1–5 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 12.5,
+    "max": 23.0
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "sprint_drag_carry",
+   "name": "Sprint-Drag-Carry",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt gar kein Aufwärmen. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "instructions: «Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie» – ein Durchgang"
+    },
+    "belastung_je_versuch_s": {
+     "min": 90,
+     "max": 210,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: 1:30–3:30 min (App-Feld 60–400 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Fünf Pendelstrecken ohne Pause sind ein Durchgang."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 10.0,
+    "max": 15.0
+   },
+   "anzeige": "10 bis 15 min Aufwärmen plus deine Zeit für die fünf Abschnitte",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt für diesen Test kein Aufwärmen; trotzdem angesetzt.",
+    "Die Armeevorschrift ATP 7-22.01 (2020, Abs. 2-38) sieht den Preparation Drill als Aufwärmen vor, an der gelesenen Stelle ohne Minuten. Ihre 5 min Pause gilt nur zwischen den Disziplinen der ganzen Testreihe.",
+    "Gelesen wurde die Fassung von 2020, nicht die heute gültige Testvorschrift."
+   ],
+   "zweitlesung": "abweichend: Versuche gleiche Werte, Herkunft quelle gegen app, Endurteil app; Belastung Erstlesung 90–200 (annahme), Zweitlesung 90–210 (annahme), Endurteil 90–210 (annahme); Sonstiges Erstlesung 5–10 (annahme), Zweitlesung 2–8 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 11.5,
+    "max": 18.5
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "taikt_kick_test",
+   "name": "TAIKT (Taekwondo-Kicktest)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 15,
+     "max": 20,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt gar kein Aufwärmen. 15 min allgemeines Aufwärmen nach Tayech u. a. 2022 (gelesen, gilt dort auch für die Rumpfversion). Danach folgt dort ein spezifischer Teil mit Kicks ohne Minutenangabe; dafür 0–5 min angenommen."
+    },
+    "versuche": {
+     "min": 6,
+     "max": 6,
+     "herkunft": "quelle",
+     "beleg": "Tayech u. a. 2020: sechs Serien; die App verweist nur auf die «TAIKT-Intervallfolge»."
+    },
+    "belastung_je_versuch_s": {
+     "min": 5,
+     "max": 5,
+     "herkunft": "quelle",
+     "beleg": "Tayech u. a. 2020: 5 s je Serie"
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 10,
+     "max": 10,
+     "herkunft": "quelle",
+     "beleg": "Tayech u. a. 2020: 10 s aktive Erholung"
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "fest",
+   "fester_teil_min": {
+    "min": 15.8,
+    "max": 20.8
+   },
+   "anzeige": "etwa 15 bis 25 min mit Aufwärmen",
+   "quellen": [
+    {
+     "titel": "Taekwondo Anaerobic Intermittent Kick Test: Discriminant Validity and an Update with the Gold-Standard Wingate Test",
+     "autoren": "Tayech, Mejri, Chaouachi, Chaabene et al.",
+     "jahr": 2020,
+     "doi": "10.2478/hukin-2019-0081",
+     "url": "https://doi.org/10.2478/hukin-2019-0081",
+     "fundstelle": "Methods",
+     "was_die_quelle_sagt": "Sechs Serien zu 5 s mit 10 s aktiver Erholung, Kicks im Wechsel auf die Rumpfweste.",
+     "gelesen": "teilweise",
+     "stuetzt": "versuche, belastung_je_versuch_s, pause_zwischen_versuchen_s"
+    },
+    {
+     "titel": "Reliability, criterion-concurrent validity, and construct-discriminant validity of a head-marking version of the taekwondo anaerobic intermittent kick test",
+     "autoren": "Tayech, Arbi Mejri, Makhlouf, Uthoff et al.",
+     "jahr": 2022,
+     "doi": "10.5114/biolsport.2022.109459",
+     "url": "https://doi.org/10.5114/biolsport.2022.109459",
+     "fundstelle": "Methods",
+     "was_die_quelle_sagt": "Vor allen Tests 15 min allgemeines Aufwärmen, vor Kopf- und Rumpfversion ergänzt um ein spezifisches Aufwärmen; vor der Kopfversion 5 min Ruhe.",
+     "gelesen": "teilweise",
+     "stuetzt": "aufwaermen_min (nur die 15 min allgemeiner Teil)"
+    }
+   ],
+   "hinweise": [
+    "Die App nennt für diesen Test kein Aufwärmen; trotzdem angesetzt.",
+    "Die App nennt weder Zahl noch Dauer der Serien noch die Pause. Ohne diese Angaben ist der Test aus der App allein nicht durchführbar; Vorschlag: 6 × 5 s mit 10 s Pause aus der Quelle ergänzen.",
+    "Vor der Kopfversion (Tayech u. a. 2022) stehen zusätzlich 5 min Ruhe; die App verlangt sie nicht, daher nicht gerechnet.",
+    "protocol.attempts steht auf 1: gemeint ist der ganze Test, nicht die Serie."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 15 (quelle), Zweitlesung 10–15 (annahme), Endurteil 15–20 (annahme); Sonstiges Erstlesung 7–10 (quelle), Zweitlesung 2–7 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 16.3,
+    "max": 21.3
+   },
+   "kennzeichnung": "teils belegt, teils angenommen"
+  },
+  {
+   "test": "bear_complex",
+   "name": "Bear Complex (Maximallast)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 10,
+     "herkunft": "app",
+     "beleg": "standardise: «Standardisiertes Aufwärmen von etwa 10 Minuten»"
+    },
+    "versuche": {
+     "min": 5,
+     "max": 5,
+     "herkunft": "app",
+     "beleg": "summary: «5 Runden à 7 unterbrechungsfreie Wiederholungen»; protocol.attempts: 5"
+    },
+    "belastung_je_versuch_s": {
+     "min": 60,
+     "max": 120,
+     "herkunft": "annahme",
+     "beleg": "7 Wiederholungen mit je fünf Hantelbewegungen, also 35 Bewegungen ohne Absetzen; rund 2–3,5 s je Bewegung angenommen."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 300,
+     "herkunft": "app",
+     "beleg": "attempts: «3–5 Minuten Pause zwischen den Runden mit steigender Last»"
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 5,
+     "max": 13,
+     "herkunft": "annahme",
+     "beleg": "Vorbereitende Sätze nach der einheitlichen Hantelregel: rund 1 min Satzzeit plus 1–3 min Pause nach jedem von vier Sätzen. Die App verlangt hier nur Vorbereitung «mit steigender Intensität» und einen Probeversuch, keine Satzzahl."
+    }
+   },
+   "belastung_art": "fest",
+   "fester_teil_min": {
+    "min": 27.0,
+    "max": 43.0
+   },
+   "anzeige": "etwa 30 bis 55 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die App sagt nicht, ob vorbereitende Sätze in den 10 min stecken; sie sind nach der Hantelregel getrennt gezählt. Wären sie enthalten, wäre der Test 5 bis 13 min kürzer.",
+    "Die Last steigt schon von Runde zu Runde; wer leicht beginnt, braucht weniger vorbereitende Sätze.",
+    "Der Probeversuch ist in den vorbereitenden Sätzen enthalten. Wer vor der fünften Runde abbricht, ist früher fertig.",
+    "Keine veröffentlichte Protokollquelle gefunden."
+   ],
+   "zweitlesung": "abweichend: Versuche gleiche Werte, Herkunft app gegen annahme, Endurteil app mit 5 (app); Belastung Erstlesung 45–90 (annahme), Zweitlesung 60–150 (annahme), Endurteil 60–120 (annahme); Sonstiges Erstlesung 3–8 (annahme), Zweitlesung 2–8 (annahme), Endurteil 5–13 (annahme)",
+   "gesamt_min": {
+    "min": 32.0,
+    "max": 53.0
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "chin_up_max_reps",
+   "name": "Klimmzug im Untergriff (maximal)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 5,
+     "max": 10,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt gar kein Aufwärmen. Einheitliche Annahme 5–10 min für Halte-, Wiederholungs- und Eigengewichtstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "protocol.attempts: 1"
+    },
+    "belastung_je_versuch_s": {
+     "min": 10,
+     "max": 90,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: abhängig von der Zahl der Klimmzüge."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 5.0,
+    "max": 10.0
+   },
+   "anzeige": "5 bis 10 min Aufwärmen plus ein Satz bis zum Ende",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt für diesen Test kein Aufwärmen; trotzdem angesetzt."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 8–12 (annahme), Zweitlesung 5–10 (annahme), Endurteil 5–10 (annahme); Belastung Erstlesung 20–75 (annahme), Zweitlesung 10–120 (annahme), Endurteil 10–90 (annahme); Sonstiges Erstlesung 1–3 (annahme), Zweitlesung 1–2 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 5.2,
+    "max": 11.5
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "copenhagen_adductor_hold",
+   "name": "Copenhagen-Adduktorenhalten",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 5,
+     "max": 10,
+     "herkunft": "annahme",
+     "beleg": "App: «Allgemein aufwärmen, dann die Bewegung des Tests mit steigender Intensität vorbereiten», ohne Minuten. Einheitliche Annahme 5–10 min für Halte-, Wiederholungs- und Eigengewichtstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt keine Zahl; ein Halten je Seite angenommen."
+    },
+    "belastung_je_versuch_s": {
+     "min": 10,
+     "max": 120,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: Haltezeit je Seite (App-Feld 0–300 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Ein Halten je Seite, daher keine Pause zwischen Versuchen derselben Seite."
+    },
+    "seiten_oder_teile": {
+     "wert": 2,
+     "herkunft": "app",
+     "beleg": "Felder durationLeftS und durationRightS: Haltezeit je Seite"
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 5.0,
+    "max": 10.0
+   },
+   "anzeige": "5 bis 10 min Aufwärmen plus deine Haltezeit je Seite",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Versuchszahl und Pause zwischen den Seiten fehlen in der App; eine Pause käme hinzu.",
+    "Miralles-Iborra u. a. 2026 (10.3390/sports14040125) prüfen dynamische Wiederholungen, nicht das Halten; nicht übertragbar."
+   ],
+   "zweitlesung": "gleich",
+   "gesamt_min": {
+    "min": 5.3,
+    "max": 14.0
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "dips_max_reps",
+   "name": "Dips (maximal)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 5,
+     "max": 10,
+     "herkunft": "annahme",
+     "beleg": "App: «Allgemein aufwärmen, dann die Bewegung des Tests mit steigender Intensität vorbereiten», ohne Minuten. Einheitliche Annahme 5–10 min für Halte-, Wiederholungs- und Eigengewichtstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "protocol.attempts: 1"
+    },
+    "belastung_je_versuch_s": {
+     "min": 10,
+     "max": 90,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: abhängig von der Zahl der Dips."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 5.0,
+    "max": 10.0
+   },
+   "anzeige": "5 bis 10 min Aufwärmen plus ein Satz bis zum Ende",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Abweichung: Li u. a. 2026 (10.1016/j.jesf.2026.200456) zählen Dips in 60 s nach 5 min Ruhe; die App misst «ohne Pause bis zum Abbruch» ohne Zeitgrenze und gilt."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 8–12 (annahme), Zweitlesung 5–10 (annahme), Endurteil 5–10 (annahme); Belastung Erstlesung 20–90 (annahme), Zweitlesung 10–120 (annahme), Endurteil 10–90 (annahme); Sonstiges Erstlesung 1–6 (annahme), Zweitlesung 1–2 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 5.2,
+    "max": 11.5
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "farmers_carry",
+   "name": "Farmers Carry",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo», ohne Minuten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "attempts: «Ein Versuch auf Zeit.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 30,
+     "max": 300,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: 0:30–5 min; Strecke und Last sind frei. Anhalt Brandt u. a. 2025: 200 m im simulierten Wettkampf im Median 2,7 min (App-Feld 5–900 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 10.0,
+    "max": 15.0
+   },
+   "anzeige": "10 bis 15 min Aufwärmen plus deine Zeit für die Strecke",
+   "quellen": [
+    {
+     "titel": "Acute physiological responses and performance determinants in Hyrox© – a new running-focused high intensity functional fitness trend",
+     "autoren": "Brandt, Ebel, Lebahn, Schmidt",
+     "jahr": 2025,
+     "doi": "10.3389/fphys.2025.1519240",
+     "url": "https://doi.org/10.3389/fphys.2025.1519240",
+     "fundstelle": "Results",
+     "was_die_quelle_sagt": "Farmers Carry 200 m als Station im simulierten Wettkampf: Median 2,7 min (0,7), 11 Personen.",
+     "gelesen": "teilweise",
+     "stuetzt": "belastung_je_versuch_s (nur Anhalt, Spanne bleibt Annahme)"
+    }
+   ],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Die App legt die Strecke nicht fest."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 8–15 (annahme), Zweitlesung 10–15 (annahme), Endurteil 10–15 (annahme); Belastung Erstlesung 30–240 (annahme), Zweitlesung 30–300 (annahme), Endurteil 30–300 (annahme); Sonstiges Erstlesung 3–8 (annahme), Zweitlesung 1–5 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 10.5,
+    "max": 20.0
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "gi_grip_hang",
+   "name": "Griffausdauer am Anzug",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 10,
+     "herkunft": "quelle",
+     "beleg": "Preissler u. a. 2026: etwa 10 min dynamisches Aufwärmen, danach die Testreihe. In der App fehlen Minuten."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "quelle",
+     "beleg": "Preissler u. a. 2026: ein Versuch; die App nennt keine Zahl."
+    },
+    "belastung_je_versuch_s": {
+     "min": 10,
+     "max": 120,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: Haltezeit (App-Feld 1–300 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 10.0,
+    "max": 10.0
+   },
+   "anzeige": "etwa 10 min Aufwärmen plus deine Haltezeit",
+   "quellen": [
+    {
+     "titel": "Comparison of Anthropometric and Physical Performance Profiles in Elite Judo and Jiu-Jitsu Athletes",
+     "autoren": "Preissler, Clemente, Casal, Silva et al.",
+     "jahr": 2026,
+     "doi": "10.3390/sports14050207",
+     "url": "https://doi.org/10.3390/sports14050207",
+     "fundstelle": "Methods, Ablauf der Sitzung und 2.3.5",
+     "was_die_quelle_sagt": "«approximately 10 min of dynamic exercises» vor der Testreihe; Judogi an der Stange, dynamisch und isometrisch je ein Versuch bis zum Abbruch, 2 min zwischen beiden Tests.",
+     "gelesen": "teilweise",
+     "stuetzt": "aufwaermen_min, versuche"
+    }
+   ],
+   "hinweise": [
+    "Die App nennt weder Aufwärmminuten noch Versuchszahl.",
+    "Das Aufwärmen der Quelle galt für eine ganze Testreihe mit Elite-Kampfsportlern."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 10 (quelle), Zweitlesung 5–10 (annahme), Endurteil 10 (quelle); Versuche gleiche Werte, Herkunft quelle gegen app, Endurteil quelle; Belastung Erstlesung 5–90 (annahme), Zweitlesung 10–120 (annahme), Endurteil 10–120 (annahme)",
+   "gesamt_min": {
+    "min": 10.2,
+    "max": 12.0
+   },
+   "kennzeichnung": "teils belegt, teils angenommen"
+  },
+  {
+   "test": "grip_hang_time",
+   "name": "Hang am gestreckten Arm",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 5,
+     "max": 10,
+     "herkunft": "annahme",
+     "beleg": "App: «Allgemein aufwärmen, dann die Bewegung des Tests mit steigender Intensität vorbereiten», ohne Minuten. Einheitliche Annahme 5–10 min für Halte-, Wiederholungs- und Eigengewichtstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt keine Zahl; ein Hang «bis zum Loslassen» angenommen."
+    },
+    "belastung_je_versuch_s": {
+     "min": 20,
+     "max": 180,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: Hangzeit (App-Feld 1–600 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 5.0,
+    "max": 10.0
+   },
+   "anzeige": "5 bis 10 min Aufwärmen plus deine Hangzeit",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Die App nennt keine Versuchszahl.",
+    "Langer u. a. 2024 (10.1371/journal.pone.0306300): 10 min Aufwärmen und ein Versuch, aber an Fingerlöchern und mit Kletterinnen; kein gleiches Protokoll.",
+    "Kawahata und Biber 2026 (10.3390/jfmk11040400) beenden den Hang nach 2 min; die App misst bis zum Loslassen."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 10 (quelle), Zweitlesung 5–10 (annahme), Endurteil 5–10 (annahme); Versuche gleiche Werte, Herkunft quelle gegen app, Endurteil annahme; Belastung Erstlesung 15–150 (annahme), Zweitlesung 20–180 (annahme), Endurteil 20–180 (annahme); Sonstiges Erstlesung 1–3 (annahme), Zweitlesung 1–2 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 5.3,
+    "max": 13.0
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "inverted_row_max_reps",
+   "name": "Körperrudern (maximal)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 5,
+     "max": 10,
+     "herkunft": "annahme",
+     "beleg": "App: «Allgemein aufwärmen, dann die Bewegung des Tests mit steigender Intensität vorbereiten», ohne Minuten. Einheitliche Annahme 5–10 min für Halte-, Wiederholungs- und Eigengewichtstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "protocol.attempts: 1"
+    },
+    "belastung_je_versuch_s": {
+     "min": 10,
+     "max": 90,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: abhängig von der Zahl der Wiederholungen."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 5.0,
+    "max": 10.0
+   },
+   "anzeige": "5 bis 10 min Aufwärmen plus ein Satz bis zum Ende",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 8–12 (annahme), Zweitlesung 5–10 (annahme), Endurteil 5–10 (annahme); Belastung Erstlesung 20–75 (annahme), Zweitlesung 15–120 (annahme), Endurteil 10–90 (annahme); Sonstiges Erstlesung 1–4 (annahme), Zweitlesung 1–3 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 5.2,
+    "max": 11.5
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "judogi_chin_up_reps",
+   "name": "Judogi-Klimmzug (dynamisch)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 10,
+     "herkunft": "quelle",
+     "beleg": "Preissler u. a. 2026: etwa 10 min dynamisches Aufwärmen, danach die Testreihe. In der App fehlen Minuten."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "protocol.attempts: 1"
+    },
+    "belastung_je_versuch_s": {
+     "min": 10,
+     "max": 90,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: abhängig von der Zahl der Klimmzüge."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 10.0,
+    "max": 10.0
+   },
+   "anzeige": "etwa 10 min Aufwärmen plus ein Satz bis zum Ende",
+   "quellen": [
+    {
+     "titel": "Comparison of Anthropometric and Physical Performance Profiles in Elite Judo and Jiu-Jitsu Athletes",
+     "autoren": "Preissler, Clemente, Casal, Silva et al.",
+     "jahr": 2026,
+     "doi": "10.3390/sports14050207",
+     "url": "https://doi.org/10.3390/sports14050207",
+     "fundstelle": "Methods, Ablauf der Sitzung und 2.3.5",
+     "was_die_quelle_sagt": "«approximately 10 min of dynamic exercises» vor der Testreihe; Judogi an der Stange, dynamisch und isometrisch je ein Versuch bis zum Abbruch, 2 min zwischen beiden Tests.",
+     "gelesen": "teilweise",
+     "stuetzt": "aufwaermen_min"
+    }
+   ],
+   "hinweise": [
+    "Die App nennt für diesen Test kein Aufwärmen.",
+    "Das Aufwärmen der Quelle galt für eine ganze Testreihe mit Elite-Kampfsportlern."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 10 (quelle), Zweitlesung 5–10 (annahme), Endurteil 10 (quelle); Versuche gleiche Werte, Herkunft quelle gegen app, Endurteil app; Belastung Erstlesung 10–75 (annahme), Zweitlesung 10–90 (annahme), Endurteil 10–90 (annahme)",
+   "gesamt_min": {
+    "min": 10.2,
+    "max": 11.5
+   },
+   "kennzeichnung": "teils belegt, teils angenommen"
+  },
+  {
+   "test": "loaded_march",
+   "name": "Marsch unter Last",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo», ohne Minuten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "attempts: «Ein Versuch auf Zeit.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 1800,
+     "max": 10800,
+     "herkunft": "annahme",
+     "beleg": "Nur Rechengröße, nicht anzeigen: 30 min bis 3 h. Strecke, Last und Tempo legt die Person selbst fest (App-Feld 10 min bis 8 h)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 10.0,
+    "max": 15.0
+   },
+   "anzeige": "nicht verlässlich angebbar",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Die Dauer hängt von der frei gewählten Strecke und dem Tempo ab. Keine Gesamtzahl anzeigen; möglich ist «10 bis 15 min Aufwärmen plus deine Marschzeit».",
+    "Unstimmigkeit in der App: Das Feld distanceM endet bei 2000 m (src/data/testCatalogSportSpecific.ts:282, gemeinsame Vorlage der Lasttests), die Zeit reicht bis 8 h und der Text spricht von «langer Distanz». Eine übliche Marschstrecke lässt sich nicht eintragen."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 5–15 (annahme), Zweitlesung 10–15 (annahme), Endurteil 10–15 (annahme); Belastung Erstlesung 1800–14400 (annahme), Zweitlesung 1800–10800 (annahme), Endurteil 1800–10800 (annahme); Sonstiges Erstlesung 10–25 (annahme), Zweitlesung 2–10 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 40.0,
+    "max": 195.0
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "modified_push_up_test",
+   "name": "Modifizierter Liegestütztest",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 5,
+     "max": 10,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt gar kein Aufwärmen. Einheitliche Annahme 5–10 min für Halte-, Wiederholungs- und Eigengewichtstests."
+    },
+    "versuche": {
+     "min": 1,
+     "max": 1,
+     "herkunft": "app",
+     "beleg": "protocol.attempts: 1"
+    },
+    "belastung_je_versuch_s": {
+     "min": 10,
+     "max": 120,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: abhängig von der Zahl der Wiederholungen."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Nur ein Versuch, daher keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 5.0,
+    "max": 10.0
+   },
+   "anzeige": "5 bis 10 min Aufwärmen plus ein Satz bis zum Ende",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt für diesen Test kein Aufwärmen; trotzdem angesetzt.",
+    "Abweichung: Yıldız und Camcıoğlu Yılmaz 2026 (10.1186/s13102-026-01850-2) zählen Wiederholungen in 30 s nach einem Probeversuch; die App nennt keine Zeitgrenze, verweist aber auf einen nicht beschriebenen «App-Standard»."
+   ],
+   "zweitlesung": "abweichend: Versuche gleiche Werte, Herkunft quelle gegen app, Endurteil app; Belastung Erstlesung 15–90 (annahme), Zweitlesung 20–120 (annahme), Endurteil 10–120 (annahme); Sonstiges Erstlesung 1–3 (annahme), Zweitlesung 1–2 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 5.2,
+    "max": 12.0
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
   },
   {
    "test": "pull_up_max_reps",
@@ -4728,6 +5862,1120 @@
     "max": 17.4
    },
    "kennzeichnung": "teils belegt, teils angenommen"
+  },
+  {
+   "test": "single_leg_hop",
+   "name": "Einbeinsprung auf Weite",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 15,
+     "max": 15,
+     "herkunft": "quelle",
+     "beleg": "Scinicarelli u. a. 2021: 10 min Ergometer und 5 min Mobilität. Die App nennt kein Aufwärmen."
+    },
+    "versuche": {
+     "min": 3,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "steps: «3 Versuche je Seite.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 3,
+     "max": 5,
+     "herkunft": "annahme",
+     "beleg": "Absprung, Landung und Position halten."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 30,
+     "max": 30,
+     "herkunft": "quelle",
+     "beleg": "Scinicarelli u. a. 2021: 30 s zwischen den Versuchen. Die App nennt keine Pause."
+    },
+    "seiten_oder_teile": {
+     "wert": 2,
+     "herkunft": "app",
+     "beleg": "steps: «3 Versuche je Seite.»"
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 17.0,
+    "max": 17.0
+   },
+   "anzeige": "etwa 15 bis 20 min mit Aufwärmen",
+   "quellen": [
+    {
+     "titel": "The Reliability of Common Functional Performance Tests within an Experimental Test Battery for the Lower Extremities",
+     "autoren": "Scinicarelli, Trofenik, Froböse, Wilke",
+     "jahr": 2021,
+     "doi": "10.3390/sports9070100",
+     "url": "https://doi.org/10.3390/sports9070100",
+     "fundstelle": "Methods",
+     "was_die_quelle_sagt": "10 min Ergometer und 5 min Mobilität; ein Probeversuch und drei gültige Versuche je Bein, 30 s Erholung dazwischen.",
+     "gelesen": "teilweise",
+     "stuetzt": "aufwaermen_min, pause_zwischen_versuchen_s"
+    }
+   ],
+   "hinweise": [
+    "Die App nennt weder Aufwärmen noch Pause.",
+    "Das Aufwärmen der Quelle galt für eine ganze Testreihe; dort zusätzlich ein Probeversuch je Bein, den die App nicht verlangt."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 15 (quelle), Zweitlesung 10–15 (quelle), Endurteil 15 (quelle); Belastung Erstlesung 3–5 (annahme), Zweitlesung 5–10 (annahme), Endurteil 3–5 (annahme)",
+   "gesamt_min": {
+    "min": 17.3,
+    "max": 17.5
+   },
+   "kennzeichnung": "teils belegt, teils angenommen"
+  },
+  {
+   "test": "standing_broad_jump",
+   "name": "Standweitsprung",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 10,
+     "herkunft": "app",
+     "beleg": "standardise: «Standardisiertes Aufwärmen von etwa 10 Minuten»; die zwei bis drei submaximalen Sprünge gehören dazu."
+    },
+    "versuche": {
+     "min": 3,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "attempts: «Drei Versuche»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 2,
+     "max": 5,
+     "herkunft": "annahme",
+     "beleg": "Ausholen, Sprung und stabile Landung."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 60,
+     "max": 60,
+     "herkunft": "app",
+     "beleg": "attempts: «mit mindestens einer Minute Pause»; gerechnet mit der Mindestpause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 12.0,
+    "max": 12.0
+   },
+   "anzeige": "mindestens 12 bis 13 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die Pause der App ist eine Untergrenze.",
+    "Abweichung: Pérez-Castilla u. a. 2021 (10.52082/jssm.2021.317) lassen nach dem Aufwärmen 3 min Ruhe und zwei Versuche je Variante; die 1 min Pause stimmt mit der App überein."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 2–5 (annahme), Zweitlesung 3–8 (annahme), Endurteil 2–5 (annahme); Pause Erstlesung 60 (app), Zweitlesung 60–90 (app), Endurteil 60 (app); Sonstiges Erstlesung 2–5 (annahme), Zweitlesung 2–4 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 12.1,
+    "max": 12.2
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "vertical_jump_reach",
+   "name": "Vertikalsprung (Reichhöhe)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Aufwärmen mit Hüpfen und drei bis fünf submaximalen Sprüngen», ohne Minuten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 3,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "attempts: «Drei gültige Versuche»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 3,
+     "max": 5,
+     "herkunft": "annahme",
+     "beleg": "Sprung samt Markieren."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 30,
+     "max": 30,
+     "herkunft": "app",
+     "beleg": "attempts: «mit mindestens 30 Sekunden Pause»; gerechnet mit der Mindestpause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 11.0,
+    "max": 16.0
+   },
+   "anzeige": "etwa 11 bis 20 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Die Pause der App ist eine Untergrenze. Yingling u. a. 2018 (10.7717/peerj.4669) lassen nur 20 s Pause und ein freiwilliges kurzes Aufwärmen; die App gilt.",
+    "Das Messen der Reichhöhe zählt als Vorbereitung und ist nicht gerechnet."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 2–10 (annahme), Zweitlesung 3–10 (annahme), Endurteil 10–15 (annahme); Belastung Erstlesung 3–5 (annahme), Zweitlesung 5–10 (annahme), Endurteil 3–5 (annahme); Pause Erstlesung 30 (app), Zweitlesung 30–60 (app), Endurteil 30 (app)",
+   "gesamt_min": {
+    "min": 11.2,
+    "max": 16.2
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "flying_sprint_20m",
+   "name": "Fliegender 20-m-Sprint",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Allgemein aufwärmen, dann die Bewegung des Tests mit steigender Intensität vorbereiten», ohne Minuten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests. Der Probeversuch ist enthalten."
+    },
+    "versuche": {
+     "min": 3,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "instructions: «Drei Versuche, volle Pausen.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 5,
+     "max": 10,
+     "herkunft": "annahme",
+     "beleg": "Anlauf 20–30 m plus 20 m Messstrecke."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 300,
+     "herkunft": "annahme",
+     "beleg": "App: Pause ohne Zahl («volle Pausen» bzw. «mit vollständiger Pause dazwischen»). Angesetzt wie bei den Sprints der App: «mit voller Pause (3 bis 5 Minuten)»."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 16.0,
+    "max": 25.0
+   },
+   "anzeige": "etwa 15 bis 30 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Der Probeversuch «unter Wettkampftempo» zählt als Teil des Aufwärmens; wer danach voll pausiert, braucht 3 bis 5 min mehr.",
+    "Die App nennt hier keine Minuten für die Pause.",
+    "Haugen u. a. 2019 (10.1186/s40798-019-0221-0) nennen für Läufe mit Höchstgeschwindigkeit im Training etwa 4 min (wenig Trainierte) bis etwa 15 min Erholung (Elite). Leistungssportler brauchen also eher länger.",
+    "Uneinheitlich: Bei den Sprints aus dem Stand verlangt die App mindestens 15 min Aufwärmen, hier keine Zahl."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 15–20 (annahme), Zweitlesung 15–25 (annahme), Endurteil 10–15 (annahme); Versuche Erstlesung 3–4 (app), Zweitlesung 4 (app), Endurteil 3 (app); Belastung Erstlesung 5–10 (annahme), Zweitlesung 5–8 (annahme), Endurteil 5–10 (annahme)",
+   "gesamt_min": {
+    "min": 16.2,
+    "max": 25.5
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "lunge_time",
+   "name": "Ausfallzeit (Fechten)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt gar kein Aufwärmen. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 5,
+     "max": 5,
+     "herkunft": "app",
+     "beleg": "steps: «5 gültige Versuche.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 2,
+     "max": 5,
+     "herkunft": "annahme",
+     "beleg": "Warten auf das Signal plus Ausfall."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 10,
+     "max": 60,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt keine Pause. Kurze Einzelbewegung: 10 s bis 1 min angenommen."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 10.7,
+    "max": 19.0
+   },
+   "anzeige": "etwa 10 bis 20 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt für diesen Test kein Aufwärmen; trotzdem angesetzt.",
+    "Die App nennt keine Pause.",
+    "Sorel u. a. 2019 (10.1371/journal.pone.0218959): 15 min Aufwärmen und 10 s zwischen den Ausfällen, aber 120 Ausfälle am Simulator; kein gleiches Protokoll."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 15 (quelle), Zweitlesung 10–15 (quelle), Endurteil 10–15 (annahme); Versuche Erstlesung 5 (app), Zweitlesung 5–7 (app), Endurteil 5 (app); Belastung Erstlesung 2–5 (annahme), Zweitlesung 2–4 (annahme), Endurteil 2–5 (annahme); Pause Erstlesung 10–60 (annahme), Zweitlesung 10–30 (quelle), Endurteil 10–60 (annahme)",
+   "gesamt_min": {
+    "min": 10.8,
+    "max": 19.4
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "reaction_choice_tap",
+   "name": "Wahlreaktion am Bildschirm (4 Felder)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "annahme",
+     "beleg": "Reine Tippprüfung: kein körperliches Aufwärmen. Die 8 Übungsdurchgänge zählen bei den Durchgängen."
+    },
+    "versuche": {
+     "min": 48,
+     "max": 48,
+     "herkunft": "app",
+     "beleg": "instructions: «Nach 8 Übungsdurchgängen folgen 40 gewertete.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 2.3,
+     "max": 3.0,
+     "herkunft": "annahme",
+     "beleg": "Mittlere Wartezeit 2 s aus der App (zufällig 1–3 s, src/domain/reactionTime.ts:37); dazu die Antwortzeit, angenommen."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Der nächste Durchgang startet sofort; die Wartezeit steckt in der Belastungszeit."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "fest",
+   "fester_teil_min": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "anzeige": "knapp 2 bis 3 min",
+   "quellen": [
+    {
+     "titel": "A free, easy-to-use, computer-based simple and four-choice reaction time programme: The Deary-Liewald reaction time task",
+     "autoren": "Deary, Liewald, Nissan",
+     "jahr": 2011,
+     "doi": "10.3758/s13428-010-0024-1",
+     "url": "https://doi.org/10.3758/s13428-010-0024-1",
+     "fundstelle": "Method",
+     "was_die_quelle_sagt": "Je 8 Übungsdurchgänge, dann 20 (Einfachreaktion) bzw. 40 (Wahlreaktion) gewertete; Reizabstand 1–3 s.",
+     "gelesen": "teilweise",
+     "stuetzt": "versuche (bestätigt die App-Werte), Reizabstand"
+    }
+   ],
+   "hinweise": [
+    "Fehlstarts und ausgelassene Reize (Zeitgrenze 2 s) verlängern den Test."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 2,3–3,0 (app), Zweitlesung 1,3–3,8 (app), Endurteil 2,3–3,0 (annahme); Sonstiges Erstlesung 0,5–2 (annahme), Zweitlesung 1–3 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 1.8,
+    "max": 2.4
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "reaction_simple_tap",
+   "name": "Einfachreaktion am Bildschirm",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "annahme",
+     "beleg": "Reine Tippprüfung: kein körperliches Aufwärmen. Die 8 Übungsdurchgänge zählen bei den Durchgängen."
+    },
+    "versuche": {
+     "min": 28,
+     "max": 28,
+     "herkunft": "app",
+     "beleg": "instructions: «Nach 8 Übungsdurchgängen folgen 20 gewertete.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 2.2,
+     "max": 2.6,
+     "herkunft": "annahme",
+     "beleg": "Mittlere Wartezeit 2 s aus der App (zufällig 1–3 s, src/domain/reactionTime.ts:37); dazu die Antwortzeit, angenommen."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Der nächste Durchgang startet sofort; die Wartezeit steckt in der Belastungszeit."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "fest",
+   "fester_teil_min": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "anzeige": "etwa 1 bis 2 min",
+   "quellen": [
+    {
+     "titel": "A free, easy-to-use, computer-based simple and four-choice reaction time programme: The Deary-Liewald reaction time task",
+     "autoren": "Deary, Liewald, Nissan",
+     "jahr": 2011,
+     "doi": "10.3758/s13428-010-0024-1",
+     "url": "https://doi.org/10.3758/s13428-010-0024-1",
+     "fundstelle": "Method",
+     "was_die_quelle_sagt": "Je 8 Übungsdurchgänge, dann 20 (Einfachreaktion) bzw. 40 (Wahlreaktion) gewertete; Reizabstand 1–3 s.",
+     "gelesen": "teilweise",
+     "stuetzt": "versuche (bestätigt die App-Werte), Reizabstand"
+    }
+   ],
+   "hinweise": [
+    "Fehlstarts und ausgelassene Reize (Zeitgrenze 2 s) verlängern den Test."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 2,2–2,6 (app), Zweitlesung 1,3–3,5 (app), Endurteil 2,2–2,6 (annahme); Sonstiges Erstlesung 0,5–2 (annahme), Zweitlesung 1–3 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 1.0,
+    "max": 1.2
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "sprint_10m",
+   "name": "10 m Sprint",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 15,
+     "max": 15,
+     "herkunft": "app",
+     "beleg": "prepare: «Mindestens 15 Minuten aufwärmen, darin drei bis vier Steigerungsläufe»; gerechnet mit der Mindestzeit."
+    },
+    "versuche": {
+     "min": 3,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "attempts: «Drei Versuche»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 2,
+     "max": 3,
+     "herkunft": "annahme",
+     "beleg": "Sprintzeit über 10 m, grob; fällt für die Gesamtdauer kaum ins Gewicht."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 300,
+     "herkunft": "app",
+     "beleg": "attempts: «mit voller Pause (3 bis 5 Minuten)»"
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 21.0,
+    "max": 25.0
+   },
+   "anzeige": "etwa 20 bis 30 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die 15 min Aufwärmen sind eine Untergrenze.",
+    "Haugen u. a. 2019 (10.1186/s40798-019-0221-0) nennen für Beschleunigungsläufe im Training 2–7 min Erholung; die 3–5 min der App liegen darin. Trainingsempfehlung, kein Testprotokoll."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 2–3 (annahme), Zweitlesung 1,6–2,8 (annahme), Endurteil 2–3 (annahme); Sonstiges Erstlesung 3–10 (annahme), Zweitlesung 2–6 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 21.1,
+    "max": 25.1
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "sprint_20m",
+   "name": "20 m Sprint",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 15,
+     "max": 15,
+     "herkunft": "app",
+     "beleg": "prepare: «Mindestens 15 Minuten aufwärmen, darin drei bis vier Steigerungsläufe»; gerechnet mit der Mindestzeit."
+    },
+    "versuche": {
+     "min": 3,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "attempts: «Drei Versuche»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 3,
+     "max": 5,
+     "herkunft": "annahme",
+     "beleg": "Sprintzeit über 20 m, grob; fällt für die Gesamtdauer kaum ins Gewicht."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 300,
+     "herkunft": "app",
+     "beleg": "attempts: «mit voller Pause (3 bis 5 Minuten)»"
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 21.0,
+    "max": 25.0
+   },
+   "anzeige": "etwa 20 bis 30 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die 15 min Aufwärmen sind eine Untergrenze.",
+    "Haugen u. a. 2019 (10.1186/s40798-019-0221-0) nennen für Beschleunigungsläufe im Training 2–7 min Erholung; die 3–5 min der App liegen darin. Trainingsempfehlung, kein Testprotokoll."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 3–5 (annahme), Zweitlesung 2,8–4,5 (annahme), Endurteil 3–5 (annahme); Sonstiges Erstlesung 3–10 (annahme), Zweitlesung 2–8 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 21.1,
+    "max": 25.2
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "sprint_30m",
+   "name": "30 m Sprint",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 15,
+     "max": 15,
+     "herkunft": "app",
+     "beleg": "prepare: «Mindestens 15 Minuten aufwärmen, darin drei bis vier Steigerungsläufe»; gerechnet mit der Mindestzeit."
+    },
+    "versuche": {
+     "min": 3,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "attempts: «Drei Versuche»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 4,
+     "max": 7,
+     "herkunft": "annahme",
+     "beleg": "Sprintzeit über 30 m, grob; fällt für die Gesamtdauer kaum ins Gewicht."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 300,
+     "herkunft": "app",
+     "beleg": "attempts: «mit voller Pause (3 bis 5 Minuten)»"
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 21.0,
+    "max": 25.0
+   },
+   "anzeige": "etwa 20 bis 30 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die 15 min Aufwärmen sind eine Untergrenze.",
+    "Haugen u. a. 2019 (10.1186/s40798-019-0221-0) nennen für Beschleunigungsläufe im Training 2–7 min Erholung; die 3–5 min der App liegen darin. Trainingsempfehlung, kein Testprotokoll."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 4–7 (annahme), Zweitlesung 3,8–6,5 (annahme), Endurteil 4–7 (annahme); Sonstiges Erstlesung 3–10 (annahme), Zweitlesung 2–8 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 21.2,
+    "max": 25.4
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "sprint_40yd",
+   "name": "40 Yards Sprint",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 15,
+     "max": 15,
+     "herkunft": "app",
+     "beleg": "prepare: «Mindestens 15 Minuten aufwärmen, darin drei bis vier Steigerungsläufe»; gerechnet mit der Mindestzeit."
+    },
+    "versuche": {
+     "min": 3,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "attempts: «Drei Versuche»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 5,
+     "max": 8,
+     "herkunft": "annahme",
+     "beleg": "Sprintzeit über 40 yd, grob; fällt für die Gesamtdauer kaum ins Gewicht."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 300,
+     "herkunft": "app",
+     "beleg": "attempts: «mit voller Pause (3 bis 5 Minuten)»"
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 21.0,
+    "max": 25.0
+   },
+   "anzeige": "etwa 20 bis 30 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die 15 min Aufwärmen sind eine Untergrenze.",
+    "Haugen u. a. 2019 (10.1186/s40798-019-0221-0) nennen für Beschleunigungsläufe im Training 2–7 min Erholung; die 3–5 min der App liegen darin. Trainingsempfehlung, kein Testprotokoll."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 5–8 (annahme), Zweitlesung 4,5–8 (annahme), Endurteil 5–8 (annahme); Sonstiges Erstlesung 3–10 (annahme), Zweitlesung 2–8 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 21.2,
+    "max": 25.4
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "illinois_agility",
+   "name": "Illinois Agility Test",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 10,
+     "herkunft": "app",
+     "beleg": "standardise: «Standardisiertes Aufwärmen von etwa 10 Minuten»; die zwei langsamen Durchgänge gehören dazu."
+    },
+    "versuche": {
+     "min": 2,
+     "max": 2,
+     "herkunft": "app",
+     "beleg": "attempts: «Zwei Versuche»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 14,
+     "max": 25,
+     "herkunft": "annahme",
+     "beleg": "Grobe Orientierung, keine Leistungsangabe: Laufzeit je Versuch (App-Feld 10–40 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 180,
+     "herkunft": "app",
+     "beleg": "attempts: «mit mindestens 3 Minuten Pause»; gerechnet mit der Mindestpause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "leistungsabhaengig",
+   "fester_teil_min": {
+    "min": 13.0,
+    "max": 13.0
+   },
+   "anzeige": "mindestens 13 bis 14 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die Pause der App ist eine Untergrenze; längere Pausen verlängern den Test.",
+    "Das Ergebnis ist die Laufzeit; sie ändert die Gesamtdauer aber um weniger als 1 min.",
+    "Abweichung: Hachana u. a. 2014 (10.1371/journal.pone.0095773) wärmen 15 min auf, starten im Stand und lassen drei Versuche zu; die 3 min Pause stimmen überein. Die App gilt."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 10 (app), Zweitlesung 10–12 (app), Endurteil 10 (app); Belastung Erstlesung 14–25 (annahme), Zweitlesung 14–22 (annahme), Endurteil 14–25 (annahme); Pause Erstlesung 180 (app), Zweitlesung 180–240 (app), Endurteil 180 (app)",
+   "gesamt_min": {
+    "min": 13.5,
+    "max": 13.8
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "pencak_silat_agility",
+   "name": "Agility-Test (Pencak Silat)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt gar kein Aufwärmen. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 2,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "steps: «2–3 gültige Versuche.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 5,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "Der Parcours ist in der App nicht beschrieben; grob angenommen (App-Feld 2–30 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 120,
+     "max": 180,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt keine Pause. Untergrenze 2 min, Obergrenze 3 min wie bei den übrigen Wendigkeitstests der App («mindestens 3 Minuten Pause»)."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 12.0,
+    "max": 21.0
+   },
+   "anzeige": "etwa 12 bis 25 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt für diesen Test kein Aufwärmen; trotzdem angesetzt.",
+    "Die App nennt weder Pause noch Parcours («Vorgegebenen Parcours»). Ohne Beschreibung sind Ergebnisse nur auf der eigenen, gleich bleibenden Strecke vergleichbar.",
+    "Hidayat und Haryanto 2021 beschreiben einen anderen Parcours mit Tritten; nicht übertragbar."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 5–15 (annahme), Zweitlesung 11–14 (quelle), Endurteil 5–15 (annahme); Pause Erstlesung 120–180 (annahme), Zweitlesung 120–300 (annahme), Endurteil 120–180 (annahme); Sonstiges Erstlesung 3–8 (annahme), Zweitlesung 5–10 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 12.2,
+    "max": 21.8
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "reactive_agility_test",
+   "name": "Reactive Agility Test",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt gar kein Aufwärmen. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 6,
+     "max": 6,
+     "herkunft": "app",
+     "beleg": "steps: «6 gültige zufällige Versuche absolvieren.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 3,
+     "max": 8,
+     "herkunft": "annahme",
+     "beleg": "Warten auf das Signal, 3 m Weg und Rückkehr zur Mitte."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 60,
+     "max": 180,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt keine Pause. 1–3 min angenommen, Anhalt an zwei anderen reaktiven Tests (1 min bzw. mindestens 3 min)."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 15.0,
+    "max": 30.0
+   },
+   "anzeige": "etwa 15 bis 35 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt für diesen Test kein Aufwärmen; trotzdem angesetzt.",
+    "Die App nennt keine Pause; sie bestimmt den größten Teil der Spanne.",
+    "Ye u. a. 2026 (10.7717/peerj.20972: 15 min Aufwärmen, 1 min Pause) und Luo u. a. 2026 (10.7717/peerj.21458: 15 min Aufwärmen, mindestens 3 min Pause) prüfen andere Parcours; kein gleiches Protokoll."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 3–8 (annahme), Zweitlesung 2–5 (annahme), Endurteil 3–8 (annahme); Pause Erstlesung 60–180 (quelle), Zweitlesung 30–60 (annahme), Endurteil 60–180 (annahme)",
+   "gesamt_min": {
+    "min": 15.3,
+    "max": 30.8
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "shuttle_4x10m",
+   "name": "4 × 10 m Pendellauf",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Allgemein aufwärmen, dann die Bewegung des Tests mit steigender Intensität vorbereiten», ohne Minuten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests. Der Probeversuch ist enthalten."
+    },
+    "versuche": {
+     "min": 2,
+     "max": 2,
+     "herkunft": "app",
+     "beleg": "instructions: «Zwei Versuche.»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 9,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "Laufzeit je Versuch, grob (App-Feld 7–25 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 300,
+     "herkunft": "annahme",
+     "beleg": "App: Pause ohne Zahl («mit vollständiger Pause dazwischen»). Angesetzt wie bei den Sprints der App: «mit voller Pause (3 bis 5 Minuten)»."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 13.0,
+    "max": 20.0
+   },
+   "anzeige": "etwa 13 bis 25 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Der Probeversuch «unter Wettkampftempo» zählt als Teil des Aufwärmens; wer danach voll pausiert, braucht 3 bis 5 min mehr.",
+    "Die App nennt keine Minuten für die Pause.",
+    "Das Handbuch der ALPHA-Fitness-Reihe (2011) nennt 5–10 min Aufwärmen für die ganze Testreihe mit Kindern und Jugendlichen und lässt Schwämme wechseln; zwei Versuche wie in der App. Kein gleiches Protokoll."
+   ],
+   "zweitlesung": "abweichend: Versuche Erstlesung 2–3 (app), Zweitlesung 3 (app), Endurteil 2 (app); Pause Erstlesung 120–180 (annahme), Zweitlesung 120–300 (annahme), Endurteil 180–300 (annahme)",
+   "gesamt_min": {
+    "min": 13.3,
+    "max": 20.5
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "shuttle_5_10_5",
+   "name": "5-10-5 Shuttle (Pro Agility)",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Aufwärmen mit Läufen, Richtungswechseln und zwei langsamen Durchgängen des Parcours», ohne Minuten; die Durchgänge sind enthalten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 2,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "attempts: «Zwei bis drei Versuche»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 4,
+     "max": 7,
+     "herkunft": "annahme",
+     "beleg": "Laufzeit je Versuch, grob; Anhalt Wright u. a. 2025: im Mittel 4,9 s."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 180,
+     "herkunft": "app",
+     "beleg": "attempts: «mit mindestens 3 Minuten Pause»; gerechnet mit der Mindestpause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 13.0,
+    "max": 21.0
+   },
+   "anzeige": "etwa 13 bis 25 min mit Aufwärmen",
+   "quellen": [
+    {
+     "titel": "The Interrelationships of Three Change of Direction Ability Tests in Elite Female Volleyball Players: An Exploratory Study",
+     "autoren": "Wright, Aguiar, Winchester, Fedewa et al.",
+     "jahr": 2025,
+     "doi": "10.3390/sports13100339",
+     "url": "https://doi.org/10.3390/sports13100339",
+     "fundstelle": "Methods, Results",
+     "was_die_quelle_sagt": "5-10-5 im Mittel 4,9 s bei Volleyballerinnen; drei Versuche mit 1–2 min Pause.",
+     "gelesen": "teilweise",
+     "stuetzt": "belastung_je_versuch_s (nur Anhalt, Spanne bleibt Annahme)"
+    }
+   ],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Die Pause der App ist eine Untergrenze; längere Pausen verlängern den Test.",
+    "Abweichung: Wright u. a. 2025 (10.3390/sports13100339) lassen 1–2 min Pause und nach dem Aufwärmen 5 min Ruhe; die App verlangt mindestens 3 min Pause und keine Ruhe und gilt."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen Erstlesung 10–15 (annahme), Zweitlesung 8–12 (annahme), Endurteil 10–15 (annahme); Belastung Erstlesung 4–7 (annahme), Zweitlesung 4,5–7 (annahme), Endurteil 4–7 (annahme); Pause Erstlesung 180 (app), Zweitlesung 180–240 (app), Endurteil 180 (app); Sonstiges Erstlesung 3–10 (annahme), Zweitlesung 3–8 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 13.1,
+    "max": 21.4
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "shuttle_5x5m",
+   "name": "5×5-m-Shuttle",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt gar kein Aufwärmen. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 3,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "protocol.attempts: 3"
+    },
+    "belastung_je_versuch_s": {
+     "min": 6,
+     "max": 12,
+     "herkunft": "annahme",
+     "beleg": "25 m mit vier Wenden, grob (App-Feld 5–60 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 120,
+     "max": 180,
+     "herkunft": "annahme",
+     "beleg": "Die App nennt keine Pause. Untergrenze 2 min, Obergrenze 3 min wie bei den übrigen Wendigkeitstests der App («mindestens 3 Minuten Pause»)."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 14.0,
+    "max": 21.0
+   },
+   "anzeige": "etwa 14 bis 25 min mit Aufwärmen",
+   "quellen": [],
+   "hinweise": [
+    "Die App nennt für diesen Test kein Aufwärmen; trotzdem angesetzt.",
+    "Die App nennt keine Pause. Kein Protokoll genau dieses Tests gefunden."
+   ],
+   "zweitlesung": "abweichend: Belastung Erstlesung 6–12 (annahme), Zweitlesung 6–11 (annahme), Endurteil 6–12 (annahme); Pause Erstlesung 120–180 (annahme), Zweitlesung 120–240 (annahme), Endurteil 120–180 (annahme); Sonstiges Erstlesung 2–5 (annahme), Zweitlesung 3–6 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 14.3,
+    "max": 21.6
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
+  },
+  {
+   "test": "t_test_agility",
+   "name": "T-Test",
+   "bausteine": {
+    "aufwaermen_min": {
+     "min": 10,
+     "max": 15,
+     "herkunft": "annahme",
+     "beleg": "App: «Aufwärmen mit Läufen, Richtungswechseln und zwei langsamen Durchgängen des Parcours», ohne Minuten; die Durchgänge sind enthalten. Einheitliche Annahme 10–15 min für maximale Kraft-, Sprint-, Sprung-, Ausdauer- und Stationstests."
+    },
+    "versuche": {
+     "min": 2,
+     "max": 3,
+     "herkunft": "app",
+     "beleg": "attempts: «Zwei bis drei Versuche»"
+    },
+    "belastung_je_versuch_s": {
+     "min": 9,
+     "max": 14,
+     "herkunft": "annahme",
+     "beleg": "Laufzeit je Versuch, grob; Anhalt Wright u. a. 2025: im Mittel 10,9 s (App-Feld 6–25 s)."
+    },
+    "pause_zwischen_versuchen_s": {
+     "min": 180,
+     "max": 180,
+     "herkunft": "app",
+     "beleg": "attempts: «mit mindestens 3 Minuten Pause»; gerechnet mit der Mindestpause."
+    },
+    "seiten_oder_teile": {
+     "wert": 1,
+     "herkunft": "app",
+     "beleg": "Ein Durchgang; die App sieht keine Seiten oder getrennten Teile vor."
+    },
+    "sonstiges_min": {
+     "min": 0,
+     "max": 0,
+     "herkunft": "app",
+     "beleg": "Die App verlangt keinen Zusatzschritt zwischen Aufwärmen und letztem Versuch; Aufbau, Einweisung und Auslaufen zählen nicht."
+    }
+   },
+   "belastung_art": "kurz",
+   "fester_teil_min": {
+    "min": 13.0,
+    "max": 21.0
+   },
+   "anzeige": "etwa 13 bis 25 min mit Aufwärmen",
+   "quellen": [
+    {
+     "titel": "The Interrelationships of Three Change of Direction Ability Tests in Elite Female Volleyball Players: An Exploratory Study",
+     "autoren": "Wright, Aguiar, Winchester, Fedewa et al.",
+     "jahr": 2025,
+     "doi": "10.3390/sports13100339",
+     "url": "https://doi.org/10.3390/sports13100339",
+     "fundstelle": "Methods, Results",
+     "was_die_quelle_sagt": "T-Test im Mittel 10,9 s bei Volleyballerinnen; drei Versuche mit 1–2 min Pause.",
+     "gelesen": "teilweise",
+     "stuetzt": "belastung_je_versuch_s (nur Anhalt, Spanne bleibt Annahme)"
+    }
+   ],
+   "hinweise": [
+    "Die App nennt keine Minuten für das Aufwärmen.",
+    "Die Pause der App ist eine Untergrenze; längere Pausen verlängern den Test.",
+    "Abweichung: Wright u. a. 2025 (10.3390/sports13100339) lassen 1–2 min Pause und nach dem Aufwärmen 5 min Ruhe; die App verlangt mindestens 3 min Pause und keine Ruhe und gilt."
+   ],
+   "zweitlesung": "abweichend: Aufwärmen gleiche Werte, Herkunft annahme gegen quelle, Endurteil annahme; Belastung Erstlesung 9–14 (annahme), Zweitlesung 9–15 (annahme), Endurteil 9–14 (annahme); Pause Erstlesung 180 (app), Zweitlesung 180–240 (app), Endurteil 180 (app); Sonstiges Erstlesung 3–10 (annahme), Zweitlesung 3–8 (annahme), Endurteil 0 (app)",
+   "gesamt_min": {
+    "min": 13.3,
+    "max": 21.7
+   },
+   "kennzeichnung": "berechnet mit Annahmen"
   }
  ]
 }
