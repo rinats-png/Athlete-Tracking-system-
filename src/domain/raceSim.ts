@@ -1,5 +1,6 @@
 import { HYROX_STATIONS, type HyroxStation } from '@/data/testCatalogRaceSim'
-import { detectionLimit, ownScatter } from '@/domain/change'
+import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
+import { assessQuality } from '@/domain/dataQuality'
 import { durabilityPoints, durabilitySeries, DURABILITY_MIN_BASELINE, type DurabilitySource } from '@/domain/durability'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -81,16 +82,17 @@ function hyroxValues(r: StoredResult): { runs: number[]; stations: number[]; rox
   return { runs: runs as number[], stations: stations as number[], roxzone: num(r.values.roxzoneSeconds) }
 }
 
-/** Die jüngste vollständige Simulation, gegen alle davor. */
+/** Die jüngste vollständige Simulation, gegen die vergleichbaren davor (gleiche Vorgaben, nicht fraglich). */
 export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
-  const sims = results
-    .filter((r) => r.testSlug === 'hyrox_simulation')
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  const sims = comparableResults(results, 'hyrox_simulation')
     .map((r) => ({ r, v: hyroxValues(r) }))
     .filter((x): x is { r: StoredResult; v: NonNullable<ReturnType<typeof hyroxValues>> } => x.v != null)
   const last = sims.at(-1)
   if (!last) return null
-  const prior = sims.slice(0, -1)
+  // Eine fragliche frühere Simulation ist kein Bezug; die jüngste bleibt immer sichtbar, dann ohne Urteil.
+  const fraglich = (r: StoredResult) => assessQuality(r).status === 'questionable'
+  const prior = sims.slice(0, -1).filter((x) => !fraglich(x.r))
+  const judged = !fraglich(last.r)
   const { runs, stations, roxzone } = last.v
   const runTotal = runs.reduce((a, b) => a + b, 0)
   const stationTotal = stations.reduce((a, b) => a + b, 0)
@@ -103,7 +105,7 @@ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
     const deltaPct = ownMedian == null || ownMedian <= 0 ? null : round1(((seconds - ownMedian) / ownMedian) * 100)
     let detectablePct: number | null = null
     let verdict: StationVerdict = ownMedian == null ? 'no_history' : 'within_noise'
-    if (history.length >= DURABILITY_MIN_BASELINE && ownMedian != null) {
+    if (judged && history.length >= DURABILITY_MIN_BASELINE && ownMedian != null) {
       // Streuung der Station in Prozent ihres Medians.
       const own = detectionLimit(ownScatter(history.map((h) => (h / ownMedian) * 100)), history.length) ?? 0
       detectablePct = round1(Math.max(3, own))
