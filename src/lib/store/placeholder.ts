@@ -48,19 +48,26 @@ export function isBlankPlaceholder(a: StoredAthlete): boolean {
 
 /** Angaben im Profil, die auch ohne Zutun eines Menschen gesetzt sind. */
 const SETUP = new Set(['onboardingCompletedAt', 'onboardingStep', 'locale', 'unitSystem'])
+/** Was an einem Athleten keine Eingabe ist oder für sich geprüft wird. */
+const APART = new Set(['id', 'isSelf', 'createdAt', 'profile', 'audit'])
+
+const sameAs = (blank: object, value: object, except: Set<string>): boolean =>
+  Object.entries(value).every(([key, v]) => except.has(key) || hashOf(v) === hashOf((blank as Record<string, unknown>)[key]))
 
 /**
  * Ein Bestand, in dem noch niemand etwas eingetragen hat. Nur an seine Stelle
- * dürfen Beispieldaten treten — alles andere gehört jemandem.
+ * dürfen Beispieldaten treten — alles andere gehört jemandem. Verglichen wird
+ * mit einem frischen Athleten, Feld für Feld: Ernährungsziele, Schwellen und
+ * Höchstalter zählen wie jede Messung, und ein neues Feld zählt von selbst.
  */
 export function isUntouched(data: StoredData): boolean {
-  const blank = emptyAthlete().profile as unknown as Record<string, unknown>
+  const blank = emptyAthlete()
   const { organisation, logoDataUrl, footer } = data.branding
   return (
     data.testDays.length === 0 &&
     data.deletions.length === 0 &&
     !organisation && !logoDataUrl && !footer &&
-    data.athletes.every((a) => isBlankPlaceholder(a) && Object.entries(a.profile).every(([key, v]) => SETUP.has(key) || hashOf(v) === hashOf(blank[key])))
+    data.athletes.every((a) => isBlankPlaceholder(a) && sameAs(blank, a, APART) && sameAs(blank.profile, a.profile, SETUP))
   )
 }
 

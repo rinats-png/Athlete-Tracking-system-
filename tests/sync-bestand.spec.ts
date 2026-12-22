@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
+import { emptyData, parseStoredData } from '../src/lib/store/schema'
+import { isUntouched } from '../src/lib/store/placeholder'
 import { newerMark, type DeletionMark } from '../src/domain/syncRecords'
 import { buildDemoData } from '../src/data/demoSeed'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
@@ -405,6 +407,79 @@ test.describe('Anderswo gelöscht, hier nie Übertragenes (Nr. 9)', () => {
     expect(a.k.readUnsent(USER)).toEqual([])
   })
 
+  const sleeps = (d: Geraet) => [...d.ablage.values()].map((v) => (v as StoredData).athletes.flatMap((x) => x.diary.map((e) => e.sleepHours)))
+
+  for (const [what, leave] of [['geleert', (d: Geraet) => { d.speicher.clear(); d.ablage.clear(); d.speicher.setItem('kydon.data.v1', JSON.stringify(d.k.emptyData())) }], ['abgemeldet', (d: Geraet) => d.speicher.removeItem('kydon.auth')]] as const) {
+    test(`wird das Gerät während des Sicherns ${what}, bleibt davon nichts auf ihm liegen`, async () => {
+      const server = new KernServer()
+      const people = ['u1', 'u2'].map((id) => person(id, `Person ${id}`, { diary: [day('2026-12-19', { sleepHours: 7.5, note: 'gesendet' })] }))
+      const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { workouts: [workout('w1', 'A')] }), ...people))
+      expect((await a.sync()).ok).toBe(true)
+      for (const { id } of people) server.bury(id)
+      // Im zweiten Tab: erst alle Schlüssel, dann die Ablage — das laufende Schreiben kommt danach.
+      const set = a.ablage.set.bind(a.ablage)
+      let left = 0
+      a.ablage.set = (k, v) => {
+        if (left++ === 0) leave(a)
+        return set(k, v)
+      }
+      expect((await a.sync()).ok).toBe(false)
+      expect(left).toBe(1)
+      expect([...a.ablage.keys()]).toEqual([])
+      expect(JSON.parse(a.speicher.getItem('kydon.unsent.v1') ?? '[]')).toEqual([])
+      // Abgemeldet sind sie noch da, nur nicht doppelt.
+      expect(a.data.athletes.map((x) => x.name)).toEqual(what === 'geleert' ? [''] : ['Ich', 'Person u1', 'Person u2'])
+    })
+  }
+
+  test('zurückgeholt und noch einmal gelöscht: die erste Sicherung bleibt neben der zweiten', async () => {
+    const server = new KernServer()
+    const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { workouts: [workout('w1', 'A')] }), person('u-anna', 'Anna', { diary: [day('2026-12-19', { sleepHours: 7.5, note: 'gesendet' })] })))
+    expect((await a.sync()).ok).toBe(true)
+    const row = () => server.documents.find((d) => d.athlete_id === 'u-anna')!
+    const document = structuredClone(row().document)
+    server.bury('u-anna')
+    expect((await a.sync()).ok).toBe(true)
+    expect(sleeps(a)).toEqual([[7.5]])
+    // Anderswo zurückgeholt, hier weitergeführt, anderswo wieder gelöscht.
+    server.stamp(Object.assign(row(), { deleted_at: null, document, device_id: 'fremd' }))
+    expect((await a.sync()).ok).toBe(true)
+    a.edit('u-anna', (x) => ({ diary: [...x.diary, day('2026-12-21', { sleepHours: 5, note: 'neu' })] }))
+    expect((await a.sync()).ok).toBe(true)
+    server.bury('u-anna')
+    expect((await a.sync()).ok).toBe(true)
+    expect(a.athlete('u-anna')).toBeUndefined()
+    expect(sleeps(a)).toEqual([[7.5], [5]])
+    expect(a.k.readUnsent(USER)).toHaveLength(2)
+  })
+
+  test('dieselbe Kennung in zwei Beständen sind zwei Personen: keine Sicherung verdrängt die andere', async () => {
+    const server = new KernServer()
+    const owner = await Geraet.neu(server, storeOf(person('athlete-1', 'Inhaber', { workouts: [workout('w1', 'A')] }), person('u9', 'Rest', { workouts: [workout('w9', 'R')] })))
+    expect((await owner.sync()).ok).toBe(true)
+    const bury = (pool: string) => {
+      server.stamp(Object.assign(server.documents.find((d) => d.owner_id === pool && d.athlete_id === 'athlete-1')!, { deleted_at: server.now(), document: {}, device_id: 'fremd' }))
+      for (const r of server.series.filter((x) => x.owner_id === pool && x.athlete_id === 'athlete-1')) server.stamp(Object.assign(r, { deleted_at: server.now(), payload: {} }))
+    }
+    server.pools[TRAINER] = USER
+    const t = await Geraet.neu(server, null, TRAINER)
+    expect((await t.sync()).ok).toBe(true)
+    t.edit('athlete-1', (x) => ({ diary: [...x.diary, day('2026-12-18', { sleepHours: 4.25, note: 'gesendet' })] }))
+    expect((await t.sync()).ok).toBe(true)
+    bury(USER)
+    expect((await t.sync()).ok).toBe(true)
+    // Zurück im eigenen Bestand: dort ist `athlete-1` die Trainerin selbst.
+    server.pools[TRAINER] = TRAINER
+    expect((await t.sync()).ok).toBe(true)
+    t.act((d) => ({ ...d, athletes: [person('athlete-1', 'Trainerin', { workouts: [workout('t1', 'T')], diary: [day('2026-12-20', { sleepHours: 8.5, note: 'gesendet' })] }), person('u8', 'X', { workouts: [workout('w8', 'X')] })] }))
+    expect((await t.sync()).ok).toBe(true)
+    bury(TRAINER)
+    expect((await t.sync()).ok).toBe(true)
+    expect(t.data.athletes.map((x) => x.name)).toEqual(['X'])
+    expect(sleeps(t).flat()).toEqual([4.25, 8.5])
+    expect(t.k.readUnsent(TRAINER)).toHaveLength(2)
+  })
+
   test('das Profil sagt, von wem die Sicherung ist und warum es sie gibt', async ({ browser }) => {
     const server = new FakeServer()
     const store = team()
@@ -453,6 +528,26 @@ test.describe('Beispieldaten (Nr. 3)', () => {
     expect(server.writes).toEqual([])
   })
 
+  test('auch Ernährungsziele, Schwellen und Höchstalter sind schon etwas', () => {
+    const blank = emptyData()
+    const parsed = parseStoredData(JSON.parse(JSON.stringify(blank))).data!
+    expect(isUntouched(blank)).toBe(true)
+    expect(isUntouched(parsed)).toBe(true)
+    expect(isUntouched(blankStore()), 'nur eingerichtet').toBe(true)
+    const a = parsed.athletes[0]
+    const patches: Partial<StoredAthlete>[] = [
+      { nutrition: { ...a.nutrition, pal: 1.8 } },
+      { cockpit: { ...a.cockpit, sleepDropPct: 20 } },
+      { coachMaxAge: { defaultDays: 90, perTest: {} } },
+      { diaryFields: ['steps'] as unknown as StoredAthlete['diaryFields'] },
+      { shareCheckins: true },
+      { archived: true },
+      { health: { ...a.health, trainingKcalPerDay: 400 } },
+      { insightState: [{}] as unknown as StoredAthlete['insightState'] },
+    ]
+    for (const patch of patches) expect(isUntouched({ ...parsed, athletes: [{ ...a, ...patch }] }), Object.keys(patch)[0]).toBe(false)
+  })
+
   test('liegen sie noch in einem eigenen Bestand, gehen sie nicht ins Konto — auch nicht als «offen»', async () => {
     const server = new KernServer()
     const demo = buildDemoData()
@@ -467,6 +562,71 @@ test.describe('Beispieldaten (Nr. 3)', () => {
     expect(await a.sync()).toMatchObject({ ok: true })
     expect(server.documents.map((d) => d.athlete_id)).toContain('demo-athlete')
   })
+})
+
+test.describe('Der gemeinsame Stand ist verloren', () => {
+  /** Mit Einwilligung abgeglichen, dann eine Einheit gelöscht — noch nicht gesendet —, und der Stand ging mit einer Räumung verloren. */
+  async function lost(cleared: boolean) {
+    const server = new KernServer()
+    server.consentOf(USER, true)
+    const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { workouts: [workout('w1', 'A'), workout('w2', 'B')], diary: [day('2026-12-19', { sleepHours: 7, note: 'alt' })] })))
+    expect((await a.sync()).ok).toBe(true)
+    a.edit('athlete-1', (x) => ({ workouts: x.workouts.filter((w) => w.id !== 'w1') }))
+    if (cleared) {
+      // Ein anderes Gerät hat widerrufen und geräumt.
+      server.consentOf(USER, false)
+      const consent = server.consent.find((c) => c.user_id === USER)!
+      consent.cleared_withdrawal = consent.withdrawn_at
+    }
+    a.speicher.removeItem('kydon.sync.base.v1')
+    a.speicher.setItem('kydon.sync.epoch', 'neu')
+    return { server, a }
+  }
+
+  for (const cleared of [false, true]) {
+    test(`eine ungesendete Löschung fragt, statt still zurückzukommen${cleared ? ' — auch wenn der Lauf zuerst Nachzügler räumt' : ''}`, async () => {
+      const { server, a } = await lost(cleared)
+      const report = await a.sync()
+      expect(report).toMatchObject({ ok: false, conflicts: ['athlete-1'] })
+      expect(a.athlete('athlete-1')!.workouts.map((w) => w.id)).toEqual(['w2'])
+      expect(a.conflicts.map((c) => `${c.area}/${c.id}`)).toEqual(['workouts/w1'])
+      if (cleared) expect(sleepOf(server)).toEqual([null])
+    })
+  }
+
+  test('auch ein älterer Tag im Tagebuch überschreibt dann nichts', async () => {
+    const { server, a } = await lost(true)
+    const row = server.live('diary')[0]
+    server.stamp(Object.assign(row, { payload: { ...(row.payload as object), note: 'anderswo neuer', updatedAt: '2026-12-21T10:00:00.000Z' } }))
+    a.edit('athlete-1', (x) => ({ diary: x.diary.map((e) => ({ ...e, note: 'hier' })) }))
+    await a.sync()
+    expect((server.live('diary')[0].payload as Diary).note).toBe('anderswo neuer')
+  })
+})
+
+test('Beitritt mit «mitnehmen»: wird das Gerät geleert, während der eigene Bestand noch hochgeht, schreibt der Lauf nichts mehr', async () => {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { profile: { ...person('x', '').profile, restingHr: 51 }, workouts: [workout('w1', 'A')] })))
+  expect((await a.sync()).ok).toBe(true)
+  a.edit('athlete-1', () => ({ workouts: [workout('w1', 'A'), workout('w2', 'B')] }))
+  server.consentOf(USER, false)
+  server.pools[USER] = TRAINER
+  a.speicher.setItem('kydon.team.carry', 'carry')
+  const request = server.request.bind(server)
+  let wiped = false
+  server.request = async (user, input, init) => {
+    const answer = await request(user, input, init)
+    if (!wiped && String(init?.body ?? '').includes('cleared_withdrawal')) {
+      wiped = true
+      a.speicher.clear()
+      a.speicher.setItem('kydon.data.v1', JSON.stringify(a.k.emptyData()))
+    }
+    return answer
+  }
+  expect((await a.sync()).ok).toBe(false)
+  expect(wiped).toBe(true)
+  expect(Array.from({ length: a.speicher.length }, (_, i) => a.speicher.key(i)!).filter((k) => k.startsWith('kydon.sync'))).toEqual([])
 })
 
 test('Zwei Geräte löschen denselben Eintrag: auch in der App ist danach Ruhe', async ({ browser }) => {

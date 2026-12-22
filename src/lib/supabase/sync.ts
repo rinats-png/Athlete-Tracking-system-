@@ -26,7 +26,7 @@ import { dropUnsent, keepUnsent, readUnsent, type UnsentCopy } from '@/lib/store
 import { carriesSeries, stripSeries } from './series'
 import { meansSignedOut } from './authError'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
-import { markCleared, resolveSensitiveConsent, type ConsentState } from './sensitiveConsent'
+import { markCleared, pushPending, resolveSensitiveConsent, type ConsentState } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
 import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
 import { storedUser } from './session'
@@ -254,7 +254,12 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
   // Wem gehört der Bestand auf diesem Gerät? Beim ersten Abgleich dem, der
   // angemeldet ist; danach nur noch ihm.
   const owner = readSyncOwner()
-  if (owner && owner !== me) return fail('other_account')
+  if (owner && owner !== me) {
+    // Der Bestand geht dieses Konto nichts an; seine eigene Wahl zur Einwilligung schon — vor allem ein
+    // Widerruf, der hier liegen blieb, bevor das Gerät jemand anderem gehörte.
+    await pushPending(supabase, me, auth.user?.email ?? null).catch(() => {})
+    return fail('other_account')
+  }
   // Während der Antwort abgemeldet oder gewechselt.
   if (storedUser()?.id !== me) return fail('unknown')
   // Bis zum 22.12.2026 vergass das Abmelden, aus welchem Bestand die Daten stammen.
@@ -297,6 +302,8 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
       if (last.reason === 'unknown' || last.reason === 'storage_full') return last
     }
     if (!carry && !(await leavePool(target, { me, uid: previous, epoch }, state.lastSyncedAt, strayed))) return fail('unknown')
+    // Mit «mitnehmen» räumt niemand, also prüft auch niemand: seit dem letzten Wartepunkt kann das Gerät geleert sein.
+    if (!holds({ me, uid: previous, epoch })) return fail('unknown')
     clearCarryChoice()
     poolSwitched = true
     // Gleich festhalten: nach einem Abbruch darf der Wechsel nicht ein zweites Mal räumen.
@@ -353,7 +360,8 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
     left = await removed(run, 'all')
     if (!holds(binding)) return { ...counts, ok: false, reason: 'unknown' }
     left ??= (await markCleared(supabase, binding.me, consent)) ? null : 'unknown'
-    if (!left && holds(binding)) writeSensitiveMode('without')
+    if (!holds(binding)) return { ...counts, ok: false, reason: 'unknown' }
+    if (!left) writeSensitiveMode('without')
   }
   if (left) return { ...counts, ok: false, reason: left }
   return { ...counts, ok: counts.conflicts.length === 0, reason: null }
@@ -439,6 +447,8 @@ class Run {
   unreadable = false
   /** Etwas, das nur hier steht, liess sich nicht sichern; es blieb, wo es ist. */
   unsaved = false
+  /** Sicherungen anderswo Gelöschter aus diesem Lauf: Athlet → Zeitpunkt. */
+  private readonly kept = new Map<string, string>()
   private readonly withSensitive: boolean
 
   constructor(
@@ -611,16 +621,28 @@ class Run {
     this.unsaved = false
     let saved = false
     for (const { deleted, data, count } of leaving) {
+      this.check()
       // Die Zeit ist auch die Kennung der Sicherung: zwei im selben Augenblick wären eine.
       let at = Date.now()
       const copies = readUnsent(this.me)
       while (copies.some((c) => Date.parse(c.at) === at)) at++
-      if (!(await keepUnsent({ at: new Date(at).toISOString(), count, user: this.me, owner: printOf(this.uid), deleted }, data))) {
+      const copy = new Date(at).toISOString()
+      const kept = await keepUnsent({ at: copy, count, user: this.me, owner: printOf(this.uid), deleted }, data)
+      if (!holds(this.binding)) {
+        // Währenddessen geleert oder abgemeldet: die Sicherung käme danach wieder auf das Gerät.
+        await dropUnsent(copy)
+        throw new Superseded()
+      }
+      if (!kept) {
         this.unsaved = true
         continue
       }
       saved = true
-      for (const old of copies) if (old.deleted?.id === deleted.id) await dropUnsent(old.at)
+      // Nur der eigene Anlauf davor: eine ältere Sicherung unter derselben Kennung hält anderes —
+      // ein zurückgeholter Athlet, oder in einem anderen Bestand ein anderer Mensch.
+      const before = this.kept.get(deleted.id)
+      this.kept.set(deleted.id, copy)
+      if (before) await dropUnsent(before)
     }
     return saved
   }
@@ -1176,7 +1198,9 @@ class Run {
         // Liegt die fremde Zeile schon hinter dem Lesestand, käme sie nicht noch einmal.
         if (answer.status === 'gone' || (answer.revision != null && base.cursor != null && answer.revision <= base.cursor)) base.cursor = null
       })
-      this.save()
+      // Ohne gemeinsamen Stand (`sweep` vor dem ersten Vergleich) nichts festhalten: ein halber gälte dem
+      // Lauf danach als ganzer, und was hier gelöscht wurde, käme ohne Frage zurück.
+      if (!this.unsure) this.save()
     }
     return clean
   }
