@@ -24,6 +24,8 @@ import { formatDate, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { gapsForTest } from '@/data/references'
+import { P_ANCHORS } from '@/data/referenceModel'
+import { readByAi } from '@/data/referencesBase'
 import { evidenceForTest } from '@/data/methodEvidence'
 import type { ReferenceEntry } from '@/data/references'
 import { pick } from '@/i18n/pick'
@@ -271,14 +273,19 @@ function Fact({ label, value }: { label: string; value: string }) {
 function ReferenceRow({ entry }: { entry: ReferenceEntry }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  const own: readonly number[] = entry.percentileAnchors ?? P_ANCHORS
+  // Eine gesperrte Zelle steht als «–» an ihrer Stelle, sonst rutschte die Reihe.
+  const anchors = [...own, ...(entry.withheldAnchors ?? [])].sort((a, b) => a - b)
+  // Kleine Zahlen (Sprungweite in Metern, Kraft je Kilogramm) unterscheiden sich erst in der zweiten Stelle.
+  const digits = Math.max(...(entry.values ?? [entry.mean ?? 0])) < 10 ? 2 : 1
   const values =
-    entry.method === 'mean_sd'
-      ? t('testInfo.meanSd', { mean: formatNumber(entry.mean ?? 0, locale, 1), sd: formatNumber(entry.sd ?? 0, locale, 1) })
+    entry.method === 'mean_sd' || entry.method === 'mean'
+      ? t('testInfo.meanSd', { mean: formatNumber(entry.mean ?? 0, locale, digits), sd: formatNumber(entry.sd ?? 0, locale, digits) })
       : entry.method === 'bands'
         ? t('testInfo.bands', { bands: (entry.bands ?? []).map((b) => `${pick(b.label, locale)}${b.upTo != null ? ` ≤ ${formatNumber(b.upTo, locale, 2)}` : ''}`).join(' · ') })
         : entry.method === 'anchor'
           ? t('testInfo.anchor', { anchor: formatNumber(entry.anchor ?? 0, locale, 1) })
-          : t('testInfo.percentiles', { values: (entry.values ?? []).map((v) => formatNumber(v, locale, 1)).join(' / ') })
+          : t('testInfo.percentiles', { from: anchors[0], to: anchors.at(-1), values: anchors.map((p) => (own.includes(p) ? formatNumber(entry.values?.[own.indexOf(p)] ?? 0, locale, digits) : '–')).join(' / ') })
   return (
     <tr className="border-b border-line align-top last:border-0">
       <td className="px-3 py-2">
@@ -297,6 +304,7 @@ function ReferenceRow({ entry }: { entry: ReferenceEntry }) {
       <td className="px-3 py-2 text-ink-secondary">
         {entry.source.study}
         <span className="block text-[11px] text-ink-muted">{entry.source.n != null ? t('testInfo.n', { n: entry.source.n }) : t('testInfo.nUnknown')}</span>
+        {readByAi(entry) && <span className="block text-[11px] text-ink-muted">{t('result.readByAi')}</span>}
       </td>
     </tr>
   )

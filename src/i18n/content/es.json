@@ -2128,5 +2128,10 @@
   "Total time.": "Tiempo total.",
   "Hold time/score.": "Tiempo de mantenimiento/puntuación.",
   "Time/score.": "Tiempo/puntuación.",
-  "Load/score.": "Carga/puntuación."
+  "Load/score.": "Carga/puntuación.",
+  "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted.": "Registros de competición de powerlifting, no la población general; una misma persona puede aparecer varias veces. Vale solo para un máximo de una repetición realmente levantado.",
+  "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted. The source does not separate conventional and sumo stance.": "Registros de competición de powerlifting, no la población general; una misma persona puede aparecer varias veces. Vale solo para un máximo de una repetición realmente levantado. La fuente no separa la posición convencional y la sumo.",
+  "Powerlifting without supportive equipment, competition entries: squat": "Powerlifting sin equipamiento de apoyo, registros de competición: sentadilla",
+  "Powerlifting without supportive equipment, competition entries: bench press": "Powerlifting sin equipamiento de apoyo, registros de competición: press de banca",
+  "Powerlifting without supportive equipment, competition entries: deadlift": "Powerlifting sin equipamiento de apoyo, registros de competición: peso muerto"
 }

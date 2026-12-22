@@ -1090,7 +1090,12 @@
     "targetLineClose": "Voor “{{level}}” vereist deze referentie {{value}}. Het verschil met jouw waarde is kleiner dan de weergegeven nauwkeurigheid.",
     "ageRecalculated": "{{metric}}: opnieuw berekend met de leeftijd op de meetdatum ({{age}} jaar). Opgeslagen is {{value}}.",
     "ageAdded": "{{metric}}: berekend met de leeftijd op de meetdatum ({{age}} jaar). Bij het opslaan was er geen waarde.",
-    "ageNoEstimate": "{{metric}}: voor de leeftijd op de meetdatum ({{age}} jaar) is er geen schatting. Opgeslagen is {{value}}."
+    "ageNoEstimate": "{{metric}}: voor de leeftijd op de meetdatum ({{age}} jaar) is er geen schatting. Opgeslagen is {{value}}.",
+    "percentFromMean": "{{percent}} % ten opzichte van het groepsgemiddelde",
+    "rangeAbove": "boven percentiel {{percentile}}",
+    "rangeBelow": "onder percentiel {{percentile}}",
+    "rangeBetween": "tussen percentiel {{from}} en {{to}}",
+    "readByAi": "Waarden twee keer door een AI uit de bron gelezen, nog niet door een vakpersoon gecontroleerd."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -1153,7 +1158,7 @@
     "meanSd": "gemiddelde {{mean}} ± {{sd}}",
     "bands": "Banden: {{bands}}",
     "anchor": "Ankerwaarde {{anchor}}",
-    "percentiles": "P10–P99: {{values}}",
+    "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
     "nUnknown": "n onbekend",
     "qualityHint": {
@@ -6413,7 +6418,8 @@
     "confirmed": "Bevestigd – je kunt starten.",
     "cameraEstimate": "De cameratelling is een schatting en niet getoetst aan een videotelling. Controleer het aantal na elke set.",
     "cameraManual": "Zonder camera: stel zelf een training samen en leg die met de hand vast",
-    "noMethod": "meetmethode niet opgegeven"
+    "noMethod": "meetmethode niet opgegeven",
+    "compareIf": "Te vergelijken met: {{groups}} — mits meetmethode en uitvoering bij de bron passen."
   },
   "retest": {
     "title": "Herhaaltest plannen",

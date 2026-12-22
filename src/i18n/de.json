@@ -1007,7 +1007,7 @@
       "no_reference": "Für diesen Test liegt keine belastbare Referenz vor. Der Wert bleibt vergleichbar mit dir selbst.",
       "anchor_only": "Die Quelle nennt nur einen Bezugswert, keine Verteilung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
       "median_only": "Die Quelle nennt nur den Median der Gruppe, keine Streuung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
-      "orientation_only": "Die Quelle misst nach einem anderen Protokoll als die App. Ihr Perzentil steht deshalb nur zur Orientierung da, mit Hinweis zum Protokoll — eine Stufe ergibt sich daraus nicht.",
+      "orientation_only": "Das Protokoll oder die Gruppe der Quelle passt nicht genau zu deiner Messung. Der Vergleich steht deshalb nur zur Orientierung da, mit Hinweis auf den Unterschied — eine Stufe ergibt sich daraus nicht.",
       "comparison_locked": "Für diesen Test gibt es eine publizierte Norm, aber ihr Protokoll weicht von dem der App ab — ein Vergleich wäre nicht zulässig. Der Wert bleibt vergleichbar mit dir selbst.",
       "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst.",
       "reference_withdrawn": "Der frühere Vergleichswert für diesen Test ist zurückgezogen: Die Prüfung der Quelle hat ihn für diese Gruppe nicht bestätigt. Der Wert bleibt vergleichbar mit dir selbst.",
@@ -1017,7 +1017,15 @@
       "no_weight_class": "Die Vergleichswerte gelten für eine bestimmte Gewichtsklasse. Für diese Sportart ist im Profil keine angegeben.",
       "no_method": "Die Vergleichswerte gelten für ein bestimmtes Messverfahren. An dieser Messung ist nicht festgehalten, wie gemessen wurde.",
       "other_method": "Die Vergleichswerte gelten für ein anderes Messverfahren als deine Messung. Der Wert bleibt vergleichbar mit dir selbst.",
-      "other_group": "Die Vergleichswerte gelten für ein anderes Leistungsniveau, eine andere Position oder Gewichtsklasse. Der Wert bleibt vergleichbar mit dir selbst."
+      "other_group": "Die Vergleichswerte gelten für ein anderes Leistungsniveau, eine andere Position oder Gewichtsklasse. Der Wert bleibt vergleichbar mit dir selbst.",
+      "mean_only": "Die Quelle erlaubt nur den Abstand zum Mittelwert der Gruppe, keinen Rang — daraus ergibt sich keine Stufe.",
+      "above_range": "Deine Leistung liegt über dem höchsten belegten Wert der Gruppe. Einen genaueren Rang nennt die Quelle nicht, deshalb gibt es keine Stufe.",
+      "below_range": "Deine Leistung liegt unter dem niedrigsten belegten Wert der Gruppe. Einen genaueren Rang nennt die Quelle nicht, deshalb gibt es keine Stufe.",
+      "range_only": "Für diesen Wert ist nur ein Bereich belegt, kein genauer Rang. Deshalb gibt es keine Stufe.",
+      "implausible_value": "Ein gespeicherter Wert liegt ausserhalb dessen, was dieser Test messen kann. Er wird nicht eingeordnet — bitte prüfe die Eingabe.",
+      "age_open": "Für dein Alter ist nicht geklärt, zu welcher Altersklasse der Quelle du gehörst. Bis dahin gibt es keinen Vergleich. Der Wert bleibt vergleichbar mit dir selbst.",
+      "protocol_deviation": "An dieser Messung ist eine Abweichung vom Protokoll oder ein Abbruch vermerkt. Die Vergleichswerte gelten nur für die vollständige Durchführung.",
+      "other_setting": "Die Vergleichswerte gelten nur für eine bestimmte Vorgabe, etwa eine einzelne Wiederholung oder ein festes Ballgewicht. Deine Messung weicht davon ab und bleibt vergleichbar mit dir selbst."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
@@ -1025,7 +1033,8 @@
     "scaleLabel": "Einordnungsskala",
     "orientationPercentile": "Perzentil {{percentile}} · nur Orientierung",
     "ruleWithdrawn": "Regel zurückgezogen",
-    "ruleRecalculated": "Einordnung neu berechnet"
+    "ruleRecalculated": "Einordnung neu berechnet",
+    "orientationRange": "{{range}} · nur Orientierung"
   },
   "overview": {
     "eyebrow": "Deine Leistung",

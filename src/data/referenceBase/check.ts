@@ -22,6 +22,12 @@ export const KENNZAHLEN: Record<
     swft_index: { einheit: 'bpm/Wurf', richtung: 'lower_is_better', min: 5, max: 40 },
     totalThrows: { einheit: 'Würfe', richtung: 'higher_is_better', min: 1, max: 80 },
   },
+  ...Object.fromEntries(
+    ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'].map((slug) => [
+      slug,
+      { relative_strength_bw: { einheit: 'kg/kg' as const, richtung: 'higher_is_better' as const, min: 0.1, max: 6 } },
+    ]),
+  ),
 }
 
 const ALTER_MIN = 4
@@ -135,6 +141,11 @@ function pruefeEintrag(e: ReferenzEintrag, melde: (text: string) => void): void 
 
   if (s.art === 'perzentile') {
     if (e.grenzinklusion !== 'nicht_anwendbar') melde('Perzentile haben keine Grenzinklusion')
+    for (const p of s.gesperrt ?? []) {
+      if (s.werte.some((w) => w.p === p)) melde(`P${p} ist gesperrt und trägt zugleich einen Wert`)
+      // Am Rand braucht es keine Sperre: ausserhalb der Reihe gibt es ohnehin keinen Rang.
+      if (p < s.werte[0].p || p > s.werte.at(-1)!.p) melde(`P${p} ist gesperrt, liegt aber ausserhalb der Reihe`)
+    }
     for (const { p, wert } of s.werte) if (!imBereich(wert)) melde(`P${p} = ${wert} liegt ausserhalb des möglichen Bereichs`)
     const p50 = s.werte.find((w) => w.p === 50)
     if (p50 && s.median !== p50.wert) melde(`Median ${s.median} weicht von P50 = ${p50.wert} ab`)

@@ -1,0 +1,173 @@
+import { expect, test } from '@playwright/test'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { REFERENZBASIS } from '../src/data/referenceBase/index'
+import { REFERENCES, type ReferenceEntry } from '../src/data/references'
+import { readByAi } from '../src/data/referencesBase'
+import { possibleReferences, profileWouldHelp } from '../src/features/tests/preparation'
+import { selectReferences, type RatingGap, type SubjectContext } from '../src/domain/referenceSelection'
+import type { PerformanceLevel } from '../src/types/domain'
+
+/**
+ * Einbau der Vergleiche aus `docs/forschung` (Protokollabgleich je Quelle in
+ * `docs/forschung/EINBAU.md`). Reine Fachlogik, KYDON_NO_SERVER=1 reicht.
+ *
+ * Je Quelle: passt, falsches Verfahren, falsches Alter/Geschlecht/Niveau,
+ * Randwerte, Richtung. Dass die Zahlen stimmen, prüft der erste Block gegen
+ * BEIDE Lesungen: das Übernahmeskript noch einmal, und unabhängig davon jede
+ * Zahl des Bestands gegen die Dossiertabelle und die Zweitlesung.
+ */
+
+const lies = (pfad: string) => readFileSync(new URL(`../docs/forschung/${pfad}`, import.meta.url), 'utf-8')
+const eintraege = (praefix: string) => REFERENCES.filter((e) => e.id?.startsWith(praefix))
+const regel = (id: string) => REFERENCES.find((e) => e.id === id)!
+
+/** Person mit Hauptsportart und Niveau; alles Weitere über `over`. */
+const person = (sport: string | null, niveau: PerformanceLevel | null, ageYears: number | null, over: Partial<SubjectContext> = {}): SubjectContext => ({
+  sex: 'male', ageYears, disciplineIds: sport ? [sport] : [],
+  mainSport: { disciplineId: sport, performanceLevel: niveau, position: '', weightClass: '' },
+  method: null, protocolVersion: null, ...over,
+})
+
+/** Kein Vergleich, und zwar aus diesem Grund. */
+function keinVergleich(slug: string, values: Record<string, number>, faelle: [string, SubjectContext, RatingGap, Record<string, number>?][]) {
+  for (const [was, s, grund, eingaben] of faelle) {
+    const sel = selectReferences(slug, { ...values, ...eingaben }, s)
+    expect([sel.all.map((c) => c.ruleId), sel.gap], was).toEqual([[], grund])
+  }
+}
+
+test.describe('Bestand gegen beide Lesungen', () => {
+  test('das Übernahmeskript ergibt genau den Bestand', () => {
+    const aus = execFileSync(process.execPath, ['scripts/buildReferenceBaseForschung.mjs', '--pruefen'], { encoding: 'utf-8' })
+    expect(aus).toMatch(/\d+ Werte in beiden Lesungen gleich/)
+  })
+
+  test('jede übernommene Zeile nennt Lizenz, Quelle, Hinweis und den ehrlichen Prüfstand', () => {
+    const neu = REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki')
+    expect(neu.length).toBeGreaterThan(0)
+    for (const e of neu) {
+      const r = regel(e.id)
+      expect(r, `${e.id} ist nicht angebunden`).toBeTruthy()
+      expect(r.source.license, e.id).toBe('cc_by')
+      expect(r.source.study, e.id).toMatch(/https:\/\/doi\.org\/10\..*CC BY 4\.0$/)
+      expect(r.protocolNote?.de.length ?? 0, e.id).toBeGreaterThan(40)
+      expect(readByAi(r), e.id).toBe(true)
+      expect(e.pruefung.status, e.id).toBe('zweitgelesen_mit_auflage')
+      expect(r.testSlug, e.id).not.toBe('*')
+    }
+  })
+})
+
+test.describe('Kraftdreikampf (van den Hoek et al. 2024)', () => {
+  const heber = (alter: number | null, over: Partial<SubjectContext> = {}, niveau: PerformanceLevel | null = 'competitive') =>
+    person('powerlifting', niveau, alter, { method: 'direct_1rm', protocolVersion: '1.0', ...over })
+  const wert = (relative_strength_bw: number) => ({ relative_strength_bw, reps: 1 })
+
+  test('159 Werte stehen so in Dossier und Zweitlesung, drei verdruckte Zellen fehlen, sonst keine', () => {
+    const erst = lies('dossiers/C03-kraft-griffkraft.md').split('\n')
+    const zweit = JSON.parse(lies('zweitlesung/hoek2024.json')).zeilen as { tabelle: string; geschlecht: string; uebung: string; perzentil: number; klasse: unknown; werte: Record<string, number[]> }[]
+    const kdk = eintraege('kdk-')
+    expect(kdk).toHaveLength(18)
+    const uebung: Record<string, string> = { back_squat_1rm: 'squat', bench_press_1rm: 'bench', deadlift_1rm: 'deadlift' }
+    for (const e of kdk) {
+      const g = e.sex === 'male' ? 'm' : 'w'
+      const zeile = erst.find((z) => z.startsWith(`| ${g} | \`${e.testSlug}\` | ${e.ageMin}–${e.ageMax} |`))!
+      const alle = zeile.split('|').slice(4, 13).map((z) => Number(z.trim().replace(',', '.')))
+      expect(e.percentileAnchors!.map((p) => alle[p / 10 - 1]), e.id).toEqual(e.values)
+      expect([...e.percentileAnchors!, ...(e.withheldAnchors ?? [])].sort((a, b) => a - b), e.id).toEqual([10, 20, 30, 40, 50, 60, 70, 80, 90])
+      expect(e.percentileAnchors!.map((p) => zweit.find((z) => z.tabelle === (g === 'w' ? 'Table 3' : 'Table 4') && z.klasse == null && z.uebung === uebung[e.testSlug] && z.perzentil === p)!.werte[`${e.ageMin}-${e.ageMax}`][0]), e.id).toEqual(e.values)
+    }
+    // Der Wert liegt in der Quelle ausserhalb seines eigenen Vertrauensbereichs.
+    expect(kdk.filter((e) => e.withheldAnchors).map((e) => [e.id, e.withheldAnchors])).toEqual([
+      ['kdk-bench-male-36-59', [20]], ['kdk-deadlift-male-18-35', [30, 70]],
+    ])
+    expect(kdk.flatMap((e) => e.values!)).toHaveLength(159)
+    // Gesperrt oder uneinig: 12–17 und ab 80.
+    expect([Math.min(...kdk.map((e) => e.ageMin)), Math.max(...kdk.map((e) => e.ageMax))]).toEqual([18, 79])
+  })
+
+  test('Wettkampf-Heber mit direktem Einer bekommt Perzentil und Stufe', () => {
+    for (const [slug, uebung] of [['back_squat_1rm', 'squat'], ['bench_press_1rm', 'bench'], ['deadlift_1rm', 'deadlift']]) {
+      const { values, percentileAnchors } = regel(`kdk-${uebung}-male-18-35`)
+      const median = values![percentileAnchors!.indexOf(50)]
+      const sel = selectReferences(slug, wert(median), heber(30))
+      expect([sel.primary?.ruleId, sel.primary?.comparison.percentile, sel.primary?.level]).toEqual([`kdk-${uebung}-male-18-35`, 50, 'good'])
+      // Mehr ist besser.
+      expect(selectReferences(slug, wert(median + 0.1), heber(30)).primary!.comparison.percentile!).toBeGreaterThan(50)
+    }
+  })
+
+  test('Altersgrenzen und Ränder der Tabelle', () => {
+    const wen = (alter: number) => selectReferences('back_squat_1rm', wert(2), heber(alter)).all.map((c) => c.ruleId)
+    expect([18, 35, 36, 59, 60, 79].map((a) => wen(a)[0])).toEqual([
+      'kdk-squat-male-18-35', 'kdk-squat-male-18-35', 'kdk-squat-male-36-59', 'kdk-squat-male-36-59', 'kdk-squat-male-60-79', 'kdk-squat-male-60-79',
+    ])
+    const { values } = regel('kdk-squat-male-18-35')
+    const sel = (w: number) => selectReferences('back_squat_1rm', wert(w), heber(30))
+    expect([sel(values![0]).percentile?.comparison.percentile, sel(values![8]).percentile?.comparison.percentile]).toEqual([10, 90])
+    expect([sel(values![8] + 0.01).gap, sel(values![0] - 0.01).gap]).toEqual(['above_range', 'below_range'])
+    expect(sel(values![8] + 0.01).all[0].comparison.percentileRange).toEqual({ from: 90, to: null })
+  })
+
+  test('kein Vergleich: Verfahren, Wiederholungen, Abweichung, Niveau, Sportart, Alter, Geschlecht', () => {
+    keinVergleich('back_squat_1rm', wert(2), [
+      ['geschätztes 1RM', heber(30, { method: 'estimated_e1rm' }), 'other_method'],
+      ['Verfahren unbekannt', heber(30, { method: null }), 'no_method'],
+      ['andere Anleitung', heber(30, { protocolVersion: '9' }), 'other_method'],
+      ['drei Wiederholungen', heber(30), 'other_setting', { reps: 3 }],
+      ['Abweichung vermerkt', heber(30, { protocolDeviated: true }), 'protocol_deviation'],
+      ['Freizeitsport', heber(30, {}, 'recreational'), 'other_group'],
+      ['Niveau fehlt', heber(30, {}, null), 'no_level'],
+      ['ohne Geschlecht', heber(30, { sex: null }), 'no_sex'],
+      ['ohne Alter', heber(null), 'no_age'],
+    ])
+    for (const [was, s] of [
+      ['12–17', heber(17)], ['ab 80', heber(80)], ['Bevölkerung', person(null, null, 30, { method: 'direct_1rm', protocolVersion: '1.0' })],
+      ['Judo', person('judo', 'elite', 30, { method: 'direct_1rm', protocolVersion: '1.0' })],
+      ['Dreikampf nur nebenbei', { ...heber(30), disciplineIds: ['judo'], mainSport: { ...heber(30).mainSport!, disciplineId: 'judo' } }],
+    ] as [string, SubjectContext][]) expect(selectReferences('back_squat_1rm', wert(2), s).all, was).toEqual([])
+  })
+
+  test('verdruckte Zelle: dazwischen nur der Bereich, keine Stufe', () => {
+    const { values, percentileAnchors } = regel('kdk-deadlift-male-18-35')
+    const bei = (p: number) => values![percentileAnchors!.indexOf(p)]
+    const sel = selectReferences('deadlift_1rm', wert((bei(60) + bei(80)) / 2), heber(30))
+    expect([sel.gap, sel.primary, sel.all[0].comparison.percentileRange]).toEqual(['range_only', null, { from: 60, to: 80 }])
+  })
+
+  test('vor dem Test: möglich, sofern so gemessen wird — und nur, wer etwas davon hat, wird nach Angaben gefragt', () => {
+    const liste = REFERENCES.filter((e) => e.testSlug === 'back_squat_1rm')
+    const wer = (sport: string, over = {}) => ({ sex: 'male' as const, birthDate: '1996-01-01', disciplineIds: [sport], mainSport: { disciplineId: sport, performanceLevel: 'elite' as const, position: '', weightClass: '' }, ...over })
+    expect(possibleReferences(liste, wer('powerlifting'), '2026-06-01').map((e: ReferenceEntry) => e.id)).toEqual(['kdk-squat-male-18-35'])
+    expect(possibleReferences(liste, wer('judo'), '2026-06-01')).toEqual([])
+    expect(profileWouldHelp(liste, wer('powerlifting', { sex: null }), '2026-06-01')).toBe(true)
+    expect(profileWouldHelp(liste, wer('judo', { sex: null }), '2026-06-01')).toBe(false)
+  })
+})
+
+// --- In der Oberfläche ---------------------------------------------------------
+
+test('Ergebnis Kniebeuge: Perzentil, Quelle, Lizenz, Hinweis und Prüfstand stehen beim Vergleich', async ({ page }) => {
+  const { openGuest } = await import('./helpers')
+  await openGuest(page)
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1996-01-01', disciplineId: 'powerlifting', performanceLevel: 'competitive' })
+    store.athletes[0].biometrics = [{ id: 'b1', measuredOn: '2026-01-01', bodyWeightKg: 80, createdAt: '2026-01-01T08:00:00.000Z' }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  })
+  await page.goto('/tests/back_squat_1rm', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByText(/Kraftdreikampf ohne unterstützende Ausrüstung/).first()).toBeVisible()
+  await page.getByLabel(/^Gewicht/).fill('180')
+  await page.getByLabel(/^Wiederholungen/).fill('1')
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await page.waitForURL('**/ergebnis/**')
+
+  await expect(page.getByText(/Kraftdreikampf ohne unterstützende Ausrüstung, Wettkampfeinträge: Kniebeuge/).first()).toBeVisible()
+  await expect(page.getByTestId('result-standing').first()).toHaveText(/^Perzentil \d+$/)
+  await page.getByTestId('result-sources').first().locator('summary').click()
+  await expect(page.getByText(/van den Hoek et al\. \(2024\).*CC BY 4\.0/).first()).toBeVisible()
+  await expect(page.getByTestId('result-sources').first()).toContainText('nicht die Bevölkerung')
+  await expect(page.getByTestId('read-by-ai').first()).toContainText('noch nicht von einer Fachperson geprüft')
+})

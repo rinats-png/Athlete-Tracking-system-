@@ -1007,7 +1007,7 @@
       "no_reference": "There is no robust reference for this test. The value stays comparable with yourself.",
       "anchor_only": "The source names only a single anchor, no distribution — that shows a distance, not a level.",
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
-      "orientation_only": "The source measures with a different protocol than the app. Its percentile is therefore shown for orientation only, with a note on the protocol — it does not yield a level.",
+      "orientation_only": "The source’s protocol or group does not match your measurement exactly. The comparison is therefore shown for orientation only, with a note on the difference — it does not yield a level.",
       "comparison_locked": "A published norm exists for this test, but its protocol differs from the app’s — a comparison would not be valid. The value stays comparable with yourself.",
       "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself.",
       "reference_withdrawn": "The earlier comparison value for this test has been withdrawn: checking the source did not confirm it for this group. The value stays comparable with yourself.",
@@ -1017,7 +1017,15 @@
       "no_weight_class": "The comparison values apply to a specific weight class. Your profile does not state one for this sport.",
       "no_method": "The comparison values apply to a specific measurement method. This measurement does not record how it was taken.",
       "other_method": "The comparison values apply to a different measurement method than yours. The value stays comparable with yourself.",
-      "other_group": "The comparison values apply to a different performance level, position or weight class. The value stays comparable with yourself."
+      "other_group": "The comparison values apply to a different performance level, position or weight class. The value stays comparable with yourself.",
+      "mean_only": "The source only allows the distance to the group mean, not a rank — it does not yield a level.",
+      "above_range": "Your performance is above the highest documented value of the group. The source gives no finer rank, so there is no level.",
+      "below_range": "Your performance is below the lowest documented value of the group. The source gives no finer rank, so there is no level.",
+      "range_only": "Only a range is documented for this value, not an exact rank. That is why there is no level.",
+      "implausible_value": "A stored value lies outside what this test can measure. It is not rated — please check the entry.",
+      "age_open": "It is unclear which age class of the source applies at your age. Until that is settled there is no comparison. The value stays comparable with yourself.",
+      "protocol_deviation": "A deviation from the protocol or an early stop is noted for this measurement. The comparison values apply only to the complete procedure.",
+      "other_setting": "The comparison values apply only to a specific setting, such as a single repetition or a fixed ball weight. Your measurement differs and stays comparable with yourself."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
@@ -1025,7 +1033,8 @@
     "scaleLabel": "Rating scale",
     "orientationPercentile": "Percentile {{percentile}} · orientation only",
     "ruleWithdrawn": "Rule withdrawn",
-    "ruleRecalculated": "Rating recalculated"
+    "ruleRecalculated": "Rating recalculated",
+    "orientationRange": "{{range}} · orientation only"
   },
   "overview": {
     "eyebrow": "Your performance",

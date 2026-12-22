@@ -1090,7 +1090,12 @@
     "targetLineClose": "For “{{level}}” this reference requires {{value}}. The gap to your value is smaller than the displayed precision.",
     "ageRecalculated": "{{metric}}: recalculated with the age on the measurement date ({{age}} years). The stored value is {{value}}.",
     "ageAdded": "{{metric}}: calculated with the age on the measurement date ({{age}} years). No value existed when it was saved.",
-    "ageNoEstimate": "{{metric}}: there is no estimate for the age on the measurement date ({{age}} years). The stored value is {{value}}."
+    "ageNoEstimate": "{{metric}}: there is no estimate for the age on the measurement date ({{age}} years). The stored value is {{value}}.",
+    "percentFromMean": "{{percent}} % against the group mean",
+    "rangeAbove": "above percentile {{percentile}}",
+    "rangeBelow": "below percentile {{percentile}}",
+    "rangeBetween": "between percentile {{from}} and {{to}}",
+    "readByAi": "Values read twice from the source by an AI, not yet checked by a specialist."
   },
   "reminders": {
     "eyebrow": "History",
@@ -1153,7 +1158,7 @@
     "meanSd": "mean {{mean}} ± {{sd}}",
     "bands": "Bands: {{bands}}",
     "anchor": "Anchor {{anchor}}",
-    "percentiles": "P10–P99: {{values}}",
+    "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
     "nUnknown": "n unknown",
     "qualityHint": {
@@ -6413,7 +6418,8 @@
     "confirmed": "Confirmed – you can start.",
     "cameraEstimate": "Camera counting is an estimate and has not been checked against video counting. Check the number after every set.",
     "cameraManual": "Without camera: build your own workout and record it by hand",
-    "noMethod": "measurement method not stated"
+    "noMethod": "measurement method not stated",
+    "compareIf": "Can be compared with: {{groups}} — provided the measurement method and procedure match the source."
   },
   "retest": {
     "title": "Plan a retest",

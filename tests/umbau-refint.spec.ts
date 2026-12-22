@@ -76,7 +76,9 @@ test.describe('Bindung der Referenzbasis', () => {
   test('der Protokollhinweis gleicht dem der Basis und steht an jedem Orientierungseintrag', () => {
     const quelle = new Map(REFERENZBASIS.eintraege.map((e) => [e.gruppe.id, e.verfahren.protokollhinweis]))
     for (const [gruppe, note] of Object.entries(PROTOKOLLHINWEIS)) expect(note.de).toBe(quelle.get(gruppe))
-    const orientierung = BASIS_REFERENCES.filter((e) => e.orientationOnly)
+    // Wer nur orientiert oder nur ein Mittel hergibt, sagt am Vergleich, warum.
+    for (const e of BASIS_REFERENCES.filter((x) => x.orientationOnly || x.method === 'mean')) expect(e.protocolNote, e.id).toBeTruthy()
+    const orientierung = BASIS_REFERENCES.filter((e) => e.orientationOnly && e.testSlug === 'grip_strength')
     expect(orientierung).toHaveLength(34)
     for (const e of orientierung) {
       expect(e.protocolNote?.de, e.id).toMatch(/stehend/)
@@ -321,5 +323,5 @@ test('Ergebnis Griffkraft Erwachsener: Orientierung mit Protokollhinweis, keine 
 
   await expect(page.getByText(/· nur Orientierung$/).first()).toBeVisible()
   await expect(page.getByTestId('orientation-note').first()).toContainText('misst stehend')
-  await expect(page.getByText(/Perzentil steht deshalb nur zur Orientierung/).first()).toBeVisible()
+  await expect(page.getByText(/Vergleich steht deshalb nur zur Orientierung/).first()).toBeVisible()
 })

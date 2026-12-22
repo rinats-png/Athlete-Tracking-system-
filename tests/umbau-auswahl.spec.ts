@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { directionOf } from '../src/data/metricDirection'
-import { compareToReferences, REFERENCES } from '../src/data/references'
+import { compareToEntry, REFERENCES } from '../src/data/references'
 import { lookupCandidate } from '../src/domain/benchmark'
 import { rateResult } from '../src/domain/rating'
 import {
@@ -155,7 +155,7 @@ test('Regelkennungen sind eindeutig', () => {
 test('Perzentile nur im belegten Bereich, nie P0 oder P100', () => {
   for (const entry of REFERENCES.filter((e) => e.method === 'percentiles' || e.method === 'mean_sd')) {
     for (const value of [0.001, 1e6]) {
-      const hit = compareToReferences(entry.testSlug === '*' ? 'cooper_12min' : entry.testSlug, entry.metricKey, value, 'higher_is_better', entry.sex === 'all' ? 'male' : entry.sex, entry.ageMin, entry.disciplineIds?.[0] ?? null).find((c) => c.entry === entry)!
+      const hit = compareToEntry(entry, value, 'higher_is_better')
       if (entry.method === 'percentiles') expect(hit.percentile).toBeNull()
       else {
         expect(hit.percentile!).toBeGreaterThanOrEqual(1)

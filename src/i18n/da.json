@@ -1007,7 +1007,7 @@
       "no_reference": "Der findes ingen robust reference for denne test. Værdien forbliver sammenlignelig med dig selv.",
       "anchor_only": "Kilden angiver kun et enkelt ankerpunkt, ingen fordeling — det viser en afstand, ikke et niveau.",
       "median_only": "Kilden angiver kun gruppens median, ingen spredning — det viser en afstand, ikke et niveau.",
-      "orientation_only": "Kilden måler efter en anden protokol end appen. Dens percentil vises derfor kun til orientering, med en bemærkning om protokollen — den giver ikke et niveau.",
+      "orientation_only": "Kildens protokol eller gruppe passer ikke helt til din måling. Sammenligningen vises derfor kun til orientering, med en bemærkning om forskellen — den giver ikke et niveau.",
       "comparison_locked": "Der findes en publiceret norm for denne test, men dens protokol afviger fra appens — en sammenligning ville ikke være gyldig. Værdien forbliver sammenlignelig med dig selv.",
       "license_pending": "Der findes en publiceret norm for denne gruppe, men brugen er ikke afklaret — den vises ikke. Værdien forbliver sammenlignelig med dig selv.",
       "reference_withdrawn": "Den tidligere sammenligningsværdi for denne test er trukket tilbage: gennemgangen af kilden bekræftede den ikke for denne gruppe. Værdien forbliver sammenlignelig med dig selv.",
@@ -1017,7 +1017,15 @@
       "no_weight_class": "Sammenligningsværdierne gælder for en bestemt vægtklasse. Din profil angiver ikke nogen for denne sportsgren.",
       "no_method": "Sammenligningsværdierne gælder for en bestemt målemetode. Det er ikke noteret, hvordan denne måling blev foretaget.",
       "other_method": "Sammenligningsværdierne gælder for en anden målemetode end din. Værdien forbliver sammenlignelig med dig selv.",
-      "other_group": "Sammenligningsværdierne gælder for et andet præstationsniveau, en anden position eller vægtklasse. Værdien forbliver sammenlignelig med dig selv."
+      "other_group": "Sammenligningsværdierne gælder for et andet præstationsniveau, en anden position eller vægtklasse. Værdien forbliver sammenlignelig med dig selv.",
+      "mean_only": "Kilden tillader kun afstanden til gruppens gennemsnit, ikke en rang — det giver ikke et niveau.",
+      "above_range": "Din præstation ligger over gruppens højeste dokumenterede værdi. Kilden angiver ingen mere præcis rang, derfor er der ikke noget niveau.",
+      "below_range": "Din præstation ligger under gruppens laveste dokumenterede værdi. Kilden angiver ingen mere præcis rang, derfor er der ikke noget niveau.",
+      "range_only": "For denne værdi er kun et område dokumenteret, ikke en nøjagtig rang. Derfor er der ikke noget niveau.",
+      "implausible_value": "En gemt værdi ligger uden for det, denne test kan måle. Den bliver ikke vurderet — kontrollér indtastningen.",
+      "age_open": "For din alder er det ikke afklaret, hvilken aldersklasse i kilden du hører til. Indtil da er der ingen sammenligning. Værdien forbliver sammenlignelig med dig selv.",
+      "protocol_deviation": "Der er noteret en afvigelse fra protokollen eller en afbrydelse for denne måling. Sammenligningsværdierne gælder kun for den fulde udførelse.",
+      "other_setting": "Sammenligningsværdierne gælder kun for en bestemt betingelse, for eksempel en enkelt gentagelse eller en fast boldvægt. Din måling afviger og forbliver sammenlignelig med dig selv."
     },
     "basisPercentile": "fra percentil {{percentile}} mod {{group}}",
     "basisBand": "fra kildens bånd \"{{band}}\", mod {{group}}",
@@ -1025,7 +1033,8 @@
     "scaleLabel": "Skala for indplacering",
     "orientationPercentile": "Percentil {{percentile}} · kun til orientering",
     "ruleWithdrawn": "Reglen er trukket tilbage",
-    "ruleRecalculated": "Vurderingen er beregnet igen"
+    "ruleRecalculated": "Vurderingen er beregnet igen",
+    "orientationRange": "{{range}} · kun til orientering"
   },
   "overview": {
     "eyebrow": "Din præstation",

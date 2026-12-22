@@ -1007,7 +1007,7 @@
       "no_reference": "Voor deze test bestaat geen robuuste referentie. De waarde blijft vergelijkbaar met jezelf.",
       "anchor_only": "De bron noemt slechts één ankerwaarde, geen verdeling — dat toont een afstand, geen niveau.",
       "median_only": "De bron noemt alleen de groepsmediaan, geen spreiding — dat toont een afstand, geen niveau.",
-      "orientation_only": "De bron meet volgens een ander protocol dan de app. Het percentiel staat er daarom alleen ter oriëntatie, met een opmerking over het protocol — een niveau volgt daar niet uit.",
+      "orientation_only": "Het protocol of de groep van de bron past niet precies bij je meting. De vergelijking staat er daarom alleen ter oriëntatie, met een opmerking over het verschil — een niveau volgt daar niet uit.",
       "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
       "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",
       "reference_withdrawn": "De eerdere vergelijkingswaarde voor deze test is ingetrokken: de controle van de bron bevestigde die niet voor deze groep. De waarde blijft vergelijkbaar met jezelf.",
@@ -1017,7 +1017,15 @@
       "no_weight_class": "De vergelijkingswaarden gelden voor een bepaalde gewichtsklasse. In je profiel staat er geen voor deze sport.",
       "no_method": "De vergelijkingswaarden gelden voor een bepaalde meetmethode. Bij deze meting is niet vastgelegd hoe er is gemeten.",
       "other_method": "De vergelijkingswaarden gelden voor een andere meetmethode dan die van jou. De waarde blijft vergelijkbaar met jezelf.",
-      "other_group": "De vergelijkingswaarden gelden voor een ander prestatieniveau, een andere positie of gewichtsklasse. De waarde blijft vergelijkbaar met jezelf."
+      "other_group": "De vergelijkingswaarden gelden voor een ander prestatieniveau, een andere positie of gewichtsklasse. De waarde blijft vergelijkbaar met jezelf.",
+      "mean_only": "De bron laat alleen de afstand tot het groepsgemiddelde toe, geen rang — daar volgt geen niveau uit.",
+      "above_range": "Je prestatie ligt boven de hoogste gedocumenteerde waarde van de groep. Een preciezere rang noemt de bron niet, daarom is er geen niveau.",
+      "below_range": "Je prestatie ligt onder de laagste gedocumenteerde waarde van de groep. Een preciezere rang noemt de bron niet, daarom is er geen niveau.",
+      "range_only": "Voor deze waarde is alleen een bereik gedocumenteerd, geen exacte rang. Daarom is er geen niveau.",
+      "implausible_value": "Een opgeslagen waarde ligt buiten wat deze test kan meten. Hij wordt niet ingedeeld — controleer de invoer.",
+      "age_open": "Voor jouw leeftijd is niet duidelijk tot welke leeftijdsklasse van de bron je hoort. Tot dan is er geen vergelijking. De waarde blijft vergelijkbaar met jezelf.",
+      "protocol_deviation": "Bij deze meting is een afwijking van het protocol of een afbreking genoteerd. De vergelijkingswaarden gelden alleen voor de volledige uitvoering.",
+      "other_setting": "De vergelijkingswaarden gelden alleen voor een bepaalde instelling, zoals één herhaling of een vast balgewicht. Je meting wijkt daarvan af en blijft vergelijkbaar met jezelf."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
@@ -1025,7 +1033,8 @@
     "scaleLabel": "Classificatieschaal",
     "orientationPercentile": "Percentiel {{percentile}} · alleen ter oriëntatie",
     "ruleWithdrawn": "Regel ingetrokken",
-    "ruleRecalculated": "Beoordeling opnieuw berekend"
+    "ruleRecalculated": "Beoordeling opnieuw berekend",
+    "orientationRange": "{{range}} · alleen ter oriëntatie"
   },
   "overview": {
     "eyebrow": "Je prestatie",

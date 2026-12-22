@@ -4541,7 +4541,7 @@
   },
   "Level surface, timer.": {
     "en": "Level surface, timer.",
-    "de": "Ebener Untergrund, Timer."
+    "de": "Ebene Fläche, Timer."
   },
   "Take off shoes.": {
     "en": "Take off shoes.",
@@ -8518,5 +8518,25 @@
   "Load/score.": {
     "en": "Load/score.",
     "de": "Last/Punktzahl."
+  },
+  "Powerlifting without supportive equipment, competition entries: bench press": {
+    "en": "Powerlifting without supportive equipment, competition entries: bench press",
+    "de": "Kraftdreikampf ohne unterstützende Ausrüstung, Wettkampfeinträge: Bankdrücken"
+  },
+  "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted.": {
+    "en": "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted.",
+    "de": "Wettkampfeinträge aus dem Kraftdreikampf, nicht die Bevölkerung; dieselbe Person kann mehrfach vorkommen. Gilt nur für ein wirklich gehobenes Einer-Maximum."
+  },
+  "Powerlifting without supportive equipment, competition entries: deadlift": {
+    "en": "Powerlifting without supportive equipment, competition entries: deadlift",
+    "de": "Kraftdreikampf ohne unterstützende Ausrüstung, Wettkampfeinträge: Kreuzheben"
+  },
+  "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted. The source does not separate conventional and sumo stance.": {
+    "en": "Powerlifting competition entries, not the general population; the same person can appear more than once. Applies only to a one-repetition maximum actually lifted. The source does not separate conventional and sumo stance.",
+    "de": "Wettkampfeinträge aus dem Kraftdreikampf, nicht die Bevölkerung; dieselbe Person kann mehrfach vorkommen. Gilt nur für ein wirklich gehobenes Einer-Maximum. Die Quelle trennt nicht zwischen konventionellem Stand und Sumo."
+  },
+  "Powerlifting without supportive equipment, competition entries: squat": {
+    "en": "Powerlifting without supportive equipment, competition entries: squat",
+    "de": "Kraftdreikampf ohne unterstützende Ausrüstung, Wettkampfeinträge: Kniebeuge"
   }
 }

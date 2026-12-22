@@ -13,7 +13,7 @@ import type { MeasurementMethod } from './protocolV1'
  */
 
 export type ReferenceCohort = 'population' | 'athlete'
-export type ReferenceMethod = 'mean_sd' | 'percentiles' | 'bands' | 'anchor' | 'median'
+export type ReferenceMethod = 'mean_sd' | 'percentiles' | 'bands' | 'anchor' | 'median' | 'mean'
 /**
  * Wen eine Referenz abdeckt (Sprintauftrag §9). Mehrere können nebeneinander
  * gelten. Über die Güte sagen sie nichts — die steht in `ReferenceQuality`.
@@ -71,8 +71,16 @@ export interface ReferenceRequirements {
   weightClass?: string
   /** Messmethoden, unter denen die Werte gelten (Handzeit, Lichtschranke …). */
   methods?: MeasurementMethod[]
-  /** Fassungen der App-Anleitung, für die der Vergleich gilt. */
+  /**
+   * Fassungen der App-Anleitung, für die der Vergleich gilt. Eine an der
+   * Messung vermerkte Abweichung oder ein Abbruch schliesst den Vergleich aus.
+   */
   protocolVersions?: string[]
+  /**
+   * Eingaben, die genau diesen Wert haben müssen: eine einzelne Wiederholung
+   * (`reps: 1`, sonst wäre das 1RM geschätzt) oder das Ballgewicht der Quelle.
+   */
+  values?: Record<string, number>
 }
 
 export interface ReferenceEntry {
@@ -100,7 +108,11 @@ export interface ReferenceEntry {
   ageMin: number
   ageMax: number
   method: ReferenceMethod
-  /** `mean_sd` */
+  /**
+   * `mean_sd`: Modellperzentil aus Mittel und Streuung.
+   * `mean`: die Quelle erlaubt nur den Abstand zum Gruppenmittel. Die Streuung
+   * steht als Angabe dabei, wird aber nicht in einen Rang umgerechnet.
+   */
   mean?: number
   sd?: number
   /**
@@ -121,6 +133,17 @@ export interface ReferenceEntry {
    * belegten Stützstellen, dazwischen interpoliert, ausserhalb kein Perzentil.
    */
   percentileAnchors?: number[]
+  /**
+   * Stützstellen der Quelle, die nach der Prüfung gesperrt sind (Druckfehler).
+   * Ihr Wert steht nirgends. Über eine Sperre hinweg wird nicht interpoliert:
+   * dort nennt der Vergleich nur den Bereich zwischen den Nachbarn.
+   */
+  withheldAnchors?: number[]
+  /**
+   * Raster, auf das der Messwert vor dem Vergleich ABGERUNDET wird. Zählt die
+   * Quelle nur volle Stufen, ist eine halbe Stufe der App noch keine weitere.
+   */
+  valueFloor?: number
   /**
    * `bands`: aufsteigend nach `upTo`; ein Wert gehört zum ersten Band mit
    * `wert <= upTo` (Obergrenze einschliesslich).
@@ -170,8 +193,9 @@ export interface ReferenceEntry {
  * Für die beschriebene Gruppe gibt es eine Quelle, sie darf aber nicht
  * vergleichen: das Protokoll weicht von dem der App ab (`protocol`), die
  * Nutzung ist nicht geklärt (`license`, etwa CC BY-NC) oder der frühere Wert
- * ist nach der Quellenprüfung zurückgezogen (`review`). Die Werte stehen
- * nirgends im Produkt; die Auswahl nennt statt «keine Referenz» den Grund,
+ * ist nach der Quellenprüfung zurückgezogen (`review`). Bei `age` vergleicht
+ * die Norm selbst weiterhin, nur für dieses Alter ist ihre Grenze ungeklärt.
+ * Gesperrte Werte stehen nirgends im Produkt; die Auswahl nennt statt «keine Referenz» den Grund,
  * und der Wert bleibt mit der Person selbst vergleichbar.
  */
 export interface WithheldReference {
@@ -181,7 +205,7 @@ export interface WithheldReference {
   ageMin: number
   ageMax: number
   disciplineIds?: string[]
-  reason: 'protocol' | 'license' | 'review'
+  reason: 'protocol' | 'license' | 'review' | 'age'
   /** Kennung der Fundstelle oder des gesperrten Eintrags in der Referenzbasis. */
   basisId: string
 }
@@ -221,7 +245,7 @@ export interface WithdrawnReference {
   sex: WithheldReference['sex']
   ageMin: number
   ageMax: number
-  reason: WithheldReference['reason']
+  reason: Exclude<WithheldReference['reason'], 'age'>
   /** Die tatsächliche Fundstelle; null, wenn sich keine finden liess. */
   source: { study: string; doi: string | null; url: string | null } | null
   /** Befund der Prüfung. Nur für die Pflege, erscheint nicht in der Oberfläche. */
@@ -240,8 +264,9 @@ export interface WithdrawnReference {
  *   2026-12-22        Auswahl des Kerns (Schema 50)
  *   2026-12-22T07:00  Referenzbasis angebunden, abgelehnte Einträge entfernt
  *   2026-12-22T12:00  Altvergleiche nach der Quellenprüfung zurückgezogen
+ *   2026-12-22T13:00  Kraftdreikampf (van den Hoek et al. 2024)
  */
-export const REFERENCE_VERSION = '2026-12-22T12:00'
+export const REFERENCE_VERSION = '2026-12-22T13:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const
