@@ -40,7 +40,6 @@ test.describe('K-010 Schwimmzeit', () => {
   }
 
   test('Anzeige behält die gemessenen Hundertstel über einer Minute', async ({ page }) => {
-    test.fail(true, 'Mangel K-010-1: ab 60 s rundet formatMeasurement auf ganze Sekunden')
     await open(page, '/tests/swim_100m')
     await page.getByPlaceholder('sek', { exact: true }).fill('67,43')
     await page.getByRole('button', { name: /speichern/i }).first().click()

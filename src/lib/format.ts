@@ -157,7 +157,14 @@ export function formatMeasurement(
         const rounded = Math.round(value * 100) / 100
         return { value: formatNumber(rounded, locale, Number.isInteger(Math.round(rounded * 100) / 10) ? 1 : 2), unit: 's' }
       }
-      return { value: `${value < 0 ? '-' : ''}${formatDuration(Math.abs(value))}`, unit: '' }
+      {
+        // Gemessene Hundertstel bleiben auch über einer Minute («1:07,43»).
+        const hundredths = Math.round(Math.abs(value) * 100)
+        const fraction = hundredths % 100
+        const whole = formatDuration(fraction ? (hundredths - fraction) / 100 : Math.abs(value))
+        const separator = formatNumber(0.5, locale, 1).charAt(1)
+        return { value: `${value < 0 ? '-' : ''}${whole}${fraction ? `${separator}${String(fraction).padStart(2, '0')}` : ''}`, unit: '' }
+      }
     case 'kg':
       return units === 'imperial'
         ? { value: formatNumber(value / KG_PER_LB, locale, 1), unit: 'lb' }
