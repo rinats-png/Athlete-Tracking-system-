@@ -202,6 +202,14 @@ async function start(page: Page, locale = 'de', theme = 'dark') {
 
 async function open(page: Page, path: string) {
   await page.goto(path, { waitUntil: 'domcontentloaded' })
+  await unfold(page)
+}
+
+/** Die Angaben liegen in der Aufklappkarte: mit einem echten Tipp öffnen. */
+async function unfold(page: Page) {
+  const guide = page.getByTestId('test-guide')
+  await guide.waitFor({ timeout: 10_000 })
+  if ((await guide.getAttribute('open')) == null) await guide.locator('> summary').click()
   await page.getByTestId('preparation').waitFor({ timeout: 10_000 })
 }
 
@@ -316,7 +324,6 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 test('Mangel A08-13: Durchführungsseite des Beep-Tests passt in 320 px', async ({ page }) => {
-  test.fail(true, 'Mangel A08-13: /tests/beep_test_20m läuft bei 320 px um 63 px über')
   await page.setViewportSize({ width: 320, height: 720 })
   await start(page, 'de', 'light')
   await open(page, '/tests/beep_test_20m')
@@ -346,7 +353,7 @@ test('ohne Netz: Vorbereitung bleibt nach dem Neuladen lesbar', async ({ page, c
   await open(page, '/tests/special_wrestling_fitness_test/details')
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
   await page.reload()
-  await page.getByTestId('preparation').waitFor()
+  await unfold(page)
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByTestId('preparation').locator('[data-field="instructions"] dd'))

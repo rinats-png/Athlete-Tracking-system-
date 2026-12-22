@@ -1019,7 +1019,6 @@ test('Diagnostik-Tor und neue Diagnostik: Text erreicht 4.5:1', async ({ page })
 })
 
 test('Zielgrösse der Sportarten-Verweise in den Testdetails (WCAG 2.5.8)', async ({ page }) => {
-  test.fail(true, 'Mangel A14-10: Verweise 19,5 px hoch ohne Abstand')
   await openStore(page, athlet().store)
   await lade(page, '/tests/grip_strength/details')
   const f: Fund[] = []

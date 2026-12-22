@@ -53,8 +53,15 @@ test.describe('Diagnostik', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Kraft' })).toBeVisible()
     const card = page.locator('article').first()
     await expect(card.getByText('Offen')).toBeVisible()
-    await expect(card.getByText('Letztes Ergebnis')).toBeVisible()
+    // Ohne Messung keine leere Ergebniszeile: «Offen» sagt es schon.
+    await expect(card.getByText('Letztes Ergebnis')).toHaveCount(0)
     await expect(card.getByRole('link', { name: 'Test starten' })).toBeVisible()
+  })
+
+  test('eine gemessene Testkarte nennt das letzte Ergebnis', async ({ page }) => {
+    await openDemo(page)
+    await page.goto('/diagnostik/bereich/strength', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('article').filter({ hasNotText: 'Offen' }).first().getByText('Letztes Ergebnis')).toBeVisible()
   })
 
   test('die Sportseite führt Stand, empfohlene Tests, Filter und Batterien', async ({ page }) => {
