@@ -59,10 +59,10 @@ test('Ohne Alter keine Altersklasse 30–39', () => {
 /** [Test, Kennzahl, Geschlecht, Alter von, bis, Sport, Obergrenzen, Messauflösung] */
 const TABLES: [string, string, 'male' | 'female' | 'all', number, number, string | null, number[], number][] = [
   // SJFT-Metaanalyse (Sterkowicz-Przybycień, Fukuda & Franchini 2019), Grenzen laut Zweitlesung.
-  ['special_judo_fitness_test', 'sjft_index', 'male', 18, 20, 'judo', [11.04, 12.23, 14.73, 15.92], 0.01],
-  ['special_judo_fitness_test', 'totalThrows', 'male', 18, 20, 'judo', [20, 22, 26, 28], 1],
-  ['special_judo_fitness_test', 'sjft_index', 'male', 21, 120, 'judo', [10.47, 11.68, 14.22, 15.43], 0.01],
-  ['special_judo_fitness_test', 'totalThrows', 'male', 21, 120, 'judo', [21, 23, 27, 29], 1],
+  ['special_judo_fitness_test', 'sjft_index', 'male', 18, 21, 'judo', [11.04, 12.23, 14.73, 15.92], 0.01],
+  ['special_judo_fitness_test', 'totalThrows', 'male', 18, 21, 'judo', [20, 22, 26, 28], 1],
+  ['special_judo_fitness_test', 'sjft_index', 'male', 22, 120, 'judo', [10.47, 11.68, 14.22, 15.43], 0.01],
+  ['special_judo_fitness_test', 'totalThrows', 'male', 22, 120, 'judo', [21, 23, 27, 29], 1],
 ]
 
 test('Es gibt genau diese 4 Bandtabellen', () => {
