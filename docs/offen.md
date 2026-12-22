@@ -7,16 +7,33 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
-## Stand 22.12. — Audit Training (Zweig `cloud/p1-training`)
+## Stand 22.12., 16:35 — Nachsteuerung und neue Fehler im Abgleich
 
-T1–T11 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `tests/trainingAudit.spec.ts`.
+Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/sprint/SITZUNGEN.md`.
 
 | Was | Wartet auf |
 |---|---|
-| Bibliothekspläne lassen sich nicht exportieren, als Vorlage speichern oder zuweisen (abgelehnt mit Begründung): die Plandatei kennt weder Konditionsteile noch Zeit/Strecke, Pause und RPE. Dateiformat erweitern? | Betreiber |
-| Früher aus Bibliotheksplänen gespeicherte Vorlagen und offene Zuweisungen bleiben verfälscht (neu anlegen bzw. zurückziehen) | Betreiber |
+| 15 neue Fehler im Abgleich (F1–F4 in der Browserprüfung, Nr. 1–11 in `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`), davon 1 kritisch: Löschen während eines laufenden Abgleichs; Szenario 21 (Kontowechsel) rot | Entwicklung (läuft), danach neue unabhängige Prüfung und voller Echtlauf |
+| Versuchstabelle überschreibt bei zusammengesetzten Tests ein Pflichtfeld (P0) | Entwicklung (läuft) |
+| Rolle «Beides»: Trennung vom Teambestand und Pro-Funktionen im Trainertarif entschieden, noch nicht gebaut; rechtliche Prüfung bleibt nötig | Sitzung Supabase |
+| Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
+| Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
+
+## Stand 22.12. — Audit Training (Zweig `cloud/p1-training`)
+## Stand 22.12. — Audit Training (Zweige `cloud/p1-training`, `cloud/p1-plandatei`)
+
+T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `tests/trainingAudit.spec.ts`. Die Plandatei hat eine zweite Fassung (`docs/training-engine.md`, «Plan als Datei»): Bibliothekspläne gehen wieder ohne Verlust in Datei, Vorlage und Zuweisung (`tests/planFileV2.spec.ts`), ohne Datenbankmigration.
+
+| Was | Wartet auf |
+|---|---|
+| Bibliothekspläne lassen sich nicht exportieren, als Vorlage speichern oder zuweisen (abgelehnt mit Begründung): die Plandatei kennt weder Konditionsteile noch Zeit/Strecke, Pause und RPE. Dateiformat erweitern? | Entwicklung (läuft) |
+| Früher aus Bibliotheksplänen gespeicherte Vorlagen und offene Zuweisungen bleiben verfälscht (neu anlegen bzw. zurückziehen) | Entwurf (Sitzung Training, läuft) |
+| Ausgelieferte ältere Apps lehnen Dateien der Fassung 2 erkennbar ab: Trainer und Athlet brauchen für Bibliothekspläne die neue Fassung | Auslieferung |
+| Weicht der Bibliotheksstand ab oder ist er nicht nachprüfbar, gilt ein Bibliotheksplan als «ungeprüft» (scharfe Fassung: abgelehnt) | Betreiber (zur Kenntnis) |
+| Vor der Sperre aus Bibliotheksplänen gespeicherte Vorlagen und offene Zuweisungen bleiben verfälscht (neu anlegen bzw. zurückziehen) | Betreiber |
 | Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
-| T12 (zweites «Rückgängig»), T13 (freie Ausdauer als «Kraft») und die Lücken F1–F5 aus dem Audit | Entwicklung |
+| Startpaket schon auf `cloud/integration` über der Grenze (1502 von 1500 KB); `tests/loading.spec.ts` trifft das Hauptpaket nur zufällig; die zwei Diagrammfälle dort sind auf der Basis rot | Entwicklung |
+| Lücken F1–F5 aus dem Audit | Entwicklung |
 
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 
@@ -27,7 +44,7 @@ T1–T11 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 | «Besser/schlechter»-Regel hält ihr 95-%-Band nicht (`docs/forschung/dossiers/B06-messfehler.md`); neue Schwellen sind eine Betreiberentscheidung | Entwicklung, dann Betreiber |
 | `npm audit`: Zweig `sp-a11y` senkt auf 4 mittlere Befunde (wird eingefügt) | Entwicklung (läuft) |
 | 12 Entscheidungen in `docs/sprint/ENTSCHEIDUNGEN-OFFEN.md` | Betreiber |
-| Zeitpläne (Berichte, Monatslauf) sind angelegt, aber noch nie ausgelöst worden | erster Lauf |
+| Zeitpläne: Bericht 16:00 ausgelöst; täglicher Plan und Monatslauf (erstmals 03.01.) noch nicht | erster Lauf |
 ## Stand 22.12. — Gruppen und grosse Teams (AP-12, AP-18)
 
 Gebaut, nicht unabhängig abgenommen: Suche und Sportartfilter in den Trainerlisten, Blättern, Gruppenbericht je Sportart, richtiger Testtag bei zwei Terminen am selben Datum. Prüffälle `tests/gruppen-ui.spec.ts`. Offen:
@@ -77,6 +94,8 @@ Die eindeutigen Fälle sind berichtigt, die übrigen gelistet in [sprint/PROTOKO
 | Was | Wartet auf |
 |---|---|
 | Versuchstabelle überschreibt bei zusammengesetzten Tests (RSA, 3/5/10RM, Kraftausdauer 4×30 s u. a.) das erste Pflichtfeld | Entscheidung, dann eigener Auftrag |
+| Squat Jump (2 und 3 s), Griffkraft (sitzend/stehend), Schlagkraft nach Schlagart, Ausfallschritt-Zeit: als getrennte Varianten entschieden (22.12., 16:00) | Entwicklung (Sitzung Referenzen, läuft) |
+| Versuchstabelle behoben; früher mit Tabelle gespeicherte Ergebnisse der 14 Tests können ein falsches Feld tragen. Hinweis am Ergebnis in der App? | Nutzer |
 | Squat Jump (2 oder 3 s), Griffkraft (Pause, Dauer, Stellung), Ausfallschritt-Zeit, Schlagkraft ohne Schlagart | Fachentscheidung, neue Protokollfassung |
 
 ## Stand 22.12. — Speicher der Videoanalyse
@@ -86,7 +105,6 @@ Behoben: die WebGL-Nummern der Erkennung werden wiederverwendet (`docs/r12/perfo
 | Was | Wartet auf |
 |---|---|
 | Schon geladene Geräte behalten das alte Ladeskript im Zwischenspeicher «pose» (B2) | Entscheidung Koordinator |
-| Vermerk «geändert» zu MediaPipe auch in `public/third-party-notices.txt` (steht bisher nur in der geänderten Datei) | Freigabe (Rechtstext) |
 
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 
@@ -100,7 +118,7 @@ Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2
 
 ## Stand 22.12. — Altvergleiche zurückgezogen (Umbau, Sprint sperren)
 
-31 Vergleichswerte sind nach der Quellenprüfung deaktiviert (`src/data/referencesWithdrawn.ts`, Tabelle in `docs/referenzlizenzen.md`); es gibt derzeit keinen Fremdvergleich für VO2max, Cooper, Klimmzug, Sprünge, Sprint 10 m, CSS, MAP, Griffausdauer und AFT. Der Vergleich mit sich selbst läuft weiter. Offen:
+31 Vergleichswerte sind nach der Quellenprüfung deaktiviert (`src/data/referencesWithdrawn.ts`, Tabelle in `docs/referenzlizenzen.md`); es gibt derzeit keinen Fremdvergleich für Cooper, Klimmzug, Squat Jump, Sprint 10 m, CSS, MAP, Griffausdauer und AFT (gemessene VO2max, Counter Movement Jump und Standweitsprung haben neue Quellen, siehe unten). Der Vergleich mit sich selbst läuft weiter. Offen:
 
 - Folge für Erwachsene: ohne geprüfte Referenz bleiben Profilachsen «ohne Referenz», die Gruppen-Heatmap zeigt dort kein Muster und der berechnete Plan findet dort keine offene Lücke (bei Erwachsenen im BJJ entsteht so kein Block). Fachliche Entscheidung, ob der Plan dann auf Eigenwerte ausweichen soll.
 - Korrigierbare Werte zweitlesen und nach Alter, Geschlecht und Gruppe über die Referenzbasis anbinden (AFT-Tabelle des Heeres, Gough 2025, Cooper).
@@ -125,9 +143,21 @@ Nachgebessert nach der unabhängigen Gegenprüfung (Einwilligung im Team, Wechse
 | Fehlt der gemeinsame Stand beim Verlassen eines Teams, zählt als ungesendet nur, was nach dem letzten Abgleich entstand; Einträge ohne Zeitstempel und ältere, nie übertragene Änderungen gelten dann als Teambestand und bleiben nicht zurück | Betreiber, falls anders gewünscht |
 | Widerruft ein Trainer im Team, behält sein Gerät die bis dahin erhaltenen gesundheitsnahen Angaben (`docs/datenschutz-art9-abgleich.md`, Grenzen) | Betreiber (rechtliche Bewertung) |
 
+## Stand 22.12. — Neue Vergleiche aus Forschungsdossiers (Zweig `cloud/p1-referenzeinbau`)
+
+Fremdvergleich jetzt bei **9 von 160 Tests** (vorher 2): neu Kniebeuge, Bankdrücken, Kreuzheben, gemessene VO2max, Yo-Yo IR1, Counter Movement Jump, Standweitsprung. Protokollabgleich, Auslassungen und Gründe: `docs/forschung/EINBAU.md`. Alle Werte: zwei oder drei KI-Lesungen, **keine menschliche Fachprüfung**. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Beep-Test, Medizinballwurf, Weitsprung Fussball, Fran und Grace einbauen | Sitzung «Referenzen»; Anleitung und Fallen in `docs/forschung/EINBAU.md`, Abschnitt «Übergabe» |
+| Prüffälle mit Seitenaufruf gegen einen neuen Prüfbau (`referenzeinbau`, `referenzmodell`, `umbau-sperren`, `referenceGaps`): seit der Zusammenführung vor der VO2max nicht gelaufen. Fachlogik, Bewertungsengine, Typen und Sprachen sind geprüft | freie Maschine |
+| Menschliche Fachprüfung der übernommenen Werte | Fachperson |
+| SJFT: untere Altersgrenze 18 der Junioren ist eine Annahme der App | Entscheidung, falls Jüngere verglichen werden sollen |
+| SJFT: unrealistisch kleine Indizes innerhalb der Feldgrenzen bekommen eine Stufe | belegte Untergrenze |
+
 ## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
 
-Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft bis 19, Stufe), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–20 und 21+, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
+Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft bis 19, Stufe), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–21 und ab 22, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
 
 | Was | Wartet auf |
 |---|---|

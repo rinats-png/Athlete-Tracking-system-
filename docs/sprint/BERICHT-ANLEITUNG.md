@@ -14,3 +14,9 @@ E Technische Qualität (inkl. aller Synchronisationsfälle) · F Produkt und Des
 H Prognose (optimistisch/realistisch/pessimistisch) · I Betreiberentscheidungen mit Empfehlung.
 
 Nichts als funktionsfähig melden, was nur geplant ist. Unbekanntes als unbekannt führen.
+
+Ab 22.12., 19:00 zusätzlich (Nachsteuerung Ziffer 11): tatsächlich aktive Cloud-Umgebungen (`list_sessions` mit `children`),
+produktive Agentenzahl und Last je Umgebung (von den Sitzungen gemeldet, sonst «unbekannt»), behobene und verbleibende
+Synchronisationsfehler (Ausgang: 15), Zahl unabhängig abgenommener Pakete, Fortschritt der zweiten Recherchewelle je Gruppe und
+Status, zusätzliche Testvarianten, tatsächlich nutzbare Fremdvergleiche, Fortschritt der Designumsetzung (Ansichten x von y),
+neue Fertigstellungstermine. Getroffene Entscheidungen nicht erneut vorlegen.

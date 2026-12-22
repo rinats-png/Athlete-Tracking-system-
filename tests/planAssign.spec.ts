@@ -4,6 +4,9 @@ import { openDemo, profileEntry } from './helpers'
 import { assignedSessionId, exportPlan, importPlan } from '../src/domain/planFile'
 import { createOwnBlock, addOwnSession } from '../src/domain/trainingBlock'
 import { isMinor } from '../src/domain/minor'
+import { materializePlan } from '../src/domain/library'
+import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
+import type { StoredTrainingBlock } from '../src/lib/store/localStore'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 
 /** Trainingsbereich Etappe 10: Pläne vom Trainer zuweisen. */
@@ -100,13 +103,14 @@ async function signedIn(page: Page, handlers: { offers?: unknown[]; links?: unkn
 
 const offerRow = (over = {}) => ({ id: AID, athlete_id: 'ath-1', name: 'Vom Trainer', status: 'offered', share_done: false, share_results: false, share_hr: false, created_at: '2026-10-05T08:00:00Z', payload: PAYLOAD, ...over })
 
+const noBlock = (page: Page) =>
+  page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+    d.athletes[0].trainingBlocks = []
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  })
+
 test.describe('Zuweisung: Athlet', () => {
-  const noBlock = (page: Page) =>
-    page.evaluate(() => {
-      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
-      d.athletes[0].trainingBlocks = []
-      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
-    })
 
   test('Angebot: alle Freigaben aus, Puls und Dauer nur mit «erledigt»; Annehmen legt den Block mit Zuweisung an und meldet die Wahl', async ({ page }) => {
     const calls = await signedIn(page, { offers: [offerRow()] })
@@ -209,22 +213,45 @@ test.describe('Zuweisung: Trainer', () => {
     expect(JSON.stringify(body.p_payload)).not.toContain('evidenceStrength')
   })
 
-  test('Verlustbehaftet wird nicht gesendet: Zeit- und Pausenvorgaben sperren das Zuweisen mit Begründung', async ({ page }) => {
-    const calls = await signedIn(page, { links: [{ athlete_id: 'ath-1', athletes: { first_name: 'Liam', last_name: 'K', user_id: 'u1' } }] })
+  test('Bibliotheksplan zuweisen und annehmen: Konditionsteile, Pausen und RPE kommen an', async ({ page }) => {
+    const dir = new URL('../src/data/library/', import.meta.url)
+    const read = <T,>(f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as T
+    const index = read<ProgramIndex>('programIndex.json')
+    const plan = index.plans.find((p) => p.plan_id === 'PLN_HYROX_PERF_12W')!
+    const block = materializePlan(plan, read<PlanWeek[]>(`plans/${plan.plan_id}.json`), index, read<LibraryExercise[]>('exerciseRegistry.json'), { id: 'x', startDay: '2026-10-05', now: '2026-10-05T08:00:00.000Z', disciplineId: null })
+    const vorgaben = (b: StoredTrainingBlock) => b.sessions.map((s) => ({ day: s.day, week: s.weekFrom, kind: s.kind, title: s.title, note: s.note, ruleId: s.ruleId, minutes: s.plannedDurationMin, blocks: s.blocks }))
+    const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks as StoredTrainingBlock[])
+
+    const handlers: { links: unknown[]; offers: unknown[] } = { links: [{ athlete_id: 'ath-1', athletes: { first_name: 'Liam', last_name: 'K', user_id: 'u1' } }], offers: [] }
+    const calls = await signedIn(page, handlers)
     await openDemo(page)
-    await page.evaluate(() => {
+    await page.evaluate((b) => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
-      const now = new Date().toISOString()
-      d.athletes[0].trainingBlocks = [{ id: 'x', name: 'Mein Plan', family: null, disciplineId: null, phase: 'BUILD', startDay: '2026-10-05', weeks: 4, retestMetrics: [], templateId: null, assignmentId: null, eventDay: null, completions: [], status: 'active', createdAt: now, updatedAt: now,
-        sessions: [{ id: 's', day: 1, weekFrom: 1, weekTo: null, kind: 'own', title: 'Beine', note: '', ruleId: null, ruleVersion: null, primaryIntent: 'MAX_STRENGTH', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: 60, highIntensity: false, blocks: [{ type: 'library_exercise', exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', sets: 3, reps: '20 m', intensity: '', restS: 120, rpe: null, ruleId: null, note: '', intent: 'MAX_STRENGTH', role: 'primary' }], retestMetric: '', coachModified: false, coachModificationReason: null, removed: false }] }]
+      d.athletes[0].trainingBlocks = [b]
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
-    })
+    }, block as unknown)
     await page.goto('/plan/zuweisen', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('assign-athlete-ath-1').click()
     await page.getByTestId('assign-consent').check()
-    await expect(page.getByTestId('assign-loss')).toContainText('Pausen')
-    await expect(page.getByTestId('assign-send')).toBeDisabled()
-    expect(calls.filter((c) => c.url.includes('/rpc/offer_plan_assignment'))).toHaveLength(0)
+    await expect(page.getByTestId('assign-loss')).toHaveCount(0)
+    await page.getByTestId('assign-send').click()
+    await expect(page.getByTestId('assign-sent')).toBeVisible()
+    const payload = JSON.parse(calls.find((c) => c.url.includes('/rpc/offer_plan_assignment'))!.body!).p_payload
+    expect(payload).toMatchObject({ format: 'kydon-plan', version: 2, library: { planId: plan.plan_id, version: plan.version } })
+    expect(JSON.stringify(payload)).not.toContain('evidence')
+
+    handlers.offers = [offerRow({ payload })]
+    await noBlock(page)
+    await page.goto('/plan', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId(`offer-open-${AID}`).click()
+    // Regel 11: vor der Annahme steht da, dass der Plan fachlich ungeprüft ist.
+    await expect(page.getByTestId('offer-unreviewed')).toBeVisible()
+    await page.getByTestId(`offer-accept-${AID}`).click()
+    await expect(page.getByTestId(`offer-${AID}`)).toHaveCount(0)
+    const [back] = await stored()
+    expect(back).toMatchObject({ assignmentId: AID, libraryPlanId: plan.plan_id, libraryVersion: plan.version })
+    expect(vorgaben(back)).toEqual(vorgaben(block))
+    expect(back.sessions.map((s) => s.id)).toEqual(block.sessions.map((_, i) => `11111111-${i}`))
   })
 
   test('Zuweisungen mit Status und offenen Freigaben; Fortschritt nur, wenn «erledigt» freigegeben ist', async ({ page }) => {
