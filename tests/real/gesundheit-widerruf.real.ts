@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { decryptJson, deriveKey } from '../../src/lib/health/crypto'
 import { abgleichen, anmelden, type Geraet } from './geraet'
-import { bestandSetzen, haltestelle } from './handgriffe'
-import { befund, befunde, gesundheit, laborErlaubt, laborWiderrufen, lebende, neu, neuesGeraet, offen, schichtAbgleichen, schichtAnstossen, schluesselAnlegen, schreibt, zeilen, zweiGeraete, einGeraet } from './schicht'
-import { anfrage, API, ausfuehren, festhalten, konto, sql } from './stack'
+import { haltestelle } from './handgriffe'
+import { befund, befunde, gesundheit, laborErlaubt, laborWiderrufen, lebende, neu, neuesGeraet, offen, schichtAbgleichen, schichtAnstossen, schreibt, trainerMitSchluessel, verknuepfen, zeilen, zweiGeraete, einGeraet } from './schicht'
+import { API, festhalten, sql } from './stack'
 
 /**
  * Die Funde W1, W2, W4 und W7 der Fremdprüfung (docs/sprint/FREMDPRUEFUNG-P0.md)
@@ -114,25 +114,9 @@ test('W4 neue Phrase auf Gerät 1, während Gerät 2 abgleicht: mit dem alten Sc
 })
 
 test('W7 Laborwerte sind für einen Trainer freigegeben und werden widerrufen: der Trainer kann sie nicht mehr lesen', async ({ browser }) => {
-  const trainer = await konto('w7-tr', 'coach')
-  const t = await neu(browser, 'Trainer')
-  await anmelden(t, trainer)
-  await bestandSetzen(t, { profile: { birthDate: '1985-05-01' } })
-  await schluesselAnlegen(t)
-  const beimTrainer = async () => {
-    t.netz = true
-    await t.page.goto('/freigaben', { waitUntil: 'domcontentloaded' })
-    await expect(t.page.getByTestId('shared-empty').or(t.page.getByTestId('shared-lab'))).toBeVisible({ timeout: 20_000 })
-    return (await t.page.getByTestId('shared-lab').count()) ? (await t.page.getByTestId('shared-lab').innerText()).includes('48') : false
-  }
-  expect(await beimTrainer(), 'Ausgangslage: nichts freigegeben').toBe(false)
-
+  const { trainer, liest: beimTrainer } = await trainerMitSchluessel(browser, 'w7-tr')
   const { k, eins, phrase } = await einGeraet(browser, 'w7')
-  const aid = sql<{ id: string }>(`select id from public.athletes where user_id = '${k.id}'`)[0].id
-  // Die Einladung legt im Betrieb der Server an; anfragen und zustimmen laufen über die Konten.
-  ausfuehren(`insert into public.athlete_invitations (athlete_id, coach_id, email, token_hash) values ('${aid}', '${trainer.id}', 'x@pruef.test', 'pruef-${aid}')`)
-  expect((await anfrage(trainer.token, 'POST', '/rest/v1/coach_athlete_links', { coach_id: trainer.id, athlete_id: aid, status: 'pending', can_edit: false })).status).toBe(201)
-  await anfrage(k.token, 'PATCH', `/rest/v1/coach_athlete_links?coach_id=eq.${trainer.id}&athlete_id=eq.${aid}`, { status: 'active' })
+  await verknuepfen(trainer, k)
 
   eins.netz = true
   await gesundheit(eins)

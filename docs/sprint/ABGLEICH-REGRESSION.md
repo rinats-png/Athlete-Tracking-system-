@@ -51,6 +51,21 @@ G12 (Widerruf ohne Netz, ab- und angemeldet), G13 (1103 Zeilen), G14 und G14b (a
   sich ihren Eintrag über die Stelle in einer zweiten, anders sortierten Liste).
 - Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab (`auth.ts`, `signOut()` ohne `scope`); nichts geht verloren.
 
+**Stand `92a348e4`, Tor für ausgehende Schreibaufrufe** (mit den Migrationen `consent_cleared` und `20261222140000`), je 2 Läufe grün:
+
+- FP1 mit und ohne eigenes Abo, FP2 (der Widerruf erreicht A nach der Rückkehr, B bleibt unberührt), Z1 bis Z4 (1 Lauf).
+- F1 altes Fenster von A, angemeldet ist B: Freigabe und neue Phrase treffen niemanden. F2 Teambeitritt ebenso. F3 (FP11) der Plan
+  bleibt angeboten und liegt als Sicherung da. F4 B sieht die Laborwerte von A nicht, sie bleiben auf Gerät und Server unverändert.
+- Gegenprobe N1 bis N3 im eigenen Konto, gleich nach dem Anmelden und mit abgelaufenem Anmeldeschlüssel: Freigabe, Entzug, neue Phrase,
+  Planannahme, Kalender-Abo, KI-Widerruf, Rolle und Teambeitritt gehen durch.
+- Kontrolle: F1, F2 und F3 sind an `686e7b45` rot (Freigabe bei B, Zeilen von B gelöscht, B im Team, Plan angenommen).
+- Grenze: Die Rolle lässt sich im alten Fenster nicht bedienen, der Schalter ist dort nicht mehr da. Über die Oberfläche ist
+  dieser Weg also nicht prüfbar; das Tor dafür belegt nur `tests/ausgehend.spec.ts`.
+
+**`686e7b45` mit der Migration `20261222140000`** (zweimal eingespielt, RLS und vier Richtlinien unverändert): G1 bis G8, G10 bis G14b je 2 Läufe
+grün, G9 und G15 je 2 Läufe rot; ohne sie dasselbe Bild. **`f429ba7b` ohne die Spalte `cleared_withdrawal`:** Bruchfälle 44 grün, 2 übersprungen;
+Regression 50 grün, Nr. 4 «Widerruf des Inhabers» 2 mal rot wie erwartet; 01 bis 22 78 von 78 grün.
+
 **Funde der Fremdprüfung an `686e7b45` am echten Stack nachgestellt** (`gesundheit-widerruf`, je 1 Lauf, ohne die Migration `20261222140000`):
 
 - **W1 rot:** Neue Zusage und neuer Befund auf einem neuen Gerät gehen verloren, wenn Gerät 1 danach nur den Trainingsumsatz ändert.

@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test'
 import { abgleichen, aktiver, anmelden, geraet, messen, type Geraet } from './geraet'
 import { bestandSetzen } from './handgriffe'
-import { konto, sql, type Konto } from './stack'
+import { anfrage, ausfuehren, konto, sql, type Konto } from './stack'
 
 /** Handgriffe an der verschlüsselten Gesundheitsschicht, für `gesundheit.real.ts` und `gesundheit-angriffe.real.ts`. */
 
@@ -124,4 +124,33 @@ export async function zweiGeraete(browser: Parameters<typeof geraet>[0], nr: str
   await schichtAbgleichen(zwei, phrase)
   expect(await befunde(zwei), 'Ausgangslage: Gerät 2 hat beide').toEqual([48, 52])
   return { k, eins, zwei, phrase }
+}
+
+/** Ein Trainer mit eigener Phrase und Schlüsselpaar; `liest` sagt, ob bei ihm ein Befund mit 48 offen steht. */
+export async function trainerMitSchluessel(browser: Parameters<typeof geraet>[0], nr: string) {
+  const trainer = await konto(nr, 'coach')
+  const t = await neu(browser, 'Trainer')
+  await anmelden(t, trainer)
+  await bestandSetzen(t, { profile: { birthDate: '1985-05-01' } })
+  await schluesselAnlegen(t)
+  const liest = async () => {
+    t.netz = true
+    await t.page.goto('/freigaben', { waitUntil: 'domcontentloaded' })
+    await expect(t.page.getByTestId('shared-empty').or(t.page.getByTestId('shared-lab'))).toBeVisible({ timeout: 20_000 })
+    return (await t.page.getByTestId('shared-lab').count()) ? (await t.page.getByTestId('shared-lab').innerText()).includes('48') : false
+  }
+  // Das Schlüsselpaar entsteht beim ersten Öffnen.
+  expect(await liest(), 'Ausgangslage: nichts freigegeben').toBe(false)
+  return { trainer, t, liest }
+}
+
+/** Trainer und Athlet aktiv verknüpfen; gibt die Kennung des Athleten auf dem Server zurück. */
+export async function verknuepfen(trainer: Konto, k: Konto): Promise<string> {
+  const aid = sql<{ id: string }>(`select id from public.athletes where user_id = '${k.id}'`)[0].id
+  // Die Einladung legt im Betrieb der Server an; anfragen und zustimmen laufen über die Konten.
+  ausfuehren(`insert into public.athlete_invitations (athlete_id, coach_id, email, token_hash) values ('${aid}', '${trainer.id}', 'x@pruef.test', 'pruef-${aid}')`)
+  expect((await anfrage(trainer.token, 'POST', '/rest/v1/coach_athlete_links', { coach_id: trainer.id, athlete_id: aid, status: 'pending', can_edit: false })).status).toBe(201)
+  await anfrage(k.token, 'PATCH', `/rest/v1/coach_athlete_links?coach_id=eq.${trainer.id}&athlete_id=eq.${aid}`, { status: 'active' })
+  expect(sql(`select 1 from public.coach_athlete_links where coach_id = '${trainer.id}' and athlete_id = '${aid}' and status = 'active'`).length, 'Ausgangslage: verknüpft').toBe(1)
+  return aid
 }
