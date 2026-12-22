@@ -12,6 +12,7 @@ import { isModelPercentile } from '@/domain/referenceSelection'
 import { percentileLabel } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
+import { PersonalComparisonBlock } from '@/features/shared/PersonalComparison'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -203,8 +204,9 @@ export function ResultScreen() {
           <ChangeBlock
             result={result}
             change={change}
-            missing={missingForError(data.results, result.testSlug, result.context?.equipment ?? null)}
+            missing={missingForError(data.results, result.testSlug, undefined, result)}
           />
+          <PersonalComparisonBlock results={data.results} result={result} noNorm={!primary} previousId={change.previous?.id} className="border-t border-line px-4 py-3" />
         </Panel>
 
         <MeaningPanel result={result} rating={rating} />
@@ -585,7 +587,7 @@ function ChangeBlock({ result, change, missing }: { result: StoredResult; change
     return (
       <div className="border-t border-line px-4 py-3">
         <span className="label-tag">{t('change.title')}</span>
-        <p className="mt-1 text-[13px] text-ink-secondary">{t('change.first')}</p>
+        <p className="mt-1 text-[13px] text-ink-secondary">{change.otherProtocol > 0 ? t('change.firstProtocol', { count: change.otherProtocol }) : t('change.first')}</p>
       </div>
     )
   }
@@ -607,7 +609,8 @@ function ChangeBlock({ result, change, missing }: { result: StoredResult; change
       : change.verdict === 'unknown_error'
         ? 'result.errorUnknown'
         : 'result.realChange'
-  const signed = `${formatSigned(percent, locale, 1)} %`
+  // Nach einer Vormessung von null gibt es keine Prozentangabe; die Differenz steht darunter.
+  const signed = change.changePercent == null ? '—' : `${formatSigned(percent, locale, 1)} %`
   const tone =
     change.verdict === 'better'
       ? 'text-good'

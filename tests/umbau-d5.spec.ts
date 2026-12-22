@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { compareAssessments, performanceBalance, testTrend } from '../src/domain/analytics'
 import { answer } from '../src/domain/askKydon'
 import { changeReport, comparableResults, MIN_POINTS_FOR_ERROR, missingForError, typicalErrorPercent } from '../src/domain/change'
@@ -6,12 +6,16 @@ import { flagsFor } from '../src/domain/flags'
 import { personalBests } from '../src/domain/historyQuery'
 import { performanceScore } from '../src/domain/performanceScore'
 import { CONDITION_FIELDS, sameProtocol } from '../src/domain/protocolMatch'
+import { athleteToday } from '../src/domain/performanceView'
+import { personalComparison } from '../src/domain/personalComparison'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import { yearReview } from '../src/domain/yearReview'
 import { getTest } from '../src/data/testCatalog'
 import { deltaPercent, isPersonalBest, radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { emptyData } from '../src/lib/store/schema'
 import type { AxisBasis, RadarAxis } from '../src/types/domain'
+import { resetState } from './helpers'
 
 /** Umbau D5/D6: gemeinsame Vergleichsgrundlage, gleiches Protokoll, Referenzstand, persönlicher Vergleich. Fiktive Daten. */
 
@@ -125,5 +129,82 @@ test.describe('Verlauf nur bei gleichem Protokoll', () => {
   test('von einer Vormessung mit Wert 0 aus gibt es keine Prozentangabe, aber eine Vormessung', () => {
     const list = [result('n', 'pull_up_max_reps', '2026-01-01', 0), result('p', 'pull_up_max_reps', '2026-02-01', 3)]
     expect(changeReport(list, list[1])).toMatchObject({ verdict: 'unknown_error', changePercent: null, previous: { id: 'n' } })
+  })
+})
+
+test.describe('Persönlicher Vergleich ohne Norm', () => {
+  const protocol = { version: 'v1.0', method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] }
+  const context = { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }
+  const hold = (id: string, date: string, seconds: number, over: Partial<StoredResult> = {}) =>
+    result(id, 'plank_hold', date, seconds, { values: { durationSeconds: seconds }, metrics: { durationSeconds: seconds }, protocol, context, photo: null, ...over } as Partial<StoredResult>)
+  const list = [hold('p1', '2026-09-01', 100), hold('p2', '2026-10-01', 125), hold('p3', '2026-11-01', 110)]
+
+  test('erste Messung, Bestwert, Anteil und Urteil; andere Bedingungen bleiben draussen', () => {
+    expect(personalComparison(list, list[2])).toMatchObject({
+      count: 3, otherProtocol: 0, first: { id: 'p1' }, best: { id: 'p2' }, isBest: false, percentOfBest: 88,
+      sinceFirst: { difference: 10, changePercent: 10, verdict: 'unknown_error' },
+    })
+    expect(personalComparison(list, list[0])!.sinceFirst).toBeNull()
+    expect(personalComparison(list.slice(0, 1), list[0])).toBeNull()
+    const other = hold('x', '2026-11-15', 300, { protocol: { ...protocol, deviation: 'mit Weste' } } as unknown as Partial<StoredResult>)
+    expect(personalComparison([...list, other], list[2])).toMatchObject({ count: 3, otherProtocol: 1, best: { id: 'p2' } })
+    // Kleiner ist besser: der Anteil dreht sich, das Vorzeichen auch.
+    const runs = [result('a', 'sprint_10m', '2026-01-01', 2), result('b', 'sprint_10m', '2026-02-01', 1.6), result('c', 'sprint_10m', '2026-03-01', 1.8)]
+    expect(personalComparison(runs, runs[2])).toMatchObject({ best: { id: 'b' }, percentOfBest: 88.9, sinceFirst: { changePercent: 10 } })
+    // Erste Messung null: kein erfundener Prozentwert.
+    const zero = [result('n', 'pull_up_max_reps', '2026-01-01', 0), result('m', 'pull_up_max_reps', '2026-02-01', 3)]
+    expect(personalComparison(zero, zero[1])).toMatchObject({ isBest: true, percentOfBest: 100, sinceFirst: { changePercent: null, verdict: 'unknown_error' } })
+  })
+
+  test('Leistungsprofil: ohne Referenz steht die eigene Bestleistung an der Achse', () => {
+    const profile = { ...emptyData().athletes[0].profile, sex: 'male' as const }
+    const view = athleteToday({ profile, results: list, workouts: [] }, new Date('2026-12-01T00:00:00Z'))
+    const row = view.dimensions.find((d) => d.personal != null)!
+    expect(row).toMatchObject({ status: 'noReference', score: null, basis: null, personal: 88 })
+    expect(view.strongest).toBeNull()
+  })
+
+  async function seed(page: Page, results: StoredResult[]) {
+    await resetState(page)
+    const data = emptyData()
+    Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1998-01-01' })
+    data.athletes[0].results = results
+    await page.evaluate((store) => {
+      localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+      localStorage.setItem('kydon.mode', 'guest')
+    }, data)
+  }
+
+  test('Bildschirme: Ergebnis, Testseite und Leistungsprofil tragen den Vergleich ohne Norm, 320 px ohne Überlauf', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 })
+    const other = hold('p0', '2026-08-01', 300, { protocol: { ...protocol, deviation: 'mit Weste' } } as unknown as Partial<StoredResult>)
+    await seed(page, [other, ...list])
+    const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+
+    await page.goto('/ergebnis/p3', { waitUntil: 'domcontentloaded' })
+    const own = page.getByTestId('own-comparison')
+    await expect(own).toContainText('braucht keine Norm')
+    await expect(page.getByTestId('own-percent')).toHaveText('88,0 %')
+    await expect(page.getByTestId('own-since')).toHaveAttribute('data-verdict', 'unknown_error')
+    expect(await own.innerText()).not.toMatch(/ownCompare\.|result\./)
+    await fits()
+
+    await page.goto('/ergebnis/p1', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByText(/erste Messung unter diesen Bedingungen/)).toBeVisible()
+
+    await page.goto('/tests/plank_hold/details', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('own-comparison')).toBeVisible()
+    await expect(page.getByTestId('history-protocol')).toContainText('1')
+    await fits()
+
+    await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('history-protocol')).toContainText('1')
+
+    await page.goto('/performance', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('perf-dimensions')).toContainText('88,0 % deiner Bestleistung')
+    await page.getByRole('radio', { name: 'Bestleistung' }).click()
+    await expect(page.getByRole('radio', { name: 'Bestleistung' })).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('performance-screen')).toContainText('gegen persönliche Bestleistung')
+    await fits()
   })
 })

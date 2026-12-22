@@ -146,7 +146,7 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   // --- 2. Gegenüber der eigenen Vorgeschichte ------------------------------
   const change = changeReport(results, result)
   if (change.verdict === 'first') {
-    lines.push({ key: 'changeFirst' })
+    lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
   } else if (change.verdict === 'unknown_error') {
     lines.push({ key: 'changeUnknown', params: { points: change.points } })
   } else if (change.changePercent != null && change.detectablePercent != null) {
